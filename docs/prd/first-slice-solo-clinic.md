@@ -196,7 +196,7 @@ flowchart TD
 ### J4 · Consent and withdrawal (patient)
 1. Patient opens **Who can see my record**.
 2. Sees each grant: who, what, purpose, expiry, last used.
-3. Taps **Withdraw**. Access stops at once. The clinic keeps records it must legally keep (⚖ lawyer: define what stays and for how long).
+3. Taps **Withdraw**. Access checks reject the clinic's requests from that moment. The clinic keeps records it must legally keep (⚖ lawyer: define what stays and for how long).
 4. Optional uses (for example "improve EMD with my anonymised data") are **off by default** with a separate switch.
 
 ---
@@ -298,7 +298,7 @@ All mockups use the existing EMD design system (tokens, components, icons). Data
 
 **W2 · Day-3 check-in** (`waFollow`)
 - Three buttons in the patient's language. A "worse" reply or free text goes to the doctor inbox.
-- Auto-reply says only: "sent to your doctor, clinic will call", plus **112 for emergencies**. No advice.
+- Auto-reply says only: "sent to your doctor", plus **112 for emergencies**. No advice and no promise of a call or a reply time. The doctor may call, offer a visit or send advice, and the patient is only contacted if that happens.
 - Doctor's own message can be sent from the app (e.g. offering a slot).
 
 </td>
@@ -415,7 +415,7 @@ Priority: **P0** = needed for the first paying doctor. **P1** = soon after.
 | ID | Requirement | Pri | Acceptance |
 |---|---|---|---|
 | FR-40 | Patient app shows visits, Rx, tests that the clinic shared. Doctor and patient see the same data. | P0 | Edits by doctor after signing create a new version, never overwrite. |
-| FR-41 | Consent ledger per [§7 J4](#j4--consent-and-withdrawal-patient). Each grant stores who, what, purpose, expiry, time, channel. | P0 | Withdrawal blocks access within 1 min. |
+| FR-41 | Consent ledger per [§7 J4](#j4--consent-and-withdrawal-patient). Each grant stores who, what, purpose, expiry, time, channel. | P0 | Every access check reads the current grant state, so a request after withdrawal is rejected immediately (no cache delay). Tested. |
 | FR-42 | Access log visible to patient. | P0 | Every read by a clinic user is logged. |
 | FR-43 | Caregiver access for children. For under-18s, a parent or guardian gives consent. ⚖ lawyer: the DPDP Rules relax parental consent for healthcare processing ([PIB summary](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf)); confirm the exact scope for a clinic app. | P0 | |
 | FR-44 | Export of own record (PDF now, FHIR bundle P1). | P1 | |
@@ -566,8 +566,8 @@ The Claude Design prototype is a consumer app with US defaults. Before it become
 |---|---|---|
 | 0 | 5–10 doctor interviews; competitor feature and price comparison; lawyer review of ⚖ items | ❓ Aman's introductions |
 | 1 | Clickable prototype with Indian data in front of 5 doctors | this PRD + mockups |
-| 2 | Build thin pilot: queue, voice → Rx, PDF + WhatsApp send | 2 doctors, free |
-| 3 | Add follow-up loop, consent ledger, UPI | 5 doctors, paid at a discount |
+| 2 | Build thin pilot: queue, voice → Rx, PDF + WhatsApp send, **plus the consent ledger (grant, view, withdraw, access log)**. No real patient data flows until these work. Before that, fixture data only. | 2 doctors, free |
+| 3 | Add follow-up loop and UPI | 5 doctors, discounted price |
 | 4 | Fix metrics, set price, open to 10+ doctors | exit criteria met |
 
 Timing is not estimated here. It depends on team size, which I do not know. ❓

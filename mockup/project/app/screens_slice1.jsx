@@ -244,7 +244,7 @@ function ScreenWaFollow() {
       <div className="wa-btns"><div className="wa-btn">Behtar hai</div><div className="wa-btn">Waisa hi hai</div><div className="wa-btn">Zyada hai / aur takleef</div></div>
       <div className="wa-b out">Zyada hai<span className="tm">9:12 am</span></div>
       <div className="wa-b out">Bukhar abhi bhi 102 hai, do baar ulti hui.<span className="tm">9:12 am</span></div>
-      <div className="wa-b in">Aapka jawab Dr. Nair ko bhej diya hai. Clinic aapko jaldi call karega.<br /><br />⚠ Agar saans lene mein takleef, behoshi ya bahut kamzori ho to <b>112</b> par call karein.<span className="tm">9:12 am</span></div>
+      <div className="wa-b in">Aapka jawab Dr. Nair ko bhej diya hai.<br /><br />⚠ Agar saans lene mein takleef, behoshi ya bahut kamzori ho to <b>112</b> par call karein.<span className="tm">9:12 am</span></div>
       <div className="wa-b in"><b>Dr. Nair:</b> Arjun, kya aap aaj 12:30 par aa sakte hain?<span className="tm">9:20 am</span></div>
       <div className="wa-btns"><div className="wa-btn">Haan, 12:30 theek hai</div><div className="wa-btn">Doosra time</div></div>
     </WaShell>

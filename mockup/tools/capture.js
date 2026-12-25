@@ -21,7 +21,8 @@ const list = [
   for (const [f, s, p] of list) {
     await pg.goto(`${BASE}/EaseMyDisease%20App.html?s=${s}&p=${encodeURIComponent(JSON.stringify(p))}`);
     await pg.addStyleTag({ content: '.stage-controls,.stage-hint{display:none!important}' });
-    await pg.waitForTimeout(1100);
+    await pg.waitForSelector('.phone', { state: 'visible', timeout: 30000 }); // Babel loads JSX async
+    await pg.waitForTimeout(1100); // let entrance animations settle
     await (await pg.$('.phone')).screenshot({ path: `${OUT}${f}.png` });
   }
   await b.close();

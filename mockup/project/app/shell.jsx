@@ -34,7 +34,7 @@ const TAB_ROOT = { home: 'home', records: 'ehr', sos: 'sos', doctors: 'doctors',
 function App() {
   const [stack, setStack] = useState(() => [{ key: window.INITIAL_SCREEN || 'splash', params: window.INITIAL_PARAMS || {}, id: 0, enter: window.INITIAL_PARAMS ? 'none' : 'fade' }]);
   const [leaving, setLeaving] = useState(null);
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(window.INITIAL_THEME || 'light');
   const [toast, setToast] = useState(null);
   const [scale, setScale] = useState(1);
   const idRef = useRef(1);

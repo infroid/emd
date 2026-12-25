@@ -66,7 +66,11 @@ Object.assign(window.SCREENS, {
 // Deep link for screenshots/reviews: ?s=<screenKey>&p=<json params>&t=dark
 const _q = new URLSearchParams(location.search);
 window.INITIAL_SCREEN = _q.get('s') || 'splash';
-window.INITIAL_PARAMS = _q.get('s') ? JSON.parse(_q.get('p') || '{}') : null;
-if (_q.get('t') === 'dark') setTimeout(() => document.documentElement.setAttribute('data-bs-theme', 'dark'), 0);
+window.INITIAL_PARAMS = null;
+if (_q.get('s')) {
+  try { window.INITIAL_PARAMS = JSON.parse(_q.get('p') || '{}'); }
+  catch (e) { console.warn('Ignoring malformed ?p= params', e); window.INITIAL_PARAMS = {}; }
+}
+window.INITIAL_THEME = _q.get('t') === 'dark' ? 'dark' : 'light';
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
