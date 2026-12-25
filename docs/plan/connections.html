@@ -520,7 +520,7 @@ draw();
 <dt>EMD's role</dt><dd>For clinic messages and payments, likely processor for the clinic, with each vendor as a sub-processor. For the patient app, SOS and the MFC handoff, likely a fiduciary itself. <a class="lb" data-k="assumed" href="sources.html#emd-two-roles">assumed</a> <span class="lb" data-k="lawyer">lawyer</span></dd>
 <dt>Kept</dt><dd>The real record stays with its own module. Connections keeps a short copy only to retry and to prove what was sent.</dd>
 <dt>Audit</dt><dd>Connect, key change, go-live, pause, replay, drop, code map change, cap change. Every payload opened by a person is logged with a reason.</dd>
-<dt>Breach at a vendor</dt><dd>Each contract makes the vendor tell EMD at once. From then our own clock runs: affected people without delay, details to the Board within 72 hours. <a class="lb" data-k="verified" href="sources.html#breach-72h">verified</a> The job list tells us exactly whose data that vendor had.</dd>
+<dt>Breach at a vendor</dt><dd>Each contract makes the vendor tell EMD at once. From then our own clock runs: affected people and the Board without delay, full details to the Board within 72 hours. <a class="lb" data-k="verified" href="sources.html#breach-72h">verified</a> The job list tells us exactly whose data that vendor had.</dd>
 </dl>
 <h3>Safety rules</h3>
 <ul><li>Emergency text is fixed and lives on the phone. "Call 112" never waits for a network answer.</li><li>A lab result with an unknown code or unit stops. It is never converted by guess.</li><li>A payment is "paid" only after a signed webhook or a look-up. A screenshot from a patient does not count.</li><li>If a service is down, the screen says so in plain words and shows the manual way.</li></ul>

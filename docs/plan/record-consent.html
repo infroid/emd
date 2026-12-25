@@ -349,7 +349,7 @@ draw();
 <div class="u-row"><span class="u-av" data-t="amber"><i class="bi bi-list-check"></i></span><div><b>Access log</b><small>35 rows, 1 year or more</small></div></div>
 <div class="u-ln" style="margin-top:9px"><span class="u-btn">See letter</span><span class="u-sp"></span><span class="u-btn" data-p>Approve and tell him</span></div></div>
 </div></div></div></div>
-<p class="ui-cap"><b>Request desk.</b> Rings count days to our own date: 72 hours for a copy, 15 days for the rest. The legal date is day 90. An erase request is split into what goes and what must stay, and the patient is told both.</p>
+<p class="ui-cap"><b>Request desk.</b> Rings count days to our own date: 72 hours for a copy, 15 days for the rest. The legal date is day 90, or one month for a complaint about ABDM records. An erase request is split into what goes and what must stay, and the patient is told both.</p>
 
 <h3>On the ward or at the ER door: break-glass</h3>
 <div class="ui" data-size="phone">
@@ -433,7 +433,7 @@ draw();
 <tr><th>Consent</th><td>person_id, given_by_id, grantee_org_id, grantee_user_id, what, purpose_code, status, asked_at, granted_at, valid_until, withdrawn_at, channel, notice_version, notice_lang, first_used_at, use_count, abdm_artefact_id</td><td>Consent</td><td>As long as the record it covers, plus 1 year <span class="lb" data-k="assumed">assumed</span></td></tr>
 <tr><th>AccessLog</th><td>person_id, org_id, user_id, role, action, object_type, object_id, basis (consent, break_glass, sos, support, self, family, law), consent_id, reason, device_id, at</td><td>AuditEvent</td><td>At least 1 year <a class="lb" data-k="verified" href="sources.html#one-year-min-retention">verified</a>. We plan 3</td></tr>
 <tr><th>CareContext</th><td>person_id, encounter_id, reference, display, linked_at, status</td><td>none, ABDM term</td><td>While linked</td></tr>
-<tr><th>DataRequest</th><td>Table of the <a href="patient-app.html">Patient app</a>, worked here. This module adds org_id, legal_due_at and split (what was erased, what was kept and why)</td><td>none</td><td>As proof, period to set <span class="lb" data-k="lawyer">lawyer</span></td></tr>
+<tr><th>DataRequest</th><td>Table of the <a href="patient-app.html">Patient app</a>, worked here. This module changes a request only through the Patient app's interface</td><td>none</td><td>As proof, period to set <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Notice</th><td>version, purpose_codes, items, language, text, live_from</td><td>none</td><td>As long as any consent cites it</td></tr>
 </tbody></table></div>
 <h3>One consent, as stored</h3>
@@ -527,7 +527,7 @@ draw();
 <dt>Kept</dt><dd>One rule per record type, in the table above. Rules are settings, not code, because dates and laws may move.</dd>
 <dt>Audit</dt><dd>Views go to <code>AccessLog</code>, which the patient can read. Everything else (settings, merges, exports, rule changes) goes to <code>AuditEvent</code> in <a href="core.html">Core</a>.</dd>
 <dt>EMD staff</dt><dd>No patient data by default. Support access lasts 30 minutes, read only, with a reason, a log, and a yes from the clinic's Owner or a second EMD person. <span class="lb" data-k="assumed">assumed</span></dd>
-<dt>Breach</dt><dd>The access log gives the list of people touched. Core sends the messages and the report: people without delay, details to the Board within 72 hours. <a class="lb" data-k="verified" href="sources.html#breach-72h">verified</a></dd>
+<dt>Breach</dt><dd>The access log gives the list of people touched. Core sends the messages and the report: people and the Board without delay, full details to the Board within 72 hours. <a class="lb" data-k="verified" href="sources.html#breach-72h">verified</a></dd>
 </dl>
 <h3>AI limits here</h3>
 <ul><li>AI reads through the same gate, with a purpose, and shows in the access log as "EMD assistant for Dr. Nair".</li><li>No model decides a consent, a merge, a correction or an erase split. It may only sort and suggest duplicates.</li><li>No training on patient records without a separate consent.</li><li>Patients can see when AI was used and opt out. India's research council asks for this in guidelines that are not binding. <a class="lb" data-k="verified" href="sources.html#icmr-ai-2023">verified</a></li></ul>
@@ -559,7 +559,7 @@ draw();
 
 <h2 id="metrics"><span class="n">13</span>Metrics</h2>
 <p class="sub">All targets are <span class="lb" data-k="assumed">assumed</span> until tested with real clinics.</p>
-<div class="grid" style="--min:270px"><div class="card"><h4>Views without a basis</h4><b>0</b>, checked by a nightly count of views against the reason each one gave</div><div class="card"><h4>Withdraw takes effect</h4><b>next request</b>, tested on every release</div><div class="card"><h4>Consent answered</h4><b>80% or more</b> within a day of asking</div><div class="card"><h4>Data requests</h4><b>100%</b> before our own date (copies 72 hours, the rest 15 days), none past 90 days</div><div class="card"><h4>Break-glass reviewed</h4><b>100%</b> within 7 days</div><div class="card"><h4>Wrong merges</h4><b>under 1 in 1,000</b>, all undone the same day</div></div>
+<div class="grid" style="--min:270px"><div class="card"><h4>Views without a basis</h4><b>0</b>, checked by a nightly count of views against the reason each one gave</div><div class="card"><h4>Withdraw takes effect</h4><b>next request</b>, tested on every release</div><div class="card"><h4>Consent answered</h4><b>80% or more</b> within a day of asking</div><div class="card"><h4>Data requests</h4><b>100%</b> before our own date (copies 72 hours, the rest 15 days), none past the legal date</div><div class="card"><h4>Break-glass reviewed</h4><b>100%</b> within 7 days</div><div class="card"><h4>Wrong merges</h4><b>under 1 in 1,000</b>, all undone the same day</div></div>
 
 <h2 id="risks"><span class="n">14</span>Risks and open questions</h2>
 <div class="tbl"><table><thead><tr><th>Risk</th><th>What we do</th></tr></thead><tbody>

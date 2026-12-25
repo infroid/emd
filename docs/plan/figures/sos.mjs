@@ -233,13 +233,13 @@ function tick(now) {
   if (resetting) { sent = false; struck = false; said = READY; }
   const goal = want !== null ? want : down ? 3 : 0;
   if (!sent) {
-    if (resetting) { bolt = still.matches ? 0 : bolt * Math.exp(-dt / 0.09); boltRate = 0; if (bolt < 0.15) { bolt = 0; if (flagZ < 0.6) resetting = 0; } }
-    if (!resetting || bolt === 0) {
-      if (goal > t && !resetting) { t = Math.min(goal, t + dt); saidFor = 0; }
-      else if (goal < t) { if (t > 0.15 && goal === 0 && !resetting && said !== GONE && saidFor === 0) { said = GONE; saidFor = 2.6; } t = still.matches ? goal : Math.max(goal, t - (t * 7 + 1.2) * dt); }
+    if (resetting) { bolt = still.matches ? 0 : bolt * Math.exp(-dt / 0.09); boltRate = 0; t = still.matches ? 0 : Math.max(0, t - (t * 7 + 1.2) * dt); if (bolt < 0.15) { bolt = 0; if (flagZ < 0.6 && t === 0) resetting = 0; } }
+    if (!resetting) {
+      if (goal > t) { t = Math.min(goal, t + dt); saidFor = 0; }
+      else if (goal < t) { if (t > 0.15 && goal === 0 && said !== GONE && saidFor === 0) { said = GONE; saidFor = 2.6; } t = still.matches ? goal : Math.max(goal, t - (t * 7 + 1.2) * dt); }
     }
     if (saidFor > 0 && t === 0) { saidFor -= dt; if (saidFor <= 0) { saidFor = 0; said = READY; } }
-    if (t >= 3) sent = true;
+    if (t >= 3 && !resetting) sent = true;
   }
   // the bolt rides the rim, clicks into notch 1 and 2, and drops into notch 3
   if (sent) { boltRate += ((C.out - bolt) * 900 - boltRate * 38) * dt; bolt = still.matches ? C.out : Math.min(C.out, bolt + boltRate * dt); }
@@ -262,7 +262,8 @@ function tick(now) {
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
 const later = () => { clearTimeout(idle); idle = setTimeout(() => { if (held) return later(); want = null; clock = 0; if (sent) resetting = 1; run(); }, sent ? 6500 : 4200); };
 const mine = () => { touring = false; later(); run(); };
-const press = () => { if (held) return; if (sent) resetting = 1; said = READY; saidFor = 0; want = null; held = true; mine(); };
+const press = () => { if (held) return; if (sent || t > 0.05) resetting = 1; // every hold starts from zero
+  said = READY; saidFor = 0; want = null; held = true; mine(); };
 const release = () => { if (!held) return; held = false; mine(); };
 const step = (n) => { n = Math.min(3, Math.max(0, n)); if (sent && n < 3) resetting = 1; held = false; saidFor = 0; said = READY; want = n; mine(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (!visible) held = false; run(); }, { rootMargin: "120px 0px" }).observe(stage);

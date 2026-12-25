@@ -46,6 +46,7 @@
 <tr><th>Scores for health and organs</th><td>Remove, or prove them with a clinician. They may also count as a medical device <span class="lb" data-k="clinician">clinician</span> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Doctors tab opens a marketplace</th><td>Phase 1 opens "My clinic" instead</td></tr>
 <tr><th>Two design versions in the repo</th><td>Move the 9 first-slice screens to the new look, then archive the old folder</td></tr>
+<tr><th>The prototype's logic is not the spec</th><td>An automatic review found about 50 gaps, such as edited consent dates being ignored and the video fee used for clinic visits. Read its <a href="https://github.com/infroid/emd/pull/2">comments on pull request 2</a> before building a screen</td></tr>
 <tr><th>What works well, keep it</th><td>Consent with an end date, "not confirmed yet" in SOS, camera off by default, read-only family sharing, review before saving a scan</td></tr>
 </tbody></table></div>
 <nav class="next" aria-label="Previous and next page"></nav>
@@ -53,7 +54,7 @@
 </main>
 </div>
 <script src="assets/plan.js"></script>
-<script>document.querySelector(".filt").onclick=(e)=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".filt button").forEach((x)=>x.setAttribute("aria-pressed",String(x===b)));const f=b.dataset.f;document.querySelectorAll(".grp").forEach((g)=>{let n=0;g.querySelectorAll("figure").forEach((x)=>{const on=!f||(f==="fix"?!!x.querySelector(".fx"):x.dataset.ph===f);x.hidden=!on;n+=on});g.hidden=!n})}</script>
+<script>document.querySelector(".filt").onclick=(e)=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".filt button").forEach((x)=>x.setAttribute("aria-pressed",String(x===b)));const f=b.dataset.f;document.querySelectorAll(".grp").forEach((g)=>{let n=0;g.querySelectorAll("figure").forEach((x)=>{const on=!f||(f==="fix"?!!x.querySelector(".fx"):x.dataset.ph===f);x.hidden=!on;n+=on});g.hidden=!n})};document.querySelector(".toc").addEventListener("click",()=>document.querySelector('.filt [data-f=""]').click())</script>
 
 </body>
 </html>

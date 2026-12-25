@@ -6,7 +6,7 @@
 | `project/` | Earlier version of the same app, plus 9 first-slice screens (doctor, WhatsApp, check-in) | First-slice screens until they move to the new look |
 | `tools/` | Screenshot scripts | `capture-plan.js` rebuilds the images in `docs/plan/img` |
 
-Run: `python3 -m http.server 8765` in this folder, then open `/vnext/` or `/project/`. Both load React from a CDN.
+Run: `python3 -m http.server 8765` in this folder, then open `/vnext/` or `/project/EaseMyDisease%20App.html`. Both load React from a CDN.
 Deep links: `?s=<screen>&p=<json params>&t=dark`, for example `/vnext/?s=abhaConsentReq`.
 
 Names in `vnext/` are made up. The original design used real hospitals, labs, pharmacies and an insurer as sample text; they were swapped here because this repo is public.

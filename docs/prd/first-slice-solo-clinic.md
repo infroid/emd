@@ -6,6 +6,7 @@
 | Owner | Aman |
 | Goal (one line) | A solo doctor in India starts in one day, signs prescriptions from a voice note, and EMD brings patients back through a safe follow-up loop on WhatsApp and the patient app. |
 | Prototype | Extends the existing Claude Design mockup in [`mockup/project`](../../mockup/project/EaseMyDisease%20App.html) with 9 new screens (see [§8](#8-screens)) |
+| Waiting for a yes | [Decisions 11 and 12](../decisions.md) change two things here: WhatsApp carries a secure link, never the prescription PDF, and patient data stays on Supabase and S3 in Mumbai, not Neon or R2. No real patient data before they are settled. |
 | Not legal or clinical advice | Items marked **⚖ lawyer** need counsel. Items marked **⚕ clinician** need clinician review. |
 
 > **Label key:** ✅ verified (source linked) · 🟡 assumed (my number or call, needs a test) · ❓ open question for Aman.
@@ -393,7 +394,7 @@ Priority: **P0** = needed for the first paying doctor. **P1** = soon after.
 |---|---|---|---|
 | FR-20 | Patient strip shows allergies, conditions, current medicines, last visit and results. | P0 | Allergies always visible in red. |
 | FR-21 | Voice capture with consent note, offline buffer, Hindi/English/Hinglish. | P0 | 3-minute dictation completes on a weak 4G link; no audio lost on drop. |
-| FR-22 | Draft Rx from the transcript following [§9](#9-ai-rules). | P0 | Every line has a source quote; no line without one. |
+| FR-22 | Draft Rx from the transcript following [§9](#9-ai-rules). | P0 | Every line the AI drafts has a source quote. A carried-over line shows "Continue" and the earlier signed Rx. A line the doctor adds is logged as doctor entry. |
 | FR-23 | Doctor can edit any field by tap or voice; add a drug from a searchable list (Indian brand and generic names). | P0 | Edit changes are logged. |
 | FR-24 | Allergy and duplicate-drug checks on the final Rx. Show result; the doctor decides. ⚕ clinician: rules and drug data source need review. | P0 | Known allergy match shows a blocking warning. |
 | FR-25 | Approve & sign produces a PDF and a structured record (FHIR-aligned). Sent via WhatsApp and the app. | P0 | Patient receives it within 30 s. |
@@ -404,7 +405,7 @@ Priority: **P0** = needed for the first paying doctor. **P1** = soon after.
 | ID | Requirement | Pri | Acceptance |
 |---|---|---|---|
 | FR-30 | Doctor sets revisit date at signing. EMD nudges the patient 2 days before and books on reply. | P0 | Patient books revisit in ≤ 2 taps. |
-| FR-31 | Medicine reminders from the Rx schedule (app push and WhatsApp). Patient can switch off. | P0 | Switch-off respected at once. |
+| FR-31 | Medicine reminders from the Rx schedule, in the phone's own calendar (proposed: daily WhatsApp is not in the §13 cost). Patient can switch off. | P0 | Switch-off respected at once. |
 | FR-32 | Day-3 check-in (doctor can change the day or turn off per patient). | P0 | |
 | FR-33 | Reply handling per [§8.1 D4](#81-provider-console-doctor-app) and J3. | P0 | Red-flag replies reach the doctor's phone as a push in ≤ 1 min. |
 | FR-34 | Unanswered check-ins nudge once, then show "no reply". | P0 | |

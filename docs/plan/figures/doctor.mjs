@@ -189,7 +189,7 @@ const BACK = ${JSON.stringify(back)}, NEAR = ${JSON.stringify(near)}, postBack =
 const vcoil = ${vcoil.toString()};
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const SAY = ["3 flags open · signing locked", "2 flags open · signing locked", "1 flag open · signing locked", "0 flags · doctor signs", "signed · sent to patient"];
-let stop = 0, x = 0, marked = false, ram = { at: PIN_UP, rate: 0 }, pin = [PIN_UP, PIN_UP, PIN_UP];
+let stop = 0, x = 0, marked = false, send = false, ram = { at: PIN_UP, rate: 0 }, pin = [PIN_UP, PIN_UP, PIN_UP];
 let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false;
 const ease = (a, b, dt, t) => still.matches ? b : (Math.abs(b - a) < 0.02 ? b : a + (b - a) * (1 - Math.exp(-dt / t)));
 function draw() {
@@ -219,13 +219,14 @@ function tick(now) {
   if (still.matches) { ram.at = Math.max(want, floor); ram.rate = 0; }
   else for (let i = 0; i < 4; i++) { const h = dt / 4; ram.rate += ((want - ram.at) * 130 - ram.rate * 19) * h; ram.at += ram.rate * h; if (ram.at < floor) { ram.at = floor; ram.rate = Math.max(0, ram.rate); } }
   if (stop >= 3 && home && ram.at < RAM_DOWN + 0.4) marked = true;
+  if (send && marked) { send = false; stop = 4; }          // sent only once the stamp is on the sheet
   if (still.matches && stop === 4) { marked = true; x = OUT_X; }
   draw();
   const rest = !touring && Math.abs(ram.at - Math.max(want, floor)) < 0.05 && Math.abs(ram.rate) < 0.05 && Math.abs(x - (stop === 4 ? OUT_X : 0)) < 0.05;
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const go = (n) => { n = Math.min(4, Math.max(0, n)); if (n === 4 && !marked && !still.matches) n = stop < 3 ? 3 : n; stop = n; touring = false; run(); };
+const go = (n) => { n = Math.min(4, Math.max(0, n)); send = n === 4 && !marked && !still.matches; if (send) n = 3; stop = n; touring = false; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); const n = Math.min(4, Math.max(0, Math.floor(((e.clientX - b.left) / b.width - 0.1) / 0.8 * 5))); if (n !== stop || touring) go(n); });
 stage.addEventListener("keydown", (e) => { const n = { ArrowRight: stop + 1, ArrowUp: stop + 1, ArrowLeft: stop - 1, ArrowDown: stop - 1, Home: 0, End: 4 }[e.key]; if (n === undefined) return; e.preventDefault(); go(n); });

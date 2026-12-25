@@ -136,7 +136,7 @@ function tick(now) {
   const pose = home ? POSE[dock] : { z: 34, tilt: Math.min(POSE[dock].tilt, 28) };
   z = ease(z, pose.z, dt, 0.3); tilt = ease(tilt, pose.tilt, dt, 0.3);
   draw();
-  const rest = !touring && home && grip[dock] === 1 && z === pose.z && tilt === pose.tilt && open === (allDown ? 1 : 0) && tok.every((t, i) => t === (done > i || past ? 1 : 0));
+  const rest = !touring && home && grip[dock] === 1 && z === pose.z && tilt === pose.tilt && open === (allDown ? 1 : 0) && tok.every((t, i) => t === (done > i || x > 45 ? 1 : 0));
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };

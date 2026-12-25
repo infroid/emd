@@ -22,6 +22,9 @@
   document.getElementById("theme").onclick = () => { const t = root.dataset.theme === "dark" ? "light" : "dark"; set(t); try { localStorage.setItem("emd-theme", t); } catch { /* private mode */ } };
   const menu = document.getElementById("menu");
   menu.onclick = () => { const open = side.toggleAttribute("data-open"); menu.setAttribute("aria-expanded", String(open)); };
+  side.addEventListener("focusout", (e) => { const to = e.relatedTarget; if (to && to !== menu && !side.contains(to) && side.hasAttribute("data-open")) menu.click(); });
+  // The figures read this setting once
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => location.reload());
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.hasAttribute("data-open")) { menu.click(); menu.focus(); } });
 
   // A tap moves the figure the same way as a mouse

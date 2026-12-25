@@ -139,7 +139,7 @@ function scanner() {
 }
 const beamFrom = [0, 66.4, 40], onLabel = (z) => [0, RT + 4.4, z];
 const beamFan = k.pathOf([at(beamFrom), at(onLabel(47)), at(onLabel(34))], true);
-const rail = (y) => S(bar([[RAIL_FROM, DISC - 3.2], [RAIL_FROM, DISC], [RAIL_TO, railTop(RAIL_TO)], [RAIL_TO, railTop(RAIL_TO) - 3.2]], y - 1.4, y + 1.4), { tone: "hi" });
+const rail = (y) => S(bar([[RAIL_TO, railTop(RAIL_TO) - 3.2], [RAIL_TO, railTop(RAIL_TO)], [RAIL_FROM, DISC], [RAIL_FROM, DISC - 3.2]], y - 1.4, y + 1.4), { tone: "hi" });
 const railPosts = (y) => [96, 136].map((x) => S(k.cylinder(x, y, 3.4, 0, 1.6, P, 20), { tone: "mid" }) + S(k.cylinder(x, y, 1.3, 1.6, railTop(x) - 4.6, P, 14), { tone: "mid", crease: "none" })).join("");
 // shutters, built shut. The housing hides the part that is lifted into it.
 function shutter(side) {
