@@ -6,7 +6,7 @@
 | Owner | Aman |
 | Goal (one line) | A solo doctor in India starts in one day, signs prescriptions from a voice note, and EMD brings patients back through a safe follow-up loop on WhatsApp and the patient app. |
 | Prototype | Extends the existing Claude Design mockup in [`mockup/project`](../../mockup/project/EaseMyDisease%20App.html) with 9 new screens (see [§8](#8-screens)) |
-| Waiting for a yes | [Decisions 11 and 12](../decisions.md) change two things here: WhatsApp carries a secure link, never the prescription PDF, and patient data stays on Supabase and S3 in Mumbai, not Neon or R2. No real patient data before they are settled. |
+| Waiting for a yes | [Decisions 11, 12 and 15](../decisions.md) change three things here: patient data stays on Supabase and S3 in Mumbai, not Neon or R2; WhatsApp carries a secure link, never the prescription PDF; medicine reminders use the phone's calendar. No real patient data before they are settled. |
 | Not legal or clinical advice | Items marked **⚖ lawyer** need counsel. Items marked **⚕ clinician** need clinician review. |
 
 > **Label key:** ✅ verified (source linked) · 🟡 assumed (my number or call, needs a test) · ❓ open question for Aman.
@@ -405,7 +405,7 @@ Priority: **P0** = needed for the first paying doctor. **P1** = soon after.
 | ID | Requirement | Pri | Acceptance |
 |---|---|---|---|
 | FR-30 | Doctor sets revisit date at signing. EMD nudges the patient 2 days before and books on reply. | P0 | Patient books revisit in ≤ 2 taps. |
-| FR-31 | Medicine reminders from the Rx schedule, in the phone's own calendar (proposed: daily WhatsApp is not in the §13 cost). Patient can switch off. | P0 | Switch-off respected at once. |
+| FR-31 | Medicine reminders from the Rx schedule, in the phone's own calendar ([decision 15](../decisions.md)). Patient can remove them. | P0 | One tap adds the times, one delete removes them all. |
 | FR-32 | Day-3 check-in (doctor can change the day or turn off per patient). | P0 | |
 | FR-33 | Reply handling per [§8.1 D4](#81-provider-console-doctor-app) and J3. | P0 | Red-flag replies reach the doctor's phone as a push in ≤ 1 min. |
 | FR-34 | Unanswered check-ins nudge once, then show "no reply". | P0 | |
