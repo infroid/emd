@@ -292,7 +292,7 @@ const el = Object.fromEntries(["far", "near", "clip", "cam", "roller", "rod", "a
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const NAMES = ["visits", "records", "medicines", "check-ins", "payments"];
 let goal = ${START}, locked = false, pos = ${START}, rate = 0, lock = 0;       // goal may run past 5: the drum is round
-let touring = !still.matches, visible = false, frame = 0, last = 0, clock = 0, idle = 0;
+let touring = !still.matches, visible = false, frame = 0, last = 0, clock = 0;
 const TOUR = [[2, 0], [2, 1], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0]];            // the key is tried once, on medicines
 const mod = (n) => ((n % 5) + 5) % 5;
 const shown = { pos: null, lock: null, text: "" };
@@ -333,13 +333,7 @@ function tick(now) {
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
 const hold = () => {
-  touring = false; clearTimeout(idle);
-  idle = setTimeout(() => {                                                       // carry on from the card that is open, key back at sharing
-    if (still.matches) return;
-    const at = mod(Math.round(goal)), n = [5, 6, 0, 3, 4][at];
-    const turns = Math.round((goal - TOUR[n][0]) / 5); pos -= turns * 5; goal -= turns * 5; shown.pos = null;
-    clock = n * 2.1; touring = true; run();
-  }, 4200);
+  touring = false;
 };
 // the nearest way round to a group
 const go = (n) => { const d = mod(n - goal); goal += d > 2.5 ? d - 5 : d; hold(); run(); };
@@ -363,7 +357,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Rotary card file", hint: "Hover or arrows: turn · Click: key", readout: "medicines · shared with 1 clinic",
+  fig: "Fig 1", title: "Rotary card file", hint: "Hover, tap or arrows: turn · Click: key", readout: "medicines · shared with 1 clinic",
   keys: [{ mark: "lit", label: "Open card: the part of your record you are reading" }, { mark: "raised", label: "Cam wheel and flag: up when a clinic can read it too" }, { mark: "flat", label: "Key: switches all sharing off" }],
   caption: "One file holds five kinds of card: visits, records, medicines, check-ins and payments. The wheel beside the drum carries the patient's own choices. It lifts the flag only for groups a clinic may read, so reading a card always shows who else can. Turning the key drops the flag for every group, and the cards stay where they are.",
   stage: `role="slider" aria-label="Rotary card file: arrow keys turn to the next group, Enter turns the sharing key" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2" aria-valuetext="medicines: shared with 1 clinic"`,

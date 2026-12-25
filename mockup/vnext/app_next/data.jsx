@@ -7,7 +7,7 @@ const USER = {
   height: '175 cm', weight: '78 kg', address: '12, 4th Block, Koramangala, Bengaluru 560095',
   conditions: ['Type II diabetes', 'Asthma'], allergies: ['Penicillin', 'Peanuts'],
   meds: ['Metformin 500mg', 'Albuterol inhaler'],
-  insurance: { carrier: 'Star Health', plan: 'Family Health Optima', member: 'SH-2291-4408', group: 'FGH-77120' },
+  insurance: { carrier: 'Sample Health', plan: 'Family Cover Plus', member: 'SH-2291-4408', group: 'FGH-77120' },
   healthScore: 82,
   abha: { number: '91-4271-8850-3369', address: 'aarav.patel@abdm' },
 };
@@ -23,18 +23,18 @@ const CONTACTS = [
 // registration, per-mode fees and next availability — the raw material the
 // comprehensive search filters on.
 // CREDENTIALS — single source of truth. Each clinician holds exactly ONE
-// registration: reg '<council code> <serial>' (e.g. 'KMC 45023'), regCouncil
+// registration: reg '<council code> <serial>' (e.g. 'KMC 00001'), regCouncil
 // (issuing State Medical Council) and regVerifiedOn (when EMD last checked it
 // against the NMC doctor registry). hprId exists ONLY where the ABDM Health
 // Professional Registry genuinely holds the doctor — a separate credential,
 // never merged into reg. Every surface (result cards, docProfile, consent
 // screens, artefact JSON) reads these via DB.docCred — no screen authors its own.
 const DOCTORS = [
-  { id: 'rao', initials: 'AR', tone: 'blue', name: 'Dr. Amita Rao', spec: 'Cardiologist', specKey: 'Cardiology', gender: 'F', exp: '14 yr', expYr: 14, rating: '4.9', reviews: '412', distance: '3.4 km', distKm: 3.4, price: '₹600', feeVideo: 600, feeClinic: 800, online: true, hospital: 'Manipal Hospital', city: 'Bengaluru', langs: 'EN · HI', qual: 'MBBS, MD (Medicine), DM (Cardiology)', degrees: ['MBBS', 'MD', 'DM'], college: 'AIIMS, New Delhi', gradYear: 2009, reg: 'KMC 45023', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '02 Jun 2026', hprId: '71-2246-1083-4552', subspec: ['Interventional cardiology', 'Arrhythmia', 'Preventive heart care'], nextSlot: 'Today, 4:30 PM', verified: true, about: 'Board-certified cardiologist focused on preventive heart health and arrhythmia management.' },
-  { id: 'rivera', initials: 'MR', tone: 'purple', name: 'Dr. Marcus Rivera', spec: 'General Physician', specKey: 'General medicine', gender: 'M', exp: '8 yr', expYr: 8, rating: '4.8', reviews: '1.2k', distance: '1.3 km', distKm: 1.3, price: '₹400', feeVideo: 400, feeClinic: 500, online: true, hospital: 'Apollo Clinic', city: 'Bengaluru', langs: 'EN · KN', qual: 'MBBS, MD (General Medicine)', degrees: ['MBBS', 'MD'], college: "St. John's Medical College, Bengaluru", gradYear: 2015, reg: 'KMC 33418', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '19 May 2026', hprId: '71-8830-2214-9067', subspec: ['Chronic disease', 'Same-day urgent care'], nextSlot: 'Today, 2:15 PM', verified: true, about: 'Family medicine with a focus on chronic disease management and same-day urgent care.' },
-  { id: 'iyer', initials: 'LI', tone: 'green', name: 'Dr. Lakshmi Iyer', spec: 'Pediatrician', specKey: 'Pediatrics', gender: 'F', exp: '11 yr', expYr: 11, rating: '4.9', reviews: '689', distance: '5.5 km', distKm: 5.5, price: '₹500', feeVideo: 500, feeClinic: 650, online: false, hospital: "Rainbow Children's", city: 'Bengaluru', langs: 'EN · HI · TA', qual: 'MBBS, MD (Pediatrics)', degrees: ['MBBS', 'MD'], college: 'CMC, Vellore', gradYear: 2012, reg: 'KMC 55901', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '02 Jun 2026', hprId: '71-4471-9902-1385', subspec: ['Neonatology', 'Adolescent care'], nextSlot: 'Tomorrow, 10:00 AM', verified: true, about: 'Pediatric care from newborn through adolescence, with a gentle, parent-friendly approach.' },
-  { id: 'desai', initials: 'RD', tone: 'red', name: 'Dr. Rina Desai', spec: 'Internal Medicine', specKey: 'Endocrinology', gender: 'F', exp: '9 yr', expYr: 9, rating: '4.7', reviews: '320', distance: '2.7 km', distKm: 2.7, price: '₹450', feeVideo: 450, feeClinic: 600, online: true, hospital: 'Fortis Hospital', city: 'Bengaluru', langs: 'EN · GU · HI', qual: 'MBBS, MD (Internal Medicine)', degrees: ['MBBS', 'MD'], college: 'KEM Hospital, Mumbai', gradYear: 2014, reg: 'MMC 77120', regCouncil: 'Maharashtra Medical Council', regVerifiedOn: '11 May 2026', subspec: ['Diabetes', 'Thyroid disorders'], nextSlot: 'Today, 6:00 PM', verified: true, about: 'Internist specialising in metabolic conditions including diabetes and thyroid disorders.' },
-  { id: 'okafor', initials: 'NO', tone: 'amber', name: 'Dr. Nadia Okafor', spec: 'Dermatologist', specKey: 'Dermatology', gender: 'F', exp: '12 yr', expYr: 12, rating: '4.8', reviews: '540', distance: '6.4 km', distKm: 6.4, price: '₹700', feeVideo: 700, feeClinic: 900, online: false, hospital: 'Oliva Skin Clinic', city: 'Bengaluru', langs: 'EN · HI', qual: 'MBBS, MD (Dermatology)', degrees: ['MBBS', 'MD'], college: 'JIPMER, Puducherry', gradYear: 2011, reg: 'KMC 40567', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '27 May 2026', subspec: ['Cosmetology', 'Teledermatology'], nextSlot: 'Tomorrow, 5:30 PM', verified: true, about: 'Medical and cosmetic dermatology, teledermatology for rashes, acne and skin checks.' },
+  { id: 'rao', initials: 'AR', tone: 'blue', name: 'Dr. Amita Rao', spec: 'Cardiologist', specKey: 'Cardiology', gender: 'F', exp: '14 yr', expYr: 14, rating: '4.9', reviews: '412', distance: '3.4 km', distKm: 3.4, price: '₹600', feeVideo: 600, feeClinic: 800, online: true, hospital: 'Lakeside Hospital', city: 'Bengaluru', langs: 'EN · HI', qual: 'MBBS, MD (Medicine), DM (Cardiology)', degrees: ['MBBS', 'MD', 'DM'], college: 'State MC, New Delhi', gradYear: 2009, reg: 'KMC 00001', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '02 Jun 2026', hprId: '00-0000-0000-0001', subspec: ['Interventional cardiology', 'Arrhythmia', 'Preventive heart care'], nextSlot: 'Today, 4:30 PM', verified: true, about: 'Board-certified cardiologist focused on preventive heart health and arrhythmia management.' },
+  { id: 'rivera', initials: 'MR', tone: 'purple', name: 'Dr. Marcus Rivera', spec: 'General Physician', specKey: 'General medicine', gender: 'M', exp: '8 yr', expYr: 8, rating: '4.8', reviews: '1.2k', distance: '1.3 km', distKm: 1.3, price: '₹400', feeVideo: 400, feeClinic: 500, online: true, hospital: 'Maple Clinic', city: 'Bengaluru', langs: 'EN · KN', qual: 'MBBS, MD (General Medicine)', degrees: ['MBBS', 'MD'], college: "State Medical College, Bengaluru", gradYear: 2015, reg: 'KMC 00002', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '19 May 2026', hprId: '00-0000-0000-0002', subspec: ['Chronic disease', 'Same-day urgent care'], nextSlot: 'Today, 2:15 PM', verified: true, about: 'Family medicine with a focus on chronic disease management and same-day urgent care.' },
+  { id: 'iyer', initials: 'LI', tone: 'green', name: 'Dr. Lakshmi Iyer', spec: 'Pediatrician', specKey: 'Pediatrics', gender: 'F', exp: '11 yr', expYr: 11, rating: '4.9', reviews: '689', distance: '5.5 km', distKm: 5.5, price: '₹500', feeVideo: 500, feeClinic: 650, online: false, hospital: "Sunny Children's", city: 'Bengaluru', langs: 'EN · HI · TA', qual: 'MBBS, MD (Pediatrics)', degrees: ['MBBS', 'MD'], college: 'State MC, Vellore', gradYear: 2012, reg: 'KMC 00003', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '02 Jun 2026', hprId: '00-0000-0000-0003', subspec: ['Neonatology', 'Adolescent care'], nextSlot: 'Tomorrow, 10:00 AM', verified: true, about: 'Pediatric care from newborn through adolescence, with a gentle, parent-friendly approach.' },
+  { id: 'desai', initials: 'RD', tone: 'red', name: 'Dr. Rina Desai', spec: 'Internal Medicine', specKey: 'Endocrinology', gender: 'F', exp: '9 yr', expYr: 9, rating: '4.7', reviews: '320', distance: '2.7 km', distKm: 2.7, price: '₹450', feeVideo: 450, feeClinic: 600, online: true, hospital: 'Hilltop Hospital', city: 'Bengaluru', langs: 'EN · GU · HI', qual: 'MBBS, MD (Internal Medicine)', degrees: ['MBBS', 'MD'], college: 'State MC, Mumbai', gradYear: 2014, reg: 'MMC 00004', regCouncil: 'Maharashtra Medical Council', regVerifiedOn: '11 May 2026', subspec: ['Diabetes', 'Thyroid disorders'], nextSlot: 'Today, 6:00 PM', verified: true, about: 'Internist specialising in metabolic conditions including diabetes and thyroid disorders.' },
+  { id: 'okafor', initials: 'NO', tone: 'amber', name: 'Dr. Nadia Okafor', spec: 'Dermatologist', specKey: 'Dermatology', gender: 'F', exp: '12 yr', expYr: 12, rating: '4.8', reviews: '540', distance: '6.4 km', distKm: 6.4, price: '₹700', feeVideo: 700, feeClinic: 900, online: false, hospital: 'Jasmine Skin Clinic', city: 'Bengaluru', langs: 'EN · HI', qual: 'MBBS, MD (Dermatology)', degrees: ['MBBS', 'MD'], college: 'State MC, Puducherry', gradYear: 2011, reg: 'KMC 00005', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '27 May 2026', subspec: ['Cosmetology', 'Teledermatology'], nextSlot: 'Tomorrow, 5:30 PM', verified: true, about: 'Medical and cosmetic dermatology, teledermatology for rashes, acne and skin checks.' },
 ];
 
 // Ordered by patient demand / consult volume (most-booked first)
@@ -193,7 +193,7 @@ const REC_GROUPS = [
 ];
 
 const LABS = [
-  { id: 'lipid', title: 'Lipid Panel', lab: 'Dr. Lal PathLabs', date: 'Wed 10 Jun', status: 'Normal', tone: 'green',
+  { id: 'lipid', title: 'Lipid Panel', lab: 'Bluebird Labs', date: 'Wed 10 Jun', status: 'Normal', tone: 'green',
     values: [
       { name: 'LDL Cholesterol', ref: 'Optimal: < 100 mg/dL', val: '92', unit: 'mg/dL', scale: [0, 200, 0, 100], flag: 'Normal', tone: 'green', icon: 'heart-fill' },
       { name: 'HDL Cholesterol', ref: 'Optimal: > 60 mg/dL', val: '64', unit: 'mg/dL', scale: [0, 100, 60, 100], flag: 'Normal', tone: 'green', icon: 'heart-fill' },
@@ -294,7 +294,7 @@ const ORGANS = {
 };
 
 const NOTIFS = [
-  { id: 1, icon: 'clipboard2-pulse-fill', tone: 'blue', title: 'Lipid panel results are in', sub: 'Dr. Lal PathLabs shared a new lab result', when: '12 min ago', unread: true, go: ['labDetail', { id: 'lipid' }] },
+  { id: 1, icon: 'clipboard2-pulse-fill', tone: 'blue', title: 'Lipid panel results are in', sub: 'Bluebird Labs shared a new lab result', when: '12 min ago', unread: true, go: ['labDetail', { id: 'lipid' }] },
   { id: 2, icon: 'capsule', tone: 'red', title: 'Albuterol refill running low', sub: '1 day of doses left — refill now', when: '2 h ago', unread: true, go: ['refillCart', { add: 5 }] },
   { id: 3, icon: 'calendar-check-fill', tone: 'purple', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon', unread: false, go: ['appointments', {}] },
   { id: 4, icon: 'share-fill', tone: 'green', title: 'Dr. Rao viewed your records', sub: 'Cardiology · ABHA consent expires in 7 days', when: '2 days ago', unread: false, go: ['abhaConsent', {}] },
@@ -333,44 +333,44 @@ const ABHA = {
   },
   // Facilities (Health Information Providers) you have linked
   facilities: [
-    { id: 'manipal', name: 'Manipal Hospital',        type: 'Hospital',           city: 'Bengaluru', records: 14, sync: '2 days ago', tone: 'blue',   icon: 'hospital-fill' },
-    { id: 'lalpath', name: 'Dr. Lal PathLabs',        type: 'Diagnostic lab',     city: 'Bengaluru', records: 9,  sync: 'today',      tone: 'green',  icon: 'clipboard2-pulse-fill' },
-    { id: 'apollo',  name: 'Apollo Clinic, Koramangala', type: 'Clinic',          city: 'Bengaluru', records: 6,  sync: '1 week ago',  tone: 'purple', icon: 'heart-pulse-fill' },
-    { id: 'aster',   name: 'Aster CMI Hospital',      type: 'Hospital',           city: 'Bengaluru', records: 4,  sync: '3 weeks ago', tone: 'amber',  icon: 'hospital-fill' },
+    { id: 'lakeside', name: 'Lakeside Hospital',        type: 'Hospital',           city: 'Bengaluru', records: 14, sync: '2 days ago', tone: 'blue',   icon: 'hospital-fill' },
+    { id: 'bluebird', name: 'Bluebird Labs',        type: 'Diagnostic lab',     city: 'Bengaluru', records: 9,  sync: 'today',      tone: 'green',  icon: 'clipboard2-pulse-fill' },
+    { id: 'maple',  name: 'Maple Clinic, Koramangala', type: 'Clinic',          city: 'Bengaluru', records: 6,  sync: '1 week ago',  tone: 'purple', icon: 'heart-pulse-fill' },
+    { id: 'orchid',   name: 'Orchid Hospital',      type: 'Hospital',           city: 'Bengaluru', records: 4,  sync: '3 weeks ago', tone: 'amber',  icon: 'hospital-fill' },
     { id: 'uphc',    name: 'Koramangala UPHC',        type: 'Govt. health centre', city: 'Bengaluru', records: 2,  sync: 'Jan 2026',    tone: 'teal',   icon: 'building-fill-check' },
   ],
   // Care-context records linked to your ABHA over ABDM
   records: [
-    { id: 'ar1', title: 'OP consultation — Cardiology', facility: 'Manipal Hospital',  hiType: 'OPConsultation',     date: '12 Jun 2026', fresh: true },
-    { id: 'ar2', title: 'Lipid panel',                  facility: 'Dr. Lal PathLabs',  hiType: 'DiagnosticReport',   date: '10 Jun 2026', fresh: true, go: ['labDetail', { id: 'lipid' }] },
-    { id: 'ar3', title: 'Discharge summary',            facility: 'Aster CMI Hospital', hiType: 'DischargeSummary',  date: '02 Feb 2026' },
-    { id: 'ar4', title: 'Chest X-ray report',           facility: 'Aster CMI Hospital', hiType: 'DiagnosticReport',  date: '02 Feb 2026' },
-    { id: 'ar5', title: 'Prescription — Metformin',     facility: 'Apollo Clinic',      hiType: 'Prescription',      date: '18 Apr 2026' },
+    { id: 'ar1', title: 'OP consultation — Cardiology', facility: 'Lakeside Hospital',  hiType: 'OPConsultation',     date: '12 Jun 2026', fresh: true },
+    { id: 'ar2', title: 'Lipid panel',                  facility: 'Bluebird Labs',  hiType: 'DiagnosticReport',   date: '10 Jun 2026', fresh: true, go: ['labDetail', { id: 'lipid' }] },
+    { id: 'ar3', title: 'Discharge summary',            facility: 'Orchid Hospital', hiType: 'DischargeSummary',  date: '02 Feb 2026' },
+    { id: 'ar4', title: 'Chest X-ray report',           facility: 'Orchid Hospital', hiType: 'DiagnosticReport',  date: '02 Feb 2026' },
+    { id: 'ar5', title: 'Prescription — Metformin',     facility: 'Maple Clinic',      hiType: 'Prescription',      date: '18 Apr 2026' },
     { id: 'ar6', title: 'COVID-19 vaccination · CoWIN',   facility: 'Koramangala UPHC',   hiType: 'ImmunizationRecord', date: 'Sep 2025' },
   ],
   // Pending consent requests from Health Information Users (HIUs)
   requests: [
-    { id: 'q1', requester: 'Dr. Amita Rao', org: 'Manipal Hospital', kind: 'Doctor', tone: 'blue', initials: 'AR',
+    { id: 'q1', requester: 'Dr. Amita Rao', org: 'Lakeside Hospital', kind: 'Doctor', tone: 'blue', initials: 'AR',
       purpose: 'Care Management', hiTypes: ['OPConsultation', 'DiagnosticReport', 'Prescription'],
       from: '01 Jan 2026', to: '20 Jun 2026', expiry: '30 days', mode: 'View only', requestedOn: '2 h ago' },
-    { id: 'q2', requester: 'Star Health', org: 'Claim #CLM-4471', kind: 'Insurer', tone: 'amber', initials: 'SH',
+    { id: 'q2', requester: 'Sample Health', org: 'Claim #CLM-4471', kind: 'Insurer', tone: 'amber', initials: 'SH',
       purpose: 'Healthcare Payment', hiTypes: ['DischargeSummary', 'DiagnosticReport', 'Invoice'],
       from: '25 Jan 2026', to: '10 Feb 2026', expiry: '6 months', mode: 'View only', requestedOn: 'Yesterday' },
   ],
   // Active consent grants
   consents: [
-    { id: 'c1', grantedTo: 'Dr. Rina Desai', org: 'Apollo Clinic', kind: 'Doctor', tone: 'purple', initials: 'RD',
+    { id: 'c1', grantedTo: 'Dr. Rina Desai', org: 'Maple Clinic', kind: 'Doctor', tone: 'purple', initials: 'RD',
       purpose: 'Care Management', hiTypes: ['DiagnosticReport', 'Prescription'],
       from: '01 Mar 2026', to: '18 Apr 2026', grantedOn: '18 Apr 2026', expires: 'in 22 days', accesses: 3 },
-    { id: 'c2', grantedTo: 'Manipal Hospital', org: 'Cardiology dept.', kind: 'Hospital', tone: 'blue', initials: 'MH',
+    { id: 'c2', grantedTo: 'Lakeside Hospital', org: 'Cardiology dept.', kind: 'Hospital', tone: 'blue', initials: 'LH',
       purpose: 'Care Management', hiTypes: ['OPConsultation', 'DiagnosticReport', 'Prescription'],
       from: '01 Jan 2026', to: '12 Jun 2026', grantedOn: '12 Jun 2026', expires: 'in 5 months', accesses: 1 },
   ],
   // Expired / revoked / denied
   history: [
     { id: 'h1', grantedTo: 'MFC Nutrition', org: 'Diet plan hand-off', kind: 'App', tone: 'green', initials: 'MF', purpose: 'Self Requested', state: 'Revoked', on: '20 May 2026' },
-    { id: 'h2', grantedTo: 'Dr. Nadia Okafor', org: 'Oliva Skin Clinic', kind: 'Doctor', tone: 'amber', initials: 'NO', purpose: 'Care Management', state: 'Expired', on: '01 Apr 2026' },
-    { id: 'h3', grantedTo: 'Manipal Hospital ER', org: 'SOS · auto-granted', kind: 'Hospital', tone: 'red', initials: 'ER', purpose: 'Break the Glass', state: 'Expired', on: '18 Feb 2026' },
+    { id: 'h2', grantedTo: 'Dr. Nadia Okafor', org: 'Jasmine Skin Clinic', kind: 'Doctor', tone: 'amber', initials: 'NO', purpose: 'Care Management', state: 'Expired', on: '01 Apr 2026' },
+    { id: 'h3', grantedTo: 'Lakeside Hospital ER', org: 'SOS · auto-granted', kind: 'Hospital', tone: 'red', initials: 'ER', purpose: 'Break the Glass', state: 'Expired', on: '18 Feb 2026' },
   ],
   // ABDM / MeitY standard consent purposes
   purposes: ['Care Management', 'Break the Glass', 'Self Requested', 'Public Health', 'Healthcare Payment'],
@@ -397,7 +397,7 @@ const CAT_RECORDS = {
     ['Dr. Amita Rao', 'Primary physician', 'Notify', 'blue'],
   ],
   insurance: [
-    ['Star Health', 'Member · active', 'Active', 'green'],
+    ['Sample Health', 'Member · active', 'Active', 'green'],
     ['Policy number', 'SH-2291-4408', 'On file', 'blue'],
     ['Co-pay', '₹0 cashless · ₹300 OPD', 'Set', 'amber'],
   ],
@@ -430,35 +430,35 @@ const CAT_RECORDS = {
     ['Peanuts', 'Mild', 'Caution', 'blue'],
   ],
   labs: [
-    ['Lipid Panel', 'Dr. Lal PathLabs · 10 Jun', 'Normal', 'green', 'lab:lipid'],
-    ['A1c (HbA1c)', 'Dr. Lal PathLabs · pending', 'Pending', 'amber'],
-    ['Complete Blood Count', 'Manipal Hospital · 02 Apr', 'Normal', 'green'],
-    ['Urinalysis', 'Metropolis Labs · 18 Mar', 'Normal', 'green'],
-    ['Vitamin D', 'Metropolis Labs · 18 Mar', 'Low', 'red'],
+    ['Lipid Panel', 'Bluebird Labs · 10 Jun', 'Normal', 'green', 'lab:lipid'],
+    ['A1c (HbA1c)', 'Bluebird Labs · pending', 'Pending', 'amber'],
+    ['Complete Blood Count', 'Lakeside Hospital · 02 Apr', 'Normal', 'green'],
+    ['Urinalysis', 'Cedar Labs · 18 Mar', 'Normal', 'green'],
+    ['Vitamin D', 'Cedar Labs · 18 Mar', 'Low', 'red'],
   ],
   imaging: [
-    ['Chest X-ray', 'Manipal Hospital · Apr 2026', 'Clear', 'green'],
+    ['Chest X-ray', 'Lakeside Hospital · Apr 2026', 'Clear', 'green'],
     ['Knee MRI', 'HealthScan · Apr 2026', 'Reviewed', 'blue'],
-    ['Abdominal US', 'Manipal Hospital · Jan 2026', 'Normal', 'green'],
+    ['Abdominal US', 'Lakeside Hospital · Jan 2026', 'Normal', 'green'],
   ],
   biopsy: [
-    ['Skin biopsy', 'SRL Diagnostics · Mar 2026', 'Benign', 'green'],
-    ['Colon polyp', 'Manipal Hospital · 2025', 'Benign', 'green'],
-    ['Cytology smear', 'Metropolis Labs · 2025', 'Normal', 'blue'],
+    ['Skin biopsy', 'Cedar Diagnostics · Mar 2026', 'Benign', 'green'],
+    ['Colon polyp', 'Lakeside Hospital · 2025', 'Benign', 'green'],
+    ['Cytology smear', 'Cedar Labs · 2025', 'Normal', 'blue'],
   ],
   intake: [
-    ['ER admission', 'Manipal Hospital · Feb 2026', 'On file', 'blue'],
-    ['Pre-op intake', 'Fortis Surgical · Apr 2026', 'On file', 'green'],
-    ['Observation intake', 'Manipal Hospital · 2025', 'On file', 'gray'],
+    ['ER admission', 'Lakeside Hospital · Feb 2026', 'On file', 'blue'],
+    ['Pre-op intake', 'Hilltop Surgical · Apr 2026', 'On file', 'green'],
+    ['Observation intake', 'Lakeside Hospital · 2025', 'On file', 'gray'],
   ],
   surgical: [
-    ['Arthroscopy — R knee', 'Fortis Surgical · Apr 2026', 'Report', 'red'],
+    ['Arthroscopy — R knee', 'Hilltop Surgical · Apr 2026', 'Report', 'red'],
     ['Anesthesia record', 'Dr. Lin · Apr 2026', 'Report', 'blue'],
   ],
   discharge: [
-    ['ER discharge', 'Manipal Hospital · Feb 2026', 'Summary', 'blue'],
-    ['Post-op discharge', 'Fortis Surgical · Apr 2026', 'Summary', 'green'],
-    ['Observation stay', 'Manipal Hospital · 2025', 'Summary', 'gray'],
+    ['ER discharge', 'Lakeside Hospital · Feb 2026', 'Summary', 'blue'],
+    ['Post-op discharge', 'Hilltop Surgical · Apr 2026', 'Summary', 'green'],
+    ['Observation stay', 'Lakeside Hospital · 2025', 'Summary', 'gray'],
   ],
   mental: [
     ['Therapy progress', 'Dr. Cole · May 2026', 'Notes', 'purple'],
@@ -476,7 +476,7 @@ const CAT_RECORDS = {
     ['Glasses prescription', 'VisionOne · Feb 2026', 'On file', 'amber'],
   ],
   consent: [
-    ['Surgery consent', 'Fortis Surgical · Apr 2026', 'Signed', 'green'],
+    ['Surgery consent', 'Hilltop Surgical · Apr 2026', 'Signed', 'green'],
     ['Telehealth consent', 'EMD · 2025', 'Signed', 'blue'],
     ['Data-sharing consent', 'EMD · 2026', 'Signed', 'purple'],
   ],
@@ -522,8 +522,8 @@ const VITALS = {
 
 // ── SOS incident history ───────────────────────────────────────────────────
 const INCIDENTS = [
-  { id: 'inc1', sim: true, kind: 'SOS response', detailTitle: 'Simulated SOS response', icon: 'truck-front-fill', tone: 'red', when: '18 Feb · 6:42 PM', status: 'Resolved', responder: 'EMS-04 · Manipal Hospital', outcome: 'Transported to Manipal ER · discharged the same evening.',
-    timeline: [['6:42 PM', 'SOS held — dispatch requested'], ['6:43 PM', 'EMS-04 assigned · 3 contacts notified'], ['6:44 PM', 'ABHA Break-the-Glass granted · 24h'], ['6:51 PM', 'Ambulance arrived at your location'], ['7:24 PM', 'Admitted to Manipal ER'], ['9:10 PM', 'Resolved — discharged']],
+  { id: 'inc1', sim: true, kind: 'SOS response', detailTitle: 'Simulated SOS response', icon: 'truck-front-fill', tone: 'red', when: '18 Feb · 6:42 PM', status: 'Resolved', responder: 'EMS-04 · Lakeside Hospital', outcome: 'Transported to Lakeside ER · discharged the same evening.',
+    timeline: [['6:42 PM', 'SOS held — dispatch requested'], ['6:43 PM', 'EMS-04 assigned · 3 contacts notified'], ['6:44 PM', 'ABHA Break-the-Glass granted · 24h'], ['6:51 PM', 'Ambulance arrived at your location'], ['7:24 PM', 'Admitted to Lakeside ER'], ['9:10 PM', 'Resolved — discharged']],
     shared: ['Live location', 'Medical ID', 'Emergency contacts', 'ABHA critical records'] },
   { id: 'inc2', sim: true, kind: 'Test alert', icon: 'check2', tone: 'green', when: 'Sat · 9:14 PM', status: 'Resolved', responder: 'Drill — services not dispatched', outcome: 'Everything checked out. All 3 contacts received and acknowledged the test.',
     timeline: [['9:14 PM', 'Test alert started'], ['9:14 PM', 'Contacts notified — marked as drill'], ['9:16 PM', 'Aanya acknowledged'], ['9:18 PM', 'Test closed']],
@@ -535,11 +535,11 @@ const INCIDENTS = [
 
 // ── Insurance claims ───────────────────────────────────────────────────────
 const CLAIMS = [
-  { id: 'clm1', title: 'Cashless — knee arthroscopy', org: 'Fortis Surgical', amount: '₹1,84,000', status: 'Approved', tone: 'green', date: 'Apr 2026', ref: 'CLM-4471',
-    steps: [['Pre-authorisation requested', '2 Apr'], ['Approved by Star Health', '3 Apr'], ['Settled directly with hospital', '20 Apr']] },
-  { id: 'clm2', title: 'Reimbursement — lab tests', org: 'Dr. Lal PathLabs', amount: '₹4,850', status: 'Processing', tone: 'amber', date: 'May 2026', ref: 'CLM-4512',
+  { id: 'clm1', title: 'Cashless — knee arthroscopy', org: 'Hilltop Surgical', amount: '₹1,84,000', status: 'Approved', tone: 'green', date: 'Apr 2026', ref: 'CLM-4471',
+    steps: [['Pre-authorisation requested', '2 Apr'], ['Approved by Sample Health', '3 Apr'], ['Settled directly with hospital', '20 Apr']] },
+  { id: 'clm2', title: 'Reimbursement — lab tests', org: 'Bluebird Labs', amount: '₹4,850', status: 'Processing', tone: 'amber', date: 'May 2026', ref: 'CLM-4512',
     steps: [['Claim submitted with invoices', '14 May'], ['Documents verified', '16 May'], ['Payout under review', 'In progress']] },
-  { id: 'clm3', title: 'OPD claim — consultation', org: 'Apollo Clinic', amount: '₹600', status: 'Action needed', tone: 'red', date: 'May 2026', ref: 'CLM-4520',
+  { id: 'clm3', title: 'OPD claim — consultation', org: 'Maple Clinic', amount: '₹600', status: 'Action needed', tone: 'red', date: 'May 2026', ref: 'CLM-4520',
     steps: [['Claim submitted', '21 May'], ['Insurer asked for the doctor’s prescription', '23 May'], ['Upload pending — from you', 'Waiting']] },
 ];
 
@@ -570,22 +570,22 @@ const FAQS = [
 
 // ── Record access log (who saw what) ──────────────────────────────────────
 const ACCESS_LOG = [
-  { who: 'Dr. Amita Rao', org: 'Manipal Hospital · Cardiology', what: 'Viewed lipid panel + 2 records', when: 'Yesterday · 4:12 PM', via: 'ABHA consent', tone: 'blue', initials: 'AR' },
-  { who: 'Star Health', org: 'Claim CLM-4471', what: 'Viewed discharge summary', when: '20 May · 11:02 AM', via: 'ABHA consent', tone: 'amber', initials: 'SH' },
+  { who: 'Dr. Amita Rao', org: 'Lakeside Hospital · Cardiology', what: 'Viewed lipid panel + 2 records', when: 'Yesterday · 4:12 PM', via: 'ABHA consent', tone: 'blue', initials: 'AR' },
+  { who: 'Sample Health', org: 'Claim CLM-4471', what: 'Viewed discharge summary', when: '20 May · 11:02 AM', via: 'ABHA consent', tone: 'amber', initials: 'SH' },
   { who: 'You', org: 'This device · Bengaluru', what: 'Exported vault backup', when: '20 May · 9:00 AM', via: 'In-app', tone: 'green', initials: 'AP' },
-  { who: 'Manipal Hospital ER', org: 'Emergency team', what: 'Viewed critical records', when: '18 Feb · 6:44 PM', via: 'Break the Glass', tone: 'red', initials: 'ER' },
+  { who: 'Lakeside Hospital ER', org: 'Emergency team', what: 'Viewed critical records', when: '18 Feb · 6:44 PM', via: 'Break the Glass', tone: 'red', initials: 'ER' },
 ];
 
 // ── Unified activity feed ──────────────────────────────────────────────────
 const ACTIVITY = [
-  { icon: 'clipboard2-pulse-fill', tone: 'blue', title: "Lipid panel uploaded & OCR'd", sub: 'Dr. Lal PathLabs', when: 'Today · 9:02 AM', go: ['labDetail', { id: 'lipid' }] },
+  { icon: 'clipboard2-pulse-fill', tone: 'blue', title: "Lipid panel uploaded & OCR'd", sub: 'Bluebird Labs', when: 'Today · 9:02 AM', go: ['labDetail', { id: 'lipid' }] },
   { icon: 'share-fill', tone: 'green', title: 'Records shared with Dr. Rao', sub: 'Cardiology · expires in 7 days', when: 'Yesterday · 4:10 PM', go: ['accessLog', {}] },
-  { icon: 'capsule', tone: 'purple', title: 'Metformin refill requested', sub: '60 tablets · Apollo Pharmacy', when: 'Yesterday · 9:30 AM', go: ['orderTrack', { id: 'ord1' }] },
+  { icon: 'capsule', tone: 'purple', title: 'Metformin refill requested', sub: '60 tablets · Maple Pharmacy', when: 'Yesterday · 9:30 AM', go: ['orderTrack', { id: 'ord1' }] },
   { icon: 'calendar-check-fill', tone: 'blue', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon · 2:22 PM', go: ['apptDetail', { id: 1 }] },
   { icon: 'check2', tone: 'green', title: 'SOS test alert — resolved', sub: 'Drill · contacts acknowledged', when: 'Sat · 9:14 PM', go: ['incidentDetail', { id: 'inc2' }] },
   { icon: 'shield-fill-check', tone: 'amber', title: 'Vault backed up', sub: '286 records encrypted & synced', when: '20 May', go: null },
   { icon: 'activity', tone: 'red', title: 'BP logged — 124/79', sub: 'Within your target range', when: '19 May · 8:05 AM', go: ['vitalDetail', { metric: 'bp' }] },
-  { icon: 'file-earmark-medical-fill', tone: 'green', title: 'Discharge summary fetched', sub: 'Aster CMI · via ABHA', when: '02 Feb', go: ['abhaRecords', {}] },
+  { icon: 'file-earmark-medical-fill', tone: 'green', title: 'Discharge summary fetched', sub: 'Orchid Hospital · via ABHA', when: '02 Feb', go: ['abhaRecords', {}] },
 ];
 
 // ── Organ → consult specialty ──────────────────────────────────────────────
@@ -594,7 +594,7 @@ const ORGAN_SPEC = { heart: 'Cardiology', lungs: 'Pulmonology', brain: 'Neurolog
 // ── Doctors by specialty (real entries + deterministic fill) ───────────────
 const SPEC_ALIAS = { 'Cardiology': 'Cardiologist', 'General medicine': 'General Physician', 'Pediatrics': 'Pediatrician', 'Dermatology': 'Dermatologist', 'Endocrinology': 'Internal Medicine' };
 const GEN_NAMES = ['Dr. Kavya Menon', 'Dr. Arjun Bhat', 'Dr. Sneha Kulkarni', 'Dr. Vikram Shetty', 'Dr. Ananya Krishnan', 'Dr. Rohan Gupta', 'Dr. Meera Nambiar', 'Dr. Farhan Ali', 'Dr. Priya Nair', 'Dr. Sanjay Kumar', 'Dr. Divya Reddy', 'Dr. Karthik Rao'];
-const GEN_HOSPS = ['Manipal Hospital', 'Apollo Clinic', 'Fortis Hospital', 'Aster CMI', 'Sakra World', 'Narayana Health'];
+const GEN_HOSPS = ['Lakeside Hospital', 'Maple Clinic', 'Hilltop Hospital', 'Orchid Hospital', 'Greenfield Hospital', 'Riverbend Hospital'];
 const GEN_TONES = ['blue', 'purple', 'green', 'red', 'amber', 'teal'];
 const SPEC_ROLE = { 'General medicine': 'General Physician', 'Dentistry': 'Dentist', 'Dermatology': 'Dermatologist', 'Pediatrics': 'Pediatrician', 'Cardiology': 'Cardiologist', 'Orthopedics': 'Orthopaedic Surgeon', 'ENT': 'ENT Specialist', 'Ophthalmology': 'Ophthalmologist', 'Psychiatry': 'Psychiatrist', 'Gastroenterology': 'Gastroenterologist', 'Pulmonology': 'Pulmonologist', 'Neurology': 'Neurologist', 'Endocrinology': 'Endocrinologist', 'Nutrition': 'Nutritionist', 'Physiotherapy': 'Physiotherapist', 'General surgery': 'General Surgeon', 'Nephrology': 'Nephrologist', 'Allergy': 'Allergist', 'Rheumatology': 'Rheumatologist', 'Hepatology': 'Hepatologist', 'Oncology': 'Oncologist', 'Hematology': 'Haematologist', 'Immunology': 'Immunologist', 'Radiology': 'Radiologist', 'Pathology': 'Pathologist', 'Anaesthesiology': 'Anaesthesiologist', 'Vascular': 'Vascular Surgeon', 'Neurosurgery': 'Neurosurgeon', 'Speech therapy': 'Speech Therapist', 'Geriatrics': 'Geriatrician', 'Emergency': 'Emergency Physician', 'Pharmacy': 'Clinical Pharmacist' };
 function docsForSpec(label) {
@@ -618,10 +618,10 @@ function docsForSpec(label) {
 
 // ── Pharmacy ───────────────────────────────────────────────────────────────
 const PHARMACIES = [
-  { id: 'apollo',   name: 'Apollo Pharmacy',  branch: 'Koramangala 4th Block', distance: '0.8 km', eta: '45 min',      rating: '4.6', priceFactor: 1.00, tone: 'green',  badge: 'Fastest',    delivery: true, pickup: true },
-  { id: 'medplus',  name: 'MedPlus',          branch: '80 Feet Road',          distance: '1.2 km', eta: '1.5 h',       rating: '4.4', priceFactor: 0.92, tone: 'blue',   badge: 'Best price', delivery: true, pickup: true },
-  { id: 'tata1mg',  name: 'Tata 1mg',         branch: 'Delivery only',         distance: null,     eta: 'Tomorrow AM', rating: '4.5', priceFactor: 0.88, tone: 'amber',  badge: null,         delivery: true, pickup: false },
-  { id: 'wellness', name: 'Wellness Forever', branch: 'Jyoti Nivas College Rd', distance: '2.1 km', eta: '2 h',        rating: '4.3', priceFactor: 1.05, tone: 'purple', badge: 'Open 24/7',  delivery: true, pickup: true },
+  { id: 'maple',   name: 'Maple Pharmacy',  branch: 'Koramangala 4th Block', distance: '0.8 km', eta: '45 min',      rating: '4.6', priceFactor: 1.00, tone: 'green',  badge: 'Fastest',    delivery: true, pickup: true },
+  { id: 'banyan',  name: 'Banyan Pharmacy',          branch: '80 Feet Road',          distance: '1.2 km', eta: '1.5 h',       rating: '4.4', priceFactor: 0.92, tone: 'blue',   badge: 'Best price', delivery: true, pickup: true },
+  { id: 'online',  name: 'Sample Online',         branch: 'Delivery only',         distance: null,     eta: 'Tomorrow AM', rating: '4.5', priceFactor: 0.88, tone: 'amber',  badge: null,         delivery: true, pickup: false },
+  { id: 'neem', name: 'Neem Pharmacy', branch: 'Jyoti Nivas College Rd', distance: '2.1 km', eta: '2 h',        rating: '4.3', priceFactor: 1.05, tone: 'purple', badge: 'Open 24/7',  delivery: true, pickup: true },
 ];
 // Refill-pack price per medication id (full qty pack)
 const MED_PRICES = { 1: 42, 2: 96, 3: 88, 4: 310, 5: 420, 6: 890, 7: 145, 8: 260, 9: 180 };
@@ -634,10 +634,10 @@ const GENERICS = {
   6: { name: 'Glargine biosimilar 20 U',      maker: 'Biocon · doctor-approved',    price: 640 },
 };
 const ORDERS = [
-  { id: 'ord1', pharmacy: 'Apollo Pharmacy', branch: 'Koramangala 4th Block', status: 'Out for delivery', stage: 3, eta: 'Arriving ~7:40 PM', placed: 'Today · 5:12 PM', total: '₹222', tone: 'green', active: true, partner: 'Ravi K', vehicle: 'Bike · KA 05 MJ 4412', otp: '4471',
+  { id: 'ord1', pharmacy: 'Maple Pharmacy', branch: 'Koramangala 4th Block', status: 'Out for delivery', stage: 3, eta: 'Arriving ~7:40 PM', placed: 'Today · 5:12 PM', total: '₹222', tone: 'green', active: true, partner: 'Ravi K', vehicle: 'Bike · KA 05 MJ 4412', otp: '4471',
     items: [['Metformin 500 mg', '60 tablets', '₹42'], ['Vitamin D3 2000 IU', '60 capsules', '₹180']],
     steps: [['Order placed', '5:12 PM'], ['Prescription verified', '5:20 PM'], ['Packed at store', '6:05 PM'], ['Out for delivery', '6:48 PM'], ['Delivered', '—']] },
-  { id: 'ord0', pharmacy: 'MedPlus', branch: '80 Feet Road', status: 'Delivered', stage: 5, eta: 'Delivered 02 May · 1:02 PM', placed: '02 May · 11:04 AM', total: '₹96', tone: 'gray', active: false, partner: 'Suresh M', vehicle: 'Bike', otp: '—',
+  { id: 'ord0', pharmacy: 'Banyan Pharmacy', branch: '80 Feet Road', status: 'Delivered', stage: 5, eta: 'Delivered 02 May · 1:02 PM', placed: '02 May · 11:04 AM', total: '₹96', tone: 'gray', active: false, partner: 'Suresh M', vehicle: 'Bike', otp: '—',
     items: [['Omeprazole 20 mg', '30 capsules', '₹96']],
     steps: [['Order placed', '11:04 AM'], ['Prescription verified', '11:10 AM'], ['Packed at store', '11:40 AM'], ['Out for delivery', '12:15 PM'], ['Delivered', '1:02 PM']] },
 ];
@@ -666,7 +666,7 @@ const COMPLIANCE = [
   { id: 'nhcx', region: 'india', name: 'NHCX', full: 'National Health Claims Exchange · NHA + IRDAI', status: 'Connected', tone: 'amber', icon: 'receipt',
     sub: 'Insurance claims',
     means: 'Cashless pre-auths and reimbursements are exchanged with your insurer over NHCX — one standard pipe instead of hospital-by-hospital paperwork, so claims settle faster.',
-    points: ['Standardised e-claims with Star Health', 'Live status from insurer to app', 'Paperless pre-authorisation'],
+    points: ['Standardised e-claims with Sample Health', 'Live status from insurer to app', 'Paperless pre-authorisation'],
     go: ['claims', {}], goLabel: 'Track claims' },
   { id: 'cdsco', region: 'india', name: 'Pharmacy rules', full: 'Drugs and Cosmetics Act · Schedule H/H1', status: 'Compliant', tone: 'red', icon: 'capsule',
     sub: 'Licensed · verified Rx',

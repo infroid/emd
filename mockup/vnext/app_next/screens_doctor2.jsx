@@ -156,7 +156,7 @@ function ScreenPayment({ nav, params }) {
         <div className="card-soft" style={{ marginBottom: 14 }}>
           <div className="kv"><span className="k">Consultation fee</span><span className="v">₹{fee.toLocaleString('en-IN')}</span></div>
           <div className="kv"><span className="k">Platform fee · incl. 18% GST</span><span className="v">₹{platform}</span></div>
-          <div className="kv benefit"><span className="k">Star Health OPD benefit</span><span className="v">− ₹{discount}</span></div>
+          <div className="kv benefit"><span className="k">Sample Health OPD benefit</span><span className="v">− ₹{discount}</span></div>
           <div className="kv" style={{ borderTop: '1px solid var(--border-1)', paddingTop: 10, marginTop: 4 }}>
             <span className="k" style={{ color: 'var(--fg-1)', fontWeight: 700 }}>Total</span>
             <span className="v" style={{ fontSize: 17, fontFamily: 'var(--font-display)', fontWeight: 800 }}>₹{total.toLocaleString('en-IN')}</span>

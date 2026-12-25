@@ -127,7 +127,7 @@ const hand = svg.querySelector('[data-part="pointer"]');
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const NAME = ["Solo clinic", "Clinic", "Hospital", "Chain"];
 let tier = 0, turn = 0, out = TIER.map((t, i) => t === 1 ? OPEN[Math.floor(i / COLS)] : 0), shown = out.map((v, i) => v + (TIER[i] === 1 ? 1000 : 0));
-let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idle = 0;
+let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false;
 function draw() {
   boxes.forEach((el, i) => { const on = TIER[i] <= tier + 1, key = Math.round(out[i] * 10) / 10 + (on ? 1000 : 0); if (key !== shown[i]) { shown[i] = key; el.innerHTML = drawer(i, out[i], on); } });
   hand.setAttribute("d", pointer(turn));
@@ -146,7 +146,7 @@ function tick(now) {
   frame = visible && (touring || moving) ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const pick = (t) => { tier = Math.min(3, Math.max(0, t)); touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; clock = tier * 2.4; run(); }, 4200); run(); };
+const pick = (t) => { tier = Math.min(3, Math.max(0, t)); touring = false; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); const t = Math.min(3, Math.max(0, Math.floor(((e.clientX - b.left) / b.width - 0.1) / 0.8 * 4))); if (t !== tier || touring) pick(t); });
 stage.addEventListener("keydown", (e) => { const t = { ArrowRight: tier + 1, ArrowUp: tier + 1, ArrowLeft: tier - 1, ArrowDown: tier - 1, Home: 0, End: 3 }[e.key]; if (t === undefined) return; e.preventDefault(); pick(t); });
@@ -154,7 +154,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "One cabinet, sixteen drawers", hint: "Hover or arrow keys: pick the customer size", readout: "Solo clinic · 9 of 16 drawers open",
+  fig: "Fig 1", title: "One cabinet, sixteen drawers", hint: "Hover, tap or arrow keys: pick the customer size", readout: "Solo clinic · 9 of 16 drawers open",
   keys: [{ mark: "lit", label: "Open drawers: the projects this customer uses" }, { mark: "raised", label: "Closed drawers: built in, switched off" }, { mark: "flat", label: "One frame: one login, one record, one API" }],
   caption: "Every customer gets the same cabinet. A solo clinic opens 9 drawers, some with only a few files in them. A chain opens all 16. Growing means opening a drawer, not moving to a new cabinet.",
   stage: `role="slider" aria-label="Customer size: arrow keys move from solo clinic to chain" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Solo clinic, 9 of 16 drawers open"`,

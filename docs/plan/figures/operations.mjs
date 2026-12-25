@@ -240,7 +240,7 @@ const pour = (g, T, z0, z1) => { const b = box(T, z0, z1); g.top.setAttribute("d
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const MIN = 30, MAX = 60, USE = 4.6, FILL = 17;
 let set = 40, shown = 40, n = 38, lift = 0, rate = 0, open = false, supply = 133, head = SPOUT, foot = SPOUT;
-let up = 0, spin = 0, touring = !still.matches, visible = false, frame = 0, last = 0, idle = 0, age = 0, drop = 0;
+let up = 0, spin = 0, touring = !still.matches, visible = false, frame = 0, last = 0, age = 0, drop = 0, done = false;
 const plan = [40, 52, 32]; let turn = 0, said = "";
 const state = () => open ? "refilling" : tailZ(n) - tailZ(shown) > 0.02 ? "order raised" : "enough";
 function draw() {
@@ -266,7 +266,7 @@ function step(dt) {
   n = Math.min(80, Math.max(12, n - USE * dt + (wet ? FILL * dt : 0)));
   const push = tailZ(n) - tailZ(shown);
   if (!open && push >= TRIP) open = true;
-  if (open && n >= FULL - 0.4) { open = false; if (touring) { turn++; set = plan[turn % plan.length]; } }
+  if (open && n >= FULL - 0.4) { open = false; if (touring) { turn++; set = plan[turn % plan.length]; } else done = true; }
   const cap = tailZ(n) - tailZ(NEAR_FULL) + LIFT;
   const want = open ? Math.min(LIFT, cap) : Math.max(0, push);
   rate += ((want - lift) * 420 - rate * 34) * dt; lift += rate * dt;
@@ -289,10 +289,11 @@ function tick(now) {
   const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60; last = now;
   for (let i = 0; i < 5; i++) step(dt / 5);
   draw();
-  frame = visible ? requestAnimationFrame(tick) : 0;
+  // after a choice: one full refill, then rest
+  frame = visible && !(done && lift < 0.02 && up < 0.02 && head <= lev(n) + 0.1) ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (still.matches) { rest(); return; } if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const go = (v) => { set = Math.min(MAX, Math.max(MIN, Math.round(v))); touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; }, 4200); run(); };
+const go = (v) => { set = Math.min(MAX, Math.max(MIN, Math.round(v))); touring = done = false; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); go(MIN + (MAX - MIN) * Math.min(1, Math.max(0, ((e.clientX - b.left) / b.width - 0.12) / 0.76))); });
 stage.addEventListener("keydown", (e) => { const v = { ArrowRight: set + 2, ArrowUp: set + 2, ArrowLeft: set - 2, ArrowDown: set - 2, PageUp: set + 10, PageDown: set - 10, Home: MIN, End: MAX }[e.key]; if (v === undefined) return; e.preventDefault(); go(v); });
@@ -300,7 +301,7 @@ n = 38; lift = tailZ(38) - tailZ(40); up = Math.PI / 2; head = foot = lev(n); dr
 `;
 
 export default {
-  fig: "Fig 1", title: "Reorder machine", hint: "Hover or arrow keys: move the reorder level", readout: "gloves 38 boxes · reorder at 40 · order raised",
+  fig: "Fig 1", title: "Reorder machine", hint: "Hover, tap or arrow keys: move the reorder level", readout: "gloves 38 boxes · reorder at 40 · order raised",
   keys: [{ mark: "lit", label: "Stock on the shelf, its float, and the reorder collar you can move" }, { mark: "raised", label: "Rod, order flag and gate: the purchase order" }, { mark: "flat", label: "Raised tank: the supplier. Tap: the ward using stock" }],
   caption: "The float follows the stock. As it sinks, the forked tail of its arm climbs the rod. At the reorder level the tail meets the collar, lifts the rod and tips the order flag. The ward keeps using stock while the order is on its way, so the gate opens a little later: that gap is the supplier's lead time. A second collar shuts the gate when the store is full, so nobody orders twice.",
   stage: `role="slider" aria-label="Reorder machine: arrow keys move the reorder level" aria-valuemin="30" aria-valuemax="60" aria-valuenow="40" aria-valuetext="Reorder at 40 boxes, order raised"`,

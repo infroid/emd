@@ -190,7 +190,7 @@ const vcoil = ${vcoil.toString()};
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const SAY = ["3 flags open · signing locked", "2 flags open · signing locked", "1 flag open · signing locked", "0 flags · doctor signs", "signed · sent to patient"];
 let stop = 0, x = 0, marked = false, ram = { at: PIN_UP, rate: 0 }, pin = [PIN_UP, PIN_UP, PIN_UP];
-let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idle = 0;
+let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false;
 const ease = (a, b, dt, t) => still.matches ? b : (Math.abs(b - a) < 0.02 ? b : a + (b - a) * (1 - Math.exp(-dt / t)));
 function draw() {
   tray.setAttribute("transform", translateAlong(P, [x, 0, 0]));
@@ -225,7 +225,7 @@ function tick(now) {
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const go = (n) => { n = Math.min(4, Math.max(0, n)); if (n === 4 && !marked && !still.matches) n = stop < 3 ? 3 : n; stop = n; touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; clock = stop * 1.7; run(); }, 4200); run(); };
+const go = (n) => { n = Math.min(4, Math.max(0, n)); if (n === 4 && !marked && !still.matches) n = stop < 3 ? 3 : n; stop = n; touring = false; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); const n = Math.min(4, Math.max(0, Math.floor(((e.clientX - b.left) / b.width - 0.1) / 0.8 * 5))); if (n !== stop || touring) go(n); });
 stage.addEventListener("keydown", (e) => { const n = { ArrowRight: stop + 1, ArrowUp: stop + 1, ArrowLeft: stop - 1, ArrowDown: stop - 1, Home: 0, End: 4 }[e.key]; if (n === undefined) return; e.preventDefault(); go(n); });
@@ -233,7 +233,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Signing press", hint: "Hover or arrow keys: clear the flags", readout: "3 flags open · signing locked",
+  fig: "Fig 1", title: "Signing press", hint: "Hover, tap or arrow keys: clear the flags", readout: "3 flags open · signing locked",
   keys: [{ mark: "lit", label: "Press and stamp: the doctor's signature" }, { mark: "raised", label: "Three pins: allergy, dose, unclear word" }, { mark: "flat", label: "Tray: the draft, then the way out to the patient" }],
   caption: "Each open flag is a pin that holds the press up. The doctor clears a flag and its pin sinks. The stamp reaches the sheet only when no pin is left, and the tray leaves only with a stamped sheet, so an unsigned prescription cannot reach a patient.",
   stage: `role="slider" aria-label="Signing press: arrow keys clear the flags one by one, then sign and send" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="3 flags open, signing locked"`,

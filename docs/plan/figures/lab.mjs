@@ -247,7 +247,7 @@ const homes = { bb: part("bodies-back"), bf: part("bodies-front"), cb: part("cap
 const discEl = part("disc"), marks = part("marks"), beam = part("beam"), ray = part("ray"), push = part("plunger"), sheetEl = part("sheet"), keyEls = [part("key0"), part("key1")];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let stop = 0, angle = SCAN, spin = 0, full = true, x = RT, rate = 0, lift = [0, 0], turn = [0, 0], paper = 0, tip = 43;
-let frame = 0, last = 0, clock = 0, dwell = 0, touring = !still.matches, visible = false, idle = 0, order = "", shown = {};
+let frame = 0, last = 0, clock = 0, dwell = 0, touring = !still.matches, visible = false, order = "", shown = {};
 const mod = (a) => ((a % 360) + 360) % 360;
 const near = (a, b) => { const d = mod(a - b); return Math.min(d, 360 - d); };
 const ease = (a, b, dt, t) => still.matches ? b : (Math.abs(b - a) < 0.004 ? b : a + (b - a) * (1 - Math.exp(-dt / t)));
@@ -313,7 +313,7 @@ function tick(now) {
   frame = visible && !rest && !still.matches ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const go = (n) => { n = Math.min(4, Math.max(0, n)); if (n !== stop) dwell = 0; stop = n; touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; run(); }, 4200); run(); };
+const go = (n) => { n = Math.min(4, Math.max(0, n)); if (n !== stop) dwell = 0; stop = n; touring = false; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); const n = Math.min(4, Math.max(0, Math.floor(((e.clientX - b.left) / b.width - 0.1) / 0.8 * 5))); if (n !== stop || touring) go(n); });
 stage.addEventListener("keydown", (e) => { const n = { ArrowRight: stop + 1, ArrowUp: stop + 1, ArrowLeft: stop - 1, ArrowDown: stop - 1, Home: 0, End: 4 }[e.key]; if (n === undefined) return; e.preventDefault(); go(n); });
@@ -321,7 +321,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Two-key carousel", hint: "Hover or arrow keys: turn the keys", readout: "scanned · barcode matches the order",
+  fig: "Fig 1", title: "Two-key carousel", hint: "Hover, tap or arrow keys: turn the keys", readout: "scanned · barcode matches the order",
   keys: [{ mark: "lit", label: "The sample you follow, then its report" }, { mark: "raised", label: "Two keys and two shutters: technician, pathologist" }, { mark: "flat", label: "Rails: the only way to the report cabinet" }],
   caption: "Every tube is scanned before it moves on. At the gate each check lifts one shutter. With one shutter down the tube stays in the rack and rides round again. With both up it leaves, and only then does a report come out, so an unchecked result cannot reach a patient.",
   stage: `role="slider" aria-label="Sample carousel: arrow keys move one sample through scan, technician check, waiting, pathologist check and release" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="scanned, barcode matches the order"`,

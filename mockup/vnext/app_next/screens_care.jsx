@@ -160,10 +160,10 @@ const SA = {
     endsAt: new Date('2026-08-31T23:59:00'),
     since: 'Shared 12 Jun 2026',
     records: [
-      ['Lipid profile', 'Apollo Diagnostics · 12 Jun 2026'],
+      ['Lipid profile', 'Maple Diagnostics · 12 Jun 2026'],
       ['Dental X-ray (OPG)', 'Smile Dental Care · 02 Jun 2026'],
-      ['Complete blood count', 'Apollo Diagnostics · 28 Mar 2026'],
-      ['Discharge summary', 'Fortis Hospital · 14 Jan 2026'],
+      ['Complete blood count', 'Maple Diagnostics · 28 Mar 2026'],
+      ['Discharge summary', 'Hilltop Hospital · 14 Jan 2026'],
     ],
     meds: [
       ['Cetirizine 10 mg', 'As needed · evening'],
@@ -175,7 +175,7 @@ const SA = {
   consent: {
     patient: 'Meera Patel', first: 'Meera', initials: 'MP', tone: 'green',
     authorisedBy: 'Authorised by Aarav as nominee on Meera’s behalf',
-    recipient: 'Apollo Hospital · Verified HIU',
+    recipient: 'Maple Hospital · Verified HIU',
     requester: 'Dr. Neha Sharma',
     purpose: 'Emergency care',
     scope: 'Allergies, current medications, conditions and emergency summary',
@@ -333,7 +333,7 @@ function ScreenClaims({ nav }) {
             <section className="gl-card" style={{ marginBottom: 14 }} aria-label="Claims this policy year">
               <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 10 }}>
                 <div><span className="gl-cap">Claimed · this year</span><div className="gl-num" style={{ fontSize: 28, marginTop: 4 }}>₹{total.toLocaleString('en-IN')}</div></div>
-                <span className="gl-cap">Star Health · NHCX</span>
+                <span className="gl-cap">Sample Health · NHCX</span>
               </div>
               <div style={{ margin: '12px 0 10px' }}><GSeg h={10} parts={CLAIMS.map(c => ({ v: Math.max(amt(c), total * .03), color: col[c.tone] || 'var(--fg-muted)' }))} label={CLAIMS.map(c => `${c.title}: ${c.amount}, ${c.status}`).join('; ')} /></div>
               <div className="gl-legend-row">
@@ -373,7 +373,7 @@ function ScreenClaims({ nav }) {
               </div>
             ))}
           </div>
-          <p className="muted" style={{ fontSize: 11.5, margin: '12px 0 0', lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: 5 }}><I name="patch-check-fill" style={{ color: 'var(--emd-success)', marginTop: 2 }} />Exchanged with Star Health over NHCX — the national claims rails.</p>
+          <p className="muted" style={{ fontSize: 11.5, margin: '12px 0 0', lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: 5 }}><I name="patch-check-fill" style={{ color: 'var(--emd-success)', marginTop: 2 }} />Exchanged with Sample Health over NHCX — the national claims rails.</p>
           {openClaim.tone === 'red' && (
             <React.Fragment>
               <div className="spacer-12" />
@@ -386,7 +386,7 @@ function ScreenClaims({ nav }) {
       {newOpen && (
         <BottomSheet title="Start a new claim" sub="Pick how you paid — we prefill everything from your records." onClose={() => setNewOpen(false)}>
           <div className="stack-10">
-            <button className="method-card" onClick={() => { setNewOpen(false); nav.toast('Pre-auth request started with Star Health', 'send-check-fill'); }}>
+            <button className="method-card" onClick={() => { setNewOpen(false); nav.toast('Pre-auth request started with Sample Health', 'send-check-fill'); }}>
               <span className="ico tone-green mc-ico"><I name="hospital-fill" /></span>
               <div style={{ flex: 1 }}><p className="mc-t">Cashless pre-authorisation</p><p className="mc-s">For planned admission at a network hospital</p></div>
               <I name="chevron-right" style={{ color: 'var(--fg-muted)' }} />

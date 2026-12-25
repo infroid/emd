@@ -200,7 +200,7 @@ function ScreenDataRights({ nav, params }) {
             <div className="kv"><span className="k">Profile</span><span className="v">Name, date of birth, sex, mobile, email, address</span></div>
             <div className="kv"><span className="k">Vault</span><span className="v">286 records · 9 medications</span></div>
             <div className="kv"><span className="k">ABHA</span><span className="v">Linked · 5 facilities · 2 active consents</span></div>
-            <div className="kv"><span className="k">Shared with</span><span className="v">Dr. Amita Rao · Star Health · Apollo Pharmacy</span></div>
+            <div className="kv"><span className="k">Shared with</span><span className="v">Dr. Amita Rao · Sample Health · Maple Pharmacy</span></div>
             <div className="kv"><span className="k">Processors</span><span className="v">Cloud, SMS and payment partners in India</span></div>
           </div>
           <MButton variant="primary" block icon="envelope-fill" onClick={() => { setSheet(null); log('Data summary', 7); }}>Send me the full summary</MButton>

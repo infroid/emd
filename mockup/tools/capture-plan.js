@@ -12,14 +12,14 @@ const [which, out] = process.argv.slice(2);
 const BASE = process.env.BASE || 'http://localhost:8765';
 const PAGE = which === 'vnext' ? '/vnext/index.html' : '/project/EaseMyDisease%20App.html';
 
-const VNEXT = 'splash confirm home ehr sos doctors profile sosPending sosActive contacts medical upload anatomy docResults appointments pcpPicker rx rxNew dietSheet account family insurance notifPrefs language privacy notifications search activity accessLog vitals specialties incidents addContact editMedical helpCenter familyMember sharedRecords emergencyAuth claims pharmacy refillCart orderTrack orders compliance privacyNotice dataRights grievance abhaHub abhaCreate abhaCard abhaProfile abhaConsent abhaScan abhaRecords abhaFacilities abhaDependents abhaEmergency recGroup incidentDetail'
+const VNEXT = 'splash confirm home ehr sos doctors profile sosPending contacts medical upload anatomy docResults appointments pcpPicker rx rxNew dietSheet account family insurance notifPrefs language privacy notifications search activity accessLog vitals specialties incidents addContact editMedical helpCenter familyMember sharedRecords emergencyAuth claims pharmacy refillCart orderTrack orders compliance privacyNotice dataRights grievance abhaHub abhaCreate abhaCard abhaProfile abhaConsent abhaScan abhaRecords abhaFacilities abhaDependents abhaEmergency recGroup incidentDetail'
   .split(' ').map((s) => [s, s, {}]).concat([
     ['catDetail', 'catDetail', { id: 'labs', title: 'Lab results' }], ['labDetail', 'labDetail', { id: 'lipid' }], ['share', 'share', { what: 'Lipid Panel' }],
     ['organ', 'organ', { key: 'heart' }], ['docProfile', 'docProfile', { id: 'rao' }], ['booking', 'booking', { id: 'rao' }], ['bookingDone', 'bookingDone', { id: 'rao' }],
     ['video', 'video', { id: 'rao' }], ['chat', 'chat', { id: 'rao' }], ['rxDetail', 'rxDetail', { id: 1 }], ['recordDetail', 'recordDetail', { cat: 'notes', i: 1 }],
     ['vitalDetail', 'vitalDetail', { metric: 'bp' }], ['specialtyDocs', 'specialtyDocs', { spec: 'Cardiology' }], ['payment', 'payment', { id: 'rao' }], ['apptDetail', 'apptDetail', { id: 1 }],
-    ['supportChat', 'supportChat', { topic: 'Pharmacy order' }], ['pharmacyPick', 'pharmacyPick', { items: [1, 2] }], ['pharmacyCheckout', 'pharmacyCheckout', { items: [1, 2], pharmacy: 'apollo' }],
-    ['orderDone', 'orderDone', { items: [1, 2], pharmacy: 'Apollo Pharmacy' }], ['consentArtefact', 'consentArtefact', { id: 'c1', kind: 'consent' }],
+    ['supportChat', 'supportChat', { topic: 'Pharmacy order' }], ['pharmacyPick', 'pharmacyPick', { items: [1, 2] }], ['pharmacyCheckout', 'pharmacyCheckout', { items: [1, 2], pharmacy: 'maple' }],
+    ['orderDone', 'orderDone', { items: [1, 2], pharmacy: 'Maple Pharmacy' }], ['consentArtefact', 'consentArtefact', { id: 'c1', kind: 'consent' }],
     ['abhaConsentReq', 'abhaConsentReq', { id: 'q1' }], ['abhaConsentDetail', 'abhaConsentDetail', { id: 'c1' }],
   ]);
 const SLICE1 = [['s1-01-dx-today', 'dxToday'], ['s1-02-dx-consult', 'dxConsult'], ['s1-03-dx-rx', 'dxRx'], ['s1-04-dx-inbox', 'dxInbox'], ['s1-05-wa-book', 'waBook'],

@@ -200,7 +200,7 @@ const TOUR = [
 ], HOLD = 2.3;
 let cap = 10, open = [...TOUR[0][1]], own = [...TOUR[0][2]];
 let master = 10, c = open.map((o) => 1 - o), mine = [...own], drawn = "";
-let frame = 0, last = 0, clock = 0, step = 0, touring = !still.matches, visible = false, idle = 0;
+let frame = 0, last = 0, clock = 0, step = 0, touring = !still.matches, visible = false;
 const ease = (a, b, dt, t) => still.matches || Math.abs(b - a) < 0.01 ? b : a + (b - a) * (1 - Math.exp(-dt / t));
 const memo = B.map(() => ({}));
 const put = (i, name, key, html) => { if (memo[i][name] !== key) { memo[i][name] = key; B[i][name].innerHTML = html(); } };
@@ -237,7 +237,7 @@ function tick(now) {
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const hand = () => { touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; clock = step * HOLD; run(); }, 4200); run(); };
+const hand = () => { touring = false; run(); };
 const setCap = (v) => { cap = Math.min(20, Math.max(0, Math.round(v))); hand(); };
 const flip = (i) => { open[i] = 1 - open[i]; if (open[i]) own[i] = Math.min(STOPS[1], Math.max(STOPS[0], own[i] === 10 ? (cap > 10 ? 7 : 13) : own[i])); hand(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);

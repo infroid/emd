@@ -255,7 +255,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const QUARTER = Math.PI / 2, IN = 14;
 // want = the column asked for. x, slide, a, open = where the parts are now. count = keys put in so far
 let want = 0, x = LX[0], slide = IN, a = QUARTER, open = 1, count = 412, shown = 412, since = 9;
-let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idle = 0, was = "";
+let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, was = "";
 const ease = (from, to, dt, t) => still.matches ? to : (Math.abs(to - from) < 0.004 * Math.max(1, Math.abs(to)) ? to : from + (to - from) * (1 - Math.exp(-dt / t)));
 const four = (n) => String(n).padStart(4, "0");
 const here = () => Math.abs(x - LX[want]) < 0.4;
@@ -316,7 +316,7 @@ function tick(now) {
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const go = (n) => { n = Math.min(2, Math.max(0, n)); want = n; touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; clock = 2; run(); }, 4200); run(); };
+const go = (n) => { n = Math.min(2, Math.max(0, n)); want = n; touring = false; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 const AIM = LX.map((v) => iso([v, 30, LZ], P)[0]);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * ${WIDTH}; const n = AIM.reduce((best, v, c) => (Math.abs(v - px) < Math.abs(AIM[best] - px) ? c : best), 0); if (n !== want || touring) go(n); });
@@ -325,7 +325,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Key bank", hint: "Hover or arrow keys: move the key", readout: "Nair Clinic open · others locked · 0412 logged",
+  fig: "Fig 1", title: "Key bank", hint: "Hover, tap or arrow keys: move the key", readout: "Nair Clinic open · others locked · 0412 logged",
   keys: [{ mark: "lit", label: "The key and the only drawers it opens: one clinic" }, { mark: "raised", label: "Bolt bars: hold every other clinic shut" }, { mark: "flat", label: "Counter: one click per try, allowed or refused" }],
   caption: "Three clinics share one frame, as they share one database. A signed-in person carries one key. In its own clinic the key turns, the bolt bar slides off and the drawers open. In another clinic the key goes in but does not turn. Both tries push the bar that clicks the counter, and the ratchet stops the counter from going back.",
   stage: `role="slider" aria-label="Key bank: arrow keys move one key between three clinics" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Nair Clinic open, others locked, 0412 logged"`,

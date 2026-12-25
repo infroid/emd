@@ -33,7 +33,7 @@ function ScreenProfile({ nav }) {
     { id: 'personal',  thiing: 'assets/thiings-idcard.png',    tone: 'blue',   title: 'Personal info',          sub: null,        pct: 100, go: 'account' },
     { id: 'medical',   thiing: 'assets/thiings-capsule.png',   tone: 'purple', title: 'Medical ID',             sub: 'Blood, allergies, meds', pct: 75, go: 'medical' },
     { id: 'contacts',  thiing: 'assets/thiings-people.png',    tone: 'red',    title: 'Emergency contacts',     sub: '3 added',               pct: 100, go: 'contacts' },
-    { id: 'insurance', thiing: 'assets/thiings-insurance.png', tone: 'amber',  title: 'Insurance',              sub: 'Star Health',                  pct: 100, go: 'insurance' },
+    { id: 'insurance', thiing: 'assets/thiings-insurance.png', tone: 'amber',  title: 'Insurance',              sub: 'Sample Health',                  pct: 100, go: 'insurance' },
     { id: 'pcp',       thiing: 'assets/thiings-doctor.png',    tone: 'green',  title: 'Primary care provider',  sub: 'Add your main doctor',  pct: 0,   go: 'pcpPicker' },
   ];
   const overall = Math.round(acct.reduce((a, b) => a + b.pct, 0) / acct.length);
@@ -304,7 +304,7 @@ function ScreenInsurance({ nav }) {
         </section>
         <SectionLabel>Coverage</SectionLabel>
         <MList style={{ marginBottom: 16 }}>
-          <MRow icon="hospital-fill" iconTone="blue" title="Network" sub="Cashless: Manipal · Fortis · Apollo" chev={false} />
+          <MRow icon="hospital-fill" iconTone="blue" title="Network" sub="Cashless: Lakeside · Hilltop · Maple" chev={false} />
           <MRow icon="capsule" iconTone="purple" title="Rx coverage" sub="Tier 1–3 covered" chev={false} />
         </MList>
         <SectionLabel>Claims</SectionLabel>

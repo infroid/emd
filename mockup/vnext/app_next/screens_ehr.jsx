@@ -66,7 +66,7 @@ function ScreenEhr({ nav }) {
               <div className="spacer-16" />
               <SectionLabel action="All" onAction={() => nav.push('activity')}>Recently added</SectionLabel>
               <MList>
-                <MRow leading={<Thiing src="assets/thiings-upload.png" size={34} />} title={(() => { const s = window.DB.labSummary((window.DB.LABS || []).find(l => l.id === 'lipid')); return <span className="row-title-chip"><span className="rtc-t">Lipid panel</span><ResultChip state={s.state} a11y={s.a11y}>{s.short}</ResultChip></span>; })()} sub="Uploaded today · Dr. Lal PathLabs" chev={false} onClick={() => nav.push('labDetail', { id: 'lipid' })} />
+                <MRow leading={<Thiing src="assets/thiings-upload.png" size={34} />} title={(() => { const s = window.DB.labSummary((window.DB.LABS || []).find(l => l.id === 'lipid')); return <span className="row-title-chip"><span className="rtc-t">Lipid panel</span><ResultChip state={s.state} a11y={s.a11y}>{s.short}</ResultChip></span>; })()} sub="Uploaded today · Bluebird Labs" chev={false} onClick={() => nav.push('labDetail', { id: 'lipid' })} />
                 <MRow leading={<Thiing src="assets/thiings-share.png" size={34} />} title="Shared with Dr. Rao" sub="Cardiology · expires 7d" chev={false} onClick={() => nav.push('accessLog')} />
               </MList>
 

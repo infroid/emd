@@ -185,7 +185,7 @@ const handOf = ${handOf.toString()};
 const part = (n) => svg.querySelector('[data-part="' + n + '"]'), all = (n) => [0, 1, 2, 3].map((i) => svg.querySelector("[data-" + n + '="' + i + '"]'));
 const queues = all("queue"), gates = all("gate"), slides = all("slide"), car = part("car"), cup = part("cup"), bin = part("bin"), pin = part("pin"), push = part("push"), hand = part("hand");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-let lane = 0, carY = LANES[0], age = 2, dial = 0, inCup = null, inBin = null, steps = [], pending = null, next = null, text = "", frame = 0, last = 0, hold = 0.9, touring = !still.matches, visible = false, idle = 0;
+let lane = 0, carY = LANES[0], age = 2, dial = 0, inCup = null, inBin = null, steps = [], pending = null, next = null, text = "", frame = 0, last = 0, hold = 0.9, touring = !still.matches, visible = false;
 const B4 = A4.slice(1).concat(18);
 const ease = (p) => p * p * (3 - 2 * p), mix = (a, b, p) => a + (b - a) * p;
 const now4 = (i) => mix(C4[i], A4[i], age / 2), row = (n) => (i) => n < 3 ? V[n][Math.min(i, 7)] : now4(Math.min(i, 7));
@@ -249,8 +249,7 @@ function tick(now) {
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
 function finish() { while (steps.length) { const s = steps.shift(); if (!s.t && s.a) s.a(); s.f(1); if (s.z) s.z(); } }
 function pick(n) {
-  touring = false; next = 1; clearTimeout(idle);
-  idle = setTimeout(() => { touring = !still.matches; hold = 0.2; run(); }, 4200);
+  touring = false; next = 1;
   if (still.matches) { steps = plan(n); finish(); return; }
   pending = n; run();
 }
@@ -274,7 +273,7 @@ say("Lane 1 · " + month(2) + " at the front");
 `;
 
 export default {
-  fig: "Fig 1", title: "Expiry rack", hint: "Hover or arrow keys: pick a lane", readout: "Lane 1 · 2 months left at the front",
+  fig: "Fig 1", title: "Expiry rack", hint: "Hover, tap or arrow keys: pick a lane", readout: "Lane 1 · 2 months left at the front",
   keys: [{ mark: "lit", label: "The box being given: earliest date in its lane" }, { mark: "raised", label: "Bar on each box: months left" }, { mark: "red", label: "Past its date: held by the pin, moved to the side bin" }],
   caption: "Boxes queue by expiry date, not by the day they arrived. When the basket stops at a lane its gate sinks, the front box drops in and the rest slide down. In lane 4 stock sells slowly and the front box runs out of date: a red pin holds it, a pusher moves it into the side bin, and only then can the next box leave. EMD does the same with batches: earliest good date first, expired stock can never be billed.",
   stage: `role="slider" aria-label="Expiry rack: arrow keys pick a lane, Enter takes another box from the same lane" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Lane 1, 2 months left at the front"`,

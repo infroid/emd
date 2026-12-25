@@ -9,7 +9,7 @@ const { useState: useDsState, useEffect: useDsEffect, useMemo: useDsMemo } = Rea
 // Fills derived fields for any doctor (real curated ones already have them;
 // generated ones get deterministic, sensible values) so the search + cards
 // can rely on a complete shape.
-const DS_COLLEGES = ['AIIMS, New Delhi', 'CMC, Vellore', 'JIPMER, Puducherry', 'KEM Hospital, Mumbai', "St. John's MC, Bengaluru", 'MAMC, New Delhi', 'Grant MC, Mumbai', 'KMC, Manipal', 'Osmania MC, Hyderabad', 'BJ MC, Pune'];
+const DS_COLLEGES = ['State MC, New Delhi', 'State MC, Vellore', 'State MC, Puducherry', 'State MC, Mumbai', "State MC, Bengaluru", 'City MC, New Delhi', 'City MC, Mumbai', 'State MC, Udupi', 'State MC, Hyderabad', 'State MC, Pune'];
 function dsHash(s) { let h = 0; for (let i = 0; i < String(s).length; i++) h = (h * 31 + String(s).charCodeAt(i)) >>> 0; return h; }
 function enrichDoc(d) {
   const h = dsHash(d.id || d.name);
@@ -29,7 +29,7 @@ function enrichDoc(d) {
   // a deterministic few left unverified (no reg, no badge), so the absence of
   // Verified is a real, distinguishable state rather than a rendering gap.
   const verified = d.verified != null ? d.verified : h % 5 !== 2;
-  const reg = d.reg || (verified ? `KMC ${21000 + (h % 68999)}` : null);
+  const reg = d.reg || (verified ? `KMC 000${10 + (h % 90)}` : null);
   const regCouncil = reg ? (d.regCouncil || 'Karnataka Medical Council') : null;
   const regVerifiedOn = d.regVerifiedOn || (verified ? ['12 May 2026', '28 May 2026', '05 Jun 2026', '09 Jun 2026'][h % 4] : null);
   const city = d.city || 'Bengaluru';

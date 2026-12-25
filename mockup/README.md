@@ -9,6 +9,8 @@
 Run: `python3 -m http.server 8765` in this folder, then open `/vnext/` or `/project/`. Both load React from a CDN.
 Deep links: `?s=<screen>&p=<json params>&t=dark`, for example `/vnext/?s=abhaConsentReq`.
 
+Names in `vnext/` are made up. The original design used real hospitals, labs, pharmacies and an insurer as sample text; they were swapped here because this repo is public.
+
 Known untrue claims inside the prototypes: "ABDM certified", "compliant" badges, encryption wording. See `docs/plan/index.html#fix`.
 
 ---

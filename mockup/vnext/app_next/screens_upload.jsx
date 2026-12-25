@@ -13,7 +13,7 @@ const UP_SRC = {
 // Mirrors the lipid demo record so review → record detail never disagrees.
 const OCR_INIT = [
   { k: 'Document type', v: 'Lab report — Lipid Panel', conf: 'high', page: 1 },
-  { k: 'Facility', v: 'Dr. Lal PathLabs', conf: 'high', page: 1 },
+  { k: 'Facility', v: 'Bluebird Labs', conf: 'high', page: 1 },
   { k: 'Collected on', v: 'Wed 10 Jun', conf: 'high', page: 1 },
   { k: 'LDL Cholesterol', v: '92', unit: 'mg/dL', conf: 'high', page: 1 },
   { k: 'HDL Cholesterol', v: '64', unit: 'mg/dL', conf: 'low', why: 'Blurry in the scan — could read 64 or 84. Confirm against the original.', page: 1 },
@@ -243,7 +243,7 @@ function ScreenUpload({ nav }) {
             {dup !== 'kept' && (
               <React.Fragment>
                 <MBanner tone="warn" title="Possible duplicate">
-                  Your vault already has a <b>Lipid Panel · Dr. Lal PathLabs · Wed 10 Jun</b>. Filing this too will keep both copies.
+                  Your vault already has a <b>Lipid Panel · Bluebird Labs · Wed 10 Jun</b>. Filing this too will keep both copies.
                   <span style={{ display: 'flex', gap: 8, marginTop: 10 }}>
                     <button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => nav.push('labDetail', { id: 'lipid' })}>View existing</button>
                     <button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => { setDup('kept'); nav.toast('Both copies will be kept', 'files'); }}>Keep both anyway</button>

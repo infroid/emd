@@ -260,7 +260,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const yes = [true, false, true, false, true];       // sample consents, one per patient
 let goal = 18, day = 18, drum = 18, keyIn = 1, slide = 0, push = 0, buzz = 0, wait = 0, held = 0;
 const ham = { at: 0, rate: 0 };
-let frame = 0, last = 0, touring = !still.matches, visible = false, idle = 0, old = {};
+let frame = 0, last = 0, touring = !still.matches, visible = false, old = {};
 const who = () => { const i = DUE.findIndex((d) => d >= day); return i < 0 ? 0 : i; };
 const set = (name, value, html) => { if (old[name] === value) return; old[name] = value; el[name].innerHTML = html(); };
 const pushOf = () => Math.max(...DUE.map((d) => pushAt(AT + (drum - d) * STEP)));
@@ -317,7 +317,7 @@ function tick(now) {
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const hold = () => { touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; wait = 0; run(); }, 4200); run(); };
+const hold = () => { touring = false; run(); };
 const go = (d) => { goal = Math.min(DAYS, Math.max(1, d)); hold(); };
 const STOPS = [9, 18, 27, 36, 45, 54, 63, 72, 81, 90];
 const flip = () => { if (day === goal) { const i = who(); yes[i] = !yes[i]; } hold(); };
@@ -334,7 +334,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Recall calendar", hint: "Hover: days. Click: consent key", readout: "day 18 · due · consent on",
+  fig: "Fig 1", title: "Recall calendar", hint: "Hover or tap: days. Click: consent key", readout: "day 18 · due · consent on",
   keys: [{ mark: "lit", label: "Key and gate: the patient's consent" }, { mark: "raised", label: "Pegs: one patient, set on the day the doctor chose" }, { mark: "flat", label: "Bell: the one message that goes out" }],
   caption: "The drum moves one tick a day. A peg that reaches its day pushes the arm, so the DUE flag goes up every time. The hammer follows by spring, but a tooth under it must pass the gate. The key holds the gap open. Without the key the staff still see who is due, and no message leaves. A key pulled out after the bell has rung changes nothing for that message, only for the next one.",
   stage: `role="slider" aria-label="Recall calendar: arrow keys turn the days, space adds or removes the consent key" aria-valuemin="1" aria-valuemax="90" aria-valuenow="18" aria-valuetext="day 18, due, consent on"`,

@@ -4,7 +4,7 @@
     ["Plan", null, [["index", "Whole plan", "grid-1x2-fill", ""], ["screens", "All screens", "phone", ""], ["compliance", "Rules and compliance", "shield-check", ""], ["sources", "Facts and sources", "link-45deg", ""]]],
     ["For patients", "purple", [["patient-app", "Patient app", "heart-pulse-fill", "1"], ["sos", "SOS and emergency", "exclamation-octagon-fill", "4"]]],
     ["For care teams", "blue", [["doctor", "Doctor workspace", "prescription2", "1"], ["lab", "Lab and imaging", "droplet-half", "2"], ["pharmacy", "Pharmacy", "capsule", "2"], ["hospital", "Hospital wards", "hospital-fill", "3"]]],
-    ["For the business", "amber", [["front-desk", "Front desk", "calendar2-check-fill", "1"], ["clinic-site", "Clinic website", "globe2", "1"], ["billing", "Billing and claims", "receipt-cutoff", "2"], ["growth", "Patient growth (CRM)", "megaphone-fill", "2"], ["operations", "Operations (ERP)", "box-seam-fill", "3"], ["chain", "Chain console", "diagram-3-fill", "4"]]],
+    ["For the business", "amber", [["front-desk", "Front desk", "calendar2-check-fill", "1"], ["clinic-site", "Clinic website", "globe2", "1"], ["billing", "Billing and claims", "receipt-cutoff", "1"], ["growth", "Patient growth (CRM)", "megaphone-fill", "2"], ["operations", "Operations (ERP)", "box-seam-fill", "3"], ["chain", "Chain console", "diagram-3-fill", "4"]]],
     ["Shared platform", "teal", [["core", "Core platform", "hdd-stack-fill", "0"], ["record-consent", "Record and consent", "file-earmark-lock2-fill", "0"], ["connections", "Connections", "plug-fill", "0"], ["intelligence", "Clinical intelligence", "stars", "1"]]],
   ];
   const root = document.documentElement;
@@ -22,6 +22,10 @@
   document.getElementById("theme").onclick = () => { const t = root.dataset.theme === "dark" ? "light" : "dark"; set(t); try { localStorage.setItem("emd-theme", t); } catch { /* private mode */ } };
   const menu = document.getElementById("menu");
   menu.onclick = () => { const open = side.toggleAttribute("data-open"); menu.setAttribute("aria-expanded", String(open)); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && side.hasAttribute("data-open")) { menu.click(); menu.focus(); } });
+
+  // A tap moves the figure the same way as a mouse
+  document.querySelectorAll(".iso-stage").forEach((s) => s.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") s.dispatchEvent(new PointerEvent("pointermove", { clientX: e.clientX, clientY: e.clientY, pointerType: "touch", bubbles: true })); }));
 
   // Screenshots open larger
   const zoom = document.createElement("dialog");
@@ -34,6 +38,19 @@
     b.type = "button"; b.setAttribute("aria-label", `Enlarge: ${img.alt}`);
     img.loading = "lazy"; img.replaceWith(b); b.append(img);
     b.onclick = () => { const z = zoom.querySelector("img"); z.src = img.src; z.alt = img.alt; zoom.querySelector("p").textContent = img.alt; zoom.showModal(); };
+  });
+  // An h4 straight under an h2 is announced as level 3
+  let up = 2;
+  document.querySelectorAll("main h2, main h3, main h4").forEach((h) => { if (h.tagName !== "H4") up = +h.tagName[1]; else if (up === 2) h.setAttribute("aria-level", "3"); });
+
+  // Rules in the role tables are printed, not only shown on hover
+  document.querySelectorAll(".perm td>i[title]").forEach((i) => {
+    i.setAttribute("role", "img"); i.setAttribute("aria-label", i.title);
+    if (/^(yes|no|view|view only)$/i.test(i.title)) return;
+    const s = document.createElement("small");
+    s.textContent = i.title; s.setAttribute("aria-hidden", "true");
+    s.style.cssText = "display:block;font-size:11px;line-height:1.25;max-width:15ch;margin:2px auto 0;color:var(--fg-3)";
+    i.after(s);
   });
   document.querySelectorAll(".tbl,.ui,.dia,.shots").forEach((el) => { if (el.scrollWidth > el.clientWidth + 2) { el.tabIndex = 0; el.setAttribute("role", "region"); el.setAttribute("aria-label", el.getAttribute("aria-label") || "Scrollable content"); } });
 })();

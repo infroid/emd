@@ -369,7 +369,7 @@ function draw() {
   });
   if (!beat || t > 0.8) { const text = say(); if (readout.textContent !== text) { readout.textContent = text; if (told) status.textContent = text; } }
 }
-let frame = 0, before = 0, touring = !still.matches, visible = false, idle = 0;
+let frame = 0, before = 0, touring = !still.matches, visible = false;
 function tick(now) {
   const dt = before ? Math.min((now - before) / 1000, 1 / 30) : 1 / 60; before = now;
   if (beat) { beat.t += dt * (pending ? 1.8 : 1); if (beat.t >= beat.end) { finish(); wait = 1.1; } }
@@ -379,7 +379,7 @@ function tick(now) {
   frame = visible && (beat || pending || touring) ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { before = 0; frame = requestAnimationFrame(tick); } };
-const hold = () => { touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; wait = 0.4; run(); }, 4200); };
+const hold = () => { touring = false; };
 const call = (kind) => {
   hold(); told = true;
   if (still.matches) { if (beat) finish(); start(kind); if (beat.feed && !spare) spare = make(wrap(beat.fed.n + 1), "feed", 0); finish(); draw(); return; }

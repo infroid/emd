@@ -261,7 +261,7 @@ const drops = (q) => NOTCH.map((c, i) => ASK[q].every((n) => c.includes(n)) ? i 
 const SOURCES = ASK.map((_, q) => drops(q));
 const say = (n) => n ? n + " sources found \\u00b7 " + n + " lines, each cited" : "0 sources \\u00b7 no answer";
 let q = 0, loaded = 0, lift = LIFT, paper = paperAt(SOURCES[0].length), tips = HOLES.map((_, n) => ASK[0].includes(n) ? TIP_IN : TIP_OUT), rate = 0;
-let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idle = 0, seenTips = tips.join(), seenLift = lift, held = 0;
+let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, seenTips = tips.join(), seenLift = lift, held = 0;
 const up = (z) => translateAlong(P, [0, 0, z]);
 const target = (n) => ASK[loaded].includes(n) ? TIP_IN : TIP_OUT;
 function draw(force) {
@@ -313,7 +313,7 @@ function tick(now) {
   frame = visible && (touring || !ready) ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const pick = (n) => { q = Math.min(ASK.length - 1, Math.max(0, n)); touring = false; held = 0; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; run(); }, 6500); run(); };
+const pick = (n) => { q = Math.min(ASK.length - 1, Math.max(0, n)); touring = false; held = 0; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); const n = Math.min(2, Math.max(0, Math.floor(((e.clientX - b.left) / b.width - 0.1) / 0.8 * 3))); if (n !== q || touring) pick(n); });
 stage.addEventListener("keydown", (e) => { const n = { ArrowRight: q + 1, ArrowUp: q + 1, ArrowLeft: q - 1, ArrowDown: q - 1, Home: 0, End: 2 }[e.key]; if (n === undefined) return; e.preventDefault(); pick(n); });
@@ -321,7 +321,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Card sorter", hint: "Hover or arrow keys: change the question", readout: "3 sources found · 3 lines, each cited",
+  fig: "Fig 1", title: "Card sorter", hint: "Hover, tap or arrow keys: change the question", readout: "3 sources found · 3 lines, each cited",
   keys: [{ mark: "lit", label: "Cards that stay down: the sources" }, { mark: "raised", label: "Needles: the ribbed one is your permission, the rest are the question" }, { mark: "flat", label: "Strip: one line per source, with that card's punch mark" }],
   caption: "Each record is a card with holes along its top edge. A notch means yes. A question pushes in its needles and the frame lifts every card that is not notched for all of them. The permission needle is always in, so a card you may not see never counts, even if it matches. No card left means no strip: the machine has nothing to write from, so it writes nothing.",
   stage: `role="slider" aria-label="Card sorter: arrow keys change the question" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Question 1: 3 sources found, 3 lines, each cited"`,

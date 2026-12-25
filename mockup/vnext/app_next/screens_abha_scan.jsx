@@ -7,7 +7,7 @@ const { useState: useScanState, useEffect: useScanEffect } = React;
 function ScreenAbhaScan({ nav }) {
   const A = useAbha(); const { tr } = A; const id = A.identity;
   const [stage, setStage] = useScanState('scan'); // scan | confirm | issuing | token
-  const fac = { name: 'Manipal Hospital', dept: tr('General Medicine OPD', 'सामान्य चिकित्सा OPD'), city: 'Bengaluru', token: 'A-142', counter: '07', queue: 3, wait: tr('~12 min', '~12 मिनट') };
+  const fac = { name: 'Lakeside Hospital', dept: tr('General Medicine OPD', 'सामान्य चिकित्सा OPD'), city: 'Bengaluru', token: 'A-142', counter: '07', queue: 3, wait: tr('~12 min', '~12 मिनट') };
 
   useScanEffect(() => { if (stage === 'scan') { const t = setTimeout(() => setStage('confirm'), 2100); return () => clearTimeout(t); } }, [stage]);
   useScanEffect(() => { if (stage === 'issuing') { const t = setTimeout(() => setStage('token'), 1500); return () => clearTimeout(t); } }, [stage]);
@@ -65,7 +65,7 @@ function ScreenAbhaScan({ nav }) {
             </div>
           ) : (
             <div className="abha-scan-frame">
-              <div className="qz"><QrMock size={176} seed="manipal-hospital-opd" fg="#8ea3b0" logo /></div>
+              <div className="qz"><QrMock size={176} seed="lakeside-hospital-opd" fg="#8ea3b0" logo /></div>
               <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
               <div className="abha-scan-line" />
             </div>
@@ -159,9 +159,9 @@ function ScreenAbhaFacilities({ nav }) {
   const [sheet, setSheet] = useScanState(null); // facility being viewed | 'link'
   const list = A.facilities.filter(f => !hidden.has(f.id));
   const nearby = [
-    { id: 'nrb1', name: 'Cloudnine Hospital', type: tr('Hospital', 'अस्पताल'), city: 'Bengaluru', tone: 'purple', icon: 'hospital-fill' },
-    { id: 'nrb2', name: 'Metropolis Labs', type: tr('Diagnostic lab', 'जाँच लैब'), city: 'Bengaluru', tone: 'green', icon: 'clipboard2-pulse-fill' },
-    { id: 'nrb3', name: 'Practo Care Clinic', type: tr('Clinic', 'क्लिनिक'), city: 'Bengaluru', tone: 'blue', icon: 'heart-pulse-fill' },
+    { id: 'nrb1', name: 'Willow Hospital', type: tr('Hospital', 'अस्पताल'), city: 'Bengaluru', tone: 'purple', icon: 'hospital-fill' },
+    { id: 'nrb2', name: 'Cedar Labs', type: tr('Diagnostic lab', 'जाँच लैब'), city: 'Bengaluru', tone: 'green', icon: 'clipboard2-pulse-fill' },
+    { id: 'nrb3', name: 'Corner Care Clinic', type: tr('Clinic', 'क्लिनिक'), city: 'Bengaluru', tone: 'blue', icon: 'heart-pulse-fill' },
   ];
   return (
     <React.Fragment>

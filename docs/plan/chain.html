@@ -145,7 +145,7 @@ const TOUR = [
 ], HOLD = 2.3;
 let cap = 10, open = [...TOUR[0][1]], own = [...TOUR[0][2]];
 let master = 10, c = open.map((o) => 1 - o), mine = [...own], drawn = "";
-let frame = 0, last = 0, clock = 0, step = 0, touring = !still.matches, visible = false, idle = 0;
+let frame = 0, last = 0, clock = 0, step = 0, touring = !still.matches, visible = false;
 const ease = (a, b, dt, t) => still.matches || Math.abs(b - a) < 0.01 ? b : a + (b - a) * (1 - Math.exp(-dt / t));
 const memo = B.map(() => ({}));
 const put = (i, name, key, html) => { if (memo[i][name] !== key) { memo[i][name] = key; B[i][name].innerHTML = html(); } };
@@ -182,7 +182,7 @@ function tick(now) {
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const hand = () => { touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; clock = step * HOLD; run(); }, 4200); run(); };
+const hand = () => { touring = false; run(); };
 const setCap = (v) => { cap = Math.min(20, Math.max(0, Math.round(v))); hand(); };
 const flip = (i) => { open[i] = 1 - open[i]; if (open[i]) own[i] = Math.min(STOPS[1], Math.max(STOPS[0], own[i] === 10 ? (cap > 10 ? 7 : 13) : own[i])); hand(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
@@ -268,7 +268,7 @@ draw();
 <figure><img src="img/app/accessLog.webp" alt="Access log: who opened the records, when, and under which consent, with a report button"><figcaption><b>Access log</b>Person, place, time, and why they were allowed</figcaption></figure>
 </div>
 <div><div class="card"><h3>What a chain adds here</h3><ul><li>A branch is named the way the patient knows it: "Asha Clinic, Nashik". The company name is one tap below, because the consent was given to the company.</li><li>Branches of one company sit together under one heading. A franchise under the same brand sits apart, marked "separate company".</li><li>Head office never appears in the access log, because it cannot open a record. If it does, that is an incident.</li><li>"Report access" goes to the branch and to the group's privacy contact together.</li></ul></div>
-<div class="note" data-k="warn"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><p><b>Fix in these designs before release.</b> They show real hospital, lab and insurer names as sample text. There is no such link, so made-up names will replace them. "Synced" and "ABHA consent" become true only after the Phase 2 work on ABDM, India's national health network (ABHA is its patient ID).</p></div></div>
+<div class="note" data-k="warn"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><p><b>Fix in these designs before release.</b> "Synced" and "ABHA consent" become true only after the Phase 2 work on ABDM, India's national health network (ABHA is its patient ID).</p></div></div>
 </div>
 <div class="ui"><div class="u-win">
 <div class="u-bar"><span class="u-av">AH</span><span class="u-t">Asha Health</span><span class="u-tag">3 branches</span><span class="u-tabs"><span data-on>Yesterday</span><span>7 days</span><span>Month</span></span><span class="sp"></span><span class="u-tag" data-t="green"><i class="bi bi-eye-slash"></i>Counts only, no names</span><span class="u-tag"><i class="bi bi-clock-history"></i>Closed 5:30 AM</span><span class="u-btn"><i class="bi bi-download"></i>Export</span></div>
@@ -481,7 +481,7 @@ draw();
 <tr><td>Make or stop an API key</td><td><i class="bi bi-check-lg" title="yes, passkey again"></i></td><td><i class="bi bi-check-lg" title="yes, passkey again"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-lock" title="limited time with a reason, stop only"></i></td></tr>
 <tr><td>Set up single sign-on</td><td><i class="bi bi-check-lg" title="yes, passkey again"></i></td><td><i class="bi bi-check-lg" title="yes, passkey again"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-eye" title="helps on a call"></i></td></tr>
 </tbody></table></div>
-<p class="sub"><i class="bi bi-check-lg" aria-hidden="true"></i> full · <i class="bi bi-eye" aria-hidden="true"></i> view only or a part of it · <i class="bi bi-lock" aria-hidden="true"></i> only for a limited time with a reason, and logged · <i class="bi bi-dash" aria-hidden="true"></i> no. Hover a mark for detail.</p>
+<p class="sub"><i class="bi bi-check-lg" aria-hidden="true"></i> full · <i class="bi bi-eye" aria-hidden="true"></i> view only or a part of it · <i class="bi bi-lock" aria-hidden="true"></i> only for a limited time with a reason, and logged · <i class="bi bi-dash" aria-hidden="true"></i> no. A note under a mark is its limit.</p>
 <ul><li>Nurse, Front desk, Pharmacist and Lab technician do not open this workspace. They see a limit or price marked "set by head office".</li><li>The Owner of a franchise company sees only that company. The Chain admin of the lead company sees only the counts in the contract.</li><li>A Doctor in three branches has one login and one signature. Records open for the branch where the visit is.</li><li>An outside auditor gets a read-only Chain admin membership with an end date.</li></ul>
 
 <h2 id="privacy"><span class="n">09</span>Privacy and safety</h2>

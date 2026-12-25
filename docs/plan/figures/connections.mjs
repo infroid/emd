@@ -258,7 +258,7 @@ const beaconSvg = ${beaconSvg.toString()};
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const COME = 5, GO = 11;                       // sample rates: jobs per second that arrive while dead, and that leave once back
 let want = 0, seat = 0, y = SEATS[0], speed = 0, ext = 0, jobs = 0, dead = false, spin = 0;
-let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idle = 0, dir = 1, beat = 0, seen = "", seenTurret = "", seenSpool = "";
+let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, dir = 1, beat = 0, seen = "", seenTurret = "", seenSpool = "";
 const plugged = () => ext > REACH - 0.3;
 function say() {
   if (seat !== want || Math.abs(y - SEATS[want]) > 0.5) return "turning to " + NAMES[want];
@@ -307,7 +307,7 @@ function tick(now) {
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const hold = () => { touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; clock = 0; dead = false; run(); }, dead ? 7000 : 4200); run(); };
+const hold = () => { touring = false; run(); };
 const go = (n) => { want = Math.min(5, Math.max(0, n)); hold(); };
 const cut = () => { if (seat === want && y === SEATS[want]) dead = !dead; hold(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
@@ -327,7 +327,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Turret adapter", hint: "Hover: pick. Click: cut the line", readout: "WhatsApp · plugging in",
+  fig: "Fig 1", title: "Turret adapter", hint: "Hover or tap: pick. Click: cut the line", readout: "WhatsApp · plugging in",
   keys: [{ mark: "lit", label: "Plug head in use: the adapter for one service" }, { mark: "raised", label: "Three bus bars, three rings: the one interface our apps see" }, { mark: "flat", label: "Spool on top: jobs waiting to be retried" }],
   caption: "The turret rolls along a toothed rack, one sixth of a turn per outlet, so the right head always meets the right outlet: WhatsApp, UPI, ABDM, claims, lab, MFC. The bus side never changes. When an outlet goes dead, each waiting job winds one turn onto the spool, and the head lets go only after the spool has emptied.",
   stage: `role="slider" aria-label="Turret adapter: arrow keys pick an outside service, space cuts or restores its outlet" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="WhatsApp, plugging in"`,

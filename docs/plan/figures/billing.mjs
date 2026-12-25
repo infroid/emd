@@ -272,7 +272,7 @@ const discs = WEIGHTS.map((w, i) => svg.querySelector('[data-w="' + i + '"]'));
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const LAST = 4, STAY = [2.4, 2.2, 2.6, 2.8, 3.8];
 let stop = 0, p = [1, 0, 0, 0, 0], tilt = { at: Math.atan(1000 * SLOPE), rate: 0 }, drop = 0;
-let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idle = 0, drawn = [NaN, NaN];
+let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, drawn = [NaN, NaN];
 const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 const rupees = (n) => n.toLocaleString("en-IN");
 const sums = () => WEIGHTS.reduce((s, w, i) => { if (p[i] === 1) s[w.side < 0 ? 0 : 1] += w.value; return s; }, [0, 0]);
@@ -330,7 +330,7 @@ function tick(now) {
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const go = (n) => { stop = Math.min(LAST, Math.max(0, n)); touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; clock = 0; run(); }, 4200); run(); };
+const go = (n) => { stop = Math.min(LAST, Math.max(0, n)); touring = false; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); const n = Math.min(LAST, Math.max(0, Math.floor(((e.clientX - b.left) / b.width - 0.1) / 0.8 * 5))); if (n !== stop || touring) go(n); });
 stage.addEventListener("keydown", (e) => { const n = { ArrowRight: stop + 1, ArrowUp: stop + 1, ArrowLeft: stop - 1, ArrowDown: stop - 1, Home: 0, End: LAST }[e.key]; if (n === undefined) return; e.preventDefault(); go(n); });
@@ -338,7 +338,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Bill scale", hint: "Hover or arrow keys: add lines, then pay", readout: "bill 1,000 · paid 0 · due 1,000",
+  fig: "Fig 1", title: "Bill scale", hint: "Hover, tap or arrow keys: add lines, then pay", readout: "bill 1,000 · paid 0 · due 1,000",
   keys: [{ mark: "lit", label: "Beam: level only when paid equals the bill" }, { mark: "raised", label: "Round weights: bill lines (consult, tests, room)" }, { mark: "flat", label: "Six-sided weights: payments (insurer, patient UPI)" }],
   caption: "Each weight is as heavy as its amount, and the beam tilts by exactly what is still due. A sprung pin rides on the crown of the beam. It can fall into the notch only when the beam is level, and that fall is what turns the flag up. So nobody can mark a bill paid by hand: the money has to be on the scale.",
   stage: `role="slider" aria-label="Bill scale: arrow keys add three bill lines, then two payments" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="bill 1,000, paid 0, due 1,000"`,

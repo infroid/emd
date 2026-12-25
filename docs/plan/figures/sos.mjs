@@ -260,7 +260,7 @@ function tick(now) {
   frame = visible && !calm ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const later = () => { clearTimeout(idle); idle = setTimeout(() => { if (held) return later(); want = null; touring = !still.matches; clock = 0; if (sent) resetting = 1; run(); }, sent ? 6500 : 4200); };
+const later = () => { clearTimeout(idle); idle = setTimeout(() => { if (held) return later(); want = null; clock = 0; if (sent) resetting = 1; run(); }, sent ? 6500 : 4200); };
 const mine = () => { touring = false; later(); run(); };
 const press = () => { if (held) return; if (sent) resetting = 1; said = READY; saidFor = 0; want = null; held = true; mine(); };
 const release = () => { if (!held) return; held = false; mine(); };

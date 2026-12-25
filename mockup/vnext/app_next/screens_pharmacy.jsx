@@ -231,7 +231,7 @@ function ScreenPharmacyPick({ nav, params }) {
   const gens = (params && params.gens) || [];
   const subtotal = items.reduce((a, id) => a + effPriceFor(id, gens), 0);
   const [mode, setMode] = useState('delivery');
-  const [pick, setPick] = useState((params && params.pharmacy) || 'apollo');
+  const [pick, setPick] = useState((params && params.pharmacy) || 'maple');
   const list = PHARMACIES.filter(p => mode === 'delivery' ? p.delivery : p.pickup);
   const chosen = PHARMACIES.find(p => p.id === pick) || PHARMACIES[0];
   return (
@@ -417,7 +417,7 @@ function ScreenPharmacyCheckout({ nav, params }) {
         <div className="card-soft" style={{ marginBottom: 14 }}>
           <div className="kv"><span className="k">Items</span><span className="v">{rupees(subtotal)}</span></div>
           <div className="kv"><span className="k">Delivery</span><span className="v">{deliveryFee === 0 ? 'Free' : rupees(deliveryFee)}</span></div>
-          <div className="kv benefit"><span className="k">Star Health Rx benefit (10%)</span><span className="v">− {rupees(discount)}</span></div>
+          <div className="kv benefit"><span className="k">Sample Health Rx benefit (10%)</span><span className="v">− {rupees(discount)}</span></div>
           <div className="kv" style={{ borderTop: '1px solid var(--border-1)', paddingTop: 10, marginTop: 4 }}>
             <span className="k" style={{ color: 'var(--fg-1)', fontWeight: 700 }}>Total</span>
             <span className="v" style={{ fontSize: 17, fontFamily: 'var(--font-display)', fontWeight: 800 }}>{rupees(total)}</span>
@@ -506,7 +506,7 @@ function ScreenOrderDone({ nav, params }) {
 function ScreenOrderTrack({ nav, params }) {
   const { ORDERS } = window.DB;
   const o = (params && params.fresh)
-    ? { id: 'new', pharmacy: params.pharmacy || 'Apollo Pharmacy', branch: '', status: 'Verifying prescription', stage: 1, eta: params.eta || 'Today', total: rupees(params.total || 0), tone: 'green', partner: 'Assigning…', vehicle: '', otp: '4471',
+    ? { id: 'new', pharmacy: params.pharmacy || 'Maple Pharmacy', branch: '', status: 'Verifying prescription', stage: 1, eta: params.eta || 'Today', total: rupees(params.total || 0), tone: 'green', partner: 'Assigning…', vehicle: '', otp: '4471',
         items: params.items || [], steps: [['Order placed', 'Just now'], ['Prescription verified', '~5 min'], ['Packed at store', '—'], ['Out for delivery', '—'], ['Delivered', '—']] }
     : (ORDERS.find(x => x.id === (params && params.id)) || ORDERS[0]);
   const delivered = o.stage >= o.steps.length;

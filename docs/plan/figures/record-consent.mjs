@@ -256,7 +256,7 @@ const under = (i, key, days) => { let z = REST[i]; for (let s = -1; s <= 1.001; 
 // stops: no key, then days left
 const STOPS = [-1, 30, 22, 15, 8, 1, 0];
 let stop = 0, key = KEY_OUT, days = 0, open = 0, foot = REST.slice(), rate = 0;
-let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idle = 0, drawnDays = null;
+let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, drawnDays = null;
 const ease = (a, b, dt, t) => still.matches ? b : (Math.abs(b - a) < 0.02 ? b : a + (b - a) * (1 - Math.exp(-dt / t)));
 const level = (i) => Math.abs(foot[i] - FOOT[i]) < 0.7;
 function say() {
@@ -311,7 +311,7 @@ function tick(now) {
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
 const START = [0, 1.2, 4, 5.4, 7, 8.4, 9];
-const go = (n) => { stop = Math.min(6, Math.max(0, n)); touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; clock = START[stop] + (stop === 1 ? 1.4 : 0); run(); }, 4200); run(); };
+const go = (n) => { stop = Math.min(6, Math.max(0, n)); touring = false; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); const n = Math.min(6, Math.max(0, Math.floor(((e.clientX - b.left) / b.width - 0.08) / 0.84 * 7))); if (n !== stop || touring) go(n); });
 stage.addEventListener("keydown", (e) => { const n = { ArrowRight: stop + 1, ArrowUp: stop + 1, ArrowLeft: stop - 1, ArrowDown: stop - 1, Home: 0, End: 6 }[e.key]; if (n === undefined) return; e.preventDefault(); go(n); });
@@ -319,7 +319,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Consent lock", hint: "Hover or arrow keys: run the days", readout: "no consent · shut",
+  fig: "Fig 1", title: "Consent lock", hint: "Hover, tap or arrow keys: run the days", readout: "no consent · shut",
   keys: [{ mark: "lit", label: "Key: one consent" }, { mark: "raised", label: "Pins, left to right: who, what, why, until" }, { mark: "flat", label: "Clock wheel: days left, with one notch" }, { mark: "raised", label: "Bar and bolt: the record" }],
   caption: "The bar can slide only while the thin waist of every pin is level with it. The key lifts who, what and why. The clock wheel holds up until. When its notch comes round, the fourth pin drops, its shoulder pushes the bar home and the record is shut, even with the key still in. Pulling the key out is withdrawal, and it shuts the lock at once.",
   stage: `role="slider" aria-label="Consent lock: arrow keys give consent, then run down the days until it expires" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="no consent, shut"`,

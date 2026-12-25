@@ -282,7 +282,7 @@ const DOCK_OF = [0, 1, 2, 2, 2, 2, 3], NAME = ["emergency", "theatre", "ward", "
 const AT = ["Emergency · bed docked", "Theatre · bed flat, raised", "Ward · 3 open, gate shut", "Ward · summary signed, 2 open", "Ward · bill clear, 1 open", "Ward · 0 open, gate up", "Discharged · bed to clean"];
 let stop = 0, x = DOCKS[0], v = 0, z = POSE[0].z, tilt = POSE[0].tilt, open = 0, tok = [0, 0, 0], grip = [1, 0, 0, 0];
 let shownTilt = tilt, shownZ = z, shownArm = 0, side = "front";
-let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idle = 0;
+let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false;
 const HOLD = [2.4, 2.6, 2.4, 1.3, 1.3, 2.0, 3.2];
 const ease = (a, b, dt, t) => still.matches ? b : (Math.abs(b - a) < 0.004 ? b : a + (b - a) * (1 - Math.exp(-dt / t)));
 const go3 = (x, y, z) => translateAlong(P, [x, y, z]);
@@ -330,7 +330,7 @@ function tick(now) {
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const go = (n) => { stop = Math.min(6, Math.max(0, n)); touring = false; clock = 0; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; run(); }, 4200); run(); };
+const go = (n) => { stop = Math.min(6, Math.max(0, n)); touring = false; clock = 0; run(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
 stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); const n = Math.min(6, Math.max(0, Math.floor(((e.clientX - b.left) / b.width - 0.06) / 0.88 * 7))); if (n !== stop || touring) go(n); });
 stage.addEventListener("keydown", (e) => { const n = { ArrowRight: stop + 1, ArrowUp: stop + 1, ArrowLeft: stop - 1, ArrowDown: stop - 1, Home: 0, End: 6 }[e.key]; if (n === undefined) return; e.preventDefault(); go(n); });
@@ -338,7 +338,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "One bed, four docks", hint: "Hover or arrow keys: move the patient", readout: "Emergency · bed docked",
+  fig: "Fig 1", title: "One bed, four docks", hint: "Hover, tap or arrow keys: move the patient", readout: "Emergency · bed docked",
   keys: [{ mark: "lit", label: "Bed: one admission, with its chart on the foot end" }, { mark: "raised", label: "Hook and lamp: the bed is held at one dock, and the board shows it" }, { mark: "flat", label: "Three tokens at the gate: summary, bill, medicines" }],
   caption: "The bed is always at one dock or on the way to one, never in two places. At a dock the hook slides over the foot bar and the lamp rises. The gate to discharge is held shut by three tokens. When the summary is signed, the bill is clear (paid, covered or marked as due) and the medicines are handed over, all three are down, the arm lifts, and the patient goes home.",
   stage: `role="slider" aria-label="Bed track: arrow keys move the patient from emergency to discharge" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-valuetext="Emergency, bed docked"`,

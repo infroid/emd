@@ -35,7 +35,7 @@
 
 <h2 id="map"><span class="n">02</span>Rule map</h2>
 <div class="tbl"><table><thead><tr><th>Rule</th><th>In one line</th><th>What we build</th><th>Projects</th><th>First needed</th></tr></thead><tbody>
-<tr><th>DPDP Act 2023 and Rules 2025</th><td>Ask clearly, use only for that, protect, let people leave <a class="lb" data-k="verified" href="sources.html#consent-standard-withdrawal">verified</a></td><td>Consent ledger, notice in 22 languages plus English, privacy desk, breach kit</td><td><a href="record-consent.html">Record</a>, <a href="core.html">Core</a>, <a href="patient-app.html">Patient app</a></td><td>Phase 0</td></tr>
+<tr><th>DPDP Act 2023 and Rules 2025</th><td>Ask clearly, use only for that, protect, let people leave <a class="lb" data-k="verified" href="sources.html#consent-standard-withdrawal">verified</a></td><td>Consent ledger, notice in English, Hindi and Marathi first, built so the 22 languages the law lists can be added, privacy desk, breach kit</td><td><a href="record-consent.html">Record</a>, <a href="core.html">Core</a>, <a href="patient-app.html">Patient app</a></td><td>Phase 0</td></tr>
 <tr><th>SPDI Rules 2011</th><td>Older privacy rules, still bind until May 2027 <a class="lb" data-k="verified" href="sources.html#spdi-status">verified</a></td><td>Same controls, stricter rule wins</td><td><a href="core.html">Core</a></td><td>Phase 0</td></tr>
 <tr><th>CERT-In directions</th><td>Report cyber incidents in 6 hours <a class="lb" data-k="verified" href="sources.html#certin-6h-in-force">verified</a>, keep logs 180 days <a class="lb" data-k="verified" href="sources.html#certin-180-day-logs">verified</a></td><td>On-call person, report template, logs in India for one year</td><td><a href="core.html">Core</a></td><td>Phase 0</td></tr>
 <tr><th>ABDM</th><td>National health network. Optional for patients, useful for clinics, needed for quality badges <a class="lb" data-k="verified" href="sources.html#nabh-cms-certification">verified</a></td><td>ABHA link, share and fetch, after milestone tests</td><td><a href="record-consent.html">Record</a>, <a href="connections.html">Connections</a></td><td>Phase 2</td></tr>
@@ -79,7 +79,7 @@
 <div class="tbl"><table><thead><tr><th>Record</th><th>Keep for</th><th>Then</th><th>Basis</th></tr></thead><tbody>
 <tr><th>Visit, prescription, report</th><td>No end date for now. Locked, never wiped <a class="lb" data-k="verified" href="sources.html#ehr-2016">verified</a></td><td>Hidden from everyone but the patient and a legal request</td><td>Two rules pull apart: "never destroy" and "erase on request" <a class="lb" data-k="verified" href="sources.html#erasure-duty-act">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Inpatient file</th><td>At least 3 years <a class="lb" data-k="reported" href="sources.html#mci-3-years-72h">reported</a>. We keep as above</td><td>Same</td><td>Longer for children and court cases <span class="lb" data-k="lawyer">lawyer</span></td></tr>
-<tr><th>Consult audio</th><td>Deleted when the doctor signs</td><td>Gone</td><td>Our choice. Keep only what is needed</td></tr>
+<tr><th>Consult audio</th><td>Deleted when the doctor signs</td><td>Gone</td><td>Our choice, to keep only what is needed. Must fit the one-year rule <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Schedule H1 register</th><td>3 years <a class="lb" data-k="verified" href="sources.html#h-h1-x-retention">verified</a></td><td>Export, then erase</td><td>Drugs Rules</td></tr>
 <tr><th>Form F (scans)</th><td>2 years, or until a case ends. Printed and signed copy too <a class="lb" data-k="verified" href="sources.html#pcpndt-retention">verified</a></td><td>Clinic decides</td><td>Scan law</td></tr>
 <tr><th>Bills and payments</th><td>8 years <span class="lb" data-k="assumed">assumed</span></td><td>Erase names, keep totals</td><td>Tax law. Accountant to confirm</td></tr>
@@ -104,16 +104,16 @@
 <p>Rehearse twice a year with made-up data. No exception for a small breach was found <a class="lb" data-k="verified" href="sources.html#breach-72h">verified</a>. Highest fine: ₹250 crore for weak security, ₹200 crore for not telling, ₹200 crore for children's data <a class="lb" data-k="verified" href="sources.html#penalties">verified</a>.</p>
 
 <h2 id="security"><span class="n">07</span>Security basics</h2>
-<p class="sub">These are the legal minimum <a class="lb" data-k="verified" href="sources.html#security-safeguards-rule6">verified</a>, so they ship in Phase 0 for every tier, never as a paid extra.</p>
+<p class="sub">Most of these are the legal minimum <a class="lb" data-k="verified" href="sources.html#security-safeguards-rule6">verified</a>, so they ship in Phase 0 for every tier (the outside test comes before the first hospital), never as a paid extra.</p>
 <div class="tbl" data-dense><table><thead><tr><th>Control</th><th>How</th><th>Check</th></tr></thead><tbody>
 <tr><th>Encrypted</th><td>In transit and at rest. Extra field-level lock for ABHA number, phone, HIV and mental health notes</td><td>Test reads the raw table and finds no plain text</td></tr>
 <tr><th>Walls between clinics</th><td>Row-level security on <code>org_id</code></td><td>Automated test: clinic A asks for clinic B's patient and gets nothing</td></tr>
 <tr><th>Right person</th><td>Roles, mobile OTP, passkey for owners</td><td>Every API call has a role test</td></tr>
-<tr><th>Every view logged</th><td><code>AccessLog</code>, add-only, chained</td><td>Patient sees the entry within a minute</td></tr>
+<tr><th>Every view logged</th><td><code>AccessLog</code>, add-only. The staff log, <code>AuditEvent</code>, is also chained</td><td>Patient sees the entry within a minute</td></tr>
 <tr><th>Backups</th><td>Point-in-time, India region</td><td>Restore drill every month</td></tr>
 <tr><th>Stays in India</th><td>Database on Supabase, Mumbai <a class="lb" data-k="verified" href="sources.html#supabase-mumbai">verified</a>. Files on S3, Mumbai <a class="lb" data-k="verified" href="sources.html#s3-mumbai-price">verified</a>. AI model through an India-only route <a class="lb" data-k="verified" href="sources.html#bedrock-claude-india">verified</a>. Not Neon <a class="lb" data-k="verified" href="sources.html#neon-no-mumbai">verified</a> or R2 <a class="lb" data-k="verified" href="sources.html#r2-no-india-lock">verified</a> for patient data</td><td>Region shown in the vendor list, checked at each release</td></tr>
 <tr><th>Vendors</th><td>Contract, India region where offered, no training on our data</td><td>Vendor list with dates, reviewed twice a year</td></tr>
-<tr><th>Outside test</th><td>Security audit by a CERT-In listed firm, yearly <a class="lb" data-k="verified" href="sources.html#certin-annual-audit">verified</a></td><td>Report on file before the first hospital</td></tr>
+<tr><th>Outside test</th><td>Security audit by a CERT-In listed firm, yearly. Advised, not a clear legal must for a small company <a class="lb" data-k="verified" href="sources.html#certin-annual-audit">verified</a></td><td>Report on file before the first hospital</td></tr>
 </tbody></table></div>
 
 <h2 id="abdm"><span class="n">08</span>ABDM, the national health network</h2>

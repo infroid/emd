@@ -231,7 +231,9 @@
 </main>
 </div>
 <script src="assets/plan.js"></script>
-<script>document.querySelector(".find input").oninput=(e)=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll(".grp").forEach((g)=>{let n=0;g.querySelectorAll("li").forEach((l)=>{const on=!q||l.textContent.toLowerCase().includes(q);l.hidden=!on;n+=on});g.hidden=!n})}</script>
+<script>document.querySelector(".find input").oninput=(e)=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll(".grp").forEach((g)=>{let n=0;g.querySelectorAll("li").forEach((l)=>{const on=!q||l.textContent.toLowerCase().includes(q);l.hidden=!on;n+=on});g.hidden=!n});noFact.textContent=document.querySelector(".grp:not([hidden])")?"":"No fact matches. Try one shorter word."};
+const noFact=document.createElement("p");noFact.className="sub";noFact.setAttribute("role","status");document.querySelector(".find").after(noFact);
+document.querySelector(".toc").addEventListener("click",()=>{const i=document.querySelector(".find input");if(i.value){i.value="";i.dispatchEvent(new Event("input"))}});</script>
 
 </body>
 </html>

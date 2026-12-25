@@ -290,7 +290,7 @@ const olds = [1, 2, 3, 4].map((a) => svg.querySelector('[data-old="' + a + '"]')
 const flat = { "-1": sheet(C.open, -1), 0: sheet(C.open, 0), 1: sheet(C.open, 1) };
 const metal = [0, 1].map((n) => [block(n, false), block(n, true)]);
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-let t = ${START}, goal = t, v = 0, frame = 0, last = 0, touring = !still.matches, visible = false, idle = 0;
+let t = ${START}, goal = t, v = 0, frame = 0, last = 0, touring = !still.matches, visible = false;
 const was = {};
 const put = (el, key, html) => { if (was[key] !== html) { was[key] = html; el.innerHTML = html; } };
 function draw() {
@@ -326,7 +326,7 @@ function tick(now) {
   frame = visible && !rest && !(still.matches) ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const go = (to) => { goal = to; touring = false; clearTimeout(idle); idle = setTimeout(() => { touring = !still.matches; run(); }, 4200); run(); };
+const go = (to) => { goal = to; touring = false; run(); };
 const stopAt = (i) => Math.floor(i / 3) * HALF + STOPS[((i % 3) + 3) % 3];
 const nearest = (x) => { const h = Math.floor(x / HALF), u = x - h * HALF; let i = 0; while (i < 2 && STOPS[i] < u - 0.02) i++; return h * 3 + i; };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
@@ -346,7 +346,7 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "One forme, many prints", hint: "Hover or arrow keys: print, swap a block", readout: first.say,
+  fig: "Fig 1", title: "One forme, many prints", hint: "Hover, tap or arrow keys: print, swap a block", readout: first.say,
   keys: [{ mark: "lit", label: "Timings block: the one thing the doctor changed" }, { mark: "raised", label: "Name, fees and services blocks: stay locked" }, { mark: "flat", label: "Rack: every print, newest in front" }],
   caption: "The doctor's profile is the forme: metal blocks locked in a frame. Every pull of the platen prints the same page, so the website, the booking chat and the doctor card in the app cannot disagree. Change one block and only that part of the next print changes.",
   stage: `role="slider" aria-label="Letterpress: arrow keys print, print again, then swap the timings block" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="${first.say}"`,
