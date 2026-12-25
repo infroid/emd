@@ -1,3 +1,20 @@
+# App prototypes
+
+| Folder | What it is | Use it for |
+|---|---|---|
+| `vnext/` | Newest Claude Design of the patient app (v-next), 80 screens. Images shrunk for the repo | The look and behaviour of the patient app. Gallery: `docs/plan/screens.html` |
+| `project/` | Earlier version of the same app, plus 9 first-slice screens (doctor, WhatsApp, check-in) | First-slice screens until they move to the new look |
+| `tools/` | Screenshot scripts | `capture-plan.js` rebuilds the images in `docs/plan/img` |
+
+Run: `python3 -m http.server 8765` in this folder, then open `/vnext/` or `/project/`. Both load React from a CDN.
+Deep links: `?s=<screen>&p=<json params>&t=dark`, for example `/vnext/?s=abhaConsentReq`.
+
+Known untrue claims inside the prototypes: "ABDM certified", "compliant" badges, encryption wording. See `docs/plan/index.html#fix`.
+
+---
+
+The original handoff note from Claude Design follows.
+
 # CODING AGENTS: READ THIS FIRST
 
 This is a **handoff bundle** from Claude Design (claude.ai/design).
