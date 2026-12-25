@@ -206,7 +206,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const READY = "ready \\u00b7 hold for 3 seconds", GONE = "released, nothing sent", SENT = "sent, waiting for a reply";
 let t = 0, sent = false, held = false, want = null, said = READY, saidFor = 0, since = 0, resetting = 0;
 let bolt = 0, boltRate = 0, arm = C.cocked, armRate = 0, flagZ = 0, flagRate = 0, shake = 0, shakeAt = 0, struck = false;
-let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, idle = 0, drawn = {};
+let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, drawn = {};
 const put = (name, key, make) => { if (drawn[name] !== key) { drawn[name] = key; part[name].innerHTML = make(); } };
 const round = (v, by) => Math.round(v * by) / by;
 function draw() {
@@ -260,9 +260,8 @@ function tick(now) {
   frame = visible && !calm ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
-const later = () => { clearTimeout(idle); idle = setTimeout(() => { if (held) return later(); want = null; clock = 0; if (sent) resetting = 1; run(); }, sent ? 6500 : 4200); };
-const mine = () => { touring = false; later(); run(); };
-const press = () => { if (held) return; if (sent || t > 0.05) resetting = 1; // every hold starts from zero
+const mine = () => { touring = false; run(); };
+const press = () => { if (held) return; if (sent || t > 0) resetting = 1; // every hold starts from zero
   said = READY; saidFor = 0; want = null; held = true; mine(); };
 const release = () => { if (!held) return; held = false; mine(); };
 const step = (n) => { n = Math.min(3, Math.max(0, n)); if (sent && n < 3) resetting = 1; held = false; saidFor = 0; said = READY; want = n; mine(); };

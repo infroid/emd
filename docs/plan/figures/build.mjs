@@ -32,7 +32,7 @@ const slugs = want.length ? want : readdirSync(HERE).filter((f) => f.endsWith(".
 for (const slug of slugs) {
   const { default: f } = await import(pathToFileURL(join(HERE, `${slug}.mjs`)).href);
   const plate = k.plateHtml({ fig: f.fig, title: f.title, hint: f.hint, readout: f.readout, keys: f.keys, caption: f.caption, body: `<div class="iso-stage" id="fig-${slug}" tabindex="0" ${f.stage}>${f.svg}</div>` });
-  const live = `(() => {\nconst { ${names.join(", ")} } = window.Iso;\nconst stage = document.getElementById("fig-${slug}");\nconst svg = stage.querySelector("svg");\nconst readout = stage.closest(".iso-plate").querySelector("[data-readout]");\n${f.live}\n})();`;
+  const live = `(() => {\nconst { ${names.join(", ")} } = window.Iso;\nconst stage = document.getElementById("fig-${slug}");\nconst svg = stage.querySelector("svg");\nconst readout = stage.closest(".iso-plate").querySelector("[data-readout]");\n${f.live}\nstage.addEventListener("focus", () => { touring = false; }); // a focused figure moves only when the reader moves it\n})();`;
   const block = `${START}\n<div class="iso">${plate}</div>\n<script src="assets/iso.js"></script>\n<script>${live.replace(/<\/(script)/gi, "<\\/$1")}</script>\n${END}`;
   const page = join(PLAN, `${slug}.html`);
   if (!existsSync(page)) { console.log(`${slug}: page missing, skipped`); continue; }

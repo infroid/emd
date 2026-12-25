@@ -172,6 +172,7 @@ stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRe
 stage.addEventListener("keydown", (e) => { const n = { ArrowRight: stop + 1, ArrowUp: stop + 1, ArrowLeft: stop - 1, ArrowDown: stop - 1, Home: 0, End: LAST }[e.key]; if (n === undefined) return; e.preventDefault(); go(n); });
 draw();
 
+stage.addEventListener("focus", () => { touring = false; }); // a focused figure moves only when the reader moves it
 })();</script>
 <!-- figure:end -->
 

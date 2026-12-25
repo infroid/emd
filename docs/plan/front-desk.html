@@ -227,6 +227,7 @@ stage.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") ho
 stage.addEventListener("keydown", (e) => { const kind = { Enter: "next", " ": "next", ArrowRight: "next", ArrowUp: "next", ArrowDown: "late", ArrowLeft: "late" }[e.key]; if (!kind) return; e.preventDefault(); if (!e.repeat) call(kind); });
 draw();
 
+stage.addEventListener("focus", () => { touring = false; }); // a focused figure moves only when the reader moves it
 })();</script>
 <!-- figure:end -->
 

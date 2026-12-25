@@ -225,6 +225,7 @@ stage.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRe
 stage.addEventListener("keydown", (e) => { const n = { ArrowRight: want + 1, ArrowUp: want + 1, ArrowLeft: want - 1, ArrowDown: want - 1, Home: 0, End: 2 }[e.key]; if (n === undefined) return; e.preventDefault(); go(n); });
 draw();
 
+stage.addEventListener("focus", () => { touring = false; }); // a focused figure moves only when the reader moves it
 })();</script>
 <!-- figure:end -->
 
@@ -272,8 +273,8 @@ draw();
 <li data-w="system"><small>Minute 0</small><b>Alert</b>One named person owns it</li>
 <li data-w="partner"><small>Hour 1</small><b>Stop it</b>Revoke sessions and keys, keep all logs</li>
 <li data-w="partner"><small>By hour 6</small><b>CERT-In report</b>India's cyber agency. Applies today</li>
-<li data-w="partner"><small>Same day</small><b>Tell clinics and patients</b>What leaked, what to do, whom to call</li>
-<li data-w="partner"><small>Same day</small><b>First notice to the Board</b>From May 2027</li>
+<li data-w="partner"><small>Without delay</small><b>Tell clinics and patients</b>What leaked, what to do, whom to call</li>
+<li data-w="partner"><small>Without delay</small><b>First notice to the Board</b>From May 2027</li>
 <li data-w="partner"><small>By hour 72</small><b>Full details to the Board</b>From May 2027</li>
 <li data-w="partner"><small>Week 2</small><b>Written review</b>Cause, fix, new test</li>
 </ol>

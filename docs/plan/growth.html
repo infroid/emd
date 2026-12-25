@@ -190,6 +190,7 @@ stage.addEventListener("keydown", (e) => {
 if (still.matches) { push = pushOf(); ham.at = Math.min(push, STRIKE); }
 draw();
 
+stage.addEventListener("focus", () => { touring = false; }); // a focused figure moves only when the reader moves it
 })();</script>
 <!-- figure:end -->
 

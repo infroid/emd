@@ -187,6 +187,7 @@ stage.addEventListener("keydown", (e) => {
 if (still.matches) { ext = REACH; glow[0] = 1; }
 draw();
 
+stage.addEventListener("focus", () => { touring = false; }); // a focused figure moves only when the reader moves it
 })();</script>
 <!-- figure:end -->
 <style>@media(max-width:560px){main .tbl table{min-width:640px}.iso .iso-plate .iso-stage .iso-svg{width:112%;margin:0 -6%}}.u-h{max-width:none}.cn-svc td:first-of-type{min-width:120px}.cn-svc th:first-child{min-width:128px}.cn-svc td{min-width:112px}</style>
