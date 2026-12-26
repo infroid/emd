@@ -32,9 +32,9 @@ function ScreenFrame({ entry, cfg, nav, enter, extraCls }) {
 const TAB_ROOT = { home: 'home', records: 'ehr', sos: 'sos', doctors: 'doctors', profile: 'profile' };
 
 function App() {
-  const [stack, setStack] = useState(() => [{ key: window.INITIAL_SCREEN || 'splash', params: {}, id: 0, enter: 'fade' }]);
+  const [stack, setStack] = useState(() => [{ key: window.INITIAL_SCREEN || 'splash', params: window.INITIAL_PARAMS || {}, id: 0, enter: window.INITIAL_PARAMS ? 'none' : 'fade' }]);
   const [leaving, setLeaving] = useState(null);
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(window.INITIAL_THEME || 'light');
   const [toast, setToast] = useState(null);
   const [scale, setScale] = useState(1);
   const idRef = useRef(1);
@@ -144,7 +144,7 @@ function App() {
                 )}
               </div>
 
-              {cfg.tabs && <TabBar active={activeTab} onTab={(t) => nav.tab(t)} />}
+              {cfg.tabs && (cfg.tabbar ? React.createElement(cfg.tabbar, { active: activeTab, nav }) : <TabBar active={activeTab} onTab={(t) => nav.tab(t)} />)}
 
               {toast && (
                 <div style={{ position: 'absolute', top: 52, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 90, padding: '0 16px' }}>
