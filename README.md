@@ -1,7 +1,7 @@
 # EaseMyDisease — App Landing Page
 
 A mobile-first marketing landing page for **EaseMyDisease** — a calm health app that
-brings one-touch **emergency SOS**, an **end-to-end encrypted health vault**, an
+brings one-touch **emergency SOS**, a **health vault**, an
 **interactive body map**, **doctors on call** and **medication tracking** into one
 place. Built for the whole family.
 
@@ -24,7 +24,7 @@ Every core flow is explained to an end user with a real mockup of that screen:
 | **Doctors on call** | Doctor profile, fees, and an in-call video consult with live translation |
 | **Medications** | 7-day adherence, refill alerts, and the diet/nutrition hand-off |
 | **Family · Profile · Insurance** | Medical ID card, family vaults, digital insurance card |
-| **Security** | End-to-end encryption, biometric lock, time-boxed sharing, FHIR/PDF export |
+| **Security** | Biometric lock, time-boxed sharing, FHIR/PDF export |
 | **Every screen** | A swipe gallery: device verification (OTP), lab results, booking, chat, notifications, secure sharing |
 | **How it works · Comparison · Testimonials · Pricing · FAQ · Download** | Supporting marketing flow |
 
