@@ -20,7 +20,7 @@ Every core flow is explained to an end user with a real mockup of that screen:
 | **Dashboard** | Health score (82/100) with Heart · Move · Glucose rings, quick actions, today's meds & meal plan |
 | **SOS Emergency** | Hold-to-dispatch button → "Help is on the way" with live ETA, responder & auto-shared medical data |
 | **Body Map** | Tap-an-organ anatomy view with function & fitness scores and linked records |
-| **Health Vault** | 247 encrypted records, categories, and OCR scan-to-vault auto-filing |
+| **Health Vault** | 247 records, categories, and OCR scan-to-vault auto-filing |
 | **Doctors on call** | Doctor profile, fees, and an in-call video consult with live translation |
 | **Medications** | 7-day adherence, refill alerts, and the diet/nutrition hand-off |
 | **Family · Profile · Insurance** | Medical ID card, family vaults, digital insurance card |
