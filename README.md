@@ -41,7 +41,6 @@ site/            The landing page (the deliverable)
   assets/logos/    EaseMyDisease brand logos
 design/          The exported EaseMyDisease design system (tokens, components, UI kits)
 mockup/          The high-fidelity app prototype (per-feature screens + screenshots)
-docs/            Product plan. Open docs/plan/index.html first; status.md and decisions.md track where it stands
 .github/workflows/deploy-pages.yml   Publishes site/ to GitHub Pages on push to main
 ```
 

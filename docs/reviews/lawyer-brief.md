@@ -132,7 +132,7 @@ After the day 3 reply, the doctor may call, write advice or approve a repeat med
 | How long must audit logs, consent proof and money records be kept? | Logs 3 years, bills 8 years, consent proof as long as the record plus 1 year | End of year one |
 | Which state clinic laws apply? Maharashtra's Assembly passed a new bill on 16 December 2026 | Registration number is stored | Choice of pilot state |
 
-**Later phases, for information only.** This list is shortened. Every item marked "lawyer" is on its module page in the [plan](../plan/index.html).
+**Later phases, for information only.** This list is shortened. Every item marked "lawyer" is on its module page in the plan.
 
 - **Phase 2, bigger clinics:** ABDM consent next to privacy-law consent, pharmacy delivery and generic swaps, giving medicine without a drug licence, partner labs, recall messages and health camps, hand-over of diet details to MyFoodCraving.
 - **Phase 3, hospitals:** inpatient file periods, early-warning colours and cited answers as a medical device, surgical consent on a tablet, pregnancy scan forms, waste and radiation papers, licences for medical text.
@@ -156,7 +156,7 @@ After the day 3 reply, the doctor may call, write advice or approve a repeat med
 
 ## Rules we read
 
-All opened on or before 25 December 2026. We can also send our [full source list](../plan/sources.html) and [rule map](../plan/compliance.html).
+All opened on or before 25 December 2026. We can also send our full source list and rule map.
 
 - [Data protection Act, 2023](https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf): sections 5 to 9 and 12
 - [Data protection Rules, 2025](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf): rules 3, 6 to 10, 12 and 14

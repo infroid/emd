@@ -158,4 +158,4 @@ Phase 2 is bigger clinics, Phase 3 is hospitals, Phase 4 is hospital chains.
 
 **Please do not send real patient details.** Made-up examples are enough.
 
-_More detail, which we can send: [first pilot spec](../prd/first-slice-solo-clinic.md), [doctor workspace](../plan/doctor.html), [AI rules and tests](../plan/intelligence.html)._
+_More detail, which we can send: first pilot spec, doctor workspace, AI rules and tests._
