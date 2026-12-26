@@ -3,7 +3,7 @@
 A mobile-first marketing landing page for **EaseMyDisease** — a calm health app that
 brings one-touch **emergency SOS**, an **end-to-end encrypted health vault**, an
 **interactive body map**, **doctors on call** and **medication tracking** into one
-place. HIPAA-compliant, built for the whole family.
+place. Built for the whole family.
 
 The page is built directly on the **EaseMyDisease design system** (red-primary brand,
 Plus Jakarta Sans + Inter, warm dark mode) and recreates the actual app screens as
