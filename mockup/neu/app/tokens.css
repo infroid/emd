@@ -1,0 +1,128 @@
+/* tokens.css: the one palette behind every screen, light and dark.
+   Everything is a single sheet of soft material lit from the top left, so
+   colour comes in only three roles:
+     violet = act or chosen, red = emergency or destroy, amber / green = watch / fine. */
+
+@property --lift { syntax: '<number>'; inherits: true;  initial-value: 1; }  /* how far the whole relief is out, 0..1 */
+@property --up   { syntax: '<number>'; inherits: false; initial-value: 0; }  /* this part is raised, 0..1 */
+@property --dent { syntax: '<number>'; inherits: false; initial-value: 0; }  /* this part is pressed in, 0..1 */
+@property --e    { syntax: '<length>'; inherits: false; initial-value: 4px; }/* height of this part */
+
+:root {
+  /* sheet */
+  --bg-1: #ECEBF3;            /* face of a raised part */
+  --bg-2: #E7E6EF;            /* the sheet itself */
+  --bg-3: #DEDCE8;            /* floor of a well */
+  --face: linear-gradient(145deg, #F1F0F7, #E6E4EE);
+  --sl: #FFFFFF;              /* light edge */
+  --sd: rgba(146, 139, 180, .52);   /* shaded edge */
+  --sd-in: rgba(128, 120, 166, .50);
+  --sl-in: rgba(255, 255, 255, .95);
+  --rim: rgba(255, 255, 255, .75);
+  --groove-d: rgba(140, 132, 176, .34);
+  --groove-l: rgba(255, 255, 255, .9);
+  --edge: #847DA2;            /* 3:1 edge for inputs, switches, ticks */
+  --scrim: rgba(92, 85, 128, .26);
+
+  /* ink */
+  --ink: #221F33;             /* fixed dark: camera views, QR modules */
+  --on: #FFFFFF;              /* on a filled surface */
+  --plaque: #F8F7FC;          /* fixed light: behind QR codes */
+  --fg-1: #221F33;
+  --fg-2: #444059;
+  --fg-muted: #5C5773;
+  --fg-faint: #847DA2;
+  --fg-inverse: #FFFFFF;
+
+  /* act / chosen */
+  --action: #6D3FE6;
+  --action-hi: #8560F0;
+  --action-lo: #5A2ECB;
+  --slab-hi: #7A4DEC; --slab: #6A3CE2; --slab-lo: #552AC4;   /* large filled parts carry text, so they stay a shade deeper */
+  --action-text: #5527C2;
+  --action-soft: rgba(109, 63, 230, .13);
+  /* emergency / destroy */
+  --accent: #D4263F;
+  --accent-hi: #E94A5F;
+  --accent-lo: #B31A31;
+  --slab-red-hi: #D9364E; --slab-red: #CC2139; --slab-red-lo: #AC182E;
+  --accent-text: #A8142C;
+  --accent-soft: rgba(212, 38, 63, .11);
+  /* watch, fine */
+  --c-violet: #6D3FE6; --c-red: #D4263F; --c-amber: #B56E00; --c-green: #15855A;   /* rings, charts and small icons: at least 3:1 on the sheet */
+  --emd-warning: #D98A0B;
+  --warn-fg: #7A4600;
+  --warn-bg: rgba(233, 158, 32, .20);
+  --emd-success: #1C9A67;
+  --success-fg: #0B5E3D;
+  --success-bg: rgba(28, 154, 103, .15);
+
+  /* second hue for charts with several parts: tints of the same families */
+  --mix-1: #6D3FE6; --mix-2: #A58BF2; --mix-3: #E2647A; --mix-4: #E3A33A; --mix-5: #3BAE80;
+
+  color-scheme: light;
+}
+
+:root[data-bs-theme="dark"], .night {
+  --bg-1: #302D3C;
+  --bg-2: #2A2835;
+  --bg-3: #211F2A;
+  --face: linear-gradient(145deg, #353243, #2B2836);
+  --sl: rgba(255, 255, 255, .065);
+  --sd: rgba(9, 7, 17, .58);
+  --sd-in: rgba(9, 7, 17, .62);
+  --sl-in: rgba(255, 255, 255, .06);
+  --rim: rgba(255, 255, 255, .07);
+  --groove-d: rgba(9, 7, 17, .55);
+  --groove-l: rgba(255, 255, 255, .055);
+  --edge: #8A84A3;
+  --scrim: rgba(9, 7, 17, .5);
+
+  --fg-1: #F3F1FA;
+  --fg-2: #D3CFE1;
+  --fg-muted: #ADA7C2;
+  --fg-faint: #7F7996;
+
+  --action: #7A52F0;
+  --action-hi: #8A65F3;
+  --action-lo: #6238D8;
+  --slab-hi: #7750EA; --slab: #6A42DF; --slab-lo: #5430C2;
+  --action-text: #C0AEFF;
+  --action-soft: rgba(146, 112, 255, .20);
+  --accent: #DB3049;
+  --accent-hi: #E54A60;
+  --accent-lo: #B81F37;
+  --slab-red-hi: #D2354D; --slab-red: #C2253C; --slab-red-lo: #A01A2F;
+  --accent-text: #FF9DAB;
+  --accent-soft: rgba(238, 70, 95, .18);
+  --c-violet: #A085F8; --c-red: #F2677C; --c-amber: #EDA935; --c-green: #3FC28B;
+  --emd-warning: #EDA935;
+  --warn-fg: #F7C873;
+  --warn-bg: rgba(237, 169, 53, .16);
+  --emd-success: #35B981;
+  --success-fg: #7FE0B4;
+  --success-bg: rgba(53, 185, 129, .16);
+  --mix-1: #8F6BFA; --mix-2: #C0AEFF; --mix-3: #F0798D; --mix-4: #EDB456; --mix-5: #4FC794;
+
+  color-scheme: dark;
+}
+
+/* older names that the screens still use, all pointing at the palette above */
+:root, .night {
+  --emd-doctor: var(--action); --emd-info: var(--action); --emd-error: var(--accent); --emd-gray-900: var(--ink);
+  --danger: var(--accent); --danger-text: var(--accent-text); --danger-soft: var(--accent-soft);
+  --info-fg: var(--action-text); --info-bg: var(--action-soft);
+  --border-1: var(--groove-d); --border-2: var(--edge); --bg-inverse: var(--fg-1);
+  --disabled-fg: var(--fg-muted); --disabled-bg: var(--bg-2);
+  --focus-ring: var(--action); --focus-halo: var(--action-soft);
+
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* one set of timings, see motion.js */
+  --t-press: .12s;
+  --t-move: .42s;
+  --spring: linear(0, 0.034 3%, 0.118 6%, 0.275 10%, 0.491 15%, 0.688 20%, 0.844 25%, 0.953 30%, 1.02 35%, 1.053 40%, 1.063 46%, 1.055 52%, 1.033 60%, 1.011 70%, 0.999 80%, 1);
+  --settle: cubic-bezier(.22, .9, .24, 1);
+}
