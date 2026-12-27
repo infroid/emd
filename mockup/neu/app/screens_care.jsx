@@ -46,10 +46,10 @@ function ScreenHelpCenter({ nav }) {
         <SectionLabel>Still stuck?</SectionLabel>
         <MList>
           <MRow leading={<Obj src="assets/obj/chat.webp" size={38} />} title="Chat with EMD Care" sub="Typically replies in under a minute" onClick={() => nav.push('supportChat')} />
-          <MRow leading={<Obj src="assets/obj/desktop-telephone.webp" size={38} />} title="Request a call back" sub="EMD Care calls the number on your account" chev={false} onClick={() => nav.toast('Call back requested — we’ll ring you shortly', 'telephone-fill')} />
-          <MRow icon="heart-pulse-fill" iconTone="teal" title="ABDM helpline · 14477" sub="Toll-free · ABHA number, address and KYC issues" chev={false} onClick={() => nav.toast('Calling the ABDM helpline 14477…', 'telephone-fill')} />
-          <MRow icon="chat-left-dots-fill" iconTone="amber" title="Grievance Officer" sub="Formal complaints · answered within 15 days" onClick={() => nav.push('grievance')} />
-          <MRow leading={<span className="ico tone-green" style={{ width: 38, height: 38, borderRadius: 12, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, flexShrink: 0 }}><I name="shield-lock-fill" /></span>} title="Security & compliance" sub="How your data is protected" onClick={() => nav.push('compliance')} />
+          <MRow leading={<Obj src="assets/obj/desktop-telephone.webp" size={38} />} title="Request a call back" sub="EMD Care calls the number on your account" chev={false} onClick={() => nav.toast('Call back requested — we’ll ring you shortly', 'telephone')} />
+          <MRow icon="heart-pulse" iconTone="teal" title="ABDM helpline · 14477" sub="Toll-free · ABHA number, address and KYC issues" chev={false} onClick={() => nav.toast('Calling the ABDM helpline 14477…', 'telephone')} />
+          <MRow icon="chat-left-dots" iconTone="amber" title="Grievance Officer" sub="Formal complaints · answered within 15 days" onClick={() => nav.push('grievance')} />
+          <MRow leading={<span className="ico tone-green" style={{ width: 38, height: 38, borderRadius: 12, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, flexShrink: 0 }}><I name="shield-lock" /></span>} title="Security & compliance" sub="How your data is protected" onClick={() => nav.push('compliance')} />
         </MList>
       </div>
     </React.Fragment>
@@ -104,7 +104,7 @@ function ScreenSupportChat({ nav, params }) {
       <div className="chat-bar">
         <MIconBtn icon="paperclip" ariaLabel="Attach a file" onClick={() => nav.toast('Attach a screenshot or report', 'paperclip')} />
         <input ref={box} placeholder="Describe the issue…" aria-label="Describe the issue" value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => e.key === 'Enter' && send()} />
-        <MIconBtn icon="send-fill" variant="solid" ariaLabel="Send" onClick={send} />
+        <MIconBtn icon="send" variant="solid" ariaLabel="Send" onClick={send} />
       </div>
     </React.Fragment>
   );
@@ -193,7 +193,7 @@ function SharedViewBanner({ nav }) {
   const s = SA.share;
   return (
     <div className="viewing">
-      <I name="eye-fill" style={{ fontSize: 14, color: 'var(--fg-2)', flexShrink: 0 }} />
+      <I name="eye" style={{ fontSize: 14, color: 'var(--fg-2)', flexShrink: 0 }} />
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={{ margin: 0, fontSize: 12.5, fontWeight: 700, color: 'var(--fg-1)', lineHeight: 1.25 }}>Viewing {s.first}'s shared records · Read only</p>
         <p style={{ margin: '2px 0 0', fontSize: 12, color: 'var(--fg-muted)', lineHeight: 1.35 }}>{s.scope} · until {saStamp(s.endsAt)}</p>
@@ -280,7 +280,7 @@ function ScreenEmergencyAuth({ nav }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Authorisation details" />
       <div className="scroll">
         <div className="card-soft" style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 12 }}>
-          <span className="ico tone-red" style={{ width: 46, height: 46, borderRadius: 14, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, flexShrink: 0 }}><I name="exclamation-octagon-fill" /></span>
+          <span className="ico tone-red" style={{ width: 46, height: 46, borderRadius: 14, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, flexShrink: 0 }}><I name="exclamation-octagon" /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15.5, margin: 0, color: 'var(--fg-1)' }}>{left ? 'Emergency consent active' : 'Emergency consent ended'}</p>
             <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{left ? `Ends in ${left} · ${saStamp(ends)}` : `Ended ${saStamp(ends)}`}</p>
@@ -371,7 +371,7 @@ function ScreenClaims({ nav }) {
               </div>
             ))}
           </div>
-          <p className="muted" style={{ fontSize: 11.5, margin: '12px 0 0', lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: 5 }}><I name="patch-check-fill" style={{ color: 'var(--success-fg)', marginTop: 2 }} />Exchanged with Sample Health over NHCX — the national claims rails.</p>
+          <p className="muted" style={{ fontSize: 11.5, margin: '12px 0 0', lineHeight: 1.5, display: 'flex', alignItems: 'flex-start', gap: 5 }}><I name="patch-check" style={{ color: 'var(--success-fg)', marginTop: 2 }} />Exchanged with Sample Health over NHCX — the national claims rails.</p>
           {openClaim.tone === 'red' && (
             <React.Fragment>
               <div className="spacer-12" />
@@ -384,8 +384,8 @@ function ScreenClaims({ nav }) {
       {newOpen && (
         <BottomSheet title="Start a new claim" sub="Pick how you paid — we prefill everything from your records." onClose={() => setNewOpen(false)}>
           <div className="stack-10">
-            <button className="method-card" onClick={() => { setNewOpen(false); nav.toast('Pre-auth request started with Sample Health', 'send-check-fill'); }}>
-              <span className="ico tone-green mc-ico"><I name="hospital-fill" /></span>
+            <button className="method-card" onClick={() => { setNewOpen(false); nav.toast('Pre-auth request started with Sample Health', 'send-check'); }}>
+              <span className="ico tone-green mc-ico"><I name="hospital" /></span>
               <div style={{ flex: 1 }}><p className="mc-t">Cashless pre-authorisation</p><p className="mc-s">For planned admission at a network hospital</p></div>
               <I name="chevron-right" style={{ color: 'var(--fg-muted)' }} />
             </button>

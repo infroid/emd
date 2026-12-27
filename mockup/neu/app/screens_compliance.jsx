@@ -48,10 +48,10 @@ function ScreenCompliance({ nav }) {
 
         <div style={{ display: 'flex', gap: 8 }}>
           <MButton variant="secondary" block icon="clock-history" onClick={() => nav.push('accessLog')}>Access log</MButton>
-          <MButton variant="secondary" block icon="person-check-fill" onClick={() => nav.push('dataRights')}>Data rights</MButton>
+          <MButton variant="secondary" block icon="person-check" onClick={() => nav.push('dataRights')}>Data rights</MButton>
         </div>
         <div className="spacer-8" />
-        <MButton variant="secondary" block icon="person-lines-fill" onClick={() => nav.push('grievance')}>Grievance Officer &amp; escalation</MButton>
+        <MButton variant="secondary" block icon="person-vcard" onClick={() => nav.push('grievance')}>Grievance Officer &amp; escalation</MButton>
 
       </div>
 
@@ -65,7 +65,7 @@ function ScreenCompliance({ nav }) {
           <div className="card-soft" style={{ marginBottom: 14 }}>
             {open.points.map((p, i) => (
               <div key={i} style={{ display: 'flex', gap: 9, alignItems: 'flex-start', padding: '5px 0' }}>
-                <I name="check-circle-fill" style={{ color: 'var(--success-fg)', fontSize: 13, marginTop: 2, flexShrink: 0 }} />
+                <I name="check-circle" style={{ color: 'var(--success-fg)', fontSize: 13, marginTop: 2, flexShrink: 0 }} />
                 <span style={{ fontSize: 13, color: 'var(--fg-1)', lineHeight: 1.4 }}>{p}</span>
               </div>
             ))}

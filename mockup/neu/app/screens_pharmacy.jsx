@@ -27,7 +27,7 @@ function ScreenPharmacy({ nav }) {
         {live && (
           <button className="card-soft tap" style={{ width: '100%', textAlign: 'left', marginBottom: 14 }} onClick={() => nav.push('orderTrack', { id: live.id })}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span className="ico tone-green" style={{ width: 44, height: 44, borderRadius: 13, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, flexShrink: 0 }}><I name="truck-front-fill" /></span>
+              <span className="ico tone-green" style={{ width: 44, height: 44, borderRadius: 13, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, flexShrink: 0 }}><I name="truck-front" /></span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, margin: 0, color: 'var(--fg-1)' }}>{live.status}</p>
                 <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{live.eta} · {live.items.length} items · {live.pharmacy}</p>
@@ -68,7 +68,7 @@ function ScreenPharmacy({ nav }) {
           ))}
         </div>
 
-        <SectionLabel action="Map" onAction={() => nav.toast('Opening pharmacy map', 'geo-alt-fill')}>Nearby pharmacies</SectionLabel>
+        <SectionLabel action="Map" onAction={() => nav.toast('Opening pharmacy map', 'geo-alt')}>Nearby pharmacies</SectionLabel>
         <MList style={{ marginBottom: 14 }}>
           {PHARMACIES.filter(p => p.distance).slice(0, 3).map(p => (
             <MRow key={p.id} leading={<span className={`ico tone-${p.tone}`}><I name="shop" /></span>} title={p.name} sub={`${p.branch} · ${p.distance}`}
@@ -181,7 +181,7 @@ function ScreenRefillCart({ nav, params }) {
             <div style={{ marginBottom: -10 }}>
               <div className="m-menu-sep" style={{ margin: '9px 0 0' }} />
               <button onClick={() => setGenInfo(true)} aria-haspopup="dialog" style={{ border: 0, background: 'transparent', padding: 0, minHeight: 44, textAlign: 'left', cursor: 'pointer', fontSize: 12, color: 'var(--success-fg)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-body)' }}>
-                <I name="patch-check-fill" /> You save {rupees(saved)} with generics · how it works
+                <I name="patch-check" /> You save {rupees(saved)} with generics · how it works
               </button>
             </div>
           )}
@@ -211,9 +211,9 @@ function ScreenRefillCart({ nav, params }) {
         <BottomSheet title="How generic swaps work" sub="A generic contains the exact same salt, strength and dose as the branded pack — at a lower price." onClose={() => setGenInfo(false)}>
           <MList>
             <MRow icon="capsule" iconTone="green" title="Same medicine" sub="Identical active ingredient & dosage" chev={false} />
-            <MRow icon="patch-check-fill" iconTone="blue" title="Equivalence has to be on record" sub="Swaps need an approved-equivalence record — authority, ID, effective date and source" chev={false} />
-            <MRow icon="person-check-fill" iconTone="purple" title="Pharmacist verified" sub="Every substitution is checked before dispatch" chev={false} />
-            <MRow icon="bell-fill" iconTone="amber" title="Your doctor is notified" sub="The swap is noted in your prescription history" chev={false} />
+            <MRow icon="patch-check" iconTone="blue" title="Equivalence has to be on record" sub="Swaps need an approved-equivalence record — authority, ID, effective date and source" chev={false} />
+            <MRow icon="person-check" iconTone="purple" title="Pharmacist verified" sub="Every substitution is checked before dispatch" chev={false} />
+            <MRow icon="bell" iconTone="amber" title="Your doctor is notified" sub="The swap is noted in your prescription history" chev={false} />
           </MList>
         </BottomSheet>
       )}
@@ -274,8 +274,8 @@ function ScreenPharmacyPick({ nav, params }) {
 
 // ── Checkout ──────────────────────────────────────────────────────────
 const RX_PAY = [
-  { id: 'upi',  icon: 'phone-fill',               tone: 'green', t: 'UPI', s: 'GPay, PhonePe, BHIM' },
-  { id: 'card', icon: 'credit-card-2-front-fill', tone: 'blue',  t: 'Card', s: 'Visa, Mastercard, RuPay' },
+  { id: 'upi',  icon: 'phone',               tone: 'green', t: 'UPI', s: 'GPay, PhonePe, BHIM' },
+  { id: 'card', icon: 'credit-card-2-front', tone: 'blue',  t: 'Card', s: 'Visa, Mastercard, RuPay' },
   { id: 'cod',  icon: 'cash-coin',                tone: 'amber', t: 'Cash', s: 'Pay the rider' },
 ];
 
@@ -344,7 +344,7 @@ function ScreenPharmacyCheckout({ nav, params }) {
       <div className="scroll" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100%' }} aria-live="polite">
         <div style={{ textAlign: 'center', maxWidth: 280 }}>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Ring value={72} size={110} stroke={9} color={phase === 'pending' ? 'var(--c-amber)' : 'var(--c-green)'} track="var(--bg-3)"><I name={phase === 'pending' ? (method === 'upi' ? 'phone-fill' : 'credit-card-2-front-fill') : 'bag-check-fill'} style={{ fontSize: 30, color: phase === 'pending' ? 'var(--warn-fg)' : 'var(--success-fg)' }} /></Ring>
+            <Ring value={72} size={110} stroke={9} color={phase === 'pending' ? 'var(--c-amber)' : 'var(--c-green)'} track="var(--bg-3)"><I name={phase === 'pending' ? (method === 'upi' ? 'phone' : 'credit-card-2-front') : 'bag-check'} style={{ fontSize: 30, color: phase === 'pending' ? 'var(--warn-fg)' : 'var(--success-fg)' }} /></Ring>
           </div>
           <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: '20px 0 6px' }}>{phase === 'placing' ? 'Placing your order…' : pendingUpi ? 'Approve in your UPI app' : 'Authorising your card…'}</h3>
           <p className="muted" style={{ fontSize: 13, margin: 0 }}>{rupees(total)} · {ph.name}</p>
@@ -361,7 +361,7 @@ function ScreenPharmacyCheckout({ nav, params }) {
         {/* deliver to */}
         {mode === 'delivery' ? (
           <button className="method-card" style={{ marginBottom: 12 }} onClick={() => setAddrOpen(true)}>
-            <span className="ico tone-blue mc-ico"><I name={addr === 'home' ? 'house-fill' : 'building-fill'} /></span>
+            <span className="ico tone-blue mc-ico"><I name={addr === 'home' ? 'house' : 'building'} /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <p className="mc-t">Deliver to {addr === 'home' ? 'Home' : 'Office'}</p>
               <p className="mc-s">{addr === 'home' ? USER.address : 'WeWork Galaxy, Residency Rd, Bengaluru 560025'}</p>
@@ -454,7 +454,7 @@ function ScreenPharmacyCheckout({ nav, params }) {
             <div className="spacer-12" />
           </div>
         )}
-        <MButton variant="primary" block innerRef={payRef} icon={phase === 'failed' ? 'arrow-repeat' : 'bag-check-fill'} onClick={startPay}>
+        <MButton variant="primary" block innerRef={payRef} icon={phase === 'failed' ? 'arrow-repeat' : 'bag-check'} onClick={startPay}>
           {phase === 'failed' ? `Retry · ${rupees(total)}` : method === 'cod' ? `Place order · ${rupees(total)} on delivery` : `Pay ${rupees(total)} & place order`}
         </MButton>
         <div className="card-soft" style={{ marginTop: 14 }}>
@@ -469,11 +469,11 @@ function ScreenPharmacyCheckout({ nav, params }) {
       {addrOpen && (
         <BottomSheet title="Deliver to" onClose={() => setAddrOpen(false)}>
           <div className="stack-10">
-            {[['home', 'house-fill', 'Home', USER.address], ['office', 'building-fill', 'Office', 'WeWork Galaxy, Residency Rd, Bengaluru 560025']].map(([id, icon, t, s]) => (
+            {[['home', 'house', 'Home', USER.address], ['office', 'building', 'Office', 'WeWork Galaxy, Residency Rd, Bengaluru 560025']].map(([id, icon, t, s]) => (
               <button key={id} className="method-card pick" aria-pressed={addr === id} onClick={() => { setAddr(id); setAddrOpen(false); }}>
                 <span className="ico tone-blue mc-ico"><I name={icon} /></span>
                 <div style={{ flex: 1, minWidth: 0 }}><p className="mc-t">{t}</p><p className="mc-s">{s}</p></div>
-                {addr === id && <I name="check-circle-fill" style={{ color: 'var(--action-text)', flexShrink: 0 }} />}
+                {addr === id && <I name="check-circle" style={{ color: 'var(--action-text)', flexShrink: 0 }} />}
               </button>
             ))}
           </div>
@@ -502,7 +502,7 @@ function ScreenOrderDone({ nav, params }) {
         </div>
       </div>
       <div className="stack-10">
-        <MButton variant="primary" block icon="truck-front-fill" onClick={() => nav.replace('orderTrack', { fresh: true, ...p })}>Track order</MButton>
+        <MButton variant="primary" block icon="truck-front" onClick={() => nav.replace('orderTrack', { fresh: true, ...p })}>Track order</MButton>
         <MButton variant="ghost" block onClick={() => nav.reset('home')}>Back to home</MButton>
       </div>
     </div>
@@ -530,7 +530,7 @@ function ScreenOrderTrack({ nav, params }) {
       <div className="scroll">
         <div className="card-soft" style={{ marginBottom: 12 }}>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <span className={`ico tone-${delivered ? 'gray' : 'green'}`} style={{ width: 46, height: 46, borderRadius: 14, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}><I name={delivered ? 'check2-circle' : 'truck-front-fill'} /></span>
+            <span className={`ico tone-${delivered ? 'gray' : 'green'}`} style={{ width: 46, height: 46, borderRadius: 14, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}><I name={delivered ? 'check2-circle' : 'truck-front'} /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, margin: 0, color: 'var(--fg-1)' }}>{o.status}</p>
               <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{o.eta} · {o.pharmacy}</p>
@@ -544,7 +544,7 @@ function ScreenOrderTrack({ nav, params }) {
           <div className="method-card" style={{ cursor: 'default', marginBottom: 12 }}>
             <Avatar tone="blue" size={42} radius={13}>{o.partner.split(' ').map(w => w[0]).join('').slice(0, 2)}</Avatar>
             <div style={{ flex: 1, minWidth: 0 }}><p className="mc-t">{o.partner}</p><p className="mc-s">{o.vehicle} · OTP <strong style={{ color: 'var(--fg-1)' }}>{o.otp}</strong></p></div>
-            <MIconBtn icon="telephone-fill" variant="solid" ariaLabel={`Call ${o.partner}`} onClick={() => nav.toast(`Calling ${o.partner.split(' ')[0]}…`, 'telephone-fill')} />
+            <MIconBtn icon="telephone" variant="solid" ariaLabel={`Call ${o.partner}`} onClick={() => nav.toast(`Calling ${o.partner.split(' ')[0]}…`, 'telephone')} />
           </div>
         )}
 
@@ -557,7 +557,7 @@ function ScreenOrderTrack({ nav, params }) {
 
         <div style={{ display: 'flex', gap: 8 }}>
           <MButton variant="secondary" block icon="receipt" onClick={() => nav.toast('Invoice saved as PDF', 'download')}>Invoice</MButton>
-          <MButton variant="secondary" block icon="chat-left-dots-fill" onClick={() => nav.push('supportChat', { topic: 'Pharmacy order' })}>Get help</MButton>
+          <MButton variant="secondary" block icon="chat-left-dots" onClick={() => nav.push('supportChat', { topic: 'Pharmacy order' })}>Get help</MButton>
         </div>
       </div>
     </React.Fragment>
@@ -573,7 +573,7 @@ function ScreenOrders({ nav }) {
       <div className="scroll">
         <MList>
           {ORDERS.map(o => (
-            <MRow key={o.id} leading={<span className={`ico tone-${o.active ? 'green' : 'gray'}`}><I name={o.active ? 'truck-front-fill' : 'bag-check-fill'} /></span>}
+            <MRow key={o.id} leading={<span className={`ico tone-${o.active ? 'green' : 'gray'}`}><I name={o.active ? 'truck-front' : 'bag-check'} /></span>}
               title={`${o.items.length} item${o.items.length === 1 ? '' : 's'} · ${o.total}`} sub={`${o.pharmacy} · ${o.placed}`}
               trailingStrong={o.status} onClick={() => nav.push('orderTrack', { id: o.id })} />
           ))}

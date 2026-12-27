@@ -97,13 +97,13 @@ function ScreenIncidentDetail({ nav, params }) {
 
         <SectionLabel>Sample data scope</SectionLabel>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
-          {inc.shared.map(s => <span key={s} className="hi-chip"><I name="check-circle-fill" style={{ color: 'var(--success-fg)' }} />{s}</span>)}
+          {inc.shared.map(s => <span key={s} className="hi-chip"><I name="check-circle" style={{ color: 'var(--success-fg)' }} />{s}</span>)}
         </div>
         <p className="muted" style={{ fontSize: 11.5, margin: '0 2px 16px' }}>No data was actually shared.</p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <MButton variant="secondary" block icon="download" onClick={() => nav.toast('Prototype only — no report was generated or saved', 'download')}>Preview sample report</MButton>
-          <MButton variant="secondary" block icon="chat-left-dots-fill" onClick={() => nav.push('supportChat', { topic: inc.kind })}>Report an issue</MButton>
+          <MButton variant="secondary" block icon="chat-left-dots" onClick={() => nav.push('supportChat', { topic: inc.kind })}>Report an issue</MButton>
         </div>
       </div>
     </React.Fragment>
@@ -126,7 +126,7 @@ function ScreenAddContact({ nav }) {
     if (primary) window.DB.CONTACTS.forEach(x => { x.primary = false; });
     window.DB.CONTACTS.push(c);
     nav.pop();
-    nav.toast(`${name.trim().split(' ')[0]} added — we'll text them a heads-up`, 'person-plus-fill');
+    nav.toast(`${name.trim().split(' ')[0]} added — we'll text them a heads-up`, 'person-plus');
   };
   return (
     <React.Fragment>
@@ -144,7 +144,7 @@ function ScreenAddContact({ nav }) {
             </div>
           </div>
           <div className="method-card" style={{ cursor: 'default' }}>
-            <span className="ico tone-red mc-ico"><I name="star-fill" /></span>
+            <span className="ico tone-red mc-ico"><I name="star" /></span>
             <div style={{ flex: 1 }}><p className="mc-t">Primary contact</p><p className="mc-s">Called first, before anyone else</p></div>
             <MSwitch label="Primary contact" on={primary} onChange={setPrimary} />
           </div>
@@ -171,7 +171,7 @@ function ChipEditor({ items, onAdd, onRemove, placeholder, ariaLabel, tone = 're
         {items.map(a => (
           <span key={a} className={`m-status ${tone}`} style={{ fontSize: 12.5, padding: '6px 8px 6px 12px', gap: 7 }}>
             {a}
-            <button className="chip-x" onClick={() => remove(a)} aria-label={`Remove ${a}`} style={{ fontSize: 14 }}><I name="x-circle-fill" aria-hidden="true" /></button>
+            <button className="chip-x" onClick={() => remove(a)} aria-label={`Remove ${a}`} style={{ fontSize: 14 }}><I name="x-circle" aria-hidden="true" /></button>
           </span>
         ))}
       </div>
@@ -194,7 +194,7 @@ function ScreenEditMedical({ nav }) {
   const save = () => {
     Object.assign(window.DB.USER, { blood, allergies, conditions, height, weight });
     nav.pop();
-    nav.toast('Medical ID updated everywhere', 'check-circle-fill');
+    nav.toast('Medical ID updated everywhere', 'check-circle');
   };
   return (
     <React.Fragment>

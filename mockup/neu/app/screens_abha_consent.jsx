@@ -7,13 +7,13 @@ const { useState: useCoState } = React;
 
 // Purpose → icon/tone
 const PURPOSE_META = {
-  'Care Management': { icon: 'heart-pulse-fill', tone: 'blue' },
-  'Break the Glass': { icon: 'exclamation-octagon-fill', tone: 'red' },
-  'Self Requested': { icon: 'person-fill', tone: 'purple' },
-  'Second Opinion': { icon: 'chat-square-text-fill', tone: 'teal' },
+  'Care Management': { icon: 'heart-pulse', tone: 'blue' },
+  'Break the Glass': { icon: 'exclamation-octagon', tone: 'red' },
+  'Self Requested': { icon: 'person', tone: 'purple' },
+  'Second Opinion': { icon: 'chat-square-text', tone: 'teal' },
   'Healthcare Payment': { icon: 'shield-fill-check', tone: 'amber' },
   'Insurance Claim': { icon: 'shield-fill-check', tone: 'amber' },
-  'Public Health': { icon: 'buildings-fill', tone: 'green' },
+  'Public Health': { icon: 'buildings', tone: 'green' },
 };
 const purposeMeta = (p) => PURPOSE_META[p] || { icon: 'clipboard-check', tone: 'gray' };
 
@@ -47,7 +47,7 @@ const requesterVerify = (item, tr) => {
 };
 
 function ReportLink({ nav, topic, children }) {
-  return <button className="report-link" onClick={() => nav.push('supportChat', { topic })}><I name="flag-fill" />{children}</button>;
+  return <button className="report-link" onClick={() => nav.push('supportChat', { topic })}><I name="flag" />{children}</button>;
 }
 
 // One consent entity, rendered as a card (list layout) or timeline node.
@@ -118,7 +118,7 @@ function ScreenAbhaConsent({ nav, params }) {
         <div className="spacer-16" />
         {tab === 'requests' && (
           <div className="m-banner info" style={{ marginBottom: 14 }}>
-            <I name="info-circle-fill" />
+            <I name="info-circle" />
             <div>{tr('Nothing is shared until you approve. You choose which records, for how long.', 'जब तक आप स्वीकृति नहीं देते, कुछ साझा नहीं होता। आप तय करते हैं कौन-से रिकॉर्ड और कितने समय।')}</div>
           </div>
         )}
@@ -168,7 +168,7 @@ function ScreenAbhaConsentReq({ nav, params }) {
   const allTypes = req.hiTypes;
   const offline = () => { if (window.NetSim && window.NetSim.offline) { nav.toast(tr('You’re offline — nothing was changed. Try again when connected.', 'आप ऑफ़लाइन हैं — कुछ नहीं बदला। कनेक्ट होकर पुनः प्रयास करें।'), 'cloud-slash'); return true; } return false; };
   const approve = () => { if (offline()) return; A.approve(req.id, { hiTypes: Array.from(picked), expiry }); nav.pop(); nav.toast(tr('Consent granted', 'सहमति दी गई'), 'shield-fill-check', { label: tr('Receipt', 'रसीद'), go: ['abhaConsent', { tab: 'active' }] }); };
-  const deny = () => { if (offline()) return; A.deny(req.id); nav.pop(); nav.toast(tr('Denied — nothing was shared', 'अस्वीकृत — कुछ साझा नहीं हुआ'), 'x-circle-fill', { label: tr('History', 'इतिहास'), go: ['abhaConsent', { tab: 'history' }] }); };
+  const deny = () => { if (offline()) return; A.deny(req.id); nav.pop(); nav.toast(tr('Denied — nothing was shared', 'अस्वीकृत — कुछ साझा नहीं हुआ'), 'x-circle', { label: tr('History', 'इतिहास'), go: ['abhaConsent', { tab: 'history' }] }); };
 
   return (
     <React.Fragment>
@@ -182,11 +182,11 @@ function ScreenAbhaConsentReq({ nav, params }) {
             <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15.5, margin: 0, color: 'var(--fg-1)' }}>{req.requester}</p>
             <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{req.kind} · {req.org}</p>
           </div>
-          {rv ? <MStatus tone="green" dot={false}><I name="patch-check-fill" /> {tr('Verified', 'सत्यापित')}</MStatus> : <MStatus tone="gray" dot={false}>{tr('Not verified', 'असत्यापित')}</MStatus>}
+          {rv ? <MStatus tone="green" dot={false}><I name="patch-check" /> {tr('Verified', 'सत्यापित')}</MStatus> : <MStatus tone="gray" dot={false}>{tr('Not verified', 'असत्यापित')}</MStatus>}
         </div>
         {rv
-          ? <div className="verify-line"><I name="patch-check-fill" /><span>{rv.line}</span></div>
-          : <div className="verify-line"><I name="exclamation-triangle-fill" style={{ color: 'var(--warn-fg)' }} /><span>{tr('No registration confirmed against the NMC doctor registry for this requester.', 'इस अनुरोधकर्ता का NMC डॉक्टर रजिस्ट्री से कोई पंजीकरण पुष्ट नहीं है।')}</span></div>}
+          ? <div className="verify-line"><I name="patch-check" /><span>{rv.line}</span></div>
+          : <div className="verify-line"><I name="exclamation-triangle" style={{ color: 'var(--warn-fg)' }} /><span>{tr('No registration confirmed against the NMC doctor registry for this requester.', 'इस अनुरोधकर्ता का NMC डॉक्टर रजिस्ट्री से कोई पंजीकरण पुष्ट नहीं है।')}</span></div>}
 
         {/* One-line plain-words summary — the controls and the summary card below carry the rest */}
         <p style={{ fontSize: 14, lineHeight: 1.5, color: 'var(--fg-2)', margin: '0 2px 16px' }}><b style={{ color: 'var(--fg-1)' }}>{req.requester}</b> ({req.org}) {tr('wants to see some of your health records', 'आपके कुछ स्वास्थ्य रिकॉर्ड देखना चाहते हैं')} — {purposeWhy(req.purpose, tr)}. <b style={{ color: 'var(--fg-1)' }}>{tr('View only', 'केवल देखना')}</b>.</p>
@@ -195,7 +195,7 @@ function ScreenAbhaConsentReq({ nav, params }) {
         <div className="method-card" style={{ cursor: 'default', marginBottom: 16 }}>
           <span className={`ico tone-${pm.tone} mc-ico`}><I name={pm.icon} /></span>
           <div style={{ flex: 1 }}><p className="mc-t">{tr(req.purpose, req.purpose)}</p><p className="mc-s">{tr('ABDM standard consent purpose', 'ABDM मानक सहमति उद्देश्य')}</p></div>
-          <I name="lock-fill" style={{ color: 'var(--fg-muted)', fontSize: 13 }} />
+          <I name="lock" style={{ color: 'var(--fg-muted)', fontSize: 13 }} />
         </div>
 
         <SectionLabel>{tr('Records to share', 'साझा किए जाने वाले रिकॉर्ड')}</SectionLabel>
@@ -238,7 +238,7 @@ function ScreenAbhaConsentReq({ nav, params }) {
         {/* Balanced decision — equal size, explicit labels + icons */}
         <div style={{ display: 'flex', gap: 10 }}>
           <MButton variant="secondary" block icon="x-lg" onClick={deny} style={{ flex: 1 }}>{tr('Deny', 'अस्वीकारें')}</MButton>
-          <MButton variant="primary" block icon="shield-lock-fill" onClick={approve} disabled={!picked.size} style={{ flex: 1 }}>{tr('Approve', 'स्वीकृति दें')}</MButton>
+          <MButton variant="primary" block icon="shield-lock" onClick={approve} disabled={!picked.size} style={{ flex: 1 }}>{tr('Approve', 'स्वीकृति दें')}</MButton>
         </div>
         {!picked.size && <p className="muted center" style={{ fontSize: 11.5, marginTop: 8 }}>{tr('Pick at least one record type to approve.', 'स्वीकृति हेतु कम-से-कम एक रिकॉर्ड प्रकार चुनें।')}</p>}
         <p className="muted center" style={{ fontSize: 12, marginTop: 10, lineHeight: 1.5 }}>{tr('Not ready? Go back — nothing is shared and the request stays pending.', 'तैयार नहीं? वापस जाएँ — कुछ साझा नहीं होगा, अनुरोध लंबित रहेगा।')}</p>
@@ -262,7 +262,7 @@ function ScreenAbhaConsentDetail({ nav, params }) {
   const doRevoke = () => {
     if (window.NetSim && window.NetSim.offline) { setConfirming(false); nav.toast(tr('You’re offline — access was NOT revoked. Try again when connected.', 'आप ऑफ़लाइन हैं — पहुँच रद्द नहीं हुई। कनेक्ट होकर पुनः प्रयास करें।'), 'cloud-slash'); return; }
     A.revoke(c.id); setConfirming(false); nav.pop();
-    nav.toast(tr('Access revoked', 'पहुँच रद्द'), 'shield-slash-fill', { label: tr('Receipt', 'रसीद'), go: ['abhaConsent', { tab: 'history' }] });
+    nav.toast(tr('Access revoked', 'पहुँच रद्द'), 'shield-slash', { label: tr('Receipt', 'रसीद'), go: ['abhaConsent', { tab: 'history' }] });
   };
   const log = [
     [tr('Viewed lipid panel', 'लिपिड पैनल देखा'), '2 days ago'],
@@ -283,14 +283,14 @@ function ScreenAbhaConsentDetail({ nav, params }) {
           </div>
           <span className="m-status green"><span className="dot" />{tr('Active', 'सक्रिय')}</span>
         </div>
-        {rv && <div className="verify-line"><I name="patch-check-fill" /><span>{rv.line}</span></div>}
+        {rv && <div className="verify-line"><I name="patch-check" /><span>{rv.line}</span></div>}
 
         {/* Plain-words summary */}
         <div className="m-card plain-card" style={{ marginBottom: 16 }}>
-          <p className="plain-title"><I name="chat-left-text-fill" />{tr('What this means', 'सरल शब्दों में')}</p>
-          <PlainRow icon="eye-fill"><b>{c.grantedTo}</b> {tr('can view — not download —', 'देख सकते हैं — डाउनलोड नहीं —')} <b>{c.hiTypes.length} {tr('record types', 'रिकॉर्ड प्रकार')}</b> {purposeWhy(c.purpose, tr)}.</PlainRow>
+          <p className="plain-title"><I name="chat-left-text" />{tr('What this means', 'सरल शब्दों में')}</p>
+          <PlainRow icon="eye"><b>{c.grantedTo}</b> {tr('can view — not download —', 'देख सकते हैं — डाउनलोड नहीं —')} <b>{c.hiTypes.length} {tr('record types', 'रिकॉर्ड प्रकार')}</b> {purposeWhy(c.purpose, tr)}.</PlainRow>
           <PlainRow icon="clock-history">{tr('Access ends automatically', 'पहुँच स्वतः समाप्त')} <b>{c.expires}</b> · {tr('opened', 'देखा गया')} {c.accesses}× {tr('so far', 'अब तक')}.</PlainRow>
-          <PlainRow icon="shield-slash-fill">{tr(RECALL_EN, RECALL_HI)}</PlainRow>
+          <PlainRow icon="shield-slash">{tr(RECALL_EN, RECALL_HI)}</PlainRow>
         </div>
 
         <SectionLabel>{tr('What they can see', 'वे क्या देख सकते हैं')}</SectionLabel>
@@ -309,7 +309,7 @@ function ScreenAbhaConsentDetail({ nav, params }) {
         <SectionLabel>{tr('Access log', 'पहुँच लॉग')}</SectionLabel>
         <MList style={{ marginBottom: 12 }}>
           {log.map(([t, w], i) => (
-            <MRow key={i} icon={i === log.length - 1 ? 'shield-fill-check' : 'eye-fill'} iconTone={i === log.length - 1 ? 'green' : 'blue'} title={t} trailing={w} chev={false} />
+            <MRow key={i} icon={i === log.length - 1 ? 'shield-fill-check' : 'eye'} iconTone={i === log.length - 1 ? 'green' : 'blue'} title={t} trailing={w} chev={false} />
           ))}
         </MList>
 
@@ -323,7 +323,7 @@ function ScreenAbhaConsentDetail({ nav, params }) {
         </MDisclosure>
 
         <div className="spacer-16" />
-        <MButton variant="secondary" block icon="shield-slash-fill" onClick={() => setConfirming(true)} style={{ color: 'var(--accent-text)' }}>{tr('Revoke access', 'पहुँच रद्द करें')}</MButton>
+        <MButton variant="secondary" block icon="shield-slash" onClick={() => setConfirming(true)} style={{ color: 'var(--accent-text)' }}>{tr('Revoke access', 'पहुँच रद्द करें')}</MButton>
         <p className="muted center" style={{ fontSize: 11, marginTop: 12, lineHeight: 1.5 }}>{tr(RECALL_EN, RECALL_HI)}</p>
         <ReportLink nav={nav} topic={tr('Report record access misuse', 'रिकॉर्ड पहुँच दुरुपयोग की शिकायत')}>{tr('See something wrong? Report misuse', 'कुछ गलत दिखे? दुरुपयोग की शिकायत करें')}</ReportLink>
         <div className="spacer-16" />
@@ -335,7 +335,7 @@ function ScreenAbhaConsentDetail({ nav, params }) {
           <MBanner tone="warn" title={tr('What revoking can’t do', 'जो रद्द करना नहीं कर सकता')}>{tr(RECALL_EN, RECALL_HI)}</MBanner>
           <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
             <MButton variant="secondary" block onClick={() => setConfirming(false)} style={{ flex: 1 }}>{tr('Keep access', 'पहुँच रखें')}</MButton>
-            <MButton variant="danger" block icon="shield-slash-fill" onClick={doRevoke} style={{ flex: 1 }}>{tr('Revoke', 'रद्द करें')}</MButton>
+            <MButton variant="danger" block icon="shield-slash" onClick={doRevoke} style={{ flex: 1 }}>{tr('Revoke', 'रद्द करें')}</MButton>
           </div>
           <p className="muted center" style={{ fontSize: 11.5, marginTop: 12 }}>{tr('A receipt lands in your consent history either way.', 'दोनों स्थितियों में रसीद सहमति इतिहास में मिलेगी।')}</p>
         </BottomSheet>

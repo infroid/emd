@@ -2,7 +2,7 @@
 //   • AbhaProvider / useAbha  — one source of truth for the ABDM identity layer:
 //       tweak settings (persisted), link state, and mutable consent artefacts.
 //   • i18n: tr(en, hi) — the ABHA surfaces ship a live English ⇄ हिन्दी toggle.
-//   • Shared visual atoms: AbhaMark, AbhaWordmark, QrMock, AbhaCard, HiChip, StepDots.
+//   • Shared parts: QrMock, AbhaCard, HiChip, LangToggle.
 // Loaded after ui.jsx, before the ABHA screens.
 
 const { useState: useAbhaState, useMemo: useAbhaMemo, useCallback: useAbhaCb } = React;
@@ -83,30 +83,6 @@ function AbhaProvider({ children }) {
   );
 }
 
-// ── Brand mark ────────────────────────────────────────────────────────
-// Original stylization — a violet health tile (EHR surface accent), NOT the government emblem.
-function AbhaMark({ size = 34, radius }) {
-  const r = radius != null ? radius : Math.round(size * 0.29);
-  return (
-    <span className="abha-mark slab violet" style={{ width: size, height: size, borderRadius: r }}>
-      <i className="bi bi-heart-pulse-fill" style={{ color: 'var(--on)', fontSize: size * 0.5 }} />
-    </span>
-  );
-}
-
-function AbhaWordmark({ light, size = 34, subtitle = true, tr }) {
-  const T = tr || ((a) => a);
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-      <AbhaMark size={size} />
-      <div style={{ minWidth: 0 }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: size * 0.5, letterSpacing: '.02em', lineHeight: 1, color: light ? 'var(--on)' : 'var(--fg-1)' }}>ABHA</div>
-        {subtitle && <div style={{ fontSize: Math.max(11, size * 0.3), fontWeight: 600, color: light ? 'var(--on)' : 'var(--fg-muted)', marginTop: 3, lineHeight: 1.1 }}>{T('Ayushman Bharat Health Account', 'आयुष्मान भारत हेल्थ अकाउंट')}</div>}
-      </div>
-    </div>
-  );
-}
-
 // ── Deterministic pseudo-QR (SVG) ─────────────────────────────────────
 function QrMock({ size = 120, seed = 'abha', fg = 'var(--ink)', logo = true }) {
   const N = 25;
@@ -138,7 +114,7 @@ function QrMock({ size = 120, seed = 'abha', fg = 'var(--ink)', logo = true }) {
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (cells[r][c]) rects.push(<rect key={r + '-' + c} x={(c * u).toFixed(2)} y={(r * u).toFixed(2)} width={(u * 1.02).toFixed(2)} height={(u * 1.02).toFixed(2)} rx={(u * 0.22).toFixed(2)} />);
   const lc = size / 2, ls = u * 4.6;
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ display: 'block' }} shapeRendering="crispEdges">
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="QR code" shapeRendering="crispEdges">
       <g fill={fg}>{rects}</g>
       {logo && (
         <g>
@@ -151,107 +127,25 @@ function QrMock({ size = 120, seed = 'abha', fg = 'var(--ink)', logo = true }) {
 }
 
 // ── The ABHA card ─────────────────────────────────────────────────────
-function AbhaCard({ identity, flipped = false, onFlip, tr }) {
-  const T = tr || ((a) => a);
-  const id = identity || (window.DB.ABHA.identity);
+// The one violet slab in the app. Shown when the card is what you came for.
+function AbhaCard({ identity, onClick, tr }) {
+  const T = tr || ((x) => x), id = identity || window.DB.ABHA.identity;
   return (
-    <div className="abha-card" style={{ textAlign: 'left', cursor: onFlip ? undefined : 'default' }} {...(onFlip ? { onClick: onFlip, role: 'button', tabIndex: 0, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onFlip(); } } } : null)}>
-
-      {!flipped ? (
-        <div style={{ position: 'relative' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-            <AbhaWordmark light size={28} tr={T} />
-            <span className="abha-verify"><i className="bi bi-patch-check-fill" />{T('KYC', 'केवाईसी')}</span>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 14, marginTop: 18 }}>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <p className="abha-card-name">{id.name}</p>
-              <p className="abha-card-num">{id.number}</p>
-              <p className="abha-card-addr">{id.address}</p>
-              <div className="abha-card-meta">
-                <span>{T('DOB', 'जन्म')} {id.dob}</span><span className="dot">·</span><span>{T(id.gender, id.gender === 'Male' ? 'पुरुष' : 'महिला')}</span>
-              </div>
-            </div>
-            <div className="abha-qr-chip">
-              <QrMock size={78} seed={id.number} fg="var(--ink)" />
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div style={{ position: 'relative', minHeight: 150, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--on)' }}>{T('ABHA address', 'ABHA पता')}</span>
-            <AbhaMark size={26} />
-          </div>
-          <div>
-            <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 20, color: 'var(--on)', margin: 0, letterSpacing: '.01em' }}>{id.address}</p>
-            <p style={{ fontSize: 12.5, color: 'var(--on)', margin: '6px 0 0' }}>{T('Issued', 'जारी')} {id.createdOn} · {T('via', 'द्वारा')} {id.createdVia}</p>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, color: 'var(--on)' }}>
-            <span>{T('Ayushman Bharat Digital Mission', 'आयुष्मान भारत डिजिटल मिशन')}</span>
-            <span>1800-11-4477</span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// Compact ABHA identity strip (hub / profile entry)
-function AbhaMiniCard({ identity, onClick, tr }) {
-  const T = tr || ((a) => a);
-  const id = identity || window.DB.ABHA.identity;
-  return (
-    <button className="abha-mini" onClick={onClick}>
-      <div style={{ position: 'relative', flex: 1, minWidth: 0, textAlign: 'left' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 7 }}>
-          <AbhaMark size={22} />
-          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 13, color: 'var(--on)', letterSpacing: '.02em' }}>ABHA</span>
-          <span className="abha-verify sm"><i className="bi bi-patch-check-fill" />{T('Verified', 'सत्यापित')}</span>
-        </div>
-        <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 15, color: 'var(--on)', margin: 0, letterSpacing: '.02em' }}>{id.number}</p>
-        <p style={{ fontSize: 12, color: 'color-mix(in srgb, var(--on) 82%, transparent)', margin: '3px 0 0', fontFamily: 'var(--font-mono)' }}>{id.address}</p>
-      </div>
-      <div className="abha-qr-chip sm" style={{ position: 'relative' }}><QrMock size={52} seed={id.number} fg="var(--ink)" logo={false} /></div>
-    </button>
+    <Slab className="violet id-card" onClick={onClick} label={onClick ? T('Open your ABHA card', 'अपना ABHA कार्ड खोलें') : undefined}>
+      <span className="m"><b>{id.name}</b><span className="code">{id.number}</span><span className="code muted">{id.address}</span></span>
+      <span className="plate"><QrMock size={76} seed={id.number} logo={false} /></span>
+    </Slab>
   );
 }
 
 // ── Small shared bits ─────────────────────────────────────────────────
 function HiChip({ type, active, onClick, tr }) {
-  const T = tr || ((a) => a);
-  const meta = (window.DB.HI_TYPES || {})[type] || { label: type, icon: 'file-earmark', tone: 'gray' };
-  if (!onClick) return <span className={`hi-chip tone-${meta.tone}`}><i className={`bi bi-${meta.icon}`} />{T(meta.label, meta.hi)}</span>;
-  return (
-    <button type="button" className="m-chip pick" aria-pressed={!!active} onClick={onClick} style={active ? { color: 'var(--action-text)' } : undefined}>
-      <i className={`bi bi-${meta.icon}`} aria-hidden="true" />{T(meta.label, meta.hi)}
-      <i className={`bi bi-${active ? 'check-circle-fill' : 'circle'}`} aria-hidden="true" />
-    </button>
-  );
+  const T = tr || ((x) => x), meta = (window.DB.HI_TYPES || {})[type] || { label: type };
+  return onClick ? <MChip active={!!active} onClick={onClick}>{T(meta.label, meta.hi)}</MChip> : <span>{T(meta.label, meta.hi)}</span>;
 }
+// the kinds of record in one readable line
+function hiWords(types, tr) { const T = tr || ((x) => x); return types.map(t => { const m = (window.DB.HI_TYPES || {})[t]; return m ? T(m.label, m.hi) : t; }).join(', '); }
+const LANGS = [{ value: 'en', label: 'EN' }, { value: 'hi', label: 'हिं', lang: 'hi' }];
+function LangToggle({ lang, onChange }) { return <MSeg small label="Language" options={LANGS} value={lang} onChange={onChange} />; }
 
-function StepDots({ n, i }) {
-  return (
-    <div className="abha-steps" role="img" aria-label={`${i + 1} / ${n}`}>
-      {Array.from({ length: n }).map((_, k) => (
-        <span key={k} className={`abha-step ${k === i ? 'on' : ''} ${k < i ? 'done' : ''}`} />
-      ))}
-    </div>
-  );
-}
-
-// Language toggle used in ABHA headers
-function LangToggle({ lang, onChange }) {
-  return (
-    <div className="abha-lang" role="group" aria-label="Language">
-      <button type="button" aria-pressed={lang === 'en'} className={lang === 'en' ? 'on' : ''} onClick={() => onChange('en')}>EN</button>
-      <button type="button" lang="hi" aria-pressed={lang === 'hi'} className={lang === 'hi' ? 'on' : ''} onClick={() => onChange('hi')}>हिं</button>
-    </div>
-  );
-}
-
-Object.assign(window, {
-  AbhaProvider, useAbha, AbhaMark, AbhaWordmark, QrMock, AbhaCard, AbhaMiniCard,
-  HiChip, StepDots, LangToggle, ABHA_TWEAK_DEFAULTS: TWEAK_DEFAULTS,
-});
+Object.assign(window, { AbhaProvider, useAbha, QrMock, AbhaCard, HiChip, hiWords, LangToggle });

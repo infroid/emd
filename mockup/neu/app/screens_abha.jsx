@@ -19,10 +19,10 @@ function CheckRow({ on, onChange, title, sub }) {
 function AbhaOnboard({ nav }) {
   const A = useAbha(); const { tr } = A;
   const benefits = [
-    ['folder-symlink-fill', 'blue',   tr('Link records from any ABDM hospital or lab', 'किसी भी ABDM अस्पताल या लैब से रिकॉर्ड जोड़ें')],
+    ['folder-symlink', 'blue',   tr('Link records from any ABDM hospital or lab', 'किसी भी ABDM अस्पताल या लैब से रिकॉर्ड जोड़ें')],
     ['qr-code-scan',        'amber',  tr('Skip OPD queues with Scan & Share', 'Scan & Share से OPD कतार छोड़ें')],
-    ['shield-lock-fill',    'purple', tr('You control every share with consent', 'हर साझा आपकी सहमति से')],
-    ['hospital-fill',       'green',  tr('Works across 2 lakh+ facilities in India', 'भारत की 2 लाख+ सुविधाओं पर मान्य')],
+    ['shield-lock',    'purple', tr('You control every share with consent', 'हर साझा आपकी सहमति से')],
+    ['hospital',       'green',  tr('Works across 2 lakh+ facilities in India', 'भारत की 2 लाख+ सुविधाओं पर मान्य')],
   ];
   return (
     <React.Fragment>
@@ -62,12 +62,12 @@ function ScreenAbhaHub({ nav }) {
   const pending = A.requests.length;
   const qa = [
     ['qr-code-scan',       'blue',   tr('Scan & Share', 'स्कैन और शेयर'),   tr('OPD in seconds', 'सेकंड में OPD'),    () => nav.push('abhaScan')],
-    ['person-vcard-fill',  'purple', tr('ABHA card', 'ABHA कार्ड'),          tr('View & share QR', 'QR देखें/शेयर'),   () => nav.push('abhaCard')],
-    ['folder-fill',        'green',  tr('Linked records', 'जुड़े रिकॉर्ड'),   `${A.records.length} ${tr('records', 'रिकॉर्ड')}`, () => nav.push('abhaRecords')],
+    ['person-vcard',  'purple', tr('ABHA card', 'ABHA कार्ड'),          tr('View & share QR', 'QR देखें/शेयर'),   () => nav.push('abhaCard')],
+    ['folder',        'green',  tr('Linked records', 'जुड़े रिकॉर्ड'),   `${A.records.length} ${tr('records', 'रिकॉर्ड')}`, () => nav.push('abhaRecords')],
     ['shield-check',       'amber',  tr('Consent', 'सहमति'),                 pending ? `${pending} ${tr('pending', 'लंबित')}` : tr('Manage', 'प्रबंधित करें'), () => nav.push('abhaConsent')],
-    ['hospital-fill',      'blue',   tr('Facilities', 'सुविधाएँ'),           `${A.facilities.length} ${tr('linked', 'जुड़ी')}`, () => nav.push('abhaFacilities')],
-    ['gear-fill',          'gray',   tr('ABHA profile', 'ABHA प्रोफ़ाइल'),   tr('Manage identity', 'पहचान प्रबंधन'),   () => nav.push('abhaProfile')],
-    ['people-fill',        'red',    tr('Minor dependents', 'अवयस्क आश्रित'), `${(A.identity && (window.DB.ABHA.dependents || []).length) || 0} ${tr('managed', 'प्रबंधित')}`, () => nav.push('abhaDependents')],
+    ['hospital',      'blue',   tr('Facilities', 'सुविधाएँ'),           `${A.facilities.length} ${tr('linked', 'जुड़ी')}`, () => nav.push('abhaFacilities')],
+    ['gear',          'gray',   tr('ABHA profile', 'ABHA प्रोफ़ाइल'),   tr('Manage identity', 'पहचान प्रबंधन'),   () => nav.push('abhaProfile')],
+    ['people',        'red',    tr('Minor dependents', 'अवयस्क आश्रित'), `${(A.identity && (window.DB.ABHA.dependents || []).length) || 0} ${tr('managed', 'प्रबंधित')}`, () => nav.push('abhaDependents')],
   ];
   return (
     <React.Fragment>
@@ -85,7 +85,7 @@ function ScreenAbhaHub({ nav }) {
           <React.Fragment>
             <div className="spacer-16" />
             <button className="method-card" onClick={() => nav.push('abhaConsent')}>
-              <span className="ico tone-amber mc-ico" style={{ width: 44, height: 44, borderRadius: 13 }}><I name="bell-fill" /></span>
+              <span className="ico tone-amber mc-ico" style={{ width: 44, height: 44, borderRadius: 13 }}><I name="bell" /></span>
               <div style={{ flex: 1 }}>
                 <p className="mc-t">{pending} {tr('consent request', 'सहमति अनुरोध')}{pending > 1 ? tr('s', '') : ''}</p>
                 <p className="mc-s">{tr('A provider wants to access your records', 'एक प्रदाता आपके रिकॉर्ड देखना चाहता है')}</p>
@@ -97,14 +97,14 @@ function ScreenAbhaHub({ nav }) {
 
         <div className="spacer-16" />
         <GLaunch items={[
-          { icon: 'person-vcard-fill', tone: 'purple', label: tr('Card', 'कार्ड'), aria: tr('ABHA card and QR', 'ABHA कार्ड व QR'), onClick: () => nav.push('abhaCard') },
-          { icon: 'folder-fill', tone: 'green', label: tr('Records', 'रिकॉर्ड'), badge: A.records.length, onClick: () => nav.push('abhaRecords') },
+          { icon: 'person-vcard', tone: 'purple', label: tr('Card', 'कार्ड'), aria: tr('ABHA card and QR', 'ABHA कार्ड व QR'), onClick: () => nav.push('abhaCard') },
+          { icon: 'folder', tone: 'green', label: tr('Records', 'रिकॉर्ड'), badge: A.records.length, onClick: () => nav.push('abhaRecords') },
           { icon: 'shield-check', tone: 'amber', label: tr('Consents', 'सहमति'), badge: pending || null, alert: pending > 0, onClick: () => nav.push('abhaConsent') },
-          { icon: 'hospital-fill', tone: 'blue', label: tr('Facilities', 'सुविधाएँ'), badge: A.facilities.length, onClick: () => nav.push('abhaFacilities') },
-          { icon: 'people-fill', tone: 'teal', label: tr('Children', 'बच्चे'), aria: tr('Minor dependents', 'अवयस्क आश्रित'), onClick: () => nav.push('abhaDependents') },
-          { icon: 'unlock-fill', tone: 'red', label: tr('Emergency', 'आपात'), aria: tr('Emergency access, Break the Glass', 'आपातकालीन पहुँच'), onClick: () => nav.push('abhaEmergency') },
-          { icon: 'gear-fill', tone: 'gray', label: tr('Profile', 'प्रोफ़ाइल'), aria: tr('ABHA profile', 'ABHA प्रोफ़ाइल'), onClick: () => nav.push('abhaProfile') },
-          { icon: 'telephone-fill', tone: 'green', label: '14477', aria: tr('Call the ABDM helpline 14477', 'ABDM हेल्पलाइन 14477'), onClick: () => nav.toast(tr('Calling the ABDM helpline 14477…', 'ABDM हेल्पलाइन 14477 पर कॉल…'), 'telephone-fill') },
+          { icon: 'hospital', tone: 'blue', label: tr('Facilities', 'सुविधाएँ'), badge: A.facilities.length, onClick: () => nav.push('abhaFacilities') },
+          { icon: 'people', tone: 'teal', label: tr('Children', 'बच्चे'), aria: tr('Minor dependents', 'अवयस्क आश्रित'), onClick: () => nav.push('abhaDependents') },
+          { icon: 'unlock', tone: 'red', label: tr('Emergency', 'आपात'), aria: tr('Emergency access, Break the Glass', 'आपातकालीन पहुँच'), onClick: () => nav.push('abhaEmergency') },
+          { icon: 'gear', tone: 'gray', label: tr('Profile', 'प्रोफ़ाइल'), aria: tr('ABHA profile', 'ABHA प्रोफ़ाइल'), onClick: () => nav.push('abhaProfile') },
+          { icon: 'telephone', tone: 'green', label: '14477', aria: tr('Call the ABDM helpline 14477', 'ABDM हेल्पलाइन 14477'), onClick: () => nav.toast(tr('Calling the ABDM helpline 14477…', 'ABDM हेल्पलाइन 14477 पर कॉल…'), 'telephone') },
         ]} />
         <p className="legal-foot">{tr('Shared only with your consent. Records stay with providers.', 'केवल आपकी सहमति से साझा। रिकॉर्ड प्रदाता के पास रहते हैं।')}</p>
       </div>
@@ -197,7 +197,7 @@ function ScreenAbhaCreate({ nav, params }) {
     ['aadhaar', 'fingerprint', 'blue',   tr('Aadhaar number', 'आधार नंबर'),       tr('OTP to your Aadhaar-linked mobile', 'आधार से जुड़े मोबाइल पर OTP')],
     ['mobile',  'phone',    'green',  tr('Mobile number', 'मोबाइल नंबर'),      tr('Self-declared details + OTP', 'स्वघोषित विवरण + OTP')],
     ['dl',      'card-text','amber',  tr('Driving licence', 'ड्राइविंग लाइसेंस'), tr('Assisted verification', 'सहायता-आधारित सत्यापन')],
-    ['pan',     'credit-card-2-front-fill', 'teal', tr('PAN card', 'पैन कार्ड'), tr('KYC with your PAN + OTP', 'पैन + OTP से KYC')],
+    ['pan',     'credit-card-2-front', 'teal', tr('PAN card', 'पैन कार्ड'), tr('KYC with your PAN + OTP', 'पैन + OTP से KYC')],
     ['existing','link-45deg','purple',tr('I already have ABHA', 'मेरे पास ABHA है'), tr('Link with number or address', 'नंबर या पते से जोड़ें')],
   ];
   const objFor = { aadhaar: 'assets/obj/idcard.webp', mobile: 'assets/obj/desktop-telephone.webp', dl: 'assets/obj/idcard.webp', pan: 'assets/obj/idcard.webp', existing: 'assets/obj/key.webp' };
@@ -260,18 +260,18 @@ function ScreenAbhaCreate({ nav, params }) {
         {step === 'otp' && (
           <React.Fragment>
             <div style={{ textAlign: 'center', marginBottom: 14 }}>
-              <span className="ico tone-purple" style={{ width: 64, height: 64, borderRadius: 20, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}><I name="shield-lock-fill" style={{ fontSize: 28 }} /></span>
+              <span className="ico tone-purple" style={{ width: 64, height: 64, borderRadius: 20, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}><I name="shield-lock" style={{ fontSize: 28 }} /></span>
               <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: '0 0 5px' }}>{tr('Enter OTP', 'OTP दर्ज करें')}</h3>
               <p className="muted" style={{ fontSize: 13, margin: 0 }}>{dest.pre} <strong style={{ color: 'var(--fg-1)' }}>{dest.val}</strong></p>
             </div>
             <div style={{ display: 'flex', justifyContent: 'center' }}><OtpFields digits={otpDigits} onChange={(d) => { setOtpDigits(d); if (otpErr && !otpLocked) setOtpErr(''); }} invalid={!!(otpErr || otpExpired)} disabled={otpLocked} /></div>
             {(otpErr || otpExpired)
-              ? <p role="alert" style={{ fontSize: 12.5, color: 'var(--accent-text)', fontWeight: 600, margin: '10px 2px 0', lineHeight: 1.45, textAlign: 'center' }}><I name="exclamation-circle-fill" style={{ marginRight: 6 }} />{otpLocked ? otpErr : otpExpired ? tr('This code has expired. Request a new one.', 'कोड की अवधि समाप्त। नया कोड मंगाएँ।') : otpErr}</p>
+              ? <p role="alert" style={{ fontSize: 12.5, color: 'var(--accent-text)', fontWeight: 600, margin: '10px 2px 0', lineHeight: 1.45, textAlign: 'center' }}><I name="exclamation-circle" style={{ marginRight: 6 }} />{otpLocked ? otpErr : otpExpired ? tr('This code has expired. Request a new one.', 'कोड की अवधि समाप्त। नया कोड मंगाएँ।') : otpErr}</p>
               : <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '10px 2px 0', textAlign: 'center' }}>{tr('Expires in', 'समाप्ति')} {Math.floor(Math.max(0, otpLeft) / 60)}:{String(Math.max(0, otpLeft) % 60).padStart(2, '0')} · {3 - otpAttempts} {tr('attempts left', 'प्रयास शेष')}</p>}
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
               <button className="m-btn ghost" disabled={otpCool > 0} onClick={resendOtp} style={{ padding: '8px 12px', minHeight: 44, fontSize: 13 }}>{otpCool > 0 ? tr(`Resend in 0:${String(otpCool).padStart(2, '0')}`, `0:${String(otpCool).padStart(2, '0')} में पुनः भेजें`) : tr('Resend code', 'कोड पुनः भेजें')}</button>
             </div>
-            <div className="m-banner info"><I name="phone-fill" /><div><span className="t">{authFlow ? tr('Nothing is signed in yet', 'अभी साइन इन नहीं हुआ') : tr('Nothing is linked yet', 'अभी कुछ जुड़ा नहीं')}</span>{authFlow ? tr('Verifying the OTP is what signs you in. This screen never signs you in on its own.', 'OTP सत्यापन ही आपको साइन इन करता है। यह स्क्रीन अपने-आप साइन इन नहीं करती।') : tr('Verifying the OTP is what creates or links your ABHA. This screen never does it on its own.', 'OTP सत्यापन ही ABHA बनाता/जोड़ता है। यह स्क्रीन अपने-आप कुछ नहीं करती।')}</div></div>
+            <div className="m-banner info"><I name="phone" /><div><span className="t">{authFlow ? tr('Nothing is signed in yet', 'अभी साइन इन नहीं हुआ') : tr('Nothing is linked yet', 'अभी कुछ जुड़ा नहीं')}</span>{authFlow ? tr('Verifying the OTP is what signs you in. This screen never signs you in on its own.', 'OTP सत्यापन ही आपको साइन इन करता है। यह स्क्रीन अपने-आप साइन इन नहीं करती।') : tr('Verifying the OTP is what creates or links your ABHA. This screen never does it on its own.', 'OTP सत्यापन ही ABHA बनाता/जोड़ता है। यह स्क्रीन अपने-आप कुछ नहीं करती।')}</div></div>
             <div className="spacer-16" />
             <MButton variant="primary" block iconRight="arrow-right" onClick={verifyOtp} disabled={!canVerify}>{tr('Verify', 'सत्यापित करें')}</MButton>
             <div className="spacer-12" />
@@ -292,7 +292,7 @@ function ScreenAbhaCreate({ nav, params }) {
                 <input id="abha-addr" value={addr} onChange={(e) => setAddr(e.target.value.replace(/[^a-z0-9.]/gi, '').toLowerCase())} style={{ flex: 1, minWidth: 0, fontFamily: 'var(--font-mono)', fontSize: 15 }} />
                 <span style={{ display: 'inline-flex', alignItems: 'center', padding: '0 4px', fontFamily: 'var(--font-mono)', fontSize: 15, fontWeight: 600, color: 'var(--fg-2)' }}>@abdm</span>
               </div>
-              <span className="help" style={{ color: 'var(--success-fg)', display: 'inline-flex', alignItems: 'center', gap: 5, marginTop: 7 }}><I name="check-circle-fill" style={{ fontSize: 12 }} />{addr || 'name'}@abdm {tr('is available', 'उपलब्ध है')}</span>
+              <span className="help" style={{ color: 'var(--success-fg)', display: 'inline-flex', alignItems: 'center', gap: 5, marginTop: 7 }}><I name="check-circle" style={{ fontSize: 12 }} />{addr || 'name'}@abdm {tr('is available', 'उपलब्ध है')}</span>
             </div>
             <div className="spacer-8" />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -308,7 +308,7 @@ function ScreenAbhaCreate({ nav, params }) {
         {step === 'done' && (
           <div style={{ textAlign: 'center', paddingTop: 8 }}>
             <span className="ico tone-green" style={{ width: 88, height: 88, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '4px auto 0' }}>
-              <I name="patch-check-fill" style={{ fontSize: 46 }} />
+              <I name="patch-check" style={{ fontSize: 46 }} />
             </span>
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 21, margin: '16px 0 6px' }}>{linking ? tr('ABHA linked', 'ABHA जुड़ गया') : tr('ABHA created', 'ABHA बन गया')}</h3>
             <p className="muted" style={{ fontSize: 13.5, maxWidth: 260, margin: '0 auto 18px', lineHeight: 1.5 }}>{tr('Your health ID is ready. All future records can now link automatically.', 'आपकी हेल्थ आईडी तैयार है। भविष्य के रिकॉर्ड अपने-आप जुड़ सकते हैं।')}</p>
@@ -316,12 +316,12 @@ function ScreenAbhaCreate({ nav, params }) {
             <button className="m-btn ghost" aria-pressed={doneRevealed} onClick={() => setDoneRevealed(r => !r)} style={{ margin: '0 auto 14px', padding: '8px 12px', minHeight: 44, fontSize: 13 }}><I name={doneRevealed ? 'eye-slash' : 'eye'} /> {doneRevealed ? tr('Hide number', 'नंबर छिपाएँ') : tr('Reveal number', 'नंबर दिखाएँ')}</button>
             {authFlow
               ? <React.Fragment>
-                  <MButton variant="primary" block iconRight="arrow-right" onClick={() => (params && params.start === 'existing') ? (nav.reset('home'), nav.toast(tr('Signed in with ABHA', 'ABHA से साइन इन हो गए'), 'patch-check-fill')) : nav.push('confirm', { via: 'abha' })}>{(params && params.start === 'existing') ? tr('Continue to Home', 'होम पर जाएँ') : tr('Continue', 'जारी रखें')}</MButton>
+                  <MButton variant="primary" block iconRight="arrow-right" onClick={() => (params && params.start === 'existing') ? (nav.reset('home'), nav.toast(tr('Signed in with ABHA', 'ABHA से साइन इन हो गए'), 'patch-check')) : nav.push('confirm', { via: 'abha' })}>{(params && params.start === 'existing') ? tr('Continue to Home', 'होम पर जाएँ') : tr('Continue', 'जारी रखें')}</MButton>
                   <div className="spacer-8" />
-                  <MButton variant="ghost" block icon="person-vcard-fill" onClick={() => nav.push('abhaCard')}>{tr('View ABHA card', 'ABHA कार्ड देखें')}</MButton>
+                  <MButton variant="ghost" block icon="person-vcard" onClick={() => nav.push('abhaCard')}>{tr('View ABHA card', 'ABHA कार्ड देखें')}</MButton>
                 </React.Fragment>
               : <React.Fragment>
-                  <MButton variant="primary" block icon="person-vcard-fill" onClick={() => nav.replace('abhaCard')}>{tr('View ABHA card', 'ABHA कार्ड देखें')}</MButton>
+                  <MButton variant="primary" block icon="person-vcard" onClick={() => nav.replace('abhaCard')}>{tr('View ABHA card', 'ABHA कार्ड देखें')}</MButton>
                   <div className="spacer-8" />
                   <MButton variant="ghost" block onClick={() => nav.replace('abhaHub')}>{tr('Go to ABHA', 'ABHA पर जाएँ')}</MButton>
                 </React.Fragment>}
@@ -360,9 +360,9 @@ function ScreenAbhaCard({ nav }) {
         <div className="spacer-16" />
         <SectionLabel>{tr('Details', 'विवरण')}</SectionLabel>
         <MList>
-          <MRow icon="person-vcard-fill" iconTone="blue" title={tr('ABHA number', 'ABHA नंबर')} trailingStrong={shownNum} chev={false} />
+          <MRow icon="person-vcard" iconTone="blue" title={tr('ABHA number', 'ABHA नंबर')} trailingStrong={shownNum} chev={false} />
           <MRow icon="at" iconTone="purple" title={tr('ABHA address', 'ABHA पता')} trailingStrong={id.address} chev={false} />
-          <MRow icon="patch-check-fill" iconTone="green" title={tr('KYC status', 'केवाईसी स्थिति')} trailingStrong={tr(id.kyc, 'आधार सत्यापित')} chev={false} />
+          <MRow icon="patch-check" iconTone="green" title={tr('KYC status', 'केवाईसी स्थिति')} trailingStrong={tr(id.kyc, 'आधार सत्यापित')} chev={false} />
           <MRow icon="calendar-check" iconTone="amber" title={tr('Created', 'निर्मित')} trailingStrong={`${id.createdOn}`} sub={tr('via', 'द्वारा') + ' ' + id.createdVia} chev={false} />
         </MList>
 
@@ -378,7 +378,7 @@ function ScreenAbhaCard({ nav }) {
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13, textAlign: 'center', margin: '10px 0 0', color: 'var(--ink)', letterSpacing: '.04em' }}>{id.number}</p>
             </div>
           </div>
-          <MButton variant="secondary" block icon="brightness-high-fill" onClick={() => nav.toast(tr('Brightness maxed for scanning', 'स्कैन हेतु ब्राइटनेस बढ़ाई'), 'brightness-high-fill')}>{tr('Boost brightness', 'ब्राइटनेस बढ़ाएँ')}</MButton>
+          <MButton variant="secondary" block icon="brightness-high" onClick={() => nav.toast(tr('Brightness maxed for scanning', 'स्कैन हेतु ब्राइटनेस बढ़ाई'), 'brightness-high')}>{tr('Boost brightness', 'ब्राइटनेस बढ़ाएँ')}</MButton>
         </BottomSheet>
       )}
     </React.Fragment>
@@ -412,17 +412,17 @@ function ScreenAbhaProfile({ nav }) {
 
         <div className="spacer-8" />
         <div className="m-banner success" style={{ alignItems: 'center' }}>
-          <I name="patch-check-fill" />
+          <I name="patch-check" />
           <div><span className="t">{tr('Full KYC — Aadhaar verified', 'पूर्ण KYC — आधार सत्यापित')}</span>{tr('Accepted at every ABDM facility.', 'हर ABDM सुविधा पर मान्य।')}</div>
         </div>
 
         <div className="spacer-16" />
         <SectionLabel>{tr('Identity', 'पहचान')}</SectionLabel>
         <MList style={{ marginBottom: 16 }}>
-          <MRow icon="person-fill" iconTone="blue" title={tr('Name', 'नाम')} trailingStrong={id.name} chev={false} />
+          <MRow icon="person" iconTone="blue" title={tr('Name', 'नाम')} trailingStrong={id.name} chev={false} />
           <MRow icon="gender-ambiguous" iconTone="purple" title={tr('Gender · DOB', 'लिंग · जन्म')} trailingStrong={`${tr(id.gender, 'पुरुष')} · ${id.dob}`} chev={false} />
-          <MRow icon="phone-fill" iconTone="green" title={tr('Mobile', 'मोबाइल')} trailingStrong={shownMob} onClick={() => nav.toast(tr('Update mobile via OTP', 'OTP से मोबाइल बदलें'), 'phone-fill')} />
-          <MRow icon="geo-alt-fill" iconTone="amber" title={tr('State', 'राज्य')} trailingStrong={tr(id.state, 'कर्नाटक')} chev={false} />
+          <MRow icon="phone" iconTone="green" title={tr('Mobile', 'मोबाइल')} trailingStrong={shownMob} onClick={() => nav.toast(tr('Update mobile via OTP', 'OTP से मोबाइल बदलें'), 'phone')} />
+          <MRow icon="geo-alt" iconTone="amber" title={tr('State', 'राज्य')} trailingStrong={tr(id.state, 'कर्नाटक')} chev={false} />
         </MList>
 
         <SectionLabel>{tr('Linking', 'लिंकिंग')}</SectionLabel>
@@ -433,7 +433,7 @@ function ScreenAbhaProfile({ nav }) {
         <SectionLabel>{tr('Account', 'खाता')}</SectionLabel>
         <MList>
           <MRow icon="link-45deg" iconTone="gray" title={tr('Unlink from EaseMyDisease', 'EaseMyDisease से हटाएँ')} sub={tr('Keeps your ABHA — removes it here', 'ABHA रहेगा — यहाँ से हटेगा')} chev={false} onClick={unlink} />
-          <MRow icon="pause-circle-fill" iconTone="amber" title={tr('Deactivate ABHA', 'ABHA निष्क्रिय करें')} sub={tr('Temporarily hides your ABHA on ABDM', 'ABDM पर अस्थायी रूप से छिपाएँ')} chev={false} onClick={() => nav.toast(tr('This would deactivate your ABHA', 'यह आपका ABHA निष्क्रिय करेगा'), 'pause-circle-fill')} />
+          <MRow icon="pause-circle" iconTone="amber" title={tr('Deactivate ABHA', 'ABHA निष्क्रिय करें')} sub={tr('Temporarily hides your ABHA on ABDM', 'ABDM पर अस्थायी रूप से छिपाएँ')} chev={false} onClick={() => nav.toast(tr('This would deactivate your ABHA', 'यह आपका ABHA निष्क्रिय करेगा'), 'pause-circle')} />
         </MList>
         <p className="muted center" style={{ fontSize: 11, marginTop: 16, lineHeight: 1.5 }}>{tr('Issued by NHA under ABDM · EaseMyDisease is a registered PHR app', 'ABDM के तहत NHA द्वारा जारी · EaseMyDisease पंजीकृत PHR ऐप है')}</p>
       </div>
@@ -443,7 +443,7 @@ function ScreenAbhaProfile({ nav }) {
           { icon: 'download', label: tr('Download ABHA card', 'ABHA कार्ड डाउनलोड'), onClick: () => nav.toast(tr('ABHA card saved', 'कार्ड सहेजा गया'), 'download') },
           { icon: 'arrow-repeat', label: tr('Switch ABHA address', 'ABHA पता बदलें'), onClick: () => nav.toast(tr('Choose a new address', 'नया पता चुनें'), 'at') },
           { divider: true },
-          { icon: 'trash3', label: tr('Delete ABHA', 'ABHA हटाएँ'), tone: 'danger', onClick: () => nav.toast(tr('Deletion is permanent on ABDM', 'ABDM पर विलोपन स्थायी है'), 'exclamation-triangle-fill') },
+          { icon: 'trash3', label: tr('Delete ABHA', 'ABHA हटाएँ'), tone: 'danger', onClick: () => nav.toast(tr('Deletion is permanent on ABDM', 'ABDM पर विलोपन स्थायी है'), 'exclamation-triangle') },
         ]} />
       )}
     </React.Fragment>

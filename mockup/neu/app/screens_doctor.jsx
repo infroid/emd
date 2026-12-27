@@ -1,183 +1,91 @@
-// screens_doctor.jsx — find a doctor, profile, booking + confirm, video call, chat, appointments.
+// screens_doctor.jsx: a doctor's page, booking a visit, the video visit, chat, appointments.
 
 const { useState, useEffect, useRef } = React;
 
-// ScreenDoctors moved to screens_doctor_search.jsx (comprehensive filterable search).
-
 function ScreenDocProfile({ nav, params }) {
   const d = enrichDoc(params && params.gen || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0]);
-  const stats = [['star-fill', d.rating, 'Rating'], ['people-fill', d.reviews, 'Patients'], ['briefcase-fill', d.exp, 'Experience'], ['translate', d.langs, 'Speaks']];
+  const [saved, setSaved] = useState(false), ok = d.verified && d.reg;
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Doctor" trailing={<MIconBtn icon="heart" ariaLabel="Save doctor to favourites" onClick={() => nav.toast('Saved to favourites', 'heart-fill')} />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} trailing={<MIconBtn icon={saved ? 'heart-fill' : 'heart'} ariaLabel={saved ? 'Saved. Tap to remove' : 'Save this doctor'} onClick={() => { setSaved(!saved); nav.toast(saved ? 'Removed from saved' : 'Saved', 'heart'); }} />} />
       <div className="scroll">
-        <section className="gl-card" style={{ marginBottom: 12 }}>
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <Avatar tone={d.tone} size={58} radius={18}>{d.initials}</Avatar>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, margin: 0, color: 'var(--fg-1)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', textTransform: 'none', letterSpacing: '-.01em' }}>{d.name}</h2>
-              <p style={{ fontSize: 13, color: 'var(--fg-muted)', margin: '1px 0 5px' }}>{d.spec} · {d.hospital}</p>
-              {d.verified && d.reg
-                ? <MStatus tone="green" dot={false} style={{ textTransform: 'none', letterSpacing: 0 }}><I name="patch-check-fill" />{d.reg}</MStatus>
-                : <MStatus tone="gray" dot={false} style={{ textTransform: 'none', letterSpacing: 0 }}><I name="hourglass-split" />Not verified</MStatus>}
-              {d.online && <MStatus tone="blue" style={{ marginLeft: 6, textTransform: 'none', letterSpacing: 0 }}>Online</MStatus>}
-            </div>
-          </div>
-          <div className="m-menu-sep" style={{ margin: '12px 0' }} />
-          <GFacts items={[[d.rating, 'Rating', 'star-fill'], [d.reviews, 'Patients'], [d.exp.replace(' yr', 'y'), 'Exp.'], [d.langs.replace(/ /g, ''), 'Speaks']]} />
-        </section>
-
-        <SectionLabel>Credentials</SectionLabel>
-        <div className="card-soft" style={{ marginBottom: 8 }}>
-          <div className="kv"><span className="k">Degree</span><span className="v">{d.qual}</span></div>
-          <div className="kv"><span className="k">College</span><span className="v">{d.college} · {d.gradYear}</span></div>
-          <div className="kv"><span className="k">Registration</span><span className="v">{d.verified && d.reg ? `${d.reg} · ${d.regCouncil}` : 'Not verified'}</span></div>
-          {d.hprId && <div className="kv"><span className="k">ABDM HPR ID</span><span className="v tnum">{d.hprId}</span></div>}
-        </div>
-        {d.verified && d.reg && <div className="verify-line" style={{ margin: '0 2px 14px' }}><I name="patch-check-fill" /><span>{window.DB.NMC_LINE} · last checked {d.regVerifiedOn}</span></div>}
-
-        {d.subspec && d.subspec.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
-            {d.subspec.map((s) => <span key={s} className="hi-chip">{s}</span>)}
-          </div>
-        )}
-        <p style={{ fontSize: 13.5, color: 'var(--fg-2)', lineHeight: 1.5, margin: '0 0 14px' }}>{d.about}</p>
-
-        <div className="gl-tiles" style={{ marginBottom: 14 }}>
-          <div className="gl-tile sm" style={{ cursor: 'default' }}><span className="gl-cap"><I name="camera-video-fill" style={{ color: 'var(--gl-meds)', marginRight: 5 }} />Video · 20 min</span><span className="gl-num">₹{d.feeVideo}</span></div>
-          <div className="gl-tile sm" style={{ cursor: 'default' }}><span className="gl-cap"><I name="hospital-fill" style={{ color: 'var(--gl-bp)', marginRight: 5 }} />In clinic</span><span className="gl-num">₹{d.feeClinic}</span></div>
-        </div>
-
-        {d.verified && d.reg ? (
-          <div style={{ display: 'flex', gap: 8 }}>
-            <MButton variant="primary" block icon="calendar-plus" onClick={() => nav.push('booking', { id: d.id, doc: d })}>Book appointment</MButton>
-            <MButton variant="secondary" icon="chat-dots-fill" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: d.id, doc: d })} />
-          </div>
-        ) : (
-          <React.Fragment>
-            <MBanner tone="warn" title="Not open for booking yet">Opens once their registration is confirmed with the State Medical Council.</MBanner>
-            <div className="spacer-12" />
-            <MButton variant="primary" block icon="lock-fill" disabled>Booking opens once verified</MButton>
-          </React.Fragment>
-        )}
+        <Who initials={d.initials} name={d.name} sub={`${d.spec}, ${d.hospital}`} />
+        <div className="gap" />
+        <Facts items={[[d.rating, 'Rating'], [d.reviews, 'Patients'], [d.exp.replace(' yr', ''), 'Years']]} />
+        <div className="gap-l" />
+        <Slab>
+          <MRow icon="camera-video" title="Video" sub={d.nextSlot.replace(',', '')} value={`₹${d.feeVideo}`} />
+          <MRow icon="hospital" title="In clinic" sub={d.distance ? `${d.distance} away` : undefined} value={`₹${d.feeClinic}`} />
+          {ok ? <MRow icon="patch-check" title={`Registered, ${d.reg}`} sub={`Checked on ${d.regVerifiedOn}`} />
+            : <MRow icon="hourglass-split" title="Not verified yet" sub="Booking opens once their council confirms them" tone="warn" />}
+        </Slab>
+        <p className="muted gap-t">{d.about}</p>
+        <MDisclosure label="Training and languages">
+          <KV rows={[['Degree', d.qual], ['College', `${d.college}, ${d.gradYear}`], ['Council', ok ? d.regCouncil : 'Not verified'], d.hprId && ['HPR ID', d.hprId], (d.subspec || []).length > 0 && ['Focus', d.subspec.join(', ')], ['Speaks', d.langs]]} />
+        </MDisclosure>
       </div>
-    </React.Fragment>);
-
+      <Foot><div className="btns">
+        <MButton disabled={!ok} onClick={() => nav.push('booking', { id: d.id, doc: d })}>{ok ? 'Book a visit' : 'Not open for booking'}</MButton>
+        {ok && <MIconBtn icon="chat-dots" ariaLabel={`Message ${d.name}`} onClick={() => nav.push('chat', { id: d.id, doc: d })} />}
+      </div></Foot>
+    </>
+  );
 }
 
-// Booking-only single-select chip group: a labelled radiogroup with
-// aria-checked chips and a roving tabindex (arrow keys move the selection),
-// so AT announces the group and the chosen option — selection is marked by a
-// check glyph as well as colour.
-function BkRadios({ labelledBy, value, onChange, options, style }) {
-  const refs = useRef({});
-  const usable = options.filter((o) => !o.disabled);
-  const onKey = (e, o) => {
-    const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-    if (!dir) return;
-    e.preventDefault();
-    const next = usable[(usable.indexOf(o) + dir + usable.length) % usable.length];
-    onChange(next.value);
-    if (refs.current[next.value]) refs.current[next.value].focus();
-  };
-  return (
-    <div role="radiogroup" aria-labelledby={labelledBy} style={style}>
-      {options.map((o) => {
-        const on = value === o.value;
-        return (
-          <button type="button" key={o.value} role="radio" aria-checked={on} aria-label={o.aria} disabled={o.disabled}
-          ref={(el) => { refs.current[o.value] = el; }} tabIndex={on ? 0 : -1}
-          className={`m-chip ${on ? 'active' : ''}`} style={o.style}
-          onClick={() => onChange(o.value)} onKeyDown={(e) => onKey(e, o)}>
-            {o.content(on)}
-          </button>);
-      })}
-    </div>);
-}
+const BOOK_DAYS = [['Mon', 15, false], ['Tue', 16, true], ['Wed', 17, true], ['Thu', 18, false], ['Fri', 19, true]];
+// Every slot carries AM or PM and the list only goes up: an unclear time here is a safety problem.
+const BOOK_SLOTS = ['9:00 AM', '10:30 AM', '11:15 AM', '1:45 PM', '3:00 PM', '4:30 PM', '5:15 PM', '6:00 PM', '7:45 PM'];
 
 function ScreenBooking({ nav, params }) {
   const d = params && params.doc || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0];
-  const [mode, setMode] = useState('Video');
-  const [day, setDay] = useState(16);
-  const [slot, setSlot] = useState('3:00 PM');
-  const days = [{ d: 'Mon', n: 15, free: false }, { d: 'Tue', n: 16, free: true }, { d: 'Wed', n: 17, free: true }, { d: 'Thu', n: 18, free: false }, { d: 'Fri', n: 19, free: true }];
-  // Every slot carries its meridiem and the list sorts strictly ascending —
-  // an ambiguous or out-of-order time here is a patient-safety bug.
-  const slots = ['9:00 AM', '10:30 AM', '11:15 AM', '1:45 PM', '3:00 PM', '4:30 PM', '5:15 PM', '6:00 PM', '7:45 PM'];
-  const dayName = (days.find((x) => x.n === day) || { d: 'Tue' }).d;
-  const chk = <I name="check-lg" style={{ fontSize: 13 }} aria-hidden="true" />;
-  const P = usePatient();
-  const pName = (P && P.active && P.active.name) || 'You';
-  const base = parseInt(String(d.price || '450').replace(/[^\d]/g, ''), 10) || 450;
-  const MODES = { Video: { dur: '20 min', fee: base }, Voice: { dur: '15 min', fee: Math.max(199, base - 100) }, 'In person': { dur: '30 min', fee: base + 150 }, Chat: { dur: 'async', fee: 199 } };
-  const sel = MODES[mode] || MODES.Video;
-  // Conflict check against existing upcoming appointments — same date + time.
-  const clashAt = (dd, s) => window.DB.APPTS.find((x) => x.status === 'upcoming' && x.time === s && x.when.includes(`${dd} Jun`));
-  const clash = clashAt(day, slot);
+  const [mode, setMode] = useState('Video'), [day, setDay] = useState(16), [slot, setSlot] = useState('4:30 PM');
+  const base = parseInt(String(d.price || '450').replace(/[^\d]/g, ''), 10) || 450, dayName = BOOK_DAYS.find((x) => x[1] === day)[0];
+  const sel = { Video: ['20 min', base], Voice: ['15 min', Math.max(199, base - 100)], 'In person': ['30 min', base + 150], Chat: ['async', 199] }[mode];
+  // A time that is already taken by another visit of yours is never bookable.
+  const clash = window.DB.APPTS.find((x) => x.status === 'upcoming' && x.time === slot && x.when.includes(`${day} Jun`));
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<h1>Book appointment</h1>} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={d.name} sub={d.spec} />
       <div className="scroll">
-        <DocCard initials={d.initials} avatarTone={d.tone} name={d.name} role={`${d.spec} · ${d.hospital}`} rating={`${d.rating} (${d.reviews})`} distance={d.distance} price={d.price} online={d.online} />
-
-        <h2 className="eyebrow" id="bk-h-mode" style={{ margin: '16px 0 10px' }}>Consultation mode</h2>
-        <BkRadios labelledBy="bk-h-mode" value={mode} onChange={setMode} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}
-        options={['Video', 'Voice', 'In person', 'Chat'].map((m) => ({ value: m, content: (on) => <React.Fragment>{on && chk}{m}</React.Fragment> }))} />
-        <p className="muted" style={{ fontSize: 12, margin: '-6px 0 16px', lineHeight: 1.5 }}><I name={mode === 'Chat' ? 'chat-left-text' : 'clock'} aria-hidden="true" /> {mode === 'Chat' ? `Async chat · ₹${sel.fee} · replies within 24 h — never for urgent problems` : `${sel.dur} slot · ₹${sel.fee}${mode === 'In person' ? ` · at ${d.hospital}` : ' · notes sync to vault'}`}</p>
-
-        <h2 className="eyebrow" id="bk-h-date" style={{ margin: '6px 0 10px' }}>Date · June, next week</h2>
-        <BkRadios labelledBy="bk-h-date" value={day} onChange={setDay} style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8 }}
-        options={days.map((dd) => ({ value: dd.n, disabled: !dd.free, aria: `${dd.d} ${dd.n} June${dd.free ? '' : ' — no slots'}`,
-          style: { flexDirection: 'column', gap: 2, padding: '10px 0', opacity: dd.free ? 1 : 0.4, justifyContent: 'center' },
-          content: (on) => <React.Fragment><span style={{ fontSize: 12, fontWeight: 600 }}>{dd.d}</span><span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontFamily: 'var(--font-display)', fontSize: 16, fontWeight: 800 }}>{on && chk}{dd.n}</span></React.Fragment> }))} />
-
-        <h2 className="eyebrow" id="bk-h-slot" style={{ margin: '20px 0 2px' }}>Available slots · {dayName} {day} Jun</h2>
-        <p className="bk-tz"><I name="globe2" aria-hidden="true" /> All times in IST (UTC+5:30)</p>
-        <BkRadios labelledBy="bk-h-slot" value={slot} onChange={setSlot} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}
-        options={slots.map((s) => { const c = clashAt(day, s); return { value: s, aria: c ? `${s} — clashes with your ${c.doc} appointment` : s, style: { justifyContent: 'center', padding: '11px 0', fontSize: 13 }, content: (on) => <React.Fragment>{on && chk}{c && <I name="exclamation-triangle-fill" style={{ fontSize: 10, color: on ? 'var(--on)' : 'var(--warn-fg)' }} aria-hidden="true" />}{s}</React.Fragment> }; })} />
-
-        <div className="spacer-16" />
-        {clash && <React.Fragment>
-          <MBanner tone="warn" title="This time clashes with another booking">You already see <b>{clash.doc}</b> ({clash.spec}) on {clash.when} at {clash.time}. Pick a different slot, or manage that appointment first.
-            <span style={{ display: 'flex', gap: 8, marginTop: 8 }}><button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => nav.push('apptDetail', { id: clash.id })}>View existing appointment</button></span>
-          </MBanner>
-          <div className="spacer-12" />
-        </React.Fragment>}
-        <div className="card-soft" style={{ marginBottom: 12 }}>
-          <div className="kv"><span className="k">For</span><span className="v">{pName} (you) · {(window.DB.USER || {}).age} yrs · {(window.DB.USER || {}).sex}</span></div>
-          <div className="kv"><span className="k">Mode</span><span className="v">{mode} · {sel.dur}</span></div>
-          <div className="kv"><span className="k">When</span><span className="v">{dayName} {day} Jun · {slot} IST (UTC+5:30)</span></div>
-          <div className="kv"><span className="k">Fee</span><span className="v">₹{sel.fee} · pay on the next step</span></div>
-        </div>
-        <MButton variant="primary" block iconRight={clash ? undefined : 'arrow-right'} disabled={!!clash} onClick={() => !clash && nav.push('payment', { id: d.id, doc: d, mode, day, dayName, slot, tz: 'IST', fee: sel.fee, dur: sel.dur })}>{clash ? 'Pick a slot without a clash' : `Continue · ${mode} · ${slot}`}</MButton>
+        <MSeg label="Visit type" options={['Video', 'Voice', 'In person', 'Chat']} value={mode} onChange={setMode} />
+        <SectionLabel>June</SectionLabel>
+        <Days days={BOOK_DAYS.map(([dow, date, free]) => ({ key: date, dow, date, off: !free, aria: `${dow} ${date} June${free ? '' : ', full'}` }))} value={day} onChange={setDay} />
+        <SectionLabel>{dayName} {day}</SectionLabel>
+        <Times slots={BOOK_SLOTS} value={slot} onChange={setSlot} />
+        {clash && <><div className="gap-l" /><MBanner tone="warn" title={`You see ${clash.doc} then`}>Pick another time, or <button type="button" className="link" onClick={() => nav.push('apptDetail', { id: clash.id })}>open that visit</button>.</MBanner></>}
       </div>
-    </React.Fragment>);
-
+      <Foot note={`${dayName} ${day} June, ${slot} India time`}>
+        <MButton block disabled={!!clash} onClick={() => nav.push('payment', { id: d.id, doc: d, mode, day, dayName, slot, tz: 'IST', fee: sel[1], dur: sel[0] })}>Continue, ₹{sel[1]}</MButton>
+      </Foot>
+    </>
+  );
 }
 
 function ScreenBookingDone({ nav, params }) {
-  const d = params && params.doc || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0];
+  const p = params || {}, { DOCTORS, APPTS } = window.DB, d = p.doc || DOCTORS.find((x) => x.id === p.id) || DOCTORS[0];
+  const mode = p.mode || 'Video', when = `${p.dayName || 'Tue'}, ${p.day || 16} Jun`, slot = p.slot || '3:00 PM';
+  // the visit joins the list, so every screen can show it
+  const [id] = useState(() => {
+    const same = APPTS.find((x) => x.doc === d.name && x.when === when && x.time === slot);
+    if (same) return same.id;
+    const next = Math.max(...APPTS.map((x) => x.id)) + 1;
+    APPTS.push({ id: next, doc: d.name, spec: d.spec, when, time: slot, mode, tone: d.tone, initials: d.initials, status: 'upcoming' });
+    return next;
+  });
   return (
-    <div className="scroll" style={{ padding: '40px 22px', display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-        <div className="splash-dish sm"><img src="assets/obj/calendar.webp" alt="" /></div>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 23, margin: '20px 0 8px' }}>You're booked!</h2>
-        <p className="muted" style={{ fontSize: 14, maxWidth: 260, lineHeight: 1.5 }}>
-          {params.mode || 'Video'} consult with <strong style={{ color: 'var(--fg-1)' }}>{d.name}</strong> on {params.dayName || 'Tue'} {params.day || 16} Jun at {params.slot || '3:00 PM'} IST.
-        </p>
-        <div className="card-soft" style={{ width: '100%', marginTop: 20, textAlign: 'left' }}>
-          <div className="kv"><span className="k">Doctor</span><span className="v">{d.name}</span></div>
-          <div className="kv"><span className="k">Mode</span><span className="v">{params.mode || 'Video'}</span></div>
-          <div className="kv"><span className="k">When</span><span className="v">{params.dayName || 'Tue'} {params.day || 16} Jun · {params.slot || '3:00 PM'} IST</span></div>
-          <div className="kv"><span className="k">Paid</span><span className="v">{params.paid ? `₹${params.paid.toLocaleString('en-IN')}` : d.price}{params.method === 'clinic' ? ' · at clinic' : ''}</span></div>
-        </div>
+    <>
+      <div className="scroll">
+        <Moment obj="calendar" title="You are booked">
+          <p>{mode === 'In person' ? 'A visit to' : `${mode} with`} {d.name}<br />{when}, {slot} India time</p>
+          <p className="small">{p.method === 'clinic' ? `Pay ₹${(p.paid || 0).toLocaleString('en-IN')} at the clinic` : `Paid ${p.paid ? `₹${p.paid.toLocaleString('en-IN')}` : d.price}`}</p>
+        </Moment>
       </div>
-      <div className="stack-10">
-        <MButton variant="primary" block icon="calendar-check-fill" onClick={() => {nav.reset('doctors');nav.push('appointments');nav.push('apptDetail', { id: 1 });}}>View appointment</MButton>
-        <MButton variant="ghost" block onClick={() => nav.reset('home')}>Back to home</MButton>
-      </div>
-    </div>);
-
+      <Foot>
+        <MButton block onClick={() => { nav.reset('doctors'); nav.push('appointments'); nav.push('apptDetail', { id }); }}>View appointment</MButton>
+        <MButton variant="quiet" block onClick={() => nav.reset('home')}>Go home</MButton>
+      </Foot>
+    </>
+  );
 }
 
 function ScreenVideoCall({ nav, params }) {
@@ -226,7 +134,7 @@ function ScreenVideoCall({ nav, params }) {
   // Deterministic low-bandwidth demo moment shortly after connecting.
   useEffect(() => { if (connected && secs === 14 && lowbw === 'idle') setLowbw('offer'); }, [secs]);
   useEffect(() => () => { PjMedia.stopAll(); }, []);   // leaving the route stops every track
-  const leave = (msg, icon) => { PjMedia.stopAll(); setRec(false); nav.pop(); if (msg) nav.toast(msg, icon || 'check-circle-fill'); };
+  const leave = (msg, icon) => { PjMedia.stopAll(); setRec(false); nav.pop(); if (msg) nav.toast(msg, icon || 'check-circle'); };
   const applyJoin = (m) => { setCam(!!m.cam); setMic(!!m.mic); setConsent(!!m.recording); setRec(false); setSecs(0); setNote('Connecting…'); setPhase('connecting'); };
   const toggleTrack = (kind) => {
     const isCam = kind === 'camera', on = isCam ? cam : mic, set = isCam ? setCam : setMic;
@@ -252,7 +160,7 @@ function ScreenVideoCall({ nav, params }) {
         </div>
 
         <div className={`cam-well ${cam ? 'on' : ''}`} style={{ position: 'absolute', top: 104, right: 16, width: 70, height: 94, fontSize: 13, fontWeight: 700, fontFamily: 'var(--font-display)' }}>
-          {cam ? 'AP' : <I name="camera-video-off-fill" style={{ fontSize: 18, opacity: .7 }} />}
+          {cam ? 'AP' : <I name="camera-video-off" style={{ fontSize: 18, opacity: .7 }} />}
         </div>
 
         <div aria-hidden="true" style={{ flex: 1, minHeight: 0, display: 'grid', placeItems: 'center', paddingTop: tight ? 0 : 40 }}>
@@ -265,7 +173,7 @@ function ScreenVideoCall({ nav, params }) {
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 20, margin: 0 }}>{d.name}</h2>
           <p style={{ fontSize: 12, color: 'var(--fg-2)', margin: '4px 0 0' }}>{d.spec} consult{appt ? ` · ${appt.when}, ${appt.time}` : ''} · TPG 2020</p>
           <span role="status" aria-live="polite" className={`call-pill ${rec ? 'rec' : ''}`} style={{ marginTop: 10 }}>
-            <I name={rec ? 'record-circle-fill' : 'record-circle'} style={{ fontSize: 11 }} />{recState}
+            <I name={rec ? 'record-circle' : 'record-circle'} style={{ fontSize: 11 }} />{recState}
           </span>
           {lowbw === 'on' && connected && <div style={{ marginTop: 10 }}><button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => { setLowbw('dismissed'); toggleTrack('camera'); }}>Try video again</button></div>}
           <p aria-live="polite" role="status" style={{ fontSize: 11.5, color: 'var(--fg-2)', margin: '8px 0 0', minHeight: 14 }}>{note}</p>
@@ -287,14 +195,14 @@ function ScreenVideoCall({ nav, params }) {
         </div>
       }
       <div className="call-deck" style={{ gap: 9 }} {...away}>
-        <CallBtn size={k} icon={mic ? 'mic-fill' : 'mic-mute-fill'} on={mic} label={`Microphone ${mic ? 'on' : 'off'}`} checked={mic} onClick={() => toggleTrack('mic')} />
-        <CallBtn size={k} icon={cam ? 'camera-video-fill' : 'camera-video-off-fill'} on={cam} label={`Camera ${cam ? 'on' : 'off'}`} checked={cam} onClick={() => toggleTrack('camera')} />
-        {consent && <CallBtn size={k} icon={rec ? 'record-circle-fill' : 'record-circle'} on={rec} label={rec ? 'Recording on' : 'Recording off'} checked={rec}
+        <CallBtn size={k} icon={mic ? 'mic' : 'mic-mute'} on={mic} label={`Microphone ${mic ? 'on' : 'off'}`} checked={mic} onClick={() => toggleTrack('mic')} />
+        <CallBtn size={k} icon={cam ? 'camera-video' : 'camera-video-off'} on={cam} label={`Camera ${cam ? 'on' : 'off'}`} checked={cam} onClick={() => toggleTrack('camera')} />
+        {consent && <CallBtn size={k} icon={rec ? 'record-circle' : 'record-circle'} on={rec} label={rec ? 'Recording on' : 'Recording off'} checked={rec}
           onClick={() => { if (!connected) { setNote('Recording can only start once the call is connected.'); return; } const n = !rec; setRec(n); setNote(n ? 'Recording started.' : 'Recording stopped.'); }} />}
-        <CallBtn size={k} icon={cc ? 'badge-cc-fill' : 'badge-cc'} on={cc} label={`Live captions ${cc ? 'on' : 'off'}`} checked={cc} onClick={() => { const n = !cc; setCc(n); setNote(n ? 'Live captions on — English (beta).' : 'Live captions off.'); }} />
-        <CallBtn size={k} icon="chat-square-text-fill" label="Open chat" onClick={() => nav.push('chat', { id: d.id })} />
+        <CallBtn size={k} icon={cc ? 'badge-cc' : 'badge-cc'} on={cc} label={`Live captions ${cc ? 'on' : 'off'}`} checked={cc} onClick={() => { const n = !cc; setCc(n); setNote(n ? 'Live captions on — English (beta).' : 'Live captions off.'); }} />
+        <CallBtn size={k} icon="chat-square-text" label="Open chat" onClick={() => nav.push('chat', { id: d.id })} />
         <button aria-label="End call" onClick={() => leave(connected ? 'Call ended · notes saved to vault' : 'Left before connecting')} className="call-btn end" style={{ width: k + 10, height: k + 10, flexShrink: 0 }}>
-          <I name="telephone-x-fill" />
+          <I name="telephone-x" />
         </button>
       </div>
 
@@ -302,7 +210,7 @@ function ScreenVideoCall({ nav, params }) {
       <CallHold label="Reconnecting" icon="arrow-repeat" title="Reconnecting…" actions={
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
           <button type="button" className="m-btn secondary block pick" aria-pressed={lowbw === 'on'} onClick={() => { PjMedia.release('camera'); setCam(false); setLowbw('on'); }}>Resume audio-only when back</button>
-          <MButton variant="danger" block icon="telephone-x-fill" onClick={() => leave('Left while reconnecting — rejoin within 10 min from Appointments', 'clock-history')}>Leave call</MButton>
+          <MButton variant="danger" block icon="telephone-x" onClick={() => leave('Left while reconnecting — rejoin within 10 min from Appointments', 'clock-history')}>Leave call</MButton>
         </div>}>
         <p style={{ fontSize: 13, color: 'var(--fg-2)', margin: 0, lineHeight: 1.5 }}>The call paused at {mm}:{ss}. Your slot is held for 10 minutes and {d.name} can see you dropped. Recording stopped — nothing is captured while disconnected.</p>
         <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '8px 0 0', lineHeight: 1.45 }}>Prototype: flip the offline toggle on the stage toolbar to restore — the call resumes by itself.</p>
@@ -397,7 +305,7 @@ function ScreenChat({ nav, params }) {
     <React.Fragment>
       <MHeader leading={<MBack onClick={() => nav.pop()} />}
       title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><Avatar tone={d.tone} size={28} radius={9} style={{ fontSize: 11 }}>{d.initials}</Avatar><span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.15 }}>{dr}<small style={{ fontSize: 12, fontWeight: 600, color: 'var(--fg-muted)' }}>Replies within 24 h · Mon–Sat</small></span></span>}
-      trailing={<MIconBtn icon="camera-video-fill" ariaLabel="Start video consult" onClick={() => nav.push('video', { id: d.id })} />} />
+      trailing={<MIconBtn icon="camera-video" ariaLabel="Start video consult" onClick={() => nav.push('video', { id: d.id })} />} />
       <div className="scroll chat-scroll" ref={scRef} style={{ background: 'var(--bg-2)' }}>
         <MBanner tone="warn" title="Not for emergencies">Chest pain, breathlessness or heavy bleeding? Don’t wait for a reply.
           <span style={{ display: 'flex', gap: 8, marginTop: 8 }}>
@@ -416,7 +324,7 @@ function ScreenChat({ nav, params }) {
             {m.me && m.status === 'failed' && (
               <div style={{ textAlign: 'right', margin: '-10px 0 -6px' }}>
                 <button onClick={() => retry(m.id)} style={{ border: 0, background: 'transparent', color: 'var(--warn-fg)', fontSize: 11.5, fontWeight: 700, display: 'inline-flex', gap: 5, alignItems: 'center', cursor: 'pointer', minHeight: 44, padding: '0 6px', borderRadius: 12, fontFamily: 'var(--font-body)' }}>
-                  <I name="exclamation-triangle-fill" />Not sent — tap to retry
+                  <I name="exclamation-triangle" />Not sent — tap to retry
                 </button>
               </div>
             )}
@@ -426,14 +334,14 @@ function ScreenChat({ nav, params }) {
       <div className="chat-bar">
         <MIconBtn icon="plus" ariaLabel="Attach" onClick={() => setAttach(true)} />
         <input placeholder="Message…" aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && send()} />
-        <MIconBtn icon="send-fill" variant="solid" ariaLabel="Send" onClick={send} />
+        <MIconBtn icon="send" variant="solid" ariaLabel="Send" onClick={send} />
       </div>
       {attach && (
         <BottomSheet title="Attach to this chat" sub={`${dr} sees it with your next message — nothing shares from your vault unless you pick it`} onClose={() => setAttach(false)}>
           <MList>
-            <MRow icon="image-fill" iconTone="blue" title="Photo" sub="Symptom photo · JPG/PNG up to 10 MB" onClick={() => sendAttach('rash_left_arm.jpg', 'Photo · JPG · 2.4 MB')} />
-            <MRow icon="file-earmark-medical-fill" iconTone="teal" title="Record from your vault" sub="e.g. Lipid Panel · shared view-only" onClick={() => sendAttach('Lipid Panel — 10 Jun', 'Vault record · view-only')} />
-            <MRow icon="file-earmark-pdf-fill" iconTone="red" title="PDF document" sub="Up to 20 pages · 25 MB" onClick={() => sendAttach('Outside_lab_report.pdf', 'PDF · 1.1 MB')} />
+            <MRow icon="image" iconTone="blue" title="Photo" sub="Symptom photo · JPG/PNG up to 10 MB" onClick={() => sendAttach('rash_left_arm.jpg', 'Photo · JPG · 2.4 MB')} />
+            <MRow icon="file-earmark-medical" iconTone="teal" title="Record from your vault" sub="e.g. Lipid Panel · shared view-only" onClick={() => sendAttach('Lipid Panel — 10 Jun', 'Vault record · view-only')} />
+            <MRow icon="file-earmark-pdf" iconTone="red" title="PDF document" sub="Up to 20 pages · 25 MB" onClick={() => sendAttach('Outside_lab_report.pdf', 'PDF · 1.1 MB')} />
           </MList>
         </BottomSheet>
       )}
@@ -466,16 +374,16 @@ function ScreenAppointments({ nav }) {
                   <span style={{ display: 'block', fontSize: 12.5, color: 'var(--fg-muted)', marginTop: 1 }}>{a.spec}</span>
                 </span>
                 <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8, flexShrink: 0 }}>
-                  <MStatus tone={a.mode === 'Video' ? 'blue' : 'purple'} dot={false}><I name={a.mode === 'Video' ? 'camera-video-fill' : 'hospital-fill'} />{a.mode === 'Video' ? 'Video' : 'Clinic'}</MStatus>
+                  <MStatus tone={a.mode === 'Video' ? 'blue' : 'purple'} dot={false}><I name={a.mode === 'Video' ? 'camera-video' : 'hospital'} />{a.mode === 'Video' ? 'Video' : 'Clinic'}</MStatus>
                   {tab === 'upcoming' && a.mode === 'Video' && <span style={{ fontSize: 12, color: 'var(--fg-muted)', fontWeight: 600 }}>Join −15 min</span>}
                 </span>
               </button>
               {tab === 'upcoming' &&
             <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
                   {a.mode === 'Video' ?
-              <MButton variant="primary" block icon="camera-video-fill" innerRef={(el) => joinRefs.current[a.id] = el} onClick={() => setPreJoin(a)}>Join call</MButton> :
-              <MButton variant="primary" block icon="geo-alt-fill" onClick={() => nav.toast('Directions to ' + a.doc, 'geo-alt-fill')}>Directions</MButton>}
-                  <MButton variant="secondary" icon="chat-dots-fill" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: docOf(a).id })} />
+              <MButton variant="primary" block icon="camera-video" innerRef={(el) => joinRefs.current[a.id] = el} onClick={() => setPreJoin(a)}>Join call</MButton> :
+              <MButton variant="primary" block icon="geo-alt" onClick={() => nav.toast('Directions to ' + a.doc, 'geo-alt')}>Directions</MButton>}
+                  <MButton variant="secondary" icon="chat-dots" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: docOf(a).id })} />
                 </div>
             }
               {tab === 'past' &&
@@ -521,7 +429,7 @@ function ScreenPcpPicker({ nav }) {
           <MRow key={d.id}
           leading={<Avatar tone={d.tone} size={40} radius={13}>{d.initials}</Avatar>}
           title={d.name} sub={`${d.spec} · ${d.hospital}`}
-          onClick={() => {nav.toast(`${d.name} set as your doctor`, 'check-circle-fill');nav.pop();}} />
+          onClick={() => {nav.toast(`${d.name} set as your doctor`, 'check-circle');nav.pop();}} />
           )}
         </MList>
         {list.length === 0 &&

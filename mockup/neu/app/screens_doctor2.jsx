@@ -52,7 +52,7 @@ function ScreenSpecialtyDocs({ nav, params }) {
 
         <div className="chip-scroll">
           {[['all', 'All'], ['now', 'Available now'], ['top', 'Top rated']].map(([k, l]) => (
-            <MChip key={k} active={filter === k} icon={k === 'now' ? 'lightning-charge-fill' : undefined} onClick={() => setFilter(k)}>{l}</MChip>
+            <MChip key={k} active={filter === k} icon={k === 'now' ? 'lightning-charge' : undefined} onClick={() => setFilter(k)}>{l}</MChip>
           ))}
         </div>
 
@@ -71,10 +71,10 @@ function ScreenSpecialtyDocs({ nav, params }) {
 
 // ── Checkout / payment ────────────────────────────────────────────────
 const PAY_METHODS = [
-  { id: 'upi',    icon: 'phone-fill',                tone: 'green',  t: 'UPI', s: 'GPay, PhonePe, BHIM' },
-  { id: 'card',   icon: 'credit-card-2-front-fill',  tone: 'blue',   t: 'Card', s: 'Visa, Mastercard, RuPay' },
+  { id: 'upi',    icon: 'phone',                tone: 'green',  t: 'UPI', s: 'GPay, PhonePe, BHIM' },
+  { id: 'card',   icon: 'credit-card-2-front',  tone: 'blue',   t: 'Card', s: 'Visa, Mastercard, RuPay' },
   { id: 'net',    icon: 'bank2',                     tone: 'purple', t: 'Netbanking', s: 'All major banks' },
-  { id: 'clinic', icon: 'hospital-fill',             tone: 'amber',  t: 'Pay at clinic', s: 'In-person visits only' },
+  { id: 'clinic', icon: 'hospital',             tone: 'amber',  t: 'Pay at clinic', s: 'In-person visits only' },
 ];
 
 function ScreenPayment({ nav, params }) {
@@ -114,7 +114,7 @@ function ScreenPayment({ nav, params }) {
     return (
       <div className="scroll" ref={pageRef} tabIndex={-1} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100%', outline: 'none' }}>
         <div style={{ textAlign: 'center', width: '100%', maxWidth: 320 }} role="status" aria-busy="true">
-          <div style={{ display: 'flex', justifyContent: 'center' }}><Ring value={72} size={110} stroke={9} color="var(--action)" track="var(--bg-3)"><I name="shield-lock-fill" style={{ fontSize: 30, color: 'var(--action-text)' }} /></Ring></div>
+          <div style={{ display: 'flex', justifyContent: 'center' }}><Ring value={72} size={110} stroke={9} color="var(--action)" track="var(--bg-3)"><I name="shield-lock" style={{ fontSize: 30, color: 'var(--action-text)' }} /></Ring></div>
           <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: '20px 0 6px' }}>Confirming payment…</h3>
           <p className="muted" style={{ fontSize: 13 }}>₹{total.toLocaleString('en-IN')} · {PAY_METHODS.find(m => m.id === method).t} · ref {orderRef.current}</p>
           {slow && <p style={{ fontSize: 12.5, color: 'var(--warn-fg)', fontWeight: 600, margin: '12px 0 0', lineHeight: 1.45 }}><I name="hourglass-split" /> Taking longer than usual — waiting for the bank. If it stays pending, we confirm by SMS within 30 min; any debit without a booking auto-refunds in 3–5 days.</p>}
@@ -131,7 +131,7 @@ function ScreenPayment({ nav, params }) {
       <div className="scroll" ref={pageRef} tabIndex={-1} style={{ outline: 'none' }}>
         {pay === 'failed' && (
           <React.Fragment>
-            <StateError icon="cloud-slash-fill" title="Payment didn't go through"
+            <StateError icon="cloud-slash" title="Payment didn't go through"
               onRetry={() => setPay('paying')} retryLabel="Retry payment" onBack={() => setPay('idle')} backLabel="Dismiss">
               The connection dropped before the bank confirmed. No money left your account. Retrying reuses order ref {orderRef.current}, so this booking can never be charged twice — your slot and payment method are kept below.
             </StateError>
@@ -155,7 +155,7 @@ function ScreenPayment({ nav, params }) {
             <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, margin: 0, color: 'var(--fg-1)' }}>{d.name}</p>
             <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{mode} · {params.dur || '20 min'} · {dayName} {day} Jun · {slot} IST · for Aarav Patel</p>
           </div>
-          <MStatus tone={mode === 'Video' ? 'blue' : 'purple'} dot={false}><I name={mode === 'Video' ? 'camera-video-fill' : 'hospital-fill'} />{mode}</MStatus>
+          <MStatus tone={mode === 'Video' ? 'blue' : 'purple'} dot={false}><I name={mode === 'Video' ? 'camera-video' : 'hospital'} />{mode}</MStatus>
         </div>
 
         <SectionLabel>Fee summary</SectionLabel>
@@ -180,13 +180,13 @@ function ScreenPayment({ nav, params }) {
           ))}
         </div>
 
-        <MButton variant="primary" block icon="shield-lock-fill" disabled={!online} onClick={() => setPay('paying')}>
+        <MButton variant="primary" block icon="shield-lock" disabled={!online} onClick={() => setPay('paying')}>
           {!online ? 'Pay — waiting for connection' : method === 'clinic' ? 'Confirm — pay at clinic' : `Pay ₹${total.toLocaleString('en-IN')} securely`}
         </MButton>
         <div className="m-card plain-card" style={{ marginTop: 14 }}>
-          <p className="plain-title"><I name="chat-left-text-fill" />Before you pay</p>
-          {mode !== 'In person' && <PlainRow icon="person-badge-fill">Paying is your consent to a teleconsult with <b>{d.name}</b>{(window.DB.docCred(d.name) || {}).reg ? <React.Fragment> (reg. <b>{window.DB.docCred(d.name).reg}</b>)</React.Fragment> : null}. It can’t replace a physical exam.</PlainRow>}
-          <PlainRow icon="exclamation-octagon-fill"><b>Not for emergencies</b> — call 112.</PlainRow>
+          <p className="plain-title"><I name="chat-left-text" />Before you pay</p>
+          {mode !== 'In person' && <PlainRow icon="person-badge">Paying is your consent to a teleconsult with <b>{d.name}</b>{(window.DB.docCred(d.name) || {}).reg ? <React.Fragment> (reg. <b>{window.DB.docCred(d.name).reg}</b>)</React.Fragment> : null}. It can’t replace a physical exam.</PlainRow>}
+          <PlainRow icon="exclamation-octagon"><b>Not for emergencies</b> — call 112.</PlainRow>
           <PlainRow icon="arrow-counterclockwise">Free cancellation until <b>2 hours before</b> · refund in 3–5 days.</PlainRow>
           <PlainRow icon="clock-history">Doctor no-show or failed call: automatic full refund.</PlainRow>
           <PlainRow icon="receipt">Invoice goes to your vault and email. Ref {orderRef.current} — never charged twice.</PlainRow>
@@ -208,11 +208,11 @@ function ScreenApptDetail({ nav, params }) {
   const closePreJoin = () => { setPreJoin(false); setTimeout(() => joinRef.current && joinRef.current.focus(), 0); };
   const doctor = window.DB.DOCTORS.find(x => x.initials === a.initials) || window.DB.DOCTORS[0];
   const prep = a.mode === 'Video'
-    ? [['wifi', 'Find a quiet spot with good internet'], ['clipboard2-pulse-fill', 'Recent reports are already shared'], ['capsule', 'Keep your current meds nearby']]
-    : [['geo-alt-fill', 'Arrive 10 minutes early for OPD desk'], ['qr-code-scan', 'Scan & Share your ABHA to skip forms'], ['credit-card-2-front-fill', 'Carry your insurance card']];
+    ? [['wifi', 'Find a quiet spot with good internet'], ['clipboard2-pulse', 'Recent reports are already shared'], ['capsule', 'Keep your current meds nearby']]
+    : [['geo-alt', 'Arrive 10 minutes early for OPD desk'], ['qr-code-scan', 'Scan & Share your ABHA to skip forms'], ['credit-card-2-front', 'Carry your insurance card']];
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Appointment" trailing={<MIconBtn icon="chat-dots-fill" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: doctor.id })} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Appointment" trailing={<MIconBtn icon="chat-dots" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: doctor.id })} />} />
       <div className="scroll">
         <section className="gl-card" style={{ marginBottom: 12 }}>
           <div className="gl-appt" style={{ cursor: 'default' }}>
@@ -223,16 +223,16 @@ function ScreenApptDetail({ nav, params }) {
               <span style={{ display: 'block', fontSize: 12.5, color: 'var(--fg-muted)', marginTop: 1 }}>{a.spec}</span>
             </span>
             <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8, flexShrink: 0 }}>
-              <MStatus tone={a.mode === 'Video' ? 'blue' : 'purple'} dot={false}><I name={a.mode === 'Video' ? 'camera-video-fill' : 'hospital-fill'} />{a.mode === 'Video' ? 'Video' : 'Clinic'}</MStatus>
-              <span style={{ fontSize: 12, color: upcoming ? 'var(--success-fg)' : 'var(--fg-muted)', fontWeight: 700 }}><I name={upcoming ? 'check-circle-fill' : 'check2-all'} style={{ marginRight: 4 }} />{upcoming ? 'Confirmed' : 'Completed'}</span>
+              <MStatus tone={a.mode === 'Video' ? 'blue' : 'purple'} dot={false}><I name={a.mode === 'Video' ? 'camera-video' : 'hospital'} />{a.mode === 'Video' ? 'Video' : 'Clinic'}</MStatus>
+              <span style={{ fontSize: 12, color: upcoming ? 'var(--success-fg)' : 'var(--fg-muted)', fontWeight: 700 }}><I name={upcoming ? 'check-circle' : 'check2-all'} style={{ marginRight: 4 }} />{upcoming ? 'Confirmed' : 'Completed'}</span>
             </span>
           </div>
           {upcoming && (
             <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
               {a.mode === 'Video'
-                ? <MButton variant="primary" block icon="camera-video-fill" innerRef={joinRef} onClick={() => setPreJoin(true)}>Join call</MButton>
-                : <MButton variant="primary" block icon="geo-alt-fill" onClick={() => nav.toast('Opening directions to ' + a.doc, 'geo-alt-fill')}>Directions</MButton>}
-              <MButton variant="secondary" icon="calendar-plus" ariaLabel="Add to calendar" onClick={() => nav.toast('Added to your calendar', 'calendar-check-fill')} />
+                ? <MButton variant="primary" block icon="camera-video" innerRef={joinRef} onClick={() => setPreJoin(true)}>Join call</MButton>
+                : <MButton variant="primary" block icon="geo-alt" onClick={() => nav.toast('Opening directions to ' + a.doc, 'geo-alt')}>Directions</MButton>}
+              <MButton variant="secondary" icon="calendar-plus" ariaLabel="Add to calendar" onClick={() => nav.toast('Added to your calendar', 'calendar-check')} />
             </div>
           )}
           {upcoming && a.mode === 'Video' && <p className="muted" style={{ fontSize: 12, margin: '8px 0 0', textAlign: 'center' }}>Join unlocks 15 min before · slot held 10 min</p>}
@@ -243,7 +243,7 @@ function ScreenApptDetail({ nav, params }) {
             <SectionLabel>Get ready</SectionLabel>
             <div className="gl-checks" style={{ marginBottom: 14 }}>
               {a.mode === 'Video' && <button type="button" className="gl-check tap" onClick={() => setDevTest(true)}><I name="camera-video" /><span>Test camera &amp; mic</span><I name="chevron-right" className="bi cv" /></button>}
-              <button type="button" className="gl-check tap" onClick={() => nav.push('share', { what: 'Lipid Panel' })}><I name="share-fill" /><span>Share records</span><I name="chevron-right" className="bi cv" /></button>
+              <button type="button" className="gl-check tap" onClick={() => nav.push('share', { what: 'Lipid Panel' })}><I name="share" /><span>Share records</span><I name="chevron-right" className="bi cv" /></button>
               {prep.map(([icon, t], i) => <div key={i} className="gl-check"><I name={icon === 'capsule' ? 'capsule-pill' : icon} /><span>{{ 'Find a quiet spot with good internet': 'Quiet spot, good internet', 'Recent reports are already shared': 'Reports shared', 'Keep your current meds nearby': 'Meds nearby', 'Arrive 10 minutes early for OPD desk': 'Arrive 10 min early', 'Scan & Share your ABHA to skip forms': 'Scan & Share at desk', 'Carry your insurance card': 'Insurance card' }[t] || t}</span></div>)}
             </div>
           </React.Fragment>
@@ -264,7 +264,7 @@ function ScreenApptDetail({ nav, params }) {
           upcoming ? { icon: 'arrow-repeat', tone: 'amber', label: 'Move', aria: 'Reschedule', onClick: () => nav.push('booking', { id: doctor.id }) } : { icon: 'arrow-repeat', tone: 'green', label: 'Follow-up', onClick: () => nav.push('booking', { id: doctor.id }) },
           upcoming ? { icon: 'x-circle', tone: 'red', label: 'Cancel', onClick: () => setCancelOpen(true) } : null,
           { icon: 'receipt', tone: 'gray', label: 'Invoice', onClick: () => nav.toast('Invoice saved to your vault', 'receipt') },
-          { icon: 'chat-dots-fill', tone: 'blue', label: 'Message', onClick: () => nav.push('chat', { id: doctor.id }) },
+          { icon: 'chat-dots', tone: 'blue', label: 'Message', onClick: () => nav.push('chat', { id: doctor.id }) },
           { icon: 'headset', tone: 'purple', label: 'Help', onClick: () => nav.toast('Support chat opened — appointment #' + a.id, 'headset') },
         ]} cols={upcoming ? 5 : 4} />
         {upcoming && <p className="legal-foot">Free reschedule or cancel until 2 hours before · full refund</p>}
@@ -277,12 +277,12 @@ function ScreenApptDetail({ nav, params }) {
 
       {devTest && (
         <PreJoinSheet doctor={doctor} appt={a} onCancel={() => setDevTest(false)}
-          onJoin={() => { PjMedia.stopAll(); setDevTest(false); nav.toast('Device check passed — camera & mic are ready for ' + a.time, 'check-circle-fill'); }} />
+          onJoin={() => { PjMedia.stopAll(); setDevTest(false); nav.toast('Device check passed — camera & mic are ready for ' + a.time, 'check-circle'); }} />
       )}
 
       {cancelOpen && (
         <BottomSheet title="Cancel this appointment?" sub={`${a.doc} · ${a.when}, ${a.time}. You'll get a full refund in 3–5 days.`} onClose={() => setCancelOpen(false)}>
-          <MButton variant="danger" block icon="x-circle" onClick={() => { setCancelOpen(false); nav.pop(); nav.toast('Appointment cancelled · refund initiated', 'check-circle-fill'); }}>Yes, cancel it</MButton>
+          <MButton variant="danger" block icon="x-circle" onClick={() => { setCancelOpen(false); nav.pop(); nav.toast('Appointment cancelled · refund initiated', 'check-circle'); }}>Yes, cancel it</MButton>
           <div className="spacer-8" />
           <MButton variant="ghost" block onClick={() => setCancelOpen(false)}>Keep appointment</MButton>
         </BottomSheet>

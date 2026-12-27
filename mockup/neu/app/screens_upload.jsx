@@ -115,7 +115,7 @@ function ScreenUpload({ nav }) {
   const openEdit = i => { setEditIdx(i); setEditVal(fields[i].v || ''); };
   const saveEdit = () => {
     setFields(fs => fs.map((f, i) => i === editIdx ? { ...f, v: editVal.trim(), edited: true } : f));
-    setEditIdx(null); nav.toast('Correction saved — the original scan is unchanged', 'pencil-fill');
+    setEditIdx(null); nav.toast('Correction saved — the original scan is unchanged', 'pencil');
   };
 
   const srcCard = ([img, title, sub, go]) => (
@@ -166,10 +166,10 @@ function ScreenUpload({ nav }) {
 
         {stage === 'perm' && (
           <React.Fragment>
-            <PermissionState icon="camera-video-off-fill" title="Camera access is turned off"
+            <PermissionState icon="camera-video-off" title="Camera access is turned off"
               why="The camera is only used to photograph this one document. The photo stays on your device and nothing uploads until you choose to save it."
               onSettings={() => { setSim(s => ({ ...s, camBlocked: false })); setStage('pick'); nav.toast('Prototype — pretend Settings opened and camera was allowed', 'gear'); }}
-              onRetry={() => { if (sim.camBlocked) { nav.toast('Camera is still blocked — allow it in Settings first', 'camera-video-off-fill'); } else { startDoc('camera'); } }}
+              onRetry={() => { if (sim.camBlocked) { nav.toast('Camera is still blocked — allow it in Settings first', 'camera-video-off'); } else { startDoc('camera'); } }}
               manualLabel="Choose a photo instead" onManual={() => startDoc('photos')} />
             <div className="spacer-12" />
             <MButton variant="ghost" block onClick={backToPick}>Back</MButton>
@@ -227,13 +227,13 @@ function ScreenUpload({ nav }) {
           <React.Fragment>
             <div className="spacer-12" />
             {errKind === 'upload' ? (
-              <StateError icon="cloud-slash-fill" title="Upload didn't finish"
+              <StateError icon="cloud-slash" title="Upload didn't finish"
                 onRetry={() => { setStage('upload'); setPct(0); }} retryLabel="Retry upload"
                 onBack={backToPick} backLabel="Back">
                 The upload stopped at {pct}% — the connection dropped. Your file is still on this device; nothing was uploaded or filed. Retrying sends the same file and never creates a duplicate.
               </StateError>
             ) : (
-              <StateError icon="exclamation-triangle-fill" title="Couldn't read the document"
+              <StateError icon="exclamation-triangle" title="Couldn't read the document"
                 onRetry={() => { setStage('reading'); setPct(0); }} retryLabel="Try reading again"
                 onBack={backToPick} backLabel="Back">
                 The read stopped at {pct}% — the connection dropped or the image couldn't be processed. Your upload is kept; nothing was extracted or filed. Retrying re-reads the same file — or go back and retake the photo with more light.
@@ -277,7 +277,7 @@ function ScreenUpload({ nav }) {
             <div className="spacer-16" />
             <SectionLabel>Files under</SectionLabel>
             <button className="card-soft tap" onClick={() => setCatSheet(true)} style={{ width: '100%', textAlign: 'left', display: 'flex', gap: 12, alignItems: 'center' }}>
-              <span className="ico tone-blue" style={{ width: 40, height: 40, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}><I name="folder-fill" /></span>
+              <span className="ico tone-blue" style={{ width: 40, height: 40, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}><I name="folder" /></span>
               <div style={{ flex: 1 }}>
                 <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)' }}>{fileCat}</p>
                 <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>Suggested link: Heart · applied only when you file</p>

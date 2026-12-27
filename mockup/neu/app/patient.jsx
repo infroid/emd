@@ -4,7 +4,6 @@
 //   authorization, so records another adult shares are opened in a scoped,
 //   read-only nested view instead (see Family & care access).
 //   • PatientProvider / usePatient — the signed-in patient, always `self`.
-//   • PatientChip — retired; renders nothing (kept so tab roots don't break).
 //   • PatientUnavailable — scoped empty state used by demo-only surfaces.
 // Loaded after abha.jsx, before shell.jsx and the screens.
 
@@ -43,37 +42,9 @@ function PatientProvider({ children }) {
   return <PatientCtx.Provider value={value}>{children}</PatientCtx.Provider>;
 }
 
-// ── Identity row ──────────────────────────────────────────────────────
-function PatientIdentity({ p, caption }) {
-  return (
-    <div className="pt-ident">
-      <Avatar tone={p.tone} size={40} radius={13}>{p.initials}</Avatar>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <p className="pt-ident-n">{p.name}</p>
-        <p className="pt-ident-r">{p.self ? 'You · account holder' : p.rel}</p>
-      </div>
-      <span className="pt-ident-c">{caption}</span>
-    </div>
-  );
-}
-
-// ── Retired context control ───────────────────────────────────────────
-// The app has exactly one patient context, so there is nothing to choose.
-function PatientChip() { return null; }
-
 // ── Scoped empty state ────────────────────────────────────────────────
 function PatientUnavailable({ title, children, icon = 'folder2-open', action, onAction }) {
-  return (
-    <div className="pt-empty">
-      <span className="pt-empty-ico"><I name={icon} /></span>
-      <p className="pt-empty-t">{title}</p>
-      {children && <p className="pt-empty-s">{children}</p>}
-      {action && <button className="pt-empty-a" onClick={onAction}>{action}<I name="chevron-right" /></button>}
-    </div>
-  );
+  return <StateEmpty icon={icon} title={title} actionLabel={action} onAction={onAction}>{children}</StateEmpty>;
 }
 
-Object.assign(window, {
-  PatientProvider, usePatient, PatientChip, PatientUnavailable, PatientIdentity,
-  patientSwitchLock, SWITCH_LOCKS,
-});
+Object.assign(window, { PatientProvider, usePatient, PatientUnavailable, patientSwitchLock, SWITCH_LOCKS });

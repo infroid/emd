@@ -18,7 +18,7 @@ function ScreenRecGroup({ nav, params }) {
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, margin: 0, color: 'var(--fg-1)' }}>{total} records · {g.sub.charAt(0).toLowerCase() + g.sub.slice(1)}</p>
             <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '3px 0 0', display: 'flex', alignItems: 'center', gap: 5 }}>
-              {g.abha ? <React.Fragment><I name="patch-check-fill" style={{ color: 'var(--action-text)' }} />Synced from ABHA over ABDM</React.Fragment> : <React.Fragment><I name="phone-fill" />Stored only in EaseMyDisease</React.Fragment>}
+              {g.abha ? <React.Fragment><I name="patch-check" style={{ color: 'var(--action-text)' }} />Synced from ABHA over ABDM</React.Fragment> : <React.Fragment><I name="phone" />Stored only in EaseMyDisease</React.Fragment>}
             </p>
           </div>
         </div>
@@ -72,7 +72,7 @@ function ScreenRecordDetail({ nav, params }) {
               {[92, 100, 78, 96, 60].map((w, i) => (
                 <div key={i} style={{ height: i === 0 ? 10 : 7, width: `${w}%`, borderRadius: 5, background: 'var(--bg-3)', marginBottom: 8 }} />
               ))}
-              <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '12px 0 0', textAlign: 'center' }}><I name="lock-fill" style={{ fontSize: 10 }} /> Full document opens after device unlock</p>
+              <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '12px 0 0', textAlign: 'center' }}><I name="lock" style={{ fontSize: 10 }} /> Full document opens after device unlock</p>
             </div>
           </div>
         </div>
@@ -140,7 +140,7 @@ function ScreenAccessLog({ nav }) {
         <div className="spacer-16" />
         <div className="btn-pair">
           <MButton variant="secondary" icon="shield-check" onClick={() => nav.push('abhaConsent')}>Manage consents</MButton>
-          <MButton variant="secondary" icon="flag-fill" onClick={() => nav.push('supportChat', { topic: 'Report record access' })}>Report access</MButton>
+          <MButton variant="secondary" icon="flag" onClick={() => nav.push('supportChat', { topic: 'Report record access' })}>Report access</MButton>
         </div>
         <p className="muted center" style={{ fontSize: 12, margin: '10px 0 0', lineHeight: 1.5 }}>Don’t recognise an entry? Report it and we’ll investigate with the facility.</p>
         <div className="spacer-16" />

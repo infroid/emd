@@ -9,7 +9,7 @@
 (() => {
   const SPRING = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'ease-out';
   const SETTLE = 'cubic-bezier(.22, .9, .24, 1)';
-  const WAVE = 720, RUN = [.36, .12, .3, 1], RUNS = `cubic-bezier(${RUN})`;
+  const WAVE = 560, RUN = [.36, .12, .3, 1], RUNS = `cubic-bezier(${RUN})`;
 
   /* when, 0..1, the ridge has covered a share f of its way (the RUN curve read backwards) */
   const arrives = (f) => {

@@ -29,14 +29,14 @@ function ScreenAbhaDependents({ nav }) {
                   : <p className="mc-s">{d.nominee ? `${tr('Minor dependent', 'अवयस्क आश्रित')} · ` : ''}{d.rel} · {tr('No ABHA yet', 'अभी ABHA नहीं')}</p>}
               </div>
               {d.abha
-                ? <MStatus tone="green" dot={false}><I name="patch-check-fill" /> {tr('KYC', 'KYC')}</MStatus>
+                ? <MStatus tone="green" dot={false}><I name="patch-check" /> {tr('KYC', 'KYC')}</MStatus>
                 : <button type="button" className="m-chip" onClick={() => setSheet(d)}>{tr('Create', 'बनाएँ')}</button>}
             </Card>
           ); })}
         </div>
 
         <div className="spacer-16" />
-        <MButton variant="secondary" block icon="person-plus-fill" onClick={() => setSheet(true)}>{tr('Add a minor dependent', 'अवयस्क आश्रित जोड़ें')}</MButton>
+        <MButton variant="secondary" block icon="person-plus" onClick={() => setSheet(true)}>{tr('Add a minor dependent', 'अवयस्क आश्रित जोड़ें')}</MButton>
         <p className="muted center" style={{ fontSize: 11, marginTop: 12, lineHeight: 1.5 }}>{tr('Created from a birth certificate. Becomes their own account at 18.', 'जन्म प्रमाणपत्र से बनता है। 18 वर्ष पर उनका अपना खाता।')}</p>
       </div>
 
@@ -44,10 +44,10 @@ function ScreenAbhaDependents({ nav }) {
         <BottomSheet title={typeof sheet === 'object' ? `${tr('Create ABHA for', 'ABHA बनाएँ')} ${sheet.name.split(' ')[0]}` : tr('Add a minor dependent', 'अवयस्क आश्रित जोड़ें')} sub={tr('Minors only. You must be their verified parent or legal guardian, and the account converts to theirs at 18.', 'केवल अवयस्क। आप उनके सत्यापित माता-पिता या कानूनी अभिभावक होने चाहिए; 18 वर्ष पर खाता उनका हो जाता है।')} modal onClose={() => setSheet(false)}>
           <div className="stack-10">
             {[
-              ['heart-pulse-fill', 'green', tr('Newborn — birth certificate', 'नवजात — जन्म प्रमाणपत्र'), tr('Parent named on the certificate', 'प्रमाणपत्र पर दर्ज माता-पिता')],
+              ['heart-pulse', 'green', tr('Newborn — birth certificate', 'नवजात — जन्म प्रमाणपत्र'), tr('Parent named on the certificate', 'प्रमाणपत्र पर दर्ज माता-पिता')],
               ['file-earmark-person', 'blue', tr('Child under 18 — guardianship proof', '18 से कम — अभिभावकता प्रमाण'), tr('Birth certificate or court order', 'जन्म प्रमाणपत्र या न्यायालय आदेश')],
             ].map(([icon, tone, t, s]) => (
-              <button key={t} className="method-card" onClick={() => { setSheet(false); nav.toast(tr('Starting ABHA creation…', 'ABHA बनाना शुरू…'), 'patch-check-fill'); }}>
+              <button key={t} className="method-card" onClick={() => { setSheet(false); nav.toast(tr('Starting ABHA creation…', 'ABHA बनाना शुरू…'), 'patch-check'); }}>
                 <span className={`ico tone-${tone} mc-ico`}><I name={icon} /></span>
                 <div style={{ flex: 1 }}><p className="mc-t">{t}</p><p className="mc-s">{s}</p></div>
                 <I name="chevron-right" style={{ color: 'var(--fg-muted)' }} />
@@ -65,10 +65,10 @@ function ScreenAbhaDependents({ nav }) {
 // Fail-closed: OFF on every launch; enabling needs explicit confirmation +
 // a clearly-labelled prototype re-auth. Scope and duration have one source.
 const BTG_SCOPE = [
-  { icon: 'droplet-fill', tone: 'red', label: 'Blood group' },
-  { icon: 'exclamation-triangle-fill', tone: 'red', label: 'Allergies' },
+  { icon: 'droplet', tone: 'red', label: 'Blood group' },
+  { icon: 'exclamation-triangle', tone: 'red', label: 'Allergies' },
   { icon: 'capsule', tone: 'purple', label: 'Current medications' },
-  { icon: 'clipboard2-pulse-fill', tone: 'amber', label: 'Active conditions' },
+  { icon: 'clipboard2-pulse', tone: 'amber', label: 'Active conditions' },
 ];
 const BTG_DURATIONS = [{ id: '24h', label: '24 hours' }, { id: '7d', label: '7 days' }, { id: 'custom', label: 'Custom expiry' }];
 const BTG_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return 'local time'; } })();
@@ -230,7 +230,7 @@ function ScreenAbhaEmergency({ nav }) {
     if (next) { setErr(''); setPending(dur); setPendingIso(durIso); setPicker(false); setSheet(true); return; }   // never enables directly
     setOn(false); setSheet(false);
     addLog('Eligibility turned off — future emergency requests will be refused');
-    nav.toast('Break-the-Glass turned off', 'shield-lock-fill');
+    nav.toast('Break-the-Glass turned off', 'shield-lock');
   };
   const cancel = () => { setSheet(false); setPicker(false); setErr(''); focusSwitch(); };            // stays off, no event
   const confirm = () => {
@@ -245,7 +245,7 @@ function ScreenAbhaEmergency({ nav }) {
       <div className="band-red" style={{ padding: '44px 20px 24px' }}>
         <MHeader variant="transparent" leading={<MBack light onClick={() => nav.pop()} />} title={tr('Emergency access', 'आपातकालीन पहुँच')} />
         <div style={{ position: 'relative', textAlign: 'center', marginTop: 6 }}>
-          <span className="band-pill"><I name="exclamation-octagon-fill" /> Break the Glass</span>
+          <span className="band-pill"><I name="exclamation-octagon" /> Break the Glass</span>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22, letterSpacing: '-.02em', margin: '12px 0 4px', color: 'var(--on)' }}>{tr('Care can’t wait in an emergency', 'आपात में इलाज रुकना नहीं चाहिए')}</h2>
           <p style={{ fontSize: 13, color: 'color-mix(in srgb, var(--on) 90%, transparent)', margin: 0, lineHeight: 1.45 }}>{on
             ? `A verified emergency requester can be granted read-only access to the four critical items below — ${D.phrase}.`
@@ -254,7 +254,7 @@ function ScreenAbhaEmergency({ nav }) {
       </div>
       <div className="scroll">
         <div className="method-card" style={{ cursor: 'default', marginBottom: 12 }}>
-          <span className={`ico ${on ? 'tone-red' : 'tone-gray'} mc-ico`}><I name="shield-lock-fill" /></span>
+          <span className={`ico ${on ? 'tone-red' : 'tone-gray'} mc-ico`}><I name="shield-lock" /></span>
           <div style={{ flex: 1 }}>
             <p className="mc-t">{tr('Break-the-Glass', 'Break-the-Glass')}</p>
             <p className="mc-s" style={{ display: 'block' }}>{on ? `Eligible for verified emergency requests · ${D.chip}` : 'Off — no emergency access possible'}</p>
@@ -277,7 +277,7 @@ function ScreenAbhaEmergency({ nav }) {
           <MList>
             {log.map((l, i) => (
               <div key={i} className="m-list-row">
-                <span className="ico tone-gray"><I name="shield-lock-fill" /></span>
+                <span className="ico tone-gray"><I name="shield-lock" /></span>
                 <div className="meta"><p className="t" style={{ display: 'block' }}>{l.what}</p><p className="s">{`Settings change · ${l.when}`}</p></div>
               </div>
             ))}
@@ -303,7 +303,7 @@ function ScreenAbhaEmergency({ nav }) {
 
           <MBanner className="btg-warn" tone="warn" title="Read-only, revocable, not retractable">Requesters can read — never edit. Turning Break-the-Glass off stops all future access immediately, but data already viewed or exported can’t be recalled.</MBanner>
 
-          {err && <p role="alert" style={{ fontSize: 12.5, color: 'var(--accent-text)', fontWeight: 600, margin: '12px 2px 0', lineHeight: 1.45 }}><I name="exclamation-circle-fill" style={{ marginRight: 6 }} />{err}</p>}
+          {err && <p role="alert" style={{ fontSize: 12.5, color: 'var(--accent-text)', fontWeight: 600, margin: '12px 2px 0', lineHeight: 1.45 }}><I name="exclamation-circle" style={{ marginRight: 6 }} />{err}</p>}
 
           <div className="spacer-16" />
           <ProtoBox>

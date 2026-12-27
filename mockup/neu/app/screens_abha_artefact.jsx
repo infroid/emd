@@ -103,7 +103,7 @@ function ScreenConsentArtefact({ nav, params }) {
   const n = (item.hiTypes || []).length;
   const copy = () => {
     try { navigator.clipboard.writeText(JSON.stringify(artefact, null, 2)); } catch (e) { /* sandboxed */ }
-    nav.toast(tr('Artefact JSON copied', 'JSON कॉपी हुआ'), 'clipboard-check-fill');
+    nav.toast(tr('Artefact JSON copied', 'JSON कॉपी हुआ'), 'clipboard-check');
   };
 
   return (

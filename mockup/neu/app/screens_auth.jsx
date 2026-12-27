@@ -34,7 +34,7 @@ function AuthSheet({ mode = 'signup', onClose, onOauth, onEmail, onAbha, onLegal
     <BottomSheet title="Check your email"
       sub={<React.Fragment>If an account matches <strong style={{ color: 'var(--fg-1)' }}>{email.trim()}</strong>, a sign-in link is on its way. It expires in 10 minutes.</React.Fragment>}
       onClose={onClose}>
-      <div className="m-banner info"><I name="envelope-open-fill" /><div><span className="t">Nothing is signed in yet</span>Opening the link in your inbox verifies you.</div></div>
+      <div className="m-banner info"><I name="envelope-open" /><div><span className="t">Nothing is signed in yet</span>Opening the link in your inbox verifies you.</div></div>
       <div className="spacer-12" />
       <div className="btn-pair">
         <MButton variant="secondary" icon="pencil" onClick={() => { setSent(false); setCool(0); }}>Change email</MButton>
@@ -56,7 +56,7 @@ function AuthSheet({ mode = 'signup', onClose, onOauth, onEmail, onAbha, onLegal
       onClose={onClose}>
 
       <button className="m-btn primary block" style={{ justifyContent: 'center', gap: 10 }} onClick={onAbha}>
-        <i className="bi bi-heart-pulse-fill" style={{ fontSize: 17 }} /> Continue with ABHA
+        <i className="bi bi-heart-pulse" style={{ fontSize: 17 }} /> Continue with ABHA
       </button>
       <p style={{ fontSize: 12, color: 'var(--fg-muted)', textAlign: 'center', textWrap: 'balance', margin: '8px 0 0' }}>Ayushman Bharat Health Account{'\u00a0'}· one ID for all your records</p>
 
@@ -85,7 +85,7 @@ function AuthSheet({ mode = 'signup', onClose, onOauth, onEmail, onAbha, onLegal
       <form noValidate onSubmit={e => { e.preventDefault(); send(); }}>
         <MField id="auth-email" label="Email" placeholder="you@example.com" type="email" autoComplete="email" value={email} onChange={e => { setEmail(e.target.value); if (err) setErr(''); }} error={err} help="We'll send a magic sign-in link — no password needed" />
         <div className="spacer-12" />
-        <MButton variant="primary" block icon="envelope-fill" onClick={send}>Send magic link</MButton>
+        <MButton variant="primary" block icon="envelope" onClick={send}>Send magic link</MButton>
       </form>
 
       <p style={{ fontSize: 12, color: 'var(--fg-muted)', lineHeight: 1.6, textAlign: 'center', textWrap: 'balance', margin: '16px 0 0' }}>
@@ -173,7 +173,7 @@ function OtpSheet({ phone, onClose, onVerify, onEditNumber }) {
         <OtpFields digits={digits} onChange={d => { setDigits(d); if (err && !locked) setErr(''); }} invalid={!!message} disabled={locked} />
       </div>
       {message
-        ? <p role="alert" style={{ fontSize: 12.5, color: 'var(--accent-text)', fontWeight: 600, margin: '10px 2px 0', lineHeight: 1.45 }}><I name="exclamation-circle-fill" style={{ marginRight: 6 }} />{message}</p>
+        ? <p role="alert" style={{ fontSize: 12.5, color: 'var(--accent-text)', fontWeight: 600, margin: '10px 2px 0', lineHeight: 1.45 }}><I name="exclamation-circle" style={{ marginRight: 6 }} />{message}</p>
         : <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '10px 2px 0' }}>Expires in {mm}:{ss} · {MAX_ATTEMPTS - attempts} attempts left</p>}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 14, gap: 8 }}>
         <button className="m-btn ghost" onClick={onEditNumber} style={{ padding: '8px 12px', minHeight: 44, fontSize: 13 }}>Edit number</button>
@@ -303,7 +303,7 @@ function ScreenConfirm({ nav, params }) {
     if (!E164_RE.test(p)) { setErr(`Check the number — digits only after the country code, e.g. ${cc} 98765 43210`); toPhone(); return; }
     setErr('');
     if (!adult || !agree) { setTried(true); return; }
-    if (abha) { nav.reset('home'); nav.toast('Signed in with ABHA', 'patch-check-fill'); return; }
+    if (abha) { nav.reset('home'); nav.toast('Signed in with ABHA', 'patch-check'); return; }
     setOtp(true);
   };
   return (
@@ -349,7 +349,7 @@ function ScreenConfirm({ nav, params }) {
           <MCheck on={agree} onChange={setAgree} invalid={tried && !agree} label="I agree to my health data being used as above" note="Withdraw any time in Privacy & data." />
           <MCheck on={tips} onChange={setTips} label="Send me health tips" note="Optional" />
         </div>
-        {tried && (!adult || !agree) && <p role="alert" style={{ fontSize: 12.5, color: 'var(--danger-text)', fontWeight: 600, margin: '10px 2px 0', lineHeight: 1.45 }}><I name="exclamation-circle-fill" style={{ marginRight: 6 }} />Tick the first two boxes to continue.</p>}
+        {tried && (!adult || !agree) && <p role="alert" style={{ fontSize: 12.5, color: 'var(--danger-text)', fontWeight: 600, margin: '10px 2px 0', lineHeight: 1.45 }}><I name="exclamation-circle" style={{ marginRight: 6 }} />Tick the first two boxes to continue.</p>}
         <div className="spacer-16" />
         <MButton variant="primary" block iconRight="arrow-right" onClick={cont}>Agree &amp; continue</MButton>
         <p className="legal-foot"><button type="button" className="link-inline" onClick={() => nav.push('privacyNotice', { tab: 'terms' })}>Terms</button> · <button type="button" className="link-inline" onClick={() => nav.push('privacyNotice')}>Privacy notice</button> · <button type="button" className="link-inline" onClick={() => nav.push('grievance')}>Complaints</button></p>

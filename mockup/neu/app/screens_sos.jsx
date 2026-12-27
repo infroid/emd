@@ -31,14 +31,9 @@ function useLocationStatus() {
 
 // Placeholder for a real dial-out. A prototype must never open a call.
 function callNote(nav, num) {
-  nav.toast(`Prototype only — on a real device this dials ${num}. No call was placed.`, 'telephone-fill');
+  nav.toast(`Prototype only — on a real device this dials ${num}. No call was placed.`, 'telephone');
 }
 const fmtClock = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-const PROTO = { margin: 0, fontSize: 11, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--fg-muted)' };
-
-// Off-screen description text (no sr-only utility exists in this design system).
-const SR_ONLY = { position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 };
-
 function ScreenSos({ nav }) {
   const [progress, setProgress] = useState(0);
   const [holding, setHolding] = useState(false);
@@ -47,7 +42,7 @@ function ScreenSos({ nav }) {
   const timer = useRef(null);
   const start = useRef(0);
   const HOLD = 3000;
-  const focusSos = () => { const b = stage.current && stage.current.querySelector('.sos-big'); if (b) b.focus(); };
+  const focusSos = () => { const b = stage.current && stage.current.querySelector('.dome'); if (b) b.focus(); };
   // Keyboard / switch control can't hold: Enter or Space opens a confirmation
   // instead, and never sends on the keystroke itself.
   const onKeyDown = (e) => {
@@ -65,83 +60,35 @@ function ScreenSos({ nav }) {
   const stop = (done) => { clearInterval(timer.current); setHolding(false); if (!done) setProgress(0); };
   useEffect(() => () => clearInterval(timer.current), []);
 
-  const { CONTACTS } = window.DB;
-  const P = usePatient();
-  const p = P.active;
-  const loc = useLocationStatus();
-  const online = useOnline();
+  const { CONTACTS, USER } = window.DB, loc = useLocationStatus(), online = useOnline(), send = () => { setConfirmSend(false); nav.replace('sosPending'); };
+  const back = () => { setConfirmSend(false); focusSos(); };
   return (
-    <React.Fragment>
-      <MHeader leading={<MIconBtn icon="clock-history" onClick={() => nav.push('incidents')} ariaLabel="Incident history" />} title="SOS Emergency" />
+    <>
+      <MLargeHead title="Emergency" trailing={<MIconBtn icon="clock-history" onClick={() => nav.push('incidents')} ariaLabel="Past requests" />} />
       <div className="scroll">
-        <PatientChip nav={nav} style={{ marginBottom: 6 }} />
-        <div className="sos-stage sos-compact" ref={stage}>
-          <MStatus tone="green"><I name="check2" />No request sent yet</MStatus>
-          <SosBig progress={progress} holding={holding}
-            sub={holding ? 'Keep holding…' : 'Hold 3 seconds'}
-            aria-label="SOS — send an emergency request" aria-describedby="sos-how" aria-haspopup="dialog"
-            onKeyDown={onKeyDown}
+        <div ref={stage}>
+          <SosBig progress={progress} holding={holding} sub={holding ? 'Let go to cancel' : 'Hold 3 seconds'}
+            aria-label="SOS. Ask for emergency help" aria-describedby="sos-how" aria-haspopup="dialog" onKeyDown={onKeyDown}
             onPointerDown={begin} onPointerUp={() => stop(false)} onPointerLeave={() => stop(false)} />
-          <span id="sos-how" style={SR_ONLY}>Touch: press and hold for three seconds to send the request. Keyboard or switch control: press Enter or Space to open a confirmation, then choose Send emergency request. A request is not help until a service acknowledges it.</span>
-          <p className={`sos-instruct ${holding ? 'sos-cancel-hint' : ''}`} style={{ minHeight: '2.9em' }}>
-            {holding ? <React.Fragment><I name="x-circle" /> <strong>Release to cancel</strong> — nothing is sent yet</React.Fragment>
-              : <React.Fragment><strong>Hold 3 seconds</strong> to send · release to cancel. It isn’t help until a service acknowledges.</React.Fragment>}
-          </p>
-          <MButton variant="danger" block icon="telephone-fill" onClick={() => callNote(nav, '112')} style={{ marginTop: 10 }}>Call 112 — emergency</MButton>
-          <div className={`sos-loc-line ${loc.granted ? '' : loc.perm === 'denied' ? 'denied' : 'unk'}`} role="status">
-            <I name={loc.granted ? 'geo-alt-fill' : 'geo-alt'} />
-            <span><strong>{loc.granted ? 'Location: permission granted' : loc.perm === 'denied' ? 'Location: permission denied' : 'Location: not verified'}</strong> — {loc.granted ? 'not used in this prototype' : 'tell responders where you are'}</span>
-          </div>
-          {loc.perm === 'denied' && (
-            <button className="st-perm-manual" style={{ marginTop: 2 }} onClick={() => nav.toast('Prototype — on a device this opens Settings → Location for EaseMyDisease', 'gear')}>
-              <I name="gear" /> Allow location in Settings
-            </button>
-          )}
-          {!online && (
-            <div className="sos-loc-line denied" role="status">
-              <I name="wifi-off" />
-              <span><strong>Offline</strong> — requests can’t be sent. Calling 112 still works.</span>
-            </div>
-          )}
-          <p className="sos-fallback">112 always works. This prototype sends nothing.</p>
         </div>
-
-        {!P.isSelf ? (
-          <PatientUnavailable title={`Emergency details for ${p.first} aren't in this demo`} icon="shield-exclamation">
-            An emergency request is always raised for this device and its account holder — it is never filed against a managed vault. {p.first}'s SOS alerts stay on; their sharing details and incident history aren't part of this prototype.
-          </PatientUnavailable>
-        ) : <React.Fragment>
-        <SectionLabel>Sent with a request</SectionLabel>
-        <div className="gl-tiles">
-          <button type="button" className="gl-tile sm" onClick={() => nav.push('medical')} aria-label="Medical ID: blood O positive, 2 allergies, 2 conditions">
-            <span className="gl-cap"><I name="person-vcard-fill" style={{ color: 'var(--gl-heart)', marginRight: 5 }} />Medical ID</span>
-            <span className="gl-row"><span className="gl-num">{(window.DB.USER || {}).blood}</span><span className="sub">2 allergies</span></span>
-          </button>
-          <button type="button" className="gl-tile sm" onClick={() => nav.push('contacts')} aria-label="Emergency contacts: 3 saved">
-            <span className="gl-cap"><I name="people-fill" style={{ color: 'var(--gl-meds)', marginRight: 5 }} />Contacts</span>
-            <span className="gl-row"><span className="gl-num">3</span><span className="sub">saved</span></span>
-          </button>
-          <button type="button" className="gl-tile sm" onClick={() => nav.toast('Prototype only — no location was shared', 'geo-alt-fill')} aria-label={`Location: ${loc.granted ? 'on' : 'not verified'}. Share location`}>
-            <span className="gl-cap"><I name="geo-alt-fill" style={{ color: 'var(--gl-move)', marginRight: 5 }} />Location</span>
-            <span className="gl-row"><span className="gl-num" style={{ fontSize: 17 }}>{loc.granted ? 'On' : 'Off'}</span><span className="sub">Share now</span></span>
-          </button>
-          <button type="button" className="gl-tile sm" onClick={() => nav.push('incidents')} aria-label="History: 1 test alert, resolved">
-            <span className="gl-cap"><I name="clock-history" style={{ color: 'var(--fg-muted)', marginRight: 5 }} />History</span>
-            <span className="gl-row"><span className="gl-num">1</span><span className="sub">resolved</span></span>
-          </button>
-        </div>
-        <p className="legal-foot" style={{ textAlign: 'left' }}>Other numbers: <strong>108</strong> ambulance · <strong>102</strong> patient transport</p>
-        </React.Fragment>}
+        <span id="sos-how" className="sr">Press and hold for three seconds. With a keyboard, press Enter to open a confirmation first.</span>
+        <p className="center small muted gap-t">{!online ? 'You are offline. Calling 112 still works.' : 'It is only help once a service answers.'}</p>
+        <div className="gap" />
+        <MButton variant="secondary" red block onClick={() => callNote(nav, '112')}>Call 112</MButton>
+        <div className="gap-l" />
+        <Slab>
+          <MRow icon="person-vcard" title="Medical ID" sub={`${USER.blood}, ${USER.allergies.length} allergies`} onClick={() => nav.push('medical')} />
+          <MRow icon="people" title="Contacts" sub={`${CONTACTS.length} saved`} onClick={() => nav.push('contacts')} />
+          <MRow icon="geo-alt" title="Location" sub={loc.granted ? 'On' : loc.perm === 'denied' ? 'Blocked in settings' : 'Not shared yet'} tone={loc.granted ? '' : 'warn'} onClick={() => nav.toast('This demo never reads or sends your location', 'geo-alt')} />
+        </Slab>
+        <p className="center small muted gap-t">Ambulance 108, patient transport 102. This demo sends nothing.</p>
       </div>
-        {confirmSend && (
-          <BottomSheet title="Send emergency request?" onClose={() => { setConfirmSend(false); focusSos(); }}>
-            <p style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--fg-1)', margin: '0 0 12px' }}>The app will attempt a request, but help is not confirmed until a service acknowledges it. Call 112 for immediate help.</p>
-            <MButton variant="danger" block icon="exclamation-triangle-fill" onClick={() => { setConfirmSend(false); nav.replace('sosPending'); }}>Send emergency request</MButton>
-            <div style={{ height: 8 }} />
-            <MButton variant="secondary" block onClick={() => { setConfirmSend(false); focusSos(); }}>Cancel</MButton>
-          </BottomSheet>
-        )}
-    </React.Fragment>
+      {confirmSend && (
+        <BottomSheet title="Ask for emergency help?" sub="Help is only confirmed once a service answers. Call 112 if you need it now." onClose={back}>
+          <div className="stack s"><MButton variant="danger" block onClick={send}>Send request</MButton><MButton variant="quiet" block onClick={back}>Cancel</MButton></div>
+        </BottomSheet>
+      )}
+    </>
   );
 }
 
@@ -215,7 +162,7 @@ function ScreenSosRequest({ nav }) {
     const now = new Date();
     const when = now.toLocaleDateString([], { weekday: 'short' }) + ' · ' + fmtClock(now);
     window.DB.INCIDENTS.unshift({
-      id: 'inc-' + now.getTime(), kind: 'SOS request', icon: 'exclamation-triangle-fill', tone: 'amber',
+      id: 'inc-' + now.getTime(), kind: 'SOS request', icon: 'exclamation-triangle', tone: 'amber',
       when, status, responder: ack ? ack.provider : 'No service acknowledged this request',
       outcome,
       timeline: [
@@ -234,7 +181,7 @@ function ScreenSosRequest({ nav }) {
     else record('Cancelled — never acknowledged', 'You cancelled before any service acknowledged the request. No dispatch took place.', 'Cancelled by you while unacknowledged');
     setConfirmCancel(false);
     nav.reset('sos');
-    nav.toast('Recorded as cancelled — no dispatch was confirmed', 'x-circle-fill');
+    nav.toast('Recorded as cancelled — no dispatch was confirmed', 'x-circle');
   };
 
   const failed = phase === 'failed' || phase === 'offline';
@@ -264,7 +211,7 @@ function ScreenSosRequest({ nav }) {
       </div>
 
       <div className="scroll" style={{ flex: 1 }}>
-        <MButton variant="danger" block icon="telephone-fill" onClick={() => callNote(nav, '112')}>Call 112 now</MButton>
+        <MButton variant="danger" block icon="telephone" onClick={() => callNote(nav, '112')}>Call 112 now</MButton>
         <p className="center" style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--fg-1)', margin: '9px 4px 14px', lineHeight: 1.45 }}>Do not wait for this app if you need immediate help.</p>
 
         {acked ? (
@@ -286,10 +233,10 @@ function ScreenSosRequest({ nav }) {
           <React.Fragment>
             <div className="btn-pair">
               <MButton variant="secondary" block icon="arrow-clockwise" onClick={() => send()}>Retry request</MButton>
-              <MButton variant="secondary" block icon="chat-dots-fill" onClick={() => nav.toast('Prototype only — no SMS was sent', 'chat-dots-fill')}>Emergency SMS</MButton>
+              <MButton variant="secondary" block icon="chat-dots" onClick={() => nav.toast('Prototype only — no SMS was sent', 'chat-dots')}>Emergency SMS</MButton>
             </div>
             <div style={{ height: 8 }} />
-            <MButton variant="secondary" block icon="share-fill" onClick={() => nav.toast('Prototype only — no location was shared', 'geo-alt-fill')}>Share location</MButton>
+            <MButton variant="secondary" block icon="share" onClick={() => nav.toast('Prototype only — no location was shared', 'geo-alt')}>Share location</MButton>
             <div style={{ height: 14 }} />
           </React.Fragment>
         )}
@@ -320,8 +267,8 @@ function ScreenSosRequest({ nav }) {
             <SectionLabel>Responder</SectionLabel>
             {ack.responder ? (
               <MList style={{ marginBottom: 14 }}>
-                <MRow icon="truck-front-fill" iconTone="red" title={ack.responder.unit} sub={`Vehicle ${ack.responder.vehicle} · values verified at ${fmtClock(ack.responder.verifiedAt)}`} chev={false} />
-                <MRow icon="clock-fill" iconTone="amber" title={`Provider-stated arrival: ${ack.responder.etaMin} min`} sub="Stated by the acknowledging service — not live tracking" chev={false} />
+                <MRow icon="truck-front" iconTone="red" title={ack.responder.unit} sub={`Vehicle ${ack.responder.vehicle} · values verified at ${fmtClock(ack.responder.verifiedAt)}`} chev={false} />
+                <MRow icon="clock" iconTone="amber" title={`Provider-stated arrival: ${ack.responder.etaMin} min`} sub="Stated by the acknowledging service — not live tracking" chev={false} />
               </MList>
             ) : (
               <MBanner tone="info" title="Responder details not yet available">The acknowledgement contained no verified responder, vehicle or arrival time. None will be shown until it does.</MBanner>
@@ -361,7 +308,7 @@ function ScreenSosRequest({ nav }) {
             It does not end a phone call to 112, and it cannot guarantee that a provider who already accepted the request will stop. If you no longer need help, tell the service directly.
           </MBanner>
           <div style={{ height: 12 }} />
-          <MButton variant="danger" block icon="telephone-fill" onClick={() => callNote(nav, '112')}>Call 112 now</MButton>
+          <MButton variant="danger" block icon="telephone" onClick={() => callNote(nav, '112')}>Call 112 now</MButton>
           <div style={{ height: 8 }} />
           <MButton variant="secondary" block icon="x-circle" onClick={doCancel}>Yes, cancel and record the outcome</MButton>
           <div style={{ height: 8 }} />
@@ -391,12 +338,12 @@ function ScreenContacts({ nav }) {
                 </div>
                 <p className="t-sub">{c.rel} · <span className="tnum" style={{ whiteSpace: 'nowrap' }}>{c.phone}</span></p>
               </div>
-              <MIconBtn icon="telephone-fill" variant="solid" ariaLabel={`Call ${c.name}`} onClick={() => nav.toast(`Calling ${c.name.split(' ')[0]}…`, 'telephone-fill')} />
+              <MIconBtn icon="telephone" variant="solid" ariaLabel={`Call ${c.name}`} onClick={() => nav.toast(`Calling ${c.name.split(' ')[0]}…`, 'telephone')} />
             </div>
           ))}
         </div>
         <div style={{ height: 16 }} />
-        <MButton variant="secondary" block icon="person-plus-fill" onClick={() => nav.push('addContact')}>Add emergency contact</MButton>
+        <MButton variant="secondary" block icon="person-plus" onClick={() => nav.push('addContact')}>Add emergency contact</MButton>
       </div>
     </React.Fragment>
   );
@@ -436,7 +383,7 @@ function ScreenMedical({ nav }) {
         <SectionLabel>Shown to responders</SectionLabel>
         <section className="gl-card gl-share" style={{ marginBottom: 12 }}>
           {[
-            ['allergies', 'Allergies', USER.allergies, 'red', 'exclamation-triangle-fill'],
+            ['allergies', 'Allergies', USER.allergies, 'red', 'exclamation-triangle'],
             ['conditions', 'Conditions', USER.conditions, 'amber', null],
             ['meds', 'Medications', USER.meds, 'purple', null],
             ['contacts', 'Contacts', ['3 saved'], 'blue', null],
@@ -453,7 +400,7 @@ function ScreenMedical({ nav }) {
 
         <MList>
           <MRow leading={<AbhaMark size={32} />} title={A.linked ? 'ABHA card' : 'Link ABHA'} sub={A.linked ? 'Your health ID and QR' : 'Use ABHA as your medical ID'} onClick={() => nav.push(A.linked ? 'abhaCard' : 'abhaHub')} />
-          <MRow icon="unlock-fill" iconTone="red" title="Break the Glass" sub="Emergency access to these four items" onClick={() => nav.push('abhaEmergency')} />
+          <MRow icon="unlock" iconTone="red" title="Break the Glass" sub="Emergency access to these four items" onClick={() => nav.push('abhaEmergency')} />
         </MList>
       </div>
     </React.Fragment>

@@ -33,7 +33,7 @@ function ScreenDxToday({ nav }) {
         </div>
         <MBanner tone="warn" title="2 follow-up replies need you">Fever with vomiting (day 3) and a missed-dose dizziness report.</MBanner>
         <div style={{ height: 6 }} />
-        <button className="m-btn secondary block" style={{ marginBottom: 12 }} onClick={() => nav.push('dxInbox')}><I name="chat-left-heart-fill" /> Open follow-ups</button>
+        <button className="m-btn secondary block" style={{ marginBottom: 12 }} onClick={() => nav.push('dxInbox')}><I name="chat-left-heart" /> Open follow-ups</button>
         <SectionLabel action="Add walk-in">Queue</SectionLabel>
         <MList>
           {q.map(x => { const Row = x.go ? 'button' : 'div'; const at = x.n.lastIndexOf(' ') + 1; return (
@@ -75,7 +75,7 @@ function ScreenDxConsult({ nav }) {
           <MStatus tone="gray" dot={false}>Telmisartan 40 OD</MStatus>
         </div>
         <div className="card-soft" style={{ textAlign: 'center', padding: '16px 12px', marginBottom: 12 }}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 14 }}><div className="dish mic-dish"><div className="mic-orb"><I name="mic-fill" /></div></div></div>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 14 }}><div className="dish mic-dish"><div className="mic-orb"><I name="mic" /></div></div></div>
           <div className="metric-hero" style={{ fontSize: 22 }}>02:14</div>
           <div className="wave" style={{ margin: '6px 0' }}>{bars.map((h, i) => <i key={i} style={{ height: h }} />)}</div>
           <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>Listening · Hindi + English detected</p>
@@ -87,9 +87,9 @@ function ScreenDxConsult({ nav }) {
           <span className="sp">Doctor</span>
           HbA1c 7.4 hai. <mark>Metformin 500 ko 1000 mg per day</mark> karte hain, <mark>glimepiride 1 mg subah</mark> shuru karo. Sugar log karna, <mark>2 hafte mein revisit</mark>.
         </div>
-        <p className="muted" style={{ fontSize: 12, margin: '8px 2px 12px' }}><I name="shield-lock-fill" /> Patient consented to recording at check-in. Audio is deleted once the prescription is signed.</p>
+        <p className="muted" style={{ fontSize: 12, margin: '8px 2px 12px' }}><I name="shield-lock" /> Patient consented to recording at check-in. Audio is deleted once the prescription is signed.</p>
       </div>
-      <div className="sticky-cta"><MButton variant="primary" block icon="stop-fill" onClick={() => nav.push('dxRx')}>Stop &amp; draft prescription</MButton></div>
+      <div className="sticky-cta"><MButton variant="primary" block icon="stop" onClick={() => nav.push('dxRx')}>Stop &amp; draft prescription</MButton></div>
     </React.Fragment>
   );
 }
@@ -120,18 +120,18 @@ function ScreenDxRx({ nav }) {
                 <p className="n">{l.n} {l.tag && <MStatus tone={l.tag === 'New' ? 'green' : 'gray'} dot={false} style={{ marginLeft: 4 }}>{l.tag}</MStatus>}</p>
                 <p className="d">{l.d}</p>
                 <p className="heard"><I name="mic" /> {l.heard}</p>
-                {l.flag && <p style={{ fontSize: 12.5, color: 'var(--warn-fg)', margin: '4px 0 0', fontWeight: 600 }}><I name="exclamation-triangle-fill" /> {l.flag}</p>}
+                {l.flag && <p style={{ fontSize: 12.5, color: 'var(--warn-fg)', margin: '4px 0 0', fontWeight: 600 }}><I name="exclamation-triangle" /> {l.flag}</p>}
               </div>
             </div>
           ))}
         </div>
-        <div className="kv"><span className="k">Allergy check</span><span className="v" style={{ color: 'var(--success-fg)' }}><I name="check-circle-fill" /> No conflict with Penicillin</span></div>
+        <div className="kv"><span className="k">Allergy check</span><span className="v" style={{ color: 'var(--success-fg)' }}><I name="check-circle" /> No conflict with Penicillin</span></div>
         <div className="kv"><span className="k">Tests</span><span className="v">HbA1c · Lipid profile (3 mo)</span></div>
         <div className="kv"><span className="k">Advice</span><span className="v">Log fasting sugar daily</span></div>
         <div className="kv"><span className="k">Revisit</span><span className="v">In 14 days · auto-nudges on</span></div>
       </div>
       <div className="sticky-cta">
-        <MButton variant="primary" block icon="patch-check-fill" onClick={() => nav.toast('Signed and sent', 'check-circle-fill', { label: 'See it as Sunita', go: ['pxVisit', {}] })}>Approve &amp; sign</MButton>
+        <MButton variant="primary" block icon="patch-check" onClick={() => nav.toast('Signed and sent', 'check-circle', { label: 'See it as Sunita', go: ['pxVisit', {}] })}>Approve &amp; sign</MButton>
         <p className="muted" style={{ fontSize: 12, textAlign: 'center', margin: '6px 0 0' }}>Reg. No. MMC-2011/XXXX (sample) · e-prescription to patient</p>
       </div>
     </React.Fragment>
@@ -160,8 +160,8 @@ function ScreenDxInbox({ nav }) {
           <div className="reply-bubble">“Bukhar abhi bhi 102 hai, do baar ulti hui.”<small>Translated: Fever still 102°F, vomited twice.</small></div>
           <p style={{ fontSize: 12.5, margin: '0 0 8px', color: 'var(--fg-2)' }}><I name="stars" /> Flagged: fever not settling + vomiting after 3 days. Rx: Paracetamol, ORS.</p>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <MButton variant="primary" icon="telephone-fill" style={{ flexShrink: 0, paddingInline: 13 }} onClick={() => nav.toast('Calling patient…', 'telephone-fill')}>Call</MButton>
-            <MButton variant="secondary" icon="calendar-plus" style={{ flex: 1, minWidth: 0, paddingInline: 8, whiteSpace: 'nowrap' }} onClick={() => nav.toast('Visit offered for today', 'calendar-check-fill')}>Offer visit today</MButton>
+            <MButton variant="primary" icon="telephone" style={{ flexShrink: 0, paddingInline: 13 }} onClick={() => nav.toast('Calling patient…', 'telephone')}>Call</MButton>
+            <MButton variant="secondary" icon="calendar-plus" style={{ flex: 1, minWidth: 0, paddingInline: 8, whiteSpace: 'nowrap' }} onClick={() => nav.toast('Visit offered for today', 'calendar-check')}>Offer visit today</MButton>
             <MIconBtn icon="chat-text" ariaLabel="Open the chat" onClick={() => nav.push('waFollow')} style={{ flexShrink: 0 }} />
           </div>
         </div>
@@ -177,7 +177,7 @@ function ScreenDxInbox({ nav }) {
           <div className="reply-bubble">“Chakkar aaya subah, nashta nahi kiya tha.”<small>Translated: Felt dizzy this morning, had skipped breakfast.</small></div>
           <p style={{ fontSize: 12.5, margin: '0 0 8px', color: 'var(--fg-2)' }}><I name="stars" /> New drug started 3 days ago (Glimepiride). Dizziness reported.</p>
           <div style={{ display: 'flex', gap: 6 }}>
-            <MButton variant="secondary" icon="telephone-fill">Call</MButton>
+            <MButton variant="secondary" icon="telephone">Call</MButton>
             <MButton variant="secondary" icon="send">Send my advice</MButton>
           </div>
         </div>
@@ -201,13 +201,13 @@ function WaShell({ title, sub, children }) {
         <button className="m-iconbtn ghost" style={{ color: 'var(--on)', outlineColor: 'var(--on)' }} aria-label="Back" onClick={() => nav.pop()}><I name="chevron-left" /></button>
         <Avatar tone="green" size={36} radius={18}>NC</Avatar>
         <div style={{ flex: 1 }}>
-          <p className="t">{title} <I name="patch-check-fill" style={{ color: 'var(--on)', fontSize: 12 }} /></p>
+          <p className="t">{title} <I name="patch-check" style={{ color: 'var(--on)', fontSize: 12 }} /></p>
           <p className="s">{sub}</p>
         </div>
         <I name="telephone" /><I name="three-dots-vertical" />
       </div>
       <div className="wa-body">{children}</div>
-      <div className="wa-input"><span>Message</span><I name="mic-fill" style={{ color: 'var(--action-text)', fontSize: 20 }} /></div>
+      <div className="wa-input"><span>Message</span><I name="mic" style={{ color: 'var(--action-text)', fontSize: 20 }} /></div>
     </div>
   );
 }
@@ -251,8 +251,8 @@ function LiveSwitch({ start, label }) {
 
 function ScreenPxVisit({ nav }) {
   const meds = [
-    ['sunrise-fill', 'Morning · after food', 'Metformin 500 mg', '+ Glimepiride 1 mg (before breakfast)', 'amber'],
-    ['moon-stars-fill', 'Night · after food', 'Metformin 500 mg', '', 'purple'],
+    ['sunrise', 'Morning · after food', 'Metformin 500 mg', '+ Glimepiride 1 mg (before breakfast)', 'amber'],
+    ['moon-stars', 'Night · after food', 'Metformin 500 mg', '', 'purple'],
     ['sunrise', 'Morning', 'Telmisartan 40 mg', 'Continue', 'blue'],
   ];
   return (
@@ -273,9 +273,9 @@ function ScreenPxVisit({ nav }) {
         </MList>
         <SectionLabel>Next steps</SectionLabel>
         <MList style={{ marginBottom: 12 }}>
-          <MRow icon="calendar-check-fill" iconTone="purple" title="Revisit · Tue 7 Jan, 10:30 am" sub="Booked for you" />
-          <MRow icon="clipboard2-pulse-fill" iconTone="blue" title="HbA1c and lipid test" sub="In 3 months · lab of your choice" />
-          <MRow icon="droplet-fill" iconTone="red" title="Log fasting sugar daily" sub="Doctor will see your readings" />
+          <MRow icon="calendar-check" iconTone="purple" title="Revisit · Tue 7 Jan, 10:30 am" sub="Booked for you" />
+          <MRow icon="clipboard2-pulse" iconTone="blue" title="HbA1c and lipid test" sub="In 3 months · lab of your choice" />
+          <MRow icon="droplet" iconTone="red" title="Log fasting sugar daily" sub="Doctor will see your readings" />
         </MList>
         <MBanner tone="info" title="Check-ins on">We will ask how you feel on day 3. Your replies go to Dr. Nair.</MBanner>
         <div style={{ height: 10 }} />
@@ -293,7 +293,7 @@ function ScreenPxCheckin({ nav }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Day-3 check-in" />
       <div className="scroll" >
         <div className="card-soft" style={{ textAlign: 'center', marginBottom: 12 }}>
-          <span className="ico tone-purple" style={{ width: 56, height: 56, borderRadius: 18, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 26 }}><I name="chat-heart-fill" /></span>
+          <span className="ico tone-purple" style={{ width: 56, height: 56, borderRadius: 18, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 26 }}><I name="chat-heart" /></span>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: '10px 0 4px' }}>How are you feeling?</h2>
           <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>Dr. Nair started Glimepiride 3 days ago.</p>
         </div>
@@ -308,7 +308,7 @@ function ScreenPxCheckin({ nav }) {
         <div style={{ height: 10 }} />
         <MBanner tone="error" title="Feeling faint or very unwell?">Call 112 now or go to the nearest hospital. Do not wait for a reply.</MBanner>
         <div style={{ height: 12 }} />
-        <MButton variant="primary" block icon="send-fill" onClick={() => nav.toast('Sent to Dr. Nair', 'check-circle-fill')}>Send to Dr. Nair</MButton>
+        <MButton variant="primary" block icon="send" onClick={() => nav.toast('Sent to Dr. Nair', 'check-circle')}>Send to Dr. Nair</MButton>
       </div>
     </React.Fragment>
   );

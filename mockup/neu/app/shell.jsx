@@ -11,7 +11,7 @@ function ScreenFrame({ entry, cfg, nav, state }) {
   const Comp = cfg.comp || (() => <div style={{ padding: 40 }}>Missing screen: {entry.key}</div>);
   const off = state !== 'live';
   return (
-    <div className={`screen ${state} ${cfg.tabs ? 'has-tabs' : ''} ${cfg.dark ? 'fullbleed night' : ''} ${cfg.bleed ? 'bleed' : ''}`}
+    <div className={`screen ${state} ${cfg.tabs ? 'has-tabs' : ''} ${cfg.dark ? 'night' : ''}`}
       data-screen-label={entry.key} data-eid={entry.id} tabIndex={-1} aria-hidden={off || undefined} inert={off ? '' : undefined}>
       <Comp nav={nav} params={entry.params} />
     </div>
@@ -123,7 +123,7 @@ function App() {
             <i className={`bi bi-${simOff ? 'wifi-off' : 'wifi'}`} /> {simOff ? 'Offline (on)' : 'Simulate offline'}
           </button>
           <button className="stage-btn" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
-            <i className={`bi bi-${theme === 'light' ? 'moon-stars-fill' : 'sun-fill'}`} /> {theme === 'light' ? 'Dark' : 'Light'}
+            <i className={`bi bi-${theme === 'light' ? 'moon-stars' : 'sun'}`} /> {theme === 'light' ? 'Dark' : 'Light'}
           </button>
           <button className="stage-btn" onClick={() => nav.reset('splash')}><i className="bi bi-arrow-counterclockwise" /> Restart</button>
         </div>
@@ -134,8 +134,8 @@ function App() {
           <div className="phone">
             <div className="phone-screen">
               {!bare && (
-                <div className={`statusbar ${cfg.bleed ? 'on-colour' : ''}`} aria-hidden="true">
-                  <span>9:41</span>
+                <div className={`statusbar ${cfg.dark ? 'on-colour' : ''}`} aria-hidden="true">
+                  <span>1:05</span>
                   <span className="icons"><i className="bi bi-reception-4" /><i className={`bi bi-${simOff ? 'wifi-off' : 'wifi'}`} /><i className="bi bi-battery-full" /></span>
                 </div>
               )}
@@ -147,7 +147,7 @@ function App() {
 
               {toast && (
                 <div className="toast-slot">
-                  <MToast key={toast.id} icon={toast.icon}>{toast.msg}{toast.action && <button className="act" onClick={() => { const a = toast.action; setToast(null); nav.push(...a.go); }}>{toast.action.label}<i className="bi bi-chevron-right" style={{ fontSize: 10 }} /></button>}</MToast>
+                  <MToast key={toast.id} icon={toast.icon}>{toast.msg}{toast.action && <button className="act" onClick={() => { const a = toast.action; setToast(null); nav.push(...a.go); }}>{toast.action.label}</button>}</MToast>
                 </div>
               )}
               <div className="home-indicator" />

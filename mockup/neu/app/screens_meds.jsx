@@ -2,93 +2,29 @@
 
 const { useState, useEffect, useRef } = React;
 
+const supplyLow = (r) => r.left <= (r.refillAt || 1);
+const supplyWords = (r) => (r.left === 0 ? 'None left' : `${r.left} ${r.left === 1 ? window.DB.supplyUnit(r.type).replace(/s$/, '') : window.DB.supplyUnit(r.type)} left`);
+
 function ScreenRx({ nav }) {
-  const { RX, medTypeImg } = window.DB;
-  const [histOpen, setHistOpen] = useState(false);
-  const active = RX.filter(r => r.active);
-  const done = RX.filter(r => !r.active);
-  // Care first: due/refill-soon meds lead, steady actives follow, history collapses.
-  const due = active.filter(r => r.left <= (r.refillAt || 1)).sort((a, b) => a.left - b.left);
-  const steady = active.filter(r => r.left > (r.refillAt || 1));
-  const refillSoon = due.length;
-  const medCard = (r) => {
-    const lowR = r.left <= (r.refillAt || 1);
-    const tot = r.qty || Math.max(r.left, 30);
-    const col = r.left === 0 ? 'var(--gl-bad)' : lowR ? 'var(--gl-warn)' : 'var(--gl-meds)';
-    return (
-      <button key={r.id} type="button" className="gl-med" onClick={() => nav.push('rxDetail', { id: r.id })}
-        aria-label={`${r.name} ${r.dose}, ${r.freq}. ${r.left} of ${tot} left${lowR ? ', refill soon' : ''}`}>
-        <img src={medTypeImg(r.type)} alt="" />
-        <span className="m">
-          <span className="t">{r.name}<em>{r.dose}</em></span>
-          <span className={`s ${lowR ? 'warn' : ''}`}>{lowR && <I name="exclamation-triangle-fill" aria-hidden="true" />}{lowR ? (r.left === 0 ? 'Out of stock' : 'Refill soon') + ' · ' : ''}{r.freq}</span>
-        </span>
-        <GRing value={r.left} max={tot} tick={r.refillAt} color={col} size={42} stroke={5}>{r.left}</GRing>
-      </button>
-    );
-  };
-  // last 7 days, deterministic from overall adherence
-  const week = [1, 1, .5, 1, 1, 1, active.length ? 2 / 7 : 0];
+  const { RX, medTypeImg } = window.DB, [past, setPast] = useState(false);
+  const active = RX.filter(r => r.active), done = RX.filter(r => !r.active);
+  const low = active.filter(supplyLow).sort((a, b) => a.left - b.left), steady = active.filter(r => !supplyLow(r));
+  const row = (r, sub, tone) => <MRow key={r.id} pic={medTypeImg(r.type).replace(/^.*\/|\.webp$/g, '')} title={`${r.name} ${r.dose}`} sub={sub} tone={tone} onClick={() => nav.push('rxDetail', { id: r.id })} />;
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medications" trailing={<MIconBtn icon="plus-lg" ariaLabel="Add medication" onClick={() => nav.push('rxNew')} />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medicines" trailing={<MIconBtn icon="plus-lg" ariaLabel="Add a medicine" onClick={() => nav.push('rxNew')} />} />
       <div className="scroll">
-        <section className="gl-card" aria-label="Adherence">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <GRing value={94} max={100} color="var(--gl-meds)" size={74} stroke={9} label="7-day adherence 94 percent">
-              <span style={{ fontSize: 18 }}>94<small style={{ fontSize: 11, color: 'var(--fg-muted)' }}>%</small></span>
-            </GRing>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <span className="gl-cap">Last 7 days</span>
-              <div style={{ marginTop: 8 }}>
-                <GDots values={week} labels={['F', 'S', 'S', 'M', 'T', 'W', 'T']} label="Doses taken each day this week: 6 full days, 1 partial, today in progress" />
-              </div>
-            </div>
-          </div>
-          <div className="gl-stats">
-            <div><span className="gl-num">{active.length}</span><span className="gl-cap">Active</span></div>
-            <div><span className="gl-num" style={refillSoon ? { color: 'var(--warn-fg)' } : undefined}>{refillSoon}</span><span className="gl-cap">Refill</span></div>
-            <div><span className="gl-num">{done.length}</span><span className="gl-cap">Done</span></div>
-          </div>
-        </section>
-
-        {refillSoon > 0 && (
-          <React.Fragment>
-            <div className="spacer-16" />
-            <SectionLabel action="Order all" onAction={() => nav.push('refillCart')}>Refill soon</SectionLabel>
-            <div className="gl-medlist">{due.map(medCard)}</div>
-          </React.Fragment>
-        )}
-
-        <div className="spacer-16" />
-        <SectionLabel>Active</SectionLabel>
-        <div className="gl-medlist">{steady.map(medCard)}</div>
-
-        <div className="spacer-16" />
-        <SectionLabel>Order &amp; pharmacy</SectionLabel>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-          <button className="abha-qa-tile" onClick={() => nav.push('refillCart')}>
-            <span className="ico tone-amber qa-ico"><I name="bag-fill" /></span>
-            <div style={{ minWidth: 0 }}><p className="qa-t">Order refills</p><p className="qa-s">{refillSoon} running low</p></div>
-          </button>
-          <button className="abha-qa-tile" onClick={() => nav.push('pharmacy')}>
-            <span className="ico tone-green qa-ico"><I name="shop" /></span>
-            <div style={{ minWidth: 0 }}><p className="qa-t">Pharmacy</p><p className="qa-s">1 on the way</p></div>
-          </button>
-        </div>
-
-        <div className="spacer-16" />
-        <button className="disclose-btn" aria-expanded={histOpen} onClick={() => setHistOpen(o => !o)}>
-          <I name="clock-history" /> History
-          <span className="end">{done.length} completed <I name={histOpen ? 'chevron-up' : 'chevron-down'} /></span>
-        </button>
-        {histOpen && (
-          <MList style={{ marginTop: 10 }}>
-            {done.map(r => <MRow key={r.id} leading={<Obj src={medTypeImg(r.type)} size={38} />} title={`${r.name} · ${r.dose}`} sub={`${r.freq} · ${r.by}`} chev={false} onClick={() => nav.push('rxDetail', { id: r.id })} />)}
-          </MList>
-        )}
+        {low.length > 0 && <>
+          <SectionLabel action="Pharmacy" onAction={() => nav.push('pharmacy')}>Running low</SectionLabel>
+          <Slab>{low.map(r => row(r, supplyWords(r), 'warn'))}<MButton block onClick={() => nav.push('refillCart')}>Order refills</MButton></Slab>
+        </>}
+        <SectionLabel action="Past" onAction={() => setPast(true)}>Taking now</SectionLabel>
+        <Slab>{steady.map(r => row(r, r.freq))}</Slab>
+        <SectionLabel>94% taken this week</SectionLabel>
+        <Beads values={[1, 1, .5, 1, 1, 1, 2 / 7]} labels={['F', 'S', 'S', 'M', 'T', 'W', 'T']} label="Doses taken each day: five full days, one part, today in progress" />
       </div>
-    </React.Fragment>
+      {past && <BottomSheet title="Past medicines" onClose={() => setPast(false)} foot={<MButton variant="quiet" block onClick={() => setPast(false)}>Close</MButton>}>{done.map(r => row(r, r.by))}</BottomSheet>}
+    </>
   );
 }
 
@@ -110,228 +46,92 @@ const daysSummary = (days) => {
   return on.map(i => names[i]).join(', ');
 };
 
-function RxReminders() {
-  const [rem, setRem] = useState(() => [
-    { id: 'morning', icon: 'sunrise-fill', label: 'Morning', time: '08:00' },
-    { id: 'midday',  icon: 'sun-fill',     label: 'Midday',  time: '13:00' },
-    { id: 'evening', icon: 'sunset-fill',  label: 'Evening', time: '16:00' },
-    { id: 'night',   icon: 'moon-stars-fill', label: 'Night', time: '21:00' },
-  ].map(r => ({ ...r, on: false, open: false, custom: false, days: [true, true, true, true, true, true, true] })));
+const EVERY_DAY = [true, true, true, true, true, true, true];
+const REMINDERS = [['Morning', '08:00'], ['Midday', '13:00'], ['Evening', '16:00'], ['Night', '21:00']];
 
-  const upd = (id, patch) => setRem(rs => rs.map(r => r.id === id ? { ...r, ...patch } : r));
-  const toggleDay = (id, i) => setRem(rs => rs.map(r => r.id === id ? { ...r, days: r.days.map((d, j) => j === i ? !d : d) } : r));
-  const addRem = () => setRem(rs => [...rs, { id: 'c' + Date.now(), icon: 'alarm-fill', label: 'New reminder', time: '12:00', on: true, open: true, custom: true, days: [true, true, true, true, true, true, true] }]);
-  const removeRem = (id) => setRem(rs => rs.filter(r => r.id !== id));
-
+// The reminders of one medicine: switch one on, tap it to change its time and days
+function ReminderSheet({ list, setList, onClose }) {
+  const [edit, setEdit] = useState(null), r = list.find(x => x.id === edit);
+  const upd = (id, patch) => setList(rs => rs.map(x => (x.id === id ? { ...x, ...patch } : x)));
+  const add = () => { const id = `c${Date.now()}`; setList(rs => [...rs, { id, label: 'Reminder', time: '12:00', on: true, custom: true, days: EVERY_DAY }]); setEdit(id); };
+  if (r) {
+    return (
+      <BottomSheet title={r.label} onClose={() => setEdit(null)} foot={<div className="stack s"><MButton block onClick={() => { upd(r.id, { on: r.days.some(Boolean) }); setEdit(null); }}>Done</MButton>{r.custom && <MButton variant="quiet" red block onClick={() => { setList(rs => rs.filter(x => x.id !== r.id)); setEdit(null); }}>Remove</MButton>}</div>}>
+        <div className="fields">
+          {r.custom && <MField label="Name" value={r.label} onChange={e => upd(r.id, { label: e.target.value })} />}
+          <MField label="Time" type="time" value={r.time} onChange={e => upd(r.id, { time: e.target.value })} />
+          <div className="week" role="group" aria-label="Repeat on">{DOW.map((d, i) => <button key={i} type="button" className="pill" aria-pressed={r.days[i]} aria-label={DOW_FULL[i]} onClick={() => upd(r.id, { days: r.days.map((x, j) => (j === i ? !x : x)) })}>{d}</button>)}</div>
+        </div>
+      </BottomSheet>
+    );
+  }
   return (
-    <div className="rem-list">
-      {rem.map(r => (
-        <div className={`rem ${r.on ? 'on' : ''} ${r.open ? 'open' : ''}`} key={r.id}>
-          <div className="rem-head">
-            <button type="button" aria-expanded={r.open} onClick={() => upd(r.id, { open: !r.open })}
-              style={{ flex: 1, minWidth: 0, minHeight: 44, display: 'flex', alignItems: 'center', gap: 12, padding: 0, border: 0, borderRadius: 12, background: 'none', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
-              <span className={`ico tone-${r.on ? 'amber' : 'gray'}`}><I name={r.icon} /></span>
-              <span className="rem-meta">
-                <p className="t">{r.label}</p>
-                <p className="s">{r.on ? daysSummary(r.days) : 'Off · tap to set'}</p>
-              </span>
-              <span className="rem-time" style={{ whiteSpace: 'nowrap' }}>{fmtTime(r.time)}</span>
-              <I name={r.open ? 'chevron-up' : 'chevron-down'} aria-hidden="true" style={{ color: 'var(--fg-muted)', fontSize: 13 }} />
-            </button>
-            <MSwitch label={`${r.label} reminder`} on={r.on} onChange={() => upd(r.id, { on: !r.on, open: true })} />
-          </div>
-          {r.open && (
-            <div className="rem-body">
-              {r.custom && (
-                <div className="rem-line">
-                  <span className="rem-lbl">Name</span>
-                  <input className="rem-text" style={{ minHeight: 44 }} aria-label="Reminder name" value={r.label} onChange={e => upd(r.id, { label: e.target.value })} placeholder="Reminder name" />
-                </div>
-              )}
-              <div className="rem-line">
-                <span className="rem-lbl">Time</span>
-                <input type="time" className="rem-timeinput" style={{ minHeight: 44 }} aria-label="Reminder time" value={r.time} onChange={e => upd(r.id, { time: e.target.value })} />
-              </div>
-              <div role="group" aria-label="Repeat on">
-                <span className="rem-lbl">Repeat</span>
-                <div className="dow" style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', justifyItems: 'center', gap: 0, margin: '4px -5px 0' }}>
-                  {DOW.map((d, i) => (
-                    <button key={i} type="button" className={`dow-chip ${r.days[i] ? 'on' : ''}`} onClick={() => toggleDay(r.id, i)} aria-label={DOW_FULL[i]} aria-pressed={r.days[i]}>{d}</button>
-                  ))}
-                </div>
-              </div>
-              {r.custom && (
-                <button className="rem-remove" onClick={() => removeRem(r.id)}><I name="trash3" /> Remove reminder</button>
-              )}
-            </div>
-          )}
+    <BottomSheet title="Reminders" onClose={onClose} foot={<MButton block onClick={onClose}>Done</MButton>}>
+      {list.map(x => (
+        <div className="pair" key={x.id}>
+          <MRow title={x.label} sub={`${fmtTime(x.time)}${x.on ? `, ${daysSummary(x.days).toLowerCase()}` : ''}`} chev={false} onClick={() => setEdit(x.id)} />
+          <MSwitch label={`${x.label} reminder`} on={x.on} onChange={(on) => upd(x.id, { on })} />
         </div>
       ))}
-      <button className="rem-add" onClick={addRem}><I name="plus-lg" /> New reminder</button>
-    </div>
+      <MButton variant="quiet" icon="plus-lg" onClick={add}>Add a time</MButton>
+    </BottomSheet>
   );
 }
 
 function ScreenRxDetail({ nav, params }) {
-  const r = window.DB.RX.find(x => x.id === params.id) || window.DB.RX[0];
-  const { medTypeImg, supplyUnit } = window.DB;
-  const unit = supplyUnit(r.type);
-  const total = r.qty || Math.max(r.left, 30);
-  const [supply, setSupply] = useState(r.left);
-  const [refillAt, setRefillAt] = useState(r.refillAt || Math.max(1, Math.round(total * 0.2)));
-  const [menu, setMenu] = useState(false);
-  const [sheet, setSheet] = useState(null); // 'supply' | 'threshold' | 'dose' | 'substitution'
-  const [draft, setDraft] = useState(supply);
-
-  const pct = Math.max(0, Math.min(100, Math.round((supply / total) * 100)));
-  const low = supply <= refillAt;
-  const barColor = supply === 0 ? 'var(--accent)' : low ? 'var(--emd-warning)' : 'var(--emd-success)';
-
-  const logDose = () => {
-    setSupply(s => {
-      const n = Math.max(0, s - 1);
-      nav.toast(n === 0 ? 'Last dose logged — supply empty' : `Dose logged · ${n} ${unit} left`, 'check-circle-fill');
-      return n;
-    });
-  };
-  const openSupplySheet = () => { setDraft(supply); setSheet('supply'); };
-  const openThresholdSheet = () => { setDraft(refillAt); setSheet('threshold'); };
-
+  const { RX, GENERICS, MED_PRICES, supplyUnit } = window.DB, r = RX.find(x => x.id === params.id) || RX[0];
+  const unit = supplyUnit(r.type), total = r.qty || Math.max(r.left, 30), gen = r.active && (GENERICS || {})[r.id];
+  const [supply, setSupply] = useState(r.left), [refillAt, setRefillAt] = useState(r.refillAt || Math.max(1, Math.round(total * .2)));
+  const [rem, setRem] = useState(() => REMINDERS.map(([label, time]) => ({ id: label, label, time, on: false, days: EVERY_DAY })));
+  const [menu, setMenu] = useState(false), [sheet, setSheet] = useState(null), [draft, setDraft] = useState(supply);
+  const low = supply <= refillAt, on = rem.filter(x => x.on);
+  const setLeft = (n) => { r.left = n; setSupply(n); };
+  const logDose = () => { const n = Math.max(0, supply - 1); setLeft(n); nav.toast(n ? `Dose saved, ${n} ${unit} left` : 'Dose saved. That was the last one'); };
+  const edit = (which, value) => { setDraft(value); setSheet(which); };
+  const order = () => (window.NetSim.offline ? nav.toast('You are offline. Nothing was ordered', 'cloud-slash') : nav.push('refillCart', { add: r.id }));
+  const leave = (msg, icon) => { nav.pop(); nav.toast(msg, icon); };
   const menuItems = [
-    { icon: 'box-seam', label: 'Update supply count', onClick: openSupplySheet },
-    { icon: 'bell', label: 'Refill reminder at…', onClick: openThresholdSheet },
-    { divider: true },
-    { icon: 'pause-circle', label: 'Mark as completed', onClick: () => { nav.pop(); nav.toast(`${r.name} marked completed`, 'check-circle-fill'); } },
-    { icon: 'trash3', label: 'Delete medication', tone: 'danger', onClick: () => { nav.pop(); nav.toast(`${r.name} deleted`, 'trash3-fill'); } },
+    { icon: 'box-seam', label: 'Correct the count', onClick: () => edit('supply', supply) },
+    { icon: 'check2-circle', label: 'Mark as finished', onClick: () => { r.active = false; leave(`${r.name} moved to past medicines`); } },
+    { icon: 'trash3', label: 'Delete', tone: 'danger', onClick: () => { RX.splice(RX.indexOf(r), 1); leave(`${r.name} deleted`, 'trash3'); } },
   ];
-
+  const close = () => setSheet(null);
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={r.name} trailing={<MIconBtn icon="three-dots" ariaLabel="More options" onClick={() => setMenu(true)} />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={r.name} sub={r.dose} trailing={<MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setMenu(true)} />} />
       {menu && <MMenu items={menuItems} onClose={() => setMenu(false)} />}
       <div className="scroll">
-        <div className="card-soft" style={{ marginBottom: 14, padding: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
-            <img src={medTypeImg(r.type)} alt="" style={{ width: 54, height: 54, objectFit: 'contain', flexShrink: 0 }} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, letterSpacing: '-0.02em', margin: 0 }}>{r.name} {r.dose}</h2>
-              <p className="muted" style={{ fontSize: 12.5, margin: '3px 0 0' }}>{r.freq} · {r.by}</p>
-            </div>
-          </div>
-          {(() => {
-            const perDay = /twice/i.test(r.freq) ? 2 : /three|thrice/i.test(r.freq) ? 3 : 1;
-            const cells = perDay * 14, miss = Math.round(cells * (1 - r.adherence / 100));
-            const missAt = new Set(Array.from({ length: miss }, (_, i) => Math.floor((i + 1) * cells / (miss + 1))));
-            const grid = Array.from({ length: perDay }, (_, row) => Array.from({ length: 14 }, (_, c) => !missAt.has(c * perDay + row)));
-            return (
-              <div className="gl-rxhero">
-                <GRing value={r.adherence} max={100} color="var(--gl-meds)" size={62} stroke={7} label={`Adherence ${r.adherence} percent`}>
-                  <span style={{ fontSize: 15 }}>{r.adherence}<small style={{ fontSize: 11, color: 'var(--fg-muted)' }}>%</small></span>
-                </GRing>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, marginBottom: 6 }}><span className="gl-cap" style={{ letterSpacing: '.01em' }}>Last 14 days</span><span className="gl-cap" style={{ letterSpacing: '.01em', textAlign: 'right' }}>{miss} missed</span></div>
-                  <GDotGrid grid={grid} label={`${cells - miss} of ${cells} doses taken in the last 14 days`} />
-                </div>
-                <div className="gl-mini">
-                  <span className="gl-num" style={{ fontSize: 20 }}>{r.refills}</span><span className="gl-cap">Refills</span>
-                </div>
-              </div>
-            );
-          })()}
-        </div>
-
-        <SectionLabel>Supply</SectionLabel>
-        <div className="supply-card" style={{ marginBottom: 14 }}>
-          <div className="supply-top">
-            <div>
-              <span className="supply-count">{supply}<small>{unit}</small></span>
-              <span className="supply-of"> of {total}</span>
-            </div>
-            <ResultChip state={supply === 0 ? 'abnormal' : low ? 'borderline' : 'normal'}>
-              {supply === 0 ? 'Out of stock' : low ? 'Refill soon' : 'In stock'}
-            </ResultChip>
-          </div>
-          <div className="supply-bar">{pct > 0 && <i style={{ width: `${pct}%`, '--c': barColor }} />}</div>
-          <div className="supply-foot">
-            <span className="thresh"><I name="bell-fill" />Reminds you at {refillAt} {unit}</span>
-            <button className="link-inline" onClick={openThresholdSheet} style={{ fontWeight: 700, fontSize: 13, textDecoration: 'none', minHeight: 44, padding: '0 4px', marginRight: -4 }}>Change</button>
-          </div>
-          {r.active && (
-            <div className="supply-actions">
-              <MButton variant="secondary" icon="dash-circle" onClick={() => setSheet('dose')}>Log dose</MButton>
-              <MButton variant="secondary" icon="box-seam" onClick={openSupplySheet}>Update count</MButton>
-            </div>
-          )}
-        </div>
-
-        {r.active && window.DB.GENERICS && window.DB.GENERICS[r.id] && (
-          <button className="method-card" style={{ marginBottom: 14 }} onClick={() => setSheet('substitution')}>
-            <span className="ico tone-green mc-ico"><I name="tags-fill" /></span>
-            <div style={{ flex: 1 }}>
-              <p className="mc-t">Generic available — save {Math.round((1 - window.DB.GENERICS[r.id].price / (window.DB.MED_PRICES[r.id] || 120)) * 100)}%</p>
-              <p className="mc-s">{window.DB.GENERICS[r.id].name} · {window.DB.GENERICS[r.id].maker}</p>
-            </div>
-            <I name="chevron-right" style={{ color: 'var(--fg-muted)' }} />
-          </button>
-        )}
-
-        <SectionLabel>Reminders</SectionLabel>
-        <div style={{ marginBottom: 14 }}>
-          <RxReminders />
-        </div>
-
-        {r.active && (
-          <React.Fragment>
-            {low && <MBanner tone="warn" title={supply === 0 ? 'Out of stock' : 'Running low'}>{supply === 0 ? 'No doses left.' : `Only ${supply} ${unit} left`} — request a refill so you don't miss a day.</MBanner>}
-            <div className="spacer-12" />
-            <div style={{ display: 'flex', gap: 8 }}>
-              <MButton variant={low ? 'primary' : 'secondary'} block icon="bag-plus-fill" onClick={() => window.NetSim.offline ? nav.toast('Ordering needs a connection — nothing was ordered. Your list is saved on this device.', 'cloud-slash') : nav.push('refillCart', { add: r.id })}>Order refill</MButton>
-              <MButton variant="secondary" icon="bell" ariaLabel="Turn on reminders" onClick={() => nav.toast('Reminders on', 'bell-fill')} />
-            </div>
-          </React.Fragment>
-        )}
+        <Dial size={220} value={supply} max={total} tone={supply === 0 ? 'late' : low ? 'watch' : 'done'} label={`${supply} of ${total} ${unit} left`}>
+          <span className="n">{supply}</span><span className="s">of {total} {unit} left</span>
+        </Dial>
+        <div className="gap-l" />
+        <Slab>
+          <MRow icon="clock" title={r.freq} sub={`${r.by}, ${r.refills} refills left`} />
+          {r.active && <MRow icon="alarm" title="Reminders" sub={on.length ? on.map(x => fmtTime(x.time)).join(', ') : 'None set'} onClick={() => setSheet('reminders')} />}
+          {r.active && <MRow icon="bell" title="Refill alert" sub={`When ${refillAt} ${unit} are left`} onClick={() => edit('threshold', refillAt)} />}
+          {gen && <MRow icon="tag" title={`Save ${Math.round((1 - gen.price / (MED_PRICES[r.id] || 120)) * 100)}% with a generic`} sub={gen.name} onClick={() => setSheet('substitution')} />}
+          <MRow icon="graph-up" title="Taken, last 14 days" value={`${r.adherence}%`} />
+        </Slab>
       </div>
+      {r.active && <Foot><div className="btns"><MButton variant={low ? 'secondary' : 'primary'} onClick={() => setSheet('dose')} disabled={!supply}>Log a dose</MButton><MButton variant={low ? 'primary' : 'secondary'} onClick={order}>Order refill</MButton></div></Foot>}
 
-      {sheet === 'dose' && (
-        <MedConfirmSheet nav={nav} rx={r} kind="dose" scheduledAt={r.freq}
-          onConfirm={logDose} onClose={() => setSheet(null)} />
-      )}
-      {sheet === 'substitution' && (
-        <MedConfirmSheet nav={nav} rx={r} kind="substitution"
-          onConfirm={() => nav.push('refillCart', { add: r.id, generic: true })} onClose={() => setSheet(null)} />
-      )}
+      {sheet === 'dose' && <MedConfirmSheet nav={nav} rx={r} kind="dose" scheduledAt={r.freq} onConfirm={logDose} onClose={close} />}
+      {sheet === 'substitution' && <MedConfirmSheet nav={nav} rx={r} kind="substitution" onConfirm={() => nav.push('refillCart', { add: r.id, generic: true })} onClose={close} />}
+      {sheet === 'reminders' && <ReminderSheet list={rem} setList={setRem} onClose={close} />}
       {sheet === 'supply' && (
-        <BottomSheet title="Update supply count" sub={`How many ${unit} do you have on hand right now?`} onClose={() => setSheet(null)}>
-          <SupplyStepper value={draft} unit={unit} max={Math.max(total, draft, 500)} onChange={setDraft} />
-          <div style={{ height: 16 }} />
-          <MButton variant="primary" block iconRight="check-lg" onClick={() => { setSupply(draft); setSheet(null); nav.toast(`Supply set to ${draft} ${unit}`, 'check-circle-fill'); }}>Save count</MButton>
+        <BottomSheet title="How many are left?" onClose={close} foot={<MButton block onClick={() => { setLeft(draft); close(); nav.toast(`Count set to ${draft}`); }}>Save</MButton>}>
+          <div className="center"><Stepper label={unit} value={draft} max={Math.max(total, 500)} onChange={setDraft} /></div>
         </BottomSheet>
       )}
       {sheet === 'threshold' && (
-        <BottomSheet title="Refill reminder" sub={`We'll remind you to refill when supply drops to this level.`} onClose={() => setSheet(null)}>
-          <SupplyStepper value={draft} unit={unit} max={total} onChange={setDraft} />
-          <div style={{ height: 16 }} />
-          <MButton variant="primary" block iconRight="check-lg" onClick={() => { setRefillAt(draft); setSheet(null); nav.toast(`Reminder set at ${draft} ${unit}`, 'bell-fill'); }}>Save reminder</MButton>
+        <BottomSheet title="Tell me when this many are left" onClose={close} foot={<MButton block onClick={() => { r.refillAt = draft; setRefillAt(draft); close(); nav.toast(`Alert set at ${draft} ${unit}`, 'bell'); }}>Save</MButton>}>
+          <div className="center"><Stepper label={unit} value={draft} max={total} onChange={setDraft} /></div>
         </BottomSheet>
       )}
-    </React.Fragment>
+    </>
   );
 }
 
-function SupplyStepper({ value, unit, max = 500, onChange }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18 }}>
-      <button type="button" className="m-iconbtn solid" style={{ width: 48, height: 48, fontSize: 22 }} aria-label="Fewer"
-        onClick={() => onChange(Math.max(0, value - 1))} disabled={value <= 0}>−</button>
-      <div style={{ textAlign: 'center', minWidth: 100 }}>
-        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 40, letterSpacing: '-0.02em', lineHeight: 1, color: 'var(--fg-1)' }}>{value}</div>
-        <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>{unit}</div>
-      </div>
-      <button type="button" className="m-iconbtn solid" style={{ width: 48, height: 48, fontSize: 22 }} aria-label="More"
-        onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max}>+</button>
-    </div>
-  );
-}
 
 function ScreenRxNew({ nav }) {
   const { DOSAGE_FORMS, MED_TYPES, supplyUnit, medTypeImg } = window.DB;
@@ -390,7 +190,7 @@ function ScreenRxNew({ nav }) {
   const page = useRef(null);
   useEffect(() => { if (page.current) page.current.scrollTop = 0; }, [step]);
   const showErr = () => setTimeout(() => scrollToPart(page.current && page.current.querySelector('[role="alert"]')), 0);
-  const next = () => { if (!validate()) { showErr(); return; } if (step < 3) { setStep(step + 1); } else { nav.pop(); nav.toast(`${name.trim()} added`, 'check-circle-fill'); } };
+  const next = () => { if (!validate()) { showErr(); return; } if (step < 3) { setStep(step + 1); } else { nav.pop(); nav.toast(`${name.trim()} added`, 'check-circle'); } };
   const back = () => { if (step > 0) setStep(step - 1); else nav.pop(); };
   const pickForm = (id) => { setType(id); clearErr('type'); setBrowse(false); };
   const formTile = (t) => (
@@ -417,7 +217,7 @@ function ScreenRxNew({ nav }) {
           {commonForms.map(formTile)}
           {pickedUncommon && formTile(pickedUncommon)}
         </div>
-        {err.type && <p role="alert" style={{ fontSize: 12, color: 'var(--accent-text)', fontWeight: 600, margin: '8px 2px 0' }}><I name="exclamation-circle-fill" style={{ marginRight: 5 }} />{err.type}</p>}
+        {err.type && <p role="alert" style={{ fontSize: 12, color: 'var(--accent-text)', fontWeight: 600, margin: '8px 2px 0' }}><I name="exclamation-circle" style={{ marginRight: 5 }} />{err.type}</p>}
         <div className="spacer-12" />
         <button className="disclose-btn" onClick={() => { setQuery(''); setBrowse(true); }}>
           <I name="search" /> Search all forms
@@ -585,8 +385,8 @@ function ScreenDietSheet({ nav }) {
       <div className="scroll" style={{ opacity: 0.45, filter: 'blur(2px)', pointerEvents: 'none' }}>
         <MList>
           <MRow icon="apple" iconTone="green" title="Today's meal plan" sub="1,820 kcal · Mediterranean" />
-          <MRow icon="cup-hot-fill" iconTone="amber" title="Recipes" sub="Quick · for diabetes" />
-          <MRow icon="basket-fill" iconTone="blue" title="Grocery list" sub="9 items" />
+          <MRow icon="cup-hot" iconTone="amber" title="Recipes" sub="Quick · for diabetes" />
+          <MRow icon="basket" iconTone="blue" title="Grocery list" sub="9 items" />
         </MList>
       </div>
       <BottomSheet title="Hand off to MyFoodCraving?" sub="Diet lives in our partner app. We pass your conditions and meds so meal plans match." onClose={() => nav.pop()}>

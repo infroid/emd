@@ -11,21 +11,21 @@ const { useState: useRtState } = React;
 // Itemised notice: [icon, category (en, hi), purpose (en, hi), data items (en, hi)].
 // The row shows category + purpose; tapping it opens the exact items.
 const NOTICE_ROWS = [
-  ['person-vcard-fill', 'Identity & contact', 'पहचान व संपर्क', 'Create your account and reach you', 'खाता बनाने व आपसे संपर्क के लिए',
+  ['person-vcard', 'Identity & contact', 'पहचान व संपर्क', 'Create your account and reach you', 'खाता बनाने व आपसे संपर्क के लिए',
     'Name, date of birth, sex, mobile, email, address', 'नाम, जन्म तिथि, लिंग, मोबाइल, ईमेल, पता'],
-  ['file-earmark-medical-fill', 'Health records', 'स्वास्थ्य रिकॉर्ड', 'Store them and show only who you choose', 'सुरक्षित रखने व आपके चुने लोगों को दिखाने के लिए',
+  ['file-earmark-medical', 'Health records', 'स्वास्थ्य रिकॉर्ड', 'Store them and show only who you choose', 'सुरक्षित रखने व आपके चुने लोगों को दिखाने के लिए',
     'Reports, prescriptions, vitals, allergies and conditions you add or link', 'रिपोर्ट, पर्चे, वाइटल, एलर्जी व बीमारियाँ — जो आप जोड़ें'],
-  ['heart-pulse-fill', 'ABHA details', 'ABHA विवरण', 'Fetch records over ABDM, with consent', 'सहमति से ABDM पर रिकॉर्ड लाने के लिए',
+  ['heart-pulse', 'ABHA details', 'ABHA विवरण', 'Fetch records over ABDM, with consent', 'सहमति से ABDM पर रिकॉर्ड लाने के लिए',
     'ABHA number and address, linked facilities, consent artefacts', 'ABHA नंबर व पता, जुड़ी सुविधाएँ, सहमति आर्टेफ़ैक्ट'],
-  ['camera-video-fill', 'Consultations', 'परामर्श', 'Run teleconsults · recording needs separate consent', 'टेली-परामर्श के लिए · रिकॉर्डिंग अलग सहमति से',
+  ['camera-video', 'Consultations', 'परामर्श', 'Run teleconsults · recording needs separate consent', 'टेली-परामर्श के लिए · रिकॉर्डिंग अलग सहमति से',
     'Bookings, chat, consultation notes, e-prescriptions', 'बुकिंग, चैट, परामर्श नोट, ई-पर्चे'],
-  ['bag-check-fill', 'Medicine orders', 'दवा ऑर्डर', 'Shared with the pharmacy you pick', 'आपके चुने फ़ार्मेसी के साथ साझा',
+  ['bag-check', 'Medicine orders', 'दवा ऑर्डर', 'Shared with the pharmacy you pick', 'आपके चुने फ़ार्मेसी के साथ साझा',
     'Prescriptions, items, delivery address', 'पर्चे, दवाएँ, डिलीवरी पता'],
-  ['credit-card-2-front-fill', 'Payments & insurance', 'भुगतान व बीमा', 'Take payment and file claims', 'भुगतान लेने व क्लेम भेजने के लिए',
+  ['credit-card-2-front', 'Payments & insurance', 'भुगतान व बीमा', 'Take payment and file claims', 'भुगतान लेने व क्लेम भेजने के लिए',
     'Payment references (never card or UPI PINs), policy details, claims', 'भुगतान संदर्भ (कार्ड या UPI पिन कभी नहीं), पॉलिसी, क्लेम'],
-  ['geo-alt-fill', 'Location', 'स्थान', 'Only during SOS or a nearby search', 'केवल SOS या पास की खोज में',
+  ['geo-alt', 'Location', 'स्थान', 'Only during SOS or a nearby search', 'केवल SOS या पास की खोज में',
     'Your position while an SOS is active or you search nearby', 'SOS के दौरान या पास की खोज में आपकी स्थिति'],
-  ['phone-fill', 'Device & security logs', 'डिवाइस व सुरक्षा लॉग', 'Keep your account secure · kept 1 year', 'खाते की सुरक्षा · 1 वर्ष तक',
+  ['phone', 'Device & security logs', 'डिवाइस व सुरक्षा लॉग', 'Keep your account secure · kept 1 year', 'खाते की सुरक्षा · 1 वर्ष तक',
     'Device model, app version, IP address, access logs', 'डिवाइस मॉडल, ऐप संस्करण, IP पता, एक्सेस लॉग'],
 ];
 
@@ -80,17 +80,17 @@ function ScreenPrivacyNotice({ nav, params }) {
             </div>
             <SectionLabel>{tr('Your choices', 'आपके विकल्प')}</SectionLabel>
             <MList style={{ marginBottom: 14 }}>
-              <MRow icon="person-check-fill" iconTone="purple" title={tr('Your data rights', 'आपके डेटा अधिकार')} sub={tr('See, correct, erase, nominate', 'देखें, सुधारें, मिटाएँ, नामित करें')} onClick={() => nav.push('dataRights')} />
+              <MRow icon="person-check" iconTone="purple" title={tr('Your data rights', 'आपके डेटा अधिकार')} sub={tr('See, correct, erase, nominate', 'देखें, सुधारें, मिटाएँ, नामित करें')} onClick={() => nav.push('dataRights')} />
               <MRow icon="toggles" iconTone="blue" title={tr('Withdraw a consent', 'सहमति वापस लें')} sub={tr('One switch each', 'हर एक के लिए एक स्विच')} onClick={() => nav.push('privacy')} />
-              <MRow icon="chat-left-dots-fill" iconTone="amber" title={tr('Complain', 'शिकायत करें')} sub={tr('Grievance Officer, then the Data Protection Board', 'शिकायत अधिकारी, फिर डेटा संरक्षण बोर्ड')} onClick={() => nav.push('grievance')} />
+              <MRow icon="chat-left-dots" iconTone="amber" title={tr('Complain', 'शिकायत करें')} sub={tr('Grievance Officer, then the Data Protection Board', 'शिकायत अधिकारी, फिर डेटा संरक्षण बोर्ड')} onClick={() => nav.push('grievance')} />
             </MList>
             <p className="legal-foot">{tr('Notice v3.0 · DPDP Act, 2023 · we ask again before any new use', 'सूचना v3.0 · DPDP अधिनियम, 2023 · नए उपयोग से पहले दोबारा पूछते हैं')}</p>
           </React.Fragment>
         ) : (
           <React.Fragment>
             <div className="m-card plain-card" style={{ marginBottom: 16 }}>
-              <PlainRow icon="exclamation-octagon-fill">{tr(<React.Fragment><b>Not an emergency service.</b> Call 112.</React.Fragment>, <React.Fragment><b>यह आपातकालीन सेवा नहीं है।</b> 112 पर कॉल करें।</React.Fragment>)}</PlainRow>
-              <PlainRow icon="person-badge-fill">{tr(<React.Fragment><b>Doctors are independent</b> registered practitioners. A teleconsult can’t replace a physical exam.</React.Fragment>, <React.Fragment><b>डॉक्टर स्वतंत्र</b> पंजीकृत चिकित्सक हैं। टेली-परामर्श शारीरिक जाँच का विकल्प नहीं।</React.Fragment>)}</PlainRow>
+              <PlainRow icon="exclamation-octagon">{tr(<React.Fragment><b>Not an emergency service.</b> Call 112.</React.Fragment>, <React.Fragment><b>यह आपातकालीन सेवा नहीं है।</b> 112 पर कॉल करें।</React.Fragment>)}</PlainRow>
+              <PlainRow icon="person-badge">{tr(<React.Fragment><b>Doctors are independent</b> registered practitioners. A teleconsult can’t replace a physical exam.</React.Fragment>, <React.Fragment><b>डॉक्टर स्वतंत्र</b> पंजीकृत चिकित्सक हैं। टेली-परामर्श शारीरिक जाँच का विकल्प नहीं।</React.Fragment>)}</PlainRow>
               <PlainRow icon="capsule">{tr(<React.Fragment><b>Licensed pharmacies sell the medicines.</b> Rx items need a prescription.</React.Fragment>, <React.Fragment><b>दवाएँ लाइसेंसधारी फ़ार्मेसी बेचती हैं।</b> Rx दवाओं के लिए पर्चा ज़रूरी।</React.Fragment>)}</PlainRow>
               <PlainRow icon="graph-up">{tr(<React.Fragment><b>Scores are wellness insights</b>, not a diagnosis.</React.Fragment>, <React.Fragment><b>स्कोर वेलनेस संकेत हैं</b>, निदान नहीं।</React.Fragment>)}</PlainRow>
               <PlainRow icon="arrow-counterclockwise">{tr(<React.Fragment><b>Fees and refunds</b> are shown before you pay.</React.Fragment>, <React.Fragment><b>शुल्क व रिफ़ंड</b> भुगतान से पहले दिखते हैं।</React.Fragment>)}</PlainRow>
@@ -106,7 +106,7 @@ function ScreenPrivacyNotice({ nav, params }) {
 }
 
 // ── Reusable confirm sheet for destructive, non-recoverable actions ───
-function ConfirmSheet({ title, sub, confirmLabel, icon = 'exclamation-triangle-fill', onConfirm, onClose, children }) {
+function ConfirmSheet({ title, sub, confirmLabel, icon = 'exclamation-triangle', onConfirm, onClose, children }) {
   return (
     <BottomSheet title={title} sub={sub} onClose={onClose}>
       {children}
@@ -125,9 +125,9 @@ function DeleteAccountSheet({ nav, onClose }) {
     <BottomSheet title="Delete your account?" sub="Erases your vault, meds, contacts and settings. Can’t be undone." onClose={onClose}>
       <div className="m-card plain-card" style={{ marginBottom: 12 }}>
         <PlainRow icon="hourglass-split">Closes now, erased after <b>14 days</b>. Sign in to cancel.</PlainRow>
-        <PlainRow icon="archive-fill">Kept by law, locked and unused: consultations 3 years, invoices, logs 1 year.</PlainRow>
-        <PlainRow icon="heart-pulse-fill">Your <b>ABHA stays</b> with NHA — we only unlink it.</PlainRow>
-        <PlainRow icon="share-fill">All shares and consents are revoked.</PlainRow>
+        <PlainRow icon="archive">Kept by law, locked and unused: consultations 3 years, invoices, logs 1 year.</PlainRow>
+        <PlainRow icon="heart-pulse">Your <b>ABHA stays</b> with NHA — we only unlink it.</PlainRow>
+        <PlainRow icon="share">All shares and consents are revoked.</PlainRow>
       </div>
       <MButton variant="secondary" block icon="download" onClick={() => nav.toast('Preparing your export — FHIR R4 + PDF', 'box-arrow-down')}>Download my data first</MButton>
       <div className="spacer-12" />
@@ -135,7 +135,7 @@ function DeleteAccountSheet({ nav, onClose }) {
       <div className="spacer-12" />
       <div style={{ display: 'flex', gap: 8 }}>
         <MButton variant="secondary" block onClick={onClose}>Keep my account</MButton>
-        <MButton variant="danger" block icon="trash3" disabled={!ok} onClick={() => { onClose(); nav.reset('splash'); nav.toast('Account closed · erasure on ' + rtDue(14) + ' · ref ' + rtRef('ER'), 'check-circle-fill'); }}>Delete</MButton>
+        <MButton variant="danger" block icon="trash3" disabled={!ok} onClick={() => { onClose(); nav.reset('splash'); nav.toast('Account closed · erasure on ' + rtDue(14) + ' · ref ' + rtRef('ER'), 'check-circle'); }}>Delete</MButton>
       </div>
     </BottomSheet>
   );
@@ -157,7 +157,7 @@ function ScreenDataRights({ nav, params }) {
   const log = (kind, days) => {
     const r = { ref: rtRef('DR'), kind, due: rtDue(days) };
     setReqs((x) => [r, ...x]);
-    nav.toast(`${kind} · ref ${r.ref} · due by ${r.due}`, 'check-circle-fill');
+    nav.toast(`${kind} · ref ${r.ref} · due by ${r.due}`, 'check-circle');
   };
   return (
     <React.Fragment>
@@ -166,9 +166,9 @@ function ScreenDataRights({ nav, params }) {
         <p className="muted" style={{ fontSize: 13, margin: '0 2px 14px' }}>Free to use. Never affects your care.</p>
         <SectionLabel>Know and control</SectionLabel>
         <MList style={{ marginBottom: 16 }}>
-          <MRow icon="eye-fill" iconTone="blue" title="See what we hold" sub="Your data and who received it" onClick={() => setSheet('summary')} />
+          <MRow icon="eye" iconTone="blue" title="See what we hold" sub="Your data and who received it" onClick={() => setSheet('summary')} />
           <MRow icon="download" iconTone="green" title="Download my data" sub="FHIR R4 + PDF" onClick={() => log('Data export', 2)} />
-          <MRow icon="pencil-fill" iconTone="purple" title="Correct or update" sub="Fix what’s wrong or out of date" onClick={() => nav.push('account')} />
+          <MRow icon="pencil" iconTone="purple" title="Correct or update" sub="Fix what’s wrong or out of date" onClick={() => nav.push('account')} />
           <MRow icon="toggles" iconTone="amber" title="Withdraw a consent" sub="Research, analytics, location, ABHA" onClick={() => nav.push('privacy')} />
           <MRow icon="trash3" iconTone="red" title="Erase my data" sub="Account and vault" onClick={() => setSheet('erase')} />
         </MList>
@@ -188,8 +188,8 @@ function ScreenDataRights({ nav, params }) {
             ))}</MList>}
 
         <MList>
-          <MRow icon="file-earmark-text-fill" iconTone="blue" title="Privacy notice" sub="What we collect and why" onClick={() => nav.push('privacyNotice')} />
-          <MRow icon="chat-left-dots-fill" iconTone="amber" title="Grievance Officer" sub="Answered within 15 days" onClick={() => nav.push('grievance')} />
+          <MRow icon="file-earmark-text" iconTone="blue" title="Privacy notice" sub="What we collect and why" onClick={() => nav.push('privacyNotice')} />
+          <MRow icon="chat-left-dots" iconTone="amber" title="Grievance Officer" sub="Answered within 15 days" onClick={() => nav.push('grievance')} />
         </MList>
       </div>
 
@@ -202,7 +202,7 @@ function ScreenDataRights({ nav, params }) {
             <div className="kv"><span className="k">Shared with</span><span className="v">Dr. Amita Rao · Sample Health · Maple Pharmacy</span></div>
             <div className="kv"><span className="k">Processors</span><span className="v">Cloud, SMS and payment partners in India</span></div>
           </div>
-          <MButton variant="primary" block icon="envelope-fill" onClick={() => { setSheet(null); log('Data summary', 7); }}>Send me the full summary</MButton>
+          <MButton variant="primary" block icon="envelope" onClick={() => { setSheet(null); log('Data summary', 7); }}>Send me the full summary</MButton>
           <div className="spacer-8" />
           <MButton variant="ghost" block icon="clock-history" onClick={() => { setSheet(null); nav.push('accessLog'); }}>Open access log</MButton>
         </BottomSheet>
@@ -232,12 +232,12 @@ function ScreenDataRights({ nav, params }) {
 // ── Grievance Officer / DPO + escalation ladder ───────────────────────
 function ScreenGrievance({ nav }) {
   const ladder = [
-    ['shield-lock-fill', 'blue', 'Data Protection Board of India', 'How your personal data was used'],
-    ['heart-pulse-fill', 'teal', 'ABDM grievance portal · 14477', 'ABHA, linked records and consents'],
-    ['person-badge-fill', 'purple', 'State Medical Council / NMC', 'A doctor’s conduct or advice'],
+    ['shield-lock', 'blue', 'Data Protection Board of India', 'How your personal data was used'],
+    ['heart-pulse', 'teal', 'ABDM grievance portal · 14477', 'ABHA, linked records and consents'],
+    ['person-badge', 'purple', 'State Medical Council / NMC', 'A doctor’s conduct or advice'],
     ['capsule', 'red', 'State Drugs Control Department', 'A pharmacy or a medicine'],
     ['receipt', 'amber', 'IRDAI Bima Bharosa', 'An insurance claim'],
-    ['telephone-fill', 'green', 'National Consumer Helpline · 1915', 'Orders, payments and refunds'],
+    ['telephone', 'green', 'National Consumer Helpline · 1915', 'Orders, payments and refunds'],
   ];
   return (
     <React.Fragment>
@@ -245,7 +245,7 @@ function ScreenGrievance({ nav }) {
       <div className="scroll">
         <div className="card-soft" style={{ marginBottom: 14 }}>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 6 }}>
-            <span className="ico tone-amber" style={{ width: 44, height: 44, borderRadius: 14, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, flexShrink: 0 }}><I name="person-lines-fill" /></span>
+            <span className="ico tone-amber" style={{ width: 44, height: 44, borderRadius: 14, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, flexShrink: 0 }}><I name="person-vcard" /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15.5, margin: 0, color: 'var(--fg-1)' }}>Grievance Officer · India</p>
               <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>Also the data-protection contact</p>
@@ -263,9 +263,9 @@ function ScreenGrievance({ nav }) {
           <div className="kv"><span className="k">Resolved</span><span className="v">Within 15 days</span></div>
           <div className="kv"><span className="k">Data requests</span><span className="v">90 days at most</span></div>
         </div>
-        <MButton variant="primary" block icon="chat-left-dots-fill" onClick={() => nav.push('supportChat', { topic: 'Grievance' })}>Raise a grievance</MButton>
+        <MButton variant="primary" block icon="chat-left-dots" onClick={() => nav.push('supportChat', { topic: 'Grievance' })}>Raise a grievance</MButton>
         <div className="spacer-8" />
-        <MButton variant="secondary" block icon="envelope-fill" onClick={() => nav.toast('Opens your email app with the reference attached', 'envelope-fill')}>Email the Grievance Officer</MButton>
+        <MButton variant="secondary" block icon="envelope" onClick={() => nav.toast('Opens your email app with the reference attached', 'envelope')}>Email the Grievance Officer</MButton>
 
         <div className="spacer-16" />
         <SectionLabel>If we don’t resolve it</SectionLabel>

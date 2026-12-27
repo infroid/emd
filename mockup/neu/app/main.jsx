@@ -13,33 +13,33 @@ window.SCREENS = {
   profile:      { comp: ScreenProfile, tab: 'profile', tabs: true },
 
   // sos
-  sosPending:   { comp: ScreenSosRequest, bleed: true },
-  sosActive:    { comp: ScreenSosActive, bleed: true },
+  sosPending:   { comp: ScreenSosRequest },
+  sosActive:    { comp: ScreenSosActive },
   contacts:     { comp: ScreenContacts },
   medical:      { comp: ScreenMedical },
 
   // ehr
-  catDetail:    { comp: ScreenCat },
-  labDetail:    { comp: ScreenLabDetail },
+  catDetail:    { comp: ScreenCat, sample: { id: 'labs' } },
+  labDetail:    { comp: ScreenLabDetail, sample: { id: 'lipid' } },
   upload:       { comp: ScreenUpload },
-  share:        { comp: ScreenShare },
+  share:        { comp: ScreenShare, sample: { what: 'Lipid Panel' } },
   anatomy:      { comp: ScreenAnatomy },
-  organ:        { comp: ScreenOrgan, bleed: true },
+  organ:        { comp: ScreenOrgan, sample: { key: 'heart' } },
 
   // doctor
-  docProfile:   { comp: ScreenDocProfile },
+  docProfile:   { comp: ScreenDocProfile, sample: { id: 'rao' } },
   docResults:   { comp: ScreenDocResults },
-  booking:      { comp: ScreenBooking },
-  bookingDone:  { comp: ScreenBookingDone },
-  video:        { comp: ScreenVideoCall, bleed: true, dark: true },
-  chat:         { comp: ScreenChat },
+  booking:      { comp: ScreenBooking, sample: { id: 'rao' } },
+  bookingDone:  { comp: ScreenBookingDone, sample: { id: 'rao', paid: 549 } },
+  video:        { comp: ScreenVideoCall, dark: true, sample: { id: 'rao' } },
+  chat:         { comp: ScreenChat, sample: { id: 'rao' } },
   appointments: { comp: ScreenAppointments },
   pcpPicker:    { comp: ScreenPcpPicker },
 
   // meds + diet
   rx:           { comp: ScreenRx },
   rxNew:        { comp: ScreenRxNew },
-  rxDetail:     { comp: ScreenRxDetail },
+  rxDetail:     { comp: ScreenRxDetail, sample: { id: 1 } },
   dietSheet:    { comp: ScreenDietSheet },
 
   // profile / settings
@@ -56,17 +56,17 @@ window.SCREENS = {
 
   // vault drill-ins
   recGroup:      { comp: ScreenRecGroup },
-  recordDetail:  { comp: ScreenRecordDetail },
+  recordDetail:  { comp: ScreenRecordDetail, sample: { cat: 'notes', i: 1 } },
   activity:      { comp: ScreenActivity },
   accessLog:     { comp: ScreenAccessLog },
-  vitalDetail:   { comp: ScreenVitalDetail },
+  vitalDetail:   { comp: ScreenVitalDetail, sample: { metric: 'bp' } },
   vitals:        { comp: ScreenVitals },
 
   // doctors & booking
   specialties:   { comp: ScreenSpecialties },
-  specialtyDocs: { comp: ScreenSpecialtyDocs },
-  payment:       { comp: ScreenPayment },
-  apptDetail:    { comp: ScreenApptDetail },
+  specialtyDocs: { comp: ScreenSpecialtyDocs, sample: { spec: 'Cardiology' } },
+  payment:       { comp: ScreenPayment, sample: { id: 'rao' } },
+  apptDetail:    { comp: ScreenApptDetail, sample: { id: 1 } },
 
   // sos extras
   incidents:     { comp: ScreenIncidents },
@@ -76,7 +76,7 @@ window.SCREENS = {
 
   // care, family, claims
   helpCenter:    { comp: ScreenHelpCenter },
-  supportChat:   { comp: ScreenSupportChat },
+  supportChat:   { comp: ScreenSupportChat, sample: { topic: 'Pharmacy order' } },
   familyMember:  { comp: ScreenFamilyMember },
   sharedRecords: { comp: ScreenSharedRecords },
   emergencyAuth: { comp: ScreenEmergencyAuth },
@@ -85,15 +85,15 @@ window.SCREENS = {
   // pharmacy & orders
   pharmacy:         { comp: ScreenPharmacy },
   refillCart:       { comp: ScreenRefillCart },
-  pharmacyPick:     { comp: ScreenPharmacyPick },
-  pharmacyCheckout: { comp: ScreenPharmacyCheckout },
-  orderDone:        { comp: ScreenOrderDone },
+  pharmacyPick:     { comp: ScreenPharmacyPick, sample: { items: [1, 2] } },
+  pharmacyCheckout: { comp: ScreenPharmacyCheckout, sample: { items: [1, 2], pharmacy: 'maple' } },
+  orderDone:        { comp: ScreenOrderDone, sample: { items: [1, 2], pharmacy: 'Maple Pharmacy', total: 149 } },
   orderTrack:       { comp: ScreenOrderTrack },
   orders:           { comp: ScreenOrders },
 
   // trust
   compliance:       { comp: ScreenCompliance },
-  consentArtefact:  { comp: ScreenConsentArtefact },
+  consentArtefact:  { comp: ScreenConsentArtefact, sample: { id: 'c1', kind: 'consent' } },
   privacyNotice:    { comp: ScreenPrivacyNotice },
   dataRights:       { comp: ScreenDataRights },
   grievance:        { comp: ScreenGrievance },
@@ -104,29 +104,29 @@ window.SCREENS = {
   abhaCard:          { comp: ScreenAbhaCard },
   abhaProfile:       { comp: ScreenAbhaProfile },
   abhaConsent:       { comp: ScreenAbhaConsent },
-  abhaConsentReq:    { comp: ScreenAbhaConsentReq },
-  abhaConsentDetail: { comp: ScreenAbhaConsentDetail },
-  abhaScan:          { comp: ScreenAbhaScan, bleed: true, dark: true },
+  abhaConsentReq:    { comp: ScreenAbhaConsentReq, sample: { id: 'q1' } },
+  abhaConsentDetail: { comp: ScreenAbhaConsentDetail, sample: { id: 'c1' } },
+  abhaScan:          { comp: ScreenAbhaScan, dark: true },
   abhaRecords:       { comp: ScreenAbhaRecords },
   abhaFacilities:    { comp: ScreenAbhaFacilities },
   abhaDependents:    { comp: ScreenAbhaDependents },
-  abhaEmergency:     { comp: ScreenAbhaEmergency, bleed: true },
+  abhaEmergency:     { comp: ScreenAbhaEmergency },
 
   // solo clinic, first slice
   dxToday:   { comp: ScreenDxToday, tab: 'today', tabs: true, tabSet: 'clinic' },
   dxInbox:   { comp: ScreenDxInbox, tab: 'inbox', tabs: true, tabSet: 'clinic' },
   dxConsult: { comp: ScreenDxConsult },
   dxRx:      { comp: ScreenDxRx },
-  waBook:    { comp: ScreenWaBook, bleed: true },
-  waFollow:  { comp: ScreenWaFollow, bleed: true },
+  waBook:    { comp: ScreenWaBook },
+  waFollow:  { comp: ScreenWaFollow },
   pxVisit:   { comp: ScreenPxVisit },
   pxCheckin: { comp: ScreenPxCheckin },
   pxConsent: { comp: ScreenPxConsent },
 };
 
-// Deep links for screenshots and for links from docs/plan: ?s=<screen key>&p=<JSON params>&t=dark
+// Deep links for screenshots and for links from docs/plan: ?s=<screen key>&p=<JSON params>&t=dark. `sample` is what a screen shows when it is opened without params
 const deepLink = new URLSearchParams(location.search);
 window.INITIAL_SCREEN = window.SCREENS[deepLink.get('s')] ? deepLink.get('s') : 'splash';
-window.INITIAL_PARAMS = JSON.parse(deepLink.get('p') || '{}');
+window.INITIAL_PARAMS = deepLink.get('p') ? JSON.parse(deepLink.get('p')) : window.SCREENS[window.INITIAL_SCREEN].sample || {};
 
 ReactDOM.createRoot(document.getElementById('root')).render(<AbhaProvider><PatientProvider><App /></PatientProvider></AbhaProvider>);

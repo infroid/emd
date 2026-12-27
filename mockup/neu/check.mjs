@@ -1,0 +1,83 @@
+// The clutter check. Every screen has a small budget (see DESIGN.md); this opens each one on a phone-sized page,
+// counts what a person would see before scrolling, and names whatever goes over.
+//   node check.mjs [--dir built/folder] [--all] [--click 'selector||selector'] [screen …]      needs Playwright
+// --all prints every screen, not only the ones that fail. --click opens a sheet or step first and checks that.
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const MAX = { raised: 6, pressed: 6, filled: 1, words: 105, coloured: 4 };
+const SIZES = [48, 28, 20, 17, 16, 14, 11.5];
+
+const args = process.argv.slice(2);
+const flag = (k) => { const i = args.indexOf(k); if (i < 0) return false; args.splice(i, 1); return true; };
+const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
+const dir = path.resolve(opt('--dir', path.dirname(new URL(import.meta.url).pathname))), click = opt('--click', ''), json = opt('--json', ''), all = flag('--all');
+
+const TYPES = { html: 'text/html', js: 'text/javascript', jsx: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
+const server = http.createServer((q, r) => {
+  const f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); r.end(e ? '' : b); });
+});
+
+/* runs in the page */
+function measure({ SIZES }) {
+  const live = document.querySelector('.screen.live'), root = [...live.querySelectorAll('.sheet, .m-menu, .m-dialog')].pop() || live, P = live.getBoundingClientRect();
+  const own = (e, k) => parseFloat(getComputedStyle(e).getPropertyValue(k)) || 0;
+  const seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && r.top < P.bottom - 12 && r.bottom > P.top && s.visibility !== 'hidden' && s.opacity !== '0' && !e.closest('.sr, [hidden]'); };
+  const raised = new Set(), pressed = new Set(), notes = new Set(), sizes = {}, coloured = new Set();
+  const known = new Set(); for (const sheet of document.styleSheets) { try { for (const m of [...sheet.cssRules].map(r => r.cssText).join(' ').matchAll(/\.([a-zA-Z][\w-]*)/g)) known.add(m[1]); } catch (e) { /* a font sheet from elsewhere */ } }
+  for (const e of root.querySelectorAll('*')) {
+    if (!seen(e)) continue;
+    // a cluster counts once; the moving piece of a groove belongs to its groove; the two header keys are free
+    const part = e.closest('.keys, .pills, .week, .talk, .otp, .beads') || e;
+    if (!e.closest('.head, .big-head')) {
+      if (own(e, '--up') > .5 && !e.closest('.seg, .range, .switch, .stepper, .days, .track, .slider')) raised.add(part);
+      if (own(e, '--dent') > .5 && !e.closest('.av, .tick, .skel') && !e.parentElement.closest('.seg, .switch, .stepper, .days, .dial')) pressed.add(e.closest('.fields, .two') || part);
+    }
+    if (e.matches('.slab') && e.parentElement.closest('.slab')) notes.add('a slab inside a slab');
+    for (const c of e.classList) if (!known.has(c) && !/^(bi|bi-.*|screen|live|on|active)$/.test(c)) notes.add(`unknown class .${c}`);
+    const css = (e.getAttribute('style') || '').split(';').map(x => x.split(':')[0].trim()).filter(k => k && !/^(--.*|width|height|left|right|top|animation.*|transform.*|stroke.*)$/.test(k));
+    if (css.length && !(e.matches('.ic') && css.every(k => /^(font-size|color)$/.test(k)))) notes.add(`own style on .${e.className || e.tagName}: ${css.join(' ')}`);
+  }
+  let words = 0;
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walk.nextNode());) {
+    const t = n.data.trim(), e = n.parentElement; if (!t || !seen(e) || e.closest('option, script, style, .proto')) continue;
+    const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.top > P.bottom - 12 || b.bottom < P.top) continue;
+    words += t.split(/\s+/).length; const s = getComputedStyle(e), px = parseFloat(s.fontSize); sizes[px] = (sizes[px] || t.slice(0, 24));
+    if (s.textTransform === 'uppercase') notes.add(`capitals: ${t.slice(0, 24)}`);
+    const [R, G, B] = (s.color.match(/[\d.]+/g) || []).map(Number); if (Math.max(R, G, B) - Math.min(R, G, B) > 70 && !(B > R)) coloured.add(e);   // amber or red words
+  }
+  for (const [px, t] of Object.entries(sizes)) if (!SIZES.includes(+px)) notes.add(`text size ${px}px: ${t}`);
+  const filled = [...root.querySelectorAll('.btn.primary, .btn.danger, .key.solid')].filter(e => seen(e) && !e.closest('.head')).length;
+  const names = (set) => [...set].map(e => e.className.toString().split(' ').slice(0, 2).join('.')).join(' ');
+  return { raised: raised.size, pressed: pressed.size, filled, words, coloured: coloured.size, sizes: Object.keys(sizes).length, notes: [...notes], raisedNames: names(raised), pressedNames: names(pressed) };
+}
+
+await new Promise(r => server.listen(0, r));
+const base = `http://localhost:${server.address().port}/`, browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const first = await ctx.newPage(); await first.goto(base + '?still'); await first.waitForSelector('.screen.live');
+const names = args.length ? args : await first.evaluate(() => Object.keys(window.SCREENS)); await first.close();
+const queue = [...names], out = {};
+await Promise.all(Array.from({ length: 3 }, async () => {
+  const p = await ctx.newPage(); let cur; p.on('pageerror', e => { if (cur) (out[cur] ||= { notes: [] }).notes.push('script error: ' + e.message.slice(0, 140)); });
+  for (; (cur = queue.shift());) {
+    const [key, params] = cur.split('?p=');
+    await p.goto(`${base}?still&s=${key}${params ? '&p=' + encodeURIComponent(params) : ''}`); await p.waitForSelector('.screen.live', { timeout: 6000 }).catch(() => {});
+    await p.waitForFunction(() => !document.querySelector('.screen.live [aria-busy=true]'), null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(250);
+    for (const c of click ? click.split('||') : []) { await p.locator('.screen.live ' + c).first().click({ timeout: 2500 }).catch(() => console.log(`${cur}: nothing to click at ${c}`)); await p.waitForTimeout(450); }
+    const r = await p.evaluate(measure, { SIZES }).catch(e => ({ notes: ['did not open: ' + e.message.slice(0, 120)] }));
+    r.notes = [...((out[cur] || {}).notes || []), ...r.notes]; out[cur] = r;
+  }
+}));
+await browser.close(); server.close();
+
+let failed = 0;
+for (const n of names) {
+  const r = out[n], over = Object.keys(MAX).filter(k => r[k] > MAX[k]).map(k => `${k} ${r[k]}, at most ${MAX[k]}${r[k + 'Names'] ? ` (${r[k + 'Names']})` : ''}`), bad = [...over, ...r.notes];
+  if (bad.length) failed++;
+  if (bad.length || all) console.log(`${bad.length ? '✗' : '✓'} ${n.padEnd(18)} raised ${r.raised}  pressed ${r.pressed}  words ${r.words}  sizes ${r.sizes}${bad.map(b => '\n    ' + b).join('')}`);
+}
+console.log(`${names.length - failed} of ${names.length} screens inside the budget`);
+if (json) fs.writeFileSync(json, JSON.stringify(out));
+process.exitCode = failed ? 1 : 0;

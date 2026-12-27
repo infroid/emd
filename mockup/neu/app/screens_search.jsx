@@ -85,7 +85,7 @@ function ScreenSearch({ nav, params }) {
         <div className="m-search">
           <I name="search" />
           <input ref={inputRef} placeholder="Records, doctors, meds, organs…" aria-label="Search records, doctors, meds and organs" value={q} onChange={e => setQ(e.target.value)} />
-          {q && <button type="button" className="m-iconbtn ghost" onClick={() => { setQ(''); inputRef.current && inputRef.current.focus(); }} style={{ color: 'var(--fg-muted)', marginRight: -10, outlineOffset: -5 }} aria-label="Clear"><I name="x-circle-fill" /></button>}
+          {q && <button type="button" className="m-iconbtn ghost" onClick={() => { setQ(''); inputRef.current && inputRef.current.focus(); }} style={{ color: 'var(--fg-muted)', marginRight: -10, outlineOffset: -5 }} aria-label="Clear"><I name="x-circle" /></button>}
         </div>
 
         <div className="chip-scroll" ref={chips} style={{ margin: '4px -18px -10px', padding: '8px 18px 12px' }}>

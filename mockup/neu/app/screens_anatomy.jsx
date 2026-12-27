@@ -18,7 +18,7 @@ function ScreenAnatomy({ nav }) {
 
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Body map" trailing={<MIconBtn icon="info-circle" obj="assets/obj/info.webp" ariaLabel="About scores" onClick={() => nav.toast('Scores blend your latest labs, vitals & wearables', 'info-circle-fill')} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Body map" trailing={<MIconBtn icon="info-circle" obj="assets/obj/info.webp" ariaLabel="About scores" onClick={() => nav.toast('Scores blend your latest labs, vitals & wearables', 'info-circle')} />} />
       <div className="scroll flush">
         <div style={{ padding: '0 16px' }}>
           <div className="section-label" style={{ marginBottom: 8 }}>
@@ -36,7 +36,7 @@ function ScreenAnatomy({ nav }) {
                       {x.obj ? <img src={x.obj} alt="" style={{ width: 32, height: 32, objectFit: 'contain' }} /> : <I name={x.icon} />}
                     </GRing>
                     <span className="lbl">{x.label}</span>
-                    <span className={`sc ${w ? 'w' : ''}`}>{w && <I name="exclamation-circle-fill" aria-hidden="true" />}<b>{x.score}</b>{w ? 'Watch' : ''}</span>
+                    <span className={`sc ${w ? 'w' : ''}`}>{w && <I name="exclamation-circle" aria-hidden="true" />}<b>{x.score}</b>{w ? 'Watch' : ''}</span>
                   </button>
                 );
               })}
@@ -69,7 +69,7 @@ function ScreenOrgan({ nav, params }) {
     <React.Fragment>
       <div className={`organ-hero ${tone}`}>
         <MHeader variant="transparent" leading={<MBack light onClick={() => nav.pop()} />} title={o.label}
-          trailing={<button className="m-iconbtn ghost" style={{ color: 'var(--on)' }} aria-label="Share organ summary" onClick={() => nav.toast('Shared organ summary', 'share-fill')}><I name="share" /></button>} />
+          trailing={<button className="m-iconbtn ghost" style={{ color: 'var(--on)' }} aria-label="Share organ summary" onClick={() => nav.toast('Shared organ summary', 'share')}><I name="share" /></button>} />
         <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
           <div>
             <ResultChip state={o.status === 'Watch' ? 'borderline' : 'normal'}>{o.status}</ResultChip>
@@ -102,15 +102,15 @@ function ScreenOrgan({ nav, params }) {
         <SectionLabel action="All labs" onAction={() => nav.push('catDetail', { id: 'labs', title: 'Lab results' })}>Linked records</SectionLabel>
         <MList>
           {o.records.map(r => (
-            <MRow key={r} icon="file-earmark-medical-fill" iconTone={tone} title={r}
+            <MRow key={r} icon="file-earmark-medical" iconTone={tone} title={r}
               onClick={() => r.toLowerCase().includes('lipid') ? nav.push('labDetail', { id: 'lipid' }) : nav.push('recordDetail', { cat: 'labs', title: r.split(' · ')[0], sub: `${o.label} · ${r.split(' · ')[1] || 'on file'}`, status: 'Reviewed', tone })} />
           ))}
         </MList>
 
         <div className="spacer-16" />
         <div style={{ display: 'flex', gap: 8 }}>
-          <MButton variant="primary" block icon="chat-dots-fill" onClick={() => nav.push('specialtyDocs', { spec: window.DB.ORGAN_SPEC[params.key] || 'General medicine' })}>Talk to a specialist</MButton>
-          <MButton variant="secondary" icon="bell" ariaLabel="Track this organ" onClick={() => nav.toast('Tracking enabled', 'bell-fill')} />
+          <MButton variant="primary" block icon="chat-dots" onClick={() => nav.push('specialtyDocs', { spec: window.DB.ORGAN_SPEC[params.key] || 'General medicine' })}>Talk to a specialist</MButton>
+          <MButton variant="secondary" icon="bell" ariaLabel="Track this organ" onClick={() => nav.toast('Tracking enabled', 'bell')} />
         </div>
       </div>
     </React.Fragment>

@@ -3,133 +3,40 @@
 
 const { useState } = React;
 
-// Small status pill shown on the right of a profile row that still needs attention.
-function ProfilePill({ pct }) {
-  if (pct >= 100) return null;
-  const isSet = pct === 0;
-  return (
-    <span style={{
-      fontSize: 12, fontWeight: 700, padding: '3px 9px', borderRadius: 99, flexShrink: 0, fontFamily: 'var(--font-body)',
-      background: isSet ? 'color-mix(in oklab, var(--emd-success) 14%, transparent)' : 'color-mix(in oklab, var(--emd-warning) 16%, transparent)',
-      color: isSet ? 'var(--success-fg)' : 'var(--warn-fg)',
-    }}>{isSet ? 'Set up' : pct + '%'}</span>
-  );
-}
-
 // Mask helpers — identifiers are hidden by default on the hub.
 const maskPhone = (p) => p.slice(0, 4) + p.slice(4, -4).replace(/\d/g, '•') + p.slice(-4);
 const maskEmail = (e) => e.slice(0, 2) + '•••@' + e.split('@')[1];
 
 function ScreenProfile({ nav }) {
-  const { USER } = window.DB;
-  const A = useAbha();
-  const P = usePatient();
-  const p = P.active;
-  const [showAbha, setShowAbha] = useState(false);
-  const abhaId = window.DB.ABHA.identity;
-  const abhaMasked = '••-••••-••••-' + abhaId.number.slice(-4);
-  // Core profile components only — each with how much is filled in.
-  const acct = [
-    { id: 'personal',  obj: 'assets/obj/idcard.webp',    tone: 'blue',   title: 'Personal info',          sub: null,        pct: 100, go: 'account' },
-    { id: 'medical',   obj: 'assets/obj/capsule.webp',   tone: 'purple', title: 'Medical ID',             sub: 'Blood, allergies, meds', pct: 75, go: 'medical' },
-    { id: 'contacts',  obj: 'assets/obj/people.webp',    tone: 'red',    title: 'Emergency contacts',     sub: '3 added',               pct: 100, go: 'contacts' },
-    { id: 'insurance', obj: 'assets/obj/insurance.webp', tone: 'amber',  title: 'Insurance',              sub: 'Sample Health',                  pct: 100, go: 'insurance' },
-    { id: 'pcp',       obj: 'assets/obj/doctor.webp',    tone: 'green',  title: 'Primary care provider',  sub: 'Add your main doctor',  pct: 0,   go: 'pcpPicker' },
-  ];
-  const overall = Math.round(acct.reduce((a, b) => a + b.pct, 0) / acct.length);
-  const todo = acct.filter(a => a.pct < 100).length;
-  const firstTodo = acct.find(a => a.pct < 100);
-  const overallColor = overall >= 100 ? 'var(--emd-success)' : overall >= 60 ? 'var(--emd-warning)' : 'var(--accent)';
+  const { USER, CONTACTS } = window.DB, A = useAbha(), P = usePatient(), dark = nav.theme === 'dark';
+  const go = (key) => () => nav.push(key);
   return (
-    <React.Fragment>
-      <MLargeHead title="You" trailing={<MIconBtn icon="gear" ariaLabel="Settings" obj="assets/obj/settings.webp" onClick={() => nav.push('privacy')} />} />
-      <div className="scroll lh">
-        <PatientChip nav={nav} style={{ marginBottom: 14 }} />
-        {!P.isSelf ? (
-          <React.Fragment>
-            <div className="card-soft" style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 12 }}>
-              <Avatar tone={p.tone} size={48} radius={16}>{p.initials}</Avatar>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15.5, margin: 0, color: 'var(--fg-1)' }}>{p.name}</p>
-                <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{p.rel}{p.age ? ' · ' + p.age : ''} · guardian access</p>
-              </div>
-            </div>
-            <PatientUnavailable title={`${p.first}'s profile isn't editable in this demo`} icon="person-vcard"
-              action={`Open ${p.first}'s vault`} onAction={() => nav.push('familyMember', { n: p.name, r: `${p.rel}${p.age ? ' · ' + p.age : ''}`, tone: p.tone, i: p.initials, score: p.score })}>
-              Personal info, medical ID, contacts and insurance are only filled in for your own account here. The preferences below apply to the whole account.
-            </PatientUnavailable>
-            <div className="spacer-16" />
-            <MList style={{ marginBottom: 16 }}>
-              <MRow leading={<Obj src="assets/obj/people.webp" size={38} />} title="Shared access" sub="Direct shares and emergency authorisations" onClick={() => nav.push('family')} />
-            </MList>
-          </React.Fragment>
-        ) : <React.Fragment>
-        <button className="gl-card gl-idcard" onClick={() => nav.push(todo > 0 ? firstTodo.go : 'account')} aria-label={`${USER.name}. Profile ${overall}% complete${todo ? ', next: ' + firstTodo.title : ''}`}>
-          <GRing value={overall} max={100} color={overallColor} size={60} stroke={4}><Avatar tone={USER.tone} size={46} radius={23}>{USER.initials}</Avatar></GRing>
-          <span style={{ flex: 1, minWidth: 0 }}>
-            <span className="nm">{USER.name}</span>
-            <span className="ph">{maskPhone(USER.phone)}</span>
-            {todo > 0 && <span className="nx"><b>{overall}%</b> · next: {firstTodo.title}</span>}
-          </span>
-          <I name="chevron-right" style={{ color: 'var(--fg-muted)', flexShrink: 0 }} aria-hidden="true" />
-        </button>
-        <div className="gl-gap" />
-
-        {A.linked ? (
-          <div className="m-card pr-abha" role="group" aria-label="ABHA health account">
-            <button className="pr-abha-open" onClick={() => nav.push('abhaHub')} aria-label="Open ABHA">
-              <AbhaMark size={24} />
-              <span className="meta">
-                <span className="t">ABHA <MStatus tone="green" dot={false} style={{ fontSize: 11, padding: '2px 8px' }}>Verified</MStatus></span>
-                <span className="s">{showAbha ? abhaId.number : abhaMasked}</span>
-              </span>
-              <I name="chevron-right" className="bi chev" />
-            </button>
-            <button className="pr-abha-eye" aria-pressed={showAbha} aria-label={showAbha ? 'Hide ABHA number' : 'Reveal ABHA number'} onClick={() => setShowAbha(s => !s)}>{showAbha ? 'Hide' : 'Reveal'}</button>
-          </div>
-        ) : (
-          <button className="method-card" style={{ marginBottom: 14 }} onClick={() => nav.push('abhaHub')}>
-            <span className="ico tone-teal mc-ico"><I name="patch-check-fill" /></span>
-            <div style={{ flex: 1 }}><p className="mc-t">Link your ABHA</p><p className="mc-s">Ayushman Bharat Health Account</p></div>
-            <I name="chevron-right" style={{ color: 'var(--fg-muted)' }} />
-          </button>
-        )}
-
-        <SectionLabel>Profile</SectionLabel>
-        <div className="gl-cats" style={{ marginBottom: 14 }}>
-          {[...acct, { id: 'shared', obj: 'assets/obj/people.webp', title: 'Shared access', pct: 100, go: 'family', short: 'Shared' }].map(a => {
-            const short = a.short || { personal: 'Personal', medical: 'Medical ID', contacts: 'Contacts', insurance: 'Insurance', pcp: 'Doctor' }[a.id] || a.title;
-            return (
-              <button key={a.id} type="button" className="gl-cat" onClick={() => nav.push(a.go)} aria-label={`${a.title}${a.pct >= 100 ? '' : a.pct === 0 ? ', not set up' : ', ' + a.pct + '% complete'}`}>
-                <span className="top"><img src={a.obj} alt="" />
-                  {a.pct >= 100 ? <I name="check-circle-fill" style={{ color: 'var(--gl-ok)', fontSize: 15 }} aria-hidden="true" />
-                    : <span className="pill">{a.pct === 0 ? 'Add' : a.pct + '%'}</span>}
-                </span>
-                <span className="lbl">{short}</span>
-              </button>
-            );
-          })}
-        </div>
-        </React.Fragment>}
-
+    <>
+      <MLargeHead title="You" />
+      <div className="scroll">
+        <button type="button" className="open" onClick={go('account')} aria-label={`${USER.name}. Edit your details`}><Who initials={USER.initials} name={USER.name} sub={maskPhone(USER.phone)} /></button>
+        <div className="gap" />
+        <Slab>
+          <MRow icon="person-vcard" title="Medical ID" sub="A few details missing" onClick={go('medical')} />
+          <MRow icon="link-45deg" title="ABHA" sub={A.linked ? `Ends in ${A.identity.number.slice(-4)}` : 'Link your health ID'} onClick={go('abhaHub')} />
+          <MRow icon="telephone" title="Emergency contacts" sub={`${CONTACTS.length} saved`} onClick={go('contacts')} />
+          <MRow icon="people" title="Family and sharing" onClick={go('family')} />
+          <MRow icon="umbrella" title="Insurance" sub={USER.insurance.carrier} onClick={go('insurance')} />
+          <MRow icon="stethoscope" title="Main doctor" sub="Not chosen yet" onClick={go('pcpPicker')} />
+        </Slab>
         <SectionLabel>Settings</SectionLabel>
-        <MList style={{ marginBottom: 16 }}>
-          <MRow leading={<Obj src="assets/obj/key.webp" size={38} />} title="Privacy & data" sub="Lock, access log, export, your rights" onClick={() => nav.push('privacy')} />
-          <MRow leading={<Obj src="assets/obj/bell.webp" size={38} />} title="Notifications" onClick={() => nav.push('notifPrefs')} />
-          <MRow leading={<Obj src="assets/obj/translate.webp" size={38} />} title="Language" trailing="English" onClick={() => nav.push('language')} />
-          <MRow leading={<Obj src={nav.theme === 'dark' ? 'assets/obj/moon.webp' : 'assets/obj/sun.webp'} size={38} />} title="Appearance"
-            chev={false} right={<MSwitch label="Dark mode" on={nav.theme === 'dark'} onChange={(v) => nav.setTheme(v ? 'dark' : 'light')} />} />
-          <MRow leading={<Obj src="assets/obj/info.webp" size={38} />} title="Help & support" onClick={() => nav.push('helpCenter')} />
-          <MRow leading={<Obj src="assets/obj/door.webp" size={38} />} title="Sign out" chev={false} onClick={() => { P.resetToSelf(); nav.reset('splash'); }} />
-        </MList>
-        <button onClick={() => nav.push('compliance')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', minHeight: 44, border: 0, background: 'transparent', cursor: 'pointer', marginTop: 12, padding: 0 }}>
-          <I name="shield-fill-check" style={{ color: 'var(--success-fg)', fontSize: 12 }} />
-          <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--fg-2)', fontFamily: 'var(--font-body)' }}>Security &amp; compliance · ABDM · DPDP</span>
-          <I name="chevron-right" style={{ color: 'var(--fg-muted)', fontSize: 11 }} aria-hidden="true" />
-        </button>
-        <p className="muted center" style={{ fontSize: 12, marginTop: 2 }}>EaseMyDisease · v3.0 · Made with care</p>
+        <Slab>
+          <MRow icon="shield-lock" title="Privacy" onClick={go('privacy')} />
+          <MRow icon="bell" title="Notifications" onClick={go('notifPrefs')} />
+          <MRow icon="translate" title="Language" sub="English" onClick={go('language')} />
+          <MRow icon="moon" title="Dark theme" end={<MSwitch label="Dark theme" on={dark} onChange={(v) => nav.setTheme(v ? 'dark' : 'light')} />} />
+          <MRow icon="question-circle" title="Help" onClick={go('helpCenter')} />
+          <MRow icon="shield-check" title="Security and compliance" onClick={go('compliance')} />
+        </Slab>
+        <div className="gap-l" />
+        <MButton variant="quiet" red block onClick={() => { P.resetToSelf(); nav.reset('splash'); }}>Sign out</MButton>
       </div>
-    </React.Fragment>
+    </>
   );
 }
 
@@ -137,12 +44,12 @@ function ScreenAccount({ nav }) {
   const { USER } = window.DB;
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Personal info" trailing={<button className="m-btn ghost" onClick={() => { nav.pop(); nav.toast('Profile saved', 'check-circle-fill'); }}>Save</button>} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Personal info" trailing={<button className="m-btn ghost" onClick={() => { nav.pop(); nav.toast('Profile saved', 'check-circle'); }}>Save</button>} />
       <div className="scroll">
         <div style={{ textAlign: 'center', marginBottom: 18 }}>
           <div style={{ position: 'relative', display: 'inline-block' }}>
             <Avatar tone={USER.tone} size={80} radius={26} style={{ margin: '0 auto' }}>{USER.initials}</Avatar>
-            <span style={{ position: 'absolute', right: -2, bottom: -2, width: 28, height: 28, borderRadius: '50%', background: 'var(--action)', color: 'var(--on)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, border: '3px solid var(--bg-2)' }}><I name="camera-fill" /></span>
+            <span style={{ position: 'absolute', right: -2, bottom: -2, width: 28, height: 28, borderRadius: '50%', background: 'var(--action)', color: 'var(--on)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, border: '3px solid var(--bg-2)' }}><I name="camera" /></span>
           </div>
         </div>
         <div className="stack-12">
@@ -210,12 +117,12 @@ function ScreenFamily({ nav }) {
                 <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, margin: 0, color: 'var(--fg-1)' }}>{nom.name}</p>
                 <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{nom.status}</p>
               </div>
-              <I name="lock-fill" style={{ color: 'var(--fg-muted)', fontSize: 15 }} aria-hidden="true" />
+              <I name="lock" style={{ color: 'var(--fg-muted)', fontSize: 15 }} aria-hidden="true" />
             </div>
             <div style={{ marginTop: 10 }}>
               <div className="m-menu-sep" style={{ margin: 0 }} />
               <div className="kv"><span className="k">Role</span><span className="v">{nom.by}</span></div>
-              <div className="kv"><span className="k">Your access</span><span className="v"><I name="lock-fill" style={{ fontSize: 11, marginRight: 5 }} aria-hidden="true" />No record access</span></div>
+              <div className="kv"><span className="k">Your access</span><span className="v"><I name="lock" style={{ fontSize: 11, marginRight: 5 }} aria-hidden="true" />No record access</span></div>
             </div>
             <div style={{ marginTop: 12 }}>
               <MButton variant="secondary" block icon="info-circle" onClick={() => setInfo(true)}>What this means</MButton>
@@ -240,7 +147,7 @@ function ScreenFamily({ nav }) {
               <div className="kv"><span className="k">Purpose</span><span className="v">{c.purpose}</span></div>
               <div className="kv"><span className="k">Scope</span><span className="v">{c.scope}</span></div>
               <div className="kv"><span className="k">{left ? 'Ends' : 'Ended'}</span><span className="v">{window.saStamp(ends)}</span></div>
-              <div className="kv"><span className="k">Your access</span><span className="v"><I name="lock-fill" style={{ fontSize: 11, marginRight: 5 }} aria-hidden="true" />No record access</span></div>
+              <div className="kv"><span className="k">Your access</span><span className="v"><I name="lock" style={{ fontSize: 11, marginRight: 5 }} aria-hidden="true" />No record access</span></div>
             </div>
             <div style={{ marginTop: 12 }}>
               {left
@@ -306,7 +213,7 @@ function ScreenInsurance({ nav }) {
         </section>
         <SectionLabel>Coverage</SectionLabel>
         <MList style={{ marginBottom: 16 }}>
-          <MRow icon="hospital-fill" iconTone="blue" title="Network" sub="Cashless: Lakeside · Hilltop · Maple" chev={false} />
+          <MRow icon="hospital" iconTone="blue" title="Network" sub="Cashless: Lakeside · Hilltop · Maple" chev={false} />
           <MRow icon="capsule" iconTone="purple" title="Rx coverage" sub="Tier 1–3 covered" chev={false} />
         </MList>
         <SectionLabel>Claims</SectionLabel>
@@ -396,11 +303,11 @@ function ScreenPrivacy({ nav }) {
 
         <SectionLabel>Your data</SectionLabel>
         <MList style={{ marginBottom: 16 }}>
-          <MRow icon="person-check-fill" iconTone="purple" title="Your data rights" sub="See, correct, erase, nominate, complain" onClick={() => nav.push('dataRights')} />
+          <MRow icon="person-check" iconTone="purple" title="Your data rights" sub="See, correct, erase, nominate, complain" onClick={() => nav.push('dataRights')} />
           <MRow leading={<Obj src="assets/obj/file-cabinet.webp" size={38} />} title="Access log" sub="Who viewed your records" onClick={() => nav.push('accessLog')} />
           <MRow leading={<Obj src="assets/obj/pdf.webp" size={38} />} title="Export all data" sub="FHIR R4 + PDF" onClick={() => nav.toast('Preparing export — we’ll notify you when it’s ready', 'box-arrow-down')} />
           <MRow leading={<Obj src="assets/obj/key.webp" size={38} />} title="Revoke all shared access" sub="Every share and ABHA consent" onClick={() => setSheet('revoke')} />
-          <MRow icon="shield-lock-fill" iconTone="green" title="Security & compliance" onClick={() => nav.push('compliance')} />
+          <MRow icon="shield-lock" iconTone="green" title="Security & compliance" onClick={() => nav.push('compliance')} />
         </MList>
         <MButton variant="secondary" block icon="box-arrow-right" onClick={() => setSheet('signout')}>Sign out from all devices</MButton>
         <div className="spacer-12" />
@@ -408,8 +315,8 @@ function ScreenPrivacy({ nav }) {
       </div>
 
       {sheet === 'revoke' && (
-        <ConfirmSheet title="Revoke all shared access?" sub="Every share and ABHA consent ends now." confirmLabel="Revoke all" icon="shield-slash-fill"
-          onClose={() => setSheet(null)} onConfirm={() => { setSheet(null); nav.toast('All shares and consents revoked', 'shield-slash-fill', { label: 'Receipt', go: ['accessLog', {}] }); }}>
+        <ConfirmSheet title="Revoke all shared access?" sub="Every share and ABHA consent ends now." confirmLabel="Revoke all" icon="shield-slash"
+          onClose={() => setSheet(null)} onConfirm={() => { setSheet(null); nav.toast('All shares and consents revoked', 'shield-slash', { label: 'Receipt', go: ['accessLog', {}] }); }}>
           <MBanner tone="warn">Can’t recall what was already viewed or saved. Upcoming consults may need a new share.</MBanner>
           <div className="spacer-12" />
         </ConfirmSheet>

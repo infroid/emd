@@ -1,5 +1,5 @@
-// prejoin.jsx — Pre-join check for video consultations.
-//   Fail-closed by design: camera, microphone and recording are OFF on every
+// prejoin.jsx: the check before a video visit.
+//   Safe by default: camera, microphone and recording are OFF on every
 //   fresh pre-join. Nothing is captured until the patient joins, and every
 //   exit path (Cancel / Escape / backdrop / denial / failure / unmount) stops
 //   whatever was acquired. Recording consent is collected separately from
@@ -24,30 +24,13 @@ const PjMedia = {
 };
 const pjOffline = () => PjMedia.env.offline || (window.NetSim && window.NetSim.forced) || navigator.onLine === false;
 
-// Row: persistent label + truthful On/Off word (never colour alone) + switch.
-function PjControl({ icon, tone, title, state, note, noteTone, on, onChange, label, id, innerRef, busy }) {
-  return (
-    <div className="m-list-row" style={{ alignItems: 'flex-start', height: 'auto' }}>
-      <span className={`ico tone-${tone}`} style={{ marginTop: 2 }}><I name={icon} /></span>
-      <div className="meta" style={{ minWidth: 0, overflow: 'visible' }}>
-        <p className="t">{title}</p>
-        <p className="s" id={id} style={{ display: 'block', whiteSpace: 'normal', overflow: 'visible', textOverflow: 'clip', WebkitLineClamp: 'unset', lineHeight: 1.45, textWrap: 'pretty', ...(noteTone === 'warn' ? { color: 'var(--warn-fg)', fontWeight: 600 } : null) }}>
-          <strong style={{ color: 'var(--fg-1)' }}>{state}</strong>{note ? ' · ' + note : ''}
-        </p>
-      </div>
-      <MSwitch on={on} onChange={onChange} label={label} describedBy={id} innerRef={innerRef} busy={busy} />
-    </div>
-  );
-}
-
-function PreJoinSheet({ doctor, appt, patient = 'Aarav Patel', onCancel, onJoin }) {
+function PreJoinSheet({ doctor, appt, onCancel, onJoin }) {
   const box = usePjRef(null), scrim = usePjRef(null), opener = usePjRef(document.activeElement);
   useSheetMotion(box, scrim);
   const [cam, setCam] = usePjState(false);
   const [mic, setMic] = usePjState(false);
   const [rec, setRec] = usePjState(false);
   const [busy, setBusy] = usePjState('');
-  const [tried, setTried] = usePjState({ camera: false, mic: false });
   const [offline, setOffline] = usePjState(pjOffline());
   const [checking, setChecking] = usePjState(false);
   const [env, setEnv] = usePjState({ ...PjMedia.env });
@@ -88,7 +71,7 @@ function PreJoinSheet({ doctor, appt, patient = 'Aarav Patel', onCancel, onJoin 
     const isCam = kind === 'camera';
     const set = isCam ? setCam : setMic;
     if (!next) { PjMedia.release(kind); set(false); return; }
-    setBusy(kind); setTried(t => ({ ...t, [kind]: true }));
+    setBusy(kind);
     setTimeout(() => {
       setBusy('');
       if (!PjMedia.acquire(kind)) { set(false); return; }   // stays off; guidance is derived below
@@ -101,118 +84,37 @@ function PreJoinSheet({ doctor, appt, patient = 'Aarav Patel', onCancel, onJoin 
     setTimeout(() => { setChecking(false); setOffline(pjOffline()); }, 700);
   };
 
-  // Every message below is derived from current state only — nothing can go stale.
-  const camState = env.camBlocked ? 'blocked' : busy === 'camera' ? 'asking' : cam ? 'on' : 'off';
-  const micState = env.micMissing ? 'missing' : busy === 'mic' ? 'asking' : mic ? 'on' : 'off';
-  const camNote = camState === 'blocked' ? (tried.camera ? 'Permission denied. Allow camera for this app in your browser settings, then turn it on again.' : 'Blocked for this app in your browser settings. Allow camera access to turn it on.')
-    : camState === 'asking' ? 'Requesting permission…' : camState === 'on' ? 'Sharing video with your clinician' : 'Off by default';
-  const micNote = micState === 'missing' ? 'No microphone detected. Connect or enable one, then turn the mic on again.'
-    : micState === 'asking' ? 'Requesting permission…' : micState === 'on' ? 'Your clinician can hear you' : 'Off by default';
-  const statusMsg = checking ? 'Rechecking your connection…'
-    : offline ? 'Offline — Join is unavailable until your connection returns.'
-    : busy ? `Requesting ${busy === 'camera' ? 'camera' : 'microphone'} permission…`
-    : (camState === 'blocked' || micState === 'missing')
-      ? `${camState === 'blocked' ? 'Camera blocked in browser settings. ' : ''}${micState === 'missing' ? 'No microphone detected. ' : ''}That control stays off — you can still join.`
-    : `Ready to join ${cam && mic ? 'with camera and mic on' : cam ? 'with camera on, mic off' : mic ? 'with mic on, camera off' : 'with camera and mic off'}. ${rec ? 'Recording consent given — nothing records until the call connects.' : 'Not recording.'}`;
-
-  const cta = offline ? 'Join unavailable — offline'
-    : (!cam && !mic) ? 'Join without camera or mic'
-    : !cam ? 'Join without camera'
-    : !mic ? 'Join muted' : 'Join with camera and mic';
-
+  // Every message is derived from the current state only, so nothing can go stale.
+  const camNote = env.camBlocked ? 'Blocked. Allow the camera in your browser settings' : busy === 'camera' ? 'Asking for permission…' : cam ? 'On' : 'Off';
+  const micNote = env.micMissing ? 'No microphone found. Connect one' : busy === 'mic' ? 'Asking for permission…' : mic ? 'On' : 'Off';
+  const cta = offline ? 'Waiting for connection' : cam && mic ? 'Join with camera and mic' : cam ? 'Join muted' : mic ? 'Join without camera' : 'Join without camera or mic';
   const join = () => { if (!offline) onJoin({ cam, mic, recording: rec }); };
-
-  const when = appt ? `${appt.when}, ${appt.time}` : 'Now';
-  const chip = (on, label, key) => (
-    <button key={key} type="button" role="switch" aria-checked={on} className={`m-chip btg-switch ${on ? 'active' : ''}`}
-      style={{ fontSize: 11.5 }} onClick={() => setSim({ [key]: !on })}>{label}</button>
+  const row = (icon, title, note, tone, on, set, kind) => (
+    <MRow icon={icon} title={title} sub={note} tone={tone} end={<MSwitch on={on} onChange={set} label={title} busy={busy === kind} />} />
   );
-  const ready = (ok, text, warnText) => (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, color: ok ? 'var(--fg-2)' : 'var(--warn-fg)', fontWeight: ok ? 500 : 600 }}>
-      <I name={ok ? 'check-circle-fill' : 'exclamation-triangle-fill'} style={{ fontSize: 12 }} />{ok ? text : warnText}
-    </span>
-  );
+  const sims = [['camBlocked', 'Camera blocked'], ['micMissing', 'No microphone'], ['offline', 'Offline']];
 
   return (
-    <React.Fragment>
+    <>
       <div className="sheet-scrim" ref={scrim} onClick={onCancel} />
-      <div className="sheet" ref={box} role="dialog" aria-modal="true" aria-labelledby="pj-title" aria-describedby="pj-sub" tabIndex={-1} style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        <div className="handle" style={{ flexShrink: 0 }} />
-        <h3 id="pj-title">Pre-join check</h3>
-        <p id="pj-sub">Camera, mic and recording start off. Nothing is captured until you join.</p>
-
-        <div className="sheet-body" style={{ flex: '0 1 auto', minHeight: 0, overflowY: 'auto', margin: '-8px -20px 0', padding: '8px 20px 16px', scrollbarWidth: 'none' }}>
-          <div className="card-soft" style={{ marginBottom: 12 }}>
-            <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-              <Avatar tone={doctor.tone} size={44} radius={14}>{doctor.initials}</Avatar>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, margin: 0, color: 'var(--fg-1)' }}>{doctor.name}</p>
-                <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{doctor.spec} · Video consultation</p>
-              </div>
-              <MStatus tone="blue" dot={false}><I name="camera-video-fill" />Video</MStatus>
-            </div>
-            <div className="m-menu-sep" style={{ margin: '12px 0 10px' }} />
-            <div style={{ display: 'grid', gap: 4 }}>
-              <p style={{ fontSize: 12.5, color: 'var(--fg-2)', margin: 0 }}>Patient · <strong style={{ color: 'var(--fg-1)' }}>{patient}</strong></p>
-              <p style={{ fontSize: 12.5, color: 'var(--fg-2)', margin: 0 }}>When · <strong style={{ color: 'var(--fg-1)' }}>{when}</strong></p>
-            </div>
-          </div>
-
-          <div className="card-soft" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 14px', marginBottom: 12, alignItems: 'center' }}>
-            {ready(!offline, 'Service reachable', 'Offline — service unreachable')}
-            {ready(!env.camBlocked, 'Camera available', 'Camera blocked')}
-            {ready(!env.micMissing, 'Mic available', 'No microphone')}
-            {offline && (
-              <div style={{ flexBasis: '100%', marginTop: 4 }}>
-                <MButton variant="secondary" icon="arrow-repeat" onClick={retry}>{checking ? 'Checking…' : 'Retry connection'}</MButton>
-              </div>
-            )}
-          </div>
-
-          <div className={`cam-well ${cam ? 'night on' : ''}`} style={{ height: 92, marginBottom: 8 }}>
-            <I name={cam ? 'person-fill' : 'camera-video-off-fill'} style={{ fontSize: 20, opacity: .85 }} />
-            <p style={{ margin: 0, fontSize: 12.5, fontWeight: 600 }}>{cam ? 'Camera on · local preview' : 'Camera off — no video is being captured'}</p>
-          </div>
-          <MList style={{ marginBottom: 12 }}>
-            <PjControl icon="camera-video-fill" tone="blue" title="Camera" id="pj-cam-note"
-              state={cam ? 'On' : 'Off'} note={camNote}
-              noteTone={camState === 'blocked' ? 'warn' : undefined} busy={busy === 'camera'}
-              on={cam} onChange={(v) => ask('camera', v)} label="Camera" />
-            <PjControl icon="mic-fill" tone="purple" title="Microphone" id="pj-mic-note"
-              state={mic ? 'On' : 'Off'} note={micNote}
-              noteTone={micState === 'missing' ? 'warn' : undefined} busy={busy === 'mic'}
-              on={mic} onChange={(v) => ask('mic', v)} label="Microphone" />
-          </MList>
-
-          <SectionLabel>Recording (optional)</SectionLabel>
-          <MList style={{ marginBottom: 8 }}>
-            <PjControl icon="record-circle" tone="red" title="Record this consultation" id="pj-rec-note"
-              state={rec ? 'Consent given' : 'Off'}
-              note={rec ? 'Recording can start once connected' : 'Separate from joining — you can decline'}
-              on={rec} onChange={setRec}
-              label="Consent to record this consultation" />
-          </MList>
-          <p className="muted" style={{ fontSize: 12, margin: '0 2px 14px', lineHeight: 1.5 }}>Optional. Decline or withdraw any time — the consult still goes ahead.</p>
-
+      <div className="sheet" ref={box} role="dialog" aria-modal="true" aria-labelledby="pj-title" aria-describedby="pj-sub" tabIndex={-1}>
+        <div className="handle" />
+        <h3 id="pj-title">Ready to join?</h3>
+        <p id="pj-sub">{doctor.name}, {appt ? `${appt.when}, ${appt.time}` : 'now'}. Everything is off until you turn it on.</p>
+        <div className="body long">
+          {offline && <StateLine icon="cloud-slash" tone="warn" act={checking ? 'Checking…' : 'Try again'} onAct={retry} busy={checking}>You are offline</StateLine>}
+          {row('camera-video', 'Camera', camNote, env.camBlocked && 'warn', cam, (v) => ask('camera', v), 'camera')}
+          {row('mic', 'Microphone', micNote, env.micMissing && 'warn', mic, (v) => ask('mic', v), 'mic')}
+          {row('record-circle', 'Recording', rec ? 'You agreed. It starts once connected' : 'Optional. The visit goes ahead either way', '', rec, setRec)}
           <ProtoBox>
-            <p className="muted" style={{ fontSize: 12, margin: '4px 0 10px', lineHeight: 1.5 }}>No real device or network is used. Simulate a state:</p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {chip(env.camBlocked, 'Camera blocked', 'camBlocked')}
-              {chip(env.micMissing, 'No microphone', 'micMissing')}
-              {chip(env.offline, 'Offline', 'offline')}
-            </div>
+            <Pills label="Simulate" options={sims.map(([value, label]) => ({ value, label }))} value={sims.map(([k]) => k).filter(k => env[k])} onChange={(k) => setSim({ [k]: !env[k] })} />
           </ProtoBox>
         </div>
-
-        <p aria-live="polite" role="status" style={{ minHeight: 16, flexShrink: 0, fontSize: 12, margin: '8px 2px 12px', color: 'var(--fg-muted)', lineHeight: 1.4 }}>{statusMsg}</p>
-
-        <MButton variant="primary" block icon={cam ? 'camera-video-fill' : 'camera-video-off-fill'} onClick={join}
-          disabled={offline}>{cta}</MButton>
-        <div className="spacer-8" />
-        <MButton variant="ghost" block onClick={onCancel}>Cancel</MButton>
+        <MButton block onClick={join} disabled={offline}>{cta}</MButton>
+        <MButton variant="quiet" block onClick={onCancel}>Not now</MButton>
       </div>
-    </React.Fragment>
+    </>
   );
 }
 
-Object.assign(window, { PjMedia, pjOffline, PreJoinSheet, PjControl });
+Object.assign(window, { PjMedia, pjOffline, PreJoinSheet });
