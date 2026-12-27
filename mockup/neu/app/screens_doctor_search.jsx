@@ -91,7 +91,7 @@ const openDoc = (nav, d) => nav.push('docProfile', { id: d.id, gen: String(d.id)
 
 // One doctor in a list: who, when, how much. Everything else is on their page
 function DocRow({ d, nav, spec }) {
-  const when = d.nextSlot.replace(',', '').replace('Tomorrow', 'Sat');   // the demo's today is Friday
+  const when = d.nextSlot.replace(',', '').replace('Tomorrow', 'Sat').replace(/ ([AP]M)/, '\u00a0$1');   // the demo's today is Friday
   return <MRow lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={!isReal(d) ? 'Not verified yet' : spec ? `${SHORT_SPEC[d.specKey] || d.specKey}, ${when.replace('Today', 'today')}` : when} tone={isReal(d) ? '' : 'warn'} value={`₹${d.feeVideo}`} onClick={() => openDoc(nav, d)} />;
 }
 

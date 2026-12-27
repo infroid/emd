@@ -63,7 +63,7 @@ function ScreenVitalDetail({ nav, params }) {
 function ScreenVitals({ nav }) {
   const { VITALS, vitalNow } = window.DB, [log, setLog] = useState(false);
   const all = Object.keys(VITALS).map(vitalNow), off = all.filter(v => v.off), hero = off[0], open = (v) => nav.push('vitalDetail', { metric: v.key });
-  const row = (v) => <MRow key={v.key} icon={v.icon} title={v.name} sub={v.words || (v.band ? 'In your target' : `Goal ${v.target}`)} tone={v.words ? 'warn' : ''} value={v.current} unit={v.unit} onClick={() => open(v)} />;
+  const row = (v) => <MRow key={v.key} icon={v.icon} title={v.name} sub={v.words || (v.band ? 'In your target' : `Goal ${v.target.replace(' steps', '')}`)} tone={v.words ? 'warn' : ''} value={v.current} unit={v.unit} onClick={() => open(v)} />;
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Vitals" trailing={<MIconBtn icon="plus-lg" ariaLabel="Log a reading" onClick={() => setLog(true)} />} />

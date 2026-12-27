@@ -72,7 +72,7 @@ p .link, .note .link { min-width: 0; font-size: inherit; text-decoration: underl
 .slab + .slab { margin-top: 24px; }
 .slab.violet, .slab.red { color: var(--on); padding: 24px; background: linear-gradient(150deg, var(--action-hi), var(--action) 48%, var(--action-lo)); --muted: rgba(255, 255, 255, .94); }
 .slab.red { background: linear-gradient(150deg, #DB3B52, #C9213A 48%, var(--red-lo)); }
-.row { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 68px; padding: 10px 0; border: 0; background: none; text-align: left; --deep: 3px; }
+.row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 10px 0; border: 0; background: none; text-align: left; --deep: 3px; }
 button.row { cursor: pointer; width: calc(100% + 24px); margin: 0 -12px; padding: 10px 12px; border-radius: 24px; }
 button.row:active { --dent: 1; background: var(--well); }
 .row > .ic { width: 26px; font-size: 21px; color: var(--muted); }
@@ -83,7 +83,8 @@ button.row:active { --dent: 1; background: var(--well); }
 .row .s.warn { color: var(--amber-text); } .row .s.bad { color: var(--red-text); }
 .row .v { flex-shrink: 0; max-width: 60%; text-align: right; font-weight: 700; letter-spacing: -.015em; }
 .row .v small { margin-left: 3px; font-size: var(--t-small); font-weight: 500; letter-spacing: 0; color: var(--muted); }
-.row .chev { width: 14px; font-size: 14px; color: var(--faint); }
+.row .chev { width: 14px; margin-left: -4px; font-size: 14px; color: var(--faint); }
+.row > .av { width: 42px; height: 42px; }
 .slab > .btn { margin: 8px 0 12px; }
 .pair { display: flex; align-items: center; gap: 12px; } .pair > .row { flex: 1; min-width: 0; width: auto; }
 .row.picked .t { color: var(--action-text); }
