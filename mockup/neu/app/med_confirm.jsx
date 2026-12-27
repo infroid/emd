@@ -23,6 +23,14 @@ function medAdmin(rx) {
   };
 }
 
+// Scrolls only the screen's own scroller. scrollIntoView would also shift the phone's clipped frame.
+function scrollToPart(el) {
+  const s = el && el.closest('.scroll');
+  if (!s) return;
+  const a = s.getBoundingClientRect(), b = el.getBoundingClientRect(), k = a.width / s.offsetWidth || 1;
+  s.scrollTop += (b.top - a.top) / k - Math.max(20, (s.clientHeight - b.height / k) / 2);
+}
+
 const nowHHMM = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 
 const MC_LABEL = { taken: 'Confirm taken', dose: 'Confirm dose', substitution: 'Confirm substitution' };
@@ -32,7 +40,7 @@ function McRow({ k, v, missing }) {
   return (
     <div className="kv">
       <span className="k">{k}</span>
-      <span className={`v ${missing ? 'mc-missing' : ''}`}>{missing ? 'Not recorded' : v}</span>
+      <span className="v">{missing ? <span className="mc-missing">Not recorded</span> : v}</span>
     </div>
   );
 }
@@ -84,7 +92,7 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
   };
 
   return (
-    <BottomSheet modal title={MC_TITLE[kind]} sub={isSub ? 'Nothing is ordered or changed until you confirm.' : 'Nothing is logged until you confirm.'} onClose={onClose}>
+    <BottomSheet title={MC_TITLE[kind]} sub={isSub ? 'Nothing is ordered or changed until you confirm.' : 'Nothing is logged until you confirm.'} onClose={onClose}>
       <div className="mc-body">
       <div className="card-soft mc-card">
         <McRow k="Patient" v={`${patient.name} · ${patient.self ? 'My vault' : patient.rel}`} />
@@ -104,7 +112,7 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
       </div>
 
       {isSub && (
-        <div className="mc-compare">
+        <div className="mc-compare" style={{ marginTop: 14 }}>
           <div className="mc-head"><span /><span>Current</span><span>Proposed</span></div>
           {[['Product', rx.name, gen.name || 'Not recorded', null],
             ['Strength', a.strength, proposed.strength, 'strength'],
@@ -151,4 +159,4 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
   );
 }
 
-Object.assign(window, { MedConfirmSheet, medAdmin });
+Object.assign(window, { MedConfirmSheet, medAdmin, scrollToPart });

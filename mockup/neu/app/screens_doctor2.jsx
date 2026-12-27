@@ -91,6 +91,12 @@ function ScreenPayment({ nav, params }) {
   // can never be charged twice; success fires at most once.
   const orderRef = React.useRef('EMD-' + (100000 + Math.floor(Math.random() * 899999)));
   const doneRef = React.useRef(false);
+  // The whole page changes between form, waiting and failed: keep the keyboard and screen reader on it.
+  const pageRef = React.useRef(null), firstRef = React.useRef(true);
+  useEffect(() => {
+    if (firstRef.current) { firstRef.current = false; return; }
+    if (pageRef.current) pageRef.current.focus({ preventScroll: true });
+  }, [pay]);
   useEffect(() => {
     if (pay !== 'paying') return;
     setSlow(false);
@@ -106,9 +112,9 @@ function ScreenPayment({ nav, params }) {
 
   if (pay === 'paying') {
     return (
-      <div className="scroll" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100%' }}>
+      <div className="scroll" ref={pageRef} tabIndex={-1} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100%', outline: 'none' }}>
         <div style={{ textAlign: 'center', width: '100%', maxWidth: 320 }} role="status" aria-busy="true">
-          <Ring value={72} size={110} stroke={9} color="var(--action)" track="var(--bg-3)"><I name="shield-lock-fill" style={{ fontSize: 30, color: 'var(--action-text)' }} /></Ring>
+          <div style={{ display: 'flex', justifyContent: 'center' }}><Ring value={72} size={110} stroke={9} color="var(--action)" track="var(--bg-3)"><I name="shield-lock-fill" style={{ fontSize: 30, color: 'var(--action-text)' }} /></Ring></div>
           <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: '20px 0 6px' }}>Confirming payment…</h3>
           <p className="muted" style={{ fontSize: 13 }}>₹{total.toLocaleString('en-IN')} · {PAY_METHODS.find(m => m.id === method).t} · ref {orderRef.current}</p>
           {slow && <p style={{ fontSize: 12.5, color: 'var(--warn-fg)', fontWeight: 600, margin: '12px 0 0', lineHeight: 1.45 }}><I name="hourglass-split" /> Taking longer than usual — waiting for the bank. If it stays pending, we confirm by SMS within 30 min; any debit without a booking auto-refunds in 3–5 days.</p>}
@@ -122,7 +128,7 @@ function ScreenPayment({ nav, params }) {
   return (
     <React.Fragment>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Review & pay" />
-      <div className="scroll">
+      <div className="scroll" ref={pageRef} tabIndex={-1} style={{ outline: 'none' }}>
         {pay === 'failed' && (
           <React.Fragment>
             <StateError icon="cloud-slash-fill" title="Payment didn't go through"
@@ -157,14 +163,14 @@ function ScreenPayment({ nav, params }) {
           <div className="kv"><span className="k">Consultation fee</span><span className="v">₹{fee.toLocaleString('en-IN')}</span></div>
           <div className="kv"><span className="k">Platform fee · incl. 18% GST</span><span className="v">₹{platform}</span></div>
           <div className="kv benefit"><span className="k">Sample Health OPD benefit</span><span className="v">− ₹{discount}</span></div>
-          <div className="kv" style={{ borderTop: '1px solid var(--border-1)', paddingTop: 10, marginTop: 4 }}>
+          <div className="kv">
             <span className="k" style={{ color: 'var(--fg-1)', fontWeight: 700 }}>Total</span>
             <span className="v" style={{ fontSize: 17, fontFamily: 'var(--font-display)', fontWeight: 800 }}>₹{total.toLocaleString('en-IN')}</span>
           </div>
         </div>
 
         <SectionLabel>Pay with</SectionLabel>
-        <div className="gl-pay" role="group" aria-label="Payment method" style={{ marginBottom: 14 }}>
+        <div className="gl-pay" role="group" aria-label="Payment method" style={{ marginBottom: 14, ...(mode === 'In person' ? { gridTemplateColumns: '1fr 1fr' } : null) }}>
           {PAY_METHODS.filter(m => m.id !== 'clinic' || mode === 'In person').map(m => (
             <button key={m.id} className="method-card pick" aria-pressed={method === m.id} onClick={() => setMethod(m.id)}>
               <span className={`ico tone-${m.tone} mc-ico`}><I name={m.icon} /></span>
@@ -206,11 +212,11 @@ function ScreenApptDetail({ nav, params }) {
     : [['geo-alt-fill', 'Arrive 10 minutes early for OPD desk'], ['qr-code-scan', 'Scan & Share your ABHA to skip forms'], ['credit-card-2-front-fill', 'Carry your insurance card']];
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Appointment" trailing={<MIconBtn icon="chat-dots-fill" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: 'rao' })} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Appointment" trailing={<MIconBtn icon="chat-dots-fill" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: doctor.id })} />} />
       <div className="scroll">
         <section className="gl-card" style={{ marginBottom: 12 }}>
           <div className="gl-appt" style={{ cursor: 'default' }}>
-            <span className="gl-date" style={{ width: 52, height: 58 }}><b>{a.when.split(',')[0].split(' ')[0].toUpperCase().slice(0, 3)}</b><span>{(a.when.match(/\d+/) || [''])[0]}</span><em>{(a.when.match(/[A-Z][a-z]{2}$/) || [''])[0]}</em></span>
+            <span className="gl-date" style={{ width: 52, height: 58 }}>{/^[A-Z]/.test(a.when) && <b>{a.when.slice(0, 3).toUpperCase()}</b>}<span>{(a.when.match(/\d+/) || [''])[0]}</span><em>{(a.when.match(/[A-Z][a-z]{2}$/) || [''])[0]}</em></span>
             <span style={{ flex: 1, minWidth: 0 }}>
               <span className="gl-num" style={{ fontSize: 20, display: 'block' }}>{a.time}<small>IST</small></span>
               <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, color: 'var(--fg-1)', marginTop: 4 }}>{a.doc}</span>
@@ -255,10 +261,10 @@ function ScreenApptDetail({ nav, params }) {
 
         <SectionLabel>Manage</SectionLabel>
         <GLaunch items={[
-          upcoming ? { icon: 'arrow-repeat', tone: 'amber', label: 'Move', aria: 'Reschedule', onClick: () => nav.push('booking', { id: 'rao' }) } : { icon: 'arrow-repeat', tone: 'green', label: 'Follow-up', onClick: () => nav.push('booking', { id: 'rao' }) },
+          upcoming ? { icon: 'arrow-repeat', tone: 'amber', label: 'Move', aria: 'Reschedule', onClick: () => nav.push('booking', { id: doctor.id }) } : { icon: 'arrow-repeat', tone: 'green', label: 'Follow-up', onClick: () => nav.push('booking', { id: doctor.id }) },
           upcoming ? { icon: 'x-circle', tone: 'red', label: 'Cancel', onClick: () => setCancelOpen(true) } : null,
           { icon: 'receipt', tone: 'gray', label: 'Invoice', onClick: () => nav.toast('Invoice saved to your vault', 'receipt') },
-          { icon: 'chat-dots-fill', tone: 'blue', label: 'Message', onClick: () => nav.push('chat', { id: 'rao' }) },
+          { icon: 'chat-dots-fill', tone: 'blue', label: 'Message', onClick: () => nav.push('chat', { id: doctor.id }) },
           { icon: 'headset', tone: 'purple', label: 'Help', onClick: () => nav.toast('Support chat opened — appointment #' + a.id, 'headset') },
         ]} cols={upcoming ? 5 : 4} />
         {upcoming && <p className="legal-foot">Free reschedule or cancel until 2 hours before · full refund</p>}

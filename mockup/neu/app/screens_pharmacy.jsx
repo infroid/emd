@@ -25,7 +25,7 @@ function ScreenPharmacy({ nav }) {
       <div className="scroll">
         {/* live order */}
         {live && (
-          <button className="card-soft tap" style={{ width: '100%', textAlign: 'left', border: '1.5px solid var(--emd-success)', marginBottom: 14 }} onClick={() => nav.push('orderTrack', { id: live.id })}>
+          <button className="card-soft tap" style={{ width: '100%', textAlign: 'left', marginBottom: 14 }} onClick={() => nav.push('orderTrack', { id: live.id })}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <span className="ico tone-green" style={{ width: 44, height: 44, borderRadius: 13, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, flexShrink: 0 }}><I name="truck-front-fill" /></span>
               <div style={{ flex: 1, minWidth: 0 }}>
@@ -34,11 +34,7 @@ function ScreenPharmacy({ nav }) {
               </div>
               <MStatus tone="green">Live</MStatus>
             </div>
-            <div style={{ display: 'flex', gap: 4, marginTop: 12 }}>
-              {live.steps.map((_, i) => (
-                <span key={i} style={{ flex: 1, height: 4, borderRadius: 4, background: i <= live.stage ? 'var(--emd-success)' : 'var(--bg-3)' }} />
-              ))}
-            </div>
+            <div style={{ marginTop: 13 }}><ScoreBar value={Math.round(Math.min(live.stage + 1, live.steps.length) / live.steps.length * 100)} color="var(--c-green)" /></div>
           </button>
         )}
 
@@ -124,7 +120,7 @@ function ScreenRefillCart({ nav, params }) {
             const pct = g ? Math.round((1 - g.price / priceFor(r.id)) * 100) : 0;
             return (
               <div key={r.id} className={`card-soft pick-card ${on ? 'on' : ''}`} style={{ padding: 0, overflow: 'hidden' }}>
-                <button style={{ display: 'flex', gap: 12, alignItems: 'center', width: '100%', textAlign: 'left', border: 0, background: 'transparent', padding: '13px 14px', cursor: 'pointer', font: 'inherit' }} onClick={() => toggle(r.id)}>
+                <button style={{ display: 'flex', gap: 12, alignItems: 'center', width: '100%', textAlign: 'left', border: 0, background: 'transparent', padding: '13px 14px', cursor: 'pointer', font: 'inherit', borderRadius: 18, outlineOffset: -6 }} aria-pressed={on} onClick={() => toggle(r.id)}>
                   <Obj src={medTypeImg(r.type)} size={40} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
@@ -143,8 +139,9 @@ function ScreenRefillCart({ nav, params }) {
                   </div>
                   <Tick on={on} square />
                 </button>
+                {isGen && <div className="m-menu-sep" style={{ margin: '0 14px' }} />}
                 {g && (
-                  <button ref={el => swapRefs.current[r.id] = el} onClick={() => isGen ? revertGen(r.id) : setSubFor(r)} aria-haspopup={isGen ? undefined : 'dialog'} style={{ width: '100%', border: 0, borderTop: '1px dashed var(--border-1)', background: isGen ? 'transparent' : 'var(--success-bg)', color: isGen ? 'var(--fg-muted)' : 'var(--success-fg)', fontWeight: 700, fontSize: 12, padding: '5px 14px', minHeight: 44, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 7, fontFamily: 'var(--font-body)' }}>
+                  <button ref={el => swapRefs.current[r.id] = el} onClick={() => isGen ? revertGen(r.id) : setSubFor(r)} aria-haspopup={isGen ? undefined : 'dialog'} style={{ width: '100%', border: 0, textAlign: 'left', borderRadius: '0 0 18px 18px', outlineOffset: -6, background: isGen ? 'transparent' : 'var(--success-bg)', color: isGen ? 'var(--fg-muted)' : 'var(--success-fg)', fontWeight: 700, fontSize: 12, padding: '5px 14px', minHeight: 44, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 7, fontFamily: 'var(--font-body)' }}>
                     <I name="arrow-repeat" style={{ fontSize: 13 }} />
                     {isGen ? `Back to ${r.name} · ${rupees(priceFor(r.id))}` : `Review swap to generic — ${g.name.split(' (')[0]} · save ${pct}%`}
                   </button>
@@ -181,15 +178,15 @@ function ScreenRefillCart({ nav, params }) {
             <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 17, color: 'var(--fg-1)' }}>{rupees(subtotal)}</span>
           </div>
           {saved > 0 && (
-            <div style={{ marginTop: 9, paddingTop: 9, borderTop: '1px solid var(--border-1)' }}>
-              <button onClick={() => setGenInfo(true)} style={{ border: 0, background: 'transparent', padding: 0, cursor: 'pointer', fontSize: 12, color: 'var(--success-fg)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-body)' }}>
+            <div style={{ marginBottom: -10 }}>
+              <div className="m-menu-sep" style={{ margin: '9px 0 0' }} />
+              <button onClick={() => setGenInfo(true)} aria-haspopup="dialog" style={{ border: 0, background: 'transparent', padding: 0, minHeight: 44, textAlign: 'left', cursor: 'pointer', fontSize: 12, color: 'var(--success-fg)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-body)' }}>
                 <I name="patch-check-fill" /> You save {rupees(saved)} with generics · how it works
               </button>
             </div>
           )}
         </div>
-        <MButton variant="primary" block iconRight="arrow-right" onClick={() => nav.push('pharmacyPick', { items: Array.from(picked), gens: gensArr, pharmacy: params && params.pharmacy })}
-          style={{ opacity: chosen.length ? 1 : .5, pointerEvents: chosen.length ? 'auto' : 'none' }}>
+        <MButton variant="primary" block iconRight="arrow-right" onClick={() => nav.push('pharmacyPick', { items: Array.from(picked), gens: gensArr, pharmacy: params && params.pharmacy })} disabled={!chosen.length}>
           Choose pharmacy · {rupees(subtotal)}
         </MButton>
       </div>
@@ -332,6 +329,13 @@ function ScreenPharmacyCheckout({ nav, params }) {
       else later(succeed, 2400);
     }, 1100);
   };
+  // A failed attempt brings its reason and the retry button back into view.
+  const failRef = useRef(null), payRef = useRef(null);
+  useEffect(() => {
+    if (phase !== 'failed') return;
+    if (payRef.current) payRef.current.focus({ preventScroll: true });
+    scrollToPart(failRef.current);
+  }, [phase, failWhy]);
   const pickMethod = (id) => { setMethod(id); if (phase === 'failed') { setPhase('idle'); setFailWhy(null); } };
 
   if (phase === 'placing' || phase === 'pending') {
@@ -339,7 +343,9 @@ function ScreenPharmacyCheckout({ nav, params }) {
     return (
       <div className="scroll" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100%' }} aria-live="polite">
         <div style={{ textAlign: 'center', maxWidth: 280 }}>
-          <Ring value={72} size={110} stroke={9} color={phase === 'pending' ? 'var(--emd-warning)' : 'var(--emd-success)'} track="var(--bg-3)"><I name={phase === 'pending' ? (method === 'upi' ? 'phone-fill' : 'credit-card-2-front-fill') : 'bag-check-fill'} style={{ fontSize: 30, color: phase === 'pending' ? 'var(--emd-warning)' : 'var(--emd-success)' }} /></Ring>
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <Ring value={72} size={110} stroke={9} color={phase === 'pending' ? 'var(--c-amber)' : 'var(--c-green)'} track="var(--bg-3)"><I name={phase === 'pending' ? (method === 'upi' ? 'phone-fill' : 'credit-card-2-front-fill') : 'bag-check-fill'} style={{ fontSize: 30, color: phase === 'pending' ? 'var(--warn-fg)' : 'var(--success-fg)' }} /></Ring>
+          </div>
           <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: '20px 0 6px' }}>{phase === 'placing' ? 'Placing your order…' : pendingUpi ? 'Approve in your UPI app' : 'Authorising your card…'}</h3>
           <p className="muted" style={{ fontSize: 13, margin: 0 }}>{rupees(total)} · {ph.name}</p>
           {phase === 'pending' && <p className="muted" style={{ fontSize: 11.5, margin: '14px 0 0', lineHeight: 1.5 }}>Ref {orderRef} — stay here, we’ll confirm automatically. Retries reuse this reference, so you can never be charged twice.</p>}
@@ -381,7 +387,7 @@ function ScreenPharmacyCheckout({ nav, params }) {
         <SectionLabel>Items · {ph.name}</SectionLabel>
         <div className="card-soft" style={{ padding: 0, overflow: 'hidden', marginBottom: 14 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px 4px 14px' }}>
-            <button onClick={() => setItemsOpen(o => !o)} aria-expanded={itemsOpen} style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 11, border: 0, background: 'transparent', textAlign: 'left', cursor: 'pointer', padding: '9px 0', minHeight: 52, font: 'inherit' }}>
+            <button onClick={() => setItemsOpen(o => !o)} aria-expanded={itemsOpen} style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 11, border: 0, background: 'transparent', textAlign: 'left', cursor: 'pointer', padding: '9px 0', minHeight: 52, font: 'inherit', borderRadius: 12, outlineOffset: -2 }}>
               <Obj src="assets/obj/capsule.webp" size={32} />
               <span style={{ flex: 1, minWidth: 0 }}>
                 <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, color: 'var(--fg-1)' }}>{meds.length} medicine{meds.length === 1 ? '' : 's'} · reviewed in cart</span>
@@ -394,7 +400,9 @@ function ScreenPharmacyCheckout({ nav, params }) {
           {itemsOpen && meds.map(r => {
             const g = gens.indexOf(r.id) >= 0 && genFor(r.id);
             return (
-              <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '11px 14px', borderTop: '1px solid var(--border-1)' }}>
+              <React.Fragment key={r.id}>
+              <div className="m-menu-sep" style={{ margin: '0 14px' }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '11px 14px' }}>
                 <Obj src={medTypeImg(r.type)} size={32} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 13.5, margin: 0, color: 'var(--fg-1)' }}>{g ? g.name : `${r.name} ${r.dose}`}</p>
@@ -402,6 +410,7 @@ function ScreenPharmacyCheckout({ nav, params }) {
                 </div>
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 13.5, color: 'var(--fg-1)', flexShrink: 0 }}>{rupees((g ? g.price : priceFor(r.id)) * ph.priceFactor)}</span>
               </div>
+              </React.Fragment>
             );
           })}
         </div>
@@ -418,7 +427,7 @@ function ScreenPharmacyCheckout({ nav, params }) {
           <div className="kv"><span className="k">Items</span><span className="v">{rupees(subtotal)}</span></div>
           <div className="kv"><span className="k">Delivery</span><span className="v">{deliveryFee === 0 ? 'Free' : rupees(deliveryFee)}</span></div>
           <div className="kv benefit"><span className="k">Sample Health Rx benefit (10%)</span><span className="v">− {rupees(discount)}</span></div>
-          <div className="kv" style={{ borderTop: '1px solid var(--border-1)', paddingTop: 10, marginTop: 4 }}>
+          <div className="kv" style={{ paddingTop: 12 }}>
             <span className="k" style={{ color: 'var(--fg-1)', fontWeight: 700 }}>Total</span>
             <span className="v" style={{ fontSize: 17, fontFamily: 'var(--font-display)', fontWeight: 800 }}>{rupees(total)}</span>
           </div>
@@ -436,16 +445,16 @@ function ScreenPharmacyCheckout({ nav, params }) {
         </div>
 
         {phase === 'failed' && (
-          <React.Fragment>
+          <div role="alert" ref={failRef}>
             <MBanner tone="error" title={failWhy === 'offline' ? 'You’re offline — nothing was placed' : 'Payment not completed'}>
               {failWhy === 'offline'
                 ? 'No order was created and nothing was charged. Reconnect and retry — the same order is sent once.'
                 : `The UPI request wasn’t approved in time. Nothing was charged and no order was created. Retry reuses ref ${orderRef} — it can never charge you twice — or pick another payment method above.`}
             </MBanner>
             <div className="spacer-12" />
-          </React.Fragment>
+          </div>
         )}
-        <MButton variant="primary" block icon={phase === 'failed' ? 'arrow-repeat' : 'bag-check-fill'} onClick={startPay}>
+        <MButton variant="primary" block innerRef={payRef} icon={phase === 'failed' ? 'arrow-repeat' : 'bag-check-fill'} onClick={startPay}>
           {phase === 'failed' ? `Retry · ${rupees(total)}` : method === 'cod' ? `Place order · ${rupees(total)} on delivery` : `Pay ${rupees(total)} & place order`}
         </MButton>
         <div className="card-soft" style={{ marginTop: 14 }}>
@@ -508,9 +517,16 @@ function ScreenOrderTrack({ nav, params }) {
         items: params.items || [], steps: [['Order placed', 'Just now'], ['Prescription verified', '~5 min'], ['Packed at store', '—'], ['Out for delivery', '—'], ['Delivered', '—']] }
     : (ORDERS.find(x => x.id === (params && params.id)) || ORDERS[0]);
   const delivered = o.stage >= o.steps.length;
+  // A new order has no checkout to go back to: leave for the screen the cart was opened from.
+  const back = () => {
+    const keys = nav.stackKeys(), cart = keys.lastIndexOf('refillCart');
+    if (!(params && params.fresh)) nav.pop();
+    else if (cart > 0) nav.popTo(keys[cart - 1]);
+    else nav.reset('home');
+  };
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Track order" trailing={<MIconBtn icon="question-circle" onClick={() => nav.push('supportChat', { topic: 'Pharmacy order' })} />} />
+      <MHeader leading={<MBack onClick={back} />} title="Track order" trailing={<MIconBtn icon="question-circle" ariaLabel="Get help" onClick={() => nav.push('supportChat', { topic: 'Pharmacy order' })} />} />
       <div className="scroll">
         <div className="card-soft" style={{ marginBottom: 12 }}>
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
@@ -528,7 +544,7 @@ function ScreenOrderTrack({ nav, params }) {
           <div className="method-card" style={{ cursor: 'default', marginBottom: 12 }}>
             <Avatar tone="blue" size={42} radius={13}>{o.partner.split(' ').map(w => w[0]).join('').slice(0, 2)}</Avatar>
             <div style={{ flex: 1, minWidth: 0 }}><p className="mc-t">{o.partner}</p><p className="mc-s">{o.vehicle} · OTP <strong style={{ color: 'var(--fg-1)' }}>{o.otp}</strong></p></div>
-            <MIconBtn icon="telephone-fill" variant="solid" onClick={() => nav.toast(`Calling ${o.partner.split(' ')[0]}…`, 'telephone-fill')} />
+            <MIconBtn icon="telephone-fill" variant="solid" ariaLabel={`Call ${o.partner}`} onClick={() => nav.toast(`Calling ${o.partner.split(' ')[0]}…`, 'telephone-fill')} />
           </div>
         )}
 

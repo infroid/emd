@@ -113,7 +113,7 @@ function DocResultCard({ d, onClick }) {
   const ok = d.verified && d.reg;
   return (
     <article className="dr-card dr-dense">
-      <button type="button" className="dr-hit" onClick={onClick}
+      <button type="button" className="dr-hit" style={{ borderRadius: 'inherit', outlineOffset: -3 }} onClick={onClick}
         aria-label={`${d.name}, ${d.spec}, ${d.qual}. Rating ${d.rating}. ${ok ? 'Registration ' + d.reg + ' verified' : 'Registration not verified'}. Next ${d.nextSlot}, ${d.online ? 'online' : 'in clinic'}. Fee ₹${d.feeVideo}`}>
         <Avatar tone={d.tone} size={46} radius={14}>{d.initials}</Avatar>
         <span className="dr-id">
@@ -216,7 +216,7 @@ function DocFilterSheet({ applied, onApply, onClose }) {
   const n = useDsMemo(() => applyFilters(baseList(draft), draft).length, [draft]);
   const active = countActive(draft) + (draft.spec ? 1 : 0);
   return (
-    <BottomSheet modal title="Filters & sort" sub={active ? `${active} filter${active === 1 ? '' : 's'} selected` : 'No filters selected'} onClose={onClose}>
+    <BottomSheet title="Filters & sort" sub={active ? `${active} filter${active === 1 ? '' : 's'} selected` : 'No filters selected'} onClose={onClose}>
       <button className="dsf-close" onClick={onClose} aria-label="Close filters"><I name="x-lg" /></button>
       <div className="dsf-body"><FilterBlock f={draft} setF={setDraft} showSpec /></div>
       <div className="dsf-foot">
@@ -271,7 +271,7 @@ function ScreenDoctors({ nav }) {
 
   return (
     <React.Fragment>
-      <MLargeHead greeting="Consult" title="Find a doctor" trailing={<MIconBtn icon="calendar-check" obj="assets/obj/calendar.webp" onClick={() => nav.push('appointments')} />} />
+      <MLargeHead greeting="Consult" title="Find a doctor" trailing={<MIconBtn icon="calendar-check" obj="assets/obj/calendar.webp" ariaLabel="Appointments" onClick={() => nav.push('appointments')} />} />
       <div className="scroll lh">
         <PatientChip nav={nav} style={{ marginBottom: 12 }} />
         {/* Recommended — compact strip, one at a time, auto-rotating */}
@@ -384,14 +384,14 @@ function ScreenDocResults({ nav, params }) {
         trailing={<MIconBtn icon="sliders2" onClick={() => setSheet(true)} ariaLabel="Filters" />} />
       <div className="scroll">
         <div className="ds-results-bar">
-          <span className="ds-count">{results.length} doctor{results.length === 1 ? '' : 's'}</span>
+          <span className="ds-count">{phase === 'ready' || phase === 'cached' ? `${results.length} doctor${results.length === 1 ? '' : 's'}` : ''}</span>
           <button className="ds-sortbtn" onClick={() => setSheet(true)}><I name="arrow-down-up" />{sorts[f.sort]}</button>
         </div>
 
         {chips.length > 0 && (
           <div className="ds-chiprow">
             {chips.map(([key, label]) =>
-              <button key={key} className="ds-fchip" onClick={() => clearChip(key)}>{label}<I name="x" /></button>)}
+              <button key={key} className="ds-fchip" aria-label={`Remove filter: ${label}`} onClick={() => clearChip(key)}>{label}<I name="x" /></button>)}
           </div>
         )}
 

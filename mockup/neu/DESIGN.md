@@ -10,7 +10,7 @@ folder. Add `?s=rx` for one screen, `?t=dark` for dark, `?still` to switch motio
 
 | File | Holds |
 |---|---|
-| `app/tokens.css` | The palette, light and dark. No colour is written anywhere else |
+| `app/tokens.css` | The palette, light and dark. Other files write no colour, only plain white or black and see-through light and shade |
 | `app/neu.css` | The relief recipe, phone, bars, sheets, switches, grooves |
 | `app/surfaces.css` | Which part is raised and which is pressed in |
 | `app/layout.css`, `app/clinic.css` | Position and size only |
@@ -31,6 +31,7 @@ Four numbers describe any part. The recipe turns them into light and shade.
 
 - Raised: buttons, cards, bars. Pressed in: fields, tracks, wells, chosen options.
 - A touch moves `--up` to 0 and `--dent` to 1. It does not swap two looks.
+- Sheets take the focus, close with Escape and give the focus back. The page behind stays still.
 - A new class that needs relief is added to the selector list at the top of `neu.css`.
 
 ## Colour

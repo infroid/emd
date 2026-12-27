@@ -19,8 +19,8 @@ function ScreenAbhaDependents({ nav }) {
         <div className="spacer-16" />
         <SectionLabel>{tr('Managed by you', 'आपके द्वारा प्रबंधित')}</SectionLabel>
         <div className="stack-10">
-          {deps.map(d => (
-            <div key={d.id} className="method-card" style={{ cursor: d.abha ? 'pointer' : 'default' }} onClick={() => d.abha ? nav.push('familyMember', { n: d.name, r: d.rel, tone: d.tone, i: d.initials, score: d.id === 'd_raj' ? 71 : 88 }) : null}>
+          {deps.map(d => { const Card = d.abha ? 'button' : 'div'; return (
+            <Card key={d.id} className="method-card" style={{ cursor: d.abha ? 'pointer' : 'default' }} onClick={d.abha ? () => nav.push('familyMember', { n: d.name, r: d.rel, tone: d.tone, i: d.initials, score: d.id === 'd_raj' ? 71 : 88 }) : undefined}>
               <Avatar tone={d.tone} size={44} radius={14}>{d.initials}</Avatar>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p className="mc-t">{d.name}</p>
@@ -30,9 +30,9 @@ function ScreenAbhaDependents({ nav }) {
               </div>
               {d.abha
                 ? <MStatus tone="green" dot={false}><I name="patch-check-fill" /> {tr('KYC', 'KYC')}</MStatus>
-                : <button className="m-chip" onClick={(e) => { e.stopPropagation(); setSheet(d); }}>{tr('Create', 'बनाएँ')}</button>}
-            </div>
-          ))}
+                : <button type="button" className="m-chip" onClick={() => setSheet(d)}>{tr('Create', 'बनाएँ')}</button>}
+            </Card>
+          ); })}
         </div>
 
         <div className="spacer-16" />
@@ -41,7 +41,7 @@ function ScreenAbhaDependents({ nav }) {
       </div>
 
       {sheet && (
-        <BottomSheet title={typeof sheet === 'object' ? `${tr('Create ABHA for', 'ABHA बनाएँ')} ${sheet.name.split(' ')[0]}` : tr('Add a minor dependent', 'अवयस्क आश्रित जोड़ें')} sub={tr('Minors only. You must be their verified parent or legal guardian, and the account converts to theirs at 18.', 'केवल अवयस्क। आप उनके सत्यापित माता-पिता या कानूनी अभिभावक होने चाहिए; 18 वर्ष पर खाता उनका हो जाता है।')} onClose={() => setSheet(false)}>
+        <BottomSheet title={typeof sheet === 'object' ? `${tr('Create ABHA for', 'ABHA बनाएँ')} ${sheet.name.split(' ')[0]}` : tr('Add a minor dependent', 'अवयस्क आश्रित जोड़ें')} sub={tr('Minors only. You must be their verified parent or legal guardian, and the account converts to theirs at 18.', 'केवल अवयस्क। आप उनके सत्यापित माता-पिता या कानूनी अभिभावक होने चाहिए; 18 वर्ष पर खाता उनका हो जाता है।')} modal onClose={() => setSheet(false)}>
           <div className="stack-10">
             {[
               ['heart-pulse-fill', 'green', tr('Newborn — birth certificate', 'नवजात — जन्म प्रमाणपत्र'), tr('Parent named on the certificate', 'प्रमाणपत्र पर दर्ज माता-पिता')],
@@ -95,10 +95,10 @@ function BtgConsentSheet({ title, sub, children, onCancel, suspend }) {
     const el = box.current;
     if (el) { const f = el.querySelector('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'); (f || el).focus(); }
     const onKey = (e) => {
-      if (susp.current) return;
+      if (susp.current) return;                       // the expiry dialog on top has its own keys
       if (e.key === 'Escape') { e.preventDefault(); onCancel(); return; }
       if (e.key !== 'Tab' || !box.current) return;
-      const items = Array.from(box.current.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(n => !n.disabled && n.offsetParent !== null);
+      const items = Array.from(box.current.querySelectorAll('button,summary,[href],input,select,textarea,[tabindex]')).filter(n => !n.disabled && n.tabIndex >= 0 && n.offsetParent !== null);
       if (!items.length) return;
       const first = items[0], last = items[items.length - 1];
       if (e.shiftKey && (document.activeElement === first || !box.current.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
@@ -187,7 +187,7 @@ function BtgCustomExpiry({ value, onApply, onCancel }) {
             <input id="btg-time" type="time" value={time} onChange={e => { setTime(e.target.value); setTouched(true); }} className="sheet-input" />
           </div>
         </div>
-        <p role={touched && msg ? 'alert' : undefined} style={{ fontSize: 12, margin: '0 0 14px', lineHeight: 1.45, color: msg ? 'var(--accent-text)' : 'var(--fg-muted)', fontWeight: msg ? 600 : 400 }}>
+        <p role={touched && msg ? 'alert' : undefined} style={{ fontSize: 12, margin: '0 0 14px', lineHeight: 1.45, color: touched && msg ? 'var(--accent-text)' : 'var(--fg-muted)', fontWeight: touched && msg ? 600 : 400 }}>
           {msg || `Ends ${btgStamp(when.toISOString())}`}
         </p>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -235,7 +235,7 @@ function ScreenAbhaEmergency({ nav }) {
   const cancel = () => { setSheet(false); setPicker(false); setErr(''); focusSwitch(); };            // stays off, no event
   const confirm = () => {
     if (!pendingValid) { setErr('Set a valid future custom expiry before confirming.'); return; }
-    if (navigator.onLine === false) { setErr('Device verification unavailable offline. Break-the-Glass stays off.'); return; }
+    if (window.NetSim ? window.NetSim.offline : navigator.onLine === false) { setErr('Device verification unavailable offline. Break-the-Glass stays off.'); return; }
     setDur(pending); setDurIso(pendingIso); setOn(true); setSheet(false); setErr(''); focusSwitch();
     addLog(`Eligibility turned on — ${btgDur(pending, pendingIso).log}`);
     nav.toast('Break-the-Glass eligibility on', 'shield-check');
@@ -257,7 +257,7 @@ function ScreenAbhaEmergency({ nav }) {
           <span className={`ico ${on ? 'tone-red' : 'tone-gray'} mc-ico`}><I name="shield-lock-fill" /></span>
           <div style={{ flex: 1 }}>
             <p className="mc-t">{tr('Break-the-Glass', 'Break-the-Glass')}</p>
-            <p className="mc-s">{on ? `Eligible for verified emergency requests · ${D.chip}` : 'Off — no emergency access possible'}</p>
+            <p className="mc-s" style={{ display: 'block' }}>{on ? `Eligible for verified emergency requests · ${D.chip}` : 'Off — no emergency access possible'}</p>
           </div>
           <MSwitch innerRef={swRef} on={on} onChange={toggle} label="Break-the-Glass emergency access eligibility" />
         </div>
@@ -275,7 +275,12 @@ function ScreenAbhaEmergency({ nav }) {
         <SectionLabel action={tr('History', 'इतिहास')} onAction={() => nav.push('abhaConsent', { tab: 'history' })}>{tr('On this device', 'इस डिवाइस पर')}</SectionLabel>
         {log.length ? (
           <MList>
-            {log.map((l, i) => <MRow key={i} icon="shield-lock-fill" iconTone="gray" title={l.what} sub={`Settings change · ${l.when}`} chev={false} />)}
+            {log.map((l, i) => (
+              <div key={i} className="m-list-row">
+                <span className="ico tone-gray"><I name="shield-lock-fill" /></span>
+                <div className="meta"><p className="t" style={{ display: 'block' }}>{l.what}</p><p className="s">{`Settings change · ${l.when}`}</p></div>
+              </div>
+            ))}
           </MList>
         ) : (
           <div className="card-soft"><p className="muted" style={{ margin: 0, fontSize: 12.5, lineHeight: 1.5 }}>No emergency access requested on this device yet.</p></div>

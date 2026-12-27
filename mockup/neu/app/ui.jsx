@@ -223,7 +223,7 @@ function MOtp({ value = '', count = 6 }) {
 
 // ── Banner / toast ────────────────────────────────────────────
 function MBanner({ tone = 'info', title, children, icon, className = '' }) {
-  const d = { info: 'info-circle-fill', warn: 'exclamation-triangle-fill', error: 'x-octagon-fill', success: 'check-circle-fill' };
+  const d = { info: 'info-circle-fill', warn: 'exclamation-triangle-fill', error: 'exclamation-octagon-fill', success: 'check-circle-fill' };
   return (
     <div className={`m-banner ${tone} ${className}`.trim()}>
       <I name={icon || d[tone]} />
@@ -252,8 +252,9 @@ function StatTile({ icon, label, value, unit, trend, trendDir = 'up', onClick })
 
 // ── Doctor card ───────────────────────────────────────────────
 function DocCard({ initials, avatarTone = 'purple', name, role, rating, distance, price, online, onClick }) {
+  const Tag = onClick ? 'button' : 'div';   // on booking it only names the doctor
   return (
-    <button type="button" className="doc-card tap" onClick={onClick}>
+    <Tag type={onClick ? 'button' : undefined} className={`doc-card ${onClick ? 'tap' : ''}`} onClick={onClick}>
       <div className={`doc-avatar ${avatarTone}`}>{initials}</div>
       <div className="doc-info">
         <h4>{name}</h4>
@@ -265,7 +266,7 @@ function DocCard({ initials, avatarTone = 'purple', name, role, rating, distance
         </div>
       </div>
       {price && <div className="price"><span className="amt">{price}</span><span className="unit">/ visit</span></div>}
-    </button>
+    </Tag>
   );
 }
 
@@ -278,7 +279,7 @@ function useSheetMotion(box, scrim) {
     return () => { Relief.sinkCopy(sc, 'scrim'); Relief.sinkCopy(el, 'sheet'); };
   }, []);
 }
-function BottomSheet({ title, sub, children, onClose, modal }) {
+function BottomSheet({ title, sub, children, onClose, modal = true }) {
   const box = useRef(null), scrim = useRef(null);
   const headRef = useRef(null);
   const uid = React.useId ? React.useId() : 'sheet';
@@ -288,9 +289,8 @@ function BottomSheet({ title, sub, children, onClose, modal }) {
   // Escape = Cancel, and the screen behind taken out of tab/AT order.
   useEffect(() => {
     if (!modal) return;
-    const el = box.current;
-    if (headRef.current) headRef.current.focus();
-    else if (el) el.focus();
+    const el = box.current, back = document.activeElement;
+    (headRef.current || el).focus({ preventScroll: true });   // the sheet is still below the edge, so nothing may scroll to it
     const parent = el && el.parentElement;
     const hidden = [];
     const hide = (c) => {
@@ -306,9 +306,11 @@ function BottomSheet({ title, sub, children, onClose, modal }) {
       node = node.parentElement;
     }
     const onKey = (e) => {
+      const open = document.querySelectorAll('.screen.live .sheet:not(.leaving-copy)');
+      if (open[open.length - 1] !== el) return;   // another screen or sheet lies on top of this one
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose && onClose(); return; }
       if (e.key !== 'Tab' || !box.current) return;
-      const items = Array.from(box.current.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(n => !n.disabled && n.offsetParent !== null);
+      const items = Array.from(box.current.querySelectorAll('button,summary,[href],input,select,textarea,[tabindex]')).filter(n => !n.disabled && n.tabIndex >= 0 && n.offsetParent !== null);
       if (!items.length) { e.preventDefault(); return; }
       const first = items[0], last = items[items.length - 1];
       const at = items.indexOf(document.activeElement);
@@ -320,6 +322,9 @@ function BottomSheet({ title, sub, children, onClose, modal }) {
     return () => {
       document.removeEventListener('keydown', onKey, true);
       hidden.forEach(c => { c.removeAttribute('aria-hidden'); c.removeAttribute('inert'); });
+      // back to the control that opened the sheet, unless a new screen has taken the focus
+      // a moment later, so the Enter that closed the sheet does not press the opener
+      setTimeout(() => { if (back && back.isConnected && !back.closest('[inert]') && document.activeElement === document.body) back.focus({ preventScroll: true }); }, 0);
     };
   }, [modal]);
   const dlg = modal ? { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': title ? titleId : undefined, tabIndex: -1 } : {};
@@ -419,6 +424,22 @@ function Tick({ on, square }) {
 function MMenu({ items, onClose, align = 'right' }) {
   const ref = useRef(null);
   useLayoutEffect(() => { const el = ref.current; Relief.bump(el); return () => Relief.sinkCopy(el, 'bump'); }, []);
+  const shut = useRef(onClose); shut.current = onClose;
+  useEffect(() => {
+    const back = document.activeElement, rows = () => Array.from(ref.current ? ref.current.querySelectorAll('[role="menuitem"]') : []);
+    if (rows()[0]) rows()[0].focus({ preventScroll: true });
+    const onKey = (e) => {
+      const r = rows(), at = r.indexOf(document.activeElement), to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: r.length - 1 }[e.key];
+      if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); shut.current(); }
+      else if (to != null) { e.preventDefault(); r[(to + r.length) % r.length].focus(); }
+    };
+    document.addEventListener('keydown', onKey, true);
+    return () => {
+      document.removeEventListener('keydown', onKey, true);
+      // a moment later, so the Enter that closed the sheet does not press the opener
+      setTimeout(() => { if (back && back.isConnected && !back.closest('[inert]') && document.activeElement === document.body) back.focus({ preventScroll: true }); }, 0);
+    };
+  }, []);
   return (
     <React.Fragment>
       <div className="menu-scrim" onClick={onClose} />

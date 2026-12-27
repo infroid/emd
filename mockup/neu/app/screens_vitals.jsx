@@ -2,7 +2,7 @@
 // reading history, and a "log a reading" sheet. Linked from Home rings,
 // the Wellness vault category, and the body map.
 
-const { useState, useMemo } = React;
+const { useState, useMemo, useRef, useEffect } = React;
 
 // SVG sparkline with soft area fill and a highlighted last point.
 function Sparkline({ series, color = 'var(--accent-text)', width = 300, height = 96 }) {
@@ -41,18 +41,20 @@ function ScreenVitalDetail({ nav, params }) {
   const [current, setCurrent] = useState(base.current);
   const [logOpen, setLogOpen] = useState(false);
   const [draft, setDraft] = useState('');
+  const logInput = useRef(null);
+  useEffect(() => { if (logOpen && logInput.current) logInput.current.focus(); }, [logOpen]);
   const nums = series;
   const avg = (nums.reduce((a, b) => a + b, 0) / nums.length);
   const fmt = (n) => key === 'weight' || key === 'temp' ? n.toFixed(1) : Math.round(n).toLocaleString();
   const organKey = VITAL_ORGAN[key];
   const organ = organKey && window.DB.ORGANS[organKey];
 
+  const reading = parseFloat(String(draft).replace(/[^\d.]/g, ''));
+  const canSave = reading > 0;
   const saveLog = () => {
-    const v = parseFloat(String(draft).replace(/[^\d.]/g, ''));
-    if (!isNaN(v) && v > 0) {
-      setSeries(s => [...s.slice(1), v]);
-      setCurrent(key === 'steps' ? Math.round(v).toLocaleString() : String(v));
-    }
+    if (!canSave) return;
+    setSeries(s => [...s.slice(1), reading]);
+    setCurrent(key === 'steps' ? Math.round(reading).toLocaleString() : String(reading));
     setLogOpen(false);
     nav.toast(`${base.label} logged`, 'check-circle-fill');
   };
@@ -81,7 +83,7 @@ function ScreenVitalDetail({ nav, params }) {
                 </div>
               </div>
               <div className="gl-trend">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '4px 12px', marginBottom: 8 }}>
                   <span className="gl-cap">14 days</span>
                   <span className="gl-trend-k">
                     <span><em>Low</em>{fmt(Math.min(...nums))}</span><span><em>Avg</em>{fmt(avg)}</span><span><em>High</em>{fmt(Math.max(...nums))}</span>
@@ -117,14 +119,14 @@ function ScreenVitalDetail({ nav, params }) {
       </div>
 
       {logOpen && (
-        <BottomSheet title={`Log ${base.label.toLowerCase()}`} sub={key === 'bp' ? 'Enter your systolic reading (top number).' : `What does your ${base.source.split('·')[0].trim().toLowerCase()} say right now?`} onClose={() => setLogOpen(false)}>
+        <BottomSheet title={`Log ${base.label.toLowerCase()}`} sub={key === 'bp' ? 'Enter your systolic reading (top number).' : `What does your ${base.source.split('·')[0].trim().toLowerCase()} say right now?`} modal onClose={() => setLogOpen(false)}>
           <div className="m-field">
             <label htmlFor="vital-add">{base.label} ({base.unit})</label>
-            <input id="vital-add" type="number" inputMode="decimal" placeholder={String(nums[nums.length - 1])} value={draft} onChange={e => setDraft(e.target.value)} autoFocus />
+            <input id="vital-add" ref={logInput} type="number" inputMode="decimal" placeholder={String(nums[nums.length - 1])} value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); saveLog(); } }} />
             <span className="help">Added to today — your trend updates instantly.</span>
           </div>
           <div className="spacer-12" />
-          <MButton variant="primary" block iconRight="check-lg" onClick={saveLog}>Save reading</MButton>
+          <MButton variant="primary" block iconRight="check-lg" onClick={saveLog} disabled={!canSave}>Save reading</MButton>
         </BottomSheet>
       )}
     </React.Fragment>

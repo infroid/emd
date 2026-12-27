@@ -37,7 +37,12 @@ function buildSearchIndex() {
 function ScreenSearch({ nav, params }) {
   const [q, setQ] = useState('');
   const [scope, setScope] = useState((params && params.scope) || 'all');
-  const inputRef = useRef(null);
+  const inputRef = useRef(null), chips = useRef(null);
+  // keep the chosen scope in view: the row scrolls sideways
+  useEffect(() => {
+    const row = chips.current, on = row && row.querySelector('.m-chip.active');
+    if (on) row.scrollTo({ left: on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: Relief.still() ? 'auto' : 'smooth' });
+  }, [scope]);
   useEffect(() => { const t = setTimeout(() => inputRef.current && inputRef.current.focus(), 350); return () => clearTimeout(t); }, []);
   const index = useMemo(buildSearchIndex, []);
   const query = q.trim().toLowerCase();
@@ -80,10 +85,10 @@ function ScreenSearch({ nav, params }) {
         <div className="m-search">
           <I name="search" />
           <input ref={inputRef} placeholder="Records, doctors, meds, organs…" aria-label="Search records, doctors, meds and organs" value={q} onChange={e => setQ(e.target.value)} />
-          {q && <button onClick={() => setQ('')} style={{ border: 0, background: 'transparent', color: 'var(--fg-muted)', cursor: 'pointer', padding: 0, display: 'inline-flex' }} aria-label="Clear"><I name="x-circle-fill" /></button>}
+          {q && <button type="button" className="m-iconbtn ghost" onClick={() => { setQ(''); inputRef.current && inputRef.current.focus(); }} style={{ color: 'var(--fg-muted)', marginRight: -10, outlineOffset: -5 }} aria-label="Clear"><I name="x-circle-fill" /></button>}
         </div>
 
-        <div className="chip-scroll" style={{ marginTop: 12 }}>
+        <div className="chip-scroll" ref={chips} style={{ margin: '4px -18px -10px', padding: '8px 18px 12px' }}>
           {SCOPES.map(s => <MChip key={s.k} active={scope === s.k} onClick={() => setScope(s.k)}>{s.l}</MChip>)}
         </div>
 
@@ -101,7 +106,7 @@ function ScreenSearch({ nav, params }) {
             </div>
             <div className="spacer-16" />
             <SectionLabel>Recent searches</SectionLabel>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '12px 8px', flexWrap: 'wrap' }}>
               {recents.map(r => <button key={r} className="hi-chip tap" onClick={() => setQ(r)}><I name="clock-history" />{r}</button>)}
             </div>
           </React.Fragment>
@@ -122,7 +127,7 @@ function ScreenSearch({ nav, params }) {
             <MList>
               {grouped[k].slice(0, 5).map((it, i) => (
                 <MRow key={i}
-                  leading={it.img ? <Obj src={it.img} size={38} /> : <span className={`ico tone-${it.tone || 'blue'}`}><I name={it.icon || 'search'} /></span>}
+                  leading={it.img ? <Obj src={it.img} size={38} /> : it.d ? <Avatar tone={it.d.tone} size={38} radius={12}>{it.d.initials}</Avatar> : <span className={`ico tone-${it.tone || 'blue'}`}><I name={it.icon || 'search'} /></span>}
                   title={it.label} sub={it.sub} onClick={() => open(it)} />
               ))}
             </MList>

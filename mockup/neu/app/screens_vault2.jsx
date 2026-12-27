@@ -16,7 +16,7 @@ function ScreenRecGroup({ nav, params }) {
         <div className="card-soft" style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 14 }}>
           <span style={{ width: 46, height: 46, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><img src={g.img} alt="" style={{ width: 42, height: 42, objectFit: 'contain' }} /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, margin: 0, color: 'var(--fg-1)' }}>{total} records · {g.sub.toLowerCase()}</p>
+            <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, margin: 0, color: 'var(--fg-1)' }}>{total} records · {g.sub.charAt(0).toLowerCase() + g.sub.slice(1)}</p>
             <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '3px 0 0', display: 'flex', alignItems: 'center', gap: 5 }}>
               {g.abha ? <React.Fragment><I name="patch-check-fill" style={{ color: 'var(--action-text)' }} />Synced from ABHA over ABDM</React.Fragment> : <React.Fragment><I name="phone-fill" />Stored only in EaseMyDisease</React.Fragment>}
             </p>
@@ -50,11 +50,11 @@ function ScreenRecordDetail({ nav, params }) {
   const date = (sub || '').includes('·') ? sub.split('·').slice(1).join('·').trim() : 'On file';
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={meta.title} trailing={<MIconBtn icon="share" onClick={() => nav.push('share', { what: title })} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={meta.title} trailing={<MIconBtn icon="share" ariaLabel="Share record" onClick={() => nav.push('share', { what: title })} />} />
       <div className="scroll">
         {/* document preview */}
         <div className="m-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 14 }}>
-          <div style={{ padding: '18px 18px 14px', borderBottom: '1px solid var(--border-1)', display: 'flex', gap: 13, alignItems: 'center' }}>
+          <div style={{ padding: '18px 18px 14px', display: 'flex', gap: 13, alignItems: 'center' }}>
             <Obj src={meta.img} size={46} />
             <div style={{ flex: 1, minWidth: 0 }}>
               <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, letterSpacing: '-0.01em', margin: 0 }}>{title}</h2>
@@ -70,7 +70,7 @@ function ScreenRecordDetail({ nav, params }) {
                 <I name={meta.icon} style={{ color: 'var(--fg-muted)', fontSize: 13 }} />
               </div>
               {[92, 100, 78, 96, 60].map((w, i) => (
-                <div key={i} style={{ height: i === 0 ? 10 : 7, width: `${w}%`, borderRadius: 5, background: i === 0 ? 'var(--bg-3)' : 'var(--bg-2)', border: '1px solid var(--border-1)', marginBottom: 8 }} />
+                <div key={i} style={{ height: i === 0 ? 10 : 7, width: `${w}%`, borderRadius: 5, background: 'var(--bg-3)', marginBottom: 8 }} />
               ))}
               <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '12px 0 0', textAlign: 'center' }}><I name="lock-fill" style={{ fontSize: 10 }} /> Full document opens after device unlock</p>
             </div>

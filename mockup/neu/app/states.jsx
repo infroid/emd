@@ -108,9 +108,9 @@ function PermissionState({ icon = 'shield-lock-fill', title, why, settingsLabel 
 // ── Stale data — source + last sync + non-alarming badge + refresh ────
 function StaleBadge({ source = 'ABDM', syncedAt, stale, onRefresh, refreshing }) {
   return (
-    <span className={`st-stale ${stale ? 'is-stale' : ''}`} role="status">
+    <span className={`st-stale ${stale ? 'is-stale' : ''}`} role="status" style={{ minHeight: onRefresh ? 40 : undefined }}>
       <I name={refreshing ? 'arrow-repeat' : stale ? 'clock-history' : 'check2-circle'} className={refreshing ? 'st-spin-i' : undefined} />
-      <span>{refreshing ? `Syncing with ${source}…` : `${source} · last synced ${syncedAt}${stale ? ' · may be out of date' : ''}`}</span>
+      <span style={{ flex: '1 1 0', minWidth: 0 }}>{refreshing ? `Syncing with ${source}…` : `${source} · last synced ${syncedAt}${stale ? ' · may be out of date' : ''}`}</span>
       {onRefresh && !refreshing && <button onClick={onRefresh}>Refresh</button>}
     </span>
   );

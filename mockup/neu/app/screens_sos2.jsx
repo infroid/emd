@@ -1,7 +1,7 @@
 // screens_sos2.jsx — SOS incident history + detail, add emergency contact,
 // and the editable Medical ID.
 
-const { useState } = React;
+const { useState, useRef } = React;
 
 // ── Incident history ──────────────────────────────────────────────────
 // Every row in this prototype is either a seeded illustrative example
@@ -10,6 +10,9 @@ const { useState } = React;
 function IncTag({ sim }) {
   return <span className={`m-status ${sim ? 'amber' : 'blue'}`} style={{ fontSize: 12, padding: '2px 8px', letterSpacing: '.02em', flexShrink: 0 }}>{sim ? 'Simulated' : 'Prototype attempt'}</span>;
 }
+// A long outcome ("Cancelled — never acknowledged") would push the title out of its row: it goes below instead.
+const longStatus = (inc) => inc.status.length > 14;
+const IncStatus = ({ inc }) => <ResultChip state={window.DB.clinicalState(inc.status) || 'resolved'} style={longStatus(inc) ? { padding: 0, whiteSpace: 'normal' } : undefined}>{inc.status}</ResultChip>;
 const incTagText = (inc) => (inc.sim ? 'Simulated' : 'Prototype attempt');
 
 function runTestAlert() {
@@ -37,8 +40,8 @@ function ScreenIncidents({ nav }) {
           {INCIDENTS.map(inc => (
             <MRow key={inc.id} icon={inc.icon} iconTone={inc.tone} title={inc.kind}
               ariaLabel={`${incTagText(inc)} — ${inc.kind}, ${inc.when}, ${inc.responder}, ${inc.status}`}
-              sub={<span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3 }}><IncTag sim={inc.sim} /><span>{inc.when} · {inc.responder}</span></span>}
-              trailing={<ResultChip state={window.DB.clinicalState(inc.status) || 'resolved'}>{inc.status}</ResultChip>} onClick={() => nav.push('incidentDetail', { id: inc.id })} />
+              sub={<span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3 }}><IncTag sim={inc.sim} /><span>{inc.when} · {inc.responder}</span>{longStatus(inc) && <IncStatus inc={inc} />}</span>}
+              trailing={longStatus(inc) ? null : <IncStatus inc={inc} />} onClick={() => nav.push('incidentDetail', { id: inc.id })} />
           ))}
         </MList>
         <div className="spacer-16" />
@@ -66,8 +69,9 @@ function ScreenIncidentDetail({ nav, params }) {
               <IncTag sim={inc.sim} />
             </div>
             <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{inc.responder}</p>
+            {longStatus(inc) && <div style={{ marginTop: 6 }}><IncStatus inc={inc} /></div>}
           </div>
-          <ResultChip state={window.DB.clinicalState(inc.status) || 'resolved'}>{inc.status}</ResultChip>
+          {!longStatus(inc) && <IncStatus inc={inc} />}
         </div>
 
         <MBanner className="sos-warn" tone="warn" title={inc.sim ? 'Simulated example · Prototype only' : 'Prototype attempt · Prototype only'}>
@@ -158,22 +162,25 @@ const BLOODS = ['A+', 'A−', 'B+', 'B−', 'AB+', 'AB−', 'O+', 'O−'];
 function ChipEditor({ items, onAdd, onRemove, placeholder, ariaLabel, tone = 'red' }) {
   const [draft, setDraft] = useState('');
   const add = () => { const v = draft.trim(); if (v && !items.includes(v)) onAdd(v); setDraft(''); };
+  // the pressed cross disappears with its chip, so focus moves to the next cross, or to Add
+  const box = useRef(null);
+  const remove = (a) => { onRemove(a); setTimeout(() => { const b = box.current && box.current.querySelector('.chip-x, .m-btn'); b && b.focus({ preventScroll: true }); }, 0); };
   return (
-    <React.Fragment>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: items.length ? 10 : 0 }}>
+    <div ref={box}>
+      <div style={{ display: 'flex', gap: '14px 8px', flexWrap: 'wrap', marginBottom: items.length ? 14 : 0 }}>
         {items.map(a => (
           <span key={a} className={`m-status ${tone}`} style={{ fontSize: 12.5, padding: '6px 8px 6px 12px', gap: 7 }}>
             {a}
-            <button className="chip-x" onClick={() => onRemove(a)} aria-label={`Remove ${a}`} style={{ fontSize: 14 }}><I name="x-circle-fill" aria-hidden="true" /></button>
+            <button className="chip-x" onClick={() => remove(a)} aria-label={`Remove ${a}`} style={{ fontSize: 14 }}><I name="x-circle-fill" aria-hidden="true" /></button>
           </span>
         ))}
       </div>
       <div style={{ display: 'flex', gap: 8 }}>
-        <input value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => e.key === 'Enter' && add()} placeholder={placeholder} aria-label={ariaLabel || placeholder}
-          style={{ flex: 1, boxSizing: 'border-box', padding: '10px 14px', borderRadius: 12, border: '1.5px solid var(--border-1)', background: 'var(--bg-1)', fontSize: 14, color: 'var(--fg-1)', outline: 'none', fontFamily: 'var(--font-body)' }} />
+        <input className="sheet-input" value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => e.key === 'Enter' && add()} placeholder={placeholder} aria-label={ariaLabel || placeholder}
+          style={{ flex: 1, minWidth: 0, padding: '10px 14px' }} />
         <MButton variant="secondary" icon="plus-lg" ariaLabel="Add" onClick={add} />
       </div>
-    </React.Fragment>
+    </div>
   );
 }
 

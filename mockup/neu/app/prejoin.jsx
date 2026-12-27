@@ -41,7 +41,7 @@ function PjControl({ icon, tone, title, state, note, noteTone, on, onChange, lab
 }
 
 function PreJoinSheet({ doctor, appt, patient = 'Aarav Patel', onCancel, onJoin }) {
-  const box = usePjRef(null), scrim = usePjRef(null);
+  const box = usePjRef(null), scrim = usePjRef(null), opener = usePjRef(document.activeElement);
   useSheetMotion(box, scrim);
   const [cam, setCam] = usePjState(false);
   const [mic, setMic] = usePjState(false);
@@ -54,6 +54,8 @@ function PreJoinSheet({ doctor, appt, patient = 'Aarav Patel', onCancel, onJoin 
 
   // Fresh pre-join: nothing is acquired, whatever a previous session held is released.
   usePjEffect(() => { PjMedia.stopAll(); return () => {}; }, []);
+  // On the way out the focus goes back to the button that opened the check.
+  usePjEffect(() => () => { const el = opener.current; if (el && el.isConnected) requestAnimationFrame(() => el.focus({ preventScroll: true })); }, []);
   usePjEffect(() => {
     const el = box.current;
     if (el) { const f = el.querySelector('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'); (f || el).focus(); }
@@ -134,12 +136,12 @@ function PreJoinSheet({ doctor, appt, patient = 'Aarav Patel', onCancel, onJoin 
   return (
     <React.Fragment>
       <div className="sheet-scrim" ref={scrim} onClick={onCancel} />
-      <div className="sheet" ref={box} role="dialog" aria-modal="true" aria-labelledby="pj-title" aria-describedby="pj-sub" tabIndex={-1}>
-        <div className="handle" />
+      <div className="sheet" ref={box} role="dialog" aria-modal="true" aria-labelledby="pj-title" aria-describedby="pj-sub" tabIndex={-1} style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <div className="handle" style={{ flexShrink: 0 }} />
         <h3 id="pj-title">Pre-join check</h3>
         <p id="pj-sub">Camera, mic and recording start off. Nothing is captured until you join.</p>
 
-        <div style={{ maxHeight: 500, overflowY: 'auto', margin: '0 -4px', padding: '0 4px 2px' }}>
+        <div className="sheet-body" style={{ flex: '0 1 auto', minHeight: 0, overflowY: 'auto', margin: '-8px -20px 0', padding: '8px 20px 16px', scrollbarWidth: 'none' }}>
           <div className="card-soft" style={{ marginBottom: 12 }}>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
               <Avatar tone={doctor.tone} size={44} radius={14}>{doctor.initials}</Avatar>
@@ -149,7 +151,8 @@ function PreJoinSheet({ doctor, appt, patient = 'Aarav Patel', onCancel, onJoin 
               </div>
               <MStatus tone="blue" dot={false}><I name="camera-video-fill" />Video</MStatus>
             </div>
-            <div style={{ display: 'grid', gap: 4, marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--border-1)' }}>
+            <div className="m-menu-sep" style={{ margin: '12px 0 10px' }} />
+            <div style={{ display: 'grid', gap: 4 }}>
               <p style={{ fontSize: 12.5, color: 'var(--fg-2)', margin: 0 }}>Patient · <strong style={{ color: 'var(--fg-1)' }}>{patient}</strong></p>
               <p style={{ fontSize: 12.5, color: 'var(--fg-2)', margin: 0 }}>When · <strong style={{ color: 'var(--fg-1)' }}>{when}</strong></p>
             </div>
@@ -201,7 +204,7 @@ function PreJoinSheet({ doctor, appt, patient = 'Aarav Patel', onCancel, onJoin 
           </ProtoBox>
         </div>
 
-        <p aria-live="polite" role="status" style={{ minHeight: 16, fontSize: 12, margin: '10px 2px 0', color: 'var(--fg-muted)', lineHeight: 1.4 }}>{statusMsg}</p>
+        <p aria-live="polite" role="status" style={{ minHeight: 16, flexShrink: 0, fontSize: 12, margin: '8px 2px 12px', color: 'var(--fg-muted)', lineHeight: 1.4 }}>{statusMsg}</p>
 
         <MButton variant="primary" block icon={cam ? 'camera-video-fill' : 'camera-video-off-fill'} onClick={join}
           disabled={offline}>{cta}</MButton>

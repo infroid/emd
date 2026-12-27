@@ -61,7 +61,10 @@ function ScreenEhr({ nav }) {
                 <StaleBadge source="ABDM" syncedAt={syncedAt} stale={!online} onRefresh={refresh} refreshing={refreshing} />
               </section>
               <div className="gl-gap" />
-              <MSearch placeholder="Search records, prescriptions" onFocus={() => nav.push('search', { scope: 'record' })} />
+              {/* a button, not a field: a field that opens a page on focus would trap the Tab key here */}
+              <button type="button" className="m-search" onClick={() => nav.push('search', { scope: 'record' })} style={{ width: '100%', minHeight: 47, border: 0, cursor: 'pointer', font: '400 14px var(--font-body)' }}>
+                <I name="search" /><span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>Search records, prescriptions</span><I name="mic-fill" />
+              </button>
 
               <div className="spacer-16" />
               <SectionLabel action="All" onAction={() => nav.push('activity')}>Recently added</SectionLabel>
@@ -87,7 +90,7 @@ function ScreenEhr({ nav }) {
 
               <div className="spacer-16" />
               <div className="gl-tiles">
-                <button type="button" className="gl-tile" style={{ minHeight: 84 }} onClick={() => nav.push(A.linked ? 'abhaRecords' : 'abhaHub')}>
+                <button type="button" className="gl-tile" style={{ minHeight: 84, gridColumn: A.linked ? undefined : '1 / -1' }} onClick={() => nav.push(A.linked ? 'abhaRecords' : 'abhaHub')}>
                   <span className="gl-cap"><I name="folder-symlink-fill" style={{ color: 'var(--gl-meds)', marginRight: 5 }} />ABHA-linked</span>
                   <span className="gl-num">{A.linked ? A.records.length : '—'}<small>{A.linked ? 'records' : 'link ABHA'}</small></span>
                 </button>

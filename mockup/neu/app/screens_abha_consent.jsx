@@ -56,7 +56,7 @@ function ConsentEntity({ c, sub, right, badge, onClick, tr }) {
     <button className="method-card" onClick={onClick} style={{ alignItems: 'center' }}>
       <Avatar tone={c.tone} size={42} radius={13}>{c.initials}</Avatar>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <p className="mc-t" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.grantedTo || c.requester}</p>
+        <p className="mc-t">{c.grantedTo || c.requester}</p>
         <p className="mc-s">{sub}</p>
         {badge}
       </div>
@@ -84,15 +84,14 @@ function ScreenAbhaConsent({ nav, params }) {
     }
     if (tab === 'active') {
       return <ConsentEntity key={item.id} c={item} tr={tr}
-        sub={`${tr(item.purpose, item.purpose)} · ${item.hiTypes.length} ${tr('types', 'प्रकार')}`}
-        badge={<div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 5 }}><span style={{ fontSize: 11, color: 'var(--fg-muted)' }}><I name="clock" style={{ fontSize: 11 }} /> {tr('Expires', 'समाप्ति')} {item.expires}</span><span style={{ fontSize: 11, color: 'var(--fg-muted)' }}><I name="eye" style={{ fontSize: 11 }} /> {item.accesses}×</span></div>}
-        right={<span className="m-status green" style={{ flexShrink: 0 }}><span className="dot" />{tr('Active', 'सक्रिय')}</span>}
+        sub={<React.Fragment>{tr(item.purpose, item.purpose)} · {item.hiTypes.length} {tr('types', 'प्रकार')} · <I name="eye" style={{ fontSize: 11 }} /> {item.accesses}×</React.Fragment>}
+        badge={<div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 9px', marginTop: 6, whiteSpace: 'nowrap' }}><span className="m-status green"><span className="dot" />{tr('Active', 'सक्रिय')}</span><span style={{ fontSize: 11.5, color: 'var(--fg-muted)' }}><I name="clock" style={{ fontSize: 11 }} /> {tr('Expires', 'समाप्ति')} {item.expires}</span></div>}
         onClick={() => nav.push('abhaConsentDetail', { id: item.id })} />;
     }
     // history — read only
     const tone = item.state === 'Revoked' ? 'red' : item.state === 'Denied' ? 'gray' : 'amber';
     return (
-      <div key={item.id} className="method-card" style={{ cursor: 'default', opacity: .85 }}>
+      <div key={item.id} className="method-card" style={{ cursor: 'default' }}>
         <Avatar tone={item.tone} size={40} radius={12}>{item.initials}</Avatar>
         <div style={{ flex: 1, minWidth: 0 }}>
           <p className="mc-t">{item.grantedTo}</p>
@@ -129,7 +128,7 @@ function ScreenAbhaConsent({ nav, params }) {
 
         {rows.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--fg-muted)' }}>
-            <I name={tab === 'requests' ? 'inbox' : 'shield-check'} style={{ fontSize: 34, opacity: .5 }} />
+            <span className="st-perm-ico"><I name={tab === 'requests' ? 'inbox' : 'shield-check'} /></span>
             <p style={{ fontSize: 13.5, marginTop: 10 }}>{tab === 'requests' ? tr('No pending requests', 'कोई लंबित अनुरोध नहीं') : tab === 'active' ? tr('No active consents', 'कोई सक्रिय सहमति नहीं') : tr('Nothing here yet', 'यहाँ कुछ नहीं')}</p>
           </div>
         ) : timeline && tab !== 'requests' ? (
@@ -142,7 +141,7 @@ function ScreenAbhaConsent({ nav, params }) {
                     <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{tr(item.purpose, item.purpose)} · {tab === 'active' ? tr('Expires', 'समाप्ति') + ' ' + item.expires : item.on}</p>
                   </div>
                   {tab === 'active'
-                    ? <button className="hi-chip tap" onClick={() => nav.push('abhaConsentDetail', { id: item.id })} style={{ flexShrink: 0 }}>{tr('Manage', 'प्रबंधन')}</button>
+                    ? <button type="button" className="m-chip" onClick={() => nav.push('abhaConsentDetail', { id: item.id })}>{tr('Manage', 'प्रबंधन')}</button>
                     : <MStatus tone={item.state === 'Revoked' ? 'red' : 'gray'} dot={false} style={{ flexShrink: 0 }}>{tr(item.state, item.state)}</MStatus>}
                 </div>
               </div>
@@ -177,7 +176,7 @@ function ScreenAbhaConsentReq({ nav, params }) {
         trailing={<LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />
       <div className="scroll">
         {/* Requester + verification */}
-        <div className="m-card" style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 10, border: '1px solid var(--border-1)' }}>
+        <div className="m-card" style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 16 }}>
           <Avatar tone={req.tone} size={48} radius={15}>{req.initials}</Avatar>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15.5, margin: 0, color: 'var(--fg-1)' }}>{req.requester}</p>
@@ -230,7 +229,7 @@ function ScreenAbhaConsentReq({ nav, params }) {
           {rv && <div className="kv"><span className="k">{rv.idLabel}</span><span className="v" style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{rv.id}</span></div>}
           <div className="kv"><span className="k">{tr('Requester type', 'अनुरोधकर्ता प्रकार')}</span><span className="v">HIU · {tr('Health Info User', 'स्वास्थ्य सूचना उपयोगकर्ता')}</span></div>
           <div className="kv"><span className="k">{tr('Consent manager', 'सहमति प्रबंधक')}</span><span className="v" style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>easemydisease-cm@abdm</span></div>
-          <button onClick={() => nav.push('consentArtefact', { id: req.id, kind: 'request' })} style={{ display: 'flex', alignItems: 'center', gap: 6, margin: '10px auto 4px', border: 0, background: 'transparent', cursor: 'pointer', color: 'var(--action-text)', fontWeight: 700, fontSize: 12.5, fontFamily: 'var(--font-body)' }}>
+          <button onClick={() => nav.push('consentArtefact', { id: req.id, kind: 'request' })} className="m-btn ghost" style={{ display: 'flex', margin: '6px auto 0', padding: '8px 12px', minHeight: 44, fontSize: 13 }}>
             <I name="filetype-json" /> {tr('Preview artefact JSON', 'आर्टेफ़ैक्ट JSON देखें')}
           </button>
         </MDisclosure>
@@ -239,7 +238,7 @@ function ScreenAbhaConsentReq({ nav, params }) {
         {/* Balanced decision — equal size, explicit labels + icons */}
         <div style={{ display: 'flex', gap: 10 }}>
           <MButton variant="secondary" block icon="x-lg" onClick={deny} style={{ flex: 1 }}>{tr('Deny', 'अस्वीकारें')}</MButton>
-          <MButton variant="primary" block icon="shield-lock-fill" onClick={approve} disabled={!picked.size} style={{ flex: 1, opacity: picked.size ? 1 : .5 }}>{tr('Approve', 'स्वीकृति दें')}</MButton>
+          <MButton variant="primary" block icon="shield-lock-fill" onClick={approve} disabled={!picked.size} style={{ flex: 1 }}>{tr('Approve', 'स्वीकृति दें')}</MButton>
         </div>
         {!picked.size && <p className="muted center" style={{ fontSize: 11.5, marginTop: 8 }}>{tr('Pick at least one record type to approve.', 'स्वीकृति हेतु कम-से-कम एक रिकॉर्ड प्रकार चुनें।')}</p>}
         <p className="muted center" style={{ fontSize: 12, marginTop: 10, lineHeight: 1.5 }}>{tr('Not ready? Go back — nothing is shared and the request stays pending.', 'तैयार नहीं? वापस जाएँ — कुछ साझा नहीं होगा, अनुरोध लंबित रहेगा।')}</p>
@@ -276,7 +275,7 @@ function ScreenAbhaConsentDetail({ nav, params }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Active consent', 'सक्रिय सहमति')}
         trailing={<LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />
       <div className="scroll">
-        <div className="m-card" style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 10, border: '1px solid var(--border-1)' }}>
+        <div className="m-card" style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 16 }}>
           <Avatar tone={c.tone} size={48} radius={15}>{c.initials}</Avatar>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15.5, margin: 0 }}>{c.grantedTo}</p>
@@ -318,7 +317,7 @@ function ScreenAbhaConsentDetail({ nav, params }) {
           {art && <div className="kv"><span className="k">{tr('Consent ID', 'सहमति ID')}</span><span className="v" style={{ fontFamily: 'var(--font-mono)', fontSize: 11 }}>{art.consentDetail.consentId.slice(0, 17)}…</span></div>}
           {rv && <div className="kv"><span className="k">{rv.idLabel}</span><span className="v" style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>{rv.id}</span></div>}
           <div className="kv"><span className="k">{tr('Signature', 'हस्ताक्षर')}</span><span className="v">{tr('Signed · HIE-CM', 'हस्ताक्षरित · HIE-CM')}</span></div>
-          <button onClick={() => nav.push('consentArtefact', { id: c.id, kind: 'consent' })} style={{ display: 'flex', alignItems: 'center', gap: 6, margin: '10px auto 4px', border: 0, background: 'transparent', cursor: 'pointer', color: 'var(--action-text)', fontWeight: 700, fontSize: 12.5, fontFamily: 'var(--font-body)' }}>
+          <button onClick={() => nav.push('consentArtefact', { id: c.id, kind: 'consent' })} className="m-btn ghost" style={{ display: 'flex', margin: '6px auto 0', padding: '8px 12px', minHeight: 44, fontSize: 13 }}>
             <I name="filetype-json" /> {tr('View consent artefact JSON', 'सहमति आर्टेफ़ैक्ट JSON देखें')}
           </button>
         </MDisclosure>
@@ -331,12 +330,12 @@ function ScreenAbhaConsentDetail({ nav, params }) {
       </div>
 
       {confirming && (
-        <BottomSheet modal title={tr('Revoke access?', 'पहुँच रद्द करें?')} sub={c.grantedTo + ' · ' + c.org} onClose={() => setConfirming(false)}>
+        <BottomSheet title={tr('Revoke access?', 'पहुँच रद्द करें?')} sub={c.grantedTo + ' · ' + c.org} onClose={() => setConfirming(false)}>
           <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--fg-2)', margin: '0 0 12px' }}>{tr('From now on', 'अब से')} <b style={{ color: 'var(--fg-1)' }}>{c.grantedTo}</b> {tr('can’t open anything under this consent.', 'इस सहमति के तहत कुछ नहीं देख पाएँगे।')}</p>
           <MBanner tone="warn" title={tr('What revoking can’t do', 'जो रद्द करना नहीं कर सकता')}>{tr(RECALL_EN, RECALL_HI)}</MBanner>
           <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
             <MButton variant="secondary" block onClick={() => setConfirming(false)} style={{ flex: 1 }}>{tr('Keep access', 'पहुँच रखें')}</MButton>
-            <MButton variant="primary" block icon="shield-slash-fill" onClick={doRevoke} style={{ flex: 1, background: 'var(--accent)' }}>{tr('Revoke', 'रद्द करें')}</MButton>
+            <MButton variant="danger" block icon="shield-slash-fill" onClick={doRevoke} style={{ flex: 1 }}>{tr('Revoke', 'रद्द करें')}</MButton>
           </div>
           <p className="muted center" style={{ fontSize: 11.5, marginTop: 12 }}>{tr('A receipt lands in your consent history either way.', 'दोनों स्थितियों में रसीद सहमति इतिहास में मिलेगी।')}</p>
         </BottomSheet>

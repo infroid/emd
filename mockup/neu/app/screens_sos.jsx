@@ -34,7 +34,7 @@ function callNote(nav, num) {
   nav.toast(`Prototype only — on a real device this dials ${num}. No call was placed.`, 'telephone-fill');
 }
 const fmtClock = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-const PROTO = { fontSize: 11, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--fg-muted)' };
+const PROTO = { margin: 0, fontSize: 11, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--fg-muted)' };
 
 // Off-screen description text (no sr-only utility exists in this design system).
 const SR_ONLY = { position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 };
@@ -83,7 +83,7 @@ function ScreenSos({ nav }) {
             onKeyDown={onKeyDown}
             onPointerDown={begin} onPointerUp={() => stop(false)} onPointerLeave={() => stop(false)} />
           <span id="sos-how" style={SR_ONLY}>Touch: press and hold for three seconds to send the request. Keyboard or switch control: press Enter or Space to open a confirmation, then choose Send emergency request. A request is not help until a service acknowledges it.</span>
-          <p className={`sos-instruct ${holding ? 'sos-cancel-hint' : ''}`}>
+          <p className={`sos-instruct ${holding ? 'sos-cancel-hint' : ''}`} style={{ minHeight: '2.9em' }}>
             {holding ? <React.Fragment><I name="x-circle" /> <strong>Release to cancel</strong> — nothing is sent yet</React.Fragment>
               : <React.Fragment><strong>Hold 3 seconds</strong> to send · release to cancel. It isn’t help until a service acknowledges.</React.Fragment>}
           </p>
@@ -134,7 +134,7 @@ function ScreenSos({ nav }) {
         </React.Fragment>}
       </div>
         {confirmSend && (
-          <BottomSheet modal title="Send emergency request?" onClose={() => { setConfirmSend(false); focusSos(); }}>
+          <BottomSheet title="Send emergency request?" onClose={() => { setConfirmSend(false); focusSos(); }}>
             <p style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--fg-1)', margin: '0 0 12px' }}>The app will attempt a request, but help is not confirmed until a service acknowledges it. Call 112 for immediate help.</p>
             <MButton variant="danger" block icon="exclamation-triangle-fill" onClick={() => { setConfirmSend(false); nav.replace('sosPending'); }}>Send emergency request</MButton>
             <div style={{ height: 8 }} />
@@ -183,13 +183,7 @@ function ScreenSosRequest({ nav }) {
   const [ack, setAck] = useState(null);
   const [elapsed, setElapsed] = useState(0);
   const [confirmCancel, setConfirmCancel] = useState(false);
-  const [online, setOnline] = useState(navigator.onLine !== false);
-
-  useEffect(() => {
-    const on = () => setOnline(true), off = () => setOnline(false);
-    window.addEventListener('online', on); window.addEventListener('offline', off);
-    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); };
-  }, []);
+  const online = useOnline();
 
   // Every (re)send: clear any earlier acknowledgement first — a stale ack or ETA is
   // never carried into a new attempt.
@@ -290,7 +284,7 @@ function ScreenSosRequest({ nav }) {
 
         {failed && (
           <React.Fragment>
-            <div style={{ display: 'flex', gap: 8 }}>
+            <div className="btn-pair">
               <MButton variant="secondary" block icon="arrow-clockwise" onClick={() => send()}>Retry request</MButton>
               <MButton variant="secondary" block icon="chat-dots-fill" onClick={() => nav.toast('Prototype only — no SMS was sent', 'chat-dots-fill')}>Emergency SMS</MButton>
             </div>
@@ -341,14 +335,11 @@ function ScreenSosRequest({ nav }) {
         <div style={{ height: 18 }} />
         <ProtoBox>
           <p className="muted" style={{ fontSize: 12, margin: '4px 0 10px', lineHeight: 1.5 }}>No emergency service is connected. Pick the response to simulate.</p>
-          <div role="radiogroup" aria-label="Prototype only — simulated response state" style={{ display: 'grid', gap: 6 }}>
+          <div role="radiogroup" aria-label="Prototype only — simulated response state" style={{ display: 'grid', gap: 10 }}>
             {SIM_OPTIONS.map(o => (
-              <button key={o.v} role="radio" aria-checked={sim === o.v} onClick={() => pickSim(o.v)}
-                style={{ display: 'flex', alignItems: 'center', gap: 10, textAlign: 'left', padding: '10px 12px', borderRadius: 12, cursor: 'pointer', font: 'inherit',
-                  border: '1.5px solid ' + (sim === o.v ? 'var(--accent)' : 'var(--border-1)'), background: sim === o.v ? 'var(--accent-soft, var(--danger-soft))' : 'var(--bg-1)', color: 'var(--fg-1)' }}>
-                <span aria-hidden="true" style={{ width: 16, height: 16, flexShrink: 0, borderRadius: '50%', border: '1.5px solid ' + (sim === o.v ? 'var(--accent)' : 'var(--border-1)'), display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                  {sim === o.v && <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)' }} />}
-                </span>
+              <button key={o.v} type="button" role="radio" aria-checked={sim === o.v} className="method-card pick" onClick={() => pickSim(o.v)}
+                style={{ gap: 11, padding: '10px 12px', color: 'var(--fg-1)', fontFamily: 'inherit' }}>
+                <Tick on={sim === o.v} />
                 <span style={{ minWidth: 0 }}>
                   <span style={{ display: 'block', fontSize: 13.5, fontWeight: 700 }}>{o.label}</span>
                   <span style={{ display: 'block', fontSize: 11.5, color: 'var(--fg-muted)' }}>{o.hint}</span>
@@ -356,16 +347,16 @@ function ScreenSosRequest({ nav }) {
               </button>
             ))}
           </div>
-          <div className="kv" style={{ marginTop: 6, opacity: sim === 'ack' ? 1 : .75, pointerEvents: sim === 'ack' ? 'auto' : 'none' }}>
-            <span className="k" style={{ color: 'var(--fg-1)', fontSize: 13 }}>Acknowledgement carries verified responder values</span>
-            <MSwitch label="Acknowledgement carries verified responder values" on={ackVerified && sim === 'ack'} onChange={setAckVerified} />
+          <div className="kv" style={{ marginTop: 10, alignItems: 'center' }}>
+            <span className="k" style={{ color: 'var(--fg-1)', fontSize: 13, lineHeight: 1.4, flex: 1, maxWidth: 'none' }}>Acknowledgement carries verified responder values</span>
+            <MSwitch label="Acknowledgement carries verified responder values" on={ackVerified && sim === 'ack'} onChange={setAckVerified} disabled={sim !== 'ack'} />
           </div>
         </ProtoBox>
         <div style={{ height: 8 }} />
       </div>
 
       {confirmCancel && (
-        <BottomSheet modal title="Cancel this emergency request?" sub={acked ? 'A service has acknowledged this request.' : 'This request has not been acknowledged.'} onClose={() => setConfirmCancel(false)}>
+        <BottomSheet title="Cancel this emergency request?" sub={acked ? 'A service has acknowledged this request.' : 'This request has not been acknowledged.'} onClose={() => setConfirmCancel(false)}>
           <MBanner className="sos-warn" tone="warn" title="Cancelling in the app is not a stand-down">
             It does not end a phone call to 112, and it cannot guarantee that a provider who already accepted the request will stop. If you no longer need help, tell the service directly.
           </MBanner>
@@ -385,7 +376,7 @@ function ScreenContacts({ nav }) {
   const { CONTACTS } = window.DB;
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Emergency contacts" trailing={<MIconBtn icon="plus-lg" onClick={() => nav.push('addContact')} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Emergency contacts" trailing={<MIconBtn icon="plus-lg" ariaLabel="Add emergency contact" onClick={() => nav.push('addContact')} />} />
       <div className="scroll">
         <MBanner tone="info" title="Included in an SOS request">Attached to every emergency request. This prototype sends no messages.</MBanner>
         <div style={{ height: 16 }} />
@@ -394,13 +385,13 @@ function ScreenContacts({ nav }) {
             <div key={c.name} className="card-soft" style={{ display: 'flex', gap: 13, alignItems: 'center' }}>
               <Avatar tone={c.tone} size={44} radius={14}>{c.initials}</Avatar>
               <div className="t-col">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-                  <p className="t-title" style={{ flex: '0 1 auto' }}>{c.name}</p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px 8px', minWidth: 0 }}>
+                  <p className="t-title" style={{ flex: '0 1 auto', whiteSpace: 'normal' }}>{c.name}</p>
                   {c.primary && <MStatus tone="red" dot={false}>Primary</MStatus>}
                 </div>
                 <p className="t-sub">{c.rel} · <span className="tnum" style={{ whiteSpace: 'nowrap' }}>{c.phone}</span></p>
               </div>
-              <MIconBtn icon="telephone-fill" variant="solid" onClick={() => nav.toast(`Calling ${c.name.split(' ')[0]}…`, 'telephone-fill')} />
+              <MIconBtn icon="telephone-fill" variant="solid" ariaLabel={`Call ${c.name}`} onClick={() => nav.toast(`Calling ${c.name.split(' ')[0]}…`, 'telephone-fill')} />
             </div>
           ))}
         </div>
@@ -421,7 +412,7 @@ function ScreenMedical({ nav }) {
   ];
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medical ID" trailing={<MIconBtn icon="pencil" onClick={() => nav.push('editMedical')} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medical ID" trailing={<MIconBtn icon="pencil" ariaLabel="Edit Medical ID" onClick={() => nav.push('editMedical')} />} />
       <div className="scroll">
         <div className="slab red" style={{ borderRadius: 22, padding: 14, marginBottom: 10 }}>
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 13 }}>

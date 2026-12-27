@@ -28,6 +28,7 @@
   --ink: #221F33;             /* fixed dark: camera views, QR modules */
   --on: #FFFFFF;              /* on a filled surface */
   --plaque: #F8F7FC;          /* fixed light: behind QR codes */
+  --plaque-mark: #5527C2;     /* fixed violet: the heart in a QR code */
   --fg-1: #221F33;
   --fg-2: #444059;
   --fg-muted: #5C5773;
@@ -107,6 +108,17 @@
   color-scheme: dark;
 }
 
+/* the same in light and dark: painted parts that keep their own colour */
+:root {
+  --av-violet: #8E6BF3, #5B32CC; --av-blue: #8478EA, #5449B8; --av-green: #3FA57C, #1B7350; --av-red: #D9607A, #A83352; --av-amber: #B98328, #8A5607;
+  --band-amber-hi: #A8700F; --band-amber: #8A5607; --band-amber-lo: #6E4303;
+  --band-green-hi: #2C9A6E; --band-green: #1B7350; --band-green-lo: #125A3D;
+  --knob-hi: #FFFFFF; --knob: #EDEAF6; --knob-lo: #CDC7E0;
+  --success-hi: #3BB483; --dome-shine: #F4798A;
+  --plaque-green: #0B5E3D; --plaque-amber: #7A4600; --plaque-red: #A8142C;
+  --cam-hi: #3A3450; --cam: #221F2E; --cam-deep: #17151F;
+}
+
 /* older names that the screens still use, all pointing at the palette above */
 :root, .night {
   --emd-doctor: var(--action); --emd-info: var(--action); --emd-error: var(--accent); --emd-gray-900: var(--ink);
@@ -114,7 +126,7 @@
   --info-fg: var(--action-text); --info-bg: var(--action-soft);
   --border-1: var(--groove-d); --border-2: var(--edge); --bg-inverse: var(--fg-1);
   --disabled-fg: var(--fg-muted); --disabled-bg: var(--bg-2);
-  --focus-ring: var(--action); --focus-halo: var(--action-soft);
+  --focus-ring: var(--action-text); --focus-halo: var(--action-soft);
 
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;

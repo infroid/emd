@@ -17,8 +17,16 @@ function AuthSheet({ mode = 'signup', onClose, onOauth, onEmail, onAbha, onLegal
   const [sent, setSent] = useState(false);
   const [cool, setCool] = useState(0);
   useEffect(() => { if (cool <= 0) return; const t = setTimeout(() => setCool(cool - 1), 1000); return () => clearTimeout(t); }, [cool]);
+  // the sheet stays open and changes its content, so move the cursor along with it
+  const shown = React.useRef(false);
+  useEffect(() => {
+    if (shown.current === sent) return;
+    shown.current = sent;
+    const f = sent ? document.querySelector('.screen.live .sheet h3') : document.getElementById('auth-email');
+    if (f) f.focus();
+  }, [sent]);
   const send = () => {
-    if (!EMAIL_RE.test(email.trim())) { setErr('Enter a valid email address'); return; }
+    if (!EMAIL_RE.test(email.trim())) { setErr('Enter a valid email address'); const f = document.getElementById('auth-email'); if (f) f.focus(); return; }
     setErr(''); setSent(true); setCool(30);
   };
 
@@ -28,9 +36,9 @@ function AuthSheet({ mode = 'signup', onClose, onOauth, onEmail, onAbha, onLegal
       onClose={onClose}>
       <div className="m-banner info"><I name="envelope-open-fill" /><div><span className="t">Nothing is signed in yet</span>Opening the link in your inbox verifies you.</div></div>
       <div className="spacer-12" />
-      <div style={{ display: 'flex', gap: 8 }}>
-        <MButton variant="secondary" block icon="pencil" onClick={() => { setSent(false); setCool(0); }}>Change email</MButton>
-        <MButton variant="secondary" block icon="arrow-clockwise" onClick={() => cool === 0 && setCool(30)} style={{ opacity: cool > 0 ? .55 : 1, pointerEvents: cool > 0 ? 'none' : 'auto' }}>{cool > 0 ? `Resend in 0:${String(cool).padStart(2, '0')}` : 'Resend link'}</MButton>
+      <div className="btn-pair">
+        <MButton variant="secondary" icon="pencil" onClick={() => { setSent(false); setCool(0); }}>Change email</MButton>
+        <MButton variant="secondary" icon="arrow-clockwise" disabled={cool > 0} onClick={() => setCool(30)}>{cool > 0 ? `Resend in 0:${String(cool).padStart(2, '0')}` : 'Resend link'}</MButton>
       </div>
       <p style={{ fontSize: 11.5, color: 'var(--fg-muted)', lineHeight: 1.5, margin: '10px 2px 0' }}>Resending invalidates the previous link.</p>
       <div className="spacer-16" />
@@ -50,12 +58,12 @@ function AuthSheet({ mode = 'signup', onClose, onOauth, onEmail, onAbha, onLegal
       <button className="m-btn primary block" style={{ justifyContent: 'center', gap: 10 }} onClick={onAbha}>
         <i className="bi bi-heart-pulse-fill" style={{ fontSize: 17 }} /> Continue with ABHA
       </button>
-      <p style={{ fontSize: 12, color: 'var(--fg-muted)', textAlign: 'center', margin: '8px 0 0' }}>Ayushman Bharat Health Account · one ID for all your records</p>
+      <p style={{ fontSize: 12, color: 'var(--fg-muted)', textAlign: 'center', textWrap: 'balance', margin: '8px 0 0' }}>Ayushman Bharat Health Account{'\u00a0'}· one ID for all your records</p>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '16px 0' }}>
-        <div style={{ flex: 1, height: 1, background: 'var(--border-1)' }} />
+        <div className="m-menu-sep" style={{ flex: 1, margin: 0 }} />
         <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>or continue with</span>
-        <div style={{ flex: 1, height: 1, background: 'var(--border-1)' }} />
+        <div className="m-menu-sep" style={{ flex: 1, margin: 0 }} />
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -68,18 +76,21 @@ function AuthSheet({ mode = 'signup', onClose, onOauth, onEmail, onAbha, onLegal
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '18px 0' }}>
-        <div style={{ flex: 1, height: 1, background: 'var(--border-1)' }} />
+        <div className="m-menu-sep" style={{ flex: 1, margin: 0 }} />
         <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>or with email</span>
-        <div style={{ flex: 1, height: 1, background: 'var(--border-1)' }} />
+        <div className="m-menu-sep" style={{ flex: 1, margin: 0 }} />
       </div>
 
-      <MField label="Email" placeholder="you@example.com" type="email" value={email} onChange={e => { setEmail(e.target.value); if (err) setErr(''); }} error={err} help="We'll send a magic sign-in link — no password needed" />
-      <div className="spacer-12" />
-      <MButton variant="primary" block icon="envelope-fill" onClick={send}>Send magic link</MButton>
+      {/* a form, so Enter in the field sends too */}
+      <form noValidate onSubmit={e => { e.preventDefault(); send(); }}>
+        <MField id="auth-email" label="Email" placeholder="you@example.com" type="email" autoComplete="email" value={email} onChange={e => { setEmail(e.target.value); if (err) setErr(''); }} error={err} help="We'll send a magic sign-in link — no password needed" />
+        <div className="spacer-12" />
+        <MButton variant="primary" block icon="envelope-fill" onClick={send}>Send magic link</MButton>
+      </form>
 
-      <p style={{ fontSize: 12, color: 'var(--fg-muted)', lineHeight: 1.6, textAlign: 'center', margin: '16px 0 0' }}>
-        <button type="button" className="link-inline" onClick={() => onLegal && onLegal('terms')}>Terms</button> · <button type="button" className="link-inline" onClick={() => onLegal && onLegal('privacy')}>Privacy notice</button>
-        {isLogin ? '' : ' · you choose what to agree to next'}
+      <p style={{ fontSize: 12, color: 'var(--fg-muted)', lineHeight: 1.6, textAlign: 'center', textWrap: 'balance', margin: '16px 0 0' }}>
+        <button type="button" className="link-inline" onClick={() => onLegal && onLegal('terms')}>Terms</button> · <span style={{ whiteSpace: 'nowrap' }}><button type="button" className="link-inline" onClick={() => onLegal && onLegal('privacy')}>Privacy notice</button>{isLogin ? '' : ' ·'}</span>
+        {!isLogin && <span style={{ display: 'inline-block', marginLeft: 4 }}>you choose what to agree to next</span>}
       </p>
     </BottomSheet>
   );
@@ -113,7 +124,7 @@ function OtpFields({ digits, onChange, invalid, disabled }) {
         <input key={i} ref={el => refs.current[i] = el} value={v} maxLength={1} inputMode="numeric" autoComplete={i === 0 ? 'one-time-code' : 'off'}
           disabled={disabled} onChange={e => set(i, e.target.value)} onKeyDown={e => onKey(i, e)} onPaste={onPaste}
           className={v ? 'filled' : ''} aria-label={`Digit ${i + 1} of 6`}
-          style={invalid ? { borderColor: 'var(--accent)', color: 'var(--accent-text)' } : (disabled ? { opacity: .55 } : undefined)} />
+          style={{ outlineColor: invalid ? 'var(--accent)' : undefined, color: invalid ? 'var(--accent-text)' : undefined, opacity: disabled ? .55 : undefined }} />
       ))}
     </div>
   );
@@ -134,6 +145,10 @@ function OtpSheet({ phone, onClose, onVerify, onEditNumber }) {
   const expired = left <= 0;
   const locked = attempts >= MAX_ATTEMPTS;
   const code = digits.join('');
+  // the cursor starts in the first box, and goes back there after a wrong code
+  const cells = React.useRef(null);
+  const focusFirst = () => { const f = cells.current && cells.current.querySelector('input'); if (f) f.focus({ preventScroll: true }); };
+  useEffect(focusFirst, []);
   const complete = code.length === 6 && digits.every(Boolean);
   const canVerify = complete && !expired && !locked;
   const resend = () => { setDigits(EMPTY); setAttempts(0); setErr(''); setLeft(600); setCool(30); };
@@ -141,7 +156,7 @@ function OtpSheet({ phone, onClose, onVerify, onEditNumber }) {
     if (!canVerify) return;
     if (code !== DEMO_CODE) {
       const n = attempts + 1;
-      setAttempts(n); setDigits(EMPTY);
+      setAttempts(n); setDigits(EMPTY); focusFirst();
       setErr(n >= MAX_ATTEMPTS ? 'Too many incorrect attempts. Request a new code to try again.' : `That code isn't right. ${MAX_ATTEMPTS - n} attempt${MAX_ATTEMPTS - n === 1 ? '' : 's'} left before you'll need a new code.`);
       return;
     }
@@ -154,13 +169,15 @@ function OtpSheet({ phone, onClose, onVerify, onEditNumber }) {
       title="Verify your number"
       sub={<React.Fragment>Enter the 6-digit code sent to <strong style={{ color: 'var(--fg-1)' }}>{phone}</strong>.</React.Fragment>}
       onClose={onClose}>
-      <OtpFields digits={digits} onChange={d => { setDigits(d); if (err && !locked) setErr(''); }} invalid={!!message} disabled={locked} />
+      <div ref={cells} onKeyDown={e => { if (e.key === 'Enter') verify(); }}>
+        <OtpFields digits={digits} onChange={d => { setDigits(d); if (err && !locked) setErr(''); }} invalid={!!message} disabled={locked} />
+      </div>
       {message
         ? <p role="alert" style={{ fontSize: 12.5, color: 'var(--accent-text)', fontWeight: 600, margin: '10px 2px 0', lineHeight: 1.45 }}><I name="exclamation-circle-fill" style={{ marginRight: 6 }} />{message}</p>
         : <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '10px 2px 0' }}>Expires in {mm}:{ss} · {MAX_ATTEMPTS - attempts} attempts left</p>}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 14, gap: 8 }}>
         <button className="m-btn ghost" onClick={onEditNumber} style={{ padding: '8px 12px', minHeight: 44, fontSize: 13 }}>Edit number</button>
-        <button className="m-btn ghost" disabled={cool > 0} onClick={resend} style={{ padding: '8px 12px', minHeight: 44, fontSize: 13, opacity: cool > 0 ? .6 : 1 }}>
+        <button className="m-btn ghost" disabled={cool > 0} onClick={resend} style={{ padding: '8px 12px', minHeight: 44, fontSize: 13 }}>
           {cool > 0 ? `Resend in 0:${String(cool).padStart(2, '0')}` : 'Resend code'}
         </button>
       </div>
@@ -221,10 +238,10 @@ function ScreenSplash({ nav }) {
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, marginTop: 18 }}>
             <span style={{
-              width: 20, height: 20, borderRadius: 99, background: '#15855A',
+              width: 20, height: 20, borderRadius: 99, background: 'var(--c-green)',
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
             }}>
-              <I name="check-lg" style={{ color: 'var(--on)', fontSize: 12, fontWeight: 700 }} />
+              <I name="check-lg" style={{ color: 'var(--bg-1)', fontSize: 12, fontWeight: 700 }} />
             </span>
             <span style={{ fontSize: 12.5, color: 'var(--fg-2)', fontWeight: 600 }}>ABDM Compliant</span>
           </div>
@@ -278,10 +295,12 @@ function ScreenConfirm({ nav, params }) {
   const [tips, setTips] = useState(false);
   const [tried, setTried] = useState(false);
   const fullPhone = () => { const d = normPhone(phone); return d.startsWith('+') ? d : (d ? cc + d : ''); };
+  // the field can be out of view when the button is pressed: focus brings it back
+  const toPhone = () => { const f = document.getElementById('cf-phone'); if (f) f.focus(); };
   const cont = () => {
     const p = fullPhone();
-    if (!p) { setErr('Enter your mobile number to continue'); return; }
-    if (!E164_RE.test(p)) { setErr(`Check the number — digits only after the country code, e.g. ${cc} 98765 43210`); return; }
+    if (!p) { setErr('Enter your mobile number to continue'); toPhone(); return; }
+    if (!E164_RE.test(p)) { setErr(`Check the number — digits only after the country code, e.g. ${cc} 98765 43210`); toPhone(); return; }
     setErr('');
     if (!adult || !agree) { setTried(true); return; }
     if (abha) { nav.reset('home'); nav.toast('Signed in with ABHA', 'patch-check-fill'); return; }
@@ -315,7 +334,7 @@ function ScreenConfirm({ nav, params }) {
               <input id="cf-phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="98765 43210" value={phone}
                 onChange={e => { setPhone(e.target.value); if (err) setErr(''); }}
                 aria-invalid={err ? 'true' : undefined} aria-describedby={`cf-phone-help${err ? ' cf-phone-err' : ''}`}
-                style={{ flex: 1, minWidth: 0 }} />
+                style={{ flex: 1, minWidth: 0, scrollMarginTop: 80 }} />
             </div>
             <span className="help" id="cf-phone-help">Used to reach you and for SOS · e.g. {cc} 98765 43210</span>
             {err && <span className="help err" role="alert" id="cf-phone-err">{err}</span>}
@@ -337,7 +356,7 @@ function ScreenConfirm({ nav, params }) {
       </div>
 
       {otp && (
-        <OtpSheet phone={fullPhone()} onClose={() => setOtp(false)} onEditNumber={() => setOtp(false)} onVerify={() => nav.reset('home')} />
+        <OtpSheet phone={fullPhone()} onClose={() => setOtp(false)} onEditNumber={() => { setOtp(false); setTimeout(toPhone, 0); }} onVerify={() => nav.reset('home')} />
       )}
     </React.Fragment>
   );

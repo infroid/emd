@@ -34,6 +34,9 @@ function DocThumb({ w = 54, h = 68 }) {
   );
 }
 
+// File names have no spaces, so give them somewhere to break
+const softName = (s) => s.split('_').map((x, i) => <React.Fragment key={i}>{i > 0 && <React.Fragment>_<wbr /></React.Fragment>}{x}</React.Fragment>);
+
 function ConfChip({ f }) {
   if (f.edited) return <MStatus tone="blue" dot={false} style={{ flexShrink: 0 }}>You corrected</MStatus>;
   if (f.conf === 'low') return <MStatus tone="amber" dot={false} style={{ flexShrink: 0 }}>Check this</MStatus>;
@@ -45,7 +48,7 @@ function FieldRow({ f, onEdit }) {
   return (
     <button className={`card-soft tap ${unsure ? 'unsure' : ''}`} onClick={onEdit} aria-label={`Edit ${f.k}`} style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 10, padding: '11px 14px' }}>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: '.01em', color: 'var(--fg-muted)' }}>{f.k} · page {f.page}</p>
+        <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: '.01em', color: 'var(--fg-muted)' }}>{f.k} · page{'\u00a0'}{f.page}</p>
         <p style={{ margin: '2px 0 0', fontSize: 14.5, fontWeight: 600, color: f.v ? 'var(--fg-1)' : 'var(--fg-muted)', fontStyle: f.v ? 'normal' : 'italic' }}>{f.v ? `${f.v}${f.unit ? ' ' + f.unit : ''}` : (f.edited ? 'Left blank' : 'Not read')}</p>
         {unsure && <p style={{ margin: '3px 0 0', fontSize: 11.5, color: 'var(--fg-muted)', lineHeight: 1.45 }}>{f.why}</p>}
       </div>
@@ -116,7 +119,7 @@ function ScreenUpload({ nav }) {
   };
 
   const srcCard = ([img, title, sub, go]) => (
-    <button key={title} className="card-soft tap" style={{ display: 'flex', gap: 13, alignItems: 'center', textAlign: 'left', width: '100%', border: '1px solid var(--border-1)' }} onClick={go}>
+    <button key={title} className="card-soft tap" style={{ display: 'flex', gap: 13, alignItems: 'center', textAlign: 'left', width: '100%' }} onClick={go}>
       <span style={{ width: 46, height: 46, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><img src={img} alt="" style={{ width: 42, height: 42, objectFit: 'contain' }} /></span>
       <div style={{ flex: 1 }}>
         <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, margin: 0, color: 'var(--fg-1)' }}>{title}</p>
@@ -192,11 +195,12 @@ function ScreenUpload({ nav }) {
             <div className="card-soft" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
               <DocThumb w={44} h={56} />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)' }}>{meta.file}</p>
+                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)', overflowWrap: 'anywhere' }}>{softName(meta.file)}</p>
                 <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{meta.meta}</p>
               </div>
               <MStatus tone="blue" dot={false}>{pct}%</MStatus>
             </div>
+            <div className="spacer-8" />
             <ScoreBar value={pct} color="var(--emd-info)" />
             <p className="muted" style={{ fontSize: 12.5, margin: '12px 2px 0', lineHeight: 1.55 }}>Uploading over an encrypted connection. Next we read the text (OCR) and you review every field — nothing files itself.</p>
             <div className="spacer-16" />
@@ -206,9 +210,11 @@ function ScreenUpload({ nav }) {
 
         {stage === 'reading' && (
           <div style={{ textAlign: 'center', paddingTop: 44 }}>
-            <Ring value={pct} size={130} stroke={10} color="var(--emd-info)" track="var(--bg-3)">
-              <div className="metric-hero" style={{ fontSize: 30 }}>{pct}%</div>
-            </Ring>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <Ring value={pct} size={130} stroke={10} color="var(--emd-info)" track="var(--bg-3)">
+                <div className="metric-hero" style={{ fontSize: 30 }}>{pct}%</div>
+              </Ring>
+            </div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, margin: '24px 0 6px' }}>{src === 'provider' ? `Fetching from ${srcName}…` : src === 'health' ? 'Syncing Apple Health…' : 'Reading your document…'}</h3>
             <p className="muted" style={{ fontSize: 13.5 }}>{src === 'provider' ? 'Pulling records over ABDM with your consent — already structured.' : src === 'health' ? 'Vitals, steps and sleep — structured data, no document read needed.' : 'Extracting text (OCR) and matching it to your record categories.'}</p>
             {src !== 'provider' && src !== 'health' && <p className="muted" style={{ fontSize: 12, marginTop: 4 }}>You'll review everything before it's filed. Usually under 10 seconds.</p>}
@@ -256,7 +262,7 @@ function ScreenUpload({ nav }) {
             <div className="card-soft" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
               <DocThumb />
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)' }}>{meta.file}</p>
+                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)', overflowWrap: 'anywhere' }}>{softName(meta.file)}</p>
                 <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{meta.meta}</p>
                 <p style={{ fontSize: 11.5, color: 'var(--fg-muted)', margin: '4px 0 0' }}>Kept unchanged with the record, whatever you edit below.</p>
               </div>
@@ -271,7 +277,7 @@ function ScreenUpload({ nav }) {
             <div className="spacer-16" />
             <SectionLabel>Files under</SectionLabel>
             <button className="card-soft tap" onClick={() => setCatSheet(true)} style={{ width: '100%', textAlign: 'left', display: 'flex', gap: 12, alignItems: 'center' }}>
-              <span className="ico tone-blue"><I name="folder-fill" /></span>
+              <span className="ico tone-blue" style={{ width: 40, height: 40, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}><I name="folder-fill" /></span>
               <div style={{ flex: 1 }}>
                 <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)' }}>{fileCat}</p>
                 <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>Suggested link: Heart · applied only when you file</p>
@@ -283,7 +289,7 @@ function ScreenUpload({ nav }) {
             <MButton variant="primary" block icon="check2-circle" onClick={() => { setMode('values'); setStage('filed'); }}>{lows > 0 ? `File to vault · ${lows} unconfirmed` : 'File to vault'}</MButton>
             {lows > 0 && <p className="muted center" style={{ fontSize: 11.5, margin: '8px 0 0', lineHeight: 1.5 }}>Unconfirmed fields file as drafts — they never count toward scores or organ links until you confirm them.</p>}
             <div className="spacer-8" />
-            <MButton variant="secondary" block icon="file-earmark-lock" onClick={() => { setMode('original'); setStage('filed'); }}>Keep original only — no extracted values</MButton>
+            <MButton variant="secondary" block icon="file-earmark-lock" style={{ fontSize: 14, padding: '10px 12px', whiteSpace: 'normal', lineHeight: 1.3 }} onClick={() => { setMode('original'); setStage('filed'); }}>Keep original only — no extracted values</MButton>
             <div className="spacer-8" />
             <MButton variant="ghost" block onClick={() => { nav.pop(); nav.toast('Discarded — nothing was filed', 'trash'); }}>Discard upload</MButton>
           </React.Fragment>
@@ -291,9 +297,7 @@ function ScreenUpload({ nav }) {
 
         {stage === 'filed' && (
           <div style={{ textAlign: 'center', paddingTop: 44 }}>
-            <div style={{ width: 92, height: 92, borderRadius: '50%', background: 'var(--success-bg)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 8px' }}>
-              <I name="check-lg" style={{ fontSize: 44, color: 'var(--success-fg)' }} />
-            </div>
+            <div className="splash-dish sm" style={{ margin: '0 auto 8px' }}><img src="assets/obj/tick.webp" alt="" /></div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, margin: '14px 0 6px' }}>{mode === 'original' ? 'Original saved' : mode === 'sync' ? (src === 'health' ? 'Apple Health synced' : 'Records pulled') : 'Reviewed & filed'}</h3>
             <p className="muted" style={{ fontSize: 13.5, maxWidth: 270, margin: '0 auto 16px', lineHeight: 1.55 }}>
               {mode === 'values' && <React.Fragment>Lipid Panel filed under {fileCat} and linked to your Heart — exactly as you reviewed it. The original scan stays attached to the record.</React.Fragment>}
@@ -312,7 +316,7 @@ function ScreenUpload({ nav }) {
       </div>
 
       {viewOrig && (
-        <BottomSheet title={meta.file} sub={`${meta.meta} · original is never altered`} onClose={() => setViewOrig(false)}>
+        <BottomSheet title={meta.file} sub={`${meta.meta} · original is never altered`} modal onClose={() => setViewOrig(false)}>
           <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0 4px' }}><DocThumb w={200} h={258} /></div>
           <p className="muted center" style={{ fontSize: 11.5, margin: '10px 0 12px' }}>Prototype preview — the full-resolution scan opens here.</p>
           <MButton variant="secondary" block onClick={() => setViewOrig(false)}>Close</MButton>
@@ -320,12 +324,14 @@ function ScreenUpload({ nav }) {
       )}
 
       {editIdx !== null && (
-        <BottomSheet title={`Edit — ${fields[editIdx].k}`} sub={`Read from page ${fields[editIdx].page} · compare with the original`} onClose={() => setEditIdx(null)}>
+        <BottomSheet title={`Edit — ${fields[editIdx].k}`} sub={`Read from page ${fields[editIdx].page} · compare with the original`} modal onClose={() => setEditIdx(null)}>
           <div className="card-soft" style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
             <DocThumb w={40} h={52} />
             <p className="muted" style={{ fontSize: 12.5, margin: 0, flex: 1, lineHeight: 1.5 }}>On the scan: <b style={{ color: 'var(--fg-1)' }}>{fields[editIdx].ocr ? `“${fields[editIdx].ocr}${fields[editIdx].unit ? ' ' + fields[editIdx].unit : ''}”` : 'unreadable'}</b>{fields[editIdx].conf === 'low' ? ' · low confidence' : ''}</p>
           </div>
-          <MField label={fields[editIdx].k} value={editVal} onChange={e => setEditVal(e.target.value)} placeholder="Type exactly what the original says" help={fields[editIdx].unit ? `Unit: ${fields[editIdx].unit} · leave blank if unreadable` : 'Leave blank if unreadable'} />
+          <div onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); saveEdit(); } }}>
+            <MField label={fields[editIdx].k} value={editVal} onChange={e => setEditVal(e.target.value)} placeholder="Type exactly what the original says" help={fields[editIdx].unit ? `Unit: ${fields[editIdx].unit} · leave blank if unreadable` : 'Leave blank if unreadable'} />
+          </div>
           <div className="spacer-12" />
           <MButton variant="primary" block icon="check-lg" onClick={saveEdit}>Save correction</MButton>
           <div className="spacer-8" />
@@ -334,14 +340,18 @@ function ScreenUpload({ nav }) {
       )}
 
       {catSheet && (
-        <BottomSheet title="File under" sub="Changing the category never changes the document" onClose={() => setCatSheet(false)}>
-          <MList>
+        <BottomSheet title="File under" sub="Changing the category never changes the document" modal onClose={() => setCatSheet(false)}>
+          <div className="stack-10">
             {FILE_CATS.map(c => (
-              <MRow key={c} icon={c === fileCat ? 'check-circle-fill' : 'circle'} iconTone={c === fileCat ? 'blue' : 'gray'} title={c}
-                sub={c === 'Lab results' ? 'Suggested from the document type' : null} chev={false}
-                onClick={() => { setFileCat(c); setCatSheet(false); }} />
+              <button key={c} type="button" className="card-soft tap pick" aria-pressed={c === fileCat} onClick={() => { setFileCat(c); setCatSheet(false); }} style={{ width: '100%', minHeight: 56, textAlign: 'left', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px' }}>
+                <div style={{ flex: 1 }}>
+                  <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, margin: 0, color: 'var(--fg-1)' }}>{c}</p>
+                  {c === 'Lab results' && <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>Suggested from the document type</p>}
+                </div>
+                <Tick on={c === fileCat} />
+              </button>
             ))}
-          </MList>
+          </div>
         </BottomSheet>
       )}
     </React.Fragment>

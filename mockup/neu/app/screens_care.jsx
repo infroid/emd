@@ -27,11 +27,13 @@ function ScreenHelpCenter({ nav }) {
                 const k = g.group + qq;
                 const on = open === k;
                 return (
-                  <div key={k}>
-                    <button className="m-list-row" onClick={() => setOpen(on ? null : k)} aria-expanded={on}>
-                      <div className="meta"><p className="t" style={{ whiteSpace: 'normal' }}>{qq}</p></div>
-                      <I name={on ? 'chevron-up' : 'chevron-down'} className="bi chev" />
-                    </button>
+                  <div key={k} className="notice-row">
+                    <div>
+                      <button className="m-list-row" onClick={() => setOpen(on ? null : k)} aria-expanded={on}>
+                        <div className="meta"><p className="t" style={{ whiteSpace: 'normal' }}>{qq}</p></div>
+                        <I name={on ? 'chevron-up' : 'chevron-down'} className="bi chev" />
+                      </button>
+                    </div>
                     {on && <p style={{ fontSize: 13, color: 'var(--fg-2)', lineHeight: 1.55, margin: 0, padding: '0 16px 14px 16px' }}>{aa}</p>}
                   </div>
                 );
@@ -69,10 +71,11 @@ function ScreenSupportChat({ nav, params }) {
   ]);
   const [chips, setChips] = useState(!topic);
   const [draft, setDraft] = useState('');
-  const scRef = useRef(null);
+  const scRef = useRef(null), box = useRef(null);
   useEffect(() => { if (scRef.current) scRef.current.scrollTop = scRef.current.scrollHeight; }, [msgs]);
-  const pick = (k) => {
+  const pick = (k, byKey) => {
     setChips(false);
+    if (byKey && box.current) box.current.focus();   // the chips are gone, so a keyboard user carries on in the text box
     setMsgs(m => [...m, { me: true, t: k, time: 'now' }]);
     setTimeout(() => setMsgs(m => [...m, { me: false, t: CANNED[k], time: 'now' }]), 700);
   };
@@ -86,7 +89,7 @@ function ScreenSupportChat({ nav, params }) {
     <React.Fragment>
       <MHeader leading={<MBack onClick={() => nav.pop()} />}
         title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><span className="ico tone-red" style={{ width: 28, height: 28, borderRadius: 9, fontSize: 13, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><I name="headset" /></span>EMD Care</span>}
-        trailing={<MIconBtn icon="question-circle" onClick={() => nav.push('helpCenter')} />} />
+        trailing={<MIconBtn icon="question-circle" ariaLabel="Help centre" onClick={() => nav.push('helpCenter')} />} />
       <div className="scroll chat-scroll" ref={scRef} style={{ background: 'var(--bg-2)' }}>
         <div className="chat-day">Support · online</div>
         {msgs.map((m, i) => (
@@ -94,14 +97,14 @@ function ScreenSupportChat({ nav, params }) {
         ))}
         {chips && (
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '6px 4px' }}>
-            {Object.keys(CANNED).map(k => <button key={k} className="hi-chip tap" onClick={() => pick(k)}>{k}</button>)}
+            {Object.keys(CANNED).map(k => <button key={k} className="hi-chip tap" onClick={(e) => pick(k, e.detail === 0)}>{k}</button>)}
           </div>
         )}
       </div>
       <div className="chat-bar">
-        <MIconBtn icon="paperclip" onClick={() => nav.toast('Attach a screenshot or report', 'paperclip')} />
-        <input placeholder="Describe the issue…" aria-label="Describe the issue" value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => e.key === 'Enter' && send()} />
-        <MIconBtn icon="send-fill" variant="solid" onClick={send} />
+        <MIconBtn icon="paperclip" ariaLabel="Attach a file" onClick={() => nav.toast('Attach a screenshot or report', 'paperclip')} />
+        <input ref={box} placeholder="Describe the issue…" aria-label="Describe the issue" value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => e.key === 'Enter' && send()} />
+        <MIconBtn icon="send-fill" variant="solid" ariaLabel="Send" onClick={send} />
       </div>
     </React.Fragment>
   );
@@ -204,14 +207,9 @@ function SharedViewBanner({ nav }) {
 
 function StaticRows({ rows }) {
   return (
-    <div className="card-soft" style={{ padding: 0, marginBottom: 14, overflow: 'hidden' }}>
-      {rows.map(([t, s], i) => (
-        <div key={t} style={{ padding: '12px 14px', borderTop: i ? '1px solid var(--border-1)' : 0 }}>
-          <p style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, color: 'var(--fg-1)' }}>{t}</p>
-          <p style={{ margin: '2px 0 0', fontSize: 12.5, color: 'var(--fg-muted)' }}>{s}</p>
-        </div>
-      ))}
-    </div>
+    <MList style={{ marginBottom: 14 }}>
+      {rows.map(([t, s]) => <MRow key={t} title={t} sub={s} chev={false} />)}
+    </MList>
   );
 }
 
@@ -344,13 +342,14 @@ function ScreenClaims({ nav }) {
 
         <div className="stack-10">
           {CLAIMS.map(c => (
-            <button key={c.id} className="card-soft tap" style={{ width: '100%', textAlign: 'left', border: '1px solid var(--border-1)' }} onClick={() => setOpenClaim(c)}>
+            <button key={c.id} className="card-soft tap" style={{ width: '100%', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--font-body)' }} onClick={() => setOpenClaim(c)}>
               <div>
                 <MStatus tone={c.tone} dot={false}>{c.status}</MStatus>
                 <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, margin: '8px 0 0', color: 'var(--fg-1)' }}>{c.title}</p>
                 <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '3px 0 0' }}>{c.org} · {c.date} · {c.ref}</p>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border-1)' }}>
+              <div className="m-menu-sep" style={{ margin: '10px 0' }} />
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontSize: 12, color: 'var(--fg-muted)' }}><I name="clock" style={{ fontSize: 11 }} /> {c.steps[c.steps.length - 1][0]}</span>
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, color: 'var(--fg-1)' }}>{c.amount}</span>
               </div>

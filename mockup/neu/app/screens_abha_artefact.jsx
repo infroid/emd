@@ -67,10 +67,9 @@ function JsonView({ obj }) {
     while ((m = re.exec(src))) {
       if (m.index > last) out.push(src.slice(last, m.index));
       const tok = m[0];
-      let color = 'var(--on)'; // strings — warm brand tint
+      let color = 'var(--fg-1)'; // strings, numbers
       if (tok[0] === '"' && /^\s*:/.test(src.slice(m.index + tok.length))) color = 'var(--action-text)'; // keys
       else if (/^(true|false|null)$/.test(tok)) color = 'var(--success-fg)';
-      else if (tok[0] !== '"') color = 'var(--on)'; // numbers
       out.push(<span key={k++} style={{ color }}>{tok}</span>);
       last = m.index + tok.length;
     }
@@ -78,7 +77,7 @@ function JsonView({ obj }) {
     return out;
   }, [obj]);
   return (
-    <pre style={{ margin: 0, padding: '14px 16px', fontFamily: 'var(--font-mono)', fontSize: 11.5, lineHeight: 1.65, color: 'color-mix(in srgb, var(--on) 50%, transparent)', whiteSpace: 'pre', overflowX: 'auto' }}>{nodes}</pre>
+    <pre tabIndex={0} aria-label="consent-artefact.json" style={{ margin: 0, padding: '12px 16px 14px', fontFamily: 'var(--font-mono)', fontSize: 11.5, lineHeight: 1.65, color: 'var(--fg-muted)', whiteSpace: 'pre', overflowX: 'auto', outlineOffset: -3, borderRadius: 16 }}>{nodes}</pre>
   );
 }
 
@@ -142,19 +141,20 @@ function ScreenConsentArtefact({ nav, params }) {
         <MBanner tone="info" title={tr('For your developers', 'डेवलपर हेतु')}>{tr('This is the exact payload the ABDM consent manager (HIE-CM) exchanges for this grant — FHIR R4 aligned, signed, and auditable.', 'यह वही पेलोड है जो ABDM सहमति प्रबंधक (HIE-CM) इस अनुमति हेतु भेजता है — FHIR R4, हस्ताक्षरित व ऑडिट-योग्य।')}</MBanner>
         <div className="spacer-12" />
 
-        {/* code card */}
-        <div style={{ borderRadius: 18, overflow: 'hidden', background: 'var(--ink)', border: '1px solid var(--groove-d)', marginBottom: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderBottom: '1px solid var(--groove-d)' }}>
+        {/* code well: a dark screen pressed into the sheet, in both themes */}
+        <div className="night reply-bubble" style={{ margin: '0 0 14px', padding: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 6px 0 16px' }}>
             <I name="filetype-json" style={{ color: 'var(--action-text)', fontSize: 14 }} />
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'color-mix(in srgb, var(--on) 75%, transparent)', flex: 1 }}>consent-artefact.json</span>
-            <button onClick={copy} aria-label="Copy JSON" style={{ border: 0, background: 'color-mix(in srgb, var(--on) 10%, transparent)', color: 'var(--on)', borderRadius: 8, padding: '5px 10px', fontSize: 11, fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-body)' }}>
-              <I name="clipboard" style={{ fontSize: 11 }} /> {tr('Copy', 'कॉपी')}
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--fg-muted)', flex: 1, minWidth: 0 }}>consent-artefact.json</span>
+            <button type="button" className="m-btn ghost" onClick={copy} aria-label={tr('Copy JSON', 'JSON कॉपी')} style={{ minHeight: 44, padding: '8px 12px', fontSize: 12.5 }}>
+              <I name="clipboard" /> {tr('Copy', 'कॉपी')}
             </button>
           </div>
+          <div className="m-menu-sep" style={{ margin: '0 14px' }} />
           <JsonView obj={artefact} />
         </div>
 
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="btn-pair">
           <MButton variant="secondary" block icon="download" onClick={() => nav.toast(tr('Saved consent-artefact.json', 'JSON सहेजा गया'), 'download')}>{tr('Download .json', '.json डाउनलोड')}</MButton>
           <MButton variant="secondary" block icon="clipboard" onClick={copy}>{tr('Copy JSON', 'JSON कॉपी')}</MButton>
         </div>

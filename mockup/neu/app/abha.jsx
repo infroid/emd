@@ -142,7 +142,7 @@ function QrMock({ size = 120, seed = 'abha', fg = 'var(--ink)', logo = true }) {
       <g fill={fg}>{rects}</g>
       {logo && (
         <g>
-          <rect x={lc - ls / 2} y={lc - ls / 2} width={ls} height={ls} rx={ls * 0.28} fill="#5527C2" />
+          <rect x={lc - ls / 2} y={lc - ls / 2} width={ls} height={ls} rx={ls * 0.28} fill="var(--plaque-mark)" />
           <path transform={`translate(${lc} ${lc}) scale(${ls / 24})`} d="M0 6.5C-6 2-7-1-7-3.2A3.7 3.7 0 0 1 0-4.8 3.7 3.7 0 0 1 7-3.2C7-1 6 2 0 6.5Z" fill="#FFFFFF" shapeRendering="auto" />
         </g>
       )}
@@ -155,7 +155,7 @@ function AbhaCard({ identity, flipped = false, onFlip, tr }) {
   const T = tr || ((a) => a);
   const id = identity || (window.DB.ABHA.identity);
   return (
-    <div className="abha-card" onClick={onFlip} role="button" tabIndex={0} onKeyDown={e => { if (onFlip && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onFlip(); } }}>
+    <div className="abha-card" style={{ textAlign: 'left', cursor: onFlip ? undefined : 'default' }} {...(onFlip ? { onClick: onFlip, role: 'button', tabIndex: 0, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onFlip(); } } } : null)}>
 
       {!flipped ? (
         <div style={{ position: 'relative' }}>
@@ -181,14 +181,14 @@ function AbhaCard({ identity, flipped = false, onFlip, tr }) {
       ) : (
         <div style={{ position: 'relative', minHeight: 150, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: 'color-mix(in srgb, var(--on) 80%, transparent)' }}>{T('ABHA address', 'ABHA पता')}</span>
+            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--on)' }}>{T('ABHA address', 'ABHA पता')}</span>
             <AbhaMark size={26} />
           </div>
           <div>
             <p style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, fontSize: 20, color: 'var(--on)', margin: 0, letterSpacing: '.01em' }}>{id.address}</p>
-            <p style={{ fontSize: 12.5, color: 'color-mix(in srgb, var(--on) 82%, transparent)', margin: '6px 0 0' }}>{T('Issued', 'जारी')} {id.createdOn} · {T('via', 'द्वारा')} {id.createdVia}</p>
+            <p style={{ fontSize: 12.5, color: 'var(--on)', margin: '6px 0 0' }}>{T('Issued', 'जारी')} {id.createdOn} · {T('via', 'द्वारा')} {id.createdVia}</p>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, color: 'color-mix(in srgb, var(--on) 75%, transparent)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11, color: 'var(--on)' }}>
             <span>{T('Ayushman Bharat Digital Mission', 'आयुष्मान भारत डिजिटल मिशन')}</span>
             <span>1800-11-4477</span>
           </div>
@@ -222,18 +222,18 @@ function AbhaMiniCard({ identity, onClick, tr }) {
 function HiChip({ type, active, onClick, tr }) {
   const T = tr || ((a) => a);
   const meta = (window.DB.HI_TYPES || {})[type] || { label: type, icon: 'file-earmark', tone: 'gray' };
-  const Tag = onClick ? 'button' : 'span';
+  if (!onClick) return <span className={`hi-chip tone-${meta.tone}`}><i className={`bi bi-${meta.icon}`} />{T(meta.label, meta.hi)}</span>;
   return (
-    <Tag className={`hi-chip tone-${meta.tone} ${active ? 'on' : ''} ${onClick ? 'tap' : ''}`} onClick={onClick}>
-      <i className={`bi bi-${meta.icon}`} />{T(meta.label, meta.hi)}
-      {onClick && <i className={`bi bi-${active ? 'check-circle-fill' : 'circle'} hi-tick`} />}
-    </Tag>
+    <button type="button" className="m-chip pick" aria-pressed={!!active} onClick={onClick} style={active ? { color: 'var(--action-text)' } : undefined}>
+      <i className={`bi bi-${meta.icon}`} aria-hidden="true" />{T(meta.label, meta.hi)}
+      <i className={`bi bi-${active ? 'check-circle-fill' : 'circle'}`} aria-hidden="true" />
+    </button>
   );
 }
 
 function StepDots({ n, i }) {
   return (
-    <div className="abha-steps">
+    <div className="abha-steps" role="img" aria-label={`${i + 1} / ${n}`}>
       {Array.from({ length: n }).map((_, k) => (
         <span key={k} className={`abha-step ${k === i ? 'on' : ''} ${k < i ? 'done' : ''}`} />
       ))}
@@ -244,9 +244,9 @@ function StepDots({ n, i }) {
 // Language toggle used in ABHA headers
 function LangToggle({ lang, onChange }) {
   return (
-    <div className="abha-lang">
-      <button className={lang === 'en' ? 'on' : ''} onClick={() => onChange('en')}>EN</button>
-      <button className={lang === 'hi' ? 'on' : ''} onClick={() => onChange('hi')}>हिं</button>
+    <div className="abha-lang" role="group" aria-label="Language">
+      <button type="button" aria-pressed={lang === 'en'} className={lang === 'en' ? 'on' : ''} onClick={() => onChange('en')}>EN</button>
+      <button type="button" lang="hi" aria-pressed={lang === 'hi'} className={lang === 'hi' ? 'on' : ''} onClick={() => onChange('hi')}>हिं</button>
     </div>
   );
 }

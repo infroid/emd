@@ -36,17 +36,17 @@ function ScreenDxToday({ nav }) {
         <button className="m-btn secondary block" style={{ marginBottom: 12 }} onClick={() => nav.push('dxInbox')}><I name="chat-left-heart-fill" /> Open follow-ups</button>
         <SectionLabel action="Add walk-in">Queue</SectionLabel>
         <MList>
-          {q.map(x => (
-            <button key={x.n + x.t} className="m-list-row" onClick={() => x.go && nav.push('dxConsult')}>
+          {q.map(x => { const Row = x.go ? 'button' : 'div'; const at = x.n.lastIndexOf(' ') + 1; return (
+            <Row key={x.n + x.t} className="m-list-row" onClick={x.go ? () => nav.push('dxConsult') : undefined}>
               <span className="q-time">{x.t}</span>
               <Avatar tone={x.tone} size={36} radius={11}>{x.i}</Avatar>
               <div className="meta">
-                <p className="t">{x.n}{x.src && <I name={x.src === 'WhatsApp' ? 'whatsapp' : 'phone'} style={{ color: 'var(--success-fg)', fontSize: 12, marginLeft: 5 }} />}</p>
+                <p className="t">{x.n.slice(0, at)}<span style={{ whiteSpace: 'nowrap' }}>{x.n.slice(at)}{x.src && <I name={x.src === 'WhatsApp' ? 'whatsapp' : 'phone'} style={{ color: 'var(--success-fg)', fontSize: 12, marginLeft: 5 }} />}</span></p>
                 <p className="s">{x.s}</p>
               </div>
               <MStatus tone={x.st[1]} style={{ flexShrink: 0 }}>{x.st[0]}</MStatus>
-            </button>
-          ))}
+            </Row>
+          ); })}
         </MList>
       </div>
     </React.Fragment>
@@ -147,6 +147,7 @@ function ScreenDxInbox({ nav }) {
       <div className="scroll" style={{ padding: '8px 18px 122px' }}>
         <MSeg options={['Needs you · 2', 'Routine · 11', 'Done']} value={view} onChange={setView} />
         <div style={{ height: 12 }} />
+        {view.startsWith('Needs') && <React.Fragment>
         <div className="tri red">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <Avatar tone="amber" size={34} radius={10}>AM</Avatar>
@@ -158,10 +159,10 @@ function ScreenDxInbox({ nav }) {
           </div>
           <div className="reply-bubble">“Bukhar abhi bhi 102 hai, do baar ulti hui.”<small>Translated: Fever still 102°F, vomited twice.</small></div>
           <p style={{ fontSize: 12.5, margin: '0 0 8px', color: 'var(--fg-2)' }}><I name="stars" /> Flagged: fever not settling + vomiting after 3 days. Rx: Paracetamol, ORS.</p>
-          <div style={{ display: 'flex', gap: 6 }}>
-            <MButton variant="primary" icon="telephone-fill" onClick={() => nav.toast('Calling patient…', 'telephone-fill')}>Call</MButton>
-            <MButton variant="secondary" icon="calendar-plus" onClick={() => nav.toast('Visit offered for today', 'calendar-check-fill')}>Offer visit today</MButton>
-            <MIconBtn icon="chat-text" ariaLabel="Open the chat" onClick={() => nav.push('waFollow')} style={{ flexShrink: 0, marginLeft: 'auto' }} />
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <MButton variant="primary" icon="telephone-fill" style={{ flexShrink: 0, paddingInline: 13 }} onClick={() => nav.toast('Calling patient…', 'telephone-fill')}>Call</MButton>
+            <MButton variant="secondary" icon="calendar-plus" style={{ flex: 1, minWidth: 0, paddingInline: 8, whiteSpace: 'nowrap' }} onClick={() => nav.toast('Visit offered for today', 'calendar-check-fill')}>Offer visit today</MButton>
+            <MIconBtn icon="chat-text" ariaLabel="Open the chat" onClick={() => nav.push('waFollow')} style={{ flexShrink: 0 }} />
           </div>
         </div>
         <div className="tri amber">
@@ -180,10 +181,11 @@ function ScreenDxInbox({ nav }) {
             <MButton variant="secondary" icon="send">Send my advice</MButton>
           </div>
         </div>
-        <MList>
+        </React.Fragment>}
+        {view === 'Done' ? <p className="muted center" style={{ padding: 30 }}>Nothing marked done yet.</p> : <MList>
           <MRow icon="check2-all" iconTone="green" title="9 patients on track" sub="Took medicines as planned" trailing="Review" />
           <MRow icon="arrow-repeat" iconTone="blue" title="2 refill requests" sub="Telmisartan · Atorvastatin" trailing="Approve" />
-        </MList>
+        </MList>}
         <p className="muted" style={{ fontSize: 12, margin: '10px 2px 0' }}>AI only sorts and translates replies. It never sends medical advice by itself.</p>
       </div>
     </React.Fragment>
@@ -196,7 +198,7 @@ function WaShell({ title, sub, children }) {
   return (
     <div className="wa">
       <div className="wa-top">
-        <button className="m-iconbtn ghost" style={{ color: 'var(--on)' }} aria-label="Back" onClick={() => nav.pop()}><I name="chevron-left" /></button>
+        <button className="m-iconbtn ghost" style={{ color: 'var(--on)', outlineColor: 'var(--on)' }} aria-label="Back" onClick={() => nav.pop()}><I name="chevron-left" /></button>
         <Avatar tone="green" size={36} radius={18}>NC</Avatar>
         <div style={{ flex: 1 }}>
           <p className="t">{title} <I name="patch-check-fill" style={{ color: 'var(--on)', fontSize: 12 }} /></p>
@@ -267,7 +269,7 @@ function ScreenPxVisit({ nav }) {
         </div>
         <SectionLabel>Your plan</SectionLabel>
         <MList style={{ marginBottom: 12 }}>
-          {meds.map(m => <MRow key={m[1]} icon={m[0]} iconTone={m[4]} title={m[2]} sub={m[3] ? `${m[1]} · ${m[3]}` : m[1]} chev={false} right={<LiveSwitch start label={`Remind me: ${m[2]}`} />} />)}
+          {meds.map(m => <MRow key={m[1]} icon={m[0]} iconTone={m[4]} title={m[2]} sub={m[3] ? `${m[1]} · ${m[3]}` : m[1]} chev={false} right={<LiveSwitch start label={`Remind me: ${m[2]}, ${m[1]}`} />} />)}
         </MList>
         <SectionLabel>Next steps</SectionLabel>
         <MList style={{ marginBottom: 12 }}>
@@ -332,7 +334,7 @@ function ScreenPxConsent({ nav }) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <Avatar tone="green" size={34} radius={10}>LB</Avatar>
             <div style={{ flex: 1 }}><p style={{ margin: 0, fontWeight: 700, fontSize: 13.5 }}>City Diagnostics Lab</p><p className="muted" style={{ margin: 0, fontSize: 12 }}>Sample partner lab</p></div>
-            <MStatus tone="amber">Expires in 6 days</MStatus>
+            <MStatus tone="amber" style={{ flexShrink: 0, textTransform: 'none', letterSpacing: 0 }}>Expires in 6 days</MStatus>
           </div>
           <p className="k">Can see</p><p className="v">Test orders only</p>
           <p className="k">Purpose</p><p className="v">Run the HbA1c test your doctor ordered</p>

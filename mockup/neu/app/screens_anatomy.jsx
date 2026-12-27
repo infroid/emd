@@ -4,7 +4,6 @@
 
 const { useState } = React;
 
-const scoreColor = (s, status) => status ? (status === 'Watch' ? 'var(--emd-warning)' : 'var(--emd-success)') : (s >= 85 ? 'var(--emd-success)' : s >= 73 ? 'var(--emd-warning)' : 'var(--accent)');
 const scoreTone  = s => s >= 85 ? 'green'   : s >= 73 ? 'amber'   : 'red';
 
 function ScreenAnatomy({ nav }) {
@@ -19,7 +18,7 @@ function ScreenAnatomy({ nav }) {
 
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Body map" trailing={<MIconBtn icon="info-circle" obj="assets/obj/info.webp" onClick={() => nav.toast('Scores blend your latest labs, vitals & wearables', 'info-circle-fill')} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Body map" trailing={<MIconBtn icon="info-circle" obj="assets/obj/info.webp" ariaLabel="About scores" onClick={() => nav.toast('Scores blend your latest labs, vitals & wearables', 'info-circle-fill')} />} />
       <div className="scroll flush">
         <div style={{ padding: '0 16px' }}>
           <div className="section-label" style={{ marginBottom: 8 }}>
@@ -56,12 +55,19 @@ function ScreenAnatomy({ nav }) {
   );
 }
 
+// The unit is set small after its number and long words step down a size, so a value is never cut off
+function MetricValue({ v }) {
+  const m = /^([^\sA-Za-z]+)\s+(.+)$/.exec(v);
+  return <span className="gl-num" style={{ overflow: 'visible', whiteSpace: 'normal', lineHeight: 1.15, fontSize: !m && v.length > 8 ? 15.5 : undefined }}>{m ? <React.Fragment>{m[1]}<small>{m[2]}</small></React.Fragment> : v}</span>;
+}
+
 function ScreenOrgan({ nav, params }) {
   const o = window.DB.ORGANS[params.key] || window.DB.ORGANS.heart;
-  const col = scoreColor(o.score, o.status);
+  // amber = watch, green = fine, as on the body map; a score alone is never an emergency red
+  const tone = o.status === 'Watch' ? 'amber' : 'green';
   return (
     <React.Fragment>
-      <div className={`organ-hero ${scoreTone(o.score)}`}>
+      <div className={`organ-hero ${tone}`}>
         <MHeader variant="transparent" leading={<MBack light onClick={() => nav.pop()} />} title={o.label}
           trailing={<button className="m-iconbtn ghost" style={{ color: 'var(--on)' }} aria-label="Share organ summary" onClick={() => nav.toast('Shared organ summary', 'share-fill')}><I name="share" /></button>} />
         <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
@@ -87,7 +93,7 @@ function ScreenOrgan({ nav, params }) {
           {o.metrics.map(m => (
             <div className="gl-metric" key={m.k}>
               <span className="gl-cap">{m.k}</span>
-              <span className="gl-num">{m.v}</span>
+              <MetricValue v={m.v} />
             </div>
           ))}
         </div>
@@ -96,8 +102,8 @@ function ScreenOrgan({ nav, params }) {
         <SectionLabel action="All labs" onAction={() => nav.push('catDetail', { id: 'labs', title: 'Lab results' })}>Linked records</SectionLabel>
         <MList>
           {o.records.map(r => (
-            <MRow key={r} icon="file-earmark-medical-fill" iconTone={scoreTone(o.score)} title={r}
-              onClick={() => r.toLowerCase().includes('lipid') ? nav.push('labDetail', { id: 'lipid' }) : nav.push('recordDetail', { cat: 'labs', title: r.split(' · ')[0], sub: `${o.label} · ${r.split(' · ')[1] || 'on file'}`, status: 'Reviewed', tone: scoreTone(o.score) })} />
+            <MRow key={r} icon="file-earmark-medical-fill" iconTone={tone} title={r}
+              onClick={() => r.toLowerCase().includes('lipid') ? nav.push('labDetail', { id: 'lipid' }) : nav.push('recordDetail', { cat: 'labs', title: r.split(' · ')[0], sub: `${o.label} · ${r.split(' · ')[1] || 'on file'}`, status: 'Reviewed', tone })} />
           ))}
         </MList>
 

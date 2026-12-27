@@ -23,9 +23,8 @@ function ScreenDocProfile({ nav, params }) {
               {d.online && <MStatus tone="blue" style={{ marginLeft: 6, textTransform: 'none', letterSpacing: 0 }}>Online</MStatus>}
             </div>
           </div>
-          <div style={{ borderTop: '1px solid var(--border-1)', marginTop: 12, paddingTop: 12 }}>
-            <GFacts items={[[d.rating, 'Rating', 'star-fill'], [d.reviews, 'Patients'], [d.exp.replace(' yr', 'y'), 'Exp.'], [d.langs.replace(/ /g, ''), 'Speaks']]} />
-          </div>
+          <div className="m-menu-sep" style={{ margin: '12px 0' }} />
+          <GFacts items={[[d.rating, 'Rating', 'star-fill'], [d.reviews, 'Patients'], [d.exp.replace(' yr', 'y'), 'Exp.'], [d.langs.replace(/ /g, ''), 'Speaks']]} />
         </section>
 
         <SectionLabel>Credentials</SectionLabel>
@@ -135,7 +134,7 @@ function ScreenBooking({ nav, params }) {
         <h2 className="eyebrow" id="bk-h-slot" style={{ margin: '20px 0 2px' }}>Available slots · {dayName} {day} Jun</h2>
         <p className="bk-tz"><I name="globe2" aria-hidden="true" /> All times in IST (UTC+5:30)</p>
         <BkRadios labelledBy="bk-h-slot" value={slot} onChange={setSlot} style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}
-        options={slots.map((s) => { const c = clashAt(day, s); return { value: s, aria: c ? `${s} — clashes with your ${c.doc} appointment` : s, style: { justifyContent: 'center', padding: '11px 0', fontSize: 13, ...(c ? { borderColor: 'var(--emd-warning)' } : null) }, content: (on) => <React.Fragment>{on && chk}{c && <I name="exclamation-triangle-fill" style={{ fontSize: 10, color: on ? 'var(--on)' : 'var(--warn-fg)' }} aria-hidden="true" />}{s}</React.Fragment> }; })} />
+        options={slots.map((s) => { const c = clashAt(day, s); return { value: s, aria: c ? `${s} — clashes with your ${c.doc} appointment` : s, style: { justifyContent: 'center', padding: '11px 0', fontSize: 13 }, content: (on) => <React.Fragment>{on && chk}{c && <I name="exclamation-triangle-fill" style={{ fontSize: 10, color: on ? 'var(--on)' : 'var(--warn-fg)' }} aria-hidden="true" />}{s}</React.Fragment> }; })} />
 
         <div className="spacer-16" />
         {clash && <React.Fragment>
@@ -236,103 +235,119 @@ function ScreenVideoCall({ nav, params }) {
     set(true); setNote(isCam ? 'Camera on.' : 'Microphone on.');
   };
   const mm = Math.floor(secs / 60),ss = String(secs % 60).padStart(2, '0');
+  // Something lies over the call: take the call itself out of the tab order.
+  const away = phase === 'reconnecting' || phase === 'failed' ? { inert: '', 'aria-hidden': true } : {};
+  const tight = cc || (lowbw === 'offer' && connected);   // captions or an offer need the room, so the dish shrinks
+  const k = consent ? 46 : 50;                            // six buttons only fit a small phone at 46
   const recState = rec ? 'Recording' : consent ? 'Consent given · not recording' : 'Not recording';
   return (
     <div className="call night">
-      <div style={{ flex: 1, position: 'relative' }}>
-        <div className="call-dish" aria-hidden="true" />
-        <Avatar tone={d.tone} size={140} radius={70} style={{ position: 'absolute', top: '32%', left: '50%', transform: 'translate(-50%,-50%)', fontSize: 50 }}>{d.initials}</Avatar>
-
-        <div style={{ position: 'absolute', top: 60, left: 16, right: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column' }} {...away}>
+        <div style={{ padding: '60px 16px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div role="status" aria-live="polite" className="call-pill">
-            <span style={{ width: 8, height: 8, borderRadius: 99, background: connected ? 'var(--emd-success)' : phase === 'connecting' || phase === 'reconnecting' ? 'var(--emd-warning)' : 'var(--bg-3)' }} />
+            <span style={{ width: 8, height: 8, borderRadius: 99, background: connected ? 'var(--emd-success)' : phase === 'connecting' || phase === 'reconnecting' ? 'var(--emd-warning)' : 'var(--fg-faint)' }} />
             {connected ? `${mm}:${ss}${lowbw === 'on' ? ' · Audio-only' : ''}` : phase === 'connecting' ? 'Connecting…' : phase === 'reconnecting' ? 'Reconnecting…' : 'Not connected'}
           </div>
           <div className="call-pill"><I name="translate" /> EN ↔ HI</div>
         </div>
 
-        <div className={`cam-well ${cam ? 'on' : ''}`} style={{ position: 'absolute', top: 112, right: 16, width: 80, height: 110, fontSize: 13, fontWeight: 700, fontFamily: 'var(--font-display)' }}>
-          {cam ? 'JP' : <I name="camera-video-off-fill" style={{ fontSize: 18, opacity: .7 }} />}
+        <div className={`cam-well ${cam ? 'on' : ''}`} style={{ position: 'absolute', top: 104, right: 16, width: 70, height: 94, fontSize: 13, fontWeight: 700, fontFamily: 'var(--font-display)' }}>
+          {cam ? 'AP' : <I name="camera-video-off-fill" style={{ fontSize: 18, opacity: .7 }} />}
         </div>
 
-        <div style={{ position: 'absolute', bottom: 130, left: 16, right: 16, textAlign: 'center' }}>
+        <div aria-hidden="true" style={{ flex: 1, minHeight: 0, display: 'grid', placeItems: 'center', paddingTop: tight ? 0 : 40 }}>
+          <div className="call-dish" style={{ position: 'relative', top: 0, left: 0, margin: 0, display: 'grid', placeItems: 'center', width: tight ? 132 : 204, height: tight ? 132 : 204 }}>
+            <Avatar tone={d.tone} size={tight ? 90 : 138} radius={99}>{d.initials}</Avatar>
+          </div>
+        </div>
+
+        <div style={{ padding: '0 16px 18px', textAlign: 'center' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 20, margin: 0 }}>{d.name}</h2>
           <p style={{ fontSize: 12, color: 'var(--fg-2)', margin: '4px 0 0' }}>{d.spec} consult{appt ? ` · ${appt.when}, ${appt.time}` : ''} · TPG 2020</p>
           <span role="status" aria-live="polite" className={`call-pill ${rec ? 'rec' : ''}`} style={{ marginTop: 10 }}>
             <I name={rec ? 'record-circle-fill' : 'record-circle'} style={{ fontSize: 11 }} />{recState}
           </span>
-          {lowbw === 'on' && connected && <div style={{ marginTop: 8 }}><button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => { setLowbw('dismissed'); toggleTrack('camera'); }}>Try video again</button></div>}
+          {lowbw === 'on' && connected && <div style={{ marginTop: 10 }}><button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => { setLowbw('dismissed'); toggleTrack('camera'); }}>Try video again</button></div>}
           <p aria-live="polite" role="status" style={{ fontSize: 11.5, color: 'var(--fg-2)', margin: '8px 0 0', minHeight: 14 }}>{note}</p>
         </div>
       </div>
 
-      {cc && <div aria-live="polite" style={{ background: 'color-mix(in srgb, var(--ink) 60%, transparent)', padding: '9px 16px', textAlign: 'center' }}>
-        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4 }}><b>{d.name}:</b> {connected ? '…triglycerides are only slightly above range — we adjust diet first, no medication yet.' : 'Captions appear once the call connects.'}</p>
-        <p style={{ margin: '3px 0 0', fontSize: 11, color: 'var(--fg-2)', letterSpacing: '.07em', textTransform: 'uppercase' }}>Live captions · English · auto-generated, may contain errors</p>
+      {cc && <div aria-live="polite" className="reply-bubble" style={{ margin: '0 16px 14px', textAlign: 'center' }}>
+        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4, textWrap: 'balance' }}><b>{d.name}:</b> {connected ? '…triglycerides are only slightly above range — we adjust diet first, no medication yet.' : 'Captions appear once the call connects.'}</p>
+        <small style={{ fontSize: 11, textWrap: 'balance' }}>Live captions · English · auto-generated, may contain errors</small>
       </div>}
-      <div className="call-deck">
-        <CallBtn icon={mic ? 'mic-fill' : 'mic-mute-fill'} on={mic} label={`Microphone ${mic ? 'on' : 'off'}`} checked={mic} onClick={() => toggleTrack('mic')} />
-        <CallBtn icon={cam ? 'camera-video-fill' : 'camera-video-off-fill'} on={cam} label={`Camera ${cam ? 'on' : 'off'}`} checked={cam} onClick={() => toggleTrack('camera')} />
-        {consent && <CallBtn icon={rec ? 'record-circle-fill' : 'record-circle'} on={rec} label={rec ? 'Recording on' : 'Recording off'} checked={rec}
+      {lowbw === 'offer' && connected &&
+      <div role="alert" className="card-soft unsure" style={{ margin: '0 16px 16px' }}>
+          <p style={{ margin: 0, fontSize: 12.5, fontWeight: 700, display: 'flex', gap: 6, alignItems: 'center' }}><I name="reception-2" style={{ color: 'var(--warn-fg)' }} />Poor connection detected</p>
+          <p style={{ margin: '4px 0 10px', fontSize: 12, color: 'var(--fg-2)', lineHeight: 1.45 }}>Video may freeze. Audio-only uses far less data — the consultation continues either way.</p>
+          <div style={{ display: 'flex', gap: 10 }}>
+            <MButton variant="primary" block onClick={() => { PjMedia.release('camera'); setCam(false); setLowbw('on'); setNote('Audio-only — your video is off, the call continues.'); }}>Go audio-only</MButton>
+            <MButton variant="secondary" block onClick={() => { setLowbw('dismissed'); setNote('Keeping video — quality may vary.'); }}>Keep video</MButton>
+          </div>
+        </div>
+      }
+      <div className="call-deck" style={{ gap: 9 }} {...away}>
+        <CallBtn size={k} icon={mic ? 'mic-fill' : 'mic-mute-fill'} on={mic} label={`Microphone ${mic ? 'on' : 'off'}`} checked={mic} onClick={() => toggleTrack('mic')} />
+        <CallBtn size={k} icon={cam ? 'camera-video-fill' : 'camera-video-off-fill'} on={cam} label={`Camera ${cam ? 'on' : 'off'}`} checked={cam} onClick={() => toggleTrack('camera')} />
+        {consent && <CallBtn size={k} icon={rec ? 'record-circle-fill' : 'record-circle'} on={rec} label={rec ? 'Recording on' : 'Recording off'} checked={rec}
           onClick={() => { if (!connected) { setNote('Recording can only start once the call is connected.'); return; } const n = !rec; setRec(n); setNote(n ? 'Recording started.' : 'Recording stopped.'); }} />}
-        <CallBtn icon={cc ? 'badge-cc-fill' : 'badge-cc'} on={cc} label={`Live captions ${cc ? 'on' : 'off'}`} checked={cc} onClick={() => { const n = !cc; setCc(n); setNote(n ? 'Live captions on — English (beta).' : 'Live captions off.'); }} />
-        <CallBtn icon="chat-square-text-fill" label="Open chat" onClick={() => nav.push('chat', { id: d.id })} />
-        <button aria-label="End call" onClick={() => leave(connected ? 'Call ended · notes saved to vault' : 'Left before connecting')} className="call-btn end">
+        <CallBtn size={k} icon={cc ? 'badge-cc-fill' : 'badge-cc'} on={cc} label={`Live captions ${cc ? 'on' : 'off'}`} checked={cc} onClick={() => { const n = !cc; setCc(n); setNote(n ? 'Live captions on — English (beta).' : 'Live captions off.'); }} />
+        <CallBtn size={k} icon="chat-square-text-fill" label="Open chat" onClick={() => nav.push('chat', { id: d.id })} />
+        <button aria-label="End call" onClick={() => leave(connected ? 'Call ended · notes saved to vault' : 'Left before connecting')} className="call-btn end" style={{ width: k + 10, height: k + 10, flexShrink: 0 }}>
           <I name="telephone-x-fill" />
         </button>
       </div>
 
-      {lowbw === 'offer' && connected &&
-      <div role="alert" style={{ position: 'absolute', left: 16, right: 16, bottom: cc ? 200 : 148, background: 'color-mix(in srgb, var(--ink) 94%, transparent)', border: '1px solid color-mix(in srgb, var(--emd-warning) 55%, transparent)', borderRadius: 16, padding: '12px 14px', zIndex: 60 }}>
-          <p style={{ margin: 0, fontSize: 12.5, fontWeight: 700, display: 'flex', gap: 6, alignItems: 'center' }}><I name="reception-2" style={{ color: 'var(--on)' }} />Poor connection detected</p>
-          <p style={{ margin: '4px 0 10px', fontSize: 12, color: 'var(--fg-2)', lineHeight: 1.45 }}>Video may freeze. Audio-only uses far less data — the consultation continues either way.</p>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <MButton variant="primary" onClick={() => { PjMedia.release('camera'); setCam(false); setLowbw('on'); setNote('Audio-only — your video is off, the call continues.'); }}>Go audio-only</MButton>
-            <MButton variant="secondary" onClick={() => { setLowbw('dismissed'); setNote('Keeping video — quality may vary.'); }}>Keep video</MButton>
-          </div>
-        </div>
-      }
-
       {phase === 'reconnecting' &&
-      <div role="alertdialog" aria-label="Reconnecting" style={{ position: 'absolute', inset: 0, background: 'color-mix(in srgb, var(--ink) 88%, transparent)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 28, textAlign: 'center', zIndex: 70 }}>
-          <I name="arrow-repeat" style={{ fontSize: 28, opacity: .85 }} />
-          <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, margin: 0 }}>Reconnecting…</h3>
-          <p style={{ fontSize: 12.5, color: 'var(--fg-2)', margin: 0, lineHeight: 1.5, maxWidth: 260 }}>The call paused at {mm}:{ss}. Your slot is held for 10 minutes and {d.name} can see you dropped. Recording stopped — nothing is captured while disconnected.</p>
-          <p style={{ fontSize: 11.5, color: 'var(--fg-2)', margin: 0 }}>Prototype: flip the offline toggle on the stage toolbar to restore — the call resumes by itself.</p>
-          <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-            <MButton variant="secondary" onClick={() => { PjMedia.release('camera'); setCam(false); setLowbw('on'); }}>Resume audio-only when back</MButton>
-            <MButton variant="primary" icon="telephone-x-fill" onClick={() => leave('Left while reconnecting — rejoin within 10 min from Appointments', 'clock-history')}>Leave call</MButton>
-          </div>
-        </div>
+      <CallHold label="Reconnecting" icon="arrow-repeat" title="Reconnecting…" actions={
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
+          <button type="button" className="m-btn secondary block pick" aria-pressed={lowbw === 'on'} onClick={() => { PjMedia.release('camera'); setCam(false); setLowbw('on'); }}>Resume audio-only when back</button>
+          <MButton variant="danger" block icon="telephone-x-fill" onClick={() => leave('Left while reconnecting — rejoin within 10 min from Appointments', 'clock-history')}>Leave call</MButton>
+        </div>}>
+        <p style={{ fontSize: 13, color: 'var(--fg-2)', margin: 0, lineHeight: 1.5 }}>The call paused at {mm}:{ss}. Your slot is held for 10 minutes and {d.name} can see you dropped. Recording stopped — nothing is captured while disconnected.</p>
+        <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '8px 0 0', lineHeight: 1.45 }}>Prototype: flip the offline toggle on the stage toolbar to restore — the call resumes by itself.</p>
+      </CallHold>
       }
 
       {phase === 'failed' &&
-      <div role="alertdialog" aria-label="Connection failed" style={{ position: 'absolute', inset: 0, background: 'color-mix(in srgb, var(--ink) 88%, transparent)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 28, textAlign: 'center', zIndex: 70 }}>
-          <I name="wifi-off" style={{ fontSize: 28, opacity: .8 }} />
-          <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, margin: 0 }}>Couldn’t connect</h3>
-          <p style={{ fontSize: 12.5, color: 'var(--fg-2)', margin: 0, lineHeight: 1.5, maxWidth: 250 }}>Camera, mic and recording are all off and nothing was captured. Check your connection and try the pre-join check again.</p>
-          <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-            <MButton variant="secondary" onClick={() => leave()}>Leave</MButton>
-            <MButton variant="primary" icon="arrow-repeat" onClick={() => { setNote(''); setPhase('gated'); }}>Try again</MButton>
-          </div>
-        </div>
+      <CallHold label="Connection failed" icon="wifi-off" title="Couldn’t connect" actions={
+        <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
+          <MButton variant="secondary" block onClick={() => leave()}>Leave</MButton>
+          <MButton variant="primary" block icon="arrow-repeat" onClick={() => { setNote(''); setPhase('gated'); }}>Try again</MButton>
+        </div>}>
+        <p style={{ fontSize: 13, color: 'var(--fg-2)', margin: 0, lineHeight: 1.5 }}>Camera, mic and recording are all off and nothing was captured. Check your connection and try the pre-join check again.</p>
+      </CallHold>
       }
 
-      {phase === 'gated' &&
-      <div style={{ position: 'absolute', inset: 0, background: 'color-mix(in srgb, var(--ink) 82%, transparent)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 28, textAlign: 'center' }}>
-          <I name="shield-lock-fill" style={{ fontSize: 26, opacity: .8 }} />
-          <p style={{ fontSize: 12.5, color: 'var(--fg-2)', margin: 0, lineHeight: 1.5, maxWidth: 240 }}>Complete the pre-join check to start this consultation.</p>
-        </div>
-      }
       {phase === 'gated' &&
       <PreJoinSheet doctor={d} appt={appt} onCancel={() => leave()} onJoin={applyJoin} />
       }
     </div>);
 
 }
-function CallBtn({ icon, on = true, onClick, label, checked }) {
+function CallBtn({ icon, on = true, onClick, label, checked, size = 50 }) {
   const sw = checked !== undefined;
-  return <button onClick={onClick} aria-label={label} role={sw ? 'switch' : undefined} aria-checked={sw ? !!checked : undefined} title={label} className={`call-btn ${on ? 'on' : ''}`}><I name={icon} /></button>;
+  return <button onClick={onClick} aria-label={label} role={sw ? 'switch' : undefined} aria-checked={sw ? !!checked : undefined} title={label} className={`call-btn ${on ? 'on' : ''}`} style={{ width: size, height: size, flexShrink: 0 }}><I name={icon} /></button>;
+}
+
+// The call is on hold: a slab lifts over the dimmed call and takes the focus. Everything behind it is inert.
+function CallHold({ label, icon, title, children, actions }) {
+  const box = useRef(null), from = useRef(document.activeElement);
+  useEffect(() => {
+    const b = box.current && box.current.querySelector('button'), el = from.current;
+    if (b) b.focus({ preventScroll: true });
+    return () => { if (el && el.isConnected) requestAnimationFrame(() => el.focus({ preventScroll: true })); };
+  }, []);
+  return (
+    <React.Fragment>
+      <div className="sheet-scrim" />
+      <div className="m-dialog" role="alertdialog" aria-modal="true" aria-label={label} ref={box} style={{ textAlign: 'center' }}>
+        <I name={icon} style={{ fontSize: 28, color: 'var(--fg-2)' }} />
+        <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, margin: '8px 0' }}>{title}</h3>
+        {children}
+        {actions}
+      </div>
+    </React.Fragment>);
 }
 
 function ScreenChat({ nav, params }) {
@@ -347,7 +362,11 @@ function ScreenChat({ nav, params }) {
   const [draft, setDraft] = useState('');
   const [attach, setAttach] = useState(false);
   const scRef = useRef(null);
-  useEffect(() => {if (scRef.current) scRef.current.scrollTop = scRef.current.scrollHeight;}, [msgs]);
+  useEffect(() => {
+    const end = () => { if (scRef.current) scRef.current.scrollTop = scRef.current.scrollHeight; };
+    end();
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(end);   // lines grow when the type arrives
+  }, [msgs]);
   // Delivery lifecycle: sending → sent → read, each stated in words — never colour alone.
   const deliver = (id, reply) => {
     setTimeout(() => setMsgs((m) => m.map((x) => x.id === id ? { ...x, status: 'sent' } : x)), 600);
@@ -390,13 +409,13 @@ function ScreenChat({ nav, params }) {
         <div className="chat-day">Today</div>
         {msgs.map((m, i) => (
           <React.Fragment key={m.id || i}>
-            <div className={`bubble ${m.me ? 'me' : 'them'}`}>
-              {m.att ? <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><I name="paperclip" style={{ fontSize: 15 }} /><span><b style={{ display: 'block', fontSize: 12.5 }}>{m.att.name}</b><span style={{ fontSize: 11, opacity: .8 }}>{m.att.meta}</span></span></span> : m.t}
+            <div className={`bubble ${m.me ? 'me' : 'them'}`} style={{ overflowWrap: 'anywhere' }}>
+              {m.att ? <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><I name="paperclip" style={{ fontSize: 15 }} /><span><b style={{ display: 'block', fontSize: 12.5 }}>{m.att.name}</b><span style={{ fontSize: 12 }}>{m.att.meta}</span></span></span> : m.t}
               <span className="time">{m.time}{m.me && m.status && m.status !== 'failed' ? ` · ${stText[m.status]}` : ''}</span>
             </div>
             {m.me && m.status === 'failed' && (
-              <div style={{ textAlign: 'right', margin: '-2px 4px 6px' }}>
-                <button onClick={() => retry(m.id)} style={{ border: 0, background: 'transparent', color: 'var(--warn-fg)', fontSize: 11.5, fontWeight: 700, display: 'inline-flex', gap: 5, alignItems: 'center', cursor: 'pointer', padding: 0 }}>
+              <div style={{ textAlign: 'right', margin: '-10px 0 -6px' }}>
+                <button onClick={() => retry(m.id)} style={{ border: 0, background: 'transparent', color: 'var(--warn-fg)', fontSize: 11.5, fontWeight: 700, display: 'inline-flex', gap: 5, alignItems: 'center', cursor: 'pointer', minHeight: 44, padding: '0 6px', borderRadius: 12, fontFamily: 'var(--font-body)' }}>
                   <I name="exclamation-triangle-fill" />Not sent — tap to retry
                 </button>
               </div>
@@ -407,7 +426,7 @@ function ScreenChat({ nav, params }) {
       <div className="chat-bar">
         <MIconBtn icon="plus" ariaLabel="Attach" onClick={() => setAttach(true)} />
         <input placeholder="Message…" aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && send()} />
-        <MIconBtn icon="send-fill" variant="solid" onClick={send} />
+        <MIconBtn icon="send-fill" variant="solid" ariaLabel="Send" onClick={send} />
       </div>
       {attach && (
         <BottomSheet title="Attach to this chat" sub={`${dr} sees it with your next message — nothing shares from your vault unless you pick it`} onClose={() => setAttach(false)}>
@@ -429,6 +448,7 @@ function ScreenAppointments({ nav }) {
   const joinRefs = useRef({});
   const closePreJoin = () => { const id = preJoin && preJoin.id; setPreJoin(null); setTimeout(() => { const el = joinRefs.current[id]; el && el.focus(); }, 0); };
   const list = APPTS.filter((a) => a.status === tab);
+  const docOf = (a) => window.DB.DOCTORS.find((x) => x.initials === a.initials) || window.DB.DOCTORS[0];
   return (
     <React.Fragment>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Appointments" />
@@ -439,7 +459,7 @@ function ScreenAppointments({ nav }) {
           {list.map((a) =>
           <div key={a.id} className="card-soft">
               <button onClick={() => nav.push('apptDetail', { id: a.id })} className="gl-appt" aria-label={`${a.doc}, ${a.spec}, ${a.when} at ${a.time} IST, ${a.mode}`}>
-                <span className="gl-date" style={{ width: 52, height: 58 }}><b>{a.when.split(',')[0].split(' ')[0].toUpperCase().slice(0, 3)}</b><span>{(a.when.match(/\d+/) || [''])[0]}</span><em>{(a.when.match(/[A-Z][a-z]{2}$/) || [''])[0]}</em></span>
+                <span className="gl-date" style={{ width: 52, height: 58 }}>{/^[A-Z]/.test(a.when) && <b>{a.when.slice(0, 3).toUpperCase()}</b>}<span>{(a.when.match(/\d+/) || [''])[0]}</span><em>{(a.when.match(/[A-Z][a-z]{2}$/) || [''])[0]}</em></span>
                 <span style={{ flex: 1, minWidth: 0 }}>
                   <span className="gl-num" style={{ fontSize: 18, display: 'block' }}>{a.time}</span>
                   <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, color: 'var(--fg-1)', marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{a.doc}</span>
@@ -455,13 +475,13 @@ function ScreenAppointments({ nav }) {
                   {a.mode === 'Video' ?
               <MButton variant="primary" block icon="camera-video-fill" innerRef={(el) => joinRefs.current[a.id] = el} onClick={() => setPreJoin(a)}>Join call</MButton> :
               <MButton variant="primary" block icon="geo-alt-fill" onClick={() => nav.toast('Directions to ' + a.doc, 'geo-alt-fill')}>Directions</MButton>}
-                  <MButton variant="secondary" icon="chat-dots-fill" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: 'rao' })} />
+                  <MButton variant="secondary" icon="chat-dots-fill" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: docOf(a).id })} />
                 </div>
             }
               {tab === 'past' &&
             <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
                   <MButton variant="secondary" block icon="file-earmark-text" onClick={() => nav.push('recordDetail', { cat: 'notes', i: 2 })}>Visit summary</MButton>
-                  <MButton variant="secondary" block icon="arrow-repeat" onClick={() => nav.push('booking', { id: 'rao' })}>Rebook</MButton>
+                  <MButton variant="secondary" block icon="arrow-repeat" onClick={() => nav.push('booking', { id: docOf(a).id })}>Rebook</MButton>
                 </div>
             }
             </div>
@@ -470,9 +490,9 @@ function ScreenAppointments({ nav }) {
         </div>
       </div>
       {preJoin &&
-      <PreJoinSheet doctor={window.DB.DOCTORS.find((x) => x.initials === preJoin.initials) || window.DB.DOCTORS[0]} appt={preJoin}
+      <PreJoinSheet doctor={docOf(preJoin)} appt={preJoin}
       onCancel={closePreJoin}
-      onJoin={(m) => { setPreJoin(null); nav.push('video', { id: 'rao', media: m, appt: preJoin }); }} />
+      onJoin={(m) => { setPreJoin(null); nav.push('video', { id: docOf(preJoin).id, media: m, appt: preJoin }); }} />
       }
     </React.Fragment>);
 

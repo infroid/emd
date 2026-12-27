@@ -42,7 +42,7 @@ function ScreenProfile({ nav }) {
   const overallColor = overall >= 100 ? 'var(--emd-success)' : overall >= 60 ? 'var(--emd-warning)' : 'var(--accent)';
   return (
     <React.Fragment>
-      <MLargeHead title="You" trailing={<MIconBtn icon="gear" obj="assets/obj/settings.webp" onClick={() => nav.push('privacy')} />} />
+      <MLargeHead title="You" trailing={<MIconBtn icon="gear" ariaLabel="Settings" obj="assets/obj/settings.webp" onClick={() => nav.push('privacy')} />} />
       <div className="scroll lh">
         <PatientChip nav={nav} style={{ marginBottom: 14 }} />
         {!P.isSelf ? (
@@ -178,7 +178,7 @@ function ScreenFamily({ nav }) {
 
         <div className="spacer-16" />
         <SectionLabel>Records shared with you</SectionLabel>
-        <div className="card-soft" style={{ border: '1px solid var(--border-1)' }}>
+        <div className="card-soft">
           <div style={{ display: 'flex', gap: 13, alignItems: 'center' }}>
             <Avatar tone={s.tone} size={44} radius={14}>{s.initials}</Avatar>
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -186,7 +186,8 @@ function ScreenFamily({ nav }) {
               <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{s.status}</p>
             </div>
           </div>
-          <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border-1)' }}>
+          <div style={{ marginTop: 10 }}>
+            <div className="m-menu-sep" style={{ margin: 0 }} />
             <div className="kv"><span className="k">Scope</span><span className="v">{s.scope}</span></div>
             <div className="kv"><span className="k">Expires</span><span className="v">{window.saStamp(s.endsAt)}</span></div>
             <div className="kv"><span className="k">Provenance</span><span className="v">{s.provenance}</span></div>
@@ -202,7 +203,7 @@ function ScreenFamily({ nav }) {
 
         <div className="stack-10">
           {/* Inactive nominee role — locked, zero clinical disclosure */}
-          <div className="card-soft" style={{ border: '1px solid var(--border-1)', background: 'var(--bg-3)' }}>
+          <div className="card-soft" style={{ '--up': 0, '--dent': 1, background: 'var(--bg-3)' }}>
             <div style={{ display: 'flex', gap: 13, alignItems: 'center' }}>
               <Avatar tone={nom.tone} size={44} radius={14}>{nom.initials}</Avatar>
               <div style={{ flex: 1, minWidth: 0 }}>
@@ -211,7 +212,8 @@ function ScreenFamily({ nav }) {
               </div>
               <I name="lock-fill" style={{ color: 'var(--fg-muted)', fontSize: 15 }} aria-hidden="true" />
             </div>
-            <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border-1)' }}>
+            <div style={{ marginTop: 10 }}>
+              <div className="m-menu-sep" style={{ margin: 0 }} />
               <div className="kv"><span className="k">Role</span><span className="v">{nom.by}</span></div>
               <div className="kv"><span className="k">Your access</span><span className="v"><I name="lock-fill" style={{ fontSize: 11, marginRight: 5 }} aria-hidden="true" />No record access</span></div>
             </div>
@@ -221,7 +223,7 @@ function ScreenFamily({ nav }) {
           </div>
 
           {/* Active provider authorisation — the artifact, not record access */}
-          <div className="card-soft" style={{ border: '1px solid var(--border-1)' }}>
+          <div className="card-soft">
             <div style={{ display: 'flex', gap: 13, alignItems: 'center' }}>
               <Avatar tone={c.tone} size={44} radius={14}>{c.initials}</Avatar>
               <div style={{ flex: 1, minWidth: 0 }}>
@@ -230,7 +232,8 @@ function ScreenFamily({ nav }) {
                 {left && <MStatus tone="red" style={{ marginTop: 7 }}><span className="tnum">{`Ends in ${left}`}</span></MStatus>}
               </div>
             </div>
-            <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border-1)' }}>
+            <div style={{ marginTop: 10 }}>
+              <div className="m-menu-sep" style={{ margin: 0 }} />
               <div className="kv"><span className="k">Authorised</span><span className="v">{c.authorisedBy}</span></div>
               <div className="kv"><span className="k">Recipient</span><span className="v">{c.recipient}</span></div>
               <div className="kv"><span className="k">Requester</span><span className="v">{c.requester}</span></div>
@@ -334,7 +337,7 @@ function ScreenNotifPrefs({ nav }) {
               {rows.map(([key, label, sub]) => (
                 <div className="kv" key={key} style={{ alignItems: 'center' }}>
                   <div><div className="v" style={{ fontSize: 14 }}>{label}</div>{sub && <div className="k" style={{ fontSize: 12 }}>{sub}</div>}</div>
-                  <MSwitch label={label} on={key === 'sos' ? true : s[key]} onChange={(v) => key !== 'sos' && setS({ ...s, [key]: v })} />
+                  <MSwitch label={label} on={key === 'sos' ? true : s[key]} disabled={key === 'sos'} onChange={(v) => setS({ ...s, [key]: v })} />
                 </div>
               ))}
             </div>
@@ -354,9 +357,7 @@ function ScreenLanguage({ nav }) {
     <button key={k} type="button" role="radio" aria-checked={lang === k} className="m-list-row" onClick={() => { setLang(k); nav.toast(`Language: ${en}`, 'translate'); }}>
       <span className="lang-tile" aria-hidden="true" lang={k}>{glyph}</span>
       <div className="meta"><p className="t" lang={k}>{native}</p>{native !== en && <p className="s">{en}</p>}</div>
-      {lang === k
-        ? <span style={{ color: 'var(--action-text)', fontSize: 20 }} aria-hidden="true"><I name="check-circle-fill" /></span>
-        : <span aria-hidden="true" style={{ width: 20, height: 20, borderRadius: '50%', border: '2px solid var(--border-2)' }} />}
+      <Tick on={lang === k} />
     </button>
   );
   return (
@@ -431,7 +432,7 @@ function ScreenNotifications({ nav }) {
       <div className="scroll">
         <MList>
           {items.map(n => (
-            <button key={n.id} className={`m-list-row${n.unread ? ' unread' : ''}`} aria-label={`${n.unread ? 'Unread: ' : ''}${n.title}`} style={{ background: n.unread ? 'var(--action-soft)' : 'transparent' }}
+            <button key={n.id} className={`m-list-row${n.unread ? ' unread' : ''}`} aria-label={`${n.unread ? 'Unread: ' : ''}${n.title}`} style={{ backgroundColor: n.unread ? 'var(--action-soft)' : undefined }}
               onClick={() => { setItems(items.map(i => i.id === n.id ? { ...i, unread: false } : i)); if (n.go) nav.push(...n.go); }}>
               <span className={`ico tone-${n.tone}`}><I name={n.icon} /></span>
               <div className="meta">
@@ -439,7 +440,7 @@ function ScreenNotifications({ nav }) {
                 <p className="s">{n.sub}</p>
                 <p className="s" style={{ fontSize: 11, marginTop: 3 }}>{n.when}</p>
               </div>
-              {n.unread && <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--action)', flexShrink: 0 }} />}
+              {n.unread && <span style={{ width: 9, height: 9, borderRadius: '50%', background: 'var(--c-violet)', flexShrink: 0 }} />}
             </button>
           ))}
         </MList>

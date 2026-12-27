@@ -108,7 +108,7 @@ function ScreenPrivacyNotice({ nav, params }) {
 // ── Reusable confirm sheet for destructive, non-recoverable actions ───
 function ConfirmSheet({ title, sub, confirmLabel, icon = 'exclamation-triangle-fill', onConfirm, onClose, children }) {
   return (
-    <BottomSheet modal title={title} sub={sub} onClose={onClose}>
+    <BottomSheet title={title} sub={sub} onClose={onClose}>
       {children}
       <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
         <MButton variant="secondary" block onClick={onClose}>Cancel</MButton>
@@ -122,7 +122,7 @@ function ConfirmSheet({ title, sub, confirmLabel, icon = 'exclamation-triangle-f
 function DeleteAccountSheet({ nav, onClose }) {
   const [ok, setOk] = useRtState(false);
   return (
-    <BottomSheet modal title="Delete your account?" sub="Erases your vault, meds, contacts and settings. Can’t be undone." onClose={onClose}>
+    <BottomSheet title="Delete your account?" sub="Erases your vault, meds, contacts and settings. Can’t be undone." onClose={onClose}>
       <div className="m-card plain-card" style={{ marginBottom: 12 }}>
         <PlainRow icon="hourglass-split">Closes now, erased after <b>14 days</b>. Sign in to cancel.</PlainRow>
         <PlainRow icon="archive-fill">Kept by law, locked and unused: consultations 3 years, invoices, logs 1 year.</PlainRow>
@@ -194,7 +194,7 @@ function ScreenDataRights({ nav, params }) {
       </div>
 
       {sheet === 'summary' && (
-        <BottomSheet modal title="What we hold about you" sub="The full copy arrives as a download." onClose={() => setSheet(null)}>
+        <BottomSheet title="What we hold about you" sub="The full copy arrives as a download." onClose={() => setSheet(null)}>
           <div className="card-soft" style={{ marginBottom: 12 }}>
             <div className="kv"><span className="k">Profile</span><span className="v">Name, date of birth, sex, mobile, email, address</span></div>
             <div className="kv"><span className="k">Vault</span><span className="v">286 records · 9 medications</span></div>
@@ -209,7 +209,7 @@ function ScreenDataRights({ nav, params }) {
       )}
 
       {sheet === 'nominee' && (
-        <BottomSheet modal title="Choose a nominee" sub="Uses your data rights if you die or can’t act. Change any time." onClose={() => setSheet(null)}>
+        <BottomSheet title="Choose a nominee" sub="Uses your data rights if you die or can’t act. Change any time." onClose={() => setSheet(null)}>
           <div className="stack-10" role="radiogroup" aria-label="Nominee" style={{ marginBottom: 12 }}>
             {CONTACTS.map((c) => (
               <button key={c.name} type="button" role="radio" aria-checked={pick === c.name} className="method-card pick" onClick={() => setPick(c.name)}>
@@ -220,7 +220,7 @@ function ScreenDataRights({ nav, params }) {
             ))}
           </div>
           <MButton variant="primary" block icon="check-lg" onClick={() => { setNominee(pick); setSheet(null); nav.toast(`${pick} is now your nominee`, 'person-heart'); }}>Save nominee</MButton>
-          {nominee && <React.Fragment><div className="spacer-8" /><MButton variant="ghost danger" block onClick={() => { setNominee(null); setSheet(null); nav.toast('Nominee removed', 'person-dash'); }}>Remove nominee</MButton></React.Fragment>}
+          {nominee && <React.Fragment><div className="spacer-8" /><MButton variant="ghost" block style={{ color: 'var(--accent-text)' }} onClick={() => { setNominee(null); setSheet(null); nav.toast('Nominee removed', 'person-dash'); }}>Remove nominee</MButton></React.Fragment>}
         </BottomSheet>
       )}
 

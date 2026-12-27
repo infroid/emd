@@ -236,7 +236,7 @@ function ScreenAbhaCreate({ nav, params }) {
               title={tr('I consent to ABDM verification', 'मैं ABDM सत्यापन को सहमति देता/देती हूँ')}
               sub={tr('I allow the NHA to verify my identity to create my ABHA, per the ABDM policy.', 'ABDM नीति अनुसार NHA को मेरी पहचान सत्यापित करने की अनुमति है।')} />
             <div className="spacer-16" />
-            <MButton variant="primary" block iconRight="arrow-right" onClick={sendOtp} disabled={!canSend} style={{ opacity: canSend ? 1 : .5, pointerEvents: canSend ? 'auto' : 'none' }}>{tr('Send OTP', 'OTP भेजें')}</MButton>
+            <MButton variant="primary" block iconRight="arrow-right" onClick={sendOtp} disabled={!canSend}>{tr('Send OTP', 'OTP भेजें')}</MButton>
           </React.Fragment>
         )}
 
@@ -253,23 +253,23 @@ function ScreenAbhaCreate({ nav, params }) {
               title={tr('I consent to ABDM verification', 'मैं ABDM सत्यापन को सहमति देता/देती हूँ')}
               sub={tr('I allow the NHA to verify my identity to link my ABHA, per the ABDM policy.', 'ABDM नीति अनुसार NHA को मेरा ABHA जोड़ने हेतु मेरी पहचान सत्यापित करने की अनुमति है।')} />
             <div className="spacer-16" />
-            <MButton variant="primary" block iconRight="arrow-right" onClick={sendOtp} disabled={!canSend} style={{ opacity: canSend ? 1 : .5, pointerEvents: canSend ? 'auto' : 'none', justifyContent: 'center' }}>{tr('Send OTP', 'OTP भेजें')}</MButton>
+            <MButton variant="primary" block iconRight="arrow-right" onClick={sendOtp} disabled={!canSend}>{tr('Send OTP', 'OTP भेजें')}</MButton>
           </React.Fragment>
         )}
 
         {step === 'otp' && (
           <React.Fragment>
             <div style={{ textAlign: 'center', marginBottom: 14 }}>
-              <div style={{ width: 64, height: 64, borderRadius: 20, background: 'var(--action-soft)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}><I name="shield-lock-fill" style={{ fontSize: 28, color: 'var(--action-text)' }} /></div>
+              <span className="ico tone-purple" style={{ width: 64, height: 64, borderRadius: 20, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}><I name="shield-lock-fill" style={{ fontSize: 28 }} /></span>
               <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: '0 0 5px' }}>{tr('Enter OTP', 'OTP दर्ज करें')}</h3>
               <p className="muted" style={{ fontSize: 13, margin: 0 }}>{dest.pre} <strong style={{ color: 'var(--fg-1)' }}>{dest.val}</strong></p>
             </div>
-            <OtpFields digits={otpDigits} onChange={(d) => { setOtpDigits(d); if (otpErr && !otpLocked) setOtpErr(''); }} invalid={!!(otpErr || otpExpired)} disabled={otpLocked} />
+            <div style={{ display: 'flex', justifyContent: 'center' }}><OtpFields digits={otpDigits} onChange={(d) => { setOtpDigits(d); if (otpErr && !otpLocked) setOtpErr(''); }} invalid={!!(otpErr || otpExpired)} disabled={otpLocked} /></div>
             {(otpErr || otpExpired)
               ? <p role="alert" style={{ fontSize: 12.5, color: 'var(--accent-text)', fontWeight: 600, margin: '10px 2px 0', lineHeight: 1.45, textAlign: 'center' }}><I name="exclamation-circle-fill" style={{ marginRight: 6 }} />{otpLocked ? otpErr : otpExpired ? tr('This code has expired. Request a new one.', 'कोड की अवधि समाप्त। नया कोड मंगाएँ।') : otpErr}</p>
               : <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '10px 2px 0', textAlign: 'center' }}>{tr('Expires in', 'समाप्ति')} {Math.floor(Math.max(0, otpLeft) / 60)}:{String(Math.max(0, otpLeft) % 60).padStart(2, '0')} · {3 - otpAttempts} {tr('attempts left', 'प्रयास शेष')}</p>}
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: 4 }}>
-              <button className="m-btn ghost" disabled={otpCool > 0} onClick={resendOtp} style={{ padding: '8px 12px', minHeight: 44, fontSize: 13, opacity: otpCool > 0 ? .6 : 1 }}>{otpCool > 0 ? tr(`Resend in 0:${String(otpCool).padStart(2, '0')}`, `0:${String(otpCool).padStart(2, '0')} में पुनः भेजें`) : tr('Resend code', 'कोड पुनः भेजें')}</button>
+              <button className="m-btn ghost" disabled={otpCool > 0} onClick={resendOtp} style={{ padding: '8px 12px', minHeight: 44, fontSize: 13 }}>{otpCool > 0 ? tr(`Resend in 0:${String(otpCool).padStart(2, '0')}`, `0:${String(otpCool).padStart(2, '0')} में पुनः भेजें`) : tr('Resend code', 'कोड पुनः भेजें')}</button>
             </div>
             <div className="m-banner info"><I name="phone-fill" /><div><span className="t">{authFlow ? tr('Nothing is signed in yet', 'अभी साइन इन नहीं हुआ') : tr('Nothing is linked yet', 'अभी कुछ जुड़ा नहीं')}</span>{authFlow ? tr('Verifying the OTP is what signs you in. This screen never signs you in on its own.', 'OTP सत्यापन ही आपको साइन इन करता है। यह स्क्रीन अपने-आप साइन इन नहीं करती।') : tr('Verifying the OTP is what creates or links your ABHA. This screen never does it on its own.', 'OTP सत्यापन ही ABHA बनाता/जोड़ता है। यह स्क्रीन अपने-आप कुछ नहीं करती।')}</div></div>
             <div className="spacer-16" />
@@ -277,7 +277,7 @@ function ScreenAbhaCreate({ nav, params }) {
             <div className="spacer-12" />
             <ProtoBox>
               <p className="muted" style={{ fontSize: 12, margin: '4px 0 10px', lineHeight: 1.5 }}>{tr('No OTP is sent and no ABDM call is made. The demo code is', 'कोई OTP नहीं भेजा जाता, कोई ABDM कॉल नहीं होती। डेमो कोड है')} <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-1)' }}>{ABHA_DEMO_CODE}</strong> {tr('— any other complete code is rejected.', '— कोई भी अन्य पूरा कोड अस्वीकार होगा।')}</p>
-              <MButton variant="secondary" block icon="123" onClick={() => { if (!otpLocked && !otpExpired) setOtpDigits(ABHA_DEMO_CODE.split('')); }} disabled={otpLocked || otpExpired} style={(otpLocked || otpExpired) ? { opacity: .55, pointerEvents: 'none' } : undefined}>{tr('Demo: fill the OTP', 'डेमो: OTP भरें')}</MButton>
+              <MButton variant="secondary" block icon="123" onClick={() => { if (!otpLocked && !otpExpired) setOtpDigits(ABHA_DEMO_CODE.split('')); }} disabled={otpLocked || otpExpired}>{tr('Demo: fill the OTP', 'डेमो: OTP भरें')}</MButton>
             </ProtoBox>
           </React.Fragment>
         )}
@@ -289,15 +289,15 @@ function ScreenAbhaCreate({ nav, params }) {
             <div className="m-field">
               <label htmlFor="abha-addr">{tr('ABHA address', 'ABHA पता')}</label>
               <div style={{ display: 'flex', alignItems: 'stretch', gap: 8 }}>
-                <input id="abha-addr" value={addr} onChange={(e) => setAddr(e.target.value.replace(/[^a-z0-9.]/gi, '').toLowerCase())} style={{ flex: 1, boxSizing: 'border-box', padding: '11px 14px', borderRadius: 12, border: '1.5px solid var(--border-1)', background: 'var(--bg-1)', fontFamily: 'var(--font-mono)', fontSize: 15, color: 'var(--fg-1)', outline: 'none' }} />
-                <span style={{ display: 'inline-flex', alignItems: 'center', padding: '0 12px', borderRadius: 12, background: 'var(--bg-3)', fontFamily: 'var(--font-mono)', fontSize: 14, fontWeight: 600, color: 'var(--fg-2)' }}>@abdm</span>
+                <input id="abha-addr" value={addr} onChange={(e) => setAddr(e.target.value.replace(/[^a-z0-9.]/gi, '').toLowerCase())} style={{ flex: 1, minWidth: 0, fontFamily: 'var(--font-mono)', fontSize: 15 }} />
+                <span style={{ display: 'inline-flex', alignItems: 'center', padding: '0 4px', fontFamily: 'var(--font-mono)', fontSize: 15, fontWeight: 600, color: 'var(--fg-2)' }}>@abdm</span>
               </div>
               <span className="help" style={{ color: 'var(--success-fg)', display: 'inline-flex', alignItems: 'center', gap: 5, marginTop: 7 }}><I name="check-circle-fill" style={{ fontSize: 12 }} />{addr || 'name'}@abdm {tr('is available', 'उपलब्ध है')}</span>
             </div>
             <div className="spacer-8" />
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {['aarav.patel', 'aarav.p91', 'aaravp.blr'].map(s => (
-                <button key={s} className={`hi-chip tap ${addr === s ? 'on' : ''}`} onClick={() => setAddr(s)}>{s}@abdm</button>
+                <button key={s} type="button" className="m-chip pick" aria-pressed={addr === s} style={addr === s ? { color: 'var(--action-text)' } : undefined} onClick={() => setAddr(s)}>{s}@abdm</button>
               ))}
             </div>
             <div className="spacer-16" />
@@ -307,12 +307,12 @@ function ScreenAbhaCreate({ nav, params }) {
 
         {step === 'done' && (
           <div style={{ textAlign: 'center', paddingTop: 8 }}>
-            <div style={{ width: 88, height: 88, borderRadius: '50%', background: 'var(--success-bg)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '4px auto 0' }}>
-              <I name="patch-check-fill" style={{ fontSize: 46, color: 'var(--success-fg)' }} />
-            </div>
+            <span className="ico tone-green" style={{ width: 88, height: 88, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '4px auto 0' }}>
+              <I name="patch-check-fill" style={{ fontSize: 46 }} />
+            </span>
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 21, margin: '16px 0 6px' }}>{linking ? tr('ABHA linked', 'ABHA जुड़ गया') : tr('ABHA created', 'ABHA बन गया')}</h3>
             <p className="muted" style={{ fontSize: 13.5, maxWidth: 260, margin: '0 auto 18px', lineHeight: 1.5 }}>{tr('Your health ID is ready. All future records can now link automatically.', 'आपकी हेल्थ आईडी तैयार है। भविष्य के रिकॉर्ड अपने-आप जुड़ सकते हैं।')}</p>
-            <div style={{ margin: '0 auto 6px', maxWidth: 320 }}><AbhaCard identity={{ ...A.identity, number: doneRevealed ? A.identity.number : abhaMask(A.identity.number, 0, 4), address: (linking ? A.identity.address : `${addr}@abdm`) }} tr={tr} onFlip={() => {}} /></div>
+            <div style={{ margin: '0 auto 6px', maxWidth: 320 }}><AbhaCard identity={{ ...A.identity, number: doneRevealed ? A.identity.number : abhaMask(A.identity.number, 0, 4), address: (linking ? A.identity.address : `${addr}@abdm`) }} tr={tr} /></div>
             <button className="m-btn ghost" aria-pressed={doneRevealed} onClick={() => setDoneRevealed(r => !r)} style={{ margin: '0 auto 14px', padding: '8px 12px', minHeight: 44, fontSize: 13 }}><I name={doneRevealed ? 'eye-slash' : 'eye'} /> {doneRevealed ? tr('Hide number', 'नंबर छिपाएँ') : tr('Reveal number', 'नंबर दिखाएँ')}</button>
             {authFlow
               ? <React.Fragment>
@@ -371,7 +371,7 @@ function ScreenAbhaCard({ nav }) {
       </div>
 
       {share && (
-        <BottomSheet title={tr('Share at a facility', 'सुविधा पर शेयर करें')} sub={tr('Let the hospital or lab scan this to register you or link records — no forms.', 'अस्पताल/लैब इसे स्कैन कर आपको रजिस्टर या रिकॉर्ड जोड़ सकते हैं — बिना फॉर्म।')} onClose={() => setShare(false)}>
+        <BottomSheet title={tr('Share at a facility', 'सुविधा पर शेयर करें')} sub={tr('Let the hospital or lab scan this to register you or link records — no forms.', 'अस्पताल/लैब इसे स्कैन कर आपको रजिस्टर या रिकॉर्ड जोड़ सकते हैं — बिना फॉर्म।')} modal onClose={() => setShare(false)}>
           <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0 14px' }}>
             <div className="qr-plaque">
               <QrMock size={190} seed={id.number} fg="var(--ink)" />
@@ -394,10 +394,16 @@ function ScreenAbhaProfile({ nav }) {
   useAbhaScrEffect(() => { const k = nav.stackKeys(); if (revealed && k[k.length - 1] !== 'abhaProfile') setRevealed(false); });
   const shownNum = revealed ? id.number : abhaMask(id.number, 0, 4);
   const shownMob = revealed ? id.mobile : abhaMask(id.mobile, 0, 4);
+  // back to the hub, which now shows onboarding; if the card was opened directly, the hub takes its place
+  const unlink = () => {
+    A.setLinked(false);
+    if (nav.stackKeys().includes('abhaHub')) nav.popTo('abhaHub'); else { nav.popTo('abhaCard'); nav.replace('abhaHub'); }
+    nav.toast(tr('ABHA unlinked', 'ABHA हटाया गया'), 'link-45deg');
+  };
   return (
     <React.Fragment>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('ABHA profile', 'ABHA प्रोफ़ाइल')}
-        trailing={<MIconBtn icon="three-dots" onClick={() => setMenu(true)} />} />
+        trailing={<MIconBtn icon="three-dots" ariaLabel={tr('More options', 'और विकल्प')} onClick={() => setMenu(true)} />} />
       <div className="scroll">
         <AbhaMiniCard identity={{ ...id, number: shownNum }} tr={tr} onClick={() => nav.push('abhaCard')} />
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 6 }}>
@@ -426,7 +432,7 @@ function ScreenAbhaProfile({ nav }) {
 
         <SectionLabel>{tr('Account', 'खाता')}</SectionLabel>
         <MList>
-          <MRow icon="link-45deg" iconTone="gray" title={tr('Unlink from EaseMyDisease', 'EaseMyDisease से हटाएँ')} sub={tr('Keeps your ABHA — removes it here', 'ABHA रहेगा — यहाँ से हटेगा')} chev={false} onClick={() => { A.setLinked(false); nav.popTo('abhaHub'); nav.toast(tr('ABHA unlinked', 'ABHA हटाया गया'), 'link-45deg'); }} />
+          <MRow icon="link-45deg" iconTone="gray" title={tr('Unlink from EaseMyDisease', 'EaseMyDisease से हटाएँ')} sub={tr('Keeps your ABHA — removes it here', 'ABHA रहेगा — यहाँ से हटेगा')} chev={false} onClick={unlink} />
           <MRow icon="pause-circle-fill" iconTone="amber" title={tr('Deactivate ABHA', 'ABHA निष्क्रिय करें')} sub={tr('Temporarily hides your ABHA on ABDM', 'ABDM पर अस्थायी रूप से छिपाएँ')} chev={false} onClick={() => nav.toast(tr('This would deactivate your ABHA', 'यह आपका ABHA निष्क्रिय करेगा'), 'pause-circle-fill')} />
         </MList>
         <p className="muted center" style={{ fontSize: 11, marginTop: 16, lineHeight: 1.5 }}>{tr('Issued by NHA under ABDM · EaseMyDisease is a registered PHR app', 'ABDM के तहत NHA द्वारा जारी · EaseMyDisease पंजीकृत PHR ऐप है')}</p>

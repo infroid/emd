@@ -1,6 +1,6 @@
 // screens_meds.jsx — prescriptions list, medication detail, diet hand-off sheet.
 
-const { useState } = React;
+const { useState, useEffect, useRef } = React;
 
 function ScreenRx({ nav }) {
   const { RX, medTypeImg } = window.DB;
@@ -31,7 +31,7 @@ function ScreenRx({ nav }) {
   const week = [1, 1, .5, 1, 1, 1, active.length ? 2 / 7 : 0];
   return (
     <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medications" trailing={<MIconBtn icon="plus-lg" onClick={() => nav.push('rxNew')} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medications" trailing={<MIconBtn icon="plus-lg" ariaLabel="Add medication" onClick={() => nav.push('rxNew')} />} />
       <div className="scroll">
         <section className="gl-card" aria-label="Adherence">
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -68,7 +68,7 @@ function ScreenRx({ nav }) {
         <SectionLabel>Order &amp; pharmacy</SectionLabel>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           <button className="abha-qa-tile" onClick={() => nav.push('refillCart')}>
-            <span className="ico tone-red qa-ico"><I name="bag-plus-fill" /></span>
+            <span className="ico tone-amber qa-ico"><I name="bag-fill" /></span>
             <div style={{ minWidth: 0 }}><p className="qa-t">Order refills</p><p className="qa-s">{refillSoon} running low</p></div>
           </button>
           <button className="abha-qa-tile" onClick={() => nav.push('pharmacy')}>
@@ -93,6 +93,7 @@ function ScreenRx({ nav }) {
 }
 
 const DOW = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const DOW_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const fmtTime = (hhmm) => {
   const [h, m] = hhmm.split(':').map(Number);
   const ap = h < 12 ? 'AM' : 'PM';
@@ -126,35 +127,36 @@ function RxReminders() {
     <div className="rem-list">
       {rem.map(r => (
         <div className={`rem ${r.on ? 'on' : ''} ${r.open ? 'open' : ''}`} key={r.id}>
-          <div className="rem-head" role="button" tabIndex={0} onClick={() => upd(r.id, { open: !r.open })} style={{ cursor: 'pointer' }}>
-            <span className={`ico tone-${r.on ? 'amber' : 'gray'}`}><I name={r.icon} /></span>
-            <div className="rem-meta">
-              <p className="t">{r.label}</p>
-              <p className="s">{r.on ? daysSummary(r.days) : 'Off · tap to set'}</p>
-            </div>
-            <span className="rem-time">{fmtTime(r.time)}</span>
-            <I name={r.open ? 'chevron-up' : 'chevron-down'} className="bi" style={{ color: 'var(--fg-muted)', fontSize: 13 }} />
-            <span onClick={(e) => e.stopPropagation()} style={{ display: 'inline-flex' }}>
-              <MSwitch label={`${r.label} reminder`} on={r.on} onChange={() => upd(r.id, { on: !r.on, open: true })} />
-            </span>
+          <div className="rem-head">
+            <button type="button" aria-expanded={r.open} onClick={() => upd(r.id, { open: !r.open })}
+              style={{ flex: 1, minWidth: 0, minHeight: 44, display: 'flex', alignItems: 'center', gap: 12, padding: 0, border: 0, borderRadius: 12, background: 'none', color: 'inherit', font: 'inherit', textAlign: 'left', cursor: 'pointer' }}>
+              <span className={`ico tone-${r.on ? 'amber' : 'gray'}`}><I name={r.icon} /></span>
+              <span className="rem-meta">
+                <p className="t">{r.label}</p>
+                <p className="s">{r.on ? daysSummary(r.days) : 'Off · tap to set'}</p>
+              </span>
+              <span className="rem-time" style={{ whiteSpace: 'nowrap' }}>{fmtTime(r.time)}</span>
+              <I name={r.open ? 'chevron-up' : 'chevron-down'} aria-hidden="true" style={{ color: 'var(--fg-muted)', fontSize: 13 }} />
+            </button>
+            <MSwitch label={`${r.label} reminder`} on={r.on} onChange={() => upd(r.id, { on: !r.on, open: true })} />
           </div>
           {r.open && (
             <div className="rem-body">
               {r.custom && (
                 <div className="rem-line">
                   <span className="rem-lbl">Name</span>
-                  <input className="rem-text" aria-label="Reminder name" value={r.label} onChange={e => upd(r.id, { label: e.target.value })} placeholder="Reminder name" />
+                  <input className="rem-text" style={{ minHeight: 44 }} aria-label="Reminder name" value={r.label} onChange={e => upd(r.id, { label: e.target.value })} placeholder="Reminder name" />
                 </div>
               )}
               <div className="rem-line">
                 <span className="rem-lbl">Time</span>
-                <input type="time" className="rem-timeinput" aria-label="Reminder time" value={r.time} onChange={e => upd(r.id, { time: e.target.value })} />
+                <input type="time" className="rem-timeinput" style={{ minHeight: 44 }} aria-label="Reminder time" value={r.time} onChange={e => upd(r.id, { time: e.target.value })} />
               </div>
-              <div className="rem-line">
+              <div role="group" aria-label="Repeat on">
                 <span className="rem-lbl">Repeat</span>
-                <div className="dow">
+                <div className="dow" style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', justifyItems: 'center', gap: 0, margin: '4px -5px 0' }}>
                   {DOW.map((d, i) => (
-                    <button key={i} className={`dow-chip ${r.days[i] ? 'on' : ''}`} onClick={() => toggleDay(r.id, i)} aria-pressed={r.days[i]}>{d}</button>
+                    <button key={i} type="button" className={`dow-chip ${r.days[i] ? 'on' : ''}`} onClick={() => toggleDay(r.id, i)} aria-label={DOW_FULL[i]} aria-pressed={r.days[i]}>{d}</button>
                   ))}
                 </div>
               </div>
@@ -227,7 +229,7 @@ function ScreenRxDetail({ nav, params }) {
                   <span style={{ fontSize: 15 }}>{r.adherence}<small style={{ fontSize: 11, color: 'var(--fg-muted)' }}>%</small></span>
                 </GRing>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}><span className="gl-cap">Last 14 days</span><span className="gl-cap">{miss} missed</span></div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 6, marginBottom: 6 }}><span className="gl-cap" style={{ letterSpacing: '.01em' }}>Last 14 days</span><span className="gl-cap" style={{ letterSpacing: '.01em', textAlign: 'right' }}>{miss} missed</span></div>
                   <GDotGrid grid={grid} label={`${cells - miss} of ${cells} doses taken in the last 14 days`} />
                 </div>
                 <div className="gl-mini">
@@ -249,7 +251,7 @@ function ScreenRxDetail({ nav, params }) {
               {supply === 0 ? 'Out of stock' : low ? 'Refill soon' : 'In stock'}
             </ResultChip>
           </div>
-          <div className="supply-bar"><i style={{ width: `${pct}%`, background: barColor }} /></div>
+          <div className="supply-bar">{pct > 0 && <i style={{ width: `${pct}%`, '--c': barColor }} />}</div>
           <div className="supply-foot">
             <span className="thresh"><I name="bell-fill" />Reminds you at {refillAt} {unit}</span>
             <button className="link-inline" onClick={openThresholdSheet} style={{ fontWeight: 700, fontSize: 13, textDecoration: 'none', minHeight: 44, padding: '0 4px', marginRight: -4 }}>Change</button>
@@ -385,7 +387,10 @@ function ScreenRxNew({ nav }) {
     setErr(e);
     return !Object.keys(e).some(k => e[k]);
   };
-  const next = () => { if (!validate()) return; if (step < 3) { setStep(step + 1); } else { nav.pop(); nav.toast(`${name.trim()} added`, 'check-circle-fill'); } };
+  const page = useRef(null);
+  useEffect(() => { if (page.current) page.current.scrollTop = 0; }, [step]);
+  const showErr = () => setTimeout(() => scrollToPart(page.current && page.current.querySelector('[role="alert"]')), 0);
+  const next = () => { if (!validate()) { showErr(); return; } if (step < 3) { setStep(step + 1); } else { nav.pop(); nav.toast(`${name.trim()} added`, 'check-circle-fill'); } };
   const back = () => { if (step > 0) setStep(step - 1); else nav.pop(); };
   const pickForm = (id) => { setType(id); clearErr('type'); setBrowse(false); };
   const formTile = (t) => (
@@ -397,9 +402,9 @@ function ScreenRxNew({ nav }) {
   return (
     <React.Fragment>
       <MHeader leading={<MBack onClick={back} />} title="Add medication" trailing={<button onClick={() => nav.pop()} style={{ border: 0, background: 'transparent', color: 'var(--action-text)', fontWeight: 700, fontSize: 13, cursor: 'pointer', fontFamily: 'var(--font-body)', minHeight: 44, padding: '0 2px' }}>Cancel</button>} />
-      <div className="scroll">
+      <div className="scroll" ref={page}>
         <div style={{ marginBottom: 14 }}>
-          <StepDots n={4} i={step} />
+          <div style={{ display: 'flex', justifyContent: 'center' }}><StepDots n={4} i={step} /></div>
           <p className="eyebrow" style={{ margin: '10px 0 0', textAlign: 'center' }}>{STEPS[step]} · {step + 1} of 4</p>
         </div>
 
@@ -421,9 +426,9 @@ function ScreenRxNew({ nav }) {
         </React.Fragment>)}
 
         {step === 1 && (<React.Fragment>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 14px', background: 'var(--bg-2)', borderRadius: 14, marginBottom: 14 }}>
+        <div className="viewing" style={{ margin: '0 0 14px' }}>
           <img src={medTypeImg(type || 'tablet')} alt="" style={{ width: 32, height: 32, objectFit: 'contain', flexShrink: 0 }} />
-          <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name.trim()} <span style={{ color: 'var(--fg-muted)', fontWeight: 500, fontSize: 12.5 }}>· {formLabel}</span></p>
+          <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)', minWidth: 0, lineHeight: 1.3, overflowWrap: 'anywhere' }}>{name.trim()} <span style={{ whiteSpace: 'nowrap', color: 'var(--fg-muted)', fontWeight: 500, fontSize: 12.5 }}>· {formLabel}</span></p>
         </div>
         <SectionLabel>Strength</SectionLabel>
         <MField label={`Strength per ${unit.replace(/ches$/, 'ch').replace(/s$/, '')}`} placeholder={`e.g. ${strengthEg}`} help="Number + unit, exactly as printed on the pack" error={err.strength} value={strength} onChange={e => { setStrength(e.target.value); clearErr('strength'); }} />
@@ -551,7 +556,7 @@ function ScreenRxNew({ nav }) {
             <div className="m-field" style={{ marginBottom: 12 }}>
               <input placeholder="Search forms — e.g. patch, spray, drip" value={query} onChange={e => setQuery(e.target.value)} aria-label="Search all forms" />
             </div>
-            <div style={{ maxHeight: 360, overflowY: 'auto' }}>
+            <div style={{ maxHeight: 360, overflowY: 'auto', margin: '0 -20px', padding: '6px 20px 14px' }}>
               {q ? (
                 hits.length ? <div className="dform-row">{hits.map(formTile)}</div>
                 : <p className="muted" style={{ fontSize: 13, textAlign: 'center', padding: '18px 0' }}>Nothing matches “{query.trim()}” — try tablet, spray or patch.</p>
@@ -585,7 +590,7 @@ function ScreenDietSheet({ nav }) {
         </MList>
       </div>
       <BottomSheet title="Hand off to MyFoodCraving?" sub="Diet lives in our partner app. We pass your conditions and meds so meal plans match." onClose={() => nav.pop()}>
-        <div style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '10px 12px', background: 'var(--bg-2)', borderRadius: 14, marginBottom: 14 }}>
+        <div className="viewing" style={{ margin: '0 0 14px', padding: '11px 14px' }}>
           <img src="assets/mfc-logo.png" alt="MyFoodCraving" style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
             <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)' }}>MyFoodCraving</p>

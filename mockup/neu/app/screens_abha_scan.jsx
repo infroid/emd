@@ -18,7 +18,7 @@ function ScreenAbhaScan({ nav }) {
       ['person-fill', tr('Name', 'नाम')], ['123', tr('ABHA number', 'ABHA नंबर')],
     ];
     return (
-      <React.Fragment>
+      <div className="call" style={{ minHeight: 0 }}>
         <div className="band-blue" style={{ padding: '44px 20px 26px' }}>
           <MHeader variant="transparent" leading={<MBack light onClick={() => nav.pop()} />} title={tr('Registered', 'पंजीकृत')} />
           <div style={{ position: 'relative', textAlign: 'center', marginTop: 6 }}>
@@ -28,7 +28,7 @@ function ScreenAbhaScan({ nav }) {
           </div>
         </div>
         <div className="scroll">
-          <div className="m-card" style={{ border: '1px solid var(--border-1)', marginBottom: 14 }}>
+          <div className="m-card" style={{ marginBottom: 14 }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, textAlign: 'center' }}>
               {[[tr('Counter', 'काउंटर'), fac.counter], [tr('In queue', 'कतार में'), fac.queue + ''], [tr('Est. wait', 'अनुमानित'), fac.wait]].map(([k, v]) => (
                 <div key={k}><div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, color: 'var(--fg-1)' }}>{v}</div><div style={{ fontSize: 11, color: 'var(--fg-muted)', marginTop: 2 }}>{k}</div></div>
@@ -43,7 +43,7 @@ function ScreenAbhaScan({ nav }) {
           <div className="spacer-8" />
           <MButton variant="ghost" block onClick={() => nav.pop()}>{tr('Done', 'हो गया')}</MButton>
         </div>
-      </React.Fragment>
+      </div>
     );
   }
 
@@ -64,7 +64,7 @@ function ScreenAbhaScan({ nav }) {
             </div>
           ) : (
             <div className="abha-scan-frame">
-              <div className="qz"><QrMock size={176} seed="lakeside-hospital-opd" fg="var(--bg-3)" logo /></div>
+              <div className="qz"><QrMock size={176} seed="lakeside-hospital-opd" fg="var(--fg-1)" logo /></div>
               <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
               <div className="abha-scan-line" />
             </div>
@@ -78,18 +78,18 @@ function ScreenAbhaScan({ nav }) {
       </div>
 
       {stage === 'confirm' && (
-        <BottomSheet title={`${tr('Share with', 'साझा करें')} ${fac.name}`} sub={`${fac.dept} · ${tr('Scan & Share', 'स्कैन और शेयर')}`} onClose={() => nav.pop()}>
-          <button className="abha-mini" style={{ marginBottom: 14 }} onClick={() => {}}>
+        <BottomSheet title={`${tr('Share with', 'साझा करें')} ${fac.name}`} sub={`${fac.dept} · ${tr('Scan & Share', 'स्कैन और शेयर')}`} modal onClose={() => nav.pop()}>
+          <div className="abha-mini" style={{ marginBottom: 14, cursor: 'default' }}>
             <div style={{ position: 'relative', flex: 1, textAlign: 'left' }}>
               <p style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, color: 'var(--on)', margin: 0 }}>{id.name}</p>
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'color-mix(in srgb, var(--on) 90%, transparent)', margin: '3px 0 0' }}>{id.number}</p>
             </div>
             <AbhaMark size={30} />
-          </button>
+          </div>
           <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--fg-muted)', textTransform: 'uppercase', letterSpacing: '.06em', margin: '0 0 8px' }}>{tr("You'll share", 'आप साझा करेंगे')}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 12 }}>
             {[tr('Name', 'नाम'), tr('ABHA number', 'ABHA नंबर'), tr('Gender', 'लिंग'), tr('Age 34', 'आयु 34'), tr('Mobile', 'मोबाइल')].map(x => (
-              <span key={x} className="hi-chip" style={{ background: 'var(--bg-3)' }}><I name="check-lg" style={{ color: 'var(--success-fg)' }} />{x}</span>
+              <span key={x} className="hi-chip"><I name="check-lg" style={{ color: 'var(--success-fg)' }} />{x}</span>
             ))}
           </div>
           <MBanner tone="info">{tr('Only your ABHA profile is shared — no medical records or reports.', 'केवल आपकी ABHA प्रोफ़ाइल — कोई मेडिकल रिकॉर्ड नहीं।')}</MBanner>
@@ -127,7 +127,7 @@ function ScreenAbhaRecords({ nav }) {
   return (
     <React.Fragment>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Linked records', 'जुड़े रिकॉर्ड')}
-        trailing={<MIconBtn icon="arrow-repeat" onClick={() => { setFetching(true); nav.toast(tr('Fetching from ABDM…', 'ABDM से ला रहे हैं…'), 'arrow-repeat'); setTimeout(() => setFetching(false), 1400); }} />} />
+        trailing={<MIconBtn icon="arrow-repeat" ariaLabel={tr('Refresh records', 'रिकॉर्ड ताज़ा करें')} onClick={() => { setFetching(true); nav.toast(tr('Fetching from ABDM…', 'ABDM से ला रहे हैं…'), 'arrow-repeat'); setTimeout(() => setFetching(false), 1400); }} />} />
       <div className="scroll">
         <MBanner tone="info" title={tr('Fetched over ABDM', 'ABDM के माध्यम से')}>{tr('From ABDM hospitals and labs. Originals stay with the provider.', 'ABDM अस्पतालों व लैब से। मूल प्रदाता के पास रहते हैं।')}</MBanner>
 
@@ -140,7 +140,10 @@ function ScreenAbhaRecords({ nav }) {
         )}
 
         <div className="spacer-16" />
-        <SectionLabel action={fetching ? tr('Syncing…', 'सिंक…') : null}>{tr('All records', 'सभी रिकॉर्ड')}</SectionLabel>
+        <div className="section-label">
+          <h2>{tr('All records', 'सभी रिकॉर्ड')}</h2>
+          <span role="status" className="st-stale">{fetching && <React.Fragment><span className="st-spin" aria-hidden="true" />{tr('Syncing…', 'सिंक…')}</React.Fragment>}</span>
+        </div>
         <div className="stack-10">{rest.map(RecRow)}</div>
 
         <div className="spacer-16" />
@@ -164,7 +167,7 @@ function ScreenAbhaFacilities({ nav }) {
   return (
     <React.Fragment>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Linked facilities', 'जुड़ी सुविधाएँ')}
-        trailing={<MIconBtn icon="plus-lg" onClick={() => setSheet('link')} />} />
+        trailing={<MIconBtn icon="plus-lg" ariaLabel={tr('Link a new facility', 'नई सुविधा जोड़ें')} onClick={() => setSheet('link')} />} />
       <div className="scroll">
         <MBanner tone="info">{tr('Where your records are linked. Add more to pull your full history.', 'जहाँ आपके रिकॉर्ड जुड़े हैं। पूरा इतिहास लाने हेतु और जोड़ें।')}</MBanner>
         <div className="spacer-16" />
@@ -173,7 +176,7 @@ function ScreenAbhaFacilities({ nav }) {
             <button key={f.id} className="method-card" onClick={() => setSheet(f)}>
               <span className={`ico tone-${f.tone} mc-ico`}><I name={f.icon} /></span>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p className="mc-t" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.name}</p>
+                <p className="mc-t">{f.name}</p>
                 <p className="mc-s">{tr(f.type, f.type)} · {f.city} · {tr('synced', 'सिंक')} {f.sync}</p>
               </div>
               <div style={{ textAlign: 'right', flexShrink: 0 }}>
@@ -184,13 +187,13 @@ function ScreenAbhaFacilities({ nav }) {
           ))}
         </div>
         <div className="spacer-16" />
-        <button className="method-card" style={{ borderStyle: 'dashed', justifyContent: 'center', color: 'var(--action-text)' }} onClick={() => setSheet('link')}>
+        <button className="method-card" style={{ justifyContent: 'center', color: 'var(--action-text)' }} onClick={() => setSheet('link')}>
           <I name="plus-circle" /> <span style={{ fontWeight: 700, fontSize: 13.5 }}>{tr('Link a new facility', 'नई सुविधा जोड़ें')}</span>
         </button>
       </div>
 
       {sheet && sheet !== 'link' && (
-        <BottomSheet title={sheet.name} sub={`${tr(sheet.type, sheet.type)} · ${sheet.city}`} onClose={() => setSheet(null)}>
+        <BottomSheet title={sheet.name} sub={`${tr(sheet.type, sheet.type)} · ${sheet.city}`} modal onClose={() => setSheet(null)}>
           <div className="artefact" style={{ marginBottom: 14 }}>
             <div className="kv"><span className="k">{tr('Records linked', 'जुड़े रिकॉर्ड')}</span><span className="v">{sheet.records}</span></div>
             <div className="kv"><span className="k">{tr('Last synced', 'अंतिम सिंक')}</span><span className="v">{sheet.sync}</span></div>
@@ -198,22 +201,22 @@ function ScreenAbhaFacilities({ nav }) {
           </div>
           <MButton variant="primary" block icon="folder-symlink-fill" onClick={() => { setSheet(null); nav.push('abhaRecords'); }}>{tr('View records', 'रिकॉर्ड देखें')}</MButton>
           <div className="spacer-8" />
-          <MButton variant="ghost danger" block icon="link-45deg" onClick={() => { setHidden(s => new Set(s).add(sheet.id)); setSheet(null); nav.toast(tr('Facility unlinked', 'सुविधा हटाई गई'), 'link-45deg'); }} style={{ color: 'var(--action-text)' }}>{tr('Unlink facility', 'सुविधा हटाएँ')}</MButton>
+          <MButton variant="secondary" block icon="link-45deg" onClick={() => { setHidden(s => new Set(s).add(sheet.id)); setSheet(null); nav.toast(tr('Facility unlinked', 'सुविधा हटाई गई'), 'link-45deg'); }} style={{ color: 'var(--accent-text)' }}>{tr('Unlink facility', 'सुविधा हटाएँ')}</MButton>
         </BottomSheet>
       )}
 
       {sheet === 'link' && (
-        <BottomSheet title={tr('Link a facility', 'सुविधा जोड़ें')} sub={tr('Discover ABDM facilities near you, or scan their QR.', 'पास की ABDM सुविधाएँ खोजें, या QR स्कैन करें।')} onClose={() => setSheet(null)}>
+        <BottomSheet title={tr('Link a facility', 'सुविधा जोड़ें')} sub={tr('Discover ABDM facilities near you, or scan their QR.', 'पास की ABDM सुविधाएँ खोजें, या QR स्कैन करें।')} modal onClose={() => setSheet(null)}>
           <MButton variant="primary" block icon="qr-code-scan" onClick={() => { setSheet(null); nav.push('abhaScan'); }}>{tr('Scan facility QR', 'सुविधा QR स्कैन करें')}</MButton>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '16px 0' }}>
-            <div style={{ flex: 1, height: 1, background: 'var(--border-1)' }} /><span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>{tr('or nearby', 'या पास में')}</span><div style={{ flex: 1, height: 1, background: 'var(--border-1)' }} />
+            <div className="m-menu-sep" style={{ flex: 1, margin: 0 }} /><span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>{tr('or nearby', 'या पास में')}</span><div className="m-menu-sep" style={{ flex: 1, margin: 0 }} />
           </div>
           <div className="stack-10">
             {nearby.map(f => (
               <div key={f.id} className="method-card" style={{ cursor: 'default' }}>
                 <span className={`ico tone-${f.tone} mc-ico`}><I name={f.icon} /></span>
                 <div style={{ flex: 1, minWidth: 0 }}><p className="mc-t">{f.name}</p><p className="mc-s">{f.type} · {f.city}</p></div>
-                <button className="hi-chip tap" onClick={() => { setSheet(null); nav.toast(`${tr('Link request sent to', 'अनुरोध भेजा')} ${f.name}`, 'send-check-fill'); }}>{tr('Link', 'जोड़ें')}</button>
+                <button type="button" className="m-chip" aria-label={`${tr('Link', 'जोड़ें')} ${f.name}`} onClick={() => { setSheet(null); nav.toast(`${tr('Link request sent to', 'अनुरोध भेजा')} ${f.name}`, 'send-check-fill'); }}>{tr('Link', 'जोड़ें')}</button>
               </div>
             ))}
           </div>
