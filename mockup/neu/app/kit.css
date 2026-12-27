@@ -133,9 +133,9 @@ button.disc { cursor: pointer; }
 
 /* ---------- grooves ---------- */
 .range { position: relative; height: 18px; border-radius: 99px; background: var(--well); --dent: 1; --deep: 3px; }
-.range .band { position: absolute; top: 5px; bottom: 5px; border-radius: 9px; background: var(--action); opacity: .32; }
-.range .knob { position: absolute; top: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; background: var(--knob); --up: 1; --e: 3px; --sl: transparent; }
-.range.sm { height: 10px; --deep: 2px; } .range.sm .band { top: 3px; bottom: 3px; } .range.sm .knob { width: 20px; height: 20px; margin: -10px 0 0 -10px; --e: 2px; }
+.range .band { position: absolute; top: 5px; bottom: 5px; border-radius: 9px; background: var(--action); opacity: .6; }
+.range .knob { position: absolute; top: 50%; width: 4px; height: 26px; margin: -13px 0 0 -2px; border-radius: 9px; background: var(--fg); }
+.range.sm { height: 10px; --deep: 2px; } .range.sm .band { top: 3px; bottom: 3px; } .range.sm .knob { height: 18px; margin-top: -9px; }
 .track { height: 14px; padding: 3px; border-radius: 99px; background: var(--well); --dent: 1; --deep: 2.5px; }
 .track i { display: block; height: 100%; min-width: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--action-hi), var(--action)); transition: width .6s var(--settle); } .track.amber i { background: var(--amber); }
 .trend { position: relative; margin-right: 6px; } .trend svg { display: block; width: 100%; overflow: visible; }

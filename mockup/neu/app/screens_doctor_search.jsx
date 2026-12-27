@@ -29,7 +29,7 @@ function enrichDoc(d) {
   const verified = d.verified != null ? d.verified : h % 5 !== 2;
   const reg = d.reg || (verified ? `KMC 000${10 + (h % 90)}` : null);
   const regCouncil = reg ? (d.regCouncil || 'Karnataka Medical Council') : null;
-  const regVerifiedOn = d.regVerifiedOn || (verified ? ['12 May 2026', '28 May 2026', '05 Jun 2026', '09 Jun 2026'][h % 4] : null);
+  const regVerifiedOn = d.regVerifiedOn || (verified ? ['12 May 2026', '28 May 2026', '5 Jun 2026', '9 Jun 2026'][h % 4] : null);
   const city = d.city || 'Bengaluru';
   return { ...d, expYr, ratingNum, distKm, feeVideo, feeClinic, degrees, qual, college, gradYear, gender, nextSlot, reg, regCouncil, regVerifiedOn, city, specKey: d.specKey || d.spec, verified };
 }
@@ -111,7 +111,7 @@ function DocFilterSheet({ applied, onApply, onClose }) {
         <Pills label="Sort by" options={opts(SORTS)} value={f.sort} onChange={v => set('sort', v)} />
         {slide('Fee', 'feeMax', 1500, 50, f.feeMax ? `Up to ₹${f.feeMax}` : 'Any')}
         <div>
-          <MRow title="Free now" end={<MSwitch label="Free now" on={f.online} onChange={v => set('online', v)} />} />
+          <MRow title="Free today" end={<MSwitch label="Free today" on={f.online} onChange={v => set('online', v)} />} />
           <MRow title="Verified only" sub="Registration checked with the NMC" end={<MSwitch label="Verified only" on={f.verifiedOnly} onChange={v => set('verifiedOnly', v)} />} />
         </div>
         <MDisclosure label="More filters">
@@ -171,7 +171,7 @@ function ScreenDocResults({ nav, params }) {
   const n = countActive(f), shown = phase === 'ready' || phase === 'cached';
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={f.spec || 'All doctors'} sub={shown ? `${results.length} found${n ? `, ${n} ${n === 1 ? 'filter' : 'filters'}` : ''}` : undefined}
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={SHORT_SPEC[f.spec] || f.spec || 'All doctors'} sub={shown ? `${SHORT_SPEC[f.spec] ? `${f.spec}, ` : ''}${results.length} found${n ? `, ${n} ${n === 1 ? 'filter' : 'filters'}` : ''}` : undefined}
         trailing={<MIconBtn innerRef={key} icon="sliders2" dot={n > 0} onClick={() => setSheet(true)} ariaLabel={n ? `Filters, ${n} on` : 'Filters'} />} />
       <div className="scroll">
         {phase === 'loading' && <StateLoading label="Finding doctors…" rows={5} onCancel={() => nav.pop()} cancelLabel="Back" />}
@@ -185,4 +185,4 @@ function ScreenDocResults({ nav, params }) {
   );
 }
 
-Object.assign(window, { ScreenDoctors, ScreenDocResults, DocRow, DocFilterSheet, enrichDoc });
+Object.assign(window, { ScreenDoctors, ScreenDocResults, DocRow, DocFilterSheet, enrichDoc, allDoctors });

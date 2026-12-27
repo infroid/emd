@@ -21,7 +21,7 @@ function ScreenRx({ nav }) {
         <SectionLabel action="Past" onAction={() => setPast(true)}>Taking now</SectionLabel>
         <Slab>{steady.map(r => row(r, r.freq))}</Slab>
         <SectionLabel>94% taken this week</SectionLabel>
-        <Beads values={[1, 1, .5, 1, 1, 1, 2 / 7]} labels={['F', 'S', 'S', 'M', 'T', 'W', 'T']} label="Doses taken each day: five full days, one part, today in progress" />
+        <Beads values={[1, 1, .5, 1, 1, 1, .3]} labels={['F', 'S', 'S', 'M', 'T', 'W', 'T']} label="Doses taken each day: five full days, one part, today in progress" />
       </div>
       {past && <BottomSheet title="Past medicines" onClose={() => setPast(false)} foot={<MButton variant="quiet" block onClick={() => setPast(false)}>Close</MButton>}>{done.map(r => row(r, r.by))}</BottomSheet>}
     </>
@@ -59,7 +59,7 @@ function ReminderSheet({ list, setList, onClose }) {
       <BottomSheet title={r.label} onClose={() => setEdit(null)} foot={<div className="stack s"><MButton block onClick={() => { upd(r.id, { on: r.days.some(Boolean) }); setEdit(null); }}>Done</MButton>{r.custom && <MButton variant="quiet" red block onClick={() => { setList(rs => rs.filter(x => x.id !== r.id)); setEdit(null); }}>Remove</MButton>}</div>}>
         <div className="fields">
           {r.custom && <MField label="Name" value={r.label} onChange={e => upd(r.id, { label: e.target.value })} />}
-          <MField label="Time" type="time" value={r.time} onChange={e => upd(r.id, { time: e.target.value })} />
+          <MField label="Time" type="time" value={r.time} onChange={e => e.target.value && upd(r.id, { time: e.target.value })} />
           <div className="week" role="group" aria-label="Repeat on">{DOW.map((d, i) => <button key={i} type="button" className="pill" aria-pressed={r.days[i]} aria-label={DOW_FULL[i]} onClick={() => upd(r.id, { days: r.days.map((x, j) => (j === i ? !x : x)) })}>{d}</button>)}</div>
         </div>
       </BottomSheet>
@@ -79,21 +79,23 @@ function ReminderSheet({ list, setList, onClose }) {
 }
 
 function ScreenRxDetail({ nav, params }) {
-  const { RX, GENERICS, MED_PRICES, supplyUnit } = window.DB, r = RX.find(x => x.id === params.id) || RX[0];
+  const { RX, GENERICS, MED_PRICES, supplyUnit } = window.DB, [r] = useState(() => RX.find(x => x.id === params.id) || RX[0]);
   const unit = supplyUnit(r.type), total = r.qty || Math.max(r.left, 30), gen = r.active && (GENERICS || {})[r.id];
   const [supply, setSupply] = useState(r.left), [refillAt, setRefillAt] = useState(r.refillAt || Math.max(1, Math.round(total * .2)));
-  const [rem, setRem] = useState(() => REMINDERS.map(([label, time]) => ({ id: label, label, time, on: false, days: EVERY_DAY })));
+  const [rem, setRem] = useState(() => r.reminders || REMINDERS.map(([label, time]) => ({ id: label, label, time, on: false, days: EVERY_DAY })));
+  r.reminders = rem;
   const [menu, setMenu] = useState(false), [sheet, setSheet] = useState(null), [draft, setDraft] = useState(supply);
   const low = supply <= refillAt, on = rem.filter(x => x.on);
   const setLeft = (n) => { r.left = n; setSupply(n); };
-  const logDose = () => { const n = Math.max(0, supply - 1); setLeft(n); nav.toast(n ? `Dose saved, ${n} ${unit} left` : 'Dose saved. That was the last one'); };
+  const logDose = () => { const n = window.DB.logDose(r); setSupply(n); nav.toast(n ? `Dose saved, ${n} ${unit} left` : 'Dose saved. That was the last one'); };
   const edit = (which, value) => { setDraft(value); setSheet(which); };
   const order = () => (window.NetSim.offline ? nav.toast('You are offline. Nothing was ordered', 'cloud-slash') : nav.push('refillCart', { add: r.id }));
   const leave = (msg, icon) => { nav.pop(); nav.toast(msg, icon); };
   const menuItems = [
     { icon: 'box-seam', label: 'Correct the count', onClick: () => edit('supply', supply) },
-    { icon: 'check2-circle', label: 'Mark as finished', onClick: () => { r.active = false; leave(`${r.name} moved to past medicines`); } },
-    { icon: 'trash3', label: 'Delete', tone: 'danger', onClick: () => { RX.splice(RX.indexOf(r), 1); leave(`${r.name} deleted`, 'trash3'); } },
+    r.active ? { icon: 'check2-circle', label: 'Mark as finished', onClick: () => { r.active = false; leave(`${r.name} moved to past medicines`); } }
+      : { icon: 'arrow-counterclockwise', label: 'Take it again', onClick: () => { r.active = true; leave(`${r.name} is back in your list`); } },
+    { icon: 'trash3', label: 'Delete', tone: 'danger', onClick: () => setSheet('delete') },
   ];
   const close = () => setSheet(null);
   return (
@@ -115,6 +117,7 @@ function ScreenRxDetail({ nav, params }) {
       </div>
       {r.active && <Foot><div className="btns"><MButton variant={low ? 'secondary' : 'primary'} onClick={() => setSheet('dose')} disabled={!supply}>Log a dose</MButton><MButton variant={low ? 'primary' : 'secondary'} onClick={order}>Order refill</MButton></div></Foot>}
 
+      {sheet === 'delete' && <ConfirmSheet title={`Delete ${r.name}?`} sub="Its count and reminders go too. To stop taking it, mark it as finished." confirmLabel="Delete" onClose={close} onConfirm={() => { RX.splice(RX.indexOf(r), 1); leave(`${r.name} deleted`, 'trash3'); }} />}
       {sheet === 'dose' && <MedConfirmSheet nav={nav} rx={r} kind="dose" scheduledAt={r.freq} onConfirm={logDose} onClose={close} />}
       {sheet === 'substitution' && <MedConfirmSheet nav={nav} rx={r} kind="substitution" onConfirm={() => nav.push('refillCart', { add: r.id, generic: true })} onClose={close} />}
       {sheet === 'reminders' && <ReminderSheet list={rem} setList={setRem} onClose={close} />}
@@ -169,7 +172,7 @@ function CourseSheet({ f, set, onClose }) {
 }
 
 function ScreenRxNew({ nav }) {
-  const { MED_TYPES, supplyUnit } = window.DB, page = useRef(null);
+  const { MED_TYPES, supplyUnit, USER, ALLERGY_GROUPS } = window.DB, page = useRef(null);
   const [step, setStep] = useState(0), [err, setErr] = useState({}), [sheet, setSheet] = useState(null);
   // One record for all steps, so going back and forth keeps every answer. The form is an explicit pick, never a silent default
   const [f, setF] = useState({ name: '', type: null, strength: '', salt: '', by: '', schedule: 'slots', slots: [], every: 6, unit: 'hours', food: 'any', duration: 'Ongoing', start: '2026-06-12', notes: '', qty: 30, refillAt: 7 });
@@ -180,6 +183,8 @@ function ScreenRxNew({ nav }) {
   if (form && !forms.includes(form)) forms.push(form);
   const times = TIMES_OF_DAY.filter(([id]) => f.slots.includes(id)).map(([, label]) => label), maxEvery = f.unit === 'hours' ? 24 : 120;
   const freq = f.schedule === 'prn' ? 'As needed' : f.schedule === 'interval' ? `Every ${f.every} ${f.unit}` : times.map((t, i) => (i ? t.toLowerCase() : t)).join(', ') || 'Not set';
+  // Only names can be compared here, as on the clinic side
+  const typed = `${f.name} ${f.salt}`.toLowerCase(), clash = USER.allergies.find(a => typed.includes(a.toLowerCase()) || (ALLERGY_GROUPS[a.toLowerCase()] || /$^/).test(typed));
   const pickForm = (type) => { set({ type }); setSheet(null); };
 
   useEffect(() => { if (page.current) page.current.scrollTop = 0; }, [step]);
@@ -195,7 +200,7 @@ function ScreenRxNew({ nav }) {
   };
   const next = () => {
     if (!validate()) { setTimeout(() => scrollToPart(page.current && page.current.querySelector('[role="alert"]')), 0); return; }
-    if (step < 3) setStep(step + 1); else { nav.pop(); nav.toast(`${name} added`); }
+    if (step < 3) setStep(step + 1); else { nav.pop(); nav.toast(`Demo only, ${name} is not saved`); }
   };
   const back = () => (step > 0 ? setStep(step - 1) : nav.pop());
 
@@ -204,6 +209,7 @@ function ScreenRxNew({ nav }) {
       <MHeader leading={<MBack onClick={back} />} title={step ? name : 'Add a medicine'} sub={step ? form.label : undefined} trailing={step > 0 && <MIconBtn icon="x-lg" ariaLabel="Cancel" onClick={() => nav.pop()} />} />
       <div className="scroll" ref={page}>
         <Steps n={4} at={step} />
+        {clash && step !== 2 && <><MBanner tone="warn" role="alert" title={`You are allergic to ${clash.toLowerCase()}`}>Ask your doctor or pharmacist before you take this.</MBanner><div className="gap-l" /></>}
 
         {step === 0 && <>
           <MField label="Name on the pack" placeholder="Such as Paracetamol" {...field('name')} />

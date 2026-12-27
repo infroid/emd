@@ -67,30 +67,33 @@ function ScreenIncidentDetail({ nav, params }) {
 const RELATIONS = ['Spouse', 'Parent', 'Sibling', 'Child', 'Friend', 'Doctor', 'Neighbour'];
 const REL_TONES = ['red', 'blue', 'green', 'purple', 'amber', 'teal'];
 
-function ScreenAddContact({ nav }) {
-  const [name, setName] = useState(''), [phone, setPhone] = useState(''), [rel, setRel] = useState('Spouse'), [primary, setPrimary] = useState(false);
-  const valid = name.trim().length > 1 && phone.trim().length >= 8, before = window.DB.CONTACTS.find(c => c.primary);
+function ScreenAddContact({ nav, params = {} }) {
+  const { CONTACTS } = window.DB, old = params.edit, [name, setName] = useState(old ? old.name : ''), [phone, setPhone] = useState(old ? old.phone : ''), [rel, setRel] = useState(old ? old.rel : 'Spouse'), [primary, setPrimary] = useState(!!(old && old.primary)), [tried, setTried] = useState(false);
+  const remove = () => { CONTACTS.splice(CONTACTS.indexOf(old), 1); if (old.primary) CONTACTS[0].primary = true; nav.pop(); nav.toast(`${old.name.split(' ')[0]} removed`); };
+  const badName = name.trim().length < 2, badPhone = /[^\d\s()+-]/.test(phone) ? 'Use digits only' : phone.replace(/\D/g, '').length < 8 && 'Enter the full number', before = CONTACTS.find(c => c.primary && c !== old);
   const save = () => {
+    if (badName || badPhone) { setTried(true); return; }
     const initials = name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
     if (primary) window.DB.CONTACTS.forEach(x => { x.primary = false; });
-    window.DB.CONTACTS.push({ name: name.trim(), rel, phone: phone.trim(), tone: REL_TONES[name.length % REL_TONES.length], initials, primary });
+    const next = { name: name.trim(), rel, phone: phone.trim(), tone: REL_TONES[name.length % REL_TONES.length], initials, primary };
+    if (old) Object.assign(old, next); else CONTACTS.push(next);
     nav.pop();
-    nav.toast(`${name.trim().split(' ')[0]} added`);
+    nav.toast(`${name.trim().split(' ')[0]} ${old ? 'saved' : 'added'}`);
   };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Add a contact" />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={old ? 'Change a contact' : 'Add a contact'} />
       <div className="scroll">
         <div className="fields">
-          <MField label="Name" placeholder="Aanya Patel" value={name} onChange={e => setName(e.target.value)} />
-          <MField label="Phone" placeholder="+91 XXXXX XXXXX" type="tel" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} help="With country code. They confirm by text" />
-          <MField label="Who they are to you" options={RELATIONS} value={rel} onChange={e => setRel(e.target.value)} />
+          <MField label="Name" placeholder="Aanya Patel" value={name} error={tried && badName ? 'Enter their name' : undefined} onChange={e => setName(e.target.value)} />
+          <MField label="Phone" placeholder="+91 XXXXX XXXXX" type="tel" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} error={(tried && badPhone) || undefined} help="With country code. They confirm by text" />
+          <MField label="Who they are to you" options={RELATIONS.includes(rel) ? RELATIONS : [rel, ...RELATIONS]} value={rel} onChange={e => setRel(e.target.value)} />
         </div>
         <div className="gap-l" />
         <Slab><MRow title="Call them first" sub={primary && before ? `Instead of ${before.name}` : 'Before anyone else'} end={<MSwitch label="Call them first" on={primary} onChange={setPrimary} />} /></Slab>
         <p className="small muted gap-t">In an SOS they get your live location and condition, by SMS and app alert. This demo sends nothing.</p>
       </div>
-      <Foot><MButton block onClick={save} disabled={!valid}>Save contact</MButton></Foot>
+      <Foot><MButton block onClick={save}>Save contact</MButton>{old && CONTACTS.length > 1 && <MButton variant="quiet" red block onClick={remove}>Remove</MButton>}</Foot>
     </>
   );
 }

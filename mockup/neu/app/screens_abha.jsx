@@ -75,7 +75,7 @@ function ScreenAbhaHub({ nav }) {
             sub={n ? tr(`${n} ${n > 1 ? 'requests' : 'request'} waiting`, `${n} अनुरोध लंबित`) : tr('Who can see your records', 'कौन आपके रिकॉर्ड देख सकता है')} />
           <MRow icon="unlock" title={tr('Emergency access', 'आपातकालीन पहुँच')} onClick={go('abhaEmergency')} />
           <MRow icon="person" title={tr('ABHA profile', 'ABHA प्रोफ़ाइल')} onClick={go('abhaProfile')} />
-          <MRow icon="telephone" title={tr('ABDM helpline', 'ABDM हेल्पलाइन')} value="14477" onClick={() => nav.toast(tr('Calling the ABDM helpline 14477', 'ABDM हेल्पलाइन 14477 पर कॉल'), 'telephone')} />
+          <MRow icon="telephone" title={tr('ABDM helpline', 'ABDM हेल्पलाइन')} value="14477" chev={false} onClick={() => nav.toast(tr('Calling the ABDM helpline 14477', 'ABDM हेल्पलाइन 14477 पर कॉल'), 'telephone')} />
         </Slab>
       </div>
     </>

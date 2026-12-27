@@ -18,7 +18,7 @@ const DX_FILE = {
   facts: [['Last visit', '12 Sep'], ['HbA1c', '7.4%'], ['Blood pressure', '138/86'], ['Has', 'Type 2 diabetes, hypertension'], ['Takes', 'Metformin 500 mg a day, telmisartan 40 mg a day']],
   talk: [
     ['Sunita', <>Sugar subah <b>fasting 148</b> aa raha hai, aur pairon mein <b>jhunjhuni</b> hoti hai.</>],
-    ['You', <>HbA1c 7.4 hai. <b>Metformin 500 ko 1000{'\u00a0'}mg per day</b> karte hain, <b>glimepiride 1{'\u00a0'}mg subah</b> shuru karo. Sugar log karna, <b>2 hafte mein revisit</b>.</>],
+    ['You', <>HbA1c 7.4 hai, <b>sugar control mein nahi hai</b>. <b>Metformin 500 ko 1000{'\u00a0'}mg per day</b> karte hain, <b>glimepiride 1{'\u00a0'}mg subah</b> shuru karo. Sugar log karna, <b>2 hafte mein revisit</b>. <b>HbA1c aur lipid 3 mahine baad</b> repeat karenge.</>],
   ],
   meds: [
     { id: 1, name: 'Metformin 500 mg', when: 'Morning and night, after food', days: '30 days', said: 'Metformin 500 ko 1000 mg per day', change: 'Was 500 mg a day, now 1,000 mg' },
@@ -28,7 +28,7 @@ const DX_FILE = {
   maybe: ['Type 2 diabetes, uncontrolled', 'Hypertension', 'Peripheral neuropathy'], dx: ['Type 2 diabetes, uncontrolled'], tests: DX_TESTS, advice: 'Log fasting sugar daily', back: 14,
 };
 const DX = {
-  seen: 6, past: [], finished: [], routine: { onTrack: 9, refills: ['Telmisartan', 'Atorvastatin'] },
+  seen: 6, past: [], finished: [], routine: { onTrack: 9, refills: [{ id: 1, name: 'Rohit Joshi', med: 'Telmisartan 40 mg', last: '3 Oct' }, { id: 2, name: 'Sunita Deshmukh', med: 'Atorvastatin 10 mg', last: '12 Sep' }] },
   queue: [
     { id: 'sd', at: '10:30', name: 'Sunita Deshmukh', age: '52, female', why: 'Diabetes', from: 'WhatsApp', here: true, file: DX_FILE },
     { id: 'am', at: '10:45', name: 'Arjun Mehta', age: '34, male', why: 'Fever', from: 'WhatsApp', here: true },
@@ -102,14 +102,17 @@ function DxFolds({ items }) {
   return <Slab>{items.map(([label, body], i) => <details key={label} className="more" open={open === i}><summary onClick={e => { e.preventDefault(); setOpen(open === i ? -1 : i); }}>{label}<I name="chevron-down" className="chev" /></summary>{open === i && <div>{body}</div>}</details>)}</Slab>;
 }
 
+// The open draft lives on the patient, so no page change can lose it
+const dxDraft = (p) => { const f = p.file || {}; return p.rx || (p.rx = { meds: f.meds || [], dx: f.dx || [], tests: f.tests || [], advice: f.advice || '', back: f.back || 0, nudge: true }); };
+
 function ScreenDxConsult({ nav, params }) {
-  const [p] = useState(() => dxFind(params)), f = p.file || {}, who = dxFirst(p);
+  const [p] = useState(() => dxFind(params)), f = p.file || {}, who = dxFirst(p), tests = dxDraft(p).tests, [, redraw] = useState(0);
   const [agreed, setAgreed] = useState(!!f.agreed), [on, setOn] = useState(!!f.agreed), [secs, setSecs] = useState(f.secs || 0);
-  const [note, setNote] = useState(''), [tests, setTests] = useState(f.tests || []);
+  const [note, setNote] = useState(p.note || '');
   useEffect(() => { if (!on) return; const t = setInterval(() => setSecs(s => s + 1), 1000); return () => clearInterval(t); }, [on]);
-  const flip = (t) => setTests(x => (x.includes(t) ? x.filter(y => y !== t) : [...x, t]));
+  const flip = (t) => { p.rx = { ...p.rx, tests: tests.includes(t) ? tests.filter(y => y !== t) : [...tests, t] }; redraw(n => n + 1); };
   const allow = (yes) => { setAgreed(yes); if (!yes) setOn(false); };   // without a yes nothing is recorded
-  const draft = () => { setOn(false); nav.push('dxRx', { id: p.id, tests, note: note.trim(), heard: secs > 0 }); };
+  const draft = () => { setOn(false); nav.push('dxRx', { id: p.id, heard: secs > 0 }); };
   const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, state = on ? 'Listening' : secs ? 'Paused' : 'Not recording';
   return (
     <>
@@ -127,7 +130,7 @@ function ScreenDxConsult({ nav, params }) {
         <DxFolds items={[
           ['Notes', <div className="stack">
             {f.talk ? f.talk.map(([w, t]) => <p key={w}><span className="strong">{w}:</span> {t}</p>) : <p>Nothing heard yet.</p>}
-            <MField label="Your own note" placeholder="Type what you did not say" multiline rows={2} value={note} onChange={e => setNote(e.target.value)} />
+            <MField label="Your own note" placeholder="Only the clinic sees this" multiline rows={2} value={note} onChange={e => { p.note = e.target.value; setNote(p.note); }} />
           </div>],
           ['Vitals and history', f.facts ? <KV rows={f.facts} /> : <p>Nothing recorded yet.</p>],
           [tests.length ? `Orders, ${tests.length}` : 'Orders', DX_TESTS.map(t => <MRow key={t} square picked={tests.includes(t)} title={t} onClick={() => flip(t)} />)],
@@ -140,7 +143,16 @@ function ScreenDxConsult({ nav, params }) {
 
 // ── Prescription: is every line right? Then the doctor signs ──────────
 // Only names can be compared here, so the page says what is not checked
-const DX_ALLERGY = { penicillin: /cillin|augmentin|amoxyclav|co-amoxiclav/i };
+const DX_ALLERGY = window.DB.ALLERGY_GROUPS;
+const dxHits = (allergy, name) => !!allergy && allergy !== 'none' && (DX_ALLERGY[allergy.toLowerCase()] || { test: (n) => n.toLowerCase().includes(allergy.toLowerCase()) }).test(name);
+function DxAllergySheet({ who, onSave, onClose }) {
+  const [t, setT] = useState('');
+  return (
+    <BottomSheet title={`Is ${who === 'The patient' ? 'the patient' : who} allergic to a medicine?`} onClose={onClose} foot={<div className="stack s"><MButton block disabled={!t.trim()} onClick={() => onSave(t.trim().toLowerCase())}>Save</MButton><MButton variant="secondary" block onClick={() => onSave('none')}>None known</MButton></div>}>
+      <MField label="Medicine" placeholder="Such as penicillin" value={t} onChange={e => setT(e.target.value)} />
+    </BottomSheet>
+  );
+}
 
 function DxMedSheet({ med, allergy, who, onSave, onRemove, onClose }) {
   const [f, setF] = useState(med || { name: '', when: '', days: '' }), [err, setErr] = useState({});
@@ -148,10 +160,12 @@ function DxMedSheet({ med, allergy, who, onSave, onRemove, onClose }) {
   const save = () => {
     const e = {};
     if (!/\d/.test(f.name)) e.name = 'Enter the name and the strength';
-    if (allergy && DX_ALLERGY[allergy].test(f.name)) e.name = `This is a ${allergy}. ${who} is allergic to it`;
+    if (dxHits(allergy, f.name)) e.name = `This is a ${allergy}. ${who} is allergic to it`;
     if (!f.when.trim()) e.when = 'Enter how much and when';
     if (!f.days.trim()) e.days = 'Enter for how long';
-    setErr(e); if (!Object.keys(e).length) onSave({ ...f, ok: true });
+    setErr(e); if (Object.keys(e).length) return;
+    const key = med && !med.typed && ['name', 'when'].find(k => f[k].trim() !== med[k]);   // not what the draft said: it needs its own yes
+    onSave({ ...f, ...(key ? { change: `Was ${med[key]}, now ${f[key].trim()}`, ok: false } : { ok: true }) });
   };
   return (
     <BottomSheet title={med ? med.name : 'Add a medicine'} sub={!med ? undefined : med.said ? `You said “${med.said}”` : med.typed ? 'You typed this' : 'From the last prescription'} onClose={onClose}
@@ -188,25 +202,27 @@ function DxPartSheet({ part, rx, set, offer, onClose }) {
 
 function ScreenDxRx({ nav, params }) {
   const [p] = useState(() => dxFind(params)), f = p.file || {}, who = dxFirst(p), given = params || {};
-  const [rx, setRx] = useState({ meds: f.meds || [], dx: f.dx || [], tests: given.tests || f.tests || [], advice: [f.advice, given.note].filter(Boolean).join('. '), back: f.back || 0, nudge: true });
-  const [sheet, setSheet] = useState(null), [signed, setSigned] = useState(false), sent = useRef(false);
-  const set = (patch) => setRx(x => ({ ...x, ...patch })), close = () => setSheet(null);
-  const check = rx.meds.find(m => m.change && !m.ok), empty = !rx.meds.length && !rx.tests.length && !rx.advice;
+  const [rx, setRx] = useState(() => dxDraft(p));
+  const [sheet, setSheet] = useState(null), [signed, setSigned] = useState(!!p.signed), sent = useRef(!!p.signed);
+  const set = (patch) => { p.rx = { ...p.rx, ...patch }; setRx(p.rx); }, close = () => setSheet(null);
+  const allergy = p.allergy || f.allergy, clash = rx.meds.find(m => dxHits(allergy, m.name)), due = rx.meds.filter(m => m.change && !m.ok), check = due[0] || clash, empty = !rx.meds.length && !rx.tests.length && !rx.advice;
   const save = (m) => { set({ meds: m.id ? rx.meds.map(x => (x.id === m.id ? m : x)) : [...rx.meds, { ...m, id: Date.now(), typed: true }] }); close(); };
   const remove = (m) => { set({ meds: rx.meds.filter(x => x !== m) }); close(); nav.toast(`${m.name} removed`); };
   const sign = () => {   // once only, and never while offline
     if (check || empty || sent.current || dxOffline(nav, 'Nothing was signed or sent')) return;
-    sent.current = true;
+    sent.current = p.signed = true;
     if (DX.queue.includes(p)) { DX.queue = DX.queue.filter(x => x !== p); DX.past.push(p); DX.seen += 1; }
     setSheet(null); setSigned(true);
   };
+  // Her sample page is only true while the signed prescription is the sample one
+  const same = ({ meds, dx, tests, advice, back }) => JSON.stringify([meds.map(m => [m.name, m.when, m.days]), dx, tests, advice, back]);
   if (signed) {
     return (
       <>
         <div className="scroll"><Moment obj="report" title="Signed and sent"><p>{who} can open the prescription now.{(given.heard ?? f.agreed) && ' The recording is deleted.'}</p></Moment></div>
         <Foot>
           <MButton block onClick={() => nav.tab('today')}>{DX.queue.length ? 'Next patient' : 'Back to today'}</MButton>
-          {p.file && <MButton variant="quiet" block onClick={() => nav.push('pxVisit')}>See it as {who}</MButton>}
+          {p.file && same(rx) === same(f) && <MButton variant="quiet" block onClick={() => nav.push('pxVisit')}>See it as {who}</MButton>}
         </Foot>
       </>
     );
@@ -217,14 +233,16 @@ function ScreenDxRx({ nav, params }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Prescription" sub={p.name} />
       <div className="scroll">
-        <h2 className="say">{check ? '1 dose changed, please confirm' : empty ? 'Nothing is written yet' : 'Ready for you to sign'}</h2>
+        <h2 className="say">{due.length ? `${many(due.length, 'dose')} changed, please confirm` : clash ? 'One medicine cannot stay' : empty ? 'Nothing is written yet' : 'Ready for you to sign'}</h2>
         <p className="muted">{f.meds ? 'Drafted by AI only from your words and the last prescription. Check each line.' : 'Add what you prescribe. AI adds nothing.'}</p>
         <SectionLabel action="Add" onAction={() => setSheet('add')}>Medicines</SectionLabel>
         {rx.meds.length > 0 && <Slab>
           {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={<>{m.when}, {m.days.replace(' ', '\u00a0')}{m === check && <span className="s warn">{m.change}</span>}</>} onClick={() => setSheet(m)} />)}
         </Slab>}
         <div className="gap" />
-        {f.allergy ? <MBanner icon="shield-check" title={`No ${f.allergy} by name`}>{who} is allergic to it. Brand names and clashes between medicines are not checked.</MBanner>
+        {clash ? <MBanner tone="error" title={`${clash.name} is a ${allergy}`}>{who} is allergic to it. Change or remove it.</MBanner>
+          : allergy === 'none' ? <MBanner icon="shield-check" title="No known allergies">Clashes between medicines are not checked.</MBanner>
+          : allergy ? <MBanner icon="shield-check" title={`No ${allergy} by name`}>{who} is allergic to it. Brand names and clashes between medicines are not checked.</MBanner>
           : <MBanner tone="warn" title="Allergies not recorded">Ask before you sign. Clashes between medicines are not checked.</MBanner>}
         <SectionLabel>Also on it</SectionLabel>
         <Slab>
@@ -235,16 +253,18 @@ function ScreenDxRx({ nav, params }) {
         </Slab>
       </div>
       <Foot>
-        {check ? <MButton block onClick={() => setSheet(check)}>Check {check.name.split(' ')[0]}</MButton> : <MButton block disabled={empty} onClick={() => setSheet('sign')}>Sign</MButton>}
+        {check ? <MButton block onClick={() => setSheet(check)}>Check {check.name.split(' ')[0]}</MButton> : !allergy && rx.meds.length > 0 ? <MButton block onClick={() => setSheet('allergy')}>Ask about allergies</MButton> : <MButton block disabled={empty} onClick={() => setSheet('sign')}>Sign</MButton>}
       </Foot>
       {sheet === 'sign' && (
         <BottomSheet title={`Sign for ${p.name}?`} sub={`${many(rx.meds.length, 'medicine')}, ${many(rx.tests.length, 'test')}. It goes to ${who === 'The patient' ? 'the patient' : who} as soon as you sign.`} onClose={close}
           foot={<div className="stack s"><MButton block onClick={sign}>Sign and send</MButton><MButton variant="quiet" block onClick={close}>Not yet</MButton></div>}>
           {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={`${m.when}, ${m.days.replace(' ', '\u00a0')}`} />)}
+          <KV rows={[rx.dx.length > 0 && ['Diagnosis', rx.dx.join(', ')], rx.tests.length > 0 && ['Tests', rx.tests.join(', ')], rx.advice && ['Advice', rx.advice], ['Next visit', rx.back ? `In ${rx.back} days` : 'None']]} />
           <p className="small muted gap-t">Dr. Meera Nair, reg. no. MMC-2011/XXXX (sample)</p>
         </BottomSheet>
       )}
-      {sheet && (sheet === 'add' || sheet.id) && <DxMedSheet med={sheet.id ? sheet : null} allergy={f.allergy} who={who} onSave={save} onRemove={() => remove(sheet)} onClose={close} />}
+      {sheet === 'allergy' && <DxAllergySheet who={who} onSave={(a) => { p.allergy = a; close(); }} onClose={close} />}
+      {sheet && (sheet === 'add' || sheet.id) && <DxMedSheet med={sheet.id ? sheet : null} allergy={allergy} who={who} onSave={save} onRemove={() => remove(sheet)} onClose={close} />}
       {DX_PART[sheet] && <DxPartSheet part={sheet} rx={rx} set={set} offer={sheet === 'tests' ? DX_TESTS : (sheet === 'dx' && f.maybe) || []} onClose={close} />}
     </>
   );
@@ -258,7 +278,7 @@ function DxReply({ r, nav, act }) {
   const offer = () => { if (dxOffline(nav, 'Nothing was sent')) return; act(r, { did: 'Visit offered for today, no answer yet', offered: true }); nav.toast('Visit offered for today, 12:30 PM', 'calendar4'); };
   const more = r.red ? !r.offered && ['Offer a visit today', offer] : !r.wrote && ['Send my advice', chat];
   // the filled button is the next step: call first, and only after a call mark it as done
-  const [second, go] = r.did && !r.called ? ['Mark as done', done] : more || ['Call again', call];
+  const [second, go] = r.did && !r.called && !r.red ? ['Mark as done', done] : more || (r.called ? ['Call again', call] : []);
   return (
     <div className="stack">
       <p>“{r.said}”</p>
@@ -268,7 +288,7 @@ function DxReply({ r, nav, act }) {
         {r.called ? <MButton onClick={done}>Mark as done</MButton> : <MButton icon="telephone" onClick={call}>Call {who}</MButton>}
         <MIconBtn icon="chat-text" ariaLabel={`Write to ${who}`} onClick={chat} />
       </div>
-      <MButton variant="secondary" block onClick={go}>{second}</MButton>
+      {second && <MButton variant="secondary" block onClick={go}>{second}</MButton>}
     </div>
   );
 }
@@ -276,17 +296,17 @@ function DxReply({ r, nav, act }) {
 function ScreenDxInbox({ nav }) {
   const [view, setView] = useState('needs'), [sheet, setSheet] = useState(null), [, redraw] = useState(0), [pick, setPick] = useState([]);
   const open = DX.replies.filter(r => !r.done), [top, ...rest] = open, R = DX.routine, close = () => setSheet(null);
-  const finish = (title, sub) => { DX.finished.unshift({ title, sub }); close(); };
+  const finish = (title, sub, r) => { DX.finished.unshift({ title, sub, r }); close(); }, count = () => { CLINIC_TABS.find(t => t.key === 'inbox').badge = DX.replies.filter(x => !x.done).length; };
+  const reopen = (d) => { d.r.done = false; DX.finished = DX.finished.filter(x => x !== d); count(); setView('needs'); nav.toast(`${d.title} needs you again`); };
   const act = (r, patch) => {
     Object.assign(r, patch, { last: Date.now() }); redraw(n => n + 1);
     if (!r.done) return;
-    CLINIC_TABS.find(t => t.key === 'inbox').badge = DX.replies.filter(x => !x.done).length;
-    finish(r.name, r.did); nav.toast(`${r.name} is done`);
+    count(); finish(r.name, r.did, r); nav.toast(`${r.name} is done`);
   };
   const read = () => { finish(`${R.onTrack} patients on track`, 'Marked as read'); nav.toast(`${R.onTrack} marked as read`); R.onTrack = 0; };
   const approve = () => {
     if (dxOffline(nav, 'Nothing was approved')) return;
-    R.refills = R.refills.filter(m => !pick.includes(m)); finish(pick.join(', '), 'Refill approved'); nav.toast(pick.length > 1 ? `${pick.length} refills approved` : 'Refill approved');
+    R.refills = R.refills.filter(m => !pick.includes(m)); pick.forEach(m => finish(m.name, `${m.med}, refill approved`)); nav.toast(pick.length > 1 ? `${pick.length} refills approved` : 'Refill approved');
   };
   const rows = R.onTrack + R.refills.length;
   return (
@@ -306,15 +326,15 @@ function ScreenDxInbox({ nav }) {
         </> : <StateEmpty icon="chat-heart" title="No reply needs you" actionLabel="See routine replies" onAction={() => setView('routine')}>AI sorts these and can miss one.</StateEmpty>)}
         {view === 'routine' && (rows ? <Slab>
           {R.onTrack > 0 && <MRow icon="check2-all" title={`${R.onTrack} on track`} sub="Took medicines as planned" onClick={() => setSheet('track')} />}
-          {R.refills.length > 0 && <MRow icon="arrow-repeat" title={R.refills.length > 1 ? `${R.refills.length} refill requests` : '1 refill request'} sub={R.refills.join(', ')} onClick={() => { setPick([]); setSheet('refills'); }} />}
+          {R.refills.length > 0 && <MRow icon="arrow-repeat" title={R.refills.length > 1 ? `${R.refills.length} refill requests` : '1 refill request'} sub={R.refills.map(m => m.med).join(', ')} onClick={() => { setPick([]); setSheet('refills'); }} />}
         </Slab> : <StateEmpty icon="inbox" title="No routine replies" />)}
-        {view === 'done' && (DX.finished.length ? <Slab>{DX.finished.map((d, i) => <MRow key={i} title={d.title} sub={d.sub} />)}</Slab> : <StateEmpty icon="check2-circle" title="Nothing is done yet">A reply moves here once you mark it as done.</StateEmpty>)}
+        {view === 'done' && (DX.finished.length ? <Slab>{DX.finished.map((d, i) => <MRow key={i} title={d.title} sub={d.r ? `${d.sub}. Tap to put it back` : d.sub} onClick={d.r && (() => reopen(d))} />)}</Slab> : <StateEmpty icon="check2-circle" title="Nothing is done yet">A reply moves here once you mark it as done.</StateEmpty>)}
       </div>
       {sheet && sheet.id && <BottomSheet title={sheet.en} sub={`${sheet.name}, ${sheet.who}`} onClose={close}><DxReply r={sheet} nav={nav} act={act} /></BottomSheet>}
       {sheet === 'track' && <BottomSheet title={`${R.onTrack} patients on track`} sub="They took their medicines as planned. AI sorted these, so it can be wrong." onClose={close} foot={<div className="stack s"><MButton block onClick={read}>Mark all as read</MButton><MButton variant="quiet" block onClick={close}>Not yet</MButton></div>} />}
       {sheet === 'refills' && (
         <BottomSheet title="Refill requests" sub="Check the dose and the last visit first." onClose={close} foot={<MButton block disabled={!pick.length} onClick={approve}>{pick.length > 1 ? `Approve ${pick.length} refills` : 'Approve refill'}</MButton>}>
-          {R.refills.map(m => <MRow key={m} square picked={pick.includes(m)} title={m} onClick={() => setPick(pick.includes(m) ? pick.filter(x => x !== m) : [...pick, m])} />)}
+          {R.refills.map(m => <MRow key={m.id} square picked={pick.includes(m)} title={m.med} sub={`${m.name}, last visit ${m.last}`} onClick={() => setPick(pick.includes(m) ? pick.filter(x => x !== m) : [...pick, m])} />)}
         </BottomSheet>
       )}
     </>
@@ -480,7 +500,7 @@ function ScreenPxCheckin({ nav }) {
         <h2 className="say">{['How are you feeling?', 'Do you have any of these?', 'Anything else for Dr. Nair?'][step]}</h2>
         <p className="muted">{['You started glimepiride 3 days ago.', 'Pick all that fit.', 'Speak or type. You can leave it empty.'][step]}</p>
         <div className="gap-l" />
-        {step === 0 && <Slab>{PX_FEEL.map(([l, icon]) => <MRow key={l} icon={icon} title={l} picked={feel === l} onClick={() => setFeel(l)} />)}</Slab>}
+        {step === 0 && <Slab choice="How are you feeling?">{PX_FEEL.map(([l, icon]) => <MRow key={l} icon={icon} title={l} picked={feel === l} onClick={() => setFeel(l)} />)}</Slab>}
         {step === 1 && <Pills label="How you feel" options={PX_SIGNS} value={signs} onChange={flip} />}
         {step === 2 && <><MField ariaLabel="Anything else" multiline value={more} placeholder="Such as Chakkar aaya subah" onChange={e => setMore(e.target.value)} /><div className="gap" />{!more.trim() && answers}</>}
         <div className="gap-l" />

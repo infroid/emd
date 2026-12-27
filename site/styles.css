@@ -1,6 +1,8 @@
 /* EaseMyDisease landing page. The same material and rules as the app (mockup/neu/DESIGN.md):
    one soft sheet lit from the top left, few large parts, one thing in view at a time. */
 
+@font-face { font-family: 'Plus Jakarta Sans'; src: url(assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+
 @property --lift { syntax: '<number>'; inherits: true;  initial-value: 1; }   /* how far the relief is out, 0..1 */
 @property --up   { syntax: '<number>'; inherits: false; initial-value: 0; }   /* raised, 0..1 */
 @property --dent { syntax: '<number>'; inherits: false; initial-value: 0; }   /* pressed in, 0..1 */
@@ -58,7 +60,8 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .key:active { --up: 0; --dent: 1; transition-duration: .12s; }
 .key.act { color: #fff; background: linear-gradient(150deg, var(--action-hi), var(--action) 50%, var(--action-lo)); }
 .key.round { width: 52px; min-height: 52px; padding: 0; font-size: 22px; color: var(--muted); }
-.link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--action-text); text-decoration: none; } .link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.ico { display: block; width: 1em; height: 1em; fill: currentColor; }
+.link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font-weight: 700; color: var(--action-text); text-decoration: none; } .link:hover { text-decoration: underline; text-underline-offset: 5px; }
 .slab { border-radius: 40px; background: var(--bg); --up: 1; --e: 12px; }
 .dish { border-radius: 50%; background: var(--well); --dent: 1; --deep: 10px; }
 
@@ -91,7 +94,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .shot.near { display: block; visibility: hidden; } .shot.on, .shot.next { display: block; visibility: visible; } .shot.next { z-index: 2; }
 .ridge { position: absolute; z-index: 3; border-radius: 50%; pointer-events: none; box-shadow: 14px 14px 30px var(--sd), -14px -14px 30px var(--sl), inset 14px 14px 30px var(--sd), inset -14px -14px 30px var(--sl); }
 .dimple { position: absolute; z-index: 4; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(1.5); background: rgba(90, 70, 160, .16); box-shadow: inset 4px 4px 9px rgba(50, 35, 105, .38), inset -4px -4px 9px rgba(255, 255, 255, .6); transition: opacity .18s, transform .26s var(--settle); } .dimple.on { opacity: 1; transform: none; }
-.hold { position: absolute; z-index: 5; left: 50%; top: 33%; width: 58%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: none; cursor: pointer; display: none; touch-action: none; -webkit-user-select: none; user-select: none; } .story[data-now="sos"] .hold { display: block; }
+.hold { position: absolute; z-index: 5; left: 50%; top: 33%; width: 58%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: none; cursor: pointer; display: none; touch-action: pan-y; -webkit-user-select: none; user-select: none; } .story[data-now="sos"] .hold { display: block; }
 .stage .play { align-self: end; justify-self: end; margin: 0 0 40px; }
 /* the way through the story: a groove and a ball */
 .path { position: absolute; left: -8px; top: 50%; width: 14px; height: 220px; margin-top: -110px; border-radius: 99px; background: var(--well); --dent: 1; --deep: 3px; }
@@ -106,12 +109,13 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .steps { position: relative; margin-top: 64px; } .steps ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; } .steps li { position: relative; }
 .groove { position: absolute; left: 0; right: 0; top: 9px; height: 14px; border-radius: 99px; background: var(--well); --dent: 1; --deep: 3px; overflow: hidden; } .groove::after { content: ''; position: absolute; inset: 3px; border-radius: 99px; width: calc(var(--fill, 0%) - 6px); background: linear-gradient(90deg, var(--action-hi), var(--action)); }
 .bead { position: relative; display: block; width: 32px; height: 32px; margin-bottom: 24px; border-radius: 50%; background: var(--knob); --up: 1; --e: 4px; --sl: transparent; transition: background .3s; } .steps li.on .bead { background: radial-gradient(circle at 34% 28%, #A98CFA, var(--action) 52%, var(--action-lo)); }
+#pricing .lede { margin-top: 20px; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; padding: 48px; margin-top: 56px; }
 .plan { display: grid; align-content: start; gap: 12px; } .price { font-size: var(--t-title); line-height: 1.1; font-weight: 700; letter-spacing: -.035em; } .plan .price { color: var(--fg); } .price small { font-size: var(--t-small); font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .plan ul { display: grid; gap: 10px; margin-top: 12px; font-size: 16px; }
 .faq { padding: 12px 36px; margin-top: 48px; } summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; font-size: var(--t-head); font-weight: 700; letter-spacing: -.015em; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
 details p { padding: 0 64px 28px 0; color: var(--muted); max-width: 40rem; }
-.chev { flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); --up: 1; --e: 4px; } .chev i { display: grid; transition: transform .4s var(--spring); } details[open] .chev { --up: 0; --dent: 1; background: var(--well); color: var(--action-text); } details[open] .chev i { transform: rotate(180deg); }
+.chev { flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); --up: 1; --e: 4px; } .chev .ico { transition: transform .4s var(--spring); } details[open] .chev { --up: 0; --dent: 1; background: var(--well); color: var(--action-text); } details[open] .chev .ico { transform: rotate(180deg); }
 .last { display: grid; justify-items: center; gap: 20px; text-align: center; } .last .dish { display: grid; place-items: center; width: 240px; height: 240px; margin-bottom: 20px; --deep: 8px; } .last .dish img { width: 74%; }
 .foot { display: grid; gap: 28px; padding: clamp(88px, 12vw, 152px) var(--side) 56px; color: var(--muted); font-size: var(--t-small); } .foot nav { display: flex; flex-wrap: wrap; gap: 4px 28px; } .foot nav a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: none; } .foot nav a:hover { color: var(--fg); } .foot p { max-width: 46rem; }
 
@@ -126,12 +130,14 @@ details p { padding: 0 64px 28px 0; color: var(--muted); max-width: 40rem; }
   .stage .dish { width: 360px; margin-top: 30px; } .phone { margin-top: 20px; }
   .stage::after { content: ''; grid-area: 1 / 1; align-self: end; width: 100%; height: 96px; background: linear-gradient(transparent, var(--bg) 88%); z-index: 6; }
   .stage .play { z-index: 7; margin: 0 20px 8px 0; } .path { display: none; }
-  .chapter { min-height: 50svh; justify-content: flex-start; padding-top: 24px; gap: 14px; }
+  .chapter { min-height: 50svh; justify-content: flex-start; padding-top: 24px; gap: 14px; scroll-margin-top: calc(54svh - 12px); }
   .pair, .steps ol, .plans { grid-template-columns: 1fr; } .rows { padding: 8px 24px; }
   .steps { margin-top: 48px; padding-left: 60px; } .steps ol { gap: 36px; } .groove { left: 9px; right: auto; top: 0; bottom: 0; width: 14px; height: auto; } .groove::after { width: auto; bottom: auto; height: calc(var(--fill, 0%) - 6px); background: linear-gradient(var(--action-hi), var(--action)); } .bead { position: absolute; left: -60px; margin: 0; }
   .plans { padding: 36px 28px; gap: 44px; } .faq { padding: 8px 24px; } summary { min-height: 72px; font-size: 18px; } details p { padding-right: 0; }
 }
-@media (max-width: 860px) and (max-height: 520px) { .stage { position: relative; top: 0; height: 420px; } .chapter { min-height: 0; padding: 32px 0; } }
+@media (max-width: 860px) and (max-height: 520px) { .stage { position: relative; top: 0; height: 420px; } .chapter { min-height: 0; padding: 32px 0; scroll-margin-top: 0; } }
+/* a phone on its side, or 200 percent zoom: words and phone side by side */
+@media (min-width: 680px) and (max-width: 860px) and (max-height: 520px) { .story { display: grid; } .stage { position: sticky; top: 76px; height: calc(100svh - 76px); margin: 0; } .chapter { min-height: 92svh; padding: 0; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } .js .rise { --lift: 1; } }
 @media (prefers-contrast: more) { .key, .slab, .phone { outline: 1.5px solid var(--edge); outline-offset: -1px; } }
 @media (forced-colors: active) { .key, .slab, .phone, .switch, .chev { border: 1px solid ButtonBorder; } }

@@ -13,7 +13,8 @@ Add `?s=rx` for one screen, `?t=dark` for dark, `?still` to switch motion off.
 2. **Relief is for what you touch, or the one thing you read.** At most 6 raised parts before you scroll. A
    group of keys counts as one. Never a raised card inside a raised card.
 3. **A list is one slab with flat rows.** No lines between rows, no box around a row, no tile behind an icon.
-4. **Six text sizes, two weights, one font.** 48 the number, 28 page, 20 title, 17 heading, 16 text, 14 support.
+4. **Six text sizes, one font.** 48 the number, 28 page, 20 title, 17 heading, 16 text, 14 support, and 11.5 only
+   under the tab icons. Weight 500 for text, 600 for names, 700 for titles, 800 for the large number.
    No capitals, no coloured labels above titles.
 5. **When all is well there is no colour.** Violet means act or chosen. Amber means keep an eye on this. Red
    means emergency, overdue or destroys something. "Normal", "Verified", "Active" need no badge and no green tick.
@@ -34,13 +35,13 @@ Allowed before scrolling: 6 raised parts, 6 pressed parts, 1 filled button, 105 
 
 | File | Holds |
 |---|---|
-| `app/tokens.css` | Palette light and dark, type sizes, spacing, timings. No other file writes a colour |
+| `app/tokens.css` | Palette light and dark, type sizes, spacing, timings. `neu.css` and `kit.css` add only a few shades for pressed and red parts |
 | `app/neu.css` | The material, the phone, tab bar, switch, segments, sheets, menus, messages, focus |
 | `app/kit.css` | Every part a screen is built from |
 | `app/ui.jsx`, `app/kit.jsx` | The parts as components |
 | `app/states.jsx` | Loading, empty, error, offline, no permission, old data |
 | `app/motion.js` | Every movement |
-| `app/screens_*.jsx` | Screens. They place parts and add no look of their own: no `style`, no new class |
+| `app/screens_*.jsx` | Screens. They place parts and add no look of their own: no new class, `style` only for a size |
 | `assets/obj/*.webp` | Our own objects, made by `art/` (Blender, Python) |
 
 ## Page types
@@ -58,7 +59,8 @@ Allowed before scrolling: 6 raised parts, 6 pressed parts, 1 filled button, 105 
 
 - **Top:** `MLargeHead` on the five tab pages, `MHeader` with `MBack` elsewhere, at most one `MIconBtn` on the right.
 - **Hero:** `Dial` (parts, value, or gauge with a target), `Big` with `Range`, `Who` with `Facts`, `Moment`, `<h2 className="say">`.
-- **Group:** `SectionLabel` (with one text action), `Slab`, `MRow`, `KV`.
+- **Group:** `SectionLabel` (with one text action), `Slab` (`choice` names a list where one is picked), `MRow`, `KV`.
+  A row that opens something ends in an arrow. A row that acts at once has none.
 - **Press:** `MButton` primary, secondary, quiet or danger, `Foot` to keep it in reach, `Keys` for up to 8 round shortcuts.
 - **Choose:** `MSeg` for 2 to 4, `Pills` for more, `MRow picked` for people and things, `Days`, `Times`, `Stepper`, `MSwitch`, `MCheck` for consent.
 - **Type:** `MField` inside `.fields` or `.two`, `MSearch`, `OtpFields`, `.slider`.
@@ -87,7 +89,8 @@ A touch moves `--up` to 0 and `--dent` to 1: the same part goes down, it does no
 | Slab | a sheet lifts out of the bottom edge while the page goes flat |
 | Roll | wells and knobs roll along their groove |
 
-A page takes 560 ms, a sheet 500 ms, a press 120 ms.
+A page takes 560 ms, a sheet 620 ms to come and 320 ms to go, a press 120 ms. For 400 ms after a page opens, the
+second tap of a double tap is ignored.
 
 ## Fixed points
 
@@ -95,7 +98,7 @@ A page takes 560 ms, a sheet 500 ms, a press 120 ms.
 - No red cross on white and no white cross on red, in art or UI (Geneva Conventions Act 1960, India). Lawyer to confirm.
 - `waBook` and `waFollow` show WhatsApp chats in our palette so the set reads as one. The real app draws its own
   colours; only our words and buttons carry over.
-- "Above your target" compares a number with the person's own target. What it means is for a clinician. Targets
+- "Above target" compares a number with the person's own target. What it means is for a clinician. Targets
   and thresholds in the sample data need clinical review.
 
 Drawn from: design-critique and accessibility-review (hierarchy, contrast, targets), ux-copy, happy and unhappy

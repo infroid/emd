@@ -20,7 +20,7 @@
   function setTheme(next) {
     root.setAttribute('data-bs-theme', next); paintTheme();
     /* each screen comes light and dark: give the other picture a moment to arrive */
-    var pics = $$('.shot.on .on-' + next).map(function (i) { return i.decode().catch(function () { /* shown as soon as it loads */ }); });
+    var pics = $$('.shot.on .on-' + next).map(function (i) { i.loading = 'eager'; return i.decode().catch(function () { /* shown as soon as it loads */ }); });
     return Promise.race([Promise.all(pics), new Promise(function (ok) { setTimeout(ok, 700); })]);
   }
   themeBtn.addEventListener('click', function () {
@@ -43,14 +43,15 @@
   $$('.rise').forEach(function (el) { whenSeen(el, '0px 0px -12% 0px', function () { el.classList.add('in'); }); });
 
   /* ---- the phone: change to screen `to`, from a point given in percent ---- */
+  var hold = $('#hold'), holdName = hold.getAttribute('aria-label'), held = null;
   var glass = $('#glass'), shots = {}, on = 'home', busy = null;
   $$('.shot', glass).forEach(function (s) { shots[s.dataset.shot] = s; });
   function show(name, px, py) {
     if (name === on) return;
-    if (busy) busy.finish();
+    if (busy) busy.onfinish(busy.cancel());
     var from = shots[on], to = shots[name], w = glass.clientWidth, h = glass.clientHeight, x = w * px / 100, y = h * py / 100;
-    on = name; from.setAttribute('aria-hidden', true); to.setAttribute('aria-hidden', false);
-    var land = function () { busy = null; from.classList.remove('on'); to.classList.remove('next'); to.classList.add('on'); };
+    on = name; if (name === 'sos') hold.setAttribute('aria-label', holdName); from.setAttribute('aria-hidden', true); to.setAttribute('aria-hidden', false);
+    var land = function () { if (busy) busy.onfinish = null; busy = null; from.classList.remove('on'); to.classList.remove('next'); to.classList.add('on'); };
     if (px == null) { land(); return; }
     to.classList.add('next');
     if (calm.matches) { busy = to.animate({ opacity: [0, 1] }, 180); busy.onfinish = land; return; }
@@ -71,7 +72,7 @@
   var later = function (ms, f) { timers.push(setTimeout(f, ms)); };
   function load(i) { if (chapters[i]) chapters[i].shots.forEach(function (n) { shots[n].classList.add('near'); }); }
   function mark(yes) {
-    playing = yes; $('i', playKey).className = 'bi bi-' + (yes ? 'pause' : 'play');
+    playing = yes; $('use', playKey).setAttribute('href', '#i-' + (yes ? 'pause' : 'play'));
     playKey.setAttribute('aria-label', yes ? 'Pause the phone' : 'Play this on the phone');
   }
   function stop() { timers.forEach(clearTimeout); timers = []; dimple.classList.remove('on'); mark(false); }
@@ -109,10 +110,8 @@
   }
 
   /* the SOS button on the phone can really be held; nothing is sent */
-  var hold = $('#hold'), held = null;
   function holdDown(e) {
     if (e.type === 'keydown') { if (e.repeat || (e.key !== ' ' && e.key !== 'Enter')) return; e.preventDefault(); }
-    if (on === 'sospending') return;
     stop(); show('soshold');
     held = setTimeout(function () {
       held = null; show('sospending', 50, 33); ringOut();
@@ -123,6 +122,7 @@
   function holdUp() { if (held) { clearTimeout(held); held = null; show('sos'); } }
   ['pointerdown', 'keydown'].forEach(function (n) { hold.addEventListener(n, holdDown); });
   ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(function (n) { hold.addEventListener(n, holdUp); });
+  $('#tryIt').addEventListener('click', function () { show('sos', 50, 97); play(400); hold.focus({ preventScroll: true }); });
   hold.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   /* ---- scrolling: which chapter is in view, the ball on its path, the well in the header ---- */

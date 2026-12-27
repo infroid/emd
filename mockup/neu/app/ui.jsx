@@ -89,10 +89,9 @@ function TabBar({ active = 'home', onTab = () => {}, sunk, tabs = TABS }) {
 
 // ── Buttons ───────────────────────────────────────────────────
 // primary (one per screen), danger, secondary (raised), quiet (words only)
-const BTN = { ghost: 'quiet', link: 'quiet', secondary: '', tonal: '' };
 function MButton({ children, variant = 'primary', icon, iconRight, block, small, red, onClick, style, disabled, innerRef, ariaLabel }) {
   return (
-    <button ref={innerRef} type="button" className={`btn ${BTN[variant] ?? variant} ${block ? 'block' : ''} ${small ? 'sm' : ''} ${red ? 'red' : ''}`} onClick={onClick} style={style} disabled={disabled} aria-label={ariaLabel}>
+    <button ref={innerRef} type="button" className={`btn ${variant === 'secondary' ? '' : variant} ${block ? 'block' : ''} ${small ? 'sm' : ''} ${red ? 'red' : ''}`} onClick={onClick} style={style} disabled={disabled} aria-label={ariaLabel}>
       {icon && <I name={icon} />}{children}{iconRight && <I name={iconRight} />}
     </button>
   );
@@ -115,17 +114,18 @@ function Keys({ items, cols = 4 }) {
 
 // ── Slab and rows ─────────────────────────────────────────────
 // One raised group; the rows in it lie flat. This is how every list is drawn.
-function Slab({ children, className = '', onClick, label, style }) {
+// choice: the name of a group of rows where one is picked
+function Slab({ children, className = '', onClick, label, choice, style }) {
   return onClick
     ? <button type="button" className={`slab ${className}`} onClick={onClick} aria-label={label} style={style}>{children}</button>
-    : <div className={`slab ${className}`} role={label ? 'group' : undefined} aria-label={label} style={style}>{children}</div>;
+    : <div className={`slab ${className}`} role={choice ? 'radiogroup' : label ? 'group' : undefined} aria-label={choice || label} style={style}>{children}</div>;
 }
 // icon: line icon · pic: one of our objects (medicine types only) · lead: any node (Avatar)
 // tone colours the second line: warn or bad. value + unit: the number on the right. end: switch, stepper, small button.
-// picked: true or false turns the row into a choice with a tick
+// picked: true or false turns the row into a choice with a tick. A row that opens something ends in an arrow; one that acts at once passes chev={false}
 function MRow({ icon, pic, lead, title, sub, tone, value, unit, valueTone, end, danger, chev, onClick, picked, square, ariaLabel, disabled }) {
   const pick = typeof picked === 'boolean', Tag = onClick ? 'button' : 'div';
-  const arrow = chev != null ? chev : onClick && value == null && !end && !pick;
+  const arrow = chev != null ? chev : onClick && !end && !pick && valueTone !== 'act-text';
   return (
     <Tag className={`row ${picked ? 'picked' : ''}`} type={onClick ? 'button' : undefined} onClick={onClick} disabled={onClick ? disabled : undefined} aria-label={ariaLabel}
       role={pick ? (square ? 'checkbox' : 'radio') : undefined} aria-checked={pick ? picked : undefined}>
@@ -286,6 +286,8 @@ function BottomSheet({ title, sub, children, foot, onClose, modal = true }) {
       setTimeout(() => { if (back && back.isConnected && !back.closest('[inert]') && document.activeElement === document.body) back.focus({ preventScroll: true }); }, 0);
     };
   }, [modal]);
+  // the next step of the same sheet: the row that was pressed is gone, so read out the new title
+  useEffect(() => { if (modal && headRef.current && !box.current.contains(document.activeElement)) headRef.current.focus({ preventScroll: true }); }, [title]);
   const dlg = modal ? { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': title ? titleId : undefined, tabIndex: -1 } : {};
   return (
     <React.Fragment>
@@ -318,6 +320,7 @@ function MMenu({ items, onClose, align = 'right' }) {
   const ref = useRef(null);
   useLayoutEffect(() => { const el = ref.current; Relief.bump(el); return () => Relief.sinkCopy(el, 'bump'); }, []);
   const shut = useRef(onClose); shut.current = onClose;
+  const opener = useRef(document.activeElement);
   useEffect(() => {
     const back = document.activeElement, rows = () => Array.from(ref.current ? ref.current.querySelectorAll('[role="menuitem"]') : []);
     if (rows()[0]) rows()[0].focus({ preventScroll: true });
@@ -339,7 +342,7 @@ function MMenu({ items, onClose, align = 'right' }) {
       <div className={`m-menu ${align}`} role="menu" ref={ref}>
         {items.map((it, i) => (
           !it.divider && <button key={i} className={`m-menu-item ${it.tone || ''}`} role="menuitem"
-                onClick={() => { onClose(); it.onClick && it.onClick(); }}>
+                onClick={() => { if (opener.current) opener.current.focus({ preventScroll: true }); onClose(); it.onClick && it.onClick(); }}>
                 <I name={it.icon} /><span>{it.label}</span>
               </button>
         ))}
@@ -358,12 +361,12 @@ function ProtoBox({ label = 'Prototype controls', children }) {
   return <details className="more proto"><summary>{label}<I name="chevron-down" className="chev" /></summary><div className="stack">{children}</div></details>;
 }
 
-// One timestamp format for every live stamp: 14 Jun 2026, 2:25 PM IST
+// One timestamp format for every live stamp: 14 Jun 2026, 2:25 PM India time
 function fmtStamp(d) {
   if (!d || isNaN(d)) return '';
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(d);
   const g = (t) => (parts.find(x => x.type === t) || {}).value || '';
-  return `${g('day')} ${g('month')} ${g('year')}, ${g('hour')}:${g('minute')} ${g('dayPeriod').toUpperCase()} IST`;
+  return `${g('day')} ${g('month')} ${g('year')}, ${g('hour')}:${g('minute')} ${g('dayPeriod').toUpperCase()} India time`;
 }
 
 Object.assign(window, {

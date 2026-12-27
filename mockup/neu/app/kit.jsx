@@ -31,7 +31,7 @@ function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 
 function Big({ label, tone, value, unit }) {
   return <div className="big">{label && <span className={`l ${tone || 'muted'}`}>{label}</span>}<b>{value}</b>{unit && <small>{unit}</small>}</div>;
 }
-// Where a value lies against its range: a knob in a groove, the target marked in violet
+// Where a value lies against its range: a marker on a groove, the target in violet
 function Range({ value, min, max, lo, hi, small, label }) {
   const pos = (v) => kitClamp((v - min) / (max - min)) * 100, l = pos(lo ?? min), r = pos(hi ?? max);
   return <div className={`range ${small ? 'sm' : ''}`} role="img" aria-label={label}><span className="band" style={{ left: `${Math.max(l, 2)}%`, right: `${Math.max(100 - r, 2)}%` }} /><span className="knob" style={{ left: `${Math.max(5, Math.min(95, pos(value)))}%` }} /></div>;

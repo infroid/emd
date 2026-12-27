@@ -36,7 +36,7 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 47px; overflow: hidden; overflow: clip; background: var(--bg); isolation: isolate; }
 .phone-screen::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 95; box-shadow: inset 3px 3px 8px var(--sd-in), inset -3px -3px 8px var(--sl-in); }   /* the glass sits a little below the rim */
 .phone-screen:has(.screen.live.night)::after { --sd-in: rgba(0, 0, 0, .6); --sl-in: rgba(255, 255, 255, .06); }
-.stage-controls { position: fixed; top: 20px; right: 24px; z-index: 100; display: flex; gap: 14px; }
+.stage-controls { position: fixed; top: 50%; right: 24px; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; gap: 14px; }
 .stage-gap { width: 10px; }
 .stage-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: var(--t-small); font-weight: 600; background: var(--bg); --up: 1; }
 .stage-btn[aria-pressed="true"] { --up: 0; --dent: 1; color: var(--action-text); background: var(--well); }
@@ -120,6 +120,8 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .m-toast span { flex: 1; min-width: 0; }
 .m-toast .act { pointer-events: auto; border: 0; background: none; min-height: 44px; padding: 0 0 0 8px; font-weight: 700; color: var(--action-text); cursor: pointer; white-space: nowrap; }
 
+.toast-slot .leaving-copy { position: absolute; inset: 0 0 auto; }
+
 /* ---------- focus, contrast, calm ---------- */
 :focus-visible { outline: 3px solid var(--action-text); outline-offset: 3px; }
 :where(a, button, summary):where(:focus-visible) { border-radius: 10px; }
@@ -134,3 +136,5 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+
+@media (max-width: 760px) { .stage:not(.bare) { justify-content: flex-start; } }

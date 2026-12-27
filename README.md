@@ -12,23 +12,21 @@ top left, one palette (violet to act, red for emergencies) in light and dark, an
 
 ## What the page covers
 
-Every core flow is explained to an end user with a real mockup of that screen:
+One phone stays in view while the words go by, and it plays the taps of each chapter.
 
-| Section | Flow / screens shown |
+| Section | What the phone shows |
 |---|---|
-| **Hero** | Home dashboard, vault and doctors, changing with the ridge |
-| **SOS Emergency** | A button you can really hold for 3 seconds (demo, nothing is sent) → the request screen |
-| **Body Map** | Tap-an-organ anatomy view with function & fitness scores and linked records |
-| **Health Vault** | 286 records, categories, and OCR scan-to-vault auto-filing |
-| **Doctors on call** | Doctor profile, fees, and an in-call video consult with live translation |
-| **Medications** | 7-day adherence, refill alerts, and the diet/nutrition hand-off |
-| **Family · Profile · Insurance** | Medical ID card, family vaults, digital insurance card |
-| **Security** | Biometric lock, time-boxed sharing, FHIR/PDF export |
-| **Every screen** | A swipe gallery: device verification (OTP), lab results, booking, chat, notifications, secure sharing |
-| **How it works · Comparison · Pricing · FAQ · Coming soon** | Supporting marketing flow |
+| **Hero** | Home: the dose to take now, one reading to watch, the next visit |
+| **Hold for help** | An SOS button you can really hold for 3 seconds (demo, nothing is sent), then the request screen |
+| **Body map** | A tap on the heart, then the tests behind it |
+| **Records** | A photographed report, checked by you, then filed as a lab result |
+| **Doctors** | Find a doctor, pick a time, booked |
+| **Medicines** | What runs low, the refill basket, the order on its way |
+| **Privacy** | Sharing a report for some days, and the log of who looked |
+| **Family, three steps, pricing, questions, coming soon** | No phone, few words |
 
-Plus a light/dark theme toggle, responsive layout, scroll-reveal animations, and
-accessible nav (skip link, keyboard-dismissable drawer).
+Light and dark theme, works by keyboard, readable without scripts, and motion becomes a
+short fade when the system asks for less.
 
 ## Repository layout
 
@@ -36,11 +34,11 @@ accessible nav (skip link, keyboard-dismissable drawer).
 site/            The landing page (the deliverable)
   index.html       Full single-page site
   styles.css       Palette, the relief recipe and the layout
-  main.js          Theme, menu, phone demos, groove and bead
-  assets/          Logos, app screens (light and dark) and 3D objects
+  main.js          Theme, the phone that follows the story, groove and bead
+  assets/          Logos, app screens (light and dark), 3D objects and the font
 design/          The exported EaseMyDisease design system (tokens, components, UI kits)
 mockup/          The high-fidelity app prototype (per-feature screens + screenshots)
-mockup/neu/      The neumorphic app: 89 screens, 3D objects and their Blender sources
+mockup/neu/      The neumorphic app: 90 screens, 3D objects and their Blender sources
 .github/workflows/deploy-pages.yml   Publishes site/ to GitHub Pages on push to main
 ```
 
@@ -49,10 +47,9 @@ from; the live site lives entirely in `site/`.
 
 ## Tech
 
-Zero-dependency static site — plain **HTML + CSS + vanilla JS**.
-Icons via [Bootstrap Icons](https://icons.getbootstrap.com/) (CDN); fonts via Google
-Fonts (Plus Jakarta Sans, Inter). With the network blocked, the layout still
-renders and falls back to system fonts.
+Zero-dependency static site: plain **HTML + CSS + vanilla JS**, with nothing loaded from
+other hosts. Five icons from [Bootstrap Icons](https://icons.getbootstrap.com/) are inline;
+the font, Plus Jakarta Sans, is in `site/assets/fonts/` with its licence.
 
 ## Run locally
 
@@ -70,7 +67,7 @@ Source: "GitHub Actions"**.
 
 ## Note
 
-This landing page is a product demonstration. The phone mockups recreate the
-EaseMyDisease design system in HTML/CSS; they are not the shipping application.
+This landing page is a product demonstration. The phone shows pictures of the
+app mockup in `mockup/neu/` with sample data; it is not a shipping application.
 EaseMyDisease does not provide medical advice — in an emergency, call your local
 emergency number.

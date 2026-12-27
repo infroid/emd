@@ -6,7 +6,7 @@ const { useState } = React;
 const maskPhone = (p) => p.slice(0, 4) + p.slice(4, -4).replace(/\d/g, '•') + p.slice(-4);
 
 function ScreenProfile({ nav }) {
-  const { USER, CONTACTS } = window.DB, A = useAbha(), P = usePatient(), dark = nav.theme === 'dark';
+  const { USER, CONTACTS } = window.DB, A = useAbha(), dark = nav.theme === 'dark';
   const go = (key) => () => nav.push(key);
   return (
     <>
@@ -20,7 +20,7 @@ function ScreenProfile({ nav }) {
           <MRow icon="telephone" title="Emergency contacts" sub={`${CONTACTS.length} saved`} onClick={go('contacts')} />
           <MRow icon="people" title="Family and sharing" onClick={go('family')} />
           <MRow icon="umbrella" title="Insurance" sub={USER.insurance.carrier} onClick={go('insurance')} />
-          <MRow icon="stethoscope" title="Main doctor" sub="Not chosen yet" onClick={go('pcpPicker')} />
+          <MRow icon="stethoscope" title="Main doctor" sub={(window.DB.DOCTORS.find((d) => d.id === USER.mainDoc) || { name: 'Not chosen yet' }).name} onClick={go('pcpPicker')} />
         </Slab>
         <SectionLabel>Settings</SectionLabel>
         <Slab>
@@ -32,7 +32,7 @@ function ScreenProfile({ nav }) {
           <MRow icon="shield-check" title="Rules we design for" onClick={go('compliance')} />
         </Slab>
         <div className="gap-l" />
-        <MButton variant="quiet" red block onClick={() => { P.resetToSelf(); nav.reset('splash'); }}>Sign out</MButton>
+        <MButton variant="quiet" red block onClick={() => nav.reset('splash')}>Sign out</MButton>
       </div>
     </>
   );
@@ -110,9 +110,9 @@ function ScreenInsurance({ nav }) {
         <div className="gap-l" />
         <Slab>
           <MRow icon="receipt" title="Claims" sub={mine ? `${mine} ${mine === 1 ? 'needs' : 'need'} you` : `${CLAIMS.length} this year`} tone={mine ? 'bad' : ''} onClick={() => nav.push('claims')} />
-          <MRow icon="hospital" title="Cashless hospitals" sub="Lakeside, Hilltop and Maple" />
-          <MRow icon="pill" title="Medicines" sub="Tiers 1 to 3 are covered" />
         </Slab>
+        <SectionLabel>What it covers</SectionLabel>
+        <KV rows={[['Cashless at', 'Lakeside, Hilltop, Maple'], ['Medicines', 'Most are covered']]} />
       </div>
       <Foot><MButton block onClick={() => setCard(true)}>Show my card</MButton></Foot>
       {card && (
@@ -126,8 +126,8 @@ function ScreenInsurance({ nav }) {
 
 // ── Settings ──────────────────────────────────────────────────────────
 function ScreenNotifPrefs({ nav }) {
-  const [s, setS] = useState({ appt: true, rx: true, results: true, family: false, tips: true, marketing: false });
-  const row = ([key, label]) => <MRow key={key} title={label} end={<MSwitch label={label} on={s[key]} onChange={(v) => setS({ ...s, [key]: v })} />} />;
+  const [s, setS] = useState(window.DB.NOTIF_PREFS || { appt: true, rx: true, results: true, family: false, tips: false, marketing: false });
+  const row = ([key, label]) => <MRow key={key} title={label} end={<MSwitch label={label} on={s[key]} onChange={(v) => setS(window.DB.NOTIF_PREFS = { ...s, [key]: v })} />} />;
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Notifications" />
@@ -148,15 +148,15 @@ function ScreenNotifPrefs({ nav }) {
 const APP_LANGS = [['en', 'English'], ['hi', 'हिन्दी', 'Hindi'], ['bn', 'বাংলা', 'Bengali'], ['mr', 'मराठी', 'Marathi'], ['te', 'తెలుగు', 'Telugu'], ['ta', 'தமிழ்', 'Tamil'], ['gu', 'ગુજરાતી', 'Gujarati'], ['kn', 'ಕನ್ನಡ', 'Kannada'], ['ml', 'മലയാളം', 'Malayalam'], ['pa', 'ਪੰਜਾਬੀ', 'Punjabi'], ['or', 'ଓଡ଼ିଆ', 'Odia'], ['ur', 'اردو', 'Urdu'], ['es', 'Español', 'Spanish']];
 
 function ScreenLanguage({ nav }) {
-  const [lang, setLang] = useState('en');
+  const A = useAbha(), [lang, setLang] = useState(A.lang);
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Language" />
       <div className="scroll">
-        <p className="muted">Consent requests and notices use it too. Live translation works in video visits.</p>
+        <p className="muted">Consent requests and notices come in English and Hindi.</p>
         <div className="gap" />
         <div role="radiogroup" aria-label="App language">
-          <Slab>{APP_LANGS.map(([k, own, en]) => <MRow key={k} title={<span lang={k}>{own}</span>} sub={en} picked={lang === k} onClick={() => { setLang(k); nav.toast(`Language set to ${en || own}`, 'translate'); }} />)}</Slab>
+          <Slab>{APP_LANGS.map(([k, own, en]) => <MRow key={k} title={<span lang={k}>{own}</span>} sub={en} picked={lang === k} onClick={() => { setLang(k); A.setTweak('lang', k === 'hi' ? 'hi' : 'en'); nav.toast(`Language set to ${en || own}`, 'translate'); }} />)}</Slab>
         </div>
       </div>
     </>
@@ -164,9 +164,9 @@ function ScreenLanguage({ nav }) {
 }
 
 function ScreenPrivacy({ nav }) {
-  const [s, setS] = useState({ bio: true, location: true, anon: false, analytics: false }), [sheet, setSheet] = useState(null);   // revoke | signout | erase
+  const A = useAbha(), [s, setS] = useState(window.DB.PRIVACY || { bio: true, location: true, anon: false, analytics: false }), [sheet, setSheet] = useState(null);   // revoke | signout | erase
   const close = () => setSheet(null);
-  const row = (key, label, sub) => <MRow title={label} sub={<span id={`pv-${key}`}>{sub}</span>} end={<MSwitch label={label} describedBy={key === 'anon' ? 'pv-anon pv-research' : `pv-${key}`} on={s[key]} onChange={v => setS({ ...s, [key]: v })} />} />;
+  const row = (key, label, sub) => <MRow title={label} sub={<span id={`pv-${key}`}>{sub}</span>} end={<MSwitch label={label} describedBy={key === 'anon' ? 'pv-anon pv-research' : `pv-${key}`} on={s[key]} onChange={v => setS(window.DB.PRIVACY = { ...s, [key]: v })} />} />;
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Privacy" />
@@ -180,18 +180,19 @@ function ScreenPrivacy({ nav }) {
         </Slab>
         <SectionLabel>Your data</SectionLabel>
         <Slab>
-          <MRow icon="eye" title="Access log" sub="Who saw your records" onClick={() => nav.push('accessLog')} />
+          <MRow icon="eye" title="Who saw my records" onClick={() => nav.push('accessLog')} />
           <MRow icon="clipboard-check" title="Your data rights" sub="See, correct, erase, complain" onClick={() => nav.push('dataRights')} />
           <MRow icon="download" title="Export all data" sub="As FHIR and PDF" chev={false} onClick={() => nav.toast('Preparing it. We will tell you when it is ready', 'download')} />
+          <MRow icon="people" title="Who can see my records" sub="Stop any of them there" onClick={() => nav.push('abhaConsent', { tab: 'active' })} />
           <MRow icon="slash-circle" title="Stop all sharing" onClick={() => setSheet('revoke')} />
           <MRow icon="phone" title="Sign out other devices" onClick={() => setSheet('signout')} />
-          <MRow icon="trash3" title="Delete account" danger onClick={() => setSheet('erase')} />
+          <MRow icon="trash3" title="Delete account" sub="Also ends the use of your health data" danger onClick={() => setSheet('erase')} />
         </Slab>
         <p className="small muted gap-t">Scan, sync, share and export run on our servers, for that task only.</p>
       </div>
       {sheet === 'revoke' && (
         <ConfirmSheet title="Stop all sharing?" sub="Every share and ABHA consent ends now." confirmLabel="Stop all" onClose={close}
-          onConfirm={() => { close(); nav.toast('All shares and consents ended', 'slash-circle', { label: 'Receipt', go: ['accessLog', {}] }); }}>
+          onConfirm={() => { close(); if (window.NetSim.offline) { nav.toast('You are offline. Nothing was stopped', 'cloud-slash'); return; } A.consents.forEach((c) => A.revoke(c.id)); nav.toast('All shares and consents ended', 'slash-circle', { label: 'Receipt', go: ['abhaConsent', { tab: 'history' }] }); }}>
           <MBanner tone="warn">This cannot take back what was already seen or saved. Your next visits may need a new share.</MBanner>
         </ConfirmSheet>
       )}

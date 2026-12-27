@@ -82,18 +82,17 @@ function BtgSheet({ tr, name, start, onConfirm, onClose }) {
 }
 
 function ScreenAbhaEmergency({ nav }) {
-  const { tr, identity } = useAbha(), [on, setOn] = useAbxState(false), [sheet, setSheet] = useAbxState(false), [dur, setDur] = useAbxState({ id: '24h', at: '' }), [log, setLog] = useAbxState([]);
-  const note = (what) => setLog(l => [{ what, when: window.DB.now().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }, ...l].slice(0, 5));
+  const { tr, identity, tweaks, setTweak } = useAbha(), { on, dur, log } = tweaks.btg || { on: false, dur: { id: '24h', at: '' }, log: [] }, [sheet, setSheet] = useAbxState(false);
+  const save = (on, dur, what) => setTweak('btg', { on, dur, log: [{ what, when: window.DB.now().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) }, ...log].slice(0, 5) });
   const lasts = btgLasts(dur, tr);
   const toggle = (next) => {
     if (next) { setSheet(true); return; }   // the switch never turns it on by itself
-    setOn(false);
-    note(tr('Turned off, new requests are refused', 'बंद किया, नए अनुरोध अस्वीकार होंगे'));
+    save(false, dur, tr('Turned off, new requests are refused', 'बंद किया, नए अनुरोध अस्वीकार होंगे'));
     nav.toast(tr('Emergency access is off', 'आपातकालीन पहुँच बंद है'), 'shield-lock');
   };
   const confirm = (d) => {
-    setDur(d); setOn(true); setSheet(false);
-    note(tr(`Turned on, each request ${btgLasts(d, tr)}`, `चालू किया, हर अनुरोध ${btgLasts(d, tr)}`));
+    setSheet(false);
+    save(true, d, tr(`Turned on, each request ${btgLasts(d, tr)}`, `चालू किया, हर अनुरोध ${btgLasts(d, tr)}`));
     nav.toast(tr('Emergency access is on', 'आपातकालीन पहुँच चालू है'), 'shield-check');
   };
   return (

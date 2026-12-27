@@ -15,7 +15,7 @@ const USER = {
 const CONTACTS = [
   { name: 'Aanya Patel', rel: 'Spouse', phone: '+91 98200 11991', tone: 'red', initials: 'AP', primary: true },
   { name: 'Raj Patel', rel: 'Father', phone: '+91 98860 22114', tone: 'blue', initials: 'RP' },
-  { name: 'Dr. Amita Rao', rel: 'Primary physician', phone: '+91 90080 77881', tone: 'blue', initials: 'AR' },
+  { name: 'Dr. Amita Rao', rel: 'Main doctor', phone: '+91 90080 77881', tone: 'blue', initials: 'AR' },
 ];
 
 // Doctor catalogue. Fields mirror what a doctor fills into their own EMD
@@ -30,9 +30,9 @@ const CONTACTS = [
 // never merged into reg. Every surface (result cards, docProfile, consent
 // screens, artefact JSON) reads these via DB.docCred — no screen authors its own.
 const DOCTORS = [
-  { id: 'rao', initials: 'AR', tone: 'blue', name: 'Dr. Amita Rao', spec: 'Cardiologist', specKey: 'Cardiology', gender: 'F', exp: '14 yr', expYr: 14, rating: '4.9', reviews: '412', distance: '3.4 km', distKm: 3.4, price: '₹600', feeVideo: 600, feeClinic: 800, online: true, hospital: 'Lakeside Hospital', city: 'Bengaluru', langs: 'EN · HI', qual: 'MBBS, MD (Medicine), DM (Cardiology)', degrees: ['MBBS', 'MD', 'DM'], college: 'State MC, New Delhi', gradYear: 2009, reg: 'KMC 00001', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '02 Jun 2026', hprId: '00-0000-0000-0001', subspec: ['Interventional cardiology', 'Arrhythmia', 'Preventive heart care'], nextSlot: 'Today, 4:30 PM', verified: true, about: 'Board-certified cardiologist focused on preventive heart health and arrhythmia management.' },
+  { id: 'rao', initials: 'AR', tone: 'blue', name: 'Dr. Amita Rao', spec: 'Cardiologist', specKey: 'Cardiology', gender: 'F', exp: '14 yr', expYr: 14, rating: '4.9', reviews: '412', distance: '3.4 km', distKm: 3.4, price: '₹600', feeVideo: 600, feeClinic: 800, online: true, hospital: 'Lakeside Hospital', city: 'Bengaluru', langs: 'EN · HI', qual: 'MBBS, MD (Medicine), DM (Cardiology)', degrees: ['MBBS', 'MD', 'DM'], college: 'State MC, New Delhi', gradYear: 2009, reg: 'KMC 00001', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '2 Jun 2026', hprId: '00-0000-0000-0001', subspec: ['Interventional cardiology', 'Arrhythmia', 'Preventive heart care'], nextSlot: 'Today, 4:30 PM', verified: true, about: 'Board-certified cardiologist focused on preventive heart health and arrhythmia management.' },
   { id: 'rivera', initials: 'MR', tone: 'purple', name: 'Dr. Marcus Rivera', spec: 'General Physician', specKey: 'General medicine', gender: 'M', exp: '8 yr', expYr: 8, rating: '4.8', reviews: '1.2k', distance: '1.3 km', distKm: 1.3, price: '₹400', feeVideo: 400, feeClinic: 500, online: true, hospital: 'Maple Clinic', city: 'Bengaluru', langs: 'EN · KN', qual: 'MBBS, MD (General Medicine)', degrees: ['MBBS', 'MD'], college: "State Medical College, Bengaluru", gradYear: 2015, reg: 'KMC 00002', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '19 May 2026', hprId: '00-0000-0000-0002', subspec: ['Chronic disease', 'Same-day urgent care'], nextSlot: 'Today, 2:15 PM', verified: true, about: 'Family medicine with a focus on chronic disease management and same-day urgent care.' },
-  { id: 'iyer', initials: 'LI', tone: 'green', name: 'Dr. Lakshmi Iyer', spec: 'Pediatrician', specKey: 'Pediatrics', gender: 'F', exp: '11 yr', expYr: 11, rating: '4.9', reviews: '689', distance: '5.5 km', distKm: 5.5, price: '₹500', feeVideo: 500, feeClinic: 650, online: false, hospital: "Sunny Children's", city: 'Bengaluru', langs: 'EN · HI · TA', qual: 'MBBS, MD (Pediatrics)', degrees: ['MBBS', 'MD'], college: 'State MC, Vellore', gradYear: 2012, reg: 'KMC 00003', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '02 Jun 2026', hprId: '00-0000-0000-0003', subspec: ['Neonatology', 'Adolescent care'], nextSlot: 'Tomorrow, 10:00 AM', verified: true, about: 'Pediatric care from newborn through adolescence, with a gentle, parent-friendly approach.' },
+  { id: 'iyer', initials: 'LI', tone: 'green', name: 'Dr. Lakshmi Iyer', spec: 'Pediatrician', specKey: 'Pediatrics', gender: 'F', exp: '11 yr', expYr: 11, rating: '4.9', reviews: '689', distance: '5.5 km', distKm: 5.5, price: '₹500', feeVideo: 500, feeClinic: 650, online: false, hospital: "Sunny Children's", city: 'Bengaluru', langs: 'EN · HI · TA', qual: 'MBBS, MD (Pediatrics)', degrees: ['MBBS', 'MD'], college: 'State MC, Vellore', gradYear: 2012, reg: 'KMC 00003', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '2 Jun 2026', hprId: '00-0000-0000-0003', subspec: ['Neonatology', 'Adolescent care'], nextSlot: 'Tomorrow, 10:00 AM', verified: true, about: 'Pediatric care from newborn through adolescence, with a gentle, parent-friendly approach.' },
   { id: 'desai', initials: 'RD', tone: 'red', name: 'Dr. Rina Desai', spec: 'Internal Medicine', specKey: 'Endocrinology', gender: 'F', exp: '9 yr', expYr: 9, rating: '4.7', reviews: '320', distance: '2.7 km', distKm: 2.7, price: '₹450', feeVideo: 450, feeClinic: 600, online: true, hospital: 'Hilltop Hospital', city: 'Bengaluru', langs: 'EN · GU · HI', qual: 'MBBS, MD (Internal Medicine)', degrees: ['MBBS', 'MD'], college: 'State MC, Mumbai', gradYear: 2014, reg: 'MMC 00004', regCouncil: 'Maharashtra Medical Council', regVerifiedOn: '11 May 2026', subspec: ['Diabetes', 'Thyroid disorders'], nextSlot: 'Today, 6:00 PM', verified: true, about: 'Internist specialising in metabolic conditions including diabetes and thyroid disorders.' },
   { id: 'okafor', initials: 'NO', tone: 'amber', name: 'Dr. Nadia Okafor', spec: 'Dermatologist', specKey: 'Dermatology', gender: 'F', exp: '12 yr', expYr: 12, rating: '4.8', reviews: '540', distance: '6.4 km', distKm: 6.4, price: '₹700', feeVideo: 700, feeClinic: 900, online: false, hospital: 'Jasmine Skin Clinic', city: 'Bengaluru', langs: 'EN · HI', qual: 'MBBS, MD (Dermatology)', degrees: ['MBBS', 'MD'], college: 'State MC, Puducherry', gradYear: 2011, reg: 'KMC 00005', regCouncil: 'Karnataka Medical Council', regVerifiedOn: '27 May 2026', subspec: ['Cosmetology', 'Teledermatology'], nextSlot: 'Tomorrow, 5:30 PM', verified: true, about: 'Medical and cosmetic dermatology, teledermatology for rashes, acne and skin checks.' },
 ];
@@ -133,7 +133,7 @@ const RX = [
   { id: 7,  name: 'Diclofenac',   dose: '1% gel',       type: 'gel',         freq: 'As needed',       tone: 'green',  icon: 'capsule', by: 'Dr. Sara Okafor',  left: 22, qty: 60, refillAt: 12, refills: 1, adherence: 80, active: true },
   { id: 8,  name: 'Lidocaine',    dose: '5% patch',     type: 'patch',       freq: 'Daily, 12 hours on',  tone: 'amber',  icon: 'capsule', by: 'Dr. James Park',   left: 7,  qty: 30, refillAt: 6, refills: 2, adherence: 90, active: true },
   { id: 9,  name: 'Vitamin D3',   dose: '2000 IU',      type: 'capsule',  freq: 'Once daily',      tone: 'green',  icon: 'capsule', by: 'Dr. Rina Desai',   left: 40, qty: 60, refillAt: 14, refills: 5, adherence: 78, active: true },
-  { id: 10, name: 'Amoxicillin',  dose: '250 mg/5 mL',  type: 'suspension',      freq: 'Completed',       tone: 'gray',   icon: 'capsule', by: 'Dr. Marcus Rivera', left: 0, refills: 0, adherence: 100, active: false },
+  { id: 10, name: 'Azithromycin', dose: '200 mg/5 mL',  type: 'suspension',      freq: 'Completed',       tone: 'gray',   icon: 'capsule', by: 'Dr. Marcus Rivera', left: 0, refills: 0, adherence: 100, active: false },
   { id: 11, name: 'Iron sucrose', dose: '100 mg',       type: 'iv',          freq: 'Completed',       tone: 'gray',   icon: 'capsule', by: 'Dr. Leah Cohen',   left: 0,  refills: 0, adherence: 100, active: false },
   { id: 12, name: 'Mupirocin',    dose: '2% ointment',  type: 'ointment',    freq: 'Completed',       tone: 'gray',   icon: 'capsule', by: 'Dr. Sara Okafor',  left: 0,  refills: 0, adherence: 100, active: false },
   { id: 13, name: 'Glycerin',     dose: 'suppository',  type: 'suppository', freq: 'Completed',       tone: 'gray',   icon: 'capsule', by: 'Dr. Amita Rao',    left: 0,  refills: 0, adherence: 100, active: false },
@@ -200,6 +200,14 @@ const LABS = [
       { name: 'Triglycerides', ref: 'Optimal: < 150 mg/dL', val: '172', unit: 'mg/dL', scale: [0, 300, 0, 150], flag: 'Borderline', tone: 'amber', icon: 'droplet' },
       { name: 'Total / HDL ratio', ref: 'Optimal: < 5.0', val: '3.4', unit: '', scale: [0, 8, 0, 5], flag: 'Normal', tone: 'blue', icon: 'speedometer2' },
     ] },
+  { id: 'urine', title: 'Urinalysis', lab: 'Cedar Labs', date: 'Wed 18 Mar', status: 'Normal', tone: 'green', ask: 'General medicine',
+    values: [
+      { name: 'pH', ref: 'Optimal: 5.0 to 8.0', val: '6.0', unit: '', scale: [4, 9, 5, 8], flag: 'Normal', tone: 'green' },
+      { name: 'Protein', ref: 'Optimal: none', val: 'None', unit: '', flag: 'Negative', tone: 'green' },
+      { name: 'Sugar', ref: 'Optimal: none', val: 'None', unit: '', flag: 'Negative', tone: 'green' },
+    ] },
+  { id: 'vitd', title: 'Vitamin D', lab: 'Cedar Labs', date: 'Wed 18 Mar', status: 'Low', tone: 'red', ask: 'General medicine',
+    values: [{ name: 'Vitamin D, 25-OH', ref: 'Optimal: 30 to 100 ng/mL', val: '18', unit: 'ng/mL', scale: [0, 120, 30, 100], flag: 'Low', tone: 'red' }] },
 ];
 
 // Panel-level status is DERIVED from the lab-provided row flags — never a
@@ -228,7 +236,6 @@ function labSummary(lab) {
     a11y: `${n} ${label} result${n > 1 ? 's' : ''} of ${rows.length}. Highest: ${top.name}, ${top.val}${top.unit ? ' ' + top.unit : ''}, ${top.flag || 'unreviewed'}`,
   };
 }
-const labRowLine = (v) => `${v.name} · ${v.val}${v.unit ? ' ' + v.unit : ''} · ${v.flag || 'Unreviewed'}`;
 
 // Plain status word → chip state. Only explicit clinical result words map;
 // workflow labels (Signed, On file, Reviewed…) return null and keep plain styling.
@@ -247,7 +254,7 @@ const clinicalState = (label) => CLINICAL_STATES[String(label || '').trim().toLo
 const ORGANS = {
   brain:   { label: 'Brain', icon: 'cpu', obj: 'assets/obj/brain.webp', score: 88, status: 'Sharp', note: 'Cognitive markers strong. Sleep average 6.8h — aim for 7.5h.',
              metrics: [{ k: 'Sleep quality', v: '82%' }, { k: 'Stress load', v: 'Low' }, { k: 'Focus index', v: 'High' }], records: ['Sleep study · Mar 2026', 'Cognitive screen · 2025'] },
-  heart:   { label: 'Heart', icon: 'heart-pulse', obj: 'assets/obj/heart.webp', score: 76, status: 'Watch', note: 'Resting HR 68 bpm, healthy. LDL optimal; triglycerides slightly elevated.',
+  heart:   { label: 'Heart', icon: 'heart-pulse', obj: 'assets/obj/heart.webp', score: 76, status: 'Watch', note: 'Triglycerides are a little high. LDL and resting heart rate are fine.',
              metrics: [{ k: 'Resting HR', v: '68 bpm' }, { k: 'Blood pressure', v: '124/79' }, { k: 'VO\u2082 max', v: '38' }], records: ['Lipid Panel · Jun 2026', 'ECG · Jan 2026'] },
   lungs:   { label: 'Lungs', icon: 'lungs', obj: 'assets/obj/lungs.webp', score: 71, status: 'Watch', note: 'Mild asthma, well-controlled with albuterol. Spirometry within range.',
              metrics: [{ k: 'SpO\u2082', v: '98%' }, { k: 'Peak flow', v: '540 L/min' }, { k: 'Asthma', v: 'Controlled' }], records: ['Spirometry · Feb 2026', 'Asthma action plan'] },
@@ -263,8 +270,8 @@ const ORGANS = {
              metrics: [{ k: 'Reaction', v: '241 ms' }, { k: 'Balance', v: 'Good' }, { k: 'Nerve cond.', v: 'Normal' }], records: ['Neuro screen · 2025'] },
   blood:   { label: 'Circulation', icon: 'droplet', obj: 'assets/obj/blood.webp', score: 74, status: 'Watch', note: 'Hemoglobin healthy; iron on the low side. Add leafy greens and recheck in 3 months.',
              metrics: [{ k: 'Hemoglobin', v: '13.8 g/dL' }, { k: 'Ferritin', v: '34 ng/mL' }, { k: 'WBC', v: '6.1 K' }], records: ['CBC · May 2026'] },
-  skeleton:{ label: 'Skeleton', icon: 'person-arms-up', obj: 'assets/obj/skeleton.webp', score: 88, status: 'Strong', note: 'Bone density above average. Vitamin D adequate — keep weight-bearing exercise up.',
-             metrics: [{ k: 'Bone density', v: '+0.6 SD' }, { k: 'Vitamin D', v: '42 ng/mL' }, { k: 'Calcium', v: '9.6 mg/dL' }], records: ['DEXA scan · 2025'] },
+  skeleton:{ label: 'Skeleton', icon: 'person-arms-up', obj: 'assets/obj/skeleton.webp', score: 88, status: 'Strong', note: 'Bone density is fine. Vitamin D is low, ask your doctor what to do.',
+             metrics: [{ k: 'Bone density', v: '+0.6 SD' }, { k: 'Vitamin D', v: '18 ng/mL' }, { k: 'Calcium', v: '9.6 mg/dL' }], records: ['DEXA scan · 2025'] },
   lymph:   { label: 'Immune', icon: 'shield-fill-plus', obj: 'assets/obj/lymph.webp', score: 91, status: 'Excellent', note: 'Immune markers strong. Vaccinations up to date — flu shot logged Oct 2025.',
              metrics: [{ k: 'Lymphocytes', v: '32%' }, { k: 'CRP', v: '0.8 mg/L' }, { k: 'Vaccines', v: 'Current' }], records: ['Immunoassay · 2026'] },
   hearing: { label: 'Hearing', icon: 'ear', obj: 'assets/obj/ear.webp', score: 80, status: 'Healthy', note: 'Hearing within normal range. Mild high-frequency dip — limit loud exposure.',
@@ -323,7 +330,7 @@ const ABHA = {
     address: 'aarav.patel@abdm',
     name: 'Aarav Patel',
     gender: 'Male',
-    dob: '14-03-1991',
+    dob: '14 Mar 1991',
     mobile: '+91 98765 43210',
     kyc: 'Aadhaar verified',       // full KYC
     createdVia: 'Aadhaar OTP',
@@ -343,8 +350,8 @@ const ABHA = {
   records: [
     { id: 'ar1', title: 'OP consultation — Cardiology', facility: 'Lakeside Hospital',  hiType: 'OPConsultation',     date: '12 Jun 2026', fresh: true },
     { id: 'ar2', title: 'Lipid panel',                  facility: 'Bluebird Labs',  hiType: 'DiagnosticReport',   date: '10 Jun 2026', fresh: true, go: ['labDetail', { id: 'lipid' }] },
-    { id: 'ar3', title: 'Discharge summary',            facility: 'Orchid Hospital', hiType: 'DischargeSummary',  date: '02 Feb 2026' },
-    { id: 'ar4', title: 'Chest X-ray report',           facility: 'Orchid Hospital', hiType: 'DiagnosticReport',  date: '02 Feb 2026' },
+    { id: 'ar3', title: 'Discharge summary',            facility: 'Orchid Hospital', hiType: 'DischargeSummary',  date: '2 Feb 2026' },
+    { id: 'ar4', title: 'Chest X-ray report',           facility: 'Orchid Hospital', hiType: 'DiagnosticReport',  date: '2 Feb 2026' },
     { id: 'ar5', title: 'Prescription — Metformin',     facility: 'Maple Clinic',      hiType: 'Prescription',      date: '18 Apr 2026' },
     { id: 'ar6', title: 'COVID-19 vaccination · CoWIN',   facility: 'Koramangala UPHC',   hiType: 'ImmunizationRecord', date: 'Sep 2025' },
   ],
@@ -352,24 +359,27 @@ const ABHA = {
   requests: [
     { id: 'q1', requester: 'Dr. Amita Rao', org: 'Lakeside Hospital', kind: 'Doctor', tone: 'blue', initials: 'AR',
       purpose: 'Care Management', hiTypes: ['OPConsultation', 'DiagnosticReport', 'Prescription'],
-      from: '01 Jan 2026', to: '20 Jun 2026', expiry: '30 days', mode: 'View only', requestedOn: '2 h ago' },
+      from: '1 Jan 2026', to: '20 Jun 2026', expiry: '30 days', mode: 'View only', requestedOn: '2 h ago' },
     { id: 'q2', requester: 'Sample Health', org: 'Claim #CLM-4471', kind: 'Insurer', tone: 'amber', initials: 'SH',
       purpose: 'Healthcare Payment', hiTypes: ['DischargeSummary', 'DiagnosticReport', 'Invoice'],
       from: '25 Jan 2026', to: '10 Feb 2026', expiry: '6 months', mode: 'View only', requestedOn: 'Yesterday' },
   ],
   // Active consent grants
   consents: [
+    { id: 'c3', grantedTo: 'Dr. Amita Rao', org: 'Lakeside Hospital', kind: 'Doctor', tone: 'blue', initials: 'AR',
+      purpose: 'Care Management', hiTypes: ['DiagnosticReport'],
+      from: '1 Jun 2026', to: '12 Jun 2026', grantedOn: '11 Jun 2026', expires: 'in 7 days', accesses: 1 },
     { id: 'c1', grantedTo: 'Dr. Rina Desai', org: 'Maple Clinic', kind: 'Doctor', tone: 'purple', initials: 'RD',
       purpose: 'Care Management', hiTypes: ['DiagnosticReport', 'Prescription'],
-      from: '01 Mar 2026', to: '18 Apr 2026', grantedOn: '18 Apr 2026', expires: 'in 22 days', accesses: 3 },
+      from: '1 Mar 2026', to: '18 Apr 2026', grantedOn: '18 Apr 2026', expires: 'in 22 days', accesses: 3 },
     { id: 'c2', grantedTo: 'Lakeside Hospital', org: 'Cardiology dept.', kind: 'Hospital', tone: 'blue', initials: 'LH',
       purpose: 'Care Management', hiTypes: ['OPConsultation', 'DiagnosticReport', 'Prescription'],
-      from: '01 Jan 2026', to: '12 Jun 2026', grantedOn: '12 Jun 2026', expires: 'in 5 months', accesses: 1 },
+      from: '1 Jan 2026', to: '12 Jun 2026', grantedOn: '12 Jun 2026', expires: 'in 5 months', accesses: 1 },
   ],
-  // Expired / revoked / denied
+  // Ended, stopped or denied
   history: [
-    { id: 'h1', grantedTo: 'MFC Nutrition', org: 'Diet plan hand-off', kind: 'App', tone: 'green', initials: 'MF', purpose: 'Self Requested', state: 'Revoked', on: '20 May 2026' },
-    { id: 'h2', grantedTo: 'Dr. Nadia Okafor', org: 'Jasmine Skin Clinic', kind: 'Doctor', tone: 'amber', initials: 'NO', purpose: 'Care Management', state: 'Expired', on: '01 Apr 2026' },
+    { id: 'h1', grantedTo: 'MFC Nutrition', org: 'Diet plan hand-off', kind: 'App', tone: 'green', initials: 'MF', purpose: 'Self Requested', state: 'Stopped', on: '20 May 2026' },
+    { id: 'h2', grantedTo: 'Dr. Nadia Okafor', org: 'Jasmine Skin Clinic', kind: 'Doctor', tone: 'amber', initials: 'NO', purpose: 'Care Management', state: 'Expired', on: '1 Apr 2026' },
     { id: 'h3', grantedTo: 'Lakeside Hospital ER', org: 'SOS · auto-granted', kind: 'Hospital', tone: 'red', initials: 'ER', purpose: 'Break the Glass', state: 'Expired', on: '18 Feb 2026' },
   ],
   // ABDM / MeitY standard consent purposes
@@ -394,7 +404,7 @@ const CAT_RECORDS = {
   contacts: [
     ['Aanya Patel', 'Spouse · primary', 'Notify', 'red'],
     ['Raj Patel', 'Father', 'Notify', 'amber'],
-    ['Dr. Amita Rao', 'Primary physician', 'Notify', 'blue'],
+    ['Dr. Amita Rao', 'Main doctor', 'Notify', 'blue'],
   ],
   insurance: [
     ['Sample Health', 'Member · active', 'Active', 'green'],
@@ -432,9 +442,9 @@ const CAT_RECORDS = {
   labs: [
     ['Lipid Panel', 'Bluebird Labs · 10 Jun', 'Normal', 'green', 'lab:lipid'],
     ['A1c (HbA1c)', 'Bluebird Labs · pending', 'Pending', 'amber'],
-    ['Complete Blood Count', 'Lakeside Hospital · 02 Apr', 'Normal', 'green'],
-    ['Urinalysis', 'Cedar Labs · 18 Mar', 'Normal', 'green'],
-    ['Vitamin D', 'Cedar Labs · 18 Mar', 'Low', 'red'],
+    ['Complete Blood Count', 'Lakeside Hospital · 2 Apr', 'Normal', 'green'],
+    ['Urinalysis', 'Cedar Labs · 18 Mar', 'Normal', 'green', 'lab:urine'],
+    ['Vitamin D', 'Cedar Labs · 18 Mar', 'Low', 'red', 'lab:vitd'],
   ],
   imaging: [
     ['Chest X-ray', 'Lakeside Hospital · Apr 2026', 'Clear', 'green'],
@@ -496,7 +506,7 @@ const VITALS = {
   hr:      { label: 'Heart rate', unit: 'bpm', current: '68', status: 'Normal', tone: 'green', ref: 'Resting · healthy range 60–100', source: 'Smartwatch · continuous', band: [60, 100], scale: [40, 120],
              series: [74, 72, 75, 71, 73, 70, 69, 72, 70, 68, 71, 67, 69, 68],
              readings: [['68 bpm', 'Today · 9:20 AM'], ['67 bpm', 'Yesterday · 10:02 PM'], ['71 bpm', 'Yesterday · 8:14 AM'], ['69 bpm', 'Tue · 9:44 PM']],
-             insight: 'Resting heart rate is down ~4 bpm over two weeks — a good sign of improving fitness.' },
+             insight: 'Resting heart rate is down about 4 bpm over two weeks.' },
   bp:      { label: 'Blood pressure', unit: 'mmHg', current: '124/79', status: 'Normal', tone: 'green', ref: 'Target · below 130/85', source: 'Home cuff · manual log', band: [90, 130], scale: [80, 160],
              series: [131, 128, 130, 127, 126, 129, 125, 127, 124, 126, 123, 125, 124, 124],
              series2: [84, 82, 83, 81, 82, 80, 81, 80, 79, 80, 78, 80, 79, 79],
@@ -509,7 +519,7 @@ const VITALS = {
   weight:  { label: 'Weight', unit: 'kg', current: '78.0', status: 'BMI 24.7', tone: 'green', ref: 'Goal · 75 kg by August', source: 'Smart scale · weekly', goal: 75, scale: [70, 85],
              series: [80.2, 80.0, 79.6, 79.8, 79.4, 79.1, 79.2, 78.8, 78.9, 78.5, 78.4, 78.2, 78.1, 78.0],
              readings: [['78.0 kg', 'Today · 7:00 AM'], ['78.1 kg', 'Mon · 7:05 AM'], ['78.4 kg', '18 May · 7:02 AM'], ['78.9 kg', '11 May · 7:10 AM']],
-             insight: '2.2 kg down since April — on pace for your 75 kg goal.' },
+             insight: '2.2 kg down since April.' },
   steps:   { label: 'Activity', unit: 'steps', current: '6,420', status: 'On track', tone: 'amber', ref: 'Goal · 8,000 steps/day', source: 'Phone + smartwatch', goal: 8000, scale: [0, 10000],
              series: [5200, 7100, 6400, 4800, 8200, 7600, 3900, 6800, 7200, 5900, 6100, 8400, 7000, 6420],
              readings: [['6,420 steps', 'Today'], ['7,000 steps', 'Yesterday'], ['8,400 steps', 'Wed'], ['6,100 steps', 'Tue']],
@@ -529,7 +539,7 @@ function vitalNow(key) {
   const [lo, hi] = b.band || [null, null];
   const where = b.band ? (n > hi || low2 > 85 ? 'above' : n < lo ? 'below' : 'in') : 'in';
   const target = key === 'bp' ? 'below 130/85' : b.band ? `${lo} to ${hi}` : `${b.goal.toLocaleString()} ${b.unit}`;
-  return { ...b, key, name: VITAL_NAMES[key], icon: VITAL_ICONS[key], n, lo, hi, where, off: where !== 'in', words: where === 'in' ? '' : `${where === 'above' ? 'Above' : 'Below'} your target`, target };
+  return { ...b, key, name: VITAL_NAMES[key], icon: VITAL_ICONS[key], n, lo, hi, where, off: where !== 'in', words: where === 'in' ? '' : `${where === 'above' ? 'Above' : 'Below'} target`, target };
 }
 // add a reading to the shared data, so every screen shows it
 function logVital(key, value, value2) {
@@ -602,7 +612,7 @@ const ACTIVITY = [
   { icon: 'check2', tone: 'green', title: 'SOS test alert — resolved', sub: 'Drill · contacts acknowledged', when: 'Sat · 9:14 PM', go: ['incidentDetail', { id: 'inc2' }] },
   { icon: 'shield-fill-check', tone: 'amber', title: 'Vault backed up', sub: '286 records synced', when: '20 May', go: null },
   { icon: 'activity', tone: 'red', title: 'BP logged — 124/79', sub: 'Within your target range', when: '19 May · 8:05 AM', go: ['vitalDetail', { metric: 'bp' }] },
-  { icon: 'file-earmark-medical', tone: 'green', title: 'Discharge summary fetched', sub: 'Orchid Hospital · via ABHA', when: '02 Feb', go: ['abhaRecords', {}] },
+  { icon: 'file-earmark-medical', tone: 'green', title: 'Discharge summary fetched', sub: 'Orchid Hospital · via ABHA', when: '2 Feb', go: ['abhaRecords', {}] },
 ];
 
 // ── Organ → consult specialty ──────────────────────────────────────────────
@@ -610,7 +620,7 @@ const ORGAN_SPEC = { heart: 'Cardiology', lungs: 'Pulmonology', brain: 'Neurolog
 
 // ── Doctors by specialty (real entries + deterministic fill) ───────────────
 const SPEC_ALIAS = { 'Cardiology': 'Cardiologist', 'General medicine': 'General Physician', 'Pediatrics': 'Pediatrician', 'Dermatology': 'Dermatologist', 'Endocrinology': 'Internal Medicine' };
-const GEN_NAMES = ['Dr. Kavya Menon', 'Dr. Arjun Bhat', 'Dr. Sneha Kulkarni', 'Dr. Vikram Shetty', 'Dr. Ananya Krishnan', 'Dr. Rohan Gupta', 'Dr. Meera Nambiar', 'Dr. Farhan Ali', 'Dr. Priya Nair', 'Dr. Sanjay Kumar', 'Dr. Divya Reddy', 'Dr. Karthik Rao'];
+const GEN_FIRST = ['Kavya', 'Arjun', 'Sneha', 'Vikram', 'Ananya', 'Rohan', 'Meera', 'Farhan', 'Priya', 'Sanjay', 'Divya', 'Karthik', 'Leela', 'Imran', 'Anita', 'Joseph'], GEN_LAST = ['Menon', 'Bhat', 'Kulkarni', 'Shetty', 'Krishnan', 'Gupta', 'Nambiar', 'Reddy', 'Kumar'];
 const GEN_HOSPS = ['Lakeside Hospital', 'Maple Clinic', 'Hilltop Hospital', 'Orchid Hospital', 'Greenfield Hospital', 'Riverbend Hospital'];
 const GEN_TONES = ['blue', 'purple', 'green', 'red', 'amber', 'teal'];
 const SPEC_ROLE = { 'General medicine': 'General Physician', 'Dentistry': 'Dentist', 'Dermatology': 'Dermatologist', 'Pediatrics': 'Pediatrician', 'Cardiology': 'Cardiologist', 'Orthopedics': 'Orthopaedic Surgeon', 'ENT': 'ENT Specialist', 'Ophthalmology': 'Ophthalmologist', 'Psychiatry': 'Psychiatrist', 'Gastroenterology': 'Gastroenterologist', 'Pulmonology': 'Pulmonologist', 'Neurology': 'Neurologist', 'Endocrinology': 'Endocrinologist', 'Nutrition': 'Nutritionist', 'Physiotherapy': 'Physiotherapist', 'General surgery': 'General Surgeon', 'Nephrology': 'Nephrologist', 'Allergy': 'Allergist', 'Rheumatology': 'Rheumatologist', 'Hepatology': 'Hepatologist', 'Oncology': 'Oncologist', 'Hematology': 'Haematologist', 'Immunology': 'Immunologist', 'Radiology': 'Radiologist', 'Pathology': 'Pathologist', 'Anaesthesiology': 'Anaesthesiologist', 'Vascular': 'Vascular Surgeon', 'Neurosurgery': 'Neurosurgeon', 'Speech therapy': 'Speech Therapist', 'Geriatrics': 'Geriatrician', 'Emergency': 'Emergency Physician', 'Pharmacy': 'Clinical Pharmacist' };
@@ -619,7 +629,7 @@ function docsForSpec(label) {
   const out = DOCTORS.filter(d => d.spec === SPEC_ALIAS[label]).map(d => ({ ...d }));
   const extra = 3 + (h % 2);
   for (let i = 0; i < extra; i++) {
-    const name = GEN_NAMES[(h + i * 5) % GEN_NAMES.length];
+    const n = Math.max(0, SPECIALTIES.findIndex(x => x.label === label)) * 4 + i, name = `Dr. ${GEN_FIRST[n % 16]} ${GEN_LAST[n % 9]}`;   // 16 and 9 share no factor, so 144 pairs come before one repeats
     if (out.some(d => d.name === name)) continue;
     const initials = name.replace('Dr. ', '').split(' ').map(w => w[0]).join('');
     out.push({
@@ -654,7 +664,7 @@ const ORDERS = [
   { id: 'ord1', pharmacy: 'Maple Pharmacy', branch: 'Koramangala 4th Block', status: 'Out for delivery', stage: 3, eta: 'Arriving ~1:40 PM', placed: 'Today · 10:12 AM', total: '₹222', tone: 'green', active: true, partner: 'Ravi K', vehicle: 'Bike · KA 05 MJ 4412', otp: '4471',
     items: [['Metformin 500 mg', '60 tablets', '₹42'], ['Vitamin D3 2000 IU', '60 capsules', '₹180']],
     steps: [['Order placed', '10:12 AM'], ['Prescription verified', '10:20 AM'], ['Packed at store', '11:05 AM'], ['Out for delivery', '12:48 PM'], ['Delivered', '—']] },
-  { id: 'ord0', pharmacy: 'Banyan Pharmacy', branch: '80 Feet Road', status: 'Delivered', stage: 5, eta: 'Delivered 02 May · 1:02 PM', placed: '02 May · 11:04 AM', total: '₹96', tone: 'gray', active: false, partner: 'Suresh M', vehicle: 'Bike', otp: '—',
+  { id: 'ord0', pharmacy: 'Banyan Pharmacy', branch: '80 Feet Road', status: 'Delivered', stage: 5, eta: 'Delivered 2 May · 1:02 PM', placed: '2 May · 11:04 AM', total: '₹96', tone: 'gray', active: false, partner: 'Suresh M', vehicle: 'Bike', otp: '—',
     items: [['Omeprazole 20 mg', '30 capsules', '₹96']],
     steps: [['Order placed', '11:04 AM'], ['Prescription verified', '11:10 AM'], ['Packed at store', '11:40 AM'], ['Out for delivery', '12:15 PM'], ['Delivered', '1:02 PM']] },
 ];
@@ -673,7 +683,7 @@ const RX_ADMIN = {
   7:  { strength: '1% gel', form: 'Topical gel',   amount: 2, amountUnit: 'g',       route: 'Topical' },
   8:  { strength: '5% patch', form: 'Patch',       amount: 1, amountUnit: 'patch',   route: 'Transdermal' },
   9:  { strength: '2000 IU', form: 'Capsule',      amount: 1, amountUnit: 'capsule', route: 'Oral' },
-  10: { strength: '250 mg/5 mL', form: 'Oral suspension' },
+  10: { strength: '200 mg/5 mL', form: 'Oral suspension' },
 };
 const rxAdmin = (id) => RX_ADMIN[id] || {};
 
@@ -714,4 +724,8 @@ function docCred(key) {
 // The demo's clock: it starts at 1:05 PM on Friday 12 June 2026, as in the status bar, and runs from there
 const now = () => new Date(new Date(2026, 5, 12, 13, 5).getTime() + performance.now());
 
-window.DB = { now, USER, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, labRowLine, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };
+// Doses logged today, from Home and from the medicine page. One log, so both know
+const DOSES = [{ id: 1, at: '8:06 AM' }, { id: 9, at: '9:10 AM' }];
+const logDose = (r) => { DOSES.push({ id: r.id, at: now().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) }); return (r.left = Math.max(0, r.left - 1)); };
+const ALLERGY_GROUPS = { penicillin: /cillin|augmentin|amoxyclav|co-amoxiclav/i };
+window.DB = { ALLERGY_GROUPS, DOSES, logDose, now, USER, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };

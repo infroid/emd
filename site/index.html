@@ -12,21 +12,20 @@
 <meta property="og:image" content="assets/logos/logo-circle-light.png">
 <link rel="icon" type="image/png" href="assets/logos/logo-128.png">
 <link rel="apple-touch-icon" href="assets/logos/logo-256.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.stage{position:relative;top:0}.note,.switch,.path{display:none}</style></noscript>
 <script>/* before first paint: saved theme, or the system's, and a mark that scripts run */
 (function (r) { var t; try { t = localStorage.getItem('emd-theme'); } catch (e) {} if (t || matchMedia('(prefers-color-scheme: dark)').matches) r.setAttribute('data-bs-theme', t || 'dark'); r.classList.add('js'); })(document.documentElement);</script>
 </head>
 <body id="top">
+<svg hidden><symbol id="i-sun" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></symbol><symbol id="i-moon" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/></symbol><symbol id="i-play" viewBox="0 0 16 16"><path d="M10.804 8 5 4.633v6.734zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696z"/></symbol><symbol id="i-pause" viewBox="0 0 16 16"><path d="M6 3.5a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5m4 0a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5"/></symbol><symbol id="i-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
   <a class="brand" href="#top"><img src="assets/logos/logo-128.png" width="40" height="40" alt="">EaseMyDisease</a>
   <nav class="track" aria-label="On this page"><span class="well" aria-hidden="true"></span><a href="#sos">The app</a><a href="#family">Family</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
-  <button type="button" class="switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark theme"><i class="bi bi-sun" aria-hidden="true"></i><i class="bi bi-moon" aria-hidden="true"></i><span class="knob" aria-hidden="true"></span></button>
+  <button type="button" class="switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark theme"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></button>
 </header>
 
 <main id="main">
@@ -42,35 +41,35 @@
   <div class="stage">
     <span class="dish" id="dish" aria-hidden="true"></span>
     <div class="phone"><div class="glass" id="glass">
-      <div class="shot on" data-shot="home"><img class="on-light" src="assets/screens/home-light.webp" width="558" height="1251" alt="Home: the dose to take now, one reading to watch and the next visit" decoding="async" fetchpriority="high"><img class="on-dark" src="assets/screens/home-dark.webp" width="558" height="1251" alt="Home: the dose to take now, one reading to watch and the next visit" decoding="async" fetchpriority="high"></div>
-      <div class="shot" data-shot="sos" aria-hidden="true"><img class="on-light" src="assets/screens/sos-light.webp" width="558" height="1251" alt="SOS: one large red button that says hold 3 seconds" decoding="async"><img class="on-dark" src="assets/screens/sos-dark.webp" width="558" height="1251" alt="SOS: one large red button that says hold 3 seconds" decoding="async"></div>
-      <div class="shot" data-shot="soshold" aria-hidden="true"><img class="on-light" src="assets/screens/soshold-light.webp" width="558" height="1251" alt="The SOS button half way through the three second hold" decoding="async"><img class="on-dark" src="assets/screens/soshold-dark.webp" width="558" height="1251" alt="The SOS button half way through the three second hold" decoding="async"></div>
-      <div class="shot" data-shot="sospending" aria-hidden="true"><img class="on-light" src="assets/screens/sospending-light.webp" width="558" height="1251" alt="The request screen, with a button to call 112" decoding="async"><img class="on-dark" src="assets/screens/sospending-dark.webp" width="558" height="1251" alt="The request screen, with a button to call 112" decoding="async"></div>
-      <div class="shot" data-shot="body" aria-hidden="true"><img class="on-light" src="assets/screens/body-light.webp" width="558" height="1251" alt="Body map: a figure with the organs to tap" decoding="async"><img class="on-dark" src="assets/screens/body-dark.webp" width="558" height="1251" alt="Body map: a figure with the organs to tap" decoding="async"></div>
-      <div class="shot" data-shot="heart" aria-hidden="true"><img class="on-light" src="assets/screens/heart-light.webp" width="558" height="1251" alt="Heart: the tests and readings behind it" decoding="async"><img class="on-dark" src="assets/screens/heart-dark.webp" width="558" height="1251" alt="Heart: the tests and readings behind it" decoding="async"></div>
-      <div class="shot" data-shot="vault" aria-hidden="true"><img class="on-light" src="assets/screens/vault-light.webp" width="558" height="1251" alt="Records: search, eight kinds of record and what is new" decoding="async"><img class="on-dark" src="assets/screens/vault-dark.webp" width="558" height="1251" alt="Records: search, eight kinds of record and what is new" decoding="async"></div>
-      <div class="shot" data-shot="review" aria-hidden="true"><img class="on-light" src="assets/screens/review-light.webp" width="558" height="1251" alt="A photographed report, read by the app and ready to check" decoding="async"><img class="on-dark" src="assets/screens/review-dark.webp" width="558" height="1251" alt="A photographed report, read by the app and ready to check" decoding="async"></div>
-      <div class="shot" data-shot="lab" aria-hidden="true"><img class="on-light" src="assets/screens/lab-light.webp" width="558" height="1251" alt="A cholesterol test with each value on a scale" decoding="async"><img class="on-dark" src="assets/screens/lab-dark.webp" width="558" height="1251" alt="A cholesterol test with each value on a scale" decoding="async"></div>
-      <div class="shot" data-shot="doctors" aria-hidden="true"><img class="on-light" src="assets/screens/doctors-light.webp" width="558" height="1251" alt="Find a doctor: search, specialities and who is free today" decoding="async"><img class="on-dark" src="assets/screens/doctors-dark.webp" width="558" height="1251" alt="Find a doctor: search, specialities and who is free today" decoding="async"></div>
-      <div class="shot" data-shot="booking" aria-hidden="true"><img class="on-light" src="assets/screens/booking-light.webp" width="558" height="1251" alt="Booking: video, voice, in person or chat, then the day and the time" decoding="async"><img class="on-dark" src="assets/screens/booking-dark.webp" width="558" height="1251" alt="Booking: video, voice, in person or chat, then the day and the time" decoding="async"></div>
-      <div class="shot" data-shot="booked" aria-hidden="true"><img class="on-light" src="assets/screens/booked-light.webp" width="558" height="1251" alt="The visit is booked" decoding="async"><img class="on-dark" src="assets/screens/booked-dark.webp" width="558" height="1251" alt="The visit is booked" decoding="async"></div>
-      <div class="shot" data-shot="meds" aria-hidden="true"><img class="on-light" src="assets/screens/meds-light.webp" width="558" height="1251" alt="Medicines: what is running low, with one button to order, and what is taken now" decoding="async"><img class="on-dark" src="assets/screens/meds-dark.webp" width="558" height="1251" alt="Medicines: what is running low, with one button to order, and what is taken now" decoding="async"></div>
-      <div class="shot" data-shot="refill" aria-hidden="true"><img class="on-light" src="assets/screens/refill-light.webp" width="558" height="1251" alt="The refill basket with its total" decoding="async"><img class="on-dark" src="assets/screens/refill-dark.webp" width="558" height="1251" alt="The refill basket with its total" decoding="async"></div>
-      <div class="shot" data-shot="order" aria-hidden="true"><img class="on-light" src="assets/screens/order-light.webp" width="558" height="1251" alt="Where the order is now" decoding="async"><img class="on-dark" src="assets/screens/order-dark.webp" width="558" height="1251" alt="Where the order is now" decoding="async"></div>
-      <div class="shot" data-shot="share" aria-hidden="true"><img class="on-light" src="assets/screens/share-light.webp" width="558" height="1251" alt="Sharing a report: with whom and for how long" decoding="async"><img class="on-dark" src="assets/screens/share-dark.webp" width="558" height="1251" alt="Sharing a report: with whom and for how long" decoding="async"></div>
-      <div class="shot" data-shot="consent" aria-hidden="true"><img class="on-light" src="assets/screens/consent-light.webp" width="558" height="1251" alt="Requests to see records, waiting for an answer" decoding="async"><img class="on-dark" src="assets/screens/consent-dark.webp" width="558" height="1251" alt="Requests to see records, waiting for an answer" decoding="async"></div>
-      <div class="shot" data-shot="log" aria-hidden="true"><img class="on-light" src="assets/screens/log-light.webp" width="558" height="1251" alt="Who saw the records, day by day" decoding="async"><img class="on-dark" src="assets/screens/log-dark.webp" width="558" height="1251" alt="Who saw the records, day by day" decoding="async"></div>
+      <div class="shot on" data-shot="home"><img class="on-light" src="assets/screens/home-light.webp" width="558" height="1251" alt="Home: the dose to take now, one reading to watch and the next visit" loading="lazy" decoding="async" fetchpriority="high"><img class="on-dark" src="assets/screens/home-dark.webp" width="558" height="1251" alt="Home: the dose to take now, one reading to watch and the next visit" loading="lazy" decoding="async" fetchpriority="high"></div>
+      <div class="shot" data-shot="sos" aria-hidden="true"><img class="on-light" src="assets/screens/sos-light.webp" width="558" height="1251" alt="SOS: one large red button that says hold 3 seconds" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/sos-dark.webp" width="558" height="1251" alt="SOS: one large red button that says hold 3 seconds" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="soshold" aria-hidden="true"><img class="on-light" src="assets/screens/soshold-light.webp" width="558" height="1251" alt="The SOS button half way through the three second hold" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/soshold-dark.webp" width="558" height="1251" alt="The SOS button half way through the three second hold" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="sospending" aria-hidden="true"><img class="on-light" src="assets/screens/sospending-light.webp" width="558" height="1251" alt="The request screen, with a button to call 112" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/sospending-dark.webp" width="558" height="1251" alt="The request screen, with a button to call 112" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="body" aria-hidden="true"><img class="on-light" src="assets/screens/body-light.webp" width="558" height="1251" alt="Body map: a figure with the organs to tap" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/body-dark.webp" width="558" height="1251" alt="Body map: a figure with the organs to tap" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="heart" aria-hidden="true"><img class="on-light" src="assets/screens/heart-light.webp" width="558" height="1251" alt="Heart: the tests and readings behind it" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/heart-dark.webp" width="558" height="1251" alt="Heart: the tests and readings behind it" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="vault" aria-hidden="true"><img class="on-light" src="assets/screens/vault-light.webp" width="558" height="1251" alt="Records: search, eight kinds of record and what is new" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/vault-dark.webp" width="558" height="1251" alt="Records: search, eight kinds of record and what is new" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="review" aria-hidden="true"><img class="on-light" src="assets/screens/review-light.webp" width="558" height="1251" alt="A photographed report, read by the app and ready to check" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/review-dark.webp" width="558" height="1251" alt="A photographed report, read by the app and ready to check" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="lab" aria-hidden="true"><img class="on-light" src="assets/screens/lab-light.webp" width="558" height="1251" alt="A cholesterol test with each value on a scale" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/lab-dark.webp" width="558" height="1251" alt="A cholesterol test with each value on a scale" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="doctors" aria-hidden="true"><img class="on-light" src="assets/screens/doctors-light.webp" width="558" height="1251" alt="Find a doctor: search, specialities and who is free today" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/doctors-dark.webp" width="558" height="1251" alt="Find a doctor: search, specialities and who is free today" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="booking" aria-hidden="true"><img class="on-light" src="assets/screens/booking-light.webp" width="558" height="1251" alt="Booking: video, voice, in person or chat, then the day and the time" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/booking-dark.webp" width="558" height="1251" alt="Booking: video, voice, in person or chat, then the day and the time" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="booked" aria-hidden="true"><img class="on-light" src="assets/screens/booked-light.webp" width="558" height="1251" alt="The visit is booked" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/booked-dark.webp" width="558" height="1251" alt="The visit is booked" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="meds" aria-hidden="true"><img class="on-light" src="assets/screens/meds-light.webp" width="558" height="1251" alt="Medicines: what is running low, with one button to order, and what is taken now" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/meds-dark.webp" width="558" height="1251" alt="Medicines: what is running low, with one button to order, and what is taken now" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="refill" aria-hidden="true"><img class="on-light" src="assets/screens/refill-light.webp" width="558" height="1251" alt="The refill basket with its total" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/refill-dark.webp" width="558" height="1251" alt="The refill basket with its total" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="order" aria-hidden="true"><img class="on-light" src="assets/screens/order-light.webp" width="558" height="1251" alt="Where the order is now" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/order-dark.webp" width="558" height="1251" alt="Where the order is now" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="share" aria-hidden="true"><img class="on-light" src="assets/screens/share-light.webp" width="558" height="1251" alt="Sharing a report: with whom and for how long" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/share-dark.webp" width="558" height="1251" alt="Sharing a report: with whom and for how long" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="log" aria-hidden="true"><img class="on-light" src="assets/screens/log-light.webp" width="558" height="1251" alt="Who saw the records, day by day" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/log-dark.webp" width="558" height="1251" alt="Who saw the records, day by day" loading="lazy" decoding="async"></div>
       <span class="dimple" id="dimple" aria-hidden="true"></span>
       <button type="button" class="hold" id="hold" aria-label="Demo of the SOS button: press and hold for three seconds. Nothing is sent."></button>
     </div></div>
-    <button type="button" class="key round play" id="play" aria-label="Play this on the phone" hidden><i class="bi bi-play" aria-hidden="true"></i></button>
+    <button type="button" class="key round play" id="play" aria-label="Play this on the phone" hidden><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
     <span class="path" id="path" aria-hidden="true"><b></b></span>
   </div>
 
   <article class="chapter" id="sos" data-shots="sos soshold sospending" data-taps="50,33,hold">
     <h2>Hold for help</h2>
-    <p>Hold the red button for three seconds. Your location and medical ID go to the people you chose, and 112 is one tap away.</p>
-    <p class="note">Try it on the phone. Nothing is sent.</p>
+    <p>Hold the red button for three seconds. The app sends your location and medical ID to an emergency service, and tells the people you chose where you are.</p>
+    <p>Nothing is confirmed until a service answers, and 112 is one tap away.</p>
+    <p class="note"><button type="button" class="link" id="tryIt">Try it on the phone</button> Nothing is sent.</p>
   </article>
   <article class="chapter" id="body" data-shots="body heart" data-taps="55,39">
     <h2>See your health, organ by organ</h2>
@@ -81,14 +80,14 @@
     <p>Photograph a report or a prescription. The app reads it, you check it, and it is filed.</p>
   </article>
   <article class="chapter" id="doctors" data-shots="doctors booking booked" data-taps="50,51|50,88">
-    <h2>Book a doctor in three taps</h2>
+    <h2>Book a doctor in a few taps</h2>
     <p>Compare fees and free times, then meet by video, by chat or in person.</p>
   </article>
   <article class="chapter" id="meds" data-shots="meds refill order" data-taps="50,43|50,92">
     <h2>Never miss a dose, or a refill</h2>
     <p>See what to take now and what runs out next, and order before the strip is empty.</p>
   </article>
-  <article class="chapter" id="security" data-shots="share consent log" data-taps="50,92|50,36">
+  <article class="chapter" id="security" data-shots="share log" data-taps="50,92">
     <h2>You decide who sees what</h2>
     <p>Share a report for a day, a week or a month. Stop it whenever you like, and see who looked.</p>
   </article>
@@ -101,7 +100,7 @@
     <p class="lede">Look after your parents, your partner and your children from one phone.</p>
     <ul class="slab rows rise">
       <li><h3>Medical ID</h3><p>Blood group, allergies and medicines on one card.</p></li>
-      <li><h3>Family records</h3><p>Switch between people in one tap.</p></li>
+      <li><h3>Family records</h3><p>See what your family shares with you.</p></li>
       <li><h3>Insurance</h3><p>Your card, and how much cover is left.</p></li>
     </ul>
   </div>
@@ -118,6 +117,7 @@
 
 <section class="block" id="pricing">
   <h2>SOS is free for everyone, forever</h2>
+  <p class="lede">These are the planned prices. The app is not on sale yet.</p>
   <div class="slab plans rise">
     <article class="plan"><h3>Essential</h3><p class="price">$0</p><p>The basics that matter in an emergency.</p>
       <ul><li>SOS with live location</li><li>Medical ID and 3 contacts</li><li>25 records</li><li>Medicine reminders</li></ul></article>
@@ -131,12 +131,12 @@
 <section class="block" id="questions"><div class="narrow">
   <h2>Questions</h2>
   <div class="slab faq rise">
-    <details><summary>How does SOS work?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>Hold it for three seconds. Let go before that and nothing happens. Your location and medical ID go to the people you chose, and you can call 112 from the same screen. Help is only confirmed once a service answers.</p></details>
-    <details><summary>Who sees my records?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>Only you, until you share them. You choose what a doctor sees and for how long. You can take a copy of everything as FHIR or PDF, or delete your account, at any time.</p></details>
-    <details><summary>When does sharing end?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>By itself, after 24 hours, 7 days or 30 days. You can stop it sooner, and a log shows everyone who looked.</p></details>
-    <details><summary>How is a report read?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>Take a photo or upload a file. The app reads the values, asks you to check them, and files the report under the right type.</p></details>
-    <details><summary>Can I add my family?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>Yes. The Family plan holds up to six people. You manage their records, medicines and emergencies from your own account.</p></details>
-    <details><summary>Which languages?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>English, Spanish and Hindi. Video visits can be translated live between the three.</p></details>
+    <details><summary>How does SOS work?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>Hold it for three seconds. Let go before that and nothing happens. The app sends your location and medical ID to an emergency service, and tells the people you chose where you are. You can call 112 from the same screen. Help is only confirmed once a service answers.</p></details>
+    <details><summary>Who sees my records?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>Only you, and the people you share them with. If you turn on emergency access, a verified emergency team can ask to see a few key facts, such as blood group and allergies. A log shows everyone who looked. You choose what a doctor sees and for how long. You can take a copy of everything as FHIR or PDF, or delete your account, at any time.</p></details>
+    <details><summary>When does sharing end?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>By itself, after 24 hours, 7 days or 30 days. You can stop it sooner, and a log shows everyone who looked.</p></details>
+    <details><summary>How is a report read?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>Take a photo or upload a file. The app reads the values, asks you to check them, and files the report under the right type.</p></details>
+    <details><summary>Can I add my family?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>Yes. The Family plan is for up to six people. You look after your children’s records, and adults choose what they share with you.</p></details>
+    <details><summary>Which languages?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>The app is planned in 13 languages, among them English, Hindi, Bengali, Tamil and Spanish. Live translation in video visits is planned too.</p></details>
   </div>
 </div></section>
 

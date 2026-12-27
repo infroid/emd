@@ -3,12 +3,19 @@
 
 const { useState } = React;
 
-// ── date helpers ('01 Jan 2026' → ISO) ────────────────────────────────
+// ── date helpers ('1 Jan 2026' → ISO) ────────────────────────────────
 const AB_MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
 function abIso(dmy, t) {
   const m = /^(\d{1,2}) ([A-Za-z]{3}) (\d{4})$/.exec((dmy || '').trim());
   if (!m) return '2026-06-12T' + (t || '09:41:00') + '.000Z';
   return `${m[3]}-${AB_MONTHS[m[2]] || '06'}-${String(m[1]).padStart(2, '0')}T${t || '00:00:00'}.000Z`;
+}
+
+// 'in 7 days' or '6 months', counted from the demo day → ISO
+function abEnd(s) {
+  const [, n, unit] = /(\d+) (day|month|year)/.exec(s || '') || [0, 1, 'day'], d = new Date(Date.UTC(2026, 5, 12));
+  if (unit === 'day') d.setUTCDate(d.getUTCDate() + +n); else d.setUTCMonth(d.getUTCMonth() + n * (unit === 'year' ? 12 : 1));
+  return `${d.toISOString().slice(0, 10)}T23:59:59.000Z`;
 }
 
 const PURPOSE_CODE = { 'Care Management': 'CAREMGT', 'Break the Glass': 'BTG', 'Self Requested': 'PATRQT', 'Public Health': 'PUBHLTH', 'Healthcare Payment': 'HPAYMT' };
@@ -25,7 +32,7 @@ function buildArtefact(item, kind) {
     timestamp: abIso(/\d{4}/.test(item.grantedOn || '') ? item.grantedOn : '12 Jun 2026', '09:41:12'),
     consentDetail: {
       consentId,
-      createdAt: abIso(item.from, '08:00:00'),
+      createdAt: abIso(/\d{4}/.test(item.grantedOn || '') ? item.grantedOn : '12 Jun 2026', '08:00:00'),
       purpose: {
         text: item.purpose,
         code: PURPOSE_CODE[item.purpose] || 'CAREMGT',
@@ -48,7 +55,7 @@ function buildArtefact(item, kind) {
       permission: {
         accessMode: 'VIEW',
         dateRange: { from: abIso(item.from), to: abIso(item.to, '23:59:59') },
-        dataEraseAt: abIso(item.to, '23:59:59').replace('2026', '2027'),
+        dataEraseAt: abEnd(item.expires || item.expiry),
         frequency: { unit: 'HOUR', value: 1, repeats: 0 },
       },
       consentManager: { id: 'easemydisease-cm@abdm' },

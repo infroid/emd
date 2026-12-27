@@ -11,6 +11,7 @@ const sumFor = (ids, gens) => ids.reduce((a, id) => a + effPriceFor(id, gens), 0
 // Prescription only (Schedule H and H1)
 const RX_ONLY = { 1: true, 2: true, 4: true, 5: true, 6: true, 8: true };
 const rxOnly = (id) => !!RX_ONLY[id];
+const onWay = (id) => window.DB.ORDERS.some(o => o.active && (o.ids || []).includes(id));   // ordered here and not delivered yet
 const packOf = (r) => `${r.qty}\u00a0${window.DB.supplyUnit(r.type)}`;
 const picOf = (r) => window.DB.medTypeImg(r.type).replace(/^.*\/|\.webp$/g, '');
 const countOf = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
@@ -30,7 +31,7 @@ const leftOf = (r) => { const d = daysLeft(r); return d == null ? [r.left, `${wi
 function ScreenPharmacy({ nav }) {
   const { RX, ORDERS, PHARMACIES } = window.DB, [near, setNear] = useState(false);
   const soon = (r) => r.left / (r.refillAt || 1);   // how close it is to its own refill alert
-  const meds = RX.filter(r => r.active).sort((a, b) => soon(a) - soon(b)), low = meds.filter(supplyLow), first = meds[0];
+  const meds = RX.filter(r => r.active).sort((a, b) => soon(a) - soon(b)), low = meds.filter(r => supplyLow(r) && !onWay(r.id)), first = meds[0];
   const live = ORDERS.find(o => o.active), shops = PHARMACIES.filter(p => p.distance).slice(0, 3);
   const row = (r) => { const [n, unit] = leftOf(r); return <MRow key={r.id} pic={picOf(r)} title={r.name} value={n} unit={unit} valueTone={supplyLow(r) ? 'warn' : ''} onClick={() => nav.push('refillCart', { add: r.id })} />; };
   return (
@@ -86,7 +87,7 @@ function GenericSheet({ meds, gens, onReview, onRevert, onClose }) {
 let cartDraft = null;
 
 function ScreenRefillCart({ nav, params = {} }) {
-  const { RX } = window.DB, active = RX.filter(r => r.active), due = active.filter(r => supplyLow(r) || params.add === r.id).map(r => r.id);
+  const { RX } = window.DB, active = RX.filter(r => r.active), due = active.filter(r => (supplyLow(r) && !onWay(r.id)) || params.add === r.id).map(r => r.id);
   // What is due (or was added on purpose) is listed and ticked. Everything else waits behind "Add another medicine"
   const kept = cartDraft && cartDraft.of === params ? cartDraft : {};
   const [listed, setListed] = useState(kept.listed || (due.length ? due : active.map(r => r.id))), [picked, setPicked] = useState(kept.picked || due);
@@ -137,7 +138,7 @@ function ScreenPharmacyPick({ nav, params = {} }) {
         <Steps n={3} at={1} />
         <MSeg label="How you get it" options={[{ value: 'delivery', label: 'Bring it to me' }, { value: 'pickup', label: 'I collect it' }]} value={mode} onChange={changeMode} />
         <div className="gap-l" />
-        <Slab>{shops.map(p => <MRow key={p.id} title={p.name} sub={mode === 'delivery' ? shopEta(p) : `${p.distance}, about 20 min`} value={price(p)} picked={pick === p.id} onClick={() => setPick(p.id)} />)}</Slab>
+        <Slab choice="Pharmacy">{shops.map(p => <MRow key={p.id} title={p.name} sub={mode === 'delivery' ? shopEta(p) : `${p.distance}, about 20 min`} value={price(p)} picked={pick === p.id} onClick={() => setPick(p.id)} />)}</Slab>
         <p className="small muted gap-t">{chosen.name} confirmed {items.length === 1 ? 'it is' : items.length === 2 ? 'both are' : `all ${items.length} are`} in stock a minute ago. {[chosen.distance && `${chosen.branch}, ${chosen.distance} away`, `rated ${chosen.rating}`, /24/.test(chosen.badge) && 'open all day and night'].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase())}.</p>
       </div>
       <Foot><MButton block onClick={() => nav.push('pharmacyCheckout', { items, gens, pharmacy: pick, mode })}>Go to payment, {price(chosen)}</MButton></Foot>
@@ -162,7 +163,7 @@ function usePay(method, onPaid) {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
   const fail = (reason) => { setWhy(reason); setPhase('failed'); };
-  const succeed = () => { if (done.current) return; done.current = true; onPaid(orderRef); };   // a stray timer cannot place it twice
+  const succeed = () => { if (done.current) return; if (window.NetSim.offline) { fail('offline'); return; } done.current = true; onPaid(orderRef); };   // a stray timer cannot place it twice
   const pay = () => {
     if (done.current || phase === 'placing' || phase === 'pending') return;
     if (window.NetSim.offline) { fail('offline'); return; }
@@ -198,9 +199,9 @@ function ScreenPharmacyCheckout({ nav, params = {} }) {
   const subtotal = sumFor(items, gens) * shop.priceFactor, saved = sumFor(items, []) * shop.priceFactor - subtotal;
   const fee = pickup || subtotal >= 500 ? 0 : 25, discount = Math.round(subtotal * 0.10), total = Math.round(subtotal + fee - discount);
   const places = { home: ['house', 'Home', USER.address], office: ['building', 'Office', 'WeWork Galaxy, Residency Rd, Bengaluru 560025'] };
-  const slots = /tomorrow/i.test(shop.eta) ? RX_SLOTS.slice(2) : RX_SLOTS;   // never offer today when the pharmacy says tomorrow
+  const slots = /tomorrow/i.test(shop.eta) ? RX_SLOTS.slice(2) : [`Today, in about ${shop.eta}`, ...RX_SLOTS];   // never offer today when the pharmacy says tomorrow
   const [slot, setSlot] = useState(slots[0]), [addr, setAddr] = useState('home'), [method, setMethod] = useState('upi'), [sheet, setSheet] = useState(null);
-  const P = usePay(method, (ref) => { cartDraft = null; nav.replace('orderDone', { total, pharmacy: shop.name, mode, slot, method, ref, items: lines }); });
+  const P = usePay(method, (ref) => { const p = { total, pharmacy: shop.name, mode, slot, method, ref, items: lines }; cartDraft = null; window.DB.ORDERS.unshift({ ...freshOrder(p), id: ref, active: true, ids: items }); nav.replace('orderDone', p); });
   const way = RX_PAY.find(m => m.id === method), close = () => setSheet(null), choose = (set, v) => () => { set(v); close(); };
   // a failed attempt brings its reason and the button back into view
   const failRef = useRef(null), payRef = useRef(null);
@@ -244,9 +245,9 @@ function ScreenPharmacyCheckout({ nav, params = {} }) {
       </div>
       <Foot><MButton block innerRef={payRef} onClick={P.pay}>{P.phase === 'failed' ? `Try again, ${rupees(total)}` : method === 'cod' ? `Order, pay ${rupees(total)} on delivery` : `Pay ${rupees(total)}`}</MButton></Foot>
 
-      {sheet === 'addr' && <BottomSheet title="Deliver to" onClose={close}>{Object.entries(places).map(([id, [icon, t, s]]) => <MRow key={id} icon={icon} title={t} sub={s} picked={addr === id} onClick={choose(setAddr, id)} />)}</BottomSheet>}
-      {sheet === 'slot' && <BottomSheet title="When should it come?" onClose={close}>{slots.map(s => <MRow key={s} title={s} picked={slot === s} onClick={choose(setSlot, s)} />)}</BottomSheet>}
-      {sheet === 'pay' && <BottomSheet title="Pay with" onClose={close}>{RX_PAY.filter(m => m.id !== 'cod' || !pickup).map(m => <MRow key={m.id} icon={m.icon} title={m.t} sub={m.s} picked={method === m.id} onClick={choose((id) => { setMethod(id); P.clear(); }, m.id)} />)}</BottomSheet>}
+      {sheet === 'addr' && <BottomSheet title="Deliver to" onClose={close}><div role="radiogroup" aria-label="Deliver to">{Object.entries(places).map(([id, [icon, t, s]]) => <MRow key={id} icon={icon} title={t} sub={s} picked={addr === id} onClick={choose(setAddr, id)} />)}</div></BottomSheet>}
+      {sheet === 'slot' && <BottomSheet title="When should it come?" onClose={close}><div role="radiogroup" aria-label="Delivery time">{slots.map(s => <MRow key={s} title={s} picked={slot === s} onClick={choose(setSlot, s)} />)}</div></BottomSheet>}
+      {sheet === 'pay' && <BottomSheet title="Pay with" onClose={close}><div role="radiogroup" aria-label="Pay with">{RX_PAY.filter(m => m.id !== 'cod' || !pickup).map(m => <MRow key={m.id} icon={m.icon} title={m.t} sub={m.s} picked={method === m.id} onClick={choose((id) => { setMethod(id); P.clear(); }, m.id)} />)}</div></BottomSheet>}
       {sheet === 'items' && <BottomSheet title={countOf(meds.length, 'medicine')} onClose={close} foot={<div className="btns"><MButton variant="secondary" onClick={() => { close(); nav.popTo('refillCart'); }}>Change</MButton><MButton onClick={close}>Done</MButton></div>}>
         {lines.map(([t, s, v], i) => <MRow key={t} pic={picOf(meds[i])} title={t} sub={swapped(meds[i].id, gens) ? `Generic, ${s}` : s} value={v} />)}
       </BottomSheet>}
@@ -260,6 +261,7 @@ function ScreenOrderDone({ nav, params }) {
   return (
     <>
       <div className="scroll">
+        <h1 className="sr">Order</h1>
         <Moment obj="bag" title="Order placed">
           <p>{shop} is checking your prescription. {pickup ? 'We tell you when it is ready.' : `Planned for ${lowerFirst(p.slot || 'today')}.`}</p>
           <p className="small">{p.method === 'cod' ? `Pay ${rupees(p.total || 0)} on delivery` : `Paid ${rupees(p.total || 0)}`} for {countOf((p.items || []).length, 'medicine')}{p.ref && `, order ${p.ref}`}</p>

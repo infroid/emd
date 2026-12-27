@@ -5,17 +5,18 @@ const { useState, useEffect, useRef } = React;
 function ScreenDocProfile({ nav, params }) {
   const d = enrichDoc(params && params.gen || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0]);
   const [saved, setSaved] = useState(false), ok = d.verified && d.reg;
+  const book = (mode) => () => nav.push('booking', { id: d.id, doc: d, mode });
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} trailing={<MIconBtn icon={saved ? 'heart-fill' : 'heart'} ariaLabel={saved ? 'Saved. Tap to remove' : 'Save this doctor'} onClick={() => { setSaved(!saved); nav.toast(saved ? 'Removed from saved' : 'Saved', 'heart'); }} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="sr">Doctor</span>} trailing={<MIconBtn icon={saved ? 'heart-fill' : 'heart'} ariaLabel={saved ? 'Saved. Tap to remove' : 'Save this doctor'} onClick={() => { setSaved(!saved); nav.toast(saved ? 'Removed from saved' : 'Saved', 'heart'); }} />} />
       <div className="scroll">
         <Who initials={d.initials} name={d.name} sub={`${d.spec}, ${d.hospital}`} />
         <div className="gap" />
         <Facts items={[[d.rating, 'Rating'], [d.reviews, 'Patients'], [d.exp.replace(' yr', ''), 'Years']]} />
         <div className="gap-l" />
         <Slab>
-          <MRow icon="camera-video" title="Video" sub={d.nextSlot.replace(',', '')} value={`₹${d.feeVideo}`} />
-          <MRow icon="hospital" title="In clinic" sub={d.distance ? `${d.distance} away` : undefined} value={`₹${d.feeClinic}`} />
+          <MRow icon="camera-video" title="Video" sub={d.nextSlot.replace(',', '')} value={`₹${d.feeVideo}`} onClick={ok ? book('Video') : undefined} />
+          <MRow icon="hospital" title="In clinic" sub={d.distance ? `${d.distance} away` : undefined} value={`₹${d.feeClinic}`} onClick={ok ? book('In person') : undefined} />
           {ok ? <MRow icon="patch-check" title={`Registered, ${d.reg}`} sub={`Checked on ${d.regVerifiedOn}`} />
             : <MRow icon="hourglass-split" title="Not verified yet" sub="Booking opens once their council confirms them" tone="warn" />}
         </Slab>
@@ -25,37 +26,45 @@ function ScreenDocProfile({ nav, params }) {
         </MDisclosure>
       </div>
       <Foot><div className="btns">
-        <MButton disabled={!ok} onClick={() => nav.push('booking', { id: d.id, doc: d })}>{ok ? 'Book a visit' : 'Not open for booking'}</MButton>
+        <MButton disabled={!ok} onClick={book()}>{ok ? 'Book a visit' : 'Not open for booking'}</MButton>
         {ok && <MIconBtn icon="chat-dots" ariaLabel={`Message ${d.name}`} onClick={() => nav.push('chat', { id: d.id, doc: d })} />}
       </div></Foot>
     </>
   );
 }
 
-const BOOK_DAYS = [['Mon', 15, false], ['Tue', 16, true], ['Wed', 17, true], ['Thu', 18, false], ['Fri', 19, true]];
+const slotMin = (t) => { const [, h, m, p] = t.match(/(\d+):(\d+) (.)/); return (h % 12 + (p === 'P' ? 12 : 0)) * 60 + +m; };
+const BOOK_DAYS = [['Fri', 12, true], ['Sat', 13, true], ['Mon', 15, false], ['Tue', 16, true], ['Wed', 17, true], ['Thu', 18, false], ['Fri', 19, true]];
 // Every slot carries AM or PM and the list only goes up: an unclear time here is a safety problem.
 const BOOK_SLOTS = ['9:00 AM', '10:30 AM', '11:15 AM', '1:45 PM', '3:00 PM', '4:30 PM', '5:15 PM', '6:00 PM', '7:45 PM'];
 
 function ScreenBooking({ nav, params }) {
-  const d = params && params.doc || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0];
-  const [mode, setMode] = useState('Video'), [day, setDay] = useState(16), [slot, setSlot] = useState('4:30 PM');
-  const base = parseInt(String(d.price || '450').replace(/[^\d]/g, ''), 10) || 450, dayName = BOOK_DAYS.find((x) => x[1] === day)[0];
-  const sel = { Video: ['20 min', base], Voice: ['15 min', Math.max(199, base - 100)], 'In person': ['30 min', base + 150], Chat: ['async', 199] }[mode];
+  const d = enrichDoc(params && params.doc || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0]);
+  const old = window.DB.APPTS.find((x) => x.id === (params && params.move));   // moving a visit you already have
+  const [soonDay, soonAt] = d.nextSlot.split(', '), first = soonDay === 'Today' ? 12 : 13;
+  const [mode, setMode] = useState(old ? old.mode : (params && params.mode) || 'Video'), [day, setDay] = useState(first), [slot, setSlot] = useState(soonAt);
+  const slotsOn = (n) => (n === first ? [soonAt, ...BOOK_SLOTS.filter((t) => slotMin(t) > slotMin(soonAt))] : BOOK_SLOTS);
+  const pickDay = (n) => { setDay(n); if (!slotsOn(n).includes(slot)) setSlot(slotsOn(n)[0]); };
+  const base = d.feeVideo, chat = mode === 'Chat', dayName = BOOK_DAYS.find((x) => x[1] === day)[0];
+  const sel = { Video: ['20 min', base], Voice: ['15 min', Math.max(199, base - 100)], 'In person': ['30 min', d.feeClinic], Chat: ['async', 199] }[mode];
   // A time that is already taken by another visit of yours is never bookable.
-  const clash = window.DB.APPTS.find((x) => x.status === 'upcoming' && x.time === slot && x.when.includes(`${day} Jun`));
+  const clash = !chat && window.DB.APPTS.find((x) => x !== old && x.mode !== 'Chat' && x.status === 'upcoming' && x.time === slot && x.when.includes(`${day} Jun`));
+  const when = `${dayName}, ${day} Jun`, same = old && old.when === when && old.time === slot;
+  const moveIt = () => { Object.assign(old, { when, time: slot }); nav.pop(); nav.toast(`Moved to ${dayName} ${day} June, ${slot}`); };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={d.name} sub={d.spec} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={d.name} sub={old ? 'Move your visit' : d.spec} />
       <div className="scroll">
-        <MSeg label="Visit type" options={['Video', 'Voice', 'In person', 'Chat']} value={mode} onChange={setMode} />
-        <SectionLabel>June</SectionLabel>
-        <Days days={BOOK_DAYS.map(([dow, date, free]) => ({ key: date, dow, date, off: !free, aria: `${dow} ${date} June${free ? '' : ', full'}` }))} value={day} onChange={setDay} />
+        {!old && <MSeg label="Visit type" options={['Video', 'Voice', 'In person', 'Chat']} value={mode} onChange={setMode} />}
+        <p className="small muted gap-t">{{ Video: '20 minutes by video', Voice: '15 minutes by phone', 'In person': `30 minutes at ${d.hospital}`, Chat: `${d.name} answers in writing later. Not for urgent problems` }[mode]}</p>
+        {!chat && <><SectionLabel>June</SectionLabel>
+        <Days days={BOOK_DAYS.map(([dow, date, free]) => ({ key: date, dow, date, off: !free || date < first, aria: `${dow} ${date} June${free && date >= first ? '' : ', full'}` }))} value={day} onChange={pickDay} />
         <SectionLabel>{dayName} {day}</SectionLabel>
-        <Times slots={BOOK_SLOTS} value={slot} onChange={setSlot} />
+        <Times slots={slotsOn(day)} value={slot} onChange={setSlot} /></>}
         {clash && <><div className="gap-l" /><MBanner tone="warn" title={`You see ${clash.doc} then`}>Pick another time, or <button type="button" className="link" onClick={() => nav.push('apptDetail', { id: clash.id })}>open that visit</button>.</MBanner></>}
       </div>
-      <Foot note={`${dayName} ${day} June, ${slot} India time`}>
-        <MButton block disabled={!!clash} onClick={() => nav.push('payment', { id: d.id, doc: d, mode, day, dayName, slot, tz: 'IST', fee: sel[1], dur: sel[0] })}>Continue, ₹{sel[1]}</MButton>
+      <Foot note={chat ? undefined : `${dayName} ${day} June, ${slot} India time`}>
+        {old ? <MButton block disabled={!!clash || same} onClick={moveIt}>{same ? 'This is your time now' : `Move to ${slot}`}</MButton> : <MButton block disabled={!!clash} onClick={() => nav.push('payment', { id: d.id, doc: d, mode, day, dayName, slot, tz: 'IST', fee: sel[1], dur: sel[0] })}>Continue, ₹{sel[1]}</MButton>}
       </Foot>
     </>
   );
@@ -63,20 +72,21 @@ function ScreenBooking({ nav, params }) {
 
 function ScreenBookingDone({ nav, params }) {
   const p = params || {}, { DOCTORS, APPTS } = window.DB, d = p.doc || DOCTORS.find((x) => x.id === p.id) || DOCTORS[0];
-  const mode = p.mode || 'Video', when = `${p.dayName || 'Tue'}, ${p.day || 16} Jun`, slot = p.slot || '3:00 PM';
+  const mode = p.mode || 'Video', chat = mode === 'Chat', when = `${p.dayName || 'Tue'}, ${p.day || 16} Jun`, slot = p.slot || '3:00 PM';
   // the visit joins the list, so every screen can show it
   const [id] = useState(() => {
     const same = APPTS.find((x) => x.status === 'upcoming' && x.doc === d.name && x.when === when && x.time === slot);
     if (same) return same.id;
     const next = Math.max(...APPTS.map((x) => x.id)) + 1;
-    APPTS.push({ id: next, doc: d.name, spec: d.spec, when, time: slot, mode, tone: d.tone, initials: d.initials, status: 'upcoming' });
+    APPTS.push({ id: next, doc: d.name, spec: d.spec, when, time: slot, mode, tone: d.tone, initials: d.initials, status: 'upcoming', method: p.method });
     return next;
   });
   return (
     <>
       <div className="scroll">
-        <Moment obj="calendar" title="You are booked">
-          <p>{mode === 'In person' ? 'A visit to' : `${mode} with`} {d.name}<br />{when}, {slot} India time</p>
+        <h1 className="sr">Booking</h1>
+        <Moment obj={chat ? 'chat' : 'calendar'} title={chat ? 'Your chat is open' : 'You are booked'}>
+          <p>{mode === 'In person' ? 'A visit to' : `${mode} with`} {d.name}<br />{chat ? 'Write whenever you like' : `${when}, ${slot} India time`}</p>
           <p className="small">{p.method === 'clinic' ? `Pay ₹${(p.paid || 0).toLocaleString('en-IN')} at the clinic` : `Paid ${p.paid ? `₹${p.paid.toLocaleString('en-IN')}` : d.price}`}</p>
         </Moment>
       </div>
@@ -90,7 +100,7 @@ function ScreenBookingDone({ nav, params }) {
 
 // ── Video visit ───────────────────────────────────────────────────────
 // Fail-closed: camera and microphone only ever come from a finished check (PreJoinSheet).
-// Any other way in, a link or the key in the chat, opens that check first and captures nothing until it is done.
+// Any other way in, such as a link, opens that check first and captures nothing until it is done.
 function ScreenVideoCall({ nav, params }) {
   const { media, appt, doc, id } = params || {}, d = doc || window.DB.DOCTORS.find((x) => x.id === id) || window.DB.DOCTORS[0];
   const [phase, setPhase] = useState(media ? 'connecting' : 'gated');   // gated | connecting | connected | reconnecting | failed
@@ -144,6 +154,7 @@ function ScreenVideoCall({ nav, params }) {
   return (
     <>
       <div className="cam" {...away}>
+        <h1 className="sr">Video visit</h1>
         <div className="self" role="img" aria-label={`Your camera is ${cam ? 'on' : 'off'}`}>{cam ? 'AP' : <I name="camera-video-off" />}</div>
         <div className="dish" style={{ '--s': cc || offer ? '144px' : '200px' }}><Avatar large>{d.initials}</Avatar></div>
         <div className="stack s">
@@ -199,7 +210,9 @@ function CallHold({ title, text, children }) {
   useEffect(() => {
     const b = box.current && box.current.querySelector('button'), el = from.current;
     if (b) b.focus({ preventScroll: true });
-    return () => { if (el && el.isConnected) requestAnimationFrame(() => el.focus({ preventScroll: true })); };
+    const behind = [...box.current.parentElement.querySelectorAll('.cam, .cam-keys')];   // after a closing sheet has let go of them
+    behind.forEach(x => { x.setAttribute('inert', ''); x.setAttribute('aria-hidden', 'true'); });
+    return () => { behind.forEach(x => { x.removeAttribute('inert'); x.removeAttribute('aria-hidden'); }); if (el && el.isConnected) requestAnimationFrame(() => el.focus({ preventScroll: true })); };
   }, []);
   return (
     <>
@@ -252,7 +265,7 @@ function ScreenChat({ nav, params }) {
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={d.name} sub="Replies by tomorrow, 10 AM"
-        trailing={<MIconBtn icon="camera-video" ariaLabel={inCall ? 'Back to the call' : 'Start a video visit'} onClick={() => (inCall ? nav.popTo('video') : nav.push('video', { id: d.id, doc: d }))} />} />
+        trailing={<MIconBtn icon="camera-video" ariaLabel={inCall ? 'Back to the call' : 'Book a video visit'} onClick={() => (inCall ? nav.popTo('video') : nav.push('booking', { id: d.id, doc: d }))} />} />
       <div className="scroll" ref={scRef}>
         <div className="talk" role="log" aria-label={`Chat with ${d.name}`}>
           <p className="when center">Replies come Mon to Sat, 9 AM to 6 PM.<br />Need it sooner? <button type="button" className="link" onClick={() => nav.push('booking', { id: d.id, doc: d })}>Book an urgent video</button></p>
@@ -295,10 +308,10 @@ function apptDoc(a) {
 }
 // What you can do about a coming visit: get into it, or write to the doctor
 function ApptFoot({ a, nav, onJoin }) {
-  const doc = apptDoc(a), video = a.mode === 'Video', place = a.mode === 'In person';
+  const doc = apptDoc(a), video = a.mode === 'Video', place = a.mode === 'In person', early = window.DB.now() < apptAt(a) - 15 * 60000;
   return (
-    <Foot note={video ? `Join from ${apptClock(a, -15)}, held until ${apptClock(a, 10)}` : undefined}><div className="btns">
-      {video && <MButton onClick={onJoin}>Join the call</MButton>}
+    <Foot note={video ? `Join on ${apptDay(a)} from ${apptClock(a, -15)}, held until ${apptClock(a, 10)}` : undefined}><div className="btns">
+      {video && <MButton variant={early ? 'secondary' : 'primary'} onClick={onJoin}>Join the call</MButton>}
       {place && <MButton onClick={() => nav.toast('Opening directions', 'geo-alt')}>Directions</MButton>}
       {video || place ? <MIconBtn icon="chat-dots" ariaLabel={`Message ${a.doc}`} onClick={() => nav.push('chat', { id: doc.id, doc })} /> : <MButton onClick={() => nav.push('chat', { id: doc.id, doc })}>Message the doctor</MButton>}
     </div></Foot>
@@ -307,7 +320,7 @@ function ApptFoot({ a, nav, onJoin }) {
 
 function ScreenAppointments({ nav }) {
   const { APPTS } = window.DB, [tab, setTab] = useState('upcoming'), [check, setCheck] = useState(false);
-  const all = [...APPTS].sort((a, b) => apptAt(a) - apptAt(b)), coming = all.filter((a) => a.status === 'upcoming');
+  const all = [...APPTS].sort((a, b) => apptAt(a) - apptAt(b)), timed = (a) => a.mode !== 'Chat', coming = all.filter((a) => a.status === 'upcoming').sort((a, b) => timed(b) - timed(a));   // a chat has no time, so it comes last
   const now = tab === 'upcoming', next = now && coming[0], list = now ? coming.slice(1) : all.filter((a) => a.status !== 'upcoming').reverse();
   const open = (a) => nav.push('apptDetail', { id: a.id });
   return (
@@ -318,13 +331,13 @@ function ScreenAppointments({ nav }) {
         {next && <>
           <SectionLabel action="Details" onAction={() => open(next)}>Next</SectionLabel>
           <button type="button" className="open" onClick={() => open(next)}>
-            <Big label={apptDay(next)} value={next.time} />
+            <Big label={timed(next) ? apptDay(next) : 'No fixed time'} value={timed(next) ? next.time : 'Chat'} />
             <span>{apptWith(next)}</span>
           </button>
           {list.length > 0 && <SectionLabel>After that</SectionLabel>}
         </>}
         {!now && <div className="gap-l" />}
-        {list.length > 0 && <Slab>{list.map((a) => <MRow key={a.id} icon={apptIcon(a)} title={a.doc} sub={now ? `${a.when}, ${a.time}` : a.status === 'cancelled' ? `${a.when}, cancelled` : `${a.when}, ${a.spec}`} onClick={() => open(a)} />)}</Slab>}
+        {list.length > 0 && <Slab>{list.map((a) => <MRow key={a.id} icon={apptIcon(a)} title={a.doc} sub={now ? (timed(a) ? `${a.when}, ${a.time}` : 'Chat, no fixed time') : a.status === 'cancelled' ? `${a.when}, cancelled` : `${a.when}, ${a.spec}`} onClick={() => open(a)} />)}</Slab>}
         {!next && !list.length && <StateEmpty icon="calendar4" title={now ? 'No visits coming up' : 'No past visits'} actionLabel={now ? 'Find a doctor' : undefined} onAction={() => nav.tab('doctors')}>{now ? 'A visit you book shows up here.' : 'A visit moves here once it is over.'}</StateEmpty>}
       </div>
       {next && <ApptFoot a={next} nav={nav} onJoin={() => setCheck(true)} />}
@@ -335,7 +348,7 @@ function ScreenAppointments({ nav }) {
 
 // ── Main doctor ───────────────────────────────────────────────────────
 function ScreenPcpPicker({ nav }) {
-  const { DOCTORS } = window.DB, [q, setQ] = useState(''), [pick, setPick] = useState(null), query = q.trim().toLowerCase();
+  const { DOCTORS } = window.DB, [q, setQ] = useState(''), [pick, setPick] = useState(window.DB.USER.mainDoc || null), query = q.trim().toLowerCase();
   const list = DOCTORS.filter((d) => `${d.name} ${d.spec} ${d.hospital}`.toLowerCase().includes(query)), doc = DOCTORS.find((d) => d.id === pick);
   return (
     <>
@@ -345,10 +358,10 @@ function ScreenPcpPicker({ nav }) {
         <div className="gap" />
         <MSearch placeholder="Name or speciality" value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="gap-l" />
-        {list.length ? <Slab label="Doctors">{list.map((d) => <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={d.spec} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
+        {list.length ? <Slab choice="Main doctor">{list.map((d) => <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={d.spec} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
           : <StateEmpty icon="search" title="No one matches" actionLabel="Clear search" onAction={() => setQ('')}>Try a shorter name.</StateEmpty>}
       </div>
-      <Foot><MButton block disabled={!doc} onClick={() => { nav.pop(); nav.toast(`${doc.name} is your main doctor`); }}>{doc ? `Choose ${doc.name}` : 'Choose a doctor'}</MButton></Foot>
+      <Foot><MButton block disabled={!doc} onClick={() => { window.DB.USER.mainDoc = pick; nav.pop(); nav.toast(`${doc.name} is your main doctor`); }}>{doc ? `Choose ${doc.name}` : 'Pick a doctor first'}</MButton></Foot>
     </>
   );
 }

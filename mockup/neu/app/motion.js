@@ -30,6 +30,14 @@
     if (r && r.width) tap = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }, true);
 
+  /* a page or sheet that has just opened takes no taps yet: the second tap of a double tap would land on it */
+  let busy = 0, wentBack = false;
+  const guard = (back = false) => { if (!/[?&]still\b/.test(location.search)) { busy = performance.now() + 400; wentBack = back; } };
+  addEventListener('click', (e) => {
+    if (!e.detail || performance.now() > busy || (wentBack && e.target.closest('.head'))) return;   // Back, Back is meant
+    e.preventDefault(); e.stopPropagation();
+  }, true);
+
   /* the touch point in a stage's own coordinates (the phone can be scaled) */
   function origin(stage) {
     const w = stage.offsetWidth, h = stage.offsetHeight, r = stage.getBoundingClientRect();
@@ -82,7 +90,8 @@
 
   /* one screen gives way to another */
   function wave({ stage, enter, leave, from, back = false, done }) {
-    settle();
+    settle(); guard(back);
+    if (enter && enter.getAnimations) enter.getAnimations().forEach(a => a.cancel());   // a page that sank earlier rises again
     const end = () => { running = null; done && done(); };
     if (still() || !enter || !enter.animate) {
       if (enter && !document.hidden && mq.matches) play(enter, [{ opacity: 0 }, { opacity: 1 }], { duration: 140 });
@@ -122,6 +131,7 @@
 
   /* a slab lifts out of the bottom edge */
   function sheetIn(el) {
+    guard();
     if (still()) return;
     play(el, [{ transform: 'translateY(102%)', '--lift': 0 }, { transform: 'none', '--lift': 1 }], { duration: 620, easing: SPRING });
     pieces(el, 14).forEach((c, i) => play(c, [{ '--lift': 0, opacity: 0, transform: 'translateY(14px)' }, { '--lift': 1, opacity: 1, transform: 'none' }], { duration: 460, delay: 120 + i * 34, easing: SPRING }));

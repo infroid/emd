@@ -11,14 +11,14 @@ const searchComma = (s) => s.replace(/ · /g, ', ');
 
 // `sub` is shown, `find` is only searched
 function buildSearchIndex() {
-  const { CAT_RECORDS, REC_CATS, DOCTORS, RX, SPECIALTIES, ORGANS, medTypeImg } = window.DB;
+  const { CAT_RECORDS, REC_CATS, RX, SPECIALTIES, ORGANS, medTypeImg } = window.DB;
   const records = Object.entries(CAT_RECORDS).flatMap(([cat, rows]) => {
     const meta = REC_CATS.find(c => c.id === cat) || {};
     return rows.map((r, i) => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: meta.title, icon: meta.icon || 'file-earmark-medical', go: r[4], cat, i }));
   });
   return [
     ...records,
-    ...DOCTORS.map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: d.hospital, lead: d.initials, id: d.id })),
+    ...allDoctors().map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: d.hospital, lead: d.initials, id: d.id, gen: String(d.id).startsWith('gen-') ? d : null })),
     ...RX.map(r => ({ kind: 'med', label: `${r.name} ${r.dose}`, sub: r.freq, find: r.by, pic: medTypeImg(r.type).replace(/^.*\/|\.webp$/g, ''), id: r.id })),
     ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, find: 'speciality' })),
     ...Object.entries(ORGANS).map(([id, o]) => ({ kind: 'organ', label: o.label, find: 'body map', id })),
@@ -33,7 +33,7 @@ function openSearchHit(nav, it) {
   if (type === 'lab') return nav.push('labDetail', { id });
   if (type === 'vital') return nav.push('vitalDetail', { metric: id });
   if (it.kind === 'record') return nav.push('recordDetail', { cat: it.cat, i: it.i });
-  if (it.kind === 'doctor') return nav.push('docProfile', { id: it.id });
+  if (it.kind === 'doctor') return nav.push('docProfile', { id: it.id, gen: it.gen });
   if (it.kind === 'med') return nav.push('rxDetail', { id: it.id });
   if (it.kind === 'organ') return nav.push('organ', { key: it.id });
   if (it.label === 'Pharmacy') return nav.push('pharmacy');

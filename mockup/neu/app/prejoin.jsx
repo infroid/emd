@@ -105,7 +105,7 @@ function PreJoinSheet({ doctor, appt, test, onCancel, onJoin }) {
           {offline && <StateLine icon="cloud-slash" tone="warn" act={checking ? 'Checking…' : 'Try again'} onAct={retry} busy={checking}>You are offline</StateLine>}
           {row('camera-video', 'Camera', camNote, env.camBlocked && 'warn', cam, (v) => ask('camera', v), 'camera')}
           {row('mic', 'Microphone', micNote, env.micMissing && 'warn', mic, (v) => ask('mic', v), 'mic')}
-          {!test && row('record-circle', 'Recording', rec ? 'You agreed. You start it during the visit' : 'Optional. The visit goes ahead either way', '', rec, setRec)}
+          {!test && row('record-circle', 'I agree to a recording', rec ? 'You start and stop it during the visit' : 'Optional. The visit goes ahead either way', '', rec, setRec)}
           <ProtoBox>
             <Pills label="Simulate" options={sims.map(([value, label]) => ({ value, label }))} value={sims.map(([k]) => k).filter(k => env[k])} onChange={(k) => setSim({ [k]: !env[k] })} />
           </ProtoBox>

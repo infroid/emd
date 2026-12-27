@@ -44,7 +44,7 @@ function ScreenRecordDetail({ nav, params }) {
           {status !== sub && <MStatus tone={tone || ''}>{status}</MStatus>}
         </div>
         <div className="gap-l" />
-        <Slab><MRow icon="lock" title="Full document" sub="Unlock your phone to open it" onClick={() => nav.toast('Unlock your phone first', 'lock')} /></Slab>
+        <Slab><MRow icon="file-earmark" title="Full document" chev={false} onClick={() => nav.toast('This demo holds no document', 'file-earmark')} /></Slab>
       </div>
       <Foot>
         <div className="btns">

@@ -24,6 +24,7 @@ function ScreenSplash({ nav }) {
   return (
     <>
       <div className="scroll">
+        <h1 className="sr">Welcome</h1>
         <Moment obj="care" title="EaseMyDisease"><p>Your health records, doctors, medicines and SOS in one place.</p></Moment>
       </div>
       <Foot>
@@ -135,7 +136,7 @@ function OtpFields({ digits, onChange, invalid, disabled }) {
 
 // ── After sign-in: number, consent, code ──────────────────────────────
 function ScreenConfirm({ nav, params }) {
-  const { via = 'google', email = 'aarav.patel@email.com' } = params || {}, magic = via === 'magiclink', abha = via === 'abha';
+  const A = useAbha(), { via = 'google', email = 'aarav.patel@email.com' } = params || {}, magic = via === 'magiclink', abha = via === 'abha';
   // Consent is asked one by one and never ticked beforehand: age and health data are needed to open an account, tips are not
   const [f, setF] = useAuState({ name: magic ? '' : 'Aarav Patel', country: AUTH_COUNTRIES[0], phone: abha ? ABHA_NUMBER : '', adult: false, agree: false, tips: false });
   const [at, setAt] = useAuState(0), first = useAuRef(true), cc = f.country.split(' ').pop();
@@ -148,13 +149,14 @@ function ScreenConfirm({ nav, params }) {
     s.focus({ preventScroll: true }); Relief.rise(s.querySelector('.scroll'));
   }, [at]);
   const agreed = () => {
+    window.DB.NOTIF_PREFS = { appt: true, rx: true, results: true, family: false, marketing: false, tips: f.tips };
     if (!checked) return setAt(2);
     nav.reset('home'); nav.toast('Signed in with ABHA');
   };
   const step = { f, set, full, checked, bar: <Steps n={checked ? 2 : 3} at={at} /> };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => (at ? setAt(at - 1) : nav.pop())} />} title="Confirm your details" />
+      <MHeader leading={<MBack onClick={() => (at ? setAt(at - 1) : nav.pop())} />} title="Confirm your details" trailing={at === 1 && <LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />
       {at === 0 && <NumberStep {...step} cc={cc} email={email} magic={magic} onNext={() => setAt(1)} />}
       {at === 1 && <ConsentStep {...step} nav={nav} onNext={agreed} />}
       {at === 2 && <CodeStep {...step} phone={full.startsWith(cc) ? `${cc} ${full.slice(cc.length)}` : full} onVerify={() => nav.reset('home')} onEdit={() => { setAt(0); setTimeout(() => authFocus('cf-phone'), 0); }} />}
@@ -208,6 +210,7 @@ function NameSheet({ name, email, onSave, onClose }) {
 }
 
 function ConsentStep({ f, set, checked, bar, nav, onNext }) {
+  const A = useAbha(), { tr } = A;
   const [tried, setTried] = useAuState(false), missing = !f.adult || !f.agree;
   const next = () => {
     if (!missing) return onNext();
@@ -217,14 +220,14 @@ function ConsentStep({ f, set, checked, bar, nav, onNext }) {
     <>
       <div className="scroll">
         {bar}
-        <div className="spread"><h2 className="say">What we collect</h2><button type="button" className="link" onClick={() => nav.push('privacyNotice')}>Full notice</button></div>
+        <div className="spread"><h2 className="say">{tr('What we collect', 'हम क्या लेते हैं')}</h2><button type="button" className="link" onClick={() => nav.push('privacyNotice')}>{tr('Full notice', 'पूरी सूचना')}</button></div>
         <div className="gap" />
-        <NoticeTable rows={NOTICE_ROWS.filter((r, i) => [0, 1, 6, 7].includes(i))} />
+        <NoticeTable tr={tr} rows={NOTICE_ROWS.filter((r, i) => [0, 1, 6, 7].includes(i))} />
         <div className="gap" />
-        <div role="group" aria-label="Your consent">
-          <MCheck id="cf-adult" on={f.adult} onChange={set('adult')} invalid={tried && !f.adult} label="I am 18 or older" note="Under 18, a parent or guardian signs up" />
-          <MCheck id="cf-agree" on={f.agree} onChange={set('agree')} invalid={tried && !f.agree} label="I agree to my health data being used as above" note="Withdraw any time in Privacy and data" />
-          <MCheck on={f.tips} onChange={set('tips')} label="Send me health tips" note="Optional" />
+        <div role="group" aria-label={tr('Your consent', 'आपकी सहमति')}>
+          <MCheck id="cf-adult" on={f.adult} onChange={set('adult')} invalid={tried && !f.adult} label={tr('I am 18 or older', 'मेरी उम्र 18 वर्ष या अधिक है')} note={tr('Under 18, a parent or guardian signs up', '18 से कम हो तो माता-पिता या अभिभावक खाता बनाएँ')} />
+          <MCheck id="cf-agree" on={f.agree} onChange={set('agree')} invalid={tried && !f.agree} label={tr('I agree to my health data being used as above', 'मैं ऊपर बताए अनुसार अपने स्वास्थ्य डेटा के उपयोग से सहमत हूँ')} note={tr('Withdraw any time in Privacy, under Delete account', 'Privacy में, Delete account के नीचे, कभी भी वापस लें')} />
+          <MCheck on={f.tips} onChange={set('tips')} label={tr('Send me health tips', 'मुझे स्वास्थ्य सुझाव भेजें')} note={tr('Optional', 'वैकल्पिक')} />
         </div>
         <p className="small muted gap-t">Read the <button type="button" className="link" onClick={() => nav.push('privacyNotice', { tab: 'terms' })}>terms of use</button>, or <button type="button" className="link" onClick={() => nav.push('grievance')}>make a complaint</button>.</p>
       </div>

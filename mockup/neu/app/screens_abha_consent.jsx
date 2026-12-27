@@ -16,14 +16,14 @@ const CO_PURPOSES = {
 };
 const coPurpose = (p, tr) => tr(p, (CO_PURPOSES[p] || [p])[0]);
 const coWhy = (p, tr) => { const w = CO_PURPOSES[p]; return w ? tr(w[1], w[2]) : p; };
-const CO_HI = { Doctor: 'डॉक्टर', Insurer: 'बीमाकर्ता', Hospital: 'अस्पताल', App: 'ऐप', Revoked: 'रद्द', Denied: 'अस्वीकृत', Expired: 'समाप्त' };
+const CO_HI = { Doctor: 'डॉक्टर', Insurer: 'बीमाकर्ता', Hospital: 'अस्पताल', App: 'ऐप', Stopped: 'रोका गया', Denied: 'अस्वीकृत', Expired: 'समाप्त' };
 const coWord = (w, tr) => tr(w, CO_HI[w]);
 const CO_COUNTS = [['just now', 'अभी'], ['Yesterday', 'कल'], [/^in (.+)/, '$1 में'], [/ ago$/, ' पहले'], [/ days?/, ' दिन'], [/ months?/, ' माह'], [/ year/, ' वर्ष'], [/ h\b/, ' घंटे']];
 const coWhen = (s, tr) => tr(s, CO_COUNTS.reduce((t, [a, b]) => t.replace(a, b), s));   // '2 h ago', 'in 22 days', '30 days'
 const coKinds = (n, tr) => tr(`${n} ${n === 1 ? 'kind' : 'kinds'} of record`, `${n} प्रकार के रिकॉर्ड`);
 
 // The recall rule, stated the same way everywhere
-const coRecall = (tr) => tr('Revoking stops future access. It can’t recall what was already viewed or saved.', 'रद्द करने से आगे की पहुँच रुकती है। पहले देखा या सहेजा डेटा वापस नहीं आता।');
+const coRecall = (tr) => tr('Stopping ends access from now on. It can’t take back what was already seen or saved.', 'रोकने से आगे की पहुँच रुकती है। पहले देखा या सहेजा डेटा वापस नहीं आता।');
 
 // Which registry a requester is verified against (mirrors buildArtefact IDs).
 // Doctors resolve through DB.docCred, the one registration record per clinician.
@@ -52,7 +52,7 @@ function ScreenAbhaConsent({ nav, params }) {
       sub: (c) => `${coWord(c.kind, tr)}, ${coWhen(c.requestedOn, tr).toLowerCase()}`, open: (c) => nav.push('abhaConsentReq', { id: c.id }), next: [tr('See who has access', 'किसके पास पहुँच है'), 'active'] },
     active: { rows: A.consents, line: tr('They can see some of your records now.', 'ये अभी आपके कुछ रिकॉर्ड देख सकते हैं।'), none: tr('No one has access', 'किसी के पास पहुँच नहीं'),
       sub: (c) => tr(`Ends ${c.expires}`, `${coWhen(c.expires, tr)} समाप्त`), open: (c) => nav.push('abhaConsentDetail', { id: c.id }), next: [tr('See requests', 'अनुरोध देखें'), 'requests'] },
-    history: { rows: A.history, line: tr('Denied, revoked and expired consents.', 'अस्वीकृत, रद्द और समाप्त सहमतियाँ।'), none: tr('Nothing here yet', 'यहाँ अभी कुछ नहीं'),
+    history: { rows: A.history, line: tr('Denied, stopped and ended.', 'अस्वीकृत, रोकी गई और समाप्त सहमतियाँ।'), none: tr('Nothing here yet', 'यहाँ अभी कुछ नहीं'),
       sub: (c) => `${coWord(c.state, tr)}, ${coWhen(c.on, tr)}`, open: setReceipt },
   }, t = tabs[tab], who = (c) => c.requester || c.grantedTo;
   return (
@@ -101,8 +101,8 @@ function ConsentGone({ nav, title, children }) {
 
 // ── One request: read it, narrow it, then deny or approve ─────────────
 const CO_MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-const coDayIso = (s) => { const [d, m, y] = s.split(' '); return `${y}-${String(CO_MONTHS.indexOf(m) + 1).padStart(2, '0')}-${d.padStart(2, '0')}`; };   // '01 Jan 2026' → '2026-01-01'
-const coDayWord = (iso) => { const [y, m, d] = iso.split('-'); return `${d} ${CO_MONTHS[m - 1]} ${y}`; };
+const coDayIso = (s) => { const [d, m, y] = s.split(' '); return `${y}-${String(CO_MONTHS.indexOf(m) + 1).padStart(2, '0')}-${d.padStart(2, '0')}`; };   // '1 Jan 2026' → '2026-01-01'
+const coDayWord = (iso) => { const [y, m, d] = iso.split('-'); return `${+d} ${CO_MONTHS[m - 1]} ${y}`; };
 const CO_ACCESS_FOR = ['7 days', '30 days', '6 months', '1 year'];
 
 function ScreenAbhaConsentReq({ nav, params }) {
@@ -115,7 +115,7 @@ function ScreenAbhaConsentReq({ nav, params }) {
   if (!req) return <ConsentGone nav={nav} title={tr('Consent request', 'सहमति अनुरोध')}>{tr('This request is no longer available', 'यह अनुरोध अब उपलब्ध नहीं है')}</ConsentGone>;
   const rv = requesterVerify(req, tr), all = req.hiTypes, chosen = all.filter(t => picked.has(t)), n = chosen.length, words = coWhen(expiry, tr);
   const toggle = (t) => setPicked(s => { const x = new Set(s); x.has(t) ? x.delete(t) : x.add(t); return x; });
-  const dateErr = !from || !to ? tr('Choose both dates', 'दोनों तारीखें चुनें') : from > to ? tr('The first date is after the last', 'पहली तारीख आखिरी के बाद है') : '';
+  const dateErr = !from || !to ? tr('Choose both dates', 'दोनों तारीखें चुनें') : from > to ? tr('The first date is after the last', 'पहली तारीख आखिरी के बाद है') : from < coDayIso(req.from) || to > coDayIso(req.to) ? tr('Stay inside the dates they asked for', 'माँगी गई तारीखों के भीतर रहें') : '';
   const stop = !n ? tr('To approve, pick at least one', 'स्वीकृति हेतु कम से कम एक चुनें') : dateErr;
   const offline = () => { if (window.NetSim && window.NetSim.offline) { nav.toast(tr('You are offline. Nothing was changed', 'आप ऑफ़लाइन हैं। कुछ नहीं बदला'), 'cloud-slash'); return true; } return false; };
   const approve = () => {
@@ -130,7 +130,7 @@ function ScreenAbhaConsentReq({ nav, params }) {
     dates: [tr('Records from when?', 'कब के रिकॉर्ड?'), tr(`Asked for ${req.from} to ${req.to}.`, `माँगे गए: ${req.from} से ${req.to}।`),
       <div className="fields"><MField type="date" label={tr('From', 'से')} value={from} onChange={e => setFrom(e.target.value)} /><MField type="date" label={tr('To', 'तक')} value={to} onChange={e => setTo(e.target.value)} error={dateErr} /></div>],
     time: [tr('Access for how long?', 'पहुँच कब तक?'), tr(`They asked for ${req.expiry}.`, `माँगा गया: ${coWhen(req.expiry, tr)}।`),
-      CO_ACCESS_FOR.map(t => <MRow key={t} picked={expiry === t} onClick={() => setExpiry(t)} title={coWhen(t, tr)} />)],
+      <div role="radiogroup" aria-label={tr('Access for how long?', 'पहुँच कब तक?')}>{CO_ACCESS_FOR.slice(0, CO_ACCESS_FOR.indexOf(req.expiry) + 1).map(t => <MRow key={t} picked={expiry === t} onClick={() => setExpiry(t)} title={coWhen(t, tr)} />)}</div>],
   }[edit];
   return (
     <>
@@ -186,9 +186,9 @@ function ScreenAbhaConsentDetail({ nav, params }) {
   const rv = requesterVerify(c, tr), art = window.buildArtefact ? buildArtefact(c, 'consent') : null;
   const doRevoke = () => {
     setConfirming(false);
-    if (window.NetSim && window.NetSim.offline) { nav.toast(tr('You are offline. Access was not revoked', 'आप ऑफ़लाइन हैं। पहुँच रद्द नहीं हुई'), 'cloud-slash'); return; }
+    if (window.NetSim && window.NetSim.offline) { nav.toast(tr('You are offline. Sharing was not stopped', 'आप ऑफ़लाइन हैं। साझाकरण नहीं रुका'), 'cloud-slash'); return; }
     A.revoke(c.id); nav.pop();
-    nav.toast(tr('Access revoked', 'पहुँच रद्द'), 'shield-slash', { label: tr('Receipt', 'रसीद'), go: ['abhaConsent', { tab: 'history' }] });
+    nav.toast(tr('Sharing stopped', 'साझाकरण रोका गया'), 'shield-slash', { label: tr('Receipt', 'रसीद'), go: ['abhaConsent', { tab: 'history' }] });
   };
   const views = CO_VIEWS.filter(v => c.hiTypes.includes(v[0])).slice(0, c.accesses);
   const log = [...views.map(([, en, hi, when]) => ({ t: tr(en, hi), s: coWhen(when, tr) })), { t: tr('You gave consent', 'आपने सहमति दी'), s: coWhen(c.grantedOn, tr) }];
@@ -224,11 +224,11 @@ function ScreenAbhaConsentDetail({ nav, params }) {
           <MButton variant="quiet" block onClick={() => nav.push('consentArtefact', { id: c.id, kind: 'consent' })}>{tr('See the raw consent', 'मूल सहमति देखें')}</MButton>
         </MDisclosure>
       </div>
-      <Foot><MButton variant="secondary" red block onClick={() => setConfirming(true)}>{tr('Revoke access', 'पहुँच रद्द करें')}</MButton></Foot>
+      <Foot><MButton variant="secondary" red block onClick={() => setConfirming(true)}>{tr('Stop sharing', 'साझा करना रोकें')}</MButton></Foot>
       {confirming && (
-        <BottomSheet title={tr('Revoke access?', 'पहुँच रद्द करें?')} sub={tr(`${c.grantedTo} can’t open anything under this consent from now on.`, `${c.grantedTo} अब से इस सहमति के तहत कुछ नहीं देख पाएँगे।`)} onClose={() => setConfirming(false)}
-          foot={<div className="btns"><MButton variant="secondary" onClick={() => setConfirming(false)}>{tr('Keep access', 'पहुँच रखें')}</MButton><MButton variant="danger" onClick={doRevoke}>{tr('Revoke', 'रद्द करें')}</MButton></div>}>
-          <MBanner tone="warn" title={tr('What revoking can’t do', 'जो रद्द करना नहीं कर सकता')}>{coRecall(tr)}</MBanner>
+        <BottomSheet title={tr('Stop sharing?', 'साझा करना रोकें?')} sub={tr(`${c.grantedTo} can’t open anything under this consent from now on.`, `${c.grantedTo} अब से इस सहमति के तहत कुछ नहीं देख पाएँगे।`)} onClose={() => setConfirming(false)}
+          foot={<div className="btns"><MButton variant="secondary" onClick={() => setConfirming(false)}>{tr('Keep sharing', 'साझा रखें')}</MButton><MButton variant="danger" onClick={doRevoke}>{tr('Stop', 'रोकें')}</MButton></div>}>
+          <MBanner tone="warn" title={tr('What this can’t do', 'इससे क्या नहीं होगा')}>{coRecall(tr)}</MBanner>
         </BottomSheet>
       )}
     </>

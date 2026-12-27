@@ -10,7 +10,7 @@ const { useState: useRtState } = React;
 const NOTICE_ROWS = [
   ['person-vcard', 'Identity and contact', 'पहचान और संपर्क', 'Create your account and reach you', 'खाता बनाने और आपसे संपर्क के लिए',
     'Name, date of birth, sex, mobile, email, address', 'नाम, जन्म तिथि, लिंग, मोबाइल, ईमेल, पता'],
-  ['file-earmark-medical', 'Health records', 'स्वास्थ्य रिकॉर्ड', 'Store them and show only who you choose', 'सुरक्षित रखने और आपके चुने लोगों को दिखाने के लिए',
+  ['file-earmark-medical', 'Health records', 'स्वास्थ्य रिकॉर्ड', 'Store them and show only who you choose', 'सुरक्षित रखने और केवल आपके चुने लोगों को दिखाने के लिए',
     'Reports, prescriptions, vitals, allergies and conditions you add or link', 'रिपोर्ट, पर्चे, वाइटल, एलर्जी और बीमारियाँ, जो आप जोड़ें'],
   ['link-45deg', 'ABHA details', 'ABHA विवरण', 'Fetch records over ABDM, with consent', 'सहमति से ABDM पर रिकॉर्ड लाने के लिए',
     'ABHA number and address, linked hospitals and labs, consent records', 'ABHA नंबर और पता, जुड़े अस्पताल और लैब, सहमति रिकॉर्ड'],
@@ -50,6 +50,7 @@ function NoticeTable({ tr, rows }) {
 
 // ── Privacy notice and terms ──────────────────────────────────────────
 function NoticePrivacy({ nav, tr }) {
+  const guest = ['splash', 'confirm', 'abhaCreate'].some((k) => nav.stackKeys().includes(k));   // not signed in yet
   return (
     <>
       <h2 className="say">{tr('Never sold. No ads.', 'कभी बेचा नहीं जाता। कोई विज्ञापन नहीं।')}</h2>
@@ -78,8 +79,8 @@ function NoticePrivacy({ nav, tr }) {
       </Slab>
       <SectionLabel>{tr('Your choices', 'आपके विकल्प')}</SectionLabel>
       <Slab>
-        <MRow title={tr('Your data rights', 'आपके डेटा अधिकार')} sub={tr('See, correct, erase, nominate', 'देखें, सुधारें, मिटाएँ, नामित करें')} onClick={() => nav.push('dataRights')} />
-        <MRow title={tr('Withdraw a consent', 'सहमति वापस लें')} sub={tr('One switch each', 'हर एक के लिए एक स्विच')} onClick={() => nav.push('privacy')} />
+        {!guest && <><MRow title={tr('Your data rights', 'आपके डेटा अधिकार')} sub={tr('See, correct, erase, nominate', 'देखें, सुधारें, मिटाएँ, नामित करें')} onClick={() => nav.push('dataRights')} />
+        <MRow title={tr('Withdraw a consent', 'सहमति वापस लें')} sub={tr('Research, sharing, or all of it', 'शोध, साझाकरण, या सब कुछ')} onClick={() => nav.push('privacy')} /></>}
         <MRow title={tr('Complain', 'शिकायत करें')} sub={tr('Grievance Officer, then the Data Protection Board', 'शिकायत अधिकारी, फिर डेटा संरक्षण बोर्ड')} onClick={() => nav.push('grievance')} />
       </Slab>
       <p className="small muted gap-t">{tr('Notice v3.0, DPDP Act, 2023. We ask again before any new use.', 'सूचना v3.0, DPDP अधिनियम, 2023। नए उपयोग से पहले दोबारा पूछते हैं।')}</p>
@@ -130,8 +131,8 @@ function ConfirmSheet({ title, sub, confirmLabel, onConfirm, onClose, children }
 
 // Delete account: what goes, what the law makes us keep, then confirm
 function DeleteAccountSheet({ nav, onClose }) {
-  const [ok, setOk] = useRtState(false);
-  const erase = () => { onClose(); nav.reset('splash'); nav.toast(`Account closed. Erased on ${rtDue(14)}, ref ${rtRef('ER')}`); };
+  const A = useAbha(), [ok, setOk] = useRtState(false);
+  const erase = () => { if (window.NetSim.offline) { nav.toast('You are offline. Nothing was deleted', 'cloud-slash'); return; } A.consents.forEach((c) => A.revoke(c.id)); onClose(); nav.reset('splash'); nav.toast(`Account closed. Erased on ${rtDue(14)}, ref ${rtRef('ER')}`); };
   return (
     <BottomSheet title="Delete your account?" sub="Erases your vault, medicines, contacts and settings. It can’t be undone." onClose={onClose} foot={<div className="stack s">
       <MButton variant="danger" block disabled={!ok} onClick={erase}>Delete my account</MButton>
@@ -142,7 +143,7 @@ function DeleteAccountSheet({ nav, onClose }) {
           ['clock', 'It closes now and is erased after 14 days. Sign in before then to cancel.'],
           ['archive', 'Kept by law, locked and unused: consultations 3 years, invoices, logs 1 year.'],
           ['link-45deg', 'Your ABHA stays with the NHA. We only unlink it.'],
-          ['share', 'All shares and consents are revoked.'],
+          ['share', 'All shares and consents end.'],
         ]} />
         <MButton variant="secondary" block icon="download" onClick={() => nav.toast('Preparing your data as PDF and FHIR R4', 'download')}>Download my data first</MButton>
         <MCheck on={ok} onChange={setOk} label="I understand this can’t be undone" />
@@ -187,7 +188,7 @@ function ScreenDataRights({ nav, params }) {
           <MRow icon="eye" title="See what we hold" sub="And who received it" onClick={() => setSheet('summary')} />
           <MRow icon="download" title="Download my data" sub="PDF and FHIR R4, within 2 days" onClick={() => ask('Data export', 2)} />
           <MRow icon="pencil" title="Correct or update" sub="Opens your account details" onClick={() => nav.push('account')} />
-          <MRow icon="x-circle" title="Withdraw a consent" sub="Turn off any you have given" onClick={() => nav.push('privacy')} />
+          <MRow icon="x-circle" title="Withdraw a consent" sub="Research, sharing, or all of it" onClick={() => nav.push('privacy')} />
           <MRow icon="person-check" title={nominee ? 'Your nominee' : 'Choose a nominee'} sub={`${nominee ? `${nominee}, acts` : 'Acts'} only if you die or can’t`} onClick={() => setSheet('nominee')} />
           <MRow icon="trash3" title="Erase my data" sub="Closes your account and vault" danger onClick={() => setSheet('erase')} />
         </Slab>
@@ -232,7 +233,7 @@ function ScreenGrievance({ nav }) {
   const todo = <span className="muted">To be added</span>;   // the owner fills these in before launch
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Complaints" />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Make a complaint" />
       <div className="scroll">
         <h2 className="say">Write to us first</h2>
         <p className="muted">Complaining never affects your care.</p>

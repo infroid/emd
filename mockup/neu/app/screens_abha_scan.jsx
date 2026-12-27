@@ -90,7 +90,7 @@ function ScreenAbhaRecords({ nav }) {
   };
   const row = (r) => {
     const title = abhaPlain(r.title), sub = `${r.facility}, ${abhaDay(r.date)}`;
-    return <MRow key={r.id} title={title} sub={sub} onClick={() => (r.go ? nav.push(...r.go) : nav.push('recordDetail', { cat: 'labs', title, sub, status: tr('Fetched', 'प्राप्त'), tone: 'teal' }))} />;
+    return <MRow key={r.id} title={title} sub={sub} onClick={() => (r.go ? nav.push(...r.go) : nav.push('recordDetail', { cat: { OPConsultation: 'notes', Prescription: 'rx', ImmunizationRecord: 'vax', DischargeSummary: 'discharge' }[r.hiType] || (/x-ray/i.test(title) ? 'imaging' : 'labs'), title, sub, status: tr('Fetched', 'प्राप्त'), tone: 'teal' }))} />;
   };
   const fresh = records.filter(r => r.fresh), rest = records.filter(r => !r.fresh);
   return (
@@ -115,9 +115,9 @@ const SCAN_NEARBY = [
 const SCAN_ICON = { Hospital: 'hospital', 'Diagnostic lab': 'clipboard2-pulse', Clinic: 'heart-pulse', 'Govt. health centre': 'building' };
 
 function ScreenAbhaFacilities({ nav }) {
-  const { tr, facilities } = useAbha(), [gone, setGone] = useScanState([]), [sheet, setSheet] = useScanState(null);   // a facility, or 'link'
-  const list = facilities.filter(f => !gone.includes(f.id)), total = list.reduce((n, f) => n + f.records, 0), close = () => setSheet(null);
-  const unlink = (f) => { setGone([...gone, f.id]); close(); nav.toast(tr(`${f.name} unlinked`, `${f.name} हटाया गया`), 'link-45deg'); };
+  const { tr, facilities: list, tweaks, setTweak } = useAbha(), [sheet, setSheet] = useScanState(null);   // a facility, or 'link'
+  const total = list.reduce((n, f) => n + f.records, 0), close = () => setSheet(null);
+  const unlink = (f) => { setTweak('unlinked', [...(tweaks.unlinked || []), f.id]); close(); nav.toast(tr(`${f.name} unlinked`, `${f.name} हटाया गया`), 'link-45deg'); };
   const ask = (f) => { close(); nav.toast(tr(`Link request sent to ${f.name}`, `${f.name} को अनुरोध भेजा`), 'send'); };
   return (
     <>

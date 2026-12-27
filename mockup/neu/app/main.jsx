@@ -126,7 +126,8 @@ window.SCREENS = {
 
 // Deep links for screenshots and for links from docs/plan: ?s=<screen key>&p=<JSON params>&t=dark. `sample` is what a screen shows when it is opened without params
 const deepLink = new URLSearchParams(location.search);
-window.INITIAL_SCREEN = window.SCREENS[deepLink.get('s')] ? deepLink.get('s') : 'splash';
-window.INITIAL_PARAMS = deepLink.get('p') ? JSON.parse(deepLink.get('p')) : window.SCREENS[window.INITIAL_SCREEN].sample || {};
+window.INITIAL_SCREEN = Object.hasOwn(window.SCREENS, deepLink.get('s')) ? deepLink.get('s') : 'splash';
+window.INITIAL_PARAMS = window.SCREENS[window.INITIAL_SCREEN].sample || {};
+try { window.INITIAL_PARAMS = JSON.parse(deepLink.get('p')) || window.INITIAL_PARAMS; } catch (e) { /* a cut link opens the sample */ }
 
 ReactDOM.createRoot(document.getElementById('root')).render(<AbhaProvider><PatientProvider><App /></PatientProvider></AbhaProvider>);

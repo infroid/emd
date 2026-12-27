@@ -3,8 +3,6 @@
 
 const { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } = React;
 
-const NavCtx = React.createContext(null);
-const useNav = () => React.useContext(NavCtx);
 
 // One mounted screen. `state` is live, under (kept for a quick way back), or going (being replaced).
 function ScreenFrame({ entry, cfg, nav, state }) {
@@ -39,7 +37,7 @@ function App() {
 
   useEffect(() => {
     const fit = () => {
-      const phone = window.innerWidth <= 480;
+      const phone = window.innerWidth <= 480 || (matchMedia('(pointer: coarse)').matches && Math.min(window.innerWidth, window.innerHeight) <= 480);
       setBare(phone);
       setScale(phone ? 1 : Math.min((window.innerHeight - 40) / 844, (window.innerWidth - 40) / 390, 1.08));
     };
@@ -62,15 +60,15 @@ function App() {
       const s = stackRef.current, top = s[s.length - 1], ns = next(s);
       if (!ns || ns === s) return;
       move.current = { from: from || touch(), back: over };
-      stackRef.current = ns;
+      stackRef.current = ns; if (ns.length > s.length) top.focus = document.activeElement;
       setGhost(ns[ns.length - 1].id === top.id ? null : { entry: top, over });
       setStack(ns);
     };
     const make = (key, params, extra) => ({ key, params, id: idRef.current++, from: touch(), ...extra });
     return {
+      backTo: (d) => { const s = stackRef.current; if (d < s.length) go(x => x.slice(0, d), { over: true, from: s[d].from }); },
       push: (key, params = {}) => go(s => [...s, make(key, params, { pushed: true })]),
-      sheet: (key, params = {}) => go(s => [...s, make(key, params, { pushed: true })]),
-      pop: () => go(s => (s.length > 1 ? s.slice(0, -1) : s), { over: true, from: stackRef.current[stackRef.current.length - 1].from }),
+      pop: () => go(s => (s.length > 1 ? s.slice(0, -1) : [make(/^dx/.test(s[0].key) ? 'dxToday' : 'home', {})]), { over: true, from: stackRef.current[stackRef.current.length - 1].from }),
       popTo: (key) => {
         const s = stackRef.current, i = s.map(e => e.key).lastIndexOf(key);
         if (i >= 0 && i < s.length - 1) go(x => x.slice(0, i + 1), { over: true, from: s[i + 1].from });
@@ -89,6 +87,19 @@ function App() {
     };
   }, [showToast, theme]);
 
+  // the Back button of the phone: one history entry for each page above the first
+  const depth = useRef(1);
+  useEffect(() => {
+    const n = stack.length - depth.current; depth.current = stack.length;
+    if (n < 0) history.go(n);
+    for (let i = n; i > 0; i--) history.pushState({ d: stack.length - i + 1 }, '');
+  }, [stack.length]);
+  useEffect(() => {
+    const f = (e) => { depth.current = (e.state && e.state.d) || 1; nav.backTo(depth.current); };
+    window.addEventListener('popstate', f);
+    return () => window.removeEventListener('popstate', f);
+  }, [nav]);
+
   const SCREENS = window.SCREENS || {};
   const top = stack[stack.length - 1];
   const cfg = SCREENS[top.key] || {};
@@ -98,24 +109,23 @@ function App() {
     const v = view.current, find = (id) => v.querySelector(`[data-eid="${id}"]`), enter = find(top.id), m = move.current;
     if (!m) { Relief.rise(enter, { stage: v, from: { x: v.offsetWidth / 2, y: v.offsetHeight * .4 } }); return; }
     const leave = ghost && find(ghost.entry.id);
-    if (enter && (document.activeElement === document.body || (leave && leave.contains(document.activeElement)))) enter.focus({ preventScroll: true });
+    if (enter && (document.activeElement === document.body || (leave && leave.contains(document.activeElement)))) (m.back && top.focus && top.focus.isConnected && enter.contains(top.focus) ? top.focus : enter).focus({ preventScroll: true });
     Relief.wave({ stage: v, enter, leave, from: m.from, back: m.back, done: () => setGhost(g => (g === ghost ? null : g)) });
   }, [top.id]);
 
-  // keep the screen below mounted, so going back finds it as it was left
-  const below = stack.length > 1 && top.pushed ? stack[stack.length - 2] : null;
+  // keep the screens below mounted, so going back finds each as it was left
   const layers = [];
-  if (below && !(ghost && ghost.entry.id === below.id)) layers.push([below, 'under']);
+  stack.slice(0, -1).forEach(e => { if (!(ghost && ghost.entry.id === e.id)) layers.push([e, 'under']); });
   if (ghost && !ghost.over) layers.push([ghost.entry, 'going']);
   layers.push([top, 'live']);
   if (ghost && ghost.over) layers.push([ghost.entry, 'going over']);
 
   const tabs = cfg.tabSet === 'clinic' ? window.CLINIC_TABS : undefined;
   return (
-    <NavCtx.Provider value={nav}>
+    <>
       {!bare && (
         <div className="stage-controls">
-          <button className="stage-btn" aria-pressed={!/^(dx|wa|px)/.test(top.key)} onClick={() => nav.reset('home')}><i className="bi bi-person-heart" /> Patient</button>
+          <button className="stage-btn" aria-pressed={!/^(dx|wa|px)/.test(top.key)} onClick={() => nav.reset('home')}><I name="person-heart" /> Patient</button>
           <button className="stage-btn" aria-pressed={/^(dx|px)/.test(top.key)} onClick={() => nav.reset('dxToday')}><i className="bi bi-clipboard2-pulse" /> Clinic</button>
           <button className="stage-btn" aria-pressed={/^wa/.test(top.key)} onClick={() => nav.reset('waBook')}><i className="bi bi-chat-dots" /> WhatsApp</button>
           <span className="stage-gap" />
@@ -125,7 +135,7 @@ function App() {
           <button className="stage-btn" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
             <i className={`bi bi-${theme === 'light' ? 'moon-stars' : 'sun'}`} /> {theme === 'light' ? 'Dark' : 'Light'}
           </button>
-          <button className="stage-btn" onClick={() => nav.reset('splash')}><i className="bi bi-arrow-counterclockwise" /> Restart</button>
+          <button className="stage-btn" onClick={() => location.assign(location.pathname)}><i className="bi bi-arrow-counterclockwise" /> Restart</button>
         </div>
       )}
 
@@ -145,18 +155,16 @@ function App() {
 
               <TabBar key={cfg.tabSet || 'patient'} active={cfg.tab} sunk={!cfg.tabs} tabs={tabs} onTab={(t) => nav.tab(t)} />
 
-              {toast && (
-                <div className="toast-slot">
+              <div className="toast-slot">{toast && (
                   <MToast key={toast.id} icon={toast.icon}>{toast.msg}{toast.action && <button className="act" onClick={() => { const a = toast.action; setToast(null); nav.push(...a.go); }}>{toast.action.label}</button>}</MToast>
-                </div>
-              )}
+              )}</div>
               <div className="home-indicator" />
             </div>
           </div>
         </div>
       </main>
-    </NavCtx.Provider>
+    </>
   );
 }
 
-Object.assign(window, { useNav, App });
+Object.assign(window, { App });

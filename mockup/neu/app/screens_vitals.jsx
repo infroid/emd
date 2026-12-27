@@ -5,7 +5,7 @@ const { useState, useRef, useEffect } = React;
 // Log a reading. Without a metric it first asks which one
 function LogSheet({ metric, onClose, nav }) {
   const { VITALS, vitalNow, logVital } = window.DB;
-  const [key, setKey] = useState(metric), [top, setTop] = useState(''), [low, setLow] = useState('');
+  const [key, setKey] = useState(metric), [top, setTop] = useState(''), [low, setLow] = useState(''), [tried, setTried] = useState(false);
   const first = useRef(null);
   useEffect(() => { if (key && first.current) first.current.focus(); }, [key]);
   if (!key) {
@@ -17,13 +17,13 @@ function LogSheet({ metric, onClose, nav }) {
   }
   const v = vitalNow(key), bp = key === 'bp', num = (s) => parseFloat(s) > 0, ready = num(top) && (!bp || num(low));
   const save = () => {
-    if (!ready) return;
+    if (!ready) { setTried(true); return; }
     logVital(key, parseFloat(top), bp ? parseFloat(low) : undefined);
     onClose(); nav.toast(`${v.name} saved`);
   };
-  const input = (label, value, set, ref) => <MField label={label} innerRef={ref} type="number" inputMode="decimal" value={value} onChange={e => set(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); save(); } }} />;
+  const input = (label, value, set, ref) => <MField label={label} innerRef={ref} type="number" inputMode="decimal" value={value} error={tried && !num(value) ? 'Enter a number' : undefined} onChange={e => set(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); save(); } }} />;
   return (
-    <BottomSheet title={v.name} sub={`Last was ${v.current} ${v.unit}`} onClose={onClose} foot={<MButton block onClick={save} disabled={!ready}>Save</MButton>}>
+    <BottomSheet title={v.name} sub={`Last was ${v.current} ${v.unit}`} onClose={onClose} foot={<MButton block onClick={save}>Save</MButton>}>
       {bp ? <div className="two">{input('Top number', top, setTop, first)}{input('Bottom number', low, setLow)}</div> : input(`Reading in ${v.unit}`, top, setTop, first)}
     </BottomSheet>
   );
@@ -52,7 +52,7 @@ function ScreenVitalDetail({ nav, params }) {
 
         <SectionLabel action={organ && 'Body map'} onAction={() => nav.push('organ', { key: organ })}>Readings</SectionLabel>
         <Slab><KV rows={v.readings.slice(0, 4).map(([value, when]) => [when.replace(' · ', ', '), value])} /></Slab>
-        {(key === 'glucose' || key === 'weight') && <><div className="gap-m" /><Slab><MRow icon="egg-fried" title="Meal plan" sub="1,820 kcal a day, for diabetes" onClick={() => nav.sheet('dietSheet')} /></Slab></>}
+        {(key === 'glucose' || key === 'weight') && <><div className="gap-m" /><Slab><MRow icon="egg-fried" title="Meal plan" sub="1,820 kcal a day, for diabetes" onClick={() => nav.push('dietSheet')} /></Slab></>}
       </div>
       <Foot><MButton block onClick={() => setLog(true)}>Log a reading</MButton></Foot>
       {log && <LogSheet nav={nav} metric={key} onClose={() => setLog(false)} />}
@@ -63,7 +63,7 @@ function ScreenVitalDetail({ nav, params }) {
 function ScreenVitals({ nav }) {
   const { VITALS, vitalNow } = window.DB, [log, setLog] = useState(false);
   const all = Object.keys(VITALS).map(vitalNow), off = all.filter(v => v.off), hero = off[0], open = (v) => nav.push('vitalDetail', { metric: v.key });
-  const row = (v) => <MRow key={v.key} icon={v.icon} title={v.name} sub={v.words || undefined} tone="warn" value={v.current} unit={v.unit} onClick={() => open(v)} />;
+  const row = (v) => <MRow key={v.key} icon={v.icon} title={v.name} sub={v.words || (v.band ? 'In your target' : `Goal ${v.target}`)} tone={v.words ? 'warn' : ''} value={v.current} unit={v.unit} onClick={() => open(v)} />;
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Vitals" trailing={<MIconBtn icon="plus-lg" ariaLabel="Log a reading" onClick={() => setLog(true)} />} />
@@ -75,7 +75,7 @@ function ScreenVitals({ nav }) {
             <span className="small muted">Your target is {hero.target}</span>
           </button>
         )}
-        <SectionLabel>{hero ? 'In your target' : 'All in your target'}</SectionLabel>
+        <SectionLabel>{hero ? 'Your other readings' : 'Your readings'}</SectionLabel>
         <Slab>{all.filter(v => v !== hero).map(row)}</Slab>
       </div>
       {log && <LogSheet nav={nav} onClose={() => setLog(false)} />}

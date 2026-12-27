@@ -26,7 +26,7 @@ function ScreenEhr({ nav }) {
           <SectionLabel action="All" onAction={() => nav.push('activity')}>New</SectionLabel>
           <Slab>
             <MRow icon="file-earmark-text" title={lipid.title} sub={sum.state === 'normal' ? lipid.lab : sum.long} tone={sum.state === 'normal' ? '' : 'warn'} onClick={() => nav.push('labDetail', { id: 'lipid' })} />
-            <MRow icon="share" title="Shared with Dr. Rao" sub="Ends in 7 days" onClick={() => nav.push('accessLog')} />
+            <MRow icon="share" title="Shared with Dr. Rao" sub="Ends in 7 days" onClick={() => nav.push('abhaConsent', { tab: 'active' })} />
           </Slab>
           <SectionLabel>More</SectionLabel>
           <Slab>
@@ -88,20 +88,20 @@ function ScreenLabDetail({ nav, params }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={lab.title} sub={`${lab.lab}, ${lab.date}`} trailing={<MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setMenu(true)} />} />
       {menu && <MMenu onClose={() => setMenu(false)} items={[
         { icon: 'download', label: 'Download PDF', onClick: () => nav.toast('PDF saved', 'download') },
-        { icon: 'stethoscope', label: 'Talk to a heart doctor', onClick: () => nav.push('specialtyDocs', { spec: 'Cardiology' }) },
+        { icon: 'stethoscope', label: lab.ask ? 'Talk to a doctor' : 'Talk to a heart doctor', onClick: () => nav.push('specialtyDocs', { spec: lab.ask || 'Cardiology' }) },
       ]} />}
       <div className="scroll">
-        <h2 className="say">{sum.flagged.length ? `${sum.flagged.length} of ${lab.values.length} needs a look` : sum.long}</h2>
+        <h2 className="say">{sum.flagged.length ? (lab.values.length === 1 ? 'This one needs a look' : `${sum.flagged.length} of ${lab.values.length} needs a look`) : sum.long}</h2>
         <p className="muted">{sum.top ? `${sum.top.name}, ${(sum.top.flag || 'not reviewed').toLowerCase()}. Ask your doctor what it means for you.` : 'Reviewed by Dr. A. Rao.'}</p>
         <div className="gap-l" />
         <Slab>
           {sorted.map(v => {
-            const [mn, mx, lo, hi] = v.scale || [0, parseFloat(v.val) * 2, 0, parseFloat(v.val) * 2], st = clinicalState(v.flag);
+            const [mn, mx, lo, hi] = v.scale || [0, parseFloat(v.val) * 2, 0, parseFloat(v.val) * 2], st = clinicalState(v.flag), n = parseFloat(v.val);
             return (
               <div className="lab" key={v.name}>
                 <div className="spread"><span className="t">{v.name}</span><span className={`v ${st === 'abnormal' ? 'bad' : flagged(v) ? 'warn' : ''}`}>{v.val}{v.unit && <small>{v.unit}</small>}</span></div>
-                <Range small value={parseFloat(v.val)} min={mn} max={mx} lo={lo} hi={hi} label={`${v.val} ${v.unit}, ${v.flag}. ${v.ref}`} />
-                <span className="small muted">{v.ref.replace('Optimal: < ', 'Target below ').replace('Optimal: > ', 'Target above ')}</span>
+                {!isNaN(n) && <Range small value={n} min={mn} max={mx} lo={lo} hi={hi} label={`${v.val} ${v.unit}, ${v.flag}. ${v.ref}`} />}
+                <span className="small muted">{v.ref.replace('Optimal: < ', 'Target below ').replace('Optimal: > ', 'Target above ').replace('Optimal: ', 'Target ')}</span>
               </div>
             );
           })}
@@ -113,18 +113,18 @@ function ScreenLabDetail({ nav, params }) {
 }
 
 function ScreenShare({ nav, params }) {
-  const { DOCTORS } = window.DB, [pick, setPick] = useState('rao'), [expiry, setExpiry] = useState('7 days');
+  const A = useAbha(), { DOCTORS } = window.DB, [pick, setPick] = useState('rao'), [expiry, setExpiry] = useState('7 days');
   const doc = DOCTORS.find(d => d.id === pick) || DOCTORS[0], what = params.what || 'Lipid Panel';
   const share = () => {
     if (window.NetSim.offline) { nav.toast('You are offline. Nothing was shared', 'cloud-slash'); return; }
-    nav.pop(); nav.toast(`${doc.name} can see it for ${expiry}`, 'share', { label: 'View', go: ['accessLog'] });
+    A.share(doc, '10 Jun 2026', expiry); nav.pop(); nav.toast(`${doc.name} can see it for ${expiry}`, 'share', { label: 'View', go: ['abhaConsent', { tab: 'active' }] });
   };
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={`Share ${what}`} />
       <div className="scroll">
         <SectionLabel>With</SectionLabel>
-        <Slab>{DOCTORS.slice(0, 3).map(d => <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={d.spec} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
+        <Slab choice="Share with">{DOCTORS.slice(0, 3).map(d => <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={d.spec} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
         <SectionLabel>For</SectionLabel>
         <MSeg label="Access ends after" options={['24 hours', '7 days', '30 days']} value={expiry} onChange={setExpiry} />
         <p className="small muted gap-t">{doc.name} can view it, not download or change it. You can stop sharing any time, but not undo what was already seen.</p>

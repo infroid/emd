@@ -112,8 +112,8 @@ const saLeft = (d, now) => {
   const ms = Math.max(0, d - (now || window.DB.now().getTime()));
   if (ms <= 0) return null;
   const s = Math.floor(ms / 1000);
-  const p = (n) => String(n).padStart(2, '0');
-  return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
+  const h = Math.floor(s / 3600), m = Math.ceil(s / 60);
+  return h ? `${h} ${h === 1 ? 'hour' : 'hours'}` : `${m} ${m === 1 ? 'minute' : 'minutes'}`;
 };
 // One second-resolution clock per mounted view. Ticks while mounted, re-reads
 // window.DB.now().getTime() on resume/visibility so backgrounding can't stall it, and clears
@@ -208,7 +208,7 @@ function ScreenEmergencyAuth({ nav }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Emergency consent" />
       <div className="scroll">
         <div className="stack num">
-          {left ? <Big label={`Active for ${c.patient}`} tone="bad" value={left} unit="left" /> : <h2 className="say">Emergency consent has ended</h2>}
+          {left ? <Big label={`Active for ${c.patient}`} tone="bad" value={left.split(' ')[0]} unit={`${left.split(' ')[1]} left`} /> : <h2 className="say">Emergency consent has ended</h2>}
           {left && <Track value={ends - now} max={ends - c.activated} label={`${left} left`} />}
           <p className="small muted">{left ? 'Ends' : 'Ended'} {saStamp(ends)}</p>
         </div>
@@ -250,14 +250,14 @@ function ScreenClaims({ nav }) {
   const begin = (go) => () => { setStart(false); go(); };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Claims" />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Claims" trailing={mine.length > 0 && <MIconBtn icon="plus-lg" ariaLabel="Start a claim" onClick={() => setStart(true)} />} />
       <div className="scroll">
         <h2 className="say">{mine.length ? `${mine.length} ${mine.length === 1 ? 'claim needs' : 'claims need'} you` : 'Nothing needed from you'}</h2>
         <p className="muted">₹{total.toLocaleString('en-IN')} claimed this year</p>
         <div className="gap-l" />
         <Slab>{[...mine, ...CLAIMS.filter(c => !claimNeedsYou(c))].map(c => <MRow key={c.id} title={claimName(c)} sub={c.status} tone={claimNeedsYou(c) ? 'bad' : ''} value={c.amount} onClick={() => setOpen(c)} />)}</Slab>
       </div>
-      <Foot><MButton block onClick={() => setStart(true)}>Start a claim</MButton></Foot>
+      <Foot>{mine.length ? <MButton block onClick={() => setOpen(mine[0])}>See what is missing</MButton> : <MButton block onClick={() => setStart(true)}>Start a claim</MButton>}</Foot>
       {open && <ClaimSheet c={open} nav={nav} onClose={() => setOpen(null)} />}
       {start && (
         <BottomSheet title="Have you paid already?" sub="We fill in what your records hold" onClose={() => setStart(false)}>

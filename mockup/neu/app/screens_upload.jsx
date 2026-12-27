@@ -81,7 +81,7 @@ function UpReview({ nav, meta, fields, setFields, cat, setCat, onSave }) {
       )}
       {sheet === 'cat' && (
         <BottomSheet title="Save under" sub="This never changes the document" onClose={close}>
-          {FILE_CATS.map(c => <MRow key={c} title={c} sub={c === FILE_CATS[0] ? 'Suggested' : undefined} picked={c === cat} onClick={() => { setCat(c); close(); }} />)}
+          <div role="radiogroup" aria-label="Save under">{FILE_CATS.map(c => <MRow key={c} title={c} sub={c === FILE_CATS[0] ? 'Suggested' : undefined} picked={c === cat} onClick={() => { setCat(c); close(); }} />)}</div>
         </BottomSheet>
       )}
       {look && (

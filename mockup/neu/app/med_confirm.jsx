@@ -4,7 +4,7 @@
 // never assumed equivalent: a different strength, form or device, or no approval record, blocks it.
 // Loaded after patient.jsx, before the medication screens.
 
-const { useState: useMcState, useRef: useMcRef } = React;
+const { useState: useMcState, useRef: useMcRef, useEffect: useMcEffect } = React;
 
 // Prescription facts for a dose row / medication, from DB.RX_ADMIN.
 function medAdmin(rx) {
@@ -38,7 +38,9 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
   const patient = (P && P.active) || { name: (window.DB.USER || {}).name, rel: 'My vault', self: true };
   const a = medAdmin(rx);
   const [actual, setActual] = useMcState(nowHHMM);
-  const doneRef = useMcRef(false);
+  const last = window.DB.DOSES.filter(x => x.id === rx.id).pop();
+  const doneRef = useMcRef(false), timer = useMcRef(0);
+  useMcEffect(() => () => clearTimeout(timer.current), []);
 
   const isSub = kind === 'substitution';
   const eq = isSub && window.DB.genericEquiv ? window.DB.genericEquiv(rx.id) : null;
@@ -70,7 +72,7 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
     if (blocked || doneRef.current || saving) return;
     if (window.NetSim && window.NetSim.offline) { setCErr(true); return; }
     setCErr(false); setSaving(true);
-    setTimeout(() => {
+    timer.current = setTimeout(() => {
       if (doneRef.current) return;
       doneRef.current = true;
       onConfirm && onConfirm({ actual, amount: a.amount, amountUnit: a.amountUnit });
@@ -102,10 +104,11 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
           <KV rows={[
             ['Amount', ...seen(!missingAmount && `${a.amount} ${a.amountUnit}`)],
             ['Strength', ...seen([a.strength, a.form].filter(Boolean).join(', '))],
-            ['Route', ...seen(a.route)],
+            ['How', ...seen(a.route === 'Oral' ? 'By mouth' : a.route)],
             a.device && ['Device', a.device],
             ['Due', ...seen(scheduledAt)],
           ]} />
+          {last && <MBanner tone="warn">You logged this at {last.at} today.</MBanner>}
           <MField label="Taken at" type="time" value={actual} onChange={e => setActual(e.target.value)} />
         </>}
         {blocked && <MBanner tone="warn" title={isSub ? 'This needs your prescriber' : 'This dose can\u2019t be logged yet'}>{reason}</MBanner>}

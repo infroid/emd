@@ -130,7 +130,7 @@ function ScreenOrgan({ nav, params }) {
   const openRecord = (r) => {
     if (r.toLowerCase().includes('lipid')) return nav.push('labDetail', { id: 'lipid' });
     const [title, date] = r.split(' · ');
-    nav.push('recordDetail', { cat: 'labs', title, sub: `${o.label} · ${date || 'on file'}`, status: 'Reviewed' });
+    nav.push('recordDetail', { title, sub: `${o.label} · ${date || 'on file'}`, status: 'Reviewed' });
   };
   const toggleTrack = () => { setTrack(!track); nav.toast(track ? `Stopped tracking ${o.label.toLowerCase()}` : `Tracking ${o.label.toLowerCase()}`, 'bell'); };
   return (
@@ -143,7 +143,7 @@ function ScreenOrgan({ nav, params }) {
       <div className="scroll">
         <Dial size={240} value={o.score} tone={watch ? 'watch' : 'done'} label={`${o.label}, function and fitness score ${o.score} of 100. ${orState(o)}`}>
           <Obj src={o.obj} size={56} />
-          <span className="n">{o.score}</span><span className="s">of 100</span>
+          <span className="n">{o.score}</span><span className="s">score of 100</span>
         </Dial>
         <p className="center gap-t">{watch && <span className="warn strong">{orState(o)}<br /></span>}<span className="muted">{orPlain(o.note)}</span></p>
         <div className="gap-l" />
