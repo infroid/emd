@@ -1,158 +1,188 @@
-// EaseMyDisease landing — theme, drawer, scroll reveal, header/back-to-top, and
-// the animated feature "demos" (tap-driven, looping micro-interactions).
+/* EaseMyDisease landing page: theme, menu, sections that swell out of the sheet,
+   the bead on the groove, and phones that change screens with the same ridge as the app. */
 (function () {
-  var root = document.documentElement;
+  'use strict';
+  var root = document.documentElement, $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var RUN = 'cubic-bezier(.36, .12, .3, 1)', WAVE = 760;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
-  /* ---- Theme: respect saved choice, else system preference ---- */
-  var saved = null;
-  try { saved = localStorage.getItem('emd-theme'); } catch (e) {}
-  if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
-  if (saved) root.setAttribute('data-bs-theme', saved);
-  function toggleTheme() {
+  /* ---- theme: the new sheet runs out from the switch ---- */
+  var themeBtn = $('#themeBtn'), themeColor = $('meta[name="theme-color"]');
+  function paintTheme() {
+    var dark = root.getAttribute('data-bs-theme') === 'dark';
+    themeBtn.setAttribute('aria-checked', dark);
+    themeColor.content = dark ? '#2A2835' : '#E7E6EF';
+  }
+  paintTheme();
+  themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-bs-theme', next);
-    try { localStorage.setItem('emd-theme', next); } catch (e) {}
+    var set = function () {
+      root.setAttribute('data-bs-theme', next); paintTheme();
+      /* screens on view come in two versions: give the other one a moment to arrive */
+      var pics = $$('.shot.on .on-' + next).filter(function (i) { var r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+      pics.forEach(function (i) { i.loading = 'eager'; });
+      return Promise.race([Promise.all(pics.map(function (i) { return i.decode().catch(function () {}); })), new Promise(function (ok) { setTimeout(ok, 700); })]);
+    };
+    try { localStorage.setItem('emd-theme', next); } catch (e) { /* private mode: the choice lasts for this visit */ }
+    if (!document.startViewTransition || calm.matches) { set(); return; }
+    var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(set).ready.then(function () {
+      root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 900, easing: RUN, pseudoElement: '::view-transition-new(root)' });
+    }, function () { /* the theme is already set */ });
+  });
+
+  /* ---- small-screen menu ---- */
+  var drawer = $('#drawer'), menuBtn = $('#menuBtn');
+  function menu(open) {
+    if (drawer.hidden === !open) return;
+    drawer.hidden = !open; menuBtn.setAttribute('aria-expanded', open);
+    root.style.overflow = open ? 'hidden' : '';
+    $$('main, footer, .bar').forEach(function (el) { el.inert = open; });
+    if (open && !calm.matches) drawer.animate([{ '--lift': 0, clipPath: 'circle(0 at calc(100% - 44px) 44px)' }, { '--lift': 1, clipPath: 'circle(150% at calc(100% - 44px) 44px)' }], { duration: 620, easing: RUN });
+    (open ? $('#drawerClose') : menuBtn).focus();
   }
-  var tb = document.getElementById('themeBtn');
-  if (tb) tb.addEventListener('click', toggleTheme);
+  menuBtn.addEventListener('click', function () { menu(true); });
+  $('#drawerClose').addEventListener('click', function () { menu(false); });
+  $$('a', drawer).forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+  matchMedia('(min-width: 1181px)').addEventListener('change', function () { menu(false); });
 
-  /* ---- Mobile drawer ---- */
-  var drawer = document.getElementById('drawer');
-  var menuBtn = document.getElementById('menuBtn');
-  var drawerClose = document.getElementById('drawerClose');
-  function openDrawer() { if (drawer) { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true'); } }
-  function closeDrawer() { if (drawer) { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false'); } }
-  if (menuBtn) menuBtn.addEventListener('click', openDrawer);
-  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
-  if (drawer) drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
-
-  /* ---- Sticky header shadow + back-to-top ---- */
-  var header = document.getElementById('siteHeader');
-  var toTop = document.getElementById('toTop');
-  function onScroll() {
-    var y = window.scrollY || window.pageYOffset;
-    if (header) header.classList.toggle('scrolled', y > 8);
-    if (toTop) toTop.classList.toggle('show', y > 600);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-  /* ---- Scroll reveal ---- */
-  var els = document.querySelectorAll('.reveal');
+  /* ---- parts rise out of the sheet when they come into view ---- */
+  var rises = $$('.rise');
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (el) { io.observe(el); });
-  } else { els.forEach(function (el) { el.classList.add('in'); }); }
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+    rises.forEach(function (el) { seen.observe(el); });
+  } else rises.forEach(function (el) { el.classList.add('in'); });
 
-  /* =========================================================================
-     ANIMATED DEMOS — each [data-demo] phone runs a looping, tap-driven script.
-     Coordinates in `point` are % of the phone screen (x, y).
-     ========================================================================= */
-  var TIMELINES = {
-    // Hero dashboard: a finger hops across the quick-action tiles.
-    dash: { loop: 5600, steps: [
-      { at: 400, point: [15, 47] }, { at: 950, down: true }, { at: 1150, up: true },
-      { at: 1700, point: [38, 47] }, { at: 2150, down: true }, { at: 2350, up: true },
-      { at: 2900, point: [62, 47] }, { at: 3350, down: true }, { at: 3550, up: true },
-      { at: 4100, point: [85, 47] }, { at: 4550, down: true }, { at: 4750, up: true },
-      { at: 5200, hide: true }
-    ] },
-    // SOS: press & hold the button -> ring fills -> dispatched screen.
-    sos: { loop: 7200, steps: [
-      { at: 500, point: [50, 41] },
-      { at: 1100, down: true, hold: true },
-      { at: 3000, up: true },
-      { at: 3150, frame: 1, hold: false, hide: true }
-    ] },
-    // Body map: tap heart -> heart detail; tap brain -> brain detail.
-    body: { loop: 6400, steps: [
-      { at: 500, frame: 0, point: [54, 31] }, { at: 1050, down: true }, { at: 1250, up: true },
-      { at: 3100, point: [50, 17] }, { at: 3550, down: true, frame: 1 }, { at: 3750, up: true },
-      { at: 5900, hide: true }
-    ] },
-    // Vault: tap "Scan with camera" -> OCR progress -> filed.
-    vault: { loop: 7400, steps: [
-      { at: 500, frame: 0, point: [50, 32] },
-      { at: 1100, down: true }, { at: 1300, up: true, frame: 1, hide: true },
-      { at: 3300, frame: 2 },
-      { at: 7000, hide: true }
-    ] },
-    // Doctors: profile -> book -> booking -> confirm -> booked.
-    doctors: { loop: 9200, steps: [
-      { at: 600, frame: 0, point: [50, 87] },
-      { at: 1150, down: true }, { at: 1350, up: true, frame: 1 },
-      { at: 2900, point: [50, 90] },
-      { at: 3450, down: true }, { at: 3650, up: true, frame: 2, hide: true },
-      { at: 8600, hide: true }
-    ] },
-    // Meds: tap "Refill" -> request confirmed toast.
-    meds: { loop: 5600, steps: [
-      { at: 600, frame: 0, point: [85, 55] },
-      { at: 1150, down: true }, { at: 1350, up: true, frame: 1, hide: true },
-      { at: 5200, hide: true }
-    ] },
-    // Security: flip "Usage analytics" on, then "Anonymous research" off.
-    security: { loop: 6400, steps: [
-      { at: 600, point: [86, 70] }, { at: 1150, down: true }, { at: 1350, up: true, cls: { sel: '.sw-usage', add: ['on'] } },
-      { at: 3000, point: [86, 58] }, { at: 3550, down: true }, { at: 3750, up: true, cls: { sel: '.sw-research', remove: ['on'] } },
-      { at: 6000, hide: true }
-    ] }
-  };
+  /* ---- a phone changes screens: a ridge runs out from the finger ---- */
+  function ridge(glass, x, y, R) {
+    var el = document.createElement('div');
+    el.className = 'ridge';
+    el.style.cssText = 'left:' + (x - R) + 'px;top:' + (y - R) + 'px;width:' + 2 * R + 'px;height:' + 2 * R + 'px';
+    glass.appendChild(el);
+    el.animate([{ transform: 'scale(.03)', opacity: 1 }, { opacity: 1, offset: .6 }, { transform: 'scale(1)', opacity: 0 }], { duration: WAVE, easing: RUN }).onfinish = function () { el.remove(); };
+  }
+  function Phone(glass) {
+    var shots = $$('.shot', glass), at = 0, busy = null;
+    shots.forEach(function (s, i) { s.setAttribute('aria-hidden', i !== 0); });
+    function show(i, px, py) {
+      if (i === at) return;
+      if (busy) busy.finish();
+      var from = shots[at], to = shots[i], w = glass.clientWidth, h = glass.clientHeight, x = w * px / 100, y = h * py / 100;
+      at = i; from.setAttribute('aria-hidden', true); to.setAttribute('aria-hidden', false);
+      var land = function () { busy = null; from.classList.remove('on'); to.classList.remove('next'); to.classList.add('on'); };
+      if (calm.matches || px == null) { land(); return; }
+      var R = Math.max(Math.hypot(x, y), Math.hypot(w - x, y), Math.hypot(x, h - y), Math.hypot(w - x, h - y)) + 30;
+      to.classList.add('next');
+      ridge(glass, x, y, R);
+      busy = to.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + R + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: WAVE, easing: RUN });
+      busy.onfinish = land;
+    }
+    return { show: show, count: shots.length, now: function () { return at; }, name: function () { return shots[at].dataset.shot; } };
+  }
 
-  function initDemos() {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('[data-demo]').forEach(function (phone) {
-      var tl = TIMELINES[phone.getAttribute('data-demo')];
-      if (!tl) return;
-      var tap = phone.querySelector('.tap');
-      var frames = phone.querySelectorAll('.frame');
-      var timers = [], dirty = [], playing = false;
+  /* ---- demos: each plays once when it comes into view, then again on request ---- */
+  $$('.demo').forEach(function (fig) {
+    var glass = $('.glass', fig), phone = Phone(glass), key = $('.demo-key', fig), icon = key && $('i', key), timers = [], playing = false;
+    var taps = fig.dataset.taps.split('|').map(function (t) { var p = t.split(','); return { x: +p[0], y: +p[1], hold: p[2] === 'hold' }; });
+    var dimple = document.createElement('span'); dimple.className = 'dimple'; dimple.setAttribute('aria-hidden', 'true'); glass.appendChild(dimple);
+    var later = function (ms, f) { timers.push(setTimeout(f, ms)); };
+    function mark(on) { playing = on; if (icon) icon.className = 'bi bi-' + (on ? 'stop-fill' : 'play-fill'); }
+    function stop() { timers.forEach(clearTimeout); timers = []; dimple.classList.remove('on'); if (playing) mark(false); }
+    function press(t, then, ms) {
+      dimple.style.left = t.x + '%'; dimple.style.top = t.y + '%'; dimple.classList.add('on');
+      later(ms || 320, function () { dimple.classList.remove('on'); then(); });
+    }
+    function play() {
+      stop(); mark(true); phone.show(0, 50, 50);
+      $$('img', glass).forEach(function (i) { if (i.offsetWidth) i.loading = 'eager'; });
+      var ms = 900;
+      if (taps[0].hold) {
+        later(ms, function () { phone.show(1); press(taps[0], function () { phone.show(2, taps[0].x, taps[0].y); ringOut(); }, 2400); });
+        ms += 2400 + 3400;
+      } else taps.forEach(function (t, i) { later(ms, function () { press(t, function () { phone.show(i + 1, t.x, t.y); }); }); ms += 2900; });
+      later(ms, function () { phone.show(0, 50, 97); mark(false); });
+    }
+    if (key) key.addEventListener('click', function () { if (playing) { stop(); phone.show(0, 50, 97); } else play(); });
 
-      function setFrame(n) { frames.forEach(function (f, i) { f.classList.toggle('active', i === n); }); }
-      function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-      function reset() {
-        clearTimers();
-        while (dirty.length) { (dirty.pop())(); }
-        if (tap) { tap.classList.remove('show', 'down', 'ping'); tap.style.left = '50%'; tap.style.top = '50%'; }
-        phone.classList.remove('holding');
-        setFrame(0);
-      }
-      function apply(s) {
-        if (s.frame != null) setFrame(s.frame);
-        if (s.point && tap) { tap.classList.add('show'); tap.style.left = s.point[0] + '%'; tap.style.top = s.point[1] + '%'; }
-        if (s.down && tap) { tap.classList.add('down'); tap.classList.remove('ping'); void tap.offsetWidth; tap.classList.add('ping'); }
-        if (s.up && tap) tap.classList.remove('down');
-        if (s.hide && tap) tap.classList.remove('show');
-        if (s.hold != null) phone.classList.toggle('holding', s.hold);
-        if (s.cls) {
-          var el = phone.querySelector(s.cls.sel);
-          if (el) {
-            var add = s.cls.add || [], rem = s.cls.remove || [];
-            add.forEach(function (c) { el.classList.add(c); });
-            rem.forEach(function (c) { el.classList.remove(c); });
-            dirty.push(function () { add.forEach(function (c) { el.classList.remove(c); }); rem.forEach(function (c) { el.classList.add(c); }); });
-          }
-        }
-      }
-      function cycle() {
-        reset();
-        tl.steps.forEach(function (s) { timers.push(setTimeout(function () { apply(s); }, s.at)); });
-        timers.push(setTimeout(cycle, tl.loop));
-      }
-      function play() { if (!playing) { playing = true; cycle(); } }
-      function stop() { playing = false; clearTimers(); }
+    /* the SOS button on the phone can really be held; nothing is sent */
+    var hit = $('.sos-hit', fig), held = null;
+    if (hit) {
+      var down = function (e) { if (e.type === 'keydown' && (e.repeat || (e.key !== ' ' && e.key !== 'Enter'))) return; if (e.type === 'keydown') e.preventDefault(); if (phone.now() === 2) return; stop(); phone.show(1); held = setTimeout(function () { held = null; phone.show(2, taps[0].x, taps[0].y); ringOut(); hit.setAttribute('aria-label', 'Demo: the request screen is showing. Nothing was sent.'); later(6000, function () { phone.show(0, 50, 97); }); }, 3000); };
+      var up = function () { if (held) { clearTimeout(held); held = null; phone.show(0); } };
+      hit.addEventListener('pointerdown', down); hit.addEventListener('keydown', down);
+      ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(function (n) { hit.addEventListener(n, up); });
+      hit.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    }
+    if (!calm.matches && 'IntersectionObserver' in window) {
+      var first = true;
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { if (first) { first = false; play(); } } else if (playing) { stop(); phone.show(0); }
+      }, { threshold: .55 }).observe($('.phone', fig));
+    }
+  });
 
-      if (reduce) { setFrame(0); return; }
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) play(); else stop(); });
-        }, { threshold: 0.3 }).observe(phone);
-      } else { play(); }
+  /* ---- the hero dish: rings rise one after another, like a call going out ---- */
+  var rings = $$('.rings i').reverse();
+  function ringOut() {
+    if (calm.matches) return;
+    rings.forEach(function (r, i) {
+      var up = +getComputedStyle(r).getPropertyValue('--up'), dent = +getComputedStyle(r).getPropertyValue('--dent');
+      r.animate([{ '--up': up, '--dent': dent }, { '--up': up ? 1.9 : .7, '--dent': dent ? .1 : 0, offset: .35 }, { '--up': up, '--dent': dent }], { duration: 900, delay: i * 170, easing: 'ease-in-out' });
     });
   }
-  initDemos();
+  setTimeout(ringOut, 1100);
+
+  /* ---- header: a well rolls to the section on screen; the bead rolls down the groove ---- */
+  var track = $('#track'), well = $('.well', track), links = $$('a', track), marks = links.map(function (a) { return $(a.getAttribute('href')); });
+  var rows = $('#rows'), spine = $('.spine', rows), bead = $('b', spine), stations = $$('.station', rows), toTop = $('#toTop'), geo = null, now = -1, asked = false;
+  function measure() {
+    var top = rows.getBoundingClientRect().top, mid = stations.map(function (s) { var r = s.getBoundingClientRect(); return r.top + r.height / 2 - top; });
+    geo = { mid: mid, y0: mid[0], y1: mid[mid.length - 1] };
+    spine.style.top = geo.y0 + 'px'; spine.style.height = geo.y1 - geo.y0 + 'px';
+  }
+  function paint() {
+    asked = false;
+    var y = scrollY, half = innerHeight / 2, rel = half - rows.getBoundingClientRect().top;
+    bead.style.transform = 'translateY(' + clamp(rel - geo.y0, 0, geo.y1 - geo.y0) + 'px)';
+    stations.forEach(function (s, i) { s.classList.toggle('on', Math.abs(clamp(rel, geo.y0, geo.y1) - geo.mid[i]) < (innerWidth > 860 ? 90 : 240) && rel > geo.y0 - half && rel < geo.y1 + half); });
+    toTop.classList.toggle('show', y > 900);
+    var hit = -1;
+    marks.forEach(function (m, i) { var r = m.getBoundingClientRect(); if (r.top < half && r.bottom > half) hit = i; });
+    if (hit !== now) {
+      now = hit;
+      links.forEach(function (a, i) { if (i === hit) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      well.classList.toggle('on', hit >= 0);
+      if (hit >= 0) { well.style.width = links[hit].offsetWidth + 'px'; well.style.transform = 'translateX(' + links[hit].offsetLeft + 'px)'; }
+    }
+  }
+  function ask() { if (!asked) { asked = true; requestAnimationFrame(paint); } }
+  function reset() { measure(); now = -2; ask(); }
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', reset); addEventListener('load', reset);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reset);
+  measure(); paint();
+
+  /* ---- steps: the groove fills and each bead lights as the colour reaches it ---- */
+  var steps = $('#steps'), beads = $$('.bead', steps);
+  function light() { steps.style.setProperty('--fill', '100%'); beads.forEach(function (b) { b.classList.add('on'); }); }
+  if (calm.matches || !('IntersectionObserver' in window)) light();
+  else new IntersectionObserver(function (es, o) {
+    if (!es[0].isIntersecting) return;
+    o.disconnect(); var t0 = performance.now(), T = 2200;
+    (function tick(t) {
+      var f = clamp((t - t0) / T, 0, 1); steps.style.setProperty('--fill', f * 100 + '%');
+      beads.forEach(function (b, i) { if (f >= i / beads.length + .02) b.classList.add('on'); });
+      if (f < 1) requestAnimationFrame(tick);
+    })(t0);
+  }, { threshold: .45 }).observe(steps);
+
+  /* ---- gallery keys ---- */
+  var reel = $('#reel'), prev = $('#galPrev'), next = $('#galNext');
+  function ends() { prev.disabled = reel.scrollLeft < 8; next.disabled = reel.scrollLeft > reel.scrollWidth - reel.clientWidth - 8; }
+  var hop = function (d) { return function () { reel.scrollBy({ left: d * (reel.firstElementChild.offsetWidth + 46) * 2, behavior: calm.matches ? 'auto' : 'smooth' }); }; };
+  prev.addEventListener('click', hop(-1)); next.addEventListener('click', hop(1)); reel.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
 })();
