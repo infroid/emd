@@ -1,140 +1,90 @@
-// screens_search.jsx — global search across records, doctors, medications,
-// specialities and the body map. Reached from any search field in the app.
+// screens_search.jsx: one field that looks through records, doctors, medicines, specialities and the body map.
+// Every search field in the app opens this page. `scope` says where the person came from and narrows it to one kind;
+// `All 12` next to a group narrows it too, `Search everywhere` widens it again.
 
-const { useState, useMemo, useRef, useEffect } = React;
+const { useState: useSeState, useMemo: useSeMemo, useRef: useSeRef } = React;
 
-const SCOPES = [
-  { k: 'all',     l: 'All' },
-  { k: 'record',  l: 'Records' },
-  { k: 'doctor',  l: 'Doctors' },
-  { k: 'med',     l: 'Medications' },
-  { k: 'spec',    l: 'Specialities' },
-  { k: 'organ',   l: 'Body map' },
-];
+const SEARCH_KINDS = [['record', 'Records'], ['doctor', 'Doctors'], ['med', 'Medicines'], ['spec', 'Specialities'], ['organ', 'Body map']];
+const SEARCH_HINT = { record: 'Search your records', doctor: 'Doctor or speciality', med: 'Name of a medicine' };
+const SEARCH_RECENT = ['Lipid panel', 'Cardiologist', 'Metformin', 'Blood pressure'];
+const searchComma = (s) => s.replace(/ · /g, ', ');
 
-const GROUP_META = {
-  record: 'Records',
-  doctor: 'Doctors',
-  med:    'Medications',
-  spec:   'Specialities',
-  organ:  'Body map',
-};
-
+// `sub` is shown, `find` is only searched
 function buildSearchIndex() {
   const { CAT_RECORDS, REC_CATS, DOCTORS, RX, SPECIALTIES, ORGANS, medTypeImg } = window.DB;
-  const ix = [];
-  Object.entries(CAT_RECORDS).forEach(([cat, rows]) => {
+  const records = Object.entries(CAT_RECORDS).flatMap(([cat, rows]) => {
     const meta = REC_CATS.find(c => c.id === cat) || {};
-    rows.forEach((r, i) => ix.push({ kind: 'record', label: r[0], sub: `${meta.title || 'Record'} · ${r[1]}`, icon: meta.icon || 'file-earmark-medical', tone: r[3] || 'gray', go: r[4], cat, i }));
+    return rows.map((r, i) => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: meta.title, icon: meta.icon || 'file-earmark-medical', go: r[4], cat, i }));
   });
-  DOCTORS.forEach(d => ix.push({ kind: 'doctor', label: d.name, sub: `${d.spec} · ${d.hospital}`, d }));
-  RX.forEach(r => ix.push({ kind: 'med', label: `${r.name} ${r.dose}`, sub: `${r.freq} · ${r.by}`, img: medTypeImg(r.type), id: r.id }));
-  SPECIALTIES.forEach(s => ix.push({ kind: 'spec', label: s.label, sub: 'Speciality · consult now', img: s.img }));
-  Object.entries(ORGANS).forEach(([k, o]) => ix.push({ kind: 'organ', label: o.label, sub: `Body map · score ${o.score}`, img: o.obj, k }));
-  return ix;
+  return [
+    ...records,
+    ...DOCTORS.map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: d.hospital, lead: d.initials, id: d.id })),
+    ...RX.map(r => ({ kind: 'med', label: `${r.name} ${r.dose}`, sub: r.freq, find: r.by, pic: medTypeImg(r.type).replace(/^.*\/|\.webp$/g, ''), id: r.id })),
+    ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, find: 'speciality' })),
+    ...Object.entries(ORGANS).map(([id, o]) => ({ kind: 'organ', label: o.label, find: 'body map', id })),
+  ];
+}
+
+// a doctor search looks through the specialities too
+const searchCovers = (it, scope) => scope === 'all' || it.kind === scope || (scope === 'doctor' && it.kind === 'spec');
+
+function openSearchHit(nav, it) {
+  const [type, id] = (it.go || '').split(':');
+  if (type === 'lab') return nav.push('labDetail', { id });
+  if (type === 'vital') return nav.push('vitalDetail', { metric: id });
+  if (it.kind === 'record') return nav.push('recordDetail', { cat: it.cat, i: it.i });
+  if (it.kind === 'doctor') return nav.push('docProfile', { id: it.id });
+  if (it.kind === 'med') return nav.push('rxDetail', { id: it.id });
+  if (it.kind === 'organ') return nav.push('organ', { key: it.id });
+  if (it.label === 'Pharmacy') return nav.push('pharmacy');
+  if (it.label === 'Emergency') return nav.tab('sos');
+  nav.push('specialtyDocs', { spec: it.label });
 }
 
 function ScreenSearch({ nav, params }) {
-  const [q, setQ] = useState('');
-  const [scope, setScope] = useState((params && params.scope) || 'all');
-  const inputRef = useRef(null), chips = useRef(null);
-  // keep the chosen scope in view: the row scrolls sideways
-  useEffect(() => {
-    const row = chips.current, on = row && row.querySelector('.m-chip.active');
-    if (on) row.scrollTo({ left: on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2, behavior: Relief.still() ? 'auto' : 'smooth' });
-  }, [scope]);
-  useEffect(() => { const t = setTimeout(() => inputRef.current && inputRef.current.focus(), 350); return () => clearTimeout(t); }, []);
-  const index = useMemo(buildSearchIndex, []);
-  const query = q.trim().toLowerCase();
-
-  const open = (it) => {
-    if (it.kind === 'record') {
-      if (it.go && it.go.startsWith('lab:')) return nav.push('labDetail', { id: it.go.slice(4) });
-      if (it.go && it.go.startsWith('vital:')) return nav.push('vitalDetail', { metric: it.go.slice(6) });
-      return nav.push('recordDetail', { cat: it.cat, i: it.i });
-    }
-    if (it.kind === 'doctor') return nav.push('docProfile', { id: it.d.id });
-    if (it.kind === 'med') return nav.push('rxDetail', { id: it.id });
-    if (it.kind === 'spec') {
-      if (it.label === 'Pharmacy') return nav.push('pharmacy');
-      if (it.label === 'Emergency') return nav.tab('sos');
-      return nav.push('specialtyDocs', { spec: it.label });
-    }
-    if (it.kind === 'organ') return nav.push('organ', { key: it.k });
-  };
-
-  const hits = query
-    ? index.filter(it => (scope === 'all' || it.kind === scope) && `${it.label} ${it.sub}`.toLowerCase().includes(query))
-    : [];
-  const grouped = {};
-  hits.forEach(h => { (grouped[h.kind] = grouped[h.kind] || []).push(h); });
-  const order = ['record', 'doctor', 'med', 'spec', 'organ'].filter(k => grouped[k]);
-
-  const shortcuts = [
-    { img: 'assets/obj/doctor.webp',  t: 'Book a doctor',   go: () => nav.push('specialties') },
-    { img: 'assets/obj/upload.webp',  t: 'Add a record',    go: () => nav.push('upload') },
-    { img: 'assets/obj/capsule.webp', t: 'My medications',  go: () => nav.push('rx') },
-    { img: 'assets/obj/scan.webp',    t: 'Scan & Share',    go: () => nav.push('abhaScan') },
-  ];
-  const recents = ['lipid panel', 'cardiologist', 'metformin', 'blood pressure'];
-
+  const [q, setQ] = useSeState(''), [scope, setScope] = useSeState((params && params.scope) || 'all');
+  const input = useSeRef(null), index = useSeMemo(buildSearchIndex, []), query = q.trim().toLowerCase(), narrow = scope !== 'all';
+  const search = (text) => { setQ(text); input.current.focus(); };
+  // names that start with the words come first, then names that hold them, then everything else that matches
+  const rank = (it) => { const i = it.label.toLowerCase().indexOf(query); return i < 0 ? 2 : Math.min(i, 1); };
+  const hits = query ? index.filter(it => searchCovers(it, scope) && `${it.label} ${it.sub || ''} ${it.find}`.toLowerCase().includes(query)).sort((a, b) => rank(a) - rank(b)) : [];
+  const groups = SEARCH_KINDS.map(([kind, label]) => ({ kind, label, all: hits.filter(h => h.kind === kind) })).filter(g => g.all.length);
   return (
-    <React.Fragment>
+    <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Search" />
       <div className="scroll">
-        <div className="m-search">
+        <label className="search">
           <I name="search" />
-          <input ref={inputRef} placeholder="Records, doctors, meds, organs…" aria-label="Search records, doctors, meds and organs" value={q} onChange={e => setQ(e.target.value)} />
-          {q && <button type="button" className="m-iconbtn ghost" onClick={() => { setQ(''); inputRef.current && inputRef.current.focus(); }} style={{ color: 'var(--fg-muted)', marginRight: -10, outlineOffset: -5 }} aria-label="Clear"><I name="x-circle" /></button>}
-        </div>
+          <input ref={input} autoFocus enterKeyHint="search" placeholder={SEARCH_HINT[scope] || 'Records, doctors, medicines'} aria-label="Search" value={q} onChange={e => setQ(e.target.value)} />
+          {q && <MIconBtn variant="flat" icon="x-lg" ariaLabel="Clear" onClick={() => search('')} />}
+        </label>
 
-        <div className="chip-scroll" ref={chips} style={{ margin: '4px -18px -10px', padding: '8px 18px 12px' }}>
-          {SCOPES.map(s => <MChip key={s.k} active={scope === s.k} onClick={() => setScope(s.k)}>{s.l}</MChip>)}
-        </div>
+        {!query && <>
+          <div className="gap-l" />
+          <Keys items={[
+            { icon: 'stethoscope', label: 'Doctors', aria: 'Find a doctor', onClick: () => nav.push('specialties') },
+            { icon: 'pill', label: 'Medicines', aria: 'Your medicines', onClick: () => nav.push('rx') },
+            { icon: 'plus-lg', label: 'Add', aria: 'Add a record', onClick: () => nav.push('upload') },
+            { icon: 'qr-code-scan', label: 'Check in', aria: 'Check in at a counter', onClick: () => nav.push('abhaScan') },
+          ]} />
+          <SectionLabel>Recent</SectionLabel>
+          <Slab>{SEARCH_RECENT.map(r => <MRow key={r} icon="clock-history" title={r} chev={false} onClick={() => search(r)} />)}</Slab>
+        </>}
 
-        {!query && (
-          <React.Fragment>
-            <div className="spacer-16" />
-            <SectionLabel>Quick access</SectionLabel>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8 }}>
-              {shortcuts.map(s => (
-                <button key={s.t} className="abha-qa-tile" onClick={s.go}>
-                  <span style={{ width: 34, height: 34, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><img src={s.img} alt="" style={{ width: 32, height: 32, objectFit: 'contain' }} /></span>
-                  <div style={{ minWidth: 0 }}><p className="qa-t">{s.t}</p></div>
-                </button>
-              ))}
-            </div>
-            <div className="spacer-16" />
-            <SectionLabel>Recent searches</SectionLabel>
-            <div style={{ display: 'flex', gap: '12px 8px', flexWrap: 'wrap' }}>
-              {recents.map(r => <button key={r} className="hi-chip tap" onClick={() => setQ(r)}><I name="clock-history" />{r}</button>)}
-            </div>
-          </React.Fragment>
+        {query && !groups.length && (
+          <StateEmpty icon="search" title={`Nothing for “${q.trim()}”`} actionLabel={narrow && 'Search everywhere'} onAction={() => setScope('all')}>
+            Check the spelling, or try a doctor, medicine or record name.
+          </StateEmpty>
         )}
-
-        {query && order.length === 0 && (
-          <div style={{ textAlign: 'center', padding: '38px 16px', color: 'var(--fg-muted)' }}>
-            <I name="search" style={{ fontSize: 26, opacity: .5 }} />
-            <p style={{ fontSize: 13.5, margin: '10px 0 0' }}>Nothing matches “{q.trim()}”</p>
-            <p style={{ fontSize: 12, margin: '4px 0 0' }}>Try a doctor, medication or record name.</p>
-          </div>
-        )}
-
-        {order.map(k => (
-          <React.Fragment key={k}>
-            <div className="spacer-16" />
-            <SectionLabel>{GROUP_META[k]}</SectionLabel>
-            <MList>
-              {grouped[k].slice(0, 5).map((it, i) => (
-                <MRow key={i}
-                  leading={it.img ? <Obj src={it.img} size={38} /> : it.d ? <Avatar tone={it.d.tone} size={38} radius={12}>{it.d.initials}</Avatar> : <span className={`ico tone-${it.tone || 'blue'}`}><I name={it.icon || 'search'} /></span>}
-                  title={it.label} sub={it.sub} onClick={() => open(it)} />
-              ))}
-            </MList>
+        {groups.map((g, n) => (
+          <React.Fragment key={g.kind}>
+            {!narrow ? <SectionLabel action={g.all.length > 3 && `All ${g.all.length}`} onAction={() => setScope(g.kind)}>{g.label}</SectionLabel>
+              : <SectionLabel action={n === 0 && 'Search everywhere'} onAction={() => setScope('all')}>{g.label}</SectionLabel>}
+            <Slab>{g.all.slice(0, narrow ? undefined : 3).map(it => <MRow key={it.label + it.sub} icon={it.icon} pic={it.pic} lead={it.lead && <Avatar>{it.lead}</Avatar>} title={it.label} sub={it.sub} onClick={() => openSearchHit(nav, it)} />)}</Slab>
           </React.Fragment>
         ))}
       </div>
-    </React.Fragment>
+    </>
   );
 }
 

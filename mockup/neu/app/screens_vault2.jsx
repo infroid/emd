@@ -1,151 +1,109 @@
-// screens_vault2.jsx — vault group drill-in, generic record viewer,
-// unified activity feed, and the record access log.
+// screens_vault2.jsx: one group of records, one record, what happened lately, and who saw the records.
 
 const { useState } = React;
 
-// ── One vault group (categories inside it) ────────────────────────────
+const vaPlain = (s) => (s || '').replace(/ (—|·) /g, ', ');
+
+// ── One group ─────────────────────────────────────────────────────────
 function ScreenRecGroup({ nav, params }) {
-  const { REC_GROUPS, REC_CATS } = window.DB;
-  const g = REC_GROUPS.find(x => x.id === params.id) || REC_GROUPS[0];
-  const cats = g.ids.map(id => REC_CATS.find(c => c.id === id)).filter(Boolean);
-  const total = cats.reduce((a, c) => a + c.n, 0);
+  const { REC_GROUPS, REC_CATS } = window.DB, g = REC_GROUPS.find(x => x.id === params.id) || REC_GROUPS[0];
+  const cats = g.ids.map(id => REC_CATS.find(c => c.id === id)).filter(Boolean), total = cats.reduce((n, c) => n + c.n, 0);
+  const to = (c) => [c.id === 'rx' ? 'rx' : 'catDetail', { id: c.id, title: c.title }];
+  if (cats.length === 1) {   // one choice is no choice: show its records right away
+    const [key, p] = to(cats[0]), Only = window.SCREENS[key].comp;
+    return <Only nav={nav} params={p} />;
+  }
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={g.short} trailing={<MIconBtn icon="upload" obj="assets/obj/upload.webp" ariaLabel="Add a record" onClick={() => nav.push('upload')} />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={g.short} sub={`${total} records`} />
       <div className="scroll">
-        <div className="card-soft" style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 14 }}>
-          <span style={{ width: 46, height: 46, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><img src={g.img} alt="" style={{ width: 42, height: 42, objectFit: 'contain' }} /></span>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, margin: 0, color: 'var(--fg-1)' }}>{total} records · {g.sub.charAt(0).toLowerCase() + g.sub.slice(1)}</p>
-            <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '3px 0 0', display: 'flex', alignItems: 'center', gap: 5 }}>
-              {g.abha ? <React.Fragment><I name="patch-check" style={{ color: 'var(--action-text)' }} />Synced from ABHA over ABDM</React.Fragment> : <React.Fragment><I name="phone" />Stored only in EaseMyDisease</React.Fragment>}
-            </p>
-          </div>
-        </div>
-
-        <MList>
-          {cats.map(c => (
-            <MRow key={c.id} leading={<Obj src={c.img} size={38} />} title={c.title} sub={c.sub} trailing={String(c.n)}
-              onClick={() => nav.push(c.id === 'rx' ? 'rx' : 'catDetail', { id: c.id, title: c.title })} />
-          ))}
-        </MList>
-
-        <div className="spacer-16" />
-        <MButton variant="secondary" block icon="upload" onClick={() => nav.push('upload')}>Add to {g.short.toLowerCase()}</MButton>
+        <Slab>{cats.map(c => <MRow key={c.id} title={c.title} sub={c.sub} value={c.n} chev onClick={() => nav.push(...to(c))} />)}</Slab>
+        <div className="gap-m" />
+        <StateLine icon={g.abha ? 'link-45deg' : 'phone'}>{g.abha ? 'Synced from ABHA' : 'Stored only in this app'}</StateLine>
       </div>
-    </React.Fragment>
+      <Foot><MButton variant="secondary" block icon="plus-lg" onClick={() => nav.push('upload')}>Add a record</MButton></Foot>
+    </>
   );
 }
 
-// ── Generic record viewer ─────────────────────────────────────────────
+// ── One record ────────────────────────────────────────────────────────
+const VA_LOUD = { alert: 'red', caution: 'amber' };   // allergies speak up even though they are not a result
 function ScreenRecordDetail({ nav, params }) {
-  const { CAT_RECORDS, REC_CATS } = window.DB;
-  const rows = CAT_RECORDS[params.cat] || [];
-  const r = params.title
-    ? [params.title, params.sub || 'On file', params.status || 'On file', params.tone || 'blue']
-    : (rows[params.i] || ['Record', 'On file', 'Saved', 'gray']);
-  const meta = REC_CATS.find(c => c.id === params.cat) || { title: 'Record', icon: 'file-earmark-medical' };
-  const [title, sub, status, tone] = r;
-  const source = (sub || '').split('·')[0].trim() || 'EaseMyDisease';
-  const date = (sub || '').includes('·') ? sub.split('·').slice(1).join('·').trim() : 'On file';
+  const { CAT_RECORDS, REC_CATS, clinicalState } = window.DB;
+  const row = params.title ? [params.title, params.sub, params.status] : (CAT_RECORDS[params.cat] || [])[params.i] || ['Record', '', 'Saved'];
+  const title = row[0], sub = row[1] || 'On file', status = row[2] || 'On file', cat = REC_CATS.find(c => c.id === params.cat) || { title: 'Record', img: 'assets/obj/report.webp' };
+  const tone = VA_LOUD[status.toLowerCase()] || { abnormal: 'red', borderline: 'amber', pending: 'amber' }[clinicalState(status)];
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={meta.title} trailing={<MIconBtn icon="share" ariaLabel="Share record" onClick={() => nav.push('share', { what: title })} />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={cat.title} />
       <div className="scroll">
-        {/* document preview */}
-        <div className="m-card" style={{ padding: 0, overflow: 'hidden', marginBottom: 14 }}>
-          <div style={{ padding: '18px 18px 14px', display: 'flex', gap: 13, alignItems: 'center' }}>
-            <Obj src={meta.img} size={46} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, letterSpacing: '-0.01em', margin: 0 }}>{title}</h2>
-              <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '3px 0 8px' }}>{source} · {date}</p>
-              {window.DB.clinicalState(status) ? <ResultChip state={window.DB.clinicalState(status)}>{status}</ResultChip> : <MStatus tone={tone === 'gray' ? 'blue' : tone} dot={false}>{status}</MStatus>}
-            </div>
-          </div>
-          {/* paper mock */}
-          <div style={{ padding: '16px 18px 18px', background: 'var(--bg-2)' }}>
-            <div className="paper" style={{ borderRadius: 14, padding: '16px 16px 18px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--fg-muted)' }}>{source}</span>
-                <I name={meta.icon} style={{ color: 'var(--fg-muted)', fontSize: 13 }} />
-              </div>
-              {[92, 100, 78, 96, 60].map((w, i) => (
-                <div key={i} style={{ height: i === 0 ? 10 : 7, width: `${w}%`, borderRadius: 5, background: 'var(--bg-3)', marginBottom: 8 }} />
-              ))}
-              <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '12px 0 0', textAlign: 'center' }}><I name="lock" style={{ fontSize: 10 }} /> Full document opens after device unlock</p>
-            </div>
-          </div>
+        <div className="moment">
+          <div className="dish"><Obj src={cat.img} size={140} /></div>
+          <h2>{vaPlain(title)}</h2>
+          <p>{vaPlain(sub)}</p>
+          {status !== sub && <MStatus tone={tone || ''}>{status}</MStatus>}
         </div>
-
-        <SectionLabel>Details</SectionLabel>
-        <div className="card-soft" style={{ marginBottom: 14 }}>
-          <div className="kv"><span className="k">Category</span><span className="v">{meta.title}</span></div>
-          <div className="kv"><span className="k">Source</span><span className="v">{source}</span></div>
-          <div className="kv"><span className="k">Added</span><span className="v">{date}</span></div>
-          <div className="kv"><span className="k">Format</span><span className="v">PDF · OCR indexed</span></div>
-        </div>
-
-        <div style={{ display: 'flex', gap: 8 }}>
-          <MButton variant="primary" block icon="share" onClick={() => nav.push('share', { what: title })}>Share with a doctor</MButton>
-          <MButton variant="secondary" icon="download" ariaLabel="Download PDF" onClick={() => nav.toast('PDF saved to your device', 'download')} />
-        </div>
+        <div className="gap-l" />
+        <Slab><MRow icon="lock" title="Full document" sub="Unlock your phone to open it" onClick={() => nav.toast('Unlock your phone first', 'lock')} /></Slab>
       </div>
-    </React.Fragment>
+      <Foot>
+        <div className="btns">
+          <MButton onClick={() => nav.push('share', { what: vaPlain(title) })}>Share with a doctor</MButton>
+          <MIconBtn icon="download" ariaLabel="Download PDF" onClick={() => nav.toast('PDF saved', 'download')} />
+        </div>
+      </Foot>
+    </>
   );
 }
 
-// ── Unified activity feed ─────────────────────────────────────────────
+// ── What happened lately ──────────────────────────────────────────────
+const vaEvent = (s) => vaPlain(s).replace(" & OCR'd", ' and read').replace('encrypted & ', '');
 function ScreenActivity({ nav }) {
-  const { ACTIVITY } = window.DB;
+  const { ACTIVITY } = window.DB, groups = { Today: [], Yesterday: [], Earlier: [] };
+  ACTIVITY.forEach(a => { const [day, time] = a.when.split(' · '); (groups[day] || groups.Earlier).push({ ...a, at: groups[day] ? time : day }); });
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Activity" trailing={<MIconBtn icon="clock-history" onClick={() => nav.push('accessLog')} ariaLabel="Access log" />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Activity" />
       <div className="scroll">
-        <p className="muted" style={{ fontSize: 13, margin: '0 0 12px' }}>Everything that happened across your care — newest first.</p>
-        <MList>
-          {ACTIVITY.map((a, i) => (
-            <MRow key={i} icon={a.icon} iconTone={a.tone} title={a.title} sub={`${a.sub} · ${a.when}`}
-              chev={!!a.go} onClick={a.go ? () => nav.push(...a.go) : undefined} />
-          ))}
-        </MList>
-        <div className="spacer-16" />
-        <MButton variant="secondary" block icon="clock-history" onClick={() => nav.push('accessLog')}>Who viewed my records</MButton>
+        {Object.keys(groups).filter(d => groups[d].length).map(d => (
+          <React.Fragment key={d}>
+            <SectionLabel>{d}</SectionLabel>
+            <Slab>{groups[d].map(a => <MRow key={a.title} title={vaEvent(a.title)} sub={`${vaEvent(a.sub.split(' · ')[0])}, ${a.at}`} onClick={a.go ? () => nav.push(...a.go) : undefined} />)}</Slab>
+          </React.Fragment>
+        ))}
       </div>
-    </React.Fragment>
+      <Foot><MButton variant="secondary" block icon="eye" onClick={() => nav.push('accessLog')}>Who saw my records</MButton></Foot>
+    </>
   );
 }
 
-// ── Access log (who saw what) ─────────────────────────────────────────
+// ── Who saw what ──────────────────────────────────────────────────────
+const vaUrgent = (e) => e.via === 'Break the Glass';
 function ScreenAccessLog({ nav }) {
-  const { ACCESS_LOG } = window.DB;
+  const { ACCESS_LOG } = window.DB, [open, setOpen] = useState(null), day = (e) => e.when.split(' · ')[0];
+  const saw = (e) => { const what = e.what.replace('Viewed ', '').replace(' + ', ' and '); return vaUrgent(e) ? `Emergency, ${what}` : what[0].toUpperCase() + what.slice(1); };
+  const report = () => { setOpen(null); nav.push('supportChat', { topic: 'Report record access' }); };
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Access log" />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Who saw my records" />
       <div className="scroll">
-        <MBanner tone="success" title="Every view is recorded">Who opened your records, when, and under which consent.</MBanner>
-        <div className="spacer-12" />
-        <MList>
-          {ACCESS_LOG.map((e, i) => (
-            <div key={i} className="m-list-row" style={{ alignItems: 'flex-start' }}>
-              <Avatar tone={e.tone} size={40} radius={13}>{e.initials}</Avatar>
-              <div className="meta">
-                <p className="t">{e.who}</p>
-                <p className="s">{e.what}</p>
-                <p className="s" style={{ fontSize: 12, marginTop: 3 }}>{e.org} · {e.when}</p>
-                <span className="hi-chip below" style={{ fontSize: 12, padding: '3px 9px' }}><I name="shield-check" aria-hidden="true" />{e.via}</span>
-              </div>
-            </div>
-          ))}
-        </MList>
-        <div className="spacer-16" />
-        <div className="btn-pair">
-          <MButton variant="secondary" icon="shield-check" onClick={() => nav.push('abhaConsent')}>Manage consents</MButton>
-          <MButton variant="secondary" icon="flag" onClick={() => nav.push('supportChat', { topic: 'Report record access' })}>Report access</MButton>
-        </div>
-        <p className="muted center" style={{ fontSize: 12, margin: '10px 0 0', lineHeight: 1.5 }}>Don’t recognise an entry? Report it and we’ll investigate with the facility.</p>
-        <div className="spacer-16" />
+        {[...new Set(ACCESS_LOG.map(day))].map(d => (
+          <React.Fragment key={d}>
+            <SectionLabel>{d}</SectionLabel>
+            <Slab>{ACCESS_LOG.filter(e => day(e) === d).map(e => <MRow key={e.who} lead={<Avatar>{e.initials}</Avatar>} title={e.who} sub={saw(e)} tone={vaUrgent(e) ? 'warn' : ''} onClick={() => setOpen(e)} />)}</Slab>
+          </React.Fragment>
+        ))}
+        <p className="small muted gap-t">Tap an entry you do not recognise to report it.</p>
       </div>
-    </React.Fragment>
+      <Foot><MButton variant="secondary" block onClick={() => nav.push('abhaConsent')}>Manage consents</MButton></Foot>
+      {open && (
+        <BottomSheet title={open.who} sub={vaPlain(open.org)} onClose={() => setOpen(null)}
+          foot={<MButton variant="secondary" red block icon="flag" onClick={report}>Report this</MButton>}>
+          <KV rows={[['What', open.what.replace(' + ', ' and ')], ['When', vaPlain(open.when)], ['Allowed by', vaUrgent(open) ? 'Emergency access' : open.via, vaUrgent(open) && 'warn']]} />
+          <p className="small muted gap-t">{vaUrgent(open) && 'Also called Break the Glass. '}If you do not recognise this, report it. We will look into it with the facility.</p>
+        </BottomSheet>
+      )}
+    </>
   );
 }
 

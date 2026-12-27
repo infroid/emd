@@ -61,7 +61,7 @@ Allowed before scrolling: 6 raised parts, 6 pressed parts, 1 filled button, 105 
 - **Group:** `SectionLabel` (with one text action), `Slab`, `MRow`, `KV`.
 - **Press:** `MButton` primary, secondary, quiet or danger, `Foot` to keep it in reach, `Keys` for up to 8 round shortcuts.
 - **Choose:** `MSeg` for 2 to 4, `Pills` for more, `MRow picked` for people and things, `Days`, `Times`, `Stepper`, `MSwitch`, `MCheck` for consent.
-- **Type:** `MField` inside `.fields` or `.two`, `MSearch`, `MOtp`, `.slider`.
+- **Type:** `MField` inside `.fields` or `.two`, `MSearch`, `OtpFields`, `.slider`.
 - **Show:** `Range`, `Track`, `Trend`, `Bars`, `Beads`, `Steps`, `Line`.
 - **Say:** `MBanner` (a sentence, never a box), `Points`, `StateLine`, `MToast`.
 - **Fold away:** `MDisclosure`, `MMenu`, `BottomSheet` (`foot` keeps its buttons in place), `ProtoBox` for demo controls.

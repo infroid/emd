@@ -66,7 +66,7 @@ function ScreenBookingDone({ nav, params }) {
   const mode = p.mode || 'Video', when = `${p.dayName || 'Tue'}, ${p.day || 16} Jun`, slot = p.slot || '3:00 PM';
   // the visit joins the list, so every screen can show it
   const [id] = useState(() => {
-    const same = APPTS.find((x) => x.doc === d.name && x.when === when && x.time === slot);
+    const same = APPTS.find((x) => x.status === 'upcoming' && x.doc === d.name && x.when === when && x.time === slot);
     if (same) return same.id;
     const next = Math.max(...APPTS.map((x) => x.id)) + 1;
     APPTS.push({ id: next, doc: d.name, spec: d.spec, when, time: slot, mode, tone: d.tone, initials: d.initials, status: 'upcoming' });
@@ -88,30 +88,22 @@ function ScreenBookingDone({ nav, params }) {
   );
 }
 
+// ── Video visit ───────────────────────────────────────────────────────
+// Fail-closed: camera and microphone only ever come from a finished check (PreJoinSheet).
+// Any other way in, a link or the key in the chat, opens that check first and captures nothing until it is done.
 function ScreenVideoCall({ nav, params }) {
-  const d = params && params.doc || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0];
-  // Fail-closed route: media only ever comes from a completed Pre-join check.
-  // Direct entry (deep link, chat header, browser Back) gates on the check and
-  // captures nothing until it is completed.
-  const entered = !!(params && params.media);
-  const appt = params && params.appt;
-  const [phase, setPhase] = useState(entered ? 'connecting' : 'gated'); // gated|connecting|connected|failed
-  const [secs, setSecs] = useState(0);
-  const [mic, setMic] = useState(!!(entered && params.media.mic));
-  const [cam, setCam] = useState(!!(entered && params.media.cam));
-  const [consent, setConsent] = useState(!!(entered && params.media.recording));
-  const [rec, setRec] = useState(false);
-  const [note, setNote] = useState('');
-  const [cc, setCc] = useState(false);
-  const [lowbw, setLowbw] = useState('idle'); // idle | offer | on | dismissed
-  const connected = phase === 'connected';
+  const { media, appt, doc, id } = params || {}, d = doc || window.DB.DOCTORS.find((x) => x.id === id) || window.DB.DOCTORS[0];
+  const [phase, setPhase] = useState(media ? 'connecting' : 'gated');   // gated | connecting | connected | reconnecting | failed
+  const [secs, setSecs] = useState(0), [note, setNote] = useState(''), [more, setMore] = useState(false), [cc, setCc] = useState(false);
+  const [mic, setMic] = useState(!!(media && media.mic)), [cam, setCam] = useState(!!(media && media.cam));
+  const [agreed, setAgreed] = useState(!!(media && media.recording)), [rec, setRec] = useState(false);
+  const [lowbw, setLowbw] = useState('idle');   // idle | offer | on | dismissed
+  const connected = phase === 'connected', onHold = phase === 'reconnecting' || phase === 'failed';
   useEffect(() => {
     if (phase !== 'connecting') return;
     const t = setTimeout(() => {
-      if (pjOffline()) {
-        PjMedia.stopAll(); setCam(false); setMic(false); setRec(false);
-        setPhase('failed'); setNote('Couldn’t reach the consultation service. Nothing was captured or recorded.');
-      } else { setSecs(0); setPhase('connected'); setNote('Connected.'); }
+      if (pjOffline()) { PjMedia.stopAll(); setCam(false); setMic(false); setRec(false); setPhase('failed'); }
+      else { setSecs(0); setPhase('connected'); }
     }, 1500);
     return () => clearTimeout(t);
   }, [phase]);
@@ -121,125 +113,88 @@ function ScreenVideoCall({ nav, params }) {
     return () => clearInterval(t);
   }, [connected]);
   useEffect(() => { if (!connected && rec) setRec(false); }, [connected]);
-  // Mid-call network watch: offline → reconnecting (nothing captured), back → resume.
+  // The network goes: hold the call and capture nothing. It comes back: carry on.
   useEffect(() => {
     if (phase !== 'connected' && phase !== 'reconnecting') return;
     const t = setInterval(() => {
       const off = pjOffline();
-      if (off && phase === 'connected') { setRec(false); setPhase('reconnecting'); setNote('Connection lost — reconnecting. Recording stopped; nothing is captured while disconnected.'); }
-      else if (!off && phase === 'reconnecting') { setPhase('connected'); setNote(lowbw === 'on' ? 'Reconnected — audio-only.' : 'Reconnected — audio and video resumed.'); }
+      if (off && phase === 'connected') { setRec(false); setMore(false); setPhase('reconnecting'); }
+      else if (!off && phase === 'reconnecting') { setPhase('connected'); setNote(lowbw === 'on' ? 'Back again, sound only' : 'Back again'); }
     }, 1000);
     return () => clearInterval(t);
   }, [phase, lowbw]);
-  // Deterministic low-bandwidth demo moment shortly after connecting.
+  // The demo's weak connection comes a little after the start.
   useEffect(() => { if (connected && secs === 14 && lowbw === 'idle') setLowbw('offer'); }, [secs]);
-  useEffect(() => () => { PjMedia.stopAll(); }, []);   // leaving the route stops every track
-  const leave = (msg, icon) => { PjMedia.stopAll(); setRec(false); nav.pop(); if (msg) nav.toast(msg, icon || 'check-circle'); };
-  const applyJoin = (m) => { setCam(!!m.cam); setMic(!!m.mic); setConsent(!!m.recording); setRec(false); setSecs(0); setNote('Connecting…'); setPhase('connecting'); };
+  useEffect(() => { if (!note) return; const t = setTimeout(() => setNote(''), 5000); return () => clearTimeout(t); }, [note]);
+  useEffect(() => () => { PjMedia.stopAll(); }, []);   // leaving the page stops every track
+  const leave = (msg, icon) => { PjMedia.stopAll(); setRec(false); nav.pop(); if (msg) nav.toast(msg, icon); };
+  const applyJoin = (m) => { setCam(!!m.cam); setMic(!!m.mic); setAgreed(!!m.recording); setRec(false); setSecs(0); setPhase('connecting'); };
+  const soundOnly = (on) => { if (on) { PjMedia.release('camera'); setCam(false); } setLowbw(on ? 'on' : 'dismissed'); };
   const toggleTrack = (kind) => {
-    const isCam = kind === 'camera', on = isCam ? cam : mic, set = isCam ? setCam : setMic;
-    if (on) { PjMedia.release(kind); set(false); setNote(isCam ? 'Camera off.' : 'Microphone off.'); return; }
-    if (!PjMedia.acquire(kind)) { setNote(isCam ? 'Camera is blocked in browser settings — it stays off.' : 'No microphone available — it stays off.'); return; }
-    set(true); setNote(isCam ? 'Camera on.' : 'Microphone on.');
+    const isCam = kind === 'camera', set = isCam ? setCam : setMic;
+    setNote('');
+    if (isCam ? cam : mic) { PjMedia.release(kind); set(false); return; }
+    if (!PjMedia.acquire(kind)) { setNote(isCam ? 'Camera is blocked in your browser settings' : 'No microphone found'); return; }
+    set(true); if (isCam && lowbw === 'on') setLowbw('dismissed');
   };
-  const mm = Math.floor(secs / 60),ss = String(secs % 60).padStart(2, '0');
   // Something lies over the call: take the call itself out of the tab order.
-  const away = phase === 'reconnecting' || phase === 'failed' ? { inert: '', 'aria-hidden': true } : {};
-  const tight = cc || (lowbw === 'offer' && connected);   // captions or an offer need the room, so the dish shrinks
-  const k = consent ? 46 : 50;                            // six buttons only fit a small phone at 46
-  const recState = rec ? 'Recording' : consent ? 'Consent given · not recording' : 'Not recording';
+  const away = onHold ? { inert: '', 'aria-hidden': true } : {}, offer = lowbw === 'offer' && connected;
+  const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  const state = { connecting: 'Connecting…', reconnecting: 'Reconnecting…', connected: lowbw === 'on' ? 'Connected, sound only' : 'Connected' }[phase] || 'Not connected';
   return (
-    <div className="call night">
-      <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column' }} {...away}>
-        <div style={{ padding: '60px 16px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div role="status" aria-live="polite" className="call-pill">
-            <span style={{ width: 8, height: 8, borderRadius: 99, background: connected ? 'var(--emd-success)' : phase === 'connecting' || phase === 'reconnecting' ? 'var(--emd-warning)' : 'var(--fg-faint)' }} />
-            {connected ? `${mm}:${ss}${lowbw === 'on' ? ' · Audio-only' : ''}` : phase === 'connecting' ? 'Connecting…' : phase === 'reconnecting' ? 'Reconnecting…' : 'Not connected'}
-          </div>
-          <div className="call-pill"><I name="translate" /> EN ↔ HI</div>
+    <>
+      <div className="cam" {...away}>
+        <div className="self" role="img" aria-label={`Your camera is ${cam ? 'on' : 'off'}`}>{cam ? 'AP' : <I name="camera-video-off" />}</div>
+        <div className="dish" style={{ '--s': cc || offer ? '144px' : '200px' }}><Avatar large>{d.initials}</Avatar></div>
+        <div className="stack s">
+          <h2>{d.name}</h2>
+          <p className="muted num">{note || (connected ? `${clock}${lowbw === 'on' ? ', sound only' : ''}` : state)}</p>
+          <div><MStatus tone={rec ? 'amber' : ''}>{rec ? 'Recording' : 'Not recording'}
+            {agreed && connected && <button type="button" className="link" aria-label={rec ? 'Stop recording' : 'Start recording'} onClick={() => setRec(!rec)}>{rec ? 'Stop' : 'Start'}</button>}
+          </MStatus></div>
+          <p className="sr" role="status">{note || state}, {rec ? 'recording' : 'not recording'}</p>
+          {lowbw === 'on' && connected && <div><button type="button" className="link" onClick={() => toggleTrack('camera')}>Try video again</button></div>}
         </div>
-
-        <div className={`cam-well ${cam ? 'on' : ''}`} style={{ position: 'absolute', top: 104, right: 16, width: 70, height: 94, fontSize: 13, fontWeight: 700, fontFamily: 'var(--font-display)' }}>
-          {cam ? 'AP' : <I name="camera-video-off" style={{ fontSize: 18, opacity: .7 }} />}
-        </div>
-
-        <div aria-hidden="true" style={{ flex: 1, minHeight: 0, display: 'grid', placeItems: 'center', paddingTop: tight ? 0 : 40 }}>
-          <div className="call-dish" style={{ position: 'relative', top: 0, left: 0, margin: 0, display: 'grid', placeItems: 'center', width: tight ? 132 : 204, height: tight ? 132 : 204 }}>
-            <Avatar tone={d.tone} size={tight ? 90 : 138} radius={99}>{d.initials}</Avatar>
-          </div>
-        </div>
-
-        <div style={{ padding: '0 16px 18px', textAlign: 'center' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 20, margin: 0 }}>{d.name}</h2>
-          <p style={{ fontSize: 12, color: 'var(--fg-2)', margin: '4px 0 0' }}>{d.spec} consult{appt ? ` · ${appt.when}, ${appt.time}` : ''} · TPG 2020</p>
-          <span role="status" aria-live="polite" className={`call-pill ${rec ? 'rec' : ''}`} style={{ marginTop: 10 }}>
-            <I name={rec ? 'record-circle' : 'record-circle'} style={{ fontSize: 11 }} />{recState}
-          </span>
-          {lowbw === 'on' && connected && <div style={{ marginTop: 10 }}><button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => { setLowbw('dismissed'); toggleTrack('camera'); }}>Try video again</button></div>}
-          <p aria-live="polite" role="status" style={{ fontSize: 11.5, color: 'var(--fg-2)', margin: '8px 0 0', minHeight: 14 }}>{note}</p>
-        </div>
+        {cc && <div className="stack s" aria-live="polite">
+          <p>{connected ? 'Triglycerides are only slightly above range, so diet first, no medication yet.' : 'Captions start once you are connected.'}</p>
+          <p className="small muted">Automatic captions, may contain errors</p>
+        </div>}
+        {offer && <Slab className="pad"><div className="stack" role="alert">
+          <MBanner tone="warn" title="Weak connection">Video may freeze. Sound only needs far less data, and the visit goes on either way.</MBanner>
+          <div className="btns"><MButton variant="secondary" small onClick={() => setLowbw('dismissed')}>Keep video</MButton><MButton small onClick={() => soundOnly(true)}>Sound only</MButton></div>
+        </div></Slab>}
+      </div>
+      <div className="cam-keys" {...away}>
+        <MIconBtn icon={mic ? 'mic' : 'mic-mute'} on={mic} ariaLabel="Microphone" onClick={() => toggleTrack('mic')} />
+        <MIconBtn icon={cam ? 'camera-video' : 'camera-video-off'} on={cam} ariaLabel="Camera" onClick={() => toggleTrack('camera')} />
+        <MIconBtn icon="three-dots" ariaLabel="More, captions and chat" onClick={() => setMore(true)} />
+        <MIconBtn icon="telephone-x" variant="end" ariaLabel="End the call" onClick={() => leave(connected ? 'Call ended. Notes are in your records' : 'You left before connecting')} />
       </div>
 
-      {cc && <div aria-live="polite" className="reply-bubble" style={{ margin: '0 16px 14px', textAlign: 'center' }}>
-        <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4, textWrap: 'balance' }}><b>{d.name}:</b> {connected ? '…triglycerides are only slightly above range — we adjust diet first, no medication yet.' : 'Captions appear once the call connects.'}</p>
-        <small style={{ fontSize: 11, textWrap: 'balance' }}>Live captions · English · auto-generated, may contain errors</small>
-      </div>}
-      {lowbw === 'offer' && connected &&
-      <div role="alert" className="card-soft unsure" style={{ margin: '0 16px 16px' }}>
-          <p style={{ margin: 0, fontSize: 12.5, fontWeight: 700, display: 'flex', gap: 6, alignItems: 'center' }}><I name="reception-2" style={{ color: 'var(--warn-fg)' }} />Poor connection detected</p>
-          <p style={{ margin: '4px 0 10px', fontSize: 12, color: 'var(--fg-2)', lineHeight: 1.45 }}>Video may freeze. Audio-only uses far less data — the consultation continues either way.</p>
-          <div style={{ display: 'flex', gap: 10 }}>
-            <MButton variant="primary" block onClick={() => { PjMedia.release('camera'); setCam(false); setLowbw('on'); setNote('Audio-only — your video is off, the call continues.'); }}>Go audio-only</MButton>
-            <MButton variant="secondary" block onClick={() => { setLowbw('dismissed'); setNote('Keeping video — quality may vary.'); }}>Keep video</MButton>
-          </div>
-        </div>
-      }
-      <div className="call-deck" style={{ gap: 9 }} {...away}>
-        <CallBtn size={k} icon={mic ? 'mic' : 'mic-mute'} on={mic} label={`Microphone ${mic ? 'on' : 'off'}`} checked={mic} onClick={() => toggleTrack('mic')} />
-        <CallBtn size={k} icon={cam ? 'camera-video' : 'camera-video-off'} on={cam} label={`Camera ${cam ? 'on' : 'off'}`} checked={cam} onClick={() => toggleTrack('camera')} />
-        {consent && <CallBtn size={k} icon={rec ? 'record-circle' : 'record-circle'} on={rec} label={rec ? 'Recording on' : 'Recording off'} checked={rec}
-          onClick={() => { if (!connected) { setNote('Recording can only start once the call is connected.'); return; } const n = !rec; setRec(n); setNote(n ? 'Recording started.' : 'Recording stopped.'); }} />}
-        <CallBtn size={k} icon={cc ? 'badge-cc' : 'badge-cc'} on={cc} label={`Live captions ${cc ? 'on' : 'off'}`} checked={cc} onClick={() => { const n = !cc; setCc(n); setNote(n ? 'Live captions on — English (beta).' : 'Live captions off.'); }} />
-        <CallBtn size={k} icon="chat-square-text" label="Open chat" onClick={() => nav.push('chat', { id: d.id })} />
-        <button aria-label="End call" onClick={() => leave(connected ? 'Call ended · notes saved to vault' : 'Left before connecting')} className="call-btn end" style={{ width: k + 10, height: k + 10, flexShrink: 0 }}>
-          <I name="telephone-x" />
-        </button>
-      </div>
-
-      {phase === 'reconnecting' &&
-      <CallHold label="Reconnecting" icon="arrow-repeat" title="Reconnecting…" actions={
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14 }}>
-          <button type="button" className="m-btn secondary block pick" aria-pressed={lowbw === 'on'} onClick={() => { PjMedia.release('camera'); setCam(false); setLowbw('on'); }}>Resume audio-only when back</button>
-          <MButton variant="danger" block icon="telephone-x" onClick={() => leave('Left while reconnecting — rejoin within 10 min from Appointments', 'clock-history')}>Leave call</MButton>
-        </div>}>
-        <p style={{ fontSize: 13, color: 'var(--fg-2)', margin: 0, lineHeight: 1.5 }}>The call paused at {mm}:{ss}. Your slot is held for 10 minutes and {d.name} can see you dropped. Recording stopped — nothing is captured while disconnected.</p>
-        <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '8px 0 0', lineHeight: 1.45 }}>Prototype: flip the offline toggle on the stage toolbar to restore — the call resumes by itself.</p>
-      </CallHold>
-      }
-
-      {phase === 'failed' &&
-      <CallHold label="Connection failed" icon="wifi-off" title="Couldn’t connect" actions={
-        <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
-          <MButton variant="secondary" block onClick={() => leave()}>Leave</MButton>
-          <MButton variant="primary" block icon="arrow-repeat" onClick={() => { setNote(''); setPhase('gated'); }}>Try again</MButton>
-        </div>}>
-        <p style={{ fontSize: 13, color: 'var(--fg-2)', margin: 0, lineHeight: 1.5 }}>Camera, mic and recording are all off and nothing was captured. Check your connection and try the pre-join check again.</p>
-      </CallHold>
-      }
-
-      {phase === 'gated' &&
-      <PreJoinSheet doctor={d} appt={appt} onCancel={() => leave()} onJoin={applyJoin} />
-      }
-    </div>);
-
-}
-function CallBtn({ icon, on = true, onClick, label, checked, size = 50 }) {
-  const sw = checked !== undefined;
-  return <button onClick={onClick} aria-label={label} role={sw ? 'switch' : undefined} aria-checked={sw ? !!checked : undefined} title={label} className={`call-btn ${on ? 'on' : ''}`} style={{ width: size, height: size, flexShrink: 0 }}><I name={icon} /></button>;
+      {more && (
+        <BottomSheet title={d.name} sub={appt ? `${appt.spec}, ${appt.when}, ${appt.time}` : d.spec} onClose={() => setMore(false)}>
+          <MRow icon="badge-cc" title="Captions" sub="English, written automatically" end={<MSwitch label="Captions" on={cc} onChange={(v) => { setCc(v); setMore(false); }} />} />
+          <MRow icon="chat-dots" title="Chat" sub="The call goes on" onClick={() => { setMore(false); nav.push('chat', { id: d.id, doc: d }); }} />
+        </BottomSheet>
+      )}
+      {phase === 'reconnecting' && (
+        <CallHold title="Reconnecting…" text={`Paused at ${clock}. Recording has stopped and nothing is captured. Your slot is held for 10 minutes.`}>
+          <MRow icon="volume-up" title="Sound only" sub="Once the call is back" end={<MSwitch label="Sound only once the call is back" on={lowbw === 'on'} onChange={soundOnly} />} />
+          <MButton variant="secondary" block onClick={() => leave('You can rejoin within 10 minutes', 'clock-history')}>Leave the call</MButton>
+        </CallHold>
+      )}
+      {phase === 'failed' && (
+        <CallHold title="Could not connect" text="Camera, microphone and recording are off, and nothing was captured. Check your connection, then do the check again.">
+          <div className="btns"><MButton variant="secondary" onClick={() => leave()}>Leave</MButton><MButton onClick={() => setPhase('gated')}>Try again</MButton></div>
+        </CallHold>
+      )}
+      {phase === 'gated' && <PreJoinSheet doctor={d} appt={appt} onCancel={() => leave()} onJoin={applyJoin} />}
+    </>
+  );
 }
 
-// The call is on hold: a slab lifts over the dimmed call and takes the focus. Everything behind it is inert.
-function CallHold({ label, icon, title, children, actions }) {
+// The call is on hold: a slab lifts over the dimmed call and takes the focus.
+function CallHold({ title, text, children }) {
   const box = useRef(null), from = useRef(document.activeElement);
   useEffect(() => {
     const b = box.current && box.current.querySelector('button'), el = from.current;
@@ -247,197 +202,155 @@ function CallHold({ label, icon, title, children, actions }) {
     return () => { if (el && el.isConnected) requestAnimationFrame(() => el.focus({ preventScroll: true })); };
   }, []);
   return (
-    <React.Fragment>
+    <>
       <div className="sheet-scrim" />
-      <div className="m-dialog" role="alertdialog" aria-modal="true" aria-label={label} ref={box} style={{ textAlign: 'center' }}>
-        <I name={icon} style={{ fontSize: 28, color: 'var(--fg-2)' }} />
-        <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, margin: '8px 0' }}>{title}</h3>
-        {children}
-        {actions}
+      <div className="m-dialog" role="alertdialog" aria-modal="true" aria-labelledby="hold-title" aria-describedby="hold-text" ref={box}>
+        <div className="stack"><div><h2 className="say" id="hold-title">{title}</h2><p className="muted" id="hold-text">{text}</p></div>{children}</div>
       </div>
-    </React.Fragment>);
+    </>
+  );
 }
+
+// ── Chat ──────────────────────────────────────────────────────────────
+const CHAT_SENT = { sending: 'sending…', sent: 'sent', read: 'read' };   // how far a message got, always in words
+const CHAT_START = [
+  { t: 'Hi Aarav, I reviewed your lipid panel. Overall it looks good.', time: '10:02 AM' },
+  { me: true, t: 'Thanks doctor! I was worried about the triglycerides.', time: '10:03 AM', status: 'read' },
+  { t: 'They are only slightly above range, nothing alarming. Let us adjust your diet before considering medication.', time: '10:04 AM' },
+  { me: true, t: 'Sounds good. Should I book a follow-up?', time: '10:05 AM', status: 'read' },
+];
 
 function ScreenChat({ nav, params }) {
   const d = params && params.doc || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0];
-  const dr = d.name;
-  const [msgs, setMsgs] = useState([
-  { me: false, t: `Hi Aarav, I reviewed your lipid panel. Overall it looks good.`, time: '10:02' },
-  { me: true, t: 'Thanks doctor! I was worried about the triglycerides.', time: '10:03', status: 'read' },
-  { me: false, t: `They're only slightly above range — nothing alarming. Let's adjust your diet before considering medication.`, time: '10:04' },
-  { me: true, t: 'Sounds good. Should I book a follow-up?', time: '10:05', status: 'read' }]
-  );
-  const [draft, setDraft] = useState('');
-  const [attach, setAttach] = useState(false);
-  const scRef = useRef(null);
+  const [msgs, setMsgs] = useState(CHAT_START), [draft, setDraft] = useState(''), [attach, setAttach] = useState(false);
+  const scRef = useRef(null), box = useRef(null), inCall = nav.stackKeys().includes('video');
   useEffect(() => {
     const end = () => { if (scRef.current) scRef.current.scrollTop = scRef.current.scrollHeight; };
     end();
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(end);   // lines grow when the type arrives
   }, [msgs]);
-  // Delivery lifecycle: sending → sent → read, each stated in words — never colour alone.
+  const mark = (id, status) => setMsgs((m) => m.map((x) => (x.id === id ? { ...x, status } : x)));
   const deliver = (id, reply) => {
-    setTimeout(() => setMsgs((m) => m.map((x) => x.id === id ? { ...x, status: 'sent' } : x)), 600);
-    setTimeout(() => setMsgs((m) => {
-      const upd = m.map((x) => x.id === id ? { ...x, status: 'read' } : x);
-      return reply ? [...upd, { me: false, t: reply, time: '10:06' }] : upd;
-    }), 1600);
+    setTimeout(() => mark(id, 'sent'), 600);
+    setTimeout(() => { mark(id, 'read'); if (reply) setMsgs((m) => [...m, { t: reply, time: '1:05 PM' }]); }, 1600);
   };
   const post = (msg, reply) => {
-    const id = Date.now() + Math.random();
-    const fail = window.NetSim.offline;
-    setMsgs((m) => [...m, { ...msg, id, time: '10:06', me: true, status: fail ? 'failed' : 'sending' }]);
+    const id = Date.now() + Math.random(), fail = window.NetSim.offline;
+    setMsgs((m) => [...m, { ...msg, id, time: '1:05 PM', me: true, status: fail ? 'failed' : 'sending' }]);
     if (!fail) deliver(id, reply);
   };
   const send = () => {
     if (!draft.trim()) return;
-    post({ t: draft.trim() }, 'Yes — book a video follow-up next week and we\u2019ll check progress.');
-    setDraft('');
+    post({ t: draft.trim() }, 'Yes, book a video follow-up next week and we will check progress.');
+    setDraft(''); box.current.focus();
   };
   const retry = (id) => {
-    if (window.NetSim.offline) { nav.toast('Still offline — the message stays here unsent', 'cloud-slash'); return; }
-    setMsgs((m) => m.map((x) => x.id === id ? { ...x, status: 'sending' } : x));
-    deliver(id);
+    if (window.NetSim.offline) { nav.toast('Still offline. Your message is kept here', 'cloud-slash'); return; }
+    mark(id, 'sending'); deliver(id);
   };
-  const sendAttach = (name, meta) => { setAttach(false); post({ att: { name, meta } }); };
-  const stText = { sending: 'Sending…', sent: 'Sent ✓', read: 'Read ✓✓' };
+  const add = (icon, title, sub, t, meta) => <MRow icon={icon} title={title} sub={sub} onClick={() => { setAttach(false); post({ t, meta }); }} />;
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />}
-      title={<span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}><Avatar tone={d.tone} size={28} radius={9} style={{ fontSize: 11 }}>{d.initials}</Avatar><span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.15 }}>{dr}<small style={{ fontSize: 12, fontWeight: 600, color: 'var(--fg-muted)' }}>Replies within 24 h · Mon–Sat</small></span></span>}
-      trailing={<MIconBtn icon="camera-video" ariaLabel="Start video consult" onClick={() => nav.push('video', { id: d.id })} />} />
-      <div className="scroll chat-scroll" ref={scRef} style={{ background: 'var(--bg-2)' }}>
-        <MBanner tone="warn" title="Not for emergencies">Chest pain, breathlessness or heavy bleeding? Don’t wait for a reply.
-          <span style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-            <button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => nav.tab('sos')}>Open SOS</button>
-            <button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => nav.push('booking', { id: d.id, doc: d })}>Book urgent video</button>
-          </span>
-        </MBanner>
-        <p className="muted center" style={{ fontSize: 11.5, margin: '10px 8px 0', lineHeight: 1.5 }}>Mon–Sat, 9 AM–6 PM IST · reply by <b>tomorrow 10 AM</b></p>
-        <div className="chat-day">Today</div>
-        {msgs.map((m, i) => (
-          <React.Fragment key={m.id || i}>
-            <div className={`bubble ${m.me ? 'me' : 'them'}`} style={{ overflowWrap: 'anywhere' }}>
-              {m.att ? <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><I name="paperclip" style={{ fontSize: 15 }} /><span><b style={{ display: 'block', fontSize: 12.5 }}>{m.att.name}</b><span style={{ fontSize: 12 }}>{m.att.meta}</span></span></span> : m.t}
-              <span className="time">{m.time}{m.me && m.status && m.status !== 'failed' ? ` · ${stText[m.status]}` : ''}</span>
-            </div>
-            {m.me && m.status === 'failed' && (
-              <div style={{ textAlign: 'right', margin: '-10px 0 -6px' }}>
-                <button onClick={() => retry(m.id)} style={{ border: 0, background: 'transparent', color: 'var(--warn-fg)', fontSize: 11.5, fontWeight: 700, display: 'inline-flex', gap: 5, alignItems: 'center', cursor: 'pointer', minHeight: 44, padding: '0 6px', borderRadius: 12, fontFamily: 'var(--font-body)' }}>
-                  <I name="exclamation-triangle" />Not sent — tap to retry
-                </button>
-              </div>
-            )}
-          </React.Fragment>
-        ))}
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={d.name} sub="Replies by tomorrow, 10 AM"
+        trailing={<MIconBtn icon="camera-video" ariaLabel={inCall ? 'Back to the call' : 'Start a video visit'} onClick={() => (inCall ? nav.popTo('video') : nav.push('video', { id: d.id, doc: d }))} />} />
+      <div className="scroll" ref={scRef}>
+        <div className="talk" role="log" aria-label={`Chat with ${d.name}`}>
+          <p className="when center">Replies come Mon to Sat, 9 AM to 6 PM.<br />Need it sooner? <button type="button" className="link" onClick={() => nav.push('booking', { id: d.id, doc: d })}>Book an urgent video</button></p>
+          <p className="when">Today</p>
+          {msgs.map((m, i) => (
+            <React.Fragment key={m.id || i}>
+              <div className={`bubble ${m.me ? 'me' : ''}`}>{m.meta && <I name="paperclip" />} {m.t}<small>{[m.meta, m.time, CHAT_SENT[m.status]].filter(Boolean).join(', ')}</small></div>
+              {m.status === 'failed' && <StateLine icon="cloud-slash" tone="warn" act="Try again" onAct={() => retry(m.id)}>Not sent</StateLine>}
+            </React.Fragment>
+          ))}
+          <MBanner tone="warn" title="Not for emergencies">Chest pain, breathlessness or heavy bleeding? Do not wait for a reply. <button type="button" className="link" onClick={() => nav.tab('sos')}>Open SOS</button></MBanner>
+        </div>
       </div>
-      <div className="chat-bar">
-        <MIconBtn icon="plus" ariaLabel="Attach" onClick={() => setAttach(true)} />
-        <input placeholder="Message…" aria-label="Message" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && send()} />
-        <MIconBtn icon="send" variant="solid" ariaLabel="Send" onClick={send} />
+      <div className="talk-bar">
+        <MIconBtn icon="plus-lg" ariaLabel="Add a photo, record or PDF" onClick={() => setAttach(true)} />
+        <MField ariaLabel="Your message" placeholder="Your message" innerRef={box} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && send()} />
+        <MIconBtn icon="send" variant="solid" ariaLabel="Send" disabled={!draft.trim()} onClick={send} />
       </div>
       {attach && (
-        <BottomSheet title="Attach to this chat" sub={`${dr} sees it with your next message — nothing shares from your vault unless you pick it`} onClose={() => setAttach(false)}>
-          <MList>
-            <MRow icon="image" iconTone="blue" title="Photo" sub="Symptom photo · JPG/PNG up to 10 MB" onClick={() => sendAttach('rash_left_arm.jpg', 'Photo · JPG · 2.4 MB')} />
-            <MRow icon="file-earmark-medical" iconTone="teal" title="Record from your vault" sub="e.g. Lipid Panel · shared view-only" onClick={() => sendAttach('Lipid Panel — 10 Jun', 'Vault record · view-only')} />
-            <MRow icon="file-earmark-pdf" iconTone="red" title="PDF document" sub="Up to 20 pages · 25 MB" onClick={() => sendAttach('Outside_lab_report.pdf', 'PDF · 1.1 MB')} />
-          </MList>
+        <BottomSheet title="Send a file" sub={`It goes to ${d.name} as soon as you pick it. Nothing else in your records is shared.`} onClose={() => setAttach(false)}>
+          {add('image', 'Photo', 'JPG or PNG, up to 10 MB', 'rash_left_arm.jpg', 'Photo, 2.4 MB')}
+          {add('file-earmark-medical', 'Lipid Panel', 'From your records, view only', 'Lipid Panel, 10 Jun', 'Record, view only')}
+          {add('file-earmark-pdf', 'PDF', 'Up to 20 pages, 25 MB', 'Outside_lab_report.pdf', 'PDF, 1.1 MB')}
         </BottomSheet>
       )}
-    </React.Fragment>);
+    </>
+  );
+}
 
+// ── Appointments ──────────────────────────────────────────────────────
+const apptAt = (a) => new Date(`${a.when.split(', ').pop()} 2026 ${a.time}`);
+const apptDay = (a) => apptAt(a).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+const apptClock = (a, plus) => new Date(+apptAt(a) + plus * 60000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+const apptWith = (a) => `${a.mode === 'In person' ? 'Visit to' : `${a.mode} with`} ${a.doc}`;
+const apptIcon = (a) => (a.mode === 'Video' ? 'camera-video' : a.mode === 'Voice' ? 'telephone' : a.mode === 'Chat' ? 'chat-dots' : 'hospital');
+// the doctor behind a visit, also one who only exists in a speciality list
+function apptDoc(a) {
+  const { DOCTORS, SPECIALTIES, docsForSpec } = window.DB;
+  return DOCTORS.find((d) => d.name === a.doc) || SPECIALTIES.flatMap((s) => docsForSpec(s.label)).find((d) => d.name === a.doc && d.spec === a.spec) || DOCTORS[0];
+}
+// What you can do about a coming visit: get into it, or write to the doctor
+function ApptFoot({ a, nav, onJoin }) {
+  const doc = apptDoc(a), video = a.mode === 'Video', place = a.mode === 'In person';
+  return (
+    <Foot note={video ? `Join from ${apptClock(a, -15)}, held until ${apptClock(a, 10)}` : undefined}><div className="btns">
+      {video && <MButton onClick={onJoin}>Join the call</MButton>}
+      {place && <MButton onClick={() => nav.toast('Opening directions', 'geo-alt')}>Directions</MButton>}
+      {video || place ? <MIconBtn icon="chat-dots" ariaLabel={`Message ${a.doc}`} onClick={() => nav.push('chat', { id: doc.id, doc })} /> : <MButton onClick={() => nav.push('chat', { id: doc.id, doc })}>Message the doctor</MButton>}
+    </div></Foot>
+  );
 }
 
 function ScreenAppointments({ nav }) {
-  const { APPTS } = window.DB;
-  const [tab, setTab] = useState('upcoming');
-  const [preJoin, setPreJoin] = useState(null);
-  const joinRefs = useRef({});
-  const closePreJoin = () => { const id = preJoin && preJoin.id; setPreJoin(null); setTimeout(() => { const el = joinRefs.current[id]; el && el.focus(); }, 0); };
-  const list = APPTS.filter((a) => a.status === tab);
-  const docOf = (a) => window.DB.DOCTORS.find((x) => x.initials === a.initials) || window.DB.DOCTORS[0];
+  const { APPTS } = window.DB, [tab, setTab] = useState('upcoming'), [check, setCheck] = useState(false);
+  const all = [...APPTS].sort((a, b) => apptAt(a) - apptAt(b)), coming = all.filter((a) => a.status === 'upcoming');
+  const now = tab === 'upcoming', next = now && coming[0], list = now ? coming.slice(1) : all.filter((a) => a.status !== 'upcoming').reverse();
+  const open = (a) => nav.push('apptDetail', { id: a.id });
   return (
-    <React.Fragment>
+    <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Appointments" />
       <div className="scroll">
-        <MSeg options={[{ value: 'upcoming', label: 'Upcoming' }, { value: 'past', label: 'Past' }]} value={tab} onChange={setTab} />
-        <div className="spacer-16" />
-        <div className="stack-12">
-          {list.map((a) =>
-          <div key={a.id} className="card-soft">
-              <button onClick={() => nav.push('apptDetail', { id: a.id })} className="gl-appt" aria-label={`${a.doc}, ${a.spec}, ${a.when} at ${a.time} IST, ${a.mode}`}>
-                <span className="gl-date" style={{ width: 52, height: 58 }}>{/^[A-Z]/.test(a.when) && <b>{a.when.slice(0, 3).toUpperCase()}</b>}<span>{(a.when.match(/\d+/) || [''])[0]}</span><em>{(a.when.match(/[A-Z][a-z]{2}$/) || [''])[0]}</em></span>
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <span className="gl-num" style={{ fontSize: 18, display: 'block' }}>{a.time}</span>
-                  <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, color: 'var(--fg-1)', marginTop: 4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{a.doc}</span>
-                  <span style={{ display: 'block', fontSize: 12.5, color: 'var(--fg-muted)', marginTop: 1 }}>{a.spec}</span>
-                </span>
-                <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 8, flexShrink: 0 }}>
-                  <MStatus tone={a.mode === 'Video' ? 'blue' : 'purple'} dot={false}><I name={a.mode === 'Video' ? 'camera-video' : 'hospital'} />{a.mode === 'Video' ? 'Video' : 'Clinic'}</MStatus>
-                  {tab === 'upcoming' && a.mode === 'Video' && <span style={{ fontSize: 12, color: 'var(--fg-muted)', fontWeight: 600 }}>Join −15 min</span>}
-                </span>
-              </button>
-              {tab === 'upcoming' &&
-            <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
-                  {a.mode === 'Video' ?
-              <MButton variant="primary" block icon="camera-video" innerRef={(el) => joinRefs.current[a.id] = el} onClick={() => setPreJoin(a)}>Join call</MButton> :
-              <MButton variant="primary" block icon="geo-alt" onClick={() => nav.toast('Directions to ' + a.doc, 'geo-alt')}>Directions</MButton>}
-                  <MButton variant="secondary" icon="chat-dots" ariaLabel="Message doctor" onClick={() => nav.push('chat', { id: docOf(a).id })} />
-                </div>
-            }
-              {tab === 'past' &&
-            <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
-                  <MButton variant="secondary" block icon="file-earmark-text" onClick={() => nav.push('recordDetail', { cat: 'notes', i: 2 })}>Visit summary</MButton>
-                  <MButton variant="secondary" block icon="arrow-repeat" onClick={() => nav.push('booking', { id: docOf(a).id })}>Rebook</MButton>
-                </div>
-            }
-            </div>
-          )}
-          {list.length === 0 && <p className="muted center" style={{ padding: 30 }}>No {tab} appointments.</p>}
-        </div>
+        <MSeg label="Show" options={[{ value: 'upcoming', label: 'Upcoming' }, { value: 'past', label: 'Past' }]} value={tab} onChange={setTab} />
+        {next && <>
+          <SectionLabel action="Details" onAction={() => open(next)}>Next</SectionLabel>
+          <button type="button" className="open" onClick={() => open(next)}>
+            <Big label={apptDay(next)} value={next.time} />
+            <span>{apptWith(next)}</span>
+          </button>
+          {list.length > 0 && <SectionLabel>After that</SectionLabel>}
+        </>}
+        {!now && <div className="gap-l" />}
+        {list.length > 0 && <Slab>{list.map((a) => <MRow key={a.id} icon={apptIcon(a)} title={a.doc} sub={now ? `${a.when}, ${a.time}` : a.status === 'cancelled' ? `${a.when}, cancelled` : `${a.when}, ${a.spec}`} onClick={() => open(a)} />)}</Slab>}
+        {!next && !list.length && <StateEmpty icon="calendar4" title={now ? 'No visits coming up' : 'No past visits'} actionLabel={now ? 'Find a doctor' : undefined} onAction={() => nav.tab('doctors')}>{now ? 'A visit you book shows up here.' : 'A visit moves here once it is over.'}</StateEmpty>}
       </div>
-      {preJoin &&
-      <PreJoinSheet doctor={docOf(preJoin)} appt={preJoin}
-      onCancel={closePreJoin}
-      onJoin={(m) => { setPreJoin(null); nav.push('video', { id: docOf(preJoin).id, media: m, appt: preJoin }); }} />
-      }
-    </React.Fragment>);
-
+      {next && <ApptFoot a={next} nav={nav} onJoin={() => setCheck(true)} />}
+      {check && next && <PreJoinSheet doctor={apptDoc(next)} appt={next} onCancel={() => setCheck(false)} onJoin={(m) => { setCheck(false); nav.push('video', { id: apptDoc(next).id, doc: apptDoc(next), media: m, appt: next }); }} />}
+    </>
+  );
 }
 
+// ── Main doctor ───────────────────────────────────────────────────────
 function ScreenPcpPicker({ nav }) {
-  const { DOCTORS } = window.DB;
-  const [q, setQ] = useState('');
-  const query = q.trim().toLowerCase();
-  const list = query ?
-  DOCTORS.filter((d) => d.name.toLowerCase().includes(query) || d.spec.toLowerCase().includes(query)) :
-  DOCTORS;
+  const { DOCTORS } = window.DB, [q, setQ] = useState(''), [pick, setPick] = useState(null), query = q.trim().toLowerCase();
+  const list = DOCTORS.filter((d) => `${d.name} ${d.spec} ${d.hospital}`.toLowerCase().includes(query)), doc = DOCTORS.find((d) => d.id === pick);
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Select your doctor" />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Main doctor" />
       <div className="scroll">
-        <p style={{ fontSize: 13.5, color: 'var(--fg-muted)', lineHeight: 1.5, margin: '0 0 12px' }}>
-          Pick your primary care provider for referrals and shared records.
-        </p>
-        <MSearch placeholder="Search doctor by name" value={q} onChange={(e) => setQ(e.target.value)} />
-
-        <div className="spacer-16" />
-        <SectionLabel>{query ? `${list.length} result${list.length === 1 ? '' : 's'}` : 'Your doctors'}</SectionLabel>
-        <MList style={{ marginTop: 8 }}>
-          {list.map((d) =>
-          <MRow key={d.id}
-          leading={<Avatar tone={d.tone} size={40} radius={13}>{d.initials}</Avatar>}
-          title={d.name} sub={`${d.spec} · ${d.hospital}`}
-          onClick={() => {nav.toast(`${d.name} set as your doctor`, 'check-circle');nav.pop();}} />
-          )}
-        </MList>
-        {list.length === 0 &&
-        <p className="muted center" style={{ padding: 30 }}>No doctors match “{q}”.</p>
-        }
+        <p className="lead">For referrals and shared records.</p>
+        <div className="gap" />
+        <MSearch placeholder="Name or speciality" value={q} onChange={(e) => setQ(e.target.value)} />
+        <div className="gap-l" />
+        {list.length ? <Slab label="Doctors">{list.map((d) => <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={d.spec} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
+          : <StateEmpty icon="search" title="No one matches" actionLabel="Clear search" onAction={() => setQ('')}>Try a shorter name.</StateEmpty>}
       </div>
-    </React.Fragment>);
-
+      <Foot><MButton block disabled={!doc} onClick={() => { nav.pop(); nav.toast(`${doc.name} is your main doctor`); }}>{doc ? `Choose ${doc.name}` : 'Choose a doctor'}</MButton></Foot>
+    </>
+  );
 }
 
-Object.assign(window, { ScreenDocProfile, ScreenBooking, ScreenBookingDone, ScreenVideoCall, ScreenChat, ScreenAppointments, ScreenPcpPicker });
+Object.assign(window, { ScreenDocProfile, ScreenBooking, ScreenBookingDone, ScreenVideoCall, ScreenChat, ScreenAppointments, ScreenPcpPicker, apptAt, apptDay, apptDoc, ApptFoot });

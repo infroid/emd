@@ -45,7 +45,7 @@ function AbhaProvider({ children }) {
           grantedTo: r.requester, org: r.org, kind: r.kind, tone: r.tone, initials: r.initials,
           purpose: r.purpose,
           hiTypes: artefact.hiTypes || r.hiTypes,
-          from: r.from, to: r.to,
+          from: artefact.from || r.from, to: artefact.to || r.to,
           grantedOn: 'just now', expires: 'in ' + (artefact.expiry || r.expiry), accesses: 0,
         }, ...cs]);
       }
@@ -133,7 +133,7 @@ function AbhaCard({ identity, onClick, tr }) {
   return (
     <Slab className="violet id-card" onClick={onClick} label={onClick ? T('Open your ABHA card', 'अपना ABHA कार्ड खोलें') : undefined}>
       <span className="m"><b>{id.name}</b><span className="code">{id.number}</span><span className="code muted">{id.address}</span></span>
-      <span className="plate"><QrMock size={76} seed={id.number} logo={false} /></span>
+      <span className="plate"><QrMock size={76} seed={id.address} logo={false} /></span>
     </Slab>
   );
 }
@@ -145,7 +145,10 @@ function HiChip({ type, active, onClick, tr }) {
 }
 // the kinds of record in one readable line
 function hiWords(types, tr) { const T = tr || ((x) => x); return types.map(t => { const m = (window.DB.HI_TYPES || {})[t]; return m ? T(m.label, m.hi) : t; }).join(', '); }
-const LANGS = [{ value: 'en', label: 'EN' }, { value: 'hi', label: 'हिं', lang: 'hi' }];
-function LangToggle({ lang, onChange }) { return <MSeg small label="Language" options={LANGS} value={lang} onChange={onChange} />; }
+// One key that shows the other language, in its own script
+function LangToggle({ lang, onChange }) {
+  const next = lang === 'hi' ? 'en' : 'hi';
+  return <button type="button" className="key word" lang={next} aria-label={next === 'hi' ? 'हिन्दी में देखें' : 'Show in English'} onClick={() => onChange(next)}>{next === 'hi' ? 'हि' : 'EN'}</button>;
+}
 
 Object.assign(window, { AbhaProvider, useAbha, QrMock, AbhaCard, HiChip, hiWords, LangToggle });

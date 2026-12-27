@@ -24,7 +24,7 @@ const PjMedia = {
 };
 const pjOffline = () => PjMedia.env.offline || (window.NetSim && window.NetSim.forced) || navigator.onLine === false;
 
-function PreJoinSheet({ doctor, appt, onCancel, onJoin }) {
+function PreJoinSheet({ doctor, appt, test, onCancel, onJoin }) {
   const box = usePjRef(null), scrim = usePjRef(null), opener = usePjRef(document.activeElement);
   useSheetMotion(box, scrim);
   const [cam, setCam] = usePjState(false);
@@ -87,8 +87,8 @@ function PreJoinSheet({ doctor, appt, onCancel, onJoin }) {
   // Every message is derived from the current state only, so nothing can go stale.
   const camNote = env.camBlocked ? 'Blocked. Allow the camera in your browser settings' : busy === 'camera' ? 'Asking for permission…' : cam ? 'On' : 'Off';
   const micNote = env.micMissing ? 'No microphone found. Connect one' : busy === 'mic' ? 'Asking for permission…' : mic ? 'On' : 'Off';
-  const cta = offline ? 'Waiting for connection' : cam && mic ? 'Join with camera and mic' : cam ? 'Join muted' : mic ? 'Join without camera' : 'Join without camera or mic';
-  const join = () => { if (!offline) onJoin({ cam, mic, recording: rec }); };
+  const cta = test ? 'Done' : offline ? 'Waiting for connection' : cam && mic ? 'Join with camera and mic' : cam ? 'Join muted' : mic ? 'Join without camera' : 'Join without camera or mic';
+  const join = () => { if (test || !offline) onJoin({ cam, mic, recording: rec }); };
   const row = (icon, title, note, tone, on, set, kind) => (
     <MRow icon={icon} title={title} sub={note} tone={tone} end={<MSwitch on={on} onChange={set} label={title} busy={busy === kind} />} />
   );
@@ -99,19 +99,19 @@ function PreJoinSheet({ doctor, appt, onCancel, onJoin }) {
       <div className="sheet-scrim" ref={scrim} onClick={onCancel} />
       <div className="sheet" ref={box} role="dialog" aria-modal="true" aria-labelledby="pj-title" aria-describedby="pj-sub" tabIndex={-1}>
         <div className="handle" />
-        <h3 id="pj-title">Ready to join?</h3>
-        <p id="pj-sub">{doctor.name}, {appt ? `${appt.when}, ${appt.time}` : 'now'}. Everything is off until you turn it on.</p>
+        <h3 id="pj-title">{test ? 'Test camera and microphone' : 'Ready to join?'}</h3>
+        <p id="pj-sub">{test ? 'Turn each one on to try it. Nothing is sent.' : `${doctor.name}, ${appt ? `${appt.when}, ${appt.time}` : 'now'}. Everything is off until you turn it on.`}</p>
         <div className="body long">
           {offline && <StateLine icon="cloud-slash" tone="warn" act={checking ? 'Checking…' : 'Try again'} onAct={retry} busy={checking}>You are offline</StateLine>}
           {row('camera-video', 'Camera', camNote, env.camBlocked && 'warn', cam, (v) => ask('camera', v), 'camera')}
           {row('mic', 'Microphone', micNote, env.micMissing && 'warn', mic, (v) => ask('mic', v), 'mic')}
-          {row('record-circle', 'Recording', rec ? 'You agreed. It starts once connected' : 'Optional. The visit goes ahead either way', '', rec, setRec)}
+          {!test && row('record-circle', 'Recording', rec ? 'You agreed. You start it during the visit' : 'Optional. The visit goes ahead either way', '', rec, setRec)}
           <ProtoBox>
             <Pills label="Simulate" options={sims.map(([value, label]) => ({ value, label }))} value={sims.map(([k]) => k).filter(k => env[k])} onChange={(k) => setSim({ [k]: !env[k] })} />
           </ProtoBox>
         </div>
-        <MButton block onClick={join} disabled={offline}>{cta}</MButton>
-        <MButton variant="quiet" block onClick={onCancel}>Not now</MButton>
+        <MButton block onClick={join} disabled={offline && !test}>{cta}</MButton>
+        {!test && <MButton variant="quiet" block onClick={onCancel}>Not now</MButton>}
       </div>
     </>
   );

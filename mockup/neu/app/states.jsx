@@ -83,14 +83,5 @@ function PermissionState({ icon = 'shield-lock', title, why, settingsLabel = 'Op
   );
 }
 
-// ── Partly done: what worked, what still needs another try ──
-function PartialBanner({ title = 'Partly done', okLabel, failLabel, retryLabel = 'Try the rest again', onRetry, busy }) {
-  return (
-    <div className="stack" role="status">
-      <MBanner tone="warn" title={title}>{okLabel}. {failLabel}.</MBanner>
-      {onRetry && <MButton variant="secondary" onClick={onRetry} disabled={busy}>{busy ? 'Trying…' : retryLabel}</MButton>}
-    </div>
-  );
-}
 
-Object.assign(window, { useOnline, StateLoading, StateEmpty, StateError, StateLine, OfflineBar, PermissionState, StaleBadge, PartialBanner });
+Object.assign(window, { useOnline, StateLoading, StateEmpty, StateError, StateLine, OfflineBar, PermissionState, StaleBadge });

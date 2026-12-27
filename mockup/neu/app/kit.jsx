@@ -65,7 +65,7 @@ function Facts({ items }) { return <div className="facts">{items.map(([v, k]) =>
 // ── Moments ───────────────────────────────────────────────────
 // Something finished, or nothing is here yet. One object in a dish, one title, one sentence
 function Moment({ obj, icon, title, children, small }) {
-  return <div className={`moment ${small ? 's' : ''}`}><div className="dish">{obj ? <Obj name={obj} size={small ? 76 : 140} /> : <I name={icon || 'inbox'} style={{ fontSize: 38, color: 'var(--faint)' }} />}</div><h2>{title}</h2>{children}</div>;
+  return <div className={`moment ${small ? 's' : ''}`}><div className="dish">{obj ? <Obj name={obj} size={small ? 76 : 140} /> : <I name={icon || 'inbox'} style={{ fontSize: 38, color: 'var(--muted)' }} />}</div><h2>{title}</h2>{children}</div>;
 }
 // where a longer task stands: 0-based step of n
 function Steps({ n, at }) { return <div className="steps" role="img" aria-label={`Step ${at + 1} of ${n}`}>{Array.from({ length: n }).map((_, i) => <i key={i} className={i <= at ? 'on' : ''} />)}</div>; }

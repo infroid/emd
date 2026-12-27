@@ -1,250 +1,154 @@
-// screens_sos2.jsx — SOS incident history + detail, add emergency contact,
-// and the editable Medical ID.
+// screens_sos2.jsx: past requests, one of them, adding an emergency contact, editing the Medical ID.
 
-const { useState, useRef } = React;
+const { useState, useRef, useEffect } = React;
 
-// ── Incident history ──────────────────────────────────────────────────
-// Every row in this prototype is either a seeded illustrative example
-// ("Simulated") or an entry written by the SOS state simulator
-// ("Prototype attempt"). Both are labelled visibly and for assistive tech.
-function IncTag({ sim }) {
-  return <span className={`m-status ${sim ? 'amber' : 'blue'}`} style={{ fontSize: 12, padding: '2px 8px', letterSpacing: '.02em', flexShrink: 0 }}>{sim ? 'Simulated' : 'Prototype attempt'}</span>;
-}
-// A long outcome ("Cancelled — never acknowledged") would push the title out of its row: it goes below instead.
-const longStatus = (inc) => inc.status.length > 14;
-const IncStatus = ({ inc }) => <ResultChip state={window.DB.clinicalState(inc.status) || 'resolved'} style={longStatus(inc) ? { padding: 0, whiteSpace: 'normal' } : undefined}>{inc.status}</ResultChip>;
-const incTagText = (inc) => (inc.sim ? 'Simulated' : 'Prototype attempt');
+// ── Past requests ─────────────────────────────────────────────────────
+// Every entry is either a sample (sim) or was made with the simulator of the SOS screen. The heading above
+// the list says which, and each row says it again to a screen reader.
+const INC_ICON = { 'SOS response': 'ambulance', 'Test alert': 'broadcast-pin' };
+const incWords = (s) => String(s).replace(/ [·—] /g, ', ');   // the sample data joins facts with dots and dashes
+const incFine = (inc) => ['Resolved', 'Ended', 'Simulated'].includes(inc.status);   // fine is silent
 
 function runTestAlert() {
-  const now = new Date();
-  const t = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const now = window.DB.now(), t = now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toUpperCase();
   window.DB.INCIDENTS.unshift({
-    id: 'inc-test-' + now.getTime(), sim: true, kind: 'Test alert', icon: 'broadcast-pin', tone: 'green',
-    when: now.toLocaleDateString([], { weekday: 'short' }) + ' · ' + t, status: 'Simulated',
-    responder: 'Simulation — nothing was notified',
-    outcome: 'A simulated drill for the prototype. No contact, service or provider was notified and nothing was sent.',
-    timeline: [[t, 'Test alert started in the prototype'], [t, 'No message, call or notification was sent']],
-    shared: [],
+    id: `inc-test-${now.getTime()}`, sim: true, kind: 'Test alert', icon: 'broadcast-pin', tone: 'green', status: 'Simulated',
+    when: `${now.toLocaleDateString([], { weekday: 'short' })} · ${t}`, responder: 'Nobody, this was a simulation',
+    outcome: 'A test in this demo. Nobody was told and nothing was sent.',
+    timeline: [[t, 'Test started in this demo'], [t, 'No message or call was sent']], shared: [],
   });
 }
 
 function ScreenIncidents({ nav }) {
-  const { INCIDENTS } = window.DB;
+  const { INCIDENTS } = window.DB, mine = INCIDENTS.filter(i => !i.sim), samples = INCIDENTS.filter(i => i.sim);
+  const list = (all, what) => <Slab>{all.map(inc => (
+    <MRow key={inc.id} icon={INC_ICON[inc.kind] || inc.icon} title={inc.kind} sub={incFine(inc) ? incWords(inc.when) : inc.status}
+      ariaLabel={`${what}. ${inc.kind}, ${incWords(inc.when)}, ${incWords(inc.responder)}, ${inc.status}`} onClick={() => nav.push('incidentDetail', { id: inc.id })} />
+  ))}</Slab>;
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Incident history" />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Past requests" />
       <div className="scroll">
-        <MBanner className="sos-warn" tone="warn" title="Prototype activity">Sample events only. No request, alert or record access occurred.</MBanner>
-        <div className="spacer-12" />
-        <MList>
-          {INCIDENTS.map(inc => (
-            <MRow key={inc.id} icon={inc.icon} iconTone={inc.tone} title={inc.kind}
-              ariaLabel={`${incTagText(inc)} — ${inc.kind}, ${inc.when}, ${inc.responder}, ${inc.status}`}
-              sub={<span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3 }}><IncTag sim={inc.sim} /><span>{inc.when} · {inc.responder}</span>{longStatus(inc) && <IncStatus inc={inc} />}</span>}
-              trailing={longStatus(inc) ? null : <IncStatus inc={inc} />} onClick={() => nav.push('incidentDetail', { id: inc.id })} />
-          ))}
-        </MList>
-        <div className="spacer-16" />
-        <MButton variant="secondary" block icon="broadcast-pin" onClick={() => { runTestAlert(); nav.toast('Simulated test alert logged — nothing was notified', 'broadcast-pin'); }}>Run a test alert</MButton>
-        <p className="muted center" style={{ fontSize: 11.5, marginTop: 10 }}>Prototype simulation only — no contacts or services are notified.</p>
+        {mine.length > 0 && <><SectionLabel>Tried in this demo</SectionLabel>{list(mine, 'Tried in this demo')}</>}
+        <SectionLabel>Samples</SectionLabel>
+        {list(samples, 'Sample')}
+        <p className="small muted gap-t">No request, alert or record access happened.</p>
       </div>
-    </React.Fragment>
+      <Foot note="Nobody is told"><MButton variant="secondary" block onClick={() => { runTestAlert(); nav.toast('Test saved. Nobody was told', 'broadcast-pin'); }}>Run a test alert</MButton></Foot>
+    </>
   );
 }
 
-// ── One incident (timeline) ───────────────────────────────────────────
 function ScreenIncidentDetail({ nav, params }) {
-  const { INCIDENTS } = window.DB;
-  const inc = INCIDENTS.find(i => i.id === params.id) || INCIDENTS[0];
-  const toneCls = { red: 'tl-item', green: 'tl-item green', blue: 'tl-item blue' };
+  const { INCIDENTS } = window.DB, inc = INCIDENTS.find(i => i.id === params.id) || INCIDENTS[0], [menu, setMenu] = useState(false);
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={inc.detailTitle || inc.kind} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={inc.kind} sub={incWords(inc.when)} trailing={<MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setMenu(true)} />} />
+      {menu && <MMenu onClose={() => setMenu(false)} items={[
+        { icon: 'download', label: 'Preview sample report', onClick: () => nav.toast('Demo only. No report was made', 'download') },
+        { icon: 'chat-left-dots', label: 'Report an issue', onClick: () => nav.push('supportChat', { topic: inc.kind }) },
+      ]} />}
       <div className="scroll">
-        <div className="card-soft" style={{ display: 'flex', gap: 13, alignItems: 'center', marginBottom: 12 }}>
-          <span className={`ico tone-${inc.tone}`} style={{ width: 46, height: 46, borderRadius: 14, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}><I name={inc.icon} /></span>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
-              <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, margin: 0, color: 'var(--fg-1)' }}>{inc.when}</p>
-              <IncTag sim={inc.sim} />
-            </div>
-            <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{inc.responder}</p>
-            {longStatus(inc) && <div style={{ marginTop: 6 }}><IncStatus inc={inc} /></div>}
-          </div>
-          {!longStatus(inc) && <IncStatus inc={inc} />}
-        </div>
-
-        <MBanner className="sos-warn" tone="warn" title={inc.sim ? 'Simulated example · Prototype only' : 'Prototype attempt · Prototype only'}>
-          {inc.sim
-            ? 'Illustrative values — not a real emergency or health record.'
-            : 'A prototype attempt — no service or contact was reached.'}
-        </MBanner>
-        <div className="spacer-12" />
-        <MBanner tone="info" title={inc.sim ? 'Sample outcome' : 'Recorded outcome'}>{inc.outcome}</MBanner>
-
-        <div className="spacer-16" />
-        <SectionLabel>Timeline</SectionLabel>
-        <div className="card-soft" style={{ marginBottom: 14 }}>
-          <div className="timeline">
-            {inc.timeline.map(([when, what], i) => (
-              <div key={i} className={i === inc.timeline.length - 1 ? 'tl-item green' : 'tl-item'} style={i === inc.timeline.length - 1 ? { paddingBottom: 0 } : undefined}>
-                <div className="when">{when}</div>
-                <div className="what">{what}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <SectionLabel>Sample data scope</SectionLabel>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
-          {inc.shared.map(s => <span key={s} className="hi-chip"><I name="check-circle" style={{ color: 'var(--success-fg)' }} />{s}</span>)}
-        </div>
-        <p className="muted" style={{ fontSize: 11.5, margin: '0 2px 16px' }}>No data was actually shared.</p>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <MButton variant="secondary" block icon="download" onClick={() => nav.toast('Prototype only — no report was generated or saved', 'download')}>Preview sample report</MButton>
-          <MButton variant="secondary" block icon="chat-left-dots" onClick={() => nav.push('supportChat', { topic: inc.kind })}>Report an issue</MButton>
-        </div>
+        <h2 className="say">{incWords(inc.outcome)}</h2>
+        <div className="gap" />
+        <MBanner tone="warn">{inc.sim ? 'A simulated sample, not a real emergency or health record.' : 'Tried in this demo. No service or contact was reached.'}</MBanner>
+        <div className="gap-l" />
+        <Slab className="pad"><Line items={inc.timeline.map(([when, what]) => ({ t: incWords(what), s: when }))} /></Slab>
+        <MDisclosure label="Details">
+          <KV rows={[['Status', inc.status], ['Who', incWords(inc.responder)], ['Shared', inc.shared.join(', ') || 'Nothing']]} />
+          <p>{inc.sim ? 'A sample. ' : ''}No data was actually shared.</p>
+        </MDisclosure>
       </div>
-    </React.Fragment>
+    </>
   );
 }
 
-// ── Add emergency contact ─────────────────────────────────────────────
+// ── Add an emergency contact ──────────────────────────────────────────
 const RELATIONS = ['Spouse', 'Parent', 'Sibling', 'Child', 'Friend', 'Doctor', 'Neighbour'];
 const REL_TONES = ['red', 'blue', 'green', 'purple', 'amber', 'teal'];
 
 function ScreenAddContact({ nav }) {
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [rel, setRel] = useState('Spouse');
-  const [primary, setPrimary] = useState(false);
-  const valid = name.trim().length > 1 && phone.trim().length >= 8;
+  const [name, setName] = useState(''), [phone, setPhone] = useState(''), [rel, setRel] = useState('Spouse'), [primary, setPrimary] = useState(false);
+  const valid = name.trim().length > 1 && phone.trim().length >= 8, before = window.DB.CONTACTS.find(c => c.primary);
   const save = () => {
     const initials = name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-    const c = { name: name.trim(), rel, phone: phone.trim(), tone: REL_TONES[name.length % REL_TONES.length], initials, primary };
     if (primary) window.DB.CONTACTS.forEach(x => { x.primary = false; });
-    window.DB.CONTACTS.push(c);
+    window.DB.CONTACTS.push({ name: name.trim(), rel, phone: phone.trim(), tone: REL_TONES[name.length % REL_TONES.length], initials, primary });
     nav.pop();
-    nav.toast(`${name.trim().split(' ')[0]} added — we'll text them a heads-up`, 'person-plus');
+    nav.toast(`${name.trim().split(' ')[0]} added`);
   };
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Add contact" />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Add a contact" />
       <div className="scroll">
-        <MBanner tone="info" title="What they'd receive">Your live location and condition, by SMS and app alert. This prototype sends nothing.</MBanner>
-        <div className="spacer-16" />
-        <div className="stack-12">
-          <MField id="ac-name" label="Full name" placeholder="e.g. Aanya Patel" value={name} onChange={e => setName(e.target.value)} />
-          <MField id="ac-phone" label="Phone number" placeholder="+91 XXXXX XXXXX" type="tel" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} help="Include the country code — they'll get a one-time confirmation text" />
-          <div className="m-field" role="group" aria-labelledby="ac-rel">
-            <label id="ac-rel">Relationship</label>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {RELATIONS.map(r => <MChip key={r} active={rel === r} onClick={() => setRel(r)}>{r}</MChip>)}
-            </div>
-          </div>
-          <div className="method-card" style={{ cursor: 'default' }}>
-            <span className="ico tone-red mc-ico"><I name="star" /></span>
-            <div style={{ flex: 1 }}><p className="mc-t">Primary contact</p><p className="mc-s">Called first, before anyone else</p></div>
-            <MSwitch label="Primary contact" on={primary} onChange={setPrimary} />
-          </div>
+        <div className="fields">
+          <MField label="Name" placeholder="Aanya Patel" value={name} onChange={e => setName(e.target.value)} />
+          <MField label="Phone" placeholder="+91 XXXXX XXXXX" type="tel" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} help="With country code. They confirm by text" />
+          <MField label="Who they are to you" options={RELATIONS} value={rel} onChange={e => setRel(e.target.value)} />
         </div>
-        <div className="spacer-16" />
-        <MButton variant="primary" block iconRight="check-lg" onClick={save} disabled={!valid}>Save contact</MButton>
+        <div className="gap-l" />
+        <Slab><MRow title="Call them first" sub={primary && before ? `Instead of ${before.name}` : 'Before anyone else'} end={<MSwitch label="Call them first" on={primary} onChange={setPrimary} />} /></Slab>
+        <p className="small muted gap-t">In an SOS they get your live location and condition, by SMS and app alert. This demo sends nothing.</p>
       </div>
-    </React.Fragment>
+      <Foot><MButton block onClick={save} disabled={!valid}>Save contact</MButton></Foot>
+    </>
   );
 }
 
-// ── Edit Medical ID ───────────────────────────────────────────────────
+// ── Edit the Medical ID ───────────────────────────────────────────────
 const BLOODS = ['A+', 'A−', 'B+', 'B−', 'AB+', 'AB−', 'O+', 'O−'];
 
-function ChipEditor({ items, onAdd, onRemove, placeholder, ariaLabel, tone = 'red' }) {
-  const [draft, setDraft] = useState('');
-  const add = () => { const v = draft.trim(); if (v && !items.includes(v)) onAdd(v); setDraft(''); };
-  // the pressed cross disappears with its chip, so focus moves to the next cross, or to Add
+const MED_LISTS = { allergies: ['Allergies', 'an allergy', 'Penicillin'], conditions: ['Conditions', 'a condition', 'Asthma'] };
+
+// A short list you can take from. The word Add opens a sheet
+function MedList({ title, items, onChange, onAdd }) {
   const box = useRef(null);
-  const remove = (a) => { onRemove(a); setTimeout(() => { const b = box.current && box.current.querySelector('.chip-x, .m-btn'); b && b.focus({ preventScroll: true }); }, 0); };
+  // the pressed cross goes with its row, so focus moves to the next cross, or to Add
+  const remove = (a) => { onChange(items.filter(x => x !== a)); setTimeout(() => { const b = box.current && (box.current.querySelector('.row .key') || box.current.querySelector('.link')); if (b) b.focus({ preventScroll: true }); }, 0); };
   return (
-    <div ref={box}>
-      <div style={{ display: 'flex', gap: '14px 8px', flexWrap: 'wrap', marginBottom: items.length ? 14 : 0 }}>
-        {items.map(a => (
-          <span key={a} className={`m-status ${tone}`} style={{ fontSize: 12.5, padding: '6px 8px 6px 12px', gap: 7 }}>
-            {a}
-            <button className="chip-x" onClick={() => remove(a)} aria-label={`Remove ${a}`} style={{ fontSize: 14 }}><I name="x-circle" aria-hidden="true" /></button>
-          </span>
-        ))}
-      </div>
-      <div style={{ display: 'flex', gap: 8 }}>
-        <input className="sheet-input" value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => e.key === 'Enter' && add()} placeholder={placeholder} aria-label={ariaLabel || placeholder}
-          style={{ flex: 1, minWidth: 0, padding: '10px 14px' }} />
-        <MButton variant="secondary" icon="plus-lg" ariaLabel="Add" onClick={add} />
-      </div>
+    <div ref={box} role="group" aria-label={title}>
+      <SectionLabel action="Add" onAction={onAdd}>{title}</SectionLabel>
+      <Slab>{items.length ? items.map(a => <MRow key={a} title={a} end={<MIconBtn icon="x-lg" variant="flat" ariaLabel={`Remove ${a}`} onClick={() => remove(a)} />} />) : <MRow title="None recorded" />}</Slab>
     </div>
+  );
+}
+function MedAddSheet({ list, items, onChange, onClose }) {
+  const [, one, example] = MED_LISTS[list], [draft, setDraft] = useState(''), field = useRef(null), v = draft.trim();
+  useEffect(() => { field.current.focus({ preventScroll: true }); }, []);
+  const add = () => { if (!v) return; if (!items.includes(v)) onChange([...items, v]); onClose(); };
+  return (
+    <BottomSheet title={`Add ${one}`} onClose={onClose} foot={<MButton block onClick={add} disabled={!v}>Add</MButton>}>
+      <MField ariaLabel={`Name of ${one}`} innerRef={field} placeholder={`For example ${example}`} value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }} />
+    </BottomSheet>
   );
 }
 
 function ScreenEditMedical({ nav }) {
-  const { USER } = window.DB;
-  const [blood, setBlood] = useState(USER.blood);
-  const [allergies, setAllergies] = useState([...USER.allergies]);
-  const [conditions, setConditions] = useState([...USER.conditions]);
-  const [height, setHeight] = useState(USER.height);
-  const [weight, setWeight] = useState(USER.weight);
-  const save = () => {
-    Object.assign(window.DB.USER, { blood, allergies, conditions, height, weight });
-    nav.pop();
-    nav.toast('Medical ID updated everywhere', 'check-circle');
-  };
+  const { USER } = window.DB, [f, setF] = useState(() => ({ blood: USER.blood, allergies: [...USER.allergies], conditions: [...USER.conditions], height: USER.height, weight: USER.weight }));
+  const [adding, setAdding] = useState(null), [leaving, setLeaving] = useState(false), set = (k) => (v) => setF(x => ({ ...x, [k]: v }));
+  const changed = Object.keys(f).some(k => String(f[k]) !== String(USER[k]));
+  const save = () => { Object.assign(USER, f); nav.pop(); nav.toast('Medical ID saved'); };
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Edit Medical ID"
-        trailing={<button className="m-btn ghost" onClick={save}>Save</button>} />
+    <>
+      <MHeader leading={<MBack onClick={() => (changed ? setLeaving(true) : nav.pop())} />} title="Edit Medical ID" />
       <div className="scroll">
-        <MBanner tone="warn" title="Responders rely on this">Shared automatically in every SOS and Break-the-Glass. Keep it exact.</MBanner>
-
-        <div className="spacer-16" />
-        <div role="group" aria-labelledby="mid-blood">
-        <SectionLabel id="mid-blood">Blood type</SectionLabel>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, marginBottom: 16 }}>
-          {BLOODS.map(b => (
-            <button key={b} className={`m-chip ${blood === b ? 'active' : ''}`} onClick={() => setBlood(b)} style={{ justifyContent: 'center', padding: '10px 0', fontFamily: 'var(--font-display)', fontWeight: 800 }} aria-pressed={blood === b}>{b}</button>
-          ))}
-        </div>
-        </div>
-
-        <div role="group" aria-labelledby="mid-allergies">
-        <SectionLabel id="mid-allergies">Allergies</SectionLabel>
-        <div className="card-soft" style={{ marginBottom: 16 }}>
-          <ChipEditor items={allergies} tone="red" placeholder="Add an allergy (e.g. Penicillin)" ariaLabel="Add an allergy"
-            onAdd={a => setAllergies(s => [...s, a])} onRemove={a => setAllergies(s => s.filter(x => x !== a))} />
-        </div>
-        </div>
-
-        <div role="group" aria-labelledby="mid-conditions">
-        <SectionLabel id="mid-conditions">Conditions</SectionLabel>
-        <div className="card-soft" style={{ marginBottom: 16 }}>
-          <ChipEditor items={conditions} tone="amber" placeholder="Add a condition (e.g. Asthma)" ariaLabel="Add a condition"
-            onAdd={c => setConditions(s => [...s, c])} onRemove={c => setConditions(s => s.filter(x => x !== c))} />
-        </div>
-        </div>
-
-        <div role="group" aria-labelledby="mid-body">
-        <SectionLabel id="mid-body">Body</SectionLabel>
-        <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
-          <div style={{ flex: 1 }}><MField id="mid-height" label="Height" value={height} onChange={e => setHeight(e.target.value)} /></div>
-          <div style={{ flex: 1 }}><MField id="mid-weight" label="Weight" value={weight} onChange={e => setWeight(e.target.value)} /></div>
-        </div>
-        </div>
-
-        <SectionLabel>Medications</SectionLabel>
-        <MList style={{ marginBottom: 16 }}>
-          <MRow leading={<Obj src="assets/obj/capsule.webp" size={38} />} title="Managed in Medications" sub="Current meds sync to your Medical ID automatically" onClick={() => nav.push('rx')} />
-        </MList>
-
-        <MButton variant="primary" block iconRight="check-lg" onClick={save}>Save Medical ID</MButton>
+        <MBanner tone="warn" title="Responders rely on this">Shared in every SOS and emergency access. Keep it exact.</MBanner>
+        <SectionLabel>Blood group</SectionLabel>
+        <Pills label="Blood group" options={BLOODS} value={f.blood} onChange={set('blood')} />
+        {Object.keys(MED_LISTS).map(k => <MedList key={k} title={MED_LISTS[k][0]} items={f[k]} onChange={set(k)} onAdd={() => setAdding(k)} />)}
+        <SectionLabel>Body</SectionLabel>
+        <div className="two"><MField label="Height" value={f.height} onChange={e => set('height')(e.target.value)} /><MField label="Weight" value={f.weight} onChange={e => set('weight')(e.target.value)} /></div>
+        <SectionLabel>Medicines</SectionLabel>
+        <Slab><MRow icon="pill" title="Your medicines list" sub="Added automatically" onClick={() => nav.push('rx')} /></Slab>
       </div>
-    </React.Fragment>
+      <Foot><MButton block onClick={save}>Save Medical ID</MButton></Foot>
+      {adding && <MedAddSheet list={adding} items={f[adding]} onChange={set(adding)} onClose={() => setAdding(null)} />}
+      {leaving && (
+        <BottomSheet title="Save your changes?" sub="They are not saved yet." onClose={() => setLeaving(false)}>
+          <div className="stack s"><MButton block onClick={save}>Save Medical ID</MButton><MButton variant="quiet" red block onClick={() => nav.pop()}>Leave without saving</MButton></div>
+        </BottomSheet>
+      )}
+    </>
   );
 }
 

@@ -22,8 +22,9 @@ const server = http.createServer((q, r) => {
 /* runs in the page */
 function measure({ SIZES }) {
   const live = document.querySelector('.screen.live'), root = [...live.querySelectorAll('.sheet, .m-menu, .m-dialog')].pop() || live, P = live.getBoundingClientRect();
+  const shut = (e) => { const d = e.closest('details:not([open])'); return !!d && !e.closest('summary'); };   // folded away, nobody sees it
   const own = (e, k) => parseFloat(getComputedStyle(e).getPropertyValue(k)) || 0;
-  const seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && r.top < P.bottom - 12 && r.bottom > P.top && s.visibility !== 'hidden' && s.opacity !== '0' && !e.closest('.sr, [hidden]'); };
+  const seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && r.top < P.bottom - 12 && r.bottom > P.top && s.visibility !== 'hidden' && s.opacity !== '0' && !e.closest('.sr, [hidden]') && !shut(e); };
   const raised = new Set(), pressed = new Set(), notes = new Set(), sizes = {}, coloured = new Set();
   const known = new Set(); for (const sheet of document.styleSheets) { try { for (const m of [...sheet.cssRules].map(r => r.cssText).join(' ').matchAll(/\.([a-zA-Z][\w-]*)/g)) known.add(m[1]); } catch (e) { /* a font sheet from elsewhere */ } }
   for (const e of root.querySelectorAll('*')) {
@@ -65,7 +66,7 @@ await Promise.all(Array.from({ length: 3 }, async () => {
     const [key, params] = cur.split('?p=');
     await p.goto(`${base}?still&s=${key}${params ? '&p=' + encodeURIComponent(params) : ''}`); await p.waitForSelector('.screen.live', { timeout: 6000 }).catch(() => {});
     await p.waitForFunction(() => !document.querySelector('.screen.live [aria-busy=true]'), null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(250);
-    for (const c of click ? click.split('||') : []) { await p.locator('.screen.live ' + c).first().click({ timeout: 2500 }).catch(() => console.log(`${cur}: nothing to click at ${c}`)); await p.waitForTimeout(450); }
+    for (const c of click ? click.split('||') : []) { await p.locator('.screen.live >> ' + c).first().click({ timeout: 2500 }).catch(() => console.log(`${cur}: nothing to click at ${c}`)); await p.waitForTimeout(450); }
     const r = await p.evaluate(measure, { SIZES }).catch(e => ({ notes: ['did not open: ' + e.message.slice(0, 120)] }));
     r.notes = [...((out[cur] || {}).notes || []), ...r.notes]; out[cur] = r;
   }

@@ -1,360 +1,235 @@
-// screens_upload.jsx — Add to vault: pick source → upload → read (OCR) → REVIEW → file.
-// Nothing is filed, scored or organ-linked until the user reviews and confirms;
-// "Keep original only" files the document with no extracted values applied.
+// screens_upload.jsx: add a record. Pick where it comes from, wait while it is read, check the values, save.
+// Nothing is saved, scored or linked to a body part until the person has checked it and pressed save.
+// "Save the original only" keeps the document and none of the values.
 
 const { useState, useEffect, useRef } = React;
 
 const UP_SRC = {
-  camera: { file: 'Scan — page 1.jpg', meta: 'Photo · 1 page · 2.1 MB' },
-  photos: { file: 'IMG_2214.jpg', meta: 'Photo · 1 page · 1.8 MB' },
-  file: { file: 'Lipid_Panel_Report.pdf', meta: 'PDF · 2 pages · 1.2 MB' },
+  camera: { file: 'Scan, page 1.jpg', meta: '1 page, 2.1 MB' },
+  photos: { file: 'IMG_2214.jpg', meta: '1 page, 1.8 MB' },
+  file: { file: 'Lipid_Panel_Report.pdf', meta: '2 pages, 1.2 MB' },
 };
+const UP_STOP = { upload: 40, reading: 64 };   // where the demo breaks off when it is offline
 
-// Mirrors the lipid demo record so review → record detail never disagrees.
+// The same values as the lipid report in data.jsx, so the check and the saved record never disagree
 const OCR_INIT = [
-  { k: 'Document type', v: 'Lab report — Lipid Panel', conf: 'high', page: 1 },
-  { k: 'Facility', v: 'Bluebird Labs', conf: 'high', page: 1 },
-  { k: 'Collected on', v: 'Wed 10 Jun', conf: 'high', page: 1 },
-  { k: 'LDL Cholesterol', v: '92', unit: 'mg/dL', conf: 'high', page: 1 },
-  { k: 'HDL Cholesterol', v: '64', unit: 'mg/dL', conf: 'low', why: 'Blurry in the scan — could read 64 or 84. Confirm against the original.', page: 1 },
-  { k: 'Triglycerides', v: '172', unit: 'mg/dL', conf: 'high', page: 1 },
-  { k: 'Total / HDL ratio', v: '3.4', conf: 'high', page: 2 },
-  { k: "Doctor's note", v: '', conf: 'low', why: "Handwriting couldn't be read. Type it from the original, or leave it blank.", page: 2 },
+  { k: 'Type', v: 'Lipid Panel', page: 1 },
+  { k: 'Lab', v: 'Bluebird Labs', page: 1 },
+  { k: 'Date', v: 'Wed 10 Jun', page: 1 },
+  { k: 'Patient', page: 1 },
+  { k: 'LDL Cholesterol', v: '92', unit: 'mg/dL', page: 1 },
+  { k: 'HDL Cholesterol', v: '64', unit: 'mg/dL', unsure: true, why: 'It is blurry. It could be 64 or 84.', page: 1 },
+  { k: 'Triglycerides', v: '172', unit: 'mg/dL', page: 1 },
+  { k: 'Total / HDL ratio', v: '3.4', page: 2 },
+  { k: "Doctor's note", v: '', unsure: true, why: 'The writing could not be read.', page: 2 },
 ];
 const FILE_CATS = ['Lab results', 'Prescriptions', 'Consultations', 'Hospital records'];
 
-function DocThumb({ w = 54, h = 68 }) {
-  const ln = (wd, hh = 3) => ({ height: hh, width: wd, borderRadius: 2, background: 'var(--bg-3)' });
+// ── Correct one value ─────────────────────────────────────────────────
+function UpEdit({ f, onSave, onClose, onLook }) {
+  const [val, setVal] = useState(f.v), v = val.trim();
   return (
-    <div aria-hidden="true" className="paper" style={{ width: w, height: h, flexShrink: 0, borderRadius: 8, padding: '9px 8px', display: 'flex', flexDirection: 'column', gap: h > 100 ? 8 : 4 }}>
-      <div style={ln('55%', h > 100 ? 8 : 5)} />
-      <div style={ln('90%')} /><div style={ln('100%')} /><div style={ln('78%')} /><div style={ln('96%')} /><div style={ln('62%')} />
-      <div style={{ ...ln('40%'), marginTop: 'auto' }} />
-    </div>
+    <BottomSheet title={f.k} sub={`Page ${f.page}. ${f.unsure ? f.why : `We read ${f.read} ${f.unit || ''}`}`} onClose={onClose}
+      foot={<div className="stack s">
+        <MButton block onClick={() => onSave(v)}>{!v ? 'Leave it blank' : v === f.read ? 'This is correct' : 'Save correction'}</MButton>
+        <MButton variant="quiet" block onClick={onLook}>See the original</MButton>
+      </div>}>
+      <MField label={f.unit ? `Value in ${f.unit}` : 'Value'} value={val} onChange={e => setVal(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); onSave(v); } }}
+        placeholder="As the original says" help="Type it exactly as on the original. Leave it blank if you cannot read it." />
+    </BottomSheet>
   );
 }
 
-// File names have no spaces, so give them somewhere to break
-const softName = (s) => s.split('_').map((x, i) => <React.Fragment key={i}>{i > 0 && <React.Fragment>_<wbr /></React.Fragment>}{x}</React.Fragment>);
-
-function ConfChip({ f }) {
-  if (f.edited) return <MStatus tone="blue" dot={false} style={{ flexShrink: 0 }}>You corrected</MStatus>;
-  if (f.conf === 'low') return <MStatus tone="amber" dot={false} style={{ flexShrink: 0 }}>Check this</MStatus>;
-  return <MStatus tone="green" dot={false} style={{ flexShrink: 0 }}>Read clearly</MStatus>;
-}
-
-function FieldRow({ f, onEdit }) {
-  const unsure = f.conf === 'low' && !f.edited;
+// ── Check what was read ───────────────────────────────────────────────
+function UpReview({ nav, meta, fields, setFields, cat, setCat, onSave }) {
+  const [sheet, setSheet] = useState(null), [look, setLook] = useState(false), [twin, setTwin] = useState(true), close = () => setSheet(null);
+  const open = fields.filter(f => f.unsure && !f.checked), rest = fields.filter(f => !open.includes(f));
+  const save = (v) => {
+    setFields(fs => fs.map(f => (f.k === sheet.k ? { ...f, v, checked: true } : f)));
+    close(); nav.toast(v === sheet.read ? 'Checked' : 'Corrected. The original is unchanged', 'check2');
+  };
+  const row = (f) => <MRow key={f.k} title={f.k} sub={open.includes(f) ? 'Please check' : f.checked ? 'Checked by you' : undefined} tone={open.includes(f) ? 'warn' : ''}
+    value={f.v || (f.checked ? 'Blank' : 'Not read')} unit={f.v && f.unit} onClick={() => setSheet(f)} />;
   return (
-    <button className={`card-soft tap ${unsure ? 'unsure' : ''}`} onClick={onEdit} aria-label={`Edit ${f.k}`} style={{ width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 10, padding: '11px 14px' }}>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <p style={{ margin: 0, fontSize: 12, fontWeight: 700, letterSpacing: '.01em', color: 'var(--fg-muted)' }}>{f.k} · page{'\u00a0'}{f.page}</p>
-        <p style={{ margin: '2px 0 0', fontSize: 14.5, fontWeight: 600, color: f.v ? 'var(--fg-1)' : 'var(--fg-muted)', fontStyle: f.v ? 'normal' : 'italic' }}>{f.v ? `${f.v}${f.unit ? ' ' + f.unit : ''}` : (f.edited ? 'Left blank' : 'Not read')}</p>
-        {unsure && <p style={{ margin: '3px 0 0', fontSize: 11.5, color: 'var(--fg-muted)', lineHeight: 1.45 }}>{f.why}</p>}
+    <>
+      <div className="scroll">
+        <h2 className="say">{open.length ? `Please check ${open.length} value${open.length > 1 ? 's' : ''}` : 'Is this right?'}</h2>
+        <p className="muted">Nothing is saved yet. Tap to correct.</p>
+        <div className="gap-s" />
+        {twin && <StateLine icon="files" tone="warn" act="Look" onAct={() => setSheet('twin')}>You may already have this report</StateLine>}
+        <div className="gap-s" />
+        {open.length > 0 && <Slab>{open.map(row)}</Slab>}
+        {open.length > 0 && <SectionLabel>Read clearly</SectionLabel>}
+        <Slab>{rest.map(row)}</Slab>
+        <SectionLabel>Saved with it</SectionLabel>
+        <Slab>
+          <MRow icon="file-earmark" title="The original" sub="Kept unchanged" onClick={() => setLook(true)} />
+          <MRow icon="folder2" title={cat} sub="Suggested, also linked to Heart" onClick={() => setSheet('cat')} />
+        </Slab>
       </div>
-      <ConfChip f={f} />
-      <I name="pencil" style={{ color: 'var(--fg-muted)', fontSize: 13 }} />
-    </button>
+      <Foot note={open.length ? 'Unchecked values stay drafts. They never count toward your scores until you check them.' : undefined}>
+        <MButton block onClick={onSave}>{open.length ? `Save, ${open.length} not checked` : 'Save to my records'}</MButton>
+      </Foot>
+      {sheet && sheet.k && <UpEdit f={sheet} onSave={save} onClose={close} onLook={() => setLook(true)} />}
+      {sheet === 'twin' && (
+        <BottomSheet title="You may already have this" sub="Lipid Panel, Bluebird Labs, Wed 10 Jun is in your records. Saving this one keeps both." onClose={close}>
+          <div className="stack">
+            <MButton variant="secondary" block onClick={() => { close(); nav.push('labDetail', { id: 'lipid' }); }}>Open the saved one</MButton>
+            <MButton variant="quiet" block onClick={() => { setTwin(false); close(); }}>Keep both</MButton>
+          </div>
+        </BottomSheet>
+      )}
+      {sheet === 'cat' && (
+        <BottomSheet title="Save under" sub="This never changes the document" onClose={close}>
+          {FILE_CATS.map(c => <MRow key={c} title={c} sub={c === FILE_CATS[0] ? 'Suggested' : undefined} picked={c === cat} onClick={() => { setCat(c); close(); }} />)}
+        </BottomSheet>
+      )}
+      {look && (
+        <BottomSheet title={meta.file} sub={meta.meta} onClose={() => setLook(false)} foot={<MButton variant="secondary" block onClick={() => setLook(false)}>Close</MButton>}>
+          <Moment small obj="report" title="The original"><p>In the real app the full scan opens here. It is never changed.</p></Moment>
+        </BottomSheet>
+      )}
+    </>
   );
 }
 
+// ── The flow ──────────────────────────────────────────────────────────
 function ScreenUpload({ nav }) {
-  const P = usePatient();
-  const pName = (P && P.active && P.active.name) || 'You';
-  const [stage, setStage] = useState('pick'); // pick|perm|provider|upload|reading|error|review|filed
-  const [src, setSrc] = useState(null);       // camera|photos|file|provider|health
-  const [srcName, setSrcName] = useState('');
-  const [pct, setPct] = useState(0);
-  const [errKind, setErrKind] = useState('upload');
-  const [sim, setSim] = useState({ camBlocked: false, ocrFail: false });
-  const simRef = useRef(sim); simRef.current = sim;
-  const [fields, setFields] = useState(() => {
-    const a = OCR_INIT.map(f => ({ ...f, ocr: f.v }));
-    a.splice(3, 0, { k: 'Patient', v: pName, ocr: pName, conf: 'high', page: 1 });
-    return a;
-  });
-  const [dup, setDup] = useState('open');     // open | kept (keep both)
-  const [editIdx, setEditIdx] = useState(null);
-  const [editVal, setEditVal] = useState('');
-  const [viewOrig, setViewOrig] = useState(false);
-  const [catSheet, setCatSheet] = useState(false);
-  const [fileCat, setFileCat] = useState('Lab results');
-  const [mode, setMode] = useState('values'); // filed variant: values|original|sync
+  const P = usePatient(), name = (P && P.active && P.active.name) || 'You';
+  const fresh = () => OCR_INIT.map(f => { const v = f.k === 'Patient' ? name : f.v; return { ...f, v, read: v }; });
+  const [stage, setStage] = useState('pick');   // pick, perm, provider, upload, reading, error, review, filed
+  const [src, setSrc] = useState(null);         // camera, photos, file, provider, health
+  const [srcName, setSrcName] = useState(''), [pct, setPct] = useState(0), [errKind, setErrKind] = useState('upload');
+  const [fields, setFields] = useState(fresh), [cat, setCat] = useState(FILE_CATS[0]);
+  const [mode, setMode] = useState('values');   // what was saved: values, original, sync
+  const [menu, setMenu] = useState(false), [sim, setSim] = useState({ camBlocked: false, ocrFail: false }), simRef = useRef(sim); simRef.current = sim;
+  const sync = src === 'provider' || src === 'health', meta = UP_SRC[src] || UP_SRC.file;
 
   useEffect(() => {
     if (stage !== 'upload' && stage !== 'reading') return;
-    const isUp = stage === 'upload', sync = src === 'provider' || src === 'health';
+    const isUp = stage === 'upload';
     const t = setInterval(() => setPct(p => {
-      const off = window.NetSim.offline;
-      if (isUp && off && p >= 40) { clearInterval(t); setErrKind('upload'); setStage('error'); return p; }
-      if (!isUp && (off || (!sync && simRef.current.ocrFail)) && p >= 64) { clearInterval(t); setErrKind('read'); setStage('error'); return p; }
+      const off = window.NetSim.offline || (!isUp && !sync && simRef.current.ocrFail);
+      if (off && p >= UP_STOP[stage]) { clearInterval(t); setErrKind(stage); setStage('error'); return p; }
       if (p >= 100) {
         clearInterval(t);
         if (isUp) { setStage('reading'); return 0; }
         if (sync) { setMode('sync'); setStage('filed'); } else setStage('review');
         return 100;
       }
-      return p + (isUp ? 10 : 8);
+      return Math.min(100, p + (isUp ? 10 : 8));
     }), isUp ? 90 : 120);
     return () => clearInterval(t);
   }, [stage]);
 
-  const facilities = (window.DB.ABHA && window.DB.ABHA.facilities) || [];
-  const meta = UP_SRC[src] || UP_SRC.file;
-  const startDoc = s => { setSrc(s); setPct(0); setStage('upload'); };
-  const startSync = (s, name) => { setSrc(s); setSrcName(name); setPct(0); setStage('reading'); };
-  const cancel = () => { setStage('pick'); setPct(0); nav.toast('Cancelled — nothing was uploaded or filed', 'x-circle'); };
-  const backToPick = () => { setStage('pick'); setPct(0); };
-  const onBack = () => {
-    if (stage === 'provider' || stage === 'perm') return backToPick();
+  const start = (s, to, from = '') => { setSrc(s); setSrcName(from); setPct(0); setFields(fresh()); setStage(to); };
+  const toPick = () => { setStage('pick'); setPct(0); };
+  const cancel = () => { toPick(); nav.toast('Cancelled. Nothing was saved', 'x-circle'); };
+  const back = () => {
+    if (stage === 'provider' || stage === 'perm' || stage === 'error') return toPick();
     if (stage === 'upload' || stage === 'reading') return cancel();
-    if (stage === 'review') { backToPick(); nav.toast('Read discarded — nothing was filed', 'x-circle'); return; }
+    if (stage === 'review') { toPick(); nav.toast('Nothing was saved', 'x-circle'); return; }
     nav.pop();
   };
-  const lows = fields.filter(f => f.conf === 'low' && !f.edited).length;
-  const openEdit = i => { setEditIdx(i); setEditVal(fields[i].v || ''); };
-  const saveEdit = () => {
-    setFields(fs => fs.map((f, i) => i === editIdx ? { ...f, v: editVal.trim(), edited: true } : f));
-    setEditIdx(null); nav.toast('Correction saved — the original scan is unchanged', 'pencil');
-  };
-
-  const srcCard = ([img, title, sub, go]) => (
-    <button key={title} className="card-soft tap" style={{ display: 'flex', gap: 13, alignItems: 'center', textAlign: 'left', width: '100%' }} onClick={go}>
-      <span style={{ width: 46, height: 46, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><img src={img} alt="" style={{ width: 42, height: 42, objectFit: 'contain' }} /></span>
-      <div style={{ flex: 1 }}>
-        <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, margin: 0, color: 'var(--fg-1)' }}>{title}</p>
-        <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{sub}</p>
-      </div>
-      <I name="chevron-right" style={{ color: 'var(--fg-muted)' }} />
-    </button>
-  );
+  const file = (m) => { setMode(m); setStage('filed'); };
+  const flip = (k) => setSim(s => ({ ...s, [k]: !s[k] }));
+  const drafts = fields.filter(f => f.unsure && !f.checked).length;
+  const waiting = stage === 'upload' ? 'Uploading' : src === 'provider' ? 'Fetching' : src === 'health' ? 'Syncing' : 'Reading';
+  const view = () => (src === 'provider' ? nav.replace('abhaRecords') : mode === 'original'
+    ? nav.replace('recordDetail', { cat: 'labs', title: 'Lipid Panel', sub: 'Bluebird Labs · Wed 10 Jun', status: 'Original only' }) : nav.replace('labDetail', { id: 'lipid' }));
 
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={onBack} />} title={stage === 'review' ? 'Review & file' : 'Add to vault'} />
-      <div className="scroll">
-        {stage === 'pick' && (
-          <React.Fragment>
-            <p className="muted" style={{ fontSize: 13.5, margin: '0 0 14px', lineHeight: 1.5 }}>We read it and suggest where it goes — <b style={{ color: 'var(--fg-1)', fontWeight: 600 }}>you review before anything is saved</b>.</p>
-            <SectionLabel>Scan or upload a document</SectionLabel>
-            <div className="stack-12">
-              {[
-                ['assets/obj/scan.webp', 'Scan with camera', 'Best for paper reports & prescriptions', () => sim.camBlocked ? setStage('perm') : startDoc('camera')],
-                ['assets/obj/report.webp', 'Choose a photo', 'JPG, PNG or HEIC from your library', () => startDoc('photos')],
-                ['assets/obj/pdf.webp', 'Upload a file', 'PDF, incl. multi-page reports', () => startDoc('file')],
-              ].map(srcCard)}
-            </div>
-            <p className="muted" style={{ fontSize: 11.5, margin: '8px 2px 0', lineHeight: 1.55 }}>JPG, PNG, HEIC, PDF · 20 pages · 25 MB · encrypted, original kept</p>
-            <div className="spacer-16" />
-            <SectionLabel>Pull automatically</SectionLabel>
-            <div className="stack-12">
-              {[
-                ['assets/obj/hospital.webp', 'Connect a provider', 'Pull records over ABDM · consent-based, no OCR', () => setStage('provider')],
-                ['assets/obj/heartmonitor.webp', 'Sync from Apple Health', 'Vitals, steps, sleep — structured data', () => startSync('health', 'Apple Health')],
-              ].map(srcCard)}
-            </div>
-            <div className="spacer-16" />
-            <ProtoBox>
-              <p className="muted" style={{ fontSize: 12, margin: '4px 0 10px', lineHeight: 1.5 }}>Simulate the states this flow has to handle (offline lives on the stage toolbar):</p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                <button type="button" role="switch" aria-checked={sim.camBlocked} className={`m-chip btg-switch ${sim.camBlocked ? 'active' : ''}`} style={{ fontSize: 11.5 }} onClick={() => setSim(s => ({ ...s, camBlocked: !s.camBlocked }))}>Camera blocked</button>
-                <button type="button" role="switch" aria-checked={sim.ocrFail} className={`m-chip btg-switch ${sim.ocrFail ? 'active' : ''}`} style={{ fontSize: 11.5 }} onClick={() => setSim(s => ({ ...s, ocrFail: !s.ocrFail }))}>OCR failure</button>
-              </div>
-            </ProtoBox>
-          </React.Fragment>
-        )}
+    <>
+      {stage !== 'filed' && <MHeader title={{ review: 'Check and save', provider: 'Hospital or lab' }[stage] || 'Add a record'} leading={<MBack onClick={back} />}
+        trailing={stage === 'review' && <MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setMenu(true)} />} />}
+      {menu && <MMenu onClose={() => setMenu(false)} items={[
+        { icon: 'file-earmark-lock', label: 'Save the original only', onClick: () => file('original') },
+        { icon: 'trash', label: 'Discard', tone: 'danger', onClick: () => { nav.pop(); nav.toast('Discarded. Nothing was saved', 'trash'); } },
+      ]} />}
 
-        {stage === 'perm' && (
-          <React.Fragment>
-            <PermissionState icon="camera-video-off" title="Camera access is turned off"
-              why="The camera is only used to photograph this one document. The photo stays on your device and nothing uploads until you choose to save it."
-              onSettings={() => { setSim(s => ({ ...s, camBlocked: false })); setStage('pick'); nav.toast('Prototype — pretend Settings opened and camera was allowed', 'gear'); }}
-              onRetry={() => { if (sim.camBlocked) { nav.toast('Camera is still blocked — allow it in Settings first', 'camera-video-off'); } else { startDoc('camera'); } }}
-              manualLabel="Choose a photo instead" onManual={() => startDoc('photos')} />
-            <div className="spacer-12" />
-            <MButton variant="ghost" block onClick={backToPick}>Back</MButton>
-          </React.Fragment>
-        )}
+      {stage === 'pick' && (
+        <div className="scroll">
+          <h2 className="say">Where is the record?</h2>
+          <p className="muted">We read it for you. You check it before anything is saved.</p>
+          <div className="gap-l" />
+          <Keys cols={3} items={[
+            { icon: 'camera', label: 'Camera', aria: 'Scan it with the camera', onClick: () => (sim.camBlocked ? setStage('perm') : start('camera', 'upload')) },
+            { icon: 'card-image', label: 'Photos', aria: 'Choose a photo', onClick: () => start('photos', 'upload') },
+            { icon: 'file-earmark-text', label: 'File', aria: 'Choose a file', onClick: () => start('file', 'upload') },
+          ]} />
+          <p className="small muted center gap-t">JPG, PNG, HEIC, PDF. Up to 20 pages, 25 MB</p>
+          <SectionLabel>Or bring it in</SectionLabel>
+          <Slab>
+            <MRow icon="hospital" title="From a hospital or lab" sub="With your ABHA consent" onClick={() => setStage('provider')} />
+            <MRow icon="heart-pulse" title="From Apple Health" sub="Vitals, steps and sleep" onClick={() => start('health', 'reading', 'Apple Health')} />
+          </Slab>
+          <ProtoBox>
+            <MRow title="Camera blocked" end={<MSwitch on={sim.camBlocked} onChange={() => flip('camBlocked')} label="Camera blocked" />} />
+            <MRow title="Reading fails" end={<MSwitch on={sim.ocrFail} onChange={() => flip('ocrFail')} label="Reading fails" />} />
+          </ProtoBox>
+        </div>
+      )}
 
-        {stage === 'provider' && (
-          <React.Fragment>
-            <p className="muted" style={{ fontSize: 13.5, margin: '0 0 14px', lineHeight: 1.5 }}>Pick a facility — records link to your ABHA and appear here with your consent. They arrive already structured, so no OCR review is needed.</p>
-            <MList>
-              {facilities.map(f => (
-                <MRow key={f.id} leading={<span className={`ico tone-${f.tone}`}><I name={f.icon} /></span>} title={f.name} sub={`${f.type} · last synced ${f.sync}`}
-                  onClick={() => startSync('provider', f.name)} />
-              ))}
-            </MList>
-            <div className="spacer-12" />
-            <MButton variant="secondary" block icon="search" onClick={() => nav.push('abhaFacilities')}>Find another ABDM facility</MButton>
-          </React.Fragment>
-        )}
+      {stage === 'perm' && (
+        <div className="scroll">
+          <PermissionState icon="camera" title="The camera is off" why="It is only used to photograph this document. The photo stays on your phone until you choose to save it."
+            onSettings={() => { setSim(s => ({ ...s, camBlocked: false })); setStage('pick'); nav.toast('Demo: the camera is now allowed', 'gear'); }}
+            onRetry={() => (sim.camBlocked ? nav.toast('Still blocked. Allow it in Settings first', 'camera-video-off') : start('camera', 'upload'))}
+            manualLabel="Choose a photo instead" onManual={() => start('photos', 'upload')} />
+        </div>
+      )}
 
-        {stage === 'upload' && (
-          <div style={{ paddingTop: 30 }}>
-            <div className="card-soft" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-              <DocThumb w={44} h={56} />
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)', overflowWrap: 'anywhere' }}>{softName(meta.file)}</p>
-                <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{meta.meta}</p>
-              </div>
-              <MStatus tone="blue" dot={false}>{pct}%</MStatus>
-            </div>
-            <div className="spacer-8" />
-            <ScoreBar value={pct} color="var(--emd-info)" />
-            <p className="muted" style={{ fontSize: 12.5, margin: '12px 2px 0', lineHeight: 1.55 }}>Uploading over an encrypted connection. Next we read the text (OCR) and you review every field — nothing files itself.</p>
-            <div className="spacer-16" />
-            <MButton variant="ghost" block icon="x-lg" onClick={cancel}>Cancel upload — nothing is saved</MButton>
+      {stage === 'provider' && (
+        <>
+          <div className="scroll">
+            <Slab>{((window.DB.ABHA || {}).facilities || []).map(f => <MRow key={f.id} title={f.name} sub={`Last synced ${f.sync}`} onClick={() => start('provider', 'reading', f.name)} />)}</Slab>
+            <p className="small muted gap-t">Records link to your ABHA and come here with your consent.</p>
           </div>
-        )}
+          <Foot><MButton variant="secondary" block icon="search" onClick={() => nav.push('abhaFacilities')}>Find another</MButton></Foot>
+        </>
+      )}
 
-        {stage === 'reading' && (
-          <div style={{ textAlign: 'center', paddingTop: 44 }}>
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <Ring value={pct} size={130} stroke={10} color="var(--emd-info)" track="var(--bg-3)">
-                <div className="metric-hero" style={{ fontSize: 30 }}>{pct}%</div>
-              </Ring>
-            </div>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18, margin: '24px 0 6px' }}>{src === 'provider' ? `Fetching from ${srcName}…` : src === 'health' ? 'Syncing Apple Health…' : 'Reading your document…'}</h3>
-            <p className="muted" style={{ fontSize: 13.5 }}>{src === 'provider' ? 'Pulling records over ABDM with your consent — already structured.' : src === 'health' ? 'Vitals, steps and sleep — structured data, no document read needed.' : 'Extracting text (OCR) and matching it to your record categories.'}</p>
-            {src !== 'provider' && src !== 'health' && <p className="muted" style={{ fontSize: 12, marginTop: 4 }}>You'll review everything before it's filed. Usually under 10 seconds.</p>}
-            <div style={{ height: 18 }} />
-            <MButton variant="ghost" block onClick={cancel}>Cancel — nothing is saved yet</MButton>
-          </div>
-        )}
-
-        {stage === 'error' && (
-          <React.Fragment>
-            <div className="spacer-12" />
-            {errKind === 'upload' ? (
-              <StateError icon="cloud-slash" title="Upload didn't finish"
-                onRetry={() => { setStage('upload'); setPct(0); }} retryLabel="Retry upload"
-                onBack={backToPick} backLabel="Back">
-                The upload stopped at {pct}% — the connection dropped. Your file is still on this device; nothing was uploaded or filed. Retrying sends the same file and never creates a duplicate.
+      {(stage === 'upload' || stage === 'reading' || stage === 'error') && (
+        <>
+          <div className="scroll">
+            <Dial value={pct} tone={stage === 'error' ? 'watch' : 'done'} label={`${stage === 'error' ? 'Stopped' : waiting}, ${pct} percent`}>
+              <span className="n">{pct}%</span><span className="s">{stage === 'error' ? 'Stopped' : waiting}</span>
+            </Dial>
+            <div className="gap-l" />
+            {stage === 'error' ? (
+              <StateError icon={errKind === 'upload' ? 'cloud-slash' : 'exclamation-triangle'} title={errKind === 'upload' ? 'The upload stopped' : sync ? `${srcName} did not answer` : 'We could not read it'}
+                onBack={toPick} onRetry={() => { setPct(0); setStage(errKind); }}>
+                {errKind === 'upload' ? 'The connection dropped. Your file is still on this phone and nothing was saved. Trying again never makes a second copy.'
+                  : sync ? 'The connection dropped. Nothing was saved.'
+                  : 'The connection dropped or the picture is unclear. Your upload is kept, but nothing was saved. Try again, or go back and take the photo in better light.'}
               </StateError>
             ) : (
-              <StateError icon="exclamation-triangle" title="Couldn't read the document"
-                onRetry={() => { setStage('reading'); setPct(0); }} retryLabel="Try reading again"
-                onBack={backToPick} backLabel="Back">
-                The read stopped at {pct}% — the connection dropped or the image couldn't be processed. Your upload is kept; nothing was extracted or filed. Retrying re-reads the same file — or go back and retake the photo with more light.
-              </StateError>
+              <p className="center" role="status">{sync ? srcName : meta.file}<br /><span className="muted">{sync ? (src === 'provider' ? 'With your ABHA consent' : 'Vitals, steps and sleep') : meta.meta}</span></p>
             )}
-          </React.Fragment>
-        )}
-
-        {stage === 'review' && (
-          <React.Fragment>
-            <MBanner tone="info" title="Nothing is filed yet">We read {fields.length} fields from your document. Check them — especially the {lows > 0 ? lows : ''} marked <b>Check this</b> — then file. Values join your record, scores and organ pages only after you file.</MBanner>
-            <div className="spacer-12" />
-            {dup !== 'kept' && (
-              <React.Fragment>
-                <MBanner tone="warn" title="Possible duplicate">
-                  Your vault already has a <b>Lipid Panel · Bluebird Labs · Wed 10 Jun</b>. Filing this too will keep both copies.
-                  <span style={{ display: 'flex', gap: 8, marginTop: 10 }}>
-                    <button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => nav.push('labDetail', { id: 'lipid' })}>View existing</button>
-                    <button className="m-chip" style={{ fontSize: 11.5 }} onClick={() => { setDup('kept'); nav.toast('Both copies will be kept', 'files'); }}>Keep both anyway</button>
-                  </span>
-                </MBanner>
-                <div className="spacer-12" />
-              </React.Fragment>
-            )}
-            <SectionLabel>Original document</SectionLabel>
-            <div className="card-soft" style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-              <DocThumb />
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)', overflowWrap: 'anywhere' }}>{softName(meta.file)}</p>
-                <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{meta.meta}</p>
-                <p style={{ fontSize: 11.5, color: 'var(--fg-muted)', margin: '4px 0 0' }}>Kept unchanged with the record, whatever you edit below.</p>
-              </div>
-              <MButton variant="secondary" onClick={() => setViewOrig(true)}>View</MButton>
-            </div>
-            <div className="spacer-16" />
-            <SectionLabel>What we read · {fields.length - lows} of {fields.length} clear</SectionLabel>
-            <div className="stack-10">
-              {fields.map((f, i) => <FieldRow key={f.k} f={f} onEdit={() => openEdit(i)} />)}
-            </div>
-            <p className="muted" style={{ fontSize: 11.5, margin: '8px 2px 0', lineHeight: 1.55 }}>Tap any field to correct it. These are OCR readings, not medical facts — they don't affect scores or organ pages until you file them.</p>
-            <div className="spacer-16" />
-            <SectionLabel>Files under</SectionLabel>
-            <button className="card-soft tap" onClick={() => setCatSheet(true)} style={{ width: '100%', textAlign: 'left', display: 'flex', gap: 12, alignItems: 'center' }}>
-              <span className="ico tone-blue" style={{ width: 40, height: 40, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}><I name="folder" /></span>
-              <div style={{ flex: 1 }}>
-                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)' }}>{fileCat}</p>
-                <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>Suggested link: Heart · applied only when you file</p>
-              </div>
-              <MStatus tone="gray" dot={false}>Suggested</MStatus>
-              <I name="chevron-right" style={{ color: 'var(--fg-muted)' }} />
-            </button>
-            <div className="spacer-16" />
-            <MButton variant="primary" block icon="check2-circle" onClick={() => { setMode('values'); setStage('filed'); }}>{lows > 0 ? `File to vault · ${lows} unconfirmed` : 'File to vault'}</MButton>
-            {lows > 0 && <p className="muted center" style={{ fontSize: 11.5, margin: '8px 0 0', lineHeight: 1.5 }}>Unconfirmed fields file as drafts — they never count toward scores or organ links until you confirm them.</p>}
-            <div className="spacer-8" />
-            <MButton variant="secondary" block icon="file-earmark-lock" style={{ fontSize: 14, padding: '10px 12px', whiteSpace: 'normal', lineHeight: 1.3 }} onClick={() => { setMode('original'); setStage('filed'); }}>Keep original only — no extracted values</MButton>
-            <div className="spacer-8" />
-            <MButton variant="ghost" block onClick={() => { nav.pop(); nav.toast('Discarded — nothing was filed', 'trash'); }}>Discard upload</MButton>
-          </React.Fragment>
-        )}
-
-        {stage === 'filed' && (
-          <div style={{ textAlign: 'center', paddingTop: 44 }}>
-            <div className="splash-dish sm" style={{ margin: '0 auto 8px' }}><img src="assets/obj/tick.webp" alt="" /></div>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, margin: '14px 0 6px' }}>{mode === 'original' ? 'Original saved' : mode === 'sync' ? (src === 'health' ? 'Apple Health synced' : 'Records pulled') : 'Reviewed & filed'}</h3>
-            <p className="muted" style={{ fontSize: 13.5, maxWidth: 270, margin: '0 auto 16px', lineHeight: 1.55 }}>
-              {mode === 'values' && <React.Fragment>Lipid Panel filed under {fileCat} and linked to your Heart — exactly as you reviewed it. The original scan stays attached to the record.</React.Fragment>}
-              {mode === 'original' && <React.Fragment>Filed under {fileCat} as a document only. No extracted values were applied, so nothing changes in your scores or organ pages. You can run the read again from the record anytime.</React.Fragment>}
-              {mode === 'sync' && (src === 'health' ? 'Vitals, steps and sleep updated — structured data, no document reading needed.' : `New records from ${srcName} arrived with your ABHA consent — already structured, no OCR review needed.`)}
-            </p>
-            {(mode !== 'sync' || src === 'provider') && (
-              <React.Fragment>
-                <MButton variant="primary" block icon="eye" onClick={() => nav.replace('labDetail', { id: 'lipid' })}>{mode === 'sync' ? 'View records' : 'View record'}</MButton>
-                <div className="spacer-8" />
-              </React.Fragment>
-            )}
-            <MButton variant="ghost" block onClick={() => nav.pop()}>Done</MButton>
           </div>
-        )}
-      </div>
-
-      {viewOrig && (
-        <BottomSheet title={meta.file} sub={`${meta.meta} · original is never altered`} modal onClose={() => setViewOrig(false)}>
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 0 4px' }}><DocThumb w={200} h={258} /></div>
-          <p className="muted center" style={{ fontSize: 11.5, margin: '10px 0 12px' }}>Prototype preview — the full-resolution scan opens here.</p>
-          <MButton variant="secondary" block onClick={() => setViewOrig(false)}>Close</MButton>
-        </BottomSheet>
+          {stage !== 'error' && <Foot note="Nothing is saved yet"><MButton variant="secondary" block onClick={cancel}>Cancel</MButton></Foot>}
+        </>
       )}
 
-      {editIdx !== null && (
-        <BottomSheet title={`Edit — ${fields[editIdx].k}`} sub={`Read from page ${fields[editIdx].page} · compare with the original`} modal onClose={() => setEditIdx(null)}>
-          <div className="card-soft" style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
-            <DocThumb w={40} h={52} />
-            <p className="muted" style={{ fontSize: 12.5, margin: 0, flex: 1, lineHeight: 1.5 }}>On the scan: <b style={{ color: 'var(--fg-1)' }}>{fields[editIdx].ocr ? `“${fields[editIdx].ocr}${fields[editIdx].unit ? ' ' + fields[editIdx].unit : ''}”` : 'unreadable'}</b>{fields[editIdx].conf === 'low' ? ' · low confidence' : ''}</p>
-          </div>
-          <div onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); saveEdit(); } }}>
-            <MField label={fields[editIdx].k} value={editVal} onChange={e => setEditVal(e.target.value)} placeholder="Type exactly what the original says" help={fields[editIdx].unit ? `Unit: ${fields[editIdx].unit} · leave blank if unreadable` : 'Leave blank if unreadable'} />
-          </div>
-          <div className="spacer-12" />
-          <MButton variant="primary" block icon="check-lg" onClick={saveEdit}>Save correction</MButton>
-          <div className="spacer-8" />
-          <MButton variant="ghost" block onClick={() => setEditIdx(null)}>Cancel</MButton>
-        </BottomSheet>
-      )}
+      {stage === 'review' && <UpReview nav={nav} meta={meta} fields={fields} setFields={setFields} cat={cat} setCat={setCat} onSave={() => file('values')} />}
 
-      {catSheet && (
-        <BottomSheet title="File under" sub="Changing the category never changes the document" modal onClose={() => setCatSheet(false)}>
-          <div className="stack-10">
-            {FILE_CATS.map(c => (
-              <button key={c} type="button" className="card-soft tap pick" aria-pressed={c === fileCat} onClick={() => { setFileCat(c); setCatSheet(false); }} style={{ width: '100%', minHeight: 56, textAlign: 'left', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px' }}>
-                <div style={{ flex: 1 }}>
-                  <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, margin: 0, color: 'var(--fg-1)' }}>{c}</p>
-                  {c === 'Lab results' && <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>Suggested from the document type</p>}
-                </div>
-                <Tick on={c === fileCat} />
-              </button>
-            ))}
+      {stage === 'filed' && (
+        <>
+          <div className="scroll">
+            <Moment obj="tick" title={mode === 'original' ? 'Original saved' : mode === 'sync' ? 'Up to date' : 'Saved'}>
+              {mode === 'values' && <p>Lipid Panel is in {cat} and linked to Heart, with the original.</p>}
+              {mode === 'values' && drafts > 0 && <MStatus tone="amber">{drafts > 1 ? `${drafts} values are still drafts` : '1 value is still a draft'}</MStatus>}
+              {mode === 'original' && <p>It is in {cat} as a document only. No values were taken from it, so your scores do not change.</p>}
+              {mode === 'sync' && <p>{src === 'health' ? 'Vitals, steps and sleep came in from Apple Health.' : `New records from ${srcName} came in with your ABHA consent.`}</p>}
+            </Moment>
           </div>
-        </BottomSheet>
+          <Foot>
+            {src !== 'health' && <MButton block onClick={view}>{mode === 'sync' ? 'See the records' : 'See the record'}</MButton>}
+            <MButton variant={src === 'health' ? 'primary' : 'quiet'} block onClick={() => nav.pop()}>Done</MButton>
+          </Foot>
+        </>
       )}
-    </React.Fragment>
+    </>
   );
 }
 

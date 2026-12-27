@@ -110,8 +110,8 @@ def scooter():
 def tick_seal():
     n = 10
     out = [((1 + 0.035 * math.cos(n * t)) * math.sin(t), (1 + 0.035 * math.cos(n * t)) * math.cos(t)) for t in (2 * math.pi * i / 160 for i in range(160))]
-    _puff(out, 0.66, "mint", full=5)
-    torus(0.76, 0.055, (0, -0.31, 0), "mint_soft", (90, 0, 0))
+    _puff(out, 0.66, "violet", full=5)
+    torus(0.76, 0.055, (0, -0.31, 0), "violet_soft", (90, 0, 0))
     tick(1.12, 0.15, (-0.03, -0.36, 0))
 
 
@@ -145,5 +145,5 @@ def bag():
     _mod(body, "WEIGHTED_NORMAL")
     for y in (-0.42, 0.42):
         tube([(-0.34, y, 0.34), (-0.31, y, 0.82), (0, y, 1.02), (0.31, y, 0.82), (0.34, y, 0.34)], 0.08, "violet")
-    parts = [pill(0.20, 0.92, colour="mint_soft"), lathe([(0.212, 0), (0.212, 0.26)] + [(0.212 * math.cos(math.radians(a)), 0.26 + 0.212 * math.sin(math.radians(a))) for a in range(0, 91, 9)], colour="mint")]
+    parts = [pill(0.20, 0.92, colour="violet_soft"), lathe([(0.212, 0), (0.212, 0.26)] + [(0.212 * math.cos(math.radians(a)), 0.26 + 0.212 * math.sin(math.radians(a))) for a in range(0, 91, 9)], colour="violet")]
     group(parts, (-0.02, -0.48, -0.38), (0, 42, 0))

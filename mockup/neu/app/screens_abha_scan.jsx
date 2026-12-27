@@ -1,229 +1,152 @@
-// screens_abha_scan.jsx — Scan & Share (QR OPD registration), ABHA-linked
-// records (care contexts), and linked facilities (HIPs).
+// screens_abha_scan.jsx: check in at a counter with its QR code, the records that came over ABHA,
+// and the hospitals and labs they come from.
 
 const { useState: useScanState, useEffect: useScanEffect } = React;
 
-// ── Scan & Share ───────────────────────────────────────────────────────
-function ScreenAbhaScan({ nav }) {
-  const A = useAbha(); const { tr } = A; const id = A.identity;
-  const [stage, setStage] = useScanState('scan'); // scan | confirm | issuing | token
-  const fac = { name: 'Lakeside Hospital', dept: tr('General Medicine OPD', 'सामान्य चिकित्सा OPD'), city: 'Bengaluru', token: 'A-142', counter: '07', queue: 3, wait: tr('~12 min', '~12 मिनट') };
+// Sample data is written in English with dots and dashes. This turns it into a plain line, and into Hindi when that is on
+const ABHA_HI = [[/Govt\. health centre/, 'सरकारी स्वास्थ्य केंद्र'], [/Diagnostic lab/, 'जाँच लैब'], [/Hospital/, 'अस्पताल'], [/Clinic/, 'क्लिनिक'], [/Bengaluru/, 'बेंगलुरु'], [/Daughter/, 'बेटी'], [/Son/, 'बेटा'],
+  [/today/, 'आज'], [/^in (.*)/, '$1 में'], [/days ago/, 'दिन पहले'], [/weeks? ago/, 'हफ़्ते पहले'], [/days/, 'दिन'], [/months/, 'महीने'], [/Jan /, 'जनवरी '], [/just now/, 'अभी']];
+const abhaPlain = (s) => String(s || '').replace(/ [—·] /g, ', ');
+const abhaWords = (tr, s) => { const en = abhaPlain(s); return tr(en, ABHA_HI.reduce((t, [from, to]) => t.replace(from, to), en)); };
+const abhaDay = (d) => d.replace(/^0/, '').replace(' 2026', '');   // this year needs no year
 
-  useScanEffect(() => { if (stage === 'scan') { const t = setTimeout(() => setStage('confirm'), 2100); return () => clearTimeout(t); } }, [stage]);
-  useScanEffect(() => { if (stage === 'issuing') { const t = setTimeout(() => setStage('token'), 1500); return () => clearTimeout(t); } }, [stage]);
+// ── Scan and share: camera, consent, a short wait, the token ──────────
+const SCAN_AT = { name: 'Lakeside Hospital', token: 'A-142', counter: '07', ahead: 3 };
 
-  // Token result — a light success screen
-  if (stage === 'token') {
-    const shareItems = [
-      ['person', tr('Name', 'नाम')], ['123', tr('ABHA number', 'ABHA नंबर')],
-    ];
-    return (
-      <div className="call" style={{ minHeight: 0 }}>
-        <div className="band-blue" style={{ padding: '44px 20px 26px' }}>
-          <MHeader variant="transparent" leading={<MBack light onClick={() => nav.pop()} />} title={tr('Registered', 'पंजीकृत')} />
-          <div style={{ position: 'relative', textAlign: 'center', marginTop: 6 }}>
-            <span className="band-pill"><I name="check-circle" /> {tr('OPD token issued', 'OPD टोकन जारी')}</span>
-            <div className="abha-token-num" style={{ color: 'var(--on)', margin: '14px 0 2px' }}>{fac.token}</div>
-            <p style={{ fontSize: 14, color: 'color-mix(in srgb, var(--on) 92%, transparent)', margin: 0, fontWeight: 600 }}>{fac.name} · {fac.dept}</p>
-          </div>
-        </div>
-        <div className="scroll">
-          <div className="m-card" style={{ marginBottom: 14 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, textAlign: 'center' }}>
-              {[[tr('Counter', 'काउंटर'), fac.counter], [tr('In queue', 'कतार में'), fac.queue + ''], [tr('Est. wait', 'अनुमानित'), fac.wait]].map(([k, v]) => (
-                <div key={k}><div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, color: 'var(--fg-1)' }}>{v}</div><div style={{ fontSize: 11, color: 'var(--fg-muted)', marginTop: 2 }}>{k}</div></div>
-              ))}
-            </div>
-          </div>
-          <MBanner tone="success" title={tr('No forms, no queue', 'न फॉर्म, न कतार')}>{tr('Your ABHA profile was shared with the registration desk. Walk up to counter 07 when your token shows.', 'आपकी ABHA प्रोफ़ाइल रजिस्ट्रेशन डेस्क को भेज दी गई। टोकन आने पर काउंटर 07 पर जाएँ।')}</MBanner>
-          <div className="spacer-12" />
-          <MBanner tone="info" title={tr('Records will auto-link', 'रिकॉर्ड स्वतः जुड़ेंगे')}>{tr("Today's prescription and any lab reports will link to your ABHA automatically.", 'आज की पर्ची और लैब रिपोर्ट आपके ABHA से अपने-आप जुड़ जाएँगी।')}</MBanner>
-          <div className="spacer-16" />
-          <MButton variant="primary" block icon="folder-symlink" onClick={() => nav.replace('abhaRecords')}>{tr('View linked records', 'जुड़े रिकॉर्ड देखें')}</MButton>
-          <div className="spacer-8" />
-          <MButton variant="ghost" block onClick={() => nav.pop()}>{tr('Done', 'हो गया')}</MButton>
-        </div>
-      </div>
-    );
-  }
-
+function ScanToken({ nav, tr }) {
   return (
-    <React.Fragment>
-      <div className="abha-scan">
-        <div style={{ position: 'relative', zIndex: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '42px 16px 8px' }}>
-          <button className="m-iconbtn ghost" style={{ color: 'var(--on)', background: 'color-mix(in srgb, var(--on) 12%, transparent)' }} onClick={() => nav.pop()} aria-label="Close"><I name="x-lg" /></button>
-          <span style={{ color: 'var(--on)', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, whiteSpace: 'nowrap' }}>{tr('Scan & Share', 'स्कैन और शेयर')}</span>
-          <button className="m-iconbtn ghost" style={{ color: 'var(--on)', background: 'color-mix(in srgb, var(--on) 12%, transparent)' }} onClick={() => nav.toast(tr('Flash on', 'फ्लैश चालू'), 'lightning-charge')} aria-label="Flash"><I name="lightning-charge" /></button>
-        </div>
-
-        <div className="abha-scan-view">
-          {stage === 'issuing' ? (
-            <div style={{ textAlign: 'center', color: 'var(--on)' }}>
-              <div className="abha-spin" style={{ margin: '0 auto 16px' }} />
-              <p style={{ fontSize: 14, fontWeight: 600, margin: 0 }}>{tr('Registering at', 'यहाँ पंजीकरण')} {fac.name}…</p>
-            </div>
-          ) : (
-            <div className="abha-scan-frame">
-              <div className="qz"><QrMock size={176} seed="lakeside-hospital-opd" fg="var(--fg-1)" logo /></div>
-              <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
-              <div className="abha-scan-line" />
-            </div>
-          )}
-        </div>
-
-        <div style={{ position: 'relative', zIndex: 3, textAlign: 'center', padding: '18px 24px 30px' }}>
-          <p style={{ color: 'var(--on)', fontSize: 14, fontWeight: 600, margin: '0 0 6px' }}>{stage === 'issuing' ? tr('Sharing your ABHA profile…', 'आपकी ABHA प्रोफ़ाइल भेजी जा रही है…') : tr("Point at the facility's ABHA QR code", 'सुविधा के ABHA QR की ओर इंगित करें')}</p>
-          <p style={{ color: 'color-mix(in srgb, var(--on) 60%, transparent)', fontSize: 12, margin: 0 }}>{tr('Registration counters, pharmacies & labs', 'रजिस्ट्रेशन काउंटर, फार्मेसी व लैब')}</p>
-        </div>
+    <>
+      <MHeader leading={<MBack icon="x-lg" ariaLabel={tr('Close', 'बंद करें')} onClick={() => nav.pop()} />} title={SCAN_AT.name} sub={tr('General medicine', 'सामान्य चिकित्सा')} />
+      <div className="scroll">
+        <Dial label={tr(`Your token is ${SCAN_AT.token}`, `आपका टोकन ${SCAN_AT.token} है`)}>
+          <span className="n">{SCAN_AT.token}</span><span className="s">{tr('Your token', 'आपका टोकन')}</span>
+        </Dial>
+        <div className="gap" />
+        <h2 className="say center" role="status">{tr(`Go to counter ${SCAN_AT.counter} when it shows`, `टोकन दिखने पर काउंटर ${SCAN_AT.counter} पर जाएँ`)}</h2>
+        <div className="gap-l" />
+        <Facts items={[[SCAN_AT.ahead, tr('In the queue', 'कतार में')], [tr('~12 min', '~12 मिनट'), tr('Expected wait', 'अनुमानित इंतज़ार')]]} />
+        <div className="gap-l" />
+        <p className="small muted center">{tr('The desk has your profile. Today’s prescription and any lab reports will link to your ABHA.', 'डेस्क को आपकी प्रोफ़ाइल मिल गई है। आज की पर्ची और लैब रिपोर्ट आपके ABHA से जुड़ जाएँगी।')}</p>
       </div>
+      <Foot>
+        <MButton block onClick={() => nav.pop()}>{tr('Done', 'हो गया')}</MButton>
+        <MButton variant="quiet" block onClick={() => nav.replace('abhaRecords')}>{tr('See linked records', 'जुड़े रिकॉर्ड देखें')}</MButton>
+      </Foot>
+    </>
+  );
+}
 
+function ScreenAbhaScan({ nav }) {
+  const { tr, identity: id } = useAbha(), [stage, setStage] = useScanState('scan'), [flash, setFlash] = useScanState(false);   // scan | confirm | issuing | token
+  useScanEffect(() => {
+    const [next, wait] = { scan: ['confirm', 2100], issuing: ['token', 1500] }[stage] || [];
+    if (!next) return;
+    const t = setTimeout(() => setStage(next), wait);
+    return () => clearTimeout(t);
+  }, [stage]);
+  const share = () => {
+    if (window.NetSim.offline) { nav.toast(tr('You are offline. Nothing was shared', 'आप ऑफ़लाइन हैं। कुछ साझा नहीं हुआ'), 'cloud-slash'); return; }
+    setStage('issuing');
+  };
+  if (stage === 'token') return <ScanToken nav={nav} tr={tr} />;
+  return (
+    <>
+      <MHeader leading={<MBack icon="x-lg" ariaLabel={tr('Close', 'बंद करें')} onClick={() => nav.pop()} />} title={tr('Scan and share', 'स्कैन और शेयर')}
+        trailing={stage !== 'issuing' && <MIconBtn icon="lightning-charge" on={flash} ariaLabel={tr('Flash', 'फ्लैश')} onClick={() => setFlash(!flash)} />} />
+      <div className="cam">
+        {stage === 'issuing' ? <>
+          <span className="spin" style={{ '--s': '64px' }} aria-hidden="true" />
+          <h2 role="status">{tr('Getting your token', 'आपका टोकन ले रहे हैं')}</h2>
+          <p className="muted">{tr('Sharing your ABHA profile', 'आपकी ABHA प्रोफ़ाइल भेजी जा रही है')}</p>
+        </> : <>
+          <div className="finder"><span className="plate"><QrMock size={136} seed="lakeside-hospital-opd" /></span><i /></div>
+          <div className="gap-s" />
+          <h2>{tr('Point at the ABHA QR code', 'ABHA QR कोड पर कैमरा रखें')}</h2>
+          <p className="muted">{tr('At a registration desk, pharmacy or lab', 'रजिस्ट्रेशन डेस्क, फार्मेसी या लैब पर')}</p>
+        </>}
+      </div>
       {stage === 'confirm' && (
-        <BottomSheet title={`${tr('Share with', 'साझा करें')} ${fac.name}`} sub={`${fac.dept} · ${tr('Scan & Share', 'स्कैन और शेयर')}`} modal onClose={() => nav.pop()}>
-          <div className="abha-mini" style={{ marginBottom: 14, cursor: 'default' }}>
-            <div style={{ position: 'relative', flex: 1, textAlign: 'left' }}>
-              <p style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, color: 'var(--on)', margin: 0 }}>{id.name}</p>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'color-mix(in srgb, var(--on) 90%, transparent)', margin: '3px 0 0' }}>{id.number}</p>
-            </div>
-            <AbhaMark size={30} />
-          </div>
-          <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--fg-muted)', textTransform: 'uppercase', letterSpacing: '.06em', margin: '0 0 8px' }}>{tr("You'll share", 'आप साझा करेंगे')}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 12 }}>
-            {[tr('Name', 'नाम'), tr('ABHA number', 'ABHA नंबर'), tr('Gender', 'लिंग'), tr('Age 34', 'आयु 34'), tr('Mobile', 'मोबाइल')].map(x => (
-              <span key={x} className="hi-chip"><I name="check-lg" style={{ color: 'var(--success-fg)' }} />{x}</span>
-            ))}
-          </div>
-          <MBanner tone="info">{tr('Only your ABHA profile is shared — no medical records or reports.', 'केवल आपकी ABHA प्रोफ़ाइल — कोई मेडिकल रिकॉर्ड नहीं।')}</MBanner>
-          <div className="spacer-12" />
-          <MButton variant="primary" block icon="send" onClick={() => setStage('issuing')}>{tr('Share & get token', 'साझा करें व टोकन लें')}</MButton>
-          <div className="spacer-8" />
-          <MButton variant="ghost" block onClick={() => nav.pop()}>{tr('Cancel', 'रद्द करें')}</MButton>
+        <BottomSheet title={tr(`Share with ${SCAN_AT.name}?`, `${SCAN_AT.name} से साझा करें?`)} sub={tr('To register you for general medicine', 'सामान्य चिकित्सा में पंजीकरण के लिए')} onClose={() => nav.pop()}
+          foot={<div className="stack s">
+            <MButton block onClick={share}>{tr('Share and get a token', 'साझा करें और टोकन लें')}</MButton>
+            <MButton variant="quiet" block onClick={() => nav.pop()}>{tr('Cancel', 'रद्द करें')}</MButton>
+          </div>}>
+          <KV rows={[[tr('Name', 'नाम'), id.name], [tr('ABHA number', 'ABHA नंबर'), id.number], [tr('Gender, age', 'लिंग, आयु'), `${tr(id.gender, { Male: 'पुरुष', Female: 'महिला' }[id.gender])}, ${window.DB.USER.age}`], [tr('Mobile', 'मोबाइल'), id.mobile]]} />
+          <p className="small muted gap-t">{tr('Only this, no medical records or reports.', 'केवल यही, कोई मेडिकल रिकॉर्ड या रिपोर्ट नहीं।')}</p>
         </BottomSheet>
       )}
-    </React.Fragment>
+    </>
   );
 }
 
-// ── ABHA-linked records (care contexts) ────────────────────────────────
+// ── Records that came over ABHA ───────────────────────────────────────
 function ScreenAbhaRecords({ nav }) {
-  const A = useAbha(); const { tr } = A;
-  const [fetching, setFetching] = useScanState(false);
-  const recs = A.records;
-  const fresh = recs.filter(r => r.fresh);
-  const rest = recs.filter(r => !r.fresh);
-  const RecRow = (r) => {
-    const meta = (window.DB.HI_TYPES || {})[r.hiType] || { icon: 'file-earmark', tone: 'gray', label: r.hiType };
-    return (
-      <button key={r.id} className="method-card" onClick={() => r.go ? nav.push(...r.go) : nav.push('recordDetail', { cat: 'labs', title: r.title, sub: `${r.facility} · ${r.date}`, status: tr('Fetched', 'प्राप्त'), tone: 'teal' })}>
-        <span className={`ico tone-${meta.tone} mc-ico`}><I name={meta.icon} /></span>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <p className="mc-t">{r.title}</p>
-          <p className="mc-s">{r.facility} · {r.date}</p>
-        </div>
-        {r.fresh && <span className="m-status green" style={{ flexShrink: 0 }}><span className="dot" />{tr('New', 'नया')}</span>}
-        <I name="chevron-right" style={{ color: 'var(--fg-muted)', flexShrink: 0 }} />
-      </button>
-    );
+  const { tr, records } = useAbha(), [busy, setBusy] = useScanState(false), timer = React.useRef(null);
+  useScanEffect(() => () => clearTimeout(timer.current), []);
+  const refresh = () => {
+    if (busy) return;
+    if (window.NetSim.offline) { nav.toast(tr('Still offline. Your saved records are here', 'अभी ऑफ़लाइन। आपके सहेजे रिकॉर्ड यहाँ हैं'), 'cloud-slash'); return; }
+    setBusy(true); timer.current = setTimeout(() => setBusy(false), 1400);
   };
+  const row = (r) => {
+    const title = abhaPlain(r.title), sub = `${r.facility}, ${abhaDay(r.date)}`;
+    return <MRow key={r.id} title={title} sub={sub} onClick={() => (r.go ? nav.push(...r.go) : nav.push('recordDetail', { cat: 'labs', title, sub, status: tr('Fetched', 'प्राप्त'), tone: 'teal' }))} />;
+  };
+  const fresh = records.filter(r => r.fresh), rest = records.filter(r => !r.fresh);
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Linked records', 'जुड़े रिकॉर्ड')}
-        trailing={<MIconBtn icon="arrow-repeat" ariaLabel={tr('Refresh records', 'रिकॉर्ड ताज़ा करें')} onClick={() => { setFetching(true); nav.toast(tr('Fetching from ABDM…', 'ABDM से ला रहे हैं…'), 'arrow-repeat'); setTimeout(() => setFetching(false), 1400); }} />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Linked records', 'जुड़े रिकॉर्ड')} trailing={<MIconBtn icon="arrow-repeat" ariaLabel={tr('Refresh records', 'रिकॉर्ड ताज़ा करें')} onClick={refresh} />} />
       <div className="scroll">
-        <MBanner tone="info" title={tr('Fetched over ABDM', 'ABDM के माध्यम से')}>{tr('From ABDM hospitals and labs. Originals stay with the provider.', 'ABDM अस्पतालों व लैब से। मूल प्रदाता के पास रहते हैं।')}</MBanner>
-
-        {fresh.length > 0 && (
-          <React.Fragment>
-            <div className="spacer-16" />
-            <SectionLabel>{tr('New this week', 'इस सप्ताह नया')}</SectionLabel>
-            <div className="stack-10">{fresh.map(RecRow)}</div>
-          </React.Fragment>
-        )}
-
-        <div className="spacer-16" />
-        <div className="section-label">
-          <h2>{tr('All records', 'सभी रिकॉर्ड')}</h2>
-          <span role="status" className="st-stale">{fetching && <React.Fragment><span className="st-spin" aria-hidden="true" />{tr('Syncing…', 'सिंक…')}</React.Fragment>}</span>
-        </div>
-        <div className="stack-10">{rest.map(RecRow)}</div>
-
-        <div className="spacer-16" />
-        <MButton variant="secondary" block icon="hospital" onClick={() => nav.push('abhaFacilities')}>{tr('Link another facility', 'एक और सुविधा जोड़ें')}</MButton>
+        {busy && <StateLine icon="arrow-repeat">{tr('Fetching from ABDM…', 'ABDM से ला रहे हैं…')}</StateLine>}
+        {fresh.length > 0 && <><SectionLabel>{tr('New this week', 'इस हफ़्ते नए')}</SectionLabel><Slab>{fresh.map(row)}</Slab></>}
+        <SectionLabel>{fresh.length ? tr('Earlier', 'पहले के') : tr('All records', 'सभी रिकॉर्ड')}</SectionLabel>
+        <Slab>{rest.map(row)}</Slab>
+        <p className="small muted gap-t">{tr('Fetched over ABDM. The hospital or lab keeps the original.', 'ABDM से लाए गए। मूल रिकॉर्ड अस्पताल या लैब के पास रहता है।')}</p>
       </div>
-    </React.Fragment>
+      <Foot><MButton variant="secondary" block onClick={() => nav.push('abhaFacilities')}>{tr('Link another hospital or lab', 'एक और अस्पताल या लैब जोड़ें')}</MButton></Foot>
+    </>
   );
 }
 
-// ── Linked facilities (Health Information Providers) ────────────────────
+// ── Hospitals and labs your ABHA is linked to ─────────────────────────
+const SCAN_NEARBY = [
+  { id: 'nrb1', name: 'Willow Hospital', type: 'Hospital' }, { id: 'nrb2', name: 'Cedar Labs', type: 'Diagnostic lab' }, { id: 'nrb3', name: 'Corner Care Clinic', type: 'Clinic' },
+];
+const SCAN_ICON = { Hospital: 'hospital', 'Diagnostic lab': 'clipboard2-pulse', Clinic: 'heart-pulse', 'Govt. health centre': 'building' };
+
 function ScreenAbhaFacilities({ nav }) {
-  const A = useAbha(); const { tr } = A;
-  const [hidden, setHidden] = useScanState(() => new Set());
-  const [sheet, setSheet] = useScanState(null); // facility being viewed | 'link'
-  const list = A.facilities.filter(f => !hidden.has(f.id));
-  const nearby = [
-    { id: 'nrb1', name: 'Willow Hospital', type: tr('Hospital', 'अस्पताल'), city: 'Bengaluru', tone: 'purple', icon: 'hospital' },
-    { id: 'nrb2', name: 'Cedar Labs', type: tr('Diagnostic lab', 'जाँच लैब'), city: 'Bengaluru', tone: 'green', icon: 'clipboard2-pulse' },
-    { id: 'nrb3', name: 'Corner Care Clinic', type: tr('Clinic', 'क्लिनिक'), city: 'Bengaluru', tone: 'blue', icon: 'heart-pulse' },
-  ];
+  const { tr, facilities } = useAbha(), [gone, setGone] = useScanState([]), [sheet, setSheet] = useScanState(null);   // a facility, or 'link'
+  const list = facilities.filter(f => !gone.includes(f.id)), total = list.reduce((n, f) => n + f.records, 0), close = () => setSheet(null);
+  const unlink = (f) => { setGone([...gone, f.id]); close(); nav.toast(tr(`${f.name} unlinked`, `${f.name} हटाया गया`), 'link-45deg'); };
+  const ask = (f) => { close(); nav.toast(tr(`Link request sent to ${f.name}`, `${f.name} को अनुरोध भेजा`), 'send'); };
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Linked facilities', 'जुड़ी सुविधाएँ')}
-        trailing={<MIconBtn icon="plus-lg" ariaLabel={tr('Link a new facility', 'नई सुविधा जोड़ें')} onClick={() => setSheet('link')} />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Hospitals and labs', 'अस्पताल और लैब')} sub={list.length ? tr(`${list.length} linked, ${total} records`, `${list.length} जुड़े, ${total} रिकॉर्ड`) : undefined} />
       <div className="scroll">
-        <MBanner tone="info">{tr('Where your records are linked. Add more to pull your full history.', 'जहाँ आपके रिकॉर्ड जुड़े हैं। पूरा इतिहास लाने हेतु और जोड़ें।')}</MBanner>
-        <div className="spacer-16" />
-        <div className="stack-10">
-          {list.map(f => (
-            <button key={f.id} className="method-card" onClick={() => setSheet(f)}>
-              <span className={`ico tone-${f.tone} mc-ico`}><I name={f.icon} /></span>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <p className="mc-t">{f.name}</p>
-                <p className="mc-s">{tr(f.type, f.type)} · {f.city} · {tr('synced', 'सिंक')} {f.sync}</p>
-              </div>
-              <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, color: 'var(--fg-1)' }}>{f.records}</div>
-                <div style={{ fontSize: 12, color: 'var(--fg-muted)' }}>{tr('records', 'रिकॉर्ड')}</div>
-              </div>
-            </button>
-          ))}
-        </div>
-        <div className="spacer-16" />
-        <button className="method-card" style={{ justifyContent: 'center', color: 'var(--action-text)' }} onClick={() => setSheet('link')}>
-          <I name="plus-circle" /> <span style={{ fontWeight: 700, fontSize: 13.5 }}>{tr('Link a new facility', 'नई सुविधा जोड़ें')}</span>
-        </button>
+        {list.length ? <>
+          <Slab>{list.map(f => <MRow key={f.id} icon={SCAN_ICON[f.type]} title={f.name} sub={tr(`Updated ${f.sync}`, `अपडेट ${abhaWords(tr, f.sync)}`)} value={f.records} chev onClick={() => setSheet(f)}
+            ariaLabel={tr(`${f.name}, ${f.records} records, updated ${f.sync}`, `${f.name}, ${f.records} रिकॉर्ड`)} />)}</Slab>
+          <p className="small muted gap-t">{tr('Add the others you visit to see your full history.', 'पूरा इतिहास देखने के लिए बाकी भी जोड़ें।')}</p>
+        </> : <StateEmpty icon="hospital" title={tr('Nothing is linked', 'कुछ भी जुड़ा नहीं है')}>{tr('Link a hospital or lab to bring its records here.', 'रिकॉर्ड यहाँ लाने के लिए अस्पताल या लैब जोड़ें।')}</StateEmpty>}
       </div>
+      <Foot><MButton variant="secondary" block icon="plus-lg" onClick={() => setSheet('link')}>{tr('Link a hospital or lab', 'अस्पताल या लैब जोड़ें')}</MButton></Foot>
 
       {sheet && sheet !== 'link' && (
-        <BottomSheet title={sheet.name} sub={`${tr(sheet.type, sheet.type)} · ${sheet.city}`} modal onClose={() => setSheet(null)}>
-          <div className="artefact" style={{ marginBottom: 14 }}>
-            <div className="kv"><span className="k">{tr('Records linked', 'जुड़े रिकॉर्ड')}</span><span className="v">{sheet.records}</span></div>
-            <div className="kv"><span className="k">{tr('Last synced', 'अंतिम सिंक')}</span><span className="v">{sheet.sync}</span></div>
-            <div className="kv"><span className="k">{tr('Status', 'स्थिति')}</span><span className="v" style={{ color: 'var(--success-fg)' }}>{tr('Linked', 'जुड़ा')}</span></div>
-          </div>
-          <MButton variant="primary" block icon="folder-symlink" onClick={() => { setSheet(null); nav.push('abhaRecords'); }}>{tr('View records', 'रिकॉर्ड देखें')}</MButton>
-          <div className="spacer-8" />
-          <MButton variant="secondary" block icon="link-45deg" onClick={() => { setHidden(s => new Set(s).add(sheet.id)); setSheet(null); nav.toast(tr('Facility unlinked', 'सुविधा हटाई गई'), 'link-45deg'); }} style={{ color: 'var(--accent-text)' }}>{tr('Unlink facility', 'सुविधा हटाएँ')}</MButton>
+        <BottomSheet title={sheet.name} sub={abhaWords(tr, `${sheet.type}, ${sheet.city}`)} onClose={close} foot={<div className="stack s">
+          <MButton block onClick={() => { close(); nav.push('abhaRecords'); }}>{tr('See records', 'रिकॉर्ड देखें')}</MButton>
+          <MButton variant="quiet" red block onClick={() => unlink(sheet)}>{tr('Unlink', 'हटाएँ')}</MButton>
+        </div>}>
+          <KV rows={[[tr('Records linked', 'जुड़े रिकॉर्ड'), sheet.records], [tr('Last updated', 'आखिरी अपडेट'), abhaWords(tr, sheet.sync)]]} />
         </BottomSheet>
       )}
-
       {sheet === 'link' && (
-        <BottomSheet title={tr('Link a facility', 'सुविधा जोड़ें')} sub={tr('Discover ABDM facilities near you, or scan their QR.', 'पास की ABDM सुविधाएँ खोजें, या QR स्कैन करें।')} modal onClose={() => setSheet(null)}>
-          <MButton variant="primary" block icon="qr-code-scan" onClick={() => { setSheet(null); nav.push('abhaScan'); }}>{tr('Scan facility QR', 'सुविधा QR स्कैन करें')}</MButton>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '16px 0' }}>
-            <div className="m-menu-sep" style={{ flex: 1, margin: 0 }} /><span style={{ fontSize: 12, color: 'var(--fg-muted)' }}>{tr('or nearby', 'या पास में')}</span><div className="m-menu-sep" style={{ flex: 1, margin: 0 }} />
-          </div>
-          <div className="stack-10">
-            {nearby.map(f => (
-              <div key={f.id} className="method-card" style={{ cursor: 'default' }}>
-                <span className={`ico tone-${f.tone} mc-ico`}><I name={f.icon} /></span>
-                <div style={{ flex: 1, minWidth: 0 }}><p className="mc-t">{f.name}</p><p className="mc-s">{f.type} · {f.city}</p></div>
-                <button type="button" className="m-chip" aria-label={`${tr('Link', 'जोड़ें')} ${f.name}`} onClick={() => { setSheet(null); nav.toast(`${tr('Link request sent to', 'अनुरोध भेजा')} ${f.name}`, 'send-check'); }}>{tr('Link', 'जोड़ें')}</button>
-              </div>
-            ))}
-          </div>
+        <BottomSheet title={tr('Link a hospital or lab', 'अस्पताल या लैब जोड़ें')} sub={tr('These are near you', 'ये आपके पास हैं')} onClose={close}
+          foot={<MButton block icon="qr-code-scan" onClick={() => { close(); nav.push('abhaScan'); }}>{tr('Scan their QR code', 'QR कोड स्कैन करें')}</MButton>}>
+          {SCAN_NEARBY.map(f => <MRow key={f.id} icon={SCAN_ICON[f.type]} title={f.name} sub={abhaWords(tr, f.type)} value={tr('Link', 'जोड़ें')} valueTone="act-text" ariaLabel={tr(`Link ${f.name}`, `${f.name} जोड़ें`)} onClick={() => ask(f)} />)}
         </BottomSheet>
       )}
-    </React.Fragment>
+    </>
   );
 }
 
-Object.assign(window, { ScreenAbhaScan, ScreenAbhaRecords, ScreenAbhaFacilities });
+Object.assign(window, { ScreenAbhaScan, ScreenAbhaRecords, ScreenAbhaFacilities, abhaWords, abhaPlain });

@@ -1,11 +1,10 @@
-// screens_sos.jsx — SOS landing (hold to request), request/acknowledgement states,
-// contacts, medical profile. Nothing in the request flow claims dispatch, an ETA or a
-// responder unless a simulated authoritative acknowledgement carries verified values.
+// screens_sos.jsx: asking for help (hold SOS), what happens after it, emergency contacts, Medical ID.
+// Nothing after the hold claims help, an arrival time or a crew unless a service answered and named them.
+// The only service that can answer here is the simulator at the bottom of the request screen.
 
 const { useState, useEffect, useRef } = React;
 
-// Location truth: we only read the *permission* state (no prompt, no position fix,
-// nothing sent). Accuracy is only ever shown when a real fix exists — never here.
+// We only read whether location is allowed: no prompt, no position, nothing sent.
 function useLocationStatus() {
   const [perm, setPerm] = useState('unknown');
   useEffect(() => {
@@ -17,22 +16,12 @@ function useLocationStatus() {
       .catch(() => {});
     return () => { live = false; };
   }, []);
-  const granted = perm === 'granted';
-  return {
-    perm, granted,
-    title: granted ? 'Current location' : 'Location unavailable',
-    detail: granted
-      ? 'Permission granted · accuracy not yet measured — no position fix is requested in this prototype'
-      : perm === 'denied' ? 'Permission denied — no position could be attached to a request'
-      : perm === 'unsupported' ? 'This device reports no location service'
-      : 'Permission not granted — location not verified',
-  };
+  const words = { granted: 'Allowed, accuracy not measured', denied: 'Blocked, not attached', unsupported: 'Not available on this phone' }[perm];
+  return { perm, granted: perm === 'granted', words: words || 'Not verified' };
 }
 
-// Placeholder for a real dial-out. A prototype must never open a call.
-function callNote(nav, num) {
-  nav.toast(`Prototype only — on a real device this dials ${num}. No call was placed.`, 'telephone');
-}
+// A prototype must never open a call. `who` is a number or a name
+function callNote(nav, who) { nav.toast(`Demo only. This would call ${who}`, 'telephone'); }
 const fmtClock = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 function ScreenSos({ nav }) {
   const [progress, setProgress] = useState(0);
@@ -92,321 +81,202 @@ function ScreenSos({ nav }) {
   );
 }
 
-// ── Emergency request states ──────────────────────────────────────────
-// One screen owns every post-hold state: sending → not acknowledged →
-// (acknowledged | not sent | offline) → cancelled. Nothing here claims dispatch,
-// an ETA, a responder or contact delivery unless an acknowledgement carries
-// verified live values — and the only acknowledgement source is the clearly
-// labelled prototype simulator at the bottom of the screen.
-const SIM_OPTIONS = [
-  { v: 'none', label: 'No acknowledgement', hint: 'Request stays unacknowledged (default)' },
-  { v: 'ack', label: 'Acknowledged', hint: 'A simulated service accepts the request' },
-  { v: 'failed', label: 'Request failed', hint: 'Delivery could not be confirmed' },
-  { v: 'offline', label: 'Offline', hint: 'No connection — nothing left the device' },
+// ── After the hold ────────────────────────────────────────────────────
+// sending, then no answer yet, answered, not sent or offline, then cancelled.
+// The ring says it without words: right half sent, left half answered.
+const SOS_PHASE = {
+  sending: { ring: ['todo', 'todo'], icon: 'broadcast', title: 'Sending your request', text: 'Nothing is confirmed yet. Do not wait for this app, call\u00a0112.', service: 'Sending, not confirmed' },
+  unack: { ring: ['done', 'todo'], title: 'No answer yet', text: 'No help is confirmed. Do not wait for this app, call\u00a0112.', service: 'Sent, not confirmed' },
+  ack: { ring: ['done', 'done'], icon: 'check-lg', title: 'A service answered', text: 'It has your request. That does not confirm that anyone has left for you.' },
+  failed: { ring: ['late', 'todo'], icon: 'x-lg', title: 'Request not sent', text: 'No service has it and nobody is on the way. Call 112.' },
+  offline: { ring: ['late', 'todo'], icon: 'wifi-off', title: 'Request not sent', text: 'You are offline. No service has it and nobody is on the way. Call 112.' },
+};
+const SOS_SIM = [
+  ['none', 'No answer', 'The usual case here'],
+  ['ack', 'A service answers', 'A simulated control room accepts'],
+  ['failed', 'Sending fails', 'Delivery is not confirmed'],
+  ['offline', 'No connection', 'Nothing leaves the phone'],
 ];
+const SOS_DATA = 'Last known location, Medical ID, contact list';
 
-// Fixture payload for the simulated acknowledgement. `responder` is null unless the
-// tester explicitly asks for verified live values, so responder/ETA fields stay absent.
+// What a simulated answer carries. `responder` stays empty unless the tester asks for confirmed values.
 function makeAck(withResponder) {
-  const now = new Date();
+  const at = window.DB.now();
   return {
-    at: now,
-    provider: 'Simulated EMS control room (prototype fixture)',
-    caseId: 'SIM-' + now.getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000),
-    accepted: ['Live location (last known)', 'Medical ID: allergies, conditions, medications', 'Emergency contact list'],
-    responder: withResponder
-      ? { unit: 'Unit 12 · basic life support', vehicle: 'KA-01-AB-1234', etaMin: 9, verifiedAt: now }
-      : null,
+    at, provider: 'Simulated control room',
+    caseId: `SIM-${at.getFullYear()}-${Math.floor(Math.random() * 9000) + 1000}`,
+    accepted: ['Last known location', 'Medical ID', 'contact list'],
+    responder: withResponder ? { unit: 'Unit 12', level: 'basic life support', vehicle: 'KA-01-AB-1234', etaMin: 9, verifiedAt: at } : null,
   };
+}
+
+// The outcome goes into Past requests, word for word what is known and no more
+function saveSosRequest({ phase, ack, sentAt, attempt, online }) {
+  const now = window.DB.now(), sent = phase !== 'offline' && phase !== 'failed';
+  const [status, outcome, last] = ack ? ['Cancelled after an answer', 'You cancelled here after a simulated answer. That does not call off a service that accepted.', 'Cancelled here, the service is not confirmed as stood down']
+    : sent ? ['Cancelled, never answered', 'You cancelled before any service answered. Nobody was sent.', 'Cancelled by you before any answer']
+      : ['Not sent', 'The request could not be delivered, then you cancelled it. No service was contacted.', 'Cancelled by you, never confirmed as delivered'];
+  window.DB.INCIDENTS.unshift({
+    id: `inc-${now.getTime()}`, kind: 'SOS request', icon: 'exclamation-triangle', tone: 'amber', status, outcome,
+    when: `${now.toLocaleDateString([], { weekday: 'short' })} · ${fmtClock(now)}`, responder: ack ? ack.provider : 'No service answered',
+    timeline: [
+      [fmtClock(sentAt), `Request started, attempt ${attempt}`],
+      [fmtClock(sentAt), phase !== 'offline' && online ? 'The phone was online' : 'The phone was offline, nothing was sent'],
+      ...(ack ? [[fmtClock(ack.at), `${ack.provider} answered, case ${ack.caseId}`]] : []),
+      [fmtClock(now), last],
+    ],
+    shared: ack ? ack.accepted : [],
+  });
 }
 
 function ScreenSosRequest({ nav }) {
-  const loc = useLocationStatus();
-  const [sim, setSim] = useState('none');
-  const [ackVerified, setAckVerified] = useState(false);
-  const [phase, setPhase] = useState('sending');   // sending | unack | ack | failed | offline
-  const [sentAt, setSentAt] = useState(new Date());
-  const [attempt, setAttempt] = useState(1);
-  const [ack, setAck] = useState(null);
-  const [elapsed, setElapsed] = useState(0);
-  const [confirmCancel, setConfirmCancel] = useState(false);
-  const online = useOnline();
+  const loc = useLocationStatus(), online = useOnline(), { CONTACTS } = window.DB;
+  const [sim, setSim] = useState('none'), [named, setNamed] = useState(false);   // the simulator: which answer, and does it name a crew
+  const [phase, setPhase] = useState('sending'), [ack, setAck] = useState(null);
+  const [sentAt, setSentAt] = useState(window.DB.now), [attempt, setAttempt] = useState(1), [waited, setWaited] = useState(0);
+  const [leaving, setLeaving] = useState(false);
 
-  // Every (re)send: clear any earlier acknowledgement first — a stale ack or ETA is
-  // never carried into a new attempt.
-  const send = (nextSim) => {
-    const s = nextSim || sim;
-    setAck(null); setElapsed(0); setSentAt(new Date());
-    setPhase(s === 'offline' || !online ? 'offline' : 'sending');
-  };
+  // Every new attempt first clears the last answer: an old answer or arrival time is never carried over.
+  const send = (s = sim) => { setAck(null); setWaited(0); setSentAt(window.DB.now()); setAttempt(n => n + 1); setPhase(s === 'offline' || !online ? 'offline' : 'sending'); };
+  const pickSim = (v) => { setSim(v); send(v); };
   useEffect(() => {
     if (phase !== 'sending') return;
     const t = setTimeout(() => {
-      if (!online || sim === 'offline') { setPhase('offline'); return; }
-      if (sim === 'failed') { setPhase('failed'); return; }
-      if (sim === 'ack') { setAck(makeAck(ackVerified)); setPhase('ack'); return; }
+      if (!online || sim === 'offline') return setPhase('offline');
+      if (sim === 'failed') return setPhase('failed');
+      if (sim === 'ack') { setAck(makeAck(named)); return setPhase('ack'); }
       setPhase('unack');
     }, 1600);
     return () => clearTimeout(t);
-  }, [phase, sim, ackVerified, online]);
+  }, [phase, sim, named, online]);
   useEffect(() => {
     if (phase !== 'unack') return;
-    const t = setInterval(() => setElapsed(s => s + 1), 1000);
+    const t = setInterval(() => setWaited(s => s + 1), 1000);
     return () => clearInterval(t);
   }, [phase]);
-  // Simulator is the only thing that can move state; switching it re-runs the attempt.
-  const pickSim = (v) => { setSim(v); setAttempt(n => n + 1); send(v); };
-  useEffect(() => { if (phase === 'ack' && ack) setAck(makeAck(ackVerified)); }, [ackVerified]);
+  useEffect(() => { if (phase === 'ack' && ack) setAck(makeAck(named)); }, [named]);
 
-  const record = (status, outcome, extra) => {
-    const now = new Date();
-    const when = now.toLocaleDateString([], { weekday: 'short' }) + ' · ' + fmtClock(now);
-    window.DB.INCIDENTS.unshift({
-      id: 'inc-' + now.getTime(), kind: 'SOS request', icon: 'exclamation-triangle', tone: 'amber',
-      when, status, responder: ack ? ack.provider : 'No service acknowledged this request',
-      outcome,
-      timeline: [
-        [fmtClock(sentAt), 'Hold completed — request attempt #' + attempt + ' started'],
-        [fmtClock(sentAt), phase !== 'offline' && online ? 'Connection available when the attempt was made' : 'Device offline — request was not sent'],
-        ...(ack ? [[fmtClock(ack.at), 'Acknowledged by ' + ack.provider + ' · case ' + ack.caseId]] : []),
-        [fmtClock(now), extra],
-      ],
-      shared: ack ? ack.accepted : [],
-    });
+  const cancel = () => {
+    saveSosRequest({ phase, ack, sentAt, attempt, online });
+    setLeaving(false); nav.reset('sos');
+    nav.toast(ack ? 'Cancelled here. Tell the service yourself' : 'Cancelled. No help was confirmed', 'x-circle');
   };
 
-  const doCancel = () => {
-    if (ack) record('Cancelled after acknowledgement', 'You cancelled in the app after a simulated acknowledgement. An accepted provider response is not cancelled by this action.', 'Cancelled in app — provider not confirmed as stood down');
-    else if (phase === 'offline' || phase === 'failed') record('Not sent', 'The request could not be delivered and was then cancelled. No service was contacted.', 'Cancelled by you — request never confirmed as delivered');
-    else record('Cancelled — never acknowledged', 'You cancelled before any service acknowledged the request. No dispatch took place.', 'Cancelled by you while unacknowledged');
-    setConfirmCancel(false);
-    nav.reset('sos');
-    nav.toast('Recorded as cancelled — no dispatch was confirmed', 'x-circle');
-  };
-
-  const failed = phase === 'failed' || phase === 'offline';
-  // Connection belongs to *this* attempt: an offline attempt stays offline in the
-  // record even if the device comes back online later.
-  const connOnline = phase === 'offline' ? false : online;
-  const acked = phase === 'ack' && !!ack;
-  const heads = {
-    sending: ['Sending', 'Sending emergency request…', 'Nothing is confirmed yet.'],
-    unack: ['Not acknowledged', 'Request not yet acknowledged', `No service has accepted this request · ${elapsed}s`],
-    ack: ['Acknowledged', 'Request acknowledged', ack ? ack.provider : ''],
-    failed: ['Not sent', 'Request not sent', 'Delivery could not be confirmed.'],
-    offline: ['Not sent', 'Request not sent', 'No connection — nothing left this device.'],
-  }[phase];
-
+  const now = SOS_PHASE[phase], failed = phase === 'failed' || phase === 'offline', crew = ack && ack.responder;
+  const text = crew ? 'Their estimate, not live tracking. Nobody is confirmed to have left.' : now.text;
   return (
-    <React.Fragment>
-      <div className="band-red" style={{ padding: '40px 20px 24px' }}>
-        <MHeader variant="transparent" leading={<MBack light onClick={() => setConfirmCancel(true)} ariaLabel="Cancel request" />} title="Emergency request" />
-        <div style={{ position: 'relative', textAlign: 'center', marginTop: 12 }} aria-live="polite">
-          <span className="band-pill">
-            <span className={`live-dot ${failed ? 'off' : ''}`} /> {heads[0]}
-          </span>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 26, margin: '12px 0 6px', letterSpacing: '-0.02em', lineHeight: 1.15 }}>{heads[1]}</h2>
-          <p style={{ fontSize: 13.5, color: 'color-mix(in srgb, var(--on) 90%, transparent)', margin: 0 }}>{heads[2]}</p>
+    <>
+      <MHeader leading={<MBack icon="x-lg" onClick={() => setLeaving(true)} ariaLabel="Cancel request" />} title="Your SOS" />
+      <div className="scroll">
+        <div className="moment">
+          <Dial size={176} parts={now.ring} label={phase === 'unack' ? 'Sent, waiting for an answer' : crew ? `They say ${crew.etaMin} minutes` : now.title}>
+            {phase === 'unack' ? <><span className="t num">{Math.floor(waited / 60)}:{String(waited % 60).padStart(2, '0')}</span><span className="s">waiting</span></>
+              : crew ? <><span className="n num">{crew.etaMin}</span><span className="s">min, they say</span></> : <span className="n"><I name={now.icon} /></span>}
+          </Dial>
+          <h2 aria-live="polite">{now.title}</h2>
+          <p aria-live="polite">{text}</p>
         </div>
-      </div>
-
-      <div className="scroll" style={{ flex: 1 }}>
-        <MButton variant="danger" block icon="telephone" onClick={() => callNote(nav, '112')}>Call 112 now</MButton>
-        <p className="center" style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--fg-1)', margin: '9px 4px 14px', lineHeight: 1.45 }}>Do not wait for this app if you need immediate help.</p>
-
-        {acked ? (
-          <MBanner tone="success" title="Request acknowledged">
-            {ack.provider} accepted this request at {fmtClock(ack.at)}. Acknowledgement means the request was received — it is not confirmation that anyone has left for you.
-          </MBanner>
-        ) : failed ? (
-          <MBanner className="sos-warn" tone="error" title={phase === 'offline' ? 'Request not sent' : 'Unable to confirm delivery'}>
-            No service received this request. Nothing has been dispatched, no responder or arrival time exists. Call 112 to reach emergency services directly.
-          </MBanner>
-        ) : (
-          <MBanner className="sos-warn" tone="warn" title={phase === 'sending' ? 'Sending — not acknowledged' : 'Request not yet acknowledged'}>
-            No dispatch, responder or arrival time until a service acknowledges.
-          </MBanner>
-        )}
-        <div style={{ height: 12 }} />
-
-        {failed && (
-          <React.Fragment>
-            <div className="btn-pair">
-              <MButton variant="secondary" block icon="arrow-clockwise" onClick={() => send()}>Retry request</MButton>
-              <MButton variant="secondary" block icon="chat-dots" onClick={() => nav.toast('Prototype only — no SMS was sent', 'chat-dots')}>Emergency SMS</MButton>
-            </div>
-            <div style={{ height: 8 }} />
-            <MButton variant="secondary" block icon="share" onClick={() => nav.toast('Prototype only — no location was shared', 'geo-alt')}>Share location</MButton>
-            <div style={{ height: 14 }} />
-          </React.Fragment>
-        )}
-
-        <SectionLabel>Attempted request · for your records</SectionLabel>
-        <div className="card-soft" style={{ marginBottom: 14 }}>
-          <div className="kv"><span className="k">Attempt</span><span className="v">#{attempt} · {fmtClock(sentAt)}</span></div>
-          <div className="kv"><span className="k">Delivery</span><span className="v">{phase === 'sending' ? 'Sending…' : acked ? 'Received by provider' : phase === 'offline' ? 'Not sent — offline' : phase === 'failed' ? 'Not confirmed' : 'Sent · unacknowledged'}</span></div>
-          <div className="kv"><span className="k">Connection</span><span className="v">{connOnline ? 'Online' : 'Offline'}</span></div>
-          <div className="kv"><span className="k">Location</span><span className="v" style={{ textAlign: 'right', maxWidth: '62%' }}>{loc.granted ? 'Permission granted · accuracy not measured' : loc.title + ' · not verified'}</span></div>
-          <div className="kv"><span className="k">Data attempted</span><span className="v" style={{ textAlign: 'right', maxWidth: '62%' }}>Last known location, Medical ID, emergency contact list</span></div>
-        </div>
-
-        {acked && (
-          <React.Fragment>
-            <SectionLabel>Acknowledgement</SectionLabel>
-            <div className="card-soft" style={{ marginBottom: 14 }}>
-              <p style={PROTO}>Prototype only · simulated acknowledgement</p>
-              <div style={{ height: 6 }} />
-              <div className="kv"><span className="k">Service</span><span className="v" style={{ textAlign: 'right', maxWidth: '62%' }}>{ack.provider}</span></div>
-              <div className="kv"><span className="k">Case ID</span><span className="v" style={{ fontFamily: 'var(--font-mono)' }}>{ack.caseId}</span></div>
-              <div className="kv"><span className="k">Acknowledged</span><span className="v">{fmtClock(ack.at)}</span></div>
-            </div>
-            <SectionLabel>Data the service accepted</SectionLabel>
-            <MList style={{ marginBottom: 14 }}>
-              {ack.accepted.map(s => <MRow key={s} icon="check2" iconTone="green" title={s} chev={false} />)}
-            </MList>
-            <SectionLabel>Responder</SectionLabel>
-            {ack.responder ? (
-              <MList style={{ marginBottom: 14 }}>
-                <MRow icon="truck-front" iconTone="red" title={ack.responder.unit} sub={`Vehicle ${ack.responder.vehicle} · values verified at ${fmtClock(ack.responder.verifiedAt)}`} chev={false} />
-                <MRow icon="clock" iconTone="amber" title={`Provider-stated arrival: ${ack.responder.etaMin} min`} sub="Stated by the acknowledging service — not live tracking" chev={false} />
-              </MList>
-            ) : (
-              <MBanner tone="info" title="Responder details not yet available">The acknowledgement contained no verified responder, vehicle or arrival time. None will be shown until it does.</MBanner>
-            )}
-            <div style={{ height: 14 }} />
-          </React.Fragment>
-        )}
-
-        <MButton variant="secondary" block icon="x-circle" onClick={() => setConfirmCancel(true)}>Cancel request</MButton>
-
-        <div style={{ height: 18 }} />
+        <div className="gap" />
+        {failed ? <Keys items={[
+          { icon: 'arrow-clockwise', label: 'Try again', onClick: () => send() },
+          { icon: 'chat-dots', label: 'Send SMS', onClick: () => nav.toast('This demo sends no SMS', 'chat-dots') },
+          { icon: 'geo-alt', label: 'Location', aria: 'Share location', onClick: () => nav.toast('This demo never reads or sends your location', 'geo-alt') },
+          { icon: 'people', label: 'Contacts', aria: 'Call your contacts', onClick: () => nav.push('contacts') },
+        ]} /> : <Slab label="Who was told">
+          {ack ? <MRow icon="headset" title={ack.provider} sub={crew ? `${crew.unit}, ${crew.vehicle}` : 'No crew or arrival time yet'} tone={crew ? '' : 'warn'} />
+            : <MRow icon="headset" title="Emergency service" sub={now.service} tone="warn" />}
+          <MRow icon="people" title={`Your ${CONTACTS.length} contacts`} sub="No message confirmed" tone="warn" onClick={() => nav.push('contacts')} />
+        </Slab>}
+        <MDisclosure label="Details">
+          <KV rows={[
+            ['Attempt', `${attempt}, ${fmtClock(sentAt)}`],
+            ack && ['Answered', fmtClock(ack.at)], ack && ['Case', ack.caseId],
+            crew && ['Crew', `${crew.unit}, ${crew.level}, confirmed ${fmtClock(crew.verifiedAt)}`],
+            // the connection of this attempt: it stays offline here even if the phone comes back
+            ['Connection', phase === 'offline' || !online ? 'Offline' : 'Online'],
+            ['Location', loc.words],
+            [ack ? 'They accepted' : 'Tried to send', ack ? ack.accepted.join(', ') : SOS_DATA],
+          ]} />
+        </MDisclosure>
         <ProtoBox>
-          <p className="muted" style={{ fontSize: 12, margin: '4px 0 10px', lineHeight: 1.5 }}>No emergency service is connected. Pick the response to simulate.</p>
-          <div role="radiogroup" aria-label="Prototype only — simulated response state" style={{ display: 'grid', gap: 10 }}>
-            {SIM_OPTIONS.map(o => (
-              <button key={o.v} type="button" role="radio" aria-checked={sim === o.v} className="method-card pick" onClick={() => pickSim(o.v)}
-                style={{ gap: 11, padding: '10px 12px', color: 'var(--fg-1)', fontFamily: 'inherit' }}>
-                <Tick on={sim === o.v} />
-                <span style={{ minWidth: 0 }}>
-                  <span style={{ display: 'block', fontSize: 13.5, fontWeight: 700 }}>{o.label}</span>
-                  <span style={{ display: 'block', fontSize: 11.5, color: 'var(--fg-muted)' }}>{o.hint}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-          <div className="kv" style={{ marginTop: 10, alignItems: 'center' }}>
-            <span className="k" style={{ color: 'var(--fg-1)', fontSize: 13, lineHeight: 1.4, flex: 1, maxWidth: 'none' }}>Acknowledgement carries verified responder values</span>
-            <MSwitch label="Acknowledgement carries verified responder values" on={ackVerified && sim === 'ack'} onChange={setAckVerified} disabled={sim !== 'ack'} />
-          </div>
+          <p>No emergency service is connected. Pick the answer to simulate.</p>
+          <div role="radiogroup" aria-label="Demo only, simulated answer"><Slab>{SOS_SIM.map(([v, title, sub]) => <MRow key={v} title={title} sub={sub} picked={sim === v} onClick={() => pickSim(v)} />)}</Slab></div>
+          <MRow title="The answer names a crew" end={<MSwitch label="The answer names a crew" on={named && sim === 'ack'} onChange={setNamed} disabled={sim !== 'ack'} />} />
         </ProtoBox>
-        <div style={{ height: 8 }} />
       </div>
-
-      {confirmCancel && (
-        <BottomSheet title="Cancel this emergency request?" sub={acked ? 'A service has acknowledged this request.' : 'This request has not been acknowledged.'} onClose={() => setConfirmCancel(false)}>
-          <MBanner className="sos-warn" tone="warn" title="Cancelling in the app is not a stand-down">
-            It does not end a phone call to 112, and it cannot guarantee that a provider who already accepted the request will stop. If you no longer need help, tell the service directly.
-          </MBanner>
-          <div style={{ height: 12 }} />
-          <MButton variant="danger" block icon="telephone" onClick={() => callNote(nav, '112')}>Call 112 now</MButton>
-          <div style={{ height: 8 }} />
-          <MButton variant="secondary" block icon="x-circle" onClick={doCancel}>Yes, cancel and record the outcome</MButton>
-          <div style={{ height: 8 }} />
-          <MButton variant="secondary" block onClick={() => setConfirmCancel(false)}>Keep the request open</MButton>
+      <Foot>
+        <MButton variant="danger" block icon="telephone" onClick={() => callNote(nav, '112')}>Call 112</MButton>
+        <MButton variant="quiet" block onClick={() => setLeaving(true)}>Cancel request</MButton>
+      </Foot>
+      {leaving && (
+        <BottomSheet title="Cancel this request?" sub={ack ? 'A service has answered it.' : 'No service has answered it.'} onClose={() => setLeaving(false)}>
+          <div className="stack">
+            <MBanner tone="warn" title="This does not call anyone off">A 112 call goes on, and a service that accepted may still come. If you no longer need help, tell them yourself.</MBanner>
+            <MButton variant="danger" block icon="telephone" onClick={() => callNote(nav, '112')}>Call 112</MButton>
+            <MButton variant="secondary" block onClick={cancel}>Cancel and keep a record</MButton>
+            <MButton variant="quiet" block onClick={() => setLeaving(false)}>Keep the request open</MButton>
+          </div>
         </BottomSheet>
       )}
-    </React.Fragment>
+    </>
   );
 }
 
+// ── Emergency contacts: who is called first ───────────────────────────
 function ScreenContacts({ nav }) {
-  const { CONTACTS } = window.DB;
+  const { CONTACTS } = window.DB, first = CONTACTS.filter(c => c.primary), rest = CONTACTS.filter(c => !c.primary);
+  const list = (all) => <Slab>{all.map(c => (
+    <MRow key={c.name + c.phone} lead={<Avatar>{c.initials}</Avatar>} title={c.name} sub={<>{c.rel}<br />{c.phone}</>}
+      end={<MIconBtn icon="telephone" ariaLabel={`Call ${c.name}`} onClick={() => callNote(nav, c.name.split(' ')[0])} />} />
+  ))}</Slab>;
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Emergency contacts" trailing={<MIconBtn icon="plus-lg" ariaLabel="Add emergency contact" onClick={() => nav.push('addContact')} />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Emergency contacts" />
       <div className="scroll">
-        <MBanner tone="info" title="Included in an SOS request">Attached to every emergency request. This prototype sends no messages.</MBanner>
-        <div style={{ height: 16 }} />
-        <div className="stack-10">
-          {CONTACTS.map(c => (
-            <div key={c.name} className="card-soft" style={{ display: 'flex', gap: 13, alignItems: 'center' }}>
-              <Avatar tone={c.tone} size={44} radius={14}>{c.initials}</Avatar>
-              <div className="t-col">
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '2px 8px', minWidth: 0 }}>
-                  <p className="t-title" style={{ flex: '0 1 auto', whiteSpace: 'normal' }}>{c.name}</p>
-                  {c.primary && <MStatus tone="red" dot={false}>Primary</MStatus>}
-                </div>
-                <p className="t-sub">{c.rel} · <span className="tnum" style={{ whiteSpace: 'nowrap' }}>{c.phone}</span></p>
-              </div>
-              <MIconBtn icon="telephone" variant="solid" ariaLabel={`Call ${c.name}`} onClick={() => nav.toast(`Calling ${c.name.split(' ')[0]}…`, 'telephone')} />
-            </div>
-          ))}
-        </div>
-        <div style={{ height: 16 }} />
-        <MButton variant="secondary" block icon="person-plus" onClick={() => nav.push('addContact')}>Add emergency contact</MButton>
+        {first.length > 0 && <><SectionLabel>Called first</SectionLabel>{list(first)}<SectionLabel>Then</SectionLabel></>}
+        {list(rest)}
+        <p className="small muted gap-t">This list goes with every SOS. This demo sends no messages.</p>
       </div>
-    </React.Fragment>
+      <Foot><MButton variant="secondary" block icon="plus-lg" onClick={() => nav.push('addContact')}>Add a contact</MButton></Foot>
+    </>
   );
 }
+
+// ── Medical ID: what a stranger has to read in an emergency ───────────
+const MEDID_SHOWN = [['allergies', 'Allergies'], ['conditions', 'Conditions'], ['meds', 'Medicines'], ['contacts', 'Contacts']];
 
 function ScreenMedical({ nav }) {
-  const { USER } = window.DB;
-  const A = useAbha();
+  const { USER, CONTACTS } = window.DB, A = useAbha(), [sheet, setSheet] = useState(false);
   const [share, setShare] = useState({ allergies: true, conditions: true, meds: true, contacts: true });
-  const facts = [
-    { k: 'Blood type', v: USER.blood }, { k: 'Date of birth', v: USER.dob },
-    { k: 'Height', v: USER.height }, { k: 'Weight', v: USER.weight },
-  ];
+  const hidden = MEDID_SHOWN.filter(([k]) => !share[k]).map(([, label]) => label), call = CONTACTS.find(c => c.primary) || CONTACTS[0];
+  const words = (all) => (all.length ? all.join(', ') : 'None recorded');
+  const has = { allergies: words(USER.allergies), conditions: words(USER.conditions), meds: words(USER.meds), contacts: `${CONTACTS.length} saved` };
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medical ID" trailing={<MIconBtn icon="pencil" ariaLabel="Edit Medical ID" onClick={() => nav.push('editMedical')} />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={USER.name} sub="Medical ID" trailing={<MIconBtn icon="pencil" ariaLabel="Edit Medical ID" onClick={() => nav.push('editMedical')} />} />
       <div className="scroll">
-        <div className="slab red" style={{ borderRadius: 22, padding: 14, marginBottom: 10 }}>
-          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 13 }}>
-            <Avatar tone="red" size={52} radius={16} style={{ background: 'color-mix(in srgb, var(--on) 20%, transparent)' }}>{USER.initials}</Avatar>
-            <div style={{ minWidth: 0 }}>
-              <p style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: 0 }}>{USER.name}</p>
-              <p style={{ fontSize: 12.5, margin: '2px 0 0' }}>{USER.age} · {USER.sex} · {USER.blood}</p>
-              {A.linked && <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, margin: '3px 0 0', letterSpacing: '.03em' }}>{A.identity.number}</p>}
-            </div>
-            <div style={{ marginLeft: 'auto', textAlign: 'center', flexShrink: 0 }}>
-              <div style={{ background: 'var(--plaque)', borderRadius: 9, padding: 4, lineHeight: 0 }}><QrMock size={44} seed={A.identity.number} fg="var(--ink)" logo={false} /></div>
-              <p style={{ fontSize: 11, margin: '4px 0 0', fontWeight: 800, letterSpacing: '.08em' }}>ABHA</p>
-            </div>
-          </div>
-        </div>
-
-        <section className="gl-card" style={{ padding: '12px 6px', marginBottom: 12 }}>
-          <GFacts items={[[USER.blood, 'Blood'], [USER.age, 'Age'], [USER.height.replace(' cm', ''), 'cm'], [USER.weight.replace(' kg', ''), 'kg']]} />
-        </section>
-
-        <SectionLabel>Shown to responders</SectionLabel>
-        <section className="gl-card gl-share" style={{ marginBottom: 12 }}>
-          {[
-            ['allergies', 'Allergies', USER.allergies, 'red', 'exclamation-triangle'],
-            ['conditions', 'Conditions', USER.conditions, 'amber', null],
-            ['meds', 'Medications', USER.meds, 'purple', null],
-            ['contacts', 'Contacts', ['3 saved'], 'blue', null],
-          ].map(([key, label, vals, tone, icon]) => (
-            <div className="gl-share-row" key={key}>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <span className="gl-cap">{label}</span>
-                <div className="chips">{vals.map(v => <span key={v} className={`m-status ${tone}`} style={{ textTransform: 'none', letterSpacing: 0, fontSize: 12.5 }}>{icon && <I name={icon} />}{v}</span>)}</div>
-              </div>
-              <MSwitch label={`Show ${label.toLowerCase()} during SOS`} on={share[key]} onChange={(v) => setShare({ ...share, [key]: v })} />
-            </div>
-          ))}
-        </section>
-
-        <MList>
-          <MRow leading={<AbhaMark size={32} />} title={A.linked ? 'ABHA card' : 'Link ABHA'} sub={A.linked ? 'Your health ID and QR' : 'Use ABHA as your medical ID'} onClick={() => nav.push(A.linked ? 'abhaCard' : 'abhaHub')} />
-          <MRow icon="unlock" iconTone="red" title="Break the Glass" sub="Emergency access to these four items" onClick={() => nav.push('abhaEmergency')} />
-        </MList>
+        <Dial size={200} label={`Blood group ${USER.blood}`}><span className="n">{USER.blood}</span><span className="s">Blood group</span></Dial>
+        <div className="gap" />
+        <h2 className={`say center ${USER.allergies.length ? 'bad' : ''}`}>{USER.allergies.length ? `Allergic to ${words(USER.allergies)}` : 'No allergies recorded'}</h2>
+        <div className="gap-l" />
+        <Slab><KV rows={[['Conditions', has.conditions], ['Medicines', has.meds], ['Age', `${USER.age}, ${USER.sex.toLowerCase()}`], ['Body', `${USER.height}, ${USER.weight}`]]} /></Slab>
+        <SectionLabel action={`All ${CONTACTS.length}`} onAction={() => nav.push('contacts')}>Call</SectionLabel>
+        <Slab><MRow lead={<Avatar>{call.initials}</Avatar>} title={call.name} sub={call.rel} end={<MIconBtn icon="telephone" ariaLabel={`Call ${call.name}`} onClick={() => callNote(nav, call.name.split(' ')[0])} />} /></Slab>
+        <SectionLabel>More</SectionLabel>
+        <Slab>
+          <MRow icon="eye" title="Shown in an SOS" sub={hidden.length ? `${hidden.join(', ')} hidden` : 'Nothing is hidden'} tone={hidden.length ? 'warn' : ''} onClick={() => setSheet(true)} />
+          <MRow icon="link-45deg" title={A.linked ? 'ABHA card' : 'Link ABHA'} sub={A.linked ? A.identity.number : 'Use it as your medical ID'} onClick={() => nav.push(A.linked ? 'abhaCard' : 'abhaHub')} />
+          <MRow icon="unlock" title="Emergency access" sub="Break the Glass" onClick={() => nav.push('abhaEmergency')} />
+        </Slab>
       </div>
-    </React.Fragment>
+      {sheet && (
+        <BottomSheet title="Shown in an SOS" sub="What responders can read about you" onClose={() => setSheet(false)} foot={<MButton block onClick={() => setSheet(false)}>Done</MButton>}>
+          {MEDID_SHOWN.map(([k, label]) => <MRow key={k} title={label} sub={has[k]} end={<MSwitch label={`Show ${label.toLowerCase()} in an SOS`} on={share[k]} onChange={(v) => setShare({ ...share, [k]: v })} />} />)}
+        </BottomSheet>
+      )}
+    </>
   );
 }
 
-// The old "active dispatch" screen is gone: acknowledgement now lives inside
-// ScreenSosRequest, so the legacy route can never show dispatch on its own.
+// One screen owns every state after the hold, so the older route sosActive can never show help on its own.
 Object.assign(window, { ScreenSos, ScreenSosRequest, ScreenSosActive: ScreenSosRequest, ScreenContacts, ScreenMedical });

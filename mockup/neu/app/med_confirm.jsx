@@ -27,7 +27,7 @@ function scrollToPart(el) {
   s.scrollTop += (b.top - a.top) / k - Math.max(20, (s.clientHeight - b.height / k) / 2);
 }
 
-const nowHHMM = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const nowHHMM = () => window.DB.now().toTimeString().slice(0, 5);
 
 const MC_LABEL = { taken: 'I took it', dose: 'I took it', substitution: 'Switch to this' };
 const MC_TITLE = { taken: 'Check this dose', dose: 'Check this dose', substitution: 'Check this switch' };

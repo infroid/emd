@@ -10,7 +10,7 @@ h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; padding: 0; } ul, ol { list-style
 button, input, select, textarea { font: inherit; color: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
 ::placeholder { color: var(--muted); opacity: 1; }
-::selection { background: var(--action); color: #fff; }
+::selection { background: var(--action); color: var(--on); }
 
 /* ---------- the recipe ---------- */
 .up, .in, .phone, .stage-btn, .tabbar, .roll-well, .tab-dome, .m-menu-item,
@@ -42,7 +42,7 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .stage-btn[aria-pressed="true"] { --up: 0; --dent: 1; color: var(--action-text); background: var(--well); }
 .statusbar { position: absolute; inset: 0 0 auto; z-index: 90; height: 44px; padding: 8px 30px 0; display: flex; align-items: center; justify-content: space-between; font-size: var(--t-small); font-weight: 700; pointer-events: none; transition: color .3s; }
 .statusbar .icons { display: flex; gap: 6px; font-size: 13px; }
-.statusbar.on-colour { color: #fff; }
+.statusbar.on-colour { color: var(--on); }
 .home-indicator { position: absolute; left: 50%; bottom: 7px; width: 128px; height: 4px; margin-left: -64px; border-radius: 9px; background: var(--fg); opacity: .3; z-index: 92; pointer-events: none; }
 .phone-screen:has(.screen.live.night) .home-indicator { background: #fff; }
 .stage.bare { padding: 0; }
@@ -54,13 +54,13 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 
 /* ---------- screens ---------- */
 .viewport { position: absolute; inset: 0; overflow: hidden; overflow: clip; }
-.screen { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: 48px; background: var(--bg); color: var(--fg); overflow: hidden; overflow: clip; outline: 0; transition: --lift var(--t-move) var(--settle); }
+.screen { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; padding-top: 48px; background: var(--bg); color: var(--fg); overflow: hidden; overflow: clip; outline: 0; transition: --lift var(--t-move) var(--settle); }
 .screen.under { visibility: hidden; }
 .screen.going { pointer-events: none; }
 .scroll { flex: 1; min-height: 0; overflow: hidden auto; padding: 16px var(--side) 40px; scroll-padding: 24px 0 40px; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(transparent, #000 14px); }
 .scroll::-webkit-scrollbar { display: none; }
 .has-tabs .scroll { padding-bottom: 128px; scroll-padding-bottom: 128px; }
-.has-foot .scroll, .scroll:has(+ .foot) { padding-bottom: 24px; }
+.scroll:has(+ .foot) { padding-bottom: 24px; }
 
 /* the travelling ridge */
 .ridge { position: absolute; z-index: 60; border-radius: 50%; pointer-events: none; will-change: transform; box-shadow: 14px 14px 30px var(--sd), -14px -14px 30px var(--sl), inset 14px 14px 30px var(--sd), inset -14px -14px 30px var(--sl); }
@@ -77,7 +77,7 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .tab.active { color: var(--action-text); font-weight: 700; }
 .tab:active .ic { transform: scale(.86); }
 .tab b { position: absolute; top: 6px; right: calc(50% - 16px); width: 9px; height: 9px; border-radius: 50%; background: var(--action); box-shadow: 0 0 0 3px var(--bg); }
-.tab-dome { position: absolute; left: 50%; top: -18px; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: var(--t-small); letter-spacing: .04em; background: radial-gradient(circle at 34% 14%, var(--red-hi), var(--red) 38%, var(--red-lo)); --up: 1; --e: 6px; }
+.tab-dome { position: absolute; left: 50%; top: -18px; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; display: grid; place-items: center; color: var(--on); font-weight: 800; font-size: var(--t-small); letter-spacing: .04em; background: radial-gradient(circle at 34% 14%, var(--red-hi), var(--red) 38%, var(--red-lo)); --up: 1; --e: 6px; }
 .tab.active .tab-dome, .tab:active .tab-dome { --up: 0; --dent: 1; --deep: 5px; --sd-in: rgba(92, 6, 24, .6); --sl-in: rgba(255, 255, 255, .25); }
 
 /* ---------- switch, segments: a groove with a knob in it ---------- */
@@ -115,10 +115,10 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .m-menu-item.danger, .m-menu-item.danger .ic { color: var(--red-text); }
 .m-dialog { --lift: 1; position: absolute; z-index: 79; left: var(--side); right: var(--side); top: 50%; transform: translateY(-50%); padding: 24px; border-radius: 34px; background: var(--bg); box-shadow: 8px 14px 48px var(--sd); }
 .toast-slot { position: absolute; top: 46px; left: 14px; right: 14px; z-index: 94; pointer-events: none; }
-.m-toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 20px; border-radius: 30px; background: var(--bg); font-size: var(--t-small); font-weight: 600; line-height: 1.35; box-shadow: 6px 12px 36px var(--sd); transform-origin: 50% 0; }
+.m-toast { pointer-events: none; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 20px; border-radius: 30px; background: var(--bg); font-size: var(--t-small); font-weight: 600; line-height: 1.35; box-shadow: 6px 12px 36px var(--sd); transform-origin: 50% 0; }
 .m-toast .ic { font-size: 20px; color: var(--action-text); flex-shrink: 0; }
 .m-toast span { flex: 1; min-width: 0; }
-.m-toast .act { border: 0; background: none; min-height: 44px; padding: 0 0 0 8px; font-weight: 700; color: var(--action-text); cursor: pointer; white-space: nowrap; }
+.m-toast .act { pointer-events: auto; border: 0; background: none; min-height: 44px; padding: 0 0 0 8px; font-weight: 700; color: var(--action-text); cursor: pointer; white-space: nowrap; }
 
 /* ---------- focus, contrast, calm ---------- */
 :focus-visible { outline: 3px solid var(--action-text); outline-offset: 3px; }

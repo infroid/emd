@@ -1,588 +1,340 @@
-// screens_pharmacy.jsx — the medicine ordering flow:
-//   pharmacy (hub) → refillCart → pharmacyPick → pharmacyCheckout →
-//   orderDone → orderTrack, plus the orders history list.
+// screens_pharmacy.jsx: ordering medicines. pharmacy, refillCart, pharmacyPick, pharmacyCheckout, orderDone, orderTrack, and orders.
 
 const { useState, useEffect, useRef } = React;
 
 const rupees = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const priceFor = (id) => (window.DB.MED_PRICES || {})[id] || 120;
 const genFor = (id) => (window.DB.GENERICS || {})[id];
-const effPriceFor = (id, gens) => (gens && gens.indexOf(id) >= 0 && genFor(id)) ? genFor(id).price : priceFor(id);
-// Prescription-only (Schedule H / H1) vs over-the-counter — shown on every cart line.
+const swapped = (id, gens) => (gens.includes(id) ? genFor(id) : null);
+const effPriceFor = (id, gens) => (swapped(id, gens) || { price: priceFor(id) }).price;
+const sumFor = (ids, gens) => ids.reduce((a, id) => a + effPriceFor(id, gens), 0);
+// Prescription only (Schedule H and H1)
 const RX_ONLY = { 1: true, 2: true, 4: true, 5: true, 6: true, 8: true };
 const rxOnly = (id) => !!RX_ONLY[id];
-const SR = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' };
-const formLabel = (r) => (((window.DB.MED_TYPES || []).find(t => t.id === r.type)) || {}).label || r.type;
+const packOf = (r) => `${r.qty}\u00a0${window.DB.supplyUnit(r.type)}`;
+const picOf = (r) => window.DB.medTypeImg(r.type).replace(/^.*\/|\.webp$/g, '');
+const countOf = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const andList = (names) => new Intl.ListFormat('en-GB').format(names);
+const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+// one line of an order: [name, pack, price]
+const orderLine = (r, gens, factor) => { const g = swapped(r.id, gens); return [g ? g.name : `${r.name} ${r.dose}`, packOf(r), rupees((g ? g.price : priceFor(r.id)) * factor)]; };
 
-// ── Pharmacy hub ──────────────────────────────────────────────────────
+// Days left, only where one piece is one dose (tablet, capsule, patch). For liquids, inhalers and pens we show what is left and never assume a dose.
+const daysLeft = (r) => {
+  const a = window.DB.rxAdmin(r.id), perDay = /twice/i.test(r.freq) ? 2 : /once|^daily/i.test(r.freq) ? 1 : 0;
+  return perDay && a.amount === 1 && /tablet|capsule|patch/.test(r.type) ? Math.floor(r.left / perDay) : null;
+};
+const leftOf = (r) => { const d = daysLeft(r); return d == null ? [r.left, `${window.DB.supplyUnit(r.type)} left`] : [d, d === 1 ? 'day' : 'days']; };
+
+// ── Pharmacy: what runs out first ─────────────────────────────────────
 function ScreenPharmacy({ nav }) {
-  const { RX, ORDERS, PHARMACIES, medTypeImg } = window.DB;
-  const low = RX.filter(r => r.active && r.left <= (r.refillAt || 1));
-  const live = ORDERS.find(o => o.active);
+  const { RX, ORDERS, PHARMACIES } = window.DB, [near, setNear] = useState(false);
+  const soon = (r) => r.left / (r.refillAt || 1);   // how close it is to its own refill alert
+  const meds = RX.filter(r => r.active).sort((a, b) => soon(a) - soon(b)), low = meds.filter(supplyLow), first = meds[0];
+  const live = ORDERS.find(o => o.active), shops = PHARMACIES.filter(p => p.distance).slice(0, 3);
+  const row = (r) => { const [n, unit] = leftOf(r); return <MRow key={r.id} pic={picOf(r)} title={r.name} value={n} unit={unit} valueTone={supplyLow(r) ? 'warn' : ''} onClick={() => nav.push('refillCart', { add: r.id })} />; };
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Pharmacy" trailing={<MIconBtn icon="clock-history" onClick={() => nav.push('orders')} ariaLabel="Order history" />} />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Pharmacy" trailing={<MIconBtn icon="clock-history" ariaLabel="Your orders" onClick={() => nav.push('orders')} />} />
       <div className="scroll">
-        {/* live order */}
-        {live && (
-          <button className="card-soft tap" style={{ width: '100%', textAlign: 'left', marginBottom: 14 }} onClick={() => nav.push('orderTrack', { id: live.id })}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <span className="ico tone-green" style={{ width: 44, height: 44, borderRadius: 13, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, flexShrink: 0 }}><I name="truck-front" /></span>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, margin: 0, color: 'var(--fg-1)' }}>{live.status}</p>
-                <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{live.eta} · {live.items.length} items · {live.pharmacy}</p>
-              </div>
-              <MStatus tone="green">Live</MStatus>
-            </div>
-            <div style={{ marginTop: 13 }}><ScoreBar value={Math.round(Math.min(live.stage + 1, live.steps.length) / live.steps.length * 100)} color="var(--c-green)" /></div>
-          </button>
-        )}
-
-        {/* refills due */}
-        {low.length > 0 && (
-          <React.Fragment>
-            <SectionLabel action="Order all" onAction={() => nav.push('refillCart')}>Refills due</SectionLabel>
-            <MList style={{ marginBottom: 14 }}>
-              {low.map(r => (
-                <MRow key={r.id} leading={<Obj src={medTypeImg(r.type)} size={38} />} title={`${r.name} ${r.dose}`}
-                  sub={r.left === 0 ? 'Out of stock' : `${r.left} left · ~${r.left} days`}
-                  right={<MStatus tone={r.left === 0 ? 'red' : 'amber'} dot={false}>{genFor(r.id) ? `from ${rupees(genFor(r.id).price)}` : rupees(priceFor(r.id))}</MStatus>}
-                  onClick={() => nav.push('refillCart', { add: r.id })} />
-              ))}
-            </MList>
-          </React.Fragment>
-        )}
-
-        <SectionLabel>Order medicines</SectionLabel>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, marginBottom: 14 }}>
-          {[
-            ['assets/obj/capsule.webp', 'Refill my meds', `${RX.filter(r => r.active).length} active`, () => nav.push('refillCart')],
-            ['assets/obj/scan.webp', 'Upload prescription', 'New medicines', () => nav.push('upload')],
-            ['assets/obj/pillbottle.webp', 'Search medicines', 'Price & stock', () => nav.push('search', { scope: 'med' })],
-            ['assets/obj/supplement.webp', 'Wellness & OTC', 'Vitamins', () => nav.push('search', { scope: 'med' })],
-          ].map(([img, t, s, go]) => (
-            <button key={t} className="abha-qa-tile" onClick={go}>
-              <span style={{ width: 34, height: 34, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}><img src={img} alt="" style={{ width: 32, height: 32, objectFit: 'contain' }} /></span>
-              <div style={{ minWidth: 0 }}><p className="qa-t">{t}</p><p className="qa-s">{s}</p></div>
-            </button>
-          ))}
-        </div>
-
-        <SectionLabel action="Map" onAction={() => nav.toast('Opening pharmacy map', 'geo-alt')}>Nearby pharmacies</SectionLabel>
-        <MList style={{ marginBottom: 14 }}>
-          {PHARMACIES.filter(p => p.distance).slice(0, 3).map(p => (
-            <MRow key={p.id} leading={<span className={`ico tone-${p.tone}`}><I name="shop" /></span>} title={p.name} sub={`${p.branch} · ${p.distance}`}
-              trailing={p.badge || ''} onClick={() => nav.push('refillCart', { pharmacy: p.id })} />
-          ))}
-        </MList>
-
-        <MBanner tone="info" title="Prescriptions attach automatically">A registered pharmacist verifies them before dispatch. Sold by licensed pharmacies.</MBanner>
+        {first ? <Dial size={220} value={first.left} max={first.qty} tone={first.left === 0 ? 'late' : supplyLow(first) ? 'watch' : 'done'} label={`${first.name} runs out first, ${supplyWords(first)}`}>
+          <Obj name={picOf(first)} size={56} /><span className="t">{first.name}</span>
+          <span className={`s ${first.left === 0 ? 'bad' : supplyLow(first) ? 'warn' : ''}`}>{supplyWords(first)}</span>
+        </Dial> : <StateEmpty icon="capsule" title="No medicines yet" actionLabel="Add a medicine" onAction={() => nav.push('rxNew')} />}
+        {live && <button type="button" className="under" onClick={() => nav.push('orderTrack', { id: live.id })}>Last order {lowerFirst(etaWords(live))}<I name="chevron-right" /></button>}
+        {meds.length > 1 && <><SectionLabel action="All" onAction={() => nav.push('rx')}>Next to run out</SectionLabel><Slab>{meds.slice(1, 5).map(row)}</Slab></>}
+        <SectionLabel>More</SectionLabel>
+        <Slab>
+          <MRow icon="file-earmark-arrow-up" title="Upload a prescription" onClick={() => nav.push('upload')} />
+          <MRow icon="search" title="Search all medicines" onClick={() => nav.push('search', { scope: 'med' })} />
+          <MRow icon="shop" title="Pharmacies near you" onClick={() => setNear(true)} />
+        </Slab>
+        <p className="small muted gap-t">Your prescriptions go with the order. A registered pharmacist checks them before dispatch. Sold by licensed pharmacies.</p>
       </div>
-    </React.Fragment>
-  );
-}
-
-// ── Refill cart ───────────────────────────────────────────────────────
-function ScreenRefillCart({ nav, params }) {
-  const { RX, medTypeImg, supplyUnit } = window.DB;
-  const active = RX.filter(r => r.active);
-  // Due (or explicitly added) items lead and are preselected; everything else
-  // stays behind an explicit "Add more" so the default cart is only what's urgent.
-  const dueHere = (r) => r.left <= (r.refillAt || 1) || (params && params.add === r.id);
-  const urgent = active.filter(dueHere);
-  const rest = active.filter(r => !dueHere(r));
-  const [showAll, setShowAll] = useState(urgent.length === 0);
-  const [picked, setPicked] = useState(() => new Set(urgent.map(r => r.id)));
-  const [gens, setGens] = useState(() => {
-    const s = new Set();
-    if (params && params.generic && params.add && genFor(params.add)) s.add(params.add);
-    return s;
-  });
-  const [genInfo, setGenInfo] = useState(false);
-  // Every substitution goes through the shared "Review this substitution" sheet;
-  // the cart only changes after Confirm. Reverting to the prescribed product is
-  // not a substitution and stays immediate.
-  const [subFor, setSubFor] = useState(null);
-  const swapRefs = useRef({});
-  const closeSub = () => { const id = subFor && subFor.id; setSubFor(null); setTimeout(() => { const el = swapRefs.current[id]; el && el.focus(); }, 0); };
-  const toggle = (id) => setPicked(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
-  const applyGen = (id) => setGens(s => { if (s.has(id)) return s; const n = new Set(s); n.add(id); return n; });   // idempotent
-  const revertGen = (id) => setGens(s => { if (!s.has(id)) return s; const n = new Set(s); n.delete(id); return n; });
-  const gensArr = Array.from(gens);
-  const chosen = active.filter(r => picked.has(r.id));
-  const subtotal = chosen.reduce((a, r) => a + effPriceFor(r.id, gensArr), 0);
-  const saved = chosen.reduce((a, r) => a + (gens.has(r.id) && genFor(r.id) ? priceFor(r.id) - genFor(r.id).price : 0), 0);
-  const renderMed = (r) => {
-            const on = picked.has(r.id);
-            const low = r.left <= (r.refillAt || 1);
-            const g = genFor(r.id);
-            const isGen = g && gens.has(r.id);
-            const pct = g ? Math.round((1 - g.price / priceFor(r.id)) * 100) : 0;
-            return (
-              <div key={r.id} className={`card-soft pick-card ${on ? 'on' : ''}`} style={{ padding: 0, overflow: 'hidden' }}>
-                <button style={{ display: 'flex', gap: 12, alignItems: 'center', width: '100%', textAlign: 'left', border: 0, background: 'transparent', padding: '13px 14px', cursor: 'pointer', font: 'inherit', borderRadius: 18, outlineOffset: -6 }} aria-pressed={on} onClick={() => toggle(r.id)}>
-                  <Obj src={medTypeImg(r.type)} size={40} />
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                      {isGen ? g.name : r.name}
-                      {!isGen && <span style={{ color: 'var(--fg-muted)', fontWeight: 500, fontSize: 12.5 }}>{r.dose}</span>}
-                      <span className={`rx-tag ${rxOnly(r.id) ? '' : 'otc'}`} title={rxOnly(r.id) ? 'Prescription required' : 'No prescription needed'}>{rxOnly(r.id) ? 'Rx' : 'OTC'}<span style={SR}>{rxOnly(r.id) ? ' — prescription required' : ' — no prescription needed'}</span></span>
-                      {isGen && <span className="m-status green" style={{ fontSize: 11, padding: '2px 7px' }}>Generic</span>}
-                    </p>
-                    <p style={{ fontSize: 12, color: isGen ? 'var(--fg-muted)' : low ? 'var(--warn-fg)' : 'var(--fg-muted)', fontWeight: !isGen && low ? 600 : 400, margin: '2px 0 0' }}>
-                      {isGen ? `Same salt · ${g.maker} · pack of ${r.qty} ${supplyUnit(r.type)}` : `${formLabel(r)} · pack of ${r.qty} ${supplyUnit(r.type)} · ${low ? `only ${r.left} left` : `${r.left} left`}`}
-                    </p>
-                  </div>
-                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <p style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 14, margin: 0, color: 'var(--fg-1)' }}>{rupees(effPriceFor(r.id, gensArr))}</p>
-                    {isGen && <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '1px 0 0', textDecoration: 'line-through' }}>{rupees(priceFor(r.id))}</p>}
-                  </div>
-                  <Tick on={on} square />
-                </button>
-                {isGen && <div className="m-menu-sep" style={{ margin: '0 14px' }} />}
-                {g && (
-                  <button ref={el => swapRefs.current[r.id] = el} onClick={() => isGen ? revertGen(r.id) : setSubFor(r)} aria-haspopup={isGen ? undefined : 'dialog'} style={{ width: '100%', border: 0, textAlign: 'left', borderRadius: '0 0 18px 18px', outlineOffset: -6, background: isGen ? 'transparent' : 'var(--success-bg)', color: isGen ? 'var(--fg-muted)' : 'var(--success-fg)', fontWeight: 700, fontSize: 12, padding: '5px 14px', minHeight: 44, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 7, fontFamily: 'var(--font-body)' }}>
-                    <I name="arrow-repeat" style={{ fontSize: 13 }} />
-                    {isGen ? `Back to ${r.name} · ${rupees(priceFor(r.id))}` : `Review swap to generic — ${g.name.split(' (')[0]} · save ${pct}%`}
-                  </button>
-                )}
-              </div>
-            );
-  };
-  return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Refill cart" trailing={<span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--fg-muted)' }}>1 / 3</span>} />
-      <div className="scroll">
-        <p className="muted" style={{ fontSize: 13, margin: '0 0 12px' }}>Refills due are already in — one full pack each, as prescribed.</p>
-        <div className="stack-10">{urgent.map(renderMed)}</div>
-        {rest.length > 0 && (showAll ? (
-          <React.Fragment>
-            <div className="spacer-16" />
-            <SectionLabel>Not due yet</SectionLabel>
-            <div className="stack-10">{rest.map(renderMed)}</div>
-          </React.Fragment>
-        ) : (
-          <React.Fragment>
-            <div className="spacer-12" />
-            <button className="disclose-btn" aria-expanded={false} onClick={() => setShowAll(true)}>
-              <I name="plus-lg" /> Add more medicines
-              <span className="end">{rest.length} not due yet <I name="chevron-down" /></span>
-            </button>
-          </React.Fragment>
-        ))}
-
-        <div className="spacer-16" />
-        <div className="card-soft" style={{ marginBottom: 12 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: 13, color: 'var(--fg-muted)' }}>{chosen.length} item{chosen.length === 1 ? '' : 's'} · prescriptions attach automatically</span>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 17, color: 'var(--fg-1)' }}>{rupees(subtotal)}</span>
-          </div>
-          {saved > 0 && (
-            <div style={{ marginBottom: -10 }}>
-              <div className="m-menu-sep" style={{ margin: '9px 0 0' }} />
-              <button onClick={() => setGenInfo(true)} aria-haspopup="dialog" style={{ border: 0, background: 'transparent', padding: 0, minHeight: 44, textAlign: 'left', cursor: 'pointer', fontSize: 12, color: 'var(--success-fg)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-body)' }}>
-                <I name="patch-check" /> You save {rupees(saved)} with generics · how it works
-              </button>
-            </div>
-          )}
-        </div>
-        <MButton variant="primary" block iconRight="arrow-right" onClick={() => nav.push('pharmacyPick', { items: Array.from(picked), gens: gensArr, pharmacy: params && params.pharmacy })} disabled={!chosen.length}>
-          Choose pharmacy · {rupees(subtotal)}
-        </MButton>
-      </div>
-
-      {subFor && (() => {
-        const g = genFor(subFor.id) || {};
-        const old = priceFor(subFor.id);
-        const diff = g.price != null ? old - g.price : null;
-        const pack = `${subFor.qty} ${supplyUnit(subFor.type)}`;
-        return (
-          <MedConfirmSheet nav={nav} rx={subFor} kind="substitution" onClose={closeSub}
-            onConfirm={() => applyGen(subFor.id)}
-            extras={[
-              ['Pack', pack, pack, null],
-              ['Price', rupees(old), g.price != null ? rupees(g.price) : null, null],
-              ['Difference', '—', diff != null ? `−${rupees(diff)} on this item` : null, null],
-            ]} />
-        );
-      })()}
-
-      {genInfo && (
-        <BottomSheet title="How generic swaps work" sub="A generic contains the exact same salt, strength and dose as the branded pack — at a lower price." onClose={() => setGenInfo(false)}>
-          <MList>
-            <MRow icon="capsule" iconTone="green" title="Same medicine" sub="Identical active ingredient & dosage" chev={false} />
-            <MRow icon="patch-check" iconTone="blue" title="Equivalence has to be on record" sub="Swaps need an approved-equivalence record — authority, ID, effective date and source" chev={false} />
-            <MRow icon="person-check" iconTone="purple" title="Pharmacist verified" sub="Every substitution is checked before dispatch" chev={false} />
-            <MRow icon="bell" iconTone="amber" title="Your doctor is notified" sub="The swap is noted in your prescription history" chev={false} />
-          </MList>
+      {first && <Foot><MButton block onClick={() => nav.push('refillCart')}>{low.length ? `Order ${countOf(low.length, 'refill')}` : 'Choose refills'}</MButton></Foot>}
+      {near && (
+        <BottomSheet title="Pharmacies near you" onClose={() => setNear(false)} foot={<MButton variant="secondary" block icon="geo-alt" onClick={() => { setNear(false); nav.toast('Opening the map', 'geo-alt'); }}>Open the map</MButton>}>
+          {shops.map(p => <MRow key={p.id} title={p.name} sub={`${p.branch}, ${p.distance}`} onClick={() => { setNear(false); nav.push('refillCart', { pharmacy: p.id }); }} />)}
         </BottomSheet>
       )}
-    </React.Fragment>
+    </>
   );
 }
 
-// ── Pharmacy picker ───────────────────────────────────────────────────
-function ScreenPharmacyPick({ nav, params }) {
-  const { PHARMACIES, RX } = window.DB;
-  const items = (params && params.items) || [];
-  const gens = (params && params.gens) || [];
-  const subtotal = items.reduce((a, id) => a + effPriceFor(id, gens), 0);
-  const [mode, setMode] = useState('delivery');
-  const [pick, setPick] = useState((params && params.pharmacy) || 'maple');
-  const list = PHARMACIES.filter(p => mode === 'delivery' ? p.delivery : p.pickup);
-  const chosen = PHARMACIES.find(p => p.id === pick) || PHARMACIES[0];
+// ── Cart, step 1 of 3 ─────────────────────────────────────────────────
+// Cheaper generics. A swap only happens after the shared "Check this switch" sheet; going back to the prescribed product is immediate
+function GenericSheet({ meds, gens, onReview, onRevert, onClose }) {
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Choose pharmacy" trailing={<span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--fg-muted)' }}>2 / 3</span>} />
-      <div className="scroll">
-        <MSeg options={[{ value: 'delivery', label: 'Home delivery' }, { value: 'pickup', label: 'Store pickup' }]} value={mode} onChange={(v) => { setMode(v); const first = PHARMACIES.find(p => v === 'delivery' ? p.delivery : p.pickup); if (first && !(PHARMACIES.find(p => p.id === pick) || {})[v === 'delivery' ? 'delivery' : 'pickup']) setPick(first.id); }} />
-        <div className="spacer-12" />
-        <div className="stack-10">
-          {list.map(p => {
-            const on = pick === p.id;
-            const total = subtotal * p.priceFactor;
-            return (
-              <button key={p.id} className="card-soft tap pick" aria-pressed={on} style={{ width: '100%', textAlign: 'left' }} onClick={() => setPick(p.id)}>
-                <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                  <span className={`ico tone-${p.tone}`} style={{ width: 42, height: 42, borderRadius: 13, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, flexShrink: 0 }}><I name="shop" /></span>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, margin: 0, color: 'var(--fg-1)', display: 'flex', alignItems: 'center', gap: 7 }}>
-                      {p.name}
-                      {p.badge && <span className="hi-chip" style={{ padding: '2px 8px', fontSize: 12 }}>{p.badge}</span>}
-                    </p>
-                    <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{p.branch}{p.distance ? ` · ${p.distance}` : ''} · ★ {p.rating}</p>
-                  </div>
-                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <p style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, margin: 0, color: 'var(--fg-1)' }}>{rupees(total)}</p>
-                    <p style={{ fontSize: 12, color: 'var(--success-fg)', margin: '2px 0 0', fontWeight: 700 }}>{mode === 'delivery' ? p.eta : 'Ready in 20 min'}</p>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-        <div className="spacer-16" />
-        <MBanner tone="success" title="All items in stock">{chosen.name} confirmed all {items.length} a minute ago.</MBanner>
-        <div className="spacer-12" />
-        <MButton variant="primary" block iconRight="arrow-right" onClick={() => nav.push('pharmacyCheckout', { items, gens, pharmacy: pick, mode })}>
-          Continue · {chosen.name}
-        </MButton>
-      </div>
-    </React.Fragment>
+    <BottomSheet title="Cheaper generics" sub="Each one needs an approval record before it can replace yours." onClose={onClose} foot={<MButton variant="quiet" block onClick={onClose}>Close</MButton>}>
+      {meds.map(r => {
+        const g = genFor(r.id), on = gens.includes(r.id);
+        return <MRow key={r.id} title={on ? `Back to ${r.name}` : g.name} sub={on ? 'As prescribed' : `Instead of ${r.name}, ${rupees(priceFor(r.id))}`} value={rupees(on ? priceFor(r.id) : g.price)} onClick={() => (on ? onRevert(r.id) : onReview(r))} />;
+      })}
+      <MDisclosure label="How switching works">
+        <Points items={[
+          ['pill', 'A generic should have the same active ingredient, strength and form, at a lower price.'],
+          ['patch-check', 'We switch only with an approval record on file: who approved it, its number, date and source.'],
+          ['person-check', 'A pharmacist checks every switch before dispatch.'],
+          ['bell', 'Your doctor is told, and it is noted in your prescription history.'],
+        ]} />
+      </MDisclosure>
+    </BottomSheet>
   );
 }
 
-// ── Checkout ──────────────────────────────────────────────────────────
-const RX_PAY = [
-  { id: 'upi',  icon: 'phone',               tone: 'green', t: 'UPI', s: 'GPay, PhonePe, BHIM' },
-  { id: 'card', icon: 'credit-card-2-front', tone: 'blue',  t: 'Card', s: 'Visa, Mastercard, RuPay' },
-  { id: 'cod',  icon: 'cash-coin',                tone: 'amber', t: 'Cash', s: 'Pay the rider' },
-];
+// The cart as it was left. Coming back to it from payment finds every tick and swap unchanged
+let cartDraft = null;
 
-function ScreenPharmacyCheckout({ nav, params }) {
-  const { PHARMACIES, RX, medTypeImg, USER } = window.DB;
-  const items = (params && params.items) || [];
-  const gens = (params && params.gens) || [];
-  const mode = (params && params.mode) || 'delivery';
-  const ph = PHARMACIES.find(p => p.id === (params && params.pharmacy)) || PHARMACIES[0];
-  const meds = items.map(id => RX.find(r => r.id === id)).filter(Boolean);
-  const subtotal = items.reduce((a, id) => a + effPriceFor(id, gens), 0) * ph.priceFactor;
-  const saved = gens.reduce((a, id) => { const g = genFor(id); return a + (g && items.indexOf(id) >= 0 ? (priceFor(id) - g.price) * ph.priceFactor : 0); }, 0);
-  const deliveryFee = mode === 'delivery' ? (subtotal >= 500 ? 0 : 25) : 0;
-  const discount = Math.round(subtotal * 0.10);
-  const total = Math.round(subtotal + deliveryFee - discount);
-  const [slot, setSlot] = useState('Today, 6–8 PM');
-  const [addr, setAddr] = useState('home');
-  const [addrOpen, setAddrOpen] = useState(false);
-  const [method, setMethod] = useState('upi');
-  const [itemsOpen, setItemsOpen] = useState(false);
-  // Payment is a state machine with ONE idempotency ref for the whole checkout:
-  // every retry re-sends the same ref, so a repeat attempt can never create a
-  // second order or charge. Nothing exists until success; offline fails closed.
-  const [phase, setPhase] = useState('idle'); // idle | placing | pending | failed
-  const [failWhy, setFailWhy] = useState(null); // 'offline' | 'timeout'
-  const attemptRef = useRef(0);
+function ScreenRefillCart({ nav, params = {} }) {
+  const { RX } = window.DB, active = RX.filter(r => r.active), due = active.filter(r => supplyLow(r) || params.add === r.id).map(r => r.id);
+  // What is due (or was added on purpose) is listed and ticked. Everything else waits behind "Add another medicine"
+  const kept = cartDraft && cartDraft.of === params ? cartDraft : {};
+  const [listed, setListed] = useState(kept.listed || (due.length ? due : active.map(r => r.id))), [picked, setPicked] = useState(kept.picked || due);
+  const [gens, setGens] = useState(kept.gens || (params.generic && genFor(params.add) ? [params.add] : []));
+  const [sheet, setSheet] = useState(null), [review, setReview] = useState(null);
+  const toggle = (id) => setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id]));
+  const shown = listed.map(id => active.find(r => r.id === id)), rest = active.filter(r => !listed.includes(r.id)), chosen = active.filter(r => picked.includes(r.id));
+  const total = sumFor(chosen.map(r => r.id), gens), withGen = shown.filter(r => genFor(r.id)), needRx = chosen.filter(r => rxOnly(r.id));
+  const row = (r) => { const g = swapped(r.id, gens); return <MRow key={r.id} pic={picOf(r)} title={g ? g.name : r.name} sub={g ? `Instead of ${r.name}, ${packOf(r)}` : `${r.dose.replace(/ /g, '\u00a0')}, ${packOf(r)}`} value={rupees(effPriceFor(r.id, gens))} picked={picked.includes(r.id)} square onClick={() => toggle(r.id)} />; };
+  const closeAdd = () => { setListed(l => [...new Set([...l, ...picked])]); setSheet(null); };
+  const next = () => { cartDraft = { of: params, listed, picked, gens }; nav.push('pharmacyPick', { items: chosen.map(r => r.id), gens, pharmacy: params.pharmacy }); };
+  const g = review && genFor(review.id);
+  return (
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Your refills" />
+      <div className="scroll">
+        <Steps n={3} at={0} />
+        <Slab>{shown.map(row)}</Slab>
+        <p className="small muted gap-t">One full pack each, as prescribed.{needRx.length > 0 && ` ${andList(needRx.map(r => r.name))} ${needRx.length > 1 ? 'need' : 'needs'} a prescription. The one on file goes with the order.`}</p>
+        <div className="gap-l" />
+        {(rest.length > 0 || withGen.length > 0) && <Slab>
+          {rest.length > 0 && <MRow icon="plus-lg" title="Add another medicine" onClick={() => setSheet('add')} />}
+          {withGen.length > 0 && <MRow icon="tag" title="Look for cheaper generics" onClick={() => setSheet('generics')} />}
+        </Slab>}
+      </div>
+      <Foot><MButton block disabled={!chosen.length} onClick={next}>{chosen.length ? `Choose a pharmacy, ${rupees(total)}` : 'Pick a medicine first'}</MButton></Foot>
+      {sheet === 'add' && <BottomSheet title="Not due yet" onClose={closeAdd} foot={<MButton block onClick={closeAdd}>Done</MButton>}>{rest.map(row)}</BottomSheet>}
+      {sheet === 'generics' && <GenericSheet meds={withGen} gens={gens} onReview={setReview} onRevert={(id) => setGens(x => x.filter(y => y !== id))} onClose={() => setSheet(null)} />}
+      {review && <MedConfirmSheet nav={nav} rx={review} kind="substitution" onClose={() => setReview(null)} onConfirm={() => setGens(x => [...new Set([...x, review.id])])}
+        extras={[['Pack', null, packOf(review)], ['Price', null, `${rupees(g.price)}, not ${rupees(priceFor(review.id))}`]]} />}
+    </>
+  );
+}
+
+// ── Which pharmacy, step 2 of 3 ───────────────────────────────────────
+const shopEta = (p) => (/tomorrow/i.test(p.eta) ? 'Tomorrow morning' : `About ${p.eta}`);
+
+function ScreenPharmacyPick({ nav, params = {} }) {
+  const { PHARMACIES } = window.DB, items = params.items || [], gens = params.gens || [];
+  const [mode, setMode] = useState('delivery'), [pick, setPick] = useState(params.pharmacy || 'maple');
+  const shops = PHARMACIES.filter(p => p[mode]), chosen = PHARMACIES.find(p => p.id === pick) || PHARMACIES[0], price = (p) => rupees(sumFor(items, gens) * p.priceFactor);
+  // a pharmacy that cannot do the new way is swapped for the first that can
+  const changeMode = (m) => { setMode(m); if (!chosen[m]) setPick(PHARMACIES.find(p => p[m]).id); };
+  return (
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Which pharmacy?" />
+      <div className="scroll">
+        <Steps n={3} at={1} />
+        <MSeg label="How you get it" options={[{ value: 'delivery', label: 'Bring it to me' }, { value: 'pickup', label: 'I collect it' }]} value={mode} onChange={changeMode} />
+        <div className="gap-l" />
+        <Slab>{shops.map(p => <MRow key={p.id} title={p.name} sub={mode === 'delivery' ? shopEta(p) : `${p.distance}, about 20 min`} value={price(p)} picked={pick === p.id} onClick={() => setPick(p.id)} />)}</Slab>
+        <p className="small muted gap-t">{chosen.name} confirmed {items.length === 1 ? 'it is' : items.length === 2 ? 'both are' : `all ${items.length} are`} in stock a minute ago. {[chosen.distance && `${chosen.branch}, ${chosen.distance} away`, `rated ${chosen.rating}`, /24/.test(chosen.badge) && 'open all day and night'].filter(Boolean).join(', ').replace(/^./, c => c.toUpperCase())}.</p>
+      </div>
+      <Foot><MButton block onClick={() => nav.push('pharmacyCheckout', { items, gens, pharmacy: pick, mode })}>Go to payment, {price(chosen)}</MButton></Foot>
+    </>
+  );
+}
+
+// ── Payment, step 3 of 3 ──────────────────────────────────────────────
+const RX_PAY = [
+  { id: 'upi', icon: 'upi', t: 'UPI', s: 'GPay, PhonePe, BHIM' },
+  { id: 'card', icon: 'credit-card', t: 'Card', s: 'Visa, Mastercard, RuPay' },
+  { id: 'cod', icon: 'cash', t: 'Cash', s: 'Pay the rider' },
+];
+const RX_SLOTS = ['Today, 6 to 8 PM', 'Today, 8 to 10 PM', 'Tomorrow, 8 to 10 AM'].map(s => s.replace(/(\d+) to (\d+) /, '$1\u00a0to\u00a0$2\u00a0'));
+
+// Payment is a state machine with ONE reference for the whole checkout: every retry sends the same one, so a
+// repeat can never make a second order or charge. Nothing exists until it succeeds, and offline fails closed.
+function usePay(method, onPaid) {
+  const [phase, setPhase] = useState('idle'), [why, setWhy] = useState(null);   // idle, placing, pending, failed · offline, timeout
+  const tries = useRef(0), done = useRef(false), timers = useRef([]);
   const orderRef = useRef('EMD-' + (1000 + Math.floor(Math.random() * 9000))).current;
-  const doneRef = useRef(false);
-  const timers = useRef([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
-  const succeed = () => {
-    if (doneRef.current) return; // single flight — a stray timer can't double-place
-    doneRef.current = true;
-    nav.replace('orderDone', {
-      total, pharmacy: ph.name, mode, slot, method, ref: orderRef,
-      eta: mode === 'pickup' ? 'Ready in 20 min' : slot,
-      items: meds.map(r => { const g = gens.indexOf(r.id) >= 0 && genFor(r.id); return [g ? g.name : `${r.name} ${r.dose}`, g ? 'Generic · same salt' : `pack of ${r.qty}`, rupees((g ? g.price : priceFor(r.id)) * ph.priceFactor)]; }),
-    });
-  };
-  const startPay = () => {
-    if (doneRef.current || phase === 'placing' || phase === 'pending') return;
-    if (window.NetSim.offline) { setFailWhy('offline'); setPhase('failed'); return; } // fail closed — nothing created, nothing charged
-    attemptRef.current += 1;
-    setFailWhy(null); setPhase('placing');
+  const fail = (reason) => { setWhy(reason); setPhase('failed'); };
+  const succeed = () => { if (done.current) return; done.current = true; onPaid(orderRef); };   // a stray timer cannot place it twice
+  const pay = () => {
+    if (done.current || phase === 'placing' || phase === 'pending') return;
+    if (window.NetSim.offline) { fail('offline'); return; }
+    tries.current += 1; setWhy(null); setPhase('placing');
     later(() => {
-      if (doneRef.current) return;
-      if (method === 'cod') return succeed();
+      if (done.current) return;
+      if (method === 'cod') { succeed(); return; }
       setPhase('pending');
-      if (method === 'upi' && attemptRef.current === 1) later(() => { if (!doneRef.current) { setFailWhy('timeout'); setPhase('failed'); } }, 4200);
+      if (method === 'upi' && tries.current === 1) later(() => { if (!done.current) fail('timeout'); }, 4200);
       else later(succeed, 2400);
     }, 1100);
   };
-  // A failed attempt brings its reason and the retry button back into view.
-  const failRef = useRef(null), payRef = useRef(null);
-  useEffect(() => {
-    if (phase !== 'failed') return;
-    if (payRef.current) payRef.current.focus({ preventScroll: true });
-    scrollToPart(failRef.current);
-  }, [phase, failWhy]);
-  const pickMethod = (id) => { setMethod(id); if (phase === 'failed') { setPhase('idle'); setFailWhy(null); } };
-
-  if (phase === 'placing' || phase === 'pending') {
-    const pendingUpi = phase === 'pending' && method === 'upi';
-    return (
-      <div className="scroll" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100%' }} aria-live="polite">
-        <div style={{ textAlign: 'center', maxWidth: 280 }}>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <Ring value={72} size={110} stroke={9} color={phase === 'pending' ? 'var(--c-amber)' : 'var(--c-green)'} track="var(--bg-3)"><I name={phase === 'pending' ? (method === 'upi' ? 'phone' : 'credit-card-2-front') : 'bag-check'} style={{ fontSize: 30, color: phase === 'pending' ? 'var(--warn-fg)' : 'var(--success-fg)' }} /></Ring>
-          </div>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: '20px 0 6px' }}>{phase === 'placing' ? 'Placing your order…' : pendingUpi ? 'Approve in your UPI app' : 'Authorising your card…'}</h3>
-          <p className="muted" style={{ fontSize: 13, margin: 0 }}>{rupees(total)} · {ph.name}</p>
-          {phase === 'pending' && <p className="muted" style={{ fontSize: 11.5, margin: '14px 0 0', lineHeight: 1.5 }}>Ref {orderRef} — stay here, we’ll confirm automatically. Retries reuse this reference, so you can never be charged twice.</p>}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Checkout" trailing={<span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--fg-muted)' }}>3 / 3</span>} />
-      <div className="scroll">
-        {/* deliver to */}
-        {mode === 'delivery' ? (
-          <button className="method-card" style={{ marginBottom: 12 }} onClick={() => setAddrOpen(true)}>
-            <span className="ico tone-blue mc-ico"><I name={addr === 'home' ? 'house' : 'building'} /></span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <p className="mc-t">Deliver to {addr === 'home' ? 'Home' : 'Office'}</p>
-              <p className="mc-s">{addr === 'home' ? USER.address : 'WeWork Galaxy, Residency Rd, Bengaluru 560025'}</p>
-            </div>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--action-text)', flexShrink: 0 }}>Change</span>
-          </button>
-        ) : (
-          <div className="method-card" style={{ marginBottom: 12, cursor: 'default' }}>
-            <span className={`ico tone-${ph.tone} mc-ico`}><I name="shop" /></span>
-            <div style={{ flex: 1 }}><p className="mc-t">Pickup · {ph.name}</p><p className="mc-s">{ph.branch} · show the OTP at the counter</p></div>
-          </div>
-        )}
-
-        {mode === 'delivery' && (
-          <React.Fragment>
-            <SectionLabel>Delivery slot</SectionLabel>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
-              {['Today, 6–8 PM', 'Today, 8–10 PM', 'Tomorrow, 8–10 AM'].map(s => <MChip key={s} active={slot === s} onClick={() => setSlot(s)}>{s}</MChip>)}
-            </div>
-          </React.Fragment>
-        )}
-
-        <SectionLabel>Items · {ph.name}</SectionLabel>
-        <div className="card-soft" style={{ padding: 0, overflow: 'hidden', marginBottom: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '4px 8px 4px 14px' }}>
-            <button onClick={() => setItemsOpen(o => !o)} aria-expanded={itemsOpen} style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 11, border: 0, background: 'transparent', textAlign: 'left', cursor: 'pointer', padding: '9px 0', minHeight: 52, font: 'inherit', borderRadius: 12, outlineOffset: -2 }}>
-              <Obj src="assets/obj/capsule.webp" size={32} />
-              <span style={{ flex: 1, minWidth: 0 }}>
-                <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, color: 'var(--fg-1)' }}>{meds.length} medicine{meds.length === 1 ? '' : 's'} · reviewed in cart</span>
-                <span style={{ display: 'block', fontSize: 12, color: 'var(--fg-muted)', marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{meds.map(r => { const g = gens.indexOf(r.id) >= 0 && genFor(r.id); return g ? g.name.split(' (')[0] : r.name; }).join(', ')}</span>
-              </span>
-              <I name={itemsOpen ? 'chevron-up' : 'chevron-down'} style={{ color: 'var(--fg-muted)', fontSize: 13 }} />
-            </button>
-            <button onClick={() => nav.popTo('refillCart')} style={{ border: 0, background: 'transparent', color: 'var(--action-text)', fontWeight: 700, fontSize: 12.5, cursor: 'pointer', fontFamily: 'var(--font-body)', minHeight: 44, minWidth: 44, flexShrink: 0, padding: '0 6px' }}>Edit</button>
-          </div>
-          {itemsOpen && meds.map(r => {
-            const g = gens.indexOf(r.id) >= 0 && genFor(r.id);
-            return (
-              <React.Fragment key={r.id}>
-              <div className="m-menu-sep" style={{ margin: '0 14px' }} />
-              <div style={{ display: 'flex', alignItems: 'center', gap: 11, padding: '11px 14px' }}>
-                <Obj src={medTypeImg(r.type)} size={32} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 13.5, margin: 0, color: 'var(--fg-1)' }}>{g ? g.name : `${r.name} ${r.dose}`}</p>
-                  <p style={{ fontSize: 11.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{g ? `Generic · same salt · ${g.maker}` : `Pack of ${r.qty} · Rx on file`}</p>
-                </div>
-                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 13.5, color: 'var(--fg-1)', flexShrink: 0 }}>{rupees((g ? g.price : priceFor(r.id)) * ph.priceFactor)}</span>
-              </div>
-              </React.Fragment>
-            );
-          })}
-        </div>
-
-        {saved > 0 && (
-          <React.Fragment>
-            <MBanner tone="success" title={`Saving ${rupees(saved)} with generics`}>Same salt and strength — the pharmacist verifies each substitution before dispatch.</MBanner>
-            <div className="spacer-12" />
-          </React.Fragment>
-        )}
-
-        <SectionLabel>Bill</SectionLabel>
-        <div className="card-soft" style={{ marginBottom: 14 }}>
-          <div className="kv"><span className="k">Items</span><span className="v">{rupees(subtotal)}</span></div>
-          <div className="kv"><span className="k">Delivery</span><span className="v">{deliveryFee === 0 ? 'Free' : rupees(deliveryFee)}</span></div>
-          <div className="kv benefit"><span className="k">Sample Health Rx benefit (10%)</span><span className="v">− {rupees(discount)}</span></div>
-          <div className="kv" style={{ paddingTop: 12 }}>
-            <span className="k" style={{ color: 'var(--fg-1)', fontWeight: 700 }}>Total</span>
-            <span className="v" style={{ fontSize: 17, fontFamily: 'var(--font-display)', fontWeight: 800 }}>{rupees(total)}</span>
-          </div>
-        </div>
-
-        <SectionLabel>Pay with</SectionLabel>
-        <div className="gl-pay" role="group" aria-label="Payment method" style={{ marginBottom: 14 }}>
-          {RX_PAY.filter(m => m.id !== 'cod' || mode === 'delivery').map(m => (
-            <button key={m.id} className="method-card pick" aria-pressed={method === m.id} onClick={() => pickMethod(m.id)}>
-              <span className={`ico tone-${m.tone} mc-ico`}><I name={m.icon} /></span>
-              <div style={{ flex: 1 }}><p className="mc-t">{m.t}</p><p className="mc-s">{m.s}</p></div>
-              <Tick on={method === m.id} />
-            </button>
-          ))}
-        </div>
-
-        {phase === 'failed' && (
-          <div role="alert" ref={failRef}>
-            <MBanner tone="error" title={failWhy === 'offline' ? 'You’re offline — nothing was placed' : 'Payment not completed'}>
-              {failWhy === 'offline'
-                ? 'No order was created and nothing was charged. Reconnect and retry — the same order is sent once.'
-                : `The UPI request wasn’t approved in time. Nothing was charged and no order was created. Retry reuses ref ${orderRef} — it can never charge you twice — or pick another payment method above.`}
-            </MBanner>
-            <div className="spacer-12" />
-          </div>
-        )}
-        <MButton variant="primary" block innerRef={payRef} icon={phase === 'failed' ? 'arrow-repeat' : 'bag-check'} onClick={startPay}>
-          {phase === 'failed' ? `Retry · ${rupees(total)}` : method === 'cod' ? `Place order · ${rupees(total)} on delivery` : `Pay ${rupees(total)} & place order`}
-        </MButton>
-        <div className="card-soft" style={{ marginTop: 14 }}>
-          <p className="micro" style={{ margin: '0 0 2px' }}>Sold and dispatched by</p>
-          <div className="kv"><span className="k">Pharmacy</span><span className="v">{ph.name} · {ph.branch}</span></div>
-          <div className="kv"><span className="k">Drug licence</span><span className="v"><span className="ph-fill">Licence no. from pharmacy</span></span></div>
-          <div className="kv"><span className="k">Pharmacist</span><span className="v"><span className="ph-fill">Name · registration no.</span></span></div>
-        </div>
-        <p className="legal-foot">MRP incl. all taxes · pharmacist-verified before dispatch · no Schedule X or NDPS medicines</p>
-      </div>
-
-      {addrOpen && (
-        <BottomSheet title="Deliver to" onClose={() => setAddrOpen(false)}>
-          <div className="stack-10">
-            {[['home', 'house', 'Home', USER.address], ['office', 'building', 'Office', 'WeWork Galaxy, Residency Rd, Bengaluru 560025']].map(([id, icon, t, s]) => (
-              <button key={id} className="method-card pick" aria-pressed={addr === id} onClick={() => { setAddr(id); setAddrOpen(false); }}>
-                <span className="ico tone-blue mc-ico"><I name={icon} /></span>
-                <div style={{ flex: 1, minWidth: 0 }}><p className="mc-t">{t}</p><p className="mc-s">{s}</p></div>
-                {addr === id && <I name="check-circle" style={{ color: 'var(--action-text)', flexShrink: 0 }} />}
-              </button>
-            ))}
-          </div>
-        </BottomSheet>
-      )}
-    </React.Fragment>
-  );
+  return { phase, why, orderRef, pay, clear: () => { if (phase === 'failed') { setPhase('idle'); setWhy(null); } } };
 }
 
-// ── Order placed ──────────────────────────────────────────────────────
-function ScreenOrderDone({ nav, params }) {
-  const p = params || {};
+function PayWaiting({ phase, method, total, shop, orderRef }) {
+  const placing = phase === 'placing', upi = method === 'upi';
   return (
-    <div className="scroll" style={{ padding: '40px 22px', display: 'flex', flexDirection: 'column', minHeight: '100%' }}>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
-        <div className="splash-dish sm"><img src="assets/obj/bag.webp" alt="" /></div>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 23, margin: '20px 0 8px' }}>Order placed!</h2>
-        <p className="muted" style={{ fontSize: 14, maxWidth: 270, lineHeight: 1.5 }}>
-          {p.pharmacy || 'The pharmacy'} is verifying your prescription. {p.mode === 'pickup' ? 'We\u2019ll ping you when it\u2019s ready.' : `Arriving ${p.slot || 'today'}.`}
-        </p>
-        <div className="card-soft" style={{ width: '100%', marginTop: 20, textAlign: 'left' }}>
-          <div className="kv"><span className="k">Items</span><span className="v">{(p.items || []).length} medicines</span></div>
-          <div className="kv"><span className="k">{p.mode === 'pickup' ? 'Pickup' : 'Delivery'}</span><span className="v">{p.eta || 'Today'}</span></div>
-          <div className="kv"><span className="k">Paid</span><span className="v">{p.method === 'cod' ? `${rupees(p.total || 0)} on delivery` : rupees(p.total || 0)}</span></div>
-          {p.ref && <div className="kv"><span className="k">Order ref</span><span className="v">{p.ref}</span></div>}
-        </div>
-      </div>
-      <div className="stack-10">
-        <MButton variant="primary" block icon="truck-front" onClick={() => nav.replace('orderTrack', { fresh: true, ...p })}>Track order</MButton>
-        <MButton variant="ghost" block onClick={() => nav.reset('home')}>Back to home</MButton>
+    <div className="scroll" aria-live="polite">
+      <div className="moment">
+        <span className="spin" style={{ '--s': '120px' }} aria-hidden="true" />
+        <h2>{placing ? 'Placing your order' : upi ? 'Open your UPI app' : 'Asking your bank'}</h2>
+        <p>{upi && !placing ? `Approve ${rupees(total)} to ${shop}, then come back here.` : `${rupees(total)} to ${shop}. Stay here until it is done.`}</p>
+        {!placing && <p className="small gap-t">Order {orderRef}. Trying again uses the same number, so you can never be charged twice.</p>}
       </div>
     </div>
   );
 }
 
-// ── Order tracking ────────────────────────────────────────────────────
-function ScreenOrderTrack({ nav, params }) {
-  const { ORDERS } = window.DB;
-  const o = (params && params.fresh)
-    ? { id: 'new', pharmacy: params.pharmacy || 'Maple Pharmacy', branch: '', status: 'Verifying prescription', stage: 1, eta: params.eta || 'Today', total: rupees(params.total || 0), tone: 'green', partner: 'Assigning…', vehicle: '', otp: '4471',
-        items: params.items || [], steps: [['Order placed', 'Just now'], ['Prescription verified', '~5 min'], ['Packed at store', '—'], ['Out for delivery', '—'], ['Delivered', '—']] }
-    : (ORDERS.find(x => x.id === (params && params.id)) || ORDERS[0]);
-  const delivered = o.stage >= o.steps.length;
+function ScreenPharmacyCheckout({ nav, params = {} }) {
+  const { PHARMACIES, RX, USER } = window.DB, { items = [], gens = [], mode = 'delivery' } = params, pickup = mode === 'pickup';
+  const shop = PHARMACIES.find(p => p.id === params.pharmacy) || PHARMACIES[0], meds = items.map(id => RX.find(r => r.id === id)).filter(Boolean), lines = meds.map(r => orderLine(r, gens, shop.priceFactor));
+  const subtotal = sumFor(items, gens) * shop.priceFactor, saved = sumFor(items, []) * shop.priceFactor - subtotal;
+  const fee = pickup || subtotal >= 500 ? 0 : 25, discount = Math.round(subtotal * 0.10), total = Math.round(subtotal + fee - discount);
+  const places = { home: ['house', 'Home', USER.address], office: ['building', 'Office', 'WeWork Galaxy, Residency Rd, Bengaluru 560025'] };
+  const slots = /tomorrow/i.test(shop.eta) ? RX_SLOTS.slice(2) : RX_SLOTS;   // never offer today when the pharmacy says tomorrow
+  const [slot, setSlot] = useState(slots[0]), [addr, setAddr] = useState('home'), [method, setMethod] = useState('upi'), [sheet, setSheet] = useState(null);
+  const P = usePay(method, (ref) => { cartDraft = null; nav.replace('orderDone', { total, pharmacy: shop.name, mode, slot, method, ref, items: lines }); });
+  const way = RX_PAY.find(m => m.id === method), close = () => setSheet(null), choose = (set, v) => () => { set(v); close(); };
+  // a failed attempt brings its reason and the button back into view
+  const failRef = useRef(null), payRef = useRef(null);
+  useEffect(() => {
+    if (P.phase !== 'failed') return;
+    if (payRef.current) payRef.current.focus({ preventScroll: true });
+    scrollToPart(failRef.current);
+  }, [P.phase, P.why]);
+
+  if (P.phase === 'placing' || P.phase === 'pending') return <PayWaiting phase={P.phase} method={method} total={total} shop={shop.name} orderRef={P.orderRef} />;
+  return (
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Payment" />
+      <div className="scroll">
+        <Steps n={3} at={2} />
+        {P.phase === 'failed' && <div ref={failRef}>
+          <MBanner tone="error" role="alert" title={P.why === 'offline' ? 'You are offline, nothing was placed' : 'Payment not completed'}>
+            {P.why === 'offline' ? 'No order was made and nothing was charged. Try again when you are back. The same order is sent only once.'
+              : <>The UPI request was not approved in time. No order was made and nothing was charged. Trying again uses the same number, {P.orderRef}, so you can never be charged twice. Or <button type="button" className="link" onClick={() => setSheet('pay')}>pay another way</button>.</>}
+          </MBanner>
+          <div className="gap-l" />
+        </div>}
+        <Big label={`To ${shop.name}`} value={rupees(total).replace('₹', '₹\u200A')} />
+        <p className="small muted gap-t">{pickup ? 'You collect it' : fee ? `With ${rupees(fee)} delivery` : 'With free delivery'}, less {rupees(discount)} insurance benefit</p>
+        <div className="gap-l" />
+        <Slab>
+          {pickup ? <MRow icon="shop" title="Collect it yourself" sub={`${shop.branch}. Show the code at the counter`} />
+            : <><MRow icon={places[addr][0]} title={places[addr][1]} sub={places[addr][2]} onClick={() => setSheet('addr')} /><MRow icon="clock" title={slot} onClick={() => setSheet('slot')} /></>}
+          <MRow icon="pill" title={countOf(meds.length, 'medicine')} sub={meds.map(r => r.name).join(', ')} onClick={() => setSheet('items')} />
+          <MRow icon={way.icon} title={way.t} sub={way.s} onClick={() => setSheet('pay')} />
+        </Slab>
+        <div className="gap-l" />
+        <MDisclosure label="The bill">
+          <KV total rows={[['Medicines', rupees(subtotal)], !pickup && ['Delivery', fee ? rupees(fee) : 'Free'], ['Sample Health benefit, 10%', `−${rupees(discount)}`], ['Total', rupees(total)]]} />
+          <p>MRP with all taxes.{saved > 0 && ` Generics save you ${rupees(saved)}. The pharmacist checks each switch before dispatch.`}</p>
+        </MDisclosure>
+        <MDisclosure label="Who sells this">
+          <KV rows={[['Sold and sent by', `${shop.name}, ${lowerFirst(shop.branch) === 'delivery only' ? 'online' : shop.branch}`], ['Drug licence', 'Number to come from the pharmacy'], ['Pharmacist', 'Name and registration to come']]} />
+          <p>A pharmacist checks the order before dispatch. No Schedule X or NDPS medicines.</p>
+        </MDisclosure>
+      </div>
+      <Foot><MButton block innerRef={payRef} onClick={P.pay}>{P.phase === 'failed' ? `Try again, ${rupees(total)}` : method === 'cod' ? `Order, pay ${rupees(total)} on delivery` : `Pay ${rupees(total)}`}</MButton></Foot>
+
+      {sheet === 'addr' && <BottomSheet title="Deliver to" onClose={close}>{Object.entries(places).map(([id, [icon, t, s]]) => <MRow key={id} icon={icon} title={t} sub={s} picked={addr === id} onClick={choose(setAddr, id)} />)}</BottomSheet>}
+      {sheet === 'slot' && <BottomSheet title="When should it come?" onClose={close}>{slots.map(s => <MRow key={s} title={s} picked={slot === s} onClick={choose(setSlot, s)} />)}</BottomSheet>}
+      {sheet === 'pay' && <BottomSheet title="Pay with" onClose={close}>{RX_PAY.filter(m => m.id !== 'cod' || !pickup).map(m => <MRow key={m.id} icon={m.icon} title={m.t} sub={m.s} picked={method === m.id} onClick={choose((id) => { setMethod(id); P.clear(); }, m.id)} />)}</BottomSheet>}
+      {sheet === 'items' && <BottomSheet title={countOf(meds.length, 'medicine')} onClose={close} foot={<div className="btns"><MButton variant="secondary" onClick={() => { close(); nav.popTo('refillCart'); }}>Change</MButton><MButton onClick={close}>Done</MButton></div>}>
+        {lines.map(([t, s, v], i) => <MRow key={t} pic={picOf(meds[i])} title={t} sub={swapped(meds[i].id, gens) ? `Generic, ${s}` : s} value={v} />)}
+      </BottomSheet>}
+    </>
+  );
+}
+
+// ── Order placed ──────────────────────────────────────────────────────
+function ScreenOrderDone({ nav, params }) {
+  const p = params || {}, pickup = p.mode === 'pickup', shop = p.pharmacy || 'The pharmacy';
+  return (
+    <>
+      <div className="scroll">
+        <Moment obj="bag" title="Order placed">
+          <p>{shop} is checking your prescription. {pickup ? 'We tell you when it is ready.' : `Planned for ${lowerFirst(p.slot || 'today')}.`}</p>
+          <p className="small">{p.method === 'cod' ? `Pay ${rupees(p.total || 0)} on delivery` : `Paid ${rupees(p.total || 0)}`} for {countOf((p.items || []).length, 'medicine')}{p.ref && `, order ${p.ref}`}</p>
+        </Moment>
+      </div>
+      <Foot>
+        <MButton block onClick={() => nav.replace('orderTrack', { fresh: true, ...p })}>Track the order</MButton>
+        <MButton variant="quiet" block onClick={() => nav.reset('home')}>Go home</MButton>
+      </Foot>
+    </>
+  );
+}
+
+// ── Where is it? ──────────────────────────────────────────────────────
+const isDelivered = (o) => o.stage >= o.steps.length;
+const etaWords = (o) => (isDelivered(o) ? o.eta.replace(' · ', ', ').replace(/ 0/, ' ') : o.eta.replace(/^Arriving ~/, 'Expected around '));
+const STAGE_WORDS = ['Your order is placed', 'Checking your prescription', 'Packing your order', 'Your order is on its way'];
+const STEP_NOW = { 'Prescription verified': 'Checking the prescription', 'Packed at store': 'Packing', 'Out for delivery': 'On its way' };
+
+// An order that was placed a moment ago
+function freshOrder(p) {
+  const pickup = p.mode === 'pickup', { RX } = window.DB, last = pickup ? ['Ready to collect', 'Collected'] : ['Out for delivery', 'Delivered'];
+  return {
+    pharmacy: p.pharmacy || 'Maple Pharmacy', pickup, stage: 1, total: rupees(p.total || 0), partner: '', vehicle: '', otp: '4471',
+    eta: pickup ? 'Usually ready in about 20 min' : `Planned for ${lowerFirst(p.slot || 'today')}`,
+    items: (p.items || []).map(x => (Array.isArray(x) ? x : orderLine(RX.find(r => r.id === x) || RX[0], [], 1))),
+    steps: [['Order placed', 'Just now'], ['Prescription verified', '~5 min'], ['Packed at store', '—'], ...last.map(t => [t, '—'])],
+  };
+}
+
+function ScreenOrderTrack({ nav, params = {} }) {
+  const { ORDERS } = window.DB, o = params.fresh ? freshOrder(params) : ORDERS.find(x => x.id === params.id) || ORDERS[0];
+  const delivered = isDelivered(o), riding = !delivered && o.stage >= 3 && o.partner, help = () => nav.push('supportChat', { topic: 'Pharmacy order' });
   // A new order has no checkout to go back to: leave for the screen the cart was opened from.
   const back = () => {
     const keys = nav.stackKeys(), cart = keys.lastIndexOf('refillCart');
-    if (!(params && params.fresh)) nav.pop();
+    if (!params.fresh) nav.pop();
     else if (cart > 0) nav.popTo(keys[cart - 1]);
     else nav.reset('home');
   };
+  const step = ([t, s], i) => { const state = i < o.stage ? 'done' : i === o.stage ? 'on' : 'todo'; return { t: (state === 'on' && STEP_NOW[t]) || t, s: s === '—' ? undefined : s.replace('~', 'About '), state }; };
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={back} />} title="Track order" trailing={<MIconBtn icon="question-circle" ariaLabel="Get help" onClick={() => nav.push('supportChat', { topic: 'Pharmacy order' })} />} />
+    <>
+      <MHeader leading={<MBack onClick={back} />} title={o.pharmacy} trailing={<MIconBtn icon="chat-dots" ariaLabel="Get help" onClick={help} />} />
       <div className="scroll">
-        <div className="card-soft" style={{ marginBottom: 12 }}>
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-            <span className={`ico tone-${delivered ? 'gray' : 'green'}`} style={{ width: 46, height: 46, borderRadius: 14, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 20, flexShrink: 0 }}><I name={delivered ? 'check2-circle' : 'truck-front'} /></span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, margin: 0, color: 'var(--fg-1)' }}>{o.status}</p>
-              <p style={{ fontSize: 12.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{o.eta} · {o.pharmacy}</p>
-            </div>
-            {!delivered && <MStatus tone="green">Live</MStatus>}
-          </div>
-          <div style={{ marginTop: 14 }}><GSteps steps={o.steps.map(([w, t]) => [{ 'Order placed': 'Placed', 'Prescription verified': 'Rx verified', 'Packed at store': 'Packed', 'Out for delivery': 'On the way' }[w] || w, t])} at={o.stage} done={delivered} /></div>
-        </div>
-
-        {!delivered && o.stage >= 3 && (
-          <div className="method-card" style={{ cursor: 'default', marginBottom: 12 }}>
-            <Avatar tone="blue" size={42} radius={13}>{o.partner.split(' ').map(w => w[0]).join('').slice(0, 2)}</Avatar>
-            <div style={{ flex: 1, minWidth: 0 }}><p className="mc-t">{o.partner}</p><p className="mc-s">{o.vehicle} · OTP <strong style={{ color: 'var(--fg-1)' }}>{o.otp}</strong></p></div>
-            <MIconBtn icon="telephone" variant="solid" ariaLabel={`Call ${o.partner}`} onClick={() => nav.toast(`Calling ${o.partner.split(' ')[0]}…`, 'telephone')} />
-          </div>
-        )}
-
-        <SectionLabel>Items · {o.total}</SectionLabel>
-        <MList style={{ marginBottom: 14 }}>
-          {o.items.map(([name, sub, price], i) => (
-            <MRow key={i} leading={<Obj src="assets/obj/capsule.webp" size={34} />} title={name} sub={sub} trailingStrong={price} chev={false} />
-          ))}
-        </MList>
-
-        <div style={{ display: 'flex', gap: 8 }}>
-          <MButton variant="secondary" block icon="receipt" onClick={() => nav.toast('Invoice saved as PDF', 'download')}>Invoice</MButton>
-          <MButton variant="secondary" block icon="chat-left-dots" onClick={() => nav.push('supportChat', { topic: 'Pharmacy order' })}>Get help</MButton>
-        </div>
+        <Moment obj={riding ? 'scooter' : 'bag'} title={delivered ? 'Delivered' : STAGE_WORDS[o.stage]}>
+          <p>{etaWords(o).replace(/^Delivered /, '')}</p>
+          {!delivered && <p className="small">This is an estimate</p>}
+        </Moment>
+        {(riding || (o.pickup && !delivered)) && <><div className="gap" /><Slab>
+          {riding && <MRow icon="scooter" title={o.partner} sub={o.vehicle.replace(' · ', ', ')} end={<MIconBtn icon="telephone" ariaLabel={`Call ${o.partner}`} onClick={() => nav.toast(`Calling ${o.partner.split(' ')[0]}`, 'telephone')} />} />}
+          <MRow icon="shield-lock" title="Your code" sub={o.pickup ? 'Show it at the counter' : 'Give it at the door'} value={o.otp} />
+        </Slab></>}
+        <SectionLabel>Steps</SectionLabel>
+        <Line items={o.steps.map(step)} />
+        <SectionLabel action="Get the invoice" onAction={() => nav.toast('Invoice saved as PDF', 'download')}>{o.total} in all</SectionLabel>
+        <Slab>{o.items.map(([t, s, v]) => <MRow key={t} title={t} sub={s} value={v} />)}</Slab>
       </div>
-    </React.Fragment>
+    </>
   );
 }
 
-// ── Order history ─────────────────────────────────────────────────────
+// ── Orders ────────────────────────────────────────────────────────────
 function ScreenOrders({ nav }) {
-  const { ORDERS } = window.DB;
+  const { ORDERS } = window.DB, names = (o) => o.items.map(([t]) => t.replace(/\s\d[\d.,]*\s?(mg|mcg|IU|%|units|mL).*$/, '')).join(', ');
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="My orders" />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Your orders" />
       <div className="scroll">
-        <MList>
-          {ORDERS.map(o => (
-            <MRow key={o.id} leading={<span className={`ico tone-${o.active ? 'green' : 'gray'}`}><I name={o.active ? 'truck-front' : 'bag-check'} /></span>}
-              title={`${o.items.length} item${o.items.length === 1 ? '' : 's'} · ${o.total}`} sub={`${o.pharmacy} · ${o.placed}`}
-              trailingStrong={o.status} onClick={() => nav.push('orderTrack', { id: o.id })} />
-          ))}
-        </MList>
-        <div className="spacer-16" />
-        <MButton variant="secondary" block icon="arrow-repeat" onClick={() => nav.push('refillCart')}>Reorder refills</MButton>
+        {ORDERS.length ? <Slab>{ORDERS.map(o => <MRow key={o.id} icon={o.active ? 'scooter' : 'bag-check'} title={names(o)} sub={etaWords(o)} value={o.total} onClick={() => nav.push('orderTrack', { id: o.id })} />)}</Slab>
+          : <StateEmpty icon="bag" title="No orders yet"><p>Your refills will show up here.</p></StateEmpty>}
       </div>
-    </React.Fragment>
+      <Foot><MButton variant="secondary" block onClick={() => nav.push('refillCart')}>Order refills</MButton></Foot>
+    </>
   );
 }
 
-Object.assign(window, { ScreenPharmacy, ScreenRefillCart, ScreenPharmacyPick, ScreenPharmacyCheckout, ScreenOrderDone, ScreenOrderTrack, ScreenOrders });
+Object.assign(window, { ScreenPharmacy, ScreenRefillCart, ScreenPharmacyPick, ScreenPharmacyCheckout, ScreenOrderDone, ScreenOrderTrack, ScreenOrders, countOf });

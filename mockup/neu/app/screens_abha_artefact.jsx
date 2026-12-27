@@ -1,8 +1,7 @@
-// screens_abha_artefact.jsx — a consent grant, human-readable first: a plain-
-// language summary and key facts lead; the raw HIE-CM JSON (FHIR R4 aligned)
-// sits behind an explicit Advanced disclosure for developer handoff.
+// screens_abha_artefact.jsx: one consent in a sentence. The raw record that the ABDM consent manager
+// (HIE-CM) exchanges, aligned with FHIR R4, is folded away for whoever has to check it.
 
-const { useMemo } = React;
+const { useState } = React;
 
 // ── date helpers ('01 Jan 2026' → ISO) ────────────────────────────────
 const AB_MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
@@ -42,7 +41,8 @@ function buildArtefact(item, kind) {
         name: who,
         identifier: item.kind === 'Doctor'
           ? { type: 'REGNO', value: cred ? cred.reg : 'UNVERIFIED', system: 'https://www.nmc.org.in' }
-          : { type: 'FACILITY', value: 'HFR-IN2710004521', system: 'https://facility.abdm.gov.in' },
+          : item.kind === 'Hospital' ? { type: 'FACILITY', value: 'HFR-IN2710004521', system: 'https://facility.abdm.gov.in' }
+            : { type: 'NAME', value: 'UNVERIFIED', system: 'none' },
       },
       hiTypes: item.hiTypes,
       permission: {
@@ -57,113 +57,54 @@ function buildArtefact(item, kind) {
   };
 }
 
-// ── tiny JSON syntax highlighter ──────────────────────────────────────
-function JsonView({ obj }) {
-  const nodes = useMemo(() => {
-    const src = JSON.stringify(obj, null, 2);
-    const re = /"(?:[^"\\]|\\.)*"|-?\b\d+(?:\.\d+)?\b|\b(?:true|false|null)\b/g;
-    const out = [];
-    let last = 0, m, k = 0;
-    while ((m = re.exec(src))) {
-      if (m.index > last) out.push(src.slice(last, m.index));
-      const tok = m[0];
-      let color = 'var(--fg-1)'; // strings, numbers
-      if (tok[0] === '"' && /^\s*:/.test(src.slice(m.index + tok.length))) color = 'var(--action-text)'; // keys
-      else if (/^(true|false|null)$/.test(tok)) color = 'var(--success-fg)';
-      out.push(<span key={k++} style={{ color }}>{tok}</span>);
-      last = m.index + tok.length;
-    }
-    if (last < src.length) out.push(src.slice(last));
-    return out;
-  }, [obj]);
-  return (
-    <pre tabIndex={0} aria-label="consent-artefact.json" style={{ margin: 0, padding: '12px 16px 14px', fontFamily: 'var(--font-mono)', fontSize: 11.5, lineHeight: 1.65, color: 'var(--fg-muted)', whiteSpace: 'pre', overflowX: 'auto', outlineOffset: -3, borderRadius: 16 }}>{nodes}</pre>
-  );
-}
-
 // ── Screen ────────────────────────────────────────────────────────────
-function ScreenConsentArtefact({ nav, params }) {
-  const A = useAbha(); const { tr } = A;
-  const kind = (params && params.kind) || 'consent';
-  const item = kind === 'request'
-    ? A.requests.find(r => r.id === params.id)
-    : A.consents.find(c => c.id === params.id);
+const ART_PURPOSE_HI = { 'Care Management': 'इलाज', 'Break the Glass': 'आपात स्थिति', 'Self Requested': 'आपके अपने उपयोग', 'Public Health': 'जन स्वास्थ्य', 'Healthcare Payment': 'इलाज के भुगतान' };
 
-  if (!item) {
-    return (
-      <React.Fragment>
-        <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Consent artefact', 'सहमति आर्टेफ़ैक्ट')} />
-        <div className="scroll" style={{ padding: 24 }}><p className="muted center">{tr('This consent is no longer available.', 'यह सहमति अब उपलब्ध नहीं है।')}</p></div>
-      </React.Fragment>
-    );
-  }
-
-  const artefact = buildArtefact(item, kind);
-  const who = item.grantedTo || item.requester;
-  const n = (item.hiTypes || []).length;
+function RawRecordSheet({ artefact, asked, nav, tr, onClose }) {
+  const json = JSON.stringify(artefact, null, 2);
   const copy = () => {
-    try { navigator.clipboard.writeText(JSON.stringify(artefact, null, 2)); } catch (e) { /* sandboxed */ }
-    nav.toast(tr('Artefact JSON copied', 'JSON कॉपी हुआ'), 'clipboard-check');
+    try { navigator.clipboard.writeText(json); } catch (e) { /* sandboxed */ }
+    nav.toast(tr('Raw record copied', 'मूल रिकॉर्ड कॉपी हुआ'), 'clipboard-check');
   };
-
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Consent artefact', 'सहमति आर्टेफ़ैक्ट')}
-        trailing={<LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />
-      <div className="scroll">
-        <div className="card-soft" style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
-          <Avatar tone={item.tone} size={42} radius={13}>{item.initials}</Avatar>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14.5, margin: 0, color: 'var(--fg-1)' }}>{who}</p>
-            <p style={{ fontSize: 12, color: 'var(--fg-muted)', margin: '2px 0 0' }}>{item.purpose} · {item.hiTypes.length} {tr('record types', 'रिकॉर्ड प्रकार')}</p>
-          </div>
-          <MStatus tone={kind === 'request' ? 'amber' : 'green'} dot={false}>{artefact.status}</MStatus>
-        </div>
-
-        <SectionLabel>{tr('What this grant says', 'यह अनुमति क्या कहती है')}</SectionLabel>
-        <div className="card-soft" style={{ marginBottom: 14 }}>
-          <p style={{ fontSize: 13.5, color: 'var(--fg-1)', lineHeight: 1.55, margin: '0 0 10px' }}>
-            {kind === 'request'
-              ? tr(`${who} is asking to view ${n} record type${n === 1 ? '' : 's'} for ${item.purpose}. Nothing is shared until you approve.`, `${who} ${item.purpose} हेतु ${n} रिकॉर्ड प्रकार देखने की अनुमति माँग रहे हैं। स्वीकृति तक कुछ साझा नहीं होता।`)
-              : tr(`${who} can view ${n} record type${n === 1 ? '' : 's'} for ${item.purpose}. Every access is logged, and you can revoke at any time.`, `${who} ${item.purpose} हेतु ${n} रिकॉर्ड प्रकार देख सकते हैं। हर पहुँच लॉग होती है, और आप कभी भी रद्द कर सकते हैं।`)}
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
-            {(item.hiTypes || []).map(t => <HiChip key={t} type={t} tr={tr} />)}
-          </div>
-          <div className="kv"><span className="k">{tr('Access', 'पहुँच')}</span><span className="v">{tr('View only — no edits', 'केवल देखना — कोई बदलाव नहीं')}</span></div>
-          <div className="kv"><span className="k">{tr('Record period', 'रिकॉर्ड अवधि')}</span><span className="v">{item.from} – {item.to}</span></div>
-          <div className="kv"><span className="k">{tr('Expires', 'समाप्ति')}</span><span className="v">{item.expires || item.expiry}</span></div>
-          <div className="kv"><span className="k">{tr('Signature', 'हस्ताक्षर')}</span><span className="v">{kind === 'request' ? tr('Unsigned until you approve', 'स्वीकृति तक अहस्ताक्षरित') : tr('Signed · HIE-CM', 'हस्ताक्षरित · HIE-CM')}</span></div>
-        </div>
-
-        <MDisclosure label={tr('Advanced', 'उन्नत')} sub={tr('Raw artefact JSON · FHIR R4 · for your developers', 'कच्चा JSON · FHIR R4 · डेवलपर हेतु')}>
-        <div className="spacer-8" />
-        <MBanner tone="info" title={tr('For your developers', 'डेवलपर हेतु')}>{tr('This is the exact payload the ABDM consent manager (HIE-CM) exchanges for this grant — FHIR R4 aligned, signed, and auditable.', 'यह वही पेलोड है जो ABDM सहमति प्रबंधक (HIE-CM) इस अनुमति हेतु भेजता है — FHIR R4, हस्ताक्षरित व ऑडिट-योग्य।')}</MBanner>
-        <div className="spacer-12" />
-
-        {/* code well: a dark screen pressed into the sheet, in both themes */}
-        <div className="night reply-bubble" style={{ margin: '0 0 14px', padding: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 6px 0 16px' }}>
-            <I name="filetype-json" style={{ color: 'var(--action-text)', fontSize: 14 }} />
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--fg-muted)', flex: 1, minWidth: 0 }}>consent-artefact.json</span>
-            <button type="button" className="m-btn ghost" onClick={copy} aria-label={tr('Copy JSON', 'JSON कॉपी')} style={{ minHeight: 44, padding: '8px 12px', fontSize: 12.5 }}>
-              <I name="clipboard" /> {tr('Copy', 'कॉपी')}
-            </button>
-          </div>
-          <div className="m-menu-sep" style={{ margin: '0 14px' }} />
-          <JsonView obj={artefact} />
-        </div>
-
-        <div className="btn-pair">
-          <MButton variant="secondary" block icon="download" onClick={() => nav.toast(tr('Saved consent-artefact.json', 'JSON सहेजा गया'), 'download')}>{tr('Download .json', '.json डाउनलोड')}</MButton>
-          <MButton variant="secondary" block icon="clipboard" onClick={copy}>{tr('Copy JSON', 'JSON कॉपी')}</MButton>
-        </div>
-        <p className="muted center" style={{ fontSize: 11, marginTop: 12, lineHeight: 1.5 }}>{kind === 'request' ? tr('Unsigned until you approve — the signature is added by the consent manager on grant.', 'स्वीकृति तक अहस्ताक्षरित — हस्ताक्षर अनुमति पर जुड़ता है।') : tr('Signature verifiable against the HIE-CM public key. Every access under this artefact is logged.', 'हस्ताक्षर HIE-CM सार्वजनिक कुंजी से सत्यापित। हर पहुँच लॉग होती है।')}</p>
-        </MDisclosure>
-        <div className="spacer-16" />
-      </div>
-    </React.Fragment>
+    <BottomSheet title={tr('Raw record', 'मूल रिकॉर्ड')} sub={tr('The FHIR R4 file the ABDM consent manager exchanges', 'ABDM सहमति प्रबंधक यही FHIR R4 फ़ाइल भेजता है')} onClose={onClose} foot={<div className="btns">
+      <MButton variant="secondary" onClick={copy}>{tr('Copy', 'कॉपी करें')}</MButton>
+      <MButton variant="secondary" onClick={() => nav.toast(tr('consent-artefact.json saved', 'consent-artefact.json सहेजा गया'), 'download')}>{tr('Download', 'डाउनलोड')}</MButton>
+    </div>}>
+      <MField label="consent-artefact.json" multiline readOnly rows={12} value={json} />
+      <p className="small muted gap-t">{asked ? tr('Unsigned. The signature is added when you approve.', 'अहस्ताक्षरित। हस्ताक्षर आपकी स्वीकृति पर जुड़ता है।') : tr('Verify it with the HIE-CM public key.', 'इसे HIE-CM की सार्वजनिक कुंजी से जाँचें।')}</p>
+    </BottomSheet>
   );
 }
 
-Object.assign(window, { ScreenConsentArtefact, JsonView, buildArtefact });
+function ScreenConsentArtefact({ nav, params }) {
+  const A = useAbha(), { tr } = A, [raw, setRaw] = useState(false), kind = (params && params.kind) || 'consent', asked = kind === 'request';
+  const item = (asked ? A.requests : A.consents).find(x => x.id === (params && params.id));
+  const head = <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Consent', 'सहमति')} trailing={<LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />;
+  if (!item) return <>{head}<div className="scroll"><StateEmpty icon="file-earmark-x" title={tr('This consent is no longer available', 'यह सहमति अब उपलब्ध नहीं है')} actionLabel={tr('Go back', 'वापस जाएँ')} onAction={() => nav.pop()} /></div></>;
+
+  const who = item.grantedTo || item.requester, types = item.hiTypes || [], n = tr(`${types.length} ${types.length === 1 ? 'kind' : 'kinds'}`, `${types.length} तरह के`), why = tr(item.purpose.toLowerCase(), ART_PURPOSE_HI[item.purpose] || item.purpose), day = (d) => d.replace(/^0/, ''), since = item.from.slice(-4) === item.to.slice(-4) ? day(item.from).slice(0, -5) : day(item.from);
+  return (
+    <>
+      {head}
+      <div className="scroll">
+        <h2 className="say">{asked ? tr(`${who} is asking to see ${n} of your records`, `${who} आपके ${n} रिकॉर्ड देखना चाहते हैं`)
+          : tr(`${who} can see ${n} of your records`, `${who} आपके ${n} रिकॉर्ड देख सकते हैं`)}</h2>
+        <p className="muted">{asked ? tr(`For ${why}. Nothing is shared until you approve.`, `${why} के लिए। आपकी स्वीकृति तक कुछ साझा नहीं होता।`)
+          : tr(`For ${why}. Every access is logged, and you can stop it any time.`, `${why} के लिए। हर पहुँच दर्ज होती है, और आप इसे कभी भी रोक सकते हैं।`)}</p>
+        <div className="gap-l" />
+        <Slab><KV rows={[
+          [tr('Records', 'रिकॉर्ड'), hiWords(types, tr)],
+          [asked ? tr('Would last', 'चलेगी') : tr('Ends', 'ख़त्म होगी'), abhaWords(tr, item.expires || item.expiry)],
+          [tr('Dated', 'तारीख'), tr(`${since} to ${day(item.to)}`, `${since} से ${day(item.to)}`)],
+          [tr('Access', 'पहुँच'), tr('View only, no edits', 'केवल देखना, कोई बदलाव नहीं')],
+          [tr('Signature', 'हस्ताक्षर'), asked ? tr('Not until you approve', 'आपकी स्वीकृति तक नहीं') : tr('Signed, HIE-CM', 'हस्ताक्षरित, HIE-CM')],
+        ]} /></Slab>
+        <Slab><MRow title={tr('Raw record', 'मूल रिकॉर्ड')} sub={tr('The file behind it, for developers', 'इसके पीछे की फ़ाइल, डेवलपर के लिए')} onClick={() => setRaw(true)} /></Slab>
+      </div>
+      {raw && <RawRecordSheet artefact={buildArtefact(item, kind)} asked={asked} nav={nav} tr={tr} onClose={() => setRaw(false)} />}
+    </>
+  );
+}
+
+Object.assign(window, { ScreenConsentArtefact, buildArtefact });

@@ -1,352 +1,551 @@
-// screens_clinic.jsx: the solo-clinic first slice. Doctor's app (dx*), WhatsApp journeys (wa*) and
-// the patient side of a visit (px*). All data is made up. Clinical wording needs clinician review.
+// screens_clinic.jsx: the solo clinic. The doctor's app (dx*), WhatsApp chats (wa*) and the patient's side of a visit (px*).
+// All data is made up. The checks before signing, the red flags and every clinical word need a clinician's review.
+
+const { useState, useEffect, useRef } = React;
 
 const CLINIC_TABS = [
-  { key: 'today',    obj: 'calendar', label: 'Today' },
-  { key: 'patients', obj: 'people', label: 'Patients' },
-  { key: 'inbox',    obj: 'chat', label: 'Follow-ups', badge: 2 },
-  { key: 'desk',     obj: 'file-cabinet', label: 'Desk' },
-  { key: 'me',       obj: 'doctor', label: 'Me' },
+  { key: 'today', icon: 'calendar4', label: 'Today' },
+  { key: 'inbox', icon: 'chat-heart', label: 'Follow-ups', badge: 2 },
 ];
-const TAB_ROOTS = { today: 'dxToday', inbox: 'dxInbox', patients: 'dxToday', desk: 'dxToday', me: 'dxToday' };
+const TAB_ROOTS = { today: 'dxToday', inbox: 'dxInbox' };
 
-// ── D1 · Today queue ─────────────────────────────────────────
+const DX_TESTS = ['HbA1c', 'Lipid profile'];   // offered for a tap, never ordered by the app
+
+// ── One day at the clinic, shared by all its screens ──────────────────
+// Sunita has a file with a finished sample visit. For everyone else the pages start empty and say so
+const DX_FILE = {
+  allergy: 'penicillin', agreed: true, secs: 134,
+  facts: [['Last visit', '12 Sep'], ['HbA1c', '7.4%'], ['Blood pressure', '138/86'], ['Has', 'Type 2 diabetes, hypertension'], ['Takes', 'Metformin 500 mg a day, telmisartan 40 mg a day']],
+  talk: [
+    ['Sunita', <>Sugar subah <b>fasting 148</b> aa raha hai, aur pairon mein <b>jhunjhuni</b> hoti hai.</>],
+    ['You', <>HbA1c 7.4 hai. <b>Metformin 500 ko 1000{'\u00a0'}mg per day</b> karte hain, <b>glimepiride 1{'\u00a0'}mg subah</b> shuru karo. Sugar log karna, <b>2 hafte mein revisit</b>.</>],
+  ],
+  meds: [
+    { id: 1, name: 'Metformin 500 mg', when: 'Morning and night, after food', days: '30 days', said: 'Metformin 500 ko 1000 mg per day', change: 'Was 500 mg a day, now 1,000 mg' },
+    { id: 2, name: 'Glimepiride 1 mg', when: '1 tablet, morning, before breakfast', days: '30 days', said: 'glimepiride 1 mg subah shuru karo' },
+    { id: 3, name: 'Telmisartan 40 mg', when: '1 tablet, morning', days: 'continue' },
+  ],
+  maybe: ['Type 2 diabetes, uncontrolled', 'Hypertension', 'Peripheral neuropathy'], dx: ['Type 2 diabetes, uncontrolled'], tests: DX_TESTS, advice: 'Log fasting sugar daily', back: 14,
+};
+const DX = {
+  seen: 6, past: [], finished: [], routine: { onTrack: 9, refills: ['Telmisartan', 'Atorvastatin'] },
+  queue: [
+    { id: 'sd', at: '10:30', name: 'Sunita Deshmukh', age: '52, female', why: 'Diabetes', from: 'WhatsApp', here: true, file: DX_FILE },
+    { id: 'am', at: '10:45', name: 'Arjun Mehta', age: '34, male', why: 'Fever', from: 'WhatsApp', here: true },
+    { id: 'kr', at: '11:00', name: 'Kavya Rao', age: '8, female', why: 'Cough', from: 'The app', fee: 'Paid ₹400', here: true },
+    { id: 'w1', at: '11:15', name: 'Walk-in', why: 'New patient', fee: 'Due', here: true },
+    { id: 'rj', at: '11:30', name: 'Rohit Joshi', age: '61, male', why: 'Blood pressure', from: 'WhatsApp' },
+  ],
+  replies: [
+    { id: 'am', name: 'Arjun Mehta', who: '34, day 3, 12 min ago', red: true, en: 'Fever still 102°F, vomited twice', said: 'Bukhar abhi bhi 102 hai, do baar ulti hui.', short: 'Fever with vomiting',
+      why: 'Fever not settling, and vomiting after 3 days. Prescribed paracetamol and ORS.' },
+    { id: 'sd', name: 'Sunita Deshmukh', who: '52, day 3, 1 hour ago', en: 'Felt dizzy this morning, had skipped breakfast', said: 'Chakkar aaya subah, nashta nahi kiya tha.', short: 'dizziness',
+      why: 'New medicine started 3 days ago, glimepiride. Now reports dizziness.' },
+  ],
+};
+const dxInitials = (name) => (name === 'Walk-in' ? '+' : name.split(' ').map(w => w[0]).slice(0, 2).join(''));
+const dxFirst = (p) => (p.name === 'Walk-in' ? 'The patient' : p.name.split(' ')[0]);
+const dxFind = (params) => [...DX.queue, ...DX.past].find(p => p.id === (params && params.id)) || [...DX.queue, ...DX.past].find(p => p.file);
+const dxCall = (nav, who) => nav.toast(`Demo only. This would call ${who}`, 'telephone');
+const dxOffline = (nav, what) => { const off = window.NetSim.offline; if (off) nav.toast(`You are offline. ${what}`, 'cloud-slash'); return off; };
+
+// ── Today: who is next? ───────────────────────────────────────────────
+function DxWalkIn({ onAdd, onClose }) {
+  const [name, setName] = useState(''), [why, setWhy] = useState(''), [err, setErr] = useState('');
+  const [h, m] = DX.queue.length ? DX.queue[DX.queue.length - 1].at.split(':').map(Number) : [11, 30], at = `${h + (m >= 45 ? 1 : 0)}:${String((m + 15) % 60).padStart(2, '0')}`;
+  const add = () => { if (!name.trim()) { setErr('Enter a name'); return; } onAdd({ id: `w${Date.now()}`, at, name: name.trim(), why: why.trim() || 'New patient', fee: 'Due', here: true }); };
+  return (
+    <BottomSheet title="Add a walk-in" sub={`Next free time is ${at}`} onClose={onClose} foot={<MButton block onClick={add}>Add to the queue</MButton>}>
+      <div className="fields">
+        <MField label="Name" value={name} error={err} onChange={e => { setName(e.target.value); setErr(''); }} />
+        <MField label="Reason, if they say" placeholder="Such as cough" value={why} onChange={e => setWhy(e.target.value)} />
+      </div>
+    </BottomSheet>
+  );
+}
+
 function ScreenDxToday({ nav }) {
-  const q = [
-    { t: '10:30', n: 'Sunita Deshmukh', s: '52 F · Diabetes', tone: 'purple', i: 'SD', st: ['Now', 'blue'], src: 'WhatsApp', go: true },
-    { t: '10:45', n: 'Arjun Mehta', s: '34 M · Fever', tone: 'amber', i: 'AM', st: ['Waiting', 'amber'], src: 'WhatsApp' },
-    { t: '11:00', n: 'Kavya Rao', s: '8 F · Cough', tone: 'green', i: 'KR', st: ['Paid ₹400', 'green'], src: 'App' },
-    { t: '11:15', n: 'Walk-in', s: 'New patient', tone: 'gray', i: '+', st: ['Due', 'gray'] },
-    { t: '11:30', n: 'Rohit Joshi', s: '61 M · BP', tone: 'blue', i: 'RJ', st: ['Booked', 'gray'], src: 'WhatsApp' },
-  ];
+  const [sheet, setSheet] = useState(null);   // 'walkin' or someone in the queue
+  const [now, ...rest] = DX.queue, waiting = rest.filter(p => p.here).length, open = DX.replies.filter(r => !r.done), close = () => setSheet(null);
+  const add = (p) => { DX.queue.push(p); close(); nav.toast(`${p.name} is in the queue for ${p.at}`); };
+  const first = (p) => { DX.queue = [p, ...DX.queue.filter(x => x !== p)]; close(); nav.toast(`${dxFirst(p)} is next`); };
   return (
-    <React.Fragment>
-      <MLargeHead greeting="Tue 24 Dec · Nair Family Clinic" title="Dr. Nair" trailing={<MIconBtn icon="bell" ariaLabel="Notifications" />} />
-      <div className="scroll" style={{ padding: '8px 18px 122px' }}>
-        <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
-          {[['6', 'Seen', 'var(--fg-1)'], ['3', 'Waiting', 'var(--fg-1)'], ['2', 'Need you', 'var(--accent-text)']].map(x => (
-            <div key={x[1]} className="card-soft" style={{ flex: 1, textAlign: 'center', padding: '10px 4px' }}>
-              <div className="metric-hero" style={{ fontSize: 24, color: x[2] }}>{x[0]}</div>
-              <p className="muted" style={{ fontSize: 12, margin: '2px 0 0', textTransform: 'uppercase', letterSpacing: '.05em' }}>{x[1]}</p>
-            </div>
-          ))}
-        </div>
-        <MBanner tone="warn" title="2 follow-up replies need you">Fever with vomiting (day 3) and a missed-dose dizziness report.</MBanner>
-        <div style={{ height: 6 }} />
-        <button className="m-btn secondary block" style={{ marginBottom: 12 }} onClick={() => nav.push('dxInbox')}><I name="chat-left-heart" /> Open follow-ups</button>
-        <SectionLabel action="Add walk-in">Queue</SectionLabel>
-        <MList>
-          {q.map(x => { const Row = x.go ? 'button' : 'div'; const at = x.n.lastIndexOf(' ') + 1; return (
-            <Row key={x.n + x.t} className="m-list-row" onClick={x.go ? () => nav.push('dxConsult') : undefined}>
-              <span className="q-time">{x.t}</span>
-              <Avatar tone={x.tone} size={36} radius={11}>{x.i}</Avatar>
-              <div className="meta">
-                <p className="t">{x.n.slice(0, at)}<span style={{ whiteSpace: 'nowrap' }}>{x.n.slice(at)}{x.src && <I name={x.src === 'WhatsApp' ? 'whatsapp' : 'phone'} style={{ color: 'var(--success-fg)', fontSize: 12, marginLeft: 5 }} />}</span></p>
-                <p className="s">{x.s}</p>
-              </div>
-              <MStatus tone={x.st[1]} style={{ flexShrink: 0 }}>{x.st[0]}</MStatus>
-            </Row>
-          ); })}
-        </MList>
+    <>
+      <MLargeHead greeting={`Tue 24 Dec, ${DX.seen} seen, ${waiting} waiting`} title="Dr. Nair" trailing={<MIconBtn icon="person-plus" ariaLabel="Add a walk-in" onClick={() => setSheet('walkin')} />} />
+      <div className="scroll">
+        {now ? <>
+          <Who initials={dxInitials(now.name)} name={now.name} sub={`${now.why}, ${now.at}${now.here ? '' : ', not here yet'}`} />
+          <div className="gap" />
+          <MButton block onClick={() => nav.push('dxConsult', { id: now.id })}>Start the visit</MButton>
+        </> : <StateEmpty icon="calendar4" title="No one is waiting" actionLabel="Add a walk-in" onAction={() => setSheet('walkin')} />}
+        <div className="gap-l" />
+        {open.length > 0 && <Slab><MRow icon="chat-heart" title={open.length > 1 ? `${open.length} replies need you` : '1 reply needs you'} sub={open.map(r => r.short).join(', ')} tone="warn" onClick={() => nav.tab('inbox')} /></Slab>}
+        {rest.length > 0 && <>
+          <SectionLabel>After that</SectionLabel>
+          <Slab>{rest.map(p => <MRow key={p.id} lead={<span className="num muted">{p.at}</span>} title={p.name} sub={p.why} onClick={() => setSheet(p)} />)}</Slab>
+        </>}
       </div>
-    </React.Fragment>
+      {sheet === 'walkin' && <DxWalkIn onAdd={add} onClose={close} />}
+      {sheet && sheet.id && (
+        <BottomSheet title={sheet.name} sub={sheet.why} onClose={close} foot={sheet.here ? <MButton variant="secondary" block onClick={() => first(sheet)}>Take next</MButton> : <MButton variant="quiet" block onClick={close}>Close</MButton>}>
+          <KV rows={[['Time', sheet.at], ['Age', sheet.age || 'Not recorded'], ['Booked on', sheet.from || 'Walked in'], ['Here', sheet.here ? 'Yes, waiting' : 'Not yet'], sheet.fee && ['Fee', sheet.fee]]} />
+        </BottomSheet>
+      )}
+    </>
   );
 }
 
-// ── D2 · Consult with voice capture ──────────────────────────
-function ScreenDxConsult({ nav }) {
-  const bars = [10, 18, 26, 14, 30, 22, 12, 28, 20, 8, 24, 16, 30, 12, 20, 26, 10, 18];
+// ── Consultation: the app listens, the doctor writes ──────────────────
+// Folded groups, one open at a time: [[label, body]]
+function DxFolds({ items }) {
+  const [open, setOpen] = useState(-1);
+  return <Slab>{items.map(([label, body], i) => <details key={label} className="more" open={open === i}><summary onClick={e => { e.preventDefault(); setOpen(open === i ? -1 : i); }}>{label}<I name="chevron-down" className="chev" /></summary>{open === i && <div>{body}</div>}</details>)}</Slab>;
+}
+
+function ScreenDxConsult({ nav, params }) {
+  const [p] = useState(() => dxFind(params)), f = p.file || {}, who = dxFirst(p);
+  const [agreed, setAgreed] = useState(!!f.agreed), [on, setOn] = useState(!!f.agreed), [secs, setSecs] = useState(f.secs || 0);
+  const [note, setNote] = useState(''), [tests, setTests] = useState(f.tests || []);
+  useEffect(() => { if (!on) return; const t = setInterval(() => setSecs(s => s + 1), 1000); return () => clearInterval(t); }, [on]);
+  const flip = (t) => setTests(x => (x.includes(t) ? x.filter(y => y !== t) : [...x, t]));
+  const allow = (yes) => { setAgreed(yes); if (!yes) setOn(false); };   // without a yes nothing is recorded
+  const draft = () => { setOn(false); nav.push('dxRx', { id: p.id, tests, note: note.trim(), heard: secs > 0 }); };
+  const clock = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`, state = on ? 'Listening' : secs ? 'Paused' : 'Not recording';
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Consultation" trailing={<MStatus tone="blue">In consult</MStatus>} />
-      <div className="scroll" style={{ padding: '12px 18px 124px' }}>
-        <div className="card-soft" style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 10 }}>
-          <Avatar tone="purple" size={40} radius={12}>SD</Avatar>
-          <div style={{ flex: 1 }}>
-            <p style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14 }}>Sunita Deshmukh · 52 F</p>
-            <p className="muted" style={{ margin: '2px 0 0', fontSize: 12.5 }}>Last visit 12 Sep · HbA1c 7.4% · BP 138/86</p>
-          </div>
-        </div>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
-          <MStatus tone="red">Allergy: Penicillin</MStatus>
-          <MStatus tone="blue" dot={false}>T2 Diabetes</MStatus>
-          <MStatus tone="blue" dot={false}>Hypertension</MStatus>
-          <MStatus tone="gray" dot={false}>Metformin 500 BD</MStatus>
-          <MStatus tone="gray" dot={false}>Telmisartan 40 OD</MStatus>
-        </div>
-        <div className="card-soft" style={{ textAlign: 'center', padding: '16px 12px', marginBottom: 12 }}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 14 }}><div className="dish mic-dish"><div className="mic-orb"><I name="mic" /></div></div></div>
-          <div className="metric-hero" style={{ fontSize: 22 }}>02:14</div>
-          <div className="wave" style={{ margin: '6px 0' }}>{bars.map((h, i) => <i key={i} style={{ height: h }} />)}</div>
-          <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>Listening · Hindi + English detected</p>
-        </div>
-        <SectionLabel>Live transcript</SectionLabel>
-        <div className="card-soft transcript">
-          <span className="sp" style={{ marginTop: 0 }}>Patient</span>
-          Sugar subah <mark>fasting 148</mark> aa raha hai, aur pairon mein <mark>jhunjhuni</mark> hoti hai.
-          <span className="sp">Doctor</span>
-          HbA1c 7.4 hai. <mark>Metformin 500 ko 1000 mg per day</mark> karte hain, <mark>glimepiride 1 mg subah</mark> shuru karo. Sugar log karna, <mark>2 hafte mein revisit</mark>.
-        </div>
-        <p className="muted" style={{ fontSize: 12, margin: '8px 2px 12px' }}><I name="shield-lock" /> Patient consented to recording at check-in. Audio is deleted once the prescription is signed.</p>
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={p.name} sub={p.age || p.why} />
+      <div className="scroll">
+        {f.allergy ? <MBanner tone="error" title={`Allergic to ${f.allergy}`} /> : <MBanner tone="warn" title="Allergies not recorded">Ask before you prescribe.</MBanner>}
+        <div className="gap" />
+        <Dial size={216} value={secs % 60} max={60} onClick={agreed ? () => setOn(!on) : undefined} label={agreed ? `${state}, ${clock}. ${on ? 'Pause' : 'Start'}` : 'Not recording'}>
+          <span className="n num">{clock}</span><span className="s">{state}</span>{agreed && <span className="go">{on ? 'Pause' : 'Start'}</span>}
+        </Dial>
+        <div className="gap" />
+        {f.agreed ? <p className="center small muted">{who} agreed to recording at check-in.<br />Audio is deleted once you sign.</p>
+          : <MCheck on={agreed} onChange={allow} label={`${who} agrees to recording`} note="Ask first. Audio is deleted once you sign." />}
+        <div className="gap" />
+        <DxFolds items={[
+          ['Notes', <div className="stack">
+            {f.talk ? f.talk.map(([w, t]) => <p key={w}><span className="strong">{w}:</span> {t}</p>) : <p>Nothing heard yet.</p>}
+            <MField label="Your own note" placeholder="Type what you did not say" multiline rows={2} value={note} onChange={e => setNote(e.target.value)} />
+          </div>],
+          ['Vitals and history', f.facts ? <KV rows={f.facts} /> : <p>Nothing recorded yet.</p>],
+          [tests.length ? `Orders, ${tests.length}` : 'Orders', DX_TESTS.map(t => <MRow key={t} square picked={tests.includes(t)} title={t} onClick={() => flip(t)} />)],
+        ]} />
       </div>
-      <div className="sticky-cta"><MButton variant="primary" block icon="stop" onClick={() => nav.push('dxRx')}>Stop &amp; draft prescription</MButton></div>
-    </React.Fragment>
+      <Foot><MButton block onClick={draft}>{on ? 'Stop and draft prescription' : 'Draft prescription'}</MButton></Foot>
+    </>
   );
 }
 
-// ── D3 · Prescription review ─────────────────────────────────
-function ScreenDxRx({ nav }) {
-  const lines = [
-    { n: 'Metformin 1000 mg/day', d: '500 mg · 1-0-1 · after food · 30 days', tone: 'purple', heard: '“Metformin 500 ko 1000 mg per day”', flag: 'Dose changed from last Rx (500 mg/day). Confirm.' },
-    { n: 'Glimepiride 1 mg', d: '1 tab · morning before breakfast · 30 days', tone: 'amber', heard: '“glimepiride 1 mg subah shuru karo”', tag: 'New' },
-    { n: 'Telmisartan 40 mg', d: '1 tab · morning · continue', tone: 'blue', heard: 'carried over from last Rx', tag: 'Continue' },
-  ];
+// ── Prescription: is every line right? Then the doctor signs ──────────
+// Only names can be compared here, so the page says what is not checked
+const DX_ALLERGY = { penicillin: /cillin|augmentin|amoxyclav|co-amoxiclav/i };
+
+function DxMedSheet({ med, allergy, who, onSave, onRemove, onClose }) {
+  const [f, setF] = useState(med || { name: '', when: '', days: '' }), [err, setErr] = useState({});
+  const field = (k, label, placeholder) => <MField label={label} placeholder={placeholder} value={f[k]} error={err[k]} onChange={e => { setF({ ...f, [k]: e.target.value }); setErr({}); }} />;
+  const save = () => {
+    const e = {};
+    if (!/\d/.test(f.name)) e.name = 'Enter the name and the strength';
+    if (allergy && DX_ALLERGY[allergy].test(f.name)) e.name = `This is a ${allergy}. ${who} is allergic to it`;
+    if (!f.when.trim()) e.when = 'Enter how much and when';
+    if (!f.days.trim()) e.days = 'Enter for how long';
+    setErr(e); if (!Object.keys(e).length) onSave({ ...f, ok: true });
+  };
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Review prescription" trailing={<MIconBtn icon="pencil" ariaLabel="Edit" />} />
-      <div className="scroll" style={{ padding: '12px 18px 144px' }}>
-        <MBanner tone="info" title="Draft from your dictation">Only drugs you said are listed. Nothing is added by AI. Check each line, then sign.</MBanner>
-        <div style={{ height: 10 }} />
-        <SectionLabel>Diagnosis</SectionLabel>
-        <div style={{ display: 'flex', gap: 6, marginBottom: 12, flexWrap: 'wrap' }}>
-          <MChip active>Type 2 diabetes, uncontrolled</MChip><MChip tonal>Hypertension</MChip><MChip tonal>Peripheral neuropathy?</MChip>
-        </div>
-        <SectionLabel>Medicines</SectionLabel>
-        <div className="card-soft" style={{ padding: 0, overflow: 'hidden', marginBottom: 12 }}>
-          {lines.map(l => (
-            <div key={l.n} className={`rx-line ${l.flag ? 'flag' : ''}`}>
-              <span className={`ico tone-${l.tone}`} style={{ width: 32, height: 32, borderRadius: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><I name="capsule" /></span>
-              <div style={{ flex: 1 }}>
-                <p className="n">{l.n} {l.tag && <MStatus tone={l.tag === 'New' ? 'green' : 'gray'} dot={false} style={{ marginLeft: 4 }}>{l.tag}</MStatus>}</p>
-                <p className="d">{l.d}</p>
-                <p className="heard"><I name="mic" /> {l.heard}</p>
-                {l.flag && <p style={{ fontSize: 12.5, color: 'var(--warn-fg)', margin: '4px 0 0', fontWeight: 600 }}><I name="exclamation-triangle" /> {l.flag}</p>}
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="kv"><span className="k">Allergy check</span><span className="v" style={{ color: 'var(--success-fg)' }}><I name="check-circle" /> No conflict with Penicillin</span></div>
-        <div className="kv"><span className="k">Tests</span><span className="v">HbA1c · Lipid profile (3 mo)</span></div>
-        <div className="kv"><span className="k">Advice</span><span className="v">Log fasting sugar daily</span></div>
-        <div className="kv"><span className="k">Revisit</span><span className="v">In 14 days · auto-nudges on</span></div>
+    <BottomSheet title={med ? med.name : 'Add a medicine'} sub={!med ? undefined : med.said ? `You said “${med.said}”` : med.typed ? 'You typed this' : 'From the last prescription'} onClose={onClose}
+      foot={<div className="stack s"><MButton block onClick={save}>{!med ? 'Add medicine' : med.change && !med.ok ? 'Confirm this dose' : 'Save'}</MButton>{med && <MButton variant="quiet" red block onClick={onRemove}>Remove</MButton>}</div>}>
+      <div className="fields">
+        {med && med.change && <MBanner tone="warn" title={med.change}>The dose is not the same as last time.</MBanner>}
+        {field('name', 'Medicine and strength', 'Such as Metformin 500 mg')}
+        {field('when', 'How much and when', 'Such as 1 tablet at night')}
+        {field('days', 'For how long', 'Such as 30 days')}
       </div>
-      <div className="sticky-cta">
-        <MButton variant="primary" block icon="patch-check" onClick={() => nav.toast('Signed and sent', 'check-circle', { label: 'See it as Sunita', go: ['pxVisit', {}] })}>Approve &amp; sign</MButton>
-        <p className="muted" style={{ fontSize: 12, textAlign: 'center', margin: '6px 0 0' }}>Reg. No. MMC-2011/XXXX (sample) · e-prescription to patient</p>
-      </div>
-    </React.Fragment>
+    </BottomSheet>
   );
 }
 
-// ── D4 · Follow-up inbox (AI-triaged) ────────────────────────
-function ScreenDxInbox({ nav }) {
-  const [view, setView] = React.useState('Needs you · 2');
+// Everything else on the prescription: diagnosis, tests, advice, the next visit
+const DX_PART = { dx: ['Diagnosis', 'Another diagnosis'], tests: ['Tests', 'Another test'], advice: ['Advice', 'What should they do?'], back: ['Next visit'] };
+function DxPartSheet({ part, rx, set, offer, onClose }) {
+  const [text, setText] = useState(part === 'advice' ? rx.advice : ''), [title, label] = DX_PART[part], list = Array.isArray(rx[part]);
+  const flip = (v) => set({ [part]: rx[part].includes(v) ? rx[part].filter(x => x !== v) : [...rx[part], v] });
+  const done = () => { const t = text.trim(); if (part === 'advice') set({ advice: t }); else if (list && t && !rx[part].includes(t)) set({ [part]: [...rx[part], t] }); onClose(); };
   return (
-    <React.Fragment>
-      <MLargeHead greeting="AI-sorted, you decide" title="Follow-ups" />
-      <div className="scroll" style={{ padding: '8px 18px 122px' }}>
-        <MSeg options={['Needs you · 2', 'Routine · 11', 'Done']} value={view} onChange={setView} />
-        <div style={{ height: 12 }} />
-        {view.startsWith('Needs') && <React.Fragment>
-        <div className="tri red">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Avatar tone="amber" size={34} radius={10}>AM</Avatar>
-            <div style={{ flex: 1 }}>
-              <p style={{ margin: 0, fontWeight: 700, fontSize: 13.5 }}>Arjun Mehta</p>
-              <p className="muted" style={{ margin: 0, fontSize: 12 }}>34 M · day 3 · 12 min ago</p>
-            </div>
-            <MStatus tone="red" style={{ flexShrink: 0 }}>Red flag?</MStatus>
-          </div>
-          <div className="reply-bubble">“Bukhar abhi bhi 102 hai, do baar ulti hui.”<small>Translated: Fever still 102°F, vomited twice.</small></div>
-          <p style={{ fontSize: 12.5, margin: '0 0 8px', color: 'var(--fg-2)' }}><I name="stars" /> Flagged: fever not settling + vomiting after 3 days. Rx: Paracetamol, ORS.</p>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-            <MButton variant="primary" icon="telephone" style={{ flexShrink: 0, paddingInline: 13 }} onClick={() => nav.toast('Calling patient…', 'telephone')}>Call</MButton>
-            <MButton variant="secondary" icon="calendar-plus" style={{ flex: 1, minWidth: 0, paddingInline: 8, whiteSpace: 'nowrap' }} onClick={() => nav.toast('Visit offered for today', 'calendar-check')}>Offer visit today</MButton>
-            <MIconBtn icon="chat-text" ariaLabel="Open the chat" onClick={() => nav.push('waFollow')} style={{ flexShrink: 0 }} />
-          </div>
-        </div>
-        <div className="tri amber">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Avatar tone="purple" size={34} radius={10}>SD</Avatar>
-            <div style={{ flex: 1 }}>
-              <p style={{ margin: 0, fontWeight: 700, fontSize: 13.5 }}>Sunita Deshmukh</p>
-              <p className="muted" style={{ margin: 0, fontSize: 12 }}>52 F · day 3 · 1 h ago</p>
-            </div>
-            <MStatus tone="amber">Review</MStatus>
-          </div>
-          <div className="reply-bubble">“Chakkar aaya subah, nashta nahi kiya tha.”<small>Translated: Felt dizzy this morning, had skipped breakfast.</small></div>
-          <p style={{ fontSize: 12.5, margin: '0 0 8px', color: 'var(--fg-2)' }}><I name="stars" /> New drug started 3 days ago (Glimepiride). Dizziness reported.</p>
-          <div style={{ display: 'flex', gap: 6 }}>
-            <MButton variant="secondary" icon="telephone">Call</MButton>
-            <MButton variant="secondary" icon="send">Send my advice</MButton>
-          </div>
-        </div>
-        </React.Fragment>}
-        {view === 'Done' ? <p className="muted center" style={{ padding: 30 }}>Nothing marked done yet.</p> : <MList>
-          <MRow icon="check2-all" iconTone="green" title="9 patients on track" sub="Took medicines as planned" trailing="Review" />
-          <MRow icon="arrow-repeat" iconTone="blue" title="2 refill requests" sub="Telmisartan · Atorvastatin" trailing="Approve" />
-        </MList>}
-        <p className="muted" style={{ fontSize: 12, margin: '10px 2px 0' }}>AI only sorts and translates replies. It never sends medical advice by itself.</p>
+    <BottomSheet title={title} onClose={onClose} foot={<MButton block onClick={done}>Done</MButton>}>
+      <div className="stack">
+        {list && [...new Set([...offer, ...rx[part]])].map(v => <MRow key={v} square picked={rx[part].includes(v)} title={v} onClick={() => flip(v)} />)}
+        {part !== 'back' && <MField label={label} value={text} multiline={!list} onChange={e => setText(e.target.value)} />}
+        {part === 'back' && <>
+          <MSeg label="Next visit" options={[{ value: 0, label: 'None' }, { value: 7, label: '7 days' }, { value: 14, label: '14 days' }, { value: 30, label: '30 days' }]} value={rx.back} onChange={(back) => set({ back })} />
+          {rx.back > 0 && <MRow title="Remind the patient" end={<MSwitch label="Remind the patient" on={rx.nudge} onChange={(nudge) => set({ nudge })} />} />}
+        </>}
       </div>
-    </React.Fragment>
+    </BottomSheet>
   );
 }
 
-// ── WhatsApp (illustrative) ──────────────────────────────────
-function WaShell({ title, sub, children }) {
-  const nav = useNav();
+function ScreenDxRx({ nav, params }) {
+  const [p] = useState(() => dxFind(params)), f = p.file || {}, who = dxFirst(p), given = params || {};
+  const [rx, setRx] = useState({ meds: f.meds || [], dx: f.dx || [], tests: given.tests || f.tests || [], advice: [f.advice, given.note].filter(Boolean).join('. '), back: f.back || 0, nudge: true });
+  const [sheet, setSheet] = useState(null), [signed, setSigned] = useState(false), sent = useRef(false);
+  const set = (patch) => setRx(x => ({ ...x, ...patch })), close = () => setSheet(null);
+  const check = rx.meds.find(m => m.change && !m.ok), empty = !rx.meds.length && !rx.tests.length && !rx.advice;
+  const save = (m) => { set({ meds: m.id ? rx.meds.map(x => (x.id === m.id ? m : x)) : [...rx.meds, { ...m, id: Date.now(), typed: true }] }); close(); };
+  const remove = (m) => { set({ meds: rx.meds.filter(x => x !== m) }); close(); nav.toast(`${m.name} removed`); };
+  const sign = () => {   // once only, and never while offline
+    if (check || empty || sent.current || dxOffline(nav, 'Nothing was signed or sent')) return;
+    sent.current = true;
+    if (DX.queue.includes(p)) { DX.queue = DX.queue.filter(x => x !== p); DX.past.push(p); DX.seen += 1; }
+    setSheet(null); setSigned(true);
+  };
+  if (signed) {
+    return (
+      <>
+        <div className="scroll"><Moment obj="report" title="Signed and sent"><p>{who} can open the prescription now.{(given.heard ?? f.agreed) && ' The recording is deleted.'}</p></Moment></div>
+        <Foot>
+          <MButton block onClick={() => nav.tab('today')}>{DX.queue.length ? 'Next patient' : 'Back to today'}</MButton>
+          {p.file && <MButton variant="quiet" block onClick={() => nav.push('pxVisit')}>See it as {who}</MButton>}
+        </Foot>
+      </>
+    );
+  }
+  const many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const part = (key, title, sub, none) => <MRow title={title || none} sub={title ? sub : undefined} onClick={() => setSheet(key)} />;
   return (
-    <div className="wa">
-      <div className="wa-top">
-        <button className="m-iconbtn ghost" style={{ color: 'var(--on)', outlineColor: 'var(--on)' }} aria-label="Back" onClick={() => nav.pop()}><I name="chevron-left" /></button>
-        <Avatar tone="green" size={36} radius={18}>NC</Avatar>
-        <div style={{ flex: 1 }}>
-          <p className="t">{title} <I name="patch-check" style={{ color: 'var(--on)', fontSize: 12 }} /></p>
-          <p className="s">{sub}</p>
-        </div>
-        <I name="telephone" /><I name="three-dots-vertical" />
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Prescription" sub={p.name} />
+      <div className="scroll">
+        <h2 className="say">{check ? '1 dose changed, please confirm' : empty ? 'Nothing is written yet' : 'Ready for you to sign'}</h2>
+        <p className="muted">{f.meds ? 'Drafted by AI only from your words and the last prescription. Check each line.' : 'Add what you prescribe. AI adds nothing.'}</p>
+        <SectionLabel action="Add" onAction={() => setSheet('add')}>Medicines</SectionLabel>
+        {rx.meds.length > 0 && <Slab>
+          {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={<>{m.when}, {m.days.replace(' ', '\u00a0')}{m === check && <span className="s warn">{m.change}</span>}</>} onClick={() => setSheet(m)} />)}
+        </Slab>}
+        <div className="gap" />
+        {f.allergy ? <MBanner icon="shield-check" title={`No ${f.allergy} by name`}>{who} is allergic to it. Brand names and clashes between medicines are not checked.</MBanner>
+          : <MBanner tone="warn" title="Allergies not recorded">Ask before you sign. Clashes between medicines are not checked.</MBanner>}
+        <SectionLabel>Also on it</SectionLabel>
+        <Slab>
+          {part('dx', rx.dx.join(', '), 'Diagnosis', 'Add a diagnosis')}
+          {part('tests', rx.tests.join(', '), p.file ? 'Tests, in 3 months' : 'Tests', 'Add a test')}
+          {part('advice', rx.advice, 'Advice', 'Add advice')}
+          {part('back', rx.back && `Next visit in ${rx.back} days`, rx.nudge ? 'Reminders on' : 'Reminders off', 'Add the next visit')}
+        </Slab>
       </div>
-      <div className="wa-body">{children}</div>
-      <div className="wa-input"><span>Message</span><I name="mic" style={{ color: 'var(--action-text)', fontSize: 20 }} /></div>
+      <Foot>
+        {check ? <MButton block onClick={() => setSheet(check)}>Check {check.name.split(' ')[0]}</MButton> : <MButton block disabled={empty} onClick={() => setSheet('sign')}>Sign</MButton>}
+      </Foot>
+      {sheet === 'sign' && (
+        <BottomSheet title={`Sign for ${p.name}?`} sub={`${many(rx.meds.length, 'medicine')}, ${many(rx.tests.length, 'test')}. It goes to ${who === 'The patient' ? 'the patient' : who} as soon as you sign.`} onClose={close}
+          foot={<div className="stack s"><MButton block onClick={sign}>Sign and send</MButton><MButton variant="quiet" block onClick={close}>Not yet</MButton></div>}>
+          {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={`${m.when}, ${m.days.replace(' ', '\u00a0')}`} />)}
+          <p className="small muted gap-t">Dr. Meera Nair, reg. no. MMC-2011/XXXX (sample)</p>
+        </BottomSheet>
+      )}
+      {sheet && (sheet === 'add' || sheet.id) && <DxMedSheet med={sheet.id ? sheet : null} allergy={f.allergy} who={who} onSave={save} onRemove={() => remove(sheet)} onClose={close} />}
+      {DX_PART[sheet] && <DxPartSheet part={sheet} rx={rx} set={set} offer={sheet === 'tests' ? DX_TESTS : (sheet === 'dx' && f.maybe) || []} onClose={close} />}
+    </>
+  );
+}
+
+// ── Follow-ups: which reply needs the doctor first? ───────────────────
+// A reply stays in the list until the doctor marks it done. Offering a visit or calling is not the end of it
+function DxReply({ r, nav, act }) {
+  const who = r.name.split(' ')[0], chat = () => nav.push('waFollow', { id: r.id });
+  const call = () => { dxCall(nav, r.name); act(r, { did: 'You called just now', called: true }); }, done = () => { if (Date.now() - r.last > 900) act(r, { done: true }); };   // a double tap on the button before must not close it
+  const offer = () => { if (dxOffline(nav, 'Nothing was sent')) return; act(r, { did: 'Visit offered for today, no answer yet', offered: true }); nav.toast('Visit offered for today, 12:30 PM', 'calendar4'); };
+  const more = r.red ? !r.offered && ['Offer a visit today', offer] : !r.wrote && ['Send my advice', chat];
+  // the filled button is the next step: call first, and only after a call mark it as done
+  const [second, go] = r.did && !r.called ? ['Mark as done', done] : more || ['Call again', call];
+  return (
+    <div className="stack">
+      <p>“{r.said}”</p>
+      <p className="small muted">{r.why}</p>
+      {r.did && <MStatus tone="">{r.did}</MStatus>}
+      <div className="btns">
+        {r.called ? <MButton onClick={done}>Mark as done</MButton> : <MButton icon="telephone" onClick={call}>Call {who}</MButton>}
+        <MIconBtn icon="chat-text" ariaLabel={`Write to ${who}`} onClick={chat} />
+      </div>
+      <MButton variant="secondary" block onClick={go}>{second}</MButton>
     </div>
   );
 }
 
-function ScreenWaBook() {
+function ScreenDxInbox({ nav }) {
+  const [view, setView] = useState('needs'), [sheet, setSheet] = useState(null), [, redraw] = useState(0), [pick, setPick] = useState([]);
+  const open = DX.replies.filter(r => !r.done), [top, ...rest] = open, R = DX.routine, close = () => setSheet(null);
+  const finish = (title, sub) => { DX.finished.unshift({ title, sub }); close(); };
+  const act = (r, patch) => {
+    Object.assign(r, patch, { last: Date.now() }); redraw(n => n + 1);
+    if (!r.done) return;
+    CLINIC_TABS.find(t => t.key === 'inbox').badge = DX.replies.filter(x => !x.done).length;
+    finish(r.name, r.did); nav.toast(`${r.name} is done`);
+  };
+  const read = () => { finish(`${R.onTrack} patients on track`, 'Marked as read'); nav.toast(`${R.onTrack} marked as read`); R.onTrack = 0; };
+  const approve = () => {
+    if (dxOffline(nav, 'Nothing was approved')) return;
+    R.refills = R.refills.filter(m => !pick.includes(m)); finish(pick.join(', '), 'Refill approved'); nav.toast(pick.length > 1 ? `${pick.length} refills approved` : 'Refill approved');
+  };
+  const rows = R.onTrack + R.refills.length;
   return (
-    <WaShell title="Nair Family Clinic" sub="Business account">
-      <div className="wa-day">Today</div>
-      <div className="wa-b out">Hi, doctor se milna hai. Sugar check-up.<span className="tm">5:02 pm</span></div>
-      <div className="wa-b in">Namaste Sunita 👋 Dr. Nair ke saath visit book karein? Open slots:<span className="tm">5:02 pm</span></div>
-      <div className="wa-btns"><button type="button" className="wa-btn">Tue 24 · 10:30 am</button><button type="button" className="wa-btn">Tue 24 · 5:30 pm</button></div>
-      <div className="wa-b out">Tue 24 · 10:30 am<span className="tm">5:03 pm</span></div>
-      <div className="wa-b in"><b>Booked ✔</b><br />Dr. Meera Nair · Tue 24 Dec, 10:30 am<br />Fee ₹400<span className="tm">5:03 pm</span></div>
-      <div className="wa-btns"><button type="button" className="wa-btn">Pay ₹400 with UPI</button></div>
-      <div className="wa-b in">Share your records with the clinic for this visit? You can withdraw anytime.<span className="tm">5:03 pm</span></div>
-      <div className="wa-btns"><button type="button" className="wa-btn">Yes, share</button><button type="button" className="wa-btn">Not now</button></div>
-    </WaShell>
+    <>
+      <MLargeHead title="Follow-ups" />
+      <div className="scroll">
+        <MSeg label="Show" value={view} onChange={setView} options={[{ value: 'needs', label: `Needs you ${open.length || ''}` }, { value: 'routine', label: `Routine ${rows || ''}` }, { value: 'done', label: 'Done' }]} />
+        <div className="gap-l" />
+        {view === 'needs' && (top ? <>
+          <MStatus tone={top.red ? 'red' : 'amber'}>{top.red ? 'Possible red flag' : 'Please review'}</MStatus>
+          <h2 className="say">{top.en}</h2>
+          <p className="muted">{top.name}, {top.who}</p>
+          <div className="gap" />
+          <DxReply r={top} nav={nav} act={act} />
+          {rest.length > 0 && <><SectionLabel>Then</SectionLabel><Slab>{rest.map(r => <MRow key={r.id} lead={<Avatar>{dxInitials(r.name)}</Avatar>} title={r.name} sub={r.en} tone="warn" onClick={() => setSheet(r)} />)}</Slab></>}
+          <p className="small muted gap-t">AI only sorts and translates. It never sends medical advice by itself.</p>
+        </> : <StateEmpty icon="chat-heart" title="No reply needs you" actionLabel="See routine replies" onAction={() => setView('routine')}>AI sorts these and can miss one.</StateEmpty>)}
+        {view === 'routine' && (rows ? <Slab>
+          {R.onTrack > 0 && <MRow icon="check2-all" title={`${R.onTrack} on track`} sub="Took medicines as planned" onClick={() => setSheet('track')} />}
+          {R.refills.length > 0 && <MRow icon="arrow-repeat" title={R.refills.length > 1 ? `${R.refills.length} refill requests` : '1 refill request'} sub={R.refills.join(', ')} onClick={() => { setPick([]); setSheet('refills'); }} />}
+        </Slab> : <StateEmpty icon="inbox" title="No routine replies" />)}
+        {view === 'done' && (DX.finished.length ? <Slab>{DX.finished.map((d, i) => <MRow key={i} title={d.title} sub={d.sub} />)}</Slab> : <StateEmpty icon="check2-circle" title="Nothing is done yet">A reply moves here once you mark it as done.</StateEmpty>)}
+      </div>
+      {sheet && sheet.id && <BottomSheet title={sheet.en} sub={`${sheet.name}, ${sheet.who}`} onClose={close}><DxReply r={sheet} nav={nav} act={act} /></BottomSheet>}
+      {sheet === 'track' && <BottomSheet title={`${R.onTrack} patients on track`} sub="They took their medicines as planned. AI sorted these, so it can be wrong." onClose={close} foot={<div className="stack s"><MButton block onClick={read}>Mark all as read</MButton><MButton variant="quiet" block onClick={close}>Not yet</MButton></div>} />}
+      {sheet === 'refills' && (
+        <BottomSheet title="Refill requests" sub="Check the dose and the last visit first." onClose={close} foot={<MButton block disabled={!pick.length} onClick={approve}>{pick.length > 1 ? `Approve ${pick.length} refills` : 'Approve refill'}</MButton>}>
+          {R.refills.map(m => <MRow key={m} square picked={pick.includes(m)} title={m} onClick={() => setPick(pick.includes(m) ? pick.filter(x => x !== m) : [...pick, m])} />)}
+        </BottomSheet>
+      )}
+    </>
   );
 }
 
-function ScreenWaFollow() {
+// ── WhatsApp, drawn with our own parts ────────────────────────────────
+// log: { from: patient | clinic | doctor, t, at, ask: [button …] }. `mine` says whose phone this is
+function WaChat({ title, sub, day, log, mine, onAnswer, onSend, onCall, nav }) {
+  const [draft, setDraft] = useState(''), page = useRef(null), box = useRef(null);
+  useEffect(() => { if (page.current) page.current.scrollTop = page.current.scrollHeight; }, [log.length]);
+  const send = () => { const t = draft.trim(); if (!t || dxOffline(nav, 'Nothing was sent')) return; setDraft(''); onSend(t); box.current.focus(); };
   return (
-    <WaShell title="Nair Family Clinic" sub="Business account">
-      <div className="wa-day">Day 3 after visit</div>
-      <div className="wa-b in">Namaste Arjun, Dr. Nair ne poocha hai: bukhar ab kaisa hai?<span className="tm">9:00 am</span></div>
-      <div className="wa-btns"><button type="button" className="wa-btn">Behtar hai</button><button type="button" className="wa-btn">Waisa hi hai</button><button type="button" className="wa-btn">Zyada hai / aur takleef</button></div>
-      <div className="wa-b out">Zyada hai<span className="tm">9:12 am</span></div>
-      <div className="wa-b out">Bukhar abhi bhi 102 hai, do baar ulti hui.<span className="tm">9:12 am</span></div>
-      <div className="wa-b in">Aapka jawab Dr. Nair ko bhej diya hai.<br /><br />⚠ Agar saans lene mein takleef, behoshi ya bahut kamzori ho to <b>112</b> par call karein.<span className="tm">9:12 am</span></div>
-      <div className="wa-b in"><b>Dr. Nair:</b> Arjun, kya aap aaj 12:30 par aa sakte hain?<span className="tm">9:20 am</span></div>
-      <div className="wa-btns"><button type="button" className="wa-btn">Haan, 12:30 theek hai</button><button type="button" className="wa-btn">Doosra time</button></div>
-    </WaShell>
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={title} sub={sub} trailing={<MIconBtn icon="telephone" ariaLabel={`Call ${title}`} onClick={onCall} />} />
+      <div className="scroll" ref={page}>
+        <div className="talk" role="log" aria-label={`WhatsApp chat with ${title}`}>
+          <p className="when">{day}</p>
+          {log.map((m, i) => (
+            <React.Fragment key={i}>
+              <div className={`bubble ${mine.includes(m.from) ? 'me' : ''}`}>{m.from === 'doctor' && <b>Dr. Nair: </b>}{m.t}<small>{m.at}</small></div>
+              {m.ask && <Slab label="Answers">{m.ask.map(a => <MRow key={a} title={<span className="act-text">{a}</span>} chev={false} onClick={() => onAnswer(a, i)} />)}</Slab>}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+      <div className="talk-bar">
+        <MField ariaLabel="Message" placeholder="Message" innerRef={box} value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => e.key === 'Enter' && send()} />
+        <MIconBtn icon="send" variant="solid" ariaLabel="Send" disabled={!draft.trim()} onClick={send} />
+      </div>
+    </>
   );
 }
-
-// ── Patient app additions ────────────────────────────────────
-function LiveSwitch({ start, label }) {
-  const [on, setOn] = React.useState(!!start);
-  return <MSwitch on={on} onChange={setOn} label={label} />;
+// The chat so far. `say` adds lines now, `later` adds them after a moment and forgets them if the page closes
+function useWaLog(start) {
+  const [log, setLog] = useState(start), timers = useRef([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  const say = (...lines) => setLog(l => [...l, ...lines]);
+  const later = (ms, ...lines) => timers.current.push(setTimeout(() => say(...lines), ms));
+  const used = (i) => setLog(l => l.map((m, j) => (j === i ? { ...m, ask: undefined } : m)));   // a button works once
+  return { log, say, later, used };
 }
+
+const WA_SENT = <>Aapka jawab Dr. Nair ko bhej diya hai.<br /><br /><I name="exclamation-triangle" /> Agar saans lene mein takleef, behoshi ya bahut kamzori ho to <b>112</b> par call karein.</>;
+const WA_OFFER = 'Arjun, kya aap aaj 12:30 par aa sakte hain?';
+
+function ScreenWaBook({ nav }) {
+  const PAY = 'Pay ₹400 with UPI', at = '5:03 PM';
+  const { log, say, later, used } = useWaLog([
+    { from: 'patient', t: 'Hi, doctor se milna hai. Sugar check-up.', at: '5:02 PM' },
+    { from: 'clinic', t: 'Namaste Sunita. Dr. Nair ke saath visit book karein? Open slots:', at: '5:02 PM', ask: ['Tue 24, 10:30 AM', 'Tue 24, 5:30 PM'] },
+  ]);
+  const answer = (a, i) => {
+    if (a === PAY) { nav.toast('Demo only. This would open your UPI app', 'upi'); return; }
+    if (dxOffline(nav, 'Nothing was sent')) return;
+    used(i); say({ from: 'patient', t: a, at });
+    if (a === 'Yes, share') later(700, { from: 'clinic', t: 'Shared with the clinic for this visit. You can withdraw anytime.', at });
+    else if (a === 'Not now') later(700, { from: 'clinic', t: 'Nothing was shared.', at });
+    else later(700,
+      { from: 'clinic', t: <><b>Booked</b><br />Dr. Meera Nair<br />{a.replace('24', '24 Dec')}<br />Fee ₹400</>, at, ask: [PAY] },
+      { from: 'clinic', t: 'Share your records with the clinic for this visit? You can withdraw anytime.', at, ask: ['Yes, share', 'Not now'] });
+  };
+  return <WaChat nav={nav} title="Nair Family Clinic" sub="Business account" day="Today" log={log} mine={['patient']} onAnswer={answer} onSend={t => say({ from: 'patient', t, at })} onCall={() => dxCall(nav, 'the clinic')} />;
+}
+
+// From the inbox (params.id) the doctor reads the same chat from the other side and can write back
+function ScreenWaFollow({ nav, params }) {
+  const [r] = useState(() => DX.replies.find(x => x.id === (params && params.id)));
+  const ask = { from: 'clinic', t: 'Namaste Arjun, Dr. Nair ne poocha hai: bukhar ab kaisa hai?', at: '9:00 AM' }, worse = ['Zyada hai', 'Bukhar abhi bhi 102 hai, do baar ulti hui.'].map(t => ({ from: 'patient', t, at: '9:12 AM' }));
+  const sent = { from: 'clinic', t: WA_SENT, at: '9:12 AM' }, offer = { from: 'doctor', t: WA_OFFER, at: '9:20 AM' };
+  const { log, say, later, used } = useWaLog(() => (!r ? [{ ...ask, ask: ['Behtar hai', 'Waisa hi hai', 'Zyada hai / aur takleef'] }]
+    : r.red ? [ask, ...worse, sent, ...(r.offered ? [offer] : []), ...(r.wrote || [])] : [{ from: 'patient', t: r.said, at: r.who.split(', ')[2] }, ...(r.wrote || [])]));
+  const answer = (a, i) => {
+    if (dxOffline(nav, 'Nothing was sent')) return;
+    used(i);
+    if (/^Zyada/.test(a)) { say(...worse); later(700, sent); later(2200, { ...offer, ask: ['Haan, 12:30 theek hai', 'Doosra time'] }); return; }
+    say({ from: 'patient', t: a, at: i ? '9:21 AM' : '9:12 AM' });
+    later(700, !i ? sent : { from: 'clinic', t: /^Haan/.test(a) ? <><b>Booked</b><br />Dr. Meera Nair, aaj 12:30 PM</> : 'Kaunsa time theek rahega? Yahan likhein.', at: '9:21 AM' });
+  };
+  const write = (t) => {
+    if (!r) { say({ from: 'patient', t, at: '9:21 AM' }); later(700, { ...sent, at: '9:21 AM' }); return; }
+    const line = { from: 'doctor', t, at: '1:05 PM' }; r.wrote = [...(r.wrote || []), line]; Object.assign(r, { did: 'You wrote just now', last: Date.now() }); say(line);
+  };
+  return <WaChat nav={nav} title={r ? r.name : 'Nair Family Clinic'} sub={r ? 'On WhatsApp' : 'Business account'} day="Day 3 after visit" log={log} mine={r ? ['clinic', 'doctor'] : ['patient']} onAnswer={answer} onSend={write} onCall={() => dxCall(nav, r ? r.name : 'the clinic')} />;
+}
+
+// ── After the visit: what do I take, and when do I go back? ───────────
+const PX_DOSES = [
+  ['Glimepiride 1 mg', 'Morning, before breakfast', 'सुबह, नाश्ते से पहले'],
+  ['Metformin 500 mg', 'Morning, after food', 'सुबह, खाने के बाद'],
+  ['Telmisartan 40 mg', 'Morning', 'सुबह'],
+  ['Metformin 500 mg', 'Night, after food', 'रात, खाने के बाद'],
+];
 
 function ScreenPxVisit({ nav }) {
-  const meds = [
-    ['sunrise', 'Morning · after food', 'Metformin 500 mg', '+ Glimepiride 1 mg (before breakfast)', 'amber'],
-    ['moon-stars', 'Night · after food', 'Metformin 500 mg', '', 'purple'],
-    ['sunrise', 'Morning', 'Telmisartan 40 mg', 'Continue', 'blue'],
-  ];
+  const { lang, setTweak, tr } = useAbha(), [sheet, setSheet] = useState(null), [remind, setRemind] = useState(() => PX_DOSES.map(() => true));
+  const on = remind.filter(Boolean).length, close = () => setSheet(null);
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Visit summary" trailing={<MChip tonal>हिं</MChip>} />
-      <div className="scroll" >
-        <div className="card-soft" style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 12 }}>
-          <Avatar tone="blue" size={40} radius={12}>MN</Avatar>
-          <div style={{ flex: 1 }}>
-            <p style={{ margin: 0, fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14 }}>Dr. Meera Nair</p>
-            <p className="muted" style={{ margin: '2px 0 0', fontSize: 12.5 }}>Nair Family Clinic · Tue 24 Dec</p>
-          </div>
-          <MStatus tone="green">Signed</MStatus>
-        </div>
-        <SectionLabel>Your plan</SectionLabel>
-        <MList style={{ marginBottom: 12 }}>
-          {meds.map(m => <MRow key={m[1]} icon={m[0]} iconTone={m[4]} title={m[2]} sub={m[3] ? `${m[1]} · ${m[3]}` : m[1]} chev={false} right={<LiveSwitch start label={`Remind me: ${m[2]}, ${m[1]}`} />} />)}
-        </MList>
-        <SectionLabel>Next steps</SectionLabel>
-        <MList style={{ marginBottom: 12 }}>
-          <MRow icon="calendar-check" iconTone="purple" title="Revisit · Tue 7 Jan, 10:30 am" sub="Booked for you" />
-          <MRow icon="clipboard2-pulse" iconTone="blue" title="HbA1c and lipid test" sub="In 3 months · lab of your choice" />
-          <MRow icon="droplet" iconTone="red" title="Log fasting sugar daily" sub="Doctor will see your readings" />
-        </MList>
-        <MBanner tone="info" title="Check-ins on">We will ask how you feel on day 3. Your replies go to Dr. Nair.</MBanner>
-        <div style={{ height: 10 }} />
-        <MButton variant="secondary" block icon="download">Download prescription (PDF)</MButton>
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Your visit', 'आपकी विज़िट')} sub={tr('Dr. Meera Nair, 24 Dec', 'डॉ. मीरा नायर, 24 दिसंबर')} trailing={<LangToggle lang={lang} onChange={v => setTweak('lang', v)} />} />
+      <div className="scroll">
+        <h2 className="say">{tr('3 medicines every day, next visit on 7 January', 'रोज़ 3 दवाएँ, अगली विज़िट 7 जनवरी को')}</h2>
+        <div className="gap-l" />
+        <Slab>
+          <MRow title="Glimepiride 1 mg" sub={tr('Morning, before breakfast', 'सुबह, नाश्ते से पहले')} />
+          <MRow title="Metformin 500 mg" sub={tr('Morning and night, after food', 'सुबह और रात, खाने के बाद')} />
+          <MRow title="Telmisartan 40 mg" sub={tr('Morning, as before', 'सुबह, पहले की तरह')} />
+          <MRow title={tr('Reminders', 'याद दिलाना')} sub={on === 4 ? tr('On for every dose', 'हर खुराक के लिए चालू') : on ? tr(`On for ${on} of 4 doses`, `4 में से ${on} खुराक के लिए चालू`) : tr('Off', 'बंद')} onClick={() => setSheet('remind')} />
+        </Slab>
+        <SectionLabel>{tr('Next', 'आगे')}</SectionLabel>
+        <Slab>
+          <MRow icon="chat-heart" title={tr('Check-in on day 3', 'तीसरे दिन हाल-चाल')} sub={tr('Your answers go to Dr. Nair', 'आपके जवाब डॉ. नायर को जाते हैं')} onClick={() => nav.push('pxCheckin')} />
+          <MRow icon="droplet" title={tr('Log fasting sugar daily', 'रोज़ खाली पेट शुगर लिखें')} sub={tr('Your doctor will see it', 'आपके डॉक्टर इसे देखेंगे')} onClick={() => nav.push('vitalDetail', { metric: 'glucose' })} />
+          <MRow icon="calendar4" title={tr('Tue 7 Jan, 10:30 AM', 'मंगल 7 जन., सुबह 10:30')} sub={tr('Visit booked for you', 'आपके लिए विज़िट बुक है')} onClick={() => setSheet('visit')} />
+          <MRow icon="clipboard2-pulse" title={tr('HbA1c and lipid test', 'HbA1c और लिपिड जाँच')} sub={tr('In 3 months, at a lab you choose', '3 महीने में, आपकी पसंद की लैब में')} />
+          <MRow icon="shield-check" title={tr('Who can see my record', 'मेरा रिकॉर्ड कौन देख सकता है')} onClick={() => nav.push('pxConsent')} />
+        </Slab>
       </div>
-    </React.Fragment>
+      <Foot note={tr('Signed by Dr. Meera Nair', 'डॉ. मीरा नायर के हस्ताक्षर सहित')}><MButton variant="secondary" block icon="download" onClick={() => nav.toast(tr('Prescription saved as a PDF', 'पर्ची PDF में सहेजी गई'), 'download')}>{tr('Download prescription', 'पर्ची डाउनलोड करें')}</MButton></Foot>
+      {sheet === 'remind' && (
+        <BottomSheet title={tr('Remind me', 'मुझे याद दिलाएँ')} onClose={close} foot={<MButton block onClick={close}>{tr('Done', 'हो गया')}</MButton>}>
+          {PX_DOSES.map(([name, en, hi], i) => <MRow key={en} title={name} sub={tr(en, hi)} end={<MSwitch label={`${name}, ${tr(en, hi)}`} on={remind[i]} onChange={v => setRemind(x => x.map((y, j) => (j === i ? v : y)))} />} />)}
+        </BottomSheet>
+      )}
+      {sheet === 'visit' && (
+        <BottomSheet title={tr('Tue 7 January, 10:30 AM', 'मंगल 7 जनवरी, सुबह 10:30')} sub={tr('Dr. Meera Nair, Nair Family Clinic', 'डॉ. मीरा नायर, नायर फ़ैमिली क्लिनिक')} onClose={close}
+          foot={<div className="stack s"><MButton block onClick={() => { close(); nav.toast(tr('Added to your calendar', 'आपके कैलेंडर में जोड़ा गया'), 'calendar4'); }}>{tr('Add to my calendar', 'मेरे कैलेंडर में जोड़ें')}</MButton><MButton variant="quiet" block onClick={() => { close(); dxCall(nav, 'the clinic'); }}>{tr('Call to change it', 'बदलने के लिए कॉल करें')}</MButton></div>} />
+      )}
+    </>
   );
 }
 
+// ── Day 3 check-in: one question at a time ────────────────────────────
+// Nothing is chosen beforehand, and the way to real help is on every step
+const PX_FEEL = [['Better', 'emoji-smile'], ['Same', 'emoji-neutral'], ['Worse', 'emoji-frown']], PX_NONE = 'None of these';
+const PX_SIGNS = ['Dizzy', 'Shaky or sweaty', 'Nausea', 'Skipped a dose', 'Fever', PX_NONE];
+
 function ScreenPxCheckin({ nav }) {
-  const [feel, setFeel] = React.useState('Same'), [signs, setSigns] = React.useState(['Dizzy']);
-  const flip = (s) => setSigns(x => (s === 'None' ? (x.includes(s) ? [] : [s]) : x.includes(s) ? x.filter(y => y !== s) : [...x.filter(y => y !== 'None'), s]));
+  const [step, setStep] = useState(0), [feel, setFeel] = useState(null), [signs, setSigns] = useState([]), [more, setMore] = useState('');
+  const flip = (s) => setSigns(x => (x.includes(s) ? x.filter(y => y !== s) : s === PX_NONE ? [s] : [...x.filter(y => y !== PX_NONE), s]));
+  const leave = () => (nav.stackKeys().length > 1 ? nav.pop() : nav.reset('pxVisit'));
+  const next = () => { if (step === 2 && dxOffline(nav, 'Nothing was sent')) return; setStep(step + 1); };
+  const answers = <KV rows={[['You feel', feel === 'Same' ? 'The same' : feel], ['You have', signs.join(', ')], more.trim() && ['You added', more.trim()]]} />;
+  const urgent = (
+    <div className="stack">
+      <MBanner tone="error" title="Feeling faint or very unwell?">Call 112 now or go to the nearest hospital. Do not wait for a reply.</MBanner>
+      <MButton variant="secondary" small red icon="telephone" onClick={() => dxCall(nav, '112')}>Call 112</MButton>
+    </div>
+  );
+  if (step === 3) {
+    return (
+      <>
+        <div className="scroll"><Moment obj="chat" title="Sent to Dr. Nair" /><div className="gap" />{answers}<div className="gap-l" />{urgent}</div>
+        <Foot><MButton block onClick={leave}>Done</MButton></Foot>
+      </>
+    );
+  }
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Day-3 check-in" />
-      <div className="scroll" >
-        <div className="card-soft" style={{ textAlign: 'center', marginBottom: 12 }}>
-          <span className="ico tone-purple" style={{ width: 56, height: 56, borderRadius: 18, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 26 }}><I name="chat-heart" /></span>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, margin: '10px 0 4px' }}>How are you feeling?</h2>
-          <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>Dr. Nair started Glimepiride 3 days ago.</p>
-        </div>
-        <div className="opt-row" style={{ marginBottom: 12 }}>
-          {[['Better', 'emoji-smile'], ['Same', 'emoji-neutral'], ['Worse', 'emoji-frown']].map(([l, ic]) => <MChip key={l} active={feel === l} icon={ic} onClick={() => setFeel(l)}>{l}</MChip>)}
-        </div>
-        <SectionLabel>Any of these?</SectionLabel>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
-          {['Dizzy', 'Shaky / sweaty', 'Nausea', 'Skipped a dose', 'Fever', 'None'].map(s => <MChip key={s} active={signs.includes(s)} onClick={() => flip(s)}>{s}</MChip>)}
-        </div>
-        <MField label="Anything else? (speak or type)" placeholder="Chakkar aaya subah…" />
-        <div style={{ height: 10 }} />
-        <MBanner tone="error" title="Feeling faint or very unwell?">Call 112 now or go to the nearest hospital. Do not wait for a reply.</MBanner>
-        <div style={{ height: 12 }} />
-        <MButton variant="primary" block icon="send" onClick={() => nav.toast('Sent to Dr. Nair', 'check-circle')}>Send to Dr. Nair</MButton>
+    <>
+      <MHeader leading={<MBack onClick={() => (step ? setStep(step - 1) : nav.pop())} />} title="Day 3 check-in" />
+      <div className="scroll">
+        <Steps n={3} at={step} />
+        <h2 className="say">{['How are you feeling?', 'Do you have any of these?', 'Anything else for Dr. Nair?'][step]}</h2>
+        <p className="muted">{['You started glimepiride 3 days ago.', 'Pick all that fit.', 'Speak or type. You can leave it empty.'][step]}</p>
+        <div className="gap-l" />
+        {step === 0 && <Slab>{PX_FEEL.map(([l, icon]) => <MRow key={l} icon={icon} title={l} picked={feel === l} onClick={() => setFeel(l)} />)}</Slab>}
+        {step === 1 && <Pills label="How you feel" options={PX_SIGNS} value={signs} onChange={flip} />}
+        {step === 2 && <><MField ariaLabel="Anything else" multiline value={more} placeholder="Such as Chakkar aaya subah" onChange={e => setMore(e.target.value)} /><div className="gap" />{!more.trim() && answers}</>}
+        <div className="gap-l" />
+        {urgent}
       </div>
-    </React.Fragment>
+      <Foot><MButton block disabled={step === 0 ? !feel : step === 1 && !signs.length} onClick={next}>{step < 2 ? 'Next' : 'Send to Dr. Nair'}</MButton></Foot>
+    </>
+  );
+}
+
+// ── Who can see my record? ────────────────────────────────────────────
+const PX = {
+  uses: { care: true, improve: false },
+  grants: [
+    { id: 'clinic', name: 'Nair Family Clinic', initials: 'NC', by: 'Dr. Meera Nair', line: 'Until you withdraw', until: 'You withdraw', used: 'Today, 10:41 AM', why: 'Your treatment at this clinic', all: ['Visits', 'Prescriptions', 'Lab reports', 'Sugar log'], sees: ['Visits', 'Prescriptions', 'Lab reports', 'Sugar log'] },
+    { id: 'lab', name: 'City Diagnostics Lab', initials: 'CD', by: 'Sample partner lab', line: 'Ends in 6 days', until: 'In 6 days', why: 'To run the HbA1c test your doctor ordered', sees: ['Test orders only'] },
+  ],
+};
+
+// Each step is a sheet of its own (key), so Escape and focus follow the step
+function PxGrantSheet({ g, nav, onClose }) {
+  const [step, setStep] = useState('view'), [sees, setSees] = useState(g.sees), back = () => setStep('view');
+  const save = () => { if (dxOffline(nav, 'Nothing was changed')) return; g.sees = sees; onClose(); nav.toast(`${g.name} can see ${sees.length} of ${g.all.length} kinds`); };
+  const stop = () => { if (dxOffline(nav, 'Nothing was changed')) return; PX.grants = PX.grants.filter(x => x !== g); onClose(); nav.toast(`${g.name} can no longer see your record`, 'shield-check'); };
+  if (step === 'change') {
+    return (
+      <BottomSheet key="change" title="What can they see?" sub={g.name} onClose={back} foot={<MButton block disabled={!sees.length} onClick={save}>Save</MButton>}>
+        {g.all.map(k => <MRow key={k} square picked={sees.includes(k)} title={k} onClick={() => setSees(g.all.filter(x => (x === k ? !sees.includes(k) : sees.includes(x))))} />)}
+        {!sees.length && <MBanner tone="warn">To share nothing, go back and withdraw.</MBanner>}
+      </BottomSheet>
+    );
+  }
+  if (step === 'stop') {
+    return <BottomSheet key="stop" title={`Stop ${g.name}?`} sub="This stops future access. It cannot recall what they already saw or saved." onClose={back}
+      foot={<div className="stack s"><MButton variant="danger" block onClick={stop}>Withdraw access</MButton><MButton variant="quiet" block onClick={back}>Keep sharing</MButton></div>} />;
+  }
+  return (
+    <BottomSheet key="view" title={g.name} sub={g.by} onClose={onClose} foot={<div className="btns">{g.all && <MButton variant="secondary" onClick={() => setStep('change')}>Change</MButton>}<MButton variant="secondary" red onClick={() => setStep('stop')}>Withdraw</MButton></div>}>
+      <KV rows={[['Can see', g.sees[0] + g.sees.slice(1).map(x => `, ${x.toLowerCase()}`).join('')], ['Purpose', g.why], ['Valid until', g.until], g.used && ['Last used', g.used]]} />
+    </BottomSheet>
   );
 }
 
 function ScreenPxConsent({ nav }) {
+  const [open, setOpen] = useState(null), [uses, setUses] = useState(PX.uses), n = PX.grants.length;
+  const use = (key, label) => <MSwitch label={label} on={uses[key]} onChange={v => { PX.uses = { ...PX.uses, [key]: v }; setUses(PX.uses); }} />;
   return (
-    <React.Fragment>
+    <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Who can see my record" />
-      <div className="scroll" >
-        <div className="grant">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Avatar tone="blue" size={34} radius={10}>NC</Avatar>
-            <div style={{ flex: 1 }}><p style={{ margin: 0, fontWeight: 700, fontSize: 13.5 }}>Nair Family Clinic</p><p className="muted" style={{ margin: 0, fontSize: 12 }}>Dr. Meera Nair</p></div>
-            <MStatus tone="green">Active</MStatus>
-          </div>
-          <p className="k">Can see</p><p className="v">Visits, prescriptions, lab reports, sugar log</p>
-          <p className="k">Purpose</p><p className="v">Your treatment at this clinic</p>
-          <p className="k">Valid until</p><p className="v">You withdraw · last used today 10:41</p>
-          <div style={{ display: 'flex', gap: 6, marginTop: 10 }}><MButton variant="secondary" icon="sliders">Change</MButton><MButton variant="ghost" icon="x-circle">Withdraw</MButton></div>
-        </div>
-        <div className="grant">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Avatar tone="green" size={34} radius={10}>LB</Avatar>
-            <div style={{ flex: 1 }}><p style={{ margin: 0, fontWeight: 700, fontSize: 13.5 }}>City Diagnostics Lab</p><p className="muted" style={{ margin: 0, fontSize: 12 }}>Sample partner lab</p></div>
-            <MStatus tone="amber" style={{ flexShrink: 0, textTransform: 'none', letterSpacing: 0 }}>Expires in 6 days</MStatus>
-          </div>
-          <p className="k">Can see</p><p className="v">Test orders only</p>
-          <p className="k">Purpose</p><p className="v">Run the HbA1c test your doctor ordered</p>
-        </div>
-        <SectionLabel>Optional uses of my data</SectionLabel>
-        <MList style={{ marginBottom: 12 }}>
-          <MRow icon="stars" iconTone="purple" title="Reminders & check-ins" sub="Needed for follow-up. Turn off to stop." chev={false} right={<LiveSwitch start label="Reminders and check-ins" />} />
-          <MRow icon="graph-up" iconTone="gray" title="Improve EMD with my anonymised data" sub="Off by default. Separate consent." chev={false} right={<LiveSwitch label="Improve EMD with my anonymised data" />} />
-        </MList>
-        <MList><MRow icon="clock-history" iconTone="gray" title="Access log" sub="3 views this week" onClick={() => nav.push('accessLog')} /></MList>
+      <div className="scroll">
+        <h2 className="say">{n ? `${n} ${n > 1 ? 'places' : 'place'} can see it now` : 'No one can see it now'}</h2>
+        <p className="muted">{n ? 'Tap one to change or withdraw it.' : 'What was already seen or saved stays with them.'}</p>
+        <div className="gap-l" />
+        <Slab>
+          {PX.grants.map(g => <MRow key={g.id} lead={<Avatar>{g.initials}</Avatar>} title={g.name} sub={g.line} onClick={() => setOpen(g)} />)}
+          <MRow lead={<Avatar><I name="clock-history" /></Avatar>} title="Access log" sub="3 views this week" onClick={() => nav.push('accessLog')} />
+        </Slab>
+        <SectionLabel>Other uses, only if you agree</SectionLabel>
+        <Slab>
+          <MRow title="Reminders and check-ins" sub="Needed for follow-up. Turn off to stop." end={use('care', 'Reminders and check-ins')} />
+          <MRow title="Improve EMD" sub="Uses my anonymised data. Off by default." end={use('improve', 'Improve EMD with my anonymised data')} />
+        </Slab>
       </div>
-    </React.Fragment>
+      {open && <PxGrantSheet g={open} nav={nav} onClose={() => setOpen(null)} />}
+    </>
   );
 }
 

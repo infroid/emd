@@ -137,7 +137,6 @@ function MRow({ icon, pic, lead, title, sub, tone, value, unit, valueTone, end, 
     </Tag>
   );
 }
-function MList({ children }) { return <Slab>{children}</Slab>; }
 // label and value lines: [[label, value, tone]]
 function KV({ rows, total }) {
   return <dl>{rows.filter(Boolean).map(([k, v, tone], i) => <div key={i} className={`kv ${total && i === rows.length - 1 ? 'total' : ''}`}><dt>{k}</dt><dd className={tone}>{v}</dd></div>)}</dl>;
@@ -148,9 +147,7 @@ function Who({ initials, name, sub, children }) { return <div className="who"><A
 
 // ── States in words ───────────────────────────────────────────
 // Fine needs no colour: green and gray are plain words. Amber and red get a dot.
-function MStatus({ children, tone = 'gray' }) { return <span className={`st ${/amber|red/.test(tone) ? `${tone} dot` : tone === 'purple' ? 'violet' : tone}`}>{children}</span>; }
-const RESULT = { borderline: 'amber dot', abnormal: 'red dot' };
-function ResultChip({ state, children, a11y }) { return <span className={`st ${RESULT[state] || ''}`} aria-label={a11y}>{children}</span>; }
+function MStatus({ children, tone = '' }) { return <span className={`st ${/amber|red/.test(tone) ? `${tone} dot` : tone === 'purple' ? 'violet' : tone}`}>{children}</span>; }
 // A sentence with a sign in front, never a box. tone: info (no sign), warn, error, success
 const NOTE = { warn: ['warn', 'exclamation-triangle'], error: ['bad', 'exclamation-octagon'], success: ['', 'check-circle'], info: ['', null] };
 function MBanner({ tone = 'info', title, children, icon, role }) {
@@ -158,7 +155,6 @@ function MBanner({ tone = 'info', title, children, icon, role }) {
   return <div className={`note ${cls}`} role={role}>{sign && <I name={sign} />}<div>{title && <b>{title}</b>}{children}</div></div>;
 }
 function Points({ items }) { return <ul className="points">{items.filter(Boolean).map(([icon, text], i) => <li key={i}><I name={icon} /><span>{text}</span></li>)}</ul>; }
-function PlainRow({ icon, children }) { return <Points items={[[icon, children]]} />; }
 
 // ── Search and fields ─────────────────────────────────────────
 // With onOpen it is a button that looks like the field: a page of its own does the searching
@@ -181,9 +177,6 @@ function MField({ label, placeholder, value, type = 'text', help, error, onChang
       {error ? <small className="bad" role="alert" id={errId}>{error}</small> : help && <small id={helpId}>{help}</small>}
     </div>
   );
-}
-function MOtp({ value = '', count = 6 }) {
-  return <div className="otp">{Array.from({ length: count }).map((_, i) => <input key={i} maxLength={1} inputMode="numeric" defaultValue={value[i] || ''} aria-label={`Digit ${i + 1}`} />)}</div>;
 }
 
 // ── Choosing ──────────────────────────────────────────────────
@@ -249,6 +242,7 @@ function BottomSheet({ title, sub, children, foot, onClose, modal = true }) {
   const headRef = useRef(null);
   const uid = React.useId ? React.useId() : 'sheet';
   const titleId = `sheet-title-${uid}`;
+  const close = useRef(onClose); close.current = onClose;   // a sheet with steps changes what Escape does
   useSheetMotion(box, scrim);
   // Opt-in modal semantics: named dialog, focus moved inside, Tab trapped,
   // Escape = Cancel, and the screen behind taken out of tab/AT order.
@@ -273,7 +267,7 @@ function BottomSheet({ title, sub, children, foot, onClose, modal = true }) {
     const onKey = (e) => {
       const open = document.querySelectorAll('.screen.live .sheet:not(.leaving-copy)');
       if (open[open.length - 1] !== el) return;   // another screen or sheet lies on top of this one
-      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose && onClose(); return; }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close.current && close.current(); return; }
       if (e.key !== 'Tab' || !box.current) return;
       const items = Array.from(box.current.querySelectorAll('button,summary,[href],input,select,textarea,[tabindex]')).filter(n => !n.disabled && n.tabIndex >= 0 && n.offsetParent !== null);
       if (!items.length) { e.preventDefault(); return; }
@@ -373,7 +367,7 @@ function fmtStamp(d) {
 }
 
 Object.assign(window, {
-  I, Obj, MHeader, MLargeHead, MIconBtn, MBack, SectionLabel, RollWell, TabBar, MButton, Foot, Keys, Slab, MRow, MList, KV, Avatar, Who,
-  MStatus, ResultChip, MBanner, Points, PlainRow, MSearch, MField, MOtp, MChip, Pills, MSwitch, MSeg, Tick, MCheck, Days, Times, Stepper,
+  I, Obj, MHeader, MLargeHead, MIconBtn, MBack, SectionLabel, RollWell, TabBar, MButton, Foot, Keys, Slab, MRow, KV, Avatar, Who,
+  MStatus, MBanner, Points, MSearch, MField, MChip, Pills, MSwitch, MSeg, Tick, MCheck, Days, Times, Stepper,
   MToast, BottomSheet, useSheetMotion, SosBig, MMenu, MDisclosure, ProtoBox, fmtStamp,
 });

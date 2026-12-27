@@ -3,7 +3,7 @@
 const USER = {
   name: 'Aarav Patel', first: 'Aarav', initials: 'AP', tone: 'purple',
   phone: '+91 98765 43210', email: 'aarav.patel@email.com',
-  dob: '14 Mar 1991', age: 34, sex: 'Male', blood: 'O+',
+  dob: '14 Mar 1991', age: 35, sex: 'Male', blood: 'O+',
   height: '175 cm', weight: '78 kg', address: '12, 4th Block, Koramangala, Bengaluru 560095',
   conditions: ['Type II diabetes', 'Asthma'], allergies: ['Penicillin', 'Peanuts'],
   meds: ['Metformin 500mg', 'Albuterol inhaler'],
@@ -117,7 +117,7 @@ const medTypeImg = (id) => (MED_TYPES.find(t => t.id === id) || MED_TYPES[0]).im
 // Unit of supply per dosage form — what "quantity in hand" is counted in.
 const SUPPLY_UNIT = {
   tablet: 'tablets', capsule: 'capsules', syrup: 'mL', suspension: 'mL', sachet: 'sachets',
-  drops: 'drops', inhaler: 'doses', injection: 'units', gel: 'g', ointment: 'g', cream: 'g',
+  drops: 'drops', inhaler: 'doses', injection: 'doses', gel: 'g', ointment: 'g', cream: 'g',
   patch: 'patches', lozenge: 'lozenges', suppository: 'supp.', iv: 'doses',
 };
 const supplyUnit = (type) => SUPPLY_UNIT[type] || 'doses';
@@ -131,7 +131,7 @@ const RX = [
   { id: 5,  name: 'Albuterol',    dose: '90 mcg',       type: 'inhaler',     freq: 'As needed',       tone: 'blue',   icon: 'lungs', by: 'Dr. Marcus Rivera', left: 1, qty: 200, refillAt: 20, refills: 0, adherence: 100, active: true },
   { id: 6,  name: 'Insulin glargine', dose: '20 units', type: 'injection',   freq: 'Once at night',   tone: 'red',    icon: 'capsule', by: 'Dr. Rina Desai',   left: 14, qty: 30, refillAt: 7, refills: 3, adherence: 96, active: true },
   { id: 7,  name: 'Diclofenac',   dose: '1% gel',       type: 'gel',         freq: 'As needed',       tone: 'green',  icon: 'capsule', by: 'Dr. Sara Okafor',  left: 22, qty: 60, refillAt: 12, refills: 1, adherence: 80, active: true },
-  { id: 8,  name: 'Lidocaine',    dose: '5% patch',     type: 'patch',       freq: 'Daily · 12h on',  tone: 'amber',  icon: 'capsule', by: 'Dr. James Park',   left: 7,  qty: 30, refillAt: 6, refills: 2, adherence: 90, active: true },
+  { id: 8,  name: 'Lidocaine',    dose: '5% patch',     type: 'patch',       freq: 'Daily, 12 hours on',  tone: 'amber',  icon: 'capsule', by: 'Dr. James Park',   left: 7,  qty: 30, refillAt: 6, refills: 2, adherence: 90, active: true },
   { id: 9,  name: 'Vitamin D3',   dose: '2000 IU',      type: 'capsule',  freq: 'Once daily',      tone: 'green',  icon: 'capsule', by: 'Dr. Rina Desai',   left: 40, qty: 60, refillAt: 14, refills: 5, adherence: 78, active: true },
   { id: 10, name: 'Amoxicillin',  dose: '250 mg/5 mL',  type: 'suspension',      freq: 'Completed',       tone: 'gray',   icon: 'capsule', by: 'Dr. Marcus Rivera', left: 0, refills: 0, adherence: 100, active: false },
   { id: 11, name: 'Iron sucrose', dose: '100 mg',       type: 'iv',          freq: 'Completed',       tone: 'gray',   icon: 'capsule', by: 'Dr. Leah Cohen',   left: 0,  refills: 0, adherence: 100, active: false },
@@ -143,36 +143,36 @@ const RX = [
 const REC_CATS = [
   // 1 · The Basics
   { id: 'demographics', icon: 'person-vcard',     img: 'assets/obj/user.webp',        tone: 'blue',   title: 'Demographics', sub: 'Name, birth date, phone, address', n: 1 },
-  { id: 'contacts',     icon: 'people',           img: 'assets/obj/people.webp',      tone: 'red',    title: 'Emergency Contacts', sub: 'Family to call in a crisis', n: 3 },
-  { id: 'insurance',    icon: 'credit-card-2-front', img: 'assets/obj/insurance.webp',   tone: 'amber', title: 'Insurance & Billing', sub: 'Claims, coverage & co-pay', n: 3 },
+  { id: 'contacts',     icon: 'people',           img: 'assets/obj/people.webp',      tone: 'red',    title: 'Emergency contacts', sub: 'Family to call in a crisis', n: 3 },
+  { id: 'insurance',    icon: 'credit-card-2-front', img: 'assets/obj/insurance.webp',   tone: 'amber', title: 'Insurance and billing', sub: 'Claims, coverage & co-pay', n: 3 },
 
   // 2 · Everyday Medical History
-  { id: 'notes',        icon: 'journal-text',          img: 'assets/obj/report.webp',      tone: 'purple', title: "Doctor's Notes", sub: 'Checkup summaries & lifestyle', n: 23 },
-  { id: 'vitals',       icon: 'activity',              img: 'assets/obj/heartmonitor.webp', tone: 'red',    title: 'Vitals Log', sub: 'BP, heart rate, temp, weight', n: 64 },
-  { id: 'vax',          icon: 'eyedropper',            img: 'assets/obj/injection.webp',   tone: 'teal',   title: 'Vaccination Records', sub: 'Tetanus, flu, childhood shots', n: 9 },
-  { id: 'family',       icon: 'diagram-3',        img: 'assets/obj/people.webp',      tone: 'green',  title: 'Family History', sub: 'Hereditary illnesses', n: 5 },
+  { id: 'notes',        icon: 'journal-text',          img: 'assets/obj/report.webp',      tone: 'purple', title: 'Doctor’s notes', sub: 'Checkup summaries & lifestyle', n: 23 },
+  { id: 'vitals',       icon: 'activity',              img: 'assets/obj/heartmonitor.webp', tone: 'red',    title: 'Vitals log', sub: 'BP, heart rate, temp, weight', n: 64 },
+  { id: 'vax',          icon: 'eyedropper',            img: 'assets/obj/injection.webp',   tone: 'teal',   title: 'Vaccination records', sub: 'Tetanus, flu, childhood shots', n: 9 },
+  { id: 'family',       icon: 'diagram-3',        img: 'assets/obj/people.webp',      tone: 'green',  title: 'Family history', sub: 'Hereditary illnesses', n: 5 },
 
   // 3 · Medications & Allergies
-  { id: 'rx',           icon: 'capsule',               img: 'assets/obj/capsule.webp',     tone: 'purple', title: 'Prescription History', sub: 'Current & past · dosages', n: 12 },
-  { id: 'allergies',    icon: 'exclamation-triangle', img: 'assets/obj/allergy.webp',    tone: 'red', title: 'Allergy Lists', sub: 'Drug, food & environmental', n: 3 },
+  { id: 'rx',           icon: 'capsule',               img: 'assets/obj/capsule.webp',     tone: 'purple', title: 'Prescription history', sub: 'Current & past · dosages', n: 12 },
+  { id: 'allergies',    icon: 'exclamation-triangle', img: 'assets/obj/allergy.webp',    tone: 'red', title: 'Allergies', sub: 'Drug, food & environmental', n: 3 },
 
   // 4 · Test Results
-  { id: 'labs',         icon: 'clipboard2-pulse',  img: 'assets/obj/blood.webp',       tone: 'blue',   title: 'Lab Reports', sub: 'Blood, urine, cholesterol', n: 38 },
-  { id: 'imaging',      icon: 'camera',           img: 'assets/obj/scan.webp',        tone: 'green',  title: 'Imaging Reports', sub: 'X-ray, MRI, CT, ultrasound', n: 6 },
-  { id: 'biopsy',       icon: 'virus',                 img: 'assets/obj/cell.webp',        tone: 'purple', title: 'Biopsy Results', sub: 'Tissue-sample screening', n: 3 },
+  { id: 'labs',         icon: 'clipboard2-pulse',  img: 'assets/obj/blood.webp',       tone: 'blue',   title: 'Lab reports', sub: 'Blood, urine, cholesterol', n: 38 },
+  { id: 'imaging',      icon: 'camera',           img: 'assets/obj/scan.webp',        tone: 'green',  title: 'Imaging reports', sub: 'X-ray, MRI, CT, ultrasound', n: 6 },
+  { id: 'biopsy',       icon: 'virus',                 img: 'assets/obj/cell.webp',        tone: 'purple', title: 'Biopsy results', sub: 'Tissue-sample screening', n: 3 },
 
   // 5 · Hospital & Surgery
-  { id: 'intake',       icon: 'clipboard2-pulse', img: 'assets/obj/hospital.webp',    tone: 'blue',   title: 'Intake Forms', sub: 'Why you were admitted', n: 4 },
-  { id: 'surgical',     icon: 'scissors',              img: 'assets/obj/surgeon.webp',     tone: 'red',    title: 'Surgical Logs', sub: 'Surgeon operation notes', n: 2 },
-  { id: 'discharge',    icon: 'file-earmark-medical', img: 'assets/obj/pdf.webp',     tone: 'green', title: 'Discharge Summaries', sub: 'Recovery & follow-up steps', n: 5 },
+  { id: 'intake',       icon: 'clipboard2-pulse', img: 'assets/obj/hospital.webp',    tone: 'blue',   title: 'Intake forms', sub: 'Why you were admitted', n: 4 },
+  { id: 'surgical',     icon: 'scissors',              img: 'assets/obj/surgeon.webp',     tone: 'red',    title: 'Surgical logs', sub: 'Surgeon operation notes', n: 2 },
+  { id: 'discharge',    icon: 'file-earmark-medical', img: 'assets/obj/pdf.webp',     tone: 'green', title: 'Discharge summaries', sub: 'Recovery & follow-up steps', n: 5 },
 
   // 6 · Specialized Care
-  { id: 'mental',       icon: 'chat-heart',       img: 'assets/obj/brain.webp',       tone: 'purple', title: 'Mental Health Notes', sub: 'Therapy & evaluations', n: 11 },
-  { id: 'therapy',      icon: 'person-arms-up',        img: 'assets/obj/muscle.webp',      tone: 'amber',  title: 'Therapy Logs', sub: 'Physical, occupational, speech', n: 9 },
-  { id: 'dental',       icon: 'eyeglasses',            img: 'assets/obj/jaw.webp',         tone: 'blue',   title: 'Dental & Vision', sub: 'Cleanings & eye exams', n: 14 },
+  { id: 'mental',       icon: 'chat-heart',       img: 'assets/obj/brain.webp',       tone: 'purple', title: 'Mental health notes', sub: 'Therapy & evaluations', n: 11 },
+  { id: 'therapy',      icon: 'person-arms-up',        img: 'assets/obj/muscle.webp',      tone: 'amber',  title: 'Therapy logs', sub: 'Physical, occupational, speech', n: 9 },
+  { id: 'dental',       icon: 'eyeglasses',            img: 'assets/obj/jaw.webp',         tone: 'blue',   title: 'Dental and vision', sub: 'Cleanings & eye exams', n: 14 },
 
   // 7 · Legal & Personal
-  { id: 'consent',      icon: 'pen',              img: 'assets/obj/records.webp',     tone: 'purple', title: 'Consent Forms', sub: 'Signed treatment agreements', n: 6 },
+  { id: 'consent',      icon: 'pen',              img: 'assets/obj/records.webp',     tone: 'purple', title: 'Consent forms', sub: 'Signed treatment agreements', n: 6 },
   { id: 'directives',   icon: 'file-earmark-lock2', img: 'assets/obj/idcard.webp',    tone: 'teal', title: 'Advance Directives', sub: 'Living will & medical wishes', n: 2 },
   { id: 'selftrack',    icon: 'smartwatch',            img: 'assets/obj/calorie.webp',     tone: 'red',    title: 'Personal Tracking', sub: 'Smartwatch, glucose, journals', n: 64 },
 ];
@@ -182,14 +182,14 @@ const REC_CATS = [
 // last, app-only group is data ABHA does not hold. Category ids are unchanged so
 // the existing category-detail screens keep working.
 const REC_GROUPS = [
-  { id: 'dx',   group: 'Diagnostic reports',    short: 'Tests', icon: 'droplet',    sub: 'Labs, imaging & pathology',        img: 'assets/obj/blood.webp',        hiType: 'DiagnosticReport',   abha: true, ids: ['labs', 'imaging', 'biopsy'] },
-  { id: 'meds', group: 'Prescriptions',         short: 'Medicines', icon: 'pill',  sub: 'Medicines prescribed to you',      img: 'assets/obj/capsule.webp',      hiType: 'Prescription',       abha: true, ids: ['rx'] },
-  { id: 'op',   group: 'OP consultations',      short: 'Visits', icon: 'journal-medical',  sub: 'Visit notes from your doctors',    img: 'assets/obj/report.webp',       hiType: 'OPConsultation',     abha: true, ids: ['notes'] },
-  { id: 'hosp', group: 'Discharge & hospital',  short: 'Stays', icon: 'hospital', sub: 'Admissions, surgery & discharge',  img: 'assets/obj/hospital.webp',     hiType: 'DischargeSummary',   abha: true, ids: ['discharge', 'intake', 'surgical'] },
-  { id: 'imm',  group: 'Immunizations',         short: 'Vaccines', icon: 'shield-plus',  sub: 'Vaccines & CoWIN certificates',    img: 'assets/obj/injection.webp',    hiType: 'ImmunizationRecord', abha: true, ids: ['vax'] },
-  { id: 'well', group: 'Wellness records',      short: 'Wellness', icon: 'heart-pulse',       sub: 'Vitals & body measurements',       img: 'assets/obj/heartmonitor.webp', hiType: 'WellnessRecord',     abha: true, ids: ['vitals'] },
-  { id: 'docs', group: 'Health documents',      short: 'Papers', icon: 'file-earmark',      sub: 'Other clinical records & notes',   img: 'assets/obj/records.webp',      hiType: 'HealthDocument',     abha: true, ids: ['mental', 'therapy', 'dental', 'allergies', 'family'] },
-  { id: 'app',  group: 'Kept in EaseMyDisease', short: 'Kept in this app', icon: 'phone',    sub: 'Data ABHA doesn’t store — held in-app', img: 'assets/obj/file-cabinet.webp', app: true, ids: ['insurance', 'contacts', 'directives', 'consent', 'selftrack'] },
+  { id: 'dx',   group: 'Diagnostic reports',    short: 'Tests', icon: 'droplet',    sub: 'Labs, imaging & pathology',        hiType: 'DiagnosticReport',   abha: true, ids: ['labs', 'imaging', 'biopsy'] },
+  { id: 'meds', group: 'Prescriptions',         short: 'Medicines', icon: 'pill',  sub: 'Medicines prescribed to you',      hiType: 'Prescription',       abha: true, ids: ['rx'] },
+  { id: 'op',   group: 'OP consultations',      short: 'Visits', icon: 'journal-medical',  sub: 'Visit notes from your doctors',       hiType: 'OPConsultation',     abha: true, ids: ['notes'] },
+  { id: 'hosp', group: 'Discharge & hospital',  short: 'Stays', icon: 'hospital', sub: 'Admissions, surgery & discharge',     hiType: 'DischargeSummary',   abha: true, ids: ['discharge', 'intake', 'surgical'] },
+  { id: 'imm',  group: 'Immunizations',         short: 'Vaccines', icon: 'shield-plus',  sub: 'Vaccines & CoWIN certificates',    hiType: 'ImmunizationRecord', abha: true, ids: ['vax'] },
+  { id: 'well', group: 'Wellness records',      short: 'Wellness', icon: 'heart-pulse',       sub: 'Vitals & body measurements', hiType: 'WellnessRecord',     abha: true, ids: ['vitals'] },
+  { id: 'docs', group: 'Health documents',      short: 'Papers', icon: 'file-earmark',      sub: 'Other clinical records & notes',      hiType: 'HealthDocument',     abha: true, ids: ['mental', 'therapy', 'dental', 'allergies', 'family'] },
+  { id: 'app',  group: 'Kept in EaseMyDisease', short: 'Kept in this app', icon: 'phone',    sub: 'Data ABHA doesn’t store — held in-app', app: true, ids: ['insurance', 'contacts', 'directives', 'consent', 'selftrack'] },
 ];
 
 const LABS = [
@@ -245,51 +245,51 @@ const clinicalState = (label) => CLINICAL_STATES[String(label || '').trim().toLo
 
 // Anatomy explorer — organ map with function/fitness scores + linked records.
 const ORGANS = {
-  brain:   { label: 'Brain', icon: 'cpu', obj: 'assets/obj/brain.webp', score: 88, tone: 'var(--action)', status: 'Sharp', note: 'Cognitive markers strong. Sleep average 6.8h — aim for 7.5h.',
+  brain:   { label: 'Brain', icon: 'cpu', obj: 'assets/obj/brain.webp', score: 88, status: 'Sharp', note: 'Cognitive markers strong. Sleep average 6.8h — aim for 7.5h.',
              metrics: [{ k: 'Sleep quality', v: '82%' }, { k: 'Stress load', v: 'Low' }, { k: 'Focus index', v: 'High' }], records: ['Sleep study · Mar 2026', 'Cognitive screen · 2025'] },
-  heart:   { label: 'Heart', icon: 'heart-pulse', obj: 'assets/obj/heart.webp', score: 76, tone: 'var(--accent)', status: 'Watch', note: 'Resting HR 68 bpm, healthy. LDL optimal; triglycerides slightly elevated.',
+  heart:   { label: 'Heart', icon: 'heart-pulse', obj: 'assets/obj/heart.webp', score: 76, status: 'Watch', note: 'Resting HR 68 bpm, healthy. LDL optimal; triglycerides slightly elevated.',
              metrics: [{ k: 'Resting HR', v: '68 bpm' }, { k: 'Blood pressure', v: '124/79' }, { k: 'VO\u2082 max', v: '38' }], records: ['Lipid Panel · Jun 2026', 'ECG · Jan 2026'] },
-  lungs:   { label: 'Lungs', icon: 'lungs', obj: 'assets/obj/lungs.webp', score: 71, tone: 'var(--action)', status: 'Watch', note: 'Mild asthma, well-controlled with albuterol. Spirometry within range.',
+  lungs:   { label: 'Lungs', icon: 'lungs', obj: 'assets/obj/lungs.webp', score: 71, status: 'Watch', note: 'Mild asthma, well-controlled with albuterol. Spirometry within range.',
              metrics: [{ k: 'SpO\u2082', v: '98%' }, { k: 'Peak flow', v: '540 L/min' }, { k: 'Asthma', v: 'Controlled' }], records: ['Spirometry · Feb 2026', 'Asthma action plan'] },
-  liver:   { label: 'Liver', icon: 'database', obj: 'assets/obj/liver.webp', score: 84, tone: 'var(--emd-warning)', status: 'Healthy', note: 'Liver enzymes normal. Continue limiting alcohol and processed sugar.',
+  liver:   { label: 'Liver', icon: 'database', obj: 'assets/obj/liver.webp', score: 84, status: 'Healthy', note: 'Liver enzymes normal. Continue limiting alcohol and processed sugar.',
              metrics: [{ k: 'ALT', v: '24 U/L' }, { k: 'AST', v: '21 U/L' }, { k: 'Fibrosis', v: 'None' }], records: ['Liver panel · Apr 2026'] },
-  stomach: { label: 'Digestive', icon: 'egg-fried', obj: 'assets/obj/gut.webp', score: 79, tone: 'var(--emd-success)', status: 'Healthy', note: 'Glucose mostly in range. A1c due in 9 days — keep logging meals.',
+  stomach: { label: 'Digestive', icon: 'egg-fried', obj: 'assets/obj/gut.webp', score: 79, status: 'Healthy', note: 'Glucose mostly in range. A1c due in 9 days — keep logging meals.',
              metrics: [{ k: 'Fasting glucose', v: '112 mg/dL' }, { k: 'A1c (last)', v: '6.4%' }, { k: 'BMI', v: '24.7' }], records: ['A1c · Feb 2026', 'Nutrition plan'] },
-  kidneys: { label: 'Kidneys', icon: 'droplet-half', obj: 'assets/obj/kidney.webp', score: 90, tone: 'var(--emd-success)', status: 'Excellent', note: 'Kidney function excellent. eGFR and creatinine well within range.',
+  kidneys: { label: 'Kidneys', icon: 'droplet-half', obj: 'assets/obj/kidney.webp', score: 90, status: 'Excellent', note: 'Kidney function excellent. eGFR and creatinine well within range.',
              metrics: [{ k: 'eGFR', v: '98' }, { k: 'Creatinine', v: '0.9 mg/dL' }, { k: 'Hydration', v: 'Good' }], records: ['Renal panel · Apr 2026'] },
-  vision:  { label: 'Vision', icon: 'eye', obj: 'assets/obj/eye.webp', score: 86, tone: 'var(--action)', status: 'Healthy', note: 'Acuity 20/20 corrected. Eye pressure normal — next screen due in 8 months.',
+  vision:  { label: 'Vision', icon: 'eye', obj: 'assets/obj/eye.webp', score: 86, status: 'Healthy', note: 'Acuity 20/20 corrected. Eye pressure normal — next screen due in 8 months.',
              metrics: [{ k: 'Acuity', v: '20/20' }, { k: 'IOP', v: '15 mmHg' }, { k: 'Screen time', v: '6.2 h/d' }], records: ['Eye exam · Nov 2025'] },
-  nervous: { label: 'Nervous', icon: 'diagram-3', obj: 'assets/obj/neuron.webp', score: 82, tone: 'var(--action)', status: 'Healthy', note: 'Reflexes and nerve conduction normal. Keep stress and sleep in check.',
+  nervous: { label: 'Nervous', icon: 'diagram-3', obj: 'assets/obj/neuron.webp', score: 82, status: 'Healthy', note: 'Reflexes and nerve conduction normal. Keep stress and sleep in check.',
              metrics: [{ k: 'Reaction', v: '241 ms' }, { k: 'Balance', v: 'Good' }, { k: 'Nerve cond.', v: 'Normal' }], records: ['Neuro screen · 2025'] },
-  blood:   { label: 'Circulation', icon: 'droplet', obj: 'assets/obj/blood.webp', score: 74, tone: 'var(--accent)', status: 'Watch', note: 'Hemoglobin healthy; iron on the low side. Add leafy greens and recheck in 3 months.',
+  blood:   { label: 'Circulation', icon: 'droplet', obj: 'assets/obj/blood.webp', score: 74, status: 'Watch', note: 'Hemoglobin healthy; iron on the low side. Add leafy greens and recheck in 3 months.',
              metrics: [{ k: 'Hemoglobin', v: '13.8 g/dL' }, { k: 'Ferritin', v: '34 ng/mL' }, { k: 'WBC', v: '6.1 K' }], records: ['CBC · May 2026'] },
-  skeleton:{ label: 'Skeleton', icon: 'person-arms-up', obj: 'assets/obj/skeleton.webp', score: 88, tone: 'var(--emd-warning)', status: 'Strong', note: 'Bone density above average. Vitamin D adequate — keep weight-bearing exercise up.',
+  skeleton:{ label: 'Skeleton', icon: 'person-arms-up', obj: 'assets/obj/skeleton.webp', score: 88, status: 'Strong', note: 'Bone density above average. Vitamin D adequate — keep weight-bearing exercise up.',
              metrics: [{ k: 'Bone density', v: '+0.6 SD' }, { k: 'Vitamin D', v: '42 ng/mL' }, { k: 'Calcium', v: '9.6 mg/dL' }], records: ['DEXA scan · 2025'] },
-  lymph:   { label: 'Immune', icon: 'shield-fill-plus', obj: 'assets/obj/lymph.webp', score: 91, tone: 'var(--emd-success)', status: 'Excellent', note: 'Immune markers strong. Vaccinations up to date — flu shot logged Oct 2025.',
+  lymph:   { label: 'Immune', icon: 'shield-fill-plus', obj: 'assets/obj/lymph.webp', score: 91, status: 'Excellent', note: 'Immune markers strong. Vaccinations up to date — flu shot logged Oct 2025.',
              metrics: [{ k: 'Lymphocytes', v: '32%' }, { k: 'CRP', v: '0.8 mg/L' }, { k: 'Vaccines', v: 'Current' }], records: ['Immunoassay · 2026'] },
-  hearing: { label: 'Hearing', icon: 'ear', obj: 'assets/obj/ear.webp', score: 80, tone: 'var(--action)', status: 'Healthy', note: 'Hearing within normal range. Mild high-frequency dip — limit loud exposure.',
+  hearing: { label: 'Hearing', icon: 'ear', obj: 'assets/obj/ear.webp', score: 80, status: 'Healthy', note: 'Hearing within normal range. Mild high-frequency dip — limit loud exposure.',
              metrics: [{ k: 'Threshold', v: '15 dB' }, { k: 'High freq.', v: 'Mild dip' }, { k: 'Tinnitus', v: 'None' }], records: ['Audiogram · Sep 2025'] },
-  stomach2:{ label: 'Stomach', icon: 'cup-straw', obj: 'assets/obj/stomach.webp', score: 83, tone: 'var(--emd-success)', status: 'Healthy', note: 'No reflux flagged. Acid balance normal — keep meals regular and hydrate well.',
+  stomach2:{ label: 'Stomach', icon: 'cup-straw', obj: 'assets/obj/stomach.webp', score: 83, status: 'Healthy', note: 'No reflux flagged. Acid balance normal — keep meals regular and hydrate well.',
              metrics: [{ k: 'Reflux', v: 'None' }, { k: 'Appetite', v: 'Normal' }, { k: 'H. pylori', v: 'Negative' }], records: ['Endoscopy · 2024'] },
-  gallbladder:{ label: 'Gallbladder', icon: 'droplet', obj: 'assets/obj/gallbladder.webp', score: 87, tone: 'var(--emd-warning)', status: 'Healthy', note: 'No stones detected on last ultrasound. Bile flow normal.',
+  gallbladder:{ label: 'Gallbladder', icon: 'droplet', obj: 'assets/obj/gallbladder.webp', score: 87, status: 'Healthy', note: 'No stones detected on last ultrasound. Bile flow normal.',
              metrics: [{ k: 'Stones', v: 'None' }, { k: 'Wall', v: 'Normal' }, { k: 'Bilirubin', v: '0.7 mg/dL' }], records: ['Abdominal US · 2025'] },
-  endocrine:{ label: 'Hormones', icon: 'lightning-charge', obj: 'assets/obj/dopamine.webp', score: 78, tone: 'var(--action)', status: 'Watch', note: 'Thyroid and cortisol normal. Vitamin D low — supplement and recheck in spring.',
+  endocrine:{ label: 'Hormones', icon: 'lightning-charge', obj: 'assets/obj/dopamine.webp', score: 78, status: 'Watch', note: 'Thyroid and cortisol normal. Vitamin D low — supplement and recheck in spring.',
              metrics: [{ k: 'TSH', v: '2.1 mIU/L' }, { k: 'Cortisol', v: 'Normal' }, { k: 'Vit D', v: 'Low' }], records: ['Thyroid panel · 2026'] },
-  smell:   { label: 'Smell', icon: 'wind', obj: 'assets/obj/nose.webp', score: 92, tone: 'var(--action)', status: 'Excellent', note: 'Olfactory function intact. No sinus issues reported this year.',
+  smell:   { label: 'Smell', icon: 'wind', obj: 'assets/obj/nose.webp', score: 92, status: 'Excellent', note: 'Olfactory function intact. No sinus issues reported this year.',
              metrics: [{ k: 'Smell test', v: '38/40' }, { k: 'Sinuses', v: 'Clear' }, { k: 'Allergies', v: 'Seasonal' }], records: ['ENT visit · 2025'] },
-  taste:   { label: 'Taste', icon: 'emoji-smile', obj: 'assets/obj/tongue.webp', score: 89, tone: 'var(--accent)', status: 'Healthy', note: 'Taste perception normal across all five basic tastes. Oral health good.',
+  taste:   { label: 'Taste', icon: 'emoji-smile', obj: 'assets/obj/tongue.webp', score: 89, status: 'Healthy', note: 'Taste perception normal across all five basic tastes. Oral health good.',
              metrics: [{ k: 'Taste test', v: 'Normal' }, { k: 'Oral pH', v: '6.8' }, { k: 'Dryness', v: 'None' }], records: ['Dental · Mar 2026'] },
-  cellular:{ label: 'Metabolism', icon: 'hexagon', obj: 'assets/obj/cell.webp', score: 81, tone: 'var(--action)', status: 'Healthy', note: 'Metabolic panel balanced. Cholesterol trending down with diet changes.',
+  cellular:{ label: 'Metabolism', icon: 'hexagon', obj: 'assets/obj/cell.webp', score: 81, status: 'Healthy', note: 'Metabolic panel balanced. Cholesterol trending down with diet changes.',
              metrics: [{ k: 'Metabolic age', v: '29' }, { k: 'Glucose', v: '94 mg/dL' }, { k: 'Cholesterol', v: '178' }], records: ['Metabolic panel · 2026'] },
-  muscle:  { label: 'Muscles', icon: 'activity', obj: 'assets/obj/muscle.webp', score: 85, tone: 'var(--accent)', status: 'Strong', note: 'Lean mass healthy and grip strength above average. Keep protein intake steady.',
+  muscle:  { label: 'Muscles', icon: 'activity', obj: 'assets/obj/muscle.webp', score: 85, status: 'Strong', note: 'Lean mass healthy and grip strength above average. Keep protein intake steady.',
              metrics: [{ k: 'Lean mass', v: '58 kg' }, { k: 'Grip', v: '46 kg' }, { k: 'Body fat', v: '18%' }], records: ['Body composition · 2026'] },
-  arteries:{ label: 'Arteries', icon: 'reception-4', obj: 'assets/obj/artery.webp', score: 77, tone: 'var(--accent)', status: 'Watch', note: 'Arterial stiffness slightly elevated. Blood pressure well-managed — keep sodium low.',
+  arteries:{ label: 'Arteries', icon: 'reception-4', obj: 'assets/obj/artery.webp', score: 77, status: 'Watch', note: 'Arterial stiffness slightly elevated. Blood pressure well-managed — keep sodium low.',
              metrics: [{ k: 'Pulse wave', v: '7.4 m/s' }, { k: 'BP', v: '124/79' }, { k: 'Plaque', v: 'Minimal' }], records: ['Vascular scan · 2025'] },
-  joints:  { label: 'Joints', icon: 'bezier2', obj: 'assets/obj/joint.webp', score: 79, tone: 'var(--emd-warning)', status: 'Healthy', note: 'No inflammation flagged. Mild knee wear — low-impact cardio recommended.',
+  joints:  { label: 'Joints', icon: 'bezier2', obj: 'assets/obj/joint.webp', score: 79, status: 'Healthy', note: 'No inflammation flagged. Mild knee wear — low-impact cardio recommended.',
              metrics: [{ k: 'Mobility', v: 'Good' }, { k: 'Inflammation', v: 'Low' }, { k: 'Cartilage', v: 'Normal' }], records: ['Ortho review · 2025'] },
-  voice:   { label: 'Larynx', icon: 'mic', obj: 'assets/obj/larynx.webp', score: 90, tone: 'var(--action)', status: 'Healthy', note: 'Vocal cords healthy, no nodules. Airway clear on last laryngoscopy.',
+  voice:   { label: 'Larynx', icon: 'mic', obj: 'assets/obj/larynx.webp', score: 90, status: 'Healthy', note: 'Vocal cords healthy, no nodules. Airway clear on last laryngoscopy.',
              metrics: [{ k: 'Vocal range', v: 'Normal' }, { k: 'Airway', v: 'Clear' }, { k: 'Reflux', v: 'None' }], records: ['Laryngoscopy · 2024'] },
-  oral:    { label: 'Jaw & Oral', icon: 'emoji-smile', obj: 'assets/obj/jaw.webp', score: 84, tone: 'var(--emd-success)', status: 'Healthy', note: 'No TMJ issues. Last dental cleaning clear — keep up flossing and checkups.',
+  oral:    { label: 'Jaw & Oral', icon: 'emoji-smile', obj: 'assets/obj/jaw.webp', score: 84, status: 'Healthy', note: 'No TMJ issues. Last dental cleaning clear — keep up flossing and checkups.',
              metrics: [{ k: 'TMJ', v: 'Normal' }, { k: 'Cavities', v: '0' }, { k: 'Gum health', v: 'Good' }], records: ['Dental · Mar 2026'] },
 };
 
@@ -298,7 +298,7 @@ const NOTIFS = [
   { id: 2, icon: 'capsule', tone: 'red', title: 'Albuterol refill running low', sub: '1 day of doses left — refill now', when: '2 h ago', unread: true, go: ['refillCart', { add: 5 }] },
   { id: 3, icon: 'calendar-check', tone: 'purple', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon', unread: false, go: ['appointments', {}] },
   { id: 4, icon: 'share', tone: 'green', title: 'Dr. Rao viewed your records', sub: 'Cardiology · ABHA consent expires in 7 days', when: '2 days ago', unread: false, go: ['abhaConsent', {}] },
-  { id: 5, icon: 'shield-fill-check', tone: 'amber', title: 'Vault backed up', sub: '286 records encrypted and synced', when: '20 May', unread: false },
+  { id: 5, icon: 'shield-fill-check', tone: 'amber', title: 'Vault backed up', sub: '286 records synced', when: '20 May', unread: false },
 ];
 
 // ── ABHA (Ayushman Bharat Health Account) ──────────────────────────────────
@@ -493,28 +493,28 @@ const CAT_RECORDS = {
 
 // ── Vitals & trends (14-day series, oldest → newest) ──────────────────────
 const VITALS = {
-  hr:      { label: 'Heart rate', unit: 'bpm', img: 'assets/obj/heart.webp', color: 'var(--accent-text)', current: '68', status: 'Normal', tone: 'green', ref: 'Resting · healthy range 60–100', source: 'Smartwatch · continuous', band: [60, 100], scale: [40, 120],
+  hr:      { label: 'Heart rate', unit: 'bpm', current: '68', status: 'Normal', tone: 'green', ref: 'Resting · healthy range 60–100', source: 'Smartwatch · continuous', band: [60, 100], scale: [40, 120],
              series: [74, 72, 75, 71, 73, 70, 69, 72, 70, 68, 71, 67, 69, 68],
              readings: [['68 bpm', 'Today · 9:20 AM'], ['67 bpm', 'Yesterday · 10:02 PM'], ['71 bpm', 'Yesterday · 8:14 AM'], ['69 bpm', 'Tue · 9:44 PM']],
              insight: 'Resting heart rate is down ~4 bpm over two weeks — a good sign of improving fitness.' },
-  bp:      { label: 'Blood pressure', unit: 'mmHg', img: 'assets/obj/heartmonitor.webp', color: 'var(--action-text)', current: '124/79', status: 'Normal', tone: 'green', ref: 'Target · below 130/85', source: 'Home cuff · manual log', band: [90, 130], scale: [80, 160],
+  bp:      { label: 'Blood pressure', unit: 'mmHg', current: '124/79', status: 'Normal', tone: 'green', ref: 'Target · below 130/85', source: 'Home cuff · manual log', band: [90, 130], scale: [80, 160],
              series: [131, 128, 130, 127, 126, 129, 125, 127, 124, 126, 123, 125, 124, 124],
              series2: [84, 82, 83, 81, 82, 80, 81, 80, 79, 80, 78, 80, 79, 79],
              readings: [['124/79', 'Today · 8:05 AM'], ['125/80', 'Yesterday · 8:12 AM'], ['123/78', 'Wed · 8:30 AM'], ['126/80', 'Tue · 8:02 AM']],
-             insight: 'Systolic is holding under your 130 target for 9 straight days. Keep sodium moderate.' },
-  glucose: { label: 'Blood glucose', unit: 'mg/dL', img: 'assets/obj/glucometer.webp', color: 'var(--success-fg)', current: '112', status: 'Slightly high', tone: 'amber', ref: 'Fasting · target 80–110', source: 'Glucometer · fasting', band: [80, 110], scale: [60, 160],
+             insight: 'Systolic is holding under your 130 target for 9 days in a row.' },
+  glucose: { label: 'Blood glucose', unit: 'mg/dL', current: '112', status: 'Slightly high', tone: 'amber', ref: 'Fasting · target 80–110', source: 'Glucometer · fasting', band: [80, 110], scale: [60, 160],
              series: [121, 118, 124, 115, 117, 112, 119, 114, 116, 111, 113, 116, 110, 112],
              readings: [['112 mg/dL', 'Today · 7:40 AM'], ['110 mg/dL', 'Yesterday · 7:35 AM'], ['116 mg/dL', 'Wed · 7:50 AM'], ['113 mg/dL', 'Tue · 7:42 AM']],
              insight: 'Fasting glucose is 2 mg/dL above target on average. Your A1c recheck is due in 9 days.' },
-  weight:  { label: 'Weight', unit: 'kg', img: 'assets/obj/scale.webp', color: 'var(--action-text)', current: '78.0', status: 'BMI 24.7', tone: 'green', ref: 'Goal · 75 kg by August', source: 'Smart scale · weekly', goal: 75, scale: [70, 85],
+  weight:  { label: 'Weight', unit: 'kg', current: '78.0', status: 'BMI 24.7', tone: 'green', ref: 'Goal · 75 kg by August', source: 'Smart scale · weekly', goal: 75, scale: [70, 85],
              series: [80.2, 80.0, 79.6, 79.8, 79.4, 79.1, 79.2, 78.8, 78.9, 78.5, 78.4, 78.2, 78.1, 78.0],
              readings: [['78.0 kg', 'Today · 7:00 AM'], ['78.1 kg', 'Mon · 7:05 AM'], ['78.4 kg', '18 May · 7:02 AM'], ['78.9 kg', '11 May · 7:10 AM']],
              insight: '2.2 kg down since April — on pace for your 75 kg goal.' },
-  steps:   { label: 'Activity', unit: 'steps', img: 'assets/obj/running.webp', color: 'var(--warn-fg)', current: '6,420', status: 'On track', tone: 'amber', ref: 'Goal · 8,000 steps/day', source: 'Phone + smartwatch', goal: 8000, scale: [0, 10000],
+  steps:   { label: 'Activity', unit: 'steps', current: '6,420', status: 'On track', tone: 'amber', ref: 'Goal · 8,000 steps/day', source: 'Phone + smartwatch', goal: 8000, scale: [0, 10000],
              series: [5200, 7100, 6400, 4800, 8200, 7600, 3900, 6800, 7200, 5900, 6100, 8400, 7000, 6420],
              readings: [['6,420 steps', 'Today'], ['7,000 steps', 'Yesterday'], ['8,400 steps', 'Wed'], ['6,100 steps', 'Tue']],
              insight: 'You hit your 8k goal twice this week. An evening walk usually closes the gap.' },
-  temp:    { label: 'Temperature', unit: '°C', img: 'assets/obj/thermometer.webp', color: 'var(--action-text)', current: '36.8', status: 'Normal', tone: 'green', ref: 'Normal · 36.1–37.2', source: 'Thermometer · manual', band: [36.1, 37.2], scale: [35.5, 38.5],
+  temp:    { label: 'Temperature', unit: '°C', current: '36.8', status: 'Normal', tone: 'green', ref: 'Normal · 36.1–37.2', source: 'Thermometer · manual', band: [36.1, 37.2], scale: [35.5, 38.5],
              series: [36.7, 36.8, 36.6, 36.9, 36.8, 36.7, 36.8, 37.0, 36.8, 36.7, 36.8, 36.9, 36.7, 36.8],
              readings: [['36.8 °C', 'Today · 8:00 AM'], ['36.7 °C', 'Yesterday'], ['36.9 °C', 'Wed'], ['36.8 °C', 'Tue']],
              insight: 'Stable and normal across the last two weeks.' },
@@ -570,19 +570,18 @@ const FAQS = [
     ['Can I cancel an SOS?', 'You can cancel the app’s request attempt and the app records the outcome. Cancelling here does not end a 112 call or guarantee that a service which already acknowledged the request will stop. Contact that service directly.'],
   ] },
   { group: 'Records & ABHA', icon: 'file-medical', tone: 'blue', qs: [
-    ['Where do my records live?', 'Clinical records stay in your ABHA and move over ABDM with your consent. EaseMyDisease stores only what ABHA doesn’t — like insurance and self-tracking.'],
-    ['How do I add an old paper report?', 'Vault → Add: scan it with your camera. We OCR the values and file it in the right category automatically.'],
-    ['Who can see my records?', 'Nobody without your consent. Check Profile → Privacy → Access log to see every view, and revoke any grant from ABHA → Consent.'],
+    ['Where do my records live?', 'Hospital and lab records stay with the place that made them and come to you over ABDM, with your consent. What you add yourself is kept in EaseMyDisease.'],
+    ['How do I add an old paper report?', 'Open Records, tap the plus and take a photo. We read the values, you check them, and then they are filed.'],
+    ['Who can see my records?', 'Nobody without your consent. Open You, then Privacy, then Access log to see every view. To stop someone, open ABHA, then Consent.'],
   ] },
   { group: 'Consults & payments', icon: 'chat-dots', tone: 'purple', qs: [
-    ['How do video consults work?', 'Book a slot, pay in-app, and join from Appointments. Notes and prescriptions sync to your vault automatically after the call.'],
-    ['Can I pay at the clinic instead?', 'Yes — choose “Pay at clinic” at checkout for in-person visits. Video consults are prepaid.'],
-    ['How do refunds work?', 'Cancel more than 2 hours before the slot for a full refund to the original payment method within 3–5 days.'],
+    ['How do video consults work?', 'Pick a time, pay in the app and join from Appointments. Notes and prescriptions are in Records after the call.'],
+    ['Can I pay at the clinic instead?', 'Yes, for visits in person. Choose Pay at clinic. Video visits are paid first.'],
+    ['How do refunds work?', 'Cancel more than 2 hours before the slot for a full refund to the original payment method within 3 to 5 days.'],
   ] },
   { group: 'Account & privacy', icon: 'shield-lock', tone: 'green', qs: [
-    ['Is my data encrypted?', 'Yes — end-to-end. Your vault is encrypted on your device and we cannot read it without your key.'],
-    ['How do I export everything?', 'Profile → Privacy & data → Export all data gives you a FHIR bundle and PDFs of every record.'],
-    ['How do I delete my account?', 'Profile → Privacy & data → Delete account. Your ABHA is never deleted by us — it stays yours on ABDM.'],
+    ['How do I export everything?', 'Open You, then Privacy, then Export. You get a PDF of every record and one file that other health apps can read.'],
+    ['How do I delete my account?', 'Open You, then Privacy, then Delete account. We never delete your ABHA. It stays yours on ABDM.'],
   ] },
 ];
 
@@ -590,18 +589,18 @@ const FAQS = [
 const ACCESS_LOG = [
   { who: 'Dr. Amita Rao', org: 'Lakeside Hospital · Cardiology', what: 'Viewed lipid panel + 2 records', when: 'Yesterday · 4:12 PM', via: 'ABHA consent', tone: 'blue', initials: 'AR' },
   { who: 'Sample Health', org: 'Claim CLM-4471', what: 'Viewed discharge summary', when: '20 May · 11:02 AM', via: 'ABHA consent', tone: 'amber', initials: 'SH' },
-  { who: 'You', org: 'This device · Bengaluru', what: 'Exported vault backup', when: '20 May · 9:00 AM', via: 'In-app', tone: 'green', initials: 'AP' },
+  { who: 'You', org: 'This device · Bengaluru', what: 'Exported a backup', when: '20 May · 9:00 AM', via: 'In-app', tone: 'green', initials: 'AP' },
   { who: 'Lakeside Hospital ER', org: 'Emergency team', what: 'Viewed critical records', when: '18 Feb · 6:44 PM', via: 'Break the Glass', tone: 'red', initials: 'ER' },
 ];
 
 // ── Unified activity feed ──────────────────────────────────────────────────
 const ACTIVITY = [
-  { icon: 'clipboard2-pulse', tone: 'blue', title: "Lipid panel uploaded & OCR'd", sub: 'Bluebird Labs', when: 'Today · 9:02 AM', go: ['labDetail', { id: 'lipid' }] },
+  { icon: 'clipboard2-pulse', tone: 'blue', title: 'Lipid panel added and read', sub: 'Bluebird Labs', when: 'Today · 9:02 AM', go: ['labDetail', { id: 'lipid' }] },
   { icon: 'share', tone: 'green', title: 'Records shared with Dr. Rao', sub: 'Cardiology · expires in 7 days', when: 'Yesterday · 4:10 PM', go: ['accessLog', {}] },
   { icon: 'capsule', tone: 'purple', title: 'Metformin refill requested', sub: '60 tablets · Maple Pharmacy', when: 'Yesterday · 9:30 AM', go: ['orderTrack', { id: 'ord1' }] },
   { icon: 'calendar-check', tone: 'blue', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon · 2:22 PM', go: ['apptDetail', { id: 1 }] },
   { icon: 'check2', tone: 'green', title: 'SOS test alert — resolved', sub: 'Drill · contacts acknowledged', when: 'Sat · 9:14 PM', go: ['incidentDetail', { id: 'inc2' }] },
-  { icon: 'shield-fill-check', tone: 'amber', title: 'Vault backed up', sub: '286 records encrypted & synced', when: '20 May', go: null },
+  { icon: 'shield-fill-check', tone: 'amber', title: 'Vault backed up', sub: '286 records synced', when: '20 May', go: null },
   { icon: 'activity', tone: 'red', title: 'BP logged — 124/79', sub: 'Within your target range', when: '19 May · 8:05 AM', go: ['vitalDetail', { metric: 'bp' }] },
   { icon: 'file-earmark-medical', tone: 'green', title: 'Discharge summary fetched', sub: 'Orchid Hospital · via ABHA', when: '02 Feb', go: ['abhaRecords', {}] },
 ];
@@ -652,85 +651,12 @@ const GENERICS = {
   6: { name: 'Glargine biosimilar 20 U',      maker: 'Biocon · doctor-approved',    price: 640 },
 };
 const ORDERS = [
-  { id: 'ord1', pharmacy: 'Maple Pharmacy', branch: 'Koramangala 4th Block', status: 'Out for delivery', stage: 3, eta: 'Arriving ~7:40 PM', placed: 'Today · 5:12 PM', total: '₹222', tone: 'green', active: true, partner: 'Ravi K', vehicle: 'Bike · KA 05 MJ 4412', otp: '4471',
+  { id: 'ord1', pharmacy: 'Maple Pharmacy', branch: 'Koramangala 4th Block', status: 'Out for delivery', stage: 3, eta: 'Arriving ~1:40 PM', placed: 'Today · 10:12 AM', total: '₹222', tone: 'green', active: true, partner: 'Ravi K', vehicle: 'Bike · KA 05 MJ 4412', otp: '4471',
     items: [['Metformin 500 mg', '60 tablets', '₹42'], ['Vitamin D3 2000 IU', '60 capsules', '₹180']],
-    steps: [['Order placed', '5:12 PM'], ['Prescription verified', '5:20 PM'], ['Packed at store', '6:05 PM'], ['Out for delivery', '6:48 PM'], ['Delivered', '—']] },
+    steps: [['Order placed', '10:12 AM'], ['Prescription verified', '10:20 AM'], ['Packed at store', '11:05 AM'], ['Out for delivery', '12:48 PM'], ['Delivered', '—']] },
   { id: 'ord0', pharmacy: 'Banyan Pharmacy', branch: '80 Feet Road', status: 'Delivered', stage: 5, eta: 'Delivered 02 May · 1:02 PM', placed: '02 May · 11:04 AM', total: '₹96', tone: 'gray', active: false, partner: 'Suresh M', vehicle: 'Bike', otp: '—',
     items: [['Omeprazole 20 mg', '30 capsules', '₹96']],
     steps: [['Order placed', '11:04 AM'], ['Prescription verified', '11:10 AM'], ['Packed at store', '11:40 AM'], ['Out for delivery', '12:15 PM'], ['Delivered', '1:02 PM']] },
-];
-
-// ── Security & compliance register ───────────────────────────────────────
-// India-first (ABDM ecosystem + DPDP) with the global frameworks that
-// actually apply to a consumer health app. Each entry powers one row in
-// the Security & compliance hub; `go` deep-links to where it lives in-app.
-const COMPLIANCE = [
-  // India
-  { id: 'abdm', region: 'india', name: 'ABDM', full: 'Ayushman Bharat Digital Mission', status: 'Certified', tone: 'blue', icon: 'heart-pulse',
-    sub: 'M1 · M2 · M3',
-    means: 'EaseMyDisease is certified against all three ABDM milestones — creating and verifying ABHA (M1), linking your records as a health repository (M2), and fetching records with consent as a health information user (M3).',
-    points: ['ABHA create, link & verify — M1', 'Records linked over care contexts — M2', 'Consent-based record fetch — M3', 'Scan & Share at OPD counters', 'HPR-verified doctors · HFR-listed facilities'],
-    go: ['abhaHub', {}], goLabel: 'Open ABHA' },
-  { id: 'dpdp', region: 'india', name: 'DPDP Act 2023', full: 'Digital Personal Data Protection Act', status: 'Compliant', tone: 'green', icon: 'shield-lock',
-    sub: 'Your data rights',
-    means: 'India’s data-protection law. Every use of your data needs a stated purpose, a plain-language notice and your consent — with a Grievance Officer you can reach in the app.',
-    points: ['Itemised notice in English, हिन्दी and 10 more languages', 'See, correct, erase and nominate — in the app', 'Consent as easy to withdraw as to give', 'Breach alerts to you without delay · report to the Board within 72 hours', 'Under-18s only with verified parental consent'],
-    go: ['dataRights', {}], goLabel: 'Use your data rights' },
-  { id: 'tpg', region: 'india', name: 'Telemedicine', full: 'MoHFW · NMC Telemedicine Practice Guidelines', status: 'Compliant', tone: 'purple', icon: 'camera-video',
-    sub: 'Registered doctors',
-    means: 'Video and chat consults follow the national telemedicine rules — NMC-registered doctors, patient consent before recording, and signed e-prescriptions only where permitted.',
-    points: ['Name, qualification and registration number on every profile', 'Your age and identity confirmed before a consult', 'Consent captured before recording', 'Signed e-Rx · no Schedule X or narcotic drugs over tele', 'Advice comes only from doctors — never from AI'],
-    go: ['doctors', {}], goLabel: 'Find a doctor' },
-  { id: 'nhcx', region: 'india', name: 'NHCX', full: 'National Health Claims Exchange · NHA + IRDAI', status: 'Connected', tone: 'amber', icon: 'receipt',
-    sub: 'Insurance claims',
-    means: 'Cashless pre-auths and reimbursements are exchanged with your insurer over NHCX — one standard pipe instead of hospital-by-hospital paperwork, so claims settle faster.',
-    points: ['Standardised e-claims with Sample Health', 'Live status from insurer to app', 'Paperless pre-authorisation'],
-    go: ['claims', {}], goLabel: 'Track claims' },
-  { id: 'cdsco', region: 'india', name: 'Pharmacy rules', full: 'Drugs and Cosmetics Act · Schedule H/H1', status: 'Compliant', tone: 'red', icon: 'capsule',
-    sub: 'Licensed · verified Rx',
-    means: 'Medicine orders are fulfilled only by licensed pharmacies. A pharmacist verifies every prescription before dispatch, and generic substitutes are CDSCO-approved equivalents.',
-    points: ['Pharmacist checks every order', 'Schedule H/H1 need a valid Rx', 'Only licensed generic makers'],
-    go: ['pharmacy', {}], goLabel: 'Open pharmacy' },
-  { id: 'certin', region: 'india', name: 'IT Act & CERT-In', full: 'Information Technology Act, 2000 · CERT-In Directions 2022', status: 'Compliant', tone: 'blue', icon: 'shield-shaded',
-    sub: 'Security · incidents',
-    means: 'Health data is sensitive personal data under the IT Act. We follow the required security practices and report qualifying cyber incidents to CERT-In.',
-    points: ['Incidents reported to CERT-In within 6 hours', 'Security logs kept in India for 180 days', 'Annual audit by a CERT-In empanelled auditor'] },
-  { id: 'ecom', region: 'india', name: 'Consumer rules', full: 'Consumer Protection (E-Commerce) Rules, 2020', status: 'Compliant', tone: 'amber', icon: 'bag-check',
-    sub: 'Prices, sellers, refunds',
-    means: 'Every booking and medicine order shows the full price, who is selling, and the refund and cancellation terms before you pay — with a named Grievance Officer.',
-    points: ['Total price with taxes before payment', 'Seller and licence shown on every order', 'Grievances acknowledged in 48 hours, resolved in a month or sooner'],
-    go: ['grievance', {}], goLabel: 'Grievance redressal' },
-  // Global
-  { id: 'gdpr', region: 'global', name: 'GDPR', full: 'EU General Data Protection Regulation', status: 'Compliant', tone: 'blue', icon: 'globe2',
-    sub: 'For users in the EU / EEA',
-    means: 'If you use EaseMyDisease from the EU, GDPR rights apply automatically — portability, erasure, and processing records — with EU data kept on EU infrastructure.',
-    points: ['Data portability (FHIR bundle)', 'Right to be forgotten', 'EU data stays in the EU', 'DPO contactable in-app'],
-    go: ['privacy', {}], goLabel: 'Exercise your rights' },
-  { id: 'hipaa', region: 'global', name: 'HIPAA', full: 'US Health Insurance Portability and Accountability Act', status: 'Ready', tone: 'purple', icon: 'shield-fill-check',
-    sub: 'Safeguards for US care partners',
-    means: 'Security-rule safeguards — encryption, access controls, audit trails — are already in place, so US providers and insurers can connect under a business-associate agreement when EMD operates in the US.',
-    points: ['PHI encrypted in transit & at rest', 'Role-based access + audit trails', 'BAA-ready for US partners'] },
-  { id: 'iso', region: 'global', name: 'ISO 27001:2022', full: 'Information security management', status: 'Certified', tone: 'green', icon: 'patch-check',
-    sub: 'Independently audited ISMS',
-    means: 'Our security management system — how we build, run and monitor the service — is certified and re-audited annually by an accredited body.',
-    points: ['Annual surveillance audits', 'Risk-managed change control', 'Vendor & cloud due diligence'] },
-  { id: 'soc2', region: 'global', name: 'SOC 2 Type II', full: 'Service Organization Controls', status: 'Audited', tone: 'amber', icon: 'clipboard-check',
-    sub: 'Controls proven over time',
-    means: 'An independent auditor verified our security, availability and confidentiality controls operating effectively over a 12-month window — the report enterprises and insurers ask for.',
-    points: ['Security · availability · confidentiality', '12-month observation window', 'Report available to partners'] },
-  { id: 'fhir', region: 'global', name: 'HL7 FHIR R4', full: 'Fast Healthcare Interoperability Resources', status: 'Native', tone: 'blue', icon: 'diagram-3',
-    sub: 'The same standard ABDM speaks',
-    means: 'Your records are stored and exchanged as FHIR resources — the global interoperability standard that ABDM, US and EU systems all use. Your data is portable anywhere, by design.',
-    points: ['FHIR-native record store', 'One-tap FHIR bundle export', 'Interoperable with ABDM, US & EU systems'],
-    go: ['privacy', {}], goLabel: 'Export your data' },
-  { id: 'wcag', region: 'global', name: 'WCAG 2.1 AA', full: 'Web Content Accessibility Guidelines', status: 'Conformant', tone: 'green', icon: 'universal-access-circle',
-    sub: 'Usable by everyone',
-    means: 'Contrast, touch-target sizes, screen-reader labels and reduced-motion support meet WCAG 2.1 AA — healthcare has to work for every body.',
-    points: ['AA contrast across light & dark', '44px+ touch targets', 'Reduced-motion respected', 'Meets India’s IS 17802 accessibility standard (RPwD Act)'] },
-  { id: 'fedramp', region: 'global', name: 'FedRAMP', full: 'US federal cloud authorization', status: 'Not applicable', tone: 'gray', icon: 'bank2',
-    sub: 'Only for US government cloud vendors',
-    means: 'FedRAMP authorizes cloud services sold to US federal agencies. It doesn’t apply to a consumer health app — it enters the roadmap only if EMD serves US government health programs.',
-    points: ['Not required for consumer health apps', 'Revisited if US federal contracts arise'] },
 ];
 
 // Administration facts per prescription (append-only; nothing above is changed).
@@ -785,4 +711,7 @@ function docCred(key) {
   return (d && d.reg && d.regVerifiedOn) ? { reg: d.reg, council: d.regCouncil, verifiedOn: d.regVerifiedOn, hprId: d.hprId || null } : null;
 }
 
-window.DB = { USER, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, labRowLine, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, COMPLIANCE, docCred, NMC_LINE, NMC_LINE_HI };
+// The demo's clock: it starts at 1:05 PM on Friday 12 June 2026, as in the status bar, and runs from there
+const now = () => new Date(new Date(2026, 5, 12, 13, 5).getTime() + performance.now());
+
+window.DB = { now, USER, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, labRowLine, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };

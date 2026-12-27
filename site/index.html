@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EaseMyDisease — Medical help, the moment you need it</title>
-<meta name="description" content="EaseMyDisease puts one-touch emergency SOS, your health vault, an interactive body map, doctors on call and medication tracking into one calm app. Built for the whole family.">
-<meta name="theme-color" content="#E7E6EF">
-<meta property="og:title" content="EaseMyDisease — Medical help, the moment you need it">
-<meta property="og:description" content="Emergency response, your health records, and doctors on call — all in one calm place.">
+<title>EaseMyDisease: medical help, the moment you need it</title>
+<meta name="description" content="SOS, health records, a body map, doctors and medicines in one calm app for the whole family. Coming soon.">
+<meta name="theme-color" content="#E9E8F1">
+<meta property="og:title" content="EaseMyDisease: medical help, the moment you need it">
+<meta property="og:description" content="SOS, health records and doctors in one calm app, for your whole family.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/logos/logo-circle-light.png">
 <link rel="icon" type="image/png" href="assets/logos/logo-128.png">
 <link rel="apple-touch-icon" href="assets/logos/logo-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="styles.css">
 <script>/* before first paint: saved theme, or the system's, and a mark that scripts run */
@@ -23,452 +23,135 @@
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ============================== HEADER ============================== -->
-<header class="bar" id="siteHeader">
-  <a class="brand" href="#top" aria-label="EaseMyDisease, back to top"><span class="brand-dish"><img src="assets/logos/logo-128.png" width="40" height="40" alt=""></span><span>Ease<b>My</b>Disease</span></a>
-  <nav class="track" id="track" aria-label="Primary"><span class="well" aria-hidden="true"></span><a href="#sos">SOS</a><a href="#body">Body Map</a><a href="#vault">Health Vault</a><a href="#doctors">Doctors</a><a href="#meds">Meds</a><a href="#security">Security</a><a href="#screens">Every screen</a></nav>
-  <div class="bar-end">
-    <button type="button" class="switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark theme"><i class="bi bi-sun-fill" aria-hidden="true"></i><i class="bi bi-moon-stars-fill" aria-hidden="true"></i><span class="knob" aria-hidden="true"></span></button>
-    <a href="#download" class="key act bar-cta"><i class="bi bi-clock" aria-hidden="true"></i>Coming soon</a>
-    <button type="button" class="key round" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i class="bi bi-list" aria-hidden="true"></i></button>
-  </div>
+<header class="bar">
+  <a class="brand" href="#top"><img src="assets/logos/logo-128.png" width="40" height="40" alt="">EaseMyDisease</a>
+  <nav class="track" aria-label="On this page"><span class="well" aria-hidden="true"></span><a href="#sos">The app</a><a href="#family">Family</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <button type="button" class="switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark theme"><i class="bi bi-sun" aria-hidden="true"></i><i class="bi bi-moon" aria-hidden="true"></i><span class="knob" aria-hidden="true"></span></button>
 </header>
-
-<!-- small-screen menu -->
-<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <button type="button" class="key round" id="drawerClose" aria-label="Close menu"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-  <a href="#sos">SOS Emergency</a>
-  <a href="#body">Body Map</a>
-  <a href="#vault">Health Vault</a>
-  <a href="#doctors">Doctors on call</a>
-  <a href="#meds">Medications</a>
-  <a href="#security">Security</a>
-  <a href="#family">Family &amp; profile</a>
-  <a href="#screens">Every screen</a>
-  <a href="#pricing">Pricing</a>
-  <a href="#download" class="key act"><i class="bi bi-clock" aria-hidden="true"></i>Coming soon</a>
-</div>
 
 <main id="main">
 
-<!-- ============================== HERO ============================== -->
-<section class="hero wrap">
-  <div class="hero-copy">
-    <p class="kicker">Your calm in a crisis</p>
-    <h1>Medical help, <span>the moment you need it.</span></h1>
-    <p class="lede">Emergency response, your health records, and doctors on call — all in one calm place. Built for your whole family.</p>
-    <div class="keys">
-      <a href="#download" class="key act big"><i class="bi bi-clock" aria-hidden="true"></i>Coming soon</a>
-      <a href="#sos" class="key big"><i class="bi bi-play-circle" aria-hidden="true"></i>See how SOS works</a>
-    </div>
+<!-- One phone stays in view. Each chapter names its screens and, in percent of the screen, where the finger taps. -->
+<section class="story" id="story" aria-label="What the app does">
+  <div class="hero" id="home" data-shots="home">
+    <h1>Medical help, the moment you need it</h1>
+    <p>SOS, health records and doctors in one calm app, for your whole family.</p>
+    <div class="do"><a class="key act" href="#download">Coming soon</a><a class="link" href="#sos">See how SOS works</a></div>
   </div>
-  <div class="hero-art">
-    <div class="rings rise" aria-hidden="true"><i></i><i></i><i></i></div>
-    <figure class="demo rise" data-demo="home" data-taps="30,93|70,93">
-      <div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="home"><img class="on-light" src="assets/screens/home-light.webp" width="558" height="1251" alt="Home screen: health, doses and movement rings, vitals, the next dose and the next consult" fetchpriority="high" decoding="async"><img class="on-dark" src="assets/screens/home-dark.webp" width="558" height="1251" alt="Home screen: health, doses and movement rings, vitals, the next dose and the next consult" fetchpriority="high" decoding="async"></div>
-        <div class="shot" data-shot="vault"><img class="on-light" src="assets/screens/vault-light.webp" width="558" height="1251" alt="Health vault: 286 records across 8 types, with search and recent reports" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/vault-dark.webp" width="558" height="1251" alt="Health vault: 286 records across 8 types, with search and recent reports" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="doctors"><img class="on-light" src="assets/screens/doctors-light.webp" width="558" height="1251" alt="Find a doctor: specialities, search and a list with fees and next slots" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/doctors-dark.webp" width="558" height="1251" alt="Find a doctor: specialities, search and a list with fees and next slots" loading="lazy" decoding="async"></div>
-      </div>
-    </div>
-    </figure>
-    <img class="care" src="assets/obj/care.webp" width="900" height="900" alt="A caregiver pushes an older person in a wheelchair, with a red heart above them" fetchpriority="high">
+
+  <div class="stage">
+    <span class="dish" id="dish" aria-hidden="true"></span>
+    <div class="phone"><div class="glass" id="glass">
+      <div class="shot on" data-shot="home"><img class="on-light" src="assets/screens/home-light.webp" width="558" height="1251" alt="Home: the dose to take now, one reading to watch and the next visit" decoding="async" fetchpriority="high"><img class="on-dark" src="assets/screens/home-dark.webp" width="558" height="1251" alt="Home: the dose to take now, one reading to watch and the next visit" decoding="async" fetchpriority="high"></div>
+      <div class="shot" data-shot="sos" aria-hidden="true"><img class="on-light" src="assets/screens/sos-light.webp" width="558" height="1251" alt="SOS: one large red button that says hold 3 seconds" decoding="async"><img class="on-dark" src="assets/screens/sos-dark.webp" width="558" height="1251" alt="SOS: one large red button that says hold 3 seconds" decoding="async"></div>
+      <div class="shot" data-shot="soshold" aria-hidden="true"><img class="on-light" src="assets/screens/soshold-light.webp" width="558" height="1251" alt="The SOS button half way through the three second hold" decoding="async"><img class="on-dark" src="assets/screens/soshold-dark.webp" width="558" height="1251" alt="The SOS button half way through the three second hold" decoding="async"></div>
+      <div class="shot" data-shot="sospending" aria-hidden="true"><img class="on-light" src="assets/screens/sospending-light.webp" width="558" height="1251" alt="The request screen, with a button to call 112" decoding="async"><img class="on-dark" src="assets/screens/sospending-dark.webp" width="558" height="1251" alt="The request screen, with a button to call 112" decoding="async"></div>
+      <div class="shot" data-shot="body" aria-hidden="true"><img class="on-light" src="assets/screens/body-light.webp" width="558" height="1251" alt="Body map: a figure with the organs to tap" decoding="async"><img class="on-dark" src="assets/screens/body-dark.webp" width="558" height="1251" alt="Body map: a figure with the organs to tap" decoding="async"></div>
+      <div class="shot" data-shot="heart" aria-hidden="true"><img class="on-light" src="assets/screens/heart-light.webp" width="558" height="1251" alt="Heart: the tests and readings behind it" decoding="async"><img class="on-dark" src="assets/screens/heart-dark.webp" width="558" height="1251" alt="Heart: the tests and readings behind it" decoding="async"></div>
+      <div class="shot" data-shot="vault" aria-hidden="true"><img class="on-light" src="assets/screens/vault-light.webp" width="558" height="1251" alt="Records: search, eight kinds of record and what is new" decoding="async"><img class="on-dark" src="assets/screens/vault-dark.webp" width="558" height="1251" alt="Records: search, eight kinds of record and what is new" decoding="async"></div>
+      <div class="shot" data-shot="review" aria-hidden="true"><img class="on-light" src="assets/screens/review-light.webp" width="558" height="1251" alt="A photographed report, read by the app and ready to check" decoding="async"><img class="on-dark" src="assets/screens/review-dark.webp" width="558" height="1251" alt="A photographed report, read by the app and ready to check" decoding="async"></div>
+      <div class="shot" data-shot="lab" aria-hidden="true"><img class="on-light" src="assets/screens/lab-light.webp" width="558" height="1251" alt="A cholesterol test with each value on a scale" decoding="async"><img class="on-dark" src="assets/screens/lab-dark.webp" width="558" height="1251" alt="A cholesterol test with each value on a scale" decoding="async"></div>
+      <div class="shot" data-shot="doctors" aria-hidden="true"><img class="on-light" src="assets/screens/doctors-light.webp" width="558" height="1251" alt="Find a doctor: search, specialities and who is free today" decoding="async"><img class="on-dark" src="assets/screens/doctors-dark.webp" width="558" height="1251" alt="Find a doctor: search, specialities and who is free today" decoding="async"></div>
+      <div class="shot" data-shot="booking" aria-hidden="true"><img class="on-light" src="assets/screens/booking-light.webp" width="558" height="1251" alt="Booking: video, voice, in person or chat, then the day and the time" decoding="async"><img class="on-dark" src="assets/screens/booking-dark.webp" width="558" height="1251" alt="Booking: video, voice, in person or chat, then the day and the time" decoding="async"></div>
+      <div class="shot" data-shot="booked" aria-hidden="true"><img class="on-light" src="assets/screens/booked-light.webp" width="558" height="1251" alt="The visit is booked" decoding="async"><img class="on-dark" src="assets/screens/booked-dark.webp" width="558" height="1251" alt="The visit is booked" decoding="async"></div>
+      <div class="shot" data-shot="meds" aria-hidden="true"><img class="on-light" src="assets/screens/meds-light.webp" width="558" height="1251" alt="Medicines: what is running low, with one button to order, and what is taken now" decoding="async"><img class="on-dark" src="assets/screens/meds-dark.webp" width="558" height="1251" alt="Medicines: what is running low, with one button to order, and what is taken now" decoding="async"></div>
+      <div class="shot" data-shot="refill" aria-hidden="true"><img class="on-light" src="assets/screens/refill-light.webp" width="558" height="1251" alt="The refill basket with its total" decoding="async"><img class="on-dark" src="assets/screens/refill-dark.webp" width="558" height="1251" alt="The refill basket with its total" decoding="async"></div>
+      <div class="shot" data-shot="order" aria-hidden="true"><img class="on-light" src="assets/screens/order-light.webp" width="558" height="1251" alt="Where the order is now" decoding="async"><img class="on-dark" src="assets/screens/order-dark.webp" width="558" height="1251" alt="Where the order is now" decoding="async"></div>
+      <div class="shot" data-shot="share" aria-hidden="true"><img class="on-light" src="assets/screens/share-light.webp" width="558" height="1251" alt="Sharing a report: with whom and for how long" decoding="async"><img class="on-dark" src="assets/screens/share-dark.webp" width="558" height="1251" alt="Sharing a report: with whom and for how long" decoding="async"></div>
+      <div class="shot" data-shot="consent" aria-hidden="true"><img class="on-light" src="assets/screens/consent-light.webp" width="558" height="1251" alt="Requests to see records, waiting for an answer" decoding="async"><img class="on-dark" src="assets/screens/consent-dark.webp" width="558" height="1251" alt="Requests to see records, waiting for an answer" decoding="async"></div>
+      <div class="shot" data-shot="log" aria-hidden="true"><img class="on-light" src="assets/screens/log-light.webp" width="558" height="1251" alt="Who saw the records, day by day" decoding="async"><img class="on-dark" src="assets/screens/log-dark.webp" width="558" height="1251" alt="Who saw the records, day by day" decoding="async"></div>
+      <span class="dimple" id="dimple" aria-hidden="true"></span>
+      <button type="button" class="hold" id="hold" aria-label="Demo of the SOS button: press and hold for three seconds. Nothing is sent."></button>
+    </div></div>
+    <button type="button" class="key round play" id="play" aria-label="Play this on the phone" hidden><i class="bi bi-play" aria-hidden="true"></i></button>
+    <span class="path" id="path" aria-hidden="true"><b></b></span>
   </div>
+
+  <article class="chapter" id="sos" data-shots="sos soshold sospending" data-taps="50,33,hold">
+    <h2>Hold for help</h2>
+    <p>Hold the red button for three seconds. Your location and medical ID go to the people you chose, and 112 is one tap away.</p>
+    <p class="note">Try it on the phone. Nothing is sent.</p>
+  </article>
+  <article class="chapter" id="body" data-shots="body heart" data-taps="55,39">
+    <h2>See your health, organ by organ</h2>
+    <p>Tap the heart, the lungs or the liver to see the tests behind it, in plain words.</p>
+  </article>
+  <article class="chapter" id="vault" data-shots="vault review lab" data-taps="86,10|50,86">
+    <h2>Every report in one place</h2>
+    <p>Photograph a report or a prescription. The app reads it, you check it, and it is filed.</p>
+  </article>
+  <article class="chapter" id="doctors" data-shots="doctors booking booked" data-taps="50,51|50,88">
+    <h2>Book a doctor in three taps</h2>
+    <p>Compare fees and free times, then meet by video, by chat or in person.</p>
+  </article>
+  <article class="chapter" id="meds" data-shots="meds refill order" data-taps="50,43|50,92">
+    <h2>Never miss a dose, or a refill</h2>
+    <p>See what to take now and what runs out next, and order before the strip is empty.</p>
+  </article>
+  <article class="chapter" id="security" data-shots="share consent log" data-taps="50,92|50,36">
+    <h2>You decide who sees what</h2>
+    <p>Share a report for a day, a week or a month. Stop it whenever you like, and see who looked.</p>
+  </article>
 </section>
 
-<!-- ============================== TRUST STRIP ============================== -->
-<div class="wrap">
-  <div class="slot rise">
-    <p>Built on healthcare-grade standards</p>
-    <ul><li><i class="bi bi-hospital-fill" aria-hidden="true"></i>FHIR interoperable</li><li><i class="bi bi-fingerprint" aria-hidden="true"></i>Biometric lock</li><li><i class="bi bi-translate" aria-hidden="true"></i>EN · ES · HI</li></ul>
-  </div>
-</div>
-
-<!-- ============================== FIVE LIFELINES ============================== -->
-<section class="wrap block" id="features">
-  <header class="head">
-    <p class="kicker">One app · five lifelines</p>
-    <h2>Everything your health needs, in one calm place</h2>
-    <p class="lede">From a life-threatening emergency to a routine prescription refill — every flow is one tap away, and every record stays yours. Scroll on to watch each one in action.</p>
-  </header>
-  <ul class="plate cells rise">
-      <li class="cell big"><span class="dish"><img src="assets/obj/sos.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><div><h3>SOS Emergency</h3><p>Hold for 3 seconds to dispatch help with your live location, medical profile and contacts — automatically.</p><a href="#sos">Hold-to-dispatch <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></li>
-      <li class="cell "><span class="dish"><img src="assets/obj/records.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><div><h3>Health Vault</h3><p>286 searchable records. Scan anything and OCR files it in the right category instantly.</p><a href="#vault">Records &amp; OCR <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></li>
-      <li class="cell "><span class="dish"><img src="assets/obj/mannequin.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><div><h3>Interactive Body Map</h3><p>Tap any organ to see a function &amp; fitness score blended from your latest labs, vitals and wearables.</p><a href="#body">Explore in 3D <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></li>
-      <li class="cell "><span class="dish"><img src="assets/obj/doctor.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><div><h3>Doctors on call</h3><p>Find, book and video-consult a doctor — with live translation and notes synced to your vault.</p><a href="#doctors">Book a consult <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></li>
-      <li class="cell "><span class="dish"><img src="assets/obj/capsule.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><div><h3>Medications</h3><p>Track adherence, get refill alerts before you run out, and set a daily reminder schedule per medication.</p><a href="#meds">Adherence &amp; refills <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></li>
-      <li class="cell wide"><span class="dish"><img src="assets/obj/people.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><div><h3>Family vaults</h3><p>One account for the people you care for. Manage records, meds and emergencies and switch profiles anytime.</p><a href="#family">Whole-family care <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></li>
-  </ul>
-</section>
-
-<!-- ============================== FEATURES ON THE GROOVE ============================== -->
-<section class="wrap rows" id="rows" aria-label="The app in action">
-<div class="spine" aria-hidden="true"><b></b></div>
-
-<article class="row red" id="sos">
-  <div class="row-copy">
-    <p class="kicker"><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>SOS Emergency</p>
-    <h3>One press can save a life</h3>
-    <p class="lede">The big red button is the heart of the app. Hold it for three seconds and EaseMyDisease dispatches emergency services — no fumbling, no explaining, in any state.</p>
-    <ul class="points">
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Hold to dispatch.</b> A 3-second hold prevents accidental triggers; release any time to cancel.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Your data, sent automatically.</b> Live location, vitals, allergies, conditions and emergency contacts go to the responder instantly.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Watch help arrive.</b> Live ETA, responder name and a direct line to your dispatcher — “Help is on the way.”</p></li>
-    </ul>
-  </div>
-  <div class="station rise" aria-hidden="true"><img src="assets/obj/sos.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></div>
-  <figure class="demo rise" data-demo="sos" data-taps="50,30,hold">
-    <div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="sos"><img class="on-light" src="assets/screens/sos-light.webp" width="558" height="1251" alt="SOS screen with a large red button that says hold 3 seconds" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/sos-dark.webp" width="558" height="1251" alt="SOS screen with a large red button that says hold 3 seconds" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="soshold"><img class="on-light" src="assets/screens/soshold-light.webp" width="558" height="1251" alt="SOS button half way through the three second hold" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/soshold-dark.webp" width="558" height="1251" alt="SOS button half way through the three second hold" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="sospending"><img class="on-light" src="assets/screens/sospending-light.webp" width="558" height="1251" alt="Emergency request being sent, with a call 112 button" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/sospending-dark.webp" width="558" height="1251" alt="Emergency request being sent, with a call 112 button" loading="lazy" decoding="async"></div>
-        <button type="button" class="sos-hit" aria-label="Demo of the SOS button: press and hold for three seconds. Nothing is sent."></button>
-      </div>
-    </div>
-    <figcaption><button type="button" class="key demo-key"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Press &amp; hold — watch help dispatch</span></button></figcaption>
-  </figure>
-</article>
-<article class="row" id="body">
-  <div class="row-copy">
-    <p class="kicker"><i class="bi bi-person-bounding-box" aria-hidden="true"></i>Interactive body map</p>
-    <h3>Understand your health, organ by organ</h3>
-    <p class="lede">Tap any organ to see a function &amp; fitness score blended from your latest labs, vitals and wearables — color-coded so you instantly know what’s excellent and what to watch.</p>
-    <ul class="points">
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Six systems, scored.</b> Brain, heart, lungs, liver, digestive and kidneys — each with metrics and plain-language notes.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Every score is explained.</b> “Resting HR 68 bpm, LDL optimal” — no jargon, just what it means for you.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Records, linked.</b> Each organ links straight to the labs and scans behind its score.</p></li>
-    </ul>
-  </div>
-  <div class="station rise" aria-hidden="true"><img src="assets/obj/mannequin.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></div>
-  <figure class="demo rise" data-demo="body" data-taps="50,31">
-    <div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="body"><img class="on-light" src="assets/screens/body-light.webp" width="558" height="1251" alt="Body map: every organ system with its score" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/body-dark.webp" width="558" height="1251" alt="Body map: every organ system with its score" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="heart"><img class="on-light" src="assets/screens/heart-light.webp" width="558" height="1251" alt="Heart detail: score 76 out of 100 with resting heart rate and blood pressure" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/heart-dark.webp" width="558" height="1251" alt="Heart detail: score 76 out of 100 with resting heart rate and blood pressure" loading="lazy" decoding="async"></div>
-      </div>
-    </div>
-    <figcaption><button type="button" class="key demo-key"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Tap an organ to see its score</span></button></figcaption>
-  </figure>
-</article>
-<article class="row" id="vault">
-  <div class="row-copy">
-    <p class="kicker"><i class="bi bi-folder-fill" aria-hidden="true"></i>Health Vault</p>
-    <h3>Your entire medical history, finally in one place</h3>
-    <p class="lede">286 records, searchable in a second. Scan a lab report or prescription and OCR reads it, files it in the right category, and links it to the right organ.</p>
-    <ul class="points">
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Scan &amp; auto-file with OCR.</b> Camera, photos, a connected provider, or Apple Health — it sorts itself.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Organised by category.</b> Prescriptions, labs, imaging, visits, allergies, conditions and vaccinations.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Results in plain language.</b> “One value to watch” explanations, not just numbers on a page.</p></li>
-    </ul>
-    <a class="key" href="#security"><i class="bi bi-share-fill" aria-hidden="true"></i>See secure sharing</a>
-  </div>
-  <div class="station rise" aria-hidden="true"><img src="assets/obj/records.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></div>
-  <figure class="demo rise" data-demo="vault" data-taps="89,8|50,91">
-    <div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="vault"><img class="on-light" src="assets/screens/vault-light.webp" width="558" height="1251" alt="Health vault: 286 records across 8 types, with search and recent reports" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/vault-dark.webp" width="558" height="1251" alt="Health vault: 286 records across 8 types, with search and recent reports" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="review"><img class="on-light" src="assets/screens/review-light.webp" width="558" height="1251" alt="Review and file: the fields that OCR read from a scanned report" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/review-dark.webp" width="558" height="1251" alt="Review and file: the fields that OCR read from a scanned report" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="lab"><img class="on-light" src="assets/screens/lab-light.webp" width="558" height="1251" alt="Lipid panel explained: each value on a scale with its target" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/lab-dark.webp" width="558" height="1251" alt="Lipid panel explained: each value on a scale with its target" loading="lazy" decoding="async"></div>
-      </div>
-    </div>
-    <figcaption><button type="button" class="key demo-key"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Scan a report — OCR files it for you</span></button></figcaption>
-  </figure>
-</article>
-<article class="row" id="doctors">
-  <div class="row-copy">
-    <p class="kicker"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i>Doctors on call</p>
-    <h3>Find and book a doctor</h3>
-    <p class="lede">Search by specialty, name or condition, compare ratings and fees, and book a video, voice, in-person or chat consult. Live translation in-call, and every note synced back to your vault.</p>
-    <ul class="points">
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Find &amp; filter instantly.</b> “Available now”, video, in-person or top-rated — with distance and price up front.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Book in three taps.</b> Pick a mode, a day and a time slot — and we add it to your calendar.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Consult in your language.</b> In-call live translation across English, Spanish and Hindi.</p></li>
-    </ul>
-  </div>
-  <div class="station rise" aria-hidden="true"><img src="assets/obj/doctor.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></div>
-  <figure class="demo rise" data-demo="doctors" data-taps="45,61|50,73">
-    <div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="doctors"><img class="on-light" src="assets/screens/doctors-light.webp" width="558" height="1251" alt="Find a doctor: specialities, search and a list with fees and next slots" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/doctors-dark.webp" width="558" height="1251" alt="Find a doctor: specialities, search and a list with fees and next slots" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="booking"><img class="on-light" src="assets/screens/booking-light.webp" width="558" height="1251" alt="Book appointment: consultation mode, date and time slots" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/booking-dark.webp" width="558" height="1251" alt="Book appointment: consultation mode, date and time slots" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="booked"><img class="on-light" src="assets/screens/booked-light.webp" width="558" height="1251" alt="Booking confirmed with doctor, mode, time and fee" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/booked-dark.webp" width="558" height="1251" alt="Booking confirmed with doctor, mode, time and fee" loading="lazy" decoding="async"></div>
-      </div>
-    </div>
-    <figcaption><button type="button" class="key demo-key"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Book a consult in three taps</span></button></figcaption>
-  </figure>
-</article>
-<article class="row" id="meds">
-  <div class="row-copy">
-    <p class="kicker"><i class="bi bi-capsule" aria-hidden="true"></i>Medications &amp; nutrition</p>
-    <h3>Never miss a dose — or a refill</h3>
-    <p class="lede">Track every active and completed prescription, see a 7-day adherence score, and get a heads-up before you run out. Diet &amp; nutrition hands off to your meal-plan app with your conditions already attached.</p>
-    <ul class="points">
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Adherence at a glance.</b> “94% · great work,” with per-medication progress bars.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Refill before empty.</b> “Running low” alerts and one-tap refill requests.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Meal plans that fit your diagnosis.</b> 1,820 kcal tuned for diabetes — your conditions travel with you.</p></li>
-    </ul>
-  </div>
-  <div class="station rise" aria-hidden="true"><img src="assets/obj/capsule.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></div>
-  <figure class="demo rise" data-demo="meds" data-taps="85,39|50,77">
-    <div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="meds"><img class="on-light" src="assets/screens/meds-light.webp" width="558" height="1251" alt="Medications: 94 percent adherence over 7 days and medicines to refill" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/meds-dark.webp" width="558" height="1251" alt="Medications: 94 percent adherence over 7 days and medicines to refill" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="refill"><img class="on-light" src="assets/screens/refill-light.webp" width="558" height="1251" alt="Refill cart with two medicines and the total" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/refill-dark.webp" width="558" height="1251" alt="Refill cart with two medicines and the total" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="order"><img class="on-light" src="assets/screens/order-light.webp" width="558" height="1251" alt="Track order: placed, verified, packed and on the way" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/order-dark.webp" width="558" height="1251" alt="Track order: placed, verified, packed and on the way" loading="lazy" decoding="async"></div>
-      </div>
-    </div>
-    <figcaption><button type="button" class="key demo-key"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Tap “Refill” before you run out</span></button></figcaption>
-  </figure>
-</article>
-<article class="row" id="security">
-  <div class="row-copy">
-    <p class="kicker"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i>Privacy &amp; security</p>
-    <h3>Your records. Your key. Your call.</h3>
-    <p class="lede">Your vault is locked to your phone — verified once with a one-time code. Share exactly what you choose, for exactly as long as you choose.</p>
-    <ul class="points">
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Time-boxed sharing.</b> Grant a doctor 24-hour, 7-day or 30-day access — and revoke it anytime.</p></li>
-      <li><span class="peg"><i class="bi bi-check-lg" aria-hidden="true"></i></span><p><b>Yours to take.</b> Full access log and one-tap export to FHIR or PDF.</p></li>
-    </ul>
-  </div>
-  <div class="station rise" aria-hidden="true"><img src="assets/obj/shield.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></div>
-  <figure class="demo rise" data-demo="security" data-taps="50,74|45,37">
-    <div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="share"><img class="on-light" src="assets/screens/share-light.webp" width="558" height="1251" alt="Share securely: choose a doctor and 24 hours, 7 days or 30 days" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/share-dark.webp" width="558" height="1251" alt="Share securely: choose a doctor and 24 hours, 7 days or 30 days" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="consent"><img class="on-light" src="assets/screens/consent-light.webp" width="558" height="1251" alt="Consent requests waiting for approval" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/consent-dark.webp" width="558" height="1251" alt="Consent requests waiting for approval" loading="lazy" decoding="async"></div>
-        <div class="shot" data-shot="log"><img class="on-light" src="assets/screens/log-light.webp" width="558" height="1251" alt="Access log: who opened the records and when" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/log-dark.webp" width="558" height="1251" alt="Access log: who opened the records and when" loading="lazy" decoding="async"></div>
-      </div>
-    </div>
-    <figcaption><button type="button" class="key demo-key"><i class="bi bi-play-fill" aria-hidden="true"></i><span>You control every switch</span></button></figcaption>
-  </figure>
-</article>
-</section>
-
-<!-- ============================== FAMILY ============================== -->
-<section class="wrap block" id="family">
-  <header class="head">
-    <p class="kicker">Profile · Family · Insurance</p>
+<section class="block pair" id="family">
+  <img src="assets/obj/care.webp" width="900" height="900" alt="Someone pushes an older person in a wheelchair" loading="lazy" decoding="async">
+  <div>
     <h2>One account for the whole family</h2>
-    <p class="lede">Your Med ID, your insurance card and a vault for everyone you care for — parents, partner and kids — switchable in a tap.</p>
-  </header>
-  <div class="tray rise">
-    <article>
-      <div class="slab red card">
-        <span class="face glassy">AP</span><p><b>Aarav Patel</b><small>34 · Male · O+</small></p>
-        <span class="plaque"><i class="bi bi-qr-code" aria-hidden="true"></i><small>MED ID</small></span>
-      </div>
-      <h3>Medical ID, ready in a crisis</h3>
-      <p>Blood type, allergies, conditions and medications on one scannable card — shareable the instant an SOS fires.</p>
-    </article>
-    <article>
-      <ul class="folk">
-        <li><span class="face violet">AP</span><span><b>Aanya Patel</b><small>Spouse · 32</small></span><span class="gauge" role="img" aria-label="Health score 88"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="v violet" cx="18" cy="18" r="15.5" stroke-dasharray="97.4" stroke-dashoffset="11.7"/></svg><em>88</em></span></li>
-        <li><span class="face amber">RP</span><span><b>Raj Patel</b><small>Father · 68</small></span><span class="gauge" role="img" aria-label="Health score 71"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="v amber" cx="18" cy="18" r="15.5" stroke-dasharray="97.4" stroke-dashoffset="28.2"/></svg><em>71</em></span></li>
-      </ul>
-      <h3>Family vaults</h3>
-      <p>Manage records, meds and emergencies for the people you care for — and switch profiles anytime.</p>
-    </article>
-    <article>
-      <div class="slab violet card cover">
-        <p><b>Sample Health</b><small>Family Cover Plus</small></p><i class="bi bi-shield-fill-check" aria-hidden="true"></i>
-        <code>SH-2291-4408</code>
-        <small class="member">MEMBER · AARAV PATEL</small><small>FGH-77120</small>
-      </div>
-      <h3>Insurance, digitised</h3>
-      <p>Your card, deductible progress and network status — always in your pocket, ready to show.</p>
-    </article>
-  </div>
-</section>
-
-<!-- ============================== GALLERY ============================== -->
-<section class="block" id="screens">
-  <header class="wrap head split">
-    <div>
-      <p class="kicker">Every flow, covered</p>
-      <h2>A look at the rest of the app</h2>
-      <p class="lede">Onboarding, appointments, in-consult chat, notifications and more — the screens that make EaseMyDisease feel complete.</p>
-    </div>
-    <div class="keys"><button type="button" class="key round" id="galPrev" aria-label="Previous screens"><i class="bi bi-arrow-left" aria-hidden="true"></i></button><button type="button" class="key round" id="galNext" aria-label="Next screens"><i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
-  </header>
-  <div class="trough rise">
-    <ul class="reel" id="reel" tabindex="0" aria-label="App screens, scroll sideways">
-        <li><figure><div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="code"><img class="on-light" src="assets/screens/code-light.webp" width="558" height="1251" alt="Verify your number: a six digit code" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/code-dark.webp" width="558" height="1251" alt="Verify your number: a six digit code" loading="lazy" decoding="async"></div>
-      </div>
-    </div><figcaption><b>Device verification</b><span>Your vault is locked to your phone</span></figcaption></figure></li>
-        <li><figure><div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="lab"><img class="on-light" src="assets/screens/lab-light.webp" width="558" height="1251" alt="Lipid panel explained: each value on a scale with its target" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/lab-dark.webp" width="558" height="1251" alt="Lipid panel explained: each value on a scale with its target" loading="lazy" decoding="async"></div>
-      </div>
-    </div><figcaption><b>Lab results, explained</b><span>Plain-language flags, not just numbers</span></figcaption></figure></li>
-        <li><figure><div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="chat"><img class="on-light" src="assets/screens/chat-light.webp" width="558" height="1251" alt="Chat with a doctor about lab results" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/chat-dark.webp" width="558" height="1251" alt="Chat with a doctor about lab results" loading="lazy" decoding="async"></div>
-      </div>
-    </div><figcaption><b>Chat with your doctor</b><span>Follow-up questions, answered</span></figcaption></figure></li>
-        <li><figure><div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="alerts"><img class="on-light" src="assets/screens/alerts-light.webp" width="558" height="1251" alt="Notifications for labs, refills, appointments and shares" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/alerts-dark.webp" width="558" height="1251" alt="Notifications for labs, refills, appointments and shares" loading="lazy" decoding="async"></div>
-      </div>
-    </div><figcaption><b>Smart notifications</b><span>Labs, refills, shares and SOS — prioritised</span></figcaption></figure></li>
-        <li><figure><div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="share"><img class="on-light" src="assets/screens/share-light.webp" width="558" height="1251" alt="Share securely: choose a doctor and 24 hours, 7 days or 30 days" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/share-dark.webp" width="558" height="1251" alt="Share securely: choose a doctor and 24 hours, 7 days or 30 days" loading="lazy" decoding="async"></div>
-      </div>
-    </div><figcaption><b>Secure record sharing</b><span>Pick what, pick who, set an expiry</span></figcaption></figure></li>
-        <li><figure><div class="phone">
-      <div class="glass">
-        <div class="shot on" data-shot="vault"><img class="on-light" src="assets/screens/vault-light.webp" width="558" height="1251" alt="Health vault: 286 records across 8 types, with search and recent reports" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/vault-dark.webp" width="558" height="1251" alt="Health vault: 286 records across 8 types, with search and recent reports" loading="lazy" decoding="async"></div>
-      </div>
-    </div><figcaption><b>The vault</b><span>286 records, searchable in a second</span></figcaption></figure></li>
+    <p class="lede">Look after your parents, your partner and your children from one phone.</p>
+    <ul class="slab rows rise">
+      <li><h3>Medical ID</h3><p>Blood group, allergies and medicines on one card.</p></li>
+      <li><h3>Family records</h3><p>Switch between people in one tap.</p></li>
+      <li><h3>Insurance</h3><p>Your card, and how much cover is left.</p></li>
     </ul>
   </div>
-  <p class="hint wrap"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>Swipe to explore more screens</p>
 </section>
 
-<!-- ============================== HOW IT WORKS ============================== -->
-<section class="wrap block" id="how">
-  <header class="head">
-    <p class="kicker">Get protected in 60 seconds</p>
-    <h2>How EaseMyDisease works</h2>
-  </header>
-  <ol class="steps rise" id="steps">
-      <li><span class="bead">1</span><h3>Create your vault</h3><p>Sign up in 60 seconds. Your records are locked to your phone from the first tap.</p></li>
-      <li><span class="bead">2</span><h3>Verify your device</h3><p>One 6-digit code confirms it’s you. We verify every new device once — that’s your key.</p></li>
-      <li><span class="bead">3</span><h3>Build your record</h3><p>Scan labs and prescriptions; OCR files everything and builds your interactive body map.</p></li>
-      <li><span class="bead">4</span><h3>You’re protected</h3><p>SOS, doctors and your full history are ready — for you and everyone in your family.</p></li>
-  </ol>
+<section class="block" id="how">
+  <h2>Three steps to start</h2>
+  <div class="steps rise" id="steps"><span class="groove" aria-hidden="true"></span><ol>
+    <li><span class="bead" aria-hidden="true"></span><h3>Sign up</h3><p>With your phone number.</p></li>
+    <li><span class="bead" aria-hidden="true"></span><h3>Enter the code</h3><p>Six digits confirm it is you.</p></li>
+    <li><span class="bead" aria-hidden="true"></span><h3>Add your records</h3><p>Take photos or upload files.</p></li>
+  </ol></div>
 </section>
 
-<!-- ============================== BEFORE AND AFTER ============================== -->
-<section class="wrap block">
-  <header class="head">
-    <p class="kicker">Why it matters</p>
-    <h2>From scattered &amp; stressful to calm &amp; covered</h2>
-  </header>
-  <div class="versus rise">
-    <div class="hard">
-      <h3><i class="bi bi-emoji-frown" aria-hidden="true"></i>Health, the hard way</h3>
-      <ul>
-        <li><i class="bi bi-x-lg" aria-hidden="true"></i>Records spread across portals, PDFs and paper folders</li>
-        <li><i class="bi bi-x-lg" aria-hidden="true"></i>In an emergency, no one knows your allergies or contacts</li>
-        <li><i class="bi bi-x-lg" aria-hidden="true"></i>Lab results that read like a foreign language</li>
-        <li><i class="bi bi-x-lg" aria-hidden="true"></i>Days of waiting just to reach a doctor</li>
-        <li><i class="bi bi-x-lg" aria-hidden="true"></i>Missed doses and surprise empty prescriptions</li>
-      </ul>
-    </div>
-    <div class="slab violet easy">
-      <h3><i class="bi bi-heart-pulse-fill" aria-hidden="true"></i>Health with EaseMyDisease</h3>
-      <ul>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>One vault — 286 records, searchable in a second</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>SOS shares your location, vitals and contacts automatically</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Every result explained in plain language</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>A doctor on video</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Adherence tracking and refill alerts before you run out</li>
-      </ul>
-    </div>
+<section class="block" id="pricing">
+  <h2>SOS is free for everyone, forever</h2>
+  <div class="slab plans rise">
+    <article class="plan"><h3>Essential</h3><p class="price">$0</p><p>The basics that matter in an emergency.</p>
+      <ul><li>SOS with live location</li><li>Medical ID and 3 contacts</li><li>25 records</li><li>Medicine reminders</li></ul></article>
+    <article class="plan"><h3>Plus</h3><p class="price">$9 <small>a month</small></p><p>All your records, and doctors.</p>
+      <ul><li>Everything in Essential</li><li>Unlimited records and scanning</li><li>Body map</li><li>Video visits, translated live</li><li>Sharing that ends by itself</li></ul></article>
+    <article class="plan"><h3>Family</h3><p class="price">$19 <small>a month</small></p><p>For up to six people.</p>
+      <ul><li>Everything in Plus</li><li>Six family members</li><li>Shared emergencies</li><li>Priority with doctors</li></ul></article>
   </div>
 </section>
 
-<!-- ============================== PRICING ============================== -->
-<section class="wrap block" id="pricing">
-  <header class="head">
-    <p class="kicker">Simple, honest pricing</p>
-    <h2>Protection for every household</h2>
-    <p class="lede">Emergency SOS is free for everyone, forever. Upgrade when you want the full vault and care tools.</p>
-  </header>
-  <div class="plate plans rise">
-      <article class="plan">
-        <h3>Essential</h3>
-        <p class="price">$0<small> / forever</small></p>
-        <p>Lifesaving basics, free for everyone.</p>
-        <ul>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>One-touch SOS &amp; live location</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Medical ID &amp; 3 emergency contacts</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Up to 25 vault records</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Medication reminders</li>
-        </ul>
-        <a href="#download" class="key act"><i class="bi bi-clock" aria-hidden="true"></i>Coming soon</a>
-      </article>
-      <article class="plan top"><span class="flag">Most popular</span>
-        <h3>Plus</h3>
-        <p class="price">$9<small> / month</small></p>
-        <p>The full vault, body map and doctors on call.</p>
-        <ul>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Everything in Essential</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Unlimited records &amp; OCR scanning</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Interactive body map &amp; insights</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Doctor video consults &amp; live translation</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Time-boxed secure sharing</li>
-        </ul>
-        <a href="#download" class="key"><i class="bi bi-clock" aria-hidden="true"></i>Coming soon</a>
-      </article>
-      <article class="plan">
-        <h3>Family</h3>
-        <p class="price">$19<small> / month</small></p>
-        <p>One account for up to 6 people you care for.</p>
-        <ul>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Everything in Plus</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Up to 6 family vaults</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Shared emergencies &amp; caregiver access</li>
-        <li><i class="bi bi-check-lg" aria-hidden="true"></i>Priority doctor availability</li>
-        </ul>
-        <a href="#download" class="key act"><i class="bi bi-clock" aria-hidden="true"></i>Coming soon</a>
-      </article>
+<section class="block" id="questions"><div class="narrow">
+  <h2>Questions</h2>
+  <div class="slab faq rise">
+    <details><summary>How does SOS work?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>Hold it for three seconds. Let go before that and nothing happens. Your location and medical ID go to the people you chose, and you can call 112 from the same screen. Help is only confirmed once a service answers.</p></details>
+    <details><summary>Who sees my records?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>Only you, until you share them. You choose what a doctor sees and for how long. You can take a copy of everything as FHIR or PDF, or delete your account, at any time.</p></details>
+    <details><summary>When does sharing end?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>By itself, after 24 hours, 7 days or 30 days. You can stop it sooner, and a log shows everyone who looked.</p></details>
+    <details><summary>How is a report read?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>Take a photo or upload a file. The app reads the values, asks you to check them, and files the report under the right type.</p></details>
+    <details><summary>Can I add my family?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>Yes. The Family plan holds up to six people. You manage their records, medicines and emergencies from your own account.</p></details>
+    <details><summary>Which languages?<span class="chev" aria-hidden="true"><i class="bi bi-chevron-down"></i></span></summary><p>English, Spanish and Hindi. Video visits can be translated live between the three.</p></details>
   </div>
-</section>
+</div></section>
 
-<!-- ============================== FAQ ============================== -->
-<section class="wrap block faq">
-  <header class="head">
-    <p class="kicker">Good questions</p>
-    <h2>Everything you might be wondering</h2>
-  </header>
-  <div class="plate rise">
-      <details><summary>How does the SOS button work?<span class="chev"><i class="bi bi-chevron-down" aria-hidden="true"></i></span></summary><p>Hold the red SOS button for three seconds to dispatch emergency services. The hold prevents accidental triggers, and you can release any time to cancel. Once dispatched, your live location, vitals, allergies, conditions and emergency contacts are sent to the responder automatically, and you see live ETA and a direct line to the dispatcher.</p></details>
-      <details><summary>Is my health data really private?<span class="chev"><i class="bi bi-chevron-down" aria-hidden="true"></i></span></summary><p>Yes. Your vault is locked to your phone — verified once with a one-time code. You can export everything (FHIR or PDF) or delete your account at any time.</p></details>
-      <details><summary>What does “time-boxed sharing” mean?<span class="chev"><i class="bi bi-chevron-down" aria-hidden="true"></i></span></summary><p>When you share a record with a doctor, you choose exactly what they see and for how long — 24 hours, 7 days or 30 days. Access auto-expires, and you can revoke it instantly. An access log shows you everyone who has ever viewed your records.</p></details>
-      <details><summary>How does scanning records actually work?<span class="chev"><i class="bi bi-chevron-down" aria-hidden="true"></i></span></summary><p>Snap a lab report or prescription with your camera, upload a PDF/photo, connect a provider like Quest or LabCorp, or sync Apple Health. Our OCR reads the document, extracts the values, files it under the right category, and links it to the relevant organ on your body map.</p></details>
-      <details><summary>Can I manage my family’s health too?<span class="chev"><i class="bi bi-chevron-down" aria-hidden="true"></i></span></summary><p>Absolutely. The Family plan gives one account up to six vaults — for your partner, parents and kids. You can manage their records, medications and emergencies, see each person’s health score, and switch profiles in a tap.</p></details>
-      <details><summary>Which languages are supported?<span class="chev"><i class="bi bi-chevron-down" aria-hidden="true"></i></span></summary><p>The app is available in English, Spanish and Hindi, and in-consultation live translation works across all three — so you can speak with a doctor in your language even if they speak another.</p></details>
-  </div>
-</section>
-
-<!-- ============================== COMING SOON ============================== -->
-<section class="wrap block" id="download">
-  <div class="slab violet last rise">
-    <span class="dish"><img src="assets/obj/ambulance.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></span>
-    <div>
-      <p class="kicker">Get EaseMyDisease</p>
-      <h2>The app is coming soon</h2>
-      <p class="lede">EaseMyDisease is still being built and can’t be installed yet. In an emergency, call your local emergency number.</p>
-    </div>
-  </div>
+<section class="block last rise" id="download">
+  <span class="dish"><img src="assets/obj/ambulance.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></span>
+  <h2>The app is coming soon</h2>
+  <p class="lede">It is still being built and can’t be installed yet. In an emergency, call your local emergency number.</p>
 </section>
 </main>
 
-<!-- ============================== FOOTER ============================== -->
-<footer class="wrap foot">
-  <div class="foot-top">
-    <div class="foot-brand">
-      <a class="brand" href="#top" aria-label="EaseMyDisease, back to top"><span class="brand-dish"><img src="assets/logos/logo-128.png" width="40" height="40" alt=""></span><span>Ease<b>My</b>Disease</span></a>
-      <p>Medical help, the moment you need it. Emergency response, your health vault, and doctors on call — all in one calm place.</p>
-      <div class="keys"><a class="key round" href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a><a class="key round" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a><a class="key round" href="#" aria-label="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a><a class="key round" href="#" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></div>
-    </div>
-    <nav aria-label="Product"><h4>Product</h4><a href="#sos">SOS Emergency</a><a href="#vault">Health Vault</a><a href="#body">Body Map</a><a href="#doctors">Doctors</a><a href="#meds">Medications</a><a href="#pricing">Pricing</a></nav>
-    <nav aria-label="Company"><h4>Company</h4><a href="#">About us</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Blog</a><a href="#">Contact</a></nav>
-    <nav aria-label="Trust and legal"><h4>Trust &amp; legal</h4><a href="#security">Security</a><a href="#">Terms of service</a><a href="#">Privacy policy</a><a href="#">Help center</a></nav>
-  </div>
-  <div class="foot-end">
-    <p>© 2026 EaseMyDisease, Inc. · v3.0 · Made with care.</p>
-    <p>EaseMyDisease is a personal health-management tool and does not provide medical advice, diagnosis or treatment. In a life-threatening emergency, always call your local emergency number. SOS dispatch availability and response times depend on your region and network. This landing page is a product demonstration; the phones show screens of the app design with sample data.</p>
-  </div>
+<footer class="foot">
+  <nav aria-label="Sections"><a href="#sos">SOS</a><a href="#body">Body map</a><a href="#vault">Records</a><a href="#doctors">Doctors</a><a href="#meds">Medicines</a><a href="#security">Privacy</a><a href="#pricing">Pricing</a></nav>
+  <p>EaseMyDisease helps you manage your health. It does not give medical advice, diagnosis or treatment. In a life-threatening emergency, always call your local emergency number. Whether SOS works, and how fast, depends on your region and network. The phone on this page shows the app design with sample data.</p>
+  <p>© 2026 EaseMyDisease, Inc.</p>
 </footer>
-
-<a class="key round to-top" id="toTop" href="#top" aria-label="Back to top"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
 
 <script src="main.js" defer></script>
 </body>

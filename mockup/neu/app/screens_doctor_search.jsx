@@ -83,8 +83,10 @@ const DS_SUGGESTIONS = [
   { spec: 'Endocrinology', icon: 'droplet', tag: 'Your A1c is due' },
   { spec: 'Pulmonology', icon: 'lungs', tag: 'Asthma follow-up is due' },
 ];
-const SHORT_SPEC = { Cardiology: 'Heart', 'General medicine': 'General', Pediatrics: 'Children', Endocrinology: 'Diabetes', Dermatology: 'Skin', Neurology: 'Brain', Orthopedics: 'Bones', Gastroenterology: 'Stomach', Pulmonology: 'Lungs', Psychiatry: 'Mind', Ophthalmology: 'Eyes', Dentistry: 'Teeth' };
+const SHORT_SPEC = { Cardiology: 'Heart', 'General medicine': 'General', Pediatrics: 'Kids', Endocrinology: 'Diabetes', Dermatology: 'Skin', Neurology: 'Brain', Orthopedics: 'Bones', Gastroenterology: 'Stomach', Pulmonology: 'Lungs', Psychiatry: 'Mind', Ophthalmology: 'Eyes', Dentistry: 'Teeth' };
 const isReal = (d) => d.verified && d.reg;
+// Minutes from midnight today, so 'Tomorrow, 9:00 AM' comes after 'Today, 6:00 PM'
+const slotAt = (d) => { const [, h, m, pm] = d.nextSlot.match(/(\d+):(\d+) (AM|PM)/) || [0, 0, 0, '']; return (/^today/i.test(d.nextSlot) ? 0 : 1440) + (h % 12 + (pm === 'PM' ? 12 : 0)) * 60 + +m; };
 const openDoc = (nav, d) => nav.push('docProfile', { id: d.id, gen: String(d.id).startsWith('gen-') ? d : null });
 
 // One doctor in a list: who, when, how much. Everything else is on their page
@@ -101,7 +103,7 @@ function DocFilterSheet({ applied, onApply, onClose }) {
   const [f, setF] = useDsState(() => ({ ...applied }));
   const n = useDsMemo(() => applyFilters(baseList(f), f).length, [f]);
   const set = (k, v) => setF({ ...f, [k]: v }), flip = (k) => (v) => set(k, f[k].includes(v) ? f[k].filter(x => x !== v) : [...f[k], v]);
-  const slide = (label, k, max, step, words) => <label className="slide"><span className="spread"><b>{label}</b><span className="muted">{words}</span></span><input className="slider" type="range" min="0" max={max} step={step} value={f[k]} onChange={e => set(k, +e.target.value)} /></label>;
+  const slide = (label, k, max, step, words) => <label className="slide"><span className="spread"><b>{label}</b><span className="muted">{words}</span></span><input className="slider" type="range" min={k === 'feeMax' ? 200 : 0} max={max} step={step} value={k === 'feeMax' ? f[k] || max : f[k]} onChange={e => set(k, k === 'feeMax' && +e.target.value === max ? 0 : +e.target.value)} /></label>;   // the fee knob rests at the far end, where any fee is fine
   return (
     <BottomSheet title="Filters" onClose={onClose} foot={<div className="btns"><MButton variant="quiet" onClick={() => setF(emptyFilters({ q: f.q, spec: f.spec }))}>Clear</MButton><MButton onClick={() => onApply(f)}>Show {n}</MButton></div>}>
       <div className="stack l">
@@ -129,7 +131,7 @@ function DocFilterSheet({ applied, onApply, onClose }) {
 // ── Doctors tab ───────────────────────────────────────────────────────
 function ScreenDoctors({ nav }) {
   const { SPECIALTIES } = window.DB, all = useDsMemo(() => baseList(emptyFilters()), []);
-  const soon = all.filter(isReal).sort((a, b) => b.nextSlot.startsWith('Today') - a.nextSlot.startsWith('Today')).filter((d, i, l) => l.findIndex(x => x.specKey === d.specKey) === i).slice(0, 3);
+  const soon = all.filter(isReal).sort((a, b) => slotAt(a) - slotAt(b)).filter((d, i, l) => l.findIndex(x => x.specKey === d.specKey) === i).slice(0, 3);
   const spec = (s) => nav.push('docResults', { filters: emptyFilters({ spec: s }) });
   return (
     <>
@@ -141,7 +143,7 @@ function ScreenDoctors({ nav }) {
           { icon: 'heart-pulse', label: 'Heart', onClick: () => spec('Cardiology') },
           { icon: 'tooth', label: 'Dental', onClick: () => spec('Dentistry') },
           { icon: 'eye', label: 'Eyes', onClick: () => spec('Ophthalmology') },
-          { icon: 'grid', label: `All ${SPECIALTIES.length}`, onClick: () => nav.push('specialties') },
+          { icon: 'grid', label: 'All', onClick: () => nav.push('specialties') },
         ]} />
         <SectionLabel action={`All ${all.length}`} onAction={() => nav.push('docResults', { filters: emptyFilters() })}>Free soonest</SectionLabel>
         <Slab>{soon.map(d => <DocRow key={d.id} d={d} nav={nav} spec />)}</Slab>

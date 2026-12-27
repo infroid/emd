@@ -1,4 +1,4 @@
-// screens_meds.jsx — prescriptions list, medication detail, diet hand-off sheet.
+// screens_meds.jsx: the medicine list, one medicine, adding a medicine, handing diet details to the partner app.
 
 const { useState, useEffect, useRef } = React;
 
@@ -132,278 +132,159 @@ function ScreenRxDetail({ nav, params }) {
   );
 }
 
+// ── Add a medicine: which, how strong, when, how much ─────────────────
+const FORM_COMMON = ['tablet', 'capsule', 'syrup', 'drops', 'inhaler', 'injection'];
+const STRENGTH_EG = { tablet: '500 mg', capsule: '20 mg', syrup: '5 mg/5 mL', suspension: '250 mg/5 mL', drops: '0.005%', inhaler: '90 mcg/puff', nebulizer: '2.5 mg/3 mL', injection: '20 units', iv: '100 mg', cream: '1%', ointment: '2%', gel: '1%', patch: '5%', sublingual: '0.4 mg', nasal: '50 mcg/spray', lozenge: '2 mg', suppository: '10 mg' };
+const TIMES_OF_DAY = [['morning', 'Morning', 'sunrise'], ['midday', 'Midday', 'sun'], ['evening', 'Evening', 'sunset'], ['night', 'Night', 'moon']];
+const FOOD = [{ value: 'any', label: 'Any time' }, { value: 'before', label: 'Before' }, { value: 'with', label: 'With' }, { value: 'after', label: 'After' }];
+const FOOD_WORDS = { any: 'With or without food', before: 'Before food', with: 'With food', after: 'After food' };
+const dayWords = (iso) => (iso ? new Date(`${iso}T00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'no date yet');
+const formKey = (t, type, pick) => ({ obj: t.img.replace(/^.*\/|\.webp$/g, ''), label: t.label, on: type === t.id, onClick: () => pick(t.id) });
+
+// Every form, by how the medicine is taken
+function FormSheet({ type, onPick, onClose }) {
+  const [query, setQuery] = useState(''), { DOSAGE_FORMS, MED_TYPES } = window.DB, q = query.trim().toLowerCase();
+  const hits = MED_TYPES.filter(t => t.label.toLowerCase().includes(q) || t.id.includes(q));
+  return (
+    <BottomSheet title="All forms" onClose={onClose} foot={<MButton variant="quiet" block onClick={onClose}>Close</MButton>}>
+      <MSearch placeholder="Patch, spray, drip" ariaLabel="Search all forms" value={query} onChange={e => setQuery(e.target.value)} />
+      {!q ? DOSAGE_FORMS.map(g => <React.Fragment key={g.group}><SectionLabel>{g.sub}</SectionLabel><Keys cols={3} items={g.items.map(t => formKey(t, type, onPick))} /></React.Fragment>)
+        : hits.length ? <><div className="gap-l" /><Keys cols={3} items={hits.map(t => formKey(t, type, onPick))} /></>
+        : <p className="muted gap-t" role="status">Nothing matches {query.trim()}. Try tablet, spray or patch.</p>}
+    </BottomSheet>
+  );
+}
+
+function CourseSheet({ f, set, onClose }) {
+  return (
+    <BottomSheet title="Food and length" onClose={onClose} foot={<MButton block onClick={onClose}>Done</MButton>}>
+      <div className="fields">
+        <div className="field"><label>With food</label><MSeg label="With food" options={FOOD} value={f.food} onChange={(food) => set({ food })} /></div>
+        <div className="field"><label>How long</label><MSeg label="How long" options={['7 days', '14 days', '30 days', 'Ongoing']} value={f.duration} onChange={(duration) => set({ duration })} /></div>
+        <MField label="First day" type="date" value={f.start} onChange={e => set({ start: e.target.value })} />
+        <MField label="Notes, if any" placeholder="Such as with a full glass of water" value={f.notes} onChange={e => set({ notes: e.target.value })} />
+      </div>
+    </BottomSheet>
+  );
+}
 
 function ScreenRxNew({ nav }) {
-  const { DOSAGE_FORMS, MED_TYPES, supplyUnit, medTypeImg } = window.DB;
-  const [step, setStep] = useState(0);
-  // One state per field — values survive back/forward navigation between steps,
-  // and validation only marks what's missing (it never clears anything).
-  const [name, setName] = useState('');
-  const [type, setType] = useState(null); // an explicit pick, never a silent default
-  const [salt, setSalt] = useState('');
-  const [strength, setStrength] = useState('');
-  const [by, setBy] = useState('');
-  const [schedule, setSchedule] = useState('slots');
-  const [slots, setSlots] = useState({ morning: false, midday: false, evening: false, night: false });
-  const [everyN, setEveryN] = useState(6);
-  const [everyUnit, setEveryUnit] = useState('hours');
-  const [food, setFood] = useState('any');
-  const [duration, setDuration] = useState('Ongoing');
-  const [startDate, setStartDate] = useState('2026-06-28');
-  const [notes, setNotes] = useState('');
-  const [qty, setQty] = useState(30);
-  const [refillAt, setRefillAt] = useState(7);
-  const [err, setErr] = useState({});
-  const [browse, setBrowse] = useState(false);
-  const [query, setQuery] = useState('');
-  const clearErr = (k) => setErr(x => (x[k] ? { ...x, [k]: null } : x));
-  const unit = supplyUnit(type || 'tablet');
-  const toggleSlot = (k) => { clearErr('slots'); setSlots(s => ({ ...s, [k]: !s[k] })); };
-  const SLOTS = [
-    { id: 'morning', label: 'Morning', img: 'assets/obj/sunrise.webp' },
-    { id: 'midday',  label: 'Midday',  img: 'assets/obj/sun.webp' },
-    { id: 'evening', label: 'Evening', img: 'assets/obj/sunset.webp' },
-    { id: 'night',   label: 'Night',   img: 'assets/obj/moon.webp' },
-  ];
-  const maxN = everyUnit === 'hours' ? 24 : 120;
-  const STEPS = ['Medicine', 'Details', 'Schedule', 'Supply & review'];
-  // A small set of common forms up front; every other form is reachable
-  // through the searchable browse sheet (all DOSAGE_FORMS groups).
-  const COMMON_IDS = ['tablet', 'capsule', 'syrup', 'drops', 'inhaler', 'injection'];
-  const commonForms = COMMON_IDS.map(id => MED_TYPES.find(t => t.id === id)).filter(Boolean);
-  const pickedUncommon = type && COMMON_IDS.indexOf(type) < 0 ? MED_TYPES.find(t => t.id === type) : null;
-  const STRENGTH_EG = { tablet: '500 mg', capsule: '20 mg', syrup: '5 mg/5 mL', suspension: '250 mg/5 mL', drops: '0.005%', inhaler: '90 mcg/puff', nebulizer: '2.5 mg/3 mL', injection: '20 units', iv: '100 mg', cream: '1%', ointment: '2%', gel: '1%', patch: '5%', sublingual: '0.4 mg', nasal: '50 mcg/spray', lozenge: '2 mg', suppository: '10 mg' };
-  const strengthEg = STRENGTH_EG[type] || '500 mg';
-  const formLabel = (MED_TYPES.find(t => t.id === type) || {}).label || 'Not picked';
-  const freqLabel = schedule === 'prn' ? 'As needed' : schedule === 'interval' ? `Every ${everyN} ${everyUnit}` : (Object.values(slots).some(Boolean) ? SLOTS.filter(s => slots[s.id]).map(s => s.label).join(', ') : 'Not set');
+  const { MED_TYPES, supplyUnit } = window.DB, page = useRef(null);
+  const [step, setStep] = useState(0), [err, setErr] = useState({}), [sheet, setSheet] = useState(null);
+  // One record for all steps, so going back and forth keeps every answer. The form is an explicit pick, never a silent default
+  const [f, setF] = useState({ name: '', type: null, strength: '', salt: '', by: '', schedule: 'slots', slots: [], every: 6, unit: 'hours', food: 'any', duration: 'Ongoing', start: '2026-06-12', notes: '', qty: 30, refillAt: 7 });
+  const set = (patch) => { setF(x => ({ ...x, ...patch })); setErr(x => ({ ...x, ...Object.fromEntries(Object.keys(patch).map(k => [k, null])) })); };
+  const field = (key) => ({ value: f[key], error: err[key], onChange: e => set({ [key]: e.target.value }) });
+  const name = f.name.trim(), form = MED_TYPES.find(t => t.id === f.type), unit = supplyUnit(f.type || 'tablet'), eg = STRENGTH_EG[f.type] || '500 mg';
+  const forms = MED_TYPES.filter(t => FORM_COMMON.includes(t.id)).sort((a, b) => FORM_COMMON.indexOf(a.id) - FORM_COMMON.indexOf(b.id));
+  if (form && !forms.includes(form)) forms.push(form);
+  const times = TIMES_OF_DAY.filter(([id]) => f.slots.includes(id)).map(([, label]) => label), maxEvery = f.unit === 'hours' ? 24 : 120;
+  const freq = f.schedule === 'prn' ? 'As needed' : f.schedule === 'interval' ? `Every ${f.every} ${f.unit}` : times.map((t, i) => (i ? t.toLowerCase() : t)).join(', ') || 'Not set';
+  const pickForm = (type) => { set({ type }); setSheet(null); };
+
+  useEffect(() => { if (page.current) page.current.scrollTop = 0; }, [step]);
+  // Only marks what is missing. It never clears an answer
   const validate = () => {
     const e = {};
-    if (step === 0) {
-      if (!name.trim()) e.name = 'Enter the medicine name';
-      if (!type) e.type = 'Pick a form — or search all forms below';
-    }
-    if (step === 1 && !strength.trim()) e.strength = `Enter the strength with a unit — e.g. ${strengthEg}`;
-    if (step === 2 && schedule === 'slots' && !Object.values(slots).some(Boolean)) e.slots = 'Pick at least one time of day';
+    if (step === 0 && !name) e.name = 'Enter the medicine name';
+    if (step === 0 && !f.type) e.type = 'Pick a form';
+    if (step === 1 && !/\d.*[^\d\s.,/]/.test(f.strength)) e.strength = `Enter number and unit, such as ${eg}`;
+    if (step === 2 && f.schedule === 'slots' && !times.length) e.slots = 'Pick at least one time of day';
     setErr(e);
-    return !Object.keys(e).some(k => e[k]);
+    return !Object.keys(e).length;
   };
-  const page = useRef(null);
-  useEffect(() => { if (page.current) page.current.scrollTop = 0; }, [step]);
-  const showErr = () => setTimeout(() => scrollToPart(page.current && page.current.querySelector('[role="alert"]')), 0);
-  const next = () => { if (!validate()) { showErr(); return; } if (step < 3) { setStep(step + 1); } else { nav.pop(); nav.toast(`${name.trim()} added`, 'check-circle'); } };
-  const back = () => { if (step > 0) setStep(step - 1); else nav.pop(); };
-  const pickForm = (id) => { setType(id); clearErr('type'); setBrowse(false); };
-  const formTile = (t) => (
-    <button key={t.id} className={`dform ${type === t.id ? 'on' : ''}`} onClick={() => pickForm(t.id)} aria-pressed={type === t.id}>
-      <img src={t.img} alt="" />
-      <span>{t.label}</span>
-    </button>
-  );
+  const next = () => {
+    if (!validate()) { setTimeout(() => scrollToPart(page.current && page.current.querySelector('[role="alert"]')), 0); return; }
+    if (step < 3) setStep(step + 1); else { nav.pop(); nav.toast(`${name} added`); }
+  };
+  const back = () => (step > 0 ? setStep(step - 1) : nav.pop());
+
   return (
-    <React.Fragment>
-      <MHeader leading={<MBack onClick={back} />} title="Add medication" trailing={<button onClick={() => nav.pop()} style={{ border: 0, background: 'transparent', color: 'var(--action-text)', fontWeight: 700, fontSize: 13, cursor: 'pointer', fontFamily: 'var(--font-body)', minHeight: 44, padding: '0 2px' }}>Cancel</button>} />
+    <>
+      <MHeader leading={<MBack onClick={back} />} title={step ? name : 'Add a medicine'} sub={step ? form.label : undefined} trailing={step > 0 && <MIconBtn icon="x-lg" ariaLabel="Cancel" onClick={() => nav.pop()} />} />
       <div className="scroll" ref={page}>
-        <div style={{ marginBottom: 14 }}>
-          <div style={{ display: 'flex', justifyContent: 'center' }}><StepDots n={4} i={step} /></div>
-          <p className="eyebrow" style={{ margin: '10px 0 0', textAlign: 'center' }}>{STEPS[step]} · {step + 1} of 4</p>
-        </div>
+        <Steps n={4} at={step} />
 
-        {step === 0 && (<React.Fragment>
-        <MField label="Medicine name" placeholder="e.g. Paracetamol" value={name} error={err.name} onChange={e => { setName(e.target.value); clearErr('name'); }} />
+        {step === 0 && <>
+          <MField label="Name on the pack" placeholder="Such as Paracetamol" {...field('name')} />
+          <SectionLabel>What form is it?</SectionLabel>
+          <Keys items={[...forms.map(t => formKey(t, f.type, pickForm)), { icon: 'three-dots', label: 'More', aria: `All ${MED_TYPES.length} forms`, onClick: () => setSheet('forms') }]} />
+          {err.type && <p className="small bad strong gap-t" role="alert">{err.type}</p>}
+        </>}
 
-        <div className="spacer-16" />
-        <SectionLabel>Form</SectionLabel>
-        <div className="dform-row">
-          {commonForms.map(formTile)}
-          {pickedUncommon && formTile(pickedUncommon)}
-        </div>
-        {err.type && <p role="alert" style={{ fontSize: 12, color: 'var(--accent-text)', fontWeight: 600, margin: '8px 2px 0' }}><I name="exclamation-circle" style={{ marginRight: 5 }} />{err.type}</p>}
-        <div className="spacer-12" />
-        <button className="disclose-btn" onClick={() => { setQuery(''); setBrowse(true); }}>
-          <I name="search" /> Search all forms
-          <span className="end">{MED_TYPES.length} forms <I name="chevron-right" /></span>
-        </button>
-        </React.Fragment>)}
+        {step === 1 && <div className="fields">
+          <MField label="Strength" placeholder={`Such as ${eg}`} help="The number and the unit, exactly as on the pack" {...field('strength')} />
+          <MField label="Active ingredient, if you know it" placeholder="Such as Acetaminophen" help="Helps to spot interactions" {...field('salt')} />
+          <MField label="Prescribed by, if anyone" placeholder="Doctor’s name" {...field('by')} />
+        </div>}
 
-        {step === 1 && (<React.Fragment>
-        <div className="viewing" style={{ margin: '0 0 14px' }}>
-          <img src={medTypeImg(type || 'tablet')} alt="" style={{ width: 32, height: 32, objectFit: 'contain', flexShrink: 0 }} />
-          <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)', minWidth: 0, lineHeight: 1.3, overflowWrap: 'anywhere' }}>{name.trim()} <span style={{ whiteSpace: 'nowrap', color: 'var(--fg-muted)', fontWeight: 500, fontSize: 12.5 }}>· {formLabel}</span></p>
-        </div>
-        <SectionLabel>Strength</SectionLabel>
-        <MField label={`Strength per ${unit.replace(/ches$/, 'ch').replace(/s$/, '')}`} placeholder={`e.g. ${strengthEg}`} help="Number + unit, exactly as printed on the pack" error={err.strength} value={strength} onChange={e => { setStrength(e.target.value); clearErr('strength'); }} />
+        {step === 2 && <>
+          <MSeg label="How often" options={[{ value: 'slots', label: 'Times of day' }, { value: 'interval', label: 'By the clock' }, { value: 'prn', label: 'As needed' }]} value={f.schedule} onChange={(schedule) => set({ schedule })} />
+          <div className="gap-l" />
+          {f.schedule === 'slots' && <>
+            <Keys items={TIMES_OF_DAY.map(([id, label, icon]) => ({ icon, label, on: f.slots.includes(id), onClick: () => set({ slots: f.slots.includes(id) ? f.slots.filter(x => x !== id) : [...f.slots, id] }) }))} />
+            {err.slots && <p className="small bad strong gap-t" role="alert">{err.slots}</p>}
+          </>}
+          {f.schedule === 'interval' && <div className="stack">
+            <div className="spread"><span className="strong">Every</span><Stepper label={f.unit} value={f.every} min={1} max={maxEvery} onChange={(every) => set({ every })} /></div>
+            <MSeg label="Unit" options={[{ value: 'hours', label: 'Hours' }, { value: 'minutes', label: 'Minutes' }]} value={f.unit} onChange={(u) => set({ unit: u, every: Math.min(f.every, u === 'hours' ? 24 : 120) })} />
+            <p className="small muted">Day and night, every {f.every} {f.unit}.</p>
+          </div>}
+          {f.schedule === 'prn' && <p className="muted">No fixed times. Log each dose when you take it. We still count what is left.</p>}
+          <div className="gap-l" />
+          <Slab><MRow title={FOOD_WORDS[f.food]} sub={`${f.duration}, from ${dayWords(f.start)}`} onClick={() => setSheet('course')} /></Slab>
+        </>}
 
-        <div className="spacer-16" />
-        <SectionLabel>About this medicine</SectionLabel>
-        <div className="stack-12">
-          <MField label="Generic / salt name (optional)" placeholder="e.g. Acetaminophen" help="The active ingredient — helps catch interactions" value={salt} onChange={e => setSalt(e.target.value)} />
-          <MField label="Prescribed by (optional)" placeholder="Dr. Rina Desai" value={by} onChange={e => setBy(e.target.value)} />
-        </div>
-        </React.Fragment>)}
-
-        {step === 2 && (<React.Fragment>
-        <SectionLabel>Frequency</SectionLabel>
-        <MSeg options={[{ value: 'slots', label: 'Times of day' }, { value: 'interval', label: 'Every X' }, { value: 'prn', label: 'As needed' }]} value={schedule} onChange={setSchedule} />
-        <div className="spacer-12" />
-        {schedule === 'slots' && (
-          <React.Fragment>
-            <div className="timeslot-grid">
-              {SLOTS.map(s => (
-                <button key={s.id} className={`timeslot ${slots[s.id] ? 'on' : ''}`} onClick={() => toggleSlot(s.id)} aria-pressed={slots[s.id]}>
-                  <span className="tick"><I name="check-lg" /></span>
-                  <img src={s.img} alt="" />
-                  <span className="tlabel">{s.label}</span>
-                </button>
-              ))}
-            </div>
-            <p className="muted" role={err.slots ? 'alert' : undefined} style={{ fontSize: 12, margin: '10px 2px 0', lineHeight: 1.5, color: err.slots ? 'var(--accent-text)' : undefined, fontWeight: err.slots ? 600 : undefined }}>
-              {Object.values(slots).some(Boolean)
-                ? `Reminders at ${SLOTS.filter(s => slots[s.id]).map(s => s.label.toLowerCase()).join(', ')}.`
-                : err.slots || 'Tap the times you take this dose.'}
-            </p>
-          </React.Fragment>
-        )}
-        {schedule === 'interval' && (
-          <div className="m-field">
-            <label>Repeat every</label>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div className="num-step">
-                <button type="button" onClick={() => setEveryN(n => Math.max(1, n - 1))} disabled={everyN <= 1} aria-label="Fewer">−</button>
-                <span className="val">{everyN}</span>
-                <button type="button" onClick={() => setEveryN(n => Math.min(maxN, n + 1))} disabled={everyN >= maxN} aria-label="More">+</button>
-              </div>
-              <div style={{ flex: 1 }}>
-                <MSeg options={[{ value: 'hours', label: 'Hours' }, { value: 'minutes', label: 'Minutes' }]} value={everyUnit} onChange={(v) => { setEveryUnit(v); setEveryN(n => Math.min(n, v === 'hours' ? 24 : 120)); }} />
-              </div>
-            </div>
-            <span className="help">Round-the-clock dosing — e.g. every {everyN} {everyUnit}.</span>
-          </div>
-        )}
-        {schedule === 'prn' && (
-          <MBanner tone="info" title="As needed (PRN)">No fixed schedule — log each dose when you take it. We'll still track your supply and refills.</MBanner>
-        )}
-
-        <div className="spacer-16" />
-        <SectionLabel>Timing details</SectionLabel>
-        <div className="stack-12">
-          <div className="m-field">
-            <label>Food &amp; timing</label>
-            <MSeg options={[{ value: 'any', label: 'Anytime' }, { value: 'before', label: 'Before' }, { value: 'with', label: 'With' }, { value: 'after', label: 'After' }]} value={food} onChange={setFood} />
-          </div>
-          <div className="m-field">
-            <label>Course length</label>
-            <MSeg options={['7 days', '14 days', '30 days', 'Ongoing']} value={duration} onChange={setDuration} />
-          </div>
-          <MField label="Start date" type="date" value={startDate} onChange={e => setStartDate(e.target.value)} />
-        </div>
-        </React.Fragment>)}
-
-        {step === 3 && (<React.Fragment>
-        <SectionLabel>Supply &amp; refills</SectionLabel>
-        <div className="stack-12">
-          <div className="m-field">
-            <label>Quantity in hand</label>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div className="num-step">
-                <button type="button" onClick={() => setQty(n => Math.max(0, n - 1))} disabled={qty <= 0} aria-label="Fewer">−</button>
-                <span className="val">{qty}</span>
-                <button type="button" onClick={() => setQty(n => Math.min(999, n + 1))} disabled={qty >= 999} aria-label="More">+</button>
-              </div>
-              <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>{unit}</span>
-            </div>
-            <span className="help">How much you have right now — we count down each dose so you know when to refill.</span>
-          </div>
-          <div className="m-field">
-            <label>Remind me to refill at</label>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div className="num-step">
-                <button type="button" onClick={() => setRefillAt(n => Math.max(0, n - 1))} disabled={refillAt <= 0} aria-label="Fewer">−</button>
-                <span className="val">{refillAt}</span>
-                <button type="button" onClick={() => setRefillAt(n => Math.min(qty, n + 1))} disabled={refillAt >= qty} aria-label="More">+</button>
-              </div>
-              <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>{unit} left</span>
-            </div>
-            <span className="help">A nudge lands when your supply drops this low.</span>
-          </div>
-        </div>
-
-        <div className="spacer-16" />
-        <SectionLabel>Notes</SectionLabel>
-        <MField label="Notes (optional)" placeholder="e.g. take with a full glass of water" value={notes} onChange={e => setNotes(e.target.value)} />
-
-        <div className="spacer-16" />
-        <SectionLabel action="Edit" onAction={() => setStep(0)}>Review</SectionLabel>
-        <div className="card-soft">
-          <div className="kv"><span className="k">Medicine</span><span className="v">{name.trim()}</span></div>
-          <div className="kv"><span className="k">Form &amp; strength</span><span className="v">{formLabel} · {strength.trim()}</span></div>
-          {salt.trim() && <div className="kv"><span className="k">Salt</span><span className="v">{salt.trim()}</span></div>}
-          {by.trim() && <div className="kv"><span className="k">Prescribed by</span><span className="v">{by.trim()}</span></div>}
-          <div className="kv"><span className="k">Frequency</span><span className="v">{freqLabel}</span></div>
-          <div className="kv"><span className="k">Course</span><span className="v">{duration} · from {startDate}</span></div>
-          <div className="kv"><span className="k">Supply</span><span className="v">{qty} {unit} · remind at {refillAt}</span></div>
-        </div>
-        </React.Fragment>)}
-
-        <div className="spacer-16" />
-        <MButton variant="primary" block iconRight={step < 3 ? 'arrow-right' : 'check-lg'} onClick={next}>{step < 3 ? 'Continue' : 'Add medication'}</MButton>
+        {step === 3 && <>
+          <Slab>
+            <MRow title="You have" sub={unit} end={<Stepper label={unit} value={f.qty} max={999} onChange={(qty) => set({ qty, refillAt: Math.min(f.refillAt, qty) })} />} />
+            <MRow title="Remind me at" sub={`${unit} left`} end={<Stepper label={`${unit} left`} value={f.refillAt} max={f.qty} onChange={(refillAt) => set({ refillAt })} />} />
+          </Slab>
+          <SectionLabel action="Edit" onAction={() => setStep(0)}>Is this right?</SectionLabel>
+          <KV rows={[
+            ['Medicine', name], ['Strength', `${f.strength.trim()}, ${form.label.toLowerCase()}`],
+            f.salt.trim() && ['Ingredient', f.salt.trim()], f.by.trim() && ['Prescribed by', f.by.trim()],
+            ['When', freq], ['Food', FOOD_WORDS[f.food]], ['Length', `${f.duration}, from ${dayWords(f.start)}`], f.notes.trim() && ['Notes', f.notes.trim()],
+          ]} />
+        </>}
       </div>
-
-      {browse && (() => {
-        const q = query.trim().toLowerCase();
-        const hits = q ? MED_TYPES.filter(t => t.label.toLowerCase().indexOf(q) >= 0 || t.id.indexOf(q) >= 0) : [];
-        return (
-          <BottomSheet title="All medicine forms" sub="Search, or browse by how the medicine is taken." onClose={() => setBrowse(false)}>
-            <div className="m-field" style={{ marginBottom: 12 }}>
-              <input placeholder="Search forms — e.g. patch, spray, drip" value={query} onChange={e => setQuery(e.target.value)} aria-label="Search all forms" />
-            </div>
-            <div style={{ maxHeight: 360, overflowY: 'auto', margin: '0 -20px', padding: '6px 20px 14px' }}>
-              {q ? (
-                hits.length ? <div className="dform-row">{hits.map(formTile)}</div>
-                : <p className="muted" style={{ fontSize: 13, textAlign: 'center', padding: '18px 0' }}>Nothing matches “{query.trim()}” — try tablet, spray or patch.</p>
-              ) : (
-                <div className="dform-groups">
-                  {DOSAGE_FORMS.map(g => (
-                    <div className="dform-group" key={g.group}>
-                      <p className="dform-glabel">{g.group}<span>{g.sub}</span></p>
-                      <div className="dform-row">{g.items.map(formTile)}</div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </BottomSheet>
-        );
-      })()}
-    </React.Fragment>
+      <Foot><MButton block onClick={next}>{step < 3 ? 'Next' : 'Add medicine'}</MButton></Foot>
+      {sheet === 'forms' && <FormSheet type={f.type} onPick={pickForm} onClose={() => setSheet(null)} />}
+      {sheet === 'course' && <CourseSheet f={f} set={set} onClose={() => setSheet(null)} />}
+    </>
   );
 }
 
+// ── Meal plans live in our partner app. Opening it hands over health details, so it asks every time ──
 function ScreenDietSheet({ nav }) {
+  const { USER, RX } = window.DB, [ok, setOk] = useState(false), meds = RX.filter(r => r.active).map(r => r.name);
+  const open = () => {
+    if (!ok) return;
+    if (window.NetSim.offline) { nav.toast('You are offline. Nothing was shared', 'cloud-slash'); return; }
+    nav.pop(); nav.toast('Opening MyFoodCraving', 'box-arrow-up-right');
+  };
   return (
-    <React.Fragment>
-      <MLargeHead greeting="Diet" title="Nutrition" />
-      <div className="scroll" style={{ opacity: 0.45, filter: 'blur(2px)', pointerEvents: 'none' }}>
-        <MList>
-          <MRow icon="apple" iconTone="green" title="Today's meal plan" sub="1,820 kcal · Mediterranean" />
-          <MRow icon="cup-hot" iconTone="amber" title="Recipes" sub="Quick · for diabetes" />
-          <MRow icon="basket" iconTone="blue" title="Grocery list" sub="9 items" />
-        </MList>
+    <>
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Meal plan" />
+      <div className="scroll">
+        <h2 className="say">Share your health details with MyFoodCraving?</h2>
+        <p className="muted">Our partner app, free, already linked.</p>
+        <SectionLabel>It will receive</SectionLabel>
+        <Slab>
+          <MRow icon="heart-pulse" title={countOf(USER.conditions.length, 'condition')} sub={USER.conditions.join(', ')} />
+          <MRow icon="pill" title={countOf(meds.length, 'medicine')} sub={meds.join(', ')} />
+        </Slab>
+        <div className="gap-m" />
+        {USER.allergies.length > 0 && <MBanner tone="warn">Your allergies are not on this list. Tell MyFoodCraving about them yourself.</MBanner>}
+        <div className="gap-m" />
+        <MCheck on={ok} onChange={setOk} label="Share these with MyFoodCraving" note="So its meal plans match" />
       </div>
-      <BottomSheet title="Hand off to MyFoodCraving?" sub="Diet lives in our partner app. We pass your conditions and meds so meal plans match." onClose={() => nav.pop()}>
-        <div className="viewing" style={{ margin: '0 0 14px', padding: '11px 14px' }}>
-          <img src="assets/mfc-logo.png" alt="MyFoodCraving" style={{ width: 40, height: 40, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
-          <div style={{ flex: 1 }}>
-            <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 14, margin: 0, color: 'var(--fg-1)' }}>MyFoodCraving</p>
-            <p style={{ fontSize: 11.5, color: 'var(--fg-muted)', margin: '2px 0 0' }}>Free · Will open in app</p>
-          </div>
-          <MStatus tone="green">Linked</MStatus>
-        </div>
-        <MButton variant="primary" block iconRight="box-arrow-up-right" onClick={() => { nav.pop(); nav.toast('Opening MyFoodCraving…', 'box-arrow-up-right'); }}>Open MyFoodCraving</MButton>
-        <div style={{ height: 8 }} />
-        <MButton variant="ghost" block onClick={() => nav.pop()}>Not now</MButton>
-      </BottomSheet>
-    </React.Fragment>
+      <Foot>
+        <MButton block disabled={!ok} onClick={open}>Share and open</MButton>
+        <MButton variant="quiet" block onClick={() => nav.pop()}>Not now</MButton>
+      </Foot>
+    </>
   );
 }
 
-Object.assign(window, { ScreenRx, ScreenRxNew, ScreenRxDetail, ScreenDietSheet });
+Object.assign(window, { ScreenRx, ScreenRxNew, ScreenRxDetail, ScreenDietSheet, supplyLow, supplyWords });

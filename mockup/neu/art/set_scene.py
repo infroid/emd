@@ -36,8 +36,8 @@ def _sitting():
 
 def _standing():
     fuse([ball(0.27, (1.10, 0, -0.10), scale=(0.9, 1, 1)), ball(0.27, (1.05, 0, 0.20), scale=(0.88, 1, 1.1)), ball(0.26, (0.97, 0, 0.50), scale=(0.95, 1.16, 0.85)),
-          *[o for s in SIDES for o in _limb([(0.97, s * 0.29, 0.52), (0.98, s * 0.38, 0.26)], [0.12, 0.105])]], "mint", smooth=5)
-    fuse([o for s in SIDES for o in _limb([(1.10, s * 0.13, -0.16), (1.14, s * 0.14, -0.55), (1.13, s * 0.14, -0.88)], [0.165, 0.135, 0.12])], "mint_soft", smooth=4)
+          *[o for s in SIDES for o in _limb([(0.97, s * 0.29, 0.52), (0.98, s * 0.38, 0.26)], [0.12, 0.105])]], "violet", smooth=5)
+    fuse([o for s in SIDES for o in _limb([(1.10, s * 0.13, -0.16), (1.14, s * 0.14, -0.55), (1.13, s * 0.14, -0.88)], [0.165, 0.135, 0.12])], "violet_soft", smooth=4)
     for s in SIDES:
         fuse(_limb([(0.98, s * 0.38, 0.25), (0.84, s * 0.36, 0.29), (0.70, s * 0.315, 0.38)], [0.08, 0.074, 0.088]), "skin_deep", smooth=3)
         ball(0.12, (1.06, s * 0.14, -0.94), "porcelain", (1.55, 0.95, 0.65))
