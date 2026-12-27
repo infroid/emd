@@ -188,13 +188,14 @@ button.disc { cursor: pointer; }
 .field textarea { resize: none; line-height: 1.5; } .field select { appearance: none; padding-right: 40px; background: var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238A84A3' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right 16px center / 14px no-repeat; }
 .field small { font-size: var(--t-small); color: var(--muted); } .field small.bad { color: var(--red-text); font-weight: 600; }
 .field input[readonly] { color: var(--muted); }
-.fields { display: grid; gap: 20px; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fields { display: grid; gap: 20px; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
 .search { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; border-radius: 99px; background: var(--well); color: var(--muted); --dent: 1; }
 button.search { width: 100%; border: 0; text-align: left; cursor: pointer; }
 .search input { flex: 1; min-width: 0; min-height: 56px; padding: 0; border: 0; background: none; color: var(--fg); outline: 0; } .search .ic { font-size: 19px; }
 .otp { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; } .otp input { width: 100%; min-width: 0; height: 60px; padding: 0; border: 0; border-radius: 20px; text-align: center; font-size: var(--t-title); font-weight: 700; background: var(--well); --dent: 1; --deep: 3px; }
 :is(.field :is(input, textarea, select), .search, .otp input, .switch, .stepper) { outline: 1px solid color-mix(in srgb, var(--edge) 45%, transparent); outline-offset: -1px; }
 :is(.field :is(input, textarea, select), .otp input):focus, .search:focus-within { outline: 2px solid var(--action); }
+.switch:focus-visible { outline: 3px solid var(--action-text); outline-offset: 3px; }
 .field.error :is(input, textarea) { outline: 2px solid var(--red); }
 input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .slide:not(.pills) { display: grid; gap: 4px; } .slide b { font-weight: 600; }

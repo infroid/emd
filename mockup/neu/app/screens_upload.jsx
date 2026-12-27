@@ -1,5 +1,5 @@
 // screens_upload.jsx: add a record. Pick where it comes from, wait while it is read, check the values, save.
-// Nothing is saved, scored or linked to a body part until the person has checked it and pressed save.
+// Nothing is saved or scored until the person has checked it and pressed save.
 // "Save the original only" keeps the document and none of the values.
 
 const { useState, useEffect, useRef } = React;
@@ -23,18 +23,35 @@ const OCR_INIT = [
   { k: 'Total / HDL ratio', v: '3.4', page: 2 },
   { k: "Doctor's note", v: '', unsure: true, why: 'The writing could not be read.', page: 2 },
 ];
-const FILE_CATS = ['Lab results', 'Prescriptions', 'Consultations', 'Hospital records'];
+const FILE_CATS = ['labs', 'imaging', 'notes', 'discharge'], catName = (id) => window.DB.REC_CATS.find(c => c.id === id).title;
+
+// Saves what was checked as a record of its own. The lab's word for a value holds only while the number is the
+// lab's: one you corrected or did not check is not judged, it says so
+function saveRecord(fields, cat, original) {
+  const { LABS, CAT_RECORDS, REC_CATS } = window.DB, at = (k) => fields.find(f => f.k === k), text = (k) => at(k).v || 'Not given';
+  const id = `own${LABS.length}`, title = text('Type'), lab = text('Lab'), date = text('Date');
+  const values = LABS.find(l => l.id === 'lipid').values.map(x => {
+    const f = at(x.name), draft = f.unsure && !f.checked, sure = f.v && f.v === f.read && !draft;
+    return { ...x, val: f.v || 'Blank', unit: f.v ? x.unit : '', ...(!sure && { flag: draft ? 'Not checked' : 'Unreviewed', tone: 'amber', note: draft ? 'Not checked yet' : f.v ? 'Corrected by you' : 'Left blank by you' }) };
+  });
+  const note = at("Doctor's note"), paper = [['Patient', text('Patient')], [note.k, note.v || (note.checked ? 'Blank' : 'Not checked yet')]];
+  if (!original) LABS.push({ id, title, lab, date, own: true, ask: 'General medicine', values, paper });
+  CAT_RECORDS[cat].unshift([title, `${lab} · ${date}`, original ? 'Original only' : 'Added by you', 'blue', original ? '' : `lab:${id}`]);
+  REC_CATS.find(c => c.id === cat).n += 1;
+  return original ? recordTo(cat, CAT_RECORDS[cat][0]) : ['labDetail', { id }];
+}
 
 // ── Correct one value ─────────────────────────────────────────────────
 function UpEdit({ f, onSave, onClose, onLook }) {
-  const [val, setVal] = useState(f.v), v = val.trim();
+  const [val, setVal] = useState(f.v), [tried, setTried] = useState(false), v = val.trim(), { readDay, now } = window.DB;
+  const wrong = f.k === 'Date' && v && !(readDay(v) <= now() && readDay(v)) && 'Enter a day that has passed, like 10 Jun 2026', done = () => (wrong ? setTried(true) : onSave(v));
   return (
     <BottomSheet title={f.k} sub={`Page ${f.page}. ${f.unsure ? f.why : `We read ${f.read} ${f.unit || ''}`}`} onClose={onClose}
       foot={<div className="stack s">
-        <MButton block onClick={() => onSave(v)}>{!v ? 'Leave it blank' : v === f.read ? 'This is correct' : 'Save correction'}</MButton>
+        <MButton block onClick={done}>{!v ? 'Leave it blank' : v === f.read ? 'This is correct' : 'Save correction'}</MButton>
         <MButton variant="quiet" block onClick={onLook}>See the original</MButton>
       </div>}>
-      <MField label={f.unit ? `Value in ${f.unit}` : 'Value'} value={val} onChange={e => setVal(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); onSave(v); } }}
+      <MField label={f.unit ? `Value in ${f.unit}` : 'Value'} value={val} onChange={e => setVal(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); done(); } }} error={tried && wrong}
         placeholder="As the original says" help="Type it exactly as on the original. Leave it blank if you cannot read it." />
     </BottomSheet>
   );
@@ -64,7 +81,7 @@ function UpReview({ nav, meta, fields, setFields, cat, setCat, onSave }) {
         <SectionLabel>Saved with it</SectionLabel>
         <Slab>
           <MRow icon="file-earmark" title="The original" sub="Kept unchanged" onClick={() => setLook(true)} />
-          <MRow icon="folder2" title={cat} sub="Suggested, also linked to Heart" onClick={() => setSheet('cat')} />
+          <MRow icon="folder2" title={catName(cat)} sub={cat === FILE_CATS[0] ? 'Suggested' : 'Your choice'} onClick={() => setSheet('cat')} />
         </Slab>
       </div>
       <Foot note={open.length ? 'Unchecked values stay drafts. They never count toward your scores until you check them.' : undefined}>
@@ -81,7 +98,7 @@ function UpReview({ nav, meta, fields, setFields, cat, setCat, onSave }) {
       )}
       {sheet === 'cat' && (
         <BottomSheet title="Save under" sub="This never changes the document" onClose={close}>
-          <div role="radiogroup" aria-label="Save under">{FILE_CATS.map(c => <MRow key={c} title={c} sub={c === FILE_CATS[0] ? 'Suggested' : undefined} picked={c === cat} onClick={() => { setCat(c); close(); }} />)}</div>
+          <div role="radiogroup" aria-label="Save under">{FILE_CATS.map(c => <MRow key={c} title={catName(c)} sub={c === FILE_CATS[0] ? 'Suggested' : undefined} picked={c === cat} onClick={() => { setCat(c); close(); }} />)}</div>
         </BottomSheet>
       )}
       {look && (
@@ -101,7 +118,7 @@ function ScreenUpload({ nav }) {
   const [src, setSrc] = useState(null);         // camera, photos, file, provider, health
   const [srcName, setSrcName] = useState(''), [pct, setPct] = useState(0), [errKind, setErrKind] = useState('upload');
   const [fields, setFields] = useState(fresh), [cat, setCat] = useState(FILE_CATS[0]);
-  const [mode, setMode] = useState('values');   // what was saved: values, original, sync
+  const [mode, setMode] = useState('values'), saved = useRef(null);   // what was saved: values, original, sync, and where it is
   const [menu, setMenu] = useState(false), [sim, setSim] = useState({ camBlocked: false, ocrFail: false }), simRef = useRef(sim); simRef.current = sim;
   const sync = src === 'provider' || src === 'health', meta = UP_SRC[src] || UP_SRC.file;
 
@@ -131,12 +148,11 @@ function ScreenUpload({ nav }) {
     if (stage === 'review') { toPick(); nav.toast('Nothing was saved', 'x-circle'); return; }
     nav.pop();
   };
-  const file = (m) => { setMode(m); setStage('filed'); };
+  const file = (m) => { saved.current = saveRecord(fields, cat, m === 'original'); setMode(m); setStage('filed'); };
   const flip = (k) => setSim(s => ({ ...s, [k]: !s[k] }));
   const drafts = fields.filter(f => f.unsure && !f.checked).length;
   const waiting = stage === 'upload' ? 'Uploading' : src === 'provider' ? 'Fetching' : src === 'health' ? 'Syncing' : 'Reading';
-  const view = () => (src === 'provider' ? nav.replace('abhaRecords') : mode === 'original'
-    ? nav.replace('recordDetail', { cat: 'labs', title: 'Lipid Panel', sub: 'Bluebird Labs · Wed 10 Jun', status: 'Original only' }) : nav.replace('labDetail', { id: 'lipid' }));
+  const view = () => (src === 'provider' ? nav.replace('abhaRecords') : nav.replace(...saved.current));
 
   return (
     <>
@@ -217,9 +233,9 @@ function ScreenUpload({ nav }) {
         <>
           <div className="scroll">
             <Moment obj="tick" title={mode === 'original' ? 'Original saved' : mode === 'sync' ? 'Up to date' : 'Saved'}>
-              {mode === 'values' && <p>Lipid Panel is in {cat} and linked to Heart, with the original.</p>}
+              {mode === 'values' && <p>{fields[0].v || 'It'} is in {catName(cat)}, with the original.</p>}
               {mode === 'values' && drafts > 0 && <MStatus tone="amber">{drafts > 1 ? `${drafts} values are still drafts` : '1 value is still a draft'}</MStatus>}
-              {mode === 'original' && <p>It is in {cat} as a document only. No values were taken from it, so your scores do not change.</p>}
+              {mode === 'original' && <p>It is in {catName(cat)} as a document only. No values were taken from it, so your scores do not change.</p>}
               {mode === 'sync' && <p>{src === 'health' ? 'Vitals, steps and sleep came in from Apple Health.' : `New records from ${srcName} came in with your ABHA consent.`}</p>}
             </Moment>
           </div>

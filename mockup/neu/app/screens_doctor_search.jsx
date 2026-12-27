@@ -51,6 +51,8 @@ function emptyFilters(over) {
 function baseList(f) {
   return (f.spec ? window.DB.docsForSpec(f.spec) : allDoctors()).map(enrichDoc);
 }
+// What a visit costs, by its type. The list, the filter and the booking all ask here
+const visitFee = (d, mode) => ({ Voice: Math.max(199, d.feeVideo - 100), 'In person': d.feeClinic, Chat: 199 }[mode] || d.feeVideo);
 function applyFilters(list, f) {
   let out = list;
   const q = (f.q || '').trim().toLowerCase();
@@ -61,14 +63,14 @@ function applyFilters(list, f) {
   if (f.minRating) out = out.filter(d => d.ratingNum >= f.minRating);
   if (f.gender !== 'any') out = out.filter(d => d.gender === f.gender);
   if (f.langs.length) out = out.filter(d => f.langs.some(l => (d.langs || '').includes(l)));
-  if (f.feeMax) out = out.filter(d => d.feeVideo <= f.feeMax);
+  if (f.feeMax) out = out.filter(d => visitFee(d, f.mode) <= f.feeMax);
   if (f.degrees.length) out = out.filter(d => f.degrees.some(g => (d.degrees || []).includes(g)));
   if (f.verifiedOnly) out = out.filter(d => d.verified);
   const s = f.sort;
   if (s === 'top') out = [...out].sort((a, b) => b.ratingNum - a.ratingNum);
   else if (s === 'exp') out = [...out].sort((a, b) => b.expYr - a.expYr);
   else if (s === 'near') out = [...out].sort((a, b) => a.distKm - b.distKm);
-  else if (s === 'feeLow') out = [...out].sort((a, b) => a.feeVideo - b.feeVideo);
+  else if (s === 'feeLow') out = [...out].sort((a, b) => visitFee(a, f.mode) - visitFee(b, f.mode));
   return out;
 }
 function countActive(f) {
@@ -87,12 +89,12 @@ const SHORT_SPEC = { Cardiology: 'Heart', 'General medicine': 'General', Pediatr
 const isReal = (d) => d.verified && d.reg;
 // Minutes from midnight today, so 'Tomorrow, 9:00 AM' comes after 'Today, 6:00 PM'
 const slotAt = (d) => { const [, h, m, pm] = d.nextSlot.match(/(\d+):(\d+) (AM|PM)/) || [0, 0, 0, '']; return (/^today/i.test(d.nextSlot) ? 0 : 1440) + (h % 12 + (pm === 'PM' ? 12 : 0)) * 60 + +m; };
-const openDoc = (nav, d) => nav.push('docProfile', { id: d.id, gen: String(d.id).startsWith('gen-') ? d : null });
+const openDoc = (nav, d, mode) => nav.push('docProfile', { id: d.id, gen: String(d.id).startsWith('gen-') ? d : null, mode: mode === 'any' ? undefined : mode });
 
 // One doctor in a list: who, when, how much. Everything else is on their page
-function DocRow({ d, nav, spec }) {
+function DocRow({ d, nav, spec, mode }) {
   const when = d.nextSlot.replace(',', '').replace('Tomorrow', 'Sat').replace(/ ([AP]M)/, '\u00a0$1');   // the demo's today is Friday
-  return <MRow lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={!isReal(d) ? 'Not verified yet' : spec ? `${SHORT_SPEC[d.specKey] || d.specKey}, ${when.replace('Today', 'today')}` : when} tone={isReal(d) ? '' : 'warn'} value={`₹${d.feeVideo}`} onClick={() => openDoc(nav, d)} />;
+  return <MRow lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={!isReal(d) ? 'Not verified yet' : spec ? `${SHORT_SPEC[d.specKey] || d.specKey}, ${when.replace('Today', 'today')}` : when} tone={isReal(d) ? '' : 'warn'} value={`₹${visitFee(d, mode)}`} onClick={() => openDoc(nav, d, mode)} />;
 }
 
 const SORTS = [['relevance', 'Best match'], ['near', 'Nearest'], ['feeLow', 'Lowest fee'], ['top', 'Top rated'], ['exp', 'Most experience']];
@@ -177,7 +179,7 @@ function ScreenDocResults({ nav, params }) {
         {phase === 'loading' && <StateLoading label="Finding doctors…" rows={5} onCancel={() => nav.pop()} cancelLabel="Back" />}
         {phase === 'error' && <StateError icon="cloud-slash" title="You are offline" onRetry={() => setTryN(x => x + 1)}>The list could not load. Your filters are kept.</StateError>}
         {phase === 'cached' && <OfflineBar onRetry={() => setTryN(x => x + 1)}>These are your last results</OfflineBar>}
-        {shown && (results.length ? <Slab>{results.map(d => <DocRow key={d.id} d={d} nav={nav} spec={!f.spec} />)}</Slab>
+        {shown && (results.length ? <Slab>{results.map(d => <DocRow key={d.id} d={d} nav={nav} spec={!f.spec} mode={f.mode} />)}</Slab>
           : <StateEmpty icon="search" title="No one matches" actionLabel="Clear filters" onAction={() => setF(emptyFilters({ spec: f.spec }))}>Try a higher fee or fewer filters.</StateEmpty>)}
       </div>
       {sheet && <DocFilterSheet applied={f} onApply={(d) => { setF(d); close(); }} onClose={close} />}
@@ -185,4 +187,4 @@ function ScreenDocResults({ nav, params }) {
   );
 }
 
-Object.assign(window, { ScreenDoctors, ScreenDocResults, DocRow, DocFilterSheet, enrichDoc, allDoctors });
+Object.assign(window, { ScreenDoctors, ScreenDocResults, DocRow, DocFilterSheet, enrichDoc, allDoctors, visitFee });

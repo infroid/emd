@@ -4,7 +4,7 @@ const { useState, useEffect, useRef } = React;
 
 function ScreenDocProfile({ nav, params }) {
   const d = enrichDoc(params && params.gen || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0]);
-  const [saved, setSaved] = useState(false), ok = d.verified && d.reg;
+  const [saved, setSaved] = useState(false), ok = d.verified && d.reg, want = params && params.mode;   // the visit type the list was narrowed to
   const book = (mode) => () => nav.push('booking', { id: d.id, doc: d, mode });
   return (
     <>
@@ -16,6 +16,7 @@ function ScreenDocProfile({ nav, params }) {
         <div className="gap-l" />
         <Slab>
           <MRow icon="camera-video" title="Video" sub={d.nextSlot.replace(',', '')} value={`₹${d.feeVideo}`} onClick={ok ? book('Video') : undefined} />
+          {want === 'Voice' && <MRow icon="telephone" title="Voice" sub="15 minutes by phone" value={`₹${visitFee(d, want)}`} onClick={ok ? book(want) : undefined} />}
           <MRow icon="hospital" title="In clinic" sub={d.distance ? `${d.distance} away` : undefined} value={`₹${d.feeClinic}`} onClick={ok ? book('In person') : undefined} />
           {ok ? <MRow icon="patch-check" title={`Registered, ${d.reg}`} sub={`Checked on ${d.regVerifiedOn}`} />
             : <MRow icon="hourglass-split" title="Not verified yet" sub="Booking opens once their council confirms them" tone="warn" />}
@@ -26,7 +27,7 @@ function ScreenDocProfile({ nav, params }) {
         </MDisclosure>
       </div>
       <Foot><div className="btns">
-        <MButton disabled={!ok} onClick={book()}>{ok ? 'Book a visit' : 'Not open for booking'}</MButton>
+        <MButton disabled={!ok} onClick={book(want)}>{ok ? 'Book a visit' : 'Not open for booking'}</MButton>
         {ok && <MIconBtn icon="chat-dots" ariaLabel={`Message ${d.name}`} onClick={() => nav.push('chat', { id: d.id, doc: d })} />}
       </div></Foot>
     </>
@@ -45,8 +46,8 @@ function ScreenBooking({ nav, params }) {
   const [mode, setMode] = useState(old ? old.mode : (params && params.mode) || 'Video'), [day, setDay] = useState(first), [slot, setSlot] = useState(soonAt);
   const slotsOn = (n) => (n === first ? [soonAt, ...BOOK_SLOTS.filter((t) => slotMin(t) > slotMin(soonAt))] : BOOK_SLOTS);
   const pickDay = (n) => { setDay(n); if (!slotsOn(n).includes(slot)) setSlot(slotsOn(n)[0]); };
-  const base = d.feeVideo, chat = mode === 'Chat', dayName = BOOK_DAYS.find((x) => x[1] === day)[0];
-  const sel = { Video: ['20 min', base], Voice: ['15 min', Math.max(199, base - 100)], 'In person': ['30 min', d.feeClinic], Chat: ['async', 199] }[mode];
+  const chat = mode === 'Chat', dayName = BOOK_DAYS.find((x) => x[1] === day)[0];
+  const sel = [{ Video: '20 min', Voice: '15 min', 'In person': '30 min', Chat: 'async' }[mode], visitFee(d, mode)];
   // A time that is already taken by another visit of yours is never bookable.
   const clash = !chat && window.DB.APPTS.find((x) => x !== old && x.mode !== 'Chat' && x.status === 'upcoming' && x.time === slot && x.when.includes(`${day} Jun`));
   const when = `${dayName}, ${day} Jun`, same = old && old.when === when && old.time === slot;
@@ -75,7 +76,7 @@ function ScreenBookingDone({ nav, params }) {
   const mode = p.mode || 'Video', chat = mode === 'Chat', when = `${p.dayName || 'Tue'}, ${p.day || 16} Jun`, slot = p.slot || '3:00 PM';
   // the visit joins the list, so every screen can show it
   const [id] = useState(() => {
-    const same = APPTS.find((x) => x.status === 'upcoming' && x.doc === d.name && x.when === when && x.time === slot);
+    const same = APPTS.find((x) => x.status === 'upcoming' && x.doc === d.name && x.mode === mode && x.when === when && x.time === slot);
     if (same) return same.id;
     const next = Math.max(...APPTS.map((x) => x.id)) + 1;
     APPTS.push({ id: next, doc: d.name, spec: d.spec, when, time: slot, mode, tone: d.tone, initials: d.initials, status: 'upcoming', method: p.method });
@@ -102,13 +103,14 @@ function ScreenBookingDone({ nav, params }) {
 // Fail-closed: camera and microphone only ever come from a finished check (PreJoinSheet).
 // Any other way in, such as a link, opens that check first and captures nothing until it is done.
 function ScreenVideoCall({ nav, params }) {
-  const { media, appt, doc, id } = params || {}, d = doc || window.DB.DOCTORS.find((x) => x.id === id) || window.DB.DOCTORS[0];
+  const { appt, doc, id } = params || {}, [media] = useState(() => PjMedia.checked), d = doc || window.DB.DOCTORS.find((x) => x.id === id) || window.DB.DOCTORS[0];
   const [phase, setPhase] = useState(media ? 'connecting' : 'gated');   // gated | connecting | connected | reconnecting | failed
   const [secs, setSecs] = useState(0), [note, setNote] = useState(''), [more, setMore] = useState(false), [cc, setCc] = useState(false);
   const [mic, setMic] = useState(!!(media && media.mic)), [cam, setCam] = useState(!!(media && media.cam));
   const [agreed, setAgreed] = useState(!!(media && media.recording)), [rec, setRec] = useState(false);
   const [lowbw, setLowbw] = useState('idle');   // idle | offer | on | dismissed
   const connected = phase === 'connected', onHold = phase === 'reconnecting' || phase === 'failed';
+  useEffect(() => { PjMedia.checked = null; }, []);   // used up: the next call needs its own check
   useEffect(() => {
     if (phase !== 'connecting') return;
     const t = setTimeout(() => {
@@ -128,17 +130,20 @@ function ScreenVideoCall({ nav, params }) {
     if (phase !== 'connected' && phase !== 'reconnecting') return;
     const t = setInterval(() => {
       const off = pjOffline();
-      if (off && phase === 'connected') { setRec(false); setMore(false); setPhase('reconnecting'); }
-      else if (!off && phase === 'reconnecting') { setPhase('connected'); setNote(lowbw === 'on' ? 'Back again, sound only' : 'Back again'); }
+      if (off && phase === 'connected') { PjMedia.stopAll(); setRec(false); setMore(false); setPhase('reconnecting'); }
+      else if (!off && phase === 'reconnecting') {
+        if (cam && !PjMedia.acquire('camera')) setCam(false);   // what was on comes back on, if it still can
+        if (mic && !PjMedia.acquire('mic')) setMic(false);
+        setPhase('connected'); setNote(lowbw === 'on' ? 'Back again, sound only' : 'Back again'); }
     }, 1000);
     return () => clearInterval(t);
-  }, [phase, lowbw]);
+  }, [phase, lowbw, cam, mic]);
   // The demo's weak connection comes a little after the start.
   useEffect(() => { if (connected && secs === 14 && lowbw === 'idle') setLowbw('offer'); }, [secs]);
   useEffect(() => { if (!note) return; const t = setTimeout(() => setNote(''), 5000); return () => clearTimeout(t); }, [note]);
   useEffect(() => () => { PjMedia.stopAll(); }, []);   // leaving the page stops every track
   const leave = (msg, icon) => { PjMedia.stopAll(); setRec(false); nav.pop(); if (msg) nav.toast(msg, icon); };
-  const applyJoin = (m) => { setCam(!!m.cam); setMic(!!m.mic); setAgreed(!!m.recording); setRec(false); setSecs(0); setPhase('connecting'); };
+  const applyJoin = (m) => { PjMedia.checked = null; setCam(!!m.cam); setMic(!!m.mic); setAgreed(!!m.recording); setRec(false); setSecs(0); setPhase('connecting'); };
   const soundOnly = (on) => { if (on) { PjMedia.release('camera'); setCam(false); } setLowbw(on ? 'on' : 'dismissed'); };
   const toggleTrack = (kind) => {
     const isCam = kind === 'camera', set = isCam ? setCam : setMic;
@@ -179,7 +184,7 @@ function ScreenVideoCall({ nav, params }) {
         <MIconBtn icon={mic ? 'mic' : 'mic-mute'} on={mic} ariaLabel="Microphone" onClick={() => toggleTrack('mic')} />
         <MIconBtn icon={cam ? 'camera-video' : 'camera-video-off'} on={cam} ariaLabel="Camera" onClick={() => toggleTrack('camera')} />
         <MIconBtn icon="three-dots" ariaLabel="More, captions and chat" onClick={() => setMore(true)} />
-        <MIconBtn icon="telephone-x" variant="end" ariaLabel="End the call" onClick={() => leave(connected ? 'Call ended. Notes are in your records' : 'You left before connecting')} />
+        <MIconBtn icon="telephone-x" variant="end" ariaLabel="End the call" onClick={() => leave(connected ? 'Call ended. Notes come once your doctor writes them' : 'You left before connecting')} />
       </div>
 
       {more && (
@@ -227,7 +232,7 @@ function CallHold({ title, text, children }) {
 // ── Chat ──────────────────────────────────────────────────────────────
 const CHAT_SENT = { sending: 'sending…', sent: 'sent', read: 'read' };   // how far a message got, always in words
 const CHAT_START = [
-  { t: 'Hi Aarav, I reviewed your lipid panel. Overall it looks good.', time: '10:02 AM' },
+  { t: 'Hello, I reviewed your lipid panel. Overall it looks good.', time: '10:02 AM' },
   { me: true, t: 'Thanks doctor! I was worried about the triglycerides.', time: '10:03 AM', status: 'read' },
   { t: 'They are only slightly above range, nothing alarming. Let us adjust your diet before considering medication.', time: '10:04 AM' },
   { me: true, t: 'Sounds good. Should I book a follow-up?', time: '10:05 AM', status: 'read' },
@@ -301,6 +306,8 @@ const apptDay = (a) => apptAt(a).toLocaleDateString('en-GB', { weekday: 'long', 
 const apptClock = (a, plus) => new Date(+apptAt(a) + plus * 60000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 const apptWith = (a) => `${a.mode === 'In person' ? 'Visit to' : `${a.mode} with`} ${a.doc}`;
 const apptIcon = (a) => (a.mode === 'Video' ? 'camera-video' : a.mode === 'Voice' ? 'telephone' : a.mode === 'Chat' ? 'chat-dots' : 'hospital');
+// a call opens 15 minutes before its time and is held for 10: '' while it is open, else early or late
+const apptGate = (a) => { const min = (window.DB.now() - apptAt(a)) / 60000; return min < -15 ? 'early' : min > 10 ? 'late' : ''; };
 // the doctor behind a visit, also one who only exists in a speciality list
 function apptDoc(a) {
   const { DOCTORS, SPECIALTIES, docsForSpec } = window.DB;
@@ -308,10 +315,10 @@ function apptDoc(a) {
 }
 // What you can do about a coming visit: get into it, or write to the doctor
 function ApptFoot({ a, nav, onJoin }) {
-  const doc = apptDoc(a), video = a.mode === 'Video', place = a.mode === 'In person', early = window.DB.now() < apptAt(a) - 15 * 60000;
+  const doc = apptDoc(a), video = a.mode === 'Video', place = a.mode === 'In person', shut = !!apptGate(a);
   return (
     <Foot note={video ? `Join on ${apptDay(a)} from ${apptClock(a, -15)}, held until ${apptClock(a, 10)}` : undefined}><div className="btns">
-      {video && <MButton variant={early ? 'secondary' : 'primary'} onClick={onJoin}>Join the call</MButton>}
+      {video && <MButton variant={shut ? 'secondary' : 'primary'} onClick={onJoin}>Join the call</MButton>}
       {place && <MButton onClick={() => nav.toast('Opening directions', 'geo-alt')}>Directions</MButton>}
       {video || place ? <MIconBtn icon="chat-dots" ariaLabel={`Message ${a.doc}`} onClick={() => nav.push('chat', { id: doc.id, doc })} /> : <MButton onClick={() => nav.push('chat', { id: doc.id, doc })}>Message the doctor</MButton>}
     </div></Foot>
@@ -341,7 +348,7 @@ function ScreenAppointments({ nav }) {
         {!next && !list.length && <StateEmpty icon="calendar4" title={now ? 'No visits coming up' : 'No past visits'} actionLabel={now ? 'Find a doctor' : undefined} onAction={() => nav.tab('doctors')}>{now ? 'A visit you book shows up here.' : 'A visit moves here once it is over.'}</StateEmpty>}
       </div>
       {next && <ApptFoot a={next} nav={nav} onJoin={() => setCheck(true)} />}
-      {check && next && <PreJoinSheet doctor={apptDoc(next)} appt={next} onCancel={() => setCheck(false)} onJoin={(m) => { setCheck(false); nav.push('video', { id: apptDoc(next).id, doc: apptDoc(next), media: m, appt: next }); }} />}
+      {check && next && <PreJoinSheet doctor={apptDoc(next)} appt={next} onCancel={() => setCheck(false)} onJoin={() => { setCheck(false); nav.push('video', { id: apptDoc(next).id, doc: apptDoc(next), appt: next }); }} />}
     </>
   );
 }
@@ -366,4 +373,4 @@ function ScreenPcpPicker({ nav }) {
   );
 }
 
-Object.assign(window, { ScreenDocProfile, ScreenBooking, ScreenBookingDone, ScreenVideoCall, ScreenChat, ScreenAppointments, ScreenPcpPicker, apptAt, apptDay, apptDoc, ApptFoot });
+Object.assign(window, { ScreenDocProfile, ScreenBooking, ScreenBookingDone, ScreenVideoCall, ScreenChat, ScreenAppointments, ScreenPcpPicker, apptAt, apptDay, apptClock, apptGate, apptDoc, ApptFoot });

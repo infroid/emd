@@ -27,6 +27,8 @@ function ScreenRecGroup({ nav, params }) {
 }
 
 // ── One record ────────────────────────────────────────────────────────
+// A record opens by its own row, never by its place in the list, which moves when one is added
+const recordTo = (cat, [title, sub, status]) => ['recordDetail', { cat, title, sub, status }];
 const VA_LOUD = { alert: 'red', caution: 'amber' };   // allergies speak up even though they are not a result
 function ScreenRecordDetail({ nav, params }) {
   const { CAT_RECORDS, REC_CATS, clinicalState } = window.DB;
@@ -48,7 +50,7 @@ function ScreenRecordDetail({ nav, params }) {
       </div>
       <Foot>
         <div className="btns">
-          <MButton onClick={() => nav.push('share', { what: vaPlain(title) })}>Share with a doctor</MButton>
+          <MButton onClick={() => nav.push('share', { what: vaPlain(title), span: shareSpan(params.cat, [sub]) })}>Share with a doctor</MButton>
           <MIconBtn icon="download" ariaLabel="Download PDF" onClick={() => nav.toast('PDF saved', 'download')} />
         </div>
       </Foot>
@@ -107,4 +109,4 @@ function ScreenAccessLog({ nav }) {
   );
 }
 
-Object.assign(window, { ScreenRecGroup, ScreenRecordDetail, ScreenActivity, ScreenAccessLog });
+Object.assign(window, { recordTo, ScreenRecGroup, ScreenRecordDetail, ScreenActivity, ScreenAccessLog });

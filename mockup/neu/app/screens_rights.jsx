@@ -132,7 +132,7 @@ function ConfirmSheet({ title, sub, confirmLabel, onConfirm, onClose, children }
 // Delete account: what goes, what the law makes us keep, then confirm
 function DeleteAccountSheet({ nav, onClose }) {
   const A = useAbha(), [ok, setOk] = useRtState(false);
-  const erase = () => { if (window.NetSim.offline) { nav.toast('You are offline. Nothing was deleted', 'cloud-slash'); return; } A.consents.forEach((c) => A.revoke(c.id)); onClose(); nav.reset('splash'); nav.toast(`Account closed. Erased on ${rtDue(14)}, ref ${rtRef('ER')}`); };
+  const erase = () => { if (window.NetSim.offline) { nav.toast('You are offline. Nothing was deleted', 'cloud-slash'); return; } A.consents.forEach((c) => A.revoke(c.id)); A.setLinked(false); window.DB.RIGHTS = null; onClose(); nav.reset('splash'); nav.toast(`Account closed. Erased on ${rtDue(14)}, ref ${rtRef('ER')}`); };
   return (
     <BottomSheet title="Delete your account?" sub="Erases your vault, medicines, contacts and settings. It can’t be undone." onClose={onClose} foot={<div className="stack s">
       <MButton variant="danger" block disabled={!ok} onClick={erase}>Delete my account</MButton>
@@ -173,10 +173,11 @@ function NomineeSheet({ nav, nominee, setNominee, onClose }) {
 }
 
 function ScreenDataRights({ nav, params }) {
-  const A = useAbha(), [sheet, setSheet] = useRtState((params && params.erase) ? 'erase' : null), [nominee, setNominee] = useRtState(null), [reqs, setReqs] = useRtState([]), close = () => setSheet(null);
+  const A = useAbha(), [sheet, setSheet] = useRtState((params && params.erase) ? 'erase' : null), close = () => setSheet(null);
+  const [mine, setMine] = useRtState(window.DB.RIGHTS || { nominee: null, reqs: [] }), { nominee, reqs } = mine, keep = (x) => setMine(window.DB.RIGHTS = { ...mine, ...x }), setNominee = (n) => keep({ nominee: n });   // kept when you leave the page
   const ask = (kind, days) => {
     const r = { ref: rtRef('DR'), kind, due: rtDue(days) };
-    setReqs((x) => [r, ...x]);
+    keep({ reqs: [r, ...reqs] });
     nav.toast(`${kind} due by ${r.due}`);
   };
   return (

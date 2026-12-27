@@ -29,6 +29,12 @@ function scrollToPart(el) {
 
 const nowHHMM = () => window.DB.now().toTimeString().slice(0, 5);
 
+// A switch needs a governed record: approved, traceable (authority, number, date, source), and nothing about the
+// product that differs or is unknown. One rule for the sheet, the cart and the checkout
+const EQ_FIELDS = ['strength', 'form', 'route', 'device', 'pack'];
+const switchRecord = (id) => { const rec = (window.DB.genericEquiv(id) || {}).record; return rec && rec.authority && rec.id && rec.effective && rec.provenance ? rec : null; };
+const switchAllowed = (id) => { const eq = window.DB.genericEquiv(id); return !!eq && eq.approved === true && !!switchRecord(id) && EQ_FIELDS.every(f => eq[f] === 'same'); };
+
 const MC_LABEL = { taken: 'I took it', dose: 'I took it', substitution: 'Switch to this' };
 const MC_TITLE = { taken: 'Check this dose', dose: 'Check this dose', substitution: 'Check this switch' };
 const NONE = 'Not recorded';
@@ -38,7 +44,7 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
   const patient = (P && P.active) || { name: (window.DB.USER || {}).name, rel: 'My vault', self: true };
   const a = medAdmin(rx);
   const [actual, setActual] = useMcState(nowHHMM);
-  const last = window.DB.DOSES.filter(x => x.id === rx.id).pop();
+  const last = window.DB.DOSES.filter(x => x.id === rx.id).sort((x, y) => x.min - y.min).pop();
   const doneRef = useMcRef(false), timer = useMcRef(0);
   useMcEffect(() => () => clearTimeout(timer.current), []);
 
@@ -50,14 +56,10 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
   // Blocking rules. Never soften these — a missing fact is a blocker, not a default.
   const missingAmount = a.amount == null || !a.amountUnit;
   const missingRoute = !a.route;
-  const EQ_FIELDS = ['strength', 'form', 'route', 'device', 'pack'];
   const diffs = isSub ? EQ_FIELDS.filter(f => eq && eq[f] === 'differs') : [];
-  // A governed record must be present AND traceable: authority, identifier,
-  // effective date/version and provenance. Anything less is "no record".
-  const rec = (isSub && eq && eq.record) || null;
-  const recTraceable = !!(rec && rec.authority && rec.id && rec.effective && rec.provenance);
-  const noEqData = isSub && (!eq || eq.approved !== true || !recTraceable || EQ_FIELDS.some(f => !eq[f]));
-  const blocked = isSub ? (diffs.length > 0 || noEqData) : (missingAmount || missingRoute);
+  const rec = isSub ? switchRecord(rx.id) : null;
+  const blocked = isSub ? !switchAllowed(rx.id) : missingAmount || missingRoute;
+  const ahead = !isSub && actual > nowHHMM(), noTime = !isSub && !actual;   // only a time that has passed can be logged
 
   const reason = isSub
     ? (diffs.length ? `The ${diffs.join(' and ')} ${diffs.length > 1 ? 'are' : 'is'} different. Your prescriber has to approve this change.`
@@ -69,11 +71,12 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
   // Single flight: the write fires at most once; an offline attempt records
   // nothing and Retry re-sends the same entry — it can never double-log.
   const commit = () => {
-    if (blocked || doneRef.current || saving) return;
+    if (blocked || ahead || noTime || doneRef.current || saving) return;
     if (window.NetSim && window.NetSim.offline) { setCErr(true); return; }
     setCErr(false); setSaving(true);
     timer.current = setTimeout(() => {
       if (doneRef.current) return;
+      if (window.NetSim && window.NetSim.offline) { setSaving(false); setCErr(true); return; }   // the connection went while it was saving
       doneRef.current = true;
       onConfirm && onConfirm({ actual, amount: a.amount, amountUnit: a.amountUnit });
       onClose && onClose();
@@ -85,7 +88,7 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
   const seen = (v) => [v || NONE, v ? '' : 'bad'];
   const foot = (
     <div className="stack s">
-      <MButton block onClick={commit} disabled={blocked || saving}>{saving ? 'Saving…' : cErr ? 'Try again' : MC_LABEL[kind]}</MButton>
+      <MButton block onClick={commit} disabled={blocked || saving || ahead || noTime}>{saving ? 'Saving…' : cErr ? 'Try again' : MC_LABEL[kind]}</MButton>
       <MButton variant="quiet" block onClick={onClose}>Cancel</MButton>
     </div>
   );
@@ -98,7 +101,7 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
           {!blocked && same.length > 0 && <MBanner icon="check-circle">Same {same.join(', ')}.</MBanner>}
           <MDisclosure label="Compare every detail">
             <KV rows={FIELDS.map(([k, now, next]) => [k, now === next ? now || NONE : `${now || NONE}, then ${next || NONE}`, diffs.includes(k.toLowerCase()) || !next ? 'bad' : ''])} />
-            <p>{recTraceable && eq.approved === true ? `${rec.authority}, ${rec.id}, effective ${rec.effective}. ${rec.provenance}` : 'No approval record found.'}</p>
+            <p>{rec && eq.approved === true ? `${rec.authority}, ${rec.id}, effective ${rec.effective}. ${rec.provenance}` : 'No approval record found.'}</p>
           </MDisclosure>
         </> : <>
           <KV rows={[
@@ -108,8 +111,8 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
             a.device && ['Device', a.device],
             ['Due', ...seen(scheduledAt)],
           ]} />
-          {last && <MBanner tone="warn">You logged this at {last.at} today.</MBanner>}
-          <MField label="Taken at" type="time" value={actual} onChange={e => setActual(e.target.value)} />
+          {last && <MBanner tone="warn">You took this at {last.at} today.</MBanner>}
+          <MField label="Taken at" type="time" value={actual} error={ahead ? 'That time is still to come' : ''} onChange={e => setActual(e.target.value)} />
         </>}
         {blocked && <MBanner tone="warn" title={isSub ? 'This needs your prescriber' : 'This dose can\u2019t be logged yet'}>{reason}</MBanner>}
         {cErr && <MBanner tone="error" role="alert" title="You are offline">Nothing was saved. Try again when you are back. It will be logged only once.</MBanner>}
@@ -118,4 +121,4 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
   );
 }
 
-Object.assign(window, { MedConfirmSheet, medAdmin, scrollToPart });
+Object.assign(window, { switchAllowed, MedConfirmSheet, medAdmin, scrollToPart });

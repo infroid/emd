@@ -14,7 +14,7 @@ function buildSearchIndex() {
   const { CAT_RECORDS, REC_CATS, RX, SPECIALTIES, ORGANS, medTypeImg } = window.DB;
   const records = Object.entries(CAT_RECORDS).flatMap(([cat, rows]) => {
     const meta = REC_CATS.find(c => c.id === cat) || {};
-    return rows.map((r, i) => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: meta.title, icon: meta.icon || 'file-earmark-medical', go: r[4], cat, i }));
+    return rows.map(r => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: meta.title, icon: meta.icon || 'file-earmark-medical', go: r[4], to: recordTo(cat, r) }));
   });
   return [
     ...records,
@@ -32,7 +32,7 @@ function openSearchHit(nav, it) {
   const [type, id] = (it.go || '').split(':');
   if (type === 'lab') return nav.push('labDetail', { id });
   if (type === 'vital') return nav.push('vitalDetail', { metric: id });
-  if (it.kind === 'record') return nav.push('recordDetail', { cat: it.cat, i: it.i });
+  if (it.kind === 'record') return nav.push(...it.to);
   if (it.kind === 'doctor') return nav.push('docProfile', { id: it.id, gen: it.gen });
   if (it.kind === 'med') return nav.push('rxDetail', { id: it.id });
   if (it.kind === 'organ') return nav.push('organ', { key: it.id });
@@ -43,7 +43,7 @@ function openSearchHit(nav, it) {
 
 function ScreenSearch({ nav, params }) {
   const [q, setQ] = useSeState(''), [scope, setScope] = useSeState((params && params.scope) || 'all');
-  const input = useSeRef(null), index = useSeMemo(buildSearchIndex, []), query = q.trim().toLowerCase(), narrow = scope !== 'all';
+  const input = useSeRef(null), index = useSeMemo(buildSearchIndex, [Object.values(window.DB.CAT_RECORDS).flat().length]), query = q.trim().toLowerCase(), narrow = scope !== 'all';
   const search = (text) => { setQ(text); input.current.focus(); };
   // names that start with the words come first, then names that hold them, then everything else that matches
   const rank = (it) => { const i = it.label.toLowerCase().indexOf(query); return i < 0 ? 2 : Math.min(i, 1); };

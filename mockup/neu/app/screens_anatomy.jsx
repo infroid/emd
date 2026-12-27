@@ -130,7 +130,7 @@ function ScreenOrgan({ nav, params }) {
   const openRecord = (r) => {
     if (r.toLowerCase().includes('lipid')) return nav.push('labDetail', { id: 'lipid' });
     const [title, date] = r.split(' · ');
-    nav.push('recordDetail', { title, sub: `${o.label} · ${date || 'on file'}`, status: 'Reviewed' });
+    nav.push('recordDetail', { cat: /plan|dental/i.test(title) ? 'docs' : /visit|exam|review/i.test(title) ? 'op' : 'dx', title, sub: `${o.label} · ${date || 'on file'}`, status: 'Reviewed' });
   };
   const toggleTrack = () => { setTrack(!track); nav.toast(track ? `Stopped tracking ${o.label.toLowerCase()}` : `Tracking ${o.label.toLowerCase()}`, 'bell'); };
   return (
@@ -138,7 +138,7 @@ function ScreenOrgan({ nav, params }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={o.label} trailing={<MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setMenu(true)} />} />
       {menu && <MMenu onClose={() => setMenu(false)} items={[
         { icon: 'bell', label: track ? 'Stop tracking' : 'Track this', onClick: toggleTrack },
-        { icon: 'share', label: 'Share summary', onClick: () => nav.push('share', { what: `${o.label} summary` }) },
+        { icon: 'share', label: 'Share summary', onClick: () => nav.push('share', { what: `${o.label} summary`, span: shareSpan('', o.records) }) },
       ]} />}
       <div className="scroll">
         <Dial size={240} value={o.score} tone={watch ? 'watch' : 'done'} label={`${o.label}, function and fitness score ${o.score} of 100. ${orState(o)}`}>

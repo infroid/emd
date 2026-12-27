@@ -15,7 +15,7 @@ function LogSheet({ metric, onClose, nav }) {
       </BottomSheet>
     );
   }
-  const v = vitalNow(key), bp = key === 'bp', num = (s) => parseFloat(s) > 0, ready = num(top) && (!bp || num(low));
+  const v = vitalNow(key), bp = key === 'bp', num = (s) => (key === 'steps' ? parseFloat(s) >= 0 : parseFloat(s) > 0),   /* a day without a step is a reading too */ ready = num(top) && (!bp || num(low));
   const save = () => {
     if (!ready) { setTried(true); return; }
     logVital(key, parseFloat(top), bp ? parseFloat(low) : undefined);
@@ -48,7 +48,7 @@ function ScreenVitalDetail({ nav, params }) {
         <SectionLabel>Last 14 days</SectionLabel>
         {steps ? <Bars series={v.series} goal={v.goal} label={`Steps each day for 14 days, from ${f(low)} to ${f(high)}`} />
           : <Trend series={v.series} band={v.band} label={`14 days, from ${f(low)} to ${f(high)} ${v.unit}`} />}
-        <p className="small muted gap-t">{v.insight}</p>
+        {v.insight && <p className="small muted gap-t">{v.insight}</p>}
 
         <SectionLabel action={organ && 'Body map'} onAction={() => nav.push('organ', { key: organ })}>Readings</SectionLabel>
         <Slab><KV rows={v.readings.slice(0, 4).map(([value, when]) => [when.replace(' · ', ', '), value])} /></Slab>

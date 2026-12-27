@@ -26,7 +26,7 @@ function ScreenProfile({ nav }) {
         <Slab>
           <MRow icon="shield-lock" title="Privacy" onClick={go('privacy')} />
           <MRow icon="bell" title="Notifications" onClick={go('notifPrefs')} />
-          <MRow icon="translate" title="Language" sub="English" onClick={go('language')} />
+          <MRow icon="translate" title="Language" sub={A.lang === 'hi' ? 'हिन्दी' : 'English'} onClick={go('language')} />
           <MRow icon="moon" title="Dark theme" end={<MSwitch label="Dark theme" on={dark} onChange={(v) => nav.setTheme(v ? 'dark' : 'light')} />} />
           <MRow icon="question-circle" title="Help" onClick={go('helpCenter')} />
           <MRow icon="shield-check" title="Rules we design for" onClick={go('compliance')} />
@@ -39,23 +39,30 @@ function ScreenProfile({ nav }) {
 }
 
 function ScreenAccount({ nav }) {
-  const { USER } = window.DB;
+  const { USER, saveUser, readDay, now } = window.DB, [f, setF] = useState(() => ({ name: USER.name, phone: USER.phone, email: USER.email, dob: USER.dob, sex: USER.sex, address: USER.address })), [tried, setTried] = useState(false);
+  const wrong = { name: !f.name.trim() && 'Enter your name', phone: !/^\+?[\d\s-]{8,}$/.test(f.phone.trim()) && 'Enter a full phone number', email: !/^\S+@\S+\.\S+$/.test(f.email.trim()) && 'Enter a full email address',
+    dob: f.dob.trim() && !(/\d{4}/.test(f.dob) && readDay(f.dob) && readDay(f.dob) <= now()) && 'Enter it like 14 Mar 1991' };
+  const field = (k) => ({ value: f[k], onChange: (e) => setF({ ...f, [k]: e.target.value }), error: tried && wrong[k] });
+  const save = () => {
+    if (Object.values(wrong).some(Boolean)) { setTried(true); return; }
+    saveUser(Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.trim()]))); nav.pop(); nav.toast('Your details are saved');
+  };
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Your details" />
       <div className="scroll">
         <div className="fields">
-          <MField label="Full name" defaultValue={USER.name} autoComplete="name" />
-          <MField label="Phone number" defaultValue={USER.phone} type="tel" autoComplete="tel" />
-          <MField label="Email" defaultValue={USER.email} type="email" autoComplete="email" />
+          <MField label="Full name" {...field('name')} autoComplete="name" />
+          <MField label="Phone number" {...field('phone')} type="tel" autoComplete="tel" />
+          <MField label="Email" {...field('email')} type="email" autoComplete="email" />
           <div className="two">
-            <MField label="Date of birth" defaultValue={USER.dob} autoComplete="bday" />
-            <MField label="Sex" defaultValue={USER.sex} autoComplete="sex" />
+            <MField label="Date of birth" {...field('dob')} autoComplete="bday" />
+            <MField label="Sex" {...field('sex')} autoComplete="sex" />
           </div>
-          <MField label="Address" defaultValue={USER.address} multiline rows={2} autoComplete="street-address" />
+          <MField label="Address" {...field('address')} multiline rows={2} autoComplete="street-address" />
         </div>
       </div>
-      <Foot><MButton block onClick={() => { nav.pop(); nav.toast('Your details are saved'); }}>Save</MButton></Foot>
+      <Foot><MButton block onClick={save}>Save</MButton></Foot>
     </>
   );
 }
@@ -144,19 +151,19 @@ function ScreenNotifPrefs({ nav }) {
   );
 }
 
-// [code, the language in its own script, English name]
-const APP_LANGS = [['en', 'English'], ['hi', 'हिन्दी', 'Hindi'], ['bn', 'বাংলা', 'Bengali'], ['mr', 'मराठी', 'Marathi'], ['te', 'తెలుగు', 'Telugu'], ['ta', 'தமிழ்', 'Tamil'], ['gu', 'ગુજરાતી', 'Gujarati'], ['kn', 'ಕನ್ನಡ', 'Kannada'], ['ml', 'മലയാളം', 'Malayalam'], ['pa', 'ਪੰਜਾਬੀ', 'Punjabi'], ['or', 'ଓଡ଼ିଆ', 'Odia'], ['ur', 'اردو', 'Urdu'], ['es', 'Español', 'Spanish']];
+// Only what is translated can be picked: consent requests and notices, in English and Hindi
+const APP_LANGS = [['en', 'English'], ['hi', 'हिन्दी', 'Hindi']];
 
 function ScreenLanguage({ nav }) {
-  const A = useAbha(), [lang, setLang] = useState(A.lang);
+  const A = useAbha();
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Language" />
       <div className="scroll">
-        <p className="muted">Consent requests and notices come in English and Hindi.</p>
+        <p className="muted">For consent requests and notices. The rest of the app is in English for now.</p>
         <div className="gap" />
         <div role="radiogroup" aria-label="App language">
-          <Slab>{APP_LANGS.map(([k, own, en]) => <MRow key={k} title={<span lang={k}>{own}</span>} sub={en} picked={lang === k} onClick={() => { setLang(k); A.setTweak('lang', k === 'hi' ? 'hi' : 'en'); nav.toast(`Language set to ${en || own}`, 'translate'); }} />)}</Slab>
+          <Slab>{APP_LANGS.map(([k, own, en]) => <MRow key={k} title={<span lang={k}>{own}</span>} sub={en} picked={A.lang === k} onClick={() => { A.setTweak('lang', k); nav.toast(`Language set to ${en || own}`, 'translate'); }} />)}</Slab>
         </div>
       </div>
     </>

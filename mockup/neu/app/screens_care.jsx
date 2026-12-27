@@ -51,7 +51,7 @@ const CANNED = {
 
 function ScreenSupportChat({ nav, params }) {
   const topic = params && params.topic;
-  const [msgs, setMsgs] = useState(() => [{ t: topic ? `Hi Aarav. Is this about “${topic}”? How can I help?` : 'Hi Aarav. How can I help today?' }]);
+  const [msgs, setMsgs] = useState(() => [{ t: `Hi ${window.DB.USER.first}. ${topic ? `Is this about “${topic}”? How can I help?` : 'How can I help today?'}` }]);
   const [chips, setChips] = useState(!topic), [draft, setDraft] = useState('');
   const scRef = useRef(null), box = useRef(null);
   useEffect(() => { if (scRef.current) scRef.current.scrollTop = scRef.current.scrollHeight; }, [msgs]);
@@ -96,15 +96,9 @@ function ScreenSupportChat({ nav, params }) {
 //      provider is the data recipient, not Aarav: no record access for him.
 // Aarav is always the app-wide patient; nothing here switches that.
 
-// Single absolute source for every consent clock. Persisted, so the countdown
-// never restarts on open and survives navigation / backgrounding / reload.
-const SA_KEY = 'emd_emergency_consent_expires_at';
-const saConsentEnds = () => {
-  try { const v = localStorage.getItem(SA_KEY); const d = new Date(v); if (v && !isNaN(d)) return d; } catch (e) {}
-  const d = new Date(window.DB.now().getTime() + (42 * 60 + 18) * 60000);
-  try { localStorage.setItem(SA_KEY, d.toISOString()); } catch (e) {}
-  return d;
-};
+// Single absolute source for every consent clock, fixed when the demo starts: the countdown never restarts on
+// open. It is not stored, because the demo's clock and all its other data start afresh with each load too.
+const SA_ENDS = new Date(window.DB.now().getTime() + (42 * 60 + 18) * 60000), saConsentEnds = () => SA_ENDS;
 const saStamp = (d) => fmtStamp(d);
 // HH:MM:SS remaining from one absolute expiry, or null once it has expired.
 // `now` is passed in so every surface formats the same tick.

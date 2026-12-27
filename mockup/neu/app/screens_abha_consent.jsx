@@ -183,7 +183,7 @@ function ScreenAbhaConsentDetail({ nav, params }) {
   const c = useConsentItem(A.consents, params.id, nav, 'abhaConsentDetail');
   const [confirming, setConfirming] = useCoState(false);
   if (!c) return <ConsentGone nav={nav} title={tr('Consent', 'सहमति')}>{tr('This consent is no longer active', 'यह सहमति अब सक्रिय नहीं है')}</ConsentGone>;
-  const rv = requesterVerify(c, tr), art = window.buildArtefact ? buildArtefact(c, 'consent') : null;
+  const rv = requesterVerify(c, tr), art = window.buildArtefact ? buildArtefact(c, 'consent', A.identity) : null;
   const doRevoke = () => {
     setConfirming(false);
     if (window.NetSim && window.NetSim.offline) { nav.toast(tr('You are offline. Sharing was not stopped', 'आप ऑफ़लाइन हैं। साझाकरण नहीं रुका'), 'cloud-slash'); return; }

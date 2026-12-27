@@ -43,7 +43,7 @@
   $$('.rise').forEach(function (el) { whenSeen(el, '0px 0px -12% 0px', function () { el.classList.add('in'); }); });
 
   /* ---- the phone: change to screen `to`, from a point given in percent ---- */
-  var hold = $('#hold'), holdName = hold.getAttribute('aria-label'), held = null;
+  var hold = $('#hold'), holdName = hold.getAttribute('aria-label'), held = null, heldBy = '';
   var glass = $('#glass'), shots = {}, on = 'home', busy = null;
   $$('.shot', glass).forEach(function (s) { shots[s.dataset.shot] = s; });
   function show(name, px, py) {
@@ -110,19 +110,22 @@
   }
 
   /* the SOS button on the phone can really be held; nothing is sent */
+  var holder = function (e) { return /^key/.test(e.type) ? e.key : 'pointer'; };
   function holdDown(e) {
-    if (e.type === 'keydown') { if (e.repeat || (e.key !== ' ' && e.key !== 'Enter')) return; e.preventDefault(); }
-    stop(); show('soshold');
+    if (e.type === 'keydown') { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (e.repeat) return; }
+    if (held) return;
+    heldBy = holder(e); stop(); show('soshold');
     held = setTimeout(function () {
       held = null; show('sospending', 50, 33); ringOut();
       hold.setAttribute('aria-label', 'Demo: the request screen is showing. Nothing was sent.');
       later(6000, function () { show('sos', 50, 97); });
     }, 3000);
   }
-  function holdUp() { if (held) { clearTimeout(held); held = null; show('sos'); } }
+  /* only what started the hold can end it early, or the page losing focus */
+  function holdUp(e) { if (held && (e.type === 'blur' || holder(e) === heldBy)) { clearTimeout(held); held = null; show('sos'); } }
   ['pointerdown', 'keydown'].forEach(function (n) { hold.addEventListener(n, holdDown); });
   ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(function (n) { hold.addEventListener(n, holdUp); });
-  $('#tryIt').addEventListener('click', function () { show('sos', 50, 97); play(400); hold.focus({ preventScroll: true }); });
+  $('#tryIt').addEventListener('click', function () { enter(chapters.findIndex(function (c) { return c.shots[0] === 'sos'; })); show('sos', 50, 97); play(400); hold.focus({ preventScroll: true }); });
   hold.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   /* ---- scrolling: which chapter is in view, the ball on its path, the well in the header ---- */

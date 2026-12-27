@@ -15,7 +15,9 @@ const dir = path.resolve(opt('--dir', path.dirname(new URL(import.meta.url).path
 
 const TYPES = { html: 'text/html', js: 'text/javascript', jsx: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
 const server = http.createServer((q, r) => {
-  const f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
+  let f = '';
+  try { f = path.resolve(dir, '.' + decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); } catch (e) { /* not a readable address */ }
+  if (!f.startsWith(dir + path.sep)) { r.writeHead(403); r.end(); return; }   // nothing outside the folder
   fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); r.end(e ? '' : b); });
 });
 
@@ -55,8 +57,8 @@ function measure({ SIZES }) {
   return { raised: raised.size, pressed: pressed.size, filled, words, coloured: coloured.size, sizes: Object.keys(sizes).length, notes: [...notes], raisedNames: names(raised), pressedNames: names(pressed) };
 }
 
-await new Promise(r => server.listen(0, r));
-const base = `http://localhost:${server.address().port}/`, browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+await new Promise(r => server.listen(0, '127.0.0.1', r));   // this machine only
+const base = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
 const first = await ctx.newPage(); await first.goto(base + '?still'); await first.waitForSelector('.screen.live');
 const names = args.length ? args : await first.evaluate(() => Object.keys(window.SCREENS)); await first.close();
 const queue = [...names], out = {};
@@ -66,7 +68,7 @@ await Promise.all(Array.from({ length: 3 }, async () => {
     const [key, params] = cur.split('?p=');
     await p.goto(`${base}?still&s=${key}${params ? '&p=' + encodeURIComponent(params) : ''}`); await p.waitForSelector('.screen.live', { timeout: 6000 }).catch(() => {});
     await p.waitForFunction(() => !document.querySelector('.screen.live [aria-busy=true]'), null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(250);
-    for (const c of click ? click.split('||') : []) { await p.locator('.screen.live >> ' + c).first().click({ timeout: 2500 }).catch(() => console.log(`${cur}: nothing to click at ${c}`)); await p.waitForTimeout(450); }
+    for (const c of click ? click.split('||') : []) { await p.locator('.screen.live >> ' + c).first().click({ timeout: 2500 }).catch(() => (out[cur] ||= { notes: [] }).notes.push(`nothing to click at ${c}`)); await p.waitForTimeout(450); }
     const r = await p.evaluate(measure, { SIZES }).catch(e => ({ notes: ['did not open: ' + e.message.slice(0, 120)] }));
     r.notes = [...((out[cur] || {}).notes || []), ...r.notes]; out[cur] = r;
   }

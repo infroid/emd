@@ -5,7 +5,7 @@ const { useState, useEffect, useRef } = React;
 const rupees = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
 const priceFor = (id) => (window.DB.MED_PRICES || {})[id] || 120;
 const genFor = (id) => (window.DB.GENERICS || {})[id];
-const swapped = (id, gens) => (gens.includes(id) ? genFor(id) : null);
+const swapped = (id, gens) => (gens.includes(id) && switchAllowed(id) ? genFor(id) : null);   // a link or an old cart cannot bring in a switch that is not approved
 const effPriceFor = (id, gens) => (swapped(id, gens) || { price: priceFor(id) }).price;
 const sumFor = (ids, gens) => ids.reduce((a, id) => a + effPriceFor(id, gens), 0);
 // Prescription only (Schedule H and H1)
@@ -91,7 +91,7 @@ function ScreenRefillCart({ nav, params = {} }) {
   // What is due (or was added on purpose) is listed and ticked. Everything else waits behind "Add another medicine"
   const kept = cartDraft && cartDraft.of === params ? cartDraft : {};
   const [listed, setListed] = useState(kept.listed || (due.length ? due : active.map(r => r.id))), [picked, setPicked] = useState(kept.picked || due);
-  const [gens, setGens] = useState(kept.gens || (params.generic && genFor(params.add) ? [params.add] : []));
+  const [gens, setGens] = useState(kept.gens || (params.generic && genFor(params.add) && switchAllowed(params.add) ? [params.add] : []));
   const [sheet, setSheet] = useState(null), [review, setReview] = useState(null);
   const toggle = (id) => setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id]));
   const shown = listed.map(id => active.find(r => r.id === id)), rest = active.filter(r => !listed.includes(r.id)), chosen = active.filter(r => picked.includes(r.id));

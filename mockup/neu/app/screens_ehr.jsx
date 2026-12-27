@@ -43,6 +43,22 @@ function ScreenEhr({ nav }) {
   );
 }
 
+// What a record is called in a consent, and the days it covers. A record without a date counts as of today
+const EH_TODAY = '12 Jun 2026';
+const ehType = (cat) => (window.DB.REC_GROUPS.find(g => g.id === cat || g.ids.includes(cat)) || {}).hiType || (cat === 'selftrack' ? 'WellnessRecord' : 'HealthDocument');
+function ehDays(words) {
+  const { readDay, dayText, now, MONTH_WORDS, monthAt } = window.DB, day = readDay(words), span = (a, b) => [dayText(a), dayText(b)];
+  const month = new RegExp(`\\b${MONTH_WORDS}(?: (\\d{4}))?`).exec(words), year = /\b(20\d\d)\b/.exec(words);
+  if (day) return span(day, day);
+  if (month) { const m = monthAt(month[1]), y = +month[2] || now().getFullYear() - (m > now().getMonth() ? 1 : 0); return span(new Date(y, m, 1), new Date(y, m + 1, 0)); }
+  return year ? [`1 Jan ${year[1]}`, `31 Dec ${year[1]}`] : [EH_TODAY, EH_TODAY];
+}
+// cat: the category or group it comes from, when: the date words of every record that is shared
+function shareSpan(cat, when) {
+  const days = when.flatMap(ehDays).sort((a, b) => new Date(a) - new Date(b)), past = (d) => (new Date(d) > new Date(EH_TODAY) ? EH_TODAY : d);
+  return { hiTypes: [ehType(cat)], from: past(days[0]), to: past(days[days.length - 1]) };
+}
+
 // ── One category ──────────────────────────────────────────────────────
 function ScreenCat({ nav, params }) {
   const { REC_CATS, CAT_RECORDS, LABS, labSummary, clinicalState } = window.DB;
@@ -54,7 +70,7 @@ function ScreenCat({ nav, params }) {
     const [kind, id] = (r[4] || '').split(':');
     if (kind === 'lab') return nav.push('labDetail', { id });
     if (kind === 'vital') return nav.push('vitalDetail', { metric: id });
-    nav.push('recordDetail', { cat: params.id, i: rows.indexOf(r) });
+    nav.push(...recordTo(params.id, r));
   };
   // Fine is silent. Only a result that needs a look gets words, and for a full report they come from its own rows
   const flag = (r) => {
@@ -67,11 +83,11 @@ function ScreenCat({ nav, params }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={cat.title} trailing={<MIconBtn icon="three-dots" onClick={() => setMenu(true)} ariaLabel="More" />} />
       {menu && <MMenu onClose={() => setMenu(false)} items={[
         { icon: az ? 'sort-down' : 'sort-alpha-down', label: az ? 'Newest first' : 'Sort A to Z', onClick: () => setAz(!az) },
-        { icon: 'share', label: 'Share all', onClick: () => nav.push('share', { what: cat.title }) },
+        { icon: 'share', label: 'Share all', onClick: () => nav.push('share', { what: cat.title, span: shareSpan(params.id, rows.map(r => r[1])) }) },
       ]} />}
       <div className="scroll">
         <Slab>
-          {sorted.map((r) => { const f = flag(r); return <MRow key={r[0] + r[1]} title={r[0]} sub={f ? `${r[1].split(' · ')[0]}, ${f[0].toLowerCase()}` : r[1].replace(' · ', ', ')} tone={f && f[1]} onClick={() => open(r)} />; })}
+          {sorted.map((r) => { const f = flag(r); return <MRow key={rows.indexOf(r)} title={r[0]} sub={f ? `${r[1].split(' · ')[0]}, ${f[0].toLowerCase()}` : r[1].replace(' · ', ', ')} tone={f && f[1]} onClick={() => open(r)} />; })}
         </Slab>
       </div>
       <Foot><MButton variant="secondary" block icon="plus-lg" onClick={() => nav.push('upload')}>Add a record</MButton></Foot>
@@ -91,8 +107,8 @@ function ScreenLabDetail({ nav, params }) {
         { icon: 'stethoscope', label: lab.ask ? 'Talk to a doctor' : 'Talk to a heart doctor', onClick: () => nav.push('specialtyDocs', { spec: lab.ask || 'Cardiology' }) },
       ]} />}
       <div className="scroll">
-        <h2 className="say">{sum.flagged.length ? (lab.values.length === 1 ? 'This one needs a look' : `${sum.flagged.length} of ${lab.values.length} needs a look`) : sum.long}</h2>
-        <p className="muted">{sum.top ? `${sum.top.name}, ${(sum.top.flag || 'not reviewed').toLowerCase()}. Ask your doctor what it means for you.` : 'Reviewed by Dr. A. Rao.'}</p>
+        <h2 className="say">{sum.flagged.length ? (lab.values.length === 1 ? 'This one needs a look' : `${sum.flagged.length} of ${lab.values.length} ${sum.flagged.length > 1 ? 'need' : 'needs'} a look`) : sum.long}</h2>
+        <p className="muted">{sum.top ? `${sum.top.name}, ${(sum.top.flag || 'not reviewed').toLowerCase()}. Ask your doctor what it means for you.` : lab.own ? 'You added this one yourself.' : 'Reviewed by Dr. A. Rao.'}</p>
         <div className="gap-l" />
         <Slab>
           {sorted.map(v => {
@@ -101,23 +117,24 @@ function ScreenLabDetail({ nav, params }) {
               <div className="lab" key={v.name}>
                 <div className="spread"><span className="t">{v.name}</span><span className={`v ${st === 'abnormal' ? 'bad' : flagged(v) ? 'warn' : ''}`}>{v.val}{v.unit && <small>{v.unit}</small>}</span></div>
                 {!isNaN(n) && <Range small value={n} min={mn} max={mx} lo={lo} hi={hi} label={`${v.val} ${v.unit}, ${v.flag}. ${v.ref}`} />}
-                <span className="small muted">{v.ref.replace('Optimal: < ', 'Target below ').replace('Optimal: > ', 'Target above ').replace('Optimal: ', 'Target ')}</span>
+                <span className="small muted">{v.ref.replace('Optimal: < ', 'Target below ').replace('Optimal: > ', 'Target above ').replace('Optimal: ', 'Target ')}{v.note && `. ${v.note}`}</span>
               </div>
             );
           })}
         </Slab>
+        {lab.paper && <><SectionLabel>Also on the paper</SectionLabel><Slab><KV rows={lab.paper} /></Slab></>}
       </div>
-      <Foot><MButton block onClick={() => nav.push('share', { what: lab.title })}>Share with a doctor</MButton></Foot>
+      <Foot><MButton block onClick={() => nav.push('share', { what: lab.title, span: shareSpan('labs', [lab.date]) })}>Share with a doctor</MButton></Foot>
     </>
   );
 }
 
 function ScreenShare({ nav, params }) {
   const A = useAbha(), { DOCTORS } = window.DB, [pick, setPick] = useState('rao'), [expiry, setExpiry] = useState('7 days');
-  const doc = DOCTORS.find(d => d.id === pick) || DOCTORS[0], what = params.what || 'Lipid Panel';
+  const doc = DOCTORS.find(d => d.id === pick) || DOCTORS[0], what = params.what || 'Lipid Panel', span = params.span || shareSpan('labs', ['10 Jun 2026']);
   const share = () => {
     if (window.NetSim.offline) { nav.toast('You are offline. Nothing was shared', 'cloud-slash'); return; }
-    A.share(doc, '10 Jun 2026', expiry); nav.pop(); nav.toast(`${doc.name} can see it for ${expiry}`, 'share', { label: 'View', go: ['abhaConsent', { tab: 'active' }] });
+    A.share(doc, { ...span, expiry }); nav.pop(); nav.toast(`${doc.name} can see it for ${expiry}`, 'share', { label: 'View', go: ['abhaConsent', { tab: 'active' }] });
   };
   return (
     <>
@@ -134,4 +151,4 @@ function ScreenShare({ nav, params }) {
   );
 }
 
-Object.assign(window, { ScreenEhr, ScreenCat, ScreenLabDetail, ScreenShare });
+Object.assign(window, { shareSpan, ScreenEhr, ScreenCat, ScreenLabDetail, ScreenShare });

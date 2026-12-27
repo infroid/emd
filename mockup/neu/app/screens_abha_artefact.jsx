@@ -11,22 +11,21 @@ function abIso(dmy, t) {
   return `${m[3]}-${AB_MONTHS[m[2]] || '06'}-${String(m[1]).padStart(2, '0')}T${t || '00:00:00'}.000Z`;
 }
 
-// 'in 7 days' or '6 months', counted from the demo day → ISO
+// '24 hours', 'in 7 days' or '6 months', counted from the demo day at the time the artefact is stamped → ISO
 function abEnd(s) {
-  const [, n, unit] = /(\d+) (day|month|year)/.exec(s || '') || [0, 1, 'day'], d = new Date(Date.UTC(2026, 5, 12));
-  if (unit === 'day') d.setUTCDate(d.getUTCDate() + +n); else d.setUTCMonth(d.getUTCMonth() + n * (unit === 'year' ? 12 : 1));
-  return `${d.toISOString().slice(0, 10)}T23:59:59.000Z`;
+  const [, n, unit] = /(\d+) (hour|day|month|year)/.exec(s || '') || [0, 1, 'day'], d = new Date(Date.UTC(2026, 5, 12, 9, 41, 12));
+  if (unit === 'hour') d.setUTCHours(d.getUTCHours() + +n); else if (unit === 'day') d.setUTCDate(d.getUTCDate() + +n); else d.setUTCMonth(d.getUTCMonth() + n * (unit === 'year' ? 12 : 1));
+  return d.toISOString();
 }
 
 const PURPOSE_CODE = { 'Care Management': 'CAREMGT', 'Break the Glass': 'BTG', 'Self Requested': 'PATRQT', 'Public Health': 'PUBHLTH', 'Healthcare Payment': 'HPAYMT' };
 
-function buildArtefact(item, kind) {
-  const id = (window.DB.ABHA && window.DB.ABHA.identity) || {};
+function buildArtefact(item, kind, id) {
   const who = item.grantedTo || item.requester;
   // Doctor REGNO comes from the clinician's single credential record (DB.docCred)
   const cred = item.kind === 'Doctor' ? window.DB.docCred(who) : null;
   const slug = (item.org || who || 'hiu').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const consentId = `f29b04c1-${String(Math.abs((item.id || 'x').split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7)) % 9000 + 1000)}-42d8-91ee-a1c2b3d4e5f6`;
+  const consentId = `f29b04c1-${String([...String(item.id)].reduce((a, ch) => (Math.imul(a, 31) + ch.charCodeAt(0)) >>> 0, 7) % 9000 + 1000)}-42d8-91ee-a1c2b3d4e5f6`;
   return {
     status: kind === 'request' ? 'REQUESTED' : 'GRANTED',
     timestamp: abIso(/\d{4}/.test(item.grantedOn || '') ? item.grantedOn : '12 Jun 2026', '09:41:12'),
@@ -38,7 +37,7 @@ function buildArtefact(item, kind) {
         code: PURPOSE_CODE[item.purpose] || 'CAREMGT',
         refUri: 'https://abdm.gov.in/consent/purpose',
       },
-      patient: { id: id.address || 'aarav.patel@abdm' },
+      patient: { id: id.address },
       careContexts: [
         { patientReference: 'EMD-PT-2291', careContextReference: 'EP-OPD-9021' },
         { patientReference: 'EMD-PT-2291', careContextReference: 'EP-LAB-8817' },
@@ -69,9 +68,9 @@ const ART_PURPOSE_HI = { 'Care Management': 'इलाज', 'Break the Glass': '
 
 function RawRecordSheet({ artefact, asked, nav, tr, onClose }) {
   const json = JSON.stringify(artefact, null, 2);
-  const copy = () => {
-    try { navigator.clipboard.writeText(json); } catch (e) { /* sandboxed */ }
-    nav.toast(tr('Raw record copied', 'मूल रिकॉर्ड कॉपी हुआ'), 'clipboard-check');
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(json); nav.toast(tr('Raw record copied', 'मूल रिकॉर्ड कॉपी हुआ'), 'clipboard-check'); }
+    catch (e) { nav.toast(tr('Could not copy. Select the text instead', 'कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें'), 'x-circle'); }   // the browser said no
   };
   return (
     <BottomSheet title={tr('Raw record', 'मूल रिकॉर्ड')} sub={tr('The FHIR R4 file the ABDM consent manager exchanges', 'ABDM सहमति प्रबंधक यही FHIR R4 फ़ाइल भेजता है')} onClose={onClose} foot={<div className="btns">
@@ -109,7 +108,7 @@ function ScreenConsentArtefact({ nav, params }) {
         ]} /></Slab>
         <Slab><MRow title={tr('Raw record', 'मूल रिकॉर्ड')} sub={tr('The file behind it, for developers', 'इसके पीछे की फ़ाइल, डेवलपर के लिए')} onClick={() => setRaw(true)} /></Slab>
       </div>
-      {raw && <RawRecordSheet artefact={buildArtefact(item, kind)} asked={asked} nav={nav} tr={tr} onClose={() => setRaw(false)} />}
+      {raw && <RawRecordSheet artefact={buildArtefact(item, kind, A.identity)} asked={asked} nav={nav} tr={tr} onClose={() => setRaw(false)} />}
     </>
   );
 }

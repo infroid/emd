@@ -52,7 +52,7 @@ const dxOffline = (nav, what) => { const off = window.NetSim.offline; if (off) n
 // ── Today: who is next? ───────────────────────────────────────────────
 function DxWalkIn({ onAdd, onClose }) {
   const [name, setName] = useState(''), [why, setWhy] = useState(''), [err, setErr] = useState('');
-  const [h, m] = DX.queue.length ? DX.queue[DX.queue.length - 1].at.split(':').map(Number) : [11, 30], at = `${h + (m >= 45 ? 1 : 0)}:${String((m + 15) % 60).padStart(2, '0')}`;
+  const taken = DX.queue.map(p => { const [h, m] = p.at.split(':').map(Number); return h * 60 + m; }), free = Math.max(...(taken.length ? taken : [690])) + 15, at = `${Math.floor(free / 60)}:${String(free % 60).padStart(2, '0')}`;   // after the latest time in the queue, whoever is seen first
   const add = () => { if (!name.trim()) { setErr('Enter a name'); return; } onAdd({ id: `w${Date.now()}`, at, name: name.trim(), why: why.trim() || 'New patient', fee: 'Due', here: true }); };
   return (
     <BottomSheet title="Add a walk-in" sub={`Next free time is ${at}`} onClose={onClose} foot={<MButton block onClick={add}>Add to the queue</MButton>}>

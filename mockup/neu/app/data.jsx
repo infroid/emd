@@ -215,7 +215,7 @@ const LABS = [
 // not an explicit in-range flag counts as reportable (borderline, high, low,
 // pending, blank), so an unreviewed or missing row can't read as normal.
 const LAB_IN_RANGE = ['normal', 'optimal', 'in range', 'within range', 'negative', 'benign'];
-const LAB_SEVERITY = { critical: 5, high: 4, low: 4, elevated: 4, abnormal: 4, positive: 4, borderline: 3, pending: 2, awaiting: 2, unreviewed: 2 };
+const LAB_SEVERITY = { critical: 5, high: 4, low: 4, elevated: 4, abnormal: 4, positive: 4, borderline: 3, pending: 2, awaiting: 2, unreviewed: 2, 'not checked': 2 };
 function labSummary(lab) {
   const rows = (lab && lab.values) || [];
   const norm = (f) => String(f || '').trim().toLowerCase();
@@ -225,15 +225,16 @@ function labSummary(lab) {
   const rank = (v) => LAB_SEVERITY[norm(v.flag)] || 3;
   const top = flagged.slice().sort((a, b) => rank(b) - rank(a))[0];
   const label = (top.flag || 'unreviewed').toLowerCase();
-  const n = flagged.length;
+  const n = flagged.length, alike = flagged.every(v => norm(v.flag) === norm(top.flag));   // one word only counts for all of them when they share it
+  const long = alike ? `${n} ${label} result${n > 1 ? 's' : ''}` : `${n} results need a look`;
   return {
-    long: `${n} ${label} result${n > 1 ? 's' : ''}`,
-    short: `${n} ${label}`,
+    long,
+    short: alike ? `${n} ${label}` : `${n} to look at`,
     state: rank(top) >= 4 ? 'abnormal' : rank(top) === 2 ? 'pending' : 'borderline',
     tone: top.tone === 'green' || top.tone === 'blue' ? 'amber' : top.tone || 'amber',
     icon: rank(top) >= 4 ? 'exclamation-triangle' : rank(top) === 2 ? 'hourglass-split' : 'exclamation-circle',
     flagged, top,
-    a11y: `${n} ${label} result${n > 1 ? 's' : ''} of ${rows.length}. Highest: ${top.name}, ${top.val}${top.unit ? ' ' + top.unit : ''}, ${top.flag || 'unreviewed'}`,
+    a11y: `${long}, of ${rows.length}. Highest: ${top.name}, ${top.val}${top.unit ? ' ' + top.unit : ''}, ${top.flag || 'unreviewed'}`,
   };
 }
 
@@ -537,15 +538,15 @@ const VITAL_ICONS = { hr: 'heart', bp: 'activity', glucose: 'droplet', weight: '
 function vitalNow(key) {
   const b = VITALS[key], n = parseFloat(String(b.current).replace(/,/g, '')), low2 = parseFloat(String(b.current).split('/')[1]);
   const [lo, hi] = b.band || [null, null];
-  const where = b.band ? (n > hi || low2 > 85 ? 'above' : n < lo ? 'below' : 'in') : 'in';
+  const where = b.band ? ((key === 'bp' ? n >= hi || low2 >= 85 : n > hi) ? 'above' : n < lo ? 'below' : 'in') : 'in';
   const target = key === 'bp' ? 'below 130/85' : b.band ? `${lo} to ${hi}` : `${b.goal.toLocaleString()} ${b.unit}`;
   return { ...b, key, name: VITAL_NAMES[key], icon: VITAL_ICONS[key], n, lo, hi, where, off: where !== 'in', words: where === 'in' ? '' : `${where === 'above' ? 'Above' : 'Below'} target`, target };
 }
-// add a reading to the shared data, so every screen shows it
+// add a reading to the shared data, so every screen shows it. The sentence about the last two weeks no longer holds, so it goes
 function logVital(key, value, value2) {
   const b = VITALS[key], text = value2 ? `${value}/${value2}` : key === 'steps' ? Math.round(value).toLocaleString() : String(value);
   b.series = [...b.series.slice(1), value]; b.current = text;
-  b.readings = [[key === 'bp' ? text : `${text} ${b.unit}`, 'Just now'], ...b.readings];
+  b.insight = ''; b.readings = [[key === 'bp' ? text : `${text} ${b.unit}`, 'Just now'], ...b.readings];
 }
 
 // ── SOS incident history ───────────────────────────────────────────────────
@@ -724,8 +725,42 @@ function docCred(key) {
 // The demo's clock: it starts at 1:05 PM on Friday 12 June 2026, as in the status bar, and runs from there
 const now = () => new Date(new Date(2026, 5, 12, 13, 5).getTime() + performance.now());
 
-// Doses logged today, from Home and from the medicine page. One log, so both know
-const DOSES = [{ id: 1, at: '8:06 AM' }, { id: 9, at: '9:10 AM' }];
-const logDose = (r) => { DOSES.push({ id: r.id, at: now().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) }); return (r.left = Math.max(0, r.left - 1)); };
+// A day as people write it: 10 Jun, 10 June 2026, 10/6/2026 (the day first, as in India) or 2026-06-10. Without a
+// year it is the last one that has passed. Null when it is not a real day
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH_WORDS = '(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\b';
+const monthAt = (word) => MONTHS.findIndex(m => word.toLowerCase().startsWith(m.toLowerCase()));
+function readDay(text) {
+  const s = String(text || ''), words = new RegExp(`(?:^|\\D)(\\d{1,2})(?:st|nd|rd|th)?[ -]${MONTH_WORDS}(?:[ .,-]+(\\d{4}))?`, 'i').exec(s);
+  const iso = /(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/.exec(s), short = /(?:^|\D)(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?!\d)/.exec(s);
+  const [d, m, y] = words ? [+words[1], monthAt(words[2]), +words[3]] : iso ? [+iso[3], iso[2] - 1, +iso[1]] : short ? [+short[1], short[2] - 1, +short[3]] : [];
+  if (!d) return null;
+  const at = (year) => new Date(year, m, d), year = y || now().getFullYear(), day = !y && at(year) > now() ? at(year - 1) : at(year);
+  return day.getMonth() === m && day.getDate() === d ? day : null;
+}
+const dayText = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+
+// The doses of a day, in minutes after midnight, and those logged today from Home and from the medicine page
+const DAY_DOSES = [{ id: 'd1', at: 480, med: 1 }, { id: 'd2', at: 540, med: 9 }, { id: 'd3', at: 750, med: 2 }, { id: 'd4', at: 1200, med: 1 }, { id: 'd5', at: 1260, med: 3 }, { id: 'd6', at: 1260, med: 4 }, { id: 'd7', at: 1260, med: 6 }];
+const DOSES = [{ id: 1, slot: 'd1', min: 486, at: '8:06 AM' }, { id: 9, slot: 'd2', min: 550, at: '9:10 AM' }];
+// One dose as prescribed, where it is counted like the supply (2 g of gel). A puff, a pen or a bottle counts as one
+const doseSize = (r) => { const a = rxAdmin(r.id), one = (s) => String(s || '').replace(/s$/, ''); return a.amount && one(a.amountUnit) === one(supplyUnit(r.type)) ? a.amount : 1; };
+// `at` is the time the person confirmed, `slot` the dose of the day it was for. Without a slot it is the one nearest to
+// that time, if it is still open and due within the hour. Any other dose is an extra one, and tonight's stays on the list
+function logDose(r, { at, slot } = {}) {
+  const clock = [now().getHours(), now().getMinutes()], [h, m] = at ? at.split(':').map(Number) : clock, min = h * 60 + m;
+  const near = DAY_DOSES.filter(d => d.med === r.id).sort((a, b) => Math.abs(a.at - min) - Math.abs(b.at - min))[0];
+  const open = near && near.at <= Math.max(min, clock[0] * 60 + clock[1]) + 60 && !DOSES.some(x => x.slot === near.id);
+  DOSES.push({ id: r.id, slot: slot || (open ? near.id : undefined), min, at: new Date(2026, 5, 12, h, m).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) });
+  return (r.left = Math.max(0, r.left - doseSize(r)));
+}
+// The person's own details. First name, initials and age always follow the name and the date of birth
+function saveUser(x) {
+  Object.assign(USER, x);
+  const words = USER.name.trim().split(/\s+/), born = readDay(USER.dob), today = now();
+  USER.first = words[0]; USER.initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
+  if (born) USER.dob = dayText(born);
+  USER.age = born ? today.getFullYear() - born.getFullYear() - (today < new Date(today.getFullYear(), born.getMonth(), born.getDate()) ? 1 : 0) : null;
+}
 const ALLERGY_GROUPS = { penicillin: /cillin|augmentin|amoxyclav|co-amoxiclav/i };
-window.DB = { ALLERGY_GROUPS, DOSES, logDose, now, USER, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };
+window.DB = { ALLERGY_GROUPS, DAY_DOSES, DOSES, logDose, now, MONTH_WORDS, monthAt, readDay, dayText, USER, saveUser, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };

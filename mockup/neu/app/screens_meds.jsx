@@ -2,7 +2,7 @@
 
 const { useState, useEffect, useRef } = React;
 
-const supplyLow = (r) => r.left <= (r.refillAt || 1);
+const supplyLow = (r) => r.left <= (r.refillAt ?? 1);
 const supplyWords = (r) => (r.left === 0 ? 'None left' : `${r.left} ${r.left === 1 ? window.DB.supplyUnit(r.type).replace(/s$/, '') : window.DB.supplyUnit(r.type)} left`);
 
 function ScreenRx({ nav }) {
@@ -53,10 +53,12 @@ const REMINDERS = [['Morning', '08:00'], ['Midday', '13:00'], ['Evening', '16:00
 function ReminderSheet({ list, setList, onClose }) {
   const [edit, setEdit] = useState(null), r = list.find(x => x.id === edit);
   const upd = (id, patch) => setList(rs => rs.map(x => (x.id === id ? { ...x, ...patch } : x)));
+  const turn = (x, on) => upd(x.id, { on, days: on && !x.days.some(Boolean) ? EVERY_DAY : x.days });   // a reminder that is on always has a day
+  const leave = (on) => { upd(r.id, { on: on && r.days.some(Boolean) }); setEdit(null); };
   const add = () => { const id = `c${Date.now()}`; setList(rs => [...rs, { id, label: 'Reminder', time: '12:00', on: true, custom: true, days: EVERY_DAY }]); setEdit(id); };
   if (r) {
     return (
-      <BottomSheet title={r.label} onClose={() => setEdit(null)} foot={<div className="stack s"><MButton block onClick={() => { upd(r.id, { on: r.days.some(Boolean) }); setEdit(null); }}>Done</MButton>{r.custom && <MButton variant="quiet" red block onClick={() => { setList(rs => rs.filter(x => x.id !== r.id)); setEdit(null); }}>Remove</MButton>}</div>}>
+      <BottomSheet title={r.label} onClose={() => leave(r.on)} foot={<div className="stack s"><MButton block onClick={() => leave(true)}>Done</MButton>{r.custom && <MButton variant="quiet" red block onClick={() => { setList(rs => rs.filter(x => x.id !== r.id)); setEdit(null); }}>Remove</MButton>}</div>}>
         <div className="fields">
           {r.custom && <MField label="Name" value={r.label} onChange={e => upd(r.id, { label: e.target.value })} />}
           <MField label="Time" type="time" value={r.time} onChange={e => e.target.value && upd(r.id, { time: e.target.value })} />
@@ -70,7 +72,7 @@ function ReminderSheet({ list, setList, onClose }) {
       {list.map(x => (
         <div className="pair" key={x.id}>
           <MRow title={x.label} sub={`${fmtTime(x.time)}${x.on ? `, ${daysSummary(x.days).toLowerCase()}` : ''}`} chev={false} onClick={() => setEdit(x.id)} />
-          <MSwitch label={`${x.label} reminder`} on={x.on} onChange={(on) => upd(x.id, { on })} />
+          <MSwitch label={`${x.label} reminder`} on={x.on} onChange={(on) => turn(x, on)} />
         </div>
       ))}
       <MButton variant="quiet" icon="plus-lg" onClick={add}>Add a time</MButton>
@@ -81,13 +83,13 @@ function ReminderSheet({ list, setList, onClose }) {
 function ScreenRxDetail({ nav, params }) {
   const { RX, GENERICS, MED_PRICES, supplyUnit } = window.DB, [r] = useState(() => RX.find(x => x.id === params.id) || RX[0]);
   const unit = supplyUnit(r.type), total = r.qty || Math.max(r.left, 30), gen = r.active && (GENERICS || {})[r.id];
-  const [supply, setSupply] = useState(r.left), [refillAt, setRefillAt] = useState(r.refillAt || Math.max(1, Math.round(total * .2)));
+  const [supply, setSupply] = useState(r.left), [refillAt, setRefillAt] = useState(r.refillAt ?? Math.max(1, Math.round(total * .2)));
   const [rem, setRem] = useState(() => r.reminders || REMINDERS.map(([label, time]) => ({ id: label, label, time, on: false, days: EVERY_DAY })));
-  r.reminders = rem;
+  r.reminders = rem.map(x => ({ ...x, on: x.on && x.days.some(Boolean) }));   // without a day it is off, also when the phone's Back closes the page
   const [menu, setMenu] = useState(false), [sheet, setSheet] = useState(null), [draft, setDraft] = useState(supply);
   const low = supply <= refillAt, on = rem.filter(x => x.on);
   const setLeft = (n) => { r.left = n; setSupply(n); };
-  const logDose = () => { const n = window.DB.logDose(r); setSupply(n); nav.toast(n ? `Dose saved, ${n} ${unit} left` : 'Dose saved. That was the last one'); };
+  const logDose = ({ actual }) => { const n = window.DB.logDose(r, { at: actual }); setSupply(n); nav.toast(n ? `Dose saved, ${n} ${unit} left` : 'Dose saved. That was the last one'); };
   const edit = (which, value) => { setDraft(value); setSheet(which); };
   const order = () => (window.NetSim.offline ? nav.toast('You are offline. Nothing was ordered', 'cloud-slash') : nav.push('refillCart', { add: r.id }));
   const leave = (msg, icon) => { nav.pop(); nav.toast(msg, icon); };

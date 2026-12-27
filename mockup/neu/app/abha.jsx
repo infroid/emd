@@ -69,12 +69,12 @@ function AbhaProvider({ children }) {
   }, []);
 
   // A record you send to a doctor yourself is an active consent too, so it can be seen and stopped
-  const share = useAbhaCb((d, from, expiry) => setConsents(cs => [{ id: 's' + Date.now(), grantedTo: d.name, org: d.hospital, kind: 'Doctor', tone: d.tone, initials: d.initials, purpose: 'Self Requested', hiTypes: ['DiagnosticReport'], from, to: from, grantedOn: 'just now', expires: 'in ' + expiry, accesses: 0 }, ...cs]), []);
+  const share = useAbhaCb((d, { from, to, hiTypes, expiry }) => setConsents(cs => [{ id: 's' + Date.now(), grantedTo: d.name, org: d.hospital, kind: 'Doctor', tone: d.tone, initials: d.initials, purpose: 'Self Requested', hiTypes, from, to, grantedOn: 'just now', expires: 'in ' + expiry, accesses: 0 }, ...cs]), []);
 
   const value = {
     share, tweaks, setTweak, lang, tr,
     linked, setLinked,
-    identity: seed.identity, facilities: seed.facilities.filter(f => !(tweaks.unlinked || []).includes(f.id)), records: seed.records,
+    identity: { ...seed.identity, ...tweaks.abhaId }, facilities: seed.facilities.filter(f => !(tweaks.unlinked || []).includes(f.id)), records: seed.records,
     requests, consents, history, approve, deny, revoke,
   };
 

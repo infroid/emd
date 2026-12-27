@@ -26,13 +26,14 @@ def main() -> int:
     ap.add_argument("--samples", type=int, default=96)
     ap.add_argument("--only", help="load just this set file, e.g. set_core (faster while modelling)")
     a = ap.parse_args()
+    failed = 0
     for f in sorted(HERE.glob(f"{a.only or 'set_*'}.py")):
         try:
             importlib.import_module(f.stem)
         except Exception:
+            failed += 1
             log.exception("skipped %s", f.name)
     a.out.mkdir(parents=True, exist_ok=True)
-    failed = 0
     for name in a.names or sorted(kit.ARTS):
         try:
             kit.render(name, str(a.out / f"{name}.png"), a.px, a.samples)

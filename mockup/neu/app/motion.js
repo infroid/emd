@@ -19,7 +19,8 @@
     return b(lo, RUN[0], RUN[2]);
   };
   const mq = matchMedia('(prefers-reduced-motion: reduce)');
-  const still = () => mq.matches || document.hidden || /[?&]still\b/.test(location.search);
+  const asked = /[?&]still\b/.test(location.search); document.documentElement.classList.toggle('still', asked);
+  const still = () => mq.matches || document.hidden || asked;
 
   /* where the last touch, click or key press happened, in page pixels */
   let tap = null;
@@ -32,7 +33,7 @@
 
   /* a page or sheet that has just opened takes no taps yet: the second tap of a double tap would land on it */
   let busy = 0, wentBack = false;
-  const guard = (back = false) => { if (!/[?&]still\b/.test(location.search)) { busy = performance.now() + 400; wentBack = back; } };
+  const guard = (back = false) => { if (!asked) { busy = performance.now() + 400; wentBack = back; } };
   addEventListener('click', (e) => {
     if (!e.detail || performance.now() > busy || (wentBack && e.target.closest('.head'))) return;   // Back, Back is meant
     e.preventDefault(); e.stopPropagation();

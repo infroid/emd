@@ -130,7 +130,12 @@ function ScreenAbhaCreate({ nav, params }) {
   const [otpErr, setOtpErr] = useAbhaScrState('');
   const linking = method === 'existing', login = authFlow && params.start === 'existing';
 
-  useAbhaScrEffect(() => { if (step === 'done') A.setLinked(true); }, [step]);
+  useAbhaScrEffect(() => {
+    if (step !== 'done') return;
+    const typed = abhaDigits(ids.existingNumber).replace(/^(\d\d)(\d{4})(\d{4})(\d{4})$/, '$1-$2-$3-$4');
+    A.setTweak('abhaId', !linking ? { address: newAddr } : existMode === 'number' ? { number: typed } : { address: ids.existingAddress.trim().toLowerCase() });   // the one you chose or linked is yours everywhere
+    A.setLinked(true);
+  }, [step]);
   useAbhaScrEffect(() => { if (step !== 'otp' || otpCool <= 0) return; const t = setTimeout(() => setOtpCool(otpCool - 1), 1000); return () => clearTimeout(t); }, [otpCool, step]);
   useAbhaScrEffect(() => { if (step !== 'otp' || otpLeft <= 0) return; const t = setTimeout(() => setOtpLeft(otpLeft - 1), 1000); return () => clearTimeout(t); }, [otpLeft, step]);
 
@@ -225,7 +230,7 @@ function ScreenAbhaCreate({ nav, params }) {
             <p>{tr('New records can now link to it.', 'नए रिकॉर्ड अब इससे जुड़ सकते हैं।')}</p>
           </Moment>
           <div className="gap" />
-          <AbhaCard tr={tr} identity={{ ...A.identity, number: shown ? A.identity.number : abhaLast4(A.identity.number), address: linking ? A.identity.address : newAddr }} />
+          <AbhaCard tr={tr} identity={{ ...A.identity, number: shown ? A.identity.number : abhaLast4(A.identity.number), }} />
           <div className="gap" />
           <AbhaShowNumber shown={shown} onToggle={() => setShown(s => !s)} />
         </>}

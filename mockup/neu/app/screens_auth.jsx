@@ -148,10 +148,12 @@ function ScreenConfirm({ nav, params }) {
     const s = document.querySelector('.screen.live');
     s.focus({ preventScroll: true }); Relief.rise(s.querySelector('.scroll'));
   }, [at]);
+  const shown = !full.startsWith(cc) ? full : cc === '+91' ? `${cc} ${full.slice(3, 8)} ${full.slice(8)}` : `${cc} ${full.slice(cc.length)}`;
+  const enter = () => { window.DB.saveUser({ name: f.name.trim(), phone: shown, email }); nav.reset('home'); };   // the account is yours from here on
   const agreed = () => {
     window.DB.NOTIF_PREFS = { appt: true, rx: true, results: true, family: false, marketing: false, tips: f.tips };
     if (!checked) return setAt(2);
-    nav.reset('home'); nav.toast('Signed in with ABHA');
+    enter(); nav.toast('Signed in with ABHA');
   };
   const step = { f, set, full, checked, bar: <Steps n={checked ? 2 : 3} at={at} /> };
   return (
@@ -159,7 +161,7 @@ function ScreenConfirm({ nav, params }) {
       <MHeader leading={<MBack onClick={() => (at ? setAt(at - 1) : nav.pop())} />} title="Confirm your details" trailing={at === 1 && <LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />
       {at === 0 && <NumberStep {...step} cc={cc} email={email} magic={magic} onNext={() => setAt(1)} />}
       {at === 1 && <ConsentStep {...step} nav={nav} onNext={agreed} />}
-      {at === 2 && <CodeStep {...step} phone={full.startsWith(cc) ? `${cc} ${full.slice(cc.length)}` : full} onVerify={() => nav.reset('home')} onEdit={() => { setAt(0); setTimeout(() => authFocus('cf-phone'), 0); }} />}
+      {at === 2 && <CodeStep {...step} phone={shown} onVerify={enter} onEdit={() => { setAt(0); setTimeout(() => authFocus('cf-phone'), 0); }} />}
     </>
   );
 }

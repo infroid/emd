@@ -4,27 +4,17 @@
 const { useState: useHomeState } = React;
 
 function useDoseSchedule() {
-  const { RX, medTypeImg } = window.DB;
+  const { RX, DAY_DOSES, DOSES, medTypeImg } = window.DB;
   const NOW = 13 * 60 + 5; // the demo's clock, same as the status bar
   const fmt = (m) => { const h = Math.floor(m / 60), mm = m % 60, ap = h < 12 ? 'AM' : 'PM', h12 = h % 12 || 12; return `${h12}:${String(mm).padStart(2, '0')} ${ap}`; };
   const med = (id) => RX.find(r => r.id === id && r.active);
   const PAST_WINDOW = 60;    // overdue stays visible up to 1h after it was due
   const FUTURE_WINDOW = 360;  // upcoming doses show within the next 6h
-  const fullSchedule = [
-    { id: 'd1', at: 8 * 60,        med: med(1) },
-    { id: 'd2', at: 9 * 60,        med: med(9) },
-    { id: 'd3', at: 12 * 60 + 30,  med: med(2) },
-    { id: 'd4', at: 20 * 60,       med: med(1) },
-    { id: 'd5', at: 21 * 60,       med: med(3) },
-    { id: 'd6', at: 21 * 60,       med: med(4) },
-    { id: 'd7', at: 21 * 60,       med: med(6) },
-  ].filter(d => d.med);
-  // the first logged dose of a medicine belongs to its first time of the day
-  const log = [...window.DB.DOSES], taken = {};
-  fullSchedule.forEach(d => { const i = log.findIndex(x => x.id === d.med.id); if (i >= 0) taken[d.id] = log.splice(i, 1)[0].at; });
+  const fullSchedule = DAY_DOSES.map(d => ({ ...d, med: med(d.med) })).filter(d => d.med);
+  const taken = Object.fromEntries(DOSES.filter(x => x.slot).map(x => [x.slot, x.at]));
   const [pending, setPending] = useHomeState(null); // dose awaiting confirmation — no state changed yet
 
-  const take = (d) => window.DB.logDose(d.med);
+  const take = (d, { actual }) => window.DB.logDose(d.med, { at: actual, slot: d.id });
 
   // Doses not taken yet, from 1 h overdue to 6 h ahead.
   const schedule = fullSchedule
@@ -80,7 +70,7 @@ function ScreenHome({ nav }) {
       </BottomSheet>}
       {dose.pending && (
         <MedConfirmSheet nav={nav} rx={dose.pending.med} kind="taken" scheduledAt={dose.fmt(dose.pending.at)}
-          onConfirm={() => dose.take(dose.pending)} onClose={() => dose.setPending(null)} />
+          onConfirm={(e) => dose.take(dose.pending, e)} onClose={() => dose.setPending(null)} />
       )}
     </>
   );

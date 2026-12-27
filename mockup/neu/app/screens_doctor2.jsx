@@ -176,7 +176,7 @@ function ScreenApptDetail({ nav, params }) {
           {!chat && <p className="small muted gap-t">{ready}</p>}
         </> : off ? <p className="center muted"><b>You cancelled this visit</b><br />{a.method === 'clinic' ? 'Nothing was charged' : 'What you paid comes back in 3 to 5 days'}</p> : (
           <Slab>
-            <MRow icon="file-earmark-text" title="Visit summary" sub="In your records" onClick={() => nav.push('recordDetail', { cat: 'notes', i: 1 })} />
+            <MRow icon="file-earmark-text" title="Visit summary" sub="In your records" onClick={() => nav.push(...recordTo('notes', window.DB.CAT_RECORDS.notes.find(r => r[1].includes(a.doc.split(' ').pop()))))} />
             <MRow icon="pill" title="Prescription" sub="Metformin dose adjusted" onClick={() => nav.push('rxDetail', { id: 1 })} />
           </Slab>
         )}
@@ -188,7 +188,7 @@ function ScreenApptDetail({ nav, params }) {
         </div></Foot>
       )}
 
-      {sheet === 'join' && <PreJoinSheet doctor={doc} appt={a} onCancel={close} onJoin={(m) => { close(); nav.push('video', { id: doc.id, doc, media: m, appt: a }); }} />}
+      {sheet === 'join' && <PreJoinSheet doctor={doc} appt={a} onCancel={close} onJoin={() => { close(); nav.push('video', { id: doc.id, doc, appt: a }); }} />}
       {sheet === 'test' && <PreJoinSheet test doctor={doc} appt={a} onCancel={close} onJoin={() => { PjMedia.stopAll(); close(); nav.toast('Check done'); }} />}
       {sheet === 'change' && (
         <BottomSheet title={chat ? 'Cancel this chat?' : 'Move or cancel?'} sub={`${chat ? 'Free until the doctor answers.' : `${apptDay(a)}, ${a.time}. Both are free until 2 hours before.`}${a.method === 'clinic' ? '' : ' If you cancel, all you paid comes back in 3 to 5 days.'}`} onClose={close}

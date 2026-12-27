@@ -114,7 +114,7 @@ function makeAck(withResponder) {
 }
 
 // The outcome goes into Past requests, word for word what is known and no more
-function saveSosRequest({ phase, ack, sentAt, attempt, online }) {
+function saveSosRequest({ phase, ack, sentAt, attempt }) {
   const now = window.DB.now(), sent = phase !== 'offline' && phase !== 'failed';
   const [status, outcome, last] = ack ? ['Cancelled after an answer', 'You cancelled here after a simulated answer. That does not call off a service that accepted.', 'Cancelled here, the service is not confirmed as stood down']
     : sent ? ['Cancelled, never answered', 'You cancelled before any service answered. Nobody was sent.', 'Cancelled by you before any answer']
@@ -124,7 +124,7 @@ function saveSosRequest({ phase, ack, sentAt, attempt, online }) {
     when: `${now.toLocaleDateString([], { weekday: 'short' })} · ${fmtClock(now)}`, responder: ack ? ack.provider : 'No service answered',
     timeline: [
       [fmtClock(sentAt), `Request started, attempt ${attempt}`],
-      [fmtClock(sentAt), phase !== 'offline' && online ? 'The phone was online' : 'The phone was offline, nothing was sent'],
+      [fmtClock(sentAt), phase !== 'offline' ? 'The phone was online' : 'The phone was offline, nothing was sent'],
       ...(ack ? [[fmtClock(ack.at), `${ack.provider} answered, case ${ack.caseId}`]] : []),
       [fmtClock(now), last],
     ],
@@ -157,10 +157,12 @@ function ScreenSosRequest({ nav }) {
     const t = setInterval(() => setWaited(s => s + 1), 1000);
     return () => clearInterval(t);
   }, [phase]);
-  useEffect(() => { if (phase === 'ack' && ack) setAck(makeAck(named)); }, [named]);
+  useEffect(() => { if (phase === 'ack' && ack) setAck({ ...ack, responder: makeAck(named).responder }); }, [named]);   // same answer, same case: only the crew changes
 
+  // The connection belongs to the attempt: one that got past sending went out online, whatever the phone does later
+  const cut = phase === 'offline' || (phase === 'sending' && !online);
   const cancel = () => {
-    saveSosRequest({ phase, ack, sentAt, attempt, online });
+    saveSosRequest({ phase: cut ? 'offline' : phase, ack, sentAt, attempt });
     setLeaving(false); nav.reset('sos');
     nav.toast(ack ? 'Cancelled here. Tell the service yourself' : 'Cancelled. No help was confirmed', 'x-circle');
   };
@@ -195,8 +197,7 @@ function ScreenSosRequest({ nav }) {
             ['Attempt', `${attempt}, ${fmtClock(sentAt)}`],
             ack && ['Answered', fmtClock(ack.at)], ack && ['Case', ack.caseId],
             crew && ['Crew', `${crew.unit}, ${crew.level}, confirmed ${fmtClock(crew.verifiedAt)}`],
-            // the connection of this attempt: it stays offline here even if the phone comes back
-            ['Connection', phase === 'offline' || !online ? 'Offline' : 'Online'],
+            ['Connection', cut ? 'Offline' : online ? 'Online' : 'Offline now, sent while online'],
             ['Location', loc.words],
             [ack ? 'They accepted' : 'Tried to send', ack ? ack.accepted.join(', ') : SOS_DATA],
           ]} />
@@ -265,7 +266,7 @@ function ScreenMedical({ nav }) {
         <div className="gap" />
         <h2 className={`say center ${USER.allergies.length ? 'bad' : ''}`}>{USER.allergies.length ? `Allergic to ${words(USER.allergies)}` : 'No allergies recorded'}</h2>
         <div className="gap-l" />
-        <Slab><KV rows={[['Conditions', has.conditions], ['Medicines', has.meds], ['Age', `${USER.age}, ${USER.sex.toLowerCase()}`], ['Body', words([USER.height, USER.weight].filter(Boolean))]]} /></Slab>
+        <Slab><KV rows={[['Conditions', has.conditions], ['Medicines', has.meds], ['Age', words([USER.age, USER.sex.toLowerCase()].filter(x => x || x === 0))], ['Body', words([USER.height, USER.weight].filter(Boolean))]]} /></Slab>
         <SectionLabel action={`All ${CONTACTS.length}`} onAction={() => nav.push('contacts')}>Call</SectionLabel>
         <Slab><MRow lead={<Avatar>{call.initials}</Avatar>} title={call.name} sub={call.rel} end={<MIconBtn icon="telephone" ariaLabel={`Call ${call.name}`} onClick={() => callNote(nav, call.name.split(' ')[0])} />} /></Slab>
         <SectionLabel>More</SectionLabel>
