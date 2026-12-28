@@ -1,5 +1,6 @@
 // main.jsx — screen registry + mount. Loaded last.
 
+// hi: the screen can speak Hindi. tab, tabs, tabSet: the bar under it. dark: always night. sample: what it shows when opened without params
 window.SCREENS = {
   // auth (sign-in choices + OTP are bottom sheets raised over the splash/confirm)
   splash:       { comp: ScreenSplash },
@@ -93,24 +94,24 @@ window.SCREENS = {
 
   // trust
   compliance:       { comp: ScreenCompliance },
-  consentArtefact:  { comp: ScreenConsentArtefact, sample: { id: 'c1', kind: 'consent' } },
-  privacyNotice:    { comp: ScreenPrivacyNotice },
+  consentArtefact:  { hi: true, comp: ScreenConsentArtefact, sample: { id: 'c1', kind: 'consent' } },
+  privacyNotice:    { hi: true, comp: ScreenPrivacyNotice },
   dataRights:       { comp: ScreenDataRights },
   grievance:        { comp: ScreenGrievance },
 
   // abha (Ayushman Bharat Health Account)
-  abhaHub:           { comp: ScreenAbhaHub },
-  abhaCreate:        { comp: ScreenAbhaCreate },
-  abhaCard:          { comp: ScreenAbhaCard },
-  abhaProfile:       { comp: ScreenAbhaProfile },
-  abhaConsent:       { comp: ScreenAbhaConsent },
-  abhaConsentReq:    { comp: ScreenAbhaConsentReq, sample: { id: 'q1' } },
-  abhaConsentDetail: { comp: ScreenAbhaConsentDetail, sample: { id: 'c1' } },
-  abhaScan:          { comp: ScreenAbhaScan, dark: true },
-  abhaRecords:       { comp: ScreenAbhaRecords },
-  abhaFacilities:    { comp: ScreenAbhaFacilities },
-  abhaDependents:    { comp: ScreenAbhaDependents },
-  abhaEmergency:     { comp: ScreenAbhaEmergency },
+  abhaHub:           { hi: true, comp: ScreenAbhaHub },
+  abhaCreate:        { hi: true, comp: ScreenAbhaCreate },
+  abhaCard:          { hi: true, comp: ScreenAbhaCard },
+  abhaProfile:       { hi: true, comp: ScreenAbhaProfile },
+  abhaConsent:       { hi: true, comp: ScreenAbhaConsent },
+  abhaConsentReq:    { hi: true, comp: ScreenAbhaConsentReq, sample: { id: 'q1' } },
+  abhaConsentDetail: { hi: true, comp: ScreenAbhaConsentDetail, sample: { id: 'c1' } },
+  abhaScan:          { hi: true, comp: ScreenAbhaScan, dark: true },
+  abhaRecords:       { hi: true, comp: ScreenAbhaRecords },
+  abhaFacilities:    { hi: true, comp: ScreenAbhaFacilities },
+  abhaDependents:    { hi: true, comp: ScreenAbhaDependents },
+  abhaEmergency:     { hi: true, comp: ScreenAbhaEmergency },
 
   // solo clinic, first slice
   dxToday:   { comp: ScreenDxToday, tab: 'today', tabs: true, tabSet: 'clinic' },
@@ -119,7 +120,7 @@ window.SCREENS = {
   dxRx:      { comp: ScreenDxRx },
   waBook:    { comp: ScreenWaBook },
   waFollow:  { comp: ScreenWaFollow },
-  pxVisit:   { comp: ScreenPxVisit },
+  pxVisit:   { hi: true, comp: ScreenPxVisit },
   pxCheckin: { comp: ScreenPxCheckin },
   pxConsent: { comp: ScreenPxConsent },
 };

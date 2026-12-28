@@ -96,6 +96,7 @@ function Trend({ series, band, h = 110, label }) {
     <div className="trend" role="img" aria-label={label}>
       <svg height={h} viewBox={`0 0 100 ${h}`} preserveAspectRatio="none" aria-hidden="true">
         {band && <rect width="100" y={y(band[1] ?? mx + pad)} height={y(band[0] ?? mn - pad) - y(band[1] ?? mx + pad)} rx="2" />}
+        {band && band.map((v, i) => v != null && v > mn - pad && v < mx + pad && <line key={i} x2="100" y1={y(v)} y2={y(v)} />)}
         <polyline points={series.map((v, i) => `${(i / (series.length - 1)) * 100},${y(v).toFixed(1)}`).join(' ')} />
       </svg>
       <i style={{ top: y(series[series.length - 1]) }} />
@@ -119,7 +120,7 @@ function Moment({ obj, icon, title, children, small }) {
   return <div className={`moment ${small ? 's' : ''}`}><div className="dish">{obj ? <Obj name={obj} size={small ? 76 : 140} /> : <I name={icon || 'inbox'} style={{ fontSize: 38, color: 'var(--muted)' }} />}</div><h2>{title}</h2>{children}</div>;
 }
 // where a longer task stands: 0-based step of n
-function Steps({ n, at }) { return <div className="steps" role="img" aria-label={`Step ${at + 1} of ${n}`}>{Array.from({ length: n }).map((_, i) => <i key={i} className={i <= at ? 'on' : ''} />)}</div>; }
+function Steps({ n, at }) { const hi = React.useContext(Tongue) === 'hi'; return <div className="steps" role="img" aria-label={hi ? `${n} में से चरण ${at + 1}` : `Step ${at + 1} of ${n}`}>{Array.from({ length: n }).map((_, i) => <i key={i} className={i <= at ? 'on' : ''} />)}</div>; }
 // events in order: [{ t, s, state: done | on | todo }]
 function Line({ items }) { return <ol className="line">{items.map((it, i) => <li key={i} className={it.state || 'done'} aria-current={it.state === 'on' ? 'step' : undefined}><div><span className="t">{it.t}</span>{it.s && <span className="s">{it.s}</span>}</div></li>)}</ol>; }
 

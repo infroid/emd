@@ -49,7 +49,9 @@ function MLargeHead({ greeting, title, trailing }) {
 function MIconBtn({ icon, onClick, variant = '', ariaLabel, dot, disabled, innerRef, on }) {
   return <button type="button" ref={innerRef} role={typeof on === 'boolean' ? 'switch' : undefined} aria-checked={on} className={`key ${variant}`} onClick={onClick} disabled={disabled} aria-label={`${ariaLabel || icon}${dot === true ? ', something new' : ''}`}><I name={icon} />{dot && <b />}</button>;
 }
-function MBack({ onClick, ariaLabel = 'Back', icon = 'chevron-left' }) { return <MIconBtn icon={icon} onClick={onClick} ariaLabel={ariaLabel} />; }
+// The language of this screen, 'en' or 'hi', for the words that belong to a part and not to a screen
+const Tongue = React.createContext('en');
+function MBack({ onClick, ariaLabel, icon = 'chevron-left' }) { const hi = React.useContext(Tongue) === 'hi'; return <MIconBtn icon={icon} onClick={onClick} ariaLabel={ariaLabel || (hi ? 'वापस' : 'Back')} />; }
 function SectionLabel({ children, action, onAction, id }) {
   return <div className="h2"><h2 id={id}>{children}</h2>{action && <button type="button" className="link" onClick={onAction}>{action}</button>}</div>;
 }
@@ -227,7 +229,7 @@ function Times({ slots, value, onChange }) {
   })}</Slab>;
 }
 function Stepper({ value, onChange, min = 0, max = 99, label, unit }) {
-  return <div className="stepper" role="group" aria-label={label}><MIconBtn icon="dash" ariaLabel={`Less ${label || ''}`} disabled={value <= min} onClick={() => onChange(value - 1)} /><b aria-live="polite">{value}{unit}</b><MIconBtn icon="plus" ariaLabel={`More ${label || ''}`} disabled={value >= max} onClick={() => onChange(value + 1)} /></div>;
+  return <div className="stepper" role="group" aria-label={label}><MIconBtn icon="dash" ariaLabel={`Fewer ${label || ''}`} disabled={value <= min} onClick={() => onChange(value - 1)} /><b aria-live="polite">{value}{unit}</b><MIconBtn icon="plus" ariaLabel={`More ${label || ''}`} disabled={value >= max} onClick={() => onChange(value + 1)} /></div>;
 }
 
 // ── Messages ──────────────────────────────────────────────────
@@ -384,7 +386,7 @@ function fmtStamp(d) {
   return `${g('day')} ${g('month')} ${g('year')}, ${g('hour')}:${g('minute')} ${g('dayPeriod').toUpperCase()} India time`;
 }
 
-Object.assign(window, {
+Object.assign(window, { Tongue,
   I, Obj, MHeader, MLargeHead, MIconBtn, MBack, SectionLabel, RollWell, TabBar, MButton, Foot, Keys, Slab, MRow, KV, Avatar, Who,
   MStatus, MBanner, Points, MSearch, MField, MChip, Pills, MSwitch, MSeg, Tick, MCheck, Days, Times, slotMin, Stepper,
   Done, MToast, BottomSheet, useSheetMotion, SosBig, MMenu, MDisclosure, ProtoBox, fmtStamp,

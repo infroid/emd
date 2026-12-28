@@ -7,11 +7,11 @@ const { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } = R
 // One mounted screen. `state` is live, under (kept for a quick way back), or going (being replaced).
 function ScreenFrame({ entry, cfg, nav, state }) {
   const Comp = cfg.comp || (() => <div style={{ padding: 40 }}>Missing screen: {entry.key}</div>);
-  const off = state !== 'live';
+  const off = state !== 'live', A = useAbha(), lang = cfg.hi && A.lang === 'hi' ? 'hi' : 'en';
   return (
-    <div className={`screen ${state} ${cfg.tabs ? 'has-tabs' : ''} ${cfg.dark ? 'night' : ''}`}
+    <div className={`screen ${state} ${cfg.tabs ? 'has-tabs' : ''} ${cfg.dark ? 'night' : ''}`} lang={lang}
       data-screen-label={entry.key} data-eid={entry.id} tabIndex={-1} aria-hidden={off || undefined} inert={off ? '' : undefined}>
-      <Comp nav={nav} params={entry.params} />
+      <Tongue.Provider value={lang}><Comp nav={nav} params={entry.params} /></Tongue.Provider>
     </div>
   );
 }

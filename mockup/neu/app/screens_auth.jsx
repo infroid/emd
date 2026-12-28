@@ -235,7 +235,7 @@ function ConsentStep({ f, set, checked, bar, nav, onNext }) {
   const link = (words, go) => <button type="button" className="link" onClick={go}>{words}</button>;
   return (
     <>
-      <div className="scroll">
+      <div className="scroll" lang={A.lang}>
         {bar}
         <Keys big cols={2} items={COLLECT.map(([row, obj, en, hi, why, whyHi]) => ({ obj, label: tr(en, hi), s: tr(why, whyHi), onClick: () => setAbout(NOTICE_ROWS[row]) }))} />
         <div className="gap-l" />

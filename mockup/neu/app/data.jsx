@@ -147,9 +147,9 @@ const REC_CATS = [
   { id: 'insurance',    icon: 'credit-card-2-front', obj: 'insurance',   tone: 'amber', title: 'Insurance and billing', sub: 'Claims, coverage & co-pay', n: 3 },
 
   // 2 · Everyday Medical History
-  { id: 'notes',        icon: 'journal-text',          obj: 'stethoscope',      tone: 'purple', title: 'Doctor’s notes', sub: 'Checkup summaries & lifestyle', n: 23 },
+  { id: 'notes',        icon: 'journal-text',          obj: 'stethoscope',      tone: 'purple', title: 'Visit notes', sub: 'Checkup summaries & lifestyle', n: 23 },
   { id: 'vitals',       icon: 'activity',              obj: 'heartmonitor', tone: 'red',    title: 'Vitals log', sub: 'BP, heart rate, temp, weight', n: 64 },
-  { id: 'vax',          icon: 'eyedropper',            obj: 'vial',   tone: 'teal',   title: 'Vaccination records', sub: 'Tetanus, flu, childhood shots', n: 9 },
+  { id: 'vax',          icon: 'eyedropper',            obj: 'vial',   tone: 'teal',   title: 'Vaccines', sub: 'Tetanus, flu, childhood shots', n: 9 },
   { id: 'family',       icon: 'diagram-3',        obj: 'people',      tone: 'green',  title: 'Family history', sub: 'Hereditary illnesses', n: 5 },
 
   // 3 · Medications & Allergies
@@ -185,9 +185,9 @@ const REC_GROUPS = [
   { id: 'dx',   group: 'Diagnostic reports',    short: 'Tests', obj: 'lab', icon: 'droplet',    sub: 'Labs, imaging & pathology',        hiType: 'DiagnosticReport',   abha: true, ids: ['labs', 'imaging', 'biopsy'] },
   { id: 'meds', group: 'Prescriptions',         short: 'Medicines', obj: 'pillbottle', icon: 'pill',  sub: 'Medicines prescribed to you',      hiType: 'Prescription',       abha: true, ids: ['rx'] },
   { id: 'op',   group: 'OP consultations',      short: 'Visits', obj: 'stethoscope', icon: 'journal-medical',  sub: 'Visit notes from your doctors',       hiType: 'OPConsultation',     abha: true, ids: ['notes'] },
-  { id: 'hosp', group: 'Discharge & hospital',  short: 'Stays', obj: 'bed', icon: 'hospital', sub: 'Admissions, surgery & discharge',     hiType: 'DischargeSummary',   abha: true, ids: ['discharge', 'intake', 'surgical'] },
+  { id: 'hosp', group: 'Discharge & hospital',  short: 'Hospital stays', obj: 'bed', icon: 'hospital', sub: 'Admissions, surgery & discharge',     hiType: 'DischargeSummary',   abha: true, ids: ['discharge', 'intake', 'surgical'] },
   { id: 'imm',  group: 'Immunizations',         short: 'Vaccines', obj: 'vial', icon: 'shield-plus',  sub: 'Vaccines & CoWIN certificates',    hiType: 'ImmunizationRecord', abha: true, ids: ['vax'] },
-  { id: 'well', group: 'Wellness records',      short: 'Wellness', obj: 'heartmonitor', icon: 'heart-pulse',       sub: 'Vitals & body measurements', hiType: 'WellnessRecord',     abha: true, ids: ['vitals'] },
+  { id: 'well', group: 'Wellness records',      short: 'Vitals', obj: 'heartmonitor', icon: 'heart-pulse',       sub: 'Vitals & body measurements', hiType: 'WellnessRecord',     abha: true, ids: ['vitals'] },
   { id: 'docs', group: 'Health documents',      short: 'Papers', obj: 'report', icon: 'file-earmark',      sub: 'Other clinical records & notes',      hiType: 'HealthDocument',     abha: true, ids: ['mental', 'therapy', 'dental', 'allergies', 'family'] },
   { id: 'app',  group: 'Kept in EaseMyDisease', short: 'Kept in this app', obj: 'mobile', icon: 'phone',    sub: 'Data ABHA doesn’t store — held in-app', app: true, ids: ['insurance', 'contacts', 'directives', 'consent', 'selftrack'] },
 ];
