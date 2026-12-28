@@ -871,5 +871,52 @@
         "type": "String"
       }
     }
-  }
+  },
+  "deleteTitle": "Delete your account?",
+  "deleteSub": "Your records, medicines and contacts go.",
+  "deleteAfter": "Erased after 14 days",
+  "deleteLaw": "Law keeps some records",
+  "deleteAbha": "Your ABHA stays",
+  "deleteTick": "I understand: after 14 days it can’t be undone",
+  "deleteTickFirst": "Tick the box first",
+  "deleteDo": "Delete my account",
+  "deleteBusy": "Closing your account…",
+  "deleteKeep": "Keep my account",
+  "deleteCopyFirst": "Download my data first",
+  "deleteCopyWait": "Your copy comes by {day}. Wait for it before you delete.",
+  "@deleteCopyWait": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCopyReady": "Your copy is ready in Your data rights.",
+  "deleteMeans": "What this means",
+  "deleteMeansClose": "It closes now and is erased after 14 days. Sign in before then to keep it.",
+  "deleteMeansLaw": "Kept by law, locked and unused: consultations 3 years, invoices, logs 1 year.",
+  "deleteMeansAbha": "Your ABHA stays with the NHA. We only unlink it.",
+  "deleteMeansShares": "All shares, consents and use of your health data end. They stay ended.",
+  "deleteMeansPhone": "Readings and doses on this phone go now, also if you come back.",
+  "deleteDone": "Account closed. Erased on {day}, reference {reference}",
+  "@deleteDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteUnsure": "No answer came. Check your connection and try again",
+  "copyComing": "Your data comes by {day}",
+  "@copyComing": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "copyAlready": "It is already on its way"
 }

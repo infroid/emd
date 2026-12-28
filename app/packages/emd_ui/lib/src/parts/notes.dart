@@ -11,6 +11,7 @@ import '../tokens/colors.dart';
 import '../tokens/motion.dart';
 import '../tokens/type.dart';
 import 'avatar.dart';
+import 'object.dart';
 import 'words.dart';
 
 /// A state in one or two words. Fine needs no colour. Amber and red come with a dot, so colour is never the only sign.
@@ -166,10 +167,21 @@ class EmdWho extends StatelessWidget {
 
 /// Folded away until someone asks: raw id numbers, small print, long explanations.
 class EmdMore extends StatefulWidget {
-  const EmdMore(this.title, {super.key, required this.children, this.icon, this.open = false, this.quiet = false});
+  const EmdMore(
+    this.title, {
+    super.key,
+    required this.children,
+    this.icon,
+    this.obj,
+    this.open = false,
+    this.quiet = false,
+  });
   final String title;
   final List<Widget> children;
   final EmdIcon? icon;
+
+  /// Among the rows of a slab that have an object in front.
+  final Obj? obj;
   final bool open;
 
   /// Small and in the middle: the controls that only a demo has.
@@ -200,11 +212,12 @@ class _EmdMoreState extends State<EmdMore> {
           expanded: _open,
           shape: const ReliefShape.round(20),
           builder: (context, down) => ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 60),
+            constraints: BoxConstraints(minHeight: widget.obj == null ? 60 : 68),
             child: Row(
               mainAxisAlignment: quiet ? MainAxisAlignment.center : MainAxisAlignment.start,
-              spacing: 16,
+              spacing: widget.obj == null ? 16 : 14,
               children: [
+                if (widget.obj != null) EmdObject(widget.obj!, size: 46),
                 if (widget.icon != null) Ic(widget.icon!, color: c.muted),
                 quiet
                     ? Flexible(child: Text(widget.title, style: style))

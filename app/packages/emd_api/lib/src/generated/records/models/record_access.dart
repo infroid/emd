@@ -13,6 +13,8 @@ class RecordAccess {
 
     /// The doctor or the facility. For `you` the name of the person
     required this.viewerName,
+
+    /// `app`: another health app, or an AI assistant of the area care
     required this.viewerKind,
 
     /// Where they opened it, as they gave it: the hospital, the department, the claim or the device
@@ -29,7 +31,7 @@ class RecordAccess {
     /// `emergency`: opened without asking first, called Break the Glass in ABDM. The app marks it
     required this.allowedBy,
 
-    /// The consent in the area abha or the share in this one. Left out when there is none to open
+    /// The consent in the area abha, the share in this one, or the assistant in care. Left out when there is none to open
     this.consentId,
 
     /// When what allowed it ends or ended. Left out for `yourself`
@@ -64,6 +66,7 @@ class RecordAccess {
   /// The doctor or the facility. For `you` the name of the person
   final String viewerName;
 
+  /// `app`: another health app, or an AI assistant of the area care
   final RecordViewerKind viewerKind;
 
   /// Where they opened it, as they gave it: the hospital, the department, the claim or the device
@@ -82,7 +85,7 @@ class RecordAccess {
   /// `emergency`: opened without asking first, called Break the Glass in ABDM. The app marks it
   final RecordAccessBasis allowedBy;
 
-  /// The consent in the area abha or the share in this one. Left out when there is none to open
+  /// The consent in the area abha, the share in this one, or the assistant in care. Left out when there is none to open
   final String? consentId;
 
   /// When what allowed it ends or ended. Left out for `yourself`

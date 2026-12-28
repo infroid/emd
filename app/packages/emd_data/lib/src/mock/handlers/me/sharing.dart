@@ -4,6 +4,7 @@ import '../../mock_server.dart';
 import '../abha/account.dart';
 import '../abha/consents.dart';
 import '../abha/link.dart';
+import '../care/sharing.dart' show stopsOfSharing;
 import 'person.dart';
 
 /// What others share with the person, ending what the person shares, and closing the account.
@@ -23,6 +24,7 @@ bool _lasts(MockCall c, Json share) => DateTime.parse(share['endsAt'] as String)
 
 /// Ends what the person gives to others. A share of records and its consent have the same id, which is answered once.
 List<Object?> _endSharing(MockCall c) {
+  stopsOfSharing(c).add(c.now);
   final ended = <Object?>{};
   for (final consent in [...consentsNow(c)]) {
     endConsent(c, consent, 'stopped');
