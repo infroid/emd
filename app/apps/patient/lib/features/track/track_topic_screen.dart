@@ -60,7 +60,10 @@ class TrackTopicScreen extends ConsumerWidget {
         if (measured.length > 1) ...[const Gap.group(), rings(measured.where((m) => m != hero))],
       ],
       if (now.never.isNotEmpty) ...[
-        if (hero != null) EmdSection(w.trackNever, action: w.trackPlan, onAction: () => context.open('trackPlan')),
+        if (hero == null)
+          const Gap.group()
+        else
+          EmdSection(w.trackNever, action: w.trackPlan, onAction: () => context.open('trackPlan')),
         rings(now.never),
       ],
     ];

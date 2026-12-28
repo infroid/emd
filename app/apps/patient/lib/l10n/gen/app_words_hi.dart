@@ -514,7 +514,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String trackInARow(int n, String side) {
-    String _temp0 = intl.Intl.selectLogic(side, {'above': 'लक्ष्य से ऊपर', 'other': 'लक्ष्य से नीचे'});
+    String _temp0 = intl.Intl.selectLogic(side, {'above': 'लक्ष्य से ज़्यादा', 'other': 'लक्ष्य से कम'});
     return 'लगातार $n बार $_temp0';
   }
 
@@ -566,7 +566,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String trackThanWeek(String amount, String way) {
-    String _temp0 = intl.Intl.selectLogic(way, {'more': 'ज़्यादा', 'less': 'कम', 'higher': 'ऊपर', 'other': 'नीचे'});
+    String _temp0 = intl.Intl.selectLogic(way, {'more': 'ज़्यादा', 'less': 'कम', 'higher': 'ज़्यादा', 'other': 'कम'});
     return 'पिछले हफ़्ते से $amount $_temp0';
   }
 
