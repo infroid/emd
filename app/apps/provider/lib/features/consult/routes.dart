@@ -16,6 +16,6 @@ List<EmdScreen> consultScreens() => [
     'dxPatientTrack',
     '/patients/:id/shared',
     (p) => DxPatientTrackScreen(id: p.id),
-    sample: const {'id': 'p-sunita'},
+    sample: const {'id': 'pt-sunita'},
   ),
 ];

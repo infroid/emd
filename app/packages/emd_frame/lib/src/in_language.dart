@@ -32,38 +32,64 @@ class InLanguage extends ConsumerWidget {
   }
 }
 
+/// What [builder] makes, in [language], whatever the app speaks.
+class InThatLanguage extends StatelessWidget {
+  const InThatLanguage(this.language, {super.key, required this.builder});
+  final Locale language;
+  final WidgetBuilder builder;
+
+  @override
+  Widget build(BuildContext context) => Localizations.override(
+    context: context,
+    locale: language,
+    child: Builder(
+      builder: (context) => InLanguage(
+        words: context.dependOnInheritedWidgetOfExactType<FrameWordsScope>()!.wordsOf,
+        child: Builder(builder: builder),
+      ),
+    ),
+  );
+}
+
 /// A page that can be read in the other language without changing the app: a consent, a notice, a form to sign. [builder] gets the key
 /// that switches, for the head of the page.
 class ReadInEither extends StatefulWidget {
-  const ReadInEither(this.builder, {super.key});
+  const ReadInEither(this.builder, {super.key, this.start, this.onChanged});
   final Widget Function(BuildContext context, Widget key) builder;
+
+  /// `en` or `hi`, when the person chose one on another page. A new one changes this page too. [onChanged] says what they choose here.
+  final String? start;
+  final ValueChanged<String>? onChanged;
 
   @override
   State<ReadInEither> createState() => _ReadInEitherState();
 }
 
 class _ReadInEitherState extends State<ReadInEither> {
-  String? _language;
+  late String? _language = widget.start;
+
+  @override
+  void didUpdateWidget(ReadInEither old) {
+    super.didUpdateWidget(old);
+    if (widget.start != old.start) _language = widget.start;
+  }
+
+  void _show(String language) {
+    setState(() => _language = language);
+    widget.onChanged?.call(language);
+  }
 
   @override
   Widget build(BuildContext context) {
     final now = _language ?? Localizations.localeOf(context).languageCode, hindi = now == 'hi';
-    return Localizations.override(
-      context: context,
-      locale: Locale(now),
-      child: Builder(
-        builder: (context) => InLanguage(
-          words: context.dependOnInheritedWidgetOfExactType<FrameWordsScope>()!.wordsOf,
-          child: Builder(
-            builder: (context) => widget.builder(
-              context,
-              EmdKey.letters(
-                hindi ? 'EN' : 'हि',
-                label: hindi ? 'Show in English' : 'हिन्दी में देखें',
-                onPressed: () => setState(() => _language = hindi ? 'en' : 'hi'),
-              ),
-            ),
-          ),
+    return InThatLanguage(
+      Locale(now),
+      builder: (context) => widget.builder(
+        context,
+        EmdKey.letters(
+          hindi ? 'EN' : 'हि',
+          label: hindi ? 'Show in English' : 'हिन्दी में देखें',
+          onPressed: () => _show(hindi ? 'en' : 'hi'),
         ),
       ),
     );

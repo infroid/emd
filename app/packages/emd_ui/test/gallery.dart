@@ -542,6 +542,15 @@ class _RingsPage extends StatelessWidget {
           ),
           EmdRow('Sugar test', sub: 'Pending', lead: EmdLeaf.icon(EmdIcons.hourglassSplit), onPressed: _nothing),
           EmdRow(
+            'Metformin 500 mg',
+            obj: Obj.tablet,
+            under: [
+              EmdDoseDay.small({DayPart.morning: '1'}, label: 'In the morning'),
+              WordParts.small([WordPart('1 tablet, '), WordPart('new dose', strong: true, tone: Tone.warn)]),
+            ],
+            onPressed: _nothing,
+          ),
+          EmdRow(
             'Cholesterol',
             obj: Obj.lab,
             end: EmdMiniDial.end(tone: RingPart.watch),

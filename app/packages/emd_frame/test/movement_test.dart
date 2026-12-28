@@ -36,6 +36,7 @@ final _screens = [
   EmdScreen('thing', '/things/:id', (p) => _Page('thing ${p.id} ${p['from'] ?? ''}'), sample: const {'id': 'a'}),
   EmdScreen('sheet', '/sheet', (_) => const _WithSheet()),
   EmdScreen('medicines', '/medicines', (_) => const _Medicines()),
+  EmdScreen('either', '/either', (_) => const _InEither()),
   EmdScreen('welcome', '/welcome', (_) => const _Page('welcome'), open: true),
 ];
 
@@ -69,6 +70,18 @@ class _Page extends StatelessWidget {
         ],
       ),
     ],
+  );
+}
+
+class _InEither extends StatelessWidget {
+  const _InEither();
+
+  @override
+  Widget build(BuildContext context) => ReadInEither(
+    (context, key) => EmdPage(
+      head: EmdHead('Consent', leading: const BackKey(), trailing: [key]),
+      children: [EmdRow('Until', onPressed: () => context.sheet<void>((c) => EmdSheet(title: c.say.month(6))))],
+    ),
   );
 }
 
@@ -165,6 +178,13 @@ void main() {
     expect(find.text('You chose this'), findsOneWidget);
     await phone.wait(const Duration(seconds: 8));
     expect(find.text('You chose this'), findsNothing);
+  });
+
+  testWidgets('a sheet speaks the language of its page', (tester) async {
+    final phone = await openPhone(tester, _app('/either'));
+    await phone.press('हिन्दी में देखें');
+    await phone.press('Until');
+    expect(find.text('जून'), findsOneWidget);
   });
 
   testWidgets('without a session only open pages show, and signing in goes on', (tester) async {
