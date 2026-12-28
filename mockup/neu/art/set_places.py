@@ -1,167 +1,148 @@
-"""Places, times of day and daily measures."""
+"""Places, deliveries, times of day, food."""
 from kit import *
 
 
-def _round(pts, r=0.12, n=6):
-    """Fillet every corner of a polygon, so slabs stay soft in the plane as well as on the edge."""
-    out = []
-    for i, p in enumerate(pts):
-        p, a, b = Vector(p), Vector(pts[i - 1]), Vector(pts[(i + 1) % len(pts)])
-        k = min(r, (a - p).length * 0.48, (b - p).length * 0.48)
-        s, e = p + (a - p).normalized() * k, p + (b - p).normalized() * k
-        out += [tuple(s.lerp(p, t / n).lerp(p.lerp(e, t / n), t / n)) for t in range(n + 1)]
-    return out
-
-
-def _rect(w, h, r=0.12, cx=0.0, cz=0.0):
-    return _round([(cx - w / 2, cz - h / 2), (cx + w / 2, cz - h / 2), (cx + w / 2, cz + h / 2), (cx - w / 2, cz + h / 2)], r)
-
-
-def _plate(w, d, h, r, loc, colour, bevel=0.04, finish="clay"):
-    """Lying slab with round corners seen from above: roofs, bands, bases."""
-    return slab(_rect(w, d, r), h, bevel, loc, colour, (-90, 0, 0), finish=finish)
-
-
-def _smooth(pts, k=4):
-    for _ in range(k):
-        pts = [tuple((pts[i - 1][c] + 2 * pts[i][c] + pts[(i + 1) % len(pts)][c]) / 4 for c in (0, 1)) for i in range(len(pts))]
-    return pts
-
-
-def _star(r, loc, colour="honey"):
-    """Puffy five-pointed star, turned towards the viewer."""
-    parts = [((0, 0, 0), r * 0.5)]
-    for i in range(5):
-        a = math.radians(90 + 72 * i)
-        parts += [((r * d * math.cos(a), 0, r * d * math.sin(a)), r * w) for d, w in ((0.3, 0.36), (0.52, 0.25), (0.72, 0.18), (0.86, 0.13))]
-    return blob(parts, colour, loc, (0, 0, -18), scale=(1, 0.7, 1), smooth=2, detail=0.025)
-
-
-def _dome(r, loc, colour, low=0.0):
-    """The part of a ball above the horizon. low = how far its centre has sunk below loc."""
-    a0 = math.asin(low / r)
-    a = [a0 + (math.pi / 2 - a0) * i / 24 for i in range(24)]
-    prof = [(0, 0)] + [(r * math.cos(t), r * math.sin(t) - low) for t in a] + [(0, r - low)]
-    return lathe(prof, loc, colour, scale=(1, 0.75, 1))
-
-
-def _rays(n, r0, r1, thick, tip, colour, a0=0.0, a1=360.0, ends=False):
-    """Fat tapered sun rays with round tips, in the plane that faces the viewer (angles from the x axis)."""
-    for i in range(n):
-        a = a0 + (a1 - a0) * i / (n - 1 if ends else n)
-        cap = [(tip * math.cos(math.radians(b)), r1 - tip + tip * math.sin(math.radians(b))) for b in range(15, 90, 15)]
-        lathe([(0, r0), (thick, r0), *cap, (0, r1)], (0, 0, 0), colour, (0, 90 - a, 0))
-
-
-def _chevron(z, up, colour):
-    """Small direction cue on the front of the horizon block."""
-    d = 0.08 if up else -0.08
-    for side in (-1, 1):
-        tube([(0.25 * side, -0.655, z - d), (0, -0.655, z + d)], 0.062, colour)
-
-
-def _leaf(loc, lean, k):
-    n = 14
-    half = [(0.30 * math.sin(math.pi * i / n) ** 0.8 * (1.2 - 0.5 * i / n), 1.2 * i / n - 0.55) for i in range(n + 1)]
-    edge = _smooth(half + [(-x, z) for x, z in half[-2:0:-1]], 3)
-
-    def parts():
-        slab(edge, 0.2, 0.06, colour="mint", smooth=True)
-        tube([(0, -0.10, -0.3), (0, -0.10, 0.34)], [0.055, 0.042], "mint_soft")
-
-    group(new_objects(parts), loc, (-10, lean, 0), k)
-
-
-def _heart(size, depth, loc, colour="rose"):
-    """Heart with an extra round tip, so the soft edge stays clean when it is seen large."""
-    return slab(_smooth(heart2d(size * 1.06), 5), depth, size * 0.08, loc, colour, smooth=True)
+@art("home")
+def home():
+    tile(1.40, 1.16, (0, 0.02, -0.38), "white", 0.20, 0.44, 0.14)
+    soft([(-1.12, 0.04), (0, 1.06), (1.12, 0.04), (1.0, -0.14), (-1.0, -0.14)], 0.54, colour="violet")
+    tile(0.44, 0.62, (0, -0.22, -0.62), "violet", 0.14, 0.14, 0.05)
 
 
 @art("hospital")
 def hospital():
-    box((2.1, 0.85, 1.02), 0.12, (0, 0.05, -0.42), "porcelain")
-    box((0.98, 1.1, 1.75), 0.14, (0, 0, -0.06), "porcelain")
-    _plate(2.22, 0.98, 0.2, 0.16, (0, 0.05, 0.12), "violet", 0.07)
-    _plate(1.12, 1.24, 0.24, 0.18, (0, 0, 0.86), "violet", 0.08)
-    slab(_rect(0.66, 0.66, 0.2), 0.14, 0.05, (0, -0.56, 0.36), "violet")
-    _heart(0.46, 0.14, (0, -0.64, 0.36), "porcelain")
-    for x in (-0.76, 0.76):
-        for z in (-0.20, -0.58):
-            box((0.32, 0.1, 0.22), 0.045, (x, -0.38, z), "violet_soft")
-    box((0.44, 0.12, 0.56), 0.055, (0, -0.55, -0.66), "violet_deep")
-    box((0.66, 0.30, 0.13), 0.06, (0, -0.60, -0.30), "violet_soft")
+    for s in (-1, 1):
+        tile(0.72, 1.06, (s * 0.64, 0.06, -0.42), "white", 0.12, 0.30, 0.09)
+        for z in (-0.18, -0.58):
+            tile(0.24, 0.20, (s * 0.72, -0.10, z), "violet_soft", 0.05, 0.08, 0.03)
+    tile(0.96, 1.80, (0, -0.02, -0.05), "white", 0.18, 0.44, 0.13)
+    tile(0.64, 0.64, (0, -0.24, 0.42), "violet", 0.18, 0.12, 0.05)
+    heart(0.42, 0.14, (0, -0.34, 0.42), "white")
+    tile(0.36, 0.52, (0, -0.24, -0.70), "violet", 0.12, 0.12, 0.04)
+
+
+@art("shop")
+def shop():
+    """A pharmacy: a shop with a capsule on its sign."""
+    tile(1.60, 1.24, (0, 0.04, -0.38), "white", 0.14, 0.40, 0.12)
+    for i in range(5):
+        x, c = -0.76 + i * 0.38, "violet" if i % 2 == 0 else "white"
+        slab([(x - 0.19, 0.44), (x + 0.19, 0.44), (x + 0.19, 0.0)] + [(x + 0.19 * math.cos(math.radians(a)), 0.19 * math.sin(math.radians(a))) for a in range(0, -181, -20)], 0.34, 0.07, (0, -0.16, 0), c)
+    tile(0.44, 0.70, (-0.38, -0.18, -0.62), "violet", 0.12, 0.12, 0.05)
+    tile(0.60, 0.42, (0.34, -0.18, -0.50), "violet_pale", 0.10, 0.12, 0.05)
+    turn(0, lambda: (pill(0.20, 0.96, (0, 0, 0), "white", (0, 90, 0)), pill(0.21, 0.48, (0.24, 0, 0), "violet", (0, 90, 0))), (0, -0.10, 0.74))
+
+
+@art("bank")
+def bank():
+    soft([(-1.08, 0.34), (0, 1.02), (1.08, 0.34), (1.06, 0.18), (-1.06, 0.18)], 0.50, colour="violet")
+    for x in (-0.66, -0.22, 0.22, 0.66):
+        pill(0.115, 1.06, (x, 0, -0.26))
+    tile(1.76, 0.24, (0, 0, -0.62), "white", 0.08, 0.44, 0.08)
+    tile(2.0, 0.24, (0, 0, -0.84), "violet", 0.10, 0.50, 0.10)
+
+
+@art("pin")
+def pin():
+    shape = [(0.70 * math.cos(math.radians(a)), 0.30 + 0.70 * math.sin(math.radians(a))) for a in range(-20, 201, 10)]
+    soft(shape + [(-0.40, -0.42), (0, -1.04), (0.40, -0.42)], 0.50, colour="violet")
+    disc(0.30, (0, -0.24, 0.32), "white", 0.16, 0.06)
 
 
 @art("ambulance")
 def ambulance():
-    slab(_round([(-1.08, -0.5), (-1.08, 0.0), (-0.80, 0.12), (-0.52, 0.66), (1.05, 0.66), (1.05, -0.5)], 0.18), 1.05, 0.13, colour="porcelain")
-    _plate(2.17, 1.09, 0.17, 0.17, (-0.015, 0, -0.16), "rose", 0.03)
-    box((0.10, 0.80, 0.46), 0.045, (-0.665, 0, 0.385), "violet", (0, 27.4, 0))
-    slab(_round([(-0.56, 0.06), (-0.36, 0.48), (0.0, 0.48), (0.0, 0.06)], 0.07), 0.1, 0.03, (0, -0.52, 0), "violet")
-    _heart(0.44, 0.16, (0.52, -0.54, 0.27), "rose")
-    for x in (-0.60, 0.60):
-        cyl(0.30, 0.24, (x, -0.46, -0.52), "ink", (90, 0, 0), 0.08)
-        cyl(0.14, 0.08, (x, -0.59, -0.52), "stone", (90, 0, 0), 0.03)
-        cyl(0.30, 0.24, (x, 0.42, -0.52), "ink", (90, 0, 0), 0.08)
-    _plate(0.52, 0.62, 0.1, 0.12, (-0.12, 0, 0.68), "stone", 0.04)
-    pill(0.17, 0.5, (-0.12, 0, 0.76), "rose", (90, 0, 0), "gloss")
-    for y in (-0.34, 0.34):
-        ball(0.10, (-1.06, y, -0.34), "honey_soft", (0.6, 1, 1))
+    soft([(-1.0, 0.58), (0.42, 0.58), (0.74, 0.12), (1.04, -0.02), (1.04, -0.54), (-1.0, -0.54)], 0.50)
+    slab(soft2d([(0.14, 0.38), (0.36, 0.38), (0.60, 0.04), (0.14, 0.04)], 2, 0.12), 0.10, 0.04, (0, -0.25, 0), "ink")
+    tile(1.90, 0.16, (0, -0.21, -0.22), "violet", 0.05, 0.12, 0.05)
+    heart(0.42, 0.16, (-0.44, -0.28, 0.20), "violet")
+    slab([(0.15 * math.cos(math.radians(a)), 0.17 * math.sin(math.radians(a))) for a in range(0, 181, 15)], 0.26, 0.05, (-0.10, 0, 0.54), "red")
+    for x in (-0.54, 0.56):
+        disc(0.27, (x, -0.10, -0.54), "ink", 0.44, 0.10)
+        disc(0.12, (x, -0.33, -0.54), "stone", 0.06, 0.02)
+
+
+@art("scooter")
+def scooter():
+    for x in (-0.62, 0.70):
+        ring(0.25, 0.12, (x, 0, -0.62), "ink", (1, 1, 1.4))
+        disc(0.13, (x, 0, -0.62), "stone", 0.24, 0.05)
+    tube([(0.70, -0.02, -0.60), (0.60, -0.02, -0.10), (0.42, -0.02, 0.62)], [0.10, 0.14, 0.11], "white")
+    tube([(0.22, -0.02, 0.76), (0.42, -0.02, 0.68), (0.56, -0.02, 0.62)], 0.09, "ink")
+    soft([(0.44, 0.24), (0.66, 0.24), (0.74, -0.60), (0.36, -0.72), (-0.94, -0.68), (-1.04, -0.04), (-0.20, -0.04), (-0.08, -0.44), (0.36, -0.44)], 0.40, (0, -0.08, 0), smooth=5)
+    tile(0.76, 0.18, (-0.56, -0.08, -0.02), "ink", 0.08, 0.44, 0.07)
+    tile(0.80, 0.72, (-0.58, -0.08, 0.46), "violet", 0.18, 0.52, 0.14)
+    heart(0.38, 0.14, (-0.58, -0.38, 0.46), "white")
+
+
+@art("box")
+def box_():
+    """A parcel, taped from top to bottom, with a heart on it."""
+    tile(1.76, 1.70, (0, 0, 0), "violet_soft", 0.20, 0.50, 0.14)
+    tile(0.50, 1.74, (0, -0.04, 0), "violet", 0.06, 0.50, 0.06)
+    disc(0.40, (0, -0.28, 0), depth=0.14, bevel=0.06)
+    heart(0.46, 0.14, (0, -0.38, -0.01), "violet")
+
+
+@art("bag")
+def bag():
+    """An order."""
+    slab(soft2d([(-0.80, 0.50), (0.80, 0.50), (0.88, -0.98), (-0.88, -0.98)], 3, 0.12), 0.44, 0.14, colour="violet")
+    tube([(-0.40, -0.24, 0.16), (-0.40, -0.16, 0.56), (-0.30, -0.10, 0.88), (0, -0.08, 1.0), (0.30, -0.10, 0.88), (0.40, -0.16, 0.56), (0.40, -0.24, 0.16)], 0.08, "violet_soft")
+    turn(40, lambda: (pill(0.20, 0.90), pill(0.21, 0.45, (0, 0, 0.225), "violet_soft")), (0, -0.28, -0.36))
 
 
 @art("sun")
 def sun():
-    ball(0.62, colour="honey")
-    group(new_objects(lambda: _rays(8, 0.45, 1.05, 0.23, 0.115, "honey", 22.5, 382.5)), rot=(0, 0, -20))
+    disc(0.56, colour="amber", depth=0.44, bevel=0.2)
+    for i in range(8):
+        a = math.radians(45 * i)
+        rod((0.80 * math.cos(a), 0.80 * math.sin(a)), (0.94 * math.cos(a), 0.94 * math.sin(a)), 0.115, "amber")
+
+
+def _half_sun(z: float, rays: bool):
+    disc(0.52, (0, 0.02, z), "amber", 0.40, 0.18)
+    if rays:
+        for d in (20, 55, 90, 125, 160):
+            a = math.radians(d)
+            rod((0.78 * math.cos(a), z + 0.78 * math.sin(a)), (0.90 * math.cos(a), z + 0.90 * math.sin(a)), 0.105, "amber")
+
+
+def _chevron(z: float, up: int):
+    tube([(-0.24, -0.26, z - up * 0.10), (0, -0.26, z + up * 0.10), (0.24, -0.26, z - up * 0.10)], 0.075, "violet")
 
 
 @art("sunrise")
 def sunrise():
-    _dome(0.60, (0, 0, -0.18), "honey")
-    group(new_objects(lambda: _rays(5, 0.42, 1.0, 0.22, 0.10, "honey", 14, 166, True)), (0, 0, -0.18))
-    _plate(2.1, 1.3, 0.48, 0.34, (0, 0, -0.40), "violet_pale", 0.14)
-    _chevron(-0.39, True, "violet")
+    _half_sun(-0.18, True)
+    tile(1.96, 0.62, (0, -0.02, -0.48), "white", 0.28, 0.44, 0.14)
+    _chevron(-0.48, 1)
 
 
 @art("sunset")
 def sunset():
-    _dome(0.80, (-0.18, 0.04, -0.22), "honey", -0.10)
-    _plate(2.1, 1.3, 0.38, 0.34, (0, 0, -0.39), "violet", 0.14)
-    blob([((0.20, -0.40, 0.0), 0.22), ((0.54, -0.40, 0.17), 0.335), ((0.90, -0.40, 0.02), 0.235), ((0.55, -0.40, -0.07), 0.19, (2.6, 1, 0.8))], "violet_pale", smooth=5)
-    _chevron(-0.365, False, "violet_pale")
+    """Low, without rays, and the arrow goes down."""
+    _half_sun(-0.20, False)
+    blob([((0.46, -0.16, 0.06), 0.20), ((0.70, -0.16, 0.12), 0.25), ((0.90, -0.16, 0.02), 0.17)], "violet_soft")
+    tile(1.96, 0.62, (0, -0.02, -0.48), "white", 0.28, 0.44, 0.14)
+    _chevron(-0.48, -1)
 
 
 @art("moon")
 def moon():
-    m = ball(1, colour="violet_soft")  # bend a ball along an arc between two circles: a crescent with round tips
-    for v in m.data.vertices:
-        u, flat = v.co.z, max(math.hypot(v.co.x, v.co.y), 1e-6)
-        a = math.pi - u * 2.25
-        w = (1 - 0.5 * math.cos(a) - math.sqrt(0.66**2 - (0.5 * math.sin(a)) ** 2)) / 2
-        mid, w = 1 - w, w * math.sqrt(max(0, 1 - (max(0, abs(u) - 0.95) / 0.05) ** 2))
-        r, a = mid + w * v.co.x / flat, a + math.radians(24)
-        v.co = (r * math.cos(a), 0.85 * w * v.co.y / flat, r * math.sin(a))
-    _star(0.38, (0.34, -0.1, 0.12))
-    _star(0.27, (0.84, -0.1, 0.62))
+    out = [(0.96 * math.cos(math.radians(a)), 0.96 * math.sin(math.radians(a))) for a in range(84, 350, 7)]
+    inner = [(0.40 + 0.72 * math.cos(math.radians(a)), 0.30 + 0.72 * math.sin(math.radians(a))) for a in range(294, 139, -7)]
+    soft(out + inner, 0.46, colour="violet_soft", smooth=7)
+    soft(star2d(0.36, 0.44, 0.34), 0.26, smooth=3)
 
 
 @art("calorie")
 def calorie():
-    lathe([(0, -0.72), (0.42, -0.72), (0.46, -0.62), (0.80, -0.36), (1.0, 0.04), (0.98, 0.10), (0.92, 0.08), (0.8, -0.1), (0, -0.2)], smooth_profile=True)
-    ball(0.88, (0, 0, -0.02), "mint_soft", (1, 1, 0.3))
-    ball(0.30, (-0.42, -0.30, 0.22), "rose")
-    ball(0.27, (0.12, -0.50, 0.20), "honey")
-    ball(0.30, (0.52, -0.16, 0.24), "rose")
-    for x, y, lean, k in ((-0.58, 0.16, -32, 0.85), (-0.04, 0.10, 0, 1.05), (0.54, 0.22, 32, 0.85)):
-        _leaf((x, y, 0.45), lean, k)
-
-
-@art("watch")
-def watch():
-    for s in (1, -1):
-        slab(_round([(-0.46, 0.3 * s), (-0.36, 1.06 * s), (0.36, 1.06 * s), (0.46, 0.3 * s)], 0.12), 0.24, 0.09, (0, 0.14, 0), "violet", (12 * s, 0, 0))
-    slab(_rect(1.42, 1.46, 0.40), 0.44, 0.14, (0, 0, 0), "porcelain")
-    slab(_rect(1.18, 1.22, 0.30), 0.1, 0.045, (0, -0.21, 0), "ink", finish="gloss")
-    torus(0.38, 0.08, (0, -0.26, 0), "violet_soft", (90, 0, 0), finish="glow")
-    _heart(0.36, 0.12, (0, -0.27, 0))
-    pill(0.11, 0.38, (0.73, 0, 0.18), "stone")
+    """Food, a meal plan: a plate, a fork and a knife."""
+    disc(0.70, colour="white", depth=0.30, bevel=0.12)
+    ring(0.44, 0.05, (0, -0.15, 0), "violet_pale", (1, 1, 0.5))
+    rod((-0.94, 0.30), (-0.94, -0.90), 0.09, "violet")
+    for x in (-1.10, -0.94, -0.78):
+        rod((x, 0.44), (x, 0.90), 0.055, "violet")
+    tile(0.42, 0.24, (-0.94, 0, 0.34), "violet", 0.11, 0.16, 0.05)
+    rod((0.92, 0.10), (0.92, -0.90), 0.09, "violet")
+    slab(soft2d([(0.82, 0.94), (1.06, 0.80), (1.14, 0.0), (0.82, 0.0)], 2, 0.2), 0.18, 0.06, colour="violet")

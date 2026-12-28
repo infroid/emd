@@ -1,60 +1,166 @@
-"""Body and people: bones, muscle, joint, cell, body map, mood, movement, surgery."""
+"""The body: organs in one flesh tone, bones in white, violet for the vessel or the part that says which one it is."""
+import numpy as np
+
 from kit import *
-from kit import _finish, _mesh
 
 
-def _lerp(keys, u):
-    """Read a value off [(u, value), ...] with soft easing between the keys."""
-    for (a, p), (b, q) in zip(keys, keys[1:]):
-        if u <= b:
-            t = max(0.0, min(1.0, (u - a) / (b - a)))
-            return p + (q - p) * t * t * (3 - 2 * t)
-    return keys[-1][1]
+# ---------------------------------------------------------------- private helpers
+def _curve(points, n=8):
+    """Catmull-Rom through points of any dimension, n steps per span."""
+    p = np.array([points[0], *points, points[-1]], float)
+    out = []
+    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
+        for t in np.linspace(0, 1, n, endpoint=False):
+            out.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t**2 + (3 * b - a - 3 * c + d) * t**3))
+    return np.array([*out, p[-1]])
 
 
-def _loft(ring, colour, us=48, ts=40):
-    """Closed skin over ring(u, t) -> (x, y, z), u from -1 to 1 along the object, t around it in degrees."""
-    bm = bmesh.new()
-    rows = [[bm.verts.new(ring(-math.cos(math.pi * (i + 0.5) / us), 360 * j / ts)) for j in range(ts)] for i in range(us)]
-    for a, b in zip(rows, rows[1:]):
-        for j in range(ts):
-            bm.faces.new((a[j], b[j], b[(j + 1) % ts], a[(j + 1) % ts]))
-    bm.faces.new(rows[0])
-    bm.faces.new(rows[-1])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return _finish(_mesh("loft", bm), colour)
+def _chain(points, n=5):
+    """Spheres along a curve for blob(): points = [(x, y, z, r), ...]."""
+    return [((x, y, z), r) for x, y, z, r in _curve(points, n)]
 
 
-def _limb(points, r, colour="porcelain"):
+def _groove(o, lines, width=0.15, depth=0.12, fissure=False):
+    """Press soft folds into a blob along lines [(x, z), ...] seen from the front; fissure adds the y = 0 split on top."""
+    me = o.data
+    co, no = np.empty(len(me.vertices) * 3), np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    me.vertices.foreach_get("normal", no)
+    co, no = co.reshape(-1, 3), no.reshape(-1, 3)
+    d = np.full(len(co), 9.0)
+    for line in lines:
+        q = _curve(line, 6)
+        for a, b in zip(q, q[1:]):
+            t = np.clip(((co[:, [0, 2]] - a) @ (b - a)) / ((b - a) @ (b - a) + 1e-9), 0, 1)
+            d = np.minimum(d, np.linalg.norm(co[:, [0, 2]] - a - t[:, None] * (b - a), axis=1))
+    if fissure:
+        d = np.minimum(d, np.where(co[:, 2] > -0.2, np.abs(co[:, 1]), 9))
+    t = np.clip(d / width, 0, 1)
+    co -= no * (depth * (1 - np.sqrt(1 - (1 - t) ** 2)))[:, None]
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
+    return o
+
+
+@art("heart")
+def heart_organ():
+    blob([
+        ((-0.30, 0, 0.28), 0.50, (1, 0.85, 1)),
+        ((0.30, 0, 0.30), 0.46, (1, 0.85, 1)),
+        ((0.02, -0.04, -0.12), 0.58, (1, 0.88, 1)),
+        ((0.12, -0.04, -0.55), 0.36, (1, 0.9, 1.1)),
+        ((0.20, -0.02, -0.82), 0.18),
+    ], "red", smooth=8)
+    tube([(-0.12, 0.04, 0.55), (-0.10, 0.02, 0.92), (0.14, 0, 1.12), (0.42, 0, 0.98), (0.50, 0.05, 0.72)], [0.17, 0.17, 0.165, 0.16, 0.16], "red_soft")
+    tube([(0.10, -0.24, 0.58), (0.02, -0.25, 0.86), (-0.22, -0.18, 1.02)], [0.14, 0.13, 0.125], "violet_soft")
+    tube([(-0.52, 0.02, 0.50), (-0.56, 0.02, 0.92)], 0.125, "violet_soft")
+    tube([(0.02, -0.55, 0.30), (0.10, -0.60, -0.05), (0.02, -0.55, -0.42), (0.14, -0.42, -0.72)], [0.045, 0.045, 0.036, 0.024], "red_soft")
+    tube([(0.10, -0.60, -0.05), (0.32, -0.49, -0.22), (0.40, -0.38, -0.45)], [0.04, 0.034, 0.022], "red_soft")
+
+
+@art("brain")
+def brain():
+    lobes = [((-0.38, 0, 0.10), 0.62, (1, 0.95, 1)), ((0.05, 0, 0.22), 0.68), ((0.48, 0, 0.08), 0.58, (1, 0.98, 1)), ((-0.18, 0, -0.32), 0.40, (1.3, 1.25, 0.9)), ((0.25, 0, -0.18), 0.42, (1.2, 1.2, 0.9))]
+    _groove(blob(lobes, "flesh", smooth=8), [
+        [(-0.95, -0.30), (-0.55, -0.22), (-0.15, -0.10), (0.20, 0.02), (0.42, 0.18)],
+        [(0.10, 1.10), (0.02, 0.72), (0.14, 0.48), (0.02, 0.24)],
+        [(-0.52, 1.00), (-0.36, 0.62), (-0.48, 0.38), (-0.30, 0.16)],
+        [(-1.20, 0.35), (-0.82, 0.30), (-0.66, 0.02)],
+        [(0.60, 1.00), (0.46, 0.66), (0.34, 0.48)],
+        [(1.25, 0.34), (0.92, 0.26), (0.64, 0.30)],
+        [(1.20, -0.10), (0.84, -0.06), (0.60, 0.04)],
+        [(-0.40, -0.44), (-0.02, -0.34), (0.36, -0.18), (0.56, -0.22)],
+    ], 0.17, 0.15, fissure=True)
+    blob([(p, r - 0.075, *s) for p, r, *s in lobes], "flesh_deep", smooth=8, detail=0.05)
+    _groove(blob([((0.50, 0, -0.50), 0.34, (1, 1.1, 0.88)), ((0.62, 0, -0.50), 0.34, (1, 1.1, 0.88))], "flesh_pale", smooth=2), [[(0.1, -0.40), (0.60, -0.42), (1.1, -0.34)], [(0.1, -0.58), (0.60, -0.60), (1.1, -0.52)]], 0.09, 0.06)
+    tube([(0.18, 0, -0.45), (0.24, 0, -0.75), (0.30, 0, -1.02)], [0.20, 0.17, 0.15], "violet_soft")
+
+
+@art("lungs")
+def lungs():
+    for s in (-1, 1):
+        lobe = blob(_chain([(s * 0.38, 0, 0.56, 0.20), (s * 0.50, 0, 0.28, 0.32), (s * 0.60, 0, -0.08, 0.40), (s * 0.64, 0, -0.46, 0.42)]) + [((s * 0.40, 0, -0.56), 0.26), ((s * 0.84, 0, -0.66), 0.24)], "flesh", smooth=10)
+        _groove(lobe, [[(s * 1.2, -0.22), (s * 0.80, -0.20), (s * 0.50, -0.46), (s * 0.34, -0.95)]], 0.14, 0.09)
+        tube([(0, 0.02, 0.42), (s * 0.12, -0.16, 0.24), (s * 0.34, -0.36, 0.10), (s * 0.56, -0.42, 0.02)], [0.14, 0.13, 0.11, 0.09], "violet_soft")
+    tube([(0, 0.02, 0.36), (0, 0.02, 1.0)], 0.16, "violet_soft")
+    for z in (0.58, 0.77, 0.96):
+        torus(0.14, 0.06, (0, 0.02, z), "violet_pale")
+
+
+@art("liver")
+def liver():
+    wedge = slab([(-1.02, -0.05), (-0.92, 0.42), (-0.48, 0.70), (0.05, 0.60), (0.55, 0.56), (0.98, 0.44), (1.06, 0.24), (0.72, 0.02), (0.26, -0.16), (-0.12, -0.38), (-0.48, -0.66), (-0.84, -0.60), (-1.0, -0.36)], 0.62, 0.22, smooth=True)
+    o = fuse([wedge, ball(0.52, (-0.48, 0, 0.06), scale=(0.95, 0.95, 1.05)), ball(0.34, (0.24, 0, 0.22), scale=(1.4, 1.05, 0.9))], "flesh_deep", smooth=14, detail=0.035)
+    _groove(o, [[(0.10, 1.0), (0.14, 0.4), (0.04, -0.5)]], 0.17, 0.11)
+    blob(_chain([(-0.02, -0.12, -0.10, 0.12), (0.02, -0.16, -0.36, 0.17), (0.02, -0.16, -0.56, 0.21)]), "violet_soft", smooth=4)
+    tube([(0.26, 0, -0.05), (0.38, -0.05, -0.34), (0.36, -0.05, -0.66)], 0.10, "violet_soft")
+
+
+_BEAN = [(0.18, 0.95), (-0.25, 0.90), (-0.62, 0.52), (-0.74, 0), (-0.62, -0.52), (-0.25, -0.90), (0.18, -0.95), (0.50, -0.68), (0.46, -0.32), (0.24, 0), (0.46, 0.32), (0.50, 0.68)]
+
+
+@art("kidney")
+def kidney():
+    slab(_BEAN, 0.80, 0.26, colour="flesh_deep", smooth=True)
+    slab([(x * 0.74 - 0.03, z * 0.76) for x, z in _BEAN], 0.30, 0.06, (0, -0.30, 0), "flesh_pale", smooth=True)
+    for a in (72, 125, 180, 235, 288):
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+        ball(0.13, (-0.02 + 0.40 * c, -0.44, 0.54 * s), "flesh", (1.3, 0.5, 0.95), (0, -a, 0))
+    blob([((-0.02, -0.40, 0.09), 0.15), ((-0.02, -0.40, -0.09), 0.15)] + _chain([(0.04, -0.40, 0.0, 0.18), (0.34, -0.32, -0.04, 0.14), (0.60, -0.24, -0.24, 0.13), (0.68, -0.20, -0.60, 0.12), (0.64, -0.20, -0.95, 0.12)], 6), "flesh_pale", smooth=5)
+    tube([(0.20, -0.06, 0.20), (0.55, -0.06, 0.22), (0.92, -0.06, 0.22)], 0.13, "violet_soft")
+
+
+@art("stomach")
+def stomach():
+    o = blob(_chain([(0.36, 0, 0.50, 0.40), (0.42, 0, 0.12, 0.46), (0.30, 0, -0.28, 0.43), (-0.02, 0, -0.52, 0.36), (-0.36, 0, -0.52, 0.27), (-0.62, 0, -0.34, 0.20)]) + _chain([(0.24, 0, 0.30, 0.31), (0.12, 0, 0.46, 0.24), (-0.03, 0, 0.70, 0.185)], 4), "flesh", smooth=12)
+    _groove(o, [[(0.56, 0.52), (0.62, 0.12), (0.46, -0.32), (0.12, -0.60)], [(0.34, 0.24), (0.36, 0.0), (0.22, -0.26), (-0.06, -0.40)]], 0.13, 0.09)
+    tube([(-0.12, 0, 1.08), (-0.06, 0, 0.78), (0.04, 0, 0.54)], 0.15, "violet_soft")
+    tube([(-0.50, 0, -0.42), (-0.72, 0, -0.22), (-0.94, 0, -0.34), (-0.98, 0, -0.70)], 0.16, "violet_soft")
+
+
+@art("gut")
+def gut():
+    path = _curve([(-0.70, -0.66), (-0.74, 0.0), (-0.68, 0.62), (0, 0.60), (0.68, 0.62), (0.74, 0.0), (0.68, -0.52), (0.40, -0.72), (0.10, -0.78), (0.04, -1.05)], 40)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
+    blob([((np.interp(a, s, path[:, 0]), 0, np.interp(a, s, path[:, 1])), 0.215) for a in np.arange(0, s[-1], 0.27)], "flesh", smooth=1, detail=0.03)
+    rows = [(0.34, 0.27), (0.0, 0.29), (-0.32, 0.27), (-0.43, 0.15), (-0.32, 0.03), (0, 0.01), (0.32, 0.01), (0.43, -0.11), (0.32, -0.23), (0, -0.25), (-0.32, -0.25), (-0.40, -0.36), (-0.30, -0.48), (0.0, -0.50), (0.26, -0.50)]
+    tube([(x, -0.10, z) for x, z in rows], 0.135, "flesh_pale")
+
+
+@art("gallbladder")
+def gallbladder():
+    blob(_chain([(-0.46, -0.05, -0.50, 0.48), (-0.34, -0.05, -0.14, 0.38), (-0.16, -0.04, 0.18, 0.24), (0.02, -0.02, 0.40, 0.16), (0.22, 0, 0.42, 0.13), (0.40, 0.02, 0.28, 0.13), (0.60, 0.04, 0.18, 0.12)], 6), "violet", smooth=6)
+    torus(0.15, 0.06, (0.04, -0.02, 0.42), "violet_deep", (0, 62, 0))
+    tube([(0.14, 0, 0.98), (0.40, 0, 0.72), (0.54, 0, 0.36), (0.54, 0, -0.3), (0.40, 0, -0.86)], 0.15, "flesh")
+    tube([(0.92, 0, 0.98), (0.68, 0, 0.72), (0.54, 0, 0.40)], 0.15, "flesh")
+
+
+@art("ear")
+def ear():
+    fuse(new_objects(lambda: (
+        slab([(-0.36, -0.05), (-0.42, 0.5), (-0.1, 0.92), (0.35, 0.92), (0.66, 0.52), (0.62, 0.0), (0.46, -0.42), (0.28, -0.80), (-0.06, -0.98), (-0.34, -0.78), (-0.38, -0.4)], 0.34, 0.14, colour="skin", smooth=True),
+        tube([(0.04, -0.14, 0.10), (-0.34, -0.22, 0.24), (-0.44, -0.22, 0.58), (-0.12, -0.24, 0.94), (0.32, -0.24, 0.94), (0.66, -0.24, 0.54), (0.64, -0.22, 0.04), (0.46, -0.18, -0.40), (0.24, -0.14, -0.72)], [0.08, 0.14, 0.17, 0.18, 0.18, 0.18, 0.17, 0.16, 0.18], "skin"),
+        tube([(0.12, -0.16, 0.58), (0.32, -0.18, 0.28), (0.28, -0.20, -0.10), (0.04, -0.20, -0.36), (-0.20, -0.16, -0.42)], [0.09, 0.11, 0.12, 0.12, 0.10], "skin"),
+        ball(0.17, (-0.35, -0.16, -0.12), "skin", (0.95, 1, 1.5)),
+        ball(0.33, (-0.03, -0.08, -0.72), "skin", (1.05, 0.8, 1)),
+    )), smooth=5, detail=0.03)
+    ball(0.27, (-0.04, -0.12, -0.10), "skin_deep", (0.85, 0.45, 1.0))
+
+
+@art("nose")
+def nose():
+    chain = [(0.96, 0.16, 0.19), (0.62, 0.04, 0.22), (0.28, -0.10, 0.27), (0.02, -0.24, 0.32), (-0.20, -0.36, 0.37)]  # z, y, r from bridge to tip
+    ridge = [((0, a[1] + (b[1] - a[1]) * t / 4, a[0] + (b[0] - a[0]) * t / 4), a[2] + (b[2] - a[2]) * t / 4) for a, b in zip(chain, chain[1:]) for t in range(5)]
+    flank = [((0, 0.24, 0.94 - 0.13 * i), 0.24, (1.0 + 0.10 * i, 0.9, 1)) for i in range(10)]
+    wings = [((s * 0.42, -0.02, -0.28), 0.28, (1, 1.15, 1)) for s in (-1, 1)]
+    parts = [blob(ridge + flank + wings, "skin", smooth=9)]
+    parts += [ball(0.15, (s * 0.25, -0.16, -0.455), "skin_deep", (0.95, 1.35, 0.6), (0, s * 14, s * -14)) for s in (-1, 1)]
+    group(parts, rot=(-32, 0, 14))
+
+
+def _limb(points, r, colour="white"):
     """A tube together with its two round ends, ready for fuse() or group()."""
     return new_objects(lambda: tube(points, r, colour))
-
-
-@art("bone")
-def bone():
-    shaft = _limb([(0, 0, -0.80), (0, 0, -0.35), (0, 0, 0.35), (0, 0, 0.80)], [0.30, 0.215, 0.215, 0.30])
-    knobs = [ball(0.36, (s * 0.29, 0, e * 0.92), scale=(1, 0.95, 1)) for s in (-1, 1) for e in (-1, 1)]
-    group([fuse([*shaft, *knobs], "violet_pale", smooth=5)], rot=(0, 45, 0))
-
-
-def _ribcage():
-    pill(0.11, 2.0, (0, 0.24, 0), "violet_pale")
-    for i in range(9):
-        cyl(0.17, 0.17, (0, 0.24, -0.92 + i * 0.235), "violet_pale", bevel=0.08)
-    for i, w in enumerate((0.54, 0.70, 0.78, 0.72)):
-        z = 0.50 - i * 0.32
-        for s in (-1, 1):
-            tube([(s * 0.10, 0.26, z + 0.10), (s * 0.62 * w, 0.34, z + 0.12), (s * 0.99 * w, 0.02, z)], 0.088, "violet_pale")
-            tube([(s * 0.99 * w, 0.06, z + 0.02), (s * w, -0.02, z), (s * 0.62 * w, -0.34, z - 0.10), (0, -0.42, z - 0.04)], 0.095)
-    pill(0.13, 1.40, (0, -0.42, 0.03), "violet_pale", (-3, 0, 0))
-    for s in (-1, 1):
-        tube([(s * 0.05, -0.40, 0.70), (s * 0.36, -0.30, 0.78), (s * 0.72, -0.06, 0.74)], [0.10, 0.095, 0.12])
-        ball(0.17, (s * 0.76, -0.04, 0.73))
-
-
-@art("skeleton")
-def skeleton():
-    group(new_objects(_ribcage), rot=(0, 0, -14))
 
 
 @art("muscle")
@@ -71,123 +177,147 @@ def muscle():
     cyl(0.48, 0.42, (0.96, 0, -0.38), "violet", (0, 90, 0), 0.12)
 
 
-def _knee():
-    fuse([*_limb([(0, 0, 0.96), (0, 0, 0.6), (0, 0, 0.3)], [0.31, 0.30, 0.36]), ball(0.37, (-0.30, 0, 0.28)), ball(0.37, (0.30, 0, 0.28))], "violet_pale", smooth=6)
-    fuse([*_limb([(0, 0, -1.02), (0, 0, -0.7), (0, 0, -0.45)], [0.29, 0.28, 0.36]), ball(0.62, (0, 0, -0.42), scale=(1.06, 0.72, 0.40))], "violet_pale", smooth=6)
-    ball(0.60, (0, 0, -0.10), "mint", (1.08, 0.80, 0.27))
-    for s in (-1, 1):
-        tube([(s * 0.48, -0.20, 0.40), (s * 0.70, -0.20, -0.06), (s * 0.40, -0.17, -0.52)], [0.105, 0.115, 0.105], "violet_soft")
+@art("bone")
+def bone():
+    def shape():
+        shaft = _limb([(0, 0, -0.80), (0, 0, -0.35), (0, 0, 0.35), (0, 0, 0.80)], [0.32, 0.25, 0.25, 0.32])
+        fuse([*shaft, *[ball(0.37, (s * 0.29, 0, e * 0.92), scale=(1, 0.95, 1)) for s in (-1, 1) for e in (-1, 1)]], "white", smooth=5)
+    turn(45, shape)
+
+
+@art("skeleton")
+def skeleton():
+    pill(0.12, 1.96, (0, 0, 0))
+    for i, w in enumerate((0.66, 0.80, 0.78, 0.62)):
+        z = 0.62 - i * 0.36
+        for s in (-1, 1):
+            tube([(s * 0.06, -0.06, z), (s * w * 0.72, -0.10, z + 0.06), (s * w, -0.06, z - 0.14), (s * w * 0.80, -0.10, z - 0.27)], 0.095)
+    pill(0.10, 0.90, (0, -0.14, 0.22), "violet_soft")
 
 
 @art("joint")
 def joint():
-    group(new_objects(_knee), rot=(0, 16, -14))
-
-
-def _open_cell():
-    arc = [(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in range(-90, 1, 6)]
-    shell = apply(lathe([(c, s * 0.85) for c, s in arc] + [(0.98, 0.08), (0.90, 0.11), (0.82, 0.05)] + [(0.82 * c, 0.04 + 0.36 * s) for c, s in reversed(arc)][1:], colour="violet_pale"))
-    for v in shell.data.vertices:  # a living outline, not a dish
-        a = math.atan2(v.co.y, v.co.x)
-        k = 1 + 0.035 * math.sin(3 * a + 0.6) + 0.02 * math.sin(5 * a)
-        v.co.x, v.co.y = v.co.x * k, v.co.y * k
-    ball(0.38, (0.08, 0.12, -0.06), "violet")
-    ball(0.16, (0.00, 0.08, 0.23), "violet_deep")
-
-    def floor(x, y):
-        return 0.04 - 0.36 * math.sqrt(max(0.0, 1 - (x * x + y * y) / 0.67))
-
-    for (x, y), r in (((-0.50, 0.22), 65), ((0.32, -0.46), 24)):
-        group(_limb([(-0.17, -0.03, 0), (0, 0.05, 0), (0.17, -0.03, 0)], 0.13, "honey"), (x, y, floor(x, y) + 0.09), (0, 0, r))
-    for r, x, y in ((0.14, -0.42, -0.32), (0.11, -0.15, -0.57), (0.13, 0.58, 0.32)):
-        ball(r, (x, y, floor(x, y) + 0.6 * r), "mint")
+    """A knee: two bones and the violet cushion between them."""
+    fuse([*_limb([(0, 0, 1.0), (0, 0, 0.7), (0, 0, 0.40)], [0.30, 0.29, 0.36]), ball(0.37, (-0.32, 0, 0.36)), ball(0.37, (0.32, 0, 0.36))], "white", smooth=6)
+    fuse([*_limb([(0, 0, -1.0), (0, 0, -0.75), (0, 0, -0.52)], [0.28, 0.27, 0.36]), ball(0.62, (0, 0, -0.44), scale=(1.10, 0.72, 0.42))], "white", smooth=6)
+    ball(0.66, (0, -0.04, -0.05), "violet", (1.12, 0.80, 0.24))
 
 
 @art("cell")
 def cell():
-    group(new_objects(_open_cell), rot=(56, 0, -18))
+    k = [1 + 0.05 * math.sin(3 * a + 0.6) + 0.03 * math.sin(5 * a) for a in (math.tau * i / 40 for i in range(40))]
+    out = [(r * math.cos(math.tau * i / 40), r * math.sin(math.tau * i / 40)) for i, r in enumerate(k)]
+    slab(out, 0.40, 0.17)
+    slab([(x * 0.76, z * 0.76) for x, z in out], 0.10, 0.04, (0, -0.18, 0), "violet_pale")
+    ball(0.36, (0.10, -0.26, 0.04), "violet", (1, 0.6, 1))
+    for x, z, r in ((-0.46, 0.24, 0.13), (-0.36, -0.36, 0.15), (0.26, -0.50, 0.11), (0.50, 0.38, 0.11)):
+        ball(r, (x, -0.24, z), "white", (1, 0.7, 1))
 
 
-def _figure():
-    fuse([
-        ball(0.27, (0, 0, 0.92), scale=(0.94, 0.96, 1.06)),
-        *_limb([(0, 0, 0.70), (0, 0, 0.45)], [0.12, 0.17]),
-        *[ball(0.27, (s * 0.19, 0, 0.40), scale=(1, 0.80, 0.86)) for s in (-1, 1)],
-        ball(0.25, (0, 0, 0.14), scale=(1.12, 0.82, 1.3)), ball(0.26, (0, 0, -0.12), scale=(1.16, 0.82, 1.05)),
-        *[o for s in (-1, 1) for o in _limb([(s * 0.40, 0, 0.47), (s * 0.60, 0, 0.18), (s * 0.76, -0.04, -0.16)], [0.145, 0.125, 0.11])],
-        *[ball(0.135, (s * 0.80, -0.05, -0.24), scale=(0.95, 0.8, 1.2)) for s in (-1, 1)],
-        *[o for s in (-1, 1) for o in _limb([(s * 0.155, 0, -0.30), (s * 0.21, 0, -0.66), (s * 0.25, 0, -1.04)], [0.17, 0.155, 0.135])],
-        *[ball(0.145, (s * 0.27, -0.09, -1.12), scale=(1, 1.45, 0.75)) for s in (-1, 1)],
-    ], "violet_pale", smooth=6, detail=0.026)
-    heart(0.32, 0.14, (0.13, -0.22, 0.40), "rose", (-8, 0, 8))
+@art("lymph")
+def lymph():
+    """An immune cell with its receptors."""
+    for i in range(8):
+        a = math.radians(45 * i + 22)
+        rod((0.6 * math.cos(a), 0.6 * math.sin(a)), (0.86 * math.cos(a), 0.86 * math.sin(a)), 0.075)
+        ball(0.15, (0.90 * math.cos(a), 0, 0.90 * math.sin(a)), "violet")
+    ball(0.70, colour="white", scale=(1, 0.6, 1))
+    blob([((-0.18, -0.38, 0.12), 0.22), ((0.18, -0.38, 0.12), 0.22), ((0, -0.38, -0.16), 0.23)], "violet_soft", smooth=4)
+
+
+@art("dopamine")
+def dopamine():
+    """A hormone, as a molecule."""
+    pts = [((0, -0.06, 0), 0.44, "violet"), ((-0.68, 0, 0.44), 0.31, "white"), ((0.68, 0, 0.44), 0.31, "white"), ((0, 0, -0.80), 0.31, "white")]
+    for p, r, c in pts:
+        ball(r, p, c)
+        tube([pts[0][0], p], 0.115, "stone")
+
+
+@art("neuron")
+def neuron():
+    s = (-0.40, 0, 0.40)
+    limbs = [[s, (-0.86, 0, 0.52), (-1.12, 0, 0.80)], [s, (-0.40, 0, 0.92), (-0.62, 0, 1.18)], [s, (0.04, 0, 0.72), (0.38, 0, 0.90)], [s, (-0.68, 0, -0.06), (-0.98, 0, -0.26)]]
+    fuse(new_objects(lambda: [ball(0.44, s, "violet")] + [tube(p, [0.24, 0.13, 0.11], "violet") for p in limbs] + [
+        tube([s, (0.0, 0, 0.0), (0.44, 0, -0.44), (0.90, 0, -0.90)], [0.26, 0.12, 0.12, 0.14], "violet")]), smooth=4)
+    ball(0.18, (-0.42, -0.38, 0.42), "violet_pale", (1, 0.6, 1))
+    for d in (0.10, 0.40, 0.70):
+        group([pill(0.18, 0.40)], (d, -0.02, -d), (0, 135, 0))
+
+
+@art("eye")
+def eye():
+    """The body part: an eyeball. Who looked at your records is `seen`."""
+    tube([(0.60, 0.2, -0.24), (0.86, 0.2, -0.38), (1.10, 0.2, -0.44)], [0.26, 0.20, 0.20], "flesh")
+    ball(0.92, (0, 0, 0), "white", (1, 0.6, 1), finish="gloss")
+    disc(0.46, (-0.16, -0.50, 0.03), "violet", 0.16, 0.07)
+    disc(0.24, (-0.18, -0.58, 0.03), "ink", 0.10, 0.04)
+    ball(0.10, (-0.30, -0.66, 0.17), "white", (1, 0.5, 1))
+
+
+@art("tongue")
+def tongue():
+    """Under the tongue."""
+    lip = [(-1.0, 0.50), (-0.60, 0.62), (-0.22, 0.66), (0, 0.58), (0.22, 0.66), (0.60, 0.62), (1.0, 0.50), (0.84, 0.0), (0.48, -0.36), (0, -0.48), (-0.48, -0.36), (-0.84, 0.0)]
+    slab(lip, 0.20, 0.06, (0, 0.10, 0), "ink", smooth=True)
+    tube([(x, 0, z) for x, z in lip], 0.15, "flesh_deep", closed=True)
+    slab([(-0.80, 0.46), (0, 0.42), (0.80, 0.46), (0.64, 0.18), (0, 0.10), (-0.64, 0.18)], 0.18, 0.06, (0, -0.02, 0), "white", smooth=True)
+    slab([(-0.44, -0.02), (0, 0.06), (0.44, -0.02), (0.46, -0.50), (0.30, -0.88), (0, -1.0), (-0.30, -0.88), (-0.46, -0.50)], 0.34, 0.15, (0, -0.14, 0), "flesh", smooth=True)
+    rod((0, -0.20), (0, -0.62), 0.045, "flesh_deep", -0.31)
+
+
+@art("jaw")
+def jaw():
+    """A tooth in its gum."""
+    crown = [(-0.40, 0.96), (0, 0.80), (0.40, 0.96), (0.76, 0.76), (0.80, 0.30), (0.58, -0.18), (0.50, -0.60), (0.36, -0.92), (0.20, -0.72), (0.12, -0.40), (0, -0.26), (-0.12, -0.40), (-0.20, -0.72), (-0.36, -0.92), (-0.50, -0.60), (-0.58, -0.18), (-0.80, 0.30), (-0.76, 0.76)]
+    slab(crown, 0.56, 0.20, (0, 0, 0.10), smooth=True)
+    tile(1.80, 0.62, (0, 0.10, -0.62), "flesh", 0.28, 0.56, 0.17)
+    tube([(-0.40, -0.27, 0.62), (-0.44, -0.27, 0.42)], 0.055, "stone")
+
+
+@art("larynx")
+def larynx():
+    """The voice box on its windpipe."""
+    cyl(0.40, 1.1, (0, 0.05, -0.50), "flesh", bevel=0.14)
+    for z in (-0.44, -0.70, -0.96):
+        pill(0.115, 0.96, (0, -0.34, z), "white", (0, 90, 0))
+    for s in (-1, 1):
+        soft([(s * 0.05, -0.20), (s * 0.05, 0.36), (s * 0.40, 0.62), (s * 0.66, 0.60), (s * 0.70, 0.96), (s * 0.90, 0.96), (s * 0.80, 0.10), (s * 0.50, -0.20)], 0.44, (0, -0.10, 0), "violet_soft", smooth=5)
+    slab([(-0.22, 0.20), (-0.34, 0.66), (0, 1.0), (0.34, 0.66), (0.22, 0.20)], 0.30, 0.12, (0, 0.16, 0), "flesh", smooth=True)
+
+
+@art("artery")
+def artery():
+    """A vessel with the blood in it."""
+    def vessel():
+        tube([(0.10, 0, 0), (0.46, 0, 0.34), (0.60, 0, 0.92)], 0.24, "flesh")
+        pill(0.52, 2.3, colour="flesh")
+        tile(0.50, 1.50, (0, -0.42, 0), "flesh_deep", 0.24, 0.30, 0.10)
+        for z in (-0.46, 0, 0.46):
+            ball(0.18, (0, -0.60, z), "red", (1, 0.6, 0.86))
+    turn(40, vessel)
 
 
 @art("mannequin")
 def mannequin():
-    group(new_objects(_figure), rot=(0, 0, -14))
+    """The body."""
+    fuse([
+        ball(0.28, (0, 0, 0.94)),
+        tile(0.96, 0.94, (0, 0, 0.12), r=0.34, depth=0.36, bevel=0.15), tile(0.62, 0.60, (0, 0, -0.26), r=0.2, depth=0.36, bevel=0.15),
+        *[o for s in (-1, 1) for o in _limb([(s * 0.42, 0, 0.42), (s * 0.60, 0, 0.10), (s * 0.68, 0, -0.26)], [0.155, 0.145, 0.135])],
+        *[o for s in (-1, 1) for o in _limb([(s * 0.17, 0, -0.40), (s * 0.20, 0, -0.72), (s * 0.22, 0, -1.08)], [0.185, 0.175, 0.16])],
+    ], "white", smooth=4, detail=0.028)
+    heart(0.36, 0.16, (0.12, -0.22, 0.30), "violet")
 
 
-@art("smile")
-def smile():
-    def on(x, z, lift=0.0):
-        return (x, -math.sqrt(max(0.0, 1 - x * x - z * z)) * (1 + lift), z)
-
-    def face():
-        ball(1, colour="honey")
-        for s in (-1, 1):
-            tube([on(s * 0.36 + d, 0.16 - 0.13 * (1 - (d / 0.17) ** 2)) for d in (-0.17, -0.09, 0, 0.09, 0.17)], 0.062, "ink")
-            ball(0.15, on(s * 0.60, -0.17), "rose_soft", (1, 0.35, 0.72), (0, 0, s * 38))
-        tube([on(d, -0.22 - 0.20 * (1 - (d / 0.34) ** 2)) for d in (-0.34, -0.20, 0, 0.20, 0.34)], 0.066, "ink")
-
-    group(new_objects(face), rot=(-10, 0, -18))
-
-
-def _upper(u, t, lift=0.0):
-    """Point on the shoe upper: u from heel (-1) to toe (1), t = 0 near the ground on one side, 90 on top."""
-    w = _lerp([(-1, 0.30), (-0.5, 0.33), (0.45, 0.37), (1, 0.33)], u) * (1 - abs(u) ** (4 if u < 0 else 3.2)) ** (0.25 if u < 0 else 0.36) + lift
-    top = _lerp([(-1, 0.42), (-0.55, 0.44), (-0.15, 0.36), (0.5, 0.06), (1, -0.06)], u)
-    c, s = math.cos(math.radians(t)), math.sin(math.radians(t))
-    h = (top - _lerp([(0.4, -0.45), (1, -0.33)], u)) * (1 - max(0.0, u) ** 6) ** 0.3 * (1 - max(0.0, -u) ** 14) ** 0.3 + lift
-    base = _lerp([(-1, -0.45), (0.4, -0.45), (1, -0.33)], u)
-    return (u, -w * math.copysign(abs(c) ** 0.8, c), base + (h if s > 0 else 0.05) * math.copysign(abs(s) ** 0.8, s))
-
-
-def _sole(u, t):
-    w = _lerp([(-1, 0.36), (-0.2, 0.34), (0.5, 0.42), (1, 0.36)], u) * (1 - abs(u) ** (5 if u < 0 else 3)) ** (0.2 if u < 0 else 0.36)
-    lo = _lerp([(-1, -0.62), (0.1, -0.66), (1, -0.48)], u)
-    hi = _lerp([(-1, -0.26), (0.2, -0.38), (1, -0.24)], u)
-    c, s = math.cos(math.radians(t)), math.sin(math.radians(t))
-    return (u * 1.08, -w * math.copysign(abs(c) ** 0.4, c), (lo + hi) / 2 + (hi - lo) / 2 * math.copysign(abs(s) ** 0.5, s))
-
-
-@art("running")
-def running():
-    def shoe():
-        fuse([_loft(_upper, "violet"), ball(0.1, (0, 0, -0.2))], smooth=3)
-        fuse([_loft(_sole, "porcelain"), ball(0.1, (0, 0, -0.5))], smooth=3)
-        ball(0.27, (-0.56, 0, 0.40), "violet_deep", (1.18, 0.9, 0.3), (0, 10, 0))
-        torus(0.27, 0.085, (-0.56, 0, 0.42), "violet_soft", (0, 10, 0), (1.25, 0.95, 1))
-        ball(0.20, (-0.20, 0, 0.44), "violet_soft", (0.55, 1, 1.15), (0, -28, 0))
-        for u in (-0.04, 0.16, 0.36):
-            tube([_upper(u, t, 0.02) for t in (50, 70, 90, 110, 130)], 0.055, "porcelain")
-        tube([_upper(u, t, 0.0) for u, t in ((-0.50, 8), (-0.42, 22), (-0.32, 38), (-0.24, 52))], 0.085, "honey")
-
-    group(new_objects(shoe), rot=(0, 3, -48))
-
-
-@art("surgeon")
-def surgeon():
-    person(1.7, "mint", hair=None)
-    k, head = 1.7 / 1.6, 0.40 * 1.7 / 1.6
-    slab([(-0.18, 0.02), (0.18, 0.02), (0, -0.36)], 0.10, 0.03, (0, -0.12, -0.03), "skin", (-52, 0, 0))
-
-    def on(x, y):  # a point on the shoulders of person()
-        return (x, y, k * _lerp([(0, 0.0), (0.16, -0.02), (0.30, -0.09), (0.52, -0.24), (0.64, -0.46)], math.hypot(x, y / 0.72) / k))
-
-    for s in (-1, 1):
-        tube([on(s * (0.20 - 0.185 * t), -0.08 - 0.32 * t) for t in (0, 0.33, 0.66, 1)], 0.038, "mint_soft")
-    ball(0.30 * k, (0, -0.09, head - 0.13), "mint_soft", (1, 0.98, 0.72))
-    for s in (-1, 1):
-        tube([(s * 0.26, -0.18, head - 0.10), (s * 0.35, 0.0, head + 0.02)], 0.036, "mint_soft")
-    cap = [lathe([(0.35 * k, 0), (0.385 * k, 0.12), (0.34 * k, 0.28), (0.18 * k, 0.38), (0, 0.40)], colour="mint", smooth_profile=True), torus(0.352 * k, 0.036, colour="mint_soft")]
-    group(cap, (0, 0.04, head + 0.08), (-16, 0, 0))
+@art("allergy")
+def allergy():
+    """A flower and its pollen."""
+    tube([(-0.14, 0.05, -0.10), (-0.10, 0.05, -0.60), (0.02, 0.05, -1.0)], 0.075, "violet_soft")
+    ball(0.24, (0.22, 0.05, -0.72), "violet_soft", (1, 0.5, 0.52), (0, -32, 0))
+    for i in range(6):
+        a = math.radians(60 * i + 30)
+        ball(0.29, (-0.14 + 0.44 * math.cos(a), 0, 0.22 + 0.44 * math.sin(a)), "white", (1, 0.6, 1))
+    ball(0.25, (-0.14, -0.14, 0.22), "violet", (1, 0.7, 1))
+    for x, z, r in ((0.62, 0.80, 0.12), (0.90, 0.50, 0.09), (0.86, 0.96, 0.08)):
+        ball(r, (x, 0, z), "violet")

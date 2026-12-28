@@ -24,7 +24,7 @@ What every screen must be able to do, and what moved or was left out, is in [`FE
 5. **When all is well there is no colour.** Violet means act or chosen. Amber means keep an eye on this. Red
    means emergency, overdue or destroys something. "Normal", "Verified", "Active" need no badge and no green tick.
 6. **An object stands for one thing, everywhere** (see "Objects"). It takes the place of words, it is never there
-   only to decorate. Line icons, in ink, are for actions and for small signs next to a word.
+   only to decorate. Line icons, in ink, are for actions and for small signs next to a word. Both follow "How an icon is made".
 7. **Space instead of boxes.** 24 at the sides, 16 inside a group, 32 between groups.
 8. **The second thing is one tap deeper.** It goes into a sheet, a menu, or "More". Nothing is lost, it is only
    not shown at once. Every sheet has a way out. An empty page says why and offers one next step.
@@ -83,7 +83,8 @@ where it was.
 | `app/states.jsx` | Loading, empty, error, offline, no permission, old data |
 | `app/motion.js` | Every movement |
 | `app/screens_*.jsx` | Screens. They place parts and add no look of their own: no new class, `style` only for a size |
-| `assets/obj/*.webp` | Our own objects, made by `art/` (Blender, Python) |
+| `assets/obj/*.webp` | Our own objects. `art/render.py` makes them (Blender, Python) from `art/set_*.py` |
+| `assets/icons/` | Our own line icons: a font for the web and one for Flutter, their names in `icons.css` and `icons.json`. `art/line.py` writes all of it |
 | `check.mjs`, `../checks.mjs` | The check, and the server and measurements it shares |
 | `../shots.mjs` | Takes the pictures of the app for the landing page in `site/` |
 
@@ -116,6 +117,28 @@ where it was.
   order or a claim), `Way` (from one side to the other), `DoseDay` (morning, midday, evening, night), `Faces`.
 - **Say:** `MBanner` (a sentence, never a box), `Points`, `StateLine`, `MToast`.
 - **Fold away:** `MDisclosure`, `MMenu`, `BottomSheet` (`foot` keeps its buttons in place), `ProtoBox` for demo controls.
+
+## How an icon is made
+
+There are two kinds, and they belong to the same sheet as the keys they sit on.
+
+| | Object (3D picture) | Line icon |
+|---|---|---|
+| Is for | a thing, a place, a person | an action, or a small sign next to a word |
+| Size | 26 px and up | 12 to 30 px |
+| Made of | the white of the sheet, with rounded edges, matte | one ink line, 1.8 on a 24 grid, round ends, over a soft fill of 14 % |
+| Seen | straight from the front, lit from the top left, its shadow falls to the bottom right | flat |
+| Chosen | the part under it is pressed in | the fill gets stronger (`--body`), as in the tab bar |
+
+- **Colour tells, it does not decorate.** White and stone are the body. Violet is the one part that says what it is: the hand
+  of the clock, the cross of the hospital. Red is only for blood, the heart and an emergency. Amber is only for the sun.
+  Organs share one flesh tone, people a skin tone and white or violet clothes. The colours are `PALETTE` in `art/kit.py`.
+- **One idea each.** The outline alone must say what it is at 40 px. No small text, no scene, no second thing beside it.
+- **The same size to the eye.** `finish()` in `art/kit.py` evens out how large an object looks, not how wide it is.
+- **The same shape in both kinds.** A bell is the same bell as an object and as a line.
+- **A new line icon** is one row in `ICONS` in `art/line.py`. A word that means the same goes next to it as a second name, not
+  into a second drawing. `check.mjs` fails a screen that asks for an icon that is not there.
+- Only the marks of Apple and Google are not ours. They keep the shape their owners gave them.
 
 ## Objects
 
