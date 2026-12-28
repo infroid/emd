@@ -34,8 +34,8 @@ function TabBar({ active = 'home', onTab = () => {}, sunk, tabs = TABS }) {
 
 // ── Messages: a drawn tick and a short buzz when something worked ──
 function MToast({ children, icon = 'check-circle' }) {
-  const ref = React.useRef(null), ok = /^check/.test(icon);
-  React.useLayoutEffect(() => { const el = ref.current; Relief.bump(el); Relief.buzz(!ok); return () => Relief.sinkCopy(el, 'bump'); }, []);
+  const ref = React.useRef(null), ok = /check|receipt|calendar/.test(icon), bad = /^(cloud-slash|x-|exclamation)|-off$/.test(icon);   // the rest is news: its own icon, one buzz
+  React.useLayoutEffect(() => { const el = ref.current; Relief.bump(el); Relief.buzz(bad); return () => Relief.sinkCopy(el, 'bump'); }, []);
   return <div className="m-toast" ref={ref} role="status">{ok ? <Done /> : <I name={icon} />}{children}</div>;
 }
 
@@ -46,7 +46,7 @@ function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 
   const Tag = onClick ? 'button' : 'div', w = parts ? 360 / parts.length : 0, g = parts && parts.length > 1 ? 11 : 0;
   const done = parts ? parts.filter(p => p === 'done').length : 0, was = React.useRef(done), [just, setJust] = React.useState(false);
   React.useEffect(() => {
-    const more = done > was.current; was.current = done; if (!more) return;
+    const more = done > was.current; was.current = done; if (!more || !onClick) { setJust(false); return; }   // only the dose dial can be pressed. An SOS ring that moves on is not a dose
     setJust(true); Relief.buzz(); const t = setTimeout(() => setJust(false), 1800); return () => clearTimeout(t);
   }, [done]);
   return (

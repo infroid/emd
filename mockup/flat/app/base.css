@@ -16,8 +16,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .sheet { background: linear-gradient(to top, var(--card) 36px, transparent 80px), var(--glass-card); }   /* browsers do not blur the last strip at the edge */
 .head, .big-head, .tabbar, .foot, .talk-bar, .sheet, .m-menu, .m-dialog, .m-toast { -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
 .sheet { -webkit-backdrop-filter: var(--blur-sheet); backdrop-filter: var(--blur-sheet); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root, .night { --glass-page: var(--bg); --glass-card: var(--card); --glass-bar: var(--bg); --glass-menu: var(--card); } }
-@media (prefers-reduced-transparency: reduce) { :root, .night { --glass-page: var(--bg); --glass-card: var(--card); --glass-bar: var(--bg); --glass-menu: var(--card); --blur: none; --blur-sheet: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root, :root[data-bs-theme="dark"], .night { --glass-page: var(--bg); --glass-card: var(--card); --glass-bar: var(--bg); --glass-menu: var(--card); } }
+@media (prefers-reduced-transparency: reduce) { :root, :root[data-bs-theme="dark"], .night { --glass-page: var(--bg); --glass-card: var(--card); --glass-bar: var(--bg); --glass-menu: var(--card); --blur: none; --blur-sheet: none; } }
 
 /* ---------- stage and phone ---------- */
 .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -62,7 +62,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .tabbar { position: absolute; inset: auto 0 0; height: calc(58px + var(--safe)); z-index: 70; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 8px 12px calc(var(--safe) - 6px); box-shadow: var(--e-bar); transition: transform .3s var(--ease); }
 .tabbar.sunk, .phone-screen:has(.screen.live .sheet) .tabbar { transform: translateY(105%); pointer-events: none; }
 .roll-well { position: absolute; pointer-events: none; }
-.tabbar .roll-well { top: 8px; left: calc(12px + (100% - 24px) / var(--n) * (var(--i) + .5) - 30px); width: 60px; height: 32px; border-radius: 99px; background: var(--tint); }
+.tabbar .roll-well { top: 8px; left: calc(12px + (100% - 24px) / var(--n) * var(--i)); width: calc((100% - 24px) / var(--n)); height: 32px; }   /* as wide as a tab, because it moves by its own width */
+.tabbar .roll-well::before { content: ''; position: absolute; inset: 0 calc(50% - var(--pill, 30px)); border-radius: 99px; background: var(--tint); }
 .roll-well.gone { opacity: 0; }
 .tab { position: relative; border: 0; background: none; cursor: pointer; padding: 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; border-radius: var(--r-part); font-size: var(--t-tab); line-height: 1.35; font-weight: 600; color: var(--muted); transition: color var(--t-move); }
 .tab .ic { display: grid; place-items: center; width: 60px; height: 32px; font-size: 21px; transition: transform var(--t-press); }
@@ -126,11 +127,15 @@ svg.done circle { fill: var(--ok-tint); } svg.done path { fill: none; stroke: va
 .tab:focus-visible, .row:focus-visible, .m-menu-item:focus-visible, .scroll:focus-visible { outline-offset: -3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-contrast: more) {
-  :root { --muted: var(--fg); }
-  .slab, .btn, .pill, .key, .tabbar, .sheet, .seg .roll-well { outline: 1.5px solid var(--edge); outline-offset: -1px; }
+  :root, :root[data-bs-theme="dark"], .night { --muted: var(--fg); }
+  :is(.slab, .btn, .pill, .key, .tabbar, .sheet, .seg .roll-well):not(:focus-visible) { outline: 1.5px solid var(--edge); outline-offset: -1px; }
 }
-@media (forced-colors: active) { button, .slab, .sheet, .tabbar { border: 1px solid ButtonBorder; } .tick.on, .switch.on { forced-color-adjust: none; } }
+@media (forced-colors: active) {
+  button, .slab, .sheet, .tabbar { border: 1px solid ButtonBorder !important; } .tick.on, .switch.on { forced-color-adjust: none; } .switch::after { background: ButtonText; }
+  :is([aria-pressed="true"], [aria-checked="true"]):not(:focus-visible) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
 .still *, .still *::before, .still *::after { animation: none !important; transition-duration: .01ms !important; }   /* ?still in the address, see motion.js */
 
 @media (max-width: 760px) { .stage:not(.bare) { justify-content: flex-start; } }
+.leaving-copy, .leaving-copy * { animation: none !important; }   /* a copy on its way out does not draw its tick again */

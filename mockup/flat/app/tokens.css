@@ -49,6 +49,7 @@
   --e2: 0 1px 3px rgb(var(--shade) / .08), 0 10px 30px rgb(var(--shade) / .14);
   --e3: 0 -8px 40px rgb(var(--shade) / .18);
   --e-bar: 0 -1px 0 rgb(var(--shade) / .05), 0 -4px 20px rgb(var(--shade) / .06);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237888A0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");   /* the arrow in a drop-down field, in the colour of its edge */
 
   color-scheme: light;
 }

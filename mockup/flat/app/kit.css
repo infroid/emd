@@ -55,7 +55,7 @@ p .link, .note .link { min-width: 0; font-size: inherit; text-decoration: underl
 .btn.red { color: var(--red-text); background: var(--red-tint); } .btn.red.quiet { background: none; }
 .note.bad ~ .btn.red { color: var(--on); background: var(--red); } .note.bad ~ .btn.red:active { background: var(--red-press); }   /* under a red note a red-tinted button would look like more of the note */
 .btn.sm { min-height: 44px; padding: 6px 16px; font-size: var(--t-small); border-radius: var(--r-part); }
-.btn:disabled { background: color-mix(in srgb, var(--fill) 45%, transparent); color: var(--faint); cursor: not-allowed; }
+.btn:disabled, .btn:disabled:is(:active, .primary, .danger, .quiet, .red) { background: color-mix(in srgb, var(--fill) 45%, transparent); color: var(--faint); cursor: not-allowed; }
 .btns { display: flex; gap: 12px; } .btns > * { flex: 1 1 0; min-width: 0; }
 .btns > .key { flex: none; width: 52px; height: 52px; }
 /* the actions of a screen stay in reach, on glass. parts.jsx tells the page how tall this is */
@@ -204,7 +204,7 @@ button.disc { cursor: pointer; background: var(--card); box-shadow: var(--e1); t
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; } .field > label { font-size: var(--t-small); font-weight: 600; }
 .field :is(input, textarea, select), .search, .otp input { border: 1.5px solid var(--edge); border-radius: var(--r-part); background-color: var(--card); transition: border-color .12s, box-shadow .12s; }
 .field :is(input, textarea, select) { width: 100%; min-height: 52px; padding: 12px 16px; }
-.field textarea { resize: none; line-height: 1.5; } .field select { appearance: none; padding-right: 40px; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237888A0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right 14px center / 14px no-repeat; }
+.field textarea { resize: none; line-height: 1.5; } .field select { appearance: none; padding-right: 40px; background: var(--card) var(--arrow) right 14px center / 14px no-repeat; }
 .field small { font-size: var(--t-small); color: var(--muted); } .field small.bad { color: var(--red-text); font-weight: 600; }
 .field input[readonly] { color: var(--muted); background: var(--fill); }
 .fields { display: grid; gap: 18px; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
@@ -228,11 +228,11 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
 
 /* ---------- SOS: a flat red disc with a ring that fills while you hold ---------- */
 .dome-dish { --s: 264px; border-radius: 50%; background: var(--red-tint); } .dome-dish.sm { --s: 180px; }
-.dome { width: calc(100% - 48px); height: calc(100% - 48px); border: 0; border-radius: 50%; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--on); touch-action: none; user-select: none; background: var(--red); transition: transform .12s, background-color .12s; }
+.dome { width: calc(100% - 48px); height: calc(100% - 48px); border: 0; border-radius: 50%; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--on); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; background: var(--red); transition: transform .12s, background-color .12s; }
 .dome b { font-size: var(--t-hero); line-height: 1.1; font-weight: 800; letter-spacing: .01em; } .dome span { font-size: var(--t-small); font-weight: 700; }
 .dome-dish.sm .dome b { font-size: 36px; }
 .holding .dome { transform: scale(.94); background: var(--red-press); }
-.dome-dish path { stroke: var(--red); stroke-width: 10; opacity: 0; } .dome-dish.holding path { opacity: 1; }
+.dome-dish path { stroke: var(--red); stroke-width: 10; opacity: 0; } .dial.dome-dish > svg path { transition: none; }   /* it shows the real time, not a smoothed one */ .dome-dish.holding path { opacity: 1; }
 
 /* ---------- talk ---------- */
 .talk { display: flex; flex-direction: column; gap: 10px; }
@@ -279,5 +279,5 @@ svg[aria-label^="Body, front"] { --bg: var(--fill); } svg[aria-label^="Body, fro
   .row .v small { display: block; margin-left: 0; }
   .search { padding: 0 12px; gap: 10px; } button.search { font-size: var(--t-small); }
   .head { padding: 0 8px; gap: 2px; } .seg button { padding-inline: 2px; } .btns .btn { padding-inline: 10px; }
-  .tabbar .roll-well { width: 50px; margin-left: 5px; }
+  .tabbar .roll-well { --pill: 25px; }
 }

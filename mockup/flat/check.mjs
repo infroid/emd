@@ -1,7 +1,8 @@
 // The check of the flat look. Opens every screen on a phone-sized page and fails what breaks the countable rules in
 // DESIGN.md: how much is on it, sizes, contrast, targets, names, glass, focus, overflow, raw colours in the files.
-//   node check.mjs [--dark] [--size 320x640] [--focus] [--click 'selector||selector'] [--all] [screen ...]
+//   node check.mjs [--dark] [--size 320x640] [--focus] [--wait 2000] [--click 'selector||selector'] [--all] [screen ...]
 // --focus also walks every screen with the Tab key. --click opens a sheet or a step first and checks that.
+// --wait looks again later, for screens that change by themselves, such as sosPending.
 // --local <node_modules> answers the CDN addresses from npm packages on this computer, for work without the internet.
 // Needs Playwright.
 import fs from 'fs'; import path from 'path'; import { openApp } from './serve.mjs';
@@ -12,14 +13,14 @@ const RULES = { SIZES: [52, 28, 20, 17, 16, 14, 12], GLASS: '.head, .big-head, .
 const args = process.argv.slice(2);
 const flag = (k) => { const i = args.indexOf(k); if (i < 0) return false; args.splice(i, 1); return true; };
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
-const dark = flag('--dark'), focus = flag('--focus'), all = flag('--all'), click = opt('--click', ''), local = opt('--local', ''), [W, H] = opt('--size', '390x844').split('x').map(Number);
+const dark = flag('--dark'), focus = flag('--focus'), all = flag('--all'), click = opt('--click', ''), wait = +opt('--wait', 0), local = opt('--local', ''), [W, H] = opt('--size', '390x844').split('x').map(Number);
 const here = path.dirname(new URL(import.meta.url).pathname);
 
 /* the files: every colour is a token */
 const raw = [];
 for (const f of fs.readdirSync(path.join(here, 'app')).filter(f => f !== 'tokens.css')) {
   fs.readFileSync(path.join(here, 'app', f), 'utf8').split('\n').forEach((l, i) => {
-    const m = l.replace(/url\("data:[^"]*"\)/g, '').match(/#[0-9a-f]{3,8}\b(?![-\w])|\b(?:rgb|hsl)a?\((?!var\()[^)]*\)/gi); if (m) raw.push(`app/${f}:${i + 1} ${m.join(' ')}`);
+    const m = l.match(/(?:#|%23)[0-9a-f]{3,8}\b(?![-\w])|\b(?:rgb|hsl)a?\((?!var\()[^)]*\)/gi); if (m) raw.push(`app/${f}:${i + 1} ${m.join(' ')}`);
   });
 }
 
@@ -91,7 +92,8 @@ function measure({ SIZES, GLASS, SOLID, TARGET, TEXT, LARGE }) {
 
 const { base, ctx, close } = await openApp({ local, width: W, height: H });
 const first = await ctx.newPage(); await first.goto(base + '?still'); await first.waitForSelector('.screen.live');
-const names = args.length ? args : await first.evaluate(() => Object.keys(window.SCREENS)); await first.close();
+const known = await first.evaluate(() => Object.keys(window.SCREENS)), names = args.length ? args : known, odd = names.filter(n => !known.includes(n.split('?p=')[0])); await first.close();
+if (odd.length) { console.log(`no such screen: ${odd.join(', ')}`); await close(); process.exit(1); }
 const queue = [...names], out = {};
 await Promise.all(Array.from({ length: 4 }, async () => {
   const p = await ctx.newPage(); let cur; const note = (t) => (out[cur] ||= { notes: [] }).notes.push(t); p.on('pageerror', e => cur && note('script error: ' + e.message.slice(0, 140)));
@@ -100,6 +102,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     await p.goto(`${base}?still&s=${key}&t=${dark ? 'dark' : 'light'}${params ? '&p=' + encodeURIComponent(params) : ''}`); await p.waitForSelector('.screen.live', { timeout: 6000 }).catch(() => {});
     await p.waitForFunction(() => !document.querySelector('.screen.live [aria-busy=true]'), null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(150);
     for (const c of click ? click.split('||') : []) { await p.locator('.screen.live >> ' + c).first().click({ timeout: 2500 }).catch(() => note(`nothing to click at ${c}`)); await p.waitForTimeout(300); }
+    if (wait) await p.waitForTimeout(wait);
     const r = await p.evaluate(measure, RULES).catch(e => ({ notes: ['did not open: ' + e.message.slice(0, 160)] }));
     if (focus) {   // Tab through the page: what has the focus is never under a bar, and always shows it
       const seen = new Set();

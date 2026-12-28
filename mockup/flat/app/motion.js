@@ -43,6 +43,7 @@
   /* one screen gives way to another */
   function wave({ enter, leave, back = false, done }) {
     settle(); guard(back);
+    const page = enter && enter.querySelector(':scope > .scroll'); if (page) enter.classList.toggle('scrolled', page.scrollTop > 4);   // a page that comes back is still scrolled
     if (enter && enter.getAnimations) enter.getAnimations().forEach(a => a.cancel());
     const end = () => { running = null; done && done(); };
     if (still() || !enter || !enter.animate) {
