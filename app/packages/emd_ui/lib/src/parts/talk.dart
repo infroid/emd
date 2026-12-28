@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../icons/emd_icon.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/fill.dart';
@@ -8,8 +9,11 @@ import 'words.dart';
 
 /// One message. Theirs is raised on the left, [mine] is pressed in on the right.
 class EmdBubble extends StatelessWidget {
-  const EmdBubble(this.words, {super.key, this.mine = false, this.note, this.children = const [], this.say});
+  const EmdBubble(this.words, {super.key, this.mine = false, this.icon, this.note, this.children = const [], this.say});
   final String words;
+
+  /// Before the words when they name a file: a paper clip.
+  final EmdIcon? icon;
   final bool mine;
 
   /// "9:12 AM, seen".
@@ -55,7 +59,22 @@ class EmdBubble extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (words.isNotEmpty) Text(words, style: EmdType.text.copyWith(color: c.fg)),
+                    if (words.isNotEmpty)
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            if (icon != null) ...[
+                              WidgetSpan(
+                                alignment: PlaceholderAlignment.middle,
+                                child: Ic(icon!, size: 16, color: c.muted),
+                              ),
+                              const TextSpan(text: ' '),
+                            ],
+                            TextSpan(text: words),
+                          ],
+                        ),
+                        style: EmdType.text.copyWith(color: c.fg),
+                      ),
                     ...children,
                     if (note != null)
                       Padding(

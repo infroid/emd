@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
@@ -19,14 +21,22 @@ class TabBarRoom extends InheritedWidget {
 ///
 /// The parts bring no space of their own, apart from `EmdSection`. Put a `Gap` between them.
 class EmdPage extends StatelessWidget {
-  const EmdPage({super.key, required this.head, required this.children, this.foot, this.controller, this.onRefresh})
-    : body = null;
+  const EmdPage({
+    super.key,
+    required this.head,
+    required this.children,
+    this.foot,
+    this.controller,
+    this.onRefresh,
+    this.fromEnd = false,
+  }) : body = null;
 
   /// A page that is not a column: a call, a scanner, a chat.
   const EmdPage.whole({super.key, required this.head, required Widget this.body, this.foot})
     : children = const [],
       controller = null,
-      onRefresh = null;
+      onRefresh = null,
+      fromEnd = false;
 
   final Widget head;
   final List<Widget> children;
@@ -36,6 +46,9 @@ class EmdPage extends StatelessWidget {
   final Widget? foot;
   final ScrollController? controller;
   final Future<void> Function()? onRefresh;
+
+  /// A talk: it opens at its last line, and stays there when a line is added or the keyboard comes. A short one starts at the top.
+  final bool fromEnd;
 
   @override
   Widget build(BuildContext context) {
@@ -69,16 +82,25 @@ class EmdPage extends StatelessWidget {
     final below = foot != null ? 24.0 : (bar > 0 ? bar + 22 : 28 + context.safeBottom);
     return Stack(
       children: [
-        SingleChildScrollView(
-          controller: controller,
-          padding: EdgeInsets.fromLTRB(context.side, EmdSpace.gap, context.side, below),
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
-        ),
+        if (fromEnd)
+          LayoutBuilder(builder: (context, box) => _scroll(context, below, box.maxHeight))
+        else
+          _scroll(context, below),
         const Positioned(left: 0, right: 0, top: 0, height: 14, child: EmdFade()),
       ],
     );
   }
+
+  Widget _scroll(BuildContext context, double below, [double height = 0]) => SingleChildScrollView(
+    controller: controller,
+    reverse: fromEnd,
+    padding: EdgeInsets.fromLTRB(context.side, EmdSpace.gap, context.side, below),
+    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+    child: ConstrainedBox(
+      constraints: BoxConstraints(minHeight: math.max(0, height - EmdSpace.gap - below)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+    ),
+  );
 }
 
 /// Head, middle, foot from top to bottom. The middle is painted first, so the shadows of the head and the foot lie on it.

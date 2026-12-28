@@ -257,6 +257,864 @@ abstract class AppWords {
   /// **'You are signed out. Sign in again.'**
   String get sessionEnded;
 
+  /// No description provided for @doctorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a doctor'**
+  String get doctorsTitle;
+
+  /// No description provided for @doctorsYourVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointments'**
+  String get doctorsYourVisits;
+
+  /// No description provided for @doctorsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor or condition'**
+  String get doctorsSearch;
+
+  /// No description provided for @doctorsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get doctorsAll;
+
+  /// No description provided for @doctorsAllSpecialities.
+  ///
+  /// In en, this message translates to:
+  /// **'All specialities'**
+  String get doctorsAllSpecialities;
+
+  /// No description provided for @doctorsSayBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'{word}, {name}'**
+  String doctorsSayBoth(String word, String name);
+
+  /// No description provided for @doctorsSoonest.
+  ///
+  /// In en, this message translates to:
+  /// **'Free soonest'**
+  String get doctorsSoonest;
+
+  /// No description provided for @doctorsAllOf.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n}'**
+  String doctorsAllOf(int n);
+
+  /// No description provided for @doctorsSayAllOf.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n} doctors'**
+  String doctorsSayAllOf(int n);
+
+  /// No description provided for @doctorsNoneSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'No one is free this week'**
+  String get doctorsNoneSoon;
+
+  /// No description provided for @doctorsFromRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'From your records'**
+  String get doctorsFromRecords;
+
+  /// No description provided for @doctorsTestDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} is due'**
+  String doctorsTestDue(String what);
+
+  /// No description provided for @doctorsFollowUpDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} follow-up due'**
+  String doctorsFollowUpDue(String what);
+
+  /// No description provided for @doctorsSaySuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'{why}. See doctors: {speciality}'**
+  String doctorsSaySuggestion(String why, String speciality);
+
+  /// No description provided for @doctorsSayRing.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {speciality}, {fee}, {when}'**
+  String doctorsSayRing(String name, String speciality, String fee, String when);
+
+  /// No description provided for @doctorsNoTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times'**
+  String get doctorsNoTimes;
+
+  /// No description provided for @doctorsRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {n}'**
+  String doctorsRated(String n);
+
+  /// No description provided for @doctorsYearsWork.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 year} other{{n} years}}'**
+  String doctorsYearsWork(int n);
+
+  /// No description provided for @doctorsAllDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'All doctors'**
+  String get doctorsAllDoctors;
+
+  /// No description provided for @doctorsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} found'**
+  String doctorsFound(int n);
+
+  /// No description provided for @doctorsFoundWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} found, {filters}'**
+  String doctorsFoundWith(int n, String filters);
+
+  /// No description provided for @doctorsFilterCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 filter} other{{n} filters}}'**
+  String doctorsFilterCount(int n);
+
+  /// No description provided for @doctorsFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get doctorsFilters;
+
+  /// No description provided for @doctorsFiltersOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters, {n} on'**
+  String doctorsFiltersOn(int n);
+
+  /// No description provided for @doctorsSort.
+  ///
+  /// In en, this message translates to:
+  /// **'{by, select, bestMatch{Best match} soonestFree{Free soonest} nearest{Nearest} lowestFee{Low fee} topRated{Top rated} mostExperience{Experience} other{{by}}}'**
+  String doctorsSort(String by);
+
+  /// No description provided for @doctorsSortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get doctorsSortBy;
+
+  /// No description provided for @doctorsNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No one matches'**
+  String get doctorsNoMatch;
+
+  /// No description provided for @doctorsNoMatchWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a higher fee or fewer filters.'**
+  String get doctorsNoMatchWhy;
+
+  /// No description provided for @doctorsClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get doctorsClearFilters;
+
+  /// No description provided for @doctorsLastResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last results'**
+  String get doctorsLastResults;
+
+  /// No description provided for @doctorsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get doctorsMore;
+
+  /// No description provided for @doctorsNoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do you live?'**
+  String get doctorsNoHome;
+
+  /// No description provided for @doctorsNoHomeWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your home address to see who is near.'**
+  String get doctorsNoHomeWhy;
+
+  /// No description provided for @doctorsOpenDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add address'**
+  String get doctorsOpenDetails;
+
+  /// No description provided for @doctorsWay.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, any{Any} video{Video} voice{Voice} inPerson{In person} other{{kind}}}'**
+  String doctorsWay(String kind);
+
+  /// No description provided for @doctorsSayWay.
+  ///
+  /// In en, this message translates to:
+  /// **'{way} visit'**
+  String doctorsSayWay(String way);
+
+  /// No description provided for @doctorsFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get doctorsFee;
+
+  /// No description provided for @doctorsUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {amount}'**
+  String doctorsUpTo(String amount);
+
+  /// No description provided for @doctorsAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get doctorsAny;
+
+  /// No description provided for @doctorsFreeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Free today'**
+  String get doctorsFreeToday;
+
+  /// No description provided for @doctorsVerifiedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified only'**
+  String get doctorsVerifiedOnly;
+
+  /// No description provided for @doctorsSayVerifiedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified only, found in the register of their council'**
+  String get doctorsSayVerifiedOnly;
+
+  /// No description provided for @doctorsMoreFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters'**
+  String get doctorsMoreFilters;
+
+  /// No description provided for @doctorsMoreFiltersOn.
+  ///
+  /// In en, this message translates to:
+  /// **'More filters, {n} on'**
+  String doctorsMoreFiltersOn(int n);
+
+  /// No description provided for @doctorsExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get doctorsExperience;
+
+  /// No description provided for @doctorsYearsOrMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 year or more} other{{n} years or more}}'**
+  String doctorsYearsOrMore(int n);
+
+  /// No description provided for @doctorsRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get doctorsRating;
+
+  /// No description provided for @doctorsGender.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, any{Anyone} female{Women} male{Men} other{{who}}}'**
+  String doctorsGender(String who);
+
+  /// No description provided for @doctorsSayGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get doctorsSayGender;
+
+  /// No description provided for @doctorsQualification.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification'**
+  String get doctorsQualification;
+
+  /// No description provided for @doctorsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get doctorsLanguage;
+
+  /// No description provided for @doctorsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get doctorsClear;
+
+  /// No description provided for @doctorsShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get doctorsShow;
+
+  /// No description provided for @doctorsShowCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {n}'**
+  String doctorsShowCount(int n);
+
+  /// No description provided for @doctorsSpecialities.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialities'**
+  String get doctorsSpecialities;
+
+  /// No description provided for @doctorsSearchSpecialities.
+  ///
+  /// In en, this message translates to:
+  /// **'Search {n} specialities'**
+  String doctorsSearchSpecialities(int n);
+
+  /// No description provided for @doctorsMostBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Most booked'**
+  String get doctorsMostBooked;
+
+  /// No description provided for @doctorsOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'All others'**
+  String get doctorsOthers;
+
+  /// No description provided for @doctorsNotDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a doctor'**
+  String get doctorsNotDoctor;
+
+  /// No description provided for @doctorsEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency, SOS'**
+  String get doctorsEmergency;
+
+  /// No description provided for @doctorsNoSpeciality.
+  ///
+  /// In en, this message translates to:
+  /// **'No speciality matches'**
+  String get doctorsNoSpeciality;
+
+  /// No description provided for @doctorsNoSpecialityWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a part of the body, such as skin.'**
+  String get doctorsNoSpecialityWhy;
+
+  /// No description provided for @doctorsSearchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Search all doctors'**
+  String get doctorsSearchAll;
+
+  /// No description provided for @doctorsFreeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} free today'**
+  String doctorsFreeCount(int n);
+
+  /// No description provided for @doctorsNoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No one is free today'**
+  String get doctorsNoneToday;
+
+  /// No description provided for @doctorsNoneTodayWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still book a time later.'**
+  String get doctorsNoneTodayWhy;
+
+  /// No description provided for @doctorsShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all {n}'**
+  String doctorsShowAll(int n);
+
+  /// No description provided for @doctorsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this doctor'**
+  String get doctorsSave;
+
+  /// No description provided for @doctorsUnsave.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Tap to remove'**
+  String get doctorsUnsave;
+
+  /// No description provided for @doctorsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get doctorsSaved;
+
+  /// No description provided for @doctorsRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from saved'**
+  String get doctorsRemoved;
+
+  /// No description provided for @doctorsPatientsRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients rated'**
+  String get doctorsPatientsRated;
+
+  /// No description provided for @doctorsYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Year} other{Years}}'**
+  String doctorsYears(int n);
+
+  /// No description provided for @doctorsInClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'In clinic'**
+  String get doctorsInClinic;
+
+  /// No description provided for @doctorsMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes'**
+  String doctorsMinutes(int n);
+
+  /// No description provided for @doctorsRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered, {number}'**
+  String doctorsRegistered(String number);
+
+  /// No description provided for @doctorsChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {day}'**
+  String doctorsChecked(String day);
+
+  /// No description provided for @doctorsNotVerifiedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking opens once their council confirms them.'**
+  String get doctorsNotVerifiedWhy;
+
+  /// No description provided for @doctorsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About and training'**
+  String get doctorsAbout;
+
+  /// No description provided for @doctorsDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Degree'**
+  String get doctorsDegree;
+
+  /// No description provided for @doctorsCollege.
+  ///
+  /// In en, this message translates to:
+  /// **'College'**
+  String get doctorsCollege;
+
+  /// No description provided for @doctorsCouncil.
+  ///
+  /// In en, this message translates to:
+  /// **'Council'**
+  String get doctorsCouncil;
+
+  /// No description provided for @doctorsHpr.
+  ///
+  /// In en, this message translates to:
+  /// **'HPR ID'**
+  String get doctorsHpr;
+
+  /// No description provided for @doctorsFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get doctorsFocus;
+
+  /// No description provided for @doctorsSpeaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaks'**
+  String get doctorsSpeaks;
+
+  /// No description provided for @doctorsBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a visit'**
+  String get doctorsBook;
+
+  /// No description provided for @doctorsNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not open for booking'**
+  String get doctorsNotOpen;
+
+  /// No description provided for @doctorsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message {name}'**
+  String doctorsMessage(String name);
+
+  /// No description provided for @doctorsMain.
+  ///
+  /// In en, this message translates to:
+  /// **'Main doctor'**
+  String get doctorsMain;
+
+  /// No description provided for @doctorsMainWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'For referrals and shared records.'**
+  String get doctorsMainWhy;
+
+  /// No description provided for @doctorsMainSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or speciality'**
+  String get doctorsMainSearch;
+
+  /// No description provided for @doctorsPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a doctor first'**
+  String get doctorsPickFirst;
+
+  /// No description provided for @doctorsChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose {name}'**
+  String doctorsChoose(String name);
+
+  /// No description provided for @doctorsChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is your main doctor. Nothing was shared'**
+  String doctorsChosen(String name);
+
+  /// No description provided for @doctorsShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a shorter name.'**
+  String get doctorsShorter;
+
+  /// No description provided for @doctorsClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get doctorsClearSearch;
+
+  /// No description provided for @doctorsReplyBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Aims to reply by {when}'**
+  String doctorsReplyBy(String when);
+
+  /// No description provided for @doctorsAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers {days}, {from} to {to}.'**
+  String doctorsAnswers(String days, String from, String to);
+
+  /// No description provided for @doctorsEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'every day'**
+  String get doctorsEveryDay;
+
+  /// No description provided for @doctorsDaysTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last}'**
+  String doctorsDaysTo(String first, String last);
+
+  /// No description provided for @doctorsUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an urgent video'**
+  String get doctorsUrgent;
+
+  /// No description provided for @doctorsBookVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a video visit'**
+  String get doctorsBookVideo;
+
+  /// No description provided for @doctorsBackToCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the call'**
+  String get doctorsBackToCall;
+
+  /// No description provided for @doctorsNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get doctorsNoMessages;
+
+  /// No description provided for @doctorsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get doctorsYou;
+
+  /// No description provided for @doctorsSending.
+  ///
+  /// In en, this message translates to:
+  /// **'sending…'**
+  String get doctorsSending;
+
+  /// No description provided for @doctorsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'sent'**
+  String get doctorsSent;
+
+  /// No description provided for @doctorsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'read'**
+  String get doctorsRead;
+
+  /// No description provided for @doctorsNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent'**
+  String get doctorsNotSent;
+
+  /// No description provided for @doctorsNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed as sent'**
+  String get doctorsNotConfirmed;
+
+  /// No description provided for @doctorsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get doctorsRemove;
+
+  /// No description provided for @doctorsStillOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Still offline. Your message is kept here'**
+  String get doctorsStillOffline;
+
+  /// No description provided for @doctorsDoNotWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Chest pain, breathless, heavy bleeding? Do not wait.'**
+  String get doctorsDoNotWait;
+
+  /// No description provided for @doctorsOpenSos.
+  ///
+  /// In en, this message translates to:
+  /// **'Open SOS'**
+  String get doctorsOpenSos;
+
+  /// No description provided for @doctorsYourMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get doctorsYourMessage;
+
+  /// No description provided for @doctorsSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get doctorsSend;
+
+  /// No description provided for @doctorsAddFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo, record or PDF'**
+  String get doctorsAddFile;
+
+  /// No description provided for @doctorsSendFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a file'**
+  String get doctorsSendFile;
+
+  /// No description provided for @doctorsSendFileWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A photo or PDF goes to {name} at once. Nothing else is shared.'**
+  String doctorsSendFileWhy(String name);
+
+  /// No description provided for @doctorsPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get doctorsPhoto;
+
+  /// No description provided for @doctorsRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get doctorsRecord;
+
+  /// No description provided for @doctorsPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get doctorsPdf;
+
+  /// No description provided for @doctorsSayPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo, JPG or PNG, up to {size}'**
+  String doctorsSayPhoto(String size);
+
+  /// No description provided for @doctorsSayPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF, up to {pages} pages and {size}'**
+  String doctorsSayPdf(int pages, String size);
+
+  /// No description provided for @doctorsViewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get doctorsViewOnly;
+
+  /// No description provided for @doctorsTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'Too big. The limit is {size}.'**
+  String doctorsTooBig(String size);
+
+  /// No description provided for @doctorsTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Too long. The limit is {pages} pages.'**
+  String doctorsTooLong(int pages);
+
+  /// No description provided for @doctorsWrongType.
+  ///
+  /// In en, this message translates to:
+  /// **'Only JPG, PNG or PDF.'**
+  String get doctorsWrongType;
+
+  /// No description provided for @doctorsSendRecordWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can look at it, not download it.'**
+  String doctorsSendRecordWhy(String name);
+
+  /// No description provided for @doctorsOpenFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Open for'**
+  String get doctorsOpenFor;
+
+  /// No description provided for @doctorsHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} hours'**
+  String doctorsHours(int n);
+
+  /// No description provided for @doctorsDaysOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String doctorsDaysOpen(int n);
+
+  /// No description provided for @doctorsOpenUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Open until {when}. You can\'\'t end it earlier.'**
+  String doctorsOpenUntil(String when);
+
+  /// No description provided for @doctorsSendThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {title}'**
+  String doctorsSendThis(String title);
+
+  /// No description provided for @doctorsSendTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {name}'**
+  String doctorsSendTo(String name);
+
+  /// No description provided for @doctorsSayWayTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} goes from you to {name}. Nothing is sent yet.'**
+  String doctorsSayWayTo(String title, String name);
+
+  /// No description provided for @doctorsPickRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a record'**
+  String get doctorsPickRecord;
+
+  /// No description provided for @doctorsNoRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet'**
+  String get doctorsNoRecords;
+
+  /// No description provided for @doctorsRecordOver.
+  ///
+  /// In en, this message translates to:
+  /// **'no longer open'**
+  String get doctorsRecordOver;
+
+  /// No description provided for @doctorsNoChatWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'You can write once their council confirms them.'**
+  String get doctorsNoChatWhy;
+
+  /// No description provided for @doctorsRecordOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'view only until {when}'**
+  String doctorsRecordOpen(String when);
+
+  /// No description provided for @doctorsWeekday.
+  ///
+  /// In en, this message translates to:
+  /// **'{day, select, monday{Mon} tuesday{Tue} wednesday{Wed} thursday{Thu} friday{Fri} saturday{Sat} sunday{Sun} other{{day}}}'**
+  String doctorsWeekday(String day);
+
+  /// No description provided for @doctorsLanguageName.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, en{English} hi{Hindi} kn{Kannada} ta{Tamil} te{Telugu} gu{Gujarati} ml{Malayalam} mr{Marathi} bn{Bengali} pa{Punjabi} ur{Urdu} or{Odia} as{Assamese} other{{code}}}'**
+  String doctorsLanguageName(String code);
+
   /// No description provided for @homeMorning.
   ///
   /// In en, this message translates to:
@@ -868,6 +1726,30 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{part, select, brain{Brain} heart{Heart} lungs{Lungs} liver{Liver} digestion{Digestion} kidneys{Kidneys} vision{Vision} nerves{Nerves} circulation{Circulation} skeleton{Skeleton} immuneSystem{Immune} hearing{Hearing} stomach{Stomach} gallbladder{Gallbladder} hormones{Hormones} smell{Smell} taste{Taste} metabolism{Metabolism} muscles{Muscles} arteries{Arteries} joints{Joints} larynx{Larynx} mouth{Jaw and mouth} other{{part}}}'**
   String bodyPart(String part);
+
+  /// No description provided for @specialityShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, general_medicine{General} dentistry{Teeth} dermatology{Skin} pediatrics{Children} cardiology{Heart} orthopedics{Bones} ent{Ear, nose, throat} ophthalmology{Eyes} psychiatry{Mind} gastroenterology{Stomach} pulmonology{Lungs} neurology{Brain} endocrinology{Diabetes} nutrition{Diet} physiotherapy{Muscles} general_surgery{Operations} nephrology{Kidneys} allergy{Allergy} rheumatology{Arthritis} hepatology{Liver} oncology{Cancer} hematology{Blood} immunology{Immunity} radiology{Scans} pathology{Lab tests} anaesthesiology{Anaesthesia} vascular{Blood vessels} neurosurgery{Brain surgery} speech_therapy{Speech} geriatrics{Older people} other{{id}}}'**
+  String specialityShort(String id);
+
+  /// No description provided for @specialityDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Pediatrician} cardiology{Cardiologist} orthopedics{Orthopedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}'**
+  String specialityDoctor(String id);
+
+  /// No description provided for @doctorNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified yet'**
+  String get doctorNotVerified;
+
+  /// No description provided for @doctorAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km away'**
+  String doctorAway(String km);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

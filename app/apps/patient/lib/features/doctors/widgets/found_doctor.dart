@@ -1,0 +1,68 @@
+import 'package:emd_data/emd_data.dart';
+import 'package:emd_frame/emd_frame.dart';
+import 'package:emd_ui/emd_ui.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../../app/words.dart';
+import '../../../shared/doctor_row.dart';
+import '../../../shared/older.dart';
+
+/// The doctors that were found, with the next ones on a tap.
+class FoundDoctors extends StatelessWidget {
+  const FoundDoctors(this.page, {super.key, required this.query, required this.onMore});
+  final DoctorPage page;
+  final DoctorQuery query;
+  final Future<void> Function() onMore;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      EmdSlab(
+        children: [
+          for (final d in page.items)
+            FoundDoctor(d, kind: query.kind, sort: query.sort, mixed: query.speciality == null),
+        ],
+      ),
+      if (page.next != null) ...[const Gap(), Older(onMore, words: context.words.doctorsMore)],
+    ],
+  );
+}
+
+/// One of them: the face, when, what for, how much. The rest is on their page. A sorted list shows what it is sorted by in the place of
+/// the time.
+class FoundDoctor extends StatelessWidget {
+  const FoundDoctor(this.doctor, {super.key, this.kind, this.sort = DoctorSort.bestMatch, this.mixed = false});
+  final Doctor doctor;
+
+  /// The kind of visit the list was narrowed to.
+  final VisitKind? kind;
+  final DoctorSort sort;
+
+  /// Doctors of several specialities stand in the list, so the row says which.
+  final bool mixed;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words, d = doctor, what = mixed ? w.specialityShort(d.speciality) : null;
+    final fee = (kind == null ? null : d.feeFor(kind!)) ?? d.fees.first;
+    return DoctorRow.large(
+      d.name,
+      fact: d.verified ? _fact(context) : w.doctorNotVerified,
+      subTone: d.verified ? Tone.muted : Tone.warn,
+      sub: d.verified ? [?what, context.say.money(fee.feePaise)].join(', ') : what,
+      onPressed: () => context.open('docProfile', {'id': d.id, 'kind': ?kind?.name}),
+    );
+  }
+
+  String _fact(BuildContext context) {
+    final w = context.words, d = doctor;
+    final by = switch (sort) {
+      DoctorSort.topRated when d.rating != null => w.doctorsRated(context.say.number(d.rating!, decimals: 1)),
+      DoctorSort.nearest => context.awayOf(d),
+      DoctorSort.mostExperience => w.doctorsYearsWork(d.yearsOfPractice),
+      _ => null,
+    };
+    return by ?? (d.nextFreeAt == null ? w.doctorsNoTimes : context.say.dayTime(d.nextFreeAt!));
+  }
+}

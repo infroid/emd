@@ -132,6 +132,13 @@ class _Rows extends StatelessWidget {
             end: EmdSwitch(on: false, onChanged: (_) {}, label: 'Marketing'),
           ),
           const EmdRow('Refill now', icon: EmdIcons.bag, acts: true, onPressed: _nothing),
+          const EmdRow(
+            'Dr Menon',
+            fact: 'Today, 4:30 PM',
+            sub: 'Heart, ₹600',
+            lead: EmdAvatar('SM'),
+            onPressed: _nothing,
+          ),
           const EmdRow('Delete account', icon: EmdIcons.trash, danger: true, onPressed: _nothing),
           const EmdRow(
             'Vitamin D',
@@ -384,8 +391,10 @@ class _Talk extends StatelessWidget {
   const _Talk();
   @override
   Widget build(BuildContext context) => const EmdPage(
+    fromEnd: true,
     head: EmdHead(
       'Dr Rao',
+      face: EmdAvatar('VR', size: 34),
       sub: 'Usually answers in 2 h',
       leading: EmdBack(label: 'Back'),
     ),
@@ -402,6 +411,8 @@ class _Talk extends StatelessWidget {
       EmdBubble('How is the new dose?', note: '9:10 AM'),
       Gap(),
       EmdBubble('Fine, no dizziness since Monday.', mine: true, note: '9:12 AM, seen'),
+      Gap(),
+      EmdBubble('readings.pdf', icon: EmdIcons.paperclip, mine: true, note: '9:13 AM, sent'),
     ],
   );
 }

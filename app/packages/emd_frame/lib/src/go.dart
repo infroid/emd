@@ -46,10 +46,13 @@ extension Go on BuildContext {
   /// Back to where the person came from, or to the first tab when there is nothing below.
   void back<T>([T? answer]) => canPop() ? pop(answer) : start(EmdRoutes.of(this).home);
 
+  /// Is this screen still open below?
+  bool isOpen(String name) =>
+      GoRouter.of(this).routerDelegate.currentConfiguration.matches.expand(_names).contains(name);
+
   /// Back down to a screen that is still open below. Answers false, and does nothing, when it is not.
   bool backTo(String name) {
-    final open = GoRouter.of(this).routerDelegate.currentConfiguration.matches.expand(_names).toList();
-    if (!open.contains(name)) return false;
+    if (!isOpen(name)) return false;
     Navigator.of(this).popUntil((route) => route.settings.name == name);
     return true;
   }

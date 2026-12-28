@@ -94,6 +94,580 @@ class AppWordsEn extends AppWords {
   String get sessionEnded => 'You are signed out. Sign in again.';
 
   @override
+  String get doctorsTitle => 'Find a doctor';
+
+  @override
+  String get doctorsYourVisits => 'Your appointments';
+
+  @override
+  String get doctorsSearch => 'Doctor or condition';
+
+  @override
+  String get doctorsAll => 'All';
+
+  @override
+  String get doctorsAllSpecialities => 'All specialities';
+
+  @override
+  String doctorsSayBoth(String word, String name) {
+    return '$word, $name';
+  }
+
+  @override
+  String get doctorsSoonest => 'Free soonest';
+
+  @override
+  String doctorsAllOf(int n) {
+    return 'All $n';
+  }
+
+  @override
+  String doctorsSayAllOf(int n) {
+    return 'All $n doctors';
+  }
+
+  @override
+  String get doctorsNoneSoon => 'No one is free this week';
+
+  @override
+  String get doctorsFromRecords => 'From your records';
+
+  @override
+  String doctorsTestDue(String what) {
+    return '$what is due';
+  }
+
+  @override
+  String doctorsFollowUpDue(String what) {
+    return '$what follow-up due';
+  }
+
+  @override
+  String doctorsSaySuggestion(String why, String speciality) {
+    return '$why. See doctors: $speciality';
+  }
+
+  @override
+  String doctorsSayRing(String name, String speciality, String fee, String when) {
+    return '$name, $speciality, $fee, $when';
+  }
+
+  @override
+  String get doctorsNoTimes => 'No free times';
+
+  @override
+  String doctorsRated(String n) {
+    return 'Rated $n';
+  }
+
+  @override
+  String doctorsYearsWork(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n years', one: '1 year');
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorsAllDoctors => 'All doctors';
+
+  @override
+  String doctorsFound(int n) {
+    return '$n found';
+  }
+
+  @override
+  String doctorsFoundWith(int n, String filters) {
+    return '$n found, $filters';
+  }
+
+  @override
+  String doctorsFilterCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n filters', one: '1 filter');
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorsFilters => 'Filters';
+
+  @override
+  String doctorsFiltersOn(int n) {
+    return 'Filters, $n on';
+  }
+
+  @override
+  String doctorsSort(String by) {
+    String _temp0 = intl.Intl.selectLogic(by, {
+      'bestMatch': 'Best match',
+      'soonestFree': 'Free soonest',
+      'nearest': 'Nearest',
+      'lowestFee': 'Low fee',
+      'topRated': 'Top rated',
+      'mostExperience': 'Experience',
+      'other': '$by',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorsSortBy => 'Sort by';
+
+  @override
+  String get doctorsNoMatch => 'No one matches';
+
+  @override
+  String get doctorsNoMatchWhy => 'Try a higher fee or fewer filters.';
+
+  @override
+  String get doctorsClearFilters => 'Clear filters';
+
+  @override
+  String get doctorsLastResults => 'Your last results';
+
+  @override
+  String get doctorsMore => 'Show more';
+
+  @override
+  String get doctorsNoHome => 'Where do you live?';
+
+  @override
+  String get doctorsNoHomeWhy => 'Add your home address to see who is near.';
+
+  @override
+  String get doctorsOpenDetails => 'Add address';
+
+  @override
+  String doctorsWay(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'any': 'Any',
+      'video': 'Video',
+      'voice': 'Voice',
+      'inPerson': 'In person',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String doctorsSayWay(String way) {
+    return '$way visit';
+  }
+
+  @override
+  String get doctorsFee => 'Fee';
+
+  @override
+  String doctorsUpTo(String amount) {
+    return 'Up to $amount';
+  }
+
+  @override
+  String get doctorsAny => 'Any';
+
+  @override
+  String get doctorsFreeToday => 'Free today';
+
+  @override
+  String get doctorsVerifiedOnly => 'Verified only';
+
+  @override
+  String get doctorsSayVerifiedOnly => 'Verified only, found in the register of their council';
+
+  @override
+  String get doctorsMoreFilters => 'More filters';
+
+  @override
+  String doctorsMoreFiltersOn(int n) {
+    return 'More filters, $n on';
+  }
+
+  @override
+  String get doctorsExperience => 'Experience';
+
+  @override
+  String doctorsYearsOrMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n years or more', one: '1 year or more');
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorsRating => 'Rating';
+
+  @override
+  String doctorsGender(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {'any': 'Anyone', 'female': 'Women', 'male': 'Men', 'other': '$who'});
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorsSayGender => 'Gender';
+
+  @override
+  String get doctorsQualification => 'Qualification';
+
+  @override
+  String get doctorsLanguage => 'Language';
+
+  @override
+  String get doctorsClear => 'Clear';
+
+  @override
+  String get doctorsShow => 'Show';
+
+  @override
+  String doctorsShowCount(int n) {
+    return 'Show $n';
+  }
+
+  @override
+  String get doctorsSpecialities => 'Specialities';
+
+  @override
+  String doctorsSearchSpecialities(int n) {
+    return 'Search $n specialities';
+  }
+
+  @override
+  String get doctorsMostBooked => 'Most booked';
+
+  @override
+  String get doctorsOthers => 'All others';
+
+  @override
+  String get doctorsNotDoctor => 'Not a doctor';
+
+  @override
+  String get doctorsEmergency => 'Emergency, SOS';
+
+  @override
+  String get doctorsNoSpeciality => 'No speciality matches';
+
+  @override
+  String get doctorsNoSpecialityWhy => 'Try a part of the body, such as skin.';
+
+  @override
+  String get doctorsSearchAll => 'Search all doctors';
+
+  @override
+  String doctorsFreeCount(int n) {
+    return '$n free today';
+  }
+
+  @override
+  String get doctorsNoneToday => 'No one is free today';
+
+  @override
+  String get doctorsNoneTodayWhy => 'You can still book a time later.';
+
+  @override
+  String doctorsShowAll(int n) {
+    return 'Show all $n';
+  }
+
+  @override
+  String get doctorsSave => 'Save this doctor';
+
+  @override
+  String get doctorsUnsave => 'Saved. Tap to remove';
+
+  @override
+  String get doctorsSaved => 'Saved';
+
+  @override
+  String get doctorsRemoved => 'Removed from saved';
+
+  @override
+  String get doctorsPatientsRated => 'Patients rated';
+
+  @override
+  String doctorsYears(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Years', one: 'Year');
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorsInClinic => 'In clinic';
+
+  @override
+  String doctorsMinutes(int n) {
+    return '$n minutes';
+  }
+
+  @override
+  String doctorsRegistered(String number) {
+    return 'Registered, $number';
+  }
+
+  @override
+  String doctorsChecked(String day) {
+    return 'Checked $day';
+  }
+
+  @override
+  String get doctorsNotVerifiedWhy => 'Booking opens once their council confirms them.';
+
+  @override
+  String get doctorsAbout => 'About and training';
+
+  @override
+  String get doctorsDegree => 'Degree';
+
+  @override
+  String get doctorsCollege => 'College';
+
+  @override
+  String get doctorsCouncil => 'Council';
+
+  @override
+  String get doctorsHpr => 'HPR ID';
+
+  @override
+  String get doctorsFocus => 'Focus';
+
+  @override
+  String get doctorsSpeaks => 'Speaks';
+
+  @override
+  String get doctorsBook => 'Book a visit';
+
+  @override
+  String get doctorsNotOpen => 'Not open for booking';
+
+  @override
+  String doctorsMessage(String name) {
+    return 'Message $name';
+  }
+
+  @override
+  String get doctorsMain => 'Main doctor';
+
+  @override
+  String get doctorsMainWhy => 'For referrals and shared records.';
+
+  @override
+  String get doctorsMainSearch => 'Name or speciality';
+
+  @override
+  String get doctorsPickFirst => 'Pick a doctor first';
+
+  @override
+  String doctorsChoose(String name) {
+    return 'Choose $name';
+  }
+
+  @override
+  String doctorsChosen(String name) {
+    return '$name is your main doctor. Nothing was shared';
+  }
+
+  @override
+  String get doctorsShorter => 'Try a shorter name.';
+
+  @override
+  String get doctorsClearSearch => 'Clear search';
+
+  @override
+  String doctorsReplyBy(String when) {
+    return 'Aims to reply by $when';
+  }
+
+  @override
+  String doctorsAnswers(String days, String from, String to) {
+    return 'Answers $days, $from to $to.';
+  }
+
+  @override
+  String get doctorsEveryDay => 'every day';
+
+  @override
+  String doctorsDaysTo(String first, String last) {
+    return '$first to $last';
+  }
+
+  @override
+  String get doctorsUrgent => 'Book an urgent video';
+
+  @override
+  String get doctorsBookVideo => 'Book a video visit';
+
+  @override
+  String get doctorsBackToCall => 'Back to the call';
+
+  @override
+  String get doctorsNoMessages => 'No messages yet';
+
+  @override
+  String get doctorsYou => 'You';
+
+  @override
+  String get doctorsSending => 'sending…';
+
+  @override
+  String get doctorsSent => 'sent';
+
+  @override
+  String get doctorsRead => 'read';
+
+  @override
+  String get doctorsNotSent => 'Not sent';
+
+  @override
+  String get doctorsNotConfirmed => 'Not confirmed as sent';
+
+  @override
+  String get doctorsRemove => 'Remove';
+
+  @override
+  String get doctorsStillOffline => 'Still offline. Your message is kept here';
+
+  @override
+  String get doctorsDoNotWait => 'Chest pain, breathless, heavy bleeding? Do not wait.';
+
+  @override
+  String get doctorsOpenSos => 'Open SOS';
+
+  @override
+  String get doctorsYourMessage => 'Your message';
+
+  @override
+  String get doctorsSend => 'Send';
+
+  @override
+  String get doctorsAddFile => 'Add a photo, record or PDF';
+
+  @override
+  String get doctorsSendFile => 'Send a file';
+
+  @override
+  String doctorsSendFileWhy(String name) {
+    return 'A photo or PDF goes to $name at once. Nothing else is shared.';
+  }
+
+  @override
+  String get doctorsPhoto => 'Photo';
+
+  @override
+  String get doctorsRecord => 'Record';
+
+  @override
+  String get doctorsPdf => 'PDF';
+
+  @override
+  String doctorsSayPhoto(String size) {
+    return 'Photo, JPG or PNG, up to $size';
+  }
+
+  @override
+  String doctorsSayPdf(int pages, String size) {
+    return 'PDF, up to $pages pages and $size';
+  }
+
+  @override
+  String get doctorsViewOnly => 'View only';
+
+  @override
+  String doctorsTooBig(String size) {
+    return 'Too big. The limit is $size.';
+  }
+
+  @override
+  String doctorsTooLong(int pages) {
+    return 'Too long. The limit is $pages pages.';
+  }
+
+  @override
+  String get doctorsWrongType => 'Only JPG, PNG or PDF.';
+
+  @override
+  String doctorsSendRecordWhy(String name) {
+    return '$name can look at it, not download it.';
+  }
+
+  @override
+  String get doctorsOpenFor => 'Open for';
+
+  @override
+  String doctorsHours(int n) {
+    return '$n hours';
+  }
+
+  @override
+  String doctorsDaysOpen(int n) {
+    return '$n days';
+  }
+
+  @override
+  String doctorsOpenUntil(String when) {
+    return 'Open until $when. You can\'t end it earlier.';
+  }
+
+  @override
+  String doctorsSendThis(String title) {
+    return 'Send $title';
+  }
+
+  @override
+  String doctorsSendTo(String name) {
+    return 'Send to $name';
+  }
+
+  @override
+  String doctorsSayWayTo(String title, String name) {
+    return '$title goes from you to $name. Nothing is sent yet.';
+  }
+
+  @override
+  String get doctorsPickRecord => 'Pick a record';
+
+  @override
+  String get doctorsNoRecords => 'No records yet';
+
+  @override
+  String get doctorsRecordOver => 'no longer open';
+
+  @override
+  String get doctorsNoChatWhy => 'You can write once their council confirms them.';
+
+  @override
+  String doctorsRecordOpen(String when) {
+    return 'view only until $when';
+  }
+
+  @override
+  String doctorsWeekday(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'monday': 'Mon',
+      'tuesday': 'Tue',
+      'wednesday': 'Wed',
+      'thursday': 'Thu',
+      'friday': 'Fri',
+      'saturday': 'Sat',
+      'sunday': 'Sun',
+      'other': '$day',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String doctorsLanguageName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'en': 'English',
+      'hi': 'Hindi',
+      'kn': 'Kannada',
+      'ta': 'Tamil',
+      'te': 'Telugu',
+      'gu': 'Gujarati',
+      'ml': 'Malayalam',
+      'mr': 'Marathi',
+      'bn': 'Bengali',
+      'pa': 'Punjabi',
+      'ur': 'Urdu',
+      'or': 'Odia',
+      'as': 'Assamese',
+      'other': '$code',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get homeMorning => 'Good morning';
 
   @override
@@ -672,5 +1246,89 @@ class AppWordsEn extends AppWords {
       'other': '$part',
     });
     return '$_temp0';
+  }
+
+  @override
+  String specialityShort(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'general_medicine': 'General',
+      'dentistry': 'Teeth',
+      'dermatology': 'Skin',
+      'pediatrics': 'Children',
+      'cardiology': 'Heart',
+      'orthopedics': 'Bones',
+      'ent': 'Ear, nose, throat',
+      'ophthalmology': 'Eyes',
+      'psychiatry': 'Mind',
+      'gastroenterology': 'Stomach',
+      'pulmonology': 'Lungs',
+      'neurology': 'Brain',
+      'endocrinology': 'Diabetes',
+      'nutrition': 'Diet',
+      'physiotherapy': 'Muscles',
+      'general_surgery': 'Operations',
+      'nephrology': 'Kidneys',
+      'allergy': 'Allergy',
+      'rheumatology': 'Arthritis',
+      'hepatology': 'Liver',
+      'oncology': 'Cancer',
+      'hematology': 'Blood',
+      'immunology': 'Immunity',
+      'radiology': 'Scans',
+      'pathology': 'Lab tests',
+      'anaesthesiology': 'Anaesthesia',
+      'vascular': 'Blood vessels',
+      'neurosurgery': 'Brain surgery',
+      'speech_therapy': 'Speech',
+      'geriatrics': 'Older people',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String specialityDoctor(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'general_medicine': 'General physician',
+      'dentistry': 'Dentist',
+      'dermatology': 'Dermatologist',
+      'pediatrics': 'Pediatrician',
+      'cardiology': 'Cardiologist',
+      'orthopedics': 'Orthopedic doctor',
+      'ent': 'ENT doctor',
+      'ophthalmology': 'Ophthalmologist',
+      'psychiatry': 'Psychiatrist',
+      'gastroenterology': 'Gastroenterologist',
+      'pulmonology': 'Pulmonologist',
+      'neurology': 'Neurologist',
+      'endocrinology': 'Endocrinologist',
+      'nutrition': 'Nutritionist',
+      'physiotherapy': 'Physiotherapist',
+      'general_surgery': 'General surgeon',
+      'nephrology': 'Nephrologist',
+      'allergy': 'Allergy doctor',
+      'rheumatology': 'Rheumatologist',
+      'hepatology': 'Hepatologist',
+      'oncology': 'Oncologist',
+      'hematology': 'Hematologist',
+      'immunology': 'Immunologist',
+      'radiology': 'Radiologist',
+      'pathology': 'Pathologist',
+      'anaesthesiology': 'Anaesthetist',
+      'vascular': 'Vascular surgeon',
+      'neurosurgery': 'Neurosurgeon',
+      'speech_therapy': 'Speech therapist',
+      'geriatrics': 'Geriatrician',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorNotVerified => 'Not verified yet';
+
+  @override
+  String doctorAway(String km) {
+    return '$km km away';
   }
 }

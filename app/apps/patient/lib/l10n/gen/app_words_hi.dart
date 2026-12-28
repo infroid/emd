@@ -94,6 +94,576 @@ class AppWordsHi extends AppWords {
   String get sessionEnded => 'आप साइन आउट हैं। फिर से साइन इन करें।';
 
   @override
+  String get doctorsTitle => 'डॉक्टर खोजें';
+
+  @override
+  String get doctorsYourVisits => 'आपकी मुलाकातें';
+
+  @override
+  String get doctorsSearch => 'डॉक्टर या बीमारी';
+
+  @override
+  String get doctorsAll => 'सभी';
+
+  @override
+  String get doctorsAllSpecialities => 'सभी विशेषताएँ';
+
+  @override
+  String doctorsSayBoth(String word, String name) {
+    return '$word, $name';
+  }
+
+  @override
+  String get doctorsSoonest => 'सबसे जल्दी खाली';
+
+  @override
+  String doctorsAllOf(int n) {
+    return 'सभी $n';
+  }
+
+  @override
+  String doctorsSayAllOf(int n) {
+    return 'सभी $n डॉक्टर';
+  }
+
+  @override
+  String get doctorsNoneSoon => 'इस हफ़्ते कोई खाली नहीं';
+
+  @override
+  String get doctorsFromRecords => 'आपके रिकॉर्ड से';
+
+  @override
+  String doctorsTestDue(String what) {
+    return '$what जाँच का समय है';
+  }
+
+  @override
+  String doctorsFollowUpDue(String what) {
+    return '$what की दोबारा जाँच का समय है';
+  }
+
+  @override
+  String doctorsSaySuggestion(String why, String speciality) {
+    return '$why। डॉक्टर देखें: $speciality';
+  }
+
+  @override
+  String doctorsSayRing(String name, String speciality, String fee, String when) {
+    return '$name, $speciality, $fee, $when';
+  }
+
+  @override
+  String get doctorsNoTimes => 'कोई समय खाली नहीं';
+
+  @override
+  String doctorsRated(String n) {
+    return 'रेटिंग $n';
+  }
+
+  @override
+  String doctorsYearsWork(int n) {
+    return '$n साल';
+  }
+
+  @override
+  String get doctorsAllDoctors => 'सभी डॉक्टर';
+
+  @override
+  String doctorsFound(int n) {
+    return '$n मिले';
+  }
+
+  @override
+  String doctorsFoundWith(int n, String filters) {
+    return '$n मिले, $filters';
+  }
+
+  @override
+  String doctorsFilterCount(int n) {
+    return '$n फ़िल्टर';
+  }
+
+  @override
+  String get doctorsFilters => 'फ़िल्टर';
+
+  @override
+  String doctorsFiltersOn(int n) {
+    return 'फ़िल्टर, $n चालू';
+  }
+
+  @override
+  String doctorsSort(String by) {
+    String _temp0 = intl.Intl.selectLogic(by, {
+      'bestMatch': 'सबसे सही',
+      'soonestFree': 'सबसे जल्दी खाली',
+      'nearest': 'सबसे पास',
+      'lowestFee': 'कम फ़ीस',
+      'topRated': 'अच्छी रेटिंग',
+      'mostExperience': 'अनुभव',
+      'other': '$by',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorsSortBy => 'क्रम';
+
+  @override
+  String get doctorsNoMatch => 'कोई नहीं मिला';
+
+  @override
+  String get doctorsNoMatchWhy => 'फ़ीस बढ़ाएँ या फ़िल्टर कम करें।';
+
+  @override
+  String get doctorsClearFilters => 'फ़िल्टर हटाएँ';
+
+  @override
+  String get doctorsLastResults => 'आपके पिछले नतीजे';
+
+  @override
+  String get doctorsMore => 'और दिखाएँ';
+
+  @override
+  String get doctorsNoHome => 'आप कहाँ रहते हैं?';
+
+  @override
+  String get doctorsNoHomeWhy => 'पास के डॉक्टर देखने के लिए घर का पता जोड़ें।';
+
+  @override
+  String get doctorsOpenDetails => 'पता जोड़ें';
+
+  @override
+  String doctorsWay(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'any': 'कोई भी',
+      'video': 'वीडियो',
+      'voice': 'फ़ोन',
+      'inPerson': 'क्लिनिक में',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String doctorsSayWay(String way) {
+    return 'मुलाकात: $way';
+  }
+
+  @override
+  String get doctorsFee => 'फ़ीस';
+
+  @override
+  String doctorsUpTo(String amount) {
+    return '$amount तक';
+  }
+
+  @override
+  String get doctorsAny => 'कोई भी';
+
+  @override
+  String get doctorsFreeToday => 'आज खाली';
+
+  @override
+  String get doctorsVerifiedOnly => 'सिर्फ़ सत्यापित';
+
+  @override
+  String get doctorsSayVerifiedOnly => 'सिर्फ़ सत्यापित, जो अपनी काउंसिल के रजिस्टर में हैं';
+
+  @override
+  String get doctorsMoreFilters => 'और फ़िल्टर';
+
+  @override
+  String doctorsMoreFiltersOn(int n) {
+    return 'और फ़िल्टर, $n चालू';
+  }
+
+  @override
+  String get doctorsExperience => 'अनुभव';
+
+  @override
+  String doctorsYearsOrMore(int n) {
+    return '$n साल या ज़्यादा';
+  }
+
+  @override
+  String get doctorsRating => 'रेटिंग';
+
+  @override
+  String doctorsGender(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {'any': 'कोई भी', 'female': 'महिला', 'male': 'पुरुष', 'other': '$who'});
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorsSayGender => 'महिला या पुरुष';
+
+  @override
+  String get doctorsQualification => 'डिग्री';
+
+  @override
+  String get doctorsLanguage => 'भाषा';
+
+  @override
+  String get doctorsClear => 'हटाएँ';
+
+  @override
+  String get doctorsShow => 'दिखाएँ';
+
+  @override
+  String doctorsShowCount(int n) {
+    return '$n दिखाएँ';
+  }
+
+  @override
+  String get doctorsSpecialities => 'विशेषताएँ';
+
+  @override
+  String doctorsSearchSpecialities(int n) {
+    return '$n विशेषताओं में खोजें';
+  }
+
+  @override
+  String get doctorsMostBooked => 'सबसे ज़्यादा बुक';
+
+  @override
+  String get doctorsOthers => 'बाकी सभी';
+
+  @override
+  String get doctorsNotDoctor => 'डॉक्टर नहीं';
+
+  @override
+  String get doctorsEmergency => 'आपातकाल, SOS';
+
+  @override
+  String get doctorsNoSpeciality => 'कोई विशेषता नहीं मिली';
+
+  @override
+  String get doctorsNoSpecialityWhy => 'शरीर का कोई अंग लिखें, जैसे त्वचा।';
+
+  @override
+  String get doctorsSearchAll => 'सभी डॉक्टरों में खोजें';
+
+  @override
+  String doctorsFreeCount(int n) {
+    return 'आज $n खाली';
+  }
+
+  @override
+  String get doctorsNoneToday => 'आज कोई खाली नहीं';
+
+  @override
+  String get doctorsNoneTodayWhy => 'आप आगे का समय ले सकते हैं।';
+
+  @override
+  String doctorsShowAll(int n) {
+    return 'सभी $n दिखाएँ';
+  }
+
+  @override
+  String get doctorsSave => 'डॉक्टर को सहेजें';
+
+  @override
+  String get doctorsUnsave => 'सहेजे हुए। हटाने के लिए दबाएँ';
+
+  @override
+  String get doctorsSaved => 'सहेजा गया';
+
+  @override
+  String get doctorsRemoved => 'सहेजे हुए से हटाया गया';
+
+  @override
+  String get doctorsPatientsRated => 'मरीज़ों की रेटिंग';
+
+  @override
+  String doctorsYears(int n) {
+    return 'साल';
+  }
+
+  @override
+  String get doctorsInClinic => 'क्लिनिक में';
+
+  @override
+  String doctorsMinutes(int n) {
+    return '$n मिनट';
+  }
+
+  @override
+  String doctorsRegistered(String number) {
+    return 'पंजीकृत, $number';
+  }
+
+  @override
+  String doctorsChecked(String day) {
+    return '$day को जाँचा गया';
+  }
+
+  @override
+  String get doctorsNotVerifiedWhy => 'काउंसिल की पुष्टि के बाद बुकिंग खुलेगी।';
+
+  @override
+  String get doctorsAbout => 'परिचय और पढ़ाई';
+
+  @override
+  String get doctorsDegree => 'डिग्री';
+
+  @override
+  String get doctorsCollege => 'कॉलेज';
+
+  @override
+  String get doctorsCouncil => 'काउंसिल';
+
+  @override
+  String get doctorsHpr => 'HPR ID';
+
+  @override
+  String get doctorsFocus => 'खास काम';
+
+  @override
+  String get doctorsSpeaks => 'भाषाएँ';
+
+  @override
+  String get doctorsBook => 'मुलाकात बुक करें';
+
+  @override
+  String get doctorsNotOpen => 'बुकिंग अभी बंद है';
+
+  @override
+  String doctorsMessage(String name) {
+    return '$name को संदेश भेजें';
+  }
+
+  @override
+  String get doctorsMain => 'मुख्य डॉक्टर';
+
+  @override
+  String get doctorsMainWhy => 'रेफ़रल और साझा रिकॉर्ड के लिए।';
+
+  @override
+  String get doctorsMainSearch => 'नाम या विशेषता';
+
+  @override
+  String get doctorsPickFirst => 'पहले डॉक्टर चुनें';
+
+  @override
+  String doctorsChoose(String name) {
+    return '$name को चुनें';
+  }
+
+  @override
+  String doctorsChosen(String name) {
+    return '$name आपके मुख्य डॉक्टर हैं। कुछ साझा नहीं हुआ';
+  }
+
+  @override
+  String get doctorsShorter => 'छोटा नाम लिखकर देखें।';
+
+  @override
+  String get doctorsClearSearch => 'खोज हटाएँ';
+
+  @override
+  String doctorsReplyBy(String when) {
+    return '$when तक जवाब देने की कोशिश';
+  }
+
+  @override
+  String doctorsAnswers(String days, String from, String to) {
+    return 'जवाब का समय: $days, $from से $to।';
+  }
+
+  @override
+  String get doctorsEveryDay => 'हर दिन';
+
+  @override
+  String doctorsDaysTo(String first, String last) {
+    return '$first से $last';
+  }
+
+  @override
+  String get doctorsUrgent => 'तुरंत वीडियो बुक करें';
+
+  @override
+  String get doctorsBookVideo => 'वीडियो मुलाकात बुक करें';
+
+  @override
+  String get doctorsBackToCall => 'कॉल पर वापस';
+
+  @override
+  String get doctorsNoMessages => 'अभी कोई संदेश नहीं';
+
+  @override
+  String get doctorsYou => 'आप';
+
+  @override
+  String get doctorsSending => 'भेज रहे हैं…';
+
+  @override
+  String get doctorsSent => 'भेजा गया';
+
+  @override
+  String get doctorsRead => 'पढ़ा गया';
+
+  @override
+  String get doctorsNotSent => 'नहीं भेजा गया';
+
+  @override
+  String get doctorsNotConfirmed => 'भेजने की पुष्टि नहीं हुई';
+
+  @override
+  String get doctorsRemove => 'हटाएँ';
+
+  @override
+  String get doctorsStillOffline => 'अभी भी ऑफ़लाइन। संदेश यहीं रखा है';
+
+  @override
+  String get doctorsDoNotWait => 'सीने में दर्द, साँस की तकलीफ़, बहुत खून? इंतज़ार न करें।';
+
+  @override
+  String get doctorsOpenSos => 'SOS खोलें';
+
+  @override
+  String get doctorsYourMessage => 'आपका संदेश';
+
+  @override
+  String get doctorsSend => 'भेजें';
+
+  @override
+  String get doctorsAddFile => 'फ़ोटो, रिकॉर्ड या PDF जोड़ें';
+
+  @override
+  String get doctorsSendFile => 'फ़ाइल भेजें';
+
+  @override
+  String doctorsSendFileWhy(String name) {
+    return 'फ़ोटो या PDF तुरंत $name के पास जाती है। और कुछ साझा नहीं होता।';
+  }
+
+  @override
+  String get doctorsPhoto => 'फ़ोटो';
+
+  @override
+  String get doctorsRecord => 'रिकॉर्ड';
+
+  @override
+  String get doctorsPdf => 'PDF';
+
+  @override
+  String doctorsSayPhoto(String size) {
+    return 'फ़ोटो, JPG या PNG, $size तक';
+  }
+
+  @override
+  String doctorsSayPdf(int pages, String size) {
+    return 'PDF, $pages पन्ने और $size तक';
+  }
+
+  @override
+  String get doctorsViewOnly => 'सिर्फ़ देखना';
+
+  @override
+  String doctorsTooBig(String size) {
+    return 'बहुत बड़ी है। सीमा $size है।';
+  }
+
+  @override
+  String doctorsTooLong(int pages) {
+    return 'बहुत लंबी है। सीमा $pages पन्ने है।';
+  }
+
+  @override
+  String get doctorsWrongType => 'सिर्फ़ JPG, PNG या PDF।';
+
+  @override
+  String doctorsSendRecordWhy(String name) {
+    return '$name इसे सिर्फ़ देख सकते हैं, डाउनलोड नहीं।';
+  }
+
+  @override
+  String get doctorsOpenFor => 'कब तक खुला';
+
+  @override
+  String doctorsHours(int n) {
+    return '$n घंटे';
+  }
+
+  @override
+  String doctorsDaysOpen(int n) {
+    return '$n दिन';
+  }
+
+  @override
+  String doctorsOpenUntil(String when) {
+    return '$when तक खुला। आप इसे पहले बंद नहीं कर सकते।';
+  }
+
+  @override
+  String doctorsSendThis(String title) {
+    return '$title भेजें';
+  }
+
+  @override
+  String doctorsSendTo(String name) {
+    return '$name को भेजें';
+  }
+
+  @override
+  String doctorsSayWayTo(String title, String name) {
+    return '$title आपसे $name को जाएगी। अभी कुछ नहीं भेजा गया।';
+  }
+
+  @override
+  String get doctorsPickRecord => 'रिकॉर्ड चुनें';
+
+  @override
+  String get doctorsNoRecords => 'अभी कोई रिकॉर्ड नहीं';
+
+  @override
+  String get doctorsRecordOver => 'अब खुला नहीं';
+
+  @override
+  String get doctorsNoChatWhy => 'काउंसिल की पुष्टि के बाद आप लिख सकते हैं।';
+
+  @override
+  String doctorsRecordOpen(String when) {
+    return '$when तक सिर्फ़ देखना';
+  }
+
+  @override
+  String doctorsWeekday(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'monday': 'सोम',
+      'tuesday': 'मंगल',
+      'wednesday': 'बुध',
+      'thursday': 'गुरु',
+      'friday': 'शुक्र',
+      'saturday': 'शनि',
+      'sunday': 'रवि',
+      'other': '$day',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String doctorsLanguageName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'en': 'अंग्रेज़ी',
+      'hi': 'हिन्दी',
+      'kn': 'कन्नड़',
+      'ta': 'तमिल',
+      'te': 'तेलुगु',
+      'gu': 'गुजराती',
+      'ml': 'मलयालम',
+      'mr': 'मराठी',
+      'bn': 'बांग्ला',
+      'pa': 'पंजाबी',
+      'ur': 'उर्दू',
+      'or': 'ओड़िया',
+      'as': 'असमिया',
+      'other': '$code',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get homeMorning => 'सुप्रभात';
 
   @override
@@ -664,5 +1234,89 @@ class AppWordsHi extends AppWords {
       'other': '$part',
     });
     return '$_temp0';
+  }
+
+  @override
+  String specialityShort(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'general_medicine': 'सामान्य',
+      'dentistry': 'दाँत',
+      'dermatology': 'त्वचा',
+      'pediatrics': 'बच्चे',
+      'cardiology': 'दिल',
+      'orthopedics': 'हड्डियाँ',
+      'ent': 'कान, नाक, गला',
+      'ophthalmology': 'आँखें',
+      'psychiatry': 'मन',
+      'gastroenterology': 'पेट',
+      'pulmonology': 'फेफड़े',
+      'neurology': 'दिमाग',
+      'endocrinology': 'शुगर',
+      'nutrition': 'डाइट',
+      'physiotherapy': 'मांसपेशियाँ',
+      'general_surgery': 'ऑपरेशन',
+      'nephrology': 'गुर्दे',
+      'allergy': 'एलर्जी',
+      'rheumatology': 'गठिया',
+      'hepatology': 'लिवर',
+      'oncology': 'कैंसर',
+      'hematology': 'खून',
+      'immunology': 'इम्यूनिटी',
+      'radiology': 'स्कैन',
+      'pathology': 'लैब जाँच',
+      'anaesthesiology': 'बेहोशी',
+      'vascular': 'खून की नसें',
+      'neurosurgery': 'दिमाग की सर्जरी',
+      'speech_therapy': 'बोली',
+      'geriatrics': 'बुज़ुर्ग',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String specialityDoctor(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'general_medicine': 'सामान्य डॉक्टर',
+      'dentistry': 'दाँतों के डॉक्टर',
+      'dermatology': 'त्वचा रोग विशेषज्ञ',
+      'pediatrics': 'बच्चों के डॉक्टर',
+      'cardiology': 'हृदय रोग विशेषज्ञ',
+      'orthopedics': 'हड्डी रोग विशेषज्ञ',
+      'ent': 'कान, नाक, गला विशेषज्ञ',
+      'ophthalmology': 'आँखों के डॉक्टर',
+      'psychiatry': 'मनोचिकित्सक',
+      'gastroenterology': 'पेट रोग विशेषज्ञ',
+      'pulmonology': 'फेफड़ा रोग विशेषज्ञ',
+      'neurology': 'न्यूरोलॉजिस्ट',
+      'endocrinology': 'शुगर और हार्मोन विशेषज्ञ',
+      'nutrition': 'पोषण विशेषज्ञ',
+      'physiotherapy': 'फिजियोथेरेपिस्ट',
+      'general_surgery': 'सामान्य सर्जन',
+      'nephrology': 'गुर्दा रोग विशेषज्ञ',
+      'allergy': 'एलर्जी विशेषज्ञ',
+      'rheumatology': 'गठिया रोग विशेषज्ञ',
+      'hepatology': 'लिवर रोग विशेषज्ञ',
+      'oncology': 'कैंसर रोग विशेषज्ञ',
+      'hematology': 'रक्त रोग विशेषज्ञ',
+      'immunology': 'इम्यूनिटी विशेषज्ञ',
+      'radiology': 'रेडियोलॉजिस्ट',
+      'pathology': 'पैथोलॉजिस्ट',
+      'anaesthesiology': 'बेहोशी के डॉक्टर',
+      'vascular': 'खून की नसों के सर्जन',
+      'neurosurgery': 'न्यूरोसर्जन',
+      'speech_therapy': 'स्पीच थेरेपिस्ट',
+      'geriatrics': 'बुज़ुर्गों के डॉक्टर',
+      'other': '$id',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get doctorNotVerified => 'अभी सत्यापित नहीं';
+
+  @override
+  String doctorAway(String km) {
+    return '$km किमी दूर';
   }
 }
