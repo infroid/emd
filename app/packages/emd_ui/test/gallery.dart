@@ -504,6 +504,17 @@ class _RingsPage extends StatelessWidget {
         },
       ),
       EmdUnder('2 of 3 taken', onPressed: _nothing),
+      EmdDial.gauge(
+        124,
+        min: 80,
+        max: 160,
+        lo: 90,
+        hi: 130,
+        size: 236,
+        label: 'Blood pressure, 124/79',
+        children: [DiscNumber('124/79'), DiscSmall('mmHg')],
+      ),
+      Gap.group(),
       EmdRings([
         RingItem('Metformin', sub: '9 PM', obj: Obj.pillbottle, onPressed: _nothing),
         RingItem('Glucose', number: '118', unit: 'mg/dL', tone: RingPart.watch, onPressed: _nothing),

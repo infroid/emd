@@ -91,7 +91,6 @@
       }
     }
   },
-  "notMeasuredYet": "Not yet",
   "visitHow": "{kind, select, video{video} voice{by phone} inPerson{in clinic} chat{chat} other{{kind}}}",
   "@visitHow": {
     "placeholders": {
@@ -480,5 +479,147 @@
     }
   },
   "switchRecordMissing": "No approval record found.",
-  "switchDo": "Switch to this"
+  "switchDo": "Switch to this",
+  "notMeasured": "Not measured",
+  "notTested": "Not tested",
+  "notAnswered": "Not answered",
+  "monthsOld": "{n} months ago",
+  "@monthsOld": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hourShort": "h",
+  "minuteShort": "min",
+  "hours": "hours",
+  "targetBelow": "below {n}",
+  "@targetBelow": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "targetBetween": "{low} to {high}",
+  "@targetBetween": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "targetFrom": "{n} or more",
+  "@targetFrom": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "targetUpTo": "up to {n}",
+  "@targetUpTo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "targetBy": "{goal} by {day}",
+  "@targetBy": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "targetFasting": "fasting",
+  "targetAtRest": "at rest",
+  "logWhich": "What did you measure?",
+  "logOther": "Something else",
+  "logSave": "Save",
+  "logSaved": "{name} saved",
+  "@logSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logLast": "Last {value}",
+  "@logLast": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "logReading": "Reading in {unit}",
+  "@logReading": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "logAtRest": "Reading at rest in {unit}",
+  "@logAtRest": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "logToday": "Total today in {unit}",
+  "@logToday": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "logTop": "Top number",
+  "logBottom": "Bottom number",
+  "logHours": "Hours",
+  "logMinutes": "Minutes",
+  "logAt": "Measured at",
+  "logWhen": "{name}, when?",
+  "@logWhen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logReplaces": "Replaces today''s {value}",
+  "@logReplaces": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "logFault": "{fault, select, missing{Enter a number} unlikely{Check this number} notLower{Must be the lower one} other{{fault}}}",
+  "@logFault": {
+    "placeholders": {
+      "fault": {
+        "type": "String"
+      }
+    }
+  },
+  "measureUnit": "{unit, select, steps{steps} glasses{glasses} other{{unit}}}",
+  "@measureUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }
