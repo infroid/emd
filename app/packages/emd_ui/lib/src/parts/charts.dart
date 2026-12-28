@@ -230,7 +230,9 @@ class _TrendPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     if (series.isEmpty) return;
-    final least = series.reduce(math.min), most = series.reduce(math.max);
+    // the near edge of the target shows also when every value lies outside it
+    final least = math.min(series.reduce(math.min), hi ?? double.infinity),
+        most = math.max(series.reduce(math.max), lo ?? double.negativeInfinity);
     final pad = (most == least ? 1 : most - least) * .4;
     double y(double v) => 4 + (1 - _share(v, least - pad, most + pad)) * (size.height - 8);
     double x(int i) => series.length < 2 ? size.width : i / (series.length - 1) * size.width;
