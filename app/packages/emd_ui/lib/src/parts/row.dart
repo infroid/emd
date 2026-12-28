@@ -72,12 +72,13 @@ class EmdRow extends StatelessWidget {
 
   /// A switch, a stepper, a status, a small dial, a line or a leaf on the right.
   final Widget? end;
+
   final VoidCallback? onPressed;
 
   /// It does something at once instead of opening a page.
   final bool acts;
 
-  /// Whether it ends in an arrow, where that is not plain from [onPressed]: in a slab that is one button as a whole.
+  /// Whether it ends in an arrow, where that is not plain from [onPressed]: in a slab that is one button as a whole, or beside an [end] that only shows something.
   final bool? opens;
 
   /// Takes something away.

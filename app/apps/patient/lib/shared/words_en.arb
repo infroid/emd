@@ -723,5 +723,153 @@
   "adultsMedicines": "Medicines",
   "visitCancelled": "Cancelled",
   "visitMissed": "Did not happen",
-  "visitNoTime": "chat, no fixed time"
+  "visitNoTime": "chat, no fixed time",
+  "consentYou": "You",
+  "consentNothingYet": "Nothing shared yet",
+  "consentNotVerified": "Not verified",
+  "consentKind": "{kind, select, opConsultation{Clinic visit} diagnosticReport{Test report} prescription{Prescription} dischargeSummary{Discharge summary} immunization{Vaccination} invoice{Bill} wellness{Wellness record} other{Health document}}",
+  "@consentKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "consentParty": "{kind, select, doctor{Doctor} hospital{Hospital or lab} insurer{Insurer} other{App}}",
+  "@consentParty": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "consentPurpose": "{purpose, select, careManagement{Care Management} breakTheGlass{Break the Glass} publicHealth{Public Health} healthcarePayment{Healthcare Payment} diseaseResearch{Disease Research} other{Self Requested}}",
+  "@consentPurpose": {
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      }
+    }
+  },
+  "consentWhy": "{purpose, select, careManagement{For your ongoing care} breakTheGlass{For emergency treatment} publicHealth{For public health reporting} healthcarePayment{For your insurance claim} diseaseResearch{For medical research} other{At your own request}}",
+  "@consentWhy": {
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      }
+    }
+  },
+  "consentAsksFor": "{who} asks to see {n, plural, =1{1 kind} other{{n} kinds}} of record",
+  "@consentAsksFor": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consentCanSee": "{who} can see {n, plural, =1{1 kind} other{{n} kinds}} of record",
+  "@consentCanSee": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consentCanSeeFacts": "{who} can see your emergency facts",
+  "@consentCanSeeFacts": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "consentViewDated": "View only, dated {dates}",
+  "@consentViewDated": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "consentDates": "{from} to {to}",
+  "@consentDates": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "consentUnit": "{unit, select, hour{{n, plural, =1{hour} other{hours}}} month{{n, plural, =1{month} other{months}}} year{{n, plural, =1{year} other{years}}} other{{n, plural, =1{day} other{days}}}}",
+  "@consentUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consentLeft": "left",
+  "consentIfYes": "if you approve",
+  "consentSayLeft": "{time} left, then access ends by itself",
+  "@consentSayLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consentSayIfYes": "{time} if you approve, then access ends by itself",
+  "@consentSayIfYes": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consentSayAsks": "{who} asks to see your records. Nothing is shared yet.",
+  "@consentSayAsks": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "consentSaySees": "Your records are open to {who}",
+  "@consentSaySees": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "consentDoctorChecked": "Verified with NMC, {day}",
+  "@consentDoctorChecked": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "consentPlaceChecked": "Verified in the ABDM facility registry",
+  "consentNotChecked": "No official register confirms who this is.",
+  "consentGone": "This consent is no longer available",
+  "emergencyFact": "{fact, select, bloodGroup{Blood group} allergies{Allergies} currentMedicines{Current medicines} activeConditions{Active conditions} other{Emergency summary}}",
+  "@emergencyFact": {
+    "placeholders": {
+      "fact": {
+        "type": "String"
+      }
+    }
+  }
 }

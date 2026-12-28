@@ -1,0 +1,16 @@
+{
+  "privacyArtefactBack": "Go back",
+  "privacyArtefactLogged": "Every view logged",
+  "privacyArtefactStop": "Stop any time",
+  "privacyArtefactSigned": "Signed",
+  "privacyArtefactUnsigned": "Not signed yet",
+  "privacyArtefactDevelopers": "For developers",
+  "privacyArtefactRaw": "Raw record",
+  "privacyArtefactFrom": "FHIR R4, from the ABDM consent manager",
+  "privacyArtefactCopy": "Copy",
+  "privacyArtefactDownload": "Download",
+  "privacyArtefactCopied": "Raw record copied",
+  "privacyArtefactNotCopied": "Could not copy. Select the text instead",
+  "privacyArtefactVerify": "Verify it with the HIE-CM public key.",
+  "privacyArtefactNoSignature": "Unsigned. The signature is added when you approve."
+}
