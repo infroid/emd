@@ -47,7 +47,7 @@ class _PharmacyCheckoutScreenState extends ConsumerState<PharmacyCheckoutScreen>
   }
 
   void _leaveIfPlaced(Checkout now) {
-    if (now is! Placed) return;
+    if (now is! Placed || !(ModalRoute.isCurrentOf(context) ?? true)) return;
     _keeper.seen();
     context.swap('orderDone', {'id': now.order.id});
   }

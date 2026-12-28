@@ -214,7 +214,7 @@ class CheckoutKeeper extends Notifier<Checkout> {
   /// A new attempt has its own page to approve it.
   void _answered(Basket basket, Order order) {
     _judge(basket, order);
-    if (state is Paying) openPayPage(order);
+    if (ref.mounted && state is Paying) openPayPage(order);
   }
 
   void openPayPage(Order order) {

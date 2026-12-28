@@ -46,7 +46,7 @@ extension PaymentPicture on PaymentMethod {
   };
 
   EmdIcon get icon => switch (this) {
-    PaymentMethod.upi => EmdIcons.phone,
+    PaymentMethod.upi => EmdIcons.upi,
     PaymentMethod.card => EmdIcons.creditCard,
     PaymentMethod.netbanking => EmdIcons.bank,
     PaymentMethod.cash => EmdIcons.cash,
@@ -71,7 +71,7 @@ class PayWayKeys extends StatelessWidget {
         say: '${context.payWay(way)}, ${context.payWayHow(way)}',
         onPressed: onChanged == null ? null : () => onChanged!(way),
       ),
-  ], columns: ways.length < 3 ? 3 : ways.length);
+  ], columns: ways.length < 4 ? 3 : 4);
 }
 
 /// While a UPI app or a bank answers. Put it alone on the page and ask the server again and again meanwhile.

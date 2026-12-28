@@ -17,26 +17,27 @@ class PayWaitPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => switch (now) {
     Paying(:final basket, :final order) => _Paying(basket!, order),
-    Sending(:final basket, :final again) => PopScope(canPop: false, child: _Sending(basket, again: again)),
-    _ => const PopScope(canPop: false, child: _Sending(null)),
+    Sending(:final basket, :final again) => PopScope(canPop: false, child: _Sending(basket!, again: again)),
+    Placed(:final order) => _Placed(order),
+    _ => const SizedBox.shrink(),
   };
 }
 
 class _Sending extends StatelessWidget {
-  const _Sending(this.basket, {this.again = false});
-  final Basket? basket;
+  const _Sending(this.basket, {required this.again});
+  final Basket basket;
   final bool again;
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, order = basket;
+    final w = context.words, amount = context.say.money(basket.bill.totalPaise);
     return EmdPage(
       head: EmdHead(w.pharmacyPayment),
       children: [
         EmdMoment(
           again ? w.payWaiting : w.pharmacyPlacing,
           obj: Obj.bag,
-          words: order == null ? null : w.payStay(context.say.money(order.bill.totalPaise), order.offer.pharmacy.name),
+          words: w.payStay(amount, basket.offer.pharmacy.name),
           children: [EmdWait(w.pharmacyOneMoment, center: true)],
         ),
       ],
@@ -67,6 +68,32 @@ class _Paying extends ConsumerWidget {
           silent: heard.hasError,
           onCheck: () => ref.invalidate(live),
           onOpen: page == null ? null : () => keeper.openPayPage(latest),
+        ),
+      ],
+    );
+  }
+}
+
+/// The page of the order opens over this. Seen only by who finds the way back here.
+class _Placed extends StatelessWidget {
+  const _Placed(this.order);
+  final Order order;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words;
+    return EmdPage(
+      head: EmdHead(w.pharmacyPayment, leading: const BackKey()),
+      children: [
+        EmdMoment(
+          w.pharmacyPlaced,
+          obj: Obj.bag,
+          children: [
+            EmdButton.secondary(
+              w.pharmacyTrack,
+              onPressed: () => context.swap('orderTrack', {'id': order.id, 'fresh': 'true'}),
+            ),
+          ],
         ),
       ],
     );
