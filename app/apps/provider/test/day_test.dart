@@ -1,0 +1,82 @@
+import 'package:emd_data/emd_data.dart';
+import 'package:emd_provider/app/app.dart';
+import 'package:emd_test/emd_test.dart';
+import 'package:flutter/widgets.dart';
+
+void main() {
+  setUpAll(loadLetters);
+
+  Future<FollowUps> replies(Phone phone) => phone.memory.read(followUpsProvider.future);
+  double top(WidgetTester tester, String name) => tester.getTopLeft(find.textContaining(name).first).dy;
+
+  testWidgets('a possible red flag stays on top until it is called and marked as done', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
+    expect(top(tester, 'Arjun Mehta'), lessThan(top(tester, 'Bukhar')));
+    expect(find.text('Possible red flag'), findsOneWidget);
+    expect(find.text('Mark as done'), findsNothing);
+
+    await phone.press('Call Arjun');
+    expect((await replies(phone)).replies.first.calledAt, isNotNull);
+    expect(find.text('Arjun Mehta, 34'), findsOneWidget, reason: 'a call does not close it');
+
+    await tester.pump(const Duration(seconds: 1));
+    await phone.press('Mark as done');
+    expect(find.text('Arjun Mehta, 34'), findsNothing);
+    expect(find.text('Sunita Deshmukh, 52'), findsOneWidget);
+  });
+
+  testWidgets('a double tap on the call does not close the reply', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
+    await phone.press('Call Arjun');
+    await phone.press('Mark as done');
+    expect((await replies(phone)).replies.first.doneAt, isNull);
+  });
+
+  testWidgets('an offered visit does not close a red flag, and is offered once', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
+    await tester.drag(find.text('Fever'), const Offset(0, -260));
+    await phone.wait();
+    await phone.press('Offer a visit today');
+    expect(find.textContaining('no answer yet'), findsOneWidget);
+    expect(find.text('Offer a visit today'), findsNothing);
+    expect(find.text('Mark as done'), findsNothing);
+  });
+
+  testWidgets('without a connection nothing is done, and the page says so', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
+    await phone.press(RegExp('^Routine'));
+    await phone.press(RegExp('^Refill requests'));
+    await phone.press(RegExp('Telmisartan 40 mg'));
+    phone.server.switches.offline = true;
+    await phone.press('Approve refill');
+    expect(find.text('You are offline'), findsWidgets);
+    expect(find.text('Refill approved'), findsNothing);
+    phone.server.switches.offline = false;
+    await phone.press('Approve refill');
+    expect(find.text('Refill approved'), findsOneWidget);
+    expect((await replies(phone)).refillRequests.where((r) => r.approvedAt != null).single.medicine, 'Telmisartan');
+  });
+
+  testWidgets('a walk-in needs a name, and then has a time', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp());
+    await phone.press('Add a walk-in');
+    await phone.press('Add to the queue');
+    expect(find.text('Enter a name'), findsOneWidget);
+    expect((await phone.memory.read(clinicDayProvider.future)).queue, hasLength(5));
+
+    await tester.enterText(find.byType(EditableText).first, 'Asha Rao');
+    await phone.press('Add to the queue');
+    expect((await phone.memory.read(clinicDayProvider.future)).queue.last.name, 'Asha Rao');
+    expect(find.text('Asha Rao is in the queue for 2:15 PM'), findsOneWidget);
+  });
+
+  testWidgets('who is not here yet cannot be taken next, and an open fee shows', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp());
+    expect(find.textContaining('fee due', findRichText: true), findsOneWidget);
+    await tester.drag(find.text('Start the visit'), const Offset(0, -500));
+    await phone.wait();
+    await phone.press(RegExp('^Rohit Joshi'));
+    expect(find.text('Not here yet'), findsOneWidget);
+    expect(find.text('Take next'), findsNothing);
+  });
+}

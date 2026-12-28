@@ -1,0 +1,118 @@
+import 'package:emd_data/emd_data.dart';
+import 'package:emd_frame/emd_frame.dart';
+import 'package:emd_ui/emd_ui.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../app/words.dart';
+import '../../../shared/busy.dart';
+import '../../../shared/patient_words.dart';
+import '../day_controller.dart';
+
+/// What can wait: who is on track, and refills to approve.
+class RoutineList extends StatelessWidget {
+  const RoutineList(this.all, {super.key});
+  final FollowUps all;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words, refills = all.openRefills;
+    if (all.onTrackNow == 0 && refills.isEmpty) return EmdEmpty(w.dayNoRoutine, obj: Obj.chat);
+    return EmdSlab(
+      children: [
+        for (final group in all.unread)
+          EmdRow(
+            w.dayOnTrack,
+            obj: Obj.smile,
+            sub: w.dayAsPlanned,
+            value: '${group.count}',
+            onPressed: () => context.sheet<void>((_) => _OnTrackSheet(group)),
+          ),
+        if (refills.isNotEmpty)
+          EmdRow(
+            w.dayRefills,
+            obj: Obj.pillbottle,
+            sub: refills.map((r) => r.medicine).join(', '),
+            value: '${refills.length}',
+            onPressed: () => context.sheet<void>((_) => _RefillsSheet(refills)),
+          ),
+      ],
+    );
+  }
+}
+
+class _OnTrackSheet extends ConsumerStatefulWidget {
+  const _OnTrackSheet(this.group);
+  final OnTrackGroup group;
+
+  @override
+  ConsumerState<_OnTrackSheet> createState() => _OnTrackSheetState();
+}
+
+class _OnTrackSheetState extends ConsumerState<_OnTrackSheet> with Busy {
+  Future<void> _read() async {
+    if (!await attempt(() => ref.read(clinicRepository).readOnTrack(widget.group)) || !mounted) return;
+    context.toast(context.words.dayMarkedRead(widget.group.count));
+    context.closeSheet<void>();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words;
+    return EmdSheet(
+      title: w.dayOnTrackMany(widget.group.count),
+      sub: w.dayOnTrackNote,
+      foot: [
+        EmdButton(w.dayReadAll, onPressed: busy ? null : _read),
+        EmdButton.quiet(w.notYet, onPressed: context.closeSheet<void>),
+      ],
+    );
+  }
+}
+
+class _RefillsSheet extends ConsumerStatefulWidget {
+  const _RefillsSheet(this.refills);
+  final List<ClinicRefillRequest> refills;
+
+  @override
+  ConsumerState<_RefillsSheet> createState() => _RefillsSheetState();
+}
+
+/// Nothing is picked at first: the doctor looks at each dose before it is approved.
+class _RefillsSheetState extends ConsumerState<_RefillsSheet> with Busy {
+  final _picked = <String>{};
+
+  Future<void> _approve() async {
+    if (!await attempt(() => ref.read(clinicRepository).approveRefills([..._picked])) || !mounted) return;
+    context.toast(context.words.dayApproved(_picked.length));
+    context.closeSheet<void>();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words;
+    return EmdSheet(
+      title: w.dayRefills,
+      sub: w.dayRefillsNote,
+      foot: [EmdButton(w.dayApprove(_picked.length), onPressed: busy || _picked.isEmpty ? null : _approve)],
+      children: [
+        EmdSlab(
+          label: w.dayRefills,
+          children: [
+            for (final r in widget.refills)
+              EmdRow(
+                '${r.medicine} ${r.strength}',
+                lead: PatientFace(r.name),
+                sub: r.lastVisitOn == null
+                    ? w.dayRefillNoVisit(r.name)
+                    : w.dayRefillOf(r.name, context.say.date(r.lastVisitOn!)),
+                many: true,
+                picked: _picked.contains(r.id),
+                onPressed: () => setState(() => _picked.contains(r.id) ? _picked.remove(r.id) : _picked.add(r.id)),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
