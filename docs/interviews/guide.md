@@ -7,6 +7,7 @@
 - **How:** 30 minutes, in person or on a call. Notes on paper, no recording.
 - **After each one:** fill a column in [answer-sheet.xlsx](answer-sheet.xlsx) the same day. Its Result tab counts the answers.
 - **Invites:** [invite.md](invite.md)
+- **Trying the app:** 3 of the 8 doctors try it right after the talk, never before: [app-test.md](app-test.md)
 
 Numbers marked 🟡 are assumed.
 

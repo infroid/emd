@@ -7,6 +7,7 @@ _Updated 28 Dec 2026_
 - **Decisions:** 22 (one PRD), 23 (the look) and 26 (no WhatsApp) are decided. The rest wait for a yes: [decisions.md](decisions.md).
 - **Design:** soft neumorphic, 106 screens in `mockup/neu` (pull requests 9 and 10). Pull request 11 deletes the older looks. After a design change, retake the plan's pictures with `docs/plan/img/app-shots.mjs` and read the captions again.
 - **Unconfirmed:** solo clinic as the first customer, Hindi and English first, every price and target.
-- **Not started:** doctor interviews ([kit](interviews/guide.md)), [lawyer](reviews/lawyer-brief.md) and [clinician](reviews/clinician-brief.md) reviews. Hospital running cost is not modelled.
+- **Not started:** doctor interviews ([kit](interviews/guide.md)), the app test with 5 patients and 3 doctors ([kit](interviews/app-test.md)), [lawyer](reviews/lawyer-brief.md) and [clinician](reviews/clinician-brief.md) reviews. Hospital running cost is not modelled.
 - **Facts:** checked on 25 and 28 Dec 2026, each with its source, in [plan/sources.html](plan/sources.html).
+- **Readability:** soft edges of buttons are very faint (1.27 to 1), and 72 discs look like buttons and do nothing. Fixes are agreed, not built yet: [app-readability.md](findings/app-readability.md).
 - **Next:** approve or change decisions 16 and 17, then 5 doctor interviews, then the tracker on real phones.

@@ -87,3 +87,51 @@ I will share a one-page summary once I have spoken to all the clinics.
 Regards,
 [your full name]
 ```
+
+## 6. To a patient who tries the app
+
+Leave out the line about the thank-you if there is none. The Hindi text is a draft: no Hindi speaker has checked it yet.
+
+```text
+Hello [name],
+
+I am making a phone app that helps people with their medicines, readings and doctor visits. I want to see whether it is easy to use.
+
+May I kindly request 45 minutes of your time, at your home or wherever it suits you? You will try a few small things on my phone. I am testing the app, not you. Please let me know if either of these suits you:
+1. [day, date, time]
+2. [day, date, time]
+
+Please keep your reading glasses with you, if you use them. Everything in the app is made up. I will not ask about your health, and you can stop at any time.
+[There is a small thank-you of ₹[amount], the same for everyone.]
+
+Regards,
+[your full name]
+```
+
+```text
+नमस्ते [name] जी,
+
+दवाइयों, शुगर और बीपी की रीडिंग, और डॉक्टर से मिलने में मदद के लिए मोबाइल का एक ऐप बन रहा है। मुझे देखना है कि इसे चलाना आसान है या नहीं।
+
+क्या आपसे 45 मिनट मिल सकते हैं, आपके घर पर या जहाँ आपको ठीक लगे? मेरे फ़ोन पर कुछ छोटे-छोटे काम करके देखने हैं। परीक्षा ऐप की है, आपकी नहीं। कृपया बताएँ कि इनमें से कौन सा समय ठीक रहेगा:
+1. [दिन, तारीख, समय]
+2. [दिन, तारीख, समय]
+
+पढ़ने का चश्मा हो तो साथ रखिए। ऐप में सब कुछ बनावटी है। आपकी सेहत के बारे में कुछ नहीं पूछा जाएगा, और आप कभी भी रुक सकते हैं।
+[धन्यवाद के तौर पर ₹[amount] हैं, सबके लिए एक जैसे।]
+
+सादर,
+[your full name]
+```
+
+## 7. To a doctor who also tries the app
+
+Send invite 2 or 3 with this in place of the paragraph that asks for 30 minutes. Do not say what the app does, because that would bend the answers in the interview.
+
+```text
+May I kindly request 60 minutes of your time at your clinic? We talk for 30 minutes. After that, you try an early version on my phone for 30 minutes. All patients in it are made up. If you have a helper, kindly ask them to join for the last 5 minutes. Please let me know if either of these suits you:
+```
+
+```text
+क्या आपके क्लिनिक पर 60 मिनट मिल सकते हैं? पहले 30 मिनट बातचीत, फिर 30 मिनट मेरे फ़ोन पर सॉफ़्टवेयर का शुरुआती रूप चलाकर देखना। उसमें सभी मरीज़ बनावटी हैं। अगर कोई हेल्पर हैं, तो कृपया उन्हें आखिरी 5 मिनट के लिए बुला लें। कृपया बताएँ कि इनमें से कौन सा समय ठीक रहेगा:
+```
