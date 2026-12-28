@@ -4016,7 +4016,7 @@ abstract class AppWords {
   /// No description provided for @entryWhich.
   ///
   /// In en, this message translates to:
-  /// **'Where do you work now?'**
+  /// **'Pick your workplace'**
   String get entryWhich;
 
   /// No description provided for @entryShared.

@@ -22,7 +22,7 @@
   "entrySendAgain": "नया कोड भेजें",
   "entryNewCode": "नया कोड भेजा जा रहा है",
   "entrySampleCode": "कोई ईमेल नहीं भेजा जाता। नमूना कोड {code} है।",
-  "entryWhich": "अभी आप कहाँ काम कर रहे हैं?",
+  "entryWhich": "काम की जगह चुनें",
   "entryShared": "साझा कंप्यूटर",
   "entrySharedWhat": "हर व्यक्ति का 4 अंकों का PIN",
   "entryLockedScreen": "स्क्रीन लॉक है",

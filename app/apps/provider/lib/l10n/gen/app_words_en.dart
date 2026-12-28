@@ -2610,7 +2610,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get entryWhich => 'Where do you work now?';
+  String get entryWhich => 'Pick your workplace';
 
   @override
   String get entryShared => 'Shared computer';
