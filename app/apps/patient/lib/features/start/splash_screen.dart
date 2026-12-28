@@ -1,12 +1,13 @@
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import 'widgets/sign_in_sheet.dart';
 
-/// What the app is for, and the two ways in: a new account, or the one the person has.
-class SplashScreen extends StatelessWidget {
+/// What the app is for, in the language the person picks right here, and the two ways in: a new account, or the one they have.
+class SplashScreen extends ConsumerWidget {
   const SplashScreen({super.key});
 
   Future<void> _signIn(BuildContext context, {required bool known}) async {
@@ -15,10 +16,25 @@ class SplashScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words;
     return EmdPage(
-      head: const SizedBox(),
+      head: Padding(
+        padding: EdgeInsets.fromLTRB(context.side, 12, context.side, 0),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 260),
+            child: EmdSeg(
+              label: w.startLanguage,
+              options: const [('en', 'English'), ('hi', 'हिन्दी')],
+              langs: const ['en', 'hi'],
+              chosen: Localizations.localeOf(context).languageCode,
+              onChanged: ref.read(languageProvider.notifier).set,
+            ),
+          ),
+        ),
+      ),
       foot: EmdFoot(
         children: [
           EmdButton(w.startCreate, onPressed: () => _signIn(context, known: false)),

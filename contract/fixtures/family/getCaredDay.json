@@ -1,0 +1,69 @@
+{
+  "person": {
+    "id": "cared-raj",
+    "name": "Raj Patel",
+    "phone": "+910000000014",
+    "items": [
+      "doses",
+      "missed_dose",
+      "visits",
+      "low_stock",
+      "readings",
+      "sos"
+    ],
+    "endsAt": "2027-06-01T18:29:00Z",
+    "madeAt": "2026-06-12T07:20:00Z",
+    "dosesDue": 4,
+    "dosesTaken": 2,
+    "dosesMissed": 1
+  },
+  "day": {
+    "madeAt": "2026-06-12T07:20:00Z",
+    "doses": [
+      {
+        "medicine": "Metformin 500 mg",
+        "at": "2026-06-12T02:30:00Z",
+        "takenAt": "2026-06-12T02:41:00Z"
+      },
+      {
+        "medicine": "Telmisartan 40 mg",
+        "at": "2026-06-12T02:30:00Z",
+        "takenAt": "2026-06-12T02:41:00Z"
+      },
+      {
+        "medicine": "Vitamin B12 500 mcg",
+        "at": "2026-06-12T05:30:00Z"
+      },
+      {
+        "medicine": "Metformin 500 mg",
+        "at": "2026-06-12T14:30:00Z"
+      }
+    ],
+    "lowStock": [
+      {
+        "medicine": "Telmisartan 40 mg",
+        "left": 4,
+        "unit": "tablet"
+      }
+    ],
+    "readings": [
+      {
+        "measure": "bp",
+        "value": 138,
+        "secondValue": 84,
+        "at": "2026-06-12T02:20:00Z"
+      },
+      {
+        "measure": "glucose",
+        "value": 121,
+        "at": "2026-06-12T01:50:00Z"
+      }
+    ]
+  },
+  "visit": {
+    "doctorName": "Dr. Kabir Bhat",
+    "startsAt": "2026-06-15T05:30:00Z",
+    "video": false,
+    "place": "Lakeside Hospital"
+  }
+}

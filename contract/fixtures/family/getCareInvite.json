@@ -1,0 +1,12 @@
+{
+  "code": "MEE7RA",
+  "name": "Meera Patel",
+  "relation": "sibling",
+  "items": [
+    "missed_dose",
+    "visits",
+    "sos"
+  ],
+  "endsAt": "2026-12-12T18:29:00Z",
+  "validUntil": "2026-06-19T07:35:00Z"
+}

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/medicine_words.dart';
+import '../../../shared/today_ring.dart';
 
 /// All doses of today. Answers with the dose the person wants to take now.
 Future<PlannedDose?> showDosesOf(BuildContext context, DoseDay day) =>
@@ -55,7 +56,7 @@ class _DosesSheet extends StatelessWidget {
     return RingItem(
       d.medicine.name,
       obj: d.medicine.obj,
-      fill: RingShare(state == DoseState.later ? 0 : 1),
+      fill: RingPieces([day.partOf(d)]),
       tone: state == DoseState.overdue ? RingPart.late : RingPart.done,
       sub: words,
       say: '${d.medicine.name}, $words',

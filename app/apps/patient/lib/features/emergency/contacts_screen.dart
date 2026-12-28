@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/medical_id.dart';
+import '../../shared/visit_words.dart';
 import 'widgets/call_key.dart';
 
 /// Who is told in an SOS, and who is called first.
@@ -58,9 +59,8 @@ class _InOrder extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdDial.share(
-          1,
-          size: 180,
+        EmdDial.plain(
+          size: 148,
           label: w.emergencySayFirst(first.name, relation),
           onPressed: () => _change(context, first),
           children: [EmdAvatar(initialsOf(first.name), pic: pictureOf(first.name), size: 92)],

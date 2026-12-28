@@ -6,6 +6,9 @@ import 'package:flutter/widgets.dart';
 import '../app/words.dart';
 import 'visit_words.dart';
 
+/// The measure with this id. Null when an old link asks for one that does not exist.
+Measure? findMeasure(String id) => catalogue.where((m) => m.id == id).firstOrNull;
+
 /// How a measured value is written and drawn everywhere in the app.
 extension MeasureWords on BuildContext {
   String nameOf(Measure m) => m.name.of(say.locale);
@@ -128,23 +131,22 @@ extension MeasureWords on BuildContext {
     );
   }
 
-  /// The colour of its ring. Without a target it has none.
+  /// The colour of its ring and of the words under it. Without a target it has none.
   RingPart toneOf(MeasureNow m) => switch (m.look) {
     Look.off || Look.old => RingPart.watch,
     Look.plain || Look.never => RingPart.todo,
     Look.fine => RingPart.done,
   };
 
-  /// How full the ring is: a share of the goal, all of it for a check-up with a rhythm, else the place on the scale with the target marked.
-  /// Null without a value or a scale.
+  /// How much of the goal of the day is done, else where the value lies against its target. Null without a value or a target: then there is
+  /// nothing to compare, and no ring.
   RingFill? ringOf(MeasureNow m) {
     final value = m.last?.value, goal = m.target?.goal, scale = m.measure.scale;
     if (value == null) return null;
-    if (m.measure.shape == Shape.event && m.measure.every != null) return const RingShare(1);
     if (goal != null && goal > 0 && m.measure.onceADay) {
       return RingShare((value / goal).clamp(0, 1).toDouble());
     }
-    if (scale == null) return null;
+    if (scale == null || m.target?.low == null && m.target?.high == null) return null;
     return RingGauge(
       value.toDouble(),
       min: scale.$1.toDouble(),

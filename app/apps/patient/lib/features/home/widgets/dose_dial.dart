@@ -6,18 +6,17 @@ import 'package:flutter/widgets.dart';
 import '../../../app/words.dart';
 import '../../../shared/dose_sheet.dart';
 import '../../../shared/medicine_words.dart';
+import '../../../shared/today_ring.dart';
 import 'doses_sheet.dart';
+import 'first_day.dart';
 
 /// The day as a ring with a piece for each dose. A press on the disc takes the dose that is due.
 class DoseDial extends StatelessWidget {
-  const DoseDial(this.day, {super.key});
+  const DoseDial(this.day, {super.key, required this.any});
   final DoseDay day;
 
-  RingPart _part(PlannedDose d) => switch (day.stateOf(d)) {
-    DoseState.taken => RingPart.done,
-    DoseState.overdue => RingPart.late,
-    DoseState.later => RingPart.todo,
-  };
+  /// There are medicines, be it only for when they are needed.
+  final bool any;
 
   /// Takes [dose], or the one the person picks from the list of the day.
   Future<void> _take(BuildContext context, ValueChanged<String> say, [PlannedDose? dose]) async {
@@ -29,27 +28,20 @@ class DoseDial extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.words;
-    if (day.plan.isEmpty) {
-      return EmdEmpty(
-        w.homeNoDoses,
-        obj: Obj.pillbottle,
-        action: w.homeAddMedicine,
-        onAction: () => context.open('rxNew'),
-      );
-    }
+    if (day.plan.isEmpty) return any ? _noneToday(context) : const FirstMedicine();
     return SaidFor(
       builder: (context, said, say) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           EmdDial.parts(
-            day.plan.map(_part).toList(),
+            day.plan.map(day.partOf).toList(),
             size: 248,
             said: said,
             label: _label(context),
             onPressed: () => _take(context, say, day.next),
             children: day.next == null ? _done(context) : _due(context, day.next!),
           ),
-          EmdUnder(w.homeTakenOf(day.takenCount, day.plan.length), onPressed: () => _take(context, say)),
+          EmdUnder(w.dosesTakenOf(day.takenCount, day.plan.length), onPressed: () => _take(context, say)),
           if (day.blocked.isNotEmpty) ...[
             EmdSlab(children: day.blocked.map((d) => _blocked(context, d)).toList()),
             const Gap(),
@@ -58,6 +50,20 @@ class DoseDial extends StatelessWidget {
       ),
     );
   }
+
+  Widget _noneToday(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: EmdSpace.group),
+    child: EmdDial.plain(
+      size: 216,
+      label: '${context.words.homeNoDosesToday}, ${context.words.homeAllMedicines}',
+      onPressed: () => context.open('rx'),
+      children: [
+        const EmdObject(Obj.pillbottle, size: 72),
+        DiscTitle(context.words.homeNoDosesToday),
+        DiscAction(context.words.homeAllMedicines),
+      ],
+    ),
+  );
 
   String _label(BuildContext context) {
     final w = context.words, d = day.next;

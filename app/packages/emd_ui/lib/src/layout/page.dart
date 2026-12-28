@@ -17,6 +17,17 @@ class TabBarRoom extends InheritedWidget {
   bool updateShouldNotify(TabBarRoom old) => old.room != room;
 }
 
+/// One line above what a page says, on every page below this: no internet. [line] takes no room while there is nothing to say.
+class PageNotice extends InheritedWidget {
+  const PageNotice({super.key, required this.line, required super.child});
+  final Widget line;
+
+  static Widget? of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<PageNotice>()?.line;
+
+  @override
+  bool updateShouldNotify(PageNotice old) => old.line != line;
+}
+
 /// Every screen is one of these: a head, a column of parts that scrolls, and the actions in reach at the foot.
 ///
 /// The parts bring no space of their own, apart from `EmdSection`. Put a `Gap` between them.
@@ -29,10 +40,11 @@ class EmdPage extends StatelessWidget {
     this.controller,
     this.onRefresh,
     this.fromEnd = false,
+    this.notice = true,
   }) : body = null;
 
   /// A page that is not a column: a call, a scanner, a chat.
-  const EmdPage.whole({super.key, required this.head, required Widget this.body, this.foot})
+  const EmdPage.whole({super.key, required this.head, required Widget this.body, this.foot, this.notice = true})
     : children = const [],
       controller = null,
       onRefresh = null,
@@ -50,9 +62,13 @@ class EmdPage extends StatelessWidget {
   /// A talk: it opens at its last line, and stays there when a line is added or the keyboard comes. A short one starts at the top.
   final bool fromEnd;
 
+  /// Shows the line of [PageNotice]. Off on a page that says it in its own words, such as an SOS.
+  final bool notice;
+
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context), keys = media.viewInsets.bottom, bar = TabBarRoom.of(context);
+    final line = notice ? PageNotice.of(context) : null;
     return Semantics(
       explicitChildNodes: true,
       child: ColoredBox(
@@ -68,6 +84,13 @@ class EmdPage extends StatelessWidget {
             child: _PageColumn(
               children: [
                 head,
+                if (line != null)
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: context.side),
+                    child: line,
+                  )
+                else
+                  const SizedBox(),
                 Expanded(child: body ?? _column(context, bar)),
                 if (foot != null) _FootFade(child: foot!),
               ],
@@ -103,7 +126,7 @@ class EmdPage extends StatelessWidget {
   );
 }
 
-/// Head, middle, foot from top to bottom. The middle is painted first, so the shadows of the head and the foot lie on it.
+/// Head, notice, middle, foot from top to bottom. The middle is painted first, so the shadows of the head and the foot lie on it.
 class _PageColumn extends Flex {
   const _PageColumn({required super.children})
     : super(direction: Axis.vertical, crossAxisAlignment: CrossAxisAlignment.stretch);
@@ -120,7 +143,7 @@ class _RenderPageColumn extends RenderFlex {
   @override
   void defaultPaint(PaintingContext context, Offset offset) {
     final parts = getChildrenAsList();
-    for (final child in [parts[1], parts[0], ...parts.skip(2)]) {
+    for (final child in [parts[2], parts[0], parts[1], ...parts.skip(3)]) {
       context.paintChild(child, (child.parentData! as FlexParentData).offset + offset);
     }
   }

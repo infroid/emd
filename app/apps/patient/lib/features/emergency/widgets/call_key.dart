@@ -7,9 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/medical_id.dart';
 
-/// What a button calls somebody: the first name, and a doctor by the last one.
-String callName(String name) => name.startsWith('Dr. ') ? 'Dr. ${name.split(' ').last}' : name.split(' ').first;
-
 /// A contact, with a key beside the name that opens the dialler.
 class CallRow extends ConsumerWidget {
   const CallRow(this.contact, {super.key, this.onPressed});

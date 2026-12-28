@@ -7,7 +7,7 @@ import '../../../app/words.dart';
 import '../../../shared/measure_words.dart';
 import '../track_controller.dart';
 
-/// One measure as the hero of a page: the last value on the disc, the ring says where it lies.
+/// One measure as the hero of a page: the last value on the disc, the ring says where it lies against its target. No target, no ring.
 class MeasureDial extends StatelessWidget {
   const MeasureDial(this.now, {super.key, required this.size, this.named = false, this.onPressed});
   final MeasureNow now;
@@ -33,14 +33,15 @@ class MeasureDial extends StatelessWidget {
         onPressed: onPressed,
         children: _disc(context),
       ),
-      final ring => EmdDial.share(
-        ring is RingShare ? ring.share : 0,
+      RingShare(:final share) => EmdDial.share(
+        share,
         tone: tone,
         size: size,
         label: label,
         onPressed: onPressed,
         children: _disc(context),
       ),
+      _ => EmdDial.plain(size: size * .84, label: label, onPressed: onPressed, children: _disc(context)),
     };
   }
 

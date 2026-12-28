@@ -42,7 +42,6 @@ class MedicineRings extends ConsumerWidget {
         w.medicinesAlert,
         obj: Obj.bag,
         sub: w.medicinesAt(context.countShort(m, stock.alertAt)),
-        fill: RingShare(stock.alertAt > 0 ? 1 : 0),
         say: w.medicinesSayAlert(context.counted(m, stock.alertAt)),
         onPressed: () => _setAlert(context, ref, stock),
       ),
@@ -64,7 +63,6 @@ class MedicineRings extends ConsumerWidget {
       w.medicinesReminders,
       obj: Obj.bell,
       sub: on.isEmpty ? w.medicinesOff : (on.length > 2 ? w.medicinesOn(on.length) : times),
-      fill: RingShare(on.isEmpty ? 0 : 1),
       say: '${w.medicinesReminders}, ${on.isEmpty ? w.medicinesOff : times}',
       onPressed: () => context.sheet<void>((_) => RemindersSheet(medicine.id)),
     );

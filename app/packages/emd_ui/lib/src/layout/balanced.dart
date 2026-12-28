@@ -28,8 +28,12 @@ class _RenderBalanced extends RenderProxyBox {
 
   /// How high all the words are. Words with a limit of lines would hide that they no longer fit.
   double _height(double width) {
-    final words = child!;
-    if (words is! RenderParagraph || words.maxLines == null) return words.getMinIntrinsicHeight(width);
+    RenderBox? words = child;
+    // another part may keep the words whole in between
+    while (words is RenderProxyBox) {
+      words = words.child;
+    }
+    if (words is! RenderParagraph || words.maxLines == null) return child!.getMinIntrinsicHeight(width);
     final all = TextPainter(
       text: words.text,
       textDirection: words.textDirection,

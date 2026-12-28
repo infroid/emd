@@ -9,7 +9,7 @@ class Notification {
   const Notification({
     required this.id,
 
-    /// lab_result: about the record, who is the lab. visit_confirmed: about the visit, who is the doctor, startsAt. consent_requested: about the request, who asks, recordKinds. Nothing is shared yet. records_viewed: about the consent that allowed it, who looked, recordKinds, endsAt of the consent. records_synced: count of records, opens nothing. emergency_access: about the emergency consent, who got access, endsAt. body_part_changed: about the body part, for one the person tracks. Not a diagnosis. data_copy_ready: the files are in `getDataRights`.
+    /// lab_result: about the record, who is the lab. visit_confirmed: about the visit, who is the doctor, startsAt. consent_requested: about the request, who asks, recordKinds. Nothing is shared yet. records_viewed: about the consent that allowed it, who looked, recordKinds, endsAt of the consent. records_synced: count of records, opens nothing. emergency_access: about the emergency consent, who got access, endsAt. body_part_changed: about the body part, for one the person tracks. Not a diagnosis. data_copy_ready: the files are in `getDataRights`. dose_missed: about somebody the person looks after, who. The medicine is never named. relative_sos: about somebody the person looks after, who sent an SOS. carer_joined, carer_left: about the carer, who. care_ended: who is not looked after any more. Opens nothing.
     required this.kind,
     required this.at,
     required this.read,
@@ -47,7 +47,7 @@ class Notification {
 
   final String id;
 
-  /// lab_result: about the record, who is the lab. visit_confirmed: about the visit, who is the doctor, startsAt. consent_requested: about the request, who asks, recordKinds. Nothing is shared yet. records_viewed: about the consent that allowed it, who looked, recordKinds, endsAt of the consent. records_synced: count of records, opens nothing. emergency_access: about the emergency consent, who got access, endsAt. body_part_changed: about the body part, for one the person tracks. Not a diagnosis. data_copy_ready: the files are in `getDataRights`.
+  /// lab_result: about the record, who is the lab. visit_confirmed: about the visit, who is the doctor, startsAt. consent_requested: about the request, who asks, recordKinds. Nothing is shared yet. records_viewed: about the consent that allowed it, who looked, recordKinds, endsAt of the consent. records_synced: count of records, opens nothing. emergency_access: about the emergency consent, who got access, endsAt. body_part_changed: about the body part, for one the person tracks. Not a diagnosis. data_copy_ready: the files are in `getDataRights`. dose_missed: about somebody the person looks after, who. The medicine is never named. relative_sos: about somebody the person looks after, who sent an SOS. carer_joined, carer_left: about the carer, who. care_ended: who is not looked after any more. Opens nothing.
   final NotificationKind kind;
 
   final DateTime at;

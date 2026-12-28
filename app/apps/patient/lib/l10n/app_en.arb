@@ -8,7 +8,6 @@
   "slow": "Slow connection",
   "offlineTitle": "You are offline",
   "offlineBody": "Connect to the internet and try again.",
-  "offlineSaved": "Offline, saved copy",
   "faultTitle": "That did not work",
   "faultBody": "The fault is on our side. Please try again.",
   "today": "Today",
@@ -28,6 +27,28 @@
   "month": "Month",
   "year": "Year",
   "sessionEnded": "You are signed out. Sign in again.",
+  "noInternet": "No internet",
+  "noInternetSince": "No internet, updated {at}",
+  "@noInternetSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "mayBeOld": "Some of this may be old",
+  "mayBeOldSince": "Some of this is from {at}",
+  "@mayBeOldSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "refresh": "Reload",
+  "needsInternet": "This page needs the internet",
+  "needsInternetToo": "This needs the internet",
+  "notLoaded": "Not loaded",
   "abhaTitle": "ABHA",
   "abhaCreateOrLink": "Create or link ABHA",
   "abhaNone": "No ABHA yet",
@@ -957,6 +978,7 @@
       }
     }
   },
+  "briefNoMessages": "Messages missing",
   "doctorsTitle": "Find a doctor",
   "doctorsYourVisits": "Your appointments",
   "doctorsSearch": "Doctor or condition",
@@ -1620,15 +1642,6 @@
       }
     }
   },
-  "emergencyBackOnline": "You are back online.",
-  "emergencyTryOrCall": "{where, select, known{Try again now or call 112.} other{Try again now, or call 112 and say where you are.}}",
-  "@emergencyTryOrCall": {
-    "placeholders": {
-      "where": {
-        "type": "String"
-      }
-    }
-  },
   "emergencyTheirEstimate": "Their estimate, not live. Nobody is confirmed to have left.",
   "emergencyTheyLackIt": "They do not have your location, so call 112 and say where you are.",
   "emergencyWaiting": "waiting",
@@ -2186,12 +2199,11 @@
       }
     }
   },
+  "emergencyKeepsTrying": "Keeps trying",
   "familyTitle": "Family and sharing",
   "familySharedWithYou": "Shared with you",
   "familyNomineeFor": "You are nominee for",
   "familyNomineeCan": "As nominee, you let a verified hospital read their records in an emergency. You never see them.",
-  "familyNobody": "Nothing shared with you",
-  "familyNobodyWhy": "Records from your family show here once they share them.",
   "familyLookUntil": "View only, until {day}",
   "@familyLookUntil": {
     "placeholders": {
@@ -2470,6 +2482,289 @@
       }
     }
   },
+  "familyYouLookAfter": "You look after",
+  "familyLookAfterYou": "They look after you",
+  "familyInvited": "Invited",
+  "familyAskSomeone": "Ask someone to look after you",
+  "familyAskNobody": "Nobody yet",
+  "familyAskWhy": "A relative can see how your day goes.",
+  "familyCall": "Call {name}",
+  "@familyCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAskFirst": "Ask first. It may be taken.",
+  "familyNewsSince": "No news since {time}",
+  "@familyNewsSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAsOf": "As of {time}",
+  "@familyAsOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "familyMarkedAt": "Taken {time}",
+  "@familyMarkedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "familyMarkMissing": "Not marked",
+  "familyADose": "A dose",
+  "familyLeftOver": "{amount} left",
+  "@familyLeftOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "familyVideo": "Video visit",
+  "familyYouSee": "You see",
+  "familyTheySeeYou": "They see when you look.",
+  "familyLeave": "Stop looking after {name}",
+  "@familyLeave": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLeaveWhy": "{name} is told, so they do not count on you.",
+  "@familyLeaveWhy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyGone": "You no longer look after {name}",
+  "@familyGone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyCareEnded": "This has ended",
+  "familyCareEndedWhy": "They stopped it, or its time is over.",
+  "familyNothingSent": "Their phone has sent nothing yet.",
+  "familyWho": "Who",
+  "familySomeoneElse": "Someone else",
+  "familyWhatSee": "What they see",
+  "familyHowLong": "How long",
+  "familyLength": "{length, select, thirtyDays{30 days} sixMonths{6 months} oneYear{1 year} other{{length}}}",
+  "@familyLength": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "familyName": "Name",
+  "familyPhone": "Mobile number",
+  "familyTheyAre": "They are your",
+  "familyNameWrong": "Enter their name",
+  "familyPhoneWrong": "Check this number",
+  "familyWillSee": "{name} will see {items}, until {day}.",
+  "@familyWillSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "items": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyPickItems": "Choose what {name} may see.",
+  "@familyPickItems": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyPickThem": "Choose what they may see.",
+  "familyAsk": "Ask {name}",
+  "@familyAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAskThem": "Ask them",
+  "familyAsking": "Asking…",
+  "familyAlready": "{name} already looks after you or was asked.",
+  "@familyAlready": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOwnNumber": "This is your own number",
+  "familySendLink": "Send {name} the link",
+  "@familySendLink": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familySend": "Send the link",
+  "familyOnlyTheirs": "It only works with their phone number.",
+  "familyLinkUntil": "Works until {day}.",
+  "@familyLinkUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLinkText": "Please look after me in EaseMyDisease: {link}",
+  "@familyLinkText": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "familyTakeBack": "Take it back",
+  "familyLooksAfterYou": "{name} looks after you",
+  "@familyLooksAfterYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLastLooked": "Last looked {when}",
+  "@familyLastLooked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNeverLooked": "Has not looked yet",
+  "familySeesNow": "{name} sees",
+  "@familySeesNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAsTheySee": "See what {name} sees",
+  "@familyAsTheySee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyTheirPage": "What {name} sees now",
+  "@familyTheirPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLastOne": "To show nothing, stop it below.",
+  "familyStop": "Stop",
+  "familyStopAsk": "Stop {name} now?",
+  "@familyStopAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyStopWhy": "What they saw before stays known to them.",
+  "familyStopped": "{name} sees nothing any more",
+  "@familyStopped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLonger": "Change how long",
+  "familyInvite": "{name} asks you to look after them",
+  "@familyInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYouWouldSee": "You will see",
+  "familyNotInName": "You cannot book, order or pay for them.",
+  "familyAccept": "Look after {name}",
+  "@familyAccept": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyDecline": "No, thank you",
+  "familyDeclined": "{name} is told that you said no",
+  "@familyDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyInviteOver": "This invitation is over",
+  "familyInviteOverWhy": "It was used, taken back or is too old. Ask for a new one.",
+  "familyInviteOther": "This is for another number",
+  "familyInviteOtherWhy": "Sign in with the number it was sent for.",
+  "familySayAsk": "You ask {name} to look after you",
+  "@familySayAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familySayAsks": "{name} lets you see their day",
+  "@familySayAsks": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAskTitle": "Look after me",
+  "familyCallNow": "Call now",
+  "familyCovers": "{what} Nothing is shown before they accept.",
+  "@familyCovers": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
   "helpTitle": "Help",
   "helpSearch": "Search questions",
   "helpTopicName": "{topic, select, sos{Emergencies} records{Records} visits{Visits} other{Account}}",
@@ -2631,19 +2926,7 @@
       }
     }
   },
-  "homeTakenOf": "{taken} of {all} doses taken",
-  "@homeTakenOf": {
-    "placeholders": {
-      "taken": {
-        "type": "int"
-      },
-      "all": {
-        "type": "int"
-      }
-    }
-  },
   "homeNoAmount": "No dose recorded, ask your prescriber",
-  "homeNoDoses": "Your medicines will show here",
   "homeAddMedicine": "Add a medicine",
   "homeAllMedicines": "All medicines",
   "homeDoseTaken": "Taken {time}",
@@ -2806,6 +3089,24 @@
     "placeholders": {
       "day": {
         "type": "String"
+      }
+    }
+  },
+  "homePhotoOfRx": "Photo of a prescription",
+  "homeNoDosesToday": "No doses today",
+  "homeTodaysRx": "Today’s prescription",
+  "homeOpen": "Open",
+  "homeNext": "Next",
+  "homeNotNow": "Not now",
+  "homeStepContact": "Add an emergency contact",
+  "homeStepContactWhy": "Told when you press SOS",
+  "homeStepMedicalId": "Fill in your Medical ID",
+  "homeStepMedicalIdWhy": "For whoever helps you",
+  "homeRxMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
+  "@homeRxMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
       }
     }
   },
@@ -3133,22 +3434,6 @@
   },
   "medicinesNoneLeft": "None left",
   "medicinesLow": "Running low",
-  "medicinesOfPack": "of {amount} left",
-  "@medicinesOfPack": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesUnitLeft": "{unit} left",
-  "@medicinesUnitLeft": {
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "medicinesSayOf": "{left} of {amount} left",
   "@medicinesSayOf": {
     "placeholders": {
@@ -3775,6 +4060,7 @@
   "medicinesNothingToShare": "Nothing to share yet",
   "medicinesNothingToShareDo": "Add a medicine first. Then a meal plan can match it.",
   "medicinesOnWay": "On its way",
+  "medicinesTakenToday": "taken today",
   "pharmacyTitle": "Pharmacy",
   "pharmacyOrders": "Your orders",
   "pharmacyNoMedicines": "No medicines yet",
@@ -4693,7 +4979,7 @@
     }
   },
   "privacyTermsNoSos": "Not an emergency service",
-  "privacyTermsName": "{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} scores{Scores are not a diagnosis} fees{Fees show before you pay} other{18 or older}}",
+  "privacyTermsName": "{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} diagnosis{The app makes no diagnosis} fees{Fees show before you pay} other{18 or older}}",
   "@privacyTermsName": {
     "placeholders": {
       "term": {
@@ -4701,7 +4987,7 @@
       }
     }
   },
-  "privacyTermsSay": "{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} scores{They are wellness insights.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}",
+  "privacyTermsSay": "{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} diagnosis{Ask a doctor before you act on a value.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}",
   "@privacyTermsSay": {
     "placeholders": {
       "term": {
@@ -5155,7 +5441,6 @@
   "profileSayDevices": "Devices, where your readings come from",
   "profileThisPhone": "This phone",
   "profileSayThisPhone": "This phone, what works on it",
-  "profileDarkTheme": "Dark theme",
   "profileLanguageName": "English",
   "profileHelp": "Help",
   "profileLaws": "Laws",
@@ -5271,6 +5556,17 @@
   "profileBackupOffSub": "Your readings stay on this phone only.",
   "profileBackupOff": "Switch off",
   "profileBackupIsOff": "Backup is off",
+  "profileLook": "Look",
+  "profileSayLook": "Look, light or dark, and clear edges",
+  "profileLookPhone": "As phone",
+  "profileLookLight": "Light",
+  "profileLookDark": "Dark",
+  "profileClearEdges": "Clear edges",
+  "profileClearEdgesWhy": "For bright sun",
+  "profileNoInternet": "Without internet",
+  "profileCopies": "Keep copies",
+  "profileCopiesOf": "Medicines, visits, records, cards",
+  "profileCopiesOff": "Off, for a shared phone",
   "records": "Records",
   "recordsAdd": "Add a record",
   "recordsLoading": "Opening your records…",
@@ -5658,7 +5954,7 @@
     }
   },
   "recordsSaving": "Saving…",
-  "recordsDraftsNote": "Unchecked values stay drafts, not in your scores",
+  "recordsDraftsNote": "Unchecked values stay drafts",
   "recordsFieldKind": "{kind, select, title{Type} issuer{Lab or clinic} day{Date} patient{Patient} note{Doctor''s note} other{Value}}",
   "@recordsFieldKind": {
     "placeholders": {
@@ -5745,7 +6041,7 @@
     }
   },
   "recordsPaperSaved": "Original saved",
-  "recordsPaperSavedWhere": "It is in {category} as a document only. Your scores do not change.",
+  "recordsPaperSavedWhere": "It is in {category} as a document only.",
   "@recordsPaperSavedWhere": {
     "placeholders": {
       "category": {
@@ -5824,8 +6120,6 @@
   },
   "recordsScoresNote": "Scores come from your labs and papers. They are not a diagnosis. Talk to a doctor before you act on them.",
   "recordsScoreNote": "The score is not a diagnosis. Ask a doctor before you act on it.",
-  "recordsNoScores": "No scores yet",
-  "recordsNoScoresWords": "They come from your lab reports.",
   "recordsOf100": "of 100",
   "recordsBehind": "Records",
   "recordsAllTests": "All tests",
@@ -5891,6 +6185,19 @@
     "placeholders": {
       "value": {
         "type": "String"
+      }
+    }
+  },
+  "recordsNoParts": "Nothing here yet",
+  "recordsNoPartsWords": "It fills from your lab reports.",
+  "recordsValuesNote": "From your labs and papers. Not a diagnosis.",
+  "recordsAskList": "Ask a doctor about",
+  "recordsAlsoAsk": "Also ask about",
+  "recordsValues": "{n, plural, =0{No values yet} =1{1 value} other{{n} values}}",
+  "@recordsValues": {
+    "placeholders": {
+      "n": {
+        "type": "int"
       }
     }
   },
@@ -6235,6 +6542,7 @@
   "startOfficerNone": "Not named yet",
   "startOfficerAddress": "Address",
   "startAfterSignIn": "Once signed in, you can send it from Help.",
+  "startLanguage": "Language",
   "trackTitle": "Your health",
   "trackLog": "Log a reading",
   "trackEmpty": "Nothing measured yet",
@@ -6265,7 +6573,7 @@
   },
   "trackWeek": "Your week",
   "trackDoctor": "For your doctor",
-  "trackSources": "Where data comes from",
+  "trackSources": "Data sources",
   "trackPlan": "What to track",
   "trackNotChecked": "Not checked",
   "trackDosesLate": "{n, plural, =1{1 dose late} other{{n} doses late}}",
@@ -6337,15 +6645,6 @@
       }
     }
   },
-  "trackMessage": "Message {name}",
-  "@trackMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "trackFindDoctor": "Find a doctor",
   "trackLast": "{kind, select, days{Last {n} days} nights{Last {n} nights} other{Last {n} readings}}",
   "@trackLast": {
     "placeholders": {
@@ -6536,7 +6835,6 @@
   },
   "trackNoSteps": "Nothing to do",
   "trackAllDone": "All done",
-  "trackLeftWord": "left",
   "trackLate": "{n} late",
   "@trackLate": {
     "placeholders": {
@@ -6708,7 +7006,7 @@
       }
     }
   },
-  "trackWrong": "Press a wrong one to remove it",
+  "trackWrong": "Press a wrong one to correct it",
   "trackRemoveAsk": "Remove {value}?",
   "@trackRemoveAsk": {
     "placeholders": {
@@ -6717,8 +7015,6 @@
       }
     }
   },
-  "trackRemove": "Remove",
-  "trackRemoved": "Reading removed",
   "trackYourGoal": "Your goal",
   "trackSetGoal": "Set a goal",
   "trackChangeGoal": "Change your goal",
@@ -7001,32 +7297,9 @@
     }
   },
   "visitsStopPaying": "Cancel this payment",
-  "visitsNotCharged": "Nothing was charged. Nothing is booked yet.",
-  "visitsWasCharged": "{amount} was charged, but nothing is booked. It comes back by {date}.",
-  "@visitsWasCharged": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsWasChargedOpen": "{amount} was charged, but nothing is booked. It goes back to you.",
-  "@visitsWasChargedOpen": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsStopped": "You cancelled the payment",
-  "visitsNoneArrived": "No payment arrived",
-  "visitsWasI": "Was I charged?",
-  "visitsNoCharge": "Nothing was charged for this order",
+  "visitsStopped": "You cancelled the payment.",
+  "visitsNoneArrived": "No payment arrived.",
   "visitsGetHelp": "Get help",
-  "visitsKept": "You are offline. Your time and choice are kept.",
   "visitsHoldOver": "This time is no longer kept",
   "visitsHoldOverWhy": "Nothing is booked. Pick a time again.",
   "visitsNoOrder": "This booking was not found",
@@ -7343,6 +7616,24 @@
   "visitsNothingCaptured": "Camera and microphone are off. Nothing was captured.",
   "visitsLeave": "Leave",
   "visitsCallAgain": "Try again",
+  "visitsKeptUntil": "Your time is kept until {time}.",
+  "@visitsKeptUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsNothingBooked": "Nothing is booked.",
+  "visitsBackBy": "By {date}. Nothing is booked.",
+  "@visitsBackBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsNotDone": "The payment did not go through.",
   "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{mL} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
   "@medicineUnit": {
     "placeholders": {
@@ -7721,9 +8012,8 @@
   "payNoAnswerWhy": "We can''t say yet if you paid. Check again before you pay another time.",
   "payCheckAgain": "Check again",
   "payNotDone": "Payment not completed",
-  "payTimedOut": "Not approved in time, so nothing was charged.",
-  "payDeclined": "Your bank said no. Nothing was charged.",
-  "payAnotherWay": "Pay another way",
+  "payTimedOut": "It was not approved in time.",
+  "payDeclined": "Your bank said no.",
   "switchFor": "Switch for {person}",
   "@switchFor": {
     "placeholders": {
@@ -8300,5 +8590,168 @@
   },
   "newsCopy": "Your data copy is ready",
   "notifyBlocked": "This phone blocks our notifications",
-  "notifySettings": "Settings"
+  "notifySettings": "Settings",
+  "dosesTakenOf": "{taken} of {all} doses taken",
+  "@dosesTakenOf": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "worksOffline": "These still work",
+  "worksOfflineMedicines": "Medicines",
+  "worksOfflineMedicalId": "Medical ID",
+  "worksOfflineCall": "Call 112",
+  "moneyYou": "You",
+  "moneyNotCharged": "Nothing was charged",
+  "moneyNotSent": "Nothing was sent",
+  "moneyGoingBack": "{amount} is coming back",
+  "@moneyGoingBack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyUnknown": "We do not know yet if you paid",
+  "moneyCheckFirst": "Check before you pay again.",
+  "moneyBankShows": "My bank took it",
+  "moneyHelp": "Get help",
+  "moneyBankTook": "If your bank took {amount}",
+  "@moneyBankTook": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyComesBack": "It comes back by itself.",
+  "moneyBackBy": "Back by",
+  "moneyAfter": "After that, from your bank",
+  "moneyPerDay": "{amount} a day",
+  "@moneyPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyAskBank": "Ask your bank",
+  "moneyRule": "A rule of the Reserve Bank for UPI and cards",
+  "moneyRuleNone": "Your bank decides how long it takes.",
+  "moneyAskAgain": "Check the payment again",
+  "logMessage": "Message {name}",
+  "@logMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logFindDoctor": "Find a doctor",
+  "logRemove": "Remove",
+  "logUndo": "Undo",
+  "logRemoved": "{name} removed",
+  "@logRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logIsRight": "Is this right?",
+  "logYesSave": "Yes, save it",
+  "logChangeIt": "Change it",
+  "logAgain": "Measure again",
+  "careItem": "{item, select, doses{Today’s medicines} missedDose{Missed dose} visits{Next visit} lowStock{Running low} readings{Readings} sos{SOS} other{{item}}}",
+  "@careItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "careTaken": "{n} of {all} taken",
+  "@careTaken": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "careNotMarked": "{n, plural, =1{1 dose not marked} other{{n} doses not marked}}",
+  "@careNotMarked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "careNoNews": "No news yet",
+  "careSos": "SOS sent, {time}",
+  "@careSos": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "careSayPerson": "{name}, {state}",
+  "@careSayPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "newsDoseMissed": "{who}: a dose is not marked",
+  "@newsDoseMissed": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsRelativeSos": "{who} sent an SOS",
+  "@newsRelativeSos": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCarerJoined": "{who} looks after you now",
+  "@newsCarerJoined": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCarerLeft": "{who} no longer looks after you",
+  "@newsCarerLeft": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCareEnded": "You no longer look after {who}",
+  "@newsCareEnded": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  }
 }

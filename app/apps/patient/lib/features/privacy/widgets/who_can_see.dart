@@ -9,7 +9,7 @@ import '../../../shared/visit_words.dart';
 import '../privacy_controller.dart';
 import 'privacy_words.dart';
 
-/// Who can see records now: a face, and a ring that runs out with the time that is left.
+/// Who can see records now: a face, and the time that is left.
 class WhoCanSee extends ConsumerWidget {
   const WhoCanSee({super.key});
 
@@ -17,6 +17,7 @@ class WhoCanSee extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => AsyncView(
     ref.watch(viewersProvider),
     onRetry: () => loadViewersAgain(ref),
+    part: true,
     rows: 2,
     builder: (context, viewers) {
       final w = context.words, consents = viewers.any((v) => v.kind == ViewerKind.consent);
@@ -43,11 +44,11 @@ class WhoCanSee extends ConsumerWidget {
     final left = context.leftUntil(v.until), pic = pictureOf(v.name), assistant = v.kind == ViewerKind.assistant;
     return RingItem(
       shortName(v.name),
-      sub: left,
+      // only when it is soon: a date months away changes nothing today
+      sub: v.until.difference(context.say.now).inDays > 60 ? null : left,
       obj: pic,
       icon: assistant ? EmdIcons.stars : null,
       number: pic == null && !assistant ? initialsOf(v.name) : null,
-      fill: RingShare(v.leftAt(context.say.now)),
       say: context.words.privacySayViewer(v.name, left),
       onPressed: () => v.kind == ViewerKind.share ? _stop(context, ref, v) : openViewer(context, v),
     );
@@ -77,5 +78,6 @@ void openViewer(BuildContext context, Viewer v) => switch (v.kind) {
   ViewerKind.consent => context.open('abhaConsentDetail', {'id': v.id}),
   ViewerKind.page => context.open('doctorView'),
   ViewerKind.assistant => context.open('aiAccess'),
+  ViewerKind.carer => context.open('carer', {'id': v.id}),
   ViewerKind.share => context.open('privacy'),
 };

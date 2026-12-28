@@ -10,7 +10,7 @@ final notificationsProvider = AsyncNotifierProvider<NotificationsNotifier, Notif
 /// All pages loaded so far as one. `unread` counts those too that are not loaded yet, for the dot on Home.
 class NotificationsNotifier extends AsyncNotifier<NotificationPage> {
   @override
-  Future<NotificationPage> build() => ask(() => ref.watch(apiProvider).me.listNotifications());
+  Future<NotificationPage> build() => ask(() => ref.watch(keptApiProvider).me.listNotifications());
 
   /// Adds the next page. If that fails, the list stays as it is and the error goes to the caller.
   Future<void> more() async {

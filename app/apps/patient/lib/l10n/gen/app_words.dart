@@ -137,12 +137,6 @@ abstract class AppWords {
   /// **'Connect to the internet and try again.'**
   String get offlineBody;
 
-  /// No description provided for @offlineSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline, saved copy'**
-  String get offlineSaved;
-
   /// No description provided for @faultTitle.
   ///
   /// In en, this message translates to:
@@ -256,6 +250,54 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You are signed out. Sign in again.'**
   String get sessionEnded;
+
+  /// No description provided for @noInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet'**
+  String get noInternet;
+
+  /// No description provided for @noInternetSince.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet, updated {at}'**
+  String noInternetSince(String at);
+
+  /// No description provided for @mayBeOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of this may be old'**
+  String get mayBeOld;
+
+  /// No description provided for @mayBeOldSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of this is from {at}'**
+  String mayBeOldSince(String at);
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get refresh;
+
+  /// No description provided for @needsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'This page needs the internet'**
+  String get needsInternet;
+
+  /// No description provided for @needsInternetToo.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs the internet'**
+  String get needsInternetToo;
+
+  /// No description provided for @notLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not loaded'**
+  String get notLoaded;
 
   /// No description provided for @abhaTitle.
   ///
@@ -2561,6 +2603,12 @@ abstract class AppWords {
   /// **'{n} to measure'**
   String briefToMeasure(int n);
 
+  /// No description provided for @briefNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages missing'**
+  String get briefNoMessages;
+
   /// No description provided for @doctorsTitle.
   ///
   /// In en, this message translates to:
@@ -3676,18 +3724,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{where, select, known{Call 112.} other{Call 112 and say where you are.}}'**
   String emergencyJustCall(String where);
-
-  /// No description provided for @emergencyBackOnline.
-  ///
-  /// In en, this message translates to:
-  /// **'You are back online.'**
-  String get emergencyBackOnline;
-
-  /// No description provided for @emergencyTryOrCall.
-  ///
-  /// In en, this message translates to:
-  /// **'{where, select, known{Try again now or call 112.} other{Try again now, or call 112 and say where you are.}}'**
-  String emergencyTryOrCall(String where);
 
   /// No description provided for @emergencyTheirEstimate.
   ///
@@ -4805,6 +4841,12 @@ abstract class AppWords {
   /// **'{event, select, answered{Service answered} crewNamed{Crew named} abhaAccessGranted{Records opened} crewArrived{Crew arrived} admitted{Admitted} other{}}'**
   String emergencyStep(String event);
 
+  /// No description provided for @emergencyKeepsTrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps trying'**
+  String get emergencyKeepsTrying;
+
   /// No description provided for @familyTitle.
   ///
   /// In en, this message translates to:
@@ -4828,18 +4870,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'As nominee, you let a verified hospital read their records in an emergency. You never see them.'**
   String get familyNomineeCan;
-
-  /// No description provided for @familyNobody.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing shared with you'**
-  String get familyNobody;
-
-  /// No description provided for @familyNobodyWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'Records from your family show here once they share them.'**
-  String get familyNobodyWhy;
 
   /// No description provided for @familyLookUntil.
   ///
@@ -5207,6 +5237,450 @@ abstract class AppWords {
   /// **'Consent, {number} {unit} left'**
   String familyConsentLeft(String number, String unit);
 
+  /// No description provided for @familyYouLookAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'You look after'**
+  String get familyYouLookAfter;
+
+  /// No description provided for @familyLookAfterYou.
+  ///
+  /// In en, this message translates to:
+  /// **'They look after you'**
+  String get familyLookAfterYou;
+
+  /// No description provided for @familyInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited'**
+  String get familyInvited;
+
+  /// No description provided for @familyAskSomeone.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask someone to look after you'**
+  String get familyAskSomeone;
+
+  /// No description provided for @familyAskNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody yet'**
+  String get familyAskNobody;
+
+  /// No description provided for @familyAskWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A relative can see how your day goes.'**
+  String get familyAskWhy;
+
+  /// No description provided for @familyCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String familyCall(String name);
+
+  /// No description provided for @familyAskFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask first. It may be taken.'**
+  String get familyAskFirst;
+
+  /// No description provided for @familyNewsSince.
+  ///
+  /// In en, this message translates to:
+  /// **'No news since {time}'**
+  String familyNewsSince(String time);
+
+  /// No description provided for @familyAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'As of {time}'**
+  String familyAsOf(String time);
+
+  /// No description provided for @familyMarkedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken {time}'**
+  String familyMarkedAt(String time);
+
+  /// No description provided for @familyMarkMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get familyMarkMissing;
+
+  /// No description provided for @familyADose.
+  ///
+  /// In en, this message translates to:
+  /// **'A dose'**
+  String get familyADose;
+
+  /// No description provided for @familyLeftOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String familyLeftOver(String amount);
+
+  /// No description provided for @familyVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video visit'**
+  String get familyVideo;
+
+  /// No description provided for @familyYouSee.
+  ///
+  /// In en, this message translates to:
+  /// **'You see'**
+  String get familyYouSee;
+
+  /// No description provided for @familyTheySeeYou.
+  ///
+  /// In en, this message translates to:
+  /// **'They see when you look.'**
+  String get familyTheySeeYou;
+
+  /// No description provided for @familyLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop looking after {name}'**
+  String familyLeave(String name);
+
+  /// No description provided for @familyLeaveWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is told, so they do not count on you.'**
+  String familyLeaveWhy(String name);
+
+  /// No description provided for @familyGone.
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer look after {name}'**
+  String familyGone(String name);
+
+  /// No description provided for @familyCareEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'This has ended'**
+  String get familyCareEnded;
+
+  /// No description provided for @familyCareEndedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'They stopped it, or its time is over.'**
+  String get familyCareEndedWhy;
+
+  /// No description provided for @familyNothingSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Their phone has sent nothing yet.'**
+  String get familyNothingSent;
+
+  /// No description provided for @familyWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get familyWho;
+
+  /// No description provided for @familySomeoneElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone else'**
+  String get familySomeoneElse;
+
+  /// No description provided for @familyWhatSee.
+  ///
+  /// In en, this message translates to:
+  /// **'What they see'**
+  String get familyWhatSee;
+
+  /// No description provided for @familyHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'How long'**
+  String get familyHowLong;
+
+  /// No description provided for @familyLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{length, select, thirtyDays{30 days} sixMonths{6 months} oneYear{1 year} other{{length}}}'**
+  String familyLength(String length);
+
+  /// No description provided for @familyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get familyName;
+
+  /// No description provided for @familyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get familyPhone;
+
+  /// No description provided for @familyTheyAre.
+  ///
+  /// In en, this message translates to:
+  /// **'They are your'**
+  String get familyTheyAre;
+
+  /// No description provided for @familyNameWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter their name'**
+  String get familyNameWrong;
+
+  /// No description provided for @familyPhoneWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this number'**
+  String get familyPhoneWrong;
+
+  /// No description provided for @familyWillSee.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will see {items}, until {day}.'**
+  String familyWillSee(String name, String items, String day);
+
+  /// No description provided for @familyPickItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what {name} may see.'**
+  String familyPickItems(String name);
+
+  /// No description provided for @familyPickThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what they may see.'**
+  String get familyPickThem;
+
+  /// No description provided for @familyAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name}'**
+  String familyAsk(String name);
+
+  /// No description provided for @familyAskThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask them'**
+  String get familyAskThem;
+
+  /// No description provided for @familyAsking.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking…'**
+  String get familyAsking;
+
+  /// No description provided for @familyAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already looks after you or was asked.'**
+  String familyAlready(String name);
+
+  /// No description provided for @familyOwnNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own number'**
+  String get familyOwnNumber;
+
+  /// No description provided for @familySendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {name} the link'**
+  String familySendLink(String name);
+
+  /// No description provided for @familySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the link'**
+  String get familySend;
+
+  /// No description provided for @familyOnlyTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'It only works with their phone number.'**
+  String get familyOnlyTheirs;
+
+  /// No description provided for @familyLinkUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Works until {day}.'**
+  String familyLinkUntil(String day);
+
+  /// No description provided for @familyLinkText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please look after me in EaseMyDisease: {link}'**
+  String familyLinkText(String link);
+
+  /// No description provided for @familyTakeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get familyTakeBack;
+
+  /// No description provided for @familyLooksAfterYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} looks after you'**
+  String familyLooksAfterYou(String name);
+
+  /// No description provided for @familyLastLooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last looked {when}'**
+  String familyLastLooked(String when);
+
+  /// No description provided for @familyNeverLooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not looked yet'**
+  String get familyNeverLooked;
+
+  /// No description provided for @familySeesNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sees'**
+  String familySeesNow(String name);
+
+  /// No description provided for @familyAsTheySee.
+  ///
+  /// In en, this message translates to:
+  /// **'See what {name} sees'**
+  String familyAsTheySee(String name);
+
+  /// No description provided for @familyTheirPage.
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} sees now'**
+  String familyTheirPage(String name);
+
+  /// No description provided for @familyLastOne.
+  ///
+  /// In en, this message translates to:
+  /// **'To show nothing, stop it below.'**
+  String get familyLastOne;
+
+  /// No description provided for @familyStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get familyStop;
+
+  /// No description provided for @familyStopAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {name} now?'**
+  String familyStopAsk(String name);
+
+  /// No description provided for @familyStopWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'What they saw before stays known to them.'**
+  String get familyStopWhy;
+
+  /// No description provided for @familyStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sees nothing any more'**
+  String familyStopped(String name);
+
+  /// No description provided for @familyLonger.
+  ///
+  /// In en, this message translates to:
+  /// **'Change how long'**
+  String get familyLonger;
+
+  /// No description provided for @familyInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks you to look after them'**
+  String familyInvite(String name);
+
+  /// No description provided for @familyYouWouldSee.
+  ///
+  /// In en, this message translates to:
+  /// **'You will see'**
+  String get familyYouWouldSee;
+
+  /// No description provided for @familyNotInName.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot book, order or pay for them.'**
+  String get familyNotInName;
+
+  /// No description provided for @familyAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Look after {name}'**
+  String familyAccept(String name);
+
+  /// No description provided for @familyDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'No, thank you'**
+  String get familyDecline;
+
+  /// No description provided for @familyDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is told that you said no'**
+  String familyDeclined(String name);
+
+  /// No description provided for @familyInviteOver.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation is over'**
+  String get familyInviteOver;
+
+  /// No description provided for @familyInviteOverWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'It was used, taken back or is too old. Ask for a new one.'**
+  String get familyInviteOverWhy;
+
+  /// No description provided for @familyInviteOther.
+  ///
+  /// In en, this message translates to:
+  /// **'This is for another number'**
+  String get familyInviteOther;
+
+  /// No description provided for @familyInviteOtherWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with the number it was sent for.'**
+  String get familyInviteOtherWhy;
+
+  /// No description provided for @familySayAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'You ask {name} to look after you'**
+  String familySayAsk(String name);
+
+  /// No description provided for @familySayAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} lets you see their day'**
+  String familySayAsks(String name);
+
+  /// No description provided for @familyAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Look after me'**
+  String get familyAskTitle;
+
+  /// No description provided for @familyCallNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call now'**
+  String get familyCallNow;
+
+  /// No description provided for @familyCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} Nothing is shown before they accept.'**
+  String familyCovers(String what);
+
   /// No description provided for @helpTitle.
   ///
   /// In en, this message translates to:
@@ -5519,23 +5993,11 @@ abstract class AppWords {
   /// **'{medicine} at {time}'**
   String homeNextDose(String medicine, String time);
 
-  /// No description provided for @homeTakenOf.
-  ///
-  /// In en, this message translates to:
-  /// **'{taken} of {all} doses taken'**
-  String homeTakenOf(int taken, int all);
-
   /// No description provided for @homeNoAmount.
   ///
   /// In en, this message translates to:
   /// **'No dose recorded, ask your prescriber'**
   String get homeNoAmount;
-
-  /// No description provided for @homeNoDoses.
-  ///
-  /// In en, this message translates to:
-  /// **'Your medicines will show here'**
-  String get homeNoDoses;
 
   /// No description provided for @homeAddMedicine.
   ///
@@ -5836,6 +6298,72 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Visit on {day} confirmed'**
   String homeEventVisitOn(String day);
+
+  /// No description provided for @homePhotoOfRx.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of a prescription'**
+  String get homePhotoOfRx;
+
+  /// No description provided for @homeNoDosesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses today'**
+  String get homeNoDosesToday;
+
+  /// No description provided for @homeTodaysRx.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s prescription'**
+  String get homeTodaysRx;
+
+  /// No description provided for @homeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get homeOpen;
+
+  /// No description provided for @homeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get homeNext;
+
+  /// No description provided for @homeNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get homeNotNow;
+
+  /// No description provided for @homeStepContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an emergency contact'**
+  String get homeStepContact;
+
+  /// No description provided for @homeStepContactWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Told when you press SOS'**
+  String get homeStepContactWhy;
+
+  /// No description provided for @homeStepMedicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in your Medical ID'**
+  String get homeStepMedicalId;
+
+  /// No description provided for @homeStepMedicalIdWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'For whoever helps you'**
+  String get homeStepMedicalIdWhy;
+
+  /// No description provided for @homeRxMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 medicine} other{{n} medicines}}'**
+  String homeRxMedicines(int n);
 
   /// No description provided for @insuranceTitle.
   ///
@@ -6364,18 +6892,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Running low'**
   String get medicinesLow;
-
-  /// No description provided for @medicinesOfPack.
-  ///
-  /// In en, this message translates to:
-  /// **'of {amount} left'**
-  String medicinesOfPack(String amount);
-
-  /// No description provided for @medicinesUnitLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'{unit} left'**
-  String medicinesUnitLeft(String unit);
 
   /// No description provided for @medicinesSayOf.
   ///
@@ -7426,6 +7942,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'On its way'**
   String get medicinesOnWay;
+
+  /// No description provided for @medicinesTakenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'taken today'**
+  String get medicinesTakenToday;
 
   /// No description provided for @pharmacyTitle.
   ///
@@ -9260,13 +9782,13 @@ abstract class AppWords {
   /// No description provided for @privacyTermsName.
   ///
   /// In en, this message translates to:
-  /// **'{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} scores{Scores are not a diagnosis} fees{Fees show before you pay} other{18 or older}}'**
+  /// **'{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} diagnosis{The app makes no diagnosis} fees{Fees show before you pay} other{18 or older}}'**
   String privacyTermsName(String term);
 
   /// No description provided for @privacyTermsSay.
   ///
   /// In en, this message translates to:
-  /// **'{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} scores{They are wellness insights.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}'**
+  /// **'{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} diagnosis{Ask a doctor before you act on a value.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}'**
   String privacyTermsSay(String term);
 
   /// No description provided for @privacyTermsLaw.
@@ -10331,12 +10853,6 @@ abstract class AppWords {
   /// **'This phone, what works on it'**
   String get profileSayThisPhone;
 
-  /// No description provided for @profileDarkTheme.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark theme'**
-  String get profileDarkTheme;
-
   /// No description provided for @profileLanguageName.
   ///
   /// In en, this message translates to:
@@ -10774,6 +11290,72 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Backup is off'**
   String get profileBackupIsOff;
+
+  /// No description provided for @profileLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get profileLook;
+
+  /// No description provided for @profileSayLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look, light or dark, and clear edges'**
+  String get profileSayLook;
+
+  /// No description provided for @profileLookPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'As phone'**
+  String get profileLookPhone;
+
+  /// No description provided for @profileLookLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get profileLookLight;
+
+  /// No description provided for @profileLookDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get profileLookDark;
+
+  /// No description provided for @profileClearEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear edges'**
+  String get profileClearEdges;
+
+  /// No description provided for @profileClearEdgesWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'For bright sun'**
+  String get profileClearEdgesWhy;
+
+  /// No description provided for @profileNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Without internet'**
+  String get profileNoInternet;
+
+  /// No description provided for @profileCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep copies'**
+  String get profileCopies;
+
+  /// No description provided for @profileCopiesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines, visits, records, cards'**
+  String get profileCopiesOf;
+
+  /// No description provided for @profileCopiesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off, for a shared phone'**
+  String get profileCopiesOff;
 
   /// No description provided for @records.
   ///
@@ -11708,7 +12290,7 @@ abstract class AppWords {
   /// No description provided for @recordsDraftsNote.
   ///
   /// In en, this message translates to:
-  /// **'Unchecked values stay drafts, not in your scores'**
+  /// **'Unchecked values stay drafts'**
   String get recordsDraftsNote;
 
   /// No description provided for @recordsFieldKind.
@@ -11858,7 +12440,7 @@ abstract class AppWords {
   /// No description provided for @recordsPaperSavedWhere.
   ///
   /// In en, this message translates to:
-  /// **'It is in {category} as a document only. Your scores do not change.'**
+  /// **'It is in {category} as a document only.'**
   String recordsPaperSavedWhere(String category);
 
   /// No description provided for @recordsDrafts.
@@ -11981,18 +12563,6 @@ abstract class AppWords {
   /// **'The score is not a diagnosis. Ask a doctor before you act on it.'**
   String get recordsScoreNote;
 
-  /// No description provided for @recordsNoScores.
-  ///
-  /// In en, this message translates to:
-  /// **'No scores yet'**
-  String get recordsNoScores;
-
-  /// No description provided for @recordsNoScoresWords.
-  ///
-  /// In en, this message translates to:
-  /// **'They come from your lab reports.'**
-  String get recordsNoScoresWords;
-
   /// No description provided for @recordsOf100.
   ///
   /// In en, this message translates to:
@@ -12088,6 +12658,42 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'min {value}'**
   String recordsMin(String value);
+
+  /// No description provided for @recordsNoParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get recordsNoParts;
+
+  /// No description provided for @recordsNoPartsWords.
+  ///
+  /// In en, this message translates to:
+  /// **'It fills from your lab reports.'**
+  String get recordsNoPartsWords;
+
+  /// No description provided for @recordsValuesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From your labs and papers. Not a diagnosis.'**
+  String get recordsValuesNote;
+
+  /// No description provided for @recordsAskList.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a doctor about'**
+  String get recordsAskList;
+
+  /// No description provided for @recordsAlsoAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Also ask about'**
+  String get recordsAlsoAsk;
+
+  /// No description provided for @recordsValues.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No values yet} =1{1 value} other{{n} values}}'**
+  String recordsValues(int n);
 
   /// No description provided for @remindersTitle.
   ///
@@ -12977,6 +13583,12 @@ abstract class AppWords {
   /// **'Once signed in, you can send it from Help.'**
   String get startAfterSignIn;
 
+  /// No description provided for @startLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get startLanguage;
+
   /// No description provided for @trackTitle.
   ///
   /// In en, this message translates to:
@@ -13034,7 +13646,7 @@ abstract class AppWords {
   /// No description provided for @trackSources.
   ///
   /// In en, this message translates to:
-  /// **'Where data comes from'**
+  /// **'Data sources'**
   String get trackSources;
 
   /// No description provided for @trackPlan.
@@ -13132,18 +13744,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n} readings in a row {side, select, above{above target} other{below target}}'**
   String trackInARow(int n, String side);
-
-  /// No description provided for @trackMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Message {name}'**
-  String trackMessage(String name);
-
-  /// No description provided for @trackFindDoctor.
-  ///
-  /// In en, this message translates to:
-  /// **'Find a doctor'**
-  String get trackFindDoctor;
 
   /// No description provided for @trackLast.
   ///
@@ -13438,12 +14038,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'All done'**
   String get trackAllDone;
-
-  /// No description provided for @trackLeftWord.
-  ///
-  /// In en, this message translates to:
-  /// **'left'**
-  String get trackLeftWord;
 
   /// No description provided for @trackLate.
   ///
@@ -13766,7 +14360,7 @@ abstract class AppWords {
   /// No description provided for @trackWrong.
   ///
   /// In en, this message translates to:
-  /// **'Press a wrong one to remove it'**
+  /// **'Press a wrong one to correct it'**
   String get trackWrong;
 
   /// No description provided for @trackRemoveAsk.
@@ -13774,18 +14368,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Remove {value}?'**
   String trackRemoveAsk(String value);
-
-  /// No description provided for @trackRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove'**
-  String get trackRemove;
-
-  /// No description provided for @trackRemoved.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading removed'**
-  String get trackRemoved;
 
   /// No description provided for @trackYourGoal.
   ///
@@ -14219,59 +14801,23 @@ abstract class AppWords {
   /// **'Cancel this payment'**
   String get visitsStopPaying;
 
-  /// No description provided for @visitsNotCharged.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was charged. Nothing is booked yet.'**
-  String get visitsNotCharged;
-
-  /// No description provided for @visitsWasCharged.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} was charged, but nothing is booked. It comes back by {date}.'**
-  String visitsWasCharged(String amount, String date);
-
-  /// No description provided for @visitsWasChargedOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} was charged, but nothing is booked. It goes back to you.'**
-  String visitsWasChargedOpen(String amount);
-
   /// No description provided for @visitsStopped.
   ///
   /// In en, this message translates to:
-  /// **'You cancelled the payment'**
+  /// **'You cancelled the payment.'**
   String get visitsStopped;
 
   /// No description provided for @visitsNoneArrived.
   ///
   /// In en, this message translates to:
-  /// **'No payment arrived'**
+  /// **'No payment arrived.'**
   String get visitsNoneArrived;
-
-  /// No description provided for @visitsWasI.
-  ///
-  /// In en, this message translates to:
-  /// **'Was I charged?'**
-  String get visitsWasI;
-
-  /// No description provided for @visitsNoCharge.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was charged for this order'**
-  String get visitsNoCharge;
 
   /// No description provided for @visitsGetHelp.
   ///
   /// In en, this message translates to:
   /// **'Get help'**
   String get visitsGetHelp;
-
-  /// No description provided for @visitsKept.
-  ///
-  /// In en, this message translates to:
-  /// **'You are offline. Your time and choice are kept.'**
-  String get visitsKept;
 
   /// No description provided for @visitsHoldOver.
   ///
@@ -15077,6 +15623,30 @@ abstract class AppWords {
   /// **'Try again'**
   String get visitsCallAgain;
 
+  /// No description provided for @visitsKeptUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time is kept until {time}.'**
+  String visitsKeptUntil(String time);
+
+  /// No description provided for @visitsNothingBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is booked.'**
+  String get visitsNothingBooked;
+
+  /// No description provided for @visitsBackBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {date}. Nothing is booked.'**
+  String visitsBackBy(String date);
+
+  /// No description provided for @visitsNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment did not go through.'**
+  String get visitsNotDone;
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:
@@ -15626,20 +16196,14 @@ abstract class AppWords {
   /// No description provided for @payTimedOut.
   ///
   /// In en, this message translates to:
-  /// **'Not approved in time, so nothing was charged.'**
+  /// **'It was not approved in time.'**
   String get payTimedOut;
 
   /// No description provided for @payDeclined.
   ///
   /// In en, this message translates to:
-  /// **'Your bank said no. Nothing was charged.'**
+  /// **'Your bank said no.'**
   String get payDeclined;
-
-  /// No description provided for @payAnotherWay.
-  ///
-  /// In en, this message translates to:
-  /// **'Pay another way'**
-  String get payAnotherWay;
 
   /// No description provided for @switchFor.
   ///
@@ -16480,6 +17044,258 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Settings'**
   String get notifySettings;
+
+  /// No description provided for @dosesTakenOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {all} doses taken'**
+  String dosesTakenOf(int taken, int all);
+
+  /// No description provided for @worksOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'These still work'**
+  String get worksOffline;
+
+  /// No description provided for @worksOfflineMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get worksOfflineMedicines;
+
+  /// No description provided for @worksOfflineMedicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical ID'**
+  String get worksOfflineMedicalId;
+
+  /// No description provided for @worksOfflineCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 112'**
+  String get worksOfflineCall;
+
+  /// No description provided for @moneyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get moneyYou;
+
+  /// No description provided for @moneyNotCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was charged'**
+  String get moneyNotCharged;
+
+  /// No description provided for @moneyNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was sent'**
+  String get moneyNotSent;
+
+  /// No description provided for @moneyGoingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is coming back'**
+  String moneyGoingBack(String amount);
+
+  /// No description provided for @moneyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not know yet if you paid'**
+  String get moneyUnknown;
+
+  /// No description provided for @moneyCheckFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before you pay again.'**
+  String get moneyCheckFirst;
+
+  /// No description provided for @moneyBankShows.
+  ///
+  /// In en, this message translates to:
+  /// **'My bank took it'**
+  String get moneyBankShows;
+
+  /// No description provided for @moneyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get moneyHelp;
+
+  /// No description provided for @moneyBankTook.
+  ///
+  /// In en, this message translates to:
+  /// **'If your bank took {amount}'**
+  String moneyBankTook(String amount);
+
+  /// No description provided for @moneyComesBack.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes back by itself.'**
+  String get moneyComesBack;
+
+  /// No description provided for @moneyBackBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Back by'**
+  String get moneyBackBy;
+
+  /// No description provided for @moneyAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After that, from your bank'**
+  String get moneyAfter;
+
+  /// No description provided for @moneyPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day'**
+  String moneyPerDay(String amount);
+
+  /// No description provided for @moneyAskBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your bank'**
+  String get moneyAskBank;
+
+  /// No description provided for @moneyRule.
+  ///
+  /// In en, this message translates to:
+  /// **'A rule of the Reserve Bank for UPI and cards'**
+  String get moneyRule;
+
+  /// No description provided for @moneyRuleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bank decides how long it takes.'**
+  String get moneyRuleNone;
+
+  /// No description provided for @moneyAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the payment again'**
+  String get moneyAskAgain;
+
+  /// No description provided for @logMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message {name}'**
+  String logMessage(String name);
+
+  /// No description provided for @logFindDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a doctor'**
+  String get logFindDoctor;
+
+  /// No description provided for @logRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get logRemove;
+
+  /// No description provided for @logUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get logUndo;
+
+  /// No description provided for @logRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String logRemoved(String name);
+
+  /// No description provided for @logIsRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this right?'**
+  String get logIsRight;
+
+  /// No description provided for @logYesSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, save it'**
+  String get logYesSave;
+
+  /// No description provided for @logChangeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it'**
+  String get logChangeIt;
+
+  /// No description provided for @logAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again'**
+  String get logAgain;
+
+  /// No description provided for @careItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{item, select, doses{Today’s medicines} missedDose{Missed dose} visits{Next visit} lowStock{Running low} readings{Readings} sos{SOS} other{{item}}}'**
+  String careItem(String item);
+
+  /// No description provided for @careTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all} taken'**
+  String careTaken(int n, int all);
+
+  /// No description provided for @careNotMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 dose not marked} other{{n} doses not marked}}'**
+  String careNotMarked(int n);
+
+  /// No description provided for @careNoNews.
+  ///
+  /// In en, this message translates to:
+  /// **'No news yet'**
+  String get careNoNews;
+
+  /// No description provided for @careSos.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS sent, {time}'**
+  String careSos(String time);
+
+  /// No description provided for @careSayPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {state}'**
+  String careSayPerson(String name, String state);
+
+  /// No description provided for @newsDoseMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'{who}: a dose is not marked'**
+  String newsDoseMissed(String who);
+
+  /// No description provided for @newsRelativeSos.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} sent an SOS'**
+  String newsRelativeSos(String who);
+
+  /// No description provided for @newsCarerJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} looks after you now'**
+  String newsCarerJoined(String who);
+
+  /// No description provided for @newsCarerLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} no longer looks after you'**
+  String newsCarerLeft(String who);
+
+  /// No description provided for @newsCareEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'You no longer look after {who}'**
+  String newsCareEnded(String who);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

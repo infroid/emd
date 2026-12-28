@@ -17,9 +17,11 @@ void main() {
   testWidgets('looking and being a nominee are told apart', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/you/family'));
     expect(find.text('View only, until 31 Aug'), findsOneWidget);
+    await tester.ensureVisible(find.textContaining('You never see them'));
+    await phone.wait();
     expect(find.text('Consent, 42 hours left'), findsOneWidget);
     expect(find.textContaining('You never see them'), findsOneWidget);
-    await phone.press(RegExp('^Aanya Patel'));
+    await phone.press(RegExp('^Aanya Patel, View only'));
     expect(phone.page, 'familyMember');
     await phone.press('Back');
     await phone.press(RegExp('^Meera Patel'));
@@ -28,7 +30,9 @@ void main() {
 
   testWidgets('a nominee without a request gets an explanation and nothing to approve', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/you/family'));
-    await phone.press(RegExp('^Raj Patel'));
+    await tester.ensureVisible(find.textContaining('You never see them'));
+    await phone.wait();
+    await phone.press(RegExp('^Raj Patel, emergency'));
     expect(phone.page, 'family');
     expect(find.text('You never get or see the records'), findsOneWidget);
     expect(find.descendant(of: find.byType(EmdSheet), matching: find.byType(EmdButton)), findsOneWidget);
@@ -70,7 +74,7 @@ void main() {
 
   testWidgets('without a connection no old record is shown as if it was still shared', (tester) async {
     await openPhone(tester, const PatientApp(first: '$share/records'), change: (s) => s.offline = true);
-    expect(find.text('You are offline'), findsOneWidget);
+    expect(find.text('This page needs the internet'), findsOneWidget);
     expect(find.byType(EmdRow), findsNothing);
   });
 

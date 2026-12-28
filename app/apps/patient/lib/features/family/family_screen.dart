@@ -1,4 +1,3 @@
-import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -6,53 +5,87 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import 'family_controller.dart';
 import 'family_words.dart';
 import 'widgets/nominee_sheet.dart';
+import 'widgets/person_rings.dart';
 
-/// Two different things side by side: records someone lets the person look at, and people who named them as nominee, where a hospital
-/// gets the records and never the person. Nothing here invites, asks for or extends access.
+/// Everybody around this person: whom they look after, who looks after them, what others share with them, and who named them as nominee.
 class FamilyScreen extends ConsumerWidget {
   const FamilyScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => EmdPage(
-    head: EmdHead(context.words.familyTitle, leading: const BackKey()),
-    children: [
-      AsyncView(
-        ref.watch(familyProvider),
-        onRetry: () => ref.invalidate(familyProvider),
-        builder: (_, family) => _People(family),
-      ),
-    ],
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final w = context.words, now = ref.watch(nowProvider);
+    final people = ref.watch(caredPeopleProvider),
+        carers = ref.watch(carersProvider),
+        family = ref.watch(familyProvider);
+    final nobody =
+        (people.value?.isEmpty ?? false) && (carers.value?.isEmpty ?? false) && (family.value?.isEmptyAt(now) ?? false);
+    void ask() => context.open('inviteCarer');
+    return EmdPage(
+      head: EmdHead(w.familyTitle, leading: const BackKey()),
+      foot: nobody ? null : EmdFoot(children: [EmdButton.quiet(w.familyAskSomeone, onPressed: ask)]),
+      children: nobody
+          ? [
+              EmdEmpty(
+                w.familyAskNobody,
+                obj: Obj.people,
+                words: w.familyAskWhy,
+                action: w.familyAskSomeone,
+                onAction: ask,
+              ),
+            ]
+          : [
+              AsyncView(
+                people,
+                part: true,
+                rows: 2,
+                onRetry: () => ref.invalidate(caredPeopleProvider),
+                builder: (_, people) => CaredRings(people),
+              ),
+              AsyncView(
+                carers,
+                part: true,
+                rows: 1,
+                onRetry: () => ref.invalidate(carersProvider),
+                builder: (_, carers) => CarerRings(carers),
+              ),
+              AsyncView(
+                family,
+                rows: 2,
+                onRetry: () => ref.invalidate(familyProvider),
+                builder: (_, family) => _Others(family),
+              ),
+            ],
+    );
+  }
 }
 
-class _People extends ConsumerWidget {
-  const _People(this.family);
+extension on Family {
+  List<IncomingShare> sharesAt(DateTime now) => shares.where((s) => s.endsAt.isAfter(now)).toList();
+  bool isEmptyAt(DateTime now) => nomineeRoles.isEmpty && sharesAt(now).isEmpty;
+}
+
+/// Two different things: records someone lets the person look at, and people who named them as nominee, where a hospital gets the records
+/// and never the person.
+class _Others extends ConsumerWidget {
+  const _Others(this.family);
   final Family family;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, roles = family.nomineeRoles, now = ref.watch(nowProvider);
-    final shares = family.shares.where((s) => s.endsAt.isAfter(now)).toList();
-    if (shares.isEmpty && roles.isEmpty) {
-      return EmdEmpty(w.familyNobody, obj: Obj.people, words: w.familyNobodyWhy);
-    }
+    final shares = family.sharesAt(now);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (shares.isNotEmpty) ...[
-          EmdSection(w.familySharedWithYou, first: true),
-          EmdRings(
-            [for (final s in shares) _share(context, s, now)],
-            columns: shares.length == 1 ? 1 : 2,
-            size: shares.length == 1 ? 148 : 112,
-          ),
+          EmdSection(w.familySharedWithYou),
+          EmdRings([for (final s in shares) _share(context, s)]),
         ],
         if (roles.isNotEmpty) ...[
-          EmdSection(w.familyNomineeFor, first: shares.isEmpty),
-          EmdRings([for (final r in roles) _role(context, ref, r, now)], columns: 2, size: 112),
+          EmdSection(w.familyNomineeFor),
+          EmdRings([for (final r in roles) _role(context, r, now)]),
           const Gap.slab(),
           // For a lawyer to confirm: what a nominee can do.
           Words.small(w.familyNomineeCan, center: true),
@@ -61,39 +94,17 @@ class _People extends ConsumerWidget {
     );
   }
 
-  RingItem _person(
-    String name, {
-    required String sub,
-    RingFill? fill,
-    RingPart tone = RingPart.done,
-    required String say,
-    required VoidCallback onPressed,
-  }) {
-    final face = pictureOf(name);
-    return RingItem(
-      name,
-      sub: sub,
-      obj: face,
-      number: face == null ? initialsOf(name) : null,
-      fill: fill,
-      tone: tone,
-      say: say,
-      onPressed: onPressed,
-    );
-  }
-
-  RingItem _share(BuildContext context, IncomingShare s, DateTime now) {
+  RingItem _share(BuildContext context, IncomingShare s) {
     final w = context.words, until = w.familyLookUntil(context.untilDay(s.endsAt));
-    return _person(
+    return personRing(
       s.ownerName,
       sub: until,
-      fill: RingShare(shareLeft(s.startedOn.at(0), s.endsAt, now)),
       say: '${s.ownerName}, $until',
       onPressed: () => context.open('familyMember', {'id': s.id}),
     );
   }
 
-  RingItem _role(BuildContext context, WidgetRef ref, NomineeRole r, DateTime now) {
+  RingItem _role(BuildContext context, NomineeRole r, DateTime now) {
     final w = context.words, id = r.authorisationId, end = r.authorisedUntil;
     final left = end == null ? null : context.leftUntil(end, now: now, byHours: true);
     final state = switch ((id, left)) {
@@ -101,12 +112,9 @@ class _People extends ConsumerWidget {
       (_, null) => w.familyConsentOver,
       (_, final left?) => w.familyConsentLeft(left.number, left.unit),
     };
-    // when it began is only known there. Until then the ring is full: it runs
-    final start = id == null || left == null ? null : ref.watch(emergencyAuthorisationProvider(id)).value?.startedAt;
-    return _person(
+    return personRing(
       r.patientName,
       sub: state,
-      fill: left == null ? null : RingShare(start == null ? 1 : shareLeft(start, end!, now)),
       tone: left == null ? RingPart.done : RingPart.late,
       say: w.familySayRole(r.patientName, state),
       onPressed: () =>

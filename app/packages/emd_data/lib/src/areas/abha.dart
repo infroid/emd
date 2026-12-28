@@ -16,7 +16,7 @@ import 'rights.dart';
 import 'visits.dart';
 
 /// The ABHA, if there is one, and what is waiting.
-final abhaProvider = FutureProvider<AbhaOverview>((ref) => ask(() => ref.watch(apiProvider).abha.getAbha()));
+final abhaProvider = FutureProvider<AbhaOverview>((ref) => ask(() => ref.watch(keptApiProvider).abha.getAbha()));
 
 /// The card as a file to save.
 final abhaCardProvider = FutureProvider.autoDispose<FileRef>(

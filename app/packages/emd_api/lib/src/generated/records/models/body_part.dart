@@ -5,16 +5,16 @@ import 'body_part_state.dart';
 import 'body_part_value.dart';
 import 'record_ref.dart';
 
-/// Not a diagnosis. The score comes from the lab values and papers in the records. Readings stay on the phone and are not in it, and neither are values nobody checked. How it is worked out, every score and every state have to be checked by a clinician
+/// Not a diagnosis. The score comes from the lab values and papers in the records. Readings stay on the phone and are not in it, and neither are values nobody checked. Without a score and a state the app shows the values and the records only
 class BodyPart {
   const BodyPart({
     required this.id,
 
-    /// 0 to 100
-    required this.score,
+    /// 0 to 100. Left out until a clinician has approved how it is worked out
+    this.score,
 
     /// `watch`: worth talking to a doctor about
-    required this.state,
+    this.state,
 
     /// The key values. The app adds its own readings
     required this.values,
@@ -32,8 +32,8 @@ class BodyPart {
 
   factory BodyPart.fromJson(Map<String, Object?> json) => BodyPart(
     id: BodyPartId.fromJson(json["id"]),
-    score: json["score"] as int,
-    state: BodyPartState.fromJson(json["state"]),
+    score: json.containsKey("score") ? json["score"] as int : null,
+    state: json.containsKey("state") ? BodyPartState.fromJson(json["state"]) : null,
     values: (json["values"] as List<Object?>)
         .map((item) => BodyPartValue.fromJson(item as Map<String, Object?>))
         .toList(),
@@ -50,11 +50,11 @@ class BodyPart {
 
   final BodyPartId id;
 
-  /// 0 to 100
-  final int score;
+  /// 0 to 100. Left out until a clinician has approved how it is worked out
+  final int? score;
 
   /// `watch`: worth talking to a doctor about
-  final BodyPartState state;
+  final BodyPartState? state;
 
   /// The key values. The app adds its own readings
   final List<BodyPartValue> values;
@@ -76,8 +76,8 @@ class BodyPart {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "id": this.id.toJson(),
-    "score": this.score,
-    "state": this.state.toJson(),
+    if (this.score != null) "score": this.score,
+    if (this.state != null) "state": this.state?.toJson(),
     "values": this.values.map((item) => item.toJson()).toList(),
     "records": this.records.map((item) => item.toJson()).toList(),
     "speciality": this.speciality,

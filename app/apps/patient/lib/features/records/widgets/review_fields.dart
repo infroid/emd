@@ -32,7 +32,6 @@ class OpenFields extends StatelessWidget {
                 f.name ?? '',
                 number: f.value ?? '?',
                 unit: f.value == null ? null : f.unit,
-                fill: const RingShare(1),
                 tone: RingPart.watch,
                 sub: _or(context, f) ?? context.words.recordsNotChecked,
                 say: _said(context, review, f),
@@ -60,9 +59,7 @@ class OpenFields extends StatelessWidget {
   }
 
   List<Widget> _dial(BuildContext context, RecordDraftField f) => [
-    EmdDial.parts(
-      const [RingPart.watch],
-      size: 200,
+    EmdDial.plain(
       label: _said(context, review, f),
       onPressed: () => onCheck(f),
       children: [DiscSmall(f.name ?? ''), DiscNumber(f.value ?? '?'), if (f.unit != null) DiscSmall(f.unit!)],

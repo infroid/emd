@@ -11,7 +11,8 @@ import 'body_controller.dart';
 import 'widgets/body_words.dart';
 import 'widgets/part_menu.dart';
 
-/// One part of the body: its score, the values and the records behind it, and the doctor to ask.
+/// One part of the body: the values and the records behind it, and the doctor to ask. Its score only once a clinician has approved how it
+/// is worked out.
 class OrganScreen extends ConsumerWidget {
   const OrganScreen({super.key, required this.id});
   final String id;
@@ -44,21 +45,13 @@ class _Part extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdDial.share(
-          p.score / 100,
-          size: 248,
-          tone: p.watched ? RingPart.watch : RingPart.done,
-          label: context.sayPart(p),
-          children: [
-            EmdObject(bodyPartObj(p.id), size: 56),
-            DiscNumber(context.say.number(p.score)),
-            DiscSmall(w.recordsOf100),
-          ],
-        ),
+        _hero(context),
         const Gap(),
-        if (p.watched) Words(w.recordsWatch, tone: Tone.warn, strong: true, center: true),
-        if (p.toAsk.isNotEmpty || !p.watched)
-          Words(p.toAsk.isEmpty ? w.recordsNothingFound : context.askAbout(p), tone: Tone.muted, center: true),
+        if (p.score != null && p.watched) Words(w.recordsWatch, tone: Tone.warn, strong: true, center: true),
+        if (p.toAsk.isNotEmpty)
+          Words(context.askAbout(p), tone: Tone.muted, center: true)
+        else if (p.score != null && !p.watched)
+          Words(w.recordsNothingFound, tone: Tone.muted, center: true),
         const Gap.slab(),
         if (readings.isNotEmpty) ...[
           EmdRings([
@@ -83,8 +76,20 @@ class _Part extends ConsumerWidget {
           EmdSlab(children: [for (final r in p.records) RecordRow.ref(r, from: false)]),
         ],
         const Gap(),
-        Words.small(w.recordsScoreNote, center: true),
+        Words.small(p.score == null ? w.recordsValuesNote : w.recordsScoreNote, center: true),
       ],
+    );
+  }
+
+  Widget _hero(BuildContext context) {
+    final p = part, score = p.score, obj = EmdObject(bodyPartObj(p.id), size: score == null ? 116 : 56);
+    if (score == null) return EmdDial.plain(label: context.sayPart(p), children: [obj]);
+    return EmdDial.share(
+      score / 100,
+      size: 248,
+      tone: p.watched ? RingPart.watch : RingPart.done,
+      label: context.sayPart(p),
+      children: [obj, DiscNumber(context.say.number(score)), DiscSmall(context.words.recordsOf100)],
     );
   }
 }

@@ -60,6 +60,7 @@ class _SupportChatScreenState extends ConsumerState<SupportChatScreen> {
         AsyncView(
           ref.watch(supportMessagesProvider),
           onRetry: () => ref.invalidate(supportMessagesProvider),
+          part: true,
           builder: (_, messages) => SupportTalk(messages, chat: _chat),
         ),
       ],

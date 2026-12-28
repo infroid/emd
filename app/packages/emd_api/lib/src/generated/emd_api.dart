@@ -10,6 +10,7 @@ import 'exports.dart'
         ClinicClient,
         DoctorsClient,
         EmergencyClient,
+        FamilyClient,
         MeClient,
         MedicinesClient,
         PharmacyClient,
@@ -35,6 +36,7 @@ final class EmdApi {
   late final clients.ClinicClient clinic = clients.ClinicClient(_client);
   late final clients.DoctorsClient doctors = clients.DoctorsClient(_client);
   late final clients.EmergencyClient emergency = clients.EmergencyClient(_client);
+  late final clients.FamilyClient family = clients.FamilyClient(_client);
   late final clients.MeClient me = clients.MeClient(_client);
   late final clients.MedicinesClient medicines = clients.MedicinesClient(_client);
   late final clients.PharmacyClient pharmacy = clients.PharmacyClient(_client);

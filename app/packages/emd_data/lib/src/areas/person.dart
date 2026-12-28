@@ -4,19 +4,23 @@ import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
 import '../mock/handlers/me/sign_in.dart' show lastMailedToken;
 import '../net/api.dart';
+import '../net/kept.dart';
 import 'consents.dart';
 import 'doctors.dart';
+import 'family.dart';
 import 'record_shares.dart';
 import 'rights.dart';
 import 'visits.dart';
 
 /// Who is signed in, with the rows that other areas fill in: main doctor, ABHA and insurer.
-final personProvider = FutureProvider<Person>((ref) => ask(() => ref.watch(apiProvider).me.getPerson()));
+final personProvider = FutureProvider<Person>((ref) => ask(() => ref.watch(keptApiProvider).me.getPerson()));
 
-final medicalIdProvider = FutureProvider<MedicalId>((ref) => ask(() => ref.watch(apiProvider).me.getMedicalId()));
+final medicalIdProvider = FutureProvider<MedicalId>((ref) => ask(() => ref.watch(keptApiProvider).me.getMedicalId()));
 
 /// Emergency contacts, in the order they are called.
-final contactsProvider = FutureProvider<List<Contact>>((ref) => ask(() => ref.watch(apiProvider).me.listContacts()));
+final contactsProvider = FutureProvider<List<Contact>>(
+  (ref) => ask(() => ref.watch(keptApiProvider).me.listContacts()),
+);
 
 /// Language, notifications and privacy.
 final settingsProvider = FutureProvider<PersonSettings>((ref) => ask(() => ref.watch(apiProvider).me.getSettings()));
@@ -93,7 +97,9 @@ class PersonRepository {
   void _begin(String? token) {
     final session = _ref.read(sessionProvider.notifier);
     token == null ? session.close() : session.open(token);
-    _ref.invalidate(apiProvider);
+    _ref
+      ..invalidate(apiProvider)
+      ..invalidate(keptAnswersProvider);
   }
 
   // ── Details, Medical ID and contacts ──
@@ -150,6 +156,7 @@ class PersonRepository {
     doctorViewsProvider,
     doctorViewProvider,
     aiAssistantsProvider,
+    carersProvider,
     heldDataProvider,
     visitsProvider,
     visitProvider,

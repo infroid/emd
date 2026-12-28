@@ -84,6 +84,7 @@ class _PcpPickerScreenState extends ConsumerState<PcpPickerScreen> {
           ref.watch(mainChoicesProvider(_asked)),
           loading: w.doctorsFinding,
           rows: 5,
+          part: true,
           onRetry: () => ref.invalidate(doctorSearchProvider(mainQuery(_asked))),
           builder: (_, found) => _list(found.doctors, pick, more: found.more),
         ),

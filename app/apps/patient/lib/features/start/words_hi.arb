@@ -59,9 +59,9 @@
   "startSave": "सेव करें",
   "startUseNumber": "यही नंबर रखें",
   "startCollect": "हम क्या लेंगे",
-  "startCollectName": "{kind, select, identity{पहचान} health{रिकॉर्ड} location{स्थान} other{डिवाइस}}",
+  "startCollectName": "{kind, select, identity{पहचान} health{रिकॉर्ड} location{लोकेशन} other{डिवाइस}}",
   "startCollectShort": "{kind, select, identity{आपसे संपर्क} health{पूछकर ही साझा} location{SOS, नज़दीकी खोज} other{सुरक्षा, 1 साल}}",
-  "startCollectTitle": "{kind, select, identity{पहचान और संपर्क} health{स्वास्थ्य रिकॉर्ड} location{स्थान} other{डिवाइस और सुरक्षा लॉग}}",
+  "startCollectTitle": "{kind, select, identity{पहचान और संपर्क} health{स्वास्थ्य रिकॉर्ड} location{लोकेशन} other{डिवाइस और सुरक्षा लॉग}}",
   "startCollectWhy": "{kind, select, identity{खाता बनाने और आपसे संपर्क के लिए} health{संभालकर रखने और सिर्फ़ आपके चुने लोगों को दिखाने के लिए} location{सिर्फ़ SOS के दौरान या नज़दीकी खोज में} other{खाते की सुरक्षा के लिए। 1 साल तक।}}",
   "startCollectItems": "{kind, select, identity{नाम, जन्म तिथि, लिंग, मोबाइल, ईमेल, पता} health{रिपोर्ट, पर्चे, एलर्जी और बीमारियाँ, जो आप जोड़ें। माप सिर्फ़ तब, जब आप साझा करें।} location{SOS के दौरान या पास की खोज में आपकी जगह} other{डिवाइस मॉडल, ऐप संस्करण, IP पता, एक्सेस लॉग}}",
   "startConsent": "आपकी सहमति",
@@ -84,5 +84,6 @@
   "startOfficerName": "नाम",
   "startOfficerNone": "अभी तय नहीं",
   "startOfficerAddress": "पता",
-  "startAfterSignIn": "साइन इन के बाद इसे मदद से भेज सकते हैं।"
+  "startAfterSignIn": "साइन इन के बाद इसे मदद से भेज सकते हैं।",
+  "startLanguage": "भाषा"
 }

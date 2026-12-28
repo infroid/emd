@@ -8,10 +8,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/medical_id.dart';
+import '../../../shared/show_field.dart';
 import '../medical_draft.dart';
 import 'blood_dial.dart';
 import 'med_list.dart';
-import 'show_field.dart';
 
 /// Blood group, allergies, conditions, height and weight. Nothing is saved before the button, and leaving asks first.
 class MedicalForm extends ConsumerStatefulWidget {

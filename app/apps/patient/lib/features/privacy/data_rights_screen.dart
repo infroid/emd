@@ -29,6 +29,7 @@ class DataRightsScreen extends ConsumerWidget {
         AsyncView(
           rights,
           onRetry: () => ref.invalidate(dataRightsProvider),
+          part: true,
           rows: 1,
           builder: (_, rights) => Requests(rights.requests),
         ),

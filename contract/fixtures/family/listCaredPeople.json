@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cared-raj",
+    "name": "Raj Patel",
+    "phone": "+910000000014",
+    "items": [
+      "doses",
+      "missed_dose",
+      "visits",
+      "low_stock",
+      "readings",
+      "sos"
+    ],
+    "endsAt": "2027-06-01T18:29:00Z",
+    "madeAt": "2026-06-12T07:20:00Z",
+    "dosesDue": 4,
+    "dosesTaken": 2,
+    "dosesMissed": 1
+  }
+]

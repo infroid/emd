@@ -56,10 +56,8 @@ class _Consent extends StatelessWidget {
   List<Widget> _running(BuildContext context, TimeLeft left) {
     final w = context.words, c = consent, patient = c.patientName;
     return [
-      EmdDial.share(
-        shareLeft(c.startedAt, c.endsAt, now),
-        size: 190,
-        tone: RingPart.late,
+      EmdDial.plain(
+        size: 168,
         label: w.familyLeft(left.number, left.unit),
         children: [
           DiscNumber(left.number),

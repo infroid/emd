@@ -386,7 +386,7 @@
     }
   },
   "recordsSaving": "Saving…",
-  "recordsDraftsNote": "Unchecked values stay drafts, not in your scores",
+  "recordsDraftsNote": "Unchecked values stay drafts",
   "recordsFieldKind": "{kind, select, title{Type} issuer{Lab or clinic} day{Date} patient{Patient} note{Doctor''s note} other{Value}}",
   "@recordsFieldKind": {
     "placeholders": {
@@ -473,7 +473,7 @@
     }
   },
   "recordsPaperSaved": "Original saved",
-  "recordsPaperSavedWhere": "It is in {category} as a document only. Your scores do not change.",
+  "recordsPaperSavedWhere": "It is in {category} as a document only.",
   "@recordsPaperSavedWhere": {
     "placeholders": {
       "category": {
@@ -552,8 +552,6 @@
   },
   "recordsScoresNote": "Scores come from your labs and papers. They are not a diagnosis. Talk to a doctor before you act on them.",
   "recordsScoreNote": "The score is not a diagnosis. Ask a doctor before you act on it.",
-  "recordsNoScores": "No scores yet",
-  "recordsNoScoresWords": "They come from your lab reports.",
   "recordsOf100": "of 100",
   "recordsBehind": "Records",
   "recordsAllTests": "All tests",
@@ -619,6 +617,19 @@
     "placeholders": {
       "value": {
         "type": "String"
+      }
+    }
+  },
+  "recordsNoParts": "Nothing here yet",
+  "recordsNoPartsWords": "It fills from your lab reports.",
+  "recordsValuesNote": "From your labs and papers. Not a diagnosis.",
+  "recordsAskList": "Ask a doctor about",
+  "recordsAlsoAsk": "Also ask about",
+  "recordsValues": "{n, plural, =0{No values yet} =1{1 value} other{{n} values}}",
+  "@recordsValues": {
+    "placeholders": {
+      "n": {
+        "type": "int"
       }
     }
   }

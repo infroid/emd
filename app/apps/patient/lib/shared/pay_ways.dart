@@ -120,31 +120,3 @@ class PayWait extends StatelessWidget {
     );
   }
 }
-
-/// The server says that it was not paid. Only then may a screen claim that nothing was charged.
-class PayFailed extends StatelessWidget {
-  const PayFailed({super.key, this.why, this.onOther});
-
-  /// Null: the server gave no reason, so nothing is said about the money.
-  final OrderPaymentFailure? why;
-
-  /// Asks for another way to pay.
-  final VoidCallback? onOther;
-
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words;
-    return EmdNote(
-      switch (why) {
-        OrderPaymentFailure.timedOut => w.payTimedOut,
-        OrderPaymentFailure.declined => w.payDeclined,
-        null => null,
-      },
-      title: w.payNotDone,
-      tone: Tone.bad,
-      alert: true,
-      action: onOther == null ? null : w.payAnotherWay,
-      onAction: onOther,
-    );
-  }
-}

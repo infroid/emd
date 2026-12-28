@@ -34,9 +34,6 @@ class AppWordsEn extends AppWords {
   String get offlineBody => 'Connect to the internet and try again.';
 
   @override
-  String get offlineSaved => 'Offline, saved copy';
-
-  @override
   String get faultTitle => 'That did not work';
 
   @override
@@ -92,6 +89,34 @@ class AppWordsEn extends AppWords {
 
   @override
   String get sessionEnded => 'You are signed out. Sign in again.';
+
+  @override
+  String get noInternet => 'No internet';
+
+  @override
+  String noInternetSince(String at) {
+    return 'No internet, updated $at';
+  }
+
+  @override
+  String get mayBeOld => 'Some of this may be old';
+
+  @override
+  String mayBeOldSince(String at) {
+    return 'Some of this is from $at';
+  }
+
+  @override
+  String get refresh => 'Reload';
+
+  @override
+  String get needsInternet => 'This page needs the internet';
+
+  @override
+  String get needsInternetToo => 'This needs the internet';
+
+  @override
+  String get notLoaded => 'Not loaded';
 
   @override
   String get abhaTitle => 'ABHA';
@@ -1602,6 +1627,9 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get briefNoMessages => 'Messages missing';
+
+  @override
   String get doctorsTitle => 'Find a doctor';
 
   @override
@@ -2373,18 +2401,6 @@ class AppWordsEn extends AppWords {
   @override
   String emergencyJustCall(String where) {
     String _temp0 = intl.Intl.selectLogic(where, {'known': 'Call 112.', 'other': 'Call 112 and say where you are.'});
-    return '$_temp0';
-  }
-
-  @override
-  String get emergencyBackOnline => 'You are back online.';
-
-  @override
-  String emergencyTryOrCall(String where) {
-    String _temp0 = intl.Intl.selectLogic(where, {
-      'known': 'Try again now or call 112.',
-      'other': 'Try again now, or call 112 and say where you are.',
-    });
     return '$_temp0';
   }
 
@@ -3197,6 +3213,9 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get emergencyKeepsTrying => 'Keeps trying';
+
+  @override
   String get familyTitle => 'Family and sharing';
 
   @override
@@ -3208,12 +3227,6 @@ class AppWordsEn extends AppWords {
   @override
   String get familyNomineeCan =>
       'As nominee, you let a verified hospital read their records in an emergency. You never see them.';
-
-  @override
-  String get familyNobody => 'Nothing shared with you';
-
-  @override
-  String get familyNobodyWhy => 'Records from your family show here once they share them.';
 
   @override
   String familyLookUntil(String day) {
@@ -3486,6 +3499,292 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get familyYouLookAfter => 'You look after';
+
+  @override
+  String get familyLookAfterYou => 'They look after you';
+
+  @override
+  String get familyInvited => 'Invited';
+
+  @override
+  String get familyAskSomeone => 'Ask someone to look after you';
+
+  @override
+  String get familyAskNobody => 'Nobody yet';
+
+  @override
+  String get familyAskWhy => 'A relative can see how your day goes.';
+
+  @override
+  String familyCall(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get familyAskFirst => 'Ask first. It may be taken.';
+
+  @override
+  String familyNewsSince(String time) {
+    return 'No news since $time';
+  }
+
+  @override
+  String familyAsOf(String time) {
+    return 'As of $time';
+  }
+
+  @override
+  String familyMarkedAt(String time) {
+    return 'Taken $time';
+  }
+
+  @override
+  String get familyMarkMissing => 'Not marked';
+
+  @override
+  String get familyADose => 'A dose';
+
+  @override
+  String familyLeftOver(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get familyVideo => 'Video visit';
+
+  @override
+  String get familyYouSee => 'You see';
+
+  @override
+  String get familyTheySeeYou => 'They see when you look.';
+
+  @override
+  String familyLeave(String name) {
+    return 'Stop looking after $name';
+  }
+
+  @override
+  String familyLeaveWhy(String name) {
+    return '$name is told, so they do not count on you.';
+  }
+
+  @override
+  String familyGone(String name) {
+    return 'You no longer look after $name';
+  }
+
+  @override
+  String get familyCareEnded => 'This has ended';
+
+  @override
+  String get familyCareEndedWhy => 'They stopped it, or its time is over.';
+
+  @override
+  String get familyNothingSent => 'Their phone has sent nothing yet.';
+
+  @override
+  String get familyWho => 'Who';
+
+  @override
+  String get familySomeoneElse => 'Someone else';
+
+  @override
+  String get familyWhatSee => 'What they see';
+
+  @override
+  String get familyHowLong => 'How long';
+
+  @override
+  String familyLength(String length) {
+    String _temp0 = intl.Intl.selectLogic(length, {
+      'thirtyDays': '30 days',
+      'sixMonths': '6 months',
+      'oneYear': '1 year',
+      'other': '$length',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get familyName => 'Name';
+
+  @override
+  String get familyPhone => 'Mobile number';
+
+  @override
+  String get familyTheyAre => 'They are your';
+
+  @override
+  String get familyNameWrong => 'Enter their name';
+
+  @override
+  String get familyPhoneWrong => 'Check this number';
+
+  @override
+  String familyWillSee(String name, String items, String day) {
+    return '$name will see $items, until $day.';
+  }
+
+  @override
+  String familyPickItems(String name) {
+    return 'Choose what $name may see.';
+  }
+
+  @override
+  String get familyPickThem => 'Choose what they may see.';
+
+  @override
+  String familyAsk(String name) {
+    return 'Ask $name';
+  }
+
+  @override
+  String get familyAskThem => 'Ask them';
+
+  @override
+  String get familyAsking => 'Asking…';
+
+  @override
+  String familyAlready(String name) {
+    return '$name already looks after you or was asked.';
+  }
+
+  @override
+  String get familyOwnNumber => 'This is your own number';
+
+  @override
+  String familySendLink(String name) {
+    return 'Send $name the link';
+  }
+
+  @override
+  String get familySend => 'Send the link';
+
+  @override
+  String get familyOnlyTheirs => 'It only works with their phone number.';
+
+  @override
+  String familyLinkUntil(String day) {
+    return 'Works until $day.';
+  }
+
+  @override
+  String familyLinkText(String link) {
+    return 'Please look after me in EaseMyDisease: $link';
+  }
+
+  @override
+  String get familyTakeBack => 'Take it back';
+
+  @override
+  String familyLooksAfterYou(String name) {
+    return '$name looks after you';
+  }
+
+  @override
+  String familyLastLooked(String when) {
+    return 'Last looked $when';
+  }
+
+  @override
+  String get familyNeverLooked => 'Has not looked yet';
+
+  @override
+  String familySeesNow(String name) {
+    return '$name sees';
+  }
+
+  @override
+  String familyAsTheySee(String name) {
+    return 'See what $name sees';
+  }
+
+  @override
+  String familyTheirPage(String name) {
+    return 'What $name sees now';
+  }
+
+  @override
+  String get familyLastOne => 'To show nothing, stop it below.';
+
+  @override
+  String get familyStop => 'Stop';
+
+  @override
+  String familyStopAsk(String name) {
+    return 'Stop $name now?';
+  }
+
+  @override
+  String get familyStopWhy => 'What they saw before stays known to them.';
+
+  @override
+  String familyStopped(String name) {
+    return '$name sees nothing any more';
+  }
+
+  @override
+  String get familyLonger => 'Change how long';
+
+  @override
+  String familyInvite(String name) {
+    return '$name asks you to look after them';
+  }
+
+  @override
+  String get familyYouWouldSee => 'You will see';
+
+  @override
+  String get familyNotInName => 'You cannot book, order or pay for them.';
+
+  @override
+  String familyAccept(String name) {
+    return 'Look after $name';
+  }
+
+  @override
+  String get familyDecline => 'No, thank you';
+
+  @override
+  String familyDeclined(String name) {
+    return '$name is told that you said no';
+  }
+
+  @override
+  String get familyInviteOver => 'This invitation is over';
+
+  @override
+  String get familyInviteOverWhy => 'It was used, taken back or is too old. Ask for a new one.';
+
+  @override
+  String get familyInviteOther => 'This is for another number';
+
+  @override
+  String get familyInviteOtherWhy => 'Sign in with the number it was sent for.';
+
+  @override
+  String familySayAsk(String name) {
+    return 'You ask $name to look after you';
+  }
+
+  @override
+  String familySayAsks(String name) {
+    return '$name lets you see their day';
+  }
+
+  @override
+  String get familyAskTitle => 'Look after me';
+
+  @override
+  String get familyCallNow => 'Call now';
+
+  @override
+  String familyCovers(String what) {
+    return '$what Nothing is shown before they accept.';
+  }
+
+  @override
   String get helpTitle => 'Help';
 
   @override
@@ -3695,15 +3994,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String homeTakenOf(int taken, int all) {
-    return '$taken of $all doses taken';
-  }
-
-  @override
   String get homeNoAmount => 'No dose recorded, ask your prescriber';
-
-  @override
-  String get homeNoDoses => 'Your medicines will show here';
 
   @override
   String get homeAddMedicine => 'Add a medicine';
@@ -3893,6 +4184,42 @@ class AppWordsEn extends AppWords {
   @override
   String homeEventVisitOn(String day) {
     return 'Visit on $day confirmed';
+  }
+
+  @override
+  String get homePhotoOfRx => 'Photo of a prescription';
+
+  @override
+  String get homeNoDosesToday => 'No doses today';
+
+  @override
+  String get homeTodaysRx => 'Today’s prescription';
+
+  @override
+  String get homeOpen => 'Open';
+
+  @override
+  String get homeNext => 'Next';
+
+  @override
+  String get homeNotNow => 'Not now';
+
+  @override
+  String get homeStepContact => 'Add an emergency contact';
+
+  @override
+  String get homeStepContactWhy => 'Told when you press SOS';
+
+  @override
+  String get homeStepMedicalId => 'Fill in your Medical ID';
+
+  @override
+  String get homeStepMedicalIdWhy => 'For whoever helps you';
+
+  @override
+  String homeRxMedicines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n medicines', one: '1 medicine');
+    return '$_temp0';
   }
 
   @override
@@ -4297,16 +4624,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get medicinesLow => 'Running low';
-
-  @override
-  String medicinesOfPack(String amount) {
-    return 'of $amount left';
-  }
-
-  @override
-  String medicinesUnitLeft(String unit) {
-    return '$unit left';
-  }
 
   @override
   String medicinesSayOf(String left, String amount) {
@@ -5016,6 +5333,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get medicinesOnWay => 'On its way';
+
+  @override
+  String get medicinesTakenToday => 'taken today';
 
   @override
   String get pharmacyTitle => 'Pharmacy';
@@ -6368,7 +6688,7 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(term, {
       'doctors': 'Doctors are independent',
       'pharmacies': 'Sold by licensed pharmacies',
-      'scores': 'Scores are not a diagnosis',
+      'diagnosis': 'The app makes no diagnosis',
       'fees': 'Fees show before you pay',
       'other': '18 or older',
     });
@@ -6380,7 +6700,7 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(term, {
       'doctors': 'Registered. An online visit can’t replace a physical exam.',
       'pharmacies': 'Some medicines need a prescription.',
-      'scores': 'They are wellness insights.',
+      'diagnosis': 'Ask a doctor before you act on a value.',
       'fees': 'Fees and refunds are both shown before you pay.',
       'other': 'A parent or guardian manages a child’s account.',
     });
@@ -7052,9 +7372,6 @@ class AppWordsEn extends AppWords {
   String get profileSayThisPhone => 'This phone, what works on it';
 
   @override
-  String get profileDarkTheme => 'Dark theme';
-
-  @override
   String get profileLanguageName => 'English';
 
   @override
@@ -7305,6 +7622,39 @@ class AppWordsEn extends AppWords {
 
   @override
   String get profileBackupIsOff => 'Backup is off';
+
+  @override
+  String get profileLook => 'Look';
+
+  @override
+  String get profileSayLook => 'Look, light or dark, and clear edges';
+
+  @override
+  String get profileLookPhone => 'As phone';
+
+  @override
+  String get profileLookLight => 'Light';
+
+  @override
+  String get profileLookDark => 'Dark';
+
+  @override
+  String get profileClearEdges => 'Clear edges';
+
+  @override
+  String get profileClearEdgesWhy => 'For bright sun';
+
+  @override
+  String get profileNoInternet => 'Without internet';
+
+  @override
+  String get profileCopies => 'Keep copies';
+
+  @override
+  String get profileCopiesOf => 'Medicines, visits, records, cards';
+
+  @override
+  String get profileCopiesOff => 'Off, for a shared phone';
 
   @override
   String get records => 'Records';
@@ -7862,7 +8212,7 @@ class AppWordsEn extends AppWords {
   String get recordsSaving => 'Saving…';
 
   @override
-  String get recordsDraftsNote => 'Unchecked values stay drafts, not in your scores';
+  String get recordsDraftsNote => 'Unchecked values stay drafts';
 
   @override
   String recordsFieldKind(String kind) {
@@ -7967,7 +8317,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String recordsPaperSavedWhere(String category) {
-    return 'It is in $category as a document only. Your scores do not change.';
+    return 'It is in $category as a document only.';
   }
 
   @override
@@ -8057,12 +8407,6 @@ class AppWordsEn extends AppWords {
   String get recordsScoreNote => 'The score is not a diagnosis. Ask a doctor before you act on it.';
 
   @override
-  String get recordsNoScores => 'No scores yet';
-
-  @override
-  String get recordsNoScoresWords => 'They come from your lab reports.';
-
-  @override
   String get recordsOf100 => 'of 100';
 
   @override
@@ -8128,6 +8472,33 @@ class AppWordsEn extends AppWords {
   @override
   String recordsMin(String value) {
     return 'min $value';
+  }
+
+  @override
+  String get recordsNoParts => 'Nothing here yet';
+
+  @override
+  String get recordsNoPartsWords => 'It fills from your lab reports.';
+
+  @override
+  String get recordsValuesNote => 'From your labs and papers. Not a diagnosis.';
+
+  @override
+  String get recordsAskList => 'Ask a doctor about';
+
+  @override
+  String get recordsAlsoAsk => 'Also ask about';
+
+  @override
+  String recordsValues(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n values',
+      one: '1 value',
+      zero: 'No values yet',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -8676,6 +9047,9 @@ class AppWordsEn extends AppWords {
   String get startAfterSignIn => 'Once signed in, you can send it from Help.';
 
   @override
+  String get startLanguage => 'Language';
+
+  @override
   String get trackTitle => 'Your health';
 
   @override
@@ -8709,7 +9083,7 @@ class AppWordsEn extends AppWords {
   String get trackDoctor => 'For your doctor';
 
   @override
-  String get trackSources => 'Where data comes from';
+  String get trackSources => 'Data sources';
 
   @override
   String get trackPlan => 'What to track';
@@ -8801,14 +9175,6 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(side, {'above': 'above target', 'other': 'below target'});
     return '$n readings in a row $_temp0';
   }
-
-  @override
-  String trackMessage(String name) {
-    return 'Message $name';
-  }
-
-  @override
-  String get trackFindDoctor => 'Find a doctor';
 
   @override
   String trackLast(String kind, int n) {
@@ -9016,9 +9382,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get trackAllDone => 'All done';
-
-  @override
-  String get trackLeftWord => 'left';
 
   @override
   String trackLate(int n) {
@@ -9230,18 +9593,12 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackWrong => 'Press a wrong one to remove it';
+  String get trackWrong => 'Press a wrong one to correct it';
 
   @override
   String trackRemoveAsk(String value) {
     return 'Remove $value?';
   }
-
-  @override
-  String get trackRemove => 'Remove';
-
-  @override
-  String get trackRemoved => 'Reading removed';
 
   @override
   String get trackYourGoal => 'Your goal';
@@ -9548,35 +9905,13 @@ class AppWordsEn extends AppWords {
   String get visitsStopPaying => 'Cancel this payment';
 
   @override
-  String get visitsNotCharged => 'Nothing was charged. Nothing is booked yet.';
+  String get visitsStopped => 'You cancelled the payment.';
 
   @override
-  String visitsWasCharged(String amount, String date) {
-    return '$amount was charged, but nothing is booked. It comes back by $date.';
-  }
-
-  @override
-  String visitsWasChargedOpen(String amount) {
-    return '$amount was charged, but nothing is booked. It goes back to you.';
-  }
-
-  @override
-  String get visitsStopped => 'You cancelled the payment';
-
-  @override
-  String get visitsNoneArrived => 'No payment arrived';
-
-  @override
-  String get visitsWasI => 'Was I charged?';
-
-  @override
-  String get visitsNoCharge => 'Nothing was charged for this order';
+  String get visitsNoneArrived => 'No payment arrived.';
 
   @override
   String get visitsGetHelp => 'Get help';
-
-  @override
-  String get visitsKept => 'You are offline. Your time and choice are kept.';
 
   @override
   String get visitsHoldOver => 'This time is no longer kept';
@@ -10038,6 +10373,22 @@ class AppWordsEn extends AppWords {
 
   @override
   String get visitsCallAgain => 'Try again';
+
+  @override
+  String visitsKeptUntil(String time) {
+    return 'Your time is kept until $time.';
+  }
+
+  @override
+  String get visitsNothingBooked => 'Nothing is booked.';
+
+  @override
+  String visitsBackBy(String date) {
+    return 'By $date. Nothing is booked.';
+  }
+
+  @override
+  String get visitsNotDone => 'The payment did not go through.';
 
   @override
   String medicineUnit(String unit, num n) {
@@ -10820,13 +11171,10 @@ class AppWordsEn extends AppWords {
   String get payNotDone => 'Payment not completed';
 
   @override
-  String get payTimedOut => 'Not approved in time, so nothing was charged.';
+  String get payTimedOut => 'It was not approved in time.';
 
   @override
-  String get payDeclined => 'Your bank said no. Nothing was charged.';
-
-  @override
-  String get payAnotherWay => 'Pay another way';
+  String get payDeclined => 'Your bank said no.';
 
   @override
   String switchFor(String person) {
@@ -11451,4 +11799,177 @@ class AppWordsEn extends AppWords {
 
   @override
   String get notifySettings => 'Settings';
+
+  @override
+  String dosesTakenOf(int taken, int all) {
+    return '$taken of $all doses taken';
+  }
+
+  @override
+  String get worksOffline => 'These still work';
+
+  @override
+  String get worksOfflineMedicines => 'Medicines';
+
+  @override
+  String get worksOfflineMedicalId => 'Medical ID';
+
+  @override
+  String get worksOfflineCall => 'Call 112';
+
+  @override
+  String get moneyYou => 'You';
+
+  @override
+  String get moneyNotCharged => 'Nothing was charged';
+
+  @override
+  String get moneyNotSent => 'Nothing was sent';
+
+  @override
+  String moneyGoingBack(String amount) {
+    return '$amount is coming back';
+  }
+
+  @override
+  String get moneyUnknown => 'We do not know yet if you paid';
+
+  @override
+  String get moneyCheckFirst => 'Check before you pay again.';
+
+  @override
+  String get moneyBankShows => 'My bank took it';
+
+  @override
+  String get moneyHelp => 'Get help';
+
+  @override
+  String moneyBankTook(String amount) {
+    return 'If your bank took $amount';
+  }
+
+  @override
+  String get moneyComesBack => 'It comes back by itself.';
+
+  @override
+  String get moneyBackBy => 'Back by';
+
+  @override
+  String get moneyAfter => 'After that, from your bank';
+
+  @override
+  String moneyPerDay(String amount) {
+    return '$amount a day';
+  }
+
+  @override
+  String get moneyAskBank => 'Ask your bank';
+
+  @override
+  String get moneyRule => 'A rule of the Reserve Bank for UPI and cards';
+
+  @override
+  String get moneyRuleNone => 'Your bank decides how long it takes.';
+
+  @override
+  String get moneyAskAgain => 'Check the payment again';
+
+  @override
+  String logMessage(String name) {
+    return 'Message $name';
+  }
+
+  @override
+  String get logFindDoctor => 'Find a doctor';
+
+  @override
+  String get logRemove => 'Remove';
+
+  @override
+  String get logUndo => 'Undo';
+
+  @override
+  String logRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String get logIsRight => 'Is this right?';
+
+  @override
+  String get logYesSave => 'Yes, save it';
+
+  @override
+  String get logChangeIt => 'Change it';
+
+  @override
+  String get logAgain => 'Measure again';
+
+  @override
+  String careItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'doses': 'Today’s medicines',
+      'missedDose': 'Missed dose',
+      'visits': 'Next visit',
+      'lowStock': 'Running low',
+      'readings': 'Readings',
+      'sos': 'SOS',
+      'other': '$item',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String careTaken(int n, int all) {
+    return '$n of $all taken';
+  }
+
+  @override
+  String careNotMarked(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n doses not marked',
+      one: '1 dose not marked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get careNoNews => 'No news yet';
+
+  @override
+  String careSos(String time) {
+    return 'SOS sent, $time';
+  }
+
+  @override
+  String careSayPerson(String name, String state) {
+    return '$name, $state';
+  }
+
+  @override
+  String newsDoseMissed(String who) {
+    return '$who: a dose is not marked';
+  }
+
+  @override
+  String newsRelativeSos(String who) {
+    return '$who sent an SOS';
+  }
+
+  @override
+  String newsCarerJoined(String who) {
+    return '$who looks after you now';
+  }
+
+  @override
+  String newsCarerLeft(String who) {
+    return '$who no longer looks after you';
+  }
+
+  @override
+  String newsCareEnded(String who) {
+    return 'You no longer look after $who';
+  }
 }

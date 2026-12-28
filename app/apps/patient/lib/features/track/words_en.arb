@@ -29,7 +29,7 @@
   },
   "trackWeek": "Your week",
   "trackDoctor": "For your doctor",
-  "trackSources": "Where data comes from",
+  "trackSources": "Data sources",
   "trackPlan": "What to track",
   "trackNotChecked": "Not checked",
   "trackDosesLate": "{n, plural, =1{1 dose late} other{{n} doses late}}",
@@ -101,15 +101,6 @@
       }
     }
   },
-  "trackMessage": "Message {name}",
-  "@trackMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "trackFindDoctor": "Find a doctor",
   "trackLast": "{kind, select, days{Last {n} days} nights{Last {n} nights} other{Last {n} readings}}",
   "@trackLast": {
     "placeholders": {
@@ -300,7 +291,6 @@
   },
   "trackNoSteps": "Nothing to do",
   "trackAllDone": "All done",
-  "trackLeftWord": "left",
   "trackLate": "{n} late",
   "@trackLate": {
     "placeholders": {
@@ -472,7 +462,7 @@
       }
     }
   },
-  "trackWrong": "Press a wrong one to remove it",
+  "trackWrong": "Press a wrong one to correct it",
   "trackRemoveAsk": "Remove {value}?",
   "@trackRemoveAsk": {
     "placeholders": {
@@ -481,8 +471,6 @@
       }
     }
   },
-  "trackRemove": "Remove",
-  "trackRemoved": "Reading removed",
   "trackYourGoal": "Your goal",
   "trackSetGoal": "Set a goal",
   "trackChangeGoal": "Change your goal",

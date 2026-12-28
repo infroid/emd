@@ -7,9 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/medicine_words.dart';
+import '../../../shared/today_ring.dart';
 import '../medicine_texts.dart';
+import 'count_sheet.dart';
 
-/// How many are left, on a dial. A finished one only shows itself.
+/// The doses of today, a piece of the ring for each, as on Home. Under it how many are left at home, to correct with a tap. A medicine
+/// without fixed times only shows itself, and so does a finished one.
 class MedicineHero extends ConsumerWidget {
   const MedicineHero(this.medicine, {super.key});
   final Medicine medicine;
@@ -19,38 +22,30 @@ class MedicineHero extends ConsumerWidget {
     final w = context.words, m = medicine;
     if (m.status != MedicineStatus.active) return EmdMoment(w.medicinesFinished, obj: m.obj, small: true);
     final stock = ref.watch(stockProvider)[m.id] ?? unknownStock, left = stock.left, pack = m.pack?.amount;
+    final today = ref.watch(todayRingProvider(m.id))?.parts, note = _note(context, stock);
     // after a new pack there can be more than one pack holds
-    final ofPack = pack != null && left <= pack, note = _note(context, stock);
+    final count = left > 0 && pack != null && left <= pack
+        ? w.medicinesSayOf(context.countShort(m, left), context.counted(m, pack))
+        : context.leftLong(m, left);
     return Column(
       children: [
-        EmdDial.share(
-          shareLeft(m, left),
-          size: 204,
-          tone: left <= 0 ? RingPart.late : (stock.low ? RingPart.watch : RingPart.done),
-          label: [
-            if (ofPack)
-              w.medicinesSayOf(context.countShort(m, left), context.counted(m, pack))
-            else
-              context.leftLong(m, left),
-            if (stock.low && left > 0) w.medicinesLow,
-          ].join(', '),
-          children: [
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: EmdSpace.gap,
-                children: [EmdObject(m.obj, size: 44), DiscNumber(context.say.number(left, decimals: 2))],
-              ),
-            ),
-            DiscSmall(
-              ofPack
-                  ? w.medicinesOfPack(context.countShort(m, pack))
-                  : w.medicinesUnitLeft(w.medicineUnit(countUnitOf(m).name, left)),
-            ),
-          ],
-        ),
-        if (note case (final words, final tone)) ...[const Gap(), Words(words, tone: tone, strong: true, center: true)],
+        if (today == null) EmdDish(size: 168, child: EmdObject(m.obj, size: 104)) else _today(context, today),
+        EmdUnder(count, onPressed: () => correctCount(context, ref, m)),
+        if (note case (final words, final tone)) Words(words, tone: tone, strong: true, center: true),
+      ],
+    );
+  }
+
+  Widget _today(BuildContext context, List<RingPart> parts) {
+    final w = context.words, taken = parts.where((p) => p == RingPart.done).length;
+    return EmdDial.parts(
+      parts,
+      size: 204,
+      label: w.dosesTakenOf(taken, parts.length),
+      children: [
+        EmdObject(medicine.obj, size: 56),
+        DiscTitle(w.medicinesTakenOf(taken, parts.length)),
+        DiscSmall(w.medicinesTakenToday),
       ],
     );
   }
@@ -58,7 +53,7 @@ class MedicineHero extends ConsumerWidget {
   /// One line, and only when there is something to do or to know.
   (String, Tone)? _note(BuildContext context, Stock stock) {
     final w = context.words, first = medicine.startsOn, days = medicine.courseDays, today = context.say.now.indiaDay;
-    if (stock.left <= 0) return (w.medicinesNoneLeft, Tone.bad);
+    if (stock.left <= 0) return (w.medicinesLow, Tone.bad);
     if (first != null && today < first) return (w.medicinesCourseLater(context.say.onDay(first)), Tone.plain);
     if (!onCourse(medicine, today)) return (w.medicinesCourseOver(context.say.onDay(first!.add(days! - 1))), Tone.warn);
     return stock.low ? (w.medicinesLow, Tone.warn) : null;

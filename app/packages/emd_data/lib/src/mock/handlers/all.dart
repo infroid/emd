@@ -4,6 +4,7 @@ import 'care.dart';
 import 'clinic.dart';
 import 'doctors.dart';
 import 'emergency.dart';
+import 'family.dart';
 import 'me.dart';
 import 'medicines.dart';
 import 'pharmacy.dart';
@@ -16,6 +17,7 @@ final Map<String, Handler> handlers = {
   ...clinicHandlers,
   ...doctorsHandlers,
   ...emergencyHandlers,
+  ...familyHandlers,
   ...meHandlers,
   ...medicinesHandlers,
   ...pharmacyHandlers,

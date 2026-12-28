@@ -247,7 +247,7 @@ paths:
     get:
       operationId: listBodyParts
       tags: [records]
-      summary: All 23 body parts with score, state, key values and records
+      summary: All 23 body parts with their key values and records, and with score and state once a clinician has approved these
       responses:
         "200":
           description: Full objects. The app sorts and searches them
@@ -538,12 +538,12 @@ components:
       type: object
       description: >
         Not a diagnosis. The score comes from the lab values and papers in the records. Readings stay on the phone and are not in it,
-        and neither are values nobody checked. How it is worked out, every score and every state have to be checked by a clinician
-      required: [id, score, state, values, records, speciality, tracked]
+        and neither are values nobody checked. Without a score and a state the app shows the values and the records only
+      required: [id, values, records, speciality, tracked]
       properties:
         id: { $ref: "#/components/schemas/BodyPartId" }
-        score: { type: integer, description: 0 to 100 }
-        state: { $ref: "#/components/schemas/BodyPartState" }
+        score: { type: integer, description: "0 to 100. Left out until a clinician has approved how it is worked out" }
+        state: { $ref: "#/components/schemas/BodyPartState", description: Comes and goes with the score }
         values: { type: array, description: The key values. The app adds its own readings, items: { $ref: "#/components/schemas/BodyPartValue" } }
         records: { type: array, description: "The records behind it, newest first", items: { $ref: "#/components/schemas/RecordRef" } }
         speciality: { type: string, description: "Id of the speciality to talk to, for example cardiology" }

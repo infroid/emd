@@ -19,6 +19,9 @@ extension VisitWords on BuildContext {
 String shortName(String name) =>
     name.startsWith('Dr. ') && name.split(' ').length > 2 ? 'Dr. ${name.split(' ').last}' : name;
 
+/// What a button calls somebody: the first name, and a doctor by the last one.
+String callName(String name) => name.startsWith('Dr. ') ? 'Dr. ${name.split(' ').last}' : name.split(' ').first;
+
 /// The one line of a visit: who, when, how. One that is over says what it was about, or that it did not take place.
 class VisitRow extends StatelessWidget {
   const VisitRow(this.visit, {super.key}) : large = false;

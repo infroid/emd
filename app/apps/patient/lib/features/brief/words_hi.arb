@@ -25,5 +25,6 @@
   "briefSaved": "जवाब इस फ़ोन पर सेव हुए",
   "briefNoneSaved": "कोई जवाब सेव नहीं हुआ",
   "briefNoQuestions": "कोई सवाल नहीं चुना",
-  "briefPlan": "क्या मापना है"
+  "briefPlan": "क्या मापना है",
+  "briefNoMessages": "संदेश नहीं खुले"
 }

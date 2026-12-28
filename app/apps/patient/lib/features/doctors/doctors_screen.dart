@@ -42,6 +42,7 @@ class DoctorsScreen extends ConsumerWidget {
         AsyncView(
           ref.watch(soonestProvider),
           onRetry: () => askSoonestAgain(ref),
+          part: true,
           builder: (_, soonest) => _Soonest(soonest.doctors, all: soonest.all),
         ),
         const _FromRecords(),

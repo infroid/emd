@@ -12,9 +12,7 @@
   "homeUpToDate": "सब ली हुई",
   "homeAllDone": "आज की सब हो गईं",
   "homeNextDose": "{medicine}, {time}",
-  "homeTakenOf": "{all} में से {taken} खुराक ली",
   "homeNoAmount": "खुराक दर्ज नहीं, डॉक्टर से पूछें",
-  "homeNoDoses": "आपकी दवाएँ यहाँ दिखेंगी",
   "homeAddMedicine": "दवा जोड़ें",
   "homeAllMedicines": "सभी दवाएँ",
   "homeDoseTaken": "{time} पर ली",
@@ -64,5 +62,16 @@
   "homeDoseLateAt": "{strength}, देर, {time}",
   "homeLeft": "{amount} बची",
   "homeBrief": "सुबह की झलक",
-  "homeEventVisitOn": "{day} की मुलाकात पक्की"
+  "homeEventVisitOn": "{day} की मुलाकात पक्की",
+  "homePhotoOfRx": "पर्चे की फ़ोटो",
+  "homeNoDosesToday": "आज कोई खुराक नहीं",
+  "homeTodaysRx": "आज का पर्चा",
+  "homeOpen": "खोलें",
+  "homeNext": "आगे",
+  "homeNotNow": "अभी नहीं",
+  "homeStepContact": "आपात संपर्क जोड़ें",
+  "homeStepContactWhy": "SOS दबाने पर इन्हें बताया जाएगा",
+  "homeStepMedicalId": "अपनी मेडिकल आईडी भरें",
+  "homeStepMedicalIdWhy": "आपकी मदद करने वालों के लिए",
+  "homeRxMedicines": "{n, plural, =1{1 दवा} other{{n} दवाएँ}}"
 }

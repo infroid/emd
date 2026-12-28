@@ -60,20 +60,19 @@ class _Linked extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (linked.isNotEmpty) ...[
-          EmdDial.parts(
-            [for (final _ in linked) RingPart.done],
-            size: 200,
+          EmdDial.plain(
+            size: 176,
             label: w.abhaFacilitiesSay(total, linked.length),
             children: [DiscNumber('$total'), DiscSmall(w.abhaFacilitiesRecords(total))],
           ),
           const Gap.slab(),
         ],
-        EmdSlab(children: [for (final f in all) _row(context, ref, f, total)]),
+        EmdSlab(children: [for (final f in all) _row(context, ref, f)]),
       ],
     );
   }
 
-  Widget _row(BuildContext context, WidgetRef ref, AbhaFacility f, int total) {
+  Widget _row(BuildContext context, WidgetRef ref, AbhaFacility f) {
     final w = context.words, count = f.recordCount ?? 0, at = f.updatedAt;
     if (f.link != AbhaFacilityLink.linked) return EmdRow(f.name, obj: placeObj(f), sub: w.abhaFacilitiesWaiting);
     return EmdRow(
@@ -85,7 +84,7 @@ class _Linked extends ConsumerWidget {
         '$count ${w.abhaFacilitiesRecords(count)}',
         if (at != null) '${w.abhaFacilitiesUpdated} ${context.say.day(at)}',
       ].join(', '),
-      onPressed: () => showFacility(context, ref, f, total: total),
+      onPressed: () => showFacility(context, ref, f),
     );
   }
 }

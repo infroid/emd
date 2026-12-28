@@ -137,12 +137,6 @@ abstract class AppWords {
   /// **'Connect to the internet and try again.'**
   String get offlineBody;
 
-  /// No description provided for @offlineSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline, saved copy'**
-  String get offlineSaved;
-
   /// No description provided for @faultTitle.
   ///
   /// In en, this message translates to:
@@ -232,6 +226,54 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You are signed out. Sign in again.'**
   String get sessionEnded;
+
+  /// No description provided for @noInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet'**
+  String get noInternet;
+
+  /// No description provided for @noInternetSince.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet, updated {at}'**
+  String noInternetSince(String at);
+
+  /// No description provided for @mayBeOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of this may be old'**
+  String get mayBeOld;
+
+  /// No description provided for @mayBeOldSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of this is from {at}'**
+  String mayBeOldSince(String at);
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get refresh;
+
+  /// No description provided for @needsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'This page needs the internet'**
+  String get needsInternet;
+
+  /// No description provided for @needsInternetToo.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs the internet'**
+  String get needsInternetToo;
+
+  /// No description provided for @notLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not loaded'**
+  String get notLoaded;
 
   /// No description provided for @consultVisit.
   ///

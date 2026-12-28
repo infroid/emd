@@ -7,7 +7,6 @@
   "slow": "Slow connection",
   "offlineTitle": "You are offline",
   "offlineBody": "Connect to the internet and try again.",
-  "offlineSaved": "Offline, saved copy",
   "faultTitle": "That did not work",
   "faultBody": "The fault is on our side. Please try again.",
   "today": "Today",
@@ -26,5 +25,27 @@
   "day": "Day",
   "month": "Month",
   "year": "Year",
-  "sessionEnded": "You are signed out. Sign in again."
+  "sessionEnded": "You are signed out. Sign in again.",
+  "noInternet": "No internet",
+  "noInternetSince": "No internet, updated {at}",
+  "@noInternetSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "mayBeOld": "Some of this may be old",
+  "mayBeOldSince": "Some of this is from {at}",
+  "@mayBeOldSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "refresh": "Reload",
+  "needsInternet": "This page needs the internet",
+  "needsInternetToo": "This needs the internet",
+  "notLoaded": "Not loaded"
 }

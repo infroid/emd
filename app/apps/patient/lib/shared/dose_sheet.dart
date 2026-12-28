@@ -99,7 +99,7 @@ class _DoseSheetState extends ConsumerState<DoseSheet> {
   }
 }
 
-/// The amount on a dial, big enough to compare with what is in the hand.
+/// The amount, big enough to compare with what is in the hand.
 class _Amount extends StatelessWidget {
   const _Amount(this.medicine);
   final Medicine medicine;
@@ -109,9 +109,8 @@ class _Amount extends StatelessWidget {
     final q = medicine.amountPerDose, amount = q == null ? null : context.amount(q), tool = context.toolOf(medicine);
     return Column(
       children: [
-        EmdDial.parts(
-          const [RingPart.todo],
-          size: 190,
+        EmdDial.plain(
+          size: 168,
           label: '${context.words.doseAmount}: ${amount ?? context.words.notRecorded}',
           children: [
             EmdObject(medicine.obj, size: 60),

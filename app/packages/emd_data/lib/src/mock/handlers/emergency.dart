@@ -109,7 +109,7 @@ List<String> _included(MockCall c) => [
 ];
 
 /// The person's own contacts. A brand new account has none.
-List<Json> _contacts(MockCall c) => c.server.switches.empty ? const [] : c.server.list('listContacts');
+List<Json> _contacts(MockCall c) => c.server.list('listContacts');
 Json _notice(Json contact) => {'contactId': contact['id'], 'name': contact['name'], 'state': 'unconfirmed'};
 
 bool _usable(Object? location) => switch (location) {

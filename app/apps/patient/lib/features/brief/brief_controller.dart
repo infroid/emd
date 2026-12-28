@@ -101,11 +101,14 @@ List<BriefLine> briefLines({
 }
 
 class Brief {
-  const Brief(this.lines, {this.cut = false});
+  const Brief(this.lines, {this.cut = false, this.noMessages = false});
   final List<BriefLine> lines;
 
-  /// Medicines, visits or messages could not be loaded, so something may be missing.
+  /// Medicines or visits could not be loaded, so something that matters may be missing.
   final bool cut;
+
+  /// Only the messages could not be loaded.
+  final bool noMessages;
 }
 
 /// Waits until the server answered or did not. What is on the phone is there in any case.
@@ -124,7 +127,7 @@ final briefProvider = Provider.autoDispose.family<AsyncValue<Brief>, String>((re
     steps: ref.watch(stepsProvider),
     study: studyOfTheWeek(studies.value ?? const [], opened: ref.watch(openedStudiesProvider), today: now.indiaDay),
   );
-  return AsyncData(Brief(lines, cut: [doses, visits, news].any((s) => !s.hasValue)));
+  return AsyncData(Brief(lines, cut: !doses.hasValue || !visits.hasValue, noMessages: !news.hasValue));
 });
 
 /// What the person wanted to measure today and did not yet, with the minute of the day. A reminder that was moved counts, not the plan.

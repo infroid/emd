@@ -377,9 +377,8 @@
   "payNoAnswerWhy": "We can''t say yet if you paid. Check again before you pay another time.",
   "payCheckAgain": "Check again",
   "payNotDone": "Payment not completed",
-  "payTimedOut": "Not approved in time, so nothing was charged.",
-  "payDeclined": "Your bank said no. Nothing was charged.",
-  "payAnotherWay": "Pay another way",
+  "payTimedOut": "It was not approved in time.",
+  "payDeclined": "Your bank said no.",
   "switchFor": "Switch for {person}",
   "@switchFor": {
     "placeholders": {
@@ -956,5 +955,168 @@
   },
   "newsCopy": "Your data copy is ready",
   "notifyBlocked": "This phone blocks our notifications",
-  "notifySettings": "Settings"
+  "notifySettings": "Settings",
+  "dosesTakenOf": "{taken} of {all} doses taken",
+  "@dosesTakenOf": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "worksOffline": "These still work",
+  "worksOfflineMedicines": "Medicines",
+  "worksOfflineMedicalId": "Medical ID",
+  "worksOfflineCall": "Call 112",
+  "moneyYou": "You",
+  "moneyNotCharged": "Nothing was charged",
+  "moneyNotSent": "Nothing was sent",
+  "moneyGoingBack": "{amount} is coming back",
+  "@moneyGoingBack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyUnknown": "We do not know yet if you paid",
+  "moneyCheckFirst": "Check before you pay again.",
+  "moneyBankShows": "My bank took it",
+  "moneyHelp": "Get help",
+  "moneyBankTook": "If your bank took {amount}",
+  "@moneyBankTook": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyComesBack": "It comes back by itself.",
+  "moneyBackBy": "Back by",
+  "moneyAfter": "After that, from your bank",
+  "moneyPerDay": "{amount} a day",
+  "@moneyPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyAskBank": "Ask your bank",
+  "moneyRule": "A rule of the Reserve Bank for UPI and cards",
+  "moneyRuleNone": "Your bank decides how long it takes.",
+  "moneyAskAgain": "Check the payment again",
+  "logMessage": "Message {name}",
+  "@logMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logFindDoctor": "Find a doctor",
+  "logRemove": "Remove",
+  "logUndo": "Undo",
+  "logRemoved": "{name} removed",
+  "@logRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logIsRight": "Is this right?",
+  "logYesSave": "Yes, save it",
+  "logChangeIt": "Change it",
+  "logAgain": "Measure again",
+  "careItem": "{item, select, doses{Today’s medicines} missedDose{Missed dose} visits{Next visit} lowStock{Running low} readings{Readings} sos{SOS} other{{item}}}",
+  "@careItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "careTaken": "{n} of {all} taken",
+  "@careTaken": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "careNotMarked": "{n, plural, =1{1 dose not marked} other{{n} doses not marked}}",
+  "@careNotMarked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "careNoNews": "No news yet",
+  "careSos": "SOS sent, {time}",
+  "@careSos": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "careSayPerson": "{name}, {state}",
+  "@careSayPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "newsDoseMissed": "{who}: a dose is not marked",
+  "@newsDoseMissed": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsRelativeSos": "{who} sent an SOS",
+  "@newsRelativeSos": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCarerJoined": "{who} looks after you now",
+  "@newsCarerJoined": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCarerLeft": "{who} no longer looks after you",
+  "@newsCarerLeft": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCareEnded": "You no longer look after {who}",
+  "@newsCareEnded": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  }
 }

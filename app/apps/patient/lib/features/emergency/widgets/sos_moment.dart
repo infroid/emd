@@ -15,8 +15,7 @@ class SosMoment extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, phase = now.phase;
-    final back = phase == SosPhase.offline && (ref.watch(onlineProvider(now.run.tries)).value ?? false);
-    final said = context.textOf(now, backOnline: back), dial = _dial(context, ref);
+    final said = context.textOf(now), dial = _dial(context, ref);
     if (!context.tight) return EmdMoment(w.emergencyPhase(phase.name), words: said, hero: dial);
     return Column(
       spacing: EmdSpace.gap,
@@ -61,6 +60,7 @@ class SosMoment extends ConsumerWidget {
         SosPhase.unsure => EmdIcons.exclamationTriangle,
         SosPhase.sending || SosPhase.waiting => EmdIcons.broadcast,
       }, size: 44),
+      if (now.phase == SosPhase.offline) DiscSmall(w.emergencyKeepsTrying),
     ];
   }
 

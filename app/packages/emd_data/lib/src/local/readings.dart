@@ -6,7 +6,7 @@ import '../clock.dart';
 import 'doses.dart' show nowProvider;
 import 'phone.dart';
 import 'plan.dart';
-import 'samples/dose_samples.dart' show usesSamples;
+import 'samples/dose_samples.dart' show samplesProvider;
 import 'samples/reading_samples.dart';
 
 /// Every value of every measure. Stays on the phone unless the person shares a page with a doctor.
@@ -14,25 +14,38 @@ final readingsProvider = NotifierProvider<Readings, List<Reading>>(Readings.new)
 
 class Readings extends Notifier<List<Reading>> {
   @override
-  List<Reading> build() => usesSamples ? sampleReadings(ref.watch(clockProvider).now()) : const [];
+  List<Reading> build() => ref.watch(samplesProvider) ? sampleReadings(ref.watch(clockProvider).now()) : const [];
 
   /// Adds a value. A total of the day and a night take the place of the last one from the same source, never of another one's. With
-  /// [insteadOf] it takes the place of that one: an answer the person changed.
-  void add(Measure measure, num value, {num? low, Source source = Source.person, DateTime? at, Reading? insteadOf}) {
+  /// [insteadOf] it takes the place of that one: an answer the person changed. Gives back how to undo it.
+  void Function() add(
+    Measure measure,
+    num value, {
+    num? low,
+    Source source = Source.person,
+    DateTime? at,
+    Reading? insteadOf,
+  }) {
     final now = at ?? ref.read(clockProvider).now();
     bool sameAgain(Reading r) =>
         measure.onceADay && r.measure == measure.id && r.source == source && r.at.indiaDay == now.indiaDay;
-    state = [
-      for (final r in state)
-        if (!identical(r, insteadOf) && !sameAgain(r)) r,
-      Reading(measure: measure.id, at: now, value: value, low: low, source: source),
-    ];
+    final gone = [...state.where((r) => identical(r, insteadOf) || sameAgain(r))];
+    final fresh = Reading(measure: measure.id, at: now, value: value, low: low, source: source);
+    _swap(gone, [fresh]);
+    return () => _swap([fresh], gone);
   }
 
-  /// Takes back one that was wrong. What another source counted that day counts again.
-  void remove(Reading reading) => state = [
+  /// Takes back one that was wrong. What another source counted that day counts again. Gives back how to undo it.
+  void Function() remove(Reading reading) {
+    _swap([reading], const []);
+    return () => _swap([reading], [reading]);
+  }
+
+  /// Only touches these, so what a watch sent in the meantime stays.
+  void _swap(List<Reading> away, List<Reading> back) => state = [
     for (final r in state)
-      if (!identical(r, reading)) r,
+      if (!away.any((a) => identical(a, r))) r,
+    ...back,
   ];
 }
 
@@ -41,7 +54,7 @@ final targetsProvider = NotifierProvider<Targets, Map<String, Target>>(Targets.n
 
 class Targets extends Notifier<Map<String, Target>> {
   @override
-  Map<String, Target> build() => usesSamples ? sampleTargets(ref.watch(clockProvider).now()) : const {};
+  Map<String, Target> build() => ref.watch(samplesProvider) ? sampleTargets(ref.watch(clockProvider).now()) : const {};
 
   void set(String measure, Target target) => state = {...state, measure: target};
   void remove(String measure) => state = {...state}..remove(measure);

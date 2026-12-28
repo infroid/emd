@@ -5,7 +5,12 @@ What a person has to decide or check before real patients use the apps. Clinical
 ## Not real yet
 
 - The server is pretend. Readings, doses, reminders, stock and an unsent SOS are kept in memory and are gone after a restart.
-- No notification rings: medicine and measurement reminders, the morning brief, and red flags for the clinic.
+- The copies for when there is no internet are in memory too. The real ones have to be locked with the key of the phone, filled in the
+  background, and wiped when the person signs out.
+- No notification rings: medicine and measurement reminders, the morning brief, red flags for the clinic, and what a carer is told (a dose that
+  is not marked, an SOS).
+- A carer gets the day of a person only while that person has the app open. The real app has to send it in the background too.
+- "Who saw my records" lists openings of records only. A carer's last look is shown on their page. The server has to write down every look.
 - Played by the pretend phone (`emd_core`, `PhoneTools`): sign-in with Google, Apple or a passkey, camera, files, microphone, location, calls, health data, video.
 - A clinic does not sign in yet, its id is fixed. The clinic's web pages are drawn in the app; the real ones are plain web pages.
 - Faces stand in for photos. The application id `com.easemydisease.*` is a suggestion.
@@ -13,8 +18,16 @@ What a person has to decide or check before real patients use the apps. Clinical
 ## Clinician
 
 - Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
-- What to say after a very high or very low reading. Now it is the same for all: "Ask your doctor what to do".
-- Which lab results and scores count as "needs a look", the body scores, and which reading belongs to which body part.
+- Very high and very low readings. The code only knows the dial of a measure (`isOffDial`, `isFarOff`): a value outside of it is asked for
+  once more, and then the app offers "Measure again", the doctor and 112. It names no illness and no amount. Oxygen has no lower end yet.
+  Published limits to start from, not in the code: blood pressure above 180/120 is an emergency with symptoms and a call to the doctor without
+  ([AHA](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/high-bp-top-10)), sugar below 70 mg/dL
+  is low and below 54 serious ([ADA](https://professional.diabetes.org/sites/dpro/files/2025-05/hypoglycemia-hcp-5-27-25.pdf)).
+- A dose counts as "not marked" an hour after its time (`missedAfter`), and a carer reads "Ask first. It may be taken." Both the hour and the
+  words, and whether some medicines need a shorter time.
+- The scores out of 100 for parts of the body. The server leaves `score` and `state` out until a clinician has approved how they are worked
+  out, so the app shows the values of the lab only (`MockSwitches.scores` shows them in a test).
+- Which lab results count as "needs a look", and which reading belongs to which body part.
 - What counts as better or slipped in a week: three values in each week, a change of 1.5 percent.
 - Medicines: the tables of forms, units and ways to take (`medicine_forms.dart`), the usual times 8 AM, 1 PM, 6 PM, 9 PM, whether the first day starts with the next dose, inhalers and injections counted by one for each dose.
 - Reminders go off when a medicine is marked as finished, and stay on after a course that was not.
@@ -33,7 +46,15 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 - Consents: sign-up (three ticks), records share, meal plan share (15 minutes), doctor's page share, AI access, clinic check-in, listening in a visit, ABHA.
 - Under 18: today the app stops and points to a parent. The DPDP Act asks for a parent's checked consent.
-- SOS: "no help is confirmed", what contacts receive, sharing the location, 108 and 102, which differ between states.
+- SOS: "no help is confirmed", what contacts receive, sharing the location, 108 and 102, which differ between states. An SOS that did not
+  leave the phone goes out by itself when the internet is back. 112 also takes text messages ([112.gov.in](https://112.gov.in/about)), but
+  how a person sends one is not described there, so the app does not offer it.
+- Family: the sentence of the consent ("Raj will see today's medicines, until 11 Dec 2026"), that it ends after at most a year, and that the
+  carer's own use counts as personal under the DPDP Act, section 3(c)(i).
+- Nobody can act for a person who cannot consent (a child, or an adult with a lawful guardian, DPDP Act sections 2(j) and 9). A carer cannot
+  book, order or pay in the other's name either.
+- A payment the bank took and the shop did not see: the app says what the RBI rule of 2019 promises, five days and then ₹100 a day
+  ([RBI](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693)). Whether it holds for each way to pay here.
 - A record sent in a chat cannot be taken back, and stays open to the doctor.
 - What a signed prescription must hold, and whether signing in the app counts.
 - Proof on the visit link: year of birth, three tries, a day's pause.
@@ -43,7 +64,10 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 ## Hindi reader
 
-- All of `words_hi.arb`, first the consents, SOS and medicines. The doctor search finds English words only.
+- Nobody has checked the Hindi yet. `HINDI.md` holds the word chosen for each thing and says how to make the sheet for a reader and take the
+  corrections back. First the terms, then SOS, consents, medicines, readings and payments.
+- Words where people may say something else than the draft: बीपी for रक्तचाप, इमरजेंसी for आपातकालीन, अपॉइंटमेंट for मुलाकात.
+- The doctor search finds English words only.
 
 ## Owner
 
@@ -53,7 +77,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Refund when a visit is cancelled less than two hours before.
 - Orders cannot be cancelled or returned: the contract has no call for it.
 - A share covers a kind of record between two dates. Should single records be possible?
-- Should an SOS work after the session ended, and go out by itself when the connection returns?
+- While its page is open, an SOS goes out by itself when the connection returns. Is that right after an hour too? Should an SOS work after the
+  session ended?
+- Whoever looks after somebody needs the app. Should a relative without the app get a page in the browser?
 - May a person edit a medicine that no doctor of the app prescribed?
 - The amount and way to take must be filled in for a new medicine. Without them no dose can be ticked.
 - A guest cannot make an ABHA. Medicine times do not go to the phone's calendar.

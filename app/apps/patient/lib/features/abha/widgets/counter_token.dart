@@ -13,9 +13,6 @@ class CounterTokenPage extends ConsumerWidget {
   /// As it came. The queue moves on while the page is open.
   final AbhaCounterToken first;
 
-  /// More pieces do not fit on the dial.
-  static const _most = 12;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, t = ref.watch(abhaCounterTokenProvider(first.id)).value ?? first;
@@ -29,8 +26,8 @@ class CounterTokenPage extends ConsumerWidget {
         ],
       ),
       children: [
-        EmdDial.parts(
-          [for (var i = 0; i < ahead && i < _most; i++) RingPart.todo, RingPart.done],
+        EmdDial.plain(
+          size: 200,
           label: w.abhaScanSayToken(t.token, ahead),
           children: [DiscSmall(w.abhaScanToken), DiscNumber(t.token)],
         ),

@@ -92,7 +92,6 @@ class _Children extends StatelessWidget {
       obj: childObj(child),
       sub: number == null ? (state.isEmpty ? who : state) : lastFour(number),
       subTone: refused ? Tone.warn : null,
-      fill: RingShare(age / _grown),
       say: [
         child.name,
         who,

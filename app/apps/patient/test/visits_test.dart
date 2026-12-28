@@ -69,10 +69,12 @@ void main() {
     await phone.press(RegExp('^I agree'));
     await phone.press(RegExp('^Pay ₹'));
     await _bank(phone);
-    expect(find.text('Payment not completed'), findsOneWidget);
-    expect(find.textContaining('Nothing was charged'), findsOneWidget);
-    await phone.press('Was I charged?');
-    expect(find.text('Nothing was charged for this order'), findsOneWidget);
+    expect(find.text('Nothing was charged'), findsOneWidget);
+    expect(find.textContaining('Your time is kept until'), findsOneWidget);
+    await tester.ensureVisible(find.text('Card'));
+    await phone.press('My bank took it');
+    expect(find.text('₹100 a day'), findsOneWidget);
+    await phone.press('Close');
     phone.server.switches.bankSaysNo = false;
     await phone.press(RegExp('^Try again'));
     await _bank(phone);
@@ -85,7 +87,7 @@ void main() {
     await phone.press(RegExp('^I agree'));
     phone.server.switches.lostAnswers.add('payVisit');
     await phone.press(RegExp('^Pay ₹'));
-    expect(find.text('No answer yet'), findsOneWidget);
+    expect(find.text('We do not know yet if you paid'), findsOneWidget);
     expect(find.textContaining('harged'), findsNothing);
     phone.server.switches.lostAnswers.clear();
     await phone.press('Check again');
@@ -100,7 +102,7 @@ void main() {
     await phone.press(RegExp('^I agree'));
     phone.server.switches.offline = true;
     await phone.press(RegExp('^Pay ₹'));
-    expect(find.textContaining('You are offline'), findsOneWidget);
+    expect(find.text('Nothing was sent'), findsOneWidget);
     phone.server.switches.offline = false;
     expect(_order(phone)['payment'], isNull);
     await phone.press(RegExp('^Try again'));

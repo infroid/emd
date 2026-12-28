@@ -151,7 +151,8 @@ class SignItem {
   final Tone tone;
 }
 
-/// Two to four signs side by side, each a picture and a few words. For what holds, not for what you press: that is `EmdKeys`.
+/// Two to four signs side by side, each a picture and a few words. For what holds, not for what you press: that is `EmdKeys`. So no
+/// disc under the picture: what looks like a key has to be one.
 class EmdSigns extends StatelessWidget {
   const EmdSigns(this.items, {super.key});
   final List<SignItem> items;
@@ -169,18 +170,12 @@ class EmdSigns extends StatelessWidget {
               child: Column(
                 spacing: 10,
                 children: [
-                  Relief(
-                    dent: true,
-                    deep: 3,
-                    shape: const ReliefShape.pill(),
-                    fill: EmdFill.flat(c.well),
-                    child: SizedBox.square(
-                      dimension: 56,
-                      child: Center(
-                        child: item.obj != null
-                            ? EmdObject(item.obj!)
-                            : Ic(item.icon!, size: 22, color: item.tone == Tone.plain ? c.muted : item.tone.of(c)),
-                      ),
+                  SizedBox(
+                    height: 44,
+                    child: Center(
+                      child: item.obj != null
+                          ? EmdObject(item.obj!, size: 44)
+                          : Ic(item.icon!, size: 26, color: item.tone == Tone.plain ? c.muted : item.tone.of(c)),
                     ),
                   ),
                   WholeWords(

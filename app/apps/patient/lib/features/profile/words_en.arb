@@ -74,7 +74,6 @@
   "profileSayDevices": "Devices, where your readings come from",
   "profileThisPhone": "This phone",
   "profileSayThisPhone": "This phone, what works on it",
-  "profileDarkTheme": "Dark theme",
   "profileLanguageName": "English",
   "profileHelp": "Help",
   "profileLaws": "Laws",
@@ -189,5 +188,16 @@
   "profileBackupOffAsk": "Switch off backup?",
   "profileBackupOffSub": "Your readings stay on this phone only.",
   "profileBackupOff": "Switch off",
-  "profileBackupIsOff": "Backup is off"
+  "profileBackupIsOff": "Backup is off",
+  "profileLook": "Look",
+  "profileSayLook": "Look, light or dark, and clear edges",
+  "profileLookPhone": "As phone",
+  "profileLookLight": "Light",
+  "profileLookDark": "Dark",
+  "profileClearEdges": "Clear edges",
+  "profileClearEdgesWhy": "For bright sun",
+  "profileNoInternet": "Without internet",
+  "profileCopies": "Keep copies",
+  "profileCopiesOf": "Medicines, visits, records, cards",
+  "profileCopiesOff": "Off, for a shared phone"
 }

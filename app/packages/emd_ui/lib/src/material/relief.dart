@@ -176,6 +176,9 @@ class RenderRelief extends RenderProxyBox {
   bool get isDent => _look.dent.value > .5;
   EmdFill get fill => _look.fill;
 
+  /// Whether a line runs around it.
+  bool get isLined => _look.edge.style != BorderStyle.none;
+
   void _listen(ReliefBox to, bool on) {
     for (final Listenable it in [to.up, to.dent, to.lift]) {
       on ? it.addListener(markNeedsPaint) : it.removeListener(markNeedsPaint);

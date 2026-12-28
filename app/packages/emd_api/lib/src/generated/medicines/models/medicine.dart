@@ -12,7 +12,7 @@ import 'medicine_schedule.dart';
 import 'medicine_side.dart';
 import 'medicine_status.dart';
 
-abstract final class _Scalar1397 {
+abstract final class _Scalar1473 {
   static mapped1.Day read(Object? value) {
     if (!_matches42(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -72,6 +72,9 @@ class Medicine {
     /// The person's own words
     this.notes,
 
+    /// When it came into this list. A dose that was due before is not asked for and not missed
+    this.addedAt,
+
     /// Of the prescription. 0: ask the prescriber. Left out: no prescription is known
     this.refillsLeft,
 
@@ -95,12 +98,13 @@ class Medicine {
     device: json.containsKey("device") ? MedicineDevice.fromJson(json["device"]) : null,
     schedule: json.containsKey("schedule") ? MedicineSchedule.fromJson(json["schedule"] as Map<String, Object?>) : null,
     food: json.containsKey("food") ? FoodTiming.fromJson(json["food"]) : null,
-    startsOn: json.containsKey("startsOn") ? _Scalar1397.read(json["startsOn"]) : null,
+    startsOn: json.containsKey("startsOn") ? _Scalar1473.read(json["startsOn"]) : null,
     courseDays: json.containsKey("courseDays") ? json["courseDays"] as int : null,
     prescriber: json.containsKey("prescriber")
         ? MedicinePrescriber.fromJson(json["prescriber"] as Map<String, Object?>)
         : null,
     notes: json.containsKey("notes") ? json["notes"] as String : null,
+    addedAt: json.containsKey("addedAt") ? DateTime.parse(json["addedAt"] as String).toUtc() : null,
     refillsLeft: json.containsKey("refillsLeft") ? json["refillsLeft"] as int : null,
     pack: json.containsKey("pack") ? MedicineQuantity.fromJson(json["pack"] as Map<String, Object?>) : null,
     additionalProperties: {
@@ -152,6 +156,9 @@ class Medicine {
   /// The person's own words
   final String? notes;
 
+  /// When it came into this list. A dose that was due before is not asked for and not missed
+  final DateTime? addedAt;
+
   /// Of the prescription. 0: ask the prescriber. Left out: no prescription is known
   final int? refillsLeft;
 
@@ -175,6 +182,7 @@ class Medicine {
     "courseDays",
     "prescriber",
     "notes",
+    "addedAt",
     "refillsLeft",
     "pack",
   };
@@ -199,11 +207,12 @@ class Medicine {
     if (this.startsOn != null)
       "startsOn": switch (this.startsOn) {
         null => null,
-        final item => _Scalar1397.write(item),
+        final item => _Scalar1473.write(item),
       },
     if (this.courseDays != null) "courseDays": this.courseDays,
     if (this.prescriber != null) "prescriber": this.prescriber?.toJson(),
     if (this.notes != null) "notes": this.notes,
+    if (this.addedAt != null) "addedAt": this.addedAt?.toUtc().toIso8601String(),
     if (this.refillsLeft != null) "refillsLeft": this.refillsLeft,
     if (this.pack != null) "pack": this.pack?.toJson(),
   };

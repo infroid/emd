@@ -106,6 +106,21 @@ class MeasureNow {
   }
 }
 
+/// Whether a typed value lies off the dial and more than a quarter away from the last one: a slip of the finger, or a reading to act on.
+/// The app can not know which, so it asks. It is no limit of health, and what a day adds up to has none.
+///
+/// For a clinician to confirm. The real limits of each measure, and what to do beyond them, are theirs to set.
+bool isFarOff(Measure measure, num value, Reading? last) {
+  return isOffDial(measure, value) && (last == null || (value - last.value).abs() > last.value.abs() / 4);
+}
+
+/// Whether a single value is lower or higher than the dial of its measure can show. For a clinician to confirm.
+bool isOffDial(Measure measure, num value) {
+  final dial = measure.scale;
+  if (dial == null || measure.shape != Shape.number && measure.shape != Shape.pair) return false;
+  return value < dial.$1 || value > dial.$2;
+}
+
 /// The readings of [measure] that count. Single readings are all kept. Of a total of the day and of a night there is one a day, however
 /// many sources counted it: the one from the first source in [order]. What the person typed goes before any of them.
 List<Reading> countedOf(Measure measure, Iterable<Reading> readings, List<Source> order) {
