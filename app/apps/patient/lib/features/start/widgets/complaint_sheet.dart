@@ -14,29 +14,29 @@ class ComplaintSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final words = context.words;
     return EmdSheet(
-    title: words.startComplaintTo,
-    foot: [EmdButton.secondary(words.close, onPressed: context.closeSheet<void>)],
-    children: [
-      AsyncView(
-        ref.watch(grievanceOfficerProvider),
-        onRetry: () => ref.invalidate(grievanceOfficerProvider),
-        builder: (context, officer) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            EmdFactLines([
-              FactLine(words.startOfficerName, officer.name ?? words.startOfficerNone),
-              if (officer.email case final email?) FactLine(words.startEmail, email),
-              if (officer.phone case final phone?) FactLine(words.startPhone, phone),
-              if (officer.address case final address?) FactLine(words.startOfficerAddress, address),
-            ]),
-            const Gap(),
-            Words(words.startComplaintDays(officer.answerWithinDays)),
-            const Gap.s(),
-            Words.small(words.startAfterSignIn),
-          ],
+      title: words.startComplaintTo,
+      foot: [EmdButton.secondary(words.close, onPressed: context.closeSheet<void>)],
+      children: [
+        AsyncView(
+          ref.watch(grievanceOfficerProvider),
+          onRetry: () => ref.invalidate(grievanceOfficerProvider),
+          builder: (context, officer) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              EmdFactLines([
+                FactLine(words.startOfficerName, officer.name ?? words.startOfficerNone),
+                if (officer.email case final email?) FactLine(words.startEmail, email),
+                if (officer.phone case final phone?) FactLine(words.startPhone, phone),
+                if (officer.address case final address?) FactLine(words.startOfficerAddress, address),
+              ]),
+              const Gap(),
+              Words(words.startComplaintDays(officer.answerWithinDays)),
+              const Gap.s(),
+              Words.small(words.startAfterSignIn),
+            ],
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
   }
 }

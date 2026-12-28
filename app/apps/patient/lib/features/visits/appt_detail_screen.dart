@@ -58,10 +58,7 @@ class _Visit extends StatelessWidget {
               : '$about, ${context.howOf(visit.kind)}',
         ),
         const Gap(),
-        if (at == null)
-          Words(w.visitsChatAny, tone: Tone.muted, center: true)
-        else
-          EmdFacts(context.whenFacts(at)),
+        if (at == null) Words(w.visitsChatAny, tone: Tone.muted, center: true) else EmdFacts(context.whenFacts(at)),
         const Gap.group(),
         switch (visit.status) {
           VisitStatus.booked => BeforeVisit(visit),

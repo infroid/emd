@@ -75,7 +75,7 @@ class Hits extends ConsumerWidget {
       for (final m in catalogue)
         if (fits(m.name.en) || fits(m.name.hi))
           EmdRow(context.nameOf(m), obj: topicObj(m.topic), onPressed: () => context.open('measure', {'id': m.id})),
-      if (fits(w.homeMyHealth)) EmdRow(w.homeMyHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
+      if (fits(w.homeHealth)) EmdRow(w.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
       if (fits(w.homeMealPlan)) EmdRow(w.homeMealPlan, obj: Obj.calorie, onPressed: () => context.open('dietSheet')),
     ].take(4).toList();
   }
@@ -137,9 +137,9 @@ class Browse extends StatelessWidget {
     return EmdKeys.big([
       KeyItem(w.homeDoctors, obj: Obj.stethoscope, onPressed: () => context.open('specialties')),
       KeyItem(w.homeMedicines, obj: Obj.pillbottle, onPressed: () => context.open('rx')),
-      KeyItem(w.homeMyHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
+      KeyItem(w.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
       KeyItem(w.homeBodyMap, obj: Obj.mannequin, onPressed: () => context.open('anatomy')),
-      KeyItem(w.homeAddRecord, say: w.homeSayAddRecord, obj: Obj.upload, onPressed: () => context.open('upload')),
+      KeyItem(w.homeAddRecord, say: w.homeSayAddRecord, obj: Obj.camera, onPressed: () => context.open('upload')),
       KeyItem(w.homeCheckIn, say: w.homeSayCheckIn, obj: Obj.scan, onPressed: () => context.open('abhaScan')),
     ]);
   }

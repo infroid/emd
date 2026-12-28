@@ -25,11 +25,7 @@ class VisitFoot extends ConsumerWidget {
         else
           EmdButtons([
             act,
-            EmdKey(
-              EmdIcons.chatDots,
-              label: w.visitsMessage(visit.doctor.name),
-              onPressed: () => _write(context),
-            ),
+            EmdKey(EmdIcons.chatDots, label: w.visitsMessage(visit.doctor.name), onPressed: () => _write(context)),
           ]),
       ],
     );

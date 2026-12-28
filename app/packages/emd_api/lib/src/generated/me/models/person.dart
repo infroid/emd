@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import '../../care/models/doctor_ref.dart';
 import 'person_sex.dart';
 
-abstract final class _Scalar1165 {
+abstract final class _Scalar1167 {
   static mapped1.Day read(Object? value) {
     if (!_matches35(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -52,7 +52,7 @@ class Person {
     name: json["name"] as String,
     phone: json["phone"] as String,
     email: json.containsKey("email") ? json["email"] as String : null,
-    birthDate: json.containsKey("birthDate") ? _Scalar1165.read(json["birthDate"]) : null,
+    birthDate: json.containsKey("birthDate") ? _Scalar1167.read(json["birthDate"]) : null,
     sex: json.containsKey("sex") ? PersonSex.fromJson(json["sex"]) : null,
     address: json.containsKey("address") ? json["address"] as String : null,
     abhaNumberEnd: json.containsKey("abhaNumberEnd") ? json["abhaNumberEnd"] as String : null,
@@ -114,7 +114,7 @@ class Person {
     if (this.birthDate != null)
       "birthDate": switch (this.birthDate) {
         null => null,
-        final item => _Scalar1165.write(item),
+        final item => _Scalar1167.write(item),
       },
     if (this.sex != null) "sex": this.sex?.toJson(),
     if (this.address != null) "address": this.address,

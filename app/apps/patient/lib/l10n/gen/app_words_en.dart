@@ -94,6 +94,1183 @@ class AppWordsEn extends AppWords {
   String get sessionEnded => 'You are signed out. Sign in again.';
 
   @override
+  String get abhaTitle => 'ABHA';
+
+  @override
+  String get abhaCreateOrLink => 'Create or link ABHA';
+
+  @override
+  String get abhaNone => 'No ABHA yet';
+
+  @override
+  String get abhaNoneDo => 'Create one or link yours first.';
+
+  @override
+  String get abhaOneId => 'Your one health ID';
+
+  @override
+  String get abhaMeans => 'Ayushman Bharat Health Account';
+
+  @override
+  String get abhaWhyTogether => 'Records together';
+
+  @override
+  String get abhaWhyScan => 'Check in by scan';
+
+  @override
+  String get abhaWhyAsked => 'Shared with consent';
+
+  @override
+  String get abhaWhat => 'What it does';
+
+  @override
+  String get abhaWhatRecords => 'Brings in records from ABDM hospitals and labs';
+
+  @override
+  String get abhaWhatScan => 'Checks you in at the counter with a scan';
+
+  @override
+  String get abhaWhatShared => 'Shares only what you agree to';
+
+  @override
+  String get abhaFree => 'Free, from the National Health Authority';
+
+  @override
+  String abhaCardOf(String name, String last, String address) {
+    return 'ABHA card of $name, number ending in $last, address $address';
+  }
+
+  @override
+  String get abhaCheckIn => 'Check in';
+
+  @override
+  String get abhaCheckInSay => 'Check in at a counter with a scan';
+
+  @override
+  String get abhaLinkedRecords => 'Records';
+
+  @override
+  String abhaLinkedRecordsSay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Records, $count linked',
+      one: 'Records, 1 linked',
+      zero: 'Records, none linked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaAsks => 'Consent';
+
+  @override
+  String abhaAsksWaiting(int count) {
+    return '$count waiting';
+  }
+
+  @override
+  String abhaAsksSay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Consent, $count requests wait for your answer',
+      one: 'Consent, 1 request waits for your answer',
+      zero: 'Consent, who can see your records',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaPlaces => 'Hospitals';
+
+  @override
+  String abhaPlacesSay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hospitals and labs, $count linked',
+      zero: 'Hospitals and labs, none linked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaChildren => 'Children';
+
+  @override
+  String get abhaChildrenSay => 'Children and their ABHA';
+
+  @override
+  String get abhaUrgentAccess => 'Emergency access';
+
+  @override
+  String get abhaProfile => 'ABHA profile';
+
+  @override
+  String get abhaHelpline => 'ABDM helpline';
+
+  @override
+  String get abhaPaused => 'Your ABHA is paused on ABDM. Nothing new links or is shared.';
+
+  @override
+  String get abhaWake => 'Make it active';
+
+  @override
+  String get abhaCardTitle => 'ABHA card';
+
+  @override
+  String get abhaCode => 'QR code of your ABHA card';
+
+  @override
+  String abhaShowNumber(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Show numbers', one: 'Show number');
+    return '$_temp0';
+  }
+
+  @override
+  String abhaHideNumber(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Hide numbers', one: 'Hide number');
+    return '$_temp0';
+  }
+
+  @override
+  String abhaNumberSay(String number) {
+    return 'ABHA number $number';
+  }
+
+  @override
+  String abhaNumberEnds(String last) {
+    return 'ABHA number ending in $last';
+  }
+
+  @override
+  String abhaBornOn(String day) {
+    return 'Born $day';
+  }
+
+  @override
+  String abhaGender(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {'female': 'Female', 'male': 'Male', 'other': 'Other'});
+    return '$_temp0';
+  }
+
+  @override
+  String abhaChecked(String how) {
+    String _temp0 = intl.Intl.selectLogic(how, {
+      'aadhaar': 'Checked with Aadhaar',
+      'drivingLicence': 'Checked with licence',
+      'pan': 'Checked with PAN',
+      'none': 'Identity not checked',
+      'other': 'Identity checked',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaDetails => 'Details';
+
+  @override
+  String get abhaCreated => 'Created';
+
+  @override
+  String get abhaCreatedWith => 'Created with';
+
+  @override
+  String abhaProof(String how) {
+    String _temp0 = intl.Intl.selectLogic(how, {
+      'aadhaar': 'Aadhaar',
+      'mobile': 'Mobile number',
+      'drivingLicence': 'Driving licence',
+      'pan': 'PAN card',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaBrighten => 'Brighten the screen';
+
+  @override
+  String get abhaDim => 'Brightness as before';
+
+  @override
+  String get abhaDownload => 'Download the card';
+
+  @override
+  String get abhaCardUse => 'Counters scan it to register you or link records';
+
+  @override
+  String get abhaCreate => 'Create ABHA';
+
+  @override
+  String get abhaLink => 'Link ABHA';
+
+  @override
+  String abhaStep(int at, int all) {
+    return 'Step $at of $all';
+  }
+
+  @override
+  String get abhaHow => 'How should we check it is you?';
+
+  @override
+  String get abhaIsFree => 'Your ABHA is free.';
+
+  @override
+  String abhaWaySay(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'aadhaar': 'Aadhaar, a code goes to its mobile',
+      'mobile': 'Mobile number, a code goes to it',
+      'drivingLicence': 'Driving licence, a code goes to its mobile',
+      'pan': 'PAN card, a code goes to its mobile',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaHaveOne => 'I already have an ABHA';
+
+  @override
+  String abhaAsk(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'aadhaar': 'Enter your Aadhaar number',
+      'mobile': 'Enter your mobile number',
+      'drivingLicence': 'Enter your licence number',
+      'pan': 'Enter your PAN',
+      'other': 'Link the ABHA you have',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String abhaAskWhy(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'mobile': 'We send a code to it. Your identity is not checked.',
+      'abhaNumber': 'We send a code to its registered mobile.',
+      'abhaAddress': 'We send a code to its registered mobile.',
+      'other': 'We send a code to its linked mobile.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String abhaFieldName(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'aadhaar': 'Aadhaar number, 12 digits',
+      'mobile': 'Mobile number',
+      'drivingLicence': 'Licence number',
+      'pan': 'PAN',
+      'abhaNumber': 'ABHA number, 14 digits',
+      'other': 'ABHA address',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String abhaIdWrong(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'aadhaar': 'Aadhaar has 12 digits.',
+      'mobile': 'Enter the full mobile number, 10 digits.',
+      'drivingLicence': 'Enter the full number, like KA01 2019 0000000.',
+      'pan': 'A PAN looks like ABCDE1234F.',
+      'abhaNumber': 'An ABHA number has 14 digits.',
+      'other': 'An ABHA address looks like name@abdm.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaLinkBy => 'Link with';
+
+  @override
+  String get abhaNumber => 'Number';
+
+  @override
+  String get abhaAddress => 'Address';
+
+  @override
+  String get abhaAgree => 'I consent to ABDM verification';
+
+  @override
+  String abhaAgreeNote(String goal) {
+    String _temp0 = intl.Intl.selectLogic(goal, {
+      'link': 'The National Health Authority may verify my identity to link my ABHA',
+      'mobile': 'The National Health Authority may verify my identity to change my mobile',
+      'other': 'The National Health Authority may verify my identity to create my ABHA',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaTickFirst => 'Tick the consent first';
+
+  @override
+  String get abhaSendCode => 'Send code';
+
+  @override
+  String get abhaSending => 'Sending the code';
+
+  @override
+  String get abhaNotFound => 'ABDM does not know this one';
+
+  @override
+  String get abhaNoMobile => 'No mobile is linked to it. Try another way';
+
+  @override
+  String get abhaLinkedAlready => 'Your ABHA is linked already';
+
+  @override
+  String get abhaCheckOver => 'This check is over. Start again';
+
+  @override
+  String get abhaNotSignedIn => 'You are not signed in until the code is right';
+
+  @override
+  String get abhaNothingLinked => 'Nothing is linked until the code is right';
+
+  @override
+  String get abhaChooseAddress => 'Choose your ABHA address';
+
+  @override
+  String get abhaChooseAddressWhy => 'Like an email address for your records.';
+
+  @override
+  String get abhaAddressField => 'ABHA address, the part before @abdm';
+
+  @override
+  String get abhaAddressOffers => 'Suggestions';
+
+  @override
+  String get abhaAddressFree => 'Available';
+
+  @override
+  String get abhaAddressLooking => 'Checking if it is free';
+
+  @override
+  String get abhaAddressUnknown => 'We could not check if it is free';
+
+  @override
+  String get abhaAddressTaken => 'Someone has this one. Try another.';
+
+  @override
+  String get abhaAddressShort => 'Use at least 3 letters or numbers.';
+
+  @override
+  String get abhaAddressWrong => 'Use only letters, numbers and dots';
+
+  @override
+  String get abhaSaving => 'Saving';
+
+  @override
+  String get abhaIsLinked => 'ABHA linked';
+
+  @override
+  String get abhaIsCreated => 'ABHA created';
+
+  @override
+  String get abhaFoundYours => 'You had one already. This is it.';
+
+  @override
+  String get abhaNowLinks => 'New records can now link to it.';
+
+  @override
+  String get abhaConfirmDetails => 'Confirm your details';
+
+  @override
+  String get abhaSeeCard => 'View ABHA card';
+
+  @override
+  String get abhaGoToHub => 'Go to ABHA';
+
+  @override
+  String get abhaMore => 'More';
+
+  @override
+  String get abhaMobile => 'Mobile';
+
+  @override
+  String abhaMobileSay(String number) {
+    return 'Mobile $number, change it';
+  }
+
+  @override
+  String abhaMobileEnds(String last) {
+    return 'Mobile ending in $last, change it';
+  }
+
+  @override
+  String get abhaLinkNew => 'Link new records';
+
+  @override
+  String get abhaLinkNewSub => 'Sharing needs consent';
+
+  @override
+  String get abhaLinkNewSay => 'Link new records automatically, from linked hospitals and labs only';
+
+  @override
+  String get abhaLinkNewWhy =>
+      'New records link by themselves from linked hospitals and labs only. Sharing one still needs your consent.';
+
+  @override
+  String get abhaBorn => 'Born';
+
+  @override
+  String get abhaGenderName => 'Gender';
+
+  @override
+  String get abhaState => 'State';
+
+  @override
+  String get abhaChangeMobile => 'Change your mobile';
+
+  @override
+  String get abhaChangeMobileWhy => 'A code goes to the new number.';
+
+  @override
+  String get abhaNewMobile => 'New mobile number';
+
+  @override
+  String get abhaMobileChanged => 'Mobile changed';
+
+  @override
+  String get abhaSwitchAddress => 'Switch ABHA address';
+
+  @override
+  String get abhaSwitch => 'Switch';
+
+  @override
+  String get abhaSwitched => 'ABHA address switched';
+
+  @override
+  String get abhaLeave => 'Unlink or delete';
+
+  @override
+  String get abhaLeaveTitle => 'Unlink or delete ABHA';
+
+  @override
+  String get abhaUnlinkHere => 'Unlink from this app';
+
+  @override
+  String get abhaUnlinkHereSub => 'You keep your ABHA';
+
+  @override
+  String get abhaDeactivate => 'Deactivate ABHA';
+
+  @override
+  String get abhaDeactivateSub => 'Hidden for a time. On the ABDM site';
+
+  @override
+  String get abhaDelete => 'Delete ABHA';
+
+  @override
+  String get abhaDeleteSub => 'Permanent. On the ABDM site';
+
+  @override
+  String get abhaKeep => 'Keep it as it is';
+
+  @override
+  String get abhaUnlinkSure => 'Unlink your ABHA from this app?';
+
+  @override
+  String get abhaUnlinkKeep => 'You keep your ABHA';
+
+  @override
+  String get abhaUnlinkStops => 'No new records come in';
+
+  @override
+  String get abhaUnlinkGoesOn => 'Consents you gave go on';
+
+  @override
+  String get abhaUnlink => 'Unlink';
+
+  @override
+  String get abhaUnlinked => 'ABHA unlinked';
+
+  @override
+  String abhaStateName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'AN': 'Andaman and Nicobar Islands',
+      'AP': 'Andhra Pradesh',
+      'AR': 'Arunachal Pradesh',
+      'AS': 'Assam',
+      'BR': 'Bihar',
+      'CH': 'Chandigarh',
+      'CG': 'Chhattisgarh',
+      'DH': 'Dadra, Nagar Haveli, Daman and Diu',
+      'DL': 'Delhi',
+      'GA': 'Goa',
+      'GJ': 'Gujarat',
+      'HR': 'Haryana',
+      'HP': 'Himachal Pradesh',
+      'JK': 'Jammu and Kashmir',
+      'JH': 'Jharkhand',
+      'KA': 'Karnataka',
+      'KL': 'Kerala',
+      'LA': 'Ladakh',
+      'LD': 'Lakshadweep',
+      'MP': 'Madhya Pradesh',
+      'MH': 'Maharashtra',
+      'MN': 'Manipur',
+      'ML': 'Meghalaya',
+      'MZ': 'Mizoram',
+      'NL': 'Nagaland',
+      'OD': 'Odisha',
+      'PY': 'Puducherry',
+      'PB': 'Punjab',
+      'RJ': 'Rajasthan',
+      'SK': 'Sikkim',
+      'TN': 'Tamil Nadu',
+      'TS': 'Telangana',
+      'TR': 'Tripura',
+      'UP': 'Uttar Pradesh',
+      'UK': 'Uttarakhand',
+      'WB': 'West Bengal',
+      'CT': 'Chhattisgarh',
+      'OR': 'Odisha',
+      'TG': 'Telangana',
+      'UT': 'Uttarakhand',
+      'other': '$code',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentShow => 'Show';
+
+  @override
+  String abhaConsentRequests(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Requests $n', zero: 'Requests');
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentActive => 'Active';
+
+  @override
+  String get abhaConsentHistory => 'History';
+
+  @override
+  String get abhaConsentUntilYes => 'They see nothing until you approve';
+
+  @override
+  String get abhaConsentTheySee => 'They can see some records';
+
+  @override
+  String get abhaConsentNoRequests => 'No requests waiting';
+
+  @override
+  String get abhaConsentSeeActive => 'See who has access';
+
+  @override
+  String get abhaConsentNoOne => 'No one has access';
+
+  @override
+  String get abhaConsentSeeRequests => 'See requests';
+
+  @override
+  String get abhaConsentNoHistory => 'Nothing here yet';
+
+  @override
+  String abhaConsentHoursAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n h ago', zero: 'Just now');
+    return '$_temp0';
+  }
+
+  @override
+  String abhaConsentEndsIn(String time) {
+    return 'Ends in $time';
+  }
+
+  @override
+  String abhaConsentOver(String outcome) {
+    String _temp0 = intl.Intl.selectLogic(outcome, {'denied': 'Denied', 'stopped': 'Stopped', 'other': 'Ended'});
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentPurpose => 'Purpose';
+
+  @override
+  String get abhaConsentWho => 'Who';
+
+  @override
+  String get abhaConsentRecords => 'Records';
+
+  @override
+  String get abhaConsentLinkFirst => 'Link your ABHA first';
+
+  @override
+  String get abhaConsentLink => 'Open ABHA';
+
+  @override
+  String get abhaConsentRequest => 'Consent request';
+
+  @override
+  String abhaConsentShare(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {
+      'careManagement': 'Share for your ongoing care?',
+      'breakTheGlass': 'Share for emergency treatment?',
+      'publicHealth': 'Share for public health reporting?',
+      'healthcarePayment': 'Share for your insurance claim?',
+      'diseaseResearch': 'Share for medical research?',
+      'other': 'Share at your own request?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentOnlyTicked => 'Only what you tick is shared';
+
+  @override
+  String get abhaConsentViewOnly => 'View only';
+
+  @override
+  String abhaConsentSayDates(String dates) {
+    return 'Records dated $dates. Change the dates';
+  }
+
+  @override
+  String abhaConsentSayDays(String time) {
+    return 'View only for $time, then it ends by itself. Change how long';
+  }
+
+  @override
+  String get abhaConsentReportThis => 'Report this';
+
+  @override
+  String get abhaConsentLater => 'Decide later';
+
+  @override
+  String get abhaConsentDetails => 'Details';
+
+  @override
+  String get abhaConsentAccess => 'Access';
+
+  @override
+  String get abhaConsentNoDownload => 'View only, no download';
+
+  @override
+  String get abhaConsentCheck => 'Check';
+
+  @override
+  String abhaConsentInRegister(String day) {
+    return 'National Medical Register, last checked $day';
+  }
+
+  @override
+  String abhaConsentInFacilities(String day) {
+    return 'ABDM Health Facility Registry, last checked $day';
+  }
+
+  @override
+  String get abhaConsentYourAddress => 'Your ABHA address';
+
+  @override
+  String get abhaConsentRegistration => 'Medical registration';
+
+  @override
+  String get abhaConsentFacilityId => 'HFR facility ID';
+
+  @override
+  String get abhaConsentClaim => 'Claim number';
+
+  @override
+  String get abhaConsentType => 'Requester type';
+
+  @override
+  String get abhaConsentInformationUser => 'Health Information User';
+
+  @override
+  String get abhaConsentManager => 'Managed by';
+
+  @override
+  String get abhaConsentSeeRawRequest => 'See the raw request';
+
+  @override
+  String get abhaConsentSeeRaw => 'See the raw consent';
+
+  @override
+  String get abhaConsentDeny => 'Deny';
+
+  @override
+  String abhaConsentApproveFor(String time) {
+    return 'Approve for $time';
+  }
+
+  @override
+  String get abhaConsentSending => 'Sending…';
+
+  @override
+  String get abhaConsentRecallLater => 'If you stop later, what was seen or saved can’t be taken back.';
+
+  @override
+  String get abhaConsentRecall => 'What was seen or saved can’t be taken back.';
+
+  @override
+  String get abhaConsentPickOne => 'To approve, pick at least one';
+
+  @override
+  String get abhaConsentGiven => 'Consent given';
+
+  @override
+  String get abhaConsentReceipt => 'Receipt';
+
+  @override
+  String get abhaConsentDenied => 'Denied. Nothing was shared';
+
+  @override
+  String get abhaConsentOffline => 'You are offline. Nothing was changed';
+
+  @override
+  String get abhaConsentUnsure => 'No answer came. It may have gone through';
+
+  @override
+  String get abhaConsentNotDone => 'That did not work. Nothing was changed';
+
+  @override
+  String get abhaConsentRequestGone => 'This request is no longer available';
+
+  @override
+  String get abhaConsentSeeAll => 'See your consents';
+
+  @override
+  String get abhaConsentWhichDates => 'Records from when?';
+
+  @override
+  String abhaConsentAsked(String what) {
+    return 'They asked for $what.';
+  }
+
+  @override
+  String abhaConsentAskedTime(String time) {
+    return 'They asked for $time. It ends by itself.';
+  }
+
+  @override
+  String get abhaConsentFrom => 'From';
+
+  @override
+  String get abhaConsentTo => 'To';
+
+  @override
+  String get abhaConsentDone => 'Done';
+
+  @override
+  String get abhaConsentHowLong => 'Access for how long?';
+
+  @override
+  String abhaConsentUntil(String day) {
+    return 'Until $day';
+  }
+
+  @override
+  String abhaConsentOpened(int n, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Opened $n times, last $day',
+      one: 'Opened once, $day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentNotOpened => 'Not opened yet';
+
+  @override
+  String get abhaConsentOpenedSome => 'Records opened';
+
+  @override
+  String get abhaConsentYouGave => 'You gave consent';
+
+  @override
+  String get abhaConsentId => 'Consent ID';
+
+  @override
+  String get abhaConsentEnds => 'Ends';
+
+  @override
+  String get abhaConsentSignature => 'Signature';
+
+  @override
+  String get abhaConsentSigned => 'Signed, HIE-CM';
+
+  @override
+  String get abhaConsentUnsigned => 'Not signed yet';
+
+  @override
+  String get abhaConsentStop => 'Stop sharing';
+
+  @override
+  String get abhaConsentStopping => 'Stopping…';
+
+  @override
+  String get abhaConsentStopSure => 'Stop sharing?';
+
+  @override
+  String get abhaConsentStopsNow => 'This consent ends at once.';
+
+  @override
+  String get abhaConsentKeep => 'Keep sharing';
+
+  @override
+  String get abhaConsentStopYes => 'Stop';
+
+  @override
+  String abhaConsentSayCloses(String who) {
+    return 'The way to $who closes';
+  }
+
+  @override
+  String get abhaConsentStopped => 'Sharing stopped';
+
+  @override
+  String get abhaConsentStopOffline => 'You are offline. Sharing was not stopped';
+
+  @override
+  String get abhaConsentStopUnsure => 'No answer came. Sharing may still be on';
+
+  @override
+  String get abhaConsentStopFailed => 'That did not work. Sharing goes on';
+
+  @override
+  String get abhaConsentInactive => 'This consent is no longer active';
+
+  @override
+  String get abhaConsentReportRequest => 'Report this request';
+
+  @override
+  String get abhaConsentReportMisuse => 'Report misuse';
+
+  @override
+  String get abhaConsentReportOpen => 'We look into it. Nothing is shared until you approve.';
+
+  @override
+  String get abhaConsentReportRuns => 'We look into it. Sharing goes on until you stop it.';
+
+  @override
+  String get abhaConsentReportWhat => 'What looks wrong?';
+
+  @override
+  String get abhaConsentReportHelp => 'You can leave this empty';
+
+  @override
+  String get abhaConsentReportSend => 'Send report';
+
+  @override
+  String abhaConsentReported(String reference) {
+    return 'Reported. Your number is $reference';
+  }
+
+  @override
+  String get abhaConsentReportChat => 'Chat with us';
+
+  @override
+  String get abhaConsentReportOffline => 'You are offline. The report was not sent';
+
+  @override
+  String get abhaConsentReportUnsure => 'No answer came. The report may have been sent';
+
+  @override
+  String get abhaConsentReportFailed => 'That did not work. The report was not sent';
+
+  @override
+  String get abhaEmergencyTitle => 'Emergency access';
+
+  @override
+  String get abhaEmergencyClosed => 'Closed';
+
+  @override
+  String get abhaEmergencyClosedSub => 'No doctor or hospital can ask for your records in an emergency.';
+
+  @override
+  String get abhaEmergencyOpen => 'Open on request';
+
+  @override
+  String get abhaEmergencyOpenSub => 'Nothing is shared until a verified doctor or hospital asks.';
+
+  @override
+  String get abhaEmergencyAllow => 'Allow emergency requests';
+
+  @override
+  String abhaEmergencyLength(String length) {
+    String _temp0 = intl.Intl.selectLogic(length, {
+      'oneDay': '24 hours',
+      'sevenDays': '7 days',
+      'other': 'Pick a date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String abhaEmergencyLasts(String time) {
+    return 'Each lasts $time';
+  }
+
+  @override
+  String abhaEmergencyUntil(String when) {
+    return 'Until $when';
+  }
+
+  @override
+  String get abhaEmergencyCanRead => 'They can read only';
+
+  @override
+  String get abhaEmergencyIfAllowed => 'If allowed, they can read only';
+
+  @override
+  String get abhaEmergencyNotThese => 'No reports or prescriptions';
+
+  @override
+  String get abhaEmergencyTold => 'You are always told, and it is logged.';
+
+  @override
+  String get abhaEmergencyAlwaysTold => 'You are always told.';
+
+  @override
+  String get abhaEmergencyChanges => 'Changes';
+
+  @override
+  String get abhaEmergencyNoChanges => 'No changes yet';
+
+  @override
+  String abhaEmergencyChange(String change) {
+    String _temp0 = intl.Intl.selectLogic(change, {
+      'turnedOn': 'Turned on',
+      'turnedOff': 'Turned off',
+      'other': 'Ended by itself',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaEmergencySayHistory => 'Consent history';
+
+  @override
+  String get abhaEmergencyAsk => 'Turn on emergency access?';
+
+  @override
+  String get abhaEmergencyEach => 'Each request lasts';
+
+  @override
+  String get abhaEmergencyEnds => 'Ends';
+
+  @override
+  String get abhaEmergencyPick => 'Pick a date and a time';
+
+  @override
+  String get abhaEmergencyWhichDay => 'Which day?';
+
+  @override
+  String get abhaEmergencyWhichTime => 'What time?';
+
+  @override
+  String get abhaEmergencyFuture => 'Choose a time in the future.';
+
+  @override
+  String get abhaEmergencyUnlock => 'Unlock phone and turn on';
+
+  @override
+  String get abhaEmergencyTurningOn => 'Turning on…';
+
+  @override
+  String get abhaEmergencyLeave => 'Leave it off';
+
+  @override
+  String get abhaEmergencyLocked => 'Your phone was not unlocked. Emergency access stays off.';
+
+  @override
+  String get abhaEmergencyOffline => 'You are offline. Emergency access stays off.';
+
+  @override
+  String get abhaEmergencyUnsure => 'No answer came. It may be on, so check the switch.';
+
+  @override
+  String get abhaEmergencyFailed => 'That did not work. Emergency access stays off.';
+
+  @override
+  String get abhaEmergencyIsOn => 'Emergency access is on';
+
+  @override
+  String get abhaEmergencyIsOff => 'Emergency access is off';
+
+  @override
+  String get abhaEmergencyStillOnOffline => 'You are offline. Emergency access is still on';
+
+  @override
+  String get abhaEmergencyMaybeOn => 'No answer came. Emergency access may still be on';
+
+  @override
+  String get abhaEmergencyStillOn => 'That did not work. Emergency access is still on';
+
+  @override
+  String get abhaLinkedRecordsRefresh => 'Refresh records';
+
+  @override
+  String get abhaLinkedRecordsFetching => 'Fetching from ABDM…';
+
+  @override
+  String get abhaLinkedRecordsNew => 'New this week';
+
+  @override
+  String get abhaLinkedRecordsEarlier => 'Earlier';
+
+  @override
+  String get abhaLinkedRecordsAll => 'All records';
+
+  @override
+  String get abhaLinkedRecordsVisit => 'Visit';
+
+  @override
+  String get abhaLinkedRecordsFrom => 'Where these come from';
+
+  @override
+  String get abhaLinkedRecordsFromSub => 'Fetched over ABDM. The hospital or lab keeps the original.';
+
+  @override
+  String get abhaLinkedRecordsLink => 'Link a hospital or lab';
+
+  @override
+  String get abhaLinkedRecordsNone => 'No records yet';
+
+  @override
+  String get abhaLinkedRecordsNoneSub => 'Link a hospital or lab to bring them here.';
+
+  @override
+  String get abhaLinkedRecordsDone => 'Your records are up to date';
+
+  @override
+  String get abhaLinkedRecordsOffline => 'You are offline. Your saved records are here';
+
+  @override
+  String get abhaLinkedRecordsAbdm => 'ABDM did not answer. Try again later';
+
+  @override
+  String get abhaLinkedRecordsFacility => 'A hospital or lab did not answer. Try again later';
+
+  @override
+  String get abhaLinkedRecordsNotLinked => 'Link a hospital or lab first';
+
+  @override
+  String get briefTitle => 'Morning brief';
+
+  @override
+  String get briefGoodMorning => 'Good morning';
+
+  @override
+  String get briefSlept => 'slept';
+
+  @override
+  String briefSaySlept(String time) {
+    return 'You slept $time. No goal set';
+  }
+
+  @override
+  String briefSaySleptOf(String time, String goal) {
+    return 'You slept $time, your goal is $goal';
+  }
+
+  @override
+  String briefMore(int n) {
+    return '$n more';
+  }
+
+  @override
+  String briefMedicines(int n) {
+    return '$n medicines';
+  }
+
+  @override
+  String get briefNotMarked => 'Not marked';
+
+  @override
+  String briefMessages(int n) {
+    return '$n new messages';
+  }
+
+  @override
+  String briefDaysLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days late', one: '1 day late');
+    return '$_temp0';
+  }
+
+  @override
+  String briefMonthsLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n months late', one: '1 month late');
+    return '$_temp0';
+  }
+
+  @override
+  String get briefStudy => '1 new study';
+
+  @override
+  String get briefNothing => 'Nothing due this morning';
+
+  @override
+  String get briefCut => 'Medicines and messages missing';
+
+  @override
+  String briefQuestions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n quick questions', one: '1 quick question');
+    return '$_temp0';
+  }
+
+  @override
+  String get briefChange => 'Change my answers';
+
+  @override
+  String get briefAskTitle => 'Quick questions';
+
+  @override
+  String briefQuestionOf(int n, int all) {
+    return 'Question $n of $all';
+  }
+
+  @override
+  String briefAsk(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'sleepSaid': 'How did you sleep?',
+      'energy': 'How is your energy?',
+      'mood': 'How is your mood?',
+      'stress': 'Do you feel stressed?',
+      'appetite': 'How is your appetite?',
+      'pain': 'Any pain?',
+      'dizzy': 'Any dizziness?',
+      'headache': 'Any headache?',
+      'other': 'How are you?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get briefNext => 'Next';
+
+  @override
+  String get briefSave => 'Save';
+
+  @override
+  String get briefSkip => 'Skip';
+
+  @override
+  String get briefSaved => 'Answers saved on this phone';
+
+  @override
+  String get briefNoneSaved => 'No answer saved';
+
+  @override
+  String get briefNoQuestions => 'No questions chosen';
+
+  @override
+  String get briefPlan => 'What to track';
+
+  @override
+  String briefToMeasure(int n) {
+    return '$n to measure';
+  }
+
+  @override
   String get doctorsTitle => 'Find a doctor';
 
   @override
@@ -1689,6 +2866,290 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get familyTitle => 'Family and sharing';
+
+  @override
+  String get familySharedWithYou => 'Shared with you';
+
+  @override
+  String get familyNomineeFor => 'You are nominee for';
+
+  @override
+  String get familyNomineeCan =>
+      'As nominee, you can let a verified hospital read their records in an emergency. You never see them.';
+
+  @override
+  String get familyNobody => 'Nothing shared with you';
+
+  @override
+  String get familyNobodyWhy => 'Records from your family show here once they share them.';
+
+  @override
+  String familyLookUntil(String day) {
+    return 'View only, until $day';
+  }
+
+  @override
+  String get familyNoRequest => 'No active request';
+
+  @override
+  String get familyConsentOver => 'Consent ended';
+
+  @override
+  String familyLeft(String number, String unit) {
+    return '$number $unit left';
+  }
+
+  @override
+  String familyUnitLeft(String unit) {
+    return '$unit left';
+  }
+
+  @override
+  String familyDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'days', one: 'day');
+    return '$_temp0';
+  }
+
+  @override
+  String familyHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'hours', one: 'hour');
+    return '$_temp0';
+  }
+
+  @override
+  String familyMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'minutes', one: 'minute');
+    return '$_temp0';
+  }
+
+  @override
+  String familySayRole(String name, String state) {
+    return '$name, emergency consent, $state';
+  }
+
+  @override
+  String familyNamedYou(String name) {
+    return '$name named you as nominee';
+  }
+
+  @override
+  String familySayWouldGo(String name) {
+    return '$name’s records would go to a verified hospital, never to you';
+  }
+
+  @override
+  String familyOnlyIf(String name) {
+    return 'Only if $name can’t answer in a serious emergency';
+  }
+
+  @override
+  String get familyYouApprove => 'You approve the hospital that treats them';
+
+  @override
+  String get familyNeverSee => 'You never get or see the records';
+
+  @override
+  String get familyYou => 'You';
+
+  @override
+  String familySayShares(String name) {
+    return '$name lets you look at their records, nothing more';
+  }
+
+  @override
+  String get familyLookOnly => 'View only';
+
+  @override
+  String familyCanEnd(String name) {
+    return '$name can end this any time';
+  }
+
+  @override
+  String familyUntil(String day) {
+    return 'Until $day';
+  }
+
+  @override
+  String familySayLeft(String number, String unit, String when) {
+    return '$number $unit left. Ends $when';
+  }
+
+  @override
+  String get familyRecords => 'Health records';
+
+  @override
+  String get familyMedicineList => 'Medicine list';
+
+  @override
+  String get familyMedicines => 'Medicines';
+
+  @override
+  String get familyDetails => 'Details';
+
+  @override
+  String get familySharedBy => 'Shared by';
+
+  @override
+  String get familyIncludes => 'Includes';
+
+  @override
+  String get familyStarted => 'Started';
+
+  @override
+  String get familyEnds => 'Ends';
+
+  @override
+  String get familyEnded => 'Ended';
+
+  @override
+  String familyView(String name) {
+    return 'View $name’s records';
+  }
+
+  @override
+  String get familyBack => 'Back to your profile';
+
+  @override
+  String get familyShareEnded => 'Sharing has ended';
+
+  @override
+  String get familyShareEndedWhy => 'You can’t see these records any more.';
+
+  @override
+  String familyRecordsOf(String name) {
+    return '$name’s records';
+  }
+
+  @override
+  String familyCopyUntil(String day) {
+    return 'A copy, view only, until $day';
+  }
+
+  @override
+  String get familyNothingYet => 'Nothing in it yet';
+
+  @override
+  String familyKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'doctor’s notes',
+      'diagnosticReport': 'test reports',
+      'prescription': 'prescriptions and medicines',
+      'dischargeSummary': 'discharge summaries',
+      'immunization': 'vaccines',
+      'invoice': 'bills',
+      'wellness': 'readings',
+      'healthDocument': 'other papers',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get familyConsent => 'Emergency consent';
+
+  @override
+  String familyEndsItself(String when) {
+    return 'Ends by itself $when';
+  }
+
+  @override
+  String familySayGoesTo(String name, String hospital) {
+    return '$name’s records go to $hospital, not to you';
+  }
+
+  @override
+  String get familyNotYou => 'The hospital sees them, not you';
+
+  @override
+  String familyAsNominee(String name) {
+    return 'You approved it as $name’s nominee';
+  }
+
+  @override
+  String get familyConsentEnded => 'Emergency consent has ended';
+
+  @override
+  String familyConsentEndedWhy(String when) {
+    return 'Ended $when. Only the hospital had access, never you.';
+  }
+
+  @override
+  String get familyChecked => 'Verified hospital';
+
+  @override
+  String get familyNotChecked => 'Hospital not verified';
+
+  @override
+  String familyPurpose(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {'emergencyCare': 'Emergency care', 'other': '$purpose'});
+    return '$_temp0';
+  }
+
+  @override
+  String familyOpened(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Opened $n times',
+      one: 'Opened once',
+      zero: 'Not opened yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get familyApproved => 'What you approved';
+
+  @override
+  String get familyPatient => 'Patient';
+
+  @override
+  String get familyApprovedBy => 'Approved by';
+
+  @override
+  String get familyYouNominee => 'You, as nominee';
+
+  @override
+  String get familyGoesTo => 'Goes to';
+
+  @override
+  String get familyAskedBy => 'Asked by';
+
+  @override
+  String get familyFor => 'For';
+
+  @override
+  String familyFact(String fact) {
+    String _temp0 = intl.Intl.selectLogic(fact, {
+      'bloodGroup': 'blood group',
+      'allergies': 'allergies',
+      'currentMedicines': 'current medicines',
+      'activeConditions': 'conditions',
+      'emergencySummary': 'emergency summary',
+      'other': '$fact',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get familyRecordsFrom => 'Records from';
+
+  @override
+  String familyDates(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get familyOpenedName => 'Opened';
+
+  @override
+  String familyOpenedTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n times', one: 'Once', zero: 'Not yet');
+    return '$_temp0, counted by the hospital';
+  }
+
+  @override
   String get helpTitle => 'Help';
 
   @override
@@ -1707,6 +3168,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get helpEmergency => 'In an emergency, call 112. A request is not help until a service answers.';
+
+  @override
+  String get helpNotYet => 'A request is not help until a service answers.';
 
   @override
   String get helpCall112 => 'Call 112';
@@ -1745,16 +3209,11 @@ class AppWordsEn extends AppWords {
   String get helpSayAbdm => 'ABDM helpline, 14477, free, for ABHA and KYC problems';
 
   @override
-  String get helpComplaint => 'Complaint';
-
-  @override
-  String helpDays(int n) {
-    return '$n days';
-  }
+  String get helpComplaint => 'Make a complaint';
 
   @override
   String helpSayComplaint(int n) {
-    return 'Complaint to the Grievance Officer, answered within $n days';
+    return 'Make a complaint to the Grievance Officer, answered within $n days';
   }
 
   @override
@@ -1776,23 +3235,26 @@ class AppWordsEn extends AppWords {
 
   @override
   String helpHello(String name) {
-    return 'Hi $name. How can we help today?';
+    return 'Hi $name.';
   }
 
   @override
-  String get helpHelloAny => 'Hi. How can we help today?';
+  String get helpHelloAny => 'Hi.';
+
+  @override
+  String get helpHow => 'How can we help?';
 
   @override
   String helpAbout(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
-      'sos': 'This is about an SOS.',
-      'records': 'This is about your records.',
-      'visit': 'This is about your visit.',
-      'payment': 'This is about your payment.',
-      'order': 'This is about your order.',
-      'recordAccess': 'This is about who opened your records.',
-      'consentRequest': 'This is about a consent request.',
-      'other': 'Tell us what happened.',
+      'sos': 'Is this about an SOS?',
+      'records': 'Is this about your records?',
+      'visit': 'Is this about your visit?',
+      'payment': 'Is this about your payment?',
+      'order': 'Is this about your order?',
+      'recordAccess': 'Is this about who opened your records?',
+      'consentRequest': 'Is this about a consent request?',
+      'other': 'What happened?',
     });
     return '$_temp0';
   }
@@ -1834,6 +3296,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get helpAttach => 'Attach a file';
+
+  @override
+  String get helpNotConfirmed => 'Not confirmed as sent';
 
   @override
   String get helpTooLong => 'That is too long. Send it in parts.';
@@ -1889,7 +3354,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String homeTakenOf(int taken, int all) {
-    return '$taken of $all taken';
+    return '$taken of $all doses taken';
   }
 
   @override
@@ -1900,9 +3365,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get homeAddMedicine => 'Add a medicine';
-
-  @override
-  String get homeMyHealth => 'My health';
 
   @override
   String get homeAllMedicines => 'All medicines';
@@ -1938,40 +3400,8 @@ class AppWordsEn extends AppWords {
   String get homeEarlier => 'Earlier';
 
   @override
-  String homeNewsResult(String name) {
-    return '$name is in';
-  }
-
-  @override
-  String get homeNewsVisit => 'Visit confirmed';
-
-  @override
-  String homeNewsAsked(String who) {
-    return '$who asks for records';
-  }
-
-  @override
-  String homeNewsSeen(String who) {
-    return 'Seen by $who';
-  }
-
-  @override
-  String get homeNewsSynced => 'Records are up to date';
-
-  @override
-  String get homeNewsEmergency => 'Emergency access used';
-
-  @override
-  String homeNewsBody(String part) {
-    return '$part changed';
-  }
-
-  @override
-  String get homeNewsCopy => 'Your data copy is ready';
-
-  @override
-  String homeNewsLow(String medicine, String amount) {
-    return '$medicine, $amount left';
+  String homeNewsLow(String medicine) {
+    return '$medicine running low';
   }
 
   @override
@@ -1986,7 +3416,7 @@ class AppWordsEn extends AppWords {
   String get homeNoActivity => 'Nothing happened yet';
 
   @override
-  String get homeWhoSaw => 'Who saw my records';
+  String get homeWhoSaw => 'Who saw your records';
 
   @override
   String homeEventAdded(String name) {
@@ -2100,6 +3530,27 @@ class AppWordsEn extends AppWords {
   @override
   String homeEventReadings(int n) {
     return '$n readings added';
+  }
+
+  @override
+  String get homeHealth => 'Your health';
+
+  @override
+  String homeDoseLateAt(String strength, String time) {
+    return '$strength, late, $time';
+  }
+
+  @override
+  String homeLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get homeBrief => 'Morning brief';
+
+  @override
+  String homeEventVisitOn(String day) {
+    return 'Visit on $day confirmed';
   }
 
   @override
@@ -2470,7 +3921,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String medicinesWeek(int share) {
-    return '$share% this week';
+    return '7 days, $share% taken';
   }
 
   @override
@@ -2556,7 +4007,7 @@ class AppWordsEn extends AppWords {
       'drop': 'Drops a day',
       'puff': 'Puffs a day',
       'spray': 'Sprays a day',
-      'ml': 'ml a day',
+      'ml': 'mL a day',
       'g': 'g a day',
       'unit': 'Units a day',
       'other': 'Doses a day',
@@ -2629,6 +4080,11 @@ class AppWordsEn extends AppWords {
   String get medicinesAlert => 'Refill alert';
 
   @override
+  String medicinesAt(String amount) {
+    return 'At $amount';
+  }
+
+  @override
   String medicinesSayAlert(String amount) {
     return 'Refill alert at $amount left';
   }
@@ -2679,6 +4135,9 @@ class AppWordsEn extends AppWords {
   String get medicinesDoseCount => 'Dose saved. Now correct your count';
 
   @override
+  String get medicinesUndo => 'Undo';
+
+  @override
   String get medicinesCorrect => 'Correct the count';
 
   @override
@@ -2699,8 +4158,12 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String medicinesMovedNow(String medicine) {
-    return '$medicine is back in your list';
+  String medicinesMovedNow(String medicine, String silent) {
+    String _temp0 = intl.Intl.selectLogic(silent, {
+      'true': '$medicine is back. Its reminders are off',
+      'other': '$medicine is back in your list',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -2712,13 +4175,10 @@ class AppWordsEn extends AppWords {
   String get medicinesDeleteSub => 'Only stopping? Mark it as finished instead.';
 
   @override
-  String get medicinesCountToo => 'Count goes too';
+  String get medicinesCountToo => 'Count and doses are deleted';
 
   @override
-  String get medicinesDosesToo => 'Doses go too';
-
-  @override
-  String get medicinesRemindersToo => 'Reminders go too';
+  String get medicinesRemindersToo => 'Reminders stop';
 
   @override
   String medicinesDeleted(String medicine) {
@@ -2794,6 +4254,9 @@ class AppWordsEn extends AppWords {
   String get medicinesAddTime => 'Add a time';
 
   @override
+  String get medicinesAllReminders => 'All reminders';
+
+  @override
   String get medicinesReminder => 'Reminder';
 
   @override
@@ -2848,91 +4311,6 @@ class AppWordsEn extends AppWords {
     });
     return '$_temp0';
   }
-
-  @override
-  String medicinesSwitchFor(String person) {
-    return 'Switch for $person';
-  }
-
-  @override
-  String get medicinesSwitch => 'Switch the medicine';
-
-  @override
-  String medicinesSayFromTo(String from, String to) {
-    return 'From $from to $to';
-  }
-
-  @override
-  String get medicinesNeedsPrescriber => 'This needs your prescriber';
-
-  @override
-  String medicinesDiffers(String what) {
-    return 'Different or not known: $what. Your prescriber has to approve this change.';
-  }
-
-  @override
-  String get medicinesNoRecord =>
-      'We have no approval record that these two are equivalent. It can’t be switched here.';
-
-  @override
-  String get medicinesMaker => 'Made by';
-
-  @override
-  String get medicinesPackPrice => 'Full pack';
-
-  @override
-  String medicinesPriceNow(String price, String was) {
-    return '$price, now $was';
-  }
-
-  @override
-  String medicinesSame(String what) {
-    return 'Same $what';
-  }
-
-  @override
-  String get medicinesCompare => 'Compare';
-
-  @override
-  String medicinesFact(String what) {
-    String _temp0 = intl.Intl.selectLogic(what, {
-      'strength': 'Strength',
-      'form': 'Form',
-      'route': 'How',
-      'device': 'Device',
-      'pack': 'Pack',
-      'other': '$what',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String medicinesThen(String now, String next) {
-    return '$now, then $next';
-  }
-
-  @override
-  String get medicinesNoDevice => 'None';
-
-  @override
-  String medicinesMatch(String match) {
-    String _temp0 = intl.Intl.selectLogic(match, {'same': 'Same', 'differs': 'Different', 'other': 'Not recorded'});
-    return '$_temp0';
-  }
-
-  @override
-  String get medicinesNoApproval => 'No approval record found.';
-
-  @override
-  String medicinesApproval(String authority, String number, String day, String source) {
-    return '$authority, $number, from $day. $source';
-  }
-
-  @override
-  String get medicinesSwitchTo => 'Switch to this';
-
-  @override
-  String get medicinesSwitchBack => 'Go back to what is prescribed';
 
   @override
   String get medicinesSwitchedBack => 'Your next refill is what is prescribed';
@@ -3194,14 +4572,11 @@ class AppWordsEn extends AppWords {
   String get medicinesAlertAt => 'Alert at';
 
   @override
-  String get medicinesMealPlan => 'Meal plan';
-
-  @override
   String get medicinesYou => 'You';
 
   @override
-  String medicinesSayWay(String who) {
-    return 'Your health details would go to $who. Nothing is shared yet';
+  String medicinesSayWay(String who, String partner) {
+    return 'Your health details would go to $who. $partner. Nothing is shared yet';
   }
 
   @override
@@ -3211,10 +4586,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String medicinesPartner(String linked) {
-    String _temp0 = intl.Intl.selectLogic(linked, {
-      'true': 'Our free partner app, already linked.',
-      'other': 'Our free partner app.',
-    });
+    String _temp0 = intl.Intl.selectLogic(linked, {'true': 'Free partner app, linked', 'other': 'Free partner app'});
     return '$_temp0';
   }
 
@@ -3243,9 +4615,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get medicinesSeeNames => 'See the names';
-
-  @override
   String medicinesOnlyNames(String who) {
     return '$who would see these names.';
   }
@@ -3270,7 +4639,7 @@ class AppWordsEn extends AppWords {
   String get medicinesShareOpen => 'Share and open';
 
   @override
-  String get medicinesTickFirst => 'Tick the box first';
+  String get medicinesTickFirst => 'Tick this box first';
 
   @override
   String get medicinesSharing => 'Sharing…';
@@ -3358,22 +4727,22 @@ class AppWordsEn extends AppWords {
   String get pharmacyChoose => 'Choose refills';
 
   @override
-  String get pharmacyUpload => 'Upload';
+  String get pharmacyUpload => 'Prescription';
 
   @override
-  String get pharmacySayUpload => 'Upload a prescription';
+  String get pharmacySayUpload => 'Prescription, upload it';
 
   @override
-  String get pharmacySearch => 'Search';
+  String get pharmacySearch => 'Medicines';
 
   @override
-  String get pharmacySaySearch => 'Search all medicines';
+  String get pharmacySaySearch => 'Medicines, search all';
 
   @override
   String get pharmacyNear => 'Near you';
 
   @override
-  String get pharmacySayNear => 'Pharmacies near you';
+  String get pharmacySayNear => 'Near you, pharmacies';
 
   @override
   String get pharmacyChecked => 'Checked by a pharmacist';
@@ -3447,6 +4816,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get pharmacySignCheck => 'Pharmacist checks';
+
+  @override
+  String get pharmacyMore => 'Order more medicines';
 
   @override
   String get pharmacyNotDue => 'Not due yet';
@@ -3580,7 +4952,7 @@ class AppWordsEn extends AppWords {
   String get pharmacyNearest => 'Nearest';
 
   @override
-  String get pharmacyLowest => 'Lowest price';
+  String get pharmacyLowest => 'lowest';
 
   @override
   String get pharmacySoldOut => 'Not all in stock';
@@ -4019,19 +5391,1573 @@ class AppWordsEn extends AppWords {
   String get pharmacyOrderMore => 'Order refills';
 
   @override
+  String get privacyArtefactBack => 'Go back';
+
+  @override
+  String get privacyArtefactLogged => 'Every view logged';
+
+  @override
+  String get privacyArtefactStop => 'Stop any time';
+
+  @override
+  String get privacyArtefactSigned => 'Signed';
+
+  @override
+  String get privacyArtefactUnsigned => 'Not signed yet';
+
+  @override
+  String get privacyArtefactDevelopers => 'For developers';
+
+  @override
+  String get privacyArtefactRaw => 'Raw record';
+
+  @override
+  String get privacyArtefactFrom => 'FHIR R4, from the ABDM consent manager';
+
+  @override
+  String get privacyArtefactCopy => 'Copy';
+
+  @override
+  String get privacyArtefactDownload => 'Download';
+
+  @override
+  String get privacyArtefactCopied => 'Raw record copied';
+
+  @override
+  String get privacyArtefactNotCopied => 'Could not copy. Select the text instead';
+
+  @override
+  String get privacyArtefactVerify => 'Verify it with the HIE-CM public key.';
+
+  @override
+  String get privacyArtefactNoSignature => 'Unsigned. The signature is added when you approve.';
+
+  @override
+  String privacyKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'Visits',
+      'diagnosticReport': 'Tests',
+      'prescription': 'Medicines',
+      'dischargeSummary': 'Hospital stays',
+      'immunization': 'Vaccines',
+      'invoice': 'Bills',
+      'wellness': 'Wellness',
+      'healthDocument': 'Papers',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyLeft(String unit, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hours left',
+      one: '1 hour left',
+      zero: 'Ends soon',
+    );
+    String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days left', one: '1 day left');
+    String _temp2 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n months left', one: '1 month left');
+    String _temp3 = intl.Intl.selectLogic(unit, {'hour': '$_temp0', 'day': '$_temp1', 'other': '$_temp2'});
+    return '$_temp3';
+  }
+
+  @override
+  String privacyEnds(String day) {
+    return 'Ends $day';
+  }
+
+  @override
+  String get privacyWhoSaw => 'Who saw your records';
+
+  @override
+  String get privacyRights => 'Your data rights';
+
+  @override
+  String get privacyComplain => 'Make a complaint';
+
+  @override
+  String get privacyNotNow => 'Not now';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privacyCanSee => 'Can see your records';
+
+  @override
+  String get privacyAll => 'All';
+
+  @override
+  String get privacySayAll => 'All who can see your records';
+
+  @override
+  String privacySayViewer(String name, String left) {
+    return '$name can see some of your records, $left';
+  }
+
+  @override
+  String get privacyNobody => 'Nobody can open your records';
+
+  @override
+  String get privacyYourData => 'Your data';
+
+  @override
+  String get privacyYourRights => 'Your rights';
+
+  @override
+  String get privacySayYourRights => 'Your rights: see, correct, erase, complain';
+
+  @override
+  String get privacyExport => 'Export';
+
+  @override
+  String get privacySayExport => 'Export all data, as PDF and FHIR';
+
+  @override
+  String get privacyStopAll => 'Stop all sharing';
+
+  @override
+  String get privacyStopAllAsk => 'Stop all sharing?';
+
+  @override
+  String get privacyStopAllStays => 'Emergency access stays as you set it.';
+
+  @override
+  String get privacyStopAllEnds => 'Every share, consent and assistant ends now';
+
+  @override
+  String get privacyStopAllSeen => 'What was seen or saved stays';
+
+  @override
+  String get privacyStopAllNext => 'Next visits may ask again';
+
+  @override
+  String get privacyStopAllDo => 'Stop all';
+
+  @override
+  String get privacyStopAllDone => 'All shares and consents ended';
+
+  @override
+  String get privacyStopAllNone => 'Nothing was shared';
+
+  @override
+  String get privacyReceipt => 'Receipt';
+
+  @override
+  String get privacyUnsure => 'No answer came. Check it, then try again';
+
+  @override
+  String privacyStopShareAsk(String name) {
+    return 'Stop sharing with $name?';
+  }
+
+  @override
+  String privacyStopShareWhat(String kinds, String day) {
+    return '$kinds. Ends $day.';
+  }
+
+  @override
+  String get privacyStopShare => 'Stop sharing';
+
+  @override
+  String privacyStopShareDone(String name) {
+    return '$name can no longer open them';
+  }
+
+  @override
+  String get privacySettings => 'Settings';
+
+  @override
+  String get privacyAssistants => 'AI assistants';
+
+  @override
+  String privacyAssistantsOn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n on', zero: 'None');
+    return '$_temp0';
+  }
+
+  @override
+  String privacySwitch(String which) {
+    String _temp0 = intl.Intl.selectLogic(which, {
+      'lock': 'Face or fingerprint lock',
+      'location': 'Location in SOS',
+      'usage': 'Usage data',
+      'other': 'Anonymous research',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacySwitchMeans(String which) {
+    String _temp0 = intl.Intl.selectLogic(which, {
+      'lock': 'Needed to open the app.',
+      'location': 'Sent only during an active SOS. Without it, say where you are.',
+      'usage': 'Counts how the app is used. Never holds health data.',
+      'other': 'Trends without your identity. Kept up to 24 months, deleted within 30 days of leaving.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyDetails => 'Details';
+
+  @override
+  String get privacyServers => 'Scan, sync, share and export run on our servers, for that task only.';
+
+  @override
+  String get privacyResearchAsk => 'Join anonymous research?';
+
+  @override
+  String get privacyResearchSub => 'Only trends, with your identity removed.';
+
+  @override
+  String get privacyResearchNames => 'No name, contacts or documents';
+
+  @override
+  String get privacyResearchKept => 'Kept up to 24 months';
+
+  @override
+  String get privacyResearchGone => 'Deleted within 30 days of leaving';
+
+  @override
+  String get privacyResearchJoin => 'Join';
+
+  @override
+  String get privacySignOutOthers => 'Sign out other devices';
+
+  @override
+  String get privacySignOutAsk => 'Sign out other devices?';
+
+  @override
+  String get privacySignOutStays => 'This phone stays signed in.';
+
+  @override
+  String privacySignOutLast(String day) {
+    return 'Last used $day';
+  }
+
+  @override
+  String get privacySignOutNone => 'No other device is signed in';
+
+  @override
+  String get privacySignOutDo => 'Sign out';
+
+  @override
+  String get privacySignOutDone => 'Signed out of all other devices';
+
+  @override
+  String get privacyDelete => 'Delete account';
+
+  @override
+  String get privacyDeleteAlso => 'Also ends the use of your health data';
+
+  @override
+  String get privacyLogNone => 'Nobody has opened your records';
+
+  @override
+  String get privacyLogYou => 'You';
+
+  @override
+  String get privacyLogExported => 'Exported a copy';
+
+  @override
+  String get privacyLogEmergency => 'Emergency access';
+
+  @override
+  String privacyLogReported(String what) {
+    return '$what, reported';
+  }
+
+  @override
+  String get privacyLogUnknown => 'Someone you don’t know? Tap to report.';
+
+  @override
+  String get privacyLogManage => 'Manage consents';
+
+  @override
+  String get privacyLogAllowedBy => 'Allowed by';
+
+  @override
+  String privacyLogBasis(String basis) {
+    String _temp0 = intl.Intl.selectLogic(basis, {
+      'consent': 'Your consent',
+      'emergency': 'Emergency access',
+      'other': 'You',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyLogAccessNow => 'Access';
+
+  @override
+  String privacyLogEndedOn(String day) {
+    return 'Ended $day';
+  }
+
+  @override
+  String get privacyLogEndedEarly => 'Ended early';
+
+  @override
+  String get privacyLogGlass => 'Also called Break the Glass.';
+
+  @override
+  String get privacyLogReportWhy => 'Don’t know them? Report it, we look into it.';
+
+  @override
+  String privacyLogReportedOn(String day) {
+    return 'You reported this $day. We look into it.';
+  }
+
+  @override
+  String get privacyLogStillOpen => 'Reporting does not end their access.';
+
+  @override
+  String get privacyLogNotYou => 'Was this not you? Tell us.';
+
+  @override
+  String get privacyLogReport => 'Report this';
+
+  @override
+  String get privacyLogReportDone => 'Reported. We look into it';
+
+  @override
+  String get privacyLogAccess => 'See their access';
+
+  @override
+  String get privacyLogWrite => 'Write to us';
+
+  @override
+  String get privacyRules => 'Laws and rules we design for';
+
+  @override
+  String get privacyRulesNot => 'The list we work to, not a certificate';
+
+  @override
+  String privacyRuleTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'privacy': 'Privacy',
+      'records': 'Records',
+      'care': 'Care',
+      'other': 'Security',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleName(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'DPDP Act 2023',
+      'gdpr': 'GDPR',
+      'hipaa': 'HIPAA',
+      'abdm': 'ABDM',
+      'fhir': 'HL7 FHIR R4',
+      'telemedicine': 'Telemedicine',
+      'pharmacy': 'Pharmacy rules',
+      'consumer': 'Consumer rules',
+      'nhcx': 'NHCX',
+      'cert': 'IT Act and CERT-In',
+      'iso': 'ISO 27001:2022',
+      'soc': 'SOC 2 Type II',
+      'other': 'WCAG 2.1 AA',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleFull(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'Digital Personal Data Protection Act',
+      'gdpr': 'General Data Protection Regulation',
+      'hipaa': 'Health Insurance Portability and Accountability Act',
+      'abdm': 'Ayushman Bharat Digital Mission',
+      'fhir': 'Fast Healthcare Interoperability Resources',
+      'telemedicine': 'Telemedicine Practice Guidelines, India',
+      'pharmacy': 'Drugs and Cosmetics Act, Schedules H and H1',
+      'consumer': 'Consumer Protection (E-Commerce) Rules, 2020',
+      'nhcx': 'National Health Claims Exchange',
+      'cert': 'Information Technology Act, 2000, and CERT-In Directions, 2022',
+      'iso': 'Information security management',
+      'soc': 'Service Organization Controls',
+      'other': 'Web Content Accessibility Guidelines, and India’s IS 17802',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleSay(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'India',
+      'gdpr': 'European Union',
+      'hipaa': 'United States',
+      'abdm': 'India’s record network',
+      'fhir': 'Shared file format',
+      'telemedicine': 'Online visits',
+      'pharmacy': 'Selling medicines',
+      'consumer': 'Prices and refunds',
+      'nhcx': 'Insurance claims',
+      'cert': 'Cyber attacks',
+      'iso': 'Managing security',
+      'soc': 'Security audit',
+      'other': 'Usable by everyone',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleWhat(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'India’s data protection law.',
+      'gdpr': 'It covers people in the EU.',
+      'hipaa': 'For care partners in the US: doctors, insurers and those who work for them.',
+      'abdm': 'It links your records to one ABHA number. They are shared only with your consent.',
+      'fhir': 'The common format for health records. ABDM uses it too.',
+      'telemedicine': 'India’s rules for seeing a doctor online.',
+      'pharmacy': 'Who may sell medicines, and which need a prescription.',
+      'consumer': 'India’s rules for anyone who sells online.',
+      'nhcx': 'India’s shared system for sending claims to insurers.',
+      'cert': 'India’s law on keeping digital data safe.',
+      'iso': 'An international standard for security in a company.',
+      'soc': 'How an outside auditor tests a service.',
+      'other': 'Apps that people with disabilities can use.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleAsks(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'A plain notice first\nWithdrawing as easy as agreeing\nWays to see, correct and erase\nSomeone you name to act for you\nLeaks told to you and the Data Protection Board\nA parent’s verified consent under 18',
+      'gdpr': 'A copy of your data to take with you\nYour data erased when you ask\nSomeone to reach about your data',
+      'hipaa': 'Health data kept safe, stored or sent\nAccess only for those who need it\nA log of who opened what\nA signed agreement with partners',
+      'abdm': 'ABHA created, linked and checked\nEach record linked to its visit\nRecords fetched only with consent',
+      'fhir': 'Records other systems can read\nA copy you can take elsewhere',
+      'telemedicine': 'A registered doctor, with name, degree and number\nYour age and identity checked first\nYour consent before any recording\nNo Schedule X or narcotic drugs\nAdvice from a doctor, never from AI',
+      'pharmacy': 'Sale only by licensed pharmacies\nA pharmacist’s check on every order\nA prescription for Schedule H and H1\nGenerics only from licensed makers',
+      'consumer': 'Full price with taxes before you pay\nThe seller’s name and refund terms\nComplaints confirmed in 48 hours\nComplaints settled within a month',
+      'nhcx': 'Claims sent in one standard form\nCashless approval without paper\nClaim status from the insurer',
+      'cert': 'Attacks reported within 6 hours\nLogs kept in India for 180 days\nA yearly security audit from outside',
+      'iso': 'Risks that are known and planned for\nChanges made in a controlled way\nChecks on suppliers and cloud services\nYearly audits from outside',
+      'soc': 'Controls that keep it secure, running and private\nA test over months, not on one day',
+      'other':
+          'Enough contrast to read every word\nNames for screen readers to speak\nText that can grow and still fit',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleDo(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'Use your data rights',
+      'gdpr': 'Open privacy',
+      'abdm': 'Open ABHA',
+      'fhir': 'Export your data',
+      'telemedicine': 'Find a doctor',
+      'pharmacy': 'Open pharmacy',
+      'consumer': 'Make a complaint',
+      'other': 'See your claims',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyRuleAsksFor => 'It asks for';
+
+  @override
+  String get privacyRuleNoProof => 'Not a certificate.';
+
+  @override
+  String get privacyRuleConsent => 'See a consent record';
+
+  @override
+  String get privacyYouCan => 'What you can do';
+
+  @override
+  String get privacyNoticeTitle => 'Privacy and terms';
+
+  @override
+  String get privacyNoticeWhich => 'Which text';
+
+  @override
+  String get privacyNoticeTerms => 'Terms';
+
+  @override
+  String get privacyNoticeNever => 'Never sold. No ads.';
+
+  @override
+  String privacyNoticePart(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'what': 'What we collect',
+      'who': 'Who receives it',
+      'other': 'How long we keep it',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeWord(String data) {
+    String _temp0 = intl.Intl.selectLogic(data, {
+      'identity': 'Identity',
+      'health': 'Health',
+      'abha': 'ABHA',
+      'visits': 'Visits',
+      'orders': 'Orders',
+      'payments': 'Payments',
+      'location': 'Location',
+      'other': 'Device',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeName(String data) {
+    String _temp0 = intl.Intl.selectLogic(data, {
+      'identity': 'Identity and contact',
+      'health': 'Health records',
+      'abha': 'ABHA details',
+      'visits': 'Consultations',
+      'orders': 'Medicine orders',
+      'payments': 'Payments and insurance',
+      'location': 'Location',
+      'other': 'Device and security logs',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeWhy(String data) {
+    String _temp0 = intl.Intl.selectLogic(data, {
+      'identity': 'Create your account and reach you',
+      'health': 'Store them and show only who you choose',
+      'abha': 'Fetch records over ABDM, with consent',
+      'visits': 'Run online visits. Recording needs a separate consent.',
+      'orders': 'Shared with the pharmacy you pick',
+      'payments': 'Take payment and file claims',
+      'location': 'Only during SOS or a nearby search',
+      'other': 'Keep your account secure. Kept 1 year.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeItems(String data) {
+    String _temp0 = intl.Intl.selectLogic(data, {
+      'identity': 'Name, date of birth, sex, mobile, email, address',
+      'health': 'Reports, prescriptions, allergies and conditions you add or link. Readings only if you share them.',
+      'abha': 'ABHA number and address, linked hospitals and labs, consent records',
+      'visits': 'Bookings, chat, consultation notes, e-prescriptions',
+      'orders': 'Prescriptions, items, delivery address',
+      'payments': 'Payment references, never card or UPI PINs. Policy details, claims.',
+      'location': 'Your position while an SOS is active or you search nearby',
+      'other': 'Device model, app version, IP address, access logs',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeTo(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'care': 'Doctors, pharmacies, insurer',
+      'abdm': 'Hospitals and labs',
+      'contacts': 'Emergency contacts',
+      'assistants': 'AI assistants',
+      'other': 'Processors',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeToWhen(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'care': 'Only what the task needs',
+      'abdm': 'Only under your ABDM consent',
+      'contacts': 'During an SOS you start',
+      'assistants': 'Only what you pick, for 7 days',
+      'other': 'Cloud, SMS and payments, for us',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeKept(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'vault': 'Your records',
+      'visits': 'Consultations',
+      'invoices': 'Invoices',
+      'other': 'Security logs',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeKeptFor(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'vault': 'Until you delete them',
+      'visits': '3 years',
+      'invoices': 'As tax law requires',
+      'other': '1 year',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyNoticeChoices => 'Your choices';
+
+  @override
+  String get privacyNoticeWithdraw => 'Withdraw a consent';
+
+  @override
+  String get privacyNoticeAgain => 'We ask again before any new use.';
+
+  @override
+  String privacyNoticeVersion(String version) {
+    return 'Notice $version, DPDP Act, 2023';
+  }
+
+  @override
+  String privacyNoticeSayVersion(String version) {
+    return 'Read the full notice, version $version, DPDP Act, 2023';
+  }
+
+  @override
+  String get privacyTermsNoSos => 'Not an emergency service';
+
+  @override
+  String privacyTermsName(String term) {
+    String _temp0 = intl.Intl.selectLogic(term, {
+      'doctors': 'Doctors are independent',
+      'pharmacies': 'Sold by licensed pharmacies',
+      'scores': 'Scores are not a diagnosis',
+      'fees': 'Fees show before you pay',
+      'other': '18 or older',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyTermsSay(String term) {
+    String _temp0 = intl.Intl.selectLogic(term, {
+      'doctors': 'Registered. An online visit can’t replace a physical exam.',
+      'pharmacies': 'Some medicines need a prescription.',
+      'scores': 'They are wellness insights.',
+      'fees': 'Fees and refunds are both shown before you pay.',
+      'other': 'A parent or guardian manages a child’s account.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyTermsLaw => 'Governed by the laws of India';
+
+  @override
+  String get privacyTermsFull => 'Read the full terms';
+
+  @override
+  String get privacyRightsFree => 'Free. It never affects your care.';
+
+  @override
+  String get privacyRightsComing => 'On its way by';
+
+  @override
+  String get privacyRightsReady => 'Ready';
+
+  @override
+  String privacyRequestKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'summary': 'Data summary',
+      'download': 'Data export',
+      'other': 'Correction',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRequestRef(String reference) {
+    return 'Ref $reference';
+  }
+
+  @override
+  String privacyRequestSay(String kind, String day, String reference) {
+    return '$kind, due by $day, reference $reference';
+  }
+
+  @override
+  String get privacyRequestFiles => 'Tap a file to open it.';
+
+  @override
+  String get privacyRequestAnswered => 'Answered';
+
+  @override
+  String get privacySee => 'See';
+
+  @override
+  String get privacySeeWhat => 'Your data';
+
+  @override
+  String get privacySaySee => 'See your data: what we hold and who receives it';
+
+  @override
+  String get privacyDownload => 'Download';
+
+  @override
+  String get privacyDownloadIn => 'In 2 days';
+
+  @override
+  String get privacySayDownload => 'Download my data, in 2 days, as PDF and FHIR R4';
+
+  @override
+  String get privacyCorrect => 'Correct';
+
+  @override
+  String get privacyCorrectWhat => 'Your details';
+
+  @override
+  String get privacyWithdraw => 'Withdraw';
+
+  @override
+  String get privacyWithdrawWhat => 'A consent';
+
+  @override
+  String get privacyNominee => 'Nominee';
+
+  @override
+  String get privacyNomineeNone => 'Not chosen';
+
+  @override
+  String privacySayNominee(String name) {
+    return 'Nominee: $name. Acts only if you die or can’t';
+  }
+
+  @override
+  String get privacyErase => 'Erase';
+
+  @override
+  String get privacyEraseWhat => 'For good';
+
+  @override
+  String get privacySayErase => 'Erase my data, for good. Closes your account';
+
+  @override
+  String get privacyNotice => 'Privacy notice';
+
+  @override
+  String privacyAnswerIn(int n) {
+    return 'Answer within $n days';
+  }
+
+  @override
+  String get privacyHeldTitle => 'What we hold about you';
+
+  @override
+  String get privacyHeldRecords => 'records';
+
+  @override
+  String get privacyHeldMedicines => 'medicines';
+
+  @override
+  String get privacyHeldConsents => 'ABHA consents';
+
+  @override
+  String get privacyHeldProfile => 'Profile';
+
+  @override
+  String privacyHeldFact(String fact) {
+    String _temp0 = intl.Intl.selectLogic(fact, {
+      'name': 'Name',
+      'birthDate': 'Date of birth',
+      'sex': 'Sex',
+      'mobile': 'Mobile',
+      'email': 'Email',
+      'other': 'Address',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyHeldAbha(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n hospitals and labs linked',
+      one: '1 hospital or lab linked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyHeldNoAbha => 'Not linked';
+
+  @override
+  String get privacyHeldShared => 'Shared with';
+
+  @override
+  String get privacyHeldNobody => 'Nobody now';
+
+  @override
+  String get privacyHeldProcessors => 'Processors';
+
+  @override
+  String get privacyHeldPhone => 'Readings and doses stay on this phone, unless you share them.';
+
+  @override
+  String get privacyHeldCopy => 'Send me the full copy';
+
+  @override
+  String get privacyNomineeTitle => 'Choose a nominee';
+
+  @override
+  String get privacyNomineeWhat => 'Uses your data rights if you die or can’t act. Change it any time.';
+
+  @override
+  String get privacyNomineeNever => 'Never sees your records now.';
+
+  @override
+  String privacyNomineeChoose(String name) {
+    return 'Choose $name';
+  }
+
+  @override
+  String get privacyNomineePick => 'Pick one of your contacts';
+
+  @override
+  String privacyNomineeIs(String name) {
+    return '$name is your nominee';
+  }
+
+  @override
+  String privacyNomineeSet(String name) {
+    return '$name is now your nominee';
+  }
+
+  @override
+  String get privacyNomineeRemove => 'Remove nominee';
+
+  @override
+  String get privacyNomineeRemoved => 'Nominee removed';
+
+  @override
+  String get privacyNomineeNoContacts => 'Add an emergency contact first';
+
+  @override
+  String get privacyNomineeAdd => 'Add a contact';
+
+  @override
+  String privacyRelation(String relation) {
+    String _temp0 = intl.Intl.selectLogic(relation, {
+      'spouse': 'Husband or wife',
+      'parent': 'Parent',
+      'sibling': 'Brother or sister',
+      'child': 'Child',
+      'friend': 'Friend',
+      'doctor': 'Doctor',
+      'other': 'Neighbour',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyCorrectTitle => 'Correct your data';
+
+  @override
+  String get privacyCorrectNow => 'Name, phone, address';
+
+  @override
+  String get privacyCorrectAtOnce => 'Change it yourself';
+
+  @override
+  String get privacyCorrectElse => 'Something else, such as a record';
+
+  @override
+  String get privacyCorrectHint => 'What is wrong, and what is right?';
+
+  @override
+  String get privacyCorrectMissing => 'Write what is wrong';
+
+  @override
+  String get privacyTooLong => 'Up to 2,000 letters';
+
+  @override
+  String get privacyCorrectSend => 'Ask to correct it';
+
+  @override
+  String privacyCorrectSent(String day) {
+    return 'Asked. Answer by $day';
+  }
+
+  @override
+  String get privacySending => 'Sending…';
+
+  @override
+  String get privacyComplainYou => 'You';
+
+  @override
+  String get privacyOfficer => 'Grievance Officer';
+
+  @override
+  String get privacyOfficerNone => 'To be added';
+
+  @override
+  String privacySayOfficer(String name) {
+    return 'You write to our Grievance Officer in India: $name';
+  }
+
+  @override
+  String get privacyComplainFirst => 'Write to us first';
+
+  @override
+  String get privacyComplainCare => 'It never affects your care.';
+
+  @override
+  String get privacyLatest => 'At the latest';
+
+  @override
+  String get privacyLatestHours => 'hours';
+
+  @override
+  String get privacyLatestDays => 'days';
+
+  @override
+  String privacyLatestWhat(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'confirmed': 'Confirmed',
+      'resolved': 'Resolved',
+      'other': 'Data requests',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacySayLatest(String what, int n, String unit) {
+    return '$what within $n $unit';
+  }
+
+  @override
+  String get privacyComplaints => 'Your complaints';
+
+  @override
+  String privacyComplaintState(String state, String day) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'sent': 'Sent, not confirmed yet',
+      'confirmed': 'Confirmed, answer by $day',
+      'other': 'Answered',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyNotResolved => 'Not resolved?';
+
+  @override
+  String privacyBody(String body) {
+    String _temp0 = intl.Intl.selectLogic(body, {
+      'board': 'Data Protection Board',
+      'abdm': 'ABDM grievance portal',
+      'council': 'State Medical Council or NMC',
+      'drugs': 'State Drugs Control',
+      'insurance': 'IRDAI Bima Bharosa',
+      'other': 'National Consumer Helpline',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyBodyFor(String body) {
+    String _temp0 = intl.Intl.selectLogic(body, {
+      'board': 'Use of your data',
+      'abdm': 'ABHA and consents',
+      'council': 'A doctor',
+      'drugs': 'A pharmacy or medicine',
+      'insurance': 'An insurance claim',
+      'other': 'Orders and refunds',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyCallNumber(String number) {
+    return 'Call $number';
+  }
+
+  @override
+  String get privacyOfficerAlso => 'The Grievance Officer also answers for data protection.';
+
+  @override
+  String get privacyComplainWrite => 'Write your complaint';
+
+  @override
+  String get privacyComplainSignIn => 'Sign in to write';
+
+  @override
+  String get privacyOfficerReach => 'How to reach the Grievance Officer';
+
+  @override
+  String get privacyOfficerName => 'Name';
+
+  @override
+  String get privacyOfficerEmail => 'Email';
+
+  @override
+  String get privacyOfficerPhone => 'Phone';
+
+  @override
+  String get privacyOfficerAddress => 'Address';
+
+  @override
+  String get privacyOfficerWrite => 'Write an email';
+
+  @override
+  String get privacyOfficerCall => 'Call';
+
+  @override
+  String get privacyOfficerMissing => 'Nobody is named yet. Your complaint in the app still counts.';
+
+  @override
+  String get privacyComplainAbout => 'What is it about?';
+
+  @override
+  String privacyComplainTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'dataUse': 'My data',
+      'abha': 'ABHA',
+      'doctor': 'A doctor',
+      'pharmacy': 'Pharmacy',
+      'insuranceClaim': 'Insurance',
+      'payment': 'Payment',
+      'other': 'Something else',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyComplainTopicMissing => 'Pick what it is about';
+
+  @override
+  String get privacyComplainText => 'What happened?';
+
+  @override
+  String get privacyComplainTextMissing => 'Write what happened';
+
+  @override
+  String get privacyComplainAddFile => 'Add a file';
+
+  @override
+  String get privacyComplainSend => 'Send complaint';
+
+  @override
+  String privacyComplainSent(String reference) {
+    return 'Sent. Reference $reference';
+  }
+
+  @override
+  String privacyComplaintSent(String reference, String day) {
+    return '$reference, sent $day';
+  }
+
+  @override
+  String privacyComplaintConfirmBy(String day) {
+    return 'Confirmed by $day';
+  }
+
+  @override
+  String get privacyComplaintAnswer => 'Our answer';
+
+  @override
+  String get privacyComplaintNext => 'If we do not solve it';
+
+  @override
+  String privacyAiFrom(String kinds) {
+    return '$kinds';
+  }
+
+  @override
+  String get privacyAiYours => 'Your assistant';
+
+  @override
+  String privacyAiMany(int n) {
+    return '$n assistants';
+  }
+
+  @override
+  String get privacyAiNobody => 'Nobody';
+
+  @override
+  String get privacyAiRecord => 'Your records';
+
+  @override
+  String privacyAiCanRead(String who, String kinds) {
+    return '$who can read: $kinds';
+  }
+
+  @override
+  String get privacyAiNone => 'No assistant can read';
+
+  @override
+  String privacyAiManyRead(int n) {
+    return '$n can read';
+  }
+
+  @override
+  String get privacyAiOnlyReads => 'Only reads';
+
+  @override
+  String get privacyAiEndsItself => 'Ends by itself';
+
+  @override
+  String get privacyAiSevenDays => 'Ends after 7 days';
+
+  @override
+  String get privacyAiListed => 'Every read listed';
+
+  @override
+  String privacyAiLastRead(String when) {
+    return 'Read $when';
+  }
+
+  @override
+  String get privacyAiNotRead => 'Has read nothing yet';
+
+  @override
+  String get privacyAiNotBack => 'What it has read cannot be taken back';
+
+  @override
+  String get privacyAiConnect => 'Connect an assistant';
+
+  @override
+  String get privacyAiWaiting => 'Waiting for you to sign in to it';
+
+  @override
+  String get privacyAiWaitingNothing => 'It can read nothing yet.';
+
+  @override
+  String get privacyAiOpenAgain => 'Open the page again';
+
+  @override
+  String get privacyAiRead => 'Can read';
+
+  @override
+  String get privacyAiCannot => 'Cannot';
+
+  @override
+  String get privacyAiCannotWhat => 'Sign, pay, share or delete';
+
+  @override
+  String get privacyAiLast => 'Last read';
+
+  @override
+  String get privacyAiNothing => 'Nothing yet';
+
+  @override
+  String get privacyAiEnds => 'Ends';
+
+  @override
+  String get privacyAiReads => 'What it read';
+
+  @override
+  String get privacyAiAllReads => 'Who saw your records';
+
+  @override
+  String get privacyAiNotChecked => 'Not checked by us. It is not a doctor.';
+
+  @override
+  String get privacyAiStop => 'Stop access';
+
+  @override
+  String get privacyAiStopped => 'Stopped. It can no longer read';
+
+  @override
+  String get privacyAiGone => 'It had already ended';
+
+  @override
+  String get privacyAiPick => 'What may it read?';
+
+  @override
+  String get privacyAiPickPapers => 'Papers include allergies and mental health notes.';
+
+  @override
+  String get privacyAiPickFirst => 'Pick at least one';
+
+  @override
+  String get privacyAiGoOn => 'Agree, pick the assistant';
+
+  @override
+  String get privacyAiOpens => 'A page opens. There you sign in to it.';
+
+  @override
+  String get privacyAiAdults => 'Only for adults';
+
+  @override
+  String get privacyAiAdultsWhy => 'Under 18, no assistant can be connected.';
+
+  @override
+  String get privacyAiBorn => 'Add your date of birth first';
+
+  @override
+  String get privacyAiBornWhy => 'Assistants are only for adults.';
+
+  @override
+  String get privacyAiBornAdd => 'Your details';
+
+  @override
   String get profileLanguage => 'Language';
 
   @override
-  String get profileLanguageYours => 'Your language';
-
-  @override
-  String get profileLanguageWhat => 'For the app, consents and notices';
+  String get profileLanguageBoth => 'English or हिन्दी';
 
   @override
   String get profileLanguageSet => 'The app is in English now';
 
   @override
   String get profileLanguageHere => 'Changed on this phone only';
+
+  @override
+  String get profileTitle => 'You';
+
+  @override
+  String profileSayEdit(String name, String end) {
+    return '$name, number ending $end. Edit your details';
+  }
+
+  @override
+  String get profileMedicalId => 'Medical ID';
+
+  @override
+  String get profileIncomplete => 'Incomplete';
+
+  @override
+  String get profileAbha => 'ABHA';
+
+  @override
+  String get profileNotLinked => 'Not linked';
+
+  @override
+  String profileSayAbha(String end) {
+    return 'ABHA, number ending $end';
+  }
+
+  @override
+  String get profileContacts => 'Contacts';
+
+  @override
+  String profileContactsOf(int n) {
+    return 'Contacts, $n';
+  }
+
+  @override
+  String profileSayContacts(int n) {
+    return 'Emergency contacts, $n saved';
+  }
+
+  @override
+  String get profileNoneYet => 'None yet';
+
+  @override
+  String get profileInsurance => 'Insurance';
+
+  @override
+  String profileSayInsurance(String insurer) {
+    return 'Insurance, $insurer';
+  }
+
+  @override
+  String get profileMainDoctor => 'Main doctor';
+
+  @override
+  String profileSayMainDoctor(String name) {
+    return 'Main doctor, $name';
+  }
+
+  @override
+  String get profileNotChosen => 'Not chosen';
+
+  @override
+  String get profileFamily => 'Family';
+
+  @override
+  String get profileSayFamily => 'Family and sharing';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get profilePrivacy => 'Privacy';
+
+  @override
+  String get profileNotifications => 'Notifications';
+
+  @override
+  String get profileReminders => 'Reminders';
+
+  @override
+  String get profileDevices => 'Devices';
+
+  @override
+  String get profileSayDevices => 'Devices, where your readings come from';
+
+  @override
+  String get profileThisPhone => 'This phone';
+
+  @override
+  String get profileSayThisPhone => 'This phone, what works on it';
+
+  @override
+  String get profileDarkTheme => 'Dark theme';
+
+  @override
+  String get profileLanguageName => 'English';
+
+  @override
+  String get profileHelp => 'Help';
+
+  @override
+  String get profileLaws => 'Laws';
+
+  @override
+  String get profileSayLaws => 'Laws and rules we design for';
+
+  @override
+  String get profileSignOut => 'Sign out';
+
+  @override
+  String get profileSignOutAsk => 'Sign out?';
+
+  @override
+  String get profileSignOutSub => 'This deletes what is only on this phone:';
+
+  @override
+  String get profileSignOutReadings => 'Readings';
+
+  @override
+  String get profileSignOutDoses => 'Doses taken';
+
+  @override
+  String get profileStay => 'Stay signed in';
+
+  @override
+  String get profileSignedOut => 'You are signed out';
+
+  @override
+  String get profileDetails => 'Your details';
+
+  @override
+  String get profileName => 'Full name';
+
+  @override
+  String get profilePhone => 'Phone number';
+
+  @override
+  String get profileEmail => 'Email';
+
+  @override
+  String get profileBirthDate => 'Date of birth';
+
+  @override
+  String get profileSex => 'Sex';
+
+  @override
+  String profileSexIs(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'male': 'Male', 'female': 'Female', 'other': 'Other'});
+    return '$_temp0';
+  }
+
+  @override
+  String get profileNotGiven => 'Not given';
+
+  @override
+  String get profileAddress => 'Address';
+
+  @override
+  String get profileUnchecked => 'Not checked, so not for signing in yet';
+
+  @override
+  String profileFault(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name': 'Enter your name',
+      'phone': 'Enter a full phone number',
+      'email': 'Enter a full email address',
+      'birthDate': 'This day is still to come',
+      'other': 'Check this',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get profileSaved => 'Your details are saved';
+
+  @override
+  String get profileSavedPhone => 'Saved. The new number is not checked.';
+
+  @override
+  String get profileSavedEmail => 'Saved. The new email is not checked.';
+
+  @override
+  String get profileSavedBoth => 'Saved. The new number and email are not checked.';
+
+  @override
+  String get profileLeaveAsk => 'Leave without saving?';
+
+  @override
+  String get profileLeave => 'Leave';
+
+  @override
+  String get profileKeepEditing => 'Keep editing';
+
+  @override
+  String get profileCare => 'Your care';
+
+  @override
+  String get profileSos => 'SOS';
+
+  @override
+  String get profileAlwaysOn => 'Always on';
+
+  @override
+  String get profileTestResults => 'Test results';
+
+  @override
+  String get profileMedicines => 'Medicines';
+
+  @override
+  String get profileSayDoses => 'Medicines, dose reminders';
+
+  @override
+  String get profileVisits => 'Visits';
+
+  @override
+  String get profileSharedRecords => 'Shared records';
+
+  @override
+  String get profileNews => 'News';
+
+  @override
+  String get profileHealthTips => 'Health tips';
+
+  @override
+  String get profileProductNews => 'Product news';
+
+  @override
+  String get profileNoneSet => 'None set';
+
+  @override
+  String get profileNoDoseRings => 'No dose rings';
+
+  @override
+  String profileSilenceAsk(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Silence $n dose reminders?',
+      one: 'Silence your dose reminder?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileSilenceSub => 'This phone will not ring for any dose.';
+
+  @override
+  String get profileSilence => 'Switch off';
+
+  @override
+  String get profileKeepRinging => 'Keep them on';
+
+  @override
+  String get profileCantNotify => 'This phone blocks our notifications';
+
+  @override
+  String get profileOnlyHere => 'Only on this phone';
+
+  @override
+  String get profileOnlyHereWhy => 'If you lose it, your readings are gone.';
+
+  @override
+  String profileSkill(String skill) {
+    String _temp0 = intl.Intl.selectLogic(skill, {
+      'trends': 'Trends and alerts',
+      'readReports': 'Read lab reports',
+      'speech': 'Hindi and English speech',
+      'plainWords': 'Plain words',
+      'other': '$skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileOn => 'On';
+
+  @override
+  String get profileOff => 'Off';
+
+  @override
+  String get profileGet => 'Get';
+
+  @override
+  String profileSayGet(String what) {
+    return 'Get $what';
+  }
+
+  @override
+  String get profileGetting => 'On its way';
+
+  @override
+  String get profileWifiOnly => 'Downloads on Wi-Fi only';
+
+  @override
+  String profileRemoveAsk(String what) {
+    return 'Remove $what?';
+  }
+
+  @override
+  String get profileRemoveSub => 'You can get it again any time.';
+
+  @override
+  String get profileRemove => 'Remove';
+
+  @override
+  String get profileIfYes => 'Only if you say yes';
+
+  @override
+  String get profileBackup => 'Locked backup';
+
+  @override
+  String get profileNoCopy => 'No copy made yet';
+
+  @override
+  String get profileBackupAsk => 'Keep a locked backup?';
+
+  @override
+  String get profileBackupSub => 'You can switch it off any time.';
+
+  @override
+  String get profileBackupWhat => 'Readings, doses, reminders';
+
+  @override
+  String get profileBackupLeaves => 'A copy leaves this phone';
+
+  @override
+  String get profileBackupNoShare => 'Not shared with anyone';
+
+  @override
+  String get profileBackupDo => 'Switch on backup';
+
+  @override
+  String get profileNotNow => 'Not now';
+
+  @override
+  String get profileBackupOffAsk => 'Switch off backup?';
+
+  @override
+  String get profileBackupOffSub => 'Your readings stay on this phone only.';
+
+  @override
+  String get profileBackupOff => 'Switch off';
+
+  @override
+  String get profileBackupIsOff => 'Backup is off';
 
   @override
   String get records => 'Records';
@@ -5022,7 +7948,7 @@ class AppWordsEn extends AppWords {
   String get startPhoneChecked => 'Already checked. A new number needs a code.';
 
   @override
-  String get startEmailFixed => 'Checked, you can not change it here';
+  String get startEmailFixed => 'Checked, cannot be changed here';
 
   @override
   String get startNameEmail => 'Your name and email';
@@ -5052,7 +7978,7 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'identity': 'To reach you',
       'health': 'Private until shared',
-      'location': 'Only SOS, nearby search',
+      'location': 'SOS or nearby search',
       'other': 'Security, 1 year',
     });
     return '$_temp0';
@@ -5098,24 +8024,22 @@ class AppWordsEn extends AppWords {
   String get startAdult => 'I am 18 or older';
 
   @override
-  String get startAdultNote => 'Under 18, ask a parent or guardian';
+  String get startAdultNote => 'Under 18? A parent or guardian signs up.';
 
   @override
   String get startHealthData => 'I agree to this use of my health data';
 
   @override
-  String get startHealthDataNote => 'Withdraw any time: Privacy, Delete account';
+  String get startHealthDataNote => 'Withdraw any time under Privacy, Delete account.';
 
   @override
   String get startTips => 'Health tips, optional';
 
   @override
-  String get startTickFirst => 'Tick the first two boxes to go on.';
+  String get startTickFirst => 'Tick the first two boxes.';
 
   @override
-  String startFullNotice(String version) {
-    return 'Full notice $version';
-  }
+  String get startFullNotice => 'Full notice';
 
   @override
   String get startTermsShort => 'Terms';
@@ -5159,35 +8083,13 @@ class AppWordsEn extends AppWords {
   String get startAfterSignIn => 'Once signed in, you can send it from Help.';
 
   @override
-  String get trackTitle => 'My health';
+  String get trackTitle => 'Your health';
 
   @override
   String get trackLog => 'Log a reading';
 
   @override
   String get trackEmpty => 'Nothing measured yet';
-
-  @override
-  String trackNeedLook(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n topics need a look',
-      one: '1 topic needs a look',
-      zero: 'No alerts now',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String trackTarget(String aim) {
-    return 'Target $aim';
-  }
-
-  @override
-  String trackGoal(String aim) {
-    return 'Goal $aim';
-  }
 
   @override
   String trackDue(String day) {
@@ -5208,16 +8110,13 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackWeek => 'My week';
+  String get trackWeek => 'Your week';
 
   @override
-  String get trackDoctor => 'For my doctor';
+  String get trackDoctor => 'For your doctor';
 
   @override
-  String get trackSources => 'Sources';
-
-  @override
-  String get trackTopics => 'Topics';
+  String get trackSources => 'Where data comes from';
 
   @override
   String get trackPlan => 'What to track';
@@ -5238,13 +8137,13 @@ class AppWordsEn extends AppWords {
       'checks': 'Check-ups',
       'heart': 'Heart',
       'sleep': 'Sleep',
-      'move': 'Movement',
+      'move': 'Moving',
       'body': 'Body',
-      'food': 'Food and water',
+      'food': 'Food',
       'mind': 'Mind',
       'breath': 'Breathing',
       'medicines': 'Medicines',
-      'labs': 'Lab tests',
+      'labs': 'Tests',
       'symptoms': 'Symptoms',
       'cycle': 'Cycle',
       'other': '$topic',
@@ -5256,9 +8155,6 @@ class AppWordsEn extends AppWords {
   String get trackAddReport => 'Add a lab report';
 
   @override
-  String get trackBook => 'Book a check-up';
-
-  @override
   String get trackNever => 'Not measured yet';
 
   @override
@@ -5266,9 +8162,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get trackNoDoses => 'No doses planned';
-
-  @override
-  String get trackAllMedicines => 'All medicines';
 
   @override
   String trackDosesTaken(int taken, int all) {
@@ -5298,20 +8191,17 @@ class AppWordsEn extends AppWords {
       'cuff': 'Blood pressure cuff',
       'lab': 'Lab report',
       'clinic': 'From a visit',
-      'person': 'Typed in by you',
+      'person': 'Typed by you',
       'other': '$source',
     });
     return '$_temp0';
   }
 
   @override
-  String get trackAskDoctor => 'Ask your doctor what to do.';
+  String get trackAskDoctor => 'Ask what to do';
 
   @override
-  String get trackAskTest => 'Ask your doctor about a new test.';
-
-  @override
-  String get trackTimeForNext => 'It is time for the next one.';
+  String get trackAskTest => 'Ask about a new test';
 
   @override
   String trackInARow(int n, String side) {
@@ -5372,13 +8262,17 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackReadings => 'Readings';
+  String trackReadings(String shape) {
+    String _temp0 = intl.Intl.selectLogic(shape, {
+      'event': 'All days',
+      'choice': 'All answers',
+      'other': 'All readings',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get trackBodyMap => 'Body map';
-
-  @override
-  String get trackMyGoal => 'My goal';
 
   @override
   String get trackGoalBy => 'Reach it by';
@@ -5403,12 +8297,6 @@ class AppWordsEn extends AppWords {
   String get trackMealPlan => 'Meal plan';
 
   @override
-  String get trackNone => 'None';
-
-  @override
-  String get trackThis => 'Track this';
-
-  @override
   String trackLogIt(String shape) {
     String _temp0 = intl.Intl.selectLogic(shape, {
       'event': 'Add the day',
@@ -5419,19 +8307,11 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackAbout => 'About this';
-
-  @override
-  String trackSetBy(String name) {
-    return 'Target set by $name';
-  }
-
-  @override
   String get trackEveryDay => 'Every day';
 
   @override
   String trackEveryOne(String day) {
-    return 'Every $day';
+    return '${day}s';
   }
 
   @override
@@ -5441,24 +8321,12 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackOff => 'Off';
-
-  @override
-  String get trackByItselfSub => 'No reminder needed';
-
-  @override
-  String get trackInBrief => 'In the morning brief';
-
-  @override
-  String get trackNoReminder => 'No reminder';
-
-  @override
   String trackTellDoctor(String name) {
     return 'Off. Please tell $name.';
   }
 
   @override
-  String get trackFind => 'Find more';
+  String get trackFind => 'Find any measure';
 
   @override
   String get trackNotFound => 'No such measure';
@@ -5469,10 +8337,10 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackOwn => 'I chose';
+  String get trackOwn => 'You chose';
 
   @override
-  String get trackAlone => 'Counted for you';
+  String get trackAlone => 'By itself';
 
   @override
   String get trackReminders => 'Reminders';
@@ -5526,21 +8394,15 @@ class AppWordsEn extends AppWords {
 
   @override
   String trackReports(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n reports with values',
-      one: '1 report with values',
-    );
-    return '$_temp0';
+    return '$n added';
   }
 
   @override
-  String get trackTwice => 'When two count the same';
+  String get trackTwice => 'If two count the same';
 
   @override
-  String trackFirst(String name) {
-    return '$name first. Never added up.';
+  String trackFirst(String first, String second) {
+    return '$first first, then $second';
   }
 
   @override
@@ -5571,9 +8433,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String trackDone(String day) {
-    return 'Done $day';
-  }
+  String get trackDone => 'Done';
 
   @override
   String trackDaysLate(int n) {
@@ -5609,15 +8469,6 @@ class AppWordsEn extends AppWords {
   String get trackOneChange => 'One change for next week';
 
   @override
-  String get trackBetter => 'Better';
-
-  @override
-  String get trackSlipped => 'Slipped';
-
-  @override
-  String get trackDoneToday => 'Done today';
-
-  @override
   String get trackDoses => 'Doses';
 
   @override
@@ -5625,11 +8476,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get trackTalk => 'Talk about';
-
-  @override
-  String trackWas(String value) {
-    return 'was $value';
-  }
 
   @override
   String trackLastOn(String day) {
@@ -5742,6 +8588,730 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String trackLooks(int n, int all) {
+    return '$n of $all topics need a look';
+  }
+
+  @override
+  String get trackToLookAt => 'to look at';
+
+  @override
+  String get trackNoLook => 'Nothing to look at';
+
+  @override
+  String get trackDoctorPage => 'One page for your doctor';
+
+  @override
+  String get trackRecords => 'Records';
+
+  @override
+  String trackLateCheck(String name) {
+    return '$name late';
+  }
+
+  @override
+  String get trackLastNight => 'last night';
+
+  @override
+  String trackFrom(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'watch': 'From your watch',
+      'phone': 'From this phone',
+      'meter': 'From your meter',
+      'scale': 'From your scale',
+      'cuff': 'From your cuff',
+      'lab': 'From a lab report',
+      'clinic': 'From a visit',
+      'person': 'Typed by you',
+      'other': '$source',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackInWords => 'In words';
+
+  @override
+  String trackInside(int n, int all) {
+    return '$n of $all inside the target';
+  }
+
+  @override
+  String get trackWrong => 'Press a wrong one to remove it';
+
+  @override
+  String trackRemoveAsk(String value) {
+    return 'Remove $value?';
+  }
+
+  @override
+  String get trackRemove => 'Remove';
+
+  @override
+  String get trackRemoved => 'Reading removed';
+
+  @override
+  String get trackYourGoal => 'Your goal';
+
+  @override
+  String get trackSetGoal => 'Set a goal';
+
+  @override
+  String get trackChangeGoal => 'Change your goal';
+
+  @override
+  String get trackRemoveGoal => 'Remove the goal';
+
+  @override
+  String get trackGoalRemoved => 'Goal removed';
+
+  @override
+  String trackDaysAWeek(int n) {
+    return '$n days a week';
+  }
+
+  @override
+  String get trackEveryMorning => 'Every morning';
+
+  @override
+  String trackAdded(String name) {
+    return '$name added';
+  }
+
+  @override
+  String get trackRemind => 'Remind me';
+
+  @override
+  String trackRemindAt(String time) {
+    return 'Reminder set for $time';
+  }
+
+  @override
+  String get trackBookTest => 'Book the blood test';
+
+  @override
+  String trackMonthsLate(int n) {
+    return '$n months late';
+  }
+
+  @override
+  String get trackSame => 'Same';
+
+  @override
+  String get trackADay => 'a day';
+
+  @override
+  String get visitsBook => 'Book a visit';
+
+  @override
+  String get visitsMove => 'Move your visit';
+
+  @override
+  String visitsKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'video': 'Video',
+      'voice': 'Voice',
+      'inPerson': 'In person',
+      'chat': 'Chat',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsType => 'Visit type';
+
+  @override
+  String get visitsDays => 'Day';
+
+  @override
+  String get visitsTimes => 'Time, India time';
+
+  @override
+  String visitsDayFull(String day) {
+    return '$day, full';
+  }
+
+  @override
+  String visitsLength(String kind, int n, String place) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'video': '$n minutes, India time',
+      'voice': '$n minutes by phone, India time',
+      'inPerson': '$n minutes at $place',
+      'other': '$n minutes',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String visitsContinue(String amount) {
+    return 'Continue, $amount';
+  }
+
+  @override
+  String visitsSayContinue(String amount, String when) {
+    return 'Continue, $amount, $when India time';
+  }
+
+  @override
+  String get visitsHolding => 'Keeping your time…';
+
+  @override
+  String get visitsPickTime => 'Pick a time';
+
+  @override
+  String visitsClash(String name) {
+    return 'You see $name then.';
+  }
+
+  @override
+  String get visitsClashOpen => 'Open that visit';
+
+  @override
+  String visitsMoveTo(String when) {
+    return 'Move to $when';
+  }
+
+  @override
+  String get visitsMoving => 'Moving your visit…';
+
+  @override
+  String get visitsSameTime => 'This is your time now';
+
+  @override
+  String visitsMoved(String when) {
+    return 'Moved to $when';
+  }
+
+  @override
+  String get visitsNoTimes => 'No free times this week';
+
+  @override
+  String get visitsNoTimesWhy => 'Try another visit type or another doctor.';
+
+  @override
+  String get visitsOtherDoctors => 'See other doctors';
+
+  @override
+  String get visitsWritten => 'Written reply';
+
+  @override
+  String visitsReplyAim(int n) {
+    return 'Aims for $n hours';
+  }
+
+  @override
+  String visitsDaysTo(String first, String last) {
+    return '$first to $last';
+  }
+
+  @override
+  String get visitsNotUrgent => 'Not for urgent problems.';
+
+  @override
+  String visitsWhyNot(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'slot_taken': 'That time was just taken. Pick another.',
+      'visit_clash': 'You have another visit at that time.',
+      'kind_not_offered': 'This doctor does not offer that now.',
+      'doctor_not_verified': 'This doctor can not be booked now.',
+      'too_late': 'It is too late to change this visit.',
+      'not_upcoming': 'This visit is over.',
+      'other': 'Not possible now.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsPayment => 'Payment';
+
+  @override
+  String get visitsNoFixedTime => 'No fixed time';
+
+  @override
+  String visitsAimsToReply(int n) {
+    return 'Aims to reply within $n hours';
+  }
+
+  @override
+  String get visitsFees => 'Fees and refunds';
+
+  @override
+  String visitsInsuranceOff(String amount) {
+    return '$amount insurance';
+  }
+
+  @override
+  String get visitsFeeDoctor => 'Doctor';
+
+  @override
+  String get visitsFeePlatform => 'Platform, with GST';
+
+  @override
+  String get visitsFeeInsurance => 'Insurance pays';
+
+  @override
+  String get visitsFeeTotal => 'You pay';
+
+  @override
+  String visitsFreeUntil(int n) {
+    return 'Free to cancel until $n hours before';
+  }
+
+  @override
+  String get visitsFreeUntilAnswer => 'Free to cancel until the doctor answers';
+
+  @override
+  String visitsRefundDays(int from, int to) {
+    return 'Refund in $from to $to days';
+  }
+
+  @override
+  String get visitsRefundMissed => 'Full refund if the doctor misses it or the call fails';
+
+  @override
+  String visitsOrder(String number) {
+    return 'Order $number';
+  }
+
+  @override
+  String get visitsInvoiceAfter => 'You can save the invoice after paying';
+
+  @override
+  String visitsAgree(String kind, String number) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'video': 'video visit',
+      'voice': 'phone visit',
+      'chat': 'chat visit',
+      'other': 'remote visit',
+    });
+    return 'I agree to a $_temp0 with this registered doctor, $number. It cannot replace an exam in person.';
+  }
+
+  @override
+  String visitsAgreePlain(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'video': 'video visit',
+      'voice': 'phone visit',
+      'chat': 'chat visit',
+      'other': 'remote visit',
+    });
+    return 'I agree to a $_temp0 with this registered doctor. It cannot replace an exam in person.';
+  }
+
+  @override
+  String get visitsAgreeFirst => 'Tick this first';
+
+  @override
+  String visitsPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String visitsTryAgain(String amount) {
+    return 'Try again, $amount';
+  }
+
+  @override
+  String get visitsBookAtClinic => 'Book, pay at the clinic';
+
+  @override
+  String visitsPaying(String amount) {
+    return 'Paying $amount';
+  }
+
+  @override
+  String get visitsBooking => 'Booking your visit';
+
+  @override
+  String get visitsOneMoment => 'One moment…';
+
+  @override
+  String get visitsChecking => 'Checking…';
+
+  @override
+  String get visitsBankSlow => 'The bank is slow, please wait';
+
+  @override
+  String visitsBankUntil(String time) {
+    return 'The bank has until $time';
+  }
+
+  @override
+  String visitsMoneyBack(int from, int to) {
+    return 'Not booked? Money back in $from to $to days';
+  }
+
+  @override
+  String get visitsStopPaying => 'Cancel this payment';
+
+  @override
+  String get visitsNotCharged => 'Nothing was charged. Nothing is booked yet.';
+
+  @override
+  String visitsWasCharged(String amount, String date) {
+    return '$amount was charged, but nothing is booked. It comes back by $date.';
+  }
+
+  @override
+  String visitsWasChargedOpen(String amount) {
+    return '$amount was charged, but nothing is booked. It goes back to you.';
+  }
+
+  @override
+  String get visitsStopped => 'You cancelled the payment';
+
+  @override
+  String get visitsNoneArrived => 'No payment arrived';
+
+  @override
+  String get visitsWasI => 'Was I charged?';
+
+  @override
+  String get visitsNoCharge => 'Nothing was charged for this order';
+
+  @override
+  String get visitsGetHelp => 'Get help';
+
+  @override
+  String get visitsKept => 'You are offline. Your time and choice are kept.';
+
+  @override
+  String get visitsHoldOver => 'This time is no longer kept';
+
+  @override
+  String get visitsHoldOverWhy => 'Nothing is booked. Pick a time again.';
+
+  @override
+  String get visitsNoOrder => 'This booking was not found';
+
+  @override
+  String get visitsBooked => 'You are booked';
+
+  @override
+  String get visitsChatOpen => 'Your chat is open';
+
+  @override
+  String get visitsWriteAny => 'Write whenever you like.';
+
+  @override
+  String get visitsIndiaTime => 'India time';
+
+  @override
+  String visitsPaid(String kind, String amount) {
+    return '$kind, paid $amount';
+  }
+
+  @override
+  String visitsPayThere(String kind, String amount) {
+    return '$kind, pay $amount there';
+  }
+
+  @override
+  String get visitsView => 'View appointment';
+
+  @override
+  String get visitsGoHome => 'Go home';
+
+  @override
+  String get visitsAppointments => 'Appointments';
+
+  @override
+  String get visitsShow => 'Show';
+
+  @override
+  String get visitsUpcoming => 'Upcoming';
+
+  @override
+  String get visitsPast => 'Past';
+
+  @override
+  String get visitsNoneComing => 'No visits coming up';
+
+  @override
+  String get visitsNoneComingWhy => 'A visit you book shows up here.';
+
+  @override
+  String get visitsFindDoctor => 'Find a doctor';
+
+  @override
+  String get visitsNoPast => 'No past visits';
+
+  @override
+  String get visitsNoPastWhy => 'A visit moves here once it is over.';
+
+  @override
+  String get visitsJoin => 'Join the call';
+
+  @override
+  String visitsOpenFrom(String from, String until) {
+    return 'Open from $from to $until';
+  }
+
+  @override
+  String get visitsDirections => 'Directions';
+
+  @override
+  String get visitsMessageDoctor => 'Message the doctor';
+
+  @override
+  String visitsMessage(String name) {
+    return 'Message $name';
+  }
+
+  @override
+  String get visitsFollowUp => 'Book a follow-up';
+
+  @override
+  String get visitsBookAgain => 'Book again';
+
+  @override
+  String get visitsNotFound => 'This visit was not found';
+
+  @override
+  String visitsAboutAt(String about, String place) {
+    return '$about, at $place';
+  }
+
+  @override
+  String get visitsChatAny => 'No fixed time. Write whenever you like.';
+
+  @override
+  String get visitsTest => 'Test the call';
+
+  @override
+  String get visitsCheckIn => 'Check in';
+
+  @override
+  String get visitsSayCheckIn => 'Check in with ABHA. Skips the forms at the desk';
+
+  @override
+  String get visitsShare => 'Share records';
+
+  @override
+  String visitsSharedUntil(String day) {
+    return 'Shared until $day';
+  }
+
+  @override
+  String visitsSayShared(String day) {
+    return 'Share records. This doctor sees what you shared until $day';
+  }
+
+  @override
+  String get visitsChangeKey => 'Move or cancel';
+
+  @override
+  String get visitsCancel => 'Cancel';
+
+  @override
+  String get visitsQuiet => 'Quiet place';
+
+  @override
+  String get visitsInternet => 'Good internet';
+
+  @override
+  String get visitsDoctorCalls => 'The doctor calls you';
+
+  @override
+  String get visitsMedicines => 'Medicines at hand';
+
+  @override
+  String get visitsComeEarly => 'Come 10 min early';
+
+  @override
+  String get visitsBringCard => 'Bring your insurance card';
+
+  @override
+  String get visitsSummary => 'Visit summary';
+
+  @override
+  String get visitsPrescription => 'Prescription';
+
+  @override
+  String get visitsNoNotes => 'Notes come once your doctor writes them.';
+
+  @override
+  String get visitsYouCancelled => 'You cancelled this visit';
+
+  @override
+  String get visitsDidNotHappen => 'This visit did not happen';
+
+  @override
+  String get visitsNothingCharged => 'Nothing was charged.';
+
+  @override
+  String visitsRefundBy(String amount, String date) {
+    return '$amount comes back by $date.';
+  }
+
+  @override
+  String visitsRefundOnWay(String amount) {
+    return '$amount goes back to you.';
+  }
+
+  @override
+  String get visitsMore => 'More';
+
+  @override
+  String get visitsCalendar => 'Add to calendar';
+
+  @override
+  String visitsWith(String name) {
+    return 'Visit with $name';
+  }
+
+  @override
+  String get visitsInvoice => 'Save invoice';
+
+  @override
+  String get visitsInvoiceLater => 'No invoice yet. It comes after you pay.';
+
+  @override
+  String get visitsChange => 'Move or cancel?';
+
+  @override
+  String get visitsCancelChat => 'Cancel this chat?';
+
+  @override
+  String get visitsPickAnother => 'Pick another time';
+
+  @override
+  String visitsCancelIt(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'chat': 'Cancel the chat', 'other': 'Cancel this visit'});
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsCancelling => 'Cancelling…';
+
+  @override
+  String get visitsKeep => 'Keep it';
+
+  @override
+  String visitsFreeBoth(int n) {
+    return 'Both free until $n hours before';
+  }
+
+  @override
+  String get visitsFreeAnswer => 'Free until the doctor answers';
+
+  @override
+  String visitsFullRefund(int from, int to) {
+    return 'If you cancel, full refund in $from to $to days';
+  }
+
+  @override
+  String get visitsTooLate => 'Too late to change';
+
+  @override
+  String visitsTooLateWhy(String time) {
+    return 'It was free to move or cancel until $time.';
+  }
+
+  @override
+  String get visitsTestTitle => 'Test camera and microphone';
+
+  @override
+  String get visitsTestSub => 'Turn each one on. Nothing is sent.';
+
+  @override
+  String get visitsNotYet => 'Not time yet';
+
+  @override
+  String get visitsNotYetSub => 'Try your camera and microphone now. Nothing is sent.';
+
+  @override
+  String get visitsCallOpens => 'Call opens';
+
+  @override
+  String get visitsReady => 'Ready to join?';
+
+  @override
+  String get visitsAllOff => 'All is off until you turn it on.';
+
+  @override
+  String visitsOnlyYou(String name) {
+    return 'Only you see this until you join $name.';
+  }
+
+  @override
+  String get visitsOver => 'This visit is over';
+
+  @override
+  String visitsHeldUntil(String time) {
+    return 'It was held until $time. Ask for a new time.';
+  }
+
+  @override
+  String get visitsOwnPicture => 'Your camera picture. Only you see it';
+
+  @override
+  String get visitsCamera => 'Camera';
+
+  @override
+  String get visitsMicrophone => 'Microphone';
+
+  @override
+  String get visitsAskingPhone => 'Asking permission…';
+
+  @override
+  String get visitsBlocked => 'Blocked for this app';
+
+  @override
+  String get visitsBlockedWhy => 'Allow it in the settings of your phone. You can also join without it.';
+
+  @override
+  String visitsMissing(String what) {
+    return '$what not found. Connect one';
+  }
+
+  @override
+  String get visitsRecordConsent => 'I agree to a recording';
+
+  @override
+  String get visitsSayRecordConsent => 'I agree to a recording. Optional, the visit goes ahead either way';
+
+  @override
+  String get visitsOptional => 'Optional';
+
+  @override
+  String visitsRecordWho(String name) {
+    return 'You start and stop it. Only you and $name can open it.';
+  }
+
+  @override
+  String get visitsYou => 'You';
+
+  @override
+  String visitsSayTwo(String name, String when) {
+    return 'You and $name, $when';
+  }
+
+  @override
+  String get visitsOffline => 'You are offline';
+
+  @override
+  String get visitsWaitingNet => 'Waiting for connection';
+
+  @override
+  String visitsJoinWith(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'camera_mic': 'Join with camera and mic',
+      'camera': 'Join muted',
+      'mic': 'Join without camera',
+      'other': 'Join without camera or mic',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsNotNow => 'Not now';
+
+  @override
+  String get visitsDone => 'Done';
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'tablets', one: 'tablet');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'capsules', one: 'capsule');
@@ -5762,7 +9332,7 @@ class AppWordsEn extends AppWords {
       'drop': '$_temp5',
       'puff': '$_temp6',
       'spray': '$_temp7',
-      'ml': 'ml',
+      'ml': 'mL',
       'g': 'g',
       'unit': '$_temp8',
       'dose': '$_temp9',
@@ -5779,7 +9349,7 @@ class AppWordsEn extends AppWords {
       'syrup': 'Syrup',
       'suspension': 'Suspension',
       'lozenge': 'Lozenge',
-      'sublingual': 'Tablet under the tongue',
+      'sublingual': 'Under the tongue',
       'nasalSpray': 'Nasal spray',
       'eyeDrops': 'Eye drops',
       'earDrops': 'Ear drops',
@@ -5892,8 +9462,12 @@ class AppWordsEn extends AppWords {
   String get doseAhead => 'That time is still to come';
 
   @override
-  String doseAlready(String time) {
-    return 'You took this at $time today.';
+  String doseAlready(String day, String time) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'today': 'You took this at $time today.',
+      'other': 'You took this at $time yesterday.',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -6624,7 +10198,7 @@ class AppWordsEn extends AppWords {
   String get notMeasured => 'Not measured';
 
   @override
-  String get notTested => 'Not tested';
+  String get notTested => 'Never done';
 
   @override
   String get notAnswered => 'Not answered';
@@ -6800,4 +10374,345 @@ class AppWordsEn extends AppWords {
 
   @override
   String get medicalIdNotLoaded => 'Not loaded';
+
+  @override
+  String get doseOften => 'How often';
+
+  @override
+  String get doseNever => 'I did not take it';
+
+  @override
+  String get doseRemoved => 'That dose is removed';
+
+  @override
+  String switchKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'biosimilar': 'Biosimilar', 'other': 'Generic'});
+    return '$_temp0';
+  }
+
+  @override
+  String switchUnknown(String what) {
+    return 'Not known: $what. Your prescriber has to approve this change.';
+  }
+
+  @override
+  String get switchBack => 'Go back to what is prescribed';
+
+  @override
+  String targetOfDoctor(String name, String aim) {
+    return '$name\'s target, $aim';
+  }
+
+  @override
+  String targetGoal(String aim) {
+    return 'Your goal is $aim';
+  }
+
+  @override
+  String targetOfLab(String aim) {
+    return 'The lab\'s range, $aim';
+  }
+
+  @override
+  String targetOwn(String aim) {
+    return 'Your target, $aim';
+  }
+
+  @override
+  String get adultsTitle => 'Your health';
+
+  @override
+  String get adultsWhen => 'When were you born?';
+
+  @override
+  String get adultsBorn => 'Date of birth';
+
+  @override
+  String get adultsChoose => 'Choose a date';
+
+  @override
+  String get adultsOnPhone => 'Your readings are only on this phone. If you lose it, they are gone.';
+
+  @override
+  String get adultsOnly => 'Tracking is for adults';
+
+  @override
+  String get adultsStay => 'Your records and medicines stay.';
+
+  @override
+  String get adultsRecords => 'Records';
+
+  @override
+  String get adultsMedicines => 'Medicines';
+
+  @override
+  String get visitCancelled => 'Cancelled';
+
+  @override
+  String get visitMissed => 'Did not happen';
+
+  @override
+  String get visitNoTime => 'chat, no fixed time';
+
+  @override
+  String get consentYou => 'You';
+
+  @override
+  String get consentNothingYet => 'Nothing shared yet';
+
+  @override
+  String get consentNotVerified => 'Not verified';
+
+  @override
+  String consentKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'Clinic visit',
+      'diagnosticReport': 'Test report',
+      'prescription': 'Prescription',
+      'dischargeSummary': 'Discharge summary',
+      'immunization': 'Vaccination',
+      'invoice': 'Bill',
+      'wellness': 'Wellness record',
+      'other': 'Health document',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentParty(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'doctor': 'Doctor',
+      'hospital': 'Hospital or lab',
+      'insurer': 'Insurer',
+      'other': 'App',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentPurpose(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {
+      'careManagement': 'Care Management',
+      'breakTheGlass': 'Break the Glass',
+      'publicHealth': 'Public Health',
+      'healthcarePayment': 'Healthcare Payment',
+      'diseaseResearch': 'Disease Research',
+      'other': 'Self Requested',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentWhy(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {
+      'careManagement': 'For your ongoing care',
+      'breakTheGlass': 'For emergency treatment',
+      'publicHealth': 'For public health reporting',
+      'healthcarePayment': 'For your insurance claim',
+      'diseaseResearch': 'For medical research',
+      'other': 'At your own request',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentAsksFor(String who, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n kinds', one: '1 kind');
+    return '$who asks to see $_temp0 of record';
+  }
+
+  @override
+  String consentCanSee(String who, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n kinds', one: '1 kind');
+    return '$who can see $_temp0 of record';
+  }
+
+  @override
+  String consentCanSeeFacts(String who) {
+    return '$who can see your emergency facts';
+  }
+
+  @override
+  String consentViewDated(String dates) {
+    return 'View only, dated $dates';
+  }
+
+  @override
+  String consentDates(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String consentUnit(String unit, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'hours', one: 'hour');
+    String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'months', one: 'month');
+    String _temp2 = intl.Intl.pluralLogic(n, locale: localeName, other: 'years', one: 'year');
+    String _temp3 = intl.Intl.pluralLogic(n, locale: localeName, other: 'days', one: 'day');
+    String _temp4 = intl.Intl.selectLogic(unit, {
+      'hour': '$_temp0',
+      'month': '$_temp1',
+      'year': '$_temp2',
+      'other': '$_temp3',
+    });
+    return '$_temp4';
+  }
+
+  @override
+  String get consentLeft => 'left';
+
+  @override
+  String get consentIfYes => 'if you approve';
+
+  @override
+  String consentSayLeft(String time) {
+    return '$time left, then access ends by itself';
+  }
+
+  @override
+  String consentSayIfYes(String time) {
+    return '$time if you approve, then access ends by itself';
+  }
+
+  @override
+  String consentSayAsks(String who) {
+    return '$who asks to see your records. Nothing is shared yet.';
+  }
+
+  @override
+  String consentSaySees(String who) {
+    return 'Your records are open to $who';
+  }
+
+  @override
+  String consentDoctorChecked(String day) {
+    return 'Verified with NMC, $day';
+  }
+
+  @override
+  String get consentPlaceChecked => 'Verified in the ABDM facility registry';
+
+  @override
+  String get consentNotChecked => 'No official register confirms who this is.';
+
+  @override
+  String get consentGone => 'This consent is no longer available';
+
+  @override
+  String emergencyFact(String fact) {
+    String _temp0 = intl.Intl.selectLogic(fact, {
+      'bloodGroup': 'Blood group',
+      'allergies': 'Allergies',
+      'currentMedicines': 'Current medicines',
+      'activeConditions': 'Active conditions',
+      'other': 'Emergency summary',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteTitle => 'Delete your account?';
+
+  @override
+  String get deleteSub => 'Your records, medicines and contacts go.';
+
+  @override
+  String get deleteAfter => 'Erased after 14 days';
+
+  @override
+  String get deleteLaw => 'Law keeps some records';
+
+  @override
+  String get deleteAbha => 'Your ABHA stays';
+
+  @override
+  String get deleteTick => 'I understand: after 14 days it can’t be undone';
+
+  @override
+  String get deleteTickFirst => 'Tick the box first';
+
+  @override
+  String get deleteDo => 'Delete my account';
+
+  @override
+  String get deleteBusy => 'Closing your account…';
+
+  @override
+  String get deleteKeep => 'Keep my account';
+
+  @override
+  String get deleteCopyFirst => 'Download my data first';
+
+  @override
+  String deleteCopyWait(String day) {
+    return 'Your copy comes by $day. Wait for it before you delete.';
+  }
+
+  @override
+  String get deleteCopyReady => 'Your copy is ready in Your data rights.';
+
+  @override
+  String get deleteMeans => 'What this means';
+
+  @override
+  String get deleteMeansClose => 'It closes now and is erased after 14 days. Sign in before then to keep it.';
+
+  @override
+  String get deleteMeansLaw => 'Kept by law, locked and unused: consultations 3 years, invoices, logs 1 year.';
+
+  @override
+  String get deleteMeansAbha => 'Your ABHA stays with the NHA. We only unlink it.';
+
+  @override
+  String get deleteMeansShares => 'All shares, consents and use of your health data end. They stay ended.';
+
+  @override
+  String get deleteMeansPhone => 'Readings and doses on this phone go now, also if you come back.';
+
+  @override
+  String deleteDone(String day, String reference) {
+    return 'Account closed. Erased on $day, reference $reference';
+  }
+
+  @override
+  String get deleteUnsure => 'No answer came. Check your connection and try again';
+
+  @override
+  String copyComing(String day) {
+    return 'Your data comes by $day';
+  }
+
+  @override
+  String get copyAlready => 'It is already on its way';
+
+  @override
+  String newsResult(String name) {
+    return '$name is in';
+  }
+
+  @override
+  String get newsVisit => 'Visit confirmed';
+
+  @override
+  String newsAsked(String who) {
+    return '$who asks for records';
+  }
+
+  @override
+  String newsSeen(String who) {
+    return 'Seen by $who';
+  }
+
+  @override
+  String get newsSynced => 'Records up to date';
+
+  @override
+  String get newsEmergency => 'Emergency access used';
+
+  @override
+  String newsBody(String part) {
+    return '$part changed';
+  }
+
+  @override
+  String get newsCopy => 'Your data copy is ready';
 }

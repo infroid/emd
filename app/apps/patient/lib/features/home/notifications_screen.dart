@@ -14,9 +14,11 @@ import 'widgets/news_row.dart';
 class NotificationsScreen extends ConsumerWidget {
   const NotificationsScreen({super.key});
 
-  Future<void> _readAll(BuildContext context, WidgetRef ref, String newest) async {
+  /// The server has its list, the phone knows whether the brief was seen.
+  Future<void> _readAll(BuildContext context, WidgetRef ref, NotificationPage page) async {
     try {
-      await ref.read(inboxRepository).readAll(newest);
+      if (page.unread > 0) await ref.read(inboxRepository).readAll(page.items.first.id);
+      ref.read(phoneSettingsProvider.notifier).sawBrief();
       if (context.mounted) context.toast(context.words.homeAllRead);
     } on Failure catch (e) {
       if (context.mounted) context.toastFailure(e);
@@ -26,21 +28,23 @@ class NotificationsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, news = ref.watch(notificationsProvider), page = news.value;
+    final brief = ref.watch(briefNewsProvider);
     return EmdPage(
       head: EmdHead(
         w.homeNotifications,
         leading: const BackKey(),
         trailing: [
-          if (page != null && page.unread > 0)
-            EmdKey(
-              EmdIcons.check2All,
-              label: w.homeReadAll,
-              onPressed: () => _readAll(context, ref, page.items.first.id),
-            ),
+          if (page != null && ref.watch(unreadProvider) > 0)
+            EmdKey(EmdIcons.check2All, label: w.homeReadAll, onPressed: () => _readAll(context, ref, page)),
         ],
       ),
       children: [
         AsyncView(news, onRetry: () => ref.invalidate(notificationsProvider), builder: (_, page) => _News(page)),
+        // it is on the phone, so it is there without a connection too
+        if (news.hasError && page == null && brief != null) ...[
+          const Gap.group(),
+          EmdSlab(children: [BriefRow(brief)]),
+        ],
       ],
     );
   }
@@ -52,18 +56,25 @@ class _News extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, low = ref.watch(runningLowProvider), today = context.say.now.indiaDay;
+    final w = context.words, low = ref.watch(runningLowProvider), brief = ref.watch(briefNewsProvider);
+    final today = context.say.now.indiaDay, morning = brief?.at ?? today.at(0);
     final now = page.items.where((n) => n.at.indiaDay == today),
         before = page.items.where((n) => n.at.indiaDay != today);
-    if (page.items.isEmpty && low.isEmpty) return EmdEmpty(w.homeNoNews, obj: Obj.bell);
+    final rows = [
+      ...now.where((n) => !n.at.isBefore(morning)).map(NewsRow.new),
+      ...low.map(LowRow.new),
+      if (brief != null) BriefRow(brief),
+      ...now.where((n) => n.at.isBefore(morning)).map(NewsRow.new),
+    ];
+    if (rows.isEmpty && before.isEmpty) return EmdEmpty(w.homeNoNews, obj: Obj.bell);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (now.isNotEmpty || low.isNotEmpty) ...[
-          EmdSection(w.today, first: true),
-          EmdSlab(children: [...now.map(NewsRow.new), ...low.map(LowRow.new)]),
+        if (rows.isNotEmpty) ...[EmdSection(w.today, first: true), EmdSlab(children: rows)],
+        if (before.isNotEmpty) ...[
+          EmdSection(w.homeEarlier, first: rows.isEmpty),
+          EmdSlab(children: before.map(NewsRow.new).toList()),
         ],
-        if (before.isNotEmpty) ...[EmdSection(w.homeEarlier), EmdSlab(children: before.map(NewsRow.new).toList())],
         if (page.next != null) Older(() => ref.read(notificationsProvider.notifier).more()),
       ],
     );

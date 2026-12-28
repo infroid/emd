@@ -18,7 +18,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, visit = ref.watch(nextVisitProvider), minute = ref.watch(nowProvider).minuteOfDay;
-    final unread = ref.watch(notificationsProvider).value?.unread ?? 0;
+    final unread = ref.watch(unreadProvider);
     return EmdPage(
       head: EmdBigHead(
         ref.watch(personProvider).value?.name.split(' ').first ?? '',
@@ -43,7 +43,7 @@ class HomeScreen extends ConsumerWidget {
         EmdRings([
           for (final m in ref.watch(homeReadingsProvider))
             context.measureRing(m, onPressed: () => context.open('measure', {'id': m.measure.id})),
-          RingItem(w.homeMyHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
+          RingItem(w.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
         ]),
       ],
     );

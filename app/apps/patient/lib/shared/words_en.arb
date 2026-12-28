@@ -918,5 +918,41 @@
       }
     }
   },
-  "copyAlready": "It is already on its way"
+  "copyAlready": "It is already on its way",
+  "newsResult": "{name} is in",
+  "@newsResult": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newsVisit": "Visit confirmed",
+  "newsAsked": "{who} asks for records",
+  "@newsAsked": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsSeen": "Seen by {who}",
+  "@newsSeen": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsSynced": "Records up to date",
+  "newsEmergency": "Emergency access used",
+  "newsBody": "{part} changed",
+  "@newsBody": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCopy": "Your data copy is ready"
 }

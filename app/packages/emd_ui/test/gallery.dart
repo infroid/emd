@@ -133,6 +133,7 @@ class _Rows extends StatelessWidget {
             icon: EmdIcons.envelope,
             end: EmdSwitch(on: false, onChanged: (_) {}, label: 'Marketing'),
           ),
+          const EmdRow('Lipid panel', icon: EmdIcons.fileMedical, when: '9:02 AM', onPressed: _nothing),
           const EmdRow('Refill now', icon: EmdIcons.bag, acts: true, onPressed: _nothing),
           const EmdRow(
             'Dr Menon',

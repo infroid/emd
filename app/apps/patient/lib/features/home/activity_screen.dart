@@ -7,10 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/measure_words.dart';
+import '../../shared/medicine_words.dart';
 import '../../shared/older.dart';
 import '../../shared/things.dart';
 import '../../shared/visit_words.dart';
 import 'home_controller.dart';
+import 'when.dart';
 
 /// What happened lately, day by day: what the server knows, and the readings that only this phone has.
 class ActivityScreen extends ConsumerWidget {
@@ -42,7 +44,7 @@ class _Events extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words,
         lines = [
-          ...page.items.map((e) => _event(context, e)),
+          ...page.items.map((e) => _event(context, ref, e)),
           for (final day in ref.watch(loggedLatelyProvider)) _readings(context, day),
         ]..sort((a, b) => b.at.compareTo(a.at));
     if (lines.isEmpty) return EmdEmpty(w.homeNoActivity, obj: Obj.clock);
@@ -66,24 +68,31 @@ class _Events extends ConsumerWidget {
   Widget _row(BuildContext context, _Line line, {required bool dated}) => EmdRow(
     line.title,
     obj: line.obj,
-    end: Words.small(dated ? context.say.date(line.at.indiaDay) : context.say.time(line.at)),
+    when: dated ? context.dayShort(line.at.indiaDay) : context.say.time(line.at),
     onPressed: line.open,
   );
 
-  _Line _event(BuildContext context, ActivityEvent e) {
-    final w = context.words, name = e.about?.name ?? '';
+  _Line _event(BuildContext context, WidgetRef ref, ActivityEvent e) {
+    final w = context.words, name = e.about?.name ?? '', visit = e.startsAt;
     final (obj, title) = switch (e.kind) {
       ActivityKind.recordAdded => (Obj.lab, w.homeEventAdded(name)),
       ActivityKind.recordFetched => (Obj.records, w.homeEventFetched(name)),
       ActivityKind.recordsShared => (Obj.share, w.homeEventShared(shortName(e.who ?? ''))),
-      ActivityKind.refillRequested => (Obj.pillbottle, w.homeEventRefill(e.medicine ?? '')),
-      ActivityKind.visitConfirmed => (Obj.calendar, w.homeEventVisit),
-      ActivityKind.emergencyTest => (Obj.sos, w.homeEventTest),
+      ActivityKind.refillRequested => (_pictureOf(ref, e.medicine), w.homeEventRefill(e.medicine ?? '')),
+      ActivityKind.visitConfirmed => (
+        Obj.calendar,
+        visit == null ? w.homeEventVisit : w.homeEventVisitOn(context.say.date(visit.indiaDay)),
+      ),
+      ActivityKind.emergencyTest => (Obj.bell, w.homeEventTest),
       ActivityKind.recordsSynced => (Obj.records, w.homeEventSynced),
     };
     final about = e.about;
     return (at: e.at, obj: obj, title: title, open: about == null ? null : () => context.openThing(about));
   }
+
+  /// The medicine as it looks in the hand, when it is in the person's list.
+  Obj _pictureOf(WidgetRef ref, String? medicine) =>
+      ref.watch(medicinesProvider).value?.where((m) => m.name == medicine).firstOrNull?.obj ?? Obj.pillbottle;
 
   /// One line for a day, however much was measured.
   _Line _readings(BuildContext context, List<Reading> day) {

@@ -87,13 +87,14 @@ class AfterVisit extends StatelessWidget {
     final w = context.words, notes = visit.summaryRecordId, given = visit.prescription;
     final keys = [
       if (notes != null)
-        KeyItem(
-          w.visitsSummary,
-          obj: Obj.stethoscope,
-          onPressed: () => context.open('recordDetail', {'id': notes}),
-        ),
+        KeyItem(w.visitsSummary, obj: Obj.stethoscope, onPressed: () => context.open('recordDetail', {'id': notes})),
       if (given != null)
-        KeyItem(w.visitsPrescription, obj: Obj.pillbottle, sub: given.note, onPressed: () => _medicines(context, given)),
+        KeyItem(
+          w.visitsPrescription,
+          obj: Obj.pillbottle,
+          sub: given.note,
+          onPressed: () => _medicines(context, given),
+        ),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -104,9 +105,8 @@ class AfterVisit extends StatelessWidget {
     );
   }
 
-  void _medicines(BuildContext context, VisitPrescription given) => given.medicineIds.length == 1
-      ? context.open('rxDetail', {'id': given.medicineIds.single})
-      : context.open('rx');
+  void _medicines(BuildContext context, VisitPrescription given) =>
+      given.medicineIds.length == 1 ? context.open('rxDetail', {'id': given.medicineIds.single}) : context.open('rx');
 }
 
 /// It was cancelled or did not take place, and what comes back.

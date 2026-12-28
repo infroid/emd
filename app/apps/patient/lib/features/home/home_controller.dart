@@ -10,12 +10,28 @@ final nextVisitProvider = Provider.autoDispose<Visit?>((ref) {
   return timed.firstOrNull;
 });
 
-/// Two readings for Home: first what is off its target, then the heart.
+/// The readings for Home: every one off its target, and with the heart at least two.
 final homeReadingsProvider = Provider.autoDispose<List<MeasureNow>>((ref) {
   final all = [for (final topic in ref.watch(topicsProvider)) ...topic.measured]
       .where((m) => m.measure.scale != null && !m.measure.fromLab);
   final off = all.where((m) => m.off), heart = all.where((m) => !m.off && m.measure.topic == Topic.heart);
-  return [...off, ...heart].take(2).toList();
+  return [...off, ...heart.take(2 - off.length.clamp(0, 2))];
+});
+
+/// The morning brief as a message of the day. The phone makes it, so the server does not list it. Null: it is still too early, it is
+/// switched off, or the person is a child.
+final briefNewsProvider = Provider.autoDispose<({DateTime at, bool read})?>((ref) {
+  final now = ref.watch(nowProvider), today = now.indiaDay;
+  final reminder = ref.watch(remindersProvider).where((r) => r.kind == ReminderKind.brief).firstOrNull;
+  if (reminder == null || !reminder.ringsOn(today) || now.minuteOfDay < reminder.at) return null;
+  if (ref.watch(isAdultProvider).value == false) return null;
+  return (at: today.at(reminder.at), read: ref.watch(phoneSettingsProvider).seenBriefOn == today);
+});
+
+/// How many messages are new: those of the server, and the brief of today.
+final unreadProvider = Provider.autoDispose<int>((ref) {
+  final brief = ref.watch(briefNewsProvider);
+  return (ref.watch(notificationsProvider).value?.unread ?? 0) + (brief == null || brief.read ? 0 : 1);
 });
 
 /// Medicines in use that have to be ordered again. The phone counts what is left, so this news comes from here and not from the server.

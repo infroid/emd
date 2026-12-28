@@ -2,7 +2,7 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar1420 {
+abstract final class _Scalar1422 {
   static mapped1.Day read(Object? value) {
     if (!_matches43(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -35,7 +35,7 @@ class GenericApproval {
   factory GenericApproval.fromJson(Map<String, Object?> json) => GenericApproval(
     authority: json["authority"] as String,
     number: json["number"] as String,
-    effectiveFrom: _Scalar1420.read(json["effectiveFrom"]),
+    effectiveFrom: _Scalar1422.read(json["effectiveFrom"]),
     source: json["source"] as String,
     additionalProperties: {
       for (final entry in json.entries)
@@ -62,7 +62,7 @@ class GenericApproval {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "authority": this.authority,
     "number": this.number,
-    "effectiveFrom": _Scalar1420.write(this.effectiveFrom),
+    "effectiveFrom": _Scalar1422.write(this.effectiveFrom),
     "source": this.source,
   };
 }

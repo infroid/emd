@@ -49,10 +49,7 @@ class VisitMenu extends ConsumerWidget {
       await phone.handOver(file.name);
     } on Failure catch (e) {
       if (!context.mounted) return;
-      context.toastFailure(
-        e,
-        refused: (code) => code == 'invoice_not_ready' ? context.words.visitsInvoiceLater : null,
-      );
+      context.toastFailure(e, refused: (code) => code == 'invoice_not_ready' ? context.words.visitsInvoiceLater : null);
     }
   }
 }

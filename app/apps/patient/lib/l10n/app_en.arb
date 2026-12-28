@@ -28,6 +28,704 @@
   "month": "Month",
   "year": "Year",
   "sessionEnded": "You are signed out. Sign in again.",
+  "abhaTitle": "ABHA",
+  "abhaCreateOrLink": "Create or link ABHA",
+  "abhaNone": "No ABHA yet",
+  "abhaNoneDo": "Create one or link yours first.",
+  "abhaOneId": "Your one health ID",
+  "abhaMeans": "Ayushman Bharat Health Account",
+  "abhaWhyTogether": "Records together",
+  "abhaWhyScan": "Check in by scan",
+  "abhaWhyAsked": "Shared with consent",
+  "abhaWhat": "What it does",
+  "abhaWhatRecords": "Brings in records from ABDM hospitals and labs",
+  "abhaWhatScan": "Checks you in at the counter with a scan",
+  "abhaWhatShared": "Shares only what you agree to",
+  "abhaFree": "Free, from the National Health Authority",
+  "abhaCardOf": "ABHA card of {name}, number ending in {last}, address {address}",
+  "@abhaCardOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaCheckIn": "Check in",
+  "abhaCheckInSay": "Check in at a counter with a scan",
+  "abhaLinkedRecords": "Records",
+  "abhaLinkedRecordsSay": "{count, plural, =0{Records, none linked yet} =1{Records, 1 linked} other{Records, {count} linked}}",
+  "@abhaLinkedRecordsSay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaAsks": "Consent",
+  "abhaAsksWaiting": "{count} waiting",
+  "@abhaAsksWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaAsksSay": "{count, plural, =0{Consent, who can see your records} =1{Consent, 1 request waits for your answer} other{Consent, {count} requests wait for your answer}}",
+  "@abhaAsksSay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaPlaces": "Hospitals",
+  "abhaPlacesSay": "{count, plural, =0{Hospitals and labs, none linked yet} other{Hospitals and labs, {count} linked}}",
+  "@abhaPlacesSay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaChildren": "Children",
+  "abhaChildrenSay": "Children and their ABHA",
+  "abhaUrgentAccess": "Emergency access",
+  "abhaProfile": "ABHA profile",
+  "abhaHelpline": "ABDM helpline",
+  "abhaPaused": "Your ABHA is paused on ABDM. Nothing new links or is shared.",
+  "abhaWake": "Make it active",
+  "abhaCardTitle": "ABHA card",
+  "abhaCode": "QR code of your ABHA card",
+  "abhaShowNumber": "{count, plural, =1{Show number} other{Show numbers}}",
+  "@abhaShowNumber": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaHideNumber": "{count, plural, =1{Hide number} other{Hide numbers}}",
+  "@abhaHideNumber": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaNumberSay": "ABHA number {number}",
+  "@abhaNumberSay": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaNumberEnds": "ABHA number ending in {last}",
+  "@abhaNumberEnds": {
+    "placeholders": {
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaBornOn": "Born {day}",
+  "@abhaBornOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaGender": "{who, select, female{Female} male{Male} other{Other}}",
+  "@abhaGender": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaChecked": "{how, select, aadhaar{Checked with Aadhaar} drivingLicence{Checked with licence} pan{Checked with PAN} none{Identity not checked} other{Identity checked}}",
+  "@abhaChecked": {
+    "placeholders": {
+      "how": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaDetails": "Details",
+  "abhaCreated": "Created",
+  "abhaCreatedWith": "Created with",
+  "abhaProof": "{how, select, aadhaar{Aadhaar} mobile{Mobile number} drivingLicence{Driving licence} pan{PAN card} other{Other}}",
+  "@abhaProof": {
+    "placeholders": {
+      "how": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaBrighten": "Brighten the screen",
+  "abhaDim": "Brightness as before",
+  "abhaDownload": "Download the card",
+  "abhaCardUse": "Counters scan it to register you or link records",
+  "abhaCreate": "Create ABHA",
+  "abhaLink": "Link ABHA",
+  "abhaStep": "Step {at} of {all}",
+  "@abhaStep": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaHow": "How should we check it is you?",
+  "abhaIsFree": "Your ABHA is free.",
+  "abhaWaySay": "{way, select, aadhaar{Aadhaar, a code goes to its mobile} mobile{Mobile number, a code goes to it} drivingLicence{Driving licence, a code goes to its mobile} pan{PAN card, a code goes to its mobile} other{Other}}",
+  "@abhaWaySay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaHaveOne": "I already have an ABHA",
+  "abhaAsk": "{way, select, aadhaar{Enter your Aadhaar number} mobile{Enter your mobile number} drivingLicence{Enter your licence number} pan{Enter your PAN} other{Link the ABHA you have}}",
+  "@abhaAsk": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaAskWhy": "{way, select, mobile{We send a code to it. Your identity is not checked.} abhaNumber{We send a code to its registered mobile.} abhaAddress{We send a code to its registered mobile.} other{We send a code to its linked mobile.}}",
+  "@abhaAskWhy": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaFieldName": "{way, select, aadhaar{Aadhaar number, 12 digits} mobile{Mobile number} drivingLicence{Licence number} pan{PAN} abhaNumber{ABHA number, 14 digits} other{ABHA address}}",
+  "@abhaFieldName": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaIdWrong": "{way, select, aadhaar{Aadhaar has 12 digits.} mobile{Enter the full mobile number, 10 digits.} drivingLicence{Enter the full number, like KA01 2019 0000000.} pan{A PAN looks like ABCDE1234F.} abhaNumber{An ABHA number has 14 digits.} other{An ABHA address looks like name@abdm.}}",
+  "@abhaIdWrong": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaLinkBy": "Link with",
+  "abhaNumber": "Number",
+  "abhaAddress": "Address",
+  "abhaAgree": "I consent to ABDM verification",
+  "abhaAgreeNote": "{goal, select, link{The National Health Authority may verify my identity to link my ABHA} mobile{The National Health Authority may verify my identity to change my mobile} other{The National Health Authority may verify my identity to create my ABHA}}",
+  "@abhaAgreeNote": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaTickFirst": "Tick the consent first",
+  "abhaSendCode": "Send code",
+  "abhaSending": "Sending the code",
+  "abhaNotFound": "ABDM does not know this one",
+  "abhaNoMobile": "No mobile is linked to it. Try another way",
+  "abhaLinkedAlready": "Your ABHA is linked already",
+  "abhaCheckOver": "This check is over. Start again",
+  "abhaNotSignedIn": "You are not signed in until the code is right",
+  "abhaNothingLinked": "Nothing is linked until the code is right",
+  "abhaChooseAddress": "Choose your ABHA address",
+  "abhaChooseAddressWhy": "Like an email address for your records.",
+  "abhaAddressField": "ABHA address, the part before @abdm",
+  "abhaAddressOffers": "Suggestions",
+  "abhaAddressFree": "Available",
+  "abhaAddressLooking": "Checking if it is free",
+  "abhaAddressUnknown": "We could not check if it is free",
+  "abhaAddressTaken": "Someone has this one. Try another.",
+  "abhaAddressShort": "Use at least 3 letters or numbers.",
+  "abhaAddressWrong": "Use only letters, numbers and dots",
+  "abhaSaving": "Saving",
+  "abhaIsLinked": "ABHA linked",
+  "abhaIsCreated": "ABHA created",
+  "abhaFoundYours": "You had one already. This is it.",
+  "abhaNowLinks": "New records can now link to it.",
+  "abhaConfirmDetails": "Confirm your details",
+  "abhaSeeCard": "View ABHA card",
+  "abhaGoToHub": "Go to ABHA",
+  "abhaMore": "More",
+  "abhaMobile": "Mobile",
+  "abhaMobileSay": "Mobile {number}, change it",
+  "@abhaMobileSay": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaMobileEnds": "Mobile ending in {last}, change it",
+  "@abhaMobileEnds": {
+    "placeholders": {
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaLinkNew": "Link new records",
+  "abhaLinkNewSub": "Sharing needs consent",
+  "abhaLinkNewSay": "Link new records automatically, from linked hospitals and labs only",
+  "abhaLinkNewWhy": "New records link by themselves from linked hospitals and labs only. Sharing one still needs your consent.",
+  "abhaBorn": "Born",
+  "abhaGenderName": "Gender",
+  "abhaState": "State",
+  "abhaChangeMobile": "Change your mobile",
+  "abhaChangeMobileWhy": "A code goes to the new number.",
+  "abhaNewMobile": "New mobile number",
+  "abhaMobileChanged": "Mobile changed",
+  "abhaSwitchAddress": "Switch ABHA address",
+  "abhaSwitch": "Switch",
+  "abhaSwitched": "ABHA address switched",
+  "abhaLeave": "Unlink or delete",
+  "abhaLeaveTitle": "Unlink or delete ABHA",
+  "abhaUnlinkHere": "Unlink from this app",
+  "abhaUnlinkHereSub": "You keep your ABHA",
+  "abhaDeactivate": "Deactivate ABHA",
+  "abhaDeactivateSub": "Hidden for a time. On the ABDM site",
+  "abhaDelete": "Delete ABHA",
+  "abhaDeleteSub": "Permanent. On the ABDM site",
+  "abhaKeep": "Keep it as it is",
+  "abhaUnlinkSure": "Unlink your ABHA from this app?",
+  "abhaUnlinkKeep": "You keep your ABHA",
+  "abhaUnlinkStops": "No new records come in",
+  "abhaUnlinkGoesOn": "Consents you gave go on",
+  "abhaUnlink": "Unlink",
+  "abhaUnlinked": "ABHA unlinked",
+  "abhaStateName": "{code, select, AN{Andaman and Nicobar Islands} AP{Andhra Pradesh} AR{Arunachal Pradesh} AS{Assam} BR{Bihar} CH{Chandigarh} CG{Chhattisgarh} DH{Dadra, Nagar Haveli, Daman and Diu} DL{Delhi} GA{Goa} GJ{Gujarat} HR{Haryana} HP{Himachal Pradesh} JK{Jammu and Kashmir} JH{Jharkhand} KA{Karnataka} KL{Kerala} LA{Ladakh} LD{Lakshadweep} MP{Madhya Pradesh} MH{Maharashtra} MN{Manipur} ML{Meghalaya} MZ{Mizoram} NL{Nagaland} OD{Odisha} PY{Puducherry} PB{Punjab} RJ{Rajasthan} SK{Sikkim} TN{Tamil Nadu} TS{Telangana} TR{Tripura} UP{Uttar Pradesh} UK{Uttarakhand} WB{West Bengal} CT{Chhattisgarh} OR{Odisha} TG{Telangana} UT{Uttarakhand} other{{code}}}",
+  "@abhaStateName": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentShow": "Show",
+  "abhaConsentRequests": "{n, plural, =0{Requests} other{Requests {n}}}",
+  "@abhaConsentRequests": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaConsentActive": "Active",
+  "abhaConsentHistory": "History",
+  "abhaConsentUntilYes": "They see nothing until you approve",
+  "abhaConsentTheySee": "They can see some records",
+  "abhaConsentNoRequests": "No requests waiting",
+  "abhaConsentSeeActive": "See who has access",
+  "abhaConsentNoOne": "No one has access",
+  "abhaConsentSeeRequests": "See requests",
+  "abhaConsentNoHistory": "Nothing here yet",
+  "abhaConsentHoursAgo": "{n, plural, =0{Just now} other{{n} h ago}}",
+  "@abhaConsentHoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaConsentEndsIn": "Ends in {time}",
+  "@abhaConsentEndsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentOver": "{outcome, select, denied{Denied} stopped{Stopped} other{Ended}}",
+  "@abhaConsentOver": {
+    "placeholders": {
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentPurpose": "Purpose",
+  "abhaConsentWho": "Who",
+  "abhaConsentRecords": "Records",
+  "abhaConsentLinkFirst": "Link your ABHA first",
+  "abhaConsentLink": "Open ABHA",
+  "abhaConsentRequest": "Consent request",
+  "abhaConsentShare": "{purpose, select, careManagement{Share for your ongoing care?} breakTheGlass{Share for emergency treatment?} publicHealth{Share for public health reporting?} healthcarePayment{Share for your insurance claim?} diseaseResearch{Share for medical research?} other{Share at your own request?}}",
+  "@abhaConsentShare": {
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentOnlyTicked": "Only what you tick is shared",
+  "abhaConsentViewOnly": "View only",
+  "abhaConsentSayDates": "Records dated {dates}. Change the dates",
+  "@abhaConsentSayDates": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentSayDays": "View only for {time}, then it ends by itself. Change how long",
+  "@abhaConsentSayDays": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentReportThis": "Report this",
+  "abhaConsentLater": "Decide later",
+  "abhaConsentDetails": "Details",
+  "abhaConsentAccess": "Access",
+  "abhaConsentNoDownload": "View only, no download",
+  "abhaConsentCheck": "Check",
+  "abhaConsentInRegister": "National Medical Register, last checked {day}",
+  "@abhaConsentInRegister": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentInFacilities": "ABDM Health Facility Registry, last checked {day}",
+  "@abhaConsentInFacilities": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentYourAddress": "Your ABHA address",
+  "abhaConsentRegistration": "Medical registration",
+  "abhaConsentFacilityId": "HFR facility ID",
+  "abhaConsentClaim": "Claim number",
+  "abhaConsentType": "Requester type",
+  "abhaConsentInformationUser": "Health Information User",
+  "abhaConsentManager": "Managed by",
+  "abhaConsentSeeRawRequest": "See the raw request",
+  "abhaConsentSeeRaw": "See the raw consent",
+  "abhaConsentDeny": "Deny",
+  "abhaConsentApproveFor": "Approve for {time}",
+  "@abhaConsentApproveFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentSending": "Sending…",
+  "abhaConsentRecallLater": "If you stop later, what was seen or saved can’t be taken back.",
+  "abhaConsentRecall": "What was seen or saved can’t be taken back.",
+  "abhaConsentPickOne": "To approve, pick at least one",
+  "abhaConsentGiven": "Consent given",
+  "abhaConsentReceipt": "Receipt",
+  "abhaConsentDenied": "Denied. Nothing was shared",
+  "abhaConsentOffline": "You are offline. Nothing was changed",
+  "abhaConsentUnsure": "No answer came. It may have gone through",
+  "abhaConsentNotDone": "That did not work. Nothing was changed",
+  "abhaConsentRequestGone": "This request is no longer available",
+  "abhaConsentSeeAll": "See your consents",
+  "abhaConsentWhichDates": "Records from when?",
+  "abhaConsentAsked": "They asked for {what}.",
+  "@abhaConsentAsked": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentAskedTime": "They asked for {time}. It ends by itself.",
+  "@abhaConsentAskedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentFrom": "From",
+  "abhaConsentTo": "To",
+  "abhaConsentDone": "Done",
+  "abhaConsentHowLong": "Access for how long?",
+  "abhaConsentUntil": "Until {day}",
+  "@abhaConsentUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentOpened": "{n, plural, =1{Opened once, {day}} other{Opened {n} times, last {day}}}",
+  "@abhaConsentOpened": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentNotOpened": "Not opened yet",
+  "abhaConsentOpenedSome": "Records opened",
+  "abhaConsentYouGave": "You gave consent",
+  "abhaConsentId": "Consent ID",
+  "abhaConsentEnds": "Ends",
+  "abhaConsentSignature": "Signature",
+  "abhaConsentSigned": "Signed, HIE-CM",
+  "abhaConsentUnsigned": "Not signed yet",
+  "abhaConsentStop": "Stop sharing",
+  "abhaConsentStopping": "Stopping…",
+  "abhaConsentStopSure": "Stop sharing?",
+  "abhaConsentStopsNow": "This consent ends at once.",
+  "abhaConsentKeep": "Keep sharing",
+  "abhaConsentStopYes": "Stop",
+  "abhaConsentSayCloses": "The way to {who} closes",
+  "@abhaConsentSayCloses": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentStopped": "Sharing stopped",
+  "abhaConsentStopOffline": "You are offline. Sharing was not stopped",
+  "abhaConsentStopUnsure": "No answer came. Sharing may still be on",
+  "abhaConsentStopFailed": "That did not work. Sharing goes on",
+  "abhaConsentInactive": "This consent is no longer active",
+  "abhaConsentReportRequest": "Report this request",
+  "abhaConsentReportMisuse": "Report misuse",
+  "abhaConsentReportOpen": "We look into it. Nothing is shared until you approve.",
+  "abhaConsentReportRuns": "We look into it. Sharing goes on until you stop it.",
+  "abhaConsentReportWhat": "What looks wrong?",
+  "abhaConsentReportHelp": "You can leave this empty",
+  "abhaConsentReportSend": "Send report",
+  "abhaConsentReported": "Reported. Your number is {reference}",
+  "@abhaConsentReported": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentReportChat": "Chat with us",
+  "abhaConsentReportOffline": "You are offline. The report was not sent",
+  "abhaConsentReportUnsure": "No answer came. The report may have been sent",
+  "abhaConsentReportFailed": "That did not work. The report was not sent",
+  "abhaEmergencyTitle": "Emergency access",
+  "abhaEmergencyClosed": "Closed",
+  "abhaEmergencyClosedSub": "No doctor or hospital can ask for your records in an emergency.",
+  "abhaEmergencyOpen": "Open on request",
+  "abhaEmergencyOpenSub": "Nothing is shared until a verified doctor or hospital asks.",
+  "abhaEmergencyAllow": "Allow emergency requests",
+  "abhaEmergencyLength": "{length, select, oneDay{24 hours} sevenDays{7 days} other{Pick a date}}",
+  "@abhaEmergencyLength": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaEmergencyLasts": "Each lasts {time}",
+  "@abhaEmergencyLasts": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaEmergencyUntil": "Until {when}",
+  "@abhaEmergencyUntil": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaEmergencyCanRead": "They can read only",
+  "abhaEmergencyIfAllowed": "If allowed, they can read only",
+  "abhaEmergencyNotThese": "No reports or prescriptions",
+  "abhaEmergencyTold": "You are always told, and it is logged.",
+  "abhaEmergencyAlwaysTold": "You are always told.",
+  "abhaEmergencyChanges": "Changes",
+  "abhaEmergencyNoChanges": "No changes yet",
+  "abhaEmergencyChange": "{change, select, turnedOn{Turned on} turnedOff{Turned off} other{Ended by itself}}",
+  "@abhaEmergencyChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaEmergencySayHistory": "Consent history",
+  "abhaEmergencyAsk": "Turn on emergency access?",
+  "abhaEmergencyEach": "Each request lasts",
+  "abhaEmergencyEnds": "Ends",
+  "abhaEmergencyPick": "Pick a date and a time",
+  "abhaEmergencyWhichDay": "Which day?",
+  "abhaEmergencyWhichTime": "What time?",
+  "abhaEmergencyFuture": "Choose a time in the future.",
+  "abhaEmergencyUnlock": "Unlock phone and turn on",
+  "abhaEmergencyTurningOn": "Turning on…",
+  "abhaEmergencyLeave": "Leave it off",
+  "abhaEmergencyLocked": "Your phone was not unlocked. Emergency access stays off.",
+  "abhaEmergencyOffline": "You are offline. Emergency access stays off.",
+  "abhaEmergencyUnsure": "No answer came. It may be on, so check the switch.",
+  "abhaEmergencyFailed": "That did not work. Emergency access stays off.",
+  "abhaEmergencyIsOn": "Emergency access is on",
+  "abhaEmergencyIsOff": "Emergency access is off",
+  "abhaEmergencyStillOnOffline": "You are offline. Emergency access is still on",
+  "abhaEmergencyMaybeOn": "No answer came. Emergency access may still be on",
+  "abhaEmergencyStillOn": "That did not work. Emergency access is still on",
+  "abhaLinkedRecordsRefresh": "Refresh records",
+  "abhaLinkedRecordsFetching": "Fetching from ABDM…",
+  "abhaLinkedRecordsNew": "New this week",
+  "abhaLinkedRecordsEarlier": "Earlier",
+  "abhaLinkedRecordsAll": "All records",
+  "abhaLinkedRecordsVisit": "Visit",
+  "abhaLinkedRecordsFrom": "Where these come from",
+  "abhaLinkedRecordsFromSub": "Fetched over ABDM. The hospital or lab keeps the original.",
+  "abhaLinkedRecordsLink": "Link a hospital or lab",
+  "abhaLinkedRecordsNone": "No records yet",
+  "abhaLinkedRecordsNoneSub": "Link a hospital or lab to bring them here.",
+  "abhaLinkedRecordsDone": "Your records are up to date",
+  "abhaLinkedRecordsOffline": "You are offline. Your saved records are here",
+  "abhaLinkedRecordsAbdm": "ABDM did not answer. Try again later",
+  "abhaLinkedRecordsFacility": "A hospital or lab did not answer. Try again later",
+  "abhaLinkedRecordsNotLinked": "Link a hospital or lab first",
+  "briefTitle": "Morning brief",
+  "briefGoodMorning": "Good morning",
+  "briefSlept": "slept",
+  "briefSaySlept": "You slept {time}. No goal set",
+  "@briefSaySlept": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "briefSaySleptOf": "You slept {time}, your goal is {goal}",
+  "@briefSaySleptOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "briefMore": "{n} more",
+  "@briefMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefMedicines": "{n} medicines",
+  "@briefMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefNotMarked": "Not marked",
+  "briefMessages": "{n} new messages",
+  "@briefMessages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefDaysLate": "{n, plural, =1{1 day late} other{{n} days late}}",
+  "@briefDaysLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefMonthsLate": "{n, plural, =1{1 month late} other{{n} months late}}",
+  "@briefMonthsLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefStudy": "1 new study",
+  "briefNothing": "Nothing due this morning",
+  "briefCut": "Medicines and messages missing",
+  "briefQuestions": "{n, plural, =1{1 quick question} other{{n} quick questions}}",
+  "@briefQuestions": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefChange": "Change my answers",
+  "briefAskTitle": "Quick questions",
+  "briefQuestionOf": "Question {n} of {all}",
+  "@briefQuestionOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "briefAsk": "{id, select, sleepSaid{How did you sleep?} energy{How is your energy?} mood{How is your mood?} stress{Do you feel stressed?} appetite{How is your appetite?} pain{Any pain?} dizzy{Any dizziness?} headache{Any headache?} other{How are you?}}",
+  "@briefAsk": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "briefNext": "Next",
+  "briefSave": "Save",
+  "briefSkip": "Skip",
+  "briefSaved": "Answers saved on this phone",
+  "briefNoneSaved": "No answer saved",
+  "briefNoQuestions": "No questions chosen",
+  "briefPlan": "What to track",
+  "briefToMeasure": "{n} to measure",
+  "@briefToMeasure": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "doctorsTitle": "Find a doctor",
   "doctorsYourVisits": "Your appointments",
   "doctorsSearch": "Doctor or condition",
@@ -174,6 +872,7 @@
   "doctorsNoMatchWhy": "Try a higher fee or fewer filters.",
   "doctorsClearFilters": "Clear filters",
   "doctorsLastResults": "Not loaded. Your last results, without the new filters",
+  "doctorsFinding": "Finding doctors…",
   "doctorsMore": "Show more",
   "doctorsNoHome": "Where do you live?",
   "doctorsNoHomeWhy": "Add your home address to see who is near.",
@@ -204,6 +903,8 @@
     }
   },
   "doctorsAny": "Any",
+  "doctorsAvailableToday": "Available today",
+  "doctorsToday": "Today",
   "doctorsVerifiedOnly": "Verified only",
   "doctorsSayVerifiedOnly": "Verified only, found in the register of their council",
   "doctorsMoreFilters": "More filters",
@@ -255,6 +956,7 @@
       }
     }
   },
+  "doctorsSearchMore": "doctor specialist problem disease",
   "doctorsMostBooked": "Most booked",
   "doctorsOthers": "All others",
   "doctorsNotDoctor": "Not a doctor",
@@ -262,6 +964,14 @@
   "doctorsNoSpeciality": "No speciality matches",
   "doctorsNoSpecialityWhy": "Try a part of the body, such as skin.",
   "doctorsSearchAll": "Search all doctors",
+  "doctorsAvailableCount": "{n} available today",
+  "@doctorsAvailableCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "doctorsNoneToday": "No one is available today",
   "doctorsNoneTodayWhy": "You can still book a time later.",
   "doctorsShowAll": "Show all {n}",
@@ -329,6 +1039,7 @@
     }
   },
   "doctorsMain": "Main doctor",
+  "doctorsMainNow": "Your main doctor now",
   "doctorsMainWhy": "For referrals and shared records.",
   "doctorsMainSearch": "Name or speciality",
   "doctorsPickFirst": "Pick a doctor first",
@@ -354,6 +1065,14 @@
   "@doctorsReplyBy": {
     "placeholders": {
       "when": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsReplyTomorrow": "Aims to reply tomorrow, {time}",
+  "@doctorsReplyTomorrow": {
+    "placeholders": {
+      "time": {
         "type": "String"
       }
     }
@@ -1236,6 +1955,279 @@
       }
     }
   },
+  "familyTitle": "Family and sharing",
+  "familySharedWithYou": "Shared with you",
+  "familyNomineeFor": "You are nominee for",
+  "familyNomineeCan": "As nominee, you can let a verified hospital read their records in an emergency. You never see them.",
+  "familyNobody": "Nothing shared with you",
+  "familyNobodyWhy": "Records from your family show here once they share them.",
+  "familyLookUntil": "View only, until {day}",
+  "@familyLookUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNoRequest": "No active request",
+  "familyConsentOver": "Consent ended",
+  "familyLeft": "{number} {unit} left",
+  "@familyLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "familyUnitLeft": "{unit} left",
+  "@familyUnitLeft": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "familyDays": "{n, plural, =1{day} other{days}}",
+  "@familyDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "familyHours": "{n, plural, =1{hour} other{hours}}",
+  "@familyHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "familyMinutes": "{n, plural, =1{minute} other{minutes}}",
+  "@familyMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "familySayRole": "{name}, emergency consent, {state}",
+  "@familySayRole": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNamedYou": "{name} named you as nominee",
+  "@familyNamedYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familySayWouldGo": "{name}’s records would go to a verified hospital, never to you",
+  "@familySayWouldGo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOnlyIf": "Only if {name} can’t answer in a serious emergency",
+  "@familyOnlyIf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYouApprove": "You approve the hospital that treats them",
+  "familyNeverSee": "You never get or see the records",
+  "familyYou": "You",
+  "familySayShares": "{name} lets you look at their records, nothing more",
+  "@familySayShares": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLookOnly": "View only",
+  "familyCanEnd": "{name} can end this any time",
+  "@familyCanEnd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyUntil": "Until {day}",
+  "@familyUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familySayLeft": "{number} {unit} left. Ends {when}",
+  "@familySayLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familyRecords": "Health records",
+  "familyMedicineList": "Medicine list",
+  "familyMedicines": "Medicines",
+  "familyDetails": "Details",
+  "familySharedBy": "Shared by",
+  "familyIncludes": "Includes",
+  "familyStarted": "Started",
+  "familyEnds": "Ends",
+  "familyEnded": "Ended",
+  "familyView": "View {name}’s records",
+  "@familyView": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyBack": "Back to your profile",
+  "familyShareEnded": "Sharing has ended",
+  "familyShareEndedWhy": "You can’t see these records any more.",
+  "familyRecordsOf": "{name}’s records",
+  "@familyRecordsOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyCopyUntil": "A copy, view only, until {day}",
+  "@familyCopyUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNothingYet": "Nothing in it yet",
+  "familyKind": "{kind, select, opConsultation{doctor’s notes} diagnosticReport{test reports} prescription{prescriptions and medicines} dischargeSummary{discharge summaries} immunization{vaccines} invoice{bills} wellness{readings} healthDocument{other papers} other{{kind}}}",
+  "@familyKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "familyConsent": "Emergency consent",
+  "familyEndsItself": "Ends by itself {when}",
+  "@familyEndsItself": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familySayGoesTo": "{name}’s records go to {hospital}, not to you",
+  "@familySayGoesTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "hospital": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNotYou": "The hospital sees them, not you",
+  "familyAsNominee": "You approved it as {name}’s nominee",
+  "@familyAsNominee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyConsentEnded": "Emergency consent has ended",
+  "familyConsentEndedWhy": "Ended {when}. Only the hospital had access, never you.",
+  "@familyConsentEndedWhy": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familyChecked": "Verified hospital",
+  "familyNotChecked": "Hospital not verified",
+  "familyPurpose": "{purpose, select, emergencyCare{Emergency care} other{{purpose}}}",
+  "@familyPurpose": {
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOpened": "{n, plural, =0{Not opened yet} =1{Opened once} other{Opened {n} times}}",
+  "@familyOpened": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "familyApproved": "What you approved",
+  "familyPatient": "Patient",
+  "familyApprovedBy": "Approved by",
+  "familyYouNominee": "You, as nominee",
+  "familyGoesTo": "Goes to",
+  "familyAskedBy": "Asked by",
+  "familyFor": "For",
+  "familyFact": "{fact, select, bloodGroup{blood group} allergies{allergies} currentMedicines{current medicines} activeConditions{conditions} emergencySummary{emergency summary} other{{fact}}}",
+  "@familyFact": {
+    "placeholders": {
+      "fact": {
+        "type": "String"
+      }
+    }
+  },
+  "familyRecordsFrom": "Records from",
+  "familyDates": "{from} to {to}",
+  "@familyDates": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOpenedName": "Opened",
+  "familyOpenedTimes": "{n, plural, =0{Not yet} =1{Once} other{{n} times}}, counted by the hospital",
+  "@familyOpenedTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "helpTitle": "Help",
   "helpSearch": "Search questions",
   "helpTopicName": "{topic, select, sos{Emergencies} records{Records} visits{Visits} other{Account}}",
@@ -1247,6 +2239,7 @@
     }
   },
   "helpEmergency": "In an emergency, call 112. A request is not help until a service answers.",
+  "helpNotYet": "A request is not help until a service answers.",
   "helpCall112": "Call 112",
   "helpNone": "No answers here yet",
   "helpNoneWhy": "Chat with us instead.",
@@ -1289,6 +2282,7 @@
     }
   },
   "helpHelloAny": "Hi.",
+  "helpHow": "How can we help?",
   "helpAbout": "{topic, select, sos{Is this about an SOS?} records{Is this about your records?} visit{Is this about your visit?} payment{Is this about your payment?} order{Is this about your order?} recordAccess{Is this about who opened your records?} consentRequest{Is this about a consent request?} other{What happened?}}",
   "@helpAbout": {
     "placeholders": {
@@ -1319,6 +2313,7 @@
   "helpSend": "Send",
   "helpSending": "Sending…",
   "helpAttach": "Attach a file",
+  "helpNotConfirmed": "Not confirmed as sent",
   "helpTooLong": "That is too long. Send it in parts.",
   "homeMorning": "Good morning",
   "homeAfternoon": "Good afternoon",
@@ -1386,7 +2381,7 @@
       }
     }
   },
-  "homeTakenOf": "{taken} of {all} taken",
+  "homeTakenOf": "{taken} of {all} doses taken",
   "@homeTakenOf": {
     "placeholders": {
       "taken": {
@@ -1400,7 +2395,6 @@
   "homeNoAmount": "No dose recorded, ask your prescriber",
   "homeNoDoses": "Your medicines will show here",
   "homeAddMedicine": "Add a medicine",
-  "homeMyHealth": "My health",
   "homeAllMedicines": "All medicines",
   "homeDoseTaken": "Taken {time}",
   "@homeDoseTaken": {
@@ -1431,49 +2425,10 @@
   "homeNoNews": "Nothing new",
   "homeNew": "New",
   "homeEarlier": "Earlier",
-  "homeNewsResult": "{name} is in",
-  "@homeNewsResult": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "homeNewsVisit": "Visit confirmed",
-  "homeNewsAsked": "{who} asks for records",
-  "@homeNewsAsked": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "homeNewsSeen": "Seen by {who}",
-  "@homeNewsSeen": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "homeNewsSynced": "Records are up to date",
-  "homeNewsEmergency": "Emergency access used",
-  "homeNewsBody": "{part} changed",
-  "@homeNewsBody": {
-    "placeholders": {
-      "part": {
-        "type": "String"
-      }
-    }
-  },
-  "homeNewsCopy": "Your data copy is ready",
-  "homeNewsLow": "{medicine}, {amount} left",
+  "homeNewsLow": "{medicine} running low",
   "@homeNewsLow": {
     "placeholders": {
       "medicine": {
-        "type": "String"
-      },
-      "amount": {
         "type": "String"
       }
     }
@@ -1488,7 +2443,7 @@
   },
   "homeActivity": "Activity",
   "homeNoActivity": "Nothing happened yet",
-  "homeWhoSaw": "Who saw my records",
+  "homeWhoSaw": "Who saw your records",
   "homeEventAdded": "{name} added",
   "@homeEventAdded": {
     "placeholders": {
@@ -1572,6 +2527,35 @@
     "placeholders": {
       "n": {
         "type": "int"
+      }
+    }
+  },
+  "homeHealth": "Your health",
+  "homeDoseLateAt": "{strength}, late, {time}",
+  "@homeDoseLateAt": {
+    "placeholders": {
+      "strength": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLeft": "{amount} left",
+  "@homeLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBrief": "Morning brief",
+  "homeEventVisitOn": "Visit on {day} confirmed",
+  "@homeEventVisitOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
       }
     }
   },
@@ -2029,6 +3013,14 @@
     }
   },
   "medicinesAlert": "Refill alert",
+  "medicinesAt": "At {amount}",
+  "@medicinesAt": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "medicinesSayAlert": "Refill alert at {amount} left",
   "@medicinesSayAlert": {
     "placeholders": {
@@ -2081,6 +3073,7 @@
   },
   "medicinesDoseLast": "Dose saved. That was the last one",
   "medicinesDoseCount": "Dose saved. Now correct your count",
+  "medicinesUndo": "Undo",
   "medicinesCorrect": "Correct the count",
   "medicinesEdit": "Edit",
   "medicinesFinish": "Mark as finished",
@@ -2201,6 +3194,7 @@
   },
   "medicinesNoReminders": "No reminders yet",
   "medicinesAddTime": "Add a time",
+  "medicinesAllReminders": "All reminders",
   "medicinesReminder": "Reminder",
   "medicinesSayReminder": "{name} reminder",
   "@medicinesSayReminder": {
@@ -2640,6 +3634,7 @@
   "pharmacySignRx": "Prescription goes along",
   "pharmacySignPack": "One pack each",
   "pharmacySignCheck": "Pharmacist checks",
+  "pharmacyMore": "Order more medicines",
   "pharmacyNotDue": "Not due yet",
   "pharmacyDone": "Done",
   "pharmacyWhichRx": "Which need a prescription",
@@ -3087,9 +4082,937 @@
   "pharmacyNoOrders": "No orders yet",
   "pharmacyNoOrdersWhy": "Your refills will show up here.",
   "pharmacyOrderMore": "Order refills",
+  "privacyArtefactBack": "Go back",
+  "privacyArtefactLogged": "Every view logged",
+  "privacyArtefactStop": "Stop any time",
+  "privacyArtefactSigned": "Signed",
+  "privacyArtefactUnsigned": "Not signed yet",
+  "privacyArtefactDevelopers": "For developers",
+  "privacyArtefactRaw": "Raw record",
+  "privacyArtefactFrom": "FHIR R4, from the ABDM consent manager",
+  "privacyArtefactCopy": "Copy",
+  "privacyArtefactDownload": "Download",
+  "privacyArtefactCopied": "Raw record copied",
+  "privacyArtefactNotCopied": "Could not copy. Select the text instead",
+  "privacyArtefactVerify": "Verify it with the HIE-CM public key.",
+  "privacyArtefactNoSignature": "Unsigned. The signature is added when you approve.",
+  "privacyKind": "{kind, select, opConsultation{Visits} diagnosticReport{Tests} prescription{Medicines} dischargeSummary{Hospital stays} immunization{Vaccines} invoice{Bills} wellness{Wellness} healthDocument{Papers} other{{kind}}}",
+  "@privacyKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLeft": "{unit, select, hour{{n, plural, =0{Ends soon} =1{1 hour left} other{{n} hours left}}} day{{n, plural, =1{1 day left} other{{n} days left}}} other{{n, plural, =1{1 month left} other{{n} months left}}}}",
+  "@privacyLeft": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyEnds": "Ends {day}",
+  "@privacyEnds": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyWhoSaw": "Who saw your records",
+  "privacyRights": "Your data rights",
+  "privacyComplain": "Make a complaint",
+  "privacyNotNow": "Not now",
+  "privacyTitle": "Privacy",
+  "privacyCanSee": "Can see your records",
+  "privacyAll": "All",
+  "privacySayAll": "All who can see your records",
+  "privacySayViewer": "{name} can see some of your records, {left}",
+  "@privacySayViewer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNobody": "Nobody can open your records",
+  "privacyYourData": "Your data",
+  "privacyYourRights": "Your rights",
+  "privacySayYourRights": "Your rights: see, correct, erase, complain",
+  "privacyExport": "Export",
+  "privacySayExport": "Export all data, as PDF and FHIR",
+  "privacyStopAll": "Stop all sharing",
+  "privacyStopAllAsk": "Stop all sharing?",
+  "privacyStopAllStays": "Emergency access stays as you set it.",
+  "privacyStopAllEnds": "Every share, consent and assistant ends now",
+  "privacyStopAllSeen": "What was seen or saved stays",
+  "privacyStopAllNext": "Next visits may ask again",
+  "privacyStopAllDo": "Stop all",
+  "privacyStopAllDone": "All shares and consents ended",
+  "privacyStopAllNone": "Nothing was shared",
+  "privacyReceipt": "Receipt",
+  "privacyUnsure": "No answer came. Check it, then try again",
+  "privacyStopShareAsk": "Stop sharing with {name}?",
+  "@privacyStopShareAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyStopShareWhat": "{kinds}. Ends {day}.",
+  "@privacyStopShareWhat": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyStopShare": "Stop sharing",
+  "privacyStopShareDone": "{name} can no longer open them",
+  "@privacyStopShareDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySettings": "Settings",
+  "privacyAssistants": "AI assistants",
+  "privacyAssistantsOn": "{n, plural, =0{None} other{{n} on}}",
+  "@privacyAssistantsOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacySwitch": "{which, select, lock{Face or fingerprint lock} location{Location in SOS} usage{Usage data} other{Anonymous research}}",
+  "@privacySwitch": {
+    "placeholders": {
+      "which": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySwitchMeans": "{which, select, lock{Needed to open the app.} location{Sent only during an active SOS. Without it, say where you are.} usage{Counts how the app is used. Never holds health data.} other{Trends without your identity. Kept up to 24 months, deleted within 30 days of leaving.}}",
+  "@privacySwitchMeans": {
+    "placeholders": {
+      "which": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyDetails": "Details",
+  "privacyServers": "Scan, sync, share and export run on our servers, for that task only.",
+  "privacyResearchAsk": "Join anonymous research?",
+  "privacyResearchSub": "Only trends, with your identity removed.",
+  "privacyResearchNames": "No name, contacts or documents",
+  "privacyResearchKept": "Kept up to 24 months",
+  "privacyResearchGone": "Deleted within 30 days of leaving",
+  "privacyResearchJoin": "Join",
+  "privacySignOutOthers": "Sign out other devices",
+  "privacySignOutAsk": "Sign out other devices?",
+  "privacySignOutStays": "This phone stays signed in.",
+  "privacySignOutLast": "Last used {day}",
+  "@privacySignOutLast": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySignOutNone": "No other device is signed in",
+  "privacySignOutDo": "Sign out",
+  "privacySignOutDone": "Signed out of all other devices",
+  "privacyDelete": "Delete account",
+  "privacyDeleteAlso": "Also ends the use of your health data",
+  "privacyLogNone": "Nobody has opened your records",
+  "privacyLogYou": "You",
+  "privacyLogExported": "Exported a copy",
+  "privacyLogEmergency": "Emergency access",
+  "privacyLogReported": "{what}, reported",
+  "@privacyLogReported": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLogUnknown": "Someone you don’t know? Tap to report.",
+  "privacyLogManage": "Manage consents",
+  "privacyLogAllowedBy": "Allowed by",
+  "privacyLogBasis": "{basis, select, consent{Your consent} emergency{Emergency access} other{You}}",
+  "@privacyLogBasis": {
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLogAccessNow": "Access",
+  "privacyLogEndedOn": "Ended {day}",
+  "@privacyLogEndedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLogEndedEarly": "Ended early",
+  "privacyLogGlass": "Also called Break the Glass.",
+  "privacyLogReportWhy": "Don’t know them? Report it, we look into it.",
+  "privacyLogReportedOn": "You reported this {day}. We look into it.",
+  "@privacyLogReportedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLogStillOpen": "Reporting does not end their access.",
+  "privacyLogNotYou": "Was this not you? Tell us.",
+  "privacyLogReport": "Report this",
+  "privacyLogReportDone": "Reported. We look into it",
+  "privacyLogAccess": "See their access",
+  "privacyLogWrite": "Write to us",
+  "privacyRules": "Laws and rules we design for",
+  "privacyRulesNot": "The list we work to, not a certificate",
+  "privacyRuleTopic": "{topic, select, privacy{Privacy} records{Records} care{Care} other{Security}}",
+  "@privacyRuleTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleName": "{rule, select, dpdp{DPDP Act 2023} gdpr{GDPR} hipaa{HIPAA} abdm{ABDM} fhir{HL7 FHIR R4} telemedicine{Telemedicine} pharmacy{Pharmacy rules} consumer{Consumer rules} nhcx{NHCX} cert{IT Act and CERT-In} iso{ISO 27001:2022} soc{SOC 2 Type II} other{WCAG 2.1 AA}}",
+  "@privacyRuleName": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleFull": "{rule, select, dpdp{Digital Personal Data Protection Act} gdpr{General Data Protection Regulation} hipaa{Health Insurance Portability and Accountability Act} abdm{Ayushman Bharat Digital Mission} fhir{Fast Healthcare Interoperability Resources} telemedicine{Telemedicine Practice Guidelines, India} pharmacy{Drugs and Cosmetics Act, Schedules H and H1} consumer{Consumer Protection (E-Commerce) Rules, 2020} nhcx{National Health Claims Exchange} cert{Information Technology Act, 2000, and CERT-In Directions, 2022} iso{Information security management} soc{Service Organization Controls} other{Web Content Accessibility Guidelines, and India’s IS 17802}}",
+  "@privacyRuleFull": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleSay": "{rule, select, dpdp{India} gdpr{European Union} hipaa{United States} abdm{India’s record network} fhir{Shared file format} telemedicine{Online visits} pharmacy{Selling medicines} consumer{Prices and refunds} nhcx{Insurance claims} cert{Cyber attacks} iso{Managing security} soc{Security audit} other{Usable by everyone}}",
+  "@privacyRuleSay": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleWhat": "{rule, select, dpdp{India’s data protection law.} gdpr{It covers people in the EU.} hipaa{For care partners in the US: doctors, insurers and those who work for them.} abdm{It links your records to one ABHA number. They are shared only with your consent.} fhir{The common format for health records. ABDM uses it too.} telemedicine{India’s rules for seeing a doctor online.} pharmacy{Who may sell medicines, and which need a prescription.} consumer{India’s rules for anyone who sells online.} nhcx{India’s shared system for sending claims to insurers.} cert{India’s law on keeping digital data safe.} iso{An international standard for security in a company.} soc{How an outside auditor tests a service.} other{Apps that people with disabilities can use.}}",
+  "@privacyRuleWhat": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleAsks": "{rule, select, dpdp{A plain notice first\nWithdrawing as easy as agreeing\nWays to see, correct and erase\nSomeone you name to act for you\nLeaks told to you and the Data Protection Board\nA parent’s verified consent under 18} gdpr{A copy of your data to take with you\nYour data erased when you ask\nSomeone to reach about your data} hipaa{Health data kept safe, stored or sent\nAccess only for those who need it\nA log of who opened what\nA signed agreement with partners} abdm{ABHA created, linked and checked\nEach record linked to its visit\nRecords fetched only with consent} fhir{Records other systems can read\nA copy you can take elsewhere} telemedicine{A registered doctor, with name, degree and number\nYour age and identity checked first\nYour consent before any recording\nNo Schedule X or narcotic drugs\nAdvice from a doctor, never from AI} pharmacy{Sale only by licensed pharmacies\nA pharmacist’s check on every order\nA prescription for Schedule H and H1\nGenerics only from licensed makers} consumer{Full price with taxes before you pay\nThe seller’s name and refund terms\nComplaints confirmed in 48 hours\nComplaints settled within a month} nhcx{Claims sent in one standard form\nCashless approval without paper\nClaim status from the insurer} cert{Attacks reported within 6 hours\nLogs kept in India for 180 days\nA yearly security audit from outside} iso{Risks that are known and planned for\nChanges made in a controlled way\nChecks on suppliers and cloud services\nYearly audits from outside} soc{Controls that keep it secure, running and private\nA test over months, not on one day} other{Enough contrast to read every word\nNames for screen readers to speak\nText that can grow and still fit}}",
+  "@privacyRuleAsks": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleDo": "{rule, select, dpdp{Use your data rights} gdpr{Open privacy} abdm{Open ABHA} fhir{Export your data} telemedicine{Find a doctor} pharmacy{Open pharmacy} consumer{Make a complaint} other{See your claims}}",
+  "@privacyRuleDo": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleAsksFor": "It asks for",
+  "privacyRuleNoProof": "Not a certificate.",
+  "privacyRuleConsent": "See a consent record",
+  "privacyYouCan": "What you can do",
+  "privacyNoticeTitle": "Privacy and terms",
+  "privacyNoticeWhich": "Which text",
+  "privacyNoticeTerms": "Terms",
+  "privacyNoticeNever": "Never sold. No ads.",
+  "privacyNoticePart": "{part, select, what{What we collect} who{Who receives it} other{How long we keep it}}",
+  "@privacyNoticePart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeWord": "{data, select, identity{Identity} health{Health} abha{ABHA} visits{Visits} orders{Orders} payments{Payments} location{Location} other{Device}}",
+  "@privacyNoticeWord": {
+    "placeholders": {
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeName": "{data, select, identity{Identity and contact} health{Health records} abha{ABHA details} visits{Consultations} orders{Medicine orders} payments{Payments and insurance} location{Location} other{Device and security logs}}",
+  "@privacyNoticeName": {
+    "placeholders": {
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeWhy": "{data, select, identity{Create your account and reach you} health{Store them and show only who you choose} abha{Fetch records over ABDM, with consent} visits{Run online visits. Recording needs a separate consent.} orders{Shared with the pharmacy you pick} payments{Take payment and file claims} location{Only during SOS or a nearby search} other{Keep your account secure. Kept 1 year.}}",
+  "@privacyNoticeWhy": {
+    "placeholders": {
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeItems": "{data, select, identity{Name, date of birth, sex, mobile, email, address} health{Reports, prescriptions, allergies and conditions you add or link. Readings only if you share them.} abha{ABHA number and address, linked hospitals and labs, consent records} visits{Bookings, chat, consultation notes, e-prescriptions} orders{Prescriptions, items, delivery address} payments{Payment references, never card or UPI PINs. Policy details, claims.} location{Your position while an SOS is active or you search nearby} other{Device model, app version, IP address, access logs}}",
+  "@privacyNoticeItems": {
+    "placeholders": {
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeTo": "{who, select, care{Doctors, pharmacies, insurer} abdm{Hospitals and labs} contacts{Emergency contacts} assistants{AI assistants} other{Processors}}",
+  "@privacyNoticeTo": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeToWhen": "{who, select, care{Only what the task needs} abdm{Only under your ABDM consent} contacts{During an SOS you start} assistants{Only what you pick, for 7 days} other{Cloud, SMS and payments, for us}}",
+  "@privacyNoticeToWhen": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeKept": "{what, select, vault{Your records} visits{Consultations} invoices{Invoices} other{Security logs}}",
+  "@privacyNoticeKept": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeKeptFor": "{what, select, vault{Until you delete them} visits{3 years} invoices{As tax law requires} other{1 year}}",
+  "@privacyNoticeKeptFor": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeChoices": "Your choices",
+  "privacyNoticeWithdraw": "Withdraw a consent",
+  "privacyNoticeAgain": "We ask again before any new use.",
+  "privacyNoticeVersion": "Notice {version}, DPDP Act, 2023",
+  "@privacyNoticeVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeSayVersion": "Read the full notice, version {version}, DPDP Act, 2023",
+  "@privacyNoticeSayVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTermsNoSos": "Not an emergency service",
+  "privacyTermsName": "{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} scores{Scores are not a diagnosis} fees{Fees show before you pay} other{18 or older}}",
+  "@privacyTermsName": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTermsSay": "{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} scores{They are wellness insights.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}",
+  "@privacyTermsSay": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTermsLaw": "Governed by the laws of India",
+  "privacyTermsFull": "Read the full terms",
+  "privacyRightsFree": "Free. It never affects your care.",
+  "privacyRightsComing": "On its way by",
+  "privacyRightsReady": "Ready",
+  "privacyRequestKind": "{kind, select, summary{Data summary} download{Data export} other{Correction}}",
+  "@privacyRequestKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRequestRef": "Ref {reference}",
+  "@privacyRequestRef": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRequestSay": "{kind}, due by {day}, reference {reference}",
+  "@privacyRequestSay": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRequestFiles": "Tap a file to open it.",
+  "privacyRequestAnswered": "Answered",
+  "privacySee": "See",
+  "privacySeeWhat": "Your data",
+  "privacySaySee": "See your data: what we hold and who receives it",
+  "privacyDownload": "Download",
+  "privacyDownloadIn": "In 2 days",
+  "privacySayDownload": "Download my data, in 2 days, as PDF and FHIR R4",
+  "privacyCorrect": "Correct",
+  "privacyCorrectWhat": "Your details",
+  "privacyWithdraw": "Withdraw",
+  "privacyWithdrawWhat": "A consent",
+  "privacyNominee": "Nominee",
+  "privacyNomineeNone": "Not chosen",
+  "privacySayNominee": "Nominee: {name}. Acts only if you die or can’t",
+  "@privacySayNominee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyErase": "Erase",
+  "privacyEraseWhat": "For good",
+  "privacySayErase": "Erase my data, for good. Closes your account",
+  "privacyNotice": "Privacy notice",
+  "privacyAnswerIn": "Answer within {n} days",
+  "@privacyAnswerIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyHeldTitle": "What we hold about you",
+  "privacyHeldRecords": "records",
+  "privacyHeldMedicines": "medicines",
+  "privacyHeldConsents": "ABHA consents",
+  "privacyHeldProfile": "Profile",
+  "privacyHeldFact": "{fact, select, name{Name} birthDate{Date of birth} sex{Sex} mobile{Mobile} email{Email} other{Address}}",
+  "@privacyHeldFact": {
+    "placeholders": {
+      "fact": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyHeldAbha": "{n, plural, =1{1 hospital or lab linked} other{{n} hospitals and labs linked}}",
+  "@privacyHeldAbha": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyHeldNoAbha": "Not linked",
+  "privacyHeldShared": "Shared with",
+  "privacyHeldNobody": "Nobody now",
+  "privacyHeldProcessors": "Processors",
+  "privacyHeldPhone": "Readings and doses stay on this phone, unless you share them.",
+  "privacyHeldCopy": "Send me the full copy",
+  "privacyNomineeTitle": "Choose a nominee",
+  "privacyNomineeWhat": "Uses your data rights if you die or can’t act. Change it any time.",
+  "privacyNomineeNever": "Never sees your records now.",
+  "privacyNomineeChoose": "Choose {name}",
+  "@privacyNomineeChoose": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNomineePick": "Pick one of your contacts",
+  "privacyNomineeIs": "{name} is your nominee",
+  "@privacyNomineeIs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNomineeSet": "{name} is now your nominee",
+  "@privacyNomineeSet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNomineeRemove": "Remove nominee",
+  "privacyNomineeRemoved": "Nominee removed",
+  "privacyNomineeNoContacts": "Add an emergency contact first",
+  "privacyNomineeAdd": "Add a contact",
+  "privacyRelation": "{relation, select, spouse{Husband or wife} parent{Parent} sibling{Brother or sister} child{Child} friend{Friend} doctor{Doctor} other{Neighbour}}",
+  "@privacyRelation": {
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyCorrectTitle": "Correct your data",
+  "privacyCorrectNow": "Name, phone, address",
+  "privacyCorrectAtOnce": "Change it yourself",
+  "privacyCorrectElse": "Something else, such as a record",
+  "privacyCorrectHint": "What is wrong, and what is right?",
+  "privacyCorrectMissing": "Write what is wrong",
+  "privacyTooLong": "Up to 2,000 letters",
+  "privacyCorrectSend": "Ask to correct it",
+  "privacyCorrectSent": "Asked. Answer by {day}",
+  "@privacyCorrectSent": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySending": "Sending…",
+  "privacyComplainYou": "You",
+  "privacyOfficer": "Grievance Officer",
+  "privacyOfficerNone": "To be added",
+  "privacySayOfficer": "You write to our Grievance Officer in India: {name}",
+  "@privacySayOfficer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplainFirst": "Write to us first",
+  "privacyComplainCare": "It never affects your care.",
+  "privacyLatest": "At the latest",
+  "privacyLatestHours": "hours",
+  "privacyLatestDays": "days",
+  "privacyLatestWhat": "{what, select, confirmed{Confirmed} resolved{Resolved} other{Data requests}}",
+  "@privacyLatestWhat": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySayLatest": "{what} within {n} {unit}",
+  "@privacySayLatest": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplaints": "Your complaints",
+  "privacyComplaintState": "{state, select, sent{Sent, not confirmed yet} confirmed{Confirmed, answer by {day}} other{Answered}}",
+  "@privacyComplaintState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNotResolved": "Not resolved?",
+  "privacyBody": "{body, select, board{Data Protection Board} abdm{ABDM grievance portal} council{State Medical Council or NMC} drugs{State Drugs Control} insurance{IRDAI Bima Bharosa} other{National Consumer Helpline}}",
+  "@privacyBody": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyBodyFor": "{body, select, board{Use of your data} abdm{ABHA and consents} council{A doctor} drugs{A pharmacy or medicine} insurance{An insurance claim} other{Orders and refunds}}",
+  "@privacyBodyFor": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyCallNumber": "Call {number}",
+  "@privacyCallNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyOfficerAlso": "The Grievance Officer also answers for data protection.",
+  "privacyComplainWrite": "Write your complaint",
+  "privacyComplainSignIn": "Sign in to write",
+  "privacyOfficerReach": "How to reach the Grievance Officer",
+  "privacyOfficerName": "Name",
+  "privacyOfficerEmail": "Email",
+  "privacyOfficerPhone": "Phone",
+  "privacyOfficerAddress": "Address",
+  "privacyOfficerWrite": "Write an email",
+  "privacyOfficerCall": "Call",
+  "privacyOfficerMissing": "Nobody is named yet. Your complaint in the app still counts.",
+  "privacyComplainAbout": "What is it about?",
+  "privacyComplainTopic": "{topic, select, dataUse{My data} abha{ABHA} doctor{A doctor} pharmacy{Pharmacy} insuranceClaim{Insurance} payment{Payment} other{Something else}}",
+  "@privacyComplainTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplainTopicMissing": "Pick what it is about",
+  "privacyComplainText": "What happened?",
+  "privacyComplainTextMissing": "Write what happened",
+  "privacyComplainAddFile": "Add a file",
+  "privacyComplainSend": "Send complaint",
+  "privacyComplainSent": "Sent. Reference {reference}",
+  "@privacyComplainSent": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplaintSent": "{reference}, sent {day}",
+  "@privacyComplaintSent": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplaintConfirmBy": "Confirmed by {day}",
+  "@privacyComplaintConfirmBy": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplaintAnswer": "Our answer",
+  "privacyComplaintNext": "If we do not solve it",
+  "privacyAiFrom": "{kinds}",
+  "@privacyAiFrom": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyAiYours": "Your assistant",
+  "privacyAiMany": "{n} assistants",
+  "@privacyAiMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyAiNobody": "Nobody",
+  "privacyAiRecord": "Your records",
+  "privacyAiCanRead": "{who} can read: {kinds}",
+  "@privacyAiCanRead": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyAiNone": "No assistant can read",
+  "privacyAiManyRead": "{n} can read",
+  "@privacyAiManyRead": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyAiOnlyReads": "Only reads",
+  "privacyAiEndsItself": "Ends by itself",
+  "privacyAiSevenDays": "Ends after 7 days",
+  "privacyAiListed": "Every read listed",
+  "privacyAiLastRead": "Read {when}",
+  "@privacyAiLastRead": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyAiNotRead": "Has read nothing yet",
+  "privacyAiNotBack": "What it has read cannot be taken back",
+  "privacyAiConnect": "Connect an assistant",
+  "privacyAiWaiting": "Waiting for you to sign in to it",
+  "privacyAiWaitingNothing": "It can read nothing yet.",
+  "privacyAiOpenAgain": "Open the page again",
+  "privacyAiRead": "Can read",
+  "privacyAiCannot": "Cannot",
+  "privacyAiCannotWhat": "Sign, pay, share or delete",
+  "privacyAiLast": "Last read",
+  "privacyAiNothing": "Nothing yet",
+  "privacyAiEnds": "Ends",
+  "privacyAiReads": "What it read",
+  "privacyAiAllReads": "Who saw your records",
+  "privacyAiNotChecked": "Not checked by us. It is not a doctor.",
+  "privacyAiStop": "Stop access",
+  "privacyAiStopped": "Stopped. It can no longer read",
+  "privacyAiGone": "It had already ended",
+  "privacyAiPick": "What may it read?",
+  "privacyAiPickPapers": "Papers include allergies and mental health notes.",
+  "privacyAiPickFirst": "Pick at least one",
+  "privacyAiGoOn": "Agree, pick the assistant",
+  "privacyAiOpens": "A page opens. There you sign in to it.",
+  "privacyAiAdults": "Only for adults",
+  "privacyAiAdultsWhy": "Under 18, no assistant can be connected.",
+  "privacyAiBorn": "Add your date of birth first",
+  "privacyAiBornWhy": "Assistants are only for adults.",
+  "privacyAiBornAdd": "Your details",
   "profileLanguage": "Language",
+  "profileLanguageBoth": "English or हिन्दी",
   "profileLanguageSet": "The app is in English now",
   "profileLanguageHere": "Changed on this phone only",
+  "profileTitle": "You",
+  "profileSayEdit": "{name}, number ending {end}. Edit your details",
+  "@profileSayEdit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "profileMedicalId": "Medical ID",
+  "profileIncomplete": "Incomplete",
+  "profileAbha": "ABHA",
+  "profileNotLinked": "Not linked",
+  "profileSayAbha": "ABHA, number ending {end}",
+  "@profileSayAbha": {
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "profileContacts": "Contacts",
+  "profileContactsOf": "Contacts, {n}",
+  "@profileContactsOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSayContacts": "Emergency contacts, {n} saved",
+  "@profileSayContacts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "profileNoneYet": "None yet",
+  "profileInsurance": "Insurance",
+  "profileSayInsurance": "Insurance, {insurer}",
+  "@profileSayInsurance": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "profileMainDoctor": "Main doctor",
+  "profileSayMainDoctor": "Main doctor, {name}",
+  "@profileSayMainDoctor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNotChosen": "Not chosen",
+  "profileFamily": "Family",
+  "profileSayFamily": "Family and sharing",
+  "profileSettings": "Settings",
+  "profilePrivacy": "Privacy",
+  "profileNotifications": "Notifications",
+  "profileReminders": "Reminders",
+  "profileDevices": "Devices",
+  "profileSayDevices": "Devices, where your readings come from",
+  "profileThisPhone": "This phone",
+  "profileSayThisPhone": "This phone, what works on it",
+  "profileDarkTheme": "Dark theme",
+  "profileLanguageName": "English",
+  "profileHelp": "Help",
+  "profileLaws": "Laws",
+  "profileSayLaws": "Laws and rules we design for",
+  "profileSignOut": "Sign out",
+  "profileSignOutAsk": "Sign out?",
+  "profileSignOutSub": "This deletes what is only on this phone:",
+  "profileSignOutReadings": "Readings",
+  "profileSignOutDoses": "Doses taken",
+  "profileStay": "Stay signed in",
+  "profileSignedOut": "You are signed out",
+  "profileDetails": "Your details",
+  "profileName": "Full name",
+  "profilePhone": "Phone number",
+  "profileEmail": "Email",
+  "profileBirthDate": "Date of birth",
+  "profileSex": "Sex",
+  "profileSexIs": "{sex, select, male{Male} female{Female} other{Other}}",
+  "@profileSexIs": {
+    "placeholders": {
+      "sex": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNotGiven": "Not given",
+  "profileAddress": "Address",
+  "profileUnchecked": "Not checked, so not for signing in yet",
+  "profileFault": "{field, select, name{Enter your name} phone{Enter a full phone number} email{Enter a full email address} birthDate{This day is still to come} other{Check this}}",
+  "@profileFault": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSave": "Save",
+  "profileSaved": "Your details are saved",
+  "profileSavedPhone": "Saved. The new number is not checked.",
+  "profileSavedEmail": "Saved. The new email is not checked.",
+  "profileSavedBoth": "Saved. The new number and email are not checked.",
+  "profileLeaveAsk": "Leave without saving?",
+  "profileLeave": "Leave",
+  "profileKeepEditing": "Keep editing",
+  "profileCare": "Your care",
+  "profileSos": "SOS",
+  "profileAlwaysOn": "Always on",
+  "profileTestResults": "Test results",
+  "profileMedicines": "Medicines",
+  "profileSayDoses": "Medicines, dose reminders",
+  "profileVisits": "Visits",
+  "profileSharedRecords": "Shared records",
+  "profileNews": "News",
+  "profileHealthTips": "Health tips",
+  "profileProductNews": "Product news",
+  "profileNoneSet": "None set",
+  "profileNoDoseRings": "No dose rings",
+  "profileSilenceAsk": "{n, plural, =1{Silence your dose reminder?} other{Silence {n} dose reminders?}}",
+  "@profileSilenceAsk": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSilenceSub": "This phone will not ring for any dose.",
+  "profileSilence": "Switch off",
+  "profileKeepRinging": "Keep them on",
+  "profileCantNotify": "This phone blocks our notifications",
+  "profileOnlyHere": "Only on this phone",
+  "profileOnlyHereWhy": "If you lose it, your readings are gone.",
+  "profileSkill": "{skill, select, trends{Trends and alerts} readReports{Read lab reports} speech{Hindi and English speech} plainWords{Plain words} other{{skill}}}",
+  "@profileSkill": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "profileOn": "On",
+  "profileOff": "Off",
+  "profileGet": "Get",
+  "profileSayGet": "Get {what}",
+  "@profileSayGet": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "profileGetting": "On its way",
+  "profileWifiOnly": "Downloads on Wi-Fi only",
+  "profileRemoveAsk": "Remove {what}?",
+  "@profileRemoveAsk": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRemoveSub": "You can get it again any time.",
+  "profileRemove": "Remove",
+  "profileIfYes": "Only if you say yes",
+  "profileBackup": "Locked backup",
+  "profileNoCopy": "No copy made yet",
+  "profileBackupAsk": "Keep a locked backup?",
+  "profileBackupSub": "You can switch it off any time.",
+  "profileBackupWhat": "Readings, doses, reminders",
+  "profileBackupLeaves": "A copy leaves this phone",
+  "profileBackupNoShare": "Not shared with anyone",
+  "profileBackupDo": "Switch on backup",
+  "profileNotNow": "Not now",
+  "profileBackupOffAsk": "Switch off backup?",
+  "profileBackupOffSub": "Your readings stay on this phone only.",
+  "profileBackupOff": "Switch off",
+  "profileBackupIsOff": "Backup is off",
   "records": "Records",
   "recordsAdd": "Add a record",
   "recordsLoading": "Opening your records…",
@@ -4039,6 +5962,13 @@
     }
   },
   "trackReadings": "{shape, select, event{All days} choice{All answers} other{All readings}}",
+  "@trackReadings": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "trackBodyMap": "Body map",
   "trackGoalBy": "Reach it by",
   "trackNoDay": "No day set",
@@ -4299,6 +6229,623 @@
       }
     }
   },
+  "trackLooks": "{n} of {all} topics need a look",
+  "@trackLooks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "trackToLookAt": "to look at",
+  "trackNoLook": "Nothing to look at",
+  "trackDoctorPage": "One page for your doctor",
+  "trackRecords": "Records",
+  "trackLateCheck": "{name} late",
+  "@trackLateCheck": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackLastNight": "last night",
+  "trackFrom": "{source, select, watch{From your watch} phone{From this phone} meter{From your meter} scale{From your scale} cuff{From your cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
+  "@trackFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "trackInWords": "In words",
+  "trackInside": "{n} of {all} inside the target",
+  "@trackInside": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "trackWrong": "Press a wrong one to remove it",
+  "trackRemoveAsk": "Remove {value}?",
+  "@trackRemoveAsk": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "trackRemove": "Remove",
+  "trackRemoved": "Reading removed",
+  "trackYourGoal": "Your goal",
+  "trackSetGoal": "Set a goal",
+  "trackChangeGoal": "Change your goal",
+  "trackRemoveGoal": "Remove the goal",
+  "trackGoalRemoved": "Goal removed",
+  "trackDaysAWeek": "{n} days a week",
+  "@trackDaysAWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackEveryMorning": "Every morning",
+  "trackAdded": "{name} added",
+  "@trackAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackRemind": "Remind me",
+  "trackRemindAt": "Reminder set for {time}",
+  "@trackRemindAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trackBookTest": "Book the blood test",
+  "trackMonthsLate": "{n} months late",
+  "@trackMonthsLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackSame": "Same",
+  "trackADay": "a day",
+  "visitsBook": "Book a visit",
+  "visitsMove": "Move your visit",
+  "visitsKind": "{kind, select, video{Video} voice{Voice} inPerson{In person} chat{Chat} other{{kind}}}",
+  "@visitsKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsType": "Visit type",
+  "visitsDays": "Day",
+  "visitsTimes": "Time, India time",
+  "visitsDayFull": "{day}, full",
+  "@visitsDayFull": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsLength": "{kind, select, video{{n} minutes, India time} voice{{n} minutes by phone, India time} inPerson{{n} minutes at {place}} other{{n} minutes}}",
+  "@visitsLength": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsContinue": "Continue, {amount}",
+  "@visitsContinue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsSayContinue": "Continue, {amount}, {when} India time",
+  "@visitsSayContinue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsHolding": "Keeping your time…",
+  "visitsPickTime": "Pick a time",
+  "visitsClash": "You see {name} then.",
+  "@visitsClash": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsClashOpen": "Open that visit",
+  "visitsMoveTo": "Move to {when}",
+  "@visitsMoveTo": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsMoving": "Moving your visit…",
+  "visitsSameTime": "This is your time now",
+  "visitsMoved": "Moved to {when}",
+  "@visitsMoved": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsNoTimes": "No free times this week",
+  "visitsNoTimesWhy": "Try another visit type or another doctor.",
+  "visitsOtherDoctors": "See other doctors",
+  "visitsWritten": "Written reply",
+  "visitsReplyAim": "Aims for {n} hours",
+  "@visitsReplyAim": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsDaysTo": "{first} to {last}",
+  "@visitsDaysTo": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsNotUrgent": "Not for urgent problems.",
+  "visitsWhyNot": "{code, select, slot_taken{That time was just taken. Pick another.} visit_clash{You have another visit at that time.} kind_not_offered{This doctor does not offer that now.} doctor_not_verified{This doctor can not be booked now.} too_late{It is too late to change this visit.} not_upcoming{This visit is over.} other{Not possible now.}}",
+  "@visitsWhyNot": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsPayment": "Payment",
+  "visitsNoFixedTime": "No fixed time",
+  "visitsAimsToReply": "Aims to reply within {n} hours",
+  "@visitsAimsToReply": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsFees": "Fees and refunds",
+  "visitsInsuranceOff": "{amount} insurance",
+  "@visitsInsuranceOff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsFeeDoctor": "Doctor",
+  "visitsFeePlatform": "Platform, with GST",
+  "visitsFeeInsurance": "Insurance pays",
+  "visitsFeeTotal": "You pay",
+  "visitsFreeUntil": "Free to cancel until {n} hours before",
+  "@visitsFreeUntil": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsFreeUntilAnswer": "Free to cancel until the doctor answers",
+  "visitsRefundDays": "Refund in {from} to {to} days",
+  "@visitsRefundDays": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsRefundMissed": "Full refund if the doctor misses it or the call fails",
+  "visitsOrder": "Order {number}",
+  "@visitsOrder": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsInvoiceAfter": "You can save the invoice after paying",
+  "visitsAgree": "I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor, {number}. It cannot replace an exam in person.",
+  "@visitsAgree": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsAgreePlain": "I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor. It cannot replace an exam in person.",
+  "@visitsAgreePlain": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsAgreeFirst": "Tick this first",
+  "visitsPay": "Pay {amount}",
+  "@visitsPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsTryAgain": "Try again, {amount}",
+  "@visitsTryAgain": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsBookAtClinic": "Book, pay at the clinic",
+  "visitsPaying": "Paying {amount}",
+  "@visitsPaying": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsBooking": "Booking your visit",
+  "visitsOneMoment": "One moment…",
+  "visitsChecking": "Checking…",
+  "visitsBankSlow": "The bank is slow, please wait",
+  "visitsBankUntil": "The bank has until {time}",
+  "@visitsBankUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsMoneyBack": "Not booked? Money back in {from} to {to} days",
+  "@visitsMoneyBack": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsStopPaying": "Cancel this payment",
+  "visitsNotCharged": "Nothing was charged. Nothing is booked yet.",
+  "visitsWasCharged": "{amount} was charged, but nothing is booked. It comes back by {date}.",
+  "@visitsWasCharged": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsWasChargedOpen": "{amount} was charged, but nothing is booked. It goes back to you.",
+  "@visitsWasChargedOpen": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsStopped": "You cancelled the payment",
+  "visitsNoneArrived": "No payment arrived",
+  "visitsWasI": "Was I charged?",
+  "visitsNoCharge": "Nothing was charged for this order",
+  "visitsGetHelp": "Get help",
+  "visitsKept": "You are offline. Your time and choice are kept.",
+  "visitsHoldOver": "This time is no longer kept",
+  "visitsHoldOverWhy": "Nothing is booked. Pick a time again.",
+  "visitsNoOrder": "This booking was not found",
+  "visitsBooked": "You are booked",
+  "visitsChatOpen": "Your chat is open",
+  "visitsWriteAny": "Write whenever you like.",
+  "visitsIndiaTime": "India time",
+  "visitsPaid": "{kind}, paid {amount}",
+  "@visitsPaid": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsPayThere": "{kind}, pay {amount} there",
+  "@visitsPayThere": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsView": "View appointment",
+  "visitsGoHome": "Go home",
+  "visitsAppointments": "Appointments",
+  "visitsShow": "Show",
+  "visitsUpcoming": "Upcoming",
+  "visitsPast": "Past",
+  "visitsNoneComing": "No visits coming up",
+  "visitsNoneComingWhy": "A visit you book shows up here.",
+  "visitsFindDoctor": "Find a doctor",
+  "visitsNoPast": "No past visits",
+  "visitsNoPastWhy": "A visit moves here once it is over.",
+  "visitsJoin": "Join the call",
+  "visitsOpenFrom": "Open from {from} to {until}",
+  "@visitsOpenFrom": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsDirections": "Directions",
+  "visitsMessageDoctor": "Message the doctor",
+  "visitsMessage": "Message {name}",
+  "@visitsMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsFollowUp": "Book a follow-up",
+  "visitsBookAgain": "Book again",
+  "visitsNotFound": "This visit was not found",
+  "visitsAboutAt": "{about}, at {place}",
+  "@visitsAboutAt": {
+    "placeholders": {
+      "about": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsChatAny": "No fixed time. Write whenever you like.",
+  "visitsTest": "Test the call",
+  "visitsCheckIn": "Check in",
+  "visitsSayCheckIn": "Check in with ABHA. Skips the forms at the desk",
+  "visitsShare": "Share records",
+  "visitsSharedUntil": "Shared until {day}",
+  "@visitsSharedUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsSayShared": "Share records. This doctor sees what you shared until {day}",
+  "@visitsSayShared": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsChangeKey": "Move or cancel",
+  "visitsCancel": "Cancel",
+  "visitsQuiet": "Quiet place",
+  "visitsInternet": "Good internet",
+  "visitsDoctorCalls": "The doctor calls you",
+  "visitsMedicines": "Medicines at hand",
+  "visitsComeEarly": "Come 10 min early",
+  "visitsBringCard": "Bring your insurance card",
+  "visitsSummary": "Visit summary",
+  "visitsPrescription": "Prescription",
+  "visitsNoNotes": "Notes come once your doctor writes them.",
+  "visitsYouCancelled": "You cancelled this visit",
+  "visitsDidNotHappen": "This visit did not happen",
+  "visitsNothingCharged": "Nothing was charged.",
+  "visitsRefundBy": "{amount} comes back by {date}.",
+  "@visitsRefundBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsRefundOnWay": "{amount} goes back to you.",
+  "@visitsRefundOnWay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsMore": "More",
+  "visitsCalendar": "Add to calendar",
+  "visitsWith": "Visit with {name}",
+  "@visitsWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsInvoice": "Save invoice",
+  "visitsInvoiceLater": "No invoice yet. It comes after you pay.",
+  "visitsChange": "Move or cancel?",
+  "visitsCancelChat": "Cancel this chat?",
+  "visitsPickAnother": "Pick another time",
+  "visitsCancelIt": "{kind, select, chat{Cancel the chat} other{Cancel this visit}}",
+  "@visitsCancelIt": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsCancelling": "Cancelling…",
+  "visitsKeep": "Keep it",
+  "visitsFreeBoth": "Both free until {n} hours before",
+  "@visitsFreeBoth": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsFreeAnswer": "Free until the doctor answers",
+  "visitsFullRefund": "If you cancel, full refund in {from} to {to} days",
+  "@visitsFullRefund": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsTooLate": "Too late to change",
+  "visitsTooLateWhy": "It was free to move or cancel until {time}.",
+  "@visitsTooLateWhy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsTestTitle": "Test camera and microphone",
+  "visitsTestSub": "Turn each one on. Nothing is sent.",
+  "visitsNotYet": "Not time yet",
+  "visitsNotYetSub": "Try your camera and microphone now. Nothing is sent.",
+  "visitsCallOpens": "Call opens",
+  "visitsReady": "Ready to join?",
+  "visitsAllOff": "All is off until you turn it on.",
+  "visitsOnlyYou": "Only you see this until you join {name}.",
+  "@visitsOnlyYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsOver": "This visit is over",
+  "visitsHeldUntil": "It was held until {time}. Ask for a new time.",
+  "@visitsHeldUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsOwnPicture": "Your camera picture. Only you see it",
+  "visitsCamera": "Camera",
+  "visitsMicrophone": "Microphone",
+  "visitsAskingPhone": "Asking permission…",
+  "visitsBlocked": "Blocked for this app",
+  "visitsBlockedWhy": "Allow it in the settings of your phone. You can also join without it.",
+  "visitsMissing": "{what} not found. Connect one",
+  "@visitsMissing": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsRecordConsent": "I agree to a recording",
+  "visitsSayRecordConsent": "I agree to a recording. Optional, the visit goes ahead either way",
+  "visitsOptional": "Optional",
+  "visitsRecordWho": "You start and stop it. Only you and {name} can open it.",
+  "@visitsRecordWho": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsYou": "You",
+  "visitsSayTwo": "You and {name}, {when}",
+  "@visitsSayTwo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsOffline": "You are offline",
+  "visitsWaitingNet": "Waiting for connection",
+  "visitsJoinWith": "{on, select, camera_mic{Join with camera and mic} camera{Join muted} mic{Join without camera} other{Join without camera or mic}}",
+  "@visitsJoinWith": {
+    "placeholders": {
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsNotNow": "Not now",
+  "visitsDone": "Done",
   "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{mL} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
   "@medicineUnit": {
     "placeholders": {
@@ -4957,17 +7504,6 @@
   "medicalIdHidden": "Hidden",
   "medicalIdNone": "None recorded",
   "medicalIdNotLoaded": "Not loaded",
-  "medicinesAt": "At {amount}",
-  "@medicinesAt": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesUndo": "Undo",
-  "medicinesAllReminders": "All reminders",
-  "pharmacyMore": "Order more medicines",
   "doseOften": "How often",
   "doseNever": "I did not take it",
   "doseRemoved": "That dose is removed",
@@ -4988,110 +7524,6 @@
     }
   },
   "switchBack": "Go back to what is prescribed",
-  "@trackReadings": {
-    "placeholders": {
-      "shape": {
-        "type": "String"
-      }
-    }
-  },
-  "trackLooks": "{n} of {all} topics need a look",
-  "@trackLooks": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "all": {
-        "type": "int"
-      }
-    }
-  },
-  "trackToLookAt": "to look at",
-  "trackNoLook": "Nothing to look at",
-  "trackDoctorPage": "One page for your doctor",
-  "trackRecords": "Records",
-  "trackLateCheck": "{name} late",
-  "@trackLateCheck": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "trackLastNight": "last night",
-  "trackFrom": "{source, select, watch{From your watch} phone{From this phone} meter{From your meter} scale{From your scale} cuff{From your cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
-  "@trackFrom": {
-    "placeholders": {
-      "source": {
-        "type": "String"
-      }
-    }
-  },
-  "trackInWords": "In words",
-  "trackInside": "{n} of {all} inside the target",
-  "@trackInside": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "all": {
-        "type": "int"
-      }
-    }
-  },
-  "trackWrong": "Press a wrong one to remove it",
-  "trackRemoveAsk": "Remove {value}?",
-  "@trackRemoveAsk": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "trackRemove": "Remove",
-  "trackRemoved": "Reading removed",
-  "trackYourGoal": "Your goal",
-  "trackSetGoal": "Set a goal",
-  "trackChangeGoal": "Change your goal",
-  "trackRemoveGoal": "Remove the goal",
-  "trackGoalRemoved": "Goal removed",
-  "trackDaysAWeek": "{n} days a week",
-  "@trackDaysAWeek": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "trackEveryMorning": "Every morning",
-  "trackAdded": "{name} added",
-  "@trackAdded": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "trackRemind": "Remind me",
-  "trackRemindAt": "Reminder set for {time}",
-  "@trackRemindAt": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "trackBookTest": "Book the blood test",
-  "trackMonthsLate": "{n} months late",
-  "@trackMonthsLate": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "trackSame": "Same",
-  "trackADay": "a day",
   "targetOfDoctor": "{name}''s target, {aim}",
   "@targetOfDoctor": {
     "placeholders": {
@@ -5136,1156 +7568,9 @@
   "adultsStay": "Your records and medicines stay.",
   "adultsRecords": "Records",
   "adultsMedicines": "Medicines",
-  "doctorsFinding": "Finding doctors…",
-  "doctorsAvailableToday": "Available today",
-  "doctorsToday": "Today",
-  "doctorsSearchMore": "doctor specialist problem disease",
-  "doctorsAvailableCount": "{n} available today",
-  "@doctorsAvailableCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "doctorsMainNow": "Your main doctor now",
-  "doctorsReplyTomorrow": "Aims to reply tomorrow, {time}",
-  "@doctorsReplyTomorrow": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "helpNotYet": "A request is not help until a service answers.",
-  "helpHow": "How can we help?",
-  "helpNotConfirmed": "Not confirmed as sent",
-  "profileLanguageBoth": "English or हिन्दी",
-  "visitsBook": "Book a visit",
-  "visitsMove": "Move your visit",
-  "visitsKind": "{kind, select, video{Video} voice{Voice} inPerson{In person} chat{Chat} other{{kind}}}",
-  "@visitsKind": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsType": "Visit type",
-  "visitsDays": "Day",
-  "visitsTimes": "Time, India time",
-  "visitsDayFull": "{day}, full",
-  "@visitsDayFull": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsLength": "{kind, select, video{{n} minutes, India time} voice{{n} minutes by phone, India time} inPerson{{n} minutes at {place}} other{{n} minutes}}",
-  "@visitsLength": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      },
-      "place": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsContinue": "Continue, {amount}",
-  "@visitsContinue": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsSayContinue": "Continue, {amount}, {when} India time",
-  "@visitsSayContinue": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsHolding": "Keeping your time…",
-  "visitsPickTime": "Pick a time",
-  "visitsClash": "You see {name} then.",
-  "@visitsClash": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsClashOpen": "Open that visit",
-  "visitsMoveTo": "Move to {when}",
-  "@visitsMoveTo": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsMoving": "Moving your visit…",
-  "visitsSameTime": "This is your time now",
-  "visitsMoved": "Moved to {when}",
-  "@visitsMoved": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsNoTimes": "No free times this week",
-  "visitsNoTimesWhy": "Try another visit type or another doctor.",
-  "visitsOtherDoctors": "See other doctors",
-  "visitsWritten": "Written reply",
-  "visitsReplyAim": "Aims for {n} hours",
-  "@visitsReplyAim": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "visitsDaysTo": "{first} to {last}",
-  "@visitsDaysTo": {
-    "placeholders": {
-      "first": {
-        "type": "String"
-      },
-      "last": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsNotUrgent": "Not for urgent problems.",
-  "visitsWhyNot": "{code, select, slot_taken{That time was just taken. Pick another.} visit_clash{You have another visit at that time.} kind_not_offered{This doctor does not offer that now.} doctor_not_verified{This doctor can not be booked now.} too_late{It is too late to change this visit.} not_upcoming{This visit is over.} other{Not possible now.}}",
-  "@visitsWhyNot": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsPayment": "Payment",
-  "visitsNoFixedTime": "No fixed time",
-  "visitsAimsToReply": "Aims to reply within {n} hours",
-  "@visitsAimsToReply": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "visitsFees": "Fees and refunds",
-  "visitsInsuranceOff": "{amount} insurance",
-  "@visitsInsuranceOff": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsFeeDoctor": "Doctor",
-  "visitsFeePlatform": "Platform, with GST",
-  "visitsFeeInsurance": "Insurance pays",
-  "visitsFeeTotal": "You pay",
-  "visitsFreeUntil": "Free to cancel until {n} hours before",
-  "@visitsFreeUntil": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "visitsFreeUntilAnswer": "Free to cancel until the doctor answers",
-  "visitsRefundDays": "Refund in {from} to {to} days",
-  "@visitsRefundDays": {
-    "placeholders": {
-      "from": {
-        "type": "int"
-      },
-      "to": {
-        "type": "int"
-      }
-    }
-  },
-  "visitsRefundMissed": "Full refund if the doctor misses it or the call fails",
-  "visitsOrder": "Order {number}",
-  "@visitsOrder": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsInvoiceAfter": "You can save the invoice after paying",
-  "visitsAgree": "I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor, {number}. It cannot replace an exam in person.",
-  "@visitsAgree": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      },
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsAgreePlain": "I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor. It cannot replace an exam in person.",
-  "@visitsAgreePlain": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsAgreeFirst": "Tick this first",
-  "visitsPay": "Pay {amount}",
-  "@visitsPay": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsTryAgain": "Try again, {amount}",
-  "@visitsTryAgain": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsBookAtClinic": "Book, pay at the clinic",
-  "visitsPaying": "Paying {amount}",
-  "@visitsPaying": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsBooking": "Booking your visit",
-  "visitsOneMoment": "One moment…",
-  "visitsChecking": "Checking…",
-  "visitsBankSlow": "The bank is slow, please wait",
-  "visitsBankUntil": "The bank has until {time}",
-  "@visitsBankUntil": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsMoneyBack": "Not booked? Money back in {from} to {to} days",
-  "@visitsMoneyBack": {
-    "placeholders": {
-      "from": {
-        "type": "int"
-      },
-      "to": {
-        "type": "int"
-      }
-    }
-  },
-  "visitsStopPaying": "Cancel this payment",
-  "visitsNotCharged": "Nothing was charged. Nothing is booked yet.",
-  "visitsWasCharged": "{amount} was charged, but nothing is booked. It comes back by {date}.",
-  "@visitsWasCharged": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsWasChargedOpen": "{amount} was charged, but nothing is booked. It goes back to you.",
-  "@visitsWasChargedOpen": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsStopped": "You cancelled the payment",
-  "visitsNoneArrived": "No payment arrived",
-  "visitsWasI": "Was I charged?",
-  "visitsNoCharge": "Nothing was charged for this order",
-  "visitsGetHelp": "Get help",
-  "visitsKept": "You are offline. Your time and choice are kept.",
-  "visitsHoldOver": "This time is no longer kept",
-  "visitsHoldOverWhy": "Nothing is booked. Pick a time again.",
-  "visitsNoOrder": "This booking was not found",
-  "visitsBooked": "You are booked",
-  "visitsChatOpen": "Your chat is open",
-  "visitsWriteAny": "Write whenever you like.",
-  "visitsIndiaTime": "India time",
-  "visitsPaid": "{kind}, paid {amount}",
-  "@visitsPaid": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsPayThere": "{kind}, pay {amount} there",
-  "@visitsPayThere": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsView": "View appointment",
-  "visitsGoHome": "Go home",
-  "visitsAppointments": "Appointments",
-  "visitsShow": "Show",
-  "visitsUpcoming": "Upcoming",
-  "visitsPast": "Past",
-  "visitsNoneComing": "No visits coming up",
-  "visitsNoneComingWhy": "A visit you book shows up here.",
-  "visitsFindDoctor": "Find a doctor",
-  "visitsNoPast": "No past visits",
-  "visitsNoPastWhy": "A visit moves here once it is over.",
-  "visitsJoin": "Join the call",
-  "visitsOpenFrom": "Open from {from} to {until}",
-  "@visitsOpenFrom": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "until": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsDirections": "Directions",
-  "visitsMessageDoctor": "Message the doctor",
-  "visitsMessage": "Message {name}",
-  "@visitsMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsFollowUp": "Book a follow-up",
-  "visitsBookAgain": "Book again",
-  "visitsNotFound": "This visit was not found",
-  "visitsAboutAt": "{about}, at {place}",
-  "@visitsAboutAt": {
-    "placeholders": {
-      "about": {
-        "type": "String"
-      },
-      "place": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsChatAny": "No fixed time. Write whenever you like.",
-  "visitsTest": "Test the call",
-  "visitsCheckIn": "Check in",
-  "visitsSayCheckIn": "Check in with ABHA. Skips the forms at the desk",
-  "visitsShare": "Share records",
-  "visitsSharedUntil": "Shared until {day}",
-  "@visitsSharedUntil": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsSayShared": "Share records. This doctor sees what you shared until {day}",
-  "@visitsSayShared": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsChangeKey": "Move or cancel",
-  "visitsCancel": "Cancel",
-  "visitsQuiet": "Quiet place",
-  "visitsInternet": "Good internet",
-  "visitsDoctorCalls": "The doctor calls you",
-  "visitsMedicines": "Medicines at hand",
-  "visitsComeEarly": "Come 10 min early",
-  "visitsBringCard": "Bring your insurance card",
-  "visitsSummary": "Visit summary",
-  "visitsPrescription": "Prescription",
-  "visitsNoNotes": "Notes come once your doctor writes them.",
-  "visitsYouCancelled": "You cancelled this visit",
-  "visitsDidNotHappen": "This visit did not happen",
-  "visitsNothingCharged": "Nothing was charged.",
-  "visitsRefundBy": "{amount} comes back by {date}.",
-  "@visitsRefundBy": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsRefundOnWay": "{amount} goes back to you.",
-  "@visitsRefundOnWay": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsMore": "More",
-  "visitsCalendar": "Add to calendar",
-  "visitsWith": "Visit with {name}",
-  "@visitsWith": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsInvoice": "Save invoice",
-  "visitsInvoiceLater": "No invoice yet. It comes after you pay.",
-  "visitsChange": "Move or cancel?",
-  "visitsCancelChat": "Cancel this chat?",
-  "visitsPickAnother": "Pick another time",
-  "visitsCancelIt": "{kind, select, chat{Cancel the chat} other{Cancel this visit}}",
-  "@visitsCancelIt": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsCancelling": "Cancelling…",
-  "visitsKeep": "Keep it",
-  "visitsFreeBoth": "Both free until {n} hours before",
-  "@visitsFreeBoth": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "visitsFreeAnswer": "Free until the doctor answers",
-  "visitsFullRefund": "If you cancel, full refund in {from} to {to} days",
-  "@visitsFullRefund": {
-    "placeholders": {
-      "from": {
-        "type": "int"
-      },
-      "to": {
-        "type": "int"
-      }
-    }
-  },
-  "visitsTooLate": "Too late to change",
-  "visitsTooLateWhy": "It was free to move or cancel until {time}.",
-  "@visitsTooLateWhy": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsTestTitle": "Test camera and microphone",
-  "visitsTestSub": "Turn each one on. Nothing is sent.",
-  "visitsNotYet": "Not time yet",
-  "visitsNotYetSub": "Try your camera and microphone now. Nothing is sent.",
-  "visitsCallOpens": "Call opens",
-  "visitsReady": "Ready to join?",
-  "visitsAllOff": "All is off until you turn it on.",
-  "visitsOnlyYou": "Only you see this until you join {name}.",
-  "@visitsOnlyYou": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsOver": "This visit is over",
-  "visitsHeldUntil": "It was held until {time}. Ask for a new time.",
-  "@visitsHeldUntil": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsOwnPicture": "Your camera picture. Only you see it",
-  "visitsCamera": "Camera",
-  "visitsMicrophone": "Microphone",
-  "visitsAskingPhone": "Asking permission…",
-  "visitsBlocked": "Blocked for this app",
-  "visitsBlockedWhy": "Allow it in the settings of your phone. You can also join without it.",
-  "visitsMissing": "{what} not found. Connect one",
-  "@visitsMissing": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsRecordConsent": "I agree to a recording",
-  "visitsSayRecordConsent": "I agree to a recording. Optional, the visit goes ahead either way",
-  "visitsOptional": "Optional",
-  "visitsRecordWho": "You start and stop it. Only you and {name} can open it.",
-  "@visitsRecordWho": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsYou": "You",
-  "visitsSayTwo": "You and {name}, {when}",
-  "@visitsSayTwo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsOffline": "You are offline",
-  "visitsWaitingNet": "Waiting for connection",
-  "visitsJoinWith": "{on, select, camera_mic{Join with camera and mic} camera{Join muted} mic{Join without camera} other{Join without camera or mic}}",
-  "@visitsJoinWith": {
-    "placeholders": {
-      "on": {
-        "type": "String"
-      }
-    }
-  },
-  "visitsNotNow": "Not now",
-  "visitsDone": "Done",
   "visitCancelled": "Cancelled",
   "visitMissed": "Did not happen",
   "visitNoTime": "chat, no fixed time",
-  "abhaTitle": "ABHA",
-  "abhaCreateOrLink": "Create or link ABHA",
-  "abhaNone": "No ABHA yet",
-  "abhaNoneDo": "Create one or link yours first.",
-  "abhaOneId": "Your one health ID",
-  "abhaMeans": "Ayushman Bharat Health Account",
-  "abhaWhyTogether": "Records together",
-  "abhaWhyScan": "Check in by scan",
-  "abhaWhyAsked": "Shared with consent",
-  "abhaWhat": "What it does",
-  "abhaWhatRecords": "Brings in records from ABDM hospitals and labs",
-  "abhaWhatScan": "Checks you in at the counter with a scan",
-  "abhaWhatShared": "Shares only what you agree to",
-  "abhaFree": "Free, from the National Health Authority",
-  "abhaCardOf": "ABHA card of {name}, number ending in {last}, address {address}",
-  "@abhaCardOf": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "last": {
-        "type": "String"
-      },
-      "address": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaCheckIn": "Check in",
-  "abhaCheckInSay": "Check in at a counter with a scan",
-  "abhaLinkedRecords": "Records",
-  "abhaLinkedRecordsSay": "{count, plural, =0{Records, none linked yet} =1{Records, 1 linked} other{Records, {count} linked}}",
-  "@abhaLinkedRecordsSay": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "abhaAsks": "Consent",
-  "abhaAsksWaiting": "{count} waiting",
-  "@abhaAsksWaiting": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "abhaAsksSay": "{count, plural, =0{Consent, who can see your records} =1{Consent, 1 request waits for your answer} other{Consent, {count} requests wait for your answer}}",
-  "@abhaAsksSay": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "abhaPlaces": "Hospitals",
-  "abhaPlacesSay": "{count, plural, =0{Hospitals and labs, none linked yet} other{Hospitals and labs, {count} linked}}",
-  "@abhaPlacesSay": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "abhaChildren": "Children",
-  "abhaChildrenSay": "Children and their ABHA",
-  "abhaUrgentAccess": "Emergency access",
-  "abhaProfile": "ABHA profile",
-  "abhaHelpline": "ABDM helpline",
-  "abhaPaused": "Your ABHA is paused on ABDM. Nothing new links or is shared.",
-  "abhaWake": "Make it active",
-  "abhaCardTitle": "ABHA card",
-  "abhaCode": "QR code of your ABHA card",
-  "abhaShowNumber": "{count, plural, =1{Show number} other{Show numbers}}",
-  "@abhaShowNumber": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "abhaHideNumber": "{count, plural, =1{Hide number} other{Hide numbers}}",
-  "@abhaHideNumber": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "abhaNumberSay": "ABHA number {number}",
-  "@abhaNumberSay": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaNumberEnds": "ABHA number ending in {last}",
-  "@abhaNumberEnds": {
-    "placeholders": {
-      "last": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaBornOn": "Born {day}",
-  "@abhaBornOn": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaGender": "{who, select, female{Female} male{Male} other{Other}}",
-  "@abhaGender": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaChecked": "{how, select, aadhaar{Checked with Aadhaar} drivingLicence{Checked with licence} pan{Checked with PAN} none{Identity not checked} other{Identity checked}}",
-  "@abhaChecked": {
-    "placeholders": {
-      "how": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaDetails": "Details",
-  "abhaCreated": "Created",
-  "abhaCreatedWith": "Created with",
-  "abhaProof": "{how, select, aadhaar{Aadhaar} mobile{Mobile number} drivingLicence{Driving licence} pan{PAN card} other{Other}}",
-  "@abhaProof": {
-    "placeholders": {
-      "how": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaBrighten": "Brighten the screen",
-  "abhaDim": "Brightness as before",
-  "abhaDownload": "Download the card",
-  "abhaCardUse": "Counters scan it to register you or link records",
-  "abhaCreate": "Create ABHA",
-  "abhaLink": "Link ABHA",
-  "abhaStep": "Step {at} of {all}",
-  "@abhaStep": {
-    "placeholders": {
-      "at": {
-        "type": "int"
-      },
-      "all": {
-        "type": "int"
-      }
-    }
-  },
-  "abhaHow": "How should we check it is you?",
-  "abhaIsFree": "Your ABHA is free.",
-  "abhaWaySay": "{way, select, aadhaar{Aadhaar, a code goes to its mobile} mobile{Mobile number, a code goes to it} drivingLicence{Driving licence, a code goes to its mobile} pan{PAN card, a code goes to its mobile} other{Other}}",
-  "@abhaWaySay": {
-    "placeholders": {
-      "way": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaHaveOne": "I already have an ABHA",
-  "abhaAsk": "{way, select, aadhaar{Enter your Aadhaar number} mobile{Enter your mobile number} drivingLicence{Enter your licence number} pan{Enter your PAN} other{Link the ABHA you have}}",
-  "@abhaAsk": {
-    "placeholders": {
-      "way": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaAskWhy": "{way, select, mobile{We send a code to it. Your identity is not checked.} abhaNumber{We send a code to its registered mobile.} abhaAddress{We send a code to its registered mobile.} other{We send a code to its linked mobile.}}",
-  "@abhaAskWhy": {
-    "placeholders": {
-      "way": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaFieldName": "{way, select, aadhaar{Aadhaar number, 12 digits} mobile{Mobile number} drivingLicence{Licence number} pan{PAN} abhaNumber{ABHA number, 14 digits} other{ABHA address}}",
-  "@abhaFieldName": {
-    "placeholders": {
-      "way": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaIdWrong": "{way, select, aadhaar{Aadhaar has 12 digits.} mobile{Enter the full mobile number, 10 digits.} drivingLicence{Enter the full number, like KA01 2019 0000000.} pan{A PAN looks like ABCDE1234F.} abhaNumber{An ABHA number has 14 digits.} other{An ABHA address looks like name@abdm.}}",
-  "@abhaIdWrong": {
-    "placeholders": {
-      "way": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaLinkBy": "Link with",
-  "abhaNumber": "Number",
-  "abhaAddress": "Address",
-  "abhaAgree": "I consent to ABDM verification",
-  "abhaAgreeNote": "{goal, select, link{The National Health Authority may verify my identity to link my ABHA} mobile{The National Health Authority may verify my identity to change my mobile} other{The National Health Authority may verify my identity to create my ABHA}}",
-  "@abhaAgreeNote": {
-    "placeholders": {
-      "goal": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaTickFirst": "Tick the consent first",
-  "abhaSendCode": "Send code",
-  "abhaSending": "Sending the code",
-  "abhaNotFound": "ABDM does not know this one",
-  "abhaNoMobile": "No mobile is linked to it. Try another way",
-  "abhaLinkedAlready": "Your ABHA is linked already",
-  "abhaCheckOver": "This check is over. Start again",
-  "abhaNotSignedIn": "You are not signed in until the code is right",
-  "abhaNothingLinked": "Nothing is linked until the code is right",
-  "abhaChooseAddress": "Choose your ABHA address",
-  "abhaChooseAddressWhy": "Like an email address for your records.",
-  "abhaAddressField": "ABHA address, the part before @abdm",
-  "abhaAddressOffers": "Suggestions",
-  "abhaAddressFree": "Available",
-  "abhaAddressLooking": "Checking if it is free",
-  "abhaAddressUnknown": "We could not check if it is free",
-  "abhaAddressTaken": "Someone has this one. Try another.",
-  "abhaAddressShort": "Use at least 3 letters or numbers.",
-  "abhaAddressWrong": "Use only letters, numbers and dots",
-  "abhaSaving": "Saving",
-  "abhaIsLinked": "ABHA linked",
-  "abhaIsCreated": "ABHA created",
-  "abhaFoundYours": "You had one already. This is it.",
-  "abhaNowLinks": "New records can now link to it.",
-  "abhaConfirmDetails": "Confirm your details",
-  "abhaSeeCard": "View ABHA card",
-  "abhaGoToHub": "Go to ABHA",
-  "abhaMore": "More",
-  "abhaMobile": "Mobile",
-  "abhaMobileSay": "Mobile {number}, change it",
-  "@abhaMobileSay": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaMobileEnds": "Mobile ending in {last}, change it",
-  "@abhaMobileEnds": {
-    "placeholders": {
-      "last": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaLinkNew": "Link new records",
-  "abhaLinkNewSub": "Sharing needs consent",
-  "abhaLinkNewSay": "Link new records automatically, from linked hospitals and labs only",
-  "abhaLinkNewWhy": "New records link by themselves from linked hospitals and labs only. Sharing one still needs your consent.",
-  "abhaBorn": "Born",
-  "abhaGenderName": "Gender",
-  "abhaState": "State",
-  "abhaChangeMobile": "Change your mobile",
-  "abhaChangeMobileWhy": "A code goes to the new number.",
-  "abhaNewMobile": "New mobile number",
-  "abhaMobileChanged": "Mobile changed",
-  "abhaSwitchAddress": "Switch ABHA address",
-  "abhaSwitch": "Switch",
-  "abhaSwitched": "ABHA address switched",
-  "abhaLeave": "Unlink or delete",
-  "abhaLeaveTitle": "Unlink or delete ABHA",
-  "abhaUnlinkHere": "Unlink from this app",
-  "abhaUnlinkHereSub": "You keep your ABHA",
-  "abhaDeactivate": "Deactivate ABHA",
-  "abhaDeactivateSub": "Hidden for a time. On the ABDM site",
-  "abhaDelete": "Delete ABHA",
-  "abhaDeleteSub": "Permanent. On the ABDM site",
-  "abhaKeep": "Keep it as it is",
-  "abhaUnlinkSure": "Unlink your ABHA from this app?",
-  "abhaUnlinkKeep": "You keep your ABHA",
-  "abhaUnlinkStops": "No new records come in",
-  "abhaUnlinkGoesOn": "Consents you gave go on",
-  "abhaUnlink": "Unlink",
-  "abhaUnlinked": "ABHA unlinked",
-  "abhaStateName": "{code, select, AN{Andaman and Nicobar Islands} AP{Andhra Pradesh} AR{Arunachal Pradesh} AS{Assam} BR{Bihar} CH{Chandigarh} CG{Chhattisgarh} DH{Dadra, Nagar Haveli, Daman and Diu} DL{Delhi} GA{Goa} GJ{Gujarat} HR{Haryana} HP{Himachal Pradesh} JK{Jammu and Kashmir} JH{Jharkhand} KA{Karnataka} KL{Kerala} LA{Ladakh} LD{Lakshadweep} MP{Madhya Pradesh} MH{Maharashtra} MN{Manipur} ML{Meghalaya} MZ{Mizoram} NL{Nagaland} OD{Odisha} PY{Puducherry} PB{Punjab} RJ{Rajasthan} SK{Sikkim} TN{Tamil Nadu} TS{Telangana} TR{Tripura} UP{Uttar Pradesh} UK{Uttarakhand} WB{West Bengal} CT{Chhattisgarh} OR{Odisha} TG{Telangana} UT{Uttarakhand} other{{code}}}",
-  "@abhaStateName": {
-    "placeholders": {
-      "code": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentShow": "Show",
-  "abhaConsentRequests": "{n, plural, =0{Requests} other{Requests {n}}}",
-  "@abhaConsentRequests": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "abhaConsentActive": "Active",
-  "abhaConsentHistory": "History",
-  "abhaConsentUntilYes": "They see nothing until you approve",
-  "abhaConsentTheySee": "They can see some records",
-  "abhaConsentNoRequests": "No requests waiting",
-  "abhaConsentSeeActive": "See who has access",
-  "abhaConsentNoOne": "No one has access",
-  "abhaConsentSeeRequests": "See requests",
-  "abhaConsentNoHistory": "Nothing here yet",
-  "abhaConsentHoursAgo": "{n, plural, =0{Just now} other{{n} h ago}}",
-  "@abhaConsentHoursAgo": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "abhaConsentEndsIn": "Ends in {time}",
-  "@abhaConsentEndsIn": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentOver": "{outcome, select, denied{Denied} stopped{Stopped} other{Ended}}",
-  "@abhaConsentOver": {
-    "placeholders": {
-      "outcome": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentPurpose": "Purpose",
-  "abhaConsentWho": "Who",
-  "abhaConsentRecords": "Records",
-  "abhaConsentLinkFirst": "Link your ABHA first",
-  "abhaConsentLink": "Open ABHA",
-  "abhaConsentRequest": "Consent request",
-  "abhaConsentShare": "{purpose, select, careManagement{Share for your ongoing care?} breakTheGlass{Share for emergency treatment?} publicHealth{Share for public health reporting?} healthcarePayment{Share for your insurance claim?} diseaseResearch{Share for medical research?} other{Share at your own request?}}",
-  "@abhaConsentShare": {
-    "placeholders": {
-      "purpose": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentOnlyTicked": "Only what you tick is shared",
-  "abhaConsentViewOnly": "View only",
-  "abhaConsentSayDates": "Records dated {dates}. Change the dates",
-  "@abhaConsentSayDates": {
-    "placeholders": {
-      "dates": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentSayDays": "View only for {time}, then it ends by itself. Change how long",
-  "@abhaConsentSayDays": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentReportThis": "Report this",
-  "abhaConsentLater": "Decide later",
-  "abhaConsentDetails": "Details",
-  "abhaConsentAccess": "Access",
-  "abhaConsentNoDownload": "View only, no download",
-  "abhaConsentCheck": "Check",
-  "abhaConsentInRegister": "National Medical Register, last checked {day}",
-  "@abhaConsentInRegister": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentInFacilities": "ABDM Health Facility Registry, last checked {day}",
-  "@abhaConsentInFacilities": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentYourAddress": "Your ABHA address",
-  "abhaConsentRegistration": "Medical registration",
-  "abhaConsentFacilityId": "HFR facility ID",
-  "abhaConsentClaim": "Claim number",
-  "abhaConsentType": "Requester type",
-  "abhaConsentInformationUser": "Health Information User",
-  "abhaConsentManager": "Managed by",
-  "abhaConsentSeeRawRequest": "See the raw request",
-  "abhaConsentSeeRaw": "See the raw consent",
-  "abhaConsentDeny": "Deny",
-  "abhaConsentApproveFor": "Approve for {time}",
-  "@abhaConsentApproveFor": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentSending": "Sending…",
-  "abhaConsentRecallLater": "If you stop later, what was seen or saved can’t be taken back.",
-  "abhaConsentRecall": "What was seen or saved can’t be taken back.",
-  "abhaConsentPickOne": "To approve, pick at least one",
-  "abhaConsentGiven": "Consent given",
-  "abhaConsentReceipt": "Receipt",
-  "abhaConsentDenied": "Denied. Nothing was shared",
-  "abhaConsentOffline": "You are offline. Nothing was changed",
-  "abhaConsentUnsure": "No answer came. It may have gone through",
-  "abhaConsentNotDone": "That did not work. Nothing was changed",
-  "abhaConsentRequestGone": "This request is no longer available",
-  "abhaConsentSeeAll": "See your consents",
-  "abhaConsentWhichDates": "Records from when?",
-  "abhaConsentAsked": "They asked for {what}.",
-  "@abhaConsentAsked": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentAskedTime": "They asked for {time}. It ends by itself.",
-  "@abhaConsentAskedTime": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentFrom": "From",
-  "abhaConsentTo": "To",
-  "abhaConsentDone": "Done",
-  "abhaConsentHowLong": "Access for how long?",
-  "abhaConsentUntil": "Until {day}",
-  "@abhaConsentUntil": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentOpened": "{n, plural, =1{Opened once, {day}} other{Opened {n} times, last {day}}}",
-  "@abhaConsentOpened": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentNotOpened": "Not opened yet",
-  "abhaConsentOpenedSome": "Records opened",
-  "abhaConsentYouGave": "You gave consent",
-  "abhaConsentId": "Consent ID",
-  "abhaConsentEnds": "Ends",
-  "abhaConsentSignature": "Signature",
-  "abhaConsentSigned": "Signed, HIE-CM",
-  "abhaConsentUnsigned": "Not signed yet",
-  "abhaConsentStop": "Stop sharing",
-  "abhaConsentStopping": "Stopping…",
-  "abhaConsentStopSure": "Stop sharing?",
-  "abhaConsentStopsNow": "This consent ends at once.",
-  "abhaConsentKeep": "Keep sharing",
-  "abhaConsentStopYes": "Stop",
-  "abhaConsentSayCloses": "The way to {who} closes",
-  "@abhaConsentSayCloses": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentStopped": "Sharing stopped",
-  "abhaConsentStopOffline": "You are offline. Sharing was not stopped",
-  "abhaConsentStopUnsure": "No answer came. Sharing may still be on",
-  "abhaConsentStopFailed": "That did not work. Sharing goes on",
-  "abhaConsentInactive": "This consent is no longer active",
-  "abhaConsentReportRequest": "Report this request",
-  "abhaConsentReportMisuse": "Report misuse",
-  "abhaConsentReportOpen": "We look into it. Nothing is shared until you approve.",
-  "abhaConsentReportRuns": "We look into it. Sharing goes on until you stop it.",
-  "abhaConsentReportWhat": "What looks wrong?",
-  "abhaConsentReportHelp": "You can leave this empty",
-  "abhaConsentReportSend": "Send report",
-  "abhaConsentReported": "Reported. Your number is {reference}",
-  "@abhaConsentReported": {
-    "placeholders": {
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaConsentReportChat": "Chat with us",
-  "abhaConsentReportOffline": "You are offline. The report was not sent",
-  "abhaConsentReportUnsure": "No answer came. The report may have been sent",
-  "abhaConsentReportFailed": "That did not work. The report was not sent",
-  "abhaEmergencyTitle": "Emergency access",
-  "abhaEmergencyClosed": "Closed",
-  "abhaEmergencyClosedSub": "No doctor or hospital can ask for your records in an emergency.",
-  "abhaEmergencyOpen": "Open on request",
-  "abhaEmergencyOpenSub": "Nothing is shared until a verified doctor or hospital asks.",
-  "abhaEmergencyAllow": "Allow emergency requests",
-  "abhaEmergencyLength": "{length, select, oneDay{24 hours} sevenDays{7 days} other{Pick a date}}",
-  "@abhaEmergencyLength": {
-    "placeholders": {
-      "length": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaEmergencyLasts": "Each lasts {time}",
-  "@abhaEmergencyLasts": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaEmergencyUntil": "Until {when}",
-  "@abhaEmergencyUntil": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaEmergencyCanRead": "They can read only",
-  "abhaEmergencyIfAllowed": "If allowed, they can read only",
-  "abhaEmergencyNotThese": "No reports or prescriptions",
-  "abhaEmergencyTold": "You are always told, and it is logged.",
-  "abhaEmergencyAlwaysTold": "You are always told.",
-  "abhaEmergencyChanges": "Changes",
-  "abhaEmergencyNoChanges": "No changes yet",
-  "abhaEmergencyChange": "{change, select, turnedOn{Turned on} turnedOff{Turned off} other{Ended by itself}}",
-  "@abhaEmergencyChange": {
-    "placeholders": {
-      "change": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaEmergencySayHistory": "Consent history",
-  "abhaEmergencyAsk": "Turn on emergency access?",
-  "abhaEmergencyEach": "Each request lasts",
-  "abhaEmergencyEnds": "Ends",
-  "abhaEmergencyPick": "Pick a date and a time",
-  "abhaEmergencyWhichDay": "Which day?",
-  "abhaEmergencyWhichTime": "What time?",
-  "abhaEmergencyFuture": "Choose a time in the future.",
-  "abhaEmergencyUnlock": "Unlock phone and turn on",
-  "abhaEmergencyTurningOn": "Turning on…",
-  "abhaEmergencyLeave": "Leave it off",
-  "abhaEmergencyLocked": "Your phone was not unlocked. Emergency access stays off.",
-  "abhaEmergencyOffline": "You are offline. Emergency access stays off.",
-  "abhaEmergencyUnsure": "No answer came. It may be on, so check the switch.",
-  "abhaEmergencyFailed": "That did not work. Emergency access stays off.",
-  "abhaEmergencyIsOn": "Emergency access is on",
-  "abhaEmergencyIsOff": "Emergency access is off",
-  "abhaEmergencyStillOnOffline": "You are offline. Emergency access is still on",
-  "abhaEmergencyMaybeOn": "No answer came. Emergency access may still be on",
-  "abhaEmergencyStillOn": "That did not work. Emergency access is still on",
-  "abhaLinkedRecordsRefresh": "Refresh records",
-  "abhaLinkedRecordsFetching": "Fetching from ABDM…",
-  "abhaLinkedRecordsNew": "New this week",
-  "abhaLinkedRecordsEarlier": "Earlier",
-  "abhaLinkedRecordsAll": "All records",
-  "abhaLinkedRecordsVisit": "Visit",
-  "abhaLinkedRecordsFrom": "Where these come from",
-  "abhaLinkedRecordsFromSub": "Fetched over ABDM. The hospital or lab keeps the original.",
-  "abhaLinkedRecordsLink": "Link a hospital or lab",
-  "abhaLinkedRecordsNone": "No records yet",
-  "abhaLinkedRecordsNoneSub": "Link a hospital or lab to bring them here.",
-  "abhaLinkedRecordsDone": "Your records are up to date",
-  "abhaLinkedRecordsOffline": "You are offline. Your saved records are here",
-  "abhaLinkedRecordsAbdm": "ABDM did not answer. Try again later",
-  "abhaLinkedRecordsFacility": "A hospital or lab did not answer. Try again later",
-  "abhaLinkedRecordsNotLinked": "Link a hospital or lab first",
-  "privacyArtefactBack": "Go back",
-  "privacyArtefactLogged": "Every view logged",
-  "privacyArtefactStop": "Stop any time",
-  "privacyArtefactSigned": "Signed",
-  "privacyArtefactUnsigned": "Not signed yet",
-  "privacyArtefactDevelopers": "For developers",
-  "privacyArtefactRaw": "Raw record",
-  "privacyArtefactFrom": "FHIR R4, from the ABDM consent manager",
-  "privacyArtefactCopy": "Copy",
-  "privacyArtefactDownload": "Download",
-  "privacyArtefactCopied": "Raw record copied",
-  "privacyArtefactNotCopied": "Could not copy. Select the text instead",
-  "privacyArtefactVerify": "Verify it with the HIE-CM public key.",
-  "privacyArtefactNoSignature": "Unsigned. The signature is added when you approve.",
   "consentYou": "You",
   "consentNothingYet": "Nothing shared yet",
   "consentNotVerified": "Not verified",
@@ -6434,731 +7719,6 @@
       }
     }
   },
-  "privacyKind": "{kind, select, opConsultation{Visits} diagnosticReport{Tests} prescription{Medicines} dischargeSummary{Hospital stays} immunization{Vaccines} invoice{Bills} wellness{Wellness} healthDocument{Papers} other{{kind}}}",
-  "@privacyKind": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyLeft": "{unit, select, hour{{n, plural, =0{Ends soon} =1{1 hour left} other{{n} hours left}}} day{{n, plural, =1{1 day left} other{{n} days left}}} other{{n, plural, =1{1 month left} other{{n} months left}}}}",
-  "@privacyLeft": {
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "privacyEnds": "Ends {day}",
-  "@privacyEnds": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyWhoSaw": "Who saw your records",
-  "privacyRights": "Your data rights",
-  "privacyComplain": "Make a complaint",
-  "privacyNotNow": "Not now",
-  "privacyTitle": "Privacy",
-  "privacyCanSee": "Can see your records",
-  "privacyAll": "All",
-  "privacySayAll": "All who can see your records",
-  "privacySayViewer": "{name} can see some of your records, {left}",
-  "@privacySayViewer": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "left": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNobody": "Nobody can open your records",
-  "privacyYourData": "Your data",
-  "privacyYourRights": "Your rights",
-  "privacySayYourRights": "Your rights: see, correct, erase, complain",
-  "privacyExport": "Export",
-  "privacySayExport": "Export all data, as PDF and FHIR",
-  "privacyStopAll": "Stop all sharing",
-  "privacyStopAllAsk": "Stop all sharing?",
-  "privacyStopAllStays": "Emergency access stays as you set it.",
-  "privacyStopAllEnds": "Every share, consent and assistant ends now",
-  "privacyStopAllSeen": "What was seen or saved stays",
-  "privacyStopAllNext": "Next visits may ask again",
-  "privacyStopAllDo": "Stop all",
-  "privacyStopAllDone": "All shares and consents ended",
-  "privacyStopAllNone": "Nothing was shared",
-  "privacyReceipt": "Receipt",
-  "privacyUnsure": "No answer came. Check it, then try again",
-  "privacyStopShareAsk": "Stop sharing with {name}?",
-  "@privacyStopShareAsk": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyStopShareWhat": "{kinds}. Ends {day}.",
-  "@privacyStopShareWhat": {
-    "placeholders": {
-      "kinds": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyStopShare": "Stop sharing",
-  "privacyStopShareDone": "{name} can no longer open them",
-  "@privacyStopShareDone": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "privacySettings": "Settings",
-  "privacyAssistants": "AI assistants",
-  "privacyAssistantsOn": "{n, plural, =0{None} other{{n} on}}",
-  "@privacyAssistantsOn": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "privacySwitch": "{which, select, lock{Face or fingerprint lock} location{Location in SOS} usage{Usage data} other{Anonymous research}}",
-  "@privacySwitch": {
-    "placeholders": {
-      "which": {
-        "type": "String"
-      }
-    }
-  },
-  "privacySwitchMeans": "{which, select, lock{Needed to open the app.} location{Sent only during an active SOS. Without it, say where you are.} usage{Counts how the app is used. Never holds health data.} other{Trends without your identity. Kept up to 24 months, deleted within 30 days of leaving.}}",
-  "@privacySwitchMeans": {
-    "placeholders": {
-      "which": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyDetails": "Details",
-  "privacyServers": "Scan, sync, share and export run on our servers, for that task only.",
-  "privacyResearchAsk": "Join anonymous research?",
-  "privacyResearchSub": "Only trends, with your identity removed.",
-  "privacyResearchNames": "No name, contacts or documents",
-  "privacyResearchKept": "Kept up to 24 months",
-  "privacyResearchGone": "Deleted within 30 days of leaving",
-  "privacyResearchJoin": "Join",
-  "privacySignOutOthers": "Sign out other devices",
-  "privacySignOutAsk": "Sign out other devices?",
-  "privacySignOutStays": "This phone stays signed in.",
-  "privacySignOutLast": "Last used {day}",
-  "@privacySignOutLast": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "privacySignOutNone": "No other device is signed in",
-  "privacySignOutDo": "Sign out",
-  "privacySignOutDone": "Signed out of all other devices",
-  "privacyDelete": "Delete account",
-  "privacyDeleteAlso": "Also ends the use of your health data",
-  "privacyLogNone": "Nobody has opened your records",
-  "privacyLogYou": "You",
-  "privacyLogExported": "Exported a copy",
-  "privacyLogEmergency": "Emergency access",
-  "privacyLogReported": "{what}, reported",
-  "@privacyLogReported": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyLogUnknown": "Someone you don’t know? Tap to report.",
-  "privacyLogManage": "Manage consents",
-  "privacyLogAllowedBy": "Allowed by",
-  "privacyLogBasis": "{basis, select, consent{Your consent} emergency{Emergency access} other{You}}",
-  "@privacyLogBasis": {
-    "placeholders": {
-      "basis": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyLogAccessNow": "Access",
-  "privacyLogEndedOn": "Ended {day}",
-  "@privacyLogEndedOn": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyLogEndedEarly": "Ended early",
-  "privacyLogGlass": "Also called Break the Glass.",
-  "privacyLogReportWhy": "Don’t know them? Report it, we look into it.",
-  "privacyLogReportedOn": "You reported this {day}. We look into it.",
-  "@privacyLogReportedOn": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyLogStillOpen": "Reporting does not end their access.",
-  "privacyLogNotYou": "Was this not you? Tell us.",
-  "privacyLogReport": "Report this",
-  "privacyLogReportDone": "Reported. We look into it",
-  "privacyLogAccess": "See their access",
-  "privacyLogWrite": "Write to us",
-  "privacyRules": "Laws and rules we design for",
-  "privacyRulesNot": "The list we work to, not a certificate",
-  "privacyRuleTopic": "{topic, select, privacy{Privacy} records{Records} care{Care} other{Security}}",
-  "@privacyRuleTopic": {
-    "placeholders": {
-      "topic": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRuleName": "{rule, select, dpdp{DPDP Act 2023} gdpr{GDPR} hipaa{HIPAA} abdm{ABDM} fhir{HL7 FHIR R4} telemedicine{Telemedicine} pharmacy{Pharmacy rules} consumer{Consumer rules} nhcx{NHCX} cert{IT Act and CERT-In} iso{ISO 27001:2022} soc{SOC 2 Type II} other{WCAG 2.1 AA}}",
-  "@privacyRuleName": {
-    "placeholders": {
-      "rule": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRuleFull": "{rule, select, dpdp{Digital Personal Data Protection Act} gdpr{General Data Protection Regulation} hipaa{Health Insurance Portability and Accountability Act} abdm{Ayushman Bharat Digital Mission} fhir{Fast Healthcare Interoperability Resources} telemedicine{Telemedicine Practice Guidelines, India} pharmacy{Drugs and Cosmetics Act, Schedules H and H1} consumer{Consumer Protection (E-Commerce) Rules, 2020} nhcx{National Health Claims Exchange} cert{Information Technology Act, 2000, and CERT-In Directions, 2022} iso{Information security management} soc{Service Organization Controls} other{Web Content Accessibility Guidelines, and India’s IS 17802}}",
-  "@privacyRuleFull": {
-    "placeholders": {
-      "rule": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRuleSay": "{rule, select, dpdp{India} gdpr{European Union} hipaa{United States} abdm{India’s record network} fhir{Shared file format} telemedicine{Online visits} pharmacy{Selling medicines} consumer{Prices and refunds} nhcx{Insurance claims} cert{Cyber attacks} iso{Managing security} soc{Security audit} other{Usable by everyone}}",
-  "@privacyRuleSay": {
-    "placeholders": {
-      "rule": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRuleWhat": "{rule, select, dpdp{India’s data protection law.} gdpr{It covers people in the EU.} hipaa{For care partners in the US: doctors, insurers and those who work for them.} abdm{It links your records to one ABHA number. They are shared only with your consent.} fhir{The common format for health records. ABDM uses it too.} telemedicine{India’s rules for seeing a doctor online.} pharmacy{Who may sell medicines, and which need a prescription.} consumer{India’s rules for anyone who sells online.} nhcx{India’s shared system for sending claims to insurers.} cert{India’s law on keeping digital data safe.} iso{An international standard for security in a company.} soc{How an outside auditor tests a service.} other{Apps that people with disabilities can use.}}",
-  "@privacyRuleWhat": {
-    "placeholders": {
-      "rule": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRuleAsks": "{rule, select, dpdp{A plain notice first\nWithdrawing as easy as agreeing\nWays to see, correct and erase\nSomeone you name to act for you\nLeaks told to you and the Data Protection Board\nA parent’s verified consent under 18} gdpr{A copy of your data to take with you\nYour data erased when you ask\nSomeone to reach about your data} hipaa{Health data kept safe, stored or sent\nAccess only for those who need it\nA log of who opened what\nA signed agreement with partners} abdm{ABHA created, linked and checked\nEach record linked to its visit\nRecords fetched only with consent} fhir{Records other systems can read\nA copy you can take elsewhere} telemedicine{A registered doctor, with name, degree and number\nYour age and identity checked first\nYour consent before any recording\nNo Schedule X or narcotic drugs\nAdvice from a doctor, never from AI} pharmacy{Sale only by licensed pharmacies\nA pharmacist’s check on every order\nA prescription for Schedule H and H1\nGenerics only from licensed makers} consumer{Full price with taxes before you pay\nThe seller’s name and refund terms\nComplaints confirmed in 48 hours\nComplaints settled within a month} nhcx{Claims sent in one standard form\nCashless approval without paper\nClaim status from the insurer} cert{Attacks reported within 6 hours\nLogs kept in India for 180 days\nA yearly security audit from outside} iso{Risks that are known and planned for\nChanges made in a controlled way\nChecks on suppliers and cloud services\nYearly audits from outside} soc{Controls that keep it secure, running and private\nA test over months, not on one day} other{Enough contrast to read every word\nNames for screen readers to speak\nText that can grow and still fit}}",
-  "@privacyRuleAsks": {
-    "placeholders": {
-      "rule": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRuleDo": "{rule, select, dpdp{Use your data rights} gdpr{Open privacy} abdm{Open ABHA} fhir{Export your data} telemedicine{Find a doctor} pharmacy{Open pharmacy} consumer{Make a complaint} other{See your claims}}",
-  "@privacyRuleDo": {
-    "placeholders": {
-      "rule": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRuleAsksFor": "It asks for",
-  "privacyRuleNoProof": "Not a certificate.",
-  "privacyRuleConsent": "See a consent record",
-  "privacyYouCan": "What you can do",
-  "privacyNoticeTitle": "Privacy and terms",
-  "privacyNoticeWhich": "Which text",
-  "privacyNoticeTerms": "Terms",
-  "privacyNoticeNever": "Never sold. No ads.",
-  "privacyNoticePart": "{part, select, what{What we collect} who{Who receives it} other{How long we keep it}}",
-  "@privacyNoticePart": {
-    "placeholders": {
-      "part": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeWord": "{data, select, identity{Identity} health{Health} abha{ABHA} visits{Visits} orders{Orders} payments{Payments} location{Location} other{Device}}",
-  "@privacyNoticeWord": {
-    "placeholders": {
-      "data": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeName": "{data, select, identity{Identity and contact} health{Health records} abha{ABHA details} visits{Consultations} orders{Medicine orders} payments{Payments and insurance} location{Location} other{Device and security logs}}",
-  "@privacyNoticeName": {
-    "placeholders": {
-      "data": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeWhy": "{data, select, identity{Create your account and reach you} health{Store them and show only who you choose} abha{Fetch records over ABDM, with consent} visits{Run online visits. Recording needs a separate consent.} orders{Shared with the pharmacy you pick} payments{Take payment and file claims} location{Only during SOS or a nearby search} other{Keep your account secure. Kept 1 year.}}",
-  "@privacyNoticeWhy": {
-    "placeholders": {
-      "data": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeItems": "{data, select, identity{Name, date of birth, sex, mobile, email, address} health{Reports, prescriptions, allergies and conditions you add or link. Readings only if you share them.} abha{ABHA number and address, linked hospitals and labs, consent records} visits{Bookings, chat, consultation notes, e-prescriptions} orders{Prescriptions, items, delivery address} payments{Payment references, never card or UPI PINs. Policy details, claims.} location{Your position while an SOS is active or you search nearby} other{Device model, app version, IP address, access logs}}",
-  "@privacyNoticeItems": {
-    "placeholders": {
-      "data": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeTo": "{who, select, care{Doctors, pharmacies, insurer} abdm{Hospitals and labs} contacts{Emergency contacts} assistants{AI assistants} other{Processors}}",
-  "@privacyNoticeTo": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeToWhen": "{who, select, care{Only what the task needs} abdm{Only under your ABDM consent} contacts{During an SOS you start} assistants{Only what you pick, for 7 days} other{Cloud, SMS and payments, for us}}",
-  "@privacyNoticeToWhen": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeKept": "{what, select, vault{Your records} visits{Consultations} invoices{Invoices} other{Security logs}}",
-  "@privacyNoticeKept": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeKeptFor": "{what, select, vault{Until you delete them} visits{3 years} invoices{As tax law requires} other{1 year}}",
-  "@privacyNoticeKeptFor": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeChoices": "Your choices",
-  "privacyNoticeWithdraw": "Withdraw a consent",
-  "privacyNoticeAgain": "We ask again before any new use.",
-  "privacyNoticeVersion": "Notice {version}, DPDP Act, 2023",
-  "@privacyNoticeVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNoticeSayVersion": "Read the full notice, version {version}, DPDP Act, 2023",
-  "@privacyNoticeSayVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyTermsNoSos": "Not an emergency service",
-  "privacyTermsName": "{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} scores{Scores are not a diagnosis} fees{Fees show before you pay} other{18 or older}}",
-  "@privacyTermsName": {
-    "placeholders": {
-      "term": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyTermsSay": "{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} scores{They are wellness insights.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}",
-  "@privacyTermsSay": {
-    "placeholders": {
-      "term": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyTermsLaw": "Governed by the laws of India",
-  "privacyTermsFull": "Read the full terms",
-  "privacyRightsFree": "Free. It never affects your care.",
-  "privacyRightsComing": "On its way by",
-  "privacyRightsReady": "Ready",
-  "privacyRequestKind": "{kind, select, summary{Data summary} download{Data export} other{Correction}}",
-  "@privacyRequestKind": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRequestRef": "Ref {reference}",
-  "@privacyRequestRef": {
-    "placeholders": {
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRequestSay": "{kind}, due by {day}, reference {reference}",
-  "@privacyRequestSay": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      },
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyRequestFiles": "Tap a file to open it.",
-  "privacyRequestAnswered": "Answered",
-  "privacySee": "See",
-  "privacySeeWhat": "Your data",
-  "privacySaySee": "See your data: what we hold and who receives it",
-  "privacyDownload": "Download",
-  "privacyDownloadIn": "In 2 days",
-  "privacySayDownload": "Download my data, in 2 days, as PDF and FHIR R4",
-  "privacyCorrect": "Correct",
-  "privacyCorrectWhat": "Your details",
-  "privacyWithdraw": "Withdraw",
-  "privacyWithdrawWhat": "A consent",
-  "privacyNominee": "Nominee",
-  "privacyNomineeNone": "Not chosen",
-  "privacySayNominee": "Nominee: {name}. Acts only if you die or can’t",
-  "@privacySayNominee": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyErase": "Erase",
-  "privacyEraseWhat": "For good",
-  "privacySayErase": "Erase my data, for good. Closes your account",
-  "privacyNotice": "Privacy notice",
-  "privacyAnswerIn": "Answer within {n} days",
-  "@privacyAnswerIn": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "privacyHeldTitle": "What we hold about you",
-  "privacyHeldRecords": "records",
-  "privacyHeldMedicines": "medicines",
-  "privacyHeldConsents": "ABHA consents",
-  "privacyHeldProfile": "Profile",
-  "privacyHeldFact": "{fact, select, name{Name} birthDate{Date of birth} sex{Sex} mobile{Mobile} email{Email} other{Address}}",
-  "@privacyHeldFact": {
-    "placeholders": {
-      "fact": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyHeldAbha": "{n, plural, =1{1 hospital or lab linked} other{{n} hospitals and labs linked}}",
-  "@privacyHeldAbha": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "privacyHeldNoAbha": "Not linked",
-  "privacyHeldShared": "Shared with",
-  "privacyHeldNobody": "Nobody now",
-  "privacyHeldProcessors": "Processors",
-  "privacyHeldPhone": "Readings and doses stay on this phone, unless you share them.",
-  "privacyHeldCopy": "Send me the full copy",
-  "privacyNomineeTitle": "Choose a nominee",
-  "privacyNomineeWhat": "Uses your data rights if you die or can’t act. Change it any time.",
-  "privacyNomineeNever": "Never sees your records now.",
-  "privacyNomineeChoose": "Choose {name}",
-  "@privacyNomineeChoose": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNomineePick": "Pick one of your contacts",
-  "privacyNomineeIs": "{name} is your nominee",
-  "@privacyNomineeIs": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNomineeSet": "{name} is now your nominee",
-  "@privacyNomineeSet": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNomineeRemove": "Remove nominee",
-  "privacyNomineeRemoved": "Nominee removed",
-  "privacyNomineeNoContacts": "Add an emergency contact first",
-  "privacyNomineeAdd": "Add a contact",
-  "privacyRelation": "{relation, select, spouse{Husband or wife} parent{Parent} sibling{Brother or sister} child{Child} friend{Friend} doctor{Doctor} other{Neighbour}}",
-  "@privacyRelation": {
-    "placeholders": {
-      "relation": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyCorrectTitle": "Correct your data",
-  "privacyCorrectNow": "Name, phone, address",
-  "privacyCorrectAtOnce": "Change it yourself",
-  "privacyCorrectElse": "Something else, such as a record",
-  "privacyCorrectHint": "What is wrong, and what is right?",
-  "privacyCorrectMissing": "Write what is wrong",
-  "privacyTooLong": "Up to 2,000 letters",
-  "privacyCorrectSend": "Ask to correct it",
-  "privacyCorrectSent": "Asked. Answer by {day}",
-  "@privacyCorrectSent": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "privacySending": "Sending…",
-  "privacyComplainYou": "You",
-  "privacyOfficer": "Grievance Officer",
-  "privacyOfficerNone": "To be added",
-  "privacySayOfficer": "You write to our Grievance Officer in India: {name}",
-  "@privacySayOfficer": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyComplainFirst": "Write to us first",
-  "privacyComplainCare": "It never affects your care.",
-  "privacyLatest": "At the latest",
-  "privacyLatestHours": "hours",
-  "privacyLatestDays": "days",
-  "privacyLatestWhat": "{what, select, confirmed{Confirmed} resolved{Resolved} other{Data requests}}",
-  "@privacyLatestWhat": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "privacySayLatest": "{what} within {n} {unit}",
-  "@privacySayLatest": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyComplaints": "Your complaints",
-  "privacyComplaintState": "{state, select, sent{Sent, not confirmed yet} confirmed{Confirmed, answer by {day}} other{Answered}}",
-  "@privacyComplaintState": {
-    "placeholders": {
-      "state": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyNotResolved": "Not resolved?",
-  "privacyBody": "{body, select, board{Data Protection Board} abdm{ABDM grievance portal} council{State Medical Council or NMC} drugs{State Drugs Control} insurance{IRDAI Bima Bharosa} other{National Consumer Helpline}}",
-  "@privacyBody": {
-    "placeholders": {
-      "body": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyBodyFor": "{body, select, board{Use of your data} abdm{ABHA and consents} council{A doctor} drugs{A pharmacy or medicine} insurance{An insurance claim} other{Orders and refunds}}",
-  "@privacyBodyFor": {
-    "placeholders": {
-      "body": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyCallNumber": "Call {number}",
-  "@privacyCallNumber": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyOfficerAlso": "The Grievance Officer also answers for data protection.",
-  "privacyComplainWrite": "Write your complaint",
-  "privacyComplainSignIn": "Sign in to write",
-  "privacyOfficerReach": "How to reach the Grievance Officer",
-  "privacyOfficerName": "Name",
-  "privacyOfficerEmail": "Email",
-  "privacyOfficerPhone": "Phone",
-  "privacyOfficerAddress": "Address",
-  "privacyOfficerWrite": "Write an email",
-  "privacyOfficerCall": "Call",
-  "privacyOfficerMissing": "Nobody is named yet. Your complaint in the app still counts.",
-  "privacyComplainAbout": "What is it about?",
-  "privacyComplainTopic": "{topic, select, dataUse{My data} abha{ABHA} doctor{A doctor} pharmacy{Pharmacy} insuranceClaim{Insurance} payment{Payment} other{Something else}}",
-  "@privacyComplainTopic": {
-    "placeholders": {
-      "topic": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyComplainTopicMissing": "Pick what it is about",
-  "privacyComplainText": "What happened?",
-  "privacyComplainTextMissing": "Write what happened",
-  "privacyComplainAddFile": "Add a file",
-  "privacyComplainSend": "Send complaint",
-  "privacyComplainSent": "Sent. Reference {reference}",
-  "@privacyComplainSent": {
-    "placeholders": {
-      "reference": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyComplaintSent": "{reference}, sent {day}",
-  "@privacyComplaintSent": {
-    "placeholders": {
-      "reference": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyComplaintConfirmBy": "Confirmed by {day}",
-  "@privacyComplaintConfirmBy": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyComplaintAnswer": "Our answer",
-  "privacyComplaintNext": "If we do not solve it",
-  "privacyAiFrom": "{kinds}",
-  "@privacyAiFrom": {
-    "placeholders": {
-      "kinds": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyAiYours": "Your assistant",
-  "privacyAiMany": "{n} assistants",
-  "@privacyAiMany": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "privacyAiNobody": "Nobody",
-  "privacyAiRecord": "Your records",
-  "privacyAiCanRead": "{who} can read: {kinds}",
-  "@privacyAiCanRead": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      },
-      "kinds": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyAiNone": "No assistant can read",
-  "privacyAiManyRead": "{n} can read",
-  "@privacyAiManyRead": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "privacyAiOnlyReads": "Only reads",
-  "privacyAiEndsItself": "Ends by itself",
-  "privacyAiSevenDays": "Ends after 7 days",
-  "privacyAiListed": "Every read listed",
-  "privacyAiLastRead": "Read {when}",
-  "@privacyAiLastRead": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "privacyAiNotRead": "Has read nothing yet",
-  "privacyAiNotBack": "What it has read cannot be taken back",
-  "privacyAiConnect": "Connect an assistant",
-  "privacyAiWaiting": "Waiting for you to sign in to it",
-  "privacyAiWaitingNothing": "It can read nothing yet.",
-  "privacyAiOpenAgain": "Open the page again",
-  "privacyAiRead": "Can read",
-  "privacyAiCannot": "Cannot",
-  "privacyAiCannotWhat": "Sign, pay, share or delete",
-  "privacyAiLast": "Last read",
-  "privacyAiNothing": "Nothing yet",
-  "privacyAiEnds": "Ends",
-  "privacyAiReads": "What it read",
-  "privacyAiAllReads": "Who saw your records",
-  "privacyAiNotChecked": "Not checked by us. It is not a doctor.",
-  "privacyAiStop": "Stop access",
-  "privacyAiStopped": "Stopped. It can no longer read",
-  "privacyAiGone": "It had already ended",
-  "privacyAiPick": "What may it read?",
-  "privacyAiPickPapers": "Papers include allergies and mental health notes.",
-  "privacyAiPickFirst": "Pick at least one",
-  "privacyAiGoOn": "Agree, pick the assistant",
-  "privacyAiOpens": "A page opens. There you sign in to it.",
-  "privacyAiAdults": "Only for adults",
-  "privacyAiAdultsWhy": "Under 18, no assistant can be connected.",
-  "privacyAiBorn": "Add your date of birth first",
-  "privacyAiBornWhy": "Assistants are only for adults.",
-  "privacyAiBornAdd": "Your details",
   "deleteTitle": "Delete your account?",
   "deleteSub": "Your records, medicines and contacts go.",
   "deleteAfter": "Erased after 14 days",
@@ -7206,465 +7766,40 @@
     }
   },
   "copyAlready": "It is already on its way",
-  "familyTitle": "Family and sharing",
-  "familySharedWithYou": "Shared with you",
-  "familyNomineeFor": "You are nominee for",
-  "familyNomineeCan": "As nominee, you can let a verified hospital read their records in an emergency. You never see them.",
-  "familyNobody": "Nothing shared with you",
-  "familyNobodyWhy": "Records from your family show here once they share them.",
-  "familyLookUntil": "View only, until {day}",
-  "@familyLookUntil": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "familyNoRequest": "No active request",
-  "familyConsentOver": "Consent ended",
-  "familyLeft": "{number} {unit} left",
-  "@familyLeft": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "familyUnitLeft": "{unit} left",
-  "@familyUnitLeft": {
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "familyDays": "{n, plural, =1{day} other{days}}",
-  "@familyDays": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "familyHours": "{n, plural, =1{hour} other{hours}}",
-  "@familyHours": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "familyMinutes": "{n, plural, =1{minute} other{minutes}}",
-  "@familyMinutes": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "familySayRole": "{name}, emergency consent, {state}",
-  "@familySayRole": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "state": {
-        "type": "String"
-      }
-    }
-  },
-  "familyNamedYou": "{name} named you as nominee",
-  "@familyNamedYou": {
+  "newsResult": "{name} is in",
+  "@newsResult": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
-  "familySayWouldGo": "{name}’s records would go to a verified hospital, never to you",
-  "@familySayWouldGo": {
+  "newsVisit": "Visit confirmed",
+  "newsAsked": "{who} asks for records",
+  "@newsAsked": {
     "placeholders": {
-      "name": {
+      "who": {
         "type": "String"
       }
     }
   },
-  "familyOnlyIf": "Only if {name} can’t answer in a serious emergency",
-  "@familyOnlyIf": {
+  "newsSeen": "Seen by {who}",
+  "@newsSeen": {
     "placeholders": {
-      "name": {
+      "who": {
         "type": "String"
       }
     }
   },
-  "familyYouApprove": "You approve the hospital that treats them",
-  "familyNeverSee": "You never get or see the records",
-  "familyYou": "You",
-  "familySayShares": "{name} lets you look at their records, nothing more",
-  "@familySayShares": {
+  "newsSynced": "Records up to date",
+  "newsEmergency": "Emergency access used",
+  "newsBody": "{part} changed",
+  "@newsBody": {
     "placeholders": {
-      "name": {
+      "part": {
         "type": "String"
       }
     }
   },
-  "familyLookOnly": "View only",
-  "familyCanEnd": "{name} can end this any time",
-  "@familyCanEnd": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "familyUntil": "Until {day}",
-  "@familyUntil": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "familySayLeft": "{number} {unit} left. Ends {when}",
-  "@familySayLeft": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      },
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "familyRecords": "Health records",
-  "familyMedicineList": "Medicine list",
-  "familyMedicines": "Medicines",
-  "familyDetails": "Details",
-  "familySharedBy": "Shared by",
-  "familyIncludes": "Includes",
-  "familyStarted": "Started",
-  "familyEnds": "Ends",
-  "familyEnded": "Ended",
-  "familyView": "View {name}’s records",
-  "@familyView": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "familyBack": "Back to your profile",
-  "familyShareEnded": "Sharing has ended",
-  "familyShareEndedWhy": "You can’t see these records any more.",
-  "familyRecordsOf": "{name}’s records",
-  "@familyRecordsOf": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "familyCopyUntil": "A copy, view only, until {day}",
-  "@familyCopyUntil": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "familyNothingYet": "Nothing in it yet",
-  "familyKind": "{kind, select, opConsultation{doctor’s notes} diagnosticReport{test reports} prescription{prescriptions and medicines} dischargeSummary{discharge summaries} immunization{vaccines} invoice{bills} wellness{readings} healthDocument{other papers} other{{kind}}}",
-  "@familyKind": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      }
-    }
-  },
-  "familyConsent": "Emergency consent",
-  "familyEndsItself": "Ends by itself {when}",
-  "@familyEndsItself": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "familySayGoesTo": "{name}’s records go to {hospital}, not to you",
-  "@familySayGoesTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "hospital": {
-        "type": "String"
-      }
-    }
-  },
-  "familyNotYou": "The hospital sees them, not you",
-  "familyAsNominee": "You approved it as {name}’s nominee",
-  "@familyAsNominee": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "familyConsentEnded": "Emergency consent has ended",
-  "familyConsentEndedWhy": "Ended {when}. Only the hospital had access, never you.",
-  "@familyConsentEndedWhy": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "familyChecked": "Verified hospital",
-  "familyNotChecked": "Hospital not verified",
-  "familyPurpose": "{purpose, select, emergencyCare{Emergency care} other{{purpose}}}",
-  "@familyPurpose": {
-    "placeholders": {
-      "purpose": {
-        "type": "String"
-      }
-    }
-  },
-  "familyOpened": "{n, plural, =0{Not opened yet} =1{Opened once} other{Opened {n} times}}",
-  "@familyOpened": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "familyApproved": "What you approved",
-  "familyPatient": "Patient",
-  "familyApprovedBy": "Approved by",
-  "familyYouNominee": "You, as nominee",
-  "familyGoesTo": "Goes to",
-  "familyAskedBy": "Asked by",
-  "familyFor": "For",
-  "familyFact": "{fact, select, bloodGroup{blood group} allergies{allergies} currentMedicines{current medicines} activeConditions{conditions} emergencySummary{emergency summary} other{{fact}}}",
-  "@familyFact": {
-    "placeholders": {
-      "fact": {
-        "type": "String"
-      }
-    }
-  },
-  "familyRecordsFrom": "Records from",
-  "familyDates": "{from} to {to}",
-  "@familyDates": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "familyOpenedName": "Opened",
-  "familyOpenedTimes": "{n, plural, =0{Not yet} =1{Once} other{{n} times}}, counted by the hospital",
-  "@familyOpenedTimes": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "profileTitle": "You",
-  "profileSayEdit": "{name}, number ending {end}. Edit your details",
-  "@profileSayEdit": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "end": {
-        "type": "String"
-      }
-    }
-  },
-  "profileMedicalId": "Medical ID",
-  "profileIncomplete": "Incomplete",
-  "profileAbha": "ABHA",
-  "profileNotLinked": "Not linked",
-  "profileSayAbha": "ABHA, number ending {end}",
-  "@profileSayAbha": {
-    "placeholders": {
-      "end": {
-        "type": "String"
-      }
-    }
-  },
-  "profileContacts": "Contacts",
-  "profileContactsOf": "Contacts, {n}",
-  "@profileContactsOf": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "profileSayContacts": "Emergency contacts, {n} saved",
-  "@profileSayContacts": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "profileNoneYet": "None yet",
-  "profileInsurance": "Insurance",
-  "profileSayInsurance": "Insurance, {insurer}",
-  "@profileSayInsurance": {
-    "placeholders": {
-      "insurer": {
-        "type": "String"
-      }
-    }
-  },
-  "profileMainDoctor": "Main doctor",
-  "profileSayMainDoctor": "Main doctor, {name}",
-  "@profileSayMainDoctor": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "profileNotChosen": "Not chosen",
-  "profileFamily": "Family",
-  "profileSayFamily": "Family and sharing",
-  "profileSettings": "Settings",
-  "profilePrivacy": "Privacy",
-  "profileNotifications": "Notifications",
-  "profileReminders": "Reminders",
-  "profileDevices": "Devices",
-  "profileSayDevices": "Devices, where your readings come from",
-  "profileThisPhone": "This phone",
-  "profileSayThisPhone": "This phone, what works on it",
-  "profileDarkTheme": "Dark theme",
-  "profileLanguageName": "English",
-  "profileHelp": "Help",
-  "profileLaws": "Laws",
-  "profileSayLaws": "Laws and rules we design for",
-  "profileSignOut": "Sign out",
-  "profileSignOutAsk": "Sign out?",
-  "profileSignOutSub": "This deletes what is only on this phone:",
-  "profileSignOutReadings": "Readings",
-  "profileSignOutDoses": "Doses taken",
-  "profileStay": "Stay signed in",
-  "profileSignedOut": "You are signed out",
-  "profileDetails": "Your details",
-  "profileName": "Full name",
-  "profilePhone": "Phone number",
-  "profileEmail": "Email",
-  "profileBirthDate": "Date of birth",
-  "profileSex": "Sex",
-  "profileSexIs": "{sex, select, male{Male} female{Female} other{Other}}",
-  "@profileSexIs": {
-    "placeholders": {
-      "sex": {
-        "type": "String"
-      }
-    }
-  },
-  "profileNotGiven": "Not given",
-  "profileAddress": "Address",
-  "profileUnchecked": "Not checked, so not for signing in yet",
-  "profileFault": "{field, select, name{Enter your name} phone{Enter a full phone number} email{Enter a full email address} birthDate{This day is still to come} other{Check this}}",
-  "@profileFault": {
-    "placeholders": {
-      "field": {
-        "type": "String"
-      }
-    }
-  },
-  "profileSave": "Save",
-  "profileSaved": "Your details are saved",
-  "profileSavedPhone": "Saved. The new number is not checked.",
-  "profileSavedEmail": "Saved. The new email is not checked.",
-  "profileSavedBoth": "Saved. The new number and email are not checked.",
-  "profileLeaveAsk": "Leave without saving?",
-  "profileLeave": "Leave",
-  "profileKeepEditing": "Keep editing",
-  "profileCare": "Your care",
-  "profileSos": "SOS",
-  "profileAlwaysOn": "Always on",
-  "profileTestResults": "Test results",
-  "profileMedicines": "Medicines",
-  "profileSayDoses": "Medicines, dose reminders",
-  "profileVisits": "Visits",
-  "profileSharedRecords": "Shared records",
-  "profileNews": "News",
-  "profileHealthTips": "Health tips",
-  "profileProductNews": "Product news",
-  "profileNoneSet": "None set",
-  "profileNoDoseRings": "No dose rings",
-  "profileSilenceAsk": "{n, plural, =1{Silence your dose reminder?} other{Silence {n} dose reminders?}}",
-  "@profileSilenceAsk": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "profileSilenceSub": "This phone will not ring for any dose.",
-  "profileSilence": "Switch off",
-  "profileKeepRinging": "Keep them on",
-  "profileCantNotify": "This phone blocks our notifications",
-  "profileOnlyHere": "Only on this phone",
-  "profileOnlyHereWhy": "If you lose it, your readings are gone.",
-  "profileSkill": "{skill, select, trends{Trends and alerts} readReports{Read lab reports} speech{Hindi and English speech} plainWords{Plain words} other{{skill}}}",
-  "@profileSkill": {
-    "placeholders": {
-      "skill": {
-        "type": "String"
-      }
-    }
-  },
-  "profileOn": "On",
-  "profileOff": "Off",
-  "profileGet": "Get",
-  "profileSayGet": "Get {what}",
-  "@profileSayGet": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "profileGetting": "On its way",
-  "profileWifiOnly": "Downloads on Wi-Fi only",
-  "profileRemoveAsk": "Remove {what}?",
-  "@profileRemoveAsk": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "profileRemoveSub": "You can get it again any time.",
-  "profileRemove": "Remove",
-  "profileIfYes": "Only if you say yes",
-  "profileBackup": "Locked backup",
-  "profileNoCopy": "No copy made yet",
-  "profileBackupAsk": "Keep a locked backup?",
-  "profileBackupSub": "You can switch it off any time.",
-  "profileBackupWhat": "Readings, doses, reminders",
-  "profileBackupLeaves": "A copy leaves this phone",
-  "profileBackupNoShare": "Not shared with anyone",
-  "profileBackupDo": "Switch on backup",
-  "profileNotNow": "Not now",
-  "profileBackupOffAsk": "Switch off backup?",
-  "profileBackupOffSub": "Your readings stay on this phone only.",
-  "profileBackupOff": "Switch off",
-  "profileBackupIsOff": "Backup is off"
+  "newsCopy": "Your data copy is ready"
 }

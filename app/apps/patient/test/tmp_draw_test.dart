@@ -68,7 +68,13 @@ void main() {
   for (final (name, first, presses, height, change) in sets[_set]!) {
     testWidgets(name, (tester) async {
       if (_hi) tester.platformDispatcher.localesTestValue = const [Locale('hi')];
-      final phone = await openPhone(tester, PatientApp(first: first), pixels: 1.5, size: Size(390, height), change: change);
+      final phone = await openPhone(
+        tester,
+        PatientApp(first: first),
+        pixels: 1.5,
+        size: Size(390, height),
+        change: change,
+      );
       for (final p in presses) {
         await phone.press(p);
       }

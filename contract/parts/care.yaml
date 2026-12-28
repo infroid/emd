@@ -728,7 +728,7 @@ components:
       enum: [review, trial, observation]
     ResearchItem:
       type: object
-      required: [id, sample, title, summary, conditions, strength, design, studies, studiesFromIndia, people, whoWasStudied, publishedOn, addedOn, checkedOn, sourceUrl]
+      required: [id, sample, title, summary, conditions, strength, design, studies, studiesFromIndia, people, whoWasStudied, notKnown, publishedOn, addedOn, checkedOn, sourceUrl]
       properties:
         id: { type: string }
         sample: { type: boolean, description: "Made up, to show the page. The app says so next to the title, and nobody may act on it" }
@@ -741,10 +741,12 @@ components:
         studiesFromIndia: { type: integer, description: How many of them had people in India }
         people: { type: integer, description: How many people took part }
         whoWasStudied: { type: string }
+        notKnown: { type: string, description: "What the studies can not say yet, in a few words. The app always shows it" }
         soldInIndia: { type: boolean, description: Only for research on a medicine }
         publishedOn: { type: string, format: date }
         addedOn: { type: string, format: date, description: The day it came into this list }
         checkedOn: { type: string, format: date, description: The day a clinician checked the summary and the strength }
+        checkedBy: { type: string, description: "The name of that clinician, with the title. Left out while nobody has checked it, as on a sample" }
         sourceUrl: { type: string, description: The study itself. Opens in the browser }
     ResearchPage:
       type: object

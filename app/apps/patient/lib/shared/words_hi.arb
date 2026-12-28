@@ -222,5 +222,13 @@
   "deleteDone": "खाता बंद हुआ। {day} को मिटेगा, संदर्भ {reference}",
   "deleteUnsure": "जवाब नहीं आया। कनेक्शन देखें और फिर कोशिश करें",
   "copyComing": "आपका डेटा {day} तक आएगा",
-  "copyAlready": "यह पहले से आ रहा है"
+  "copyAlready": "यह पहले से आ रहा है",
+  "newsResult": "{name} आ गई",
+  "newsVisit": "मुलाकात पक्की",
+  "newsAsked": "{who} रिकॉर्ड माँग रहे हैं",
+  "newsSeen": "{who} ने देखा",
+  "newsSynced": "रिकॉर्ड अपडेट हैं",
+  "newsEmergency": "आपातकालीन पहुँच का उपयोग",
+  "newsBody": "{part} में बदलाव",
+  "newsCopy": "आपके डेटा की कॉपी तैयार है"
 }

@@ -94,10 +94,7 @@ class _Next extends StatelessWidget {
           Words.title(context.words.visitsNoFixedTime, center: true)
         else
           EmdBig(context.say.time(at), over: context.say.longDay(at), center: true),
-        EmdUnder(
-          '$who, ${context.howOf(visit.kind)}',
-          onPressed: () => context.open('apptDetail', {'id': visit.id}),
-        ),
+        EmdUnder('$who, ${context.howOf(visit.kind)}', onPressed: () => context.open('apptDetail', {'id': visit.id})),
       ],
     );
   }

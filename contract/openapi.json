@@ -8773,6 +8773,7 @@
      "studiesFromIndia",
      "people",
      "whoWasStudied",
+     "notKnown",
      "publishedOn",
      "addedOn",
      "checkedOn",
@@ -8821,6 +8822,10 @@
      "whoWasStudied": {
       "type": "string"
      },
+     "notKnown": {
+      "type": "string",
+      "description": "What the studies can not say yet, in a few words. The app always shows it"
+     },
      "soldInIndia": {
       "type": "boolean",
       "description": "Only for research on a medicine"
@@ -8838,6 +8843,10 @@
       "type": "string",
       "format": "date",
       "description": "The day a clinician checked the summary and the strength"
+     },
+     "checkedBy": {
+      "type": "string",
+      "description": "The name of that clinician, with the title. Left out while nobody has checked it, as on a sample"
      },
      "sourceUrl": {
       "type": "string",

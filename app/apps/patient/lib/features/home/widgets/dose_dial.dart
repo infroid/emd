@@ -43,6 +43,7 @@ class DoseDial extends StatelessWidget {
         children: [
           EmdDial.parts(
             day.plan.map(_part).toList(),
+            size: 248,
             said: said,
             label: _label(context),
             onPressed: () => _take(context, say, day.next),
@@ -65,15 +66,18 @@ class DoseDial extends StatelessWidget {
     return text(d.medicine.name, d.medicine.strength ?? '', context.say.time(d.at));
   }
 
-  List<Widget> _due(BuildContext context, PlannedDose d) => [
-    EmdObject(d.medicine.obj, size: 64),
-    DiscTitle(d.medicine.name),
-    DiscSmall(
-      context.words.homeDoseDue(d.medicine.strength ?? context.words.notRecorded, context.say.time(d.at)),
-      tone: day.stateOf(d) == DoseState.overdue ? Tone.bad : Tone.muted,
-    ),
-    DiscAction(context.words.homeTake),
-  ];
+  List<Widget> _due(BuildContext context, PlannedDose d) {
+    final w = context.words, late = day.stateOf(d) == DoseState.overdue;
+    return [
+      EmdObject(d.medicine.obj, size: 64),
+      DiscTitle(d.medicine.name),
+      DiscSmall(
+        (late ? w.homeDoseLateAt : w.homeDoseDue)(d.medicine.strength ?? w.notRecorded, context.say.time(d.at)),
+        tone: late ? Tone.bad : Tone.muted,
+      ),
+      DiscAction(w.homeTake),
+    ];
+  }
 
   List<Widget> _done(BuildContext context) {
     final w = context.words, later = day.firstOpen;

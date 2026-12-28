@@ -46,7 +46,8 @@ class PretendLine implements CallLine {
   PretendLine(this._phone, this._server);
   final PhoneTools _phone;
   final MockServer? _server;
-  final _health = StreamController<LineHealth>.broadcast(), _captions = StreamController<Map<String, String>>.broadcast();
+  final _health = StreamController<LineHealth>.broadcast(),
+      _captions = StreamController<Map<String, String>>.broadcast();
   Timer? _beat;
   var _last = LineHealth.good;
 

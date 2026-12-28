@@ -7,10 +7,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/medicine_words.dart';
+import '../../../shared/news_words.dart';
 import '../../../shared/things.dart';
-import '../../../shared/visit_words.dart';
+import '../when.dart';
 
-/// One message. It counts as read once it was opened.
+/// One message of the server. It counts as read once it was opened.
 class NewsRow extends ConsumerWidget {
   const NewsRow(this.news, {super.key});
   final Notification news;
@@ -22,44 +23,14 @@ class NewsRow extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final say = context.say, today = news.at.indiaDay == say.now.indiaDay;
-    final when = today ? say.time(news.at) : say.date(news.at.indiaDay), title = _title(context), fact = _fact(context);
-    return EmdRow(
-      title,
-      sub: fact,
-      obj: _obj,
-      news: !news.read,
-      end: news.read ? Words.small(when) : EmdStatus(when, news: true),
-      say: [if (!news.read) context.words.homeNew, title, ?fact, when].join(', '),
-      onPressed: news.about == null && news.read ? null : () => _open(context, ref),
-    );
-  }
-
-  Obj get _obj => switch (news.kind) {
-    NotificationKind.labResult => Obj.lab,
-    NotificationKind.visitConfirmed => Obj.calendar,
-    NotificationKind.consentRequested => Obj.key,
-    NotificationKind.recordsViewed => Obj.share,
-    NotificationKind.recordsSynced => Obj.records,
-    NotificationKind.emergencyAccess => Obj.sos,
-    NotificationKind.bodyPartChanged => Obj.mannequin,
-    NotificationKind.dataCopyReady => Obj.upload,
-  };
-
-  String _title(BuildContext context) {
-    final w = context.words, who = shortName(news.who ?? ''), about = news.about;
-    return switch (news.kind) {
-      NotificationKind.labResult => w.homeNewsResult(about?.name ?? ''),
-      NotificationKind.visitConfirmed => w.homeNewsVisit,
-      NotificationKind.consentRequested => w.homeNewsAsked(who),
-      NotificationKind.recordsViewed => w.homeNewsSeen(who),
-      NotificationKind.recordsSynced => w.homeNewsSynced,
-      NotificationKind.emergencyAccess => w.homeNewsEmergency,
-      NotificationKind.bodyPartChanged => w.homeNewsBody(w.bodyPart(BodyPartId.fromJson(about?.id).name)),
-      NotificationKind.dataCopyReady => w.homeNewsCopy,
-    };
-  }
+  Widget build(BuildContext context, WidgetRef ref) => _Message(
+    context.newsOf(news),
+    obj: news.obj,
+    fact: _fact(context),
+    at: news.at,
+    read: news.read,
+    onPressed: news.about == null && news.read ? null : () => _open(context, ref),
+  );
 
   String? _fact(BuildContext context) => switch (news.kind) {
     NotificationKind.visitConfirmed when news.startsAt != null => context.say.dayTime(news.startsAt!),
@@ -70,6 +41,53 @@ class NewsRow extends ConsumerWidget {
   };
 }
 
+/// The morning brief, which this phone made. Opening it marks it as read.
+class BriefRow extends StatelessWidget {
+  const BriefRow(this.brief, {super.key});
+  final ({DateTime at, bool read}) brief;
+
+  @override
+  Widget build(BuildContext context) => _Message(
+    context.words.homeBrief,
+    obj: Obj.sunrise,
+    at: brief.at,
+    read: brief.read,
+    onPressed: () => context.open('brief'),
+  );
+}
+
+/// A new one stands out with a dot, one that was read steps back.
+class _Message extends StatelessWidget {
+  const _Message(
+    this.title, {
+    required this.obj,
+    this.fact,
+    required this.at,
+    required this.read,
+    required this.onPressed,
+  });
+  final String title;
+  final Obj obj;
+  final String? fact;
+  final DateTime at;
+  final bool read;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final when = context.agoShort(at);
+    return EmdRow(
+      title,
+      sub: fact,
+      obj: obj,
+      news: !read,
+      end: read ? Words.small(when) : EmdStatus(when, news: true),
+      say: [if (!read) context.words.homeNew, title, ?fact, context.say.dayTime(at)].join(', '),
+      onPressed: onPressed,
+    );
+  }
+}
+
 /// A medicine that has to be ordered again.
 class LowRow extends ConsumerWidget {
   const LowRow(this.medicine, {super.key});
@@ -78,9 +96,13 @@ class LowRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final left = ref.watch(stockProvider)[medicine.id]?.left ?? 0, unit = countUnitOf(medicine);
+    final amount = context.words.homeLeft(context.amount(MedicineQuantity(amount: left, unit: unit)));
     return EmdRow(
-      context.words.homeNewsLow(medicine.name, context.amount(MedicineQuantity(amount: left, unit: unit))),
-      obj: Obj.pillbottle,
+      medicine.name,
+      sub: amount,
+      subTone: Tone.warn,
+      say: '${context.words.homeNewsLow(medicine.name)}, $amount',
+      obj: medicine.obj,
       onPressed: () => context.open('rxDetail', {'id': medicine.id}),
     );
   }

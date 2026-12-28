@@ -23,7 +23,13 @@ final remindersProvider = NotifierProvider<Reminders, List<Reminder>>(Reminders.
 
 class Reminders extends Notifier<List<Reminder>> {
   @override
-  List<Reminder> build() => usesSamples ? sampleReminders : const [];
+  List<Reminder> build() => usesSamples ? sampleReminders : _ours;
+
+  /// What the app offers by itself. The person can move them and switch them off.
+  static const _ours = [
+    Reminder(id: 'brief', kind: ReminderKind.brief, at: 420),
+    Reminder(id: 'week', kind: ReminderKind.weekly, at: 1140, days: {7}, on: false),
+  ];
 
   void set(Reminder reminder) => state = [
     for (final r in state)

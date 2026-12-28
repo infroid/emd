@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import 'widgets/hits.dart';
+import 'widgets/recent.dart';
 
 /// One field for records, doctors, medicines, specialities and the body map. Every search field of the app opens this page.
 class SearchScreen extends ConsumerStatefulWidget {
@@ -65,7 +66,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           onChanged: _typed,
         ),
         if (_asked.isEmpty) ...[
-          _Recent(onChosen: _again),
+          Recent(onChosen: _again),
           const Gap.group(),
           const Browse(),
         ] else
@@ -74,33 +75,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             onRetry: () => ref.invalidate(searchProvider(asked)),
             builder: (_, found) => Hits(found, text: _asked, kind: _kind, onKind: (k) => setState(() => _kind = k)),
           ),
-      ],
-    );
-  }
-}
-
-/// What was searched for on this phone.
-class _Recent extends ConsumerWidget {
-  const _Recent({required this.onChosen});
-  final ValueChanged<String> onChosen;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, last = ref.watch(phoneSettingsProvider.select((s) => s.searches));
-    if (last.isEmpty) return const SizedBox();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        EmdSection(
-          w.homeRecent,
-          action: w.homeForget,
-          onAction: () => ref.read(phoneSettingsProvider.notifier).forgetSearches(),
-        ),
-        EmdSlab(
-          children: [
-            for (final text in last.take(4)) EmdRow(text, icon: EmdIcons.clockHistory, onPressed: () => onChosen(text)),
-          ],
-        ),
       ],
     );
   }
