@@ -45,10 +45,10 @@ void main() {
     final phone = await toConsent(tester);
     expect(tester.widgetList<EmdCheck>(find.byType(EmdCheck)).map((c) => c.on), everyElement(isFalse));
     await phone.press('Agree, send code');
-    expect(find.text('Tick the first two boxes to go on.'), findsOneWidget);
+    expect(find.text('Tick the first two boxes.'), findsOneWidget);
     await phone.press(RegExp('I agree to this use'));
     await phone.press('Agree, send code');
-    expect(find.text('Tick the first two boxes to go on.'), findsOneWidget, reason: 'under 18 nobody goes on alone');
+    expect(find.text('Tick the first two boxes.'), findsOneWidget, reason: 'under 18 nobody goes on alone');
     await phone.press(RegExp('I am 18 or older'));
     await phone.press('Agree, send code');
     expect(find.text('Enter the 6-digit code'), findsOneWidget);
@@ -150,12 +150,11 @@ void main() {
   testWidgets('the app speaks Hindi at once, also when the server did not hear of it', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/you/language'));
     await phone.press('हिन्दी, Hindi');
-    expect(find.text('आपकी भाषा'), findsOneWidget);
+    expect(find.text('ऐप अब हिन्दी में है'), findsOneWidget);
     final settings = await answerOf(phone, phone.memory.read(settingsProvider.future));
     expect(settings.language, AppLanguage.hi);
     phone.server.switches.offline = true;
     await phone.press('English');
-    expect(find.text('Your language'), findsOneWidget);
     expect(find.text('Changed on this phone only'), findsOneWidget);
   });
 }

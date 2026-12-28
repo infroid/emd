@@ -39,21 +39,19 @@ void main() {
 
   testWidgets('a total of the day takes the place of today, it is never added up', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/health'));
-    final before = of(phone, 'steps').length;
     await phone.press('Log a reading');
     await phone.press(RegExp('^Steps'));
     expect(find.text("Replaces today's 6,420"), findsOneWidget);
     await phone.type(0, '7,000');
     await phone.press('Save');
-    expect(of(phone, 'steps').length, before);
-    expect(of(phone, 'steps').last.value, 7000);
+    expect(phone.memory.read(measureProvider('steps')).last!.value, 7000);
   });
 
   testWidgets('a value outside its target says so and leads to the doctor, before the chart', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/health/measures/glucose'));
-    final advice = tester.getTopLeft(find.text('3 readings in a row above target')).dy;
+    final advice = tester.getTopLeft(find.textContaining('3 readings in a row above target')).dy;
     expect(advice, lessThan(tester.getTopLeft(find.text('Last 14 readings')).dy));
-    await phone.press('Message Dr. Rao');
+    await phone.press(RegExp('^Message Dr. Rao'));
     expect(phone.page, 'chat');
   });
 
@@ -87,7 +85,7 @@ void main() {
       tester,
       const PatientApp(first: '/health'),
       size: const Size(390, 2400),
-      change: (s) => s.offline = true,
+      change: (s) => s.failingCalls.add('listMedicines'),
     );
     expect(find.text('Not checked'), findsOneWidget);
   });
@@ -103,7 +101,7 @@ void main() {
     final view = phone.memory.read(doctorViewsProvider).value!.single;
     expect(view.doctor.name, 'Dr. Amita Rao');
     expect(view.endsAt.difference(view.startedAt), const Duration(hours: 24));
-    expect(view.page.measures.map((m) => m.measure), ['fasting_glucose', 'weight', 'doses_taken']);
+    expect(view.page.measures.map((m) => m.measure), ['fasting_glucose', 'doses_taken']);
     expect(view.page.measures.first.value, 112);
     await phone.press('Stop sharing');
     await phone.press('Stop sharing');

@@ -59,7 +59,7 @@ void main() {
 
   testWidgets('what the chat was opened about goes along with the first message only', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/help/chat?topic=recordAccess&about=e1'));
-    expect(find.text('This is about who opened your records.'), findsOneWidget);
+    expect(find.text('Is this about who opened your records?'), findsOneWidget);
     await write(tester, phone, 'Who is this?');
     await write(tester, phone, 'Please stop it');
     final mine = talk(phone).where((m) => m.sender == SupportSender.me).toList();

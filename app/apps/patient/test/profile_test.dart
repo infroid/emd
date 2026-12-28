@@ -78,6 +78,8 @@ void main() {
     await wait();
     final first = memory()..read(sessionProvider.notifier).open('one');
     await wait();
+    tester.element(find.byType(EmdPage).last).open('profile');
+    await wait();
     for (var i = 0; i < 3; i++) {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
       await wait();
@@ -186,11 +188,13 @@ void main() {
     bool tests() => tester.widgetList<EmdSwitch>(find.byType(EmdSwitch)).first.on;
     expect(tests(), isTrue);
     phone.server.switches.failingCalls.add('changeSettings');
-    await phone.press('Test results');
+    await tester.tap(find.byType(EmdSwitch).first);
+    await phone.wait();
     expect(tests(), isTrue);
     phone.server.switches.failingCalls.clear();
     await phone.wait(const Duration(seconds: 8));
-    await phone.press('Test results');
+    await tester.tap(find.byType(EmdSwitch).first);
+    await phone.wait();
     expect(tests(), isFalse);
   });
 
@@ -198,7 +202,8 @@ void main() {
     final phone = await openPhone(tester, const PatientApp(first: '/you/notifications'));
     (phone.memory.read(phoneToolsProvider) as PretendPhone).refuses = {PhonePermission.notifications};
     await toEnd(tester, phone);
-    await phone.press('Health tips');
+    await tester.tap(find.byWidgetPredicate((w) => w is EmdSwitch && w.label == 'Health tips'));
+    await phone.wait();
     expect(find.text('This phone blocks our notifications'), findsOneWidget);
     expect(phone.memory.read(settingsProvider).value!.notifications.healthTips, isFalse);
   });
