@@ -586,5 +586,236 @@
   "abhaLinkedRecordsOffline": "You are offline. Your saved records are here",
   "abhaLinkedRecordsAbdm": "ABDM did not answer. Try again later",
   "abhaLinkedRecordsFacility": "A hospital or lab did not answer. Try again later",
-  "abhaLinkedRecordsNotLinked": "Link a hospital or lab first"
+  "abhaLinkedRecordsNotLinked": "Link a hospital or lab first",
+  "abhaLinkedRecordsTitle": "Linked records",
+  "abhaFacilitiesTitle": "Hospitals and labs",
+  "abhaFacilitiesNone": "Nothing is linked",
+  "abhaFacilitiesNoneSub": "Link one to bring its records here.",
+  "abhaFacilitiesSay": "{records, plural, =1{1 record} other{{records} records}} from {places, plural, =1{1 hospital or lab} other{{places} hospitals and labs}}",
+  "@abhaFacilitiesSay": {
+    "placeholders": {
+      "records": {
+        "type": "int"
+      },
+      "places": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaFacilitiesRecords": "{n, plural, =1{record} other{records}}",
+  "@abhaFacilitiesRecords": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaFacilitiesWaiting": "Waiting for their answer",
+  "abhaFacilitiesUpdated": "Updated",
+  "abhaFacilitiesNever": "Nothing sent yet",
+  "abhaFacilitiesSee": "See records",
+  "abhaFacilitiesUnlinkSure": "Unlink {name}?",
+  "@abhaFacilitiesUnlinkSure": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaFacilitiesStay": "Records already here stay",
+  "abhaFacilitiesKeep": "Keep it linked",
+  "abhaFacilitiesUnlinked": "{name} unlinked",
+  "@abhaFacilitiesUnlinked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaFacilitiesAsked": "Link request sent to {name}",
+  "@abhaFacilitiesAsked": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaFacilitiesAlready": "It is linked already",
+  "abhaFacilitiesAddAll": "Add every place you visit.",
+  "abhaFacilitiesScan": "Scan their QR code",
+  "abhaFacilitiesNoneNear": "We found none near you.",
+  "abhaFacilitiesLink": "Link",
+  "abhaFacilityKind": "{kind, select, hospital{Hospital} clinic{Clinic} diagnosticLab{Lab} pharmacy{Pharmacy} other{Government health centre}}",
+  "@abhaFacilityKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaScanTitle": "Check in",
+  "abhaScanSub": "Scan and share",
+  "abhaScanLight": "Light",
+  "abhaScanView": "Camera view",
+  "abhaScanPoint": "Point at the ABHA QR code",
+  "abhaScanWhere": "At a registration desk, pharmacy or lab",
+  "abhaScanNeedsCamera": "It reads the QR code at the counter.",
+  "abhaScanShowCard": "Show your card instead",
+  "abhaScanSaySharing": "Sharing your ABHA profile with {name}",
+  "@abhaScanSaySharing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaScanGetting": "Getting your token",
+  "abhaScanOffline": "You are offline",
+  "abhaScanNothing": "Nothing was shared.",
+  "abhaScanUnsure": "No answer came",
+  "abhaScanUnsureSub": "Your profile may have been shared. You never get two tokens.",
+  "abhaScanNotCounter": "This is not an ABHA counter code",
+  "abhaScanClosed": "This counter is closed",
+  "abhaScanFailed": "That did not work",
+  "abhaScanAgain": "Scan again",
+  "abhaScanShare": "Share your ABHA profile?",
+  "abhaScanWhy": "To register you for {what}. No medical records.",
+  "@abhaScanWhy": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaScanYes": "Share and get a token",
+  "abhaScanSayBefore": "Your ABHA profile goes to {name}. Nothing is shared yet",
+  "@abhaScanSayBefore": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaScanPart": "{part, select, abhaNumber{ABHA number} abhaAddress{ABHA address} gender{Gender} birthDate{Born} mobile{Mobile} other{Name}}",
+  "@abhaScanPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaScanDone": "Done",
+  "abhaScanSeeRecords": "See linked records",
+  "abhaScanSayToken": "Your token is {token}, {ahead, plural, =0{you are next} =1{1 person is before you} other{{ahead} people are before you}}",
+  "@abhaScanSayToken": {
+    "placeholders": {
+      "token": {
+        "type": "String"
+      },
+      "ahead": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaScanToken": "Your token",
+  "abhaScanGo": "Go to counter {counter} when it shows",
+  "@abhaScanGo": {
+    "placeholders": {
+      "counter": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaScanGoNow": "You are next at counter {counter}",
+  "@abhaScanGoNow": {
+    "placeholders": {
+      "counter": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaScanAhead": "Before you",
+  "abhaScanMinutes": "About {n} min",
+  "@abhaScanMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaScanWait": "Wait",
+  "abhaScanLinks": "Today’s prescription and lab reports will link to your ABHA.",
+  "abhaChildUnder": "Under 18",
+  "abhaChildNone": "No child added yet",
+  "abhaChildNoneSub": "Add one with a birth certificate.",
+  "abhaChildAdd": "Add a child",
+  "abhaChildCreate": "Create ABHA for {name}",
+  "@abhaChildCreate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaChildTheirs": "At 18 the ABHA becomes theirs.",
+  "abhaChildTheirsIn": "{n, plural, =1{At 18 the ABHA becomes theirs, in 1 year.} other{At 18 the ABHA becomes theirs, in {n} years.}}",
+  "@abhaChildTheirsIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaChildOnly": "Only for their verified parent or legal guardian.",
+  "abhaChildRelation": "{relation, select, daughter{Daughter} son{Son} other{Ward}}",
+  "@abhaChildRelation": {
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaChildWho": "{relation, select, daughter{Daughter} son{Son} other{Ward}}, {age, plural, =0{under 1} other{{age}}}",
+  "@abhaChildWho": {
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      },
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaChildState": "{state, select, checkingPaper{Checking the paper} paperRefused{Paper not accepted} other{}}",
+  "@abhaChildState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaChildLeft": "{n, plural, =1{1 year until 18} other{{n} years until 18}}",
+  "@abhaChildLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaChildSent": "Sent. ABDM checks the paper first",
+  "abhaChildGrown": "Only for children under 18",
+  "abhaChildCheckYou": "Your own ABHA needs an identity check first",
+  "abhaChildWrongPaper": "For a newborn only a birth certificate counts",
+  "abhaChildHasOne": "This child has an ABHA already",
+  "abhaChildPapers": "You need one of these papers",
+  "abhaChildCertificate": "Birth certificate",
+  "abhaChildCertificateSub": "It has to name you",
+  "abhaChildCourt": "Court order",
+  "abhaChildCourtSub": "Not for a newborn",
+  "abhaChildAdults": "Adults create their own ABHA and can share records with you.",
+  "abhaChildNext": "Next, the paper",
+  "abhaChildName": "Name on the birth certificate",
+  "abhaChildNameMissing": "Enter the name",
+  "abhaChildYour": "This child is your",
+  "abhaChildMissing": "Fill in the birth date and both choices."
 }

@@ -518,5 +518,64 @@
     }
   },
   "visitsNotNow": "Not now",
-  "visitsDone": "Done"
+  "visitsDone": "Done",
+  "visitsVideo": "Video visit",
+  "visitsConnecting": "Connecting…",
+  "visitsWaiting": "You are in. Your doctor comes soon",
+  "visitsTimeSound": "{time}, sound only",
+  "@visitsTimeSound": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsCameraOn": "Your camera is on",
+  "visitsCameraOff": "Your camera is off",
+  "visitsRecording": "Recording",
+  "visitsNotRecording": "Not recording",
+  "visitsStart": "Start",
+  "visitsStop": "Stop",
+  "visitsStartRecording": "Start recording",
+  "visitsStopRecording": "Stop recording",
+  "visitsVideoAgain": "Try video again",
+  "visitsCaptions": "Captions",
+  "visitsTranslate": "Translate",
+  "visitsHindiEnglish": "Hindi and English",
+  "visitsChat": "Chat",
+  "visitsCaptionsSoon": "Captions start once you are connected.",
+  "visitsAutoCaptions": "Automatic captions, may contain errors",
+  "visitsAutoTranslation": "Automatic translation, may contain errors",
+  "visitsWeak": "Weak connection",
+  "visitsWeakSub": "Video may freeze. Go on with sound only?",
+  "visitsKeepVideo": "Keep video",
+  "visitsSoundOnly": "Sound only",
+  "visitsOnceBack": "Once the call is back",
+  "visitsCallMore": "More, captions and chat",
+  "visitsEndCall": "End the call",
+  "visitsCallEnded": "Call ended. Notes come once your doctor writes them",
+  "visitsLeftBefore": "You left before connecting",
+  "visitsReconnecting": "Reconnecting…",
+  "visitsHeld": "{n, plural, =0{We keep trying.} other{We hold your time for {n} minutes.}}",
+  "@visitsHeld": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsPaused": "Recording has stopped. Nothing is captured.",
+  "visitsLeaveCall": "Leave the call",
+  "visitsRejoin": "You can rejoin within {n} minutes",
+  "@visitsRejoin": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsNotConnected": "Could not connect",
+  "visitsNothingCaptured": "Camera and microphone are off. Nothing was captured.",
+  "visitsLeave": "Leave",
+  "visitsCallAgain": "Try again"
 }

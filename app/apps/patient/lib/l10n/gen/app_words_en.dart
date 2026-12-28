@@ -1154,6 +1154,337 @@ class AppWordsEn extends AppWords {
   String get abhaLinkedRecordsNotLinked => 'Link a hospital or lab first';
 
   @override
+  String get abhaLinkedRecordsTitle => 'Linked records';
+
+  @override
+  String get abhaFacilitiesTitle => 'Hospitals and labs';
+
+  @override
+  String get abhaFacilitiesNone => 'Nothing is linked';
+
+  @override
+  String get abhaFacilitiesNoneSub => 'Link one to bring its records here.';
+
+  @override
+  String abhaFacilitiesSay(int records, int places) {
+    String _temp0 = intl.Intl.pluralLogic(records, locale: localeName, other: '$records records', one: '1 record');
+    String _temp1 = intl.Intl.pluralLogic(
+      places,
+      locale: localeName,
+      other: '$places hospitals and labs',
+      one: '1 hospital or lab',
+    );
+    return '$_temp0 from $_temp1';
+  }
+
+  @override
+  String abhaFacilitiesRecords(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'records', one: 'record');
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaFacilitiesWaiting => 'Waiting for their answer';
+
+  @override
+  String get abhaFacilitiesUpdated => 'Updated';
+
+  @override
+  String get abhaFacilitiesNever => 'Nothing sent yet';
+
+  @override
+  String get abhaFacilitiesSee => 'See records';
+
+  @override
+  String abhaFacilitiesUnlinkSure(String name) {
+    return 'Unlink $name?';
+  }
+
+  @override
+  String get abhaFacilitiesStay => 'Records already here stay';
+
+  @override
+  String get abhaFacilitiesKeep => 'Keep it linked';
+
+  @override
+  String abhaFacilitiesUnlinked(String name) {
+    return '$name unlinked';
+  }
+
+  @override
+  String abhaFacilitiesAsked(String name) {
+    return 'Link request sent to $name';
+  }
+
+  @override
+  String get abhaFacilitiesAlready => 'It is linked already';
+
+  @override
+  String get abhaFacilitiesAddAll => 'Add every place you visit.';
+
+  @override
+  String get abhaFacilitiesScan => 'Scan their QR code';
+
+  @override
+  String get abhaFacilitiesNoneNear => 'We found none near you.';
+
+  @override
+  String get abhaFacilitiesLink => 'Link';
+
+  @override
+  String abhaFacilityKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'hospital': 'Hospital',
+      'clinic': 'Clinic',
+      'diagnosticLab': 'Lab',
+      'pharmacy': 'Pharmacy',
+      'other': 'Government health centre',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaScanTitle => 'Check in';
+
+  @override
+  String get abhaScanSub => 'Scan and share';
+
+  @override
+  String get abhaScanLight => 'Light';
+
+  @override
+  String get abhaScanView => 'Camera view';
+
+  @override
+  String get abhaScanPoint => 'Point at the ABHA QR code';
+
+  @override
+  String get abhaScanWhere => 'At a registration desk, pharmacy or lab';
+
+  @override
+  String get abhaScanNeedsCamera => 'It reads the QR code at the counter.';
+
+  @override
+  String get abhaScanShowCard => 'Show your card instead';
+
+  @override
+  String abhaScanSaySharing(String name) {
+    return 'Sharing your ABHA profile with $name';
+  }
+
+  @override
+  String get abhaScanGetting => 'Getting your token';
+
+  @override
+  String get abhaScanOffline => 'You are offline';
+
+  @override
+  String get abhaScanNothing => 'Nothing was shared.';
+
+  @override
+  String get abhaScanUnsure => 'No answer came';
+
+  @override
+  String get abhaScanUnsureSub => 'Your profile may have been shared. You never get two tokens.';
+
+  @override
+  String get abhaScanNotCounter => 'This is not an ABHA counter code';
+
+  @override
+  String get abhaScanClosed => 'This counter is closed';
+
+  @override
+  String get abhaScanFailed => 'That did not work';
+
+  @override
+  String get abhaScanAgain => 'Scan again';
+
+  @override
+  String get abhaScanShare => 'Share your ABHA profile?';
+
+  @override
+  String abhaScanWhy(String what) {
+    return 'To register you for $what. No medical records.';
+  }
+
+  @override
+  String get abhaScanYes => 'Share and get a token';
+
+  @override
+  String abhaScanSayBefore(String name) {
+    return 'Your ABHA profile goes to $name. Nothing is shared yet';
+  }
+
+  @override
+  String abhaScanPart(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'abhaNumber': 'ABHA number',
+      'abhaAddress': 'ABHA address',
+      'gender': 'Gender',
+      'birthDate': 'Born',
+      'mobile': 'Mobile',
+      'other': 'Name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaScanDone => 'Done';
+
+  @override
+  String get abhaScanSeeRecords => 'See linked records';
+
+  @override
+  String abhaScanSayToken(String token, int ahead) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ahead,
+      locale: localeName,
+      other: '$ahead people are before you',
+      one: '1 person is before you',
+      zero: 'you are next',
+    );
+    return 'Your token is $token, $_temp0';
+  }
+
+  @override
+  String get abhaScanToken => 'Your token';
+
+  @override
+  String abhaScanGo(String counter) {
+    return 'Go to counter $counter when it shows';
+  }
+
+  @override
+  String abhaScanGoNow(String counter) {
+    return 'You are next at counter $counter';
+  }
+
+  @override
+  String get abhaScanAhead => 'Before you';
+
+  @override
+  String abhaScanMinutes(int n) {
+    return 'About $n min';
+  }
+
+  @override
+  String get abhaScanWait => 'Wait';
+
+  @override
+  String get abhaScanLinks => 'Today’s prescription and lab reports will link to your ABHA.';
+
+  @override
+  String get abhaChildUnder => 'Under 18';
+
+  @override
+  String get abhaChildNone => 'No child added yet';
+
+  @override
+  String get abhaChildNoneSub => 'Add one with a birth certificate.';
+
+  @override
+  String get abhaChildAdd => 'Add a child';
+
+  @override
+  String abhaChildCreate(String name) {
+    return 'Create ABHA for $name';
+  }
+
+  @override
+  String get abhaChildTheirs => 'At 18 the ABHA becomes theirs.';
+
+  @override
+  String abhaChildTheirsIn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'At 18 the ABHA becomes theirs, in $n years.',
+      one: 'At 18 the ABHA becomes theirs, in 1 year.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaChildOnly => 'Only for their verified parent or legal guardian.';
+
+  @override
+  String abhaChildRelation(String relation) {
+    String _temp0 = intl.Intl.selectLogic(relation, {'daughter': 'Daughter', 'son': 'Son', 'other': 'Ward'});
+    return '$_temp0';
+  }
+
+  @override
+  String abhaChildWho(String relation, int age) {
+    String _temp0 = intl.Intl.selectLogic(relation, {'daughter': 'Daughter', 'son': 'Son', 'other': 'Ward'});
+    String _temp1 = intl.Intl.pluralLogic(age, locale: localeName, other: '$age', zero: 'under 1');
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String abhaChildState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'checkingPaper': 'Checking the paper',
+      'paperRefused': 'Paper not accepted',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String abhaChildLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n years until 18', one: '1 year until 18');
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaChildSent => 'Sent. ABDM checks the paper first';
+
+  @override
+  String get abhaChildGrown => 'Only for children under 18';
+
+  @override
+  String get abhaChildCheckYou => 'Your own ABHA needs an identity check first';
+
+  @override
+  String get abhaChildWrongPaper => 'For a newborn only a birth certificate counts';
+
+  @override
+  String get abhaChildHasOne => 'This child has an ABHA already';
+
+  @override
+  String get abhaChildPapers => 'You need one of these papers';
+
+  @override
+  String get abhaChildCertificate => 'Birth certificate';
+
+  @override
+  String get abhaChildCertificateSub => 'It has to name you';
+
+  @override
+  String get abhaChildCourt => 'Court order';
+
+  @override
+  String get abhaChildCourtSub => 'Not for a newborn';
+
+  @override
+  String get abhaChildAdults => 'Adults create their own ABHA and can share records with you.';
+
+  @override
+  String get abhaChildNext => 'Next, the paper';
+
+  @override
+  String get abhaChildName => 'Name on the birth certificate';
+
+  @override
+  String get abhaChildNameMissing => 'Enter the name';
+
+  @override
+  String get abhaChildYour => 'This child is your';
+
+  @override
+  String get abhaChildMissing => 'Fill in the birth date and both choices.';
+
+  @override
   String get briefTitle => 'Morning brief';
 
   @override
@@ -9316,6 +9647,132 @@ class AppWordsEn extends AppWords {
 
   @override
   String get visitsDone => 'Done';
+
+  @override
+  String get visitsVideo => 'Video visit';
+
+  @override
+  String get visitsConnecting => 'Connecting…';
+
+  @override
+  String get visitsWaiting => 'You are in. Your doctor comes soon';
+
+  @override
+  String visitsTimeSound(String time) {
+    return '$time, sound only';
+  }
+
+  @override
+  String get visitsCameraOn => 'Your camera is on';
+
+  @override
+  String get visitsCameraOff => 'Your camera is off';
+
+  @override
+  String get visitsRecording => 'Recording';
+
+  @override
+  String get visitsNotRecording => 'Not recording';
+
+  @override
+  String get visitsStart => 'Start';
+
+  @override
+  String get visitsStop => 'Stop';
+
+  @override
+  String get visitsStartRecording => 'Start recording';
+
+  @override
+  String get visitsStopRecording => 'Stop recording';
+
+  @override
+  String get visitsVideoAgain => 'Try video again';
+
+  @override
+  String get visitsCaptions => 'Captions';
+
+  @override
+  String get visitsTranslate => 'Translate';
+
+  @override
+  String get visitsHindiEnglish => 'Hindi and English';
+
+  @override
+  String get visitsChat => 'Chat';
+
+  @override
+  String get visitsCaptionsSoon => 'Captions start once you are connected.';
+
+  @override
+  String get visitsAutoCaptions => 'Automatic captions, may contain errors';
+
+  @override
+  String get visitsAutoTranslation => 'Automatic translation, may contain errors';
+
+  @override
+  String get visitsWeak => 'Weak connection';
+
+  @override
+  String get visitsWeakSub => 'Video may freeze. Go on with sound only?';
+
+  @override
+  String get visitsKeepVideo => 'Keep video';
+
+  @override
+  String get visitsSoundOnly => 'Sound only';
+
+  @override
+  String get visitsOnceBack => 'Once the call is back';
+
+  @override
+  String get visitsCallMore => 'More, captions and chat';
+
+  @override
+  String get visitsEndCall => 'End the call';
+
+  @override
+  String get visitsCallEnded => 'Call ended. Notes come once your doctor writes them';
+
+  @override
+  String get visitsLeftBefore => 'You left before connecting';
+
+  @override
+  String get visitsReconnecting => 'Reconnecting…';
+
+  @override
+  String visitsHeld(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'We hold your time for $n minutes.',
+      zero: 'Your doctor knows that you were cut off.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsPaused => 'Recording has stopped. Nothing is captured.';
+
+  @override
+  String get visitsLeaveCall => 'Leave the call';
+
+  @override
+  String visitsRejoin(int n) {
+    return 'You can rejoin within $n minutes';
+  }
+
+  @override
+  String get visitsNotConnected => 'Could not connect';
+
+  @override
+  String get visitsNothingCaptured => 'Camera and microphone are off. Nothing was captured.';
+
+  @override
+  String get visitsLeave => 'Leave';
+
+  @override
+  String get visitsCallAgain => 'Try again';
 
   @override
   String medicineUnit(String unit, num n) {

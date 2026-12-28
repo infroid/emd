@@ -1,5 +1,7 @@
+import 'package:emd_data/mock.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_test/emd_test.dart';
+import 'package:emd_ui/emd_ui.dart';
 
 const _pay = '/visit-orders/vo4';
 
@@ -105,5 +107,74 @@ void main() {
     expect((_order(phone)['payment'] as Map)['method'], 'card');
     await _bank(phone);
     expect(phone.page, 'bookingDone');
+  });
+
+  group('the call', () {
+    const call = PatientApp(first: '/visits/1/call');
+    Future<Phone> joined(WidgetTester tester, {List<String> on = const []}) async {
+      final phone = await openPhone(tester, call, change: (s) => s.anyTime = true);
+      for (final what in on) {
+        final row = find.ancestor(of: find.text(what), matching: find.byType(EmdRow));
+        await tester.tap(find.descendant(of: row, matching: find.byType(EmdSwitch)));
+        await phone.wait();
+      }
+      await phone.press(RegExp('^Join'));
+      await _later(phone, const Duration(seconds: 5));
+      return phone;
+    }
+
+    testWidgets('starts only after the check, with what was allowed there', (tester) async {
+      final phone = await joined(tester, on: ['Microphone']);
+      expect(find.textContaining(RegExp(r'^0:0\d$')), findsOneWidget);
+      expect(find.text('Not recording'), findsOneWidget);
+      expect(find.text('Start'), findsNothing);
+      expect(find.bySemanticsLabel('Your camera is off'), findsOneWidget);
+      await phone.press('End the call');
+      expect(find.textContaining('Call ended'), findsOneWidget);
+    });
+
+    testWidgets('is recorded only with the consent, and by the person', (tester) async {
+      final phone = await joined(tester, on: ['I agree to a recording']);
+      expect(find.text('Not recording'), findsOneWidget);
+      await phone.press('Start recording');
+      expect(find.text('Recording'), findsOneWidget);
+      await phone.press('Stop recording');
+      expect(find.text('Not recording'), findsOneWidget);
+    });
+
+    testWidgets('a lost connection captures nothing, and the call comes back', (tester) async {
+      final phone = await joined(tester, on: ['Camera', 'I agree to a recording']);
+      await phone.press('Start recording');
+      phone.server.switches.offline = true;
+      await phone.wait(const Duration(seconds: 2));
+      expect(find.text('Reconnecting…'), findsOneWidget);
+      expect(find.text('We hold your time for 10 minutes.'), findsOneWidget);
+      phone.server.switches.offline = false;
+      await _later(phone, const Duration(seconds: 6));
+      expect(find.text('Not recording'), findsOneWidget);
+      expect(find.bySemanticsLabel('Your camera is on'), findsOneWidget);
+    });
+
+    testWidgets('a weak line offers sound only, and captions say that they are automatic', (tester) async {
+      final phone = await joined(tester, on: ['Camera']);
+      phone.server.switches.delay = MockSwitches.slow;
+      await phone.wait(const Duration(seconds: 2));
+      expect(find.text('Weak connection'), findsOneWidget);
+      await phone.press('Sound only');
+      expect(find.bySemanticsLabel('Your camera is off'), findsOneWidget);
+      phone.server.switches.delay = Duration.zero;
+      await phone.press('More, captions and chat');
+      final row = find.ancestor(of: find.text('Captions'), matching: find.byType(EmdRow));
+      await tester.tap(find.descendant(of: row, matching: find.byType(EmdSwitch)));
+      await phone.press('Close');
+      expect(find.textContaining('may contain errors'), findsOneWidget);
+    });
+
+    testWidgets('without the check there is no call', (tester) async {
+      final phone = await openPhone(tester, const PatientApp(first: '/visits/1'), change: (s) => s.anyTime = true);
+      await phone.press('Join the call');
+      await phone.press('Not now');
+      expect(phone.page, 'apptDetail');
+    });
   });
 }

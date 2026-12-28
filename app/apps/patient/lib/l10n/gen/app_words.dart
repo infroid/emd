@@ -1907,6 +1907,498 @@ abstract class AppWords {
   /// **'Link a hospital or lab first'**
   String get abhaLinkedRecordsNotLinked;
 
+  /// No description provided for @abhaLinkedRecordsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked records'**
+  String get abhaLinkedRecordsTitle;
+
+  /// No description provided for @abhaFacilitiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospitals and labs'**
+  String get abhaFacilitiesTitle;
+
+  /// No description provided for @abhaFacilitiesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is linked'**
+  String get abhaFacilitiesNone;
+
+  /// No description provided for @abhaFacilitiesNoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Link one to bring its records here.'**
+  String get abhaFacilitiesNoneSub;
+
+  /// No description provided for @abhaFacilitiesSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{records, plural, =1{1 record} other{{records} records}} from {places, plural, =1{1 hospital or lab} other{{places} hospitals and labs}}'**
+  String abhaFacilitiesSay(int records, int places);
+
+  /// No description provided for @abhaFacilitiesRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{record} other{records}}'**
+  String abhaFacilitiesRecords(int n);
+
+  /// No description provided for @abhaFacilitiesWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for their answer'**
+  String get abhaFacilitiesWaiting;
+
+  /// No description provided for @abhaFacilitiesUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get abhaFacilitiesUpdated;
+
+  /// No description provided for @abhaFacilitiesNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing sent yet'**
+  String get abhaFacilitiesNever;
+
+  /// No description provided for @abhaFacilitiesSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See records'**
+  String get abhaFacilitiesSee;
+
+  /// No description provided for @abhaFacilitiesUnlinkSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink {name}?'**
+  String abhaFacilitiesUnlinkSure(String name);
+
+  /// No description provided for @abhaFacilitiesStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Records already here stay'**
+  String get abhaFacilitiesStay;
+
+  /// No description provided for @abhaFacilitiesKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it linked'**
+  String get abhaFacilitiesKeep;
+
+  /// No description provided for @abhaFacilitiesUnlinked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} unlinked'**
+  String abhaFacilitiesUnlinked(String name);
+
+  /// No description provided for @abhaFacilitiesAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Link request sent to {name}'**
+  String abhaFacilitiesAsked(String name);
+
+  /// No description provided for @abhaFacilitiesAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'It is linked already'**
+  String get abhaFacilitiesAlready;
+
+  /// No description provided for @abhaFacilitiesAddAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Add every place you visit.'**
+  String get abhaFacilitiesAddAll;
+
+  /// No description provided for @abhaFacilitiesScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan their QR code'**
+  String get abhaFacilitiesScan;
+
+  /// No description provided for @abhaFacilitiesNoneNear.
+  ///
+  /// In en, this message translates to:
+  /// **'We found none near you.'**
+  String get abhaFacilitiesNoneNear;
+
+  /// No description provided for @abhaFacilitiesLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get abhaFacilitiesLink;
+
+  /// No description provided for @abhaFacilityKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, hospital{Hospital} clinic{Clinic} diagnosticLab{Lab} pharmacy{Pharmacy} other{Government health centre}}'**
+  String abhaFacilityKind(String kind);
+
+  /// No description provided for @abhaScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get abhaScanTitle;
+
+  /// No description provided for @abhaScanSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan and share'**
+  String get abhaScanSub;
+
+  /// No description provided for @abhaScanLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get abhaScanLight;
+
+  /// No description provided for @abhaScanView.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera view'**
+  String get abhaScanView;
+
+  /// No description provided for @abhaScanPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at the ABHA QR code'**
+  String get abhaScanPoint;
+
+  /// No description provided for @abhaScanWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'At a registration desk, pharmacy or lab'**
+  String get abhaScanWhere;
+
+  /// No description provided for @abhaScanNeedsCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'It reads the QR code at the counter.'**
+  String get abhaScanNeedsCamera;
+
+  /// No description provided for @abhaScanShowCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Show your card instead'**
+  String get abhaScanShowCard;
+
+  /// No description provided for @abhaScanSaySharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your ABHA profile with {name}'**
+  String abhaScanSaySharing(String name);
+
+  /// No description provided for @abhaScanGetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting your token'**
+  String get abhaScanGetting;
+
+  /// No description provided for @abhaScanOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline'**
+  String get abhaScanOffline;
+
+  /// No description provided for @abhaScanNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was shared.'**
+  String get abhaScanNothing;
+
+  /// No description provided for @abhaScanUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came'**
+  String get abhaScanUnsure;
+
+  /// No description provided for @abhaScanUnsureSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile may have been shared. You never get two tokens.'**
+  String get abhaScanUnsureSub;
+
+  /// No description provided for @abhaScanNotCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not an ABHA counter code'**
+  String get abhaScanNotCounter;
+
+  /// No description provided for @abhaScanClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This counter is closed'**
+  String get abhaScanClosed;
+
+  /// No description provided for @abhaScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work'**
+  String get abhaScanFailed;
+
+  /// No description provided for @abhaScanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get abhaScanAgain;
+
+  /// No description provided for @abhaScanShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your ABHA profile?'**
+  String get abhaScanShare;
+
+  /// No description provided for @abhaScanWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'To register you for {what}. No medical records.'**
+  String abhaScanWhy(String what);
+
+  /// No description provided for @abhaScanYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Share and get a token'**
+  String get abhaScanYes;
+
+  /// No description provided for @abhaScanSayBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ABHA profile goes to {name}. Nothing is shared yet'**
+  String abhaScanSayBefore(String name);
+
+  /// No description provided for @abhaScanPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, abhaNumber{ABHA number} abhaAddress{ABHA address} gender{Gender} birthDate{Born} mobile{Mobile} other{Name}}'**
+  String abhaScanPart(String part);
+
+  /// No description provided for @abhaScanDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get abhaScanDone;
+
+  /// No description provided for @abhaScanSeeRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'See linked records'**
+  String get abhaScanSeeRecords;
+
+  /// No description provided for @abhaScanSayToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Your token is {token}, {ahead, plural, =0{you are next} =1{1 person is before you} other{{ahead} people are before you}}'**
+  String abhaScanSayToken(String token, int ahead);
+
+  /// No description provided for @abhaScanToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Your token'**
+  String get abhaScanToken;
+
+  /// No description provided for @abhaScanGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to counter {counter} when it shows'**
+  String abhaScanGo(String counter);
+
+  /// No description provided for @abhaScanGoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'You are next at counter {counter}'**
+  String abhaScanGoNow(String counter);
+
+  /// No description provided for @abhaScanAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you'**
+  String get abhaScanAhead;
+
+  /// No description provided for @abhaScanMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'About {n} min'**
+  String abhaScanMinutes(int n);
+
+  /// No description provided for @abhaScanWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait'**
+  String get abhaScanWait;
+
+  /// No description provided for @abhaScanLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s prescription and lab reports will link to your ABHA.'**
+  String get abhaScanLinks;
+
+  /// No description provided for @abhaChildUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 18'**
+  String get abhaChildUnder;
+
+  /// No description provided for @abhaChildNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No child added yet'**
+  String get abhaChildNone;
+
+  /// No description provided for @abhaChildNoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Add one with a birth certificate.'**
+  String get abhaChildNoneSub;
+
+  /// No description provided for @abhaChildAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a child'**
+  String get abhaChildAdd;
+
+  /// No description provided for @abhaChildCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create ABHA for {name}'**
+  String abhaChildCreate(String name);
+
+  /// No description provided for @abhaChildTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'At 18 the ABHA becomes theirs.'**
+  String get abhaChildTheirs;
+
+  /// No description provided for @abhaChildTheirsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{At 18 the ABHA becomes theirs, in 1 year.} other{At 18 the ABHA becomes theirs, in {n} years.}}'**
+  String abhaChildTheirsIn(int n);
+
+  /// No description provided for @abhaChildOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for their verified parent or legal guardian.'**
+  String get abhaChildOnly;
+
+  /// No description provided for @abhaChildRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'{relation, select, daughter{Daughter} son{Son} other{Ward}}'**
+  String abhaChildRelation(String relation);
+
+  /// No description provided for @abhaChildWho.
+  ///
+  /// In en, this message translates to:
+  /// **'{relation, select, daughter{Daughter} son{Son} other{Ward}}, {age, plural, =0{under 1} other{{age}}}'**
+  String abhaChildWho(String relation, int age);
+
+  /// No description provided for @abhaChildState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, checkingPaper{Checking the paper} paperRefused{Paper not accepted} other{}}'**
+  String abhaChildState(String state);
+
+  /// No description provided for @abhaChildLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 year until 18} other{{n} years until 18}}'**
+  String abhaChildLeft(int n);
+
+  /// No description provided for @abhaChildSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent. ABDM checks the paper first'**
+  String get abhaChildSent;
+
+  /// No description provided for @abhaChildGrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for children under 18'**
+  String get abhaChildGrown;
+
+  /// No description provided for @abhaChildCheckYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own ABHA needs an identity check first'**
+  String get abhaChildCheckYou;
+
+  /// No description provided for @abhaChildWrongPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'For a newborn only a birth certificate counts'**
+  String get abhaChildWrongPaper;
+
+  /// No description provided for @abhaChildHasOne.
+  ///
+  /// In en, this message translates to:
+  /// **'This child has an ABHA already'**
+  String get abhaChildHasOne;
+
+  /// No description provided for @abhaChildPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'You need one of these papers'**
+  String get abhaChildPapers;
+
+  /// No description provided for @abhaChildCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth certificate'**
+  String get abhaChildCertificate;
+
+  /// No description provided for @abhaChildCertificateSub.
+  ///
+  /// In en, this message translates to:
+  /// **'It has to name you'**
+  String get abhaChildCertificateSub;
+
+  /// No description provided for @abhaChildCourt.
+  ///
+  /// In en, this message translates to:
+  /// **'Court order'**
+  String get abhaChildCourt;
+
+  /// No description provided for @abhaChildCourtSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for a newborn'**
+  String get abhaChildCourtSub;
+
+  /// No description provided for @abhaChildAdults.
+  ///
+  /// In en, this message translates to:
+  /// **'Adults create their own ABHA and can share records with you.'**
+  String get abhaChildAdults;
+
+  /// No description provided for @abhaChildNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next, the paper'**
+  String get abhaChildNext;
+
+  /// No description provided for @abhaChildName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name on the birth certificate'**
+  String get abhaChildName;
+
+  /// No description provided for @abhaChildNameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name'**
+  String get abhaChildNameMissing;
+
+  /// No description provided for @abhaChildYour.
+  ///
+  /// In en, this message translates to:
+  /// **'This child is your'**
+  String get abhaChildYour;
+
+  /// No description provided for @abhaChildMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the birth date and both choices.'**
+  String get abhaChildMissing;
+
   /// No description provided for @briefTitle.
   ///
   /// In en, this message translates to:
@@ -13942,6 +14434,234 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Done'**
   String get visitsDone;
+
+  /// No description provided for @visitsVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video visit'**
+  String get visitsVideo;
+
+  /// No description provided for @visitsConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get visitsConnecting;
+
+  /// No description provided for @visitsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'You are in. Your doctor comes soon'**
+  String get visitsWaiting;
+
+  /// No description provided for @visitsTimeSound.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, sound only'**
+  String visitsTimeSound(String time);
+
+  /// No description provided for @visitsCameraOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your camera is on'**
+  String get visitsCameraOn;
+
+  /// No description provided for @visitsCameraOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Your camera is off'**
+  String get visitsCameraOff;
+
+  /// No description provided for @visitsRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get visitsRecording;
+
+  /// No description provided for @visitsNotRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recording'**
+  String get visitsNotRecording;
+
+  /// No description provided for @visitsStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get visitsStart;
+
+  /// No description provided for @visitsStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get visitsStop;
+
+  /// No description provided for @visitsStartRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Start recording'**
+  String get visitsStartRecording;
+
+  /// No description provided for @visitsStopRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get visitsStopRecording;
+
+  /// No description provided for @visitsVideoAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try video again'**
+  String get visitsVideoAgain;
+
+  /// No description provided for @visitsCaptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Captions'**
+  String get visitsCaptions;
+
+  /// No description provided for @visitsTranslate.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate'**
+  String get visitsTranslate;
+
+  /// No description provided for @visitsHindiEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi and English'**
+  String get visitsHindiEnglish;
+
+  /// No description provided for @visitsChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get visitsChat;
+
+  /// No description provided for @visitsCaptionsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Captions start once you are connected.'**
+  String get visitsCaptionsSoon;
+
+  /// No description provided for @visitsAutoCaptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic captions, may contain errors'**
+  String get visitsAutoCaptions;
+
+  /// No description provided for @visitsAutoTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic translation, may contain errors'**
+  String get visitsAutoTranslation;
+
+  /// No description provided for @visitsWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak connection'**
+  String get visitsWeak;
+
+  /// No description provided for @visitsWeakSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Video may freeze. Go on with sound only?'**
+  String get visitsWeakSub;
+
+  /// No description provided for @visitsKeepVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep video'**
+  String get visitsKeepVideo;
+
+  /// No description provided for @visitsSoundOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound only'**
+  String get visitsSoundOnly;
+
+  /// No description provided for @visitsOnceBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Once the call is back'**
+  String get visitsOnceBack;
+
+  /// No description provided for @visitsCallMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More, captions and chat'**
+  String get visitsCallMore;
+
+  /// No description provided for @visitsEndCall.
+  ///
+  /// In en, this message translates to:
+  /// **'End the call'**
+  String get visitsEndCall;
+
+  /// No description provided for @visitsCallEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Call ended. Notes come once your doctor writes them'**
+  String get visitsCallEnded;
+
+  /// No description provided for @visitsLeftBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'You left before connecting'**
+  String get visitsLeftBefore;
+
+  /// No description provided for @visitsReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get visitsReconnecting;
+
+  /// No description provided for @visitsHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Your doctor knows that you were cut off.} other{We hold your time for {n} minutes.}}'**
+  String visitsHeld(int n);
+
+  /// No description provided for @visitsPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording has stopped. Nothing is captured.'**
+  String get visitsPaused;
+
+  /// No description provided for @visitsLeaveCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the call'**
+  String get visitsLeaveCall;
+
+  /// No description provided for @visitsRejoin.
+  ///
+  /// In en, this message translates to:
+  /// **'You can rejoin within {n} minutes'**
+  String visitsRejoin(int n);
+
+  /// No description provided for @visitsNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect'**
+  String get visitsNotConnected;
+
+  /// No description provided for @visitsNothingCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera and microphone are off. Nothing was captured.'**
+  String get visitsNothingCaptured;
+
+  /// No description provided for @visitsLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get visitsLeave;
+
+  /// No description provided for @visitsCallAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get visitsCallAgain;
 
   /// No description provided for @medicineUnit.
   ///
