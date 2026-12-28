@@ -1259,16 +1259,8 @@
   "helpAbdm": "ABDM helpline",
   "helpAbdmFree": "14477, free",
   "helpSayAbdm": "ABDM helpline, 14477, free, for ABHA and KYC problems",
-  "helpComplaint": "Complaint",
-  "helpDays": "{n} days",
-  "@helpDays": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "helpSayComplaint": "Complaint to the Grievance Officer, answered within {n} days",
+  "helpComplaint": "Make a complaint",
+  "helpSayComplaint": "Make a complaint to the Grievance Officer, answered within {n} days",
   "@helpSayComplaint": {
     "placeholders": {
       "n": {
@@ -1288,7 +1280,7 @@
   "helpCallAlready": "You already asked. We will call you.",
   "helpNoPhone": "Add your number in Your details first",
   "helpCare": "EMD Care",
-  "helpHello": "Hi {name}. How can we help today?",
+  "helpHello": "Hi {name}.",
   "@helpHello": {
     "placeholders": {
       "name": {
@@ -1296,8 +1288,8 @@
       }
     }
   },
-  "helpHelloAny": "Hi. How can we help today?",
-  "helpAbout": "{topic, select, sos{This is about an SOS.} records{This is about your records.} visit{This is about your visit.} payment{This is about your payment.} order{This is about your order.} recordAccess{This is about who opened your records.} consentRequest{This is about a consent request.} other{Tell us what happened.}}",
+  "helpHelloAny": "Hi.",
+  "helpAbout": "{topic, select, sos{Is this about an SOS?} records{Is this about your records?} visit{Is this about your visit?} payment{Is this about your payment?} order{Is this about your order?} recordAccess{Is this about who opened your records?} consentRequest{Is this about a consent request?} other{What happened?}}",
   "@helpAbout": {
     "placeholders": {
       "topic": {
@@ -3096,8 +3088,6 @@
   "pharmacyNoOrdersWhy": "Your refills will show up here.",
   "pharmacyOrderMore": "Order refills",
   "profileLanguage": "Language",
-  "profileLanguageYours": "Your language",
-  "profileLanguageWhat": "For the app, consents and notices",
   "profileLanguageSet": "The app is in English now",
   "profileLanguageHere": "Changed on this phone only",
   "records": "Records",
@@ -3814,7 +3804,7 @@
   "startPhoneTen": "10 digits, like 98765 43210",
   "startPhoneWrong": "Check the number, digits only",
   "startPhoneChecked": "Already checked. A new number needs a code.",
-  "startEmailFixed": "Checked, you can not change it here",
+  "startEmailFixed": "Checked, cannot be changed here",
   "startNameEmail": "Your name and email",
   "startSave": "Save",
   "startUseNumber": "Use this number",
@@ -3827,7 +3817,7 @@
       }
     }
   },
-  "startCollectShort": "{kind, select, identity{To reach you} health{Private until shared} location{Only SOS, nearby search} other{Security, 1 year}}",
+  "startCollectShort": "{kind, select, identity{To reach you} health{Private until shared} location{SOS or nearby search} other{Security, 1 year}}",
   "@startCollectShort": {
     "placeholders": {
       "kind": {
@@ -3861,19 +3851,12 @@
   },
   "startConsent": "Your consent",
   "startAdult": "I am 18 or older",
-  "startAdultNote": "Under 18, ask a parent or guardian",
+  "startAdultNote": "Under 18? A parent or guardian signs up.",
   "startHealthData": "I agree to this use of my health data",
-  "startHealthDataNote": "Withdraw any time: Privacy, Delete account",
+  "startHealthDataNote": "Withdraw any time under Privacy, Delete account.",
   "startTips": "Health tips, optional",
-  "startTickFirst": "Tick the first two boxes to go on.",
-  "startFullNotice": "Full notice {version}",
-  "@startFullNotice": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
+  "startTickFirst": "Tick the first two boxes.",
+  "startFullNotice": "Full notice",
   "startTermsShort": "Terms",
   "startComplaint": "Complaint",
   "startAgreeSend": "Agree, send code",
@@ -5173,5 +5156,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "helpNotYet": "A request is not help until a service answers.",
+  "helpHow": "How can we help?",
+  "helpNotConfirmed": "Not confirmed as sent",
+  "profileLanguageBoth": "English or हिन्दी"
 }

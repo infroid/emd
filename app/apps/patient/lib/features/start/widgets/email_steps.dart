@@ -141,7 +141,8 @@ class _LinkSentStepState extends ConsumerState<LinkSentStep> {
         EmdButton.quiet(w.startChangeEmail, onPressed: _busy ? null : widget.onChange),
       ],
       children: [
-        EmdWho(initials: '', pic: Obj.letter, name: link.email, sub: w.startLinkSent),
+        // with large letters a long address may only break before the @
+        EmdWho(initials: '', pic: Obj.letter, name: link.email.replaceFirst('@', '\u200B@'), sub: w.startLinkSent),
         const Gap.group(),
         EmdSigns([
           SignItem(w.startNotYet, obj: Obj.lock),

@@ -99,7 +99,7 @@
   "startPhoneTen": "10 digits, like 98765 43210",
   "startPhoneWrong": "Check the number, digits only",
   "startPhoneChecked": "Already checked. A new number needs a code.",
-  "startEmailFixed": "Checked, you can not change it here",
+  "startEmailFixed": "Checked, cannot be changed here",
   "startNameEmail": "Your name and email",
   "startSave": "Save",
   "startUseNumber": "Use this number",
@@ -112,7 +112,7 @@
       }
     }
   },
-  "startCollectShort": "{kind, select, identity{To reach you} health{Private until shared} location{Only SOS, nearby search} other{Security, 1 year}}",
+  "startCollectShort": "{kind, select, identity{To reach you} health{Private until shared} location{SOS or nearby search} other{Security, 1 year}}",
   "@startCollectShort": {
     "placeholders": {
       "kind": {
@@ -146,19 +146,12 @@
   },
   "startConsent": "Your consent",
   "startAdult": "I am 18 or older",
-  "startAdultNote": "Under 18, ask a parent or guardian",
+  "startAdultNote": "Under 18? A parent or guardian signs up.",
   "startHealthData": "I agree to this use of my health data",
-  "startHealthDataNote": "Withdraw any time: Privacy, Delete account",
+  "startHealthDataNote": "Withdraw any time under Privacy, Delete account.",
   "startTips": "Health tips, optional",
-  "startTickFirst": "Tick the first two boxes to go on.",
-  "startFullNotice": "Full notice {version}",
-  "@startFullNotice": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
+  "startTickFirst": "Tick the first two boxes.",
+  "startFullNotice": "Full notice",
   "startTermsShort": "Terms",
   "startComplaint": "Complaint",
   "startAgreeSend": "Agree, send code",

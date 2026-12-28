@@ -33,7 +33,7 @@ class LanguageScreen extends ConsumerWidget {
     return EmdPage(
       head: EmdHead(w.profileLanguage, leading: const BackKey()),
       children: [
-        EmdMoment(w.profileLanguageYours, obj: Obj.translate, words: w.profileLanguageWhat),
+        EmdMoment(w.profileLanguageBoth, obj: Obj.translate, small: true),
         const Gap.group(),
         EmdSlab(
           label: w.profileLanguage,

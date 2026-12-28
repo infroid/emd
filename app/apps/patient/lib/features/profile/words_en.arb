@@ -1,7 +1,6 @@
 {
   "profileLanguage": "Language",
-  "profileLanguageYours": "Your language",
-  "profileLanguageWhat": "For the app, consents and notices",
+  "profileLanguageBoth": "English or हिन्दी",
   "profileLanguageSet": "The app is in English now",
   "profileLanguageHere": "Changed on this phone only"
 }

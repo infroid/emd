@@ -26,7 +26,7 @@ class ConsentStep extends ConsumerStatefulWidget {
 
 class _ConsentStepState extends ConsumerState<ConsentStep> {
   final _ticks = GlobalKey();
-  var _tried = false, _busy = false;
+  var _tried = false;
 
   /// Says what is missing, and brings the ticks into sight.
   void _refuse() {
@@ -37,18 +37,17 @@ class _ConsentStepState extends ConsumerState<ConsentStep> {
   }
 
   Future<void> _agree(NoticeVersion notice, String language) async {
-    if (!ref.read(signUpForm(widget.signUp)).agreed) return _refuse();
-    final form = ref.read(signUpForm(widget.signUp).notifier);
-    setState(() => _busy = true);
+    final form = ref.read(signUpForm(widget.signUp)), notifier = ref.read(signUpForm(widget.signUp).notifier);
+    if (form.busy) return;
+    if (!form.agreed) return _refuse();
     try {
-      final open = await form.agree(notice, language: language);
+      final open = await notifier.agree(notice, language: language);
       if (!mounted || !open) return;
       context.toast(context.words.startSignedIn);
       context.start('home');
     } on Failure catch (e) {
       if (!mounted) return;
-      setState(() => _busy = false);
-      if (e case Refused(code: 'invalid_fields')) form.goTo(SignUpStep.number);
+      if (e case Refused(code: 'invalid_fields')) notifier.goTo(SignUpStep.number);
       sayStepFailure(context, e);
     }
   }
@@ -68,7 +67,7 @@ class _ConsentStepState extends ConsumerState<ConsentStep> {
           : EmdFoot(
               children: [
                 if (missing) EmdNote(w.startTickFirst, tone: Tone.bad, alert: true),
-                if (_busy)
+                if (form.busy)
                   EmdWait(notifier.checked ? w.startSigningIn : w.startSending)
                 else
                   EmdButton(
@@ -82,12 +81,12 @@ class _ConsentStepState extends ConsumerState<ConsentStep> {
         AsyncView(
           notice,
           onRetry: () => ref.invalidate(noticeVersionsProvider),
-          builder: (context, notice) => Column(
+          builder: (context, _) => Column(
             children: [
               const _Collected(),
-              const Gap(),
+              const Gap.group(),
               _Ticks(widget.signUp, key: _ticks, tried: _tried),
-              _Links(notice),
+              const _Links(),
             ],
           ),
         ),
@@ -162,8 +161,7 @@ class _Ticks extends ConsumerWidget {
 }
 
 class _Links extends StatelessWidget {
-  const _Links(this.notice);
-  final NoticeVersion notice;
+  const _Links();
 
   @override
   Widget build(BuildContext context) {
@@ -172,9 +170,9 @@ class _Links extends StatelessWidget {
       alignment: WrapAlignment.center,
       spacing: EmdSpace.gap,
       children: [
-        WordLink(w.startFullNotice(notice.version), onPressed: () => context.open('privacyNotice')),
+        WordLink(w.startFullNotice, onPressed: () => context.open('privacyNotice')),
         WordLink(w.startTermsShort, onPressed: () => context.open('privacyNotice', {'tab': 'terms'})),
-        WordLink(w.startComplaint, onPressed: () => context.sheet<void>((_) => ComplaintSheet(w))),
+        WordLink(w.startComplaint, onPressed: () => context.sheet<void>((_) => const ComplaintSheet())),
       ],
     );
   }
