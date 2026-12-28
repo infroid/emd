@@ -256,6 +256,618 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You are signed out. Sign in again.'**
   String get sessionEnded;
+
+  /// No description provided for @homeMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeMorning;
+
+  /// No description provided for @homeAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeAfternoon;
+
+  /// No description provided for @homeEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeEvening;
+
+  /// No description provided for @homeNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotifications;
+
+  /// No description provided for @homeNewNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, {n} new'**
+  String homeNewNotifications(int n);
+
+  /// No description provided for @homeDosesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses today'**
+  String get homeDosesToday;
+
+  /// No description provided for @homeTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take'**
+  String get homeTake;
+
+  /// No description provided for @homeDoseDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{strength}, due {time}'**
+  String homeDoseDue(String strength, String time);
+
+  /// No description provided for @homeSayTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {medicine} {strength}, due {time}'**
+  String homeSayTake(String medicine, String strength, String time);
+
+  /// No description provided for @homeSayTakeLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {medicine} {strength}, overdue since {time}'**
+  String homeSayTakeLate(String medicine, String strength, String time);
+
+  /// No description provided for @homeUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get homeUpToDate;
+
+  /// No description provided for @homeAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done today'**
+  String get homeAllDone;
+
+  /// No description provided for @homeNextDose.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} at {time}'**
+  String homeNextDose(String medicine, String time);
+
+  /// No description provided for @homeTakenOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {all} taken'**
+  String homeTakenOf(int taken, int all);
+
+  /// No description provided for @homeNoAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'No dose recorded, ask your prescriber'**
+  String get homeNoAmount;
+
+  /// No description provided for @homeNoDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Your medicines will show here'**
+  String get homeNoDoses;
+
+  /// No description provided for @homeAddMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medicine'**
+  String get homeAddMedicine;
+
+  /// No description provided for @homeMyHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'My health'**
+  String get homeMyHealth;
+
+  /// No description provided for @homeAllMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'All medicines'**
+  String get homeAllMedicines;
+
+  /// No description provided for @homeDoseTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken {time}'**
+  String homeDoseTaken(String time);
+
+  /// No description provided for @homeDoseLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late, {time}'**
+  String homeDoseLate(String time);
+
+  /// No description provided for @homeDoseLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {time}'**
+  String homeDoseLater(String time);
+
+  /// No description provided for @homeReadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get homeReadAll;
+
+  /// No description provided for @homeAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'All marked as read'**
+  String get homeAllRead;
+
+  /// No description provided for @homeNoNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new'**
+  String get homeNoNews;
+
+  /// No description provided for @homeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get homeNew;
+
+  /// No description provided for @homeEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get homeEarlier;
+
+  /// No description provided for @homeNewsResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in'**
+  String homeNewsResult(String name);
+
+  /// No description provided for @homeNewsVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit confirmed'**
+  String get homeNewsVisit;
+
+  /// No description provided for @homeNewsAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} asks for records'**
+  String homeNewsAsked(String who);
+
+  /// No description provided for @homeNewsSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen by {who}'**
+  String homeNewsSeen(String who);
+
+  /// No description provided for @homeNewsSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Records are up to date'**
+  String get homeNewsSynced;
+
+  /// No description provided for @homeNewsEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency access used'**
+  String get homeNewsEmergency;
+
+  /// No description provided for @homeNewsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{part} changed'**
+  String homeNewsBody(String part);
+
+  /// No description provided for @homeNewsCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data copy is ready'**
+  String get homeNewsCopy;
+
+  /// No description provided for @homeNewsLow.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine}, {amount} left'**
+  String homeNewsLow(String medicine, String amount);
+
+  /// No description provided for @homeConsentEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent ends {day}'**
+  String homeConsentEnds(String day);
+
+  /// No description provided for @homeActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get homeActivity;
+
+  /// No description provided for @homeNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing happened yet'**
+  String get homeNoActivity;
+
+  /// No description provided for @homeWhoSaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Who saw my records'**
+  String get homeWhoSaw;
+
+  /// No description provided for @homeEventAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added'**
+  String homeEventAdded(String name);
+
+  /// No description provided for @homeEventFetched.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} fetched'**
+  String homeEventFetched(String name);
+
+  /// No description provided for @homeEventShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with {who}'**
+  String homeEventShared(String who);
+
+  /// No description provided for @homeEventRefill.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} refill'**
+  String homeEventRefill(String medicine);
+
+  /// No description provided for @homeEventVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit confirmed'**
+  String get homeEventVisit;
+
+  /// No description provided for @homeEventTest.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS test'**
+  String get homeEventTest;
+
+  /// No description provided for @homeEventSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Records updated'**
+  String get homeEventSynced;
+
+  /// No description provided for @homeSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get homeSearch;
+
+  /// No description provided for @homeSearchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Records, doctors, medicines'**
+  String get homeSearchAll;
+
+  /// No description provided for @homeSearchRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your records'**
+  String get homeSearchRecords;
+
+  /// No description provided for @homeSearchDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor or speciality'**
+  String get homeSearchDoctors;
+
+  /// No description provided for @homeSearchMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of a medicine'**
+  String get homeSearchMedicines;
+
+  /// No description provided for @homeRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get homeRecent;
+
+  /// No description provided for @homeForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get homeForget;
+
+  /// No description provided for @homeNothingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing for “{text}”'**
+  String homeNothingFor(String text);
+
+  /// No description provided for @homeCheckSpelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spelling, or try another name.'**
+  String get homeCheckSpelling;
+
+  /// No description provided for @homeSearchEverywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Search everywhere'**
+  String get homeSearchEverywhere;
+
+  /// No description provided for @homeAllOf.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n}'**
+  String homeAllOf(int n);
+
+  /// No description provided for @homeKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, record{Records} doctor{Doctors} medicine{Medicines} speciality{Specialities} bodyPart{Body map} other{{kind}}}'**
+  String homeKind(String kind);
+
+  /// No description provided for @homeInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'In the app'**
+  String get homeInApp;
+
+  /// No description provided for @homeBodyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Body map'**
+  String get homeBodyMap;
+
+  /// No description provided for @homeAddRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get homeAddRecord;
+
+  /// No description provided for @homeSayAddRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a record'**
+  String get homeSayAddRecord;
+
+  /// No description provided for @homeCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get homeCheckIn;
+
+  /// No description provided for @homeSayCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in at a counter'**
+  String get homeSayCheckIn;
+
+  /// No description provided for @homeDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors'**
+  String get homeDoctors;
+
+  /// No description provided for @homeMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get homeMedicines;
+
+  /// No description provided for @homeMealPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal plan'**
+  String get homeMealPlan;
+
+  /// No description provided for @homeNotTaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Not taking now'**
+  String get homeNotTaking;
+
+  /// No description provided for @homeEventReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} readings added'**
+  String homeEventReadings(int n);
+
+  /// No description provided for @medicineUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}'**
+  String medicineUnit(String unit, num n);
+
+  /// No description provided for @medicineForm.
+  ///
+  /// In en, this message translates to:
+  /// **'{form, select, tablet{Tablet} capsule{Capsule} syrup{Syrup} suspension{Suspension} lozenge{Lozenge} sublingual{Tablet under the tongue} nasalSpray{Nasal spray} eyeDrops{Eye drops} earDrops{Ear drops} suppository{Suppository} cream{Cream} ointment{Ointment} gel{Gel} patch{Patch} inhaler{Inhaler} nebulizer{Nebuliser} injection{Injection} ivDrip{Drip} other{{form}}}'**
+  String medicineForm(String form);
+
+  /// No description provided for @medicineRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'{route, select, oral{By mouth} sublingual{Under the tongue} nasal{In the nose} ophthalmic{In the eye} ophthalmicboth{Both eyes} ophthalmicleft{Left eye} ophthalmicright{Right eye} otic{In the ear} oticboth{Both ears} oticleft{Left ear} oticright{Right ear} rectal{In the rectum} vaginal{In the vagina} topical{On the skin} transdermal{On the skin} inhaled{Breathe in} subcutaneous{Under the skin} intramuscular{Into a muscle} intravenous{Into a vein} other{{route}}}'**
+  String medicineRoute(String route);
+
+  /// No description provided for @medicineDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'{device, select, dropperBottle{Dropper bottle} meteredDoseInhaler{Inhaler} meteredDoseInhalerWithSpacer{Inhaler and spacer} dryPowderInhaler{Dry powder inhaler} prefilledPen{Pen} vialAndSyringe{Vial and syringe} other{{device}}}'**
+  String medicineDevice(String device);
+
+  /// No description provided for @medicineFood.
+  ///
+  /// In en, this message translates to:
+  /// **'{food, select, anyTime{Any time} beforeFood{Before food} withFood{With food} afterFood{After food} other{{food}}}'**
+  String medicineFood(String food);
+
+  /// No description provided for @dayPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, morning{Morning} midday{Midday} evening{Evening} night{Night} other{{part}}}'**
+  String dayPart(String part);
+
+  /// No description provided for @notRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get notRecorded;
+
+  /// No description provided for @doseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine}, for {person}'**
+  String doseTitle(String medicine, String person);
+
+  /// No description provided for @doseAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get doseAmount;
+
+  /// No description provided for @doseStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get doseStrength;
+
+  /// No description provided for @doseHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get doseHow;
+
+  /// No description provided for @doseDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get doseDue;
+
+  /// No description provided for @doseTook.
+  ///
+  /// In en, this message translates to:
+  /// **'I took it'**
+  String get doseTook;
+
+  /// No description provided for @doseTakenAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken at'**
+  String get doseTakenAt;
+
+  /// No description provided for @doseAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'That time is still to come'**
+  String get doseAhead;
+
+  /// No description provided for @doseAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'You took this at {time} today.'**
+  String doseAlready(String time);
+
+  /// No description provided for @doseStop.
+  ///
+  /// In en, this message translates to:
+  /// **'This dose can\'\'t be logged yet'**
+  String get doseStop;
+
+  /// No description provided for @doseStopWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your prescriber to add what is missing. We never assume a dose.'**
+  String get doseStopWhy;
+
+  /// No description provided for @doseTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get doseTaken;
+
+  /// No description provided for @aboveTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Above target'**
+  String get aboveTarget;
+
+  /// No description provided for @belowTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Below target'**
+  String get belowTarget;
+
+  /// No description provided for @daysOld.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day ago} other{{n} days ago}}'**
+  String daysOld(int n);
+
+  /// No description provided for @notMeasuredYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get notMeasuredYet;
+
+  /// No description provided for @visitHow.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, video{video} voice{by phone} inPerson{in clinic} chat{chat} other{{kind}}}'**
+  String visitHow(String kind);
+
+  /// No description provided for @older.
+  ///
+  /// In en, this message translates to:
+  /// **'Older'**
+  String get older;
+
+  /// No description provided for @visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit'**
+  String get visit;
+
+  /// No description provided for @emergencyRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS'**
+  String get emergencyRequest;
+
+  /// No description provided for @order.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get order;
+
+  /// No description provided for @consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent'**
+  String get consent;
+
+  /// No description provided for @speciality.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, general_medicine{General medicine} dentistry{Dentistry} dermatology{Dermatology} pediatrics{Pediatrics} cardiology{Cardiology} orthopedics{Orthopedics} ent{ENT} ophthalmology{Ophthalmology} psychiatry{Psychiatry} gastroenterology{Gastroenterology} pulmonology{Pulmonology} neurology{Neurology} endocrinology{Endocrinology} nutrition{Nutrition} physiotherapy{Physiotherapy} general_surgery{General surgery} nephrology{Nephrology} allergy{Allergy} rheumatology{Rheumatology} hepatology{Hepatology} oncology{Oncology} hematology{Hematology} immunology{Immunology} radiology{Radiology} pathology{Pathology} anaesthesiology{Anaesthesiology} vascular{Vascular} neurosurgery{Neurosurgery} speech_therapy{Speech therapy} geriatrics{Geriatrics} emergency{Emergency} pharmacy{Pharmacy} other{{id}}}'**
+  String speciality(String id);
+
+  /// No description provided for @specialityPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, general_medicine{General health} dentistry{Teeth and gums} dermatology{Skin, hair and nails} pediatrics{Children} cardiology{Heart} orthopedics{Bones and joints} ent{Ear, nose and throat} ophthalmology{Eyes} psychiatry{Mind and mood} gastroenterology{Stomach and gut} pulmonology{Lungs} neurology{Brain and nerves} endocrinology{Diabetes and hormones} nutrition{Food and diet} physiotherapy{Movement and muscles} general_surgery{Operations} nephrology{Kidneys} allergy{Allergy} rheumatology{Arthritis} hepatology{Liver} oncology{Cancer} hematology{Blood} immunology{Immune system} radiology{Scans and X-rays} pathology{Lab tests} anaesthesiology{Anaesthesia} vascular{Blood vessels} neurosurgery{Brain and spine surgery} speech_therapy{Speech and voice} geriatrics{Older people} emergency{Emergency} pharmacy{Pharmacy} other{{id}}}'**
+  String specialityPlain(String id);
+
+  /// No description provided for @bodyPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, brain{Brain} heart{Heart} lungs{Lungs} liver{Liver} digestion{Digestion} kidneys{Kidneys} vision{Vision} nerves{Nerves} circulation{Circulation} skeleton{Skeleton} immuneSystem{Immune} hearing{Hearing} stomach{Stomach} gallbladder{Gallbladder} hormones{Hormones} smell{Smell} taste{Taste} metabolism{Metabolism} muscles{Muscles} arteries{Arteries} joints{Joints} larynx{Larynx} mouth{Jaw and mouth} other{{part}}}'**
+  String bodyPart(String part);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

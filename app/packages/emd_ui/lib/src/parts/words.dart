@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../icons/emd_icon.dart';
+import '../icons/emd_icons.dart';
 import '../layout/balanced.dart';
 import '../material/pressable.dart';
 import '../material/relief.dart';
@@ -107,6 +109,41 @@ class WordLink extends StatelessWidget {
           data,
           textAlign: TextAlign.right,
           style: EmdType.small.semi.copyWith(color: context.c.actionText.withValues(alpha: down ? .6 : 1)),
+        ),
+      ),
+    ),
+  );
+}
+
+/// The line under a dial that opens the list behind it: "2 of 7 taken". Quiet, with an arrow, as wide as the page.
+class EmdUnder extends StatelessWidget {
+  const EmdUnder(this.data, {super.key, required this.onPressed, this.label});
+  final String data;
+  final VoidCallback? onPressed;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 12),
+    child: Pressable(
+      onPressed: onPressed,
+      label: label,
+      shape: const ReliefShape.round(16),
+      builder: (context, down) => ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: 8,
+          children: [
+            Flexible(
+              child: Text(
+                data,
+                textAlign: TextAlign.center,
+                style: EmdType.text.copyWith(color: context.c.muted.withValues(alpha: down ? .6 : 1)),
+              ),
+            ),
+            Ic(EmdIcons.chevronRight, size: 12, color: context.c.faint),
+          ],
         ),
       ),
     ),

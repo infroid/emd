@@ -35,6 +35,7 @@ class EmdRow extends StatelessWidget {
     this.danger = false,
     this.picked,
     this.many = false,
+    this.news,
     this.say,
     this.lang,
   });
@@ -69,6 +70,9 @@ class EmdRow extends StatelessWidget {
 
   /// More than one row can be picked: square ticks.
   final bool many;
+
+  /// Of a message: true stands out, false steps back because it was read.
+  final bool? news;
 
   /// The spoken name. Left out, all the words of the row are read.
   final String? say;
@@ -151,10 +155,10 @@ class EmdRow extends StatelessWidget {
         Text(
           title,
           locale: lang == null ? null : Locale(lang!),
-          style: EmdType.text.semi.copyWith(
+          style: (news ?? false ? EmdType.text.strong : EmdType.text.semi).copyWith(
             height: 1.35,
             letterSpacing: -.16,
-            color: danger ? c.redText : (violet ? c.actionText : c.fg),
+            color: danger ? c.redText : (violet ? c.actionText : (news ?? true ? c.fg : c.muted)),
           ),
         ),
         if (sub != null) Text(sub!, style: EmdType.small.copyWith(color: subTone.of(c))),

@@ -74,6 +74,33 @@ Obj specialityObj(String id) => switch (id) {
   _ => Obj.doctor,
 };
 
+/// The part of the body map with this id.
+Obj bodyPartObj(BodyPartId id) => switch (id) {
+  BodyPartId.brain => Obj.brain,
+  BodyPartId.heart => Obj.heart,
+  BodyPartId.lungs => Obj.lungs,
+  BodyPartId.liver => Obj.liver,
+  BodyPartId.digestion => Obj.gut,
+  BodyPartId.kidneys => Obj.kidney,
+  BodyPartId.vision => Obj.eye,
+  BodyPartId.nerves => Obj.neuron,
+  BodyPartId.circulation => Obj.blood,
+  BodyPartId.skeleton => Obj.skeleton,
+  BodyPartId.immuneSystem => Obj.lymph,
+  BodyPartId.hearing => Obj.ear,
+  BodyPartId.stomach => Obj.stomach,
+  BodyPartId.gallbladder => Obj.gallbladder,
+  BodyPartId.hormones => Obj.dopamine,
+  BodyPartId.smell => Obj.nose,
+  BodyPartId.taste => Obj.tongue,
+  BodyPartId.metabolism => Obj.cell,
+  BodyPartId.muscles => Obj.muscle,
+  BodyPartId.arteries => Obj.artery,
+  BodyPartId.joints => Obj.joint,
+  BodyPartId.larynx => Obj.larynx,
+  BodyPartId.mouth => Obj.jaw,
+};
+
 /// What stands for a topic of tracking.
 Obj topicObj(Topic topic) => switch (topic) {
   Topic.glucose => Obj.glucose,
@@ -89,6 +116,26 @@ Obj topicObj(Topic topic) => switch (topic) {
   Topic.labs => Obj.lab,
   Topic.symptoms => Obj.dizzy,
   Topic.cycle => Obj.calendar,
+};
+
+/// What stands for one measure. One without a picture of its own has that of its topic.
+Obj measureObj(Measure m) => switch (m.id) {
+  'bp' => Obj.cuff,
+  'temp' => Obj.thermometer,
+  'steps' || 'activeMinutes' || 'footCheck' => Obj.shoe,
+  'oxygen' || 'breaths' || 'peakFlow' => Obj.lungs,
+  'ecg' || 'hrv' => Obj.heartmonitor,
+  'eyeCheck' => Obj.eye,
+  'dentist' => Obj.jaw,
+  'fluShot' => Obj.injection,
+  'hba1c' || 'haemoglobin' => Obj.blood,
+  'ldl' || 'creatinine' || 'tsh' || 'vitaminD' || 'b12' => Obj.lab,
+  'appetite' => Obj.stomach,
+  'mood' => Obj.smile,
+  'energy' => Obj.sun,
+  'stress' || 'headache' => Obj.dizzy,
+  'pain' => Obj.sad,
+  _ => topicObj(m.topic),
 };
 
 const _faces = {

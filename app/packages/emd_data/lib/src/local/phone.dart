@@ -46,7 +46,8 @@ final phoneSettingsProvider = NotifierProvider<PhoneSettingsKeeper, PhoneSetting
 
 class PhoneSettingsKeeper extends Notifier<PhoneSettings> {
   @override
-  PhoneSettings build() => const PhoneSettings();
+  PhoneSettings build() =>
+      usesSamples ? const PhoneSettings(searches: ['Lipid panel', 'Heart', 'Metformin']) : const PhoneSettings();
 
   void setLook(LookChoice look) => state = state.copyWith(look: look);
   void setFaceLock(bool on) => state = state.copyWith(faceLock: on);

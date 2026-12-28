@@ -15,13 +15,16 @@ import 'words.dart';
 
 /// A state in one or two words. Fine needs no colour. Amber and red come with a dot, so colour is never the only sign.
 class EmdStatus extends StatelessWidget {
-  const EmdStatus(this.words, {super.key, this.tone = Tone.muted});
+  const EmdStatus(this.words, {super.key, this.tone = Tone.muted, this.news = false});
   final String words;
   final Tone tone;
 
+  /// Something new: a dot in front, in violet.
+  final bool news;
+
   @override
   Widget build(BuildContext context) {
-    final ink = tone.of(context.c), dot = tone == Tone.warn || tone == Tone.bad;
+    final ink = (news ? Tone.act : tone).of(context.c), dot = news || tone == Tone.warn || tone == Tone.bad;
     return Row(
       mainAxisSize: MainAxisSize.min,
       spacing: 7,

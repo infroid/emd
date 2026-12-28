@@ -1,0 +1,257 @@
+{
+  "homeMorning": "Good morning",
+  "homeAfternoon": "Good afternoon",
+  "homeEvening": "Good evening",
+  "homeNotifications": "Notifications",
+  "homeNewNotifications": "Notifications, {n} new",
+  "@homeNewNotifications": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDosesToday": "Doses today",
+  "homeTake": "Take",
+  "homeDoseDue": "{strength}, due {time}",
+  "@homeDoseDue": {
+    "placeholders": {
+      "strength": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSayTake": "Take {medicine} {strength}, due {time}",
+  "@homeSayTake": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "strength": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSayTakeLate": "Take {medicine} {strength}, overdue since {time}",
+  "@homeSayTakeLate": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "strength": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeUpToDate": "Up to date",
+  "homeAllDone": "All done today",
+  "homeNextDose": "{medicine} at {time}",
+  "@homeNextDose": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTakenOf": "{taken} of {all} taken",
+  "@homeTakenOf": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNoAmount": "No dose recorded, ask your prescriber",
+  "homeNoDoses": "Your medicines will show here",
+  "homeAddMedicine": "Add a medicine",
+  "homeMyHealth": "My health",
+  "homeAllMedicines": "All medicines",
+  "homeDoseTaken": "Taken {time}",
+  "@homeDoseTaken": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDoseLate": "Late, {time}",
+  "@homeDoseLate": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDoseLater": "Due {time}",
+  "@homeDoseLater": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeReadAll": "Mark all as read",
+  "homeAllRead": "All marked as read",
+  "homeNoNews": "Nothing new",
+  "homeNew": "New",
+  "homeEarlier": "Earlier",
+  "homeNewsResult": "{name} is in",
+  "@homeNewsResult": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNewsVisit": "Visit confirmed",
+  "homeNewsAsked": "{who} asks for records",
+  "@homeNewsAsked": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNewsSeen": "Seen by {who}",
+  "@homeNewsSeen": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNewsSynced": "Records are up to date",
+  "homeNewsEmergency": "Emergency access used",
+  "homeNewsBody": "{part} changed",
+  "@homeNewsBody": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNewsCopy": "Your data copy is ready",
+  "homeNewsLow": "{medicine}, {amount} left",
+  "@homeNewsLow": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeConsentEnds": "Consent ends {day}",
+  "@homeConsentEnds": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "homeActivity": "Activity",
+  "homeNoActivity": "Nothing happened yet",
+  "homeWhoSaw": "Who saw my records",
+  "homeEventAdded": "{name} added",
+  "@homeEventAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeEventFetched": "{name} fetched",
+  "@homeEventFetched": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeEventShared": "Shared with {who}",
+  "@homeEventShared": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "homeEventRefill": "{medicine} refill",
+  "@homeEventRefill": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "homeEventVisit": "Visit confirmed",
+  "homeEventTest": "SOS test",
+  "homeEventSynced": "Records updated",
+  "homeSearch": "Search",
+  "homeSearchAll": "Records, doctors, medicines",
+  "homeSearchRecords": "Search your records",
+  "homeSearchDoctors": "Doctor or speciality",
+  "homeSearchMedicines": "Name of a medicine",
+  "homeRecent": "Recent",
+  "homeForget": "Clear",
+  "homeNothingFor": "Nothing for “{text}”",
+  "@homeNothingFor": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCheckSpelling": "Check the spelling, or try another name.",
+  "homeSearchEverywhere": "Search everywhere",
+  "homeAllOf": "All {n}",
+  "@homeAllOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeKind": "{kind, select, record{Records} doctor{Doctors} medicine{Medicines} speciality{Specialities} bodyPart{Body map} other{{kind}}}",
+  "@homeKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "homeInApp": "In the app",
+  "homeBodyMap": "Body map",
+  "homeAddRecord": "Add",
+  "homeSayAddRecord": "Add a record",
+  "homeCheckIn": "Check in",
+  "homeSayCheckIn": "Check in at a counter",
+  "homeDoctors": "Doctors",
+  "homeMedicines": "Medicines",
+  "homeMealPlan": "Meal plan",
+  "homeNotTaking": "Not taking now",
+  "homeEventReadings": "{n} readings added",
+  "@homeEventReadings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
+}

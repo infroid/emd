@@ -87,6 +87,7 @@ class _EmdAppState extends ConsumerState<EmdApp> {
       screens: widget.screens,
       child: WidgetsApp.router(
         title: widget.title,
+        debugShowCheckedModeBanner: false,
         color: EmdColors.day.action,
         routerConfig: _router,
         locale: ref.watch(languageProvider),
