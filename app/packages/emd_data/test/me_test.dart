@@ -290,6 +290,8 @@ void main() {
       expect(sugar.groups.map((g) => g.kind), [SearchKind.doctor, SearchKind.speciality]);
       expect(sugar.groups.first.hits, hasLength(3));
       expect(sugar.groups.first.total, 4);
+      final hindi = await h.load(searchProvider((text: 'शुगर', kind: null)));
+      expect(hindi.toJson(), sugar.toJson());
     });
   });
 }

@@ -34,6 +34,7 @@ class _PcpPickerScreenState extends ConsumerState<PcpPickerScreen> {
   }
 
   void _clear() {
+    _pause?.cancel();
     _field.clear();
     setState(() => _asked = '');
   }
@@ -63,14 +64,14 @@ class _PcpPickerScreenState extends ConsumerState<PcpPickerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, pick = _pick ?? ref.watch(mainDoctorProvider);
+    final w = context.words, now = ref.watch(mainDoctorProvider), pick = _pick ?? now, same = pick?.id == now?.id;
     return EmdPage(
       head: EmdHead(w.doctorsMain, leading: const BackKey()),
       foot: EmdFoot(
         children: [
           EmdButton(
-            pick == null ? w.doctorsPickFirst : w.doctorsChoose(pick.name),
-            onPressed: pick == null || _busy ? null : () => _choose(pick),
+            pick == null ? w.doctorsPickFirst : (same ? w.doctorsMainNow : w.doctorsChoose(pick.name)),
+            onPressed: pick == null || same || _busy ? null : () => _choose(pick),
           ),
         ],
       ),
@@ -81,6 +82,7 @@ class _PcpPickerScreenState extends ConsumerState<PcpPickerScreen> {
         const Gap.group(),
         AsyncView(
           ref.watch(mainChoicesProvider(_asked)),
+          loading: w.doctorsFinding,
           rows: 5,
           onRetry: () => ref.invalidate(doctorSearchProvider(mainQuery(_asked))),
           builder: (_, found) => _list(found.doctors, pick, more: found.more),

@@ -13,6 +13,11 @@ extension ChatWords on BuildContext {
   String byWhen(DateTime at) =>
       at.indiaDay == say.now.indiaDay ? say.time(at) : '${say.date(at.indiaDay, weekday: true)}, ${say.time(at)}';
 
+  /// By when the doctor means to answer. An aim and no promise, and the words say so.
+  String aimWords(DateTime by) => by.indiaDay.since(say.now.indiaDay) == 1
+      ? words.doctorsReplyTomorrow(say.time(by))
+      : words.doctorsReplyBy(byWhen(by).replaceAll(' ', '\u00a0'));
+
   /// "Photo, 2.4 MB".
   String fileWords(String mime, int bytes) =>
       '${mime == 'application/pdf' ? words.doctorsPdf : words.doctorsPhoto}, ${say.size(bytes)}';
@@ -37,7 +42,7 @@ String _note(List<String> facts, String time, String? state) => [
   [time, ?state].join(', '),
 ].join('\n');
 
-/// "Answers Mon to Sat, 9:00 AM to 6:00 PM."
+/// "Replies Mon to Sat, 9:00 AM to 6:00 PM."
 class AnswerHours extends StatelessWidget {
   const AnswerHours(this.hours, {super.key});
   final ChatHours hours;

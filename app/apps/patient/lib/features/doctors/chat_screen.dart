@@ -131,9 +131,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     return EmdHead(
       name,
       face: d == null ? null : EmdAvatar(initialsOf(name), pic: pictureOf(name), size: 34),
-      sub: replyBy == null || replyBy.isBefore(context.say.now)
-          ? null
-          : w.doctorsReplyBy(context.byWhen(replyBy).replaceAll(' ', '\u00a0')),
+      sub: replyBy == null || replyBy.isBefore(context.say.now) ? null : context.aimWords(replyBy),
       leading: const BackKey(),
       trailing: [
         if (inCall || _canVideo(d))

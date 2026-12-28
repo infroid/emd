@@ -114,7 +114,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get doctorsSoonest => 'Free soonest';
+  String get doctorsSoonest => 'Available soonest';
 
   @override
   String doctorsAllOf(int n) {
@@ -127,7 +127,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get doctorsNoneSoon => 'No one is free this week';
+  String get doctorsNoneSoon => 'No one is available this week';
 
   @override
   String get doctorsFromRecords => 'From your records';
@@ -153,7 +153,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get doctorsNoTimes => 'No free times';
+  String get doctorsNoTimes => 'No open times';
 
   @override
   String doctorsRated(String n) {
@@ -197,7 +197,7 @@ class AppWordsEn extends AppWords {
   String doctorsSort(String by) {
     String _temp0 = intl.Intl.selectLogic(by, {
       'bestMatch': 'Best match',
-      'soonestFree': 'Free soonest',
+      'soonestFree': 'Available soonest',
       'nearest': 'Nearest',
       'lowestFee': 'Low fee',
       'topRated': 'Top rated',
@@ -220,7 +220,10 @@ class AppWordsEn extends AppWords {
   String get doctorsClearFilters => 'Clear filters';
 
   @override
-  String get doctorsLastResults => 'Your last results';
+  String get doctorsLastResults => 'Not loaded. Your last results, without the new filters';
+
+  @override
+  String get doctorsFinding => 'Finding doctors…';
 
   @override
   String get doctorsMore => 'Show more';
@@ -263,7 +266,10 @@ class AppWordsEn extends AppWords {
   String get doctorsAny => 'Any';
 
   @override
-  String get doctorsFreeToday => 'Free today';
+  String get doctorsAvailableToday => 'Available today';
+
+  @override
+  String get doctorsToday => 'Today';
 
   @override
   String get doctorsVerifiedOnly => 'Verified only';
@@ -326,6 +332,9 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get doctorsSearchMore => 'doctor specialist problem disease';
+
+  @override
   String get doctorsMostBooked => 'Most booked';
 
   @override
@@ -347,12 +356,12 @@ class AppWordsEn extends AppWords {
   String get doctorsSearchAll => 'Search all doctors';
 
   @override
-  String doctorsFreeCount(int n) {
-    return '$n free today';
+  String doctorsAvailableCount(int n) {
+    return '$n available today';
   }
 
   @override
-  String get doctorsNoneToday => 'No one is free today';
+  String get doctorsNoneToday => 'No one is available today';
 
   @override
   String get doctorsNoneTodayWhy => 'You can still book a time later.';
@@ -440,6 +449,9 @@ class AppWordsEn extends AppWords {
   String get doctorsMain => 'Main doctor';
 
   @override
+  String get doctorsMainNow => 'Your main doctor now';
+
+  @override
   String get doctorsMainWhy => 'For referrals and shared records.';
 
   @override
@@ -470,8 +482,13 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String doctorsReplyTomorrow(String time) {
+    return 'Aims to reply tomorrow, $time';
+  }
+
+  @override
   String doctorsAnswers(String days, String from, String to) {
-    return 'Answers $days, $from to $to.';
+    return 'Replies $days, $from to $to.';
   }
 
   @override

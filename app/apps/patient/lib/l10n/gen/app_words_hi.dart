@@ -106,7 +106,7 @@ class AppWordsHi extends AppWords {
   String get doctorsAll => 'सभी';
 
   @override
-  String get doctorsAllSpecialities => 'सभी विशेषताएँ';
+  String get doctorsAllSpecialities => 'सभी विभाग';
 
   @override
   String doctorsSayBoth(String word, String name) {
@@ -114,7 +114,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get doctorsSoonest => 'सबसे जल्दी खाली';
+  String get doctorsSoonest => 'सबसे जल्दी उपलब्ध';
 
   @override
   String doctorsAllOf(int n) {
@@ -127,7 +127,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get doctorsNoneSoon => 'इस हफ़्ते कोई खाली नहीं';
+  String get doctorsNoneSoon => 'इस हफ़्ते कोई उपलब्ध नहीं';
 
   @override
   String get doctorsFromRecords => 'आपके रिकॉर्ड से';
@@ -153,7 +153,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get doctorsNoTimes => 'कोई समय खाली नहीं';
+  String get doctorsNoTimes => 'कोई समय उपलब्ध नहीं';
 
   @override
   String doctorsRated(String n) {
@@ -195,7 +195,7 @@ class AppWordsHi extends AppWords {
   String doctorsSort(String by) {
     String _temp0 = intl.Intl.selectLogic(by, {
       'bestMatch': 'सबसे सही',
-      'soonestFree': 'सबसे जल्दी खाली',
+      'soonestFree': 'सबसे जल्दी उपलब्ध',
       'nearest': 'सबसे पास',
       'lowestFee': 'कम फ़ीस',
       'topRated': 'अच्छी रेटिंग',
@@ -218,7 +218,10 @@ class AppWordsHi extends AppWords {
   String get doctorsClearFilters => 'फ़िल्टर हटाएँ';
 
   @override
-  String get doctorsLastResults => 'आपके पिछले नतीजे';
+  String get doctorsLastResults => 'नई सूची नहीं खुली। ये पिछले नतीजे हैं, नए फ़िल्टर के बिना';
+
+  @override
+  String get doctorsFinding => 'डॉक्टर खोज रहे हैं…';
 
   @override
   String get doctorsMore => 'और दिखाएँ';
@@ -261,7 +264,10 @@ class AppWordsHi extends AppWords {
   String get doctorsAny => 'कोई भी';
 
   @override
-  String get doctorsFreeToday => 'आज खाली';
+  String get doctorsAvailableToday => 'आज उपलब्ध';
+
+  @override
+  String get doctorsToday => 'आज';
 
   @override
   String get doctorsVerifiedOnly => 'सिर्फ़ सत्यापित';
@@ -315,12 +321,15 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get doctorsSpecialities => 'विशेषताएँ';
+  String get doctorsSpecialities => 'विभाग';
 
   @override
   String doctorsSearchSpecialities(int n) {
-    return '$n विशेषताओं में खोजें';
+    return '$n विभागों में खोजें';
   }
+
+  @override
+  String get doctorsSearchMore => 'का के की में डॉक्टर विशेषज्ञ रोग बीमारी तकलीफ़';
 
   @override
   String get doctorsMostBooked => 'सबसे ज़्यादा बुक';
@@ -329,13 +338,13 @@ class AppWordsHi extends AppWords {
   String get doctorsOthers => 'बाकी सभी';
 
   @override
-  String get doctorsNotDoctor => 'डॉक्टर नहीं';
+  String get doctorsNotDoctor => 'डॉक्टर के अलावा';
 
   @override
   String get doctorsEmergency => 'आपातकाल, SOS';
 
   @override
-  String get doctorsNoSpeciality => 'कोई विशेषता नहीं मिली';
+  String get doctorsNoSpeciality => 'कोई विभाग नहीं मिला';
 
   @override
   String get doctorsNoSpecialityWhy => 'शरीर का कोई अंग लिखें, जैसे त्वचा।';
@@ -344,12 +353,12 @@ class AppWordsHi extends AppWords {
   String get doctorsSearchAll => 'सभी डॉक्टरों में खोजें';
 
   @override
-  String doctorsFreeCount(int n) {
-    return 'आज $n खाली';
+  String doctorsAvailableCount(int n) {
+    return 'आज $n उपलब्ध';
   }
 
   @override
-  String get doctorsNoneToday => 'आज कोई खाली नहीं';
+  String get doctorsNoneToday => 'आज कोई उपलब्ध नहीं';
 
   @override
   String get doctorsNoneTodayWhy => 'आप आगे का समय ले सकते हैं।';
@@ -436,10 +445,13 @@ class AppWordsHi extends AppWords {
   String get doctorsMain => 'मुख्य डॉक्टर';
 
   @override
+  String get doctorsMainNow => 'अभी आपके मुख्य डॉक्टर';
+
+  @override
   String get doctorsMainWhy => 'रेफ़रल और साझा रिकॉर्ड के लिए।';
 
   @override
-  String get doctorsMainSearch => 'नाम या विशेषता';
+  String get doctorsMainSearch => 'नाम या विभाग';
 
   @override
   String get doctorsPickFirst => 'पहले डॉक्टर चुनें';
@@ -463,6 +475,11 @@ class AppWordsHi extends AppWords {
   @override
   String doctorsReplyBy(String when) {
     return '$when तक जवाब की कोशिश';
+  }
+
+  @override
+  String doctorsReplyTomorrow(String time) {
+    return 'कल $time तक जवाब की कोशिश';
   }
 
   @override
@@ -515,7 +532,7 @@ class AppWordsHi extends AppWords {
   String get doctorsStillOffline => 'अभी भी ऑफ़लाइन। संदेश यहीं रखा है';
 
   @override
-  String get doctorsDoNotWait => 'सीने में दर्द, साँस की तकलीफ़, बहुत खून? इंतज़ार न करें।';
+  String get doctorsDoNotWait => 'सीने में दर्द, साँस की तकलीफ़, ज़्यादा खून बहना? इंतज़ार न करें।';
 
   @override
   String get doctorsOpenSos => 'SOS खोलें';
@@ -607,7 +624,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String doctorsSayWayTo(String title, String name) {
-    return '$title आपसे $name को जाएगी। अभी कुछ नहीं भेजा गया।';
+    return '$title: आपसे $name तक। अभी कुछ नहीं भेजा गया।';
   }
 
   @override
@@ -5878,7 +5895,7 @@ class AppWordsHi extends AppWords {
       'radiology': 'रेडियोलॉजी',
       'pathology': 'पैथोलॉजी',
       'anaesthesiology': 'निश्चेतना',
-      'vascular': 'नाड़ी रोग',
+      'vascular': 'रक्त वाहिका रोग',
       'neurosurgery': 'न्यूरोसर्जरी',
       'speech_therapy': 'वाक् चिकित्सा',
       'geriatrics': 'वृद्ध चिकित्सा',
@@ -5906,7 +5923,7 @@ class AppWordsHi extends AppWords {
       'neurology': 'दिमाग और नसें',
       'endocrinology': 'शुगर और हार्मोन',
       'nutrition': 'खाना और डाइट',
-      'physiotherapy': 'हरकत और मांसपेशियाँ',
+      'physiotherapy': 'चलना फिरना और मांसपेशियाँ',
       'general_surgery': 'ऑपरेशन',
       'nephrology': 'गुर्दे',
       'allergy': 'एलर्जी',
@@ -5917,7 +5934,7 @@ class AppWordsHi extends AppWords {
       'immunology': 'रोग से लड़ने की ताकत',
       'radiology': 'स्कैन और एक्स-रे',
       'pathology': 'लैब जाँच',
-      'anaesthesiology': 'बेहोशी की दवा',
+      'anaesthesiology': 'ऑपरेशन में सुन्न करना',
       'vascular': 'खून की नसें',
       'neurosurgery': 'दिमाग और रीढ़ की सर्जरी',
       'speech_therapy': 'बोली और आवाज़',
@@ -6125,7 +6142,7 @@ class AppWordsHi extends AppWords {
       'immunology': 'इम्यूनिटी',
       'radiology': 'स्कैन',
       'pathology': 'लैब जाँच',
-      'anaesthesiology': 'बेहोशी',
+      'anaesthesiology': 'एनेस्थीसिया',
       'vascular': 'खून की नसें',
       'neurosurgery': 'दिमाग की सर्जरी',
       'speech_therapy': 'बोली',
@@ -6163,7 +6180,7 @@ class AppWordsHi extends AppWords {
       'immunology': 'इम्यूनिटी विशेषज्ञ',
       'radiology': 'रेडियोलॉजिस्ट',
       'pathology': 'पैथोलॉजिस्ट',
-      'anaesthesiology': 'बेहोशी के डॉक्टर',
+      'anaesthesiology': 'एनेस्थीसिया के डॉक्टर',
       'vascular': 'खून की नसों के सर्जन',
       'neurosurgery': 'न्यूरोसर्जन',
       'speech_therapy': 'स्पीच थेरेपिस्ट',

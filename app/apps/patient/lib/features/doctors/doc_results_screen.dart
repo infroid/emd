@@ -40,6 +40,7 @@ class _DocResultsScreenState extends ConsumerState<DocResultsScreen> {
   Widget build(BuildContext context) {
     final w = context.words, on = _query.active, found = ref.watch(doctorSearchProvider(_query));
     final before = _before == null ? null : ref.watch(doctorSearchProvider(_before!)).value;
+    final failed = found.hasError && !found.hasValue && found.error is! Refused;
     return EmdPage(
       head: EmdHead(
         _title(w),
@@ -55,20 +56,29 @@ class _DocResultsScreenState extends ConsumerState<DocResultsScreen> {
         ],
       ),
       children: [
-        AsyncView(
-          found,
-          rows: 5,
-          onRetry: () => ref.invalidate(doctorSearchProvider(_query)),
-          refused: (code) => code == 'no_home_address' ? const _NoHome() : null,
-          builder: (_, page) => page.items.isEmpty ? _none(w) : _list(page, _query, w.doctorsSort(_query.sort.name)),
-        ),
-        if (found.hasError && !found.hasValue && before != null && before.items.isNotEmpty) ...[
-          const Gap(),
-          _list(before, _before!, w.doctorsLastResults),
-        ],
+        if (failed && before != null && before.items.isNotEmpty) ...[
+          EmdStateLine(
+            w.doctorsLastResults,
+            icon: found.error is Offline ? EmdIcons.cloudSlash : EmdIcons.exclamationTriangle,
+            tone: Tone.warn,
+            action: w.tryAgain,
+            onAction: _again,
+          ),
+          _list(before, _before!),
+        ] else
+          AsyncView(
+            found,
+            loading: w.doctorsFinding,
+            rows: 5,
+            onRetry: _again,
+            refused: (code) => code == 'no_home_address' ? _noHome(w) : null,
+            builder: (_, page) => page.items.isEmpty ? _none(w) : _list(page, _query),
+          ),
       ],
     );
   }
+
+  void _again() => ref.invalidate(doctorSearchProvider(_query));
 
   String _title(AppWords w) => _query.speciality == null
       ? (_query.text.isEmpty ? w.doctorsAllDoctors : _query.text)
@@ -81,33 +91,35 @@ class _DocResultsScreenState extends ConsumerState<DocResultsScreen> {
     return filters == null ? w.doctorsFound(total) : w.doctorsFoundWith(total, filters);
   }
 
-  Widget _list(DoctorPage page, DoctorQuery query, String title) => Column(
+  Widget _list(DoctorPage page, DoctorQuery query) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      EmdSection(title, first: true),
+      EmdSection(context.words.doctorsSort(query.sort.name), first: true),
       FoundDoctors(page, query: query, onMore: () => ref.read(doctorSearchProvider(query).notifier).more()),
     ],
   );
 
-  Widget _none(AppWords w) => EmdEmpty(
-    w.doctorsNoMatch,
-    icon: EmdIcons.search,
-    words: w.doctorsNoMatchWhy,
-    action: w.doctorsClearFilters,
-    onAction: () => _ask(DoctorQuery(speciality: _query.speciality)),
-  );
-}
+  /// With filters they go first. Without one it is the text that nobody fits.
+  Widget _none(AppWords w) {
+    final filtered = _query.active > 0;
+    return EmdEmpty(
+      w.doctorsNoMatch,
+      icon: EmdIcons.search,
+      words: filtered ? w.doctorsNoMatchWhy : null,
+      action: filtered ? w.doctorsClearFilters : (_query == const DoctorQuery() ? null : w.doctorsAllDoctors),
+      onAction: () => _ask(filtered ? _query.withoutFilters : const DoctorQuery()),
+    );
+  }
 
-/// "Nearest" counts from the home address, and there is none in the profile.
-class _NoHome extends StatelessWidget {
-  const _NoHome();
-
-  @override
-  Widget build(BuildContext context) => EmdEmpty(
-    context.words.doctorsNoHome,
+  /// "Nearest" counts from the home address, and there is none in the profile. The search goes on once it was added.
+  Widget _noHome(AppWords w) => EmdEmpty(
+    w.doctorsNoHome,
     obj: Obj.home,
-    words: context.words.doctorsNoHomeWhy,
-    action: context.words.doctorsOpenDetails,
-    onAction: () => context.open('account'),
+    words: w.doctorsNoHomeWhy,
+    action: w.doctorsOpenDetails,
+    onAction: () async {
+      await context.openFor<void>('account');
+      if (mounted) _again();
+    },
   );
 }

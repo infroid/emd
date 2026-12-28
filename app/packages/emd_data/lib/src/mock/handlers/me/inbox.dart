@@ -1,3 +1,5 @@
+import 'package:emd_core/emd_core.dart';
+
 import '../../mock_server.dart';
 
 /// Notifications and search. What happened lately is the plain sample.
@@ -31,15 +33,12 @@ const _everyday = {
 };
 
 Object? _search(MockCall c) {
-  final words = _plain(c.ask('q') ?? '').split(' ').where((w) => w.isNotEmpty).toList(), only = c.ask('kind');
-  if (words.isEmpty) return {'groups': <Json>[]};
-  final found = _find(c, (texts) {
-    final text = ' ${_plain(texts.nonNulls.join(' '))}';
-    return words.every((w) => text.contains(' $w'));
-  });
+  final asked = searchable(c.ask('q') ?? ''), only = c.ask('kind');
+  if (asked.isEmpty) return {'groups': <Json>[]};
+  final found = _find(c, (texts) => findsWords(asked, texts.cast<String?>()));
   bool wanted(String kind) => only == null || kind == only || (kind == 'speciality' && only == 'doctor');
   bool starts(Json hit) =>
-      _plain('${(hit['thing'] as Json)['name'] ?? ''}').replaceFirst('dr ', '').startsWith(words.join(' '));
+      searchable('${(hit['thing'] as Json)['name'] ?? ''}').replaceFirst('dr ', '').startsWith(asked);
   return {
     'groups': [
       for (final MapEntry(key: kind, value: hits) in found.entries)
@@ -52,9 +51,6 @@ Object? _search(MockCall c) {
     ],
   };
 }
-
-/// Small letters and single spaces, so that `Prescription, Metformin` has the word `metformin`.
-String _plain(String text) => text.toLowerCase().replaceAll(RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true), ' ').trim();
 
 /// Everything that fits, by kind and in the order of SearchKind. [fits] says whether some texts have what was typed.
 Map<String, List<Json>> _find(MockCall c, bool Function(List<Object?> texts) fits) {
