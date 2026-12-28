@@ -215,5 +215,7 @@
   "recordsCompare": "कागज़ से मिलाकर देखें",
   "recordsAlsoWatch": "इन पर भी नज़र रखें",
   "recordsNothingElse": "और कुछ अलग नहीं दिखा",
-  "recordsMoreToCompare": "{n} और को कागज़ से मिलाना है"
+  "recordsMoreToCompare": "{n} और को कागज़ से मिलाना है",
+  "recordsMax": "अधिकतम {value}",
+  "recordsMin": "न्यूनतम {value}"
 }

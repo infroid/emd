@@ -201,7 +201,7 @@
   "privacyLogReportDone": "Reported. We look into it",
   "privacyLogAccess": "See their access",
   "privacyLogWrite": "Write to us",
-  "privacyRules": "Laws and rules we design for",
+  "privacyRules": "Laws and rules",
   "privacyRulesNot": "The list we work to, not a certificate",
   "privacyRuleTopic": "{topic, select, privacy{Privacy} records{Records} care{Care} other{Security}}",
   "@privacyRuleTopic": {

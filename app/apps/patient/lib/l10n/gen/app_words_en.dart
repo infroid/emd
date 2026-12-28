@@ -6069,7 +6069,7 @@ class AppWordsEn extends AppWords {
   String get privacyLogWrite => 'Write to us';
 
   @override
-  String get privacyRules => 'Laws and rules we design for';
+  String get privacyRules => 'Laws and rules';
 
   @override
   String get privacyRulesNot => 'The list we work to, not a certificate';
@@ -8100,8 +8100,8 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n of $all results need a look',
-      one: '1 of $all results needs a look',
+      other: '$n of $all need a look',
+      one: '1 of $all needs a look',
     );
     return '$_temp0';
   }
@@ -8118,6 +8118,16 @@ class AppWordsEn extends AppWords {
   @override
   String recordsMoreToCompare(int n) {
     return '$n more to compare with the paper';
+  }
+
+  @override
+  String recordsMax(String value) {
+    return 'max $value';
+  }
+
+  @override
+  String recordsMin(String value) {
+    return 'min $value';
   }
 
   @override

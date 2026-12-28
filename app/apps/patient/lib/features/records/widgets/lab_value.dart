@@ -21,14 +21,13 @@ extension LabValueWords on BuildContext {
     };
   }
 
-  /// The range in signs, as labs print it: "≤ 150".
-  String? _labSigns(LabValue v) {
+  /// The same in short, for under a ring: "max 150".
+  String? _labLimit(LabValue v) {
     String write(double n) => say.number(n, decimals: 2);
     return switch ((v.rangeLow?.toDouble(), v.rangeHigh?.toDouble())) {
-      (final low?, final high?) => '${write(low)}–${write(high)}',
-      (null, final high?) => '≤ ${write(high)}',
-      (final low?, null) => '≥ ${write(low)}',
-      _ => null,
+      (null, final high?) => words.recordsMax(write(high)),
+      (final low?, null) => words.recordsMin(write(low)),
+      _ => labRange(v),
     };
   }
 
@@ -63,7 +62,7 @@ extension LabValueWords on BuildContext {
       obj: long ? Obj.lab : null,
       fill: labGauge(v),
       tone: labTone(v),
-      under: long ? value : _labSigns(v),
+      under: long ? value : _labLimit(v),
       sub: labRemark(v),
       say: sayLab(v),
     );

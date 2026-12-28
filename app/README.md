@@ -32,3 +32,4 @@ of the two, so an app with pretend data can not slip into a store.
 
 How to change something, and the one command that checks it all: [`CLAUDE.md`](CLAUDE.md).
 How it looks: [`packages/emd_ui/README.md`](packages/emd_ui/README.md).
+What a person still has to decide or check, and what is only pretend: [`OPEN.md`](OPEN.md).

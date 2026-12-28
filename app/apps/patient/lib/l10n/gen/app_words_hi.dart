@@ -5993,7 +5993,7 @@ class AppWordsHi extends AppWords {
   String get privacyLogWrite => 'हमें लिखें';
 
   @override
-  String get privacyRules => 'कानून और नियम, जिनके लिए हम बनाते हैं';
+  String get privacyRules => 'कानून और नियम';
 
   @override
   String get privacyRulesNot => 'हम इस सूची के अनुसार बनाते हैं, यह सर्टिफ़िकेट नहीं';
@@ -8024,6 +8024,16 @@ class AppWordsHi extends AppWords {
   @override
   String recordsMoreToCompare(int n) {
     return '$n और को कागज़ से मिलाना है';
+  }
+
+  @override
+  String recordsMax(String value) {
+    return 'अधिकतम $value';
+  }
+
+  @override
+  String recordsMin(String value) {
+    return 'न्यूनतम $value';
   }
 
   @override

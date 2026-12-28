@@ -4535,7 +4535,7 @@
   "privacyLogReportDone": "Reported. We look into it",
   "privacyLogAccess": "See their access",
   "privacyLogWrite": "Write to us",
-  "privacyRules": "Laws and rules we design for",
+  "privacyRules": "Laws and rules",
   "privacyRulesNot": "The list we work to, not a certificate",
   "privacyRuleTopic": "{topic, select, privacy{Privacy} records{Records} care{Care} other{Security}}",
   "@privacyRuleTopic": {
@@ -5856,7 +5856,7 @@
       }
     }
   },
-  "recordsResults": "{n, plural, =1{1 of {all} results needs a look} other{{n} of {all} results need a look}}",
+  "recordsResults": "{n, plural, =1{1 of {all} needs a look} other{{n} of {all} need a look}}",
   "@recordsResults": {
     "placeholders": {
       "n": {
@@ -5875,6 +5875,22 @@
     "placeholders": {
       "n": {
         "type": "int"
+      }
+    }
+  },
+  "recordsMax": "max {value}",
+  "@recordsMax": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsMin": "min {value}",
+  "@recordsMin": {
+    "placeholders": {
+      "value": {
+        "type": "String"
       }
     }
   },

@@ -87,7 +87,7 @@
   "privacyLogReportDone": "रिपोर्ट हो गया। हम जाँच करेंगे",
   "privacyLogAccess": "उनकी पहुँच देखें",
   "privacyLogWrite": "हमें लिखें",
-  "privacyRules": "कानून और नियम, जिनके लिए हम बनाते हैं",
+  "privacyRules": "कानून और नियम",
   "privacyRulesNot": "हम इस सूची के अनुसार बनाते हैं, यह सर्टिफ़िकेट नहीं",
   "privacyRuleTopic": "{topic, select, privacy{गोपनीयता} records{रिकॉर्ड} care{इलाज} other{सुरक्षा}}",
   "privacyRuleName": "{rule, select, dpdp{DPDP अधिनियम 2023} gdpr{GDPR} hipaa{HIPAA} abdm{ABDM} fhir{HL7 FHIR R4} telemedicine{टेलीमेडिसिन} pharmacy{फ़ार्मेसी के नियम} consumer{उपभोक्ता नियम} nhcx{NHCX} cert{IT अधिनियम और CERT-In} iso{ISO 27001:2022} soc{SOC 2 Type II} other{WCAG 2.1 AA}}",

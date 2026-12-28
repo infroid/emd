@@ -9068,7 +9068,7 @@ abstract class AppWords {
   /// No description provided for @privacyRules.
   ///
   /// In en, this message translates to:
-  /// **'Laws and rules we design for'**
+  /// **'Laws and rules'**
   String get privacyRules;
 
   /// No description provided for @privacyRulesNot.
@@ -12050,7 +12050,7 @@ abstract class AppWords {
   /// No description provided for @recordsResults.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1 of {all} results needs a look} other{{n} of {all} results need a look}}'**
+  /// **'{n, plural, =1{1 of {all} needs a look} other{{n} of {all} need a look}}'**
   String recordsResults(int n, String all);
 
   /// No description provided for @recordsCompare.
@@ -12076,6 +12076,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n} more to compare with the paper'**
   String recordsMoreToCompare(int n);
+
+  /// No description provided for @recordsMax.
+  ///
+  /// In en, this message translates to:
+  /// **'max {value}'**
+  String recordsMax(String value);
+
+  /// No description provided for @recordsMin.
+  ///
+  /// In en, this message translates to:
+  /// **'min {value}'**
+  String recordsMin(String value);
 
   /// No description provided for @remindersTitle.
   ///
