@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
 import '../icons/emd_icons.dart';
+import '../layout/whole_words.dart';
 import '../material/pressable.dart';
 import '../material/relief.dart';
 import '../material/soft_press.dart';
@@ -58,7 +59,9 @@ class EmdPill extends StatelessWidget {
               spacing: 8,
               children: [
                 if (sign != null) Ic(sign, size: 14),
-                Flexible(child: Text(words, textAlign: TextAlign.center)),
+                Flexible(
+                  child: WholeWords(child: Text(words, textAlign: TextAlign.center)),
+                ),
                 if (iconAfter != null) Ic(iconAfter!, size: 14),
               ],
             ),
@@ -283,13 +286,15 @@ class EmdSeg<T> extends StatelessWidget {
                             heightFactor: 1,
                             child: Padding(
                               padding: EdgeInsets.symmetric(horizontal: context.side < 24 ? 2 : 8, vertical: 6),
-                              child: Text(
-                                words,
-                                textAlign: TextAlign.center,
-                                locale: langs == null ? null : Locale(langs![i]),
-                                style: EmdType.small.copyWith(
-                                  color: value == chosen ? c.actionText : c.muted,
-                                  fontWeight: value == chosen ? FontWeight.w700 : FontWeight.w600,
+                              child: WholeWords(
+                                child: Text(
+                                  words,
+                                  textAlign: TextAlign.center,
+                                  locale: langs == null ? null : Locale(langs![i]),
+                                  style: EmdType.small.copyWith(
+                                    color: value == chosen ? c.actionText : c.muted,
+                                    fontWeight: value == chosen ? FontWeight.w700 : FontWeight.w600,
+                                  ),
                                 ),
                               ),
                             ),

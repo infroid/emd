@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../icons/emd_icon.dart';
 import '../icons/emd_icons.dart';
 import '../icons/obj.dart';
+import '../layout/whole_words.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
@@ -76,7 +77,9 @@ class EmdMoment extends StatelessWidget {
         children: [
           hero ?? dish,
           SizedBox(height: small || low ? 4 : 16),
-          small ? Words.title(title, center: true) : Words.page(title, center: true),
+          small
+              ? WholeWords(child: Words.title(title, center: true))
+              : WholeWords(child: Words.page(title, center: true)),
           if (words != null)
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 280),

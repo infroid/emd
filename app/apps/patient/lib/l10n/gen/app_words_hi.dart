@@ -9179,6 +9179,15 @@ class AppWordsHi extends AppWords {
   String get trackADay => 'रोज़';
 
   @override
+  String get trackAllReadings => 'आपकी सभी रीडिंग';
+
+  @override
+  String get trackQuestions => '3 छोटे सवाल';
+
+  @override
+  String get trackMedicines => 'आपकी दवाएँ';
+
+  @override
   String get visitsBook => 'मुलाकात बुक करें';
 
   @override
@@ -9960,10 +9969,12 @@ class AppWordsHi extends AppWords {
       'sublingual': 'जीभ के नीचे',
       'nasal': 'नाक में',
       'ophthalmic': 'आँख में',
+      'ophthalmiceach': 'हर आँख में',
       'ophthalmicboth': 'दोनों आँखें',
       'ophthalmicleft': 'बाईं आँख',
       'ophthalmicright': 'दाईं आँख',
       'otic': 'कान में',
+      'oticeach': 'हर कान में',
       'oticboth': 'दोनों कान',
       'oticleft': 'बायाँ कान',
       'oticright': 'दायाँ कान',

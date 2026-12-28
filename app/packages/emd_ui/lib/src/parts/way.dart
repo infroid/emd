@@ -70,18 +70,22 @@ class EmdWay extends StatelessWidget {
       spacing: 10,
       children: [
         EmdAvatar(e.initials, pic: e.pic, icon: e.icon, size: 92),
-        Text(
-          e.word,
-          textAlign: TextAlign.center,
-          style: EmdType.text.semi.copyWith(height: 1.25, color: context.c.fg).inTongue(context),
+        WholeWords(
+          child: Text(
+            e.word,
+            textAlign: TextAlign.center,
+            style: EmdType.text.semi.copyWith(height: 1.25, color: context.c.fg).inTongue(context),
+          ),
         ),
         if (e.sub != null)
           Transform.translate(
             offset: const Offset(0, -8),
-            child: Text(
-              e.sub!,
-              textAlign: TextAlign.center,
-              style: EmdType.small.copyWith(height: 1.25, color: e.tone.of(context.c)),
+            child: WholeWords(
+              child: Text(
+                e.sub!,
+                textAlign: TextAlign.center,
+                style: EmdType.small.copyWith(height: 1.25, color: e.tone.of(context.c)),
+              ),
             ),
           ),
       ],

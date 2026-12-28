@@ -73,10 +73,10 @@ void main() {
     expect(phone.memory.read(sessionProvider), isNotNull);
     await phone.press(RegExp('^I understand'));
     phone.server.switches.offline = true;
-    await phone.press('Delete my account');
+    await phone.press('Delete your account');
     expect(phone.memory.read(sessionProvider), isNotNull, reason: 'offline nothing was deleted');
     phone.server.switches.offline = false;
-    await phone.press('Delete my account');
+    await phone.press('Delete your account');
     expect(phone.memory.read(sessionProvider), isNull);
     expect(phone.memory.read(farewellProvider)?.say, contains('Erased on Fri 26 Jun, reference '));
   });
@@ -108,17 +108,17 @@ void main() {
 
     testWidgets('a copy that was asked for stands on top with its day, and is not asked for twice', (tester) async {
       final phone = await openPhone(tester, rights);
-      await phone.press(RegExp('^Download my data'));
+      await phone.press(RegExp('^Download your data'));
       expect(find.text('Data export'), findsOneWidget);
       expect(find.text('Ref DR-4121'), findsOneWidget);
-      await phone.press(RegExp('^Download my data'));
+      await phone.press(RegExp('^Download your data'));
       expect(find.text('Data export'), findsOneWidget);
     });
 
     testWidgets('offline nothing was asked for', (tester) async {
       final phone = await openPhone(tester, rights);
       phone.server.switches.offline = true;
-      await phone.press(RegExp('^Download my data'));
+      await phone.press(RegExp('^Download your data'));
       expect(find.text('You are offline'), findsOneWidget);
       expect(find.text('Data export'), findsNothing);
     });

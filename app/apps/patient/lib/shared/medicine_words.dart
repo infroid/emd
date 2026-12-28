@@ -11,12 +11,13 @@ extension MedicineWords on BuildContext {
   String amount(MedicineQuantity q) =>
       '${say.number(q.amount, decimals: 2)} ${words.medicineUnit(q.unit.name, q.amount)}';
 
-  /// "By mouth", "Both eyes". Null when it was not recorded.
+  /// "By mouth", "In each eye". Null when it was not recorded.
   String? routeOf(Medicine m) {
     final route = m.route;
     if (route == null) return null;
     final sided = route == MedicineRoute.ophthalmic || route == MedicineRoute.otic;
-    return words.medicineRoute('${route.name}${sided ? m.side?.name ?? '' : ''}');
+    final side = m.side == MedicineSide.both ? 'each' : m.side?.name ?? '';
+    return words.medicineRoute('${route.name}${sided ? side : ''}');
   }
 
   String formOf(MedicineForm form) => words.medicineForm(form.name);

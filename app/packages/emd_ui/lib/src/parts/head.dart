@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../layout/balanced.dart';
 import '../layout/side_by_side.dart';
+import '../layout/whole_words.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/space.dart';
 import '../tokens/type.dart';
@@ -59,12 +60,14 @@ class EmdHead extends StatelessWidget {
   Widget _title(BuildContext context) => Semantics(
     header: true,
     child: Balanced(
-      child: Text(
-        title,
-        textAlign: TextAlign.center,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: EmdType.head.copyWith(height: 1.3, color: context.c.fg).inTongue(context),
+      child: WholeWords(
+        child: Text(
+          title,
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: EmdType.head.copyWith(height: 1.3, color: context.c.fg).inTongue(context),
+        ),
       ),
     ),
   );
@@ -88,7 +91,10 @@ class EmdBigHead extends StatelessWidget {
         start: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
-          children: [if (over != null) Words.small(over!), Words.page(title)],
+          children: [
+            if (over != null) Words.small(over!),
+            WholeWords(child: Words.page(title)),
+          ],
         ),
         end: trailing,
       ),

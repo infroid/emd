@@ -41,16 +41,8 @@ class Phone {
     await wait();
   }
 
-  /// The name of the page on top, the id in `mockup/neu`.
-  String get page {
-    final pages = tester.stateList<NavigatorState>(find.byType(Navigator)).last;
-    late String name;
-    pages.popUntil((route) {
-      if (route is PageRoute) name = route.settings.name!;
-      return route is PageRoute;
-    });
-    return name;
-  }
+  /// The name of the page on top, the id in `mockup/neu`. A sheet over it stays open.
+  String get page => tester.stateList<NavigatorState>(find.byType(Navigator)).last.widget.pages.last.name!;
 }
 
 /// Opens [app] and signs in. [letters] is how much larger the person set the text of the phone.

@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
+import '../layout/whole_words.dart';
 import '../material/soft_press.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
@@ -128,7 +129,9 @@ class EmdButton extends StatelessWidget {
               spacing: 10,
               children: [
                 if (icon != null) Ic(icon!, size: small ? 14 : 16),
-                Flexible(child: Text(words, textAlign: TextAlign.center)),
+                Flexible(
+                  child: WholeWords(child: Text(words, textAlign: TextAlign.center)),
+                ),
                 if (iconAfter != null) Ic(iconAfter!, size: small ? 14 : 16),
               ],
             ),

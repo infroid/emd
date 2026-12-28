@@ -56,16 +56,26 @@ void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app,
   }
 }
 
-/// Draws every screen as a PNG, to look at: `flutter test test/pictures_test.dart --dart-define=OUT=/some/folder`.
+/// Draws every screen as a PNG, to look at: `flutter test test/pictures_test.dart --dart-define=OUT=/some/folder`, also with `WIDTH=320` or
+/// `LETTERS=200`.
 void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app) {
   const out = String.fromEnvironment('OUT'), width = int.fromEnvironment('WIDTH', defaultValue: 390);
+  const letters = int.fromEnvironment('LETTERS', defaultValue: 100) / 100;
   if (out.isEmpty) return;
   setUpAll(loadLetters);
   for (final screen in _chosen(screens)) {
     for (final dark in [false, true]) {
       testWidgets('${screen.name} ${dark ? 'dark' : 'light'}', (tester) async {
         const size = width < 360 ? Size(320, 640) : Size(390, 844);
-        await openPhone(tester, app(addressOf(screen)), dark: dark, pixels: 2, size: size, signedIn: !screen.open);
+        await openPhone(
+          tester,
+          app(addressOf(screen)),
+          dark: dark,
+          pixels: 2,
+          size: size,
+          letters: letters,
+          signedIn: !screen.open,
+        );
         await loadPictures(tester);
         await tester.pump(const Duration(seconds: 1));
         await savePicture(tester, '$out/${dark ? 'dark' : 'light'}/${screen.name}.png');

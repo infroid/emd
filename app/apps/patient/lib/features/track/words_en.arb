@@ -524,5 +524,8 @@
     }
   },
   "trackSame": "Same",
-  "trackADay": "a day"
+  "trackADay": "a day",
+  "trackAllReadings": "All your readings",
+  "trackQuestions": "3 quick questions",
+  "trackMedicines": "Your medicines"
 }

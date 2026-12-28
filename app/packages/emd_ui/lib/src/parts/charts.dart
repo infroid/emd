@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../layout/whole_words.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
@@ -313,15 +314,19 @@ class EmdFacts extends StatelessWidget {
           child: MergeSemantics(
             child: Column(
               children: [
-                Text(
-                  value,
-                  textAlign: TextAlign.center,
-                  style: EmdType.title.digits.copyWith(color: context.c.fg),
+                WholeWords(
+                  child: Text(
+                    value,
+                    textAlign: TextAlign.center,
+                    style: EmdType.title.digits.copyWith(color: context.c.fg),
+                  ),
                 ),
-                Text(
-                  word,
-                  textAlign: TextAlign.center,
-                  style: EmdType.small.copyWith(color: context.c.muted),
+                WholeWords(
+                  child: Text(
+                    word,
+                    textAlign: TextAlign.center,
+                    style: EmdType.small.copyWith(color: context.c.muted),
+                  ),
                 ),
               ],
             ),

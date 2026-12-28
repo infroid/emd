@@ -4,6 +4,7 @@ import '../icons/emd_icon.dart';
 import '../icons/emd_icons.dart';
 import '../icons/obj.dart';
 import '../layout/side_by_side.dart';
+import '../layout/whole_words.dart';
 import '../material/pressable.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
@@ -173,23 +174,28 @@ class EmdRow extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       spacing: 2,
       children: [
-        Text(
-          title,
-          locale: lang == null ? null : Locale(lang!),
-          style: (news ?? false ? EmdType.text.strong : EmdType.text.semi)
-              .copyWith(
-                height: 1.35,
-                letterSpacing: -.16,
-                color: danger ? c.redText : (violet ? c.actionText : (news ?? true ? c.fg : c.muted)),
-              )
-              .inTongue(context, lang: lang),
+        WholeWords(
+          child: Text(
+            title,
+            locale: lang == null ? null : Locale(lang!),
+            style: (news ?? false ? EmdType.text.strong : EmdType.text.semi)
+                .copyWith(
+                  height: 1.35,
+                  letterSpacing: -.16,
+                  color: danger ? c.redText : (violet ? c.actionText : (news ?? true ? c.fg : c.muted)),
+                )
+                .inTongue(context, lang: lang),
+          ),
         ),
         if (fact != null)
           Text(
             fact!,
             style: (subTone == Tone.muted ? EmdType.small.strong : EmdType.small).copyWith(color: subTone.of(c)),
           ),
-        if (sub != null) Text(sub!, style: EmdType.small.copyWith(color: (fact == null ? subTone : Tone.muted).of(c))),
+        if (sub != null)
+          WholeWords(
+            child: Text(sub!, style: EmdType.small.copyWith(color: (fact == null ? subTone : Tone.muted).of(c))),
+          ),
         ...under,
       ],
     );

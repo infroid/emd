@@ -116,7 +116,7 @@ void main() {
     expect(today('energy'), isEmpty);
     expect(today('pain').single.value, 0);
 
-    await phone.press('Change my answers');
+    await phone.press('Change your answers');
     await phone.press('Badly');
     await phone.press('Next');
     await phone.press('Skip');

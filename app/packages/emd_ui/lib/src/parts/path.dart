@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
+import '../layout/whole_words.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
@@ -62,10 +63,15 @@ class EmdPath extends StatelessWidget {
             children: [
               Center(child: _dot(c, s)),
               if (s.time != null)
-                Text(
-                  s.time!,
-                  textAlign: TextAlign.center,
-                  style: EmdType.small.digits.copyWith(color: c.muted),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: WholeWords(
+                    child: Text(
+                      s.time!,
+                      textAlign: TextAlign.center,
+                      style: EmdType.small.digits.copyWith(color: c.muted),
+                    ),
+                  ),
                 ),
             ],
           ),

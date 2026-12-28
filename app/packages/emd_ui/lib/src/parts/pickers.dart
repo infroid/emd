@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
 import '../icons/emd_icons.dart';
+import '../layout/whole_words.dart';
 import '../material/pressable.dart';
 import '../material/relief.dart';
 import '../material/soft_press.dart';
@@ -72,17 +73,21 @@ class EmdDays<T> extends StatelessWidget {
         shape: const ReliefShape.round(24),
         fill: on ? c.face : EmdFill.flat(c.well.withValues(alpha: 0)),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 2),
           child: Column(
             spacing: 2,
             children: [
-              Text(d.weekday, maxLines: 1, style: EmdType.small.copyWith(color: on ? c.actionText : c.muted)),
-              Text(
-                d.date,
-                style: EmdType.head.digits.copyWith(
-                  color: on ? c.actionText : (d.off ? c.faint : c.fg),
-                  fontWeight: d.off ? FontWeight.w500 : null,
-                  decoration: d.off ? TextDecoration.lineThrough : null,
+              WholeWords(
+                child: Text(d.weekday, maxLines: 1, style: EmdType.small.copyWith(color: on ? c.actionText : c.muted)),
+              ),
+              WholeWords(
+                child: Text(
+                  d.date,
+                  style: EmdType.head.digits.copyWith(
+                    color: on ? c.actionText : (d.off ? c.faint : c.fg),
+                    fontWeight: d.off ? FontWeight.w500 : null,
+                    decoration: d.off ? TextDecoration.lineThrough : null,
+                  ),
                 ),
               ),
             ],

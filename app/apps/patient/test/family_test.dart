@@ -17,7 +17,7 @@ void main() {
   testWidgets('looking and being a nominee are told apart', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/you/family'));
     expect(find.text('View only, until 31 Aug'), findsOneWidget);
-    expect(find.text('42 hours left'), findsOneWidget);
+    expect(find.text('Consent, 42 hours left'), findsOneWidget);
     expect(find.textContaining('You never see them'), findsOneWidget);
     await phone.press(RegExp('^Aanya Patel'));
     expect(phone.page, 'familyMember');

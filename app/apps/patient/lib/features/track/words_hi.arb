@@ -147,5 +147,8 @@
   "trackBookTest": "खून की जाँच बुक करें",
   "trackMonthsLate": "{n} महीने की देरी",
   "trackSame": "उतना ही",
-  "trackADay": "रोज़"
+  "trackADay": "रोज़",
+  "trackAllReadings": "आपकी सभी रीडिंग",
+  "trackQuestions": "3 छोटे सवाल",
+  "trackMedicines": "आपकी दवाएँ"
 }

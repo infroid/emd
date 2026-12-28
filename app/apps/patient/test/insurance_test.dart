@@ -23,7 +23,7 @@ void main() {
     expect(find.text('₹3.2'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('₹3,20,000 of ₹5,00,000 cover left')), findsOneWidget);
     expect(find.text('1 needs you'), findsOneWidget);
-    await phone.press('Show my card');
+    await phone.press('Show your card');
     expect(find.bySemanticsLabel('Member number SH-2291-4408'), findsOneWidget);
   });
 

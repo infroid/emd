@@ -9284,6 +9284,15 @@ class AppWordsEn extends AppWords {
   String get trackADay => 'a day';
 
   @override
+  String get trackAllReadings => 'All your readings';
+
+  @override
+  String get trackQuestions => '3 quick questions';
+
+  @override
+  String get trackMedicines => 'Your medicines';
+
+  @override
   String get visitsBook => 'Book a visit';
 
   @override
@@ -10083,10 +10092,12 @@ class AppWordsEn extends AppWords {
       'sublingual': 'Under the tongue',
       'nasal': 'In the nose',
       'ophthalmic': 'In the eye',
+      'ophthalmiceach': 'In each eye',
       'ophthalmicboth': 'Both eyes',
       'ophthalmicleft': 'Left eye',
       'ophthalmicright': 'Right eye',
       'otic': 'In the ear',
+      'oticeach': 'In each ear',
       'oticboth': 'Both ears',
       'oticleft': 'Left ear',
       'oticright': 'Right ear',

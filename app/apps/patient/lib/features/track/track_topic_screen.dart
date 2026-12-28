@@ -35,6 +35,7 @@ class TrackTopicScreen extends ConsumerWidget {
           ),
         ],
       ),
+      foot: _next(context, topic),
       children: [
         ..._measures(context, ref.watch(topicsProvider).firstWhere((t) => t.topic == topic)),
         if (topic == Topic.checks) _todo(context, ref.watch(openStepsProvider)),
@@ -52,6 +53,19 @@ class TrackTopicScreen extends ConsumerWidget {
         ],
       ],
     );
+  }
+
+  /// The one thing to do here, where another page does it.
+  Widget? _next(BuildContext context, Topic topic) {
+    final w = context.words;
+    final (words, id) = switch (topic) {
+      Topic.food => (w.trackMealPlan, 'dietSheet'),
+      Topic.mind || Topic.symptoms => (w.trackQuestions, 'briefAsk'),
+      Topic.breath => (w.trackMedicines, 'rx'),
+      _ => (null, null),
+    };
+    if (words == null) return null;
+    return EmdFoot(children: [EmdButton.secondary(words, onPressed: () => context.open(id!))]);
   }
 
   List<Widget> _measures(BuildContext context, TopicNow now) {

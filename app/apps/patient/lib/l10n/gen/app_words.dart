@@ -13859,6 +13859,24 @@ abstract class AppWords {
   /// **'a day'**
   String get trackADay;
 
+  /// No description provided for @trackAllReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'All your readings'**
+  String get trackAllReadings;
+
+  /// No description provided for @trackQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'3 quick questions'**
+  String get trackQuestions;
+
+  /// No description provided for @trackMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Your medicines'**
+  String get trackMedicines;
+
   /// No description provided for @visitsBook.
   ///
   /// In en, this message translates to:
@@ -15062,7 +15080,7 @@ abstract class AppWords {
   /// No description provided for @medicineRoute.
   ///
   /// In en, this message translates to:
-  /// **'{route, select, oral{By mouth} sublingual{Under the tongue} nasal{In the nose} ophthalmic{In the eye} ophthalmicboth{Both eyes} ophthalmicleft{Left eye} ophthalmicright{Right eye} otic{In the ear} oticboth{Both ears} oticleft{Left ear} oticright{Right ear} rectal{In the rectum} vaginal{In the vagina} topical{On the skin} transdermal{On the skin} inhaled{Breathe in} subcutaneous{Under the skin} intramuscular{Into a muscle} intravenous{Into a vein} other{{route}}}'**
+  /// **'{route, select, oral{By mouth} sublingual{Under the tongue} nasal{In the nose} ophthalmic{In the eye} ophthalmiceach{In each eye} ophthalmicboth{Both eyes} ophthalmicleft{Left eye} ophthalmicright{Right eye} otic{In the ear} oticeach{In each ear} oticboth{Both ears} oticleft{Left ear} oticright{Right ear} rectal{In the rectum} vaginal{In the vagina} topical{On the skin} transdermal{On the skin} inhaled{Breathe in} subcutaneous{Under the skin} intramuscular{Into a muscle} intravenous{Into a vein} other{{route}}}'**
   String medicineRoute(String route);
 
   /// No description provided for @medicineDevice.

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
 import '../icons/obj.dart';
+import '../layout/whole_words.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/fill.dart';
@@ -54,10 +55,12 @@ class EmdDoseDay extends StatelessWidget {
       children: [
         _picture(part),
         Text(amounts[part] ?? '0', style: EmdType.title.digits.copyWith(height: 1.2, color: on ? c.fg : c.faint)),
-        Text(
-          names[part] ?? '',
-          textAlign: TextAlign.center,
-          style: (on ? EmdType.small.semi : EmdType.small).copyWith(color: on ? c.fg : c.muted),
+        WholeWords(
+          child: Text(
+            names[part] ?? '',
+            textAlign: TextAlign.center,
+            style: (on ? EmdType.small.semi : EmdType.small).copyWith(color: on ? c.fg : c.muted),
+          ),
         ),
       ],
     );
