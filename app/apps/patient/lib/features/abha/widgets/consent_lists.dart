@@ -8,9 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/consent_words.dart';
 import '../../../shared/older.dart';
-import '../../../shared/record_words.dart';
 import '../../../shared/or_gone.dart';
-import '../consents_controller.dart';
+import '../../../shared/record_words.dart';
 import 'consent_gone.dart';
 import 'receipt_sheet.dart';
 

@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/consent_language.dart';
 import '../../shared/or_gone.dart';
-import 'consents_controller.dart';
 import 'widgets/consent_lists.dart';
 
 enum _Tab { requests, active, history }

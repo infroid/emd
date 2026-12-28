@@ -17,6 +17,7 @@
   "helpAbdmFree": "14477, मुफ़्त",
   "helpSayAbdm": "ABDM हेल्पलाइन, 14477, मुफ़्त, ABHA और KYC की दिक्कत के लिए",
   "helpComplaint": "शिकायत करें",
+  "helpDays": "{n, plural, =1{1 दिन} other{{n} दिन}}",
   "helpSayComplaint": "शिकायत अधिकारी से शिकायत करें, {n} दिनों में जवाब",
   "helpChat": "हमसे चैट करें",
   "helpCallAsked": "हम {end} वाले नंबर पर कॉल करेंगे",

@@ -2253,6 +2253,14 @@
   "helpAbdmFree": "14477, free",
   "helpSayAbdm": "ABDM helpline, 14477, free, for ABHA and KYC problems",
   "helpComplaint": "Make a complaint",
+  "helpDays": "{n, plural, =1{1 day} other{{n} days}}",
+  "@helpDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "helpSayComplaint": "Make a complaint to the Grievance Officer, answered within {n} days",
   "@helpSayComplaint": {
     "placeholders": {

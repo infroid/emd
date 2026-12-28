@@ -3169,6 +3169,12 @@ class AppWordsHi extends AppWords {
   String get helpComplaint => 'शिकायत करें';
 
   @override
+  String helpDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दिन', one: '1 दिन');
+    return '$_temp0';
+  }
+
+  @override
   String helpSayComplaint(int n) {
     return 'शिकायत अधिकारी से शिकायत करें, $n दिनों में जवाब';
   }

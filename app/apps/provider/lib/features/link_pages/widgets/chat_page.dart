@@ -20,7 +20,7 @@ class ChatPage extends StatefulWidget {
     required this.children,
   });
   final String title, sub;
-  final Widget? face;
+  final EmdAvatar? face;
   final VoidCallback? onCall;
 
   /// How many lines there are, to notice a new one.

@@ -4817,6 +4817,12 @@ abstract class AppWords {
   /// **'Make a complaint'**
   String get helpComplaint;
 
+  /// No description provided for @helpDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String helpDays(int n);
+
   /// No description provided for @helpSayComplaint.
   ///
   /// In en, this message translates to:

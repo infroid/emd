@@ -4,7 +4,6 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
-import '../visit_texts.dart';
 import 'change_sheet.dart';
 import 'check_sheet.dart';
 

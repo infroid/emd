@@ -3212,6 +3212,12 @@ class AppWordsEn extends AppWords {
   String get helpComplaint => 'Make a complaint';
 
   @override
+  String helpDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
   String helpSayComplaint(int n) {
     return 'Make a complaint to the Grievance Officer, answered within $n days';
   }
