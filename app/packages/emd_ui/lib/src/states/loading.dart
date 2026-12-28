@@ -63,17 +63,24 @@ class _BallPainter extends CustomPainter {
 
 /// A line of words that waits: "Saving…". With a ball going round.
 class EmdWait extends StatelessWidget {
-  const EmdWait(this.words, {super.key});
+  const EmdWait(this.words, {super.key, this.center = false});
   final String words;
+
+  /// Under a picture in the middle of the page.
+  final bool center;
 
   @override
   Widget build(BuildContext context) => Semantics(
     liveRegion: true,
     child: Row(
       spacing: 12,
+      mainAxisAlignment: center ? MainAxisAlignment.center : MainAxisAlignment.start,
       children: [
         const EmdSpin(),
-        Expanded(child: Words(words, tone: Tone.muted)),
+        Flexible(
+          fit: center ? FlexFit.loose : FlexFit.tight,
+          child: Words(words, tone: Tone.muted),
+        ),
       ],
     ),
   );

@@ -319,5 +319,166 @@
         "type": "String"
       }
     }
-  }
+  },
+  "payWay": "{way, select, upi{UPI} card{Card} netbanking{Netbanking} cash{Cash} atClinic{At the clinic} other{{way}}}",
+  "@payWay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "payWayHow": "{way, select, upi{Any UPI app} card{Credit or debit} netbanking{Your bank''s page} cash{Pay the rider} atClinic{When you are there} other{{way}}}",
+  "@payWayHow": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "payWith": "Pay with",
+  "payOpenUpi": "Open your UPI app",
+  "payAskingBank": "Asking your bank",
+  "payApprove": "Approve {amount} to {who}, then come back here.",
+  "@payApprove": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "payStay": "{amount} to {who}. Stay here until it is done.",
+  "@payStay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "payWaiting": "Waiting for the answer",
+  "payNumber": "Order {number}, never charged twice",
+  "@payNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "payOpenAgain": "Open it again",
+  "payNoAnswer": "No answer yet",
+  "payNoAnswerWhy": "We can''t say yet if you paid. Check again before you pay another time.",
+  "payCheckAgain": "Check again",
+  "payNotDone": "Payment not completed",
+  "payTimedOut": "Not approved in time, so nothing was charged.",
+  "payDeclined": "Your bank said no. Nothing was charged.",
+  "payAnotherWay": "Pay another way",
+  "switchFor": "Switch for {person}",
+  "@switchFor": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "switchTitle": "Switch this medicine",
+  "switchFromTo": "From {from} to {to}",
+  "@switchFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "switchNeeds": "This needs your prescriber",
+  "switchDiffers": "{count, plural, =1{The {what} is different.} other{The {what} are different.}} Your prescriber has to approve this change.",
+  "@switchDiffers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "switchNoRecord": "We have no approval record that these two are equivalent. It can''t be switched here.",
+  "switchMadeBy": "Made by",
+  "switchPack": "Pack",
+  "switchPrice": "Price",
+  "switchPriceNot": "{now}, not {before}",
+  "@switchPriceNot": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "switchSame": "Same {what}.",
+  "@switchSame": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "switchCompare": "Compare",
+  "switchField": "{field, select, strength{strength} form{form} route{way to take it} device{device} pack{pack} other{{field}}}",
+  "@switchField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "switchFieldName": "{field, select, strength{Strength} form{Form} route{How} device{With} other{{field}}}",
+  "@switchFieldName": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "switchThen": "{now}, then {next}",
+  "@switchThen": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "switchNoDevice": "Nothing else",
+  "switchRecord": "{authority}, {number}, from {day}. {source}",
+  "@switchRecord": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "switchRecordMissing": "No approval record found.",
+  "switchDo": "Switch to this"
 }

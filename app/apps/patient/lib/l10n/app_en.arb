@@ -3065,5 +3065,723 @@
         "type": "String"
       }
     }
-  }
+  },
+  "pharmacyTitle": "Pharmacy",
+  "pharmacyOrders": "Your orders",
+  "pharmacyNoMedicines": "No medicines yet",
+  "pharmacyAddMedicine": "Add a medicine",
+  "pharmacyNoneLeft": "None left",
+  "pharmacyLeft": "{amount} left",
+  "@pharmacyLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyDaysLeft": "{n, plural, =1{1 day left} other{{n} days left}}",
+  "@pharmacyDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyRunsOutFirst": "{medicine} runs out first, {left}",
+  "@pharmacyRunsOutFirst": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyNext": "Next to run out",
+  "pharmacyAll": "All",
+  "pharmacySayAll": "All medicines",
+  "pharmacySayRefill": "{medicine}, {left}. Order a refill",
+  "@pharmacySayRefill": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyOrderDue": "{n, plural, =1{Order 1 refill} other{Order {n} refills}}",
+  "@pharmacyOrderDue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyChoose": "Choose refills",
+  "pharmacyUpload": "Upload",
+  "pharmacySayUpload": "Upload a prescription",
+  "pharmacySearch": "Search",
+  "pharmacySaySearch": "Search all medicines",
+  "pharmacyNear": "Near you",
+  "pharmacySayNear": "Pharmacies near you",
+  "pharmacyChecked": "Checked by a pharmacist",
+  "pharmacyCheckedWhy": "Your prescriptions go with the order. A registered pharmacist checks them before dispatch. Sold by licensed pharmacies.",
+  "pharmacyFromHome": "Distance from your home",
+  "pharmacyFromHere": "Distance from where you are",
+  "pharmacyUseHere": "Use my location",
+  "pharmacyLocationOff": "Location is off for this app",
+  "pharmacyOpenMap": "Open the map",
+  "pharmacyOnMap": "Pharmacy",
+  "pharmacyNoPlace": "Where should we look?",
+  "pharmacyNoPlaceWhy": "We don''t have your home address yet.",
+  "pharmacyNoneNear": "No pharmacy near you",
+  "pharmacyKm": "{km} km",
+  "@pharmacyKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyUnit": "{unit, select, min{min} h{h} km{km} other{{unit}}}",
+  "@pharmacyUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyRefills": "Your refills",
+  "pharmacyStep": "Step {n} of 3",
+  "@pharmacyStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyPackOf": "pack of {n}",
+  "@pharmacyPackOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacySayNeedsRx": "needs a prescription",
+  "pharmacyAlreadyComing": "Already on its way",
+  "pharmacySignRx": "Prescription goes along",
+  "pharmacySignPack": "One pack each",
+  "pharmacySignCheck": "Pharmacist checks",
+  "pharmacyNotDue": "Not due yet",
+  "pharmacyDone": "Done",
+  "pharmacyWhichRx": "Which need a prescription",
+  "pharmacyOnFile": "{names}. The one on file goes with the order.",
+  "@pharmacyOnFile": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyChooseShop": "Choose a pharmacy, {amount}",
+  "@pharmacyChooseShop": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyPickFirst": "Pick a medicine first",
+  "pharmacyNothingToOrder": "Nothing to refill",
+  "pharmacyNothingToOrderWhy": "Medicines you take now show here.",
+  "pharmacyPaper": "Add the prescription",
+  "pharmacyPaperFor": "For {names}",
+  "@pharmacyPaperFor": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyPaperAdded": "Prescription added",
+  "pharmacyPaperFirst": "Add the prescription first",
+  "pharmacyPaperWho": "Only the pharmacy you order from gets it.",
+  "pharmacyTakePhoto": "Take a photo",
+  "pharmacyPicture": "Picture",
+  "pharmacyFile": "File",
+  "pharmacyCameraOff": "The camera is off for this app",
+  "pharmacyUploading": "Sending your prescription",
+  "pharmacyFileBig": "That file is over 10 MB",
+  "pharmacyFileKind": "Use a photo or a PDF",
+  "pharmacyGenerics": "Cheaper generics",
+  "pharmacyGenericsNote": "None replaces yours without an approval record.",
+  "pharmacyGenericFor": "For {medicine}, {amount}",
+  "@pharmacyGenericFor": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyBiosimilarFor": "Biosimilar for {medicine}, {amount}",
+  "@pharmacyBiosimilarFor": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyBackTo": "Back to {medicine}",
+  "@pharmacyBackTo": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyAsPrescribed": "As prescribed",
+  "pharmacySwitched": "Next time you get {medicine}",
+  "@pharmacySwitched": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyNoGenerics": "No cheaper version found",
+  "pharmacyHowSwitch": "How switching works",
+  "pharmacyHowSame": "A generic should have the same ingredient, strength and form, at a lower price.",
+  "pharmacyHowRecord": "We switch only with an approval record: who, number, date and source.",
+  "pharmacyHowCheck": "A pharmacist checks every switch before dispatch.",
+  "pharmacyHowDoctor": "Your doctor is told, and your prescription history shows it.",
+  "pharmacyWhich": "Which pharmacy?",
+  "pharmacyHowGet": "How you get it",
+  "pharmacyBring": "Bring it",
+  "pharmacyCollect": "I collect it",
+  "pharmacyFastest": "Fastest",
+  "pharmacyNearest": "Nearest",
+  "pharmacyLowest": "Lowest price",
+  "pharmacySoldOut": "Not all in stock",
+  "pharmacyAway": "away",
+  "pharmacyReadyIn": "ready in about",
+  "pharmacyRated": "rated",
+  "pharmacyInStock": "In stock",
+  "pharmacyAgo": "{n, plural, =0{just now} =1{a minute ago} other{{n} min ago}}",
+  "@pharmacyAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyOnline": "Online",
+  "pharmacyDeliveryOnly": "delivery only",
+  "pharmacyAlwaysOpen": "open day and night",
+  "pharmacyToPayment": "Go to payment, {amount}",
+  "@pharmacyToPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyNoShop": "No pharmacy has these now",
+  "pharmacyNoShopWhy": "Choose fewer medicines, or try again later.",
+  "pharmacyNoCollect": "Nobody has these to collect",
+  "pharmacyNotForSale": "One of these can''t be ordered",
+  "pharmacyChangeList": "Change the list",
+  "pharmacyChooseAnother": "Choose a pharmacy",
+  "pharmacyPayment": "Payment",
+  "pharmacyToShop": "To {pharmacy}",
+  "@pharmacyToShop": {
+    "placeholders": {
+      "pharmacy": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyFee": "{amount} delivery",
+  "@pharmacyFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyFreeDelivery": "Free delivery",
+  "pharmacyInsuranceOff": "less {amount} insurance",
+  "@pharmacyInsuranceOff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyCollectCode": "Collect with your code",
+  "pharmacyPlace": "{kind, select, home{Home} office{Office} other{Other place}}",
+  "@pharmacyPlace": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyNoAddress": "No address yet",
+  "pharmacyNoAddressWhy": "Add it in your account",
+  "pharmacySoon": "{day}, in about {time}",
+  "@pharmacySoon": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyWindow": "{day}, {from} to {to}",
+  "@pharmacyWindow": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
+  "@pharmacyMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacySayPayWay": "{way}. Change how you pay",
+  "@pharmacySayPayWay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyBill": "The bill",
+  "pharmacyBillMedicines": "Medicines",
+  "pharmacyBillDelivery": "Delivery",
+  "pharmacyFree": "Free",
+  "pharmacyBillBenefit": "{insurer} benefit, {share}%",
+  "@pharmacyBillBenefit": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      },
+      "share": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyBillTotal": "Total",
+  "pharmacyMrp": "No price is above MRP. All taxes are in it.",
+  "pharmacyGenericsSave": "Generics save you {amount}. The pharmacist checks each switch before dispatch.",
+  "@pharmacyGenericsSave": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacySeller": "Who sells this",
+  "pharmacySoldBy": "Sold and sent by",
+  "pharmacyLicence": "Drug licence",
+  "pharmacyLicenceMissing": "Number to come from the pharmacy",
+  "pharmacyPharmacist": "Pharmacist",
+  "pharmacyPharmacistMissing": "Name and registration to come",
+  "pharmacySellerNote": "A pharmacist checks the order before dispatch. No Schedule X or NDPS medicines.",
+  "pharmacySees": "{pharmacy} can see your prescription until {day}.",
+  "@pharmacySees": {
+    "placeholders": {
+      "pharmacy": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyPay": "Pay {amount}",
+  "@pharmacyPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyPayCash": "Order, pay {amount} on delivery",
+  "@pharmacyPayCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyTryAgain": "Try again, {amount}",
+  "@pharmacyTryAgain": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyDeliverTo": "Deliver to",
+  "pharmacyWhen": "When should it come?",
+  "pharmacyChange": "Change",
+  "pharmacyGeneric": "generic",
+  "pharmacyPlacing": "Placing your order",
+  "pharmacyOneMoment": "One moment",
+  "pharmacyNotOrdered": "Nothing was ordered",
+  "pharmacyRefused": "{code, select, quote_expired{Our prices were too old. Check the new total, then pay.} slot_gone{That time is gone. Choose another one.} out_of_stock{A medicine just ran out there. Choose another pharmacy.} address_not_served{They don''t deliver there. Choose another address.} prescription_needed{A prescription is missing. Add it to your refills.} method_not_offered{You can''t pay that way here. Choose another way.} order_expired{It took too long. Check the new total, then pay.} other{Check your order, then try again.}}",
+  "@pharmacyRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyNoAnswer": "No answer yet",
+  "pharmacyNoAnswerWhy": "We can''t say yet if your order arrived. Check again, it is only sent once.",
+  "pharmacyOfflineWhy": "Try again when you are back. The same order is only sent once.",
+  "pharmacyCheckAgain": "Check again",
+  "pharmacyPlaced": "Order placed",
+  "pharmacyIsChecking": "{pharmacy} is checking your prescription.",
+  "@pharmacyIsChecking": {
+    "placeholders": {
+      "pharmacy": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyIsPacking": "{pharmacy} is packing it.",
+  "@pharmacyIsPacking": {
+    "placeholders": {
+      "pharmacy": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyComesTo": "{when}, to {place}.",
+  "@pharmacyComesTo": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyWeTell": "We tell you when it is ready.",
+  "pharmacyPaid": "paid",
+  "pharmacyDueAtDoor": "due on delivery",
+  "pharmacyCountMedicines": "{n, plural, =1{medicine} other{medicines}}",
+  "@pharmacyCountMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pharmacyNumberIs": "order",
+  "pharmacyTrack": "Track the order",
+  "pharmacyGoHome": "Go home",
+  "pharmacyState": "{state, select, awaitingPayment{Not paid yet} checkingPrescription{Checking your prescription} packing{Packing your order} outForDelivery{On its way} readyToCollect{Ready to collect} delivered{Delivered} collected{Collected} cancelled{Cancelled} other{{state}}}",
+  "@pharmacyState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyExpected": "Expected around {time}",
+  "@pharmacyExpected": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyReadyAround": "Ready around {time}",
+  "@pharmacyReadyAround": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyPlannedFor": "Planned for {when}",
+  "@pharmacyPlannedFor": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyAtCounter": "Waiting for you at the counter",
+  "pharmacyNotPaid": "The pharmacy gets it once it is paid.",
+  "pharmacyCancelReason": "{why, select, notPaid{It was not paid in time. Nothing was ordered.} prescriptionRefused{The pharmacist could not accept your prescription.} outOfStock{The pharmacy ran out of a medicine.} other{The pharmacy could not send it.}}",
+  "@pharmacyCancelReason": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacySentBack": "{amount} was sent back to you.",
+  "@pharmacySentBack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyEstimatedTime": "Estimated time",
+  "pharmacyLater": "Later than expected",
+  "pharmacyEstimate": "This is an estimate",
+  "pharmacySayPath": "Where your order stands",
+  "pharmacyStation": "{kind, select, placed{Order placed} prescriptionChecked{Prescription checked} packed{Packed} outForDelivery{Out for delivery} delivered{Delivered} readyToCollect{Ready to collect} collected{Collected} other{{kind}}}",
+  "@pharmacyStation": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyStationNow": "{kind, select, placed{Not paid yet} prescriptionChecked{Checking the prescription} packed{Packing} outForDelivery{On its way} readyToCollect{Ready to collect} other{{kind}}}",
+  "@pharmacyStationNow": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyAbout": "About {time}",
+  "@pharmacyAbout": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyYou": "You",
+  "pharmacyVehicle": "{vehicle, select, motorbike{Motorbike} bicycle{Bicycle} car{Car} other{{vehicle}}}",
+  "@pharmacyVehicle": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyCall": "Call {name}",
+  "@pharmacyCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyCode": "Your code",
+  "pharmacyCodeDoor": "Give it at the door",
+  "pharmacyCodeCounter": "Show it at the counter",
+  "pharmacyEveryStep": "Every step",
+  "pharmacyHelp": "Get help",
+  "pharmacyInvoice": "Get the invoice",
+  "pharmacyInvoiceLater": "The invoice comes once it is packed",
+  "pharmacyOrderNumber": "Order {number}",
+  "@pharmacyOrderNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "pharmacyAgain": "Order again",
+  "pharmacyNotFound": "We can''t find this order",
+  "pharmacyEarlier": "Earlier",
+  "pharmacyNoOrders": "No orders yet",
+  "pharmacyNoOrdersWhy": "Your refills will show up here.",
+  "pharmacyOrderMore": "Order refills",
+  "payWay": "{way, select, upi{UPI} card{Card} netbanking{Netbanking} cash{Cash} atClinic{At the clinic} other{{way}}}",
+  "@payWay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "payWayHow": "{way, select, upi{Any UPI app} card{Credit or debit} netbanking{Your bank''s page} cash{Pay the rider} atClinic{When you are there} other{{way}}}",
+  "@payWayHow": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "payWith": "Pay with",
+  "payOpenUpi": "Open your UPI app",
+  "payAskingBank": "Asking your bank",
+  "payApprove": "Approve {amount} to {who}, then come back here.",
+  "@payApprove": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "payStay": "{amount} to {who}. Stay here until it is done.",
+  "@payStay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "payWaiting": "Waiting for the answer",
+  "payNumber": "Order {number}, never charged twice",
+  "@payNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "payOpenAgain": "Open it again",
+  "payNoAnswer": "No answer yet",
+  "payNoAnswerWhy": "We can''t say yet if you paid. Check again before you pay another time.",
+  "payCheckAgain": "Check again",
+  "payNotDone": "Payment not completed",
+  "payTimedOut": "Not approved in time, so nothing was charged.",
+  "payDeclined": "Your bank said no. Nothing was charged.",
+  "payAnotherWay": "Pay another way",
+  "switchFor": "Switch for {person}",
+  "@switchFor": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "switchTitle": "Switch this medicine",
+  "switchFromTo": "From {from} to {to}",
+  "@switchFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "switchNeeds": "This needs your prescriber",
+  "switchDiffers": "{count, plural, =1{The {what} is different.} other{The {what} are different.}} Your prescriber has to approve this change.",
+  "@switchDiffers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "switchNoRecord": "We have no approval record that these two are equivalent. It can''t be switched here.",
+  "switchMadeBy": "Made by",
+  "switchPack": "Pack",
+  "switchPrice": "Price",
+  "switchPriceNot": "{now}, not {before}",
+  "@switchPriceNot": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "switchSame": "Same {what}.",
+  "@switchSame": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "switchCompare": "Compare",
+  "switchField": "{field, select, strength{strength} form{form} route{way to take it} device{device} pack{pack} other{{field}}}",
+  "@switchField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "switchFieldName": "{field, select, strength{Strength} form{Form} route{How} device{With} other{{field}}}",
+  "@switchFieldName": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "switchThen": "{now}, then {next}",
+  "@switchThen": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "switchNoDevice": "Nothing else",
+  "switchRecord": "{authority}, {number}, from {day}. {source}",
+  "@switchRecord": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "switchRecordMissing": "No approval record found.",
+  "switchDo": "Switch to this"
 }

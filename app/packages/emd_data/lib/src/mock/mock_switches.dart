@@ -14,6 +14,9 @@ class MockSwitches {
   /// Only these operations fail.
   final failingCalls = <String>{};
 
+  /// These operations are done, but their answer gets lost on the way: the app hears nothing until it gives up.
+  final lostAnswers = <String>{};
+
   /// A new account: every list that can be empty is empty.
   bool empty = false;
 

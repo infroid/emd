@@ -102,6 +102,17 @@ void main() {
     ]);
   });
 
+  test('an order whose answer got lost is there, and the same key finds it', () async {
+    final quote = await repo.quote([_syrup]), before = (await orders()).length;
+    h.server.switches.lostAnswers.add('placeOrder');
+    await expectLater(place(quote), throwsA(isA<TooSlow>()));
+    await expectLater(place(quote), throwsA(isA<TooSlow>()));
+    h.server.switches.lostAnswers.clear();
+    final placed = await place(quote);
+    expect((await orders()).map((o) => o.id), contains(placed.id));
+    expect(await orders(), hasLength(before + 1));
+  });
+
   test('a prescription on file counts only while its medicine is on the list', () async {
     const again = QuoteItem(productId: 'omeprazole-20-capsule', medicineId: 'med2');
     expect((await repo.quote([again])).lines.single.prescription, PrescriptionNeed.onFile);

@@ -50,6 +50,7 @@ class EmdMiniDial extends StatelessWidget {
     this.icon,
     this.size = 88,
     this.pressed = false,
+    this.flat = false,
     this.label,
   });
 
@@ -59,7 +60,8 @@ class EmdMiniDial extends StatelessWidget {
       obj = null,
       icon = null,
       size = 54,
-      pressed = false;
+      pressed = false,
+      flat = false;
 
   final RingFill? fill;
   final RingPart tone;
@@ -70,6 +72,9 @@ class EmdMiniDial extends StatelessWidget {
   final EmdIcon? icon;
   final double size;
   final bool pressed;
+
+  /// In front of a row: what lies on a slab is not raised once more.
+  final bool flat;
 
   /// What a screen reader says. Left out inside [EmdRings], where the item has one.
   final String? label;
@@ -110,7 +115,7 @@ class EmdMiniDial extends StatelessWidget {
           ),
           child: Center(
             child: Relief(
-              up: !pressed,
+              up: !pressed && !flat,
               dent: pressed,
               e: 4,
               deep: 3,

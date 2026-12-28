@@ -78,12 +78,12 @@ class MockServer {
     if (switches.failing || switches.failingCalls.contains(id)) return (500, '{}');
     if (token == null && !route.open) return (401, jsonEncode({'code': 'signed_out', 'title': 'signed_out'}));
     _catchUp();
-    if (key != null && _answered['$id $key'] != null) return (route.status, _answered['$id $key']!);
+    if (key != null && _answered['$id $key'] != null) return _send(id, route.status, _answered['$id $key']!);
     try {
       final call = MockCall(this, id, path: path, query: uri.queryParametersAll, body: body, key: key);
       final text = jsonEncode(_reply(call));
       if (key != null) _answered['$id $key'] = text;
-      return (route.status, text);
+      return _send(id, route.status, text);
     } on No catch (no) {
       return (
         no.status,
@@ -91,6 +91,9 @@ class MockServer {
       );
     }
   }
+
+  (int, String) _send(String id, int status, String text) =>
+      switches.lostAnswers.contains(id) ? throw const MockLost() : (status, text);
 
   Object? _reply(MockCall call) {
     if (switches.empty && hasSample(call.id, 'empty')) return sample(call.id, 'empty');
@@ -125,6 +128,11 @@ dynamic copy(dynamic json) => jsonDecode(jsonEncode(json));
 
 class MockOffline implements Exception {
   const MockOffline();
+}
+
+/// It was done, and nobody hears of it.
+class MockLost implements Exception {
+  const MockLost();
 }
 
 class _Route {
