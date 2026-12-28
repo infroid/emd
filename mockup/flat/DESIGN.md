@@ -1,5 +1,8 @@
 # The look of the app: flat and glass
 
+> **Parked on 28 Dec 2026.** The owner chose the [soft look](../neu/DESIGN.md). This one stays as a comparison: it opens and
+> passes its check, and nothing new is built on it.
+
 White cards on a soft off-white page. Large, bold numbers. A calm blue for what you can do. Glass only on the
 few things that float over the page. Nothing is decorated: size, weight and space say what matters.
 
@@ -94,9 +97,9 @@ For 350 ms after a page or sheet opens, the second tap of a double tap is ignore
 | `app/kit.css` | every part a screen is built from |
 | `app/motion.js` | every movement and the buzz |
 | `app/art.jsx` | our own pictograms in two flat tones, drawn as vectors |
-| `app/parts.jsx` | the seven parts that need other markup here: tab bar, button bar, message, dial, SOS, tick, body figure |
+| `app/parts.jsx` | the parts that need other markup here: tab bar, button bar, dial, SOS, body figure |
 | `landing/` | the landing page in this look, see below |
-| `check.mjs`, `serve.mjs` | the check, and the small server and browser it shares with `landing/shots.mjs` |
+| `check.mjs` | the check. It shares its server and measurements with the soft look: `../checks.mjs` |
 | `../neu/app/*.jsx` | the screens, the shared parts, the sample data. Change a feature there, once |
 
 The parts, page types and the rules for words are the same as in [`../neu/DESIGN.md`](../neu/DESIGN.md#parts), and so
@@ -108,10 +111,7 @@ A new part goes into `kit.css` first and is used by a screen second. If it only 
 
 `landing/` has the words of [`../../site`](../../site) and the same behaviour, in this look. The live page in `site/` is not touched.
 Open it from the root of the repo, because it takes the logo and the font from `site/assets`: `python3 -m http.server`, then
-`/mockup/flat/landing/`. After a change to the app, `node landing/shots.mjs` takes the pictures of the phone again.
-
-To make it the live page: copy `landing/` over `site/`, put `app/tokens.css` beside it, and shorten the paths that start with
-`../../../site/` and `../app/`. A push of `site/` to `main` publishes, so the owner decides when.
+`/mockup/flat/landing/`. After a change to the app, `node ../shots.mjs --flat` takes the pictures of the phone again.
 
 ## Drawn from
 

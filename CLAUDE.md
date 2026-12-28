@@ -8,15 +8,16 @@ app prototypes and the docs. There is no backend here.
 | Path | What |
 |---|---|
 | `site/` | the live landing page. **Merging a change here to `main` publishes it** |
-| `mockup/neu/` | the app prototype: 90 screens, soft neumorphic look. The screens of every look live here |
-| `mockup/flat/` | the same screens, and a landing page, in the flat and glass look |
+| `mockup/neu/` | **the app prototype**: 90 screens in the soft neumorphic look, the one the owner chose on 28 Dec 2026. Build here |
+| `mockup/flat/` | the same screens in a flat and glass look. Parked: keep, do not build on it |
+| `mockup/checks.mjs`, `mockup/shots.mjs` | what the checks share, and the script that takes the landing page pictures |
 | `mockup/project/`, `design/` | earlier looks and the first design system. Keep, do not build on them |
 | `docs/` | plan, decisions, status, findings |
 
 ## Before you change something people see
 
-Load the skill [`emd-ui`](.claude/skills/emd-ui/SKILL.md). It has the rules for every look, says which outside design
-skill to use, and which checks to run. The rules of one look are in its `DESIGN.md`.
+Load the skill [`emd-ui`](.claude/skills/emd-ui/SKILL.md). It has the rules for every screen, says which outside
+design skill to use, and which checks to run. The rules of the material are in [`mockup/neu/DESIGN.md`](mockup/neu/DESIGN.md).
 
 ## Always
 

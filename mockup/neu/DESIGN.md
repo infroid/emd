@@ -32,6 +32,33 @@ What every screen must be able to do, and what moved or was left out, is in [`FE
 
 `node check.mjs` opens every screen and fails the ones that break the countable rules.
 Allowed before scrolling: 6 raised parts, 6 pressed parts, 1 filled button, 105 words, 4 amber or red words.
+It also measures contrast on the real pixels (words 4.5:1, edges of fields, switches and ticks 3:1), the size and name of
+every target, and words that are cut off. Options: `--dark`, `--size 320x640`, `--focus` (walk with the Tab key),
+`--wait 1800` (for a screen that changes by itself), `--click '<selector>'` (open a sheet first).
+
+## Every press answers
+
+| State | What people see |
+|---|---|
+| Pressed | the part goes down within a tenth of a second |
+| Chosen | sunk or filled, and a tick or a violet word |
+| Not yet | flat and grey, and the words next to it say what is missing |
+| Waiting | a bead rolls in its groove, and a line says what for |
+| Worked | the tick draws itself once and a sentence says what happened. A dose shows "Taken" on the dial, where the finger was |
+| Failed | red words with what to do next |
+| Holding SOS | the ring fills in 3 seconds, letting go cancels. The next screen ignores the finger that is still down |
+
+A buzz goes with taking a dose, a switch, a tick and every second of holding SOS. Only a failure buzzes twice.
+
+A sheet closes by a pull or a tap on its handle, a tap beside it, Escape, or its own button. The keyboard then goes back to
+where it was.
+
+## Small phones and settings
+
+- Under 360 px wide the sides are 16 instead of 24. Under 700 px high the hero shrinks, so the words under it stay in view,
+  above all in an SOS. `--safe` keeps the bars clear of the home line of the phone.
+- More contrast: grey words turn to ink and every raised part gets an edge. Forced colours: every button has a border.
+- Less motion: pages and sheets fade.
 
 ## Files
 
@@ -45,6 +72,8 @@ Allowed before scrolling: 6 raised parts, 6 pressed parts, 1 filled button, 105 
 | `app/motion.js` | Every movement |
 | `app/screens_*.jsx` | Screens. They place parts and add no look of their own: no new class, `style` only for a size |
 | `assets/obj/*.webp` | Our own objects, made by `art/` (Blender, Python) |
+| `check.mjs`, `../checks.mjs` | The check, and the server and measurements it shares |
+| `../shots.mjs` | Takes the pictures of the app for the landing page in `site/` |
 
 ## Page types
 

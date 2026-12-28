@@ -8,20 +8,20 @@ description: Use when designing, building, changing or reviewing anything people
 People open this app when they are ill, worried, old, in a hurry, or in bright sun. They should see the one thing that
 matters, press it, and know that it worked. A look may change how that feels, never whether it works.
 
-## 1. Know which look you are in
+## 1. Build in the soft look
 
-| Look | Rules | Code |
-|---|---|---|
-| Soft neumorphic | [`mockup/neu/DESIGN.md`](../../../mockup/neu/DESIGN.md) | `mockup/neu/`, `site/` |
-| Flat and glass | [`mockup/flat/DESIGN.md`](../../../mockup/flat/DESIGN.md) | `mockup/flat/`, `mockup/flat/landing/` |
+| Look | Rules | Code | State |
+|---|---|---|---|
+| Soft neumorphic | [`mockup/neu/DESIGN.md`](../../../mockup/neu/DESIGN.md) | `mockup/neu/`, `site/` | **Build here.** Chosen by the owner on 28 Dec 2026 |
+| Flat and glass | [`mockup/flat/DESIGN.md`](../../../mockup/flat/DESIGN.md) | `mockup/flat/`, `mockup/flat/landing/` | Parked. Keep it, add nothing |
 
-Both show **the same screens**, from `mockup/neu/app/screens_*.jsx`. Change what a screen does there, once, and check it in
-both looks. Change how it looks in the folder of that look, and never mix two: no glass in the soft look, no relief in the flat one.
+Never mix two: no glass and no flat white cards in the soft look. The flat look loads its screens from `mockup/neu/app/`, so it goes
+on working by itself. It has to open without errors, it does not have to be polished.
 
 What each screen has to do is listed in [`mockup/neu/FEATURES.md`](../../../mockup/neu/FEATURES.md). Simplify by moving things a
 tap deeper, not by dropping them. If something does go, write it there.
 
-## 2. Rules for every look
+## 2. Rules for every screen
 
 **Order**
 - One question a screen, one filled button. The next thing to do is quieter, the rest is a word or behind "More".
@@ -36,6 +36,7 @@ tap deeper, not by dropping them. If something does go, write it there.
 - Give each control all its states: rest, pressed, chosen, not yet, waiting, worked, failed. The first answer comes within
   a tenth of a second.
 - After an action say what happened, where the person was looking: "Omeprazole marked as taken", not "Success".
+- A sheet closes in every way people try: a pull or a tap on its handle, a tap beside it, Escape, and its own button.
 - A button that cannot be used says what is missing: "Pick a time first". An error says what to do next.
 - Ask "are you sure" only when it cannot be undone. Otherwise do it and offer Undo.
 - SOS is held for 3 seconds, and letting go cancels. Never say that help is coming before someone has answered.
@@ -47,7 +48,7 @@ tap deeper, not by dropping them. If something does go, write it there.
 - Targets are 44 px or more. Focus is visible and never hidden under a bar. A sheet gives the focus back when it closes.
 - Never by colour alone: chosen has a tick or a filled icon, a warning has a word.
 - Every control has a spoken name, and the visible words are part of it.
-- Movement shows where you are, takes 350 ms or less (the soft look allows itself about 600 for a page or a sheet) and does not bounce.
+- Movement shows where you are and is over in about 600 ms for a page or a sheet, much less for a press.
   With reduced motion it becomes a short fade.
 - Leave room for Hindi. No fixed widths around words.
 
@@ -82,12 +83,13 @@ Read a skill from outside before you use it, and pin the version if it is added 
 ## 4. Before you say it is done
 
 ```bash
-node mockup/flat/check.mjs && node mockup/flat/check.mjs --dark && node mockup/flat/check.mjs --size 320x640 --focus
-node mockup/neu/check.mjs
+node mockup/neu/check.mjs && node mockup/neu/check.mjs --dark && node mockup/neu/check.mjs --size 320x640 --focus
+node mockup/shots.mjs     # after a change to a screen that the landing page shows
 ```
 
-Both open every screen and fail what breaks the countable rules. Add screen names to check only those, and `--click` to open a
-sheet first. They need Playwright. They cannot see these, so look yourself, in light and dark, at 390 and at 320 wide:
+The check opens every screen and fails what breaks the countable rules: contrast on the real pixels, size and name of every target,
+words cut off, how much is on a screen, and with `--focus` a walk with the Tab key. Add screen names to check only those, and
+`--click` to open a sheet first. It needs Playwright. It cannot see these, so look yourself, in light and dark, at 390 and at 320 wide:
 
 1. Cover the screen, look for one second. Did you see the right thing first?
 2. Do the task with one thumb, then with the keyboard only.
