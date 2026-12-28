@@ -283,6 +283,279 @@
       }
     }
   },
+  "records": "Records",
+  "recordsAdd": "Add a record",
+  "recordsLoading": "Opening your records…",
+  "recordsSearch": "{n, plural, =1{Search 1 record} other{Search {n} records}}",
+  "@recordsSearch": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsCount": "{n, plural, =1{1 record} other{{n} records}}",
+  "@recordsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsBody": "Body",
+  "recordsSayBody": "Body, records by body part",
+  "recordsFromAbha": "From ABHA",
+  "recordsLinkAbha": "Link ABHA",
+  "recordsSayLinkAbha": "Link ABHA. It brings in records from other hospitals",
+  "recordsNew": "New",
+  "recordsAll": "All",
+  "recordsSayAll": "All activity",
+  "recordsInRange": "All results in range",
+  "recordsSharedWith": "Shared with {doctor}",
+  "@recordsSharedWith": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsEnds": "Ends {day}",
+  "@recordsEnds": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsMore": "More",
+  "recordsCounter": "Check in at a counter",
+  "recordsSynced": "ABDM, {moment}",
+  "@recordsSynced": {
+    "placeholders": {
+      "moment": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsSyncing": "Updating from ABDM…",
+  "recordsRefresh": "Refresh",
+  "recordsUpToDate": "Up to date",
+  "recordsAbdmSilent": "ABDM does not answer. Your records are still here",
+  "recordsFacilitySilent": "One hospital did not answer. Try again later",
+  "recordsAbhaOff": "Your ABHA is not active. Turn it on first",
+  "recordsNone": "Nothing here yet",
+  "recordsNoneWords": "Take a photo of a paper and save it here.",
+  "recordsNewest": "Newest of each",
+  "recordsSomeFromAbha": "Some of these came from ABHA",
+  "recordsOnlyHere": "Stored only in this app",
+  "recordsMenu": "More",
+  "recordsSortAz": "Sort A to Z",
+  "recordsSortNew": "Newest first",
+  "recordsShareAll": "Share all",
+  "recordsNeeds": "{n, plural, =1{needs a look} other{need a look}}",
+  "@recordsNeeds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsNeedsOfThese": "{n, plural, =1{of these {all} needs a look} other{of these {all} need a look}}",
+  "@recordsNeedsOfThese": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsNeedOf": "{n, plural, =1{1 of {all} needs a look} other{{n} of {all} need a look}}",
+  "@recordsNeedOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsLog": "Log a reading",
+  "recordsNoReadings": "No readings yet",
+  "recordsNoReadingsWords": "Write down a reading, or connect a device.",
+  "recordsThisOne": "This one needs a look",
+  "recordsAskDoctor": "Ask your doctor what it means.",
+  "recordsOwn": "You added this one yourself.",
+  "recordsBlank": "Blank",
+  "recordsCorrected": "Corrected by you",
+  "recordsLeftBlank": "Left blank by you",
+  "recordsNotChecked": "Not checked",
+  "recordsSayRange": "Range {low} to {high}",
+  "@recordsSayRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsSayUpTo": "Range up to {high}",
+  "@recordsSayUpTo": {
+    "placeholders": {
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsSayFrom": "Range from {low}",
+  "@recordsSayFrom": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsLabRange": "Lab range: {range}",
+  "@recordsLabRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsDetails": "Details",
+  "recordsReviewedBy": "Reviewed by",
+  "recordsReference": "Lab reference",
+  "recordsAlsoOnPaper": "Also on the paper",
+  "recordsPatient": "Patient",
+  "recordsNote": "Note",
+  "recordsShareDoctor": "Share with a doctor",
+  "recordsPdf": "Download PDF",
+  "recordsSpecialist": "Talk to a specialist",
+  "recordsOriginal": "Full document",
+  "recordsNoOriginal": "No paper was saved for this one",
+  "recordsAlert": "{alert, select, alert{Alert} other{Caution}}",
+  "@recordsAlert": {
+    "placeholders": {
+      "alert": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsShareWhat": "Share {what}",
+  "@recordsShareWhat": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsShareNothing": "Nothing to share yet",
+  "recordsShareNoDoctor": "No doctor to share with yet",
+  "recordsShareNoDoctorWords": "Book a visit. Then your doctor is listed here.",
+  "recordsFindDoctor": "Find a doctor",
+  "recordsYou": "You",
+  "recordsSayWay": "From you to {doctor}, {speciality}, {hospital}. They can view, not download or change. Nothing is shared yet",
+  "@recordsSayWay": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      },
+      "speciality": {
+        "type": "String"
+      },
+      "hospital": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsKind": "{kind, select, opConsultation{visit note} diagnosticReport{test report} prescription{prescription} dischargeSummary{hospital paper} immunization{vaccine record} invoice{bill} wellness{wellness record} other{health paper}}",
+  "@recordsKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsAnd": "{a} and {b}",
+  "@recordsAnd": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsShareDay": "Every {kinds} dated {day}",
+  "@recordsShareDay": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsShareDays": "Every {kinds} dated {from} to {to}",
+  "@recordsShareDays": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsShareUndated": "A record without a date counts as of today.",
+  "recordsShareMind": "Mental health notes of these days are in it too.",
+  "recordsShareWith": "Share with",
+  "recordsAccessEnds": "Access ends after",
+  "recordsLength": "{length, select, oneDay{24 hours} sevenDays{7 days} other{30 days}}",
+  "@recordsLength": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsViewOnly": "View only",
+  "recordsStopAnyTime": "Stop any time",
+  "recordsShareFor": "Share for {length}",
+  "@recordsShareFor": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsSharing": "Sharing…",
+  "recordsShareWarn": "What was seen cannot be taken back",
+  "recordsShared": "{doctor} can see it for {length}",
+  "@recordsShared": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsView": "View",
+  "recordsShareOffline": "You are offline. Nothing was shared",
+  "recordsShareUnsure": "No answer came. Press again, it is shared only once",
+  "recordsShareNotVerified": "We could not check this doctor. Nothing was shared",
   "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
   "@medicineUnit": {
     "placeholders": {
@@ -408,6 +681,81 @@
   "@bodyPart": {
     "placeholders": {
       "part": {
+        "type": "String"
+      }
+    }
+  },
+  "recordGroup": "{group, select, tests{Tests} medicines{Medicines} visits{Visits} stays{Stays} vaccines{Vaccines} wellness{Wellness} papers{Papers} keptInApp{Kept in this app} other{{group}}}",
+  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}",
+  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}",
+  "recordState": "{state, select, onFile{On file} signed{Signed} active{Active} ended{Ended} originalOnly{Original only} other{{state}}}",
+  "resultFlag": "{flag, select, normal{In range} negative{Negative} benign{Benign} borderline{Borderline} low{Low} high{High} positive{Positive} abnormal{Not in range} critical{Critical} pending{Pending} notReviewed{Not reviewed} other{{flag}}}",
+  "recordResults": "{flag, select, borderline{{n, plural, =1{1 borderline result} other{{n} borderline results}}} low{{n, plural, =1{1 low result} other{{n} low results}}} high{{n, plural, =1{1 high result} other{{n} high results}}} positive{{n, plural, =1{1 positive result} other{{n} positive results}}} abnormal{{n, plural, =1{1 result not in range} other{{n} results not in range}}} critical{{n, plural, =1{1 critical result} other{{n} critical results}}} pending{{n, plural, =1{1 result pending} other{{n} results pending}}} other{{n, plural, =1{1 result not reviewed} other{{n} results not reviewed}}}}",
+  "recordsNeedLook": "{n, plural, =1{1 needs a look} other{{n} need a look}}",
+  "recordNextDue": "Next due {date}",
+  "recordWasDue": "Was due {date}",
+  "@recordGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordCategoryShort": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "@resultFlag": {
+    "placeholders": {
+      "flag": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordResults": {
+    "placeholders": {
+      "flag": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recordsNeedLook": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recordNextDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordWasDue": {
+    "placeholders": {
+      "date": {
         "type": "String"
       }
     }

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../icons/emd_icon.dart';
 import '../icons/obj.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
@@ -82,8 +83,12 @@ class EmdDoseDay extends StatelessWidget {
 
 /// A leaf of a calendar in front of a row or at its end: the day and the month. The row says the date.
 class EmdLeaf extends StatelessWidget {
-  const EmdLeaf({super.key, required this.day, required this.month});
-  final String day, month;
+  const EmdLeaf({super.key, required String this.day, required String this.month}) : icon = null;
+
+  /// Among leaves with a date, for a row that has none.
+  const EmdLeaf.icon(EmdIcon this.icon, {super.key}) : day = null, month = null;
+  final String? day, month;
+  final EmdIcon? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -97,16 +102,18 @@ class EmdLeaf extends StatelessWidget {
         child: SizedBox(
           width: 46,
           height: 50,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(day, style: EmdType.head.digits.copyWith(height: 1.15, color: c.actionText)),
-                Text(month, style: EmdType.small.semi.copyWith(height: 1.15, color: c.muted)),
-              ],
-            ),
-          ),
+          child: icon != null
+              ? Center(child: Ic(icon!, size: 18, color: c.actionText))
+              : FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(day!, style: EmdType.head.digits.copyWith(height: 1.15, color: c.actionText)),
+                      Text(month!, style: EmdType.small.semi.copyWith(height: 1.15, color: c.muted)),
+                    ],
+                  ),
+                ),
         ),
       ),
     );

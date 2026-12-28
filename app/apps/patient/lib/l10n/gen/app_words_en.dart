@@ -358,6 +358,344 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get records => 'Records';
+
+  @override
+  String get recordsAdd => 'Add a record';
+
+  @override
+  String get recordsLoading => 'Opening your records…';
+
+  @override
+  String recordsSearch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Search $n records', one: 'Search 1 record');
+    return '$_temp0';
+  }
+
+  @override
+  String recordsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n records', one: '1 record');
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsBody => 'Body';
+
+  @override
+  String get recordsSayBody => 'Body, records by body part';
+
+  @override
+  String get recordsFromAbha => 'From ABHA';
+
+  @override
+  String get recordsLinkAbha => 'Link ABHA';
+
+  @override
+  String get recordsSayLinkAbha => 'Link ABHA. It brings in records from other hospitals';
+
+  @override
+  String get recordsNew => 'New';
+
+  @override
+  String get recordsAll => 'All';
+
+  @override
+  String get recordsSayAll => 'All activity';
+
+  @override
+  String get recordsInRange => 'All results in range';
+
+  @override
+  String recordsSharedWith(String doctor) {
+    return 'Shared with $doctor';
+  }
+
+  @override
+  String recordsEnds(String day) {
+    return 'Ends $day';
+  }
+
+  @override
+  String get recordsMore => 'More';
+
+  @override
+  String get recordsCounter => 'Check in at a counter';
+
+  @override
+  String recordsSynced(String moment) {
+    return 'ABDM, $moment';
+  }
+
+  @override
+  String get recordsSyncing => 'Updating from ABDM…';
+
+  @override
+  String get recordsRefresh => 'Refresh';
+
+  @override
+  String get recordsUpToDate => 'Up to date';
+
+  @override
+  String get recordsAbdmSilent => 'ABDM does not answer. Your records are still here';
+
+  @override
+  String get recordsFacilitySilent => 'One hospital did not answer. Try again later';
+
+  @override
+  String get recordsAbhaOff => 'Your ABHA is not active. Turn it on first';
+
+  @override
+  String get recordsNone => 'Nothing here yet';
+
+  @override
+  String get recordsNoneWords => 'Take a photo of a paper and save it here.';
+
+  @override
+  String get recordsNewest => 'Newest of each';
+
+  @override
+  String get recordsSomeFromAbha => 'Some of these came from ABHA';
+
+  @override
+  String get recordsOnlyHere => 'Stored only in this app';
+
+  @override
+  String get recordsMenu => 'More';
+
+  @override
+  String get recordsSortAz => 'Sort A to Z';
+
+  @override
+  String get recordsSortNew => 'Newest first';
+
+  @override
+  String get recordsShareAll => 'Share all';
+
+  @override
+  String recordsNeeds(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'need a look', one: 'needs a look');
+    return '$_temp0';
+  }
+
+  @override
+  String recordsNeedsOfThese(int n, String all) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'of these $all need a look',
+      one: 'of these $all needs a look',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordsNeedOf(int n, String all) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n of $all need a look',
+      one: '1 of $all needs a look',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsLog => 'Log a reading';
+
+  @override
+  String get recordsNoReadings => 'No readings yet';
+
+  @override
+  String get recordsNoReadingsWords => 'Write down a reading, or connect a device.';
+
+  @override
+  String get recordsThisOne => 'This one needs a look';
+
+  @override
+  String get recordsAskDoctor => 'Ask your doctor what it means.';
+
+  @override
+  String get recordsOwn => 'You added this one yourself.';
+
+  @override
+  String get recordsBlank => 'Blank';
+
+  @override
+  String get recordsCorrected => 'Corrected by you';
+
+  @override
+  String get recordsLeftBlank => 'Left blank by you';
+
+  @override
+  String get recordsNotChecked => 'Not checked';
+
+  @override
+  String recordsSayRange(String low, String high) {
+    return 'Range $low to $high';
+  }
+
+  @override
+  String recordsSayUpTo(String high) {
+    return 'Range up to $high';
+  }
+
+  @override
+  String recordsSayFrom(String low) {
+    return 'Range from $low';
+  }
+
+  @override
+  String recordsLabRange(String range) {
+    return 'Lab range: $range';
+  }
+
+  @override
+  String get recordsDetails => 'Details';
+
+  @override
+  String get recordsReviewedBy => 'Reviewed by';
+
+  @override
+  String get recordsReference => 'Lab reference';
+
+  @override
+  String get recordsAlsoOnPaper => 'Also on the paper';
+
+  @override
+  String get recordsPatient => 'Patient';
+
+  @override
+  String get recordsNote => 'Note';
+
+  @override
+  String get recordsShareDoctor => 'Share with a doctor';
+
+  @override
+  String get recordsPdf => 'Download PDF';
+
+  @override
+  String get recordsSpecialist => 'Talk to a specialist';
+
+  @override
+  String get recordsOriginal => 'Full document';
+
+  @override
+  String get recordsNoOriginal => 'No paper was saved for this one';
+
+  @override
+  String recordsAlert(String alert) {
+    String _temp0 = intl.Intl.selectLogic(alert, {'alert': 'Alert', 'other': 'Caution'});
+    return '$_temp0';
+  }
+
+  @override
+  String recordsShareWhat(String what) {
+    return 'Share $what';
+  }
+
+  @override
+  String get recordsShareNothing => 'Nothing to share yet';
+
+  @override
+  String get recordsShareNoDoctor => 'No doctor to share with yet';
+
+  @override
+  String get recordsShareNoDoctorWords => 'Book a visit. Then your doctor is listed here.';
+
+  @override
+  String get recordsFindDoctor => 'Find a doctor';
+
+  @override
+  String get recordsYou => 'You';
+
+  @override
+  String recordsSayWay(String doctor, String speciality, String hospital) {
+    return 'From you to $doctor, $speciality, $hospital. They can view, not download or change. Nothing is shared yet';
+  }
+
+  @override
+  String recordsKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'visit note',
+      'diagnosticReport': 'test report',
+      'prescription': 'prescription',
+      'dischargeSummary': 'hospital paper',
+      'immunization': 'vaccine record',
+      'invoice': 'bill',
+      'wellness': 'wellness record',
+      'other': 'health paper',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordsAnd(String a, String b) {
+    return '$a and $b';
+  }
+
+  @override
+  String recordsShareDay(String kinds, String day) {
+    return 'Every $kinds dated $day';
+  }
+
+  @override
+  String recordsShareDays(String kinds, String from, String to) {
+    return 'Every $kinds dated $from to $to';
+  }
+
+  @override
+  String get recordsShareUndated => 'A record without a date counts as of today.';
+
+  @override
+  String get recordsShareMind => 'Mental health notes of these days are in it too.';
+
+  @override
+  String get recordsShareWith => 'Share with';
+
+  @override
+  String get recordsAccessEnds => 'Access ends after';
+
+  @override
+  String recordsLength(String length) {
+    String _temp0 = intl.Intl.selectLogic(length, {'oneDay': '24 hours', 'sevenDays': '7 days', 'other': '30 days'});
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsViewOnly => 'View only';
+
+  @override
+  String get recordsStopAnyTime => 'Stop any time';
+
+  @override
+  String recordsShareFor(String length) {
+    return 'Share for $length';
+  }
+
+  @override
+  String get recordsSharing => 'Sharing…';
+
+  @override
+  String get recordsShareWarn => 'What was seen cannot be taken back';
+
+  @override
+  String recordsShared(String doctor, String length) {
+    return '$doctor can see it for $length';
+  }
+
+  @override
+  String get recordsView => 'View';
+
+  @override
+  String get recordsShareOffline => 'You are offline. Nothing was shared';
+
+  @override
+  String get recordsShareUnsure => 'No answer came. Press again, it is shared only once';
+
+  @override
+  String get recordsShareNotVerified => 'We could not check this doctor. Nothing was shared';
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'tablets', one: 'tablet');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'capsules', one: 'capsule');
@@ -672,5 +1010,173 @@ class AppWordsEn extends AppWords {
       'other': '$part',
     });
     return '$_temp0';
+  }
+
+  @override
+  String recordGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'tests': 'Tests',
+      'medicines': 'Medicines',
+      'visits': 'Visits',
+      'stays': 'Stays',
+      'vaccines': 'Vaccines',
+      'wellness': 'Wellness',
+      'papers': 'Papers',
+      'keptInApp': 'Kept in this app',
+      'other': '$group',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'labReports': 'Lab reports',
+      'imaging': 'Imaging reports',
+      'biopsies': 'Biopsy results',
+      'prescriptions': 'Prescriptions',
+      'visitNotes': 'Doctor\'s notes',
+      'dischargeSummaries': 'Discharge summaries',
+      'admissions': 'Intake forms',
+      'surgeries': 'Surgery notes',
+      'vaccinations': 'Vaccination records',
+      'vitals': 'Vitals',
+      'mentalHealth': 'Mental health notes',
+      'therapy': 'Therapy notes',
+      'dentalAndVision': 'Dental and vision',
+      'allergies': 'Allergies',
+      'familyHistory': 'Family history',
+      'insurance': 'Insurance and billing',
+      'emergencyContacts': 'Emergency contacts',
+      'directives': 'Advance directives',
+      'consentForms': 'Consent forms',
+      'selfTracking': 'Personal tracking',
+      'other': '$category',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordCategoryShort(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'labReports': 'Lab',
+      'imaging': 'Imaging',
+      'biopsies': 'Biopsy',
+      'prescriptions': 'Medicines',
+      'visitNotes': 'Notes',
+      'dischargeSummaries': 'Discharge',
+      'admissions': 'Intake',
+      'surgeries': 'Surgery',
+      'vaccinations': 'Vaccines',
+      'vitals': 'Vitals',
+      'mentalHealth': 'Mental health',
+      'therapy': 'Therapy',
+      'dentalAndVision': 'Dental and vision',
+      'allergies': 'Allergies',
+      'familyHistory': 'Family',
+      'insurance': 'Insurance',
+      'emergencyContacts': 'Emergency contacts',
+      'directives': 'Directives',
+      'consentForms': 'Consent',
+      'selfTracking': 'Tracking',
+      'other': '$category',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'onFile': 'On file',
+      'signed': 'Signed',
+      'active': 'Active',
+      'ended': 'Ended',
+      'originalOnly': 'Original only',
+      'other': '$state',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String resultFlag(String flag) {
+    String _temp0 = intl.Intl.selectLogic(flag, {
+      'normal': 'In range',
+      'negative': 'Negative',
+      'benign': 'Benign',
+      'borderline': 'Borderline',
+      'low': 'Low',
+      'high': 'High',
+      'positive': 'Positive',
+      'abnormal': 'Not in range',
+      'critical': 'Critical',
+      'pending': 'Pending',
+      'notReviewed': 'Not reviewed',
+      'other': '$flag',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordResults(String flag, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n borderline results',
+      one: '1 borderline result',
+    );
+    String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n low results', one: '1 low result');
+    String _temp2 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n high results', one: '1 high result');
+    String _temp3 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n positive results',
+      one: '1 positive result',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n results not in range',
+      one: '1 result not in range',
+    );
+    String _temp5 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n critical results',
+      one: '1 critical result',
+    );
+    String _temp6 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n results pending', one: '1 result pending');
+    String _temp7 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n results not reviewed',
+      one: '1 result not reviewed',
+    );
+    String _temp8 = intl.Intl.selectLogic(flag, {
+      'borderline': '$_temp0',
+      'low': '$_temp1',
+      'high': '$_temp2',
+      'positive': '$_temp3',
+      'abnormal': '$_temp4',
+      'critical': '$_temp5',
+      'pending': '$_temp6',
+      'other': '$_temp7',
+    });
+    return '$_temp8';
+  }
+
+  @override
+  String recordsNeedLook(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n need a look', one: '1 needs a look');
+    return '$_temp0';
+  }
+
+  @override
+  String recordNextDue(String date) {
+    return 'Next due $date';
+  }
+
+  @override
+  String recordWasDue(String date) {
+    return 'Was due $date';
   }
 }

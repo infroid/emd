@@ -358,6 +358,336 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get records => 'रिकॉर्ड';
+
+  @override
+  String get recordsAdd => 'रिकॉर्ड जोड़ें';
+
+  @override
+  String get recordsLoading => 'आपके रिकॉर्ड खुल रहे हैं…';
+
+  @override
+  String recordsSearch(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n रिकॉर्ड में खोजें',
+      one: '1 रिकॉर्ड में खोजें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n रिकॉर्ड', one: '1 रिकॉर्ड');
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsBody => 'शरीर';
+
+  @override
+  String get recordsSayBody => 'शरीर, अंगों के हिसाब से रिकॉर्ड';
+
+  @override
+  String get recordsFromAbha => 'ABHA से';
+
+  @override
+  String get recordsLinkAbha => 'ABHA जोड़ें';
+
+  @override
+  String get recordsSayLinkAbha => 'ABHA जोड़ें। इससे दूसरे अस्पतालों के रिकॉर्ड आ जाते हैं';
+
+  @override
+  String get recordsNew => 'नया';
+
+  @override
+  String get recordsAll => 'सब';
+
+  @override
+  String get recordsSayAll => 'सारी गतिविधि';
+
+  @override
+  String get recordsInRange => 'सभी नतीजे सीमा में';
+
+  @override
+  String recordsSharedWith(String doctor) {
+    return '$doctor देख सकते हैं';
+  }
+
+  @override
+  String recordsEnds(String day) {
+    return '$day को बंद';
+  }
+
+  @override
+  String get recordsMore => 'और';
+
+  @override
+  String get recordsCounter => 'काउंटर पर चेक इन करें';
+
+  @override
+  String recordsSynced(String moment) {
+    return 'ABDM, $moment';
+  }
+
+  @override
+  String get recordsSyncing => 'ABDM से अपडेट हो रहा है…';
+
+  @override
+  String get recordsRefresh => 'अपडेट करें';
+
+  @override
+  String get recordsUpToDate => 'सब अपडेट है';
+
+  @override
+  String get recordsAbdmSilent => 'ABDM से जवाब नहीं मिला। आपके रिकॉर्ड यहीं हैं';
+
+  @override
+  String get recordsFacilitySilent => 'एक अस्पताल से जवाब नहीं मिला। बाद में फिर करें';
+
+  @override
+  String get recordsAbhaOff => 'आपका ABHA चालू नहीं है। पहले उसे चालू करें';
+
+  @override
+  String get recordsNone => 'अभी यहाँ कुछ नहीं';
+
+  @override
+  String get recordsNoneWords => 'किसी कागज़ की फ़ोटो लें और यहाँ रखें।';
+
+  @override
+  String get recordsNewest => 'हर एक का सबसे नया';
+
+  @override
+  String get recordsSomeFromAbha => 'इनमें से कुछ ABHA से आए';
+
+  @override
+  String get recordsOnlyHere => 'सिर्फ़ इसी ऐप में रखा है';
+
+  @override
+  String get recordsMenu => 'और';
+
+  @override
+  String get recordsSortAz => 'नाम के क्रम में';
+
+  @override
+  String get recordsSortNew => 'नया सबसे ऊपर';
+
+  @override
+  String get recordsShareAll => 'सब साझा करें';
+
+  @override
+  String recordsNeeds(int n) {
+    return 'पर ध्यान दें';
+  }
+
+  @override
+  String recordsNeedsOfThese(int n, String all) {
+    return 'इन $all में से, ध्यान दें';
+  }
+
+  @override
+  String recordsNeedOf(int n, String all) {
+    return '$all में से $n पर ध्यान दें';
+  }
+
+  @override
+  String get recordsLog => 'रीडिंग लिखें';
+
+  @override
+  String get recordsNoReadings => 'अभी कोई रीडिंग नहीं';
+
+  @override
+  String get recordsNoReadingsWords => 'एक रीडिंग लिखें या कोई मशीन जोड़ें।';
+
+  @override
+  String get recordsThisOne => 'इस पर ध्यान दें';
+
+  @override
+  String get recordsAskDoctor => 'इसका मतलब अपने डॉक्टर से पूछें।';
+
+  @override
+  String get recordsOwn => 'यह आपने खुद जोड़ा है।';
+
+  @override
+  String get recordsBlank => 'खाली';
+
+  @override
+  String get recordsCorrected => 'आपने सुधारा';
+
+  @override
+  String get recordsLeftBlank => 'आपने खाली छोड़ा';
+
+  @override
+  String get recordsNotChecked => 'जाँचा नहीं';
+
+  @override
+  String recordsSayRange(String low, String high) {
+    return 'सीमा $low से $high';
+  }
+
+  @override
+  String recordsSayUpTo(String high) {
+    return 'सीमा $high तक';
+  }
+
+  @override
+  String recordsSayFrom(String low) {
+    return 'सीमा $low से';
+  }
+
+  @override
+  String recordsLabRange(String range) {
+    return 'लैब की सीमा: $range';
+  }
+
+  @override
+  String get recordsDetails => 'विवरण';
+
+  @override
+  String get recordsReviewedBy => 'किसने देखा';
+
+  @override
+  String get recordsReference => 'लैब का नंबर';
+
+  @override
+  String get recordsAlsoOnPaper => 'कागज़ पर यह भी है';
+
+  @override
+  String get recordsPatient => 'मरीज़';
+
+  @override
+  String get recordsNote => 'नोट';
+
+  @override
+  String get recordsShareDoctor => 'डॉक्टर से साझा करें';
+
+  @override
+  String get recordsPdf => 'PDF डाउनलोड करें';
+
+  @override
+  String get recordsSpecialist => 'विशेषज्ञ से बात करें';
+
+  @override
+  String get recordsOriginal => 'पूरा कागज़';
+
+  @override
+  String get recordsNoOriginal => 'इसका कोई कागज़ नहीं रखा है';
+
+  @override
+  String recordsAlert(String alert) {
+    String _temp0 = intl.Intl.selectLogic(alert, {'alert': 'सावधान', 'other': 'ध्यान रखें'});
+    return '$_temp0';
+  }
+
+  @override
+  String recordsShareWhat(String what) {
+    return '$what साझा करें';
+  }
+
+  @override
+  String get recordsShareNothing => 'साझा करने को कुछ नहीं';
+
+  @override
+  String get recordsShareNoDoctor => 'साझा करने के लिए कोई डॉक्टर नहीं';
+
+  @override
+  String get recordsShareNoDoctorWords => 'मुलाकात बुक करें। फिर आपके डॉक्टर यहाँ दिखेंगे।';
+
+  @override
+  String get recordsFindDoctor => 'डॉक्टर खोजें';
+
+  @override
+  String get recordsYou => 'आप';
+
+  @override
+  String recordsSayWay(String doctor, String speciality, String hospital) {
+    return 'आपसे $doctor, $speciality, $hospital तक। वे सिर्फ़ देख सकते हैं, डाउनलोड या बदल नहीं सकते। अभी कुछ साझा नहीं हुआ';
+  }
+
+  @override
+  String recordsKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'मुलाकात का नोट',
+      'diagnosticReport': 'जाँच रिपोर्ट',
+      'prescription': 'पर्चा',
+      'dischargeSummary': 'अस्पताल का कागज़',
+      'immunization': 'टीके का रिकॉर्ड',
+      'invoice': 'बिल',
+      'wellness': 'सेहत का रिकॉर्ड',
+      'other': 'सेहत का कागज़',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordsAnd(String a, String b) {
+    return '$a और $b';
+  }
+
+  @override
+  String recordsShareDay(String kinds, String day) {
+    return '$day का हर $kinds';
+  }
+
+  @override
+  String recordsShareDays(String kinds, String from, String to) {
+    return '$from से $to तक का हर $kinds';
+  }
+
+  @override
+  String get recordsShareUndated => 'जिस पर तारीख नहीं, वह आज का माना जाता है।';
+
+  @override
+  String get recordsShareMind => 'इन दिनों के मन की सेहत के नोट भी इसमें हैं।';
+
+  @override
+  String get recordsShareWith => 'किससे साझा करें';
+
+  @override
+  String get recordsAccessEnds => 'कब बंद होगा';
+
+  @override
+  String recordsLength(String length) {
+    String _temp0 = intl.Intl.selectLogic(length, {'oneDay': '24 घंटे', 'sevenDays': '7 दिन', 'other': '30 दिन'});
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsViewOnly => 'सिर्फ़ देखें';
+
+  @override
+  String get recordsStopAnyTime => 'कभी भी रोकें';
+
+  @override
+  String recordsShareFor(String length) {
+    return '$length के लिए साझा करें';
+  }
+
+  @override
+  String get recordsSharing => 'साझा हो रहा है…';
+
+  @override
+  String get recordsShareWarn => 'जो देख लिया, वह वापस नहीं हो सकता';
+
+  @override
+  String recordsShared(String doctor, String length) {
+    return '$doctor इसे $length देख सकते हैं';
+  }
+
+  @override
+  String get recordsView => 'देखें';
+
+  @override
+  String get recordsShareOffline => 'आप ऑफ़लाइन हैं। कुछ साझा नहीं हुआ';
+
+  @override
+  String get recordsShareUnsure => 'जवाब नहीं आया। फिर दबाएँ, एक ही बार साझा होगा';
+
+  @override
+  String get recordsShareNotVerified => 'इस डॉक्टर की जाँच नहीं हो सकी। कुछ साझा नहीं हुआ';
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'गोलियाँ', one: 'गोली');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'बूँदें', one: 'बूँद');
@@ -664,5 +994,163 @@ class AppWordsHi extends AppWords {
       'other': '$part',
     });
     return '$_temp0';
+  }
+
+  @override
+  String recordGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'tests': 'जाँचें',
+      'medicines': 'दवाएँ',
+      'visits': 'मुलाकातें',
+      'stays': 'भर्ती',
+      'vaccines': 'टीके',
+      'wellness': 'सेहत',
+      'papers': 'कागज़ात',
+      'keptInApp': 'इसी ऐप में',
+      'other': '$group',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'labReports': 'लैब रिपोर्ट',
+      'imaging': 'स्कैन और एक्स-रे',
+      'biopsies': 'बायोप्सी रिपोर्ट',
+      'prescriptions': 'पर्चे',
+      'visitNotes': 'डॉक्टर के नोट',
+      'dischargeSummaries': 'डिस्चार्ज सारांश',
+      'admissions': 'भर्ती के फ़ॉर्म',
+      'surgeries': 'ऑपरेशन के नोट',
+      'vaccinations': 'टीकों का रिकॉर्ड',
+      'vitals': 'वाइटल्स',
+      'mentalHealth': 'मन की सेहत के नोट',
+      'therapy': 'थेरेपी के नोट',
+      'dentalAndVision': 'दाँत और आँखें',
+      'allergies': 'एलर्जी',
+      'familyHistory': 'परिवार की बीमारियाँ',
+      'insurance': 'बीमा और बिल',
+      'emergencyContacts': 'आपात संपर्क',
+      'directives': 'पहले से लिखी इच्छाएँ',
+      'consentForms': 'सहमति फ़ॉर्म',
+      'selfTracking': 'खुद का हिसाब',
+      'other': '$category',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordCategoryShort(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'labReports': 'लैब',
+      'imaging': 'स्कैन',
+      'biopsies': 'बायोप्सी',
+      'prescriptions': 'दवाएँ',
+      'visitNotes': 'नोट',
+      'dischargeSummaries': 'डिस्चार्ज',
+      'admissions': 'भर्ती',
+      'surgeries': 'ऑपरेशन',
+      'vaccinations': 'टीके',
+      'vitals': 'वाइटल्स',
+      'mentalHealth': 'मन की सेहत',
+      'therapy': 'थेरेपी',
+      'dentalAndVision': 'दाँत और आँखें',
+      'allergies': 'एलर्जी',
+      'familyHistory': 'परिवार',
+      'insurance': 'बीमा',
+      'emergencyContacts': 'आपात संपर्क',
+      'directives': 'इच्छाएँ',
+      'consentForms': 'सहमति',
+      'selfTracking': 'हिसाब',
+      'other': '$category',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'onFile': 'दर्ज है',
+      'signed': 'हस्ताक्षर है',
+      'active': 'जारी है',
+      'ended': 'खत्म हुआ',
+      'originalOnly': 'सिर्फ़ मूल कागज़',
+      'other': '$state',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String resultFlag(String flag) {
+    String _temp0 = intl.Intl.selectLogic(flag, {
+      'normal': 'सीमा में',
+      'negative': 'नेगेटिव',
+      'benign': 'बिनाइन',
+      'borderline': 'बॉर्डरलाइन',
+      'low': 'कम',
+      'high': 'ज़्यादा',
+      'positive': 'पॉज़िटिव',
+      'abnormal': 'सीमा से बाहर',
+      'critical': 'गंभीर',
+      'pending': 'रिपोर्ट बाकी',
+      'notReviewed': 'डॉक्टर ने नहीं देखा',
+      'other': '$flag',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordResults(String flag, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n नतीजे बॉर्डरलाइन',
+      one: '1 नतीजा बॉर्डरलाइन',
+    );
+    String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n नतीजे कम', one: '1 नतीजा कम');
+    String _temp2 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n नतीजे ज़्यादा', one: '1 नतीजा ज़्यादा');
+    String _temp3 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n नतीजे पॉज़िटिव', one: '1 नतीजा पॉज़िटिव');
+    String _temp4 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n नतीजे सीमा से बाहर',
+      one: '1 नतीजा सीमा से बाहर',
+    );
+    String _temp5 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n नतीजे गंभीर', one: '1 नतीजा गंभीर');
+    String _temp6 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n नतीजे बाकी', one: '1 नतीजा बाकी');
+    String _temp7 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n नतीजे डॉक्टर ने नहीं देखे',
+      one: '1 नतीजा डॉक्टर ने नहीं देखा',
+    );
+    String _temp8 = intl.Intl.selectLogic(flag, {
+      'borderline': '$_temp0',
+      'low': '$_temp1',
+      'high': '$_temp2',
+      'positive': '$_temp3',
+      'abnormal': '$_temp4',
+      'critical': '$_temp5',
+      'pending': '$_temp6',
+      'other': '$_temp7',
+    });
+    return '$_temp8';
+  }
+
+  @override
+  String recordsNeedLook(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n पर ध्यान दें', one: '1 पर ध्यान दें');
+    return '$_temp0';
+  }
+
+  @override
+  String recordNextDue(String date) {
+    return 'अगला $date को';
+  }
+
+  @override
+  String recordWasDue(String date) {
+    return '$date को होना था';
   }
 }

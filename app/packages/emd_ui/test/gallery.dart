@@ -302,6 +302,7 @@ class _Charts extends StatelessWidget {
             unit: 'mg/dL',
             range: EmdRange(value: 52, min: 20, max: 100, lo: 40, hi: 90, label: 'In range'),
           ),
+          EmdLab(name: 'Nitrite', value: 'Positive', flag: 'Positive', note: 'Corrected by you', tone: Tone.warn),
         ],
       ),
       Gap.group(),
@@ -494,6 +495,7 @@ class _RingsPage extends StatelessWidget {
             news: true,
             onPressed: _nothing,
           ),
+          EmdRow('Sugar test', sub: 'Pending', lead: EmdLeaf.icon(EmdIcons.hourglassSplit), onPressed: _nothing),
           EmdRow(
             'Cholesterol',
             obj: Obj.lab,

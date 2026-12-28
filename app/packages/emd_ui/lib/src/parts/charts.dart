@@ -405,18 +405,25 @@ class EmdLab extends StatelessWidget {
     required this.name,
     required this.value,
     this.unit,
-    required this.range,
+    this.range,
+    this.flag,
     this.note,
     this.tone = Tone.muted,
   });
   final String name, value;
-  final String? unit, note;
-  final EmdRange range;
+
+  /// [flag] is the lab's own word for the value, under its name. [note] is a line under the groove.
+  final String? unit, flag, note;
+
+  /// Left out for a value that is no number or has no range on the paper.
+  final EmdRange? range;
+
+  /// The colour of the flag and its value, or without a flag that of the note.
   final Tone tone;
 
   @override
   Widget build(BuildContext context) {
-    final c = context.c;
+    final c = context.c, flag = this.flag, flagged = flag != null && tone != Tone.muted;
     return MergeSemantics(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 18),
@@ -430,7 +437,13 @@ class EmdLab extends StatelessWidget {
               spacing: 16,
               children: [
                 Expanded(
-                  child: Text(name, style: EmdType.text.semi.copyWith(color: c.fg)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name, style: EmdType.text.semi.copyWith(color: c.fg)),
+                      if (flag != null) Text(flag, style: EmdType.small.copyWith(color: tone.of(c))),
+                    ],
+                  ),
                 ),
                 Text.rich(
                   TextSpan(
@@ -443,12 +456,13 @@ class EmdLab extends StatelessWidget {
                         ),
                     ],
                   ),
-                  style: EmdType.text.strong.digits.copyWith(color: c.fg),
+                  style: EmdType.text.strong.digits.copyWith(color: flagged ? tone.of(c) : c.fg),
                 ),
               ],
             ),
-            range,
-            if (note != null) Text(note!, style: EmdType.small.copyWith(color: tone.of(c))),
+            ?range,
+            if (note != null)
+              Text(note!, style: EmdType.small.copyWith(color: (flag == null ? tone : Tone.muted).of(c))),
           ],
         ),
       ),
