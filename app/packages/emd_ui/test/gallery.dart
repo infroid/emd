@@ -587,7 +587,7 @@ class _RingsPage extends StatelessWidget {
             sub: 'Lipid panel',
             lead: EmdAvatar('LH'),
             end: EmdObject(Obj.lab, size: 32),
-            arrow: true,
+            opens: true,
             onPressed: _nothing,
           ),
           EmdRow(

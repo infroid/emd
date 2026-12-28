@@ -63,7 +63,7 @@ class _Viewer extends StatelessWidget {
       sub: opened.reported ? w.privacyLogReported(saw) : saw,
       subTone: opened.emergency ? Tone.warn : Tone.muted,
       end: kinds.length == 1 ? EmdObject(kindObj(kinds.single), size: 32) : null,
-      arrow: true,
+      opens: true,
       onPressed: () => showAccess(context, opened),
     );
   }
