@@ -227,6 +227,1152 @@ abstract class AppWords {
   /// **'{id, select, dxToday{Today} dxInbox{Follow-ups} dxPatients{Patients} dxRound{Round} owDay{Clinic} owApprove{Yes or no} owStaff{People} owClinic{Clinic} fdToday{Queue} fdWeek{Bookings} fdCalls{Calls} fdClose{Day end} nuWard{Ward} nuRound{Medicines} nuTheatre{Theatre} nuHandover{Handover} nuQueue{Queue} nuAsk{Supplies} lbSamples{Samples} lbRound{Collect} lbMachines{Machines} lbVerify{To sign} lbScans{Scans} lbFormF{Register} pmQueue{Counter} pmRefills{Refills} pmStock{Stock} pmRegister{Registers} blBills{Bills} blStays{Stays} blClaims{Claims} blDay{Day end} skStock{Stock} skOrders{Orders} skAsks{Requests} mgHome{Today} mgBeds{Beds} mgDuty{Duty} mgMachines{Machines} chBoard{Branches} chRules{Rules} chItems{Items} emHome{Inbox} emClinics{Clinics} stMe{Me} other{}}'**
   String tab(String id);
 
+  /// No description provided for @billingBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get billingBills;
+
+  /// No description provided for @billingBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {no}'**
+  String billingBill(Object no);
+
+  /// No description provided for @billingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'taken today'**
+  String get billingIn;
+
+  /// No description provided for @billingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'still due'**
+  String get billingDue;
+
+  /// No description provided for @billingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills yet'**
+  String get billingNone;
+
+  /// No description provided for @billingAllPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody has paid'**
+  String get billingAllPaid;
+
+  /// No description provided for @billingPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billingPaid;
+
+  /// No description provided for @billingStillDue.
+  ///
+  /// In en, this message translates to:
+  /// **'still due'**
+  String get billingStillDue;
+
+  /// No description provided for @billingTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get billingTotal;
+
+  /// No description provided for @billingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount, {n}%'**
+  String billingOff(Object n);
+
+  /// No description provided for @billingDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get billingDiscount;
+
+  /// No description provided for @billingNoDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get billingNoDiscount;
+
+  /// No description provided for @billingOwnerYes.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner says yes first'**
+  String get billingOwnerYes;
+
+  /// No description provided for @billingOwnerAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner has the question'**
+  String get billingOwnerAsked;
+
+  /// No description provided for @billingWay.
+  ///
+  /// In en, this message translates to:
+  /// **'{way, select, upi{UPI} cash{Cash} card{Card} other{}}'**
+  String billingWay(String way);
+
+  /// No description provided for @billingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Give money back'**
+  String get billingBack;
+
+  /// No description provided for @billingBackSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Give {sum} back?'**
+  String billingBackSure(Object sum);
+
+  /// No description provided for @billingBackWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'A second person says yes first.'**
+  String get billingBackWhat;
+
+  /// No description provided for @billingBackWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for a second yes'**
+  String get billingBackWaits;
+
+  /// No description provided for @billingReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the receipt'**
+  String get billingReceipt;
+
+  /// No description provided for @billingTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {sum}'**
+  String billingTake(Object sum);
+
+  /// No description provided for @billingTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has paid'**
+  String billingTaken(Object name);
+
+  /// No description provided for @billingHave.
+  ///
+  /// In en, this message translates to:
+  /// **'I have {sum}'**
+  String billingHave(Object sum);
+
+  /// No description provided for @billingPretend.
+  ///
+  /// In en, this message translates to:
+  /// **'Pretend it is paid'**
+  String get billingPretend;
+
+  /// No description provided for @billingHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get billingHow;
+
+  /// No description provided for @billingUpiQr.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI code for {sum}'**
+  String billingUpiQr(Object sum);
+
+  /// No description provided for @billingGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get billingGiven;
+
+  /// No description provided for @billingChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Give back'**
+  String get billingChange;
+
+  /// No description provided for @billingWayWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'{way, select, upi{Turns to paid when the bank confirms.} cash{Count it first, then press.} card{Use the card machine.} other{}}'**
+  String billingWayWhat(String way);
+
+  /// No description provided for @billingStays.
+  ///
+  /// In en, this message translates to:
+  /// **'On the ward'**
+  String get billingStays;
+
+  /// No description provided for @billingStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed {bed}'**
+  String billingStay(Object bed);
+
+  /// No description provided for @billingNoStays.
+  ///
+  /// In en, this message translates to:
+  /// **'No one is on a ward'**
+  String get billingNoStays;
+
+  /// No description provided for @billingBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed'**
+  String get billingBed;
+
+  /// No description provided for @billingWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get billingWho;
+
+  /// No description provided for @billingPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Who pays'**
+  String get billingPayer;
+
+  /// No description provided for @billingFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get billingFamily;
+
+  /// No description provided for @billingSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'So far'**
+  String get billingSoFar;
+
+  /// No description provided for @billingUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get billingUsed;
+
+  /// No description provided for @billingUsedSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% used'**
+  String billingUsedSay(Object n);
+
+  /// No description provided for @billingPaidAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'{sum} paid ahead'**
+  String billingPaidAhead(Object sum);
+
+  /// No description provided for @billingApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'{payer} approved {sum}'**
+  String billingApproved(Object payer, Object sum);
+
+  /// No description provided for @billingPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, room{Room} theatre{Theatre} implant{Implant} medicines{Medicines} tests{Tests} other{}}'**
+  String billingPart(String part);
+
+  /// No description provided for @billingAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked, waiting'**
+  String get billingAsked;
+
+  /// No description provided for @billingAskMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the insurer for more'**
+  String get billingAskMore;
+
+  /// No description provided for @billingAskAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the family for an advance'**
+  String get billingAskAhead;
+
+  /// No description provided for @billingClaims.
+  ///
+  /// In en, this message translates to:
+  /// **'Claims'**
+  String get billingClaims;
+
+  /// No description provided for @billingClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get billingClaim;
+
+  /// No description provided for @billingNoClaims.
+  ///
+  /// In en, this message translates to:
+  /// **'No claims here'**
+  String get billingNoClaims;
+
+  /// No description provided for @billingShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get billingShow;
+
+  /// No description provided for @billingMine.
+  ///
+  /// In en, this message translates to:
+  /// **'We act {n}'**
+  String billingMine(Object n);
+
+  /// No description provided for @billingTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'They act {n}'**
+  String billingTheirs(Object n);
+
+  /// No description provided for @billingSum.
+  ///
+  /// In en, this message translates to:
+  /// **'Sum'**
+  String get billingSum;
+
+  /// No description provided for @billingSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Way'**
+  String get billingSteps;
+
+  /// No description provided for @billingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get billingNext;
+
+  /// No description provided for @billingStage.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage, select, asked{Approval asked} approved{Approved, on the ward} papers{Papers} sent{Sent, money due} paid{Paid} other{}}'**
+  String billingStage(String stage);
+
+  /// No description provided for @billingAnswerIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer within {n} min'**
+  String billingAnswerIn(Object n);
+
+  /// No description provided for @billingPaperMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'1 paper is missing'**
+  String get billingPaperMissing;
+
+  /// No description provided for @billingCut.
+  ///
+  /// In en, this message translates to:
+  /// **'They took off {sum}'**
+  String billingCut(Object sum);
+
+  /// No description provided for @billingCutWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept it, or argue with papers.'**
+  String get billingCutWhat;
+
+  /// No description provided for @billingUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply due {when}'**
+  String billingUntil(Object when);
+
+  /// No description provided for @billingTheyAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'The insurer asks'**
+  String get billingTheyAsk;
+
+  /// No description provided for @billingWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has it'**
+  String billingWith(Object name);
+
+  /// No description provided for @billingPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'{paper, select, summary{Discharge summary} finalBill{Final bill} reports{Lab reports} theatre{Theatre notes} letter{Approval letter} consent{Patient consent} sticker{Implant sticker} other{}}'**
+  String billingPaper(String paper);
+
+  /// No description provided for @billingAskDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the doctor'**
+  String get billingAskDoctor;
+
+  /// No description provided for @billingAskPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name}'**
+  String billingAskPerson(Object name);
+
+  /// No description provided for @billingSendClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the claim'**
+  String get billingSendClaim;
+
+  /// No description provided for @billingArgue.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for it back'**
+  String get billingArgue;
+
+  /// No description provided for @billingDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day close'**
+  String get billingDay;
+
+  /// No description provided for @billingDayClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The day is closed'**
+  String get billingDayClosed;
+
+  /// No description provided for @billingDayWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner has the numbers.'**
+  String get billingDayWhat;
+
+  /// No description provided for @billingCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get billingCollected;
+
+  /// No description provided for @billingToClear.
+  ///
+  /// In en, this message translates to:
+  /// **'To clear'**
+  String get billingToClear;
+
+  /// No description provided for @billingDrawer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in the drawer'**
+  String get billingDrawer;
+
+  /// No description provided for @billingCountFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Count it'**
+  String get billingCountFirst;
+
+  /// No description provided for @billingRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get billingRight;
+
+  /// No description provided for @billingList.
+  ///
+  /// In en, this message translates to:
+  /// **'The list says {sum}'**
+  String billingList(Object sum);
+
+  /// No description provided for @billingGap.
+  ///
+  /// In en, this message translates to:
+  /// **'{sum} {way, select, more{too much} less{short} other{}}'**
+  String billingGap(Object sum, String way);
+
+  /// No description provided for @billingWhyGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get billingWhyGap;
+
+  /// No description provided for @billingGapReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, change{Wrong change} expense{Tea or supplies} unknown{Not known} other{}}'**
+  String billingGapReason(String why);
+
+  /// No description provided for @billingLoose.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI {sum}'**
+  String billingLoose(Object sum);
+
+  /// No description provided for @billingNoBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Belongs to no bill'**
+  String get billingNoBill;
+
+  /// No description provided for @billingLooseWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'10:42 AM, the name ends in Rao'**
+  String get billingLooseWhat;
+
+  /// No description provided for @billingLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link them'**
+  String get billingLink;
+
+  /// No description provided for @billingCloseDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the day'**
+  String get billingCloseDay;
+
+  /// No description provided for @billingItIs.
+  ///
+  /// In en, this message translates to:
+  /// **'It is {sum}'**
+  String billingItIs(Object sum);
+
+  /// No description provided for @chainNoNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts only, no names'**
+  String get chainNoNames;
+
+  /// No description provided for @chainNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New branch'**
+  String get chainNew;
+
+  /// No description provided for @chainMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Between branches'**
+  String get chainMoves;
+
+  /// No description provided for @chainNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No branches yet'**
+  String get chainNone;
+
+  /// No description provided for @chainVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'visits yesterday'**
+  String get chainVisits;
+
+  /// No description provided for @chainBranches.
+  ///
+  /// In en, this message translates to:
+  /// **'branches'**
+  String get chainBranches;
+
+  /// No description provided for @chainNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'needs a call'**
+  String get chainNeeds;
+
+  /// No description provided for @chainBranch.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch'**
+  String get chainBranch;
+
+  /// No description provided for @chainVisitsHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get chainVisitsHead;
+
+  /// No description provided for @chainBeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Beds'**
+  String get chainBeds;
+
+  /// No description provided for @chainCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get chainCollected;
+
+  /// No description provided for @chainFortnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 14 days'**
+  String get chainFortnight;
+
+  /// No description provided for @chainAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'The manager was asked'**
+  String get chainAsked;
+
+  /// No description provided for @chainCollects.
+  ///
+  /// In en, this message translates to:
+  /// **'Collects only {n}%'**
+  String chainCollects(Object n);
+
+  /// No description provided for @chainVisitsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} visits'**
+  String chainVisitsOf(Object n);
+
+  /// No description provided for @chainLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The group wants {n}%'**
+  String chainLimit(Object n);
+
+  /// No description provided for @chainOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Must-haves at zero'**
+  String get chainOut;
+
+  /// No description provided for @chainOwnRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Own rules'**
+  String get chainOwnRules;
+
+  /// No description provided for @chainAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the manager'**
+  String get chainAsk;
+
+  /// No description provided for @chainRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get chainRules;
+
+  /// No description provided for @chainNoRules.
+  ///
+  /// In en, this message translates to:
+  /// **'No rules yet'**
+  String get chainNoRules;
+
+  /// No description provided for @chainRuleHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get chainRuleHead;
+
+  /// No description provided for @chainRule.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule, select, discount{Discount at the desk} refund{Refund needs} fee{Consultation fee} revisit{Fee stays valid} advance{Advance for a bed} dues{Reminder for dues} drawer{Cash in a drawer} other{}}'**
+  String chainRule(String rule);
+
+  /// No description provided for @chainMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get chainMode;
+
+  /// No description provided for @chainModeName.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode, select, locked{Locked} usual{Usual} open{Open} other{}}'**
+  String chainModeName(String mode);
+
+  /// No description provided for @chainModeWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode, select, locked{Every branch copies it} usual{A branch may change it} open{Each branch sets its own} other{}}'**
+  String chainModeWhat(String mode);
+
+  /// No description provided for @chainGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get chainGroup;
+
+  /// No description provided for @chainSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'waits for a second yes'**
+  String get chainSecond;
+
+  /// No description provided for @chainOther.
+  ///
+  /// In en, this message translates to:
+  /// **'{branch} has its own'**
+  String chainOther(Object branch);
+
+  /// No description provided for @chainDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days'**
+  String chainDays(Object n);
+
+  /// No description provided for @chainPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 person} other{{n} people}}'**
+  String chainPeople(num n);
+
+  /// No description provided for @chainPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'It would have touched {n} bills last month.'**
+  String chainPreview(Object n);
+
+  /// No description provided for @chainChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it'**
+  String get chainChange;
+
+  /// No description provided for @chainItems.
+  ///
+  /// In en, this message translates to:
+  /// **'One list'**
+  String get chainItems;
+
+  /// No description provided for @chainJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined'**
+  String get chainJoined;
+
+  /// No description provided for @chainKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept apart'**
+  String get chainKept;
+
+  /// No description provided for @chainAllJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Every thing has one name'**
+  String get chainAllJoined;
+
+  /// No description provided for @chainSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this the same?'**
+  String get chainSame;
+
+  /// No description provided for @chainOurs.
+  ///
+  /// In en, this message translates to:
+  /// **'In our list'**
+  String get chainOurs;
+
+  /// No description provided for @chainYesSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, the same'**
+  String get chainYesSame;
+
+  /// No description provided for @chainNotSame.
+  ///
+  /// In en, this message translates to:
+  /// **'No, keep both'**
+  String get chainNotSame;
+
+  /// No description provided for @chainThen.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Done} other{{n} more}}'**
+  String chainThen(num n);
+
+  /// No description provided for @chainNoNew.
+  ///
+  /// In en, this message translates to:
+  /// **'No branch opens soon'**
+  String get chainNoNew;
+
+  /// No description provided for @chainOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {n}'**
+  String chainOf(Object n);
+
+  /// No description provided for @chainDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all} steps done'**
+  String chainDone(Object n, Object all);
+
+  /// No description provided for @chainOpensIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens in {n} days'**
+  String chainOpensIn(Object n);
+
+  /// No description provided for @chainCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} copied from Nashik'**
+  String chainCopied(Object n);
+
+  /// No description provided for @chainCanOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'It can open'**
+  String get chainCanOpen;
+
+  /// No description provided for @chainStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{step, select, gst{GST number} agreement{Data agreement} licence{Clinic registration} doctors{Doctors checked} page{Web page} practice{Practice run} stock{Opening stock} printer{Label printer} tv{Waiting-room screen} other{}}'**
+  String chainStep(String step);
+
+  /// No description provided for @chainReminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminded'**
+  String get chainReminded;
+
+  /// No description provided for @chainMust.
+  ///
+  /// In en, this message translates to:
+  /// **'Must'**
+  String get chainMust;
+
+  /// No description provided for @chainRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind {n} people'**
+  String chainRemind(Object n);
+
+  /// No description provided for @chainNoMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody moves today'**
+  String get chainNoMoves;
+
+  /// No description provided for @chainMoveStage.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage, select, asked{A bed is asked} bed{The bed is kept} way{On the way} there{Arrived} other{}}'**
+  String chainMoveStage(String stage);
+
+  /// No description provided for @chainWay.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String chainWay(Object from, Object to);
+
+  /// No description provided for @chainMoveNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'{needs, select, icu{ICU bed} theatre{operation} near{nearer to home} other{}}'**
+  String chainMoveNeeds(String needs);
+
+  /// No description provided for @chainTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left'**
+  String get chainTimeLeft;
+
+  /// No description provided for @chainKeepBed.
+  ///
+  /// In en, this message translates to:
+  /// **'{branch} keeps a bed'**
+  String chainKeepBed(Object branch);
+
+  /// No description provided for @chainAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Also'**
+  String get chainAlso;
+
+  /// No description provided for @consoleChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors to check'**
+  String get consoleChecks;
+
+  /// No description provided for @consoleStaffOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'EMD staff only'**
+  String get consoleStaffOnly;
+
+  /// No description provided for @consoleNoChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctor is waiting'**
+  String get consoleNoChecks;
+
+  /// No description provided for @consoleHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'How we run'**
+  String get consoleHealth;
+
+  /// No description provided for @consoleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages failed'**
+  String get consoleFailed;
+
+  /// No description provided for @consoleOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {n}'**
+  String consoleOf(Object n);
+
+  /// No description provided for @consoleOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Records open now'**
+  String get consoleOpenNow;
+
+  /// No description provided for @consoleSays.
+  ///
+  /// In en, this message translates to:
+  /// **'{says, select, same{Same name in the register} initials{Only initials fit} missing{Not in the register} other{}}'**
+  String consoleSays(String says);
+
+  /// No description provided for @consoleState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, allowed{May sign now} asked{Asked again} called{To be called} open{} other{}}'**
+  String consoleState(String state);
+
+  /// No description provided for @consoleMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String consoleMin(Object n);
+
+  /// No description provided for @consoleCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a doctor'**
+  String get consoleCheck;
+
+  /// No description provided for @consoleTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed by the doctor'**
+  String get consoleTyped;
+
+  /// No description provided for @consoleRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'In the register'**
+  String get consoleRegister;
+
+  /// No description provided for @consoleOpenRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the register'**
+  String get consoleOpenRegister;
+
+  /// No description provided for @consoleOpensInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'It opens in the browser'**
+  String get consoleOpensInBrowser;
+
+  /// No description provided for @consoleAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow signing'**
+  String get consoleAllow;
+
+  /// No description provided for @consoleCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get consoleCall;
+
+  /// No description provided for @consoleAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for the number again'**
+  String get consoleAskAgain;
+
+  /// No description provided for @consoleClinics.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinics'**
+  String get consoleClinics;
+
+  /// No description provided for @consoleClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinic'**
+  String get consoleClinic;
+
+  /// No description provided for @consoleNoClinics.
+  ///
+  /// In en, this message translates to:
+  /// **'No clinics yet'**
+  String get consoleNoClinics;
+
+  /// No description provided for @consoleFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinic or ticket'**
+  String get consoleFind;
+
+  /// No description provided for @consoleCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get consoleCity;
+
+  /// No description provided for @consoleDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors'**
+  String get consoleDoctors;
+
+  /// No description provided for @consoleStateHead.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get consoleStateHead;
+
+  /// No description provided for @consoleTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'They asked'**
+  String get consoleTicket;
+
+  /// No description provided for @consoleClinicState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, active{Active} trial{Trial} late{Payment late} other{}}'**
+  String consoleClinicState(String state);
+
+  /// No description provided for @consoleTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Trial, {n} days left'**
+  String consoleTrial(Object n);
+
+  /// No description provided for @consoleDoctorsWord.
+  ///
+  /// In en, this message translates to:
+  /// **'doctors'**
+  String get consoleDoctorsWord;
+
+  /// No description provided for @consoleVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'visits a week'**
+  String get consoleVisits;
+
+  /// No description provided for @consoleSetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'set up'**
+  String get consoleSetUp;
+
+  /// No description provided for @consoleTicketNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket {no}'**
+  String consoleTicketNo(Object no);
+
+  /// No description provided for @consoleLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to see one record'**
+  String get consoleLook;
+
+  /// No description provided for @consoleWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to the clinic'**
+  String get consoleWrite;
+
+  /// No description provided for @consoleWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat opens here'**
+  String get consoleWritten;
+
+  /// No description provided for @consoleOneRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'One record'**
+  String get consoleOneRecord;
+
+  /// No description provided for @consoleWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why?'**
+  String get consoleWhy;
+
+  /// No description provided for @consoleReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, pdf{A wrong PDF} missing{Something is missing} wrong{It is the wrong person} other{}}'**
+  String consoleReason(String why);
+
+  /// No description provided for @consoleChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get consoleChoose;
+
+  /// No description provided for @consoleOnlyOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One prescription, to read only'**
+  String get consoleOnlyOne;
+
+  /// No description provided for @consoleHalfHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuts after 30 minutes'**
+  String get consoleHalfHour;
+
+  /// No description provided for @consoleInLog.
+  ///
+  /// In en, this message translates to:
+  /// **'The patient sees it in the log'**
+  String get consoleInLog;
+
+  /// No description provided for @consoleGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'{step, select, reason{Ask the owner first} waiting{Waiting for the owner} open{Open, to read only} shut{It is shut} other{}}'**
+  String consoleGlass(String step);
+
+  /// No description provided for @consoleShutsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuts in'**
+  String get consoleShutsIn;
+
+  /// No description provided for @consoleAskOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the owner'**
+  String get consoleAskOwner;
+
+  /// No description provided for @consolePretendYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Pretend they said yes'**
+  String get consolePretendYes;
+
+  /// No description provided for @consoleShut.
+  ///
+  /// In en, this message translates to:
+  /// **'Shut it now'**
+  String get consoleShut;
+
   /// No description provided for @consultVisit.
   ///
   /// In en, this message translates to:
@@ -3064,6 +4210,438 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'For bright light'**
   String get entryEdgesWhy;
+
+  /// No description provided for @hospitalLeaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving today'**
+  String get hospitalLeaving;
+
+  /// No description provided for @hospitalTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre'**
+  String get hospitalTheatre;
+
+  /// No description provided for @hospitalWaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Waste round'**
+  String get hospitalWaste;
+
+  /// No description provided for @hospitalNoWards.
+  ///
+  /// In en, this message translates to:
+  /// **'No wards yet'**
+  String get hospitalNoWards;
+
+  /// No description provided for @hospitalFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get hospitalFull;
+
+  /// No description provided for @hospitalFree.
+  ///
+  /// In en, this message translates to:
+  /// **'free now'**
+  String get hospitalFree;
+
+  /// No description provided for @hospitalLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'leave today'**
+  String get hospitalLeave;
+
+  /// No description provided for @hospitalBedsWord.
+  ///
+  /// In en, this message translates to:
+  /// **'beds'**
+  String get hospitalBedsWord;
+
+  /// No description provided for @hospitalWard.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward'**
+  String get hospitalWard;
+
+  /// No description provided for @hospitalBeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Beds'**
+  String get hospitalBeds;
+
+  /// No description provided for @hospitalFreeHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get hospitalFreeHead;
+
+  /// No description provided for @hospitalWardSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{ward}, {taken} taken, {free} free'**
+  String hospitalWardSay(Object ward, Object taken, Object free);
+
+  /// No description provided for @hospitalNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a person'**
+  String get hospitalNeeds;
+
+  /// No description provided for @hospitalNoNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waits'**
+  String get hospitalNoNeeds;
+
+  /// No description provided for @hospitalNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, bed{{about} needs a bed} clean{Bed {about} is not clean} insurer{{about} waits for the insurer} nurse{{about}, 1 nurse short tonight} machine{{about} is overdue} order{Order of {about}} other{}}'**
+  String hospitalNeed(String kind, Object about);
+
+  /// No description provided for @hospitalMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String hospitalMin(Object n);
+
+  /// No description provided for @hospitalCleanerCalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning is on its way'**
+  String get hospitalCleanerCalled;
+
+  /// No description provided for @hospitalOrderOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Order for {sum}?'**
+  String hospitalOrderOf(Object sum);
+
+  /// No description provided for @hospitalOrderWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The store asks. It is over ₹25,000.'**
+  String get hospitalOrderWhat;
+
+  /// No description provided for @hospitalYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, order it'**
+  String get hospitalYes;
+
+  /// No description provided for @hospitalNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get hospitalNo;
+
+  /// No description provided for @hospitalOrderYes.
+  ///
+  /// In en, this message translates to:
+  /// **'The store can order'**
+  String get hospitalOrderYes;
+
+  /// No description provided for @hospitalOrderNo.
+  ///
+  /// In en, this message translates to:
+  /// **'The store knows'**
+  String get hospitalOrderNo;
+
+  /// No description provided for @hospitalBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed {no}'**
+  String hospitalBed(Object no);
+
+  /// No description provided for @hospitalBedGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gets bed {no}'**
+  String hospitalBedGiven(Object name, Object no);
+
+  /// No description provided for @hospitalIsClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed {no} is free'**
+  String hospitalIsClean(Object no);
+
+  /// No description provided for @hospitalGiveBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it to {name}'**
+  String hospitalGiveBed(Object name);
+
+  /// No description provided for @hospitalItIsClean.
+  ///
+  /// In en, this message translates to:
+  /// **'It is clean'**
+  String get hospitalItIsClean;
+
+  /// No description provided for @hospitalWantsBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a bed with oxygen'**
+  String get hospitalWantsBed;
+
+  /// No description provided for @hospitalBedFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed {no} can be cleaned'**
+  String hospitalBedFree(Object no);
+
+  /// No description provided for @hospitalNoLeavers.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody leaves today'**
+  String get hospitalNoLeavers;
+
+  /// No description provided for @hospitalToldFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Told \"home today\", {span} ago'**
+  String hospitalToldFor(Object span);
+
+  /// No description provided for @hospitalHold.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, summary{Summary} bill{Bill} medicines{Medicines} other{}}'**
+  String hospitalHold(String kind);
+
+  /// No description provided for @hospitalReminded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminded'**
+  String get hospitalReminded;
+
+  /// No description provided for @hospitalGone.
+  ///
+  /// In en, this message translates to:
+  /// **'They have left'**
+  String get hospitalGone;
+
+  /// No description provided for @hospitalHoldsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 thing} other{{n} things}} left'**
+  String hospitalHoldsLeft(num n);
+
+  /// No description provided for @hospitalAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Also leaving'**
+  String get hospitalAlso;
+
+  /// No description provided for @hospitalReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to leave'**
+  String get hospitalReady;
+
+  /// No description provided for @hospitalNoTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'No operations today'**
+  String get hospitalNoTheatre;
+
+  /// No description provided for @hospitalRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room {n}'**
+  String hospitalRoom(Object n);
+
+  /// No description provided for @hospitalStage.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage, select, ward{On the ward} theatre{In theatre} recovery{Waking up} back{Back on the ward} other{}}'**
+  String hospitalStage(String stage);
+
+  /// No description provided for @hospitalOps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 operation} other{{n} operations}}'**
+  String hospitalOps(num n);
+
+  /// No description provided for @hospitalDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'On duty'**
+  String get hospitalDuty;
+
+  /// No description provided for @hospitalShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift'**
+  String get hospitalShift;
+
+  /// No description provided for @hospitalShiftName.
+  ///
+  /// In en, this message translates to:
+  /// **'{shift, select, morning{Morning} evening{Evening} night{Night} other{}}'**
+  String hospitalShiftName(String shift);
+
+  /// No description provided for @hospitalAllHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody is here'**
+  String get hospitalAllHere;
+
+  /// No description provided for @hospitalShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{ward} tonight, 1 short'**
+  String hospitalShort(Object ward);
+
+  /// No description provided for @hospitalAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked'**
+  String get hospitalAsked;
+
+  /// No description provided for @hospitalRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Trained and rested'**
+  String get hospitalRested;
+
+  /// No description provided for @hospitalFirstYes.
+  ///
+  /// In en, this message translates to:
+  /// **'The first yes gets it'**
+  String get hospitalFirstYes;
+
+  /// No description provided for @hospitalAskAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask all {n}'**
+  String hospitalAskAll(Object n);
+
+  /// No description provided for @hospitalHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{here} of {need} here'**
+  String hospitalHere(Object here, Object need);
+
+  /// No description provided for @hospitalMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'Machines'**
+  String get hospitalMachines;
+
+  /// No description provided for @hospitalMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine'**
+  String get hospitalMachine;
+
+  /// No description provided for @hospitalNoMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'No machines yet'**
+  String get hospitalNoMachines;
+
+  /// No description provided for @hospitalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get hospitalDays;
+
+  /// No description provided for @hospitalMachineWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, pressure{Pressure test} calibration{Calibration} contract{Yearly contract} broken{Repair} daily{Yearly check} other{}}'**
+  String hospitalMachineWhy(String why);
+
+  /// No description provided for @hospitalMachineState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, stopped{Do not use} repair{In repair} ready{Ready} other{}}'**
+  String hospitalMachineState(String state);
+
+  /// No description provided for @hospitalLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days late'**
+  String hospitalLate(Object n);
+
+  /// No description provided for @hospitalIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Today} other{in {n} days}}'**
+  String hospitalIn(num n);
+
+  /// No description provided for @hospitalEngineer.
+  ///
+  /// In en, this message translates to:
+  /// **'Engineer'**
+  String get hospitalEngineer;
+
+  /// No description provided for @hospitalNotBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not booked'**
+  String get hospitalNotBooked;
+
+  /// No description provided for @hospitalOutOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not use'**
+  String get hospitalOutOfUse;
+
+  /// No description provided for @hospitalOutOfUseWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Every ward sees it'**
+  String get hospitalOutOfUseWhat;
+
+  /// No description provided for @hospitalBookEngineer.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an engineer'**
+  String get hospitalBookEngineer;
+
+  /// No description provided for @hospitalWasteDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The round is saved'**
+  String get hospitalWasteDone;
+
+  /// No description provided for @hospitalKilos.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} kg went out'**
+  String hospitalKilos(Object n);
+
+  /// No description provided for @hospitalKiloWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Kilograms'**
+  String get hospitalKiloWord;
+
+  /// No description provided for @hospitalSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Slip of the van'**
+  String get hospitalSlip;
+
+  /// No description provided for @hospitalTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a picture'**
+  String get hospitalTakePhoto;
+
+  /// No description provided for @hospitalSaveRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the round'**
+  String get hospitalSaveRound;
+
+  /// No description provided for @hospitalBag.
+  ///
+  /// In en, this message translates to:
+  /// **'{bag, select, yellow{Yellow} red{Red} white{White} blue{Blue} other{}}'**
+  String hospitalBag(String bag);
 
   /// No description provided for @labSamples.
   ///
@@ -6437,12 +8015,6 @@ abstract class AppWords {
   /// **'Writes itself'**
   String get pharmacyWritesItself;
 
-  /// No description provided for @pharmacyNotNeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'Not needed'**
-  String get pharmacyNotNeeded;
-
   /// No description provided for @pharmacyClashes.
   ///
   /// In en, this message translates to:
@@ -6842,7 +8414,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyWhole.
   ///
   /// In en, this message translates to:
-  /// **'Whole'**
+  /// **'Complete'**
   String get pharmacyWhole;
 
   /// No description provided for @pharmacyNoAddress.
@@ -7432,6 +9004,372 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n} patients are in'**
   String setupBrought(Object n);
+
+  /// No description provided for @storeStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get storeStock;
+
+  /// No description provided for @storeBasket.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Nothing to buy} other{{n} to buy}}'**
+  String storeBasket(num n);
+
+  /// No description provided for @storeNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No things in the store yet'**
+  String get storeNoItems;
+
+  /// No description provided for @storeFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a thing'**
+  String get storeFind;
+
+  /// No description provided for @storeThing.
+  ///
+  /// In en, this message translates to:
+  /// **'Thing'**
+  String get storeThing;
+
+  /// No description provided for @storeShelfWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf'**
+  String get storeShelfWord;
+
+  /// No description provided for @storeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get storeLeft;
+
+  /// No description provided for @storeLasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Lasts'**
+  String get storeLasts;
+
+  /// No description provided for @storeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get storeDays;
+
+  /// No description provided for @storeComing.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} on the way'**
+  String storeComing(Object n);
+
+  /// No description provided for @storeHave.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} {unit}'**
+  String storeHave(Object n, Object unit);
+
+  /// No description provided for @storeLastsSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Lasts {n} days'**
+  String storeLastsSay(Object n);
+
+  /// No description provided for @storeGone.
+  ///
+  /// In en, this message translates to:
+  /// **'Take one off'**
+  String get storeGone;
+
+  /// No description provided for @storeGoneWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, broken{Broken} expired{Expired} lost{Lost} other{}}'**
+  String storeGoneWhy(String why);
+
+  /// No description provided for @storeWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, written down'**
+  String storeWritten(Object name);
+
+  /// No description provided for @storeShelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf {name}'**
+  String storeShelf(Object name);
+
+  /// No description provided for @storeADay.
+  ///
+  /// In en, this message translates to:
+  /// **'a day'**
+  String get storeADay;
+
+  /// No description provided for @storeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get storeFrom;
+
+  /// No description provided for @storePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get storePrice;
+
+  /// No description provided for @storeOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get storeOnTheWay;
+
+  /// No description provided for @storeUseFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Use first, ends'**
+  String get storeUseFirst;
+
+  /// No description provided for @storeToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'To buy'**
+  String get storeToBuy;
+
+  /// No description provided for @storeNothingToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to buy'**
+  String get storeNothingToBuy;
+
+  /// No description provided for @storeBeforeTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Before tax'**
+  String get storeBeforeTax;
+
+  /// No description provided for @storeOverLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Over {sum}, the manager says yes'**
+  String storeOverLimit(Object sum);
+
+  /// No description provided for @storeAskManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the manager'**
+  String get storeAskManager;
+
+  /// No description provided for @storeSendOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the orders'**
+  String get storeSendOrder;
+
+  /// No description provided for @storeManagerAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'The manager has the question'**
+  String get storeManagerAsked;
+
+  /// No description provided for @storeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The orders are sent'**
+  String get storeSent;
+
+  /// No description provided for @storeOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get storeOrders;
+
+  /// No description provided for @storeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {id}'**
+  String storeOrder(Object id);
+
+  /// No description provided for @storeNoOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet'**
+  String get storeNoOrders;
+
+  /// No description provided for @storeClash.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill does not match'**
+  String get storeClash;
+
+  /// No description provided for @storeStage.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage, select, asked{Waits for the manager} sent{On the way} here{Here} matched{To pay} paid{Paid} other{}}'**
+  String storeStage(String stage);
+
+  /// No description provided for @storeOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered'**
+  String get storeOrdered;
+
+  /// No description provided for @storeCame.
+  ///
+  /// In en, this message translates to:
+  /// **'Came'**
+  String get storeCame;
+
+  /// No description provided for @storeBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'On the bill'**
+  String get storeBilled;
+
+  /// No description provided for @storeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} did not come'**
+  String storeMissing(Object n);
+
+  /// No description provided for @storeDearer.
+  ///
+  /// In en, this message translates to:
+  /// **'{sum} dearer'**
+  String storeDearer(Object sum);
+
+  /// No description provided for @storeFits.
+  ///
+  /// In en, this message translates to:
+  /// **'All fits'**
+  String get storeFits;
+
+  /// No description provided for @storeHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Held back'**
+  String get storeHeld;
+
+  /// No description provided for @storeCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to correct the bill'**
+  String get storeCredit;
+
+  /// No description provided for @storeCreditAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked, the rest will be paid'**
+  String get storeCreditAsked;
+
+  /// No description provided for @storeIsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'It is here'**
+  String get storeIsHere;
+
+  /// No description provided for @storeGoodsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods in'**
+  String get storeGoodsIn;
+
+  /// No description provided for @storeOnShelf.
+  ///
+  /// In en, this message translates to:
+  /// **'On the shelf, the bill is checked'**
+  String get storeOnShelf;
+
+  /// No description provided for @storeAsOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'As ordered'**
+  String get storeAsOrdered;
+
+  /// No description provided for @storeWasOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} were ordered'**
+  String storeWasOrdered(Object n);
+
+  /// No description provided for @storeBillPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture of the bill'**
+  String get storeBillPhoto;
+
+  /// No description provided for @storeTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it'**
+  String get storeTakePhoto;
+
+  /// No description provided for @storePutAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Put it on the shelf'**
+  String get storePutAway;
+
+  /// No description provided for @storeAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get storeAsks;
+
+  /// No description provided for @storeNoAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'No ward is waiting'**
+  String get storeNoAsks;
+
+  /// No description provided for @storeUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent, {at}'**
+  String storeUrgent(Object at);
+
+  /// No description provided for @storeSendAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it'**
+  String get storeSendAll;
+
+  /// No description provided for @storeThen.
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get storeThen;
+
+  /// No description provided for @storeOnItsWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On its way to {ward}'**
+  String storeOnItsWay(Object ward);
+
+  /// No description provided for @storeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {name}'**
+  String storeLess(Object name);
+
+  /// No description provided for @storeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More {name}'**
+  String storeMore(Object name);
+
+  /// No description provided for @storeDaysHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get storeDaysHead;
+
+  /// No description provided for @storeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {n}'**
+  String storeSeeAll(Object n);
 
   /// No description provided for @walkIn.
   ///

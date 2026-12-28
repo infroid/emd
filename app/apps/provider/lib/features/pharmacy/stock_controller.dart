@@ -1,3 +1,4 @@
+import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -17,8 +18,17 @@ class Batch {
 
 @immutable
 class StockItem {
-  const StockItem(this.id, this.name, this.aDay, this.batches, {this.shelf = 'B3', this.ordered = 0});
+  const StockItem(
+    this.id,
+    this.name,
+    this.aDay,
+    this.batches, {
+    this.shelf = 'B3',
+    this.ordered = 0,
+    this.obj = Obj.tablet,
+  });
   final String id, name, shelf;
+  final Obj obj;
 
   /// Sold on a usual day.
   final double aDay;
@@ -33,7 +43,7 @@ class StockItem {
   bool get ending => batches.any((b) => !b.held && b.months <= 2);
 
   StockItem copyWith({List<Batch>? batches, int? ordered}) =>
-      StockItem(id, name, aDay, batches ?? this.batches, shelf: shelf, ordered: ordered ?? this.ordered);
+      StockItem(id, name, aDay, batches ?? this.batches, shelf: shelf, ordered: ordered ?? this.ordered, obj: obj);
 }
 
 final stockProvider = AsyncNotifierProvider<StockKeeper, List<StockItem>>(StockKeeper.new);
@@ -41,7 +51,7 @@ final stockProvider = AsyncNotifierProvider<StockKeeper, List<StockItem>>(StockK
 class StockKeeper extends SampleDesk<List<StockItem>> {
   @override
   List<StockItem> filled() => const [
-    StockItem('ors', 'ORS sachets', 14, [], shelf: 'A1'),
+    StockItem('ors', 'ORS sachets', 14, [], shelf: 'A1', obj: Obj.water),
     StockItem('metformin', 'Metformin 500 mg', 60, [Batch('MT2207', 'Nov 2027', 17, 240)]),
     StockItem('telmisartan', 'Telmisartan 40 mg', 15, [
       Batch('TL4102', 'Jun 2026', 0, 15),
@@ -49,7 +59,14 @@ class StockKeeper extends SampleDesk<List<StockItem>> {
       Batch('TL5120', 'Feb 2028', 20, 60),
     ]),
     StockItem('pantoprazole', 'Pantoprazole 40 mg', 1, [Batch('PN3307', 'Jul 2026', 1, 45)], shelf: 'B1'),
-    StockItem('insulin', 'Insulin glargine pen', .1, [Batch('IG7745', 'Aug 2026', 2, 6)], shelf: 'Fridge'),
+    StockItem(
+      'insulin',
+      'Insulin glargine pen',
+      .1,
+      [Batch('IG7745', 'Aug 2026', 2, 6)],
+      shelf: 'Fridge',
+      obj: Obj.injection,
+    ),
     StockItem('amlodipine', 'Amlodipine 5 mg', 4, [Batch('AM1190', 'Jul 2027', 13, 120)]),
     StockItem('paracetamol', 'Paracetamol 650 mg', 22, [Batch('PC8841', 'Mar 2028', 21, 900)], shelf: 'A2'),
   ];

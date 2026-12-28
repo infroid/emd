@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import 'theatre_controller.dart';
+import '../../shared/theatre.dart';
 
 /// The three stops in the theatre, read aloud. The next one opens only when every line of this one has an answer. "No" is an answer too: it
 /// stops the team, not the app.

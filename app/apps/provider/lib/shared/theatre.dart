@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/sample_desk.dart';
+import 'sample_desk.dart';
 
 /// Where an operation stands.
 enum TheatreStage { ward, theatre, recovery, back }

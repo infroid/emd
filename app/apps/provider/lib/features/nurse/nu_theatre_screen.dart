@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import 'theatre_controller.dart';
+import '../../shared/theatre.dart';
 
 /// The operations of the day. For the next one: is the patient ready to leave the ward?
 class NuTheatreScreen extends ConsumerStatefulWidget {

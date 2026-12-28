@@ -95,7 +95,7 @@ class _PmStockScreenState extends ConsumerState<PmStockScreen> with Picks, Busy 
     final w = context.words, ends = s.batches.where((b) => !b.held).firstOrNull;
     return EmdRow(
       s.name,
-      lead: EmdAvatar(s.shelf.length > 2 ? '' : s.shelf, icon: s.shelf.length > 2 ? EmdIcons.thermometerHalf : null),
+      obj: s.obj,
       sub: s.ordered > 0
           ? w.pharmacyOnItsWay(s.ordered)
           : _show == _Show.ending && ends != null

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/rupees.dart';
 import '../counter_controller.dart';
 
 /// A prescription at the counter: scan until each line is whole. A batch that ends before the course is over is never offered.
@@ -78,8 +79,8 @@ class _DispenseViewState extends ConsumerState<DispenseView> with Busy {
         EmdSlab.pad(
           children: [
             EmdFactLines([
-              FactLine(w.pharmacyToPay, context.say.money(v.sum * 100)),
-              FactLine(w.pharmacyRegisterH1, v.h1 ? w.pharmacyWritesItself : w.pharmacyNotNeeded),
+              FactLine(w.pharmacyToPay, context.say.rupees(v.sum)),
+              if (v.h1) FactLine(w.pharmacyRegisterH1, w.pharmacyWritesItself),
             ]),
           ],
         ),
@@ -103,15 +104,21 @@ class DispenseActs extends ConsumerStatefulWidget {
 class _DispenseActsState extends ConsumerState<DispenseActs> with Busy {
   Future<void> _give(CounterVisit v) async {
     final w = context.words;
-    final paid = await context.sure(
-      w.pharmacyPaidSure(context.say.money(v.sum * 100)),
-      signs: [
-        SignItem(w.pharmacyExplained, obj: Obj.chat),
-        SignItem(w.pharmacyLabels, obj: Obj.receipt),
-      ],
-      action: w.pharmacyGiveNow,
+    final paid = await context.sheet<bool>(
+      (context) => EmdSheet(
+        title: w.pharmacyPaidSure(context.say.rupees(v.sum)),
+        foot: [EmdButton(w.pharmacyGiveNow, onPressed: () => context.closeSheet(true))],
+        children: [
+          EmdSlab(
+            children: [
+              EmdRow(w.pharmacyExplained, obj: Obj.chat),
+              EmdRow(w.pharmacyLabels, obj: Obj.receipt),
+            ],
+          ),
+        ],
+      ),
     );
-    if (!paid || !await attempt(() => ref.read(counterProvider.notifier).give(v.token)) || !mounted) return;
+    if (paid != true || !await attempt(() => ref.read(counterProvider.notifier).give(v.token)) || !mounted) return;
     context.toast(w.pharmacyGivenTo(v.name));
   }
 
