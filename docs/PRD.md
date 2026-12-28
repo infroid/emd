@@ -95,7 +95,7 @@ Phases are gates, not dates. Phase 0 is the foundation, tested with made-up data
 
 ## 5. The look
 
-Soft neumorphic, chosen on 28 Dec 2026. One sheet of near-white material, lit from the top left. Rules: `mockup/neu/DESIGN.md`, which comes with [PR 10](https://github.com/infroid/emd/pull/10).
+Soft neumorphic, chosen on 28 Dec 2026. One sheet of near-white material, lit from the top left. Rules: [`mockup/neu/DESIGN.md`](https://github.com/infroid/emd/blob/38ce47e86c7db285c0c87a3cb047bdea5ef4b1de/mockup/neu/DESIGN.md), which comes with [PR 10](https://github.com/infroid/emd/pull/10).
 
 - One question a screen, one hero, one filled button.
 - Pictures before words: a ring, a chart or an object says it first.
