@@ -213,19 +213,25 @@ class _EmdMoreState extends State<EmdMore> {
             ),
           ),
         ),
-        AnimatedSize(
-          duration: context.still ? Duration.zero : EmdMotion.move,
-          curve: EmdMotion.settle,
-          alignment: Alignment.topCenter,
-          clipBehavior: Clip.none,
-          child: _open
-              ? Padding(
-                  padding: const EdgeInsets.only(bottom: 18),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
-                )
-              : const SizedBox(width: double.infinity),
-        ),
+        // an AnimatedSize fails when it has no time at all
+        if (context.still)
+          _body()
+        else
+          AnimatedSize(
+            duration: EmdMotion.move,
+            curve: EmdMotion.settle,
+            alignment: Alignment.topCenter,
+            clipBehavior: Clip.none,
+            child: _body(),
+          ),
       ],
     );
   }
+
+  Widget _body() => _open
+      ? Padding(
+          padding: const EdgeInsets.only(bottom: 18),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
+        )
+      : const SizedBox(width: double.infinity);
 }

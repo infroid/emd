@@ -462,7 +462,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String doctorsReplyBy(String when) {
-    return '$when तक जवाब देने की कोशिश';
+    return '$when तक जवाब की कोशिश';
   }
 
   @override

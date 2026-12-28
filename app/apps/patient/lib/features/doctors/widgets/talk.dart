@@ -31,6 +31,12 @@ extension ChatWords on BuildContext {
   };
 }
 
+/// What was sent on a line of its own, then the time and how far it got.
+String _note(List<String> facts, String time, String? state) => [
+  ...facts,
+  [time, ?state].join(', '),
+].join('\n');
+
 /// "Answers Mon to Sat, 9:00 AM to 6:00 PM."
 class AnswerHours extends StatelessWidget {
   const AnswerHours(this.hours, {super.key});
@@ -91,12 +97,14 @@ class History extends StatelessWidget {
       mine: mine,
       icon: file == null && record == null ? null : EmdIcons.paperclip,
       say: mine ? w.doctorsYou : doctor,
-      note: [
-        if (file != null) context.fileWords(file.mime, file.bytes),
-        if (record != null) context.recordWords(record.until),
+      note: _note(
+        [
+          if (file != null) context.fileWords(file.mime, file.bytes),
+          if (record != null) context.recordWords(record.until),
+        ],
         context.say.time(m.sentAt),
-        if (mine) m.readAt == null ? w.doctorsSent : w.doctorsRead,
-      ].join(', '),
+        mine ? (m.readAt == null ? w.doctorsSent : w.doctorsRead) : null,
+      ),
     );
   }
 }
@@ -132,12 +140,14 @@ class Waiting extends StatelessWidget {
       mine: true,
       icon: m.text == null ? EmdIcons.paperclip : null,
       say: w.doctorsYou,
-      note: [
-        if (file != null) context.fileWords(file.mime, file.bytes.length),
-        if (record != null) context.recordWords(record.until),
+      note: _note(
+        [
+          if (file != null) context.fileWords(file.mime, file.bytes.length),
+          if (record != null) context.recordWords(record.until),
+        ],
         context.say.time(m.at),
-        if (m.problem == null) m.sentAs == null ? w.doctorsSending : w.doctorsSent,
-      ].join(', '),
+        m.problem == null ? (m.sentAs == null ? w.doctorsSending : w.doctorsSent) : null,
+      ),
     );
   }
 

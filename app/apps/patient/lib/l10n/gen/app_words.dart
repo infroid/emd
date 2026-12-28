@@ -1088,7 +1088,7 @@ abstract class AppWords {
   /// No description provided for @doctorsRecordOver.
   ///
   /// In en, this message translates to:
-  /// **'no longer open'**
+  /// **'No longer open'**
   String get doctorsRecordOver;
 
   /// No description provided for @doctorsNoChatWhy.
@@ -1100,7 +1100,7 @@ abstract class AppWords {
   /// No description provided for @doctorsRecordOpen.
   ///
   /// In en, this message translates to:
-  /// **'view only until {when}'**
+  /// **'View only until {when}'**
   String doctorsRecordOpen(String when);
 
   /// No description provided for @doctorsWeekday.

@@ -53,8 +53,12 @@ class OutboxKeeper extends Notifier<Outbox> {
   /// Files that are up already, by the key of their message.
   final _files = <String, String>{};
 
+  /// Empty again for whoever signs in next.
   @override
-  Outbox build() => (draft: '', messages: const []);
+  Outbox build() {
+    ref.watch(sessionProvider);
+    return (draft: '', messages: const []);
+  }
 
   void write(String draft) => state = (draft: draft, messages: state.messages);
 
@@ -72,6 +76,12 @@ class OutboxKeeper extends Notifier<Outbox> {
   Future<Failure?> again(OutMessage message) => _try(message);
   void remove(OutMessage message) =>
       state = (draft: state.draft, messages: [...state.messages.where((m) => m.key != message.key)]);
+
+  /// The list of the server has these by now.
+  void arrived(Iterable<DoctorMessage> there) {
+    final ids = {for (final m in there) m.id}, left = [...state.messages.where((m) => !ids.contains(m.sentAs))];
+    if (left.length < state.messages.length) state = (draft: state.draft, messages: left);
+  }
 
   Future<void> _add({String? text, PickedFile? file, OpenRecord? record}) {
     final at = ref.read(clockProvider).now();
@@ -111,12 +121,3 @@ class OutboxKeeper extends Notifier<Outbox> {
   void _put(OutMessage message) =>
       state = (draft: state.draft, messages: [for (final m in state.messages) m.key == message.key ? message : m]);
 }
-
-/// The messages of the outbox that the list of the server does not show yet.
-final waitingProvider = Provider.autoDispose.family<List<OutMessage>, String>((ref, doctorId) {
-  final there = {for (final m in ref.watch(doctorMessagesProvider(doctorId)).value?.items ?? const []) m.id};
-  return [
-    for (final m in ref.watch(outboxProvider(doctorId)).messages)
-      if (!there.contains(m.sentAs)) m,
-  ];
-});

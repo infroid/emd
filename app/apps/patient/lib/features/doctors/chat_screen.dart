@@ -80,6 +80,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final w = context.words, doctor = ref.watch(doctorProvider(widget.id)).value;
     final messages = ref.watch(doctorMessagesProvider(widget.id)), page = messages.value, name = doctor?.name ?? '';
     final canWrite = doctor?.verified ?? true;
+    ref.listen(doctorMessagesProvider(widget.id), (_, now) => _keeper.arrived(now.value?.items ?? const []));
     return EmdPage(
       fromEnd: true,
       controller: _scroll,
@@ -89,20 +90,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         if (!canWrite) EmdNote(w.doctorsNoChatWhy, title: w.doctorNotVerified, tone: Tone.warn),
         if (page != null && canWrite) ...[
           AnswerHours(page.hours),
-          if (doctor?.feeFor(VisitKind.video) != null) Center(child: WordLink(w.doctorsUrgent, onPressed: _book)),
+          if (_canVideo(doctor)) Center(child: WordLink(w.doctorsUrgent, onPressed: _book)),
           const Gap(),
         ],
         AsyncView(
           messages,
-          onRetry: () => ref.invalidate(doctorMessagesProvider(widget.id)),
+          onRetry: () => ref
+            ..invalidate(doctorMessagesProvider(widget.id))
+            ..invalidate(doctorProvider(widget.id)),
           builder: (_, page) => History(
             page.items,
             doctor: name,
             onOlder: page.next == null ? null : () => ref.read(doctorMessagesProvider(widget.id).notifier).more(),
           ),
         ),
+        if (page == null || page.items.isEmpty) const Gap(),
         Waiting(
-          ref.watch(waitingProvider(widget.id)),
+          ref.watch(_outbox).messages,
           last: page?.items.firstOrNull?.sentAt.indiaDay,
           onAgain: _again,
           onRemove: _keeper.remove,
@@ -119,6 +123,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     );
   }
 
+  bool _canVideo(Doctor? d) => d != null && d.verified && d.feeFor(VisitKind.video) != null;
   void _book() => context.open('booking', {'id': widget.id, 'kind': VisitKind.video.name});
 
   Widget _head(Doctor? d, DateTime? replyBy) {
@@ -126,10 +131,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     return EmdHead(
       name,
       face: d == null ? null : EmdAvatar(initialsOf(name), pic: pictureOf(name), size: 34),
-      sub: replyBy == null || replyBy.isBefore(context.say.now) ? null : w.doctorsReplyBy(context.byWhen(replyBy)),
+      sub: replyBy == null || replyBy.isBefore(context.say.now)
+          ? null
+          : w.doctorsReplyBy(context.byWhen(replyBy).replaceAll(' ', '\u00a0')),
       leading: const BackKey(),
       trailing: [
-        if (inCall || d?.feeFor(VisitKind.video) != null)
+        if (inCall || _canVideo(d))
           EmdKey(
             EmdIcons.cameraVideo,
             label: inCall ? w.doctorsBackToCall : w.doctorsBookVideo,
@@ -142,7 +149,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Widget _bar(String name) {
     final w = context.words, empty = ref.watch(_outbox.select((box) => box.draft.trim().isEmpty));
     return EmdTalkBar(
-      before: [EmdKey(EmdIcons.plusLg, label: w.doctorsAddFile, onPressed: () => _attach(name))],
+      before: [EmdKey(EmdIcons.plusLg, label: w.doctorsAddFile, onPressed: name.isEmpty ? null : () => _attach(name))],
       field: EmdField(
         w.doctorsYourMessage,
         nameHidden: true,

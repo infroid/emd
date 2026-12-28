@@ -95,7 +95,7 @@
   "doctorsChosen": "{name} आपके मुख्य डॉक्टर हैं। कुछ साझा नहीं हुआ",
   "doctorsShorter": "छोटा नाम लिखकर देखें।",
   "doctorsClearSearch": "खोज हटाएँ",
-  "doctorsReplyBy": "{when} तक जवाब देने की कोशिश",
+  "doctorsReplyBy": "{when} तक जवाब की कोशिश",
   "doctorsAnswers": "जवाब का समय: {days}, {from} से {to}।",
   "doctorsEveryDay": "हर दिन",
   "doctorsDaysTo": "{first} से {last}",

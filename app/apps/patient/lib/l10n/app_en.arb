@@ -521,9 +521,9 @@
   },
   "doctorsPickRecord": "Pick a record",
   "doctorsNoRecords": "No records yet",
-  "doctorsRecordOver": "no longer open",
+  "doctorsRecordOver": "No longer open",
   "doctorsNoChatWhy": "You can write once their council confirms them.",
-  "doctorsRecordOpen": "view only until {when}",
+  "doctorsRecordOpen": "View only until {when}",
   "@doctorsRecordOpen": {
     "placeholders": {
       "when": {

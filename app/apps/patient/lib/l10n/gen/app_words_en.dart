@@ -621,14 +621,14 @@ class AppWordsEn extends AppWords {
   String get doctorsNoRecords => 'No records yet';
 
   @override
-  String get doctorsRecordOver => 'no longer open';
+  String get doctorsRecordOver => 'No longer open';
 
   @override
   String get doctorsNoChatWhy => 'You can write once their council confirms them.';
 
   @override
   String doctorsRecordOpen(String when) {
-    return 'view only until $when';
+    return 'View only until $when';
   }
 
   @override
