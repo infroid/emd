@@ -23,7 +23,7 @@ function I({ name, style, className = '', ...rest }) {
 }
 // one of our own 3D objects (rendered from mockup/neu/art). It takes the place of words, it is never there only to decorate
 function Obj({ name, size = 40, style }) {
-  return <img className="obj" src={`assets/obj/${name}.webp`} alt="" width={size} height={size} style={style} />;
+  return <img className="obj" data-is={name} src={`assets/obj/${name}.webp`} alt="" width={size} height={size} style={style} />;
 }
 
 // ── Top of a screen ───────────────────────────────────────────
