@@ -2975,6 +2975,1172 @@ class AppWordsHi extends AppWords {
   String get pharmacyOrderMore => 'दवाएँ मँगाएँ';
 
   @override
+  String privacyKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'परामर्श',
+      'diagnosticReport': 'जाँच',
+      'prescription': 'दवाएँ',
+      'dischargeSummary': 'अस्पताल में भर्ती',
+      'immunization': 'टीके',
+      'invoice': 'बिल',
+      'wellness': 'वेलनेस',
+      'healthDocument': 'कागज़ात',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyLeft(String unit, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n घंटे बाकी',
+      one: '1 घंटा बाकी',
+      zero: 'जल्द खत्म',
+    );
+    String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दिन बाकी', one: '1 दिन बाकी');
+    String _temp2 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n महीने बाकी', one: '1 महीना बाकी');
+    String _temp3 = intl.Intl.selectLogic(unit, {'hour': '$_temp0', 'day': '$_temp1', 'other': '$_temp2'});
+    return '$_temp3';
+  }
+
+  @override
+  String privacyEnds(String day) {
+    return '$day को खत्म';
+  }
+
+  @override
+  String get privacyWhoSaw => 'आपके रिकॉर्ड किसने देखे';
+
+  @override
+  String get privacyRights => 'आपके डेटा अधिकार';
+
+  @override
+  String get privacyComplain => 'शिकायत करें';
+
+  @override
+  String get privacyNotNow => 'अभी नहीं';
+
+  @override
+  String get privacyTitle => 'गोपनीयता';
+
+  @override
+  String get privacyCanSee => 'आपके रिकॉर्ड देख सकते हैं';
+
+  @override
+  String get privacyAll => 'सभी';
+
+  @override
+  String get privacySayAll => 'वे सभी जो आपके रिकॉर्ड देख सकते हैं';
+
+  @override
+  String privacySayViewer(String name, String left) {
+    return '$name आपके कुछ रिकॉर्ड देख सकते हैं, $left';
+  }
+
+  @override
+  String get privacyNobody => 'आपके रिकॉर्ड कोई नहीं खोल सकता';
+
+  @override
+  String get privacyYourData => 'आपका डेटा';
+
+  @override
+  String get privacyYourRights => 'आपके अधिकार';
+
+  @override
+  String get privacySayYourRights => 'आपके अधिकार: देखें, सुधारें, मिटाएँ, शिकायत करें';
+
+  @override
+  String get privacyExport => 'एक्सपोर्ट';
+
+  @override
+  String get privacySayExport => 'सारा डेटा एक्सपोर्ट करें, PDF और FHIR में';
+
+  @override
+  String get privacyStopAll => 'सारा साझा करना रोकें';
+
+  @override
+  String get privacyStopAllAsk => 'सारा साझा करना रोकें?';
+
+  @override
+  String get privacyStopAllStays => 'आपातकालीन पहुँच वैसी ही रहेगी, जैसी आपने रखी है।';
+
+  @override
+  String get privacyStopAllEnds => 'हर साझेदारी, सहमति और असिस्टेंट अभी खत्म';
+
+  @override
+  String get privacyStopAllSeen => 'जो देखा या सेव हुआ, वह रहेगा';
+
+  @override
+  String get privacyStopAllNext => 'अगली विज़िट फिर पूछ सकती है';
+
+  @override
+  String get privacyStopAllDo => 'सब रोकें';
+
+  @override
+  String get privacyStopAllDone => 'सभी साझेदारी और सहमति खत्म';
+
+  @override
+  String get privacyStopAllNone => 'कुछ भी साझा नहीं था';
+
+  @override
+  String get privacyReceipt => 'रसीद';
+
+  @override
+  String get privacyUnsure => 'जवाब नहीं आया। देखें, फिर दोबारा कोशिश करें';
+
+  @override
+  String privacyStopShareAsk(String name) {
+    return '$name के साथ साझा करना रोकें?';
+  }
+
+  @override
+  String privacyStopShareWhat(String kinds, String day) {
+    return '$kinds। $day को खत्म।';
+  }
+
+  @override
+  String get privacyStopShare => 'साझा करना रोकें';
+
+  @override
+  String privacyStopShareDone(String name) {
+    return '$name अब इन्हें नहीं खोल सकते';
+  }
+
+  @override
+  String get privacySettings => 'सेटिंग';
+
+  @override
+  String get privacyAssistants => 'AI असिस्टेंट';
+
+  @override
+  String privacyAssistantsOn(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n चालू', zero: 'कोई नहीं');
+    return '$_temp0';
+  }
+
+  @override
+  String privacySwitch(String which) {
+    String _temp0 = intl.Intl.selectLogic(which, {
+      'lock': 'चेहरे या उँगली का लॉक',
+      'location': 'SOS में लोकेशन',
+      'usage': 'इस्तेमाल का डेटा',
+      'other': 'बिना नाम की रिसर्च',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacySwitchMeans(String which) {
+    String _temp0 = intl.Intl.selectLogic(which, {
+      'lock': 'ऐप खोलने के लिए ज़रूरी।',
+      'location': 'सिर्फ़ चालू SOS में भेजी जाती है। इसके बिना खुद बताएँ कि आप कहाँ हैं।',
+      'usage': 'गिनता है कि ऐप कैसे इस्तेमाल होता है। इसमें स्वास्थ्य डेटा कभी नहीं होता।',
+      'other': 'आपकी पहचान के बिना रुझान। 24 महीने तक रखे जाते हैं, छोड़ने के 30 दिन में मिटाए जाते हैं।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyDetails => 'विवरण';
+
+  @override
+  String get privacyServers => 'स्कैन, सिंक, साझा और एक्सपोर्ट हमारे सर्वर पर चलते हैं, सिर्फ़ उसी काम के लिए।';
+
+  @override
+  String get privacyResearchAsk => 'बिना नाम की रिसर्च में शामिल हों?';
+
+  @override
+  String get privacyResearchSub => 'सिर्फ़ रुझान, आपकी पहचान हटाकर।';
+
+  @override
+  String get privacyResearchNames => 'नाम, संपर्क या कागज़ात नहीं';
+
+  @override
+  String get privacyResearchKept => '24 महीने तक रखा जाता है';
+
+  @override
+  String get privacyResearchGone => 'छोड़ने के 30 दिन में मिटाया जाता है';
+
+  @override
+  String get privacyResearchJoin => 'शामिल हों';
+
+  @override
+  String get privacySignOutOthers => 'दूसरे डिवाइस से साइन आउट करें';
+
+  @override
+  String get privacySignOutAsk => 'दूसरे डिवाइस से साइन आउट करें?';
+
+  @override
+  String get privacySignOutStays => 'यह फ़ोन साइन इन रहेगा।';
+
+  @override
+  String privacySignOutLast(String day) {
+    return 'पिछली बार $day';
+  }
+
+  @override
+  String get privacySignOutNone => 'कोई दूसरा डिवाइस साइन इन नहीं है';
+
+  @override
+  String get privacySignOutDo => 'साइन आउट';
+
+  @override
+  String get privacySignOutDone => 'दूसरे सभी डिवाइस से साइन आउट हो गया';
+
+  @override
+  String get privacyDelete => 'खाता हटाएँ';
+
+  @override
+  String get privacyDeleteAlso => 'आपके स्वास्थ्य डेटा का उपयोग भी खत्म होता है';
+
+  @override
+  String get privacyLogNone => 'आपके रिकॉर्ड अभी किसी ने नहीं खोले';
+
+  @override
+  String get privacyLogYou => 'आप';
+
+  @override
+  String get privacyLogExported => 'एक कॉपी एक्सपोर्ट की';
+
+  @override
+  String get privacyLogEmergency => 'आपातकालीन पहुँच';
+
+  @override
+  String privacyLogReported(String what) {
+    return '$what, रिपोर्ट किया';
+  }
+
+  @override
+  String get privacyLogUnknown => 'कोई अनजान दिखा? दबाकर रिपोर्ट करें।';
+
+  @override
+  String get privacyLogManage => 'सहमतियाँ देखें';
+
+  @override
+  String get privacyLogAllowedBy => 'किससे अनुमति';
+
+  @override
+  String privacyLogBasis(String basis) {
+    String _temp0 = intl.Intl.selectLogic(basis, {
+      'consent': 'आपकी सहमति',
+      'emergency': 'आपातकालीन पहुँच',
+      'other': 'आप',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyLogAccessNow => 'पहुँच';
+
+  @override
+  String privacyLogEndedOn(String day) {
+    return '$day को खत्म';
+  }
+
+  @override
+  String get privacyLogEndedEarly => 'पहले ही खत्म';
+
+  @override
+  String get privacyLogGlass => 'इसे Break the Glass भी कहते हैं। ';
+
+  @override
+  String get privacyLogReportWhy => 'इन्हें नहीं जानते? रिपोर्ट करें, हम जाँच करेंगे।';
+
+  @override
+  String privacyLogReportedOn(String day) {
+    return 'आपने $day को रिपोर्ट किया। हम जाँच कर रहे हैं।';
+  }
+
+  @override
+  String get privacyLogStillOpen => 'रिपोर्ट करने से उनकी पहुँच खत्म नहीं होती।';
+
+  @override
+  String get privacyLogNotYou => 'यह आप नहीं थे? हमें बताएँ।';
+
+  @override
+  String get privacyLogReport => 'रिपोर्ट करें';
+
+  @override
+  String get privacyLogReportDone => 'रिपोर्ट हो गया। हम जाँच करेंगे';
+
+  @override
+  String get privacyLogAccess => 'उनकी पहुँच देखें';
+
+  @override
+  String get privacyLogWrite => 'हमें लिखें';
+
+  @override
+  String get privacyRules => 'कानून और नियम, जिनके लिए हम बनाते हैं';
+
+  @override
+  String get privacyRulesNot => 'हम इस सूची के अनुसार बनाते हैं, यह सर्टिफ़िकेट नहीं';
+
+  @override
+  String privacyRuleTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'privacy': 'गोपनीयता',
+      'records': 'रिकॉर्ड',
+      'care': 'इलाज',
+      'other': 'सुरक्षा',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleName(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'DPDP अधिनियम 2023',
+      'gdpr': 'GDPR',
+      'hipaa': 'HIPAA',
+      'abdm': 'ABDM',
+      'fhir': 'HL7 FHIR R4',
+      'telemedicine': 'टेलीमेडिसिन',
+      'pharmacy': 'फ़ार्मेसी के नियम',
+      'consumer': 'उपभोक्ता नियम',
+      'nhcx': 'NHCX',
+      'cert': 'IT अधिनियम और CERT-In',
+      'iso': 'ISO 27001:2022',
+      'soc': 'SOC 2 Type II',
+      'other': 'WCAG 2.1 AA',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleFull(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम',
+      'gdpr': 'General Data Protection Regulation',
+      'hipaa': 'Health Insurance Portability and Accountability Act',
+      'abdm': 'आयुष्मान भारत डिजिटल मिशन',
+      'fhir': 'Fast Healthcare Interoperability Resources',
+      'telemedicine': 'टेलीमेडिसिन प्रैक्टिस गाइडलाइंस, भारत',
+      'pharmacy': 'औषधि और प्रसाधन सामग्री अधिनियम, शेड्यूल H और H1',
+      'consumer': 'उपभोक्ता संरक्षण (ई-कॉमर्स) नियम, 2020',
+      'nhcx': 'नेशनल हेल्थ क्लेम्स एक्सचेंज',
+      'cert': 'सूचना प्रौद्योगिकी अधिनियम, 2000, और CERT-In निर्देश, 2022',
+      'iso': 'सूचना सुरक्षा प्रबंधन',
+      'soc': 'Service Organization Controls',
+      'other': 'वेब कंटेंट एक्सेसिबिलिटी गाइडलाइंस, और भारत का IS 17802',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleSay(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'भारत',
+      'gdpr': 'यूरोपीय संघ',
+      'hipaa': 'अमेरिका',
+      'abdm': 'भारत का रिकॉर्ड नेटवर्क',
+      'fhir': 'साझा फ़ाइल फ़ॉर्मेट',
+      'telemedicine': 'ऑनलाइन परामर्श',
+      'pharmacy': 'दवाओं की बिक्री',
+      'consumer': 'कीमत और रिफ़ंड',
+      'nhcx': 'बीमा क्लेम',
+      'cert': 'साइबर हमले',
+      'iso': 'सुरक्षा का प्रबंधन',
+      'soc': 'सुरक्षा ऑडिट',
+      'other': 'सबके इस्तेमाल लायक',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleWhat(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'भारत का डेटा सुरक्षा कानून।',
+      'gdpr': 'यह यूरोपीय संघ के लोगों के लिए है।',
+      'hipaa': 'अमेरिका के डॉक्टरों, बीमा कंपनियों और उनके साथ काम करने वालों के लिए।',
+      'abdm': 'यह आपके रिकॉर्ड एक ABHA नंबर से जोड़ता है। वे सिर्फ़ आपकी सहमति से साझा होते हैं।',
+      'fhir': 'स्वास्थ्य रिकॉर्ड का साझा फ़ॉर्मेट। ABDM भी यही इस्तेमाल करता है।',
+      'telemedicine': 'ऑनलाइन डॉक्टर को दिखाने के भारत के नियम।',
+      'pharmacy': 'दवाएँ कौन बेच सकता है, और किनके लिए पर्चा चाहिए।',
+      'consumer': 'ऑनलाइन बेचने वालों के लिए भारत के नियम।',
+      'nhcx': 'बीमा कंपनियों को क्लेम भेजने का भारत का साझा सिस्टम।',
+      'cert': 'डिजिटल डेटा सुरक्षित रखने का भारत का कानून।',
+      'iso': 'कंपनी की सुरक्षा के लिए एक अंतरराष्ट्रीय मानक।',
+      'soc': 'बाहर का ऑडिटर किसी सेवा को कैसे जाँचता है।',
+      'other': 'ऐप, जिन्हें विकलांग लोग भी इस्तेमाल कर सकें।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleAsks(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'पहले सीधी भाषा में सूचना\nसहमति वापस लेना उतना ही आसान\nदेखने, सुधारने और मिटाने के तरीके\nआपका चुना हुआ नॉमिनी\nडेटा लीक की खबर आपको और डेटा संरक्षण बोर्ड को\n18 से कम उम्र में माता-पिता की जाँची हुई सहमति',
+      'gdpr': 'आपके डेटा की कॉपी, साथ ले जाने के लिए\nकहने पर आपका डेटा मिटाना\nडेटा के बारे में बात करने के लिए कोई व्यक्ति',
+      'hipaa': 'स्वास्थ्य डेटा रखते और भेजते समय सुरक्षित\nसिर्फ़ ज़रूरतमंद को पहुँच\nकिसने क्या खोला, इसका लॉग\nसाझेदारों के साथ लिखित समझौता',
+      'abdm': 'ABHA बनाना, जोड़ना और जाँचना\nहर रिकॉर्ड अपनी विज़िट से जुड़ा\nरिकॉर्ड सिर्फ़ सहमति से लाना',
+      'fhir': 'रिकॉर्ड, जिन्हें दूसरे सिस्टम पढ़ सकें\nकॉपी, जिसे आप कहीं और ले जा सकें',
+      'telemedicine': 'पंजीकृत डॉक्टर, नाम, डिग्री और नंबर के साथ\nपहले आपकी उम्र और पहचान की जाँच\nरिकॉर्डिंग से पहले आपकी सहमति\nशेड्यूल X या नशीली दवाएँ नहीं\nसलाह डॉक्टर से, AI से कभी नहीं',
+      'pharmacy': 'बिक्री सिर्फ़ लाइसेंस वाली फ़ार्मेसी से\nहर ऑर्डर पर फ़ार्मासिस्ट की जाँच\nशेड्यूल H और H1 के लिए पर्चा\nजेनेरिक सिर्फ़ लाइसेंस वाले निर्माता से',
+      'consumer': 'भुगतान से पहले टैक्स सहित पूरी कीमत\nबेचने वाले का नाम और रिफ़ंड की शर्तें\n48 घंटे में शिकायत की पुष्टि\nएक महीने में शिकायत का हल',
+      'nhcx': 'क्लेम एक ही मानक रूप में\nबिना कागज़ कैशलेस मंज़ूरी\nक्लेम की स्थिति बीमा कंपनी से',
+      'cert': 'हमले की रिपोर्ट 6 घंटे में\nलॉग 180 दिन तक भारत में\nहर साल बाहर से सुरक्षा ऑडिट',
+      'iso':
+          'जोखिम पता हों और उनकी तैयारी हो\nबदलाव नियम से हों\nसप्लायर और क्लाउड सेवाओं की जाँच\nहर साल बाहर से ऑडिट',
+      'soc': 'इंतज़ाम, जो इसे सुरक्षित, चालू और निजी रखें\nजाँच महीनों तक, एक दिन की नहीं',
+      'other': 'हर शब्द पढ़ने लायक साफ़ रंग\nस्क्रीन रीडर के बोलने के लिए नाम\nअक्षर बड़े हों, फिर भी समाएँ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRuleDo(String rule) {
+    String _temp0 = intl.Intl.selectLogic(rule, {
+      'dpdp': 'अपने डेटा अधिकार देखें',
+      'gdpr': 'गोपनीयता खोलें',
+      'abdm': 'ABHA खोलें',
+      'fhir': 'अपना डेटा एक्सपोर्ट करें',
+      'telemedicine': 'डॉक्टर खोजें',
+      'pharmacy': 'फ़ार्मेसी खोलें',
+      'consumer': 'शिकायत करें',
+      'other': 'अपने क्लेम देखें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyRuleAsksFor => 'यह क्या माँगता है';
+
+  @override
+  String get privacyRuleNoProof => 'यह सर्टिफ़िकेट नहीं है।';
+
+  @override
+  String get privacyRuleConsent => 'सहमति का रिकॉर्ड देखें';
+
+  @override
+  String get privacyYouCan => 'आप क्या कर सकते हैं';
+
+  @override
+  String get privacyNoticeTitle => 'गोपनीयता और शर्तें';
+
+  @override
+  String get privacyNoticeWhich => 'कौन सा पाठ';
+
+  @override
+  String get privacyNoticeTerms => 'शर्तें';
+
+  @override
+  String get privacyNoticeNever => 'कभी बेचा नहीं जाता। कोई विज्ञापन नहीं।';
+
+  @override
+  String privacyNoticePart(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'what': 'हम क्या लेते हैं',
+      'who': 'यह किसे मिलता है',
+      'other': 'हम इसे कब तक रखते हैं',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeWord(String data) {
+    String _temp0 = intl.Intl.selectLogic(data, {
+      'identity': 'पहचान',
+      'health': 'स्वास्थ्य',
+      'abha': 'ABHA',
+      'visits': 'परामर्श',
+      'orders': 'ऑर्डर',
+      'payments': 'भुगतान',
+      'location': 'स्थान',
+      'other': 'डिवाइस',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeName(String data) {
+    String _temp0 = intl.Intl.selectLogic(data, {
+      'identity': 'पहचान और संपर्क',
+      'health': 'स्वास्थ्य रिकॉर्ड',
+      'abha': 'ABHA विवरण',
+      'visits': 'परामर्श',
+      'orders': 'दवा ऑर्डर',
+      'payments': 'भुगतान और बीमा',
+      'location': 'स्थान',
+      'other': 'डिवाइस और सुरक्षा लॉग',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeWhy(String data) {
+    String _temp0 = intl.Intl.selectLogic(data, {
+      'identity': 'खाता बनाने और आपसे संपर्क के लिए',
+      'health': 'संभालकर रखने और सिर्फ़ आपके चुने लोगों को दिखाने के लिए',
+      'abha': 'सहमति से ABDM पर रिकॉर्ड लाने के लिए',
+      'visits': 'ऑनलाइन परामर्श के लिए। रिकॉर्डिंग अलग सहमति से।',
+      'orders': 'आपकी चुनी फ़ार्मेसी के साथ साझा',
+      'payments': 'भुगतान लेने और क्लेम भेजने के लिए',
+      'location': 'केवल SOS या पास की खोज में',
+      'other': 'खाते की सुरक्षा के लिए। 1 वर्ष तक।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeItems(String data) {
+    String _temp0 = intl.Intl.selectLogic(data, {
+      'identity': 'नाम, जन्म तिथि, लिंग, मोबाइल, ईमेल, पता',
+      'health': 'रिपोर्ट, पर्चे, एलर्जी और बीमारियाँ, जो आप जोड़ें। माप सिर्फ़ तब, जब आप साझा करें।',
+      'abha': 'ABHA नंबर और पता, जुड़े अस्पताल और लैब, सहमति रिकॉर्ड',
+      'visits': 'बुकिंग, चैट, परामर्श नोट, ई-पर्चे',
+      'orders': 'पर्चे, दवाएँ, डिलीवरी पता',
+      'payments': 'भुगतान संदर्भ, कार्ड या UPI पिन कभी नहीं। पॉलिसी, क्लेम।',
+      'location': 'SOS के दौरान या पास की खोज में आपकी जगह',
+      'other': 'डिवाइस मॉडल, ऐप संस्करण, IP पता, एक्सेस लॉग',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeTo(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'care': 'डॉक्टर, फ़ार्मेसी, बीमा कंपनी',
+      'abdm': 'अस्पताल और लैब',
+      'contacts': 'आपातकालीन संपर्क',
+      'assistants': 'AI असिस्टेंट',
+      'other': 'प्रोसेसर',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeToWhen(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'care': 'केवल उतना जितना ज़रूरी',
+      'abdm': 'केवल आपकी ABDM सहमति पर',
+      'contacts': 'आपके शुरू किए SOS में',
+      'assistants': 'सिर्फ़ जो आप चुनें, 7 दिन तक',
+      'other': 'क्लाउड, SMS और भुगतान, हमारे लिए',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeKept(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'vault': 'आपके रिकॉर्ड',
+      'visits': 'परामर्श',
+      'invoices': 'बिल',
+      'other': 'सुरक्षा लॉग',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyNoticeKeptFor(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'vault': 'जब तक आप न हटाएँ',
+      'visits': '3 वर्ष',
+      'invoices': 'कर कानून अनुसार',
+      'other': '1 वर्ष',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyNoticeChoices => 'आपके विकल्प';
+
+  @override
+  String get privacyNoticeWithdraw => 'सहमति वापस लें';
+
+  @override
+  String get privacyNoticeAgain => 'नए उपयोग से पहले हम दोबारा पूछते हैं।';
+
+  @override
+  String privacyNoticeVersion(String version) {
+    return 'सूचना $version, DPDP अधिनियम, 2023';
+  }
+
+  @override
+  String privacyNoticeSayVersion(String version) {
+    return 'पूरी सूचना पढ़ें, संस्करण $version, DPDP अधिनियम, 2023';
+  }
+
+  @override
+  String get privacyTerms112 => 'आपात स्थिति में 112 पर कॉल करें';
+
+  @override
+  String get privacyTermsNoSos => 'यह आपातकालीन सेवा नहीं है।';
+
+  @override
+  String privacyTermsName(String term) {
+    String _temp0 = intl.Intl.selectLogic(term, {
+      'doctors': 'डॉक्टर स्वतंत्र हैं',
+      'pharmacies': 'लाइसेंसधारी फ़ार्मेसी से बिक्री',
+      'scores': 'स्कोर निदान नहीं हैं',
+      'fees': 'शुल्क भुगतान से पहले दिखता है',
+      'other': '18 या अधिक',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyTermsSay(String term) {
+    String _temp0 = intl.Intl.selectLogic(term, {
+      'doctors': 'पंजीकृत चिकित्सक। ऑनलाइन परामर्श शारीरिक जाँच का विकल्प नहीं।',
+      'pharmacies': 'कुछ दवाओं के लिए पर्चा ज़रूरी।',
+      'scores': 'वे वेलनेस संकेत हैं।',
+      'fees': 'शुल्क और रिफ़ंड दोनों भुगतान से पहले दिखते हैं।',
+      'other': 'बच्चे का खाता माता-पिता या अभिभावक संभालते हैं।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyTermsLaw => 'भारत के कानूनों के अधीन';
+
+  @override
+  String get privacyTermsFull => 'पूरी शर्तें पढ़ें';
+
+  @override
+  String get privacyRightsFree => 'मुफ़्त। इसका आपके इलाज पर कभी असर नहीं पड़ता।';
+
+  @override
+  String get privacyRightsComing => 'इस दिन तक आएगा';
+
+  @override
+  String get privacyRightsReady => 'तैयार';
+
+  @override
+  String privacyRequestKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'summary': 'डेटा का सार',
+      'download': 'डेटा एक्सपोर्ट',
+      'other': 'सुधार',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyRequestRef(String reference) {
+    return 'संदर्भ $reference';
+  }
+
+  @override
+  String privacyRequestSay(String kind, String day, String reference) {
+    return '$kind, $day तक, संदर्भ $reference';
+  }
+
+  @override
+  String get privacyRequestFiles => 'खोलने के लिए फ़ाइल दबाएँ।';
+
+  @override
+  String get privacyRequestAnswered => 'जवाब दिया गया';
+
+  @override
+  String get privacySee => 'देखें';
+
+  @override
+  String get privacySeeWhat => 'आपका डेटा';
+
+  @override
+  String get privacySaySee => 'अपना डेटा देखें: हमारे पास क्या है और किसे मिलता है';
+
+  @override
+  String get privacyDownload => 'डाउनलोड';
+
+  @override
+  String get privacyDownloadIn => '2 दिन में';
+
+  @override
+  String get privacySayDownload => 'मेरा डेटा डाउनलोड करें, 2 दिन में, PDF और FHIR R4';
+
+  @override
+  String get privacyCorrect => 'सुधारें';
+
+  @override
+  String get privacyCorrectWhat => 'आपका विवरण';
+
+  @override
+  String get privacyWithdraw => 'वापस लें';
+
+  @override
+  String get privacyWithdrawWhat => 'एक सहमति';
+
+  @override
+  String get privacyNominee => 'नॉमिनी';
+
+  @override
+  String get privacyNomineeNone => 'नहीं चुना';
+
+  @override
+  String privacySayNominee(String name) {
+    return 'नॉमिनी: $name। सिर्फ़ आपकी मृत्यु या असमर्थता पर';
+  }
+
+  @override
+  String get privacyErase => 'मिटाएँ';
+
+  @override
+  String get privacyEraseWhat => 'हमेशा के लिए';
+
+  @override
+  String get privacySayErase => 'मेरा डेटा हमेशा के लिए मिटाएँ। आपका खाता बंद होगा';
+
+  @override
+  String get privacyNotice => 'गोपनीयता सूचना';
+
+  @override
+  String privacyAnswerIn(int n) {
+    return '$n दिनों में जवाब';
+  }
+
+  @override
+  String get privacyHeldTitle => 'आपके बारे में हमारे पास क्या है';
+
+  @override
+  String get privacyHeldRecords => 'रिकॉर्ड';
+
+  @override
+  String get privacyHeldMedicines => 'दवाएँ';
+
+  @override
+  String get privacyHeldConsents => 'ABHA सहमति';
+
+  @override
+  String get privacyHeldProfile => 'प्रोफ़ाइल';
+
+  @override
+  String privacyHeldFact(String fact) {
+    String _temp0 = intl.Intl.selectLogic(fact, {
+      'name': 'नाम',
+      'birthDate': 'जन्म तिथि',
+      'sex': 'लिंग',
+      'mobile': 'मोबाइल',
+      'email': 'ईमेल',
+      'other': 'पता',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyHeldAbha(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n अस्पताल और लैब जुड़े',
+      one: '1 अस्पताल या लैब जुड़ा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyHeldNoAbha => 'नहीं जुड़ा';
+
+  @override
+  String get privacyHeldShared => 'किसके साथ साझा';
+
+  @override
+  String get privacyHeldNobody => 'अभी कोई नहीं';
+
+  @override
+  String get privacyHeldProcessors => 'प्रोसेसर';
+
+  @override
+  String get privacyHeldPhone => 'माप और खुराक इसी फ़ोन पर रहते हैं, जब तक आप साझा न करें।';
+
+  @override
+  String get privacyHeldCopy => 'मुझे पूरी कॉपी भेजें';
+
+  @override
+  String get privacyNomineeTitle => 'नॉमिनी चुनें';
+
+  @override
+  String get privacyNomineeWhat => 'आपकी मृत्यु या असमर्थता पर आपके डेटा अधिकार इस्तेमाल करते हैं। कभी भी बदलें।';
+
+  @override
+  String get privacyNomineeNever => 'अभी आपके रिकॉर्ड नहीं देख सकते।';
+
+  @override
+  String privacyNomineeChoose(String name) {
+    return '$name को चुनें';
+  }
+
+  @override
+  String get privacyNomineePick => 'अपना एक संपर्क चुनें';
+
+  @override
+  String privacyNomineeIs(String name) {
+    return '$name आपके नॉमिनी हैं';
+  }
+
+  @override
+  String privacyNomineeSet(String name) {
+    return '$name अब आपके नॉमिनी हैं';
+  }
+
+  @override
+  String get privacyNomineeRemove => 'नॉमिनी हटाएँ';
+
+  @override
+  String get privacyNomineeRemoved => 'नॉमिनी हटाया गया';
+
+  @override
+  String get privacyNomineeNoContacts => 'पहले एक आपातकालीन संपर्क जोड़ें';
+
+  @override
+  String get privacyNomineeAdd => 'संपर्क जोड़ें';
+
+  @override
+  String privacyRelation(String relation) {
+    String _temp0 = intl.Intl.selectLogic(relation, {
+      'spouse': 'पति या पत्नी',
+      'parent': 'माता या पिता',
+      'sibling': 'भाई या बहन',
+      'child': 'बच्चा',
+      'friend': 'दोस्त',
+      'doctor': 'डॉक्टर',
+      'other': 'पड़ोसी',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyCorrectTitle => 'अपना डेटा सुधारें';
+
+  @override
+  String get privacyCorrectNow => 'नाम, फ़ोन, पता';
+
+  @override
+  String get privacyCorrectAtOnce => 'खुद बदलें';
+
+  @override
+  String get privacyCorrectElse => 'कुछ और, जैसे कोई रिकॉर्ड';
+
+  @override
+  String get privacyCorrectHint => 'क्या गलत है, और सही क्या है?';
+
+  @override
+  String get privacyCorrectMissing => 'लिखें कि क्या गलत है';
+
+  @override
+  String get privacyTooLong => '2,000 अक्षर तक';
+
+  @override
+  String get privacyCorrectSend => 'सुधारने को कहें';
+
+  @override
+  String privacyCorrectSent(String day) {
+    return 'भेज दिया। $day तक जवाब';
+  }
+
+  @override
+  String get privacySending => 'भेज रहे हैं…';
+
+  @override
+  String get privacyComplainYou => 'आप';
+
+  @override
+  String get privacyOfficer => 'शिकायत अधिकारी';
+
+  @override
+  String get privacyOfficerNone => 'जोड़ा जाना है';
+
+  @override
+  String privacySayOfficer(String name) {
+    return 'आप भारत में हमारे शिकायत अधिकारी को लिखते हैं: $name';
+  }
+
+  @override
+  String get privacyComplainFirst => 'पहले हमें लिखें';
+
+  @override
+  String get privacyComplainCare => 'इसका आपके इलाज पर कभी असर नहीं पड़ता।';
+
+  @override
+  String get privacyLatest => 'ज़्यादा से ज़्यादा';
+
+  @override
+  String get privacyLatestHours => 'घंटे';
+
+  @override
+  String get privacyLatestDays => 'दिन';
+
+  @override
+  String privacyLatestWhat(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {'confirmed': 'पुष्टि', 'resolved': 'हल', 'other': 'डेटा अनुरोध'});
+    return '$_temp0';
+  }
+
+  @override
+  String privacySayLatest(String what, int n, String unit) {
+    return '$what, $n $unit में';
+  }
+
+  @override
+  String get privacyComplaints => 'आपकी शिकायतें';
+
+  @override
+  String privacyComplaintState(String state, String day) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'sent': 'भेजी गई, पुष्टि बाकी',
+      'confirmed': 'पुष्टि हुई, $day तक जवाब',
+      'other': 'जवाब मिल गया',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyNotResolved => 'हल नहीं हुआ?';
+
+  @override
+  String privacyBody(String body) {
+    String _temp0 = intl.Intl.selectLogic(body, {
+      'board': 'डेटा संरक्षण बोर्ड',
+      'abdm': 'ABDM शिकायत पोर्टल',
+      'council': 'राज्य मेडिकल काउंसिल या NMC',
+      'drugs': 'राज्य औषधि नियंत्रण',
+      'insurance': 'IRDAI बीमा भरोसा',
+      'other': 'राष्ट्रीय उपभोक्ता हेल्पलाइन',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyBodyFor(String body) {
+    String _temp0 = intl.Intl.selectLogic(body, {
+      'board': 'आपके डेटा का उपयोग',
+      'abdm': 'ABHA और सहमति',
+      'council': 'डॉक्टर',
+      'drugs': 'फ़ार्मेसी या दवा',
+      'insurance': 'बीमा क्लेम',
+      'other': 'ऑर्डर और रिफ़ंड',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyCallNumber(String number) {
+    return '$number पर कॉल करें';
+  }
+
+  @override
+  String get privacyOfficerAlso => 'शिकायत अधिकारी डेटा सुरक्षा के लिए भी जवाबदेह हैं।';
+
+  @override
+  String get privacyComplainWrite => 'अपनी शिकायत लिखें';
+
+  @override
+  String get privacyComplainSignIn => 'लिखने के लिए साइन इन करें';
+
+  @override
+  String get privacyOfficerReach => 'शिकायत अधिकारी से कैसे मिलें';
+
+  @override
+  String get privacyOfficerName => 'नाम';
+
+  @override
+  String get privacyOfficerEmail => 'ईमेल';
+
+  @override
+  String get privacyOfficerPhone => 'फ़ोन';
+
+  @override
+  String get privacyOfficerAddress => 'पता';
+
+  @override
+  String get privacyOfficerWrite => 'ईमेल लिखें';
+
+  @override
+  String get privacyOfficerCall => 'कॉल करें';
+
+  @override
+  String get privacyOfficerMissing => 'अभी कोई तय नहीं है। ऐप में की गई शिकायत फिर भी मान्य है।';
+
+  @override
+  String get privacyComplainAbout => 'यह किस बारे में है?';
+
+  @override
+  String privacyComplainTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'dataUse': 'मेरा डेटा',
+      'abha': 'ABHA',
+      'doctor': 'डॉक्टर',
+      'pharmacy': 'फ़ार्मेसी',
+      'insuranceClaim': 'बीमा',
+      'payment': 'भुगतान',
+      'other': 'कुछ और',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyComplainTopicMissing => 'चुनें कि यह किस बारे में है';
+
+  @override
+  String get privacyComplainText => 'क्या हुआ?';
+
+  @override
+  String get privacyComplainTextMissing => 'लिखें कि क्या हुआ';
+
+  @override
+  String get privacyComplainAddFile => 'फ़ाइल जोड़ें';
+
+  @override
+  String get privacyComplainSend => 'शिकायत भेजें';
+
+  @override
+  String privacyComplainSent(String reference) {
+    return 'भेज दी गई। संदर्भ $reference';
+  }
+
+  @override
+  String privacyComplaintSent(String reference, String day) {
+    return '$reference, $day को भेजी';
+  }
+
+  @override
+  String privacyComplaintConfirmBy(String day) {
+    return '$day तक पुष्टि';
+  }
+
+  @override
+  String get privacyComplaintAnswer => 'हमारा जवाब';
+
+  @override
+  String get privacyComplaintNext => 'अगर हम हल न करें';
+
+  @override
+  String privacyAiFrom(String kinds) {
+    return '$kinds';
+  }
+
+  @override
+  String get privacyAiYours => 'आपका असिस्टेंट';
+
+  @override
+  String privacyAiMany(int n) {
+    return '$n असिस्टेंट';
+  }
+
+  @override
+  String get privacyAiNobody => 'कोई नहीं';
+
+  @override
+  String get privacyAiRecord => 'आपके रिकॉर्ड';
+
+  @override
+  String privacyAiCanRead(String who, String kinds) {
+    return '$who पढ़ सकता है: $kinds';
+  }
+
+  @override
+  String get privacyAiNone => 'कोई असिस्टेंट नहीं पढ़ सकता';
+
+  @override
+  String privacyAiManyRead(int n) {
+    return '$n पढ़ सकते हैं';
+  }
+
+  @override
+  String get privacyAiOnlyReads => 'सिर्फ़ पढ़ता है';
+
+  @override
+  String get privacyAiEndsItself => 'अपने आप खत्म';
+
+  @override
+  String get privacyAiSevenDays => '7 दिन बाद खत्म';
+
+  @override
+  String get privacyAiListed => 'हर बार पढ़ना सूची में';
+
+  @override
+  String privacyAiLastRead(String when) {
+    return '$when को पढ़ा';
+  }
+
+  @override
+  String get privacyAiNotRead => 'अभी कुछ नहीं पढ़ा';
+
+  @override
+  String get privacyAiNotBack => 'जो इसने पढ़ लिया, वह वापस नहीं लिया जा सकता';
+
+  @override
+  String get privacyAiConnect => 'असिस्टेंट जोड़ें';
+
+  @override
+  String get privacyAiWaiting => 'आपके वहाँ साइन इन करने का इंतज़ार';
+
+  @override
+  String get privacyAiWaitingNothing => 'यह अभी कुछ नहीं पढ़ सकता।';
+
+  @override
+  String get privacyAiOpenAgain => 'पेज फिर खोलें';
+
+  @override
+  String get privacyAiRead => 'पढ़ सकता है';
+
+  @override
+  String get privacyAiCannot => 'नहीं कर सकता';
+
+  @override
+  String get privacyAiCannotWhat => 'साइन, भुगतान, साझा या हटाना';
+
+  @override
+  String get privacyAiLast => 'पिछली बार पढ़ा';
+
+  @override
+  String get privacyAiNothing => 'अभी कुछ नहीं';
+
+  @override
+  String get privacyAiEnds => 'खत्म';
+
+  @override
+  String get privacyAiReads => 'इसने क्या पढ़ा';
+
+  @override
+  String get privacyAiAllReads => 'आपके रिकॉर्ड किसने देखे';
+
+  @override
+  String get privacyAiNotChecked => 'हमने इसे नहीं जाँचा। यह डॉक्टर नहीं है।';
+
+  @override
+  String get privacyAiStop => 'पहुँच रोकें';
+
+  @override
+  String get privacyAiStopped => 'रोक दिया। अब यह नहीं पढ़ सकता';
+
+  @override
+  String get privacyAiGone => 'यह पहले ही खत्म हो चुका था';
+
+  @override
+  String get privacyAiPick => 'यह क्या पढ़ सकता है?';
+
+  @override
+  String get privacyAiPickPapers => 'कागज़ात में एलर्जी और मानसिक स्वास्थ्य के नोट भी हैं।';
+
+  @override
+  String get privacyAiPickFirst => 'कम से कम एक चुनें';
+
+  @override
+  String get privacyAiGoOn => 'सहमत, असिस्टेंट चुनें';
+
+  @override
+  String get privacyAiOpens => 'एक पेज खुलेगा। वहाँ आप साइन इन करेंगे।';
+
+  @override
+  String get privacyAiAdults => 'सिर्फ़ वयस्कों के लिए';
+
+  @override
+  String get privacyAiAdultsWhy => '18 से कम उम्र में असिस्टेंट नहीं जोड़ सकते।';
+
+  @override
+  String get privacyAiBorn => 'पहले अपनी जन्म तिथि जोड़ें';
+
+  @override
+  String get privacyAiBornWhy => 'असिस्टेंट सिर्फ़ वयस्कों के लिए हैं।';
+
+  @override
+  String get privacyAiBornAdd => 'आपका विवरण';
+
+  @override
   String get profileLanguage => 'भाषा';
 
   @override
@@ -5661,4 +6827,79 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'कदम', 'glasses': 'गिलास', 'other': '$unit'});
     return '$_temp0';
   }
+
+  @override
+  String get deleteTitle => 'अपना खाता हटाएँ?';
+
+  @override
+  String get deleteSub => 'रिकॉर्ड, दवाएँ, संपर्क और सेटिंग हट जाएँगे।';
+
+  @override
+  String get deleteAfter => '14 दिन बाद मिटेगा';
+
+  @override
+  String get deleteLaw => 'कानून कुछ रिकॉर्ड रखता है';
+
+  @override
+  String get deleteAbha => 'आपका ABHA रहेगा';
+
+  @override
+  String get deleteTick => 'मैं समझता/समझती हूँ: 14 दिन बाद यह वापस नहीं होगा';
+
+  @override
+  String get deleteTickFirst => 'पहले खाना चुनें';
+
+  @override
+  String get deleteDo => 'मेरा खाता हटाएँ';
+
+  @override
+  String get deleteBusy => 'आपका खाता बंद हो रहा है…';
+
+  @override
+  String get deleteKeep => 'मेरा खाता रखें';
+
+  @override
+  String get deleteCopyFirst => 'पहले मेरा डेटा डाउनलोड करें';
+
+  @override
+  String deleteCopyWait(String day) {
+    return 'आपकी कॉपी $day तक आएगी। हटाने से पहले उसका इंतज़ार करें।';
+  }
+
+  @override
+  String get deleteCopyReady => 'आपकी कॉपी \"आपके डेटा अधिकार\" में तैयार है।';
+
+  @override
+  String get deleteMeans => 'इसका मतलब';
+
+  @override
+  String get deleteMeansClose => 'यह अभी बंद होगा और 14 दिन बाद मिटेगा। रखना हो तो उससे पहले साइन इन करें।';
+
+  @override
+  String get deleteMeansLaw => 'कानून के लिए बंद रखे जाते हैं: परामर्श 3 वर्ष, बिल, लॉग 1 वर्ष।';
+
+  @override
+  String get deleteMeansAbha => 'आपका ABHA NHA के पास रहता है। हम सिर्फ़ उसे अलग करते हैं।';
+
+  @override
+  String get deleteMeansShares => 'सभी साझेदारी, सहमति और स्वास्थ्य डेटा का उपयोग खत्म। वे खत्म ही रहेंगे।';
+
+  @override
+  String get deleteMeansPhone => 'इस फ़ोन पर रखे माप और खुराक अभी हटेंगे, चाहे आप लौट आएँ।';
+
+  @override
+  String deleteDone(String day, String reference) {
+    return 'खाता बंद हुआ। $day को मिटेगा, संदर्भ $reference';
+  }
+
+  @override
+  String get deleteUnsure => 'जवाब नहीं आया। कनेक्शन देखें और फिर कोशिश करें';
+
+  @override
+  String copyComing(String day) {
+    return 'आपका डेटा $day तक आएगा';
+  }
+
+  @override
+  String get copyAlready => 'यह पहले से आ रहा है';
 }

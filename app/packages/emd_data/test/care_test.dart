@@ -297,6 +297,21 @@ void main() {
       expect(lengths, [1, 1, 2]);
     });
 
+    test('an assistant that is still signing in gets nothing once all sharing was stopped', () async {
+      await rights.connectAiAssistant([RecordKind.wellness]);
+      h.clock.skip(const Duration(seconds: 5));
+      await h.read(personRepository).stopAllSharing();
+      h.clock.skip(const Duration(seconds: 10));
+      expect(await h.load(aiAssistantsProvider), isEmpty);
+    });
+
+    test('every reading of an assistant is in the log of who saw the records', () async {
+      final assistant = (await h.load(aiAssistantsProvider)).single;
+      final reads = h.server.list('listRecordAccesses').where((a) => a['consentId'] == assistant.id);
+      expect(reads, isNotEmpty);
+      expect(DateTime.parse(reads.first['at'] as String), assistant.lastReadAt);
+    });
+
     test('a doctor can open the page until the person stops it, and the log says so', () async {
       final view = await rights.shareDoctorView(_page(), key: 'k1');
       expect((view.patient.name, view.patient.age, view.patient.sex), ('Aarav Patel', 35, DoctorViewSex.male));

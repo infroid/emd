@@ -18,6 +18,9 @@ final Map<String, Handler> sharingHandlers = {
 List<Json> _assistants(MockCall c) => c.server.list('listAiAssistants')..removeWhere((a) => !lasts(c, a));
 List<Json> _views(MockCall c) => c.server.list('listDoctorViews')..removeWhere((v) => !lasts(c, v));
 
+/// When the person stopped all sharing. The area `me` adds to it.
+List<DateTime> stopsOfSharing(MockCall c) => c.server.keep('stopsOfSharing', () => <DateTime>[]);
+
 /// Every page the person has ever shared, by id. The pages themselves are gone when they end.
 Set<Object?> _shared(MockCall c) => c.server.keep('sharedDoctorViews', () => <Object?>{});
 
@@ -30,19 +33,19 @@ Object? _stop(MockCall c, List<Json> all, String? id, String missing) {
 Object? _connect(MockCall c) {
   final kinds = c.body['recordKinds'] as List;
   if (kinds.isEmpty) throw const No('no_kinds', status: 422);
-  // Meanwhile the person signs in to the assistant in the browser.
+  // Meanwhile the person signs in to the assistant in the browser. If they stop all sharing in between, nothing comes of it.
   const wait = Duration(seconds: 10);
-  final id = c.server.newId('ai'), at = c.now.add(wait);
-  c.server.later(
-    wait,
-    () => c.server.list('listAiAssistants').insert(0, {
+  final id = c.server.newId('ai'), asked = c.now, at = asked.add(wait);
+  c.server.later(wait, () {
+    if (stopsOfSharing(c).any((stopped) => !stopped.isBefore(asked))) return;
+    c.server.list('listAiAssistants').insert(0, {
       'id': id,
       'name': 'My AI assistant',
       'recordKinds': kinds,
       'connectedAt': stamp(at),
       'endsAt': stamp(at.add(const Duration(days: 7))),
-    }),
-  );
+    });
+  });
   return {
     'url': 'https://connect.example.com/assistants/$id',
     'validUntil': stamp(c.now.add(const Duration(minutes: 10))),

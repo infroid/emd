@@ -31,6 +31,7 @@ class EmdRow extends StatelessWidget {
     this.unit,
     this.valueTone = Tone.plain,
     this.end,
+    this.arrow = false,
     this.onPressed,
     this.acts = false,
     this.danger = false,
@@ -63,6 +64,9 @@ class EmdRow extends StatelessWidget {
 
   /// A switch, a stepper, a status, a small dial, a line or a leaf on the right.
   final Widget? end;
+
+  /// [end] only shows something, so the arrow stays beside it.
+  final bool arrow;
   final VoidCallback? onPressed;
 
   /// It does something at once instead of opening a page.
@@ -179,7 +183,7 @@ class EmdRow extends StatelessWidget {
 
   Widget _right(BuildContext context) {
     final c = context.c, small = context.side < 24;
-    final arrow = onPressed != null && end == null && picked == null && !acts;
+    final arrow = onPressed != null && (end == null || this.arrow) && picked == null && !acts;
     final unitText = unit == null ? null : EmdType.small.copyWith(color: c.muted);
     return Row(
       mainAxisSize: MainAxisSize.min,

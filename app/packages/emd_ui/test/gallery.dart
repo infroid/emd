@@ -170,6 +170,7 @@ class _Rows extends StatelessWidget {
       ),
       const Gap(),
       const EmdMore('Details', children: [Words.small('Order 1042')]),
+      const EmdMore('Fees show before you pay', obj: Obj.receipt, children: [Words.small('Refunds too')]),
       const EmdMore(
         'More',
         open: true,
@@ -538,6 +539,14 @@ class _RingsPage extends StatelessWidget {
             'Cholesterol',
             obj: Obj.lab,
             end: EmdMiniDial.end(tone: RingPart.watch),
+            onPressed: _nothing,
+          ),
+          EmdRow(
+            'Lakeside Hospital',
+            sub: 'Lipid panel',
+            lead: EmdAvatar('LH'),
+            end: EmdObject(Obj.lab, size: 32),
+            arrow: true,
             onPressed: _nothing,
           ),
           EmdRow(

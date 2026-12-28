@@ -312,7 +312,7 @@ void main() {
     final first = await shares.report('v1');
     h.clock.skip(const Duration(hours: 1));
     expect((await shares.report('v1')).reportedAt, first.reportedAt);
-    expect((await accesses()).first.reportedAt, isNotNull);
+    expect((await accesses()).firstWhere((a) => a.id == 'v1').reportedAt, isNotNull);
     await expectLater(shares.report('v7'), refused('own_access'));
     await expectLater(shares.report('nope'), refused('not_found'));
   });

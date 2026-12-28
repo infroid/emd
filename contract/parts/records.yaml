@@ -520,10 +520,13 @@ components:
         record: { $ref: "#/components/schemas/RecordRef", description: "The record, when it was one. Left out for several" }
         at: { type: string, format: date-time }
         allowedBy: { $ref: "#/components/schemas/RecordAccessBasis" }
-        consentId: { type: string, description: The consent in the area abha or the share in this one. Left out when there is none to open }
+        consentId: { type: string, description: "The consent in the area abha, the share in this one, or the assistant in care. Left out when there is none to open" }
         accessEndsAt: { type: string, format: date-time, description: When what allowed it ends or ended. Left out for `yourself` }
         reportedAt: { type: string, format: date-time, description: When the person reported it }
-    RecordViewerKind: { type: string, enum: [doctor, facility, insurer, app, you] }
+    RecordViewerKind:
+      type: string
+      description: "`app`: another health app, or an AI assistant of the area care"
+      enum: [doctor, facility, insurer, app, you]
     RecordAccessAction: { type: string, enum: [viewed, exported] }
     RecordAccessBasis:
       type: string
