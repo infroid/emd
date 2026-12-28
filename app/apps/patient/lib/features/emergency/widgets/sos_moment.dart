@@ -25,7 +25,6 @@ class SosMoment extends ConsumerWidget {
   }
 
   Widget _dial(BuildContext context, WidgetRef ref) {
-    final low = MediaQuery.sizeOf(context).height < 700, wide = now.crew?.estimateMinutes != null;
     return EmdDial.parts(
       switch (now.phase) {
         SosPhase.sending => const [RingPart.todo, RingPart.todo],
@@ -35,7 +34,7 @@ class SosMoment extends ConsumerWidget {
         SosPhase.unsure => const [RingPart.watch, RingPart.todo],
         SosPhase.over => const [RingPart.todo, RingPart.todo],
       },
-      size: low ? 132 : (wide ? 176 : 160),
+      size: MediaQuery.sizeOf(context).height < 700 ? 132 : 176,
       label: _label(context),
       children: _face(context, ref),
     );

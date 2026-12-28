@@ -33,7 +33,7 @@ void main() {
     expect(find.text('Ask for emergency help?'), findsOneWidget);
     await phone.press('Cancel');
     expect(phone.alarms, 0);
-    tester.semantics.tap(find.semantics.byLabel(RegExp('SOS. Ask for')));
+    tester.semantics.tap(find.semantics.byLabel(RegExp('Ask for emergency help')));
     await phone.wait();
     await phone.press('Send request');
     expect((phone.alarms, phone.page), (1, 'sosPending'));
@@ -46,7 +46,7 @@ void main() {
     expect(find.text('No answer yet'), findsOneWidget);
     expect(find.text('0:12'), findsOneWidget);
     expect(find.textContaining('No help is confirmed.'), findsOneWidget);
-    expect(find.text('No message confirmed'), findsOneWidget);
+    expect(find.text('Not confirmed'), findsNWidgets(2), reason: 'neither the service nor the contacts');
 
     tester.element(find.byType(EmdPage)).start('sos');
     await phone.wait();
@@ -92,7 +92,7 @@ void main() {
     await phone.hold();
     await phone.pass(const Duration(seconds: 4));
     await phone.press('Cancel request');
-    expect(find.text('This does not call anyone off'), findsOneWidget);
+    expect(find.text('This does not stop 112 or a service'), findsOneWidget);
     await phone.press('Keep the request open');
     expect(phone.memory.read(sosProvider), isNotNull);
 

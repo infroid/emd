@@ -106,10 +106,10 @@ class AppWordsEn extends AppWords {
   String get emergencyLetGo => 'Let go to cancel';
 
   @override
-  String get emergencySaySos => 'SOS. Ask for emergency help';
+  String get emergencySaySos => 'SOS, hold 3 seconds. Ask for emergency help';
 
   @override
-  String get emergencyNotHelp => 'Not help until a service answers.';
+  String get emergencyNotHelp => 'No help is confirmed until a service answers.';
 
   @override
   String get emergencyOffline => 'You are offline, an SOS cannot be sent.';
@@ -164,6 +164,18 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String emergencyPlaceKey(String place) {
+    String _temp0 = intl.Intl.selectLogic(place, {
+      'on': 'On, share now',
+      'notChecked': 'Not checked',
+      'offInPrivacy': 'Off in Privacy',
+      'refused': 'Blocked, not sent',
+      'other': 'Not checked',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String emergencySharedUntil(String time) {
     return 'Shared until $time';
   }
@@ -194,7 +206,7 @@ class AppWordsEn extends AppWords {
   String get emergencyAskTitle => 'Ask for emergency help?';
 
   @override
-  String get emergencyAskSub => 'Not help until a service answers. Call 112 if you need it now.';
+  String get emergencyAskSub => 'No help is confirmed until a service answers. Call 112 if you need it now.';
 
   @override
   String get emergencySend => 'Send request';
@@ -203,7 +215,7 @@ class AppWordsEn extends AppWords {
   String get emergencyYou => 'You';
 
   @override
-  String get emergencyService => 'Service';
+  String get emergencyService => 'Emergency service';
 
   @override
   String get emergencySayNothingSent => 'From you to the emergency service. Nothing is sent yet';
@@ -310,30 +322,13 @@ class AppWordsEn extends AppWords {
   String get emergencyNotConfirmed => 'Not confirmed';
 
   @override
-  String get emergencyNotReached => 'Not reached';
-
-  @override
-  String emergencySayWay(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'sending': 'Your request is on its way to the emergency service',
-      'waiting': 'Your request was sent to the emergency service',
-      'unsure': 'Nobody knows if your request got to the emergency service',
-      'other': 'Your request did not get to the emergency service',
-    });
-    return '$_temp0';
+  String emergencySayTold(String who, String told) {
+    return 'Your $who, $told';
   }
-
-  @override
-  String emergencySayHasIt(String service) {
-    return '$service has your request';
-  }
-
-  @override
-  String get emergencyNoMessage => 'No message confirmed';
 
   @override
   String emergencyReached(int n, int all) {
-    return 'Message reached $n of $all';
+    return '$n of $all reached';
   }
 
   @override
@@ -473,7 +468,7 @@ class AppWordsEn extends AppWords {
   String get emergencyCancelTitle => 'Cancel this request?';
 
   @override
-  String get emergencyCallGoesOn => 'A 112 call goes on';
+  String get emergencyCallGoesOn => 'Any 112 call stays open';
 
   @override
   String emergencyWhoHasIt(String phase) {
@@ -488,7 +483,13 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get emergencyCallsNobodyOff => 'This does not call anyone off';
+  String emergencyCallsNobodyOff(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'nobody': 'This does not stop a 112 call',
+      'other': 'This does not stop 112 or a service',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get emergencyTell112 => 'If you called 112, tell them yourself.';
@@ -587,7 +588,7 @@ class AppWordsEn extends AppWords {
   String get emergencyThen => 'Then';
 
   @override
-  String get emergencyGoesWithSos => 'Goes with every SOS.';
+  String get emergencyGoesWithSos => 'This list goes with every SOS.';
 
   @override
   String get emergencyAddContact => 'Add a contact';
@@ -611,7 +612,9 @@ class AppWordsEn extends AppWords {
   String get emergencyPhone => 'Phone';
 
   @override
-  String get emergencyByText => 'They confirm by text';
+  String emergencyByText(String demo) {
+    return 'They confirm by text. $demo';
+  }
 
   @override
   String get emergencyNameWrong => 'Enter their name';
@@ -640,10 +643,10 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get emergencyTheyGet => 'They get in an SOS';
+  String get emergencyTheyGet => 'In an SOS they get';
 
   @override
-  String get emergencyGetPlace => 'Live location';
+  String get emergencyGetPlace => 'Your live location';
 
   @override
   String get emergencyGetSms => 'A message';
@@ -840,7 +843,7 @@ class AppWordsEn extends AppWords {
   String get emergencyDone => 'Done';
 
   @override
-  String get emergencyRely => 'Responders rely on this in every SOS.';
+  String get emergencyRely => 'Shared in every SOS and emergency access. Keep it exact.';
 
   @override
   String get emergencyBlood => 'Blood group';
@@ -943,7 +946,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get emergencyNobodyWasTold => 'Nobody was told, no record was opened.';
+  String get emergencyMadeUp => 'These are made-up samples. None of this happened.';
 
   @override
   String get emergencyRunTest => 'Run a test alert';
@@ -1027,9 +1030,6 @@ class AppWordsEn extends AppWords {
   String get emergencyTriedNote => 'Tried in this demo. Nobody was reached.';
 
   @override
-  String get emergencyWhatHappened => 'What happened';
-
-  @override
   String get emergencyStatus => 'Status';
 
   @override
@@ -1080,6 +1080,19 @@ class AppWordsEn extends AppWords {
       'testStarted': 'Test started',
       'testFinished': 'Nothing was sent',
       'other': '$name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyStep(String event) {
+    String _temp0 = intl.Intl.selectLogic(event, {
+      'answered': 'Service answered',
+      'crewNamed': 'Crew named',
+      'abhaAccessGranted': 'Records opened',
+      'crewArrived': 'Crew arrived',
+      'admitted': 'Admitted',
+      'other': '',
     });
     return '$_temp0';
   }

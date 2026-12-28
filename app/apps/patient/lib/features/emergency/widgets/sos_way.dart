@@ -6,48 +6,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 
-/// How far an SOS got, from the person to a control room. Never an ambulance at the end: an answer does not send one.
+/// Where an SOS would go, before it is sent: to a control room. Never an ambulance at the end, because an answer does not send one.
 class SosWay extends ConsumerWidget {
-  const SosWay({
-    super.key,
-    required this.at,
-    required this.label,
-    this.ride,
-    this.service,
-    this.told,
-    this.tone = RingPart.done,
-  });
-  final double at;
-  final String label;
-  final Obj? ride;
-
-  /// The one that answered.
-  final String? service;
-
-  /// How it stands there: "Not confirmed".
-  final String? told;
-  final RingPart tone;
+  const SosWay({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, name = ref.watch(personProvider).value?.name ?? '';
     return EmdWay(
-      at: at,
-      ride: ride,
-      tone: tone,
+      at: 0,
+      ride: Obj.sos,
       from: WayEnd(
         w.emergencyYou,
         initials: initialsOf(name),
         pic: pictureOf(name),
         icon: name.isEmpty ? EmdIcons.person : null,
       ),
-      to: WayEnd(
-        service ?? w.emergencyService,
-        pic: Obj.headset,
-        sub: told,
-        tone: tone == RingPart.late ? Tone.bad : Tone.warn,
-      ),
-      label: label,
+      to: WayEnd(w.emergencyService, pic: Obj.headset),
+      label: w.emergencySayNothingSent,
     );
   }
 }

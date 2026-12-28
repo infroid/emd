@@ -60,35 +60,23 @@ class _Story extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, r = request;
+    final w = context.words, r = request, steps = mainSteps(r);
     final (title, more) = context.outcomeOf(r);
     final note = !usesMock ? null : (isSample(r) ? w.emergencySampleNote : w.emergencyTriedNote);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdMoment(
-          title,
-          obj: requestObj(r),
-          words: more,
-          children: [if (note != null) Words.small(note, tone: Tone.warn, center: true)],
-        ),
+        EmdMoment(title, small: true, obj: requestObj(r), words: more),
+        if (note != null) Words.small(note, tone: Tone.warn, center: true),
         const Gap(),
-        EmdPath([
-          for (final e in mainStops(r))
-            Station(
-              context.eventOf(e),
-              icon: eventIcon(e.event),
-              state: StationState.done,
-              time: _clock(context, e.at),
-            ),
-        ], label: w.emergencyWhatHappened),
-        const Gap(),
+        EmdTimeline([for (final e in steps) Stop(context.stepOf(e), sub: context.say.time(e.at))]),
         EmdMore(
           w.emergencyDetails,
           children: [
-            EmdTimeline([for (final e in r.timeline) Stop(context.eventOf(e), sub: context.say.time(e.at))]),
-            const Gap(),
             EmdFactLines([
+              for (final e in r.timeline)
+                if (!steps.contains(e) || context.stepOf(e) != context.eventOf(e))
+                  FactLine(context.say.time(e.at), context.eventOf(e)),
               FactLine(w.emergencyStatus, context.statusOf(r) ?? w.emergencyState(EmergencyRequestState.ended.name)),
               if (r.kind == EmergencyRequestKind.sos) FactLine(w.emergencyWho, r.answer?.service ?? w.emergencyNobody),
               FactLine(w.emergencyShared, context.itemsOf(r.answer?.accepted ?? r.includes)),
@@ -99,9 +87,6 @@ class _Story extends StatelessWidget {
       ],
     );
   }
-
-  /// "6:42". The head says which half of the day it began in, and six stations have no room for more.
-  static String _clock(BuildContext context, DateTime at) => context.say.time(at).split(' ').first;
 }
 
 /// What is done rarely: a report to give to somebody, and saying that something is wrong.

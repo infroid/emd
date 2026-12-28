@@ -37,7 +37,7 @@ class IncidentsScreen extends ConsumerWidget {
                   EmdSection(w.emergencySamples, first: own.isEmpty),
                   _Slab(samples, what: w.emergencySamples),
                   const Gap(),
-                  Words.small(w.emergencyNobodyWasTold, center: true),
+                  Words.small(w.emergencyMadeUp, center: true),
                 ] else if (own.isEmpty)
                   EmdEmpty(w.emergencyNoRequests, obj: Obj.sos, words: w.emergencyNoRequestsSub),
                 if (page.next != null) Older(ref.read(emergencyRequestsProvider.notifier).more),

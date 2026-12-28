@@ -16,7 +16,7 @@ import 'sos_details.dart';
 import 'sos_moment.dart';
 import 'sos_sheets.dart';
 import 'sos_trial_box.dart';
-import 'sos_words.dart';
+import 'who_is_told.dart';
 
 /// Everything after the hold, from sending to closing. One page owns every state, so no address can show help by itself.
 class SosRequest extends ConsumerStatefulWidget {
@@ -93,16 +93,7 @@ class _SosRequestState extends ConsumerState<SosRequest> {
     return [
       if (now.offline) EmdStateLine.offline(context.words.emergencyMayBeOld),
       SosMoment(now),
-      if (phase.failed) const _WaysOn(),
-      if (now.crew case final crew?) ...[
-        const Gap(),
-        EmdSlab(
-          children: [EmdRow(crew.unit, sub: crew.vehicle, obj: Obj.ambulance)],
-        ),
-        const Gap(),
-      ],
-      if (!phase.failed && phase != SosPhase.over) ContactsTold(now),
-      if (phase != SosPhase.over) context.wayOf(now),
+      if (phase.failed) const _WaysOn() else if (phase != SosPhase.over) WhoIsTold(now),
       SosDetails(now),
       if (usesMock) const SosTrialBox(),
     ];
@@ -117,7 +108,7 @@ class _WaysOn extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, contacts = ref.watch(contactsProvider).value ?? const [];
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: EmdSpace.gap),
+      padding: const EdgeInsets.symmetric(vertical: EmdSpace.slab),
       child: EmdKeys([
         KeyItem(
           w.tryAgain,

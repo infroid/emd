@@ -12,6 +12,7 @@ import 'medical_draft.dart';
 import 'widgets/blood_dial.dart';
 import 'widgets/call_key.dart';
 import 'widgets/shown_sheet.dart';
+import 'widgets/sos_words.dart';
 
 /// What a stranger has to read in an emergency: blood group and allergies first.
 class MedicalScreen extends ConsumerWidget {
@@ -74,8 +75,23 @@ class _Known extends StatelessWidget {
         const Gap(),
         id.conditions.isEmpty
             ? Words(w.emergencyNoConditions, tone: Tone.muted, center: true)
-            : EmdRings([for (final c in id.conditions) RingItem(c, obj: conditionObj(c))], size: 72),
+            : _Shelf([for (final c in id.conditions) SignItem(c, obj: conditionObj(c))]),
       ],
+    );
+  }
+}
+
+/// Signs, three to a row. With large letters on a small phone two, so that no name of a medicine is broken.
+class _Shelf extends StatelessWidget {
+  const _Shelf(this.items);
+  final List<SignItem> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final row = context.tight ? 2 : 3;
+    return Column(
+      spacing: EmdSpace.gap,
+      children: [for (var i = 0; i < items.length; i += row) EmdSigns(items.skip(i).take(row).toList())],
     );
   }
 }
@@ -97,7 +113,9 @@ class _Medicines extends ConsumerWidget {
               )
             : EmdSection(w.emergencyCountOf(MedicalPart.medicines.name, all.length)),
         if (all != null && all.isNotEmpty)
-          EmdRings([for (final m in all) RingItem(m.name, obj: m.obj, sub: m.strength)], size: 72),
+          _Shelf([
+            for (final m in all) SignItem([m.name, ?m.strength].join('\n'), obj: m.obj),
+          ]),
       ],
     );
   }

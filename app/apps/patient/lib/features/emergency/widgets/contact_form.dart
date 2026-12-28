@@ -85,10 +85,12 @@ class _ContactFormState extends ConsumerState<ContactForm> {
   @override
   Widget build(BuildContext context) {
     final w = context.words, old = widget.old, name = _draft.name.trim();
+    final demo = usesMock ? w.emergencyDemo : '';
     final others = (ref.watch(contactsProvider).value ?? const <Contact>[]).where((c) => c.id != old?.id).toList();
     return EmdPage(
       head: EmdHead(old == null ? w.emergencyAddContact : w.emergencyChangeContact, leading: const BackKey()),
       foot: EmdFoot(
+        note: old == null ? w.emergencyByText(demo).trim() : (usesMock ? demo : null),
         children: [
           EmdButton(_busy ? w.emergencySaving : w.emergencySaveContact, onPressed: _busy ? null : _save),
           if (old != null && others.isNotEmpty)
@@ -96,8 +98,7 @@ class _ContactFormState extends ConsumerState<ContactForm> {
         ],
       ),
       children: [
-        Center(child: EmdAvatar(initialsOf(name), pic: name.isEmpty ? Obj.people : pictureOf(name), size: 92)),
-        const Gap(),
+        if (old != null) ...[Center(child: EmdAvatar(initialsOf(name), pic: pictureOf(name), size: 92)), const Gap()],
         _fields(w),
         EmdSection(w.emergencyTheyAre),
         _relations(context),
@@ -108,8 +109,6 @@ class _ContactFormState extends ConsumerState<ContactForm> {
           SignItem(w.emergencyGetSms, obj: Obj.mobile),
           SignItem(w.emergencyGetUntil, obj: Obj.sos),
         ]),
-        const Gap(),
-        if (usesMock) Words.small(w.emergencyDemo, center: true),
       ],
     );
   }
@@ -130,7 +129,6 @@ class _ContactFormState extends ConsumerState<ContactForm> {
         w.emergencyPhone,
         start: _draft.phone,
         hint: '+91 00000 00000',
-        help: widget.old == null ? w.emergencyByText : null,
         keyboard: TextInputType.phone,
         error: switch (_draft.phoneFault) {
           PhoneFault.digits when _tried => w.emergencyPhoneDigits,

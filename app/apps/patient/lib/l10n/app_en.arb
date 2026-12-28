@@ -32,8 +32,8 @@
   "emergencyPast": "Past requests",
   "emergencyHold": "Hold 3 seconds",
   "emergencyLetGo": "Let go to cancel",
-  "emergencySaySos": "SOS. Ask for emergency help",
-  "emergencyNotHelp": "Not help until a service answers.",
+  "emergencySaySos": "SOS, hold 3 seconds. Ask for emergency help",
+  "emergencyNotHelp": "No help is confirmed until a service answers.",
   "emergencyOffline": "You are offline, an SOS cannot be sent.",
   "emergencyCallAndSay": "Call 112 and say where you are.",
   "emergencyCall112": "Call 112",
@@ -75,6 +75,14 @@
       }
     }
   },
+  "emergencyPlaceKey": "{place, select, on{On, share now} notChecked{Not checked} offInPrivacy{Off in Privacy} refused{Blocked, not sent} other{Not checked}}",
+  "@emergencyPlaceKey": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
   "emergencySharedUntil": "Shared until {time}",
   "@emergencySharedUntil": {
     "placeholders": {
@@ -104,10 +112,10 @@
   "emergencyShow": "Show",
   "emergencyShowIt": "Show it",
   "emergencyAskTitle": "Ask for emergency help?",
-  "emergencyAskSub": "Not help until a service answers. Call 112 if you need it now.",
+  "emergencyAskSub": "No help is confirmed until a service answers. Call 112 if you need it now.",
   "emergencySend": "Send request",
   "emergencyYou": "You",
-  "emergencyService": "Service",
+  "emergencyService": "Emergency service",
   "emergencySayNothingSent": "From you to the emergency service. Nothing is sent yet",
   "emergencyStillOpen": "Your SOS is still open",
   "emergencyStillOpenSub": "It started {time}. A new one does not close it.",
@@ -176,25 +184,18 @@
   },
   "emergencyNoCrew": "No crew yet",
   "emergencyNotConfirmed": "Not confirmed",
-  "emergencyNotReached": "Not reached",
-  "emergencySayWay": "{phase, select, sending{Your request is on its way to the emergency service} waiting{Your request was sent to the emergency service} unsure{Nobody knows if your request got to the emergency service} other{Your request did not get to the emergency service}}",
-  "@emergencySayWay": {
+  "emergencySayTold": "Your {who}, {told}",
+  "@emergencySayTold": {
     "placeholders": {
-      "phase": {
+      "who": {
+        "type": "String"
+      },
+      "told": {
         "type": "String"
       }
     }
   },
-  "emergencySayHasIt": "{service} has your request",
-  "@emergencySayHasIt": {
-    "placeholders": {
-      "service": {
-        "type": "String"
-      }
-    }
-  },
-  "emergencyNoMessage": "No message confirmed",
-  "emergencyReached": "Message reached {n} of {all}",
+  "emergencyReached": "{n} of {all} reached",
   "@emergencyReached": {
     "placeholders": {
       "n": {
@@ -283,7 +284,7 @@
   },
   "emergencyTrialCrew": "The answer names a crew",
   "emergencyCancelTitle": "Cancel this request?",
-  "emergencyCallGoesOn": "A 112 call goes on",
+  "emergencyCallGoesOn": "Any 112 call stays open",
   "emergencyWhoHasIt": "{phase, select, answered{A service has answered} notSent{No service has it} offline{No service has it} unsure{A service may have it} other{No service has answered}}",
   "@emergencyWhoHasIt": {
     "placeholders": {
@@ -292,7 +293,14 @@
       }
     }
   },
-  "emergencyCallsNobodyOff": "This does not call anyone off",
+  "emergencyCallsNobodyOff": "{who, select, nobody{This does not stop a 112 call} other{This does not stop 112 or a service}}",
+  "@emergencyCallsNobodyOff": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "emergencyTell112": "If you called 112, tell them yourself.",
   "emergencyTellThem": "A service may still come, so tell them.",
   "emergencyCancelAndKeep": "Cancel and keep a record",
@@ -375,7 +383,7 @@
     }
   },
   "emergencyThen": "Then",
-  "emergencyGoesWithSos": "Goes with every SOS.",
+  "emergencyGoesWithSos": "This list goes with every SOS.",
   "emergencyAddContact": "Add a contact",
   "emergencyNoContacts": "No contacts saved",
   "emergencyNoContactsSub": "Add someone who should know in an emergency.",
@@ -383,7 +391,14 @@
   "emergencyName": "Name",
   "emergencyNameHint": "Full name",
   "emergencyPhone": "Phone",
-  "emergencyByText": "They confirm by text",
+  "emergencyByText": "They confirm by text. {demo}",
+  "@emergencyByText": {
+    "placeholders": {
+      "demo": {
+        "type": "String"
+      }
+    }
+  },
   "emergencyNameWrong": "Enter their name",
   "emergencyPhoneShort": "Enter the full number",
   "emergencyPhoneDigits": "Use digits only",
@@ -399,8 +414,8 @@
       }
     }
   },
-  "emergencyTheyGet": "They get in an SOS",
-  "emergencyGetPlace": "Live location",
+  "emergencyTheyGet": "In an SOS they get",
+  "emergencyGetPlace": "Your live location",
   "emergencyGetSms": "A message",
   "emergencyGetUntil": "Until the SOS ends",
   "emergencySaveContact": "Save contact",
@@ -547,7 +562,7 @@
   "emergencyAccess": "Emergency access",
   "emergencyAccessSub": "For doctors",
   "emergencyDone": "Done",
-  "emergencyRely": "Responders rely on this in every SOS.",
+  "emergencyRely": "Shared in every SOS and emergency access. Keep it exact.",
   "emergencyBlood": "Blood group",
   "emergencySayBlood": "Blood group {group}",
   "@emergencySayBlood": {
@@ -629,7 +644,7 @@
       }
     }
   },
-  "emergencyNobodyWasTold": "Nobody was told, no record was opened.",
+  "emergencyMadeUp": "These are made-up samples. None of this happened.",
   "emergencyRunTest": "Run a test alert",
   "emergencyNobodyIsTold": "Nobody is told",
   "emergencyTestSaved": "Test saved. Nobody was told",
@@ -676,7 +691,6 @@
   "emergencyOpenIt": "Open your SOS",
   "emergencySampleNote": "A simulated sample, not a real emergency.",
   "emergencyTriedNote": "Tried in this demo. Nobody was reached.",
-  "emergencyWhatHappened": "What happened",
   "emergencyStatus": "Status",
   "emergencyWho": "Who answered",
   "emergencyShared": "Shared",
@@ -700,6 +714,14 @@
         "type": "String"
       },
       "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyStep": "{event, select, answered{Service answered} crewNamed{Crew named} abhaAccessGranted{Records opened} crewArrived{Crew arrived} admitted{Admitted} other{}}",
+  "@emergencyStep": {
+    "placeholders": {
+      "event": {
         "type": "String"
       }
     }

@@ -284,13 +284,13 @@ abstract class AppWords {
   /// No description provided for @emergencySaySos.
   ///
   /// In en, this message translates to:
-  /// **'SOS. Ask for emergency help'**
+  /// **'SOS, hold 3 seconds. Ask for emergency help'**
   String get emergencySaySos;
 
   /// No description provided for @emergencyNotHelp.
   ///
   /// In en, this message translates to:
-  /// **'Not help until a service answers.'**
+  /// **'No help is confirmed until a service answers.'**
   String get emergencyNotHelp;
 
   /// No description provided for @emergencyOffline.
@@ -353,6 +353,12 @@ abstract class AppWords {
   /// **'{state}, not sent'**
   String emergencyPlaceNotSent(String state);
 
+  /// No description provided for @emergencyPlaceKey.
+  ///
+  /// In en, this message translates to:
+  /// **'{place, select, on{On, share now} notChecked{Not checked} offInPrivacy{Off in Privacy} refused{Blocked, not sent} other{Not checked}}'**
+  String emergencyPlaceKey(String place);
+
   /// No description provided for @emergencySharedUntil.
   ///
   /// In en, this message translates to:
@@ -404,7 +410,7 @@ abstract class AppWords {
   /// No description provided for @emergencyAskSub.
   ///
   /// In en, this message translates to:
-  /// **'Not help until a service answers. Call 112 if you need it now.'**
+  /// **'No help is confirmed until a service answers. Call 112 if you need it now.'**
   String get emergencyAskSub;
 
   /// No description provided for @emergencySend.
@@ -422,7 +428,7 @@ abstract class AppWords {
   /// No description provided for @emergencyService.
   ///
   /// In en, this message translates to:
-  /// **'Service'**
+  /// **'Emergency service'**
   String get emergencyService;
 
   /// No description provided for @emergencySayNothingSent.
@@ -539,34 +545,16 @@ abstract class AppWords {
   /// **'Not confirmed'**
   String get emergencyNotConfirmed;
 
-  /// No description provided for @emergencyNotReached.
+  /// No description provided for @emergencySayTold.
   ///
   /// In en, this message translates to:
-  /// **'Not reached'**
-  String get emergencyNotReached;
-
-  /// No description provided for @emergencySayWay.
-  ///
-  /// In en, this message translates to:
-  /// **'{phase, select, sending{Your request is on its way to the emergency service} waiting{Your request was sent to the emergency service} unsure{Nobody knows if your request got to the emergency service} other{Your request did not get to the emergency service}}'**
-  String emergencySayWay(String phase);
-
-  /// No description provided for @emergencySayHasIt.
-  ///
-  /// In en, this message translates to:
-  /// **'{service} has your request'**
-  String emergencySayHasIt(String service);
-
-  /// No description provided for @emergencyNoMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No message confirmed'**
-  String get emergencyNoMessage;
+  /// **'Your {who}, {told}'**
+  String emergencySayTold(String who, String told);
 
   /// No description provided for @emergencyReached.
   ///
   /// In en, this message translates to:
-  /// **'Message reached {n} of {all}'**
+  /// **'{n} of {all} reached'**
   String emergencyReached(int n, int all);
 
   /// No description provided for @emergencyMayBeOld.
@@ -746,7 +734,7 @@ abstract class AppWords {
   /// No description provided for @emergencyCallGoesOn.
   ///
   /// In en, this message translates to:
-  /// **'A 112 call goes on'**
+  /// **'Any 112 call stays open'**
   String get emergencyCallGoesOn;
 
   /// No description provided for @emergencyWhoHasIt.
@@ -758,8 +746,8 @@ abstract class AppWords {
   /// No description provided for @emergencyCallsNobodyOff.
   ///
   /// In en, this message translates to:
-  /// **'This does not call anyone off'**
-  String get emergencyCallsNobodyOff;
+  /// **'{who, select, nobody{This does not stop a 112 call} other{This does not stop 112 or a service}}'**
+  String emergencyCallsNobodyOff(String who);
 
   /// No description provided for @emergencyTell112.
   ///
@@ -926,7 +914,7 @@ abstract class AppWords {
   /// No description provided for @emergencyGoesWithSos.
   ///
   /// In en, this message translates to:
-  /// **'Goes with every SOS.'**
+  /// **'This list goes with every SOS.'**
   String get emergencyGoesWithSos;
 
   /// No description provided for @emergencyAddContact.
@@ -974,8 +962,8 @@ abstract class AppWords {
   /// No description provided for @emergencyByText.
   ///
   /// In en, this message translates to:
-  /// **'They confirm by text'**
-  String get emergencyByText;
+  /// **'They confirm by text. {demo}'**
+  String emergencyByText(String demo);
 
   /// No description provided for @emergencyNameWrong.
   ///
@@ -1028,13 +1016,13 @@ abstract class AppWords {
   /// No description provided for @emergencyTheyGet.
   ///
   /// In en, this message translates to:
-  /// **'They get in an SOS'**
+  /// **'In an SOS they get'**
   String get emergencyTheyGet;
 
   /// No description provided for @emergencyGetPlace.
   ///
   /// In en, this message translates to:
-  /// **'Live location'**
+  /// **'Your live location'**
   String get emergencyGetPlace;
 
   /// No description provided for @emergencyGetSms.
@@ -1268,7 +1256,7 @@ abstract class AppWords {
   /// No description provided for @emergencyRely.
   ///
   /// In en, this message translates to:
-  /// **'Responders rely on this in every SOS.'**
+  /// **'Shared in every SOS and emergency access. Keep it exact.'**
   String get emergencyRely;
 
   /// No description provided for @emergencyBlood.
@@ -1403,11 +1391,11 @@ abstract class AppWords {
   /// **'{state, select, sending{Sending} waiting{No answer yet} answered{Answered, still open} notSent{Not sent} sharing{Sharing now} cancelled{Cancelled} other{Ended}}'**
   String emergencyState(String state);
 
-  /// No description provided for @emergencyNobodyWasTold.
+  /// No description provided for @emergencyMadeUp.
   ///
   /// In en, this message translates to:
-  /// **'Nobody was told, no record was opened.'**
-  String get emergencyNobodyWasTold;
+  /// **'These are made-up samples. None of this happened.'**
+  String get emergencyMadeUp;
 
   /// No description provided for @emergencyRunTest.
   ///
@@ -1559,12 +1547,6 @@ abstract class AppWords {
   /// **'Tried in this demo. Nobody was reached.'**
   String get emergencyTriedNote;
 
-  /// No description provided for @emergencyWhatHappened.
-  ///
-  /// In en, this message translates to:
-  /// **'What happened'**
-  String get emergencyWhatHappened;
-
   /// No description provided for @emergencyStatus.
   ///
   /// In en, this message translates to:
@@ -1624,6 +1606,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{event, select, started{SOS started} triedAgain{Tried again} delivered{Delivered to the service} deliveryFailed{Not delivered} answered{{name} answered} crewNamed{Crew named, {name}} contactsTold{Contacts told} abhaAccessGranted{ABHA emergency access, {name}} crewArrived{Crew arrived, {name}} admitted{Admitted, {name}} discharged{Discharged} closedByService{Closed by the service} cancelled{Cancelled here by you} sharingStarted{Sharing started} sharingStopped{Sharing stopped} sharingExpired{Sharing time was over} testStarted{Test started} testFinished{Nothing was sent} other{{name}}}'**
   String emergencyEvent(String event, String name);
+
+  /// No description provided for @emergencyStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{event, select, answered{Service answered} crewNamed{Crew named} abhaAccessGranted{Records opened} crewArrived{Crew arrived} admitted{Admitted} other{}}'**
+  String emergencyStep(String event);
 
   /// No description provided for @homeMorning.
   ///

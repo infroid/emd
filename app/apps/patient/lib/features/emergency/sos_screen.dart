@@ -129,7 +129,7 @@ class _Keys extends ConsumerWidget {
       KeyItem(
         w.emergencyLocation,
         obj: Obj.pin,
-        sub: share == null ? w.emergencyPlace(place.name) : w.emergencySharedUntil(context.say.time(share.endsAt!)),
+        sub: share == null ? w.emergencyPlaceKey(place.name) : w.emergencySharedUntil(context.say.time(share.endsAt!)),
         tone: on ? Tone.muted : Tone.warn,
         onPressed: () => unawaited(openLocation(context, ref)),
       ),

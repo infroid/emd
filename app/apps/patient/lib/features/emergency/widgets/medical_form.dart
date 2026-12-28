@@ -82,11 +82,11 @@ class _MedicalFormState extends ConsumerState<MedicalForm> {
           children: [EmdButton(_busy ? w.emergencySaving : w.emergencySaveMedicalId, onPressed: _busy ? null : _save)],
         ),
         children: [
-          BloodDial(_draft.blood),
+          BloodDial(_draft.blood, size: 176),
           const Gap(),
           // What this promises about the people who answer is for a lawyer to confirm.
           Words(w.emergencyRely, tone: Tone.warn, center: true),
-          const Gap(),
+          const Gap.s(),
           EmdPills(
             label: w.emergencyBlood,
             options: [for (final g in BloodGroup.values) (g, g.sign)],

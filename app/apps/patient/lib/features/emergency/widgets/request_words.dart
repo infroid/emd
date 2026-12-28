@@ -25,6 +25,12 @@ extension RequestWords on BuildContext {
     return e.until == null ? told : '$told, ${words.emergencyUntil(within(e.until!))}';
   }
 
+  /// The same in two words.
+  String stepOf(EmergencyTimelineEntry e) {
+    final step = words.emergencyStep(e.event.name);
+    return step.isEmpty ? eventOf(e) : step;
+  }
+
   String itemsOf(List<EmergencyItem> items) =>
       items.isEmpty ? words.emergencyNothing : items.map((i) => words.emergencyItem(i.name)).join(', ');
 
@@ -79,23 +85,8 @@ Obj requestObj(EmergencyRequest r) => switch (r.kind) {
   EmergencyRequestKind.sos => Obj.sos,
 };
 
-EmdIcon eventIcon(EmergencyEvent e) => switch (e) {
-  EmergencyEvent.started || EmergencyEvent.triedAgain || EmergencyEvent.testStarted => EmdIcons.broadcast,
-  EmergencyEvent.delivered => EmdIcons.send,
-  EmergencyEvent.deliveryFailed => EmdIcons.wifiOff,
-  EmergencyEvent.answered => EmdIcons.headset,
-  EmergencyEvent.crewNamed || EmergencyEvent.crewArrived => EmdIcons.ambulance,
-  EmergencyEvent.contactsTold => EmdIcons.people,
-  EmergencyEvent.abhaAccessGranted => EmdIcons.unlock,
-  EmergencyEvent.admitted => EmdIcons.hospital,
-  EmergencyEvent.discharged => EmdIcons.house,
-  EmergencyEvent.sharingStarted => EmdIcons.geoAlt,
-  EmergencyEvent.closedByService || EmergencyEvent.testFinished => EmdIcons.checkLg,
-  EmergencyEvent.cancelled || EmergencyEvent.sharingStopped || EmergencyEvent.sharingExpired => EmdIcons.xLg,
-};
-
-/// The stations of a request that fit side by side. The ones that say least go first, the whole list is under Details.
-List<EmergencyTimelineEntry> mainStops(EmergencyRequest r) {
+/// The steps that tell what happened. Of a long story the ones that say least are left out: all of them are under Details.
+List<EmergencyTimelineEntry> mainSteps(EmergencyRequest r) {
   const most = 6,
       least = [
         EmergencyEvent.delivered,
@@ -104,9 +95,9 @@ List<EmergencyTimelineEntry> mainStops(EmergencyRequest r) {
         EmergencyEvent.deliveryFailed,
         EmergencyEvent.triedAgain,
       ];
-  final stops = [...r.timeline];
+  final steps = [...r.timeline];
   for (final event in least) {
-    if (stops.length > most) stops.removeWhere((e) => e.event == event);
+    if (steps.length > most) steps.removeWhere((e) => e.event == event);
   }
-  return stops;
+  return steps;
 }

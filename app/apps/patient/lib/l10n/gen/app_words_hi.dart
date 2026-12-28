@@ -106,7 +106,7 @@ class AppWordsHi extends AppWords {
   String get emergencyLetGo => 'रोकना हो तो छोड़ दें';
 
   @override
-  String get emergencySaySos => 'SOS. आपातकालीन मदद माँगें';
+  String get emergencySaySos => 'SOS, 3 सेकंड दबाए रखें। आपातकालीन मदद माँगें';
 
   @override
   String get emergencyNotHelp => 'सेवा के जवाब तक मदद पक्की नहीं।';
@@ -158,6 +158,18 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String emergencyPlaceKey(String place) {
+    String _temp0 = intl.Intl.selectLogic(place, {
+      'on': 'चालू, अभी शेयर करें',
+      'notChecked': 'जाँची नहीं',
+      'offInPrivacy': 'प्राइवेसी में बंद',
+      'refused': 'फ़ोन में बंद, नहीं भेजी',
+      'other': 'जाँची नहीं',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String emergencySharedUntil(String time) {
     return '$time तक शेयर';
   }
@@ -197,7 +209,7 @@ class AppWordsHi extends AppWords {
   String get emergencyYou => 'आप';
 
   @override
-  String get emergencyService => 'सेवा';
+  String get emergencyService => 'आपातकालीन सेवा';
 
   @override
   String get emergencySayNothingSent => 'आपसे आपातकालीन सेवा तक। अभी कुछ नहीं भेजा गया';
@@ -302,30 +314,13 @@ class AppWordsHi extends AppWords {
   String get emergencyNotConfirmed => 'पक्का नहीं';
 
   @override
-  String get emergencyNotReached => 'नहीं पहुँचा';
-
-  @override
-  String emergencySayWay(String phase) {
-    String _temp0 = intl.Intl.selectLogic(phase, {
-      'sending': 'आपका अनुरोध आपातकालीन सेवा को जा रहा है',
-      'waiting': 'आपका अनुरोध आपातकालीन सेवा को भेजा गया',
-      'unsure': 'पता नहीं कि आपका अनुरोध आपातकालीन सेवा तक पहुँचा या नहीं',
-      'other': 'आपका अनुरोध आपातकालीन सेवा तक नहीं पहुँचा',
-    });
-    return '$_temp0';
+  String emergencySayTold(String who, String told) {
+    return 'आपके $who, $told';
   }
-
-  @override
-  String emergencySayHasIt(String service) {
-    return '$service को आपका अनुरोध मिला';
-  }
-
-  @override
-  String get emergencyNoMessage => 'कोई संदेश पक्का नहीं';
 
   @override
   String emergencyReached(int n, int all) {
-    return '$all में से $n को संदेश मिला';
+    return '$all में से $n तक पहुँचा';
   }
 
   @override
@@ -480,7 +475,13 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get emergencyCallsNobodyOff => 'इससे कोई वापस नहीं लौटता';
+  String emergencyCallsNobodyOff(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'nobody': 'इससे 112 की कॉल नहीं रुकती',
+      'other': 'इससे न 112 रुकता है, न कोई सेवा',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get emergencyTell112 => 'अगर 112 पर कॉल किया था, तो उन्हें खुद बताएँ।';
@@ -579,7 +580,7 @@ class AppWordsHi extends AppWords {
   String get emergencyThen => 'फिर';
 
   @override
-  String get emergencyGoesWithSos => 'हर SOS के साथ जाता है।';
+  String get emergencyGoesWithSos => 'यह सूची हर SOS के साथ जाती है।';
 
   @override
   String get emergencyAddContact => 'संपर्क जोड़ें';
@@ -603,7 +604,9 @@ class AppWordsHi extends AppWords {
   String get emergencyPhone => 'फ़ोन';
 
   @override
-  String get emergencyByText => 'वे SMS से हाँ कहते हैं';
+  String emergencyByText(String demo) {
+    return 'वे SMS से हाँ कहते हैं। $demo';
+  }
 
   @override
   String get emergencyNameWrong => 'उनका नाम लिखें';
@@ -635,7 +638,7 @@ class AppWordsHi extends AppWords {
   String get emergencyTheyGet => 'SOS में उन्हें मिलता है';
 
   @override
-  String get emergencyGetPlace => 'लाइव लोकेशन';
+  String get emergencyGetPlace => 'आपकी लाइव लोकेशन';
 
   @override
   String get emergencyGetSms => 'एक संदेश';
@@ -811,7 +814,7 @@ class AppWordsHi extends AppWords {
   String get emergencyDone => 'हो गया';
 
   @override
-  String get emergencyRely => 'हर SOS में मदद करने वाले इसी पर भरोसा करते हैं।';
+  String get emergencyRely => 'हर SOS और आपातकालीन पहुँच में शेयर होता है। इसे सही रखें।';
 
   @override
   String get emergencyBlood => 'ब्लड ग्रुप';
@@ -914,7 +917,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get emergencyNobodyWasTold => 'किसी को नहीं बताया गया, कोई रिकॉर्ड नहीं खोला गया।';
+  String get emergencyMadeUp => 'ये बनाए गए नमूने हैं। असल में कुछ नहीं हुआ।';
 
   @override
   String get emergencyRunTest => 'टेस्ट अलर्ट चलाएँ';
@@ -998,9 +1001,6 @@ class AppWordsHi extends AppWords {
   String get emergencyTriedNote => 'इस डेमो में आज़माया। किसी तक नहीं पहुँचा।';
 
   @override
-  String get emergencyWhatHappened => 'क्या हुआ';
-
-  @override
   String get emergencyStatus => 'स्थिति';
 
   @override
@@ -1051,6 +1051,19 @@ class AppWordsHi extends AppWords {
       'testStarted': 'टेस्ट शुरू हुआ',
       'testFinished': 'कुछ नहीं भेजा गया',
       'other': '$name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyStep(String event) {
+    String _temp0 = intl.Intl.selectLogic(event, {
+      'answered': 'सेवा ने जवाब दिया',
+      'crewNamed': 'टीम बताई गई',
+      'abhaAccessGranted': 'रिकॉर्ड खुले',
+      'crewArrived': 'टीम पहुँची',
+      'admitted': 'भर्ती',
+      'other': '',
     });
     return '$_temp0';
   }

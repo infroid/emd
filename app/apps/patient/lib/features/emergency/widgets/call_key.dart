@@ -20,14 +20,13 @@ class CallRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = contact;
     return Row(
+      spacing: EmdSpace.s,
       children: [
         Expanded(
           child: EmdRow(
             c.name,
             sub: context.relationOf(c.relation),
             lead: EmdAvatar(initialsOf(c.name), pic: pictureOf(c.name)),
-            // the key stands where the arrow would be
-            end: const SizedBox(),
             onPressed: onPressed,
           ),
         ),

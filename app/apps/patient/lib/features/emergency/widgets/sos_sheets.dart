@@ -26,7 +26,7 @@ class ConfirmSheet extends StatelessWidget {
         const Call112.quiet(),
         EmdButton.quiet(w.cancel, onPressed: () => context.closeSheet<bool>()),
       ],
-      children: [SosWay(at: 0, ride: Obj.sos, label: w.emergencySayNothingSent)],
+      children: const [SosWay()],
     );
   }
 }
@@ -102,7 +102,11 @@ class _CancelSheetState extends ConsumerState<CancelSheet> {
         if (_failed)
           EmdNote(w.emergencyNotCancelledSub, title: w.emergencyNotCancelled, tone: Tone.bad, alert: true)
         else
-          EmdNote(nobody ? w.emergencyTell112 : w.emergencyTellThem, title: w.emergencyCallsNobodyOff, tone: Tone.warn),
+          EmdNote(
+            nobody ? w.emergencyTell112 : w.emergencyTellThem,
+            title: w.emergencyCallsNobodyOff(nobody ? 'nobody' : 'other'),
+            tone: Tone.warn,
+          ),
       ],
     );
   }
