@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/busy.dart';
+import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
 import 'consult_controller.dart';
 import 'listening.dart';
@@ -80,65 +81,84 @@ class _DxConsultScreenState extends ConsumerState<DxConsultScreen> with Busy {
   @override
   Widget build(BuildContext context) {
     final w = context.words, loaded = ref.watch(clinicVisitProvider(widget.id)), visit = loaded.value;
-    final ear = ref.watch(listeningProvider(widget.id)), open = visit != null && !visit.signed;
-    return EmdPage(
-      head: EmdHead(
-        visit == null ? w.consultVisit : context.patientName(visit.name),
-        sub: visit == null ? null : context.ageAndSex(visit.age, visit.sex) ?? visit.reason,
-        leading: const BackKey(),
-      ),
-      foot: open
-          ? EmdFoot(
-              children: [
-                EmdButton(
-                  ear.on ? w.consultStopAndDraft : w.consultDraft,
-                  onPressed: busy || ear.sending ? null : () => _draft(visit),
-                ),
-              ],
-            )
-          : null,
-      children: [
-        AsyncView(
-          loaded,
-          onRetry: () => ref.invalidate(clinicVisitProvider(widget.id)),
-          builder: (context, visit) => visit.signed ? _Signed(visit) : _visit(context, visit, ear),
-        ),
-      ],
+    final ear = ref.watch(listeningProvider(widget.id));
+    return CarePage(
+      visit == null ? w.consultVisit : context.patientName(visit.name),
+      sub: visit == null ? null : context.ageAndSex(visit.age, visit.sex) ?? visit.reason,
+      value: loaded,
+      retry: () => ref.invalidate(clinicVisitProvider(widget.id)),
+      panes: (context, visit) => visit.signed
+          ? [
+              Pane([_Signed(visit)]),
+            ]
+          : [
+              Pane(
+                [
+                  EmdSlab(children: [AllergyRow(visit)]),
+                  const Gap(),
+                  ListenDial(visit, ear, onPressed: busy ? null : _flip),
+                  const Gap(),
+                  ConsentLine(visit),
+                  UnsentNote(visit.id),
+                  if (!context.wide) ...[const Gap.group(), _keys(context, visit)],
+                ],
+                flex: 2,
+                foot: [
+                  EmdButton(
+                    ear.on ? w.consultStopAndDraft : w.consultDraft,
+                    onPressed: busy || ear.sending ? null : () => _draft(visit),
+                  ),
+                ],
+              ),
+              if (context.wide) Pane(_beside(context, visit), flex: 3),
+            ],
     );
   }
 
-  Widget _visit(BuildContext context, ClinicVisit visit, Listening ear) {
-    final w = context.words, tests = visit.draft.tests.length;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        EmdSlab(children: [AllergyRow(visit)]),
-        const Gap(),
-        ListenDial(visit, ear, onPressed: busy ? null : _flip),
-        const Gap(),
-        ConsentLine(visit),
-        UnsentNote(visit.id),
-        const Gap.group(),
-        EmdKeys.big([
-          KeyItem(
-            w.consultNotes,
-            obj: Obj.report,
-            onPressed: () => context.sheet<void>((_) => NotesSheet(visit.id, note: _note, onSave: _saveNote)),
-          ),
-          KeyItem(
-            w.consultVitals,
-            obj: Obj.heartmonitor,
-            say: w.consultVitalsAndHistory,
-            onPressed: () => context.sheet<void>((_) => VitalsSheet(visit, onShared: () => _openShared(visit))),
-          ),
-          KeyItem(
-            tests == 0 ? w.consultTests : w.consultTestsMany(tests),
+  /// On a computer everything lies open next to the talk, and the note is typed with a keyboard.
+  List<Widget> _beside(BuildContext context, ClinicVisit visit) {
+    final w = context.words, tests = visit.draft.tests;
+    return [
+      EmdSection(w.consultVitalsAndHistory, first: true),
+      VitalsView(visit, onShared: () => _openShared(visit)),
+      EmdSection(w.consultNotes),
+      EmdField(w.consultOwnNote, controller: _note, hint: w.consultOnlyClinic, lines: 3),
+      const Gap(),
+      EmdSlab(
+        children: [
+          EmdRow(
+            w.consultTestsToOrder,
             obj: Obj.lab,
+            sub: tests.isEmpty ? null : tests.join(', '),
             onPressed: () => context.sheet<void>((_) => TestsSheet(visit)),
           ),
-        ]),
-      ],
-    );
+        ],
+      ),
+      const Gap.slab(),
+      TalkSoFar(visit),
+    ];
+  }
+
+  Widget _keys(BuildContext context, ClinicVisit visit) {
+    final w = context.words, tests = visit.draft.tests.length;
+    return EmdKeys.big([
+      KeyItem(
+        w.consultNotes,
+        obj: Obj.report,
+        onPressed: () => context.sheet<void>((_) => NotesSheet(visit.id, note: _note, onSave: _saveNote)),
+      ),
+      KeyItem(
+        w.consultVitals,
+        obj: Obj.heartmonitor,
+        say: w.consultVitalsAndHistory,
+        onPressed: () => context.sheet<void>((_) => VitalsSheet(visit, onShared: () => _openShared(visit))),
+      ),
+      KeyItem(
+        tests == 0 ? w.consultTests : w.consultTestsMany(tests),
+        obj: Obj.lab,
+        onPressed: () => context.sheet<void>((_) => TestsSheet(visit)),
+      ),
+    ]);
   }
 
   void _openShared(ClinicVisit visit) => context.open('dxPatientTrack', {'id': visit.patientId!});

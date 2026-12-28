@@ -12,6 +12,7 @@ import '../tokens/colors.dart';
 import '../tokens/fill.dart';
 import '../tokens/type.dart';
 import 'object.dart';
+import 'pickers.dart';
 import 'tick.dart';
 
 /// One line of a list. Lies flat in an [EmdSlab].
@@ -162,7 +163,13 @@ class EmdRow extends StatelessWidget {
       children: [
         ?front,
         Expanded(
-          child: SideBySide(start: _words(context), end: _right(context), gap: small ? 12 : 14),
+          child: SideBySide(
+            start: _words(context),
+            end: _right(context),
+            gap: small ? 12 : 14,
+            // its two keys keep their size on the smallest phone
+            most: end is EmdStepper ? .75 : .6,
+          ),
         ),
       ],
     );

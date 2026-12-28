@@ -92,7 +92,15 @@ class EmdToastsState extends State<EmdToasts> {
                       child: child,
                     ),
             ),
-            child: t == null ? const SizedBox(width: double.infinity) : _ToastView(t, key: ValueKey(t.id), hide: hide),
+            child: t == null
+                ? const SizedBox(width: double.infinity)
+                : Center(
+                    key: ValueKey(t.id),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 520),
+                      child: _ToastView(t, hide: hide),
+                    ),
+                  ),
           ),
         ),
       ],
@@ -101,7 +109,7 @@ class EmdToastsState extends State<EmdToasts> {
 }
 
 class _ToastView extends StatelessWidget {
-  const _ToastView(this.toast, {super.key, required this.hide});
+  const _ToastView(this.toast, {required this.hide});
   final _Toast toast;
   final VoidCallback hide;
 

@@ -12,8 +12,6 @@
   "today": "Today",
   "tomorrow": "Tomorrow",
   "yesterday": "Yesterday",
-  "tabToday": "Today",
-  "tabInbox": "Follow-ups",
   "set": "Set",
   "hour": "Hour",
   "minute": "Minute",
@@ -22,6 +20,7 @@
   "month": "Month",
   "year": "Year",
   "sessionEnded": "You are signed out. Sign in again.",
+  "tab": "{id, select, dxToday{Today} dxInbox{Follow-ups} dxPatients{Patients} dxRound{Round} owDay{Clinic} owApprove{Yes or no} owStaff{People} owClinic{Clinic} fdToday{Queue} fdWeek{Bookings} fdCalls{Calls} fdClose{Day end} nuWard{Ward} nuRound{Medicines} nuTheatre{Theatre} nuHandover{Handover} nuQueue{Queue} nuAsk{Supplies} lbSamples{Samples} lbRound{Collect} lbMachines{Machines} lbVerify{To sign} lbScans{Scans} lbFormF{Register} pmQueue{Counter} pmRefills{Refills} pmStock{Stock} pmRegister{Registers} blBills{Bills} blStays{Stays} blClaims{Claims} blDay{Day end} skStock{Stock} skOrders{Orders} skAsks{Requests} mgHome{Today} mgBeds{Beds} mgDuty{Duty} mgMachines{Machines} chBoard{Branches} chRules{Rules} chItems{Items} emHome{Inbox} emClinics{Clinics} stMe{Me} other{}}",
   "noInternet": "No internet",
   "noInternetSince": "No internet, updated {at}",
   "@noInternetSince": {

@@ -10,6 +10,7 @@ export 'src/go.dart';
 export 'src/in_language.dart';
 export 'src/page_faults.dart';
 export 'src/pictures.dart';
+export 'src/preview/desk.dart' show PreviewApp, isPreview, previewComputerProvider;
 export 'src/screens.dart';
 export 'src/shell.dart';
 export 'src/start.dart';

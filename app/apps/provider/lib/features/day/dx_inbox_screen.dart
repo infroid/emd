@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/care_page.dart';
 import '../../shared/open_replies.dart';
 import '../../shared/patient_words.dart';
 import 'day_controller.dart';
@@ -26,6 +27,9 @@ class DxInboxScreen extends ConsumerStatefulWidget {
 class _DxInboxScreenState extends ConsumerState<DxInboxScreen> {
   _View _view = _View.needsYou;
 
+  /// On a computer: the reply beside the list. Null: the first one.
+  String? _picked;
+
   void _show(_View view) => setState(() => _view = view);
 
   @override
@@ -33,26 +37,32 @@ class _DxInboxScreenState extends ConsumerState<DxInboxScreen> {
     ref.listen(followUpsProvider, (_, now) {
       if (now.hasValue) ref.read(openRepliesProvider.notifier).count(now.requireValue);
     });
-    return EmdPage(
-      head: EmdBigHead(context.words.dayFollowUps),
-      children: [
-        AsyncView(
-          ref.watch(followUpsProvider),
-          onRetry: () => ref.invalidate(followUpsProvider),
-          builder: (context, all) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _views(context, all),
+    return CarePage(
+      context.words.dayFollowUps,
+      root: true,
+      value: ref.watch(followUpsProvider),
+      retry: () => ref.invalidate(followUpsProvider),
+      panes: (context, all) {
+        final open = all.open, now = open.where((r) => r.id == _picked).firstOrNull ?? open.firstOrNull;
+        return [
+          Pane([
+            _views(context, all),
+            if (context.wide && _view == _View.needsYou && now != null) ...[
               const Gap(),
-              switch (_view) {
-                _View.needsYou => _NeedsYou(all.open, onRoutine: () => _show(_View.routine)),
-                _View.routine => RoutineList(all),
-                _View.done => DoneList(all, onPutBack: () => _show(_View.needsYou)),
-              },
+              _Others(open, now: now, onPick: (r) => setState(() => _picked = r.id)),
+              const Gap(),
+              Words.small(context.words.dayAiSorts),
             ],
-          ),
-        ),
-      ],
+          ], width: 400),
+          Pane([
+            switch (_view) {
+              _View.needsYou => _NeedsYou(open, now, onRoutine: () => _show(_View.routine)),
+              _View.routine => RoutineList(all),
+              _View.done => DoneList(all, onPutBack: () => _show(_View.needsYou)),
+            },
+          ]),
+        ];
+      },
     );
   }
 
@@ -72,15 +82,18 @@ class _DxInboxScreenState extends ConsumerState<DxInboxScreen> {
   }
 }
 
-/// The first reply whole, the others as a list. The server puts possible red flags first.
+void _write(BuildContext context, PatientReply r) => context.open('pxChat', {'id': r.id});
+
+/// One reply whole. On a phone that is the first one, with the others as a list below. The server puts possible red flags first.
 class _NeedsYou extends StatelessWidget {
-  const _NeedsYou(this.open, {required this.onRoutine});
+  const _NeedsYou(this.open, this.now, {required this.onRoutine});
   final List<PatientReply> open;
+  final PatientReply? now;
   final VoidCallback onRoutine;
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, top = open.firstOrNull;
+    final w = context.words, top = context.wide ? now : open.firstOrNull;
     if (top == null) {
       return EmdEmpty(w.dayNoReply, obj: Obj.chat, words: w.dayAiCanMiss, action: w.daySeeRoutine, onAction: onRoutine);
     }
@@ -95,28 +108,48 @@ class _NeedsYou extends StatelessWidget {
         ),
         const Gap(),
         ReplyCard(top, onWrite: () => _write(context, top), onDone: () {}),
-        if (open.length > 1) ...[
-          EmdSection(w.dayThen),
-          EmdSlab(
-            children: [
-              for (final r in open.skip(1))
-                EmdRow(
-                  r.name,
-                  lead: PatientFace(r.name),
-                  sub: r.isRed ? w.dayRedFlag : context.symptomsOf(r.symptoms) ?? w.dayPleaseReview,
-                  subTone: r.isRed ? Tone.bad : Tone.warn,
-                  onPressed: () => context.sheet<void>((_) => _ReplySheet(r.id, onWrite: () => _write(context, r))),
-                ),
-            ],
-          ),
+        if (!context.wide) ...[
+          if (open.length > 1) ...[
+            EmdSection(w.dayThen),
+            _Others(
+              open.skip(1).toList(),
+              onPick: (r) => context.sheet<void>((_) => _ReplySheet(r.id, onWrite: () => _write(context, r))),
+            ),
+          ],
+          const Gap(),
+          Words.small(w.dayAiSorts),
         ],
-        const Gap(),
-        Words.small(w.dayAiSorts),
       ],
     );
   }
+}
 
-  void _write(BuildContext context, PatientReply r) => context.open('pxChat', {'id': r.id});
+class _Others extends StatelessWidget {
+  const _Others(this.open, {this.now, required this.onPick});
+  final List<PatientReply> open;
+
+  /// The one shown beside the list.
+  final PatientReply? now;
+  final ValueChanged<PatientReply> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words;
+    return EmdSlab(
+      choice: now != null,
+      children: [
+        for (final r in open)
+          EmdRow(
+            r.name,
+            lead: PatientFace(r.name),
+            sub: r.isRed ? w.dayRedFlag : context.symptomsOf(r.symptoms) ?? w.dayPleaseReview,
+            subTone: r.isRed ? Tone.bad : Tone.warn,
+            picked: now == null ? null : r.id == now!.id,
+            onPressed: () => onPick(r),
+          ),
+      ],
+    );
+  }
 }
 
 /// Another reply, before its turn.

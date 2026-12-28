@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/care_page.dart';
 import '../../shared/open_replies.dart';
 import '../../shared/patient_words.dart';
 import 'widgets/next_patient.dart';
@@ -21,34 +22,27 @@ class DxTodayScreen extends ConsumerWidget {
     ref.listen(followUpsProvider, (_, now) {
       if (now.hasValue) ref.read(openRepliesProvider.notifier).count(now.requireValue);
     });
-    return EmdPage(
-      head: EmdBigHead(
-        day == null ? w.today : shortName(day.doctor.name),
-        over: day == null ? null : _over(context, day),
-        trailing: day == null
-            ? const SizedBox()
-            : EmdKey(EmdIcons.personPlus, label: w.dayAddWalkIn, onPressed: () => addWalkIn(context)),
-      ),
-      children: [
-        AsyncView(
-          today,
-          onRetry: () => ref.invalidate(clinicDayProvider),
-          builder: (context, day) => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (day.queue.isEmpty)
-                EmdEmpty(w.dayNobody, obj: Obj.calendar, action: w.dayAddWalkIn, onAction: () => addWalkIn(context))
-              else
-                NextPatient(day),
-              const Gap.group(),
-              const _Replies(),
-              if (day.queue.length > 1) ...[
-                EmdSection(w.dayAfterThat),
-                EmdSlab(children: [for (final p in day.queue.skip(1)) QueuedRow(p)]),
-              ],
-            ],
-          ),
-        ),
+    return CarePage(
+      day == null ? w.today : shortName(day.doctor.name),
+      root: true,
+      sub: day == null ? null : _over(context, day),
+      value: today,
+      retry: () => ref.invalidate(clinicDayProvider),
+      acts: [Act(w.dayAddWalkIn, EmdIcons.personPlus, () => addWalkIn(context))],
+      panes: (context, day) => [
+        Pane([
+          if (day.queue.isEmpty)
+            EmdEmpty(w.dayNobody, obj: Obj.calendar, action: w.dayAddWalkIn, onAction: () => addWalkIn(context))
+          else
+            NextPatient(day),
+        ]),
+        Pane([
+          const _Replies(),
+          if (day.queue.length > 1) ...[
+            EmdSection(w.dayAfterThat),
+            EmdSlab(children: [for (final p in day.queue.skip(1)) QueuedRow(p)]),
+          ],
+        ]),
       ],
     );
   }

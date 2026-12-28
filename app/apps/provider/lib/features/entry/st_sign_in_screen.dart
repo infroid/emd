@@ -1,0 +1,62 @@
+import 'package:emd_data/emd_data.dart';
+import 'package:emd_frame/emd_frame.dart';
+import 'package:emd_ui/emd_ui.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../app/words.dart';
+import 'widgets/email_sheet.dart';
+
+/// The door of all staff apps. No password anywhere, and no code by text message.
+class StSignInScreen extends ConsumerWidget {
+  const StSignInScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final w = context.words, hindi = Localizations.localeOf(context).languageCode == 'hi';
+    return EmdPage(
+      head: EmdHead(
+        w.entryApp,
+        trailing: [
+          EmdKey.letters(
+            hindi ? 'EN' : 'हि',
+            label: hindi ? 'Read in English' : 'हिन्दी में पढ़ें',
+            onPressed: () => ref.read(languageProvider.notifier).set(hindi ? 'en' : 'hi'),
+          ),
+        ],
+      ),
+      foot: EmdFoot(
+        children: [
+          EmdButton(w.entryNewClinic, icon: EmdIcons.plusLg, onPressed: () => context.open('suHome')),
+          EmdButton.quiet(w.entryHaveInvite, onPressed: () => context.open('stInvite', {'code': 'K4M7'})),
+        ],
+      ),
+      children: [
+        EmdMoment(w.entryWelcome, obj: Obj.hospital, words: w.entryWelcomeWhat),
+        const Gap.group(),
+        EmdKeys([
+          // the pretend server knows everybody
+          KeyItem(w.entryPasskey, icon: EmdIcons.fingerprint, onPressed: () => context.open('stWhich')),
+          KeyItem('Google', icon: EmdIcons.google, onPressed: () => context.open('stWhich')),
+          KeyItem('Apple', icon: EmdIcons.apple, onPressed: () => context.open('stWhich')),
+          KeyItem(
+            w.entryEmail,
+            icon: EmdIcons.envelope,
+            onPressed: () async {
+              final to = await context.sheet<String>((_) => const EmailSheet());
+              if (to != null && context.mounted) context.open('stCode', {'to': to});
+            },
+          ),
+        ]),
+        if (usesMock) ...[
+          const Gap.group(),
+          EmdSlab(
+            children: [
+              EmdRow(w.entrySamples, obj: Obj.people, sub: w.entrySamplesWhat, onPressed: () => context.open('stApps')),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}

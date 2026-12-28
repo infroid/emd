@@ -90,6 +90,12 @@ class LookCount {
       w is EmdTrack ||
       w is EmdBeads ||
       w is EmdDial ||
+      w is EmdDayBar ||
+      w is EmdRange ||
+      w is EmdStages ||
+      w is EmdSteps ||
+      w is EmdOtp ||
+      w is EmdPlaces ||
       w is EmdTalkBar;
 
   /// What rolls in a groove of its own is not one more part on the sheet: the groove counts, as in `mockup/neu/check.mjs`.
@@ -109,6 +115,11 @@ class LookCount {
       w is EmdQr ||
       w is EmdDish ||
       w is EmdSteps ||
+      w is EmdDayBar ||
+      w is EmdRange ||
+      w is EmdStages ||
+      w is EmdSpark ||
+      w is EmdPlaces ||
       w is EmdTalkBar;
 
   void _read(String text) {

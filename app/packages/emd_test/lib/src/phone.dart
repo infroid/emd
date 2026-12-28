@@ -45,7 +45,7 @@ class Phone {
   String get page => tester.stateList<NavigatorState>(find.byType(Navigator)).last.widget.pages.last.name!;
 }
 
-/// Opens [app] and signs in. [letters] is how much larger the person set the text of the phone.
+/// Opens [app] and signs in. [letters] is how much larger the person set the text of the phone. A [size] from 900 wide is a computer.
 Future<Phone> openPhone(
   WidgetTester tester,
   Widget app, {
@@ -53,6 +53,7 @@ Future<Phone> openPhone(
   bool dark = false,
   double letters = 1,
   double pixels = 1,
+  String language = 'en',
   bool signedIn = true,
   bool still = true,
   void Function(MockSwitches switches)? change,
@@ -64,6 +65,8 @@ Future<Phone> openPhone(
     ..viewPadding = FakeViewPadding(top: 44 * pixels, bottom: 20 * pixels);
   tester.platformDispatcher
     ..textScaleFactorTestValue = letters
+    ..localesTestValue = [Locale(language)]
+    ..localeTestValue = Locale(language)
     ..platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light
     ..accessibilityFeaturesTestValue = FakeAccessibilityFeatures(disableAnimations: still);
   addTearDown(tester.view.reset);

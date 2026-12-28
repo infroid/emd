@@ -30,8 +30,10 @@ uv run tool/hindi_review.py back patient hindi.xlsx    # puts the corrections in
 | Tablet | गोली | टैबलेट | Medicines |
 | Missed (dose) | छूटी | मिस | Medicines, family |
 | Prescription | पर्चा | पर्ची, प्रिस्क्रिप्शन | Medicines, pharmacy, visits |
+| Sign (a prescription, a report) | हस्ताक्षर करें | साइन करें | Staff apps. साइन is only for साइन इन and साइन आउट |
 | Reading | माप | रीडिंग | Blood pressure, sugar, weight |
-| Blood pressure | रक्तचाप | बीपी | Readings. People may say बीपी more often |
+| Blood pressure | रक्तचाप | बीपी | Readings. People may say बीपी more often. Staff lists with little room write BP |
+| Vitals | वाइटल | | Staff apps: blood pressure, pulse, temperature taken together |
 | Sugar | शुगर | शर्करा | Readings |
 | Target | लक्ष्य | टारगेट | Readings |
 | Reminder | रिमाइंडर | अनुस्मारक | Medicines, readings |

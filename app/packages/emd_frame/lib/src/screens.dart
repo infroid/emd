@@ -10,9 +10,10 @@ class EmdScreen extends GoRoute {
   EmdScreen(
     String name,
     String path,
-    Widget Function(ScreenParams params) screen, {
+    this.screen, {
     this.tab,
     this.open = false,
+    this.wide = false,
     this.sample = const {},
   }) : super(
          name: name,
@@ -22,12 +23,11 @@ class EmdScreen extends GoRoute {
            name: name,
            arguments: {...state.pathParameters, ...state.uri.queryParameters},
            child: PageFaults(
-             child: tab == null
-                 ? screen(ScreenParams(state))
-                 : _TabRoot(first: tab == 0, child: screen(ScreenParams(state))),
+             child: _Fitted(wide: wide, tab: tab, child: screen(ScreenParams(state))),
            ),
          ),
        );
+  final Widget Function(ScreenParams params) screen;
 
   /// The place in the bottom bar this screen is the root of.
   final int? tab;
@@ -35,11 +35,20 @@ class EmdScreen extends GoRoute {
   /// Works without being signed in.
   final bool open;
 
+  /// It fills the window of a computer by itself. Any other screen stands there as a column in the middle.
+  final bool wide;
+
   /// What to open it with when nothing is given: in the preview and in the test that opens every screen.
   final Map<String, String> sample;
 
   /// The names in the address, such as `id`.
   late final Set<String> inPath = {for (final m in RegExp(r':(\w+)').allMatches(path)) m.group(1)!};
+
+  /// Whether an address is one of this screen.
+  bool fits(String address) => RegExp('^${path.replaceAll(RegExp(r':\w+'), '[^/]+')}\$').hasMatch(address);
+
+  /// The same screen at another place in the bottom bar, for an app that shares it with another one.
+  EmdScreen onTab(int? tab) => EmdScreen(name!, path, screen, tab: tab, open: open, wide: wide, sample: sample);
 }
 
 /// What a screen was opened with.
@@ -55,6 +64,19 @@ class ScreenParams {
   bool has(String name) => _all[name] == 'true';
 }
 
+class _Fitted extends StatelessWidget {
+  const _Fitted({required this.wide, required this.tab, required this.child});
+  final bool wide;
+  final int? tab;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final page = wide && context.wide ? child : FitColumn(child: child);
+    return tab == null ? page : _TabRoot(first: tab == 0, child: page);
+  }
+}
+
 /// The end of the page scrolls clear of the bottom bar, and the phone's own Back on another tab goes to the first one before it leaves
 /// the app.
 class _TabRoot extends StatelessWidget {
@@ -66,6 +88,6 @@ class _TabRoot extends StatelessWidget {
   Widget build(BuildContext context) => PopScope(
     canPop: first,
     onPopInvokedWithResult: (popped, _) => popped ? null : context.start(EmdRoutes.of(context).home),
-    child: TabBarRoom(room: EmdSpace.tabBar + context.safeBottom, child: child),
+    child: TabBarRoom(room: context.wide ? 0 : EmdSpace.tabBar + context.safeBottom, child: child),
   );
 }

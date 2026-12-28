@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
 import 'consult_controller.dart';
 import 'widgets/allergy_sheet.dart';
@@ -38,10 +39,14 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
   Widget build(BuildContext context) {
     final loaded = ref.watch(clinicVisitProvider(widget.id)), visit = _signed ?? loaded.value;
     if (visit != null && visit.signed) return SignedPage(visit);
-    return EmdPage(
-      head: EmdHead(context.words.consultPrescription, leading: const BackKey()),
-      foot: visit == null ? null : EmdFoot(children: [_next(context, visit)]),
-      children: [AsyncView(loaded, onRetry: () => ref.invalidate(clinicVisitProvider(widget.id)), builder: _draft)],
+    return CarePage(
+      context.words.consultPrescription,
+      value: loaded,
+      retry: () => ref.invalidate(clinicVisitProvider(widget.id)),
+      panes: (context, visit) => [
+        Pane(_medicines(context, visit), flex: 3),
+        Pane([RestOfDraft(visit)], flex: 2, foot: [_next(context, visit)]),
+      ],
     );
   }
 
@@ -57,35 +62,30 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
     return EmdButton(w.consultSign, onPressed: problem == null ? () => _sign(visit) : null);
   }
 
-  Widget _draft(BuildContext context, ClinicVisit visit) {
+  List<Widget> _medicines(BuildContext context, ClinicVisit visit) {
     final w = context.words, a = visit.allergies, lines = visit.draft.medicines, stops = whatStops(visit);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        EmdRow(
-          context.patientName(visit.name),
-          lead: PatientFace(visit.name),
-          sub: context.allergyLine(a),
-          subTone: switch (a.status) {
-            AllergyStatus.known => Tone.bad,
-            AllergyStatus.notAsked => Tone.warn,
-            AllergyStatus.noneKnown => Tone.muted,
-          },
-        ),
-        const Gap.s(),
-        Words.title(_headline(w, stops), center: true),
-        Words(_from(w, visit), tone: Tone.muted, center: true),
-        UnsentNote(visit.id),
-        EmdSection(w.consultMedicines, action: w.consultAdd, onAction: () => openMedicine(context, visit, null)),
-        if (lines.isNotEmpty) ...[
-          EmdSlab(children: [for (final line in lines) MedicineLine(visit, line)]),
-          const Gap(),
-        ],
-        _NotChecked(visit, stops),
-        const Gap.group(),
-        RestOfDraft(visit),
+    return [
+      EmdRow(
+        context.patientName(visit.name),
+        lead: PatientFace(visit.name),
+        sub: context.allergyLine(a),
+        subTone: switch (a.status) {
+          AllergyStatus.known => Tone.bad,
+          AllergyStatus.notAsked => Tone.warn,
+          AllergyStatus.noneKnown => Tone.muted,
+        },
+      ),
+      const Gap.s(),
+      Words.title(_headline(w, stops), center: true),
+      Words(_from(w, visit), tone: Tone.muted, center: true),
+      UnsentNote(visit.id),
+      EmdSection(w.consultMedicines, action: w.consultAdd, onAction: () => openMedicine(context, visit, null)),
+      if (lines.isNotEmpty) ...[
+        EmdSlab(children: [for (final line in lines) MedicineLine(visit, line)]),
+        const Gap(),
       ],
-    );
+      _NotChecked(visit, stops),
+    ];
   }
 
   String _headline(AppWords w, List<DraftProblem> stops) {

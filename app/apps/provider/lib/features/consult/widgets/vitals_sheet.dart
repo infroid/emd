@@ -16,11 +16,32 @@ class VitalsSheet extends StatelessWidget {
   final VoidCallback onShared;
 
   @override
+  Widget build(BuildContext context) => EmdSheet(
+    title: context.words.consultVitalsAndHistory,
+    foot: [EmdButton.secondary(context.words.done, onPressed: context.closeSheet<void>)],
+    children: [
+      VitalsView(
+        visit,
+        onShared: () {
+          context.closeSheet<void>();
+          onShared();
+        },
+      ),
+    ],
+  );
+}
+
+/// The last readings, what the patient has and takes, and the way to the page they share.
+class VitalsView extends StatelessWidget {
+  const VitalsView(this.visit, {super.key, required this.onShared});
+  final ClinicVisit visit;
+  final VoidCallback onShared;
+
+  @override
   Widget build(BuildContext context) {
     final w = context.words, h = visit.history;
-    return EmdSheet(
-      title: w.consultVitalsAndHistory,
-      foot: [EmdButton.secondary(w.done, onPressed: context.closeSheet<void>)],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (h == null)
           Words(w.consultNothingRecorded, tone: Tone.muted)
@@ -47,10 +68,7 @@ class VitalsSheet extends StatelessWidget {
                 w.consultWhatShared(context.firstNameOf(visit.name, starts: true)),
                 obj: Obj.records,
                 sub: w.consultSharedLogged,
-                onPressed: () {
-                  context.closeSheet<void>();
-                  onShared();
-                },
+                onPressed: onShared,
               ),
             ],
           ),

@@ -33,7 +33,7 @@ Future<bool> _app(Directory app, {required bool check}) async {
       }
     }
   }
-  final english = all['en']!, hindi = all['hi']!;
+  final english = all['en'] = _inOrder(all['en']!), hindi = all['hi']!;
   wrong.addAll([
     for (final k in hindi.keys)
       if (!english.containsKey(k)) 'hi: $k has no English words',
@@ -64,6 +64,36 @@ Future<bool> _app(Directory app, {required bool check}) async {
       missing = english.keys.where((k) => !hindi.containsKey(k) && !k.startsWith('@')).length;
   stdout.writeln('${app.path}: $count texts, $missing not in Hindi yet');
   return done.exitCode == 0;
+}
+
+/// A text with several gaps gets them in the order of the English words: `{name}, room {n}` is `f(name, n)`. Flutter would sort them by
+/// name, so a change of a word could swap two arguments without a warning. What a feature says itself in `@key` stays as it is.
+Map<String, Object?> _inOrder(Map<String, Object?> words) => {
+  for (final MapEntry(:key, :value) in words.entries) ...{
+    key: value,
+    if (value is String && !words.containsKey('@$key'))
+      if (_gaps(value) case final gaps when gaps.length > 1)
+        '@$key': {
+          'placeholders': {for (final g in gaps) g: <String, Object?>{}},
+        },
+  },
+};
+
+/// The names of the gaps, in order. Between the braces of a `select` or `plural` stands a text of its own, not a gap.
+Set<String> _gaps(String text) {
+  final gaps = <String>{}, inChoice = <bool>[false];
+  for (var i = 0; i < text.length; i++) {
+    if (text[i] == '}') inChoice.removeLast();
+    if (text[i] != '{') continue;
+    if (inChoice.last) {
+      inChoice.add(false);
+    } else {
+      final name = RegExp(r'\w+').matchAsPrefix(text, i + 1)!.group(0)!;
+      gaps.add(name);
+      inChoice.add(true);
+    }
+  }
+  return gaps;
 }
 
 List<File> _files(Directory app, String language) {

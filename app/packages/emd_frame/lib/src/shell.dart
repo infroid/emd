@@ -47,51 +47,81 @@ class TopWatcher extends NavigatorObserver {
   }
 }
 
+/// What stands on top of the bar at the side of a computer: what the app is for, in a picture and a word or two.
+typedef RailTop = ({Obj obj, String Function(BuildContext context) name});
+
 /// The pages, and over them the bottom bar. The bar belongs to the roots of the tabs: on any other page, and under a sheet, it sinks.
+/// An app with a [rail] shows its places at the side instead, as soon as the window has the room, and there they stay on every page.
 class EmdShell extends StatelessWidget {
-  const EmdShell({super.key, required this.watcher, required this.tabs, required this.child});
+  const EmdShell({super.key, required this.watcher, required this.tabs, required this.child, this.rail});
   final TopWatcher watcher;
 
-  /// In the order of `EmdScreen.tab`.
+  /// In the order of `EmdScreen.tab`. None: an app of one thing after the other, such as sign-in.
   final List<TabItem> Function(BuildContext context) tabs;
+  final RailTop? rail;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final screens = EmdRoutes.of(context), items = tabs(context);
-    return Stack(
-      children: [
-        Positioned.fill(child: child),
+    final items = tabs(context), top = rail;
+    if (top == null) return items.isEmpty ? child : _withBar(items);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final wide = box.maxWidth >= WideScope.from;
+        // the pages keep their place in the tree when the window changes, and with it what was typed
+        return WideScope(
+          wide: wide,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (wide && items.isNotEmpty)
+                _LastTab(
+                  watcher: watcher,
+                  builder: (context, at, _) => EmdRail(
+                    items: items,
+                    at: at,
+                    obj: top.obj,
+                    name: top.name(context),
+                    onChanged: (i) => _go(context, i),
+                  ),
+                ),
+              Expanded(
+                key: const ValueKey('pages'),
+                child: wide || items.isEmpty ? _withBar(const []) : _withBar(items),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  static void _go(BuildContext context, int i) =>
+      context.start(EmdRoutes.of(context).screens.firstWhere((s) => s.tab == i).name!);
+
+  Widget _withBar(List<TabItem> items) => Stack(
+    children: [
+      Positioned.fill(child: child),
+      if (items.isNotEmpty)
         Positioned(
           left: 0,
           right: 0,
           bottom: 0,
-          child: ValueListenableBuilder(
-            valueListenable: watcher.top,
-            builder: (context, top, _) {
-              final at = screens.byName[top.page]?.tab;
-              return _LastTab(
-                at: at,
-                builder: (context, last) => EmdTabBar(
-                  items: items,
-                  at: last,
-                  sunk: at == null || top.covered,
-                  onChanged: (i) => context.start(screens.screens.firstWhere((s) => s.tab == i).name!),
-                ),
-              );
-            },
+          child: _LastTab(
+            watcher: watcher,
+            builder: (context, at, sunk) =>
+                EmdTabBar(items: items, at: at, sunk: sunk, onChanged: (i) => _go(context, i)),
           ),
         ),
-      ],
-    );
-  }
+    ],
+  );
 }
 
-/// While the bar sinks it still shows the tab it was on.
+/// Tells which tab is open. On a page that is none, and while the bar sinks, it is still the tab the person came from.
 class _LastTab extends StatefulWidget {
-  const _LastTab({required this.at, required this.builder});
-  final int? at;
-  final Widget Function(BuildContext context, int at) builder;
+  const _LastTab({required this.watcher, required this.builder});
+  final TopWatcher watcher;
+  final Widget Function(BuildContext context, int at, bool sunk) builder;
 
   @override
   State<_LastTab> createState() => _LastTabState();
@@ -101,5 +131,11 @@ class _LastTabState extends State<_LastTab> {
   int _at = 0;
 
   @override
-  Widget build(BuildContext context) => widget.builder(context, _at = widget.at ?? _at);
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: widget.watcher.top,
+    builder: (context, top, _) {
+      final at = EmdRoutes.of(context).byName[top.page]?.tab;
+      return widget.builder(context, _at = at ?? _at, at == null || top.covered);
+    },
+  );
 }

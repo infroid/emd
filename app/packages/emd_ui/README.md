@@ -56,6 +56,12 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | Messages | `EmdPage(fromEnd: true)` with `EmdHead(face:)`, `EmdBubble`, `EmdWhen`, `EmdTalkBar` | `Bubble`, `.talk` |
 | Call and camera | `EmdNight`, `EmdFace`, `EmdSelf`, `EmdFinder`, `EmdFinder.wide` for your own picture | `.night`, `.finder` |
 | QR code | `EmdQr` | `Qr` |
+| A day, a ward or a store on one line | `EmdDayBar` with `BarPart`s | |
+| Where one result lies against its usual range | `EmdRange` | |
+| How far a sample, a claim or an order is | `EmdStages` | |
+| A board of beds, rooms or counters | `EmdPlaces` with `EmdPlace`s; each `PlaceState` has a mark of its own, not only a colour | |
+| Many of the same | `EmdTable` with `EmdCol` and `EmdCell`: a table on a computer, the rows of a list on a phone | |
+| A computer | `WideScope` says that there is room (from 900). `EmdRail` holds the places, `EmdWideHead` the numbers and actions, `EmdPanes` the columns. A page without a wide layout stays in a column (`FitColumn`) | |
 
 A new part gets a file in `lib/src/parts`, a line in `lib/emd_ui.dart`, an entry in `test/gallery.dart` and a row here.
 

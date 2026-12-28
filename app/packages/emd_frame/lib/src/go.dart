@@ -16,13 +16,16 @@ class EmdRoutes extends InheritedWidget {
   final WidgetBuilder? stillWorks;
 
   /// The first tab.
-  String get home => screens.firstWhere((s) => s.tab == 0).name!;
+  String get home => firstOf(screens).name!;
 
   static EmdRoutes of(BuildContext context) => context.getInheritedWidgetOfExactType<EmdRoutes>()!;
 
   @override
   bool updateShouldNotify(EmdRoutes old) => false;
 }
+
+/// Where an app begins: its first tab, or its first screen when it has no tabs.
+EmdScreen firstOf(List<EmdScreen> screens) => screens.firstWhere((s) => s.tab == 0, orElse: () => screens.first);
 
 /// How a screen goes to another one: by its name, never by importing it.
 extension Go on BuildContext {

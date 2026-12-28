@@ -75,7 +75,6 @@ class _Sharing extends StatelessWidget {
   RingItem _ring(BuildContext context, MyVisitShare s) => RingItem(
     s.recipient,
     obj: s.obj,
-    fill: RingShare(s.leftAt(context.say.now)),
     sub: context.untilOf(s),
     onPressed: () => context.sheet<void>((_) => ShareSheet(visitId, s)),
   );

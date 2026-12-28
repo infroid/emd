@@ -12,7 +12,10 @@ What a person has to decide or check before real patients use the apps. Clinical
 - A carer gets the day of a person only while that person has the app open. The real app has to send it in the background too.
 - "Who saw my records" lists openings of records only. A carer's last look is shown on their page. The server has to write down every look.
 - Played by the pretend phone (`emd_core`, `PhoneTools`): sign-in with Google, Apple or a passkey, camera, files, microphone, location, calls, health data, video.
-- A clinic does not sign in yet, its id is fixed. The clinic's web pages are drawn in the app; the real ones are plain web pages.
+- Staff sign-in, seats and roles are played on the phone. Which screens an app holds is only what is shown: the server has to refuse the same.
+- Made up without a contract: front desk, set-up, owner, ward, theatre, lab, scans, pharmacy, billing, claims, store, hospital manager, head office and EMD's console. Each lives in a `SampleDesk` in its feature.
+- Nothing leaves the app: no claim goes to an insurer or NHCX, no order to a supplier, no payment, no machine or printer is connected, no register is looked up.
+- The clinic's web pages are drawn in the app; the real ones are plain web pages.
 - Faces stand in for photos. The application id `com.easemydisease.*` is a suggestion.
 
 ## Clinician
@@ -35,11 +38,15 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Check-in: the symptoms, the words around 112, and what makes and closes a red flag.
 - What it means for care when a person hides allergies, conditions or medicines in an SOS.
 - Which check-up is due when, which speciality does it, and the weekly tasks offered to everyone.
+- Ward: the times of the round, what "late" means, both scans before a dose, when vitals call a doctor, what a handover must hold.
+- Theatre: the three stops and their lines. Who may go on with one of them missing.
+- Lab: tube order and handling, usual ranges, which values call a doctor at once, what may be signed in one go, and the read-back.
 - Every text under Research, help and topics is marked "Sample".
 
 ## Pharmacist
 
 - The switch rule: same strength, form, way to take, device and pack, plus an approval record. Also the words for biosimilars.
+- At the counter: clashes between medicines (no list yet, the page says so), swaps, part of a strip, batches that end before the course does.
 - That a pharmacist checks each order and switch before it leaves, and that the doctor is told.
 
 ## Lawyer
@@ -59,6 +66,10 @@ What a person has to decide or check before real patients use the apps. Clinical
 - What a signed prescription must hold, and whether signing in the app counts.
 - Proof on the visit link: year of birth, three tries, a day's pause.
 - Pharmacy claims, the MRP line, how long a pharmacy keeps a prescription. How long recordings are kept.
+- Registers that write themselves: Schedule H1, Form F of the scan room, medical waste. Whether an electronic one is enough in each state.
+- EMD's own people see one record for 30 minutes with a reason and the owner's yes. Whether that is enough, and what the patient is told.
+- What the front desk may keep of an ABHA card, what the waiting room screen may show (token numbers only today), and who may see money and records in which role.
+- Records of two workplaces of one doctor stay apart. Head office sees numbers of a branch, never a patient.
 - Grievance Officer: 15 days, the bodies to complain to, the ABDM helpline 14477.
 - Alerts about a trend (`EMD_ALERTS`), as they may count as medical software.
 
@@ -71,6 +82,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 ## Owner
 
+- The roles and what each may open: `docs/personas.md`, `apps/provider/lib/app/roles.dart`. Prices of the plans in the owner's app are samples.
+- The limit of 25,000 rupees for an order without the manager, and discounts at the bill, are samples: each hospital sets its own.
 - Name and contact of the Grievance Officer. Name of the support chat.
 - Sign-in without SMS (Google, Apple, passkey, code by email) is only proposed. A changed phone number or email is saved without a check.
 - May a person write to any verified doctor without a paid visit?

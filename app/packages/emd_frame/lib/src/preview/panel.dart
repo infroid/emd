@@ -1,16 +1,31 @@
-import 'package:emd_data/emd_data.dart';
+import 'package:emd_data/emd_data.dart' hide Notification;
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../app.dart';
 import '../screens.dart';
+import 'desk.dart';
 
-/// Beside the phone in the preview. Its words are for whoever tests the app, so they are only in English.
+/// A screen or an app was chosen: a panel that lies over the app can go.
+class PanelDone extends Notification {
+  const PanelDone();
+}
+
+/// Beside the phone or the computer in the preview. Its words are for whoever tests the app, so they are only in English.
 class Panel extends ConsumerStatefulWidget {
-  const Panel({super.key, required this.router, required this.screens});
+  const Panel({
+    super.key,
+    required this.router,
+    required this.screens,
+    this.computer = false,
+    this.siblings = const [],
+  });
   final GoRouter router;
   final List<EmdScreen> screens;
+  final bool computer;
+  final List<PreviewApp> siblings;
 
   @override
   ConsumerState<Panel> createState() => _PanelState();
@@ -29,12 +44,49 @@ class _PanelState extends ConsumerState<Panel> {
         const Gap.s(),
         const Words.small('Made-up data. Nothing leaves this page, and closing it forgets everything.'),
         const Gap(),
+        if (widget.computer) ...[
+          EmdSeg(
+            label: 'Device',
+            options: const [(false, 'Phone'), (true, 'Computer')],
+            chosen: ref.watch(previewComputerProvider),
+            onChanged: (on) => ref.read(previewComputerProvider.notifier).set(on),
+          ),
+          const Gap(),
+        ],
+        if (widget.siblings.isNotEmpty) ...[
+          EmdSlab(
+            choice: true,
+            label: 'App',
+            children: [
+              for (final a in widget.siblings)
+                EmdRow(
+                  a.name,
+                  picked: a.chosen,
+                  onPressed: () {
+                    const PanelDone().dispatch(context);
+                    a.open();
+                  },
+                ),
+            ],
+          ),
+          const Gap(),
+        ],
         EmdSlab(
           children: [
             _switch(
               'Dark',
               dark,
               (on) => ref.read(phoneSettingsProvider.notifier).setLook(on ? LookChoice.dark : LookChoice.light),
+            ),
+            _switch(
+              'Clear edges',
+              ref.watch(phoneSettingsProvider).clearEdges,
+              ref.read(phoneSettingsProvider.notifier).setClearEdges,
+            ),
+            _switch(
+              'Hindi',
+              Localizations.localeOf(context).languageCode == 'hi',
+              (on) => ref.read(languageProvider.notifier).set(on ? 'hi' : 'en'),
             ),
             _switch('Offline', switches.offline, (on) => set(() => switches.offline = on)),
             _switch(
@@ -68,6 +120,7 @@ class _PanelState extends ConsumerState<Panel> {
   }
 
   void _open(EmdScreen s) {
+    const PanelDone().dispatch(context);
     if (!s.open && ref.read(sessionProvider) == null) ref.read(sessionProvider.notifier).open('preview');
     widget.router.goNamed(
       s.name!,

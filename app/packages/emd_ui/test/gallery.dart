@@ -1,6 +1,8 @@
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import 'gallery_work.dart';
+
 /// Every shared part, laid out as small screens. `gallery_test.dart` opens each; the pictures script draws them.
 final Map<String, WidgetBuilder> gallery = {
   'home': (_) => const _Home(),
@@ -15,6 +17,7 @@ final Map<String, WidgetBuilder> gallery = {
   'sos': (_) => const _Sos(),
   'talk': (_) => const _Talk(),
   'states': (_) => const _States(),
+  'work': (_) => const WorkPage(),
   'camera': (_) => const EmdNight(child: _Camera()),
   'call': (_) => const EmdNight(child: _Call()),
 };

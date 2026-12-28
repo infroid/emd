@@ -43,11 +43,7 @@ class _NotesSheetState extends ConsumerState<NotesSheet> with Busy {
       title: w.consultNotes,
       foot: [EmdButton.secondary(w.done, onPressed: busy ? null : _done)],
       children: [
-        if (visit.transcript.isEmpty) Words(w.consultNothingHeard, tone: Tone.muted),
-        for (final turn in visit.transcript) ...[
-          _Turn(turn, name: context.firstNameOf(visit.name, starts: true)),
-          const Gap(),
-        ],
+        TalkSoFar(visit),
         const Gap(),
         EmdField(w.consultOwnNote, controller: widget.note, hint: w.consultOnlyClinic, lines: 2),
         if (heard) ...[
@@ -57,6 +53,24 @@ class _NotesSheetState extends ConsumerState<NotesSheet> with Busy {
       ],
     );
   }
+}
+
+/// What both have said until now.
+class TalkSoFar extends StatelessWidget {
+  const TalkSoFar(this.visit, {super.key});
+  final ClinicVisit visit;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (visit.transcript.isEmpty) Words(context.words.consultNothingHeard, tone: Tone.muted),
+      for (final turn in visit.transcript) ...[
+        _Turn(turn, name: context.firstNameOf(visit.name, starts: true)),
+        const Gap(),
+      ],
+    ],
+  );
 }
 
 /// What one of the two said, with what matters for the visit standing out.

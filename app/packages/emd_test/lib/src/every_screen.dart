@@ -36,6 +36,8 @@ void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app,
       });
       for (final (words, size, letters, dark) in [
         ('usual phone', const Size(390, 844), 1.0, false),
+        // the first width with the wide margins, so its rows are tighter than on a smaller phone
+        ('narrow phone', const Size(360, 800), 1.0, false),
         ('small phone, dark', const Size(320, 640), 1.0, true),
         ('small phone, large letters', const Size(320, 640), 1.3, false),
         ('very large letters', const Size(412, 915), 2.0, false),
@@ -57,9 +59,36 @@ void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app,
   }
 }
 
+/// Opens every screen of a staff app on a computer and a large tablet. The limits are those of a room, not of a glance: more may stand
+/// there at once, but there is still one filled button and nothing to press that is too small or has no name.
+void testEveryScreenWide(List<EmdScreen> screens, Widget Function(String first) app, {int mostWords = 190}) {
+  setUpAll(loadLetters);
+  for (final screen in _chosen(screens)) {
+    group('${screen.name} on a computer', () {
+      final first = addressOf(screen);
+      for (final (words, size, dark) in [
+        ('large screen', const Size(1440, 900), false),
+        ('usual screen, dark', const Size(1280, 800), true),
+        ('large tablet', const Size(1024, 768), false),
+      ]) {
+        testWidgets('fits: $words', (tester) async {
+          final handle = tester.ensureSemantics();
+          await openPhone(tester, app(first), size: size, dark: dark, signedIn: !screen.open);
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          handle.dispose();
+          final look = LookCount.of(tester);
+          expect(look.filled, lessThanOrEqualTo(LookCount.mostFilled), reason: 'filled buttons');
+          expect(look.words.length, lessThanOrEqualTo(mostWords), reason: look.words.join(' '));
+        });
+      }
+    });
+  }
+}
+
 /// Draws every screen as a PNG, to look at: `flutter test test/pictures_test.dart --dart-define=OUT=/some/folder`, also with `WIDTH=320`,
-/// `LETTERS=200`, `SIDE=light`, `EDGES=true`, `HINDI=true`, or how things stand: `STATE=empty`, `clinic` (new, with a prescription of today),
-/// `offline` or `failing`.
+/// `WIDTH=1280` (a computer), `LETTERS=200`, `SIDE=light`, `EDGES=true`, `HINDI=true`, or how things stand: `STATE=empty`, `clinic` (new,
+/// with a prescription of today), `offline` or `failing`.
 void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app) {
   const out = String.fromEnvironment('OUT'), width = int.fromEnvironment('WIDTH', defaultValue: 390);
   const letters = int.fromEnvironment('LETTERS', defaultValue: 100) / 100;
@@ -70,7 +99,13 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
   for (final screen in _chosen(screens)) {
     for (final dark in [if (side != 'dark') false, if (side != 'light') true]) {
       testWidgets('${screen.name} ${dark ? 'dark' : 'light'}', (tester) async {
-        const size = width < 360 ? Size(320, 640) : Size(390, 844);
+        const size = width >= 900
+            ? Size(width * 1.0, 800)
+            : width < 360
+            ? Size(320, 640)
+            : width == 360
+            ? Size(360, 800)
+            : Size(390, 844);
         final phone = await openPhone(
           tester,
           app(addressOf(screen)),
@@ -78,6 +113,7 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
           pixels: 2,
           size: size,
           letters: letters,
+          language: hindi ? 'hi' : 'en',
           signedIn: !screen.open,
           change: (s) => s
             ..empty = state == 'empty' || state == 'clinic'
@@ -86,10 +122,6 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
             ..failing = state == 'failing',
         );
         if (edges) phone.memory.read(phoneSettingsProvider.notifier).setClearEdges(true);
-        if (hindi) {
-          phone.memory.read(languageProvider.notifier).set('hi');
-          await phone.wait();
-        }
         await loadPictures(tester);
         await tester.pump(const Duration(seconds: 1));
         await savePicture(tester, '$out/${dark ? 'dark' : 'light'}/${screen.name}.png');
