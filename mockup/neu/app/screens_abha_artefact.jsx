@@ -25,7 +25,9 @@ function buildArtefact(item, kind, id) {
   // Doctor REGNO comes from the clinician's single credential record (DB.docCred)
   const cred = item.kind === 'Doctor' ? window.DB.docCred(who) : null;
   const slug = (item.org || who || 'hiu').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const consentId = `f29b04c1-${String([...String(item.id)].reduce((a, ch) => (Math.imul(a, 31) + ch.charCodeAt(0)) >>> 0, 7) % 9000 + 1000)}-42d8-91ee-a1c2b3d4e5f6`;
+  // The kind of record and its own number, so no two consents share an id
+  const kin = [...String(item.id)].reduce((a, ch) => (Math.imul(a, 31) + ch.charCodeAt(0)) >>> 0, 7).toString(16).padStart(8, '0');
+  const consentId = `${kin}-9b04-42d8-91ee-${String(item.id).replace(/\D/g, '').padStart(12, '0').slice(-12)}`;
   return {
     status: kind === 'request' ? 'REQUESTED' : 'GRANTED',
     timestamp: abIso(/\d{4}/.test(item.grantedOn || '') ? item.grantedOn : '12 Jun 2026', '09:41:12'),

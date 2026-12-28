@@ -110,7 +110,7 @@
   }
 
   /* the SOS button on the phone can really be held; nothing is sent */
-  var holder = function (e) { return /^key/.test(e.type) ? e.key : 'pointer'; };
+  var holder = function (e) { return /^key/.test(e.type) ? e.key : 'pointer ' + e.pointerId; };
   function holdDown(e) {
     if (e.type === 'keydown') { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (e.repeat) return; }
     if (held) return;

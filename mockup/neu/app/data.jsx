@@ -746,7 +746,9 @@ const DOSES = [{ id: 1, slot: 'd1', min: 486, at: '8:06 AM' }, { id: 9, slot: 'd
 // One dose as prescribed, where it is counted like the supply (2 g of gel). A puff, a pen or a bottle counts as one
 const doseSize = (r) => { const a = rxAdmin(r.id), one = (s) => String(s || '').replace(/s$/, ''); return a.amount && one(a.amountUnit) === one(supplyUnit(r.type)) ? a.amount : 1; };
 // `at` is the time the person confirmed, `slot` the dose of the day it was for. Without a slot it is the one nearest to
-// that time, if it is still open and due within the hour. Any other dose is an extra one, and tonight's stays on the list
+// that time, if it is still open and due within the hour. Any other dose is an extra one, and tonight's stays on the list.
+// So a once-a-day medicine taken early today counts as today's dose: asking for it again invites a double one. For a
+// clinician to confirm
 function logDose(r, { at, slot } = {}) {
   const clock = [now().getHours(), now().getMinutes()], [h, m] = at ? at.split(':').map(Number) : clock, min = h * 60 + m;
   const near = DAY_DOSES.filter(d => d.med === r.id).sort((a, b) => Math.abs(a.at - min) - Math.abs(b.at - min))[0];

@@ -114,7 +114,7 @@ function makeAck(withResponder) {
 }
 
 // The outcome goes into Past requests, word for word what is known and no more
-function saveSosRequest({ phase, ack, sentAt, attempt }) {
+function saveSosRequest({ phase, began, ack, sentAt, attempt }) {
   const now = window.DB.now(), sent = phase !== 'offline' && phase !== 'failed';
   const [status, outcome, last] = ack ? ['Cancelled after an answer', 'You cancelled here after a simulated answer. That does not call off a service that accepted.', 'Cancelled here, the service is not confirmed as stood down']
     : sent ? ['Cancelled, never answered', 'You cancelled before any service answered. Nobody was sent.', 'Cancelled by you before any answer']
@@ -124,7 +124,7 @@ function saveSosRequest({ phase, ack, sentAt, attempt }) {
     when: `${now.toLocaleDateString([], { weekday: 'short' })} · ${fmtClock(now)}`, responder: ack ? ack.provider : 'No service answered',
     timeline: [
       [fmtClock(sentAt), `Request started, attempt ${attempt}`],
-      [fmtClock(sentAt), phase !== 'offline' ? 'The phone was online' : 'The phone was offline, nothing was sent'],
+      [fmtClock(sentAt), phase !== 'offline' ? 'The phone was online' : began ? 'The phone was online, then the connection dropped. Nothing was sent' : 'The phone was offline, nothing was sent'],
       ...(ack ? [[fmtClock(ack.at), `${ack.provider} answered, case ${ack.caseId}`]] : []),
       [fmtClock(now), last],
     ],
@@ -137,10 +137,11 @@ function ScreenSosRequest({ nav }) {
   const [sim, setSim] = useState('none'), [named, setNamed] = useState(false);   // the simulator: which answer, and does it name a crew
   const [phase, setPhase] = useState(window.NetSim.offline ? 'offline' : 'sending'), [ack, setAck] = useState(null);
   const [sentAt, setSentAt] = useState(window.DB.now), [attempt, setAttempt] = useState(1), [waited, setWaited] = useState(0);
+  const [began, setBegan] = useState(!window.NetSim.offline);   // was there a connection when this attempt started
   const [leaving, setLeaving] = useState(false);
 
   // Every new attempt first clears the last answer: an old answer or arrival time is never carried over.
-  const send = (s = sim) => { setAck(null); setWaited(0); setSentAt(window.DB.now()); setAttempt(n => n + 1); setPhase(s === 'offline' || !online ? 'offline' : 'sending'); };
+  const send = (s = sim) => { setAck(null); setWaited(0); setSentAt(window.DB.now()); setAttempt(n => n + 1); const up = s !== 'offline' && online; setBegan(up); setPhase(up ? 'sending' : 'offline'); };
   const pickSim = (v) => { setSim(v); send(v); };
   useEffect(() => {
     if (phase !== 'sending') return;
@@ -162,7 +163,7 @@ function ScreenSosRequest({ nav }) {
   // The connection belongs to the attempt: one that got past sending went out online, whatever the phone does later
   const cut = phase === 'offline' || (phase === 'sending' && !online);
   const cancel = () => {
-    saveSosRequest({ phase: cut ? 'offline' : phase, ack, sentAt, attempt });
+    saveSosRequest({ phase: cut ? 'offline' : phase, began, ack, sentAt, attempt });
     setLeaving(false); nav.reset('sos');
     nav.toast(ack ? 'Cancelled here. Tell the service yourself' : 'Cancelled. No help was confirmed', 'x-circle');
   };
@@ -197,7 +198,7 @@ function ScreenSosRequest({ nav }) {
             ['Attempt', `${attempt}, ${fmtClock(sentAt)}`],
             ack && ['Answered', fmtClock(ack.at)], ack && ['Case', ack.caseId],
             crew && ['Crew', `${crew.unit}, ${crew.level}, confirmed ${fmtClock(crew.verifiedAt)}`],
-            ['Connection', cut ? 'Offline' : online ? 'Online' : 'Offline now, sent while online'],
+            ['Connection', cut ? (began ? 'Dropped while sending' : 'Offline') : online ? 'Online' : 'Offline now, sent while online'],
             ['Location', loc.words],
             [ack ? 'They accepted' : 'Tried to send', ack ? ack.accepted.join(', ') : SOS_DATA],
           ]} />
