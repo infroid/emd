@@ -59,7 +59,7 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | A day, a ward or a store on one line | `EmdDayBar` with `BarPart`s | |
 | Where one result lies against its usual range | `EmdRange` | |
 | How far a sample, a claim or an order is | `EmdStages` | |
-| A board of beds, rooms or counters | `EmdPlaces` with `Place`s; each `PlaceState` has a mark of its own, not only a colour | |
+| A board of beds, rooms or counters | `EmdPlaces` with `EmdPlace`s; each `PlaceState` has a mark of its own, not only a colour | |
 | Many of the same | `EmdTable` with `EmdCol` and `EmdCell`: a table on a computer, the rows of a list on a phone | |
 | A computer | `WideScope` says that there is room (from 900). `EmdRail` holds the places, `EmdWideHead` the numbers and actions, `EmdPanes` the columns. A page without a wide layout stays in a column (`FitColumn`) | |
 

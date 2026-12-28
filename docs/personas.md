@@ -7,7 +7,7 @@ _28 Dec 2026. Extends the people of the PRD (section 2) and the 14 roles of the 
 ## How it is built
 
 - **One Flutter codebase**, two store apps: *EaseMyDisease* for patients, *EMD Clinic* for staff.
-- **Each staff role is an app of its own inside it:** own name, first screen, menu and web address (`desk.`, `ward.`, `lab.` and so on). Sign-in decides which one opens.
+- **Each staff role is an app of its own inside it:** own name, first screen, menu and web address (`/desk`, `/ward`, `/lab` and so on). Sign-in decides which one opens. The list is `app/apps/provider/lib/app/roles.dart`.
 - **One role can be built alone** with `--dart-define=EMD_ROLE=nurse`, if a hospital wants only that on its phones.
 - **Trade-off:** ten separate store apps would mean ten reviews and ten updates, and a solo doctor would install three. Splitting one off later needs no rewrite.
 

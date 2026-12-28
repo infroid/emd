@@ -3,7 +3,6 @@
 library;
 
 // A screen that asks for a name says how to write it (`capitals:`) without knowing where Flutter keeps the word.
-export 'package:flutter/services.dart' show TextCapitalization;
 
 export 'src/icons/emd_icon.dart';
 export 'src/icons/emd_icons.dart';

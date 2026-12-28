@@ -133,7 +133,7 @@ class WardBoard extends StatelessWidget {
     return EmdPlaces(
       [
         for (final b in beds)
-          Place(
+          EmdPlace(
             b.no,
             sub: [?b.short, b.news ?? (b.day == null ? w.bedState(b.state.name) : w.dayNumber(b.day!))].join('\n'),
             state: b.state,

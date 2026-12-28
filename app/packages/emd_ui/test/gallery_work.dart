@@ -72,7 +72,7 @@ class _Beds extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => EmdPlaces([
-    for (final (i, s) in PlaceState.values.indexed) Place('30${i + 1}', say: 'Bed 30${i + 1}, ${s.name}', state: s),
+    for (final (i, s) in PlaceState.values.indexed) EmdPlace('30${i + 1}', say: 'Bed 30${i + 1}, ${s.name}', state: s),
   ], onOpen: (_) {});
 }
 

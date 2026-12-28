@@ -41,8 +41,8 @@ enum PlaceState {
 
 /// One bed, room or counter of an [EmdPlaces].
 @immutable
-class Place {
-  const Place(this.name, {this.sub, this.state = PlaceState.taken, required this.say, this.on = false});
+class EmdPlace {
+  const EmdPlace(this.name, {this.sub, this.state = PlaceState.taken, required this.say, this.on = false});
   final String name;
 
   /// A few letters under the name, where there is room.
@@ -59,10 +59,10 @@ class Place {
 /// A board of places that is read at one look: a ward with its beds. It is one group on the sheet, however many places it has.
 class EmdPlaces extends StatelessWidget {
   const EmdPlaces(this.places, {super.key, required this.onOpen, this.wide = false});
-  final List<Place> places;
+  final List<EmdPlace> places;
   final ValueChanged<int>? onOpen;
 
-  /// With [Place.sub], for a computer. Without it, only the names stand there.
+  /// With [EmdPlace.sub], for a computer. Without it, only the names stand there.
   final bool wide;
 
   @override
@@ -79,7 +79,7 @@ class EmdPlaces extends StatelessWidget {
     },
   );
 
-  Widget _place(BuildContext context, int i, Place p) {
+  Widget _place(BuildContext context, int i, EmdPlace p) {
     final c = context.c, icon = p.state.icon;
     final ink = switch (p.state) {
       PlaceState.bad => c.redText,
@@ -117,7 +117,7 @@ class EmdPlaces extends StatelessWidget {
     );
   }
 
-  Widget _short(EmdColors c, Place p, Color ink, EmdIcon? icon) => Center(
+  Widget _short(EmdColors c, EmdPlace p, Color ink, EmdIcon? icon) => Center(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 2,
@@ -128,7 +128,7 @@ class EmdPlaces extends StatelessWidget {
     ),
   );
 
-  Widget _full(EmdColors c, Place p, Color ink, EmdIcon? icon) => Column(
+  Widget _full(EmdColors c, EmdPlace p, Color ink, EmdIcon? icon) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     spacing: 4,
     children: [
