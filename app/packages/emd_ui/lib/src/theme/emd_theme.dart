@@ -7,12 +7,15 @@ import '../tokens/type.dart';
 /// Gives every part below it the palette, and says how much room there is and whether things may move.
 /// Read it with `context.c` for colours, `context.side` for the side margin and `context.still` for reduced motion.
 class EmdTheme extends StatelessWidget {
-  const EmdTheme({super.key, required this.brightness, this.still, required this.child});
+  const EmdTheme({super.key, required this.brightness, this.still, this.clearEdges = false, required this.child});
 
   final Brightness brightness;
 
   /// Switches every movement off. Left out, the setting of the phone decides.
   final bool? still;
+
+  /// A line around everything that can be pressed, for bright sun and weak eyes. The soft edges alone are too faint for that.
+  final bool clearEdges;
   final Widget child;
 
   @override
@@ -23,6 +26,7 @@ class EmdTheme extends StatelessWidget {
       colors: media?.highContrast ?? false ? base.moreContrast : base,
       still: still ?? media?.disableAnimations ?? false,
       outlined: media?.highContrast ?? false,
+      clearEdges: clearEdges,
       side: EmdSpace.sideFor(media?.size.width ?? 390),
       child: Builder(
         builder: (context) => DefaultTextStyle(
@@ -40,7 +44,12 @@ class EmdNight extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => EmdTheme(brightness: Brightness.dark, still: context.still, child: child);
+  Widget build(BuildContext context) => EmdTheme(
+    brightness: Brightness.dark,
+    still: context.still,
+    clearEdges: EmdScope.of(context).clearEdges,
+    child: child,
+  );
 }
 
 class EmdScope extends InheritedWidget {
@@ -49,11 +58,12 @@ class EmdScope extends InheritedWidget {
     required this.colors,
     required this.still,
     required this.outlined,
+    required this.clearEdges,
     required this.side,
     required super.child,
   });
   final EmdColors colors;
-  final bool still, outlined;
+  final bool still, outlined, clearEdges;
   final double side;
 
   static EmdScope of(BuildContext context) {
@@ -64,7 +74,11 @@ class EmdScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(EmdScope old) =>
-      old.colors != colors || old.still != still || old.side != side || old.outlined != outlined;
+      old.colors != colors ||
+      old.still != still ||
+      old.side != side ||
+      old.outlined != outlined ||
+      old.clearEdges != clearEdges;
 }
 
 extension EmdContext on BuildContext {
@@ -79,6 +93,12 @@ extension EmdContext on BuildContext {
 
   /// The person asked for more contrast: raised parts get an edge.
   bool get outlined => EmdScope.of(this).outlined;
+
+  /// The line around a part that can be pressed, when the person asked for clear edges. A filled part needs none, its colour shows it.
+  BorderSide? get keyEdge {
+    final scope = EmdScope.of(this);
+    return scope.clearEdges ? BorderSide(color: scope.colors.edge, width: 1.5) : null;
+  }
 
   /// The free space under the bars at the bottom, for the home line of the phone. Never less than 12.
   double get safeBottom {

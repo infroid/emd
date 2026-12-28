@@ -2,12 +2,41 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/medical_id.dart';
+
 /// The next visit with a time. Null: none is booked, or it could not be loaded. Home does not stop for that.
 final nextVisitProvider = Provider.autoDispose<Visit?>((ref) {
   final booked = ref.watch(visitsProvider(VisitWhen.upcoming)).value?.items ?? const [];
   final timed = booked.where((v) => v.startsAt != null && v.kind != VisitKind.chat).toList()
     ..sort((a, b) => a.startsAt!.compareTo(b.startsAt!));
   return timed.firstOrNull;
+});
+
+/// Nothing was logged on this phone yet: no dose and no reading. Then Home asks for one thing at a time.
+final isNewHereProvider = Provider.autoDispose<bool>(
+  (ref) => ref.watch(takenDosesProvider).isEmpty && ref.watch(readingsProvider).isEmpty,
+);
+
+/// The visit of today with a prescription that was not opened yet. Null: there is none, or the visits did not load.
+final newPrescriptionProvider = Provider.autoDispose<Visit?>((ref) {
+  final today = ref.watch(nowProvider).indiaDay, opened = ref.watch(phoneSettingsProvider).openedVisits;
+  final past = ref.watch(visitsProvider(VisitWhen.past)).value?.items ?? const [];
+  return past
+      .where((v) => v.prescription != null && v.startsAt?.indiaDay == today && !opened.contains(v.id))
+      .firstOrNull;
+});
+
+/// What helps most once the first medicine is there. One at a time, and only as long as Home has no readings to show in its place.
+enum NextStep { contact, medicalId }
+
+final nextStepProvider = Provider.autoDispose<NextStep?>((ref) {
+  if (ref.watch(readingsProvider).isNotEmpty || (ref.watch(medicinesProvider).value ?? const []).isEmpty) return null;
+  final skipped = ref.watch(phoneSettingsProvider).skippedSteps;
+  final open = {
+    NextStep.contact: ref.watch(contactsProvider).value?.isEmpty ?? false,
+    NextStep.medicalId: ref.watch(medicalIdReadyProvider) == false,
+  };
+  return NextStep.values.where((s) => open[s]! && !skipped.contains(s.name)).firstOrNull;
 });
 
 /// The readings for Home: every one off its target, and with the heart at least two.
@@ -19,12 +48,13 @@ final homeReadingsProvider = Provider.autoDispose<List<MeasureNow>>((ref) {
 });
 
 /// The morning brief as a message of the day. The phone makes it, so the server does not list it. Null: it is still too early, it is
-/// switched off, or the person is a child.
+/// switched off, the person is a child, or there is nothing yet that it could tell.
 final briefNewsProvider = Provider.autoDispose<({DateTime at, bool read})?>((ref) {
   final now = ref.watch(nowProvider), today = now.indiaDay;
   final reminder = ref.watch(remindersProvider).where((r) => r.kind == ReminderKind.brief).firstOrNull;
   if (reminder == null || !reminder.ringsOn(today) || now.minuteOfDay < reminder.at) return null;
   if (ref.watch(isAdultProvider).value == false) return null;
+  if (ref.watch(readingsProvider).isEmpty && (ref.watch(medicinesProvider).value ?? const []).isEmpty) return null;
   return (at: today.at(reminder.at), read: ref.watch(phoneSettingsProvider).seenBriefOn == today);
 });
 

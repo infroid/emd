@@ -11,12 +11,6 @@ String hiddenNumber(String full) {
   return said.substring(0, start) + said.substring(start, end).replaceAll(RegExp(r'\d'), '•') + said.substring(end);
 }
 
-/// Whether responders find the basics on the Medical ID. Null: it is not known yet, so nobody is told off.
-final medicalIdReadyProvider = Provider.autoDispose<bool?>((ref) {
-  final id = ref.watch(medicalIdProvider).value;
-  return id == null ? null : id.bloodGroup != null && id.heightCm != null && id.weightKg != null;
-});
-
 /// What may be sent to the phone. A switch shows the choice at once and goes back when the server did not take it.
 final noticesProvider = NotifierProvider.autoDispose<Notices, NotificationSettings?>(Notices.new);
 

@@ -128,8 +128,20 @@ void main() {
     expect(phone.page, 'recordDetail');
   });
 
-  testWidgets('a tap on the figure chooses a part, and only what needs a look is named', (tester) async {
+  testWidgets('no score is shown before a clinician has approved how it is worked out', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/records/body'));
+    expect(find.textContaining('of 100'), findsNothing);
+    expect(find.text('Keep an eye on this'), findsNothing);
+    await phone.press(RegExp('^Heart, Ask a doctor about Triglycerides'));
+    await tester.tap(find.text('Ask a doctor about Triglycerides.'));
+    await phone.wait();
+    expect(phone.page, 'organ');
+    expect(find.text('172'), findsWidgets, reason: 'the values of the lab stay');
+    expect(find.textContaining('of 100'), findsNothing);
+  });
+
+  testWidgets('a tap on the figure chooses a part, and only what needs a look is named', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/records/body'), change: (s) => s.scores = true);
     expect(find.text('Keep an eye on this'), findsOneWidget, reason: 'the lowest part comes first');
     await phone.press(RegExp('^Liver, 84 of 100'));
     expect(find.text('Nothing stands out'), findsOneWidget);

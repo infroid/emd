@@ -956,5 +956,16 @@
   },
   "newsCopy": "Your data copy is ready",
   "notifyBlocked": "This phone blocks our notifications",
-  "notifySettings": "Settings"
+  "notifySettings": "Settings",
+  "dosesTakenOf": "{taken} of {all} doses taken",
+  "@dosesTakenOf": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  }
 }

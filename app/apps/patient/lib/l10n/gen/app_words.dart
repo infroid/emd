@@ -5519,23 +5519,11 @@ abstract class AppWords {
   /// **'{medicine} at {time}'**
   String homeNextDose(String medicine, String time);
 
-  /// No description provided for @homeTakenOf.
-  ///
-  /// In en, this message translates to:
-  /// **'{taken} of {all} doses taken'**
-  String homeTakenOf(int taken, int all);
-
   /// No description provided for @homeNoAmount.
   ///
   /// In en, this message translates to:
   /// **'No dose recorded, ask your prescriber'**
   String get homeNoAmount;
-
-  /// No description provided for @homeNoDoses.
-  ///
-  /// In en, this message translates to:
-  /// **'Your medicines will show here'**
-  String get homeNoDoses;
 
   /// No description provided for @homeAddMedicine.
   ///
@@ -5836,6 +5824,72 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Visit on {day} confirmed'**
   String homeEventVisitOn(String day);
+
+  /// No description provided for @homePhotoOfRx.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of a prescription'**
+  String get homePhotoOfRx;
+
+  /// No description provided for @homeNoDosesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses today'**
+  String get homeNoDosesToday;
+
+  /// No description provided for @homeTodaysRx.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s prescription'**
+  String get homeTodaysRx;
+
+  /// No description provided for @homeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get homeOpen;
+
+  /// No description provided for @homeNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get homeNext;
+
+  /// No description provided for @homeNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get homeNotNow;
+
+  /// No description provided for @homeStepContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an emergency contact'**
+  String get homeStepContact;
+
+  /// No description provided for @homeStepContactWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Told when you press SOS'**
+  String get homeStepContactWhy;
+
+  /// No description provided for @homeStepMedicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in your Medical ID'**
+  String get homeStepMedicalId;
+
+  /// No description provided for @homeStepMedicalIdWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'For whoever helps you'**
+  String get homeStepMedicalIdWhy;
+
+  /// No description provided for @homeRxMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 medicine} other{{n} medicines}}'**
+  String homeRxMedicines(int n);
 
   /// No description provided for @insuranceTitle.
   ///
@@ -6364,18 +6418,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Running low'**
   String get medicinesLow;
-
-  /// No description provided for @medicinesOfPack.
-  ///
-  /// In en, this message translates to:
-  /// **'of {amount} left'**
-  String medicinesOfPack(String amount);
-
-  /// No description provided for @medicinesUnitLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'{unit} left'**
-  String medicinesUnitLeft(String unit);
 
   /// No description provided for @medicinesSayOf.
   ///
@@ -7426,6 +7468,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'On its way'**
   String get medicinesOnWay;
+
+  /// No description provided for @medicinesTakenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'taken today'**
+  String get medicinesTakenToday;
 
   /// No description provided for @pharmacyTitle.
   ///
@@ -9260,13 +9308,13 @@ abstract class AppWords {
   /// No description provided for @privacyTermsName.
   ///
   /// In en, this message translates to:
-  /// **'{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} scores{Scores are not a diagnosis} fees{Fees show before you pay} other{18 or older}}'**
+  /// **'{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} diagnosis{The app makes no diagnosis} fees{Fees show before you pay} other{18 or older}}'**
   String privacyTermsName(String term);
 
   /// No description provided for @privacyTermsSay.
   ///
   /// In en, this message translates to:
-  /// **'{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} scores{They are wellness insights.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}'**
+  /// **'{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} diagnosis{Ask a doctor before you act on a value.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}'**
   String privacyTermsSay(String term);
 
   /// No description provided for @privacyTermsLaw.
@@ -10331,12 +10379,6 @@ abstract class AppWords {
   /// **'This phone, what works on it'**
   String get profileSayThisPhone;
 
-  /// No description provided for @profileDarkTheme.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark theme'**
-  String get profileDarkTheme;
-
   /// No description provided for @profileLanguageName.
   ///
   /// In en, this message translates to:
@@ -10774,6 +10816,48 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Backup is off'**
   String get profileBackupIsOff;
+
+  /// No description provided for @profileLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get profileLook;
+
+  /// No description provided for @profileSayLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look, light or dark, and clear edges'**
+  String get profileSayLook;
+
+  /// No description provided for @profileLookPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'As phone'**
+  String get profileLookPhone;
+
+  /// No description provided for @profileLookLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get profileLookLight;
+
+  /// No description provided for @profileLookDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get profileLookDark;
+
+  /// No description provided for @profileClearEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear edges'**
+  String get profileClearEdges;
+
+  /// No description provided for @profileClearEdgesWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'For bright sun'**
+  String get profileClearEdgesWhy;
 
   /// No description provided for @records.
   ///
@@ -11708,7 +11792,7 @@ abstract class AppWords {
   /// No description provided for @recordsDraftsNote.
   ///
   /// In en, this message translates to:
-  /// **'Unchecked values stay drafts, not in your scores'**
+  /// **'Unchecked values stay drafts'**
   String get recordsDraftsNote;
 
   /// No description provided for @recordsFieldKind.
@@ -11858,7 +11942,7 @@ abstract class AppWords {
   /// No description provided for @recordsPaperSavedWhere.
   ///
   /// In en, this message translates to:
-  /// **'It is in {category} as a document only. Your scores do not change.'**
+  /// **'It is in {category} as a document only.'**
   String recordsPaperSavedWhere(String category);
 
   /// No description provided for @recordsDrafts.
@@ -11981,18 +12065,6 @@ abstract class AppWords {
   /// **'The score is not a diagnosis. Ask a doctor before you act on it.'**
   String get recordsScoreNote;
 
-  /// No description provided for @recordsNoScores.
-  ///
-  /// In en, this message translates to:
-  /// **'No scores yet'**
-  String get recordsNoScores;
-
-  /// No description provided for @recordsNoScoresWords.
-  ///
-  /// In en, this message translates to:
-  /// **'They come from your lab reports.'**
-  String get recordsNoScoresWords;
-
   /// No description provided for @recordsOf100.
   ///
   /// In en, this message translates to:
@@ -12088,6 +12160,42 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'min {value}'**
   String recordsMin(String value);
+
+  /// No description provided for @recordsNoParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get recordsNoParts;
+
+  /// No description provided for @recordsNoPartsWords.
+  ///
+  /// In en, this message translates to:
+  /// **'It fills from your lab reports.'**
+  String get recordsNoPartsWords;
+
+  /// No description provided for @recordsValuesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'From your labs and papers. Not a diagnosis.'**
+  String get recordsValuesNote;
+
+  /// No description provided for @recordsAskList.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a doctor about'**
+  String get recordsAskList;
+
+  /// No description provided for @recordsAlsoAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Also ask about'**
+  String get recordsAlsoAsk;
+
+  /// No description provided for @recordsValues.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No values yet} =1{1 value} other{{n} values}}'**
+  String recordsValues(int n);
 
   /// No description provided for @remindersTitle.
   ///
@@ -12977,6 +13085,12 @@ abstract class AppWords {
   /// **'Once signed in, you can send it from Help.'**
   String get startAfterSignIn;
 
+  /// No description provided for @startLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get startLanguage;
+
   /// No description provided for @trackTitle.
   ///
   /// In en, this message translates to:
@@ -13438,12 +13552,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'All done'**
   String get trackAllDone;
-
-  /// No description provided for @trackLeftWord.
-  ///
-  /// In en, this message translates to:
-  /// **'left'**
-  String get trackLeftWord;
 
   /// No description provided for @trackLate.
   ///
@@ -16480,6 +16588,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Settings'**
   String get notifySettings;
+
+  /// No description provided for @dosesTakenOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {all} doses taken'**
+  String dosesTakenOf(int taken, int all);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

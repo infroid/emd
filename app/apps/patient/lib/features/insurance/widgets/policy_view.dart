@@ -9,7 +9,7 @@ import '../../../app/words.dart';
 import '../insurance_controller.dart';
 import 'insurance_words.dart';
 
-/// One policy: the cover on a dial, claims, medicines, and where it pays without cash.
+/// One policy: the cover that is left, claims, medicines, and where it pays without cash.
 class PolicyView extends ConsumerWidget {
   const PolicyView(this.policy, {super.key});
   final InsurancePolicy policy;
@@ -26,9 +26,8 @@ class PolicyView extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Center(
-          child: EmdDial.share(
-            p.coverPaise == 0 ? 0 : p.leftPaise / p.coverPaise,
-            size: 220,
+          child: EmdDial.plain(
+            size: 188,
             label: w.insuranceSayLeft(context.say.money(p.leftPaise), context.say.money(p.coverPaise)),
             children: [
               DiscNumber(left.$1),

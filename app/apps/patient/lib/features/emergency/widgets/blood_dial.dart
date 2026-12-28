@@ -14,8 +14,7 @@ class BloodDial extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.words, sign = group?.sign;
-    return EmdDial.share(
-      0,
+    return EmdDial.plain(
       size: size,
       label: sign == null ? w.emergencyNoBlood : w.emergencySayBlood(sign),
       children: [

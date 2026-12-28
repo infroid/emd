@@ -5,14 +5,23 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
-import '../profile_controller.dart';
+import '../../../shared/medical_id.dart';
+import 'look_sheet.dart';
 
-/// What belongs to the person, by sight. A second word stands only where something is missing, and only once that is known.
-class PersonKeys extends ConsumerWidget {
+/// What belongs to the person, by sight. A second word stands only where something is missing, and only once that is known. What helps in an
+/// emergency is always there. The rest that is still empty waits behind one line, so that a new account is not a list of gaps.
+class PersonKeys extends ConsumerStatefulWidget {
   const PersonKeys({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PersonKeys> createState() => _PersonKeysState();
+}
+
+class _PersonKeysState extends ConsumerState<PersonKeys> {
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
     final w = context.words, person = ref.watch(personProvider).value;
     final contacts = ref.watch(contactsProvider).value?.length, doctor = person?.mainDoctor;
     KeyItem key(String label, Obj obj, String screen, {String? missing, String? say}) => KeyItem(
@@ -24,7 +33,7 @@ class PersonKeys extends ConsumerWidget {
       onPressed: () => context.open(screen),
     );
     String? unless(Object? has, String missing) => person == null || has != null ? null : missing;
-    return EmdKeys.big([
+    final keys = [
       key(
         w.profileMedicalId,
         Obj.idcard,
@@ -60,16 +69,36 @@ class PersonKeys extends ConsumerWidget {
         say: doctor == null ? null : w.profileSayMainDoctor(doctor.name),
       ),
       key(w.profileFamily, Obj.people, 'family', say: w.profileSayFamily),
-    ]);
+    ];
+    final later = [
+      if (!_all && person != null) ...[
+        if (person.abhaNumberEnd == null) keys[1],
+        if (person.insurer == null) keys[3],
+        if (doctor == null) keys[4],
+      ],
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        EmdKeys.big([
+          for (final k in keys)
+            if (!later.contains(k)) k,
+        ]),
+        if (later.isNotEmpty) ...[
+          const Gap(),
+          EmdUnder(later.map((k) => k.label).join(', '), onPressed: () => setState(() => _all = true)),
+        ],
+      ],
+    );
   }
 }
 
-class SettingsKeys extends ConsumerWidget {
+class SettingsKeys extends StatelessWidget {
   const SettingsKeys({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, dark = context.c.isDark;
+  Widget build(BuildContext context) {
+    final w = context.words;
     KeyItem key(String label, EmdIcon icon, String screen, {String? sub, String? say}) =>
         KeyItem(label, icon: icon, sub: sub, say: say, onPressed: () => context.open(screen));
     return EmdKeys([
@@ -79,10 +108,10 @@ class SettingsKeys extends ConsumerWidget {
       key(w.profileDevices, EmdIcons.watch, 'sources', say: w.profileSayDevices),
       key(w.profileThisPhone, EmdIcons.phone, 'onPhone', say: w.profileSayThisPhone),
       KeyItem(
-        w.profileDarkTheme,
+        w.profileLook,
         icon: EmdIcons.moon,
-        on: dark,
-        onPressed: () => ref.read(phoneSettingsProvider.notifier).setLook(dark ? LookChoice.light : LookChoice.dark),
+        say: w.profileSayLook,
+        onPressed: () => context.sheet<void>((_) => const LookSheet()),
       ),
       key(w.profileLanguage, EmdIcons.translate, 'language', sub: w.profileLanguageName),
       key(w.profileHelp, EmdIcons.questionCircle, 'helpCenter'),

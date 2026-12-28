@@ -212,6 +212,7 @@ class _KeyWithWord extends StatelessWidget {
             dent: down || on,
             e: big ? 8 : 6,
             quick: down,
+            edge: context.keyEdge,
             shape: const ReliefShape.pill(),
             fill: EmdFill.flat(on || down ? c.well : c.bg),
             child: SizedBox.square(

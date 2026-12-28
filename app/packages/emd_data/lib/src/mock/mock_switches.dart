@@ -20,8 +20,14 @@ class MockSwitches {
   /// A new account: every list that can be empty is empty.
   bool empty = false;
 
+  /// With [empty]: the person was at a clinic this morning, and its prescription is all there is.
+  bool fromClinic = false;
+
   /// What happens to the next SOS: `answered`, `crew`, `waiting` or `notSent`.
   String sos = 'answered';
+
+  /// A clinician has approved how the scores of the body parts are worked out. Until then nobody sees one.
+  bool scores = false;
 
   /// Every payment fails at the bank, nothing is charged.
   bool bankSaysNo = false;

@@ -72,6 +72,9 @@ class Medicine {
     /// The person's own words
     this.notes,
 
+    /// When it came into this list. A dose that was due before is not asked for and not missed
+    this.addedAt,
+
     /// Of the prescription. 0: ask the prescriber. Left out: no prescription is known
     this.refillsLeft,
 
@@ -101,6 +104,7 @@ class Medicine {
         ? MedicinePrescriber.fromJson(json["prescriber"] as Map<String, Object?>)
         : null,
     notes: json.containsKey("notes") ? json["notes"] as String : null,
+    addedAt: json.containsKey("addedAt") ? DateTime.parse(json["addedAt"] as String).toUtc() : null,
     refillsLeft: json.containsKey("refillsLeft") ? json["refillsLeft"] as int : null,
     pack: json.containsKey("pack") ? MedicineQuantity.fromJson(json["pack"] as Map<String, Object?>) : null,
     additionalProperties: {
@@ -152,6 +156,9 @@ class Medicine {
   /// The person's own words
   final String? notes;
 
+  /// When it came into this list. A dose that was due before is not asked for and not missed
+  final DateTime? addedAt;
+
   /// Of the prescription. 0: ask the prescriber. Left out: no prescription is known
   final int? refillsLeft;
 
@@ -175,6 +182,7 @@ class Medicine {
     "courseDays",
     "prescriber",
     "notes",
+    "addedAt",
     "refillsLeft",
     "pack",
   };
@@ -204,6 +212,7 @@ class Medicine {
     if (this.courseDays != null) "courseDays": this.courseDays,
     if (this.prescriber != null) "prescriber": this.prescriber?.toJson(),
     if (this.notes != null) "notes": this.notes,
+    if (this.addedAt != null) "addedAt": this.addedAt?.toUtc().toIso8601String(),
     if (this.refillsLeft != null) "refillsLeft": this.refillsLeft,
     if (this.pack != null) "pack": this.pack?.toJson(),
   };

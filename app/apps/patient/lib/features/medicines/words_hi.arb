@@ -16,8 +16,6 @@
   "medicinesLeft": "{amount} बची",
   "medicinesNoneLeft": "खत्म हो गई",
   "medicinesLow": "कम बची है",
-  "medicinesOfPack": "{amount} में से बची",
-  "medicinesUnitLeft": "{unit} बची",
   "medicinesSayOf": "{amount} में से {left} बची",
   "medicinesOne": "दवा",
   "medicinesGone": "यह दवा आपकी सूची में नहीं है",
@@ -192,5 +190,6 @@
   "medicinesPartnerAway": "{who} से संपर्क नहीं हुआ। कुछ साझा नहीं हुआ",
   "medicinesNothingToShare": "अभी साझा करने को कुछ नहीं",
   "medicinesNothingToShareDo": "पहले दवा जोड़ें। फिर खाने की योजना उससे मिल सकती है।",
-  "medicinesOnWay": "रास्ते में"
+  "medicinesOnWay": "रास्ते में",
+  "medicinesTakenToday": "आज ली"
 }

@@ -8,11 +8,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/medicine_words.dart';
 import '../../shared/order_state.dart';
+import '../../shared/today_ring.dart';
 import 'medicine_texts.dart';
 import 'medicines_controller.dart';
 import 'widgets/past_sheet.dart';
 
-/// Is anything running out? A ring for what is left of each medicine, first the ones that run low.
+/// What do I take, and is anything running out? The ring of each medicine has a piece for each dose today, as on Home. First stand the ones
+/// that run low, and the words say how much is left.
 class RxScreen extends ConsumerWidget {
   const RxScreen({super.key});
 
@@ -70,7 +72,14 @@ class _ShelfView extends ConsumerWidget {
           EmdEmpty(w.medicinesNone, obj: Obj.pillbottle, action: w.medicinesAdd, onAction: () => context.open('rxNew'))
         else ...[
           EmdRings([
-            for (final m in shelf.now) _ring(context, m, stocks[m.id] ?? unknownStock, onWay: coming.contains(m.id)),
+            for (final m in shelf.now)
+              _ring(
+                context,
+                m,
+                stocks[m.id] ?? unknownStock,
+                today: ref.watch(todayRingProvider(m.id)),
+                onWay: coming.contains(m.id),
+              ),
           ]),
           const _Week(),
         ],
@@ -78,19 +87,21 @@ class _ShelfView extends ConsumerWidget {
     );
   }
 
-  RingItem _ring(BuildContext context, Medicine m, Stock stock, {required bool onWay}) {
+  RingItem _ring(BuildContext context, Medicine m, Stock stock, {required RingPieces? today, required bool onWay}) {
     final w = context.words, name = [m.name, ?m.strength].join(' '), often = context.howOften(m.schedule);
+    final parts = today?.parts ?? const [], taken = parts.where((p) => p == RingPart.done).length;
     final low = !stock.low ? null : (onWay ? w.medicinesOnWay : context.leftShort(m, stock.left));
     return RingItem(
       m.name,
       obj: m.obj,
       under: m.strength,
       sub: low,
-      fill: RingShare(shareLeft(m, stock.left)),
-      tone: stock.low ? RingPart.watch : RingPart.done,
+      fill: today,
+      subTone: Tone.warn,
       say: [
         name,
         often,
+        if (parts.isNotEmpty) w.dosesTakenOf(taken, parts.length),
         if (stock.low) onWay ? w.medicinesOnWay : w.medicinesLow,
         context.leftLong(m, stock.left),
       ].join(', '),

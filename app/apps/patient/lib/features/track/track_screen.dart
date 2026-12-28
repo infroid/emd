@@ -10,7 +10,7 @@ import '../../shared/log_measure.dart';
 import '../../shared/measure_words.dart';
 import 'track_controller.dart';
 
-/// What needs a look? One piece of the dial and one ring for every topic, those to look at in front.
+/// What needs a look? How many topics, and a key for each, those to look at in front.
 class TrackScreen extends ConsumerWidget {
   const TrackScreen({super.key});
 
@@ -50,29 +50,22 @@ class TrackScreen extends ConsumerWidget {
     );
   }
 
-  /// A piece for each ring below it, the last one for the records.
   Widget _dial(BuildContext context, List<TopicState> topics) {
     final w = context.words, look = topics.where((t) => t.toLookAt).length;
-    return EmdDial.parts(
-      [for (final t in topics) _part(t), RingPart.todo],
-      size: 200,
+    return EmdDial.plain(
+      size: 160,
       label: w.trackLooks(look, topics.length),
       children: [DiscNumber('$look'), DiscSmall(w.trackToLookAt)],
     );
   }
 
-  /// Violet only for a topic that was looked at and found on target.
-  static RingPart _part(TopicState t) =>
-      t.toLookAt ? RingPart.watch : (t.look == Look.fine ? RingPart.done : RingPart.todo);
-
   RingItem _ring(BuildContext context, TopicState t, int? late) {
-    final name = context.words.trackTopic(t.topic.name), part = _part(t), sub = _remark(context, t, late);
+    final name = context.words.trackTopic(t.topic.name), sub = _remark(context, t, late);
     return RingItem(
       name,
       obj: topicObj(t.topic),
-      fill: part == RingPart.todo ? null : const RingShare(1),
-      tone: part,
       sub: sub,
+      subTone: t.toLookAt ? Tone.warn : Tone.muted,
       say: '$name, ${sub ?? _spoken(context, t)}',
       onPressed: () => switch (t.topic) {
         Topic.medicines => context.open('rx'),
@@ -95,7 +88,7 @@ class TrackScreen extends ConsumerWidget {
     };
   }
 
-  /// What the ring alone says to those who see it.
+  /// What the colour alone says to those who see it.
   String _spoken(BuildContext context, TopicState t) => switch (t.look) {
     Look.plain => context.words.noTarget,
     Look.never => t.topic == Topic.medicines ? context.words.trackNoDoses : context.words.notMeasured,

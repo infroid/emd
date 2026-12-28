@@ -57,7 +57,11 @@ class Desk extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 44, bottom: 28),
                             viewPadding: const EdgeInsets.only(top: 44, bottom: 28),
                           ),
-                          child: EmdTheme(brightness: context.c.brightness, child: child),
+                          child: EmdTheme(
+                            brightness: context.c.brightness,
+                            clearEdges: EmdScope.of(context).clearEdges,
+                            child: child,
+                          ),
                         ),
                       ),
                     ),

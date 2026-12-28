@@ -7,6 +7,7 @@ import '../material/pressable.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
+import '../tokens/space.dart';
 import '../tokens/type.dart';
 
 /// Words in one of the six sizes. A screen never writes a text style of its own.
@@ -132,7 +133,7 @@ class WordParts extends StatelessWidget {
   );
 }
 
-/// Words that do something when you tap them. Small, violet, and still 44 high to a finger.
+/// Words that do something when you tap them. Small, violet, and still 48 high to a finger.
 class WordLink extends StatelessWidget {
   const WordLink(this.data, {super.key, required this.onPressed, this.label});
   final String data;
@@ -147,7 +148,7 @@ class WordLink extends StatelessWidget {
     label: label,
     shape: const ReliefShape.round(10),
     builder: (context, down) => ConstrainedBox(
-      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+      constraints: const BoxConstraints(minWidth: EmdSpace.target, minHeight: EmdSpace.target),
       child: Align(
         widthFactor: 1,
         heightFactor: 1,
@@ -177,7 +178,7 @@ class EmdUnder extends StatelessWidget {
       label: label,
       shape: const ReliefShape.round(16),
       builder: (context, down) => ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 44),
+        constraints: const BoxConstraints(minHeight: EmdSpace.target),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 8,

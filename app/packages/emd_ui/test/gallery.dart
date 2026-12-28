@@ -531,7 +531,23 @@ class _RingsPage extends StatelessWidget {
         children: [DiscNumber('124/79'), DiscSmall('mmHg')],
       ),
       Gap.group(),
+      EmdDial.plain(
+        label: 'Add a medicine',
+        onPressed: _nothing,
+        children: [EmdObject(Obj.pillbottle, size: 84), DiscAction('Add a medicine')],
+      ),
+      EmdDial.plain(label: '18 tablets left', children: [DiscNumber('18'), DiscSmall('tablets left')]),
+      Gap.group(),
       EmdRings([
+        RingItem(
+          'Oxygen',
+          number: '97',
+          unit: '%',
+          fill: RingGauge(97, min: 80, max: 100, lo: 94),
+          onPressed: _nothing,
+        ),
+        RingItem('Taken', obj: Obj.calendar, fill: RingShare(.9), onPressed: _nothing),
+        RingItem('Order', number: '12', unit: 'days'),
         RingItem('Metformin', sub: '9 PM', obj: Obj.pillbottle, onPressed: _nothing),
         RingItem('Glucose', number: '118', unit: 'mg/dL', tone: RingPart.watch, onPressed: _nothing),
         RingItem('Heart rate', number: '72', unit: 'bpm', onPressed: _nothing),

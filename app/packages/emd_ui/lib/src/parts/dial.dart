@@ -16,10 +16,13 @@ import 'avatar.dart';
 import 'done.dart';
 import 'ring.dart';
 
-/// The hero of a screen: a groove with a tube of colour in it, and a raised disc in the middle with one message.
+/// The hero of a screen: a disc with one message, and round it a groove with a tube of colour.
 ///
-/// [EmdDial.parts] has a piece for each dose of the day. [EmdDial.share] is one line running round. [EmdDial.gauge] is
-/// three quarters of a ring with the target marked. With [onPressed] the disc is a button.
+/// The ring means one of two things, on every screen of every app: how much of something is **done** ([EmdDial.parts] with a piece for each
+/// step, [EmdDial.share] as one line), or where a **reading lies against its target** ([EmdDial.gauge]). Full is finished. Time that is
+/// left, a count, an age, a stock, a face or a grade is no progress: that is [EmdDial.plain], a number without a ring.
+///
+/// With [onPressed] the disc is a button. [EmdDial.plain] shows that too: raised to press, sunk in to read.
 class EmdDial extends StatelessWidget {
   const EmdDial.parts(
     List<RingPart> this.parts, {
@@ -34,7 +37,8 @@ class EmdDial extends StatelessWidget {
        max = 1,
        lo = null,
        hi = null,
-       tone = RingPart.done;
+       tone = RingPart.done,
+       plain = false;
   const EmdDial.share(
     double this.value, {
     super.key,
@@ -48,7 +52,8 @@ class EmdDial extends StatelessWidget {
        min = 0,
        max = 1,
        lo = null,
-       hi = null;
+       hi = null,
+       plain = false;
   const EmdDial.gauge(
     double this.value, {
     super.key,
@@ -62,9 +67,29 @@ class EmdDial extends StatelessWidget {
     this.size = 260,
     this.tone = RingPart.done,
     this.said,
-  }) : parts = null;
+  }) : parts = null,
+       plain = false,
+       assert(lo != null || hi != null, 'Without a target a reading has no ring: EmdDial.plain');
+
+  /// No ring: one number, one object or one face.
+  const EmdDial.plain({
+    super.key,
+    required this.label,
+    required this.children,
+    this.onPressed,
+    this.size = 184,
+    this.said,
+  }) : parts = null,
+       value = null,
+       min = 0,
+       max = 1,
+       lo = null,
+       hi = null,
+       tone = RingPart.done,
+       plain = true;
 
   final List<RingPart>? parts;
+  final bool plain;
   final double? value, lo, hi;
   final double min, max, size;
   final RingPart tone;
@@ -87,6 +112,17 @@ class EmdDial extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (plain) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: size, maxHeight: size),
+            child: AspectRatio(aspectRatio: 1, child: _disc(context)),
+          ),
+        ),
+      );
+    }
     final c = context.c, gauge = lo != null || hi != null, v = value;
     final share = v == null ? 0.0 : _at(v);
     return Padding(
@@ -134,7 +170,7 @@ class EmdDial extends StatelessWidget {
         child: FittedBox(
           fit: _isFace ? BoxFit.contain : BoxFit.scaleDown,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: size - (_isFace ? 0 : (_low ? 40 : 88))),
+            constraints: BoxConstraints(maxWidth: size - (_isFace ? 0 : (_low || plain ? 40 : 88))),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               spacing: 2,
@@ -151,7 +187,16 @@ class EmdDial extends StatelessWidget {
         image: true,
         label: label,
         excludeSemantics: true,
-        child: Relief(up: true, e: 12, deep: 6, shape: const ReliefShape.pill(), fill: face, child: body),
+        child: plain
+            ? Relief(
+                dent: true,
+                deep: 6,
+                shape: const ReliefShape.pill(),
+                fill: EmdFill.flat(context.c.well),
+                child: body,
+              )
+            // flush with the sheet: only what can be pressed is raised
+            : Relief(shape: const ReliefShape.pill(), child: body),
       );
     }
     return SoftPress(

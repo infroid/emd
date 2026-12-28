@@ -84,5 +84,6 @@
   "startOfficerName": "नाम",
   "startOfficerNone": "अभी तय नहीं",
   "startOfficerAddress": "पता",
-  "startAfterSignIn": "साइन इन के बाद इसे मदद से भेज सकते हैं।"
+  "startAfterSignIn": "साइन इन के बाद इसे मदद से भेज सकते हैं।",
+  "startLanguage": "भाषा"
 }

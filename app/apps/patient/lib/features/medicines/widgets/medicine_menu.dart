@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/medicine_words.dart';
-import '../medicine_texts.dart';
 import '../medicines_controller.dart';
 import 'count_sheet.dart';
 
@@ -29,7 +28,8 @@ class _MedicineMenuState extends ConsumerState<MedicineMenu> {
       context,
       close: w.close,
       items: [
-        if (active) MenuItem(w.medicinesCorrect, icon: EmdIcons.boxSeam, onPressed: _correct),
+        if (active)
+          MenuItem(w.medicinesCorrect, icon: EmdIcons.boxSeam, onPressed: () => correctCount(context, ref, _m)),
         // what a doctor of this app prescribed is theirs to change
         if (active && _m.prescriber?.doctorId == null)
           MenuItem(w.medicinesEdit, icon: EmdIcons.pencil, onPressed: () => context.open('rxNew', {'id': _m.id})),
@@ -49,21 +49,6 @@ class _MedicineMenuState extends ConsumerState<MedicineMenu> {
         MenuItem(w.medicinesDelete, icon: EmdIcons.trash3, danger: true, onPressed: _delete),
       ],
     );
-  }
-
-  Future<void> _correct() async {
-    final w = context.words, stock = ref.read(stockProvider.notifier), left = stock.of(_m.id).left;
-    final whole = wholeOf(_m, left);
-    final count = await askCount(
-      context,
-      _m,
-      title: w.medicinesHowManyLeft,
-      start: left,
-      max: whole < 999 ? 999 : whole,
-    );
-    if (count == null || !mounted) return;
-    stock.setLeft(_m.id, count);
-    context.toast(w.medicinesCountSet(context.counted(_m, count)));
   }
 
   Future<void> _delete() async {

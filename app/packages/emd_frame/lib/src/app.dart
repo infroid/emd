@@ -83,6 +83,7 @@ class _EmdAppState extends ConsumerState<EmdApp> {
   Widget build(BuildContext context) {
     ref.listen(sessionProvider, (_, token) => _session.value = token);
     final look = ref.watch(phoneSettingsProvider.select((s) => s.look));
+    final edges = ref.watch(phoneSettingsProvider.select((s) => s.clearEdges));
     return EmdRoutes(
       screens: widget.screens,
       child: WidgetsApp.router(
@@ -99,6 +100,7 @@ class _EmdAppState extends ConsumerState<EmdApp> {
             LookChoice.dark => Brightness.dark,
             LookChoice.system => MediaQuery.platformBrightnessOf(context),
           },
+          clearEdges: edges,
           child: InLanguage(
             words: widget.words,
             child: Desk(

@@ -95,7 +95,7 @@ class _Top extends StatelessWidget {
     return Column(
       children: [
         gauge == null
-            ? EmdDial.share(0, size: 220, tone: tone, label: label, children: disc)
+            ? EmdDial.plain(label: label, children: disc)
             : EmdDial.gauge(
                 gauge.value,
                 min: gauge.min,

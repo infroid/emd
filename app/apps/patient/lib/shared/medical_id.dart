@@ -19,6 +19,12 @@ final firstContactProvider = Provider.autoDispose<Contact?>((ref) {
   return all.where((c) => c.callFirst).firstOrNull ?? all.firstOrNull;
 });
 
+/// Whether responders find the basics on the Medical ID. Null: it is not known yet, so nobody is told off.
+final medicalIdReadyProvider = Provider.autoDispose<bool?>((ref) {
+  final id = ref.watch(medicalIdProvider).value;
+  return id == null ? null : id.bloodGroup != null && id.heightCm != null && id.weightKg != null;
+});
+
 extension ReloadMedicalId on WidgetRef {
   /// Asks again for every part of the Medical ID that did not load.
   void reloadMedicalId() {

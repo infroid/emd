@@ -67,22 +67,16 @@ class ShopRow extends StatelessWidget {
     return metres == null ? ready : '${context.kilometres(metres)} ${w.pharmacyAway}, $ready';
   }
 
-  /// A full ring is far away: two and a half hours, or three kilometres.
+  /// How far, or how soon.
   EmdMiniDial _dial(BuildContext context) {
     final metres = offer.pharmacy.distanceMeters;
     if (!_brings && metres != null) {
       final number = context.say.number(metres / 1000, decimals: 1);
-      return EmdMiniDial(
-        flat: true,
-        size: 64,
-        number: number,
-        unit: context.words.pharmacyUnit('km'),
-        fill: RingShare(metres / 3000),
-      );
+      return EmdMiniDial(flat: true, size: 64, number: number, unit: context.words.pharmacyUnit('km'));
     }
     if (_brings && _slot.from == null) {
-      final wait = _slot.to.difference(context.say.now), said = context.timeParts(wait), share = wait.inMinutes / 150;
-      return EmdMiniDial(flat: true, size: 64, number: said.$1, unit: said.$2, fill: RingShare(share));
+      final wait = _slot.to.difference(context.say.now), said = context.timeParts(wait);
+      return EmdMiniDial(flat: true, size: 64, number: said.$1, unit: said.$2);
     }
     return EmdMiniDial(flat: true, size: 64, obj: _brings ? Obj.calendar : Obj.shop);
   }

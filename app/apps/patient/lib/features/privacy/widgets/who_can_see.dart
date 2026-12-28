@@ -9,7 +9,7 @@ import '../../../shared/visit_words.dart';
 import '../privacy_controller.dart';
 import 'privacy_words.dart';
 
-/// Who can see records now: a face, and a ring that runs out with the time that is left.
+/// Who can see records now: a face, and the time that is left.
 class WhoCanSee extends ConsumerWidget {
   const WhoCanSee({super.key});
 
@@ -47,7 +47,6 @@ class WhoCanSee extends ConsumerWidget {
       obj: pic,
       icon: assistant ? EmdIcons.stars : null,
       number: pic == null && !assistant ? initialsOf(v.name) : null,
-      fill: RingShare(v.leftAt(context.say.now)),
       say: context.words.privacySayViewer(v.name, left),
       onPressed: () => v.kind == ViewerKind.share ? _stop(context, ref, v) : openViewer(context, v),
     );

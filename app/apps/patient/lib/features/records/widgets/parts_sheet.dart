@@ -38,7 +38,10 @@ class _PartsSheetState extends State<PartsSheet> {
       children: [
         EmdSearch(w.recordsPartsHint, controller: _search, onChanged: (_) => setState(() {})),
         if (typed.isEmpty) ...[
-          if (all.watched.isNotEmpty) ...[EmdSection(w.recordsWatchList), _rings(all.watched)],
+          if (all.watched.isNotEmpty) ...[
+            EmdSection(all.scored ? w.recordsWatchList : w.recordsAskList),
+            _rings(all.watched),
+          ],
           if (all.rest.isNotEmpty) ...[EmdSection(w.recordsRest), _rings(all.rest)],
         ] else if (found.isEmpty)
           EmdEmpty(

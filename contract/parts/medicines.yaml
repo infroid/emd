@@ -189,6 +189,7 @@ components:
         courseDays: { type: integer, description: "How many days the course lasts. Left out: ongoing, or not recorded" }
         prescriber: { $ref: "#/components/schemas/MedicinePrescriber" }
         notes: { type: string, description: "The person's own words" }
+        addedAt: { type: string, format: date-time, description: "When it came into this list. A dose that was due before is not asked for and not missed" }
         refillsLeft: { type: integer, description: "Of the prescription. 0: ask the prescriber. Left out: no prescription is known" }
         pack: { $ref: "#/components/schemas/MedicineQuantity" }
     MedicineInput:

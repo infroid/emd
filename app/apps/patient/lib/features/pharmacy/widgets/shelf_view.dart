@@ -8,7 +8,7 @@ import '../../../shared/medicine_words.dart';
 import '../pharmacy_controller.dart';
 import 'order_words.dart';
 
-/// The dial is the medicine that runs out first, the small ones come after it.
+/// The medicine that runs out first stands large, the next ones under it. What is left is said in words: a stock is no progress.
 class ShelfView extends StatelessWidget {
   const ShelfView(this.shelf, {super.key});
   final Shelf shelf;
@@ -36,10 +36,8 @@ class ShelfView extends StatelessWidget {
     );
   }
 
-  Widget _dial(BuildContext context, OnShelf m) => EmdDial.share(
-    m.share ?? 0,
-    size: 200,
-    tone: m.tone,
+  Widget _dial(BuildContext context, OnShelf m) => EmdDial.plain(
+    size: 188,
     label: context.words.pharmacyRunsOutFirst(m.medicine.name, context.leftOf(m)),
     children: [
       EmdObject(m.medicine.obj, size: 52),
@@ -56,12 +54,11 @@ class ShelfView extends StatelessWidget {
   );
 
   RingItem _ring(BuildContext context, OnShelf m) {
-    final left = context.lastsFor(m), share = m.share;
+    final left = context.lastsFor(m);
     return RingItem(
       m.medicine.name,
       sub: left,
       obj: m.medicine.obj,
-      fill: share == null ? null : RingShare(share),
       tone: m.tone,
       say: context.words.pharmacySayRefill(m.medicine.name, left),
       onPressed: () => context.open('refillCart', {'add': m.medicine.id}),

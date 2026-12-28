@@ -9,9 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import 'abha_words.dart';
 
-/// One linked hospital or lab, and what the person does about it. [total]: the records of all of them together.
-Future<void> showFacility(BuildContext context, WidgetRef ref, AbhaFacility f, {required int total}) async {
-  final unlink = await context.sheet<bool>((_) => _FacilitySheet(f, total: total));
+/// One linked hospital or lab, and what the person does about it.
+Future<void> showFacility(BuildContext context, WidgetRef ref, AbhaFacility f) async {
+  final unlink = await context.sheet<bool>((_) => _FacilitySheet(f));
   if (unlink == null || !context.mounted) return;
   if (!unlink) return context.open('abhaRecords');
   final w = context.words;
@@ -35,9 +35,8 @@ Future<void> showFacility(BuildContext context, WidgetRef ref, AbhaFacility f, {
 
 /// How much of the records is from there, and when it last sent something. True: unlink it. False: see the records.
 class _FacilitySheet extends StatelessWidget {
-  const _FacilitySheet(this.facility, {required this.total});
+  const _FacilitySheet(this.facility);
   final AbhaFacility facility;
-  final int total;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +50,7 @@ class _FacilitySheet extends StatelessWidget {
       ],
       children: [
         EmdRings(columns: 2, [
-          RingItem(w.abhaLinkedRecords, number: '$count', fill: total == 0 ? null : RingShare(count / total)),
+          RingItem(w.abhaLinkedRecords, number: '$count'),
           RingItem(
             at == null ? w.abhaFacilitiesNever : context.say.day(at),
             obj: Obj.clock,

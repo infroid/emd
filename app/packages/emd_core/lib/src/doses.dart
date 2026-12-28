@@ -61,7 +61,9 @@ List<PlannedDose> planFor(Day day, Iterable<Medicine> medicines) {
     for (final m in medicines)
       if (m.status == MedicineStatus.active && onCourse(m, day))
         for (final (i, t) in (m.schedule?.times ?? const <MedicineTime>[]).indexed)
-          PlannedDose(medicine: m, at: day.at(minutesOf(t.at)), nth: i + 1),
+          // a medicine that came at noon has no late dose from this morning, and no missed week behind it
+          if (m.addedAt == null || !day.at(minutesOf(t.at)).isBefore(m.addedAt!))
+            PlannedDose(medicine: m, at: day.at(minutesOf(t.at)), nth: i + 1),
   ];
   final order = {for (final (i, d) in plan.indexed) d: i};
   return plan..sort((a, b) => a.at == b.at ? order[a]! - order[b]! : a.at.compareTo(b.at));

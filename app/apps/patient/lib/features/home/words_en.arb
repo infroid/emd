@@ -65,19 +65,7 @@
       }
     }
   },
-  "homeTakenOf": "{taken} of {all} doses taken",
-  "@homeTakenOf": {
-    "placeholders": {
-      "taken": {
-        "type": "int"
-      },
-      "all": {
-        "type": "int"
-      }
-    }
-  },
   "homeNoAmount": "No dose recorded, ask your prescriber",
-  "homeNoDoses": "Your medicines will show here",
   "homeAddMedicine": "Add a medicine",
   "homeAllMedicines": "All medicines",
   "homeDoseTaken": "Taken {time}",
@@ -240,6 +228,24 @@
     "placeholders": {
       "day": {
         "type": "String"
+      }
+    }
+  },
+  "homePhotoOfRx": "Photo of a prescription",
+  "homeNoDosesToday": "No doses today",
+  "homeTodaysRx": "Today’s prescription",
+  "homeOpen": "Open",
+  "homeNext": "Next",
+  "homeNotNow": "Not now",
+  "homeStepContact": "Add an emergency contact",
+  "homeStepContactWhy": "Told when you press SOS",
+  "homeStepMedicalId": "Fill in your Medical ID",
+  "homeStepMedicalIdWhy": "For whoever helps you",
+  "homeRxMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
+  "@homeRxMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
       }
     }
   }

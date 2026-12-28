@@ -10,6 +10,7 @@ import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/fill.dart';
 import '../tokens/motion.dart';
+import '../tokens/space.dart';
 import '../tokens/type.dart';
 import 'roll_well.dart';
 
@@ -48,7 +49,7 @@ class EmdPill extends StatelessWidget {
       e: 4,
       deep: 3,
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: tight ? 44 : 46),
+        constraints: const BoxConstraints(minHeight: EmdSpace.target),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: tight ? 0 : 18, vertical: 6),
           child: DefaultTextStyle(
@@ -195,7 +196,7 @@ class EmdSwitch extends StatelessWidget {
       builder: (context, down) => Opacity(
         opacity: able ? 1 : .55,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
           child: Relief(
             dent: true,
             deep: 3,
@@ -262,6 +263,7 @@ class EmdSeg<T> extends StatelessWidget {
       label: label,
       child: Relief(
         dent: true,
+        edge: context.keyEdge,
         shape: const ReliefShape.pill(),
         fill: EmdFill.flat(c.well),
         child: Padding(
@@ -281,7 +283,7 @@ class EmdSeg<T> extends StatelessWidget {
                         shape: const ReliefShape.pill(),
                         ringGap: -3,
                         builder: (context, down) => ConstrainedBox(
-                          constraints: const BoxConstraints(minHeight: 44),
+                          constraints: const BoxConstraints(minHeight: EmdSpace.target),
                           child: Center(
                             heightFactor: 1,
                             child: Padding(

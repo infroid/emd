@@ -1,4 +1,3 @@
-import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -70,7 +69,6 @@ class _Share extends ConsumerWidget {
             w.familyUntil(context.untilDay(s.endsAt)),
             number: left.number,
             unit: left.unit,
-            fill: RingShare(shareLeft(s.startedOn.at(0), s.endsAt, now)),
             say: w.familySayLeft(left.number, left.unit, context.inSentence(s.endsAt)),
           ),
           if (papers) RingItem(w.familyRecords, obj: Obj.records),

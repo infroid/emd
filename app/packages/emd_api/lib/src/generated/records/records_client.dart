@@ -638,7 +638,7 @@ class RecordsClient {
     return models.RecordAccess.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// All 23 body parts with score, state, key values and records
+  /// All 23 body parts with their key values and records, and with score and state once a clinician has approved these
   Future<List<models.BodyPart>> listBodyParts({
     Map<String, Object?> extra = const {
       "openapi.servers": [

@@ -42,9 +42,9 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
   }
 
   Widget _empty() => EmdEmpty(
-    context.words.recordsNoScores,
+    context.words.recordsNoParts,
     obj: Obj.mannequin,
-    words: context.words.recordsNoScoresWords,
+    words: context.words.recordsNoPartsWords,
     action: context.words.recordsAdd,
     onAction: () => context.open('upload'),
   );
@@ -69,13 +69,17 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
         const Gap(),
         Semantics(liveRegion: true, child: EmdSlab(children: [_row(shown)])),
         EmdSection(
-          watched.isEmpty ? w.recordsNothingElse : (shown.watched ? w.recordsAlsoWatch : w.recordsWatchList),
+          switch (parts.scored) {
+            _ when watched.isNotEmpty && shown.watched => parts.scored ? w.recordsAlsoWatch : w.recordsAlsoAsk,
+            true => watched.isEmpty ? w.recordsNothingElse : w.recordsWatchList,
+            false => watched.isEmpty ? w.recordsAllParts : w.recordsAskList,
+          },
           action: w.recordsAllOf('${parts.length}'),
           onAction: () => _search(parts),
         ),
         if (watched.isNotEmpty) EmdRings([for (final p in watched) context.partRing(p, onPressed: () => _open(p.id))]),
         const Gap(),
-        Words.small(w.recordsScoresNote, center: true),
+        Words.small(parts.scored ? w.recordsScoresNote : w.recordsValuesNote, center: true),
       ],
     );
   }
@@ -84,7 +88,8 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
     context.partName(p),
     lead: EmdMiniDial(
       obj: bodyPartObj(p.id),
-      fill: RingShare(p.score / 100),
+      fill: context.ringOf(p),
+      flat: p.score == null,
       tone: p.watched ? RingPart.watch : RingPart.done,
       size: 64,
     ),
