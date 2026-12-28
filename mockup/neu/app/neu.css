@@ -59,16 +59,16 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .screen.going { pointer-events: none; }
 .scroll { flex: 1; min-height: 0; overflow: hidden auto; padding: 16px var(--side) 40px; scroll-padding: 24px 0 40px; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(transparent, #000 14px); }
 .scroll::-webkit-scrollbar { display: none; }
-.has-tabs .scroll { padding-bottom: 128px; scroll-padding-bottom: 128px; }
+.has-tabs .scroll { padding-bottom: 112px; scroll-padding-bottom: 112px; }
 .scroll:has(+ .foot) { padding-bottom: 24px; }
 
 /* the travelling ridge */
 .ridge { position: absolute; z-index: 60; border-radius: 50%; pointer-events: none; will-change: transform; box-shadow: 14px 14px 30px var(--sd), -14px -14px 30px var(--sl), inset 14px 14px 30px var(--sd), inset -14px -14px 30px var(--sl); }
 
-/* ---------- tab bar: one raised bar, a well that rolls, a red dome ---------- */
+/* ---------- tab bar: one raised bar, a well that rolls, a red dome that sits in the middle ---------- */
 .tabbar { position: absolute; left: 20px; right: 20px; bottom: 22px; height: 68px; z-index: 70; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 6px; border-radius: 34px; background: var(--bg); --up: 1; --e: 8px; transition: transform .5s var(--spring), --up .4s var(--settle), --lift .3s; }
 .tabbar.sunk, .phone-screen:has(.screen.live .sheet) .tabbar { transform: translateY(175%); --up: 0; pointer-events: none; }
-.phone-screen::before { content: ''; position: absolute; inset: auto 0 0; height: 132px; z-index: 69; pointer-events: none; background: linear-gradient(transparent, var(--bg) 62%); transition: opacity .35s; }
+.phone-screen::before { content: ''; position: absolute; inset: auto 0 0; height: 114px; z-index: 69; pointer-events: none; background: linear-gradient(transparent, var(--bg) 62%); transition: opacity .35s; }
 .phone-screen:has(.tabbar.sunk)::before, .phone-screen:has(.screen.live .sheet)::before { opacity: 0; }
 .roll-well { position: absolute; border-radius: 28px; --dent: 1; --deep: 3px; background: var(--well); pointer-events: none; top: 6px; bottom: 6px; width: calc((100% - 12px) / var(--n)); left: calc(6px + (100% - 12px) / var(--n) * var(--i)); }
 .roll-well.gone { opacity: 0; }
@@ -77,8 +77,9 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .tab.active { color: var(--action-text); font-weight: 700; }
 .tab:active .ic { transform: scale(.86); }
 .tab b { position: absolute; top: 6px; right: calc(50% - 16px); width: 9px; height: 9px; border-radius: 50%; background: var(--action); box-shadow: 0 0 0 3px var(--bg); }
-.tab-dome { position: absolute; left: 50%; top: -18px; width: 60px; height: 60px; margin-left: -30px; border-radius: 50%; display: grid; place-items: center; color: var(--on); font-weight: 800; font-size: var(--t-small); letter-spacing: .04em; background: radial-gradient(circle at 34% 14%, var(--red-hi), var(--red) 38%, var(--red-lo)); --up: 1; --e: 6px; }
-.tab.active .tab-dome, .tab:active .tab-dome { --up: 0; --dent: 1; --deep: 5px; --sd-in: rgba(92, 6, 24, .6); --sl-in: rgba(255, 255, 255, .25); }
+.tab-dome { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--on); font-weight: 800; font-size: var(--t-small); letter-spacing: .04em; background: radial-gradient(circle at 34% 14%, var(--red-hi), var(--red) 38%, var(--red-lo)); --up: 1; --e: 3px; }
+.tab.active .tab-dome, .tab:active .tab-dome { --up: 0; --dent: 1; --deep: 3px; --sd-in: rgba(92, 6, 24, .6); --sl-in: rgba(255, 255, 255, .25); }
+.tab.active .tab-dome { outline: 2px solid var(--red-text); outline-offset: 2px; }   /* it has no words to colour, so the open tab gets a ring */
 
 /* ---------- switch, segments: a groove with a knob in it ---------- */
 .switch { position: relative; flex-shrink: 0; width: 56px; height: 34px; padding: 0; border: 0; border-radius: 99px; cursor: pointer; background: var(--well); --dent: 1; --deep: 3px; }

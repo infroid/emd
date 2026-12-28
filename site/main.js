@@ -15,7 +15,7 @@
   function paintTheme() {
     var dark = root.getAttribute('data-bs-theme') === 'dark';
     themeBtn.setAttribute('aria-checked', dark);
-    themeColor.content = dark ? '#2A2835' : '#E9E8F1';
+    themeColor.content = dark ? '#29292E' : '#F1F1F3';
   }
   function setTheme(next) {
     root.setAttribute('data-bs-theme', next); paintTheme();

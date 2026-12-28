@@ -12,20 +12,20 @@
 
 :root {
   /* sheet */
-  --bg: #E9E8F1;                    /* the sheet, and every part that rises out of it */
-  --well: #E2E0EB;                  /* floor of a pressed part */
-  --face: linear-gradient(145deg, #F2F1F8, #E3E1EC);   /* knobs, discs and thumbs only */
-  --sl: rgba(255, 255, 255, .88);   /* light side */
-  --sd: rgba(148, 141, 182, .44);   /* shaded side */
-  --sl-in: rgba(255, 255, 255, .95);
-  --sd-in: rgba(138, 130, 175, .42);
-  --edge: #847DA2;                  /* 3:1 edge for fields and switches */
-  --scrim: rgba(92, 85, 128, .28);
+  --bg: #F1F1F3;                    /* the sheet, and every part that rises out of it */
+  --well: #E9E9EC;                  /* floor of a pressed part */
+  --face: linear-gradient(145deg, #F8F8F9, #EBEBEE);   /* knobs, discs and thumbs only */
+  --sl: rgba(255, 255, 255, 1);     /* light side */
+  --sd: rgba(152, 152, 166, .42);   /* shaded side */
+  --sl-in: rgba(255, 255, 255, 1);
+  --sd-in: rgba(142, 142, 158, .42);
+  --edge: #817F8E;                  /* 3:1 edge for fields and switches */
+  --scrim: rgba(84, 83, 98, .28);
 
   /* ink */
   --fg: #25223A;
   --muted: #56516D;
-  --faint: #847DA2;                 /* chevrons and empty marks, never words */
+  --faint: #817F8E;                 /* chevrons and empty marks, never words */
 
   /* act, chosen */
   --action: #6A3DE0; --action-hi: #7A4FEA; --action-lo: #5B31CC;
@@ -40,19 +40,19 @@
 }
 
 :root[data-bs-theme="dark"], .night {
-  --bg: #2A2835;
-  --well: #23212D;
-  --face: linear-gradient(145deg, #353243, #292734);
+  --bg: #29292E;
+  --well: #222226;
+  --face: linear-gradient(145deg, #35353B, #28282D);
   --sl: rgba(255, 255, 255, .06);
-  --sd: rgba(8, 6, 16, .55);
+  --sd: rgba(6, 6, 9, .55);
   --sl-in: rgba(255, 255, 255, .055);
-  --sd-in: rgba(8, 6, 16, .6);
-  --edge: #8A84A3;
-  --scrim: rgba(9, 7, 17, .55);
+  --sd-in: rgba(6, 6, 9, .6);
+  --edge: #8B8A98;
+  --scrim: rgba(7, 7, 10, .55);
 
   --fg: #F3F1FA;
   --muted: #B4AECA;
-  --faint: #8A84A3;
+  --faint: #8B8A98;
 
   --action: #7A52F0; --action-hi: #8A65F3; --action-lo: #6238D8;
   --action-text: #C0AEFF;
@@ -67,10 +67,10 @@
   /* the same in light and dark */
   --on: #FFFFFF;                    /* on a filled part */
   --ink: #221F33;                   /* QR modules */
-  --plaque: #F8F7FC;                /* behind a QR code */
+  --plaque: #FAFAFB;                /* behind a QR code */
   --plaque-mark: #5527C2;
-  --knob: radial-gradient(circle at 34% 28%, #FFFFFF, #EDEAF6 52%, #CDC7E0);
-  --cam: #17151F;                   /* camera views */
+  --knob: radial-gradient(circle at 34% 28%, #FFFFFF, #EFEFF2 52%, #CFCFD7);
+  --cam: #17171B;                   /* camera views */
 
   /* one family, six sizes, two weights */
   --font: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
