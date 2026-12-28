@@ -4138,35 +4138,13 @@ class AppWordsEn extends AppWords {
   String get startAfterSignIn => 'Once signed in, you can send it from Help.';
 
   @override
-  String get trackTitle => 'My health';
+  String get trackTitle => 'Your health';
 
   @override
   String get trackLog => 'Log a reading';
 
   @override
   String get trackEmpty => 'Nothing measured yet';
-
-  @override
-  String trackNeedLook(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n topics need a look',
-      one: '1 topic needs a look',
-      zero: 'No alerts now',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String trackTarget(String aim) {
-    return 'Target $aim';
-  }
-
-  @override
-  String trackGoal(String aim) {
-    return 'Goal $aim';
-  }
 
   @override
   String trackDue(String day) {
@@ -4187,16 +4165,13 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackWeek => 'My week';
+  String get trackWeek => 'Your week';
 
   @override
-  String get trackDoctor => 'For my doctor';
+  String get trackDoctor => 'For your doctor';
 
   @override
-  String get trackSources => 'Sources';
-
-  @override
-  String get trackTopics => 'Topics';
+  String get trackSources => 'Where data comes from';
 
   @override
   String get trackPlan => 'What to track';
@@ -4217,13 +4192,13 @@ class AppWordsEn extends AppWords {
       'checks': 'Check-ups',
       'heart': 'Heart',
       'sleep': 'Sleep',
-      'move': 'Movement',
+      'move': 'Moving',
       'body': 'Body',
-      'food': 'Food and water',
+      'food': 'Food',
       'mind': 'Mind',
       'breath': 'Breathing',
       'medicines': 'Medicines',
-      'labs': 'Lab tests',
+      'labs': 'Tests',
       'symptoms': 'Symptoms',
       'cycle': 'Cycle',
       'other': '$topic',
@@ -4235,9 +4210,6 @@ class AppWordsEn extends AppWords {
   String get trackAddReport => 'Add a lab report';
 
   @override
-  String get trackBook => 'Book a check-up';
-
-  @override
   String get trackNever => 'Not measured yet';
 
   @override
@@ -4245,9 +4217,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get trackNoDoses => 'No doses planned';
-
-  @override
-  String get trackAllMedicines => 'All medicines';
 
   @override
   String trackDosesTaken(int taken, int all) {
@@ -4277,20 +4246,17 @@ class AppWordsEn extends AppWords {
       'cuff': 'Blood pressure cuff',
       'lab': 'Lab report',
       'clinic': 'From a visit',
-      'person': 'Typed in by you',
+      'person': 'Typed by you',
       'other': '$source',
     });
     return '$_temp0';
   }
 
   @override
-  String get trackAskDoctor => 'Ask your doctor what to do.';
+  String get trackAskDoctor => 'Ask what to do';
 
   @override
-  String get trackAskTest => 'Ask your doctor about a new test.';
-
-  @override
-  String get trackTimeForNext => 'It is time for the next one.';
+  String get trackAskTest => 'Ask about a new test';
 
   @override
   String trackInARow(int n, String side) {
@@ -4351,13 +4317,10 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackReadings => 'Readings';
+  String get trackReadings => 'All readings';
 
   @override
   String get trackBodyMap => 'Body map';
-
-  @override
-  String get trackMyGoal => 'My goal';
 
   @override
   String get trackGoalBy => 'Reach it by';
@@ -4382,12 +4345,6 @@ class AppWordsEn extends AppWords {
   String get trackMealPlan => 'Meal plan';
 
   @override
-  String get trackNone => 'None';
-
-  @override
-  String get trackThis => 'Track this';
-
-  @override
   String trackLogIt(String shape) {
     String _temp0 = intl.Intl.selectLogic(shape, {
       'event': 'Add the day',
@@ -4398,19 +4355,11 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackAbout => 'About this';
-
-  @override
-  String trackSetBy(String name) {
-    return 'Target set by $name';
-  }
-
-  @override
   String get trackEveryDay => 'Every day';
 
   @override
   String trackEveryOne(String day) {
-    return 'Every $day';
+    return '${day}s';
   }
 
   @override
@@ -4420,24 +4369,12 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackOff => 'Off';
-
-  @override
-  String get trackByItselfSub => 'No reminder needed';
-
-  @override
-  String get trackInBrief => 'In the morning brief';
-
-  @override
-  String get trackNoReminder => 'No reminder';
-
-  @override
   String trackTellDoctor(String name) {
     return 'Off. Please tell $name.';
   }
 
   @override
-  String get trackFind => 'Find more';
+  String get trackFind => 'Find any measure';
 
   @override
   String get trackNotFound => 'No such measure';
@@ -4448,10 +4385,10 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackOwn => 'I chose';
+  String get trackOwn => 'You chose';
 
   @override
-  String get trackAlone => 'Counted for you';
+  String get trackAlone => 'By itself';
 
   @override
   String get trackReminders => 'Reminders';
@@ -4505,21 +4442,15 @@ class AppWordsEn extends AppWords {
 
   @override
   String trackReports(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n reports with values',
-      one: '1 report with values',
-    );
-    return '$_temp0';
+    return '$n added';
   }
 
   @override
-  String get trackTwice => 'When two count the same';
+  String get trackTwice => 'If two count the same';
 
   @override
-  String trackFirst(String name) {
-    return '$name first. Never added up.';
+  String trackFirst(String first, String second) {
+    return '$first first, then $second';
   }
 
   @override
@@ -4550,9 +4481,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String trackDone(String day) {
-    return 'Done $day';
-  }
+  String get trackDone => 'Done';
 
   @override
   String trackDaysLate(int n) {
@@ -4588,15 +4517,6 @@ class AppWordsEn extends AppWords {
   String get trackOneChange => 'One change for next week';
 
   @override
-  String get trackBetter => 'Better';
-
-  @override
-  String get trackSlipped => 'Slipped';
-
-  @override
-  String get trackDoneToday => 'Done today';
-
-  @override
   String get trackDoses => 'Doses';
 
   @override
@@ -4604,11 +4524,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get trackTalk => 'Talk about';
-
-  @override
-  String trackWas(String value) {
-    return 'was $value';
-  }
 
   @override
   String trackLastOn(String day) {
@@ -4719,6 +4634,119 @@ class AppWordsEn extends AppWords {
   String trackAim(String aim) {
     return 'target $aim';
   }
+
+  @override
+  String trackLooks(int n, int all) {
+    return '$n of $all topics need a look';
+  }
+
+  @override
+  String get trackToLookAt => 'to look at';
+
+  @override
+  String get trackNoLook => 'Nothing to look at';
+
+  @override
+  String get trackDoctorPage => 'One page for your doctor';
+
+  @override
+  String get trackRecords => 'Records';
+
+  @override
+  String trackLateCheck(String name) {
+    return '$name late';
+  }
+
+  @override
+  String get trackLastNight => 'last night';
+
+  @override
+  String trackFrom(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'watch': 'From your watch',
+      'phone': 'From this phone',
+      'meter': 'From your sugar meter',
+      'scale': 'From your weighing scale',
+      'cuff': 'From your blood pressure cuff',
+      'lab': 'From a lab report',
+      'clinic': 'From a visit',
+      'person': 'Typed by you',
+      'other': '$source',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackInWords => 'In words';
+
+  @override
+  String trackInside(int n, int all) {
+    return '$n of $all inside the target';
+  }
+
+  @override
+  String get trackWrong => 'Press a wrong one to remove it';
+
+  @override
+  String trackRemoveAsk(String value) {
+    return 'Remove $value?';
+  }
+
+  @override
+  String get trackRemove => 'Remove';
+
+  @override
+  String get trackRemoved => 'Reading removed';
+
+  @override
+  String get trackYourGoal => 'Your goal';
+
+  @override
+  String get trackSetGoal => 'Set a goal';
+
+  @override
+  String get trackChangeGoal => 'Change your goal';
+
+  @override
+  String get trackRemoveGoal => 'Remove the goal';
+
+  @override
+  String get trackGoalRemoved => 'Goal removed';
+
+  @override
+  String trackDaysAWeek(int n) {
+    return '$n days a week';
+  }
+
+  @override
+  String get trackEveryMorning => 'Every morning';
+
+  @override
+  String trackAdded(String name) {
+    return '$name added';
+  }
+
+  @override
+  String get trackRemind => 'Remind me';
+
+  @override
+  String trackRemindAt(String time) {
+    return 'Reminder set for $time';
+  }
+
+  @override
+  String get trackBookTest => 'Book the blood test';
+
+  @override
+  String trackMonthsLate(int n) {
+    return '$n months late';
+  }
+
+  @override
+  String get trackSame => 'Same';
+
+  @override
+  String get trackADay => 'a day';
 
   @override
   String medicineUnit(String unit, num n) {
@@ -5603,7 +5631,7 @@ class AppWordsEn extends AppWords {
   String get notMeasured => 'Not measured';
 
   @override
-  String get notTested => 'Not tested';
+  String get notTested => 'Never done';
 
   @override
   String get notAnswered => 'Not answered';
@@ -5728,4 +5756,51 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'steps', 'glasses': 'glasses', 'other': '$unit'});
     return '$_temp0';
   }
+
+  @override
+  String targetOfDoctor(String name, String aim) {
+    return '$name\'s target, $aim';
+  }
+
+  @override
+  String targetGoal(String aim) {
+    return 'Your goal is $aim';
+  }
+
+  @override
+  String targetOfLab(String aim) {
+    return 'The lab\'s range, $aim';
+  }
+
+  @override
+  String targetOwn(String aim) {
+    return 'Your target, $aim';
+  }
+
+  @override
+  String get adultsTitle => 'Your health';
+
+  @override
+  String get adultsWhen => 'When were you born?';
+
+  @override
+  String get adultsBorn => 'Date of birth';
+
+  @override
+  String get adultsChoose => 'Choose a date';
+
+  @override
+  String get adultsOnPhone => 'Your readings are only on this phone. If you lose it, they are gone.';
+
+  @override
+  String get adultsOnly => 'Tracking is for adults';
+
+  @override
+  String get adultsStay => 'Your records and medicines stay.';
+
+  @override
+  String get adultsRecords => 'Records';
+
+  @override
+  String get adultsMedicines => 'Medicines';
 }

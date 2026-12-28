@@ -1,31 +1,7 @@
 {
-  "trackTitle": "My health",
+  "trackTitle": "Your health",
   "trackLog": "Log a reading",
   "trackEmpty": "Nothing measured yet",
-  "trackNeedLook": "{n, plural, =0{No alerts now} =1{1 topic needs a look} other{{n} topics need a look}}",
-  "@trackNeedLook": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "trackTarget": "Target {aim}",
-  "@trackTarget": {
-    "placeholders": {
-      "aim": {
-        "type": "String"
-      }
-    }
-  },
-  "trackGoal": "Goal {aim}",
-  "@trackGoal": {
-    "placeholders": {
-      "aim": {
-        "type": "String"
-      }
-    }
-  },
   "trackDue": "Due {day}",
   "@trackDue": {
     "placeholders": {
@@ -51,10 +27,9 @@
       }
     }
   },
-  "trackWeek": "My week",
-  "trackDoctor": "For my doctor",
-  "trackSources": "Sources",
-  "trackTopics": "Topics",
+  "trackWeek": "Your week",
+  "trackDoctor": "For your doctor",
+  "trackSources": "Where data comes from",
   "trackPlan": "What to track",
   "trackNotChecked": "Not checked",
   "trackDosesLate": "{n, plural, =1{1 dose late} other{{n} doses late}}",
@@ -65,7 +40,7 @@
       }
     }
   },
-  "trackTopic": "{topic, select, glucose{Glucose} checks{Check-ups} heart{Heart} sleep{Sleep} move{Movement} body{Body} food{Food and water} mind{Mind} breath{Breathing} medicines{Medicines} labs{Lab tests} symptoms{Symptoms} cycle{Cycle} other{{topic}}}",
+  "trackTopic": "{topic, select, glucose{Glucose} checks{Check-ups} heart{Heart} sleep{Sleep} move{Moving} body{Body} food{Food} mind{Mind} breath{Breathing} medicines{Medicines} labs{Tests} symptoms{Symptoms} cycle{Cycle} other{{topic}}}",
   "@trackTopic": {
     "placeholders": {
       "topic": {
@@ -74,11 +49,9 @@
     }
   },
   "trackAddReport": "Add a lab report",
-  "trackBook": "Book a check-up",
   "trackNever": "Not measured yet",
   "trackNotThere": "This page is not there",
   "trackNoDoses": "No doses planned",
-  "trackAllMedicines": "All medicines",
   "trackDosesTaken": "{taken} of {all} doses taken",
   "@trackDosesTaken": {
     "placeholders": {
@@ -107,7 +80,7 @@
       }
     }
   },
-  "trackSource": "{source, select, watch{Watch} phone{This phone} meter{Sugar meter} scale{Weighing scale} cuff{Blood pressure cuff} lab{Lab report} clinic{From a visit} person{Typed in by you} other{{source}}}",
+  "trackSource": "{source, select, watch{Watch} phone{This phone} meter{Sugar meter} scale{Weighing scale} cuff{Blood pressure cuff} lab{Lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
   "@trackSource": {
     "placeholders": {
       "source": {
@@ -115,9 +88,8 @@
       }
     }
   },
-  "trackAskDoctor": "Ask your doctor what to do.",
-  "trackAskTest": "Ask your doctor about a new test.",
-  "trackTimeForNext": "It is time for the next one.",
+  "trackAskDoctor": "Ask what to do",
+  "trackAskTest": "Ask about a new test",
   "trackInARow": "{n} readings in a row {side, select, above{above target} other{below target}}",
   "@trackInARow": {
     "placeholders": {
@@ -188,9 +160,8 @@
       }
     }
   },
-  "trackReadings": "Readings",
+  "trackReadings": "All readings",
   "trackBodyMap": "Body map",
-  "trackMyGoal": "My goal",
   "trackGoalBy": "Reach it by",
   "trackNoDay": "No day set",
   "trackLess": "Less {name}",
@@ -211,8 +182,6 @@
   },
   "trackGoalSet": "Goal saved",
   "trackMealPlan": "Meal plan",
-  "trackNone": "None",
-  "trackThis": "Track this",
   "trackLogIt": "{shape, select, event{Add the day} choice{Add an answer} other{Log a reading}}",
   "@trackLogIt": {
     "placeholders": {
@@ -221,17 +190,8 @@
       }
     }
   },
-  "trackAbout": "About this",
-  "trackSetBy": "Target set by {name}",
-  "@trackSetBy": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "trackEveryDay": "Every day",
-  "trackEveryOne": "Every {day}",
+  "trackEveryOne": "{day}s",
   "@trackEveryOne": {
     "placeholders": {
       "day": {
@@ -247,10 +207,6 @@
       }
     }
   },
-  "trackOff": "Off",
-  "trackByItselfSub": "No reminder needed",
-  "trackInBrief": "In the morning brief",
-  "trackNoReminder": "No reminder",
   "trackTellDoctor": "Off. Please tell {name}.",
   "@trackTellDoctor": {
     "placeholders": {
@@ -259,7 +215,7 @@
       }
     }
   },
-  "trackFind": "Find more",
+  "trackFind": "Find any measure",
   "trackNotFound": "No such measure",
   "trackAskedFor": "{name} asked for",
   "@trackAskedFor": {
@@ -269,8 +225,8 @@
       }
     }
   },
-  "trackOwn": "I chose",
-  "trackAlone": "Counted for you",
+  "trackOwn": "You chose",
+  "trackAlone": "By itself",
   "trackReminders": "Reminders",
   "trackSilent": "{n, plural, =1{Not seen for 1 day} other{Not seen for {n} days}}",
   "@trackSilent": {
@@ -298,7 +254,7 @@
   "trackRefusedWhy": "You can change this in the phone settings.",
   "trackNoSource": "Nothing connected yet",
   "trackLabReports": "Lab reports",
-  "trackReports": "{n, plural, =1{1 report with values} other{{n} reports with values}}",
+  "trackReports": "{n} added",
   "@trackReports": {
     "placeholders": {
       "n": {
@@ -306,11 +262,14 @@
       }
     }
   },
-  "trackTwice": "When two count the same",
-  "trackFirst": "{name} first. Never added up.",
+  "trackTwice": "If two count the same",
+  "trackFirst": "{first} first, then {second}",
   "@trackFirst": {
     "placeholders": {
-      "name": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
         "type": "String"
       }
     }
@@ -343,14 +302,7 @@
       }
     }
   },
-  "trackDone": "Done {day}",
-  "@trackDone": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
+  "trackDone": "Done",
   "trackDaysLate": "{n, plural, =1{1 day late} other{{n} days late}}",
   "@trackDaysLate": {
     "placeholders": {
@@ -379,20 +331,9 @@
   "trackChangeSet": "Added to your to-do list",
   "trackSetIt": "Set it",
   "trackOneChange": "One change for next week",
-  "trackBetter": "Better",
-  "trackSlipped": "Slipped",
-  "trackDoneToday": "Done today",
   "trackDoses": "Doses",
   "trackAtHome": "Measured at home, not checked",
   "trackTalk": "Talk about",
-  "trackWas": "was {value}",
-  "@trackWas": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
   "trackLastOn": "Last {day}",
   "@trackLastOn": {
     "placeholders": {
@@ -479,5 +420,102 @@
         "type": "String"
       }
     }
-  }
+  },
+  "trackLooks": "{n} of {all} topics need a look",
+  "@trackLooks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "trackToLookAt": "to look at",
+  "trackNoLook": "Nothing to look at",
+  "trackDoctorPage": "One page for your doctor",
+  "trackRecords": "Records",
+  "trackLateCheck": "{name} late",
+  "@trackLateCheck": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackLastNight": "last night",
+  "trackFrom": "{source, select, watch{From your watch} phone{From this phone} meter{From your sugar meter} scale{From your weighing scale} cuff{From your blood pressure cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
+  "@trackFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "trackInWords": "In words",
+  "trackInside": "{n} of {all} inside the target",
+  "@trackInside": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "trackWrong": "Press a wrong one to remove it",
+  "trackRemoveAsk": "Remove {value}?",
+  "@trackRemoveAsk": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "trackRemove": "Remove",
+  "trackRemoved": "Reading removed",
+  "trackYourGoal": "Your goal",
+  "trackSetGoal": "Set a goal",
+  "trackChangeGoal": "Change your goal",
+  "trackRemoveGoal": "Remove the goal",
+  "trackGoalRemoved": "Goal removed",
+  "trackDaysAWeek": "{n} days a week",
+  "@trackDaysAWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackEveryMorning": "Every morning",
+  "trackAdded": "{name} added",
+  "@trackAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackRemind": "Remind me",
+  "trackRemindAt": "Reminder set for {time}",
+  "@trackRemindAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trackBookTest": "Book the blood test",
+  "trackMonthsLate": "{n} months late",
+  "@trackMonthsLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackSame": "Same",
+  "trackADay": "a day"
 }

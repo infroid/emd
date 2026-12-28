@@ -3302,33 +3302,9 @@
   "startOfficerNone": "Not named yet",
   "startOfficerAddress": "Address",
   "startAfterSignIn": "Once signed in, you can send it from Help.",
-  "trackTitle": "My health",
+  "trackTitle": "Your health",
   "trackLog": "Log a reading",
   "trackEmpty": "Nothing measured yet",
-  "trackNeedLook": "{n, plural, =0{No alerts now} =1{1 topic needs a look} other{{n} topics need a look}}",
-  "@trackNeedLook": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "trackTarget": "Target {aim}",
-  "@trackTarget": {
-    "placeholders": {
-      "aim": {
-        "type": "String"
-      }
-    }
-  },
-  "trackGoal": "Goal {aim}",
-  "@trackGoal": {
-    "placeholders": {
-      "aim": {
-        "type": "String"
-      }
-    }
-  },
   "trackDue": "Due {day}",
   "@trackDue": {
     "placeholders": {
@@ -3354,10 +3330,9 @@
       }
     }
   },
-  "trackWeek": "My week",
-  "trackDoctor": "For my doctor",
-  "trackSources": "Sources",
-  "trackTopics": "Topics",
+  "trackWeek": "Your week",
+  "trackDoctor": "For your doctor",
+  "trackSources": "Where data comes from",
   "trackPlan": "What to track",
   "trackNotChecked": "Not checked",
   "trackDosesLate": "{n, plural, =1{1 dose late} other{{n} doses late}}",
@@ -3368,7 +3343,7 @@
       }
     }
   },
-  "trackTopic": "{topic, select, glucose{Glucose} checks{Check-ups} heart{Heart} sleep{Sleep} move{Movement} body{Body} food{Food and water} mind{Mind} breath{Breathing} medicines{Medicines} labs{Lab tests} symptoms{Symptoms} cycle{Cycle} other{{topic}}}",
+  "trackTopic": "{topic, select, glucose{Glucose} checks{Check-ups} heart{Heart} sleep{Sleep} move{Moving} body{Body} food{Food} mind{Mind} breath{Breathing} medicines{Medicines} labs{Tests} symptoms{Symptoms} cycle{Cycle} other{{topic}}}",
   "@trackTopic": {
     "placeholders": {
       "topic": {
@@ -3377,11 +3352,9 @@
     }
   },
   "trackAddReport": "Add a lab report",
-  "trackBook": "Book a check-up",
   "trackNever": "Not measured yet",
   "trackNotThere": "This page is not there",
   "trackNoDoses": "No doses planned",
-  "trackAllMedicines": "All medicines",
   "trackDosesTaken": "{taken} of {all} doses taken",
   "@trackDosesTaken": {
     "placeholders": {
@@ -3410,7 +3383,7 @@
       }
     }
   },
-  "trackSource": "{source, select, watch{Watch} phone{This phone} meter{Sugar meter} scale{Weighing scale} cuff{Blood pressure cuff} lab{Lab report} clinic{From a visit} person{Typed in by you} other{{source}}}",
+  "trackSource": "{source, select, watch{Watch} phone{This phone} meter{Sugar meter} scale{Weighing scale} cuff{Blood pressure cuff} lab{Lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
   "@trackSource": {
     "placeholders": {
       "source": {
@@ -3418,9 +3391,8 @@
       }
     }
   },
-  "trackAskDoctor": "Ask your doctor what to do.",
-  "trackAskTest": "Ask your doctor about a new test.",
-  "trackTimeForNext": "It is time for the next one.",
+  "trackAskDoctor": "Ask what to do",
+  "trackAskTest": "Ask about a new test",
   "trackInARow": "{n} readings in a row {side, select, above{above target} other{below target}}",
   "@trackInARow": {
     "placeholders": {
@@ -3491,9 +3463,8 @@
       }
     }
   },
-  "trackReadings": "Readings",
+  "trackReadings": "All readings",
   "trackBodyMap": "Body map",
-  "trackMyGoal": "My goal",
   "trackGoalBy": "Reach it by",
   "trackNoDay": "No day set",
   "trackLess": "Less {name}",
@@ -3514,8 +3485,6 @@
   },
   "trackGoalSet": "Goal saved",
   "trackMealPlan": "Meal plan",
-  "trackNone": "None",
-  "trackThis": "Track this",
   "trackLogIt": "{shape, select, event{Add the day} choice{Add an answer} other{Log a reading}}",
   "@trackLogIt": {
     "placeholders": {
@@ -3524,17 +3493,8 @@
       }
     }
   },
-  "trackAbout": "About this",
-  "trackSetBy": "Target set by {name}",
-  "@trackSetBy": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "trackEveryDay": "Every day",
-  "trackEveryOne": "Every {day}",
+  "trackEveryOne": "{day}s",
   "@trackEveryOne": {
     "placeholders": {
       "day": {
@@ -3550,10 +3510,6 @@
       }
     }
   },
-  "trackOff": "Off",
-  "trackByItselfSub": "No reminder needed",
-  "trackInBrief": "In the morning brief",
-  "trackNoReminder": "No reminder",
   "trackTellDoctor": "Off. Please tell {name}.",
   "@trackTellDoctor": {
     "placeholders": {
@@ -3562,7 +3518,7 @@
       }
     }
   },
-  "trackFind": "Find more",
+  "trackFind": "Find any measure",
   "trackNotFound": "No such measure",
   "trackAskedFor": "{name} asked for",
   "@trackAskedFor": {
@@ -3572,8 +3528,8 @@
       }
     }
   },
-  "trackOwn": "I chose",
-  "trackAlone": "Counted for you",
+  "trackOwn": "You chose",
+  "trackAlone": "By itself",
   "trackReminders": "Reminders",
   "trackSilent": "{n, plural, =1{Not seen for 1 day} other{Not seen for {n} days}}",
   "@trackSilent": {
@@ -3601,7 +3557,7 @@
   "trackRefusedWhy": "You can change this in the phone settings.",
   "trackNoSource": "Nothing connected yet",
   "trackLabReports": "Lab reports",
-  "trackReports": "{n, plural, =1{1 report with values} other{{n} reports with values}}",
+  "trackReports": "{n} added",
   "@trackReports": {
     "placeholders": {
       "n": {
@@ -3609,11 +3565,14 @@
       }
     }
   },
-  "trackTwice": "When two count the same",
-  "trackFirst": "{name} first. Never added up.",
+  "trackTwice": "If two count the same",
+  "trackFirst": "{first} first, then {second}",
   "@trackFirst": {
     "placeholders": {
-      "name": {
+      "first": {
+        "type": "String"
+      },
+      "second": {
         "type": "String"
       }
     }
@@ -3646,14 +3605,7 @@
       }
     }
   },
-  "trackDone": "Done {day}",
-  "@trackDone": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
+  "trackDone": "Done",
   "trackDaysLate": "{n, plural, =1{1 day late} other{{n} days late}}",
   "@trackDaysLate": {
     "placeholders": {
@@ -3682,20 +3634,9 @@
   "trackChangeSet": "Added to your to-do list",
   "trackSetIt": "Set it",
   "trackOneChange": "One change for next week",
-  "trackBetter": "Better",
-  "trackSlipped": "Slipped",
-  "trackDoneToday": "Done today",
   "trackDoses": "Doses",
   "trackAtHome": "Measured at home, not checked",
   "trackTalk": "Talk about",
-  "trackWas": "was {value}",
-  "@trackWas": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
   "trackLastOn": "Last {day}",
   "@trackLastOn": {
     "placeholders": {
@@ -3783,6 +3724,103 @@
       }
     }
   },
+  "trackLooks": "{n} of {all} topics need a look",
+  "@trackLooks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "trackToLookAt": "to look at",
+  "trackNoLook": "Nothing to look at",
+  "trackDoctorPage": "One page for your doctor",
+  "trackRecords": "Records",
+  "trackLateCheck": "{name} late",
+  "@trackLateCheck": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackLastNight": "last night",
+  "trackFrom": "{source, select, watch{From your watch} phone{From this phone} meter{From your sugar meter} scale{From your weighing scale} cuff{From your blood pressure cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
+  "@trackFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "trackInWords": "In words",
+  "trackInside": "{n} of {all} inside the target",
+  "@trackInside": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "trackWrong": "Press a wrong one to remove it",
+  "trackRemoveAsk": "Remove {value}?",
+  "@trackRemoveAsk": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "trackRemove": "Remove",
+  "trackRemoved": "Reading removed",
+  "trackYourGoal": "Your goal",
+  "trackSetGoal": "Set a goal",
+  "trackChangeGoal": "Change your goal",
+  "trackRemoveGoal": "Remove the goal",
+  "trackGoalRemoved": "Goal removed",
+  "trackDaysAWeek": "{n} days a week",
+  "@trackDaysAWeek": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackEveryMorning": "Every morning",
+  "trackAdded": "{name} added",
+  "@trackAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackRemind": "Remind me",
+  "trackRemindAt": "Reminder set for {time}",
+  "@trackRemindAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "trackBookTest": "Book the blood test",
+  "trackMonthsLate": "{n} months late",
+  "@trackMonthsLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackSame": "Same",
+  "trackADay": "a day",
   "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
   "@medicineUnit": {
     "placeholders": {
@@ -4004,9 +4042,6 @@
     }
   },
   "specialityShort": "{id, select, general_medicine{General} dentistry{Teeth} dermatology{Skin} pediatrics{Children} cardiology{Heart} orthopedics{Bones} ent{Ear, nose, throat} ophthalmology{Eyes} psychiatry{Mind} gastroenterology{Stomach} pulmonology{Lungs} neurology{Brain} endocrinology{Diabetes} nutrition{Diet} physiotherapy{Muscles} general_surgery{Operations} nephrology{Kidneys} allergy{Allergy} rheumatology{Arthritis} hepatology{Liver} oncology{Cancer} hematology{Blood} immunology{Immunity} radiology{Scans} pathology{Lab tests} anaesthesiology{Anaesthesia} vascular{Blood vessels} neurosurgery{Brain surgery} speech_therapy{Speech} geriatrics{Older people} other{{id}}}",
-  "specialityDoctor": "{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Pediatrician} cardiology{Cardiologist} orthopedics{Orthopedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}",
-  "doctorNotVerified": "Not verified yet",
-  "doctorAway": "{km} km away",
   "@specialityShort": {
     "placeholders": {
       "id": {
@@ -4014,6 +4049,7 @@
       }
     }
   },
+  "specialityDoctor": "{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Pediatrician} cardiology{Cardiologist} orthopedics{Orthopedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}",
   "@specialityDoctor": {
     "placeholders": {
       "id": {
@@ -4021,6 +4057,8 @@
       }
     }
   },
+  "doctorNotVerified": "Not verified yet",
+  "doctorAway": "{km} km away",
   "@doctorAway": {
     "placeholders": {
       "km": {
@@ -4029,14 +4067,6 @@
     }
   },
   "recordGroup": "{group, select, tests{Tests} medicines{Medicines} visits{Visits} stays{Stays} vaccines{Vaccines} wellness{Wellness} papers{Papers} keptInApp{Kept in this app} other{{group}}}",
-  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}",
-  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}",
-  "recordState": "{state, select, onFile{On file} signed{Signed} active{Active} ended{Ended} originalOnly{Original only} other{{state}}}",
-  "resultFlag": "{flag, select, normal{In range} negative{Negative} benign{Benign} borderline{Borderline} low{Low} high{High} positive{Positive} abnormal{Not in range} critical{Critical} pending{Pending} notReviewed{Not reviewed} other{{flag}}}",
-  "recordResults": "{flag, select, borderline{{n, plural, =1{1 borderline result} other{{n} borderline results}}} low{{n, plural, =1{1 low result} other{{n} low results}}} high{{n, plural, =1{1 high result} other{{n} high results}}} positive{{n, plural, =1{1 positive result} other{{n} positive results}}} abnormal{{n, plural, =1{1 result not in range} other{{n} results not in range}}} critical{{n, plural, =1{1 critical result} other{{n} critical results}}} pending{{n, plural, =1{1 result pending} other{{n} results pending}}} other{{n, plural, =1{1 result not reviewed} other{{n} results not reviewed}}}}",
-  "recordsNeedLook": "{n, plural, =1{1 needs a look} other{{n} need a look}}",
-  "recordNextDue": "Next due {date}",
-  "recordWasDue": "Was due {date}",
   "@recordGroup": {
     "placeholders": {
       "group": {
@@ -4044,6 +4074,7 @@
       }
     }
   },
+  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}",
   "@recordCategory": {
     "placeholders": {
       "category": {
@@ -4051,6 +4082,7 @@
       }
     }
   },
+  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}",
   "@recordCategoryShort": {
     "placeholders": {
       "category": {
@@ -4058,6 +4090,7 @@
       }
     }
   },
+  "recordState": "{state, select, onFile{On file} signed{Signed} active{Active} ended{Ended} originalOnly{Original only} other{{state}}}",
   "@recordState": {
     "placeholders": {
       "state": {
@@ -4065,6 +4098,7 @@
       }
     }
   },
+  "resultFlag": "{flag, select, normal{In range} negative{Negative} benign{Benign} borderline{Borderline} low{Low} high{High} positive{Positive} abnormal{Not in range} critical{Critical} pending{Pending} notReviewed{Not reviewed} other{{flag}}}",
   "@resultFlag": {
     "placeholders": {
       "flag": {
@@ -4072,6 +4106,7 @@
       }
     }
   },
+  "recordResults": "{flag, select, borderline{{n, plural, =1{1 borderline result} other{{n} borderline results}}} low{{n, plural, =1{1 low result} other{{n} low results}}} high{{n, plural, =1{1 high result} other{{n} high results}}} positive{{n, plural, =1{1 positive result} other{{n} positive results}}} abnormal{{n, plural, =1{1 result not in range} other{{n} results not in range}}} critical{{n, plural, =1{1 critical result} other{{n} critical results}}} pending{{n, plural, =1{1 result pending} other{{n} results pending}}} other{{n, plural, =1{1 result not reviewed} other{{n} results not reviewed}}}}",
   "@recordResults": {
     "placeholders": {
       "flag": {
@@ -4082,6 +4117,7 @@
       }
     }
   },
+  "recordsNeedLook": "{n, plural, =1{1 needs a look} other{{n} need a look}}",
   "@recordsNeedLook": {
     "placeholders": {
       "n": {
@@ -4089,6 +4125,7 @@
       }
     }
   },
+  "recordNextDue": "Next due {date}",
   "@recordNextDue": {
     "placeholders": {
       "date": {
@@ -4096,6 +4133,7 @@
       }
     }
   },
+  "recordWasDue": "Was due {date}",
   "@recordWasDue": {
     "placeholders": {
       "date": {
@@ -4265,7 +4303,7 @@
   "switchRecordMissing": "No approval record found.",
   "switchDo": "Switch to this",
   "notMeasured": "Not measured",
-  "notTested": "Not tested",
+  "notTested": "Never done",
   "notAnswered": "Not answered",
   "monthsOld": "{n} months ago",
   "@monthsOld": {
@@ -4405,5 +4443,49 @@
         "type": "String"
       }
     }
-  }
+  },
+  "targetOfDoctor": "{name}''s target, {aim}",
+  "@targetOfDoctor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "targetGoal": "Your goal is {aim}",
+  "@targetGoal": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "targetOfLab": "The lab''s range, {aim}",
+  "@targetOfLab": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "targetOwn": "Your target, {aim}",
+  "@targetOwn": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "adultsTitle": "Your health",
+  "adultsWhen": "When were you born?",
+  "adultsBorn": "Date of birth",
+  "adultsChoose": "Choose a date",
+  "adultsOnPhone": "Your readings are only on this phone. If you lose it, they are gone.",
+  "adultsOnly": "Tracking is for adults",
+  "adultsStay": "Your records and medicines stay.",
+  "adultsRecords": "Records",
+  "adultsMedicines": "Medicines"
 }

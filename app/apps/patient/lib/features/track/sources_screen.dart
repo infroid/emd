@@ -65,15 +65,19 @@ class SourcesScreen extends ConsumerWidget {
     },
   );
 
+  /// "Watch first, then this phone".
+  String _order(BuildContext context, List<Source> order) =>
+      context.words.trackFirst(context.sourceOf(order[0]), context.sourceOf(order[1]).toLowerCase());
+
   Widget _twice(BuildContext context, WidgetRef ref, CountedTwice t) {
-    final w = context.words, name = context.nameOf(t.measure);
+    final name = context.nameOf(t.measure);
     return EmdRow(
       name,
       obj: measureObj(t.measure),
-      sub: w.trackFirst(context.sourceOf(t.order.first)),
+      sub: _order(context, t.order),
       onPressed: () async {
         final first = await context.askOne(
-          w.trackWhoFirst(name),
+          context.words.trackWhoFirst(name),
           t.order,
           say: context.sourceOf,
           chosen: t.order.first,

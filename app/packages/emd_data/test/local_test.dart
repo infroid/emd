@@ -54,14 +54,37 @@ void main() {
     expect(h.read(doseHistoryProvider('med5')), isNull);
   });
 
-  test('a new count of steps takes the place of today, a new glucose value is added', () {
+  test('typed steps count instead of those of the watch, a new glucose value is added', () {
     final readings = h.read(readingsProvider.notifier);
-    final before = h.read(readingsProvider).length;
+    MeasureNow steps() => h.read(measureProvider('steps'));
+    final days = steps().readings.length;
     readings.add(measureOf('steps'), 7000);
-    expect(h.read(readingsProvider), hasLength(before));
+    expect((steps().last!.value, steps().readings.length), (7000, days));
+    readings.add(measureOf('steps'), 7100);
+    expect((steps().last!.value, steps().readings.length), (7100, days));
+    final before = h.read(readingsProvider).length;
     readings.add(measureOf('glucose'), 104);
     expect(h.read(readingsProvider), hasLength(before + 1));
     expect(h.read(measureProvider('glucose')).off, isFalse);
+  });
+
+  test('a wrong reading and a goal can be taken back', () {
+    final readings = h.read(readingsProvider.notifier);
+    readings.add(measureOf('steps'), 70000);
+    readings.remove(h.read(measureProvider('steps')).last!);
+    expect(h.read(measureProvider('steps')).last!.value, 6420, reason: 'the count of the watch is still there');
+    h.read(targetsProvider.notifier).remove('steps');
+    expect(h.read(measureProvider('steps')).look, Look.plain);
+  });
+
+  test('the source that the person puts first counts', () {
+    expect(h.read(measureProvider('steps')).last!.value, 6420);
+    h.read(sourceOrderProvider.notifier).putFirst(Source.phone);
+    expect(h.read(measureProvider('steps')).last!.value, 6050);
+    expect(
+      h.read(measureProvider('steps')).recent(),
+      everyElement(predicate<Reading>((r) => r.source == Source.phone)),
+    );
   });
 
   test('the topics that need a look are the ones with an alert or a value that is too old', () {

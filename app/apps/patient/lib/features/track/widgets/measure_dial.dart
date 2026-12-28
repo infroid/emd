@@ -5,29 +5,21 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/measure_words.dart';
-
-/// The day something is expected again. Null without a value or a rhythm.
-Day? dueDay(MeasureNow m) =>
-    m.last == null || m.measure.every == null ? null : m.last!.at.indiaDay.add(m.measure.every!.inDays);
+import '../track_controller.dart';
 
 /// One measure as the hero of a page: the last value on the disc, the ring says where it lies.
 class MeasureDial extends StatelessWidget {
-  const MeasureDial(this.now, {super.key, this.named = false, this.onPressed});
+  const MeasureDial(this.now, {super.key, required this.size, this.named = false, this.onPressed});
   final MeasureNow now;
+  final double size;
 
   /// Writes the name on the disc, where the page is not about this measure alone.
   final bool named;
   final VoidCallback? onPressed;
 
-  static const _size = 236.0;
-
   @override
   Widget build(BuildContext context) {
-    final tone = now.look == Look.fine ? RingPart.done : RingPart.watch, target = now.target;
-    final label = [
-      context.sayMeasure(now),
-      if (target != null) context.words.trackTarget(context.targetOf(now.measure, target)),
-    ].join(', ');
+    final tone = context.toneOf(now), label = [context.sayMeasure(now), ?context.aimOf(now)].join(', ');
     return switch (context.ringOf(now)) {
       RingGauge(:final value, :final min, :final max, :final lo, :final hi) => EmdDial.gauge(
         value,
@@ -36,7 +28,7 @@ class MeasureDial extends StatelessWidget {
         lo: lo,
         hi: hi,
         tone: tone,
-        size: _size,
+        size: size,
         label: label,
         onPressed: onPressed,
         children: _disc(context),
@@ -44,7 +36,7 @@ class MeasureDial extends StatelessWidget {
       final ring => EmdDial.share(
         ring is RingShare ? ring.share : 0,
         tone: tone,
-        size: _size,
+        size: size,
         label: label,
         onPressed: onPressed,
         children: _disc(context),
@@ -53,32 +45,39 @@ class MeasureDial extends StatelessWidget {
   }
 
   List<Widget> _disc(BuildContext context) {
-    final m = now.measure, last = now.last, dial = last == null ? null : context.dialOf(m, last);
+    final m = now.measure, last = now.last, night = m.shape == Shape.span;
+    // a face would look like an answer
+    if (last == null && m.shape == Shape.choice) return [DiscTitle(context.neverOf(m))];
+    final number = last == null || night ? null : context.dialOf(m, last);
+    if (number != null) {
+      return [
+        if (named) DiscSmall(context.nameOf(m)),
+        DiscNumber(number.$1),
+        if (number.$2.isNotEmpty) DiscSmall(number.$2),
+      ];
+    }
     return [
-      if (named) DiscSmall(context.nameOf(m)),
-      if (dial != null) ...[
-        DiscNumber(dial.$1),
-        if (dial.$2.isNotEmpty) DiscSmall(dial.$2),
-      ] else if (last == null && m.shape == Shape.choice)
-        // a face would look like an answer
-        DiscTitle(context.neverOf(m))
-      else ...[
-        EmdObject(answerObj(now) ?? measureObj(m), size: 72),
-        if (last == null) DiscSmall(context.neverOf(m)) else DiscTitle(context.valueOf(m, last)),
-      ],
+      EmdObject(answerObj(now) ?? measureObj(m), size: size / 4),
+      if (last == null) DiscSmall(context.neverOf(m)) else DiscTitle(context.valueOf(m, last)),
+      if (night && last != null) DiscSmall(_nightOf(context, last.at)) else if (named) DiscSmall(context.nameOf(m)),
     ];
   }
+
+  String _nightOf(BuildContext context, DateTime at) =>
+      now.measure.topic == Topic.sleep && at.indiaDay == now.now.indiaDay
+      ? context.words.trackLastNight
+      : context.say.day(at);
 }
 
-/// Two short lines under the dial: what is wrong or how old it is, then the target and the day.
+/// Up to three short lines under the dial: what is wrong or how old it is, whose target it is, and the day where it is not today.
 class UnderDial extends StatelessWidget {
   const UnderDial(this.now, {super.key});
   final MeasureNow now;
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, target = now.target, remark = now.last == null ? null : context.remarkOn(now);
-    final aim = target == null ? null : context.targetOf(now.measure, target), day = _day(context);
+    final remark = now.last == null ? null : context.remarkOn(now), aim = context.aimOf(now), day = _day(context);
+    final look = now.off || now.old;
     return Padding(
       padding: const EdgeInsets.only(top: EmdSpace.gap),
       child: Column(
@@ -87,22 +86,21 @@ class UnderDial extends StatelessWidget {
           if (remark != null)
             Words(
               now.off && now.old ? '$remark, ${context.agoOf(now.last!.at)}' : remark,
-              tone: Tone.warn,
-              strong: true,
+              tone: look ? Tone.warn : Tone.muted,
+              strong: look,
               center: true,
             ),
-          if (aim != null)
-            Words(target!.isBand ? w.trackTarget(aim) : w.trackGoal(aim), tone: Tone.muted, center: true),
+          if (aim != null) Words(aim, tone: Tone.muted, center: true),
           if (day != null) Words(day, tone: Tone.muted, center: true),
         ],
       ),
     );
   }
 
-  /// When it was measured, unless that was today. For what comes back in months, when it is due.
+  /// When it was measured. Not for today, not where it is on the disc or said before. For what comes back in months, when it is due.
   String? _day(BuildContext context) {
     final w = context.words, m = now.measure, last = now.last, due = dueDay(now);
-    if (last == null) return null;
+    if (last == null || m.shape == Shape.span) return null;
     if (due != null && (m.shape == Shape.event || m.fromLab && now.old)) {
       return now.old ? w.trackWasDue(context.say.date(due)) : w.trackDue(context.say.date(due));
     }

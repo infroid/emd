@@ -11,7 +11,6 @@ class PageMeasure {
   final List<Reading> readings;
   String get id => now.measure.id;
   Reading get last => readings.last;
-  Reading? get before => readings.length < 2 ? null : readings.first;
 
   DoctorViewMeasure toSend({required bool line}) {
     final t = now.target, unit = now.measure.unit;
@@ -20,7 +19,6 @@ class PageMeasure {
       unit: unit.isEmpty ? null : unit,
       value: last.value,
       secondValue: last.low,
-      valueBefore: before?.value,
       readings: readings.length,
       trend: line ? [for (final r in readings) DoctorViewReading(at: r.at, value: r.value)] : null,
       // only a target that a doctor set
@@ -105,7 +103,7 @@ final wholePageProvider = Provider.autoDispose<OnePage>((ref) {
   return OnePage(today: today, measures: measures, doses: doses.planned == 0 ? null : doses, notes: notes);
 });
 
-/// What the person put on the page or took off it. The rest follows the plan.
+/// What the person put on the page or took off it.
 final pageChoiceProvider = NotifierProvider.autoDispose<PageChoice, Map<String, bool>>(PageChoice.new);
 
 class PageChoice extends Notifier<Map<String, bool>> {
@@ -114,13 +112,24 @@ class PageChoice extends Notifier<Map<String, bool>> {
   void show(String id, {required bool on}) => state = {...state, id: on};
 }
 
-/// Whether something is on the page: what a doctor asked for, what the person measures by hand, the doses and the notes are at first.
+/// How many measures the page starts with: what a doctor asked for goes before what the person chose. With the doses that makes three.
+const _first = 2;
+
+final _firstMeasuresProvider = Provider.autoDispose<Set<String>>((ref) {
+  final plan = ref.watch(trackPlanProvider).where((t) => t.on && !t.byItself).toList();
+  final there = {for (final m in ref.watch(wholePageProvider).measures) m.id};
+  return [
+    ...plan.where((t) => t.askedBy != null),
+    ...plan.where((t) => t.askedBy == null),
+  ].map((t) => t.measure).where(there.contains).take(_first).toSet();
+});
+
+/// Whether something is on the page. At first that is the first two measures, the doses, and everything to talk about.
 final onPageProvider = Provider.autoDispose.family<bool, String>((ref, id) {
   final chosen = ref.watch(pageChoiceProvider)[id];
   if (chosen != null) return chosen;
-  final plan = ref.watch(trackPlanProvider).where((t) => t.measure == id && t.on && !t.byItself);
-  final m = catalogue.where((m) => m.id == id).firstOrNull;
-  return m == null || m.fromLab || m.shape == Shape.event || m.topic == Topic.symptoms || plan.isNotEmpty;
+  final measure = ref.watch(wholePageProvider).measures.any((m) => m.id == id);
+  return !measure || ref.watch(_firstMeasuresProvider).contains(id);
 });
 
 final onePageProvider = Provider.autoDispose<OnePage>(

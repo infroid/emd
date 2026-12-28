@@ -10,11 +10,12 @@ import '../../../shared/log_measure.dart';
 import '../../../shared/measure_words.dart';
 import 'source_words.dart';
 
-/// "6 min ago", "Today, 7:40 AM", "Not seen for 9 days".
+/// "6 min ago", "7:40 AM", "Yesterday, 7:40 AM", "Not seen for 9 days".
 String seenWords(BuildContext context, DataSource source) {
   final now = context.say.now, w = context.words, minutes = now.difference(source.seen).inMinutes;
   if (source.silentAt(now)) return w.trackSilent(now.indiaDay.since(source.seen.indiaDay));
-  return minutes < 60 ? w.trackMinutesAgo(minutes) : context.say.dayTime(source.seen);
+  if (minutes < 60) return w.trackMinutesAgo(minutes);
+  return source.seen.indiaDay == now.indiaDay ? context.say.time(source.seen) : context.say.dayTime(source.seen);
 }
 
 /// What one device brings, and what to do when it went silent. Closes with the measure to open.

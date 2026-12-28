@@ -114,6 +114,7 @@ abstract final class EmdIcons {
   static const fileEarmarkLock2 = EmdIcon.glyph(IconData(0xf371, fontFamily: _font, fontPackage: _package));
   static const fileEarmarkMedical = EmdIcon.glyph(IconData(0xf373, fontFamily: _font, fontPackage: _package));
   static const fileEarmarkPdf = EmdIcon.glyph(IconData(0xf63e, fontFamily: _font, fontPackage: _package));
+  static const fileEarmarkPerson = EmdIcon.glyph(IconData(0xf379, fontFamily: _font, fontPackage: _package));
   static const fileEarmarkText = EmdIcon.glyph(IconData(0xf38b, fontFamily: _font, fontPackage: _package));
   static const fileEarmarkX = EmdIcon.glyph(IconData(0xf38f, fontFamily: _font, fontPackage: _package));
   static const fileMedical = EmdIcon.glyph(IconData(0xf3a1, fontFamily: _font, fontPackage: _package));

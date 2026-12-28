@@ -16,6 +16,26 @@ class PlanKeeper {
     if (reminder != null) _ref.read(remindersProvider.notifier).set(reminder.copyWith(on: on));
   }
 
+  /// Whether a reminder would help: nobody asks for it yet, no device counts it, and it is measured at home.
+  bool canRemind(Measure m) {
+    final item = _ref.read(planItemProvider(m.id));
+    return item != null &&
+        item.on &&
+        !item.byItself &&
+        !item.inBrief &&
+        !m.fromLab &&
+        m.shape != Shape.event &&
+        _ref.read(planReminderProvider(m.id)) == null;
+  }
+
+  /// Rings at [minute] of the day, on the days of the plan.
+  void remind(Measure m, int minute) {
+    final days = _ref.read(planItemProvider(m.id))?.days ?? everyDay;
+    _ref
+        .read(remindersProvider.notifier)
+        .set(Reminder(id: 'measure-${m.id}', kind: ReminderKind.measure, about: m.id, at: minute, days: days));
+  }
+
   bool _bySource(Measure m) =>
       _ref.read(dataSourcesProvider).any((s) => _alone.contains(s.kind) && s.measures.contains(m.id));
 
@@ -32,24 +52,21 @@ final planReminderProvider = Provider.autoDispose.family<Reminder?, String>(
   (ref, id) => ref.watch(remindersProvider).where((r) => r.kind == ReminderKind.measure && r.about == id).firstOrNull,
 );
 
-/// The plan in groups: what each doctor asked for, what the person chose, what the morning brief asks, what is counted by itself.
+/// The plan in groups: what each doctor asked for, what the person chose, and what is counted by itself.
 class PlanGroups {
   PlanGroups(List<TrackItem> plan) {
     for (final t in plan) {
       if (t.askedBy case final doctor?) {
         (byDoctor[doctor] ??= []).add(t);
-      } else {
-        (t.byItself
-                ? alone
-                : t.inBrief
-                ? brief
-                : own)
-            .add(t);
+      } else if (!t.byItself) {
+        own.add(t);
+      } else if (t.on) {
+        alone.add(t);
       }
     }
   }
   final byDoctor = <String, List<TrackItem>>{};
-  final own = <TrackItem>[], brief = <TrackItem>[], alone = <TrackItem>[];
+  final own = <TrackItem>[], alone = <TrackItem>[];
 }
 
 final planGroupsProvider = Provider.autoDispose((ref) => PlanGroups(ref.watch(trackPlanProvider)));

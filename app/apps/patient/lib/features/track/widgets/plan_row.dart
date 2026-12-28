@@ -22,33 +22,50 @@ class PlanRow extends ConsumerWidget {
       name,
       obj: measureObj(measure),
       sub: item == null ? null : context.rhythmOf(item, ref.watch(planReminderProvider(measure.id))),
-      end: EmdSwitch(on: item?.on ?? false, label: name, onChanged: (on) => _switch(context, ref, item, on)),
+      end: EmdSwitch(
+        on: item?.on ?? false,
+        label: name,
+        onChanged: (on) => _track(context, ref.read(planKeeper), measure, on: on, doctor: item?.askedBy),
+      ),
     );
-  }
-
-  void _switch(BuildContext context, WidgetRef ref, TrackItem? item, bool on) {
-    ref.read(planKeeper).track(measure, on: on);
-    final doctor = item?.askedBy;
-    // nobody tells the doctor
-    if (!on && doctor != null) context.toast(context.words.trackTellDoctor(shortName(doctor)));
   }
 }
 
-/// Measures as keys that stay down while they are tracked. [timed] writes when under each.
+/// Measures as keys that stay down while they are tracked, with when under each.
 class PlanKeys extends ConsumerWidget {
-  const PlanKeys(this.items, {super.key, this.timed = false});
+  const PlanKeys(this.items, {super.key});
   final List<TrackItem> items;
-  final bool timed;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => EmdKeys.big([
-    for (final t in items)
+    for (final (t, m) in items.map((t) => (t, measureOf(t.measure))))
       KeyItem(
-        context.nameOf(measureOf(t.measure)),
-        obj: measureObj(measureOf(t.measure)),
+        context.nameOf(m),
+        obj: measureObj(m),
         on: t.on,
-        sub: timed && t.on ? context.rhythmOf(t, ref.watch(planReminderProvider(t.measure))) : null,
-        onPressed: () => ref.read(planKeeper).track(measureOf(t.measure), on: !t.on),
+        sub: context.rhythmOf(t, ref.watch(planReminderProvider(t.measure))),
+        onPressed: () => _track(context, ref.read(planKeeper), m, on: !t.on),
       ),
   ]);
+}
+
+/// Switches it, and says what the switch alone does not do: tell the doctor, or ring.
+void _track(BuildContext context, PlanKeeper keeper, Measure m, {required bool on, String? doctor}) {
+  final w = context.words, name = context.nameOf(m);
+  keeper.track(m, on: on);
+  if (!on && doctor != null) {
+    context.toast(w.trackTellDoctor(shortName(doctor)), kind: ToastKind.news);
+  } else if (on && keeper.canRemind(m)) {
+    context.toast(
+      w.trackAdded(name),
+      action: w.trackRemind,
+      onAction: () async {
+        if (!context.mounted) return;
+        final minute = await context.askTime(name, start: 8 * 60);
+        if (minute == null) return;
+        keeper.remind(m, minute);
+        if (context.mounted) context.toast(w.trackRemindAt(context.say.clock(minute)));
+      },
+    );
+  }
 }

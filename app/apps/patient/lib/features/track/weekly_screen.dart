@@ -24,19 +24,26 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
   void _set(WeekChoice choice) {
     final w = context.words;
     ref.read(weekPlanner).set(choice, w.trackChange(choice.name));
-    context.toast(choice == WeekChoice.nothing ? w.trackNothingSet : w.trackChangeSet);
+    choice == WeekChoice.nothing
+        ? context.toast(w.trackNothingSet, kind: ToastKind.news)
+        : context.toast(w.trackChangeSet);
     context.back<void>();
+  }
+
+  /// "5 to 11 Jun", "28 May to 3 Jun".
+  String _days(Day today) {
+    final first = today.add(-7), last = today.add(-1);
+    return context.words.targetBetween(
+      first.month == last.month ? '${first.day}' : context.say.date(first),
+      context.say.date(last),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, today = context.say.now.indiaDay, choice = _choice;
+    final w = context.words, choice = _choice, changes = ref.watch(weekChangesProvider);
     return EmdPage(
-      head: EmdHead(
-        w.trackWeek,
-        sub: w.targetBetween(context.say.date(today.add(-7)), context.say.date(today.add(-1))),
-        leading: const BackKey(),
-      ),
+      head: EmdHead(w.trackWeek, sub: _days(context.say.now.indiaDay), leading: const BackKey()),
       foot: EmdFoot(children: [EmdButton(w.trackSetIt, onPressed: choice == null ? null : () => _set(choice))]),
       children: [
         AsyncView(
@@ -44,8 +51,10 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
           onRetry: () => ref.invalidate(medicinesProvider),
           builder: (context, _) => _doses(context, ref.watch(doseWeekProvider)),
         ),
-        const Gap.slab(),
-        EmdSlab(children: _changes(context, ref.watch(weekChangesProvider))),
+        if (changes.isNotEmpty) ...[
+          const Gap.slab(),
+          EmdSlab(children: [for (final c in changes) _change(context, c)]),
+        ],
         EmdSection(w.trackOneChange),
         EmdKeys.big([
           for (final c in WeekChoice.values)
@@ -85,20 +94,17 @@ class _WeeklyScreenState extends ConsumerState<WeeklyScreen> {
     );
   }
 
-  List<Widget> _changes(BuildContext context, List<WeekChange> all) {
-    final w = context.words;
-    if (all.isEmpty) return [EmdRow(w.trackSameWeek, obj: Obj.heartmonitor)];
-    return [
-      for (final c in all)
-        EmdRow(
-          context.nameOf(c.now.measure),
-          obj: measureObj(c.now.measure),
-          sub: c.better! ? w.trackBetter : w.trackSlipped,
-          subTone: c.better! ? Tone.muted : Tone.warn,
-          value: '${c.by < 0 ? '−' : '+'}${context.amountOf(c.now.measure, c.by.abs())}',
-          unit: context.unitOf(c.now.measure),
-          onPressed: () => context.open('measure', {'id': c.now.measure.id}),
-        ),
-    ];
+  /// How much more or less a day than the week before.
+  Widget _change(BuildContext context, WeekChange c) {
+    final w = context.words, m = c.measure, amount = context.amountOf(m, c.by.abs()), name = context.nameOf(m);
+    final same = amount == context.amountOf(m, 0);
+    return EmdRow(
+      name,
+      obj: measureObj(m),
+      value: same ? w.trackSame : '${c.by < 0 ? '−' : '+'}$amount',
+      unit: same || m.shape == Shape.span ? null : w.trackADay,
+      say: '$name, ${same ? w.trackSameWeek : w.trackThanWeek(amount, c.by > 0 ? 'more' : 'less')}',
+      onPressed: () => context.open('measure', {'id': m.id}),
+    );
   }
 }

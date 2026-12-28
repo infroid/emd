@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -18,7 +19,7 @@ class OnePageView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdRings([
+        EmdRings(size: 96, [
           for (final m in page.measures) _ring(context, m),
           if (doses != null)
             RingItem(
@@ -40,19 +41,16 @@ class OnePageView extends StatelessWidget {
   }
 
   RingItem _ring(BuildContext context, PageMeasure m) {
-    final w = context.words, now = m.now, dial = context.dialOf(now.measure, m.last), before = m.before;
-    final was = before == null ? null : w.trackWas(context.valueOf(now.measure, before));
+    final w = context.words, now = m.now, dial = context.dialOf(now.measure, m.last);
     return RingItem(
       context.nameOf(now.measure),
       number: dial?.$1,
       fill: context.ringOf(now),
-      tone: now.off ? RingPart.watch : RingPart.done,
-      sub: was,
+      tone: context.toneOf(now),
       say: [
         context.nameOf(now.measure),
         context.fullOf(now.measure, m.last),
         if (now.off) context.remarkOn(now)!,
-        ?was,
         w.trackLast('readings', m.readings.length),
       ].join(', '),
     );
@@ -63,7 +61,9 @@ class OnePageView extends StatelessWidget {
     final values = [for (final r in m.readings) r.value]..sort();
     // what the server gets as a target is only the one a doctor set
     final aim = target?.setBy == null ? null : target;
-    final words = [context.nameOf(measure), if (aim != null) w.trackAim(context.targetOf(measure, aim))].join(', ');
+    // the name of this one says "fasting" already
+    final said = measure.id == 'glucose' && aim != null ? Target(low: aim.low, high: aim.high) : aim;
+    final words = [context.nameOf(measure), if (said != null) w.trackAim(context.targetOf(measure, said))].join(', ');
     final span = w.trackSpan(context.amountOf(measure, values.first), context.amountOf(measure, values.last));
     return [
       EmdTrend(

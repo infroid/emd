@@ -4107,35 +4107,13 @@ class AppWordsHi extends AppWords {
   String get startAfterSignIn => 'साइन इन के बाद इसे मदद से भेज सकते हैं।';
 
   @override
-  String get trackTitle => 'मेरी सेहत';
+  String get trackTitle => 'आपकी सेहत';
 
   @override
   String get trackLog => 'माप लिखें';
 
   @override
   String get trackEmpty => 'अभी कुछ मापा नहीं';
-
-  @override
-  String trackNeedLook(int n) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n विषयों पर ध्यान दें',
-      one: '1 विषय पर ध्यान दें',
-      zero: 'अभी कोई चेतावनी नहीं',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String trackTarget(String aim) {
-    return 'लक्ष्य $aim';
-  }
-
-  @override
-  String trackGoal(String aim) {
-    return 'लक्ष्य $aim';
-  }
 
   @override
   String trackDue(String day) {
@@ -4156,16 +4134,13 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get trackWeek => 'मेरा हफ़्ता';
+  String get trackWeek => 'आपका हफ़्ता';
 
   @override
-  String get trackDoctor => 'डॉक्टर के लिए';
+  String get trackDoctor => 'आपके डॉक्टर के लिए';
 
   @override
-  String get trackSources => 'स्रोत';
-
-  @override
-  String get trackTopics => 'विषय';
+  String get trackSources => 'डेटा कहाँ से आता है';
 
   @override
   String get trackPlan => 'क्या मापना है';
@@ -4183,16 +4158,16 @@ class AppWordsHi extends AppWords {
   String trackTopic(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
       'glucose': 'शुगर',
-      'checks': 'जाँचें',
+      'checks': 'चेक-अप',
       'heart': 'दिल',
       'sleep': 'नींद',
       'move': 'चलना-फिरना',
       'body': 'शरीर',
-      'food': 'खाना और पानी',
+      'food': 'खाना',
       'mind': 'मन',
       'breath': 'साँस',
       'medicines': 'दवाएँ',
-      'labs': 'लैब जाँच',
+      'labs': 'जाँचें',
       'symptoms': 'लक्षण',
       'cycle': 'माहवारी',
       'other': '$topic',
@@ -4204,9 +4179,6 @@ class AppWordsHi extends AppWords {
   String get trackAddReport => 'लैब रिपोर्ट जोड़ें';
 
   @override
-  String get trackBook => 'जाँच बुक करें';
-
-  @override
   String get trackNever => 'अभी तक मापा नहीं';
 
   @override
@@ -4214,9 +4186,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get trackNoDoses => 'कोई खुराक तय नहीं';
-
-  @override
-  String get trackAllMedicines => 'सभी दवाएँ';
 
   @override
   String trackDosesTaken(int taken, int all) {
@@ -4253,13 +4222,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get trackAskDoctor => 'अपने डॉक्टर से पूछें कि क्या करें।';
+  String get trackAskDoctor => 'पूछें कि क्या करें';
 
   @override
-  String get trackAskTest => 'अपने डॉक्टर से नई जाँच के बारे में पूछें।';
-
-  @override
-  String get trackTimeForNext => 'अब अगली जाँच का समय है।';
+  String get trackAskTest => 'नई जाँच के बारे में पूछें';
 
   @override
   String trackInARow(int n, String side) {
@@ -4311,7 +4277,7 @@ class AppWordsHi extends AppWords {
   String get trackBmi => 'BMI';
 
   @override
-  String get trackSameWeek => 'पिछले हफ़्ते जैसा ही';
+  String get trackSameWeek => 'पिछले हफ़्ते जितना ही';
 
   @override
   String trackThanWeek(String amount, String way) {
@@ -4320,13 +4286,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get trackReadings => 'माप';
+  String get trackReadings => 'सभी माप';
 
   @override
   String get trackBodyMap => 'शरीर का नक्शा';
-
-  @override
-  String get trackMyGoal => 'मेरा लक्ष्य';
 
   @override
   String get trackGoalBy => 'कब तक पाना है';
@@ -4351,12 +4314,6 @@ class AppWordsHi extends AppWords {
   String get trackMealPlan => 'खाने की योजना';
 
   @override
-  String get trackNone => 'कोई नहीं';
-
-  @override
-  String get trackThis => 'इस पर नज़र रखें';
-
-  @override
   String trackLogIt(String shape) {
     String _temp0 = intl.Intl.selectLogic(shape, {
       'event': 'दिन जोड़ें',
@@ -4364,14 +4321,6 @@ class AppWordsHi extends AppWords {
       'other': 'माप लिखें',
     });
     return '$_temp0';
-  }
-
-  @override
-  String get trackAbout => 'इसके बारे में';
-
-  @override
-  String trackSetBy(String name) {
-    return 'लक्ष्य $name ने तय किया';
   }
 
   @override
@@ -4389,24 +4338,12 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get trackOff => 'बंद';
-
-  @override
-  String get trackByItselfSub => 'याद दिलाने की ज़रूरत नहीं';
-
-  @override
-  String get trackInBrief => 'सुबह की जानकारी में';
-
-  @override
-  String get trackNoReminder => 'कोई रिमाइंडर नहीं';
-
-  @override
   String trackTellDoctor(String name) {
     return 'बंद। कृपया $name को बताएँ।';
   }
 
   @override
-  String get trackFind => 'और खोजें';
+  String get trackFind => 'कोई भी माप खोजें';
 
   @override
   String get trackNotFound => 'ऐसा कोई माप नहीं';
@@ -4417,10 +4354,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get trackOwn => 'मैंने चुना';
+  String get trackOwn => 'आपने चुना';
 
   @override
-  String get trackAlone => 'अपने आप गिने जाते हैं';
+  String get trackAlone => 'अपने आप';
 
   @override
   String get trackReminders => 'रिमाइंडर';
@@ -4468,15 +4405,15 @@ class AppWordsHi extends AppWords {
 
   @override
   String trackReports(int n) {
-    return '$n रिपोर्ट में माप हैं';
+    return '$n जोड़ी गईं';
   }
 
   @override
-  String get trackTwice => 'जब दो एक ही चीज़ गिनें';
+  String get trackTwice => 'अगर दो एक ही चीज़ गिनें';
 
   @override
-  String trackFirst(String name) {
-    return 'पहले $name। कभी जोड़ा नहीं जाता।';
+  String trackFirst(String first, String second) {
+    return 'पहले $first, फिर $second';
   }
 
   @override
@@ -4507,9 +4444,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String trackDone(String day) {
-    return '$day पूरा';
-  }
+  String get trackDone => 'हो गया';
 
   @override
   String trackDaysLate(int n) {
@@ -4544,15 +4479,6 @@ class AppWordsHi extends AppWords {
   String get trackOneChange => 'अगले हफ़्ते एक बदलाव';
 
   @override
-  String get trackBetter => 'बेहतर';
-
-  @override
-  String get trackSlipped => 'पीछे रहा';
-
-  @override
-  String get trackDoneToday => 'आज पूरा हुआ';
-
-  @override
   String get trackDoses => 'खुराकें';
 
   @override
@@ -4560,11 +4486,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get trackTalk => 'इस पर बात करें';
-
-  @override
-  String trackWas(String value) {
-    return 'पहले $value';
-  }
 
   @override
   String trackLastOn(String day) {
@@ -4675,6 +4596,119 @@ class AppWordsHi extends AppWords {
   String trackAim(String aim) {
     return 'लक्ष्य $aim';
   }
+
+  @override
+  String trackLooks(int n, int all) {
+    return '$all में से $n विषयों पर ध्यान दें';
+  }
+
+  @override
+  String get trackToLookAt => 'पर ध्यान दें';
+
+  @override
+  String get trackNoLook => 'ध्यान देने को कुछ नहीं';
+
+  @override
+  String get trackDoctorPage => 'डॉक्टर के लिए एक पन्ना';
+
+  @override
+  String get trackRecords => 'रिकॉर्ड';
+
+  @override
+  String trackLateCheck(String name) {
+    return '$name में देरी';
+  }
+
+  @override
+  String get trackLastNight => 'कल रात';
+
+  @override
+  String trackFrom(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'watch': 'आपकी घड़ी से',
+      'phone': 'इस फ़ोन से',
+      'meter': 'आपके शुगर मीटर से',
+      'scale': 'आपकी वज़न मशीन से',
+      'cuff': 'आपकी बीपी मशीन से',
+      'lab': 'लैब रिपोर्ट से',
+      'clinic': 'डॉक्टर के यहाँ से',
+      'person': 'आपने लिखा',
+      'other': '$source',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackInWords => 'शब्दों में';
+
+  @override
+  String trackInside(int n, int all) {
+    return '$all में से $n लक्ष्य के अंदर';
+  }
+
+  @override
+  String get trackWrong => 'गलत माप हटाने के लिए उसे दबाएँ';
+
+  @override
+  String trackRemoveAsk(String value) {
+    return '$value हटाएँ?';
+  }
+
+  @override
+  String get trackRemove => 'हटाएँ';
+
+  @override
+  String get trackRemoved => 'माप हटा दी गई';
+
+  @override
+  String get trackYourGoal => 'आपका लक्ष्य';
+
+  @override
+  String get trackSetGoal => 'लक्ष्य तय करें';
+
+  @override
+  String get trackChangeGoal => 'लक्ष्य बदलें';
+
+  @override
+  String get trackRemoveGoal => 'लक्ष्य हटाएँ';
+
+  @override
+  String get trackGoalRemoved => 'लक्ष्य हटा दिया गया';
+
+  @override
+  String trackDaysAWeek(int n) {
+    return 'हफ़्ते में $n दिन';
+  }
+
+  @override
+  String get trackEveryMorning => 'हर सुबह';
+
+  @override
+  String trackAdded(String name) {
+    return '$name जोड़ दिया';
+  }
+
+  @override
+  String get trackRemind => 'याद दिलाएँ';
+
+  @override
+  String trackRemindAt(String time) {
+    return '$time का रिमाइंडर लगा';
+  }
+
+  @override
+  String get trackBookTest => 'खून की जाँच बुक करें';
+
+  @override
+  String trackMonthsLate(int n) {
+    return '$n महीने की देरी';
+  }
+
+  @override
+  String get trackSame => 'उतना ही';
+
+  @override
+  String get trackADay => 'रोज़';
 
   @override
   String medicineUnit(String unit, num n) {
@@ -5536,7 +5570,7 @@ class AppWordsHi extends AppWords {
   String get notMeasured => 'मापा नहीं';
 
   @override
-  String get notTested => 'जाँच नहीं हुई';
+  String get notTested => 'कभी नहीं हुई';
 
   @override
   String get notAnswered => 'जवाब नहीं दिया';
@@ -5661,4 +5695,51 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'कदम', 'glasses': 'गिलास', 'other': '$unit'});
     return '$_temp0';
   }
+
+  @override
+  String targetOfDoctor(String name, String aim) {
+    return '$name का लक्ष्य, $aim';
+  }
+
+  @override
+  String targetGoal(String aim) {
+    return 'आपका लक्ष्य $aim';
+  }
+
+  @override
+  String targetOfLab(String aim) {
+    return 'लैब की सीमा, $aim';
+  }
+
+  @override
+  String targetOwn(String aim) {
+    return 'आपका लक्ष्य, $aim';
+  }
+
+  @override
+  String get adultsTitle => 'आपकी सेहत';
+
+  @override
+  String get adultsWhen => 'आपका जन्म कब हुआ?';
+
+  @override
+  String get adultsBorn => 'जन्म की तारीख';
+
+  @override
+  String get adultsChoose => 'तारीख चुनें';
+
+  @override
+  String get adultsOnPhone => 'आपकी माप सिर्फ़ इस फ़ोन पर हैं। फ़ोन खो गया तो वे भी चली जाएँगी।';
+
+  @override
+  String get adultsOnly => 'सेहत पर नज़र सिर्फ़ बड़ों के लिए है';
+
+  @override
+  String get adultsStay => 'आपके रिकॉर्ड और दवाएँ यहीं रहेंगी।';
+
+  @override
+  String get adultsRecords => 'रिकॉर्ड';
+
+  @override
+  String get adultsMedicines => 'दवाएँ';
 }

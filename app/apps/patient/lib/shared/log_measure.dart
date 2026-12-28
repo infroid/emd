@@ -170,7 +170,7 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
           last == null ? context.neverOf(_m) : context.words.logLast(context.fullOf(_m, last)),
           obj: measureObj(_m),
           fill: context.ringOf(state),
-          tone: state.off ? RingPart.watch : RingPart.done,
+          tone: context.toneOf(state),
         ),
       ],
       columns: 1,
@@ -178,10 +178,10 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
     );
   }
 
-  /// A total of the day takes the place of today's, whoever counted it. The two are never added up.
+  /// A total of the day or a night takes the place of today's, whoever counted it. The two are never added up.
   String? _replaced(MeasureNow state, DateTime now) {
     final last = state.last;
-    return _m.shape == Shape.dayTotal && last != null && last.at.indiaDay == now.indiaDay
+    return _m.onceADay && last != null && last.at.indiaDay == now.indiaDay
         ? context.words.logReplaces(context.valueOf(_m, last))
         : null;
   }
@@ -194,17 +194,18 @@ class _LogSheetState extends ConsumerState<_LogSheet> {
       Shape.dayTotal => (w.logToday(context.unitOf(_m)), ''),
       _ => (_m.id == 'hr' ? w.logAtRest(context.unitOf(_m)) : w.logReading(context.unitOf(_m)), ''),
     };
-    Widget field(String name, TextEditingController text, LogFault? fault, {FocusNode? focus}) => EmdField(
-      name,
-      controller: text,
-      focusNode: focus,
-      keyboard: TextInputType.numberWithOptions(decimal: _m.decimals > 0),
-      help: help,
-      error: _tried && fault != null ? w.logFault(fault.name) : null,
-      onChanged: (_) => setState(() {}),
-      onDone: (_) => save(),
-    );
-    final first = field(names.$1, _first, entry.firstFault, focus: _start);
+    Widget field(String name, TextEditingController text, LogFault? fault, {FocusNode? focus, String? help}) =>
+        EmdField(
+          name,
+          controller: text,
+          focusNode: focus,
+          keyboard: TextInputType.numberWithOptions(decimal: _m.decimals > 0),
+          help: help,
+          error: _tried && fault != null ? w.logFault(fault.name) : null,
+          onChanged: (_) => setState(() {}),
+          onDone: (_) => save(),
+        );
+    final first = field(names.$1, _first, entry.firstFault, focus: _start, help: help);
     if (!_two) return first;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
