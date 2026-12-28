@@ -120,12 +120,13 @@ One object, one meaning. `Avatar name` finds the face or the place by itself (`D
 | Meaning | Object |
 |---|---|
 | Your records · a paper or report · file to keep · share or send | `records` · `report` · `pdf` · `share` |
+| Backed up · add a paper | `upload` · `camera` |
 | Tests · scans · visits and notes · hospital stay · vaccines · readings | `lab` · `xray` · `stethoscope` · `bed` · `vial` · `heartmonitor` |
 | The body, conditions · medicines in general · one medicine | `mannequin`, or the organ or reading it is about · `pillbottle` · its own form (`DB.medObj`) |
 | Heart rate · blood pressure · glucose · weight · steps · temperature | `heart` · `cuff` · `glucose` · `scale` · `shoe` · `thermometer` |
 | Hospital or clinic · pharmacy · home · place | `hospital` · `shop` · `home` · `pin` |
 | Date or visit · time, how long · times of day | `calendar` · `clock` · `sunrise` `sun` `sunset` `moon` |
-| Protected, checked · closed, open · who may see it, a consent · who saw it | `shield` · `lock` `unlock` · `key` · `eye` |
+| Protected, checked · closed, open · who may see it, a consent · who saw it | `shield` · `lock` `unlock` · `key` · `seen` (`eye` is the body part) |
 | You · Medical ID, your details · ABHA · insurance | `user` or your face · `idcard` · `abha` · `insurance` |
 | Proof of who you are | `fingerprint` (Aadhaar) · `mobile` · `licence` · `pan` |
 | Bill or claim · money, refund · card · bank | `receipt` · `cash` · `card` · `bank` |
