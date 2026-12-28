@@ -25,8 +25,8 @@ Add `?s=rx` for one screen, `?t=dark` for dark, `?still` to switch motion off.
 7. **Every press answers within a tenth of a second,** and everything that worked says so. See the table below.
 8. **Space, not lines.** 20 at the sides, 16 inside a group, 28 between groups. No hairlines between rows.
    The only outline is the edge of a field, because it has to be found.
-9. **Never by colour alone.** Chosen has a tick or a filled icon, a warning has a word and a sign.
-10. **It works for everyone.** Text 4.5:1 or better, field edges and signs 3:1, targets 44 px, a 3 px ring on what has
+9. **Never by colour alone.** Chosen also has a tick, a filled icon or another ground, a warning has a word.
+10. **It works for everyone.** Text 4.5:1 or better, field edges and signs 3:1, targets 44 px (seven days in a row may be 36 wide), a 3 px ring on what has
     the keyboard, never hidden under a bar. Less motion, less transparency and more contrast are followed when the
     phone asks for them.
 
@@ -57,7 +57,9 @@ Contrast is measured, light / dark. Every value is in `app/tokens.css`, and no o
 |---|---|---|
 | Rest | filled, grey or a word | `.btn`, `.key`, `.pill` |
 | Pressed | shrinks to 97% and gets darker, in 90 ms. A row turns grey | everything you press |
-| Chosen | filled, with a tick or a filled icon | `Pills`, `MSeg`, tab bar, `.tick` |
+| Chosen | filled with a tick (`Pills`, `.tick`), or a raised or tinted ground and bolder words (`MSeg`, tab bar) | everything you choose from |
+| Pulled | a sheet follows the finger on its handle and closes. A tap on the handle, on the page behind, or Escape does the same | `BottomSheet` |
+| More below | the text fades out above the buttons, under a thin line | long sheets |
 | Not yet | half as strong as a grey button that works, and the words say what is missing: "Pick a doctor first" | `:disabled` |
 | Acts at once | the name of the row is blue. A row that opens something has an arrow instead | `.row` |
 | Waiting | a ring that turns, or grey bars in the shape of what comes. After 2.4 seconds it says that it is slow | `StateLoading`, `.spin` |
