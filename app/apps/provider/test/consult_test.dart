@@ -24,7 +24,7 @@ void main() {
     await tester.drag(find.text('Strength'), const Offset(0, -200));
     await phone.wait();
     await phone.press('Morning');
-    await tester.drag(find.text('Morning'), const Offset(0, -300));
+    await tester.drag(find.text('Morning').last, const Offset(0, -300));
     await phone.wait();
     await tester.tap(find.byType(EmdSwitch));
     await phone.press('Add medicine');

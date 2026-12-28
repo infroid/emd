@@ -7,7 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// count, nor do the words other people wrote in a chat.
 class LookCount {
   LookCount.of(WidgetTester tester) : _screen = Offset.zero & tester.view.physicalSize / tester.view.devicePixelRatio {
-    _visit(tester.element(find.byType(EmdPage).last), null, inHead: false);
+    final page = find.byType(EmdPage).last, foot = find.descendant(of: page, matching: find.byType(EmdFoot));
+    _fold = foot.evaluate().isEmpty ? _screen.bottom : tester.getRect(foot.first).top;
+    _visit(tester.element(page), null, inHead: false);
   }
 
   static const mostRaised = 6,
@@ -18,6 +20,10 @@ class LookCount {
       longestSentence = 14;
 
   final Rect _screen;
+
+  /// Where the buttons at the bottom begin: words of the page below it are only read after scrolling.
+  late final double _fold;
+  bool _inFoot = false;
   final words = <String>[];
 
   /// Groups count once: the element of the group, or the part itself.
@@ -48,7 +54,7 @@ class LookCount {
     if (e is RenderObjectElement && _seen(e.renderObject)) {
       switch (e.renderObject) {
         // the letters under the beads are the days of the week and no words
-        case final RenderParagraph text when own?.widget is! EmdBeads:
+        case final RenderParagraph text when own?.widget is! EmdBeads && (_inFoot || _topOf(text) < _fold):
           _read(text.text.toPlainText(includePlaceholders: false));
         case final RenderRelief relief when !head:
           if (relief.isUp && !_isWell(own?.widget)) raised.add(own ?? e);
@@ -61,7 +67,10 @@ class LookCount {
     }
     // a face or a leaf is not a part to press
     if (w is EmdAvatar || w is EmdLeaf || w is EmdTick) return;
+    final foot = _inFoot;
+    _inFoot = foot || w is EmdFoot;
     e.visitChildren((child) => _visit(child, own, inHead: head));
+    _inFoot = foot;
   }
 
   static bool _isGroup(Widget w) =>
@@ -108,6 +117,8 @@ class LookCount {
     words.addAll(count(text));
     long.addAll(text.split(RegExp(r'[.?!।]\s|\n')).where((s) => count(s).length > longestSentence));
   }
+
+  static double _topOf(RenderBox r) => r.localToGlobal(Offset.zero).dy;
 
   bool _seen(RenderObject? r) {
     if (r is! RenderBox || !r.attached || !r.hasSize || r.size.isEmpty) return false;

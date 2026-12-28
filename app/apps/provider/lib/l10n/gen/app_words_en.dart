@@ -1637,11 +1637,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String twoWith(String first, String last) {
-    return '$first and $last';
-  }
-
-  @override
   String forDays(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
     return '$_temp0';

@@ -1295,17 +1295,6 @@
       }
     }
   },
-  "twoWith": "{first} and {last}",
-  "@twoWith": {
-    "placeholders": {
-      "first": {
-        "type": "String"
-      },
-      "last": {
-        "type": "String"
-      }
-    }
-  },
   "forDays": "{n, plural, =1{1 day} other{{n} days}}",
   "@forDays": {
     "placeholders": {

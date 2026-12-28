@@ -34,14 +34,10 @@ extension PrescriptionWords on BuildContext {
           if (m.unit != null) words.prescribedUnit(m.unit!.name, m.amount!),
         ].join(' ');
 
-  /// "Morning and night". Empty when it has no fixed times.
-  String timesOf(PrescribedMedicine m) {
-    final all = [
-      for (final (i, p) in m.parts.indexed) i == 0 ? words.dayPart(p.name) : words.dayPart(p.name).toLowerCase(),
-    ];
-    if (all.length < 2) return all.join();
-    return words.twoWith(all.sublist(0, all.length - 1).join(', '), all.last);
-  }
+  /// "Morning, night". Empty when it has no fixed times.
+  String timesOf(PrescribedMedicine m) =>
+      [for (final (i, p) in m.parts.indexed) i == 0 ? words.dayPart(p.name) : words.dayPart(p.name).toLowerCase()]
+          .join(', ');
 
   String? foodOf(PrescribedMedicine m) => m.food == null ? null : words.prescribedFood(m.food!.name);
 

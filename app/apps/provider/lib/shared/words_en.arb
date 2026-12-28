@@ -21,8 +21,6 @@
   "@prescribedFood": { "placeholders": { "food": { "type": "String" } } },
   "dayPart": "{part, select, morning{Morning} midday{Midday} evening{Evening} night{Night} other{{part}}}",
   "@dayPart": { "placeholders": { "part": { "type": "String" } } },
-  "twoWith": "{first} and {last}",
-  "@twoWith": { "placeholders": { "first": { "type": "String" }, "last": { "type": "String" } } },
   "forDays": "{n, plural, =1{1 day} other{{n} days}}",
   "@forDays": { "placeholders": { "n": { "type": "int" } } },
   "goesOn": "Ongoing",

@@ -2645,12 +2645,6 @@ abstract class AppWords {
   /// **'{part, select, morning{Morning} midday{Midday} evening{Evening} night{Night} other{{part}}}'**
   String dayPart(String part);
 
-  /// No description provided for @twoWith.
-  ///
-  /// In en, this message translates to:
-  /// **'{first} and {last}'**
-  String twoWith(String first, String last);
-
   /// No description provided for @forDays.
   ///
   /// In en, this message translates to:

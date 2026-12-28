@@ -1589,11 +1589,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String twoWith(String first, String last) {
-    return '$first और $last';
-  }
-
-  @override
   String forDays(int n) {
     return '$n दिन';
   }
