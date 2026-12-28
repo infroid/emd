@@ -619,7 +619,7 @@ function ScreenPxConsent({ nav }) {
         <SectionLabel>{tr('Only if you agree', 'केवल आपकी सहमति से')}</SectionLabel>
         <Slab>
           {use('care', 'bell', tr('Reminders', 'याद दिलाना'), tr('Check-ins and follow-up', 'हाल-चाल और अगली विज़िट'))}
-          {use('improve', 'report', tr('Improve EMD', 'EMD को बेहतर बनाना'), tr('With my anonymised data', 'मेरे डेटा से, नाम हटाकर'))}
+          {use('improve', 'report', tr('Improve EMD', 'EMD को बेहतर बनाना'), tr('With your anonymised data', 'मेरे डेटा से, नाम हटाकर'))}
         </Slab>
       </div>
       {open && <PxGrantSheet g={open} nav={nav} onClose={() => setOpen(null)} />}
