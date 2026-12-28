@@ -358,6 +358,720 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get pharmacyTitle => 'दवा की दुकान';
+
+  @override
+  String get pharmacyOrders => 'आपके ऑर्डर';
+
+  @override
+  String get pharmacyNoMedicines => 'अभी कोई दवा नहीं';
+
+  @override
+  String get pharmacyAddMedicine => 'दवा जोड़ें';
+
+  @override
+  String get pharmacyNoneLeft => 'खत्म हो गई';
+
+  @override
+  String pharmacyLeft(String amount) {
+    return '$amount बची';
+  }
+
+  @override
+  String pharmacyDaysLeft(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दिन की बची', one: '1 दिन की बची');
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacyRunsOutFirst(String medicine, String left) {
+    return '$medicine सबसे पहले खत्म होगी, $left';
+  }
+
+  @override
+  String get pharmacyNext => 'इसके बाद खत्म होंगी';
+
+  @override
+  String get pharmacyAll => 'सभी';
+
+  @override
+  String get pharmacySayAll => 'सभी दवाएँ';
+
+  @override
+  String pharmacySayRefill(String medicine, String left) {
+    return '$medicine, $left. फिर से मँगाएँ';
+  }
+
+  @override
+  String pharmacyOrderDue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दवाएँ मँगाएँ', one: '1 दवा मँगाएँ');
+    return '$_temp0';
+  }
+
+  @override
+  String get pharmacyChoose => 'दवाएँ चुनें';
+
+  @override
+  String get pharmacyUpload => 'अपलोड';
+
+  @override
+  String get pharmacySayUpload => 'पर्चा अपलोड करें';
+
+  @override
+  String get pharmacySearch => 'खोजें';
+
+  @override
+  String get pharmacySaySearch => 'सभी दवाओं में खोजें';
+
+  @override
+  String get pharmacyNear => 'आपके पास';
+
+  @override
+  String get pharmacySayNear => 'आपके पास की दवा की दुकानें';
+
+  @override
+  String get pharmacyChecked => 'फ़ार्मासिस्ट जाँचते हैं';
+
+  @override
+  String get pharmacyCheckedWhy =>
+      'आपके पर्चे ऑर्डर के साथ जाते हैं। भेजने से पहले रजिस्टर्ड फ़ार्मासिस्ट उन्हें जाँचते हैं। लाइसेंस वाली दुकानें ही बेचती हैं।';
+
+  @override
+  String get pharmacyFromHome => 'आपके घर से दूरी';
+
+  @override
+  String get pharmacyFromHere => 'आप जहाँ हैं वहाँ से दूरी';
+
+  @override
+  String get pharmacyUseHere => 'मेरी जगह से देखें';
+
+  @override
+  String get pharmacyLocationOff => 'इस ऐप के लिए लोकेशन बंद है';
+
+  @override
+  String get pharmacyOpenMap => 'नक्शा खोलें';
+
+  @override
+  String get pharmacyOnMap => 'दवा की दुकान';
+
+  @override
+  String get pharmacyNoPlace => 'कहाँ के पास देखें?';
+
+  @override
+  String get pharmacyNoPlaceWhy => 'आपके घर का पता अभी हमारे पास नहीं है।';
+
+  @override
+  String get pharmacyNoneNear => 'आपके पास कोई दुकान नहीं मिली';
+
+  @override
+  String pharmacyKm(String km) {
+    return '$km किमी';
+  }
+
+  @override
+  String get pharmacyRefills => 'आपकी दवाएँ';
+
+  @override
+  String pharmacyStep(int n) {
+    return '3 में से चरण $n';
+  }
+
+  @override
+  String pharmacyPackOf(int n) {
+    return '$n का पैक';
+  }
+
+  @override
+  String get pharmacySayNeedsRx => 'पर्चा चाहिए';
+
+  @override
+  String get pharmacyAlreadyComing => 'पहले से आ रही है';
+
+  @override
+  String get pharmacySignRx => 'पर्चा साथ जाता है';
+
+  @override
+  String get pharmacySignPack => 'हर दवा का एक पैक';
+
+  @override
+  String get pharmacySignCheck => 'फ़ार्मासिस्ट जाँचते हैं';
+
+  @override
+  String get pharmacyNotDue => 'अभी ज़रूरी नहीं';
+
+  @override
+  String get pharmacyDone => 'हो गया';
+
+  @override
+  String get pharmacyWhichRx => 'किनके लिए पर्चा चाहिए';
+
+  @override
+  String pharmacyOnFile(String names) {
+    return '$names। जो पर्चा हमारे पास है वही ऑर्डर के साथ जाएगा।';
+  }
+
+  @override
+  String pharmacyChooseShop(String amount) {
+    return 'दुकान चुनें, $amount';
+  }
+
+  @override
+  String get pharmacyPickFirst => 'पहले दवा चुनें';
+
+  @override
+  String get pharmacyNothingToOrder => 'मँगाने को कुछ नहीं';
+
+  @override
+  String get pharmacyNothingToOrderWhy => 'जो दवाएँ आप अभी लेते हैं वे यहाँ दिखेंगी।';
+
+  @override
+  String pharmacyNotHere(String medicine) {
+    return '$medicine यहाँ से नहीं मँगा सकते';
+  }
+
+  @override
+  String get pharmacyPaper => 'पर्चा जोड़ें';
+
+  @override
+  String pharmacyPaperFor(String names) {
+    return '$names के लिए';
+  }
+
+  @override
+  String get pharmacyPaperAdded => 'पर्चा जुड़ गया';
+
+  @override
+  String get pharmacyPaperFirst => 'पहले पर्चा जोड़ें';
+
+  @override
+  String get pharmacyPaperWho => 'यह सिर्फ़ उसी दुकान को जाएगा जहाँ से आप मँगाएँगे।';
+
+  @override
+  String get pharmacyTakePhoto => 'फ़ोटो लें';
+
+  @override
+  String get pharmacyPicture => 'तस्वीर';
+
+  @override
+  String get pharmacyFile => 'फ़ाइल';
+
+  @override
+  String get pharmacyCameraOff => 'इस ऐप के लिए कैमरा बंद है';
+
+  @override
+  String get pharmacyUploading => 'पर्चा भेजा जा रहा है';
+
+  @override
+  String get pharmacyFileBig => 'यह फ़ाइल 10 MB से बड़ी है';
+
+  @override
+  String get pharmacyFileKind => 'फ़ोटो या PDF चुनें';
+
+  @override
+  String get pharmacyGenerics => 'सस्ती जेनेरिक दवाएँ';
+
+  @override
+  String get pharmacyGenericsNote => 'मंज़ूरी के रिकॉर्ड के बिना कोई दवा नहीं बदलती।';
+
+  @override
+  String pharmacyGenericFor(String medicine, String amount) {
+    return '$medicine के लिए, $amount';
+  }
+
+  @override
+  String pharmacyBiosimilarFor(String medicine, String amount) {
+    return '$medicine की बायोसिमिलर, $amount';
+  }
+
+  @override
+  String pharmacyBackTo(String medicine) {
+    return 'वापस $medicine';
+  }
+
+  @override
+  String get pharmacyAsPrescribed => 'जैसा पर्चे में है';
+
+  @override
+  String pharmacySwitched(String medicine) {
+    return 'अगली बार $medicine आएगी';
+  }
+
+  @override
+  String get pharmacyNoGenerics => 'कोई सस्ती दवा नहीं मिली';
+
+  @override
+  String get pharmacyHowSwitch => 'दवा कैसे बदलती है';
+
+  @override
+  String get pharmacyHowSame => 'जेनेरिक में वही दवा, वही ताकत और वही रूप होना चाहिए, कम दाम में।';
+
+  @override
+  String get pharmacyHowRecord => 'हम सिर्फ़ मंज़ूरी के रिकॉर्ड पर बदलते हैं: किसने, नंबर, तारीख और स्रोत।';
+
+  @override
+  String get pharmacyHowCheck => 'भेजने से पहले फ़ार्मासिस्ट हर बदलाव जाँचते हैं।';
+
+  @override
+  String get pharmacyHowDoctor => 'आपके डॉक्टर को बताया जाता है, और पर्चों के इतिहास में दिखता है।';
+
+  @override
+  String get pharmacyWhich => 'कौन सी दुकान?';
+
+  @override
+  String get pharmacyHowGet => 'दवा कैसे मिलेगी';
+
+  @override
+  String get pharmacyBring => 'घर पहुँचाएँ';
+
+  @override
+  String get pharmacyCollect => 'मैं ले लूँगा';
+
+  @override
+  String get pharmacyFastest => 'सबसे जल्दी';
+
+  @override
+  String get pharmacyNearest => 'सबसे पास';
+
+  @override
+  String get pharmacyLowest => 'सबसे कम दाम';
+
+  @override
+  String get pharmacySoldOut => 'सब स्टॉक में नहीं';
+
+  @override
+  String get pharmacyAway => 'दूर';
+
+  @override
+  String get pharmacyReadyIn => 'लगभग इतने में तैयार';
+
+  @override
+  String get pharmacyRated => 'रेटिंग';
+
+  @override
+  String get pharmacyInStock => 'स्टॉक में';
+
+  @override
+  String pharmacyAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n मिनट पहले',
+      one: '1 मिनट पहले',
+      zero: 'अभी देखा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pharmacyOnline => 'ऑनलाइन';
+
+  @override
+  String get pharmacyDeliveryOnly => 'सिर्फ़ डिलीवरी';
+
+  @override
+  String get pharmacyAlwaysOpen => 'दिन रात खुली';
+
+  @override
+  String pharmacyToPayment(String amount) {
+    return 'भुगतान करें, $amount';
+  }
+
+  @override
+  String get pharmacyNoShop => 'अभी किसी दुकान में ये नहीं हैं';
+
+  @override
+  String get pharmacyNoShopWhy => 'कम दवाएँ चुनें, या बाद में फिर देखें।';
+
+  @override
+  String get pharmacyNoCollect => 'इन्हें खुद ले जाने के लिए कोई दुकान नहीं';
+
+  @override
+  String get pharmacyNotForSale => 'इनमें से एक नहीं मँगा सकते';
+
+  @override
+  String get pharmacyChangeList => 'सूची बदलें';
+
+  @override
+  String get pharmacyChooseAnother => 'दुकान चुनें';
+
+  @override
+  String get pharmacyPayment => 'भुगतान';
+
+  @override
+  String pharmacyToShop(String pharmacy) {
+    return '$pharmacy को';
+  }
+
+  @override
+  String pharmacyFee(String amount) {
+    return '$amount डिलीवरी';
+  }
+
+  @override
+  String get pharmacyFreeDelivery => 'मुफ़्त डिलीवरी';
+
+  @override
+  String pharmacyInsuranceOff(String amount) {
+    return 'बीमा से $amount कम';
+  }
+
+  @override
+  String get pharmacyCollectCode => 'अपना कोड दिखाकर लें';
+
+  @override
+  String pharmacyPlace(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'home': 'घर', 'office': 'दफ़्तर', 'other': 'दूसरी जगह'});
+    return '$_temp0';
+  }
+
+  @override
+  String get pharmacyNoAddress => 'अभी कोई पता नहीं';
+
+  @override
+  String get pharmacyNoAddressWhy => 'अपने खाते में जोड़ें';
+
+  @override
+  String pharmacySoon(String day, String time) {
+    return '$day, लगभग $time में';
+  }
+
+  @override
+  String pharmacyWindow(String day, String from, String to) {
+    return '$day, $from से $to';
+  }
+
+  @override
+  String pharmacyMedicines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दवाएँ', one: '1 दवा');
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacySayPayWay(String way) {
+    return '$way। भुगतान का तरीका बदलें';
+  }
+
+  @override
+  String get pharmacyBill => 'बिल';
+
+  @override
+  String get pharmacyBillMedicines => 'दवाएँ';
+
+  @override
+  String get pharmacyBillDelivery => 'डिलीवरी';
+
+  @override
+  String get pharmacyFree => 'मुफ़्त';
+
+  @override
+  String pharmacyBillBenefit(String insurer, int share) {
+    return '$insurer की छूट, $share%';
+  }
+
+  @override
+  String get pharmacyBillTotal => 'कुल';
+
+  @override
+  String get pharmacyMrp => 'कोई दाम MRP से ऊपर नहीं। सारे टैक्स शामिल हैं।';
+
+  @override
+  String pharmacyGenericsSave(String amount) {
+    return 'जेनेरिक से $amount की बचत। भेजने से पहले फ़ार्मासिस्ट हर बदलाव जाँचते हैं।';
+  }
+
+  @override
+  String get pharmacySeller => 'कौन बेच रहा है';
+
+  @override
+  String get pharmacySoldBy => 'बेचने और भेजने वाले';
+
+  @override
+  String get pharmacyLicence => 'दवा का लाइसेंस';
+
+  @override
+  String get pharmacyLicenceMissing => 'नंबर दुकान से आना बाकी है';
+
+  @override
+  String get pharmacyPharmacist => 'फ़ार्मासिस्ट';
+
+  @override
+  String get pharmacyPharmacistMissing => 'नाम और रजिस्ट्रेशन आना बाकी है';
+
+  @override
+  String get pharmacySellerNote => 'भेजने से पहले फ़ार्मासिस्ट ऑर्डर जाँचते हैं। Schedule X या NDPS दवाएँ नहीं मिलतीं।';
+
+  @override
+  String pharmacySees(String pharmacy, String day) {
+    return '$pharmacy आपका पर्चा $day तक देख सकती है।';
+  }
+
+  @override
+  String pharmacyPay(String amount) {
+    return '$amount दें';
+  }
+
+  @override
+  String pharmacyPayCash(String amount) {
+    return 'मँगाएँ, डिलीवरी पर $amount दें';
+  }
+
+  @override
+  String pharmacyTryAgain(String amount) {
+    return 'फिर कोशिश करें, $amount';
+  }
+
+  @override
+  String get pharmacyDeliverTo => 'कहाँ पहुँचाएँ';
+
+  @override
+  String get pharmacyWhen => 'कब पहुँचाएँ?';
+
+  @override
+  String get pharmacyChange => 'बदलें';
+
+  @override
+  String get pharmacyGeneric => 'जेनेरिक';
+
+  @override
+  String get pharmacyPlacing => 'ऑर्डर भेजा जा रहा है';
+
+  @override
+  String get pharmacyOneMoment => 'एक पल';
+
+  @override
+  String get pharmacyNotOrdered => 'कुछ नहीं मँगाया गया';
+
+  @override
+  String pharmacyRefused(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'quote_expired': 'दाम पुराने हो गए थे। नया कुल देखें, फिर भुगतान करें।',
+      'slot_gone': 'वह समय निकल गया। दूसरा चुनें।',
+      'out_of_stock': 'वहाँ एक दवा अभी खत्म हो गई। दूसरी दुकान चुनें।',
+      'address_not_served': 'वे वहाँ डिलीवरी नहीं करते। दूसरा पता चुनें।',
+      'prescription_needed': 'एक पर्चा बाकी है। उसे अपनी दवाओं में जोड़ें।',
+      'method_not_offered': 'यहाँ उस तरह भुगतान नहीं होता। दूसरा तरीका चुनें।',
+      'order_expired': 'बहुत देर हो गई। नया कुल देखें, फिर भुगतान करें।',
+      'other': 'अपना ऑर्डर देखें, फिर कोशिश करें।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get pharmacyNoAnswer => 'अभी जवाब नहीं आया';
+
+  @override
+  String get pharmacyNoAnswerWhy => 'ऑर्डर पहुँचा या नहीं, अभी पता नहीं। फिर देखें, वह एक ही बार जाता है।';
+
+  @override
+  String get pharmacyOfflineWhy => 'इंटरनेट आने पर फिर कोशिश करें। वही ऑर्डर एक ही बार जाता है।';
+
+  @override
+  String get pharmacyCheckAgain => 'फिर देखें';
+
+  @override
+  String get pharmacyPlaced => 'ऑर्डर हो गया';
+
+  @override
+  String pharmacyIsChecking(String pharmacy) {
+    return '$pharmacy आपका पर्चा जाँच रही है।';
+  }
+
+  @override
+  String pharmacyIsPacking(String pharmacy) {
+    return '$pharmacy पैक कर रही है।';
+  }
+
+  @override
+  String pharmacyComesTo(String when, String place) {
+    return '$when, $place।';
+  }
+
+  @override
+  String get pharmacyWeTell => 'तैयार होने पर हम बताएँगे।';
+
+  @override
+  String get pharmacyPaid => 'भुगतान हुआ';
+
+  @override
+  String get pharmacyDueAtDoor => 'डिलीवरी पर देना है';
+
+  @override
+  String pharmacyCountMedicines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'दवाएँ', one: 'दवा');
+    return '$_temp0';
+  }
+
+  @override
+  String get pharmacyNumberIs => 'ऑर्डर';
+
+  @override
+  String get pharmacyTrack => 'ऑर्डर कहाँ है';
+
+  @override
+  String get pharmacyGoHome => 'होम पर जाएँ';
+
+  @override
+  String pharmacyState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'awaitingPayment': 'भुगतान बाकी',
+      'checkingPrescription': 'पर्चा जाँचा जा रहा है',
+      'packing': 'ऑर्डर पैक हो रहा है',
+      'outForDelivery': 'रास्ते में',
+      'readyToCollect': 'ले जाने को तैयार',
+      'delivered': 'पहुँच गया',
+      'collected': 'ले लिया',
+      'cancelled': 'रद्द',
+      'other': '$state',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacyExpected(String time) {
+    return 'लगभग $time तक';
+  }
+
+  @override
+  String pharmacyReadyAround(String time) {
+    return 'लगभग $time तक तैयार';
+  }
+
+  @override
+  String pharmacyPlannedFor(String when) {
+    return '$when के लिए तय';
+  }
+
+  @override
+  String get pharmacyAtCounter => 'काउंटर पर आपके लिए रखा है';
+
+  @override
+  String get pharmacyNotPaid => 'भुगतान के बाद ही दुकान को मिलेगा।';
+
+  @override
+  String pharmacyCancelReason(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'notPaid': 'समय पर भुगतान नहीं हुआ। कुछ नहीं मँगाया गया।',
+      'prescriptionRefused': 'फ़ार्मासिस्ट आपका पर्चा नहीं मान सके।',
+      'outOfStock': 'दुकान में एक दवा खत्म हो गई।',
+      'other': 'दुकान इसे नहीं भेज सकी।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacySentBack(String amount) {
+    return '$amount आपको लौटा दिए गए।';
+  }
+
+  @override
+  String get pharmacyEstimatedTime => 'अनुमानित समय';
+
+  @override
+  String get pharmacyLater => 'उम्मीद से देर';
+
+  @override
+  String get pharmacyEstimate => 'यह एक अनुमान है';
+
+  @override
+  String get pharmacySayPath => 'आपका ऑर्डर कहाँ तक पहुँचा';
+
+  @override
+  String pharmacyStation(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'placed': 'ऑर्डर हुआ',
+      'prescriptionChecked': 'पर्चा जाँचा गया',
+      'packed': 'पैक हुआ',
+      'outForDelivery': 'डिलीवरी के लिए निकला',
+      'delivered': 'पहुँच गया',
+      'readyToCollect': 'ले जाने को तैयार',
+      'collected': 'ले लिया',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacyStationNow(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'placed': 'भुगतान बाकी',
+      'prescriptionChecked': 'पर्चा जाँचा जा रहा है',
+      'packed': 'पैक हो रहा है',
+      'outForDelivery': 'रास्ते में',
+      'readyToCollect': 'ले जाने को तैयार',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacyAbout(String time) {
+    return 'लगभग $time';
+  }
+
+  @override
+  String get pharmacyYou => 'आप';
+
+  @override
+  String pharmacyVehicle(String vehicle) {
+    String _temp0 = intl.Intl.selectLogic(vehicle, {
+      'motorbike': 'मोटरसाइकिल',
+      'bicycle': 'साइकिल',
+      'car': 'कार',
+      'other': '$vehicle',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacyCall(String name) {
+    return '$name को कॉल करें';
+  }
+
+  @override
+  String get pharmacyCode => 'आपका कोड';
+
+  @override
+  String get pharmacyCodeDoor => 'दरवाज़े पर बताएँ';
+
+  @override
+  String get pharmacyCodeCounter => 'काउंटर पर दिखाएँ';
+
+  @override
+  String get pharmacyEveryStep => 'हर चरण';
+
+  @override
+  String get pharmacyHelp => 'मदद लें';
+
+  @override
+  String get pharmacyInvoice => 'बिल पाएँ';
+
+  @override
+  String get pharmacyInvoiceLater => 'पैक होने के बाद बिल मिलेगा';
+
+  @override
+  String pharmacyOrderNumber(String number) {
+    return 'ऑर्डर $number';
+  }
+
+  @override
+  String get pharmacyAgain => 'फिर से मँगाएँ';
+
+  @override
+  String get pharmacyNotFound => 'यह ऑर्डर नहीं मिला';
+
+  @override
+  String get pharmacyEarlier => 'पहले के';
+
+  @override
+  String get pharmacyNoOrders => 'अभी कोई ऑर्डर नहीं';
+
+  @override
+  String get pharmacyNoOrdersWhy => 'आपकी मँगाई दवाएँ यहाँ दिखेंगी।';
+
+  @override
+  String get pharmacyOrderMore => 'दवाएँ मँगाएँ';
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'गोलियाँ', one: 'गोली');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'बूँदें', one: 'बूँद');
@@ -665,4 +1379,172 @@ class AppWordsHi extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String payWay(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'upi': 'UPI',
+      'card': 'कार्ड',
+      'netbanking': 'नेट बैंकिंग',
+      'cash': 'नकद',
+      'atClinic': 'क्लिनिक में',
+      'other': '$way',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String payWayHow(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'upi': 'कोई भी UPI ऐप',
+      'card': 'क्रेडिट या डेबिट',
+      'netbanking': 'आपके बैंक का पेज',
+      'cash': 'लाने वाले को दें',
+      'atClinic': 'वहाँ पहुँचकर',
+      'other': '$way',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get payWith => 'भुगतान का तरीका';
+
+  @override
+  String get payOpenUpi => 'अपना UPI ऐप खोलें';
+
+  @override
+  String get payAskingBank => 'आपके बैंक से पूछ रहे हैं';
+
+  @override
+  String payApprove(String amount, String who) {
+    return '$who को $amount मंज़ूर करें, फिर यहाँ लौटें।';
+  }
+
+  @override
+  String payStay(String amount, String who) {
+    return '$who को $amount। पूरा होने तक यहीं रहें।';
+  }
+
+  @override
+  String get payWaiting => 'जवाब का इंतज़ार';
+
+  @override
+  String payNumber(String number) {
+    return 'ऑर्डर $number, पैसा दो बार नहीं कटता';
+  }
+
+  @override
+  String get payOpenAgain => 'फिर से खोलें';
+
+  @override
+  String get payNoAnswer => 'अभी जवाब नहीं आया';
+
+  @override
+  String get payNoAnswerWhy => 'भुगतान हुआ या नहीं, अभी पता नहीं। दोबारा देने से पहले फिर देखें।';
+
+  @override
+  String get payCheckAgain => 'फिर देखें';
+
+  @override
+  String get payNotDone => 'भुगतान पूरा नहीं हुआ';
+
+  @override
+  String get payTimedOut => 'समय पर मंज़ूरी नहीं मिली, इसलिए पैसा नहीं कटा।';
+
+  @override
+  String get payDeclined => 'आपके बैंक ने मना किया। पैसा नहीं कटा।';
+
+  @override
+  String get payAnotherWay => 'दूसरे तरीके से दें';
+
+  @override
+  String switchFor(String person) {
+    return '$person के लिए बदलें';
+  }
+
+  @override
+  String get switchTitle => 'यह दवा बदलें';
+
+  @override
+  String switchFromTo(String from, String to) {
+    return '$from से $to';
+  }
+
+  @override
+  String get switchNeeds => 'इसके लिए डॉक्टर की मंज़ूरी चाहिए';
+
+  @override
+  String switchDiffers(int count, String what) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$what अलग हैं।', one: '$what अलग है।');
+    return '$_temp0 यह बदलाव डॉक्टर ही मंज़ूर कर सकते हैं।';
+  }
+
+  @override
+  String get switchNoRecord => 'इन दोनों के बराबर होने का कोई मंज़ूरी रिकॉर्ड नहीं है। यहाँ नहीं बदल सकते।';
+
+  @override
+  String get switchMadeBy => 'बनाने वाली कंपनी';
+
+  @override
+  String get switchPack => 'पैक';
+
+  @override
+  String get switchPrice => 'दाम';
+
+  @override
+  String switchPriceNot(String now, String before) {
+    return '$now, $before नहीं';
+  }
+
+  @override
+  String switchSame(String what) {
+    return 'वही $what।';
+  }
+
+  @override
+  String get switchCompare => 'तुलना करें';
+
+  @override
+  String switchField(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'strength': 'ताकत',
+      'form': 'रूप',
+      'route': 'लेने का तरीका',
+      'device': 'साधन',
+      'pack': 'पैक',
+      'other': '$field',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String switchFieldName(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'strength': 'ताकत',
+      'form': 'रूप',
+      'route': 'कैसे',
+      'device': 'किससे',
+      'other': '$field',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String switchThen(String now, String next) {
+    return '$now, फिर $next';
+  }
+
+  @override
+  String get switchNoDevice => 'और कुछ नहीं';
+
+  @override
+  String switchRecord(String authority, String number, String day, String source) {
+    return '$authority, $number, $day से। $source';
+  }
+
+  @override
+  String get switchRecordMissing => 'मंज़ूरी का कोई रिकॉर्ड नहीं मिला।';
+
+  @override
+  String get switchDo => 'इससे बदलें';
 }

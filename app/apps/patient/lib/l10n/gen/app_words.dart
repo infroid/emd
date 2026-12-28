@@ -677,6 +677,1110 @@ abstract class AppWords {
   /// **'{n} readings added'**
   String homeEventReadings(int n);
 
+  /// No description provided for @pharmacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get pharmacyTitle;
+
+  /// No description provided for @pharmacyOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Your orders'**
+  String get pharmacyOrders;
+
+  /// No description provided for @pharmacyNoMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines yet'**
+  String get pharmacyNoMedicines;
+
+  /// No description provided for @pharmacyAddMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medicine'**
+  String get pharmacyAddMedicine;
+
+  /// No description provided for @pharmacyNoneLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'None left'**
+  String get pharmacyNoneLeft;
+
+  /// No description provided for @pharmacyLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String pharmacyLeft(String amount);
+
+  /// No description provided for @pharmacyDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day left} other{{n} days left}}'**
+  String pharmacyDaysLeft(int n);
+
+  /// No description provided for @pharmacyRunsOutFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} runs out first, {left}'**
+  String pharmacyRunsOutFirst(String medicine, String left);
+
+  /// No description provided for @pharmacyNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next to run out'**
+  String get pharmacyNext;
+
+  /// No description provided for @pharmacyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get pharmacyAll;
+
+  /// No description provided for @pharmacySayAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All medicines'**
+  String get pharmacySayAll;
+
+  /// No description provided for @pharmacySayRefill.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine}, {left}. Order a refill'**
+  String pharmacySayRefill(String medicine, String left);
+
+  /// No description provided for @pharmacyOrderDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Order 1 refill} other{Order {n} refills}}'**
+  String pharmacyOrderDue(int n);
+
+  /// No description provided for @pharmacyChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose refills'**
+  String get pharmacyChoose;
+
+  /// No description provided for @pharmacyUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get pharmacyUpload;
+
+  /// No description provided for @pharmacySayUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a prescription'**
+  String get pharmacySayUpload;
+
+  /// No description provided for @pharmacySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get pharmacySearch;
+
+  /// No description provided for @pharmacySaySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search all medicines'**
+  String get pharmacySaySearch;
+
+  /// No description provided for @pharmacyNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Near you'**
+  String get pharmacyNear;
+
+  /// No description provided for @pharmacySayNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacies near you'**
+  String get pharmacySayNear;
+
+  /// No description provided for @pharmacyChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked by a pharmacist'**
+  String get pharmacyChecked;
+
+  /// No description provided for @pharmacyCheckedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your prescriptions go with the order. A registered pharmacist checks them before dispatch. Sold by licensed pharmacies.'**
+  String get pharmacyCheckedWhy;
+
+  /// No description provided for @pharmacyFromHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance from your home'**
+  String get pharmacyFromHome;
+
+  /// No description provided for @pharmacyFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance from where you are'**
+  String get pharmacyFromHere;
+
+  /// No description provided for @pharmacyUseHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my location'**
+  String get pharmacyUseHere;
+
+  /// No description provided for @pharmacyLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off for this app'**
+  String get pharmacyLocationOff;
+
+  /// No description provided for @pharmacyOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the map'**
+  String get pharmacyOpenMap;
+
+  /// No description provided for @pharmacyOnMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get pharmacyOnMap;
+
+  /// No description provided for @pharmacyNoPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Where should we look?'**
+  String get pharmacyNoPlace;
+
+  /// No description provided for @pharmacyNoPlaceWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'We don\'\'t have your home address yet.'**
+  String get pharmacyNoPlaceWhy;
+
+  /// No description provided for @pharmacyNoneNear.
+  ///
+  /// In en, this message translates to:
+  /// **'No pharmacy near you'**
+  String get pharmacyNoneNear;
+
+  /// No description provided for @pharmacyKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String pharmacyKm(String km);
+
+  /// No description provided for @pharmacyRefills.
+  ///
+  /// In en, this message translates to:
+  /// **'Your refills'**
+  String get pharmacyRefills;
+
+  /// No description provided for @pharmacyStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {n} of 3'**
+  String pharmacyStep(int n);
+
+  /// No description provided for @pharmacyPackOf.
+  ///
+  /// In en, this message translates to:
+  /// **'pack of {n}'**
+  String pharmacyPackOf(int n);
+
+  /// No description provided for @pharmacySayNeedsRx.
+  ///
+  /// In en, this message translates to:
+  /// **'needs a prescription'**
+  String get pharmacySayNeedsRx;
+
+  /// No description provided for @pharmacyAlreadyComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Already on its way'**
+  String get pharmacyAlreadyComing;
+
+  /// No description provided for @pharmacySignRx.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription goes along'**
+  String get pharmacySignRx;
+
+  /// No description provided for @pharmacySignPack.
+  ///
+  /// In en, this message translates to:
+  /// **'One pack each'**
+  String get pharmacySignPack;
+
+  /// No description provided for @pharmacySignCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacist checks'**
+  String get pharmacySignCheck;
+
+  /// No description provided for @pharmacyNotDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Not due yet'**
+  String get pharmacyNotDue;
+
+  /// No description provided for @pharmacyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get pharmacyDone;
+
+  /// No description provided for @pharmacyWhichRx.
+  ///
+  /// In en, this message translates to:
+  /// **'Which need a prescription'**
+  String get pharmacyWhichRx;
+
+  /// No description provided for @pharmacyOnFile.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}. The one on file goes with the order.'**
+  String pharmacyOnFile(String names);
+
+  /// No description provided for @pharmacyChooseShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pharmacy, {amount}'**
+  String pharmacyChooseShop(String amount);
+
+  /// No description provided for @pharmacyPickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a medicine first'**
+  String get pharmacyPickFirst;
+
+  /// No description provided for @pharmacyNothingToOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to refill'**
+  String get pharmacyNothingToOrder;
+
+  /// No description provided for @pharmacyNothingToOrderWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines you take now show here.'**
+  String get pharmacyNothingToOrderWhy;
+
+  /// No description provided for @pharmacyNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} can\'\'t be ordered here'**
+  String pharmacyNotHere(String medicine);
+
+  /// No description provided for @pharmacyPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the prescription'**
+  String get pharmacyPaper;
+
+  /// No description provided for @pharmacyPaperFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {names}'**
+  String pharmacyPaperFor(String names);
+
+  /// No description provided for @pharmacyPaperAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription added'**
+  String get pharmacyPaperAdded;
+
+  /// No description provided for @pharmacyPaperFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the prescription first'**
+  String get pharmacyPaperFirst;
+
+  /// No description provided for @pharmacyPaperWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the pharmacy you order from gets it.'**
+  String get pharmacyPaperWho;
+
+  /// No description provided for @pharmacyTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get pharmacyTakePhoto;
+
+  /// No description provided for @pharmacyPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get pharmacyPicture;
+
+  /// No description provided for @pharmacyFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get pharmacyFile;
+
+  /// No description provided for @pharmacyCameraOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is off for this app'**
+  String get pharmacyCameraOff;
+
+  /// No description provided for @pharmacyUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your prescription'**
+  String get pharmacyUploading;
+
+  /// No description provided for @pharmacyFileBig.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is over 10 MB'**
+  String get pharmacyFileBig;
+
+  /// No description provided for @pharmacyFileKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a photo or a PDF'**
+  String get pharmacyFileKind;
+
+  /// No description provided for @pharmacyGenerics.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheaper generics'**
+  String get pharmacyGenerics;
+
+  /// No description provided for @pharmacyGenericsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'None replaces yours without an approval record.'**
+  String get pharmacyGenericsNote;
+
+  /// No description provided for @pharmacyGenericFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {medicine}, {amount}'**
+  String pharmacyGenericFor(String medicine, String amount);
+
+  /// No description provided for @pharmacyBiosimilarFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Biosimilar for {medicine}, {amount}'**
+  String pharmacyBiosimilarFor(String medicine, String amount);
+
+  /// No description provided for @pharmacyBackTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to {medicine}'**
+  String pharmacyBackTo(String medicine);
+
+  /// No description provided for @pharmacyAsPrescribed.
+  ///
+  /// In en, this message translates to:
+  /// **'As prescribed'**
+  String get pharmacyAsPrescribed;
+
+  /// No description provided for @pharmacySwitched.
+  ///
+  /// In en, this message translates to:
+  /// **'Next time you get {medicine}'**
+  String pharmacySwitched(String medicine);
+
+  /// No description provided for @pharmacyNoGenerics.
+  ///
+  /// In en, this message translates to:
+  /// **'No cheaper version found'**
+  String get pharmacyNoGenerics;
+
+  /// No description provided for @pharmacyHowSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'How switching works'**
+  String get pharmacyHowSwitch;
+
+  /// No description provided for @pharmacyHowSame.
+  ///
+  /// In en, this message translates to:
+  /// **'A generic should have the same ingredient, strength and form, at a lower price.'**
+  String get pharmacyHowSame;
+
+  /// No description provided for @pharmacyHowRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'We switch only with an approval record: who, number, date and source.'**
+  String get pharmacyHowRecord;
+
+  /// No description provided for @pharmacyHowCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'A pharmacist checks every switch before dispatch.'**
+  String get pharmacyHowCheck;
+
+  /// No description provided for @pharmacyHowDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Your doctor is told, and your prescription history shows it.'**
+  String get pharmacyHowDoctor;
+
+  /// No description provided for @pharmacyWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which pharmacy?'**
+  String get pharmacyWhich;
+
+  /// No description provided for @pharmacyHowGet.
+  ///
+  /// In en, this message translates to:
+  /// **'How you get it'**
+  String get pharmacyHowGet;
+
+  /// No description provided for @pharmacyBring.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring it'**
+  String get pharmacyBring;
+
+  /// No description provided for @pharmacyCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'I collect it'**
+  String get pharmacyCollect;
+
+  /// No description provided for @pharmacyFastest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get pharmacyFastest;
+
+  /// No description provided for @pharmacyNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get pharmacyNearest;
+
+  /// No description provided for @pharmacyLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest price'**
+  String get pharmacyLowest;
+
+  /// No description provided for @pharmacySoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not all in stock'**
+  String get pharmacySoldOut;
+
+  /// No description provided for @pharmacyAway.
+  ///
+  /// In en, this message translates to:
+  /// **'away'**
+  String get pharmacyAway;
+
+  /// No description provided for @pharmacyReadyIn.
+  ///
+  /// In en, this message translates to:
+  /// **'ready in about'**
+  String get pharmacyReadyIn;
+
+  /// No description provided for @pharmacyRated.
+  ///
+  /// In en, this message translates to:
+  /// **'rated'**
+  String get pharmacyRated;
+
+  /// No description provided for @pharmacyInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In stock'**
+  String get pharmacyInStock;
+
+  /// No description provided for @pharmacyAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{just now} =1{a minute ago} other{{n} min ago}}'**
+  String pharmacyAgo(int n);
+
+  /// No description provided for @pharmacyOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get pharmacyOnline;
+
+  /// No description provided for @pharmacyDeliveryOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'delivery only'**
+  String get pharmacyDeliveryOnly;
+
+  /// No description provided for @pharmacyAlwaysOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'open day and night'**
+  String get pharmacyAlwaysOpen;
+
+  /// No description provided for @pharmacyToPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to payment, {amount}'**
+  String pharmacyToPayment(String amount);
+
+  /// No description provided for @pharmacyNoShop.
+  ///
+  /// In en, this message translates to:
+  /// **'No pharmacy has these now'**
+  String get pharmacyNoShop;
+
+  /// No description provided for @pharmacyNoShopWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose fewer medicines, or try again later.'**
+  String get pharmacyNoShopWhy;
+
+  /// No description provided for @pharmacyNoCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has these to collect'**
+  String get pharmacyNoCollect;
+
+  /// No description provided for @pharmacyNotForSale.
+  ///
+  /// In en, this message translates to:
+  /// **'One of these can\'\'t be ordered'**
+  String get pharmacyNotForSale;
+
+  /// No description provided for @pharmacyChangeList.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the list'**
+  String get pharmacyChangeList;
+
+  /// No description provided for @pharmacyChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pharmacy'**
+  String get pharmacyChooseAnother;
+
+  /// No description provided for @pharmacyPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get pharmacyPayment;
+
+  /// No description provided for @pharmacyToShop.
+  ///
+  /// In en, this message translates to:
+  /// **'To {pharmacy}'**
+  String pharmacyToShop(String pharmacy);
+
+  /// No description provided for @pharmacyFee.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} delivery'**
+  String pharmacyFee(String amount);
+
+  /// No description provided for @pharmacyFreeDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Free delivery'**
+  String get pharmacyFreeDelivery;
+
+  /// No description provided for @pharmacyInsuranceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} off with insurance'**
+  String pharmacyInsuranceOff(String amount);
+
+  /// No description provided for @pharmacyCollectCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect with your code'**
+  String get pharmacyCollectCode;
+
+  /// No description provided for @pharmacyPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, home{Home} office{Office} other{Other place}}'**
+  String pharmacyPlace(String kind);
+
+  /// No description provided for @pharmacyNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'No address yet'**
+  String get pharmacyNoAddress;
+
+  /// No description provided for @pharmacyNoAddressWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it in your account'**
+  String get pharmacyNoAddressWhy;
+
+  /// No description provided for @pharmacySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, in about {time}'**
+  String pharmacySoon(String day, String time);
+
+  /// No description provided for @pharmacyWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {from} to {to}'**
+  String pharmacyWindow(String day, String from, String to);
+
+  /// No description provided for @pharmacyMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 medicine} other{{n} medicines}}'**
+  String pharmacyMedicines(int n);
+
+  /// No description provided for @pharmacySayPayWay.
+  ///
+  /// In en, this message translates to:
+  /// **'{way}. Change how you pay'**
+  String pharmacySayPayWay(String way);
+
+  /// No description provided for @pharmacyBill.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill'**
+  String get pharmacyBill;
+
+  /// No description provided for @pharmacyBillMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get pharmacyBillMedicines;
+
+  /// No description provided for @pharmacyBillDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get pharmacyBillDelivery;
+
+  /// No description provided for @pharmacyFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get pharmacyFree;
+
+  /// No description provided for @pharmacyBillBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'{insurer} benefit, {share}%'**
+  String pharmacyBillBenefit(String insurer, int share);
+
+  /// No description provided for @pharmacyBillTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get pharmacyBillTotal;
+
+  /// No description provided for @pharmacyMrp.
+  ///
+  /// In en, this message translates to:
+  /// **'No price is above MRP. All taxes are in it.'**
+  String get pharmacyMrp;
+
+  /// No description provided for @pharmacyGenericsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Generics save you {amount}. The pharmacist checks each switch before dispatch.'**
+  String pharmacyGenericsSave(String amount);
+
+  /// No description provided for @pharmacySeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sells this'**
+  String get pharmacySeller;
+
+  /// No description provided for @pharmacySoldBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold and sent by'**
+  String get pharmacySoldBy;
+
+  /// No description provided for @pharmacyLicence.
+  ///
+  /// In en, this message translates to:
+  /// **'Drug licence'**
+  String get pharmacyLicence;
+
+  /// No description provided for @pharmacyLicenceMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Number to come from the pharmacy'**
+  String get pharmacyLicenceMissing;
+
+  /// No description provided for @pharmacyPharmacist.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacist'**
+  String get pharmacyPharmacist;
+
+  /// No description provided for @pharmacyPharmacistMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and registration to come'**
+  String get pharmacyPharmacistMissing;
+
+  /// No description provided for @pharmacySellerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A pharmacist checks the order before dispatch. No Schedule X or NDPS medicines.'**
+  String get pharmacySellerNote;
+
+  /// No description provided for @pharmacySees.
+  ///
+  /// In en, this message translates to:
+  /// **'{pharmacy} can see your prescription until {day}.'**
+  String pharmacySees(String pharmacy, String day);
+
+  /// No description provided for @pharmacyPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String pharmacyPay(String amount);
+
+  /// No description provided for @pharmacyPayCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Order, pay {amount} on delivery'**
+  String pharmacyPayCash(String amount);
+
+  /// No description provided for @pharmacyTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again, {amount}'**
+  String pharmacyTryAgain(String amount);
+
+  /// No description provided for @pharmacyDeliverTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to'**
+  String get pharmacyDeliverTo;
+
+  /// No description provided for @pharmacyWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When should it come?'**
+  String get pharmacyWhen;
+
+  /// No description provided for @pharmacyChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get pharmacyChange;
+
+  /// No description provided for @pharmacyGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'generic'**
+  String get pharmacyGeneric;
+
+  /// No description provided for @pharmacyPlacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Placing your order'**
+  String get pharmacyPlacing;
+
+  /// No description provided for @pharmacyOneMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment'**
+  String get pharmacyOneMoment;
+
+  /// No description provided for @pharmacyNotOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was ordered'**
+  String get pharmacyNotOrdered;
+
+  /// No description provided for @pharmacyRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, quote_expired{Our prices were too old. Check the new total, then pay.} slot_gone{That time is gone. Choose another one.} out_of_stock{A medicine just ran out there. Choose another pharmacy.} address_not_served{They don\'\'t deliver there. Choose another address.} prescription_needed{A prescription is missing. Add it to your refills.} method_not_offered{You can\'\'t pay that way here. Choose another way.} order_expired{It took too long. Check the new total, then pay.} other{Check your order, then try again.}}'**
+  String pharmacyRefused(String code);
+
+  /// No description provided for @pharmacyNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet'**
+  String get pharmacyNoAnswer;
+
+  /// No description provided for @pharmacyNoAnswerWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'\'t say yet if your order arrived. Check again, it is only sent once.'**
+  String get pharmacyNoAnswerWhy;
+
+  /// No description provided for @pharmacyOfflineWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again when you are back. The same order is only sent once.'**
+  String get pharmacyOfflineWhy;
+
+  /// No description provided for @pharmacyCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get pharmacyCheckAgain;
+
+  /// No description provided for @pharmacyPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed'**
+  String get pharmacyPlaced;
+
+  /// No description provided for @pharmacyIsChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'{pharmacy} is checking your prescription.'**
+  String pharmacyIsChecking(String pharmacy);
+
+  /// No description provided for @pharmacyIsPacking.
+  ///
+  /// In en, this message translates to:
+  /// **'{pharmacy} is packing it.'**
+  String pharmacyIsPacking(String pharmacy);
+
+  /// No description provided for @pharmacyComesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{when}, to {place}.'**
+  String pharmacyComesTo(String when, String place);
+
+  /// No description provided for @pharmacyWeTell.
+  ///
+  /// In en, this message translates to:
+  /// **'We tell you when it is ready.'**
+  String get pharmacyWeTell;
+
+  /// No description provided for @pharmacyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'paid'**
+  String get pharmacyPaid;
+
+  /// No description provided for @pharmacyDueAtDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'due on delivery'**
+  String get pharmacyDueAtDoor;
+
+  /// No description provided for @pharmacyCountMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{medicine} other{medicines}}'**
+  String pharmacyCountMedicines(int n);
+
+  /// No description provided for @pharmacyNumberIs.
+  ///
+  /// In en, this message translates to:
+  /// **'order'**
+  String get pharmacyNumberIs;
+
+  /// No description provided for @pharmacyTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track the order'**
+  String get pharmacyTrack;
+
+  /// No description provided for @pharmacyGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go home'**
+  String get pharmacyGoHome;
+
+  /// No description provided for @pharmacyState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, awaitingPayment{Not paid yet} checkingPrescription{Checking your prescription} packing{Packing your order} outForDelivery{On its way} readyToCollect{Ready to collect} delivered{Delivered} collected{Collected} cancelled{Cancelled} other{{state}}}'**
+  String pharmacyState(String state);
+
+  /// No description provided for @pharmacyExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected around {time}'**
+  String pharmacyExpected(String time);
+
+  /// No description provided for @pharmacyReadyAround.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready around {time}'**
+  String pharmacyReadyAround(String time);
+
+  /// No description provided for @pharmacyPlannedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned for {when}'**
+  String pharmacyPlannedFor(String when);
+
+  /// No description provided for @pharmacyAtCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you at the counter'**
+  String get pharmacyAtCounter;
+
+  /// No description provided for @pharmacyNotPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'The pharmacy gets it once it is paid.'**
+  String get pharmacyNotPaid;
+
+  /// No description provided for @pharmacyCancelReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, notPaid{It was not paid in time. Nothing was ordered.} prescriptionRefused{The pharmacist could not accept your prescription.} outOfStock{The pharmacy ran out of a medicine.} other{The pharmacy could not send it.}}'**
+  String pharmacyCancelReason(String why);
+
+  /// No description provided for @pharmacySentBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} was sent back to you.'**
+  String pharmacySentBack(String amount);
+
+  /// No description provided for @pharmacyEstimatedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated time'**
+  String get pharmacyEstimatedTime;
+
+  /// No description provided for @pharmacyLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later than expected'**
+  String get pharmacyLater;
+
+  /// No description provided for @pharmacyEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an estimate'**
+  String get pharmacyEstimate;
+
+  /// No description provided for @pharmacySayPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your order stands'**
+  String get pharmacySayPath;
+
+  /// No description provided for @pharmacyStation.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, placed{Order placed} prescriptionChecked{Prescription checked} packed{Packed} outForDelivery{Out for delivery} delivered{Delivered} readyToCollect{Ready to collect} collected{Collected} other{{kind}}}'**
+  String pharmacyStation(String kind);
+
+  /// No description provided for @pharmacyStationNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, placed{Not paid yet} prescriptionChecked{Checking the prescription} packed{Packing} outForDelivery{On its way} readyToCollect{Ready to collect} other{{kind}}}'**
+  String pharmacyStationNow(String kind);
+
+  /// No description provided for @pharmacyAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {time}'**
+  String pharmacyAbout(String time);
+
+  /// No description provided for @pharmacyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get pharmacyYou;
+
+  /// No description provided for @pharmacyVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle, select, motorbike{Motorbike} bicycle{Bicycle} car{Car} other{{vehicle}}}'**
+  String pharmacyVehicle(String vehicle);
+
+  /// No description provided for @pharmacyCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String pharmacyCall(String name);
+
+  /// No description provided for @pharmacyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your code'**
+  String get pharmacyCode;
+
+  /// No description provided for @pharmacyCodeDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it at the door'**
+  String get pharmacyCodeDoor;
+
+  /// No description provided for @pharmacyCodeCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Show it at the counter'**
+  String get pharmacyCodeCounter;
+
+  /// No description provided for @pharmacyEveryStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Every step'**
+  String get pharmacyEveryStep;
+
+  /// No description provided for @pharmacyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get pharmacyHelp;
+
+  /// No description provided for @pharmacyInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the invoice'**
+  String get pharmacyInvoice;
+
+  /// No description provided for @pharmacyInvoiceLater.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice comes once it is packed'**
+  String get pharmacyInvoiceLater;
+
+  /// No description provided for @pharmacyOrderNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String pharmacyOrderNumber(String number);
+
+  /// No description provided for @pharmacyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Order again'**
+  String get pharmacyAgain;
+
+  /// No description provided for @pharmacyNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'\'t find this order'**
+  String get pharmacyNotFound;
+
+  /// No description provided for @pharmacyEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get pharmacyEarlier;
+
+  /// No description provided for @pharmacyNoOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders yet'**
+  String get pharmacyNoOrders;
+
+  /// No description provided for @pharmacyNoOrdersWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your refills will show up here.'**
+  String get pharmacyNoOrdersWhy;
+
+  /// No description provided for @pharmacyOrderMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Order refills'**
+  String get pharmacyOrderMore;
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:
@@ -868,6 +1972,222 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{part, select, brain{Brain} heart{Heart} lungs{Lungs} liver{Liver} digestion{Digestion} kidneys{Kidneys} vision{Vision} nerves{Nerves} circulation{Circulation} skeleton{Skeleton} immuneSystem{Immune} hearing{Hearing} stomach{Stomach} gallbladder{Gallbladder} hormones{Hormones} smell{Smell} taste{Taste} metabolism{Metabolism} muscles{Muscles} arteries{Arteries} joints{Joints} larynx{Larynx} mouth{Jaw and mouth} other{{part}}}'**
   String bodyPart(String part);
+
+  /// No description provided for @payWay.
+  ///
+  /// In en, this message translates to:
+  /// **'{way, select, upi{UPI} card{Card} netbanking{Netbanking} cash{Cash} atClinic{At the clinic} other{{way}}}'**
+  String payWay(String way);
+
+  /// No description provided for @payWayHow.
+  ///
+  /// In en, this message translates to:
+  /// **'{way, select, upi{Any UPI app} card{Credit or debit} netbanking{Your bank\'\'s page} cash{Pay the rider} atClinic{When you are there} other{{way}}}'**
+  String payWayHow(String way);
+
+  /// No description provided for @payWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with'**
+  String get payWith;
+
+  /// No description provided for @payOpenUpi.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your UPI app'**
+  String get payOpenUpi;
+
+  /// No description provided for @payAskingBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking your bank'**
+  String get payAskingBank;
+
+  /// No description provided for @payApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {amount} to {who}, then come back here.'**
+  String payApprove(String amount, String who);
+
+  /// No description provided for @payStay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to {who}. Stay here until it is done.'**
+  String payStay(String amount, String who);
+
+  /// No description provided for @payWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the answer'**
+  String get payWaiting;
+
+  /// No description provided for @payNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}, never charged twice'**
+  String payNumber(String number);
+
+  /// No description provided for @payOpenAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it again'**
+  String get payOpenAgain;
+
+  /// No description provided for @payNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet'**
+  String get payNoAnswer;
+
+  /// No description provided for @payNoAnswerWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'\'t say yet if you paid. Check again before you pay another time.'**
+  String get payNoAnswerWhy;
+
+  /// No description provided for @payCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get payCheckAgain;
+
+  /// No description provided for @payNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment not completed'**
+  String get payNotDone;
+
+  /// No description provided for @payTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved in time, so nothing was charged.'**
+  String get payTimedOut;
+
+  /// No description provided for @payDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bank said no. Nothing was charged.'**
+  String get payDeclined;
+
+  /// No description provided for @payAnotherWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay another way'**
+  String get payAnotherWay;
+
+  /// No description provided for @switchFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch for {person}'**
+  String switchFor(String person);
+
+  /// No description provided for @switchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch this medicine'**
+  String get switchTitle;
+
+  /// No description provided for @switchFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to}'**
+  String switchFromTo(String from, String to);
+
+  /// No description provided for @switchNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs your prescriber'**
+  String get switchNeeds;
+
+  /// No description provided for @switchDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{The {what} is different.} other{The {what} are different.}} Your prescriber has to approve this change.'**
+  String switchDiffers(int count, String what);
+
+  /// No description provided for @switchNoRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'We have no approval record that these two are equivalent. It can\'\'t be switched here.'**
+  String get switchNoRecord;
+
+  /// No description provided for @switchMadeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by'**
+  String get switchMadeBy;
+
+  /// No description provided for @switchPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack'**
+  String get switchPack;
+
+  /// No description provided for @switchPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get switchPrice;
+
+  /// No description provided for @switchPriceNot.
+  ///
+  /// In en, this message translates to:
+  /// **'{now}, not {before}'**
+  String switchPriceNot(String now, String before);
+
+  /// No description provided for @switchSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same {what}.'**
+  String switchSame(String what);
+
+  /// No description provided for @switchCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get switchCompare;
+
+  /// No description provided for @switchField.
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, strength{strength} form{form} route{way to take it} device{device} pack{pack} other{{field}}}'**
+  String switchField(String field);
+
+  /// No description provided for @switchFieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, strength{Strength} form{Form} route{How} device{With} other{{field}}}'**
+  String switchFieldName(String field);
+
+  /// No description provided for @switchThen.
+  ///
+  /// In en, this message translates to:
+  /// **'{now}, then {next}'**
+  String switchThen(String now, String next);
+
+  /// No description provided for @switchNoDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing else'**
+  String get switchNoDevice;
+
+  /// No description provided for @switchRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'{authority}, {number}, from {day}. {source}'**
+  String switchRecord(String authority, String number, String day, String source);
+
+  /// No description provided for @switchRecordMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No approval record found.'**
+  String get switchRecordMissing;
+
+  /// No description provided for @switchDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to this'**
+  String get switchDo;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

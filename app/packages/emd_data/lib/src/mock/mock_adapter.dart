@@ -32,6 +32,8 @@ class MockAdapter implements HttpClientAdapter {
       );
     } on MockOffline {
       throw DioException.connectionError(requestOptions: options, reason: 'offline');
+    } on MockLost {
+      throw DioException.receiveTimeout(timeout: const Duration(seconds: 20), requestOptions: options);
     }
   }
 
