@@ -111,7 +111,7 @@ Costs leave out tax and the 7-day rewind. The rewind puts the database back to a
 | Reads Health Connect and Apple Health | One kept-up package for both ✅ | Two packages | **No** |
 | Reminders set on the phone | Yes, with limits ✅ ([section 6](#6-reminders-and-the-morning-brief)) | Yes | **Weak** |
 | Models, scanning, speech on the phone | Ready for models ✅. Page scanner on Android only ✅. Speech needs some code of our own ✅ | Fewer ready packages 🟡 | Little |
-| Reuse of today's screens (React) | None, 104 screens are redrawn | Part of the logic | Most |
+| Reuse of today's screens (React) | None, 106 screens are redrawn | Part of the logic | Most |
 | Fix a bug the same day | Yes, over the air. Free up to 5,000 fixes sent a month, then $20 for 25,000 ✅ | Yes, over the air | Yes |
 | Clinic desk on Windows or Mac | Same code, in Chrome or Edge at first | Extra work | Same code |
 

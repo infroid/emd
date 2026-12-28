@@ -108,7 +108,7 @@ Soft neumorphic, chosen on 28 Dec 2026. One sheet of near-white material, lit fr
 <table><tr>
 <td><img src="plan/img/app/home.webp" width="190" alt="Home: a ring of today's doses, with the next one in the middle"><br><b>Home</b><br>Next dose, one tap</td>
 <td><img src="plan/img/app/brief.webp" width="190" alt="Morning brief: sleep ring and what to do before noon"><br><b>Morning brief</b><br>Last night, then what to do</td>
-<td><img src="plan/img/app/track.webp" width="190" alt="Your health: a ring of topics, two of them amber"><br><b>Your health</b><br>Every topic, 2 need a look</td>
+<td><img src="plan/img/app/track.webp" width="190" alt="Your health: a ring of topics, four of them amber"><br><b>Your health</b><br>Every topic, 4 need a look</td>
 <td><img src="plan/img/app/doctorView.webp" width="190" alt="One page for the doctor: three numbers, a trend and what to talk about"><br><b>For your doctor</b><br>One page, one minute</td>
 </tr></table>
 
@@ -119,7 +119,7 @@ Every screen by phase: [plan/screens.html](plan/screens.html).
 ## 6. Tracking everything
 
 <table><tr>
-<td><img src="plan/img/app/trackTopic.webp" width="190" alt="Heart topic: blood pressure on top, other measures, and what was never done"><br><b>One topic</b><br>Also what was never done</td>
+<td><img src="plan/img/app/trackTopic.webp" width="190" alt="Heart topic: blood pressure on top, other measures, and when each was last taken"><br><b>One topic</b><br>With the date of each reading</td>
 <td><img src="plan/img/app/measure.webp" width="190" alt="Sleep: last night as a ring, 14 nights as bars"><br><b>One measure</b><br>Its shape picks the chart</td>
 <td><img src="plan/img/app/trackPlan.webp" width="190" alt="What to track, grouped by who asked for it"><br><b>What to track</b><br>Doctor's list, then yours</td>
 <td><img src="plan/img/app/sources.webp" width="190" alt="Where data comes from: watch, phone, meter, scale, reports"><br><b>Sources</b><br>One wins, never added up</td>
@@ -301,7 +301,7 @@ A patient can connect their own AI assistant through MCP, the standard plug for 
 The first thing we sell. **A patient reaches EMD in two ways only: the app or the website.** No WhatsApp, no SMS ([decisions 26 and 27](decisions.md)).
 
 <table><tr>
-<td><img src="plan/img/app/booking.webp" width="190" alt="Book a visit: doctor, day, slot"><br><b>1 · Book</b><br>App or web page</td>
+<td><img src="plan/img/app/pxBook.webp" width="190" alt="The clinic's booking page: one doctor, three free times"><br><b>1 · Book</b><br>App or web page</td>
 <td><img src="plan/img/app/dxToday.webp" width="190" alt="The doctor's queue for today"><br><b>2 · Queue</b><br>Who is next, who needs me</td>
 <td><img src="plan/img/app/dxPatientTrack.webp" width="190" alt="The doctor's view of what the patient tracked"><br><b>3 · Look</b><br>What changed since last time</td>
 <td><img src="plan/img/app/dxConsult.webp" width="190" alt="Doctor dictating"><br><b>4 · Speak</b><br>One short voice note</td>
