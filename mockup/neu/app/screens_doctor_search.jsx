@@ -92,9 +92,11 @@ const slotAt = (d) => { const [, h, m, pm] = d.nextSlot.match(/(\d+):(\d+) (AM|P
 const openDoc = (nav, d, mode) => nav.push('docProfile', { id: d.id, gen: String(d.id).startsWith('gen-') ? d : null, mode: mode === 'any' ? undefined : mode });
 
 // One doctor in a list: who, when, how much. Everything else is on their page
-function DocRow({ d, nav, spec, mode }) {
+// A sorted list shows what it is sorted by
+function DocRow({ d, nav, spec, mode, sort }) {
+  const by = { top: `Rated ${d.rating}`, near: `${d.distKm} km away`, exp: `${d.expYr} years` }[sort] || (spec && (SHORT_SPEC[d.specKey] || d.specKey));
   const when = d.nextSlot.replace(',', '').replace('Tomorrow', 'Sat').replace(/ ([AP]M)/, '\u00a0$1');   // the demo's today is Friday
-  return <MRow lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={!isReal(d) ? 'Not verified yet' : spec ? `${SHORT_SPEC[d.specKey] || d.specKey}, ${when.replace('Today', 'today')}` : when} tone={isReal(d) ? '' : 'warn'} value={`₹${visitFee(d, mode)}`} onClick={() => openDoc(nav, d, mode)} />;
+  return <MRow lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={!isReal(d) ? 'Not verified yet' : by ? `${by}, ${when.replace('Today', 'today')}` : when} tone={isReal(d) ? '' : 'warn'} value={`₹${visitFee(d, mode)}`} onClick={() => openDoc(nav, d, mode)} />;
 }
 
 const SORTS = [['relevance', 'Best match'], ['near', 'Nearest'], ['feeLow', 'Lowest fee'], ['top', 'Top rated'], ['exp', 'Most experience']];
@@ -103,7 +105,7 @@ const opts = (pairs) => pairs.map(([value, label]) => ({ value, label }));
 // Filters edit a draft: the button applies it, closing throws it away
 function DocFilterSheet({ applied, onApply, onClose }) {
   const [f, setF] = useDsState(() => ({ ...applied }));
-  const n = useDsMemo(() => applyFilters(baseList(f), f).length, [f]);
+  const n = useDsMemo(() => applyFilters(baseList(f), f).length, [f]), folded = (x) => [x.minExp, x.minRating, x.gender !== 'any', x.degrees.length, x.langs.length].filter(Boolean).length, [unfold] = useDsState(folded(applied) > 0);
   const set = (k, v) => setF({ ...f, [k]: v }), flip = (k) => (v) => set(k, f[k].includes(v) ? f[k].filter(x => x !== v) : [...f[k], v]);
   const slide = (label, k, max, step, words) => <label className="slide"><span className="spread"><b>{label}</b><span className="muted">{words}</span></span><input className="slider" type="range" min={k === 'feeMax' ? 200 : 0} max={max} step={step} value={k === 'feeMax' ? f[k] || max : f[k]} onChange={e => set(k, k === 'feeMax' && +e.target.value === max ? 0 : +e.target.value)} /></label>;   // the fee knob rests at the far end, where any fee is fine
   return (
@@ -116,7 +118,7 @@ function DocFilterSheet({ applied, onApply, onClose }) {
           <MRow title="Free today" end={<MSwitch label="Free today" on={f.online} onChange={v => set('online', v)} />} />
           <MRow title="Verified only" sub="Registration checked with the NMC" end={<MSwitch label="Verified only" on={f.verifiedOnly} onChange={v => set('verifiedOnly', v)} />} />
         </div>
-        <MDisclosure label="More filters">
+        <MDisclosure label={folded(f) ? `More filters, ${folded(f)} on` : 'More filters'} open={unfold}>
           <div className="stack l">
             {slide('Experience', 'minExp', 20, 1, f.minExp ? `${f.minExp} years or more` : 'Any')}
             <MSeg label="Rating" options={opts([[0, 'Any'], [4, '4+'], [4.5, '4.5+'], [4.8, '4.8+']])} value={f.minRating} onChange={v => set('minRating', v)} />
@@ -174,12 +176,12 @@ function ScreenDocResults({ nav, params }) {
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={SHORT_SPEC[f.spec] || f.spec || 'All doctors'} sub={shown ? `${SHORT_SPEC[f.spec] ? `${f.spec}, ` : ''}${results.length} found${n ? `, ${n} ${n === 1 ? 'filter' : 'filters'}` : ''}` : undefined}
-        trailing={<MIconBtn innerRef={key} icon="sliders2" dot={n > 0} onClick={() => setSheet(true)} ariaLabel={n ? `Filters, ${n} on` : 'Filters'} />} />
+        trailing={<MIconBtn innerRef={key} icon="sliders2" dot={n > 0 && 'filters'} onClick={() => setSheet(true)} ariaLabel={n ? `Filters, ${n} on` : 'Filters'} />} />
       <div className="scroll">
         {phase === 'loading' && <StateLoading label="Finding doctors…" rows={5} onCancel={() => nav.pop()} cancelLabel="Back" />}
         {phase === 'error' && <StateError icon="cloud-slash" title="You are offline" onRetry={() => setTryN(x => x + 1)}>The list could not load. Your filters are kept.</StateError>}
         {phase === 'cached' && <OfflineBar onRetry={() => setTryN(x => x + 1)}>These are your last results</OfflineBar>}
-        {shown && (results.length ? <Slab>{results.map(d => <DocRow key={d.id} d={d} nav={nav} spec={!f.spec} mode={f.mode} />)}</Slab>
+        {shown && (results.length ? <Slab>{results.map(d => <DocRow key={d.id} d={d} nav={nav} spec={!f.spec} mode={f.mode} sort={f.sort} />)}</Slab>
           : <StateEmpty icon="search" title="No one matches" actionLabel="Clear filters" onAction={() => setF(emptyFilters({ spec: f.spec }))}>Try a higher fee or fewer filters.</StateEmpty>)}
       </div>
       {sheet && <DocFilterSheet applied={f} onApply={(d) => { setF(d); close(); }} onClose={close} />}
@@ -187,4 +189,4 @@ function ScreenDocResults({ nav, params }) {
   );
 }
 
-Object.assign(window, { ScreenDoctors, ScreenDocResults, DocRow, DocFilterSheet, enrichDoc, allDoctors, visitFee });
+Object.assign(window, { ScreenDoctors, ScreenDocResults, DocRow, DocFilterSheet, emptyFilters, enrichDoc, allDoctors, visitFee });

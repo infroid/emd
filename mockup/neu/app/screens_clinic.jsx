@@ -25,7 +25,7 @@ const DX_FILE = {
     { id: 2, name: 'Glimepiride 1 mg', when: '1 tablet, morning, before breakfast', days: '30 days', said: 'glimepiride 1 mg subah shuru karo' },
     { id: 3, name: 'Telmisartan 40 mg', when: '1 tablet, morning', days: 'continue' },
   ],
-  maybe: ['Type 2 diabetes, uncontrolled', 'Hypertension', 'Peripheral neuropathy'], dx: ['Type 2 diabetes, uncontrolled'], tests: DX_TESTS, advice: 'Log fasting sugar daily', back: 14,
+  maybe: ['Type 2 diabetes, uncontrolled', 'Hypertension', 'Peripheral neuropathy, suspected'], dx: ['Type 2 diabetes, uncontrolled'], tests: DX_TESTS, advice: 'Log fasting sugar daily', back: 14,
 };
 const DX = {
   seen: 6, past: [], finished: [], routine: { onTrack: 9, refills: [{ id: 1, name: 'Rohit Joshi', med: 'Telmisartan 40 mg', last: '3 Oct' }, { id: 2, name: 'Sunita Deshmukh', med: 'Atorvastatin 10 mg', last: '12 Sep' }] },
@@ -43,6 +43,8 @@ const DX = {
       why: 'New medicine started 3 days ago, glimepiride. Now reports dizziness.' },
   ],
 };
+// What the desk has to know about someone in the queue: why they came, an open fee, whether they are here
+const dxNote = (p, at) => [p.why, at && p.at, p.fee === 'Due' && 'fee due', !p.here && 'not here yet'].filter(Boolean).join(', ');
 const dxInitials = (name) => (name === 'Walk-in' ? '+' : name.split(' ').map(w => w[0]).slice(0, 2).join(''));
 const dxFirst = (p) => (p.name === 'Walk-in' ? 'The patient' : p.name.split(' ')[0]);
 const dxFind = (params) => [...DX.queue, ...DX.past].find(p => p.id === (params && params.id)) || [...DX.queue, ...DX.past].find(p => p.file);
@@ -74,7 +76,7 @@ function ScreenDxToday({ nav }) {
       <MLargeHead greeting={`Tue 24 Dec, ${DX.seen} seen, ${waiting} waiting`} title="Dr. Nair" trailing={<MIconBtn icon="person-plus" ariaLabel="Add a walk-in" onClick={() => setSheet('walkin')} />} />
       <div className="scroll">
         {now ? <>
-          <Who initials={dxInitials(now.name)} name={now.name} sub={`${now.why}, ${now.at}${now.here ? '' : ', not here yet'}`} />
+          <Who initials={dxInitials(now.name)} name={now.name} sub={dxNote(now, true)} />
           <div className="gap" />
           <MButton block onClick={() => nav.push('dxConsult', { id: now.id })}>Start the visit</MButton>
         </> : <StateEmpty icon="calendar4" title="No one is waiting" actionLabel="Add a walk-in" onAction={() => setSheet('walkin')} />}
@@ -82,7 +84,7 @@ function ScreenDxToday({ nav }) {
         {open.length > 0 && <Slab><MRow icon="chat-heart" title={open.length > 1 ? `${open.length} replies need you` : '1 reply needs you'} sub={open.map(r => r.short).join(', ')} tone="warn" onClick={() => nav.tab('inbox')} /></Slab>}
         {rest.length > 0 && <>
           <SectionLabel>After that</SectionLabel>
-          <Slab>{rest.map(p => <MRow key={p.id} lead={<span className="num muted">{p.at}</span>} title={p.name} sub={p.why} onClick={() => setSheet(p)} />)}</Slab>
+          <Slab>{rest.map(p => <MRow key={p.id} lead={<span className="num muted">{p.at}</span>} title={p.name} sub={dxNote(p)} onClick={() => setSheet(p)} />)}</Slab>
         </>}
       </div>
       {sheet === 'walkin' && <DxWalkIn onAdd={add} onClose={close} />}
@@ -200,6 +202,7 @@ function DxPartSheet({ part, rx, set, offer, onClose }) {
   );
 }
 
+const dxNew = (m) => (m.typed || (m.said && !m.change) ? 'New, ' : '');   // not on the last prescription
 function ScreenDxRx({ nav, params }) {
   const [p] = useState(() => dxFind(params)), f = p.file || {}, who = dxFirst(p), given = params || {};
   const [rx, setRx] = useState(() => dxDraft(p));
@@ -237,7 +240,7 @@ function ScreenDxRx({ nav, params }) {
         <p className="muted">{f.meds ? 'Drafted by AI only from your words and the last prescription. Check each line.' : 'Add what you prescribe. AI adds nothing.'}</p>
         <SectionLabel action="Add" onAction={() => setSheet('add')}>Medicines</SectionLabel>
         {rx.meds.length > 0 && <Slab>
-          {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={<>{m.when}, {m.days.replace(' ', '\u00a0')}{m === check && <span className="s warn">{m.change}</span>}</>} onClick={() => setSheet(m)} />)}
+          {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={<>{dxNew(m)}{m.when}, {m.days.replace(' ', '\u00a0')}{m === check && <span className="s warn">{m.change}</span>}</>} onClick={() => setSheet(m)} />)}
         </Slab>}
         <div className="gap" />
         {clash ? <MBanner tone="error" title={`${clash.name} is a ${allergy}`}>{who} is allergic to it. Change or remove it.</MBanner>
@@ -258,7 +261,7 @@ function ScreenDxRx({ nav, params }) {
       {sheet === 'sign' && (
         <BottomSheet title={`Sign for ${p.name}?`} sub={`${many(rx.meds.length, 'medicine')}, ${many(rx.tests.length, 'test')}. It goes to ${who === 'The patient' ? 'the patient' : who} as soon as you sign.`} onClose={close}
           foot={<div className="stack s"><MButton block onClick={sign}>Sign and send</MButton><MButton variant="quiet" block onClick={close}>Not yet</MButton></div>}>
-          {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={`${m.when}, ${m.days.replace(' ', '\u00a0')}`} />)}
+          {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={`${dxNew(m)}${m.when}, ${m.days.replace(' ', '\u00a0')}`} />)}
           <KV rows={[rx.dx.length > 0 && ['Diagnosis', rx.dx.join(', ')], rx.tests.length > 0 && ['Tests', rx.tests.join(', ')], rx.advice && ['Advice', rx.advice], ['Next visit', rx.back ? `In ${rx.back} days` : 'None']]} />
           <p className="small muted gap-t">Dr. Meera Nair, reg. no. MMC-2011/XXXX (sample)</p>
         </BottomSheet>
@@ -556,7 +559,7 @@ function ScreenPxConsent({ nav }) {
         <div className="gap-l" />
         <Slab>
           {PX.grants.map(g => <MRow key={g.id} lead={<Avatar>{g.initials}</Avatar>} title={g.name} sub={g.line} onClick={() => setOpen(g)} />)}
-          <MRow lead={<Avatar><I name="clock-history" /></Avatar>} title="Access log" sub="3 views this week" onClick={() => nav.push('accessLog')} />
+          <MRow lead={<Avatar><I name="clock-history" /></Avatar>} title="Who saw my records" sub="3 views this week" onClick={() => nav.push('accessLog')} />
         </Slab>
         <SectionLabel>Other uses, only if you agree</SectionLabel>
         <Slab>

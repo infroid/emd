@@ -25,7 +25,7 @@ function ScreenHelpCenter({ nav }) {
           <Slab>{FAQS.map(g => <MRow key={g.group} icon={g.icon} title={g.group.replace(' & ', ' and ')} sub={g.note && 'In an emergency, call 112'} onClick={() => setTopic(g)} />)}</Slab>
           <SectionLabel>Other ways to reach us</SectionLabel>
           <Slab>
-            <MRow icon="telephone" title="Ask for a call" sub="On the number in your account" chev={false} onClick={() => nav.toast('We will call you shortly', 'telephone')} />
+            <MRow icon="telephone" title="Ask for a call" sub="On the number in your account" chev={false} onClick={() => (window.NetSim.offline ? nav.toast('You are offline. No call was asked for', 'cloud-slash') : nav.toast('We will call you shortly', 'telephone'))} />
             <MRow icon="link-45deg" title="ABDM helpline, 14477" sub="Free, for ABHA and KYC problems" chev={false} onClick={() => nav.toast('Calling the ABDM helpline, 14477', 'telephone')} />
             <MRow icon="chat-left-text" title="Grievance Officer" sub="Answers within 15 days" onClick={() => nav.push('grievance')} />
           </Slab>
@@ -43,7 +43,7 @@ function ScreenHelpCenter({ nav }) {
 
 // ── Support chat ──────────────────────────────────────────────────────
 const CANNED = {
-  'SOS and emergencies': 'If you need help right now, call 112. Holding SOS for 3 seconds starts a request, and help is not confirmed until a service acknowledges it. A test alert, in SOS under Incident history, never sends an ambulance. What is going on?',
+  'SOS and emergencies': 'If you need help right now, call 112. Holding SOS for 3 seconds starts a request, and help is not confirmed until a service acknowledges it. A test alert, in SOS under Past requests, never sends an ambulance. What is going on?',
   'Records and ABHA': 'Your clinical records live in ABHA and come over ABDM with your consent. To fetch new ones, open Records, then From ABHA, and refresh. What are you trying to find?',
   'Visits and payments': 'Refunds take 3 to 5 days after you cancel. You can move a visit for free until 2 hours before it. Which visit is this about?',
   'Something else': 'No problem. Tell me what is going on and I will find the right person.',
@@ -255,7 +255,7 @@ function ScreenClaims({ nav }) {
       {open && <ClaimSheet c={open} nav={nav} onClose={() => setOpen(null)} />}
       {start && (
         <BottomSheet title="Have you paid already?" sub="We fill in what your records hold" onClose={() => setStart(false)}>
-          <MRow icon="hospital" title="No, ask for cashless" sub="Approval before a planned stay at a network hospital" onClick={begin(() => nav.toast('Approval request started with Sample Health', 'send'))} />
+          <MRow icon="hospital" title="No, ask for cashless" sub="Approval before a planned stay at a network hospital" onClick={begin(() => (window.NetSim.offline ? nav.toast('You are offline. Nothing was sent', 'cloud-slash') : nav.toast('Approval request started with Sample Health', 'send')))} />
           <MRow icon="receipt" title="Yes, pay me back" sub="Upload the bills you paid" onClick={begin(() => nav.push('upload'))} />
         </BottomSheet>
       )}

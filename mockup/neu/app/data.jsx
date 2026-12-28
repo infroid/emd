@@ -193,20 +193,20 @@ const REC_GROUPS = [
 ];
 
 const LABS = [
-  { id: 'lipid', title: 'Lipid Panel', lab: 'Bluebird Labs', date: 'Wed 10 Jun', status: 'Normal', tone: 'green',
+  { id: 'lipid', title: 'Lipid Panel', lab: 'Bluebird Labs', date: 'Wed 10 Jun', by: 'Dr. A. Rao', ref: 'LP-22841', status: 'Normal', tone: 'green',
     values: [
       { name: 'LDL Cholesterol', ref: 'Optimal: < 100 mg/dL', val: '92', unit: 'mg/dL', scale: [0, 200, 0, 100], flag: 'Normal', tone: 'green', icon: 'heart' },
       { name: 'HDL Cholesterol', ref: 'Optimal: > 60 mg/dL', val: '64', unit: 'mg/dL', scale: [0, 100, 60, 100], flag: 'Normal', tone: 'green', icon: 'heart' },
       { name: 'Triglycerides', ref: 'Optimal: < 150 mg/dL', val: '172', unit: 'mg/dL', scale: [0, 300, 0, 150], flag: 'Borderline', tone: 'amber', icon: 'droplet' },
       { name: 'Total / HDL ratio', ref: 'Optimal: < 5.0', val: '3.4', unit: '', scale: [0, 8, 0, 5], flag: 'Normal', tone: 'blue', icon: 'speedometer2' },
     ] },
-  { id: 'urine', title: 'Urinalysis', lab: 'Cedar Labs', date: 'Wed 18 Mar', status: 'Normal', tone: 'green', ask: 'General medicine',
+  { id: 'urine', title: 'Urinalysis', lab: 'Cedar Labs', date: 'Wed 18 Mar', by: 'Dr. A. Rao', ref: 'UR-20417', status: 'Normal', tone: 'green', ask: 'General medicine',
     values: [
       { name: 'pH', ref: 'Optimal: 5.0 to 8.0', val: '6.0', unit: '', scale: [4, 9, 5, 8], flag: 'Normal', tone: 'green' },
       { name: 'Protein', ref: 'Optimal: none', val: 'None', unit: '', flag: 'Negative', tone: 'green' },
       { name: 'Sugar', ref: 'Optimal: none', val: 'None', unit: '', flag: 'Negative', tone: 'green' },
     ] },
-  { id: 'vitd', title: 'Vitamin D', lab: 'Cedar Labs', date: 'Wed 18 Mar', status: 'Low', tone: 'red', ask: 'General medicine',
+  { id: 'vitd', title: 'Vitamin D', lab: 'Cedar Labs', date: 'Wed 18 Mar', by: 'Dr. A. Rao', ref: 'VD-20418', status: 'Low', tone: 'red', ask: 'General medicine',
     values: [{ name: 'Vitamin D, 25-OH', ref: 'Optimal: 30 to 100 ng/mL', val: '18', unit: 'ng/mL', scale: [0, 120, 30, 100], flag: 'Low', tone: 'red' }] },
 ];
 
@@ -375,7 +375,7 @@ const ABHA = {
       from: '1 Mar 2026', to: '18 Apr 2026', grantedOn: '18 Apr 2026', expires: 'in 22 days', accesses: 3 },
     { id: 'c2', grantedTo: 'Lakeside Hospital', org: 'Cardiology dept.', kind: 'Hospital', tone: 'blue', initials: 'LH',
       purpose: 'Care Management', hiTypes: ['OPConsultation', 'DiagnosticReport', 'Prescription'],
-      from: '1 Jan 2026', to: '12 Jun 2026', grantedOn: '12 Jun 2026', expires: 'in 5 months', accesses: 1 },
+      from: '1 Jan 2026', to: '12 Jun 2026', grantedOn: '11 Jun 2026', expires: 'in 5 months', accesses: 1 },
   ],
   // Ended, stopped or denied
   history: [
@@ -417,14 +417,9 @@ const CAT_RECORDS = {
     ['Endocrine check-in', 'Dr. Desai · Apr 2026', 'Signed', 'green'],
     ['Annual physical', 'Dr. Rivera · 2025', 'Signed', 'blue'],
   ],
-  vitals: [
-    ['Blood pressure', '124/79 · today', 'Normal', 'green', 'vital:bp'],
-    ['Heart rate', '68 bpm · resting', 'Normal', 'green', 'vital:hr'],
-    ['Blood glucose', '112 mg/dL · fasting', 'Watch', 'amber', 'vital:glucose'],
-    ['Weight & BMI', '78 kg · 24.7', 'Normal', 'blue', 'vital:weight'],
-    ['Temperature', '36.8 °C', 'Normal', 'green', 'vital:temp'],
-    ['Activity', '6,420 steps today', 'On track', 'amber', 'vital:steps'],
-  ],
+  // always the newest readings, so a value you log shows here too
+  get vitals() { return ['bp', 'hr', 'glucose', 'weight', 'temp', 'steps'].map(vitalNow).map(v => [v.name, `${v.current} ${v.unit} · ${v.readings[0][1].split(' · ')[0].toLowerCase()}`, v.words || 'Normal', v.off ? 'amber' : 'green', `vital:${v.key}`]); },
+  rx: [],   // prescriptions on paper. The medicines themselves are in RX
   vax: [
     ['Influenza', 'Oct 2025', 'Up to date', 'green'],
     ['COVID-19 booster', 'Sep 2025 · CoWIN', 'Up to date', 'green'],
@@ -507,24 +502,24 @@ const VITALS = {
   hr:      { label: 'Heart rate', unit: 'bpm', current: '68', status: 'Normal', tone: 'green', ref: 'Resting · healthy range 60–100', source: 'Smartwatch · continuous', band: [60, 100], scale: [40, 120],
              series: [74, 72, 75, 71, 73, 70, 69, 72, 70, 68, 71, 67, 69, 68],
              readings: [['68 bpm', 'Today · 9:20 AM'], ['67 bpm', 'Yesterday · 10:02 PM'], ['71 bpm', 'Yesterday · 8:14 AM'], ['69 bpm', 'Tue · 9:44 PM']],
-             insight: 'Resting heart rate is down about 4 bpm over two weeks.' },
+             insight: 'About 3 bpm lower this week than the week before.' },
   bp:      { label: 'Blood pressure', unit: 'mmHg', current: '124/79', status: 'Normal', tone: 'green', ref: 'Target · below 130/85', source: 'Home cuff · manual log', band: [90, 130], scale: [80, 160],
              series: [131, 128, 130, 127, 126, 129, 125, 127, 124, 126, 123, 125, 124, 124],
              series2: [84, 82, 83, 81, 82, 80, 81, 80, 79, 80, 78, 80, 79, 79],
              readings: [['124/79', 'Today · 8:05 AM'], ['125/80', 'Yesterday · 8:12 AM'], ['123/78', 'Wed · 8:30 AM'], ['126/80', 'Tue · 8:02 AM']],
-             insight: 'Systolic is holding under your 130 target for 9 days in a row.' },
+             insight: 'The top number has been under 130 for 11 days in a row.' },
   glucose: { label: 'Blood glucose', unit: 'mg/dL', current: '112', status: 'Slightly high', tone: 'amber', ref: 'Fasting · target 80–110', source: 'Glucometer · fasting', band: [80, 110], scale: [60, 160],
              series: [121, 118, 124, 115, 117, 112, 119, 114, 116, 111, 113, 116, 110, 112],
              readings: [['112 mg/dL', 'Today · 7:40 AM'], ['110 mg/dL', 'Yesterday · 7:35 AM'], ['116 mg/dL', 'Wed · 7:50 AM'], ['113 mg/dL', 'Tue · 7:42 AM']],
-             insight: 'Fasting glucose is 2 mg/dL above target on average. Your A1c recheck is due in 9 days.' },
-  weight:  { label: 'Weight', unit: 'kg', current: '78.0', status: 'BMI 24.7', tone: 'green', ref: 'Goal · 75 kg by August', source: 'Smart scale · weekly', goal: 75, scale: [70, 85],
+             insight: 'The average is 6 above your target.', due: 'Your A1c recheck is due in 9 days.' },
+  weight:  { label: 'Weight', unit: 'kg', current: '78.0', status: 'BMI 24.7', tone: 'green', ref: 'Goal · 75 kg by August', source: 'Smart scale · weekly', goal: 75, by: ' by August', scale: [70, 85],
              series: [80.2, 80.0, 79.6, 79.8, 79.4, 79.1, 79.2, 78.8, 78.9, 78.5, 78.4, 78.2, 78.1, 78.0],
              readings: [['78.0 kg', 'Today · 7:00 AM'], ['78.1 kg', 'Mon · 7:05 AM'], ['78.4 kg', '18 May · 7:02 AM'], ['78.9 kg', '11 May · 7:10 AM']],
-             insight: '2.2 kg down since April.' },
+             insight: '2.2\u00a0kg down since April.' },
   steps:   { label: 'Activity', unit: 'steps', current: '6,420', status: 'On track', tone: 'amber', ref: 'Goal · 8,000 steps/day', source: 'Phone + smartwatch', goal: 8000, scale: [0, 10000],
              series: [5200, 7100, 6400, 4800, 8200, 7600, 3900, 6800, 7200, 5900, 6100, 8400, 7000, 6420],
              readings: [['6,420 steps', 'Today'], ['7,000 steps', 'Yesterday'], ['8,400 steps', 'Wed'], ['6,100 steps', 'Tue']],
-             insight: 'You hit your 8k goal twice this week. An evening walk usually closes the gap.' },
+             insight: 'You reached your goal on 2 of 14 days. An evening walk can close the gap.' },
   temp:    { label: 'Temperature', unit: '°C', current: '36.8', status: 'Normal', tone: 'green', ref: 'Normal · 36.1–37.2', source: 'Thermometer · manual', band: [36.1, 37.2], scale: [35.5, 38.5],
              series: [36.7, 36.8, 36.6, 36.9, 36.8, 36.7, 36.8, 37.0, 36.8, 36.7, 36.8, 36.9, 36.7, 36.8],
              readings: [['36.8 °C', 'Today · 8:00 AM'], ['36.7 °C', 'Yesterday'], ['36.9 °C', 'Wed'], ['36.8 °C', 'Tue']],
@@ -539,8 +534,13 @@ function vitalNow(key) {
   const b = VITALS[key], n = parseFloat(String(b.current).replace(/,/g, '')), low2 = parseFloat(String(b.current).split('/')[1]);
   const [lo, hi] = b.band || [null, null];
   const where = b.band ? ((key === 'bp' ? n >= hi || low2 >= 85 : n > hi) ? 'above' : n < lo ? 'below' : 'in') : 'in';
-  const target = key === 'bp' ? 'below 130/85' : b.band ? `${lo} to ${hi}` : `${b.goal.toLocaleString()} ${b.unit}`;
+  const target = key === 'bp' ? 'below 130/85' : b.band ? `${lo} to ${hi}${{ glucose: ', fasting', hr: ', at rest' }[key] || ''}` : `${b.goal.toLocaleString()} ${b.unit}${b.by || ''}`;   // a target only means something for the state it was set for
   return { ...b, key, name: VITAL_NAMES[key], icon: VITAL_ICONS[key], n, lo, hi, where, off: where !== 'in', words: where === 'in' ? '' : `${where === 'above' ? 'Above' : 'Below'} target`, target };
+}
+// The last two weeks in one line, worked out from the readings, and where they come from
+function vitalSpan(v) {
+  const f = (n) => n.toLocaleString('en-US', { maximumFractionDigits: v.key === 'weight' || v.key === 'temp' ? 1 : 0 }), mean = v.series.reduce((a, b) => a + b, 0) / v.series.length;
+  return `${v.key === 'bp' ? 'Top number: average' : 'Average'} ${f(mean)}, from ${f(Math.min(...v.series))} to ${f(Math.max(...v.series))}.${v.insight && ` ${v.insight}`}${v.due ? ` ${v.due}` : ''} Read from your ${v.source.split(' · ')[0].toLowerCase().replace(' + ', ' and ')}.`;
 }
 // add a reading to the shared data, so every screen shows it. The sentence about the last two weeks no longer holds, so it goes
 function logVital(key, value, value2) {
@@ -583,7 +583,7 @@ const FAQS = [
   { group: 'Records & ABHA', icon: 'file-medical', tone: 'blue', qs: [
     ['Where do my records live?', 'Hospital and lab records stay with the place that made them and come to you over ABDM, with your consent. What you add yourself is kept in EaseMyDisease.'],
     ['How do I add an old paper report?', 'Open Records, tap the plus and take a photo. We read the values, you check them, and then they are filed.'],
-    ['Who can see my records?', 'Nobody without your consent. Open You, then Privacy, then Access log to see every view. To stop someone, open ABHA, then Consent.'],
+    ['Who can see my records?', 'Nobody without your consent. Open You, then Privacy, then Who saw my records to see every view. To stop someone, open ABHA, then Consent.'],
   ] },
   { group: 'Consults & payments', icon: 'chat-dots', tone: 'purple', qs: [
     ['How do video consults work?', 'Pick a time, pay in the app and join from Appointments. Notes and prescriptions are in Records after the call.'],
@@ -609,7 +609,7 @@ const ACTIVITY = [
   { icon: 'clipboard2-pulse', tone: 'blue', title: 'Lipid panel added and read', sub: 'Bluebird Labs', when: 'Today · 9:02 AM', go: ['labDetail', { id: 'lipid' }] },
   { icon: 'share', tone: 'green', title: 'Records shared with Dr. Rao', sub: 'Cardiology · expires in 7 days', when: 'Yesterday · 4:10 PM', go: ['accessLog', {}] },
   { icon: 'capsule', tone: 'purple', title: 'Metformin refill requested', sub: '60 tablets · Maple Pharmacy', when: 'Yesterday · 9:30 AM', go: ['orderTrack', { id: 'ord1' }] },
-  { icon: 'calendar-check', tone: 'blue', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon · 2:22 PM', go: ['apptDetail', { id: 1 }] },
+  { icon: 'calendar-check', tone: 'blue', title: 'Visit on Tue 16 Jun confirmed', sub: 'Dr. Amita Rao · 3:00 PM', when: 'Mon · 2:22 PM', go: ['apptDetail', { id: 1 }] },
   { icon: 'check2', tone: 'green', title: 'SOS test alert — resolved', sub: 'Drill · contacts acknowledged', when: 'Sat · 9:14 PM', go: ['incidentDetail', { id: 'inc2' }] },
   { icon: 'shield-fill-check', tone: 'amber', title: 'Vault backed up', sub: '286 records synced', when: '20 May', go: null },
   { icon: 'activity', tone: 'red', title: 'BP logged — 124/79', sub: 'Within your target range', when: '19 May · 8:05 AM', go: ['vitalDetail', { metric: 'bp' }] },
@@ -658,8 +658,8 @@ const GENERICS = {
   2: { name: 'Omeprazole 20 mg (generic)',    maker: 'Jan Aushadhi',                price: 38 },
   3: { name: 'Cetirizine syrup (generic)',    maker: 'Cipla Generics',              price: 34 },
   4: { name: 'Latanoprost 0.005% (generic)',  maker: 'Sun Pharma',                  price: 165 },
-  5: { name: 'Salbutamol 100 mcg inhaler',    maker: 'same salt as Albuterol',      price: 190 },
-  6: { name: 'Glargine biosimilar 20 U',      maker: 'Biocon · doctor-approved',    price: 640 },
+  5: { name: 'Salbutamol 100 mcg inhaler',    maker: 'Cipla Generics',              price: 190 },
+  6: { name: 'Glargine biosimilar 20 U',      maker: 'Biocon',                      price: 640 },
 };
 const ORDERS = [
   { id: 'ord1', pharmacy: 'Maple Pharmacy', branch: 'Koramangala 4th Block', status: 'Out for delivery', stage: 3, eta: 'Arriving ~1:40 PM', placed: 'Today · 10:12 AM', total: '₹222', tone: 'green', active: true, partner: 'Ravi K', vehicle: 'Bike · KA 05 MJ 4412', otp: '4471',
@@ -765,4 +765,4 @@ function saveUser(x) {
   USER.age = born ? today.getFullYear() - born.getFullYear() - (today < new Date(today.getFullYear(), born.getMonth(), born.getDate()) ? 1 : 0) : null;
 }
 const ALLERGY_GROUPS = { penicillin: /cillin|augmentin|amoxyclav|co-amoxiclav/i };
-window.DB = { ALLERGY_GROUPS, DAY_DOSES, DOSES, logDose, now, MONTH_WORDS, monthAt, readDay, dayText, USER, saveUser, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };
+window.DB = { ALLERGY_GROUPS, DAY_DOSES, DOSES, logDose, now, MONTH_WORDS, monthAt, readDay, dayText, USER, saveUser, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, vitalSpan, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };

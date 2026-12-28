@@ -96,7 +96,7 @@ function ScreenRefillCart({ nav, params = {} }) {
   const toggle = (id) => setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id]));
   const shown = listed.map(id => active.find(r => r.id === id)), rest = active.filter(r => !listed.includes(r.id)), chosen = active.filter(r => picked.includes(r.id));
   const total = sumFor(chosen.map(r => r.id), gens), withGen = shown.filter(r => genFor(r.id)), needRx = chosen.filter(r => rxOnly(r.id));
-  const row = (r) => { const g = swapped(r.id, gens); return <MRow key={r.id} pic={picOf(r)} title={g ? g.name : r.name} sub={g ? `Instead of ${r.name}, ${packOf(r)}` : `${r.dose.replace(/ /g, '\u00a0')}, ${packOf(r)}`} value={rupees(effPriceFor(r.id, gens))} picked={picked.includes(r.id)} square onClick={() => toggle(r.id)} />; };
+  const row = (r) => { const g = swapped(r.id, gens); return <MRow key={r.id} pic={picOf(r)} title={g ? g.name : `${r.name} ${r.dose.replace(/ /g, '\u00a0')}`} sub={g ? `Instead of ${r.name}, ${packOf(r)}` : `${supplyWords(r)}, pack\u00a0of\u00a0${r.qty}`} value={rupees(effPriceFor(r.id, gens))} picked={picked.includes(r.id)} square onClick={() => toggle(r.id)} />; };
   const closeAdd = () => { setListed(l => [...new Set([...l, ...picked])]); setSheet(null); };
   const next = () => { cartDraft = { of: params, listed, picked, gens }; nav.push('pharmacyPick', { items: chosen.map(r => r.id), gens, pharmacy: params.pharmacy }); };
   const g = review && genFor(review.id);

@@ -64,16 +64,17 @@ function ScreenSos({ nav }) {
             onPointerDown={begin} onPointerUp={() => stop(false)} onPointerLeave={() => stop(false)} />
         </div>
         <span id="sos-how" className="sr">Press and hold for three seconds. With a keyboard, press Enter to open a confirmation first.</span>
-        <p className={`center small gap-t ${online ? 'muted' : 'warn'}`}>{online ? 'It is only help once a service answers.' : 'You are offline, an SOS cannot be sent. Call 112.'}</p>
+        <p className={`center small gap-t ${online ? 'muted' : 'warn'}`}>{online ? `It is only help once a service answers.${loc.granted ? '' : ' Say where you are.'}` : 'You are offline, an SOS cannot be sent. Call 112 and say where you are.'}</p>
         <div className="gap" />
         <MButton variant="secondary" red block onClick={() => callNote(nav, '112')}>Call 112</MButton>
         <div className="gap-l" />
         <Slab>
           <MRow icon="person-vcard" title="Medical ID" sub={`${USER.blood}, ${USER.allergies.length} allergies`} onClick={() => nav.push('medical')} />
           <MRow icon="people" title="Contacts" sub={`${CONTACTS.length} saved`} onClick={() => nav.push('contacts')} />
-          <MRow icon="geo-alt" title="Location" sub={loc.granted ? 'On' : loc.perm === 'denied' ? 'Blocked in settings' : 'Not shared yet'} tone={loc.granted ? '' : 'warn'} onClick={() => nav.toast('This demo never reads or sends your location', 'geo-alt')} />
+          <MRow icon="geo-alt" title="Location" sub={loc.perm === 'denied' ? 'Blocked, allow in Settings' : loc.perm === 'unsupported' ? loc.words : `${loc.granted ? 'On' : 'Off'}, share now`} tone={loc.granted ? '' : 'warn'} chev={false}
+            onClick={() => nav.toast(loc.perm === 'denied' ? 'Demo only. This would open Settings, Location' : 'Demo only. This would share your location', 'geo-alt')} />
         </Slab>
-        <p className="center small muted gap-t">Ambulance 108, patient transport 102. This demo sends nothing.</p>
+        <p className="center small muted gap-t">Ambulance 108, patient transport 102.<br />This demo sends nothing.</p>
       </div>
       {confirmSend && (
         <BottomSheet title="Ask for emergency help?" sub="Help is only confirmed once a service answers. Call 112 if you need it now." onClose={back}>
@@ -100,15 +101,15 @@ const SOS_SIM = [
   ['failed', 'Sending fails', 'Delivery is not confirmed'],
   ['offline', 'No connection', 'Nothing leaves the phone'],
 ];
-const SOS_DATA = 'Last known location, Medical ID, contact list';
+const SOS_DATA = ['Last known location', 'Medical ID', 'Contact list'];
 
 // What a simulated answer carries. `responder` stays empty unless the tester asks for confirmed values.
-function makeAck(withResponder) {
+function makeAck(withResponder, located) {
   const at = window.DB.now();
   return {
     at, provider: 'Simulated control room',
     caseId: `SIM-${at.getFullYear()}-${Math.floor(Math.random() * 9000) + 1000}`,
-    accepted: ['Last known location', 'Medical ID', 'contact list'],
+    accepted: SOS_DATA.slice(located ? 0 : 1),
     responder: withResponder ? { unit: 'Unit 12', level: 'basic life support', vehicle: 'KA-01-AB-1234', etaMin: 9, verifiedAt: at } : null,
   };
 }
@@ -148,7 +149,7 @@ function ScreenSosRequest({ nav }) {
     const t = setTimeout(() => {
       if (!online || sim === 'offline') return setPhase('offline');
       if (sim === 'failed') return setPhase('failed');
-      if (sim === 'ack') { setAck(makeAck(named)); return setPhase('ack'); }
+      if (sim === 'ack') { setAck(makeAck(named, loc.granted)); return setPhase('ack'); }
       setPhase('unack');
     }, 1600);
     return () => clearTimeout(t);
@@ -169,7 +170,8 @@ function ScreenSosRequest({ nav }) {
   };
 
   const now = SOS_PHASE[phase], failed = phase === 'failed' || phase === 'offline', crew = ack && ack.responder;
-  const text = crew ? 'Their estimate, not live tracking. Nobody is confirmed to have left.' : phase === 'offline' && online && sim !== 'offline' ? 'No service has it. You are back online, try again now or call 112.' : now.text;
+  const where = (s) => (loc.granted || ack ? s : s.replace(/(call.112)\.$/i, '$1 and say where you are.'));   // nothing else tells them
+  const text = where(crew ? 'Their estimate, not live tracking. Nobody is confirmed to have left.' : phase === 'offline' && online && sim !== 'offline' ? 'No service has it. You are back online, try again now or call 112.' : now.text);
   return (
     <>
       <MHeader leading={<MBack icon="x-lg" onClick={() => setLeaving(true)} ariaLabel="Cancel request" />} title="Your SOS" />
@@ -186,7 +188,7 @@ function ScreenSosRequest({ nav }) {
         {failed ? <Keys items={[
           { icon: 'arrow-clockwise', label: 'Try again', onClick: () => send() },
           { icon: 'chat-dots', label: 'Send SMS', onClick: () => nav.toast('This demo sends no SMS', 'chat-dots') },
-          { icon: 'geo-alt', label: 'Location', aria: 'Share location', onClick: () => nav.toast('This demo never reads or sends your location', 'geo-alt') },
+          { icon: 'geo-alt', label: 'Location', aria: 'Share location', onClick: () => nav.toast('Demo only. This would share your location', 'geo-alt') },
           { icon: 'people', label: 'Contacts', aria: 'Call your contacts', onClick: () => nav.push('contacts') },
         ]} /> : <Slab label="Who was told">
           {ack ? <MRow icon="headset" title={ack.provider} sub={crew ? `${crew.unit}, ${crew.vehicle}` : 'No crew or arrival time yet'} tone={crew ? '' : 'warn'} />
@@ -200,7 +202,7 @@ function ScreenSosRequest({ nav }) {
             crew && ['Crew', `${crew.unit}, ${crew.level}, confirmed ${fmtClock(crew.verifiedAt)}`],
             ['Connection', cut ? (began ? 'Dropped while sending' : 'Offline') : online ? 'Online' : 'Offline now, sent while online'],
             ['Location', loc.words],
-            [ack ? 'They accepted' : 'Tried to send', ack ? ack.accepted.join(', ') : SOS_DATA],
+            [ack ? 'They accepted' : 'Tried to send', ack ? ack.accepted.join(', ') : SOS_DATA.slice(loc.granted ? 0 : 1).join(', ')],
           ]} />
         </MDisclosure>
         <ProtoBox>

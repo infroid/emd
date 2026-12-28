@@ -6,6 +6,8 @@ the top left. A screen asks or answers **one** question. The answer is large, ev
 Open `index.html` through any static server, for example `python3 -m http.server` in this folder.
 Add `?s=rx` for one screen, `?t=dark` for dark, `?still` to switch motion off.
 
+What every screen must be able to do, and what moved or was left out, is in [`FEATURES.md`](FEATURES.md).
+
 ## The ten rules
 
 1. **One question a screen, one hero, one filled button.** The hero is a dial, a big number, a person or a

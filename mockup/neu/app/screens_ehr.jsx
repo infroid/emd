@@ -63,7 +63,7 @@ function shareSpan(cat, when) {
 function ScreenCat({ nav, params }) {
   const { REC_CATS, CAT_RECORDS, LABS, labSummary, clinicalState } = window.DB;
   const cat = REC_CATS.find(c => c.id === params.id) || { title: params.title || 'Records' };
-  const rows = CAT_RECORDS[params.id] || [['Record', 'Today', 'Saved', 'gray']];
+  const rows = CAT_RECORDS[params.id] || [['Record', 'Today', 'Saved', 'gray']];   // empty until the first paper is saved there
   const [az, setAz] = useState(false), [menu, setMenu] = useState(false);
   const sorted = az ? [...rows].sort((a, b) => a[0].localeCompare(b[0])) : rows;
   const open = (r) => {
@@ -76,21 +76,24 @@ function ScreenCat({ nav, params }) {
   const flag = (r) => {
     const lab = (r[4] || '').startsWith('lab:') && LABS.find(l => l.id === r[4].slice(4));
     const s = lab ? labSummary(lab) : { state: clinicalState(r[2]), long: r[2] };
+    if (/^vital:/.test(r[4]) && s.state === null) return [s.long, 'warn'];   // above or below the person's own target
+    if (/^(due |original only)/i.test(r[2])) return [r[2], ''];
     return s.state && !['normal', 'resolved'].includes(s.state) ? [s.long, s.state === 'abnormal' ? 'bad' : s.state === 'borderline' ? 'warn' : ''] : null;
   };
+  const sub = (r, f) => { const text = r[1].replace(' · ', ', '), word = f && f[0].toLowerCase(); return word && !text.toLowerCase().endsWith(word) ? `${text}, ${word}` : text; };   // the date stays, also when something needs a look
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={cat.title} trailing={<MIconBtn icon="three-dots" onClick={() => setMenu(true)} ariaLabel="More" />} />
       {menu && <MMenu onClose={() => setMenu(false)} items={[
         { icon: az ? 'sort-down' : 'sort-alpha-down', label: az ? 'Newest first' : 'Sort A to Z', onClick: () => setAz(!az) },
-        { icon: 'share', label: 'Share all', onClick: () => nav.push('share', { what: cat.title, span: shareSpan(params.id, rows.map(r => r[1])) }) },
-      ]} />}
+        rows.length > 0 && { icon: 'share', label: `Share all ${rows.length}`, onClick: () => nav.push('share', { what: cat.title, span: shareSpan(params.id, rows.map(r => r[1])) }) },
+      ].filter(Boolean)} />}
       <div className="scroll">
-        <Slab>
-          {sorted.map((r) => { const f = flag(r); return <MRow key={rows.indexOf(r)} title={r[0]} sub={f ? `${r[1].split(' · ')[0]}, ${f[0].toLowerCase()}` : r[1].replace(' · ', ', ')} tone={f && f[1]} onClick={() => open(r)} />; })}
-        </Slab>
+        {rows.length ? <Slab>
+          {sorted.map((r) => { const f = flag(r); return <MRow key={rows.indexOf(r)} title={r[0]} sub={sub(r, f)} tone={f && f[1]} onClick={() => open(r)} />; })}
+        </Slab> : <StateEmpty icon="folder2" title="Nothing here yet" actionLabel="Add a record" onAction={() => nav.push('upload')}>Take a photo of a paper and save it here.</StateEmpty>}
       </div>
-      <Foot><MButton variant="secondary" block icon="plus-lg" onClick={() => nav.push('upload')}>Add a record</MButton></Foot>
+      {rows.length > 0 && <Foot><MButton variant="secondary" block icon="plus-lg" onClick={() => nav.push('upload')}>Add a record</MButton></Foot>}
     </>
   );
 }
@@ -108,7 +111,7 @@ function ScreenLabDetail({ nav, params }) {
       ]} />}
       <div className="scroll">
         <h2 className="say">{sum.flagged.length ? (lab.values.length === 1 ? 'This one needs a look' : `${sum.flagged.length} of ${lab.values.length} ${sum.flagged.length > 1 ? 'need' : 'needs'} a look`) : sum.long}</h2>
-        <p className="muted">{sum.top ? `${sum.top.name}, ${(sum.top.flag || 'not reviewed').toLowerCase()}. Ask your doctor what it means for you.` : lab.own ? 'You added this one yourself.' : 'Reviewed by Dr. A. Rao.'}</p>
+        {(sum.top || lab.own) && <p className="muted">{sum.top ? `${sum.top.name}, ${(sum.top.flag || 'not reviewed').toLowerCase()}. Ask your doctor what it means for you.` : 'You added this one yourself.'}</p>}
         <div className="gap-l" />
         <Slab>
           {sorted.map(v => {
@@ -117,11 +120,12 @@ function ScreenLabDetail({ nav, params }) {
               <div className="lab" key={v.name}>
                 <div className="spread"><span className="t">{v.name}</span><span className={`v ${st === 'abnormal' ? 'bad' : flagged(v) ? 'warn' : ''}`}>{v.val}{v.unit && <small>{v.unit}</small>}</span></div>
                 {!isNaN(n) && <Range small value={n} min={mn} max={mx} lo={lo} hi={hi} label={`${v.val} ${v.unit}, ${v.flag}. ${v.ref}`} />}
-                <span className="small muted">{v.ref.replace('Optimal: < ', 'Target below ').replace('Optimal: > ', 'Target above ').replace('Optimal: ', 'Target ')}{v.note && `. ${v.note}`}</span>
+                <span className="small muted">{v.ref.replace('Optimal: < ', 'Target below ').replace('Optimal: > ', 'Target above ').replace('Optimal: ', 'Target ')}{v.note ? `. ${v.note}` : flagged(v) && `, ${v.flag.toLowerCase()}`}</span>
               </div>
             );
           })}
         </Slab>
+        {lab.by && <p className="small muted gap-t">Reviewed by {lab.by}. Lab reference {lab.ref}</p>}
         {lab.paper && <><SectionLabel>Also on the paper</SectionLabel><Slab><KV rows={lab.paper} /></Slab></>}
       </div>
       <Foot><MButton block onClick={() => nav.push('share', { what: lab.title, span: shareSpan('labs', [lab.date]) })}>Share with a doctor</MButton></Foot>
@@ -141,10 +145,10 @@ function ScreenShare({ nav, params }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={`Share ${what}`} />
       <div className="scroll">
         <SectionLabel>With</SectionLabel>
-        <Slab choice="Share with">{DOCTORS.slice(0, 3).map(d => <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={d.spec} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
+        <Slab choice="Share with">{DOCTORS.slice(0, 3).map(d => <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={`${d.spec}, ${d.hospital}`} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
         <SectionLabel>For</SectionLabel>
         <MSeg label="Access ends after" options={['24 hours', '7 days', '30 days']} value={expiry} onChange={setExpiry} />
-        <p className="small muted gap-t">{doc.name} can view it, not download or change it. You can stop sharing any time, but not undo what was already seen.</p>
+        <p className="small muted gap-t">This covers every {hiWords(span.hiTypes).toLowerCase()} dated {span.from === span.to ? span.from : `${span.from} to ${span.to}`}. {doc.name} can view, not download or change. You can stop sharing any time, but not undo what was already seen.</p>
       </div>
       <Foot><MButton block onClick={share}>Share for {expiry}</MButton></Foot>
     </>

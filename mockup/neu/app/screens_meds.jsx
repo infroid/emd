@@ -6,7 +6,7 @@ const supplyLow = (r) => r.left <= (r.refillAt ?? 1);
 const supplyWords = (r) => (r.left === 0 ? 'None left' : `${r.left} ${r.left === 1 ? window.DB.supplyUnit(r.type).replace(/s$/, '') : window.DB.supplyUnit(r.type)} left`);
 
 function ScreenRx({ nav }) {
-  const { RX, medTypeImg } = window.DB, [past, setPast] = useState(false);
+  const { RX, CAT_RECORDS, medTypeImg } = window.DB, papers = CAT_RECORDS.rx.length, [past, setPast] = useState(false);
   const active = RX.filter(r => r.active), done = RX.filter(r => !r.active);
   const low = active.filter(supplyLow).sort((a, b) => a.left - b.left), steady = active.filter(r => !supplyLow(r));
   const row = (r, sub, tone) => <MRow key={r.id} pic={medTypeImg(r.type).replace(/^.*\/|\.webp$/g, '')} title={`${r.name} ${r.dose}`} sub={sub} tone={tone} onClick={() => nav.push('rxDetail', { id: r.id })} />;
@@ -19,11 +19,14 @@ function ScreenRx({ nav }) {
           <Slab>{low.map(r => row(r, supplyWords(r), 'warn'))}<MButton block onClick={() => nav.push('refillCart')}>Order refills</MButton></Slab>
         </>}
         <SectionLabel action="Past" onAction={() => setPast(true)}>Taking now</SectionLabel>
-        <Slab>{steady.map(r => row(r, r.freq))}</Slab>
+        <Slab>
+          {steady.map(r => row(r, r.freq))}
+          {!low.length && <MRow icon="bag" title="Pharmacy" sub="Refills, orders, prescriptions" onClick={() => nav.push('pharmacy')} />}
+        </Slab>
         <SectionLabel>94% taken this week</SectionLabel>
         <Beads values={[1, 1, .5, 1, 1, 1, .3]} labels={['F', 'S', 'S', 'M', 'T', 'W', 'T']} label="Doses taken each day: five full days, one part, today in progress" />
       </div>
-      {past && <BottomSheet title="Past medicines" onClose={() => setPast(false)} foot={<MButton variant="quiet" block onClick={() => setPast(false)}>Close</MButton>}>{done.map(r => row(r, r.by))}</BottomSheet>}
+      {past && <BottomSheet title="Past medicines" onClose={() => setPast(false)} foot={<MButton variant="quiet" block onClick={() => setPast(false)}>Close</MButton>}>{done.map(r => row(r, r.by))}<MRow pic="report" title="Prescription history" sub={papers ? `${countOf(papers, 'paper')} saved` : 'Papers you add are kept here'} onClick={() => nav.push('catDetail', { id: 'rx' })} /></BottomSheet>}
     </>
   );
 }
@@ -80,6 +83,17 @@ function ReminderSheet({ list, setList, onClose }) {
   );
 }
 
+// The last 14 full days of a medicine with fixed times: how much of each day was taken, oldest first.
+// The sample data only has a share, so the missed doses are spread over the days the same way every time
+const MISSED_ON = [9, 4, 12, 1, 7, 10, 2];
+function twoWeeks(r) {
+  const perDay = r.active && ({ 'Twice daily': 2, 'Three times daily': 3 }[r.freq] || (/^(once|daily)/i.test(r.freq) && 1));
+  if (!perDay || !r.adherence) return null;
+  const total = 14 * perDay, taken = Math.round(total * r.adherence / 100), days = Array(14).fill(1);
+  for (let i = 0; i < total - taken; i++) days[MISSED_ON[i % MISSED_ON.length]] -= 1 / perDay;
+  return { total, taken, missed: total - taken, days };
+}
+
 function ScreenRxDetail({ nav, params }) {
   const { RX, GENERICS, MED_PRICES, supplyUnit } = window.DB, [r] = useState(() => RX.find(x => x.id === params.id) || RX[0]);
   const unit = supplyUnit(r.type), total = r.qty || Math.max(r.left, 30), gen = r.active && (GENERICS || {})[r.id];
@@ -89,7 +103,7 @@ function ScreenRxDetail({ nav, params }) {
   const [menu, setMenu] = useState(false), [sheet, setSheet] = useState(null), [draft, setDraft] = useState(supply);
   const low = supply <= refillAt, on = rem.filter(x => x.on);
   const setLeft = (n) => { r.left = n; setSupply(n); };
-  const logDose = ({ actual }) => { const n = window.DB.logDose(r, { at: actual }); setSupply(n); nav.toast(n ? `Dose saved, ${n} ${unit} left` : 'Dose saved. That was the last one'); };
+  const logDose = ({ actual }) => { const n = window.DB.logDose(r, { at: actual }); setSupply(n); nav.toast(n ? `Dose saved, ${n} ${unit} left` : supply ? 'Dose saved. That was the last one' : 'Dose saved. Now correct your count'); };
   const edit = (which, value) => { setDraft(value); setSheet(which); };
   const order = () => (window.NetSim.offline ? nav.toast('You are offline. Nothing was ordered', 'cloud-slash') : nav.push('refillCart', { add: r.id }));
   const leave = (msg, icon) => { nav.pop(); nav.toast(msg, icon); };
@@ -99,29 +113,39 @@ function ScreenRxDetail({ nav, params }) {
       : { icon: 'arrow-counterclockwise', label: 'Take it again', onClick: () => { r.active = true; leave(`${r.name} is back in your list`); } },
     { icon: 'trash3', label: 'Delete', tone: 'danger', onClick: () => setSheet('delete') },
   ];
-  const close = () => setSheet(null);
+  const close = () => setSheet(null), two = twoWeeks(r);
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={r.name} sub={r.dose} trailing={<MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setMenu(true)} />} />
       {menu && <MMenu items={menuItems} onClose={() => setMenu(false)} />}
       <div className="scroll">
-        <Dial size={220} value={supply} max={total} tone={supply === 0 ? 'late' : low ? 'watch' : 'done'} label={`${supply} of ${total} ${unit} left`}>
-          <span className="n">{supply}</span><span className="s">of {total} {unit} left</span>
+        <Dial size={220} value={supply} max={total} tone={supply === 0 ? 'late' : low ? 'watch' : 'done'} label={`${supply} of ${total} ${unit} left${low && supply ? ', running low' : ''}`}>
+          <span className="n">{supply}</span><span className="s">of {total} {unit} left</span>{low && supply > 0 && <span className="s warn">Running low</span>}
         </Dial>
         <div className="gap-l" />
         <Slab>
-          <MRow icon="clock" title={r.freq} sub={`${r.by}, ${r.refills} refills left`} />
+          <MRow icon="clock" title={r.freq} sub={`${r.by}, ${countOf(r.refills, 'refill')} left`} />
           {r.active && <MRow icon="alarm" title="Reminders" sub={on.length ? on.map(x => fmtTime(x.time)).join(', ') : 'None set'} onClick={() => setSheet('reminders')} />}
           {r.active && <MRow icon="bell" title="Refill alert" sub={`When ${refillAt} ${unit} are left`} onClick={() => edit('threshold', refillAt)} />}
           {gen && <MRow icon="tag" title={`Save ${Math.round((1 - gen.price / (MED_PRICES[r.id] || 120)) * 100)}% with a generic`} sub={gen.name} onClick={() => setSheet('substitution')} />}
-          <MRow icon="graph-up" title="Taken, last 14 days" value={`${r.adherence}%`} />
+          {two ? <MRow icon="graph-up" title="Taken, last 14 days" value={`${two.taken} of ${two.total}`} onClick={() => setSheet('taken')} /> : !r.active && <MRow icon="graph-up" title="Taken" value={`${r.adherence}%`} />}
         </Slab>
       </div>
-      {r.active && <Foot><div className="btns"><MButton variant={low ? 'secondary' : 'primary'} onClick={() => setSheet('dose')} disabled={!supply}>Log a dose</MButton><MButton variant={low ? 'primary' : 'secondary'} onClick={order}>Order refill</MButton></div></Foot>}
+      {r.active && <Foot><div className="btns"><MButton variant={low ? 'secondary' : 'primary'} onClick={() => setSheet('dose')}>Log a dose</MButton><MButton variant={low ? 'primary' : 'secondary'} onClick={order}>Order refill</MButton></div></Foot>}
 
       {sheet === 'delete' && <ConfirmSheet title={`Delete ${r.name}?`} sub="Its count and reminders go too. To stop taking it, mark it as finished." confirmLabel="Delete" onClose={close} onConfirm={() => { RX.splice(RX.indexOf(r), 1); leave(`${r.name} deleted`, 'trash3'); }} />}
       {sheet === 'dose' && <MedConfirmSheet nav={nav} rx={r} kind="dose" scheduledAt={r.freq} onConfirm={logDose} onClose={close} />}
       {sheet === 'substitution' && <MedConfirmSheet nav={nav} rx={r} kind="substitution" onConfirm={() => nav.push('refillCart', { add: r.id, generic: true })} onClose={close} />}
+      {sheet === 'taken' && (
+        <BottomSheet title="Taken, last 14 days" sub={two.missed ? `${two.taken} of ${two.total} doses, ${two.missed} missed` : `All ${two.total} doses`} onClose={close} foot={<MButton variant="quiet" block onClick={close}>Close</MButton>}>
+          {[['5 to 11 June', 7], ['29 May to 4 June', 0]].map(([week, from]) => { const days = two.days.slice(from, from + 7); return (
+            <React.Fragment key={week}>
+              <SectionLabel>{week}</SectionLabel>
+              <Beads values={days} labels={['F', 'S', 'S', 'M', 'T', 'W', 'T']} label={`${week}: ${days.filter(d => d === 1).length} of 7 days complete`} />
+            </React.Fragment>
+          ); })}
+        </BottomSheet>
+      )}
       {sheet === 'reminders' && <ReminderSheet list={rem} setList={setRem} onClose={close} />}
       {sheet === 'supply' && (
         <BottomSheet title="How many are left?" onClose={close} foot={<MButton block onClick={() => { setLeft(draft); close(); nav.toast(`Count set to ${draft}`); }}>Save</MButton>}>
@@ -162,7 +186,7 @@ function FormSheet({ type, onPick, onClose }) {
 
 function CourseSheet({ f, set, onClose }) {
   return (
-    <BottomSheet title="Food and length" onClose={onClose} foot={<MButton block onClick={onClose}>Done</MButton>}>
+    <BottomSheet title="Food, length and notes" onClose={onClose} foot={<MButton block onClick={onClose}>Done</MButton>}>
       <div className="fields">
         <div className="field"><label>With food</label><MSeg label="With food" options={FOOD} value={f.food} onChange={(food) => set({ food })} /></div>
         <div className="field"><label>How long</label><MSeg label="How long" options={['7 days', '14 days', '30 days', 'Ongoing']} value={f.duration} onChange={(duration) => set({ duration })} /></div>
@@ -252,7 +276,7 @@ function ScreenRxNew({ nav }) {
           <KV rows={[
             ['Medicine', name], ['Strength', `${f.strength.trim()}, ${form.label.toLowerCase()}`],
             f.salt.trim() && ['Ingredient', f.salt.trim()], f.by.trim() && ['Prescribed by', f.by.trim()],
-            ['When', freq], ['Food', FOOD_WORDS[f.food]], ['Length', `${f.duration}, from ${dayWords(f.start)}`], f.notes.trim() && ['Notes', f.notes.trim()],
+            ['When', freq], f.schedule === 'slots' && ['Reminders', REMINDERS.filter(([label]) => times.includes(label)).map(([, at]) => fmtTime(at)).join(', ')], ['Food', FOOD_WORDS[f.food]], ['Length', `${f.duration}, from ${dayWords(f.start)}`], f.notes.trim() && ['Notes', f.notes.trim()],
           ]} />
         </>}
       </div>

@@ -113,6 +113,7 @@ function PreJoinSheet({ doctor, appt, test: only, onCancel, onJoin }) {
         <div className="body long">
           {offline && <StateLine icon="cloud-slash" tone="warn" act={checking ? 'Checking…' : 'Try again'} onAct={retry} busy={checking}>You are offline</StateLine>}
           {row('camera-video', 'Camera', camNote, env.camBlocked && 'warn', cam, (v) => ask('camera', v), 'camera')}
+          {cam && <div className="finder" style={{ width: '100%', height: 150 }} role="img" aria-label="Your camera picture. Only you see it"><Avatar large>{window.DB.USER.initials}</Avatar></div>}
           {row('mic', 'Microphone', micNote, env.micMissing && 'warn', mic, (v) => ask('mic', v), 'mic')}
           {!test && row('record-circle', 'I agree to a recording', rec ? 'You start and stop it during the visit' : 'Optional. The visit goes ahead either way', '', rec, setRec)}
           <ProtoBox>

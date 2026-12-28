@@ -176,6 +176,7 @@ function ScreenDataRights({ nav, params }) {
   const A = useAbha(), [sheet, setSheet] = useRtState((params && params.erase) ? 'erase' : null), close = () => setSheet(null);
   const [mine, setMine] = useRtState(window.DB.RIGHTS || { nominee: null, reqs: [] }), { nominee, reqs } = mine, keep = (x) => setMine(window.DB.RIGHTS = { ...mine, ...x }), setNominee = (n) => keep({ nominee: n });   // kept when you leave the page
   const ask = (kind, days) => {
+    if (window.NetSim.offline) { nav.toast('You are offline. Nothing was asked for', 'cloud-slash'); return; }
     const r = { ref: rtRef('DR'), kind, due: rtDue(days) };
     keep({ reqs: [r, ...reqs] });
     nav.toast(`${kind} due by ${r.due}`);
@@ -204,7 +205,7 @@ function ScreenDataRights({ nav, params }) {
       {sheet === 'summary' && (
         <BottomSheet title="What we hold about you" sub="The full copy arrives as a download" onClose={close} foot={<div className="stack s">
           <MButton block onClick={() => { close(); ask('Data summary', 7); }}>Send me the full summary</MButton>
-          <MButton variant="quiet" block onClick={() => { close(); nav.push('accessLog'); }}>Open the access log</MButton>
+          <MButton variant="quiet" block onClick={() => { close(); nav.push('accessLog'); }}>Who saw my records</MButton>
         </div>}>
           <KV rows={[
             ['Profile', 'Name, date of birth, sex, mobile, email, address'],

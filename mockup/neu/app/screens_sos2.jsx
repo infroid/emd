@@ -22,7 +22,7 @@ function runTestAlert() {
 function ScreenIncidents({ nav }) {
   const { INCIDENTS } = window.DB, mine = INCIDENTS.filter(i => !i.sim), samples = INCIDENTS.filter(i => i.sim);
   const list = (all, what) => <Slab>{all.map(inc => (
-    <MRow key={inc.id} icon={INC_ICON[inc.kind] || inc.icon} title={inc.kind} sub={incFine(inc) ? incWords(inc.when) : inc.status}
+    <MRow key={inc.id} icon={INC_ICON[inc.kind] || inc.icon} title={inc.kind} sub={incFine(inc) ? incWords(inc.when) : `${incWords(inc.when)}, ${inc.status.toLowerCase()}`}
       ariaLabel={`${what}. ${inc.kind}, ${incWords(inc.when)}, ${incWords(inc.responder)}, ${inc.status}`} onClick={() => nav.push('incidentDetail', { id: inc.id })} />
   ))}</Slab>;
   return (
@@ -68,7 +68,7 @@ const RELATIONS = ['Spouse', 'Parent', 'Sibling', 'Child', 'Friend', 'Doctor', '
 const REL_TONES = ['red', 'blue', 'green', 'purple', 'amber', 'teal'];
 
 function ScreenAddContact({ nav, params = {} }) {
-  const { CONTACTS } = window.DB, old = params.edit, [name, setName] = useState(old ? old.name : ''), [phone, setPhone] = useState(old ? old.phone : ''), [rel, setRel] = useState(old ? old.rel : 'Spouse'), [primary, setPrimary] = useState(!!(old && old.primary)), [tried, setTried] = useState(false);
+  const { CONTACTS } = window.DB, old = params.edit, [name, setName] = useState(old ? old.name : ''), [phone, setPhone] = useState(old ? old.phone : ''), [rel, setRel] = useState(old ? old.rel : 'Spouse'), [primary, setPrimary] = useState(!!(old && old.primary)), [tried, setTried] = useState(false), [ask, setAsk] = useState(false);
   const remove = () => { CONTACTS.splice(CONTACTS.indexOf(old), 1); if (old.primary) CONTACTS[0].primary = true; nav.pop(); nav.toast(`${old.name.split(' ')[0]} removed`); };
   const badName = name.trim().length < 2, badPhone = /[^\d\s()+-]/.test(phone) ? 'Use digits only' : phone.replace(/\D/g, '').length < 8 && 'Enter the full number', before = CONTACTS.find(c => c.primary && c !== old);
   const save = () => {
@@ -93,7 +93,8 @@ function ScreenAddContact({ nav, params = {} }) {
         <Slab><MRow title="Call them first" sub={primary && before ? `Instead of ${before.name}` : 'Before anyone else'} end={<MSwitch label="Call them first" on={primary} onChange={setPrimary} />} /></Slab>
         <p className="small muted gap-t">In an SOS they get your live location and condition, by SMS and app alert. This demo sends nothing.</p>
       </div>
-      <Foot><MButton block onClick={save}>Save contact</MButton>{old && CONTACTS.length > 1 && <MButton variant="quiet" red block onClick={remove}>Remove</MButton>}</Foot>
+      <Foot><MButton block onClick={save}>Save contact</MButton>{old && CONTACTS.length > 1 && <MButton variant="quiet" red block onClick={() => setAsk(true)}>Remove</MButton>}</Foot>
+      {ask && <ConfirmSheet title={`Remove ${old.name}?`} sub="They are no longer told when you send an SOS." confirmLabel="Remove" onClose={() => setAsk(false)} onConfirm={remove} />}
     </>
   );
 }

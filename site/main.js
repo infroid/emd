@@ -154,6 +154,11 @@
   load(1); paint(); setTimeout(ringOut, 900);
   document.addEventListener('visibilitychange', function () { if (document.hidden && playing) { stop(); show(chapters[now].shots[0]); } });
 
+  /* ---- the menu on a phone closes when you pick a link, tap elsewhere or press Escape ---- */
+  var menu = $('#menu');
+  document.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+
   /* ---- steps: the groove fills, each bead lights as the colour reaches it ---- */
   var steps = $('#steps'), beads = $$('li', steps);
   function fill(f) {

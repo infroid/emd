@@ -158,7 +158,7 @@ function ScreenConfirm({ nav, params }) {
   const step = { f, set, full, checked, bar: <Steps n={checked ? 2 : 3} at={at} /> };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => (at ? setAt(at - 1) : nav.pop())} />} title="Confirm your details" trailing={at === 1 && <LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />
+      <MHeader leading={<MBack onClick={() => (at ? setAt(at - 1) : nav.pop())} />} title={at === 1 ? A.tr('Confirm your details', 'अपना विवरण जाँचें') : 'Confirm your details'} trailing={at === 1 && <LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />
       {at === 0 && <NumberStep {...step} cc={cc} email={email} magic={magic} onNext={() => setAt(1)} />}
       {at === 1 && <ConsentStep {...step} nav={nav} onNext={agreed} />}
       {at === 2 && <CodeStep {...step} phone={shown} onVerify={enter} onEdit={() => { setAt(0); setTimeout(() => authFocus('cf-phone'), 0); }} />}
@@ -231,12 +231,12 @@ function ConsentStep({ f, set, checked, bar, nav, onNext }) {
           <MCheck id="cf-agree" on={f.agree} onChange={set('agree')} invalid={tried && !f.agree} label={tr('I agree to my health data being used as above', 'मैं ऊपर बताए अनुसार अपने स्वास्थ्य डेटा के उपयोग से सहमत हूँ')} note={tr('Withdraw any time in Privacy, under Delete account', 'Privacy में, Delete account के नीचे, कभी भी वापस लें')} />
           <MCheck on={f.tips} onChange={set('tips')} label={tr('Send me health tips', 'मुझे स्वास्थ्य सुझाव भेजें')} note={tr('Optional', 'वैकल्पिक')} />
         </div>
-        <p className="small muted gap-t">Read the <button type="button" className="link" onClick={() => nav.push('privacyNotice', { tab: 'terms' })}>terms of use</button>, or <button type="button" className="link" onClick={() => nav.push('grievance')}>make a complaint</button>.</p>
+        <p className="small muted gap-t">{tr('Read the', 'पढ़ें:')} <button type="button" className="link" onClick={() => nav.push('privacyNotice', { tab: 'terms' })}>{tr('terms of use', 'उपयोग की शर्तें')}</button>, {tr('or', 'या')} <button type="button" className="link" onClick={() => nav.push('grievance')}>{tr('make a complaint', 'शिकायत करें')}</button>{tr('.', '।')}</p>
       </div>
       <Foot>
         <div className="stack">
-          {tried && missing && <MBanner tone="error" role="alert">Tick the first two boxes to go on.</MBanner>}
-          <MButton block onClick={next}>{checked ? 'Agree and finish' : 'Agree and send code'}</MButton>
+          {tried && missing && <MBanner tone="error" role="alert">{tr('Tick the first two boxes to go on.', 'आगे बढ़ने के लिए पहले दो खाने चुनें।')}</MBanner>}
+          <MButton block onClick={next}>{checked ? tr('Agree and finish', 'सहमत, पूरा करें') : tr('Agree and send code', 'सहमत, कोड भेजें')}</MButton>
         </div>
       </Foot>
     </>

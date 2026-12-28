@@ -60,9 +60,9 @@ function ScreenHome({ nav }) {
         <button type="button" className="under" onClick={() => setList(true)}>{dose.takenCount} of {dose.total} doses taken today<I name="chevron-right" /></button>
         <Slab>
           {dose.blocked.map(b => <MRow key={b.id} icon="capsule" title={`${b.med.name}, ${dose.fmt(b.at)}`} sub="Dose not recorded, ask your prescriber" tone="warn" onClick={() => nav.push('rxDetail', { id: b.med.id })} />)}
-          {off.length ? off.map(v => <MRow key={v.key} icon={v.icon} title={v.name} sub={v.words} tone="warn" value={v.current} unit={v.unit} onClick={() => nav.push('vitalDetail', { metric: v.key })} />)
-            : <MRow icon="activity" title="Vitals" sub="All in your target range" onClick={() => nav.push('vitals')} />}
-          {next && <MRow icon={{ Video: 'camera-video', Voice: 'telephone', Chat: 'chat-dots' }[next.mode] || 'geo-alt'} title={next.doc} sub={`${next.when.split(',')[0]}, ${next.time}`} onClick={() => nav.push('apptDetail', { id: next.id })} />}
+          {off.map(v => <MRow key={v.key} icon={v.icon} title={v.name} sub={v.words} tone="warn" value={v.current} unit={v.unit} onClick={() => nav.push('vitalDetail', { metric: v.key })} />)}
+          <MRow icon="activity" title="Vitals" sub={off.length ? 'All your readings' : 'All in your target range'} onClick={() => nav.push('vitals')} />
+          {next && <MRow icon={{ Video: 'camera-video', Voice: 'telephone', Chat: 'chat-dots' }[next.mode] || 'geo-alt'} title={next.doc} sub={`${next.when.replace(',', '')}, ${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} onClick={() => nav.push('apptDetail', { id: next.id })} />}
         </Slab>
       </div>
       {list && <BottomSheet title="Doses today" onClose={() => setList(false)} foot={<MButton variant="secondary" block onClick={() => { setList(false); nav.push('rx'); }}>All medicines</MButton>}>

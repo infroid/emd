@@ -57,7 +57,7 @@ function ScreenBooking({ nav, params }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={d.name} sub={old ? 'Move your visit' : d.spec} />
       <div className="scroll">
         {!old && <MSeg label="Visit type" options={['Video', 'Voice', 'In person', 'Chat']} value={mode} onChange={setMode} />}
-        <p className="small muted gap-t">{{ Video: '20 minutes by video', Voice: '15 minutes by phone', 'In person': `30 minutes at ${d.hospital}`, Chat: `${d.name} answers in writing later. Not for urgent problems` }[mode]}</p>
+        <p className="small muted gap-t">{{ Video: '20 minutes by video', Voice: '15 minutes by phone', 'In person': `30 minutes at ${d.hospital}`, Chat: `${d.name} answers in writing within 24 hours, Monday to Saturday. Not for urgent problems` }[mode]}</p>
         {!chat && <><SectionLabel>June</SectionLabel>
         <Days days={BOOK_DAYS.map(([dow, date, free]) => ({ key: date, dow, date, off: !free || date < first, aria: `${dow} ${date} June${free && date >= first ? '' : ', full'}` }))} value={day} onChange={pickDay} />
         <SectionLabel>{dayName} {day}</SectionLabel>
@@ -105,7 +105,7 @@ function ScreenBookingDone({ nav, params }) {
 function ScreenVideoCall({ nav, params }) {
   const { appt, doc, id } = params || {}, [media] = useState(() => PjMedia.checked), d = doc || window.DB.DOCTORS.find((x) => x.id === id) || window.DB.DOCTORS[0];
   const [phase, setPhase] = useState(media ? 'connecting' : 'gated');   // gated | connecting | connected | reconnecting | failed
-  const [secs, setSecs] = useState(0), [note, setNote] = useState(''), [more, setMore] = useState(false), [cc, setCc] = useState(false);
+  const [secs, setSecs] = useState(0), [note, setNote] = useState(''), [more, setMore] = useState(false), [cc, setCc] = useState(false), [both, setBoth] = useState(false);   // both: captions in Hindi and English
   const [mic, setMic] = useState(!!(media && media.mic)), [cam, setCam] = useState(!!(media && media.cam));
   const [agreed, setAgreed] = useState(!!(media && media.recording)), [rec, setRec] = useState(false);
   const [lowbw, setLowbw] = useState('idle');   // idle | offer | on | dismissed
@@ -173,7 +173,8 @@ function ScreenVideoCall({ nav, params }) {
         </div>
         {cc && <div className="stack s" aria-live="polite">
           <p>{connected ? 'Triglycerides are only slightly above range, so diet first, no medication yet.' : 'Captions start once you are connected.'}</p>
-          <p className="small muted">Automatic captions, may contain errors</p>
+          {both && connected && <p lang="hi">ट्राइग्लिसराइड थोड़ा ही ज़्यादा है, इसलिए पहले खानपान, अभी कोई दवा नहीं।</p>}
+          <p className="small muted">Automatic {both ? 'translation' : 'captions'}, may contain errors</p>
         </div>}
         {offer && <Slab className="pad"><div className="stack" role="alert">
           <MBanner tone="warn" title="Weak connection">Video may freeze. Sound only needs far less data, and the visit goes on either way.</MBanner>
@@ -189,7 +190,8 @@ function ScreenVideoCall({ nav, params }) {
 
       {more && (
         <BottomSheet title={d.name} sub={appt ? `${appt.spec}, ${appt.when}, ${appt.time}` : d.spec} onClose={() => setMore(false)}>
-          <MRow icon="badge-cc" title="Captions" sub="English, written automatically" end={<MSwitch label="Captions" on={cc} onChange={(v) => { setCc(v); setMore(false); }} />} />
+          <MRow icon="badge-cc" title="Captions" sub="English, written automatically" end={<MSwitch label="Captions" on={cc} onChange={(v) => { setCc(v); if (!v) setBoth(false); setMore(false); }} />} />
+          <MRow icon="translate" title="Translate" sub="Between Hindi and English" end={<MSwitch label="Translate" on={both} onChange={(v) => { setBoth(v); if (v) setCc(true); setMore(false); }} />} />
           <MRow icon="chat-dots" title="Chat" sub="The call goes on" onClick={() => { setMore(false); nav.push('chat', { id: d.id, doc: d }); }} />
         </BottomSheet>
       )}

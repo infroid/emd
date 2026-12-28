@@ -24,7 +24,7 @@ function LogSheet({ metric, onClose, nav }) {
   const input = (label, value, set, ref) => <MField label={label} innerRef={ref} type="number" inputMode="decimal" value={value} error={tried && !num(value) ? 'Enter a number' : undefined} onChange={e => set(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); save(); } }} />;
   return (
     <BottomSheet title={v.name} sub={`Last was ${v.current} ${v.unit}`} onClose={onClose} foot={<MButton block onClick={save}>Save</MButton>}>
-      {bp ? <div className="two">{input('Top number', top, setTop, first)}{input('Bottom number', low, setLow)}</div> : input(`Reading in ${v.unit}`, top, setTop, first)}
+      {bp ? <div className="two">{input('Top number', top, setTop, first)}{input('Bottom number', low, setLow)}</div> : input(`${{ glucose: 'Fasting reading', hr: 'Reading at rest' }[key] || 'Reading'} in ${v.unit}`, top, setTop, first)}
     </BottomSheet>
   );
 }
@@ -35,20 +35,20 @@ function ScreenVitalDetail({ nav, params }) {
   const key = window.DB.VITALS[params && params.metric] ? params.metric : 'hr';
   const v = window.DB.vitalNow(key), [log, setLog] = useState(false);
   const organ = window.DB.ORGANS[VITAL_ORGAN[key]] && VITAL_ORGAN[key];
-  const [mn, mx] = v.scale, steps = key === 'steps', low = Math.min(...v.series), high = Math.max(...v.series), f = (n) => n.toLocaleString();
+  const [mn, mx] = v.scale, steps = key === 'steps', span = key === 'weight' ? '14 readings' : '14 days', low = Math.min(...v.series), high = Math.max(...v.series), f = (n) => n.toLocaleString();
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={v.name} />
       <div className="scroll">
-        <Dial size={240} value={v.n} min={mn} max={mx} lo={steps ? undefined : v.lo ?? undefined} hi={steps ? undefined : v.hi ?? undefined} tone={v.off ? 'watch' : 'done'} label={`${v.name} ${v.current} ${v.unit}. ${v.words || 'Within your target'}, ${v.target}`}>
+        <Dial size={240} value={v.n} min={mn} max={steps ? v.goal : mx} lo={steps ? undefined : v.lo ?? undefined} hi={steps ? undefined : v.hi ?? undefined} tone={v.off ? 'watch' : 'done'} label={`${v.name} ${v.current} ${v.unit}. ${v.words || 'Within your target'}, ${v.target}`}>
           <span className="n">{v.current}</span><span className="s">{v.unit}</span>
         </Dial>
         <p className="center gap-t">{v.words && <span className="warn strong">{v.words}<br /></span>}<span className="muted">{v.band ? 'Your target is' : 'Your goal is'} {v.target}</span></p>
 
-        <SectionLabel>Last 14 days</SectionLabel>
+        <SectionLabel>Last {span}</SectionLabel>
         {steps ? <Bars series={v.series} goal={v.goal} label={`Steps each day for 14 days, from ${f(low)} to ${f(high)}`} />
-          : <Trend series={v.series} band={v.band} label={`14 days, from ${f(low)} to ${f(high)} ${v.unit}`} />}
-        {v.insight && <p className="small muted gap-t">{v.insight}</p>}
+          : <Trend series={v.series} band={v.band} label={`${span}, from ${f(low)} to ${f(high)} ${v.unit}`} />}
+        <p className="small muted gap-t">{window.DB.vitalSpan(v)}</p>
 
         <SectionLabel action={organ && 'Body map'} onAction={() => nav.push('organ', { key: organ })}>Readings</SectionLabel>
         <Slab><KV rows={v.readings.slice(0, 4).map(([value, when]) => [when.replace(' · ', ', '), value])} /></Slab>

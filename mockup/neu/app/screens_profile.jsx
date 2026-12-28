@@ -16,7 +16,7 @@ function ScreenProfile({ nav }) {
         <div className="gap" />
         <Slab>
           <MRow icon="person-vcard" title="Medical ID" sub="A few details missing" onClick={go('medical')} />
-          <MRow icon="link-45deg" title="ABHA" sub={A.linked ? `Ends in ${A.identity.number.slice(-4)}` : 'Link your health ID'} onClick={go('abhaHub')} />
+          <MRow icon="link-45deg" title="ABHA" sub={A.linked ? `Number ending ${A.identity.number.slice(-4)}` : 'Link your health ID'} onClick={go('abhaHub')} />
           <MRow icon="telephone" title="Emergency contacts" sub={`${CONTACTS.length} saved`} onClick={go('contacts')} />
           <MRow icon="people" title="Family and sharing" onClick={go('family')} />
           <MRow icon="umbrella" title="Insurance" sub={USER.insurance.carrier} onClick={go('insurance')} />
@@ -119,7 +119,7 @@ function ScreenInsurance({ nav }) {
           <MRow icon="receipt" title="Claims" sub={mine ? `${mine} ${mine === 1 ? 'needs' : 'need'} you` : `${CLAIMS.length} this year`} tone={mine ? 'bad' : ''} onClick={() => nav.push('claims')} />
         </Slab>
         <SectionLabel>What it covers</SectionLabel>
-        <KV rows={[['Cashless at', 'Lakeside, Hilltop, Maple'], ['Medicines', 'Most are covered']]} />
+        <KV rows={[['Cashless at', 'Lakeside, Hilltop, Maple'], ['Medicines', 'Most, tiers 1 to 3']]} />
       </div>
       <Foot><MButton block onClick={() => setCard(true)}>Show my card</MButton></Foot>
       {card && (
@@ -189,7 +189,7 @@ function ScreenPrivacy({ nav }) {
         <Slab>
           <MRow icon="eye" title="Who saw my records" onClick={() => nav.push('accessLog')} />
           <MRow icon="clipboard-check" title="Your data rights" sub="See, correct, erase, complain" onClick={() => nav.push('dataRights')} />
-          <MRow icon="download" title="Export all data" sub="As FHIR and PDF" chev={false} onClick={() => nav.toast('Preparing it. We will tell you when it is ready', 'download')} />
+          <MRow icon="download" title="Export all data" sub="As FHIR and PDF" chev={false} onClick={() => (window.NetSim.offline ? nav.toast('You are offline. Nothing was exported', 'cloud-slash') : nav.toast('Preparing it. We will tell you when it is ready', 'download'))} />
           <MRow icon="people" title="Who can see my records" sub="Stop any of them there" onClick={() => nav.push('abhaConsent', { tab: 'active' })} />
           <MRow icon="slash-circle" title="Stop all sharing" onClick={() => setSheet('revoke')} />
           <MRow icon="phone" title="Sign out other devices" onClick={() => setSheet('signout')} />
@@ -203,7 +203,7 @@ function ScreenPrivacy({ nav }) {
           <MBanner tone="warn">This cannot take back what was already seen or saved. Your next visits may need a new share.</MBanner>
         </ConfirmSheet>
       )}
-      {sheet === 'signout' && <ConfirmSheet title="Sign out other devices?" sub="This phone stays signed in." confirmLabel="Sign out" onClose={close} onConfirm={() => { close(); nav.toast('Signed out of all other devices'); }} />}
+      {sheet === 'signout' && <ConfirmSheet title="Sign out other devices?" sub="This phone stays signed in." confirmLabel="Sign out" onClose={close} onConfirm={() => { close(); if (window.NetSim.offline) nav.toast('You are offline. No device was signed out', 'cloud-slash'); else nav.toast('Signed out of all other devices'); }} />}
       {sheet === 'erase' && <DeleteAccountSheet nav={nav} onClose={close} />}
     </>
   );

@@ -45,8 +45,9 @@ function MLargeHead({ greeting, title, trailing }) {
   );
 }
 // round key. `dot` marks something new behind it, `on` makes it a switch, variant: solid, flat, end
+// `dot` on its own is said as "something new"; a word in it says what the dot means instead
 function MIconBtn({ icon, onClick, variant = '', ariaLabel, dot, disabled, innerRef, on }) {
-  return <button type="button" ref={innerRef} role={typeof on === 'boolean' ? 'switch' : undefined} aria-checked={on} className={`key ${variant}`} onClick={onClick} disabled={disabled} aria-label={ariaLabel || icon}><I name={icon} />{dot && <b />}</button>;
+  return <button type="button" ref={innerRef} role={typeof on === 'boolean' ? 'switch' : undefined} aria-checked={on} className={`key ${variant}`} onClick={onClick} disabled={disabled} aria-label={`${ariaLabel || icon}${dot === true ? ', something new' : ''}`}><I name={icon} />{dot && <b />}</button>;
 }
 function MBack({ onClick, ariaLabel = 'Back', icon = 'chevron-left' }) { return <MIconBtn icon={icon} onClick={onClick} ariaLabel={ariaLabel} />; }
 function SectionLabel({ children, action, onAction, id }) {

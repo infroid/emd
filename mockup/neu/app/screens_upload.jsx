@@ -23,7 +23,7 @@ const OCR_INIT = [
   { k: 'Total / HDL ratio', v: '3.4', page: 2 },
   { k: "Doctor's note", v: '', unsure: true, why: 'The writing could not be read.', page: 2 },
 ];
-const FILE_CATS = ['labs', 'imaging', 'notes', 'discharge'], catName = (id) => window.DB.REC_CATS.find(c => c.id === id).title;
+const FILE_CATS = ['labs', 'rx', 'imaging', 'notes', 'discharge'], catName = (id) => window.DB.REC_CATS.find(c => c.id === id).title;
 
 // Saves what was checked as a record of its own. The lab's word for a value holds only while the number is the
 // lab's: one you corrected or did not check is not judged, it says so

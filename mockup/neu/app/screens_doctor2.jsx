@@ -41,18 +41,19 @@ function ScreenSpecialties({ nav }) {
 
 // ── Doctors of one speciality ─────────────────────────────────────────
 function ScreenSpecialtyDocs({ nav, params }) {
-  const spec = (params && params.spec) || 'General medicine', [show, setShow] = useState('all');
+  const spec = (params && params.spec) || 'General medicine', [show, setShow] = useState('all'), [filter, setFilter] = useState(false);
   const all = window.DB.docsForSpec(spec).map(enrichDoc), free = all.filter((d) => d.online && d.verified && d.reg);   // free today means you can book them today
   const list = show === 'now' ? free : show === 'top' ? [...all].sort((a, b) => b.ratingNum - a.ratingNum) : all;
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={SPEC_WORDS[spec] || spec} sub={`${SPEC_WORDS[spec] && SPEC_WORDS[spec] !== spec ? `${spec}, ` : ''}${free.length} free today`} trailing={<MIconBtn icon="search" ariaLabel="Search doctors" onClick={() => nav.push('search', { scope: 'doctor' })} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={SPEC_WORDS[spec] || spec} sub={`${SPEC_WORDS[spec] && SPEC_WORDS[spec] !== spec ? `${spec}, ` : ''}${free.length} free today`} trailing={<MIconBtn icon="sliders2" ariaLabel="Filters" onClick={() => setFilter(true)} />} />
       <div className="scroll">
         <MSeg label="Show" options={[{ value: 'all', label: 'All' }, { value: 'now', label: 'Free today' }, { value: 'top', label: 'Top rated' }]} value={show} onChange={setShow} />
         <div className="gap-l" />
-        {list.length ? <Slab>{list.map((d) => <DocRow key={d.id} d={d} nav={nav} />)}</Slab>
+        {list.length ? <Slab>{list.map((d) => <DocRow key={d.id} d={d} nav={nav} sort={show} />)}</Slab>
           : <StateEmpty icon="clock" title="No one is free today" actionLabel={`Show all ${all.length}`} onAction={() => setShow('all')}>You can still book a time later.</StateEmpty>}
       </div>
+      {filter && <DocFilterSheet applied={emptyFilters({ spec })} onApply={(filters) => { setFilter(false); nav.push('docResults', { filters }); }} onClose={() => setFilter(false)} />}
     </>
   );
 }
@@ -198,4 +199,4 @@ function ScreenApptDetail({ nav, params }) {
   );
 }
 
-Object.assign(window, { ScreenSpecialties, ScreenSpecialtyDocs, ScreenPayment, ScreenApptDetail });
+Object.assign(window, { SPEC_WORDS, ScreenSpecialties, ScreenSpecialtyDocs, ScreenPayment, ScreenApptDetail });

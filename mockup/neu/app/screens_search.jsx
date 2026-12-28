@@ -4,12 +4,12 @@
 
 const { useState: useSeState, useMemo: useSeMemo, useRef: useSeRef } = React;
 
-const SEARCH_KINDS = [['record', 'Records'], ['doctor', 'Doctors'], ['med', 'Medicines'], ['spec', 'Specialities'], ['organ', 'Body map']];
+const SEARCH_KINDS = [['record', 'Records'], ['doctor', 'Doctors'], ['med', 'Medicines'], ['spec', 'Specialities'], ['organ', 'Body map'], ['page', 'In the app']];
 const SEARCH_HINT = { record: 'Search your records', doctor: 'Doctor or speciality', med: 'Name of a medicine' };
 const SEARCH_RECENT = ['Lipid panel', 'Cardiologist', 'Metformin', 'Blood pressure'];
 const searchComma = (s) => s.replace(/ · /g, ', ');
 
-// `sub` is shown, `find` is only searched
+// `sub` is shown, `find` is only searched: a doctor is also found by hospital, focus and the everyday name of what they treat
 function buildSearchIndex() {
   const { CAT_RECORDS, REC_CATS, RX, SPECIALTIES, ORGANS, medTypeImg } = window.DB;
   const records = Object.entries(CAT_RECORDS).flatMap(([cat, rows]) => {
@@ -18,10 +18,12 @@ function buildSearchIndex() {
   });
   return [
     ...records,
-    ...allDoctors().map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: d.hospital, lead: d.initials, id: d.id, gen: String(d.id).startsWith('gen-') ? d : null })),
+    ...allDoctors().map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: `${d.hospital} ${(d.subspec || []).join(' ')} ${d.specKey} ${SPEC_WORDS[d.specKey] || ''}`, lead: d.initials, id: d.id, gen: String(d.id).startsWith('gen-') ? d : null })),
     ...RX.map(r => ({ kind: 'med', label: `${r.name} ${r.dose}`, sub: r.freq, find: r.by, pic: medTypeImg(r.type).replace(/^.*\/|\.webp$/g, ''), id: r.id })),
-    ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, find: 'speciality' })),
+    ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, sub: SPEC_WORDS[s.label] !== s.label ? SPEC_WORDS[s.label] : undefined, find: 'speciality' })),
     ...Object.entries(ORGANS).map(([id, o]) => ({ kind: 'organ', label: o.label, find: 'body map', id })),
+    { kind: 'page', label: 'Meal plan', sub: 'For your conditions, from MyFoodCraving', find: 'food diet nutrition', icon: 'egg-fried', to: ['dietSheet'] },
+    { kind: 'page', label: 'Vitals', sub: 'Your readings and targets', find: 'log a reading sugar pressure pulse', icon: 'activity', to: ['vitals'] },
   ];
 }
 
@@ -32,7 +34,7 @@ function openSearchHit(nav, it) {
   const [type, id] = (it.go || '').split(':');
   if (type === 'lab') return nav.push('labDetail', { id });
   if (type === 'vital') return nav.push('vitalDetail', { metric: id });
-  if (it.kind === 'record') return nav.push(...it.to);
+  if (it.to) return nav.push(...it.to);
   if (it.kind === 'doctor') return nav.push('docProfile', { id: it.id, gen: it.gen });
   if (it.kind === 'med') return nav.push('rxDetail', { id: it.id });
   if (it.kind === 'organ') return nav.push('organ', { key: it.id });

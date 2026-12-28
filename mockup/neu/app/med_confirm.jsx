@@ -97,7 +97,7 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
     <BottomSheet title={MC_TITLE[kind]} sub={`${rx.name}, for ${patient.name}`} onClose={onClose} foot={foot}>
       <div className="stack">
         {isSub ? <>
-          <KV rows={[['Now', rx.name], ['Instead', ...seen(gen.name)], ...(extras || []).map(([k, , v]) => [k, v])]} />
+          <KV rows={[['Now', rx.name], ['Instead', ...seen(gen.name)], gen.maker && ['Made by', gen.maker], ...(extras || []).map(([k, , v]) => [k, v])]} />
           {!blocked && same.length > 0 && <MBanner icon="check-circle">Same {same.join(', ')}.</MBanner>}
           <MDisclosure label="Compare every detail">
             <KV rows={FIELDS.map(([k, now, next]) => [k, now === next ? now || NONE : `${now || NONE}, then ${next || NONE}`, diffs.includes(k.toLowerCase()) || !next ? 'bad' : ''])} />

@@ -176,7 +176,7 @@ function ScreenAbhaConsentReq({ nav, params }) {
 
 // ── One active consent: what they can see, until when, and stopping it ─
 // Sample views, newest first. Only the ones this consent covers, and no more than were made
-const CO_VIEWS = [['DiagnosticReport', 'Viewed lipid panel', 'लिपिड पैनल देखा', '2 days ago'], ['OPConsultation', 'Viewed OP consultation', 'OP परामर्श देखा', '5 days ago']];
+const CO_VIEWS = [['DiagnosticReport', 'Viewed lipid panel', 'लिपिड पैनल देखा', 'Yesterday'], ['OPConsultation', 'Viewed OP consultation', 'OP परामर्श देखा', '5 days ago'], ['Prescription', 'Viewed prescription', 'पर्ची देखी', '6 days ago'], ['DiagnosticReport', 'Viewed urine test', 'मूत्र जाँच देखी', '8 days ago']];
 
 function ScreenAbhaConsentDetail({ nav, params }) {
   const A = useAbha(), { tr } = A;
@@ -209,7 +209,7 @@ function ScreenAbhaConsentDetail({ nav, params }) {
         <Line items={log} />
         <div className="gap-l" />
         <div className="stack">
-          {rv && <ConsentVerified rv={rv} />}
+          <ConsentVerified rv={rv} />
           <MBanner icon="info-circle">{coRecall(tr)}</MBanner>
         </div>
         <div className="gap" />

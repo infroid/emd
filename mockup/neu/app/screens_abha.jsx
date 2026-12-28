@@ -37,7 +37,7 @@ function AbhaOnboard({ nav }) {
     <>
       <AbhaHead title="ABHA" onBack={() => nav.pop()} />
       <div className="scroll">
-        <Moment obj="idcard" title={tr('Your one health ID', 'आपकी एक हेल्थ आईडी')} />
+        <Moment obj="idcard" title={tr('Your one health ID', 'आपकी एक हेल्थ आईडी')}><p>{tr('The Ayushman Bharat Health Account', 'आयुष्मान भारत हेल्थ अकाउंट')}</p></Moment>
         <div className="gap" />
         <Points items={[
           ['folder2', tr('Bring in records from ABDM hospitals and labs', 'ABDM अस्पतालों और लैब के रिकॉर्ड जोड़ें')],
@@ -309,7 +309,7 @@ function ScreenAbhaProfile({ nav }) {
     if (nav.stackKeys().includes('abhaHub')) nav.popTo('abhaHub'); else { nav.popTo('abhaCard'); nav.replace('abhaHub'); }
     nav.toast(tr('ABHA unlinked', 'ABHA हटाया गया'), 'link-45deg');
   };
-  const autoLabel = tr('Link new records', 'नए रिकॉर्ड जोड़ें');
+  const autoLabel = tr('Link new records by itself', 'नए रिकॉर्ड अपने-आप जोड़ें');
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('ABHA profile', 'ABHA प्रोफ़ाइल')}
