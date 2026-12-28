@@ -34,7 +34,8 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | From one side to the other | `EmdWay` | `Way` |
 | Where an order or a claim stands | `EmdPath`; with more words `EmdTimeline`; steps of a task `EmdSteps` | `Path`, `Line`, `Steps` |
 | When a medicine is due | `EmdDoseDay`, `.small` | `DoseDay` |
-| A list | `EmdSection`, `EmdSlab`, `EmdRow` with `obj`, `lead: EmdAvatar`, `lead: EmdLeaf` or `icon` | `SectionLabel`, `Slab`, `MRow` |
+| A list | `EmdSection`, `EmdSlab`, `EmdRow` with `obj`, `lead: EmdAvatar`, `lead: EmdLeaf` or `icon`; `under` for a line that needs more than `sub` | `SectionLabel`, `Slab`, `MRow` |
+| Words with a few pieces that stand out | `WordParts` | `<b>` in a line |
 | Facts | `EmdFactLines` (name and value), `EmdFacts` (2 to 4 numbers) | `KV`, `Facts` |
 | Faces | `EmdAvatar`, `EmdFaces` | `Avatar`, `Faces` |
 | Press | `EmdButton`, `.secondary`, `.quiet`, `.danger`; side by side `EmdButtons`; round `EmdKey`; `WordLink` | `MButton`, `.btns`, `MIconBtn` |

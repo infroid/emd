@@ -3,6 +3,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import 'go.dart';
+import 'in_language.dart';
 
 /// The few words that every screen needs. Each app fills them from its language files, in one place.
 @immutable
@@ -97,9 +98,17 @@ extension OpenSheet on BuildContext {
   /// Writes times, days, money and numbers in the language of the person: `context.say.time(at)`.
   Say get say => dependOnInheritedWidgetOfExactType<FrameWordsScope>()!.say;
 
-  /// Opens a sheet over this page. [builder] returns an `EmdSheet`, or a widget of the feature that builds one.
-  Future<T?> sheet<T>(WidgetBuilder builder, {bool canDismiss = true}) =>
-      showEmdSheet<T>(this, close: FrameWords.of(this).close, canDismiss: canDismiss, builder: builder);
+  /// Opens a sheet over this page, in the language of the page. [builder] returns an `EmdSheet`, or a widget of the feature that builds one.
+  Future<T?> sheet<T>(WidgetBuilder builder, {bool canDismiss = true}) {
+    final language = Localizations.localeOf(this);
+    return showEmdSheet<T>(
+      this,
+      close: FrameWords.of(this).close,
+      canDismiss: canDismiss,
+      builder: (context) =>
+          Localizations.localeOf(context) == language ? builder(context) : InThatLanguage(language, builder: builder),
+    );
+  }
 
   /// Closes the open sheet, with an answer for whoever opened it.
   void closeSheet<T>([T? answer]) => Navigator.of(this).pop(answer);

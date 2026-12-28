@@ -85,6 +85,42 @@ class Words extends StatelessWidget {
   }
 }
 
+/// One piece of [WordParts].
+@immutable
+class WordPart {
+  const WordPart(this.words, {this.strong = false, this.tone});
+  final String words;
+  final bool strong;
+
+  /// Left out, it is that of the whole line.
+  final Tone? tone;
+}
+
+/// One line of words in which a few pieces stand out: a dose in what somebody said, "fee due" behind a reason.
+class WordParts extends StatelessWidget {
+  const WordParts(this.parts, {super.key, this.tone = Tone.plain, this.center = false}) : _style = EmdType.text;
+  const WordParts.small(this.parts, {super.key, this.tone = Tone.muted, this.center = false}) : _style = EmdType.small;
+  final List<WordPart> parts;
+  final Tone tone;
+  final bool center;
+  final TextStyle _style;
+
+  @override
+  Widget build(BuildContext context) => Text.rich(
+    TextSpan(
+      children: [
+        for (final p in parts)
+          TextSpan(
+            text: p.words,
+            style: TextStyle(color: p.tone?.of(context.c), fontWeight: p.strong ? FontWeight.w700 : null),
+          ),
+      ],
+    ),
+    textAlign: center ? TextAlign.center : null,
+    style: _style.copyWith(color: tone.of(context.c)),
+  );
+}
+
 /// Words that do something when you tap them. Small, violet, and still 44 high to a finger.
 class WordLink extends StatelessWidget {
   const WordLink(this.data, {super.key, required this.onPressed, this.label});

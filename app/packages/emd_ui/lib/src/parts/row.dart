@@ -23,6 +23,7 @@ class EmdRow extends StatelessWidget {
     super.key,
     this.sub,
     this.subTone = Tone.muted,
+    this.under = const [],
     this.icon,
     this.obj,
     this.lead,
@@ -45,6 +46,9 @@ class EmdRow extends StatelessWidget {
 
   /// [Tone.warn] or [Tone.bad] when the line is about something to watch or something wrong.
   final Tone subTone;
+
+  /// More lines under [sub], for a row that a decision hangs on: when a dose is due, how much, what changed.
+  final List<Widget> under;
   final EmdIcon? icon;
 
   /// One kind of front for all rows of a slab, so that the names line up.
@@ -162,6 +166,7 @@ class EmdRow extends StatelessWidget {
           ),
         ),
         if (sub != null) Text(sub!, style: EmdType.small.copyWith(color: subTone.of(c))),
+        ...under,
       ],
     );
   }
