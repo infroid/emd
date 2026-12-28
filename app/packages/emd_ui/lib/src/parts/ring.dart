@@ -65,7 +65,7 @@ class RingPainter extends CustomPainter {
     if (r != null) {
       final band = _paint(RingPart.done, size, k)
         ..shader = null
-        ..color = c.action.withValues(alpha: .22);
+        ..color = c.action.withValues(alpha: c.isDark ? .5 : .3);
       _arc(canvas, size, k, from + all * r.$1, from + all * r.$2, band);
     }
     if (share > 0) _arc(canvas, size, k, from, from + all * share, _paint(tone, size, k));

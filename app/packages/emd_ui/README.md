@@ -38,7 +38,7 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | Facts | `EmdFactLines` (name and value), `EmdFacts` (2 to 4 numbers) | `KV`, `Facts` |
 | Faces | `EmdAvatar`, `EmdFaces` | `Avatar`, `Faces` |
 | Press | `EmdButton`, `.secondary`, `.quiet`, `.danger`; side by side `EmdButtons`; round `EmdKey`; `WordLink` | `MButton`, `.btns`, `MIconBtn` |
-| Choose | `EmdSeg` 2 to 4, `EmdPills` more, `EmdRow(picked:)`, `EmdDays`, `EmdTimes`, `EmdStepper`, `EmdSwitch`, `EmdSlider`, `EmdCheck` for consent | `MSeg`, `Pills`, `Days`, `Times`, `Stepper`, `MSwitch`, `MCheck` |
+| Choose | `EmdSeg` 2 to 4, `EmdPills` more, `EmdRow(picked:)`, `EmdDays`, `EmdTimes` (with `partOf` behind sun and moon), `EmdStepper`, `EmdSwitch`, `EmdSlider`, `EmdCheck` for consent | `MSeg`, `Pills`, `Days`, `Times`, `Stepper`, `MSwitch`, `MCheck` |
 | Type | `EmdField`, `EmdSearch`, `EmdOtp`; a list or a time instead of a keyboard: `EmdPicker` with `context.askOne/askTime/askDay` | `MField`, `MSearch`, `OtpFields` |
 | Show a value | `EmdRange`, `EmdTrack`, `EmdTrend`, `EmdSpark`, `EmdBars`, `EmdBeads`, `EmdLab` | `Range`, `Track`, `Trend`, `Spark`, `Bars`, `Beads` |
 | Say | `EmdNote` (a sentence, never a box), `EmdPoints`, `EmdStatus`, `EmdStateLine`, `context.toast` | `MBanner`, `Points`, `MStatus`, `StateLine`, `MToast` |
@@ -55,17 +55,22 @@ A new part gets a file in `lib/src/parts`, a line in `lib/emd_ui.dart`, an entry
 
 | Meaning | `Obj` |
 |---|---|
-| Your records · a paper or report · file | `records` · `report` · `pdf` |
+| Your records · a paper or report · file to keep · share or send | `records` · `report` · `pdf` · `share` |
+| Backed up · add a paper | `upload` · `camera` |
 | Tests · scans · visits and notes · hospital stay · vaccines · readings | `lab` · `xray` · `stethoscope` · `bed` · `vial` · `heartmonitor` |
-| The body · medicines in general · one medicine | `mannequin` · `pillbottle` · `medicineObj(form)` |
+| The body, conditions · medicines in general · one medicine | `mannequin`, or the organ or reading it is about · `pillbottle` · `medicineObj(form)` |
 | Heart rate · blood pressure · glucose · weight · steps · temperature | `measureObj(measure)` |
 | Hospital or clinic · pharmacy · home · place | `hospital` · `shop` · `home` · `pin` |
 | Date or visit · time, how long · times of day | `calendar` · `clock` · `DayPart.obj` |
-| Protected · lock · who may open it · Medical ID · insurance | `shield` · `lock` · `key` · `idcard` · `insurance` |
-| Bill or claim · money, refund · card | `receipt` · `cash` · `card` |
-| Order · parcel · on its way | `bag` · `box` · `scooter` |
-| Family, contacts · children · help · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
-| Law and rules · report misuse · delete · language | `scales` · `flag` · `bin` · `translate` |
+| Protected, checked · closed, open · who may see it, a consent · who saw it | `shield` · `lock` `unlock` · `key` · `seen` (`eye` is the body part) |
+| You · Medical ID, your details · ABHA · insurance | `user` or your face · `idcard` · `abha` · `insurance` |
+| Proof of who you are | `fingerprint` (Aadhaar) · `mobile` · `licence` · `pan` |
+| Bill or claim · money, refund · card · bank | `receipt` · `cash` · `card` · `bank` |
+| Order · parcel · on its way · done | `bag` · `box` · `scooter` · `tick` |
+| Family, contacts · children · help, the control room of an SOS · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
+| SOS · a crew that is named · an alert, a reminder · food, meal plan | `sos` · `ambulance` · `bell` · `calorie` |
+| Video visit · advice, message | `video` · `chat` |
+| Law, rules and your rights · report misuse · delete · language | `scales` · `flag` · `bin` · `translate` |
 | Take a photo · picture · this phone · scan a code · watch | `camera` · `photo` · `mobile` · `scan` · `watch` |
 | Better, same, worse · dizzy, shaky, sick | `smile` `neutral` `sad` · `dizzy` `sweat` `queasy` |
 

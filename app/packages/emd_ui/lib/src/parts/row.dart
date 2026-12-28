@@ -139,14 +139,14 @@ class EmdRow extends StatelessWidget {
       children: [
         ?front,
         Expanded(
-          child: SideBySide(start: _words(c), end: _right(context), gap: small ? 12 : 14),
+          child: SideBySide(start: _words(context), end: _right(context), gap: small ? 12 : 14),
         ),
       ],
     );
   }
 
-  Widget _words(EmdColors c) {
-    final violet = !danger && ((picked ?? false) || (acts && picked == null));
+  Widget _words(BuildContext context) {
+    final c = context.c, violet = !danger && ((picked ?? false) || (acts && picked == null));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -155,11 +155,13 @@ class EmdRow extends StatelessWidget {
         Text(
           title,
           locale: lang == null ? null : Locale(lang!),
-          style: (news ?? false ? EmdType.text.strong : EmdType.text.semi).copyWith(
-            height: 1.35,
-            letterSpacing: -.16,
-            color: danger ? c.redText : (violet ? c.actionText : (news ?? true ? c.fg : c.muted)),
-          ),
+          style: (news ?? false ? EmdType.text.strong : EmdType.text.semi)
+              .copyWith(
+                height: 1.35,
+                letterSpacing: -.16,
+                color: danger ? c.redText : (violet ? c.actionText : (news ?? true ? c.fg : c.muted)),
+              )
+              .inTongue(context, lang: lang),
         ),
         if (sub != null) Text(sub!, style: EmdType.small.copyWith(color: subTone.of(c))),
       ],

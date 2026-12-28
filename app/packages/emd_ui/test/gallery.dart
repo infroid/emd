@@ -202,12 +202,13 @@ class _Choose extends StatelessWidget {
         label: 'Time',
         chosen: 2,
         onChanged: (_) {},
+        partOf: (n) => n < 5 ? DayPart.morning : DayPart.midday,
         times: const [
           (value: 1, words: '9:00', off: false),
           (value: 2, words: '9:30', off: false),
           (value: 3, words: '10:00', off: true),
           (value: 4, words: '10:30', off: false),
-          (value: 5, words: '11:00', off: false),
+          (value: 5, words: '12:00', off: false),
         ],
       ),
       const Gap(),
@@ -524,7 +525,7 @@ class _WaysState extends State<_Ways> {
     children: [
       const EmdWay(
         from: WayEnd('You', initials: 'AS'),
-        to: WayEnd('Dr. Menon', initials: 'AM'),
+        to: WayEnd('Dr. Menon', initials: 'AM', sub: 'Not checked', tone: Tone.warn),
         ride: Obj.report,
         label: 'Three reports go from you to Dr. Menon',
       ),

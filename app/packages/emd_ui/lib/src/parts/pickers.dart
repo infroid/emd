@@ -9,6 +9,8 @@ import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/fill.dart';
 import '../tokens/type.dart';
+import 'day_parts.dart';
+import 'object.dart';
 import 'slab.dart';
 
 /// One day of [EmdDays].
@@ -89,30 +91,55 @@ class EmdDays<T> extends StatelessWidget {
   }
 }
 
-/// Times of a day, three in a row on one slab. A time that is gone is struck out.
+/// Times of a day to choose from. A time that is taken stays, struck through. With [partOf] they stand behind the sun and the moon of
+/// their part of the day.
 class EmdTimes<T> extends StatelessWidget {
-  const EmdTimes({super.key, required this.label, required this.times, required this.chosen, required this.onChanged});
+  const EmdTimes({
+    super.key,
+    required this.label,
+    required this.times,
+    required this.chosen,
+    required this.onChanged,
+    this.partOf,
+  });
   final String label;
   final List<({T value, String words, bool off})> times;
   final T? chosen;
   final ValueChanged<T> onChanged;
+  final DayPart Function(T value)? partOf;
 
   @override
-  Widget build(BuildContext context) => EmdSlab(
-    label: label,
-    children: [
-      for (var i = 0; i < times.length; i += 3)
-        Padding(
-          padding: EdgeInsets.only(top: i == 0 ? 0 : 4),
-          child: Row(
-            spacing: 4,
-            children: [
-              for (var k = i; k < i + 3; k++)
-                Expanded(child: k < times.length ? _time(context, times[k]) : const SizedBox()),
-            ],
-          ),
-        ),
-    ],
+  Widget build(BuildContext context) {
+    final partOf = this.partOf;
+    if (partOf == null) return EmdSlab(label: label, children: [_grid(context, times)]);
+    return EmdSlab(
+      label: label,
+      children: [
+        for (final part in DayPart.values)
+          if (times.where((t) => partOf(t.value) == part).toList() case final some when some.isNotEmpty)
+            Row(
+              spacing: 8,
+              children: [
+                EmdObject(part.obj, size: 30),
+                Expanded(child: _grid(context, some)),
+              ],
+            ),
+      ],
+    );
+  }
+
+  /// As many beside each other as fit with the letters the person has set.
+  Widget _grid(BuildContext context, List<({T value, String words, bool off})> times) => LayoutBuilder(
+    builder: (context, box) {
+      final least = MediaQuery.textScalerOf(context).scale(66),
+          count = ((box.maxWidth + 4) / (least + 4)).floor().clamp(1, 4);
+      final width = (box.maxWidth - 4 * (count - 1)) / count;
+      return Wrap(
+        spacing: 4,
+        runSpacing: 4,
+        children: [for (final t in times) SizedBox(width: width, child: _time(context, t))],
+      );
+    },
   );
 
   Widget _time(BuildContext context, ({T value, String words, bool off}) t) {

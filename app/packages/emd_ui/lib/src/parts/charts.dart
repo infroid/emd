@@ -238,8 +238,11 @@ class _TrendPainter extends CustomPainter {
       final band = Rect.fromLTRB(0, y(hi ?? most + pad), size.width, y(lo ?? least - pad));
       canvas.drawRRect(
         RRect.fromRectAndRadius(band, const Radius.circular(8)),
-        Paint()..color = c.action.withValues(alpha: c.isDark ? .13 : .07),
+        Paint()..color = c.action.withValues(alpha: c.isDark ? .2 : .1),
       );
+      for (final edge in [lo, hi]) {
+        if (edge != null && edge > least - pad && edge < most + pad) _edge(canvas, size, y(edge));
+      }
     }
     final line = Path()..moveTo(x(0), y(series.first));
     for (var i = 1; i < series.length; i++) {
@@ -262,6 +265,16 @@ class _TrendPainter extends CustomPainter {
     canvas
       ..drawCircle(end, 7, Paint()..color = c.bg)
       ..drawCircle(end, 4, Paint()..color = c.action);
+  }
+
+  /// Where the target ends, as a line of dots.
+  void _edge(Canvas canvas, Size size, double y) {
+    final pen = Paint()
+      ..color = c.action.withValues(alpha: .7)
+      ..strokeCap = StrokeCap.round;
+    for (var x = 0.0; x < size.width; x += 7) {
+      canvas.drawLine(Offset(x, y), Offset(x + 2, y), pen);
+    }
   }
 
   @override

@@ -173,6 +173,24 @@ class EmdKeys extends StatelessWidget {
   );
 }
 
+/// The tick on a chosen key, so that it is clear without the colour.
+class _Chosen extends StatelessWidget {
+  const _Chosen();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 28,
+    height: 28,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: context.c.action,
+      border: Border.all(color: context.c.bg, width: 3),
+    ),
+    child: const Ic(EmdIcons.check2, size: 13, color: EmdColors.on),
+  );
+}
+
 class _KeyWithWord extends StatelessWidget {
   const _KeyWithWord(this.item, {required this.big});
   final KeyItem item;
@@ -198,17 +216,19 @@ class _KeyWithWord extends StatelessWidget {
             child: SizedBox.square(
               dimension: big ? 88 : 62,
               child: Stack(
+                clipBehavior: Clip.none,
                 alignment: Alignment.center,
                 children: [
                   if (item.obj != null) _object(item.obj!),
                   if (item.icon != null) Ic(item.icon!, size: big ? 30 : 22, color: on ? c.actionText : c.muted),
                   if (item.news) Positioned(top: big ? 6 : 12, right: big ? 6 : 12, child: const NewsDot()),
+                  if (on) const Positioned(top: -2, right: -2, child: _Chosen()),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 10),
-          Text(item.label, textAlign: TextAlign.center, style: _style(c, on)),
+          Text(item.label, textAlign: TextAlign.center, style: _style(c, on).inTongue(context)),
           if (item.sub != null)
             Text(
               item.sub!,

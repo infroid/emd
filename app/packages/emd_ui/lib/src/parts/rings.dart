@@ -204,7 +204,7 @@ class EmdRings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      EmdGrid(columns: columns, children: [for (final item in items) _Ring(item, size)]);
+      EmdGrid(columns: columns, least: 90, children: [for (final item in items) _Ring(item, size)]);
 }
 
 class _Ring extends StatelessWidget {
@@ -243,7 +243,7 @@ class _Ring extends StatelessWidget {
         Text(
           item.label,
           textAlign: TextAlign.center,
-          style: EmdType.text.semi.copyWith(height: 1.25, letterSpacing: -.16, color: c.fg),
+          style: EmdType.text.semi.copyWith(height: 1.25, letterSpacing: -.16, color: c.fg).inTongue(context),
         ),
         if (item.sub != null)
           Text(
@@ -256,16 +256,31 @@ class _Ring extends StatelessWidget {
   }
 }
 
-/// Equal places next to each other. A last row that is not full stands in the middle.
+/// Equal places next to each other, fewer in a row when the letters are large. A last row that is not full stands in the middle.
 class EmdGrid extends StatelessWidget {
-  const EmdGrid({super.key, required this.columns, required this.children, this.gap = 8, this.rowGap = 24});
+  const EmdGrid({
+    super.key,
+    required this.columns,
+    required this.children,
+    this.gap = 8,
+    this.rowGap = 24,
+    this.least = 0,
+  });
   final int columns;
   final List<Widget> children;
   final double gap, rowGap;
 
+  /// The least width of a place at usual letters. It grows with them.
+  final double least;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
+      final least = MediaQuery.textScalerOf(context).scale(this.least);
+      var columns = this.columns;
+      while (columns > 1 && (box.maxWidth - gap * (columns - 1)) / columns < least) {
+        columns--;
+      }
       final width = (box.maxWidth - gap * (columns - 1)) / columns;
       return Column(
         spacing: rowGap,

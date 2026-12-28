@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 /// Six sizes, one font. 48 the number, 28 page, 20 title, 17 heading, 16 text, 14 support, and 11.5 only under the tab icons.
@@ -86,6 +88,12 @@ abstract final class EmdType {
 }
 
 extension EmdTextStyle on TextStyle {
+  /// Hindi letters hang from a line: no tight spacing, and more room between lines.
+  TextStyle inTongue(BuildContext context, {String? lang}) {
+    if ((lang ?? Localizations.maybeLocaleOf(context)?.languageCode) != 'hi') return this;
+    return copyWith(letterSpacing: 0, height: math.max(height ?? 0, 1.45));
+  }
+
   TextStyle get medium => copyWith(fontWeight: FontWeight.w500);
   TextStyle get semi => copyWith(fontWeight: FontWeight.w600);
   TextStyle get strong => copyWith(fontWeight: FontWeight.w700);

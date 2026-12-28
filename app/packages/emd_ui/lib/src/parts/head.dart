@@ -36,7 +36,7 @@ class EmdHead extends StatelessWidget {
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: EmdType.head.copyWith(height: 1.3, color: context.c.fg),
+                      style: EmdType.head.copyWith(height: 1.3, color: context.c.fg).inTongue(context),
                     ),
                   ),
                 ),

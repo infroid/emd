@@ -70,7 +70,9 @@ class Words extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = _style.copyWith(color: tone.of(context.c), fontWeight: strong ? FontWeight.w700 : null);
+    final style = _style
+        .copyWith(color: tone.of(context.c), fontWeight: strong ? FontWeight.w700 : null)
+        .inTongue(context, lang: lang);
     final locale = lang == null ? null : Locale(lang!);
     Widget words = Text(
       data,

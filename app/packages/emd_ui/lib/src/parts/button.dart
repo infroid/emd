@@ -101,7 +101,9 @@ class EmdButton extends StatelessWidget {
       ButtonKind.quiet => c.actionText,
       ButtonKind.secondary => c.fg,
     };
-    final style = (small ? EmdType.small : EmdType.text).semi.copyWith(color: ink, height: 1.25, letterSpacing: -.16);
+    final style = (small ? EmdType.small : EmdType.text).semi
+        .copyWith(color: ink, height: 1.25, letterSpacing: -.16)
+        .inTongue(context);
     return SoftPress(
       onPressed: onPressed,
       label: label,

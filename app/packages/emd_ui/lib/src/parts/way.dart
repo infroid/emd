@@ -14,11 +14,13 @@ import 'avatar.dart';
 import 'object.dart';
 import 'ring.dart';
 
-/// One side of a [EmdWay]: a person or a place, and one word.
+/// One side of a [EmdWay]: a person or a place, and one word. [sub] is a second line, such as "Not checked".
 @immutable
 class WayEnd {
-  const WayEnd(this.word, {this.pic, this.icon, this.initials = ''});
+  const WayEnd(this.word, {this.pic, this.icon, this.initials = '', this.sub, this.tone = Tone.muted});
   final String word, initials;
+  final String? sub;
+  final Tone tone;
   final Obj? pic;
   final EmdIcon? icon;
 }
@@ -70,8 +72,17 @@ class EmdWay extends StatelessWidget {
         Text(
           e.word,
           textAlign: TextAlign.center,
-          style: EmdType.text.semi.copyWith(height: 1.25, color: context.c.fg),
+          style: EmdType.text.semi.copyWith(height: 1.25, color: context.c.fg).inTongue(context),
         ),
+        if (e.sub != null)
+          Transform.translate(
+            offset: const Offset(0, -8),
+            child: Text(
+              e.sub!,
+              textAlign: TextAlign.center,
+              style: EmdType.small.copyWith(height: 1.25, color: e.tone.of(context.c)),
+            ),
+          ),
       ],
     ),
   );

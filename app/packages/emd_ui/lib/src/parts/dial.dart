@@ -177,7 +177,7 @@ class DiscTitle extends StatelessWidget {
   Widget build(BuildContext context) => Text(
     words,
     textAlign: TextAlign.center,
-    style: EmdType.title.copyWith(color: context.c.fg),
+    style: EmdType.title.copyWith(color: context.c.fg).inTongue(context),
   );
 }
 
