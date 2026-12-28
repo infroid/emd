@@ -5195,16 +5195,10 @@ abstract class AppWords {
   /// **'Read the full notice, version {version}, DPDP Act, 2023'**
   String privacyNoticeSayVersion(String version);
 
-  /// No description provided for @privacyTerms112.
-  ///
-  /// In en, this message translates to:
-  /// **'In an emergency, call 112'**
-  String get privacyTerms112;
-
   /// No description provided for @privacyTermsNoSos.
   ///
   /// In en, this message translates to:
-  /// **'This is not an emergency service.'**
+  /// **'Not an emergency service'**
   String get privacyTermsNoSos;
 
   /// No description provided for @privacyTermsName.
@@ -9650,7 +9644,7 @@ abstract class AppWords {
   /// No description provided for @deleteSub.
   ///
   /// In en, this message translates to:
-  /// **'Records, medicines, contacts and settings go.'**
+  /// **'Your records, medicines and contacts go.'**
   String get deleteSub;
 
   /// No description provided for @deleteAfter.

@@ -2850,8 +2850,7 @@
       }
     }
   },
-  "privacyTerms112": "In an emergency, call 112",
-  "privacyTermsNoSos": "This is not an emergency service.",
+  "privacyTermsNoSos": "Not an emergency service",
   "privacyTermsName": "{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} scores{Scores are not a diagnosis} fees{Fees show before you pay} other{18 or older}}",
   "@privacyTermsName": {
     "placeholders": {
@@ -5133,7 +5132,7 @@
     }
   },
   "deleteTitle": "Delete your account?",
-  "deleteSub": "Records, medicines, contacts and settings go.",
+  "deleteSub": "Your records, medicines and contacts go.",
   "deleteAfter": "Erased after 14 days",
   "deleteLaw": "Law keeps some records",
   "deleteAbha": "Your ABHA stays",

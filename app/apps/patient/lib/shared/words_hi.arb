@@ -144,7 +144,7 @@
   "logFault": "{fault, select, missing{संख्या लिखें} unlikely{यह संख्या देखें} notLower{यह छोटी होनी चाहिए} other{{fault}}}",
   "measureUnit": "{unit, select, steps{कदम} glasses{गिलास} other{{unit}}}",
   "deleteTitle": "अपना खाता हटाएँ?",
-  "deleteSub": "रिकॉर्ड, दवाएँ, संपर्क और सेटिंग हट जाएँगे।",
+  "deleteSub": "आपके रिकॉर्ड, दवाएँ और संपर्क हट जाएँगे।",
   "deleteAfter": "14 दिन बाद मिटेगा",
   "deleteLaw": "कानून कुछ रिकॉर्ड रखता है",
   "deleteAbha": "आपका ABHA रहेगा",

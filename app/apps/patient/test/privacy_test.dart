@@ -90,4 +90,16 @@ void main() {
     await phone.press('See their access');
     expect(phone.page, 'abhaConsentDetail');
   });
+
+  testWidgets('a guest reads the notice in Hindi, and is not sent to pages of an account', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/privacy/notice'), signedIn: false);
+    expect(find.text('Never sold. No ads.'), findsOneWidget);
+    expect(find.text('Your data rights'), findsNothing);
+    await phone.press('हिन्दी में देखें');
+    await phone.press('यह किसे मिलता है');
+    expect(find.text('आपातकालीन संपर्क'), findsOneWidget, reason: 'the sheet speaks the language of the page');
+    await phone.press('बंद करें');
+    await phone.press(RegExp('^पूरी सूचना पढ़ें'));
+    expect((phone.memory.read(phoneToolsProvider) as PretendPhone).done.last, contains('files.example.com'));
+  });
 }

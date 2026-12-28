@@ -3564,10 +3564,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get privacyTerms112 => 'आपात स्थिति में 112 पर कॉल करें';
-
-  @override
-  String get privacyTermsNoSos => 'यह आपातकालीन सेवा नहीं है।';
+  String get privacyTermsNoSos => 'यह आपातकालीन सेवा नहीं है';
 
   @override
   String privacyTermsName(String term) {
@@ -6832,7 +6829,7 @@ class AppWordsHi extends AppWords {
   String get deleteTitle => 'अपना खाता हटाएँ?';
 
   @override
-  String get deleteSub => 'रिकॉर्ड, दवाएँ, संपर्क और सेटिंग हट जाएँगे।';
+  String get deleteSub => 'आपके रिकॉर्ड, दवाएँ और संपर्क हट जाएँगे।';
 
   @override
   String get deleteAfter => '14 दिन बाद मिटेगा';
