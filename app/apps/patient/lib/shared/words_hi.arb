@@ -172,5 +172,8 @@
   "adultsOnly": "सेहत पर नज़र सिर्फ़ बड़ों के लिए है",
   "adultsStay": "आपके रिकॉर्ड और दवाएँ यहीं रहेंगी।",
   "adultsRecords": "रिकॉर्ड",
-  "adultsMedicines": "दवाएँ"
+  "adultsMedicines": "दवाएँ",
+  "visitCancelled": "रद्द",
+  "visitMissed": "नहीं हुई",
+  "visitNoTime": "चैट, कोई तय समय नहीं"
 }

@@ -26,7 +26,7 @@ class PhonePlace {
 }
 
 /// What the phone itself can do. Screens and repositories only know this list. Each line gets its plugin when the app leaves the
-/// mock: camera and files, location, dialler, maps, share sheet, face or fingerprint.
+/// mock: camera and files, location, dialler, maps, calendar, share sheet, face or fingerprint.
 abstract interface class PhoneTools {
   /// False when the person said no. It asks the first time only.
   Future<bool> allow(PhonePermission what);
@@ -45,6 +45,9 @@ abstract interface class PhoneTools {
 
   /// Opens the map of the phone.
   Future<void> showOnMap(String name, {double? latitude, double? longitude});
+
+  /// Opens the calendar of the phone with a new entry. The person looks at it and saves it there, so nobody knows here whether they did.
+  Future<void> addToCalendar(String what, {required DateTime start, required DateTime end, String? place});
 
   /// Opens a page outside the app.
   Future<void> openPage(Uri address);
@@ -105,6 +108,9 @@ class PretendPhone implements PhoneTools {
   @override
   Future<void> showOnMap(String name, {double? latitude, double? longitude}) async =>
       _note('Preview: the map would open at $name');
+  @override
+  Future<void> addToCalendar(String what, {required DateTime start, required DateTime end, String? place}) async =>
+      _note('Preview: the calendar would open with $what');
   @override
   Future<void> openPage(Uri address) async =>
       _note('Preview: ${address.host.isEmpty ? address.scheme : address.host} would open');

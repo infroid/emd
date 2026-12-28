@@ -48,7 +48,7 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | Ask before something that cannot be undone | `EmdSheet` with `EmdSigns` for what happens, one `EmdButton.danger` and `EmdButton.quiet` | `ConfirmSheet` |
 | Nothing here, no permission | `EmdEmpty`, `EmdNoPermission` | `StateEmpty`, `StatePerm` |
 | Messages | `EmdPage(fromEnd: true)` with `EmdHead(face:)`, `EmdBubble`, `EmdWhen`, `EmdTalkBar` | `Bubble`, `.talk` |
-| Call and camera | `EmdNight`, `EmdFace`, `EmdSelf`, `EmdFinder` | `.night`, `.finder` |
+| Call and camera | `EmdNight`, `EmdFace`, `EmdSelf`, `EmdFinder`, `EmdFinder.wide` for your own picture | `.night`, `.finder` |
 | QR code | `EmdQr` | `Qr` |
 
 A new part gets a file in `lib/src/parts`, a line in `lib/emd_ui.dart`, an entry in `test/gallery.dart` and a row here.

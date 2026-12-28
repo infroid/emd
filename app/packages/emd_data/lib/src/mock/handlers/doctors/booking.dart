@@ -17,8 +17,25 @@ final Map<String, Handler> bookingHandlers = {
   },
 };
 
-/// Every order of this session, the newest last.
-List<Json> ordersOf(MockCall c) => c.server.keep('visitOrders', () => []);
+/// Every order, the newest last. Two are there from the start, so that their pages open: the one the next visit was paid with, and a held
+/// time that waits to be paid.
+List<Json> ordersOf(MockCall c) => c.server.keep('visitOrders', () => [_paidOrder(c), _heldOrder(c)]);
+
+Json _paidOrder(MockCall c) {
+  final visit = c.server.list('listVisits').firstWhere((v) => v['id'] == '1');
+  return c.server.sample('getVisitOrder') as Json..addAll({
+    'id': 'vo1',
+    'number': 'EMD-471208',
+    'visitId': visit['id'],
+    for (final same in ['startsAt', 'refundRule', 'payment']) same: visit[same],
+  });
+}
+
+Json _heldOrder(MockCall c) => c.server.sample('holdTime') as Json..['heldUntil'] = _holdEnd(c);
+
+/// A time is held for 10 minutes.
+String _holdEnd(MockCall c) => stamp(c.now.add(const Duration(minutes: 10)));
+
 Json _order(MockCall c) => c.server.find(ordersOf(c), c.path['orderId']);
 
 Object? _hold(MockCall c) {
@@ -27,11 +44,11 @@ Object? _hold(MockCall c) {
   final orders = ordersOf(c);
   final order = {
     'id': c.server.newId('vo'),
-    'number': 'EMD-${482913 + orders.length}',
+    'number': 'EMD-${482912 + orders.length}',
     'doctor': refOf(doctor),
     'kind': kind,
     if (at != null) ...{'startsAt': stamp(at), 'minutes': fee['minutes']},
-    'heldUntil': stamp(c.now.add(const Duration(minutes: 10))),
+    'heldUntil': _holdEnd(c),
     'price': _price(c, fee['feePaise'] as int),
     'methods': ['upi', 'card', 'netbanking', if (kind == 'in_person') 'at_clinic'],
     'refundRule': refundRule(at),

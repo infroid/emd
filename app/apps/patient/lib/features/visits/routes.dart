@@ -14,7 +14,7 @@ List<EmdScreen> visitsScreens() => [
     (p) => BookingScreen(id: p.id, kind: p['kind'], move: p['move']),
     sample: const {'id': 'rao'},
   ),
-  EmdScreen('payment', '/visit-orders/:id', (p) => PaymentScreen(id: p.id), sample: const {'id': 'vo1'}),
+  EmdScreen('payment', '/visit-orders/:id', (p) => PaymentScreen(id: p.id), sample: const {'id': 'vo4'}),
   EmdScreen('bookingDone', '/visit-orders/:id/done', (p) => BookingDoneScreen(id: p.id), sample: const {'id': 'vo1'}),
   EmdScreen('appointments', '/visits', (_) => const AppointmentsScreen()),
   EmdScreen('apptDetail', '/visits/:id', (p) => ApptDetailScreen(id: p.id), sample: const {'id': '1'}),

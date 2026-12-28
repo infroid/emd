@@ -720,5 +720,8 @@
   "adultsOnly": "Tracking is for adults",
   "adultsStay": "Your records and medicines stay.",
   "adultsRecords": "Records",
-  "adultsMedicines": "Medicines"
+  "adultsMedicines": "Medicines",
+  "visitCancelled": "Cancelled",
+  "visitMissed": "Did not happen",
+  "visitNoTime": "chat, no fixed time"
 }

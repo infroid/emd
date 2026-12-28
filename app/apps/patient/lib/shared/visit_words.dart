@@ -19,21 +19,39 @@ extension VisitWords on BuildContext {
 String shortName(String name) =>
     name.startsWith('Dr. ') && name.split(' ').length > 2 ? 'Dr. ${name.split(' ').last}' : name;
 
-/// The one line of a visit: who, when, how.
+/// The one line of a visit: who, when, how. One that is over says what it was about, or that it did not take place.
 class VisitRow extends StatelessWidget {
-  const VisitRow(this.visit, {super.key});
+  const VisitRow(this.visit, {super.key}) : large = false;
+
+  /// With a larger face, on the page of all visits.
+  const VisitRow.large(this.visit, {super.key}) : large = true;
   final Visit visit;
+  final bool large;
 
   @override
   Widget build(BuildContext context) {
-    final at = visit.startsAt, who = visit.doctor.name, how = context.howOf(visit.kind);
+    final at = visit.startsAt, who = visit.doctor.name, initials = initialsOf(who), pic = pictureOf(who);
     return EmdRow(
       who,
-      lead: EmdAvatar(initialsOf(who), pic: pictureOf(who)),
-      sub: at == null ? how : '${context.say.time(at)}, $how',
+      lead: large ? EmdAvatar(initials, pic: pic, size: 60) : EmdAvatar(initials, pic: pic),
+      sub: _sub(context),
       end: at == null ? null : context.leafOf(at),
-      say: [who, if (at != null) context.say.dayTime(at), how].join(', '),
+      say: [who, if (at != null) context.say.dayTime(at), _state(context) ?? context.howOf(visit.kind)].join(', '),
       onPressed: () => context.open('apptDetail', {'id': visit.id}),
     );
   }
+
+  String _sub(BuildContext context) {
+    final at = visit.startsAt;
+    return _state(context) ??
+        (at == null ? context.words.visitNoTime : '${context.say.time(at)}, ${context.howOf(visit.kind)}');
+  }
+
+  /// Null while it is still to come.
+  String? _state(BuildContext context) => switch (visit.status) {
+    VisitStatus.booked => null,
+    VisitStatus.done => visit.reason ?? context.words.speciality(visit.doctor.speciality),
+    VisitStatus.cancelled => context.words.visitCancelled,
+    VisitStatus.didNotHappen => context.words.visitMissed,
+  };
 }
