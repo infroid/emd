@@ -4,9 +4,9 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import '../../abha/models/record_kind.dart';
 
-abstract final class _Scalar1693 {
+abstract final class _Scalar1719 {
   static mapped1.Day read(Object? value) {
-    if (!_matches48(value) || value == null) {
+    if (!_matches49(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -14,7 +14,7 @@ abstract final class _Scalar1693 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches48(wire)) {
+    if (!_matches49(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -39,7 +39,7 @@ class RecordRef {
     title: json["title"] as String,
     kind: RecordKind.fromJson(json["kind"]),
     issuer: json.containsKey("issuer") ? json["issuer"] as String : null,
-    date: json.containsKey("date") ? _Scalar1693.read(json["date"]) : null,
+    date: json.containsKey("date") ? _Scalar1719.read(json["date"]) : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -71,9 +71,9 @@ class RecordRef {
     if (this.date != null)
       "date": switch (this.date) {
         null => null,
-        final item => _Scalar1693.write(item),
+        final item => _Scalar1719.write(item),
       },
   };
 }
 
-bool _matches48(Object? value) => ((value is String));
+bool _matches49(Object? value) => ((value is String));

@@ -15,7 +15,7 @@
       "age": 52,
       "sex": "female",
       "reason": "Diabetes",
-      "bookedBy": "whatsapp",
+      "bookedBy": "website",
       "here": true
     },
     {
@@ -25,7 +25,7 @@
       "age": 34,
       "sex": "male",
       "reason": "Fever",
-      "bookedBy": "whatsapp",
+      "bookedBy": "app",
       "here": true
     },
     {
@@ -59,7 +59,7 @@
       "age": 61,
       "sex": "male",
       "reason": "Blood pressure",
-      "bookedBy": "whatsapp",
+      "bookedBy": "app",
       "here": false
     }
   ],

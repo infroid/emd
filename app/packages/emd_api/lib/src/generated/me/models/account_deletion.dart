@@ -2,9 +2,9 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar1183 {
+abstract final class _Scalar1209 {
   static mapped1.Day read(Object? value) {
-    if (!_matches37(value) || value == null) {
+    if (!_matches38(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -12,7 +12,7 @@ abstract final class _Scalar1183 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches37(wire)) {
+    if (!_matches38(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -32,7 +32,7 @@ class AccountDeletion {
   factory AccountDeletion.fromJson(Map<String, Object?> json) => AccountDeletion(
     reference: json["reference"] as String,
     closedAt: DateTime.parse(json["closedAt"] as String).toUtc(),
-    eraseOn: _Scalar1183.read(json["eraseOn"]),
+    eraseOn: _Scalar1209.read(json["eraseOn"]),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -55,8 +55,8 @@ class AccountDeletion {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "reference": this.reference,
     "closedAt": this.closedAt.toUtc().toIso8601String(),
-    "eraseOn": _Scalar1183.write(this.eraseOn),
+    "eraseOn": _Scalar1209.write(this.eraseOn),
   };
 }
 
-bool _matches37(Object? value) => ((value is String));
+bool _matches38(Object? value) => ((value is String));

@@ -38,6 +38,9 @@ class _ReplyCardState extends ConsumerState<ReplyCard> with Busy, Settling {
     if (next || old.reply.answered != _reply.answered) settle();
   }
 
+  /// Until somebody presses this, or takes a next step, a possible red flag rings on the phones of the clinic.
+  Future<void> _seen() => attempt(() => _clinic.noteSeen(_reply.id));
+
   Future<void> _call() async {
     if (settling) return;
     final reply = _reply, clinic = _clinic, phone = ref.read(phoneToolsProvider);
@@ -89,6 +92,10 @@ class _ReplyCardState extends ConsumerState<ReplyCard> with Busy, Settling {
           EmdKey(EmdIcons.chatText, label: w.dayWriteTo(who), onPressed: widget.onWrite),
           ?_third(w, who),
         ]),
+        if (_reply.isRed && _reply.seenAt == null) ...[
+          const Gap.s(),
+          EmdButton.secondary(w.daySeen, icon: EmdIcons.bellSlash, onPressed: busy ? null : _seen),
+        ],
         const Gap(),
         if (did != null) ...[Words(did, strong: true, center: true), const Gap()],
         if (words != null) ...[EmdBubble(words.original, note: context.ago(_reply.repliedAt)), const Gap.s()],

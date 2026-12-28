@@ -57,6 +57,9 @@ class PatientReply {
     /// The chat since the visit, oldest first
     required this.messages,
 
+    /// Left out: a possible red flag still rings
+    this.seenAt,
+
     /// The last call of the clinic
     this.calledAt,
     this.offeredVisit,
@@ -83,6 +86,7 @@ class PatientReply {
     messages: (json["messages"] as List<Object?>)
         .map((item) => ClinicMessage.fromJson(item as Map<String, Object?>))
         .toList(),
+    seenAt: json.containsKey("seenAt") ? DateTime.parse(json["seenAt"] as String).toUtc() : null,
     calledAt: json.containsKey("calledAt") ? DateTime.parse(json["calledAt"] as String).toUtc() : null,
     offeredVisit: json.containsKey("offeredVisit")
         ? OfferedVisit.fromJson(json["offeredVisit"] as Map<String, Object?>)
@@ -127,6 +131,9 @@ class PatientReply {
   /// The chat since the visit, oldest first
   final List<ClinicMessage> messages;
 
+  /// Left out: a possible red flag still rings
+  final DateTime? seenAt;
+
   /// The last call of the clinic
   final DateTime? calledAt;
 
@@ -148,6 +155,7 @@ class PatientReply {
     "symptoms",
     "startedMedicines",
     "messages",
+    "seenAt",
     "calledAt",
     "offeredVisit",
     "doneAt",
@@ -170,6 +178,7 @@ class PatientReply {
     "symptoms": this.symptoms.map((item) => item.toJson()).toList(),
     "startedMedicines": this.startedMedicines.map((item) => item).toList(),
     "messages": this.messages.map((item) => item.toJson()).toList(),
+    if (this.seenAt != null) "seenAt": this.seenAt?.toUtc().toIso8601String(),
     if (this.calledAt != null) "calledAt": this.calledAt?.toUtc().toIso8601String(),
     if (this.offeredVisit != null) "offeredVisit": this.offeredVisit?.toJson(),
     if (this.doneAt != null) "doneAt": this.doneAt?.toUtc().toIso8601String(),

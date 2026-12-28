@@ -2,9 +2,9 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar687 {
+abstract final class _Scalar696 {
   static mapped1.Day read(Object? value) {
-    if (!_matches26(value) || value == null) {
+    if (!_matches27(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -12,7 +12,7 @@ abstract final class _Scalar687 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches26(wire)) {
+    if (!_matches27(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -39,7 +39,7 @@ class ClinicRefillRequest {
     name: json["name"] as String,
     medicine: json["medicine"] as String,
     strength: json["strength"] as String,
-    lastVisitOn: json.containsKey("lastVisitOn") ? _Scalar687.read(json["lastVisitOn"]) : null,
+    lastVisitOn: json.containsKey("lastVisitOn") ? _Scalar696.read(json["lastVisitOn"]) : null,
     approvedAt: json.containsKey("approvedAt") ? DateTime.parse(json["approvedAt"] as String).toUtc() : null,
     additionalProperties: {
       for (final entry in json.entries)
@@ -75,10 +75,10 @@ class ClinicRefillRequest {
     if (this.lastVisitOn != null)
       "lastVisitOn": switch (this.lastVisitOn) {
         null => null,
-        final item => _Scalar687.write(item),
+        final item => _Scalar696.write(item),
       },
     if (this.approvedAt != null) "approvedAt": this.approvedAt?.toUtc().toIso8601String(),
   };
 }
 
-bool _matches26(Object? value) => ((value is String));
+bool _matches27(Object? value) => ((value is String));

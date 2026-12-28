@@ -183,6 +183,21 @@ paths:
           description: The visit with `signedAt`
           content: { application/json: { schema: { $ref: "#/components/schemas/ClinicVisit" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits/{visitId}/code:
+    post:
+      operationId: makeVisitCode
+      tags: [clinic]
+      summary: A code that the patient scans at the desk to get the visit without the app
+      description: |
+        A new code ends the one before. The address holds no health data. Codes: `clinic_not_found`, `visit_not_found`, `not_signed`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The code
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitCode" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
 
   # After the visit
   /clinics/{clinicId}/follow-ups:
@@ -217,13 +232,44 @@ paths:
           description: The reply with `calledAt`
           content: { application/json: { schema: { $ref: "#/components/schemas/PatientReply" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/replies/{replyId}/seen:
+    post:
+      operationId: noteReplySeen
+      tags: [clinic]
+      summary: Somebody at the clinic has seen a possible red flag
+      description: |
+        Until then it rings on the phone of the doctor, then on the one of the second contact. The first time counts, and the reply stays
+        open. How often and how loud is for a clinician to confirm. Codes: `clinic_not_found`, `reply_not_found`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: replyId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The reply with `seenAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/PatientReply" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/call-list/{visitId}/calls:
+    post:
+      operationId: noteCheckInCall
+      tags: [clinic]
+      summary: Write down that somebody without the app was called for the check-in
+      description: |
+        The phone makes the call. This only keeps the moment. Codes: `clinic_not_found`, `visit_not_found`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The person with `calledAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/PatientToCall" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
   /clinics/{clinicId}/replies/{replyId}/messages:
     post:
       operationId: sendReplyMessage
       tags: [clinic]
       summary: Write to the patient, in the doctor's own words
       description: |
-        Goes out over WhatsApp as it was typed. The reply stays open.
+        Shows in the app of the patient as it was typed. The reply stays open.
         Codes: `clinic_not_found`, `reply_not_found`, `message_empty`, `follow_up_off` (the patient has stopped messages, so call).
       parameters:
         - { name: clinicId, in: path, required: true, schema: { type: string } }
@@ -243,7 +289,7 @@ paths:
       tags: [clinic]
       summary: Offer the patient a visit today
       description: |
-        Holds the next free time of today and asks the patient over WhatsApp. The reply stays open, also after a yes.
+        Holds the next free time of today and asks the patient in the app. The reply stays open, also after a yes.
         Codes: `clinic_not_found`, `reply_not_found`, `already_offered`, `no_time_today`, `follow_up_off` (the patient has stopped
         messages, so call).
       parameters:
@@ -429,20 +475,88 @@ paths:
           description: The consent as it is now
           content: { application/json: { schema: { $ref: "#/components/schemas/FollowUpConsent" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
-  /my-visits/sample-chats/{chatKind}:
+  /my-visits/sample-chat:
     get:
       operationId: getSampleChat
       tags: [clinic]
-      summary: What a WhatsApp chat with a clinic looks like
+      summary: What the chat with a clinic looks like to a patient
       description: |
-        A made-up conversation to try out, with what follows after each button. Nothing is sent, booked, paid or shared. The real chat runs
-        in WhatsApp and does not come through this API. No codes of its own.
-      parameters:
-        - { name: chatKind, in: path, required: true, schema: { $ref: "#/components/schemas/SampleChatKind" } }
+        A made-up check-in three days after a visit, with what follows after each button. Nothing is sent, booked or shared. No codes of
+        its own.
       responses:
         "200":
           description: The conversation
           content: { application/json: { schema: { $ref: "#/components/schemas/SampleChat" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # Without the app: the booking page of the clinic, and the code that a patient scans after the visit
+  /booking-pages/{clinicId}:
+    get:
+      operationId: getBookingPage
+      tags: [clinic]
+      security: []
+      summary: The page of a clinic on the website, with its free times
+      description: "Codes: `clinic_not_found`."
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The page
+          content: { application/json: { schema: { $ref: "#/components/schemas/BookingPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /booking-pages/{clinicId}/bookings:
+    post:
+      operationId: bookFromPage
+      tags: [clinic]
+      security: []
+      summary: Book a visit with a name and a phone number, without an account
+      description: |
+        The fee is paid at the clinic or with UPI. Codes: `clinic_not_found`, `time_taken` (load the page again), `invalid_fields` with
+        `fields` holding `required` (name) or `invalid` (phone).
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/BookFromPageRequest" } } }
+      responses:
+        "201":
+          description: The booking
+          content: { application/json: { schema: { $ref: "#/components/schemas/PageBooking" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /booking-pages/{clinicId}/bookings/{bookingId}/cancel:
+    post:
+      operationId: cancelPageBooking
+      tags: [clinic]
+      security: []
+      summary: Cancel a visit booked on the page
+      description: "Only whoever booked knows the id. The time is free again. Codes: `booking_not_found`."
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: bookingId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The booking with `cancelledAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/PageBooking" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /visit-codes/{code}:
+    post:
+      operationId: openVisitCode
+      tags: [clinic]
+      security: []
+      summary: Open the visit behind a scanned code
+      description: |
+        Works once, until its end, and only with the year of birth. How long, how many tries, and whether this is enough proof is for a
+        lawyer to confirm. Codes: `code_ended` (used, too old or too many tries), `wrong_year`.
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/OpenVisitCodeRequest" } } }
+      responses:
+        "200":
+          description: Which visit to open
+          content: { application/json: { schema: { $ref: "#/components/schemas/OpenedVisit" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
 
 components:
@@ -478,7 +592,7 @@ components:
       enum: [female, male, other]
     VisitSource:
       type: string
-      enum: [whatsapp, app, walk_in]
+      enum: [app, website, walk_in]
     VisitFee:
       type: object
       description: "`waiting` means that it is still due. Without a fee, none is recorded"
@@ -737,14 +851,27 @@ components:
     # After the visit
     FollowUps:
       type: object
-      required: [replies, refillRequests, onTrack]
+      required: [replies, toCall, refillRequests, onTrack]
       properties:
         replies:
           type: array
           description: "Possible red flags first, then the ones that wait longest. Done ones last"
           items: { $ref: "#/components/schemas/PatientReply" }
+        toCall:
+          type: array
+          description: "Whose check-in is due today and who neither has the app nor scanned the code, so only a call reaches them"
+          items: { $ref: "#/components/schemas/PatientToCall" }
         refillRequests: { type: array, items: { $ref: "#/components/schemas/ClinicRefillRequest" } }
         onTrack: { type: array, description: "At most one group that is not read yet, first", items: { $ref: "#/components/schemas/OnTrackGroup" } }
+    PatientToCall:
+      type: object
+      required: [visitId, name, visitedOn]
+      properties:
+        visitId: { type: string }
+        name: { type: string }
+        phone: { type: string, description: "With the country code and no spaces. Left out: the clinic has none" }
+        visitedOn: { type: string, format: date }
+        calledAt: { type: string, format: date-time, description: The last call of the clinic }
     PatientReply:
       type: object
       required: [id, name, visitedOn, repliedAt, flag, symptoms, startedMedicines, messages]
@@ -761,6 +888,7 @@ components:
         symptoms: { type: array, description: "Why it is here, from the answers and the words", items: { $ref: "#/components/schemas/ReplySymptom" } }
         startedMedicines: { type: array, description: "What that visit started, by name", items: { type: string } }
         messages: { type: array, description: "The chat since the visit, oldest first", items: { $ref: "#/components/schemas/ClinicMessage" } }
+        seenAt: { type: string, format: date-time, description: "Left out: a possible red flag still rings" }
         calledAt: { type: string, format: date-time, description: The last call of the clinic }
         offeredVisit: { $ref: "#/components/schemas/OfferedVisit" }
         doneAt: { type: string, format: date-time, description: "Left out: still needs the doctor" }
@@ -793,7 +921,7 @@ components:
       properties:
         id: { type: string }
         sender: { $ref: "#/components/schemas/ClinicMessageSender" }
-        text: { type: string, description: "As it went over WhatsApp, in that language" }
+        text: { type: string, description: "As it was written, in that language" }
         sentAt: { type: string, format: date-time }
     ClinicMessageSender:
       type: string
@@ -1016,7 +1144,7 @@ components:
     FollowUpConsent:
       type: object
       description: |
-        Consent to reminders and check-ins over WhatsApp. The recipient is the clinic of the visit, the kind is what the patient answers,
+        Consent to reminders and check-ins of the clinic in the app. The recipient is the clinic of the visit, the kind is what the patient answers,
         and the end is `until`. A question of its own, separate from sharing records.
       required: [agreed, until]
       properties:
@@ -1028,16 +1156,51 @@ components:
       properties:
         agreed: { type: boolean }
 
-    # The sample chats
-    SampleChatKind:
-      type: string
-      description: "`booking`: before a visit. `follow_up`: three days after it"
-      enum: [booking, follow_up]
+    # Without the app
+    VisitCode:
+      type: object
+      required: [url, until]
+      properties:
+        url: { type: string, description: "The address in the code. It says nothing about the person" }
+        until: { type: string, format: date-time }
+    OpenVisitCodeRequest:
+      type: object
+      required: [birthYear]
+      properties:
+        birthYear: { type: integer }
+    OpenedVisit:
+      type: object
+      required: [visitId]
+      properties:
+        visitId: { type: string }
+    BookingPage:
+      type: object
+      required: [doctor, feePaise, freeTimes]
+      properties:
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        feePaise: { type: integer }
+        freeTimes: { type: array, description: "The next ones, earliest first. Empty: none", items: { type: string, format: date-time } }
+    BookFromPageRequest:
+      type: object
+      required: [startsAt, name, phone]
+      properties:
+        startsAt: { type: string, format: date-time }
+        name: { type: string }
+        phone: { type: string, description: "With the country code and no spaces. Only for this visit" }
+    PageBooking:
+      type: object
+      required: [id, startsAt, feePaise]
+      properties:
+        id: { type: string }
+        startsAt: { type: string, format: date-time }
+        feePaise: { type: integer }
+        cancelledAt: { type: string, format: date-time }
+
+    # The sample chat
     SampleChat:
       type: object
-      required: [kind, clinicName, messages]
+      required: [clinicName, messages]
       properties:
-        kind: { $ref: "#/components/schemas/SampleChatKind" }
         clinicName: { type: string }
         messages: { type: array, items: { $ref: "#/components/schemas/SampleChatMessage" } }
     SampleChatMessage:
@@ -1045,20 +1208,15 @@ components:
       required: [sender, text, sentAt]
       properties:
         sender: { $ref: "#/components/schemas/ClinicMessageSender" }
-        text: { type: string, description: "As WhatsApp would show it, in the language of the chat. Lines are split by a line break" }
+        text: { type: string, description: "In the language of the chat. Lines are split by a line break" }
         sentAt: { type: string, format: date-time }
         choices: { type: array, description: "The buttons under it. Each set works once", items: { $ref: "#/components/schemas/SampleChatChoice" } }
     SampleChatChoice:
       type: object
-      required: [label, kind, then]
+      required: [label, then]
       properties:
         label: { type: string, description: The words on the button }
-        kind: { $ref: "#/components/schemas/SampleChatChoiceKind" }
         then:
           type: array
-          description: "Everything that follows, the patient's own line first. Empty with `pay`"
+          description: "Everything that follows, the patient's own line first"
           items: { $ref: "#/components/schemas/SampleChatMessage" }
-    SampleChatChoiceKind:
-      type: string
-      description: "`pay` would open a UPI app. In a sample the app says so and opens nothing"
-      enum: [answer, pay]

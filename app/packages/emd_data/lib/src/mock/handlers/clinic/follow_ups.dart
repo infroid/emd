@@ -7,7 +7,9 @@ import 'my_visits.dart';
 /// What patients answer after their visit, refills, and who is on track.
 final Map<String, Handler> followUpHandlers = {
   'getFollowUps': _followUps,
-  'noteReplyCall': (c) => _reply(c)..['calledAt'] = stamp(c.now),
+  'noteReplySeen': _see,
+  'noteReplyCall': (c) => _see(c)..['calledAt'] = stamp(c.now),
+  'noteCheckInCall': _checkInCall,
   'sendReplyMessage': _write,
   'offerVisit': _offerVisit,
   'setReplyDone': (c) {
@@ -37,15 +39,25 @@ Object? _followUps(MockCall c) {
   String place(Json r) => '${r['doneAt'] == null ? 0 : 1}${r['flag'] == 'possible_red_flag' ? 0 : 1}${r['repliedAt']}';
   return {
     'replies': now('replies', 'doneAt')..sort((a, b) => place(a).compareTo(place(b))),
+    'toCall': all['toCall'],
     'refillRequests': now('refillRequests', 'approvedAt'),
     'onTrack': now('onTrack', 'readAt'),
   };
 }
 
+Object? _checkInCall(MockCall c) {
+  final waiting = jsons(_live(c)['toCall']).where((p) => p['visitId'] == c.path['visitId']).firstOrNull;
+  return (waiting ?? (throw const No.notFound('visit_not_found')))..['calledAt'] = stamp(c.now);
+}
+
+/// Whoever does something about a reply has seen it.
+Json _see(MockCall c) => _reply(c)..['seenAt'] ??= stamp(c.now);
+
 Object? _write(MockCall c) {
   final reply = _reply(c);
   if (words(c.body['text']).isEmpty) throw const No('message_empty', status: 422);
   _refuseIfStopped(c, reply);
+  _see(c);
   _say(c, reply, 'doctor', c.body['text'] as String);
   return reply;
 }
@@ -66,6 +78,7 @@ Object? _offerVisit(MockCall c) {
   final free = DateTime.parse(dayOf(c)['nextFreeAt'] as String);
   if (free.indiaDay.iso != dayOf(c)['date'] || free.minuteOfDay >= _closing) throw const No('no_time_today');
   _refuseIfStopped(c, reply);
+  _see(c);
   reply['offeredVisit'] = {'startsAt': takeTime(c), 'offeredAt': stamp(c.now), 'answer': 'waiting'};
   final first = '${reply['name']}'.split(' ').first, at = free.india, minute = '${at.minute}'.padLeft(2, '0');
   _say(c, reply, 'doctor', '$first, kya aap aaj ${(at.hour + 11) % 12 + 1}:$minute par aa sakte hain?');
@@ -83,7 +96,7 @@ void _accept(MockCall c, Json reply) {
     {
       'startsAt': offer['startsAt'],
       for (final fact in ['name', 'age', 'sex', 'reason']) fact: ?visit[fact],
-      'bookedBy': 'whatsapp',
+      'bookedBy': 'app',
       'here': false,
     },
     onFile: {

@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 void main() {
   setUpAll(loadLetters);
 
-  Future<FollowUps> replies(Phone phone) => phone.memory.read(followUpsProvider.future);
+  Future<FollowUps> replies(Phone phone) => phone.answer(phone.memory.read(followUpsProvider.future));
   double top(WidgetTester tester, String name) => tester.getTopLeft(find.textContaining(name).first).dy;
 
   testWidgets('a possible red flag stays on top until it is called and marked as done', (tester) async {
@@ -87,7 +87,7 @@ void main() {
     await phone.press('Offer a visit today');
     expect(find.text('Mark as done'), findsNothing);
     phone.clock.skip(const Duration(minutes: 1));
-    await phone.memory.read(clinicRepository).writeTo('r-arjun', 'Kripya aaj aaiye', key: newKey());
+    await phone.answer(phone.memory.read(clinicRepository).writeTo('r-arjun', 'Kripya aaj aaiye', key: newKey()));
     await phone.wait();
     expect(find.text('Mark as done'), findsOneWidget);
   });
@@ -97,11 +97,11 @@ void main() {
     await phone.press('Add a walk-in');
     await phone.press('Add to the queue');
     expect(find.text('Enter a name'), findsOneWidget);
-    expect((await phone.memory.read(clinicDayProvider.future)).queue, hasLength(5));
+    expect((await phone.answer(phone.memory.read(clinicDayProvider.future))).queue, hasLength(5));
 
     await tester.enterText(find.byType(EditableText).first, 'Asha Rao');
     await phone.press('Add to the queue');
-    expect((await phone.memory.read(clinicDayProvider.future)).queue.last.name, 'Asha Rao');
+    expect((await phone.answer(phone.memory.read(clinicDayProvider.future))).queue.last.name, 'Asha Rao');
     expect(find.text('Asha Rao is in the queue for 2:15 PM'), findsOneWidget);
   });
 
@@ -122,5 +122,23 @@ void main() {
     expect(phone.page, 'dxPatientTrack');
     await phone.press('Start the visit');
     expect(phone.page, 'dxConsult');
+  });
+
+  testWidgets('a possible red flag rings until somebody has seen it, and stays open', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
+    await phone.press('Seen, stop ringing');
+    expect((await replies(phone)).replies.first.seenAt, isNotNull);
+    expect(find.text('Seen, stop ringing'), findsNothing);
+    expect(find.text('Mark as done'), findsNothing);
+  });
+
+  testWidgets('who has no app is on the call list until called', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
+    await phone.press(RegExp('^Routine'));
+    await phone.press(RegExp('^To call'));
+    await phone.press('Call Meena Kulkarni');
+    final people = (await replies(phone)).toCall;
+    expect(people.where((p) => p.calledAt != null).single.name, 'Meena Kulkarni');
+    expect(find.textContaining('You opened the call'), findsOneWidget);
   });
 }

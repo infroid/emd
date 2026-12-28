@@ -19,7 +19,7 @@
   "dayAgeNotRecorded": "उम्र दर्ज नहीं",
   "dayHereWaiting": "आ गए, इंतज़ार में",
   "dayNotHereSign": "अभी नहीं आए",
-  "dayBookedOn": "{by, select, whatsapp{WhatsApp पर बुक} app{ऐप पर बुक} other{बिना बुकिंग आए}}",
+  "dayBookedOn": "{by, select, app{ऐप पर बुक} website{वेबसाइट पर बुक} other{बिना बुकिंग आए}}",
   "dayFee": "{state, select, due{{amount} बाकी} paid{{amount} मिले} back{{amount} लौटाए} other{{amount}}}",
   "dayTakeNext": "अगला यही",
   "dayIsNext": "अब {name} की बारी है",
@@ -73,5 +73,12 @@
   "dayReadDone": "पढ़ लिया",
   "dayNoRoutine": "कोई सामान्य जवाब नहीं",
   "dayNothingDone": "अभी कुछ पूरा नहीं हुआ",
-  "dayPutBack": "{name} को वापस रखें"
+  "dayPutBack": "{name} को वापस रखें",
+  "dayToCall": "कॉल करना है",
+  "dayWithoutApp": "हाल-चाल, ऐप नहीं",
+  "dayToCallNote": "हाल-चाल पूछना है, और उनके पास ऐप नहीं है।",
+  "dayNoNumber": "फ़ोन नंबर नहीं",
+  "dayVisitedOn": "विज़िट {date} को",
+  "daySeen": "देख लिया, घंटी बंद करें",
+  "daySeenAt": "{ago} देखा"
 }

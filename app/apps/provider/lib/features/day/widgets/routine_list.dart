@@ -8,8 +8,9 @@ import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/patient_words.dart';
 import '../day_controller.dart';
+import 'call_list_sheet.dart';
 
-/// What can wait: who is on track, and refills to approve.
+/// What can wait: who has to be called, who is on track, and refills to approve.
 class RoutineList extends StatelessWidget {
   const RoutineList(this.all, {super.key});
   final FollowUps all;
@@ -17,9 +18,17 @@ class RoutineList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.words, refills = all.openRefills;
-    if (all.onTrackNow == 0 && refills.isEmpty) return EmdEmpty(w.dayNoRoutine, obj: Obj.chat);
+    if (all.onTrackNow == 0 && refills.isEmpty && all.toCall.isEmpty) return EmdEmpty(w.dayNoRoutine, obj: Obj.chat);
     return EmdSlab(
       children: [
+        if (all.toCall.isNotEmpty)
+          EmdRow(
+            w.dayToCall,
+            obj: Obj.phone,
+            sub: w.dayWithoutApp,
+            value: '${all.toCallNow}',
+            onPressed: () => context.sheet<void>((_) => const CallListSheet()),
+          ),
         for (final group in all.unread)
           EmdRow(
             w.dayOnTrack,

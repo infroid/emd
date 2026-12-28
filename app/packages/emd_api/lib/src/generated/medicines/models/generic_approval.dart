@@ -2,9 +2,9 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar1422 {
+abstract final class _Scalar1448 {
   static mapped1.Day read(Object? value) {
-    if (!_matches43(value) || value == null) {
+    if (!_matches44(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -12,7 +12,7 @@ abstract final class _Scalar1422 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches43(wire)) {
+    if (!_matches44(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -35,7 +35,7 @@ class GenericApproval {
   factory GenericApproval.fromJson(Map<String, Object?> json) => GenericApproval(
     authority: json["authority"] as String,
     number: json["number"] as String,
-    effectiveFrom: _Scalar1422.read(json["effectiveFrom"]),
+    effectiveFrom: _Scalar1448.read(json["effectiveFrom"]),
     source: json["source"] as String,
     additionalProperties: {
       for (final entry in json.entries)
@@ -62,9 +62,9 @@ class GenericApproval {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "authority": this.authority,
     "number": this.number,
-    "effectiveFrom": _Scalar1422.write(this.effectiveFrom),
+    "effectiveFrom": _Scalar1448.write(this.effectiveFrom),
     "source": this.source,
   };
 }
 
-bool _matches43(Object? value) => ((value is String));
+bool _matches44(Object? value) => ((value is String));

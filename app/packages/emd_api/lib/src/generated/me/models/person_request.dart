@@ -4,9 +4,9 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import 'person_sex.dart';
 
-abstract final class _Scalar1177 {
+abstract final class _Scalar1203 {
   static mapped1.Day read(Object? value) {
-    if (!_matches36(value) || value == null) {
+    if (!_matches37(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -14,7 +14,7 @@ abstract final class _Scalar1177 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches36(wire)) {
+    if (!_matches37(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -38,7 +38,7 @@ class PersonRequest {
     name: json["name"] as String,
     phone: json["phone"] as String,
     email: json.containsKey("email") ? json["email"] as String : null,
-    birthDate: json.containsKey("birthDate") ? _Scalar1177.read(json["birthDate"]) : null,
+    birthDate: json.containsKey("birthDate") ? _Scalar1203.read(json["birthDate"]) : null,
     sex: json.containsKey("sex") ? PersonSex.fromJson(json["sex"]) : null,
     address: json.containsKey("address") ? json["address"] as String : null,
     additionalProperties: {
@@ -73,11 +73,11 @@ class PersonRequest {
     if (this.birthDate != null)
       "birthDate": switch (this.birthDate) {
         null => null,
-        final item => _Scalar1177.write(item),
+        final item => _Scalar1203.write(item),
       },
     if (this.sex != null) "sex": this.sex?.toJson(),
     if (this.address != null) "address": this.address,
   };
 }
 
-bool _matches36(Object? value) => ((value is String));
+bool _matches37(Object? value) => ((value is String));

@@ -8,7 +8,7 @@ class MyVisitSharing {
     /// Empty when nobody can see anything because of this visit
     required this.shares,
 
-    /// Consent to reminders and check-ins over WhatsApp. The recipient is the clinic of the visit, the kind is what the patient answers,
+    /// Consent to reminders and check-ins of the clinic in the app. The recipient is the clinic of the visit, the kind is what the patient answers,
     /// and the end is `until`. A question of its own, separate from sharing records.
     required this.followUp,
     this.additionalProperties = const {},
@@ -28,7 +28,7 @@ class MyVisitSharing {
   /// Empty when nobody can see anything because of this visit
   final List<MyVisitShare> shares;
 
-  /// Consent to reminders and check-ins over WhatsApp. The recipient is the clinic of the visit, the kind is what the patient answers,
+  /// Consent to reminders and check-ins of the clinic in the app. The recipient is the clinic of the visit, the kind is what the patient answers,
   /// and the end is `until`. A question of its own, separate from sharing records.
   final FollowUpConsent followUp;
 

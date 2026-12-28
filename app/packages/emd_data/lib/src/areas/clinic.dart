@@ -108,6 +108,14 @@ class ClinicRepository {
     }
   }
 
+  /// Stops the ringing for a possible red flag, on every phone of the clinic.
+  Future<PatientReply> noteSeen(String replyId) =>
+      _change([followUpsProvider], () => _api.noteReplySeen(clinicId: _clinic, replyId: replyId));
+
+  /// Somebody without the app was called for the check-in.
+  Future<PatientToCall> noteCheckInCall(String visitId) =>
+      _change([followUpsProvider], () => _api.noteCheckInCall(clinicId: _clinic, visitId: visitId));
+
   /// Only keeps the moment. The phone makes the call.
   Future<PatientReply> noteCall(String replyId) =>
       _change([followUpsProvider], () => _api.noteReplyCall(clinicId: _clinic, replyId: replyId));

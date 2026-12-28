@@ -9,7 +9,7 @@ class ClinicMessage {
     /// `clinic` is an automatic message, `doctor` was typed by the doctor or sent with their tap
     required this.sender,
 
-    /// As it went over WhatsApp, in that language
+    /// As it was written, in that language
     required this.text,
     required this.sentAt,
     this.additionalProperties = const {},
@@ -31,7 +31,7 @@ class ClinicMessage {
   /// `clinic` is an automatic message, `doctor` was typed by the doctor or sent with their tap
   final ClinicMessageSender sender;
 
-  /// As it went over WhatsApp, in that language
+  /// As it was written, in that language
   final String text;
 
   final DateTime sentAt;

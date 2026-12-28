@@ -16,7 +16,6 @@ final Map<String, Handler> myVisitHandlers = {
     return {...share, 'withdrawnAt': stamp(c.now)};
   },
   'setFollowUpConsent': (c) => (_sharing(c)['followUp'] as Json)..['agreed'] = c.body['agreed'],
-  'getSampleChat': (c) => c.server.sample('getSampleChat', c.path['chatKind'] == 'follow_up' ? 'follow_up' : ''),
 };
 
 /// The visits that patients can open. Sunita's is there from the start, so her side can be tried without signing first.
@@ -97,9 +96,9 @@ void sendToPatient(MockCall c, Json visit, Json place) {
       'url': 'https://files.example/f-rx-$id',
     },
   };
-  // Who booked over WhatsApp has said yes to messages there.
+  // Messages of the clinic need a yes of their own, and nobody has asked yet.
   _sharings(c)[id] ??= {
     'shares': <Json>[],
-    'followUp': {'agreed': place['bookedBy'] == 'whatsapp', 'until': '${today.add(days ?? 14).iso}T18:29:59Z'},
+    'followUp': {'agreed': false, 'until': '${today.add(days ?? 14).iso}T18:29:59Z'},
   };
 }

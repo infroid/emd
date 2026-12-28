@@ -90,8 +90,7 @@ class _PersonSheetState extends ConsumerState<_PersonSheet> with Busy {
           SignItem(
             w.dayBookedOn(visit.bookedBy.name),
             obj: switch (visit.bookedBy) {
-              VisitSource.whatsapp => Obj.chat,
-              VisitSource.app => Obj.mobile,
+              VisitSource.app || VisitSource.website => Obj.mobile,
               VisitSource.walkIn => Obj.hospital,
             },
           ),

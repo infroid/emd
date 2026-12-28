@@ -27,6 +27,13 @@ class Phone {
     }
   }
 
+  /// What the test asks the server for by itself: it only comes while time passes. `await phone.answer(repository.save(...))`.
+  Future<T> answer<T>(Future<T> asked) async {
+    asked.ignore();
+    await wait();
+    return asked;
+  }
+
   /// Presses what a screen reader calls [label], and waits.
   Future<void> press(Pattern label) async {
     final target = find.bySemanticsLabel(label).hitTestable().first;

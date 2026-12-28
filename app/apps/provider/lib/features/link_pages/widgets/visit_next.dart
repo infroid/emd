@@ -44,7 +44,15 @@ class VisitNext extends ConsumerWidget {
       title: title,
       sub: w.linkPagesBooked,
       foot: [
-        EmdButton(w.linkPagesShareDate, onPressed: () => tools.handOver('${doctor.name}, ${doctor.hospital}, $title')),
+        EmdButton(
+          w.linkPagesToCalendar,
+          onPressed: () => tools.addToCalendar(
+            w.linkPagesVisitWith(doctor.name),
+            start: at,
+            end: at.add(const Duration(minutes: 15)),
+            place: doctor.hospital,
+          ),
+        ),
         if (visit.clinicPhone case final phone?)
           EmdButton.quiet(w.linkPagesCallToChange, onPressed: () => tools.call(phone)),
       ],
@@ -93,6 +101,17 @@ class VisitKeys extends StatelessWidget {
             onPressed: () => context.open('pxConsent', {'id': visit.id}),
           ),
         ]),
+        const Gap(),
+        EmdSlab(
+          children: [
+            EmdRow(
+              w.linkPagesGetApp,
+              obj: Obj.mobile,
+              sub: w.linkPagesGetAppWhy,
+              onPressed: () => context.toast(w.linkPagesNoStoreYet, kind: ToastKind.news),
+            ),
+          ],
+        ),
         const Gap(),
         Words.small(w.linkPagesDoctorGets(shortName(visit.doctor.name)), center: true),
         if (visit.advice != null) ...[const Gap.group(), AdviceNote(visit.advice!.words)],

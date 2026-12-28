@@ -1052,7 +1052,7 @@ abstract class AppWords {
   /// No description provided for @consultSigned.
   ///
   /// In en, this message translates to:
-  /// **'Signed and sent'**
+  /// **'Signed'**
   String get consultSigned;
 
   /// No description provided for @consultCanOpen.
@@ -1211,6 +1211,18 @@ abstract class AppWords {
   /// **'Never tested here'**
   String get consultTestDue;
 
+  /// No description provided for @consultScan.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} scans this once, within 24 hours.'**
+  String consultScan(String name);
+
+  /// No description provided for @consultCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code for the visit of {name}'**
+  String consultCode(String name);
+
   /// No description provided for @dayOver.
   ///
   /// In en, this message translates to:
@@ -1334,7 +1346,7 @@ abstract class AppWords {
   /// No description provided for @dayBookedOn.
   ///
   /// In en, this message translates to:
-  /// **'{by, select, whatsapp{Booked on WhatsApp} app{Booked on the app} other{Walked in}}'**
+  /// **'{by, select, app{Booked in the app} website{Booked on the website} other{Walked in}}'**
   String dayBookedOn(String by);
 
   /// No description provided for @dayFee.
@@ -1661,6 +1673,48 @@ abstract class AppWords {
   /// **'Put {name} back'**
   String dayPutBack(String name);
 
+  /// No description provided for @dayToCall.
+  ///
+  /// In en, this message translates to:
+  /// **'To call'**
+  String get dayToCall;
+
+  /// No description provided for @dayWithoutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in, no app'**
+  String get dayWithoutApp;
+
+  /// No description provided for @dayToCallNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Their check-in is due, and they have no app.'**
+  String get dayToCallNote;
+
+  /// No description provided for @dayNoNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone number'**
+  String get dayNoNumber;
+
+  /// No description provided for @dayVisitedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit on {date}'**
+  String dayVisitedOn(String date);
+
+  /// No description provided for @daySeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen, stop ringing'**
+  String get daySeen;
+
+  /// No description provided for @daySeenAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen {ago}'**
+  String daySeenAt(String ago);
+
   /// No description provided for @linkPagesMessage.
   ///
   /// In en, this message translates to:
@@ -1685,12 +1739,6 @@ abstract class AppWords {
   /// **'Sample chat'**
   String get linkPagesSample;
 
-  /// No description provided for @linkPagesBusiness.
-  ///
-  /// In en, this message translates to:
-  /// **'Business account, sample'**
-  String get linkPagesBusiness;
-
   /// No description provided for @linkPagesNothingSent.
   ///
   /// In en, this message translates to:
@@ -1702,12 +1750,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Only a sample. Nobody is called.'**
   String get linkPagesNobodyCalled;
-
-  /// No description provided for @linkPagesNotPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Only a sample. Nothing is paid.'**
-  String get linkPagesNotPaid;
 
   /// No description provided for @linkPagesAnswers.
   ///
@@ -1738,12 +1780,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Chat'**
   String get linkPagesChat;
-
-  /// No description provided for @linkPagesOnWhatsApp.
-  ///
-  /// In en, this message translates to:
-  /// **'On WhatsApp'**
-  String get linkPagesOnWhatsApp;
 
   /// No description provided for @linkPagesNoChat.
   ///
@@ -1870,12 +1906,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Booked'**
   String get linkPagesBooked;
-
-  /// No description provided for @linkPagesShareDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Share the date'**
-  String get linkPagesShareDate;
 
   /// No description provided for @linkPagesCallToChange.
   ///
@@ -2174,13 +2204,13 @@ abstract class AppWords {
   /// No description provided for @linkPagesCheckInsUntil.
   ///
   /// In en, this message translates to:
-  /// **'Check-ins on WhatsApp, until {date}'**
+  /// **'Check-ins, until {date}'**
   String linkPagesCheckInsUntil(String date);
 
   /// No description provided for @linkPagesSayFollowUp.
   ///
   /// In en, this message translates to:
-  /// **'Reminders and check-ins on WhatsApp'**
+  /// **'Reminders and check-ins of the clinic'**
   String get linkPagesSayFollowUp;
 
   /// No description provided for @linkPagesImprove.
@@ -2296,6 +2326,240 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'To share nothing, go back and withdraw.'**
   String get linkPagesNothingChosen;
+
+  /// No description provided for @linkPagesInTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'In the app'**
+  String get linkPagesInTheApp;
+
+  /// No description provided for @linkPagesBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a visit'**
+  String get linkPagesBook;
+
+  /// No description provided for @linkPagesPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get linkPagesPickTime;
+
+  /// No description provided for @linkPagesFreeTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Free times'**
+  String get linkPagesFreeTimes;
+
+  /// No description provided for @linkPagesNoTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times'**
+  String get linkPagesNoTimes;
+
+  /// No description provided for @linkPagesNoTimesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Please call the clinic.'**
+  String get linkPagesNoTimesNote;
+
+  /// No description provided for @linkPagesEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency? Call 112.'**
+  String get linkPagesEmergency;
+
+  /// No description provided for @linkPagesWhoFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it for?'**
+  String get linkPagesWhoFor;
+
+  /// No description provided for @linkPagesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get linkPagesName;
+
+  /// No description provided for @linkPagesNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a name'**
+  String get linkPagesNameNeeded;
+
+  /// No description provided for @linkPagesPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get linkPagesPhone;
+
+  /// No description provided for @linkPagesPhoneWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for this visit'**
+  String get linkPagesPhoneWhy;
+
+  /// No description provided for @linkPagesPhoneNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Write 10 digits'**
+  String get linkPagesPhoneNeeded;
+
+  /// No description provided for @linkPagesBookIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get linkPagesBookIt;
+
+  /// No description provided for @linkPagesBookFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Book, {fee}'**
+  String linkPagesBookFor(String fee);
+
+  /// No description provided for @linkPagesTimeTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody just took this time. Pick another.'**
+  String get linkPagesTimeTaken;
+
+  /// No description provided for @linkPagesPayThere.
+  ///
+  /// In en, this message translates to:
+  /// **'{fee}, pay at the clinic'**
+  String linkPagesPayThere(String fee);
+
+  /// No description provided for @linkPagesCallsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'The clinic calls {phone}'**
+  String linkPagesCallsYou(String phone);
+
+  /// No description provided for @linkPagesShareRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your records'**
+  String get linkPagesShareRecords;
+
+  /// No description provided for @linkPagesShareRecordsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'With this clinic, for this visit. Withdraw any time.'**
+  String get linkPagesShareRecordsNote;
+
+  /// No description provided for @linkPagesSignInFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a preview. You would sign in first.'**
+  String get linkPagesSignInFirst;
+
+  /// No description provided for @linkPagesPayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {fee} now'**
+  String linkPagesPayNow(String fee);
+
+  /// No description provided for @linkPagesUpiSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a preview. This would open your UPI app.'**
+  String get linkPagesUpiSample;
+
+  /// No description provided for @linkPagesCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the visit'**
+  String get linkPagesCancel;
+
+  /// No description provided for @linkPagesCancelAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this visit?'**
+  String get linkPagesCancelAsk;
+
+  /// No description provided for @linkPagesKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get linkPagesKeep;
+
+  /// No description provided for @linkPagesCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. Nothing is booked.'**
+  String get linkPagesCancelled;
+
+  /// No description provided for @linkPagesBirthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'When were you born?'**
+  String get linkPagesBirthYear;
+
+  /// No description provided for @linkPagesBirthYearWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'So that only you open this visit.'**
+  String get linkPagesBirthYearWhy;
+
+  /// No description provided for @linkPagesYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year of birth'**
+  String get linkPagesYear;
+
+  /// No description provided for @linkPagesWrongYear.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not the year the clinic has.'**
+  String get linkPagesWrongYear;
+
+  /// No description provided for @linkPagesOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the visit'**
+  String get linkPagesOpen;
+
+  /// No description provided for @linkPagesCodeEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has ended'**
+  String get linkPagesCodeEnded;
+
+  /// No description provided for @linkPagesCodeEndedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It opens once, for a day. Ask the clinic for a new one.'**
+  String get linkPagesCodeEndedNote;
+
+  /// No description provided for @linkPagesToCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to your calendar'**
+  String get linkPagesToCalendar;
+
+  /// No description provided for @linkPagesVisitWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit, {doctor}'**
+  String linkPagesVisitWith(String doctor);
+
+  /// No description provided for @linkPagesGetApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the app'**
+  String get linkPagesGetApp;
+
+  /// No description provided for @linkPagesGetAppWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'It asks how you are and reminds you'**
+  String get linkPagesGetAppWhy;
+
+  /// No description provided for @linkPagesNoStoreYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is not in the store yet'**
+  String get linkPagesNoStoreYet;
 
   /// No description provided for @walkIn.
   ///

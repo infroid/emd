@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/patient_words.dart';
 
-/// Signed and sent. Nothing on it changes any more.
+/// Signed. Nothing on it changes any more. The code gives the visit to a patient who has no app: they scan it at the desk.
 class SignedPage extends ConsumerWidget {
   const SignedPage(this.visit, {super.key});
   final ClinicVisit visit;
@@ -15,6 +15,7 @@ class SignedPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, more = ref.watch(clinicDayProvider).value?.queue.isNotEmpty ?? false;
+    final code = ref.watch(visitCodeProvider(visit.id)).value, who = context.firstNameOf(visit.name, starts: true);
     return EmdPage(
       head: const SizedBox(),
       foot: EmdFoot(
@@ -30,11 +31,10 @@ class SignedPage extends ConsumerWidget {
         EmdMoment(
           w.consultSigned,
           obj: Obj.report,
-          words: [
-            w.consultCanOpen(context.firstNameOf(visit.name, starts: true)),
-            if (visit.audioDeletedAt != null) w.consultRecordingDeleted,
-          ].join(' '),
+          hero: code == null ? null : EmdQr(code.url, label: w.consultCode(who)),
+          words: code == null ? w.consultCanOpen(who) : w.consultScan(who),
         ),
+        if (visit.audioDeletedAt != null) ...[const Gap(), Words.small(w.consultRecordingDeleted, center: true)],
       ],
     );
   }

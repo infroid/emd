@@ -3,14 +3,12 @@ import 'dart:async';
 import 'package:emd_data/emd_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// A made-up chat that a clinic can try out. It walks through the answers of the sample, and nothing in it is sent.
-final sampleTalkProvider = NotifierProvider.autoDispose
-    .family<SampleTalk, AsyncValue<List<SampleChatMessage>>, SampleChatKind>(SampleTalk.new);
+/// A made-up check-in that a clinic can try out. It walks through the answers of the sample, and nothing in it is sent.
+final sampleTalkProvider = NotifierProvider.autoDispose<SampleTalk, AsyncValue<List<SampleChatMessage>>>(
+  SampleTalk.new,
+);
 
 class SampleTalk extends Notifier<AsyncValue<List<SampleChatMessage>>> {
-  SampleTalk(this.kind);
-  final SampleChatKind kind;
-
   static const _clinicWaits = Duration(milliseconds: 700), _doctorWaits = Duration(milliseconds: 1500);
   final _timers = <Timer>[];
 
@@ -24,12 +22,10 @@ class SampleTalk extends Notifier<AsyncValue<List<SampleChatMessage>>> {
         t.cancel();
       }
     });
-    final chat = ref.watch(sampleChatProvider(kind));
-    if (kind == SampleChatKind.followUp) {
-      _received = chat.value?.messages.last.choices?.first.then
-          .where((m) => m.sender == ClinicMessageSender.clinic)
-          .firstOrNull;
-    }
+    final chat = ref.watch(sampleChatProvider);
+    _received = chat.value?.messages.last.choices?.first.then
+        .where((m) => m.sender == ClinicMessageSender.clinic)
+        .firstOrNull;
     return chat.whenData((c) => c.messages);
   }
 

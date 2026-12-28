@@ -1,4 +1,3 @@
-import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -9,40 +8,35 @@ import '../../../app/words.dart';
 import '../sample_talk.dart';
 import 'chat_page.dart';
 
-/// What a patient sees on WhatsApp, to try out. It says that it is a sample, and that nothing is sent.
+/// What a patient sees in the app, to try out. It says that it is a sample, and that nothing is sent.
 class SampleChatPage extends ConsumerWidget {
-  const SampleChatPage(this.kind, {super.key});
-  final SampleChatKind kind;
+  const SampleChatPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, talk = ref.watch(sampleTalkProvider(kind));
-    final chat = ref.watch(sampleChatProvider(kind)).value;
+    final w = context.words, talk = ref.watch(sampleTalkProvider);
+    final chat = ref.watch(sampleChatProvider).value;
     return ChatPage(
-      title: chat?.clinicName ?? w.linkPagesSample,
-      sub: w.linkPagesBusiness,
+      title: chat?.clinicName ?? w.linkPagesChat,
+      sub: w.linkPagesSample,
       onCall: chat == null ? null : () => context.toast(w.linkPagesNobodyCalled, kind: ToastKind.news),
       lines: talk.value?.length ?? 0,
       onSend: talk.hasValue
           ? (text) async {
-              ref.read(sampleTalkProvider(kind).notifier).write(text);
+              ref.read(sampleTalkProvider.notifier).write(text);
               return true;
             }
           : null,
       children: [
         AsyncView(
           talk,
-          onRetry: () => ref.invalidate(sampleChatProvider(kind)),
+          onRetry: () => ref.invalidate(sampleChatProvider),
           builder: (context, messages) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: EmdSpace.gap,
             children: [
               EmdWhen(w.linkPagesNothingSent),
-              EmdWhen(
-                kind == SampleChatKind.followUp
-                    ? w.linkPagesDayAfter(3)
-                    : context.say.onDay(messages.first.sentAt.indiaDay),
-              ),
+              EmdWhen(w.linkPagesDayAfter(3)),
               for (final m in messages) ..._message(context, ref, m),
             ],
           ),
@@ -64,13 +58,7 @@ class SampleChatPage extends ConsumerWidget {
           label: w.linkPagesAnswers,
           children: [
             for (final c in choices)
-              EmdRow(
-                c.label,
-                acts: true,
-                onPressed: () => c.kind == SampleChatChoiceKind.pay
-                    ? context.toast(w.linkPagesNotPaid, kind: ToastKind.news)
-                    : ref.read(sampleTalkProvider(kind).notifier).answer(m, c),
-              ),
+              EmdRow(c.label, acts: true, onPressed: () => ref.read(sampleTalkProvider.notifier).answer(m, c)),
           ],
         ),
     ];

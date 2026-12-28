@@ -2,21 +2,42 @@
   "linkPagesMessage": "Message",
   "linkPagesSend": "Send",
   "linkPagesCall": "Call {name}",
-  "@linkPagesCall": { "placeholders": { "name": { "type": "String" } } },
+  "@linkPagesCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesSample": "Sample chat",
-  "linkPagesBusiness": "Business account, sample",
   "linkPagesNothingSent": "Nothing here is sent",
   "linkPagesNobodyCalled": "Only a sample. Nobody is called.",
-  "linkPagesNotPaid": "Only a sample. Nothing is paid.",
   "linkPagesAnswers": "Answers",
   "linkPagesFromDoctor": "{time}, from the doctor",
-  "@linkPagesFromDoctor": { "placeholders": { "time": { "type": "String" } } },
+  "@linkPagesFromDoctor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesAutomatic": "{time}, automatic",
-  "@linkPagesAutomatic": { "placeholders": { "time": { "type": "String" } } },
+  "@linkPagesAutomatic": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesDayAfter": "{n, plural, =0{Day of the visit} other{Day {n} after the visit}}",
-  "@linkPagesDayAfter": { "placeholders": { "n": { "type": "int" } } },
+  "@linkPagesDayAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "linkPagesChat": "Chat",
-  "linkPagesOnWhatsApp": "On WhatsApp",
   "linkPagesNoChat": "This chat is not here",
   "linkPagesNoChatNote": "It may be older than the list of follow-ups.",
   "linkPagesMessagesOff": "They stopped messages. Please call.",
@@ -29,7 +50,16 @@
   "linkPagesOn": "On",
   "linkPagesOff": "Off",
   "linkPagesSomeOn": "{n} of {all}",
-  "@linkPagesSomeOn": { "placeholders": { "n": { "type": "int" }, "all": { "type": "int" } } },
+  "@linkPagesSomeOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
   "linkPagesAskAmount": "The amount is not written here. Ask the clinic.",
   "linkPagesClose": "Close",
   "linkPagesRemindMe": "Remind me",
@@ -39,51 +69,137 @@
   "linkPagesOpenSettings": "Open phone settings",
   "linkPagesNext": "Next visit",
   "linkPagesBooked": "Booked",
-  "linkPagesShareDate": "Share the date",
   "linkPagesCallToChange": "Call to change it",
   "linkPagesCheckIn": "Check-in",
   "linkPagesSent": "Sent",
   "linkPagesLog": "{measure, select, glucose{Log sugar} other{Log a reading}}",
-  "@linkPagesLog": { "placeholders": { "measure": { "type": "String" } } },
+  "@linkPagesLog": {
+    "placeholders": {
+      "measure": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesTests": "Tests",
   "linkPagesInMonths": "{n, plural, =1{In 1 month} other{In {n} months}}",
-  "@linkPagesInMonths": { "placeholders": { "n": { "type": "int" } } },
+  "@linkPagesInMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "linkPagesTestsBy": "Tests, by {date}",
-  "@linkPagesTestsBy": { "placeholders": { "date": { "type": "String" } } },
+  "@linkPagesTestsBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesAnyLab": "At a lab you choose",
   "linkPagesMyRecord": "Your record",
   "linkPagesWhoSees": "Who sees it",
   "linkPagesDoctorGets": "{doctor} gets your check-in.",
-  "@linkPagesDoctorGets": { "placeholders": { "doctor": { "type": "String" } } },
+  "@linkPagesDoctorGets": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesAdvice": "Advice",
   "linkPagesTranslated": "Translated by a machine from: {original}",
-  "@linkPagesTranslated": { "placeholders": { "original": { "type": "String" } } },
+  "@linkPagesTranslated": {
+    "placeholders": {
+      "original": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesSignedBy": "Signed by {doctor}",
-  "@linkPagesSignedBy": { "placeholders": { "doctor": { "type": "String" } } },
+  "@linkPagesSignedBy": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesPrescription": "Prescription",
   "linkPagesDownload": "Download prescription",
   "linkPagesValue": "Value",
   "linkPagesValueIn": "Value in {unit}",
-  "@linkPagesValueIn": { "placeholders": { "unit": { "type": "String" } } },
+  "@linkPagesValueIn": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesNumberNeeded": "Enter a number",
   "linkPagesNumberBetween": "Enter a number from {low} to {high}",
-  "@linkPagesNumberBetween": { "placeholders": { "low": { "type": "String" }, "high": { "type": "String" } } },
+  "@linkPagesNumberBetween": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesOnlyHere": "Kept on this phone only",
   "linkPagesSavedHere": "Saved on this phone",
   "linkPagesDayCheckIn": "Day {n} check-in",
-  "@linkPagesDayCheckIn": { "placeholders": { "n": { "type": "int" } } },
+  "@linkPagesDayCheckIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "linkPagesStep": "Step {at} of {of}",
-  "@linkPagesStep": { "placeholders": { "at": { "type": "int" }, "of": { "type": "int" } } },
+  "@linkPagesStep": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  },
   "linkPagesHowAreYou": "How are you feeling?",
   "linkPagesDaysOn": "{n, plural, =1{1 day on {medicine}} other{{n} days on {medicine}}}",
-  "@linkPagesDaysOn": { "placeholders": { "n": { "type": "int" }, "medicine": { "type": "String" } } },
+  "@linkPagesDaysOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesSinceVisit": "Since the visit on {date}",
-  "@linkPagesSinceVisit": { "placeholders": { "date": { "type": "String" } } },
+  "@linkPagesSinceVisit": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesAnyOfThese": "Any of these?",
   "linkPagesAllThatFit": "Pick all that fit",
   "linkPagesNoneOfThese": "None of these",
   "linkPagesAnythingElse": "Anything else for {doctor}?",
-  "@linkPagesAnythingElse": { "placeholders": { "doctor": { "type": "String" } } },
+  "@linkPagesAnythingElse": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesCanBeEmpty": "You can leave it empty",
   "linkPagesYourWords": "In your own words",
   "linkPagesUnwell": "Faint or very unwell?",
@@ -91,36 +207,83 @@
   "linkPagesUnwellNoWait": "Call 112 or go to the nearest hospital. Don’t wait for a reply.",
   "linkPagesNextStep": "Next",
   "linkPagesSendTo": "Send to {doctor}",
-  "@linkPagesSendTo": { "placeholders": { "doctor": { "type": "String" } } },
+  "@linkPagesSendTo": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesSentTo": "Sent to {doctor}",
-  "@linkPagesSentTo": { "placeholders": { "doctor": { "type": "String" } } },
+  "@linkPagesSentTo": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesNotRead": "The doctor may not have read it yet.",
   "linkPagesWhoCanSee": "Who can see your record",
   "linkPagesUntil": "Until {date}",
-  "@linkPagesUntil": { "placeholders": { "date": { "type": "String" } } },
+  "@linkPagesUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesNeverOpened": "Not opened yet",
   "linkPagesKind": "{kind, select, opConsultation{Visits} prescription{Prescriptions} diagnosticReport{Lab reports} wellness{Home readings} immunization{Vaccines} invoice{Bills} dischargeSummary{Hospital stays} other{Other papers}}",
-  "@linkPagesKind": { "placeholders": { "kind": { "type": "String" } } },
+  "@linkPagesKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesNobody": "No one can see it now",
   "linkPagesNobodyNote": "What was already seen or saved stays with them.",
   "linkPagesWhoSaw": "Who saw your records",
   "linkPagesLastTimeOnly": "Only the last time is kept here",
   "linkPagesIfYouAgree": "Only if you agree",
-  "linkPagesCheckInsUntil": "Check-ins on WhatsApp, until {date}",
-  "@linkPagesCheckInsUntil": { "placeholders": { "date": { "type": "String" } } },
-  "linkPagesSayFollowUp": "Reminders and check-ins on WhatsApp",
+  "linkPagesCheckInsUntil": "Check-ins, until {date}",
+  "linkPagesSayFollowUp": "Reminders and check-ins of the clinic",
   "linkPagesImprove": "Improve EMD",
   "linkPagesAnonymised": "With your anonymised data",
   "linkPagesSayImprove": "Improve EMD with your anonymised data",
   "linkPagesNowSees": "{name} can see {n} of {all} kinds",
-  "@linkPagesNowSees": { "placeholders": { "name": { "type": "String" }, "n": { "type": "int" }, "all": { "type": "int" } } },
+  "@linkPagesNowSees": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
   "linkPagesStop": "Stop {name}?",
-  "@linkPagesStop": { "placeholders": { "name": { "type": "String" } } },
+  "@linkPagesStop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesStopNote": "This stops future access. What they saw or saved stays with them.",
   "linkPagesWithdrawAccess": "Withdraw access",
   "linkPagesKeepSharing": "Keep sharing",
   "linkPagesStopped": "{name} can no longer see your record",
-  "@linkPagesStopped": { "placeholders": { "name": { "type": "String" } } },
+  "@linkPagesStopped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesChange": "Change",
   "linkPagesWithdraw": "Withdraw",
   "linkPagesOrderOnly": "The test order only",
@@ -129,7 +292,94 @@
   "linkPagesLastUsed": "Last used",
   "linkPagesTreatment": "Your treatment at this clinic",
   "linkPagesToRun": "To run the tests your doctor ordered: {tests}",
-  "@linkPagesToRun": { "placeholders": { "tests": { "type": "String" } } },
+  "@linkPagesToRun": {
+    "placeholders": {
+      "tests": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesWhatCanTheySee": "What can they see?",
-  "linkPagesNothingChosen": "To share nothing, go back and withdraw."
+  "linkPagesNothingChosen": "To share nothing, go back and withdraw.",
+  "linkPagesInTheApp": "In the app",
+  "@linkPagesCheckInsUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesBook": "Book a visit",
+  "linkPagesPickTime": "Pick a time",
+  "linkPagesFreeTimes": "Free times",
+  "linkPagesNoTimes": "No free times",
+  "linkPagesNoTimesNote": "Please call the clinic.",
+  "linkPagesEmergency": "Emergency? Call 112.",
+  "linkPagesWhoFor": "Who is it for?",
+  "linkPagesName": "Name",
+  "linkPagesNameNeeded": "Write a name",
+  "linkPagesPhone": "Phone",
+  "linkPagesPhoneWhy": "Only for this visit",
+  "linkPagesPhoneNeeded": "Write 10 digits",
+  "linkPagesBookIt": "Book",
+  "linkPagesBookFor": "Book, {fee}",
+  "@linkPagesBookFor": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesTimeTaken": "Somebody just took this time. Pick another.",
+  "linkPagesPayThere": "{fee}, pay at the clinic",
+  "@linkPagesPayThere": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesCallsYou": "The clinic calls {phone}",
+  "@linkPagesCallsYou": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesShareRecords": "Share your records",
+  "linkPagesShareRecordsNote": "With this clinic, for this visit. Withdraw any time.",
+  "linkPagesSignInFirst": "Only a preview. You would sign in first.",
+  "linkPagesPayNow": "Pay {fee} now",
+  "@linkPagesPayNow": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesUpiSample": "Only a preview. This would open your UPI app.",
+  "linkPagesCancel": "Cancel the visit",
+  "linkPagesCancelAsk": "Cancel this visit?",
+  "linkPagesKeep": "Keep it",
+  "linkPagesCancelled": "Cancelled. Nothing is booked.",
+  "linkPagesBirthYear": "When were you born?",
+  "linkPagesBirthYearWhy": "So that only you open this visit.",
+  "linkPagesYear": "Year of birth",
+  "linkPagesWrongYear": "That is not the year the clinic has.",
+  "linkPagesOpen": "Open the visit",
+  "linkPagesCodeEnded": "This code has ended",
+  "linkPagesCodeEndedNote": "It opens once, for a day. Ask the clinic for a new one.",
+  "linkPagesToCalendar": "Add to your calendar",
+  "linkPagesVisitWith": "Visit, {doctor}",
+  "@linkPagesVisitWith": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesGetApp": "Get the app",
+  "linkPagesGetAppWhy": "It asks how you are and reminds you",
+  "linkPagesNoStoreYet": "The app is not in the store yet"
 }

@@ -135,7 +135,7 @@
   "consultLookAgain": "पर्चा बदल गया है। साइन नहीं हुआ। फिर देखें।",
   "consultNotTheDoctor": "सिर्फ़ इस विज़िट के डॉक्टर साइन कर सकते हैं।",
   "consultNotSigned": "न साइन हुआ, न भेजा गया",
-  "consultSigned": "साइन हुआ और भेजा गया",
+  "consultSigned": "साइन हुआ",
   "consultCanOpen": "{name} अब पर्चा खोल सकते हैं।",
   "consultRecordingDeleted": "रिकॉर्डिंग मिट गई है।",
   "consultNextPatient": "अगला मरीज़",
@@ -161,5 +161,7 @@
   "consultSayLine": "{name}, {n} रीडिंग, {first} से {last}",
   "consultTalkAbout": "इन पर बात करें",
   "consultLastTested": "पिछली {date}",
-  "consultTestDue": "यहाँ कभी जाँच नहीं हुई"
+  "consultTestDue": "यहाँ कभी जाँच नहीं हुई",
+  "consultScan": "{name} इसे 24 घंटे में एक बार स्कैन करें।",
+  "consultCode": "{name} की विज़िट का कोड"
 }

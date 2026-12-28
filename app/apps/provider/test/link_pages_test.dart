@@ -137,7 +137,7 @@ void main() {
   });
 
   testWidgets('a message of the doctor stays in the field until it was sent, and is sent once', (tester) async {
-    final phone = await openPhone(tester, const ProviderApp(first: '/samples/follow-up?id=r-arjun'));
+    final phone = await openPhone(tester, const ProviderApp(first: '/chat?id=r-arjun'));
     List<ClinicMessage> written() => [
       for (final r in phone.memory.read(followUpsProvider).requireValue.replies)
         for (final m in r.messages)
@@ -156,7 +156,7 @@ void main() {
   });
 
   testWidgets('a sample chat says so, needs no server, and answers typed words with 112', (tester) async {
-    final phone = await openPhone(tester, const ProviderApp(first: '/samples/follow-up'));
+    final phone = await openPhone(tester, const ProviderApp(first: '/chat'));
     expect(find.text('Nothing here is sent'), findsOneWidget);
     phone.server.switches.offline = true;
     await tester.enterText(find.byType(EditableText), 'Saans phool rahi hai');
@@ -171,5 +171,63 @@ void main() {
     await phone.press('Back');
     expect(phone.page, 'pxVisit');
     expect(find.bySemanticsLabel('Back'), findsNothing);
+  });
+
+  testWidgets('a visit is booked with a name and a number, and can be cancelled', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/book'));
+    Future<List<QueuedVisit>> online() async => [
+      for (final v in (await phone.answer(phone.memory.read(clinicDayProvider.future))).queue)
+        if (v.bookedBy == VisitSource.website && v.name == 'Asha Rao') v,
+    ];
+    expect(tester.widget<EmdButton>(find.byType(EmdButton)).onPressed, isNull, reason: 'no time is chosen beforehand');
+    await phone.press(RegExp('^Friday'));
+    await phone.press('Next');
+    await tester.enterText(find.byType(EditableText).last, '12345');
+    await phone.press('Book, ₹400');
+    expect(find.text('Write a name'), findsOneWidget);
+    expect(find.text('Write 10 digits'), findsOneWidget);
+
+    await tester.enterText(find.byType(EditableText).first, 'Asha Rao');
+    await tester.enterText(find.byType(EditableText).last, '98765 43210');
+    phone.server.switches.offline = true;
+    await phone.press('Book, ₹400');
+    expect(find.text('Booked'), findsNothing);
+    phone.server.switches.offline = false;
+    await phone.press('Book, ₹400');
+    expect(find.text('Booked'), findsOneWidget);
+    expect(await online(), hasLength(1));
+
+    await phone.press('Cancel the visit');
+    await phone.press('Cancel the visit');
+    expect(find.text('Free times'), findsOneWidget);
+    expect(await online(), isEmpty);
+  });
+
+  testWidgets('a scanned code opens the visit once, and only with the year of birth', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/v/7K2M9Q'));
+    Future<void> tryYear(String year) async {
+      await tester.enterText(find.byType(EditableText), year);
+      await phone.wait();
+      await phone.press('Open the visit');
+    }
+
+    await tryYear('1990');
+    expect(phone.page, 'pxCode');
+    await tryYear('1974');
+    expect(phone.page, 'pxVisit');
+    final again = phone.memory.read(clinicPageRepository).openCode('7K2M9Q', birthYear: 1974);
+    final refused = await phone.answer(again.then<Object?>((_) => null, onError: (Object e) => e));
+    expect((refused! as Refused).code, 'code_ended');
+  });
+
+  testWidgets('three wrong years end the code', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/v/7K2M9Q'));
+    await tester.enterText(find.byType(EditableText), '1990');
+    await phone.wait();
+    for (var i = 0; i < 3; i++) {
+      await phone.press('Open the visit');
+    }
+    expect(find.text('This code has ended'), findsWidgets);
+    expect(find.byType(EditableText), findsNothing);
   });
 }

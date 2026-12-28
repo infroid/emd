@@ -331,9 +331,9 @@ void main() {
     await clinic.writeTo('r-sunita', 'Hello', key: 'k4');
   });
 
-  test('both sample chats can be tried', () async {
-    for (final kind in SampleChatKind.values) {
-      expect((await h.load(sampleChatProvider(kind))).kind, kind);
-    }
+  test('the sample chat asks a question, and danger signs come with every answer', () async {
+    final asked = (await h.load(sampleChatProvider)).messages.single;
+    expect(asked.choices, hasLength(3));
+    expect(asked.choices!.every((c) => c.then.any((m) => m.text.contains('112'))), isTrue);
   });
 }

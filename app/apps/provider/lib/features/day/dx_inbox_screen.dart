@@ -63,7 +63,7 @@ class _DxInboxScreenState extends ConsumerState<DxInboxScreen> {
       label: w.dayShow,
       options: [
         (_View.needsYou, counted(w.dayNeedsYou, all.open.length)),
-        (_View.routine, counted(w.dayRoutine, all.onTrackNow + all.openRefills.length)),
+        (_View.routine, counted(w.dayRoutine, all.toCallNow + all.onTrackNow + all.openRefills.length)),
         (_View.done, w.done),
       ],
       chosen: _view,
@@ -116,7 +116,7 @@ class _NeedsYou extends StatelessWidget {
     );
   }
 
-  void _write(BuildContext context, PatientReply r) => context.open('waFollow', {'id': r.id});
+  void _write(BuildContext context, PatientReply r) => context.open('pxChat', {'id': r.id});
 }
 
 /// Another reply, before its turn.

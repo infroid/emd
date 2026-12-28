@@ -12,9 +12,9 @@ import 'medicine_schedule.dart';
 import 'medicine_side.dart';
 import 'medicine_status.dart';
 
-abstract final class _Scalar1371 {
+abstract final class _Scalar1397 {
   static mapped1.Day read(Object? value) {
-    if (!_matches41(value) || value == null) {
+    if (!_matches42(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -22,7 +22,7 @@ abstract final class _Scalar1371 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches41(wire)) {
+    if (!_matches42(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -95,7 +95,7 @@ class Medicine {
     device: json.containsKey("device") ? MedicineDevice.fromJson(json["device"]) : null,
     schedule: json.containsKey("schedule") ? MedicineSchedule.fromJson(json["schedule"] as Map<String, Object?>) : null,
     food: json.containsKey("food") ? FoodTiming.fromJson(json["food"]) : null,
-    startsOn: json.containsKey("startsOn") ? _Scalar1371.read(json["startsOn"]) : null,
+    startsOn: json.containsKey("startsOn") ? _Scalar1397.read(json["startsOn"]) : null,
     courseDays: json.containsKey("courseDays") ? json["courseDays"] as int : null,
     prescriber: json.containsKey("prescriber")
         ? MedicinePrescriber.fromJson(json["prescriber"] as Map<String, Object?>)
@@ -199,7 +199,7 @@ class Medicine {
     if (this.startsOn != null)
       "startsOn": switch (this.startsOn) {
         null => null,
-        final item => _Scalar1371.write(item),
+        final item => _Scalar1397.write(item),
       },
     if (this.courseDays != null) "courseDays": this.courseDays,
     if (this.prescriber != null) "prescriber": this.prescriber?.toJson(),
@@ -209,4 +209,4 @@ class Medicine {
   };
 }
 
-bool _matches41(Object? value) => ((value is String));
+bool _matches42(Object? value) => ((value is String));

@@ -4,9 +4,9 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import 'shared_note_kind.dart';
 
-abstract final class _Scalar738 {
+abstract final class _Scalar747 {
   static mapped1.Day read(Object? value) {
-    if (!_matches27(value) || value == null) {
+    if (!_matches28(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -14,7 +14,7 @@ abstract final class _Scalar738 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches27(wire)) {
+    if (!_matches28(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -39,7 +39,7 @@ class SharedNote {
   factory SharedNote.fromJson(Map<String, Object?> json) => SharedNote(
     kind: SharedNoteKind.fromJson(json["kind"]),
     about: json["about"] as String,
-    days: (json["days"] as List<Object?>).map((item) => _Scalar738.read(item)).toList(),
+    days: (json["days"] as List<Object?>).map((item) => _Scalar747.read(item)).toList(),
     words: json.containsKey("words") ? json["words"] as String : null,
     additionalProperties: {
       for (final entry in json.entries)
@@ -67,9 +67,9 @@ class SharedNote {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "kind": this.kind.toJson(),
     "about": this.about,
-    "days": this.days.map((item) => _Scalar738.write(item)).toList(),
+    "days": this.days.map((item) => _Scalar747.write(item)).toList(),
     if (this.words != null) "words": this.words,
   };
 }
 
-bool _matches27(Object? value) => ((value is String));
+bool _matches28(Object? value) => ((value is String));

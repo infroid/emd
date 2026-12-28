@@ -14,9 +14,9 @@ final myVisitSharingProvider = FutureProvider.autoDispose.family<MyVisitSharing,
   (ref, visitId) => ask(() => ref.watch(apiProvider).clinic.getMyVisitSharing(visitId: visitId)),
 );
 
-/// A made-up WhatsApp chat to try out. Nothing in it is sent.
-final sampleChatProvider = FutureProvider.autoDispose.family<SampleChat, SampleChatKind>(
-  (ref, kind) => ask(() => ref.watch(apiProvider).clinic.getSampleChat(chatKind: kind)),
+/// A made-up check-in chat to try out. Nothing in it is sent.
+final sampleChatProvider = FutureProvider.autoDispose<SampleChat>(
+  (ref) => ask(ref.watch(apiProvider).clinic.getSampleChat),
 );
 
 final myVisitsRepository = Provider(MyVisitsRepository.new);

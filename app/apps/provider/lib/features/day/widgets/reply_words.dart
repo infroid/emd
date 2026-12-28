@@ -51,6 +51,7 @@ extension ReplyWords on BuildContext {
   String? didOf(PatientReply r) {
     final offer = r.offeredVisit, name = firstNameOf(r.name), w = words;
     final did = [
+      if (r.seenAt case final at? when r.isRed) (at, w.daySeenAt(ago(at).toLowerCase())),
       if (r.calledAt case final at?) (at, w.dayYouCalled(ago(at).toLowerCase())),
       if (r.written case final m? when offer == null) (m.sentAt, w.dayYouWrote(ago(m.sentAt).toLowerCase())),
       if (offer != null)

@@ -8,7 +8,7 @@ class SampleChatMessage {
     /// `clinic` is an automatic message, `doctor` was typed by the doctor or sent with their tap
     required this.sender,
 
-    /// As WhatsApp would show it, in the language of the chat. Lines are split by a line break
+    /// In the language of the chat. Lines are split by a line break
     required this.text,
     required this.sentAt,
 
@@ -35,7 +35,7 @@ class SampleChatMessage {
   /// `clinic` is an automatic message, `doctor` was typed by the doctor or sent with their tap
   final ClinicMessageSender sender;
 
-  /// As WhatsApp would show it, in the language of the chat. Lines are split by a line break
+  /// In the language of the chat. Lines are split by a line break
   final String text;
 
   final DateTime sentAt;

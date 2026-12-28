@@ -6,6 +6,8 @@ import 'package:dio/dio.dart' show Dio, Options, ResponseType, CancelToken, Form
 
 import 'models/add_walk_in_request.dart' as models show AddWalkInRequest;
 import 'models/approve_refills_request.dart' as models show ApproveRefillsRequest;
+import 'models/book_from_page_request.dart' as models show BookFromPageRequest;
+import 'models/booking_page.dart' as models show BookingPage;
 import 'models/change_my_visit_share_request.dart' as models show ChangeMyVisitShareRequest;
 import 'models/clinic_day.dart' as models show ClinicDay;
 import 'models/clinic_refill_request.dart' as models show ClinicRefillRequest;
@@ -17,12 +19,15 @@ import 'models/my_visit_check_in.dart' as models show MyVisitCheckIn;
 import 'models/my_visit_share.dart' as models show MyVisitShare;
 import 'models/my_visit_sharing.dart' as models show MyVisitSharing;
 import 'models/on_track_group.dart' as models show OnTrackGroup;
+import 'models/open_visit_code_request.dart' as models show OpenVisitCodeRequest;
+import 'models/opened_visit.dart' as models show OpenedVisit;
+import 'models/page_booking.dart' as models show PageBooking;
 import 'models/patient_allergies.dart' as models show PatientAllergies;
 import 'models/patient_reply.dart' as models show PatientReply;
+import 'models/patient_to_call.dart' as models show PatientToCall;
 import 'models/queued_visit.dart' as models show QueuedVisit;
 import 'models/read_on_track_request.dart' as models show ReadOnTrackRequest;
 import 'models/sample_chat.dart' as models show SampleChat;
-import 'models/sample_chat_kind.dart' as models show SampleChatKind;
 import 'models/save_visit_draft_request.dart' as models show SaveVisitDraftRequest;
 import 'models/send_check_in_request.dart' as models show SendCheckInRequest;
 import 'models/send_reply_message_request.dart' as models show SendReplyMessageRequest;
@@ -31,6 +36,7 @@ import 'models/set_recording_consent_request.dart' as models show SetRecordingCo
 import 'models/set_reply_done_request.dart' as models show SetReplyDoneRequest;
 import 'models/shared_patient_page.dart' as models show SharedPatientPage;
 import 'models/sign_prescription_request.dart' as models show SignPrescriptionRequest;
+import 'models/visit_code.dart' as models show VisitCode;
 import 'models/visit_draft.dart' as models show VisitDraft;
 
 class ClinicClient {
@@ -475,6 +481,47 @@ class ClinicClient {
     return models.ClinicVisit.fromJson(response.data as Map<String, Object?>);
   }
 
+  /// A code that the patient scans at the desk to get the visit without the app
+  ///
+  /// A new code ends the one before. The address holds no health data. Codes: `clinic_not_found`, `visit_not_found`, `not_signed`.
+  Future<models.VisitCode> makeVisitCode({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [
+        {"session": []},
+      ],
+      "openapi.securitySchemes": {
+        "session": {"type": "http", "scheme": "bearer"},
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String clinicId,
+    required String visitId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(clinicId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(visitId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/clinics/" + Uri.encodeComponent(clinicId) + "/visits/" + Uri.encodeComponent(visitId) + "/code",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.VisitCode.fromJson(response.data as Map<String, Object?>);
+  }
+
   /// Replies of patients, refill requests and who is on track
   ///
   /// Everything that is open, and what was done in the last 7 days: that has a `doneAt`, `approvedAt` or `readAt`.
@@ -556,9 +603,92 @@ class ClinicClient {
     return models.PatientReply.fromJson(response.data as Map<String, Object?>);
   }
 
+  /// Somebody at the clinic has seen a possible red flag
+  ///
+  /// Until then it rings on the phone of the doctor, then on the one of the second contact. The first time counts, and the reply stays
+  /// open. How often and how loud is for a clinician to confirm. Codes: `clinic_not_found`, `reply_not_found`.
+  Future<models.PatientReply> noteReplySeen({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [
+        {"session": []},
+      ],
+      "openapi.securitySchemes": {
+        "session": {"type": "http", "scheme": "bearer"},
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String clinicId,
+    required String replyId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(clinicId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(replyId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/clinics/" + Uri.encodeComponent(clinicId) + "/replies/" + Uri.encodeComponent(replyId) + "/seen",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.PatientReply.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// Write down that somebody without the app was called for the check-in
+  ///
+  /// The phone makes the call. This only keeps the moment. Codes: `clinic_not_found`, `visit_not_found`.
+  Future<models.PatientToCall> noteCheckInCall({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [
+        {"session": []},
+      ],
+      "openapi.securitySchemes": {
+        "session": {"type": "http", "scheme": "bearer"},
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String clinicId,
+    required String visitId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(clinicId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(visitId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/clinics/" + Uri.encodeComponent(clinicId) + "/call-list/" + Uri.encodeComponent(visitId) + "/calls",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.PatientToCall.fromJson(response.data as Map<String, Object?>);
+  }
+
   /// Write to the patient, in the doctor's own words
   ///
-  /// Goes out over WhatsApp as it was typed. The reply stays open.
+  /// Shows in the app of the patient as it was typed. The reply stays open.
   /// Codes: `clinic_not_found`, `reply_not_found`, `message_empty`, `follow_up_off` (the patient has stopped messages, so call).
   Future<models.PatientReply> sendReplyMessage({
     Map<String, Object?> extra = const {
@@ -611,7 +741,7 @@ class ClinicClient {
 
   /// Offer the patient a visit today
   ///
-  /// Holds the next free time of today and asks the patient over WhatsApp. The reply stays open, also after a yes.
+  /// Holds the next free time of today and asks the patient in the app. The reply stays open, also after a yes.
   /// Codes: `clinic_not_found`, `reply_not_found`, `already_offered`, `no_time_today`, `follow_up_off` (the patient has stopped
   /// messages, so call).
   Future<models.PatientReply> offerVisit({
@@ -1101,10 +1231,10 @@ class ClinicClient {
     return models.FollowUpConsent.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// What a WhatsApp chat with a clinic looks like
+  /// What the chat with a clinic looks like to a patient
   ///
-  /// A made-up conversation to try out, with what follows after each button. Nothing is sent, booked, paid or shared. The real chat runs
-  /// in WhatsApp and does not come through this API. No codes of its own.
+  /// A made-up check-in three days after a visit, with what follows after each button. Nothing is sent, booked or shared. No codes of
+  /// its own.
   Future<models.SampleChat> getSampleChat({
     Map<String, Object?> extra = const {
       "openapi.servers": [
@@ -1119,9 +1249,38 @@ class ClinicClient {
     },
     CancelToken? cancelToken,
     Options? options,
-    required models.SampleChatKind chatKind,
   }) async {
-    if (const {'', '.', '..'}.contains(Uri.encodeComponent((chatKind.toJson()).toString()))) {
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/my-visits/sample-chat",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.SampleChat.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// The page of a clinic on the website, with its free times
+  ///
+  /// Codes: `clinic_not_found`.
+  Future<models.BookingPage> getBookingPage({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String clinicId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(clinicId))) {
       throw ArgumentError('Invalid path segment.');
     }
     final _options = (options ?? Options()).copyWith(
@@ -1132,10 +1291,133 @@ class ClinicClient {
       validateStatus: (status) => status != null && (status == 200),
     );
     final response = await _transport.request<dynamic>(
-      "/my-visits/sample-chats/" + Uri.encodeComponent((chatKind.toJson()).toString()),
+      "/booking-pages/" + Uri.encodeComponent(clinicId),
       options: _options,
       cancelToken: cancelToken,
     );
-    return models.SampleChat.fromJson(response.data as Map<String, Object?>);
+    return models.BookingPage.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// Book a visit with a name and a phone number, without an account
+  ///
+  /// The fee is paid at the clinic or with UPI. Codes: `clinic_not_found`, `time_taken` (load the page again), `invalid_fields` with
+  /// `fields` holding `required` (name) or `invalid` (phone).
+  Future<models.PageBooking> bookFromPage({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String clinicId,
+
+    /// A new random key for each thing the person asks for. The same key again gives the first answer again.
+    required String idempotencyKey,
+    required models.BookFromPageRequest body,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(clinicId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      contentType: "application/json",
+      headers: {
+        for (final entry in (options?.headers ?? const <String, Object?>{}).entries)
+          if (entry.key.toLowerCase() != 'content-type') entry.key: entry.value,
+        'Accept': "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      validateStatus: (status) => status != null && (status == 201),
+    );
+    final response = await _transport.request<dynamic>(
+      "/booking-pages/" + Uri.encodeComponent(clinicId) + "/bookings",
+      options: _options,
+      data: convert.jsonEncode(body),
+      cancelToken: cancelToken,
+    );
+    return models.PageBooking.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// Cancel a visit booked on the page
+  ///
+  /// Only whoever booked knows the id. The time is free again. Codes: `booking_not_found`.
+  Future<models.PageBooking> cancelPageBooking({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String clinicId,
+    required String bookingId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(clinicId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(bookingId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/booking-pages/" + Uri.encodeComponent(clinicId) + "/bookings/" + Uri.encodeComponent(bookingId) + "/cancel",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.PageBooking.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// Open the visit behind a scanned code
+  ///
+  /// Works once, until its end, and only with the year of birth. How long, how many tries, and whether this is enough proof is for a
+  /// lawyer to confirm. Codes: `code_ended` (used, too old or too many tries), `wrong_year`.
+  Future<models.OpenedVisit> openVisitCode({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String code,
+    required models.OpenVisitCodeRequest body,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(code))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      contentType: "application/json",
+      headers: {
+        for (final entry in (options?.headers ?? const <String, Object?>{}).entries)
+          if (entry.key.toLowerCase() != 'content-type') entry.key: entry.value,
+        'Accept': "application/json",
+      },
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/visit-codes/" + Uri.encodeComponent(code),
+      options: _options,
+      data: convert.jsonEncode(body),
+      cancelToken: cancelToken,
+    );
+    return models.OpenedVisit.fromJson(response.data as Map<String, Object?>);
   }
 }

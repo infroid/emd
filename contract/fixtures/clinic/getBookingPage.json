@@ -1,0 +1,14 @@
+{
+  "doctor": {
+    "id": "nair",
+    "name": "Dr. Meera Nair",
+    "speciality": "general_medicine",
+    "hospital": "Nair Family Clinic"
+  },
+  "feePaise": 40000,
+  "freeTimes": [
+    "2026-06-12T12:00:00Z",
+    "2026-06-13T05:00:00Z",
+    "2026-06-15T05:30:00Z"
+  ]
+}

@@ -351,7 +351,7 @@
   "consultLookAgain": "The draft has changed. Nothing was signed. Look again.",
   "consultNotTheDoctor": "Only the doctor of this visit can sign.",
   "consultNotSigned": "Nothing was signed or sent",
-  "consultSigned": "Signed and sent",
+  "consultSigned": "Signed",
   "consultCanOpen": "{name} can open the prescription now.",
   "@consultCanOpen": {
     "placeholders": {
@@ -470,6 +470,22 @@
     }
   },
   "consultTestDue": "Never tested here",
+  "consultScan": "{name} scans this once, within 24 hours.",
+  "@consultScan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultCode": "Code for the visit of {name}",
+  "@consultCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayOver": "{date}, {seen} seen, {waiting} waiting",
   "@dayOver": {
     "placeholders": {
@@ -533,14 +549,7 @@
   "dayAgeNotRecorded": "Age not recorded",
   "dayHereWaiting": "Here, waiting",
   "dayNotHereSign": "Not here yet",
-  "dayBookedOn": "{by, select, whatsapp{Booked on WhatsApp} app{Booked on the app} other{Walked in}}",
-  "@dayBookedOn": {
-    "placeholders": {
-      "by": {
-        "type": "String"
-      }
-    }
-  },
+  "dayBookedOn": "{by, select, app{Booked in the app} website{Booked on the website} other{Walked in}}",
   "dayFee": "{state, select, due{{amount} due} paid{Paid {amount}} back{{amount} refunded} other{{amount}}}",
   "@dayFee": {
     "placeholders": {
@@ -802,6 +811,34 @@
       }
     }
   },
+  "@dayBookedOn": {
+    "placeholders": {
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "dayToCall": "To call",
+  "dayWithoutApp": "Check-in, no app",
+  "dayToCallNote": "Their check-in is due, and they have no app.",
+  "dayNoNumber": "No phone number",
+  "dayVisitedOn": "Visit on {date}",
+  "@dayVisitedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daySeen": "Seen, stop ringing",
+  "daySeenAt": "Seen {ago}",
+  "@daySeenAt": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
   "linkPagesMessage": "Message",
   "linkPagesSend": "Send",
   "linkPagesCall": "Call {name}",
@@ -813,10 +850,8 @@
     }
   },
   "linkPagesSample": "Sample chat",
-  "linkPagesBusiness": "Business account, sample",
   "linkPagesNothingSent": "Nothing here is sent",
   "linkPagesNobodyCalled": "Only a sample. Nobody is called.",
-  "linkPagesNotPaid": "Only a sample. Nothing is paid.",
   "linkPagesAnswers": "Answers",
   "linkPagesFromDoctor": "{time}, from the doctor",
   "@linkPagesFromDoctor": {
@@ -843,7 +878,6 @@
     }
   },
   "linkPagesChat": "Chat",
-  "linkPagesOnWhatsApp": "On WhatsApp",
   "linkPagesNoChat": "This chat is not here",
   "linkPagesNoChatNote": "It may be older than the list of follow-ups.",
   "linkPagesMessagesOff": "They stopped messages. Please call.",
@@ -875,7 +909,6 @@
   "linkPagesOpenSettings": "Open phone settings",
   "linkPagesNext": "Next visit",
   "linkPagesBooked": "Booked",
-  "linkPagesShareDate": "Share the date",
   "linkPagesCallToChange": "Call to change it",
   "linkPagesCheckIn": "Check-in",
   "linkPagesSent": "Sent",
@@ -1053,15 +1086,8 @@
   "linkPagesWhoSaw": "Who saw your records",
   "linkPagesLastTimeOnly": "Only the last time is kept here",
   "linkPagesIfYouAgree": "Only if you agree",
-  "linkPagesCheckInsUntil": "Check-ins on WhatsApp, until {date}",
-  "@linkPagesCheckInsUntil": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "linkPagesSayFollowUp": "Reminders and check-ins on WhatsApp",
+  "linkPagesCheckInsUntil": "Check-ins, until {date}",
+  "linkPagesSayFollowUp": "Reminders and check-ins of the clinic",
   "linkPagesImprove": "Improve EMD",
   "linkPagesAnonymised": "With your anonymised data",
   "linkPagesSayImprove": "Improve EMD with your anonymised data",
@@ -1115,6 +1141,87 @@
   },
   "linkPagesWhatCanTheySee": "What can they see?",
   "linkPagesNothingChosen": "To share nothing, go back and withdraw.",
+  "linkPagesInTheApp": "In the app",
+  "@linkPagesCheckInsUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesBook": "Book a visit",
+  "linkPagesPickTime": "Pick a time",
+  "linkPagesFreeTimes": "Free times",
+  "linkPagesNoTimes": "No free times",
+  "linkPagesNoTimesNote": "Please call the clinic.",
+  "linkPagesEmergency": "Emergency? Call 112.",
+  "linkPagesWhoFor": "Who is it for?",
+  "linkPagesName": "Name",
+  "linkPagesNameNeeded": "Write a name",
+  "linkPagesPhone": "Phone",
+  "linkPagesPhoneWhy": "Only for this visit",
+  "linkPagesPhoneNeeded": "Write 10 digits",
+  "linkPagesBookIt": "Book",
+  "linkPagesBookFor": "Book, {fee}",
+  "@linkPagesBookFor": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesTimeTaken": "Somebody just took this time. Pick another.",
+  "linkPagesPayThere": "{fee}, pay at the clinic",
+  "@linkPagesPayThere": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesCallsYou": "The clinic calls {phone}",
+  "@linkPagesCallsYou": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesShareRecords": "Share your records",
+  "linkPagesShareRecordsNote": "With this clinic, for this visit. Withdraw any time.",
+  "linkPagesSignInFirst": "Only a preview. You would sign in first.",
+  "linkPagesPayNow": "Pay {fee} now",
+  "@linkPagesPayNow": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesUpiSample": "Only a preview. This would open your UPI app.",
+  "linkPagesCancel": "Cancel the visit",
+  "linkPagesCancelAsk": "Cancel this visit?",
+  "linkPagesKeep": "Keep it",
+  "linkPagesCancelled": "Cancelled. Nothing is booked.",
+  "linkPagesBirthYear": "When were you born?",
+  "linkPagesBirthYearWhy": "So that only you open this visit.",
+  "linkPagesYear": "Year of birth",
+  "linkPagesWrongYear": "That is not the year the clinic has.",
+  "linkPagesOpen": "Open the visit",
+  "linkPagesCodeEnded": "This code has ended",
+  "linkPagesCodeEndedNote": "It opens once, for a day. Ask the clinic for a new one.",
+  "linkPagesToCalendar": "Add to your calendar",
+  "linkPagesVisitWith": "Visit, {doctor}",
+  "@linkPagesVisitWith": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesGetApp": "Get the app",
+  "linkPagesGetAppWhy": "It asks how you are and reminds you",
+  "linkPagesNoStoreYet": "The app is not in the store yet",
   "walkIn": "Walk-in",
   "thePatient": "the patient",
   "thePatientFirst": "The patient",

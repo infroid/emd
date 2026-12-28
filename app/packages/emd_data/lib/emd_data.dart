@@ -9,6 +9,7 @@ export 'package:emd_api/emd_api.dart' hide EmdApi;
 export 'src/areas/abha.dart';
 export 'src/areas/care.dart';
 export 'src/areas/clinic.dart';
+export 'src/areas/clinic_page.dart';
 export 'src/areas/consents.dart';
 export 'src/areas/doctors.dart';
 export 'src/areas/emergency.dart';

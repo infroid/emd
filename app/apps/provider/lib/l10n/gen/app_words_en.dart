@@ -562,7 +562,7 @@ class AppWordsEn extends AppWords {
   String get consultNotSigned => 'Nothing was signed or sent';
 
   @override
-  String get consultSigned => 'Signed and sent';
+  String get consultSigned => 'Signed';
 
   @override
   String consultCanOpen(String name) {
@@ -666,6 +666,16 @@ class AppWordsEn extends AppWords {
   String get consultTestDue => 'Never tested here';
 
   @override
+  String consultScan(String name) {
+    return '$name scans this once, within 24 hours.';
+  }
+
+  @override
+  String consultCode(String name) {
+    return 'Code for the visit of $name';
+  }
+
+  @override
   String dayOver(String date, int seen, int waiting) {
     return '$date, $seen seen, $waiting waiting';
   }
@@ -742,8 +752,8 @@ class AppWordsEn extends AppWords {
   @override
   String dayBookedOn(String by) {
     String _temp0 = intl.Intl.selectLogic(by, {
-      'whatsapp': 'Booked on WhatsApp',
-      'app': 'Booked on the app',
+      'app': 'Booked in the app',
+      'website': 'Booked on the website',
       'other': 'Walked in',
     });
     return '$_temp0';
@@ -993,6 +1003,31 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get dayToCall => 'To call';
+
+  @override
+  String get dayWithoutApp => 'Check-in, no app';
+
+  @override
+  String get dayToCallNote => 'Their check-in is due, and they have no app.';
+
+  @override
+  String get dayNoNumber => 'No phone number';
+
+  @override
+  String dayVisitedOn(String date) {
+    return 'Visit on $date';
+  }
+
+  @override
+  String get daySeen => 'Seen, stop ringing';
+
+  @override
+  String daySeenAt(String ago) {
+    return 'Seen $ago';
+  }
+
+  @override
   String get linkPagesMessage => 'Message';
 
   @override
@@ -1007,16 +1042,10 @@ class AppWordsEn extends AppWords {
   String get linkPagesSample => 'Sample chat';
 
   @override
-  String get linkPagesBusiness => 'Business account, sample';
-
-  @override
   String get linkPagesNothingSent => 'Nothing here is sent';
 
   @override
   String get linkPagesNobodyCalled => 'Only a sample. Nobody is called.';
-
-  @override
-  String get linkPagesNotPaid => 'Only a sample. Nothing is paid.';
 
   @override
   String get linkPagesAnswers => 'Answers';
@@ -1044,9 +1073,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get linkPagesChat => 'Chat';
-
-  @override
-  String get linkPagesOnWhatsApp => 'On WhatsApp';
 
   @override
   String get linkPagesNoChat => 'This chat is not here';
@@ -1112,9 +1138,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get linkPagesBooked => 'Booked';
-
-  @override
-  String get linkPagesShareDate => 'Share the date';
 
   @override
   String get linkPagesCallToChange => 'Call to change it';
@@ -1317,11 +1340,11 @@ class AppWordsEn extends AppWords {
 
   @override
   String linkPagesCheckInsUntil(String date) {
-    return 'Check-ins on WhatsApp, until $date';
+    return 'Check-ins, until $date';
   }
 
   @override
-  String get linkPagesSayFollowUp => 'Reminders and check-ins on WhatsApp';
+  String get linkPagesSayFollowUp => 'Reminders and check-ins of the clinic';
 
   @override
   String get linkPagesImprove => 'Improve EMD';
@@ -1387,6 +1410,133 @@ class AppWordsEn extends AppWords {
 
   @override
   String get linkPagesNothingChosen => 'To share nothing, go back and withdraw.';
+
+  @override
+  String get linkPagesInTheApp => 'In the app';
+
+  @override
+  String get linkPagesBook => 'Book a visit';
+
+  @override
+  String get linkPagesPickTime => 'Pick a time';
+
+  @override
+  String get linkPagesFreeTimes => 'Free times';
+
+  @override
+  String get linkPagesNoTimes => 'No free times';
+
+  @override
+  String get linkPagesNoTimesNote => 'Please call the clinic.';
+
+  @override
+  String get linkPagesEmergency => 'Emergency? Call 112.';
+
+  @override
+  String get linkPagesWhoFor => 'Who is it for?';
+
+  @override
+  String get linkPagesName => 'Name';
+
+  @override
+  String get linkPagesNameNeeded => 'Write a name';
+
+  @override
+  String get linkPagesPhone => 'Phone';
+
+  @override
+  String get linkPagesPhoneWhy => 'Only for this visit';
+
+  @override
+  String get linkPagesPhoneNeeded => 'Write 10 digits';
+
+  @override
+  String get linkPagesBookIt => 'Book';
+
+  @override
+  String linkPagesBookFor(String fee) {
+    return 'Book, $fee';
+  }
+
+  @override
+  String get linkPagesTimeTaken => 'Somebody just took this time. Pick another.';
+
+  @override
+  String linkPagesPayThere(String fee) {
+    return '$fee, pay at the clinic';
+  }
+
+  @override
+  String linkPagesCallsYou(String phone) {
+    return 'The clinic calls $phone';
+  }
+
+  @override
+  String get linkPagesShareRecords => 'Share your records';
+
+  @override
+  String get linkPagesShareRecordsNote => 'With this clinic, for this visit. Withdraw any time.';
+
+  @override
+  String get linkPagesSignInFirst => 'Only a preview. You would sign in first.';
+
+  @override
+  String linkPagesPayNow(String fee) {
+    return 'Pay $fee now';
+  }
+
+  @override
+  String get linkPagesUpiSample => 'Only a preview. This would open your UPI app.';
+
+  @override
+  String get linkPagesCancel => 'Cancel the visit';
+
+  @override
+  String get linkPagesCancelAsk => 'Cancel this visit?';
+
+  @override
+  String get linkPagesKeep => 'Keep it';
+
+  @override
+  String get linkPagesCancelled => 'Cancelled. Nothing is booked.';
+
+  @override
+  String get linkPagesBirthYear => 'When were you born?';
+
+  @override
+  String get linkPagesBirthYearWhy => 'So that only you open this visit.';
+
+  @override
+  String get linkPagesYear => 'Year of birth';
+
+  @override
+  String get linkPagesWrongYear => 'That is not the year the clinic has.';
+
+  @override
+  String get linkPagesOpen => 'Open the visit';
+
+  @override
+  String get linkPagesCodeEnded => 'This code has ended';
+
+  @override
+  String get linkPagesCodeEndedNote => 'It opens once, for a day. Ask the clinic for a new one.';
+
+  @override
+  String get linkPagesToCalendar => 'Add to your calendar';
+
+  @override
+  String linkPagesVisitWith(String doctor) {
+    return 'Visit, $doctor';
+  }
+
+  @override
+  String get linkPagesGetApp => 'Get the app';
+
+  @override
+  String get linkPagesGetAppWhy => 'It asks how you are and reminds you';
+
+  @override
+  String get linkPagesNoStoreYet => 'The app is not in the store yet';
 
   @override
   String get walkIn => 'Walk-in';

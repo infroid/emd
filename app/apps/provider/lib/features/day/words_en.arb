@@ -1,13 +1,43 @@
 {
   "dayOver": "{date}, {seen} seen, {waiting} waiting",
-  "@dayOver": { "placeholders": { "date": { "type": "String" }, "seen": { "type": "int" }, "waiting": { "type": "int" } } },
+  "@dayOver": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "seen": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
   "daySayDial": "{name} is next. {seen} seen today, {left} to come",
-  "@daySayDial": { "placeholders": { "name": { "type": "String" }, "seen": { "type": "int" }, "left": { "type": "int" } } },
+  "@daySayDial": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "seen": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
   "dayStart": "Start the visit",
   "dayFeeDue": "fee due",
   "dayNotHere": "not here yet",
   "dayRepliesNeedYou": "{n, plural, =1{1 reply needs you} other{{n} replies need you}}",
-  "@dayRepliesNeedYou": { "placeholders": { "n": { "type": "int" } } },
+  "@dayRepliesNeedYou": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "dayRepliesMissing": "Replies could not be loaded",
   "dayAfterThat": "After that",
   "dayNobody": "No one is waiting",
@@ -19,63 +49,200 @@
   "dayReasonHint": "Such as cough",
   "dayAddToQueue": "Add to the queue",
   "dayInQueue": "{name} is in the queue for {time}",
-  "@dayInQueue": { "placeholders": { "name": { "type": "String" }, "time": { "type": "String" } } },
+  "@dayInQueue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "dayAgeNotRecorded": "Age not recorded",
   "dayHereWaiting": "Here, waiting",
   "dayNotHereSign": "Not here yet",
-  "dayBookedOn": "{by, select, whatsapp{Booked on WhatsApp} app{Booked on the app} other{Walked in}}",
-  "@dayBookedOn": { "placeholders": { "by": { "type": "String" } } },
+  "dayBookedOn": "{by, select, app{Booked in the app} website{Booked on the website} other{Walked in}}",
   "dayFee": "{state, select, due{{amount} due} paid{Paid {amount}} back{{amount} refunded} other{{amount}}}",
-  "@dayFee": { "placeholders": { "state": { "type": "String" }, "amount": { "type": "String" } } },
+  "@dayFee": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "dayTakeNext": "Take next",
   "dayIsNext": "{name} is next",
-  "@dayIsNext": { "placeholders": { "name": { "type": "String" } } },
+  "@dayIsNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayFollowUps": "Follow-ups",
   "dayShow": "Show",
   "dayNeedsYou": "Needs you",
   "dayRoutine": "Routine",
   "dayRedFlag": "Possible red flag",
   "dayRedFlagWith": "Possible red flag: {symptoms}",
-  "@dayRedFlagWith": { "placeholders": { "symptoms": { "type": "String" } } },
+  "@dayRedFlagWith": {
+    "placeholders": {
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
   "dayPleaseReview": "Please review",
   "dayAMessage": "A message",
   "daySaySymptoms": "{name}: {symptoms}",
-  "@daySaySymptoms": { "placeholders": { "name": { "type": "String" }, "symptoms": { "type": "String" } } },
+  "@daySaySymptoms": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
   "dayNewSince": "New since the visit: {symptoms}.",
-  "@dayNewSince": { "placeholders": { "symptoms": { "type": "String" } } },
+  "@dayNewSince": {
+    "placeholders": {
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
   "dayStillThere": "{n, plural, =0{Not gone: {symptoms}.} =1{Not gone after 1 day: {symptoms}.} other{Not gone after {n} days: {symptoms}.}}",
-  "@dayStillThere": { "placeholders": { "n": { "type": "int" }, "symptoms": { "type": "String" } } },
+  "@dayStillThere": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
   "dayFeelsWorse": "Feels worse.",
   "dayStarted": "Started {names}.",
-  "@dayStarted": { "placeholders": { "names": { "type": "String" } } },
+  "@dayStarted": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "dayYouCalled": "You opened the call {ago}.",
-  "@dayYouCalled": { "placeholders": { "ago": { "type": "String" } } },
+  "@dayYouCalled": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
   "dayYouWrote": "You wrote {ago}.",
-  "@dayYouWrote": { "placeholders": { "ago": { "type": "String" } } },
+  "@dayYouWrote": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
   "dayOfferOpen": "Visit offered for {time}, no answer yet.",
-  "@dayOfferOpen": { "placeholders": { "time": { "type": "String" } } },
+  "@dayOfferOpen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "dayOfferTaken": "{name} comes at {time}.",
-  "@dayOfferTaken": { "placeholders": { "name": { "type": "String" }, "time": { "type": "String" } } },
+  "@dayOfferTaken": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "dayOfferOther": "{name} cannot come at {time}.",
-  "@dayOfferOther": { "placeholders": { "name": { "type": "String" }, "time": { "type": "String" } } },
+  "@dayOfferOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "dayCall": "Call {name}",
-  "@dayCall": { "placeholders": { "name": { "type": "String" } } },
+  "@dayCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayCallAgain": "Call {name} again",
-  "@dayCallAgain": { "placeholders": { "name": { "type": "String" } } },
+  "@dayCallAgain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayOpenReadings": "Open the readings of {name}",
-  "@dayOpenReadings": { "placeholders": { "name": { "type": "String" } } },
+  "@dayOpenReadings": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayWriteTo": "Write to {name}",
-  "@dayWriteTo": { "placeholders": { "name": { "type": "String" } } },
+  "@dayWriteTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayMarkDone": "Mark as done",
   "dayOffer": "Offer a visit today",
   "dayOffered": "Visit offered for {time}",
-  "@dayOffered": { "placeholders": { "time": { "type": "String" } } },
+  "@dayOffered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "dayNoTimeToday": "No free time is left today",
   "dayFollowUpOff": "This patient stopped messages. Please call.",
   "dayIsDone": "{name} is done",
-  "@dayIsDone": { "placeholders": { "name": { "type": "String" } } },
+  "@dayIsDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayNeedsAgain": "{name} needs you again",
-  "@dayNeedsAgain": { "placeholders": { "name": { "type": "String" } } },
+  "@dayNeedsAgain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayThen": "Then",
   "dayAiSorts": "AI only sorts and translates. It never sends advice by itself.",
   "dayNoReply": "No reply needs you",
@@ -84,26 +251,105 @@
   "dayOnTrack": "On track",
   "dayAsPlanned": "Took medicines as planned",
   "dayOnTrackMany": "{n, plural, =1{1 patient on track} other{{n} patients on track}}",
-  "@dayOnTrackMany": { "placeholders": { "n": { "type": "int" } } },
+  "@dayOnTrackMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "dayOnTrackNote": "Took medicines as planned. AI sorted these and can be wrong.",
   "dayReadAll": "Mark all as read",
   "dayMarkedRead": "{n} marked as read",
-  "@dayMarkedRead": { "placeholders": { "n": { "type": "int" } } },
+  "@dayMarkedRead": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "dayRefills": "Refill requests",
   "dayRefillsNote": "Check the dose and the last visit first.",
   "dayRefillOf": "{name}, seen {date}",
-  "@dayRefillOf": { "placeholders": { "name": { "type": "String" }, "date": { "type": "String" } } },
+  "@dayRefillOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "dayRefillNoVisit": "{name}, no visit recorded",
-  "@dayRefillNoVisit": { "placeholders": { "name": { "type": "String" } } },
+  "@dayRefillNoVisit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayApprove": "{n, plural, =0{Approve refill} =1{Approve refill} other{Approve {n} refills}}",
-  "@dayApprove": { "placeholders": { "n": { "type": "int" } } },
+  "@dayApprove": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "dayApproved": "{n, plural, =1{Refill approved} other{{n} refills approved}}",
-  "@dayApproved": { "placeholders": { "n": { "type": "int" } } },
+  "@dayApproved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "dayRefillDone": "{medicine}, refill approved",
-  "@dayRefillDone": { "placeholders": { "medicine": { "type": "String" } } },
+  "@dayRefillDone": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
   "dayReadDone": "Marked as read",
   "dayNoRoutine": "No routine replies",
   "dayNothingDone": "Nothing is done yet",
   "dayPutBack": "Put {name} back",
-  "@dayPutBack": { "placeholders": { "name": { "type": "String" } } }
+  "@dayPutBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@dayBookedOn": {
+    "placeholders": {
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "dayToCall": "To call",
+  "dayWithoutApp": "Check-in, no app",
+  "dayToCallNote": "Their check-in is due, and they have no app.",
+  "dayNoNumber": "No phone number",
+  "dayVisitedOn": "Visit on {date}",
+  "@dayVisitedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daySeen": "Seen, stop ringing",
+  "daySeenAt": "Seen {ago}",
+  "@daySeenAt": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  }
 }

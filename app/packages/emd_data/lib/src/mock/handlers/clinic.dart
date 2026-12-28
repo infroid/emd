@@ -4,6 +4,7 @@ import 'clinic/draft.dart';
 import 'clinic/follow_ups.dart';
 import 'clinic/my_visits.dart';
 import 'clinic/visit.dart';
+import 'clinic/web_page.dart';
 
 /// The one clinic of the samples. Any other id belongs to a clinic where the person does not work.
 const _clinicId = 'nair-family-clinic';
@@ -18,4 +19,5 @@ final Map<String, Handler> clinicHandlers = {
   }.entries)
     id: (c) => c.path['clinicId'] == _clinicId ? handler(c) : throw const No.notFound('clinic_not_found'),
   ...myVisitHandlers,
+  ...webPageHandlers,
 };

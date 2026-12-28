@@ -7,7 +7,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
 
-/// A chat on WhatsApp, drawn with our own parts. It follows the newest line.
+/// The chat between the clinic and a patient. It follows the newest line.
 class ChatPage extends StatefulWidget {
   const ChatPage({
     super.key,

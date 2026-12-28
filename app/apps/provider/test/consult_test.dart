@@ -92,7 +92,7 @@ void main() {
     await phone.press('Sign');
     phone.server.switches.offline = true;
     await phone.press('Sign and send to Sunita');
-    expect(find.text('Signed and sent'), findsNothing);
+    expect(find.text('Signed'), findsNothing);
     expect(find.text('You are offline'), findsWidgets);
 
     phone.server.switches.offline = false;
@@ -100,7 +100,7 @@ void main() {
     await tester.tap(sign);
     await tester.tap(sign, warnIfMissed: false);
     await phone.wait();
-    expect(find.text('Signed and sent'), findsOneWidget);
+    expect(find.text('Signed'), findsOneWidget);
     expect(visit(phone).signedAt, isNotNull);
     await phone.press('Next patient');
     final day = phone.memory.read(clinicDayProvider).requireValue;
