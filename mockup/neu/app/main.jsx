@@ -123,6 +123,24 @@ window.SCREENS = {
   pxVisit:   { hi: true, comp: ScreenPxVisit },
   pxCheckin: { hi: true, comp: ScreenPxCheckin },
   pxConsent: { hi: true, comp: ScreenPxConsent },
+
+  // tracking, the morning brief, research, AI access
+  brief:          { comp: ScreenBrief },
+  briefAsk:       { comp: ScreenBriefAsk },
+  track:          { comp: ScreenTrack },
+  trackTopic:     { comp: ScreenTrackTopic },
+  measure:        { comp: ScreenMeasure },
+  trackPlan:      { comp: ScreenTrackPlan },
+  reminders:      { comp: ScreenReminders },
+  sources:        { comp: ScreenSources },
+  todo:           { comp: ScreenTodo },
+  weekly:         { comp: ScreenWeekly },
+  doctorView:     { comp: ScreenDoctorView },
+  dxPatientTrack: { comp: ScreenDxPatientTrack },
+  research:       { comp: ScreenResearch },
+  researchDetail: { comp: ScreenResearchDetail },
+  aiAccess:       { comp: ScreenAiAccess },
+  onPhone:        { comp: ScreenOnPhone },
 };
 
 // Deep links for screenshots and for links from docs/plan: ?s=<screen key>&p=<JSON params>&t=dark. `sample` is what a screen shows when it is opened without params

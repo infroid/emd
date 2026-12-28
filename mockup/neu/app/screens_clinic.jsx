@@ -78,7 +78,7 @@ function ScreenDxToday({ nav }) {
       <MLargeHead greeting={`Tue 24 Dec, ${DX.seen} seen, ${waiting} waiting`} title="Dr. Nair" trailing={<MIconBtn icon="person-plus" ariaLabel="Add a walk-in" onClick={() => setSheet('walkin')} />} />
       <div className="scroll">
         {now ? <>
-          <Dial size={212} parts={[...Array(DX.seen).fill('done'), ...DX.queue.map(() => 'todo')]} label={`${DX.seen} seen today, ${DX.queue.length} to come`}><DxFace large name={now.name} /></Dial>
+          <Dial size={212} parts={[...Array(DX.seen).fill('done'), ...DX.queue.map(() => 'todo')]} label={`${DX.seen} seen today, ${DX.queue.length} to come${now.file ? `. Open the readings of ${now.name}` : ''}`} onClick={now.file ? () => nav.push('dxPatientTrack') : undefined}><DxFace large name={now.name} /></Dial>
           <div className="gap" />
           <h2 className="say center">{now.name}</h2>
           <p className="muted center">{now.at}, {dxNote(now)}</p>

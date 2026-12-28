@@ -66,6 +66,7 @@ done when it still does everything named here. How it should look is in [`DESIGN
 | Meal plan (was a tile on Home) | Glucose, Weight, search |
 | ABHA, body map, medicines, steps, heart rate and BP tiles on Home | Vitals row, tabs, You, search |
 | Small line per vital | The page of that vital |
+| All vitals (was a ring on Home) | Records, "Vitals", and "Your health", plus |
 | BMI | Weight, and Body map, Digestive |
 | Counts per record group, who opened what | Spoken labels, and You, Privacy, "Who saw your records" |
 | Download PDF, talk to a specialist about a result | Lab report, More |
@@ -166,8 +167,8 @@ The full legal text of the privacy policy and the terms: a lawyer has to write i
 
 ### Home, search, vitals
 
-- **home**: Next dose, one press; Overdue dose in red; Dose review before saving; Offline dose not saved; Doses taken today, 2 of 7; Doses with times (sheet); Late dose still loggable; Every vital outside its target; Next visit opens; Unread mark on bell; Open notifications; All caught up state
-- **notifications**: All five messages; New ones stand out; Open what it is about; Mark one as read; Mark all as read; Time of each message; Consent end date
+- **home**: Your health, all topics; Next dose, one press; Overdue dose in red; Dose review before saving; Offline dose not saved; Doses taken today, 2 of 7; Doses with times (sheet); Late dose still loggable; Every vital outside its target; Next visit opens; Unread mark on bell; Open notifications; All caught up state
+- **notifications**: All five messages and the morning brief; New ones stand out; Open what it is about; Mark one as read; Mark all as read; Time of each message; Consent end date
 - **search**: Records, doctors, medicines; Specialities and body map; Search by doctor or hospital; Results in groups; Narrow to one kind; Widen to everything; Clear button; Recent searches; Six quick shortcuts; Nothing found state; Opens in caller's scope
 - **vitals**: Six vitals with values; Out of target stands out; Weight and steps goals; Open one vital; Log a reading (asks which)
 - **vitalDetail**: Current value on dial; Above or below target; 14 day chart; Target band on chart; Four last readings with times; Link to the body part it belongs to; Log a reading; Blood pressure takes both numbers; Impossible numbers are refused; Saved message
@@ -255,7 +256,7 @@ The full legal text of the privacy policy and the terms: a lawyer has to write i
 - **splash**: Create an account; Sign in to existing account; One line on what it does
 - **sign-in and sign-up sheets**: Continue with ABHA; Link existing ABHA at login; Continue with Google; Continue with Apple; Sign in by email link; Wrong email message; Link sent, 10 minutes; Resend with 30 second wait; Change email; Not signed in yet warning; Terms and privacy links
 - **confirm (number, consent, code)**: Name and verified email; Seven country codes; Phone checks and errors; Number prefilled from ABHA; What we collect, four rows; Exact items per row; Full notice link; 18 or older tick; Under 18 guardian note; Health data consent tick; Optional health tips tick; Nothing ticked beforehand; Warning when ticks missing; Terms and complaint links; Six-digit code, paste works; Ten minute expiry, three tries; Resend and change number
-- **profile**: Name and masked phone; Edit your details; Medical ID; ABHA or link it; Emergency contacts count; Insurance; Main doctor; Family and sharing; Privacy; Notifications; Language with current value; Dark theme switch; Help; Sign out; Laws and rules list
+- **profile**: Name and masked phone; Edit your details; Medical ID; ABHA or link it; Emergency contacts count; Insurance; Main doctor; Family and sharing; Privacy; Notifications; Reminders; Devices; This phone; Language with current value; Dark theme switch; Help; Sign out; Laws and rules list
 - **account**: Name, phone, email; Birth date and sex; Address; Save (now also checks fields)
 - **family**: Records shared with you; View only and end date; Nominee roles, active and idle; Consent time left; What a nominee can do; Nominee never sees records
 - **familyMember**: Who shared, what, since when; Exact end date and time; Look only, she can end it; View shared records; Back to your profile
@@ -265,7 +266,7 @@ The full legal text of the privacy policy and the terms: a lawyer has to write i
 - **claims**: Total claimed this year; Status and amount per claim; Step timeline with dates; Reference, type, NHCX; Upload the prescription asked for; Cashless pre-approval; Reimbursement with bills
 - **notifPrefs**: SOS always on; Test results; Medicine reminders; Visit reminders; Shared record activity; Health tips; Product news
 - **language**: English; Hindi (consents, notices, the visit pages and this page)
-- **privacy**: Face ID lock; Location in SOS; Anonymous research, asks first with what and how long; Usage data; Access log; Data rights; Export all data; Stop all sharing, with warning; Sign out other devices; Delete account
+- **privacy**: AI assistants; Face ID lock; Location in SOS; Anonymous research, asks first with what and how long; Usage data; Access log; Data rights; Export all data; Stop all sharing, with warning; Sign out other devices; Delete account
 - **helpCenter**: Search questions; No match message; Four topics; SOS note, call 112; Chat; Ask for a call; ABDM helpline 14477; Make a complaint
 - **supportChat**: Four starter topics; Same prepared answers; Topic carried from other screens; Type and send; Attach a file; Help link
 - **compliance**: DPDP, ABDM, telemedicine, pharmacy; NHCX, consumer rules, CERT-In; GDPR, HIPAA, ISO, SOC 2; FHIR, WCAG; Plain sheet per rule; Link to where it applies; See a consent record; Access log, rights, complaint links
@@ -273,6 +274,27 @@ The full legal text of the privacy policy and the terms: a lawyer has to write i
 - **dataRights**: See what we hold; Send full summary, 7 days; Download my data, 2 days; Correct or update; Withdraw a consent; Choose, change, remove nominee; Erase my data; Requests with reference and date; Notice and Make a complaint
 - **delete account sheet**: What is erased; 14 days to change your mind; What the law keeps; ABHA stays yours; Download first; Tick before delete; Reference and erase date
 - **grievance**: Officer details (still placeholders); 24 hours, 15 days, 90 days; Write your complaint, in the chat; Email the officer; Six bodies to go to next; 14477 and 1915; Never affects your care
+
+### Tracking, morning brief, research
+
+New on 28 Dec 2026, from the plan. All readings, targets, studies and doctors in them are samples.
+
+- **brief**: Last night on the dial; Up to five lines for today; Three quick questions; Opens from Notifications and at 7 AM
+- **briefAsk**: One question at a time; Skip any, a skipped answer never counts as fine; Change answers later
+- **track**: Every topic with its state; What needs a look comes first; Log a reading; What to track; One page for your doctor. Opens from Home, "Your health"
+- **trackTopic**: The measure on top against its target, and whose target; The others with their age; What was never tested
+- **measure**: Last value against the goal; 14 nights; Average; Where it comes from; Reminders
+- **trackPlan**: What a doctor asked for; What you chose; What comes by itself; Find any measure
+- **reminders**: Every reminder in one place with a switch; Your week; Quiet hours; Test on this phone. Opens from You, Settings, and from the reminders of a medicine
+- **sources**: Each device and when it was last seen; Which one counts when two do; Add a device or a file. Opens from You, Settings, "Devices"
+- **todo**: Steps with who asked and until when; Tick off; Book the next one
+- **weekly**: Doses, sleep and steps of the week; One change for the next. Opens from Reminders
+- **doctorView**: Three numbers, the line, what to talk about; Share this page only, with an end date
+- **dxPatientTrack**: The same page at the clinic, allergy on top; Shared until. Opens from the face on Today
+- **research**: New studies that fit; Safety notices for your medicines; Matched on the phone
+- **researchDetail**: How sure it is; What it found; Studies, people, how many from India; What is not known; Who checked it; Ask your doctor
+- **aiAccess**: What an assistant can read and until when; Every read listed; Stop access; Connect one. Opens from Privacy
+- **onPhone**: What works on the phone alone; Speech to download; Backup only if you say yes. Opens from You, Settings, "This phone"
 
 ### Clinic and landing page
 

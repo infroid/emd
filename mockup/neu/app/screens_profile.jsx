@@ -26,6 +26,9 @@ function ScreenProfile({ nav }) {
         <Keys cols={3} items={[
           { icon: 'lock', label: 'Privacy', onClick: go('privacy') },
           { icon: 'bell', label: 'Notifications', onClick: go('notifPrefs') },
+          { icon: 'alarm', label: 'Reminders', onClick: go('reminders') },
+          { icon: 'watch', label: 'Devices', aria: 'Devices, where your data comes from', onClick: go('sources') },
+          { icon: 'phone', label: 'This phone', aria: 'This phone, what works on it', onClick: go('onPhone') },
           { icon: 'moon', label: 'Dark theme', on: dark, onClick: () => nav.setTheme(dark ? 'light' : 'dark') },
           { icon: 'translate', label: 'Language', s: A.lang === 'hi' ? 'हिन्दी' : 'English', onClick: go('language') },
           { icon: 'question-circle', label: 'Help', onClick: go('helpCenter') },
@@ -205,6 +208,7 @@ function ScreenPrivacy({ nav }) {
         ]} />
         <SectionLabel>Settings</SectionLabel>
         <Slab>
+          <MRow icon="stars" title="AI assistants" value="1 on" onClick={() => nav.push('aiAccess')} />
           {PRIVACY_SWITCHES.map(([key, icon, label]) => <MRow key={key} icon={icon} title={label} end={<MSwitch label={label} describedBy={`pv-${key}`} on={s[key]} onChange={v => (key === 'anon' && v ? setSheet(key) : flip(key, v))} />} />)}
           <MDisclosure><div className="stack s">{PRIVACY_SWITCHES.map(([key, , label, words]) => <p key={key}><span className="strong">{label}. </span><span id={`pv-${key}`}>{words}</span></p>)}<p>Scan, sync, share and export run on our servers, for that task only.</p></div></MDisclosure>
         </Slab>

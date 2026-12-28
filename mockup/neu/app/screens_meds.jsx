@@ -59,7 +59,7 @@ const partPic = (hhmm) => { const h = parseInt(hhmm, 10); return h < 4 ? 'moon' 
 const REMINDERS = [['Morning', '08:00'], ['Midday', '13:00'], ['Evening', '18:00'], ['Night', '21:00']];
 
 // The reminders of one medicine: switch one on, tap it to change its time and days
-function ReminderSheet({ list, setList, onClose }) {
+function ReminderSheet({ list, setList, onClose, onAll }) {
   const [edit, setEdit] = useState(null), r = list.find(x => x.id === edit);
   const upd = (id, patch) => setList(rs => rs.map(x => (x.id === id ? { ...x, ...patch } : x)));
   const turn = (x, on) => upd(x.id, { on, days: on && !x.days.some(Boolean) ? EVERY_DAY : x.days });   // a reminder that is on always has a day
@@ -77,7 +77,7 @@ function ReminderSheet({ list, setList, onClose }) {
     );
   }
   return (
-    <BottomSheet title="Reminders" onClose={onClose} foot={<MButton block onClick={onClose}>Done</MButton>}>
+    <BottomSheet title="Reminders" onClose={onClose} foot={<div className="stack s"><MButton block onClick={onClose}>Done</MButton><MButton variant="quiet" block onClick={onAll}>All reminders</MButton></div>}>
       {list.map(x => (
         <div className="pair" key={x.id}>
           <MRow pic={partPic(x.time)} title={x.label} sub={`${fmtTime(x.time)}${x.on && !x.days.every(Boolean) ? `, ${daysSummary(x.days).replace('Week', 'week')}` : ''}`} onClick={() => setEdit(x.id)} />
@@ -167,7 +167,7 @@ function ScreenRxDetail({ nav, params }) {
           ); })}
         </BottomSheet>
       )}
-      {sheet === 'reminders' && <ReminderSheet list={rem} setList={setRem} onClose={close} />}
+      {sheet === 'reminders' && <ReminderSheet list={rem} setList={setRem} onClose={close} onAll={() => { close(); nav.push('reminders'); }} />}
       {sheet === 'supply' && (
         <BottomSheet title="How many are left?" onClose={close} foot={<MButton block onClick={() => { setLeft(draft); close(); nav.toast(`Count set to ${draft}`); }}>Save</MButton>}>
           <CountDial pic={pic} unit={unit} value={draft} total={total} max={Math.max(total, 500)} onChange={setDraft} />

@@ -91,7 +91,7 @@ function Range({ value, min, max, lo, hi, small, marks, label }) {
 function Track({ value, max = 100, tone, label }) { return <div className={`track ${tone || ''}`} role="img" aria-label={label}><i style={{ width: `${kitClamp(value / max) * 100}%` }} /></div>; }
 // A line over time, with the target range as a faint band
 function Trend({ series, band, h = 110, label }) {
-  const mn = Math.min(...series), mx = Math.max(...series), pad = (mx - mn || 1) * .4;   // scaled to the line, so a small change shows
+  const [lo, hi] = band || [], mn = Math.min(...series, hi ?? Infinity), mx = Math.max(...series, lo ?? -Infinity), pad = (mx - mn || 1) * .4;   // scaled to the line, so a small change shows, and the near edge of the target when every reading is outside it
   const y = (v) => 4 + (1 - kitClamp((v - mn + pad) / (mx - mn + 2 * pad))) * (h - 8);
   return (
     <div className="trend" role="img" aria-label={label}>

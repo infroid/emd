@@ -304,6 +304,7 @@ const ORGANS = {
 const NOTIFS = [
   { id: 1, obj: 'lab', title: 'Lipid panel results are in', sub: 'Bluebird Labs shared a new lab result', when: '12 min ago', unread: true, go: ['labDetail', { id: 'lipid' }] },
   { id: 2, obj: 'inhaler', title: 'Albuterol refill running low', sub: '1 dose left — refill now', when: '2 h ago', unread: true, go: ['refillCart', { add: 5 }] },
+  { id: 6, obj: 'sunrise', title: 'Morning brief', sub: '', when: '6 h ago', unread: false, go: ['brief', {}] },
   { id: 3, obj: 'calendar', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon', unread: false, go: ['appointments', {}] },
   { id: 4, obj: 'seen', title: 'Dr. Rao viewed your records', sub: 'Cardiology · ABHA consent expires in 7 days', when: '2 days ago', unread: false, go: ['abhaConsent', { tab: 'active' }] },
   { id: 5, obj: 'upload', title: 'Records backed up', sub: '286 records synced', when: '20 May', unread: false },

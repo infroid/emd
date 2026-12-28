@@ -85,7 +85,7 @@ function ScreenHome({ nav }) {
         {dose.blocked.length > 0 && <Slab>{dose.blocked.map(b => <MRow key={b.id} pic={dose.medObj(b.med.type)} title={`${b.med.name}, ${dose.fmt(b.at)}`} sub="No dose recorded, ask your prescriber" tone="warn" onClick={() => nav.push('rxDetail', { id: b.med.id })} />)}</Slab>}
         {next && <Slab><MRow lead={<Avatar name={next.doc}>{next.initials}</Avatar>} title={next.doc} sub={`${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} chev={false} end={leaf && <Leaf {...leaf} />} ariaLabel={`${next.doc}, ${next.when.replace(',', '')}, ${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} onClick={() => nav.push('apptDetail', { id: next.id })} /></Slab>}
         <div className="gap-l" />
-        <Rings items={[...rings.map(v => vitalRing(v, () => nav.push('vitalDetail', { metric: v.key }))), { obj: 'heartmonitor', label: 'All vitals', onClick: () => nav.push('vitals') }]} />
+        <Rings items={[...rings.map(v => vitalRing(v, () => nav.push('vitalDetail', { metric: v.key }))), { obj: 'heartmonitor', label: 'Your health', onClick: () => nav.push('track') }]} />
       </div>
       {list && <DosesSheet dose={dose} onClose={() => setList(false)} onAll={() => nav.push('rx')} />}
       {dose.pending && (
