@@ -2,7 +2,9 @@
 //   node docs/plan/img/app-shots.mjs <node_modules> [names]
 // The prototype and mockup/checks.mjs come with PR 10 (branch claude/project-thread-215x0b). Until it is merged, check that
 // branch out in another folder and point MOCKUP at its mockup folder.
-// <node_modules> needs react, react-dom, @babel/standalone and sharp. Run it from the repo root after a design change,
+// <node_modules> needs react, react-dom, @babel/standalone, bootstrap-icons, @fontsource-variable/plus-jakarta-sans and sharp.
+// Playwright is not read from there: checks.mjs loads it from its own checkout, so in that folder (or one above it) run
+// `npm install --no-save playwright && npx playwright install chromium` first. Run this script from the repo root after a design change,
 // then read the captions again: a changed screen can make a caption untrue.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url)), [nm, only] = process.argv.slice(2);
