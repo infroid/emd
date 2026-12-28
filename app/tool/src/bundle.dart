@@ -5,7 +5,15 @@ import 'package:yaml/yaml.dart';
 const methods = ['get', 'post', 'put', 'patch', 'delete'];
 
 /// One call of the API, as the mock and the check of the samples need it.
-typedef Call = ({String id, String area, String method, String path, int status, bool open, Map<String, Object?>? schema});
+typedef Call = ({
+  String id,
+  String area,
+  String method,
+  String path,
+  int status,
+  bool open,
+  Map<String, Object?>? schema,
+});
 
 /// Puts `contract/parts/*.yaml` into one OpenAPI document.
 Map<String, Object?> bundle(Directory parts) {
@@ -65,8 +73,9 @@ List<Call> callsOf(Map<String, Object?> api) => [
 ];
 
 Call _call(String path, String method, Map<String, Object?> call) {
-  final MapEntry(key: code, value: answer) =
-      (call['responses']! as Map<String, Object?>).entries.singleWhere((r) => r.key.startsWith('2'));
+  final MapEntry(key: code, value: answer) = (call['responses']! as Map<String, Object?>).entries.singleWhere(
+    (r) => r.key.startsWith('2'),
+  );
   final content = (answer! as Map<String, Object?>)['content'] as Map<String, Object?>?;
   return (
     id: call['operationId']! as String,
@@ -84,7 +93,9 @@ Call _call(String path, String method, Map<String, Object?> call) {
 
 /// YAML nodes as plain maps and lists. A reference into another part becomes one into the bundle.
 Object? _plain(Object? node) => switch (node) {
-  YamlMap() => {for (final e in node.entries) '${e.key}': e.key == r'$ref' ? _here(e.value as String) : _plain(e.value)},
+  YamlMap() => {
+    for (final e in node.entries) '${e.key}': e.key == r'$ref' ? _here(e.value as String) : _plain(e.value),
+  },
   YamlList() => [for (final v in node) _plain(v)],
   _ => node,
 };

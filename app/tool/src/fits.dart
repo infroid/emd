@@ -8,9 +8,10 @@ class Fits {
     if (schema[r'$ref'] case final String ref) return check(value, _find(ref), at);
     final wrong = switch (schema['type']) {
       'object' => value is Map<String, Object?> ? _object(value, schema, at) : ['$at: an object is needed'],
-      'array' => value is List<Object?>
-          ? [for (final (i, v) in value.indexed) ...check(v, schema['items']! as Map<String, Object?>, '$at[$i]')]
-          : ['$at: a list is needed'],
+      'array' =>
+        value is List<Object?>
+            ? [for (final (i, v) in value.indexed) ...check(v, schema['items']! as Map<String, Object?>, '$at[$i]')]
+            : ['$at: a list is needed'],
       'string' => value is String ? _string(value, schema['format'] as String?, at) : ['$at: words are needed'],
       'integer' => value is int ? const <String>[] : ['$at: a whole number is needed'],
       'number' => value is num ? const <String>[] : ['$at: a number is needed'],

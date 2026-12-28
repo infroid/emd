@@ -22,15 +22,18 @@ Future<void> main(List<String> args) async {
   final (samples, wrong) = _samples(api, calls);
   if (wrong.isNotEmpty) _stop('These samples do not fit the contract:\n${wrong.join('\n')}');
   final stale = [
-    if (!_write('$_contract/openapi.json', '${const JsonEncoder.withIndent(' ').convert(api)}\n', check)) 'openapi.json',
+    if (!_write('$_contract/openapi.json', '${const JsonEncoder.withIndent(' ').convert(api)}\n', check))
+      'openapi.json',
     if (!_write(_mock, '${jsonEncode({'calls': _routes(calls), 'samples': samples})}\n', check)) _mock,
   ];
   if (stale.isNotEmpty) _stop('Out of date: ${stale.join(', ')}. Run `dart run tool/contract.dart`.');
-  final run = await Process.start(
-    Platform.resolvedExecutable,
-    ['run', 'swagger_parser', '-f', 'packages/emd_api/swagger_parser.yaml', if (check) '--check'],
-    mode: ProcessStartMode.inheritStdio,
-  );
+  final run = await Process.start(Platform.resolvedExecutable, [
+    'run',
+    'swagger_parser',
+    '-f',
+    'packages/emd_api/swagger_parser.yaml',
+    if (check) '--check',
+  ], mode: ProcessStartMode.inheritStdio);
   if (await run.exitCode != 0) _stop('The client in packages/emd_api is ${check ? 'out of date' : 'not generated'}.');
   stdout.writeln('${calls.length} calls, ${samples.values.expand((s) => s.keys).length} samples: fine');
 }
@@ -59,7 +62,8 @@ Future<void> main(List<String> args) async {
 }
 
 List<Map<String, Object?>> _routes(List<Call> calls) => [
-  for (final c in calls) {'id': c.id, 'area': c.area, 'method': c.method, 'path': c.path, 'status': c.status, if (c.open) 'open': true},
+  for (final c in calls)
+    {'id': c.id, 'area': c.area, 'method': c.method, 'path': c.path, 'status': c.status, if (c.open) 'open': true},
 ];
 
 /// Writes a file, or with [check] only says whether it is up to date.

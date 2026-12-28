@@ -1,0 +1,55 @@
+# The apps of EaseMyDisease
+
+One Flutter codebase, two apps: `apps/patient` and `apps/provider`. Everything runs against a pretend server on the phone.
+How it should look: `packages/emd_ui/README.md`. What the server offers: `../contract/README.md`.
+
+## Where things go
+
+| Folder | Holds | May use |
+|---|---|---|
+| `packages/emd_ui` | Colours, the soft material, every part a screen is made of | nothing of ours |
+| `packages/emd_api` | The client, generated from `../contract`. Never edit it by hand | nothing |
+| `packages/emd_core` | Rules without a screen: doses, stock, lab results, measures, how times and money are written | emd_api models |
+| `packages/emd_data` | Providers and repositories, the pretend server, what stays on the phone | emd_core |
+| `packages/emd_frame` | What both apps share: routes, bottom bar, sheets, toasts, loading and errors, pictures | emd_ui, emd_data |
+| `packages/emd_test` | Opens a screen on a pretend phone, measures it, draws it | all |
+| `apps/<app>/lib/features/<name>` | Screens of one subject | `shared/`, `app/words.dart`, the packages |
+| `apps/<app>/lib/shared` | What several features use | the packages |
+
+A feature never imports another feature. It opens a screen of another one by name: `context.open('rxDetail', {'id': id})`.
+
+## A screen
+
+- `features/<name>/<x>_screen.dart` places parts and reads providers. Logic goes to `<name>_controller.dart`, larger pieces to `widgets/`. A file over 250 lines is split.
+- `routes.dart` lists the screens. The name is the id in the design (`mockup/neu`), and `sample` says what to open in tests.
+- Copy how `features/home` does it: `home_screen.dart` (loading, error, data), `widgets/dose_dial.dart` (an action), `test/home_test.dart`.
+- Only parts from `emd_ui`. No `material.dart`, no colour, text style, shadow or number for a space in a screen: `Gap`, `Words`, `Tone`.
+- Loading, offline and failing come from `AsyncView`. A failed action says so with `context.toastFailure(e)` and changes nothing.
+- Never use a `BuildContext` after an `await` without asking `context.mounted`.
+
+## Words
+
+- In `words_en.arb` and `words_hi.arb` beside the screens. A key starts with the name of the feature. Then `dart run tool/words.dart`.
+- Few and plain: 45 on a page before scrolling, 60 where someone gives consent or signs. No sentence over 14 words. No dash between parts of a sentence.
+- Never cut: what is not confirmed yet, call 112, who sees what until when, name, amount and time of a dose, "not checked".
+- Hindi is a draft until a native reader has checked it.
+
+## Rules that protect people
+
+- Made-up data only. This repository is public.
+- The app never guesses a dose, a target or a result. Something missing says "Not recorded" and stops the action.
+- What needs a clinician or a lawyer to confirm says so in a comment: `For a clinician to confirm.`
+- Readings, doses, reminders and targets stay on the phone. They are not in the contract.
+- No red cross on white and no white cross on red.
+
+## Commands (from this folder)
+
+```sh
+dart run tool/check.dart                 # everything: format, analyse, words, contract, all tests
+dart run tool/check.dart patient         # one app or package
+dart run tool/words.dart                 # after a change to a words file
+dart run tool/contract.dart              # after a change in ../contract
+cd apps/patient && flutter run -d chrome --dart-define=EMD_PREVIEW=true      # with a panel to switch screens
+flutter test test/every_screen_test.dart --dart-define=ONLY=home,search      # some screens only
+flutter test test/pictures_test.dart --dart-define=OUT=/tmp/pics             # draws them as PNG
+```

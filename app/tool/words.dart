@@ -21,7 +21,8 @@ Future<bool> _app(Directory app, {required bool check}) async {
   for (final language in ['en', 'hi']) {
     final words = all[language] = <String, Object?>{'@@locale': language};
     for (final file in _files(app, language)) {
-      final part = jsonDecode(file.readAsStringSync()) as Map<String, Object?>, home = file.parent.uri.pathSegments.reversed.skip(1).first;
+      final part = jsonDecode(file.readAsStringSync()) as Map<String, Object?>,
+          home = file.parent.uri.pathSegments.reversed.skip(1).first;
       for (final MapEntry(:key, :value) in part.entries) {
         final name = key.replaceFirst('@', '');
         if (words.containsKey(key)) wrong.add('${file.path}: $key is already used');
@@ -33,19 +34,25 @@ Future<bool> _app(Directory app, {required bool check}) async {
     }
   }
   final english = all['en']!, hindi = all['hi']!;
-  wrong.addAll([for (final k in hindi.keys) if (!english.containsKey(k)) 'hi: $k has no English words']);
+  wrong.addAll([
+    for (final k in hindi.keys)
+      if (!english.containsKey(k)) 'hi: $k has no English words',
+  ]);
   if (wrong.isNotEmpty) {
     stderr.writeln(wrong.join('\n'));
     return false;
   }
   var same = true;
   for (final MapEntry(key: language, value: words) in all.entries) {
-    final file = File('${app.path}/lib/l10n/app_$language.arb'), text = '${const JsonEncoder.withIndent('  ').convert(words)}\n';
+    final file = File('${app.path}/lib/l10n/app_$language.arb'),
+        text = '${const JsonEncoder.withIndent('  ').convert(words)}\n';
     if (file.existsSync() && file.readAsStringSync() == text) continue;
     same = false;
-    if (!check) file
-      ..createSync(recursive: true)
-      ..writeAsStringSync(text);
+    if (!check) {
+      file
+        ..createSync(recursive: true)
+        ..writeAsStringSync(text);
+    }
   }
   if (check) {
     if (!same) stderr.writeln('${app.path}: the language files are old. Run `dart run tool/words.dart`.');
@@ -53,7 +60,8 @@ Future<bool> _app(Directory app, {required bool check}) async {
   }
   final done = await Process.run('flutter', ['gen-l10n'], workingDirectory: app.path);
   if (done.exitCode != 0) stderr.writeln('${done.stdout}${done.stderr}');
-  final count = english.keys.where((k) => !k.startsWith('@')).length, missing = english.keys.where((k) => !hindi.containsKey(k) && !k.startsWith('@')).length;
+  final count = english.keys.where((k) => !k.startsWith('@')).length,
+      missing = english.keys.where((k) => !hindi.containsKey(k) && !k.startsWith('@')).length;
   stdout.writeln('${app.path}: $count texts, $missing not in Hindi yet');
   return done.exitCode == 0;
 }

@@ -48,7 +48,7 @@ class DoseDial extends StatelessWidget {
             onPressed: () => _take(context, say, day.next),
             children: day.next == null ? _done(context) : _due(context, day.next!),
           ),
-          Center(child: WordLink(w.homeTakenOf(day.takenCount, day.plan.length), onPressed: () => _take(context, say))),
+          EmdUnder(w.homeTakenOf(day.takenCount, day.plan.length), onPressed: () => _take(context, say)),
           if (day.blocked.isNotEmpty) ...[
             EmdSlab(children: day.blocked.map((d) => _blocked(context, d)).toList()),
             const Gap(),

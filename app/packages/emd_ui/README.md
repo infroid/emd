@@ -1,0 +1,72 @@
+# The look: one sheet of soft material
+
+The whole app is one sheet, lit from the top left. A screen asks or answers **one** question. The answer is large, everything else is
+quiet. **Show it, then name it:** a dial, a face, an object or a line does the telling, one to three words give it a name.
+The design itself, with a page to tap through, is `mockup/neu`. This is its version in Flutter.
+
+## Rules
+
+1. **One question, one hero, one filled button.** The hero is a dial, a big number, a person or a sentence. If two things compete, one
+   moves a tap deeper: into a sheet, a menu or `EmdMore`.
+2. **Relief is for what you touch, or the one thing you read.** At most 6 raised parts before scrolling, a group counts as one. Never a
+   raised part in a raised part.
+3. **Known by sight: side by side** (`EmdRings`, `EmdKeys.big`). **Known by name: a list** (one `EmdSlab` with `EmdRow`s, one kind of front for all).
+4. **When all is well there is no colour.** Violet: act or chosen. Amber: keep an eye on this. Red: emergency, overdue, destroys something.
+   At most 4 amber or red words. Never colour or shadow alone: a dot, a tick or a word goes with it.
+5. **An object stands for one thing, everywhere** (table below). It takes the place of words. Line icons are for actions.
+6. **Space instead of boxes.** `Gap` 16 inside a group, `Gap.group` 32 between groups. `EmdSection` brings its own.
+7. **A row that opens something ends in an arrow, a date or a small dial.** One that acts at once has none and is violet (`acts`).
+8. **Every press answers.** Done: a toast with a tick, or `SaidFor` where the finger was. Called off: a toast with its own icon. Failed: red words and what to do.
+
+`emd_test` counts all this on every screen (`LookCount`).
+
+## Parts
+
+| To do this | Use | In `mockup/neu` |
+|---|---|---|
+| A page | `EmdPage` with `EmdHead` and `BackKey`, `EmdBigHead` on a tab, actions in `EmdFoot` | `MHeader`, `MLargeHead`, `.scroll`, `Foot` |
+| Hero | `EmdDial.parts/.share/.gauge` with `DiscTitle`, `DiscSmall`, `DiscNumber`, `DiscAction`; `EmdBig`; `EmdWho`; `Words.title` | `Dial`, `Big`, `Who`, `h2.say` |
+| A line under the hero that opens a list | `EmdUnder` | `.under` |
+| Finished, or one object and one sentence | `EmdMoment`, `EmdDish` | `Moment`, `.dish` |
+| Small dials side by side, one at the end of a row | `EmdRings`, `EmdMiniDial.end` | `Rings`, `Dial mini` |
+| Things to press, by sight | `EmdKeys`, `EmdKeys.big` | `Keys`, `Keys big` |
+| What holds, not to press | `EmdSigns` | `Signs` |
+| From one side to the other | `EmdWay` | `Way` |
+| Where an order or a claim stands | `EmdPath`; with more words `EmdTimeline`; steps of a task `EmdSteps` | `Path`, `Line`, `Steps` |
+| When a medicine is due | `EmdDoseDay`, `.small` | `DoseDay` |
+| A list | `EmdSection`, `EmdSlab`, `EmdRow` with `obj`, `lead: EmdAvatar`, `lead: EmdLeaf` or `icon` | `SectionLabel`, `Slab`, `MRow` |
+| Facts | `EmdFactLines` (name and value), `EmdFacts` (2 to 4 numbers) | `KV`, `Facts` |
+| Faces | `EmdAvatar`, `EmdFaces` | `Avatar`, `Faces` |
+| Press | `EmdButton`, `.secondary`, `.quiet`, `.danger`; side by side `EmdButtons`; round `EmdKey`; `WordLink` | `MButton`, `.btns`, `MIconBtn` |
+| Choose | `EmdSeg` 2 to 4, `EmdPills` more, `EmdRow(picked:)`, `EmdDays`, `EmdTimes`, `EmdStepper`, `EmdSwitch`, `EmdSlider`, `EmdCheck` for consent | `MSeg`, `Pills`, `Days`, `Times`, `Stepper`, `MSwitch`, `MCheck` |
+| Type | `EmdField`, `EmdSearch`, `EmdOtp`; a list or a time instead of a keyboard: `EmdPicker` with `context.askOne/askTime/askDay` | `MField`, `MSearch`, `OtpFields` |
+| Show a value | `EmdRange`, `EmdTrack`, `EmdTrend`, `EmdSpark`, `EmdBars`, `EmdBeads`, `EmdLab` | `Range`, `Track`, `Trend`, `Spark`, `Bars`, `Beads` |
+| Say | `EmdNote` (a sentence, never a box), `EmdPoints`, `EmdStatus`, `EmdStateLine`, `context.toast` | `MBanner`, `Points`, `MStatus`, `StateLine`, `MToast` |
+| Fold away | `EmdMore`, `showEmdMenu`, `EmdSheet` with `context.sheet` | `MDisclosure`, `MMenu`, `BottomSheet` |
+| Ask before something that cannot be undone | `EmdSheet` with `EmdSigns` for what happens, one `EmdButton.danger` and `EmdButton.quiet` | `ConfirmSheet` |
+| Nothing here, no permission | `EmdEmpty`, `EmdNoPermission` | `StateEmpty`, `StatePerm` |
+| Messages | `EmdBubble`, `EmdWhen`, `EmdTalkBar` | `Bubble`, `.talk` |
+| Call and camera | `EmdNight`, `EmdFace`, `EmdSelf`, `EmdFinder` | `.night`, `.finder` |
+| QR code | `EmdQr` | `Qr` |
+
+A new part gets a file in `lib/src/parts`, a line in `lib/emd_ui.dart`, an entry in `test/gallery.dart` and a row here.
+
+## Objects
+
+| Meaning | `Obj` |
+|---|---|
+| Your records · a paper or report · file | `records` · `report` · `pdf` |
+| Tests · scans · visits and notes · hospital stay · vaccines · readings | `lab` · `xray` · `stethoscope` · `bed` · `vial` · `heartmonitor` |
+| The body · medicines in general · one medicine | `mannequin` · `pillbottle` · `medicineObj(form)` |
+| Heart rate · blood pressure · glucose · weight · steps · temperature | `measureObj(measure)` |
+| Hospital or clinic · pharmacy · home · place | `hospital` · `shop` · `home` · `pin` |
+| Date or visit · time, how long · times of day | `calendar` · `clock` · `DayPart.obj` |
+| Protected · lock · who may open it · Medical ID · insurance | `shield` · `lock` · `key` · `idcard` · `insurance` |
+| Bill or claim · money, refund · card | `receipt` · `cash` · `card` |
+| Order · parcel · on its way | `bag` · `box` · `scooter` |
+| Family, contacts · children · help · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
+| Law and rules · report misuse · delete · language | `scales` · `flag` · `bin` · `translate` |
+| Take a photo · picture · this phone · scan a code · watch | `camera` · `photo` · `mobile` · `scan` · `watch` |
+| Better, same, worse · dizzy, shaky, sick | `smile` `neutral` `sad` · `dizzy` `sweat` `queasy` |
+
+No red cross on white and no white cross on red (Geneva Conventions Act 1960, India). A lawyer has to confirm.

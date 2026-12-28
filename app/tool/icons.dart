@@ -10,7 +10,18 @@ import 'dart:io';
 const _ui = 'packages/emd_ui';
 
 /// Drawn by hand in `line_icons.dart`: Bootstrap has no line version of these.
-const _drawn = {'pill', 'capsule', 'capsule-pill', 'stethoscope', 'tooth', 'body', 'syringe', 'scooter', 'ambulance', 'upi'};
+const _drawn = {
+  'pill',
+  'capsule',
+  'capsule-pill',
+  'stethoscope',
+  'tooth',
+  'body',
+  'syringe',
+  'scooter',
+  'ambulance',
+  'upi',
+};
 
 void main(List<String> args) {
   final codes = (jsonDecode(File('$_ui/tool/bootstrap-icons.json').readAsStringSync()) as Map).cast<String, int>();
@@ -32,9 +43,11 @@ abstract final class EmdIcons {
 ''');
   for (final name in {...names, ..._drawn}.toList()..sort()) {
     final dart = camel(name);
-    icons.writeln(_drawn.contains(name)
-        ? '  static const $dart = LineIcons.${camel(name == 'capsule' || name == 'capsule-pill' ? 'pill' : name)};'
-        : '  static const $dart = EmdIcon.glyph(IconData(0x${codes[name]!.toRadixString(16)}, fontFamily: _font, fontPackage: _package));');
+    icons.writeln(
+      _drawn.contains(name)
+          ? '  static const $dart = LineIcons.${camel(name == 'capsule' || name == 'capsule-pill' ? 'pill' : name)};'
+          : '  static const $dart = EmdIcon.glyph(IconData(0x${codes[name]!.toRadixString(16)}, fontFamily: _font, fontPackage: _package));',
+    );
   }
   icons.write('''
 
@@ -42,7 +55,8 @@ abstract final class EmdIcons {
 }
 ''');
 
-  final objects = Directory('$_ui/assets/obj').listSync().whereType<File>().map((f) => f.uri.pathSegments.last).toList()..sort();
+  final objects = Directory('$_ui/assets/obj').listSync().whereType<File>().map((f) => f.uri.pathSegments.last).toList()
+    ..sort();
   final obj = StringBuffer('''
 // Written by tool/icons.dart from the pictures in assets/obj. Do not edit.
 
