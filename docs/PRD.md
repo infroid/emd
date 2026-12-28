@@ -95,7 +95,7 @@ Phases are gates, not dates. Phase 0 is the foundation, tested with made-up data
 
 ## 5. The look
 
-Soft neumorphic, chosen on 28 Dec 2026. One sheet of near-white material, lit from the top left. Rules: `mockup/neu/DESIGN.md`.
+Soft neumorphic, chosen on 28 Dec 2026. One sheet of near-white material, lit from the top left. Rules: `mockup/neu/DESIGN.md`, which comes with [PR 10](https://github.com/infroid/emd/pull/10).
 
 - One question a screen, one hero, one filled button.
 - Pictures before words: a ring, a chart or an object says it first.
@@ -243,10 +243,10 @@ flowchart LR
 | ID | Requirement | Phase | Accepted when |
 |---|---|---|---|
 | RM-01 | One morning brief a day, at a time the person picks. Last night as a ring, then at most 5 lines in this order: alert, due before noon, message from the clinic, late check-up, one research note a week. Then at most 3 questions, each can be skipped | 1 | Built on the phone, also offline. The person picks the questions. Start: sleep and energy 🟡 |
-| RM-02 | Any measure or medicine can have a reminder: time, days, one repeat | 1 | Rings in flight mode, within 1 minute where the phone allows exact alarms. Without them we measure the delay on the 6 test phones and say it in the app |
+| RM-02 | Any measure or medicine can have a reminder: time, days, one repeat | 1 | Rings in flight mode, within 1 minute where the phone allows exact alarms. Without them we measure the delay on the 6 test phones and say it in the app. An iPhone holds only the next 64, so 5 a day run out after about 5 days unless EMD is opened. The app says this when a reminder is set, and the last one says it again |
 | RM-03 | The lock screen never shows a medicine, a reading or an illness | 1 | Every text is checked in the build |
 | RM-04 | Quiet hours. Only medicine reminders may pass, if the person says so | 1 | Nothing else rings between the two times |
-| RM-05 | Reminders the person set always ring. On top of them EMD sends at most 6 notifications a day, the rest waits for the brief | 1 | Test with 10 own reminders and 10 messages: 10 ring, 6 come, 4 wait |
+| RM-05 | EMD never holds back a reminder the person set, within what the phone allows (RM-02). On top of them EMD sends at most 6 notifications a day, the rest waits for the brief | 1 | Test with 10 own reminders and 10 messages: 10 ring, 6 come, 4 wait |
 | RM-06 | "Test on this phone", with steps for phone brands that stop reminders | 1 | Tested on 6 cheap Android phones |
 | RM-07 | Three days without an answer: ask "Stop this one?" | 1 | Nothing is switched off without a tap |
 | RM-08 | A missed dose says "Not marked". Never "take it now" or "skip it" ⚕ | 1 | No other text exists for a missed dose |
@@ -270,7 +270,7 @@ flowchart LR
 | RS-05 | At most one research note a week in the brief | 2 | Counted in a test |
 | RS-06 | A regulator's safety notice, matched on the phone to the person's medicines, stands in the next brief. The step is always "ask your doctor or pharmacist. Do not stop on your own" ⚕ | 2 | Signed and in the file within 2 working days after it came out 🟡 |
 | RS-07 | No brand names, no new medicine to ask for, no sponsor. The law on medicine adverts is wide ✅ ⚖ | 2 | A word check blocks the build |
-| RS-08 | A retracted study disappears, with a note to those who saw it | 2 | Gone within a day |
+| RS-08 | A retracted study disappears, with a note to those who saw it | 2 | Gone within a day of the phone being online. A phone offline for 7 days hides all study notes until it can check |
 
 **Cost:** a few rupees a month for the machine 🟡. The real cost is a clinician's hour a week.
 

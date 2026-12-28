@@ -362,7 +362,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <div class="tbl"><table><thead><tr><th>Entity</th><th>Key fields</th><th>FHIR (health data standard)</th><th>Kept for</th></tr></thead><tbody>
 <tr><th>Admission</th><td>link_id, encounter_id, stay_no, source (OPD, ER, direct, transfer), kind (planned, emergency, day care), doctor_id, payer_kind, reason, arrived_at, triage_colour, triaged_by, admitted_at, expected_out, state (planned, admitted, leaving, left, cancelled), left_at, left_how (home, referred, against advice, died), clearance (summary, bill, medicines: state, by, at), diet, isolation, fall_risk, police_case, mother_admission_id (newborn), sensitive</td><td>Encounter (inpatient)</td><td>Locked, not erased. 3 years is the known floor <a class="lb" data-k="reported" href="sources.html#mci-3-years-72h">reported</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Bed</th><td>ward, room, label, kind (general, shared, private, ICU, ER, day), features (oxygen, monitor), ward_rule, state (free, held, in use, cleaning, out of service), code, price_item_id</td><td>Location</td><td>While the bed exists</td></tr>
-<tr><th>BedStay</th><td>admission_id, bed_id, from_at, to_at, moved_by, reason, price_item_id</td><td>Encounter.location</td><td>As Admission</td></tr>
+<tr><th>BedStay</th><td>admission_id, link_id (the patient, copied from the admission), bed_id, from_at, to_at, moved_by, reason, void, price_item_id</td><td>Encounter.location</td><td>As Admission</td></tr>
 <tr><th>WardTask</th><td>admission_id or bed_id, kind (vitals, sample, dressing, line, transport, cleaning, paper), title, due_at, repeat_minutes, for_role, assigned_to, state (open, done, skipped), done_by, done_at, skip_reason, source_type, source_id</td><td>Task</td><td>As Admission. Cleaning: 1 year <span class="lb" data-k="assumed">assumed</span></td></tr>
 <tr><th>DoseGiven</th><td>admission_id, line_id, due_at, state (due, given, held, refused, missed, cancelled), given_at, amount, route, site, given_by, checked_by, batch_id, store_id (the ward's own store), reason, scanned_patient, scanned_medicine</td><td>Medication&shy;Administration</td><td>As Admission</td></tr>
 <tr><th>OTBooking</th><td>admission_id, theatre, procedure, side, surgeon_id, anaesthetist_id, team, starts_at, minutes, state (asked, booked, in theatre, recovery, done, cancelled), stops (3, each with answers, by, at), counts, implants (item, batch_id, sticker), consent_document_id, note_document_id</td><td>Appointment, Procedure</td><td>As Admission</td></tr>
@@ -376,11 +376,13 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <pre><code>CREATE EXTENSION IF NOT EXISTS btree_gist;
 ALTER TABLE bed_stay
   ADD CONSTRAINT one_bed_one_patient
-    EXCLUDE USING gist (org_id WITH =, bed_id WITH =, tstzrange(from_at, to_at) WITH &amp;&amp;),
+    EXCLUDE USING gist (org_id WITH =, bed_id WITH =, tstzrange(from_at, to_at) WITH &amp;&amp;) WHERE (NOT void),
   ADD CONSTRAINT one_patient_one_bed
-    EXCLUDE USING gist (org_id WITH =, admission_id WITH =, tstzrange(from_at, to_at) WITH &amp;&amp;);
+    EXCLUDE USING gist (org_id WITH =, link_id WITH =, tstzrange(from_at, to_at) WITH &amp;&amp;) WHERE (NOT void);
+CREATE UNIQUE INDEX one_open_admission ON admission (org_id, link_id)
+  WHERE state IN ('admitted', 'leaving');
 -- an open stay has to_at = NULL, which Postgres reads as "no end yet"</code></pre>
-<ul><li><b>Theatre keeps the bed.</b> A patient in theatre still owns the ward bed. The theatre slot is an OTBooking, not a second BedStay.</li><li><b>Nothing is deleted.</b> A wrong vital or dose gets a corrected row with a reason. Both stay visible.</li><li><b>The bill follows the bed.</b> Billing asks <code>hospital.stays()</code> for room days, and theatre sends one line per booking. The nurse never types a charge.</li></ul>
+<ul><li><b>Two open stays that turn out to be one person</b> (an unknown ER patient is later named): a person picks the bed the patient is really in. In one step the charts join under that admission, and the other admission is cancelled and its bed stay marked void, so its bed is free to clean. Nothing is erased, Billing is told, and the merge can be undone.</li><li><b>Theatre keeps the bed.</b> A patient in theatre still owns the ward bed. The theatre slot is an OTBooking, not a second BedStay.</li><li><b>Nothing is deleted.</b> A wrong vital or dose gets a corrected row with a reason. Both stay visible.</li><li><b>The bill follows the bed.</b> Billing asks <code>hospital.stays()</code> for room days, and theatre sends one line per booking. The nurse never types a charge.</li></ul>
 
 <h2 id="api"><span class="n">07</span>API and events</h2>
 <div class="grid" style="--min:320px">
@@ -484,7 +486,7 @@ ALTER TABLE bed_stay
 
 <h2 id="build"><span class="n">12</span>Build plan</h2>
 <div class="tbl"><table><thead><tr><th>Step</th><th>Build</th><th>Done when</th></tr></thead><tbody>
-<tr><th>1</th><td>Bed, Admission (name only in an emergency), BedStay, board, bed lock, live updates, small-hospital switches</td><td>50 clerks try the same 10 beds at once in a test: 10 succeed, 40 see "just taken". A move shows on a second screen within 2 seconds</td></tr>
+<tr><th>1</th><td>Bed, Admission (name only in an emergency), BedStay, board, bed lock, live updates, small-hospital switches</td><td>50 clerks try the same 10 beds at once in a test: 10 succeed, 40 see "just taken". The same patient cannot get two beds through two admissions. A move shows on a second screen within 2 seconds</td></tr>
 <tr><th>2</th><td>Vitals chart, warning lines, call ladder</td><td>A red reading reaches the doctor's phone within 1 minute, SMS at 2, second contact at 5. Clinical lead has signed the lines</td></tr>
 <tr><th>3</th><td>Tasks, bed cleaning, shift handover</td><td>One ward does three handovers in a row with no paper handover book</td></tr>
 <tr><th>4</th><td>Ward orders, dose planner, medicine round with scanning, with <a href="pharmacy.html#build">Pharmacy step 10</a></td><td>Wrong wristband, wrong strip, stopped order and allergy each return 409 in tests. 200 real doses match the paper chart</td></tr>

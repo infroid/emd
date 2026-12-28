@@ -420,7 +420,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <li><code>GET /exports/tally-purchases?month=</code>, <code>GET /exports/attendance?month=</code></li></ul></div>
 <div class="card"><h4>What other modules call</h4><ul>
 <li><code>stock.balance(items, store)</code></li>
-<li><code>stock.move(item, batch, store, qty, reason, source_type, source_id)</code> returns the new balance, or refuses below zero</li>
+<li><code>stock.move(item, batch, store, qty, reason, source_type, source_id)</code> returns the new balance, or refuses below zero. With <code>done_at</code>, for a sale or bedside use that already happened offline, it always records and flags a shortfall</li>
 <li><code>stock.want(item, qty, why)</code> adds a line to the purchase list</li>
 <li><code>roster.on_duty(branch, role, at)</code></li>
 <li><code>assets.usable(asset_id)</code> (false while on hold)</li>
@@ -433,7 +433,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <ul><li><b>Pharmacy calls <code>stock.move</code> directly</b> in the same database transaction as the sale. An event would arrive a second late, and the last strip could be sold twice.</li>
 <li><b>A chargeable consumable</b> goes to <a href="billing.html">Billing</a> with <code>source_type = stock_move</code> and the row's id. That pair is unique, so a second send cannot bill it twice.</li>
 <li><b>Bed cleaning is not here.</b> It is a ward task in <a href="hospital.html">Hospital wards</a>, because it frees a bed. Our cleaning tickets cover theatres, toilets, corridors and deep cleaning.</li>
-<li><b>Below zero:</b> sales and issues are refused. Two things are recorded anyway, because they already happened: use at the bedside, and counter sales made while offline.</li>
+<li><b>Below zero:</b> sales and issues are refused. Two things are recorded anyway, because they already happened: use at the bedside, and counter sales made while offline. Each shortfall opens a stock count for that batch.</li>
 <li><b>Orders on WhatsApp:</b> only "New order from Asha Hospital" and a secure link. No medicine names in the message. <a class="lb" data-k="verified" href="sources.html#wa-medicine-sale-ban">verified</a></li></ul>
 
 <h2 id="roles"><span class="n">08</span>Who can do what</h2>

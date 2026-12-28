@@ -268,7 +268,7 @@ flowchart LR
 - **How sure:** the four GRADE words that guideline writers use ✅, copied from the source, never made up. They say how sure the evidence is, not how strong the advice is. On the screen: high = "Strong", moderate = "Fairly sure", low = "Early". Very low is not shown ⚕.
 - **A model may draft the plain words.** It never sets the level.
 - **No medicine is promoted.** No brand names, no "ask for this drug", no sponsor. A 1954 law bans adverts of medicines for diabetes, blood pressure, heart disease and cancer, and "advert" there includes any notice or document. Only a "treatise or book" on the science is exempt ✅, and a note in an app may be neither ⚖. So no note names a medicine to ask for.
-- **Retracted papers** are looked up again every night. The note is pulled from all phones on the next sync.
+- **Retracted papers** are looked up again every night. A phone checks once a day while online and removes the note. If its file is over 7 days old, it hides all study notes until it can check.
 - **Each file is signed.** The phone refuses one that is not ours.
 - **The matching table** (illness and medicine words → catalogue topics) is in the same file, so nothing is asked of a server.
 

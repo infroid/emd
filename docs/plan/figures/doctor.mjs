@@ -222,7 +222,8 @@ function tick(now) {
   if (send && marked) { send = false; stop = 4; }          // sent only once the stamp is on the sheet
   if (still.matches && stop === 4) { marked = true; x = OUT_X; }
   draw();
-  const rest = !touring && Math.abs(ram.at - Math.max(want, floor)) < 0.05 && Math.abs(ram.rate) < 0.05 && Math.abs(x - (stop === 4 ? OUT_X : 0)) < 0.05;
+  const rest = !touring && Math.abs(ram.at - Math.max(want, floor)) < 0.05 && Math.abs(ram.rate) < 0.05 && Math.abs(x - (stop === 4 ? OUT_X : 0)) < 0.05
+    && pin.every((z, i) => Math.abs(z - (stop > i || !home ? PIN_DOWN : PIN_UP)) < 0.05);
   frame = visible && !rest ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };

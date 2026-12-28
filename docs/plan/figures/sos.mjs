@@ -241,7 +241,10 @@ function tick(now) {
     if (t >= 3 && !resetting) sent = true;
   }
   // the bolt rides the rim, clicks into notch 1 and 2, and drops into notch 3
-  if (sent) { boltRate += ((C.out - bolt) * 900 - boltRate * 38) * dt; bolt = still.matches ? C.out : Math.min(C.out, bolt + boltRate * dt); }
+  if (sent) {
+    for (let i = 0, h = dt / 4; i < 4; i++) { boltRate += ((C.out - bolt) * 900 - boltRate * 38) * h; bolt = Math.min(C.out, bolt + boltRate * h); }
+    if (still.matches) bolt = C.out;
+  }
   else {
     const rim = Math.max(0, 3 * (1 - Math.min(Math.abs(t - 1), Math.abs(t - 2)) / 0.11)); boltRate = 0;
     bolt = resetting && !still.matches ? rim + (bolt - rim) * Math.exp(-dt / 0.09) : rim;

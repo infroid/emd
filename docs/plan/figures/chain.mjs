@@ -219,12 +219,10 @@ function draw() {
     put(i, "after", turn + gap, () => shaft(s + 9, u + PITCH, a) + rail(s + 8, u + PITCH));
   });
   const n = c.filter((x) => x > 0.97).length, v = Math.round(master), text = n + " of 6 branches follow \\u00b7 discount cap " + v + "%";
-  if (readout.textContent !== text) {
-    readout.textContent = text;
-    const free = c.map((x, i) => x > 0.97 ? 0 : i + 1).filter(Boolean);
-    stage.setAttribute("aria-valuenow", v);
-    stage.setAttribute("aria-valuetext", "Discount cap " + v + " percent, " + n + " of 6 branches follow" + (free.length ? ", free: branch " + free.join(", ") : ""));
-  }
+  if (readout.textContent !== text) readout.textContent = text;
+  // which branches are free can change while the count stays the same, so this has its own check
+  const free = c.map((x, i) => x > 0.97 ? 0 : i + 1).filter(Boolean), spoken = "Discount cap " + v + " percent, " + n + " of 6 branches follow" + (free.length ? ", free: branch " + free.join(", ") : "");
+  if (stage.getAttribute("aria-valuetext") !== spoken) { stage.setAttribute("aria-valuenow", v); stage.setAttribute("aria-valuetext", spoken); }
 }
 function tick(now) {
   const dt = last ? Math.min((now - last) / 1000, 1 / 24) : 1 / 60; last = now;

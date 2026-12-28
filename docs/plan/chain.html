@@ -164,12 +164,10 @@ function draw() {
     put(i, "after", turn + gap, () => shaft(s + 9, u + PITCH, a) + rail(s + 8, u + PITCH));
   });
   const n = c.filter((x) => x > 0.97).length, v = Math.round(master), text = n + " of 6 branches follow \u00b7 discount cap " + v + "%";
-  if (readout.textContent !== text) {
-    readout.textContent = text;
-    const free = c.map((x, i) => x > 0.97 ? 0 : i + 1).filter(Boolean);
-    stage.setAttribute("aria-valuenow", v);
-    stage.setAttribute("aria-valuetext", "Discount cap " + v + " percent, " + n + " of 6 branches follow" + (free.length ? ", free: branch " + free.join(", ") : ""));
-  }
+  if (readout.textContent !== text) readout.textContent = text;
+  // which branches are free can change while the count stays the same, so this has its own check
+  const free = c.map((x, i) => x > 0.97 ? 0 : i + 1).filter(Boolean), spoken = "Discount cap " + v + " percent, " + n + " of 6 branches follow" + (free.length ? ", free: branch " + free.join(", ") : "");
+  if (stage.getAttribute("aria-valuetext") !== spoken) { stage.setAttribute("aria-valuenow", v); stage.setAttribute("aria-valuetext", spoken); }
 }
 function tick(now) {
   const dt = last ? Math.min((now - last) / 1000, 1 / 24) : 1 / 60; last = now;
@@ -461,7 +459,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
   "reason": "Discounts doubled since October",  "ask": "Chain admin"
   "set_by": "usr_41", "approved_by": "usr_07" }
 }</code></pre>
-<p>Answers are kept in memory for 60 seconds and dropped at once on <code>policy.changed</code>. If the chain module is down, modules use the last answer and log it. A clinic never stops because of head office.</p></div></details>
+<p>Answers are kept in memory for 60 seconds and dropped at once on <code>policy.changed</code>. If the chain module is down, modules use the last answer and log it. A clinic never stops because of head office.</p><p><b>Role ceilings are stricter.</b> Their last answer counts for 15 minutes <span class="lb" data-k="assumed">assumed</span>. After that, or with no answer at all, changing roles, exporting data and going over a money limit are refused until the chain answers. Care goes on, because the ceilings no clinic can raise are fixed in <a href="core.html#roles">Core</a>.</p></div></details>
 
 <h2 id="roles"><span class="n">08</span>Who can do what</h2>
 <div class="tbl perm" data-dense><table><thead><tr><th>Action</th><th>Chain admin</th><th>Owner</th><th>Branch manager</th><th>Doctor</th><th>Billing clerk</th><th>Store keeper</th><th>EMD support</th></tr></thead><tbody>

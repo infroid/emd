@@ -1,11 +1,14 @@
 // Takes the app pictures in app/ from the prototype in mockup/neu. Light theme, sample data only.
 //   node docs/plan/img/app-shots.mjs <node_modules> [names]
+// The prototype and mockup/checks.mjs come with PR 10 (branch claude/project-thread-215x0b). Until it is merged, check that
+// branch out in another folder and point MOCKUP at its mockup folder.
 // <node_modules> needs react, react-dom, @babel/standalone and sharp. Run it from the repo root after a design change,
 // then read the captions again: a changed screen can make a caption untrue.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url)), [nm, only] = process.argv.slice(2);
 const root = path.resolve(process.env.MOCKUP || path.join(here, '../../../mockup')), out = path.resolve(process.env.OUT || path.join(here, 'app'));
 if (!nm) { console.error('Give the node_modules folder'); process.exit(1); }
+for (const need of ['checks.mjs', 'neu']) if (!fs.existsSync(path.join(root, need))) { console.error(`${path.join(root, need)} is missing. It comes with PR 10: set MOCKUP to the mockup folder of that branch`); process.exit(1); }
 const { openApp } = await import(path.join(root, 'checks.mjs')), sharp = createRequire(import.meta.url)(path.resolve(nm, 'sharp'));
 const { base, ctx, close } = await openApp({ page: '/neu/', local: nm, width: 390, height: 844, dpr: 2 });
 await ctx.grantPermissions(['geolocation']); await ctx.setGeolocation({ latitude: 12.97, longitude: 77.59 });

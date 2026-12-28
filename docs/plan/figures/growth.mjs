@@ -260,6 +260,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const yes = [true, false, true, false, true];       // sample consents, one per patient
 let goal = 18, day = 18, drum = 18, keyIn = 1, slide = 0, push = 0, buzz = 0, wait = 0, held = 0;
 const ham = { at: 0, rate: 0 };
+let rang = false, rangOn = 0;
 let frame = 0, last = 0, touring = !still.matches, visible = false, old = {};
 const who = () => { const i = DUE.findIndex((d) => d >= day); return i < 0 ? 0 : i; };
 const set = (name, value, html) => { if (old[name] === value) return; old[name] = value; el[name].innerHTML = html(); };
@@ -267,7 +268,7 @@ const pushOf = () => Math.max(...DUE.map((d) => pushAt(AT + (drum - d) * STEP)))
 function words() {
   const i = who(), d = DUE[i];
   if (day !== d) return "day " + day + " · next due on day " + d;
-  if (ham.at > STRIKE - 0.03) return "day " + day + " · due · consent on · sent";
+  if (rang) return "day " + day + " · due · consent on · sent";
   return yes[i] ? "day " + day + " · due · consent on" : "day " + day + " · due · no consent · held";
 }
 function draw() {
@@ -299,15 +300,17 @@ function tick(now) {
   drum = still.matches || Math.abs(day - drum) < 0.002 ? day : drum + (day - drum) * (1 - Math.exp(-dt / 0.055));
   const want = yes[who()] ? 1 : 0;
   keyIn = still.matches || Math.abs(want - keyIn) < 0.002 ? want : keyIn + (want - keyIn) * (1 - Math.exp(-dt / 0.13));
-  const inside = ham.at > HOLD + 0.012, free = Math.min(GATE_SHIFT, (1 - keyIn) * KEY_OUT);
-  slide = inside ? Math.min(free, 1.6) : free;       // a tooth already in the gap holds the gate open
+  // only a hammer that has already struck holds the gate open: until then a pulled key still stops the message
+  if (still.matches ? day !== rangOn : ham.at < HOLD) rang = false;
+  const inside = rang && ham.at > HOLD + 0.012, free = Math.min(GATE_SHIFT, (1 - keyIn) * KEY_OUT);
+  slide = inside ? Math.min(free, 1.6) : free;
   const p = pushOf();
   push = still.matches || Math.abs(p - push) < 0.0008 ? p : push + (p - push) * (1 - Math.exp(-dt / (p > push ? 0.03 : 0.075)));
   const stop = slide < 2 ? STRIKE : HOLD;
-  if (still.matches) { ham.at = Math.min(push, stop); ham.rate = 0; }
+  if (still.matches) { ham.at = Math.min(push, stop); ham.rate = 0; if (ham.at === STRIKE) { rang = true; rangOn = day; } }
   else for (let i = 0; i < 6; i++) {
     const h = dt / 6; ham.rate += ((push - ham.at) * 420 - ham.rate * 22) * h; ham.at += ham.rate * h;
-    if (ham.at > stop) { if (ham.rate > 0.25 && stop === STRIKE) buzz = 1; ham.at = stop; ham.rate *= -0.3; }
+    if (ham.at > stop) { if (stop === STRIKE) { if (ham.rate > 0.25) buzz = 1; rang = true; rangOn = day; } ham.at = stop; ham.rate = ham.rate > 0.3 ? ham.rate * -0.3 : 0; }
     if (ham.at < 0) { ham.at = 0; ham.rate *= -0.2; }
   }
   buzz *= Math.exp(-dt / 0.28); if (buzz < 0.02 || still.matches) buzz = 0;
@@ -329,7 +332,7 @@ stage.addEventListener("keydown", (e) => {
   const n = { ArrowRight: STOPS.find((s) => s > goal), ArrowUp: STOPS.find((s) => s > goal), ArrowLeft: STOPS.findLast((s) => s < goal), ArrowDown: STOPS.findLast((s) => s < goal), Home: 9, End: 90 }[e.key];
   if (["ArrowRight", "ArrowUp", "ArrowLeft", "ArrowDown", "Home", "End"].includes(e.key)) { e.preventDefault(); go(n ?? goal); }
 });
-if (still.matches) { push = pushOf(); ham.at = Math.min(push, STRIKE); }
+if (still.matches) { push = pushOf(); ham.at = Math.min(push, STRIKE); rang = ham.at === STRIKE; rangOn = day; }
 draw();
 `;
 

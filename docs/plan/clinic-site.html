@@ -225,6 +225,7 @@ const go = (to) => { goal = to; touring = false; run(); };
 const stopAt = (i) => Math.floor(i / 3) * HALF + STOPS[((i % 3) + 3) % 3];
 const nearest = (x) => { const h = Math.floor(x / HALF), u = x - h * HALF; let i = 0; while (i < 2 && STOPS[i] < u - 0.02) i++; return h * 3 + i; };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; run(); }, { rootMargin: "120px 0px" }).observe(stage);
+stage.addEventListener("focus", () => { if (touring) { goal = t; v = 0; } }); // stop where it is, not where the tour began
 let turn = null;
 stage.addEventListener("pointerleave", () => { turn = null; });
 stage.addEventListener("pointermove", (e) => {

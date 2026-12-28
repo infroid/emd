@@ -317,7 +317,7 @@ function draw() {
   let feedS = 0;
   for (const q of all) {
     const [x, y] = place(q, t); q.x = x; q.y = y;
-    if (q.road === "feed") feedS = q.now;
+    if (q.road === "feed" && (!beat || !beat.fed || q === beat.fed)) feedS = q.now; // not the next token, already waiting at the start
     q.node.g.setAttribute("transform", translateAlong(P, [x, y, 0]));
     if (!q.on) { q.on = true; q.node.g.removeAttribute("display"); }
     const lit = q === desk && (!beat || t > 0.42);
