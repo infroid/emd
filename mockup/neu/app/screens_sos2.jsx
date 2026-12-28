@@ -3,7 +3,7 @@
 const { useState, useRef, useEffect } = React;
 
 // ── Past requests ─────────────────────────────────────────────────────
-// Every entry is either a sample (sim) or was made with the simulator of the SOS screen. The heading above
+// Every entry is either a sample (sim) or was tried here: an SOS, or a test alert. The heading above
 // the list says which, and each row says it again to a screen reader.
 const INC_PIC = { 'SOS response': 'ambulance', 'Test alert': 'bell', 'Location share': 'pin' }, incPic = (inc) => INC_PIC[inc.kind] || 'sos';
 const incWords = (s) => String(s).replace(/ [·—] /g, ', ');   // the sample data joins facts with dots and dashes
@@ -12,9 +12,9 @@ const incFine = (inc) => ['Resolved', 'Ended', 'Simulated'].includes(inc.status)
 function runTestAlert() {
   const now = window.DB.now(), t = now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toUpperCase();
   window.DB.INCIDENTS.unshift({
-    id: `inc-test-${now.getTime()}`, sim: true, kind: 'Test alert', icon: 'broadcast-pin', tone: 'green', status: 'Simulated',
+    id: `inc-test-${now.getTime()}`, kind: 'Test alert', icon: 'broadcast-pin', tone: 'green', status: 'Simulated',
     when: incNow(), responder: 'Nobody, this was a simulation',
-    outcome: 'A test in this demo. Nobody was told and nothing was sent.',
+    outcome: 'Nothing was sent.',
     timeline: [[t, 'Test started in this demo'], [t, 'No message or call was sent']], shared: [],
   });
 }
@@ -33,16 +33,16 @@ function ScreenIncidents({ nav }) {
         {mine.length > 0 && <><SectionLabel>Tried in this demo</SectionLabel>{list(mine, 'Tried in this demo')}</>}
         <SectionLabel>Samples</SectionLabel>
         {list(samples, 'Sample')}
-        <p className="center small muted gap-t">Nobody was told, no record was opened.</p>
+        <p className="center small muted gap-t">These are made-up samples.<br />None of this happened.</p>
       </div>
       <Foot note="Nobody is told"><MButton variant="secondary" block onClick={() => { runTestAlert(); nav.toast('Test saved. Nobody was told', 'broadcast-pin'); }}>Run a test alert</MButton></Foot>
     </>
   );
 }
 
-// what happened, as a sign on the line of a request
-const INC_STEP = [[/connection dropped|was offline/i, 'wifi-off'], [/online/i, 'wifi'], [/cancelled|no message|ended|closed/i, 'x-lg'], [/ambulance/i, 'ambulance'], [/admitted/i, 'hospital'], [/resolved/i, 'house'], [/glass/i, 'unlock'], [/acknowledged/i, 'check-lg'], [/answered/i, 'headset'], [/contacts|assigned/i, 'people'], [/location/i, 'geo-alt']];
-const incStep = (what) => (INC_STEP.find(([re]) => re.test(what)) || [, 'broadcast'])[1];
+// a step of a request in a few words. The whole sentence is in Details
+const INC_STEP = [[/glass/i, 'Records opened'], [/ambulance arrived/i, 'Ambulance arrived'], [/admitted/i, 'Admitted'], [/dropped/i, 'Connection lost'], [/cancelled/i, 'Cancelled by you'], [/answered/i, 'Service answered']];
+const incStep = (what) => (INC_STEP.find(([re]) => re.test(what)) || [, what.split(/ [·—] |, /)[0]])[1];
 const upFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function ScreenIncidentDetail({ nav, params }) {
@@ -56,15 +56,14 @@ function ScreenIncidentDetail({ nav, params }) {
         { icon: 'chat-left-dots', label: 'Report an issue', onClick: () => nav.push('supportChat', { topic: inc.kind }) },
       ]} />}
       <div className="scroll">
-        <Moment obj={incPic(inc)} title={incWords(what).replace(/ (\S+)$/, '\u00a0$1')}>
+        <Moment small obj={incPic(inc)} title={incWords(what).replace(/ (\S+)$/, '\u00a0$1')}>
           {more && <p>{upFirst(incWords(more))}</p>}
-          <p className="warn small">{inc.sim ? 'A simulated sample, not a real emergency.' : 'Tried in this demo. Nobody was reached.'}</p>
         </Moment>
+        <p className="center small warn">{inc.sim ? 'A simulated sample, not a real emergency.' : 'Tried in this demo. Nobody was reached.'}</p>
         <div className="gap" />
-        <Path label="What happened" items={inc.timeline.map(([when, step]) => ({ icon: incStep(step), t: `${incWords(step)}, ${when}`, s: when.replace(/ [AP]M$/i, '') }))} />
+        <Line items={inc.timeline.map(([when, step]) => ({ t: incStep(step), s: when }))} />
         <MDisclosure label="Details">
-          <Line items={inc.timeline.map(([when, step]) => ({ t: incWords(step), s: when }))} />
-          <KV rows={[['Status', inc.status], ['Who', incWords(inc.responder)], ['Shared', inc.shared.join(', ') || 'Nothing']]} />
+          <KV rows={[...inc.timeline.map(([when, step]) => incStep(step) !== step && [when, incWords(step)]), ['Status', inc.status], ['Who', incWords(inc.responder)], ['Shared', inc.shared.join(', ') || 'Nothing']]} />
           <p>{inc.sim ? 'A sample. ' : ''}No data was actually shared.</p>
         </MDisclosure>
       </div>
@@ -93,19 +92,18 @@ function ScreenAddContact({ nav, params = {} }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={old ? 'Change a contact' : 'Add a contact'} />
       <div className="scroll">
-        <div className="who"><Avatar large size={92} name={name.trim()} pic={name.trim() ? undefined : 'people'}>{initials}</Avatar></div>
+        {old && <div className="who"><Avatar large size={92} name={name.trim()}>{initials}</Avatar><div className="gap-s" /></div>}
         <div className="fields">
           <MField label="Name" placeholder="Aanya Patel" value={name} error={tried && badName ? 'Enter their name' : undefined} onChange={e => setName(e.target.value)} />
-          <MField label="Phone" placeholder="+91 XXXXX XXXXX" type="tel" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} error={(tried && badPhone) || undefined} help="They confirm by text" />
+          <MField label="Phone" placeholder="+91 XXXXX XXXXX" type="tel" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} error={(tried && badPhone) || undefined} />
         </div>
         <SectionLabel>They are your</SectionLabel>
         <Pills slide label="They are your" options={relations} value={rel} onChange={setRel} />
         <Slab><MRow title="Call them first" sub={primary && before && `Instead of ${before.name}`} end={<MSwitch label="Call them first" on={primary} onChange={setPrimary} />} /></Slab>
-        <SectionLabel>They get in an SOS</SectionLabel>
-        <Signs items={[{ obj: 'pin', t: 'Live location' }, { obj: 'heart', t: 'Your condition' }, { obj: 'mobile', t: 'SMS and alert' }]} />
-        <p className="center small muted gap-t">This demo sends nothing.</p>
+        <SectionLabel>In an SOS they get</SectionLabel>
+        <Signs items={[{ obj: 'pin', t: 'Your live location' }, { obj: 'mannequin', t: 'Your health condition' }, { obj: 'mobile', t: 'By SMS and app alert' }]} />
       </div>
-      <Foot><MButton block onClick={save}>Save contact</MButton>{old && CONTACTS.length > 1 && <MButton variant="quiet" red block onClick={() => setAsk(true)}>Remove</MButton>}</Foot>
+      <Foot note="They confirm by text. This demo sends nothing."><MButton block onClick={save}>Save contact</MButton>{old && CONTACTS.length > 1 && <MButton variant="quiet" red block onClick={() => setAsk(true)}>Remove</MButton>}</Foot>
       {ask && <ConfirmSheet title={`Remove ${old.name}?`} sub="They are no longer told when you send an SOS." confirmLabel="Remove" onClose={() => setAsk(false)} onConfirm={remove} />}
     </>
   );
@@ -148,9 +146,9 @@ function ScreenEditMedical({ nav }) {
     <>
       <MHeader leading={<MBack onClick={() => (changed ? setLeaving(true) : nav.pop())} />} title="Edit Medical ID" />
       <div className="scroll">
-        <Dial size={184} label={`Blood group ${f.blood}`}><Obj name="blood" size={36} /><span className="n">{f.blood}</span></Dial>
-        <p className="center warn gap-t">Responders rely on this in every SOS.</p>
-        <div className="gap" />
+        <Dial size={176} label={`Blood group ${f.blood}`}><Obj name="blood" size={36} /><span className="n">{f.blood}</span></Dial>
+        <p className="center warn gap-t">Shared in every SOS and emergency access. Keep it exact.</p>
+        <div className="gap-s" />
         <Pills label="Blood group" options={BLOODS} value={f.blood} onChange={set('blood')} />
         {Object.keys(MED_LISTS).map(k => <MedList key={k} title={MED_LISTS[k][0]} items={f[k]} onChange={set(k)} onAdd={() => setAdding(k)} />)}
         <div className="gap-l" />

@@ -29,9 +29,9 @@ function ScreenHelpCenter({ nav }) {
           <Keys big cols={2} items={FAQS.map((g, i) => ({ obj: (HELP_KEYS[i] || ['info'])[0], label: (HELP_KEYS[i] || [0, topicName(g)])[1], aria: topicName(g), onClick: () => setTopic(g) }))} />
           <SectionLabel>Reach us</SectionLabel>
           <Keys cols={3} items={[
-            { obj: 'phone', label: 'Ask for a call', aria: 'Ask for a call, on the number in your account', onClick: () => (window.NetSim.offline ? nav.toast('You are offline. No call was asked for', 'cloud-slash') : nav.toast('We will call you shortly', 'telephone')) },
-            { obj: 'headset', label: 'ABDM helpline', s: '14477, free', aria: 'ABDM helpline, 14477, free, for ABHA and KYC problems', onClick: () => nav.toast('Calling the ABDM helpline, 14477', 'telephone') },
-            { obj: 'letter', label: 'Complaint', s: '15 days', aria: 'Complaint to the Grievance Officer, answered within 15 days', onClick: () => nav.push('grievance') },
+            { obj: 'phone', label: 'Ask for a call', aria: 'Ask for a call, on the number in your account', onClick: () => (window.NetSim.offline ? nav.toast('You are offline. No call was asked for', 'cloud-slash') : nav.toast('Demo only. This would ask for a call', 'telephone')) },
+            { obj: 'headset', label: 'ABDM helpline', s: '14477, free', aria: 'ABDM helpline, 14477, free, for ABHA and KYC problems', onClick: () => nav.toast('Demo only. This would call 14477', 'telephone') },
+            { obj: 'letter', label: 'Make a complaint', aria: 'Make a complaint to the Grievance Officer, answer within 15 days', onClick: () => nav.push('grievance') },
           ]} />
         </>}
       </div>
@@ -54,8 +54,8 @@ const CANNED = {
 };
 
 function ScreenSupportChat({ nav, params }) {
-  const topic = params && params.topic;
-  const [msgs, setMsgs] = useState(() => [{ t: `Hi ${window.DB.USER.first}. ${topic ? `Is this about “${topic}”? How can I help?` : 'How can I help today?'}` }]);
+  const topic = params && params.topic, complaint = topic === 'Complaint';
+  const [msgs, setMsgs] = useState(() => [{ t: `Hi ${window.DB.USER.first}. ${complaint ? 'Write your complaint here. It goes to the Grievance Officer.' : topic ? `Is this about “${topic}”? How can I help?` : 'How can I help today?'}` }]);
   const [chips, setChips] = useState(!topic), [draft, setDraft] = useState('');
   const scRef = useRef(null), box = useRef(null);
   useEffect(() => { if (scRef.current) scRef.current.scrollTop = scRef.current.scrollHeight; }, [msgs]);
@@ -71,7 +71,7 @@ function ScreenSupportChat({ nav, params }) {
   const send = () => {
     if (!draft.trim()) return;
     if (window.NetSim.offline) { nav.toast('You are offline. Nothing was sent', 'cloud-slash'); return; }
-    say(draft.trim(), 'Got it. I have passed this to the care team. You will hear back here within a few minutes. Anything else?', 900);
+    say(draft.trim(), complaint ? 'Got it. The Grievance Officer confirms it within 24 hours and answers within 15 days.' : 'Got it. I have passed this to the care team. You will hear back here within a few minutes. Anything else?', 900);
     setDraft('');
     if (box.current) box.current.focus();
   };
@@ -183,7 +183,7 @@ function ScreenFamilyMember({ nav }) {
       </div>
       <Foot>
         <MButton block onClick={() => nav.push('sharedRecords')}>View {s.first}’s records</MButton>
-        <MButton variant="quiet" block onClick={() => nav.tab('profile')}>Back to my profile</MButton>
+        <MButton variant="quiet" block onClick={() => nav.tab('profile')}>Back to your profile</MButton>
       </Foot>
     </>
   );
@@ -202,7 +202,7 @@ function ScreenSharedRecords({ nav }) {
         <div className="gap" />
         <MDisclosure><p>A copy from {s.first}. It holds only her {s.scope.toLowerCase()}.</p><KV rows={s.records.map(([, t, place, day]) => [t, `${place}, ${day}`])} /></MDisclosure>
       </div>
-      <Foot><MButton variant="secondary" block onClick={() => nav.tab('profile')}>Back to my profile</MButton></Foot>
+      <Foot><MButton variant="secondary" block onClick={() => nav.tab('profile')}>Back to your profile</MButton></Foot>
     </>
   );
 }
@@ -240,13 +240,14 @@ const claimDone = (c) => (c.tone === 'green' ? c.steps.length : c.steps.length -
 const claimPic = (c) => (/consult/i.test(c.title) ? 'stethoscope' : window.DB.faceOf(c.org) || 'hospital');
 const STEP_ICONS = [[/asked/i, 'question-lg'], [/upload/i, 'upload'], [/payout|settled/i, 'cash-coin'], [/verified|approved/i, 'check-lg'], [/./, 'send']];
 
+const claimUpload = (nav, c) => nav.push('upload', { claim: `${c.amount} ${claimName(c).toLowerCase()}` });
 const claimAsks = (c) => plain(c.steps[c.steps.length - (claimNeedsYou(c) ? 2 : 1)][0]);   // what the insurer asked for, or where it stands
 
 function ClaimSheet({ c, nav, onClose }) {
   const mine = claimNeedsYou(c), done = claimDone(c), state = (i) => (i < done ? 'done' : 'on');
   return (
     <BottomSheet title={claimName(c)} sub={`${c.org}, ${c.amount}`} onClose={onClose}
-      foot={mine ? <MButton block onClick={() => { onClose(); nav.push('upload'); }}>Upload the document</MButton> : <MButton variant="secondary" block onClick={onClose}>Close</MButton>}>
+      foot={mine ? <MButton block onClick={() => { onClose(); claimUpload(nav, c); }}>Upload the prescription</MButton> : <MButton variant="secondary" block onClick={onClose}>Close</MButton>}>
       <Path label="Where it stands" items={c.steps.map(([t, s], i) => ({ icon: STEP_ICONS.find(([re]) => re.test(t))[1], t: plain(t), s, state: state(i) }))} />
       <div className="gap" />
       <p className={`center strong ${mine ? 'warn' : ''}`}>{claimAsks(c)}</p>
@@ -265,13 +266,13 @@ function ScreenClaims({ nav }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Claims" sub={`₹${total.toLocaleString('en-IN')} this year`} trailing={mine.length > 0 && <MIconBtn icon="plus-lg" ariaLabel="Start a claim" onClick={() => setStart(true)} />} />
       <div className="scroll">
         {hero ? <Dial size={220} parts={hero.steps.map((_, i) => (i < claimDone(hero) ? 'done' : 'watch'))} onClick={() => setOpen(hero)} label={`${claimName(hero)}, ${hero.amount}, ${hero.org}. ${hero.status}`}>
-          <Obj name={claimPic(hero)} size={56} /><span className="t">{claimName(hero)}</span><span className="s">{hero.amount}</span><span className="s warn">{hero.status}</span>
+          <Obj name={claimPic(hero)} size={56} /><span className="t">{claimName(hero)}</span><span className="s">{hero.amount}</span>
         </Dial> : <Moment small obj="receipt" title="Nothing needed from you" />}
         {hero && <p className="center strong gap-t">{claimAsks(hero)}</p>}
         <div className="gap-l" />
-        <Slab>{rest.map(c => <MRow key={c.id} lead={<Dial mini size={60} value={claimDone(c)} max={c.steps.length} tone={claimNeedsYou(c) ? 'watch' : 'done'}><Obj name={claimPic(c)} /></Dial>} title={claimName(c)} sub={c.tone === 'green' ? c.amount : `${c.amount}, ${c.status.toLowerCase()}`} tone={claimNeedsYou(c) ? 'warn' : ''} ariaLabel={`${claimName(c)}, ${c.amount}. ${c.status}`} onClick={() => setOpen(c)} />)}</Slab>
+        <Slab>{rest.map(c => <MRow key={c.id} lead={<Dial mini size={60} value={claimDone(c)} max={c.steps.length} tone={claimNeedsYou(c) ? 'watch' : 'done'}><Obj name={claimPic(c)} /></Dial>} title={claimName(c)} sub={`${c.amount}, ${c.status.toLowerCase()}`} tone={claimNeedsYou(c) ? 'warn' : ''} ariaLabel={`${claimName(c)}, ${c.amount}. ${c.status}`} onClick={() => setOpen(c)} />)}</Slab>
       </div>
-      <Foot>{mine.length ? <MButton block onClick={() => nav.push('upload')}>Upload the document</MButton> : <MButton block onClick={() => setStart(true)}>Start a claim</MButton>}</Foot>
+      <Foot>{mine.length ? <MButton block onClick={() => claimUpload(nav, hero)}>Upload the prescription</MButton> : <MButton block onClick={() => setStart(true)}>Start a claim</MButton>}</Foot>
       {open && <ClaimSheet c={open} nav={nav} onClose={() => setOpen(null)} />}
       {start && (
         <BottomSheet title="Have you paid already?" sub="We fill in what your records hold" onClose={() => setStart(false)}>

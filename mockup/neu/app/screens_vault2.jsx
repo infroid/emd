@@ -17,15 +17,15 @@ function ScreenRecGroup({ nav, params }) {
     const [key, p] = to(cats[0]), Only = window.SCREENS[key].comp;
     return <Only nav={nav} params={p} />;
   }
-  const newest = cats.map(c => ({ cat: c.id, row: CAT_RECORDS[c.id][0] })).filter(x => vaIsDate(x.row[1].split(' · ').pop())).slice(0, 3);   // the last one of each kind, if it has a date
+  const day = (x) => new Date(shareSpan(x.cat, [x.row[1]]).to), newest = cats.flatMap(c => CAT_RECORDS[c.id].map(row => ({ cat: c.id, row }))).filter(x => recDate(x.row[1])).sort((a, b) => day(b) - day(a)).slice(0, 4);
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={g.short} sub={`${total} records`} />
       <div className="scroll">
         <Keys big items={cats.map(c => ({ obj: recObj(c.id), label: recShort(c.title), s: c.n, aria: `${recShort(c.title)}, ${c.n}. ${c.title}: ${c.sub}`, onClick: () => nav.push(...to(c)) }))} />
         {newest.length > 0 && <>
-          <SectionLabel>Newest of each</SectionLabel>
-          <Slab>{newest.map(({ cat, row }) => { const when = row[1].split(' · ').pop(); return <MRow key={cat} pic={recObj(cat)} title={vaPlain(row[0])} value={when} valueTone="small muted" ariaLabel={`${vaPlain(row[0])}, ${vaPlain(row[1])}`} onClick={() => nav.push(...(/^lab:/.test(row[4]) ? ['labDetail', { id: row[4].slice(4) }] : recordTo(cat, row)))} />; })}</Slab>
+          <SectionLabel>Newest</SectionLabel>
+          <Slab>{newest.map(({ cat, row }) => <MRow key={cat + row[0]} lead={<RecLeaf words={row[1]} />} title={vaPlain(row[0])} chev ariaLabel={`${vaPlain(row[0])}, ${vaPlain(row[1])}`} onClick={() => nav.push(...(/^lab:/.test(row[4]) ? ['labDetail', { id: row[4].slice(4) }] : recordTo(cat, row)))} />)}</Slab>
         </>}
         <div className="gap-m" />
         <StateLine icon={g.abha ? 'link-45deg' : 'phone'}>{g.abha ? 'Synced from ABHA' : 'Stored only in this app'}</StateLine>
@@ -80,8 +80,8 @@ function ScreenRecordDetail({ nav, params }) {
 
 // ── What happened lately ──────────────────────────────────────────────
 // the whole sentence is the spoken name. The picture says what kind of thing it was, so the name on the page is its first words
-const vaEvent = (s) => vaPlain(s).replace(" & OCR'd", ' and read').replace('encrypted & ', '').replace(/^Visit on (\w{3}) (.*) confirmed$/, 'Visit, $2, $1, confirmed').replace(/^BP logged, (.*)$/, 'BP $1 logged');
-const vaShort = (s) => vaEvent(s).replace(/ added and read$| requested$| logged$| fetched$| alert, resolved$|, \w{3}, confirmed$|^Records (?=shared)|^Vault /g, '').replace(/^[a-z]/, (x) => x.toUpperCase());
+const vaEvent = (s) => vaPlain(s).replace(" & OCR'd", ' and read').replace('encrypted & ', '').replace('Vault', 'Records').replace(/^BP logged, (.*)$/, 'BP $1 logged');
+const vaShort = (s) => vaEvent(s).replace(/ added and read$| requested$| logged$| fetched$| alert, resolved$|^Records (?=shared)/g, '').replace(/ on \w{3} (?=\d)/, ' on ').replace(/^[a-z]/, (x) => x.toUpperCase());
 function ScreenActivity({ nav }) {
   const { ACTIVITY } = window.DB, groups = { Today: [], Yesterday: [], Earlier: [] };
   ACTIVITY.forEach(a => { const [day, time] = a.when.split(' · '); (groups[day] || groups.Earlier).push({ ...a, at: groups[day] ? time : day }); });
@@ -102,7 +102,7 @@ function ScreenActivity({ nav }) {
 }
 
 // ── Who saw what ──────────────────────────────────────────────────────
-const VA_SEEN = [[/panel|test/, 'lab'], [/consult/, 'stethoscope'], [/prescription/, 'pillbottle'], [/discharge/, 'bed'], [/./, 'records']];
+const VA_SEEN = [[/panel|test/, 'lab'], [/consult|visit/, 'stethoscope'], [/prescription/, 'pillbottle'], [/discharge/, 'bed'], [/./, 'records']];
 const vaUrgent = (e) => e.via === 'Break the Glass';
 const vaSaw = (e) => { const what = e.what.replace('Viewed ', '').replace(' + ', ' and '); return what[0].toUpperCase() + what.slice(1); };
 function ScreenAccessLog({ nav }) {
@@ -118,19 +118,19 @@ function ScreenAccessLog({ nav }) {
         {days.map(([d, views]) => (
           <React.Fragment key={d}>
             <SectionLabel>{d}</SectionLabel>
-            <Slab>{views.map(v => <MRow key={v[0].who} lead={<Avatar name={v[0].who}>{v[0].initials}</Avatar>} title={v[0].who} sub={saw(v)} tone={vaUrgent(v[0]) ? 'warn' : ''} end={<span className="pair">{things(v).map(o => <Obj key={o} name={o} size={32} />)}</span>} chev onClick={() => setOpen(v)} />)}</Slab>
+            <Slab>{views.map(v => <MRow key={v[0].who} lead={<Avatar name={v[0].who}>{v[0].initials}</Avatar>} title={v[0].who} sub={saw(v)} tone={vaUrgent(v[0]) ? 'warn' : ''} end={things(v).length < 2 && <span className="pair"><Obj name={things(v)[0]} size={32} /></span>} chev onClick={() => setOpen(v)} />)}</Slab>
           </React.Fragment>
         ))}
-        <p className="small muted gap-t">Tap an entry to report it.</p>
+        <p className="small muted gap-t">Someone you don’t know? Tap to report.</p>
       </div>
       <Foot><MButton variant="secondary" block onClick={() => nav.push('abhaConsent')}>Manage consents</MButton></Foot>
       {open && (
-        <BottomSheet title={day(open[0])} onClose={() => setOpen(null)}
+        <BottomSheet title={open[0].who} sub={`${day(open[0])}, ${vaPlain(open[0].org)}`} onClose={() => setOpen(null)}
           foot={<MButton variant="secondary" red block icon="flag" onClick={report}>Report this</MButton>}>
-          <Who name={open[0].who} initials={open[0].initials} sub={vaPlain(open[0].org)} />
+          <div className="who"><Avatar large name={open[0].who}>{open[0].initials}</Avatar></div>
           <div className="gap-m" />
           <KV rows={[...open.map(e => [time(e), vaSaw(e)]), ['Allowed by', vaUrgent(open[0]) ? 'Emergency access' : open[0].via, vaUrgent(open[0]) && 'warn']]} />
-          <p className="small muted gap-t">{vaUrgent(open[0]) && 'Also called Break the Glass. '}Not someone you know? Report it, we look into it with the facility.</p>
+          <p className="small muted gap-t">{vaUrgent(open[0]) && 'Also called Break the Glass. '}{open[0].who === 'You' ? 'Was this not you?' : 'Don’t know them?'} Report it, we look into it.</p>
         </BottomSheet>
       )}
     </>

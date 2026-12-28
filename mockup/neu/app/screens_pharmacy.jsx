@@ -37,18 +37,18 @@ function ScreenPharmacy({ nav }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Pharmacy" trailing={<MIconBtn icon="clock-history" ariaLabel="Your orders" onClick={() => nav.push('orders')} />} />
       <div className="scroll">
-        {first ? <Dial size={220} value={first.left} max={first.qty} tone={first.left === 0 ? 'late' : supplyLow(first) ? 'watch' : 'done'} label={`${first.name} runs out first, ${supplyWords(first)}`}>
-          <Obj name={medPic(first)} size={64} /><span className="t">{first.name}</span>
+        {first ? <Dial size={200} value={first.left} max={first.qty} tone={first.left === 0 ? 'late' : supplyLow(first) ? 'watch' : 'done'} label={`${first.name} runs out first, ${supplyWords(first)}`}>
+          <Obj name={medPic(first)} size={52} /><span className="t">{first.name}</span>
           <span className={`s ${first.left === 0 ? 'bad' : supplyLow(first) ? 'warn' : ''}`}>{leftShort(first)}</span>
         </Dial> : <StateEmpty obj="pillbottle" title="No medicines yet" actionLabel="Add a medicine" onAction={() => nav.push('rxNew')} />}
         {meds.length > 1 && <><SectionLabel action="All" onAction={() => nav.push('rx')}>Next to run out</SectionLabel><Rings items={meds.slice(1, 4).map(ring)} /></>}
-        {live && <><div className="gap-l" /><Slab><MRow pic={live.stage >= 3 ? 'scooter' : 'bag'} title={orderState(live)} sub={etaWords(live)} onClick={() => nav.push('orderTrack', { id: live.id })} /></Slab></>}
         <div className="gap-l" />
-        <Keys big items={[
-          { obj: 'camera', label: 'Upload', aria: 'Upload a prescription', onClick: () => nav.push('upload') },
-          { obj: 'pillbottle', label: 'Search', aria: 'Search all medicines', onClick: () => nav.push('search', { scope: 'med' }) },
-          { obj: 'shop', label: 'Near you', aria: 'Pharmacies near you', onClick: () => setNear(true) },
+        <Keys cols={3} items={[
+          { obj: 'camera', label: 'Prescription', aria: 'Prescription, upload it', onClick: () => nav.push('upload') },
+          { obj: 'pillbottle', label: 'Medicines', aria: 'Medicines, search all', onClick: () => nav.push('search', { scope: 'med' }) },
+          { obj: 'shop', label: 'Near you', aria: 'Near you, pharmacies', onClick: () => setNear(true) },
         ]} />
+        {live && <><div className="gap-l" /><Slab><MRow pic={live.stage >= 3 ? 'scooter' : 'bag'} title={orderState(live)} sub={etaWords(live)} onClick={() => nav.push('orderTrack', { id: live.id })} /></Slab></>}
         <div className="gap" />
         <MDisclosure label="Checked by a pharmacist"><p>Your prescriptions go with the order. A registered pharmacist checks them before dispatch. Sold by licensed pharmacies.</p></MDisclosure>
       </div>
@@ -88,7 +88,7 @@ let cartDraft = null;
 
 function ScreenRefillCart({ nav, params = {} }) {
   const { RX } = window.DB, active = RX.filter(r => r.active), due = active.filter(r => (supplyLow(r) && !onWay(r.id)) || params.add === r.id).map(r => r.id);
-  // What is due (or was added on purpose) is listed and ticked. Everything else waits behind "Add another medicine"
+  // What is due (or was added on purpose) is listed and ticked. Everything else waits behind "Order more medicines"
   const kept = cartDraft && cartDraft.of === params ? cartDraft : {};
   const [listed, setListed] = useState(kept.listed || (due.length ? due : active.map(r => r.id))), [picked, setPicked] = useState(kept.picked || due);
   const [gens, setGens] = useState(kept.gens || (params.generic && genFor(params.add) && switchAllowed(params.add) ? [params.add] : []));
@@ -98,7 +98,7 @@ function ScreenRefillCart({ nav, params = {} }) {
   const total = sumFor(chosen.map(r => r.id), gens), withGen = shown.filter(r => genFor(r.id)), needRx = chosen.filter(r => rxOnly(r.id));
   const row = (r) => {
     const g = swapped(r.id, gens), pack = r.qty ? `pack\u00a0of\u00a0${r.qty}` : 'one\u00a0pack', price = rupees(effPriceFor(r.id, gens)), sub = g ? `For ${r.name}, ${pack}` : `${r.dose.replace(/ /g, '\u00a0')}, ${pack}`, name = g ? g.name : r.name;
-    return <MRow key={r.id} pic={medPic(r)} title={name} sub={sub} value={price} picked={picked.includes(r.id)} square onClick={() => toggle(r.id)} ariaLabel={`${name} ${sub} ${price}, ${supplyWords(r)}${rxOnly(r.id) ? ', needs a prescription' : ''}`} />;
+    return <MRow key={r.id} pic={medPic(r)} title={name} sub={<>{sub}<br /><span className={supplyLow(r) ? 'warn' : ''}>{supplyWords(r)}</span></>} value={price} picked={picked.includes(r.id)} square onClick={() => toggle(r.id)} ariaLabel={`${name} ${sub} ${price}, ${supplyWords(r)}${rxOnly(r.id) ? ', needs a prescription' : ''}`} />;
   };
   const closeAdd = () => { setListed(l => [...new Set([...l, ...picked])]); setSheet(null); };
   const next = () => { cartDraft = { of: params, listed, picked, gens }; nav.push('pharmacyPick', { items: chosen.map(r => r.id), gens, pharmacy: params.pharmacy }); };
@@ -113,13 +113,13 @@ function ScreenRefillCart({ nav, params = {} }) {
         <Signs items={[needRx.length > 0 && { obj: 'report', t: 'Prescription goes along' }, { obj: 'box', t: 'One pack each' }, { obj: 'shield', t: 'Pharmacist checks' }]} />
         <div className="gap-l" />
         {(rest.length > 0 || withGen.length > 0) && <Slab>
-          {rest.length > 0 && <MRow icon="plus-lg" title="Add a medicine" onClick={() => setSheet('add')} />}
+          {rest.length > 0 && <MRow icon="plus-lg" title="Order more medicines" onClick={() => setSheet('add')} />}
           {withGen.length > 0 && <MRow icon="tag" title="Cheaper generics" onClick={() => setSheet('generics')} />}
         </Slab>}
         {needRx.length > 0 && <MDisclosure label="Which need a prescription"><p>{andList(needRx.map(r => r.name))}. The one on file goes with the order.</p></MDisclosure>}
       </div>
       <Foot><MButton block disabled={!chosen.length} onClick={next}>{chosen.length ? `Choose a pharmacy, ${rupees(total)}` : 'Pick a medicine first'}</MButton></Foot>
-      {sheet === 'add' && <BottomSheet title="Not due yet" onClose={closeAdd} foot={<MButton block onClick={closeAdd}>Done</MButton>}>{rest.map(row)}</BottomSheet>}
+      {sheet === 'add' && <BottomSheet title="Order more medicines" sub="Not due yet" onClose={closeAdd} foot={<MButton block onClick={closeAdd}>Done</MButton>}>{rest.map(row)}</BottomSheet>}
       {sheet === 'generics' && <GenericSheet meds={withGen} gens={gens} onReview={setReview} onRevert={(id) => setGens(x => x.filter(y => y !== id))} onClose={() => setSheet(null)} />}
       {review && <MedConfirmSheet nav={nav} rx={review} kind="substitution" onClose={() => setReview(null)} onConfirm={() => setGens(x => [...new Set([...x, review.id])])}
         extras={[['Pack', null, packOf(review)], ['Price', null, `${rupees(g.price)}, not ${rupees(priceFor(review.id))}`]]} />}
@@ -342,8 +342,6 @@ function ScreenOrderTrack({ nav, params = {} }) {
           {clock ? <Big label={delivered ? eta.slice(0, clock.index).replace(/^Delivered |[, ]+$/g, '') : 'Estimated time'} value={clock[1]} unit={clock[2]} /> : <h2 className="say">{eta.replace(/, to .*$/, '')}</h2>}
           {!delivered && !clock && <p className="small muted gap-t">This is an estimate</p>}
         </div>
-        <div className="gap-l" />
-        <OrderPath o={o} />
         <div className="gap-l" />
         <Slab>
           {isRiding(o) && <MRow lead={<Avatar name={o.partner} />} title={o.partner} sub={o.vehicle.replace(/^.* · /, '')} end={<MIconBtn icon="telephone" ariaLabel={`Call ${o.partner}`} onClick={() => nav.toast(`Calling ${o.partner.split(' ')[0]}`, 'telephone')} />} />}

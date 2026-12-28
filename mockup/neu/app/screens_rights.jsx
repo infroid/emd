@@ -59,12 +59,12 @@ const NOTICE_LONG = [
   ['lock', 'Security logs', 'सुरक्षा लॉग', '1 year', '1 वर्ष'],
 ];
 const NOTICE_PARTS = {
-  what: ['records', 'What we take', 'क्या लेते हैं', 'What we collect, and why', 'हम क्या लेते हैं, और क्यों'],
-  who: ['people', 'Who gets it', 'किसे मिलता है', 'Who receives it', 'यह किसे मिलता है'],
-  long: ['clock', 'How long', 'कब तक', 'How long we keep it', 'हम इसे कब तक रखते हैं'],
+  what: ['records', 'What we collect', 'हम क्या लेते हैं'],
+  who: ['people', 'Who receives\u00a0it', 'यह किसे मिलता है'],
+  long: ['clock', 'How long we keep it', 'हम इसे कब तक रखते हैं'],
 };
 function NoticeSheet({ part, tr, onClose }) {
-  const [at, setAt] = useRtState(1), [, en, hi, why, whyHi, items, itemsHi] = NOTICE_ROWS[at], [, , , title, titleHi] = NOTICE_PARTS[part];
+  const [at, setAt] = useRtState(1), [, en, hi, why, whyHi, items, itemsHi] = NOTICE_ROWS[at], [, title, titleHi] = NOTICE_PARTS[part];
   return (
     <BottomSheet title={tr(title, titleHi)} onClose={onClose} foot={<MButton variant="quiet" block onClick={onClose}>{tr('Close', 'बंद करें')}</MButton>}>
       {part === 'what' && <>
@@ -79,12 +79,12 @@ function NoticeSheet({ part, tr, onClose }) {
 }
 function NoticePrivacy({ nav, tr, onOpen }) {
   const guest = ['splash', 'confirm', 'abhaCreate'].some((k) => nav.stackKeys().includes(k));   // not signed in yet
-  const complain = { obj: 'letter', label: tr('Complain', 'शिकायत करें'), onClick: () => nav.push('grievance') };
+  const complain = { obj: 'letter', label: tr('Make a complaint', 'शिकायत करें'), onClick: () => nav.push('grievance') };
   return (
     <>
       <Moment small obj="shield" title={tr('Never sold. No ads.', 'कभी बेचा नहीं जाता। कोई विज्ञापन नहीं।')} />
       <div className="gap-l" />
-      <Keys big items={Object.entries(NOTICE_PARTS).map(([key, [obj, en, hi, title, titleHi]]) => ({ obj, label: tr(en, hi), aria: `${tr(en, hi)}: ${tr(title, titleHi)}`, onClick: () => onOpen(key) }))} />
+      <Keys big items={Object.entries(NOTICE_PARTS).map(([key, [obj, en, hi]]) => ({ obj, label: tr(en, hi), onClick: () => onOpen(key) }))} />
       <SectionLabel>{tr('Your choices', 'आपके विकल्प')}</SectionLabel>
       {guest ? <Slab><MRow pic="letter" title={complain.label} onClick={complain.onClick} /></Slab> : <Slab>
         <MRow pic="scales" title={tr('Your data rights', 'आपके डेटा अधिकार')} onClick={() => nav.push('dataRights')} />
@@ -95,9 +95,10 @@ function NoticePrivacy({ nav, tr, onOpen }) {
     </>
   );
 }
+// the last one, true: a limit that has to be read, so it is not folded away
 const TERMS = [
-  ['stethoscope', 'Doctors are independent', 'डॉक्टर स्वतंत्र हैं', 'They are registered practitioners. An online visit can’t replace a physical exam.', 'वे पंजीकृत चिकित्सक हैं। ऑनलाइन परामर्श शारीरिक जाँच का विकल्प नहीं।'],
-  ['shop', 'Sold by licensed pharmacies', 'लाइसेंसधारी फ़ार्मेसी से बिक्री', 'Licensed pharmacies sell the medicines. Rx items need a prescription.', 'दवाएँ लाइसेंसधारी फ़ार्मेसी बेचती हैं। Rx दवाओं के लिए पर्चा ज़रूरी।'],
+  ['stethoscope', 'Doctors are independent', 'डॉक्टर स्वतंत्र हैं', 'Registered. An online visit can’t replace a physical exam.', 'पंजीकृत चिकित्सक। ऑनलाइन परामर्श शारीरिक जाँच का विकल्प नहीं।', true],
+  ['shop', 'Sold by licensed pharmacies', 'लाइसेंसधारी फ़ार्मेसी से बिक्री', 'Rx needs a prescription.', 'Rx दवाओं के लिए पर्चा ज़रूरी।', true],
   ['heartmonitor', 'Scores are not a diagnosis', 'स्कोर निदान नहीं हैं', 'They are wellness insights.', 'वे वेलनेस संकेत हैं।'],
   ['receipt', 'Fees show before you pay', 'शुल्क भुगतान से पहले दिखता है', 'Fees and refunds are both shown before you pay.', 'शुल्क और रिफ़ंड दोनों भुगतान से पहले दिखते हैं।'],
   ['people', '18 or older', '18 या अधिक', 'A parent or guardian manages a child’s account.', 'बच्चे का खाता माता-पिता या अभिभावक संभालते हैं।'],
@@ -107,7 +108,7 @@ function NoticeTerms({ tr }) {
     <>
       <Moment small obj="phone" title={tr('In an emergency, call 112', 'आपात स्थिति में 112 पर कॉल करें')}><p>{tr('This is not an emergency service.', 'यह आपातकालीन सेवा नहीं है।')}</p></Moment>
       <div className="gap-l" />
-      <Slab>{TERMS.map(([pic, t, tHi, more, moreHi]) => <NoticeFold key={t} pic={pic} title={tr(t, tHi)}><p className="small">{tr(more, moreHi)}</p></NoticeFold>)}</Slab>
+      <Slab>{TERMS.map(([pic, t, tHi, more, moreHi, shown]) => shown ? <MRow key={t} pic={pic} title={tr(t, tHi)} sub={tr(more, moreHi)} /> : <NoticeFold key={t} pic={pic} title={tr(t, tHi)}><p className="small">{tr(more, moreHi)}</p></NoticeFold>)}</Slab>
     </>
   );
 }
@@ -143,19 +144,19 @@ function DeleteAccountSheet({ nav, onClose }) {
   const erase = () => { if (window.NetSim.offline) { nav.toast('You are offline. Nothing was deleted', 'cloud-slash'); return; } A.consents.forEach((c) => A.revoke(c.id)); A.setLinked(false); window.DB.RIGHTS = null; onClose(); nav.reset('splash'); nav.toast(`Account closed. Erased on ${rtDue(14)}, ref ${rtRef('ER')}`); };
   return (
     <BottomSheet title="Delete your account?" sub="Records, medicines, contacts and settings go. It can’t be undone." onClose={onClose} foot={<div className="stack s">
-      <MButton variant="danger" block disabled={!ok} onClick={erase}>Delete my account</MButton>
+      <MButton variant="danger" block disabled={!ok} onClick={erase}>{ok ? 'Delete my account' : 'Tick the box first'}</MButton>
       <MButton variant="quiet" block onClick={onClose}>Keep my account</MButton>
     </div>}>
       <div className="stack">
         <Signs items={[{ obj: 'clock', t: 'Erased after 14 days' }, { obj: 'scales', t: 'Law keeps some records' }, { obj: 'abha', t: 'Your ABHA stays' }]} />
+        <MCheck on={ok} onChange={setOk} label="I understand this can’t be undone" />
+        <MButton variant="secondary" block icon="download" onClick={() => nav.toast('Preparing your data as PDF and FHIR R4', 'download')}>Download my data first</MButton>
         <MDisclosure label="What this means"><Points items={[
           ['clock', 'It closes now and is erased after 14 days. Sign in before then to cancel.'],
           ['archive', 'Kept by law, locked and unused: consultations 3 years, invoices, logs 1 year.'],
           ['link-45deg', 'Your ABHA stays with the NHA. We only unlink it.'],
           ['share', 'All shares, consents and use of your health data end.'],
         ]} /></MDisclosure>
-        <MButton variant="secondary" block icon="download" onClick={() => nav.toast('Preparing your data as PDF and FHIR R4', 'download')}>Download my data first</MButton>
-        <MCheck on={ok} onChange={setOk} label="I understand this can’t be undone" />
       </div>
     </BottomSheet>
   );
@@ -208,7 +209,7 @@ function ScreenDataRights({ nav, params }) {
         <div className="gap-l" />
         <Slab>
           <MRow pic="shield" title="Privacy notice" onClick={() => nav.push('privacyNotice')} />
-          <MRow pic="letter" title="Grievance Officer" value="15 days" ariaLabel="Grievance Officer, answers within 15 days" onClick={() => nav.push('grievance')} />
+          <MRow pic="letter" title="Make a complaint" sub="Answer within 15 days" onClick={() => nav.push('grievance')} />
         </Slab>
       </div>
 
@@ -258,8 +259,8 @@ function ScreenGrievance({ nav }) {
         <p className="small muted center gap-t">The Grievance Officer also answers for data protection.</p>
       </div>
       <Foot><div className="btns">
-        <MButton onClick={() => nav.push('supportChat', { topic: 'Grievance' })}>Raise a grievance</MButton>
-        <MIconBtn icon="envelope" ariaLabel="Email the Grievance Officer" onClick={() => nav.toast('Your email app opens with the reference attached', 'envelope')} />
+        <MButton onClick={() => nav.push('supportChat', { topic: 'Complaint' })}>Write your complaint</MButton>
+        <MIconBtn icon="envelope" ariaLabel="Email the Grievance Officer" onClick={() => nav.toast('Demo only. This would open your email app', 'envelope')} />
       </div></Foot>
     </>
   );

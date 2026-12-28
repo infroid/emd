@@ -8,7 +8,7 @@ const DESIGN_RULES = [
   ['Privacy', 'shield', [
     { name: 'DPDP Act 2023', full: 'Digital Personal Data Protection Act', say: 'India',
       what: 'India’s data protection law.',
-      asks: ['A plain notice first', 'Withdrawing as easy as agreeing', 'Ways to see, correct and erase', 'Someone you name to act for you', 'Leaks told to you and the Board', 'A parent’s verified consent under 18'],
+      asks: ['A plain notice first', 'Withdrawing as easy as agreeing', 'Ways to see, correct and erase', 'Someone you name to act for you', 'Leaks told to you and the Data Protection Board', 'A parent’s verified consent under 18'],
       go: ['dataRights'], act: 'Use your data rights' },
     { name: 'GDPR', full: 'General Data Protection Regulation', say: 'European Union',
       what: 'It covers people in the EU.',
@@ -87,7 +87,7 @@ function ScreenCompliance({ nav }) {
   const [open, setOpen] = useRulesState(null), [at, setAt] = useRulesState(0), [topic, , rules] = DESIGN_RULES[at];
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Rules we design for" />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={'Laws and rules we design\u00a0for'} />
       <div className="scroll">
         <Moment small obj="scales" title="The list we work to, not a certificate" />
         <div className="gap-l" />

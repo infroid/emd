@@ -15,7 +15,7 @@ function buildSearchIndex() {
   const { CAT_RECORDS, REC_CATS, RX, SPECIALTIES, ORGANS, medObj } = window.DB, vital = (go) => window.DB.VITAL_OBJ[(go || '').slice(6)];
   const records = Object.entries(CAT_RECORDS).flatMap(([cat, rows]) => {
     const meta = REC_CATS.find(c => c.id === cat) || {};
-    return rows.map(r => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: `${meta.title} ${VITAL_FIND[(r[4] || '').slice(6)] || ''}`, pic: vital(r[4]) || recObj(cat, r[0]), say: /family|allergies|contacts/.test(cat), go: r[4], to: recordTo(cat, r) }));
+    return rows.map(r => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: `${meta.title} ${VITAL_FIND[(r[4] || '').slice(6)] || ''}`, pic: vital(r[4]) || recObj(cat, r[0]), say: /family|allergies|contacts|vitals/.test(cat), go: r[4], to: recordTo(cat, r) }));
   });
   return [
     ...records,
@@ -52,7 +52,7 @@ function ScreenSearch({ nav, params }) {
   const text = (it) => ` ${it.label} ${it.sub || ''} ${it.find} `.toLowerCase();   // a whole word counts more than a part: bp is not bpm
   const rank = (it) => { const i = it.label.toLowerCase().indexOf(query); return i >= 0 ? Math.min(i, 1) : text(it).includes(` ${query} `) ? 2 : 3; };
   const hits = query ? index.filter(it => searchCovers(it, scope) && text(it).includes(query)).sort((a, b) => rank(a) - rank(b)) : [];
-  // a second line only when it tells two hits apart, says why this one is here, or must not be missed (say): whose illness, how bad an allergy, no longer taken
+  // a second line only when it tells two hits apart, says why this one is here, or must not be missed (say): whose illness, how bad an allergy, the last reading, no longer taken
   const line = (it) => (it.kind === 'doctor' || it.say || !it.label.toLowerCase().includes(query) || hits.some(h => h !== it && h.kind === it.kind && h.label === it.label) ? it.sub : undefined);
   const groups = SEARCH_KINDS.map(([kind, label]) => ({ kind, label, all: hits.filter(h => h.kind === kind) })).filter(g => g.all.length);
   const browse = (

@@ -4,9 +4,10 @@ const { useState, useEffect, useRef } = React;
 
 const supplyLow = (r) => r.left <= (r.refillAt ?? 1);
 const medPic = (r) => window.DB.medObj(r.type);   // the object that shows its form
-const supplyWords = (r) => (r.left === 0 ? 'None left' : `${r.left} ${r.left === 1 ? window.DB.supplyUnit(r.type).replace(/s$/, '') : window.DB.supplyUnit(r.type)} left`);
-const looseUnit = (r) => (/^(mL|g|drops)$/.test(window.DB.supplyUnit(r.type)) ? `${window.DB.supplyUnit(r.type)} ` : '');   // next to the picture, "18 left" can only be tablets
-const leftShort = (r) => (r.left === 0 ? 'None left' : `${r.left} ${looseUnit(r)}left`);
+const amountOf = (r, n) => { const u = window.DB.supplyUnit(r.type); return `${n} ${n === 1 ? u.replace(/(ch)es$|s$/, '$1') : u}`; };   // 1 patch, 18 tablets
+const supplyWords = (r) => (r.left === 0 ? 'None left' : `${amountOf(r, r.left)} left`);
+const amountShort = (r, n) => (/tablet|capsule|patch/.test(r.type) ? `${n}` : amountOf(r, n));   // next to the picture, 18 can only be tablets. A dose, mL, g or drop is named
+const leftShort = (r) => (r.left === 0 ? 'None left' : `${amountShort(r, r.left)} left`);
 
 function ScreenRx({ nav }) {
   const { RX, CAT_RECORDS } = window.DB, papers = CAT_RECORDS.rx.length, [past, setPast] = useState(false);
@@ -15,7 +16,7 @@ function ScreenRx({ nav }) {
   const weeks = active.map(twoWeeks).filter(Boolean), all = weeks.reduce((n, w) => n + w.perDay, 0);
   const week = Array.from({ length: 7 }, (_, i) => weeks.reduce((n, w) => n + w.days[7 + i] * w.perDay, 0) / all), share = (v) => `${Math.round(v * 100)}%`;
   const open = (r) => () => nav.push('rxDetail', { id: r.id });
-  const ring = (r) => ({ obj: medPic(r), label: r.name, s: supplyLow(r) ? leftShort(r) : r.dose, value: r.left, max: r.qty, tone: supplyLow(r) ? 'watch' : 'done', onClick: open(r), aria: `${r.name} ${r.dose}, ${r.freq.toLowerCase()}, ${supplyLow(r) ? `running low, ${leftShort(r)}` : supplyWords(r)}` });
+  const ring = (r) => ({ obj: medPic(r), label: r.name, s: supplyLow(r) ? leftShort(r) : r.dose.replace(/ (gel|patch)$/, ''), value: r.left, max: r.qty, tone: supplyLow(r) ? 'watch' : 'done', onClick: open(r), aria: `${r.name} ${r.dose}, ${r.freq.toLowerCase()}, ${supplyLow(r) ? `running low, ${leftShort(r)}` : supplyWords(r)}` });
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medicines" trailing={<MIconBtn icon="plus-lg" ariaLabel="Add a medicine" onClick={() => nav.push('rxNew')} />} />
@@ -23,13 +24,13 @@ function ScreenRx({ nav }) {
         <SectionLabel action="Past" onAction={() => setPast(true)}>Now</SectionLabel>
         <Rings items={shelf.map(ring)} />
         {all > 0 && <>
-          <SectionLabel>{share(week.reduce((a, b) => a + b, 0) / 7)} this week</SectionLabel>
+          <SectionLabel>7 days, {share(week.reduce((a, b) => a + b, 0) / 7)} taken</SectionLabel>
           <Beads values={week} labels={WEEK_OF} label={`Doses taken each day: ${week.map((v, i) => `${doseDay(7 + i)} ${share(v)}`).join(', ')}`} />
         </>}
       </div>
       <Foot>{low.length ? <div className="btns"><MButton onClick={() => nav.push('refillCart')}>{`Order ${low.length} ${low.length === 1 ? 'refill' : 'refills'}`}</MButton><MIconBtn icon="shop" ariaLabel="Pharmacy" onClick={() => nav.push('pharmacy')} /></div> : <MButton variant="secondary" block icon="shop" onClick={() => nav.push('pharmacy')}>Pharmacy</MButton>}</Foot>
       {past && <BottomSheet title="Past medicines" onClose={() => setPast(false)} foot={<MButton variant="quiet" block onClick={() => setPast(false)}>Close</MButton>}>
-        <Keys big items={[...done.map(r => ({ obj: medPic(r), label: r.name, aria: `${r.name} ${r.dose}, ${r.by}`, onClick: open(r) })),
+        <Keys big items={[...done.map(r => ({ obj: medPic(r), label: r.name, s: r.dose, aria: `${r.name} ${r.dose}, ${r.by}`, onClick: open(r) })),
           { obj: 'report', label: 'Papers', s: papers ? `${papers} saved` : 'None yet', aria: `Papers, ${papers ? `${papers} saved` : 'None yet'}. Prescription history`, onClick: () => nav.push('catDetail', { id: 'rx' }) }]} />
       </BottomSheet>}
     </>
@@ -109,7 +110,7 @@ function ScreenRxDetail({ nav, params }) {
   const [menu, setMenu] = useState(false), [sheet, setSheet] = useState(null), [draft, setDraft] = useState(supply);
   const low = supply <= refillAt, on = rem.filter(x => x.on);
   const setLeft = (n) => { r.left = n; setSupply(n); };
-  const logDose = ({ actual }) => { const n = window.DB.logDose(r, { at: actual }); setSupply(n); nav.toast(n ? `Dose saved, ${n} ${unit} left` : supply ? 'Dose saved. That was the last one' : 'Dose saved. Now correct your count'); };
+  const logDose = ({ actual }) => { const n = window.DB.logDose(r, { at: actual }); setSupply(n); nav.toast(n ? `Dose saved, ${amountOf(r, n)} left` : supply ? 'Dose saved. That was the last one' : 'Dose saved. Now correct your count'); };
   const edit = (which, value) => { setDraft(value); setSheet(which); };
   const order = () => (window.NetSim.offline ? nav.toast('You are offline. Nothing was ordered', 'cloud-slash') : nav.push('refillCart', { add: r.id }));
   const leave = (msg, icon) => { nav.pop(); nav.toast(msg, icon); };
@@ -127,7 +128,7 @@ function ScreenRxDetail({ nav, params }) {
       {menu && <MMenu items={menuItems} onClose={() => setMenu(false)} />}
       <div className="scroll">
         {r.active ? <Dial size={204} value={supply} max={total} tone={supply === 0 ? 'late' : low ? 'watch' : 'done'} label={`${supply} of ${total} ${unit} left${low && supply ? ', running low' : ''}`}>
-          <span className="spread"><Obj name={pic} size={44} /><span className="n">{supply}</span></span><span className="s">of {total} {looseUnit(r)}left</span>
+          <span className="spread"><Obj name={pic} size={44} /><span className="n">{supply}</span></span><span className="s">of {amountShort(r, total)} left</span>
         </Dial> : <Dial size={204} value={r.adherence} label={`Finished, ${r.adherence}% taken`}>
           <Obj name={pic} size={56} /><span className="t">{r.adherence}%</span><span className="s">taken</span>
         </Dial>}
@@ -139,7 +140,7 @@ function ScreenRxDetail({ nav, params }) {
         </> : r.active && <><div className="gap-l" /><h2 className="say center">{dose}, {r.freq.charAt(0).toLowerCase() + r.freq.slice(1)}</h2></>}
         {r.active && <><div className="gap-l" /><Rings items={[
           { obj: 'bell', label: 'Reminders', s: times.length > 2 ? `${times.length} on` : times.join(', ') || 'Off', value: on.length ? 1 : 0, max: 1, aria: `Reminders, ${times.length > 2 ? `${times.length} on: ` : ''}${times.join(', ') || 'Off'}`, onClick: () => setSheet('reminders') },
-          { obj: 'bag', label: 'Refill alert', s: `${refillAt} ${looseUnit(r)}left`, value: refillAt, max: total, aria: `Refill alert at ${refillAt} ${looseUnit(r)}left, counted in ${unit}`, onClick: () => edit('threshold', refillAt) },
+          { obj: 'bag', label: 'Refill alert', s: `At ${amountShort(r, refillAt)}`, value: refillAt && 1, max: 1, aria: `Refill alert, At ${amountOf(r, refillAt)}`, onClick: () => edit('threshold', refillAt) },
           two && { obj: 'calendar', label: 'Taken', s: `${two.taken} of ${two.total}`, value: two.taken, max: two.total, aria: `Taken, ${two.taken} of ${two.total} doses in the last 14 days`, onClick: () => setSheet('taken') },
         ]} /></>}
         <div className={r.active ? 'gap' : 'gap-l'} />
@@ -151,7 +152,7 @@ function ScreenRxDetail({ nav, params }) {
       {r.active && <Foot><div className="btns"><MButton variant={low ? 'secondary' : 'primary'} onClick={() => setSheet('dose')}>Log a dose</MButton><MButton variant={low ? 'primary' : 'secondary'} onClick={order}>Order refill</MButton></div></Foot>}
 
       {sheet === 'delete' && <ConfirmSheet title={`Delete ${r.name}?`} sub="Only stopping? Mark it as finished instead." confirmLabel="Delete" onClose={close} onConfirm={() => { RX.splice(RX.indexOf(r), 1); leave(`${r.name} deleted`, 'trash3'); }}>
-        <Signs items={[{ obj: pic, t: 'Count goes too' }, { obj: 'bell', t: 'Reminders go too' }]} /><div className="gap" />
+        <Signs items={[{ obj: pic, t: 'The count is deleted' }, { obj: 'bell', t: 'Reminders stop' }]} /><div className="gap" />
       </ConfirmSheet>}
       {sheet === 'dose' && <MedConfirmSheet nav={nav} rx={r} kind="dose" scheduledAt={r.freq} onConfirm={logDose} onClose={close} />}
       {sheet === 'substitution' && <MedConfirmSheet nav={nav} rx={r} kind="substitution" onConfirm={() => nav.push('refillCart', { add: r.id, generic: true })} onClose={close} />}
@@ -173,7 +174,7 @@ function ScreenRxDetail({ nav, params }) {
         </BottomSheet>
       )}
       {sheet === 'threshold' && (
-        <BottomSheet title="Tell me when this many are left" onClose={close} foot={<MButton block onClick={() => { r.refillAt = draft; setRefillAt(draft); close(); nav.toast(`Alert set at ${draft} ${unit}`, 'bell'); }}>Save</MButton>}>
+        <BottomSheet title="Tell me when this many are left" onClose={close} foot={<MButton block onClick={() => { r.refillAt = draft; setRefillAt(draft); close(); nav.toast(`Alert set at ${amountOf(r, draft)}`, 'bell'); }}>Save</MButton>}>
           <CountDial pic="bell" unit={unit} value={draft} total={total} max={total} onChange={setDraft} />
         </BottomSheet>
       )}
@@ -303,10 +304,10 @@ function ScreenRxNew({ nav }) {
           <div className="gap" />
           <Signs items={f.schedule === 'slots' ? TIMES_OF_DAY.filter(([, label]) => times.includes(label)).map(([, label, obj]) => ({ obj, t: fmtTime(REMINDERS.find(([l]) => l === label)[1]).replace(':00', '') }))
             : [{ obj: 'clock', t: f.schedule === 'prn' ? 'As needed' : everyWords }]} />
-          <div className="gap-l" />
+          <SectionLabel>{unit.replace(/^[a-z](?=[a-z])/, c => c.toUpperCase())}</SectionLabel>
           <Slab>
-            <MRow pic={pic} title="You have" sub={unit} end={<Stepper label={unit} value={f.qty} max={999} onChange={(qty) => set({ qty, refillAt: Math.min(f.refillAt, qty) })} />} />
-            <MRow pic="bell" title="Alert at" sub={unit} end={<Stepper label={`${unit} left`} value={f.refillAt} max={f.qty} onChange={(refillAt) => set({ refillAt })} />} />
+            <MRow title="You have" end={<Stepper label={unit} value={f.qty} max={999} onChange={(qty) => set({ qty, refillAt: Math.min(f.refillAt, qty) })} />} />
+            <MRow title="Alert at" end={<Stepper label={`${unit} left`} value={f.refillAt} max={f.qty} onChange={(refillAt) => set({ refillAt })} />} />
           </Slab>
           <SectionLabel action="Edit" onAction={() => setStep(0)}>Details</SectionLabel>
           <KV rows={[
@@ -325,9 +326,9 @@ function ScreenRxNew({ nav }) {
 
 // ── Meal plans live in our partner app. Opening it hands over health details, so it asks every time ──
 function ScreenDietSheet({ nav }) {
-  const { USER, RX } = window.DB, [ok, setOk] = useState(false), [list, setList] = useState(null), meds = RX.filter(r => r.active);
+  const { USER, RX } = window.DB, [ok, setOk] = useState(false), [tried, setTried] = useState(false), [list, setList] = useState(null), meds = RX.filter(r => r.active);
   const open = () => {
-    if (!ok) return;
+    if (!ok) { setTried(true); scrollToPart(document.getElementById('diet-ok')); return; }
     if (window.NetSim.offline) { nav.toast('You are offline. Nothing was shared', 'cloud-slash'); return; }
     nav.pop(); nav.toast('Opening MyFoodCraving', 'box-arrow-up-right');
   };
@@ -335,21 +336,18 @@ function ScreenDietSheet({ nav }) {
   const key = (id, obj) => ({ obj, label: goes[id][0], aria: `${goes[id][0]}: ${goes[id][1].join(', ')}`, onClick: () => setList(id) });
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Meal plan" />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Share with MyFoodCraving?" />
       <div className="scroll">
-        <Way at={0} ride="records" from={{ name: 'You', t: 'You' }} to={{ pic: 'calorie', t: 'MyFood\u200bCraving' }} label="Your health details would go to MyFoodCraving. Nothing is shared yet" />
+        <Way at={0} ride="records" from={{ name: 'You', t: 'You' }} to={{ pic: 'calorie', t: 'MyFood\u200bCraving', s: 'Free partner app, linked' }} label="Your health details would go to MyFoodCraving, our free partner app, already linked. Nothing is shared yet" />
         <div className="gap" />
-        <h2 className="say center">Share with MyFoodCraving?</h2>
-        <p className="muted center">Our free partner app, already linked.</p>
-        <div className="gap-l" />
-        <Keys big cols={2} items={[key('conditions', 'mannequin'), key('medicines', 'pillbottle')]} />
-        <div className="gap-l" />
+        <Keys cols={2} items={[key('conditions', 'mannequin'), key('medicines', 'pillbottle')]} />
+        <div className="gap" />
         {USER.allergies.length > 0 && <MBanner tone="warn">Allergies are not sent. Tell MyFoodCraving.</MBanner>}
         <div className="gap" />
-        <MCheck on={ok} onChange={setOk} label="Share these, for meal plans that match" note="We ask every time" />
+        <MCheck id="diet-ok" on={ok} onChange={setOk} invalid={tried && !ok} label="Share these, for meal plans that match" note={tried && !ok ? 'Tick this box first' : 'We ask every time'} />
       </div>
       <Foot>
-        <MButton block disabled={!ok} onClick={open}>{ok ? 'Share and open' : 'Tick the box first'}</MButton>
+        <MButton block onClick={open}>Share and open</MButton>
         <MButton variant="quiet" block onClick={() => nav.pop()}>Not now</MButton>
       </Foot>
       {list && <BottomSheet title={goes[list][0]} sub="MyFoodCraving would see these names." onClose={() => setList(null)} foot={<MButton variant="secondary" block onClick={() => setList(null)}>Close</MButton>}>

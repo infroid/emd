@@ -6,18 +6,18 @@ const { useState } = React;
 const maskPhone = (p) => p.slice(0, 4) + p.slice(4, -4).replace(/\d/g, '•') + p.slice(-4);
 
 function ScreenProfile({ nav }) {
-  const { USER, CONTACTS, DOCTORS, faceOf } = window.DB, A = useAbha(), dark = nav.theme === 'dark', doc = DOCTORS.find((d) => d.id === USER.mainDoc);
+  const { USER, CONTACTS, DOCTORS, faceOf } = window.DB, A = useAbha(), dark = nav.theme === 'dark', doc = DOCTORS.find((d) => d.id === USER.mainDoc), full = USER.blood && USER.height && USER.weight && CONTACTS.length;
   const go = (key) => () => nav.push(key), miss = (words) => ({ s: words, tone: 'warn' });   // a second word only where something is missing
   return (
     <>
       <MLargeHead title="You" />
       <div className="scroll">
-        <button type="button" className="open" onClick={go('account')} aria-label={`${USER.name}. Edit your details`}><Who initials={USER.initials} name={USER.name} sub={maskPhone(USER.phone)} /></button>
-        <div className="gap-l" />
+        <button type="button" className="open" onClick={go('account')} aria-label={`${USER.name}. Edit your details`}><div className="who"><Avatar large name={USER.name} size={92}>{USER.initials}</Avatar><h2>{USER.name}</h2><p>{maskPhone(USER.phone)}</p></div></button>
+        <div className="gap" />
         <Keys big items={[
-          { obj: 'idcard', label: 'Medical ID', ...miss('Incomplete'), onClick: go('medical') },
+          { obj: 'idcard', label: 'Medical ID', ...(full ? {} : miss('Incomplete')), onClick: go('medical') },
           { obj: 'abha', label: 'ABHA', ...(A.linked ? { aria: `ABHA, number ending ${A.identity.number.slice(-4)}` } : miss('Not linked')), onClick: go('abhaHub') },
-          { obj: 'phone', label: 'Contacts', ...(CONTACTS.length ? { aria: `Emergency contacts, ${CONTACTS.length} saved` } : miss('None yet')), onClick: go('contacts') },
+          { obj: 'phone', ...(CONTACTS.length ? { label: `Contacts, ${CONTACTS.length}`, aria: `Emergency Contacts, ${CONTACTS.length} saved` } : { label: 'Contacts', ...miss('None yet') }), onClick: go('contacts') },
           { obj: 'insurance', label: 'Insurance', aria: `Insurance, ${USER.insurance.carrier}`, onClick: go('insurance') },
           { obj: (doc && faceOf(doc.name)) || 'stethoscope', label: 'Main doctor', ...(doc ? { aria: `Main doctor, ${doc.name}` } : miss('Not chosen')), onClick: go('pcpPicker') },
           { obj: 'people', label: 'Family', aria: 'Family and sharing', onClick: go('family') },
@@ -27,9 +27,9 @@ function ScreenProfile({ nav }) {
           { icon: 'lock', label: 'Privacy', onClick: go('privacy') },
           { icon: 'bell', label: 'Notifications', onClick: go('notifPrefs') },
           { icon: 'moon', label: 'Dark theme', on: dark, onClick: () => nav.setTheme(dark ? 'light' : 'dark') },
-          { icon: 'translate', label: 'Language', aria: `Language, ${A.lang === 'hi' ? 'हिन्दी' : 'English'}`, onClick: go('language') },
+          { icon: 'translate', label: 'Language', s: A.lang === 'hi' ? 'हिन्दी' : 'English', onClick: go('language') },
           { icon: 'question-circle', label: 'Help', onClick: go('helpCenter') },
-          { icon: 'shield-check', label: 'Rules', aria: 'Rules we design for', onClick: go('compliance') },
+          { icon: 'shield-check', label: 'Laws', aria: 'Laws and rules we design for', onClick: go('compliance') },
         ]} />
         <div className="gap-l" />
         <MButton variant="quiet" red block onClick={() => nav.reset('splash')}>Sign out</MButton>
@@ -88,7 +88,7 @@ function ScreenFamily({ nav }) {
           { name: nom.name, label: nom.name, s: nom.status, onClick: () => setInfo(true) },
         ]} />
         <div className="gap" />
-        <p className="small muted center">In an emergency, you can let a verified provider in. You never see their records.</p>
+        <p className="small muted center">As nominee, you can let a verified hospital read their records in an emergency. You never see them.</p>
       </div>
       {info && (
         <BottomSheet title={`${nom.first} named you as nominee`} sub={nom.status} onClose={() => setInfo(false)} foot={<MButton variant="secondary" block onClick={() => setInfo(false)}>Close</MButton>}>
@@ -113,15 +113,13 @@ function ScreenInsurance({ nav }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Insurance" sub={ins.carrier} />
       <div className="scroll">
-        <Dial size={220} value={3.2} max={5} label="₹3.2 lakh of ₹5 lakh cover left"><span className="n">₹3.2</span><span className="s">of ₹5 lakh left</span></Dial>
+        <Dial size={220} value={3.2} max={5} label="₹3.2 lakh of ₹5 lakh cover left"><span className="n">₹3.2</span><span className="t">lakh</span><span className="s">left of ₹5 lakh</span></Dial>
         <p className="muted center gap-t">₹1.8 lakh used, renews March 2027</p>
         <div className="gap-l" />
         <Slab>
           <MRow pic="receipt" title="Claims" sub={mine ? `${mine} ${mine === 1 ? 'needs' : 'need'} you` : `${CLAIMS.length} this year`} tone={mine ? 'warn' : ''} onClick={() => nav.push('claims')} />
-          <MRow pic="pillbottle" title="Medicines" sub="Most covered, tiers 1 to 3" />
+          <MRow pic="hospital" title="Cashless hospitals" sub="Lakeside, Hilltop, Maple" />
         </Slab>
-        <SectionLabel>Cashless at</SectionLabel>
-        <Signs items={['Lakeside', 'Hilltop', 'Maple'].map(t => ({ obj: 'hospital', t }))} />
       </div>
       <Foot><MButton block onClick={() => setCard(true)}>Show my card</MButton></Foot>
       {card && (
@@ -130,6 +128,8 @@ function ScreenInsurance({ nav }) {
             <span className="m"><b>{name}</b><span className="code"><span className="sr">Member number </span>{ins.member}</span><span className="code muted">Group {ins.group}</span></span>
             <span className="plate"><Obj name="insurance" size={64} /></span>
           </Slab>
+          <div className="gap" />
+          <MRow pic="pillbottle" title="Most medicines covered" sub="Tiers 1 to 3" />
         </BottomSheet>
       )}
     </>
@@ -162,14 +162,16 @@ function ScreenNotifPrefs({ nav }) {
 const APP_LANGS = [['en', 'English', 'A'], ['hi', 'हिन्दी', 'अ', 'Hindi']];
 
 function ScreenLanguage({ nav }) {
-  const A = useAbha();
+  const A = useAbha(), { tr } = A;
+  const pick = (k, name) => { A.setTweak('lang', k); nav.toast(k === 'hi' ? 'भाषा हिन्दी की गई' : `Language set to ${name}`, 'translate'); };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Language" />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Language', 'भाषा')} />
       <div className="scroll">
-        <Moment obj="translate" title="Consents and notices"><p>The rest stays in English for now</p></Moment>
+        <Moment small obj="translate" title={<>English {tr('or\u00a0', 'या\u00a0')} <span lang="hi">हिन्दी</span></>} />
         <div className="gap-l" />
-        <Slab choice="App language">{APP_LANGS.map(([k, own, letter, en]) => <MRow key={k} lead={<Avatar><span lang={k}>{letter}</span></Avatar>} title={<span lang={k}>{own}</span>} picked={A.lang === k} ariaLabel={en && `${own}, ${en}`} onClick={() => { A.setTweak('lang', k); nav.toast(`Language set to ${en || own}`, 'translate'); }} />)}</Slab>
+        <Slab choice={tr('App language', 'ऐप की भाषा')}>{APP_LANGS.map(([k, own, letter, en]) => <MRow key={k} lead={<Avatar><span lang={k}>{letter}</span></Avatar>} title={<span lang={k}>{own}</span>} picked={A.lang === k} ariaLabel={en && `${own}, ${en}`} onClick={() => pick(k, own)} />)}</Slab>
+        <p className="small muted center gap-t">{tr('For consents and notices. The rest stays in English for now.', 'सहमति और सूचनाओं के लिए। बाकी अभी अंग्रेज़ी में है।')}</p>
       </div>
     </>
   );
@@ -182,9 +184,10 @@ const PRIVACY_SWITCHES = [['bio', 'lock', 'Face ID lock', 'Needed to open your r
   ['analytics', 'bar-chart', 'Usage data', 'Never holds health data.'], ['anon', 'people', 'Anonymous research', 'Off unless you opt in. Trends with your identity removed, never your name, contacts or documents. Kept up to 24 months, and deleted within 30 days of switching off.']];
 
 function ScreenPrivacy({ nav }) {
-  const { now, readDay, PRIVACY } = window.DB, A = useAbha(), [s, setS] = useState(PRIVACY || { bio: true, location: true, anon: false, analytics: false }), [sheet, setSheet] = useState(null);   // revoke | signout | erase
+  const { now, readDay, PRIVACY } = window.DB, A = useAbha(), [s, setS] = useState(PRIVACY || { bio: true, location: true, anon: false, analytics: false }), [sheet, setSheet] = useState(null);   // revoke | signout | erase | anon
+  const flip = (key, v) => setS(window.DB.PRIVACY = { ...s, [key]: v });
   const close = () => setSheet(null), offline = (words) => window.NetSim.offline && (nav.toast(`You are offline. ${words}`, 'cloud-slash'), true);
-  const ring = (c) => { const left = accessDays(c.expires), gone = Math.max(0, (now() - (readDay(c.grantedOn) || now())) / 864e5), time = c.expires.replace(/^in /, ''), short = c.grantedTo.replace(/^(Dr\.) \S+ /, '$1 ').replace(/ Hospital$/, ''); return { name: c.grantedTo, label: short, s: `${time} left`, value: left, max: left + gone, aria: `${short}, ${c.grantedTo}, can see some of your records, ${time} left`, onClick: () => nav.push('abhaConsentDetail', { id: c.id }) }; };
+  const ring = (c) => { const left = accessDays(c.expires), gone = Math.max(0, (now() - (readDay(c.grantedOn) || now())) / 864e5), time = c.expires.replace(/^in /, ''), short = c.grantedTo.replace(/^(Dr\.) \S+ /, '$1 ').replace(/ Hospital$/, ''); return { name: c.grantedTo, label: short, s: `${time} left`, value: left, max: left + gone, aria: `${short} can see some of your records, ${time} left`, onClick: () => nav.push('abhaConsentDetail', { id: c.id }) }; };
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Privacy" />
@@ -202,12 +205,13 @@ function ScreenPrivacy({ nav }) {
         ]} />
         <SectionLabel>Settings</SectionLabel>
         <Slab>
-          {PRIVACY_SWITCHES.map(([key, icon, label]) => <MRow key={key} icon={icon} title={label} end={<MSwitch label={label} describedBy={`pv-${key}`} on={s[key]} onChange={v => setS(window.DB.PRIVACY = { ...s, [key]: v })} />} />)}
+          {PRIVACY_SWITCHES.map(([key, icon, label]) => <MRow key={key} icon={icon} title={label} end={<MSwitch label={label} describedBy={`pv-${key}`} on={s[key]} onChange={v => (key === 'anon' && v ? setSheet(key) : flip(key, v))} />} />)}
           <MDisclosure><div className="stack s">{PRIVACY_SWITCHES.map(([key, , label, words]) => <p key={key}><span className="strong">{label}. </span><span id={`pv-${key}`}>{words}</span></p>)}<p>Scan, sync, share and export run on our servers, for that task only.</p></div></MDisclosure>
         </Slab>
         <div className="gap-l" />
         <MButton variant="quiet" block onClick={() => setSheet('signout')}>Sign out other devices</MButton>
         <MButton variant="quiet" red block onClick={() => setSheet('erase')}>Delete account</MButton>
+        <p className="small muted center">Also ends the use of your health data</p>
       </div>
       {sheet === 'revoke' && (
         <ConfirmSheet title="Stop all sharing?" confirmLabel="Stop all" onClose={close}
@@ -216,12 +220,16 @@ function ScreenPrivacy({ nav }) {
         </ConfirmSheet>
       )}
       {sheet === 'signout' && <ConfirmSheet title="Sign out other devices?" sub="This phone stays signed in." confirmLabel="Sign out" onClose={close} onConfirm={() => { close(); if (!offline('No device was signed out')) nav.toast('Signed out of all other devices'); }} />}
+      {sheet === 'anon' && (
+        <BottomSheet title="Join anonymous research?" sub="Only trends, with your identity removed." onClose={close} foot={<div className="stack s"><MButton block onClick={() => { flip('anon', true); close(); }}>Join</MButton><MButton variant="quiet" block onClick={close}>Not now</MButton></div>}>
+          <Signs items={[{ obj: 'user', t: 'No name, contacts or documents' }, { obj: 'calendar', t: 'Kept up to 24 months' }, { obj: 'bin', t: 'Deleted within 30 days of leaving' }]} />
+        </BottomSheet>
+      )}
       {sheet === 'erase' && <DeleteAccountSheet nav={nav} onClose={close} />}
     </>
   );
 }
 
-// Delete account: what goes, what the law makes us keep, then confirm. The four signs say it, the fold has every detail
 // ── What is new ───────────────────────────────────────────────────────
 // The object and the title tell what happened. One fact stays under it, and only when it changes what you do; the rest is one tap deeper
 const newsTitle = (t) => t.replace(' results are in', ' is in').replace(' refill running low', ' running low').replace(/^(.+) viewed your records$/, 'Seen by $1');

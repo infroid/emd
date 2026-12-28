@@ -22,8 +22,9 @@ const SPEC_ALSO = {
 
 function ScreenSpecialties({ nav }) {
   const { SPECIALTIES } = window.DB, [q, setQ] = useState(''), query = q.trim().toLowerCase();
-  const word = (s) => SHORT_SPEC[s.label] || s.label, specs = SPECIALTIES.filter((s) => SPEC_WORDS[s.label]);   // the list comes with the most booked first
-  const shelf = (list) => <Keys big items={list.map((s) => ({ obj: specPic(s.label), label: word(s), s: query && word(s) !== s.label ? s.label : undefined, aria: [...new Set([word(s), SPEC_WORDS[s.label], s.label])].join(', '), onClick: () => nav.push('specialtyDocs', { spec: s.label }) }))} />;
+  const word = (s) => SHORT_SPEC[s.label] || s.label, said = (s) => { const full = SPEC_WORDS[s.label]; return [...new Set([word(s).match(/\w+/g).every((w) => full.toLowerCase().includes(w.toLowerCase())) ? full : `${word(s)}, ${full}`, s.label])].join(', '); };   // the full words, and the short one only if they do not hold it
+  const specs = SPECIALTIES.filter((s) => SPEC_WORDS[s.label]);   // the list comes with the most booked first
+  const shelf = (list) => <Keys big items={list.map((s) => ({ obj: specPic(s.label), label: word(s), s: query && word(s) !== s.label ? s.label : undefined, aria: said(s), onClick: () => nav.push('specialtyDocs', { spec: s.label }) }))} />;
   const byWord = (a, b) => word(a).localeCompare(word(b)), hits = specs.filter((s) => `${s.label} ${word(s)} ${SPEC_WORDS[s.label]} ${SPEC_ALSO[s.label] || ''}`.toLowerCase().includes(query));
   return (
     <>
@@ -49,18 +50,18 @@ function ScreenSpecialties({ nav }) {
 // ── Doctors of one speciality ─────────────────────────────────────────
 function ScreenSpecialtyDocs({ nav, params }) {
   const spec = (params && params.spec) || 'General medicine', [show, setShow] = useState('all'), [filter, setFilter] = useState(false);
-  const all = window.DB.docsForSpec(spec).map(enrichDoc), free = all.filter((d) => d.online && d.verified && d.reg);   // free today means you can book them today
-  const list = show === 'now' ? free : show === 'top' ? [...all].sort((a, b) => b.ratingNum - a.ratingNum) : all;
+  const all = window.DB.docsForSpec(spec).map(enrichDoc), open = all.filter((d) => d.online && d.verified && d.reg);   // available today means you can book them today
+  const list = show === 'now' ? open : show === 'top' ? [...all].sort((a, b) => b.ratingNum - a.ratingNum) : all;
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="sr">{SPEC_WORDS[spec] || spec}</span>} trailing={<MIconBtn icon="sliders2" ariaLabel="Filters" onClick={() => setFilter(true)} />} />
       <div className="scroll">
-        <Who pic={specPic(spec)} name={SHORT_SPEC[spec] || spec} sub={`${SHORT_SPEC[spec] ? `${spec}, ` : ''}${free.length} free today`} />
+        <Who pic={specPic(spec)} name={SHORT_SPEC[spec] || spec} sub={`${SHORT_SPEC[spec] ? `${spec}, ` : ''}${open.length} available today`} />
         <div className="gap" />
-        <MSeg label="Show" options={[{ value: 'all', label: 'All' }, { value: 'now', label: 'Free today' }, { value: 'top', label: 'Top rated' }]} value={show} onChange={setShow} />
+        <MSeg label="Show" options={[{ value: 'all', label: 'All' }, { value: 'now', label: 'Today' }, { value: 'top', label: 'Top rated' }]} value={show} onChange={setShow} />
         <div className="gap-l" />
         {list.length ? <Slab>{list.map((d) => <DocRow key={d.id} d={d} nav={nav} sort={show} />)}</Slab>
-          : <StateEmpty icon="clock" title="No one is free today" actionLabel={`Show all ${all.length}`} onAction={() => setShow('all')}>You can still book a time later.</StateEmpty>}
+          : <StateEmpty icon="clock" title="No one is available today" actionLabel={`Show all ${all.length}`} onAction={() => setShow('all')}>You can still book a time later.</StateEmpty>}
       </div>
       {filter && <DocFilterSheet applied={emptyFilters({ spec, online: show === 'now', ...(show === 'top' && { sort: 'top' }) })} onApply={(filters) => { setFilter(false); nav.push('docResults', { filters }); }} onClose={() => setFilter(false)} />}
     </>
@@ -114,7 +115,7 @@ function ScreenPayment({ nav, params }) {
           </div>
           {slow && <><div className="gap-l" /><Signs items={[{ obj: 'mobile', t: 'SMS within 30 minutes' }, { obj: 'cash', t: 'Not booked? Money back in 3 to 5 days' }]} /></>}
         </div>
-        <Foot><MButton variant="quiet" block onClick={() => setPay('idle')}>Cancel this payment</MButton></Foot>
+        <Foot><MButton variant="quiet" block onClick={() => setPay('idle')}>{method === 'clinic' ? 'Cancel this booking' : 'Cancel this payment'}</MButton></Foot>
       </>
     );
   }
@@ -139,12 +140,13 @@ function ScreenPayment({ nav, params }) {
         </div>
         <div className="gap" />
         <Keys cols={inPerson ? 4 : 3} items={PAY_WAYS.filter((m) => m.id !== 'clinic' || inPerson).map((m) => ({ obj: m.obj, label: m.t, on: method === m.id, aria: `${m.t}, ${m.s}`, onClick: () => setMethod(m.id) }))} />
-        <p className="small muted center gap-t">{!inPerson && <>By paying you agree to a {mode === 'Chat' ? 'chat consultation' : `${mode.toLowerCase()} visit`} with this {reg ? `registered doctor, ${reg.replace(' ', '\u00a0')}` : 'doctor'}. It cannot replace an exam in person.<br /></>}<b>Emergency? Call 112.</b></p>
-        <MRow pic="receipt" title="Fees and refunds" sub={`−${rs(discount)} insurance`} onClick={() => setInfo(true)} />
+        <div className="gap-l" />
+        <Slab><MRow pic="receipt" title="Fees and refunds" sub={`−${rs(discount)} insurance`} onClick={() => setInfo(true)} /></Slab>
       </div>
-      <Foot><MButton block disabled={!online} onClick={() => setPay('paying')}>
-        {!online ? 'Waiting for connection' : pay === 'failed' ? `Try again, ${rs(total)}` : method === 'clinic' ? 'Book, pay at the clinic' : `Pay ${rs(total)}`}
-      </MButton></Foot>
+      <Foot>
+        <p className="small">{!inPerson && <>By paying you agree to a {mode === 'Chat' ? 'chat consultation' : `${mode.toLowerCase()} visit`} with this {reg ? `registered doctor, ${reg.replace(' ', '\u00a0')}` : 'doctor'}. It cannot replace an exam in person.<br /></>}<b>Emergency? Call 112.</b></p>
+        <MButton block disabled={!online} onClick={() => setPay('paying')}>{!online ? 'Waiting for connection' : pay === 'failed' ? `Try again, ${rs(total)}` : method === 'clinic' ? 'Book, pay at the clinic' : `Pay ${rs(total)}`}</MButton>
+      </Foot>
       {info && (
         <BottomSheet title="Fees and refunds" onClose={() => setInfo(false)} foot={<MButton variant="secondary" block onClick={() => setInfo(false)}>Close</MButton>}>
           <KV total rows={[['Doctor', rs(fee)], ['Platform with 18% GST', rs(platform)], ['Insurance pays', `−${rs(discount)}`], ['Total', rs(total)]]} />

@@ -57,7 +57,7 @@ function ScreenBooking({ nav, params }) {
         <MRow lead={<Avatar name={d.name} size={56}>{d.initials}</Avatar>} title={d.name} sub={d.spec} />
         <div className="gap-s" />
         {!old && <MSeg label="Visit type" options={['Video', 'Voice', 'In person', 'Chat']} value={mode} onChange={setMode} />}
-        {chat ? <><div className="gap-l" /><Signs items={[{ obj: 'chat', t: 'Answer in writing' }, { obj: 'clock', t: 'Within 24 hours' }, { obj: 'calendar', t: 'Monday to Saturday' }]} />
+        {chat ? <><div className="gap-l" /><Signs items={[{ obj: 'chat', t: 'Written reply' }, { obj: 'clock', t: 'Within 24 hours' }, { obj: 'calendar', t: 'Monday to Saturday' }]} />
           <div className="gap-l" /><MBanner tone="warn">Not for urgent problems. In an emergency call&nbsp;112.</MBanner></> : <>
           <SectionLabel>June</SectionLabel>
           <Days days={BOOK_DAYS.map(([dow, date, free]) => ({ key: date, dow, date, off: !free || date < first, aria: `${dow} ${date} June${free && date >= first ? '' : ', full'}` }))} value={day} onChange={pickDay} />
@@ -274,11 +274,11 @@ function ScreenChat({ nav, params }) {
   const add = (obj, label, s, aria, t, meta) => ({ obj, label, s, aria, onClick: () => { setAttach(false); post({ t, meta }); } });
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="pair"><Avatar name={d.name} size={34}>{d.initials}</Avatar>{d.name}</span>} sub="Reply by tomorrow, 10 AM"
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="pair"><Avatar name={d.name} size={34}>{d.initials}</Avatar>{d.name}</span>} sub="Replies by tomorrow, 10 AM"
         trailing={<MIconBtn icon="camera-video" ariaLabel={inCall ? 'Back to the call' : 'Book a video visit'} onClick={() => (inCall ? nav.popTo('video') : nav.push('booking', { id: d.id, doc: d }))} />} />
       <div className="scroll" ref={scRef}>
         <div className="talk" role="log" aria-label={`Chat with ${d.name}`}>
-          <p className="when center">Answers Mon to Sat, 9 AM to 6 PM.<br /><button type="button" className="link" onClick={() => nav.push('booking', { id: d.id, doc: d })}>Book an urgent video</button></p>
+          <p className="when center">Replies Mon to Sat, 9 AM to 6 PM.<br /><button type="button" className="link" onClick={() => nav.push('booking', { id: d.id, doc: d })}>Book an urgent video</button></p>
           <p className="when">Today</p>
           {msgs.map((m, i) => (
             <React.Fragment key={m.id || i}>
@@ -344,12 +344,12 @@ function ScreenAppointments({ nav }) {
         {next && <>
           <div className="gap" />
           <div className="who">
-            <Avatar large name={next.doc}>{next.initials}</Avatar>
+            <Avatar name={next.doc} size={88}>{next.initials}</Avatar>
             <div className="gap-s" />
             {timed(next) ? <Big label={apptDay(next)} value={next.time} /> : <h2>No fixed time</h2>}
             <button type="button" className="under" aria-label={`${next.doc}, ${apptHow(next)}, details`} onClick={() => open(next)}>{next.doc}, {apptHow(next)}<I name="chevron-right" /></button>
           </div>
-          {list.length > 0 && <SectionLabel>After that</SectionLabel>}
+          <div className="gap-s" />{list.length > 0 && <h2 className="sr">After that</h2>}
         </>}
         {!now && <div className="gap-l" />}
         {list.length > 0 && <Slab>{list.map((a) => <MRow key={a.id} lead={<Avatar name={a.doc} size={60}>{a.initials}</Avatar>} title={a.doc} sub={a.status === 'cancelled' ? 'Cancelled' : !now ? a.spec : timed(a) ? `${a.time}, ${apptHow(a)}` : 'Chat, no fixed time'} end={timed(a) && <Leaf {...window.DB.leafOf(a.when)} />} chev={!timed(a)} ariaLabel={`${a.doc}, ${a.when.replace(',', '')}, ${a.time}, ${a.status === 'cancelled' ? 'Cancelled' : now ? apptHow(a) : a.spec}`} onClick={() => open(a)} />)}</Slab>}

@@ -113,7 +113,7 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
           </MDisclosure>
         </> : <>
           {stop}
-          <div><Dial size={190} parts={['todo']} label={`Amount: ${amount || NONE}`}><Obj name={pic} size={60} />{amount ? <span className="t">{amount}</span> : <span className="s bad">{NONE}</span>}</Dial>{tool && <p className="center small muted gap-t">{tool}</p>}</div>
+          <div className="moment"><Dial size={190} parts={['todo']} label={`Amount: ${amount || NONE}`}><Obj name={pic} size={60} />{amount ? <span className="t">{amount}</span> : <span className="s bad">{NONE}</span>}</Dial>{tool && <p className="small">{tool}</p>}</div>
           <Facts items={[[seen(a.strength), 'Strength'], [seen(MC_ROUTE[a.route] || a.route), 'How'], [seen(scheduledAt), kind === 'dose' ? 'How often' : 'Due']]} />
           {last && <MBanner tone="warn">You took this at {last.at} today.</MBanner>}
           {!blocked && <MField label="Taken at" type="time" value={actual} error={ahead ? 'That time is still to come' : ''} onChange={e => setActual(e.target.value)} />}

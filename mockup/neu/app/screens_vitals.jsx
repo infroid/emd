@@ -43,7 +43,7 @@ const VITAL_ORGAN = { hr: 'heart', bp: 'arteries', glucose: 'stomach', weight: '
 function ScreenVitalDetail({ nav, params }) {
   const key = window.DB.VITALS[params && params.metric] ? params.metric : 'hr';
   const v = window.DB.vitalNow(key), [log, setLog] = useState(false);
-  const meals = key === 'glucose' || key === 'weight', organ = window.DB.ORGANS[VITAL_ORGAN[key]] && VITAL_ORGAN[key];
+  const meals = key === 'glucose' || key === 'weight', part = window.DB.ORGANS[VITAL_ORGAN[key]];
   const [mn, mx] = v.scale, steps = key === 'steps', span = steps ? '14 days' : '14 readings', dec = key === 'weight' || key === 'temp' ? 1 : 0, f = (n) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const mean = (list) => f(list.reduce((a, b) => a + b, 0) / list.length), low = f(Math.min(...v.series)), high = f(Math.max(...v.series)), hits = v.series.filter(x => x >= v.goal).length;
   const facts = key === 'bp' ? [[`${mean(v.series)}/${mean(v.series2)}`, 'Average'], [`${low} to ${high}`, 'Top number']]
@@ -69,11 +69,12 @@ function ScreenVitalDetail({ nav, params }) {
           <MRow pic="calorie" title="Meal plan" value="1,820" unit="kcal" ariaLabel="Meal plan, 1,820 kcal a day, for diabetes" onClick={() => nav.push('dietSheet')} />
         </Slab></>}
 
-        <SectionLabel action={organ && 'Body map'} onAction={() => nav.push('organ', { key: organ })}>Readings</SectionLabel>
+        <SectionLabel>Readings</SectionLabel>
         <Slab>
           <MRow pic={VITAL_FROM[key] || v.obj} title={from} />
           <KV rows={v.readings.slice(0, 4).map(([value, when]) => [when.replace(' · ', ', '), value.replace(` ${v.unit}`, '')])} />
         </Slab>
+        {part && <Slab><MRow pic={part.obj} title={part.label} sub="Body map" onClick={() => nav.push('organ', { key: VITAL_ORGAN[key] })} /></Slab>}
         {v.insight && <MDisclosure label="In words">{v.insight}</MDisclosure>}
       </div>
       <Foot><MButton block onClick={() => setLog(true)}>Log a reading</MButton></Foot>
@@ -84,7 +85,7 @@ function ScreenVitalDetail({ nav, params }) {
 
 // One vital as a small dial: how far round shows where it lies, violet is the target
 const vitalRing = (v, open) => ({
-  n: v.current, u: v.unit, label: v.name, s: v.words, tone: v.off ? 'watch' : 'done', onClick: open,
+  n: v.current, u: v.unit, label: v.name, s: v.words || (v.goal && `Goal ${v.goal.toLocaleString()}`), tone: v.off ? 'watch' : 'done', onClick: open,
   aria: `${v.name} ${v.current} ${v.unit}. ${v.words || (v.band ? 'In your target' : 'Goal')}, ${v.target}`,
   value: v.n, min: v.key === 'steps' ? 0 : v.scale[0], max: v.key === 'steps' ? v.goal : v.scale[1], ...(v.band ? { lo: v.lo ?? undefined, hi: v.hi ?? undefined } : {}),
 });

@@ -95,9 +95,9 @@ function ScreenCat({ nav, params }) {
   // The date, the name, and what needs a look. Where it was made is said, and written on the record itself
   const line = (r) => {
     const f = flag(r), go = { key: rows.indexOf(r), title: r[0], onClick: () => open(r) }, v = /^vital:/.test(r[4]) && vitalNow(r[4].slice(6));
-    if (v) return <MRow {...go} pic={v.obj} sub={<>{v.current} {v.unit}{f && <span className={f[1]}><br />{f[0]}</span>}</>} chev end={<Spark series={v.series} band={v.band} />} />;
     const aria = `${r[0]}, ${plain(r)}${f && !plain(r).toLowerCase().endsWith(f[0].toLowerCase()) ? `, ${f[0]}` : ''}`;
-    if (dated) return <MRow {...go} lead={<RecLeaf words={r[1]} />} sub={f && f[0]} tone={f && f[1]} ariaLabel={aria} />;
+    if (v) return <MRow {...go} pic={v.obj} sub={<>{plain(r)}{f && <span className={f[1]}><br />{f[0]}</span>}</>} chev end={<Spark series={v.series} band={v.band} />} ariaLabel={aria} />;
+    if (dated) return <MRow {...go} lead={<RecLeaf words={r[1]} />} sub={f ? f[0] : !recDate(r[1]) && plain(r)} tone={f && f[1]} ariaLabel={aria} />;
     const face = params.id === 'contacts' && window.DB.faceOf(r[0]), thing = face || (EH_PICS.find(([re]) => re.test(r[0])) || [])[1] || pic;
     return <MRow {...go} lead={<Avatar pic={thing} />} sub={plain(r)} ariaLabel={aria} />;
   };
@@ -122,9 +122,14 @@ function ScreenCat({ nav, params }) {
   );
 }
 
+// A measured value on a ring, and the lab's target in plain words. scale: [min, max, from, to]
+const labGauge = (text, scale) => { const n = parseFloat(text), [min, max, lo, hi] = scale || []; return scale ? { value: isNaN(n) ? undefined : n, min, max, lo: lo > min ? lo : undefined, hi: hi < max ? hi : undefined } : {}; };
+const labTarget = (v) => v.ref.replace(v.unit, '').replace('Optimal: ', 'Target ').replace('< ', 'below ').replace('> ', 'above ');
+
 function ScreenLabDetail({ nav, params }) {
   const { LABS, labSummary } = window.DB, lab = LABS.find(l => l.id === (params.id || 'lipid')) || LABS[0], sum = labSummary(lab);
-  const flagged = (v) => sum.flagged.includes(v), sorted = [...lab.values].sort((a, b) => flagged(b) - flagged(a));
+  const { top, flagged } = sum, n = flagged.length, all = lab.values.length, rest = [...flagged.filter(v => v !== top), ...lab.values.filter(v => !flagged.includes(v))];
+  const word = (v) => flagged.includes(v) && [v.flag, (v.note || '').toLowerCase()].filter(Boolean).join(', ');
   const [menu, setMenu] = useState(false);
   return (
     <>
@@ -134,21 +139,14 @@ function ScreenLabDetail({ nav, params }) {
         { icon: 'stethoscope', label: lab.ask ? 'Talk to a doctor' : 'Talk to a heart doctor', onClick: () => nav.push('specialtyDocs', { spec: lab.ask || 'Cardiology' }) },
       ]} />}
       <div className="scroll">
-        <h2 className="say">{sum.flagged.length ? (lab.values.length === 1 ? 'This one needs a look' : `${sum.flagged.length} of ${lab.values.length} ${sum.flagged.length > 1 ? 'need' : 'needs'} a look`) : sum.long}</h2>
-        {(sum.top || lab.own) && <p className="muted">{sum.top ? 'Ask your doctor what it means.' : 'You added this one yourself.'}</p>}
-        <div className="gap-l" />
-        <Slab>
-          {sorted.map(v => {
-            const [mn, mx, lo, hi] = v.scale || [0, parseFloat(v.val) * 2, 0, parseFloat(v.val) * 2], n = parseFloat(v.val);
-            return (
-              <div className="lab" key={v.name}>
-                <div className="spread"><span className="t">{v.name}{flagged(v) && <span className="small warn"><br />{v.flag}</span>}</span><span className={`v ${flagged(v) ? 'warn' : ''}`}>{v.val}{v.unit && <small>{v.unit}</small>}</span></div>
-                {!isNaN(n) && <Range marks value={n} min={mn} max={mx} lo={lo > mn ? lo : undefined} hi={hi < mx ? hi : undefined} label={`${v.val} ${v.unit}, ${v.flag}. ${v.ref}`} />}
-                {v.note && <span className="small muted">{v.note}</span>}
-              </div>
-            );
-          })}
-        </Slab>
+        {top ? <>
+          <h2 className="say center">{all > 1 ? `${n} of ${all}: ask your doctor` : 'Ask your doctor what it means'}</h2>
+          <div className="gap-s" />
+          <Dial size={220} tone="watch" {...labGauge(top.val, top.scale)} label={`${top.name}, ${top.val} ${top.unit}`}><span className="s">{top.name}</span><span className="n">{top.val}</span><span className="s">{top.unit}</span></Dial>
+          <p className="center gap-t"><span className="warn strong">{word(top)}</span><br /><span className="muted">{labTarget(top)}</span></p>
+        </> : <Dial size={208} parts={lab.values.map(() => 'done')}><Obj name="lab" size={64} /><span className="t">{sum.long}</span></Dial>}
+        {rest.length > 0 && <><div className="gap-l" /><Rings cols={rest.length > 3 ? 2 : 3} items={rest.map(v => ({ ...labGauge(v.val, v.scale), n: v.val, u: v.unit, label: v.name.replace(' / ', '/'), tone: word(v) ? 'watch' : 'done', s: <>{word(v) && <>{word(v)}<br /></>}<span className="muted">{labTarget(v)}</span></> }))} /></>}
+        {lab.own && <p className="small muted center gap-t">You added this one yourself.</p>}
         {lab.by && <MDisclosure><KV rows={[['Reviewed by', lab.by], ['Lab reference', lab.ref.replace('-', '\u2011')]]} /></MDisclosure>}
         {lab.paper && <><SectionLabel>Also on the paper</SectionLabel><Slab><KV rows={lab.paper} /></Slab></>}
       </div>
@@ -169,12 +167,11 @@ function ScreenShare({ nav, params }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={`Share ${what}`} />
       <div className="scroll">
-        <Way at={0} ride="report" from={{ name: 'You', t: 'You' }} to={{ name: doc.name, icon: 'person', t: doc.name }} label={`From you to ${doc.name}, ${doc.spec}, ${doc.hospital}. They can view, not download or change. Nothing is shared yet`} />
+        <Way at={0} ride="report" from={{ name: 'You', t: 'You' }} to={{ name: doc.name, icon: 'person', t: doc.name, s: doc.hospital }} label={`From you to ${doc.name}, ${doc.spec}, ${doc.hospital}. They can view, not download or change. Nothing is shared yet`} />
         <p className="center gap-t">Every {kind} dated {days}</p>
         {span.none && <p className="small muted center">A record without a date counts as of today.</p>}
         <div className="gap-l" />
         <div role="group" aria-label="Share with"><Keys big items={DOCTORS.slice(0, 3).map(d => ({ obj: window.DB.faceOf(d.name), label: d.name.replace(/^Dr\. \S+ /, 'Dr. '), aria: `${d.name}, ${d.spec}, ${d.hospital}`, on: pick === d.id, onClick: () => setPick(d.id) }))} /></div>
-        <p className="small muted center gap-t" aria-live="polite">{doc.hospital}</p>
         <div className="gap-l" />
         <MSeg label="Access ends after" options={['24 hours', '7 days', '30 days']} value={expiry} onChange={setExpiry} />
         <div className="gap-l" />
@@ -185,4 +182,4 @@ function ScreenShare({ nav, params }) {
   );
 }
 
-Object.assign(window, { shareSpan, RecLeaf, ScreenEhr, ScreenCat, ScreenLabDetail, ScreenShare });
+Object.assign(window, { shareSpan, recDate, RecLeaf, labGauge, ScreenEhr, ScreenCat, ScreenLabDetail, ScreenShare });

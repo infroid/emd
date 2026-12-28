@@ -123,7 +123,7 @@ function DocFilterSheet({ applied, onApply, onClose }) {
         <div><SectionLabel>Sort by</SectionLabel><Pills label="Sort by" options={opts(SORTS)} value={f.sort} onChange={v => set('sort', v)} /></div>
         {slide('Fee', 'feeMax', 1500, 50, f.feeMax ? `Up to ₹${f.feeMax}` : 'Any')}
         <div>
-          <MRow title="Free today" end={<MSwitch label="Free today" on={f.online} onChange={v => set('online', v)} />} />
+          <MRow title="Available today" end={<MSwitch label="Available today" on={f.online} onChange={v => set('online', v)} />} />
           <MRow title="Verified only" end={<MSwitch label="Verified only, registration checked with the NMC" on={f.verifiedOnly} onChange={v => set('verifiedOnly', v)} />} />
         </div>
         <MDisclosure label={folded(f) ? `More filters, ${folded(f)} on` : 'More filters'} open={unfold}>
@@ -143,7 +143,7 @@ function DocFilterSheet({ applied, onApply, onClose }) {
 // ── Doctors tab ───────────────────────────────────────────────────────
 function ScreenDoctors({ nav }) {
   const all = useDsMemo(() => baseList(emptyFilters()), []);
-  const soon = all.filter(isReal).sort((a, b) => slotAt(a) - slotAt(b)).filter((d, i, l) => l.findIndex(x => x.specKey === d.specKey) === i).slice(0, 3);
+  const soon = all.filter(isReal).sort((a, b) => slotAt(a) - slotAt(b)).filter((d, i, l) => l.findIndex(x => x.specKey === d.specKey) === i).slice(0, 3), today = soon.every(d => slotAt(d) < 1440);
   const spec = (s) => nav.push('docResults', { filters: emptyFilters({ spec: s }) });
   return (
     <>
@@ -155,10 +155,10 @@ function ScreenDoctors({ nav }) {
           ...[['Cardiology', 'Heart'], ['Dentistry', 'Teeth'], ['Ophthalmology', 'Eyes']].map(([key, label]) => ({ obj: specPic(key), label, aria: `${label}, ${key}`, onClick: () => spec(key) })),
           { obj: 'stethoscope', label: 'All', aria: 'All specialities', onClick: () => nav.push('specialties') },
         ]} />
-        <SectionLabel action={`All ${all.length}`} onAction={() => nav.push('docResults', { filters: emptyFilters() })}>Free soonest</SectionLabel>
-        <Rings size={90} items={soon.map(d => ({ name: d.name, label: d.name.replace(/ .* /, ' '), s: <>{`${SHORT_SPEC[d.specKey]}, ₹${visitFee(d)}`}<br />{slotWords(d).replace('Today ', '')}</>, aria: `${d.name.replace(/ .* /, ' ')}, ${SHORT_SPEC[d.specKey]}, ₹${visitFee(d)}, ${slotWords(d)}. Full name ${d.name}`, onClick: () => openDoc(nav, d) }))} />
+        <SectionLabel action={`All ${all.length}`} onAction={() => nav.push('docResults', { filters: emptyFilters() })}>{today ? 'Available today' : 'Available soonest'}</SectionLabel>
+        <Rings size={90} items={soon.map(d => ({ name: d.name, label: d.name.replace(/ .* /, ' '), s: <>{`${SHORT_SPEC[d.specKey]}, ₹${visitFee(d)}`}<br />{today ? slotWords(d).replace('Today ', '') : slotWords(d)}</>, aria: `${d.name.replace(/ .* /, ' ')}, ${SHORT_SPEC[d.specKey]}, ₹${visitFee(d)}, ${slotWords(d)}. Full name ${d.name}`, onClick: () => openDoc(nav, d) }))} />
         <SectionLabel>From your records</SectionLabel>
-        <Slab>{DS_SUGGESTIONS.map(s => <MRow key={s.spec} pic={s.pic} title={s.tag} ariaLabel={`${s.tag}. See doctors for ${SHORT_SPEC[s.spec].toLowerCase()}, ${s.spec}`} onClick={() => spec(s.spec)} />)}</Slab>
+        <Slab>{DS_SUGGESTIONS.map(s => <MRow key={s.spec} pic={s.pic} title={s.tag} sub={SHORT_SPEC[s.spec]} ariaLabel={`${s.tag}. See doctors for ${SHORT_SPEC[s.spec].toLowerCase()}, ${s.spec}`} onClick={() => spec(s.spec)} />)}</Slab>
       </div>
     </>
   );

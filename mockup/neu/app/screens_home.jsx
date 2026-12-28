@@ -36,7 +36,7 @@ function useDoseSchedule() {
 // The day itself: what is due under the sunrise, the sun, the sunset and the moon
 function DosesSheet({ dose, onClose, onAll }) {
   const { track, fmt, NOW, medObj, setPending } = dose, groups = window.DB.DAY_PARTS.map(([obj, word], i) => ({ obj, word, doses: track.filter(t => window.DB.dayPart(t.at) === i) })).filter(g => g.doses.length);
-  // a full ring is taken, a red one is late, an empty one is still to come
+  // a full ring is taken, a red one is late, an empty one is still to come. A dose alone stands in the first of the two columns
   const ring = (t) => {
     const late = t.state === 'overdue', time = t.takenAt || fmt(t.at);
     return { obj: medObj(t.med.type), label: t.name, value: t.state === 'later' ? 0 : 1, max: 1, tone: late ? 'late' : 'done',
@@ -49,7 +49,7 @@ function DosesSheet({ dose, onClose, onAll }) {
         {groups.map(g => (
           <div key={g.word} className="pair" role="group" aria-label={g.word}>
             <div style={{ width: 64 }}><Signs items={[{ obj: g.obj, t: g.word }]} /></div>
-            <div style={{ width: '100%' }}><Rings cols={2} size={72} items={g.doses.map(ring)} /></div>
+            <div style={{ width: g.doses.length > 1 ? '100%' : 'calc((100% - 84px) / 2)' }}><Rings cols={Math.min(2, g.doses.length)} size={72} items={g.doses.map(ring)} /></div>
           </div>
         ))}
       </div>
@@ -61,19 +61,19 @@ function ScreenHome({ nav }) {
   const { USER, APPTS, NOTIFS, VITALS, vitalNow, leafOf } = window.DB;
   const [list, setList] = useHomeState(false), dose = useDoseSchedule(), d = dose.featured, late = d && d.at < dose.NOW;
   const next = APPTS.filter(a => a.status === 'upcoming' && a.mode !== 'Chat').sort((a, b) => apptAt(a) - apptAt(b))[0];
-  const all = Object.keys(VITALS).map(vitalNow), rings = [...all.filter(v => v.off), ...all.filter(v => !v.off && /hr|bp/.test(v.key))].slice(0, 2), leaf = next && leafOf(next.when);
-  const later = dose.track.find(t => t.state !== 'taken'), [taken, sayTaken] = useTaken();
+  const all = Object.keys(VITALS).map(vitalNow), off = all.filter(v => v.off), rings = [...off, ...all.filter(v => !v.off && /hr|bp/.test(v.key))].slice(0, Math.max(2, off.length)), leaf = next && leafOf(next.when);
+  const later = dose.track.find(t => t.state !== 'taken'), due = d && `${d.med.dose}, ${late ? 'late,' : 'due'} ${dose.fmt(d.at)}`, [taken, sayTaken] = useTaken();
   return (
     <>
       <MLargeHead greeting="Good afternoon" title={USER.first}
         trailing={<MIconBtn icon="bell" dot={NOTIFS.some(n => n.unread)} onClick={() => nav.push('notifications')} ariaLabel="Notifications" />} />
       <div className="scroll">
         <Dial parts={dose.track.map(t => (t.state === 'taken' ? 'done' : t.state === 'overdue' ? 'late' : 'todo'))}
-          taken={taken} onClick={() => (d ? dose.setPending(d) : setList(true))} label={d ? `Take ${d.med.name} ${d.med.dose}, due ${dose.fmt(d.at)}${late ? ', overdue' : ''}` : 'Doses today'}>
+          taken={taken} onClick={() => (d ? dose.setPending(d) : setList(true))} label={d ? `Take ${d.med.name} ${due}` : 'Doses today'}>
           {d ? <>
             <Obj name={dose.medObj(d.med.type)} size={64} />
             <span className="t">{d.med.name}</span>
-            <span className={`s ${late ? 'bad' : ''}`}>{d.med.dose}, due {dose.fmt(d.at)}</span>
+            <span className={`s ${late ? 'bad' : ''}`}>{due}</span>
             <span className="go">Take</span>
           </> : <>
             <I name="check-lg" style={{ fontSize: 40, color: 'var(--action-text)' }} />
@@ -81,7 +81,7 @@ function ScreenHome({ nav }) {
             {later && <span className="s">{later.name} at {dose.fmt(later.at)}</span>}
           </>}
         </Dial>
-        <button type="button" className="under" onClick={() => setList(true)}>{dose.takenCount} of {dose.total} taken<I name="chevron-right" /></button>
+        <button type="button" className="under" onClick={() => setList(true)}>{dose.takenCount} of {dose.total} doses taken<I name="chevron-right" /></button>
         {dose.blocked.length > 0 && <Slab>{dose.blocked.map(b => <MRow key={b.id} pic={dose.medObj(b.med.type)} title={`${b.med.name}, ${dose.fmt(b.at)}`} sub="No dose recorded, ask your prescriber" tone="warn" onClick={() => nav.push('rxDetail', { id: b.med.id })} />)}</Slab>}
         {next && <Slab><MRow lead={<Avatar name={next.doc}>{next.initials}</Avatar>} title={next.doc} sub={`${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} chev={false} end={leaf && <Leaf {...leaf} />} ariaLabel={`${next.doc}, ${next.when.replace(',', '')}, ${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} onClick={() => nav.push('apptDetail', { id: next.id })} /></Slab>}
         <div className="gap-l" />

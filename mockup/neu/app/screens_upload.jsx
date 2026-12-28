@@ -70,25 +70,23 @@ function UpReview({ nav, meta, fields, setFields, cat, setCat, onSave }) {
     close(); nav.toast(v === sheet.read ? 'Checked' : 'Corrected. The original is unchanged', 'check2');
   };
   const said = (f) => `${f.k}, ${f.v ? `${f.v} ${f.unit || ''}` : f.checked ? 'blank' : 'not read'}. ${open.includes(f) ? `${f.why} Please check` : f.checked ? 'Checked by you' : 'Read clearly'}`;
-  const gauge = (f) => { const [min, max, lo, hi] = upScale(f), n = parseFloat(f.v); return { value: isNaN(n) ? undefined : n, min, max, lo: lo > min ? lo : undefined, hi: hi < max ? hi : undefined }; };
   const row = (f) => <MRow key={f.k} lead={<Avatar pic={(f.k === 'Patient' && window.DB.faceOf(f.v)) || UP_PICS[f.k]} />} title={f.v || 'Blank'} sub={f.checked ? `${f.k}, checked by you` : f.k} ariaLabel={said(f)} onClick={() => setSheet(f)} />;
   return (
     <>
       <div className="scroll">
         <h2 className="say center">{open.length ? `Please check ${open.length} value${open.length > 1 ? 's' : ''}` : 'Is this right?'}</h2>
-        <p className="muted center">Nothing is saved yet</p>
-        <div className="gap" />
+        <div className="gap-s" />
         {open.map(f => (upScale(f) ? (
           <React.Fragment key={f.k}>
-            <Dial size={200} tone="watch" {...gauge(f)} onClick={() => setSheet(f)} label={said(f)}><span className="s">{f.k}</span><span className="n">{f.v || '?'}</span><span className="s">{f.unit}</span></Dial>
+            <Dial size={200} tone="watch" {...labGauge(f.v, upScale(f))} onClick={() => setSheet(f)} label={said(f)}><span className="s">{f.k}</span><span className="n">{f.v || '?'}</span><span className="s">{f.unit}</span></Dial>
             {f.maybe && <p className="center warn strong gap-t">{f.maybe.join(' or ')}?</p>}
-            <div className="gap" />
+            <div className="gap-s" />
           </React.Fragment>
         ) : <Slab key={f.k}><MRow lead={<Avatar pic={UP_PICS[f.k]} />} title={f.k} sub="Could not be read" tone="warn" ariaLabel={said(f)} onClick={() => setSheet(f)} /></Slab>))}
-        {twin && <><div className="gap-s" /><StateLine icon="files" tone="warn" act="Look" onAct={() => setSheet('twin')}>Already in your records?</StateLine></>}
         <SectionLabel>{open.length ? 'Read clearly' : 'On the paper'}</SectionLabel>
-        <Rings cols={measured.length > 3 ? 2 : 3} items={measured.map(f => ({ ...gauge(f), n: f.v || 'Blank', u: f.v && f.unit, label: f.k, s: f.checked && 'Checked by you', aria: said(f), onClick: () => setSheet(f) }))} />
-        <div className="gap-l" />
+        <Rings size={76} cols={measured.length > 3 ? 2 : 3} items={measured.map(f => ({ ...labGauge(f.v, upScale(f)), n: f.v || 'Blank', u: f.v && f.unit, label: f.k.replace(' / ', '/'), s: f.checked && 'Checked by you', aria: said(f), onClick: () => setSheet(f) }))} />
+        <div className="gap-s" />
+        {twin && <><StateLine icon="files" tone="warn" act="Look" onAct={() => setSheet('twin')}>Already in your records?</StateLine><div className="gap-s" /></>}
         <Slab>{rest.filter(f => !upScale(f)).map(row)}</Slab>
         <SectionLabel>Saved with it</SectionLabel>
         <Slab>
@@ -170,7 +168,7 @@ function ScreenUpload({ nav }) {
 
   return (
     <>
-      {stage !== 'filed' && <MHeader title={{ review: 'Check and save', provider: 'Hospital or lab' }[stage] || 'Add a record'} leading={<MBack onClick={back} />}
+      {stage !== 'filed' && <MHeader title={{ review: 'Check and save', provider: 'Hospital or lab' }[stage] || 'Add a record'} sub={stage === 'review' && 'Nothing is saved yet'} leading={<MBack onClick={back} />}
         trailing={stage === 'review' && <MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setMenu(true)} />} />}
       {menu && <MMenu onClose={() => setMenu(false)} items={[
         { icon: 'file-earmark-lock', label: 'Save the original only', onClick: () => file('original') },
@@ -184,8 +182,8 @@ function ScreenUpload({ nav }) {
           <Keys big cols={2} items={[
             { obj: 'photo', label: 'Photos', aria: 'Photos, choose a photo', onClick: () => start('photos', 'upload') },
             { obj: 'pdf', label: 'File', aria: 'File, choose a file', onClick: () => start('file', 'upload') },
-            { obj: 'hospital', label: 'Hospital or lab', aria: 'Hospital or lab, with your ABHA consent', onClick: () => setStage('provider') },
-            { obj: 'watch', label: 'Apple Health', aria: 'Apple Health, vitals, steps and sleep', onClick: () => start('health', 'reading', 'Apple Health') },
+            { obj: 'hospital', label: 'Hospital or lab', s: 'With ABHA consent', onClick: () => setStage('provider') },
+            { obj: 'watch', label: 'Apple Health', s: 'Vitals, steps, sleep', onClick: () => start('health', 'reading', 'Apple Health') },
           ]} />
           <div className="gap-l" />
           <p className="center">You check it before anything is saved.</p>

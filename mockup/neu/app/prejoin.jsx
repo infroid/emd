@@ -111,13 +111,13 @@ function PreJoinSheet({ doctor, appt, test: only, onCancel, onJoin }) {
       <div className="sheet" ref={box} role="dialog" aria-modal="true" aria-labelledby="pj-title" aria-describedby="pj-sub" tabIndex={-1}>
         <div className="handle" />
         <h3 id="pj-title">{only ? 'Test camera and microphone' : shut === 'late' ? 'This visit is over' : shut ? 'Not time yet' : 'Ready to join?'}</h3>
-        <p id="pj-sub">{only ? 'Turn each one on. Nothing is sent.' : shut === 'late' ? `It was held until ${apptClock(appt, 10)}. Write to ${doctor.name} to find a new time.` : shut ? 'Try your camera and microphone now. Nothing is sent.' : 'All is off until you turn it on.'}</p>
+        <p id="pj-sub">{only ? 'Turn each one on. Nothing is sent.' : shut === 'late' ? `It was held until ${apptClock(appt, 10)}. Write to ${doctor.name} to find a new time.` : shut ? 'Try your camera and microphone now. Nothing is sent.' : cam ? `Only you see this until you join ${doctor.name}.` : 'All is off until you turn it on.'}</p>
         <div className="body long">
           {offline && <StateLine icon="cloud-slash" tone="warn" act={checking ? 'Checking…' : 'Try again'} onAct={retry} busy={checking}>You are offline</StateLine>}
           {shut === 'early' && <Facts items={[[apptAt(appt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), apptDay(appt).split(' ')[0]], [apptClock(appt, -15), 'Call opens']]} />}
           {test && <div className="gap" />}
           {/* your own picture takes the place of the two of you, so the switch stays under the finger */}
-          {!test && !cam && <Way from={{ name: 'You', t: 'You' }} to={{ name: doctor.name, t: doctor.name }} ride="video" label={`You and ${doctor.name}, ${appt ? `${appt.when}, ${appt.time}` : 'now'}`} />}
+          {!test && !cam && <Way from={{ name: 'You', t: 'You' }} to={{ name: doctor.name, t: doctor.name, s: appt && appt.time }} ride="video" label={`You and ${doctor.name}, ${appt ? `${appt.when}, ${appt.time}` : 'now'}`} />}
           {cam && <div className="finder" style={{ width: '100%', height: 150 }} role="img" aria-label="Your camera picture. Only you see it"><Avatar large name={window.DB.USER.name} /></div>}
           {row('camera-video', 'Camera', camNote, env.camBlocked && 'warn', cam, (v) => ask('camera', v), 'camera')}
           {row('mic', 'Microphone', micNote, env.micMissing && 'warn', mic, (v) => ask('mic', v), 'mic')}

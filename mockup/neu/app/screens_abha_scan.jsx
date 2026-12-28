@@ -5,9 +5,10 @@ const { useState: useScanState, useEffect: useScanEffect } = React;
 
 // Sample data is written in English with dots and dashes. This turns it into a plain line, and into Hindi when that is on
 const ABHA_HI = [[/Govt\. health centre/, 'सरकारी स्वास्थ्य केंद्र'], [/Diagnostic lab/, 'जाँच लैब'], [/Hospital/, 'अस्पताल'], [/Clinic/, 'क्लिनिक'], [/Bengaluru/, 'बेंगलुरु'], [/Daughter/, 'बेटी'], [/Son/, 'बेटा'],
-  [/today/, 'आज'], [/^in (.*)/, '$1 में'], [/days ago/, 'दिन पहले'], [/weeks? ago/, 'हफ़्ते पहले'], [/days/, 'दिन'], [/months/, 'महीने'], [/Jan /, 'जनवरी '], [/just now/, 'अभी']];
+  [/today/i, 'आज'], [/yesterday/i, 'कल'], [/just now/, 'अभी'], [/^in (.*)/, '$1 में'], [/ ago/, ' पहले'], [/\bh\b|hours?/, 'घंटे'], [/days?/, 'दिन'], [/weeks?/, 'हफ़्ते'], [/months?/, 'महीने'], [/years?/, 'साल'], [/India time/, 'भारतीय समय']];
+const HI_MONTHS = 'जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर'.split(' ');
 const abhaPlain = (s) => String(s || '').replace(/ [—·] /g, ', ');
-const abhaWords = (tr, s) => { const en = abhaPlain(s); return tr(en, ABHA_HI.reduce((t, [from, to]) => t.replace(from, to), en)); };
+const abhaWords = (tr, s) => { const en = abhaPlain(s), { MONTH_WORDS, monthAt } = window.DB; return tr(en, ABHA_HI.reduce((t, [from, to]) => t.replace(from, to), en.replace(new RegExp(`\\b${MONTH_WORDS}`, 'g'), (m) => HI_MONTHS[monthAt(m)]))); };
 const abhaDay = (d) => d.replace(/^0/, '').replace(' 2026', '');   // this year needs no year
 
 // ── Scan and share: camera, consent, a short wait, the token ──────────
@@ -24,7 +25,7 @@ function ScanToken({ nav, tr }) {
         <div className="gap" />
         <h2 className="say center" role="status">{tr(`Go to counter ${SCAN_AT.counter} when it shows`, `टोकन दिखने पर काउंटर ${SCAN_AT.counter} पर जाएँ`)}</h2>
         <div className="gap-l" />
-        <Facts items={[[SCAN_AT.ahead, tr('Before you', 'आपसे पहले')], [tr('~12 min', '~12 मिनट'), tr('Wait', 'इंतज़ार')]]} />
+        <Facts items={[[SCAN_AT.ahead, tr('Before you', 'आपसे पहले')], [tr('About 12 min', 'लगभग 12 मिनट'), tr('Wait', 'इंतज़ार')]]} />
         <div className="gap-l" />
         <p className="small muted center">{tr('Today’s prescription and lab reports will link to your ABHA.', 'आज की पर्ची और लैब रिपोर्ट आपके ABHA से जुड़ेंगी।')}</p>
       </div>
@@ -51,7 +52,7 @@ function ScreenAbhaScan({ nav }) {
   if (stage === 'token') return <ScanToken nav={nav} tr={tr} />;
   return (
     <>
-      <MHeader leading={<MBack icon="x-lg" ariaLabel={tr('Close', 'बंद करें')} onClick={() => nav.pop()} />} title={tr('Scan and share', 'स्कैन और शेयर')}
+      <MHeader leading={<MBack icon="x-lg" ariaLabel={tr('Close', 'बंद करें')} onClick={() => nav.pop()} />} title={tr('Check in', 'चेक इन')} sub={tr('Scan and share', 'स्कैन और शेयर')}
         trailing={stage !== 'issuing' && <MIconBtn icon="lightning-charge" on={flash} ariaLabel={tr('Flash', 'फ्लैश')} onClick={() => setFlash(!flash)} />} />
       <div className="cam">
         {stage === 'issuing' ? <>
@@ -63,7 +64,7 @@ function ScreenAbhaScan({ nav }) {
           <div className="finder"><span className="plate"><QrMock size={136} seed="lakeside-hospital-opd" /></span><i /></div>
           <div className="gap-s" />
           <h2>{tr('Point at the ABHA QR code', 'ABHA QR कोड पर कैमरा रखें')}</h2>
-          <p className="sr">{tr('At a registration desk, pharmacy or lab', 'रजिस्ट्रेशन डेस्क, फार्मेसी या लैब पर')}</p>
+          <p className="muted">{tr('At a registration desk, pharmacy or lab', 'रजिस्ट्रेशन डेस्क, फार्मेसी या लैब पर')}</p>
         </>}
       </div>
       {stage === 'confirm' && (
@@ -89,10 +90,10 @@ function ScreenAbhaRecords({ nav }) {
     if (window.NetSim.offline) { nav.toast(tr('Still offline. Your saved records are here', 'अभी ऑफ़लाइन। आपके सहेजे रिकॉर्ड यहाँ हैं'), 'cloud-slash'); return; }
     setBusy(true); timer.current = setTimeout(() => setBusy(false), 1400);
   };
-  // the kind as a picture, the day as a leaf. The hospital is spoken here and written on the record itself
+  // the kind as a picture, the day as a leaf. The hospital is spoken here and written on the record itself. In Hindi the kind comes first and the hospital's own title under it
   const row = (r) => {
-    const title = abhaPlain(r.title), [name, of] = title.split(', '), when = abhaDay(r.date), sub = `${r.facility}, ${when}`, [d, m] = when.split(' ');
-    return <MRow key={r.id} pic={/x-ray/i.test(title) ? 'xray' : coPic(r.hiType)} title={name} sub={of} end={<Leaf d={d} m={m} />} ariaLabel={`${title}, ${sub}`} onClick={() => (r.go ? nav.push(...r.go) : nav.push('recordDetail', { cat: { OPConsultation: 'notes', Prescription: 'rx', ImmunizationRecord: 'vax', DischargeSummary: 'discharge' }[r.hiType] || (/x-ray/i.test(title) ? 'imaging' : 'labs'), title, sub, status: tr('Fetched', 'प्राप्त'), tone: 'teal' }))} />;
+    const title = abhaPlain(r.title), [name, of] = title.split(', ').map(w => w[0].toUpperCase() + w.slice(1)), when = abhaDay(r.date), sub = `${r.facility}, ${when}`, kind = hiWords([r.hiType], tr), [d, m] = abhaWords(tr, when).split(' ');
+    return <MRow key={r.id} pic={/x-ray/i.test(title) ? 'xray' : coPic(r.hiType)} title={tr(name, kind)} sub={tr(of, title)} end={<Leaf d={d} m={m} />} ariaLabel={tr(`${title}, ${sub}`, `${kind}, ${title}, ${r.facility}, ${abhaWords(tr, when)}`)} onClick={() => (r.go ? nav.push(...r.go) : nav.push('recordDetail', { cat: { OPConsultation: 'notes', Prescription: 'rx', ImmunizationRecord: 'vax', DischargeSummary: 'discharge' }[r.hiType] || (/x-ray/i.test(title) ? 'imaging' : 'labs'), title, sub, status: 'Fetched', tone: 'teal' }))} />;
   };
   const fresh = records.filter(r => r.fresh), rest = records.filter(r => !r.fresh);
   return (

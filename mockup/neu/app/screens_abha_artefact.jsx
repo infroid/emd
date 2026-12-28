@@ -66,8 +66,6 @@ function buildArtefact(item, kind, id) {
 }
 
 // ── Screen ────────────────────────────────────────────────────────────
-const ART_PURPOSE_HI = { 'Care Management': 'इलाज', 'Break the Glass': 'आपात स्थिति', 'Self Requested': 'आपके अपने उपयोग', 'Public Health': 'जन स्वास्थ्य', 'Healthcare Payment': 'इलाज के भुगतान' };
-
 function RawRecordSheet({ artefact, asked, nav, tr, onClose }) {
   const json = JSON.stringify(artefact, null, 2);
   const copy = async () => {
@@ -90,29 +88,19 @@ function ScreenConsentArtefact({ nav, params }) {
   const item = (asked ? A.requests : A.consents).find(x => x.id === (params && params.id));
   const head = <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Consent', 'सहमति')} trailing={<LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />;
   if (!item) return <>{head}<div className="scroll"><StateEmpty obj="lock" title={tr('This consent is no longer available', 'यह सहमति अब उपलब्ध नहीं है')} actionLabel={tr('Go back', 'वापस जाएँ')} onAction={() => nav.pop()} /></div></>;
-
-  const who = item.grantedTo || item.requester, types = item.hiTypes || [], n = tr(`${types.length} ${types.length === 1 ? 'kind' : 'kinds'}`, `${types.length} तरह के`), why = tr(item.purpose.toLowerCase(), ART_PURPOSE_HI[item.purpose] || item.purpose), day = (d) => d.replace(/^0/, ''), since = item.from.slice(-4) === item.to.slice(-4) ? day(item.from).slice(0, -5) : day(item.from);
   return (
     <>
       {head}
       <div className="scroll">
-        <Moment small obj={asked ? 'lock' : 'key'} title={asked ? tr(`${who} asks to see ${n}`, `${who} ${n} देखना चाहते हैं`) : tr(`${who} can see ${n}`, `${who} ${n} देख सकते हैं`)}>
-          <p>{asked ? tr('Nothing is shared until you approve.', 'आपकी स्वीकृति तक कुछ साझा नहीं होता।') : tr('You can stop it any time.', 'आप इसे कभी भी रोक सकते हैं।')}</p>
-        </Moment>
-        <div className="gap" />
+        <ConsentPicture c={item} />
+        <div className="gap-l" />
         <Signs items={[
-          { icon: 'eye', t: tr('View only', 'केवल देखना') },
           { icon: 'clock-history', t: tr('Every view logged', 'हर पहुँच दर्ज') },
-          { icon: 'pen', t: asked ? tr('Not signed yet', 'अभी हस्ताक्षर नहीं') : tr('Signed, HIE-CM', 'हस्ताक्षरित, HIE-CM') },
+          asked ? { icon: 'lock', t: tr('Nothing shared yet', 'अभी कुछ साझा नहीं') } : { icon: 'x-circle', t: tr('Stop any time', 'कभी भी रोकें') },
+          { icon: 'pen', t: asked ? tr('Not signed yet', 'अभी हस्ताक्षर नहीं') : tr('Signed', 'हस्ताक्षरित') },
         ]} />
         <div className="gap-l" />
-        <Slab><KV rows={[
-          [tr('For', 'किसलिए'), why],
-          [tr('Records', 'रिकॉर्ड'), hiWords(types, tr)],
-          [tr('Dated', 'तारीख'), tr(`${since} to ${day(item.to)}`, `${since} से ${day(item.to)}`)],
-          [asked ? tr('Would last', 'चलेगी') : tr('Ends', 'ख़त्म होगी'), abhaWords(tr, item.expires || item.expiry)],
-        ]} /></Slab>
-        <Slab><MRow pic="report" title={tr('Raw record', 'मूल रिकॉर्ड')} ariaLabel={tr('Raw record, the file behind it, for developers', 'मूल रिकॉर्ड, इसके पीछे की फ़ाइल, डेवलपर के लिए')} onClick={() => setRaw(true)} /></Slab>
+        <Slab><MRow pic="pdf" title={tr('For developers', 'डेवलपर के लिए')} sub={tr('Raw record', 'मूल रिकॉर्ड')} onClick={() => setRaw(true)} /></Slab>
       </div>
       {raw && <RawRecordSheet artefact={buildArtefact(item, kind, A.identity)} asked={asked} nav={nav} tr={tr} onClose={() => setRaw(false)} />}
     </>
