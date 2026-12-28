@@ -2,5 +2,193 @@
   "profileLanguage": "Language",
   "profileLanguageBoth": "English or हिन्दी",
   "profileLanguageSet": "The app is in English now",
-  "profileLanguageHere": "Changed on this phone only"
+  "profileLanguageHere": "Changed on this phone only",
+  "profileTitle": "You",
+  "profileSayEdit": "{name}, number ending {end}. Edit your details",
+  "@profileSayEdit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "profileMedicalId": "Medical ID",
+  "profileIncomplete": "Incomplete",
+  "profileAbha": "ABHA",
+  "profileNotLinked": "Not linked",
+  "profileSayAbha": "ABHA, number ending {end}",
+  "@profileSayAbha": {
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "profileContacts": "Contacts",
+  "profileContactsOf": "Contacts, {n}",
+  "@profileContactsOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSayContacts": "Emergency contacts, {n} saved",
+  "@profileSayContacts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "profileNoneYet": "None yet",
+  "profileInsurance": "Insurance",
+  "profileSayInsurance": "Insurance, {insurer}",
+  "@profileSayInsurance": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "profileMainDoctor": "Main doctor",
+  "profileSayMainDoctor": "Main doctor, {name}",
+  "@profileSayMainDoctor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNotChosen": "Not chosen",
+  "profileFamily": "Family",
+  "profileSayFamily": "Family and sharing",
+  "profileSettings": "Settings",
+  "profilePrivacy": "Privacy",
+  "profileNotifications": "Notifications",
+  "profileReminders": "Reminders",
+  "profileDevices": "Devices",
+  "profileSayDevices": "Devices, where your readings come from",
+  "profileThisPhone": "This phone",
+  "profileSayThisPhone": "This phone, what works on it",
+  "profileDarkTheme": "Dark theme",
+  "profileLanguageName": "English",
+  "profileHelp": "Help",
+  "profileLaws": "Laws",
+  "profileSayLaws": "Laws and rules we design for",
+  "profileSignOut": "Sign out",
+  "profileSignOutAsk": "Sign out?",
+  "profileSignOutSub": "This deletes what is only on this phone:",
+  "profileSignOutReadings": "Readings",
+  "profileSignOutDoses": "Doses taken",
+  "profileStay": "Stay signed in",
+  "profileSignedOut": "You are signed out",
+  "profileDetails": "Your details",
+  "profileName": "Full name",
+  "profilePhone": "Phone number",
+  "profileEmail": "Email",
+  "profileBirthDate": "Date of birth",
+  "profileSex": "Sex",
+  "profileSexIs": "{sex, select, male{Male} female{Female} other{Other}}",
+  "@profileSexIs": {
+    "placeholders": {
+      "sex": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNotGiven": "Not given",
+  "profileAddress": "Address",
+  "profileUnchecked": "Not checked, so not for signing in yet",
+  "profileFault": "{field, select, name{Enter your name} phone{Enter a full phone number} email{Enter a full email address} birthDate{This day is still to come} other{Check this}}",
+  "@profileFault": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSave": "Save",
+  "profileSaved": "Your details are saved",
+  "profileSavedPhone": "Saved. The new number is not checked.",
+  "profileSavedEmail": "Saved. The new email is not checked.",
+  "profileSavedBoth": "Saved. The new number and email are not checked.",
+  "profileLeaveAsk": "Leave without saving?",
+  "profileLeave": "Leave",
+  "profileKeepEditing": "Keep editing",
+  "profileCare": "Your care",
+  "profileSos": "SOS",
+  "profileAlwaysOn": "Always on",
+  "profileTestResults": "Test results",
+  "profileMedicines": "Medicines",
+  "profileSayDoses": "Medicines, dose reminders",
+  "profileVisits": "Visits",
+  "profileSharedRecords": "Shared records",
+  "profileNews": "News",
+  "profileHealthTips": "Health tips",
+  "profileProductNews": "Product news",
+  "profileNoneSet": "None set",
+  "profileNoDoseRings": "No dose rings",
+  "profileSilenceAsk": "{n, plural, =1{Silence your dose reminder?} other{Silence {n} dose reminders?}}",
+  "@profileSilenceAsk": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSilenceSub": "This phone will not ring for any dose.",
+  "profileSilence": "Switch off",
+  "profileKeepRinging": "Keep them on",
+  "profileCantNotify": "This phone blocks our notifications",
+  "profileOnlyHere": "Only on this phone",
+  "profileOnlyHereWhy": "If you lose it, your readings are gone.",
+  "profileSkill": "{skill, select, trends{Trends and alerts} readReports{Read lab reports} speech{Hindi and English speech} plainWords{Plain words} other{{skill}}}",
+  "@profileSkill": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "profileOn": "On",
+  "profileOff": "Off",
+  "profileGet": "Get",
+  "profileSayGet": "Get {what}",
+  "@profileSayGet": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "profileGetting": "On its way",
+  "profileWifiOnly": "Downloads on Wi-Fi only",
+  "profileRemoveAsk": "Remove {what}?",
+  "@profileRemoveAsk": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "profileRemoveSub": "You can get it again any time.",
+  "profileRemove": "Remove",
+  "profileIfYes": "Only if you say yes",
+  "profileBackup": "Locked backup",
+  "profileNoCopy": "No copy made yet",
+  "profileBackupAsk": "Keep a locked backup?",
+  "profileBackupSub": "You can switch it off any time.",
+  "profileBackupWhat": "Readings, doses, reminders",
+  "profileBackupLeaves": "A copy leaves this phone",
+  "profileBackupNoShare": "Not shared with anyone",
+  "profileBackupDo": "Switch on backup",
+  "profileNotNow": "Not now",
+  "profileBackupOffAsk": "Switch off backup?",
+  "profileBackupOffSub": "Your readings stay on this phone only.",
+  "profileBackupOff": "Switch off",
+  "profileBackupIsOff": "Backup is off"
 }

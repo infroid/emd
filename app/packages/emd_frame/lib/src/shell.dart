@@ -59,33 +59,30 @@ class EmdShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screens = EmdRoutes.of(context), items = tabs(context);
-    return TabBarRoom(
-      room: 0,
-      child: Stack(
-        children: [
-          Positioned.fill(child: child),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: ValueListenableBuilder(
-              valueListenable: watcher.top,
-              builder: (context, top, _) {
-                final at = screens.byName[top.page]?.tab;
-                return _LastTab(
-                  at: at,
-                  builder: (context, last) => EmdTabBar(
-                    items: items,
-                    at: last,
-                    sunk: at == null || top.covered,
-                    onChanged: (i) => context.start(screens.screens.firstWhere((s) => s.tab == i).name!),
-                  ),
-                );
-              },
-            ),
+    return Stack(
+      children: [
+        Positioned.fill(child: child),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: ValueListenableBuilder(
+            valueListenable: watcher.top,
+            builder: (context, top, _) {
+              final at = screens.byName[top.page]?.tab;
+              return _LastTab(
+                at: at,
+                builder: (context, last) => EmdTabBar(
+                  items: items,
+                  at: last,
+                  sunk: at == null || top.covered,
+                  onChanged: (i) => context.start(screens.screens.firstWhere((s) => s.tab == i).name!),
+                ),
+              );
+            },
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

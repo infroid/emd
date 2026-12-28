@@ -40,7 +40,8 @@ class _AppMemoryState extends State<AppMemory> {
   var _kept = const <Override>[];
 
   void _startAgain(ProviderContainer last) {
-    final settings = last.read(phoneSettingsProvider).copyWith(searches: const []);
+    // the backup is a yes of one person, so it does not hold for the next
+    final settings = last.read(phoneSettingsProvider).copyWith(searches: const [], backup: false);
     final language = last.read(languageProvider), farewell = last.read(farewellProvider);
     setState(() {
       _sessions++;

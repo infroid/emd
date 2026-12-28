@@ -25,7 +25,7 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | To do this | Use | In `mockup/neu` |
 |---|---|---|
 | A page | `EmdPage` with `EmdHead` and `BackKey`, `EmdBigHead` on a tab, actions in `EmdFoot` | `MHeader`, `MLargeHead`, `.scroll`, `Foot` |
-| Hero | `EmdDial.parts/.share/.gauge` with `DiscTitle`, `DiscSmall`, `DiscNumber`, `DiscAction`; `EmdBig`; `EmdWho`; `Words.title` | `Dial`, `Big`, `Who`, `h2.say` |
+| Hero | `EmdDial.parts/.share/.gauge` with `DiscTitle`, `DiscSmall`, `DiscNumber`, `DiscAction`; `EmdBig`; `EmdWho`, `small` above many keys; `Words.title` | `Dial`, `Big`, `Who`, `h2.say` |
 | A line under the hero that opens a list | `EmdUnder` | `.under` |
 | Finished, or one object and one sentence | `EmdMoment`, `EmdDish` | `Moment`, `.dish` |
 | Small dials side by side, one at the end of a row | `EmdRings`, `EmdMiniDial.end` | `Rings`, `Dial mini` |

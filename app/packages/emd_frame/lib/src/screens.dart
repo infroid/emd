@@ -20,7 +20,9 @@ class EmdScreen extends GoRoute {
            key: state.pageKey,
            name: name,
            arguments: {...state.pathParameters, ...state.uri.queryParameters},
-           child: tab == null || tab == 0 ? screen(ScreenParams(state)) : _TabRoot(child: screen(ScreenParams(state))),
+           child: tab == null
+               ? screen(ScreenParams(state))
+               : _TabRoot(first: tab == 0, child: screen(ScreenParams(state))),
          ),
        );
 
@@ -50,15 +52,17 @@ class ScreenParams {
   bool has(String name) => _all[name] == 'true';
 }
 
-/// The phone's own Back on another tab goes to the first one before it leaves the app.
+/// The end of the page scrolls clear of the bottom bar, and the phone's own Back on another tab goes to the first one before it leaves
+/// the app.
 class _TabRoot extends StatelessWidget {
-  const _TabRoot({required this.child});
+  const _TabRoot({required this.first, required this.child});
+  final bool first;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => PopScope(
-    canPop: false,
+    canPop: first,
     onPopInvokedWithResult: (popped, _) => popped ? null : context.start(EmdRoutes.of(context).home),
-    child: child,
+    child: TabBarRoom(room: EmdSpace.tabBar + context.safeBottom, child: child),
   );
 }

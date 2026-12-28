@@ -131,9 +131,10 @@ void main() {
 
   testWidgets('a page opens on top, goes back, and the bar sinks and rises', (tester) async {
     final phone = await openPhone(tester, _app(), still: false);
-    expect((phone.page, barIsUp(tester)), ('home', true));
+    double room() => TabBarRoom.of(tester.element(find.byType(EmdPage).last));
+    expect((phone.page, barIsUp(tester), room()), ('home', true, 88));
     await phone.press('Open');
-    expect((phone.page, barIsUp(tester)), ('thing', false));
+    expect((phone.page, barIsUp(tester), room()), ('thing', false, 0));
     expect(find.text('thing 7 home'), findsOneWidget);
     await phone.press('Back');
     expect((phone.page, barIsUp(tester)), ('home', true));
@@ -224,7 +225,9 @@ void main() {
     await wait();
     final first = memory();
     first.read(sessionProvider.notifier).open('one');
-    first.read(phoneSettingsProvider.notifier).setLook(LookChoice.dark);
+    first.read(phoneSettingsProvider.notifier)
+      ..setLook(LookChoice.dark)
+      ..setBackup(true);
     final kept = first.listen(medicinesProvider, (_, _) {});
     await wait();
     expect(kept.read().value, isNotEmpty);
@@ -234,6 +237,7 @@ void main() {
     expect(memory(), isNot(first));
     expect(memory().read(medicinesProvider).value, isNull);
     expect(memory().read(phoneSettingsProvider).look, LookChoice.dark);
+    expect(memory().read(phoneSettingsProvider).backup, isFalse);
     expect(find.text('Bye'), findsOneWidget);
     expect(find.text('welcome'), findsOneWidget);
     await tester.pump(const Duration(seconds: 10));

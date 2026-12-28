@@ -46,7 +46,7 @@ class LookCount {
         case final RenderParagraph text:
           _read(text.text.toPlainText(includePlaceholders: false));
         case final RenderRelief relief when !head:
-          if (relief.isUp) raised.add(own ?? e);
+          if (relief.isUp && !_isWell(own?.widget)) raised.add(own ?? e);
           if (relief.isDent) pressed.add(own ?? e);
       }
     }
@@ -78,6 +78,16 @@ class LookCount {
       w is EmdBeads ||
       w is EmdDial ||
       w is EmdTalkBar;
+
+  /// What rolls in a groove of its own is not one more part on the sheet: the groove counts, as in `mockup/neu/check.mjs`.
+  static bool _isWell(Widget? w) =>
+      w is EmdSwitch ||
+      w is EmdSeg ||
+      w is EmdDays ||
+      w is EmdStepper ||
+      w is EmdSlider ||
+      w is EmdRange ||
+      w is EmdTrack;
 
   static bool _isPicture(Widget w) =>
       w is EmdObject ||
