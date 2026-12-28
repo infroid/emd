@@ -14163,7 +14163,8 @@
      "recipient",
      "conditions",
      "medicines",
-     "allergiesNotShared"
+     "allergiesNotShared",
+     "collectMinutes"
     ],
     "properties": {
      "recipient": {
@@ -14186,6 +14187,10 @@
      "allergiesNotShared": {
       "type": "integer",
       "description": "How many allergies the person has recorded. They are not handed over, and a meal plan made without them can harm. So above 0 the\napp asks the person to tell the recipient about them. A clinician has to check this rule.\n"
+     },
+     "collectMinutes": {
+      "type": "integer",
+      "description": "How long the recipient can collect the details after the person agreed. The app says so before it asks"
      }
     }
    },

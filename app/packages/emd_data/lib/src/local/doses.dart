@@ -21,6 +21,12 @@ class TakenDoses extends Notifier<List<TakenDose>> {
   List<TakenDose> build() => usesSamples ? sampleTaken(ref.watch(clockProvider).now()) : const [];
 
   void _add(TakenDose dose) => state = [...state, dose]..sort((a, b) => a.at.compareTo(b.at));
+
+  /// When a medicine is deleted, its doses go too.
+  void forget(String medicineId) => state = [
+    for (final d in state)
+      if (d.medicineId != medicineId) d,
+  ];
 }
 
 /// How many of each medicine are left, by its id. Stays on the phone.

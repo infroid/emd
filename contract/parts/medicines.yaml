@@ -372,7 +372,7 @@ components:
         name: { type: string }
     DietSharePreview:
       type: object
-      required: [recipient, conditions, medicines, allergiesNotShared]
+      required: [recipient, conditions, medicines, allergiesNotShared, collectMinutes]
       properties:
         recipient: { $ref: "#/components/schemas/DietRecipient" }
         conditions: { type: array, items: { type: string }, description: "As in the person's Medical ID" }
@@ -382,6 +382,9 @@ components:
           description: |
             How many allergies the person has recorded. They are not handed over, and a meal plan made without them can harm. So above 0 the
             app asks the person to tell the recipient about them. A clinician has to check this rule.
+        collectMinutes:
+          type: integer
+          description: How long the recipient can collect the details after the person agreed. The app says so before it asks
     ShareForDietRequest:
       type: object
       description: The consent. It names everything the person saw, so nothing else can go along with it

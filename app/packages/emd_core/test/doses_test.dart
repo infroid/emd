@@ -8,6 +8,8 @@ Medicine med(
   num? amount = 1,
   MedicineUnit unit = MedicineUnit.tablet,
   MedicineUnit? pack,
+  Day? from,
+  int? days,
 }) => Medicine(
   id: id,
   status: MedicineStatus.active,
@@ -20,6 +22,8 @@ Medicine med(
     times: [for (final t in times) MedicineTime(partOfDay: MedicinePartOfDay.morning, at: t)],
   ),
   pack: pack == null ? null : MedicineQuantity(amount: 60, unit: pack),
+  startsOn: from,
+  courseDays: days,
 );
 
 final now = DateTime.utc(2026, 6, 12, 7, 35), today = now.indiaDay; // 1:05 PM in India
@@ -66,5 +70,16 @@ void main() {
   test('a dose takes its amount from the pack only when both are counted alike', () {
     expect(packUnitsPerDose(med('gel', [], amount: 2, unit: MedicineUnit.g, pack: MedicineUnit.g)), 2);
     expect(packUnitsPerDose(med('pen', [], amount: 20, unit: MedicineUnit.unit, pack: MedicineUnit.dose)), 1);
+  });
+
+  test('without a pack the form says what is counted, so two tablets are two', () {
+    expect(countUnitOf(med('added', [])), MedicineUnit.tablet);
+    expect(packUnitsPerDose(med('added', [], amount: 2)), 2);
+  });
+
+  test('nothing is due before the first day of a course or after its last one', () {
+    final week = med('week', ['08:00'], from: today, days: 7);
+    int due(int away) => planFor(today.add(away), [week]).length;
+    expect([-1, 0, 6, 7].map(due), [0, 1, 1, 0]);
   });
 }

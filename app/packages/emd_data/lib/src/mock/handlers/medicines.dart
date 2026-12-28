@@ -75,7 +75,7 @@ Object? _shareForDiet(MockCall c) {
     ...c.server.sample('shareForDiet') as Json,
     'medicines': now,
     'sharedAt': stamp(c.now),
-    'endsAt': stamp(c.now.add(const Duration(minutes: 15))),
+    'endsAt': stamp(c.now.add(Duration(minutes: seen['collectMinutes'] as int))),
   };
 }
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
@@ -142,8 +144,8 @@ class EmdTimes<T> extends StatelessWidget {
   }
 }
 
-/// Less and more, one at a time.
-class EmdStepper extends StatelessWidget {
+/// Less and more, one at a time. Holding a key goes on by itself, for a count that is far off.
+class EmdStepper extends StatefulWidget {
   const EmdStepper({
     super.key,
     required this.value,
@@ -165,6 +167,35 @@ class EmdStepper extends StatelessWidget {
   final String? words;
 
   @override
+  State<EmdStepper> createState() => _EmdStepperState();
+}
+
+class _EmdStepperState extends State<EmdStepper> {
+  Timer? _held;
+
+  /// The value one step on. Null at the end. From half a tablet the last step goes to none.
+  num? _next(num step) {
+    final to = (widget.value + step).clamp(widget.min, widget.max);
+    return to == widget.value ? null : to;
+  }
+
+  void _hold(num step) {
+    _let();
+    _held = Timer.periodic(const Duration(milliseconds: 80), (_) {
+      final to = _next(step);
+      to == null ? _let() : widget.onChanged(to);
+    });
+  }
+
+  void _let() => _held?.cancel();
+
+  @override
+  void dispose() {
+    _let();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => Semantics(
     container: true,
     explicitChildNodes: true,
@@ -180,37 +211,45 @@ class EmdStepper extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 6,
           children: [
-            _key(context, EmdIcons.dash, less, value - step >= min ? () => onChanged(value - step) : null),
+            _key(context, EmdIcons.dash, widget.less, -widget.step),
             ConstrainedBox(
               constraints: const BoxConstraints(minWidth: 44),
               child: Semantics(
                 liveRegion: true,
                 child: Text(
-                  words ?? '$value',
+                  widget.words ?? '${widget.value}',
                   textAlign: TextAlign.center,
                   style: EmdType.text.strong.digits.copyWith(color: context.c.fg),
                 ),
               ),
             ),
-            _key(context, EmdIcons.plus, more, value + step <= max ? () => onChanged(value + step) : null),
+            _key(context, EmdIcons.plus, widget.more, widget.step),
           ],
         ),
       ),
     ),
   );
 
-  Widget _key(BuildContext context, EmdIcon icon, String say, VoidCallback? press) => SoftPress(
-    onPressed: press,
-    label: say,
-    e: 3,
-    light: const Color(0x00000000),
-    flat: press == null,
-    fill: context.c.face,
-    child: SizedBox.square(
-      dimension: 44,
-      child: Center(child: Ic(icon, size: 18, color: press == null ? context.c.faint : context.c.muted)),
-    ),
-  );
+  Widget _key(BuildContext context, EmdIcon icon, String say, num step) {
+    final to = _next(step);
+    return GestureDetector(
+      excludeFromSemantics: true,
+      onLongPressStart: (_) => _hold(step),
+      onLongPressEnd: (_) => _let(),
+      child: SoftPress(
+        onPressed: to == null ? null : () => widget.onChanged(to),
+        label: say,
+        e: 3,
+        light: const Color(0x00000000),
+        flat: to == null,
+        fill: context.c.face,
+        child: SizedBox.square(
+          dimension: 44,
+          child: Center(child: Ic(icon, size: 18, color: to == null ? context.c.faint : context.c.muted)),
+        ),
+      ),
+    );
+  }
 }
 
 /// A value you slide to, such as how bad a pain is. [say] turns a value into words.

@@ -41,6 +41,12 @@ void main() {
     expect(stocks.of('med2').low, isTrue);
   });
 
+  test('the doses of a deleted medicine go with it', () {
+    h.read(takenDosesProvider.notifier).forget('med1');
+    expect(h.read(takenDosesProvider).map((d) => d.medicineId), isNot(contains('med1')));
+    expect(today().takenCount, 1);
+  });
+
   test('two weeks of doses are counted from what was logged', () {
     final one = h.read(doseHistoryProvider('med1'))!;
     expect((one.taken, one.planned), (26, 28));
