@@ -69,27 +69,32 @@ function ScreenVitalDetail({ nav, params }) {
   );
 }
 
+// One vital as a small dial: how far round shows where it lies, violet is the target
+const vitalRing = (v, open) => ({
+  n: v.current, u: v.unit, label: v.name, s: v.words, tone: v.off ? 'watch' : 'done', onClick: open,
+  aria: `${v.name} ${v.current} ${v.unit}. ${v.words || (v.band ? 'In your target' : 'Goal')}, ${v.target}`,
+  value: v.n, min: v.key === 'steps' ? 0 : v.scale[0], max: v.key === 'steps' ? v.goal : v.scale[1], ...(v.band ? { lo: v.lo ?? undefined, hi: v.hi ?? undefined } : {}),
+});
+
 function ScreenVitals({ nav }) {
   const { VITALS, vitalNow } = window.DB, [log, setLog] = useState(false);
-  const all = Object.keys(VITALS).map(vitalNow), off = all.filter(v => v.off), hero = off[0], open = (v) => nav.push('vitalDetail', { metric: v.key });
-  const row = (v) => <MRow key={v.key} icon={v.icon} title={v.name} sub={v.words || (v.band ? 'In your target' : `Goal ${v.target.replace(' steps', '')}`)} tone={v.words ? 'warn' : ''} value={v.current} unit={v.unit} onClick={() => open(v)} />;
+  const all = Object.keys(VITALS).map(vitalNow), hero = all.find(v => v.off), open = (v) => () => nav.push('vitalDetail', { metric: v.key });
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Vitals" trailing={<MIconBtn icon="plus-lg" ariaLabel="Log a reading" onClick={() => setLog(true)} />} />
       <div className="scroll">
-        {hero && (
-          <button type="button" className="open" onClick={() => open(hero)} aria-label={`${hero.name} ${hero.current} ${hero.unit}, ${hero.words}, ${hero.target}`}>
-            <Big label={hero.words} tone="warn" value={hero.current} unit={`${hero.unit} ${hero.name.toLowerCase()}`} />
-            <Range value={hero.n} min={hero.scale[0]} max={hero.scale[1]} lo={hero.lo} hi={hero.hi} />
-            <span className="small muted">Your target is {hero.target}</span>
-          </button>
-        )}
-        <SectionLabel>{hero ? 'Your other readings' : 'Your readings'}</SectionLabel>
-        <Slab>{all.filter(v => v !== hero).map(row)}</Slab>
+        {hero && <>
+          <Dial size={230} value={hero.n} min={hero.scale[0]} max={hero.scale[1]} lo={hero.lo ?? undefined} hi={hero.hi ?? undefined} tone="watch" onClick={open(hero)} label={vitalRing(hero).aria}>
+            <span className="s">{hero.name}</span><span className="n">{hero.current}</span><span className="s">{hero.unit}</span>
+          </Dial>
+          <p className="center gap-t"><span className="warn strong">{hero.words}</span><br /><span className="muted">{hero.target}</span></p>
+          <div className="gap-l" />
+        </>}
+        <Rings items={all.filter(v => v !== hero).map(v => vitalRing(v, open(v)))} />
       </div>
       {log && <LogSheet nav={nav} onClose={() => setLog(false)} />}
     </>
   );
 }
 
-Object.assign(window, { ScreenVitalDetail, ScreenVitals, LogSheet });
+Object.assign(window, { ScreenVitalDetail, ScreenVitals, LogSheet, vitalRing });

@@ -779,4 +779,33 @@ function saveUser(x) {
   USER.age = born ? today.getFullYear() - born.getFullYear() - (today < new Date(today.getFullYear(), born.getMonth(), born.getDate()) ? 1 : 0) : null;
 }
 const ALLERGY_GROUPS = { penicillin: /cillin|augmentin|amoxyclav|co-amoxiclav/i };
-window.DB = { SAVED: new Set(), ALLERGY_GROUPS, DAY_DOSES, DOSES, logDose, now, MONTH_WORDS, monthAt, readDay, dayText, USER, saveUser, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, vitalSpan, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };
+// The picture for a name. The people here are made up, so each gets one of our busts where the real app shows their own photo.
+// A place gets the object that says what it is
+const FACES = {
+  'Aarav Patel': 'aarav', You: 'aarav', 'Aanya Patel': 'aanya', 'Raj Patel': 'raj', 'Meera Patel': 'asha', 'Ira Patel': 'ira', 'Ravi K': 'rider',
+  'Dr. Amita Rao': 'amita', 'Dr. Marcus Rivera': 'marcus', 'Dr. Lakshmi Iyer': 'meera', 'Dr. Rina Desai': 'rina', 'Dr. Nadia Okafor': 'kavya', 'Dr. Meera Nair': 'meera', 'Dr. Neha Sharma': 'kavya',
+  'Sunita Deshmukh': 'sunita', 'Arjun Mehta': 'rohan', 'Kavya Rao': 'aanya', 'Rohit Joshi': 'raj',
+};
+const FACE_SETS = [['amita', 'kavya', 'rina', 'meera'], ['vikram', 'karthik', 'arjun', 'marcus']];
+const PLACE_PICS = [[/pharmac|sample online/i, 'shop'], [/lab|diagnos/i, 'lab'], [/hospital|clinic|uphc|dental care/i, 'hospital'], [/health|insur/i, 'insurance'], [/food|nutrition|mfc/i, 'calorie']];
+function faceOf(name = '') {
+  if (FACES[name]) return `face-${FACES[name]}`;
+  const [first, last] = name.replace('Dr. ', '').split(' '), i = GEN_FIRST.indexOf(first);
+  if (/^Dr\./.test(name) && i >= 0) return `face-${FACE_SETS[i % 2][(((i / 2) | 0) + Math.max(0, GEN_LAST.indexOf(last))) % 4]}`;
+  const place = PLACE_PICS.find(([re]) => re.test(name));
+  return place ? place[1] : null;
+}
+// Morning, midday, evening, night: how much is due, from the day's plan or from the doctor's words. Null when it is only taken as needed
+function dayParts(r) {
+  const at = [0, 0, 0, 0], n = (rxAdmin(r.id).amount) || 1;
+  DAY_DOSES.filter(d => d.med === r.id).forEach(d => { at[d.at < 660 ? 0 : d.at < 960 ? 1 : d.at < 1140 ? 2 : 3] = n; });
+  return at.some(Boolean) ? at : null;
+}
+function wordParts(words = '') {
+  if (/three times/i.test(words)) return [1, 1, 0, 1];
+  const at = [/morning|breakfast/i, /midday|noon|lunch/i, /evening/i, /night|bed|dinner/i].map(re => (re.test(words) ? 1 : 0));
+  return at.some(Boolean) ? at : null;
+}
+// "Tue, 16 Jun" as a calendar leaf: { d: '16', m: 'Jun' }
+const leafOf = (text) => { const m = String(text || '').match(new RegExp(`(\\d{1,2}) ${MONTH_WORDS}`, 'i')); return m && { d: m[1], m: m[2].slice(0, 3) }; };
+window.DB = { SAVED: new Set(), faceOf, dayParts, wordParts, leafOf, ALLERGY_GROUPS, DAY_DOSES, DOSES, logDose, now, MONTH_WORDS, monthAt, readDay, dayText, USER, saveUser, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, vitalSpan, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };

@@ -112,21 +112,21 @@ function ScreenLabDetail({ nav, params }) {
       ]} />}
       <div className="scroll">
         <h2 className="say">{sum.flagged.length ? (lab.values.length === 1 ? 'This one needs a look' : `${sum.flagged.length} of ${lab.values.length} ${sum.flagged.length > 1 ? 'need' : 'needs'} a look`) : sum.long}</h2>
-        {(sum.top || lab.own) && <p className="muted">{sum.top ? `${sum.top.name}, ${(sum.top.flag || 'not reviewed').toLowerCase()}. Ask your doctor what it means for you.` : 'You added this one yourself.'}</p>}
+        {(sum.top || lab.own) && <p className="muted">{sum.top ? 'Ask your doctor what it means.' : 'You added this one yourself.'}</p>}
         <div className="gap-l" />
         <Slab>
           {sorted.map(v => {
             const [mn, mx, lo, hi] = v.scale || [0, parseFloat(v.val) * 2, 0, parseFloat(v.val) * 2], st = clinicalState(v.flag), n = parseFloat(v.val);
             return (
               <div className="lab" key={v.name}>
-                <div className="spread"><span className="t">{v.name}</span><span className={`v ${st === 'abnormal' ? 'bad' : flagged(v) ? 'warn' : ''}`}>{v.val}{v.unit && <small>{v.unit}</small>}</span></div>
-                {!isNaN(n) && <Range small value={n} min={mn} max={mx} lo={lo} hi={hi} label={`${v.val} ${v.unit}, ${v.flag}. ${v.ref}`} />}
-                <span className="small muted">{flagged(v) && !v.note && <span className={st === 'abnormal' ? 'bad' : 'warn'}>{v.flag}. </span>}{v.ref.replace('Optimal: < ', 'Target below ').replace('Optimal: > ', 'Target above ').replace('Optimal: ', 'Target ')}{v.note && `. ${v.note}`}</span>
+                <div className="spread"><span className="t">{v.name}{flagged(v) && <span className={`small ${st === 'abnormal' ? 'bad' : 'warn'}`}><br />{v.flag}</span>}</span><span className={`v ${st === 'abnormal' ? 'bad' : flagged(v) ? 'warn' : ''}`}>{v.val}{v.unit && <small>{v.unit}</small>}</span></div>
+                {!isNaN(n) && <Range marks value={n} min={mn} max={mx} lo={lo > mn ? lo : undefined} hi={hi < mx ? hi : undefined} label={`${v.val} ${v.unit}, ${v.flag}. ${v.ref}`} />}
+                {v.note && <span className="small muted">{v.note}</span>}
               </div>
             );
           })}
         </Slab>
-        {lab.by && <p className="small muted gap-t">Reviewed by {lab.by}. Lab reference {lab.ref.replace('-', '\u2011')}</p>}
+        {lab.by && <MDisclosure><KV rows={[['Reviewed by', lab.by], ['Lab reference', lab.ref.replace('-', '\u2011')]]} /></MDisclosure>}
         {lab.paper && <><SectionLabel>Also on the paper</SectionLabel><Slab><KV rows={lab.paper} /></Slab></>}
       </div>
       <Foot><MButton block onClick={() => nav.push('share', { what: lab.title, span: shareSpan('labs', [lab.date]) })}>Share with a doctor</MButton></Foot>

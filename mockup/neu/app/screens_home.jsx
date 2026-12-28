@@ -34,10 +34,10 @@ function useDoseSchedule() {
 }
 
 function ScreenHome({ nav }) {
-  const { USER, APPTS, NOTIFS, VITALS, vitalNow } = window.DB;
+  const { USER, APPTS, NOTIFS, VITALS, vitalNow, leafOf } = window.DB;
   const [list, setList] = useHomeState(false), dose = useDoseSchedule(), d = dose.featured, late = d && d.at < dose.NOW;
   const next = APPTS.filter(a => a.status === 'upcoming' && a.mode !== 'Chat').sort((a, b) => apptAt(a) - apptAt(b))[0];
-  const off = Object.keys(VITALS).map(vitalNow).filter(v => v.off);
+  const all = Object.keys(VITALS).map(vitalNow), rings = [...all.filter(v => v.off), ...all.filter(v => !v.off && /hr|bp/.test(v.key))].slice(0, 2), leaf = next && leafOf(next.when);
   const later = dose.track.find(t => t.state !== 'taken'), [taken, sayTaken] = useTaken();
   return (
     <>
@@ -57,13 +57,11 @@ function ScreenHome({ nav }) {
             {later && <span className="s">{later.name} at {dose.fmt(later.at)}</span>}
           </>}
         </Dial>
-        <button type="button" className="under" onClick={() => setList(true)}>{dose.takenCount} of {dose.total} doses taken today<I name="chevron-right" /></button>
-        <Slab>
-          {dose.blocked.map(b => <MRow key={b.id} icon="capsule" title={`${b.med.name}, ${dose.fmt(b.at)}`} sub="Dose not recorded, ask your prescriber" tone="warn" onClick={() => nav.push('rxDetail', { id: b.med.id })} />)}
-          {off.map(v => <MRow key={v.key} icon={v.icon} title={v.name} sub={v.words} tone="warn" value={v.current} unit={v.unit} onClick={() => nav.push('vitalDetail', { metric: v.key })} />)}
-          <MRow icon="activity" title="Vitals" sub={off.length ? 'All your readings' : 'Nothing outside your target'} onClick={() => nav.push('vitals')} />
-          {next && <MRow icon={{ Video: 'camera-video', Voice: 'telephone', Chat: 'chat-dots' }[next.mode] || 'geo-alt'} title={next.doc} sub={`${next.when.replace(',', '')}, ${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} onClick={() => nav.push('apptDetail', { id: next.id })} />}
-        </Slab>
+        <button type="button" className="under" onClick={() => setList(true)}>{dose.takenCount} of {dose.total} taken<I name="chevron-right" /></button>
+        {dose.blocked.length > 0 && <Slab>{dose.blocked.map(b => <MRow key={b.id} pic={dose.medTypeImg(b.med.type).replace(/^.*\/|\.webp$/g, '')} title={`${b.med.name}, ${dose.fmt(b.at)}`} sub="No dose recorded, ask your prescriber" tone="warn" onClick={() => nav.push('rxDetail', { id: b.med.id })} />)}</Slab>}
+        {next && <Slab><MRow lead={<Avatar name={next.doc}>{next.initials}</Avatar>} title={next.doc} sub={`${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} chev={false} end={leaf && <Leaf {...leaf} />} ariaLabel={`${next.doc}, ${next.when.replace(',', '')}, ${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} onClick={() => nav.push('apptDetail', { id: next.id })} /></Slab>}
+        <div className="gap-l" />
+        <Rings items={[...rings.map(v => vitalRing(v, () => nav.push('vitalDetail', { metric: v.key }))), { obj: 'heartmonitor', label: 'All vitals', onClick: () => nav.push('vitals') }]} />
       </div>
       {list && <BottomSheet title="Doses today" onClose={() => setList(false)} foot={<MButton variant="secondary" block onClick={() => { setList(false); nav.push('rx'); }}>All medicines</MButton>}>
         {dose.track.map(t => <MRow key={t.id} title={t.name} sub={t.takenAt ? `Taken ${t.takenAt}` : `${t.state === 'overdue' ? 'Was due' : 'Due'} ${dose.fmt(t.at)}`} tone={t.state === 'overdue' ? 'bad' : ''} onClick={!t.takenAt && t.at - dose.NOW <= 360 ? () => { setList(false); dose.setPending(t); } : undefined} />)}

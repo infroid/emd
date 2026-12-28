@@ -103,6 +103,7 @@ function ConsentGone({ nav, title, children }) {
 const CO_MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const coDayIso = (s) => { const [d, m, y] = s.split(' '); return `${y}-${String(CO_MONTHS.indexOf(m) + 1).padStart(2, '0')}-${d.padStart(2, '0')}`; };   // '1 Jan 2026' → '2026-01-01'
 const coDayWord = (iso) => { const [y, m, d] = iso.split('-'); return `${+d} ${CO_MONTHS[m - 1]} ${y}`; };
+const coSpan = (a, b) => { const p = (iso) => { const [, m, d] = iso.split('-'); return `${+d} ${CO_MONTHS[m - 1]}`; }; return a && b ? `${p(a)} – ${p(b)}` : '?'; };   // '1 Jan – 20 Jun'
 const CO_ACCESS_FOR = ['7 days', '30 days', '6 months', '1 year'];
 
 function ScreenAbhaConsentReq({ nav, params }) {
@@ -136,15 +137,16 @@ function ScreenAbhaConsentReq({ nav, params }) {
     <>
       <AbhaHead title={tr('Consent request', 'सहमति अनुरोध')} onBack={() => nav.pop()} />
       <div className="scroll">
-        <h2 className="say">{tr(`${req.requester} asks to see some of your records`, `${req.requester} आपके कुछ रिकॉर्ड देखना चाहते हैं`)}</h2>
-        <p className="muted">{coWord(req.kind, tr)}, {req.org}</p>
-        <p>{coWhy(req.purpose, tr)}{tr('.', '।')}</p>
+        <Way at={0} ride="records" from={{ name: 'You', t: tr('You', 'आप') }} to={{ name: req.requester, icon: 'person', t: req.requester }} label={tr(`${req.requester} asks to see your records. Nothing is shared yet`, `${req.requester} आपके रिकॉर्ड देखना चाहते हैं। अभी कुछ साझा नहीं`)} />
+        <div className="gap" />
+        <h2 className="say center">{tr('Share these records?', 'ये रिकॉर्ड साझा करें?')}</h2>
+        <p className="muted center">{coWhy(req.purpose, tr)}</p>
         <div className="gap-l" />
-        <Slab>
-          <MRow icon="folder2" title={n < all.length ? tr(`${n} of ${coKinds(all.length, tr)}`, `${all.length} में से ${coKinds(n, tr)}`) : coKinds(n, tr)} sub={n ? hiWords(chosen, tr) : tr('None chosen', 'कुछ नहीं चुना')} tone={n ? '' : 'warn'} onClick={() => setEdit('types')} />
-          <MRow icon="calendar4" title={dateErr || tr(`${coDayWord(from)} to ${coDayWord(to)}`, `${coDayWord(from)} से ${coDayWord(to)}`)} sub={tr('Record dates', 'रिकॉर्ड की तारीखें')} tone={dateErr ? 'warn' : ''} onClick={() => setEdit('dates')} />
-          <MRow icon="clock" title={tr(`View only, for ${words}`, `केवल देखना, ${words}`)} sub={tr('Ends by itself', 'अपने-आप समाप्त')} onClick={() => setEdit('time')} />
-        </Slab>
+        <Keys big items={[
+          { obj: 'records', label: n < all.length ? tr(`${n} of ${all.length} kinds`, `${all.length} में से ${n}`) : tr(`${n} ${n === 1 ? 'kind' : 'kinds'}`, `${n} प्रकार`), s: tr('Records', 'रिकॉर्ड'), tone: n ? '' : 'warn', aria: `${coKinds(n, tr)}: ${hiWords(chosen, tr)}`, onClick: () => setEdit('types') },
+          { obj: 'calendar', label: coSpan(from, to), s: tr('Dates', 'तारीखें'), tone: dateErr ? 'warn' : '', aria: tr(`Records dated ${coDayWord(from)} to ${coDayWord(to)}`, `${coDayWord(from)} से ${coDayWord(to)}`), onClick: () => setEdit('dates') },
+          { obj: 'clock', label: words, s: tr('View only', 'केवल देखना'), aria: tr(`View only, for ${words}, then it ends by itself`, `केवल देखना, ${words}, फिर अपने-आप समाप्त`), onClick: () => setEdit('time') },
+        ]} />
         <div className="gap-l" />
         <div className="stack">
           <ConsentVerified rv={rv} />

@@ -21,7 +21,7 @@ function I({ name, style, className = '', ...rest }) {
   if (LINE[name]) return <span className={`ic ${className}`} style={style} aria-hidden="true" {...rest}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{LINE[name]}</svg></span>;
   return <i className={`ic bi bi-${name} ${className}`} style={style} aria-hidden="true" {...rest} />;
 }
-// one of our own 3D objects (rendered from mockup/neu/art). At most one on a screen, except medicine types
+// one of our own 3D objects (rendered from mockup/neu/art). It takes the place of words, it is never there only to decorate
 function Obj({ src, name, size = 40, style }) {
   return <img className="obj" src={src || `assets/obj/${name}.webp`} alt="" width={size} height={size} style={style} />;
 }
@@ -100,13 +100,13 @@ function MButton({ children, variant = 'primary', icon, iconRight, block, small,
 // buttons that stay in reach at the bottom. Put it after .scroll
 function Foot({ children, note }) { return <div className="foot">{children}{note && <p className="small">{note}</p>}</div>; }
 
-// round keys with a word under each: [{ icon | obj, label, onClick, on, aria }]
-function Keys({ items, cols = 4 }) {
+// round keys with a word under each: [{ icon | obj, label, s, tone, onClick, on, aria }]. big: three to a row, for objects you choose from
+function Keys({ items, big, cols = big ? 3 : 4 }) {
   return (
-    <div className="keys" style={{ '--cols': cols }}>
+    <div className={`keys ${big ? 'big' : ''}`} style={{ '--cols': cols }}>
       {items.filter(Boolean).map(it => (
         <button key={it.label} type="button" className={it.on ? 'on' : ''} aria-pressed={typeof it.on === 'boolean' ? it.on : undefined} onClick={it.onClick} aria-label={it.aria}>
-          <span className="key">{it.obj ? <Obj name={it.obj} /> : <I name={it.icon} />}{it.dot && <b />}</span>{it.label}
+          <span className="key">{it.obj ? <Obj name={it.obj} /> : <I name={it.icon} />}{it.dot && <b />}</span><span>{it.label}{it.s && <small className={it.tone}>{it.s}</small>}</span>
         </button>
       ))}
     </div>
@@ -121,7 +121,7 @@ function Slab({ children, className = '', onClick, label, choice, style }) {
     ? <button type="button" className={`slab ${className}`} onClick={onClick} aria-label={label} style={style}>{children}</button>
     : <div className={`slab ${className}`} role={choice ? 'radiogroup' : label ? 'group' : undefined} aria-label={choice || label} style={style}>{children}</div>;
 }
-// icon: line icon · pic: one of our objects (medicine types only) · lead: any node (Avatar)
+// icon: line icon · pic: one of our objects · lead: any node (Avatar, Leaf). One kind for all rows of a slab, so the names line up
 // tone colours the second line: warn or bad. value + unit: the number on the right. end: switch, stepper, small button.
 // picked: true or false turns the row into a choice with a tick. A row that opens something ends in an arrow; one that acts at once passes chev={false}
 function MRow({ icon, pic, lead, title, sub, tone, value, unit, valueTone, end, danger, chev, onClick, picked, square, ariaLabel, disabled }) {
@@ -130,7 +130,7 @@ function MRow({ icon, pic, lead, title, sub, tone, value, unit, valueTone, end, 
   return (
     <Tag className={`row ${picked ? 'picked' : ''}`} type={onClick ? 'button' : undefined} onClick={onClick} disabled={onClick ? disabled : undefined} aria-label={ariaLabel}
       role={pick ? (square ? 'checkbox' : 'radio') : undefined} aria-checked={pick ? picked : undefined}>
-      {lead}{pic && <Obj name={pic} size={38} />}{icon && <I name={icon} className={danger ? 'bad' : ''} />}
+      {lead}{pic && <Obj name={pic} size={46} />}{icon && <I name={icon} className={danger ? 'bad' : ''} />}
       <span className="m"><span className={`t ${danger ? 'bad' : ''}`}>{title}</span>{sub && <span className={`s ${tone || ''}`}>{sub}</span>}</span>
       {value != null && <span className={`v ${valueTone || ''}`}>{value}{unit && <small>{unit}</small>}</span>}
       {end}{pick && <Tick on={picked} square={square} />}
@@ -142,9 +142,13 @@ function MRow({ icon, pic, lead, title, sub, tone, value, unit, valueTone, end, 
 function KV({ rows, total }) {
   return <dl>{rows.filter(Boolean).map(([k, v, tone], i) => <div key={i} className={`kv ${total && i === rows.length - 1 ? 'total' : ''}`}><dt>{k}</dt><dd className={tone}>{v}</dd></div>)}</dl>;
 }
-function Avatar({ children, size, large }) { return <span className={`av ${large ? 'lg' : ''}`} aria-hidden="true" style={size ? { width: size, height: size } : undefined}>{children}</span>; }
+// a person or a place in a round dish: the picture that belongs to the name (DB.faceOf), or one of our objects (pic), or the children (initials, an icon)
+function Avatar({ name, pic, children, size, large }) {
+  const src = pic || (name && window.DB.faceOf(name));
+  return <span className={`av ${large ? 'lg' : ''} ${src ? (src.startsWith('face-') ? 'face' : 'thing') : ''}`} aria-hidden="true" style={size ? { width: size, height: size } : undefined}>{src ? <Obj name={src} /> : children}</span>;
+}
 // the person or place a screen is about
-function Who({ initials, name, sub, children }) { return <div className="who"><Avatar large>{initials}</Avatar><h2>{name}</h2>{sub && <p>{sub}</p>}{children}</div>; }
+function Who({ initials, name, pic, sub, children }) { return <div className="who"><Avatar large name={name} pic={pic}>{initials}</Avatar><h2>{name}</h2>{sub && <p>{sub}</p>}{children}</div>; }
 
 // ── States in words ───────────────────────────────────────────
 // Fine needs no colour: green and gray are plain words. Amber and red get a dot.

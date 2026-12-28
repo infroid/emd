@@ -3,34 +3,30 @@
 const { useState, useEffect, useRef } = React;
 
 const supplyLow = (r) => r.left <= (r.refillAt ?? 1);
+const medPic = (r) => window.DB.medTypeImg(r.type).replace(/^.*\/|\.webp$/g, '');   // the object that shows its form
 const supplyWords = (r) => (r.left === 0 ? 'None left' : `${r.left} ${r.left === 1 ? window.DB.supplyUnit(r.type).replace(/s$/, '') : window.DB.supplyUnit(r.type)} left`);
 
 function ScreenRx({ nav }) {
-  const { RX, CAT_RECORDS, medTypeImg } = window.DB, papers = CAT_RECORDS.rx.length, [past, setPast] = useState(false);
+  const { RX, CAT_RECORDS } = window.DB, papers = CAT_RECORDS.rx.length, [past, setPast] = useState(false);
   const active = RX.filter(r => r.active), done = RX.filter(r => !r.active);
-  const low = active.filter(supplyLow).sort((a, b) => a.left - b.left), steady = active.filter(r => !supplyLow(r));
+  const low = active.filter(supplyLow).sort((a, b) => a.left - b.left), shelf = [...low, ...active.filter(r => !supplyLow(r))];
   const weeks = active.map(twoWeeks).filter(Boolean), all = weeks.reduce((n, w) => n + w.perDay, 0);
   const week = Array.from({ length: 7 }, (_, i) => weeks.reduce((n, w) => n + w.days[7 + i] * w.perDay, 0) / all), share = (v) => `${Math.round(v * 100)}%`;
-  const row = (r, sub, tone) => <MRow key={r.id} pic={medTypeImg(r.type).replace(/^.*\/|\.webp$/g, '')} title={`${r.name} ${r.dose}`} sub={sub} tone={tone} onClick={() => nav.push('rxDetail', { id: r.id })} />;
+  const open = (r) => () => nav.push('rxDetail', { id: r.id }), row = (r) => <MRow key={r.id} pic={medPic(r)} title={`${r.name} ${r.dose}`} sub={r.by} onClick={open(r)} />;
+  const ring = (r) => ({ obj: medPic(r), label: r.name, s: supplyLow(r) ? supplyWords(r) : r.dose, value: r.left, max: r.qty, tone: supplyLow(r) ? 'watch' : 'done', onClick: open(r), aria: `${r.name} ${r.dose}, ${r.freq.toLowerCase()}, ${supplyWords(r)}` });
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medicines" trailing={<MIconBtn icon="plus-lg" ariaLabel="Add a medicine" onClick={() => nav.push('rxNew')} />} />
       <div className="scroll">
-        {low.length > 0 && <>
-          <SectionLabel action="Pharmacy" onAction={() => nav.push('pharmacy')}>Running low</SectionLabel>
-          <Slab>{low.map(r => row(r, supplyWords(r), 'warn'))}<MButton block onClick={() => nav.push('refillCart')}>Order refills</MButton></Slab>
-        </>}
         <SectionLabel action="Past" onAction={() => setPast(true)}>Taking now</SectionLabel>
-        <Slab>
-          {steady.map(r => row(r, r.freq))}
-          {!low.length && <MRow icon="bag" title="Pharmacy" sub="Refills, orders, prescriptions" onClick={() => nav.push('pharmacy')} />}
-        </Slab>
+        <Rings items={shelf.map(ring)} />
         {all > 0 && <>
-          <SectionLabel>{share(week.reduce((a, b) => a + b, 0) / 7)} taken, last 7 days</SectionLabel>
+          <SectionLabel>{share(week.reduce((a, b) => a + b, 0) / 7)} taken this week</SectionLabel>
           <Beads values={week} labels={WEEK_OF} label={`Doses taken each day: ${week.map((v, i) => `${doseDay(7 + i)} ${share(v)}`).join(', ')}`} />
         </>}
       </div>
-      {past && <BottomSheet title="Past medicines" onClose={() => setPast(false)} foot={<MButton variant="quiet" block onClick={() => setPast(false)}>Close</MButton>}>{done.map(r => row(r, r.by))}<SectionLabel>Papers</SectionLabel><MRow icon="folder2" title="Prescription history" sub={papers ? `${countOf(papers, 'paper')} saved` : 'Papers you add are kept here'} onClick={() => nav.push('catDetail', { id: 'rx' })} /></BottomSheet>}
+      <Foot>{low.length ? <div className="btns"><MButton onClick={() => nav.push('refillCart')}>{`Order ${low.length} ${low.length === 1 ? 'refill' : 'refills'}`}</MButton><MIconBtn icon="shop" ariaLabel="Pharmacy" onClick={() => nav.push('pharmacy')} /></div> : <MButton variant="secondary" block icon="shop" onClick={() => nav.push('pharmacy')}>Pharmacy</MButton>}</Foot>
+      {past && <BottomSheet title="Past medicines" onClose={() => setPast(false)} foot={<MButton variant="quiet" block onClick={() => setPast(false)}>Close</MButton>}>{done.map(row)}<SectionLabel>Papers</SectionLabel><MRow icon="folder2" title="Prescription history" sub={papers ? `${countOf(papers, 'paper')} saved` : 'Papers you add are kept here'} onClick={() => nav.push('catDetail', { id: 'rx' })} /></BottomSheet>}
     </>
   );
 }
