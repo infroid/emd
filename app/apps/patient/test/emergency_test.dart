@@ -107,6 +107,67 @@ void main() {
     final record = phone.requests.first;
     expect((record['state'], phone.alarms), ('cancelled', 1));
   });
+
+  testWidgets('an SOS that never got through and a test stay in Past requests, and nobody was told', (tester) async {
+    final phone = await _onSos(tester);
+    phone.server.switches.offline = true;
+    await phone.hold();
+    await phone.press('Cancel request');
+    await phone.press('Cancel and keep a record');
+    phone.server.switches.offline = false;
+    await phone.wait(const Duration(seconds: 6));
+    await phone.press('Past requests');
+    await phone.press('Run a test alert');
+    expect(find.text('Test saved. Nobody was told'), findsOneWidget);
+    expect(find.text('Tried in this demo'), findsOneWidget);
+    expect(find.text('Test alert'), findsNWidgets(2), reason: 'one is a sample');
+    expect(phone.alarms, 0);
+    await phone.press(RegExp('Tried in this demo, SOS request'));
+    expect(find.text('Not sent'), findsOneWidget);
+    expect(find.text('Tried in this demo. Nobody was reached.'), findsOneWidget);
+  });
+
+  testWidgets('a shared location says who sees it until when, and stops', (tester) async {
+    final phone = await _onSos(tester);
+    await phone.press(RegExp('Location'));
+    expect(find.text('No emergency service is told.'), findsOneWidget);
+    await phone.press('Share until 2:05 PM');
+    await phone.wait(const Duration(seconds: 6));
+    expect(find.text('Shared until 2:05 PM'), findsOneWidget);
+    await phone.press(RegExp('Location'));
+    expect(find.text('They can see it until today, 2:05 PM.'), findsOneWidget);
+    expect(find.text('Aanya Patel'), findsOneWidget);
+    await phone.press('Stop sharing');
+    expect(find.text('Sharing stopped'), findsOneWidget);
+    expect(phone.requests.first['state'], 'ended');
+  });
+
+  testWidgets('a number that cannot be called is not saved, and what was typed stays', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/sos/contacts/edit'));
+    final contacts = phone.server.list('listContacts'), before = contacts.length;
+    await tester.enterText(find.byType(EditableText).first, 'Test Person');
+    await tester.enterText(find.byType(EditableText).last, '00000 123');
+    await phone.press('Save contact');
+    expect(find.text('Enter the full number'), findsOneWidget);
+    expect(find.text('Test Person'), findsOneWidget);
+    expect(contacts.length, before);
+    await tester.enterText(find.byType(EditableText).last, '+91 00000 00123');
+    await phone.press('Save contact');
+    expect((contacts.length, contacts.last['phone']), (before + 1, '+910000000123'));
+  });
+
+  testWidgets('the Medical ID is only changed by its button, and leaving asks first', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/sos/medical-id'));
+    await phone.press('Edit Medical ID');
+    await phone.press('Remove Penicillin');
+    await phone.press('Back');
+    expect(find.text('They are not saved yet.'), findsOneWidget);
+    expect(phone.medicalId['allergies'], ['Penicillin', 'Peanuts']);
+    await phone.press('Save Medical ID');
+    expect(phone.page, 'medical');
+    expect(phone.medicalId['allergies'], ['Peanuts']);
+    expect(find.text('Allergic to Peanuts'), findsOneWidget);
+  });
 }
 
 Future<Phone> _onSos(WidgetTester tester, {TrialAnswer answer = TrialAnswer.waiting, bool crew = false}) async {
@@ -120,6 +181,8 @@ extension on Phone {
 
   /// How many SOS the server has, without the one of the samples.
   int get alarms => requests.where((r) => r['kind'] == 'sos').length - 1;
+
+  Map<String, dynamic> get medicalId => server.live('getMedicalId');
 
   List<String> get did => (memory.read(phoneToolsProvider) as PretendPhone).done;
 
