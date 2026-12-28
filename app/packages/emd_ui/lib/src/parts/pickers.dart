@@ -1,0 +1,288 @@
+import 'package:flutter/widgets.dart';
+
+import '../icons/emd_icon.dart';
+import '../icons/emd_icons.dart';
+import '../material/pressable.dart';
+import '../material/relief.dart';
+import '../material/soft_press.dart';
+import '../theme/emd_theme.dart';
+import '../tokens/colors.dart';
+import '../tokens/fill.dart';
+import '../tokens/type.dart';
+import 'slab.dart';
+
+/// One day of [EmdDays].
+@immutable
+class DayItem<T> {
+  const DayItem(this.value, {required this.weekday, required this.date, required this.say, this.off = false});
+  final T value;
+
+  /// "Fri" and "12".
+  final String weekday, date;
+
+  /// "Friday 12 June, no times left".
+  final String say;
+
+  /// Nothing free: it shows, struck out.
+  final bool off;
+}
+
+/// Days in one groove, the chosen one lifted out. Five to seven days.
+class EmdDays<T> extends StatelessWidget {
+  const EmdDays({super.key, required this.label, required this.days, required this.chosen, required this.onChanged});
+  final String label;
+  final List<DayItem<T>> days;
+  final T? chosen;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: label,
+      child: Relief(
+        dent: true,
+        shape: const ReliefShape.round(30),
+        fill: EmdFill.flat(c.well),
+        child: Padding(
+          padding: const EdgeInsets.all(6),
+          child: Row(children: [for (final d in days) Expanded(child: _day(context, d))]),
+        ),
+      ),
+    );
+  }
+
+  Widget _day(BuildContext context, DayItem<T> d) {
+    final c = context.c, on = d.value == chosen;
+    return Pressable(
+      onPressed: d.off ? null : () => onChanged(d.value),
+      on: on,
+      label: d.say,
+      shape: const ReliefShape.round(24),
+      ringGap: -3,
+      builder: (context, down) => Relief(
+        up: on,
+        e: 3,
+        shape: const ReliefShape.round(24),
+        fill: on ? c.face : EmdFill.flat(c.well.withValues(alpha: 0)),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Column(
+            spacing: 2,
+            children: [
+              Text(d.weekday, maxLines: 1, style: EmdType.small.copyWith(color: on ? c.actionText : c.muted)),
+              Text(
+                d.date,
+                style: EmdType.head.digits.copyWith(
+                  color: on ? c.actionText : (d.off ? c.faint : c.fg),
+                  fontWeight: d.off ? FontWeight.w500 : null,
+                  decoration: d.off ? TextDecoration.lineThrough : null,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Times of a day, three in a row on one slab. A time that is gone is struck out.
+class EmdTimes<T> extends StatelessWidget {
+  const EmdTimes({super.key, required this.label, required this.times, required this.chosen, required this.onChanged});
+  final String label;
+  final List<({T value, String words, bool off})> times;
+  final T? chosen;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) => EmdSlab(
+    label: label,
+    children: [
+      for (var i = 0; i < times.length; i += 3)
+        Padding(
+          padding: EdgeInsets.only(top: i == 0 ? 0 : 4),
+          child: Row(
+            spacing: 4,
+            children: [
+              for (var k = i; k < i + 3; k++)
+                Expanded(child: k < times.length ? _time(context, times[k]) : const SizedBox()),
+            ],
+          ),
+        ),
+    ],
+  );
+
+  Widget _time(BuildContext context, ({T value, String words, bool off}) t) {
+    final c = context.c, on = t.value == chosen;
+    return SoftPress(
+      onPressed: t.off ? null : () => onChanged(t.value),
+      on: on,
+      flat: true,
+      held: on,
+      deep: 3,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 50),
+        child: Center(
+          heightFactor: 1,
+          child: Text(
+            t.words,
+            textAlign: TextAlign.center,
+            style: EmdType.text.digits.copyWith(
+              color: on ? c.actionText : (t.off ? c.faint : c.fg),
+              fontWeight: on ? FontWeight.w700 : FontWeight.w600,
+              decoration: t.off ? TextDecoration.lineThrough : null,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Less and more, one at a time.
+class EmdStepper extends StatelessWidget {
+  const EmdStepper({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    required this.less,
+    required this.more,
+    this.min = 0,
+    this.max = 99,
+    this.step = 1,
+    this.words,
+  });
+  final num value, min, max, step;
+  final ValueChanged<num> onChanged;
+
+  /// The spoken names of the two keys: "Less Metformin", "More Metformin".
+  final String less, more;
+
+  /// What stands in the middle. Left out, the number.
+  final String? words;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    explicitChildNodes: true,
+    child: Relief(
+      dent: true,
+      deep: 3,
+      shape: const ReliefShape.pill(),
+      fill: EmdFill.flat(context.c.well),
+      edge: BorderSide(color: context.c.edge),
+      child: Padding(
+        padding: const EdgeInsets.all(5),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 6,
+          children: [
+            _key(context, EmdIcons.dash, less, value - step >= min ? () => onChanged(value - step) : null),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 44),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  words ?? '$value',
+                  textAlign: TextAlign.center,
+                  style: EmdType.text.strong.digits.copyWith(color: context.c.fg),
+                ),
+              ),
+            ),
+            _key(context, EmdIcons.plus, more, value + step <= max ? () => onChanged(value + step) : null),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _key(BuildContext context, EmdIcon icon, String say, VoidCallback? press) => SoftPress(
+    onPressed: press,
+    label: say,
+    e: 3,
+    light: const Color(0x00000000),
+    flat: press == null,
+    fill: context.c.face,
+    child: SizedBox.square(
+      dimension: 44,
+      child: Center(child: Ic(icon, size: 18, color: press == null ? context.c.faint : context.c.muted)),
+    ),
+  );
+}
+
+/// A value you slide to, such as how bad a pain is. [say] turns a value into words.
+class EmdSlider extends StatelessWidget {
+  const EmdSlider({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    required this.label,
+    required this.say,
+    this.min = 0,
+    this.max = 10,
+    this.steps = 10,
+  });
+  final double value, min, max;
+  final ValueChanged<double> onChanged;
+  final String label;
+  final String Function(double) say;
+  final int steps;
+
+  double _snap(double share) => min + (share.clamp(0, 1) * steps).round() * (max - min) / steps;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c, share = ((value - min) / (max - min)).clamp(0.0, 1.0), one = (max - min) / steps;
+    final more = (value + one).clamp(min, max), less = (value - one).clamp(min, max);
+    return Semantics(
+      slider: true,
+      label: label,
+      value: say(value),
+      increasedValue: say(more),
+      decreasedValue: say(less),
+      onIncrease: value < max ? () => onChanged(more) : null,
+      onDecrease: value > min ? () => onChanged(less) : null,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          void to(Offset at) => onChanged(_snap((at.dx - 16) / (box.maxWidth - 32)));
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            excludeFromSemantics: true,
+            onTapDown: (d) => to(d.localPosition),
+            onHorizontalDragUpdate: (d) => to(d.localPosition),
+            child: SizedBox(
+              height: 46,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Relief(
+                    dent: true,
+                    deep: 2,
+                    shape: const ReliefShape.pill(),
+                    fill: EmdFill.flat(c.well),
+                    edge: BorderSide(color: c.edge),
+                    child: const SizedBox(height: 14, width: double.infinity),
+                  ),
+                  Align(
+                    alignment: Alignment(share * 2 - 1, 0),
+                    child: const Relief(
+                      up: true,
+                      e: 3,
+                      light: Color(0x00000000),
+                      shape: ReliefShape.pill(),
+                      fill: EmdColors.knob,
+                      child: SizedBox.square(dimension: 32),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

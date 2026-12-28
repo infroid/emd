@@ -1,0 +1,10 @@
+{
+  "id": "prescription1",
+  "file": {
+    "id": "file-prescription1",
+    "name": "prescription.jpg",
+    "mime": "image/jpeg",
+    "bytes": 1840000,
+    "url": "https://files.example.com/file-prescription1/prescription.jpg"
+  }
+}

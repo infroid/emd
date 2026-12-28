@@ -1,0 +1,33 @@
+{
+  "id": "v-walkin",
+  "doctor": {
+    "id": "nair",
+    "name": "Dr. Meera Nair",
+    "speciality": "general_medicine",
+    "hospital": "Nair Family Clinic"
+  },
+  "registrationNumber": "MMC-2011/XXXX",
+  "allergies": {
+    "status": "not_asked",
+    "names": []
+  },
+  "recordedSeconds": 0,
+  "transcript": [],
+  "offeredDiagnoses": [],
+  "offeredTests": [
+    "HbA1c",
+    "Lipid profile"
+  ],
+  "draft": {
+    "version": 1,
+    "medicines": [],
+    "diagnoses": [],
+    "tests": [],
+    "remindPatient": true,
+    "problems": [
+      {
+        "code": "nothing_written"
+      }
+    ]
+  }
+}

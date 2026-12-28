@@ -1,0 +1,747 @@
+# Finding a doctor, booking and paying for a visit, the visit itself, the call, writing to a doctor, the main doctor.
+#
+# How a booking goes: holdTime keeps a time and a price for some minutes and answers a visit order. payVisit pays for that order.
+# While the payment waits, the app asks getVisitOrder. Once the order has a `visitId`, the visit is booked, never before.
+# Paying again after a failure uses the same order, so there is one order and one charge.
+paths:
+  /specialities:
+    get:
+      operationId: listSpecialities
+      tags: [doctors]
+      summary: All specialities, the most booked first
+      description: The order is the order of demand. Emergency and pharmacy are not in here, the app has its own rows for them.
+      responses:
+        "200":
+          description: The specialities
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Speciality" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /speciality-suggestions:
+    get:
+      operationId: listSpecialitySuggestions
+      tags: [doctors]
+      summary: Specialities to look at first, taken from the person's own records
+      description: Only for the person, nobody else sees it. An empty list when nothing is due.
+      responses:
+        "200":
+          description: The suggestions, the most pressing first
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/SpecialitySuggestion" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /doctors:
+    get:
+      operationId: searchDoctors
+      tags: [doctors]
+      summary: Find doctors. Every filter that is given has to fit
+      description: >-
+        Doctors who are not verified yet are in the list too, without a `registration`. The filter sheet asks with its draft and
+        reads `total`. Fees are compared for the chosen `kind`, or for the first of `fees` when none is chosen.
+        Codes: `no_home_address` (sort by nearest needs one in the profile).
+      parameters:
+        - { name: q, in: query, description: "Part of a name, hospital, focus area or speciality, or an everyday word for one, such as skin", schema: { type: string } }
+        - { name: speciality, in: query, description: Id of a speciality, schema: { type: string } }
+        - { name: kind, in: query, description: Only doctors who offer this kind of visit, schema: { $ref: "common.yaml#/components/schemas/VisitKind" } }
+        - { name: freeToday, in: query, description: "true: only doctors who can still be booked today (India time)", schema: { type: boolean } }
+        - { name: verifiedOnly, in: query, description: "true: only doctors with a `registration`", schema: { type: boolean } }
+        - { name: savedOnly, in: query, description: "true: only doctors the person has saved", schema: { type: boolean } }
+        - { name: maxFeePaise, in: query, schema: { type: integer } }
+        - { name: minYears, in: query, description: Years of practice, schema: { type: integer } }
+        - { name: minRating, in: query, schema: { type: number } }
+        - { name: gender, in: query, schema: { $ref: "#/components/schemas/DoctorGender" } }
+        - { name: degree, in: query, description: "One or more names of degrees, such as MD. Any of them fits", schema: { type: array, items: { type: string } } }
+        - { name: language, in: query, description: "One or more language codes, such as hi. Any of them fits", schema: { type: array, items: { type: string } } }
+        - { name: sort, in: query, description: Left out means best_match, schema: { $ref: "#/components/schemas/DoctorSort" } }
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: A page of doctors
+          content: { application/json: { schema: { $ref: "#/components/schemas/DoctorPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /doctors/{doctorId}:
+    get:
+      operationId: getDoctor
+      tags: [doctors]
+      summary: One doctor, as their page shows it
+      description: "Codes: `not_found`."
+      parameters:
+        - { name: doctorId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The doctor
+          content: { application/json: { schema: { $ref: "#/components/schemas/Doctor" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /doctors/{doctorId}/saved:
+    put:
+      operationId: setDoctorSaved
+      tags: [doctors]
+      summary: Save a doctor, or take them off the saved ones
+      description: Only a bookmark. The doctor does not learn of it, and it shares nothing. Codes are `not_found`.
+      parameters:
+        - { name: doctorId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SetDoctorSavedRequest" } } }
+      responses:
+        "200":
+          description: The doctor
+          content: { application/json: { schema: { $ref: "#/components/schemas/Doctor" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /doctors/{doctorId}/free-times:
+    get:
+      operationId: listFreeTimes
+      tags: [doctors]
+      summary: When a doctor can be booked, day by day, over the next 7 days
+      description: Not for chat, which has no fixed time. Days on which the doctor does not work are left out. Codes are `not_found`, `kind_not_offered`.
+      parameters:
+        - { name: doctorId, in: path, required: true, schema: { type: string } }
+        - { name: kind, in: query, required: true, schema: { $ref: "common.yaml#/components/schemas/VisitKind" } }
+      responses:
+        "200":
+          description: The days in order, each with its times in order
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/FreeDay" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visit-orders:
+    post:
+      operationId: holdTime
+      tags: [doctors]
+      summary: Hold a time for some minutes and learn what it costs
+      description: >-
+        Nothing is booked or paid yet. Nobody else can take the time until `heldUntil`. A hold that is not paid for ends by itself.
+        Codes: `slot_taken`, `visit_clash` (the person has another visit then, see `clash` in the free times), `doctor_not_verified`,
+        `kind_not_offered`, `not_found` (no such doctor).
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/HoldTimeRequest" } } }
+      responses:
+        "201":
+          description: The order, with the held time and the price
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitOrder" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visit-orders/{orderId}:
+    get:
+      operationId: getVisitOrder
+      tags: [doctors]
+      summary: How far an order is, and whether money was taken
+      description: Asked every few seconds while a payment waits, and once for "was I charged", see `chargedPaise`. Codes are `not_found`.
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The order
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitOrder" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visit-orders/{orderId}/payments:
+    post:
+      operationId: payVisit
+      tags: [doctors]
+      summary: Pay for the held time, for the first time or again after a failure
+      description: >-
+        With `at_clinic` nothing is charged and the visit is booked at once. Any other method answers a payment that waits. The time
+        stays held while it waits. Codes: `hold_expired` (hold the time again), `payment_waiting` (the last attempt is still open),
+        `already_paid`, `method_not_offered`, `consent_missing` (see `remoteConsent`), `not_found`.
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/PayVisitRequest" } } }
+      responses:
+        "200":
+          description: The order with its new payment
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitOrder" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visit-orders/{orderId}/cancel-payment:
+    post:
+      operationId: cancelVisitPayment
+      tags: [doctors]
+      summary: Stop a payment that waits
+      description: >-
+        The order stays and can be paid another way until `heldUntil`. Money that still arrives for the stopped payment goes back.
+        Codes: `already_paid` (too late, the visit is booked), `no_payment_waiting`, `not_found`.
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The order
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitOrder" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visits:
+    get:
+      operationId: listVisits
+      tags: [doctors]
+      summary: The person's visits
+      parameters:
+        - { name: when, in: query, description: Left out means both, schema: { $ref: "#/components/schemas/VisitWhen" } }
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: Upcoming ones first, the soonest on top and chats without a time after them. Then the past ones, the newest on top
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visits/{visitId}:
+    get:
+      operationId: getVisit
+      tags: [doctors]
+      summary: One visit
+      description: "Codes: `not_found`."
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The visit
+          content: { application/json: { schema: { $ref: "#/components/schemas/Visit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visits/{visitId}/move:
+    post:
+      operationId: moveVisit
+      tags: [doctors]
+      summary: Move a visit to another free time of the same doctor
+      description: >-
+        The kind, the price and the payment stay as they are. If it does not work, the old time stays booked.
+        Codes: `slot_taken`, `visit_clash`, `too_late` (after `freeUntil`), `not_upcoming`, `no_fixed_time` (a chat), `not_found`.
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/MoveVisitRequest" } } }
+      responses:
+        "200":
+          description: The visit at its new time
+          content: { application/json: { schema: { $ref: "#/components/schemas/Visit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visits/{visitId}/cancel:
+    post:
+      operationId: cancelVisit
+      tags: [doctors]
+      summary: Cancel a visit. Everything paid goes back
+      description: >-
+        One that the person has already cancelled answers as it is, so a second try is safe.
+        Codes: `too_late` (after `freeUntil`, or the doctor has answered the chat), `not_upcoming` (it is over), `not_found`.
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The cancelled visit, with the refund in its payment
+          content: { application/json: { schema: { $ref: "#/components/schemas/Visit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visits/{visitId}/invoice:
+    get:
+      operationId: getVisitInvoice
+      tags: [doctors]
+      summary: The invoice of a visit, as a file
+      description: "Codes: `invoice_not_ready` (nothing is paid yet), `not_found`."
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The file
+          content: { application/json: { schema: { $ref: "common.yaml#/components/schemas/FileRef" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visits/{visitId}/call:
+    post:
+      operationId: joinCall
+      tags: [doctors]
+      summary: Join the call of a video visit, or come back to it
+      description: >-
+        Called after the person has gone through the check before the call, never on its own. Camera and microphone are a matter of the
+        phone and off until the person turns them on. Each time gives a new token.
+        Codes: `not_a_video_visit`, `too_early` (before `joinFrom`), `call_over`, `not_upcoming`, `not_found`.
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/JoinCallRequest" } } }
+      responses:
+        "200":
+          description: The call, with the token to connect
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitCall" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    get:
+      operationId: getCall
+      tags: [doctors]
+      summary: Whether the doctor is there yet, and whether the call is recorded
+      description: "Asked every few seconds in the waiting room. Codes: `not_joined`, `not_found`."
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The call, without a token
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitCall" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visits/{visitId}/call/recording:
+    put:
+      operationId: setCallRecording
+      tags: [doctors]
+      summary: Start or stop recording the call
+      description: >-
+        Only the person starts it, and only after they agreed to a recording when they joined. Either side losing the connection
+        stops it, and it does not start again by itself. Codes: `no_recording_consent`, `not_live`, `not_found`.
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SetCallRecordingRequest" } } }
+      responses:
+        "200":
+          description: The call
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitCall" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /doctors/{doctorId}/messages:
+    get:
+      operationId: listDoctorMessages
+      tags: [doctors]
+      summary: The chat with a doctor
+      description: "Empty before the first message. Codes: `not_found`."
+      parameters:
+        - { name: doctorId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: The newest message first
+          content: { application/json: { schema: { $ref: "#/components/schemas/DoctorMessagePage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: sendDoctorMessage
+      tags: [doctors]
+      summary: Send a doctor a text, a file or a record
+      description: >-
+        Nobody watches the chat for emergencies. The app says so and leads to SOS. A message that did not get through stays on the
+        phone and is sent again with the same key, so it never arrives twice.
+        Codes: `nothing_to_send`, `doctor_not_verified`, `record_not_found`, `record_end_missing` (see `recordUntil`), `not_found`
+        (no such doctor), `file_not_found`.
+      parameters:
+        - { name: doctorId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SendDoctorMessageRequest" } } }
+      responses:
+        "201":
+          description: The message, sent
+          content: { application/json: { schema: { $ref: "#/components/schemas/DoctorMessage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /doctors/{doctorId}/message-files:
+    post:
+      operationId: uploadMessageFile
+      tags: [doctors]
+      summary: Upload a photo or a PDF for a message
+      description: >-
+        The doctor sees nothing until a message names the file. One that is never sent is deleted.
+        Codes: `file_too_big`, `file_type_not_accepted`, `too_many_pages`, `not_found`.
+      parameters:
+        - { name: doctorId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { multipart/form-data: { schema: { $ref: "#/components/schemas/MessageFileUpload" } } }
+      responses:
+        "201":
+          description: The file, to name in the message
+          content: { application/json: { schema: { $ref: "common.yaml#/components/schemas/FileRef" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /main-doctor:
+    put:
+      operationId: setMainDoctor
+      tags: [doctors]
+      summary: Choose the main doctor
+      description: >-
+        The one for referrals and shared records. This alone shares nothing, every sharing of records still asks. Who it is now is in
+        the profile, area `me`. Codes: `doctor_not_verified`, `not_found`.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SetMainDoctorRequest" } } }
+      responses:
+        "200":
+          description: The new main doctor
+          content: { application/json: { schema: { $ref: "common.yaml#/components/schemas/DoctorRef" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+components:
+  schemas:
+    # Finding a doctor
+    Speciality:
+      type: object
+      required: [id, name, searchWords]
+      properties:
+        id: { type: string, description: "For example general_medicine. The app has the everyday word for it, in every language" }
+        name: { type: string, description: "The medical name in English, for an id the app does not know yet" }
+        searchWords:
+          type: array
+          description: >-
+            More words people look for it with. A sample that a clinician has to check. Signs of an emergency are left out on purpose,
+            they belong to SOS
+          items: { type: string }
+    SpecialitySuggestion:
+      type: object
+      description: A hint to book, not a diagnosis. The rule behind it is a sample that a clinician has to check
+      required: [speciality, reason, subject]
+      properties:
+        speciality: { type: string, description: Id of a speciality }
+        reason: { $ref: "#/components/schemas/SuggestionReason" }
+        subject: { type: string, description: "The test or the condition, as the records name it, for example Asthma" }
+    SuggestionReason:
+      type: string
+      enum: [test_due, follow_up_due]
+    DoctorSort:
+      type: string
+      enum: [best_match, soonest_free, nearest, lowest_fee, top_rated, most_experience]
+    DoctorGender:
+      type: string
+      enum: [female, male, other]
+    DoctorPage:
+      type: object
+      required: [items, total, freeTodayCount]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Doctor" } }
+        next: { type: string, description: Left out on the last page }
+        total: { type: integer, description: How many fit in all }
+        freeTodayCount: { type: integer, description: How many of these can still be booked today }
+    Doctor:
+      type: object
+      description: The doctor fills most of this in, so texts are in their words. Ratings, counts and fees in the samples are made up
+      required: [id, name, speciality, hospital, gender, languages, yearsOfPractice, ratingCount, degrees, fees, saved]
+      properties:
+        id: { type: string }
+        name: { type: string, description: "With the title, for example Dr. Amita Rao" }
+        speciality: { type: string, description: Id of a speciality }
+        hospital: { type: string, description: Where a visit in person takes place }
+        location: { $ref: "common.yaml#/components/schemas/GeoPoint" }
+        distanceMetres: { type: integer, description: From the home address in the profile. Left out without one }
+        gender: { $ref: "#/components/schemas/DoctorGender" }
+        languages: { type: array, description: "Codes such as en, hi, kn", items: { type: string } }
+        yearsOfPractice: { type: integer }
+        rating: { type: number, description: "1 to 5, from people who had a visit. Left out before the first one" }
+        ratingCount: { type: integer }
+        registration: { $ref: "#/components/schemas/DoctorRegistration" }
+        hprId: { type: string, description: "Number in the Healthcare Professionals Registry of ABDM. Not the registration, and many doctors have none" }
+        degrees: { type: array, items: { $ref: "#/components/schemas/DoctorDegree" } }
+        college: { type: string }
+        graduationYear: { type: integer }
+        focusAreas: { type: array, items: { type: string } }
+        about: { type: string }
+        fees: { type: array, description: "The kinds of visit they offer. The first one is what a list shows when no kind is chosen", items: { $ref: "#/components/schemas/DoctorFee" } }
+        nextFreeAt: { type: string, format: date-time, description: The first time that can be booked. Left out when there is none and while the doctor is not verified }
+        chatHours: { $ref: "#/components/schemas/ChatHours" }
+        saved: { type: boolean, description: The person has saved this doctor }
+    DoctorRegistration:
+      type: object
+      description: >-
+        Left out until the doctor is found in the register. That is what "verified" means here, nothing more. Without it the doctor
+        cannot be booked, written to or chosen as main doctor
+      required: [number, council, checkedOn]
+      properties:
+        number: { type: string, description: "As the council writes it, for example KMC 00001" }
+        council: { type: string, description: Who keeps the register }
+        checkedOn: { type: string, format: date, description: The day it was last found there }
+    DoctorDegree:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, description: "For example MBBS, MD, DM" }
+        field: { type: string, description: "For example Cardiology" }
+    DoctorFee:
+      type: object
+      required: [kind, feePaise]
+      properties:
+        kind: { $ref: "common.yaml#/components/schemas/VisitKind" }
+        feePaise: { type: integer, description: "The doctor's fee, before the platform fee and insurance" }
+        minutes: { type: integer, description: How long the visit is. Left out for chat }
+    ChatHours:
+      type: object
+      description: When the doctor answers messages, India time. The doctor sets it
+      required: [days, from, to, replyWithinHours]
+      properties:
+        days: { type: array, items: { $ref: "#/components/schemas/ChatDay" } }
+        from: { type: string, description: "HH:mm, for example 09:00" }
+        to: { type: string, description: "HH:mm, for example 18:00" }
+        replyWithinHours: { type: integer, description: "What this doctor aims for, days without chat not counted. Never shown as a promise" }
+    ChatDay:
+      type: string
+      enum: [monday, tuesday, wednesday, thursday, friday, saturday, sunday]
+    SetDoctorSavedRequest:
+      type: object
+      required: [saved]
+      properties:
+        saved: { type: boolean }
+
+    # Booking and paying
+    FreeDay:
+      type: object
+      required: [date, times]
+      properties:
+        date: { type: string, format: date, description: The day in India }
+        times: { type: array, description: Empty when the day is full, items: { $ref: "#/components/schemas/FreeTime" } }
+    FreeTime:
+      type: object
+      required: [startsAt]
+      properties:
+        startsAt: { type: string, format: date-time }
+        clash: { $ref: "#/components/schemas/VisitClash" }
+    VisitClash:
+      type: object
+      description: >-
+        The person has a visit of their own at this time, so it cannot be booked. When they are moving a visit and it is that one,
+        it is the time they have now
+      required: [visitId, doctorName]
+      properties:
+        visitId: { type: string }
+        doctorName: { type: string }
+    HoldTimeRequest:
+      type: object
+      required: [doctorId, kind]
+      properties:
+        doctorId: { type: string }
+        kind: { $ref: "common.yaml#/components/schemas/VisitKind" }
+        startsAt: { type: string, format: date-time, description: One of the free times. Needed for every kind except chat }
+    VisitOrder:
+      type: object
+      description: One wish for a visit, from the held time to the booking
+      required: [id, number, doctor, kind, heldUntil, price, methods, refundRule]
+      properties:
+        id: { type: string }
+        number: { type: string, description: What the person sees and reads out when they need help }
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        kind: { $ref: "common.yaml#/components/schemas/VisitKind" }
+        startsAt: { type: string, format: date-time, description: Left out for chat }
+        minutes: { type: integer, description: Left out for chat }
+        heldUntil: { type: string, format: date-time, description: Until then the time and the price are kept. Longer while a payment waits }
+        price: { $ref: "#/components/schemas/VisitPrice" }
+        methods: { type: array, description: "How this visit can be paid. at_clinic only for a visit in person", items: { $ref: "common.yaml#/components/schemas/PaymentMethod" } }
+        refundRule: { $ref: "#/components/schemas/VisitRefundRule" }
+        payment: { $ref: "#/components/schemas/VisitPayment" }
+        visitId: { type: string, description: The booked visit. Left out until it is booked }
+    VisitPrice:
+      type: object
+      description: The total is the fee plus the platform fee minus what the insurance pays
+      required: [doctorFeePaise, platformFeePaise, insurancePaise, totalPaise]
+      properties:
+        doctorFeePaise: { type: integer }
+        platformFeePaise: { type: integer, description: With GST }
+        insurancePaise: { type: integer, description: "What the insurance pays, 0 without one" }
+        totalPaise: { type: integer, description: What the person pays }
+    VisitRefundRule:
+      type: object
+      description: >-
+        Moving is free until `freeUntil`, and a visit cancelled by then is refunded in full. Everything also comes back, without
+        asking, when the doctor misses the visit or the call fails. The days are how long the bank takes
+      required: [minDays, maxDays]
+      properties:
+        freeUntil: { type: string, format: date-time, description: "Left out for chat, which is free to cancel until the doctor answers" }
+        minDays: { type: integer }
+        maxDays: { type: integer }
+    PayVisitRequest:
+      type: object
+      required: [method]
+      properties:
+        method: { $ref: "common.yaml#/components/schemas/PaymentMethod" }
+        remoteConsent:
+          type: boolean
+          description: >-
+            Needed and true for every kind except in_person. The person agrees to a visit from a distance: with the doctor, the kind and
+            the time of this order and for nothing else, knowing the doctor's registration number and that it cannot replace an exam in
+            person. The server keeps it with the time
+    VisitPayment:
+      type: object
+      description: The last attempt. An order has only one at a time
+      required: [method, state, amountPaise, chargedPaise]
+      properties:
+        method: { $ref: "common.yaml#/components/schemas/PaymentMethod" }
+        state: { $ref: "common.yaml#/components/schemas/PaymentState" }
+        amountPaise: { type: integer, description: "What is to be paid. With at_clinic the state stays waiting until the clinic has it" }
+        chargedPaise:
+          type: integer
+          description: >-
+            What the bank has really taken, also when the state is failed or cancelled. More than 0 without a booking goes back, see
+            `refundDueOn`
+        payUrl: { type: string, description: "Opens the UPI app or the page of the bank. Only while the state is waiting, never for at_clinic" }
+        expiresAt: { type: string, format: date-time, description: "Without an answer from the bank by then the attempt fails. Not for at_clinic" }
+        refundDueOn: { type: string, format: date, description: The last day by which the money should be back. Only once it is on its way }
+
+    # Visits
+    VisitWhen:
+      type: string
+      description: upcoming is every visit that is booked. past is every other one
+      enum: [upcoming, past]
+    VisitStatus:
+      type: string
+      description: >-
+        cancelled is by the person. did_not_happen means that the doctor cancelled or missed it, or that the call failed. Everything
+        paid then goes back by itself
+      enum: [booked, done, cancelled, did_not_happen]
+    VisitPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Visit" } }
+        next: { type: string, description: Left out on the last page }
+    Visit:
+      type: object
+      required: [id, doctor, kind, status, payment]
+      properties:
+        id: { type: string }
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        kind: { $ref: "common.yaml#/components/schemas/VisitKind" }
+        status: { $ref: "#/components/schemas/VisitStatus" }
+        reason: { type: string, description: "What it is about, as the clinic wrote it. Left out: show the speciality" }
+        startsAt: { type: string, format: date-time, description: Left out for chat }
+        minutes: { type: integer, description: Left out for chat }
+        location: { $ref: "common.yaml#/components/schemas/GeoPoint" }
+        joinFrom: { type: string, format: date-time, description: "The call opens. Only for a booked video visit. For voice the doctor phones the person" }
+        joinUntil: { type: string, format: date-time, description: So long is the visit kept for a person who has not joined }
+        payment: { $ref: "#/components/schemas/VisitPayment" }
+        refundRule: { $ref: "#/components/schemas/VisitRefundRule" }
+        share: { $ref: "#/components/schemas/VisitShare" }
+        summaryRecordId: { type: string, description: The record with the doctor's notes. Left out until the doctor has written them }
+        prescription: { $ref: "#/components/schemas/VisitPrescription" }
+    VisitShare:
+      type: object
+      description: >-
+        What the doctor of this visit can see of the person's records right now, by a share or an ABHA consent. Left out when nothing is
+        shared. Changing and stopping it is in `records` and `abha`
+      required: [kinds, until]
+      properties:
+        kinds: { type: array, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        until: { type: string, format: date-time, description: After that the doctor sees nothing any more }
+    VisitPrescription:
+      type: object
+      description: What the doctor prescribed at this visit. Left out when nothing
+      required: [medicineIds]
+      properties:
+        medicineIds: { type: array, items: { type: string } }
+        note: { type: string, description: "What changed, in the doctor's words" }
+    MoveVisitRequest:
+      type: object
+      required: [startsAt]
+      properties:
+        startsAt: { type: string, format: date-time, description: One of the free times }
+
+    # The call
+    JoinCallRequest:
+      type: object
+      required: [recordingConsent]
+      properties:
+        recordingConsent:
+          type: boolean
+          description: >-
+            The person agrees that this one call may be recorded. A question of its own, off until they turn it on. false is a full
+            answer and the visit goes ahead the same way. true records nothing yet, see setCallRecording
+    VisitCall:
+      type: object
+      required: [visitId, state, heldMinutes, captionLanguages, recording]
+      properties:
+        visitId: { type: string }
+        state: { $ref: "#/components/schemas/CallState" }
+        serverUrl: { type: string, description: "Where the call runs. Like the token, only in the answer to joinCall" }
+        token: { type: string, description: "Lets this phone into this one call. Never written to a log" }
+        tokenExpiresAt: { type: string, format: date-time, description: Connect before then. A call that runs is not cut off }
+        heldMinutes: { type: integer, description: How long the doctor's time is kept when the person's connection drops }
+        captionLanguages:
+          type: array
+          description: >-
+            Languages in which the call can write along or translate, empty when it cannot. The lines come over the call's own connection.
+            A machine writes them, so the app says that they may contain errors
+          items: { type: string }
+        recording: { $ref: "#/components/schemas/CallRecording" }
+    CallState:
+      type: string
+      description: waiting_room means that the person is in and the doctor is not there yet
+      enum: [waiting_room, live, ended]
+    CallRecording:
+      type: object
+      description: Nobody but the person and the `recipient` can open the recording
+      required: [consent, running]
+      properties:
+        consent: { type: boolean, description: The person agreed when they joined }
+        running: { type: boolean, description: "It is being recorded right now. Both sides see that. Never true without consent" }
+        recipient: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        keptUntil:
+          type: string
+          format: date-time
+          description: >-
+            Then the recording is deleted. Like the recipient only there with consent. How long is a sample, the legal review has to set it
+    SetCallRecordingRequest:
+      type: object
+      required: [running]
+      properties:
+        running: { type: boolean }
+
+    # Writing to a doctor
+    DoctorMessagePage:
+      type: object
+      required: [items, hours]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/DoctorMessage" } }
+        next: { type: string, description: Leads to older messages. Left out on the last page }
+        hours: { $ref: "#/components/schemas/ChatHours" }
+        replyBy:
+          type: string
+          format: date-time
+          description: >-
+            By when the doctor means to answer the last message, worked out from `hours`. Left out when nothing waits for an answer.
+            An aim, never shown as a promise
+    DoctorMessage:
+      type: object
+      description: It has a text, a file or a record
+      required: [id, from, sentAt]
+      properties:
+        id: { type: string }
+        from: { $ref: "#/components/schemas/DoctorMessageSender" }
+        sentAt: { type: string, format: date-time }
+        readAt: { type: string, format: date-time, description: "When the doctor read it. Only on the person's own messages, left out until then" }
+        text: { type: string }
+        file: { $ref: "common.yaml#/components/schemas/FileRef" }
+        record: { $ref: "#/components/schemas/MessageRecord" }
+    DoctorMessageSender:
+      type: string
+      enum: [person, doctor]
+    MessageRecord:
+      type: object
+      description: >-
+        One record that the person shares with the doctor of this chat and with nobody else. To look at only, no download. Nothing else
+        in the records is shared by it
+      required: [recordId, title, kind, date, until]
+      properties:
+        recordId: { type: string }
+        title: { type: string }
+        kind: { $ref: "common.yaml#/components/schemas/RecordKind" }
+        date: { type: string, format: date, description: The date of the record }
+        until: { type: string, format: date-time, description: After that the doctor cannot open it any more }
+    SendDoctorMessageRequest:
+      type: object
+      description: At least one of text, fileId and recordId
+      properties:
+        text: { type: string }
+        fileId: { type: string, description: From uploadMessageFile }
+        recordId: { type: string }
+        recordUntil: { type: string, format: date-time, description: "Needed with recordId: until when the doctor can open it. The app says it before the person sends" }
+    MessageFileUpload:
+      type: object
+      required: [file]
+      properties:
+        file: { type: string, format: binary, description: "A photo (JPEG, PNG) of 10 MB at most, or a PDF of 25 MB and 20 pages at most" }
+
+    # Main doctor
+    SetMainDoctorRequest:
+      type: object
+      required: [doctorId]
+      properties:
+        doctorId: { type: string }

@@ -1,0 +1,563 @@
+# Papers and results of the person: the lists, one record, adding a paper, sharing with a doctor, who saw what, the body map.
+# Readings (blood pressure, sugar, weight, steps, sleep) stay on the phone and are never in an answer of this area.
+# Every range, flag, score and state in the samples is a sample: a clinician has to check them before real use.
+paths:
+  # ── The records tab ──
+  /record-groups:
+    get:
+      operationId: getRecordOverview
+      tags: [records]
+      summary: The groups with their counts, the newest result, and when ABHA was last asked
+      responses:
+        "200":
+          description: Always all groups and categories, also when they are empty
+          content: { application/json: { schema: { $ref: "#/components/schemas/RecordOverview" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /record-groups/refresh:
+    post:
+      operationId: refreshRecords
+      tags: [records]
+      summary: Ask the hospitals and labs for new records now, over ABHA
+      description: >
+        The same fetch as `refreshAbhaRecords`, for the records tab and for adding from one hospital. Asks only facilities that are
+        linked. Answers when they are done. Codes: `abha_not_linked`, `abha_deactivated`, `abdm_unreachable`, `facility_not_linked`,
+        `facility_not_answering`. After each of them nothing new was saved, and what is here stays.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/RefreshRecordsRequest" } } }
+      responses:
+        "200":
+          description: The same as `getRecordOverview`, with the new records counted and a new `lastSyncedAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/RecordOverview" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /records:
+    get:
+      operationId: listRecords
+      tags: [records]
+      summary: Records, newest first
+      description: >
+        Full objects, lab values included, so an opened list also works offline.
+        `vitals`, `self_tracking`, `emergency_contacts` and `insurance` have nothing here, see `RecordCategory.count`.
+      parameters:
+        - { name: category, in: query, description: Only this category, schema: { $ref: "#/components/schemas/RecordCategoryId" } }
+        - { name: sort, in: query, description: Left out means newest, schema: { $ref: "#/components/schemas/RecordSort" } }
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: The records, empty before the first one is saved
+          content: { application/json: { schema: { $ref: "#/components/schemas/HealthRecordPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /records/{recordId}:
+    get:
+      operationId: getRecord
+      tags: [records]
+      summary: One record. With `labReport` it is a lab report with its values, without it a paper
+      description: "Codes: `not_found`."
+      parameters:
+        - { name: recordId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The record
+          content: { application/json: { schema: { $ref: "#/components/schemas/HealthRecord" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /records/{recordId}/file:
+    get:
+      operationId: getRecordFile
+      tags: [records]
+      summary: Where to open the original, or download the record as PDF
+      description: "Codes: `not_found`, `no_original` (nothing on paper, for example an allergy that was typed in. The PDF still works)."
+      parameters:
+        - { name: recordId, in: path, required: true, schema: { type: string } }
+        - { name: format, in: query, required: true, schema: { $ref: "#/components/schemas/RecordFileFormat" } }
+      responses:
+        "200":
+          description: The file. Its address works for a short time only, so ask again each time
+          content: { application/json: { schema: { $ref: "common.yaml#/components/schemas/FileRef" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── Adding a paper: create a draft, send the file, have it read, check it, then save or discard ──
+  /record-drafts:
+    post:
+      operationId: createRecordDraft
+      tags: [records]
+      summary: Start adding a paper
+      description: >
+        One file: JPG, PNG, HEIC or PDF, up to 20 pages and 25 MB. Then the app sends the file to `uploadUrl` with PUT and calls
+        `readRecordDraft`. If the connection drops, the same key gives the same draft, so there is never a second copy.
+        Codes: `file_type_not_supported`, `file_too_large`.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/NewRecordDraftRequest" } } }
+      responses:
+        "201":
+          description: The draft, waiting for its file. It is not a record yet
+          content: { application/json: { schema: { $ref: "#/components/schemas/RecordDraft" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /record-drafts/{draftId}:
+    get:
+      operationId: getRecordDraft
+      tags: [records]
+      summary: How far the reading is, then what was read
+      description: "Ask once a second while the state is `reading`. Codes: `not_found`."
+      parameters:
+        - { name: draftId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The draft
+          content: { application/json: { schema: { $ref: "#/components/schemas/RecordDraft" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: discardRecordDraft
+      tags: [records]
+      summary: Cancel or discard. The file and all that was read from it are deleted
+      description: "Codes: `not_found`, `already_saved`."
+      parameters:
+        - { name: draftId, in: path, required: true, schema: { type: string } }
+      responses:
+        "204": { description: Gone. Nothing was saved }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /record-drafts/{draftId}/read:
+    post:
+      operationId: readRecordDraft
+      tags: [records]
+      summary: Read the file, after it was sent, or once more after it failed
+      description: >
+        Codes: `not_found`, `file_missing` (send it first), `file_type_not_supported`, `file_too_large`, `too_many_pages`, `already_saved`.
+      parameters:
+        - { name: draftId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The draft, now `reading`
+          content: { application/json: { schema: { $ref: "#/components/schemas/RecordDraft" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /record-drafts/{draftId}/save:
+    post:
+      operationId: saveRecordDraft
+      tags: [records]
+      summary: Save what the person checked as a record
+      description: >
+        Only now the paper is in the records. The original is kept unchanged, whatever was corrected. A lab report keeps its values.
+        Any other category keeps the document and its title, issuer and date. Saving the same draft again answers with the same record.
+        Codes: `not_found`, `not_read_yet`, `invalid_fields`, with `fields` holding the field id and `not_a_date` or `date_in_future`.
+      parameters:
+        - { name: draftId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SaveRecordDraftRequest" } } }
+      responses:
+        "201":
+          description: The new record
+          content: { application/json: { schema: { $ref: "#/components/schemas/HealthRecord" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── Sharing with a doctor ──
+  /record-share-doctors:
+    get:
+      operationId: listShareDoctors
+      tags: [records]
+      summary: The doctors the person can share with, the main doctor first
+      description: The main doctor and those the person has a visit with, past or booked.
+      responses:
+        "200":
+          description: The doctors, empty before the first visit
+          content: { application/json: { schema: { type: array, items: { $ref: "common.yaml#/components/schemas/DoctorRef" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /record-shares:
+    get:
+      operationId: listRecordShares
+      tags: [records]
+      summary: What the person shares with doctors now, newest first
+      description: Also works without ABHA. One that ended or was stopped is not in the list.
+      responses:
+        "200":
+          description: The shares that work now
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/RecordShare" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: shareRecords
+      tags: [records]
+      summary: Let one doctor see some records for a time
+      description: >
+        This is a consent. It covers every record of these kinds dated in these days, not only the one the person came from, so the
+        app shows doctor, kinds, days and end before it asks. The doctor can look, not download or change. It ends by itself.
+        With ABHA linked it is also in `listConsents`, under the same id and with the purpose `self_requested`.
+        Codes: `nothing_to_share` (no record of these kinds in these days), `doctor_not_found`, `doctor_not_verified`.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ShareRecordsRequest" } } }
+      responses:
+        "201":
+          description: The share, on from now
+          content: { application/json: { schema: { $ref: "#/components/schemas/RecordShare" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /record-shares/{shareId}/stop:
+    post:
+      operationId: stopRecordShare
+      tags: [records]
+      summary: End a share now
+      description: >
+        From now on the doctor can open nothing under it. What they saw before cannot be taken back. It is the same as `stopConsent`
+        for the consent with this id. Stopping one that has ended changes nothing and answers with it. Codes: `not_found`.
+      parameters:
+        - { name: shareId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The share, with `stoppedAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/RecordShare" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── Who saw what ──
+  /record-accesses:
+    get:
+      operationId: listRecordAccesses
+      tags: [records]
+      summary: Everyone who opened or exported records, and what allowed it, newest first
+      description: Every opening is one entry, also an emergency one and the person's own exports. Entries cannot be removed.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: The log, empty when nobody opened anything
+          content: { application/json: { schema: { $ref: "#/components/schemas/RecordAccessPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /record-accesses/{accessId}/report:
+    post:
+      operationId: reportRecordAccess
+      tags: [records]
+      summary: Say that you do not recognise an entry
+      description: >
+        Someone looks into it with the facility. It does not end the consent: that is a step of its own.
+        Reporting twice changes nothing. Codes: `not_found`, `own_access` (an entry of the person cannot be reported).
+      parameters:
+        - { name: accessId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The entry, with `reportedAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/RecordAccess" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── Body map ──
+  /body-parts:
+    get:
+      operationId: listBodyParts
+      tags: [records]
+      summary: All 23 body parts with score, state, key values and records
+      responses:
+        "200":
+          description: Full objects. The app sorts and searches them
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/BodyPart" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /body-parts/{bodyPartId}:
+    get:
+      operationId: getBodyPart
+      tags: [records]
+      summary: One body part
+      description: "Codes: `not_found`."
+      parameters:
+        - { name: bodyPartId, in: path, required: true, schema: { $ref: "#/components/schemas/BodyPartId" } }
+      responses:
+        "200":
+          description: The body part
+          content: { application/json: { schema: { $ref: "#/components/schemas/BodyPart" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    patch:
+      operationId: trackBodyPart
+      tags: [records]
+      summary: Track a body part, or stop
+      description: "Codes: `not_found`."
+      parameters:
+        - { name: bodyPartId, in: path, required: true, schema: { $ref: "#/components/schemas/BodyPartId" } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/TrackBodyPartRequest" } } }
+      responses:
+        "200":
+          description: The body part, with the new `tracked`
+          content: { application/json: { schema: { $ref: "#/components/schemas/BodyPart" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+components:
+  schemas:
+    # ── The records tab ──
+    RecordOverview:
+      type: object
+      required: [groups, abhaCount]
+      properties:
+        groups: { type: array, description: In the order of the screen, items: { $ref: "#/components/schemas/RecordGroup" } }
+        abhaCount: { type: integer, description: How many of the records came over ABHA }
+        newestResult: { $ref: "#/components/schemas/HealthRecord", description: The newest lab report that has its values }
+        lastSyncedAt: { type: string, format: date-time, description: When the hospitals and labs were last asked over ABHA. Left out when never }
+    RefreshRecordsRequest:
+      type: object
+      properties:
+        facilityId: { type: string, description: Only this linked hospital or lab. Left out means all of them }
+    RecordGroup:
+      type: object
+      required: [id, categories]
+      properties:
+        id: { $ref: "#/components/schemas/RecordGroupId" }
+        categories: { type: array, items: { $ref: "#/components/schemas/RecordCategory" } }
+    RecordGroupId:
+      type: string
+      description: The kinds of record in ABDM, and `kept_in_app` for what ABHA does not hold
+      enum: [tests, medicines, visits, stays, vaccines, wellness, papers, kept_in_app]
+    RecordCategory:
+      type: object
+      required: [id]
+      properties:
+        id: { $ref: "#/components/schemas/RecordCategoryId" }
+        count:
+          type: integer
+          description: >
+            Left out for four categories that have a page and a count of their own. `vitals` and `self_tracking` are readings, which
+            the phone keeps and counts. `emergency_contacts` and `insurance` come from the areas me and care
+    RecordCategoryId:
+      type: string
+      description: "`imaging` holds scans and other tests with a report, such as an ECG. `admissions` are the forms from the day of admission"
+      enum: [lab_reports, imaging, biopsies, prescriptions, visit_notes, discharge_summaries, admissions, surgeries, vaccinations, vitals,
+        mental_health, therapy, dental_and_vision, allergies, family_history, insurance, emergency_contacts, directives, consent_forms, self_tracking]
+    RecordSort: { type: string, enum: [newest, title] }
+
+    # ── One record ──
+    HealthRecordPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/HealthRecord" } }
+        next: { type: string, description: Left out on the last page }
+    HealthRecord:
+      type: object
+      required: [id, category, kind, title, state, source, addedAt]
+      properties:
+        id: { type: string }
+        category: { $ref: "#/components/schemas/RecordCategoryId" }
+        kind: { $ref: "common.yaml#/components/schemas/RecordKind", description: What the record counts as in a share or consent }
+        title: { type: string, description: As the paper says it }
+        issuer: { type: string, description: The lab, the hospital or the doctor it is from }
+        detail: { type: string, description: "One more fact in the words of whoever wrote it, for example the reaction to an allergen" }
+        date: { type: string, format: date, description: The day on the paper. Left out when it has none }
+        nextDueOn: { type: string, format: date, description: When a vaccination is due again }
+        state: { $ref: "#/components/schemas/RecordState" }
+        flag:
+          $ref: "#/components/schemas/ResultFlag"
+          description: What a result says, when it has no values here. With a `labReport` the app works it out from the flags of the values
+        alert: { $ref: "#/components/schemas/RecordAlert" }
+        source: { $ref: "#/components/schemas/RecordSource" }
+        addedAt: { type: string, format: date-time }
+        labReport: { $ref: "#/components/schemas/LabReport" }
+    RecordState:
+      type: string
+      description: "Where the paper stands, never what it says about health. `original_only`: saved without its values, so it counts to no score"
+      enum: [on_file, signed, active, ended, original_only]
+    RecordAlert:
+      type: string
+      description: For an allergy, how loud the app is about it. `alert` is the louder one. A clinician has to check the samples
+      enum: [alert, caution]
+    RecordSource:
+      type: string
+      description: "`sent_by_clinic`: a doctor, clinic or lab sent it through this app, without ABHA"
+      enum: [abha, sent_by_clinic, added_by_you]
+    RecordRef:
+      type: object
+      description: A record named on something else. `getRecord` has the rest
+      required: [id, title, kind]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        kind: { $ref: "common.yaml#/components/schemas/RecordKind" }
+        issuer: { type: string }
+        date: { type: string, format: date }
+    RecordFileFormat:
+      type: string
+      description: "`original`: the file as it came in, never changed. `pdf`: made from the record, for a download"
+      enum: [original, pdf]
+    LabReport:
+      type: object
+      required: [values]
+      properties:
+        values: { type: array, description: In the order of the paper. The app puts those that need a look first, items: { $ref: "#/components/schemas/LabValue" } }
+        reference: { type: string, description: The number the lab gave the report }
+        reviewedBy: { type: string, description: The name of the doctor who reviewed it. Left out when nobody did }
+        speciality: { type: string, description: "Id of the speciality to talk to about it, for example cardiology" }
+        patientName: { type: string, description: As on the paper. Only for a report the person added }
+        note: { type: string, description: The doctor's note on the paper. Only for a report the person added }
+        noteEntry: { $ref: "#/components/schemas/LabValueEntry", description: How the note got here }
+    LabValue:
+      type: object
+      description: One value. The range is the one the lab printed, not a target of EaseMyDisease
+      required: [name, flag, entry]
+      properties:
+        name: { type: string, description: As the lab prints it }
+        value: { type: string, description: "As printed, for example 92 or None. Left out when the person left it blank" }
+        unit: { type: string }
+        rangeLow: { type: number, description: Lowest value in range. Left out when there is no lower end }
+        rangeHigh: { type: number, description: Highest value in range. Left out when there is no upper end }
+        rangeText: { type: string, description: "The range of a value without a number, for example None" }
+        flag: { $ref: "#/components/schemas/ResultFlag" }
+        page: { type: integer, description: "The page of the original it is on, from 1" }
+        entry: { $ref: "#/components/schemas/LabValueEntry" }
+    ResultFlag:
+      type: string
+      description: >
+        What the lab says, never what EaseMyDisease thinks. The app stays quiet about `normal`, `negative` and `benign` and shows
+        every other one as worth a look. `pending`: no result yet. `not_reviewed`: nobody judged it, so it never looks fine.
+        The flags in the samples have to be checked by a clinician
+      enum: [normal, negative, benign, borderline, low, high, positive, abnormal, critical, pending, not_reviewed]
+    LabValueEntry:
+      type: string
+      description: >
+        `as_reported`: what the lab says, also when the person confirmed the reading. The others are for a paper the person added, and make the flag `not_reviewed`.
+        `not_checked` is a draft: the reader was unsure and the person did not check it, so it counts to no score
+      enum: [as_reported, corrected_by_you, left_blank, not_checked]
+
+    # ── Adding a paper ──
+    NewRecordDraftRequest:
+      type: object
+      required: [fileName, mime, bytes]
+      properties:
+        fileName: { type: string }
+        mime: { type: string, description: "image/jpeg, image/png, image/heic or application/pdf" }
+        bytes: { type: integer }
+    RecordDraft:
+      type: object
+      description: A paper on its way in. Not a record, not in a score, and nobody else can see it
+      required: [id, state, fields]
+      properties:
+        id: { type: string }
+        state: { $ref: "#/components/schemas/RecordDraftState" }
+        uploadUrl: { type: string, description: Send the file here with PUT. Only while the state is `waiting_for_file` }
+        progress: { type: number, description: "How much is read, 0 to 1. Only while the state is `reading`" }
+        file: { $ref: "common.yaml#/components/schemas/FileRef", description: The original. There as soon as it has arrived }
+        pages: { type: integer }
+        suggestedCategory: { $ref: "#/components/schemas/RecordCategoryId" }
+        possibleDuplicate: { $ref: "#/components/schemas/RecordRef", description: "A saved record that looks the same. Only a hint, saving keeps both" }
+        fields: { type: array, description: "What was read, in the order of the paper. Empty until the state is `read`", items: { $ref: "#/components/schemas/RecordDraftField" } }
+    RecordDraftState:
+      type: string
+      description: "`failed`: the file is kept but could not be read, for example because the picture is unclear"
+      enum: [waiting_for_file, reading, read, failed]
+    RecordDraftField:
+      type: object
+      required: [id, kind, page]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/RecordDraftFieldKind" }
+        name: { type: string, description: The name of a lab value as printed. Left out for the other kinds }
+        value: { type: string, description: What was read. A date as year-month-day. Left out when nothing could be read }
+        unit: { type: string }
+        page: { type: integer, description: "The page it is on, from 1" }
+        unsure: { $ref: "#/components/schemas/UnsureReason", description: Why the person has to check it. Left out when it was read clearly }
+        couldBe: { type: array, description: "The readings it could be, for example 64 and 84", items: { type: string } }
+    RecordDraftFieldKind: { type: string, enum: [title, issuer, date, patient, lab_value, note] }
+    UnsureReason: { type: string, enum: [blurry, handwriting, other] }
+    SaveRecordDraftRequest:
+      type: object
+      required: [category, originalOnly, checks]
+      properties:
+        category: { $ref: "#/components/schemas/RecordCategoryId", description: "The suggested one, or the choice of the person. Not one of the four without a count" }
+        originalOnly: { type: boolean, description: "True: keep the document and none of its values" }
+        checks:
+          type: array
+          description: >
+            The fields the person checked. A field that was read clearly and is not here is saved as read.
+            One that is unsure and is not here is saved as `not_checked`
+          items: { $ref: "#/components/schemas/RecordDraftCheck" }
+    RecordDraftCheck:
+      type: object
+      description: "The same value as read: confirmed. Another one: corrected. None: left blank"
+      required: [fieldId]
+      properties:
+        fieldId: { type: string }
+        value: { type: string }
+
+    # ── Sharing with a doctor ──
+    RecordShare:
+      type: object
+      description: "A consent the person gave from their records: one doctor, these kinds, these days, until then. To look at only"
+      required: [id, doctor, kinds, dates, startedAt, endsAt]
+      properties:
+        id: { type: string, description: "With ABHA linked also the id of the consent in the area abha, so show it once" }
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef", description: Who can see them. Nobody else }
+        kinds: { type: array, description: The kinds of record they can see, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        dates: { $ref: "common.yaml#/components/schemas/DateRange", description: The days of the records they can see. A record without a date counts as from the day of the share }
+        startedAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time, description: When it ends by itself }
+        stoppedAt: { type: string, format: date-time, description: When the person ended it early. It gives no access since then }
+    ShareRecordsRequest:
+      type: object
+      required: [doctorId, kinds, dates, endsAfter]
+      properties:
+        doctorId: { type: string }
+        kinds: { type: array, description: At least one, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        dates: { $ref: "common.yaml#/components/schemas/DateRange", description: Not later than today }
+        endsAfter: { $ref: "#/components/schemas/ShareLength" }
+    ShareLength: { type: string, enum: [one_day, seven_days, thirty_days] }
+
+    # ── Who saw what ──
+    RecordAccessPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/RecordAccess" } }
+        next: { type: string, description: Left out on the last page }
+    RecordAccess:
+      type: object
+      description: "One opening: who, what, when, by what right and until when that right lasts"
+      required: [id, viewerName, viewerKind, action, kinds, at, allowedBy]
+      properties:
+        id: { type: string }
+        viewerName: { type: string, description: The doctor or the facility. For `you` the name of the person }
+        viewerKind: { $ref: "#/components/schemas/RecordViewerKind" }
+        organisation: { type: string, description: "Where they opened it, as they gave it: the hospital, the department, the claim or the device" }
+        action: { $ref: "#/components/schemas/RecordAccessAction" }
+        kinds: { type: array, description: "The kinds of record that were opened. Empty for `emergency`: that opens a few facts and no record, see the area emergency", items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        record: { $ref: "#/components/schemas/RecordRef", description: "The record, when it was one. Left out for several" }
+        at: { type: string, format: date-time }
+        allowedBy: { $ref: "#/components/schemas/RecordAccessBasis" }
+        consentId: { type: string, description: The consent in the area abha or the share in this one. Left out when there is none to open }
+        accessEndsAt: { type: string, format: date-time, description: When what allowed it ends or ended. Left out for `yourself` }
+        reportedAt: { type: string, format: date-time, description: When the person reported it }
+    RecordViewerKind: { type: string, enum: [doctor, facility, insurer, app, you] }
+    RecordAccessAction: { type: string, enum: [viewed, exported] }
+    RecordAccessBasis:
+      type: string
+      description: "`emergency`: opened without asking first, called Break the Glass in ABDM. The app marks it"
+      enum: [consent, emergency, yourself]
+
+    # ── Body map ──
+    BodyPart:
+      type: object
+      description: >
+        Not a diagnosis. The score comes from the lab values and papers in the records. Readings stay on the phone and are not in it,
+        and neither are values nobody checked. How it is worked out, every score and every state have to be checked by a clinician
+      required: [id, score, state, values, records, speciality, tracked]
+      properties:
+        id: { $ref: "#/components/schemas/BodyPartId" }
+        score: { type: integer, description: 0 to 100 }
+        state: { $ref: "#/components/schemas/BodyPartState" }
+        values: { type: array, description: The key values. The app adds its own readings, items: { $ref: "#/components/schemas/BodyPartValue" } }
+        records: { type: array, description: "The records behind it, newest first", items: { $ref: "#/components/schemas/RecordRef" } }
+        speciality: { type: string, description: "Id of the speciality to talk to, for example cardiology" }
+        tracked: { type: boolean, description: The person gets a notification when a new record changes it }
+    BodyPartId:
+      type: string
+      enum: [brain, heart, lungs, liver, digestion, kidneys, vision, nerves, circulation, skeleton, immune_system, hearing, stomach, gallbladder,
+        hormones, smell, taste, metabolism, muscles, arteries, joints, larynx, mouth]
+    BodyPartState: { type: string, description: "`watch`: worth talking to a doctor about", enum: [fine, watch] }
+    BodyPartValue:
+      type: object
+      required: [name, value, needsLook]
+      properties:
+        name: { type: string, description: As the lab or the paper calls it }
+        value: { type: string, description: "As it says there, for example 172 or Controlled" }
+        unit: { type: string }
+        needsLook: { type: boolean, description: This value is out of range or the reason for `watch`. The app names it to explain the state }
+    TrackBodyPartRequest:
+      type: object
+      required: [tracked]
+      properties:
+        tracked: { type: boolean }

@@ -1,0 +1,12 @@
+{
+  "date": "2026-06-12",
+  "doctor": {
+    "id": "nair",
+    "name": "Dr. Meera Nair",
+    "speciality": "general_medicine",
+    "hospital": "Nair Family Clinic"
+  },
+  "seen": 11,
+  "queue": [],
+  "nextFreeAt": "2026-06-12T07:45:00Z"
+}

@@ -1,0 +1,142 @@
+{
+  "kind": "booking",
+  "clinicName": "Nair Family Clinic",
+  "messages": [
+    {
+      "sender": "patient",
+      "text": "Hi, doctor se milna hai. Sugar check-up.",
+      "sentAt": "2026-06-11T11:32:00Z"
+    },
+    {
+      "sender": "clinic",
+      "text": "Namaste Sunita. Dr. Nair ke saath visit book karein? Open slots:",
+      "sentAt": "2026-06-11T11:32:00Z",
+      "choices": [
+        {
+          "label": "Fri 12, 1:00 PM",
+          "kind": "answer",
+          "then": [
+            {
+              "sender": "patient",
+              "text": "Fri 12, 1:00 PM",
+              "sentAt": "2026-06-11T11:33:00Z"
+            },
+            {
+              "sender": "clinic",
+              "text": "Booked\nDr. Meera Nair\nFri 12 Jun, 1:00 PM\nFee ₹400",
+              "sentAt": "2026-06-11T11:33:00Z",
+              "choices": [
+                {
+                  "label": "Pay ₹400 with UPI",
+                  "kind": "pay",
+                  "then": []
+                }
+              ]
+            },
+            {
+              "sender": "clinic",
+              "text": "Share your records with the clinic for this visit? You can withdraw anytime.",
+              "sentAt": "2026-06-11T11:33:00Z",
+              "choices": [
+                {
+                  "label": "Yes, share",
+                  "kind": "answer",
+                  "then": [
+                    {
+                      "sender": "patient",
+                      "text": "Yes, share",
+                      "sentAt": "2026-06-11T11:33:00Z"
+                    },
+                    {
+                      "sender": "clinic",
+                      "text": "Shared with the clinic for this visit. You can withdraw anytime.",
+                      "sentAt": "2026-06-11T11:33:00Z"
+                    }
+                  ]
+                },
+                {
+                  "label": "Not now",
+                  "kind": "answer",
+                  "then": [
+                    {
+                      "sender": "patient",
+                      "text": "Not now",
+                      "sentAt": "2026-06-11T11:33:00Z"
+                    },
+                    {
+                      "sender": "clinic",
+                      "text": "Nothing was shared.",
+                      "sentAt": "2026-06-11T11:33:00Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Fri 12, 5:30 PM",
+          "kind": "answer",
+          "then": [
+            {
+              "sender": "patient",
+              "text": "Fri 12, 5:30 PM",
+              "sentAt": "2026-06-11T11:33:00Z"
+            },
+            {
+              "sender": "clinic",
+              "text": "Booked\nDr. Meera Nair\nFri 12 Jun, 5:30 PM\nFee ₹400",
+              "sentAt": "2026-06-11T11:33:00Z",
+              "choices": [
+                {
+                  "label": "Pay ₹400 with UPI",
+                  "kind": "pay",
+                  "then": []
+                }
+              ]
+            },
+            {
+              "sender": "clinic",
+              "text": "Share your records with the clinic for this visit? You can withdraw anytime.",
+              "sentAt": "2026-06-11T11:33:00Z",
+              "choices": [
+                {
+                  "label": "Yes, share",
+                  "kind": "answer",
+                  "then": [
+                    {
+                      "sender": "patient",
+                      "text": "Yes, share",
+                      "sentAt": "2026-06-11T11:33:00Z"
+                    },
+                    {
+                      "sender": "clinic",
+                      "text": "Shared with the clinic for this visit. You can withdraw anytime.",
+                      "sentAt": "2026-06-11T11:33:00Z"
+                    }
+                  ]
+                },
+                {
+                  "label": "Not now",
+                  "kind": "answer",
+                  "then": [
+                    {
+                      "sender": "patient",
+                      "text": "Not now",
+                      "sentAt": "2026-06-11T11:33:00Z"
+                    },
+                    {
+                      "sender": "clinic",
+                      "text": "Nothing was shared.",
+                      "sentAt": "2026-06-11T11:33:00Z"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

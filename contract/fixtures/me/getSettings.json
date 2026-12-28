@@ -1,0 +1,15 @@
+{
+  "language": "en",
+  "notifications": {
+    "testResults": true,
+    "visits": true,
+    "sharedRecords": false,
+    "healthTips": false,
+    "productNews": false
+  },
+  "privacy": {
+    "sosLocation": true,
+    "usageData": false,
+    "research": false
+  }
+}

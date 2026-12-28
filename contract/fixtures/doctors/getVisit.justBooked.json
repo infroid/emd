@@ -1,0 +1,13 @@
+{
+  "id": "4",
+  "doctor": { "id": "rao", "name": "Dr. Amita Rao", "speciality": "cardiology", "hospital": "Lakeside Hospital", "verified": true },
+  "kind": "video",
+  "status": "booked",
+  "startsAt": "2026-06-12T11:00:00Z",
+  "minutes": 20,
+  "joinFrom": "2026-06-12T10:45:00Z",
+  "joinUntil": "2026-06-12T11:10:00Z",
+  "payment": { "method": "upi", "state": "paid", "amountPaise": 54900, "chargedPaise": 54900 },
+  "refundRule": { "freeUntil": "2026-06-12T09:00:00Z", "minDays": 3, "maxDays": 5 },
+  "share": { "kinds": ["diagnostic_report"], "until": "2026-06-19T07:35:00Z" }
+}

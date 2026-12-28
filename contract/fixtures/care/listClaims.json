@@ -1,0 +1,122 @@
+[
+  {
+    "id": "clm3",
+    "reference": "CLM-4520",
+    "policyId": "pol1",
+    "kind": "outpatient",
+    "title": "Consultation",
+    "provider": "Maple Clinic",
+    "amountPaise": 60000,
+    "status": "documents_needed",
+    "startedOn": "2026-05-21",
+    "route": "nhcx",
+    "steps": [
+      {
+        "kind": "submitted",
+        "doneOn": "2026-05-21"
+      },
+      {
+        "kind": "documents_asked",
+        "doneOn": "2026-05-23"
+      },
+      {
+        "kind": "documents_sent"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc3a",
+        "kind": "bill",
+        "file": {
+          "id": "f-3a",
+          "name": "Maple Clinic bill.pdf",
+          "mime": "application/pdf",
+          "bytes": 98304,
+          "url": "https://files.example.com/f-3a"
+        }
+      },
+      {
+        "id": "doc3b",
+        "kind": "prescription",
+        "note": "The prescription of the doctor for the visit on 20 May"
+      }
+    ]
+  },
+  {
+    "id": "clm2",
+    "reference": "CLM-4512",
+    "policyId": "pol1",
+    "kind": "reimbursement",
+    "title": "Lab tests",
+    "provider": "Bluebird Labs",
+    "amountPaise": 485000,
+    "status": "in_review",
+    "startedOn": "2026-05-14",
+    "route": "nhcx",
+    "steps": [
+      {
+        "kind": "submitted",
+        "doneOn": "2026-05-14"
+      },
+      {
+        "kind": "documents_verified",
+        "doneOn": "2026-05-16"
+      },
+      {
+        "kind": "payout_reviewed"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc2a",
+        "kind": "bill",
+        "file": {
+          "id": "f-2a",
+          "name": "Bluebird Labs invoice.pdf",
+          "mime": "application/pdf",
+          "bytes": 122880,
+          "url": "https://files.example.com/f-2a"
+        }
+      }
+    ]
+  },
+  {
+    "id": "clm1",
+    "reference": "CLM-4471",
+    "policyId": "pol1",
+    "kind": "cashless",
+    "title": "Knee arthroscopy",
+    "provider": "Hilltop Surgical",
+    "amountPaise": 18400000,
+    "status": "settled",
+    "startedOn": "2026-04-02",
+    "route": "nhcx",
+    "steps": [
+      {
+        "kind": "pre_approval_requested",
+        "doneOn": "2026-04-02"
+      },
+      {
+        "kind": "approved",
+        "doneOn": "2026-04-03"
+      },
+      {
+        "kind": "settled",
+        "doneOn": "2026-04-20"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc1a",
+        "kind": "discharge_summary",
+        "file": {
+          "id": "f-1a",
+          "name": "Discharge summary.pdf",
+          "mime": "application/pdf",
+          "bytes": 215040,
+          "url": "https://files.example.com/f-1a"
+        }
+      }
+    ]
+  }
+]

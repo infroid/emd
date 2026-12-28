@@ -1,0 +1,21 @@
+{
+  "id": "clm5",
+  "reference": "CLM-4532",
+  "policyId": "pol1",
+  "kind": "cashless",
+  "title": "Planned knee surgery",
+  "provider": "Hilltop Hospital",
+  "status": "in_review",
+  "startedOn": "2026-06-12",
+  "route": "nhcx",
+  "steps": [
+    {
+      "kind": "pre_approval_requested",
+      "doneOn": "2026-06-12"
+    },
+    {
+      "kind": "approved"
+    }
+  ],
+  "documents": []
+}

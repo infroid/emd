@@ -1,0 +1,6 @@
+{
+  "id": "m5",
+  "from": "person",
+  "sentAt": "2026-06-12T07:35:00Z",
+  "record": { "recordId": "lipid", "title": "Lipid panel", "kind": "diagnostic_report", "date": "2026-06-10", "until": "2026-06-19T07:35:00Z" }
+}

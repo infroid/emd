@@ -1,0 +1,18 @@
+{
+  "id": "aarav",
+  "name": "Aarav Patel",
+  "phone": "+910000000010",
+  "email": "aarav.patel@example.com",
+  "birthDate": "1991-03-14",
+  "sex": "male",
+  "address": "12, 4th Block, Koramangala, Bengaluru 560095",
+  "abhaNumberEnd": "3369",
+  "insurer": "Sample Health",
+  "mainDoctor": {
+    "id": "rao",
+    "name": "Dr. Amita Rao",
+    "speciality": "cardiology",
+    "hospital": "Lakeside Hospital",
+    "verified": true
+  }
+}

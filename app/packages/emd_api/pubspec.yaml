@@ -1,0 +1,12 @@
+name: emd_api
+description: The API as Dart. Everything in lib/src/generated is written by tool/contract.dart from contract/.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  dio: ^5.12.0
+

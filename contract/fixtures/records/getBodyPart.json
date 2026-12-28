@@ -1,0 +1,16 @@
+{
+  "id": "heart",
+  "score": 76,
+  "state": "watch",
+  "values": [
+    {"name": "Triglycerides", "value": "172", "unit": "mg/dL", "needsLook": true},
+    {"name": "LDL Cholesterol", "value": "92", "unit": "mg/dL", "needsLook": false},
+    {"name": "VO₂ max", "value": "38", "unit": "mL/kg/min", "needsLook": false}
+  ],
+  "records": [
+    {"id": "lipid", "title": "Lipid panel", "kind": "diagnostic_report", "issuer": "Bluebird Labs", "date": "2026-06-10"},
+    {"id": "ecg", "title": "ECG", "kind": "diagnostic_report", "issuer": "Lakeside Hospital", "date": "2026-01-14"}
+  ],
+  "speciality": "cardiology",
+  "tracked": false
+}

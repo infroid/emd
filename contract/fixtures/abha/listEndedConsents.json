@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "id": "h1",
+      "to": {
+        "name": "MFC Nutrition",
+        "kind": "app"
+      },
+      "purpose": "self_requested",
+      "kinds": [
+        "prescription"
+      ],
+      "outcome": "stopped",
+      "endedAt": "2026-05-20T06:00:00Z"
+    },
+    {
+      "id": "h2",
+      "to": {
+        "name": "Dr. Nadia Okafor",
+        "kind": "doctor",
+        "organisation": "Jasmine Skin Clinic",
+        "registryCheck": {
+          "registry": "doctor_register",
+          "registrationId": "KMC 00005",
+          "council": "Karnataka Medical Council",
+          "checkedOn": "2026-05-27"
+        }
+      },
+      "purpose": "care_management",
+      "kinds": [
+        "op_consultation",
+        "prescription"
+      ],
+      "outcome": "expired",
+      "endedAt": "2026-04-01T08:15:00Z"
+    },
+    {
+      "id": "h3",
+      "to": {
+        "name": "Lakeside Hospital ER",
+        "kind": "hospital",
+        "registryCheck": {
+          "registry": "health_facility_registry",
+          "registrationId": "HFR-IN2710004521",
+          "checkedOn": "2026-06-02"
+        }
+      },
+      "purpose": "break_the_glass",
+      "kinds": [],
+      "outcome": "expired",
+      "endedAt": "2026-02-19T13:14:00Z"
+    }
+  ]
+}

@@ -1,0 +1,388 @@
+# Asking for help (SOS), past requests, sharing a position, and who may read a few facts in an emergency.
+# Two things hold everywhere in this part:
+#   1. Nothing in here means that help is coming. A request is only help once a service answers, and even an answer does not
+#      say that anybody has left. The app keeps 112 in reach in every state.
+#   2. A request that never left the phone is not known here. The app shows it as not sent and keeps it in its own list.
+paths:
+  /emergency-requests:
+    get:
+      operationId: listEmergencyRequests
+      tags: [emergency]
+      summary: Every SOS, test and shared location of the person, newest first
+      description: One that is still open is in the list too, so the app can bring it back after a restart.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: A page of requests
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyRequestPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: startEmergencyRequest
+      tags: [emergency]
+      summary: Send an SOS
+      description: >-
+        This is the real alarm. The Medical ID (only what the person lets responders see) and the emergency contacts come from the
+        account, so the app sends at most a position. An SOS is never refused because the position is missing or cannot be used: it
+        then goes without one, and `includes` says so. It is also never refused because another one is open.
+        There are no codes of its own. On any error the app says that the request was not sent. If no reply arrives at all, nobody
+        knows: the app sends it again with the same key, which never makes a second alarm.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/StartEmergencyRequest" } } }
+      responses:
+        "201":
+          description: The request, on its way. No service has it yet
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /emergency-requests/{requestId}:
+    get:
+      operationId: getEmergencyRequest
+      tags: [emergency]
+      summary: One request as it is now, or as it ended
+      description: While it is open the app asks again every few seconds. Codes are `not_found`.
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The request
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /emergency-requests/{requestId}/retry:
+    post:
+      operationId: retryEmergencyRequest
+      tags: [emergency]
+      summary: Send an SOS again that was not sent
+      description: >-
+        A new attempt of the same request. It first clears the answer of the attempt before, so an old crew or estimate is never shown again.
+        Codes are `already_sent` (sending, waiting or answered), `request_closed` (cancelled or ended) and `not_found` (also for a test or a shared location).
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/StartEmergencyRequest" } } }
+      responses:
+        "200":
+          description: The request, on its way again
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /emergency-requests/{requestId}/cancel:
+    post:
+      operationId: cancelEmergencyRequest
+      tags: [emergency]
+      summary: Cancel an SOS and keep the record
+      description: >-
+        This calls nobody off. A 112 call goes on, and a service that has answered may still come, so the person has to tell it themselves.
+        Cancelling one that is cancelled already answers with it as it is.
+        Codes are `request_closed` (it has ended) and `not_found` (also for a test or a shared location).
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The cancelled request. `answer` stays if a service had answered
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /emergency-requests/{requestId}/location:
+    put:
+      operationId: updateEmergencyLocation
+      tags: [emergency]
+      summary: Send the newest position for an open SOS or an open shared location
+      description: >-
+        Also how a position is added to an SOS that started without one. The app sends it only while the request is open and the person allows it.
+        Codes are `request_closed`, `invalid_location` and `not_found`.
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyLocation" } } }
+      responses:
+        "200":
+          description: The request. `includes` now has `location`
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /emergency-tests:
+    post:
+      operationId: runTestAlert
+      tags: [emergency]
+      summary: Test the alarm without telling anybody
+      description: >-
+        No service and no contact gets a message, and no position or Medical ID is sent. It only leaves a line in the past requests.
+        It has its own address, so that no wrong field can ever turn a test into an alarm or an alarm into a test.
+      responses:
+        "201":
+          description: The test, already over
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /location-shares:
+    post:
+      operationId: shareLocation
+      tags: [emergency]
+      summary: Let emergency contacts see the position without an SOS
+      description: >-
+        No emergency service is told. Codes are `contact_not_found`, `end_not_in_future` and `invalid_location`.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ShareLocationRequest" } } }
+      responses:
+        "201":
+          description: The shared location
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /location-shares/{requestId}/end:
+    post:
+      operationId: endLocationShare
+      tags: [emergency]
+      summary: Stop sharing the position now
+      description: >-
+        What the contacts have already seen cannot be taken back. Ending one that has ended already answers with it as it is.
+        Codes are `not_found` (also for an SOS or a test).
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The shared location, ended
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /emergency-access:
+    get:
+      operationId: getEmergencyAccess
+      tags: [emergency]
+      summary: Whether a verified emergency requester may ask for a few facts through ABHA
+      responses:
+        "200":
+          description: The setting and its changes
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyAccess" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    put:
+      operationId: turnOnEmergencyAccess
+      tags: [emergency]
+      summary: Turn emergency access on, or change how long each granted request lasts
+      description: >-
+        Only after the person has read what it allows, confirmed it and unlocked the phone. The app never does it by itself, and never offline.
+        Codes are `abha_not_linked`, `until_missing` and `until_not_in_future`. After any error the setting is as it was.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/TurnOnEmergencyAccessRequest" } } }
+      responses:
+        "200":
+          description: The setting, now on. Nothing has been shared by this
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyAccess" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: turnOffEmergencyAccess
+      tags: [emergency]
+      summary: Turn emergency access off
+      description: >-
+        New requests are refused from now on. What was already seen or saved cannot be taken back.
+        Turning it off when it is off changes nothing and answers with the setting as it is.
+      responses:
+        "200":
+          description: The setting, now off
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyAccess" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /emergency-authorisations/{authorisationId}:
+    get:
+      operationId: getEmergencyAuthorisation
+      tags: [emergency]
+      summary: What the person approved as the nominee of somebody who could not consent
+      description: Only the nominee who approved it can open it. It never holds the records or a way to them. Codes are `not_found`.
+      parameters:
+        - { name: authorisationId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The authorisation, active or ended
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmergencyAuthorisation" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+components:
+  schemas:
+    # ── Requests ──
+    EmergencyRequestPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/EmergencyRequest" } }
+        next: { type: string, description: The cursor of the next page. Left out on the last one }
+    EmergencyRequest:
+      type: object
+      description: An SOS, a test or a shared location. They have one shape because the past requests show them in one list. It never gives a position back
+      required: [id, kind, state, startedAt, includes, contacts, timeline]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/EmergencyRequestKind" }
+        state: { $ref: "#/components/schemas/EmergencyRequestState" }
+        startedAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time, description: "Only on a shared location: when the contacts stop seeing it. Ended earlier, it is the moment it ended" }
+        attempt: { $ref: "#/components/schemas/EmergencyAttempt" }
+        answer: { $ref: "#/components/schemas/EmergencyAnswer" }
+        includes:
+          type: array
+          description: >-
+            What goes with it while it is open. It does not say that anybody got it: for an SOS that is `accepted` in the answer.
+            Without `location` the app says to call 112 and say where one is. Empty on a test
+          items: { $ref: "#/components/schemas/EmergencyItem" }
+        contacts: { type: array, description: The emergency contacts who are sent a message. Empty on a test, items: { $ref: "#/components/schemas/ContactNotice" } }
+        timeline: { type: array, description: "What is known, oldest first. The last entry is how it stands or how it ended", items: { $ref: "#/components/schemas/EmergencyTimelineEntry" } }
+    EmergencyRequestKind:
+      type: string
+      enum: [sos, test, location_share]
+    EmergencyRequestState:
+      type: string
+      description: >-
+        `sending`: no service has it yet. `waiting`: it was delivered, nobody has answered. `answered`: a service has it, which does not say that
+        anybody has left. `not_sent`: it could not be delivered, no service has it. `sharing`: only a shared location, open now.
+        `cancelled`: only an SOS, by the person. With an `answer` the service may still come. Without `deliveredAt` no service ever had it.
+        `ended`: it is over.
+      enum: [sending, waiting, answered, not_sent, sharing, cancelled, ended]
+    EmergencyAttempt:
+      type: object
+      description: Only on an SOS. The newest attempt to send it
+      required: [number, startedAt]
+      properties:
+        number: { type: integer, description: 1 for the first }
+        startedAt: { type: string, format: date-time }
+        deliveredAt: { type: string, format: date-time, description: When it reached a service. The time spent waiting counts from here. Left out while no service has it }
+    EmergencyAnswer:
+      type: object
+      description: Left out until a service has answered this attempt. It holds only what that service said itself, never a guess
+      required: [answeredAt, service, accepted]
+      properties:
+        answeredAt: { type: string, format: date-time }
+        service: { type: string, description: Name of the service }
+        caseNumber: { type: string, description: Left out if the service gave none }
+        accepted: { type: array, description: What the service confirms to have. Without `location` it does not know where the person is, items: { $ref: "#/components/schemas/EmergencyItem" } }
+        crew: { $ref: "#/components/schemas/EmergencyCrew" }
+    EmergencyCrew:
+      type: object
+      description: Left out until the service names a crew. What it did not say is left out here too
+      required: [unit, confirmedAt]
+      properties:
+        unit: { type: string }
+        level: { $ref: "#/components/schemas/AmbulanceLevel" }
+        vehicle: { type: string, description: Number plate }
+        estimateMinutes: { type: integer, description: "Minutes the service expects, said at `confirmedAt`. Its estimate, not live tracking and not a promise. The app does not count it down" }
+        confirmedAt: { type: string, format: date-time, description: When the service said this }
+    AmbulanceLevel:
+      type: string
+      description: The four types of road ambulance in India, A to D
+      enum: [first_responder, patient_transport, basic_life_support, advanced_life_support]
+    EmergencyItem:
+      type: string
+      description: "`medical_id` holds only what the person lets responders see. `abha_facts` are the few facts of emergency access (see EmergencyDataKind), only if that was on"
+      enum: [location, medical_id, contact_list, abha_facts]
+    ContactNotice:
+      type: object
+      required: [contactId, name, state]
+      properties:
+        contactId: { type: string }
+        name: { type: string }
+        state: { $ref: "#/components/schemas/ContactNoticeState" }
+    ContactNoticeState:
+      type: string
+      description: "`unconfirmed`: a message was tried and nothing confirms it. `delivered`: it reached their phone, which does not say that they read it"
+      enum: [unconfirmed, delivered, failed]
+    EmergencyTimelineEntry:
+      type: object
+      required: [at, event]
+      properties:
+        at: { type: string, format: date-time }
+        event: { $ref: "#/components/schemas/EmergencyEvent" }
+        name: { type: string, description: "Who or what it is about: the service, the crew or the hospital. Left out where the event says it all" }
+        until: { type: string, format: date-time, description: Only on `abha_access_granted`. When that access ends or ended }
+    EmergencyEvent:
+      type: string
+      description: >-
+        `contacts_told`: a message was delivered to at least one contact, `contacts` says to whom. `abha_access_granted`: `name` could read the
+        facts of emergency access until `until`. `crew_arrived`, `admitted`, `discharged` and `closed_by_service` are what the service or hospital
+        reported. `sharing_stopped`: by the person. `sharing_expired`: at the end that was set.
+      enum: [started, tried_again, delivered, delivery_failed, answered, crew_named, contacts_told, abha_access_granted, crew_arrived, admitted, discharged, closed_by_service, cancelled, sharing_started, sharing_stopped, sharing_expired, test_started, test_finished]
+    EmergencyLocation:
+      type: object
+      description: A position the phone gave. It can be older than the request
+      required: [point, takenAt]
+      properties:
+        point: { $ref: "common.yaml#/components/schemas/GeoPoint" }
+        accuracyMetres: { type: number, description: Left out if the phone did not say }
+        takenAt: { type: string, format: date-time }
+    StartEmergencyRequest:
+      type: object
+      description: The body of a new SOS and of a new attempt
+      properties:
+        location: { $ref: "#/components/schemas/EmergencyLocation" }
+    ShareLocationRequest:
+      type: object
+      required: [contactIds, location, endsAt]
+      properties:
+        contactIds: { type: array, description: "Who may see it, at least one emergency contact", items: { type: string } }
+        location: { $ref: "#/components/schemas/EmergencyLocation" }
+        endsAt: { type: string, format: date-time, description: It ends by itself then }
+
+    # ── Emergency access through ABHA (ABDM calls it Break the Glass) ──
+    EmergencyAccess:
+      type: object
+      description: >-
+        Off until the person turns it on. On, it shares nothing by itself: a verified emergency requester or hospital may ask, only to read, and only `kinds`.
+        The person is told about every request. Each one, with who asked and until when, is in the history of the ABHA consents
+      required: [enabled, kinds, lasts, log]
+      properties:
+        enabled: { type: boolean }
+        kinds: { type: array, description: All that can ever be read this way. The same while it is off, so the person can see it before saying yes, items: { $ref: "#/components/schemas/EmergencyDataKind" } }
+        lasts: { $ref: "#/components/schemas/EmergencyAccessLength" }
+        until: { type: string, format: date-time, description: "Only with `until_date`. Every granted request ends then at the latest, and the setting turns itself off" }
+        log: { type: array, description: "Changes of this setting, newest first, at most the last 20. Not the requests", items: { $ref: "#/components/schemas/EmergencyAccessChange" } }
+    EmergencyAccessLength:
+      type: string
+      description: How long the requester can read after a request is granted. While the setting is off, the last choice, or `one_day` if there was none
+      enum: [one_day, seven_days, until_date]
+    EmergencyDataKind:
+      type: string
+      description: Facts, not documents. A report or a prescription is never among them. `emergency_summary` is only in the authorisation of a nominee
+      enum: [blood_group, allergies, current_medicines, active_conditions, emergency_summary]
+    EmergencyAccessChange:
+      type: object
+      required: [at, change]
+      properties:
+        at: { type: string, format: date-time }
+        change: { $ref: "#/components/schemas/EmergencyAccessChangeKind" }
+        lasts: { $ref: "#/components/schemas/EmergencyAccessLength" }
+        until: { type: string, format: date-time, description: Only with `until_date` }
+    EmergencyAccessChangeKind:
+      type: string
+      description: "`turned_on` is also a new length, and carries `lasts`. `expired`: it turned itself off at `until`"
+      enum: [turned_on, turned_off, expired]
+    TurnOnEmergencyAccessRequest:
+      type: object
+      required: [lasts]
+      properties:
+        lasts: { $ref: "#/components/schemas/EmergencyAccessLength" }
+        until: { type: string, format: date-time, description: "Needed with `until_date`, and later than now" }
+
+    # ── Approved by a nominee ──
+    EmergencyAuthorisation:
+      type: object
+      description: >-
+        A nominee approved that a hospital may read some facts of a patient who could not consent. The hospital gets them, never the nominee.
+        It is active until `endsAt` and ends by itself
+      required: [id, patientName, approvedByName, hospital, hospitalVerified, doctorName, purpose, kinds, recordDates, startedAt, endsAt, openedCount]
+      properties:
+        id: { type: string }
+        patientName: { type: string }
+        approvedByName: { type: string, description: "The nominee, who is the signed-in person" }
+        hospital: { type: string, description: The only one who gets the data }
+        hospitalVerified: { type: boolean, description: Found in the national register of health facilities }
+        doctorName: { type: string, description: "Who asked for it at the hospital, with the title" }
+        purpose: { $ref: "#/components/schemas/EmergencyPurpose" }
+        kinds: { type: array, description: All that the hospital can read, items: { $ref: "#/components/schemas/EmergencyDataKind" } }
+        recordDates: { $ref: "common.yaml#/components/schemas/DateRange" }
+        startedAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        openedCount: { type: integer, description: How often it was opened. Counted by the hospital }
+    EmergencyPurpose:
+      type: string
+      description: The only purpose a nominee can approve
+      enum: [emergency_care]

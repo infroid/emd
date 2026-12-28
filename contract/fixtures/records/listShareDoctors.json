@@ -1,0 +1,5 @@
+[
+  {"id": "rao", "name": "Dr. Amita Rao", "speciality": "cardiology", "hospital": "Lakeside Hospital", "verified": true},
+  {"id": "rivera", "name": "Dr. Marcus Rivera", "speciality": "general_medicine", "hospital": "Maple Clinic", "verified": true},
+  {"id": "desai", "name": "Dr. Rina Desai", "speciality": "endocrinology", "hospital": "Hilltop Hospital", "verified": true}
+]

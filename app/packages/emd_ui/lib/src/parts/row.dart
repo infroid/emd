@@ -1,0 +1,190 @@
+import 'package:flutter/widgets.dart';
+
+import '../icons/emd_icon.dart';
+import '../icons/emd_icons.dart';
+import '../icons/obj.dart';
+import '../layout/side_by_side.dart';
+import '../material/pressable.dart';
+import '../material/relief.dart';
+import '../theme/emd_theme.dart';
+import '../tokens/colors.dart';
+import '../tokens/fill.dart';
+import '../tokens/type.dart';
+import 'object.dart';
+import 'tick.dart';
+
+/// One line of a list. Lies flat in an [EmdSlab].
+///
+/// A row that opens something ends in an arrow. One that acts at once has none, and its name turns violet ([acts]).
+/// [picked] makes it a choice with a tick. One short [sub] line is enough: move the rest to the page behind it.
+class EmdRow extends StatelessWidget {
+  const EmdRow(
+    this.title, {
+    super.key,
+    this.sub,
+    this.subTone = Tone.muted,
+    this.icon,
+    this.obj,
+    this.lead,
+    this.value,
+    this.unit,
+    this.valueTone = Tone.plain,
+    this.end,
+    this.onPressed,
+    this.acts = false,
+    this.danger = false,
+    this.picked,
+    this.many = false,
+    this.say,
+    this.lang,
+  });
+
+  final String title;
+  final String? sub;
+
+  /// [Tone.warn] or [Tone.bad] when the line is about something to watch or something wrong.
+  final Tone subTone;
+  final EmdIcon? icon;
+
+  /// Medicine types only.
+  final Obj? obj;
+
+  /// Any part in front, such as an [EmdAvatar].
+  final Widget? lead;
+
+  /// The number on the right.
+  final String? value, unit;
+  final Tone valueTone;
+
+  /// A switch, a stepper or a status on the right.
+  final Widget? end;
+  final VoidCallback? onPressed;
+
+  /// It does something at once instead of opening a page.
+  final bool acts;
+
+  /// Takes something away.
+  final bool danger;
+  final bool? picked;
+
+  /// More than one row can be picked: square ticks.
+  final bool many;
+
+  /// The spoken name. Left out, all the words of the row are read.
+  final String? say;
+
+  /// The language of [title], if it is not that of the app.
+  final String? lang;
+
+  @override
+  Widget build(BuildContext context) {
+    if (onPressed == null) {
+      final line = Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: _body(context));
+      return _tall(end == null ? MergeSemantics(child: line) : line);
+    }
+    final pick = picked;
+    return Pressable(
+      onPressed: onPressed,
+      label: say,
+      role: pick == null ? PressRole.button : (many ? PressRole.checkbox : PressRole.radio),
+      on: pick,
+      shape: const ReliefShape.round(24),
+      ringGap: -3,
+      buzz: many,
+      builder: (context, down) => Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(
+            left: -12,
+            right: -12,
+            top: 0,
+            bottom: 0,
+            child: Relief(
+              dent: down,
+              deep: 3,
+              quick: true,
+              shape: const ReliefShape.round(24),
+              fill: EmdFill.flat(down ? context.c.well : context.c.well.withValues(alpha: 0)),
+            ),
+          ),
+          _tall(Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: _body(context))),
+        ],
+      ),
+    );
+  }
+
+  Widget _tall(Widget line) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 68),
+    child: Center(heightFactor: 1, child: line),
+  );
+
+  Widget _body(BuildContext context) {
+    final c = context.c, small = context.side < 24;
+    final front =
+        lead ??
+        (obj != null
+            ? EmdObject(obj!, size: 38)
+            : icon != null
+            ? SizedBox(
+                width: 26,
+                child: Center(child: Ic(icon!, color: danger ? c.redText : c.muted)),
+              )
+            : null);
+    return Row(
+      spacing: small ? 12 : 14,
+      children: [
+        ?front,
+        Expanded(
+          child: SideBySide(start: _words(c), end: _right(context), gap: small ? 12 : 14),
+        ),
+      ],
+    );
+  }
+
+  Widget _words(EmdColors c) {
+    final violet = !danger && ((picked ?? false) || (acts && picked == null));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      spacing: 2,
+      children: [
+        Text(
+          title,
+          locale: lang == null ? null : Locale(lang!),
+          style: EmdType.text.semi.copyWith(
+            height: 1.35,
+            letterSpacing: -.16,
+            color: danger ? c.redText : (violet ? c.actionText : c.fg),
+          ),
+        ),
+        if (sub != null) Text(sub!, style: EmdType.small.copyWith(color: subTone.of(c))),
+      ],
+    );
+  }
+
+  Widget _right(BuildContext context) {
+    final c = context.c, small = context.side < 24;
+    final arrow = onPressed != null && end == null && picked == null && !acts;
+    final unitText = unit == null ? null : EmdType.small.copyWith(color: c.muted);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 10,
+      children: [
+        if (value != null)
+          Flexible(
+            child: Text.rich(
+              TextSpan(
+                text: value,
+                children: [if (unit != null) TextSpan(text: small ? '\n$unit' : ' $unit', style: unitText)],
+              ),
+              textAlign: TextAlign.right,
+              style: EmdType.text.strong.digits.copyWith(letterSpacing: -.24, color: valueTone.of(c)),
+            ),
+          ),
+        if (end != null) Flexible(child: end!),
+        if (picked != null) EmdTick(on: picked!, square: many),
+        if (arrow) Ic(EmdIcons.chevronRight, size: 14, color: c.faint),
+      ],
+    );
+  }
+}

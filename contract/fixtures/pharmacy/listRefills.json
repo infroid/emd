@@ -1,0 +1,137 @@
+[
+  {
+    "medicineId": "med1",
+    "product": {
+      "id": "metformin-500-tablet",
+      "name": "Metformin",
+      "strength": "500 mg",
+      "form": "tablet",
+      "packSize": 60,
+      "packUnit": "tablet",
+      "mrpPaise": 4200,
+      "schedule": "h",
+      "generic": false
+    },
+    "prescription": "on_file"
+  },
+  {
+    "medicineId": "med2",
+    "product": {
+      "id": "omeprazole-20-capsule",
+      "name": "Omeprazole",
+      "strength": "20 mg",
+      "form": "capsule",
+      "packSize": 30,
+      "packUnit": "capsule",
+      "mrpPaise": 9600,
+      "schedule": "h",
+      "generic": false
+    },
+    "prescription": "on_file"
+  },
+  {
+    "medicineId": "med3",
+    "product": {
+      "id": "cetirizine-syrup",
+      "name": "Cetirizine",
+      "strength": "5 mg/5 mL",
+      "form": "syrup",
+      "packSize": 60,
+      "packUnit": "ml",
+      "mrpPaise": 8800,
+      "schedule": "none",
+      "generic": false
+    },
+    "prescription": "not_needed"
+  },
+  {
+    "medicineId": "med4",
+    "product": {
+      "id": "latanoprost-eye-drops",
+      "name": "Latanoprost",
+      "strength": "0.005%",
+      "form": "eye_drops",
+      "packSize": 30,
+      "packUnit": "drop",
+      "mrpPaise": 31000,
+      "schedule": "h",
+      "generic": false
+    },
+    "prescription": "on_file"
+  },
+  {
+    "medicineId": "med5",
+    "product": {
+      "id": "albuterol-90-inhaler",
+      "name": "Albuterol",
+      "strength": "90 mcg",
+      "form": "inhaler",
+      "packSize": 200,
+      "packUnit": "dose",
+      "mrpPaise": 42000,
+      "schedule": "h",
+      "generic": false
+    },
+    "prescription": "on_file"
+  },
+  {
+    "medicineId": "med6",
+    "product": {
+      "id": "insulin-glargine-pen",
+      "name": "Insulin glargine",
+      "strength": "20 units",
+      "form": "injection",
+      "packSize": 30,
+      "packUnit": "dose",
+      "mrpPaise": 89000,
+      "schedule": "h",
+      "generic": false
+    },
+    "prescription": "on_file"
+  },
+  {
+    "medicineId": "med7",
+    "product": {
+      "id": "diclofenac-1-gel",
+      "name": "Diclofenac",
+      "strength": "1%",
+      "form": "gel",
+      "packSize": 60,
+      "packUnit": "g",
+      "mrpPaise": 14500,
+      "schedule": "none",
+      "generic": false
+    },
+    "prescription": "not_needed"
+  },
+  {
+    "medicineId": "med8",
+    "product": {
+      "id": "lidocaine-5-patch",
+      "name": "Lidocaine",
+      "strength": "5%",
+      "form": "patch",
+      "packSize": 30,
+      "packUnit": "patch",
+      "mrpPaise": 26000,
+      "schedule": "h",
+      "generic": false
+    },
+    "prescription": "on_file"
+  },
+  {
+    "medicineId": "med9",
+    "product": {
+      "id": "vitamin-d3-2000-capsule",
+      "name": "Vitamin D3",
+      "strength": "2000 IU",
+      "form": "capsule",
+      "packSize": 60,
+      "packUnit": "capsule",
+      "mrpPaise": 18000,
+      "schedule": "none",
+      "generic": false
+    },
+    "prescription": "not_needed"
+  }
+]

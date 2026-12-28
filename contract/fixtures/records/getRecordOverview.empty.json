@@ -1,0 +1,13 @@
+{
+  "groups": [
+    {"id": "tests", "categories": [{"id": "lab_reports", "count": 0}, {"id": "imaging", "count": 0}, {"id": "biopsies", "count": 0}]},
+    {"id": "medicines", "categories": [{"id": "prescriptions", "count": 0}]},
+    {"id": "visits", "categories": [{"id": "visit_notes", "count": 0}]},
+    {"id": "stays", "categories": [{"id": "discharge_summaries", "count": 0}, {"id": "admissions", "count": 0}, {"id": "surgeries", "count": 0}]},
+    {"id": "vaccines", "categories": [{"id": "vaccinations", "count": 0}]},
+    {"id": "wellness", "categories": [{"id": "vitals"}]},
+    {"id": "papers", "categories": [{"id": "mental_health", "count": 0}, {"id": "therapy", "count": 0}, {"id": "dental_and_vision", "count": 0}, {"id": "allergies", "count": 0}, {"id": "family_history", "count": 0}]},
+    {"id": "kept_in_app", "categories": [{"id": "insurance"}, {"id": "emergency_contacts"}, {"id": "directives", "count": 0}, {"id": "consent_forms", "count": 0}, {"id": "self_tracking"}]}
+  ],
+  "abhaCount": 0
+}

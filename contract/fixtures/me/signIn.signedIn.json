@@ -1,0 +1,6 @@
+{
+  "state": "signed_in",
+  "session": {
+    "token": "sample-token"
+  }
+}

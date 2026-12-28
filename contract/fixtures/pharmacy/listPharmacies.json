@@ -1,0 +1,33 @@
+[
+  {
+    "id": "maple",
+    "name": "Maple Pharmacy",
+    "branch": "Koramangala 4th Block",
+    "distanceMeters": 800,
+    "location": { "latitude": 12.9341, "longitude": 77.6302 },
+    "rating": 4.6,
+    "openAllHours": false,
+    "licenceNumber": "SAMPLE-KA-20-0417",
+    "pharmacist": { "name": "Nisha Varma", "registrationNumber": "SAMPLE-KA-1182" }
+  },
+  {
+    "id": "banyan",
+    "name": "Banyan Pharmacy",
+    "branch": "80 Feet Road",
+    "distanceMeters": 1200,
+    "location": { "latitude": 12.9402, "longitude": 77.6258 },
+    "rating": 4.4,
+    "openAllHours": false,
+    "licenceNumber": "SAMPLE-KA-20-0532",
+    "pharmacist": { "name": "Dev Malhotra", "registrationNumber": "SAMPLE-KA-2067" }
+  },
+  {
+    "id": "neem",
+    "name": "Neem Pharmacy",
+    "branch": "Jyoti Nivas College Rd",
+    "distanceMeters": 2100,
+    "location": { "latitude": 12.9336, "longitude": 77.6159 },
+    "rating": 4.3,
+    "openAllHours": true
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "id": "quote2",
+  "validUntil": "2026-06-12T08:05:00Z",
+  "lines": [
+    {
+      "product": {
+        "id": "amlodipine-5-tablet",
+        "name": "Amlodipine",
+        "strength": "5 mg",
+        "form": "tablet",
+        "packSize": 30,
+        "packUnit": "tablet",
+        "mrpPaise": 5800,
+        "schedule": "h",
+        "generic": false
+      },
+      "prescription": "missing"
+    }
+  ],
+  "offers": [
+    {
+      "pharmacy": {
+        "id": "maple",
+        "name": "Maple Pharmacy",
+        "branch": "Koramangala 4th Block",
+        "distanceMeters": 800,
+        "location": { "latitude": 12.9341, "longitude": 77.6302 },
+        "rating": 4.6,
+        "openAllHours": false,
+        "licenceNumber": "SAMPLE-KA-20-0417",
+        "pharmacist": { "name": "Nisha Varma", "registrationNumber": "SAMPLE-KA-1182" }
+      },
+      "lines": [{"productId": "amlodipine-5-tablet", "pricePaise": 5800, "inStock": true}],
+      "stockCheckedAt": "2026-06-12T07:34:00Z",
+      "delivery": {
+        "slots": [
+          { "id": "maple-now", "to": "2026-06-12T08:20:00Z" },
+          { "id": "maple-fri-18", "from": "2026-06-12T12:30:00Z", "to": "2026-06-12T14:30:00Z" },
+          { "id": "maple-fri-20", "from": "2026-06-12T14:30:00Z", "to": "2026-06-12T16:30:00Z" },
+          { "id": "maple-sat-08", "from": "2026-06-13T02:30:00Z", "to": "2026-06-13T04:30:00Z" }
+        ],
+        "bill": {
+          "medicinesPaise": 5800,
+          "deliveryPaise": 2500,
+          "benefit": { "insurer": "Sample Health", "share": 0.1, "amountPaise": 600 },
+          "totalPaise": 7700
+        },
+        "paymentMethods": ["upi", "card", "cash"]
+      },
+      "pickup": {
+        "readyAt": "2026-06-12T07:55:00Z",
+        "bill": {
+          "medicinesPaise": 5800,
+          "deliveryPaise": 0,
+          "benefit": { "insurer": "Sample Health", "share": 0.1, "amountPaise": 600 },
+          "totalPaise": 5200
+        },
+        "paymentMethods": ["upi", "card"]
+      },
+      "prescriptionShare": { "recipient": "Maple Pharmacy", "kinds": ["prescription"], "until": "2026-06-19" }
+    },
+    {
+      "pharmacy": {
+        "id": "banyan",
+        "name": "Banyan Pharmacy",
+        "branch": "80 Feet Road",
+        "distanceMeters": 1200,
+        "location": { "latitude": 12.9402, "longitude": 77.6258 },
+        "rating": 4.4,
+        "openAllHours": false,
+        "licenceNumber": "SAMPLE-KA-20-0532",
+        "pharmacist": { "name": "Dev Malhotra", "registrationNumber": "SAMPLE-KA-2067" }
+      },
+      "lines": [{"productId": "amlodipine-5-tablet", "pricePaise": 5300, "inStock": false}],
+      "stockCheckedAt": "2026-06-12T07:34:00Z",
+      "delivery": {
+        "slots": [
+          { "id": "banyan-now", "to": "2026-06-12T09:05:00Z" },
+          { "id": "banyan-fri-18", "from": "2026-06-12T12:30:00Z", "to": "2026-06-12T14:30:00Z" },
+          { "id": "banyan-fri-20", "from": "2026-06-12T14:30:00Z", "to": "2026-06-12T16:30:00Z" },
+          { "id": "banyan-sat-08", "from": "2026-06-13T02:30:00Z", "to": "2026-06-13T04:30:00Z" }
+        ],
+        "bill": {
+          "medicinesPaise": 5300,
+          "deliveryPaise": 2500,
+          "benefit": { "insurer": "Sample Health", "share": 0.1, "amountPaise": 500 },
+          "totalPaise": 7300
+        },
+        "paymentMethods": ["upi", "card", "cash"]
+      },
+      "pickup": {
+        "readyAt": "2026-06-12T07:55:00Z",
+        "bill": {
+          "medicinesPaise": 5300,
+          "deliveryPaise": 0,
+          "benefit": { "insurer": "Sample Health", "share": 0.1, "amountPaise": 500 },
+          "totalPaise": 4800
+        },
+        "paymentMethods": ["upi", "card"]
+      },
+      "prescriptionShare": { "recipient": "Banyan Pharmacy", "kinds": ["prescription"], "until": "2026-06-19" }
+    },
+    {
+      "pharmacy": {
+        "id": "neem",
+        "name": "Neem Pharmacy",
+        "branch": "Jyoti Nivas College Rd",
+        "distanceMeters": 2100,
+        "location": { "latitude": 12.9336, "longitude": 77.6159 },
+        "rating": 4.3,
+        "openAllHours": true
+      },
+      "lines": [{"productId": "amlodipine-5-tablet", "pricePaise": 5800, "inStock": true}],
+      "stockCheckedAt": "2026-06-12T07:34:00Z",
+      "delivery": {
+        "slots": [
+          { "id": "neem-now", "to": "2026-06-12T09:35:00Z" },
+          { "id": "neem-fri-18", "from": "2026-06-12T12:30:00Z", "to": "2026-06-12T14:30:00Z" },
+          { "id": "neem-fri-20", "from": "2026-06-12T14:30:00Z", "to": "2026-06-12T16:30:00Z" },
+          { "id": "neem-sat-08", "from": "2026-06-13T02:30:00Z", "to": "2026-06-13T04:30:00Z" }
+        ],
+        "bill": {
+          "medicinesPaise": 5800,
+          "deliveryPaise": 2500,
+          "benefit": { "insurer": "Sample Health", "share": 0.1, "amountPaise": 600 },
+          "totalPaise": 7700
+        },
+        "paymentMethods": ["upi", "card", "cash"]
+      },
+      "pickup": {
+        "readyAt": "2026-06-12T07:55:00Z",
+        "bill": {
+          "medicinesPaise": 5800,
+          "deliveryPaise": 0,
+          "benefit": { "insurer": "Sample Health", "share": 0.1, "amountPaise": 600 },
+          "totalPaise": 5200
+        },
+        "paymentMethods": ["upi", "card"]
+      },
+      "prescriptionShare": { "recipient": "Neem Pharmacy", "kinds": ["prescription"], "until": "2026-06-19" }
+    },
+    {
+      "pharmacy": { "id": "online", "name": "Sample Online", "rating": 4.5, "openAllHours": false, "licenceNumber": "SAMPLE-KA-20-0901" },
+      "lines": [{"productId": "amlodipine-5-tablet", "pricePaise": 5100, "inStock": true}],
+      "stockCheckedAt": "2026-06-12T07:34:00Z",
+      "delivery": {
+        "slots": [{"id": "online-sat-08", "from": "2026-06-13T02:30:00Z", "to": "2026-06-13T04:30:00Z"}],
+        "bill": {
+          "medicinesPaise": 5100,
+          "deliveryPaise": 2500,
+          "benefit": { "insurer": "Sample Health", "share": 0.1, "amountPaise": 500 },
+          "totalPaise": 7100
+        },
+        "paymentMethods": ["upi", "card", "cash"]
+      },
+      "prescriptionShare": { "recipient": "Sample Online", "kinds": ["prescription"], "until": "2026-06-19" }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "sos1",
+  "kind": "sos",
+  "state": "answered",
+  "startedAt": "2026-06-12T07:33:00Z",
+  "attempt": {
+    "number": 1,
+    "startedAt": "2026-06-12T07:33:00Z",
+    "deliveredAt": "2026-06-12T07:33:02Z"
+  },
+  "answer": {
+    "answeredAt": "2026-06-12T07:34:00Z",
+    "service": "Simulated control room",
+    "caseNumber": "SIM-2026-4821",
+    "accepted": [
+      "location",
+      "medical_id",
+      "contact_list"
+    ],
+    "crew": {
+      "unit": "Unit 12",
+      "level": "basic_life_support",
+      "vehicle": "KA-01-AB-1234",
+      "estimateMinutes": 9,
+      "confirmedAt": "2026-06-12T07:34:30Z"
+    }
+  },
+  "includes": [
+    "location",
+    "medical_id",
+    "contact_list"
+  ],
+  "contacts": [
+    {
+      "contactId": "aanya",
+      "name": "Aanya Patel",
+      "state": "unconfirmed"
+    },
+    {
+      "contactId": "raj",
+      "name": "Raj Patel",
+      "state": "unconfirmed"
+    },
+    {
+      "contactId": "amita",
+      "name": "Dr. Amita Rao",
+      "state": "unconfirmed"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-06-12T07:33:00Z",
+      "event": "started"
+    },
+    {
+      "at": "2026-06-12T07:33:02Z",
+      "event": "delivered"
+    },
+    {
+      "at": "2026-06-12T07:34:00Z",
+      "event": "answered",
+      "name": "Simulated control room"
+    },
+    {
+      "at": "2026-06-12T07:34:30Z",
+      "event": "crew_named",
+      "name": "Unit 12"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "allergies": [],
+  "conditions": [],
+  "shown": {
+    "allergies": true,
+    "conditions": true,
+    "medicines": true,
+    "contacts": true
+  }
+}

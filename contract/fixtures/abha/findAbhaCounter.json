@@ -1,0 +1,12 @@
+{
+  "id": "lakeside-opd-07",
+  "facilityName": "Lakeside Hospital",
+  "department": "general_medicine",
+  "shares": [
+    "name",
+    "abha_number",
+    "gender",
+    "birth_date",
+    "mobile"
+  ]
+}

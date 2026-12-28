@@ -1,0 +1,806 @@
+# The person: signing up and in, details, Medical ID, contacts, family, settings, notifications, activity, search.
+paths:
+  # ── Signing up and in. These work without a session ──
+  /email-links:
+    post:
+      operationId: sendEmailLink
+      tags: [me]
+      security: []
+      summary: Send a link to sign in or sign up with
+      description: >
+        Works without a session. Also sends the next link; a new one ends the last one. The answer is the same whether
+        there is an account or not, so nobody can find out who has one. The token in the link goes to `signIn`.
+        Codes: `invalid_email`, `resend_too_early` (before `resendAt`).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/EmailLinkRequest" } } }
+      responses:
+        "200":
+          description: The link is on its way. Nobody is signed in yet
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmailLink" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /sign-ins:
+    post:
+      operationId: signIn
+      tags: [me]
+      security: []
+      summary: Show who you are, with ABHA, Google, Apple or an email link
+      description: >
+        Works without a session. Someone with an account is signed in. Anyone else gets a sign-up to finish.
+        With ABHA the check of the area `abha` comes first, also without a session: `startAbhaCheck` and `verifyAbhaCode`, and
+        `createAbha` for a new one.
+        In the 14 days after `deleteAccount` it answers with a sign-up too, name and number filled in: the consent was taken
+        back, so the person agrees again, and finishing it brings the account back.
+        Codes: `proof_refused` (the proof is wrong, too old or was used already), `link_ended` (the email link ran out, was
+        used, or a newer one was sent).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SignInRequest" } } }
+      responses:
+        "200":
+          description: Signed in, or what is still needed
+          content: { application/json: { schema: { $ref: "#/components/schemas/SignInResult" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /sign-ups/{signUpId}:
+    put:
+      operationId: agreeToSignUp
+      tags: [me]
+      security: []
+      summary: Save the name, the number and the consents of a new person
+      description: >
+        Works without a session. Comes before any code is sent, so the number is only used after the person agreed.
+        Another number is saved the same way, and ends the code sent to the last one.
+        Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone), `consent_missing` (adult or
+        health_data is not ticked), `sign_up_ended` (sign in again to start over).
+      parameters:
+        - { name: signUpId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SignUpRequest" } } }
+      responses:
+        "200":
+          description: The sign-up. When `phoneChecked` is false, `sendPhoneCode` comes next, otherwise `finishSignUp`
+          content: { application/json: { schema: { $ref: "#/components/schemas/SignUp" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /sign-ups/{signUpId}/phone-codes:
+    post:
+      operationId: sendPhoneCode
+      tags: [me]
+      security: []
+      summary: Send a 6-digit code to the number of the sign-up
+      description: >
+        Works without a session. Also sends the next code; a new one ends the last one and gives all tries back.
+        Codes: `consent_missing` (`agreeToSignUp` has to come first), `resend_too_early` (before `resendAt`),
+        `too_many_codes` (this number got too many today), `sign_up_ended`.
+      parameters:
+        - { name: signUpId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The code is on its way
+          content: { application/json: { schema: { $ref: "#/components/schemas/PhoneCode" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /sign-ups/{signUpId}/finish:
+    post:
+      operationId: finishSignUp
+      tags: [me]
+      security: []
+      summary: Check the code, open the account and sign in
+      description: >
+        Works without a session. Nothing is opened without the right code, or a number that was checked before.
+        Codes: `code_wrong` (one try less: the app takes one off `triesLeft`), `code_locked` (no tries left), `code_expired`,
+        `code_missing` (the number still needs one), `consent_missing`, `sign_up_ended`.
+      parameters:
+        - { name: signUpId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/FinishSignUpRequest" } } }
+      responses:
+        "200":
+          description: The account is open and this device is signed in
+          content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/session:
+    delete:
+      operationId: signOut
+      tags: [me]
+      summary: Sign out this device
+      responses:
+        "204": { description: Signed out. The token no longer works }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  # ── The person ──
+  /me:
+    get:
+      operationId: getPerson
+      tags: [me]
+      summary: The person who is signed in
+      responses:
+        "200":
+          description: The person
+          content: { application/json: { schema: { $ref: "#/components/schemas/Person" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    put:
+      operationId: savePerson
+      tags: [me]
+      summary: Save your details
+      description: >
+        Replaces all of them, so one that is left out is cleared. A new email or number is not a way to sign in until it has
+        been checked. Codes: `invalid_fields`, with `fields` holding `required` (name, phone), `invalid` (phone, email) or
+        `in_future` (birthDate).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/PersonRequest" } } }
+      responses:
+        "200":
+          description: The person as saved
+          content: { application/json: { schema: { $ref: "#/components/schemas/Person" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: deleteAccount
+      tags: [me]
+      summary: Close the account now, and erase it after 14 days
+      description: >
+        Ends every share and ABHA consent, takes the consent to use health data back, unlinks ABHA (which stays the person's
+        own) and signs out all devices. Until it is erased the person can bring it back by signing in and agreeing again, but
+        shares and consents stay ended. What the law makes us keep stays locked and unused. A lawyer has to check all of this.
+      responses:
+        "200":
+          description: When it is erased, and the reference to ask with
+          content: { application/json: { schema: { $ref: "#/components/schemas/AccountDeletion" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  # ── Medical ID ──
+  /me/medical-id:
+    get:
+      operationId: getMedicalId
+      tags: [me]
+      summary: The Medical ID
+      responses:
+        "200":
+          description: The Medical ID
+          content: { application/json: { schema: { $ref: "#/components/schemas/MedicalId" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    put:
+      operationId: saveMedicalId
+      tags: [me]
+      summary: Save the Medical ID
+      description: >
+        Replaces all of it, so a value that is left out is cleared. Does not change what responders may see.
+        Codes: `invalid_fields`, with `fields` holding `out_of_range` (heightCm, weightKg).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/MedicalIdRequest" } } }
+      responses:
+        "200":
+          description: The Medical ID as saved
+          content: { application/json: { schema: { $ref: "#/components/schemas/MedicalId" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/medical-id/shown:
+    put:
+      operationId: setMedicalIdShown
+      tags: [me]
+      summary: Choose what responders may see in an SOS
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/MedicalIdShown" } } }
+      responses:
+        "200":
+          description: The Medical ID as saved
+          content: { application/json: { schema: { $ref: "#/components/schemas/MedicalId" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  # ── Emergency contacts. Each change answers with the whole list, because it can change who is called first ──
+  /me/contacts:
+    get:
+      operationId: listContacts
+      tags: [me]
+      summary: Emergency contacts, in the order they are called
+      responses:
+        "200":
+          description: The contacts
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Contact" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: addContact
+      tags: [me]
+      summary: Add an emergency contact
+      description: >
+        Asks them by text message to confirm, so it takes a key.
+        Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone).
+      parameters:
+        - $ref: "common.yaml#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ContactRequest" } } }
+      responses:
+        "200":
+          description: All contacts, with the new one
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Contact" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/contacts/{contactId}:
+    put:
+      operationId: changeContact
+      tags: [me]
+      summary: Change an emergency contact
+      description: "Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone), and `not_found`."
+      parameters:
+        - { name: contactId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ContactRequest" } } }
+      responses:
+        "200":
+          description: All contacts
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Contact" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: removeContact
+      tags: [me]
+      summary: Remove an emergency contact
+      description: >
+        They are no longer told in an SOS. If they were called first, the next one in the list is.
+        Codes: `last_contact` (the only one left cannot be removed), `not_found`.
+      parameters:
+        - { name: contactId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The contacts that are left
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Contact" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  # ── Family and sharing ──
+  /me/family:
+    get:
+      operationId: getFamily
+      tags: [me]
+      summary: Records other adults share with you, and people who named you as nominee
+      description: >
+        Only what comes in. Nothing here asks for access or makes it longer. A share that ended is no longer listed.
+      responses:
+        "200":
+          description: Shares and nominee roles
+          content: { application/json: { schema: { $ref: "#/components/schemas/Family" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/family/shares/{shareId}/records:
+    get:
+      operationId: getSharedRecords
+      tags: [me]
+      summary: The records of one share, to look at only
+      description: "The owner sees that they were opened. Codes: `share_ended` (it ran out or the owner stopped it), `not_found`."
+      parameters:
+        - { name: shareId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: What the owner shares, and nothing else
+          content: { application/json: { schema: { $ref: "#/components/schemas/SharedRecords" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  # ── Settings, privacy, devices ──
+  /me/settings:
+    get:
+      operationId: getSettings
+      tags: [me]
+      summary: Language, notifications and privacy
+      responses:
+        "200":
+          description: The settings
+          content: { application/json: { schema: { $ref: "#/components/schemas/PersonSettings" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    patch:
+      operationId: changeSettings
+      tags: [me]
+      summary: Change some settings
+      description: A group that is left out stays as it is. A group that is sent is replaced
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SettingsChange" } } }
+      responses:
+        "200":
+          description: All settings as saved
+          content: { application/json: { schema: { $ref: "#/components/schemas/PersonSettings" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/devices:
+    get:
+      operationId: listDevices
+      tags: [me]
+      summary: The devices that are signed in, this one first
+      responses:
+        "200":
+          description: The devices
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/SignedInDevice" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/devices/sign-out-others:
+    post:
+      operationId: signOutOtherDevices
+      tags: [me]
+      summary: Sign out every device but this one
+      responses:
+        "200":
+          description: The devices that are still signed in, so only this one
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/SignedInDevice" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/sharing/stop-all:
+    post:
+      operationId: stopAllSharing
+      tags: [me]
+      summary: End every share and ABHA consent now
+      description: >
+        Ends what the person gives to doctors, hospitals, insurers and apps: consents (area `abha`), shares (`records`), pages for
+        a doctor and AI assistants (`care`). It cannot take back what was already seen or saved. The setting for emergency
+        access, what others share with the person, and what they approved as a nominee stay as they are.
+      responses:
+        "200":
+          description: What ended
+          content: { application/json: { schema: { $ref: "#/components/schemas/SharingStopped" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  # ── What is new, what happened, and search ──
+  /me/notifications:
+    get:
+      operationId: listNotifications
+      tags: [me]
+      summary: Notifications, newest first
+      description: >
+        A medicine that runs low is not in here: the phone counts what is left, so the app adds that one itself.
+      parameters:
+        - $ref: "common.yaml#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: One page
+          content: { application/json: { schema: { $ref: "#/components/schemas/NotificationPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/notifications/{notificationId}/read:
+    post:
+      operationId: readNotification
+      tags: [me]
+      summary: Mark one as read
+      description: "Codes: `not_found`."
+      parameters:
+        - { name: notificationId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The notification, now read
+          content: { application/json: { schema: { $ref: "#/components/schemas/Notification" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/notifications/read-all:
+    post:
+      operationId: readAllNotifications
+      tags: [me]
+      summary: Mark all as read, up to the newest one the person has seen
+      description: "One that came in meanwhile stays new. Codes: `not_found`."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ReadAllRequest" } } }
+      responses:
+        "200":
+          description: The first page again
+          content: { application/json: { schema: { $ref: "#/components/schemas/NotificationPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/activity:
+    get:
+      operationId: listActivity
+      tags: [me]
+      summary: What happened lately, newest first
+      description: >
+        Readings and doses stay on the phone, so the app adds those to the list itself.
+        Who opened a record is in the access log, not here.
+      parameters:
+        - $ref: "common.yaml#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: One page
+          content: { application/json: { schema: { $ref: "#/components/schemas/ActivityPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /search:
+    get:
+      operationId: search
+      tags: [me]
+      summary: Look through your records and medicines, and doctors, specialities and body parts
+      description: >
+        Also finds things by an everyday word (heart, sugar, BP), and a doctor by hospital or focus; a clinician has to check
+        that list of words. Names that start with the text come first. Without `kind`, at most 3 of each kind.
+        With `kind`, up to 100 of that kind; doctor also brings specialities. Pages of the app and vitals are found on the phone.
+      parameters:
+        - { name: q, in: query, required: true, description: What the person typed, schema: { type: string } }
+        - { name: kind, in: query, description: Look for one kind only, schema: { $ref: "#/components/schemas/SearchKind" } }
+      responses:
+        "200":
+          description: The groups with something in them. None when nothing was found
+          content: { application/json: { schema: { $ref: "#/components/schemas/SearchResults" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+components:
+  schemas:
+    # ── Signing up and in ──
+    EmailLinkRequest:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string }
+    EmailLink:
+      type: object
+      required: [email, expiresAt, resendAt]
+      properties:
+        email: { type: string }
+        expiresAt: { type: string, format: date-time, description: 10 minutes after it was sent }
+        resendAt: { type: string, format: date-time, description: "From then on another one can be sent, 30 seconds later" }
+    SignInWay:
+      type: string
+      enum: [abha, google, apple, email_link]
+    SignInRequest:
+      type: object
+      required: [way, proof, deviceName]
+      properties:
+        way: { $ref: "#/components/schemas/SignInWay" }
+        proof: { type: string, description: "abha: the id of the verified AbhaCheck. google, apple: their ID token. email_link: the token in the link" }
+        deviceName: { type: string, description: What the phone is called. Shown in the list of signed-in devices }
+    SignInState:
+      type: string
+      enum: [signed_in, sign_up_needed]
+    SignInResult:
+      type: object
+      required: [state]
+      properties:
+        state: { $ref: "#/components/schemas/SignInState" }
+        session: { $ref: "#/components/schemas/Session", description: With signed_in }
+        signUp: { $ref: "#/components/schemas/SignUp", description: With sign_up_needed }
+    Session:
+      type: object
+      description: >
+        Every other call sends the token as `Authorization: Bearer <token>`. A token that no longer works answers 401 with the
+        code `signed_out`, on any operation.
+      required: [token]
+      properties:
+        token: { type: string }
+    SignUp:
+      type: object
+      description: Someone who has shown who they are, but has no open account
+      required: [id, phoneChecked]
+      properties:
+        id: { type: string }
+        name: { type: string, description: "As Google, Apple or ABHA gave it, until the person changes it. An email link gives none" }
+        email: { type: string, description: "Already checked, so it cannot be changed here. ABHA gives none" }
+        phone: { type: string, description: "With country code and no spaces, for example +910000000010. ABHA fills it in" }
+        phoneChecked: { type: boolean, description: "This very number was checked before, by ABHA or for an account that is coming back. Any other one needs a code" }
+    SignUpConsent:
+      type: string
+      description: >
+        adult: I am 18 or older. Needed; for a child, a parent or guardian signs up.
+        health_data: EaseMyDisease may use my health data as the notice says. It goes to nobody else without a consent of its
+        own, and ends when the person deletes the account. Needed.
+        health_tips: send me health tips. Not needed, and ends with the switch in the settings.
+      enum: [adult, health_data, health_tips]
+    SignUpRequest:
+      type: object
+      required: [name, phone, consents, noticeVersion, noticeLanguage]
+      properties:
+        name: { type: string }
+        phone: { type: string, description: With country code and no spaces }
+        consents:
+          type: array
+          description: Only what the person ticked. Nothing is ticked beforehand, and the server never adds one
+          items: { $ref: "#/components/schemas/SignUpConsent" }
+        noticeVersion: { type: string, description: "The privacy notice they had in front of them, for example 3.0. Kept with the consent" }
+        noticeLanguage: { $ref: "#/components/schemas/AppLanguage" }
+    PhoneCode:
+      type: object
+      required: [phone, expiresAt, resendAt, triesLeft]
+      properties:
+        phone: { type: string, description: The number it was sent to }
+        expiresAt: { type: string, format: date-time, description: 10 minutes after it was sent }
+        resendAt: { type: string, format: date-time, description: "From then on another one can be sent, 30 seconds later" }
+        triesLeft: { type: integer, description: 3 for a new code }
+    FinishSignUpRequest:
+      type: object
+      properties:
+        code: { type: string, description: 6 digits. Left out when `phoneChecked` is true }
+
+    # ── The person ──
+    PersonSex:
+      type: string
+      enum: [male, female, other]
+    AppLanguage:
+      type: string
+      description: Only what is translated
+      enum: [en, hi]
+    Person:
+      type: object
+      required: [id, name, phone]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        phone: { type: string, description: "With country code and no spaces. The app hides the middle of it" }
+        email: { type: string }
+        birthDate: { type: string, format: date }
+        sex: { $ref: "#/components/schemas/PersonSex" }
+        address: { type: string, description: As they typed it }
+        abhaNumberEnd: { type: string, description: "For its row, see `getAbha`. The last 4 digits. Left out when no ABHA is linked" }
+        insurer: { type: string, description: "For its row, see `listInsurancePolicies`. Left out without a policy" }
+        mainDoctor: { $ref: "common.yaml#/components/schemas/DoctorRef", description: "Chosen with `setMainDoctor`. Left out until then" }
+    PersonRequest:
+      type: object
+      required: [name, phone]
+      properties:
+        name: { type: string }
+        phone: { type: string }
+        email: { type: string }
+        birthDate: { type: string, format: date, description: Not in the future }
+        sex: { $ref: "#/components/schemas/PersonSex" }
+        address: { type: string }
+    AccountDeletion:
+      type: object
+      required: [reference, closedAt, eraseOn]
+      properties:
+        reference: { type: string }
+        closedAt: { type: string, format: date-time }
+        eraseOn: { type: string, format: date, description: "14 days later. Until then the person can bring it back, see `signIn`" }
+
+    # ── Medical ID ──
+    BloodGroup:
+      type: string
+      enum: [a_positive, a_negative, b_positive, b_negative, ab_positive, ab_negative, o_positive, o_negative]
+    MedicalId:
+      type: object
+      description: >
+        What the person wrote about themselves. Nobody has checked it. Name, age and sex come from the person, medicines from
+        the medicines list, and contacts from the contacts.
+      required: [allergies, conditions, shown]
+      properties:
+        bloodGroup: { $ref: "#/components/schemas/BloodGroup" }
+        allergies: { type: array, description: "In their own words. Empty means none was written down, not that there are none", items: { type: string } }
+        conditions: { type: array, description: "In their own words. Empty means none was written down, not that there are none", items: { type: string } }
+        heightCm: { type: number }
+        weightKg: { type: number, description: As typed here. The readings of the scale stay on the phone }
+        shown: { $ref: "#/components/schemas/MedicalIdShown" }
+    MedicalIdRequest:
+      type: object
+      required: [allergies, conditions]
+      properties:
+        bloodGroup: { $ref: "#/components/schemas/BloodGroup" }
+        allergies: { type: array, items: { type: string } }
+        conditions: { type: array, items: { type: string } }
+        heightCm: { type: number }
+        weightKg: { type: number }
+    MedicalIdShown:
+      type: object
+      description: >
+        What the people who answer an SOS of this person may read, for as long as that SOS is open. Name, age, sex, blood
+        group, height and weight have no switch. All true for a new account. A clinician has to check what hiding one means
+        for the responders.
+      required: [allergies, conditions, medicines, contacts]
+      properties:
+        allergies: { type: boolean }
+        conditions: { type: boolean }
+        medicines: { type: boolean }
+        contacts: { type: boolean }
+
+    # ── Emergency contacts ──
+    ContactRelation:
+      type: string
+      enum: [spouse, parent, sibling, child, friend, doctor, neighbour]
+    Contact:
+      type: object
+      description: "In an SOS they get a message and can follow the live location, until the SOS ends"
+      required: [id, name, relation, phone, callFirst]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        relation: { $ref: "#/components/schemas/ContactRelation" }
+        phone: { type: string }
+        callFirst: { type: boolean, description: "True for one contact. The others follow in the order of the list" }
+    ContactRequest:
+      type: object
+      required: [name, relation, phone, callFirst]
+      properties:
+        name: { type: string, description: "At least 2 letters, otherwise `required`" }
+        relation: { $ref: "#/components/schemas/ContactRelation" }
+        phone: { type: string, description: With country code and no spaces }
+        callFirst: { type: boolean, description: True takes it from the contact who has it now }
+
+    # ── Family and sharing ──
+    Family:
+      type: object
+      required: [shares, nomineeRoles]
+      properties:
+        shares: { type: array, items: { $ref: "#/components/schemas/IncomingShare" } }
+        nomineeRoles: { type: array, items: { $ref: "#/components/schemas/NomineeRole" } }
+    IncomingShare:
+      type: object
+      description: Records an adult shares with this person, to look at only. The owner gave it and can end it any time
+      required: [id, ownerName, recordKinds, startedOn, endsAt]
+      properties:
+        id: { type: string }
+        ownerName: { type: string }
+        recordKinds: { type: array, description: prescription includes the list of medicines, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        startedOn: { type: string, format: date }
+        endsAt: { type: string, format: date-time }
+    SharedRecords:
+      type: object
+      required: [share, records, medicines]
+      properties:
+        share: { $ref: "#/components/schemas/IncomingShare", description: Whose they are and until when. The page always shows it }
+        records: { type: array, description: Newest first, items: { $ref: "#/components/schemas/SharedRecord" } }
+        medicines: { type: array, items: { $ref: "#/components/schemas/SharedMedicine" } }
+    SharedRecord:
+      type: object
+      required: [id, kind, title, source, date]
+      properties:
+        id: { type: string }
+        kind: { $ref: "common.yaml#/components/schemas/RecordKind" }
+        title: { type: string }
+        source: { type: string, description: The hospital or lab it came from }
+        date: { type: string, format: date }
+    SharedMedicine:
+      type: object
+      required: [name, strength, directions]
+      properties:
+        name: { type: string }
+        strength: { type: string, description: As on the pack }
+        directions: { type: string, description: "When to take it, as it was written down for the owner. The app does not translate it" }
+    NomineeRole:
+      type: object
+      description: >
+        Someone who named this person as nominee. If they cannot consent in a serious medical emergency, this person can allow
+        a verified care provider to read their records. The nominee never sees them.
+      required: [id, patientName]
+      properties:
+        id: { type: string }
+        patientName: { type: string }
+        authorisationId: { type: string, description: "The last one this person approved, see `getEmergencyAuthorisation`. Left out when there never was one" }
+        authorisedUntil: { type: string, format: date-time, description: When that one ends or ended }
+
+    # ── Settings, privacy, devices ──
+    PersonSettings:
+      type: object
+      required: [language, notifications, privacy]
+      properties:
+        language: { $ref: "#/components/schemas/AppLanguage" }
+        notifications: { $ref: "#/components/schemas/NotificationSettings" }
+        privacy: { $ref: "#/components/schemas/PrivacySettings" }
+    SettingsChange:
+      type: object
+      properties:
+        language: { $ref: "#/components/schemas/AppLanguage" }
+        notifications: { $ref: "#/components/schemas/NotificationSettings" }
+        privacy: { $ref: "#/components/schemas/PrivacySettings" }
+    NotificationSettings:
+      type: object
+      description: >
+        What may be sent to the phone. Emergency and SOS always are, so they have no switch. The switch for medicine reminders
+        stays on the phone, like the reminders. A notification is in the list either way.
+      required: [testResults, visits, sharedRecords, healthTips, productNews]
+      properties:
+        testResults: { type: boolean }
+        visits: { type: boolean }
+        sharedRecords: { type: boolean, description: Someone opened or shared records }
+        healthTips: { type: boolean, description: "Off, unless ticked when signing up" }
+        productNews: { type: boolean, description: Off until switched on }
+    PrivacySettings:
+      type: object
+      required: [sosLocation, usageData, research]
+      properties:
+        sosLocation: { type: boolean, description: "An SOS may send the live location to the emergency service and the contacts, only while it is active" }
+        usageData: { type: boolean, description: "EaseMyDisease may count how the app is used, until switched off. Never holds health data. Off until switched on" }
+        research:
+          type: boolean
+          description: >
+            Consent to research, off until switched on. It gets trends without identity, never name, contacts or documents, keeps
+            them up to 24 months, and deletes them within 30 days of switching off.
+    SignedInDevice:
+      type: object
+      required: [id, name, thisDevice, lastUsedAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        thisDevice: { type: boolean }
+        lastUsedAt: { type: string, format: date-time }
+    SharingStopped:
+      type: object
+      required: [stoppedAt, endedIds]
+      properties:
+        stoppedAt: { type: string, format: date-time }
+        endedIds: { type: array, description: "The ids of all that ended, so the app can take them out of its lists. Empty when there was none", items: { type: string } }
+
+    # ── Notifications, activity, search ──
+    ThingKind:
+      type: string
+      description: The page that opens
+      enum: [record, medicine, visit, doctor, speciality, body_part, consent, consent_request, order, emergency_request]
+    ThingRef:
+      type: object
+      description: Something of another area, by its id there
+      required: [kind, id]
+      properties:
+        kind: { $ref: "#/components/schemas/ThingKind" }
+        id: { type: string }
+        name: { type: string, description: "As a row shows it. Left out where the app has the word: visit, speciality, body_part, consent, consent_request, order, emergency_request" }
+    NotificationKind:
+      type: string
+      description: >
+        lab_result: about the record, who is the lab.
+        visit_confirmed: about the visit, who is the doctor, startsAt.
+        consent_requested: about the request, who asks, recordKinds. Nothing is shared yet.
+        records_viewed: about the consent that allowed it, who looked, recordKinds, endsAt of the consent.
+        records_synced: count of records, opens nothing.
+        emergency_access: about the emergency consent, who got access, endsAt.
+        body_part_changed: about the body part, for one the person tracks. Not a diagnosis.
+        data_copy_ready: the files are in `getDataRights`.
+      enum: [lab_result, visit_confirmed, consent_requested, records_viewed, records_synced, emergency_access, body_part_changed, data_copy_ready]
+    Notification:
+      type: object
+      description: The kind says which of the other fields are there
+      required: [id, kind, at, read]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/NotificationKind" }
+        at: { type: string, format: date-time }
+        read: { type: boolean }
+        about: { $ref: "#/components/schemas/ThingRef" }
+        who: { type: string, description: The person or organisation it is about }
+        recordKinds: { type: array, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        count: { type: integer }
+    NotificationPage:
+      type: object
+      required: [items, unread]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Notification" } }
+        next: { type: string, description: Left out on the last page }
+        unread: { type: integer, description: "All that are not read yet, not only on this page. Home shows a dot when it is above 0" }
+    ReadAllRequest:
+      type: object
+      required: [newestId]
+      properties:
+        newestId: { type: string, description: The newest notification on the page the person sees }
+    ActivityKind:
+      type: string
+      description: >
+        record_added: about the record, who it came from.
+        record_fetched: the same, over ABHA.
+        records_shared: about the consent, who it was shared with, recordKinds, endsAt.
+        refill_requested: about the order, who is the pharmacy, medicine.
+        visit_confirmed: about the visit, who is the doctor, startsAt.
+        emergency_test: about the test, nobody was told.
+        records_synced: count of records, opens nothing.
+      enum: [record_added, record_fetched, records_shared, refill_requested, visit_confirmed, emergency_test, records_synced]
+    ActivityEvent:
+      type: object
+      description: The kind says which of the other fields are there
+      required: [id, kind, at]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/ActivityKind" }
+        at: { type: string, format: date-time }
+        about: { $ref: "#/components/schemas/ThingRef" }
+        who: { type: string }
+        medicine: { type: string }
+        recordKinds: { type: array, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        count: { type: integer }
+    ActivityPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/ActivityEvent" } }
+        next: { type: string, description: Left out on the last page }
+    SearchKind:
+      type: string
+      enum: [record, doctor, medicine, speciality, body_part]
+    SearchResults:
+      type: object
+      required: [groups]
+      properties:
+        groups: { type: array, description: In the order of SearchKind, items: { $ref: "#/components/schemas/SearchGroup" } }
+    SearchGroup:
+      type: object
+      required: [kind, total, hits]
+      properties:
+        kind: { $ref: "#/components/schemas/SearchKind" }
+        total: { type: integer, description: "All that match, also those not in `hits`" }
+        hits: { type: array, items: { $ref: "#/components/schemas/SearchHit" } }
+    SearchHit:
+      type: object
+      required: [thing]
+      properties:
+        thing: { $ref: "#/components/schemas/ThingRef" }
+        who: { type: string, description: "Where a record came from (in a family history, whose it is), who prescribed a medicine, the hospital of a doctor" }
+        date: { type: string, format: date, description: Of a record }
+        recordKind: { $ref: "common.yaml#/components/schemas/RecordKind", description: Of a record }
+        speciality: { type: string, description: "Of a doctor, its id, for example cardiology" }
+        form: { type: string, description: "Of a medicine, for its picture, for example tablet" }

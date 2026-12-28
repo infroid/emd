@@ -1,0 +1,40 @@
+{
+  "id": "c1",
+  "artefactId": "00002675-9b04-42d8-91ee-000000000001",
+  "to": {
+    "name": "Dr. Rina Desai",
+    "kind": "doctor",
+    "organisation": "Maple Clinic",
+    "registryCheck": {
+      "registry": "doctor_register",
+      "registrationId": "MMC 00004",
+      "council": "Maharashtra Medical Council",
+      "checkedOn": "2026-05-11"
+    }
+  },
+  "purpose": "care_management",
+  "kinds": [
+    "diagnostic_report",
+    "prescription"
+  ],
+  "recordDates": {
+    "from": "2026-03-01",
+    "to": "2026-04-18"
+  },
+  "givenAt": "2026-04-18T06:30:00Z",
+  "endsAt": "2026-07-04T07:35:00Z",
+  "openings": [
+    {
+      "openedAt": "2026-06-07T04:52:00Z",
+      "recordTitle": "Vitamin D"
+    },
+    {
+      "openedAt": "2026-06-07T04:50:00Z",
+      "recordTitle": "Urinalysis"
+    },
+    {
+      "openedAt": "2026-06-07T04:48:00Z",
+      "recordTitle": "Prescription, Metformin"
+    }
+  ]
+}

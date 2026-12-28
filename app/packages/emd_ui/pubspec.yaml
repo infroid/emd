@@ -1,0 +1,37 @@
+name: emd_ui
+description: The look of EaseMyDisease. Tokens, the soft material, parts, movement, icons and 3D objects. No data, no routes.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  qr: ^4.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/obj/
+    - assets/logos/
+  fonts:
+    - family: Jakarta
+      fonts:
+        - {asset: assets/fonts/PlusJakartaSans-500.ttf, weight: 500}
+        - {asset: assets/fonts/PlusJakartaSans-600.ttf, weight: 600}
+        - {asset: assets/fonts/PlusJakartaSans-700.ttf, weight: 700}
+        - {asset: assets/fonts/PlusJakartaSans-800.ttf, weight: 800}
+    - family: Devanagari
+      fonts:
+        - {asset: assets/fonts/NotoSansDevanagari-500.ttf, weight: 500}
+        - {asset: assets/fonts/NotoSansDevanagari-600.ttf, weight: 600}
+        - {asset: assets/fonts/NotoSansDevanagari-700.ttf, weight: 700}
+    - family: BootstrapIcons
+      fonts:
+        - asset: assets/fonts/bootstrap-icons.ttf

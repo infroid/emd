@@ -1,0 +1,30 @@
+name: emd_provider
+description: EaseMyDisease for doctors and clinics.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  emd_core:
+    path: ../../packages/emd_core
+  emd_data:
+    path: ../../packages/emd_data
+  emd_ui:
+    path: ../../packages/emd_ui
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.1
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  generate: true

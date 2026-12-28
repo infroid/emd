@@ -1,0 +1,67 @@
+{
+  "date": "2026-06-12",
+  "doctor": {
+    "id": "nair",
+    "name": "Dr. Meera Nair",
+    "speciality": "general_medicine",
+    "hospital": "Nair Family Clinic"
+  },
+  "seen": 6,
+  "queue": [
+    {
+      "id": "v-sunita",
+      "startsAt": "2026-06-12T07:30:00Z",
+      "name": "Sunita Deshmukh",
+      "age": 52,
+      "sex": "female",
+      "reason": "Diabetes",
+      "bookedBy": "whatsapp",
+      "here": true
+    },
+    {
+      "id": "v-arjun",
+      "startsAt": "2026-06-12T07:45:00Z",
+      "name": "Arjun Mehta",
+      "age": 34,
+      "sex": "male",
+      "reason": "Fever",
+      "bookedBy": "whatsapp",
+      "here": true
+    },
+    {
+      "id": "v-kavya",
+      "startsAt": "2026-06-12T08:00:00Z",
+      "name": "Kavya Rao",
+      "age": 8,
+      "sex": "female",
+      "reason": "Cough",
+      "bookedBy": "app",
+      "fee": {
+        "amountPaise": 40000,
+        "state": "paid"
+      },
+      "here": true
+    },
+    {
+      "id": "v-walkin",
+      "startsAt": "2026-06-12T08:15:00Z",
+      "bookedBy": "walk_in",
+      "fee": {
+        "amountPaise": 40000,
+        "state": "waiting"
+      },
+      "here": true
+    },
+    {
+      "id": "v-rohit",
+      "startsAt": "2026-06-12T08:30:00Z",
+      "name": "Rohit Joshi",
+      "age": 61,
+      "sex": "male",
+      "reason": "Blood pressure",
+      "bookedBy": "whatsapp",
+      "here": false
+    }
+  ],
+  "nextFreeAt": "2026-06-12T08:45:00Z"
+}

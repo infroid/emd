@@ -1,0 +1,18 @@
+{
+  "id": "token1",
+  "token": "A-142",
+  "counter": "07",
+  "aheadCount": 3,
+  "waitMinutes": 12,
+  "facilityName": "Lakeside Hospital",
+  "department": "general_medicine",
+  "shares": [
+    "name",
+    "abha_number",
+    "gender",
+    "birth_date",
+    "mobile"
+  ],
+  "sharedAt": "2026-06-12T07:35:00Z",
+  "expiresAt": "2026-06-12T08:35:00Z"
+}

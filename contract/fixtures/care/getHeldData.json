@@ -1,0 +1,82 @@
+{
+  "profileFacts": [
+    "name",
+    "birth_date",
+    "sex",
+    "mobile",
+    "email",
+    "address"
+  ],
+  "recordCount": 286,
+  "medicineCount": 9,
+  "abhaFacilityCount": 5,
+  "abhaConsentCount": 3,
+  "receivers": [
+    {
+      "name": "Dr. Amita Rao",
+      "kind": "doctor",
+      "recordKinds": [
+        "diagnostic_report"
+      ],
+      "endsAt": "2026-06-19T07:35:00Z"
+    },
+    {
+      "name": "Dr. Rina Desai",
+      "kind": "doctor",
+      "recordKinds": [
+        "diagnostic_report",
+        "prescription"
+      ],
+      "endsAt": "2026-07-04T07:35:00Z"
+    },
+    {
+      "name": "Lakeside Hospital",
+      "kind": "hospital",
+      "recordKinds": [
+        "op_consultation",
+        "diagnostic_report",
+        "prescription"
+      ],
+      "endsAt": "2026-11-12T07:35:00Z"
+    },
+    {
+      "name": "Sample Health",
+      "kind": "insurer",
+      "recordKinds": [
+        "discharge_summary",
+        "invoice"
+      ]
+    },
+    {
+      "name": "Maple Pharmacy",
+      "kind": "pharmacy",
+      "recordKinds": [
+        "prescription"
+      ]
+    },
+    {
+      "name": "My AI assistant",
+      "kind": "ai_assistant",
+      "recordKinds": [
+        "prescription",
+        "diagnostic_report"
+      ],
+      "endsAt": "2026-06-18T13:30:00Z"
+    },
+    {
+      "name": "Sample Cloud",
+      "kind": "processor",
+      "recordKinds": []
+    },
+    {
+      "name": "Sample SMS",
+      "kind": "processor",
+      "recordKinds": []
+    },
+    {
+      "name": "Sample Payments",
+      "kind": "processor",
+      "recordKinds": []
+    }
+  ]
+}

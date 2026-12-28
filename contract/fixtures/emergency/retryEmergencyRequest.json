@@ -1,0 +1,46 @@
+{
+  "id": "sos1",
+  "kind": "sos",
+  "state": "sending",
+  "startedAt": "2026-06-12T07:33:00Z",
+  "attempt": {
+    "number": 2,
+    "startedAt": "2026-06-12T07:34:10Z"
+  },
+  "includes": [
+    "location",
+    "medical_id",
+    "contact_list"
+  ],
+  "contacts": [
+    {
+      "contactId": "aanya",
+      "name": "Aanya Patel",
+      "state": "unconfirmed"
+    },
+    {
+      "contactId": "raj",
+      "name": "Raj Patel",
+      "state": "unconfirmed"
+    },
+    {
+      "contactId": "amita",
+      "name": "Dr. Amita Rao",
+      "state": "unconfirmed"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-06-12T07:33:00Z",
+      "event": "started"
+    },
+    {
+      "at": "2026-06-12T07:33:10Z",
+      "event": "delivery_failed"
+    },
+    {
+      "at": "2026-06-12T07:34:10Z",
+      "event": "tried_again"
+    }
+  ]
+}

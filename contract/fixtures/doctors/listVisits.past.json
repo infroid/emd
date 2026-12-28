@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "3",
+      "doctor": { "id": "desai", "name": "Dr. Rina Desai", "speciality": "endocrinology", "hospital": "Hilltop Hospital", "verified": true },
+      "kind": "video",
+      "status": "done",
+      "reason": "Diabetes review",
+      "startsAt": "2026-04-18T03:45:00Z",
+      "minutes": 20,
+      "payment": { "method": "upi", "state": "paid", "amountPaise": 39900, "chargedPaise": 39900 },
+      "summaryRecordId": "endocrine-check-in",
+      "prescription": { "medicineIds": ["med1"], "note": "Metformin dose adjusted" }
+    }
+  ]
+}

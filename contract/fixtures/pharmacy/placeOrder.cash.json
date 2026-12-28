@@ -1,0 +1,57 @@
+{
+  "id": "ord2",
+  "number": "EMD-4182",
+  "status": "checking_prescription",
+  "pharmacy": { "id": "maple", "name": "Maple Pharmacy", "branch": "Koramangala 4th Block" },
+  "handover": "delivery",
+  "slot": { "id": "maple-now", "to": "2026-06-12T08:20:00Z" },
+  "address": { "id": "home", "kind": "home", "text": "12, 4th Block, Koramangala, Bengaluru 560095" },
+  "expectedAt": "2026-06-12T08:20:00Z",
+  "steps": [
+    { "kind": "placed", "at": "2026-06-12T07:36:00Z" },
+    { "kind": "prescription_checked", "expectedAt": "2026-06-12T07:41:00Z" },
+    { "kind": "packed" },
+    { "kind": "out_for_delivery" },
+    { "kind": "delivered", "expectedAt": "2026-06-12T08:20:00Z" }
+  ],
+  "lines": [
+    {
+      "product": {
+        "id": "cetirizine-syrup",
+        "name": "Cetirizine",
+        "strength": "5 mg/5 mL",
+        "form": "syrup",
+        "packSize": 60,
+        "packUnit": "ml",
+        "mrpPaise": 8800,
+        "schedule": "none",
+        "generic": false
+      },
+      "medicineId": "med3",
+      "pricePaise": 8800
+    },
+    {
+      "product": {
+        "id": "albuterol-90-inhaler",
+        "name": "Albuterol",
+        "strength": "90 mcg",
+        "form": "inhaler",
+        "packSize": 200,
+        "packUnit": "dose",
+        "mrpPaise": 42000,
+        "schedule": "h",
+        "generic": false
+      },
+      "medicineId": "med5",
+      "pricePaise": 42000
+    }
+  ],
+  "bill": {
+    "medicinesPaise": 50800,
+    "deliveryPaise": 0,
+    "benefit": { "insurer": "Sample Health", "share": 0.1, "amountPaise": 5100 },
+    "totalPaise": 45700
+  },
+  "payment": { "method": "cash", "state": "waiting" },
+  "prescriptionShare": { "recipient": "Maple Pharmacy", "kinds": ["prescription"], "until": "2026-06-19" }
+}

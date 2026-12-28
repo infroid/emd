@@ -1,0 +1,67 @@
+{
+  "groups": [
+    {"id": "tests", "categories": [{"id": "lab_reports", "count": 11}, {"id": "imaging", "count": 15}, {"id": "biopsies", "count": 3}]},
+    {"id": "medicines", "categories": [{"id": "prescriptions", "count": 1}]},
+    {"id": "visits", "categories": [{"id": "visit_notes", "count": 8}]},
+    {"id": "stays", "categories": [{"id": "discharge_summaries", "count": 4}, {"id": "admissions", "count": 3}, {"id": "surgeries", "count": 2}]},
+    {"id": "vaccines", "categories": [{"id": "vaccinations", "count": 3}]},
+    {"id": "wellness", "categories": [{"id": "vitals"}]},
+    {"id": "papers", "categories": [{"id": "mental_health", "count": 3}, {"id": "therapy", "count": 3}, {"id": "dental_and_vision", "count": 3}, {"id": "allergies", "count": 3}, {"id": "family_history", "count": 3}]},
+    {"id": "kept_in_app", "categories": [{"id": "insurance"}, {"id": "emergency_contacts"}, {"id": "directives", "count": 2}, {"id": "consent_forms", "count": 3}, {"id": "self_tracking"}]}
+  ],
+  "abhaCount": 6,
+  "newestResult": {
+    "id": "lipid",
+    "category": "lab_reports",
+    "kind": "diagnostic_report",
+    "title": "Lipid panel",
+    "issuer": "Bluebird Labs",
+    "date": "2026-06-10",
+    "state": "on_file",
+    "source": "abha",
+    "addedAt": "2026-06-12T03:32:00Z",
+    "labReport": {
+      "reference": "LP-22841",
+      "reviewedBy": "Dr. A. Rao",
+      "speciality": "cardiology",
+      "values": [
+        {
+          "name": "LDL Cholesterol",
+          "value": "92",
+          "unit": "mg/dL",
+          "rangeHigh": 100,
+          "flag": "normal",
+          "page": 1,
+          "entry": "as_reported"
+        },
+        {
+          "name": "HDL Cholesterol",
+          "value": "64",
+          "unit": "mg/dL",
+          "rangeLow": 60,
+          "flag": "normal",
+          "page": 1,
+          "entry": "as_reported"
+        },
+        {
+          "name": "Triglycerides",
+          "value": "172",
+          "unit": "mg/dL",
+          "rangeHigh": 150,
+          "flag": "borderline",
+          "page": 1,
+          "entry": "as_reported"
+        },
+        {
+          "name": "Total / HDL ratio",
+          "value": "3.4",
+          "rangeHigh": 5,
+          "flag": "normal",
+          "page": 2,
+          "entry": "as_reported"
+        }
+      ]
+    }
+  },
+  "lastSyncedAt": "2026-06-12T07:35:00Z"
+}

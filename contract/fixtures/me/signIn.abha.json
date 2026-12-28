@@ -1,0 +1,9 @@
+{
+  "state": "sign_up_needed",
+  "signUp": {
+    "id": "signup1",
+    "name": "Aarav Patel",
+    "phone": "+910000000010",
+    "phoneChecked": true
+  }
+}

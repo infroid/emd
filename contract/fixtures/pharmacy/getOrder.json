@@ -1,0 +1,54 @@
+{
+  "id": "ord1",
+  "number": "EMD-4127",
+  "status": "out_for_delivery",
+  "pharmacy": { "id": "maple", "name": "Maple Pharmacy", "branch": "Koramangala 4th Block" },
+  "handover": "delivery",
+  "slot": { "id": "maple-fri-12", "from": "2026-06-12T06:30:00Z", "to": "2026-06-12T08:30:00Z" },
+  "address": { "id": "home", "kind": "home", "text": "12, 4th Block, Koramangala, Bengaluru 560095" },
+  "expectedAt": "2026-06-12T08:10:00Z",
+  "steps": [
+    { "kind": "placed", "at": "2026-06-12T04:42:00Z" },
+    { "kind": "prescription_checked", "at": "2026-06-12T04:50:00Z" },
+    { "kind": "packed", "at": "2026-06-12T05:35:00Z" },
+    { "kind": "out_for_delivery", "at": "2026-06-12T07:18:00Z" },
+    { "kind": "delivered", "expectedAt": "2026-06-12T08:10:00Z" }
+  ],
+  "rider": { "name": "Ravi K", "vehicle": "motorbike", "plate": "KA 05 MJ 4412", "phone": "+910000000012" },
+  "handoverCode": "4471",
+  "lines": [
+    {
+      "product": {
+        "id": "metformin-500-tablet",
+        "name": "Metformin",
+        "strength": "500 mg",
+        "form": "tablet",
+        "packSize": 60,
+        "packUnit": "tablet",
+        "mrpPaise": 4200,
+        "schedule": "h",
+        "generic": false
+      },
+      "medicineId": "med1",
+      "pricePaise": 4200
+    },
+    {
+      "product": {
+        "id": "vitamin-d3-2000-capsule",
+        "name": "Vitamin D3",
+        "strength": "2000 IU",
+        "form": "capsule",
+        "packSize": 60,
+        "packUnit": "capsule",
+        "mrpPaise": 18000,
+        "schedule": "none",
+        "generic": false
+      },
+      "medicineId": "med9",
+      "pricePaise": 18000
+    }
+  ],
+  "bill": { "medicinesPaise": 22200, "deliveryPaise": 0, "totalPaise": 22200 },
+  "payment": { "method": "upi", "state": "paid" },
+  "prescriptionShare": { "recipient": "Maple Pharmacy", "kinds": ["prescription"], "until": "2026-06-19" }
+}
