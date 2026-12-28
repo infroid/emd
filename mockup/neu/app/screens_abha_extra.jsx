@@ -101,7 +101,7 @@ function ScreenAbhaEmergency({ nav }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Emergency access', 'आपातकालीन पहुँच')} sub="Break the Glass" />
       <div className="scroll">
-        <Moment small obj={on ? 'key' : 'lock'} title={on ? tr('Open on request', 'माँगने पर खुलेगी') : tr('Closed', 'बंद')}>
+        <Moment small obj={on ? 'unlock' : 'lock'} title={on ? tr('Open on request', 'माँगने पर खुलेगी') : tr('Closed', 'बंद')}>
           <p>{on ? tr('Nothing is shared until a verified requester asks.', 'सत्यापित अनुरोधकर्ता के माँगने तक कुछ साझा नहीं होता।') : tr('No emergency requester can reach your records.', 'कोई आपातकालीन अनुरोधकर्ता आपके रिकॉर्ड नहीं देख सकता।')}</p>
         </Moment>
         <div className="gap" />

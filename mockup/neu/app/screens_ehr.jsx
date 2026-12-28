@@ -24,8 +24,8 @@ function ScreenEhr({ nav }) {
           <div className="gap-l" />
           <Keys big items={[...REC_GROUPS.filter(g => !g.app).map(g => ({ obj: g.obj, label: g.short, aria: `${g.short}, ${count(g)} records`, onClick: () => nav.push('recGroup', { id: g.id }) })),
             { obj: 'mannequin', label: 'Body', aria: 'Body, records by body part', onClick: () => nav.push('anatomy') },
-            A.linked ? { obj: 'idcard', label: 'From ABHA', aria: `From ABHA, ${A.records.length} records`, onClick: () => nav.push('abhaRecords') }
-              : { obj: 'idcard', label: 'Link ABHA', aria: 'Link ABHA. It brings in records from other hospitals', onClick: () => nav.push('abhaHub') }]} />
+            A.linked ? { obj: 'abha', label: 'From ABHA', aria: `From ABHA, ${A.records.length} records`, onClick: () => nav.push('abhaRecords') }
+              : { obj: 'abha', label: 'Link ABHA', aria: 'Link ABHA. It brings in records from other hospitals', onClick: () => nav.push('abhaHub') }]} />
           <SectionLabel action="All" onAction={() => nav.push('activity')}>New</SectionLabel>
           <Slab>
             <MRow lead={<Avatar pic="lab" />} title={lipid.title} sub={sum.state === 'normal' ? lipid.lab : sum.long} tone={sum.state === 'normal' ? '' : 'warn'} ariaLabel={`${lipid.title}, ${sum.long}, ${lipid.lab}, ${lipid.date}`} onClick={() => nav.push('labDetail', { id: 'lipid' })} />

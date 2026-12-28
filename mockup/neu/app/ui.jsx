@@ -223,7 +223,7 @@ function Times({ slots, value, onChange }) {
   const { DAY_PARTS, dayPart } = window.DB;
   return <Slab label="Time">{DAY_PARTS.map(([obj, name], i) => {
     const at = slots.filter(t => dayPart(slotMin(t)) === i);
-    return at.length > 0 && <div key={obj} className="row" role="group" aria-label={name}><span><Obj name={obj} size={36} /></span><div className="m"><div className="times">{at.map(t => <button key={t} type="button" aria-pressed={value === t} onClick={() => onChange(t)}>{t}</button>)}</div></div></div>;
+    return at.length > 0 && <div key={obj} className="row" role="group" aria-label={name}><span><Obj name={obj} size={30} /></span><div className="m"><div className="times">{at.map(t => <button key={t} type="button" aria-pressed={value === t} onClick={() => onChange(t)}>{t}</button>)}</div></div></div>;
   })}</Slab>;
 }
 function Stepper({ value, onChange, min = 0, max = 99, label, unit }) {

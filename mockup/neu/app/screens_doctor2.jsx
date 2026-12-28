@@ -69,10 +69,10 @@ function ScreenSpecialtyDocs({ nav, params }) {
 
 // ── Payment ───────────────────────────────────────────────────────────
 const PAY_WAYS = [
-  { id: 'upi', icon: 'upi', t: 'UPI', s: 'with GPay, PhonePe or BHIM' },
-  { id: 'card', icon: 'credit-card', t: 'Card', s: 'Visa, Mastercard or RuPay' },
-  { id: 'net', icon: 'bank', t: 'Netbanking', s: 'with all major banks' },
-  { id: 'clinic', icon: 'hospital', t: 'At the clinic', s: 'on the day of your visit' },
+  { id: 'upi', obj: 'mobile', t: 'UPI', s: 'with GPay, PhonePe or BHIM' },
+  { id: 'card', obj: 'card', t: 'Card', s: 'Visa, Mastercard or RuPay' },
+  { id: 'net', obj: 'bank', t: 'Netbanking', s: 'with all major banks' },
+  { id: 'clinic', obj: 'hospital', t: 'At the clinic', s: 'on the day of your visit' },
 ];
 
 function ScreenPayment({ nav, params }) {
@@ -138,7 +138,7 @@ function ScreenPayment({ nav, params }) {
           <div className="gap-s" /><Big value={rs(total)} />
         </div>
         <div className="gap" />
-        <Keys cols={inPerson ? 4 : 3} items={PAY_WAYS.filter((m) => m.id !== 'clinic' || inPerson).map((m) => ({ icon: m.icon, label: m.t, on: method === m.id, aria: `${m.t}, ${m.s}`, onClick: () => setMethod(m.id) }))} />
+        <Keys cols={inPerson ? 4 : 3} items={PAY_WAYS.filter((m) => m.id !== 'clinic' || inPerson).map((m) => ({ obj: m.obj, label: m.t, on: method === m.id, aria: `${m.t}, ${m.s}`, onClick: () => setMethod(m.id) }))} />
         <p className="small muted center gap-t">{!inPerson && <>By paying you agree to a {mode === 'Chat' ? 'chat consultation' : `${mode.toLowerCase()} visit`} with this {reg ? `registered doctor, ${reg.replace(' ', '\u00a0')}` : 'doctor'}. It cannot replace an exam in person.<br /></>}<b>Emergency? Call 112.</b></p>
         <MRow pic="receipt" title="Fees and refunds" sub={`−${rs(discount)} insurance`} onClick={() => setInfo(true)} />
       </div>

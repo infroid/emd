@@ -57,7 +57,7 @@ function Rings({ items, cols = 3, size = 88 }) {
 // Something on its way from one side to the other: records to a doctor, medicines to your door, a request to a service.
 // from, to: { name (a face or place) | pic | icon, t (a word) }. ride: the object on the line. at: 0 not gone yet, 1 there. tone: watch, late
 function Way({ from, to, ride, at = .5, tone = '', label }) {
-  const end = (e) => <span className="end"><Avatar large name={e.name} pic={e.pic}>{e.icon && <I name={e.icon} />}</Avatar><b>{e.t}</b></span>;
+  const end = (e) => <span className="end"><Avatar large name={e.name} pic={e.pic}>{e.icon && <I name={e.icon} />}</Avatar><b>{e.t}</b>{e.s && <small className={e.tone}>{e.s}</small>}</span>;
   return <div className={`way ${tone}`} role="img" aria-label={label} style={{ '--at': at }}>{end(from)}<span className="road"><i />{ride && <Obj name={ride} />}</span>{end(to)}</div>;
 }
 // Two to four signs side by side, each a picture and at most three words: [{ icon | obj, t, tone }]. For what holds, not for what you press (that is Keys)

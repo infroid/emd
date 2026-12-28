@@ -86,11 +86,11 @@ const DOSAGE_FORMS = [
     { id: 'tablet',      label: 'Tablet',      obj: 'tablet' },
     { id: 'capsule',     label: 'Capsule',     obj: 'capsule' },
     { id: 'syrup',       label: 'Syrup',       obj: 'syrup' },
-    { id: 'suspension',  label: 'Suspension',  obj: 'pillbottle' },
+    { id: 'suspension',  label: 'Suspension',  obj: 'syrup' },
     { id: 'lozenge',     label: 'Lozenge',     obj: 'lozenge' },
   ] },
   { group: 'Mucosal', sub: 'Absorbed through membranes', items: [
-    { id: 'sublingual',  label: 'Sublingual',  obj: 'tongue' },
+    { id: 'sublingual',  label: 'Under the tongue', obj: 'tongue' },
     { id: 'nasal',       label: 'Nasal spray', obj: 'nose' },
     { id: 'drops',       label: 'Eye drops',   obj: 'eyedrop' },
     { id: 'eardrops',    label: 'Ear drops',   obj: 'ear' },
@@ -302,11 +302,11 @@ const ORGANS = {
 };
 
 const NOTIFS = [
-  { id: 1, icon: 'clipboard2-pulse', tone: 'blue', title: 'Lipid panel results are in', sub: 'Bluebird Labs shared a new lab result', when: '12 min ago', unread: true, go: ['labDetail', { id: 'lipid' }] },
-  { id: 2, icon: 'capsule', tone: 'red', title: 'Albuterol refill running low', sub: '1 day of doses left — refill now', when: '2 h ago', unread: true, go: ['refillCart', { add: 5 }] },
-  { id: 3, icon: 'calendar-check', tone: 'purple', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon', unread: false, go: ['appointments', {}] },
-  { id: 4, icon: 'share', tone: 'green', title: 'Dr. Rao viewed your records', sub: 'Cardiology · ABHA consent expires in 7 days', when: '2 days ago', unread: false, go: ['abhaConsent', {}] },
-  { id: 5, icon: 'shield-fill-check', tone: 'amber', title: 'Vault backed up', sub: '286 records synced', when: '20 May', unread: false },
+  { id: 1, obj: 'lab', title: 'Lipid panel results are in', sub: 'Bluebird Labs shared a new lab result', when: '12 min ago', unread: true, go: ['labDetail', { id: 'lipid' }] },
+  { id: 2, obj: 'inhaler', title: 'Albuterol refill running low', sub: '1 day of doses left — refill now', when: '2 h ago', unread: true, go: ['refillCart', { add: 5 }] },
+  { id: 3, obj: 'calendar', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon', unread: false, go: ['appointments', {}] },
+  { id: 4, obj: 'seen', title: 'Dr. Rao viewed your records', sub: 'Cardiology · ABHA consent expires in 7 days', when: '2 days ago', unread: false, go: ['abhaConsent', {}] },
+  { id: 5, obj: 'upload', title: 'Vault backed up', sub: '286 records synced', when: '20 May', unread: false },
 ];
 
 // ── ABHA (Ayushman Bharat Health Account) ──────────────────────────────────
@@ -349,11 +349,11 @@ const ABHA = {
   ],
   // Care-context records linked to your ABHA over ABDM
   records: [
-    { id: 'ar1', title: 'OP consultation — Cardiology', facility: 'Lakeside Hospital',  hiType: 'OPConsultation',     date: '12 Jun 2026', fresh: true },
+    { id: 'ar1', title: 'Visit, cardiology'          , facility: 'Lakeside Hospital',  hiType: 'OPConsultation',     date: '12 Jun 2026', fresh: true },
     { id: 'ar2', title: 'Lipid panel',                  facility: 'Bluebird Labs',  hiType: 'DiagnosticReport',   date: '10 Jun 2026', fresh: true, go: ['labDetail', { id: 'lipid' }] },
+    { id: 'ar5', title: 'Prescription — Metformin',     facility: 'Maple Clinic',      hiType: 'Prescription',      date: '18 Apr 2026' },
     { id: 'ar3', title: 'Discharge summary',            facility: 'Orchid Hospital', hiType: 'DischargeSummary',  date: '2 Feb 2026' },
     { id: 'ar4', title: 'Chest X-ray report',           facility: 'Orchid Hospital', hiType: 'DiagnosticReport',  date: '2 Feb 2026' },
-    { id: 'ar5', title: 'Prescription — Metformin',     facility: 'Maple Clinic',      hiType: 'Prescription',      date: '18 Apr 2026' },
     { id: 'ar6', title: 'COVID-19 vaccination · CoWIN',   facility: 'Koramangala UPHC',   hiType: 'ImmunizationRecord', date: 'Sep 2025' },
   ],
   // Pending consent requests from Health Information Users (HIUs)
@@ -616,14 +616,14 @@ const ACCESS_LOG = [
 
 // ── Unified activity feed ──────────────────────────────────────────────────
 const ACTIVITY = [
-  { icon: 'clipboard2-pulse', tone: 'blue', title: 'Lipid panel added and read', sub: 'Bluebird Labs', when: 'Today · 9:02 AM', go: ['labDetail', { id: 'lipid' }] },
-  { icon: 'share', tone: 'green', title: 'Records shared with Dr. Rao', sub: 'Cardiology · expires in 7 days', when: 'Yesterday · 4:10 PM', go: ['accessLog', {}] },
-  { icon: 'capsule', tone: 'purple', title: 'Metformin refill requested', sub: '60 tablets · Maple Pharmacy', when: 'Yesterday · 9:30 AM', go: ['orderTrack', { id: 'ord1' }] },
-  { icon: 'calendar-check', tone: 'blue', title: 'Visit on Tue 16 Jun confirmed', sub: 'Dr. Amita Rao · 3:00 PM', when: 'Mon · 2:22 PM', go: ['apptDetail', { id: 1 }] },
-  { icon: 'check2', tone: 'green', title: 'SOS test alert — resolved', sub: 'Drill · contacts acknowledged', when: 'Sat · 9:14 PM', go: ['incidentDetail', { id: 'inc2' }] },
-  { icon: 'shield-fill-check', tone: 'amber', title: 'Vault backed up', sub: '286 records synced', when: '20 May', go: null },
-  { icon: 'activity', tone: 'red', title: 'BP logged — 124/79', sub: 'Within your target range', when: '19 May · 8:05 AM', go: ['vitalDetail', { metric: 'bp' }] },
-  { icon: 'file-earmark-medical', tone: 'green', title: 'Discharge summary fetched', sub: 'Orchid Hospital · via ABHA', when: '2 Feb', go: ['abhaRecords', {}] },
+  { obj: 'lab', title: 'Lipid panel added and read', sub: 'Bluebird Labs', when: 'Today · 9:02 AM', go: ['labDetail', { id: 'lipid' }] },
+  { obj: 'share', title: 'Records shared with Dr. Rao', sub: 'Cardiology · expires in 7 days', when: 'Yesterday · 4:10 PM', go: ['accessLog', {}] },
+  { obj: 'tablet', title: 'Metformin refill requested', sub: '60 tablets · Maple Pharmacy', when: 'Yesterday · 9:30 AM', go: ['orderTrack', { id: 'ord1' }] },
+  { obj: 'calendar', title: 'Visit on Tue 16 Jun confirmed', sub: 'Dr. Amita Rao · 3:00 PM', when: 'Mon · 2:22 PM', go: ['apptDetail', { id: 1 }] },
+  { obj: 'bell', title: 'SOS test alert — resolved', sub: 'Drill · contacts acknowledged', when: 'Sat · 9:14 PM', go: ['incidentDetail', { id: 'inc2' }] },
+  { obj: 'upload', title: 'Vault backed up', sub: '286 records synced', when: '20 May', go: null },
+  { obj: 'cuff', title: 'BP logged — 124/79', sub: 'Within your target range', when: '19 May · 8:05 AM', go: ['vitalDetail', { metric: 'bp' }] },
+  { obj: 'bed', title: 'Discharge summary fetched', sub: 'Orchid Hospital · via ABHA', when: '2 Feb', go: ['abhaRecords', {}] },
 ];
 
 // ── Organ → consult specialty ──────────────────────────────────────────────

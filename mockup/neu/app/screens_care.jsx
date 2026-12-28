@@ -224,7 +224,7 @@ function ScreenEmergencyAuth({ nav }) {
           <p className="muted center">You approved it as {c.first}’s nominee</p>
         </> : <Moment obj="lock" title="Emergency consent has ended"><p>Ended {saStamp(ends)}</p><p>Only the hospital had access. {c.first}’s records were never open to you.</p></Moment>}
         <div className="gap-l" />
-        <Signs items={[{ obj: 'shield', t: 'Verified hospital' }, { obj: 'ambulance', t: c.purpose }, { obj: 'eye', t: `Opened ${c.audit.split(',')[0]}` }]} />
+        <Signs items={[{ obj: 'shield', t: 'Verified hospital' }, { obj: 'ambulance', t: c.purpose }, { obj: 'seen', t: `Opened ${c.audit.split(',')[0]}` }]} />
         <div className="gap" />
         <MDisclosure label="What you approved"><KV rows={[['Patient', c.patient], ['Approved by', 'You, as nominee'], ['Goes to', c.recipient], ['Asked by', c.requester], ['For', c.purpose], ['Includes', c.scope], ['Records from', c.range], ['Started', saStamp(c.activated)], ['Opened', c.audit]]} /></MDisclosure>
       </div>

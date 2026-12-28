@@ -93,7 +93,7 @@ function AuthSheet({ login, onClose, onOauth, onEmail, onAbha, onLegal }) {
     <BottomSheet title={login ? 'Welcome back' : 'Create your account'} onClose={onClose}>
       <div className="stack l">
         <div>
-          <MRow pic="shield" title="ABHA" sub="One health ID for all your records" />
+          <MRow pic="abha" title="ABHA" sub="One health ID for all your records" />
           <div className="gap-s" />
           <MButton block onClick={onAbha} ariaLabel="Continue with ABHA, the Ayushman Bharat Health Account">Continue with ABHA</MButton>
         </div>

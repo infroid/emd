@@ -200,7 +200,7 @@ function ScreenSosRequest({ nav }) {
         ]} /></>}
         {crew && <><div className="gap" /><Slab><MRow pic="ambulance" title={crew.unit} sub={crew.vehicle} /></Slab><div className="gap" /></>}
         {!failed && <button type="button" className="under" onClick={() => nav.push('contacts')} aria-label={`Your ${CONTACTS.length} contacts. No message confirmed`}><Faces names={CONTACTS.map(c => c.name)} /><span className="small warn">No message confirmed</span><I name="chevron-right" /></button>}
-        <Way at={now.at} tone={now.tone} from={ENDS.from} to={{ ...ENDS.to, t: <>{ack ? <span className="small">{ack.provider}</span> : ENDS.to.t}{!crew && <><br /><span className={`small ${failed ? 'bad' : 'warn'}`}>{now.told}</span></>}</> }}
+        <Way at={now.at} tone={now.tone} from={ENDS.from} to={{ ...ENDS.to, t: ack ? ack.provider : ENDS.to.t, s: !crew && now.told, tone: failed ? 'bad' : 'warn' }}
           label={`${ack ? `${ack.provider} has your request` : now.say}${crew ? '' : `. ${now.told}`}`} />
         <MDisclosure label="Details">
           <KV rows={[
@@ -296,7 +296,7 @@ function ScreenMedical({ nav }) {
         <div className="gap-l" />
         <Keys big items={[
           { obj: 'sos', label: 'Shown in an SOS', s: shown, tone: hidden.length ? 'warn' : '', onClick: () => setSheet(true) },
-          { obj: 'idcard', label: A.linked ? 'ABHA card' : 'Link ABHA', s: A.linked ? A.identity.number : 'As your medical ID', onClick: () => nav.push(A.linked ? 'abhaCard' : 'abhaHub') },
+          { obj: 'abha', label: A.linked ? 'ABHA card' : 'Link ABHA', s: A.linked ? A.identity.number : 'As your medical ID', onClick: () => nav.push(A.linked ? 'abhaCard' : 'abhaHub') },
           { obj: 'key', label: 'Emergency access', s: 'For doctors', aria: 'Emergency access, for doctors when you cannot answer', onClick: () => nav.push('abhaEmergency') },
         ]} />
       </div>

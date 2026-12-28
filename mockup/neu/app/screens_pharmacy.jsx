@@ -45,7 +45,7 @@ function ScreenPharmacy({ nav }) {
         {live && <><div className="gap-l" /><Slab><MRow pic={live.stage >= 3 ? 'scooter' : 'bag'} title={orderState(live)} sub={etaWords(live)} onClick={() => nav.push('orderTrack', { id: live.id })} /></Slab></>}
         <div className="gap-l" />
         <Keys big items={[
-          { obj: 'upload', label: 'Upload', aria: 'Upload a prescription', onClick: () => nav.push('upload') },
+          { obj: 'camera', label: 'Upload', aria: 'Upload a prescription', onClick: () => nav.push('upload') },
           { obj: 'pillbottle', label: 'Search', aria: 'Search all medicines', onClick: () => nav.push('search', { scope: 'med' }) },
           { obj: 'shop', label: 'Near you', aria: 'Pharmacies near you', onClick: () => setNear(true) },
         ]} />

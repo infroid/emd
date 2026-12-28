@@ -90,6 +90,57 @@ done when it still does everything named here. How it should look is in [`DESIGN
 | Conditions, last visit, live transcript at the clinic | Consultation, two folds |
 | Registration number on a prescription | Sheet before signing |
 
+## Fewer words (28 Dec 2026)
+
+Every screen now shows first and tells second: 45 words at most, 60 where someone gives consent or a dose is checked.
+Nothing a person can do was removed. The words went to one of three places.
+
+**A picture says it, a screen reader still speaks the full sentence**
+
+| Was a sentence | Is now |
+|---|---|
+| "Twice daily", "Morning, evening" | A day of sunrise, sun, sunset, moon with the number of tablets under each |
+| "12 of 14 doses", "Ends in 22 days", "of 60 left" | A ring that is that full, with the number in it |
+| Who gets what, from whom | Two faces or places and the thing on its way between them |
+| "It has not been answered yet" in an SOS | The line to the control room stops halfway, in amber. "Not confirmed" stays in words |
+| Steps of an order, a claim, an SOS | Stations on a line |
+| Dates in lists | A calendar leaf |
+| Kinds of record, places, body parts, symptoms, ways to pay | Our own objects, a word under each |
+| Everyday word and doctors' word of a speciality | The everyday word. The doctors' word is spoken, searched, and shown in search hits |
+
+**One tap deeper**
+
+| What | Where it is now |
+|---|---|
+| The 14 days of a vital in one sentence | "In words" under the readings |
+| Lab, pharmacy, doctor and amounts in Activity | The page each row opens |
+| Time of each view of my records | The sheet of that person and day |
+| Three numbers of the chosen body part | The page of that part |
+| Step names and full times of an order | "Every step" |
+| Which medicines need a prescription, pharmacist and licence | A fold on the refill list and in Pharmacy |
+| Phone numbers of emergency contacts | A tap on the face. The call key is still there |
+| Names of allergies, conditions, medicines for responders | Medical ID, behind the sheet that shows how many |
+| Payment brands, how the fee is split | "Pay with", "Fees and refunds" |
+| Doctor's about text | "About and training" |
+| Exact items of each kind of data at sign-up and in the privacy notice | The sheet behind each object |
+| Provider, steps, claim number, type | The claim |
+| Who approved, scope and record dates of an emergency consent | "What you approved" |
+| Why an ABHA helps, created on, born, gender, state | "What it does", "Details" |
+| What the law keeps after an account is deleted | "What stays" |
+| Clinic: age, fee, how a visit was booked, notes, vitals, tests | Sheets on Today and in the consultation |
+
+**Gone, because something else on the screen already says it**
+
+Helper lines that explain a control ("Tap to correct"), headings that repeat the title, "286 records synced" on Notifications
+(still in Activity), the total of places that see your record (the rings show them), the fourth medicine under "Next to run
+out" (behind All).
+
+**Shorter wording to be checked**
+
+- A clinician: "Emergency? Call 112" in payment and chat, the plain words for how a medicine is taken, the lines on each body part, the order on the Medical ID.
+- A lawyer: consent to a video visit, consent at sign-up, the purposes and the "Stopping can't undo what was seen or saved" line in ABHA consents, the NHA consent when an ABHA is made, delete account.
+- A Hindi reader: the Hindi of consents, sign-up and the privacy notice.
+
 ## Left out on purpose
 
 - **Overall health score, 82 of 100.** Nothing says how it is worked out, and it reads like a medical verdict. Scores per organ are still in Body map, with an explanation.

@@ -79,7 +79,6 @@ function ScreenRecordDetail({ nav, params }) {
 }
 
 // ── What happened lately ──────────────────────────────────────────────
-const VA_EVENT = { 'clipboard2-pulse': 'lab', share: 'share', capsule: 'pillbottle', 'calendar-check': 'calendar', check2: 'sos', 'shield-fill-check': 'records', activity: 'cuff', 'file-earmark-medical': 'bed' };
 // the whole sentence is the spoken name. The picture says what kind of thing it was, so the name on the page is its first words
 const vaEvent = (s) => vaPlain(s).replace(" & OCR'd", ' and read').replace('encrypted & ', '').replace(/^Visit on (\w{3}) (.*) confirmed$/, 'Visit, $2, $1, confirmed').replace(/^BP logged, (.*)$/, 'BP $1 logged');
 const vaShort = (s) => vaEvent(s).replace(/ added and read$| requested$| logged$| fetched$| alert, resolved$|, \w{3}, confirmed$|^Records (?=shared)|^Vault /g, '').replace(/^[a-z]/, (x) => x.toUpperCase());
@@ -93,7 +92,7 @@ function ScreenActivity({ nav }) {
         {Object.keys(groups).filter(d => groups[d].length).map(d => (
           <React.Fragment key={d}>
             <SectionLabel>{d}</SectionLabel>
-            <Slab>{groups[d].map(a => <MRow key={a.title} pic={VA_EVENT[a.icon]} title={vaShort(a.title)} value={a.at} valueTone="small muted" ariaLabel={`${vaEvent(a.title)}. ${vaEvent(a.sub)}. ${vaPlain(a.when)}`} onClick={a.go ? () => nav.push(...a.go) : undefined} />)}</Slab>
+            <Slab>{groups[d].map(a => <MRow key={a.title} pic={a.obj} title={vaShort(a.title)} value={a.at} valueTone="small muted" ariaLabel={`${vaEvent(a.title)}. ${vaEvent(a.sub)}. ${vaPlain(a.when)}`} onClick={a.go ? () => nav.push(...a.go) : undefined} />)}</Slab>
           </React.Fragment>
         ))}
       </div>

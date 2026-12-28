@@ -55,7 +55,7 @@ function ScreenAbhaScan({ nav }) {
         trailing={stage !== 'issuing' && <MIconBtn icon="lightning-charge" on={flash} ariaLabel={tr('Flash', 'फ्लैश')} onClick={() => setFlash(!flash)} />} />
       <div className="cam">
         {stage === 'issuing' ? <>
-          <div style={{ width: '100%' }}><Way at={.5} ride="idcard" from={{ name: 'You', t: tr('You', 'आप') }} to={{ name: SCAN_AT.name, t: SCAN_AT.name }} label={tr(`Sharing your ABHA profile with ${SCAN_AT.name}`, `${SCAN_AT.name} को आपकी ABHA प्रोफ़ाइल भेजी जा रही है`)} /></div>
+          <div style={{ width: '100%' }}><Way at={.5} ride="abha" from={{ name: 'You', t: tr('You', 'आप') }} to={{ name: SCAN_AT.name, t: SCAN_AT.name }} label={tr(`Sharing your ABHA profile with ${SCAN_AT.name}`, `${SCAN_AT.name} को आपकी ABHA प्रोफ़ाइल भेजी जा रही है`)} /></div>
           <div className="gap" />
           <span className="spin" style={{ '--s': '44px' }} aria-hidden="true" />
           <h2 role="status">{tr('Getting your token', 'आपका टोकन ले रहे हैं')}</h2>
@@ -72,7 +72,7 @@ function ScreenAbhaScan({ nav }) {
             <MButton block onClick={share}>{tr('Share and get a token', 'साझा करें और टोकन लें')}</MButton>
             <MButton variant="quiet" block onClick={() => nav.pop()}>{tr('Cancel', 'रद्द करें')}</MButton>
           </div>}>
-          <Way at={0} ride="idcard" from={{ name: 'You', t: tr('You', 'आप') }} to={{ name: SCAN_AT.name, t: SCAN_AT.name }} label={tr(`Your ABHA profile goes to ${SCAN_AT.name}. Nothing is shared yet`, `आपकी ABHA प्रोफ़ाइल ${SCAN_AT.name} को जाएगी। अभी कुछ साझा नहीं`)} />
+          <Way at={0} ride="abha" from={{ name: 'You', t: tr('You', 'आप') }} to={{ name: SCAN_AT.name, t: SCAN_AT.name }} label={tr(`Your ABHA profile goes to ${SCAN_AT.name}. Nothing is shared yet`, `आपकी ABHA प्रोफ़ाइल ${SCAN_AT.name} को जाएगी। अभी कुछ साझा नहीं`)} />
           <KV rows={[[tr('Name', 'नाम'), id.name], ['ABHA', id.number], [tr('Gender, age', 'लिंग, आयु'), `${tr(id.gender, { Male: 'पुरुष', Female: 'महिला' }[id.gender])}, ${window.DB.USER.age}`], [tr('Mobile', 'मोबाइल'), id.mobile]]} />
         </BottomSheet>
       )}

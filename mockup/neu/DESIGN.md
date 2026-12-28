@@ -119,17 +119,21 @@ One object, one meaning. `Avatar name` finds the face or the place by itself (`D
 
 | Meaning | Object |
 |---|---|
-| Your records · a paper or report · file | `records` · `report` · `pdf` |
+| Your records · a paper or report · file to keep · share or send | `records` · `report` · `pdf` · `share` |
 | Tests · scans · visits and notes · hospital stay · vaccines · readings | `lab` · `xray` · `stethoscope` · `bed` · `vial` · `heartmonitor` |
-| The body · medicines in general · one medicine | `mannequin` · `pillbottle` · its own form (`medTypeImg`) |
+| The body, conditions · medicines in general · one medicine | `mannequin`, or the organ or reading it is about · `pillbottle` · its own form (`DB.medObj`) |
 | Heart rate · blood pressure · glucose · weight · steps · temperature | `heart` · `cuff` · `glucose` · `scale` · `shoe` · `thermometer` |
 | Hospital or clinic · pharmacy · home · place | `hospital` · `shop` · `home` · `pin` |
 | Date or visit · time, how long · times of day | `calendar` · `clock` · `sunrise` `sun` `sunset` `moon` |
-| Protected · lock · who may open it · Medical ID · insurance | `shield` · `lock` · `key` · `idcard` · `insurance` |
-| Bill or claim · money, refund · card | `receipt` · `cash` · `card` |
-| Order · parcel · on its way | `bag` · `box` · `scooter` |
-| Family, contacts · children · help · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
-| Law and rules · report misuse · delete · language | `scales` · `flag` · `bin` · `translate` |
+| Protected, checked · closed, open · who may see it, a consent · who saw it | `shield` · `lock` `unlock` · `key` · `eye` |
+| You · Medical ID, your details · ABHA · insurance | `user` or your face · `idcard` · `abha` · `insurance` |
+| Proof of who you are | `fingerprint` (Aadhaar) · `mobile` · `licence` · `pan` |
+| Bill or claim · money, refund · card · bank | `receipt` · `cash` · `card` · `bank` |
+| Order · parcel · on its way · done | `bag` · `box` · `scooter` · `tick` |
+| Family, contacts · children · help, the control room of an SOS · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
+| SOS · a crew that is named · an alert, a reminder · food, meal plan | `sos` · `ambulance` · `bell` · `calorie` |
+| Video visit · advice, message | `video` · `chat` |
+| Law, rules and your rights · report misuse · delete · language | `scales` · `flag` · `bin` · `translate` |
 | Take a photo · picture · phone or this device · scan a code · watch | `camera` · `photo` · `mobile` · `scan` · `watch` |
 | Better, same, worse · dizzy, shaky, sick | `smile` `neutral` `sad` · `dizzy` `sweat` `queasy` |
 
@@ -159,7 +163,7 @@ second tap of a double tap is ignored.
 
 ## Fixed points
 
-- QR codes stay dark on a light plaque in both themes. The ABHA card is the only violet slab.
+- QR codes stay dark on a light plaque in both themes. The ABHA card and the insurance card are the only violet slabs.
 - No red cross on white and no white cross on red, in art or UI (Geneva Conventions Act 1960, India). Lawyer to confirm.
 - `waBook` and `waFollow` show WhatsApp chats in our palette so the set reads as one. The real app draws its own
   colours; only our words and buttons carry over.

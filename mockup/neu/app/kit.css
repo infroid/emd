@@ -138,9 +138,9 @@ button.disc { cursor: pointer; }
 .rings .t { margin-top: 10px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; } .rings .s { font-size: var(--t-small); color: var(--muted); } .rings .s.warn { color: var(--amber-text); } .rings .s.bad { color: var(--red-text); }
 .rings button:active .disc { --up: 0; --dent: 1; transition-duration: var(--t-press); }
 /* from one side to the other: a groove, what rides on it, and who is at each end */
-.way { display: grid; grid-template-columns: 104px minmax(0, 1fr) 104px; align-items: start; padding: 8px 0; } .way .end { display: grid; justify-items: center; gap: 10px; text-align: center; line-height: 1.25; } .way .end b { font-weight: 600; } .way .end .av.lg { width: 92px; height: 92px; }
+.way { display: grid; grid-template-columns: 104px minmax(0, 1fr) 104px; align-items: start; padding: 8px 0; } .way .end { position: relative; z-index: 1; display: grid; justify-items: center; gap: 10px; text-align: center; line-height: 1.25; } .way .end b { font-weight: 600; } .way .end small { margin-top: -8px; font-size: var(--t-small); color: var(--muted); } .way .end small.warn { color: var(--amber-text); } .way .end small.bad { color: var(--red-text); } .way .end .av.lg { width: 92px; height: 92px; }
 .way .road { position: relative; height: 14px; margin: 39px -10px 0; background: var(--well); --dent: 1; --deep: 2.5px; } .way .road i { position: absolute; top: 4px; bottom: 4px; left: 0; width: calc(var(--at) * 100%); border-radius: 0 9px 9px 0; background: linear-gradient(90deg, var(--action-hi), var(--action)); } .way.watch .road i { background: var(--amber); } .way.late .road i { background: var(--red); }
-.way .road .obj { position: absolute; left: calc(20px + var(--at) * (100% - 40px)); top: 50%; width: 60px; height: 60px; margin: -34px 0 0 -30px; } .way .road .obj[src*='scooter'] { transform: scaleX(-1); }   /* it drives to the right */
+.way .road .obj { position: absolute; z-index: 2; left: calc(20px + var(--at) * (100% - 40px)); top: 50%; width: 60px; height: 60px; margin: -34px 0 0 -30px; } .way .road .obj[src*='scooter'] { transform: scaleX(-1); }   /* it drives to the right */
 /* signs: a picture in a small dish and up to three words */
 .signs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; text-align: center; font-size: var(--t-small); font-weight: 600; line-height: 1.3; } .signs li { display: grid; justify-items: center; align-content: start; gap: 10px; text-wrap: balance; }
 .signs li > span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; font-size: 22px; color: var(--muted); background: var(--well); --dent: 1; --deep: 3px; } .signs .obj { width: 40px; height: 40px; } .signs .warn, .signs .warn > span { color: var(--amber-text); } .signs .bad, .signs .bad > span { color: var(--red-text); }
@@ -206,7 +206,7 @@ button.disc { cursor: pointer; }
 .days b { font-size: var(--t-head); font-weight: 700; color: var(--fg); }
 .days button[aria-pressed="true"] { background: var(--face); --up: 1; --e: 3px; } .days button[aria-pressed="true"], .days button[aria-pressed="true"] b { color: var(--action-text); }
 .days button:disabled { cursor: not-allowed; } .days button:disabled b { color: var(--faint); font-weight: 500; text-decoration: line-through; }
-.times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .row .times { margin-right: -18px; }   /* runs a little into the edge of the slab: three times fit on a small phone */
+.times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .row:has(.times) { gap: 8px; } .row .times { margin-right: -8px; }
 .times button { min-height: 50px; padding: 0; border: 0; border-radius: 99px; background: none; cursor: pointer; font-weight: 600; white-space: nowrap; --deep: 3px; }
 .times button[aria-pressed="true"] { --dent: 1; background: var(--well); color: var(--action-text); font-weight: 700; } .times button:disabled { color: var(--faint); text-decoration: line-through; cursor: not-allowed; }
 .stepper { display: inline-flex; align-items: center; gap: 6px; padding: 5px; border-radius: 99px; background: var(--well); --dent: 1; --deep: 3px; }
@@ -290,5 +290,5 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
 @media (max-height: 700px) {
   .stage.bare .moment { padding: 0; gap: 4px; } .stage.bare .moment h2 { margin-top: 8px; } .stage.bare .moment + .gap { height: 12px; }
   .stage.bare .moment:not(.s) > :is(.dial, .dish) { --s: 132px !important; margin-top: 4px; } .stage.bare .moment > .dial .disc { width: calc(100% - 28px); height: calc(100% - 28px); }
-  .stage.bare .way .end .av.lg { width: 68px; height: 68px; } .stage.bare .way .road { margin-top: 27px; }
+  .stage.bare .way .end .av.lg { width: 68px; height: 68px; } .stage.bare .way .road { margin: 27px -24px 0; } .stage.bare .way .road .obj { left: calc(34px + var(--at) * (100% - 68px)); }
 }

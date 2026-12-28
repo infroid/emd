@@ -147,7 +147,7 @@ function DeleteAccountSheet({ nav, onClose }) {
       <MButton variant="quiet" block onClick={onClose}>Keep my account</MButton>
     </div>}>
       <div className="stack">
-        <Signs items={[{ obj: 'clock', t: 'Erased after 14 days' }, { obj: 'scales', t: 'Law keeps some records' }, { obj: 'shield', t: 'Your ABHA stays' }]} />
+        <Signs items={[{ obj: 'clock', t: 'Erased after 14 days' }, { obj: 'scales', t: 'Law keeps some records' }, { obj: 'abha', t: 'Your ABHA stays' }]} />
         <MDisclosure label="What this means"><Points items={[
           ['clock', 'It closes now and is erased after 14 days. Sign in before then to cancel.'],
           ['archive', 'Kept by law, locked and unused: consultations 3 years, invoices, logs 1 year.'],
@@ -220,7 +220,7 @@ function ScreenDataRights({ nav, params }) {
           <Facts items={[['286', 'records'], ['9', 'medicines'], [A.linked ? A.consents.length : 0, 'ABHA consents']]} />
           <div className="gap" />
           <MRow pic="user" title="Profile" sub="Name, date of birth, sex, mobile, email, address" />
-          <MRow pic="idcard" title="ABHA" sub={A.linked ? `${A.facilities.length} hospitals and labs linked` : 'Not linked'} />
+          <MRow pic="abha" title="ABHA" sub={A.linked ? `${A.facilities.length} hospitals and labs linked` : 'Not linked'} />
           <MRow pic="share" title="Shared with" sub="Dr. Amita Rao, Sample Health, Maple Pharmacy" />
           <MRow pic="mobile" title="Processors" sub="Cloud, SMS and payment partners in India" />
         </BottomSheet>
@@ -234,7 +234,7 @@ function ScreenDataRights({ nav, params }) {
 // ── Complaints ────────────────────────────────────────────────────────
 const RT_LADDER = [   // [object, who, what for, number to call]
   ['shield', 'Data Protection Board', 'Use of your data'],
-  ['idcard', 'ABDM grievance portal', 'ABHA and consents', '14477'],
+  ['abha', 'ABDM grievance portal', 'ABHA and consents', '14477'],
   ['stethoscope', 'State Medical Council or NMC', 'A doctor'],
   ['shop', 'State Drugs Control', 'A pharmacy or medicine'],
   ['insurance', 'IRDAI Bima Bharosa', 'An insurance claim'],
@@ -247,7 +247,7 @@ function ScreenGrievance({ nav }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Make a complaint" />
       <div className="scroll">
-        <Way at={.5} ride="letter" from={{ name: 'You', t: 'You' }} to={{ icon: 'person-badge', t: <>Grievance Officer<br /><span className="small muted">To be added</span></> }} label="You write to our Grievance Officer in India. Name, email, phone and address are to be added" />
+        <Way at={.5} ride="letter" from={{ name: 'You', t: 'You' }} to={{ pic: 'user', t: 'Grievance Officer', s: 'To be added' }} label="You write to our Grievance Officer in India. Name, email, phone and address are to be added" />
         <div className="gap" />
         <h2 className="say center">Write to us first</h2>
         <p className="muted center">It never affects your care.</p>

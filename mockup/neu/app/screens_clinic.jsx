@@ -606,7 +606,7 @@ function ScreenPxConsent({ nav }) {
           <div className="gap" />
         </> : <StateEmpty obj="lock" title="No one can see it now">What was already seen or saved stays with them.</StateEmpty>}
         <div className="gap" />
-        <Slab><MRow pic="eye" title="Who saw my records" sub="3 views this week" onClick={() => nav.push('accessLog')} /></Slab>
+        <Slab><MRow pic="seen" title="Who saw my records" sub="3 views this week" onClick={() => nav.push('accessLog')} /></Slab>
         <SectionLabel>Only if you agree</SectionLabel>
         <Slab>
           <MRow pic="bell" title="Reminders" sub="Check-ins and follow-up" end={use('care', 'Reminders and check-ins')} />

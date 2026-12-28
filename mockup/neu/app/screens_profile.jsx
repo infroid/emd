@@ -16,7 +16,7 @@ function ScreenProfile({ nav }) {
         <div className="gap-l" />
         <Keys big items={[
           { obj: 'idcard', label: 'Medical ID', ...miss('Incomplete'), onClick: go('medical') },
-          { obj: 'shield', label: 'ABHA', ...(A.linked ? { aria: `ABHA, number ending ${A.identity.number.slice(-4)}` } : miss('Not linked')), onClick: go('abhaHub') },
+          { obj: 'abha', label: 'ABHA', ...(A.linked ? { aria: `ABHA, number ending ${A.identity.number.slice(-4)}` } : miss('Not linked')), onClick: go('abhaHub') },
           { obj: 'phone', label: 'Contacts', ...(CONTACTS.length ? { aria: `Emergency contacts, ${CONTACTS.length} saved` } : miss('None yet')), onClick: go('contacts') },
           { obj: 'insurance', label: 'Insurance', aria: `Insurance, ${USER.insurance.carrier}`, onClick: go('insurance') },
           { obj: (doc && faceOf(doc.name)) || 'stethoscope', label: 'Main doctor', ...(doc ? { aria: `Main doctor, ${doc.name}` } : miss('Not chosen')), onClick: go('pcpPicker') },
@@ -195,7 +195,7 @@ function ScreenPrivacy({ nav }) {
         </> : <Moment small obj="shield" title="No one can see your records" />}
         <SectionLabel>Your data</SectionLabel>
         <Keys items={[
-          { obj: 'eye', label: 'Who saw my records', onClick: () => nav.push('accessLog') },
+          { obj: 'seen', label: 'Who saw my records', onClick: () => nav.push('accessLog') },
           { obj: 'scales', label: 'Your rights', aria: 'Your rights: see, correct, erase, complain', onClick: () => nav.push('dataRights') },
           { obj: 'pdf', label: 'Export', aria: 'Export all data, as FHIR and PDF', onClick: () => offline('Nothing was exported') || nav.toast('Preparing it. We will tell you when it is ready', 'download') },
           { obj: 'key', label: 'Stop all sharing', onClick: () => setSheet('revoke') },
@@ -212,7 +212,7 @@ function ScreenPrivacy({ nav }) {
       {sheet === 'revoke' && (
         <ConfirmSheet title="Stop all sharing?" confirmLabel="Stop all" onClose={close}
           onConfirm={() => { close(); if (offline('Nothing was stopped')) return; A.consents.forEach((c) => A.revoke(c.id)); nav.toast('All shares and consents ended', 'slash-circle', { label: 'Receipt', go: ['abhaConsent', { tab: 'history' }] }); }}>
-          <Signs items={[{ obj: 'key', t: 'Every share and consent ends now' }, { obj: 'eye', t: 'What was seen or saved stays', tone: 'warn' }, { obj: 'calendar', t: 'Next visits may ask again' }]} />
+          <Signs items={[{ obj: 'key', t: 'Every share and consent ends now' }, { obj: 'seen', t: 'What was seen or saved stays', tone: 'warn' }, { obj: 'calendar', t: 'Next visits may ask again' }]} />
         </ConfirmSheet>
       )}
       {sheet === 'signout' && <ConfirmSheet title="Sign out other devices?" sub="This phone stays signed in." confirmLabel="Sign out" onClose={close} onConfirm={() => { close(); if (!offline('No device was signed out')) nav.toast('Signed out of all other devices'); }} />}
@@ -224,7 +224,6 @@ function ScreenPrivacy({ nav }) {
 // Delete account: what goes, what the law makes us keep, then confirm. The four signs say it, the fold has every detail
 // ── What is new ───────────────────────────────────────────────────────
 // The object and the title tell what happened. One fact stays under it, and only when it changes what you do; the rest is one tap deeper
-const NEWS_OBJ = { 'clipboard2-pulse': 'lab', capsule: 'pillbottle', 'calendar-check': 'calendar', share: 'share', 'shield-fill-check': 'upload' };
 const newsTitle = (t) => t.replace(' results are in', ' is in').replace(' refill running low', ' running low').replace(/^(.+) viewed your records$/, 'Seen by $1');
 const newsFact = (n) => { const f = n.sub.split(' · ').pop().split(' — ')[0].replace(' shared a new lab result', '').replace('ABHA consent expires', 'Consent ends').replace(' of doses', ''); return /\d/.test(f) && !/synced/.test(f) ? f : undefined; };
 const isToday = (when) => /(min|h) ago$/.test(when);
@@ -235,7 +234,7 @@ function ScreenNotifications({ nav }) {
   const row = (n) => {
     const when = n.when.replace(' ago', '');
     return (
-      <MRow key={n.id} pic={NEWS_OBJ[n.icon] || 'bell'} title={<span className={n.unread ? 'strong' : 'muted'}>{newsTitle(n.title)}</span>} sub={newsFact(n)}
+      <MRow key={n.id} pic={n.obj} title={<span className={n.unread ? 'strong' : 'muted'}>{newsTitle(n.title)}</span>} sub={newsFact(n)}
         end={n.unread ? <span className="st violet dot"><span className="sr">New, </span>{when}</span> : <span className="small muted">{when}</span>}
         onClick={n.go || n.unread ? () => { read(x => x.id === n.id); if (n.go) nav.push(...n.go); } : undefined} />
     );

@@ -61,7 +61,7 @@ function ScreenSearch({ nav, params }) {
       { obj: 'pillbottle', label: 'Medicines', aria: 'Medicines you take', onClick: () => nav.push('rx') },
       { obj: 'heartmonitor', label: 'Vitals', onClick: () => nav.push('vitals') },
       { obj: 'mannequin', label: 'Body map', onClick: () => nav.push('anatomy') },
-      { obj: 'upload', label: 'Add', aria: 'Add a record', onClick: () => nav.push('upload') },
+      { obj: 'camera', label: 'Add', aria: 'Add a record', onClick: () => nav.push('upload') },
       { obj: 'scan', label: 'Check in', aria: 'Check in at a counter', onClick: () => nav.push('abhaScan') },
     ]} />
   );
