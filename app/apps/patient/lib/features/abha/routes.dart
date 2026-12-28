@@ -15,7 +15,7 @@ import 'abha_scan_screen.dart';
 
 List<EmdScreen> abhaScreens() => [
   EmdScreen('abhaHub', '/abha', (_) => const AbhaHubScreen()),
-  EmdScreen('abhaCreate', '/abha/new', (_) => const AbhaCreateScreen()),
+  EmdScreen('abhaCreate', '/abha/new', (p) => AbhaCreateScreen(auth: p.has('auth'), start: p['start']), open: true),
   EmdScreen('abhaCard', '/abha/card', (_) => const AbhaCardScreen()),
   EmdScreen('abhaProfile', '/abha/details', (_) => const AbhaProfileScreen()),
   EmdScreen('abhaScan', '/abha/scan', (_) => const AbhaScanScreen()),

@@ -94,6 +94,549 @@ class AppWordsEn extends AppWords {
   String get sessionEnded => 'You are signed out. Sign in again.';
 
   @override
+  String get abhaTitle => 'ABHA';
+
+  @override
+  String get abhaCreateOrLink => 'Create or link ABHA';
+
+  @override
+  String get abhaNone => 'No ABHA yet';
+
+  @override
+  String get abhaNoneDo => 'Create one or link yours first.';
+
+  @override
+  String get abhaOneId => 'Your one health ID';
+
+  @override
+  String get abhaMeans => 'Ayushman Bharat Health Account';
+
+  @override
+  String get abhaWhyTogether => 'Records together';
+
+  @override
+  String get abhaWhyScan => 'Check in by scan';
+
+  @override
+  String get abhaWhyAsked => 'Shared with consent';
+
+  @override
+  String get abhaWhat => 'What it does';
+
+  @override
+  String get abhaWhatRecords => 'Brings in records from ABDM hospitals and labs';
+
+  @override
+  String get abhaWhatScan => 'Checks you in at the counter with a scan';
+
+  @override
+  String get abhaWhatShared => 'Shares only what you agree to';
+
+  @override
+  String get abhaFree => 'Free, from the National Health Authority';
+
+  @override
+  String abhaCardOf(String name, String last, String address) {
+    return 'ABHA card of $name, number ending in $last, address $address';
+  }
+
+  @override
+  String get abhaCheckIn => 'Check in';
+
+  @override
+  String get abhaCheckInSay => 'Check in at a counter with a scan';
+
+  @override
+  String get abhaLinkedRecords => 'Records';
+
+  @override
+  String abhaLinkedRecordsSay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Records, $count linked',
+      one: 'Records, 1 linked',
+      zero: 'Records, none linked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaAsks => 'Consent';
+
+  @override
+  String abhaAsksWaiting(int count) {
+    return '$count waiting';
+  }
+
+  @override
+  String abhaAsksSay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Consent, $count requests wait for your answer',
+      one: 'Consent, 1 request waits for your answer',
+      zero: 'Consent, who can see your records',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaPlaces => 'Hospitals';
+
+  @override
+  String abhaPlacesSay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hospitals and labs, $count linked',
+      zero: 'Hospitals and labs, none linked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaChildren => 'Children';
+
+  @override
+  String get abhaChildrenSay => 'Children and their ABHA';
+
+  @override
+  String get abhaUrgentAccess => 'Emergency access';
+
+  @override
+  String get abhaProfile => 'ABHA profile';
+
+  @override
+  String get abhaHelpline => 'ABDM helpline';
+
+  @override
+  String get abhaPaused => 'Your ABHA is paused on ABDM. Nothing new links or is shared.';
+
+  @override
+  String get abhaWake => 'Make it active';
+
+  @override
+  String get abhaCardTitle => 'ABHA card';
+
+  @override
+  String get abhaCode => 'QR code of your ABHA card';
+
+  @override
+  String abhaShowNumber(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Show numbers', one: 'Show number');
+    return '$_temp0';
+  }
+
+  @override
+  String abhaHideNumber(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Hide numbers', one: 'Hide number');
+    return '$_temp0';
+  }
+
+  @override
+  String abhaNumberSay(String number) {
+    return 'ABHA number $number';
+  }
+
+  @override
+  String abhaNumberEnds(String last) {
+    return 'ABHA number ending in $last';
+  }
+
+  @override
+  String abhaBornOn(String day) {
+    return 'Born $day';
+  }
+
+  @override
+  String abhaGender(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {'female': 'Female', 'male': 'Male', 'other': 'Other'});
+    return '$_temp0';
+  }
+
+  @override
+  String abhaChecked(String how) {
+    String _temp0 = intl.Intl.selectLogic(how, {
+      'aadhaar': 'Checked with Aadhaar',
+      'drivingLicence': 'Checked with licence',
+      'pan': 'Checked with PAN',
+      'none': 'Identity not checked',
+      'other': 'Identity checked',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaDetails => 'Details';
+
+  @override
+  String get abhaCreated => 'Created';
+
+  @override
+  String get abhaCreatedWith => 'Created with';
+
+  @override
+  String abhaProof(String how) {
+    String _temp0 = intl.Intl.selectLogic(how, {
+      'aadhaar': 'Aadhaar',
+      'mobile': 'Mobile number',
+      'drivingLicence': 'Driving licence',
+      'pan': 'PAN card',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaBrighten => 'Brighten the screen';
+
+  @override
+  String get abhaDim => 'Brightness as before';
+
+  @override
+  String get abhaDownload => 'Download the card';
+
+  @override
+  String get abhaCardUse => 'Counters scan it to register you or link records';
+
+  @override
+  String get abhaCreate => 'Create ABHA';
+
+  @override
+  String get abhaLink => 'Link ABHA';
+
+  @override
+  String abhaStep(int at, int all) {
+    return 'Step $at of $all';
+  }
+
+  @override
+  String get abhaHow => 'How should we check it is you?';
+
+  @override
+  String get abhaIsFree => 'Your ABHA is free.';
+
+  @override
+  String abhaWaySay(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'aadhaar': 'Aadhaar, a code goes to its mobile',
+      'mobile': 'Mobile number, a code goes to it',
+      'drivingLicence': 'Driving licence, a code goes to its mobile',
+      'pan': 'PAN card, a code goes to its mobile',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaHaveOne => 'I already have an ABHA';
+
+  @override
+  String abhaAsk(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'aadhaar': 'Enter your Aadhaar number',
+      'mobile': 'Enter your mobile number',
+      'drivingLicence': 'Enter your licence number',
+      'pan': 'Enter your PAN',
+      'other': 'Link the ABHA you have',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String abhaAskWhy(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'mobile': 'We send a code to it. Your identity is not checked.',
+      'abhaNumber': 'We send a code to its registered mobile.',
+      'abhaAddress': 'We send a code to its registered mobile.',
+      'other': 'We send a code to its linked mobile.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String abhaFieldName(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'aadhaar': 'Aadhaar number, 12 digits',
+      'mobile': 'Mobile number',
+      'drivingLicence': 'Licence number',
+      'pan': 'PAN',
+      'abhaNumber': 'ABHA number, 14 digits',
+      'other': 'ABHA address',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String abhaIdWrong(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'aadhaar': 'Aadhaar has 12 digits.',
+      'mobile': 'Enter the full mobile number, 10 digits.',
+      'drivingLicence': 'Enter the full number, like KA01 2019 0000000.',
+      'pan': 'A PAN looks like ABCDE1234F.',
+      'abhaNumber': 'An ABHA number has 14 digits.',
+      'other': 'An ABHA address looks like name@abdm.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaLinkBy => 'Link with';
+
+  @override
+  String get abhaNumber => 'Number';
+
+  @override
+  String get abhaAddress => 'Address';
+
+  @override
+  String get abhaAgree => 'I consent to ABDM verification';
+
+  @override
+  String abhaAgreeNote(String goal) {
+    String _temp0 = intl.Intl.selectLogic(goal, {
+      'link': 'The National Health Authority may verify my identity to link my ABHA',
+      'mobile': 'The National Health Authority may verify my identity to change my mobile',
+      'other': 'The National Health Authority may verify my identity to create my ABHA',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaTickFirst => 'Tick the consent first';
+
+  @override
+  String get abhaSendCode => 'Send code';
+
+  @override
+  String get abhaSending => 'Sending the code';
+
+  @override
+  String get abhaNotFound => 'ABDM does not know this one';
+
+  @override
+  String get abhaNoMobile => 'No mobile is linked to it. Try another way';
+
+  @override
+  String get abhaLinkedAlready => 'Your ABHA is linked already';
+
+  @override
+  String get abhaCheckOver => 'This check is over. Start again';
+
+  @override
+  String get abhaNotSignedIn => 'You are not signed in until the code is right';
+
+  @override
+  String get abhaNothingLinked => 'Nothing is linked until the code is right';
+
+  @override
+  String get abhaChooseAddress => 'Choose your ABHA address';
+
+  @override
+  String get abhaChooseAddressWhy => 'Like an email address for your records.';
+
+  @override
+  String get abhaAddressField => 'ABHA address, the part before @abdm';
+
+  @override
+  String get abhaAddressOffers => 'Suggestions';
+
+  @override
+  String get abhaAddressFree => 'Available';
+
+  @override
+  String get abhaAddressLooking => 'Checking if it is free';
+
+  @override
+  String get abhaAddressUnknown => 'We could not check if it is free';
+
+  @override
+  String get abhaAddressTaken => 'Someone has this one. Try another.';
+
+  @override
+  String get abhaAddressShort => 'Use at least 3 letters or numbers.';
+
+  @override
+  String get abhaAddressWrong => 'Use only letters, numbers and dots';
+
+  @override
+  String get abhaSaving => 'Saving';
+
+  @override
+  String get abhaIsLinked => 'ABHA linked';
+
+  @override
+  String get abhaIsCreated => 'ABHA created';
+
+  @override
+  String get abhaFoundYours => 'You had one already. This is it.';
+
+  @override
+  String get abhaNowLinks => 'New records can now link to it.';
+
+  @override
+  String get abhaConfirmDetails => 'Confirm your details';
+
+  @override
+  String get abhaSeeCard => 'View ABHA card';
+
+  @override
+  String get abhaGoToHub => 'Go to ABHA';
+
+  @override
+  String get abhaMore => 'More';
+
+  @override
+  String get abhaMobile => 'Mobile';
+
+  @override
+  String abhaMobileSay(String number) {
+    return 'Mobile $number, change it';
+  }
+
+  @override
+  String abhaMobileEnds(String last) {
+    return 'Mobile ending in $last, change it';
+  }
+
+  @override
+  String get abhaLinkNew => 'Link new records';
+
+  @override
+  String get abhaLinkNewSub => 'Sharing needs consent';
+
+  @override
+  String get abhaLinkNewSay => 'Link new records automatically, from linked hospitals and labs only';
+
+  @override
+  String get abhaLinkNewWhy =>
+      'New records link by themselves from linked hospitals and labs only. Sharing one still needs your consent.';
+
+  @override
+  String get abhaBorn => 'Born';
+
+  @override
+  String get abhaGenderName => 'Gender';
+
+  @override
+  String get abhaState => 'State';
+
+  @override
+  String get abhaChangeMobile => 'Change your mobile';
+
+  @override
+  String get abhaChangeMobileWhy => 'A code goes to the new number.';
+
+  @override
+  String get abhaNewMobile => 'New mobile number';
+
+  @override
+  String get abhaMobileChanged => 'Mobile changed';
+
+  @override
+  String get abhaSwitchAddress => 'Switch ABHA address';
+
+  @override
+  String get abhaSwitch => 'Switch';
+
+  @override
+  String get abhaSwitched => 'ABHA address switched';
+
+  @override
+  String get abhaLeave => 'Unlink or delete';
+
+  @override
+  String get abhaLeaveTitle => 'Unlink or delete ABHA';
+
+  @override
+  String get abhaUnlinkHere => 'Unlink from this app';
+
+  @override
+  String get abhaUnlinkHereSub => 'You keep your ABHA';
+
+  @override
+  String get abhaDeactivate => 'Deactivate ABHA';
+
+  @override
+  String get abhaDeactivateSub => 'Hidden for a time. On the ABDM site';
+
+  @override
+  String get abhaDelete => 'Delete ABHA';
+
+  @override
+  String get abhaDeleteSub => 'Permanent. On the ABDM site';
+
+  @override
+  String get abhaKeep => 'Keep it as it is';
+
+  @override
+  String get abhaUnlinkSure => 'Unlink your ABHA from this app?';
+
+  @override
+  String get abhaUnlinkKeep => 'You keep your ABHA';
+
+  @override
+  String get abhaUnlinkStops => 'No new records come in';
+
+  @override
+  String get abhaUnlinkGoesOn => 'Consents you gave go on';
+
+  @override
+  String get abhaUnlink => 'Unlink';
+
+  @override
+  String get abhaUnlinked => 'ABHA unlinked';
+
+  @override
+  String abhaStateName(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'AN': 'Andaman and Nicobar Islands',
+      'AP': 'Andhra Pradesh',
+      'AR': 'Arunachal Pradesh',
+      'AS': 'Assam',
+      'BR': 'Bihar',
+      'CH': 'Chandigarh',
+      'CG': 'Chhattisgarh',
+      'DH': 'Dadra, Nagar Haveli, Daman and Diu',
+      'DL': 'Delhi',
+      'GA': 'Goa',
+      'GJ': 'Gujarat',
+      'HR': 'Haryana',
+      'HP': 'Himachal Pradesh',
+      'JK': 'Jammu and Kashmir',
+      'JH': 'Jharkhand',
+      'KA': 'Karnataka',
+      'KL': 'Kerala',
+      'LA': 'Ladakh',
+      'LD': 'Lakshadweep',
+      'MP': 'Madhya Pradesh',
+      'MH': 'Maharashtra',
+      'MN': 'Manipur',
+      'ML': 'Meghalaya',
+      'MZ': 'Mizoram',
+      'NL': 'Nagaland',
+      'OD': 'Odisha',
+      'PY': 'Puducherry',
+      'PB': 'Punjab',
+      'RJ': 'Rajasthan',
+      'SK': 'Sikkim',
+      'TN': 'Tamil Nadu',
+      'TS': 'Telangana',
+      'TR': 'Tripura',
+      'UP': 'Uttar Pradesh',
+      'UK': 'Uttarakhand',
+      'WB': 'West Bengal',
+      'CT': 'Chhattisgarh',
+      'OR': 'Odisha',
+      'TG': 'Telangana',
+      'UT': 'Uttarakhand',
+      'other': '$code',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get doctorsTitle => 'Find a doctor';
 
   @override
