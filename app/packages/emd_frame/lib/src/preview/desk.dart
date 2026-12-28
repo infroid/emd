@@ -33,6 +33,8 @@ class Desk extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               child: FittedBox(
                 child: Relief(
+                  up: true,
+                  e: 12,
                   shape: const ReliefShape.round(56),
                   child: Padding(
                     padding: const EdgeInsets.all(12),

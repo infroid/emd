@@ -62,23 +62,20 @@ class _PanelState extends ConsumerState<Panel> {
           onChanged: (sos) => set(() => switches.sos = sos),
         ),
         const EmdSection('Screens'),
-        EmdSlab(
-          children: [
-            for (final s in widget.screens)
-              EmdRow(
-                s.name!,
-                onPressed: () => widget.router.goNamed(
-                  s.name!,
-                  pathParameters: {for (final n in s.inPath) n: s.sample[n]!},
-                  queryParameters: {
-                    for (final e in s.sample.entries)
-                      if (!s.inPath.contains(e.key)) e.key: e.value,
-                  },
-                ),
-              ),
-          ],
-        ),
+        EmdSlab(children: [for (final s in widget.screens) EmdRow(s.name!, onPressed: () => _open(s))]),
       ],
+    );
+  }
+
+  void _open(EmdScreen s) {
+    if (!s.open && ref.read(sessionProvider) == null) ref.read(sessionProvider.notifier).open('preview');
+    widget.router.goNamed(
+      s.name!,
+      pathParameters: {for (final n in s.inPath) n: s.sample[n]!},
+      queryParameters: {
+        for (final e in s.sample.entries)
+          if (!s.inPath.contains(e.key)) e.key: e.value,
+      },
     );
   }
 
