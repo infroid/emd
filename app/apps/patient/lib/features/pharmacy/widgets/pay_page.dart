@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/money_now.dart';
 import '../../../shared/pay_ways.dart';
 import '../checkout_controller.dart';
 import 'pay_facts.dart';
@@ -33,18 +34,29 @@ class PayView extends ConsumerWidget {
   final Basket basket;
   final Widget rows;
 
-  /// Asks for another way to pay.
-  final VoidCallback onWay;
+  /// Another way to pay, when the last one failed.
+  final ValueChanged<PaymentMethod> onWay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, share = basket.offer.prescriptionShare, note = _note(context);
+    final w = context.words, share = basket.offer.prescriptionShare, note = _refused(context), money = _money(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (note != null) ...[note, const Gap.slab()],
-        PayAmount(basket),
-        if (now case NotPaid(:final order)) Words.small(w.payNumber(order.number), center: true),
+        money ?? PayAmount(basket),
+        if (now is NotPaid) ...[
+          const Gap.slab(),
+          PayWayKeys(
+            [
+              for (final way in basket.ways)
+                if (way != PaymentMethod.cash) way,
+            ],
+            chosen: basket.way,
+            onChanged: onWay,
+          ),
+        ],
+        if (now case NotPaid(:final order)) ...[const Gap(), Words.small(w.payNumber(order.number), center: true)],
         const Gap.slab(),
         rows,
         const Gap(),
@@ -56,19 +68,39 @@ class PayView extends ConsumerWidget {
     );
   }
 
-  /// Only what is certain. Whether anything was charged is said by the server or not at all.
-  Widget? _note(BuildContext context) {
-    final w = context.words, frame = FrameWords.of(context);
-    return switch (now) {
-      Choosing(:final refused?) => _bad(w.pharmacyNotOrdered, w.pharmacyRefused(refused)),
-      NotPaid(:final refused?) => _bad(w.payNotDone, w.pharmacyRefused(refused)),
-      NotPaid(:final order) => PayFailed(why: order.payment.failure, onOther: onWay),
-      Unsure(why: Offline()) => _bad(frame.offlineTitle, w.pharmacyOfflineWhy, icon: EmdIcons.cloudSlash),
-      Unsure() => _bad(w.pharmacyNoAnswer, w.pharmacyNoAnswerWhy, tone: Tone.warn),
-      _ => null,
+  /// The server said no to the order itself.
+  Widget? _refused(BuildContext context) {
+    final w = context.words;
+    final (title, code) = switch (now) {
+      Choosing(:final refused?) => (w.pharmacyNotOrdered, refused),
+      NotPaid(:final refused?) => (w.payNotDone, refused),
+      _ => (null, null),
     };
+    return title == null ? null : EmdNote(w.pharmacyRefused(code!), title: title, tone: Tone.bad, alert: true);
   }
 
-  Widget _bad(String title, String words, {Tone tone = Tone.bad, EmdIcon? icon}) =>
-      EmdNote(words, title: title, tone: tone, icon: icon, alert: true);
+  /// After a try that did not work: where the money is. Only what is certain, so not when the server gave no reason.
+  Widget? _money(BuildContext context) {
+    final w = context.words;
+    final (at, why, about) = switch (now) {
+      NotPaid(refused: null, :final order) when order.payment.failure != null => (
+        MoneyAt.you,
+        order.payment.failure == OrderPaymentFailure.timedOut ? w.payTimedOut : w.payDeclined,
+        order.id,
+      ),
+      Unsure(why: Offline()) => (MoneyAt.notSent, w.pharmacyOfflineWhy, ''),
+      Unsure() => (MoneyAt.unknown, w.pharmacyNoAnswerWhy, ''),
+      _ => (null, null, ''),
+    };
+    if (at == null) return null;
+    return MoneyNow(
+      at,
+      title: at == MoneyAt.unknown ? w.pharmacyNoAnswer : null,
+      to: basket.offer.pharmacy.name,
+      paise: basket.bill.totalPaise,
+      way: basket.way,
+      about: about,
+      why: [why!],
+    );
+  }
 }

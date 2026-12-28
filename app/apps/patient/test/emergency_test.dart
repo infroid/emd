@@ -71,18 +71,22 @@ void main() {
     await phone.end();
   });
 
-  testWidgets('offline nothing is sent, and trying again is the same alarm', (tester) async {
+  testWidgets('offline nothing is sent, and once back it goes out by itself as the same alarm', (tester) async {
     final phone = await _onSos(tester);
     phone.server.switches.offline = true;
     await phone.hold();
     expect(find.text('Request not sent'), findsOneWidget);
     expect(find.textContaining('You are offline. Nobody is on the way.'), findsOneWidget);
     final key = phone.memory.read(sosProvider)!.key;
-    phone.server.switches.offline = false;
-    await phone.wait(const Duration(seconds: 8));
-    expect(find.textContaining('You are back online.'), findsOneWidget);
+    expect(find.text('Keeps trying'), findsOneWidget);
     await phone.press('Try again');
-    expect(find.text('Sending your request'), findsOneWidget);
+    expect(find.text('Request not sent'), findsOneWidget);
+    phone.server.switches
+      ..offline = false
+      ..sos = 'waiting';
+    await phone.wait(const Duration(seconds: 8));
+    await phone.pass(const Duration(seconds: 3));
+    expect(find.text('No answer yet'), findsOneWidget);
     expect(find.textContaining('Nobody is on the way'), findsNothing, reason: 'the old result is gone');
     expect((phone.alarms, phone.memory.read(sosProvider)!.key), (1, key));
   });

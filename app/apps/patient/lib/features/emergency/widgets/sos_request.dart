@@ -88,9 +88,15 @@ class _SosRequestState extends ConsumerState<SosRequest> {
     );
   }
 
+  /// The person asked for help and may not be able to press again, so it goes out by itself. It is the same alarm: the key stays.
+  void _sendWhenBack(int tries) => ref.listen(onlineProvider(tries), (_, online) {
+    if (online.value ?? false) unawaited(ref.read(sosProvider.notifier).tryAgain());
+  });
+
   List<Widget> _parts(BuildContext context, SosNow now) {
     final phase = now.phase, id = now.request?.id;
     if (id != null && (phase == SosPhase.waiting || phase == SosPhase.answered)) ref.watch(followMeProvider(id));
+    if (phase == SosPhase.offline) _sendWhenBack(now.run.tries);
     return [
       if (now.offline) EmdStateLine.offline(context.words.emergencyMayBeOld),
       SosMoment(now),

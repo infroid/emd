@@ -2373,18 +2373,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get emergencyBackOnline => 'आप फिर ऑनलाइन हैं।';
-
-  @override
-  String emergencyTryOrCall(String where) {
-    String _temp0 = intl.Intl.selectLogic(where, {
-      'known': 'अभी फिर कोशिश करें या 112 पर कॉल करें।',
-      'other': 'अभी फिर कोशिश करें, या 112 पर कॉल करके बताएँ कि आप कहाँ हैं।',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String get emergencyTheirEstimate => 'यह उनका अंदाज़ा है, लाइव नहीं। कोई निकला है, यह पक्का नहीं।';
 
   @override
@@ -3165,6 +3153,9 @@ class AppWordsHi extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String get emergencyKeepsTrying => 'कोशिश जारी है';
 
   @override
   String get familyTitle => 'परिवार और साझा रिकॉर्ड';
@@ -8812,14 +8803,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String trackMessage(String name) {
-    return '$name को संदेश भेजें';
-  }
-
-  @override
-  String get trackFindDoctor => 'डॉक्टर खोजें';
-
-  @override
   String trackLast(String kind, int n) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'days': 'पिछले $n दिन',
@@ -9225,18 +9208,12 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get trackWrong => 'गलत माप हटाने के लिए उसे दबाएँ';
+  String get trackWrong => 'गलत माप ठीक करने के लिए उसे दबाएँ';
 
   @override
   String trackRemoveAsk(String value) {
     return '$value हटाएँ?';
   }
-
-  @override
-  String get trackRemove => 'हटाएँ';
-
-  @override
-  String get trackRemoved => 'माप हटा दी गई';
 
   @override
   String get trackYourGoal => 'आपका लक्ष्य';
@@ -9533,35 +9510,13 @@ class AppWordsHi extends AppWords {
   String get visitsStopPaying => 'यह भुगतान रद्द करें';
 
   @override
-  String get visitsNotCharged => 'पैसा नहीं कटा। अभी कुछ बुक नहीं हुआ।';
+  String get visitsStopped => 'आपने भुगतान रद्द किया।';
 
   @override
-  String visitsWasCharged(String amount, String date) {
-    return '$amount कटे, पर बुकिंग नहीं हुई। पैसे $date तक वापस आएँगे।';
-  }
-
-  @override
-  String visitsWasChargedOpen(String amount) {
-    return '$amount कटे, पर बुकिंग नहीं हुई। पैसे आपको वापस मिलेंगे।';
-  }
-
-  @override
-  String get visitsStopped => 'आपने भुगतान रद्द किया';
-
-  @override
-  String get visitsNoneArrived => 'कोई भुगतान नहीं पहुँचा';
-
-  @override
-  String get visitsWasI => 'क्या पैसा कटा?';
-
-  @override
-  String get visitsNoCharge => 'इस ऑर्डर का पैसा नहीं कटा';
+  String get visitsNoneArrived => 'कोई भुगतान नहीं पहुँचा।';
 
   @override
   String get visitsGetHelp => 'मदद लें';
-
-  @override
-  String get visitsKept => 'आप ऑफ़लाइन हैं। आपका समय और चुनाव रखा है।';
 
   @override
   String get visitsHoldOver => 'यह समय अब आपके लिए नहीं रखा है';
@@ -10023,6 +9978,22 @@ class AppWordsHi extends AppWords {
 
   @override
   String get visitsCallAgain => 'फिर कोशिश करें';
+
+  @override
+  String visitsKeptUntil(String time) {
+    return 'आपका समय $time तक रखा है।';
+  }
+
+  @override
+  String get visitsNothingBooked => 'कुछ बुक नहीं हुआ।';
+
+  @override
+  String visitsBackBy(String date) {
+    return '$date तक। कुछ बुक नहीं हुआ।';
+  }
+
+  @override
+  String get visitsNotDone => 'भुगतान पूरा नहीं हुआ।';
 
   @override
   String medicineUnit(String unit, num n) {
@@ -10787,13 +10758,10 @@ class AppWordsHi extends AppWords {
   String get payNotDone => 'भुगतान पूरा नहीं हुआ';
 
   @override
-  String get payTimedOut => 'समय पर मंज़ूरी नहीं मिली, इसलिए पैसा नहीं कटा।';
+  String get payTimedOut => 'समय पर मंज़ूरी नहीं मिली।';
 
   @override
-  String get payDeclined => 'आपके बैंक ने मना किया। पैसा नहीं कटा।';
-
-  @override
-  String get payAnotherWay => 'दूसरे तरीके से दें';
+  String get payDeclined => 'आपके बैंक ने मना किया।';
 
   @override
   String switchFor(String person) {
@@ -11421,4 +11389,92 @@ class AppWordsHi extends AppWords {
 
   @override
   String get worksOfflineCall => '112 पर कॉल करें';
+
+  @override
+  String get moneyYou => 'आप';
+
+  @override
+  String get moneyNotCharged => 'पैसा नहीं कटा';
+
+  @override
+  String get moneyNotSent => 'कुछ नहीं भेजा गया';
+
+  @override
+  String moneyGoingBack(String amount) {
+    return '$amount वापस आ रहे हैं';
+  }
+
+  @override
+  String get moneyUnknown => 'भुगतान हुआ या नहीं, अभी पता नहीं';
+
+  @override
+  String get moneyCheckFirst => 'दोबारा देने से पहले देख लें।';
+
+  @override
+  String get moneyBankShows => 'बैंक ने पैसा काटा';
+
+  @override
+  String get moneyHelp => 'मदद लें';
+
+  @override
+  String moneyBankTook(String amount) {
+    return 'अगर बैंक ने $amount काटे';
+  }
+
+  @override
+  String get moneyComesBack => 'पैसे अपने आप वापस आते हैं।';
+
+  @override
+  String get moneyBackBy => 'कब तक';
+
+  @override
+  String get moneyAfter => 'उसके बाद, बैंक की ओर से';
+
+  @override
+  String moneyPerDay(String amount) {
+    return 'रोज़ $amount';
+  }
+
+  @override
+  String get moneyAskBank => 'अपने बैंक से पूछें';
+
+  @override
+  String get moneyRule => 'UPI और कार्ड के लिए रिज़र्व बैंक का नियम';
+
+  @override
+  String get moneyRuleNone => 'कितना समय लगेगा, यह बैंक तय करता है।';
+
+  @override
+  String get moneyAskAgain => 'भुगतान फिर देखें';
+
+  @override
+  String logMessage(String name) {
+    return '$name को संदेश भेजें';
+  }
+
+  @override
+  String get logFindDoctor => 'डॉक्टर खोजें';
+
+  @override
+  String get logRemove => 'हटाएँ';
+
+  @override
+  String get logUndo => 'वापस लें';
+
+  @override
+  String logRemoved(String name) {
+    return '$name हटाया गया';
+  }
+
+  @override
+  String get logIsRight => 'क्या यह सही है?';
+
+  @override
+  String get logYesSave => 'हाँ, सेव करें';
+
+  @override
+  String get logChangeIt => 'बदलें';
+
+  @override
+  String get logAgain => 'फिर से मापें';
 }

@@ -28,13 +28,20 @@ class PayForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (PayTrouble.shows(order, step)) ...[PayTrouble(order, step), const Gap()],
-        Center(child: EmdAvatar(initialsOf(who), pic: pictureOf(who), size: 88)),
-        const Gap.s(),
-        Words.title(who, center: true),
-        for (final line in _when(context)) Words(line, tone: Tone.muted, center: true),
-        const Gap.s(),
-        EmdBig(context.say.money(order.price.totalPaise), center: true),
+        if (PayTrouble.shows(order, step))
+          PayTrouble(order, step)
+        else ...[
+          if (step case Ready(:final problem?)) ...[
+            EmdNote(w.visitsWhyNot(problem), title: w.payNotDone, tone: Tone.bad, alert: true),
+            const Gap(),
+          ],
+          Center(child: EmdAvatar(initialsOf(who), pic: pictureOf(who), size: 88)),
+          const Gap.s(),
+          Words.title(who, center: true),
+          for (final line in _when(context)) Words(line, tone: Tone.muted, center: true),
+          const Gap.s(),
+          EmdBig(context.say.money(order.price.totalPaise), center: true),
+        ],
         const Gap(),
         PayWayKeys(order.methods, chosen: way, onChanged: onWay),
         const Gap(),

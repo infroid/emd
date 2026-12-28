@@ -37,8 +37,6 @@
   "emergencyPhaseSub": "{phase, select, sending{अभी कुछ पक्का नहीं।} waiting{कोई मदद पक्की नहीं।} answered{कोई निकला है, यह पक्का नहीं।} notSent{कोई नहीं आ रहा।} offline{आप ऑफ़लाइन हैं। कोई नहीं आ रहा।} unsure{पता नहीं कि यह गया या नहीं।} other{यह पुराने अनुरोधों में मिलेगा।}}",
   "emergencyDoNotWait": "{where, select, known{रुकें नहीं, 112 पर कॉल करें।} other{रुकें नहीं, 112 पर कॉल करें और बताएँ कि आप कहाँ हैं।}}",
   "emergencyJustCall": "{where, select, known{112 पर कॉल करें।} other{112 पर कॉल करें और बताएँ कि आप कहाँ हैं।}}",
-  "emergencyBackOnline": "आप फिर ऑनलाइन हैं।",
-  "emergencyTryOrCall": "{where, select, known{अभी फिर कोशिश करें या 112 पर कॉल करें।} other{अभी फिर कोशिश करें, या 112 पर कॉल करके बताएँ कि आप कहाँ हैं।}}",
   "emergencyTheirEstimate": "यह उनका अंदाज़ा है, लाइव नहीं। कोई निकला है, यह पक्का नहीं।",
   "emergencyTheyLackIt": "उनके पास आपकी लोकेशन नहीं है। 112 पर कॉल करें और बताएँ कि आप कहाँ हैं।",
   "emergencyWaiting": "इंतज़ार",
@@ -224,5 +222,6 @@
   "emergencyReportIssue": "समस्या बताएँ",
   "emergencyUntil": "{time} तक",
   "emergencyEvent": "{event, select, started{SOS शुरू हुआ} triedAgain{फिर कोशिश की} delivered{सेवा तक पहुँचा} deliveryFailed{नहीं पहुँचा} answered{{name} ने जवाब दिया} crewNamed{टीम बताई गई, {name}} contactsTold{संपर्कों को बताया गया} abhaAccessGranted{ABHA आपातकालीन पहुँच, {name}} crewArrived{टीम पहुँची, {name}} admitted{भर्ती, {name}} discharged{छुट्टी मिली} closedByService{सेवा ने बंद किया} cancelled{आपने यहाँ रद्द किया} sharingStarted{शेयर करना शुरू} sharingStopped{शेयर करना रुका} sharingExpired{शेयर का समय पूरा हुआ} testStarted{टेस्ट शुरू हुआ} testFinished{कुछ नहीं भेजा गया} other{{name}}}",
-  "emergencyStep": "{event, select, answered{सेवा ने जवाब दिया} crewNamed{टीम बताई गई} abhaAccessGranted{रिकॉर्ड खुले} crewArrived{टीम पहुँची} admitted{भर्ती} other{}}"
+  "emergencyStep": "{event, select, answered{सेवा ने जवाब दिया} crewNamed{टीम बताई गई} abhaAccessGranted{रिकॉर्ड खुले} crewArrived{टीम पहुँची} admitted{भर्ती} other{}}",
+  "emergencyKeepsTrying": "कोशिश जारी है"
 }

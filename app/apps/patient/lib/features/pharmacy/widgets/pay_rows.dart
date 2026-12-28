@@ -11,16 +11,27 @@ import 'order_words.dart';
 
 /// Where, when, what and how it is paid. A row without its question can not be changed any more.
 class PayRows extends StatelessWidget {
-  const PayRows(this.basket, {super.key, this.onAddress, this.onSlot, this.onWay, required this.onEdit});
+  const PayRows(
+    this.basket, {
+    super.key,
+    this.onAddress,
+    this.onSlot,
+    this.onWay,
+    this.way = true,
+    required this.onEdit,
+  });
   final Basket basket;
   final VoidCallback? onAddress, onSlot, onWay;
+
+  /// Off while the ways to pay stand above, side by side.
+  final bool way;
 
   /// Null once the order was sent.
   final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, way = basket.way, slot = basket.slot;
+    final w = context.words, chosen = basket.way, slot = basket.slot;
     return EmdSlab(
       children: [
         if (basket.pickup)
@@ -35,12 +46,13 @@ class PayRows extends StatelessWidget {
           say: '${w.pharmacyMedicines(basket.quote.lines.length)}: ${_names()}',
           onPressed: () => _items(context),
         ),
-        EmdRow(
-          context.payWay(way),
-          obj: way.obj,
-          say: onWay == null ? null : w.pharmacySayPayWay('${context.payWay(way)}, ${context.payWayHow(way)}'),
-          onPressed: onWay,
-        ),
+        if (way)
+          EmdRow(
+            context.payWay(chosen),
+            obj: chosen.obj,
+            say: onWay == null ? null : w.pharmacySayPayWay('${context.payWay(chosen)}, ${context.payWayHow(chosen)}'),
+            onPressed: onWay,
+          ),
       ],
     );
   }

@@ -101,15 +101,6 @@
       }
     }
   },
-  "trackMessage": "Message {name}",
-  "@trackMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "trackFindDoctor": "Find a doctor",
   "trackLast": "{kind, select, days{Last {n} days} nights{Last {n} nights} other{Last {n} readings}}",
   "@trackLast": {
     "placeholders": {
@@ -471,7 +462,7 @@
       }
     }
   },
-  "trackWrong": "Press a wrong one to remove it",
+  "trackWrong": "Press a wrong one to correct it",
   "trackRemoveAsk": "Remove {value}?",
   "@trackRemoveAsk": {
     "placeholders": {
@@ -480,8 +471,6 @@
       }
     }
   },
-  "trackRemove": "Remove",
-  "trackRemoved": "Reading removed",
   "trackYourGoal": "Your goal",
   "trackSetGoal": "Set a goal",
   "trackChangeGoal": "Change your goal",

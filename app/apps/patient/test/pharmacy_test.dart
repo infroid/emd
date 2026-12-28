@@ -75,10 +75,10 @@ void main() {
     final before = _orders(phone).length;
     phone.server.switches.offline = true;
     await phone.press(RegExp(r'^Pay ₹'));
-    expect(find.text('You are offline'), findsOneWidget);
+    expect(find.text('Nothing was sent'), findsOneWidget);
     expect(find.textContaining('charged'), findsNothing);
     phone.server.switches.offline = false;
-    await phone.press(RegExp('^Try again'));
+    await phone.press(RegExp('^Try again, '));
     expect(find.text('Open your UPI app'), findsOneWidget);
     expect(_orders(phone).length, before + 1);
   });
@@ -89,7 +89,8 @@ void main() {
     await phone.press(RegExp(r'^Pay ₹'));
     expect(find.text('Open your UPI app'), findsOneWidget);
     await _later(phone, const Duration(seconds: 5));
-    expect(find.textContaining('nothing was charged'), findsOneWidget, reason: 'the server says so');
+    expect(find.text('Nothing was charged'), findsOneWidget, reason: 'the server says so');
+    expect(find.bySemanticsLabel(RegExp('^Card')), findsOneWidget, reason: 'another way is one tap');
     await phone.press(RegExp('^Try again'));
     await _later(phone, const Duration(seconds: 3));
     expect(phone.page, 'orderDone');
