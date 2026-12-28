@@ -58,13 +58,13 @@ void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app,
 }
 
 /// Draws every screen as a PNG, to look at: `flutter test test/pictures_test.dart --dart-define=OUT=/some/folder`, also with `WIDTH=320`,
-/// `LETTERS=200`, `SIDE=light`, `EDGES=true`, or how things stand: `STATE=empty`, `clinic` (new, with a prescription of today),
+/// `LETTERS=200`, `SIDE=light`, `EDGES=true`, `HINDI=true`, or how things stand: `STATE=empty`, `clinic` (new, with a prescription of today),
 /// `offline` or `failing`.
 void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app) {
   const out = String.fromEnvironment('OUT'), width = int.fromEnvironment('WIDTH', defaultValue: 390);
   const letters = int.fromEnvironment('LETTERS', defaultValue: 100) / 100;
   const side = String.fromEnvironment('SIDE'), state = String.fromEnvironment('STATE');
-  const edges = bool.fromEnvironment('EDGES');
+  const edges = bool.fromEnvironment('EDGES'), hindi = bool.fromEnvironment('HINDI');
   if (out.isEmpty) return;
   setUpAll(loadLetters);
   for (final screen in _chosen(screens)) {
@@ -86,6 +86,10 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
             ..failing = state == 'failing',
         );
         if (edges) phone.memory.read(phoneSettingsProvider.notifier).setClearEdges(true);
+        if (hindi) {
+          phone.memory.read(languageProvider.notifier).set('hi');
+          await phone.wait();
+        }
         await loadPictures(tester);
         await tester.pump(const Duration(seconds: 1));
         await savePicture(tester, '$out/${dark ? 'dark' : 'light'}/${screen.name}.png');

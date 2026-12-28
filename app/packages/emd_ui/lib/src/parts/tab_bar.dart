@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
+import '../layout/whole_words.dart';
 import '../material/pressable.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
@@ -153,14 +154,14 @@ class _TabFace extends StatelessWidget {
             ],
           ),
         ),
-        Text(
-          item.label,
-          maxLines: 1,
-          softWrap: false,
-          overflow: TextOverflow.fade,
-          // the bar has one height: its words grow a little with the setting of the phone, not all the way
-          textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),
-          style: EmdType.tab.copyWith(color: ink, fontWeight: open ? FontWeight.w700 : null),
+        WholeWords(
+          child: Text(
+            item.label,
+            maxLines: 1,
+            // the bar has one height: its words grow a little with the setting of the phone, not all the way
+            textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.2),
+            style: EmdType.tab.copyWith(color: ink, fontWeight: open ? FontWeight.w700 : null),
+          ),
         ),
       ],
     );
