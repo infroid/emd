@@ -126,16 +126,16 @@ function App() {
       {!bare && (
         <div className="stage-controls">
           <button className="stage-btn" aria-pressed={!/^(dx|px)/.test(top.key)} onClick={() => nav.reset('home')}><I name="person-heart" /> Patient</button>
-          <button className="stage-btn" aria-pressed={/^(dx|px(?!Book))/.test(top.key)} onClick={() => nav.reset('dxToday')}><i className="bi bi-clipboard2-pulse" /> Clinic</button>
-          <button className="stage-btn" aria-pressed={top.key === 'pxBook'} onClick={() => nav.reset('pxBook')}><i className="bi bi-globe2" /> Booking page</button>
+          <button className="stage-btn" aria-pressed={/^(dx|px(?!Book))/.test(top.key)} onClick={() => nav.reset('dxToday')}><I name="clipboard2-pulse" /> Clinic</button>
+          <button className="stage-btn" aria-pressed={top.key === 'pxBook'} onClick={() => nav.reset('pxBook')}><I name="globe2" /> Booking page</button>
           <span className="stage-gap" />
           <button className="stage-btn" aria-pressed={simOff} onClick={() => { const n = !simOff; setSimOff(n); window.NetSim && window.NetSim.set(n); }}>
-            <i className={`bi bi-${simOff ? 'wifi-off' : 'wifi'}`} /> {simOff ? 'Offline (on)' : 'Simulate offline'}
+            <I name={simOff ? 'wifi-off' : 'wifi'} /> {simOff ? 'Offline (on)' : 'Simulate offline'}
           </button>
           <button className="stage-btn" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
-            <i className={`bi bi-${theme === 'light' ? 'moon-stars' : 'sun'}`} /> {theme === 'light' ? 'Dark' : 'Light'}
+            <I name={theme === 'light' ? 'moon-stars' : 'sun'} /> {theme === 'light' ? 'Dark' : 'Light'}
           </button>
-          <button className="stage-btn" onClick={() => location.assign(location.pathname)}><i className="bi bi-arrow-counterclockwise" /> Restart</button>
+          <button className="stage-btn" onClick={() => location.assign(location.pathname)}><I name="arrow-counterclockwise" /> Restart</button>
         </div>
       )}
 
@@ -146,7 +146,7 @@ function App() {
               {!bare && (
                 <div className={`statusbar ${cfg.dark ? 'on-colour' : ''}`} aria-hidden="true">
                   <span>1:05</span>
-                  <span className="icons"><i className="bi bi-reception-4" /><i className={`bi bi-${simOff ? 'wifi-off' : 'wifi'}`} /><i className="bi bi-battery-full" /></span>
+                  <span className="icons"><I name="reception-4" /><I name={simOff ? 'wifi-off' : 'wifi'} /><I name="battery-full" /></span>
                 </div>
               )}
               <div className="viewport" ref={view}>

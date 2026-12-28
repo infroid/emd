@@ -50,7 +50,7 @@ from; the live site lives entirely in `site/`.
 ## Tech
 
 Zero-dependency static site: plain **HTML + CSS + vanilla JS**, with nothing loaded from
-other hosts. Five icons from [Bootstrap Icons](https://icons.getbootstrap.com/) are inline;
+other hosts. Six icons are inline, the same drawings as in the app (`mockup/neu/art/line.py`);
 the font, Plus Jakarta Sans, is in `site/assets/fonts/` with its licence.
 
 ## Run locally

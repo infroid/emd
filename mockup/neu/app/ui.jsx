@@ -5,21 +5,9 @@ const { useState, useRef, useEffect, useLayoutEffect, useCallback } = React;
 const Relief = window.Relief;
 
 // ── Icons ─────────────────────────────────────────────────────
-// One thin line family. Bootstrap Icons has no line version of these, so they are drawn here to match.
-const LINE = {
-  pill: <g transform="rotate(-45 12 12)"><rect x="2.8" y="7.8" width="18.4" height="8.4" rx="4.2" /><path d="M12 7.8v8.4" /></g>,
-  stethoscope: <><path d="M4 3.5h2M14 3.5h2M5 3.5V9a5 5 0 0 0 10 0V3.5M10 14v2a5 5 0 0 0 10 0v-1.5" /><circle cx="20" cy="12.3" r="2.1" /></>,
-  tooth: <path d="M12 6c-1.5-1.2-3-1.8-4.4-1.8C5 4.2 3.6 6.2 3.8 8.8c.2 3 1.5 4 1.9 6.6.3 2 .5 4.6 1.9 4.6 1.6 0 1.5-5 4.4-5s2.8 5 4.4 5c1.4 0 1.6-2.6 1.9-4.6.4-2.6 1.7-3.6 1.9-6.6.2-2.6-1.2-4.6-3.8-4.6C15 4.2 13.5 4.8 12 6z" />,
-  body: <><circle cx="12" cy="4.6" r="2.1" /><path d="M5 9.4c2 .8 4.4 1.2 7 1.2s5-.4 7-1.2M12 10.6V15l-2.6 6M12 15l2.6 6" /></>,
-  syringe: <path d="m17.5 3 3.5 3.5M19.2 4.8 16 8M13 5l6 6M14.5 6.5l-9 9V18.5h3l9-9M5.5 18.5 3 21M10.5 10.5l1.8 1.8M8 13l1.8 1.8" />,
-  scooter: <><circle cx="6" cy="17.5" r="2.5" /><circle cx="18.5" cy="17.5" r="2.5" /><path d="M13.5 5h2.7l2 9.5M8.5 17.5h6l1.8-6M3 11.5h6v2.5" /></>,
-  ambulance: <><path d="M2.5 7h11v10h-1.7M5 17H2.5M13.5 10h4l3.7 3.7V17h-1.7M15.5 17h-1.7M6 7V4.8h3.2V7" /><circle cx="7" cy="17.2" r="1.9" /><circle cx="17.6" cy="17.2" r="1.9" /></>,
-  upi: <path d="M9.5 3.5 6 20.5l10.5-8.2zM14 6.5l3.8 5.6-7.5 8" />,
-};
-LINE.capsule = LINE['capsule-pill'] = LINE.pill;
+// Our own line family, two layers in one font (art/line.py draws it, assets/icons/icons.css names it).
 function I({ name, style, className = '', ...rest }) {
-  if (LINE[name]) return <span className={`ic ${className}`} style={style} aria-hidden="true" {...rest}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{LINE[name]}</svg></span>;
-  return <i className={`ic bi bi-${name} ${className}`} style={style} aria-hidden="true" {...rest} />;
+  return <i className={`ic i-${name} ${className}`} style={style} aria-hidden="true" {...rest} />;
 }
 // one of our own 3D objects (rendered from mockup/neu/art). It takes the place of words, it is never there only to decorate
 function Obj({ name, size = 40, style }) {

@@ -35,7 +35,7 @@ function measure({ SIZES, SENTENCE }) {
       if (own(e, '--dent') > .5 && !e.closest('.av, .leaf, .tick, .skel') && !e.parentElement.closest('.seg, .switch, .stepper, .days, .dial')) pressed.add(e.closest('.fields, .two') || part);
     }
     if (e.matches('.slab') && e.parentElement.closest('.slab')) notes.add('a slab inside a slab');
-    for (const c of e.classList) if (!known.has(c) && !/^(bi|bi-.*|screen|live|on|active)$/.test(c)) notes.add(`unknown class .${c}`);
+    for (const c of e.classList) if (!known.has(c) && !/^(screen|live|on|active)$/.test(c)) notes.add(`unknown class .${c}`);
     const css = (e.getAttribute('style') || '').split(';').map(x => x.split(':')[0].trim()).filter(k => k && !/^(--.*|width|height|left|right|top|animation.*|transform.*|stroke.*)$/.test(k));
     if (css.length && !(e.matches('.ic') && css.every(k => /^(font-size|color)$/.test(k)))) notes.add(`own style on .${e.className || e.tagName}: ${css.join(' ')}`);
   }

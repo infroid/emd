@@ -1,7 +1,8 @@
-"""Sixteen busts that stand in for photos. Faceless, one frame for all, told apart by hair, skin, glasses, beard and clothes."""
+"""Sixteen busts that stand in for photos. Faceless, one frame for all, told apart by hair, skin, glasses and beard.
+Their clothes are white and the violets of the app."""
 from kit import *
 
-VIEW = (-22, 13)
+VIEW = (0, 5)
 HEAD = 0.40  # height of the middle of the head
 FRAME = (0.02, 0.23, 1.44)  # middle (right, up) and side of the picture; the shoulders run out of it
 SIDES = (-1, 1)
@@ -53,7 +54,7 @@ def _tone(deep):
 
 
 def _grey():
-    return _mix("stone", "slate", 0.3)
+    return _mix("stone", "ink", 0.18)
 
 
 def _prism(outline, y0, y1, k0=1.0, k1=1.0):
@@ -112,10 +113,10 @@ def _on(x, y, out=0.03, w=1.0):
 
 def _coat(top, w=1.0, scope="violet"):
     """White coat, open on a coloured top, with a stethoscope."""
-    _torso("porcelain", w)
+    _torso("white", w)
     _layer([(-0.20, 0.1), (0.20, 0.1), (0.17, -1.0), (-0.09, -1.0)], top, 0.015, w)
     for s in SIDES:
-        _layer([(s * x, z) for x, z in ((0.10, 0.1), (0.27, 0.1), (0.38, -0.20), (0.28, -0.25), (0.33, -0.32), (0.14, -0.85), (0.03, -0.85), (0.14, -0.2))], "porcelain", 0.085, w)
+        _layer([(s * x, z) for x, z in ((0.10, 0.1), (0.27, 0.1), (0.38, -0.20), (0.28, -0.25), (0.33, -0.32), (0.14, -0.85), (0.03, -0.85), (0.14, -0.2))], "white", 0.085, w)
     o = 0.10
     tube([(0, 0.17, 0.05), (-0.20, 0.06, 0.05), _on(-0.32, -0.17, o, w), _on(-0.30, -0.33, o, w), _on(-0.27, -0.42, o, w), _on(-0.25, -0.48, o, w)], 0.034, scope)
     tube([(0, 0.17, 0.05), (0.20, 0.06, 0.05), _on(0.32, -0.17, o, w), _on(0.30, -0.33, o, w)], 0.034, scope)
@@ -223,20 +224,20 @@ def amita():
 
 @face
 def meera():
-    _coat("mint", 0.94)
+    _coat("violet_soft", 0.94)
     _head(_tone(0.45), _hair(_parted(12)), _hair([((-0.02, 0.10, 0.44), 0.165, (1.12, 1, 0.85))]), _glasses())
 
 
 @face
 def rina():
-    _coat("honey", 0.94)
+    _coat("violet_pale", 0.94)
     bob = [b for s in SIDES for b in _run([_at(s * 72, 30), _at(s * 84, 0, 1.06), (s * 0.36, 0.0, -0.20), (s * 0.31, -0.06, -0.36)], [0.10, 0.11, 0.125, 0.10])]
     _head("skin", _hair(_fringe(0.085), bob, [((0, 0.17, -0.14), 0.30, (1.05, 0.9, 0.9))]))
 
 
 @face
 def kavya():
-    _coat("rose_soft", 0.94)
+    _coat("violet", 0.94)
     plait = [(-0.30, 0.10, -0.16), (-0.37, -0.15, -0.32), (-0.35, -0.38, -0.50), (-0.31, -0.50, -0.72), (-0.29, -0.54, -0.95)]
     links = [ball(0.078, (x + d * 0.048, y, z), "ink", (0.85, 0.95, 1.35), (0, -d * 40, 0)) for (x, y, z), _ in _run(plait, 0, 0.11) for d in SIDES]
     _head(_tone(0.65), _hair(_parted(-6), [((-0.12, 0.18, -0.10), 0.24)]))
@@ -245,7 +246,7 @@ def kavya():
 
 @face
 def marcus():
-    _coat("mint_soft", 1.04, "violet_deep")
+    _coat("violet_pale", 1.04)
     _head(_tone(0.15), _hair(CAP, _run([_at(48, 46, 0.94), _at(15, 56, 0.95), _at(-25, 52, 0.96), _at(-62, 34, 0.96)], [0.07, 0.10, 0.10, 0.07])), _glasses())
 
 
@@ -257,7 +258,7 @@ def vikram():
 
 @face
 def karthik():
-    _coat("honey", 1.04)
+    _coat("violet_soft", 1.04)
     _head("skin_deep", _hair(CAP, _run([_at(-62, 32, 0.97), _at(-30, 46), _at(10, 52, 1.02), _at(40, 46, 0.98)], [0.07, 0.12, 0.12, 0.08])), _beard())
 
 
@@ -280,7 +281,7 @@ def aarav():
 
 @face
 def aanya():
-    _torso("honey", 0.92)
+    _torso("violet_soft", 0.92)
     skin = _tone(0.3)
     _neckline(skin, 0.24, 0.92)
     wave = [b for s in SIDES for b in _run([_at(s * 80, 0, 1.04), (s * 0.41, 0.02, -0.16), (s * 0.36, -0.04, -0.32), (s * 0.44, -0.10, -0.47), (s * 0.36, -0.20, -0.64)], [0.10, 0.13, 0.12, 0.13, 0.08])]
@@ -289,11 +290,11 @@ def aanya():
 
 @face
 def raj():
-    _torso("mint", 1.03)
+    _torso("violet_pale", 1.03)
     skin = _tone(0.5)
     _neckline(skin, 0.20, 1.03, 0.13)
     for s in SIDES:
-        _layer([(s * x, z) for x, z in ((0.06, 0.1), (0.24, 0.1), (0.26, -0.08), (0.13, -0.22), (0.03, -0.20))], "mint", 0.08, 1.03)
+        _layer([(s * x, z) for x, z in ((0.06, 0.1), (0.24, 0.1), (0.26, -0.08), (0.13, -0.22), (0.03, -0.20))], "violet_pale", 0.08, 1.03)
     top = _run([_at(56, 44, 0.95), _at(20, 58, 0.97), _at(-24, 56, 0.98), _at(-60, 38, 0.97)], [0.06, 0.09, 0.095, 0.07])
     _head(skin, _hair(CAP, top, colour=_grey()), _glasses())
 
@@ -303,32 +304,32 @@ def asha():
     _torso("violet_pale", 0.94)
     skin = _tone(0.35)
     _neckline(skin, 0.20, 0.94)
-    _sari("rose_soft", "rose_pale", 0.94)
+    _sari("violet", "violet_soft", 0.94)
     _head(skin, _hair(_parted(), colour=_grey()), _hair([((-0.16, 0.28, 0.30), 0.18, (1, 1, 0.92))], colour=_grey()))
 
 
 @face
 def ira():
-    _torso("honey", 0.74)
+    _torso("violet_soft", 0.74)
     for s in SIDES:
-        _layer([(s * x, z) for x, z in ((0.0, 0.1), (0.2, 0.1), (0.27, -0.08), (0.17, -0.19), (0.02, -0.12))], "porcelain", 0.07, 0.74)
-    buns = [f for s in SIDES for f in (_hair([((s * 0.265, 0.05, 0.385), 0.115)]), lambda s=s: torus(0.085, 0.032, (s * 0.215, 0.05, 0.325), "rose_soft", (0, s * 36, 0)))]
+        _layer([(s * x, z) for x, z in ((0.0, 0.1), (0.2, 0.1), (0.27, -0.08), (0.17, -0.19), (0.02, -0.12))], "white", 0.07, 0.74)
+    buns = [f for s in SIDES for f in (_hair([((s * 0.265, 0.05, 0.385), 0.115)]), lambda s=s: torus(0.085, 0.032, (s * 0.215, 0.05, 0.325), "violet", (0, s * 36, 0)))]
     _head(_tone(0.2), _hair(_fringe(0.065, 40)), *buns, scale=1.1)
 
 
 @face
 def sunita():
-    _torso("honey_soft", 0.97)
+    _torso("white", 0.97)
     skin = _tone(0.75)
     _neckline(skin, 0.20, 0.97)
-    _sari("mint", "mint_soft", 0.97)
+    _sari("violet_soft", "violet", 0.97)
     _head(skin, _hair(_parted()), _hair([((-0.26, 0.34, -0.20), 0.18)]))
 
 
 @face
 def rohan():
-    _torso("honey_soft", 1.04)
-    _collar("honey_soft")
+    _torso("white", 1.04)
+    _collar("stone")
     brush = [b for a, h in ((-56, 0.0), (-30, 0.02), (0, 0.04), (30, 0.03), (56, 0.0)) for b in _run([_at(a, 42, 0.95), _at(a, 58, 1.03 + h), _at(a * 1.6, 76, 1.05 + h)], [0.055, 0.08, 0.10])]
     _head("skin", _hair([((0, 0.06, 0.08), 0.335, (1.0, 0.97, 0.92))], brush, smooth=3), _beard(_mix("skin", "ink", 0.35), 1.035, 8))
 
@@ -343,13 +344,13 @@ def _helmet():
     visor.data.materials[0] = mat("ink", "gloss")
     group([visor], (0, 0, 0.02), (-8, 0, 0))
     for s in SIDES:
-        cyl(0.07, 0.08, (s * 0.455, 0.0, 0.12), "honey", (0, 90, 0), 0.03)
+        cyl(0.07, 0.08, (s * 0.455, 0.0, 0.12), "white", (0, 90, 0), 0.03)
     tube([(-0.31, -0.10, -0.20), (-0.23, -0.20, -0.31), (0, -0.28, -0.365), (0.23, -0.20, -0.31), (0.31, -0.10, -0.20)], 0.028, "ink")
 
 
 @face
 def rider():
     _torso("violet", 1.06)
-    _layer([(-0.9, -0.36), (0, -0.47), (0.9, -0.36), (0.9, -0.24), (0, -0.35), (-0.9, -0.24)], "honey", 0.03, 1.06)
+    _layer([(-0.9, -0.36), (0, -0.47), (0.9, -0.36), (0.9, -0.24), (0, -0.35), (-0.9, -0.24)], "white", 0.03, 1.06)
     lathe([(0.14, -0.10), (0.27, -0.10), (0.25, 0.04), (0.20, 0.06), (0.14, 0.0)], (0, 0.01, 0), "violet_deep", scale=(1, 0.92, 1), smooth_profile=True)
     _head(_tone(0.6), _helmet)
