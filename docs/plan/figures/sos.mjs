@@ -204,13 +204,13 @@ ${Object.entries(shared).map(([n, f]) => `const ${n} = ${f.toString()};`).join("
 const part = {}; svg.querySelectorAll("[data-part]").forEach((e) => { part[e.dataset.part] = e; });
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const READY = "ready \\u00b7 hold for 3 seconds", GONE = "released, nothing sent", SENT = "sent, waiting for a reply";
-let t = 0, sent = false, held = false, want = null, said = READY, saidFor = 0, since = 0, resetting = 0;
+let t = 0, sent = false, held = false, want = null, said = READY, saidFor = 0, since = 0, count = 0, resetting = 0; // count: how long this hold has lasted. t: where the plunger is
 let bolt = 0, boltRate = 0, arm = C.cocked, armRate = 0, flagZ = 0, flagRate = 0, shake = 0, shakeAt = 0, struck = false;
 let frame = 0, last = 0, clock = 0, touring = !still.matches, visible = false, drawn = {};
 const put = (name, key, make) => { if (drawn[name] !== key) { drawn[name] = key; part[name].innerHTML = make(); } };
 const round = (v, by) => Math.round(v * by) / by;
 function draw() {
-  const s = t / 3, cap = round(C.capUp - C.travel * s, 20), turn = round(t * C.step, 400), dx = -round(bolt, 20), a = round(arm, 300), z = round(flagZ, 10);
+  const n = held ? Math.min(3, count) : t, s = t / 3, cap = round(C.capUp - C.travel * s, 20), turn = round(t * C.step, 400), dx = -round(bolt, 20), a = round(arm, 300), z = round(flagZ, 10);
   part.cap.setAttribute("transform", translateAlong(P, [0, 0, cap]));
   put("stem", cap, () => stem(cap)); put("rod", cap, () => damperRod(cap)); put("rack", cap, () => rack(s)); put("wheel", turn, () => wheel(turn));
   put("bolt1", dx, () => bolt1(dx)); put("bolt2", dx, () => bolt2(dx)); put("bolt3", dx, () => bolt3(dx));
@@ -220,9 +220,9 @@ function draw() {
   put("hammer", a, () => hammer(a));
   if (drawn.z !== z) { drawn.z = z; const c = mastSpring(12 + z); part["spring-back"].innerHTML = c[0]; part["spring-front"].innerHTML = c[1]; part["mast-low"].innerHTML = mastLow(12 + z); part["mast-up"].innerHTML = mastUp(19 + z); const m = translateAlong(P, [0, 0, z]); part.carriage.setAttribute("transform", m); part.flag.setAttribute("transform", m); }
   const w = shake * Math.sin(shakeAt * 62); part.bell.setAttribute("transform", translateAlong(P, [w * 0.3, -w, 0]));
-  const say = sent ? SENT : held || want !== null || (touring && t > 0 && holding()) ? "hold " + t.toFixed(1) + " of 3.0 s" : said;
+  const say = sent ? SENT : held || want !== null || (touring && t > 0 && holding()) ? "hold " + n.toFixed(1) + " of 3.0 s" : said;
   if (readout.textContent !== say) readout.textContent = say;
-  stage.setAttribute("aria-valuenow", sent ? 3 : Math.floor(t + 0.001)); stage.setAttribute("aria-valuetext", sent ? SENT : t > 0.05 ? "held " + Math.floor(t + 0.001) + " of 3 seconds" : said);
+  stage.setAttribute("aria-valuenow", sent ? 3 : Math.floor(n + 0.001)); stage.setAttribute("aria-valuetext", sent ? SENT : n > 0.05 ? "held " + Math.floor(n + 0.001) + " of 3 seconds" : said);
 }
 // the tour: a short hold that is let go, then a full one
 const holding = () => (clock > 0.9 && clock < 2.5) || (clock > 5.4 && clock < 8.8);
@@ -231,19 +231,22 @@ function tick(now) {
   if (touring) { clock += dt; if (clock > 13.4) { clock = 0; resetting = 1; } }
   const down = touring ? holding() : held;
   if (resetting) { sent = false; struck = false; said = READY; }
-  const goal = want !== null ? want : down ? 3 : 0;
+  count = !down ? 0 : touring ? count + dt : Math.max(0, (now - since) / 1000);
+  const goal = want !== null ? want : Math.min(3, count);
   if (!sent) {
-    if (resetting) { bolt = still.matches ? 0 : bolt * Math.exp(-dt / 0.09); boltRate = 0; t = still.matches ? 0 : Math.max(0, t - (t * 7 + 1.2) * dt); if (bolt < 0.15) { bolt = 0; if (flagZ < 0.6 && t === 0) resetting = 0; } }
-    if (!resetting) {
-      if (goal > t) { t = Math.min(goal, t + dt); saidFor = 0; }
-      else if (goal < t) { if (t > 0.15 && goal === 0 && said !== GONE && saidFor === 0) { said = GONE; saidFor = 2.6; } t = still.matches ? goal : Math.max(goal, t - (t * 7 + 1.2) * dt); }
-    }
+    // the plunger springs back until it meets the count, then follows it, so a new hold is timed from its own press
+    if (t > goal) { if (t > 0.15 && goal === 0 && !down && !resetting && said !== GONE && saidFor === 0) { said = GONE; saidFor = 2.6; } t = still.matches ? goal : Math.max(goal, t - (t * 7 + 1.2) * dt); }
+    else if (t < goal) { t = down ? goal : Math.min(goal, t + dt); saidFor = 0; }
     if (saidFor > 0 && t === 0) { saidFor -= dt; if (saidFor <= 0) { saidFor = 0; said = READY; } }
     if (t >= 3 && !resetting) sent = true;
   }
   // the bolt rides the rim, clicks into notch 1 and 2, and drops into notch 3
   if (sent) { boltRate += ((C.out - bolt) * 900 - boltRate * 38) * dt; bolt = still.matches ? C.out : Math.min(C.out, bolt + boltRate * dt); }
-  else if (!resetting) { const near = Math.min(Math.abs(t - 1), Math.abs(t - 2)); bolt = Math.max(0, 3 * (1 - near / 0.11)); boltRate = 0; }
+  else {
+    const rim = Math.max(0, 3 * (1 - Math.min(Math.abs(t - 1), Math.abs(t - 2)) / 0.11)); boltRate = 0;
+    bolt = resetting && !still.matches ? rim + (bolt - rim) * Math.exp(-dt / 0.09) : rim;
+    if (resetting && Math.abs(bolt - rim) < 0.15 && flagZ < 0.6) resetting = 0;
+  }
   const free = sent && bolt > 7;
   if (still.matches) { arm = free ? C.strike + 0.1 : C.cocked; flagZ = free ? C.rise : 0; }
   else {
@@ -256,13 +259,13 @@ function tick(now) {
     shakeAt += dt; shake *= Math.exp(-dt / 0.55); if (shake < 0.02) shake = 0;
   }
   draw();
-  const calm = !touring && !resetting && saidFor === 0 && t === (sent ? 3 : goal) && !shake && Math.abs(armRate) < 0.02 && Math.abs(flagRate) < 0.05 && (!sent || bolt === C.out);
+  const calm = !touring && !resetting && (sent || !down) && saidFor === 0 && t === (sent ? 3 : goal) && !shake && Math.abs(armRate) < 0.02 && Math.abs(flagRate) < 0.05 && (!sent || bolt === C.out);
   frame = visible && !calm ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
 const mine = () => { touring = false; run(); };
-const press = () => { if (held) return; if (sent || t > 0) resetting = 1; // every hold starts from zero
-  said = READY; saidFor = 0; want = null; held = true; mine(); };
+const press = () => { if (held) return; if (sent) resetting = 1;
+  said = READY; saidFor = 0; want = null; held = true; count = 0; since = performance.now(); mine(); }; // every hold starts from zero
 const release = () => { if (!held) return; held = false; mine(); };
 const step = (n) => { n = Math.min(3, Math.max(0, n)); if (sent && n < 3) resetting = 1; held = false; saidFor = 0; said = READY; want = n; mine(); };
 new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; if (!visible) held = false; run(); }, { rootMargin: "120px 0px" }).observe(stage);
