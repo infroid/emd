@@ -183,14 +183,14 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <dt>Who uses it</dt><dd>Billing clerk all day. Front desk for quick payments. Owner for prices, discounts and the day close. Doctor sees only their own share.</dd>
 <dt>Job to be done</dt><dd>Let the patient leave with a correct bill in under a minute, and let the owner go home knowing the cash, the bank and the bills agree.</dd>
 <dt>Tier needs</dt><dd>T1: one fee, one UPI link (India's instant bank payments), one receipt. T2: price list, GST (Goods and Services Tax) bill, dues, day close. T3: running bill for a stay, deposits, insurance desk. T4: group price list from <a href="chain.html">Chain console</a>, one report for all branches.</dd>
-<dt>Link to the patient app</dt><dd>Pay link, receipt, balance due and claim status show in the <a href="patient-app.html">patient app</a>. Without the app, the pay link and a secure link to the receipt come on WhatsApp.</dd>
+<dt>Link to the patient app</dt><dd>Pay link, receipt, balance due and claim status show in the <a href="patient-app.html">patient app</a>. Without the app, the QR code at the desk opens the same things on a web page.</dd>
 <dt>Depends on</dt><dd><a href="core.html">Core</a> (payments, files, roles), <a href="connections.html">Connections</a> (UPI gateway, claims exchange), <a href="record-consent.html">Record and consent</a> (claim papers), and the workspaces that create lines: <a href="front-desk.html">Front desk</a>, <a href="lab.html">Lab</a>, <a href="pharmacy.html">Pharmacy</a>, <a href="hospital.html">Hospital wards</a>.</dd>
 <dt>Hard rule</dt><dd>"Paid" is worked out from payments. No screen has a "mark as paid" button.</dd>
 </dl>
 
 <h2 id="scope"><span class="n">02</span>Scope by phase</h2>
 <div class="grid">
-<div class="card"><h3>Phase 1 · Solo clinic</h3><ul><li>Two fees per doctor: first visit and revisit</li><li>UPI link inside the booking message</li><li>Pay at clinic: QR on the helper's phone, or cash</li><li>Receipt PDF in the app, or by secure link on WhatsApp</li><li>Paid or due shown in the queue</li><li>Refund to the same UPI account, by credit note</li></ul></div>
+<div class="card"><h3>Phase 1 · Solo clinic</h3><ul><li>Two fees per doctor: first visit and revisit</li><li>UPI link in the app and on the booking page</li><li>Pay at clinic: QR on the helper's phone, or cash</li><li>Receipt PDF in the app, or on the web page behind the QR code</li><li>Paid or due shown in the queue</li><li>Refund to the same UPI account, by credit note</li></ul></div>
 <div class="card"><h3>Phase 2 · Clinic</h3><ul><li>Price list with tax per item, a public rate page, and a written estimate for extra charges</li><li>GST bill, lines from lab and pharmacy fill in by themselves</li><li>Packages (a check-up, 10 physio sessions)</li><li>Discounts with a limit and an approver</li><li>Split pay, part pay, dues</li><li>Day close, doctor share report, Tally export</li></ul></div>
 <div class="card"><h3>Phase 3 · Hospital</h3><ul><li>Running bill from bed, theatre, lab and medicines</li><li>Deposits, and a written estimate before admission</li><li>Insurance desk, also for TPAs (third-party administrators that handle claims for insurers)</li><li>Pre-authorisation, claim papers, denials</li><li>NHCX (National Health Claims Exchange), PM-JAY (government health cover) and company rates</li></ul></div>
 <div class="card"><h3>Not doing</h3><ul><li>Own payment gateway or wallet</li><li>Loans or "pay later"</li><li>Full accounts, balance sheet, tax filing. Tally does that</li><li>Payroll</li><li>Selling insurance or advising which policy to buy</li></ul></div>
@@ -200,10 +200,10 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <div class="who"><span data-w="patient">Patient</span><span data-w="staff">Staff</span><span data-w="doctor">Doctor</span><span data-w="system">System</span><span data-w="partner">Insurer or bank</span><span data-w="stop">Hard stop</span></div>
 <h3>Solo clinic: fee to receipt</h3>
 <ol class="flow">
-<li data-w="system"><small>Booked</small><b>Bill for ₹400 made</b>One line, UPI link in the WhatsApp message</li>
+<li data-w="system"><small>Booked</small><b>Bill for ₹400 made</b>One line, UPI button on the booking page</li>
 <li data-w="patient"><small>Pay</small><b>Taps and pays</b>Or pays by cash or QR at the clinic</li>
 <li data-w="partner"><small>Bank</small><b>Gateway confirms</b>Signed message, matched to the bill</li>
-<li data-w="system"><small>Receipt</small><b>Secure link sent</b>PDF behind it, with the doctor's registration number</li>
+<li data-w="system"><small>Receipt</small><b>Receipt ready</b>In the app or on the page, with the doctor's registration number</li>
 <li data-w="staff"><small>Queue</small><b>Shows Paid ₹400</b>Helper chases only the due ones</li>
 </ol>
 <h3>Clinic counter: visit, test and medicine on one bill</h3>
@@ -230,13 +230,13 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <li data-w="system"><small>Compare</small><b>Cash, UPI, card</b>Bills against drawer and bank</li>
 <li data-w="staff"><small>Explain</small><b>Each gap gets a reason</b>Or the missing bill is linked</li>
 <li data-w="stop"><small>Lock</small><b>Day closed</b>No edits after this, only a dated correction</li>
-<li data-w="system"><small>Books</small><b>Tally file ready</b>Owner gets one line on WhatsApp</li>
+<li data-w="system"><small>Books</small><b>Tally file ready</b>Owner gets one notice in the app</li>
 </ol>
 
 <h2 id="screens"><span class="n">04</span>Screens</h2>
 <p class="sub">Phone screens are from the app design. The three laptop screens are new, drawn for this plan with sample data.</p>
 <div class="shots">
-<figure><img src="img/app/waBook.webp" alt="WhatsApp booking with a button to pay 400 rupees by UPI"><figcaption><b>Phase 1, WhatsApp</b>Pay link inside the booking chat</figcaption></figure>
+<figure><img src="img/app/booking.webp" alt="Book a visit: doctor, day, slot"><figcaption><b>Phase 1, pay</b>One fee, one button</figcaption></figure>
 <figure><img src="img/app/dxToday-patient.webp" alt="A person in today&#x27;s queue: 11:15, here and waiting, walked in, fee due"><figcaption><b>Phase 1, clinic</b>Tap a name: paid or fee due</figcaption></figure>
 <figure><img src="img/app/payment-fees.webp" alt="Fees and refunds: doctor 600, platform 49, insurance minus 100, total 549 rupees, and the refund rules"><figcaption><b>Fees and refunds</b>Every charge, one tap above the pay button</figcaption></figure>
 <figure><img src="img/app/pharmacyCheckout.webp" alt="Medicine payment of 149 rupees with address, time, two medicines and UPI"><figcaption><b>Medicine payment</b>Total on top, the bill one tap below</figcaption></figure>
@@ -263,7 +263,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <div class="u-row" data-on><span class="u-av" data-t="amber"><i class="bi bi-cash"></i></span><div><b>₹415 cash</b><small>Given 500, return 85</small></div><span class="u-tag" data-t="amber">Now</span></div></div>
 <div class="u-tiles" style="--n:3"><span class="u-btn"><i class="bi bi-qr-code"></i>UPI</span><span class="u-btn" style="border-color:var(--accent);color:var(--accent-t)"><i class="bi bi-cash"></i>Cash</span><span class="u-btn"><i class="bi bi-credit-card"></i>Card</span></div>
 <span class="u-btn" data-p style="padding:11px"><i class="bi bi-check-lg"></i>Take ₹415 cash, send receipt</span>
-<div class="u-ln" data-wrap><span class="u-tag">Exempt 1,485</span><span class="u-tag">Taxed 314.29</span><span class="u-tag">GST 15.71</span><span class="u-sp"></span><span class="u-tag" data-t="green"><i class="bi bi-whatsapp"></i>Receipt on</span></div>
+<div class="u-ln" data-wrap><span class="u-tag">Exempt 1,485</span><span class="u-tag">Taxed 314.29</span><span class="u-tag">GST 15.71</span><span class="u-sp"></span><span class="u-tag" data-t="green"><i class="bi bi-receipt"></i>Receipt on</span></div>
 </div></div></div></div></div>
 <p class="ui-cap"><b>Cashier.</b> Lines arrive from the visit, lab and pharmacy. One number matters, what is still due. The discount is 10% of the four services: 165 of 1,650. Medicine prices include GST: 330 = 314.29 + 15.71.</p>
 <div class="ui"><div class="u-win">
@@ -299,7 +299,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 
 <h2 id="parts"><span class="n">05</span>Parts to build</h2>
 <div class="tbl"><table><thead><tr><th>Part</th><th>What it does</th><th>Where</th><th>Phase</th></tr></thead><tbody>
-<tr><th>Fee and pay link</th><td>One fee per doctor. Makes the bill at booking and puts the UPI link in the message</td><td>api: billing + connections</td><td>1</td></tr>
+<tr><th>Fee and pay link</th><td>One fee per doctor. Makes the bill at booking and shows the UPI button</td><td>api: billing + connections</td><td>1</td></tr>
 <tr><th>Receipt maker</th><td>PDF with clinic name, doctor's registration number, bill number, amount, how it was paid</td><td>api: billing</td><td>1</td></tr>
 <tr><th>Payment matcher</th><td>Takes the gateway's signed message, checks it, matches it to one bill. Repeats are ignored</td><td>api: core + billing</td><td>1</td></tr>
 <tr><th>Refund</th><td>Money goes back the way it came. Makes a credit note, never deletes the bill</td><td>api: billing</td><td>1</td></tr>
@@ -370,7 +370,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <li><code>POST /claims/{id}/papers</code></li>
 <li><code>POST /claims/{id}/submit</code> (409 if a paper is missing or consent is off)</li>
 <li><code>POST /claims/{id}/settlement</code></li></ul></div>
-<div class="card"><h4>Publishes</h4><p><code>invoice.issued</code> <code>invoice.paid</code> <code>claim.submitted</code> <code>claim.settled</code></p><h4>Listens to</h4><p><code>appointment.booked</code> (Phase 1: make the fee bill, walk-ins too. From Phase 2: ask for the fee ahead) <code>appointment.changed</code> (cancelled: refund the fee or drop the ask) <code>visit.started</code> (from Phase 2: always add the consult line, and link the booking payment) <code>lab.ordered</code> (only tests the clinic charges for) <code>order.dispensed</code> <code>patient.admitted</code> <code>patient.moved</code> (bed rate changes) <code>patient.discharged</code> (close the stay. The final bill and claim papers are made earlier, when Hospital wards sets the stay to "leaving" and calls <code>billing.final_bill(admission_id)</code>) <code>consent.withdrawn</code> (stop sending claim papers) <code>policy.changed</code> (group price list)</p><h4>Functions for other modules (inside the API)</h4><p><code>billing.add_line(source_type, source_id, item, qty)</code>, <code>billing.drop_line(source_type, source_id)</code>, <code>billing.final_bill(admission_id)</code>, <code>billing.sessions_left(patient_link_id)</code>, <code>billing.day_total(branch, day)</code>, <code>billing.payment_in(payment)</code>. Any module can send a line with its source_type and source_id, such as <code>lab_test</code>, <code>dispense_line</code>, <code>stock_move</code> or a bed day. Room days come from <code>hospital.stays()</code>, and a paid bill calls <code>hospital.clear()</code>. <a href="growth.html">Growth</a> may ask for sessions left, <a href="chain.html">Chain</a> for the closed total per branch and day. Core receives the gateway message and calls billing with one matched Payment. Billing recalculates the due amount and publishes <code>invoice.paid</code> only at zero.</p><h4>Outside services</h4><p>UPI and card gateway, WhatsApp, claims exchange, Tally file. All through <a href="connections.html">Connections</a>.</p></div>
+<div class="card"><h4>Publishes</h4><p><code>invoice.issued</code> <code>invoice.paid</code> <code>claim.submitted</code> <code>claim.settled</code></p><h4>Listens to</h4><p><code>appointment.booked</code> (Phase 1: make the fee bill, walk-ins too. From Phase 2: ask for the fee ahead) <code>appointment.changed</code> (cancelled: refund the fee or drop the ask) <code>visit.started</code> (from Phase 2: always add the consult line, and link the booking payment) <code>lab.ordered</code> (only tests the clinic charges for) <code>order.dispensed</code> <code>patient.admitted</code> <code>patient.moved</code> (bed rate changes) <code>patient.discharged</code> (close the stay. The final bill and claim papers are made earlier, when Hospital wards sets the stay to "leaving" and calls <code>billing.final_bill(admission_id)</code>) <code>consent.withdrawn</code> (stop sending claim papers) <code>policy.changed</code> (group price list)</p><h4>Functions for other modules (inside the API)</h4><p><code>billing.add_line(source_type, source_id, item, qty)</code>, <code>billing.drop_line(source_type, source_id)</code>, <code>billing.final_bill(admission_id)</code>, <code>billing.sessions_left(patient_link_id)</code>, <code>billing.day_total(branch, day)</code>, <code>billing.payment_in(payment)</code>. Any module can send a line with its source_type and source_id, such as <code>lab_test</code>, <code>dispense_line</code>, <code>stock_move</code> or a bed day. Room days come from <code>hospital.stays()</code>, and a paid bill calls <code>hospital.clear()</code>. <a href="growth.html">Growth</a> may ask for sessions left, <a href="chain.html">Chain</a> for the closed total per branch and day. Core receives the gateway message and calls billing with one matched Payment. Billing recalculates the due amount and publishes <code>invoice.paid</code> only at zero.</p><h4>Outside services</h4><p>UPI and card gateway, claims exchange, Tally file. All through <a href="connections.html">Connections</a>.</p></div>
 </div>
 
 <h2 id="roles"><span class="n">08</span>Who can do what</h2>
@@ -394,7 +394,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <dl class="kv">
 <dt>Purpose</dt><dd>Charging for care that was given. A claim is a second, separate purpose, because medical papers leave the clinic.</dd>
 <dt>Consent</dt><dd>No extra consent to make a bill. A claim needs the patient's yes, naming the insurer and the papers. If the patient withdraws, unsent papers stay unsent and the bill becomes self-pay.</dd>
-<dt>A bill can reveal an illness</dt><dd>WhatsApp's own policy limits health information <a class="lb" data-k="verified" href="sources.html#wa-health-data-policy">verified</a>, so WhatsApp and SMS carry only the clinic name, the amount and a link. The pay page shows the same two things. Receipts and bills with line names sit behind a secure link: 24 hours, one use, code on first open. No file goes into the chat. Staff can mark a line sensitive, and it then shows as a code.</dd>
+<dt>A bill can reveal an illness</dt><dd>A notice carries only the clinic name and "receipt ready". The pay page shows the clinic name and the amount. Receipts and bills with line names open after sign-in. Staff can mark a line sensitive, and it then shows as a code.</dd>
 <dt>Abortion care</dt><dd>Visits under the MTP Act (Medical Termination of Pregnancy), and any other visit marked sensitive, are hidden from front desk lists, messages, family view and branch reports. The bill shows a code. <a class="lb" data-k="assumed" href="sources.html#mtp-confidential">assumed</a> <span class="lb" data-k="lawyer">lawyer</span></dd>
 <dt>Card and bank data</dt><dd>EMD never stores card numbers or UPI PINs. The gateway holds them. We keep its reference number and the last 4 digits.</dd>
 <dt>EMD's role</dt><dd>Likely processor for the clinic's bills, likely fiduciary for payments made inside the patient app. <a class="lb" data-k="assumed" href="sources.html#emd-two-roles">assumed</a> <span class="lb" data-k="lawyer">lawyer</span></dd>

@@ -233,7 +233,7 @@ const svg = k.figureSvg({
   ],
 });
 
-const NAMES = ["WhatsApp", "UPI", "ABDM", "claims", "lab", "MFC"];
+const NAMES = ["push", "UPI", "ABDM", "claims", "lab", "MFC"];
 const live = `
 const P = ${JSON.stringify(P)};
 const k = { iso, extrude, solidSvg, lineSvg, dotsSvg, cylinder, ring, ringSeam, sideArc, onTop, pathOf };
@@ -327,9 +327,9 @@ draw();
 `;
 
 export default {
-  fig: "Fig 1", title: "Turret adapter", hint: "Hover or tap: pick. Click: cut the line", readout: "WhatsApp · plugging in",
+  fig: "Fig 1", title: "Turret adapter", hint: "Hover or tap: pick. Click: cut the line", readout: "push · plugging in",
   keys: [{ mark: "lit", label: "Plug head in use: the adapter for one service" }, { mark: "raised", label: "Three bus bars, three rings: the one interface our apps see" }, { mark: "flat", label: "Spool on top: jobs waiting to be retried" }],
-  caption: "The turret rolls along a toothed rack, one sixth of a turn per outlet, so the right head always meets the right outlet: WhatsApp, UPI, ABDM, claims, lab, MFC. The bus side never changes. When an outlet goes dead, each waiting job winds one turn onto the spool, and the head lets go only after the spool has emptied.",
-  stage: `role="slider" aria-label="Turret adapter: arrow keys pick an outside service, space cuts or restores its outlet" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="WhatsApp, plugging in"`,
+  caption: "The turret rolls along a toothed rack, one sixth of a turn per outlet, so the right head always meets the right outlet: push, UPI, ABDM, claims, lab, MFC. The bus side never changes. When an outlet goes dead, each waiting job winds one turn onto the spool, and the head lets go only after the spool has emptied.",
+  stage: `role="slider" aria-label="Turret adapter: arrow keys pick an outside service, space cuts or restores its outlet" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="push, plugging in"`,
   svg, live,
 };

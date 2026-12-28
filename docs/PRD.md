@@ -39,7 +39,7 @@ All people, clinics, readings and studies in the pictures are made up.
 | Person | Wants | Lives in |
 |---|---|---|
 | **Aarav**, 35, diabetes and asthma, has a watch | One place for everything, and to know what matters today | Patient app |
-| **Sunita Deshmukh**, 52, diabetes and BP, uses WhatsApp all day | To know if dizziness is serious, without a trip | WhatsApp, later the app |
+| **Sunita Deshmukh**, 52, diabetes and BP, chats on the phone all day | To know if dizziness is serious, without a trip | The web page behind the QR code, later the app |
 | **Priya**, looks after a child and a parent | One place for the family's papers and medicines | Patient app, family |
 | **Dr. Meera Nair**, solo doctor, 25 patients a day | To finish the prescription fast, and to know who got worse | Clinic app |
 | **Ramesh**, clinic helper | One list for bookings and walk-ins | Clinic app |
@@ -65,7 +65,7 @@ flowchart LR
   E -->|"targets and medicines"| A
 ```
 
-- Each loop is useful alone. A patient without an EMD doctor still tracks. A patient without the app still gets the check-in on WhatsApp.
+- Each loop is useful alone. A patient without an EMD doctor still tracks. A patient without the app scans one QR code at the clinic and answers the check-in on a web page.
 - Together they are hard to copy: the doctor sets the target, the phone watches it.
 
 ---
@@ -196,7 +196,7 @@ flowchart LR
   A[Answer above zero] --> B["Calm screen at once:<br/>Tele-MANAS 14416, one tap<br/>112 if in danger now"]
   A --> C[Top of the doctor's list,<br/>alert in 1 minute]
   C --> D{Seen?}
-  D -->|"no: SMS at 2 min,<br/>then at 5 min 🟡 ⚕"| E[Clinic's second contact]
+  D -->|"no: rings again at 2 min,<br/>then at 5 min 🟡 ⚕"| E[Clinic's second contact]
   D -->|yes| F[Doctor calls]
 ```
 
@@ -250,7 +250,7 @@ flowchart LR
 | RM-06 | "Test on this phone", with steps for phone brands that stop reminders | 1 | Tested on 6 cheap Android phones |
 | RM-07 | Three days without an answer: ask "Stop this one?" | 1 | Nothing is switched off without a tap |
 | RM-08 | A missed dose says "Not marked". Never "take it now" or "skip it" ⚕ | 1 | No other text exists for a missed dose |
-| RM-09 | Links on WhatsApp add medicine times to the phone's calendar, for people without the app. The entry says "Medicine time", never a name | 1 | One tap adds. The series ends with the course, and the page shows how to delete it earlier |
+| RM-09 | The visit page adds medicine times, the day 3 check-in and the next visit to the phone's calendar, for people without the app. The entry says "Medicine time" or "Check-in", never a medicine or an illness | 1 | One tap adds. The series ends with the course, and the page shows how to delete it earlier |
 
 ---
 
@@ -298,10 +298,10 @@ A patient can connect their own AI assistant through MCP, the standard plug for 
 
 ## 10. The clinic loop
 
-The first thing we sell. It was the whole of the earlier PRD and is unchanged in substance.
+The first thing we sell. **A patient reaches EMD in two ways only: the app or the website.** No WhatsApp, no SMS ([decisions 26 and 27](decisions.md)).
 
 <table><tr>
-<td><img src="plan/img/app/waBook.webp" width="190" alt="Booking a slot on WhatsApp"><br><b>1 · Book</b><br>Buttons in WhatsApp</td>
+<td><img src="plan/img/app/booking.webp" width="190" alt="Book a visit: doctor, day, slot"><br><b>1 · Book</b><br>App or web page</td>
 <td><img src="plan/img/app/dxToday.webp" width="190" alt="The doctor's queue for today"><br><b>2 · Queue</b><br>Who is next, who needs me</td>
 <td><img src="plan/img/app/dxPatientTrack.webp" width="190" alt="The doctor's view of what the patient tracked"><br><b>3 · Look</b><br>What changed since last time</td>
 <td><img src="plan/img/app/dxConsult.webp" width="190" alt="Doctor dictating"><br><b>4 · Speak</b><br>One short voice note</td>
@@ -314,8 +314,12 @@ The first thing we sell. It was the whole of the earlier PRD and is unchanged in
 
 ```mermaid
 flowchart TD
-  S[Day 3 after signing] --> Q["WhatsApp: Dr. Nair is checking on you<br/>+ secure link"]
-  Q --> R{Answer?}
+  S[Doctor signs] --> H{Has the app?}
+  H -- yes --> Q["Day 3 app notice:<br/>Dr. Nair is checking on you"]
+  H -- no --> G{Scans the QR code<br/>at the clinic?}
+  G -- yes --> P["Web page: prescription,<br/>get the app, or add<br/>day 3 to the calendar"]
+  G -- no --> L[Helper's call list]
+  Q & P & L --> R{Answer?}
   R -- no --> N[One nudge after 24 h] --> NR["Shown as no reply,<br/>never as fine"]
   R -- yes --> T[Translate] --> F{Red-flag word<br/>or worse?}
   F -- yes --> U[Top of the list, alert to the doctor<br/>patient sees the 112 line]
@@ -323,21 +327,23 @@ flowchart TD
   U & V --> W[Doctor decides: call, advice, visit]
 ```
 
-**Three things that differ from the first draft:** WhatsApp carries a link and never a prescription or an illness; the link asks for a code before it shows anything; the doctor's laptop view comes with the first version, because Flutter gives it to us 🟡.
+**Three things that differ from the first draft:** patients use the app or the website, never WhatsApp; the QR code asks for the year of birth before it shows anything; the doctor's laptop view comes with the first version, because Flutter gives it to us 🟡.
+
+**The price of no WhatsApp:** a patient who neither installs the app nor scans the code hears nothing from EMD. Only the clinic can call. So we count scans from day one. Target 70% 🟡. If it is under 50% after 4 weeks, we look at the decision again.
 
 ### Set-up and front desk
 
 | ID | Requirement | Phase | Accepted when |
 |---|---|---|---|
-| FR-01 | Doctor signs up with a mobile code, name, registration number, council, clinic, fee, hours | 1 | Empty queue in 10 minutes |
+| FR-01 | Doctor signs up with Google, Apple, a passkey or an email code, then name, registration number, council, clinic, fee, hours | 1 | Empty queue in 10 minutes |
 | FR-02 | Registration checked by a person against the register. Number on every prescription | 1 | No check, no signing |
-| FR-03 | Booking link and QR code for the door and WhatsApp | 1 | Link opens the booking chat |
+| FR-03 | Booking link and QR code for the door | 1 | Opens the booking page, nothing to install |
 | FR-04 | First signed prescription within 24 hours | 1 | Counted as "live" |
 | FR-05 | Bring existing patients from a file | 2 | 100 rows, errors listed |
-| FR-10 | Book by WhatsApp buttons or app, inside the doctor's hours | 1 | No double booking |
+| FR-10 | Book in the app or on the clinic page (name and phone, no account), inside the doctor's hours | 1 | No double booking. One open booking per number |
 | FR-11 | UPI link, paid or due in the queue. Pay at the clinic is fine | 1 | Pressing twice pays once |
 | FR-12 | Walk-in with 3 fields | 1 | In the queue at once |
-| FR-13 | Visit reminder with a "move" button | 1 | Moved without a call |
+| FR-13 | Visit reminder with a "move" button: app notice, or a calendar entry that opens the page | 1 | Moved without a call |
 | FR-14 | Cancelled and missed visits are counted | 2 | The month shows both numbers |
 
 ### Consult and prescription
@@ -359,10 +365,12 @@ flowchart TD
 
 | ID | Requirement | Phase | Accepted when |
 |---|---|---|---|
+| FR-37 | **QR code after signing**, on the screen and on the printed prescription. Works once, for 24 hours, and asks the year of birth, 3 tries 🟡 ⚖. Sign-in keeps the page | 1 | Prescription open in 30 seconds, nothing installed |
+| FR-38 | **Call list** for the helper: patients with no app and no scan, due today | 1 | Every such patient is on it, with a tap to call |
 | FR-30 | Next visit set at signing. A nudge 2 days before | 1 | Booked in 2 taps |
 | FR-31 | Medicine reminders from the prescription: the app rings, or the phone's calendar without the app | 1 | In the app, one tap removes them all |
 | FR-32 | Day 3 check-in. The doctor can change the day or switch it off | 1 | No message on a day that is switched off |
-| FR-33 | A red-flag answer reaches the doctor's phone in 1 minute, day and night | 1 | Not opened: SMS at 2 minutes, the clinic's second contact at 5 🟡 ⚕, until someone taps "seen" |
+| FR-33 | A red-flag answer reaches the doctor's phone in 1 minute, day and night | 1 | Not opened: it rings again at 2 minutes, the clinic's second contact at 5 🟡 ⚕, until someone taps "seen". No internet on the doctor's phone shows a red bar |
 | FR-34 | No answer: one nudge, then "no reply" | 1 | Never more than two messages |
 | FR-35 | Refill requests go to the doctor, never by themselves | 2 | No refill without a doctor's tap |
 | FR-36 | Test reminders and results by photo | 2 | The photo reaches the doctor's inbox with the right visit |
@@ -450,22 +458,22 @@ The full map is in [Rules and compliance](plan/compliance.html). This is what th
 | Cost per doctor a month 🟡 | ₹ | How |
 |---|---|---|
 | Speech | 404 | 550 visits × 1.5 minutes × ₹0.49 ✅, before GST |
-| WhatsApp | 399 | 550 visits × 5 messages × ₹0.145 🟡 (₹0.115 📰, 18% GST, 1 paisa for the provider) |
 | Language model | 412 | 550 visits × ₹0.75 🟡 |
-| **Before hosting** | **about 1,216** | |
+| Messages: app notices, calendar entries | 0 | No WhatsApp, no SMS |
+| **Before hosting** | **about 816** | |
 | Hosting | 12,150 ÷ number of doctors | [architecture, section 12](architecture.md#12-what-it-costs) |
 
 | Paying doctors | Hosting each | Left from ₹2,499 | Margin |
 |---|---|---|---|
-| 5 | ₹2,430 | −₹1,147 | loss |
-| 10 | ₹1,215 | ₹68 | 3% |
-| 25 | ₹486 | ₹797 | 32% |
-| 100 | ₹122 | ₹1,161 | 46% |
+| 5 | ₹2,430 | −₹747 | loss |
+| 10 | ₹1,215 | ₹468 | 19% |
+| 25 | ₹486 | ₹1,197 | 48% |
+| 100 | ₹122 | ₹1,561 | 62% |
 
-- **Break-even is 10 doctors**, 30% margin comes at 23. Before salaries, tax, SMS codes and sales cost.
+- **Break-even is 8 doctors**, 30% margin comes at 14. Before salaries, tax and sales cost.
 - **The price is a stretch.** Eka Care asks ₹16,999 a year (₹1,417 a month) ✅ and the government's clinic app an estimated ₹299 to ₹499 ✅. At a ₹400 fee, 8 extra visits a month pay for EMD 🟡.
-- **Cut cost first where it is big:** shorter dictation, the government's open-source speech tool as a test ✅, app messages in place of WhatsApp when the patient has the app.
-- **The tracker lowers cost too:** each patient on the app is one who does not need five WhatsApp messages.
+- **Cut cost first where it is big:** shorter dictation, the government's open-source speech tool as a test ✅. Speech and the language model are now the whole running cost.
+- **Every paid service has to earn its place.** The list, with keep or drop: [architecture, section 12](architecture.md#12-what-it-costs).
 
 Prices for clinics, hospitals and chains: [plan, section 11](plan/index.html#pricing).
 
@@ -497,7 +505,8 @@ All targets 🟡, never on a child's profile. **How we count the tracker:** afte
 |---|---|---|---|
 | Opens the brief on 4 of 7 days, after 4 weeks | 40% | First signed prescription in 24 hours | 80% of doctors |
 | Logs at least one reading a week, after 8 weeks | 35% | Drafted by voice | 60% of prescriptions |
-| Reminders that rang within the limit | 98% on tested phones | Check-in answered | 50% |
+| Reminders that rang within the limit | 98% on tested phones | Patients with the app, or who scan the QR code | 70% |
+| | | Check-in answered | 50% |
 | Shows the doctor page at a visit | 1 in 5 | Red flags caught on the test set | 95% |
 | A topic looks fine while an alert is open | 0, always | Unsigned prescription sent | 0, always |
 | Health words on a lock screen | 0, always | Paying doctors 90 days after the start | 10 |
@@ -519,7 +528,9 @@ All targets 🟡, never on a child's profile. **How we count the tracker:** afte
 | The government app adds tracking | Lead with the patient's own doctor. It has no loop back to a private clinic 🟡 |
 | Health data on a lost phone | App lock, encrypted database, nothing on the lock screen |
 | An AI assistant shares what it read | Few topics, short time, plain warning before the yes |
-| Voice and WhatsApp cost more than the price allows | Margin table above, limits per clinic |
+| **A patient neither installs nor scans, so nothing reaches them** | The helper shows the code before the patient leaves, then the call list. We count scans |
+| An urgent alert is missed, as there is no SMS behind it | It rings again, then goes to the second contact and the desk. Tested on cheap phones before release ⚕. If alerts are missed, SMS comes back for this one case |
+| Speech and the language model cost more than the price allows | Margin table above, limits per clinic |
 
 ---
 
@@ -529,7 +540,8 @@ All targets 🟡, never on a child's profile. **How we count the tracker:** afte
 1. Yes or no to the two big choices: Flutter for the apps, and Supabase Mumbai with Cloudflare in front ([decisions 16 and 17](decisions.md)).
 2. Can you introduce 5 to 10 doctors? Everything about "doctors want" is a guess until then.
 3. Is a solo clinic the right first customer, or is a hospital already waiting?
-4. Who is on the team, and how many hours a week? Dates come after this.
+4. Yes or no to sign-in without SMS codes ([decision 27](decisions.md))?
+5. Who is on the team, and how many hours a week? Dates come after this.
 
 **To find out ourselves**
 - Do Noise, boAt and Titan watches share data with Health Connect? Buy three and test.

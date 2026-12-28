@@ -157,7 +157,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <dt>Who uses it</dt><dd>Nurse all shift, on a ward phone or tablet. Doctor on rounds and in theatre. Front desk for beds. Billing clerk and Pharmacist at discharge. Branch manager for the board.</dd>
 <dt>Job to be done</dt><dd>Know who is in which bed, what is due now, and what is holding up each discharge. Write it once.</dd>
 <dt>Tier needs</dt><dd>T2: small hospital mode, up to 30 beds. T3: full, 30 to 300 beds. T4: same, plus moves between branches (<a href="chain.html">Chain console</a>).</dd>
-<dt>Link to the patient app</dt><dd>The family sees the plan for the day. At discharge the summary, medicines and follow-up plan land in the <a href="patient-app.html">patient app</a>, or behind a secure link on WhatsApp.</dd>
+<dt>Link to the patient app</dt><dd>The family sees the plan for the day. At discharge the summary, medicines and follow-up plan land in the <a href="patient-app.html">patient app</a>, or on the web page behind a QR code.</dd>
 <dt>Depends on</dt><dd><a href="core.html">Core</a>, <a href="record-consent.html">Record and consent</a>, <a href="front-desk.html">Front desk</a> (admission request, <a href="front-desk.html#data">visitor passes</a>), <a href="doctor.html">Doctor</a> (signed orders), <a href="pharmacy.html">Pharmacy</a>, <a href="lab.html">Lab and imaging</a>, <a href="billing.html">Billing</a> (deposit, running bill), <a href="operations.html">Operations</a> (rosters, ward stores, machines), <a href="intelligence.html">Clinical intelligence</a> (summary draft).</dd>
 <dt>Phase gate</dt><dd>One paid hospital live for 90 days, with paper registers retired in one ward. <span class="lb" data-k="assumed">assumed</span></dd>
 </dl>
@@ -435,7 +435,7 @@ CREATE UNIQUE INDEX one_open_admission ON admission (org_id, link_id)
 <dt>Old records in the ER</dt><dd>Staff break-glass opens the critical view only (blood group, allergies, current medicines, major conditions, emergency contacts) for 60 minutes. A reason is typed, the patient is told at once, the Owner reviews it within 7 days. <span class="lb" data-k="assumed">assumed</span></dd>
 <dt>Wall screens</dt><dd>Bed number, initials and a colour. No illness, no full name. Beds with the <code>sensitive</code> flag show "in use" only.</dd>
 <dt>Sensitive stays</dt><dd>MTP (abortion care), some police cases and mental health stays are hidden from the front desk, bills, family view, messages and group reports. <span class="lb" data-k="lawyer">lawyer</span></dd>
-<dt>Messages</dt><dd>"Your family member's plan for today is ready", with a secure link. Never an illness, test or medicine name.</dd>
+<dt>Messages</dt><dd>"Your family member's plan for today is ready". Opens after sign-in. Never an illness, test or medicine name.</dd>
 <dt>EMD's role</dt><dd>Likely processor for the hospital. <a class="lb" data-k="assumed" href="sources.html#emd-two-roles">assumed</a> <span class="lb" data-k="lawyer">lawyer</span></dd>
 <dt>Kept</dt><dd>Locked, never erased, until a lawyer gives a rule. Police cases go on legal hold.</dd>
 <dt>Audit</dt><dd>Every open, order, dose, hold, bed move, dose given without a scan, checklist answer and clearance, with who and when.</dd>
@@ -487,7 +487,7 @@ CREATE UNIQUE INDEX one_open_admission ON admission (org_id, link_id)
 <h2 id="build"><span class="n">12</span>Build plan</h2>
 <div class="tbl"><table><thead><tr><th>Step</th><th>Build</th><th>Done when</th></tr></thead><tbody>
 <tr><th>1</th><td>Bed, Admission (name only in an emergency), BedStay, board, bed lock, live updates, small-hospital switches</td><td>50 clerks try the same 10 beds at once in a test: 10 succeed, 40 see "just taken". The same patient cannot get two beds through two admissions. A move shows on a second screen within 2 seconds</td></tr>
-<tr><th>2</th><td>Vitals chart, warning lines, call ladder</td><td>A red reading reaches the doctor's phone within 1 minute, SMS at 2, second contact at 5. Clinical lead has signed the lines</td></tr>
+<tr><th>2</th><td>Vitals chart, warning lines, call ladder</td><td>A red reading reaches the doctor's phone within 1 minute, again at 2, second contact at 5. Clinical lead has signed the lines</td></tr>
 <tr><th>3</th><td>Tasks, bed cleaning, shift handover</td><td>One ward does three handovers in a row with no paper handover book</td></tr>
 <tr><th>4</th><td>Ward orders, dose planner, medicine round with scanning, with <a href="pharmacy.html#build">Pharmacy step 10</a></td><td>Wrong wristband, wrong strip, stopped order and allergy each return 409 in tests. 200 real doses match the paper chart</td></tr>
 <tr><th>5</th><td>Ward sheets, offline round, downtime drill</td><td>Network cut for 1 hour: no dose missed, all entries back in within 1 hour after</td></tr>

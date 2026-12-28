@@ -16,7 +16,7 @@ _Draft, 26 December 2026. This is our own reading of the rules, not legal advice
 flowchart TB
   subgraph V["Visit day"]
     direction LR
-    A["Patient<br/>books on<br/>WhatsApp<br/><b>Q7</b>"] --> B["Patient<br/>gives<br/>consent<br/><b>Q2, Q4</b>"] --> C["Doctor<br/>dictates, AI<br/>fills the draft<br/><b>Q1, Q5</b>"] --> D["Rules flag<br/>problems,<br/>doctor signs<br/><b>Q1, Q6</b>"] --> E["Patient<br/>gets a<br/>secure link<br/><b>Q7</b>"]
+    A["Patient<br/>books in app<br/>or web page<br/><b>Q7</b>"] --> B["Patient<br/>gives<br/>consent<br/><b>Q2, Q4</b>"] --> C["Doctor<br/>dictates, AI<br/>fills the draft<br/><b>Q1, Q5</b>"] --> D["Rules flag<br/>problems,<br/>doctor signs<br/><b>Q1, Q6</b>"] --> E["Patient<br/>opens app or<br/>scans QR code<br/><b>Q7</b>"]
   end
   subgraph F["After the visit"]
     direction LR
@@ -29,7 +29,7 @@ flowchart TB
 |---|---|
 | Data held | Name, phone, reason for visit, readings, the doctor's dictation and its text, prescription, replies, payments, consent and access logs |
 | Where | Database and files in Mumbai. AI model on a route that stays in India |
-| Outside firms | Cloud, WhatsApp, SMS, speech-to-text, AI model, UPI payments. No vendor contract has been read yet |
+| Outside firms | Cloud, push notices, email, speech-to-text, AI model, UPI payments. No vendor contract has been read yet |
 | What AI does | Fills the draft from the doctor's words, translates replies, sorts replies. It never diagnoses, advises or sends |
 | Who decides | The doctor signs every prescription and acts on every reply |
 | Not in the pilot | Video consults, pharmacy, lab, insurance, the national health network (ABDM), hospitals |
@@ -73,7 +73,7 @@ flowchart TB
 
 **Please review the notice (English, Hindi, Marathi), privacy policy and terms.** Please also confirm:
 
-- Is a tap on a WhatsApp button enough proof of consent?
+- Is a tap in the app or on our web page enough proof of consent?
 - May clinic staff record a spoken yes from a patient who cannot read?
 - Is a separate yes needed for recording the consult when only the doctor's dictation is captured?
 
@@ -92,19 +92,19 @@ flowchart TB
 
 ### 6. Signing a prescription
 
-**Is a mobile code plus a passkey (fingerprint or face unlock) enough, or is a formal digital signature needed?** Will any pharmacy have to accept it, including for Schedule H1 medicines?
+**Is a Google, Apple or email sign-in plus a passkey (fingerprint or face unlock) enough, or is a formal digital signature needed?** Will any pharmacy have to accept it, including for Schedule H1 medicines?
 
 **Our reading:** not settled. Rule 65 asks for a written, signed and dated prescription. The text we read does not mention electronic signatures.
 
 **If the answer is late:** the clinic prints it and the doctor signs by hand. The pilot can start this way.
 
-### 7. WhatsApp
+### 7. The QR code and the notice
 
-**Is a reminder with a secure link acceptable under WhatsApp's health policy, when the page behind the link shows health details?**
+**After signing, the clinic shows a QR code. It works once, for 24 hours, and asks the year of birth. Is that enough before the page shows a prescription?** And is a phone notice with only the clinic's name already health data?
 
-**Our reading:** acceptable if the message has no health words and no file. The policy is unclear for India.
+**Our reading:** enough for one visit, because the patient is in the room. The notice has no health words. Everything older needs sign-in.
 
-**If the answer is late:** the same link goes by SMS.
+**If the answer is late:** the clinic prints the prescription, and the page opens only after sign-in.
 
 ## Needed before follow-up starts
 
@@ -128,7 +128,7 @@ After the day 3 reply, the doctor may call, write advice or approve a repeat med
 | May real missed replies join our test set, with consent and names hidden? Does that count as research needing an ethics committee? **(new)** | Made-up cases only | First real test case |
 | May a clinic page show the doctor's photo, rooms or awards? | None are shown | Clinic web page |
 | May we say "designed for India's data protection law"? | We do not say it. The old HIPAA claim is being removed, as that is a US law | Next website change |
-| May the prescription file or the answer buttons sit inside WhatsApp? May message text be erased after 30 days? | Link only | After the pilot |
+| May the text of notices be erased after 30 days? | Kept | After the pilot |
 | How long must audit logs, consent proof and money records be kept? | Logs 3 years, bills 8 years, consent proof as long as the record plus 1 year | End of year one |
 | Which state clinic laws apply? Maharashtra's Assembly passed a new bill on 16 December 2026 | Registration number is stored | Choice of pilot state |
 
@@ -166,4 +166,3 @@ All opened on or before 25 December 2026. We can also send our full source list 
 - [Telemedicine Practice Guidelines, 2020](https://covid19dashboard.mohfw.gov.in/pdf/Telemedicine.pdf)
 - [Drugs Rules, rule 65](https://future.indiankanoon.org/doc/134442546/)
 - [Health record standards, 2016](https://esanjeevani.mohfw.gov.in/assets/guidelines/ehr_guidlines.pdf)
-- [WhatsApp Business policy](https://whatsappbusiness.com/policy/)

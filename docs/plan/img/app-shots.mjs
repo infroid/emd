@@ -16,8 +16,6 @@ await ctx.addInitScript(() => { Math.random = () => .42; });   // same order num
 const b = (p, name) => p.locator('.phone-screen').getByRole('button', { name }).last().click();
 // Screens after a tap: file name, screen, what to press
 const TAPPED = {
-  waBook: ['waBook', async p => { await b(p, /10:30 AM/); await p.waitForTimeout(1500); }],
-  waFollow: ['waFollow', async p => { await b(p, /^Zyada/); await p.waitForTimeout(3200); }],
   sosActive: ['sosActive', async p => { const s = p.locator('.phone-screen'); const d = s.getByText('Details', { exact: true }).last(); await d.click(); const g = s.getByRole('radiogroup', { name: /simulated answer/ }); if (!(await g.count())) await s.getByText(/Prototype controls/).last().click(); await g.getByText(/answers|answered/i).first().click(); await p.waitForTimeout(4000); await d.click(); await p.evaluate(() => document.querySelectorAll('.screen.live .scroll').forEach(x => x.scrollTo(0, 0))); }],
   'booking-clash': ['booking', async p => { await b(p, /Tue.*16/); await b(p, /^3:00 PM/); }],
   'dxToday-patient': ['dxToday', async p => p.locator(".phone-screen").getByRole("button",{name:/^Walk-in/}).click()],

@@ -428,13 +428,13 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <h4>Publishes</h4><p><code>stock.low</code> <code>stock.received</code></p>
 <h4>Listens to</h4><ul><li><code>dose.given</code>: takes the dose out of the ward store it names. With no ward store, Pharmacy has already done it. Bedside scans are for consumables only</li><li><code>policy.changed</code>: approval limits and shared items in a chain</li></ul>
 <h4>Calls</h4><p><code>pharmacy.batch_in(receipt_line)</code> for every line that arrives, medicine or not.</p>
-<h4>Outside services</h4><p>Email and WhatsApp to suppliers, Tally file. All through <a href="connections.html">Connections</a>.</p></div>
+<h4>Outside services</h4><p>Email to suppliers, Tally file. All through <a href="connections.html">Connections</a>.</p></div>
 </div>
 <ul><li><b>Pharmacy calls <code>stock.move</code> directly</b> in the same database transaction as the sale. An event would arrive a second late, and the last strip could be sold twice.</li>
 <li><b>A chargeable consumable</b> goes to <a href="billing.html">Billing</a> with <code>source_type = stock_move</code> and the row's id. That pair is unique, so a second send cannot bill it twice.</li>
 <li><b>Bed cleaning is not here.</b> It is a ward task in <a href="hospital.html">Hospital wards</a>, because it frees a bed. Our cleaning tickets cover theatres, toilets, corridors and deep cleaning.</li>
 <li><b>Below zero:</b> sales and issues are refused. Two things are recorded anyway, because they already happened: use at the bedside, and counter sales made while offline. Each shortfall opens a stock count for that batch.</li>
-<li><b>Orders on WhatsApp:</b> only "New order from Asha Hospital" and a secure link. No medicine names in the message. <a class="lb" data-k="verified" href="sources.html#wa-medicine-sale-ban">verified</a></li></ul>
+<li><b>Orders by email:</b> "New order from Asha Hospital" and a secure link. No medicine names in the email.</li></ul>
 
 <h2 id="roles"><span class="n">08</span>Who can do what</h2>
 <div class="tbl perm" data-dense><table><thead><tr><th>Action</th><th>Owner</th><th>Branch manager</th><th>Store keeper</th><th>Pharmacist</th><th>Nurse</th><th>Billing clerk</th><th>Doctor</th><th>Chain admin</th><th>EMD support</th></tr></thead><tbody>

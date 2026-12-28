@@ -210,7 +210,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 </ol>
 <h3>Lab report to checked values (Phase 2)</h3>
 <ol class="flow">
-<li data-w="patient"><small>Upload</small><b>PDF or photo</b>From the app, a secure link or the desk</li>
+<li data-w="patient"><small>Upload</small><b>PDF or photo</b>From the app, the web page or the desk</li>
 <li data-w="stop"><small>Match</small><b>Right patient?</b>Name, age and date compared. A mismatch stops here</li>
 <li data-w="ai"><small>Read</small><b>Rows into fields</b>Value, unit, range, page</li>
 <li data-w="system"><small>Test</small><b>Sums, units, limits</b>Plain code, for example the parts add up to the total</li>
@@ -384,7 +384,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <tr><th>Code suggestions</th><td>Search over the code list, small model to rank</td><td>₹0.50 a claim</td><td>300 claims</td><td class="num">₹150</td></tr>
 <tr><th>Discharge draft</th><td>Mid-size model</td><td>₹3.00 a summary</td><td>250 discharges</td><td class="num">₹750</td></tr>
 </tbody></table></div>
-<p>For a solo doctor, speech and drafting are ₹816 of the ₹1,216 running cost, or 67%. Hosting comes on top and is shared by all paying doctors (<a href="../PRD.md#13-money">PRD, section 13</a>). That is why the default is dictation, not the whole conversation.</p>
+<p>For a solo doctor, speech and drafting, ₹816, are the whole running cost. Hosting comes on top and is shared by all paying doctors (<a href="../PRD.md#13-money">PRD, section 13</a>). That is why the default is dictation, not the whole conversation.</p>
 
 <h3>Medical knowledge: what we may load</h3>
 <div class="tbl"><table><thead><tr><th>Source</th><th>Use</th><th>Right to use it</th></tr></thead><tbody>
@@ -505,7 +505,7 @@ LIMIT  8;                                      -- joined with the exact-word res
 
 <h2 id="rules"><span class="n">10</span>Rules that apply</h2>
 <div class="tbl"><table><thead><tr><th>Rule</th><th>What it means here</th><th>What we build</th><th>Label</th></tr></thead><tbody>
-<tr><th>Telemedicine Practice Guidelines 2020</th><td>AI platforms may not counsel patients or prescribe to them</td><td>No message reaches a patient unless a person wrote or approved it. AI only translates it. The fixed 112 line is not AI. No open health chat bot: WhatsApp does not allow general AI bots in India</td><td><a class="lb" data-k="verified" href="sources.html#tpg-platform-duties">verified</a> <a class="lb" data-k="verified" href="sources.html#wa-general-ai-bots">verified</a></td></tr>
+<tr><th>Telemedicine Practice Guidelines 2020</th><td>AI platforms may not counsel patients or prescribe to them</td><td>No message reaches a patient unless a person wrote or approved it. AI only translates it. The fixed 112 line is not AI. No open health chat bot</td><td><a class="lb" data-k="verified" href="sources.html#tpg-platform-duties">verified</a> <a class="lb" data-k="verified" href="sources.html#wa-general-ai-bots">verified</a></td></tr>
 <tr><th>Medical device software guidance 2026, from CDSCO, India's drug and device regulator</th><td>Clinic systems, messaging and data storage fall outside it only when they serve no medical purpose by themselves</td><td>Drafts, reading and search stay in a separate module from core, so one cannot drag the other in</td><td><a class="lb" data-k="verified" href="sources.html#cdsco-mdsw-guidance-final">verified</a></td></tr>
 <tr><th>Same guidance, decision support classes</th><td>Software that informs, drives or makes a care decision is graded A to D. <b>Our reply sorting may count</b>: it tells a doctor which reply looks urgent. For critical conditions even "inform" is class B</td><td>Written opinion before Phase 1 goes live. Keep the word list on its own so it can be licensed or removed alone</td><td><a class="lb" data-k="verified" href="sources.html#cdsco-cds-risk-class">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Same guidance, evidence for AI</th><td>A licence applicant must show data make-up and results across Indian groups, and may file a change plan with rollback</td><td>Test bench, results by language, pinned versions, one-tap rollback from the first release</td><td><a class="lb" data-k="verified" href="sources.html#cdsco-ai-evidence">verified</a></td></tr>
@@ -529,7 +529,7 @@ LIMIT  8;                                      -- joined with the exact-word res
 </div>
 
 <h2 id="market"><span class="n">11</span>Market</h2>
-<p>Today clinics type, dictate to a scribe tool, or send a photo on WhatsApp. Lab values are copied by hand. <span class="lb" data-k="assumed">assumed</span> Rivals already turn voice into a prescription <a class="lb" data-k="reported" href="sources.html#healthplix-halo">reported</a>, so that alone is not a reason to choose EMD.</p>
+<p>Today clinics type, dictate to a scribe tool, or send a photo in a chat. Lab values are copied by hand. <span class="lb" data-k="assumed">assumed</span> Rivals already turn voice into a prescription <a class="lb" data-k="reported" href="sources.html#healthplix-halo">reported</a>, so that alone is not a reason to choose EMD.</p>
 <div class="tbl"><table><thead><tr><th>Player</th><th>AI it offers</th><th>Price seen</th><th>For us</th></tr></thead><tbody>
 <tr><th>eSushrut@Clinic (government)</th><td>Speech to text and clinical decision support <a class="lb" data-k="verified" href="sources.html#esushrut-clinic-features">verified</a></td><td>Estimated ₹499 a month for 5 users, ₹299 after a discount <a class="lb" data-k="verified" href="sources.html#esushrut-clinic-price">verified</a></td><td>Voice typing is a basic feature now</td></tr>
 <tr><th>Eka Care, EkaScribe</th><td>AI scribe, templates, many languages <a class="lb" data-k="reported" href="sources.html#ekascribe-price">reported</a>. Its hospital page also lists lab-report scanning <a class="lb" data-k="verified" href="sources.html#eka-ipd-gaps">verified</a></td><td>₹19,999 per user a year <a class="lb" data-k="reported" href="sources.html#ekascribe-price">reported</a></td><td>A scribe inside the plan is worth something</td></tr>

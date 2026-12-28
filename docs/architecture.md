@@ -34,7 +34,7 @@ flowchart TB
     Cam[Camera, voice<br/>small models] --> DB
   end
   Clinic[Clinic app]
-  WA[WhatsApp link<br/>opens a light web page]
+  WA[QR code or link<br/>opens a light web page]
   AI[AI assistant<br/>of the patient]
   subgraph CF["Cloudflare: runs code, keeps no patient data"]
     Worker[API and MCP server]
@@ -56,7 +56,7 @@ flowchart TB
 Three rules hold it together:
 
 1. **Tracking stays on the phone** until the person turns on backup or shares with a doctor.
-2. **What EMD stores about a patient, it stores in Mumbai.** Cloudflare runs the code and keeps nothing. WhatsApp and the SMS company see a phone number and a neutral line. Speech and AI services get what one task needs. An assistant gets only what the patient shares.
+2. **What EMD stores about a patient, it stores in Mumbai.** Cloudflare runs the code and keeps nothing. Google and Apple's push services see a device number and a neutral line, the email company sees an address and a sign-in code. Speech and AI services get what one task needs. An assistant gets only what the patient shares.
 3. **Everything still works without a language model.** Models add comfort, never the basics.
 
 ---
@@ -76,7 +76,7 @@ Three rules hold it together:
 | Leaving later | Harder, its database is not Postgres ✅ | Easy, plain Postgres ✅ | Easy | Easy |
 | Things to run | 1 | 1 | 2 | 3 or more |
 
-Costs leave out SMS codes, tax and the 7-day rewind. The rewind puts the database back to any minute of the last 7 days. It adds $105 a month: $100, and $5 for the bigger server it needs ✅. We need it before real patients. Sums are in [section 12](#12-what-it-costs).
+Costs leave out tax and the 7-day rewind. The rewind puts the database back to any minute of the last 7 days. It adds $105 a month: $100, and $5 for the bigger server it needs ✅. We need it before real patients. Sums are in [section 12](#12-what-it-costs).
 
 **Why not Cloudflare alone.** It is the cheapest and has the best MCP tools. But none of its storage (D1, R2, KV, Durable Objects) can be kept in India ✅. Hospitals will ask, and the law may one day demand it ⚖.
 
@@ -111,7 +111,7 @@ Costs leave out SMS codes, tax and the 7-day rewind. The rewind puts the databas
 | Reads Health Connect and Apple Health | One kept-up package for both ✅ | Two packages | **No** |
 | Reminders set on the phone | Yes, with limits ✅ ([section 6](#6-reminders-and-the-morning-brief)) | Yes | **Weak** |
 | Models, scanning, speech on the phone | Ready for models ✅. Page scanner on Android only ✅. Speech needs some code of our own ✅ | Fewer ready packages 🟡 | Little |
-| Reuse of today's screens (React) | None, 106 screens are redrawn | Part of the logic | Most |
+| Reuse of today's screens (React) | None, 104 screens are redrawn | Part of the logic | Most |
 | Fix a bug the same day | Yes, over the air. Free up to 5,000 fixes sent a month, then $20 for 25,000 ✅ | Yes, over the air | Yes |
 | Clinic desk on Windows or Mac | Same code, in Chrome or Edge at first | Extra work | Same code |
 
@@ -119,7 +119,7 @@ Costs leave out SMS codes, tax and the 7-day rewind. The rewind puts the databas
 - **What we pay:** the screens are redrawn in Dart. Flutter has no inner shadow of its own, so we own a small painter for the soft look ✅.
 - **The open risk:** we found no published test of many soft shadows on a 3 to 4 GB phone. So the first job is to time the three heaviest screens on one. If they stutter, shadows are saved as pictures.
 - **We start with these packages:** `health` (watch data), `flutter_local_notifications` (reminders), `drift` with encryption (phone database), `flutter_riverpod`, `go_router`, `flutter_edge_ai` (optional models), Shorebird (fixes over the air).
-- **Not in Flutter:** the website, clinic pages, and the page behind a WhatsApp link. They will live in `site/`, and the copies in the clinic app only show the design. Those are small plain web pages, so they open in a second on any phone with nothing to install.
+- **Not in Flutter:** the website, clinic pages, and the page behind the QR code. They will live in `site/`, and the copies in the clinic app only show the design. Those are small plain web pages, so they open in a second on any phone with nothing to install.
 - **Two apps, not one:** the patient app and the clinic app need their own store page, permissions and privacy label, and EMD has a different legal role in each ⚖. They share all parts underneath.
 
 Lowest phones: Android 8 and iOS 15 ✅. Health Connect needs Android 9 or later ✅. The optional models need Android 11 and a 64-bit phone ✅.
@@ -136,10 +136,11 @@ Lowest phones: Android 8 and iOS 15 ✅. Health Connect needs Android 9 or later
 | Read a printed report | ✔ English print. Hindi print on Android only ✅ | only a hard one, with a yes | paise per page 🟡 |
 | Short voice note by the patient | ✔ Android 12 and later ✅, with some code of our own | Hindi speech service as fallback | ₹0.49 a minute ✅ |
 | Doctor's dictation | recording only | ✔ speech and draft in India | about ₹1.50 a visit 🟡 |
-| News for the phone: prescription, targets, clinic message, doctor's alert | asks our server when it opens or when a push arrives | ✔ sends the push. Its text is only "Something new in EMD". Not opened: SMS | push ₹0 🟡, SMS paid |
+| News for the phone: prescription, targets, clinic message, doctor's alert | asks our server when it opens or when a push arrives | ✔ sends the push. Its text is only "Something new in EMD". Urgent and not opened: it rings again, then the second contact | ₹0 🟡 |
 | Pick research that fits me | ✔ | one feed, same for everybody | a few rupees a month 🟡 |
 | Prescriptions, bookings, bills, consent | a copy to read offline | ✔ Mumbai | the database bill |
-| WhatsApp, SMS, UPI | nothing | ✔ | per message |
+| Sign-in codes by email | nothing | ✔ only for people without Google, Apple or a passkey | ₹0 at this size 🟡 |
+| UPI | opens the person's own UPI app | ✔ | ₹0 with the clinic's own QR code 🟡, a fee per payment with a gateway |
 
 **Doctor's dictation stays on a server.** In a December 2025 test on Hindi clinic talk, Gemini got 18.5% of the words wrong, Sarvam 39%, and the other five models 44% to 72% ✅. So the doctor signs every line, and we test two services on our own recordings before we pick one.
 
@@ -334,7 +335,7 @@ infroid/emd
     fixtures/             made-up answers, checked against it
   api/                    later: TypeScript, one folder per module
   tools/                  later: Python with uv. Research feed, AI tests
-  site/                   the website. Later also clinic pages and the page behind a WhatsApp link
+  site/                   the website. Later also clinic pages and the page behind the QR code
   mockup/neu/             the picture to match, until every screen is in app/
   docs/                   PRD.md, architecture.md, plan/, decisions.md, status.md
 ```
@@ -391,11 +392,25 @@ At ₹90 to the dollar 🟡. Prices read on 28 Dec 2026 ✅, usage is a guess �
 | 10,000 patients a month | same | $5 | **about ₹12,150** |
 | 100,000 patients a month | $164 + 100 = $264 | $8 | **$272, about ₹24,500** |
 
-- **10 paying doctors cover the hosting.** The sum is in the [PRD, section 13](PRD.md#13-money).
+- **8 paying doctors cover the hosting.** The sum is in the [PRD, section 13](PRD.md#13-money).
 - **A free tracker user costs almost nothing**, because their phone does the work. That is what lets the free app grow without a bill.
-- **Real costs to watch:** SMS sign-in codes, speech minutes, WhatsApp, and file downloads (about $72 of the $272 in the last row).
+- **Real costs to watch:** speech minutes, the language model, and file downloads (about $72 of the $272 in the last row).
 - **Store fees:** Apple $99 a year, Google $25 once 🟡.
 - Paid services start only with your yes.
+
+**Does each outside service earn its place?** The test: no value for the money, no contract.
+
+| Service | Cost 🟡 | Verdict |
+|---|---|---|
+| WhatsApp | ₹399 a doctor a month | **Dropped.** The app and the website do the same |
+| SMS, also for sign-in codes | ₹0.20 each, and ₹5,900 a year to register | **Dropped, needs a yes.** Google, Apple, passkey or email code |
+| App notices, calendar entries | ₹0 | **Keep** |
+| Speech for dictation | ₹404 a doctor a month | **Keep.** It is what the doctor pays for. The open model is tested first |
+| Language model for the draft | ₹412 a doctor a month | **Keep.** Same reason |
+| Database, files, API | ₹12,150 a month, shared | **Keep.** Starts with the first real patient |
+| Payment gateway | a fee per payment, paid by the clinic | **Optional.** The clinic's own UPI QR code is free |
+| Video visits | per minute | **Later, at cost,** Phase 2 |
+| SMS or voice calls for SOS | per alert | **Decide in Phase 4.** Until then the patient's own phone sends the text |
 
 ---
 
@@ -411,7 +426,7 @@ flowchart LR
   P2 --> P3[Bluetooth devices,<br/>bedside view, hospital]
 ```
 
-- **The tracker needs no account and no server.** The notice and the yes come at first open. A mobile code is asked only to link a clinic, share or back up.
+- **The tracker needs no account and no server.** The notice and the yes come at first open. Sign-in is asked only to link a clinic, share or back up.
 - It is built beside the foundation. Until the lawyer has cleared the alert words, we test it with made-up readings only ⚖.
 - **Money comes only from the clinic loop.** So the tracker gets one small first version, not all measures at once.
 - **Bridge between them:** the doctor's one-page view. The tracker makes the visit better, and the visit gives the tracker its targets.
@@ -428,6 +443,7 @@ flowchart LR
 | Neon and R2 for test data and public files | R2 for public files only, no Neon | Fewer vendors |
 | Tracking in Phase 2, wearables in Phase 3 | Small tracker and watch data in Phase 1 | Asked for, and it costs almost nothing to run |
 | Medicine times go to the phone's calendar | The app rings by itself. Calendar only for people without the app | Flutter can do it |
+| WhatsApp for booking, links and check-ins | The app or the website. QR code at the clinic, calendar, call list | ₹399 a doctor a month saved |
 | About $175 a month at the start | $135 | No servers of our own |
 
 Open points are in [PRD, section 16](PRD.md#16-open-questions).

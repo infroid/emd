@@ -18,7 +18,7 @@
 <style>@media(max-width:560px){#fig-front-desk .iso-svg{width:112%;margin:0 -6%}h2#parts+.tbl td:nth-child(2),h2#rules+.tbl td:nth-child(-n+3){min-width:180px}}</style>
 <p class="crumb"><a href="index.html">Whole plan</a> / For the business</p>
 <h1>Front desk</h1>
-<p class="lead">Bookings, walk-ins, the queue and fees in one list. Most of it runs from WhatsApp, so a clinic with one helper, or none, can still run a full day.</p>
+<p class="lead">Bookings, walk-ins, the queue and fees in one list. Patients book by themselves in the app or on the clinic page, so a clinic with one helper, or none, can still run a full day.</p>
 <div class="chips"><span class="chip" data-t="amber">Phase 1</span><span class="chip">All tiers</span><span class="chip">Workspace in the provider app</span><span class="chip">Replaces appointment register, booking calls, paper tokens</span></div>
 
 <!-- figure:start -->
@@ -238,15 +238,15 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <dt>Who uses it</dt><dd>Front desk all day. In a solo clinic that is one helper, or the doctor between patients. Owner reads the day summary.</dd>
 <dt>Job to be done</dt><dd>Know who is here, who is next, who has paid. Stop answering the same call: "How long will it take?"</dd>
 <dt>Tier needs</dt><dd>T1: one list, one doctor, run from a phone. T2: many doctors, rooms, calendar, TV display. T3: registration desk with several counters, and OPD (outpatient visits) to admission. T4: the same rules for every branch, set in the <a href="chain.html">Chain console</a>.</dd>
-<dt>Link to the patient app</dt><dd>Book, move, cancel, pay and watch the token move, in the <a href="patient-app.html">patient app</a> or on WhatsApp. Same slots, same queue, whichever one the patient uses.</dd>
-<dt>Depends on</dt><dd><a href="core.html">Core</a> (login, Message), <a href="record-consent.html">Record and consent</a> (Person, PatientLink, Consent), <a href="connections.html">Connections</a> (WhatsApp, UPI payments, and ABDM, India's national health network).</dd>
+<dt>Link to the patient app</dt><dd>Book, move, cancel, pay and watch the token move, in the <a href="patient-app.html">patient app</a> or on the clinic page. Same slots, same queue, whichever one the patient uses.</dd>
+<dt>Depends on</dt><dd><a href="core.html">Core</a> (login, Message), <a href="record-consent.html">Record and consent</a> (Person, PatientLink, Consent), <a href="connections.html">Connections</a> (push, UPI payments, and ABDM, India's national health network).</dd>
 <dt>Feeds</dt><dd><a href="doctor.html">Doctor workspace</a> (the queue), <a href="billing.html">Billing</a> (the fee), <a href="growth.html">Patient growth</a> (no-shows), <a href="clinic-site.html">Clinic website</a> (open slots).</dd>
 <dt>Detailed spec</dt><dd>Phase 1 is FR-10 to FR-13, Phase 2 is FR-14 in the <a href="../PRD.md#10-the-clinic-loop">PRD</a>. This page adds the queue rules and what comes after.</dd>
 </dl>
 
 <h2 id="scope"><span class="n">02</span>Scope by phase</h2>
 <div class="grid">
-<div class="card"><h3>Phase 1 · Solo clinic</h3><ul><li>Book on WhatsApp from real open slots</li><li>Walk-in added in under 20 seconds <span class="lb" data-k="assumed">assumed</span></li><li>Token queue: arrived, called, done, late</li><li>UPI link with the booking, or pay at the clinic</li><li>Consent asked once, shown on every row</li><li>"Doctor is running late" message in one tap</li><li>Today summary: seen, no-shows, fees</li></ul></div>
+<div class="card"><h3>Phase 1 · Solo clinic</h3><ul><li>Book on the clinic page or in the app, from real open slots</li><li>Walk-in added in under 20 seconds <span class="lb" data-k="assumed">assumed</span></li><li>Token queue: arrived, called, done, late</li><li>UPI link with the booking, or pay at the clinic</li><li>Consent asked once, shown on every row</li><li>"Doctor is running late" message in one tap</li><li>Today summary: seen, no-shows, fees</li></ul></div>
 <div class="card"><h3>Phase 2 · Clinic</h3><ul><li>Many doctors and rooms on one board, week calendar</li><li>Family bookings, reschedule rules, no-show handling</li><li>TV token display and spoken call</li><li>Scan and share: the patient scans the counter QR with an ABHA app. ABHA is the national health ID</li><li>Find and merge duplicate patients</li><li>Card, cash and split payment through <a href="billing.html">Billing</a></li></ul></div>
 <div class="card"><h3>Phase 3 · Hospital</h3><ul><li>Registration desk with several counters</li><li>One token that moves between counter, OPD, lab and pharmacy</li><li>OPD to admission without typing the patient again (<a href="hospital.html">Hospital wards</a>)</li><li>Visitor passes tied to a bed</li></ul></div>
 <div class="card"><h3>Not doing</h3><ul><li>A doctor marketplace, or paid ranking</li><li>An AI phone receptionist that talks to patients</li><li>Medical advice or triage by the desk or by software</li><li>Our own payment gateway or token hardware</li></ul></div>
@@ -254,9 +254,9 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 
 <h2 id="journeys"><span class="n">03</span>Journeys</h2>
 <div class="who"><span data-w="patient">Patient</span><span data-w="staff">Staff</span><span data-w="doctor">Doctor</span><span data-w="partner">Outside service</span><span data-w="system">System</span><span data-w="stop">Hard stop</span></div>
-<h3>Book on WhatsApp</h3>
+<h3>Book on the clinic page or in the app</h3>
 <ol class="flow">
-<li data-w="patient"><small>Ask</small><b>Any message</b>"Doctor se milna hai", or scan the QR on the door</li>
+<li data-w="patient"><small>Ask</small><b>Opens the page</b>From the QR code on the door, or a link</li>
 <li data-w="system"><small>Offer</small><b>Open slots</b>Three buttons, plus "more times"</li>
 <li data-w="patient"><small>Pick</small><b>One tap</b>Slot is held for 10 minutes</li>
 <li data-w="stop"><small>Check</small><b>Still free?</b>One slot, one winner. The other person sees the next free times</li>
@@ -267,7 +267,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <ol class="flow">
 <li data-w="staff"><small>Find</small><b>Type the phone number</b>Everyone on that number is listed</li>
 <li data-w="staff"><small>Add</small><b>Name, reason, doctor</b>Under 20 seconds</li>
-<li data-w="system"><small>Token</small><b>Number and wait</b>Sent on WhatsApp, or printed</li>
+<li data-w="system"><small>Token</small><b>Number and wait</b>QR code opens a live page. Or printed</li>
 <li data-w="staff"><small>Call</small><b>Next</b>One tap. Phone, TV and voice agree</li>
 <li data-w="doctor"><small>Visit</small><b>Seen</b>Token closes when the doctor signs</li>
 <li data-w="staff"><small>Fee</small><b>Paid tag</b>UPI turns green by itself</li>
@@ -286,7 +286,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <li data-w="system"><small>Match</small><b>Known patient?</b>Exact ABHA match links. Anything less asks staff</li>
 <li data-w="system"><small>Token</small><b>Number and counter</b>No form to fill</li>
 </ol>
-<div class="note" data-k="stop"><i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i><p><b>"Unwell now" is a button, not a judgement.</b> If a waiting patient looks or says they are very unwell, anyone at the desk taps it. The doctor or nurse is alerted at once and decides. Software never decides who is urgent, and the desk never gives advice. On WhatsApp the only medical line is fixed text: for an emergency, call 112. <span class="lb" data-k="clinician">clinician</span></p></div>
+<div class="note" data-k="stop"><i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i><p><b>"Unwell now" is a button, not a judgement.</b> If a waiting patient looks or says they are very unwell, anyone at the desk taps it. The doctor or nurse is alerted at once and decides. Software never decides who is urgent, and the desk never gives advice. On the booking page the only medical line is fixed text: for an emergency, call 112. <span class="lb" data-k="clinician">clinician</span></p></div>
 
 <h2 id="screens"><span class="n">04</span>Screens</h2>
 <p class="sub">Phone screens are from the design prototype. The board, the walk-in panel and the last row are new, drawn for this plan with sample data.</p>
@@ -302,7 +302,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 html[data-theme=dark] .fd-tv{border-color:#3a3734}
 </style>
 <div class="shots">
-<figure><img src="img/app/waBook.webp" alt="WhatsApp chat: slot picked, visit booked, a pay button for 400 rupees, then a separate question about sharing records"><figcaption><b>WhatsApp booking</b>Slot, fee, then consent as its own question</figcaption></figure>
+<figure><img src="img/app/booking.webp" alt="Book a visit: doctor, day, slot"><figcaption><b>Booking</b>Doctor, day, slot</figcaption></figure>
 <figure><img src="img/app/dxToday.webp" alt="Today: 6 seen, 3 waiting, the next patient in the ring, two replies that need the doctor, then the queue"><figcaption><b>Today, solo clinic</b>The next patient, big. Add a walk-in with one tap</figcaption></figure>
 <figure><img src="img/app/booking-clash.webp" alt="Book a visit: the picked time is taken by another visit of the patient, so Continue is off"><figcaption><b>Book in the app</b>Warns when the patient already has a visit then</figcaption></figure>
 <figure><img src="img/app/payment.webp" alt="Payment: doctor, date, 549 rupees, and a choice of UPI, card or netbanking"><figcaption><b>Pay</b>The total first, the fee lines one tap away</figcaption></figure>
@@ -311,7 +311,7 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <figure><img src="img/app/apptDetail.webp" alt="One visit: test the call, share records, move or cancel, and three things to have ready"><figcaption><b>Move or cancel</b>Free until 2 hours before, then the clinic's rule</figcaption></figure>
 <figure><img src="img/app/abhaScan.webp" alt="Camera screen that says: point at the ABHA QR code"><figcaption><b>Scan the counter QR</b>Phase 2. Ends with a token, a counter and a wait</figcaption></figure>
 </div>
-<div class="note" data-k="warn"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><p><b>Change in these designs before release.</b> Remove the star rating <a class="lb" data-k="verified" href="sources.html#nmc-no-testimonials">verified</a>, the platform fee and the insurer discount: the patient pays only the clinic's own lines. The WhatsApp confirmation must also show the doctor's registration number. The payment screen says that paying means agreeing to the video visit: record sharing still needs its own question. Clinic booking should open on "In person", since video starts in Phase 2.</p></div>
+<div class="note" data-k="warn"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><p><b>Change in these designs before release.</b> Remove the star rating <a class="lb" data-k="verified" href="sources.html#nmc-no-testimonials">verified</a>, the platform fee and the insurer discount: the patient pays only the clinic's own lines. The confirmation must also show the doctor's registration number. The payment screen says that paying means agreeing to the video visit: record sharing still needs its own question. Clinic booking should open on "In person", since video starts in Phase 2.</p></div>
 
 <div class="ui"><div class="u-win">
 <div class="u-bar"><span class="u-av">AC</span><span class="u-t">Asha Clinic</span><span class="u-tabs"><span data-on>Today</span><span>Week</span></span><span class="u-tag">Fri 8 Jan, 11:20</span><span class="sp"></span><span class="u-in"><i class="bi bi-search"></i>Name, phone, token</span><span class="u-btn"><i class="bi bi-megaphone"></i>Running late</span><span class="u-btn" data-p><i class="bi bi-person-plus-fill"></i>Add walk-in</span></div>
@@ -351,13 +351,13 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 </div>
 <div class="u-stack">
 <div class="u-card" data-hot style="text-align:center"><p class="u-h" style="justify-content:center">Token</p><span class="u-num" style="font-size:52px">A16</span><p style="margin:5px 0 10px">about <b>30 min</b> · Room 1 · ₹500</p><div class="u-tabs" style="display:flex;margin-bottom:9px"><span class="u-g" data-on>UPI</span><span class="u-g">Cash</span><span class="u-g">Later</span></div><span class="u-btn" data-p style="width:100%;padding:9px">Give token</span></div>
-<div class="u-card"><div class="u-row"><i class="bi bi-whatsapp"></i><div><b>Send on WhatsApp</b><small>Token and live wait</small></div><span class="u-tag" data-t="green">on</span></div><div class="u-row"><i class="bi bi-printer"></i><div><b>Print slip</b></div><span class="u-tag">off</span></div></div>
+<div class="u-card"><div class="u-row"><i class="bi bi-qr-code"></i><div><b>Show QR code</b><small>Token and live wait</small></div><span class="u-tag" data-t="green">on</span></div><div class="u-row"><i class="bi bi-printer"></i><div><b>Print slip</b></div><span class="u-tag">off</span></div></div>
 </div>
 </div></div></div></div>
 <p class="ui-cap"><b>Add a walk-in (Phase 2).</b> Phone first, because one phone is often shared by a family. A close match is shown, never merged by itself. 4 waiting at 8 minutes each is 32 minutes, shown as about 30.</p>
 
 <div class="ui" data-size="phone">
-<div class="u-ph"><div class="u-ln"><span class="u-t" style="font:700 14px var(--display);color:var(--fg)">Nair Clinic</span><span class="u-sp"></span><span class="u-tag" data-t="green"><i class="bi bi-whatsapp"></i>open</span></div>
+<div class="u-ph"><div class="u-ln"><span class="u-t" style="font:700 14px var(--display);color:var(--fg)">Nair Clinic</span><span class="u-sp"></span><span class="u-tag" data-t="green"><i class="bi bi-door-open"></i>open</span></div>
 <div class="u-tiles" style="--n:4"><div class="u-tile"><small>Done</small><br><span class="u-num" data-s>10</span></div><div class="u-tile"><small>Wait</small><br><span class="u-num" data-s>4</span></div><div class="u-tile"><small>Late</small><br><span class="u-num" data-s style="color:var(--red-t)">1</span></div><div class="u-tile"><small>Booked</small><br><span class="u-num" data-s>9</span></div></div>
 <div class="u-card" data-hot style="text-align:center"><p class="u-h" style="justify-content:center">With doctor</p><span class="u-num" style="font-size:46px">12</span><br><b>Sunita Deshmukh</b></div>
 <span class="u-btn" data-p style="padding:12px;font-size:14px"><i class="bi bi-volume-up-fill"></i>Call 13</span>
@@ -374,18 +374,18 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <div class="fd-rooms"><div data-on><small>Room 1 · कमरा 1</small><b>A11</b><span>Next A12</span></div><div><small>Room 2 · कमरा 2</small><b>B6</b><span>Next B7</span></div><div><small>Room 3 · कमरा 3</small><b>C8</b><span>Next C9</span></div></div>
 <div class="fd-tvf"><i class="bi bi-clock-history"></i>Room 2 is about 25 min late<span class="u-sp"></span>टोकन दिखाएँ</div></div>
 </div>
-<p class="ui-cap"><b>Left:</b> the helper's phone in a solo clinic, built for one thumb. <b>Middle:</b> the late message, with who gets it and what they read. <b>Right:</b> the waiting-room TV. It shows token numbers only, never names or reasons.</p>
+<p class="ui-cap"><b>Left:</b> the helper's phone in a solo clinic, built for one thumb. <b>Middle:</b> the late notice, with who gets it and what they read. <b>Right:</b> the waiting-room TV. It shows token numbers only, never names or reasons.</p>
 
 <h2 id="parts"><span class="n">05</span>Parts to build</h2>
 <div class="tbl"><table><thead><tr><th>Part</th><th>What it does</th><th>Where</th><th>Phase</th></tr></thead><tbody>
 <tr><th>Schedule editor</th><td>Hours, breaks, slot length, holidays, walk-in places per hour. Copy last week</td><td>provider app</td><td>1</td></tr>
 <tr><th>Slot engine</th><td>Turns the schedule into slots. Holds a slot for 10 minutes. A database rule stops two bookings on one slot</td><td>api: front-desk</td><td>1</td></tr>
-<tr><th>WhatsApp booking flow</th><td>Buttons for slot, pay, consent, move, cancel, and "talk to a person" at every step. Typed text is matched to a button, or passed to the helper</td><td>api: front-desk + connections</td><td>1</td></tr>
+<tr><th>Booking flow</th><td>Screens for slot, pay, consent, move and cancel, and the clinic's phone number at every step. No account needed: name, phone and a free check against robots. One open booking per number</td><td>api: front-desk + site</td><td>1</td></tr>
 <tr><th>Today list</th><td>One list for all sources, with paid, consent and arrived tags. Live on every device</td><td>provider app</td><td>1</td></tr>
 <tr><th>Walk-in form</th><td>Phone, name, reason. Lists people already on that phone. "Unwell now" sends an urgent alert to the doctor or nurse</td><td>provider app</td><td>1</td></tr>
 <tr><th>Token queue</th><td>Gives numbers, orders the line, calls next, moves a late patient back</td><td>api: front-desk</td><td>1</td></tr>
 <tr><th>Wait estimate</th><td>People ahead times this doctor's recent average. Shown rounded to 5 minutes</td><td>api: front-desk</td><td>1</td></tr>
-<tr><th>Late message</th><td>Works out who is affected, shows the text, sends after one tap</td><td>api: front-desk</td><td>1</td></tr>
+<tr><th>Late notice</th><td>Works out who is affected, shows the text, sends after one tap</td><td>api: front-desk</td><td>1</td></tr>
 <tr><th>Fee tag</th><td>Shows due or paid from Billing. UPI turns to paid only when the gateway confirms, cash when the desk enters it</td><td>api: front-desk + billing</td><td>1</td></tr>
 <tr><th>Consent chip</th><td>Asks once, reads the live consent, asks again only when it ends or the purpose changes</td><td>api: record-consent</td><td>1</td></tr>
 <tr><th>Reminders</th><td>Day before and 2 hours before, with a move button</td><td>worker</td><td>1</td></tr>
@@ -419,13 +419,13 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <rect class="bs" x="740" y="102" width="130" height="58" rx="12"/><text class="t" x="754" y="127">Encounter</text><text class="m" x="754" y="145">record-consent</text>
 <rect class="bs" x="280" y="10" width="140" height="58" rx="12"/><text class="t" x="294" y="35">PatientLink</text><text class="m" x="294" y="53">record-consent</text>
 <rect class="bs" x="460" y="10" width="140" height="58" rx="12"/><text class="t" x="474" y="35">Invoice</text><text class="m" x="474" y="53">billing</text>
-<rect class="bs" x="370" y="194" width="140" height="58" rx="12"/><text class="t" x="384" y="219">Message</text><text class="m" x="384" y="237">core, WhatsApp</text>
+<rect class="bs" x="370" y="194" width="140" height="58" rx="12"/><text class="t" x="384" y="219">Message</text><text class="m" x="384" y="237">core, push</text>
 <g class="w" marker-end="url(#ar)"><path d="M140 131H186"/><path d="M370 131H324"/><path d="M560 131H514"/><path d="M690 131H736"/><path d="M410 102C410 88 372 92 358 72"/><path d="M470 102C470 88 510 92 522 72"/><path d="M440 160V190"/></g>
 </svg><figcaption>A walk-in is an Appointment with no Slot. So there is one list, one report and one way to pay, whatever the source.</figcaption></figure>
 <div class="tbl"><table><thead><tr><th>Entity</th><th>Key fields</th><th>FHIR (health data standard)</th><th>Kept for</th></tr></thead><tbody>
 <tr><th>Schedule</th><td>doctor_user_id, room, weekday, from, to, breaks, slot_minutes, walkin_every, exceptions (dates), booking_rules (JSON: hold, cut-off, late, no-show), delay_minutes, delay_set_by</td><td>Schedule</td><td>Until replaced. Old versions kept 1 year <span class="lb" data-k="assumed">assumed</span></td></tr>
 <tr><th>Slot</th><td>schedule_id, doctor_user_id, starts_at, ends_at, state (open, held, booked, blocked), held_for (a random id, not a name), hold_until. Unique: doctor and starts_at</td><td>Slot</td><td>90 days after the date <span class="lb" data-k="assumed">assumed</span></td></tr>
-<tr><th>Appointment</th><td>patient_link_id, booked_by_person_id, doctor_user_id, slot_id (empty for a walk-in), source (whatsapp, web, app, desk), source_code (which poster or link), reason, sensitive (shown as "Private visit"), status (booked, arrived, in_visit, done, cancelled, no_show), fee, invoice_id, moved_from_id, cancelled_by</td><td>Appointment</td><td>With the visit record. Cancelled ones: 1 year <span class="lb" data-k="assumed">assumed</span></td></tr>
+<tr><th>Appointment</th><td>patient_link_id, booked_by_person_id, doctor_user_id, slot_id (empty for a walk-in), source (web, app, desk), source_code (which poster or link), reason, sensitive (shown as "Private visit"), status (booked, arrived, in_visit, done, cancelled, no_show), fee, invoice_id, moved_from_id, cancelled_by</td><td>Appointment</td><td>With the visit record. Cancelled ones: 1 year <span class="lb" data-k="assumed">assumed</span></td></tr>
 <tr><th>QueueToken</th><td>appointment_id, day, series, number, state (waiting, called, with_doctor, done, late, left), place, called_at, call_count, started_at, done_at, moved_reason, moved_by. Unique: branch, day, series, number</td><td>none, internal</td><td>1 year, then only daily totals <span class="lb" data-k="assumed">assumed</span></td></tr>
 <tr><th>VisitorPass <span class="chip">new</span></th><td>admission_id, visitor_name, phone, valid_from, valid_until, issued_by</td><td>none, internal</td><td>1 year <span class="lb" data-k="assumed">assumed</span></td></tr>
 </tbody></table></div>
@@ -437,7 +437,7 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <li><code>GET /slots?doctor=&amp;from=&amp;days=</code> (public, no patient data)</li><li><code>POST /slots/{id}/hold</code> (10 minutes)</li><li><code>POST /appointments</code> (409 if the slot is gone, with the next free times)</li><li><code>PATCH /appointments/{id}</code> (move or cancel, checks the rules)</li><li><code>GET /appointments?day=&amp;doctor=</code></li><li><code>PUT /schedules/{id}</code></li></ul>
 <h4>At the desk</h4><ul><li><code>GET /people/lookup?phone=</code> or <code>?abha=</code> (name, age and file number only)</li><li><code>POST /walkins</code> (returns token and wait)</li><li><code>POST /appointments/{id}/arrive</code></li><li><code>POST /people/{id}/phone</code> (checks the person first, needs a reason, tells the old number, logged. Record and consent saves it)</li></ul></div>
 <div class="card"><h4>Queue</h4><ul><li><code>GET /queue/live?doctor=</code> (stream, one change at a time)</li><li><code>POST /queue/next?doctor=</code> (two taps give one call)</li><li><code>POST /queue/{id}/late</code></li><li><code>POST /queue/{id}/place</code> (reason needed)</li><li><code>POST /schedules/{id}/delay</code> (preview first, then send)</li><li><code>GET /display/{pairing_code}</code> (numbers and rooms only)</li><li><code>GET /desk/summary?day=today</code></li></ul>
-<h4>Outside services</h4><p>WhatsApp, UPI gateway, ABDM. All through <a href="connections.html">Connections</a>.</p></div>
+<h4>Outside services</h4><p>Push, UPI gateway, ABDM. All through <a href="connections.html">Connections</a>.</p></div>
 <div class="card"><h4>Publishes</h4><p><code>appointment.booked</code> (walk-ins too) <code>appointment.arrived</code> <code>appointment.changed</code> (moved, cancelled or no-show, new status inside). When timings change it also asks the <a href="clinic-site.html">Clinic website</a> to remake the page</p><h4>Listens to</h4><ul><li><code>visit.started</code>: token goes to "with doctor"</li><li><code>rx.signed</code>: token goes to "done"</li><li><code>revisit.booked</code>: takes the slot, adds the row, then publishes <code>appointment.booked</code>, so Billing makes the fee bill and link. The patient gets one message, from <code>revisit.booked</code></li><li><code>invoice.paid</code>: paid tag</li><li><code>consent.granted</code> <code>consent.withdrawn</code>: chip changes at once</li><li><code>policy.changed</code>: branch gets the chain's booking rules</li><li><code>patient.admitted</code>: closes the outpatient token</li></ul></div>
 </div>
 
@@ -447,7 +447,7 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <tr><td>Book, move, cancel</td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td></tr>
 <tr><td>Add walk-in, call next, mark late</td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td></tr>
 <tr><td>Move someone up the queue (with reason)</td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td></tr>
-<tr><td>Send a late message</td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td></tr>
+<tr><td>Send a late notice</td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td></tr>
 <tr><td>Take a fee</td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td></tr>
 <tr><td>Refund</td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-eye" title="can prepare, not release"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td></tr>
 <tr><td>Edit hours and booking rules</td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-check-lg" title="own hours only"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-dash" title="no"></i></td><td><i class="bi bi-check-lg" title="yes"></i></td><td><i class="bi bi-dash" title="no"></i></td></tr>
@@ -462,21 +462,21 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <h2 id="privacy"><span class="n">09</span>Privacy and safety</h2>
 <dl class="kv">
 <dt>Purpose</dt><dd>Arranging a visit and taking the fee. Seeing the medical record is another purpose, and the desk does not have it.</dd>
-<dt>Consent</dt><dd>Asked once, after the booking, in the patient's language. "Not now" never cancels a visit. Withdraw is in the same chat: one tap and a confirm.</dd>
+<dt>Consent</dt><dd>Asked once, after the booking, in the patient's language. "Not now" never cancels a visit. Withdraw is on the same page and in the app: one tap and a confirm.</dd>
 <dt>EMD's role</dt><dd>Likely processor for the clinic. <a class="lb" data-k="assumed" href="sources.html#emd-two-roles">assumed</a> <span class="lb" data-k="lawyer">lawyer</span></dd>
 <dt>In the waiting room</dt><dd>TV and voice use token numbers. No names, no reasons, no doctor speciality for a private visit.</dd>
-<dt>On a shared phone</dt><dd>WhatsApp's own policy limits health information <a class="lb" data-k="verified" href="sources.html#wa-health-data-policy">verified</a>, so WhatsApp and SMS carry the first name, time and place. Never the reason, a test, a medicine or a diagnosis. Anything more is behind a secure link: 24 hours, one use, code on first open.</dd>
+<dt>On a shared phone</dt><dd>A notification on a locked phone can be read by anyone <span class="lb" data-k="assumed">assumed</span>, so it carries only the clinic name and "something new". Never the reason, a test, a medicine or a diagnosis. Anything more opens after sign-in.</dd>
 <dt>Lookup</dt><dd>Staff see name, age and file number for their own clinic only. 30 lookups with no visit in a day raises an alert. <span class="lb" data-k="assumed">assumed</span></dd>
 <dt>Kept</dt><dd>Visits stay with the clinic's record. Tokens go after 1 year, the legal minimum. <a class="lb" data-k="verified" href="sources.html#one-year-min-retention">verified</a> Unused slots hold no names and go sooner. See <a href="#data">Data</a>.</dd>
 <dt>Audit</dt><dd>Booked by, moved by, called by, moved up by and why, merged by, refund by.</dd>
 <dt>Breach</dt><dd>Handled by core: affected people and the Data Protection Board told without delay, full details to the Board within 72 hours. <a class="lb" data-k="verified" href="sources.html#breach-72h">verified</a></dd>
 </dl>
 <h3>AI here</h3>
-<ul><li>In Phase 1 the only model use is reading a typed WhatsApp line, such as "kal subah?", and matching it to a button. If it is not sure, it shows the buttons again or passes the chat to the helper.</li><li>It never answers a health question. It does not rank patients or guess who is urgent.</li><li>Wait times are arithmetic, not a model.</li></ul>
+<ul><li>Phase 1 uses no model here. Patients pick from buttons, so there is no text to guess at.</li><li>It never answers a health question. It does not rank patients or guess who is urgent.</li><li>Wait times are arithmetic, not a model.</li></ul>
 
 <h2 id="rules"><span class="n">10</span>Rules that apply</h2>
 <div class="tbl"><table><thead><tr><th>Rule</th><th>What it means here</th><th>What we build</th><th>Label</th></tr></thead><tbody>
-<tr><th>Consent notice must stand on its own, list each data item and purpose, and link to withdrawal</th><td>The WhatsApp question "Share my records?" is a consent notice, not small talk</td><td>Short message with items, purpose and a withdraw link. Full notice one tap away</td><td><a class="lb" data-k="verified" href="sources.html#itemised-notice">verified</a></td></tr>
+<tr><th>Consent notice must stand on its own, list each data item and purpose, and link to withdrawal</th><td>The question "Share my records?" is a consent notice, not small talk</td><td>Short text with items, purpose and a withdraw link. Full notice one tap away</td><td><a class="lb" data-k="verified" href="sources.html#itemised-notice">verified</a></td></tr>
 <tr><th>Notice must be available in English or any scheduled Indian language</th><td>A clinic in Pune needs Marathi, one in Surat needs Gujarati</td><td>Notices stored by version and language. Patient picks once</td><td><a class="lb" data-k="verified" href="sources.html#notice-languages">verified</a></td></tr>
 <tr><th>Consent must be free and specific, and as easy to withdraw as to give</th><td>No sharing hidden inside "Pay" or "Book". No ticked boxes</td><td>Three separate taps: book, pay, share. Withdraw is as short as saying yes</td><td><a class="lb" data-k="verified" href="sources.html#consent-standard-withdrawal">verified</a></td></tr>
 <tr><th>People signed up before the law starts need a fresh notice</th><td>A clinic's old register or phone list, once imported</td><td>Bulk notice sender with a delivered list. Ready before the law starts, about 13 May 2027</td><td><a class="lb" data-k="verified" href="sources.html#legacy-consent">verified</a> <a class="lb" data-k="verified" href="sources.html#dpdp-date-still-may-2027">verified</a></td></tr>
@@ -484,15 +484,15 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <tr><th>The clinic stays responsible for its processor, under a valid contract</th><td>Every clinic that uses this list</td><td>Data processing agreement signed inside sign-up, before the first patient is added</td><td><a class="lb" data-k="verified" href="sources.html#processor-contract">verified</a></td></tr>
 <tr><th>Doctor's registration number on messages, websites and receipts given to patients</th><td>Every booking confirmation and fee receipt</td><td>Number is a required field in the clinic profile and is printed by the template</td><td><a class="lb" data-k="verified" href="sources.html#tpg-regno-display">verified</a></td></tr>
 <tr><th>If the clinic starts a video or phone consult, an explicit yes must be kept</th><td>Helper calls a patient to change a visit to video (Phase 2)</td><td>A yes button before the call, stored with the visit</td><td><a class="lb" data-k="verified" href="sources.html#tpg-consent">verified</a></td></tr>
-<tr><th>Maharashtra's new clinic law: rates on display in Marathi, Hindi and English, itemised bills, no charge above the shown rate. The Assembly passed it on 16 Dec 2026, start date not confirmed</th><td>Fee must be known before the patient books</td><td>Fee shown on the slot screen, on WhatsApp and on a printable rate card in three languages</td><td><a class="lb" data-k="verified" href="sources.html#mh-clinical-bill-content">verified</a> <a class="lb" data-k="verified" href="sources.html#mh-clinical-bill-passed">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
-<tr><th>Pregnancy termination visits must stay confidential</th><td>Names on a list, a TV or a WhatsApp preview can reveal it</td><td>"Private visit" hides the name and reason from the board, bills, family view, messages and reports</td><td><a class="lb" data-k="assumed" href="sources.html#mtp-confidential">assumed</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
+<tr><th>Maharashtra's new clinic law: rates on display in Marathi, Hindi and English, itemised bills, no charge above the shown rate. The Assembly passed it on 16 Dec 2026, start date not confirmed</th><td>Fee must be known before the patient books</td><td>Fee shown on the slot screen, on the clinic page and on a printable rate card in three languages</td><td><a class="lb" data-k="verified" href="sources.html#mh-clinical-bill-content">verified</a> <a class="lb" data-k="verified" href="sources.html#mh-clinical-bill-passed">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
+<tr><th>Pregnancy termination visits must stay confidential</th><td>Names on a list, a TV or a lock screen can reveal it</td><td>"Private visit" hides the name and reason from the board, bills, family view, messages and reports</td><td><a class="lb" data-k="assumed" href="sources.html#mtp-confidential">assumed</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Copy of records within 72 hours of a request</th><td>Patients ask at the desk, not by email</td><td>"Record copy" request with a 72-hour timer, passed to the Owner</td><td><a class="lb" data-k="reported" href="sources.html#mci-3-years-72h">reported</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Software for scheduling and registration is outside medical device rules, if it serves no medical purpose by itself</th><td>Booking and queue should need no device licence</td><td>Keep urgency scoring out of this module, so it stays outside</td><td><a class="lb" data-k="verified" href="sources.html#cdsco-mdsw-guidance-final">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
-<tr><th>WhatsApp: ask before writing, keep health details out, and offer a person</th><td>Confirmations, reminders, late messages</td><td>Opt-in saved at first contact. Neutral approved templates, "talk to a person" at every step, no offers from this module</td><td><a class="lb" data-k="verified" href="sources.html#wa-human-handoff">verified</a> <a class="lb" data-k="verified" href="sources.html#wa-health-data-policy">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
+<tr><th>Notifications: ask before sending, keep health details out</th><td>Confirmations, reminders, late notices</td><td>The phone asks for permission after the first booking. Neutral texts, one switch per kind, no offers from this module</td><td><a class="lb" data-k="verified" href="sources.html#wa-human-handoff">verified</a> <a class="lb" data-k="verified" href="sources.html#wa-health-data-policy">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 </tbody></table></div>
 
 <h2 id="market"><span class="n">11</span>Market</h2>
-<p><b>Today:</b> a paper register, booking calls, and WhatsApp on someone's personal phone. That is our picture from the PRD, not yet checked with clinics. <span class="lb" data-k="assumed">assumed</span></p>
+<p><b>Today:</b> a paper register, booking calls, and chats on someone's personal phone. That is our picture from the PRD, not yet checked with clinics. <span class="lb" data-k="assumed">assumed</span></p>
 <div class="tbl"><table><thead><tr><th>Product</th><th>What it gives the desk</th><th>Price seen</th><th>Label</th></tr></thead><tbody>
 <tr><th>eSushrut@Clinic (government)</th><td>Outpatient registration, billing, Find ABHA, Scan and Share</td><td>About ₹499 a month for 5 users, ₹299 after a discount. An estimate, free for the first 3 months</td><td><a class="lb" data-k="verified" href="sources.html#esushrut-clinic-features">verified</a> <a class="lb" data-k="verified" href="sources.html#esushrut-clinic-price">verified</a></td></tr>
 <tr><th>Practo Ray</th><td>Up to 50 doctors with 3,000 SMS, or unlimited doctors with 8,000 SMS. Online payment fee of 1.8% to 2% plus GST</td><td>₹999 a month (Atom) or ₹1,499 a month (Clinic Management), 1-year terms</td><td><a class="lb" data-k="verified" href="sources.html#practo-ray-price">verified</a> <a class="lb" data-k="verified" href="sources.html#practo-ray-limits">verified</a> <a class="lb" data-k="verified" href="sources.html#practo-payment-fee">verified</a></td></tr>
@@ -503,8 +503,8 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <tr><th>MocDoc</th><td>Well rated. Reviewers mention a hard first setup and want better mobile access</td><td>Not published</td><td><a class="lb" data-k="verified" href="sources.html#mocdoc-weakness">verified</a></td></tr>
 </tbody></table></div>
 <ul><li><b>Where EMD is weaker:</b> the government product already has registration and Scan and Share at a price we cannot beat, and Practo brings patients of its own. EMD brings none on day one.</li>
-<li><b>Where EMD could win:</b> two-way WhatsApp from the first release, no charge per new patient, and a booking list that feeds the doctor's follow-up loop. A flat fee also fits the October 2026 rule from the National Medical Commission against paying per patient. <a class="lb" data-k="verified" href="sources.html#nmc-no-referral-pay">verified</a></li>
-<li><b>Not checked:</b> which rivals already do full booking inside WhatsApp, a live token on the patient's phone, or a one-tap late message. We make no claim until someone tries their demos.</li></ul>
+<li><b>Where EMD could win:</b> a live token without any message bill, no charge per new patient, and a booking list that feeds the doctor's follow-up loop. A flat fee also fits the October 2026 rule from the National Medical Commission against paying per patient. <a class="lb" data-k="verified" href="sources.html#nmc-no-referral-pay">verified</a></li>
+<li><b>Not checked:</b> which rivals already offer a live token on the patient's phone, or a one-tap late message. We make no claim until someone tries their demos.</li></ul>
 <p>EMD's own plans and prices are on the <a href="index.html#pricing">main page</a>.</p>
 
 <h2 id="build"><span class="n">12</span>Build plan</h2>
@@ -513,16 +513,16 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <tr><th>2</th><td>Today list, walk-in form, people on the same phone</td><td>3 helpers who never saw it add a walk-in in under 20 seconds, median of 10 tries, on a low-cost Android phone</td></tr>
 <tr><th>3</th><td>Token queue: call, late, done, manual move with reason</td><td>Every queue rule on this page has a test. Two taps on Next call one patient, not two</td></tr>
 <tr><th>4</th><td>Offline mode</td><td>Network off for 10 minutes on two devices: both keep adding and calling, and no token number repeats after they reconnect</td></tr>
-<tr><th>5</th><td>WhatsApp booking, consent question, reminders</td><td>A test patient books in Hindi with taps only. "Not now" to sharing keeps the booking. A held slot opens again after 10 minutes</td></tr>
+<tr><th>5</th><td>Booking page, consent question, reminders</td><td>A test patient books in Hindi with taps only. "Not now" to sharing keeps the booking. A held slot opens again after 10 minutes</td></tr>
 <tr><th>6</th><td>UPI link and paid tag</td><td>The same gateway message sent three times marks one payment. A screenshot never marks anything paid</td></tr>
-<tr><th>7</th><td>Late message and wait estimate</td><td>The message goes to everyone after the current token of that doctor, and to nobody else</td></tr>
+<tr><th>7</th><td>Late notice and wait estimate</td><td>The notice goes to everyone after the current token of that doctor, and to nobody else. People without the app show as "call"</td></tr>
 <tr><th>8</th><td>Today summary</td><td>Seen, no-shows and fees match the list and the payment records to the rupee</td></tr>
 <tr><th>9</th><td>Many doctors, rooms, calendar, TV display (Phase 2)</td><td>A change on one device shows on two others and the TV within 2 seconds. The TV address holds no names, even in its data</td></tr>
 <tr><th>10</th><td>Booking rules, family bookings, duplicate merge (Phase 2)</td><td>A merge can be undone, with both records whole</td></tr>
 <tr><th>11</th><td>Scan and share (Phase 2)</td><td>In the ABDM test system, a scan gives a token without typing. A near match always asks staff</td></tr>
 <tr><th>12</th><td>Registration desk, admission request, visitor passes (Phase 3)</td><td>An outpatient becomes an admission with no field typed twice. A visitor pass stops working at its end time</td></tr>
 </tbody></table></div>
-<p>Steps 1 to 4 work with no WhatsApp, no payment and no AI. A clinic can run its queue on day one while its WhatsApp number is still being approved.</p>
+<p>Steps 1 to 4 work with no payment and no AI. A clinic can run its queue on day one.</p>
 
 <h2 id="metrics"><span class="n">13</span>Metrics</h2>
 <p class="sub">All targets are <span class="lb" data-k="assumed">assumed</span> until we time real desks.</p>
@@ -535,11 +535,11 @@ html[data-theme=dark] .fd-tv{border-color:#3a3734}
 <tr><th>People stop trusting the line</th><td>Moves need a reason and show in the day summary. Late and walk-in rules are printed on the wall card</td></tr>
 <tr><th>Wait times are wrong</th><td>Show a rounded time, update after every visit, and say "about". Send a late message early instead of a better guess</td></tr>
 <tr><th>Fake payment screenshots</th><td>Only the gateway's own message marks a UPI fee as paid</td></tr>
-<tr><th>WhatsApp is down, blocked or costs more</th><td>Booking page, SMS for the token, and the list itself need no WhatsApp. Replies cost money too since 1 Oct 2026, after 1,000 free a month <a class="lb" data-k="verified" href="sources.html#wa-service-messages-paid">verified</a>, so messages per visit are watched</td></tr>
+<tr><th>The patient has no app, or notifications are off</th><td>Live token page behind the QR code, calendar entry for the visit, and the TV. For a big delay the list shows who saw nothing, and the helper calls them</td></tr>
 <tr><th>One login shared by all staff</th><td>Phone login with a short PIN per person, so switching takes 2 seconds and the log stays true</td></tr>
 </tbody></table></div>
 <h3>Open questions</h3>
-<ul><li>Can a clinic keep its present WhatsApp number, or does it need a new one? Not checked. Decides how the first day of setup goes.</li>
+<ul><li>How many patients book by phone call today, and will they use a page? Asked in the doctor interviews. Decides how much work the desk keeps.</li>
 <li>Should a slot need payment to be held? Default is no. Some clinics may want a deposit after two no-shows.</li>
 <li>Refund timing: the design says 3 to 5 days. Depends on the gateway, not yet chosen. <span class="lb" data-k="assumed">assumed</span></li>
 <li>What must a clinic register first before Scan and Share works at its counter? See <a href="connections.html">Connections</a>.</li>

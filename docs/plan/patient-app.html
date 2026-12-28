@@ -18,7 +18,7 @@
 <p class="crumb"><a href="index.html">Whole plan</a> / For patients</p>
 <h1>Patient app</h1>
 <p class="lead">One place where a patient tracks every health measure, gets a morning brief, sees records, follows prescriptions, answers check-ins, and decides who can see what.</p>
-<div class="chips"><span class="chip" data-t="purple">Phase 1 tracker, Phase 2 full vault</span><span class="chip">All tiers</span><span class="chip">Own app: app/apps/patient</span><span class="chip">Free for patients</span><span class="chip">Replaces WhatsApp photos, plastic folder, lost slips</span></div>
+<div class="chips"><span class="chip" data-t="purple">Phase 1 tracker, Phase 2 full vault</span><span class="chip">All tiers</span><span class="chip">Own app: app/apps/patient</span><span class="chip">Free for patients</span><span class="chip">Replaces photos in chats, plastic folder, lost slips</span></div>
 <style>@media(max-width:560px){#fig-patient-app .iso-svg{margin:0 -8%}main .tbl table{min-width:560px}}.pa-code{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.pa-code span{display:grid;place-items:center;height:36px;border:1px solid var(--line-2);border-radius:9px;background:var(--card);font:700 16px var(--display);color:var(--fg)}.pa-code span[data-on]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-s)}.u-ph.pa-nav{position:relative;padding-bottom:78px}.pa-tab{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px 13px;background:var(--card);border-top:1px solid var(--line);text-align:center;font-size:10.5px;font-weight:600;color:var(--fg-3)}.pa-tab i{display:block;font-size:16px;margin-bottom:2px}.pa-tab [data-on]{color:var(--accent-t)}.pa-tab [data-r]{color:var(--red-t)}.pa-hd{display:flex;align-items:center;gap:8px;font:700 15px var(--display);color:var(--fg)}.pa-hd .sp{flex:1}.pa-c{text-align:center}.pa-date{display:grid;place-items:center;flex:none;width:44px;height:48px;border-radius:11px;background:var(--accent-s);color:var(--accent-t);font:700 10px var(--body);text-transform:uppercase}.pa-date b{font:800 18px/1 var(--display);color:var(--accent-t)}.u-ph .u-btn{min-height:34px}.u-ph .u-btn[data-w]{display:flex;width:100%}</style>
 
 <!-- figure:start -->
@@ -249,7 +249,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <dt>Tier needs</dt><dd>Same app in every tier. T1: one clinic. T2: adds pharmacy, lab and bills. T3: adds admission and discharge papers. T4: one record across branches. The clinic never gets its own copy of the app.</dd>
 <dt>Who pays</dt><dd>The clinic's plan pays, the patient does not. See <a href="index.html#pricing">pricing</a>.</dd>
 <dt>Link to the clinic side</dt><dd>Shows what the <a href="doctor.html">doctor</a> signed, the slot <a href="front-desk.html">Front desk</a> gave, the bill from <a href="billing.html">Billing</a>. Sends back bookings, replies, uploads and consent.</dd>
-<dt>Depends on</dt><dd><a href="core.html">Core</a> (sign-in, files), <a href="record-consent.html">Record and consent</a> (the record itself), <a href="connections.html">Connections</a> (WhatsApp, UPI, ABDM), <a href="intelligence.html">Clinical intelligence</a> (reading uploads, translating).</dd>
+<dt>Depends on</dt><dd><a href="core.html">Core</a> (sign-in, files), <a href="record-consent.html">Record and consent</a> (the record itself), <a href="connections.html">Connections</a> (push, UPI, ABDM), <a href="intelligence.html">Clinical intelligence</a> (reading uploads, translating).</dd>
 <dt>EMD's role here</dt><dd>Likely data <b>fiduciary</b>: EMD decides, so EMD answers to the patient directly. <a class="lb" data-k="assumed" href="sources.html#emd-two-roles">assumed</a> <span class="lb" data-k="lawyer">lawyer</span></dd>
 <dt>Design</dt><dd>Every screen is drawn in the soft look, tagged by phase in <a href="screens.html">All screens</a>.</dd>
 <dt>Tracking</dt><dd>Rules for measures, reminders, the brief, research and AI assistants are in the PRD, <a href="../PRD.md#6-tracking-everything">sections 6 to 9</a>. This page covers the rest of the app.</dd>
@@ -274,7 +274,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 </tbody></table></div>
 <h3>An app to track, a web page to answer</h3>
 <p>Tracking needs a real app: a web page cannot read a watch or ring on time. Answering a doctor needs no app: the link opens a small web page. The reasons and the comparison are in <a href="../architecture.md#3-app-flutter-or-something-else">How EMD is built</a>.</p>
-<div class="tbl"><table><thead><tr><th>Need</th><th>From a WhatsApp link, nothing to install</th><th>In the app</th></tr></thead><tbody>
+<div class="tbl"><table><thead><tr><th>Need</th><th>On the web page from the QR code, nothing to install</th><th>In the app</th></tr></thead><tbody>
 <tr><th>See the prescription, answer the check-in, book, pay</th><td>Yes, after a code</td><td>Yes, also offline to read</td></tr>
 <tr><th>Medicine reminder</th><td>Adds times to the phone's calendar. We cannot see if it was followed</td><td>Rings by itself, also in flight mode</td></tr>
 <tr><th>Watch, scale and health app data</th><td>No</td><td>Yes, Health Connect and Apple Health</td></tr>
@@ -283,17 +283,17 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 </tbody></table></div>
 <h2 id="journeys"><span class="n">03</span>Journeys</h2>
 <div class="who"><span data-w="patient">Patient</span><span data-w="staff">Clinic staff</span><span data-w="doctor">Doctor</span><span data-w="ai">AI drafts or sorts</span><span data-w="system">System</span><span data-w="partner">Other hospital</span><span data-w="stop">Hard stop</span></div>
-<h3>From WhatsApp to the record, no install (Phase 1)</h3>
+<h3>From the QR code to the record, no install (Phase 1)</h3>
 <ol class="flow">
-<li data-w="system"><small>Signed</small><b>Message goes out</b>"Your visit summary from Nair Clinic is ready." No illness, no medicine name</li>
-<li data-w="patient"><small>Tap</small><b>Link opens a page</b>The link holds a random token, never a name or visit number</li>
-<li data-w="stop"><small>Code</small><b>6-digit code</b>Sent to the phone number the clinic has. A forwarded link stops here</li>
-<li data-w="patient"><small>Who</small><b>Pick the person</b>Only when one number belongs to a family. First names only</li>
+<li data-w="system"><small>Signed</small><b>Clinic shows a QR code</b>On the doctor's or helper's screen, and on the printed prescription</li>
+<li data-w="patient"><small>Scan</small><b>Page opens</b>The code holds a random token, never a name or visit number</li>
+<li data-w="stop"><small>Check</small><b>Year of birth</b>3 tries. A code found on a table stops here</li>
+<li data-w="patient"><small>Who</small><b>Pick the person</b>Only when one phone belongs to a family. First names only</li>
 <li data-w="patient"><small>Read</small><b>Summary, medicines, next step</b>This view is written to the access log</li>
-<li data-w="patient"><small>Keep</small><b>Get the app</b>Offered once, after the page was useful</li>
+<li data-w="patient"><small>Keep</small><b>App or calendar</b>Get the app, or add the check-in, next visit and medicine times to the phone's calendar</li>
 </ol><h3>Day-3 check-in (Phase 1)</h3>
 <ol class="flow">
-<li data-w="system"><small>Day 3</small><b>Reminder arrives</b>WhatsApp says "Dr. Nair is checking on you", with a link. The question opens behind it</li>
+<li data-w="system"><small>Day 3</small><b>Reminder arrives</b>App notice "Dr. Nair is checking on you", or the calendar entry. The question opens behind it</li>
 <li data-w="patient"><small>Answer</small><b>Better, same or worse</b>Plus symptoms, or a voice note in any words</li>
 <li data-w="stop"><small>Always there</small><b>112 line</b>"Feeling faint? Call 112. Do not wait for a reply"</li>
 <li data-w="ai"><small>Sort</small><b>Translate, put worry first</b>Red-flag words use a plain list. AI never answers</li>
@@ -314,17 +314,17 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <li data-w="partner"><small>Send</small><b>Records arrive encrypted</b>Over ABDM, already structured, so no text reading</li>
 <li data-w="system"><small>File</small><b>Source stays on every item</b>"From Asha Hospital, 12 Nov". Read only</li>
 <li data-w="patient"><small>Control</small><b>Stop any time</b>Stops new sharing. Cannot recall what was already seen</li>
-</ol><h3>The WhatsApp hand-over link</h3>
-<p>Family phones, forwarded chats and stolen phones are normal, so the link alone never opens a health record.</p>
-<div class="tbl"><table><thead><tr><th>What the link opens</th><th>What we ask</th><th>Link lives</th></tr></thead><tbody>
+</ol><h3>The hand-over QR code</h3>
+<p>Family phones, papers left behind and stolen phones are normal, so the code alone never opens a health record.</p>
+<div class="tbl"><table><thead><tr><th>What it opens</th><th>What we ask</th><th>Code lives</th></tr></thead><tbody>
 <tr><th>Booking time, clinic address, map</th><td>Nothing</td><td>Until the visit</td></tr>
 <tr><th>Payment page: clinic name and amount only</th><td>Nothing</td><td>Until paid or cancelled</td></tr>
-<tr><th>Visit summary, prescription, report, receipt with service names</th><td>Code on first open on this phone, then app PIN or fingerprint</td><td>24 hours, one use <span class="lb" data-k="assumed">assumed</span></td></tr>
-<tr><th>Answer a clinic's request for access</th><td>Fresh code</td><td>Secure link, one use, or the app</td></tr>
-<tr><th>Widen access, add a person, download everything, erase</th><td>Fresh code each time, even if signed in</td><td>No link. Start inside the app only</td></tr>
-<tr><th>Stop sharing</th><td>App PIN or fingerprint, no code. Stopping must never be harder than starting</td><td>In the app, or by a reply in the clinic's WhatsApp chat</td></tr>
+<tr><th>Visit summary, prescription, report, receipt with service names</th><td>Year of birth, then sign-in to keep it: Google, Apple, passkey or email code. In the app: PIN or fingerprint</td><td>24 hours, one use <span class="lb" data-k="assumed">assumed</span></td></tr>
+<tr><th>Answer a clinic's request for access</th><td>Sign-in again</td><td>App, or the page after sign-in</td></tr>
+<tr><th>Widen access, add a person, download everything, erase</th><td>Sign-in again each time</td><td>No link. Start inside the app only</td></tr>
+<tr><th>Stop sharing</th><td>App PIN or fingerprint, no code. Stopping must never be harder than starting</td><td>In the app, or on the web page</td></tr>
 </tbody></table></div>
-<ul><li>The token is 128 random bits. We store only its hash.</li><li>WhatsApp fetches links to draw previews, so opening the page never uses up the link. Only the tap on "Continue" does. The preview says "Nair Clinic" and nothing more.</li><li>An old link is not a dead end. It shows the clinic name and one button: send a new link to the number on file.</li><li>3 wrong codes lock the link and tell the number on file. <span class="lb" data-k="assumed">assumed</span></li><li>If the patient changed phone number, the clinic updates it at the desk after checking the person. The app cannot move a record to a new number by itself.</li></ul>
+<ul><li>The token is 128 random bits. We store only its hash.</li><li>Opening the page never uses up the code. Only the tap on "Continue" does. Until then it says "Nair Clinic" and nothing more.</li><li>An old code is not a dead end. It shows the clinic name and one line: ask the desk for a new one, or sign in if you did before.</li><li>3 wrong codes lock the link and tell the number on file. <span class="lb" data-k="assumed">assumed</span></li><li>If the patient changed phone number, the clinic updates it at the desk after checking the person. The app cannot move a record to a new number by itself.</li></ul>
 <h3>When there is no signal</h3>
 <div class="grid" style="--min:230px"><div class="card"><h4>Works offline</h4><ul><li>Reminders, doses, readings: they live on the phone</li><li>Last visit summary and medicine list</li><li>Clinic phone number and address</li><li>112: a normal phone call</li><li>Allergy list, once the medical ID exists</li></ul></div><div class="card"><h4>Waits, then sends once</h4><ul><li>Check-in reply, shown as <b>not sent yet</b></li><li>Upload draft</li></ul></div><div class="card"><h4>Refuses, and says so</h4><ul><li>Book, move or pay</li><li>Give or withdraw consent. "You are offline. Access was not changed"</li><li>Send a refill request</li></ul></div></div>
 
@@ -333,8 +333,6 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 
 <h3>Phase 1: the nine-screen slice, patient half</h3>
 <div class="shots">
-<figure><img src="img/app/waBook.webp" alt="WhatsApp chat: patient picks a slot, gets a UPI link and a sharing question"><figcaption><b>Book</b>Buttons in WhatsApp. Slot, fee, consent question</figcaption></figure>
-<figure><img src="img/app/waFollow.webp" alt="WhatsApp check-in on day 3 in Hinglish: the patient is worse, the 112 line, and the doctor&#x27;s offer of a visit"><figcaption><b>Check-in on WhatsApp</b>Will change: the chat keeps only a reminder and a link</figcaption></figure>
 <figure><img src="img/app/pxVisit.webp" alt="Visit page: tablets by time of day, three medicines, reminders on, next visit 7 January"><figcaption><b>Visit summary</b>Tablets by time of day, then the next visit</figcaption></figure>
 <figure><img src="img/app/pxCheckin.webp" alt="Day 3 check-in: better, same or worse as three faces, and a call 112 button"><figcaption><b>Check-in in the app</b>Better, same, worse. 112 on the same page</figcaption></figure>
 <figure><img src="img/app/pxConsent.webp" alt="Who can see your record: a clinic until you withdraw, a lab for 6 more days, and two optional uses"><figcaption><b>Who can see your record</b>One ring per place, with the time left</figcaption></figure>
@@ -343,12 +341,12 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <div class="ui" data-size="phone">
 <div class="u-ph">
 <div class="pa-hd"><span class="u-av" data-t="blue">NC</span>Nair Clinic<span class="sp"></span><span class="u-tag">EN</span></div>
-<div class="u-card pa-c"><i class="bi bi-shield-lock-fill" style="font-size:26px;color:var(--accent)"></i><div class="u-num" data-s style="margin:7px 0 3px">Your visit summary is ready</div>Code sent to <b>••••• ••210</b></div>
-<div class="pa-code"><span>4</span><span>1</span><span>7</span><span data-on></span><span></span><span></span></div>
-<div class="u-ln"><span class="u-tag"><i class="bi bi-clock"></i>9:12 left</span><span class="u-sp"></span><span class="u-tag" data-t="purple">Send again</span></div>
+<div class="u-card pa-c"><i class="bi bi-shield-lock-fill" style="font-size:26px;color:var(--accent)"></i><div class="u-num" data-s style="margin:7px 0 3px">Your visit summary is ready</div>Which year were you born?</div>
+<div class="pa-code" style="grid-template-columns:repeat(4,1fr)"><span>1</span><span>9</span><span>7</span><span data-on></span></div>
+<div class="u-ln"><span class="u-tag"><i class="bi bi-clock"></i>works 24 hours</span><span class="u-sp"></span><span class="u-tag" data-t="purple">3 tries</span></div>
 <span class="u-btn" data-p data-w>Open summary</span>
-<div class="u-card"><div class="u-row"><span class="u-av" data-t="amber"><i class="bi bi-people-fill"></i></span><div><b>Shared phone?</b><small>New code every time</small></div><span class="u-tag" data-t="green">On</span></div><div class="u-row"><span class="u-av" data-t="red"><i class="bi bi-person-fill"></i></span><div><b>Not for you?</b><small>Tell the clinic, link closes</small></div><i class="bi bi-chevron-right"></i></div></div>
-<div class="u-ban" data-t="blue"><i class="bi bi-eye-slash"></i>Link alone shows nothing</div>
+<div class="u-card"><div class="u-row"><span class="u-av" data-t="amber"><i class="bi bi-people-fill"></i></span><div><b>Shared phone?</b><small>Asked every time</small></div><span class="u-tag" data-t="green">On</span></div><div class="u-row"><span class="u-av" data-t="red"><i class="bi bi-person-fill"></i></span><div><b>Not for you?</b><small>Closes the code</small></div><i class="bi bi-chevron-right"></i></div></div>
+<div class="u-ban" data-t="blue"><i class="bi bi-eye-slash"></i>The QR code alone shows nothing</div>
 <div class="u-ban" data-t="red"><i class="bi bi-telephone-fill"></i><b>Emergency? Call 112</b></div>
 </div>
 <div class="u-ph pa-nav">
@@ -368,7 +366,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <div class="u-ban"><i class="bi bi-arrow-repeat"></i>Bank slow? We check, you never pay twice</div>
 </div>
 </div>
-<p class="ui-cap"><b>Opened from WhatsApp, Your clinic, Pay and receipt.</b> These three differ from the design: a code before any health data, one clinic instead of a doctor search, and no platform fee line. Sample data.</p>
+<p class="ui-cap"><b>Opened from the QR code, Your clinic, Pay and receipt.</b> These three differ from the design: a check before any health data, one clinic instead of a doctor search, and no platform fee line. Sample data.</p>
 
 <h3>Start</h3>
 <div class="shots">
@@ -449,7 +447,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 </div>
 <h3>What must change in the design before we build it</h3>
 <div class="tbl"><table><thead><tr><th>Screen says</th><th>Problem</th><th>Change to</th></tr></thead><tbody>
-<tr><th>WhatsApp check-in asks "bukhar ab kaisa hai?" (how is the fever now?)</th><td>Names the illness in a chat the whole family may read, and asks for health details there <a class="lb" data-k="verified" href="sources.html#wa-health-data-policy">verified</a></td><td>A reminder and a link: "Dr. Nair is checking on you". The question opens after the code</td></tr>
+<tr><th>A check-in notice asks "bukhar ab kaisa hai?" (how is the fever now?)</th><td>Names the illness on a lock screen the whole family may read</td><td>A reminder and a link: "Dr. Nair is checking on you". The question opens after the code</td></tr>
 <tr><th>Organ scores such as "Heart, 76 of 100"</th><td>No clinical basis. Software that informs or drives care can need a device licence. <a class="lb" data-k="verified" href="sources.html#cdsco-cds-risk-class">verified</a> <span class="lb" data-k="clinician">clinician</span></td><td>Show the reading, the target and the date. No score</td></tr>
 <tr><th>"An evening walk can close the gap" under steps</th><td>That is advice, and no doctor said it</td><td>Only the target the doctor set, with the doctor's name</td></tr>
 <tr><th>Diet hand-over sends 2 conditions and 9 medicines, but no allergies</th><td>Too much, and the one thing a cook must know is missing. MFC needs diet limits and food allergies only</td><td>Calories, carb limit, allergies, texture. Separate yes. See <a href="connections.html">Connections</a></td></tr>
@@ -530,8 +528,8 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <li><code>POST /me/{person}/invoices/{id}/pay</code> returns a UPI link, same key gives the same payment</li>
 <li><code>POST /me/{person}/uploads</code> (chunks), <code>PATCH /uploads/{id}/fields</code>, <code>POST /uploads/{id}/file</code></li>
 <li><code>POST /me/{person}/data-requests</code></li>
-</ul><p>Every call checks two things: this device belongs to the user, and the user may act for <code>{person}</code>.</p><p>For other modules (inside the API): <code>patient.make_link(person, org, target, risk)</code> returns a link for one use. <code>core.notify()</code> calls it for every message that carries a link.</p></div>
-<div class="card"><h4>Starts (the owner module publishes)</h4><p><code>appointment.booked</code> <code>appointment.changed</code> <code>reply.received</code> <code>consent.granted</code> <code>consent.withdrawn</code> <code>order.placed</code> <code>feedback.received</code> <code>diet.handoff.requested</code></p><h4>Listens to</h4><p><code>rx.signed</code> (visits only, ward orders send no message) <code>checkin.sent</code> <code>revisit.booked</code> <code>appointment.changed</code> <code>invoice.issued</code> <code>invoice.paid</code> <code>report.released</code> <code>order.dispensed</code> <code>record.viewed</code> <code>patient.discharged</code> <code>claim.settled</code></p><h4>One rule for messages</h4><p>Each event becomes one message on one channel: app push if installed and allowed, else WhatsApp, else SMS. WhatsApp and SMS carry a reminder or a secure link, never an illness, test, result, medicine name or file. Every automatic chat offers "talk to a person". <a class="lb" data-k="verified" href="sources.html#wa-human-handoff">verified</a> WhatsApp now charges for replies as well as reminders, <a class="lb" data-k="verified" href="sources.html#wa-service-messages-paid">verified</a> so longer talk belongs in the app.</p><h4>Outside services</h4><p>WhatsApp, SMS, UPI, text reading, translation, ABDM, video. All through <a href="connections.html">Connections</a>.</p></div>
+</ul><p>Every call checks two things: this device belongs to the user, and the user may act for <code>{person}</code>.</p><p>For other modules (inside the API): <code>patient.make_link(person, org, target, risk)</code> returns a link for one use. The clinic app shows it as a QR code.</p></div>
+<div class="card"><h4>Starts (the owner module publishes)</h4><p><code>appointment.booked</code> <code>appointment.changed</code> <code>reply.received</code> <code>consent.granted</code> <code>consent.withdrawn</code> <code>order.placed</code> <code>feedback.received</code> <code>diet.handoff.requested</code></p><h4>Listens to</h4><p><code>rx.signed</code> (visits only, ward orders send no message) <code>checkin.sent</code> <code>revisit.booked</code> <code>appointment.changed</code> <code>invoice.issued</code> <code>invoice.paid</code> <code>report.released</code> <code>order.dispensed</code> <code>record.viewed</code> <code>patient.discharged</code> <code>claim.settled</code></p><h4>One rule for messages</h4><p>Each event becomes one app notice. It carries a neutral line, never an illness, test, result, medicine name or file. No app: the same thing waits on the web page, its date is in the phone's calendar if the patient added it, and an urgent one goes on the clinic's call list. EMD sends no WhatsApp and no SMS.</p><h4>Outside services</h4><p>Push, email for sign-in codes, UPI, text reading, translation, ABDM, video. All through <a href="connections.html">Connections</a>.</p></div>
 </div>
 
 <h2 id="roles"><span class="n">08</span>Who can do what</h2>
@@ -587,8 +585,8 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <tr><th>Video consults (Phase 2)</th><td>Telemedicine Practice Guidelines 2020: some medicines need a first video call, some are banned. Doctor's registration number is always shown</td><td>Consult mode and first or follow-up stored with each call. Complaint route on every visit</td><td><a class="lb" data-k="verified" href="sources.html#tpg-drug-lists">verified</a> <a class="lb" data-k="verified" href="sources.html#tpg-regno-display">verified</a></td></tr>
 <tr><th>AI and patients</th><td>AI may not counsel a patient or prescribe. A guideline, not binding, says tell people when AI was used and let them opt out</td><td>"Read by AI, please check" on uploads. Switch to keep originals only</td><td><a class="lb" data-k="verified" href="sources.html#tpg-platform-duties">verified</a> <a class="lb" data-k="verified" href="sources.html#icmr-ai-2023">verified</a></td></tr>
 <tr><th>Listing doctors</th><td>Medical council rules of October 2026 cover platforms too: no paid ranking, no fake or paid reviews</td><td>No ratings, reviews or paid slots, here or on the <a href="clinic-site.html">Clinic website</a></td><td><a class="lb" data-k="verified" href="sources.html#nmc-ad-guidelines-2026">verified</a> <a class="lb" data-k="verified" href="sources.html#nmc-no-paid-ranking">verified</a></td></tr>
-<tr><th>Medicines</th><td>A prescription goes to a pharmacy only if the patient says so, and to any pharmacy they pick. No final e-pharmacy rules yet. WhatsApp bans sale of prescription drugs</td><td>"Send to" is a choice, never automatic. Refills start in the app, not in a chat. EMD is not the seller</td><td><a class="lb" data-k="verified" href="sources.html#tpg-pharmacy-choice">verified</a> <a class="lb" data-k="verified" href="sources.html#epharmacy-still-pending">verified</a> <a class="lb" data-k="verified" href="sources.html#wa-medicine-sale-ban">verified</a></td></tr>
-<tr><th>WhatsApp and health data</th><td>WhatsApp's own policy: no telemedicine, and no health information where rules ask for stronger protection</td><td>Links and neutral reminders only. Reports and the ABHA number stay behind the code</td><td><a class="lb" data-k="verified" href="sources.html#wa-health-data-policy">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
+<tr><th>Medicines</th><td>A prescription goes to a pharmacy only if the patient says so, and to any pharmacy they pick. No final e-pharmacy rules yet</td><td>"Send to" is a choice, never automatic. Refills start in the app, not in a chat. EMD is not the seller</td><td><a class="lb" data-k="verified" href="sources.html#tpg-pharmacy-choice">verified</a> <a class="lb" data-k="verified" href="sources.html#epharmacy-still-pending">verified</a></td></tr>
+<tr><th>Health words on a lock screen</th><td>Anyone near the phone can read a notification</td><td>Links and neutral reminders only. Reports and the ABHA number stay behind the code</td><td><a class="lb" data-k="verified" href="sources.html#wa-health-data-policy">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>UPI fee</th><td>Merchants pay 0.4% above ₹2,000 and may not add it to the bill. Up to ₹2,000 is free</td><td>No fee line for the patient</td><td><a class="lb" data-k="verified" href="sources.html#upi-mdr-2026">verified</a></td></tr>
 <tr><th>ABDM (Phase 2)</th><td>Not needed for a clinic to treat a patient. Needed to fetch records from other hospitals: ABHA, a consent manager, approved software</td><td>Health data shaped as FHIR from day one, so ABDM is an add-on. The app needs its own security audit <a class="lb" data-k="reported" href="sources.html#wasa-separate-apps">reported</a></td><td><a class="lb" data-k="reported" href="sources.html#milestone-meaning">reported</a></td></tr>
 <tr><th>HIPAA</th><td>A US health privacy law. An India-only app falls outside it, so naming it misleads people</td><td>Remove every mention, use plain claims we can show</td><td><a class="lb" data-k="verified" href="sources.html#hipaa-not-applicable">verified</a> <a class="lb" data-k="verified" href="sources.html#landing-hipaa-claims">verified</a></td></tr>
@@ -596,7 +594,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <p>The largest fines are for weak security (up to ₹250 crore), and for a hidden breach or misused child data (up to ₹200 crore each). <a class="lb" data-k="verified" href="sources.html#penalties">verified</a> That is why the link gate and the consent list come before any new feature.</p>
 
 <h2 id="market"><span class="n">11</span>Market</h2>
-<p>Today most of this lives in WhatsApp chats, gallery photos and a plastic folder. <span class="lb" data-k="assumed">assumed</span></p>
+<p>Today most of this lives in chats, gallery photos and a plastic folder. <span class="lb" data-k="assumed">assumed</span></p>
 <h3>Apps a patient can use today</h3>
 <div class="tbl"><table><thead><tr><th>Who</th><th>What the patient gets</th><th>Price to the patient</th><th>Label</th></tr></thead><tbody>
 <tr><th>Aarogya Setu 2.0</th><td>Government app: ABHA, record storage, report scanning, AI insights, vitals, reminders, wearable sync, doctor booking and video consults</td><td>Not checked</td><td><a class="lb" data-k="verified" href="sources.html#aarogya-setu-2">verified</a></td></tr>
@@ -638,14 +636,14 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <h2 id="metrics"><span class="n">13</span>Metrics</h2>
 <p class="sub">All targets are <span class="lb" data-k="assumed">assumed</span> until real patients use it. Counted without reading health content, and never on a child's profile.</p>
 <div class="grid" style="--min:170px"><div class="card"><h4>Link to record</h4><b>70% or more</b> of people who tap reach the summary</div><div class="card"><h4>Wrong person</h4><b>0</b> records opened by someone the patient did not allow</div><div class="card"><h4>Check-in replies</h4><b>50% or more</b>, on any channel</div><div class="card"><h4>Comes back</h4><b>30% or more</b> open it again before the next visit</div><div class="card"><h4>Consent understood</h4><b>8 of 10</b> test users can say who sees their record</div><div class="card"><h4>Withdraw works</h4><b>under 1 minute</b> from open to done</div><div class="card"><h4>Upload checked</h4><b>90% or more</b> of files reviewed the same day</div><div class="card"><h4>Double payments</h4><b>0</b>, always</div></div>
-<p>We do not chase time in the app. A patient who reads the plan on WhatsApp and gets better is a success. Targets for the tracker: <a href="../PRD.md#14-how-we-know-it-works">PRD, section 14</a>.</p>
+<p>We do not chase time in the app. A patient who reads the plan on the web page and gets better is a success. Targets for the tracker: <a href="../PRD.md#14-how-we-know-it-works">PRD, section 14</a>.</p>
 
 <h2 id="risks"><span class="n">14</span>Risks and open questions</h2>
 <div class="tbl"><table><thead><tr><th>Risk</th><th>What we do</th></tr></thead><tbody>
-<tr><th>Nobody installs another health app</th><td>The doctor's link needs no install. The app is offered once, when it helps</td></tr>
+<tr><th>Nobody installs another health app</th><td>The QR page needs no install. The app is offered there, when it helps. We count how many scan and how many install</td></tr>
 <tr><th>The government app already has a record locker</th><td>Lead with the patient's own doctor and the follow-up. The vault comes second</td></tr>
-<tr><th>Record opened by the wrong family member</th><td>Code on first open, person picker, name banner, neutral message text, access log</td></tr>
-<tr><th>Code by SMS fails or arrives late</th><td>Second try on WhatsApp, then a call to the clinic desk. We measure code failures from day one</td></tr>
+<tr><th>Record opened by the wrong family member</th><td>Year of birth on first open, person picker, name banner, neutral text, access log</td></tr>
+<tr><th>Sign-in fails, or the patient has no email</th><td>Google sign-in is already on nearly every Android phone <span class="lb" data-k="assumed">assumed</span>. Else the desk shows a new QR code. We measure failures from day one</td></tr>
 <tr><th>Text reading gets a value wrong</th><td>Patient confirms each unclear field. Drafts never count as facts. Original always one tap away</td></tr>
 <tr><th>Patient waits for a reply in an emergency</th><td>112 box on every such screen, "sent, not read yet" status, no promise of a reply time</td></tr>
 <tr><th>Building everything before the first 10 doctors pay</th><td>All screens exist with made-up answers, but only the Phase 1 ones get a server. The gate in the <a href="index.html#roadmap">roadmap</a> decides the rest</td></tr>
@@ -657,8 +655,8 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <li>Erase or keep? India's 2016 health record standards say a record is never destroyed in a person's lifetime. <a class="lb" data-k="verified" href="sources.html#ehr-2016">verified</a> The data law says erase on request. Which wins for a private clinic? Until we know, we lock and never erase. <span class="lb" data-k="lawyer">lawyer</span></li>
 <li>Do we need our own ABHA screens at all? Aarogya Setu 2.0 already makes an ABHA and shares by consent <a class="lb" data-k="verified" href="sources.html#aarogya-setu-users">verified</a>. We could accept its scan and skip create. Steps and costs: <a href="compliance.html#abdm">Rules and compliance</a>.</li>
 <li>Which cheap phones stop reminders? Test on six before release. Why: <a href="../architecture.md#6-reminders-and-the-morning-brief">How EMD is built</a>.</li>
-<li>May a prescription PDF ever go into the WhatsApp chat? Today the answer is no: link only. That changes only if a lawyer clears it against WhatsApp's health policy. <a class="lb" data-k="verified" href="sources.html#wa-health-data-policy">verified</a> <span class="lb" data-k="lawyer">lawyer</span></li>
-<li>May the "better, same, worse" buttons sit inside WhatsApp? Today they open behind the link, which costs the patient one more tap. <span class="lb" data-k="lawyer">lawyer</span></li>
+<li>Is a QR code plus the year of birth enough before a prescription is shown? <span class="lb" data-k="lawyer">lawyer</span></li>
+<li>Does a calendar entry bring people back for the day 3 check-in as well as a notice does? We test both in the first clinics.</li>
 <li>What counts as proof of parenthood in an app: the parent's ABHA, DigiLocker, or a check at the clinic desk? <span class="lb" data-k="lawyer">lawyer</span></li>
 <li>Can a clinic staff member take a spoken yes from a patient who cannot read? <span class="lb" data-k="lawyer">lawyer</span></li>
 <li>Which three languages after Hindi? Depends on where the first 10 doctors are.</li>
