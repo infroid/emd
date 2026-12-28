@@ -170,11 +170,11 @@ function ScreenShare({ nav, params }) {
         <Way at={0} ride="report" from={{ name: 'You', t: 'You' }} to={{ name: doc.name, icon: 'person', t: doc.name, s: doc.hospital }} label={`From you to ${doc.name}, ${doc.spec}, ${doc.hospital}. They can view, not download or change. Nothing is shared yet`} />
         <p className="center gap-t">Every {kind} dated {days}</p>
         {span.none && <p className="small muted center">A record without a date counts as of today.</p>}
-        <div className="gap-l" />
+        <div className="gap-m" />
         <div role="group" aria-label="Share with"><Keys big items={DOCTORS.slice(0, 3).map(d => ({ obj: window.DB.faceOf(d.name), label: d.name.replace(/^Dr\. \S+ /, 'Dr. '), aria: `${d.name}, ${d.spec}, ${d.hospital}`, on: pick === d.id, onClick: () => setPick(d.id) }))} /></div>
-        <div className="gap-l" />
+        <div className="gap-m" />
         <MSeg label="Access ends after" options={['24 hours', '7 days', '30 days']} value={expiry} onChange={setExpiry} />
-        <div className="gap-l" />
+        <div className="gap-m" />
         <Signs items={[{ icon: 'eye', t: 'View only' }, { icon: 'x-circle', t: 'Stop any time' }]} />
       </div>
       <Foot note="What was seen cannot be taken back"><MButton block onClick={share}>Share for {expiry}</MButton></Foot>

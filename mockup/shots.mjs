@@ -17,7 +17,7 @@ const book = async (p) => { await tapOn(p, '.rings button', '.keys button:has-te
 const pay = async (p) => { await book(p); await tapOn(p, '.foot .btn', '.btn:has-text("Pay")'); };
 const paid = async (p) => { await pay(p); await tapOn(p, '.foot .btn', 'h2:has-text("You are booked")'); };
 // Photograph a report and confirm what the app was not sure about
-const read = async (p) => { await tapOn(p, '.keys button', '.kv, .row .v'); while (!flat && await L(p, '[aria-label*="Please check"]').count()) { await tapOn(p, '[aria-label*="Please check"]', '.sheet .foot .btn, .sheet .btn'); await L(p, '.sheet .btn').first().click(); await p.waitForTimeout(700); } await p.waitForTimeout(4000); };
+const read = async (p) => { await tapOn(p, '.keys button', '[aria-label*="Please check"]'); while (!flat && await L(p, '[aria-label*="Please check"]').count()) { await tapOn(p, '[aria-label*="Please check"]', '.sheet .foot .btn, .sheet .btn'); await L(p, '.sheet .btn').first().click(); await p.waitForTimeout(700); } await p.waitForTimeout(4000); };
 const HEART = 'svg [aria-label*="Heart"], .body-heart', list = (yes, ...shots) => (yes ? shots : []);   // the page in site/ shows a few steps more than the parked flat one
 const SHOTS = [   // name, screen, what to do first, what the finger taps next
   ['home', 'home'], ['sos', 'sos', null, '.dome'], ['soshold', 'sos', hold], ['sospending', 'sosPending', null, '.foot .btn'],

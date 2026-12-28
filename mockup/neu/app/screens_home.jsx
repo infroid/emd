@@ -68,7 +68,7 @@ function ScreenHome({ nav }) {
       <MLargeHead greeting="Good afternoon" title={USER.first}
         trailing={<MIconBtn icon="bell" dot={NOTIFS.some(n => n.unread)} onClick={() => nav.push('notifications')} ariaLabel="Notifications" />} />
       <div className="scroll">
-        <Dial parts={dose.track.map(t => (t.state === 'taken' ? 'done' : t.state === 'overdue' ? 'late' : 'todo'))}
+        <Dial size={248} parts={dose.track.map(t => (t.state === 'taken' ? 'done' : t.state === 'overdue' ? 'late' : 'todo'))}
           taken={taken} onClick={() => (d ? dose.setPending(d) : setList(true))} label={d ? `Take ${d.med.name} ${due}` : 'Doses today'}>
           {d ? <>
             <Obj name={dose.medObj(d.med.type)} size={64} />
@@ -84,7 +84,7 @@ function ScreenHome({ nav }) {
         <button type="button" className="under" onClick={() => setList(true)}>{dose.takenCount} of {dose.total} doses taken<I name="chevron-right" /></button>
         {dose.blocked.length > 0 && <Slab>{dose.blocked.map(b => <MRow key={b.id} pic={dose.medObj(b.med.type)} title={`${b.med.name}, ${dose.fmt(b.at)}`} sub="No dose recorded, ask your prescriber" tone="warn" onClick={() => nav.push('rxDetail', { id: b.med.id })} />)}</Slab>}
         {next && <Slab><MRow lead={<Avatar name={next.doc}>{next.initials}</Avatar>} title={next.doc} sub={`${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} chev={false} end={leaf && <Leaf {...leaf} />} ariaLabel={`${next.doc}, ${next.when.replace(',', '')}, ${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} onClick={() => nav.push('apptDetail', { id: next.id })} /></Slab>}
-        <div className="gap-l" />
+        <div className="gap-m" />
         <Rings items={[...rings.map(v => vitalRing(v, () => nav.push('vitalDetail', { metric: v.key }))), { obj: 'heartmonitor', label: 'Your health', onClick: () => nav.push('track') }]} />
       </div>
       {list && <DosesSheet dose={dose} onClose={() => setList(false)} onAll={() => nav.push('rx')} />}
