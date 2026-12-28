@@ -56,7 +56,7 @@ class EmdCheck extends StatelessWidget {
     on: on,
     buzz: true,
     builder: (context, down) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 11),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 16,

@@ -26,6 +26,20 @@ final newPrescriptionProvider = Provider.autoDispose<Visit?>((ref) {
       .firstOrNull;
 });
 
+/// Whom this person looks after, for Home. Somebody without medicines of their own sees the day of the [first] of them in place of the dial.
+/// For everybody else an [sos] comes before everything, and the [others] are rows. All empty when it did not load.
+typedef CaredOnHome = ({List<CaredPerson> first, List<CaredPerson> sos, List<CaredPerson> others});
+
+final caredOnHomeProvider = Provider.autoDispose<CaredOnHome>((ref) {
+  final all = ref.watch(caredPeopleProvider).value ?? const [];
+  if (ref.watch(currentMedicinesProvider)?.isEmpty ?? false) return (first: all, sos: const [], others: const []);
+  return (
+    first: const [],
+    sos: all.where((p) => p.sosAt != null).toList(),
+    others: all.where((p) => p.sosAt == null).toList(),
+  );
+});
+
 /// What helps most once the first medicine is there. One at a time, and only as long as Home has no readings to show in its place.
 enum NextStep { contact, medicalId }
 

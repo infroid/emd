@@ -32,6 +32,8 @@ writes the mock's data and generates the client in `packages/emd_api`. With `--c
 8. **Long lists** answer `{ items, next }` and take `cursor`. Short ones (under 100 for life) are a plain array.
 9. **Health data says who, what and until when.** Every sharing, view and consent carries the recipient, the kinds of record, and an end.
 10. **What stays on the phone is not in here:** readings, doses taken, how many are left, reminders, the answers of the morning brief. See `emd_core`.
+    Two things leave it, each after its own consent and only as far as that goes: the one page for a doctor (`shareDoctorView`), and the
+    day for somebody who looks after the person (`sendCareDay`).
 
 The sample day is **Friday 12 June 2026, 1:05 PM in India** (`2026-06-12T07:35:00Z`). Every sample date is counted from there.
 

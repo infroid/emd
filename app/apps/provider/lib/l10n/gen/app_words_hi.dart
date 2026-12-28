@@ -2581,7 +2581,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get entryWhich => 'अभी आप कहाँ काम कर रहे हैं?';
+  String get entryWhich => 'काम की जगह चुनें';
 
   @override
   String get entryShared => 'साझा कंप्यूटर';

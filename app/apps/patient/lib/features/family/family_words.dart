@@ -29,6 +29,19 @@ extension FamilyWords on BuildContext {
     return at.indiaDay.since(say.now.indiaDay).abs() > 1 ? said : said[0].toLowerCase() + said.substring(1);
   }
 
+  /// "today's medicines, SOS", inside a sentence. A name such as SOS keeps its letters.
+  String itemsSaid(Iterable<CareItem> items) => [
+    for (final i in items)
+      if (words.careItem(i.name) case final name) i == CareItem.sos ? name : name[0].toLowerCase() + name.substring(1),
+  ].join(', ');
+
+  /// The last day of a consent that begins today.
+  Day endOf(CareLength length) => say.now.indiaDay.add(switch (length) {
+    CareLength.thirtyDays => 30,
+    CareLength.sixMonths => 182,
+    CareLength.oneYear => 365,
+  });
+
   String kindsOf(IncomingShare share) => asLine(share.recordKinds.map((k) => words.familyKind(k.name)));
 
   /// Back to the person's own page, also when this one was opened from a link.

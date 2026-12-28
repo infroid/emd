@@ -262,5 +262,16 @@
   "logIsRight": "क्या यह सही है?",
   "logYesSave": "हाँ, सेव करें",
   "logChangeIt": "बदलें",
-  "logAgain": "फिर से मापें"
+  "logAgain": "फिर से मापें",
+  "careItem": "{item, select, doses{आज की दवाएँ} missedDose{छूटी खुराक} visits{अगली मुलाक़ात} lowStock{कम बची दवाएँ} readings{माप} sos{SOS} other{{item}}}",
+  "careTaken": "{all} में से {n} ली",
+  "careNotMarked": "{n, plural, =1{1 खुराक का निशान नहीं} other{{n} खुराकों का निशान नहीं}}",
+  "careNoNews": "अभी कोई ख़बर नहीं",
+  "careSos": "SOS भेजा, {time}",
+  "careSayPerson": "{name}, {state}",
+  "newsDoseMissed": "{who}: एक खुराक का निशान नहीं",
+  "newsRelativeSos": "{who} ने SOS भेजा",
+  "newsCarerJoined": "{who} अब आपका ध्यान रखते हैं",
+  "newsCarerLeft": "{who} अब आपका ध्यान नहीं रखते",
+  "newsCareEnded": "अब आप {who} का ध्यान नहीं रखते"
 }

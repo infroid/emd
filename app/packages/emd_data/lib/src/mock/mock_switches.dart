@@ -35,6 +35,9 @@ class MockSwitches {
   /// Every payment fails at the bank, nothing is charged.
   bool bankSaysNo = false;
 
+  /// Somebody the person looks after sent an SOS a few minutes ago.
+  bool relativeSos = false;
+
   /// A visit can be joined at any time.
   bool anyTime = false;
 }

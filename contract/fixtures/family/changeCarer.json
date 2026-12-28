@@ -1,0 +1,15 @@
+{
+  "id": "carer-aanya",
+  "name": "Aanya Patel",
+  "relation": "spouse",
+  "phone": "+910000000091",
+  "state": "active",
+  "items": [
+    "doses",
+    "visits",
+    "low_stock",
+    "sos"
+  ],
+  "endsAt": "2026-12-08T18:29:00Z",
+  "lastSeenAt": "2026-06-12T03:10:00Z"
+}

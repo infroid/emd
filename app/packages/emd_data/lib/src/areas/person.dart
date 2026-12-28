@@ -7,6 +7,7 @@ import '../net/api.dart';
 import '../net/kept.dart';
 import 'consents.dart';
 import 'doctors.dart';
+import 'family.dart';
 import 'record_shares.dart';
 import 'rights.dart';
 import 'visits.dart';
@@ -155,6 +156,7 @@ class PersonRepository {
     doctorViewsProvider,
     doctorViewProvider,
     aiAssistantsProvider,
+    carersProvider,
     heldDataProvider,
     visitsProvider,
     visitProvider,

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/medical_id.dart';
+import '../../shared/visit_words.dart';
 import 'widgets/call_key.dart';
 
 /// Who is told in an SOS, and who is called first.
