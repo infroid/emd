@@ -63,7 +63,10 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 ## Hindi reader
 
-- All of `words_hi.arb`, first the consents, SOS and medicines. The doctor search finds English words only.
+- Nobody has checked the Hindi yet. `HINDI.md` holds the word chosen for each thing and says how to make the sheet for a reader and take the
+  corrections back. First the terms, then SOS, consents, medicines, readings and payments.
+- Words where people may say something else than the draft: बीपी for रक्तचाप, इमरजेंसी for आपातकालीन, अपॉइंटमेंट for मुलाकात.
+- The doctor search finds English words only.
 
 ## Owner
 
