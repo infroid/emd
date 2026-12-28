@@ -39,7 +39,12 @@ class NotificationsScreen extends ConsumerWidget {
         ],
       ),
       children: [
-        AsyncView(news, onRetry: () => ref.invalidate(notificationsProvider), builder: (_, page) => _News(page)),
+        AsyncView(
+          news,
+          part: true,
+          onRetry: () => ref.invalidate(notificationsProvider),
+          builder: (_, page) => _News(page),
+        ),
         // it is on the phone, so it is there without a connection too
         if (news.hasError && page == null && brief != null) ...[
           const Gap.group(),

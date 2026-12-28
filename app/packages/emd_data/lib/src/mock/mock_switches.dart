@@ -8,6 +8,9 @@ class MockSwitches {
 
   bool offline = false;
 
+  /// The phone has copies from before, for when it is [offline] from the start.
+  bool usedBefore = true;
+
   /// Every call answers "server fault".
   bool failing = false;
 

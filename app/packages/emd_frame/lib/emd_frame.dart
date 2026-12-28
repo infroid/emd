@@ -8,6 +8,7 @@ export 'src/async_view.dart';
 export 'src/frame_words.dart';
 export 'src/go.dart';
 export 'src/in_language.dart';
+export 'src/page_faults.dart';
 export 'src/pictures.dart';
 export 'src/preview/desk.dart' show PreviewApp, isPreview, previewComputerProvider;
 export 'src/screens.dart';

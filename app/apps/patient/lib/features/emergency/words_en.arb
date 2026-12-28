@@ -131,15 +131,6 @@
       }
     }
   },
-  "emergencyBackOnline": "You are back online.",
-  "emergencyTryOrCall": "{where, select, known{Try again now or call 112.} other{Try again now, or call 112 and say where you are.}}",
-  "@emergencyTryOrCall": {
-    "placeholders": {
-      "where": {
-        "type": "String"
-      }
-    }
-  },
   "emergencyTheirEstimate": "Their estimate, not live. Nobody is confirmed to have left.",
   "emergencyTheyLackIt": "They do not have your location, so call 112 and say where you are.",
   "emergencyWaiting": "waiting",
@@ -696,5 +687,6 @@
         "type": "String"
       }
     }
-  }
+  },
+  "emergencyKeepsTrying": "Keeps trying"
 }

@@ -137,12 +137,6 @@ abstract class AppWords {
   /// **'Connect to the internet and try again.'**
   String get offlineBody;
 
-  /// No description provided for @offlineSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline, saved copy'**
-  String get offlineSaved;
-
   /// No description provided for @faultTitle.
   ///
   /// In en, this message translates to:
@@ -256,6 +250,54 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You are signed out. Sign in again.'**
   String get sessionEnded;
+
+  /// No description provided for @noInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet'**
+  String get noInternet;
+
+  /// No description provided for @noInternetSince.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet, updated {at}'**
+  String noInternetSince(String at);
+
+  /// No description provided for @mayBeOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of this may be old'**
+  String get mayBeOld;
+
+  /// No description provided for @mayBeOldSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of this is from {at}'**
+  String mayBeOldSince(String at);
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get refresh;
+
+  /// No description provided for @needsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'This page needs the internet'**
+  String get needsInternet;
+
+  /// No description provided for @needsInternetToo.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs the internet'**
+  String get needsInternetToo;
+
+  /// No description provided for @notLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not loaded'**
+  String get notLoaded;
 
   /// No description provided for @abhaTitle.
   ///
@@ -2561,6 +2603,12 @@ abstract class AppWords {
   /// **'{n} to measure'**
   String briefToMeasure(int n);
 
+  /// No description provided for @briefNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages missing'**
+  String get briefNoMessages;
+
   /// No description provided for @doctorsTitle.
   ///
   /// In en, this message translates to:
@@ -3677,18 +3725,6 @@ abstract class AppWords {
   /// **'{where, select, known{Call 112.} other{Call 112 and say where you are.}}'**
   String emergencyJustCall(String where);
 
-  /// No description provided for @emergencyBackOnline.
-  ///
-  /// In en, this message translates to:
-  /// **'You are back online.'**
-  String get emergencyBackOnline;
-
-  /// No description provided for @emergencyTryOrCall.
-  ///
-  /// In en, this message translates to:
-  /// **'{where, select, known{Try again now or call 112.} other{Try again now, or call 112 and say where you are.}}'**
-  String emergencyTryOrCall(String where);
-
   /// No description provided for @emergencyTheirEstimate.
   ///
   /// In en, this message translates to:
@@ -4804,6 +4840,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{event, select, answered{Service answered} crewNamed{Crew named} abhaAccessGranted{Records opened} crewArrived{Crew arrived} admitted{Admitted} other{}}'**
   String emergencyStep(String event);
+
+  /// No description provided for @emergencyKeepsTrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps trying'**
+  String get emergencyKeepsTrying;
 
   /// No description provided for @familyTitle.
   ///
@@ -10859,6 +10901,30 @@ abstract class AppWords {
   /// **'For bright sun'**
   String get profileClearEdgesWhy;
 
+  /// No description provided for @profileNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Without internet'**
+  String get profileNoInternet;
+
+  /// No description provided for @profileCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep copies'**
+  String get profileCopies;
+
+  /// No description provided for @profileCopiesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines, visits, records, cards'**
+  String get profileCopiesOf;
+
+  /// No description provided for @profileCopiesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off, for a shared phone'**
+  String get profileCopiesOff;
+
   /// No description provided for @records.
   ///
   /// In en, this message translates to:
@@ -13247,18 +13313,6 @@ abstract class AppWords {
   /// **'{n} readings in a row {side, select, above{above target} other{below target}}'**
   String trackInARow(int n, String side);
 
-  /// No description provided for @trackMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Message {name}'**
-  String trackMessage(String name);
-
-  /// No description provided for @trackFindDoctor.
-  ///
-  /// In en, this message translates to:
-  /// **'Find a doctor'**
-  String get trackFindDoctor;
-
   /// No description provided for @trackLast.
   ///
   /// In en, this message translates to:
@@ -13874,7 +13928,7 @@ abstract class AppWords {
   /// No description provided for @trackWrong.
   ///
   /// In en, this message translates to:
-  /// **'Press a wrong one to remove it'**
+  /// **'Press a wrong one to correct it'**
   String get trackWrong;
 
   /// No description provided for @trackRemoveAsk.
@@ -13882,18 +13936,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Remove {value}?'**
   String trackRemoveAsk(String value);
-
-  /// No description provided for @trackRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove'**
-  String get trackRemove;
-
-  /// No description provided for @trackRemoved.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading removed'**
-  String get trackRemoved;
 
   /// No description provided for @trackYourGoal.
   ///
@@ -14327,59 +14369,23 @@ abstract class AppWords {
   /// **'Cancel this payment'**
   String get visitsStopPaying;
 
-  /// No description provided for @visitsNotCharged.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was charged. Nothing is booked yet.'**
-  String get visitsNotCharged;
-
-  /// No description provided for @visitsWasCharged.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} was charged, but nothing is booked. It comes back by {date}.'**
-  String visitsWasCharged(String amount, String date);
-
-  /// No description provided for @visitsWasChargedOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} was charged, but nothing is booked. It goes back to you.'**
-  String visitsWasChargedOpen(String amount);
-
   /// No description provided for @visitsStopped.
   ///
   /// In en, this message translates to:
-  /// **'You cancelled the payment'**
+  /// **'You cancelled the payment.'**
   String get visitsStopped;
 
   /// No description provided for @visitsNoneArrived.
   ///
   /// In en, this message translates to:
-  /// **'No payment arrived'**
+  /// **'No payment arrived.'**
   String get visitsNoneArrived;
-
-  /// No description provided for @visitsWasI.
-  ///
-  /// In en, this message translates to:
-  /// **'Was I charged?'**
-  String get visitsWasI;
-
-  /// No description provided for @visitsNoCharge.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was charged for this order'**
-  String get visitsNoCharge;
 
   /// No description provided for @visitsGetHelp.
   ///
   /// In en, this message translates to:
   /// **'Get help'**
   String get visitsGetHelp;
-
-  /// No description provided for @visitsKept.
-  ///
-  /// In en, this message translates to:
-  /// **'You are offline. Your time and choice are kept.'**
-  String get visitsKept;
 
   /// No description provided for @visitsHoldOver.
   ///
@@ -15185,6 +15191,30 @@ abstract class AppWords {
   /// **'Try again'**
   String get visitsCallAgain;
 
+  /// No description provided for @visitsKeptUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time is kept until {time}.'**
+  String visitsKeptUntil(String time);
+
+  /// No description provided for @visitsNothingBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is booked.'**
+  String get visitsNothingBooked;
+
+  /// No description provided for @visitsBackBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {date}. Nothing is booked.'**
+  String visitsBackBy(String date);
+
+  /// No description provided for @visitsNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment did not go through.'**
+  String get visitsNotDone;
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:
@@ -15734,20 +15764,14 @@ abstract class AppWords {
   /// No description provided for @payTimedOut.
   ///
   /// In en, this message translates to:
-  /// **'Not approved in time, so nothing was charged.'**
+  /// **'It was not approved in time.'**
   String get payTimedOut;
 
   /// No description provided for @payDeclined.
   ///
   /// In en, this message translates to:
-  /// **'Your bank said no. Nothing was charged.'**
+  /// **'Your bank said no.'**
   String get payDeclined;
-
-  /// No description provided for @payAnotherWay.
-  ///
-  /// In en, this message translates to:
-  /// **'Pay another way'**
-  String get payAnotherWay;
 
   /// No description provided for @switchFor.
   ///
@@ -16594,6 +16618,186 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{taken} of {all} doses taken'**
   String dosesTakenOf(int taken, int all);
+
+  /// No description provided for @worksOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'These still work'**
+  String get worksOffline;
+
+  /// No description provided for @worksOfflineMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get worksOfflineMedicines;
+
+  /// No description provided for @worksOfflineMedicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical ID'**
+  String get worksOfflineMedicalId;
+
+  /// No description provided for @worksOfflineCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 112'**
+  String get worksOfflineCall;
+
+  /// No description provided for @moneyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get moneyYou;
+
+  /// No description provided for @moneyNotCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was charged'**
+  String get moneyNotCharged;
+
+  /// No description provided for @moneyNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was sent'**
+  String get moneyNotSent;
+
+  /// No description provided for @moneyGoingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} is coming back'**
+  String moneyGoingBack(String amount);
+
+  /// No description provided for @moneyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not know yet if you paid'**
+  String get moneyUnknown;
+
+  /// No description provided for @moneyCheckFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before you pay again.'**
+  String get moneyCheckFirst;
+
+  /// No description provided for @moneyBankShows.
+  ///
+  /// In en, this message translates to:
+  /// **'My bank took it'**
+  String get moneyBankShows;
+
+  /// No description provided for @moneyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get moneyHelp;
+
+  /// No description provided for @moneyBankTook.
+  ///
+  /// In en, this message translates to:
+  /// **'If your bank took {amount}'**
+  String moneyBankTook(String amount);
+
+  /// No description provided for @moneyComesBack.
+  ///
+  /// In en, this message translates to:
+  /// **'It comes back by itself.'**
+  String get moneyComesBack;
+
+  /// No description provided for @moneyBackBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Back by'**
+  String get moneyBackBy;
+
+  /// No description provided for @moneyAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After that, from your bank'**
+  String get moneyAfter;
+
+  /// No description provided for @moneyPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day'**
+  String moneyPerDay(String amount);
+
+  /// No description provided for @moneyAskBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your bank'**
+  String get moneyAskBank;
+
+  /// No description provided for @moneyRule.
+  ///
+  /// In en, this message translates to:
+  /// **'A rule of the Reserve Bank for UPI and cards'**
+  String get moneyRule;
+
+  /// No description provided for @moneyRuleNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bank decides how long it takes.'**
+  String get moneyRuleNone;
+
+  /// No description provided for @moneyAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the payment again'**
+  String get moneyAskAgain;
+
+  /// No description provided for @logMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message {name}'**
+  String logMessage(String name);
+
+  /// No description provided for @logFindDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a doctor'**
+  String get logFindDoctor;
+
+  /// No description provided for @logRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get logRemove;
+
+  /// No description provided for @logUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get logUndo;
+
+  /// No description provided for @logRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} removed'**
+  String logRemoved(String name);
+
+  /// No description provided for @logIsRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this right?'**
+  String get logIsRight;
+
+  /// No description provided for @logYesSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, save it'**
+  String get logYesSave;
+
+  /// No description provided for @logChangeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it'**
+  String get logChangeIt;
+
+  /// No description provided for @logAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again'**
+  String get logAgain;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

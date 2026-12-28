@@ -23,9 +23,11 @@ void main() {
     await expectLater(h.load(medicinesProvider), throwsA(isA<SignedOut>()));
   });
 
-  test('offline, a fault and a slow answer are told apart', () async {
+  test('offline and a fault are told apart', () async {
     final h = Harness();
-    h.server.switches.offline = true;
+    h.server.switches
+      ..usedBefore = false
+      ..offline = true;
     await expectLater(h.load(medicinesProvider), throwsA(isA<Offline>()));
     h.server.switches
       ..offline = false

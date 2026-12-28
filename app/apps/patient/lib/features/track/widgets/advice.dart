@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/emergency_line.dart';
 import '../../../shared/visit_words.dart';
 import 'booking.dart';
 
@@ -19,16 +20,22 @@ class Advice extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final m = now.measure;
-    if (!now.off && !(now.old && context.canBook(m))) return const SizedBox();
+    final m = now.measure, last = now.last;
+    final far = now.alerts && last != null && last.at.indiaDay == now.now.indiaDay && isOffDial(m, last.value);
+    if (!now.off && !far && !(now.old && context.canBook(m))) return const SizedBox();
     return Padding(
       padding: const EdgeInsets.only(top: EmdSpace.slab),
-      child: EmdSlab(
+      child: Column(
         children: [
-          if (now.off || m.fromLab)
-            _ask(context, ref.watch(personProvider).value?.mainDoctor)
-          else
-            EmdRow(context.bookWords(m), obj: measureObj(m), onPressed: () => context.book(m)),
+          EmdSlab(
+            children: [
+              if (now.off || far || m.fromLab)
+                _ask(context, ref.watch(personProvider).value?.mainDoctor)
+              else
+                EmdRow(context.bookWords(m), obj: measureObj(m), onPressed: () => context.book(m)),
+            ],
+          ),
+          if (far) const EmergencyLine(),
         ],
       ),
     );
@@ -36,15 +43,15 @@ class Advice extends ConsumerWidget {
 
   Widget _ask(BuildContext context, DoctorRef? doctor) {
     final w = context.words, row = now.offInARow;
-    final why = !now.off
+    final why = now.measure.fromLab && !now.off
         ? w.trackAskTest
         : row > 1
         ? w.trackInARow(row, now.against.name)
         : w.trackAskDoctor;
     return doctor == null
-        ? EmdRow(w.trackFindDoctor, obj: Obj.doctor, sub: why, onPressed: () => context.open('doctors'))
+        ? EmdRow(w.logFindDoctor, obj: Obj.doctor, sub: why, onPressed: () => context.open('doctors'))
         : EmdRow(
-            w.trackMessage(shortName(doctor.name)),
+            w.logMessage(shortName(doctor.name)),
             lead: EmdAvatar(initialsOf(doctor.name), pic: pictureOf(doctor.name)),
             sub: why,
             onPressed: () => context.open('chat', {'id': doctor.id}),

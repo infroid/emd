@@ -68,21 +68,28 @@ class _BriefScreenState extends ConsumerState<BriefScreen> {
   }
 }
 
-class _Today extends StatelessWidget {
+class _Today extends ConsumerWidget {
   const _Today(this.brief, {required this.onRetry});
   final Brief brief;
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) {
-    final w = context.words;
+  Widget build(BuildContext context, WidgetRef ref) {
+    // without a connection the page has a line with a button of its own
+    final w = context.words, offline = ref.watch(connectionProvider.select((c) => c.offline));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (brief.cut) EmdStateLine(w.briefCut, icon: EmdIcons.cloudSlash, action: w.tryAgain, onAction: onRetry),
+        if (brief.cut || brief.noMessages)
+          EmdStateLine(
+            brief.cut ? w.briefCut : w.briefNoMessages,
+            icon: EmdIcons.cloudSlash,
+            action: offline ? null : w.tryAgain,
+            onAction: onRetry,
+          ),
         if (brief.lines.isNotEmpty)
           EmdSlab(children: brief.lines.map(BriefRow.new).toList())
-        else if (!brief.cut)
+        else if (!brief.cut && !brief.noMessages)
           EmdSlab(children: [EmdRow(w.briefNothing, obj: Obj.tick)]),
       ],
     );

@@ -37,6 +37,59 @@ void main() {
     expect(find.text('128/82'), findsWidgets);
   });
 
+  testWidgets('a reading can be undone right away', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/health/measures/bp'));
+    final before = of(phone, 'bp').length;
+    await phone.press('Log a reading');
+    await phone.type(0, '128');
+    await phone.type(1, '82');
+    await phone.press('Save');
+    await phone.press('Undo');
+    expect(of(phone, 'bp').length, before);
+  });
+
+  testWidgets('a value far off is asked about once, then leads to a new try, the doctor and 112', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/health/measures/glucose'));
+    final before = of(phone, 'glucose').length;
+    await phone.press('Log a reading');
+    await phone.type(0, '324');
+    await phone.press('Save');
+    expect(find.text('Is this right?'), findsOneWidget);
+    expect(find.text('Last 112 mg/dL'), findsOneWidget);
+    expect(of(phone, 'glucose').length, before, reason: 'nothing is saved before the answer');
+    await phone.press('Change it');
+    await phone.type(0, '342');
+    await phone.press('Save');
+    await phone.press('Yes, save it');
+    expect(of(phone, 'glucose').last.value, 342);
+    expect(find.text('In an emergency, call '), findsWidgets);
+    await phone.press('Measure again');
+    await phone.type(0, '338');
+    await phone.press('Save');
+    expect(of(phone, 'glucose').last.value, 338, reason: 'near the last one, so nobody asks again');
+    expect(find.text('Fasting sugar saved'), findsOneWidget);
+    await phone.press('Undo');
+    expect(of(phone, 'glucose').last.value, 342);
+  });
+
+  testWidgets('a wrong reading is corrected in its place, or removed', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/health/measures/bp'));
+    final before = of(phone, 'bp').length, old = of(phone, 'bp').last;
+    await tester.ensureVisible(find.text('All readings'));
+    await phone.wait();
+    await phone.press(RegExp('^All readings'));
+    await phone.press(RegExp('^124/79'));
+    expect(find.text('124'), findsOneWidget, reason: 'the fields hold what was typed');
+    await phone.type(0, '134');
+    await phone.press('Save');
+    expect(of(phone, 'bp').length, before);
+    expect(of(phone, 'bp').last.value, 134);
+    expect(of(phone, 'bp').last.at, old.at);
+    await phone.press(RegExp('^134/79'));
+    await phone.press('Remove');
+    expect(of(phone, 'bp').length, before - 1);
+  });
+
   testWidgets('a total of the day takes the place of today, it is never added up', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/health'));
     await phone.press('Log a reading');
@@ -85,7 +138,9 @@ void main() {
       tester,
       const PatientApp(first: '/health'),
       size: const Size(390, 2400),
-      change: (s) => s.failingCalls.add('listMedicines'),
+      change: (s) => s
+        ..failingCalls.add('listMedicines')
+        ..usedBefore = false,
     );
     expect(find.text('Not checked'), findsOneWidget);
   });

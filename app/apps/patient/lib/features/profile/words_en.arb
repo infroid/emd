@@ -195,5 +195,9 @@
   "profileLookLight": "Light",
   "profileLookDark": "Dark",
   "profileClearEdges": "Clear edges",
-  "profileClearEdgesWhy": "For bright sun"
+  "profileClearEdgesWhy": "For bright sun",
+  "profileNoInternet": "Without internet",
+  "profileCopies": "Keep copies",
+  "profileCopiesOf": "Medicines, visits, records, cards",
+  "profileCopiesOff": "Off, for a shared phone"
 }

@@ -13,6 +13,7 @@ class PhoneSettings {
     this.clearEdges = false,
     this.faceLock = false,
     this.backup = false,
+    this.keepsCopies = true,
     this.searches = const [],
     this.seenBriefOn,
     this.openedVisits = const {},
@@ -28,6 +29,9 @@ class PhoneSettings {
 
   /// Keep an encrypted copy of what was tracked. Off until the person asks for it.
   final bool backup;
+
+  /// Keep a copy of medicines, visits, records and cards, for when there is no internet. Off for a phone that others use too.
+  final bool keepsCopies;
 
   /// What was searched for, the newest first.
   final List<String> searches;
@@ -46,6 +50,7 @@ class PhoneSettings {
     bool? clearEdges,
     bool? faceLock,
     bool? backup,
+    bool? keepsCopies,
     List<String>? searches,
     Day? seenBriefOn,
     Set<String>? openedVisits,
@@ -55,6 +60,7 @@ class PhoneSettings {
     clearEdges: clearEdges ?? this.clearEdges,
     faceLock: faceLock ?? this.faceLock,
     backup: backup ?? this.backup,
+    keepsCopies: keepsCopies ?? this.keepsCopies,
     searches: searches ?? this.searches,
     seenBriefOn: seenBriefOn ?? this.seenBriefOn,
     openedVisits: openedVisits ?? this.openedVisits,
@@ -77,6 +83,7 @@ class PhoneSettingsKeeper extends Notifier<PhoneSettings> {
   void setClearEdges(bool on) => state = state.copyWith(clearEdges: on);
   void setFaceLock(bool on) => state = state.copyWith(faceLock: on);
   void setBackup(bool on) => state = state.copyWith(backup: on);
+  void setKeepsCopies(bool on) => state = state.copyWith(keepsCopies: on);
   void sawBrief() => state = state.copyWith(seenBriefOn: ref.read(clockProvider).now().indiaDay);
 
   void openedVisit(String id) => state = state.copyWith(openedVisits: {...state.openedVisits, id});

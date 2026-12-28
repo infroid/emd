@@ -66,14 +66,12 @@ class CarePage<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) => context.wide ? _computer(context) : _phone(context);
 
-  Widget? _stale(BuildContext context) {
-    if (!value.hasError || !value.hasValue) return null;
-    final w = context.words;
-    return EmdStateLine.offline(w.offlineSaved, action: w.tryAgain, onAction: retry);
-  }
+  /// Loading, not loaded, or nothing: then [panes] have the page.
+  Widget _state() =>
+      AsyncView<T>(value, onRetry: retry, rows: 5, refused: refused, builder: (_, _) => const SizedBox());
 
   Widget _computer(BuildContext context) {
-    final data = value.value, ready = value.hasValue, stale = _stale(context);
+    final data = value.value, ready = value.hasValue;
     return EmdPage.whole(
       head: EmdWideHead(
         title,
@@ -95,7 +93,7 @@ class CarePage<T> extends StatelessWidget {
       body: ready
           ? Column(
               children: [
-                ?stale,
+                _state(),
                 Expanded(
                   child: EmdPanes([
                     for (final p in panes(context, data as T))
@@ -107,7 +105,7 @@ class CarePage<T> extends StatelessWidget {
           : Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: WideScope.column),
-                child: SingleChildScrollView(child: _waiting()),
+                child: SingleChildScrollView(child: _state()),
               ),
             ),
     );
@@ -139,8 +137,7 @@ class CarePage<T> extends StatelessWidget {
           : EmdHead(title, sub: sub, leading: const BackKey(), trailing: keys),
       foot: foot.isEmpty ? null : EmdFoot(note: note, children: foot),
       children: [
-        ?_stale(context),
-        if (!ready) _waiting(),
+        _state(),
         if (count != null && count.isNotEmpty) ...[EmdFacts(count), const Gap.slab()],
         for (final (i, p) in shown.indexed) ...[
           if (i > 0) const Gap.slab(),
@@ -150,8 +147,6 @@ class CarePage<T> extends StatelessWidget {
       ],
     );
   }
-
-  Widget _waiting() => AsyncView<T>(value, onRetry: retry, refused: refused, builder: (_, _) => const SizedBox());
 
   static List<Widget> _keys(BuildContext context, List<Act> acts) => [
     for (final a in acts.length > 2 ? acts.take(1) : acts) EmdKey(a.icon, label: a.words, onPressed: a.onPressed),

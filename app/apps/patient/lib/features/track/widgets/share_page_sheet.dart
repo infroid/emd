@@ -92,7 +92,7 @@ class _SharePageSheetState extends ConsumerState<SharePageSheet> {
               ? EmdEmpty(
                   w.trackNoDoctor,
                   obj: Obj.doctor,
-                  action: w.trackFindDoctor,
+                  action: w.logFindDoctor,
                   onAction: () {
                     context.closeSheet<DoctorView>();
                     context.open('doctors');

@@ -70,7 +70,7 @@ void main() {
 
   testWidgets('without a connection no old record is shown as if it was still shared', (tester) async {
     await openPhone(tester, const PatientApp(first: '$share/records'), change: (s) => s.offline = true);
-    expect(find.text('You are offline'), findsOneWidget);
+    expect(find.text('This page needs the internet'), findsOneWidget);
     expect(find.byType(EmdRow), findsNothing);
   });
 

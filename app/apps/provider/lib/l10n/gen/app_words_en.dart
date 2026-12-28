@@ -34,9 +34,6 @@ class AppWordsEn extends AppWords {
   String get offlineBody => 'Connect to the internet and try again.';
 
   @override
-  String get offlineSaved => 'Offline, saved copy';
-
-  @override
   String get faultTitle => 'That did not work';
 
   @override
@@ -127,6 +124,34 @@ class AppWordsEn extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String get noInternet => 'No internet';
+
+  @override
+  String noInternetSince(String at) {
+    return 'No internet, updated $at';
+  }
+
+  @override
+  String get mayBeOld => 'Some of this may be old';
+
+  @override
+  String mayBeOldSince(String at) {
+    return 'Some of this is from $at';
+  }
+
+  @override
+  String get refresh => 'Reload';
+
+  @override
+  String get needsInternet => 'This page needs the internet';
+
+  @override
+  String get needsInternetToo => 'This needs the internet';
+
+  @override
+  String get notLoaded => 'Not loaded';
 
   @override
   String get billingBills => 'Bills';

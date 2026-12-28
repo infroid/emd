@@ -54,15 +54,9 @@
   "visitsBankUntil": "बैंक के पास {time} तक का समय",
   "visitsMoneyBack": "बुक नहीं हुई? पैसे {from} से {to} दिन में वापस",
   "visitsStopPaying": "यह भुगतान रद्द करें",
-  "visitsNotCharged": "पैसा नहीं कटा। अभी कुछ बुक नहीं हुआ।",
-  "visitsWasCharged": "{amount} कटे, पर बुकिंग नहीं हुई। पैसे {date} तक वापस आएँगे।",
-  "visitsWasChargedOpen": "{amount} कटे, पर बुकिंग नहीं हुई। पैसे आपको वापस मिलेंगे।",
-  "visitsStopped": "आपने भुगतान रद्द किया",
-  "visitsNoneArrived": "कोई भुगतान नहीं पहुँचा",
-  "visitsWasI": "क्या पैसा कटा?",
-  "visitsNoCharge": "इस ऑर्डर का पैसा नहीं कटा",
+  "visitsStopped": "आपने भुगतान रद्द किया।",
+  "visitsNoneArrived": "कोई भुगतान नहीं पहुँचा।",
   "visitsGetHelp": "मदद लें",
-  "visitsKept": "आप ऑफ़लाइन हैं। आपका समय और चुनाव रखा है।",
   "visitsHoldOver": "यह समय अब आपके लिए नहीं रखा है",
   "visitsHoldOverWhy": "कुछ बुक नहीं हुआ। समय फिर से चुनें।",
   "visitsNoOrder": "यह बुकिंग नहीं मिली",
@@ -196,5 +190,9 @@
   "visitsNotConnected": "नहीं जुड़ सका",
   "visitsNothingCaptured": "कैमरा और माइक्रोफ़ोन बंद हैं। कुछ भी दर्ज नहीं हुआ।",
   "visitsLeave": "छोड़ें",
-  "visitsCallAgain": "फिर कोशिश करें"
+  "visitsCallAgain": "फिर कोशिश करें",
+  "visitsKeptUntil": "आपका समय {time} तक रखा है।",
+  "visitsNothingBooked": "कुछ बुक नहीं हुआ।",
+  "visitsBackBy": "{date} तक। कुछ बुक नहीं हुआ।",
+  "visitsNotDone": "भुगतान पूरा नहीं हुआ।"
 }

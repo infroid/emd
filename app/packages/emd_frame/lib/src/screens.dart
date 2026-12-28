@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import 'go.dart';
+import 'page_faults.dart';
 
 /// One screen of an app. [name] is its id in `mockup/neu`, [path] its address, with `:id` for what it is about.
 class EmdScreen extends GoRoute {
@@ -21,7 +22,9 @@ class EmdScreen extends GoRoute {
            key: state.pageKey,
            name: name,
            arguments: {...state.pathParameters, ...state.uri.queryParameters},
-           child: _Fitted(wide: wide, tab: tab, child: screen(ScreenParams(state))),
+           child: PageFaults(
+             child: _Fitted(wide: wide, tab: tab, child: screen(ScreenParams(state))),
+           ),
          ),
        );
   final Widget Function(ScreenParams params) screen;

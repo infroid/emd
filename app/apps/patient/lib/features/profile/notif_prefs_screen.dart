@@ -62,6 +62,7 @@ class NotifPrefsScreen extends ConsumerWidget {
           ref.watch(settingsProvider),
           rows: 2,
           onRetry: () => ref.invalidate(settingsProvider),
+          part: true,
           builder: (_, settings) {
             final n = now ?? settings.notifications;
             return EmdSlab(

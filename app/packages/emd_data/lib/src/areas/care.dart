@@ -10,7 +10,7 @@ import '../net/paged.dart';
 
 /// The one in force first. Empty when no insurance is known.
 final insurancePoliciesProvider = FutureProvider<List<InsurancePolicy>>(
-  (ref) => ask(() => ref.watch(apiProvider).care.listInsurancePolicies()),
+  (ref) => ask(() => ref.watch(keptApiProvider).care.listInsurancePolicies()),
 );
 
 /// Every claim with its steps and documents, newest first.
@@ -20,7 +20,7 @@ final claimsProvider = FutureProvider.autoDispose<List<Claim>>(
 
 /// All questions and answers in one language, `en` or `hi`. Stays loaded, so it can be searched without a connection.
 final helpTopicsProvider = FutureProvider.family<List<HelpTopic>, String>(
-  (ref, language) => ask(() => ref.watch(apiProvider).care.listHelpTopics(language: language)),
+  (ref, language) => ask(() => ref.watch(keptApiProvider).care.listHelpTopics(language: language)),
 );
 
 /// The chat with the support team, newest first. It asks for new messages as long as somebody looks at it.

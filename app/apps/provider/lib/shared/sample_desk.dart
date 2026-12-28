@@ -27,7 +27,13 @@ abstract class SampleDesk<T> extends AsyncNotifier<T> {
     if (!usesMock) throw const ServerDown();
     final s = ref.read(mockServerProvider).switches;
     await Future<void>.delayed(s.delay);
-    if (s.offline) throw const Offline();
+    // the line on top of every page says that there is no internet
+    final connection = ref.mounted ? ref.read(connectionProvider.notifier) : null;
+    if (s.offline) {
+      connection?.lost();
+      throw const Offline();
+    }
+    connection?.answered('$runtimeType');
     if (s.failing) throw const ServerDown();
     return s;
   }

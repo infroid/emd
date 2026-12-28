@@ -90,9 +90,11 @@ void main() {
 
   testWidgets('without a connection Home says so and comes back', (tester) async {
     final phone = await openPhone(tester, const PatientApp(), change: (s) => s.offline = true);
-    expect(find.text('You are offline'), findsOneWidget);
+    expect(find.text('No internet, updated 12:15 PM'), findsOneWidget);
+    expect(find.text('2 of 7 doses taken'), findsOneWidget, reason: 'the medicines are a saved copy');
     phone.server.switches.offline = false;
-    await phone.press('Try again');
+    await phone.press('Reload');
+    expect(find.textContaining('No internet'), findsNothing);
     expect(find.text('2 of 7 doses taken'), findsOneWidget);
   });
 }

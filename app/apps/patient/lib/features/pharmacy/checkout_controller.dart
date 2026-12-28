@@ -156,13 +156,18 @@ class CheckoutKeeper extends Notifier<Checkout> {
   }
 
   Future<void> _place(Basket basket, PlaceOrderRequest request, String key) async {
+    // an earlier try may have arrived, so later ones that never left the phone do not make it certain
+    final doubt = switch (state) {
+      Unsure(:final why) when why is! Offline => why,
+      _ => null,
+    };
     _go(Sending(basket));
     try {
       _answered(basket, await _server.place(request, key: key));
     } on Refused catch (e) {
       _refuse(basket, e.code);
     } on Object catch (e) {
-      _go(Unsure(basket, request, key, e));
+      _go(Unsure(basket, request, key, doubt ?? e));
       // it may be there all the same
       if (ref.mounted) ref.invalidate(ordersProvider);
       if (e is! Failure) rethrow;

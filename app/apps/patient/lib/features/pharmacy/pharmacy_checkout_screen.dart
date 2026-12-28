@@ -98,7 +98,10 @@ class _PharmacyCheckoutScreenState extends ConsumerState<PharmacyCheckoutScreen>
   /// Before the order, or for the next try to pay the one that is there.
   Future<void> _askWay(Basket basket) async {
     final way = await context.askPayWay(basket.ways, chosen: basket.way);
-    if (way == null || !mounted) return;
+    if (way != null && mounted) _payBy(way);
+  }
+
+  void _payBy(PaymentMethod way) {
     setState(() => _way = way);
     _keeper.payBy(way);
   }
@@ -120,7 +123,7 @@ class _PharmacyCheckoutScreenState extends ConsumerState<PharmacyCheckoutScreen>
       foot: basket == null ? null : PayFoot(now, basket: basket, onPlace: () => _place(basket)),
       children: [
         if (now.basket != null)
-          PayView(now, basket: basket!, onWay: () => _askWay(basket), rows: _rows(now, basket, null))
+          PayView(now, basket: basket!, onWay: _payBy, rows: _rows(now, basket, null))
         else
           AsyncView(
             till,
@@ -131,7 +134,7 @@ class _PharmacyCheckoutScreenState extends ConsumerState<PharmacyCheckoutScreen>
             refused: (code) => noOfferFor(context, code),
             builder: (_, till) => fresh == null
                 ? _gone(context)
-                : PayView(now, basket: fresh, onWay: () => _askWay(fresh), rows: _rows(now, fresh, till)),
+                : PayView(now, basket: fresh, onWay: _payBy, rows: _rows(now, fresh, till)),
           ),
       ],
     );
@@ -142,6 +145,7 @@ class _PharmacyCheckoutScreenState extends ConsumerState<PharmacyCheckoutScreen>
     basket,
     onAddress: till == null ? null : () => _askAddress(till, basket),
     onSlot: till == null ? null : () => _askSlot(basket),
+    way: now is! NotPaid,
     onWay: now is Unsure ? null : () => _askWay(basket),
     onEdit: till == null ? null : () => changeItems(context, basket.ids),
   );

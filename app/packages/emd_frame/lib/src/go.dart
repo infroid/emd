@@ -7,9 +7,13 @@ import 'screens.dart';
 
 /// All screens of the app, for whoever needs to look one up.
 class EmdRoutes extends InheritedWidget {
-  EmdRoutes({super.key, required this.screens, required super.child}) : byName = {for (final s in screens) s.name!: s};
+  EmdRoutes({super.key, required this.screens, this.stillWorks, required super.child})
+    : byName = {for (final s in screens) s.name!: s};
   final List<EmdScreen> screens;
   final Map<String, EmdScreen> byName;
+
+  /// What the person can open without a connection, for a page that needs one.
+  final WidgetBuilder? stillWorks;
 
   /// The first tab.
   String get home => firstOf(screens).name!;

@@ -17,22 +17,35 @@ class Readings extends Notifier<List<Reading>> {
   List<Reading> build() => ref.watch(samplesProvider) ? sampleReadings(ref.watch(clockProvider).now()) : const [];
 
   /// Adds a value. A total of the day and a night take the place of the last one from the same source, never of another one's. With
-  /// [insteadOf] it takes the place of that one: an answer the person changed.
-  void add(Measure measure, num value, {num? low, Source source = Source.person, DateTime? at, Reading? insteadOf}) {
+  /// [insteadOf] it takes the place of that one: an answer the person changed. Gives back how to undo it.
+  void Function() add(
+    Measure measure,
+    num value, {
+    num? low,
+    Source source = Source.person,
+    DateTime? at,
+    Reading? insteadOf,
+  }) {
     final now = at ?? ref.read(clockProvider).now();
     bool sameAgain(Reading r) =>
         measure.onceADay && r.measure == measure.id && r.source == source && r.at.indiaDay == now.indiaDay;
-    state = [
-      for (final r in state)
-        if (!identical(r, insteadOf) && !sameAgain(r)) r,
-      Reading(measure: measure.id, at: now, value: value, low: low, source: source),
-    ];
+    final gone = [...state.where((r) => identical(r, insteadOf) || sameAgain(r))];
+    final fresh = Reading(measure: measure.id, at: now, value: value, low: low, source: source);
+    _swap(gone, [fresh]);
+    return () => _swap([fresh], gone);
   }
 
-  /// Takes back one that was wrong. What another source counted that day counts again.
-  void remove(Reading reading) => state = [
+  /// Takes back one that was wrong. What another source counted that day counts again. Gives back how to undo it.
+  void Function() remove(Reading reading) {
+    _swap([reading], const []);
+    return () => _swap([reading], [reading]);
+  }
+
+  /// Only touches these, so what a watch sent in the meantime stays.
+  void _swap(List<Reading> away, List<Reading> back) => state = [
     for (final r in state)
-      if (!identical(r, reading)) r,
+      if (!away.any((a) => identical(a, r))) r,
+    ...back,
   ];
 }
 

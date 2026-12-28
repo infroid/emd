@@ -18,6 +18,7 @@ class Complaints extends ConsumerWidget {
     return AsyncView(
       ref.watch(complaintsProvider),
       onRetry: () => ref.invalidate(complaintsProvider),
+      part: true,
       rows: 1,
       builder: (context, all) => all.isEmpty
           ? const SizedBox.shrink()

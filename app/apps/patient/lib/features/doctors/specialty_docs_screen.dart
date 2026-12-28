@@ -62,6 +62,7 @@ class _SpecialtyDocsScreenState extends ConsumerState<SpecialtyDocsScreen> {
           loading: w.doctorsFinding,
           rows: 5,
           onRetry: () => ref.invalidate(doctorSearchProvider(_shown)),
+          part: true,
           builder: (_, page) => page.items.isEmpty ? _none(w, all?.total) : _list(page),
         ),
       ],

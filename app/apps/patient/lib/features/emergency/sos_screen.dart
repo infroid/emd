@@ -24,6 +24,7 @@ class SosScreen extends ConsumerWidget {
     final w = context.words, online = ref.watch(onlineProvider(0)).value ?? true;
     final located = ref.watch(placeProvider) == Place.on, still = ref.watch(stillOpenProvider);
     return EmdPage(
+      notice: false,
       head: EmdBigHead(
         w.emergencyTitle,
         trailing: EmdKey(EmdIcons.clockHistory, label: w.emergencyPast, onPressed: () => context.open('incidents')),

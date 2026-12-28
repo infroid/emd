@@ -24,7 +24,10 @@ A feature never imports another feature. It opens a screen of another one by nam
 - `routes.dart` lists the screens. The name is the id in the design (`mockup/neu`), and `sample` says what to open in tests.
 - Copy how `features/home` does it: `home_screen.dart` (loading, error, data), `widgets/dose_dial.dart` (an action), `test/home_test.dart`.
 - Only parts from `emd_ui`. No `material.dart`, no colour, text style, shadow or number for a space in a screen: `Gap`, `Words`, `Tone`.
-- Loading, offline and failing come from `AsyncView`. A failed action says so with `context.toastFailure(e)` and changes nothing.
+- Loading, offline and failing come from `AsyncView`, once per page. A piece of a page that says enough without it is `part: true`. A failed
+  action says so with `context.toastFailure(e)` and changes nothing.
+- No internet: what a provider in `areas/` asks through `keptApiProvider` is answered with the saved copy, and a line on top of every page
+  says how old it is. Only for reading, never for a consent, a payment, a free time, an SOS or what others share.
 - Never use a `BuildContext` after an `await` without asking `context.mounted`.
 
 ## A screen for staff

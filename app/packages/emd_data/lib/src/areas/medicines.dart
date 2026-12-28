@@ -6,7 +6,7 @@ import 'pharmacy.dart';
 
 /// What the prescriptions say. What was taken and how many are left stays on the phone: see `local/doses.dart`.
 final medicinesProvider = FutureProvider<List<Medicine>>(
-  (ref) => ask(() => ref.watch(apiProvider).medicines.listMedicines()),
+  (ref) => ask(() => ref.watch(keptApiProvider).medicines.listMedicines()),
 );
 
 /// Cheaper versions of what is taken now.
@@ -15,7 +15,7 @@ final genericOffersProvider = FutureProvider.autoDispose<List<GenericOffer>>(
 );
 
 final prescriptionPapersProvider = FutureProvider.autoDispose<List<PrescriptionPaper>>(
-  (ref) => ask(() => ref.watch(apiProvider).medicines.listPrescriptionPapers()),
+  (ref) => ask(() => ref.watch(keptApiProvider).medicines.listPrescriptionPapers()),
 );
 
 /// Exactly what the diet partner would get, before the person agrees.

@@ -34,9 +34,6 @@ class AppWordsHi extends AppWords {
   String get offlineBody => 'इंटरनेट से जुड़ें और फिर कोशिश करें।';
 
   @override
-  String get offlineSaved => 'ऑफ़लाइन, सहेजी हुई कॉपी';
-
-  @override
   String get faultTitle => 'यह नहीं हो पाया';
 
   @override
@@ -127,6 +124,34 @@ class AppWordsHi extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String get noInternet => 'इंटरनेट नहीं है';
+
+  @override
+  String noInternetSince(String at) {
+    return 'इंटरनेट नहीं है, $at तक की जानकारी';
+  }
+
+  @override
+  String get mayBeOld => 'इसमें कुछ जानकारी पुरानी हो सकती है';
+
+  @override
+  String mayBeOldSince(String at) {
+    return 'इसमें कुछ जानकारी $at की है';
+  }
+
+  @override
+  String get refresh => 'फिर लोड करें';
+
+  @override
+  String get needsInternet => 'इस पेज के लिए इंटरनेट चाहिए';
+
+  @override
+  String get needsInternetToo => 'इसके लिए इंटरनेट चाहिए';
+
+  @override
+  String get notLoaded => 'लोड नहीं हुआ';
 
   @override
   String get billingBills => 'बिल';
