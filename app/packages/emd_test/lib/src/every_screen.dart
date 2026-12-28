@@ -36,6 +36,8 @@ void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app,
       });
       for (final (words, size, letters, dark) in [
         ('usual phone', const Size(390, 844), 1.0, false),
+        // the first width with the wide margins, so its rows are tighter than on a smaller phone
+        ('narrow phone', const Size(360, 800), 1.0, false),
         ('small phone, dark', const Size(320, 640), 1.0, true),
         ('small phone, large letters', const Size(320, 640), 1.3, false),
         ('very large letters', const Size(412, 915), 2.0, false),
@@ -101,6 +103,8 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
             ? Size(width * 1.0, 800)
             : width < 360
             ? Size(320, 640)
+            : width == 360
+            ? Size(360, 800)
             : Size(390, 844);
         final phone = await openPhone(
           tester,

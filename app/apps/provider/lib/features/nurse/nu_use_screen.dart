@@ -52,8 +52,8 @@ class _NuUseScreenState extends ConsumerState<NuUseScreen> {
             for (final (name, obj, left) in _things)
               EmdRow(
                 name,
-                // the two keys need the room on the smallest phone
-                obj: MediaQuery.sizeOf(context).width < 360 ? null : obj,
+                // the two keys need the room on a narrow phone
+                obj: MediaQuery.sizeOf(context).width < 390 ? null : obj,
                 sub: w.nurseLeftHere(left - (_used[name] ?? 0)),
                 end: EmdStepper(
                   value: _used[name] ?? 0,

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
@@ -53,10 +54,9 @@ class EmdDays<T> extends StatelessWidget {
         edge: context.keyEdge,
         shape: const ReliefShape.round(30),
         fill: EmdFill.flat(c.well),
-        child: Padding(
-          // so little that each of seven days is as wide as a finger on a usual phone
-          padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 5),
-          child: Row(children: [for (final d in days) Expanded(child: _day(context, d))]),
+        child: _Strip(
+          at: days.indexWhere((d) => d.value == chosen),
+          children: [for (final d in days) _day(context, d)],
         ),
       ),
     );
@@ -99,6 +99,52 @@ class EmdDays<T> extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Days beside each other, as wide as there is room. On a narrow phone each stays as wide as a finger, and the last ones slide in.
+class _Strip extends StatefulWidget {
+  const _Strip({required this.at, required this.children});
+
+  /// The chosen one, in sight from the start.
+  final int at;
+  final List<Widget> children;
+
+  @override
+  State<_Strip> createState() => _StripState();
+}
+
+class _StripState extends State<_Strip> {
+  // so little that each of seven days is as wide as a finger on a usual phone
+  static const _side = 3.0;
+  ScrollController? _slide;
+
+  @override
+  void dispose() {
+    _slide?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final room = box.maxWidth - 2 * _side, each = math.max(EmdSpace.target, room / widget.children.length);
+      final over = math.max(0.0, each * widget.children.length - room);
+      _slide ??= ScrollController(initialScrollOffset: ((widget.at + 1) * each - room).clamp(0, over));
+      return ClipRRect(
+        borderRadius: const BorderRadius.all(Radius.circular(30)),
+        child: SingleChildScrollView(
+          controller: _slide,
+          scrollDirection: Axis.horizontal,
+          physics: over == 0 ? const NeverScrollableScrollPhysics() : null,
+          clipBehavior: Clip.none,
+          padding: const EdgeInsets.symmetric(horizontal: _side, vertical: 5),
+          child: Row(
+            children: [for (final day in widget.children) SizedBox(width: each, child: day)],
+          ),
+        ),
+      );
+    },
+  );
 }
 
 /// Times of a day to choose from. A time that is taken stays, struck through. With [partOf] they stand behind the sun and the moon of
