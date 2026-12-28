@@ -98,13 +98,14 @@ class MedicineActions {
     _reminders.forget(m.id);
   }
 
-  /// Sets a reminder for each time [m] is due. One that is there keeps its days and its switch. False: the phone does not allow
-  /// notifications, so the new ones are off.
-  Future<bool> remindOf(Medicine m) async {
-    final times = m.schedule?.times ?? const <MedicineTime>[];
+  /// Sets a reminder for each time [m] is due. After a change from [was], one whose dose did not move stays as the person set it, and one
+  /// whose dose did keeps its days and its switch. False: the phone does not allow notifications, so the new ones are off.
+  Future<bool> remindOf(Medicine m, {Medicine? was}) async {
+    final times = m.schedule?.times ?? const <MedicineTime>[], before = was?.schedule?.times ?? const <MedicineTime>[];
     final rings = times.isEmpty || await mayRing(), had = {for (final r in _ref.read(remindersProvider)) r.id: r};
     for (final (i, t) in times.indexed) {
       final old = had[_dueId(m.id, i)];
+      if (old != null && i < before.length && before[i].at == t.at) continue;
       _reminders.set(_due(m.id, i, t, on: old?.on ?? rings, days: old?.days ?? everyDay));
     }
     for (var i = times.length; had.containsKey(_dueId(m.id, i)); i++) {

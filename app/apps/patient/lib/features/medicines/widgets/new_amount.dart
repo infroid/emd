@@ -16,7 +16,7 @@ class NewAmount extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, d = form.draft, dose = d.perDose, units = unitsOf(d.form!);
+    final w = context.words, d = form.draft, dose = d.perDose, units = {...unitsOf(d.form!), d.unit!};
     final words = dose == null ? w.notRecorded : context.amount(dose);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -67,7 +67,7 @@ class NewAmount extends StatelessWidget {
   }
 
   List<Widget> _way(BuildContext context) {
-    final w = context.words, d = form.draft, routes = routesOf(d.form!), sided = hasSides(d.route);
+    final w = context.words, d = form.draft, routes = {...routesOf(d.form!), ?d.route}, sided = hasSides(d.route);
     return [
       if (routes.length > 1) ...[
         EmdSection(w.medicinesHowTaken),

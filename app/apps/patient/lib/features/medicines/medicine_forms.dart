@@ -55,6 +55,9 @@ List<MedicineRoute> routesOf(MedicineForm form) => switch (form) {
   MedicineForm.ivDrip => const [MedicineRoute.intravenous],
 };
 
+/// The way of a form that has only one.
+MedicineRoute? onlyRouteOf(MedicineForm form) => routesOf(form).length == 1 ? routesOf(form).first : null;
+
 /// Which eye or ear has to be said.
 bool hasSides(MedicineRoute? route) => route == MedicineRoute.ophthalmic || route == MedicineRoute.otic;
 

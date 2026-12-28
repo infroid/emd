@@ -26,7 +26,7 @@ class MedicineDraft {
       amount = '${m.amountPerDose?.amount ?? ''}',
       unit = m.amountPerDose?.unit ?? unitsOf(m.form).first,
       unknown = m.amountPerDose == null,
-      route = m.route,
+      route = m.route ?? onlyRouteOf(m.form),
       side = m.side,
       device = m.device,
       kind = m.schedule?.kind ?? MedicineScheduleKind.timesOfDay,
@@ -86,7 +86,7 @@ class MedicineDraft {
     form = picked;
     unit = unitsOf(picked).first;
     device = null;
-    pickRoute(routesOf(picked).length == 1 ? routesOf(picked).first : null);
+    pickRoute(onlyRouteOf(picked));
   }
 
   void pickRoute(MedicineRoute? picked) {

@@ -34,13 +34,14 @@ class NewMedicine extends Notifier<MedicineDraft> {
   Future<SavedMedicine> save() async {
     final draft = state, server = ref.read(medicinesRepository), actions = ref.read(medicineActions);
     final stock = ref.read(stockProvider.notifier), id = this.id;
+    final was = id == null ? null : ref.read(medicineProvider(id));
     final saved = id == null ? await server.add(draft.input, key: _key) : await server.change(id, draft.input);
     if (id == null) {
       stock
         ..setLeft(saved.id, draft.left)
         ..setAlert(saved.id, draft.alertAt);
     }
-    return (medicine: saved, rings: await actions.remindOf(saved));
+    return (medicine: saved, rings: await actions.remindOf(saved, was: was));
   }
 }
 

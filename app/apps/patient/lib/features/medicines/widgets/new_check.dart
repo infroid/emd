@@ -67,7 +67,7 @@ class NewCheck extends StatelessWidget {
     final w = context.words, d = form.draft, length = context.lengthOf(d.courseDays), first = d.startsOn;
     return [
       if (d.kind == MedicineScheduleKind.timesOfDay)
-        FactLine(w.medicinesReminders, d.times.map(context.say.clock).join(', ')),
+        FactLine(form.isNew ? w.medicinesReminders : w.medicinesTimes, d.times.map(context.say.clock).join(', ')),
       if (d.food != null) FactLine(w.medicinesFood, context.foodOf(d.food!)),
       FactLine(w.medicinesLength, first == null ? length : w.medicinesLengthFrom(length, context.say.date(first))),
       if (d.ingredient.trim().isNotEmpty) FactLine(w.medicinesIngredient, d.ingredient.trim()),
