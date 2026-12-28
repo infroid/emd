@@ -284,6 +284,8 @@ class _Charts extends StatelessWidget {
     children: [
       EmdBig('128/84', unit: 'mmHg', over: 'A little high', tone: Tone.warn),
       Gap(),
+      EmdBig('1:40', unit: 'PM', over: 'Estimated time', center: true),
+      Gap(),
       EmdTrend([122, 126, 124, 131, 129, 133, 128], lo: 110, hi: 130, label: 'Seven days'),
       Gap.group(),
       EmdSlab(
@@ -498,6 +500,12 @@ class _RingsPage extends StatelessWidget {
             'Cholesterol',
             obj: Obj.lab,
             end: EmdMiniDial.end(tone: RingPart.watch),
+            onPressed: _nothing,
+          ),
+          EmdRow(
+            'Maple',
+            sub: 'Fastest',
+            lead: EmdMiniDial(flat: true, size: 64, number: '45', unit: 'min', fill: RingShare(.3)),
             onPressed: _nothing,
           ),
         ],

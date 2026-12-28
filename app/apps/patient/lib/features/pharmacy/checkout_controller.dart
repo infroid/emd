@@ -18,9 +18,17 @@ final quoteProvider = FutureProvider.autoDispose.family<RefillQuote, String>((re
   return quote;
 });
 
+/// What the payment page needs: the prices, and the doors to deliver to.
+typedef Till = ({RefillQuote quote, List<DeliveryAddress> addresses});
+
+final tillProvider = FutureProvider.autoDispose.family<Till, String>((ref, ids) async {
+  final addresses = ref.watch(deliveryAddressesProvider.future);
+  return (quote: await ref.watch(quoteProvider(ids).future), addresses: await addresses);
+});
+
 extension OfferFacts on PharmacyOffer {
   bool get inStock => lines.every((l) => l.inStock);
-  bool can(Handover way) => way == Handover.pickup ? pickup != null : delivery != null;
+  bool can(Handover way) => way == Handover.pickup ? pickup != null : delivery?.slots.isNotEmpty ?? false;
 
   /// What the person pays, all in all.
   OrderBill bill(Handover way) => way == Handover.pickup ? pickup!.bill : delivery!.bill;
@@ -85,9 +93,10 @@ class Choosing extends Checkout {
   final String? refused;
 }
 
-/// Asked, the answer is on its way.
+/// Asked, the answer is on its way. [again]: the order is there, only its payment is tried once more.
 class Sending extends Checkout {
-  const Sending(Basket super.basket);
+  const Sending(Basket super.basket, {this.again = false});
+  final bool again;
 }
 
 /// Asked, and no answer came. Nobody knows whether there is an order now, so only the same question with the same [key] may follow.
@@ -131,8 +140,7 @@ class CheckoutKeeper extends Notifier<Checkout> {
     if (!ref.mounted) return;
     state = next;
     if (next is Choosing || next is NotPaid) {
-      _letGo?.call();
-      _letGo = null;
+      _release();
     } else {
       _letGo ??= ref.keepAlive().close;
     }
@@ -155,6 +163,8 @@ class CheckoutKeeper extends Notifier<Checkout> {
       _refuse(basket, e.code);
     } on Object catch (e) {
       _go(Unsure(basket, request, key, e));
+      // it may be there all the same
+      if (ref.mounted) ref.invalidate(ordersProvider);
       if (e is! Failure) rethrow;
     }
   }
@@ -164,7 +174,7 @@ class CheckoutKeeper extends Notifier<Checkout> {
     final at = state;
     if (at is! NotPaid) return;
     final basket = at.basket!, order = at.order;
-    _go(Sending(basket));
+    _go(Sending(basket, again: true));
     try {
       _answered(basket, await _server.pay(order.id, basket.way, key: newKey()));
     } on Refused catch (e) {
@@ -193,8 +203,13 @@ class CheckoutKeeper extends Notifier<Checkout> {
     if (state case Paying(:final basket)) _judge(basket!, order);
   }
 
-  /// The page of the order is open now.
-  void seen() => _go(const Choosing());
+  /// The page of the order opens now. What is still on the screen stays as it is, so that a press on its way out orders nothing.
+  void seen() => _release();
+
+  void _release() {
+    _letGo?.call();
+    _letGo = null;
+  }
 
   /// A new attempt has its own page to approve it.
   void _answered(Basket basket, Order order) {

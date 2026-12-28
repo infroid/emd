@@ -16,37 +16,42 @@ double _share(double v, double min, double max) => ((v - min) / (max - min)).cla
 
 /// The one number of a screen, with its unit and a short line above it.
 class EmdBig extends StatelessWidget {
-  const EmdBig(this.value, {super.key, this.unit, this.over, this.tone = Tone.muted});
+  const EmdBig(this.value, {super.key, this.unit, this.over, this.tone = Tone.muted, this.center = false});
   final String value;
   final String? unit, over;
   final Tone tone;
 
+  /// In the middle of the page, for an amount to pay or a time to wait for.
+  final bool center;
+
   @override
   Widget build(BuildContext context) {
-    final c = context.c;
-    return MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 8,
-        children: [
-          if (over != null) Text(over!, style: EmdType.small.semi.copyWith(height: 1.3, color: tone.of(c))),
-          Text.rich(
-            TextSpan(
-              text: value,
-              style: EmdType.hero.copyWith(height: 1, color: c.fg),
-              children: [
-                if (unit != null)
-                  TextSpan(
-                    text: '  $unit',
-                    style: EmdType.text.copyWith(color: c.muted, letterSpacing: 0),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
+    final c = context.c, big = _words(c);
+    return center ? Center(child: big) : big;
   }
+
+  Widget _words(EmdColors c) => MergeSemantics(
+    child: Column(
+      crossAxisAlignment: center ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      spacing: 8,
+      children: [
+        if (over != null) Text(over!, style: EmdType.small.semi.copyWith(height: 1.3, color: tone.of(c))),
+        Text.rich(
+          TextSpan(
+            text: value,
+            style: EmdType.hero.copyWith(height: 1, color: c.fg),
+            children: [
+              if (unit != null)
+                TextSpan(
+                  text: '  $unit',
+                  style: EmdType.text.copyWith(color: c.muted, letterSpacing: 0),
+                ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Where a value lies against its target: a mark on a groove, the target in violet.
