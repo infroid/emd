@@ -108,13 +108,13 @@ class AppWordsHi extends AppWords {
       'pmRegister': 'रजिस्टर',
       'blBills': 'बिल',
       'blStays': 'भर्ती',
-      'blClaims': 'दावे',
+      'blClaims': 'क्लेम',
       'blDay': 'हिसाब',
       'skStock': 'स्टॉक',
       'skOrders': 'ऑर्डर',
-      'skAsks': 'अनुरोध',
+      'skAsks': 'माँगें',
       'mgHome': 'आज',
-      'mgBeds': 'बिस्तर',
+      'mgBeds': 'बेड',
       'mgDuty': 'ड्यूटी',
       'mgMachines': 'मशीनें',
       'chBoard': 'शाखाएँ',
@@ -409,7 +409,7 @@ class AppWordsHi extends AppWords {
   String get billingArgue => 'वापस माँगें';
 
   @override
-  String get billingDay => 'दिन बंद';
+  String get billingDay => 'दिन का हिसाब';
 
   @override
   String get billingDayClosed => 'दिन बंद हुआ';
@@ -2412,7 +2412,7 @@ class AppWordsHi extends AppWords {
   String get deskAskedFor => 'रात भर निगरानी';
 
   @override
-  String get deskBed => 'बिस्तर';
+  String get deskBed => 'बेड';
 
   @override
   String deskBedKind(String kind) {
@@ -2450,11 +2450,11 @@ class AppWordsHi extends AppWords {
   String get deskConsentWhat => 'उनकी भाषा में पढ़ा, फिर हस्ताक्षर।';
 
   @override
-  String get deskAdmitNow => 'बिस्तर दें';
+  String get deskAdmitNow => 'बेड दें';
 
   @override
   String deskAdmitted(Object bed) {
-    return 'बिस्तर $bed उनका है';
+    return 'बेड $bed उनका है';
   }
 
   @override
@@ -2477,7 +2477,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get deskBedADay => 'बिस्तर, एक दिन की दर';
+  String get deskBedADay => 'बेड, एक दिन की दर';
 
   @override
   String get entryApp => 'EMD Clinic';
@@ -3189,7 +3189,7 @@ class AppWordsHi extends AppWords {
   @override
   String labReason(String why) {
     String _temp0 = intl.Intl.selectLogic(why, {
-      'away': 'बिस्तर पर नहीं',
+      'away': 'बेड पर नहीं',
       'vein': 'नस नहीं मिली',
       'food': 'खा लिया है',
       'no': 'नहीं देना चाहते',
@@ -3920,7 +3920,7 @@ class AppWordsHi extends AppWords {
   String get nurseSupplies => 'सामान';
 
   @override
-  String get nurseNoBeds => 'अभी कोई बिस्तर नहीं';
+  String get nurseNoBeds => 'अभी कोई बेड नहीं';
 
   @override
   String get nurseShow => 'दिखाएँ';
@@ -3937,7 +3937,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String nurseBed(Object no) {
-    return 'बिस्तर $no';
+    return 'बेड $no';
   }
 
   @override
@@ -3948,11 +3948,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String nurseBedFree(Object no) {
-    return 'बिस्तर $no खाली है';
+    return 'बेड $no खाली है';
   }
 
   @override
-  String get nurseNobody => 'इस बिस्तर पर कोई नहीं';
+  String get nurseNobody => 'इस बेड पर कोई नहीं';
 
   @override
   String nurseDay(Object n) {
@@ -4052,7 +4052,7 @@ class AppWordsHi extends AppWords {
   String get nurseHeldOne => 'एक रोकी';
 
   @override
-  String get nurseBedDone => 'यह बिस्तर पूरा';
+  String get nurseBedDone => 'यह बेड पूरा';
 
   @override
   String get nurseWhyNot => 'क्यों नहीं?';
@@ -4062,7 +4062,7 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.selectLogic(why, {
       'sick': 'उल्टी',
       'low': 'BP या नाड़ी कम',
-      'away': 'बिस्तर पर नहीं',
+      'away': 'बेड पर नहीं',
       'out': 'स्टॉक में नहीं',
       'no': 'नहीं लेना चाहते',
       'other': '',
@@ -4316,7 +4316,7 @@ class AppWordsHi extends AppWords {
   String get nurseHandedOver => 'सौंप दिया';
 
   @override
-  String get nurseHandedWhat => 'आपके 6 बिस्तर 8:00 PM तक रीता के पास हैं।';
+  String get nurseHandedWhat => 'आपके 6 बेड 8:00 PM तक रीता के पास हैं।';
 
   @override
   String get ownerClinic => 'क्लिनिक';
@@ -4858,7 +4858,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String patientsBed(Object bed) {
-    return 'बिस्तर $bed';
+    return 'बेड $bed';
   }
 
   @override
@@ -5959,6 +5959,12 @@ class AppWordsHi extends AppWords {
   String agoMinutes(int n) {
     return '$n मिनट पहले';
   }
+
+  @override
+  String get hoursShort => 'घंटे';
+
+  @override
+  String get minutesShort => 'मिनट';
 
   @override
   String agoHours(int n) {

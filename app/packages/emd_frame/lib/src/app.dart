@@ -60,6 +60,8 @@ class _EmdAppState extends ConsumerState<EmdApp> {
     overridePlatformDefaultLocation: widget.first != null,
     initialLocation: widget.first ?? firstOf(widget.screens).path,
     refreshListenable: _session,
+    // an old link, or the address of a screen that belongs to another app
+    onException: (_, _, router) => router.go(firstOf(widget.screens).path),
     redirect: (context, state) {
       if (widget.signIn == null || ref.read(sessionProvider) != null) return null;
       final here = _screenAt(state.uri);

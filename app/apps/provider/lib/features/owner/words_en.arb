@@ -42,7 +42,7 @@
   "ownerRemoveSure": "Take {name} off?",
   "ownerSignedOutNow": "Signed out at once",
   "ownerWorkStays": "Their work stays",
-  "ownerRemove": "Take off",
+  "ownerRemove": "Remove",
   "ownerRemoved": "{name} has no access any more",
   "ownerInvitedWhat": "They have not joined yet. The invite works for 7 days.",
   "ownerInviteAgain": "Send again",

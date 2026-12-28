@@ -55,7 +55,7 @@
   "labBox": "डिब्बा 5 °C, सबसे पुरानी ट्यूब 25 मिनट",
   "labCollect": "सैंपल लें",
   "labWhyNot": "क्यों नहीं?",
-  "labReason": "{why, select, away{बिस्तर पर नहीं} vein{नस नहीं मिली} food{खा लिया है} no{नहीं देना चाहते} other{}}",
+  "labReason": "{why, select, away{बेड पर नहीं} vein{नस नहीं मिली} food{खा लिया है} no{नहीं देना चाहते} other{}}",
   "labWardTold": "वार्ड को पता है",
   "labCollected": "सभी ट्यूब ली गईं",
   "labNote": "{note, select, bleeds{खून जल्दी नहीं रुकता। 5 मिनट दबाएँ।} other{}}",

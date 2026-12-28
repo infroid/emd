@@ -65,8 +65,15 @@ class _LbFormFScreenState extends ConsumerState<LbFormFScreen> with Busy {
                   w.labFormShort,
                   (f) => f.whole
                       ? EmdCell(w.labWhole, tone: Tone.muted)
-                      : EmdButton.quiet(w.labSignMissing, small: true, onPressed: busy ? null : () => _complete(f)),
-                  flex: 2,
+                      : Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: EmdButton.quiet(
+                            w.labSignMissing,
+                            small: true,
+                            onPressed: busy ? null : () => _complete(f),
+                          ),
+                        ),
+                  flex: 3,
                 ),
               ],
               row: (f) => EmdRow(

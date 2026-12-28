@@ -34,6 +34,13 @@ extension PatientWords on BuildContext {
     if (past.inMinutes < 60) return words.agoMinutes(past.inMinutes);
     return past.inHours < 12 ? words.agoHours(past.inHours) : say.dayTime(at);
   }
+
+  /// "1 h 35 min".
+  String span(int minutes) => say.span(
+    Duration(minutes: minutes),
+    hours: words.hoursShort,
+    minutes: words.minutesShort,
+  );
 }
 
 String firstLetterUp(String text) => text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);

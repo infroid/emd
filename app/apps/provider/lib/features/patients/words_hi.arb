@@ -31,7 +31,7 @@
   "patientsSeen": "देखे गए",
   "patientsLeaving": "घर जा रहे",
   "patientsNoBeds": "आपका कोई मरीज़ वार्ड में नहीं",
-  "patientsBed": "बिस्तर {bed}",
+  "patientsBed": "बेड {bed}",
   "patientsDay": "दिन {n}",
   "patientsWeek": "हफ़्ता {n}",
   "patientsSign": "{name, select, Oxygen{ऑक्सीजन} Pulse{नाड़ी} Breaths{साँसें} Temperature{तापमान} other{}}",

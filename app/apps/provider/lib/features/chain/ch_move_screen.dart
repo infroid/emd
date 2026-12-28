@@ -1,4 +1,3 @@
-import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/patient_words.dart';
 import 'opening_controller.dart';
 
 /// Patients who go from one branch to another: is a bed kept, and how long is left? No name stands here.
@@ -48,10 +48,7 @@ class _ChMoveScreenState extends ConsumerState<ChMoveScreen> with Busy {
               ),
               const Gap.s(),
               Words(stage(now), center: true, strong: true),
-              if (now.left > 0) ...[
-                const Gap(),
-                EmdBig(context.say.span(Duration(minutes: now.left)), over: w.chainTimeLeft, center: true),
-              ],
+              if (now.left > 0) ...[const Gap(), EmdBig(context.span(now.left), over: w.chainTimeLeft, center: true)],
             ],
             flex: 3,
             foot: [

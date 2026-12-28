@@ -3397,7 +3397,7 @@ class AppWordsEn extends AppWords {
   String get labNoForms => 'No forms yet';
 
   @override
-  String get labFormsWhole => 'All forms are whole';
+  String get labFormsWhole => 'All forms are complete';
 
   @override
   String labFormGaps(num n) {
@@ -3421,7 +3421,7 @@ class AppWordsEn extends AppWords {
   String get labFormShort => 'Form';
 
   @override
-  String get labWhole => 'Whole';
+  String get labWhole => 'Complete';
 
   @override
   String get labSignMissing => 'Signature missing';
@@ -4533,7 +4533,7 @@ class AppWordsEn extends AppWords {
   String get ownerWorkStays => 'Their work stays';
 
   @override
-  String get ownerRemove => 'Take off';
+  String get ownerRemove => 'Remove';
 
   @override
   String ownerRemoved(Object name) {
@@ -5780,10 +5780,10 @@ class AppWordsEn extends AppWords {
   String get storeNoItems => 'No things in the store yet';
 
   @override
-  String get storeFind => 'Find a thing';
+  String get storeFind => 'Find an item';
 
   @override
-  String get storeThing => 'Thing';
+  String get storeThing => 'Item';
 
   @override
   String get storeShelfWord => 'Shelf';
@@ -6018,6 +6018,12 @@ class AppWordsEn extends AppWords {
   String agoMinutes(int n) {
     return '$n min ago';
   }
+
+  @override
+  String get hoursShort => 'h';
+
+  @override
+  String get minutesShort => 'min';
 
   @override
   String agoHours(int n) {

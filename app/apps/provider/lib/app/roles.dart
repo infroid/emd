@@ -81,6 +81,8 @@ final roleApps = <StaffRole, RoleApp>{
 /// share. Null: none, so the door opens.
 StaffRole? roleAt(String address) {
   final path = Uri.parse(address).path;
+  // The doctor can look at these pages too. Whoever comes with a link is the patient.
+  if (_patientPages.any((id) => screenNamed(id).fits(path))) return StaffRole.patientPages;
   for (final ids in [(RoleApp app) => app.tabs, (RoleApp app) => app.more]) {
     for (final MapEntry(key: role, value: app) in roleApps.entries) {
       if (ids(app).any((id) => screenNamed(id).fits(path))) return role;

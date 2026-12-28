@@ -5246,7 +5246,7 @@ abstract class AppWords {
   /// No description provided for @labFormsWhole.
   ///
   /// In en, this message translates to:
-  /// **'All forms are whole'**
+  /// **'All forms are complete'**
   String get labFormsWhole;
 
   /// No description provided for @labFormGaps.
@@ -5288,7 +5288,7 @@ abstract class AppWords {
   /// No description provided for @labWhole.
   ///
   /// In en, this message translates to:
-  /// **'Whole'**
+  /// **'Complete'**
   String get labWhole;
 
   /// No description provided for @labSignMissing.
@@ -7034,7 +7034,7 @@ abstract class AppWords {
   /// No description provided for @ownerRemove.
   ///
   /// In en, this message translates to:
-  /// **'Take off'**
+  /// **'Remove'**
   String get ownerRemove;
 
   /// No description provided for @ownerRemoved.
@@ -9026,13 +9026,13 @@ abstract class AppWords {
   /// No description provided for @storeFind.
   ///
   /// In en, this message translates to:
-  /// **'Find a thing'**
+  /// **'Find an item'**
   String get storeFind;
 
   /// No description provided for @storeThing.
   ///
   /// In en, this message translates to:
-  /// **'Thing'**
+  /// **'Item'**
   String get storeThing;
 
   /// No description provided for @storeShelfWord.
@@ -9406,6 +9406,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n} min ago'**
   String agoMinutes(int n);
+
+  /// No description provided for @hoursShort.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get hoursShort;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minutesShort;
 
   /// No description provided for @agoHours.
   ///

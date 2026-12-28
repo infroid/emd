@@ -19,6 +19,8 @@
       }
     }
   },
+  "hoursShort": "h",
+  "minutesShort": "min",
   "agoHours": "{n, plural, =1{1 hour ago} other{{n} hours ago}}",
   "@agoHours": {
     "placeholders": {

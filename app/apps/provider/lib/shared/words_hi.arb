@@ -5,6 +5,8 @@
   "sex": "{sex, select, female{महिला} male{पुरुष} other{अन्य}}",
   "agoNow": "अभी",
   "agoMinutes": "{n} मिनट पहले",
+  "hoursShort": "घंटे",
+  "minutesShort": "मिनट",
   "agoHours": "{n} घंटे पहले",
   "dayNumber": "दिन {n}",
   "allergyTo": "{names} से एलर्जी",
