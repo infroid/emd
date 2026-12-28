@@ -13,6 +13,7 @@ import 'sos_controller.dart';
 import 'widgets/call_112.dart';
 import 'widgets/location_sheet.dart';
 import 'widgets/sos_sheets.dart';
+import 'widgets/sos_words.dart';
 
 /// Hold for three seconds to ask for help. 112 is one tap away, also without a connection.
 class SosScreen extends ConsumerWidget {
@@ -40,10 +41,10 @@ class SosScreen extends ConsumerWidget {
           onAsked: () => unawaited(_ask(context, ref)),
         ),
         const Gap(),
+        if (context.tight) ...[const Call112.quiet(), const Gap()],
         Words(online ? w.emergencyNotHelp : w.emergencyOffline, tone: online ? Tone.muted : Tone.warn, center: true),
         if (!online || !located) Words(w.emergencyCallAndSay, tone: online ? Tone.muted : Tone.warn, center: true),
-        const Gap(),
-        const Call112.quiet(),
+        if (!context.tight) ...[const Gap(), const Call112.quiet()],
         const Gap.slab(),
         const _Keys(),
         const Gap(),

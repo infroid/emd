@@ -16,23 +16,28 @@ class SosMoment extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, phase = now.phase;
     final back = phase == SosPhase.offline && (ref.watch(onlineProvider(now.run.tries)).value ?? false);
+    final said = context.textOf(now, backOnline: back), dial = _dial(context, ref);
+    if (!context.tight) return EmdMoment(w.emergencyPhase(phase.name), words: said, hero: dial);
+    return Column(
+      spacing: EmdSpace.gap,
+      children: [Words.page(w.emergencyPhase(phase.name), center: true), Words(said, center: true), dial],
+    );
+  }
+
+  Widget _dial(BuildContext context, WidgetRef ref) {
     final low = MediaQuery.sizeOf(context).height < 700, wide = now.crew?.estimateMinutes != null;
-    return EmdMoment(
-      w.emergencyPhase(phase.name),
-      words: context.textOf(now, backOnline: back),
-      hero: EmdDial.parts(
-        switch (phase) {
-          SosPhase.sending => const [RingPart.todo, RingPart.todo],
-          SosPhase.waiting => const [RingPart.done, RingPart.todo],
-          SosPhase.answered => const [RingPart.done, RingPart.done],
-          SosPhase.notSent || SosPhase.offline => const [RingPart.late, RingPart.todo],
-          SosPhase.unsure => const [RingPart.watch, RingPart.todo],
-          SosPhase.over => const [RingPart.todo, RingPart.todo],
-        },
-        size: low ? (wide ? 144 : 132) : (wide ? 176 : 160),
-        label: _label(context),
-        children: _face(context, ref),
-      ),
+    return EmdDial.parts(
+      switch (now.phase) {
+        SosPhase.sending => const [RingPart.todo, RingPart.todo],
+        SosPhase.waiting => const [RingPart.done, RingPart.todo],
+        SosPhase.answered => const [RingPart.done, RingPart.done],
+        SosPhase.notSent || SosPhase.offline => const [RingPart.late, RingPart.todo],
+        SosPhase.unsure => const [RingPart.watch, RingPart.todo],
+        SosPhase.over => const [RingPart.todo, RingPart.todo],
+      },
+      size: low ? 132 : (wide ? 176 : 160),
+      label: _label(context),
+      children: _face(context, ref),
     );
   }
 

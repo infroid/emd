@@ -219,9 +219,9 @@ class AppWordsHi extends AppWords {
   @override
   String emergencyPhase(String phase) {
     String _temp0 = intl.Intl.selectLogic(phase, {
-      'sending': 'अनुरोध भेजा जा रहा है',
+      'sending': 'अनुरोध भेजा जा रहा है',
       'waiting': 'अभी कोई जवाब नहीं',
-      'answered': 'एक सेवा ने जवाब दिया',
+      'answered': 'एक सेवा ने जवाब दिया',
       'notSent': 'अनुरोध नहीं गया',
       'offline': 'अनुरोध नहीं गया',
       'unsure': 'कोई जवाब नहीं आया',
@@ -553,7 +553,7 @@ class AppWordsHi extends AppWords {
   String get emergencyShareStopped => 'शेयर करना बंद हुआ';
 
   @override
-  String get emergencyContactsTitle => 'आपातकालीन संपर्क';
+  String get emergencyContactsTitle => 'SOS संपर्क';
 
   @override
   String emergencyCalledFirst(String relation) {

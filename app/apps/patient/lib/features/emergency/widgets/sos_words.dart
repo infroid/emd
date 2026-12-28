@@ -10,6 +10,9 @@ import 'sos_way.dart';
 
 /// How an open SOS is said and drawn. Every sentence claims only what the service itself answered.
 extension SosWords on BuildContext {
+  /// A small phone with large letters. There, what is not confirmed and the way to 112 go first, before any picture.
+  bool get tight => MediaQuery.sizeOf(this).height < 700 && MediaQuery.textScalerOf(this).scale(10) > 11;
+
   /// What to know and what to do now. Without a position it also says to tell 112 where one is, because nothing else does.
   String textOf(SosNow now, {required bool backOnline}) {
     final w = words, phase = now.phase, where = now.located ? 'known' : 'unknown';
