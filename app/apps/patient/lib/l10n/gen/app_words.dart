@@ -2284,6 +2284,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'None recorded'**
   String get medicalIdNone;
+
+  /// No description provided for @medicalIdNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not loaded'**
+  String get medicalIdNotLoaded;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

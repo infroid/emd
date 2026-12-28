@@ -56,29 +56,51 @@ final _conditions = {
 Obj conditionObj(String condition) =>
     _conditions.entries.where((e) => e.key.hasMatch(condition)).firstOrNull?.value ?? Obj.mannequin;
 
-/// The Medical ID in five lines, for a page that shows what others can read. A part the person hides says so.
+/// The Medical ID in five lines, for a page that shows what others can read. A part the person hides says so, and one that did not load
+/// never looks like none.
 class MedicalIdLines extends ConsumerWidget {
   const MedicalIdLines({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => AsyncView(
-    ref.watch(medicalIdProvider),
-    onRetry: ref.reloadMedicalId,
-    builder: (context, id) => EmdFactLines([
-      FactLine(context.words.medicalIdBlood, id.bloodGroup?.sign ?? context.words.notRecorded),
-      _list(context, context.words.medicalIdAllergies, id.allergies, shown: id.shown.allergies, tone: Tone.bad),
-      _list(context, context.words.medicalIdConditions, id.conditions, shown: id.shown.conditions),
-      _list(context, context.words.medicalIdMedicines, [
-        for (final m in ref.watch(currentMedicinesProvider) ?? const <Medicine>[]) [m.name, ?m.strength].join(' '),
-      ], shown: id.shown.medicines),
-      _list(context, context.words.medicalIdFirst, [
-        if (ref.watch(firstContactProvider) case final c?) '${c.name}, ${c.phone}',
-      ], shown: id.shown.contacts),
-    ]),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final medicines = ref.watch(currentMedicinesProvider), first = ref.watch(firstContactProvider);
+    return AsyncView(
+      ref.watch(medicalIdProvider),
+      onRetry: ref.reloadMedicalId,
+      builder: (context, id) => EmdFactLines([
+        FactLine(context.words.medicalIdBlood, id.bloodGroup?.sign ?? context.words.notRecorded),
+        _list(context, context.words.medicalIdAllergies, id.allergies, shown: id.shown.allergies, tone: Tone.bad),
+        _list(context, context.words.medicalIdConditions, id.conditions, shown: id.shown.conditions),
+        _list(
+          context,
+          context.words.medicalIdMedicines,
+          [
+            for (final m in medicines ?? const <Medicine>[]) [m.name, ?m.strength].join(' '),
+          ],
+          shown: id.shown.medicines,
+          known: medicines != null,
+        ),
+        _list(
+          context,
+          context.words.medicalIdFirst,
+          [if (first != null) '${first.name}, ${first.phone}'],
+          shown: id.shown.contacts,
+          known: ref.watch(contactsProvider).hasValue,
+        ),
+      ]),
+    );
+  }
 
-  FactLine _list(BuildContext context, String name, List<String> all, {required bool shown, Tone tone = Tone.plain}) {
+  FactLine _list(
+    BuildContext context,
+    String name,
+    List<String> all, {
+    required bool shown,
+    bool known = true,
+    Tone tone = Tone.plain,
+  }) {
     if (!shown) return FactLine(name, context.words.medicalIdHidden, Tone.warn);
+    if (!known) return FactLine(name, context.words.medicalIdNotLoaded, Tone.warn);
     return all.isEmpty ? FactLine(name, context.words.medicalIdNone, Tone.muted) : FactLine(name, all.join(', '), tone);
   }
 }

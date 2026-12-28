@@ -1688,4 +1688,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String get medicalIdNone => 'कुछ दर्ज नहीं';
+
+  @override
+  String get medicalIdNotLoaded => 'नहीं खुला';
 }

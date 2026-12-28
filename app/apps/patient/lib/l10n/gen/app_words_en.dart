@@ -1725,4 +1725,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String get medicalIdNone => 'None recorded';
+
+  @override
+  String get medicalIdNotLoaded => 'Not loaded';
 }

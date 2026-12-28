@@ -365,5 +365,6 @@
   "medicalIdMedicines": "दवाएँ",
   "medicalIdFirst": "पहले कॉल करें",
   "medicalIdHidden": "छिपा है",
-  "medicalIdNone": "कुछ दर्ज नहीं"
+  "medicalIdNone": "कुछ दर्ज नहीं",
+  "medicalIdNotLoaded": "नहीं खुला"
 }

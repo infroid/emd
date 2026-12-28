@@ -1140,5 +1140,6 @@
   "medicalIdMedicines": "Medicines",
   "medicalIdFirst": "Call first",
   "medicalIdHidden": "Hidden",
-  "medicalIdNone": "None recorded"
+  "medicalIdNone": "None recorded",
+  "medicalIdNotLoaded": "Not loaded"
 }
