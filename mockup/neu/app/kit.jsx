@@ -66,16 +66,15 @@ function Signs({ items }) { return <ul className="signs">{items.filter(Boolean).
 function Path({ items, label }) {
   return <ol className="path" aria-label={label}>{items.map(it => <li key={it.t} className={it.state || 'done'} aria-current={it.state === 'on' ? 'step' : undefined}><span><I name={it.icon} /></span><small className="sr">{it.t}</small>{it.s && <small>{it.s}</small>}</li>)}</ol>;
 }
-// When a medicine is due: morning, midday, evening, night with the amount under each, as doctors write it (1-0-0-1). at: four amounts
-const DAY_PARTS = [['sunrise', 'Morning'], ['sun', 'Midday'], ['sunset', 'Evening'], ['moon', 'Night']];
-const dayWords = (at) => DAY_PARTS.filter((_, i) => at[i]).map(([, w], i) => (i ? w.toLowerCase() : w)).join(' and ');
-function DoseDay({ at, small, label }) {
-  return <span className={`day4 ${small ? 'sm' : ''}`} role="img" aria-label={label || dayWords(at)}>{DAY_PARTS.map(([obj, w], i) => <span key={w} className={at[i] ? 'on' : ''}><Obj name={obj} />{!small && <><b>{at[i] || '0'}</b>{w}</>}</span>)}</span>;
+// When a medicine is due: morning, midday, evening, night with the amount under each, as doctors write it (1-0-0-1). at: four amounts, '?' if none was recorded. names: the four words in another language
+const dayWords = (at) => window.DB.DAY_PARTS.filter((_, i) => at[i]).map(([, w], i) => (i ? w.toLowerCase() : w)).join(' and ');
+function DoseDay({ at, small, label, names }) {
+  return <span className={`day4 ${small ? 'sm' : ''}`} role="img" aria-label={label || dayWords(at)}>{window.DB.DAY_PARTS.map(([obj, w], i) => <span key={w} className={at[i] ? 'on' : ''}><Obj name={obj} />{!small && <><b>{at[i] || '0'}</b>{names ? names[i] : w}</>}</span>)}</span>;
 }
 // a leaf of a calendar, in front of a row: day and month
 function Leaf({ d, m }) { return <span className="leaf" aria-hidden="true"><b>{d}</b>{m}</span>; }
 // a few faces that overlap, for "3 saved" or "shared with 2"
-function Faces({ names }) { return <span className="faces" aria-hidden="true">{names.map(n => <Avatar key={n} name={n} />)}</span>; }
+function Faces({ names }) { return <span className="faces" aria-hidden="true">{names.map(n => <Avatar key={n} name={n}>{n[0]}</Avatar>)}</span>; }
 // a line over time, small enough for a row
 function Spark({ series, band }) { return <span className="spark" aria-hidden="true"><Trend series={series} band={band} h={34} /></span>; }
 

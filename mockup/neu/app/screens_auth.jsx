@@ -25,7 +25,9 @@ function ScreenSplash({ nav }) {
     <>
       <div className="scroll">
         <h1 className="sr">Welcome</h1>
-        <Moment obj="care" title="EaseMyDisease"><p>Your health records, doctors, medicines and SOS in one place.</p></Moment>
+        <Moment obj="care" title="EaseMyDisease"><p>Your health in one place</p></Moment>
+        <div className="gap-l" /><div className="gap-l" />
+        <Signs items={[{ obj: 'records', t: 'Records' }, { obj: 'stethoscope', t: 'Doctors' }, { obj: 'pillbottle', t: 'Medicines' }, { obj: 'sos', t: 'SOS' }]} />
       </div>
       <Foot>
         <MButton block onClick={() => setSheet('signup')}>Create your account</MButton>
@@ -62,9 +64,10 @@ function AuthSheet({ login, onClose, onOauth, onEmail, onAbha, onLegal }) {
   };
 
   if (step === 'sent') return (
-    <BottomSheet title="Check your email" sub={<>If an account matches <b>{email.trim()}</b>, a link is on its way. It works for 10 minutes.</>} onClose={onClose}>
+    <BottomSheet title="Check your email" onClose={onClose}>
       <div className="stack">
-        <MBanner icon="envelope-open" title="You are not signed in yet">Open the link in your email to finish. A new link cancels the last one.</MBanner>
+        <Who pic="letter" name={email.trim()} sub="If an account matches, a link is on its way" />
+        <Signs items={[{ obj: 'lock', t: 'Not signed in yet' }, { obj: 'clock', t: 'Works for 10 minutes' }, { obj: 'letter', t: 'Only the last link works' }]} />
         <MButton variant="secondary" block disabled={cool > 0} onClick={() => setCool(30)}>{cool > 0 ? `Send again in ${authClock(cool)}` : 'Send again'}</MButton>
         <MButton variant="quiet" block onClick={() => { setStep('email'); setCool(0); }}>Change email</MButton>
       </div>
@@ -76,7 +79,7 @@ function AuthSheet({ login, onClose, onOauth, onEmail, onAbha, onLegal }) {
   );
 
   if (step === 'email') return (
-    <BottomSheet title="Your email" sub="We send you a link. No password needed." onClose={onClose}>
+    <BottomSheet title="Your email" sub="We send a link, no password needed." onClose={onClose}>
       {/* a form, so Enter in the field sends too */}
       <form className="stack" noValidate onSubmit={e => { e.preventDefault(); send(); }}>
         <MField id="auth-email" ariaLabel="Email" placeholder="you@example.com" type="email" autoComplete="email" value={email} onChange={e => { setEmail(e.target.value); setErr(''); }} error={err} />
@@ -87,9 +90,13 @@ function AuthSheet({ login, onClose, onOauth, onEmail, onAbha, onLegal }) {
   );
 
   return (
-    <BottomSheet title={login ? 'Welcome back' : 'Create your account'} sub="ABHA, the Ayushman Bharat Health Account, is one ID for all your records." onClose={onClose}>
+    <BottomSheet title={login ? 'Welcome back' : 'Create your account'} onClose={onClose}>
       <div className="stack l">
-        <MButton block onClick={onAbha}>Continue with ABHA</MButton>
+        <div>
+          <MRow pic="shield" title="ABHA" sub="One health ID for all your records" />
+          <div className="gap-s" />
+          <MButton block onClick={onAbha} ariaLabel="Continue with ABHA, the Ayushman Bharat Health Account">Continue with ABHA</MButton>
+        </div>
         <Keys cols={3} items={[
           { icon: 'google', label: 'Google', aria: 'Continue with Google', onClick: () => onOauth('google') },
           { icon: 'apple', label: 'Apple', aria: 'Continue with Apple', onClick: () => onOauth('apple') },
@@ -158,7 +165,7 @@ function ScreenConfirm({ nav, params }) {
   const step = { f, set, full, checked, bar: <Steps n={checked ? 2 : 3} at={at} /> };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => (at ? setAt(at - 1) : nav.pop())} />} title={at === 1 ? A.tr('Confirm your details', 'अपना विवरण जाँचें') : 'Confirm your details'} trailing={at === 1 && <LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />
+      <MHeader leading={<MBack onClick={() => (at ? setAt(at - 1) : nav.pop())} />} title={at === 1 ? A.tr('What we collect', 'हम क्या लेते हैं') : 'Confirm your details'} trailing={at === 1 && <LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />
       {at === 0 && <NumberStep {...step} cc={cc} email={email} magic={magic} onNext={() => setAt(1)} />}
       {at === 1 && <ConsentStep {...step} nav={nav} onNext={agreed} />}
       {at === 2 && <CodeStep {...step} phone={shown} onVerify={enter} onEdit={() => { setAt(0); setTimeout(() => authFocus('cf-phone'), 0); }} />}
@@ -179,18 +186,17 @@ function NumberStep({ f, set, full, checked, bar, email, magic, onNext }) {
     <>
       <div className="scroll">
         {bar}
-        <h2 className="say">{magic ? 'What are your name and number?' : 'What is your mobile number?'}</h2>
-        <p className="muted">{magic ? 'The number is' : 'We use it'} to reach you and for SOS.</p>
+        <Moment small obj="mobile" title={magic ? 'Your name and number' : 'Your mobile number'}><p>To reach you, and for SOS</p></Moment>
         <div className="gap-l" />
         <div className="fields">
           {magic && <MField id="cf-name" label="Full name" autoComplete="name" value={f.name} onChange={type('name')} error={err.name} />}
           <MField id="cf-cc" label="Country" options={AUTH_COUNTRIES} autoComplete="tel-country-code" value={f.country} onChange={type('country')} />
           <MField id="cf-phone" label="Mobile number" type="tel" inputMode="tel" autoComplete="tel-national" value={f.phone} onChange={type('phone')} onKeyDown={e => { if (e.key === 'Enter') next(); }}
-            error={err.phone} help={checked ? 'Checked by ABHA. A new one needs a code.' : 'For example 98765 43210'} />
+            error={err.phone} placeholder="98765 43210" help={checked ? 'Checked by ABHA. A new one needs a code.' : undefined} />
         </div>
         <div className="gap-l" />
-        {magic ? <p className="small muted">Your email is {email}. It is verified, so you cannot change it here.</p>
-          : <Slab><MRow icon="person" title={f.name} sub={email} ariaLabel={`Your name and email, ${f.name}, ${email}`} onClick={() => setSheet(true)} /></Slab>}
+        {magic ? <p className="small muted">{email}, verified, you cannot change it here</p>
+          : <Slab><MRow lead={<Avatar name={f.name}>{f.name.trim()[0]}</Avatar>} title={f.name} sub={email} ariaLabel={`Your name and email, ${f.name}, ${email}`} onClick={() => setSheet(true)} /></Slab>}
       </div>
       <Foot><MButton block onClick={next}>Use this number</MButton></Foot>
       {sheet && <NameSheet name={f.name} email={email} onSave={(v) => { set('name')(v); setSheet(false); }} onClose={() => setSheet(false)} />}
@@ -211,34 +217,42 @@ function NameSheet({ name, email, onSave, onClose }) {
   );
 }
 
+// What we need for an account, as four things to look at: row of NOTICE_ROWS, object, name, what for
+const COLLECT = [
+  [0, 'idcard', 'Identity', 'पहचान', 'To reach you', 'आपसे संपर्क'],
+  [1, 'records', 'Records', 'रिकॉर्ड', 'Private until shared', 'साझा करने तक निजी'],
+  [6, 'pin', 'Location', 'स्थान', 'Only SOS, nearby search', 'केवल SOS, पास खोजना'],
+  [7, 'mobile', 'Device', 'डिवाइस', 'Security, 1 year', 'सुरक्षा, 1 वर्ष'],
+];
+
 function ConsentStep({ f, set, checked, bar, nav, onNext }) {
   const A = useAbha(), { tr } = A;
-  const [tried, setTried] = useAuState(false), missing = !f.adult || !f.agree;
+  const [tried, setTried] = useAuState(false), [about, setAbout] = useAuState(null), missing = !f.adult || !f.agree;
   const next = () => {
     if (!missing) return onNext();
     setTried(true); authFocus(f.adult ? 'cf-agree' : 'cf-adult');
   };
+  const link = (words, go) => <button type="button" className="link" onClick={go}>{words}</button>;
   return (
     <>
       <div className="scroll">
         {bar}
-        <div className="spread"><h2 className="say">{tr('What we collect', 'हम क्या लेते हैं')}</h2><button type="button" className="link" onClick={() => nav.push('privacyNotice')}>{tr('Full notice', 'पूरी सूचना')}</button></div>
-        <div className="gap" />
-        <NoticeTable tr={tr} rows={NOTICE_ROWS.filter((r, i) => [0, 1, 6, 7].includes(i))} />
-        <div className="gap" />
+        <Keys big cols={2} items={COLLECT.map(([row, obj, en, hi, why, whyHi]) => ({ obj, label: tr(en, hi), s: tr(why, whyHi), onClick: () => setAbout(NOTICE_ROWS[row]) }))} />
+        <div className="gap-l" />
         <div role="group" aria-label={tr('Your consent', 'आपकी सहमति')}>
-          <MCheck id="cf-adult" on={f.adult} onChange={set('adult')} invalid={tried && !f.adult} label={tr('I am 18 or older', 'मेरी उम्र 18 वर्ष या अधिक है')} note={tr('Under 18, a parent or guardian signs up', '18 से कम हो तो माता-पिता या अभिभावक खाता बनाएँ')} />
-          <MCheck id="cf-agree" on={f.agree} onChange={set('agree')} invalid={tried && !f.agree} label={tr('I agree to my health data being used as above', 'मैं ऊपर बताए अनुसार अपने स्वास्थ्य डेटा के उपयोग से सहमत हूँ')} note={tr('Withdraw any time in Privacy, under Delete account', 'Privacy में, Delete account के नीचे, कभी भी वापस लें')} />
-          <MCheck on={f.tips} onChange={set('tips')} label={tr('Send me health tips', 'मुझे स्वास्थ्य सुझाव भेजें')} note={tr('Optional', 'वैकल्पिक')} />
+          <MCheck id="cf-adult" on={f.adult} onChange={set('adult')} invalid={tried && !f.adult} label={tr('I am 18 or older', 'उम्र 18 वर्ष या अधिक')} note={tr('Under 18, ask a parent or guardian', '18 से कम? माता-पिता या अभिभावक')} />
+          <MCheck id="cf-agree" on={f.agree} onChange={set('agree')} invalid={tried && !f.agree} label={tr('I agree to this use of my health data', 'मेरे स्वास्थ्य डेटा का यह उपयोग स्वीकार है')} note={tr('Withdraw any time: Privacy, Delete account', 'कभी भी वापस लें: Privacy, Delete account')} />
+          <MCheck on={f.tips} onChange={set('tips')} label={tr('Health tips, optional', 'स्वास्थ्य सुझाव, वैकल्पिक')} />
         </div>
-        <p className="small muted gap-t">{tr('Read the', 'पढ़ें:')} <button type="button" className="link" onClick={() => nav.push('privacyNotice', { tab: 'terms' })}>{tr('terms of use', 'उपयोग की शर्तें')}</button>, {tr('or', 'या')} <button type="button" className="link" onClick={() => nav.push('grievance')}>{tr('make a complaint', 'शिकायत करें')}</button>{tr('.', '।')}</p>
+        <p className="small muted center gap-t">{link(tr('Full notice', 'पूरी सूचना'), () => nav.push('privacyNotice'))}, {link(tr('terms', 'शर्तें'), () => nav.push('privacyNotice', { tab: 'terms' }))}, {link(tr('complaint', 'शिकायत'), () => nav.push('grievance'))}</p>
       </div>
       <Foot>
         <div className="stack">
           {tried && missing && <MBanner tone="error" role="alert">{tr('Tick the first two boxes to go on.', 'आगे बढ़ने के लिए पहले दो खाने चुनें।')}</MBanner>}
-          <MButton block onClick={next}>{checked ? tr('Agree and finish', 'सहमत, पूरा करें') : tr('Agree and send code', 'सहमत, कोड भेजें')}</MButton>
+          <MButton block onClick={next}>{checked ? tr('Agree and finish', 'सहमत, पूरा करें') : tr('Agree, send code', 'सहमत, कोड भेजें')}</MButton>
         </div>
       </Foot>
+      {about && <BottomSheet title={tr(about[1], about[2])} sub={tr(about[3], about[4])} onClose={() => setAbout(null)} foot={<MButton variant="secondary" block onClick={() => setAbout(null)}>{tr('Close', 'बंद करें')}</MButton>}><p>{tr(about[5], about[6])}</p></BottomSheet>}
     </>
   );
 }
@@ -266,15 +280,18 @@ function CodeStep({ bar, phone, onVerify, onEdit }) {
     <>
       <div className="scroll">
         {bar}
-        <h2 className="say">Enter the 6-digit code</h2>
-        <p className="muted">Sent to {phone}. <button type="button" className="link" onClick={onEdit}>Change number</button></p>
+        <div className="who">
+          <Dial mini size={132} value={left} max={600} tone={message ? 'late' : 'done'} label={`The code works for ${Math.ceil(left / 60)} more ${left > 60 ? 'minutes' : 'minute'}`}><Obj name="mobile" /></Dial>
+          <h2>Enter the 6-digit code</h2>
+          <p>Sent to {phone}. <button type="button" className="link" onClick={onEdit}>Change</button></p>
+        </div>
         <div className="gap-l" />
         <div className="stack" ref={cells} onKeyDown={e => { if (e.key === 'Enter') verify(); }}>
           <OtpFields digits={digits} onChange={d => { setDigits(d); if (err && !locked) setErr(''); }} invalid={!!message} disabled={locked} />
-          {message ? <p className="small bad" role="alert">{message}</p> : <p className="small muted">Works for {authClock(left)}, {TRIES - used} {TRIES - used === 1 ? 'try' : 'tries'} left</p>}
+          {message ? <p className="small bad center" role="alert">{message}</p> : <p className="small muted center num">Works for {authClock(left)}, {TRIES - used} {TRIES - used === 1 ? 'try' : 'tries'} left</p>}
         </div>
         <div className="gap-l" />
-        <p className="small muted">{cool > 0 ? `You can ask for a new code in ${authClock(cool)}` : <button type="button" className="link" onClick={resend}>Send a new code</button>}. A new code or number cancels this one.</p>
+        <p className="small muted center num">{cool > 0 ? `New code in ${authClock(cool)}` : <button type="button" className="link" onClick={resend}>Send a new code</button>}, it cancels this one</p>
         <ProtoBox><p>No SMS is sent. The demo code is <b className="code">{DEMO_CODE}</b></p></ProtoBox>
       </div>
       <Foot><MButton block onClick={verify} disabled={!ready}>Check the code</MButton></Foot>

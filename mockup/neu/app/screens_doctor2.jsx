@@ -22,24 +22,23 @@ const SPEC_ALSO = {
 
 function ScreenSpecialties({ nav }) {
   const { SPECIALTIES } = window.DB, [q, setQ] = useState(''), query = q.trim().toLowerCase();
-  const word = (s) => SPEC_WORDS[s.label] || s.label, specs = SPECIALTIES.filter((s) => SPEC_WORDS[s.label]);   // the list comes with the most booked first
-  const row = (s) => <MRow key={s.label} title={word(s)} sub={word(s) === s.label ? undefined : s.label} onClick={() => nav.push('specialtyDocs', { spec: s.label })} />;
-  const byWord = (a, b) => word(a).localeCompare(word(b)), hits = specs.filter((s) => `${s.label} ${word(s)} ${SPEC_ALSO[s.label] || ''}`.toLowerCase().includes(query));
+  const word = (s) => SHORT_SPEC[s.label] || s.label, specs = SPECIALTIES.filter((s) => SPEC_WORDS[s.label]);   // the list comes with the most booked first
+  const shelf = (list) => <Keys big items={list.map((s) => ({ obj: specPic(s.label), label: word(s), s: query && word(s) !== s.label ? s.label : undefined, aria: [...new Set([word(s), SPEC_WORDS[s.label], s.label])].join(', '), onClick: () => nav.push('specialtyDocs', { spec: s.label }) }))} />;
+  const byWord = (a, b) => word(a).localeCompare(word(b)), hits = specs.filter((s) => `${s.label} ${word(s)} ${SPEC_WORDS[s.label]} ${SPEC_ALSO[s.label] || ''}`.toLowerCase().includes(query));
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Specialities" />
       <div className="scroll">
         <MSearch placeholder={`Search ${specs.length} specialities`} value={q} onChange={(e) => setQ(e.target.value)} />
-        {query ? <><div className="gap-l" />{hits.length ? <Slab>{hits.map(row)}</Slab>
-          : <StateEmpty icon="search" title="No speciality matches" actionLabel="Search all doctors" onAction={() => nav.push('search', { scope: 'doctor' })}>Try a part of the body, such as skin.</StateEmpty>}</> : <>
+        {query ? <><div className="gap-l" />{hits.length ? shelf(hits) : <StateEmpty icon="search" title="No speciality matches" actionLabel="Search all doctors" onAction={() => nav.push('search', { scope: 'doctor' })}>Try a part of the body, such as skin.</StateEmpty>}</> : <>
           <SectionLabel>Most booked</SectionLabel>
-          <Slab>{specs.slice(0, 6).map(row)}</Slab>
+          {shelf(specs.slice(0, 6))}
           <SectionLabel>All others</SectionLabel>
-          <Slab>{specs.slice(6).sort(byWord).map(row)}</Slab>
+          {shelf(specs.slice(6).sort(byWord))}
           <SectionLabel>Not a doctor</SectionLabel>
           <Slab>
-            <MRow title="Emergency" sub="Opens SOS" danger onClick={() => nav.tab('sos')} />
-            <MRow title="Pharmacy" sub="Order medicines" onClick={() => nav.push('pharmacy')} />
+            <MRow pic="ambulance" title="Emergency, SOS" danger onClick={() => nav.tab('sos')} />
+            <MRow pic="shop" title="Pharmacy" onClick={() => nav.push('pharmacy')} />
           </Slab>
         </>}
       </div>
@@ -54,8 +53,10 @@ function ScreenSpecialtyDocs({ nav, params }) {
   const list = show === 'now' ? free : show === 'top' ? [...all].sort((a, b) => b.ratingNum - a.ratingNum) : all;
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={SPEC_WORDS[spec] || spec} sub={`${SPEC_WORDS[spec] && SPEC_WORDS[spec] !== spec ? `${spec}, ` : ''}${free.length} free today`} trailing={<MIconBtn icon="sliders2" ariaLabel="Filters" onClick={() => setFilter(true)} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="sr">{SPEC_WORDS[spec] || spec}</span>} trailing={<MIconBtn icon="sliders2" ariaLabel="Filters" onClick={() => setFilter(true)} />} />
       <div className="scroll">
+        <Who pic={specPic(spec)} name={SHORT_SPEC[spec] || spec} sub={`${SHORT_SPEC[spec] ? `${spec}, ` : ''}${free.length} free today`} />
+        <div className="gap" />
         <MSeg label="Show" options={[{ value: 'all', label: 'All' }, { value: 'now', label: 'Free today' }, { value: 'top', label: 'Top rated' }]} value={show} onChange={setShow} />
         <div className="gap-l" />
         {list.length ? <Slab>{list.map((d) => <DocRow key={d.id} d={d} nav={nav} sort={show} />)}</Slab>
@@ -68,10 +69,10 @@ function ScreenSpecialtyDocs({ nav, params }) {
 
 // ── Payment ───────────────────────────────────────────────────────────
 const PAY_WAYS = [
-  { id: 'upi', icon: 'upi', t: 'UPI', s: 'GPay, PhonePe, BHIM' },
-  { id: 'card', icon: 'credit-card', t: 'Card', s: 'Visa, Mastercard, RuPay' },
-  { id: 'net', icon: 'bank', t: 'Netbanking', s: 'All major banks' },
-  { id: 'clinic', icon: 'hospital', t: 'Pay at the clinic', s: 'On the day of your visit' },
+  { id: 'upi', icon: 'upi', t: 'UPI', s: 'with GPay, PhonePe or BHIM' },
+  { id: 'card', icon: 'credit-card', t: 'Card', s: 'Visa, Mastercard or RuPay' },
+  { id: 'net', icon: 'bank', t: 'Netbanking', s: 'with all major banks' },
+  { id: 'clinic', icon: 'hospital', t: 'At the clinic', s: 'on the day of your visit' },
 ];
 
 function ScreenPayment({ nav, params }) {
@@ -91,7 +92,7 @@ function ScreenPayment({ nav, params }) {
   useEffect(() => {
     if (pay !== 'paying') return;
     setSlow(false);
-    const s = setTimeout(() => setSlow(true), 2200);
+    const s = setTimeout(() => setSlow(method !== 'clinic'), 2200);   // no bank is asked when you pay at the clinic
     const t = setTimeout(() => {
       if (window.NetSim.offline) { setPay('failed'); return; }
       if (done.current) return;
@@ -104,13 +105,14 @@ function ScreenPayment({ nav, params }) {
   if (pay === 'paying') {
     return (
       <>
-        <div className="scroll" ref={page} tabIndex={-1}>
-          <div className="moment" role="status" aria-busy="true">
-            <span className="spin" aria-hidden="true" style={{ '--s': '116px' }} />
+        <div className="scroll" ref={page} tabIndex={-1} role="status" aria-busy="true">
+          <div className="gap-l" />
+          <Way from={{ name: 'You', t: 'You' }} to={{ name: d.name, t: d.name }} ride={method === 'clinic' ? 'calendar' : 'cash'} at={slow ? .7 : .4} label={`${method === 'clinic' ? 'Your booking' : 'Your payment'} is on its way to ${d.name}`} />
+          <div className="moment">
             <h2>{method === 'clinic' ? 'Booking your visit' : `Paying ${rs(total)}`}</h2>
-            <p>{slow ? 'The bank is taking longer than usual' : `${PAY_WAYS.find((m) => m.id === method).t}, order ${order}`}</p>
-            {slow && <p className="small">If it stays open, we send you an SMS within 30 minutes. Money taken without a booking comes back in 3 to 5 days.</p>}
+            <p className="wait"><span className="spin" aria-hidden="true" />{slow ? 'The bank is slow, please wait' : `${PAY_WAYS.find((m) => m.id === method).t}, order ${order}`}</p>
           </div>
+          {slow && <><div className="gap-l" /><Signs items={[{ obj: 'mobile', t: 'SMS within 30 minutes' }, { obj: 'cash', t: 'Not booked? Money back in 3 to 5 days' }]} /></>}
         </div>
         <Foot><MButton variant="quiet" block onClick={() => setPay('idle')}>Cancel this payment</MButton></Foot>
       </>
@@ -121,7 +123,7 @@ function ScreenPayment({ nav, params }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Payment" />
       <div className="scroll" ref={page} tabIndex={-1}>
         {pay === 'failed' && <>
-          <StateError icon="cloud-slash" title="Payment did not go through">The connection dropped before the bank confirmed, so nothing is booked yet. Your time is kept. Trying again uses the same order, so you are never charged twice.</StateError>
+          <StateError icon="cloud-slash" title="Payment did not go through">Nothing is booked yet. Your time is kept, and you are never charged twice.</StateError>
           <div className="btns gap-t">
             <MButton variant="secondary" small onClick={() => nav.toast('The bank shows no charge for this order', 'arrow-repeat')}>Was I charged?</MButton>
             <MButton variant="secondary" small onClick={() => nav.push('supportChat', { topic: `Payment ${order}` })}>Get help</MButton>
@@ -129,26 +131,27 @@ function ScreenPayment({ nav, params }) {
           <div className="gap-l" />
         </>}
         {!online && pay !== 'failed' && <><OfflineBar>Your time and choice are kept</OfflineBar><div className="gap" /></>}
-        <Big label={`${inPerson ? 'Visit to' : `${mode} with`} ${d.name}`} value={rs(total)} />
-        <p className="muted gap-t">{mode === 'Chat' ? 'No fixed time, the doctor answers in writing' : `${dayName} ${day} June, ${slot} India time`}</p>
-        <div className="gap-l" />
-        <Slab choice="Pay with">{PAY_WAYS.filter((m) => m.id !== 'clinic' || inPerson).map((m) => <MRow key={m.id} icon={m.icon} title={m.t} sub={m.s} picked={method === m.id} onClick={() => setMethod(m.id)} />)}</Slab>
-        <p className="small muted gap-t">{!inPerson && <>By paying you consent to a {mode === 'Chat' ? 'consultation by chat' : `${mode.toLowerCase()} visit`} with {d.name}{reg ? `, registration ${reg}` : ''}. It cannot replace an exam in person.<br /></>}<b>Not for emergencies, call 112.</b></p>
-        <MRow title="Fees and refunds" sub={`${rs(fee)} fee, ${rs(platform)} platform and GST, less ${rs(discount)} insurance`} onClick={() => setInfo(true)} />
+        <div className="who">
+          <Avatar name={d.name} size={88}>{d.initials}</Avatar>
+          <h2>{d.name}</h2>
+          <p>{mode === 'Chat' ? 'Chat, no fixed time' : <>{inPerson && <>{d.hospital}<br /></>}{`${dayName} ${day} June, ${slot}`}</>}</p>
+          <div className="gap-s" /><Big value={rs(total)} />
+        </div>
+        <div className="gap" />
+        <Keys cols={inPerson ? 4 : 3} items={PAY_WAYS.filter((m) => m.id !== 'clinic' || inPerson).map((m) => ({ icon: m.icon, label: m.t, on: method === m.id, aria: `${m.t}, ${m.s}`, onClick: () => setMethod(m.id) }))} />
+        <p className="small muted center gap-t">{!inPerson && <>By paying you agree to a {mode === 'Chat' ? 'chat consultation' : `${mode.toLowerCase()} visit`} with this {reg ? `registered doctor, ${reg.replace(' ', '\u00a0')}` : 'doctor'}. It cannot replace an exam in person.<br /></>}<b>Emergency? Call 112.</b></p>
+        <MRow pic="receipt" title="Fees and refunds" sub={`−${rs(discount)} insurance`} onClick={() => setInfo(true)} />
       </div>
       <Foot><MButton block disabled={!online} onClick={() => setPay('paying')}>
         {!online ? 'Waiting for connection' : pay === 'failed' ? `Try again, ${rs(total)}` : method === 'clinic' ? 'Book, pay at the clinic' : `Pay ${rs(total)}`}
       </MButton></Foot>
       {info && (
         <BottomSheet title="Fees and refunds" onClose={() => setInfo(false)} foot={<MButton variant="secondary" block onClick={() => setInfo(false)}>Close</MButton>}>
-          <KV total rows={[['Doctor’s fee', rs(fee)], ['Platform and GST', rs(platform)], ['Insurance pays', `−${rs(discount)}`], ['Total', rs(total)]]} />
+          <KV total rows={[['Doctor', rs(fee)], ['Platform with 18% GST', rs(platform)], ['Insurance pays', `−${rs(discount)}`], ['Total', rs(total)]]} />
           <div className="gap" />
-          <Points items={[
-            ['arrow-counterclockwise', 'Cancel free until 2 hours before. The refund takes 3 to 5 days.'],
-            ['person-x', 'Automatic full refund if the doctor misses it or the call fails.'],
-            ['receipt', 'The invoice, with 18% GST on the platform fee, goes to your records and email.'],
-          ]} />
-          <p className="small muted gap-t">Order {order} for {window.DB.USER.name}{params.dur === 'async' ? '' : `, ${params.dur || '20 min'}`}</p>
+          <Signs items={[{ obj: 'clock', t: 'Cancel free until 2 hours before' }, { obj: 'cash', t: 'Refund in 3 to 5 days' }, { obj: 'shield', t: 'Full refund if doctor absent or call fails' }]} />
+          <div className="gap" />
+          <p className="small muted center">Invoice in records and email<br />{`Order ${order}${params.dur === 'async' ? '' : `, ${params.dur || '20 min'}`}`}</p>
         </BottomSheet>
       )}
     </>
@@ -162,7 +165,7 @@ function ScreenApptDetail({ nav, params }) {
   const [sheet, setSheet] = useState(null), close = () => setSheet(null);   // menu | change | join | test
   const again = () => nav.push('booking', { id: doc.id, doc });
   const cancel = () => { a.status = 'cancelled'; nav.pop(); nav.toast('Visit cancelled'); };
-  const ready = a.mode === 'In person' ? 'Come 10 min early with your insurance card.' : 'Find a quiet spot with good internet, and keep your medicines nearby.';
+  const ready = a.mode === 'In person' ? [{ obj: 'clock', t: 'Come 10 min early' }, { obj: 'insurance', t: 'Bring your insurance card' }] : [{ icon: 'volume-mute', t: 'Quiet place' }, video && { icon: 'wifi', t: 'Good internet' }, { icon: 'capsule', t: 'Medicines at hand' }];
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="sr">Appointment</span>} trailing={<MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setSheet('menu')} />} />
@@ -172,22 +175,22 @@ function ScreenApptDetail({ nav, params }) {
         { icon: 'question-circle', label: 'Get help', onClick: () => nav.push('supportChat', { topic: `Visit on ${a.when}` }) },
       ]} />}
       <div className="scroll">
-        <Who initials={doc.initials} name={a.doc} sub={`${a.spec}, ${{ Video: 'by video', Voice: 'by voice', Chat: 'by chat' }[a.mode] || `at ${doc.hospital}`}`} />
+        <Who initials={doc.initials} name={a.doc} sub={`${a.spec}, ${a.mode === 'In person' ? `at ${doc.hospital}` : apptHow(a)}`} />
         <div className="gap" />
-        {chat ? <p className="center muted">No fixed time. Write whenever you like, the answer comes later.</p> : <Facts items={[[a.when.split(', ').pop(), apptDay(a).split(' ')[0]], [a.time, 'India time']]} />}
+        {chat ? <p className="center muted">No fixed time. Write whenever you like.</p> : <Facts items={[[a.when.split(', ').pop(), apptDay(a).split(' ')[0]], [a.time, 'India time']]} />}
         <div className="gap-l" />
         {coming ? <>
-          <Slab>
-            {video ? <MRow icon="camera-video" title="Test camera and mic" onClick={() => setSheet('test')} /> : a.mode === 'In person' && <MRow icon="qr-code-scan" title="Check in with ABHA" sub="Skips the forms at the desk" onClick={() => nav.push('abhaScan')} />}
-            <MRow icon="share" title="Share records" sub={seen ? 'Recent reports are shared' : undefined} onClick={() => nav.push('share', { what: 'Lipid Panel' })} />
-            <MRow icon="calendar4" title={chat ? 'Cancel' : 'Move or cancel'} sub={chat ? 'Free until the doctor answers' : 'Free until 2 hours before'} onClick={() => setSheet('change')} />
-          </Slab>
-          {!chat && <p className="small muted gap-t">{ready}</p>}
-        </> : off ? <p className="center muted"><b>You cancelled this visit</b><br />{a.method === 'clinic' ? 'Nothing was charged' : 'What you paid comes back in 3 to 5 days'}</p> : (
-          <Slab>
-            <MRow icon="file-earmark-text" title="Visit summary" sub="In your records" onClick={() => nav.push(...recordTo('notes', window.DB.CAT_RECORDS.notes.find(r => r[1].includes(a.doc.split(' ').pop()))))} />
-            <MRow icon="pill" title="Prescription" sub="Metformin dose adjusted" onClick={() => nav.push('rxDetail', { id: 1 })} />
-          </Slab>
+          <Keys big cols={video || a.mode === 'In person' ? 3 : 2} items={[
+            video ? { obj: 'video', label: 'Test the call', aria: 'Test the call, camera and microphone', onClick: () => setSheet('test') } : a.mode === 'In person' && { obj: 'scan', label: 'Check in', aria: 'Check in with ABHA. Skips the forms at the desk', onClick: () => nav.push('abhaScan') },
+            { obj: 'records', label: 'Share records', s: seen && 'Shared', aria: seen ? 'Share records. Shared, recent reports' : undefined, onClick: () => nav.push('share', { what: 'Lipid Panel' }) },
+            { obj: 'calendar', label: chat ? 'Cancel' : 'Move or cancel', aria: chat ? 'Cancel, free until the doctor answers' : 'Move or cancel, free until 2 hours before', onClick: () => setSheet('change') },
+          ]} />
+          {!chat && <><div className="gap-l" /><Signs items={ready} /></>}
+        </> : off ? <Moment small obj={a.method === 'clinic' ? 'calendar' : 'cash'} title="You cancelled this visit"><p>{a.method === 'clinic' ? 'Nothing was charged' : 'What you paid comes back in 3 to 5 days'}</p></Moment> : (
+          <Keys big cols={2} items={[
+            { obj: 'stethoscope', label: 'Visit summary', aria: 'Visit summary, in your records', onClick: () => nav.push(...recordTo('notes', window.DB.CAT_RECORDS.notes.find(r => r[1].includes(a.doc.split(' ').pop())))) },
+            { obj: 'pillbottle', label: 'Prescription', s: 'Metformin changed', aria: 'Prescription. Metformin changed, dose adjusted', onClick: () => nav.push('rxDetail', { id: 1 }) },
+          ]} />
         )}
       </div>
       {coming ? <ApptFoot a={a} nav={nav} onJoin={() => setSheet('join')} /> : (
@@ -200,8 +203,10 @@ function ScreenApptDetail({ nav, params }) {
       {sheet === 'join' && <PreJoinSheet doctor={doc} appt={a} onCancel={close} onJoin={() => { close(); nav.push('video', { id: doc.id, doc, appt: a }); }} />}
       {sheet === 'test' && <PreJoinSheet test doctor={doc} appt={a} onCancel={close} onJoin={() => { PjMedia.stopAll(); close(); nav.toast('Check done'); }} />}
       {sheet === 'change' && (
-        <BottomSheet title={chat ? 'Cancel this chat?' : 'Move or cancel?'} sub={`${chat ? 'Free until the doctor answers.' : `${apptDay(a)}, ${a.time}. Both are free until 2 hours before.`}${a.method === 'clinic' ? '' : ' If you cancel, all you paid comes back in 3 to 5 days.'}`} onClose={close}
-          foot={<div className="stack">{!chat && <MButton block onClick={() => { close(); nav.push('booking', { id: doc.id, doc, move: a.id }); }}>Pick another time</MButton>}<MButton variant="secondary" red block onClick={cancel}>{chat ? 'Cancel the chat' : 'Cancel this visit'}</MButton><MButton variant="quiet" block onClick={close}>Keep it</MButton></div>} />
+        <BottomSheet title={chat ? 'Cancel this chat?' : 'Move or cancel?'} sub={chat ? undefined : `${apptDay(a)}, ${a.time}`} onClose={close}
+          foot={<div className="stack">{!chat && <MButton block onClick={() => { close(); nav.push('booking', { id: doc.id, doc, move: a.id }); }}>Pick another time</MButton>}<MButton variant="secondary" red block onClick={cancel}>{chat ? 'Cancel the chat' : 'Cancel this visit'}</MButton><MButton variant="quiet" block onClick={close}>Keep it</MButton></div>}>
+          <Signs items={[{ obj: 'clock', t: chat ? 'Free until the doctor answers' : 'Both free until 2 hours before' }, a.method !== 'clinic' && { obj: 'cash', t: 'If you cancel, full refund in 3 to 5 days' }]} />
+        </BottomSheet>
       )}
     </>
   );

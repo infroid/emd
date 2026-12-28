@@ -37,13 +37,19 @@ function AbhaOnboard({ nav }) {
     <>
       <AbhaHead title="ABHA" onBack={() => nav.pop()} />
       <div className="scroll">
-        <Moment obj="idcard" title={tr('Your one health ID', 'आपकी एक हेल्थ आईडी')}><p>{tr('The Ayushman Bharat Health Account', 'आयुष्मान भारत हेल्थ अकाउंट')}</p></Moment>
+        <Moment obj="idcard" title={tr('Your one health ID', 'आपकी एक हेल्थ आईडी')}><p>{tr('Ayushman Bharat Health Account', 'आयुष्मान भारत हेल्थ अकाउंट')}</p></Moment>
         <div className="gap" />
-        <Points items={[
+        <Signs items={[
+          { obj: 'records', t: tr('Records together', 'रिकॉर्ड एक साथ') },
+          { obj: 'scan', t: tr('Check in by scan', 'स्कैन से चेक इन') },
+          { obj: 'key', t: tr('Shared with consent', 'सहमति से साझा') },
+        ]} />
+        <div className="gap" />
+        <MDisclosure label={tr('What it does', 'यह क्या करता है')}><Points items={[
           ['folder2', tr('Bring in records from ABDM hospitals and labs', 'ABDM अस्पतालों और लैब के रिकॉर्ड जोड़ें')],
           ['qr-code-scan', tr('Check in at the counter with a scan', 'काउंटर पर स्कैन से चेक इन करें')],
           ['shield-check', tr('Shared only with your consent', 'केवल आपकी सहमति से साझा')],
-        ]} />
+        ]} /></MDisclosure>
       </div>
       <Foot note={tr('Free, from the National Health Authority', 'निःशुल्क, राष्ट्रीय स्वास्थ्य प्राधिकरण से')}>
         <MButton block onClick={() => nav.push('abhaCreate')}>{tr('Create or link ABHA', 'ABHA बनाएँ या जोड़ें')}</MButton>
@@ -63,19 +69,19 @@ function ScreenAbhaHub({ nav }) {
       <div className="scroll">
         <AbhaCard identity={{ ...A.identity, number: abhaLast4(A.identity.number) }} tr={tr} onClick={go('abhaCard')} />
         <div className="gap-l" />
-        <Keys items={[
-          { icon: 'qr-code-scan', label: tr('Check in', 'चेक इन'), aria: tr('Check in at a counter, Scan and Share', 'काउंटर पर चेक इन, स्कैन और शेयर'), onClick: go('abhaScan') },
-          { icon: 'folder2', label: tr('Records', 'रिकॉर्ड'), aria: tr(`Records, ${A.records.length} linked`, `${A.records.length} जुड़े रिकॉर्ड`), onClick: go('abhaRecords') },
-          { icon: 'hospital', label: tr('Facilities', 'सुविधाएँ'), aria: tr(`Facilities, ${A.facilities.length} linked`, `${A.facilities.length} जुड़ी सुविधाएँ`), onClick: go('abhaFacilities') },
-          { icon: 'people', label: tr('Children', 'बच्चे'), aria: tr('ABHA for your children', 'आपके बच्चों का ABHA'), onClick: go('abhaDependents') },
+        <Keys big items={[
+          { obj: 'scan', label: tr('Check in', 'चेक इन'), aria: tr('Check in at a counter, Scan and Share', 'काउंटर पर चेक इन, स्कैन और शेयर'), onClick: go('abhaScan') },
+          { obj: 'records', label: tr('Records', 'रिकॉर्ड'), aria: tr(`Records, ${A.records.length} linked`, `${A.records.length} जुड़े रिकॉर्ड`), onClick: go('abhaRecords') },
+          { obj: 'key', label: tr('Consent', 'सहमति'), dot: n > 0, s: n ? tr(`${n} waiting`, `${n} लंबित`) : '', tone: 'warn', onClick: go('abhaConsent'),
+            aria: n ? tr(`Consent, ${n} waiting for your answer`, `सहमति, ${n} लंबित अनुरोध`) : tr('Consent, who can see your records', 'सहमति, कौन आपके रिकॉर्ड देख सकता है') },
+          { obj: 'hospital', label: tr('Hospitals', 'अस्पताल'), aria: tr(`Hospitals and labs, ${A.facilities.length} linked`, `अस्पताल और लैब, ${A.facilities.length} जुड़े`), onClick: go('abhaFacilities') },
+          { obj: 'teddy', label: tr('Children', 'बच्चे'), aria: tr('Children, their ABHA', 'बच्चे, उनका ABHA'), onClick: go('abhaDependents') },
+          { obj: 'ambulance', label: tr('Emergency', 'आपातकाल'), aria: tr('Emergency access', 'आपातकालीन पहुँच'), onClick: go('abhaEmergency') },
         ]} />
         <div className="gap-l" />
         <Slab>
-          <MRow icon="shield-check" title={tr('Consent', 'सहमति')} tone={n ? 'warn' : ''} onClick={go('abhaConsent')}
-            sub={n ? tr(`${n} ${n > 1 ? 'requests' : 'request'} waiting`, `${n} अनुरोध लंबित`) : tr('Who can see your records', 'कौन आपके रिकॉर्ड देख सकता है')} />
-          <MRow icon="unlock" title={tr('Emergency access', 'आपातकालीन पहुँच')} onClick={go('abhaEmergency')} />
-          <MRow icon="person" title={tr('ABHA profile', 'ABHA प्रोफ़ाइल')} onClick={go('abhaProfile')} />
-          <MRow icon="telephone" title={tr('ABDM helpline', 'ABDM हेल्पलाइन')} value="14477" chev={false} onClick={() => nav.toast(tr('Calling the ABDM helpline 14477', 'ABDM हेल्पलाइन 14477 पर कॉल'), 'telephone')} />
+          <MRow pic="idcard" title={tr('ABHA profile', 'ABHA प्रोफ़ाइल')} onClick={go('abhaProfile')} />
+          <MRow pic="phone" title={tr('ABDM helpline', 'ABDM हेल्पलाइन')} value="14477" chev={false} onClick={() => nav.toast(tr('Calling the ABDM helpline 14477', 'ABDM हेल्पलाइन 14477 पर कॉल'), 'telephone')} />
         </Slab>
       </div>
     </>
@@ -99,13 +105,13 @@ const abhaIdValid = {
 };
 // What each way of proving who you are asks, says when it is wrong, and says once the code is on its way
 const abhaIdForms = (tr) => ({
-  aadhaar: { ask: tr('Enter your Aadhaar number', 'अपना आधार नंबर लिखें'), why: tr('We send a code to its linked mobile.', 'इससे जुड़े मोबाइल पर कोड भेजा जाएगा।'),
+  aadhaar: { icon: 'fingerprint', ask: tr('Enter your Aadhaar number', 'अपना आधार नंबर लिखें'), why: tr('We send a code to its linked mobile.', 'इससे जुड़े मोबाइल पर कोड भेजा जाएगा।'),
     hint: 'XXXX XXXX XXXX', type: 'tel', bad: tr('Aadhaar is 12 digits.', 'आधार 12 अंकों का होता है।'), sent: tr('Sent to the mobile linked with Aadhaar', 'आधार से जुड़े मोबाइल पर भेजा गया'), mask: (v) => abhaMask(v, 0, 4) },
-  mobile: { ask: tr('Enter your mobile number', 'अपना मोबाइल नंबर लिखें'), why: tr('We check it with a code.', 'कोड से इसकी पुष्टि होगी।'),
+  mobile: { icon: 'phone', ask: tr('Enter your mobile number', 'अपना मोबाइल नंबर लिखें'), why: tr('We check it with a code.', 'कोड से इसकी पुष्टि होगी।'),
     hint: '+91 XXXXX XXXXX', type: 'tel', bad: tr('Include the country code, like +91 98765 43210.', 'देश कोड सहित लिखें, जैसे +91 98765 43210।'), sent: tr('Sent to', 'भेजा गया'), mask: (v) => abhaMask(v, 2, 4) },
-  dl: { ask: tr('Enter your licence number', 'अपना लाइसेंस नंबर लिखें'), why: tr('This way is completed in assisted mode.', 'यह तरीका सहायता-मोड में पूरा होता है।'),
+  dl: { icon: 'car-front', ask: tr('Enter your licence number', 'अपना लाइसेंस नंबर लिखें'), why: tr('This way is completed in assisted mode.', 'यह तरीका सहायता-मोड में पूरा होता है।'),
     hint: 'KA01 20XX XXXXXXX', bad: tr('Enter the full number, like KA01 2019 0456712.', 'पूरा नंबर लिखें, जैसे KA01 2019 0456712।'), sent: tr('Sent to the mobile linked with your licence', 'लाइसेंस से जुड़े मोबाइल पर भेजा गया'), mask: (v) => abhaMask(v, 4, 4) },
-  pan: { ask: tr('Enter your PAN', 'अपना पैन लिखें'), why: tr('We send a code to its linked mobile.', 'इससे जुड़े मोबाइल पर कोड भेजा जाएगा।'),
+  pan: { icon: 'credit-card-2-front', ask: tr('Enter your PAN', 'अपना पैन लिखें'), why: tr('We send a code to its linked mobile.', 'इससे जुड़े मोबाइल पर कोड भेजा जाएगा।'),
     hint: 'ABCDE1234F', bad: tr('PAN looks like ABCDE1234F.', 'पैन ऐसा दिखता है: ABCDE1234F।'), sent: tr('Sent to the mobile linked with PAN', 'पैन से जुड़े मोबाइल पर भेजा गया'), mask: (v) => abhaMask(v, 2, 3) },
   existingNumber: { ask: tr('Link the ABHA you have', 'अपना मौजूदा ABHA जोड़ें'), why: tr('We send a code to its registered mobile.', 'इससे जुड़े मोबाइल पर कोड भेजा जाएगा।'),
     hint: 'XX-XXXX-XXXX-XXXX', type: 'tel', bad: tr('ABHA number is 14 digits.', 'ABHA नंबर 14 अंकों का होता है।'), sent: tr('Sent to the mobile registered with ABHA', 'ABHA से जुड़े मोबाइल पर भेजा गया'), mask: (v) => abhaMask(v, 0, 4) },
@@ -175,39 +181,36 @@ function ScreenAbhaCreate({ nav, params }) {
         {step !== 'done' && <Steps n={4} at={at} />}
 
         {step === 'method' && <>
-          <h2 className="say">{tr('How should we check it is you?', 'आपकी पहचान कैसे जाँचें?')}</h2>
-          <p className="muted">{tr('Your ABHA is free.', 'आपका ABHA निःशुल्क है।')}</p>
-          <div className="gap-l" />
-          <Slab>
-            <MRow icon="fingerprint" title={tr('Aadhaar', 'आधार')} sub={tr('Code to your linked mobile', 'जुड़े मोबाइल पर कोड')} onClick={() => pick('aadhaar')} />
-            <MRow icon="phone" title={tr('Mobile number', 'मोबाइल नंबर')} sub={tr('A code, and details you give', 'कोड और आपके दिए विवरण')} onClick={() => pick('mobile')} />
-            <MRow icon="card-text" title={tr('Driving licence', 'ड्राइविंग लाइसेंस')} sub={tr('Assisted check', 'सहायता से जाँच')} onClick={() => pick('dl')} />
-            <MRow icon="credit-card-2-front" title={tr('PAN card', 'पैन कार्ड')} sub={tr('PAN and a code', 'पैन और कोड')} onClick={() => pick('pan')} />
-          </Slab>
+          <Moment small obj="idcard" title={tr('How should we check it is you?', 'आपकी पहचान कैसे जाँचें?')}><p>{tr('Your ABHA is free.', 'आपका ABHA निःशुल्क है।')}</p></Moment>
+          <div className="gap" />
+          <Keys big cols={2} items={[
+            { icon: forms.aadhaar.icon, label: tr('Aadhaar', 'आधार'), aria: tr('Aadhaar, code to your linked mobile', 'आधार, जुड़े मोबाइल पर कोड'), onClick: () => pick('aadhaar') },
+            { icon: forms.mobile.icon, label: tr('Mobile number', 'मोबाइल नंबर'), aria: tr('Mobile number, a code, and details you give', 'मोबाइल नंबर, कोड और आपके दिए विवरण'), onClick: () => pick('mobile') },
+            { icon: forms.dl.icon, label: tr('Driving licence', 'ड्राइविंग लाइसेंस'), aria: tr('Driving licence, assisted check', 'ड्राइविंग लाइसेंस, सहायता से जाँच'), onClick: () => pick('dl') },
+            { icon: forms.pan.icon, label: tr('PAN card', 'पैन कार्ड'), aria: tr('PAN card and a code', 'पैन कार्ड और कोड'), onClick: () => pick('pan') },
+          ]} />
         </>}
 
         {idStep && <>
-          <h2 className="say">{(linking ? forms.existingNumber : form).ask}</h2>
-          <p className="muted">{(linking ? forms.existingNumber : form).why}</p>
+          <Moment small obj={linking ? 'idcard' : undefined} icon={form.icon} title={(linking ? forms.existingNumber : form).ask}><p>{(linking ? forms.existingNumber : form).why}</p></Moment>
           <div className="gap" />
           {linking && <><MSeg label={tr('Link with', 'किससे जोड़ें')} options={[{ value: 'number', label: tr('Number', 'नंबर') }, { value: 'address', label: tr('Address', 'पता') }]} value={existMode} onChange={setExistMode} /><div className="gap" /></>}
           <MField key={idKey} ariaLabel={linking ? (existMode === 'number' ? tr('ABHA number, 14 digits', 'ABHA नंबर, 14 अंक') : tr('ABHA address', 'ABHA पता')) : form.ask} placeholder={form.hint} type={form.type}
             value={ids[idKey]} onChange={(e) => setIds({ ...ids, [idKey]: e.target.value })} error={ids[idKey] && !idOk ? form.bad : ''} />
           <div className="gap" />
           <MCheck on={consent} onChange={setConsent} label={tr('I consent to ABDM verification', 'मैं ABDM सत्यापन को सहमति देता/देती हूँ')}
-            note={linking ? tr('I allow the NHA to verify my identity to link my ABHA, per the ABDM policy.', 'ABDM नीति अनुसार NHA को मेरा ABHA जोड़ने हेतु मेरी पहचान सत्यापित करने की अनुमति है।')
-              : tr('I allow the NHA to verify my identity to create my ABHA, per the ABDM policy.', 'ABDM नीति अनुसार NHA को मेरा ABHA बनाने हेतु मेरी पहचान सत्यापित करने की अनुमति है।')} />
+            note={linking ? tr('The NHA may verify my identity to link my ABHA, per ABDM policy', 'ABDM नीति अनुसार NHA मेरा ABHA जोड़ने हेतु मेरी पहचान सत्यापित कर सकता है')
+              : tr('The NHA may verify my identity to create my ABHA, per ABDM policy', 'ABDM नीति अनुसार NHA मेरा ABHA बनाने हेतु मेरी पहचान सत्यापित कर सकता है')} />
         </>}
 
         {step === 'otp' && <>
-          <h2 className="say">{tr('Enter the code', 'कोड लिखें')}</h2>
-          <p className="muted">{form.sent} <span className="num">{form.mask(ids[idKey])}</span></p>
-          <div className="gap-l" />
+          <Moment small obj="mobile" title={tr('Enter the code', 'कोड लिखें')}><p>{form.sent} <span className="num">{form.mask(ids[idKey])}</span></p></Moment>
+          <div className="gap" />
           <OtpFields digits={otpDigits} onChange={(d) => { setOtpDigits(d); if (otpErr && !otpLocked) setOtpErr(''); }} invalid={!!otpMsg} disabled={otpLocked} />
           <div className="gap" />
           {otpMsg ? <MBanner tone="error" role="alert">{otpMsg}</MBanner>
             : <p className="small muted center num">{tr(`Ends in ${clock(otpLeft)}, ${triesLeft} ${triesLeft === 1 ? 'try' : 'tries'} left`, `${clock(otpLeft)} में समाप्त, ${triesLeft} प्रयास शेष`)}</p>}
-          {otpCool > 0 ? <p className="small muted center num gap-t">{tr(`You can ask for a new code in ${clock(otpCool)}`, `नया कोड ${clock(otpCool)} में मंगा सकते हैं`)}</p>
+          {otpCool > 0 ? <p className="small muted center num gap-t">{tr(`New code in ${clock(otpCool)}`, `नया कोड ${clock(otpCool)} में`)}</p>
             : <MButton variant="quiet" block onClick={newCode}>{tr('Send a new code', 'नया कोड भेजें')}</MButton>}
           <ProtoBox>
             <p>{tr(`No code is sent and ABDM is not called. The demo code is ${ABHA_DEMO_CODE}, any other is refused.`, `कोई कोड नहीं भेजा जाता, ABDM को कॉल नहीं होती। डेमो कोड ${ABHA_DEMO_CODE} है, बाकी अस्वीकार होंगे।`)}</p>
@@ -216,21 +219,23 @@ function ScreenAbhaCreate({ nav, params }) {
         </>}
 
         {step === 'address' && <>
+          <AbhaCard tr={tr} identity={{ ...A.identity, number: '•••• ••••', address: newAddr }} />
+          <div className="gap-l" />
           <h2 className="say">{tr('Choose your ABHA address', 'अपना ABHA पता चुनें')}</h2>
           <p className="muted">{tr('Like an email address for your records.', 'रिकॉर्ड के लिए, ईमेल पते जैसा।')}</p>
           <div className="gap" />
           <MField ariaLabel={tr('ABHA address, the part before @abdm', 'ABHA पता, @abdm से पहले का भाग')} value={addr} onChange={(e) => setAddr(e.target.value.replace(/[^a-z0-9.]/gi, '').toLowerCase())}
-            help={addrOk ? tr(`${newAddr} is available`, `${newAddr} उपलब्ध है`) : ''} error={addrOk ? '' : tr('Use at least 3 letters or numbers.', 'कम से कम 3 अक्षर या अंक लिखें।')} />
+            help={addrOk ? tr('Available', 'उपलब्ध है') : ''} error={addrOk ? '' : tr('Use at least 3 letters or numbers.', 'कम से कम 3 अक्षर या अंक लिखें।')} />
           <div className="gap-l" />
           <Pills label={tr('Suggestions', 'सुझाव')} options={['aarav.patel', 'aarav.p91', 'aaravp.blr']} value={addr} onChange={setAddr} />
         </>}
 
         {step === 'done' && <>
-          <Moment small icon="check-lg" title={linking ? tr('ABHA linked', 'ABHA जुड़ गया') : tr('ABHA created', 'ABHA बन गया')}>
+          <Moment small obj="tick" title={linking ? tr('ABHA linked', 'ABHA जुड़ गया') : tr('ABHA created', 'ABHA बन गया')}>
             <p>{tr('New records can now link to it.', 'नए रिकॉर्ड अब इससे जुड़ सकते हैं।')}</p>
           </Moment>
           <div className="gap" />
-          <AbhaCard tr={tr} identity={{ ...A.identity, number: shown ? A.identity.number : abhaLast4(A.identity.number), }} />
+          <AbhaCard tr={tr} identity={{ ...A.identity, number: shown ? A.identity.number : abhaLast4(A.identity.number) }} />
           <div className="gap" />
           <AbhaShowNumber shown={shown} onToggle={() => setShown(s => !s)} />
         </>}
@@ -271,21 +276,26 @@ function ScreenAbhaCard({ nav }) {
         <AbhaCard identity={{ ...id, number: shown ? id.number : abhaLast4(id.number) }} tr={tr} />
         <div className="gap" />
         <AbhaShowNumber shown={shown} onToggle={flip} />
-        <SectionLabel action={tr('Manage', 'प्रबंधित करें')} onAction={() => nav.push('abhaProfile')}>{tr('Details', 'विवरण')}</SectionLabel>
-        <Slab><KV rows={[
-          [tr('Born', 'जन्म'), id.dob],
-          [tr('Gender', 'लिंग'), tr(id.gender, 'पुरुष')],
-          [tr('Identity check', 'पहचान जाँच'), tr(id.kyc, 'आधार सत्यापित')],
+        <div className="gap" />
+        <Signs items={[
+          { obj: 'calendar', t: tr(`Born ${id.dob}`, `जन्म ${id.dob}`) },
+          { obj: 'user', t: tr(id.gender, 'पुरुष') },
+          { obj: 'shield', t: tr(id.kyc, 'आधार सत्यापित') },
+        ]} />
+        <div className="gap-l" />
+        <Slab><MRow pic="idcard" title={tr('ABHA profile', 'ABHA प्रोफ़ाइल')} onClick={() => nav.push('abhaProfile')} /></Slab>
+        <div className="gap" />
+        <MDisclosure label={tr('Details', 'विवरण')}><KV rows={[
           [tr('Created', 'निर्मित'), id.createdOn],
           [tr('Created with', 'किससे बना'), tr(id.createdVia, 'आधार OTP')],
-        ]} /></Slab>
+        ]} /></MDisclosure>
       </div>
       <Foot><div className="btns">
         <MButton icon="qr-code" onClick={() => setShare(true)}>{tr('Show QR code', 'QR कोड दिखाएँ')}</MButton>
         <MIconBtn icon="download" ariaLabel={tr('Download the card', 'कार्ड डाउनलोड करें')} onClick={() => nav.toast(tr('ABHA card saved', 'ABHA कार्ड सहेजा गया'), 'download')} />
       </div></Foot>
       {share && (
-        <BottomSheet title={tr('Let the counter scan this', 'काउंटर पर इसे स्कैन कराएँ')} sub={tr('It registers you or links your records, without forms.', 'इससे बिना फ़ॉर्म पंजीकरण होता है या रिकॉर्ड जुड़ते हैं।')} onClose={() => setShare(false)}>
+        <BottomSheet title={tr('Let the counter scan this', 'काउंटर पर इसे स्कैन कराएँ')} sub={tr('To register you or link records.', 'पंजीकरण या रिकॉर्ड जोड़ने के लिए।')} onClose={() => setShare(false)}>
           <div className="stack">
             <div className="plate"><QrMock size={220} seed={id.number} logo={false} /></div>
             <p className="center"><span className="code">{id.number}</span></p>
@@ -309,7 +319,6 @@ function ScreenAbhaProfile({ nav }) {
     if (nav.stackKeys().includes('abhaHub')) nav.popTo('abhaHub'); else { nav.popTo('abhaCard'); nav.replace('abhaHub'); }
     nav.toast(tr('ABHA unlinked', 'ABHA हटाया गया'), 'link-45deg');
   };
-  const autoLabel = tr('Auto-link new records', 'नए रिकॉर्ड अपने-आप जोड़ें');
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('ABHA profile', 'ABHA प्रोफ़ाइल')}
@@ -321,26 +330,25 @@ function ScreenAbhaProfile({ nav }) {
       ]} />}
       <div className="scroll">
         <Who initials={id.initials} name={id.name} sub={id.address} />
-        <SectionLabel action={shown ? tr('Hide numbers', 'नंबर छिपाएँ') : tr('Show numbers', 'नंबर दिखाएँ')} onAction={flip}>{tr('Details', 'विवरण')}</SectionLabel>
-        <Slab><KV rows={[
-          ['ABHA', hide(id.number)],
-          [tr('Mobile', 'मोबाइल'), hide(id.mobile)],
-          [tr('Born', 'जन्म'), id.dob],
-          [tr('Gender', 'लिंग'), tr(id.gender, 'पुरुष')],
-          [tr('State', 'राज्य'), tr(id.state, 'कर्नाटक')],
-        ]} /></Slab>
+        <MButton variant="quiet" block icon={shown ? 'eye-slash' : 'eye'} onClick={flip}>{shown ? tr('Hide numbers', 'नंबर छिपाएँ') : tr('Show numbers', 'नंबर दिखाएँ')}</MButton>
+        <div className="gap" />
         <Slab>
-          <MRow icon="arrow-repeat" title={autoLabel} sub={tr('Linked facilities only', 'केवल जुड़ी सुविधाओं से')}
-            end={<MSwitch on={A.tweaks.autoLink} onChange={(v) => A.setTweak('autoLink', v)} label={autoLabel} />} />
-          <MRow icon="phone" title={tr('Change mobile', 'मोबाइल बदलें')} onClick={() => nav.toast(tr('Update your mobile with a code', 'कोड से मोबाइल बदलें'), 'phone')} />
-          <MRow icon="box-arrow-right" title={tr('Unlink or delete', 'हटाएँ या मिटाएँ')} onClick={() => setLeave(true)} />
+          <MRow pic="idcard" title="ABHA" sub={hide(id.number)} onClick={() => nav.push('abhaCard')} />
+          <MRow pic="mobile" title={tr('Mobile', 'मोबाइल')} sub={hide(id.mobile)} ariaLabel={tr(`Mobile ${hide(id.mobile)}, change it`, `मोबाइल ${hide(id.mobile)}, बदलें`)} onClick={() => nav.toast(tr('Update your mobile with a code', 'कोड से मोबाइल बदलें'), 'phone')} />
+          <MRow pic="records" title={tr('Link new records', 'रिकॉर्ड अपने-आप जोड़ें')} sub={tr('Sharing needs consent', 'साझा हेतु सहमति ज़रूरी')}
+            end={<MSwitch on={A.tweaks.autoLink} onChange={(v) => A.setTweak('autoLink', v)} label={tr('Link new records by itself, from linked hospitals and labs only', 'रिकॉर्ड अपने-आप जोड़ें, केवल जुड़ी सुविधाओं से')} />} />
+          <MRow pic="bin" title={tr('Unlink or delete', 'हटाएँ या मिटाएँ')} onClick={() => setLeave(true)} />
         </Slab>
-        <p className="small muted gap-t">{tr('Sharing a linked record still needs your consent.', 'जुड़ा रिकॉर्ड साझा करने हेतु आपकी सहमति ज़रूरी है।')}</p>
+        <div className="gap" />
+        <MDisclosure label={tr('Details', 'विवरण')}>
+          <KV rows={[[tr('Born', 'जन्म'), id.dob], [tr('Gender', 'लिंग'), tr(id.gender, 'पुरुष')], [tr('State', 'राज्य'), tr(id.state, 'कर्नाटक')]]} />
+          <p className="gap-t">{tr('New records link by themselves from linked hospitals and labs only. Sharing one still needs your consent.', 'नए रिकॉर्ड केवल जुड़ी सुविधाओं से अपने-आप जुड़ते हैं। साझा करने हेतु आपकी सहमति ज़रूरी है।')}</p>
+        </MDisclosure>
       </div>
       {leave && (
         <BottomSheet title={tr('Unlink or delete ABHA', 'ABHA हटाएँ या मिटाएँ')} onClose={() => setLeave(false)} foot={<MButton variant="quiet" block onClick={() => setLeave(false)}>{tr('Keep it as it is', 'जैसा है वैसा रखें')}</MButton>}>
-          <MRow icon="link-45deg" title={tr('Unlink from this app', 'इस ऐप से हटाएँ')} sub={tr('You keep your ABHA, it is only removed here', 'ABHA रहेगा, केवल यहाँ से हटेगा')} onClick={() => { setLeave(false); unlink(); }} />
-          <MRow icon="pause-circle" title={tr('Deactivate ABHA', 'ABHA निष्क्रिय करें')} sub={tr('Hides your ABHA on ABDM for a time', 'ABDM पर अस्थायी रूप से छिपेगा')} onClick={() => nav.toast(tr('This would deactivate your ABHA', 'यह आपका ABHA निष्क्रिय करेगा'), 'pause-circle')} />
+          <MRow icon="link-45deg" title={tr('Unlink from this app', 'इस ऐप से हटाएँ')} sub={tr('You keep your ABHA', 'आपका ABHA बना रहेगा')} onClick={() => { setLeave(false); unlink(); }} />
+          <MRow icon="pause-circle" title={tr('Deactivate ABHA', 'ABHA निष्क्रिय करें')} sub={tr('Hidden on ABDM for a time', 'ABDM पर कुछ समय छिपेगा')} onClick={() => nav.toast(tr('This would deactivate your ABHA', 'यह आपका ABHA निष्क्रिय करेगा'), 'pause-circle')} />
           <MRow icon="trash3" danger title={tr('Delete ABHA', 'ABHA मिटाएँ')} sub={tr('Permanent on ABDM', 'ABDM पर स्थायी रूप से')} onClick={() => nav.toast(tr('Deletion is permanent on ABDM', 'ABDM पर मिटाना स्थायी है'), 'exclamation-triangle')} />
         </BottomSheet>
       )}

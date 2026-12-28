@@ -82,24 +82,32 @@ function countActive(f) {
 
 // Where to look first, taken from the person's own records
 const DS_SUGGESTIONS = [
-  { spec: 'Endocrinology', icon: 'droplet', tag: 'Your A1c is due' },
-  { spec: 'Pulmonology', icon: 'lungs', tag: 'Asthma follow-up is due' },
+  { spec: 'Endocrinology', pic: 'glucose', tag: 'A1c is due' },
+  { spec: 'Pulmonology', pic: 'lungs', tag: 'Asthma follow-up due' },
 ];
-const SHORT_SPEC = { Cardiology: 'Heart', 'General medicine': 'General', Pediatrics: 'Kids', Endocrinology: 'Diabetes', Dermatology: 'Skin', Neurology: 'Brain', Orthopedics: 'Bones', Gastroenterology: 'Stomach', Pulmonology: 'Lungs', Psychiatry: 'Mind', Ophthalmology: 'Eyes', Dentistry: 'Teeth' };
+// The everyday word under a picture. SPEC_WORDS says it in full, for the spoken name and the search
+const SHORT_SPEC = {
+  'General medicine': 'General', Dentistry: 'Teeth', Dermatology: 'Skin', Pediatrics: 'Children', Cardiology: 'Heart', Orthopedics: 'Bones', ENT: 'Ear, nose, throat', Ophthalmology: 'Eyes', Psychiatry: 'Mind',
+  Gastroenterology: 'Stomach', Pulmonology: 'Lungs', Neurology: 'Brain', Endocrinology: 'Diabetes', Nutrition: 'Diet', Physiotherapy: 'Muscles', 'General surgery': 'Operations', Nephrology: 'Kidneys',
+  Rheumatology: 'Arthritis', Hepatology: 'Liver', Oncology: 'Cancer', Hematology: 'Blood', Immunology: 'Immunity', Radiology: 'Scans', Pathology: 'Lab tests', Anaesthesiology: 'Anaesthesia', Vascular: 'Blood vessels',
+  Neurosurgery: 'Brain surgery', 'Speech therapy': 'Speech', Geriatrics: 'Older people',
+};
+const specPic = (label) => (window.DB.SPECIALTIES.find(s => s.label === label) || {}).obj || 'doctor';
 const isReal = (d) => d.verified && d.reg;
 // Minutes from midnight today, so 'Tomorrow, 9:00 AM' comes after 'Today, 6:00 PM'
 const slotAt = (d) => { const [, h, m, pm] = d.nextSlot.match(/(\d+):(\d+) (AM|PM)/) || [0, 0, 0, '']; return (/^today/i.test(d.nextSlot) ? 0 : 1440) + (h % 12 + (pm === 'PM' ? 12 : 0)) * 60 + +m; };
 const openDoc = (nav, d, mode) => nav.push('docProfile', { id: d.id, gen: String(d.id).startsWith('gen-') ? d : null, mode: mode === 'any' ? undefined : mode });
 
-// One doctor in a list: who, when, how much. Everything else is on their page
-// A sorted list shows what it is sorted by
+const slotWords = (d) => d.nextSlot.replace(',', '').replace('Tomorrow', 'Sat').replace(/ (?=[AP]M)/, '\u00a0');   // the demo's today is Friday
+// One doctor in a list: the face, when, what for, how much. Everything else is on their page.
+// A sorted list shows what it is sorted by in the place of the time
 function DocRow({ d, nav, spec, mode, sort }) {
-  const by = { top: `Rated ${d.rating}`, near: `${d.distKm} km away`, exp: `${d.expYr} years of practice` }[sort], what = spec && (SHORT_SPEC[d.specKey] || d.specKey);
-  const when = d.nextSlot.replace(',', '').replace('Tomorrow', 'Sat').replace(/ /g, '\u00a0');   // the demo's today is Friday
-  return <MRow lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={!isReal(d) ? 'Not verified yet' : what && by ? `${what}, ${by.replace('Rated', 'rated')}` : what || by ? `${what || by}, ${when.replace('Today', 'today')}` : when} tone={isReal(d) ? '' : 'warn'} value={`₹${visitFee(d, mode)}`} onClick={() => openDoc(nav, d, mode)} />;
+  const by = { top: `Rated ${d.rating}`, near: `${d.distKm} km away`, exp: `${d.expYr} years` }[sort], what = spec && (SHORT_SPEC[d.specKey] || d.specKey), ok = isReal(d);
+  return <MRow lead={<Avatar large name={d.name}>{d.initials}</Avatar>} title={d.name} tone={ok ? '' : 'warn'} onClick={() => openDoc(nav, d, mode)}
+    sub={ok ? <><b className="strong">{by || slotWords(d)}</b><br />{`${what ? `${what}, ` : ''}₹${visitFee(d, mode)}`}</> : <>Not verified yet{what && <><br /><span className="muted">{what}</span></>}</>} />;
 }
 
-const SORTS = [['relevance', 'Best match'], ['near', 'Nearest'], ['feeLow', 'Lowest fee'], ['top', 'Top rated'], ['exp', 'Most experience']];
+const SORTS = [['relevance', 'Best match'], ['near', 'Nearest'], ['feeLow', 'Low fee'], ['top', 'Top rated'], ['exp', 'Experience']];
 const opts = (pairs) => pairs.map(([value, label]) => ({ value, label }));
 
 // Filters edit a draft: the button applies it, closing throws it away
@@ -111,12 +119,12 @@ function DocFilterSheet({ applied, onApply, onClose }) {
   return (
     <BottomSheet title="Filters" onClose={onClose} foot={<div className="btns"><MButton variant="quiet" onClick={() => setF(emptyFilters({ q: f.q, spec: f.spec }))}>Clear</MButton><MButton onClick={() => onApply(f)}>Show {n}</MButton></div>}>
       <div className="stack l">
-        <MSeg label="Visit type" options={opts([['any', 'Any'], ['Video', 'Video'], ['In person', 'In person'], ['Voice', 'Voice']])} value={f.mode} onChange={v => set('mode', v)} />
+        <Keys items={[['any', 'stethoscope', 'Any'], ['Video', 'video', 'Video'], ['In person', 'hospital', 'In person'], ['Voice', 'phone', 'Voice']].map(([v, obj, label]) => ({ obj, label, on: f.mode === v, aria: `${label} visit`, onClick: () => set('mode', v) }))} />
         <div><SectionLabel>Sort by</SectionLabel><Pills label="Sort by" options={opts(SORTS)} value={f.sort} onChange={v => set('sort', v)} /></div>
         {slide('Fee', 'feeMax', 1500, 50, f.feeMax ? `Up to ₹${f.feeMax}` : 'Any')}
         <div>
           <MRow title="Free today" end={<MSwitch label="Free today" on={f.online} onChange={v => set('online', v)} />} />
-          <MRow title="Verified only" sub="Registration checked with the NMC" end={<MSwitch label="Verified only" on={f.verifiedOnly} onChange={v => set('verifiedOnly', v)} />} />
+          <MRow title="Verified only" end={<MSwitch label="Verified only, registration checked with the NMC" on={f.verifiedOnly} onChange={v => set('verifiedOnly', v)} />} />
         </div>
         <MDisclosure label={folded(f) ? `More filters, ${folded(f)} on` : 'More filters'} open={unfold}>
           <div className="stack l">
@@ -134,25 +142,23 @@ function DocFilterSheet({ applied, onApply, onClose }) {
 
 // ── Doctors tab ───────────────────────────────────────────────────────
 function ScreenDoctors({ nav }) {
-  const { SPECIALTIES } = window.DB, all = useDsMemo(() => baseList(emptyFilters()), []);
+  const all = useDsMemo(() => baseList(emptyFilters()), []);
   const soon = all.filter(isReal).sort((a, b) => slotAt(a) - slotAt(b)).filter((d, i, l) => l.findIndex(x => x.specKey === d.specKey) === i).slice(0, 3);
   const spec = (s) => nav.push('docResults', { filters: emptyFilters({ spec: s }) });
   return (
     <>
       <MLargeHead title="Find a doctor" trailing={<MIconBtn icon="calendar4" ariaLabel="Your appointments" onClick={() => nav.push('appointments')} />} />
       <div className="scroll">
-        <MSearch placeholder="Doctor, condition or speciality" onOpen={() => nav.push('search', { scope: 'doctor' })} />
+        <MSearch placeholder="Doctor or condition" onOpen={() => nav.push('search', { scope: 'doctor' })} />
         <div className="gap-l" />
         <Keys items={[
-          { icon: 'heart-pulse', label: 'Heart', onClick: () => spec('Cardiology') },
-          { icon: 'tooth', label: 'Dental', onClick: () => spec('Dentistry') },
-          { icon: 'eye', label: 'Eyes', onClick: () => spec('Ophthalmology') },
-          { icon: 'grid', label: 'All', onClick: () => nav.push('specialties') },
+          ...[['Cardiology', 'Heart'], ['Dentistry', 'Teeth'], ['Ophthalmology', 'Eyes']].map(([key, label]) => ({ obj: specPic(key), label, aria: `${label}, ${key}`, onClick: () => spec(key) })),
+          { obj: 'stethoscope', label: 'All', aria: 'All specialities', onClick: () => nav.push('specialties') },
         ]} />
         <SectionLabel action={`All ${all.length}`} onAction={() => nav.push('docResults', { filters: emptyFilters() })}>Free soonest</SectionLabel>
-        <Slab>{soon.map(d => <DocRow key={d.id} d={d} nav={nav} spec />)}</Slab>
+        <Rings size={90} items={soon.map(d => ({ name: d.name, label: d.name.replace(/ .* /, ' '), s: <>{`${SHORT_SPEC[d.specKey]}, ₹${visitFee(d)}`}<br />{slotWords(d).replace('Today ', '')}</>, aria: `${d.name.replace(/ .* /, ' ')}, ${SHORT_SPEC[d.specKey]}, ₹${visitFee(d)}, ${slotWords(d)}. Full name ${d.name}`, onClick: () => openDoc(nav, d) }))} />
         <SectionLabel>From your records</SectionLabel>
-        <Slab>{DS_SUGGESTIONS.map(s => <MRow key={s.spec} icon={s.icon} title={s.tag} sub={s.spec} onClick={() => spec(s.spec)} />)}</Slab>
+        <Slab>{DS_SUGGESTIONS.map(s => <MRow key={s.spec} pic={s.pic} title={s.tag} ariaLabel={`${s.tag}. See doctors for ${SHORT_SPEC[s.spec].toLowerCase()}, ${s.spec}`} onClick={() => spec(s.spec)} />)}</Slab>
       </div>
     </>
   );
@@ -175,13 +181,13 @@ function ScreenDocResults({ nav, params }) {
   const n = countActive(f), shown = phase === 'ready' || phase === 'cached';
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={SHORT_SPEC[f.spec] || f.spec || 'All doctors'} sub={shown ? `${SHORT_SPEC[f.spec] ? `${f.spec}, ` : ''}${results.length} found${n ? `, ${n} ${n === 1 ? 'filter' : 'filters'}` : ''}` : undefined}
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={SHORT_SPEC[f.spec] || f.spec || 'All doctors'} sub={shown ? `${results.length} found${n ? `, ${n} ${n === 1 ? 'filter' : 'filters'}` : ''}` : undefined}
         trailing={<MIconBtn innerRef={key} icon="sliders2" dot={n > 0 && 'filters'} onClick={() => setSheet(true)} ariaLabel={n ? `Filters, ${n} on` : 'Filters'} />} />
       <div className="scroll">
         {phase === 'loading' && <StateLoading label="Finding doctors…" rows={5} onCancel={() => nav.pop()} cancelLabel="Back" />}
         {phase === 'error' && <StateError icon="cloud-slash" title="You are offline" onRetry={() => setTryN(x => x + 1)}>The list could not load. Your filters are kept.</StateError>}
         {phase === 'cached' && <OfflineBar onRetry={() => setTryN(x => x + 1)}>These are your last results</OfflineBar>}
-        {shown && (results.length ? <Slab>{results.map(d => <DocRow key={d.id} d={d} nav={nav} spec={!f.spec} mode={f.mode} sort={f.sort} />)}</Slab>
+        {shown && (results.length ? <><SectionLabel>{SORTS.find(([k]) => k === f.sort)[1]}</SectionLabel><Slab>{results.map(d => <DocRow key={d.id} d={d} nav={nav} spec={!f.spec} mode={f.mode} sort={f.sort} />)}</Slab></>
           : <StateEmpty icon="search" title="No one matches" actionLabel="Clear filters" onAction={() => setF(emptyFilters({ spec: f.spec }))}>Try a higher fee or fewer filters.</StateEmpty>)}
       </div>
       {sheet && <DocFilterSheet applied={f} onApply={(d) => { setF(d); close(); }} onClose={close} />}
@@ -189,4 +195,4 @@ function ScreenDocResults({ nav, params }) {
   );
 }
 
-Object.assign(window, { ScreenDoctors, ScreenDocResults, DocRow, DocFilterSheet, emptyFilters, enrichDoc, allDoctors, visitFee });
+Object.assign(window, { SHORT_SPEC, specPic, ScreenDoctors, ScreenDocResults, DocRow, DocFilterSheet, emptyFilters, enrichDoc, allDoctors, visitFee });

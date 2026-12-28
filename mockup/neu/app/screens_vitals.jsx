@@ -5,6 +5,9 @@ const { useState, useRef, useEffect } = React;
 // Only stops a slip of the finger, such as 1120 for 112. For a clinician to confirm
 const CAN_BE = { bp: [50, 300], hr: [20, 300], glucose: [10, 1000], weight: [1, 500], temp: [25, 45], steps: [0, 100000] };
 
+// What each one is measured with or seen as, and the device a reading came from
+const VITAL_FROM = { hr: 'watch', steps: 'watch' };
+
 // Log a reading. Without a metric it first asks which one
 function LogSheet({ metric, onClose, nav }) {
   const { VITALS, vitalNow, logVital } = window.DB;
@@ -14,7 +17,7 @@ function LogSheet({ metric, onClose, nav }) {
   if (!key) {
     return (
       <BottomSheet title="What did you measure?" onClose={onClose}>
-        {Object.keys(VITALS).map(k => { const v = vitalNow(k); return <MRow key={k} icon={v.icon} title={v.name} value={v.current} unit={v.unit} onClick={() => setKey(k)} />; })}
+        <div className="gap-s" /><Keys big items={Object.keys(VITALS).map(k => { const v = vitalNow(k); return { obj: v.obj, label: v.name, s: v.current, aria: `${v.name}, last ${v.current} ${v.unit}`, onClick: () => setKey(k) }; })} />
       </BottomSheet>
     );
   }
@@ -27,7 +30,9 @@ function LogSheet({ metric, onClose, nav }) {
   };
   const input = (label, value, set, bad, ref) => <MField label={label} innerRef={ref} type="number" inputMode="decimal" value={value} error={tried ? bad : undefined} onChange={e => set(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); save(); } }} />;
   return (
-    <BottomSheet title={v.name} sub={`Last was ${v.current} ${v.unit}`} onClose={onClose} foot={<MButton block onClick={save}>Save</MButton>}>
+    <BottomSheet title={v.name} onClose={onClose} foot={<MButton block onClick={save}>Save</MButton>}>
+      <Rings cols={1} size={116} items={[{ ...vitalRing(v), n: null, obj: v.obj, label: `Last ${v.current} ${v.unit}`, s: '', aria: `Last ${v.current} ${v.unit}` }]} />
+      <div className="gap-m" />
       {bp ? <div className="two">{input('Top number', top, setTop, wrong.top, first)}{input('Bottom number', low, setLow, wrong.low)}</div> : input(`${{ glucose: 'Fasting reading', hr: 'Reading at rest' }[key] || 'Reading'} in ${v.unit}`, top, setTop, wrong.top, first)}
     </BottomSheet>
   );
@@ -39,29 +44,37 @@ function ScreenVitalDetail({ nav, params }) {
   const key = window.DB.VITALS[params && params.metric] ? params.metric : 'hr';
   const v = window.DB.vitalNow(key), [log, setLog] = useState(false);
   const meals = key === 'glucose' || key === 'weight', organ = window.DB.ORGANS[VITAL_ORGAN[key]] && VITAL_ORGAN[key];
-  const [mn, mx] = v.scale, steps = key === 'steps', span = steps ? '14 days' : '14 readings', low = Math.min(...v.series), high = Math.max(...v.series), f = (n) => n.toLocaleString();
+  const [mn, mx] = v.scale, steps = key === 'steps', span = steps ? '14 days' : '14 readings', dec = key === 'weight' || key === 'temp' ? 1 : 0, f = (n) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const mean = (list) => f(list.reduce((a, b) => a + b, 0) / list.length), low = f(Math.min(...v.series)), high = f(Math.max(...v.series)), hits = v.series.filter(x => x >= v.goal).length;
+  const facts = key === 'bp' ? [[`${mean(v.series)}/${mean(v.series2)}`, 'Average'], [`${low} to ${high}`, 'Top number']]
+    : [[mean(v.series), 'Average'], [low, 'Lowest'], [high, 'Highest'], steps ? [`${hits} of 14`, 'Goal met'] : key === 'weight' && [window.DB.bmiNow(), 'BMI']].filter(Boolean);
+  const from = v.source.split(' \u00b7 ')[0].replace(' + ', ' and '), days = (v.due || '').match(/\d+/);
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={v.name} />
       <div className="scroll">
-        <Dial size={240} value={v.n} min={mn} max={steps ? v.goal : mx} lo={steps ? undefined : v.lo ?? undefined} hi={steps ? undefined : v.hi ?? undefined} tone={v.off ? 'watch' : 'done'} label={`${v.name} ${v.current} ${v.unit}. ${v.band ? `${v.words || 'Within your target'}, ${v.target}` : `Your goal is ${v.target}`}`}>
+        <Dial size={240} value={v.n} min={mn} max={steps ? v.goal : mx} lo={steps ? undefined : v.lo ?? undefined} hi={steps ? undefined : v.hi ?? undefined} tone={v.off ? 'watch' : 'done'} label={vitalRing(v).aria}>
           <span className="n">{v.current}</span><span className="s">{v.unit}</span>
         </Dial>
-        <p className="center gap-t">{v.words && <span className="warn strong">{v.words}<br /></span>}<span className="muted">{v.band ? 'Your target is' : 'Your goal is'} {v.target}</span></p>
+        <p className="center gap-t">{v.words && <span className="warn strong">{v.words}<br /></span>}<span className="muted">{v.words ? '' : v.band ? 'Target ' : 'Goal '}{v.target}</span></p>
 
         <SectionLabel>Last {span}</SectionLabel>
-        {steps ? <Bars series={v.series} goal={v.goal} label={`Steps each day for 14 days, from ${f(low)} to ${f(high)}`} />
-          : <Trend series={v.series} band={v.band} label={`${span}, from ${f(low)} to ${f(high)} ${v.unit}`} />}
-        <p className="small muted gap-t">{window.DB.vitalSpan(v)}</p>
+        {steps ? <Bars series={v.series} goal={v.goal} label={`Steps each day for 14 days. ${window.DB.vitalSpan(v)}`} />
+          : <Trend series={v.series} band={v.band} label={`Last ${span}. ${window.DB.vitalSpan(v)}`} />}
+        <div className="gap-m" />
+        <Facts items={facts} />
 
-        {(v.due || meals) && <><div className="gap-m" /><Slab>
-          {v.due && <MRow icon="calendar-check" title="A1c recheck" sub={v.due} onClick={() => nav.push('specialtyDocs', { spec: 'Endocrinology' })} />}
-          <MRow icon="egg-fried" title="Meal plan" sub="1,820 kcal a day, for diabetes" onClick={() => nav.push('dietSheet')} />
+        {(v.due || meals) && <><div className="gap-l" /><Slab>
+          {v.due && <MRow pic="lab" title="A1c recheck" end={days && <Leaf d={days[0]} m="days" />} ariaLabel={`A1c recheck, ${v.due.toLowerCase()}`} chev={false} onClick={() => nav.push('specialtyDocs', { spec: 'Endocrinology' })} />}
+          <MRow pic="calorie" title="Meal plan" value="1,820" unit="kcal" ariaLabel="Meal plan, 1,820 kcal a day, for diabetes" onClick={() => nav.push('dietSheet')} />
         </Slab></>}
 
         <SectionLabel action={organ && 'Body map'} onAction={() => nav.push('organ', { key: organ })}>Readings</SectionLabel>
-        <Slab><KV rows={v.readings.slice(0, 4).map(([value, when]) => [when.replace(' · ', ', '), value])} /></Slab>
-        <p className="small muted gap-t">From your {v.source.split(' · ')[0].toLowerCase().replace(' + ', ' and ')}</p>
+        <Slab>
+          <MRow pic={VITAL_FROM[key] || v.obj} title={from} />
+          <KV rows={v.readings.slice(0, 4).map(([value, when]) => [when.replace(' · ', ', '), value.replace(` ${v.unit}`, '')])} />
+        </Slab>
+        {v.insight && <MDisclosure label="In words">{v.insight}</MDisclosure>}
       </div>
       <Foot><MButton block onClick={() => setLog(true)}>Log a reading</MButton></Foot>
       {log && <LogSheet nav={nav} metric={key} onClose={() => setLog(false)} />}

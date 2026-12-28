@@ -75,7 +75,7 @@ function RawRecordSheet({ artefact, asked, nav, tr, onClose }) {
     catch (e) { nav.toast(tr('Could not copy. Select the text instead', 'कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें'), 'exclamation-circle'); }   // the browser said no
   };
   return (
-    <BottomSheet title={tr('Raw record', 'मूल रिकॉर्ड')} sub={tr('The FHIR R4 file the ABDM consent manager exchanges', 'ABDM सहमति प्रबंधक यही FHIR R4 फ़ाइल भेजता है')} onClose={onClose} foot={<div className="btns">
+    <BottomSheet title={tr('Raw record', 'मूल रिकॉर्ड')} sub={tr('FHIR R4, from the ABDM consent manager', 'FHIR R4, ABDM सहमति प्रबंधक से')} onClose={onClose} foot={<div className="btns">
       <MButton variant="secondary" onClick={copy}>{tr('Copy', 'कॉपी करें')}</MButton>
       <MButton variant="secondary" onClick={() => nav.toast(tr('consent-artefact.json saved', 'consent-artefact.json सहेजा गया'), 'download')}>{tr('Download', 'डाउनलोड')}</MButton>
     </div>}>
@@ -89,26 +89,30 @@ function ScreenConsentArtefact({ nav, params }) {
   const A = useAbha(), { tr } = A, [raw, setRaw] = useState(false), kind = (params && params.kind) || 'consent', asked = kind === 'request';
   const item = (asked ? A.requests : A.consents).find(x => x.id === (params && params.id));
   const head = <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Consent', 'सहमति')} trailing={<LangToggle lang={A.lang} onChange={(v) => A.setTweak('lang', v)} />} />;
-  if (!item) return <>{head}<div className="scroll"><StateEmpty icon="file-earmark-x" title={tr('This consent is no longer available', 'यह सहमति अब उपलब्ध नहीं है')} actionLabel={tr('Go back', 'वापस जाएँ')} onAction={() => nav.pop()} /></div></>;
+  if (!item) return <>{head}<div className="scroll"><StateEmpty obj="lock" title={tr('This consent is no longer available', 'यह सहमति अब उपलब्ध नहीं है')} actionLabel={tr('Go back', 'वापस जाएँ')} onAction={() => nav.pop()} /></div></>;
 
   const who = item.grantedTo || item.requester, types = item.hiTypes || [], n = tr(`${types.length} ${types.length === 1 ? 'kind' : 'kinds'}`, `${types.length} तरह के`), why = tr(item.purpose.toLowerCase(), ART_PURPOSE_HI[item.purpose] || item.purpose), day = (d) => d.replace(/^0/, ''), since = item.from.slice(-4) === item.to.slice(-4) ? day(item.from).slice(0, -5) : day(item.from);
   return (
     <>
       {head}
       <div className="scroll">
-        <h2 className="say">{asked ? tr(`${who} is asking to see ${n} of your records`, `${who} आपके ${n} रिकॉर्ड देखना चाहते हैं`)
-          : tr(`${who} can see ${n} of your records`, `${who} आपके ${n} रिकॉर्ड देख सकते हैं`)}</h2>
-        <p className="muted">{asked ? tr(`For ${why}. Nothing is shared until you approve.`, `${why} के लिए। आपकी स्वीकृति तक कुछ साझा नहीं होता।`)
-          : tr(`For ${why}. Every access is logged, and you can stop it any time.`, `${why} के लिए। हर पहुँच दर्ज होती है, और आप इसे कभी भी रोक सकते हैं।`)}</p>
+        <Moment small obj={asked ? 'lock' : 'key'} title={asked ? tr(`${who} asks to see ${n}`, `${who} ${n} देखना चाहते हैं`) : tr(`${who} can see ${n}`, `${who} ${n} देख सकते हैं`)}>
+          <p>{asked ? tr('Nothing is shared until you approve.', 'आपकी स्वीकृति तक कुछ साझा नहीं होता।') : tr('You can stop it any time.', 'आप इसे कभी भी रोक सकते हैं।')}</p>
+        </Moment>
+        <div className="gap" />
+        <Signs items={[
+          { icon: 'eye', t: tr('View only', 'केवल देखना') },
+          { icon: 'clock-history', t: tr('Every view logged', 'हर पहुँच दर्ज') },
+          { icon: 'pen', t: asked ? tr('Not signed yet', 'अभी हस्ताक्षर नहीं') : tr('Signed, HIE-CM', 'हस्ताक्षरित, HIE-CM') },
+        ]} />
         <div className="gap-l" />
         <Slab><KV rows={[
+          [tr('For', 'किसलिए'), why],
           [tr('Records', 'रिकॉर्ड'), hiWords(types, tr)],
-          [asked ? tr('Would last', 'चलेगी') : tr('Ends', 'ख़त्म होगी'), abhaWords(tr, item.expires || item.expiry)],
           [tr('Dated', 'तारीख'), tr(`${since} to ${day(item.to)}`, `${since} से ${day(item.to)}`)],
-          [tr('Access', 'पहुँच'), tr('View only, no edits', 'केवल देखना, कोई बदलाव नहीं')],
-          [tr('Signature', 'हस्ताक्षर'), asked ? tr('Not until you approve', 'आपकी स्वीकृति तक नहीं') : tr('Signed, HIE-CM', 'हस्ताक्षरित, HIE-CM')],
+          [asked ? tr('Would last', 'चलेगी') : tr('Ends', 'ख़त्म होगी'), abhaWords(tr, item.expires || item.expiry)],
         ]} /></Slab>
-        <Slab><MRow title={tr('Raw record', 'मूल रिकॉर्ड')} sub={tr('The file behind it, for developers', 'इसके पीछे की फ़ाइल, डेवलपर के लिए')} onClick={() => setRaw(true)} /></Slab>
+        <Slab><MRow pic="report" title={tr('Raw record', 'मूल रिकॉर्ड')} ariaLabel={tr('Raw record, the file behind it, for developers', 'मूल रिकॉर्ड, इसके पीछे की फ़ाइल, डेवलपर के लिए')} onClick={() => setRaw(true)} /></Slab>
       </div>
       {raw && <RawRecordSheet artefact={buildArtefact(item, kind, A.identity)} asked={asked} nav={nav} tr={tr} onClose={() => setRaw(false)} />}
     </>

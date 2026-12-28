@@ -8,7 +8,7 @@
 import fs from 'fs'; import path from 'path'; import { openApp, access, tabWalk, contrast } from '../checks.mjs';
 
 const MAX = { raised: 6, pressed: 6, filled: 1, words: 45, coloured: 4 }, SENTENCE = 14;
-// where someone gives consent, reads the law or signs, a few more words are part of the job
+// where someone gives consent, reads the law or signs, a few more words are part of the job. So they are in a sheet
 const MORE = { words: 60, on: 'abhaConsentReq abhaConsentDetail consentArtefact abhaEmergency emergencyAuth pxConsent pxVisit dxRx dxInbox privacyNotice dataRights grievance confirm dietSheet'.split(' ') };
 const SIZES = [48, 28, 20, 17, 16, 14, 11.5];
 
@@ -32,7 +32,7 @@ function measure({ SIZES, SENTENCE }) {
     const part = e.closest('.keys, .rings, .signs, .path, .day4, .way, .pills, .week, .talk, .otp, .beads') || e;
     if (!e.closest('.head, .big-head')) {
       if (own(e, '--up') > .5 && !e.closest('.seg, .range, .switch, .stepper, .days, .track, .slider')) raised.add(part);
-      if (own(e, '--dent') > .5 && !e.closest('.av, .tick, .skel') && !e.parentElement.closest('.seg, .switch, .stepper, .days, .dial')) pressed.add(e.closest('.fields, .two') || part);
+      if (own(e, '--dent') > .5 && !e.closest('.av, .leaf, .tick, .skel') && !e.parentElement.closest('.seg, .switch, .stepper, .days, .dial')) pressed.add(e.closest('.fields, .two') || part);
     }
     if (e.matches('.slab') && e.parentElement.closest('.slab')) notes.add('a slab inside a slab');
     for (const c of e.classList) if (!known.has(c) && !/^(bi|bi-.*|screen|live|on|active)$/.test(c)) notes.add(`unknown class .${c}`);
@@ -52,7 +52,7 @@ function measure({ SIZES, SENTENCE }) {
     if (!seen(e) || e.closest('.proto, .bubble, .more > div') || [...e.children].some(c => !/^(inline|none)/.test(getComputedStyle(c).display))) continue;
     for (const line of e.innerText.split(/[.?!।]\s|\n/)) { const n = line.trim().split(/\s+/).length; if (n > SENTENCE) notes.add(`${n} words in one sentence: ${line.slice(0, 40)}`); }
   }
-  if (![...root.querySelectorAll('.obj, .dial, .dish, .trend, .bars, .range, .track, .beads, .plate, .finder, .talk, .steps')].some(seen) && root === live) notes.add('nothing to look at');
+  if (![...root.querySelectorAll('.obj, .dial, .dish, .leaf, .trend, .bars, .range, .track, .beads, .plate, .finder, .talk, .steps')].some(seen) && root === live) notes.add('nothing to look at');
   for (const [px, t] of Object.entries(sizes)) if (!SIZES.includes(+px)) notes.add(`text size ${px}px: ${t}`);
   const filled = [...root.querySelectorAll('.btn.primary, .btn.danger, .key.solid')].filter(e => seen(e) && !e.closest('.head')).length;
   const names = (set) => [...set].map(e => e.className.toString().split(' ').slice(0, 2).join('.')).join(' ');
@@ -85,7 +85,7 @@ await close();
 
 let failed = 0;
 for (const n of names) {
-  const r = out[n], cap = MORE.on.includes(n.split('?p=')[0]) ? { ...MAX, words: MORE.words } : MAX, over = Object.keys(cap).filter(k => r[k] > cap[k]).map(k => `${k} ${r[k]}, at most ${cap[k]}${r[k + 'Names'] ? ` (${r[k + 'Names']})` : ''}`), bad = [...over, ...r.notes];
+  const r = out[n], cap = click || MORE.on.includes(n.split('?p=')[0]) ? { ...MAX, words: MORE.words } : MAX, over = Object.keys(cap).filter(k => r[k] > cap[k]).map(k => `${k} ${r[k]}, at most ${cap[k]}${r[k + 'Names'] ? ` (${r[k + 'Names']})` : ''}`), bad = [...over, ...r.notes];
   if (bad.length) failed++;
   if (bad.length || all) console.log(`${bad.length ? '✗' : '✓'} ${n.padEnd(18)} raised ${r.raised}  pressed ${r.pressed}  words ${r.words}  sizes ${r.sizes}${bad.map(b => '\n    ' + b).join('')}`);
 }

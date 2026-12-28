@@ -36,8 +36,9 @@ const switchRecord = (id) => { const rec = (window.DB.genericEquiv(id) || {}).re
 const switchAllowed = (id) => { const eq = window.DB.genericEquiv(id); return !!eq && eq.approved === true && !!switchRecord(id) && EQ_FIELDS.every(f => eq[f] === 'same'); };
 
 const MC_LABEL = { taken: 'I took it', dose: 'I took it', substitution: 'Switch to this' };
-const MC_TITLE = { taken: 'Check this dose', dose: 'Check this dose', substitution: 'Check this switch' };
 const NONE = 'Not recorded';
+// How it is taken, in everyday words. For a clinician to confirm
+const MC_ROUTE = { Oral: 'By mouth', 'Ophthalmic (both eyes)': 'Both eyes', Subcutaneous: 'Under the skin', Topical: 'On the skin', Transdermal: 'On the skin' };
 
 function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onClose, extras }) {
   const P = window.usePatient ? window.usePatient() : null;
@@ -64,8 +65,8 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
 
   const reason = isSub
     ? (diffs.length ? `The ${diffs.join(' and ')} ${diffs.length > 1 ? 'are' : 'is'} different. Your prescriber has to approve this change.`
-                    : 'We have no approval record that these two are equivalent, so it can\u2019t be switched here.')
-    : 'The amount or route is not recorded for this medicine. Ask your prescriber to add it. We never assume a dose.';
+                    : 'We have no approval record that these two are equivalent. It can\u2019t be switched here.')
+    : 'Ask your prescriber to add what is missing. We never assume a dose.';
 
   const [cErr, setCErr] = useMcState(false);
   const [saving, setSaving] = useMcState(false);
@@ -86,37 +87,37 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
 
   const FIELDS = [['Strength', a.strength, proposed.strength], ['Form', a.form, proposed.form], ['Route', a.route, proposed.route], ['Device', a.device || 'None', proposed.device || 'None']];
   const same = isSub && FIELDS.filter(([k]) => eq && eq[k.toLowerCase()] === 'same').map(([k]) => k.toLowerCase());
-  const seen = (v) => [v || NONE, v ? '' : 'bad'];
+  const seen = (v) => v || <b className="bad">{NONE}</b>, pic = window.DB.medObj(rx.type);
+  // the form is only said when neither the amount nor the device says it: a capsule is a capsule
+  const amount = missingAmount ? '' : `${a.amount} ${a.amountUnit}`, form = a.form && !`${amount} ${a.device}`.toLowerCase().includes(a.form.toLowerCase()) && a.form, tool = [form, a.device && (form ? a.device.toLowerCase() : a.device).replace(' + ', ' and ')].filter(Boolean).join(', ');
+  const stop = blocked && <MBanner tone="warn" title={isSub ? 'This needs your prescriber' : 'This dose can\u2019t be logged yet'}>{reason}</MBanner>;
   const foot = (
     <div className="stack s">
+      {cErr && <MBanner tone="error" role="alert" title="You are offline">Nothing was saved. Try again when you are back, it is logged only once.</MBanner>}
       <MButton block onClick={commit} disabled={blocked || saving || ahead || noTime}>{saving ? 'Saving…' : cErr ? 'Try again' : MC_LABEL[kind]}</MButton>
       <MButton variant="quiet" block onClick={onClose}>Cancel</MButton>
     </div>
   );
 
   return (
-    <BottomSheet title={MC_TITLE[kind]} sub={`${rx.name}, for ${patient.name}`} onClose={onClose} foot={foot}>
+    <BottomSheet title={isSub ? `Switch for ${patient.name}` : `${rx.name}, for ${patient.name}`} onClose={onClose} foot={foot}>
       <div className="stack">
         {isSub ? <>
-          <KV rows={[['Now', rx.name], ['Instead', ...seen(gen.name)], gen.maker && ['Made by', gen.maker], ...(extras || []).map(([k, , v]) => [k, v])]} />
+          <Way from={{ pic, t: rx.name }} to={{ pic, t: gen.name || NONE }} at={blocked ? 0 : .5} label={`From ${rx.name} to ${gen.name || NONE}`} />
+          {stop}
+          <KV rows={[gen.maker && ['Made by', gen.maker], ...(extras || []).map(([k, , v]) => [k, v])]} />
           {!blocked && same.length > 0 && <MBanner icon="check-circle">Same {same.join(', ')}.</MBanner>}
-          <MDisclosure label="Compare every detail">
+          <MDisclosure label="Compare">
             <KV rows={FIELDS.map(([k, now, next]) => [k, now === next ? now || NONE : `${now || NONE}, then ${next || NONE}`, diffs.includes(k.toLowerCase()) || !next ? 'bad' : ''])} />
             <p>{rec && eq.approved === true ? `${rec.authority}, ${rec.id}, effective ${rec.effective}. ${rec.provenance}` : 'No approval record found.'}</p>
           </MDisclosure>
         </> : <>
-          <KV rows={[
-            ['Amount', ...seen(!missingAmount && `${a.amount} ${a.amountUnit}`)],
-            ['Strength', ...seen([a.strength, a.form && a.form.toLowerCase()].filter(Boolean).join(', '))],
-            ['How', ...seen(a.route === 'Oral' ? 'By mouth' : a.route)],
-            a.device && ['Device', a.device],
-            [kind === 'dose' ? 'How often' : 'Due', ...seen(scheduledAt)],
-          ]} />
+          {stop}
+          <div><Dial size={190} parts={['todo']} label={`Amount: ${amount || NONE}`}><Obj name={pic} size={60} />{amount ? <span className="t">{amount}</span> : <span className="s bad">{NONE}</span>}</Dial>{tool && <p className="center small muted gap-t">{tool}</p>}</div>
+          <Facts items={[[seen(a.strength), 'Strength'], [seen(MC_ROUTE[a.route] || a.route), 'How'], [seen(scheduledAt), kind === 'dose' ? 'How often' : 'Due']]} />
           {last && <MBanner tone="warn">You took this at {last.at} today.</MBanner>}
-          <MField label="Taken at" type="time" value={actual} error={ahead ? 'That time is still to come' : ''} onChange={e => setActual(e.target.value)} />
+          {!blocked && <MField label="Taken at" type="time" value={actual} error={ahead ? 'That time is still to come' : ''} onChange={e => setActual(e.target.value)} />}
         </>}
-        {blocked && <MBanner tone="warn" title={isSub ? 'This needs your prescriber' : 'This dose can\u2019t be logged yet'}>{reason}</MBanner>}
-        {cErr && <MBanner tone="error" role="alert" title="You are offline">Nothing was saved. Try again when you are back. It will be logged only once.</MBanner>}
       </div>
     </BottomSheet>
   );

@@ -6,6 +6,7 @@ function ScreenDocProfile({ nav, params }) {
   const d = enrichDoc(params && params.gen || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0]);
   const { SAVED } = window.DB, [saved, setSaved] = useState(SAVED.has(d.id)), ok = d.verified && d.reg, want = params && params.mode;   // the visit type the list was narrowed to
   const book = (mode) => () => nav.push('booking', { id: d.id, doc: d, mode });
+  const ways = [['Video', 'video', 'Video', slotWords(d), d.feeVideo], want === 'Voice' && [want, 'phone', 'Voice', '15 minutes', visitFee(d, want)], ['In person', 'hospital', 'In clinic', d.distance && `${d.distance} away`, d.feeClinic]].filter(Boolean);
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="sr">Doctor</span>} trailing={<MIconBtn icon={saved ? 'heart-fill' : 'heart'} ariaLabel={saved ? 'Saved. Tap to remove' : 'Save this doctor'} onClick={() => { SAVED[saved ? 'delete' : 'add'](d.id); setSaved(!saved); nav.toast(saved ? 'Removed from saved' : 'Saved', 'heart'); }} />} />
@@ -14,15 +15,13 @@ function ScreenDocProfile({ nav, params }) {
         <div className="gap" />
         <Facts items={[[d.rating, 'Rating'], [d.reviews, 'Patients'], [d.exp.replace(' yr', ''), 'Years']]} />
         <div className="gap-l" />
-        <Slab>
-          <MRow icon="camera-video" title="Video" sub={d.nextSlot.replace(',', '')} value={`₹${d.feeVideo}`} onClick={ok ? book('Video') : undefined} />
-          {want === 'Voice' && <MRow icon="telephone" title="Voice" sub="15 minutes by phone" value={`₹${visitFee(d, want)}`} onClick={ok ? book(want) : undefined} />}
-          <MRow icon="hospital" title="In clinic" sub={d.distance ? `${d.distance} away` : undefined} value={`₹${d.feeClinic}`} onClick={ok ? book('In person') : undefined} />
-          {ok ? <MRow icon="patch-check" title={`Registered, ${d.reg}`} sub={`Checked on ${d.regVerifiedOn}`} />
-            : <MRow icon="hourglass-split" title="Not verified yet" sub="Booking opens once their council confirms them" tone="warn" />}
-        </Slab>
-        <p className="muted gap-t">{d.about}</p>
-        <MDisclosure label="Training and languages">
+        {ok ? <Keys big cols={ways.length} items={ways.map(([mode, obj, label, note, price]) => ({ obj, label, s: <>{note && <>{note}<br /></>}{`₹${price}`}</>, onClick: book(mode) }))} />
+          : <Signs items={ways.map(([, obj, label, , price]) => ({ obj, t: `${label}, ₹${price}` }))} />}
+        <div className="gap-l" />
+        {ok ? <MRow pic="shield" title={`Registered, ${d.reg}`} sub={`Checked ${d.regVerifiedOn}`} />
+          : <MBanner tone="warn" title="Not verified yet">Booking opens once their council confirms them.</MBanner>}
+        <MDisclosure label="About and training">
+          <p>{d.about}</p>
           <KV rows={[['Degree', d.qual], ['College', `${d.college}, ${d.gradYear}`], ['Council', ok ? d.regCouncil : 'Not verified'], d.hprId && ['HPR ID', d.hprId], (d.subspec || []).length > 0 && ['Focus', d.subspec.join(', ')], ['Speaks', d.langs]]} />
         </MDisclosure>
       </div>
@@ -34,7 +33,6 @@ function ScreenDocProfile({ nav, params }) {
   );
 }
 
-const slotMin = (t) => { const [, h, m, p] = t.match(/(\d+):(\d+) (.)/); return (h % 12 + (p === 'P' ? 12 : 0)) * 60 + +m; };
 const BOOK_DAYS = [['Fri', 12, true], ['Sat', 13, true], ['Mon', 15, false], ['Tue', 16, true], ['Wed', 17, true], ['Thu', 18, false], ['Fri', 19, true]];
 // Every slot carries AM or PM and the list only goes up: an unclear time here is a safety problem.
 const BOOK_SLOTS = ['9:00 AM', '10:30 AM', '11:15 AM', '1:45 PM', '3:00 PM', '4:30 PM', '5:15 PM', '6:00 PM', '7:45 PM'];
@@ -54,19 +52,20 @@ function ScreenBooking({ nav, params }) {
   const moveIt = () => { Object.assign(old, { when, time: slot }); nav.pop(); nav.toast(`Moved to ${dayName} ${day} June, ${slot}`); };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={d.name} sub={old ? 'Move your visit' : d.spec} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={old ? 'Move your visit' : 'Book a visit'} />
       <div className="scroll">
+        <MRow lead={<Avatar name={d.name} size={56}>{d.initials}</Avatar>} title={d.name} sub={d.spec} />
+        <div className="gap-s" />
         {!old && <MSeg label="Visit type" options={['Video', 'Voice', 'In person', 'Chat']} value={mode} onChange={setMode} />}
-        <p className="small muted gap-t">{{ Video: '20 minutes by video', Voice: '15 minutes by phone', 'In person': `30 minutes at ${d.hospital}`, Chat: `${d.name} answers in writing within 24 hours, Monday to Saturday` }[mode]}</p>
-        {chat && <p>Not for urgent problems. In an emergency call&nbsp;112.</p>}
-        {!chat && <><SectionLabel>June</SectionLabel>
-        <Days days={BOOK_DAYS.map(([dow, date, free]) => ({ key: date, dow, date, off: !free || date < first, aria: `${dow} ${date} June${free && date >= first ? '' : ', full'}` }))} value={day} onChange={pickDay} />
-        <SectionLabel>{dayName} {day}</SectionLabel>
-        <Times slots={slotsOn(day)} value={slot} onChange={setSlot} /></>}
-        {clash && <><div className="gap-l" /><MBanner tone="warn" title={`You see ${clash.doc} then`}>Pick another time, or <button type="button" className="link" onClick={() => nav.push('apptDetail', { id: clash.id })}>open that visit</button>.</MBanner></>}
+        {chat ? <><div className="gap-l" /><Signs items={[{ obj: 'chat', t: 'Answer in writing' }, { obj: 'clock', t: 'Within 24 hours' }, { obj: 'calendar', t: 'Monday to Saturday' }]} />
+          <div className="gap-l" /><MBanner tone="warn">Not for urgent problems. In an emergency call&nbsp;112.</MBanner></> : <>
+          <SectionLabel>June</SectionLabel>
+          <Days days={BOOK_DAYS.map(([dow, date, free]) => ({ key: date, dow, date, off: !free || date < first, aria: `${dow} ${date} June${free && date >= first ? '' : ', full'}` }))} value={day} onChange={pickDay} />
+          <div className="gap" />
+          <Times slots={slotsOn(day)} value={slot} onChange={setSlot} /></>}
       </div>
-      <Foot note={chat ? undefined : `${dayName} ${day} June, ${slot} India time`}>
-        {old ? <MButton block disabled={!!clash || same} onClick={moveIt}>{same ? 'This is your time now' : `Move to ${slot}`}</MButton> : <MButton block disabled={!!clash} onClick={() => nav.push('payment', { id: d.id, doc: d, mode, day, dayName, slot, tz: 'IST', fee: sel[1], dur: sel[0] })}>Continue, ₹{sel[1]}</MButton>}
+      <Foot note={clash ? <><span className="warn strong">You see {clash.doc} then.</span> <button type="button" className="link" onClick={() => nav.push('apptDetail', { id: clash.id })}>Open that visit</button></> : { Video: '20 minutes, India time', Voice: '15 minutes by phone, India time', 'In person': `30 minutes at ${d.hospital}` }[mode]}>
+        {old ? <MButton block disabled={!!clash || same} onClick={moveIt}>{same ? 'This is your time now' : `Move to ${slot}`}</MButton> : <MButton block disabled={!!clash} ariaLabel={`Continue, ₹${sel[1]}${chat ? '' : `, ${dayName} ${day} June, ${slot} India time`}`} onClick={() => nav.push('payment', { id: d.id, doc: d, mode, day, dayName, slot, tz: 'IST', fee: sel[1], dur: sel[0] })}>Continue, ₹{sel[1]}</MButton>}
       </Foot>
     </>
   );
@@ -88,9 +87,12 @@ function ScreenBookingDone({ nav, params }) {
       <div className="scroll">
         <h1 className="sr">Booking</h1>
         <Moment obj={chat ? 'chat' : 'calendar'} title={chat ? 'Your chat is open' : 'You are booked'}>
-          <p>{mode === 'In person' ? 'A visit to' : `${mode} with`} {d.name}<br />{chat ? 'Write whenever you like' : `${when}, ${slot} India time`}</p>
-          <p className="small">{p.method === 'clinic' ? `Pay ₹${(p.paid || 0).toLocaleString('en-IN')} at the clinic` : `Paid ${p.paid ? `₹${p.paid.toLocaleString('en-IN')}` : d.price}`}</p>
+          {chat && <p>Write whenever you like</p>}
         </Moment>
+        <div className="gap" />
+        {!chat && <Facts items={[[`${p.day || 16} Jun`, apptDay({ when, time: slot }).split(' ')[0]], [slot, 'India time']]} />}
+        <div className="gap-l" />
+        <Slab><MRow lead={<Avatar name={d.name} size={64}>{d.initials}</Avatar>} title={d.name} sub={`${{ Video: 'Video', Voice: 'By phone', Chat: 'Chat' }[mode] || 'In clinic'}, ${p.method === 'clinic' ? `pay ₹${(p.paid || 0).toLocaleString('en-IN')} there` : `paid ${p.paid ? `₹${p.paid.toLocaleString('en-IN')}` : d.price}`}`} /></Slab>
       </div>
       <Foot>
         <MButton block onClick={() => { nav.reset('doctors'); nav.push('appointments'); nav.push('apptDetail', { id }); }}>View appointment</MButton>
@@ -161,8 +163,8 @@ function ScreenVideoCall({ nav, params }) {
     <>
       <div className="cam" {...away}>
         <h1 className="sr">Video visit</h1>
-        <div className="self" role="img" aria-label={`Your camera is ${cam ? 'on' : 'off'}`}>{cam ? 'AP' : <I name="camera-video-off" />}</div>
-        <div className="dish" style={{ '--s': cc || offer ? '144px' : '200px' }}><Avatar large>{d.initials}</Avatar></div>
+        <div className="self" role="img" aria-label={`Your camera is ${cam ? 'on' : 'off'}`}>{cam ? <Avatar name={window.DB.USER.name} size={64} /> : <I name="camera-video-off" />}</div>
+        <div className="dish" style={{ '--s': cc || offer ? '128px' : '200px' }}><Avatar large name={d.name}>{d.initials}</Avatar></div>
         <div className="stack s">
           <h2>{d.name}</h2>
           <p className="muted num">{note || (connected ? `${clock}${lowbw === 'on' ? ', sound only' : ''}` : state)}</p>
@@ -178,7 +180,7 @@ function ScreenVideoCall({ nav, params }) {
           <p className="small muted">Automatic {both ? 'translation' : 'captions'}, may contain errors</p>
         </div>}
         {offer && <Slab className="pad"><div className="stack" role="alert">
-          <MBanner tone="warn" title="Weak connection">Video may freeze. Sound only needs far less data, and the visit goes on either way.</MBanner>
+          <MBanner tone="warn" title="Weak connection">Video may freeze. The visit goes on with sound only.</MBanner>
           <div className="btns"><MButton variant="secondary" small onClick={() => setLowbw('dismissed')}>Keep video</MButton><MButton small onClick={() => soundOnly(true)}>Sound only</MButton></div>
         </div></Slab>}
       </div>
@@ -191,19 +193,19 @@ function ScreenVideoCall({ nav, params }) {
 
       {more && (
         <BottomSheet title={d.name} sub={appt ? `${appt.spec}, ${appt.when}, ${appt.time}` : d.spec} onClose={() => setMore(false)} foot={<MButton variant="quiet" block onClick={() => setMore(false)}>Close</MButton>}>
-          <MRow icon="badge-cc" title="Captions" sub={both ? 'English and Hindi' : 'English, written automatically'} end={<MSwitch label="Captions" on={cc} onChange={(v) => { setCc(v); if (!v) setBoth(false); setMore(false); }} />} />
-          <MRow icon="translate" title="Translate" sub="Between Hindi and English" end={<MSwitch label="Translate" on={both} onChange={(v) => { setBoth(v); if (v) setCc(true); setMore(false); }} />} />
-          <MRow icon="chat-dots" title="Chat" sub="The call goes on" onClick={() => { setMore(false); nav.push('chat', { id: d.id, doc: d }); }} />
+          <MRow icon="badge-cc" title="Captions" sub={both ? 'English and Hindi' : 'English'} end={<MSwitch label="Captions" on={cc} onChange={(v) => { setCc(v); if (!v) setBoth(false); setMore(false); }} />} />
+          <MRow icon="translate" title="Translate" sub="Hindi and English" end={<MSwitch label="Translate" on={both} onChange={(v) => { setBoth(v); if (v) setCc(true); setMore(false); }} />} />
+          <MRow icon="chat-dots" title="Chat" onClick={() => { setMore(false); nav.push('chat', { id: d.id, doc: d }); }} />
         </BottomSheet>
       )}
       {phase === 'reconnecting' && (
-        <CallHold title="Reconnecting…" text={`Paused at ${clock}. Recording has stopped and nothing is captured. Your slot is held for 10 minutes.`}>
+        <CallHold title="Reconnecting…" text={`Paused at ${clock}. Recording has stopped, nothing is captured. We hold your slot for 10 minutes.`}>
           <MRow icon="volume-up" title="Sound only" sub="Once the call is back" end={<MSwitch label="Sound only once the call is back" on={lowbw === 'on'} onChange={soundOnly} />} />
           <MButton variant="secondary" block onClick={() => leave('You can rejoin within 10 minutes', 'clock-history')}>Leave the call</MButton>
         </CallHold>
       )}
       {phase === 'failed' && (
-        <CallHold title="Could not connect" text="Camera, microphone and recording are off, and nothing was captured. Check your connection, then do the check again.">
+        <CallHold title="Could not connect" text="Camera, microphone and recording are off. Nothing was captured.">
           <div className="btns"><MButton variant="secondary" onClick={() => leave()}>Leave</MButton><MButton onClick={() => setPhase('gated')}>Try again</MButton></div>
         </CallHold>
       )}
@@ -269,14 +271,14 @@ function ScreenChat({ nav, params }) {
     if (window.NetSim.offline) { nav.toast('Still offline. Your message is kept here', 'cloud-slash'); return; }
     mark(id, 'sending'); deliver(id);
   };
-  const add = (icon, title, sub, t, meta) => <MRow icon={icon} title={title} sub={sub} onClick={() => { setAttach(false); post({ t, meta }); }} />;
+  const add = (obj, label, s, aria, t, meta) => ({ obj, label, s, aria, onClick: () => { setAttach(false); post({ t, meta }); } });
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={d.name} sub="Replies by tomorrow, 10 AM"
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="pair"><Avatar name={d.name} size={34}>{d.initials}</Avatar>{d.name}</span>} sub="Reply by tomorrow, 10 AM"
         trailing={<MIconBtn icon="camera-video" ariaLabel={inCall ? 'Back to the call' : 'Book a video visit'} onClick={() => (inCall ? nav.popTo('video') : nav.push('booking', { id: d.id, doc: d }))} />} />
       <div className="scroll" ref={scRef}>
         <div className="talk" role="log" aria-label={`Chat with ${d.name}`}>
-          <p className="when center">Replies come Mon to Sat, 9 AM to 6 PM.<br />Need it sooner? <button type="button" className="link" onClick={() => nav.push('booking', { id: d.id, doc: d })}>Book an urgent video</button></p>
+          <p className="when center">Answers Mon to Sat, 9 AM to 6 PM.<br /><button type="button" className="link" onClick={() => nav.push('booking', { id: d.id, doc: d })}>Book an urgent video</button></p>
           <p className="when">Today</p>
           {msgs.map((m, i) => (
             <React.Fragment key={m.id || i}>
@@ -284,7 +286,7 @@ function ScreenChat({ nav, params }) {
               {m.status === 'failed' && <StateLine icon="cloud-slash" tone="warn" act="Try again" onAct={() => retry(m.id)}>Not sent</StateLine>}
             </React.Fragment>
           ))}
-          <MBanner tone="warn" title="Not for emergencies">Chest pain, breathlessness or heavy bleeding? Do not wait for a reply. <button type="button" className="link" onClick={() => nav.tab('sos')}>Open SOS</button></MBanner>
+          <StateLine icon="exclamation-triangle" tone="warn" act="Open SOS" onAct={() => nav.tab('sos')}>Chest pain, breathless, heavy bleeding? Do not wait.</StateLine>
         </div>
       </div>
       <div className="talk-bar">
@@ -293,10 +295,12 @@ function ScreenChat({ nav, params }) {
         <MIconBtn icon="send" variant="solid" ariaLabel="Send" disabled={!draft.trim()} onClick={send} />
       </div>
       {attach && (
-        <BottomSheet title="Send a file" sub={`It goes to ${d.name} as soon as you pick it. Nothing else in your records is shared.`} onClose={() => setAttach(false)}>
-          {add('image', 'Photo', 'JPG or PNG, up to 10 MB', 'rash_left_arm.jpg', 'Photo, 2.4 MB')}
-          {add('file-earmark-medical', 'Lipid Panel', 'From your records, view only', 'Lipid Panel, 10 Jun', 'Record, view only')}
-          {add('file-earmark-pdf', 'PDF', 'Up to 20 pages, 25 MB', 'Outside_lab_report.pdf', 'PDF, 1.1 MB')}
+        <BottomSheet title="Send a file" sub={`It goes to ${d.name} at once. Nothing else is shared.`} onClose={() => setAttach(false)}>
+          <Keys big items={[
+            add('photo', 'Photo', '10 MB', 'Photo, JPG or PNG, up to 10 MB', 'rash_left_arm.jpg', 'Photo, 2.4 MB'),
+            add('lab', 'Lipid Panel', 'View only', 'Lipid Panel from your records, View only', 'Lipid Panel, 10 Jun', 'Record, view only'),
+            add('pdf', 'PDF', '25 MB', 'PDF, up to 20 pages and 25 MB', 'Outside_lab_report.pdf', 'PDF, 1.1 MB'),
+          ]} />
         </BottomSheet>
       )}
     </>
@@ -307,8 +311,7 @@ function ScreenChat({ nav, params }) {
 const apptAt = (a) => new Date(`${a.when.split(', ').pop()} 2026 ${a.time}`);
 const apptDay = (a) => apptAt(a).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
 const apptClock = (a, plus) => new Date(+apptAt(a) + plus * 60000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s/, '\u00a0');
-const apptWith = (a) => `${a.mode === 'In person' ? 'Visit to' : `${a.mode} with`} ${a.doc}`;
-const apptIcon = (a) => (a.mode === 'Video' ? 'camera-video' : a.mode === 'Voice' ? 'telephone' : a.mode === 'Chat' ? 'chat-dots' : 'hospital');
+const apptHow = (a) => ({ Video: 'video', Voice: 'by phone', Chat: 'chat' }[a.mode] || 'in clinic');
 // a call opens 15 minutes before its time and is held for 10: '' while it is open, else early or late
 const apptGate = (a) => { const min = (window.DB.now() - apptAt(a)) / 60000; return min < -15 ? 'early' : min > 10 ? 'late' : ''; };
 // the doctor behind a visit, also one who only exists in a speciality list
@@ -320,7 +323,7 @@ function apptDoc(a) {
 function ApptFoot({ a, nav, onJoin }) {
   const doc = apptDoc(a), video = a.mode === 'Video', place = a.mode === 'In person', shut = !!apptGate(a);
   return (
-    <Foot note={video ? `Join on ${apptDay(a)} from ${apptClock(a, -15)}, held until ${apptClock(a, 10)}` : undefined}><div className="btns">
+    <Foot note={video ? `Open from ${apptClock(a, -15)} to ${apptClock(a, 10)}` : undefined}><div className="btns">
       {video && <MButton variant={shut ? 'secondary' : 'primary'} onClick={onJoin}>Join the call</MButton>}
       {place && <MButton onClick={() => nav.toast('Opening directions', 'geo-alt')}>Directions</MButton>}
       {video || place ? <MIconBtn icon="chat-dots" ariaLabel={`Message ${a.doc}`} onClick={() => nav.push('chat', { id: doc.id, doc })} /> : <MButton onClick={() => nav.push('chat', { id: doc.id, doc })}>Message the doctor</MButton>}
@@ -339,15 +342,17 @@ function ScreenAppointments({ nav }) {
       <div className="scroll">
         <MSeg label="Show" options={[{ value: 'upcoming', label: 'Upcoming' }, { value: 'past', label: 'Past' }]} value={tab} onChange={setTab} />
         {next && <>
-          <SectionLabel action="Details" onAction={() => open(next)}>Next</SectionLabel>
-          <button type="button" className="open" onClick={() => open(next)}>
-            <Big label={timed(next) ? apptDay(next) : 'No fixed time'} value={timed(next) ? next.time : 'Chat'} />
-            <span>{apptWith(next)}</span>
-          </button>
+          <div className="gap" />
+          <div className="who">
+            <Avatar large name={next.doc}>{next.initials}</Avatar>
+            <div className="gap-s" />
+            {timed(next) ? <Big label={apptDay(next)} value={next.time} /> : <h2>No fixed time</h2>}
+            <button type="button" className="under" aria-label={`${next.doc}, ${apptHow(next)}, details`} onClick={() => open(next)}>{next.doc}, {apptHow(next)}<I name="chevron-right" /></button>
+          </div>
           {list.length > 0 && <SectionLabel>After that</SectionLabel>}
         </>}
         {!now && <div className="gap-l" />}
-        {list.length > 0 && <Slab>{list.map((a) => <MRow key={a.id} icon={apptIcon(a)} title={a.doc} sub={now ? (timed(a) ? `${a.when}, ${a.time}` : 'Chat, no fixed time') : a.status === 'cancelled' ? `${a.when}, cancelled` : `${a.when}, ${a.spec}`} onClick={() => open(a)} />)}</Slab>}
+        {list.length > 0 && <Slab>{list.map((a) => <MRow key={a.id} lead={<Avatar name={a.doc} size={60}>{a.initials}</Avatar>} title={a.doc} sub={a.status === 'cancelled' ? 'Cancelled' : !now ? a.spec : timed(a) ? `${a.time}, ${apptHow(a)}` : 'Chat, no fixed time'} end={timed(a) && <Leaf {...window.DB.leafOf(a.when)} />} chev={!timed(a)} ariaLabel={`${a.doc}, ${a.when.replace(',', '')}, ${a.time}, ${a.status === 'cancelled' ? 'Cancelled' : now ? apptHow(a) : a.spec}`} onClick={() => open(a)} />)}</Slab>}
         {!next && !list.length && <StateEmpty icon="calendar4" title={now ? 'No visits coming up' : 'No past visits'} actionLabel={now ? 'Find a doctor' : undefined} onAction={() => nav.tab('doctors')}>{now ? 'A visit you book shows up here.' : 'A visit moves here once it is over.'}</StateEmpty>}
       </div>
       {next && <ApptFoot a={next} nav={nav} onJoin={() => setCheck(true)} />}
@@ -368,7 +373,7 @@ function ScreenPcpPicker({ nav }) {
         <div className="gap" />
         <MSearch placeholder="Name or speciality" value={q} onChange={(e) => setQ(e.target.value)} />
         <div className="gap-l" />
-        {list.length ? <Slab choice="Main doctor">{list.map((d) => <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={d.spec} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
+        {list.length ? <Slab choice="Main doctor">{list.map((d) => <MRow key={d.id} lead={<Avatar name={d.name} size={60}>{d.initials}</Avatar>} title={d.name} sub={d.spec} picked={pick === d.id} onClick={() => setPick(d.id)} />)}</Slab>
           : <StateEmpty icon="search" title="No one matches" actionLabel="Clear search" onAction={() => setQ('')}>Try a shorter name.</StateEmpty>}
       </div>
       <Foot><MButton block disabled={!doc} onClick={() => { window.DB.USER.mainDoc = pick; nav.pop(); nav.toast(`${doc.name} is your main doctor`); }}>{doc ? `Choose ${doc.name}` : 'Pick a doctor first'}</MButton></Foot>
@@ -376,4 +381,4 @@ function ScreenPcpPicker({ nav }) {
   );
 }
 
-Object.assign(window, { ScreenDocProfile, ScreenBooking, ScreenBookingDone, ScreenVideoCall, ScreenChat, ScreenAppointments, ScreenPcpPicker, apptAt, apptDay, apptClock, apptGate, apptDoc, ApptFoot });
+Object.assign(window, { ScreenDocProfile, ScreenBooking, ScreenBookingDone, ScreenVideoCall, ScreenChat, ScreenAppointments, ScreenPcpPicker, apptAt, apptDay, apptHow, apptClock, apptGate, apptDoc, ApptFoot });

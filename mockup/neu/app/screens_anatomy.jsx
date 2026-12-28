@@ -1,6 +1,6 @@
 // screens_anatomy.jsx: the body map and one body part in detail.
 // The map answers one question: which part needs a look? The body is drawn here, in the colours of the sheet.
-// Only the part you chose has a colour. Parts without a place on the figure (blood, nerves) are in the search sheet.
+// The part you chose is violet, one to keep an eye on is amber. Parts without a place on the figure (blood, nerves) are in the search sheet.
 
 const { useState } = React;
 
@@ -69,7 +69,7 @@ function OrFigure({ value, onPick }) {
     <svg viewBox="13 10 316 376" width="316" height="376" overflow="visible" role="group" aria-label="Body, front view. Choose a part">
       <OrDefs /><OrBody />
       {Object.keys(OR_SPOTS).map(k => {
-        const { hit: [x, y, width, height], art } = OR_SPOTS[k], o = ORGANS[k], on = k === value, ink = on ? 'url(#emd-body-on)' : 'color-mix(in srgb, var(--faint) 50%, var(--bg))';
+        const { hit: [x, y, width, height], art } = OR_SPOTS[k], o = ORGANS[k], on = k === value, ink = on ? 'url(#emd-body-on)' : orWatch(o) ? 'var(--amber)' : 'color-mix(in srgb, var(--faint) 50%, var(--bg))';
         return (
           <g key={k} role="button" tabIndex={0} cursor="pointer" pointerEvents="none" aria-pressed={on} aria-label={`${o.label}, ${o.score} of 100, ${orState(o)}`} onClick={() => onPick(k)} onMouseDown={e => e.preventDefault() /* no focus ring after a tap */}
             onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(k); } }}>
@@ -83,16 +83,21 @@ function OrFigure({ value, onPick }) {
   );
 }
 
+// One part as a small dial: its object, the score as the ring and as a number
+const orRing = (k, open) => {
+  const o = window.DB.ORGANS[k];
+  return { obj: o.obj, value: o.score, tone: orWatch(o) ? 'watch' : 'done', label: o.label, s: <span className="muted">{o.score}</span>, aria: `${o.label}, ${o.score} of 100, ${orState(o)}`, onClick: () => open(k) };
+};
 function OrSearch({ watch, onPick, onClose }) {
   const { ORGANS } = window.DB, [q, setQ] = useState(''), query = q.trim().toLowerCase(), all = Object.keys(ORGANS);
   const found = all.filter(k => { const o = ORGANS[k]; return `${o.label} ${orState(o)} ${o.status} ${o.note}`.toLowerCase().includes(query); });
-  const row = (k) => <MRow key={k} title={ORGANS[k].label} sub={query ? orState(ORGANS[k]) : undefined} tone={orWatch(ORGANS[k]) ? 'warn' : ''} value={ORGANS[k].score} onClick={() => onPick(k)} />;
+  const rings = (ks) => <Rings items={ks.map(k => orRing(k, onPick))} />;
   return (
     <BottomSheet title="All body parts" onClose={onClose} foot={<MButton variant="secondary" block onClick={onClose}>Close</MButton>}>
       <MSearch placeholder="Heart, sleep, iron" ariaLabel="Search body parts" value={q} onChange={e => setQ(e.target.value)} />
-      {query ? <><div className="gap-s" />{found.map(row)}</> : <>
-        <SectionLabel>Keep an eye on</SectionLabel>{watch.map(row)}
-        <SectionLabel>The rest</SectionLabel>{all.filter(k => !watch.includes(k)).map(row)}
+      {query ? <><div className="gap-l" />{rings(found)}</> : <>
+        <SectionLabel>Keep an eye on</SectionLabel>{rings(watch)}
+        <SectionLabel>The rest</SectionLabel>{rings(all.filter(k => !watch.includes(k)))}
       </>}
       {!found.length && <StateEmpty icon="search" title={`Nothing for "${q.trim()}"`} actionLabel="Clear search" onAction={() => setQ('')} />}
     </BottomSheet>
@@ -111,21 +116,29 @@ function ScreenAnatomy({ nav }) {
         <div className="gap-m" />
         <div aria-live="polite">
           <Slab>
-            <MRow title={o.label} sub={orState(o)} tone={orWatch(o) ? 'warn' : ''} value={o.score} unit="of 100" chev onClick={() => open(key)} />
-            <KV rows={o.metrics.map(m => [m.k, m.v])} />
+            <MRow lead={<Dial mini size={64} value={o.score} tone={orWatch(o) ? 'watch' : 'done'}><Obj name={o.obj} /></Dial>} title={o.label} sub={orState(o)} tone={orWatch(o) ? 'warn' : ''} value={o.score} chev ariaLabel={`${o.label}, ${o.score} of 100, ${orState(o)}`} onClick={() => open(key)} />
           </Slab>
         </div>
         <SectionLabel action={`All ${Object.keys(ORGANS).length}`} onAction={() => setFind(true)}>Keep an eye on</SectionLabel>
-        <Slab>{watch.map(k => <MRow key={k} title={ORGANS[k].label} value={ORGANS[k].score} onClick={() => open(k)} />)}</Slab>
-        <p className="small muted gap-t">Scores blend your latest labs, vitals and wearables. They are not a diagnosis. Talk to a doctor before you act on them.</p>
+        <Rings items={watch.map(k => orRing(k, open))} />
+        <p className="small muted center gap-t">Scores blend your latest labs, vitals and wearables. They are not a diagnosis. Talk to a doctor before you act on them.</p>
       </div>
       {find && <OrSearch watch={watch} onPick={(k) => { setFind(false); open(k); }} onClose={() => setFind(false)} />}
     </>
   );
 }
 
+// A value of a part: a number in its ring, with the target where we know one. A long word goes under the part's own object
+const OR_VITALS = { 'Resting HR': 'hr', 'Blood pressure': 'bp', BP: 'bp', 'Fasting glucose': 'glucose' };
+function orValue({ k, v }, o) {
+  const [, n, u] = /^(\S*\d\S*)(?: (.+))?$/.exec(v) || [], base = { label: k, aria: `${k}, ${v}` }, b = OR_VITALS[k] && window.DB.vitalNow(OR_VITALS[k]);
+  if (!n && v.length > 6) return { ...base, obj: o.obj, s: v };
+  return { ...base, n: n || v, u: b ? b.unit : u, ...(b && { value: b.n, min: b.scale[0], max: b.scale[1], lo: b.lo, hi: b.hi, tone: b.off ? 'watch' : 'done' }) };
+}
+
 function ScreenOrgan({ nav, params }) {
   const { ORGANS, ORGAN_SPEC } = window.DB, key = ORGANS[params.key] ? params.key : 'heart', o = ORGANS[key], watch = orWatch(o);
+  const note = orPlain(o.note).split(/(?<=\.) /), tell = note.find(s => /\b(low|high|elevated|mild|above|due)\b/i.test(s)) || note[0], rest = note.filter(s => s !== tell);   // the sentence that names what to look at stays in sight
   const [menu, setMenu] = useState(false), [track, setTrack] = useState(false);
   const openRecord = (r) => {
     if (r.toLowerCase().includes('lipid')) return nav.push('labDetail', { id: 'lipid' });
@@ -141,16 +154,17 @@ function ScreenOrgan({ nav, params }) {
         { icon: 'share', label: 'Share summary', onClick: () => nav.push('share', { what: `${o.label} summary`, span: shareSpan('', o.records) }) },
       ]} />}
       <div className="scroll">
-        <Dial size={240} value={o.score} tone={watch ? 'watch' : 'done'} label={`${o.label}, function and fitness score ${o.score} of 100. ${orState(o)}`}>
-          <Obj src={o.obj} size={56} />
-          <span className="n">{o.score}</span><span className="s">score of 100</span>
+        <Dial size={248} value={o.score} tone={watch ? 'watch' : 'done'} label={`${o.label}, function and fitness score ${o.score} of 100. ${orState(o)}`}>
+          <Obj name={o.obj} size={56} />
+          <span className="n">{o.score}</span><span className="s">of 100</span>
         </Dial>
-        <p className="center gap-t">{watch && <span className="warn strong">{orState(o)}<br /></span>}<span className="muted">{orPlain(o.note)}</span></p>
+        <p className="center gap-t">{watch && <span className="warn strong">{orState(o)}<br /></span>}<span className="muted">{tell}</span></p>
         <div className="gap-l" />
-        <Slab><KV rows={o.metrics.map(m => [m.k, m.v])} /></Slab>
+        <Rings items={o.metrics.map(m => orValue(m, o))} />
         <SectionLabel action="All tests" onAction={() => nav.push('catDetail', { id: 'labs', title: 'Lab results' })}>Records</SectionLabel>
-        <Slab>{o.records.map(r => <MRow key={r} title={r.split(' · ')[0]} sub={r.split(' · ')[1]} onClick={() => openRecord(r)} />)}</Slab>
-        <p className="small muted gap-t">The score is not a diagnosis. Talk to a doctor before you act on it.</p>
+        <Slab>{o.records.map(r => { const [title, date] = r.split(' · '); return <MRow key={r} lead={<RecLeaf words={date} />} title={title} ariaLabel={`${title}, ${date || 'on file'}`} chev onClick={() => openRecord(r)} />; })}</Slab>
+        {rest.length > 0 && <MDisclosure>{rest.join(' ')}</MDisclosure>}
+        <p className="small muted center gap-t">The score is not a diagnosis. Ask a doctor before you act on it.</p>
       </div>
       <Foot><MButton block onClick={() => nav.push('specialtyDocs', { spec: ORGAN_SPEC[key] || 'General medicine' })}>Talk to a specialist</MButton></Foot>
     </>

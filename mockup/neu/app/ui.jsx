@@ -22,8 +22,8 @@ function I({ name, style, className = '', ...rest }) {
   return <i className={`ic bi bi-${name} ${className}`} style={style} aria-hidden="true" {...rest} />;
 }
 // one of our own 3D objects (rendered from mockup/neu/art). It takes the place of words, it is never there only to decorate
-function Obj({ src, name, size = 40, style }) {
-  return <img className="obj" src={src || `assets/obj/${name}.webp`} alt="" width={size} height={size} style={style} />;
+function Obj({ name, size = 40, style }) {
+  return <img className="obj" src={`assets/obj/${name}.webp`} alt="" width={size} height={size} style={style} />;
 }
 
 // ── Top of a screen ───────────────────────────────────────────
@@ -106,7 +106,7 @@ function Keys({ items, big, cols = big ? 3 : 4 }) {
     <div className={`keys ${big ? 'big' : ''}`} style={{ '--cols': cols }}>
       {items.filter(Boolean).map(it => (
         <button key={it.label} type="button" className={it.on ? 'on' : ''} aria-pressed={typeof it.on === 'boolean' ? it.on : undefined} onClick={it.onClick} aria-label={it.aria}>
-          <span className="key">{it.obj ? <Obj name={it.obj} /> : <I name={it.icon} />}{it.dot && <b />}</span><span>{it.label}{it.s && <small className={it.tone}>{it.s}</small>}</span>
+          <span className="key">{it.obj ? <Obj name={it.obj} /> : <I name={it.icon} />}{it.dot && <b />}</span><span className={it.tone === 'bad' ? 'bad' : undefined}>{it.label}{it.s && <small className={it.tone}>{it.s}</small>}</span>
         </button>
       ))}
     </div>
@@ -217,9 +217,14 @@ function MCheck({ on, onChange, label, note, invalid, id }) {
 function Days({ days, value, onChange }) {
   return <div className="days" role="group" aria-label="Day">{days.map(d => <button key={d.key} type="button" disabled={d.off} aria-pressed={value === d.key} aria-label={d.aria} onClick={() => onChange(d.key)}>{d.dow}<b>{d.date}</b></button>)}</div>;
 }
-// slots: strings or { value, label, off }
+// Free times like '4:30 PM', each in the row of its part of the day
+const slotMin = (t) => { const [, h, m, p] = t.match(/(\d+):(\d+) (AM|PM)/); return (h % 12 + (p === 'PM' ? 12 : 0)) * 60 + +m; };
 function Times({ slots, value, onChange }) {
-  return <div className="slab"><div className="times" role="group" aria-label="Time">{slots.map(s => { const v = s.value || s; return <button key={v} type="button" disabled={s.off} aria-pressed={value === v} onClick={() => onChange(v)}>{s.label || v}</button>; })}</div></div>;
+  const { DAY_PARTS, dayPart } = window.DB;
+  return <Slab label="Time">{DAY_PARTS.map(([obj, name], i) => {
+    const at = slots.filter(t => dayPart(slotMin(t)) === i);
+    return at.length > 0 && <div key={obj} className="row" role="group" aria-label={name}><span><Obj name={obj} size={36} /></span><div className="m"><div className="times">{at.map(t => <button key={t} type="button" aria-pressed={value === t} onClick={() => onChange(t)}>{t}</button>)}</div></div></div>;
+  })}</Slab>;
 }
 function Stepper({ value, onChange, min = 0, max = 99, label, unit }) {
   return <div className="stepper" role="group" aria-label={label}><MIconBtn icon="dash" ariaLabel={`Less ${label || ''}`} disabled={value <= min} onClick={() => onChange(value - 1)} /><b aria-live="polite">{value}{unit}</b><MIconBtn icon="plus" ariaLabel={`More ${label || ''}`} disabled={value >= max} onClick={() => onChange(value + 1)} /></div>;
@@ -381,6 +386,6 @@ function fmtStamp(d) {
 
 Object.assign(window, {
   I, Obj, MHeader, MLargeHead, MIconBtn, MBack, SectionLabel, RollWell, TabBar, MButton, Foot, Keys, Slab, MRow, KV, Avatar, Who,
-  MStatus, MBanner, Points, MSearch, MField, MChip, Pills, MSwitch, MSeg, Tick, MCheck, Days, Times, Stepper,
+  MStatus, MBanner, Points, MSearch, MField, MChip, Pills, MSwitch, MSeg, Tick, MCheck, Days, Times, slotMin, Stepper,
   Done, MToast, BottomSheet, useSheetMotion, SosBig, MMenu, MDisclosure, ProtoBox, fmtStamp,
 });
