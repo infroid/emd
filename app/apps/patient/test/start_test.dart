@@ -141,7 +141,7 @@ void main() {
       signedIn: false,
       change: (s) => s.offline = true,
     );
-    expect(find.text('You are offline'), findsOneWidget);
+    expect(find.text('This page needs the internet'), findsOneWidget);
     phone.server.switches.offline = false;
     await phone.press('Try again');
     expect(find.text('Your mobile number'), findsOneWidget);

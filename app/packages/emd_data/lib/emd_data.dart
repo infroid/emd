@@ -31,5 +31,6 @@ export 'src/local/readings.dart';
 export 'src/mock/mock_switches.dart';
 export 'src/net/again.dart';
 export 'src/net/api.dart' show SessionKeeper, mockServerProvider, newKey, sessionProvider, usesMock;
+export 'src/net/connection.dart';
 export 'src/net/failure.dart';
 export 'src/net/paged.dart';

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'connection_line.dart';
 import 'frame_words.dart';
 import 'go.dart';
 import 'in_language.dart';
@@ -24,6 +25,7 @@ class EmdApp extends ConsumerStatefulWidget {
     required this.locales,
     this.signIn,
     this.first,
+    this.stillWorks,
   });
   final String title;
   final List<EmdScreen> screens;
@@ -37,6 +39,9 @@ class EmdApp extends ConsumerStatefulWidget {
 
   /// The address to begin with. Left out: the first tab.
   final String? first;
+
+  /// What the person can open without a connection, for a page that needs one.
+  final WidgetBuilder? stillWorks;
 
   @override
   ConsumerState<EmdApp> createState() => _EmdAppState();
@@ -58,7 +63,11 @@ class _EmdAppState extends ConsumerState<EmdApp> {
     routes: [
       ShellRoute(
         observers: [_watcher],
-        builder: (context, state, child) => EmdShell(watcher: _watcher, tabs: widget.tabs, child: child),
+        builder: (context, state, child) => EmdShell(
+          watcher: _watcher,
+          tabs: widget.tabs,
+          child: PageNotice(line: const ConnectionLine(), child: child),
+        ),
         routes: widget.screens,
       ),
     ],
@@ -86,6 +95,7 @@ class _EmdAppState extends ConsumerState<EmdApp> {
     final edges = ref.watch(phoneSettingsProvider.select((s) => s.clearEdges));
     return EmdRoutes(
       screens: widget.screens,
+      stillWorks: widget.stillWorks,
       child: WidgetsApp.router(
         title: widget.title,
         debugShowCheckedModeBanner: false,

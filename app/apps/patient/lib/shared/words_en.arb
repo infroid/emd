@@ -967,5 +967,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "worksOffline": "These still work",
+  "worksOfflineMedicines": "Medicines",
+  "worksOfflineMedicalId": "Medical ID",
+  "worksOfflineCall": "Call 112"
 }

@@ -213,6 +213,7 @@ void main() {
     bool backup() => phone.memory.read(phoneSettingsProvider).backup;
     expect(find.text('If you lose it, your readings are gone.'), findsOneWidget);
     expect(backup(), isFalse);
+    await toEnd(tester, phone);
     await phone.press(RegExp('^Locked backup'));
     await phone.press('Not now');
     expect(backup(), isFalse);
@@ -223,5 +224,20 @@ void main() {
     await phone.press(RegExp('^Locked backup'));
     await phone.press('Switch off');
     expect(backup(), isFalse);
+  });
+
+  testWidgets('a shared phone can keep no copies, and then a page without internet offers only what is there', (
+    tester,
+  ) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/you/on-this-phone'));
+    await tester.tap(find.byType(EmdSwitch));
+    await phone.wait();
+    expect(phone.memory.read(phoneSettingsProvider).keepsCopies, isFalse);
+    phone.server.switches.offline = true;
+    tester.element(find.byType(EmdPage).last).open('rx');
+    await phone.wait();
+    expect(find.text('This page needs the internet'), findsOneWidget);
+    expect(find.text('Call 112'), findsOneWidget);
+    expect(find.text('Medical ID'), findsNothing);
   });
 }

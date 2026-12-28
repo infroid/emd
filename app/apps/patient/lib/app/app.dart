@@ -2,6 +2,7 @@ import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
+import '../shared/still_works.dart';
 import 'screens.dart';
 import 'words.dart';
 
@@ -17,6 +18,7 @@ class PatientApp extends StatelessWidget {
     screens: allScreens,
     signIn: 'splash',
     first: first,
+    stillWorks: (_) => const StillWorks(),
     words: frameWords,
     delegates: AppWords.localizationsDelegates,
     locales: AppWords.supportedLocales,

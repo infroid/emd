@@ -221,7 +221,9 @@ void main() {
     final other = await openPhone(
       tester,
       PatientApp(key: UniqueKey(), first: '/medicines/new'),
-      change: (s) => s.failingCalls.add('getMedicalId'),
+      change: (s) => s
+        ..failingCalls.add('getMedicalId')
+        ..usedBefore = false,
     );
     await other.type(0, 'Amoxicillin');
     await other.press('Capsule');

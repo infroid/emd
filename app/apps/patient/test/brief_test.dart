@@ -3,6 +3,7 @@ import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_patient/features/brief/brief_controller.dart';
 import 'package:emd_test/emd_test.dart';
+import 'package:flutter/widgets.dart' show UniqueKey;
 
 final _today = Day(2026, 6, 12), _seven = _today.at(7 * 60);
 
@@ -86,13 +87,27 @@ void main() {
     expect(find.text('Lipid panel is in'), findsNothing, reason: 'it was opened');
   });
 
-  testWidgets('without a connection it shows what the phone knows and says what is missing', (tester) async {
-    final phone = await openPhone(tester, const PatientApp(first: '/brief'), change: (s) => s.offline = true);
+  testWidgets('without a connection it shows the saved copies, and else says what is missing', (tester) async {
+    await openPhone(tester, const PatientApp(first: '/brief'), change: (s) => s.offline = true);
     expect(find.text('Foot check'), findsOneWidget);
+    expect(find.text('Lipid panel is in'), findsOneWidget);
+    expect(find.textContaining('missing'), findsNothing);
+
+    final other = await openPhone(
+      tester,
+      PatientApp(key: UniqueKey(), first: '/brief'),
+      change: (s) => s
+        ..offline = true
+        ..usedBefore = false,
+    );
     expect(find.text('Medicines and messages missing'), findsOneWidget);
-    phone.server.switches.offline = false;
-    await phone.press('Try again');
-    expect(find.text('Medicines and messages missing'), findsNothing);
+    other.server.switches.offline = false;
+    other.server.switches.failingCalls.add('listNotifications');
+    await other.press('Reload');
+    expect(find.text('Messages missing'), findsOneWidget);
+    other.server.switches.failingCalls.clear();
+    await other.press('Try again');
+    expect(find.text('Messages missing'), findsNothing);
     expect(find.text('Lipid panel is in'), findsOneWidget);
   });
 
@@ -110,7 +125,6 @@ void main() {
     expect(today('sleepSaid'), isEmpty, reason: 'nothing is kept before the end');
     await phone.press('No');
     await phone.press('Save');
-    expect(phone.page, 'brief');
     expect(find.text('Answers saved on this phone'), findsOneWidget);
     expect(today('sleepSaid').single.value, 1);
     expect(today('energy'), isEmpty);

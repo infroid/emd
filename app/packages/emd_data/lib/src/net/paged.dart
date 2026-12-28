@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'api.dart';
+
 /// What has been loaded of a long list.
 @immutable
 class Paged<T> {
@@ -24,5 +26,14 @@ abstract class PagedNotifier<T> extends AsyncNotifier<Paged<T>> {
     if (now?.next == null) return;
     final page = await load(now!.next);
     state = AsyncData(Paged([...now.items, ...page.items], next: page.next));
+  }
+}
+
+/// A long list whose pages stay on the phone. Its [load] asks [keptApiProvider].
+abstract class KeptPages<T> extends PagedNotifier<T> {
+  @override
+  Future<Paged<T>> build() {
+    ref.watch(keptApiProvider);
+    return super.build();
   }
 }

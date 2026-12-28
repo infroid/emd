@@ -17,6 +17,7 @@ class PrivacySwitches extends ConsumerWidget {
     return AsyncView(
       ref.watch(settingsProvider),
       onRetry: () => ref.invalidate(settingsProvider),
+      part: true,
       builder: (context, settings) => EmdSlab(
         children: [
           if (ref.watch(isAdultProvider).value ?? true)

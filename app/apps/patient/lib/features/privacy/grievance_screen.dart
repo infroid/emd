@@ -51,6 +51,7 @@ class GrievanceScreen extends ConsumerWidget {
         AsyncView(
           officer,
           onRetry: () => ref.invalidate(grievanceOfficerProvider),
+          part: true,
           rows: 1,
           builder: (_, officer) => _Latest(officer),
         ),

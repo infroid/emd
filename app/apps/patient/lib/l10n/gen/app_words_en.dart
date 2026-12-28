@@ -34,9 +34,6 @@ class AppWordsEn extends AppWords {
   String get offlineBody => 'Connect to the internet and try again.';
 
   @override
-  String get offlineSaved => 'Offline, saved copy';
-
-  @override
   String get faultTitle => 'That did not work';
 
   @override
@@ -92,6 +89,34 @@ class AppWordsEn extends AppWords {
 
   @override
   String get sessionEnded => 'You are signed out. Sign in again.';
+
+  @override
+  String get noInternet => 'No internet';
+
+  @override
+  String noInternetSince(String at) {
+    return 'No internet, updated $at';
+  }
+
+  @override
+  String get mayBeOld => 'Some of this may be old';
+
+  @override
+  String mayBeOldSince(String at) {
+    return 'Some of this is from $at';
+  }
+
+  @override
+  String get refresh => 'Reload';
+
+  @override
+  String get needsInternet => 'This page needs the internet';
+
+  @override
+  String get needsInternetToo => 'This needs the internet';
+
+  @override
+  String get notLoaded => 'Not loaded';
 
   @override
   String get abhaTitle => 'ABHA';
@@ -1600,6 +1625,9 @@ class AppWordsEn extends AppWords {
   String briefToMeasure(int n) {
     return '$n to measure';
   }
+
+  @override
+  String get briefNoMessages => 'Messages missing';
 
   @override
   String get doctorsTitle => 'Find a doctor';
@@ -7346,6 +7374,18 @@ class AppWordsEn extends AppWords {
   String get profileClearEdgesWhy => 'For bright sun';
 
   @override
+  String get profileNoInternet => 'Without internet';
+
+  @override
+  String get profileCopies => 'Keep copies';
+
+  @override
+  String get profileCopiesOf => 'Medicines, visits, records, cards';
+
+  @override
+  String get profileCopiesOff => 'Off, for a shared phone';
+
+  @override
   String get records => 'Records';
 
   @override
@@ -11516,4 +11556,16 @@ class AppWordsEn extends AppWords {
   String dosesTakenOf(int taken, int all) {
     return '$taken of $all doses taken';
   }
+
+  @override
+  String get worksOffline => 'These still work';
+
+  @override
+  String get worksOfflineMedicines => 'Medicines';
+
+  @override
+  String get worksOfflineMedicalId => 'Medical ID';
+
+  @override
+  String get worksOfflineCall => 'Call 112';
 }

@@ -5,6 +5,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 ## Not real yet
 
 - The server is pretend. Readings, doses, reminders, stock and an unsent SOS are kept in memory and are gone after a restart.
+- The copies for when there is no internet are in memory too. The real ones have to be locked with the key of the phone, filled in the
+  background, and wiped when the person signs out.
 - No notification rings: medicine and measurement reminders, the morning brief, and red flags for the clinic.
 - Played by the pretend phone (`emd_core`, `PhoneTools`): sign-in with Google, Apple or a passkey, camera, files, microphone, location, calls, health data, video.
 - A clinic does not sign in yet, its id is fixed. The clinic's web pages are drawn in the app; the real ones are plain web pages.

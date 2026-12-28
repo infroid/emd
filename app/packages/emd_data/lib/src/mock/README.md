@@ -7,7 +7,7 @@ real server changes one value (`--dart-define=EMD_API=https://…`) and no scree
   `contract/fixtures/`, so a new operation works at once.
 - `handlers/<area>.dart` holds what an operation does beyond that: change the data, refuse, take time.
 - `mock_switches.dart` is what a tester can switch: slow, offline, failing, an answer that gets lost, a brand new
-  account.
+  account (also one that begins at a clinic), a phone that has no copies from before.
 
 ## Writing a handler
 

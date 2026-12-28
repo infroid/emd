@@ -233,5 +233,9 @@
   "newsCopy": "आपके डेटा की कॉपी तैयार है",
   "notifyBlocked": "यह फ़ोन हमारी सूचनाएँ रोकता है",
   "notifySettings": "सेटिंग",
-  "dosesTakenOf": "{all} में से {taken} खुराक ली"
+  "dosesTakenOf": "{all} में से {taken} खुराक ली",
+  "worksOffline": "ये अब भी चलते हैं",
+  "worksOfflineMedicines": "दवाएँ",
+  "worksOfflineMedicalId": "मेडिकल आईडी",
+  "worksOfflineCall": "112 पर कॉल करें"
 }

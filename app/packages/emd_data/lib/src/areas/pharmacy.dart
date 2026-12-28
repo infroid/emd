@@ -41,10 +41,10 @@ final deliveryAddressesProvider = FutureProvider.autoDispose<List<DeliveryAddres
 /// The live ones first. One that is not paid yet is not in here.
 final ordersProvider = AsyncNotifierProvider.autoDispose<OrdersNotifier, Paged<Order>>(OrdersNotifier.new);
 
-class OrdersNotifier extends PagedNotifier<Order> {
+class OrdersNotifier extends KeptPages<Order> {
   @override
   Future<Paged<Order>> load(String? cursor) async {
-    final page = await ask(() => ref.read(apiProvider).pharmacy.listOrders(cursor: cursor));
+    final page = await ask(() => ref.read(keptApiProvider).pharmacy.listOrders(cursor: cursor));
     return Paged(page.items, next: page.next);
   }
 }

@@ -34,9 +34,6 @@ class AppWordsHi extends AppWords {
   String get offlineBody => 'इंटरनेट से जुड़ें और फिर कोशिश करें।';
 
   @override
-  String get offlineSaved => 'ऑफ़लाइन, सहेजी हुई कॉपी';
-
-  @override
   String get faultTitle => 'यह नहीं हो पाया';
 
   @override
@@ -92,6 +89,34 @@ class AppWordsHi extends AppWords {
 
   @override
   String get sessionEnded => 'आप साइन आउट हैं। फिर से साइन इन करें।';
+
+  @override
+  String get noInternet => 'इंटरनेट नहीं है';
+
+  @override
+  String noInternetSince(String at) {
+    return 'इंटरनेट नहीं है, $at तक की जानकारी';
+  }
+
+  @override
+  String get mayBeOld => 'इसमें कुछ जानकारी पुरानी हो सकती है';
+
+  @override
+  String mayBeOldSince(String at) {
+    return 'इसमें कुछ जानकारी $at की है';
+  }
+
+  @override
+  String get refresh => 'फिर लोड करें';
+
+  @override
+  String get needsInternet => 'इस पेज के लिए इंटरनेट चाहिए';
+
+  @override
+  String get needsInternetToo => 'इसके लिए इंटरनेट चाहिए';
+
+  @override
+  String get notLoaded => 'लोड नहीं हुआ';
 
   @override
   String get abhaTitle => 'ABHA';
@@ -1575,6 +1600,9 @@ class AppWordsHi extends AppWords {
   String briefToMeasure(int n) {
     return '$n चीज़ें मापनी हैं';
   }
+
+  @override
+  String get briefNoMessages => 'संदेश नहीं खुले';
 
   @override
   String get doctorsTitle => 'डॉक्टर खोजें';
@@ -7266,6 +7294,18 @@ class AppWordsHi extends AppWords {
   String get profileClearEdgesWhy => 'तेज़ धूप के लिए';
 
   @override
+  String get profileNoInternet => 'बिना इंटरनेट के';
+
+  @override
+  String get profileCopies => 'कॉपी रखें';
+
+  @override
+  String get profileCopiesOf => 'दवाएँ, मुलाकातें, रिकॉर्ड, कार्ड';
+
+  @override
+  String get profileCopiesOff => 'बंद, साझा फ़ोन के लिए';
+
+  @override
   String get records => 'रिकॉर्ड';
 
   @override
@@ -11369,4 +11409,16 @@ class AppWordsHi extends AppWords {
   String dosesTakenOf(int taken, int all) {
     return '$all में से $taken खुराक ली';
   }
+
+  @override
+  String get worksOffline => 'ये अब भी चलते हैं';
+
+  @override
+  String get worksOfflineMedicines => 'दवाएँ';
+
+  @override
+  String get worksOfflineMedicalId => 'मेडिकल आईडी';
+
+  @override
+  String get worksOfflineCall => '112 पर कॉल करें';
 }

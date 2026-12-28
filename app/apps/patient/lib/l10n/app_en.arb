@@ -8,7 +8,6 @@
   "slow": "Slow connection",
   "offlineTitle": "You are offline",
   "offlineBody": "Connect to the internet and try again.",
-  "offlineSaved": "Offline, saved copy",
   "faultTitle": "That did not work",
   "faultBody": "The fault is on our side. Please try again.",
   "today": "Today",
@@ -28,6 +27,28 @@
   "month": "Month",
   "year": "Year",
   "sessionEnded": "You are signed out. Sign in again.",
+  "noInternet": "No internet",
+  "noInternetSince": "No internet, updated {at}",
+  "@noInternetSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "mayBeOld": "Some of this may be old",
+  "mayBeOldSince": "Some of this is from {at}",
+  "@mayBeOldSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "refresh": "Reload",
+  "needsInternet": "This page needs the internet",
+  "needsInternetToo": "This needs the internet",
+  "notLoaded": "Not loaded",
   "abhaTitle": "ABHA",
   "abhaCreateOrLink": "Create or link ABHA",
   "abhaNone": "No ABHA yet",
@@ -957,6 +978,7 @@
       }
     }
   },
+  "briefNoMessages": "Messages missing",
   "doctorsTitle": "Find a doctor",
   "doctorsYourVisits": "Your appointments",
   "doctorsSearch": "Doctor or condition",
@@ -5268,6 +5290,10 @@
   "profileLookDark": "Dark",
   "profileClearEdges": "Clear edges",
   "profileClearEdgesWhy": "For bright sun",
+  "profileNoInternet": "Without internet",
+  "profileCopies": "Keep copies",
+  "profileCopiesOf": "Medicines, visits, records, cards",
+  "profileCopiesOff": "Off, for a shared phone",
   "records": "Records",
   "recordsAdd": "Add a record",
   "recordsLoading": "Opening your records…",
@@ -8319,5 +8345,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "worksOffline": "These still work",
+  "worksOfflineMedicines": "Medicines",
+  "worksOfflineMedicalId": "Medical ID",
+  "worksOfflineCall": "Call 112"
 }

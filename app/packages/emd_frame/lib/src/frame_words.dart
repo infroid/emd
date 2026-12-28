@@ -17,9 +17,14 @@ class FrameWords {
     required this.tryAgain,
     required this.offlineTitle,
     required this.offlineBody,
-    required this.offlineSaved,
+    required this.noInternet,
+    required this.mayBeOld,
+    required this.refresh,
+    required this.needsInternet,
+    required this.needsInternetToo,
     required this.faultTitle,
     required this.faultBody,
+    required this.notLoaded,
     required this.today,
     required this.tomorrow,
     required this.yesterday,
@@ -34,14 +39,18 @@ class FrameWords {
   });
   final String back, close, loading, slow, cancel, tryAgain;
 
-  /// Nothing to show without a connection, and what to do.
+  /// Something could not be done without a connection, and what to do.
   final String offlineTitle, offlineBody;
 
-  /// The line above saved data: "Offline. Showing the saved copy".
-  final String offlineSaved;
+  /// The line on every page while there is no connection. [mayBeOld]: there is one again, but the page still shows saved copies.
+  final String Function(String? lastAnswer) noInternet, mayBeOld;
+  final String refresh;
 
-  /// A fault on our side.
-  final String faultTitle, faultBody;
+  /// A page of which the phone has no copy, and a second part of such a page.
+  final String needsInternet, needsInternetToo;
+
+  /// A fault on our side, and a second part of the page that has it.
+  final String faultTitle, faultBody, notLoaded;
 
   /// The three days around now.
   final String today, tomorrow, yesterday;

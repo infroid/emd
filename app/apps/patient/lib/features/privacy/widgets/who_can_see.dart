@@ -17,6 +17,7 @@ class WhoCanSee extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => AsyncView(
     ref.watch(viewersProvider),
     onRetry: () => loadViewersAgain(ref),
+    part: true,
     rows: 2,
     builder: (context, viewers) {
       final w = context.words, consents = viewers.any((v) => v.kind == ViewerKind.consent);

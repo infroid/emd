@@ -10,19 +10,19 @@ import 'record_shares.dart';
 /// The coming visits, the soonest first, or the past ones, the newest first.
 final visitsProvider = AsyncNotifierProvider.family<VisitsNotifier, Paged<Visit>, VisitWhen>(VisitsNotifier.new);
 
-class VisitsNotifier extends PagedNotifier<Visit> {
+class VisitsNotifier extends KeptPages<Visit> {
   VisitsNotifier(this._when);
   final VisitWhen _when;
 
   @override
   Future<Paged<Visit>> load(String? cursor) async {
-    final page = await ask(() => ref.read(apiProvider).doctors.listVisits(when2: _when, cursor: cursor));
+    final page = await ask(() => ref.read(keptApiProvider).doctors.listVisits(when2: _when, cursor: cursor));
     return Paged(page.items, next: page.next);
   }
 }
 
 final visitProvider = FutureProvider.autoDispose.family<Visit, String>(
-  (ref, id) => ask(() => ref.watch(apiProvider).doctors.getVisit(visitId: id)),
+  (ref, id) => ask(() => ref.watch(keptApiProvider).doctors.getVisit(visitId: id)),
 );
 
 /// A held time and its payment. It loads again by itself while the payment waits. With a `visitId` the visit is booked,

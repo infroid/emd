@@ -1,7 +1,6 @@
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_test/emd_test.dart';
-import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('a new account is asked for one thing: a medicine, typed in or from a photo', (tester) async {

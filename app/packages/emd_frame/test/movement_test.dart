@@ -5,6 +5,8 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+String _since(String? at) => 'No internet since $at';
+
 const _words = FrameWords(
   back: 'Back',
   close: 'Close',
@@ -14,9 +16,14 @@ const _words = FrameWords(
   tryAgain: 'Try again',
   offlineTitle: 'You are offline',
   offlineBody: 'Connect and try again.',
-  offlineSaved: 'Offline, saved copy',
+  noInternet: _since,
+  mayBeOld: _since,
+  refresh: 'Reload',
+  needsInternet: 'This page needs the internet',
+  needsInternetToo: 'Needs the internet too',
   faultTitle: 'That did not work',
   faultBody: 'Please try again.',
+  notLoaded: 'Not loaded',
   today: 'Today',
   tomorrow: 'Tomorrow',
   yesterday: 'Yesterday',
@@ -36,6 +43,7 @@ final _screens = [
   EmdScreen('thing', '/things/:id', (p) => _Page('thing ${p.id} ${p['from'] ?? ''}'), sample: const {'id': 'a'}),
   EmdScreen('sheet', '/sheet', (_) => const _WithSheet()),
   EmdScreen('medicines', '/medicines', (_) => const _Medicines()),
+  EmdScreen('two', '/two', (_) => const _TwoParts()),
   EmdScreen('either', '/either', (_) => const _InEither()),
   EmdScreen('welcome', '/welcome', (_) => const _Page('welcome'), open: true),
 ];
@@ -124,6 +132,28 @@ class _Medicines extends ConsumerWidget {
   );
 }
 
+/// Two parts that load by themselves.
+class _TwoParts extends ConsumerWidget {
+  const _TwoParts();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => EmdPage(
+    head: const EmdHead('Two', leading: BackKey()),
+    children: [
+      AsyncView(
+        ref.watch(consentsProvider),
+        onRetry: () => ref.invalidate(consentsProvider),
+        builder: (_, _) => const Words('consents'),
+      ),
+      AsyncView(
+        ref.watch(consentRequestsProvider),
+        onRetry: () => ref.invalidate(consentRequestsProvider),
+        builder: (_, _) => const Words('requests'),
+      ),
+    ],
+  );
+}
+
 void main() {
   setUpAll(loadLetters);
 
@@ -200,17 +230,41 @@ void main() {
   });
 
   testWidgets('loading says when it is offline, and a retry brings the data', (tester) async {
-    final phone = await openPhone(tester, _app('/medicines'), change: (s) => s.offline = true);
-    expect(find.text('You are offline'), findsOneWidget);
+    final phone = await openPhone(
+      tester,
+      _app('/medicines'),
+      change: (s) => s
+        ..offline = true
+        ..usedBefore = false,
+    );
+    expect(find.text('No internet since null'), findsOneWidget);
+    expect(find.text('This page needs the internet'), findsOneWidget);
+    expect(find.text('Reload'), findsNothing, reason: 'one button on a page');
     phone.server.switches.offline = false;
     await phone.press('Try again');
+    expect(find.textContaining('No internet'), findsNothing);
     expect(find.textContaining('medicines'), findsOneWidget);
     // data that is there stays while the next load fails
     phone.server.switches.offline = true;
     phone.memory.invalidate(medicinesProvider);
     await phone.wait();
-    expect(find.text('Offline, saved copy'), findsOneWidget);
+    expect(find.text('No internet since 1:05 PM'), findsOneWidget);
     expect(find.textContaining(' medicines'), findsOneWidget);
+  });
+
+  testWidgets('a page says once that it could not load, and one press tries all of it again', (tester) async {
+    final phone = await openPhone(tester, _app('/two'), change: (s) => s.failing = true);
+    expect(find.text('That did not work'), findsOneWidget);
+    expect(find.text('Not loaded'), findsOneWidget);
+    phone.server.switches
+      ..failing = false
+      ..offline = true;
+    await phone.press('Try again');
+    expect(find.text('This page needs the internet'), findsOneWidget);
+    expect(find.text('Needs the internet too'), findsOneWidget);
+    phone.server.switches.offline = false;
+    await phone.press('Try again');
+    expect((find.text('consents').evaluate().length, find.text('requests').evaluate().length), (1, 1));
   });
 
   testWidgets('when a session ends nothing of the last person is left', (tester) async {

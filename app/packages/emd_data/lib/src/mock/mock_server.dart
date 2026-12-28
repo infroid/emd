@@ -96,6 +96,20 @@ class MockServer {
     }
   }
 
+  /// What a phone that was used before today has kept of an answer. Null for what it never had.
+  Future<String?> copyFromBefore(Uri question) async {
+    await load();
+    if (!switches.usedBefore) return null;
+    final (route, path) = _find('GET', question.path);
+    try {
+      return jsonEncode(
+        _reply(MockCall(this, route.id, path: path, query: question.queryParametersAll, body: const {})),
+      );
+    } on No {
+      return null;
+    }
+  }
+
   (int, String) _send(String id, int status, String text) =>
       switches.lostAnswers.contains(id) ? throw const MockLost() : (status, text);
 

@@ -9,7 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import 'widgets/backup_sheet.dart';
 
-/// What lives and works on this phone alone, and the one thing that would leave it: a backup, off until the person says yes.
+/// What lives and works on this phone alone, the copies for when there is no internet, and the one thing that would leave the phone: a
+/// backup, off until the person says yes.
 class OnPhoneScreen extends ConsumerWidget {
   const OnPhoneScreen({super.key});
 
@@ -38,7 +39,7 @@ class OnPhoneScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, skills = ref.watch(phoneSkillsProvider);
-    final backup = ref.watch(phoneSettingsProvider.select((s) => s.backup));
+    final PhoneSettings(:backup, :keepsCopies) = ref.watch(phoneSettingsProvider);
     return EmdPage(
       head: EmdHead(w.profileThisPhone, leading: const BackKey()),
       children: [
@@ -49,6 +50,21 @@ class OnPhoneScreen extends ConsumerWidget {
             for (final MapEntry(key: skill, value: state) in skills.entries)
               // what this phone can not do has no place on a list of what it does
               if (state != SkillState.needsNewerPhone) _skill(context, ref, skill, state),
+          ],
+        ),
+        EmdSection(w.profileNoInternet),
+        EmdSlab(
+          children: [
+            EmdRow(
+              w.profileCopies,
+              obj: Obj.pdf,
+              sub: keepsCopies ? w.profileCopiesOf : w.profileCopiesOff,
+              end: EmdSwitch(
+                label: w.profileCopies,
+                on: keepsCopies,
+                onChanged: ref.read(phoneSettingsProvider.notifier).setKeepsCopies,
+              ),
+            ),
           ],
         ),
         EmdSection(w.profileIfYes),

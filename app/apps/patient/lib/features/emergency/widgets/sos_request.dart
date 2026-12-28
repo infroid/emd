@@ -71,6 +71,7 @@ class _SosRequestState extends ConsumerState<SosRequest> {
       canPop: false,
       onPopInvokedWithResult: (popped, _) => popped ? null : unawaited(_leave()),
       child: EmdPage(
+        notice: false,
         head: EmdHead(
           w.emergencyYours,
           sub: usesMock ? w.emergencyDemo : null,

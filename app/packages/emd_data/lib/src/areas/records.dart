@@ -15,7 +15,7 @@ import 'rights.dart';
 
 /// The groups with their counts, the newest result, and when ABHA was last asked.
 final recordOverviewProvider = FutureProvider<RecordOverview>(
-  (ref) => ask(() => ref.watch(apiProvider).records.getRecordOverview()),
+  (ref) => ask(() => ref.watch(keptApiProvider).records.getRecordOverview()),
 );
 
 /// Which records, in which order. Without a category it is all of them.
@@ -25,20 +25,20 @@ final recordsProvider = AsyncNotifierProvider.autoDispose.family<RecordsNotifier
   RecordsNotifier.new,
 );
 
-class RecordsNotifier extends PagedNotifier<HealthRecord> {
+class RecordsNotifier extends KeptPages<HealthRecord> {
   RecordsNotifier(this._query);
   final RecordsQuery _query;
 
   @override
   Future<Paged<HealthRecord>> load(String? cursor) async {
-    final api = ref.read(apiProvider).records;
+    final api = ref.read(keptApiProvider).records;
     final page = await ask(() => api.listRecords(category: _query.category, sort: _query.sort, cursor: cursor));
     return Paged(page.items, next: page.next);
   }
 }
 
 final recordProvider = FutureProvider.autoDispose.family<HealthRecord, String>(
-  (ref, id) => ask(() => ref.watch(apiProvider).records.getRecord(recordId: id)),
+  (ref, id) => ask(() => ref.watch(keptApiProvider).records.getRecord(recordId: id)),
 );
 
 /// A paper that is being added. It loads again by itself while it is read.

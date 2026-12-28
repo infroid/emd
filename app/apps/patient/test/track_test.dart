@@ -85,7 +85,9 @@ void main() {
       tester,
       const PatientApp(first: '/health'),
       size: const Size(390, 2400),
-      change: (s) => s.failingCalls.add('listMedicines'),
+      change: (s) => s
+        ..failingCalls.add('listMedicines')
+        ..usedBefore = false,
     );
     expect(find.text('Not checked'), findsOneWidget);
   });

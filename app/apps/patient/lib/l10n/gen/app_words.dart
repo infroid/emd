@@ -137,12 +137,6 @@ abstract class AppWords {
   /// **'Connect to the internet and try again.'**
   String get offlineBody;
 
-  /// No description provided for @offlineSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline, saved copy'**
-  String get offlineSaved;
-
   /// No description provided for @faultTitle.
   ///
   /// In en, this message translates to:
@@ -256,6 +250,54 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You are signed out. Sign in again.'**
   String get sessionEnded;
+
+  /// No description provided for @noInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet'**
+  String get noInternet;
+
+  /// No description provided for @noInternetSince.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet, updated {at}'**
+  String noInternetSince(String at);
+
+  /// No description provided for @mayBeOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of this may be old'**
+  String get mayBeOld;
+
+  /// No description provided for @mayBeOldSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of this is from {at}'**
+  String mayBeOldSince(String at);
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get refresh;
+
+  /// No description provided for @needsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'This page needs the internet'**
+  String get needsInternet;
+
+  /// No description provided for @needsInternetToo.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs the internet'**
+  String get needsInternetToo;
+
+  /// No description provided for @notLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not loaded'**
+  String get notLoaded;
 
   /// No description provided for @abhaTitle.
   ///
@@ -2560,6 +2602,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n} to measure'**
   String briefToMeasure(int n);
+
+  /// No description provided for @briefNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages missing'**
+  String get briefNoMessages;
 
   /// No description provided for @doctorsTitle.
   ///
@@ -10859,6 +10907,30 @@ abstract class AppWords {
   /// **'For bright sun'**
   String get profileClearEdgesWhy;
 
+  /// No description provided for @profileNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Without internet'**
+  String get profileNoInternet;
+
+  /// No description provided for @profileCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep copies'**
+  String get profileCopies;
+
+  /// No description provided for @profileCopiesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines, visits, records, cards'**
+  String get profileCopiesOf;
+
+  /// No description provided for @profileCopiesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off, for a shared phone'**
+  String get profileCopiesOff;
+
   /// No description provided for @records.
   ///
   /// In en, this message translates to:
@@ -16594,6 +16666,30 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{taken} of {all} doses taken'**
   String dosesTakenOf(int taken, int all);
+
+  /// No description provided for @worksOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'These still work'**
+  String get worksOffline;
+
+  /// No description provided for @worksOfflineMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get worksOfflineMedicines;
+
+  /// No description provided for @worksOfflineMedicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical ID'**
+  String get worksOfflineMedicalId;
+
+  /// No description provided for @worksOfflineCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 112'**
+  String get worksOfflineCall;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {
