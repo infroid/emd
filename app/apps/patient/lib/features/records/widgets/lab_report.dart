@@ -5,37 +5,44 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/record_words.dart';
-import 'lab_line.dart';
+import 'lab_value.dart';
 
-/// The values of a lab report, those that need a look first. What they mean is for a doctor to say.
+/// The values of a lab report: the one that needs a look most on the large dial, the others small. What they mean is for a doctor to say.
 class LabReportView extends StatelessWidget {
   const LabReportView(this.record, {super.key});
   final HealthRecord record;
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, report = record.labReport!, lab = LabSummary(report.values);
-    final rest = report.values.where((v) => !lab.toLookAt.contains(v)), own = record.source == RecordSource.addedByYou;
+    final w = context.words,
+        report = record.labReport!,
+        lab = LabSummary(report.values),
+        top = lab.toLookAt.firstOrNull;
+    final rest = [...lab.toLookAt.skip(1), ...report.values.where((v) => !lab.toLookAt.contains(v))];
+    final more = lab.toLookAt.where((v) => v.entry == LabValueEntry.notChecked).length;
+    final shown = top == null ? report.values : rest;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Words.title(_title(context, lab)),
-        const Gap.s(),
-        if (lab.toLookAt.isNotEmpty) Words(w.recordsAskDoctor, tone: Tone.muted),
-        if (own) Words(w.recordsOwn, tone: Tone.muted),
-        const Gap.slab(),
-        EmdSlab(children: [for (final v in lab.toLookAt.followedBy(rest)) LabLine(v)]),
+        Words.title(_title(context, lab), center: true),
+        if (more > 0 && more < lab.toLookAt.length) Words(w.recordsMoreToCompare(more), tone: Tone.muted, center: true),
+        const Gap(),
+        if (top != null) ...[_Top(top), const Gap.slab()],
+        if (shown.isNotEmpty) EmdRings([for (final v in shown) context.labRing(v)], columns: shown.length > 3 ? 2 : 3),
+        if (record.source == RecordSource.addedByYou) ...[const Gap(), Words.small(w.recordsOwn, center: true)],
         ..._paper(context, report),
         _details(context, report),
       ],
     );
   }
 
+  /// A value that nobody compared with the paper yet is no question for a doctor.
   String _title(BuildContext context, LabSummary lab) {
-    final w = context.words, n = lab.toLookAt.length;
-    if (n == 0) return w.recordsInRange;
+    final w = context.words, asks = lab.toLookAt.where((v) => v.entry != LabValueEntry.notChecked).length;
+    if (lab.toLookAt.isEmpty) return w.recordsInRange;
+    if (asks == 0) return w.recordsCompare;
     if (lab.state == LabState.waiting) return context.remarkOnLab(lab)!.words;
-    return n == 1 && lab.all == 1 ? w.recordsThisOne : w.recordsNeedOf(n, '${lab.all}');
+    return lab.all == 1 ? w.recordsAskDoctor : w.recordsResults(asks, '${lab.all}');
   }
 
   List<Widget> _paper(BuildContext context, LabReport report) {
@@ -67,6 +74,43 @@ class LabReportView extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: EmdSpace.gap),
       child: EmdMore(w.recordsDetails, children: [EmdFactLines(lines)]),
+    );
+  }
+}
+
+/// The value to look at first, with the lab's word for it and the lab's range.
+class _Top extends StatelessWidget {
+  const _Top(this.value);
+  final LabValue value;
+
+  @override
+  Widget build(BuildContext context) {
+    final v = value, range = context.labRange(v), gauge = labGauge(v), remark = context.labRemark(v);
+    final disc = [
+      DiscSmall(v.name),
+      DiscNumber(v.value ?? context.words.recordsBlank),
+      if (v.unit case final unit? when v.value != null) DiscSmall(unit),
+    ];
+    final tone = context.labTone(v), label = context.sayLab(v);
+    return Column(
+      children: [
+        gauge == null
+            ? EmdDial.share(0, size: 220, tone: tone, label: label, children: disc)
+            : EmdDial.gauge(
+                gauge.value,
+                min: gauge.min,
+                max: gauge.max,
+                lo: gauge.lo,
+                hi: gauge.hi,
+                size: 220,
+                tone: tone,
+                label: label,
+                children: disc,
+              ),
+        const Gap.s(),
+        if (remark != null) Words(remark, tone: flagTone(v.flag) == Tone.bad ? Tone.bad : Tone.warn, strong: true),
+        if (range != null) Words(context.words.recordsLabRange(range), tone: Tone.muted),
+      ],
     );
   }
 }

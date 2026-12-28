@@ -25,11 +25,7 @@ void main() {
   });
 
   testWidgets('a safety notice shows only for a medicine that is taken', (tester) async {
-    final phone = await openPhone(
-      tester,
-      const PatientApp(first: '/research'),
-      change: (_) {},
-    );
+    final phone = await openPhone(tester, const PatientApp(first: '/research'), change: (_) {});
     expect(find.text('None for your medicines'), findsOneWidget);
     phone.server.list('listMedicines').first['ingredient'] = 'Sampletinib 5 mg';
     phone.memory.invalidate(medicinesProvider);

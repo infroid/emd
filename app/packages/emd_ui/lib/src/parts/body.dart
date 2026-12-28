@@ -5,7 +5,6 @@ import '../material/pressable.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
-import '../tokens/fill.dart';
 import '../tokens/motion.dart';
 import 'body_shape.dart';
 
@@ -22,7 +21,7 @@ class BodySpot {
   /// Something to keep an eye on: amber.
   final bool watch;
 
-  /// The chosen one: violet.
+  /// The chosen one: a violet line round it, so that it keeps its own colour.
   final bool on;
 }
 
@@ -159,17 +158,16 @@ class _Inlay extends CustomPainter {
       ..save()
       ..translate(-shape.hit.left, -shape.hit.top);
     if (shape == BodyShape.heart) canvas.drawPath(path, _line(c.bg, 6));
-    if (on < 1) {
-      canvas
-        ..saveLayer(area, Paint())
-        ..drawPath(path, form(Paint()..color = watch ? c.amber : Color.lerp(c.bg, c.faint, .5)!));
-      _shadeInside(canvas, area, path, form(Paint()), const Offset(2.5, 2.5), 2.5, c.shade);
-      canvas.restore();
-    }
     if (on > 0) {
-      final violet = form(EmdFill.slope(135, [c.actionHi, c.actionLo]).paint(path.getBounds()));
-      canvas.drawPath(path, violet..color = EmdColors.on.withValues(alpha: on.clamp(0, 1)));
+      final ring = c.action.withValues(alpha: on.clamp(0, 1));
+      canvas.drawPath(path, _line(ring, (line ?? 0) + 7));
+      canvas.drawPath(path, _line(c.bg, (line ?? 0) + 3));
     }
+    canvas
+      ..saveLayer(area, Paint())
+      ..drawPath(path, form(Paint()..color = watch ? c.amber : Color.lerp(c.bg, c.faint, .5)!));
+    _shadeInside(canvas, area, path, form(Paint()), const Offset(2.5, 2.5), 2.5, c.shade);
+    canvas.restore();
     canvas.restore();
   }
 

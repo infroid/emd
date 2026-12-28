@@ -40,14 +40,12 @@
       }
     }
   },
-  "privacyWhoSaw": "Who saw your records",
+  "privacyWhoSaw": "Who looked",
   "privacyRights": "Your data rights",
   "privacyComplain": "Make a complaint",
   "privacyNotNow": "Not now",
   "privacyTitle": "Privacy",
   "privacyCanSee": "Can see your records",
-  "privacyAll": "All",
-  "privacySayAll": "All who can see your records",
   "privacySayViewer": "{name} can see some of your records, {left}",
   "@privacySayViewer": {
     "placeholders": {
@@ -68,7 +66,7 @@
   "privacyStopAll": "Stop all sharing",
   "privacyStopAllAsk": "Stop all sharing?",
   "privacyStopAllStays": "Emergency access stays as you set it.",
-  "privacyStopAllEnds": "Every share, consent and assistant ends now",
+  "privacyStopAllEnds": "Every share, consent and AI access ends now",
   "privacyStopAllSeen": "What was seen or saved stays",
   "privacyStopAllNext": "Next visits may ask again",
   "privacyStopAllDo": "Stop all",
@@ -131,7 +129,7 @@
     }
   },
   "privacyDetails": "Details",
-  "privacyServers": "Scan, sync, share and export run on our servers, for that task only.",
+  "privacyServers": "This phone reads your reports. Sharing, export and a backup use our servers.",
   "privacyResearchAsk": "Join anonymous research?",
   "privacyResearchSub": "Only trends, with your identity removed.",
   "privacyResearchNames": "No name, contacts or documents",
@@ -419,7 +417,7 @@
   "privacySaySee": "See your data: what we hold and who receives it",
   "privacyDownload": "Download",
   "privacyDownloadIn": "In 2 days",
-  "privacySayDownload": "Download my data, in 2 days, as PDF and FHIR R4",
+  "privacySayDownload": "Download your data, in 2 days, as PDF and FHIR R4",
   "privacyCorrect": "Correct",
   "privacyCorrectWhat": "Your details",
   "privacyWithdraw": "Withdraw",
@@ -436,7 +434,7 @@
   },
   "privacyErase": "Erase",
   "privacyEraseWhat": "For good",
-  "privacySayErase": "Erase my data, for good. Closes your account",
+  "privacySayErase": "Erase your data, for good. Closes your account",
   "privacyNotice": "Privacy notice",
   "privacyAnswerIn": "Answer within {n} days",
   "@privacyAnswerIn": {
@@ -701,7 +699,6 @@
   "privacyAiOnlyReads": "Only reads",
   "privacyAiEndsItself": "Ends by itself",
   "privacyAiSevenDays": "Ends after 7 days",
-  "privacyAiListed": "Every read listed",
   "privacyAiLastRead": "Read {when}",
   "@privacyAiLastRead": {
     "placeholders": {
@@ -737,5 +734,16 @@
   "privacyAiAdultsWhy": "Under 18, no assistant can be connected.",
   "privacyAiBorn": "Add your date of birth first",
   "privacyAiBornWhy": "Assistants are only for adults.",
-  "privacyAiBornAdd": "Your details"
+  "privacyAiBornAdd": "Your details",
+  "privacyManage": "Manage",
+  "privacySayManage": "Manage who can see your records",
+  "privacyAiEvery": "Every read",
+  "privacyAiReadToday": "Read today, {time}",
+  "@privacyAiReadToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -60,11 +60,20 @@ class _Part extends ConsumerWidget {
         if (p.toAsk.isNotEmpty || !p.watched)
           Words(p.toAsk.isEmpty ? w.recordsNothingFound : context.askAbout(p), tone: Tone.muted, center: true),
         const Gap.slab(),
-        EmdRings([
-          for (final v in p.values) _value(context, v),
-          for (final m in readings)
-            context.measureRing(m, onPressed: () => context.open('measure', {'id': m.measure.id})),
-        ]),
+        if (readings.isNotEmpty) ...[
+          EmdRings([
+            for (final m in readings)
+              context.measureRing(m, onPressed: () => context.open('measure', {'id': m.measure.id})),
+          ]),
+          const Gap(),
+        ],
+        // the paper gives no range for these, so they are plain facts and no rings
+        for (var i = 0; i < p.values.length; i += 3) ...[
+          EmdFacts([
+            for (final v in p.values.skip(i).take(3)) (v.value, [v.name, ?v.unit].join(', ')),
+          ]),
+          const Gap(),
+        ],
         if (p.records.isNotEmpty) ...[
           EmdSection(
             w.recordsBehind,
@@ -76,24 +85,6 @@ class _Part extends ConsumerWidget {
         const Gap(),
         Words.small(w.recordsScoreNote, center: true),
       ],
-    );
-  }
-
-  /// A number on the disc. A word that is too long for it goes under the part's own picture.
-  RingItem _value(BuildContext context, BodyPartValue v) {
-    final w = context.words,
-        unit = v.unit,
-        look = v.needsLook,
-        long = v.value.length > 6,
-        wide = (unit ?? '').length > 6;
-    return RingItem(
-      v.name,
-      number: long ? null : v.value,
-      obj: long ? bodyPartObj(part.id) : null,
-      unit: wide ? null : unit,
-      sub: long ? v.value : (look ? w.recordsLookAt : (wide ? unit : null)),
-      tone: look ? RingPart.watch : RingPart.done,
-      say: [v.name, '${v.value} ${unit ?? ''}'.trim(), if (look) w.recordsLookAt].join(', '),
     );
   }
 }

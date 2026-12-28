@@ -12,14 +12,7 @@
   },
   "remindersBrief": "Morning brief",
   "remindersWeek": "Your week",
-  "remindersMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
-  "@remindersMedicines": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
+  "remindersMedicines": "Medicines",
   "remindersOwn": "Reminder",
   "remindersSay": "{name}, {time}, reminder",
   "@remindersSay": {
@@ -57,5 +50,13 @@
   "remindersOffline": "Works without internet",
   "remindersTestSoon": "A test rings in 10 seconds",
   "remindersTestRings": "Test: your reminders ring",
-  "remindersOff": "Off"
+  "remindersOff": "Off",
+  "remindersTimes": "{n, plural, =1{Once a day} other{{n} times a day}}",
+  "@remindersTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

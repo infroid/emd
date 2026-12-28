@@ -191,5 +191,6 @@
   "medicinesListChanged": "आपकी जानकारी बदल गई है। फिर से देखें",
   "medicinesPartnerAway": "{who} से संपर्क नहीं हुआ। कुछ साझा नहीं हुआ",
   "medicinesNothingToShare": "अभी साझा करने को कुछ नहीं",
-  "medicinesNothingToShareDo": "पहले दवा जोड़ें। फिर खाने की योजना उससे मिल सकती है।"
+  "medicinesNothingToShareDo": "पहले दवा जोड़ें। फिर खाने की योजना उससे मिल सकती है।",
+  "medicinesOnWay": "रास्ते में"
 }

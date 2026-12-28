@@ -48,7 +48,7 @@ void main() {
     await phone.press('See the record');
     expect(phone.page, 'labDetail');
     expect(find.text('Not checked'), findsWidgets);
-    expect(find.text('2 of 4 need a look'), findsOneWidget);
+    expect(find.text('1 more to compare with the paper'), findsOneWidget);
   });
 
   testWidgets('a value the person corrects is saved as typed, and says so', (tester) async {
@@ -120,10 +120,11 @@ void main() {
 
   testWidgets('a lab report opens as the lab page by either name, the value to look at first', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/records/papers/lipid'));
-    expect(find.text('1 of 4 needs a look'), findsOneWidget);
+    expect(find.text('1 of 4 results needs a look'), findsOneWidget);
     double top(String name) => tester.getTopLeft(find.text(name)).dy;
     expect(top('Triglycerides'), lessThan(top('LDL Cholesterol')));
     expect(find.text('Borderline'), findsOneWidget);
+    expect(find.text('Lab range: up to 150'), findsOneWidget);
     expect(phone.page, 'recordDetail');
   });
 

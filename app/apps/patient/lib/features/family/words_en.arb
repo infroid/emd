@@ -2,7 +2,7 @@
   "familyTitle": "Family and sharing",
   "familySharedWithYou": "Shared with you",
   "familyNomineeFor": "You are nominee for",
-  "familyNomineeCan": "As nominee, you can let a verified hospital read their records in an emergency. You never see them.",
+  "familyNomineeCan": "As nominee, you let a verified hospital read their records in an emergency. You never see them.",
   "familyNobody": "Nothing shared with you",
   "familyNobodyWhy": "Records from your family show here once they share them.",
   "familyLookUntil": "View only, until {day}",
@@ -269,6 +269,17 @@
     "placeholders": {
       "n": {
         "type": "int"
+      }
+    }
+  },
+  "familyConsentLeft": "Consent, {number} {unit} left",
+  "@familyConsentLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
       }
     }
   }

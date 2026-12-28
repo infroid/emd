@@ -1524,7 +1524,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get briefChange => 'मेरे जवाब बदलें';
+  String get briefChange => 'अपने जवाब बदलें';
 
   @override
   String get briefAskTitle => 'छोटे सवाल';
@@ -3149,7 +3149,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String get familyNomineeCan =>
-      'नॉमिनी के तौर पर आप आपातकाल में जाँचे हुए अस्पताल को इनके रिकॉर्ड पढ़ने दे सकते हैं। आप उन्हें कभी नहीं देखते।';
+      'नॉमिनी के तौर पर आप आपातकाल में जाँचे हुए अस्पताल को इनके रिकॉर्ड पढ़ने देते हैं। आप उन्हें कभी नहीं देखते।';
 
   @override
   String get familyNobody => 'आपसे कुछ साझा नहीं';
@@ -3423,6 +3423,11 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String familyConsentLeft(String number, String unit) {
+    return 'सहमति, $number $unit बाकी';
+  }
+
+  @override
   String get helpTitle => 'मदद';
 
   @override
@@ -3549,7 +3554,7 @@ class AppWordsHi extends AppWords {
       'visit': 'मुलाकात',
       'payment': 'भुगतान',
       'order': 'दवा का ऑर्डर',
-      'recordAccess': 'किसी ने मेरे रिकॉर्ड देखे',
+      'recordAccess': 'किसी ने आपके रिकॉर्ड देखे',
       'consentRequest': 'सहमति का अनुरोध',
       'other': 'कुछ और',
     });
@@ -3921,7 +3926,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get insuranceShowCard => 'मेरा कार्ड दिखाएँ';
+  String get insuranceShowCard => 'अपना कार्ड दिखाएँ';
 
   @override
   String get insuranceMember => 'सदस्य नंबर';
@@ -4934,6 +4939,9 @@ class AppWordsHi extends AppWords {
   String get medicinesNothingToShareDo => 'पहले दवा जोड़ें। फिर खाने की योजना उससे मिल सकती है।';
 
   @override
+  String get medicinesOnWay => 'रास्ते में';
+
+  @override
   String get pharmacyTitle => 'दवा की दुकान';
 
   @override
@@ -5019,7 +5027,7 @@ class AppWordsHi extends AppWords {
   String get pharmacyFromHere => 'आप जहाँ हैं वहाँ से दूरी';
 
   @override
-  String get pharmacyUseHere => 'मेरी जगह से देखें';
+  String get pharmacyUseHere => 'अपनी जगह से देखें';
 
   @override
   String get pharmacyLocationOff => 'इस ऐप के लिए लोकेशन बंद है';
@@ -5730,7 +5738,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get privacyWhoSaw => 'आपके रिकॉर्ड किसने देखे';
+  String get privacyWhoSaw => 'किसने देखा';
 
   @override
   String get privacyRights => 'आपके डेटा अधिकार';
@@ -5746,12 +5754,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get privacyCanSee => 'आपके रिकॉर्ड देख सकते हैं';
-
-  @override
-  String get privacyAll => 'सभी';
-
-  @override
-  String get privacySayAll => 'वे सभी जो आपके रिकॉर्ड देख सकते हैं';
 
   @override
   String privacySayViewer(String name, String left) {
@@ -5786,7 +5788,7 @@ class AppWordsHi extends AppWords {
   String get privacyStopAllStays => 'आपातकालीन पहुँच वैसी ही रहेगी, जैसी आपने रखी है।';
 
   @override
-  String get privacyStopAllEnds => 'हर साझेदारी, सहमति और असिस्टेंट अभी खत्म';
+  String get privacyStopAllEnds => 'हर साझेदारी, सहमति और AI की पहुँच अभी खत्म';
 
   @override
   String get privacyStopAllSeen => 'जो देखा या सेव हुआ, वह रहेगा';
@@ -5865,7 +5867,7 @@ class AppWordsHi extends AppWords {
   String get privacyDetails => 'विवरण';
 
   @override
-  String get privacyServers => 'स्कैन, सिंक, साझा और एक्सपोर्ट हमारे सर्वर पर चलते हैं, सिर्फ़ उसी काम के लिए।';
+  String get privacyServers => 'रिपोर्ट यही फ़ोन पढ़ता है। साझा करना, एक्सपोर्ट और बैकअप हमारे सर्वर से होते हैं।';
 
   @override
   String get privacyResearchAsk => 'बिना नाम की रिसर्च में शामिल हों?';
@@ -6366,7 +6368,7 @@ class AppWordsHi extends AppWords {
   String get privacyDownloadIn => '2 दिन में';
 
   @override
-  String get privacySayDownload => 'मेरा डेटा डाउनलोड करें, 2 दिन में, PDF और FHIR R4';
+  String get privacySayDownload => 'अपना डेटा डाउनलोड करें, 2 दिन में, PDF और FHIR R4';
 
   @override
   String get privacyCorrect => 'सुधारें';
@@ -6398,7 +6400,7 @@ class AppWordsHi extends AppWords {
   String get privacyEraseWhat => 'हमेशा के लिए';
 
   @override
-  String get privacySayErase => 'मेरा डेटा हमेशा के लिए मिटाएँ। आपका खाता बंद होगा';
+  String get privacySayErase => 'अपना डेटा हमेशा के लिए मिटाएँ। आपका खाता बंद होगा';
 
   @override
   String get privacyNotice => 'गोपनीयता सूचना';
@@ -6765,9 +6767,6 @@ class AppWordsHi extends AppWords {
   String get privacyAiSevenDays => '7 दिन बाद खत्म';
 
   @override
-  String get privacyAiListed => 'हर बार पढ़ना सूची में';
-
-  @override
   String privacyAiLastRead(String when) {
     return '$when को पढ़ा';
   }
@@ -6855,6 +6854,20 @@ class AppWordsHi extends AppWords {
 
   @override
   String get privacyAiBornAdd => 'आपका विवरण';
+
+  @override
+  String get privacyManage => 'संभालें';
+
+  @override
+  String get privacySayManage => 'कौन आपके रिकॉर्ड देखे, यह संभालें';
+
+  @override
+  String get privacyAiEvery => 'हर बार जब पढ़ा';
+
+  @override
+  String privacyAiReadToday(String time) {
+    return 'आज $time पर पढ़ा';
+  }
 
   @override
   String get profileLanguage => 'भाषा';
@@ -7357,10 +7370,7 @@ class AppWordsHi extends AppWords {
   String get recordsNoReadingsWords => 'एक रीडिंग लिखें या कोई मशीन जोड़ें।';
 
   @override
-  String get recordsThisOne => 'इस पर ध्यान दें';
-
-  @override
-  String get recordsAskDoctor => 'इसका मतलब अपने डॉक्टर से पूछें।';
+  String get recordsAskDoctor => 'इसका मतलब अपने डॉक्टर से पूछें';
 
   @override
   String get recordsOwn => 'यह आपने खुद जोड़ा है।';
@@ -7376,21 +7386,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get recordsNotChecked => 'जाँचा नहीं';
-
-  @override
-  String recordsSayRange(String low, String high) {
-    return 'सीमा $low से $high';
-  }
-
-  @override
-  String recordsSayUpTo(String high) {
-    return 'सीमा $high तक';
-  }
-
-  @override
-  String recordsSayFrom(String low) {
-    return 'सीमा $low से';
-  }
 
   @override
   String recordsLabRange(String range) {
@@ -7768,7 +7763,7 @@ class AppWordsHi extends AppWords {
   String get recordsSaveUnderSub => 'इससे कागज़ नहीं बदलता';
 
   @override
-  String get recordsSave => 'मेरे रिकॉर्ड में सहेजें';
+  String get recordsSave => 'अपने रिकॉर्ड में सहेजें';
 
   @override
   String recordsSaveOpen(String n) {
@@ -7946,9 +7941,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get recordsLookAt => 'ध्यान दें';
-
-  @override
   String get recordsRest => 'बाकी';
 
   @override
@@ -8016,6 +8008,25 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String recordsResults(int n, String all) {
+    return '$all में से $n नतीजों पर ध्यान दें';
+  }
+
+  @override
+  String get recordsCompare => 'कागज़ से मिलाकर देखें';
+
+  @override
+  String get recordsAlsoWatch => 'इन पर भी नज़र रखें';
+
+  @override
+  String get recordsNothingElse => 'और कुछ अलग नहीं दिखा';
+
+  @override
+  String recordsMoreToCompare(int n) {
+    return '$n और को कागज़ से मिलाना है';
+  }
+
+  @override
   String get remindersTitle => 'रिमाइंडर';
 
   @override
@@ -8036,10 +8047,7 @@ class AppWordsHi extends AppWords {
   String get remindersWeek => 'आपका हफ़्ता';
 
   @override
-  String remindersMedicines(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दवाएँ', one: '1 दवा');
-    return '$_temp0';
-  }
+  String get remindersMedicines => 'दवाएँ';
 
   @override
   String get remindersOwn => 'रिमाइंडर';
@@ -8098,6 +8106,12 @@ class AppWordsHi extends AppWords {
 
   @override
   String get remindersOff => 'बंद';
+
+  @override
+  String remindersTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'दिन में $n बार', one: 'दिन में एक बार');
+    return '$_temp0';
+  }
 
   @override
   String get researchTitle => 'नई खोज';
@@ -11179,16 +11193,16 @@ class AppWordsHi extends AppWords {
   String get deleteTickFirst => 'पहले खाना चुनें';
 
   @override
-  String get deleteDo => 'मेरा खाता हटाएँ';
+  String get deleteDo => 'अपना खाता हटाएँ';
 
   @override
   String get deleteBusy => 'आपका खाता बंद हो रहा है…';
 
   @override
-  String get deleteKeep => 'मेरा खाता रखें';
+  String get deleteKeep => 'अपना खाता रखें';
 
   @override
-  String get deleteCopyFirst => 'पहले मेरा डेटा डाउनलोड करें';
+  String get deleteCopyFirst => 'पहले अपना डेटा डाउनलोड करें';
 
   @override
   String deleteCopyWait(String day) {

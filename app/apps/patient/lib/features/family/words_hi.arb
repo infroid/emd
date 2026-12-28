@@ -2,7 +2,7 @@
   "familyTitle": "परिवार और साझा रिकॉर्ड",
   "familySharedWithYou": "आपसे साझा",
   "familyNomineeFor": "आप इनके नॉमिनी हैं",
-  "familyNomineeCan": "नॉमिनी के तौर पर आप आपातकाल में जाँचे हुए अस्पताल को इनके रिकॉर्ड पढ़ने दे सकते हैं। आप उन्हें कभी नहीं देखते।",
+  "familyNomineeCan": "नॉमिनी के तौर पर आप आपातकाल में जाँचे हुए अस्पताल को इनके रिकॉर्ड पढ़ने देते हैं। आप उन्हें कभी नहीं देखते।",
   "familyNobody": "आपसे कुछ साझा नहीं",
   "familyNobodyWhy": "परिवार के लोग रिकॉर्ड साझा करेंगे तो यहाँ दिखेंगे।",
   "familyLookUntil": "सिर्फ़ देखें, {day} तक",
@@ -64,5 +64,6 @@
   "familyRecordsFrom": "रिकॉर्ड कब के",
   "familyDates": "{from} से {to}",
   "familyOpenedName": "कितनी बार खोला",
-  "familyOpenedTimes": "{n, plural, =0{अभी नहीं} =1{एक बार} other{{n} बार}}, अस्पताल की गिनती"
+  "familyOpenedTimes": "{n, plural, =0{अभी नहीं} =1{एक बार} other{{n} बार}}, अस्पताल की गिनती",
+  "familyConsentLeft": "सहमति, {number} {unit} बाकी"
 }

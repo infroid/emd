@@ -68,6 +68,7 @@ class _InOrder extends ConsumerWidget {
         const Gap(),
         Words.title(first.name, center: true),
         Words(w.emergencyCalledFirst(relation), tone: Tone.muted, center: true),
+        Words(first.phone, tone: Tone.muted, center: true),
         const Gap(),
         EmdButton.secondary(
           w.emergencyCallPerson(callName(first.name)),

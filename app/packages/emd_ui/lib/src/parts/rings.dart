@@ -172,6 +172,7 @@ class EmdMiniDial extends StatelessWidget {
 class RingItem {
   const RingItem(
     this.label, {
+    this.under,
     this.sub,
     this.subTone,
     this.number,
@@ -186,6 +187,9 @@ class RingItem {
 
   /// One or two words.
   final String label;
+
+  /// Quiet words that are always there: a strength, a range.
+  final String? under;
 
   /// Only when it changes what you do next. It takes the colour of [tone], unless [subTone] says otherwise.
   final String? sub;
@@ -254,12 +258,13 @@ class _Ring extends StatelessWidget {
           textAlign: TextAlign.center,
           style: EmdType.text.semi.copyWith(height: 1.25, letterSpacing: -.16, color: c.fg).inTongue(context),
         ),
-        if (item.sub != null)
-          Text(
-            item.sub!,
-            textAlign: TextAlign.center,
-            style: EmdType.small.copyWith(color: tone.of(c)),
-          ),
+        for (final (words, color) in [(item.under, c.muted), (item.sub, tone.of(c))])
+          if (words != null)
+            Text(
+              words,
+              textAlign: TextAlign.center,
+              style: EmdType.small.copyWith(color: color),
+            ),
       ],
     );
   }

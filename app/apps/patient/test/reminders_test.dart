@@ -13,21 +13,21 @@ void main() {
   setUpAll(loadLetters);
   Iterable<Reminder> all(Phone phone) => phone.memory.read(remindersProvider);
 
-  testWidgets('medicines of one part of the day go off and on together', (tester) async {
+  testWidgets('all medicines are one line, with a switch for each time behind it', (tester) async {
     final phone = await openPhone(tester, _page);
-    await tester.tap(_switch('2 medicines'));
+    expect(_switch('Medicines'), findsNothing);
+    await phone.press(RegExp('^Medicines'));
+    await tester.tap(_switch('Metformin').first);
     await phone.wait();
-    expect(all(phone).where((r) => {'med1-1', 'med9-1'}.contains(r.id)).every((r) => !r.on), isTrue);
-    expect(all(phone).firstWhere((r) => r.id == 'med2-1').on, isTrue, reason: 'only this part of the day');
-    await tester.tap(_switch('2 medicines'));
-    await phone.wait();
-    expect(all(phone).where((r) => r.kind == ReminderKind.medicine).every((r) => r.on), isTrue);
+    final off = all(phone).where((r) => r.kind == ReminderKind.medicine && !r.on);
+    expect(off.length, 1, reason: 'the other times still ring');
   });
 
   testWidgets('a line of medicines leads to each of them', (tester) async {
     final phone = await openPhone(tester, _page);
-    await phone.press(RegExp('^2 medicines'));
-    await phone.press(RegExp('^Metformin'));
+    await phone.press(RegExp('^Medicines'));
+    await tester.tap(find.text('Metformin').first);
+    await phone.wait();
     expect(phone.page, 'rxDetail');
   });
 

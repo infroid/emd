@@ -75,15 +75,16 @@ abstract final class EmdType {
     leadingDistribution: TextLeadingDistribution.even,
   );
 
-  /// Id numbers only.
+  /// Id numbers only: all digits equally wide.
   static const mono = TextStyle(
-    fontFamily: 'monospace',
-    fontFamilyFallback: ['Menlo', 'Roboto Mono', 'Courier'],
+    fontFamily: family,
+    fontFamilyFallback: fallback,
     fontSize: 16,
     height: 1.5,
     fontWeight: FontWeight.w600,
-    letterSpacing: -.3,
+    letterSpacing: .3,
     leadingDistribution: TextLeadingDistribution.even,
+    fontFeatures: [FontFeature.tabularFigures()],
   );
 }
 

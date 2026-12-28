@@ -73,7 +73,7 @@
       }
     }
   },
-  "briefChange": "Change my answers",
+  "briefChange": "Change your answers",
   "briefAskTitle": "Quick questions",
   "briefQuestionOf": "Question {n} of {all}",
   "@briefQuestionOf": {

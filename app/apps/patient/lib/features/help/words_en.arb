@@ -25,7 +25,13 @@
   "helpSayAbdm": "ABDM helpline, 14477, free, for ABHA and KYC problems",
   "helpComplaint": "Make a complaint",
   "helpDays": "{n, plural, =1{1 day} other{{n} days}}",
-  "@helpDays": {"placeholders": {"n": {"type": "int"}}},
+  "@helpDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "helpSayComplaint": "Make a complaint to the Grievance Officer, answered within {n} days",
   "@helpSayComplaint": {
     "placeholders": {
@@ -65,7 +71,7 @@
     }
   },
   "helpTopics": "Topics",
-  "helpTopic": "{topic, select, sos{SOS and emergencies} records{Records and ABHA} visit{A visit} payment{A payment} order{A medicine order} recordAccess{Someone opened my records} consentRequest{A consent request} other{Something else}}",
+  "helpTopic": "{topic, select, sos{SOS and emergencies} records{Records and ABHA} visit{A visit} payment{A payment} order{A medicine order} recordAccess{Someone opened your records} consentRequest{A consent request} other{Something else}}",
   "@helpTopic": {
     "placeholders": {
       "topic": {

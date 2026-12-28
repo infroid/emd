@@ -25,10 +25,12 @@ extension InsuranceWords on BuildContext {
     return unit == null ? say.money(paise) : words.insuranceAmount(unit.name, '₹${_count(paise, unit, up: up)}');
   }
 
-  /// "₹3.2" in the unit of [cover], which stands beside it. A sum below one of that unit is written out.
-  String sumBeside(int paise, {required int cover}) {
+  /// "₹3.2" and "lakh", in the unit of [cover]. A sum below one of that unit is written out.
+  (String, String?) sumBeside(int paise, {required int cover}) {
     final unit = _Unit.of(cover);
-    return unit == null || paise < unit.rupees * 100 ? say.money(paise) : '₹${_count(paise, unit)}';
+    return unit == null || paise < unit.rupees * 100
+        ? (say.money(paise), null)
+        : ('₹${_count(paise, unit)}', words.insuranceAmount(unit.name, '').trim());
   }
 
   String _count(int paise, _Unit unit, {bool up = false}) {

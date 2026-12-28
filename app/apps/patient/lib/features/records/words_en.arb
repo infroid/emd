@@ -101,40 +101,12 @@
   "recordsLog": "Log a reading",
   "recordsNoReadings": "No readings yet",
   "recordsNoReadingsWords": "Write down a reading, or connect a device.",
-  "recordsThisOne": "This one needs a look",
-  "recordsAskDoctor": "Ask your doctor what it means.",
+  "recordsAskDoctor": "Ask your doctor what it means",
   "recordsOwn": "You added this one yourself.",
   "recordsBlank": "Blank",
   "recordsCorrected": "Corrected by you",
   "recordsLeftBlank": "Left blank by you",
   "recordsNotChecked": "Not checked",
-  "recordsSayRange": "Range {low} to {high}",
-  "@recordsSayRange": {
-    "placeholders": {
-      "low": {
-        "type": "String"
-      },
-      "high": {
-        "type": "String"
-      }
-    }
-  },
-  "recordsSayUpTo": "Range up to {high}",
-  "@recordsSayUpTo": {
-    "placeholders": {
-      "high": {
-        "type": "String"
-      }
-    }
-  },
-  "recordsSayFrom": "Range from {low}",
-  "@recordsSayFrom": {
-    "placeholders": {
-      "low": {
-        "type": "String"
-      }
-    }
-  },
   "recordsLabRange": "Lab range: {range}",
   "@recordsLabRange": {
     "placeholders": {
@@ -404,7 +376,7 @@
   "recordsChoose": "Choose where it belongs",
   "recordsSaveUnder": "Save under",
   "recordsSaveUnderSub": "This never changes the document",
-  "recordsSave": "Save to my records",
+  "recordsSave": "Save to your records",
   "recordsSaveOpen": "Save, {n} not checked",
   "@recordsSaveOpen": {
     "placeholders": {
@@ -546,7 +518,6 @@
       }
     }
   },
-  "recordsLookAt": "Needs a look",
   "recordsRest": "The rest",
   "recordsAllOf": "All {n}",
   "@recordsAllOf": {
@@ -610,6 +581,28 @@
     "placeholders": {
       "part": {
         "type": "String"
+      }
+    }
+  },
+  "recordsResults": "{n, plural, =1{1 of {all} results needs a look} other{{n} of {all} results need a look}}",
+  "@recordsResults": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsCompare": "Compare it with the paper",
+  "recordsAlsoWatch": "Also keep an eye on",
+  "recordsNothingElse": "Nothing else stands out",
+  "recordsMoreToCompare": "{n} more to compare with the paper",
+  "@recordsMoreToCompare": {
+    "placeholders": {
+      "n": {
+        "type": "int"
       }
     }
   }

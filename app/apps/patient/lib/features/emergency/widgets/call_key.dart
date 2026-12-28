@@ -26,6 +26,7 @@ class CallRow extends ConsumerWidget {
           child: EmdRow(
             c.name,
             sub: context.relationOf(c.relation),
+            under: [Words.small(c.phone)],
             lead: EmdAvatar(initialsOf(c.name), pic: pictureOf(c.name)),
             onPressed: onPressed,
           ),

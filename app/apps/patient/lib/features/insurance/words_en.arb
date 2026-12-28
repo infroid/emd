@@ -101,7 +101,7 @@
       }
     }
   },
-  "insuranceShowCard": "Show my card",
+  "insuranceShowCard": "Show your card",
   "insuranceMember": "Member number",
   "insuranceGroup": "Group {number}",
   "@insuranceGroup": {

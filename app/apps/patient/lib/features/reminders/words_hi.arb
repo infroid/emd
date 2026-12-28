@@ -5,7 +5,7 @@
   "remindersEach": "हर {day}",
   "remindersBrief": "सुबह की झलक",
   "remindersWeek": "आपका हफ़्ता",
-  "remindersMedicines": "{n, plural, =1{1 दवा} other{{n} दवाएँ}}",
+  "remindersMedicines": "दवाएँ",
   "remindersOwn": "रिमाइंडर",
   "remindersSay": "{name}, {time}, रिमाइंडर",
   "remindersQuiet": "शांत समय",
@@ -23,5 +23,6 @@
   "remindersOffline": "बिना इंटरनेट भी चलता है",
   "remindersTestSoon": "10 सेकंड में जाँच की घंटी बजेगी",
   "remindersTestRings": "जाँच: आपके रिमाइंडर बजते हैं",
-  "remindersOff": "बंद"
+  "remindersOff": "बंद",
+  "remindersTimes": "{n, plural, =1{दिन में एक बार} other{दिन में {n} बार}}"
 }

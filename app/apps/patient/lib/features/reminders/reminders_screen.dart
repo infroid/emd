@@ -74,48 +74,30 @@ class RemindersScreen extends ConsumerWidget {
   }
 }
 
-/// The name shows the page it leads to, the switch is beside it.
+/// The name shows the page it leads to, the switch is beside it. The medicines have a switch for each time, in their sheet.
 class _RingRow extends ConsumerWidget {
   const _RingRow(this.ring, {super.key});
   final Ring ring;
 
-  Future<void> _turn(BuildContext context, WidgetRef ref, {required bool on}) async {
-    if (on && !await mayNotify(context, ref)) return;
-    ref.read(reminderKeeper).turn(ring, on: on);
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final names = [
-      for (final m in ref.watch(medicinesProvider).value ?? const <Medicine>[])
-        if (ring.about.contains(m.id)) m.name,
-    ];
-    final alone = ring.kind == ReminderKind.medicine && ring.about.length == 1 ? names.firstOrNull : null;
-    final name = alone ?? context.nameOfRing(ring), time = ring.times.map(context.say.clock).join(', ');
-    return Row(
-      spacing: EmdSpace.s,
-      children: [
-        Expanded(
-          child: EmdRow(name, obj: ring.obj, sub: time, onPressed: () => context.sheet<void>((_) => RingSheet(ring))),
-        ),
-        EmdSwitch(
-          on: ring.on,
-          label: context.words.remindersSay(name, time),
-          onChanged: (on) => unawaited(_turn(context, ref, on: on)),
-        ),
-      ],
-    );
+    final w = context.words, name = context.nameOfRing(ring), n = ring.times.length;
+    void open() => unawaited(context.sheet<void>((_) => RingSheet(ring)));
+    if (ring.kind == ReminderKind.medicine) {
+      return EmdRow(name, obj: ring.obj, sub: n == 0 ? w.remindersOff : w.remindersTimes(n), onPressed: open);
+    }
+    return RingSwitch(ring.first, name, obj: ring.obj, onPressed: open);
   }
 }
 
 extension RingWords on BuildContext {
-  /// "Morning brief", "Fasting sugar", "2 medicines".
+  /// "Morning brief", "Fasting sugar", "Medicines".
   String nameOfRing(Ring ring) {
     final w = words, about = ring.first.about, label = ring.first.label;
     return switch (ring.kind) {
       ReminderKind.brief => w.remindersBrief,
       ReminderKind.weekly => w.remindersWeek,
-      ReminderKind.medicine => w.remindersMedicines(ring.about.length),
+      ReminderKind.medicine => w.remindersMedicines,
       ReminderKind.measure when about != null => nameOf(measureOf(about)),
       _ => label ?? w.remindersOwn,
     };

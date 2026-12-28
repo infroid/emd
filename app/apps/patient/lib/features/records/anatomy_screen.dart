@@ -50,8 +50,8 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
   );
 
   Widget _map(List<BodyPart> parts) {
-    final w = context.words, watched = parts.watched;
-    final shown = parts.where((p) => p.id == _chosen).firstOrNull ?? parts.shownFirst;
+    final w = context.words, shown = parts.where((p) => p.id == _chosen).firstOrNull ?? parts.shownFirst;
+    final watched = [...parts.watched.where((p) => p != shown)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -69,7 +69,7 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
         const Gap(),
         Semantics(liveRegion: true, child: EmdSlab(children: [_row(shown)])),
         EmdSection(
-          watched.isEmpty ? w.recordsNothingFound : w.recordsWatchList,
+          watched.isEmpty ? w.recordsNothingElse : (shown.watched ? w.recordsAlsoWatch : w.recordsWatchList),
           action: w.recordsAllOf('${parts.length}'),
           onAction: () => _search(parts),
         ),
@@ -88,9 +88,8 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
       tone: p.watched ? RingPart.watch : RingPart.done,
       size: 64,
     ),
-    sub: context.partState(p),
-    subTone: p.watched ? Tone.warn : Tone.muted,
-    value: context.say.number(p.score),
+    sub: context.partScore(p),
+    under: [Words.small(context.partState(p), tone: p.watched ? Tone.warn : Tone.muted)],
     say: context.sayPart(p),
     onPressed: () => _open(p.id),
   );

@@ -55,7 +55,7 @@ class _ShelfView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, stocks = ref.watch(stockProvider);
+    final w = context.words, stocks = ref.watch(stockProvider), coming = ref.watch(comingProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -69,22 +69,31 @@ class _ShelfView extends ConsumerWidget {
         if (shelf.now.isEmpty)
           EmdEmpty(w.medicinesNone, obj: Obj.pillbottle, action: w.medicinesAdd, onAction: () => context.open('rxNew'))
         else ...[
-          EmdRings([for (final m in shelf.now) _ring(context, m, stocks[m.id] ?? unknownStock)]),
+          EmdRings([
+            for (final m in shelf.now) _ring(context, m, stocks[m.id] ?? unknownStock, onWay: coming.contains(m.id)),
+          ]),
           const _Week(),
         ],
       ],
     );
   }
 
-  RingItem _ring(BuildContext context, Medicine m, Stock stock) {
+  RingItem _ring(BuildContext context, Medicine m, Stock stock, {required bool onWay}) {
     final w = context.words, name = [m.name, ?m.strength].join(' '), often = context.howOften(m.schedule);
+    final low = !stock.low ? null : (onWay ? w.medicinesOnWay : context.leftShort(m, stock.left));
     return RingItem(
       m.name,
       obj: m.obj,
-      sub: stock.low ? context.leftShort(m, stock.left) : m.strength,
+      under: m.strength,
+      sub: low,
       fill: RingShare(shareLeft(m, stock.left)),
       tone: stock.low ? RingPart.watch : RingPart.done,
-      say: [name, often, if (stock.low) w.medicinesLow, context.leftLong(m, stock.left)].join(', '),
+      say: [
+        name,
+        often,
+        if (stock.low) onWay ? w.medicinesOnWay : w.medicinesLow,
+        context.leftLong(m, stock.left),
+      ].join(', '),
       onPressed: () => context.open('rxDetail', {'id': m.id}),
     );
   }

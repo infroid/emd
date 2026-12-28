@@ -99,7 +99,7 @@ class _People extends ConsumerWidget {
     final state = switch ((id, left)) {
       (null, _) => w.familyNoRequest,
       (_, null) => w.familyConsentOver,
-      (_, final left?) => w.familyLeft(left.number, left.unit),
+      (_, final left?) => w.familyConsentLeft(left.number, left.unit),
     };
     // when it began is only known there. Until then the ring is full: it runs
     final start = id == null || left == null ? null : ref.watch(emergencyAuthorisationProvider(id)).value?.startedAt;

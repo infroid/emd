@@ -67,7 +67,7 @@ extension PrescriptionWords on BuildContext {
   ].join(', ');
 }
 
-/// The times of the day that count, as pictures, and after them the rest of the dose. The whole day, with its amounts, is in the sheet.
+/// The times of the day that count, as pictures with their names, and under them the rest of the dose.
 class DoseLine extends StatelessWidget {
   const DoseLine(this.medicine, {super.key, this.after});
   final PrescribedMedicine medicine;
@@ -76,27 +76,21 @@ class DoseLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final parts = DayPart.values.where(medicine.parts.contains).toList(), rest = after ?? '';
-    final pictures = Semantics(
-      image: true,
-      label: context.timesOf(medicine),
-      excludeSemantics: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: EmdSpace.s,
-        children: [for (final p in parts) EmdObject(p.obj, size: 28)],
-      ),
-    );
-    if (parts.isEmpty) return Words.small(rest);
-    if (rest.isEmpty) return pictures;
-    // three or four pictures leave no room beside them
-    return parts.length > 2
-        ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [pictures, Words.small(rest)])
-        : Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (parts.isNotEmpty)
+          Row(
             spacing: EmdSpace.s,
             children: [
-              pictures,
-              Expanded(child: Words.small(rest)),
+              for (final p in parts) EmdObject(p.obj, size: 28),
+              // three or four pictures leave no room beside them
+              if (parts.length < 3) Expanded(child: Words.small(context.timesOf(medicine))),
             ],
-          );
+          ),
+        if (parts.length > 2) Words.small(context.timesOf(medicine)),
+        if (rest.isNotEmpty) Words.small(rest),
+      ],
+    );
   }
 }

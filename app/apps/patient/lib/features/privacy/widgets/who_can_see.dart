@@ -20,8 +20,8 @@ class WhoCanSee extends ConsumerWidget {
     rows: 2,
     builder: (context, viewers) {
       final w = context.words, consents = viewers.any((v) => v.kind == ViewerKind.consent);
-      // an assistant has its row further down; it stands here only when it is the last one left
-      final people = viewers.where((v) => v.kind != ViewerKind.assistant), shown = people.isEmpty ? viewers : people;
+      final people = viewers.where((v) => v.kind != ViewerKind.assistant).take(5);
+      final shown = [...people, ...viewers.where((v) => v.kind == ViewerKind.assistant)];
       if (shown.isEmpty) return EmdMoment(w.privacyNobody, obj: Obj.shield, small: true);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -29,8 +29,8 @@ class WhoCanSee extends ConsumerWidget {
           EmdSection(
             w.privacyCanSee,
             first: true,
-            action: consents ? w.privacyAll : null,
-            say: w.privacySayAll,
+            action: consents ? w.privacyManage : null,
+            say: w.privacySayManage,
             onAction: () => context.open('abhaConsent', {'tab': 'active'}),
           ),
           EmdRings([for (final v in shown.take(6)) _ring(context, ref, v)]),

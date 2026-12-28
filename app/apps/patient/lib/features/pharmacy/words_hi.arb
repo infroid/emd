@@ -23,7 +23,7 @@
   "pharmacyCheckedWhy": "आपके पर्चे ऑर्डर के साथ जाते हैं। भेजने से पहले रजिस्टर्ड फ़ार्मासिस्ट उन्हें जाँचते हैं। लाइसेंस वाली दुकानें ही बेचती हैं।",
   "pharmacyFromHome": "आपके घर से दूरी",
   "pharmacyFromHere": "आप जहाँ हैं वहाँ से दूरी",
-  "pharmacyUseHere": "मेरी जगह से देखें",
+  "pharmacyUseHere": "अपनी जगह से देखें",
   "pharmacyLocationOff": "इस ऐप के लिए लोकेशन बंद है",
   "pharmacyOpenMap": "नक्शा खोलें",
   "pharmacyOnMap": "दवा की दुकान",

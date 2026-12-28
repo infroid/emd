@@ -2492,7 +2492,7 @@ abstract class AppWords {
   /// No description provided for @briefChange.
   ///
   /// In en, this message translates to:
-  /// **'Change my answers'**
+  /// **'Change your answers'**
   String get briefChange;
 
   /// No description provided for @briefAskTitle.
@@ -4826,7 +4826,7 @@ abstract class AppWords {
   /// No description provided for @familyNomineeCan.
   ///
   /// In en, this message translates to:
-  /// **'As nominee, you can let a verified hospital read their records in an emergency. You never see them.'**
+  /// **'As nominee, you let a verified hospital read their records in an emergency. You never see them.'**
   String get familyNomineeCan;
 
   /// No description provided for @familyNobody.
@@ -5201,6 +5201,12 @@ abstract class AppWords {
   /// **'{n, plural, =0{Not yet} =1{Once} other{{n} times}}, counted by the hospital'**
   String familyOpenedTimes(int n);
 
+  /// No description provided for @familyConsentLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent, {number} {unit} left'**
+  String familyConsentLeft(String number, String unit);
+
   /// No description provided for @helpTitle.
   ///
   /// In en, this message translates to:
@@ -5384,7 +5390,7 @@ abstract class AppWords {
   /// No description provided for @helpTopic.
   ///
   /// In en, this message translates to:
-  /// **'{topic, select, sos{SOS and emergencies} records{Records and ABHA} visit{A visit} payment{A payment} order{A medicine order} recordAccess{Someone opened my records} consentRequest{A consent request} other{Something else}}'**
+  /// **'{topic, select, sos{SOS and emergencies} records{Records and ABHA} visit{A visit} payment{A payment} order{A medicine order} recordAccess{Someone opened your records} consentRequest{A consent request} other{Something else}}'**
   String helpTopic(String topic);
 
   /// No description provided for @helpAutomatic.
@@ -5954,7 +5960,7 @@ abstract class AppWords {
   /// No description provided for @insuranceShowCard.
   ///
   /// In en, this message translates to:
-  /// **'Show my card'**
+  /// **'Show your card'**
   String get insuranceShowCard;
 
   /// No description provided for @insuranceMember.
@@ -7415,6 +7421,12 @@ abstract class AppWords {
   /// **'Add a medicine first. Then a meal plan can match it.'**
   String get medicinesNothingToShareDo;
 
+  /// No description provided for @medicinesOnWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On its way'**
+  String get medicinesOnWay;
+
   /// No description provided for @pharmacyTitle.
   ///
   /// In en, this message translates to:
@@ -7562,7 +7574,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyUseHere.
   ///
   /// In en, this message translates to:
-  /// **'Use my location'**
+  /// **'Use your location'**
   String get pharmacyUseHere;
 
   /// No description provided for @pharmacyLocationOff.
@@ -8630,7 +8642,7 @@ abstract class AppWords {
   /// No description provided for @privacyWhoSaw.
   ///
   /// In en, this message translates to:
-  /// **'Who saw your records'**
+  /// **'Who looked'**
   String get privacyWhoSaw;
 
   /// No description provided for @privacyRights.
@@ -8662,18 +8674,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Can see your records'**
   String get privacyCanSee;
-
-  /// No description provided for @privacyAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get privacyAll;
-
-  /// No description provided for @privacySayAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All who can see your records'**
-  String get privacySayAll;
 
   /// No description provided for @privacySayViewer.
   ///
@@ -8738,7 +8738,7 @@ abstract class AppWords {
   /// No description provided for @privacyStopAllEnds.
   ///
   /// In en, this message translates to:
-  /// **'Every share, consent and assistant ends now'**
+  /// **'Every share, consent and AI access ends now'**
   String get privacyStopAllEnds;
 
   /// No description provided for @privacyStopAllSeen.
@@ -8846,7 +8846,7 @@ abstract class AppWords {
   /// No description provided for @privacyServers.
   ///
   /// In en, this message translates to:
-  /// **'Scan, sync, share and export run on our servers, for that task only.'**
+  /// **'This phone reads your reports. Sharing, export and a backup use our servers.'**
   String get privacyServers;
 
   /// No description provided for @privacyResearchAsk.
@@ -9362,7 +9362,7 @@ abstract class AppWords {
   /// No description provided for @privacySayDownload.
   ///
   /// In en, this message translates to:
-  /// **'Download my data, in 2 days, as PDF and FHIR R4'**
+  /// **'Download your data, in 2 days, as PDF and FHIR R4'**
   String get privacySayDownload;
 
   /// No description provided for @privacyCorrect.
@@ -9422,7 +9422,7 @@ abstract class AppWords {
   /// No description provided for @privacySayErase.
   ///
   /// In en, this message translates to:
-  /// **'Erase my data, for good. Closes your account'**
+  /// **'Erase your data, for good. Closes your account'**
   String get privacySayErase;
 
   /// No description provided for @privacyNotice.
@@ -9953,12 +9953,6 @@ abstract class AppWords {
   /// **'Ends after 7 days'**
   String get privacyAiSevenDays;
 
-  /// No description provided for @privacyAiListed.
-  ///
-  /// In en, this message translates to:
-  /// **'Every read listed'**
-  String get privacyAiListed;
-
   /// No description provided for @privacyAiLastRead.
   ///
   /// In en, this message translates to:
@@ -10132,6 +10126,30 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Your details'**
   String get privacyAiBornAdd;
+
+  /// No description provided for @privacyManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get privacyManage;
+
+  /// No description provided for @privacySayManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage who can see your records'**
+  String get privacySayManage;
+
+  /// No description provided for @privacyAiEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Every read'**
+  String get privacyAiEvery;
+
+  /// No description provided for @privacyAiReadToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Read today, {time}'**
+  String privacyAiReadToday(String time);
 
   /// No description provided for @profileLanguage.
   ///
@@ -10997,16 +11015,10 @@ abstract class AppWords {
   /// **'Write down a reading, or connect a device.'**
   String get recordsNoReadingsWords;
 
-  /// No description provided for @recordsThisOne.
-  ///
-  /// In en, this message translates to:
-  /// **'This one needs a look'**
-  String get recordsThisOne;
-
   /// No description provided for @recordsAskDoctor.
   ///
   /// In en, this message translates to:
-  /// **'Ask your doctor what it means.'**
+  /// **'Ask your doctor what it means'**
   String get recordsAskDoctor;
 
   /// No description provided for @recordsOwn.
@@ -11038,24 +11050,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Not checked'**
   String get recordsNotChecked;
-
-  /// No description provided for @recordsSayRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Range {low} to {high}'**
-  String recordsSayRange(String low, String high);
-
-  /// No description provided for @recordsSayUpTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Range up to {high}'**
-  String recordsSayUpTo(String high);
-
-  /// No description provided for @recordsSayFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'Range from {low}'**
-  String recordsSayFrom(String low);
 
   /// No description provided for @recordsLabRange.
   ///
@@ -11696,7 +11690,7 @@ abstract class AppWords {
   /// No description provided for @recordsSave.
   ///
   /// In en, this message translates to:
-  /// **'Save to my records'**
+  /// **'Save to your records'**
   String get recordsSave;
 
   /// No description provided for @recordsSaveOpen.
@@ -11945,12 +11939,6 @@ abstract class AppWords {
   /// **'Ask a doctor about {values}.'**
   String recordsAskAbout(String values);
 
-  /// No description provided for @recordsLookAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Needs a look'**
-  String get recordsLookAt;
-
   /// No description provided for @recordsRest.
   ///
   /// In en, this message translates to:
@@ -12059,6 +12047,36 @@ abstract class AppWords {
   /// **'{part} summary'**
   String recordsPartSummary(String part);
 
+  /// No description provided for @recordsResults.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 of {all} results needs a look} other{{n} of {all} results need a look}}'**
+  String recordsResults(int n, String all);
+
+  /// No description provided for @recordsCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare it with the paper'**
+  String get recordsCompare;
+
+  /// No description provided for @recordsAlsoWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Also keep an eye on'**
+  String get recordsAlsoWatch;
+
+  /// No description provided for @recordsNothingElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing else stands out'**
+  String get recordsNothingElse;
+
+  /// No description provided for @recordsMoreToCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more to compare with the paper'**
+  String recordsMoreToCompare(int n);
+
   /// No description provided for @remindersTitle.
   ///
   /// In en, this message translates to:
@@ -12098,8 +12116,8 @@ abstract class AppWords {
   /// No description provided for @remindersMedicines.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1 medicine} other{{n} medicines}}'**
-  String remindersMedicines(int n);
+  /// **'Medicines'**
+  String get remindersMedicines;
 
   /// No description provided for @remindersOwn.
   ///
@@ -12208,6 +12226,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Off'**
   String get remindersOff;
+
+  /// No description provided for @remindersTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Once a day} other{{n} times a day}}'**
+  String remindersTimes(int n);
 
   /// No description provided for @researchTitle.
   ///
@@ -16274,7 +16298,7 @@ abstract class AppWords {
   /// No description provided for @deleteDo.
   ///
   /// In en, this message translates to:
-  /// **'Delete my account'**
+  /// **'Delete your account'**
   String get deleteDo;
 
   /// No description provided for @deleteBusy.
@@ -16286,13 +16310,13 @@ abstract class AppWords {
   /// No description provided for @deleteKeep.
   ///
   /// In en, this message translates to:
-  /// **'Keep my account'**
+  /// **'Keep your account'**
   String get deleteKeep;
 
   /// No description provided for @deleteCopyFirst.
   ///
   /// In en, this message translates to:
-  /// **'Download my data first'**
+  /// **'Download your data first'**
   String get deleteCopyFirst;
 
   /// No description provided for @deleteCopyWait.

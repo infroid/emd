@@ -200,7 +200,7 @@ class _Keys extends ConsumerWidget {
       ),
       KeyItem(
         w.emergencyAccess,
-        obj: Obj.key,
+        obj: Obj.lock,
         sub: w.emergencyAccessSub,
         onPressed: () => context.open('abhaEmergency'),
       ),

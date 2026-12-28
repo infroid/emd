@@ -27,17 +27,13 @@ enum DayPart {
 /// When a medicine is due: morning, midday, evening, night, with the amount under each. [amounts] has only the parts with a dose. Use "?"
 /// when the amount was not recorded.
 class EmdDoseDay extends StatelessWidget {
-  const EmdDoseDay(this.amounts, {super.key, required this.label, required this.names}) : small = false;
-
-  /// In a row: only the four pictures.
-  const EmdDoseDay.small(this.amounts, {super.key, required this.label}) : names = const {}, small = true;
+  const EmdDoseDay(this.amounts, {super.key, required this.label, required this.names});
 
   final Map<DayPart, String> amounts;
   final Map<DayPart, String> names;
 
   /// "One tablet in the morning and at night".
   final String label;
-  final bool small;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -45,13 +41,9 @@ class EmdDoseDay extends StatelessWidget {
     label: label,
     excludeSemantics: true,
     child: Row(
-      mainAxisSize: small ? MainAxisSize.min : MainAxisSize.max,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: small ? 5 : 8,
-      children: [
-        for (final part in DayPart.values)
-          if (small) _picture(part, 22) else Expanded(child: _part(context, part)),
-      ],
+      spacing: 8,
+      children: [for (final part in DayPart.values) Expanded(child: _part(context, part))],
     ),
   );
 
@@ -60,7 +52,7 @@ class EmdDoseDay extends StatelessWidget {
     return Column(
       spacing: 4,
       children: [
-        _picture(part, 52),
+        _picture(part),
         Text(amounts[part] ?? '0', style: EmdType.title.digits.copyWith(height: 1.2, color: on ? c.fg : c.faint)),
         Text(
           names[part] ?? '',
@@ -71,8 +63,8 @@ class EmdDoseDay extends StatelessWidget {
     );
   }
 
-  Widget _picture(DayPart part, double size) {
-    final object = EmdObject(part.obj, size: size);
+  Widget _picture(DayPart part) {
+    final object = EmdObject(part.obj, size: 52);
     if (amounts.containsKey(part)) return object;
     return Opacity(
       opacity: .28,

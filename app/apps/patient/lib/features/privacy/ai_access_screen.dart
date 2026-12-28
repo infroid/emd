@@ -82,7 +82,6 @@ class _Access extends StatelessWidget {
                 : w.privacyEnds(context.say.date(one.endsAt.indiaDay)),
             icon: EmdIcons.clock,
           ),
-          SignItem(w.privacyAiListed, icon: EmdIcons.journalText),
         ]),
         const Gap.slab(),
         if (all.isNotEmpty)
@@ -93,11 +92,15 @@ class _Access extends StatelessWidget {
                   a.name,
                   icon: EmdIcons.stars,
                   sub: switch (a.lastReadAt) {
-                    final at? => w.privacyAiLastRead('${context.say.onDay(at.indiaDay)}, ${context.say.time(at)}'),
+                    final at? when at.indiaDay == context.say.now.indiaDay => w.privacyAiReadToday(
+                      context.say.time(at),
+                    ),
+                    final at? => w.privacyAiLastRead(context.say.dayTime(at)),
                     null => w.privacyAiNotRead,
                   },
                   onPressed: () => context.sheet<void>((_) => AssistantSheet(a)),
                 ),
+              EmdRow(w.privacyAiEvery, icon: EmdIcons.journalText, onPressed: () => context.open('accessLog')),
             ],
           ),
         const Gap(),

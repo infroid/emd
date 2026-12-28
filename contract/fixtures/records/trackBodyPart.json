@@ -5,7 +5,7 @@
   "values": [
     {"name": "Triglycerides", "value": "172", "unit": "mg/dL", "needsLook": true},
     {"name": "LDL Cholesterol", "value": "92", "unit": "mg/dL", "needsLook": false},
-    {"name": "VO₂ max", "value": "38", "unit": "mL/kg/min", "needsLook": false}
+    {"name": "VO2 max", "value": "38", "unit": "mL/kg/min", "needsLook": false}
   ],
   "records": [
     {"id": "lipid", "title": "Lipid panel", "kind": "diagnostic_report", "issuer": "Bluebird Labs", "date": "2026-06-10"},

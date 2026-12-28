@@ -47,7 +47,8 @@ class LookCount {
     final head = inHead || w is EmdHead || w is EmdBigHead, own = group ?? (_isGroup(w) ? e : null);
     if (e is RenderObjectElement && _seen(e.renderObject)) {
       switch (e.renderObject) {
-        case final RenderParagraph text:
+        // the letters under the beads are the days of the week and no words
+        case final RenderParagraph text when own?.widget is! EmdBeads:
           _read(text.text.toPlainText(includePlaceholders: false));
         case final RenderRelief relief when !head:
           if (relief.isUp && !_isWell(own?.widget)) raised.add(own ?? e);
@@ -77,7 +78,6 @@ class LookCount {
       w is EmdStepper ||
       w is EmdSwitch ||
       w is EmdSlider ||
-      w is EmdRange ||
       w is EmdTrack ||
       w is EmdBeads ||
       w is EmdDial ||
@@ -85,13 +85,7 @@ class LookCount {
 
   /// What rolls in a groove of its own is not one more part on the sheet: the groove counts, as in `mockup/neu/check.mjs`.
   static bool _isWell(Widget? w) =>
-      w is EmdSwitch ||
-      w is EmdSeg ||
-      w is EmdDays ||
-      w is EmdStepper ||
-      w is EmdSlider ||
-      w is EmdRange ||
-      w is EmdTrack;
+      w is EmdSwitch || w is EmdSeg || w is EmdDays || w is EmdStepper || w is EmdSlider || w is EmdTrack;
 
   static bool _isPicture(Widget w) =>
       w is EmdObject ||
@@ -101,7 +95,6 @@ class LookCount {
       w is EmdLeaf ||
       w is EmdTrend ||
       w is EmdBars ||
-      w is EmdRange ||
       w is EmdTrack ||
       w is EmdBeads ||
       w is EmdQr ||

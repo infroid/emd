@@ -64,7 +64,7 @@
   "pharmacyCheckedWhy": "Your prescriptions go with the order. A registered pharmacist checks them before dispatch. Sold by licensed pharmacies.",
   "pharmacyFromHome": "Distance from your home",
   "pharmacyFromHere": "Distance from where you are",
-  "pharmacyUseHere": "Use my location",
+  "pharmacyUseHere": "Use your location",
   "pharmacyLocationOff": "Location is off for this app",
   "pharmacyOpenMap": "Open the map",
   "pharmacyOnMap": "Pharmacy",

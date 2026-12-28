@@ -29,7 +29,7 @@
   "helpHow": "हम क्या मदद करें?",
   "helpAbout": "{topic, select, sos{क्या यह SOS के बारे में है?} records{क्या यह आपके रिकॉर्ड के बारे में है?} visit{क्या यह आपकी मुलाकात के बारे में है?} payment{क्या यह आपके भुगतान के बारे में है?} order{क्या यह आपके ऑर्डर के बारे में है?} recordAccess{क्या यह इस बारे में है कि आपके रिकॉर्ड किसने देखे?} consentRequest{क्या यह सहमति के अनुरोध के बारे में है?} other{क्या हुआ?}}",
   "helpTopics": "विषय",
-  "helpTopic": "{topic, select, sos{SOS और आपात स्थिति} records{रिकॉर्ड और ABHA} visit{मुलाकात} payment{भुगतान} order{दवा का ऑर्डर} recordAccess{किसी ने मेरे रिकॉर्ड देखे} consentRequest{सहमति का अनुरोध} other{कुछ और}}",
+  "helpTopic": "{topic, select, sos{SOS और आपात स्थिति} records{रिकॉर्ड और ABHA} visit{मुलाकात} payment{भुगतान} order{दवा का ऑर्डर} recordAccess{किसी ने आपके रिकॉर्ड देखे} consentRequest{सहमति का अनुरोध} other{कुछ और}}",
   "helpAutomatic": "{time}, अपने आप भेजा जवाब",
   "helpYou": "आप",
   "helpMessage": "आपका संदेश",

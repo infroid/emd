@@ -10,6 +10,9 @@ import '../body_controller.dart';
 extension BodyWords on BuildContext {
   String partName(BodyPart p) => words.bodyPart(p.id.name);
 
+  /// "71 of 100".
+  String partScore(BodyPart p) => '${say.number(p.score)} ${words.recordsOf100}';
+
   /// Never praise: the score is no diagnosis. A clinician has to confirm these words.
   String partState(BodyPart p) {
     if (p.watched) return words.recordsWatch;
@@ -23,8 +26,7 @@ extension BodyWords on BuildContext {
 
   RingItem partRing(BodyPart p, {required VoidCallback onPressed}) => RingItem(
     partName(p),
-    sub: say.number(p.score),
-    subTone: Tone.muted,
+    under: partScore(p),
     obj: bodyPartObj(p.id),
     fill: RingShare(p.score / 100),
     tone: p.watched ? RingPart.watch : RingPart.done,

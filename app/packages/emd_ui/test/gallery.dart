@@ -319,26 +319,6 @@ class _Charts extends StatelessWidget {
       Gap(),
       EmdTrend([122, 126, 124, 131, 129, 133, 128], lo: 110, hi: 130, label: 'Seven days'),
       Gap.group(),
-      EmdSlab(
-        children: [
-          EmdLab(
-            name: 'LDL',
-            value: '132',
-            unit: 'mg/dL',
-            note: 'Above the target of 100',
-            tone: Tone.warn,
-            range: EmdRange(value: 132, min: 0, max: 200, hi: 100, label: 'Above', small: true),
-          ),
-          EmdLab(
-            name: 'HDL',
-            value: '52',
-            unit: 'mg/dL',
-            range: EmdRange(value: 52, min: 20, max: 100, lo: 40, hi: 90, label: 'In range'),
-          ),
-          EmdLab(name: 'Nitrite', value: 'Positive', flag: 'Positive', note: 'Corrected by you', tone: Tone.warn),
-        ],
-      ),
-      Gap.group(),
       EmdFacts([('6,240', 'steps'), ('7 h 10', 'sleep'), ('72', 'pulse')]),
       Gap.slab(),
       EmdTrack(.3, label: '30 percent', low: true),
@@ -574,7 +554,6 @@ class _RingsPage extends StatelessWidget {
             'Metformin 500 mg',
             obj: Obj.tablet,
             under: [
-              EmdDoseDay.small({DayPart.morning: '1'}, label: 'In the morning'),
               WordParts.small([WordPart('1 tablet, '), WordPart('new dose', strong: true, tone: Tone.warn)]),
             ],
             onPressed: _nothing,

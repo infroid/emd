@@ -80,7 +80,7 @@ class _Way extends StatelessWidget {
         pic: me == null ? Obj.user : pictureOf(me),
         initials: me == null ? '' : initialsOf(me),
       ),
-      to: WayEnd(w.privacyOfficer, pic: Obj.user, sub: name),
+      to: WayEnd(w.privacyOfficer, pic: Obj.headset, sub: name),
       ride: Obj.letter,
       label: w.privacySayOfficer(name),
     );

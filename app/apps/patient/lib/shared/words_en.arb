@@ -879,10 +879,10 @@
   "deleteAbha": "Your ABHA stays",
   "deleteTick": "I understand: after 14 days it can’t be undone",
   "deleteTickFirst": "Tick the box first",
-  "deleteDo": "Delete my account",
+  "deleteDo": "Delete your account",
   "deleteBusy": "Closing your account…",
-  "deleteKeep": "Keep my account",
-  "deleteCopyFirst": "Download my data first",
+  "deleteKeep": "Keep your account",
+  "deleteCopyFirst": "Download your data first",
   "deleteCopyWait": "Your copy comes by {day}. Wait for it before you delete.",
   "@deleteCopyWait": {
     "placeholders": {

@@ -921,7 +921,7 @@
       }
     }
   },
-  "briefChange": "Change my answers",
+  "briefChange": "Change your answers",
   "briefAskTitle": "Quick questions",
   "briefQuestionOf": "Question {n} of {all}",
   "@briefQuestionOf": {
@@ -2189,7 +2189,7 @@
   "familyTitle": "Family and sharing",
   "familySharedWithYou": "Shared with you",
   "familyNomineeFor": "You are nominee for",
-  "familyNomineeCan": "As nominee, you can let a verified hospital read their records in an emergency. You never see them.",
+  "familyNomineeCan": "As nominee, you let a verified hospital read their records in an emergency. You never see them.",
   "familyNobody": "Nothing shared with you",
   "familyNobodyWhy": "Records from your family show here once they share them.",
   "familyLookUntil": "View only, until {day}",
@@ -2459,6 +2459,17 @@
       }
     }
   },
+  "familyConsentLeft": "Consent, {number} {unit} left",
+  "@familyConsentLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "helpTitle": "Help",
   "helpSearch": "Search questions",
   "helpTopicName": "{topic, select, sos{Emergencies} records{Records} visits{Visits} other{Account}}",
@@ -2531,7 +2542,7 @@
     }
   },
   "helpTopics": "Topics",
-  "helpTopic": "{topic, select, sos{SOS and emergencies} records{Records and ABHA} visit{A visit} payment{A payment} order{A medicine order} recordAccess{Someone opened my records} consentRequest{A consent request} other{Something else}}",
+  "helpTopic": "{topic, select, sos{SOS and emergencies} records{Records and ABHA} visit{A visit} payment{A payment} order{A medicine order} recordAccess{Someone opened your records} consentRequest{A consent request} other{Something else}}",
   "@helpTopic": {
     "placeholders": {
       "topic": {
@@ -2900,7 +2911,7 @@
       }
     }
   },
-  "insuranceShowCard": "Show my card",
+  "insuranceShowCard": "Show your card",
   "insuranceMember": "Member number",
   "insuranceGroup": "Group {number}",
   "@insuranceGroup": {
@@ -3763,6 +3774,7 @@
   },
   "medicinesNothingToShare": "Nothing to share yet",
   "medicinesNothingToShareDo": "Add a medicine first. Then a meal plan can match it.",
+  "medicinesOnWay": "On its way",
   "pharmacyTitle": "Pharmacy",
   "pharmacyOrders": "Your orders",
   "pharmacyNoMedicines": "No medicines yet",
@@ -3828,7 +3840,7 @@
   "pharmacyCheckedWhy": "Your prescriptions go with the order. A registered pharmacist checks them before dispatch. Sold by licensed pharmacies.",
   "pharmacyFromHome": "Distance from your home",
   "pharmacyFromHere": "Distance from where you are",
-  "pharmacyUseHere": "Use my location",
+  "pharmacyUseHere": "Use your location",
   "pharmacyLocationOff": "Location is off for this app",
   "pharmacyOpenMap": "Open the map",
   "pharmacyOnMap": "Pharmacy",
@@ -4362,14 +4374,12 @@
       }
     }
   },
-  "privacyWhoSaw": "Who saw your records",
+  "privacyWhoSaw": "Who looked",
   "privacyRights": "Your data rights",
   "privacyComplain": "Make a complaint",
   "privacyNotNow": "Not now",
   "privacyTitle": "Privacy",
   "privacyCanSee": "Can see your records",
-  "privacyAll": "All",
-  "privacySayAll": "All who can see your records",
   "privacySayViewer": "{name} can see some of your records, {left}",
   "@privacySayViewer": {
     "placeholders": {
@@ -4390,7 +4400,7 @@
   "privacyStopAll": "Stop all sharing",
   "privacyStopAllAsk": "Stop all sharing?",
   "privacyStopAllStays": "Emergency access stays as you set it.",
-  "privacyStopAllEnds": "Every share, consent and assistant ends now",
+  "privacyStopAllEnds": "Every share, consent and AI access ends now",
   "privacyStopAllSeen": "What was seen or saved stays",
   "privacyStopAllNext": "Next visits may ask again",
   "privacyStopAllDo": "Stop all",
@@ -4453,7 +4463,7 @@
     }
   },
   "privacyDetails": "Details",
-  "privacyServers": "Scan, sync, share and export run on our servers, for that task only.",
+  "privacyServers": "This phone reads your reports. Sharing, export and a backup use our servers.",
   "privacyResearchAsk": "Join anonymous research?",
   "privacyResearchSub": "Only trends, with your identity removed.",
   "privacyResearchNames": "No name, contacts or documents",
@@ -4741,7 +4751,7 @@
   "privacySaySee": "See your data: what we hold and who receives it",
   "privacyDownload": "Download",
   "privacyDownloadIn": "In 2 days",
-  "privacySayDownload": "Download my data, in 2 days, as PDF and FHIR R4",
+  "privacySayDownload": "Download your data, in 2 days, as PDF and FHIR R4",
   "privacyCorrect": "Correct",
   "privacyCorrectWhat": "Your details",
   "privacyWithdraw": "Withdraw",
@@ -4758,7 +4768,7 @@
   },
   "privacyErase": "Erase",
   "privacyEraseWhat": "For good",
-  "privacySayErase": "Erase my data, for good. Closes your account",
+  "privacySayErase": "Erase your data, for good. Closes your account",
   "privacyNotice": "Privacy notice",
   "privacyAnswerIn": "Answer within {n} days",
   "@privacyAnswerIn": {
@@ -5023,7 +5033,6 @@
   "privacyAiOnlyReads": "Only reads",
   "privacyAiEndsItself": "Ends by itself",
   "privacyAiSevenDays": "Ends after 7 days",
-  "privacyAiListed": "Every read listed",
   "privacyAiLastRead": "Read {when}",
   "@privacyAiLastRead": {
     "placeholders": {
@@ -5060,6 +5069,17 @@
   "privacyAiBorn": "Add your date of birth first",
   "privacyAiBornWhy": "Assistants are only for adults.",
   "privacyAiBornAdd": "Your details",
+  "privacyManage": "Manage",
+  "privacySayManage": "Manage who can see your records",
+  "privacyAiEvery": "Every read",
+  "privacyAiReadToday": "Read today, {time}",
+  "@privacyAiReadToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "profileLanguage": "Language",
   "profileLanguageBoth": "English or हिन्दी",
   "profileLanguageSet": "The app is in English now",
@@ -5353,40 +5373,12 @@
   "recordsLog": "Log a reading",
   "recordsNoReadings": "No readings yet",
   "recordsNoReadingsWords": "Write down a reading, or connect a device.",
-  "recordsThisOne": "This one needs a look",
-  "recordsAskDoctor": "Ask your doctor what it means.",
+  "recordsAskDoctor": "Ask your doctor what it means",
   "recordsOwn": "You added this one yourself.",
   "recordsBlank": "Blank",
   "recordsCorrected": "Corrected by you",
   "recordsLeftBlank": "Left blank by you",
   "recordsNotChecked": "Not checked",
-  "recordsSayRange": "Range {low} to {high}",
-  "@recordsSayRange": {
-    "placeholders": {
-      "low": {
-        "type": "String"
-      },
-      "high": {
-        "type": "String"
-      }
-    }
-  },
-  "recordsSayUpTo": "Range up to {high}",
-  "@recordsSayUpTo": {
-    "placeholders": {
-      "high": {
-        "type": "String"
-      }
-    }
-  },
-  "recordsSayFrom": "Range from {low}",
-  "@recordsSayFrom": {
-    "placeholders": {
-      "low": {
-        "type": "String"
-      }
-    }
-  },
   "recordsLabRange": "Lab range: {range}",
   "@recordsLabRange": {
     "placeholders": {
@@ -5656,7 +5648,7 @@
   "recordsChoose": "Choose where it belongs",
   "recordsSaveUnder": "Save under",
   "recordsSaveUnderSub": "This never changes the document",
-  "recordsSave": "Save to my records",
+  "recordsSave": "Save to your records",
   "recordsSaveOpen": "Save, {n} not checked",
   "@recordsSaveOpen": {
     "placeholders": {
@@ -5798,7 +5790,6 @@
       }
     }
   },
-  "recordsLookAt": "Needs a look",
   "recordsRest": "The rest",
   "recordsAllOf": "All {n}",
   "@recordsAllOf": {
@@ -5865,6 +5856,28 @@
       }
     }
   },
+  "recordsResults": "{n, plural, =1{1 of {all} results needs a look} other{{n} of {all} results need a look}}",
+  "@recordsResults": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsCompare": "Compare it with the paper",
+  "recordsAlsoWatch": "Also keep an eye on",
+  "recordsNothingElse": "Nothing else stands out",
+  "recordsMoreToCompare": "{n} more to compare with the paper",
+  "@recordsMoreToCompare": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "remindersTitle": "Reminders",
   "remindersAdd": "Add a reminder",
   "remindersEveryDay": "Every day",
@@ -5878,14 +5891,7 @@
   },
   "remindersBrief": "Morning brief",
   "remindersWeek": "Your week",
-  "remindersMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
-  "@remindersMedicines": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
+  "remindersMedicines": "Medicines",
   "remindersOwn": "Reminder",
   "remindersSay": "{name}, {time}, reminder",
   "@remindersSay": {
@@ -5924,6 +5930,14 @@
   "remindersTestSoon": "A test rings in 10 seconds",
   "remindersTestRings": "Test: your reminders ring",
   "remindersOff": "Off",
+  "remindersTimes": "{n, plural, =1{Once a day} other{{n} times a day}}",
+  "@remindersTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "researchTitle": "New research",
   "researchTopics": "Choose topics",
   "researchTopicsStay": "Your choice stays on this phone.",
@@ -8190,10 +8204,10 @@
   "deleteAbha": "Your ABHA stays",
   "deleteTick": "I understand: after 14 days it can’t be undone",
   "deleteTickFirst": "Tick the box first",
-  "deleteDo": "Delete my account",
+  "deleteDo": "Delete your account",
   "deleteBusy": "Closing your account…",
-  "deleteKeep": "Keep my account",
-  "deleteCopyFirst": "Download my data first",
+  "deleteKeep": "Keep your account",
+  "deleteCopyFirst": "Download your data first",
   "deleteCopyWait": "Your copy comes by {day}. Wait for it before you delete.",
   "@deleteCopyWait": {
     "placeholders": {

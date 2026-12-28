@@ -21,6 +21,7 @@ class PolicyView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, p = policy, hospitals = p.cashlessHospitals;
     final today = ref.watch(nowProvider).indiaDay, day = context.say.date(p.renewsOn, year: true);
+    final left = context.sumBeside(p.leftPaise, cover: p.coverPaise);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -30,7 +31,8 @@ class PolicyView extends ConsumerWidget {
             size: 220,
             label: w.insuranceSayLeft(context.say.money(p.leftPaise), context.say.money(p.coverPaise)),
             children: [
-              DiscNumber(context.sumBeside(p.leftPaise, cover: p.coverPaise)),
+              DiscNumber(left.$1),
+              if (left.$2 case final unit?) DiscTitle(unit),
               DiscSmall(w.insuranceLeft(context.shortSum(p.coverPaise))),
             ],
           ),
