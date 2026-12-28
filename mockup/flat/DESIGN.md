@@ -44,6 +44,8 @@ Contrast is measured, light / dark. Every value is in `app/tokens.css`, and no o
 | `--fg` | `#0F172A` | `#F1F5F9` | text | 17 / 17 on the page |
 | `--muted` | `#475569` | `#B3C0D2` | support text | 7.6 / 8.6 on a card |
 | `--action` | `#1F5FD6` | `#2F6BE0` | filled button, chosen | 5.7 / 4.9 with white words |
+| `--mark` | `#1F5FD6` | `#9CC0FF` | your own value on a ring, bar or line | 3.1 / 3.0 against the target behind it |
+| `--band` | `#A5BFEE` | `#4668A8` | the target | always with the target in words |
 | `--action-text` | `#1A50B6` | `#9CC0FF` | words you can press | 7.3 / 8.6 on a card |
 | `--amber-text` | `#8A4B08` | `#F9CB77` | keep an eye on this | 6.8 / 10.4 on a card |
 | `--red-text` | `#B01B1B` | `#FFA3A3` | overdue, destroys | 7.0 / 8.3 on a card |
@@ -56,7 +58,8 @@ Contrast is measured, light / dark. Every value is in `app/tokens.css`, and no o
 | Rest | filled, grey or a word | `.btn`, `.key`, `.pill` |
 | Pressed | shrinks to 97% and gets darker, in 90 ms. A row turns grey | everything you press |
 | Chosen | filled, with a tick or a filled icon | `Pills`, `MSeg`, tab bar, `.tick` |
-| Not yet | grey, and the words say what is missing: "Pick a doctor first" | `:disabled` |
+| Not yet | half as strong as a grey button that works, and the words say what is missing: "Pick a doctor first" | `:disabled` |
+| Acts at once | the name of the row is blue. A row that opens something has an arrow instead | `.row` |
 | Waiting | a ring that turns, or grey bars in the shape of what comes. After 2.4 seconds it says that it is slow | `StateLoading`, `.spin` |
 | Switched | the knob slides over, a 12 ms buzz | `MSwitch`, `MCheck`, a picked row |
 | Worked | a green tick draws itself, one line says what happened, a 12 ms buzz. A dose taken shows it in the dial on Home, where you were looking | `MToast`, `Done`, `Dial` |
@@ -90,12 +93,23 @@ For 350 ms after a page or sheet opens, the second tap of a double tap is ignore
 | `app/motion.js` | every movement and the buzz |
 | `app/art.jsx` | our own pictograms in two flat tones, drawn as vectors |
 | `app/parts.jsx` | the seven parts that need other markup here: tab bar, button bar, message, dial, SOS, tick, body figure |
+| `landing/` | the landing page in this look, see below |
+| `check.mjs`, `serve.mjs` | the check, and the small server and browser it shares with `landing/shots.mjs` |
 | `../neu/app/*.jsx` | the screens, the shared parts, the sample data. Change a feature there, once |
 
 The parts, page types and the rules for words are the same as in [`../neu/DESIGN.md`](../neu/DESIGN.md#parts), and so
 are its fixed points (QR codes, no red cross, "above target" is not a diagnosis). They are not repeated here.
 
 A new part goes into `kit.css` first and is used by a screen second. If it only makes sense in one look, it is wrong.
+
+## Landing page
+
+`landing/` has the words of [`../../site`](../../site) and the same behaviour, in this look. The live page in `site/` is not touched.
+Open it from the root of the repo, because it takes the logo and the font from `site/assets`: `python3 -m http.server`, then
+`/mockup/flat/landing/`. After a change to the app, `node landing/shots.mjs` takes the pictures of the phone again.
+
+To make it the live page: copy `landing/` over `site/`, put `app/tokens.css` beside it, and shorten the paths that start with
+`../../../site/` and `../app/`. A push of `site/` to `main` publishes, so the owner decides when.
 
 ## Drawn from
 

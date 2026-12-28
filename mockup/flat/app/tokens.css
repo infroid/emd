@@ -16,19 +16,24 @@
 
   /* glass: 88% solid, so text on it never depends on what is behind */
   --glass-page: rgb(248 250 252 / .86);
-  --glass-card: rgb(255 255 255 / .88);
+  --glass-card: rgb(255 255 255 / .9);
+  --glass-menu: var(--glass-card);
+  --glass-bar: rgb(255 255 255 / .88);   /* the bars at the bottom. In dark they take the page, so cards pass under them */
   --blur: blur(20px) saturate(1.5);
+  --blur-sheet: blur(20px) brightness(1.5);   /* undoes the scrim behind a sheet, or white glass would look grey */
 
   /* ink */
   --fg: #0F172A;
   --muted: #475569;
-  --faint: #64748B;                 /* chevrons and empty marks, never words */
+  --faint: #5D6C83;                 /* chevrons, empty marks, the word on a button that is not ready */
 
   /* act, chosen */
   --action: #1F5FD6; --action-press: #1A50B6;
   --action-text: #1A50B6;
   --tint: #E6EEFC;                  /* behind something chosen */
-  --band: #A5BFEE;                  /* your target range on a scale */
+  --mark: #1F5FD6;                  /* your own value on a ring, a bar or a line. The strongest blue on the page */
+  --band: #A5BFEE;                  /* the target it is read against */
+  --off: #7888A0;                   /* a switch that is off */
   --thumb: #FFFFFF;                 /* the chosen part of a row of segments */
   --pic: #1F5FD6; --pic-soft: #BCCFF3;   /* pictograms, two tones */
   /* done, for a moment, right after you did it */
@@ -43,6 +48,7 @@
   --e1: 0 1px 2px rgb(var(--shade) / .07), 0 2px 10px rgb(var(--shade) / .05);
   --e2: 0 1px 3px rgb(var(--shade) / .08), 0 10px 30px rgb(var(--shade) / .14);
   --e3: 0 -8px 40px rgb(var(--shade) / .18);
+  --e-bar: 0 -1px 0 rgb(var(--shade) / .05), 0 -4px 20px rgb(var(--shade) / .06);
 
   color-scheme: light;
 }
@@ -58,6 +64,9 @@
 
   --glass-page: rgb(12 19 34 / .86);
   --glass-card: rgb(27 38 63 / .9);
+  --glass-bar: rgb(12 19 34 / .88);
+  --glass-menu: rgb(38 50 77 / .95);     /* a menu lies on cards, so it is one step lighter */
+  --blur-sheet: var(--blur);
 
   --fg: #F1F5F9;
   --muted: #B3C0D2;
@@ -66,8 +75,10 @@
   --action: #2F6BE0; --action-press: #4A80EA;
   --action-text: #9CC0FF;
   --tint: #21365F;
+  --mark: #9CC0FF;
   --band: #4668A8;
-  --thumb: #43547C;
+  --off: #32405F;
+  --thumb: #3A4A70;
   --pic: #6FA2FA; --pic-soft: #3A5690;
   --ok: #4ADE80; --ok-tint: #173B2B;
   --amber: #F0A52B; --amber-text: #F9CB77; --amber-tint: #3B2E17;
@@ -77,6 +88,7 @@
   --e1: 0 1px 2px rgb(0 0 0 / .35);
   --e2: 0 10px 30px rgb(0 0 0 / .5);
   --e3: 0 -8px 40px rgb(0 0 0 / .5);
+  --e-bar: 0 -1px 0 rgb(255 255 255 / .1);
 
   color-scheme: dark;
 }
@@ -107,6 +119,7 @@
 
   --top: 44px;                      /* the status bar */
   --bar: 60px;                      /* the top bar under it */
+  --safe: 30px;                     /* free space under the bottom bars, for the home line of the phone */
 
   /* one set of timings, see motion.js. Things arrive quickly and never bounce */
   --t-press: .09s; --t-move: .2s;

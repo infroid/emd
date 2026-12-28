@@ -81,7 +81,7 @@ function SosBig(props) {
 function OrDefs() {
   return (
     <defs>
-      <linearGradient id="emd-body-on"><stop stopColor="var(--action)" /></linearGradient>
+      <linearGradient id="emd-body-on"><stop stopColor="var(--mark)" /></linearGradient>
       <linearGradient id="emd-body-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stopColor="white" /><stop offset="1" stopColor="white" stopOpacity="0" /></linearGradient>
       <mask id="emd-body-end" maskUnits="userSpaceOnUse" x="-20" y="-20" width="382" height="404"><rect x="-20" y="-20" width="382" height="404" fill="url(#emd-body-fade)" /></mask>
       <filter id="emd-body-skin" filterUnits="userSpaceOnUse" x="-20" y="-20" width="382" height="480" colorInterpolationFilters="sRGB">

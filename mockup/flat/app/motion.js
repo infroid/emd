@@ -21,9 +21,14 @@
     e.preventDefault(); e.stopPropagation();
   }, true);
 
+  /* the middle of a sheet shows a line above its buttons while there is more to read under them */
+  const LONG = '.sheet > .body.long', more = (b) => b.classList.toggle('below', b.scrollHeight - b.clientHeight - b.scrollTop > 4);
+  addEventListener('toggle', (e) => { const b = e.target.closest && e.target.closest(LONG); if (b) more(b); }, true);   // a part was folded out
+
   /* the top bar gets its shadow once the page has moved under it */
   addEventListener('scroll', (e) => {
-    const t = e.target, s = t.classList && t.classList.contains('scroll') && t.closest('.screen');
+    const t = e.target; if (t.matches && t.matches(LONG)) more(t);
+    const s = t.classList && t.classList.contains('scroll') && t.closest('.screen');
     if (s) s.classList.toggle('scrolled', t.scrollTop > 4);
   }, true);
 
@@ -59,14 +64,30 @@
   /* the first page */
   const rise = (el, o = {}) => { const all = o.all || []; if (!still() && el) all.push(play(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 })); return all; };
 
-  function sheetIn(el) { guard(); if (!still()) play(el, [{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 320 }); }
+  /* pull a sheet down by its handle, or tap the handle, to close it: the same as a tap on the page behind */
+  function pull(el) {
+    const h = el.querySelector(':scope > .handle'), scrim = el.previousElementSibling; if (!h || !scrim || !scrim.matches('.sheet-scrim')) return;
+    let from = null, by = 0;
+    const close = () => { scrim.click(); setTimeout(() => { if (el.isConnected) back(); }, 60); };   // still there: the sheet had a reason to stay, or went one step back
+    const back = () => { if (!el.style.transform) return; if (!still()) play(el, [{ transform: el.style.transform }, { transform: 'none' }], { duration: 200 }); el.style.transform = ''; };
+    h.setAttribute('role', 'button'); h.setAttribute('aria-label', 'Close'); h.tabIndex = -1;   // with a keyboard it is Escape
+    h.addEventListener('pointerdown', (e) => { if (e.button) return; from = e.clientY; by = 0; try { h.setPointerCapture(e.pointerId); } catch (_) { /* the finger has already left */ } });
+    h.addEventListener('pointermove', (e) => { if (from === null) return; by = Math.max(0, e.clientY - from) * el.offsetHeight / el.getBoundingClientRect().height; el.style.transform = by ? `translateY(${by}px)` : ''; });
+    h.addEventListener('pointerup', () => { if (from === null) return; from = null; if (by > 80) close(); else back(); });
+    h.addEventListener('pointercancel', () => { from = null; back(); });
+    h.addEventListener('click', () => { if (by < 4) close(); });
+  }
+  function sheetIn(el) {
+    guard(); pull(el); const b = el.querySelector(LONG); if (b) more(b);
+    if (!still()) play(el, [{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 320 });
+  }
 
   /* anything that is about to leave the page keeps a still copy that goes out the way it came */
   function sinkCopy(el, how = 'sheet') {
     if (!el || !el.parentNode || still()) return;
     const c = el.cloneNode(true), host = el.parentNode, toast = el.classList.contains('m-toast');
     c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); c.removeAttribute('role'); c.style.pointerEvents = 'none'; c.classList.add('leaving-copy');
-    const frames = how === 'sheet' ? [{ transform: 'none' }, { transform: 'translateY(100%)' }] : how === 'scrim' ? [{ opacity: 1 }, { opacity: 0 }]
+    const frames = how === 'sheet' ? [{ transform: el.style.transform || 'none' }, { transform: 'translateY(100%)' }] : how === 'scrim' ? [{ opacity: 1 }, { opacity: 0 }]
       : [{ transform: 'none', opacity: 1 }, { transform: toast ? 'translateY(-12px)' : 'scale(.97)', opacity: 0 }];
     queueMicrotask(() => {
       if (!host.isConnected) return;
