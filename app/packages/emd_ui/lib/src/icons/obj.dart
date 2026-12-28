@@ -136,6 +136,7 @@ enum Obj {
   vial('vial.webp'),
   video('video.webp'),
   watch('watch.webp'),
+  water('water.webp'),
   xray('xray.webp');
 
   const Obj(this.file);

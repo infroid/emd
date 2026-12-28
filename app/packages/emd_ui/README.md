@@ -70,7 +70,7 @@ A new part gets a file in `lib/src/parts`, a line in `lib/emd_ui.dart`, an entry
 | Bill or claim · money, refund · card · bank | `receipt` · `cash` · `card` · `bank` |
 | Order · parcel · on its way · done | `bag` · `box` · `scooter` · `tick` |
 | Family, contacts · children · help, the control room of an SOS · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
-| SOS · a crew that is named · an alert, a reminder · food, meal plan | `sos` · `ambulance` · `bell` · `calorie` |
+| SOS · a crew that is named · an alert, a reminder · food, meal plan · drinking water | `sos` · `ambulance` · `bell` · `calorie` · `water` |
 | Video visit · advice, message | `video` · `chat` |
 | Law, rules and your rights · report misuse · delete · language | `scales` · `flag` · `bin` · `translate` |
 | Take a photo · picture · this phone · scan a code · watch | `camera` · `photo` · `mobile` · `scan` · `watch` |

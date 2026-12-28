@@ -130,6 +130,7 @@ Obj measureObj(Measure m) => switch (m.id) {
   'haemoglobin' => Obj.blood,
   'hba1c' || 'ldl' || 'creatinine' || 'tsh' || 'vitaminD' || 'b12' => Obj.lab,
   'appetite' => Obj.stomach,
+  'water' => Obj.water,
   'mood' => Obj.smile,
   'energy' => Obj.sun,
   'stress' || 'headache' => Obj.dizzy,
