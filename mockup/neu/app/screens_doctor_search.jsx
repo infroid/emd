@@ -58,7 +58,7 @@ function applyFilters(list, f) {
   const q = (f.q || '').trim().toLowerCase();
   if (q) out = out.filter(d => `${d.name} ${d.spec} ${(d.subspec || []).join(' ')} ${d.college} ${d.hospital}`.toLowerCase().includes(q));
   if (f.mode !== 'any' && f.mode !== 'In person') out = out.filter(d => d.online);
-  if (f.online) out = out.filter(d => d.online);
+  if (f.online) out = out.filter(d => d.online && isReal(d));
   if (f.minExp) out = out.filter(d => d.expYr >= f.minExp);
   if (f.minRating) out = out.filter(d => d.ratingNum >= f.minRating);
   if (f.gender !== 'any') out = out.filter(d => d.gender === f.gender);
@@ -94,9 +94,9 @@ const openDoc = (nav, d, mode) => nav.push('docProfile', { id: d.id, gen: String
 // One doctor in a list: who, when, how much. Everything else is on their page
 // A sorted list shows what it is sorted by
 function DocRow({ d, nav, spec, mode, sort }) {
-  const by = { top: `Rated ${d.rating}`, near: `${d.distKm} km away`, exp: `${d.expYr} years` }[sort] || (spec && (SHORT_SPEC[d.specKey] || d.specKey));
-  const when = d.nextSlot.replace(',', '').replace('Tomorrow', 'Sat').replace(/ ([AP]M)/, '\u00a0$1');   // the demo's today is Friday
-  return <MRow lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={!isReal(d) ? 'Not verified yet' : by ? `${by}, ${when.replace('Today', 'today')}` : when} tone={isReal(d) ? '' : 'warn'} value={`₹${visitFee(d, mode)}`} onClick={() => openDoc(nav, d, mode)} />;
+  const by = { top: `Rated ${d.rating}`, near: `${d.distKm} km away`, exp: `${d.expYr} years of practice` }[sort], what = spec && (SHORT_SPEC[d.specKey] || d.specKey);
+  const when = d.nextSlot.replace(',', '').replace('Tomorrow', 'Sat').replace(/ /g, '\u00a0');   // the demo's today is Friday
+  return <MRow lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={!isReal(d) ? 'Not verified yet' : what && by ? `${what}, ${by.replace('Rated', 'rated')}` : what || by ? `${what || by}, ${when.replace('Today', 'today')}` : when} tone={isReal(d) ? '' : 'warn'} value={`₹${visitFee(d, mode)}`} onClick={() => openDoc(nav, d, mode)} />;
 }
 
 const SORTS = [['relevance', 'Best match'], ['near', 'Nearest'], ['feeLow', 'Lowest fee'], ['top', 'Top rated'], ['exp', 'Most experience']];
@@ -112,7 +112,7 @@ function DocFilterSheet({ applied, onApply, onClose }) {
     <BottomSheet title="Filters" onClose={onClose} foot={<div className="btns"><MButton variant="quiet" onClick={() => setF(emptyFilters({ q: f.q, spec: f.spec }))}>Clear</MButton><MButton onClick={() => onApply(f)}>Show {n}</MButton></div>}>
       <div className="stack l">
         <MSeg label="Visit type" options={opts([['any', 'Any'], ['Video', 'Video'], ['In person', 'In person'], ['Voice', 'Voice']])} value={f.mode} onChange={v => set('mode', v)} />
-        <Pills label="Sort by" options={opts(SORTS)} value={f.sort} onChange={v => set('sort', v)} />
+        <div><SectionLabel>Sort by</SectionLabel><Pills label="Sort by" options={opts(SORTS)} value={f.sort} onChange={v => set('sort', v)} /></div>
         {slide('Fee', 'feeMax', 1500, 50, f.feeMax ? `Up to ₹${f.feeMax}` : 'Any')}
         <div>
           <MRow title="Free today" end={<MSwitch label="Free today" on={f.online} onChange={v => set('online', v)} />} />
@@ -121,10 +121,10 @@ function DocFilterSheet({ applied, onApply, onClose }) {
         <MDisclosure label={folded(f) ? `More filters, ${folded(f)} on` : 'More filters'} open={unfold}>
           <div className="stack l">
             {slide('Experience', 'minExp', 20, 1, f.minExp ? `${f.minExp} years or more` : 'Any')}
-            <MSeg label="Rating" options={opts([[0, 'Any'], [4, '4+'], [4.5, '4.5+'], [4.8, '4.8+']])} value={f.minRating} onChange={v => set('minRating', v)} />
+            <div><SectionLabel>Rating</SectionLabel><MSeg label="Rating" options={opts([[0, 'Any'], [4, '4+'], [4.5, '4.5+'], [4.8, '4.8+']])} value={f.minRating} onChange={v => set('minRating', v)} /></div>
             <MSeg label="Gender" options={opts([['any', 'Anyone'], ['F', 'Women'], ['M', 'Men']])} value={f.gender} onChange={v => set('gender', v)} />
-            <Pills label="Qualification" options={['MD', 'MS', 'DM', 'DNB', 'MCh']} value={f.degrees} onChange={flip('degrees')} />
-            <Pills label="Language" options={opts([['EN', 'English'], ['HI', 'हिन्दी'], ['KN', 'ಕನ್ನಡ'], ['TA', 'தமிழ்'], ['TE', 'తెలుగు'], ['GU', 'ગુજરાતી']])} value={f.langs} onChange={flip('langs')} />
+            <div><SectionLabel>Qualification</SectionLabel><Pills label="Qualification" options={['MD', 'MS', 'DM', 'DNB', 'MCh']} value={f.degrees} onChange={flip('degrees')} /></div>
+            <div><SectionLabel>Language</SectionLabel><Pills label="Language" options={opts([['EN', 'English'], ['HI', 'हिन्दी'], ['KN', 'ಕನ್ನಡ'], ['TA', 'தமிழ்'], ['TE', 'తెలుగు'], ['GU', 'ગુજરાતી']])} value={f.langs} onChange={flip('langs')} /></div>
           </div>
         </MDisclosure>
       </div>

@@ -309,7 +309,7 @@ function ScreenAbhaProfile({ nav }) {
     if (nav.stackKeys().includes('abhaHub')) nav.popTo('abhaHub'); else { nav.popTo('abhaCard'); nav.replace('abhaHub'); }
     nav.toast(tr('ABHA unlinked', 'ABHA हटाया गया'), 'link-45deg');
   };
-  const autoLabel = tr('Link new records by itself', 'नए रिकॉर्ड अपने-आप जोड़ें');
+  const autoLabel = tr('Auto-link new records', 'नए रिकॉर्ड अपने-आप जोड़ें');
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('ABHA profile', 'ABHA प्रोफ़ाइल')}

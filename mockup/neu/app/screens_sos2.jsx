@@ -13,7 +13,7 @@ function runTestAlert() {
   const now = window.DB.now(), t = now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toUpperCase();
   window.DB.INCIDENTS.unshift({
     id: `inc-test-${now.getTime()}`, sim: true, kind: 'Test alert', icon: 'broadcast-pin', tone: 'green', status: 'Simulated',
-    when: `${now.toLocaleDateString([], { weekday: 'short' })} · ${t}`, responder: 'Nobody, this was a simulation',
+    when: incNow(), responder: 'Nobody, this was a simulation',
     outcome: 'A test in this demo. Nobody was told and nothing was sent.',
     timeline: [[t, 'Test started in this demo'], [t, 'No message or call was sent']], shared: [],
   });

@@ -12,11 +12,19 @@ const SPEC_WORDS = {
   Anaesthesiology: 'Anaesthesia', Vascular: 'Blood vessels', Neurosurgery: 'Brain and spine surgery', 'Speech therapy': 'Speech and voice', Geriatrics: 'Older people',
 };
 
+// More words people search with, for a clinician to confirm. Signs of an emergency are left out on purpose: they belong to SOS
+const SPEC_ALSO = {
+  'General medicine': 'fever cold cough flu', Dentistry: 'tooth dental', Dermatology: 'acne rash eczema', Pediatrics: 'child baby', Cardiology: 'bp blood pressure hypertension cholesterol',
+  Orthopedics: 'knee pain back pain shoulder pain joint pain fracture', ENT: 'sinus hearing tonsils', Ophthalmology: 'eye vision glasses glaucoma cataract', Psychiatry: 'anxiety depression stress sleep',
+  Gastroenterology: 'acidity gas constipation', Pulmonology: 'asthma breathing', Neurology: 'migraine headache', Endocrinology: 'sugar thyroid pcos', Nutrition: 'weight', Physiotherapy: 'back pain',
+  Nephrology: 'kidney stone', Allergy: 'dust pollen', Rheumatology: 'joint pain', Hepatology: 'jaundice fatty liver', Hematology: 'anaemia', Geriatrics: 'elderly',
+};
+
 function ScreenSpecialties({ nav }) {
   const { SPECIALTIES } = window.DB, [q, setQ] = useState(''), query = q.trim().toLowerCase();
   const word = (s) => SPEC_WORDS[s.label] || s.label, specs = SPECIALTIES.filter((s) => SPEC_WORDS[s.label]);   // the list comes with the most booked first
   const row = (s) => <MRow key={s.label} title={word(s)} sub={word(s) === s.label ? undefined : s.label} onClick={() => nav.push('specialtyDocs', { spec: s.label })} />;
-  const byWord = (a, b) => word(a).localeCompare(word(b)), hits = specs.filter((s) => `${s.label} ${word(s)}`.toLowerCase().includes(query));
+  const byWord = (a, b) => word(a).localeCompare(word(b)), hits = specs.filter((s) => `${s.label} ${word(s)} ${SPEC_ALSO[s.label] || ''}`.toLowerCase().includes(query));
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Specialities" />
@@ -53,7 +61,7 @@ function ScreenSpecialtyDocs({ nav, params }) {
         {list.length ? <Slab>{list.map((d) => <DocRow key={d.id} d={d} nav={nav} sort={show} />)}</Slab>
           : <StateEmpty icon="clock" title="No one is free today" actionLabel={`Show all ${all.length}`} onAction={() => setShow('all')}>You can still book a time later.</StateEmpty>}
       </div>
-      {filter && <DocFilterSheet applied={emptyFilters({ spec })} onApply={(filters) => { setFilter(false); nav.push('docResults', { filters }); }} onClose={() => setFilter(false)} />}
+      {filter && <DocFilterSheet applied={emptyFilters({ spec, online: show === 'now', ...(show === 'top' && { sort: 'top' }) })} onApply={(filters) => { setFilter(false); nav.push('docResults', { filters }); }} onClose={() => setFilter(false)} />}
     </>
   );
 }
@@ -199,4 +207,4 @@ function ScreenApptDetail({ nav, params }) {
   );
 }
 
-Object.assign(window, { SPEC_WORDS, ScreenSpecialties, ScreenSpecialtyDocs, ScreenPayment, ScreenApptDetail });
+Object.assign(window, { SPEC_WORDS, SPEC_ALSO, ScreenSpecialties, ScreenSpecialtyDocs, ScreenPayment, ScreenApptDetail });

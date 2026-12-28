@@ -174,11 +174,11 @@ function NomineeSheet({ nav, nominee, setNominee, onClose }) {
 
 function ScreenDataRights({ nav, params }) {
   const A = useAbha(), [sheet, setSheet] = useRtState((params && params.erase) ? 'erase' : null), close = () => setSheet(null);
-  const [mine, setMine] = useRtState(window.DB.RIGHTS || { nominee: null, reqs: [] }), { nominee, reqs } = mine, keep = (x) => setMine(window.DB.RIGHTS = { ...mine, ...x }), setNominee = (n) => keep({ nominee: n });   // kept when you leave the page
+  const [, redraw] = useRtState(0), mine = window.DB.RIGHTS || { nominee: null, reqs: [] }, { nominee, reqs } = mine, keep = (x) => { window.DB.RIGHTS = { ...(window.DB.RIGHTS || mine), ...x }; redraw(n => n + 1); }, setNominee = (n) => keep({ nominee: n });   // kept when you leave the page
   const ask = (kind, days) => {
     if (window.NetSim.offline) { nav.toast('You are offline. Nothing was asked for', 'cloud-slash'); return; }
     const r = { ref: rtRef('DR'), kind, due: rtDue(days) };
-    keep({ reqs: [r, ...reqs] });
+    keep({ reqs: [r, ...(window.DB.RIGHTS || mine).reqs] });
     nav.toast(`${kind} due by ${r.due}`);
   };
   return (

@@ -4,11 +4,11 @@ const { useState, useEffect, useRef } = React;
 
 function ScreenDocProfile({ nav, params }) {
   const d = enrichDoc(params && params.gen || window.DB.DOCTORS.find((x) => x.id === params.id) || window.DB.DOCTORS[0]);
-  const [saved, setSaved] = useState(false), ok = d.verified && d.reg, want = params && params.mode;   // the visit type the list was narrowed to
+  const { SAVED } = window.DB, [saved, setSaved] = useState(SAVED.has(d.id)), ok = d.verified && d.reg, want = params && params.mode;   // the visit type the list was narrowed to
   const book = (mode) => () => nav.push('booking', { id: d.id, doc: d, mode });
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="sr">Doctor</span>} trailing={<MIconBtn icon={saved ? 'heart-fill' : 'heart'} ariaLabel={saved ? 'Saved. Tap to remove' : 'Save this doctor'} onClick={() => { setSaved(!saved); nav.toast(saved ? 'Removed from saved' : 'Saved', 'heart'); }} />} />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title={<span className="sr">Doctor</span>} trailing={<MIconBtn icon={saved ? 'heart-fill' : 'heart'} ariaLabel={saved ? 'Saved. Tap to remove' : 'Save this doctor'} onClick={() => { SAVED[saved ? 'delete' : 'add'](d.id); setSaved(!saved); nav.toast(saved ? 'Removed from saved' : 'Saved', 'heart'); }} />} />
       <div className="scroll">
         <Who initials={d.initials} name={d.name} sub={`${d.spec}, ${d.hospital}`} />
         <div className="gap" />
@@ -57,7 +57,8 @@ function ScreenBooking({ nav, params }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={d.name} sub={old ? 'Move your visit' : d.spec} />
       <div className="scroll">
         {!old && <MSeg label="Visit type" options={['Video', 'Voice', 'In person', 'Chat']} value={mode} onChange={setMode} />}
-        <p className="small muted gap-t">{{ Video: '20 minutes by video', Voice: '15 minutes by phone', 'In person': `30 minutes at ${d.hospital}`, Chat: `${d.name} answers in writing within 24 hours, Monday to Saturday. Not for urgent problems` }[mode]}</p>
+        <p className="small muted gap-t">{{ Video: '20 minutes by video', Voice: '15 minutes by phone', 'In person': `30 minutes at ${d.hospital}`, Chat: `${d.name} answers in writing within 24 hours, Monday to Saturday` }[mode]}</p>
+        {chat && <p>Not for urgent problems. In an emergency call&nbsp;112.</p>}
         {!chat && <><SectionLabel>June</SectionLabel>
         <Days days={BOOK_DAYS.map(([dow, date, free]) => ({ key: date, dow, date, off: !free || date < first, aria: `${dow} ${date} June${free && date >= first ? '' : ', full'}` }))} value={day} onChange={pickDay} />
         <SectionLabel>{dayName} {day}</SectionLabel>
@@ -173,7 +174,7 @@ function ScreenVideoCall({ nav, params }) {
         </div>
         {cc && <div className="stack s" aria-live="polite">
           <p>{connected ? 'Triglycerides are only slightly above range, so diet first, no medication yet.' : 'Captions start once you are connected.'}</p>
-          {both && connected && <p lang="hi">ट्राइग्लिसराइड थोड़ा ही ज़्यादा है, इसलिए पहले खानपान, अभी कोई दवा नहीं।</p>}
+          {both && connected && <p lang="hi">ट्राइग्लिसराइड थोड़ा ही ज़्यादा है, इसलिए पहले खानपान, अभी कोई दवा नहीं।</p>}
           <p className="small muted">Automatic {both ? 'translation' : 'captions'}, may contain errors</p>
         </div>}
         {offer && <Slab className="pad"><div className="stack" role="alert">
@@ -189,8 +190,8 @@ function ScreenVideoCall({ nav, params }) {
       </div>
 
       {more && (
-        <BottomSheet title={d.name} sub={appt ? `${appt.spec}, ${appt.when}, ${appt.time}` : d.spec} onClose={() => setMore(false)}>
-          <MRow icon="badge-cc" title="Captions" sub="English, written automatically" end={<MSwitch label="Captions" on={cc} onChange={(v) => { setCc(v); if (!v) setBoth(false); setMore(false); }} />} />
+        <BottomSheet title={d.name} sub={appt ? `${appt.spec}, ${appt.when}, ${appt.time}` : d.spec} onClose={() => setMore(false)} foot={<MButton variant="quiet" block onClick={() => setMore(false)}>Close</MButton>}>
+          <MRow icon="badge-cc" title="Captions" sub={both ? 'English and Hindi' : 'English, written automatically'} end={<MSwitch label="Captions" on={cc} onChange={(v) => { setCc(v); if (!v) setBoth(false); setMore(false); }} />} />
           <MRow icon="translate" title="Translate" sub="Between Hindi and English" end={<MSwitch label="Translate" on={both} onChange={(v) => { setBoth(v); if (v) setCc(true); setMore(false); }} />} />
           <MRow icon="chat-dots" title="Chat" sub="The call goes on" onClick={() => { setMore(false); nav.push('chat', { id: d.id, doc: d }); }} />
         </BottomSheet>

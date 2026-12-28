@@ -9,6 +9,8 @@ function ScreenRx({ nav }) {
   const { RX, CAT_RECORDS, medTypeImg } = window.DB, papers = CAT_RECORDS.rx.length, [past, setPast] = useState(false);
   const active = RX.filter(r => r.active), done = RX.filter(r => !r.active);
   const low = active.filter(supplyLow).sort((a, b) => a.left - b.left), steady = active.filter(r => !supplyLow(r));
+  const weeks = active.map(twoWeeks).filter(Boolean), all = weeks.reduce((n, w) => n + w.perDay, 0);
+  const week = Array.from({ length: 7 }, (_, i) => weeks.reduce((n, w) => n + w.days[7 + i] * w.perDay, 0) / all), share = (v) => `${Math.round(v * 100)}%`;
   const row = (r, sub, tone) => <MRow key={r.id} pic={medTypeImg(r.type).replace(/^.*\/|\.webp$/g, '')} title={`${r.name} ${r.dose}`} sub={sub} tone={tone} onClick={() => nav.push('rxDetail', { id: r.id })} />;
   return (
     <>
@@ -23,10 +25,12 @@ function ScreenRx({ nav }) {
           {steady.map(r => row(r, r.freq))}
           {!low.length && <MRow icon="bag" title="Pharmacy" sub="Refills, orders, prescriptions" onClick={() => nav.push('pharmacy')} />}
         </Slab>
-        <SectionLabel>94% taken this week</SectionLabel>
-        <Beads values={[1, 1, .5, 1, 1, 1, .3]} labels={['F', 'S', 'S', 'M', 'T', 'W', 'T']} label="Doses taken each day: five full days, one part, today in progress" />
+        {all > 0 && <>
+          <SectionLabel>{share(week.reduce((a, b) => a + b, 0) / 7)} taken, last 7 days</SectionLabel>
+          <Beads values={week} labels={WEEK_OF} label={`Doses taken each day: ${week.map((v, i) => `${doseDay(7 + i)} ${share(v)}`).join(', ')}`} />
+        </>}
       </div>
-      {past && <BottomSheet title="Past medicines" onClose={() => setPast(false)} foot={<MButton variant="quiet" block onClick={() => setPast(false)}>Close</MButton>}>{done.map(r => row(r, r.by))}<MRow pic="report" title="Prescription history" sub={papers ? `${countOf(papers, 'paper')} saved` : 'Papers you add are kept here'} onClick={() => nav.push('catDetail', { id: 'rx' })} /></BottomSheet>}
+      {past && <BottomSheet title="Past medicines" onClose={() => setPast(false)} foot={<MButton variant="quiet" block onClick={() => setPast(false)}>Close</MButton>}>{done.map(r => row(r, r.by))}<SectionLabel>Papers</SectionLabel><MRow icon="folder2" title="Prescription history" sub={papers ? `${countOf(papers, 'paper')} saved` : 'Papers you add are kept here'} onClick={() => nav.push('catDetail', { id: 'rx' })} /></BottomSheet>}
     </>
   );
 }
@@ -50,7 +54,7 @@ const daysSummary = (days) => {
 };
 
 const EVERY_DAY = [true, true, true, true, true, true, true];
-const REMINDERS = [['Morning', '08:00'], ['Midday', '13:00'], ['Evening', '16:00'], ['Night', '21:00']];
+const REMINDERS = [['Morning', '08:00'], ['Midday', '13:00'], ['Evening', '18:00'], ['Night', '21:00']];
 
 // The reminders of one medicine: switch one on, tap it to change its time and days
 function ReminderSheet({ list, setList, onClose }) {
@@ -84,14 +88,15 @@ function ReminderSheet({ list, setList, onClose }) {
 }
 
 // The last 14 full days of a medicine with fixed times: how much of each day was taken, oldest first.
-// The sample data only has a share, so the missed doses are spread over the days the same way every time
-const MISSED_ON = [9, 4, 12, 1, 7, 10, 2];
+// The sample data only has a share, so the missed doses are spread over the days the same way every time, on other days for each medicine
+const MISSED_ON = [9, 4, 12, 1, 7, 10, 2], WEEK_OF = ['F', 'S', 'S', 'M', 'T', 'W', 'T'];
+const doseDay = (i) => new Date(2026, 4, 29 + i).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }).replace(',', '');   // 29 May is the first of the 14 days
 function twoWeeks(r) {
   const perDay = r.active && ({ 'Twice daily': 2, 'Three times daily': 3 }[r.freq] || (/^(once|daily)/i.test(r.freq) && 1));
   if (!perDay || !r.adherence) return null;
   const total = 14 * perDay, taken = Math.round(total * r.adherence / 100), days = Array(14).fill(1);
-  for (let i = 0; i < total - taken; i++) days[MISSED_ON[i % MISSED_ON.length]] -= 1 / perDay;
-  return { total, taken, missed: total - taken, days };
+  for (let i = 0; i < total - taken; i++) days[MISSED_ON[(i + r.id) % MISSED_ON.length]] -= 1 / perDay;
+  return { total, taken, missed: total - taken, days, perDay };
 }
 
 function ScreenRxDetail({ nav, params }) {
@@ -124,11 +129,11 @@ function ScreenRxDetail({ nav, params }) {
         </Dial>
         <div className="gap-l" />
         <Slab>
-          <MRow icon="clock" title={r.freq} sub={`${r.by}, ${countOf(r.refills, 'refill')} left`} />
+          <MRow icon="clock" title={r.freq} sub={r.active && !r.refills ? `No refills left, ask ${r.by}` : `${r.by}, ${countOf(r.refills, 'refill')} left`} tone={r.active && !r.refills ? 'warn' : ''} />
           {r.active && <MRow icon="alarm" title="Reminders" sub={on.length ? on.map(x => fmtTime(x.time)).join(', ') : 'None set'} onClick={() => setSheet('reminders')} />}
           {r.active && <MRow icon="bell" title="Refill alert" sub={`When ${refillAt} ${unit} are left`} onClick={() => edit('threshold', refillAt)} />}
           {gen && <MRow icon="tag" title={`Save ${Math.round((1 - gen.price / (MED_PRICES[r.id] || 120)) * 100)}% with a generic`} sub={gen.name} onClick={() => setSheet('substitution')} />}
-          {two ? <MRow icon="graph-up" title="Taken, last 14 days" value={`${two.taken} of ${two.total}`} onClick={() => setSheet('taken')} /> : !r.active && <MRow icon="graph-up" title="Taken" value={`${r.adherence}%`} />}
+          {two ? <MRow icon="graph-up" title="Taken" sub="Last 14 days" value={`${two.taken} of ${two.total}`} onClick={() => setSheet('taken')} /> : !r.active && <MRow icon="graph-up" title="Taken" value={`${r.adherence}%`} />}
         </Slab>
       </div>
       {r.active && <Foot><div className="btns"><MButton variant={low ? 'secondary' : 'primary'} onClick={() => setSheet('dose')}>Log a dose</MButton><MButton variant={low ? 'primary' : 'secondary'} onClick={order}>Order refill</MButton></div></Foot>}
@@ -138,10 +143,11 @@ function ScreenRxDetail({ nav, params }) {
       {sheet === 'substitution' && <MedConfirmSheet nav={nav} rx={r} kind="substitution" onConfirm={() => nav.push('refillCart', { add: r.id, generic: true })} onClose={close} />}
       {sheet === 'taken' && (
         <BottomSheet title="Taken, last 14 days" sub={two.missed ? `${two.taken} of ${two.total} doses, ${two.missed} missed` : `All ${two.total} doses`} onClose={close} foot={<MButton variant="quiet" block onClick={close}>Close</MButton>}>
-          {[['5 to 11 June', 7], ['29 May to 4 June', 0]].map(([week, from]) => { const days = two.days.slice(from, from + 7); return (
+          {[['5 to 11 June', 7], ['29 May to 4 June', 0]].map(([week, from]) => { const days = two.days.slice(from, from + 7), gone = days.map((d, i) => d < 1 && `${d > 0 ? `${Math.round((1 - d) * two.perDay)} of ${two.perDay} ` : ''}on ${doseDay(from + i)}`).filter(Boolean), said = gone.length ? `Missed ${gone.join(', ')}` : 'All taken'; return (
             <React.Fragment key={week}>
               <SectionLabel>{week}</SectionLabel>
-              <Beads values={days} labels={['F', 'S', 'S', 'M', 'T', 'W', 'T']} label={`${week}: ${days.filter(d => d === 1).length} of 7 days complete`} />
+              <Beads values={days} labels={WEEK_OF} label={`${week}. ${said}`} />
+              <p className="small muted gap-t" aria-hidden="true">{said}</p>
             </React.Fragment>
           ); })}
         </BottomSheet>
@@ -246,7 +252,7 @@ function ScreenRxNew({ nav }) {
 
         {step === 1 && <div className="fields">
           <MField label="Strength" placeholder={`Such as ${eg}`} help="The number and the unit, exactly as on the pack" {...field('strength')} />
-          <MField label="Active ingredient, if you know it" placeholder="Such as Acetaminophen" help="Helps to spot interactions" {...field('salt')} />
+          <MField label="Active ingredient, if you know it" placeholder="Such as Acetaminophen" help="We check it against your allergies" {...field('salt')} />
           <MField label="Prescribed by, if anyone" placeholder="Doctor’s name" {...field('by')} />
         </div>}
 

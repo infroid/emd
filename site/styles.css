@@ -76,7 +76,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .switch[aria-checked="false"] .knob { transform: translateX(38px); }   /* the knob rests on the theme you are not in */
 /* on a phone the links wait behind one key. It opens without a script */
 .menu { display: none; } .menu .key { width: 46px; min-height: 46px; justify-content: center; font-size: 24px; } .menu[open] summary { --up: 0; --dent: 1; background: var(--well); color: var(--action-text); }
-.menu nav { position: absolute; right: var(--side); top: 72px; display: grid; min-width: 210px; padding: 12px 28px; border-radius: 28px; } .menu nav a { line-height: 52px; font-weight: 600; text-decoration: none; }
+.menu nav { position: absolute; right: var(--side); top: 72px; display: grid; min-width: 210px; padding: 12px 28px; border-radius: 28px; outline: 1px solid var(--edge); } .menu nav a { line-height: 52px; font-weight: 600; text-decoration: none; }
 
 /* ---------- one phone that stays while the words go by ---------- */
 .story { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; padding: 0 var(--side); }
@@ -129,7 +129,7 @@ details p { padding: 0 64px 28px 0; color: var(--muted); max-width: 40rem; }
   :root { --t-text: 17px; }
   .track { display: none; } .menu { display: block; } .bar { grid-template-columns: 1fr auto auto; gap: 14px; height: 76px; }
   .story { display: block; } .hero { min-height: 0; padding: 32px 0 48px; } .hero p { font-size: 18px; }
-  .stage { top: 76px; z-index: 5; height: 54svh; --ph: 580px; align-items: start; grid-template-rows: 100%; overflow: hidden; overflow: clip; margin: 0 calc(var(--side) * -1); background: var(--bg); }
+  .stage { top: 76px; z-index: 5; height: 54svh; --ph: 580px; align-items: start; grid-template: 100% / 100%; overflow: hidden; overflow: clip; margin: 0 calc(var(--side) * -1); background: var(--bg); }
   .stage .dish { width: 360px; margin-top: 30px; } .phone { margin-top: 20px; }
   .stage::after { content: ''; grid-area: 1 / 1; align-self: end; width: 100%; height: 96px; background: linear-gradient(transparent, var(--bg) 88%); z-index: 6; }
   .stage .play { z-index: 7; margin: 0 20px 8px 0; } .path { display: none; }

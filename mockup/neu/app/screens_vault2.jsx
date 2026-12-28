@@ -92,7 +92,7 @@ function ScreenAccessLog({ nav }) {
         {[...new Set(ACCESS_LOG.map(day))].map(d => (
           <React.Fragment key={d}>
             <SectionLabel>{d}</SectionLabel>
-            <Slab>{ACCESS_LOG.filter(e => day(e) === d).map(e => <MRow key={e.who} lead={<Avatar>{e.initials}</Avatar>} title={e.who} sub={saw(e)} tone={vaUrgent(e) ? 'warn' : ''} onClick={() => setOpen(e)} />)}</Slab>
+            <Slab>{ACCESS_LOG.filter(e => day(e) === d).map(e => <MRow key={e.who + e.when} lead={<Avatar>{e.initials}</Avatar>} title={e.who} sub={saw(e)} tone={vaUrgent(e) ? 'warn' : ''} onClick={() => setOpen(e)} />)}</Slab>
           </React.Fragment>
         ))}
         <p className="small muted gap-t">Tap an entry you do not recognise to report it.</p>

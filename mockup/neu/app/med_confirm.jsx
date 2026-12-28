@@ -43,7 +43,8 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
   const P = window.usePatient ? window.usePatient() : null;
   const patient = (P && P.active) || { name: (window.DB.USER || {}).name, rel: 'My vault', self: true };
   const a = medAdmin(rx);
-  const [actual, setActual] = useMcState(nowHHMM);
+  const [actual, setActual] = useMcState(nowHHMM), [, tick] = useMcState(0);
+  useMcEffect(() => { const t = setInterval(() => tick(n => n + 1), 10000); return () => clearInterval(t); }, []);   // the time goes on while the sheet is open
   const last = window.DB.DOSES.filter(x => x.id === rx.id).sort((x, y) => x.min - y.min).pop();
   const doneRef = useMcRef(false), timer = useMcRef(0);
   useMcEffect(() => () => clearTimeout(timer.current), []);

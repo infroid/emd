@@ -60,14 +60,15 @@ function measure({ SIZES }) {
 await new Promise(r => server.listen(0, '127.0.0.1', r));   // this machine only
 const base = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
 const first = await ctx.newPage(); await first.goto(base + '?still'); await first.waitForSelector('.screen.live');
-const names = args.length ? args : await first.evaluate(() => Object.keys(window.SCREENS)); await first.close();
+const screens = await first.evaluate(() => Object.keys(window.SCREENS)), names = args.length ? args : screens; await first.close();
+const unknown = names.filter(n => !screens.includes(n.split('?p=')[0])); if (unknown.length) { console.error(`No such screen: ${unknown.join(', ')}`); process.exit(1); }   // the app would open its first page instead
 const queue = [...names], out = {};
 await Promise.all(Array.from({ length: 3 }, async () => {
   const p = await ctx.newPage(); let cur; p.on('pageerror', e => { if (cur) (out[cur] ||= { notes: [] }).notes.push('script error: ' + e.message.slice(0, 140)); });
   for (; (cur = queue.shift());) {
     const [key, params] = cur.split('?p=');
     await p.goto(`${base}?still&s=${key}${params ? '&p=' + encodeURIComponent(params) : ''}`); await p.waitForSelector('.screen.live', { timeout: 6000 }).catch(() => {});
-    await p.waitForFunction(() => !document.querySelector('.screen.live [aria-busy=true]'), null, { timeout: 4000 }).catch(() => {}); await p.waitForTimeout(250);
+    await p.waitForFunction(() => !document.querySelector('.screen.live [aria-busy=true]'), null, { timeout: 4000 }).catch(() => (out[cur] ||= { notes: [] }).notes.push('still loading after 4 seconds')); await p.waitForTimeout(250);
     for (const c of click ? click.split('||') : []) { await p.locator('.screen.live >> ' + c).first().click({ timeout: 2500 }).catch(() => (out[cur] ||= { notes: [] }).notes.push(`nothing to click at ${c}`)); await p.waitForTimeout(450); }
     const r = await p.evaluate(measure, { SIZES }).catch(e => ({ notes: ['did not open: ' + e.message.slice(0, 120)] }));
     r.notes = [...((out[cur] || {}).notes || []), ...r.notes]; out[cur] = r;

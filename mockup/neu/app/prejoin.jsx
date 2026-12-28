@@ -32,7 +32,8 @@ function PreJoinSheet({ doctor, appt, test: only, onCancel, onJoin }) {
   const [rec, setRec] = usePjState(false);
   const [busy, setBusy] = usePjState({}), asking = usePjRef({}), joined = usePjRef(false);   // one open question per device
   const [offline, setOffline] = usePjState(pjOffline());
-  const [checking, setChecking] = usePjState(false);
+  const [checking, setChecking] = usePjState(false), [, tick] = usePjState(0);
+  usePjEffect(() => { const t = setInterval(() => tick(n => n + 1), 10000); return () => clearInterval(t); }, []);   // the time goes on while the sheet is open
   const [env, setEnv] = usePjState({ ...PjMedia.env });
   // Outside the time of the visit there is no call to join yet, only the test.
   const onTime = !!appt && env.onTime === appt.id, shut = !only && !!appt && !onTime && apptGate(appt), test = only || shut;
@@ -112,8 +113,9 @@ function PreJoinSheet({ doctor, appt, test: only, onCancel, onJoin }) {
         <p id="pj-sub">{only ? 'Turn each one on to try it. Nothing is sent.' : shut === 'late' ? `It was held until ${apptClock(appt, 10)}. Write to ${doctor.name} to find a new time.` : shut ? `You can join on ${apptDay(appt)} from ${apptClock(appt, -15)}. Try your camera and microphone now, nothing is sent.` : `${doctor.name}, ${appt ? `${appt.when}, ${appt.time}` : 'now'}. Everything is off until you turn it on.`}</p>
         <div className="body long">
           {offline && <StateLine icon="cloud-slash" tone="warn" act={checking ? 'Checking…' : 'Try again'} onAct={retry} busy={checking}>You are offline</StateLine>}
-          {row('camera-video', 'Camera', camNote, env.camBlocked && 'warn', cam, (v) => ask('camera', v), 'camera')}
+          {/* above the switch, so the switch stays under the finger when the sheet grows */}
           {cam && <div className="finder" style={{ width: '100%', height: 150 }} role="img" aria-label="Your camera picture. Only you see it"><Avatar large>{window.DB.USER.initials}</Avatar></div>}
+          {row('camera-video', 'Camera', camNote, env.camBlocked && 'warn', cam, (v) => ask('camera', v), 'camera')}
           {row('mic', 'Microphone', micNote, env.micMissing && 'warn', mic, (v) => ask('mic', v), 'mic')}
           {!test && row('record-circle', 'I agree to a recording', rec ? 'You start and stop it during the visit' : 'Optional. The visit goes ahead either way', '', rec, setRec)}
           <ProtoBox>

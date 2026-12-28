@@ -9,7 +9,7 @@ function ScreenAbhaDependents({ nav }) {
   const first = sheet && sheet.name && sheet.name.split(' ')[0];
   const start = () => { setSheet(null); nav.toast(tr('Starting ABHA creation…', 'ABHA बनाना शुरू…'), 'person-plus'); };
   const row = (d) => (d.abha
-    ? <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={d.abha} onClick={() => nav.push('familyMember', { n: d.name, r: d.rel, tone: d.tone, i: d.initials, score: d.id === 'd_raj' ? 71 : 88 })} />
+    ? <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={d.abha} />
     : <MRow key={d.id} lead={<Avatar>{d.initials}</Avatar>} title={d.name} sub={`${abhaWords(tr, d.rel)}, ${tr('no ABHA', 'ABHA नहीं')}`} value={tr('Create', 'बनाएँ')} valueTone="act-text" ariaLabel={tr(`Create ABHA for ${d.name}`, `${d.name} का ABHA बनाएँ`)} onClick={() => setSheet(d)} />);
   return (
     <>

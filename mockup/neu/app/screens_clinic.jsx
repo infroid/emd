@@ -22,7 +22,7 @@ const DX_FILE = {
   ],
   meds: [
     { id: 1, name: 'Metformin 500 mg', when: 'Morning and night, after food', days: '30 days', said: 'Metformin 500 ko 1000 mg per day', change: 'Was 500 mg a day, now 1,000 mg' },
-    { id: 2, name: 'Glimepiride 1 mg', when: '1 tablet, morning, before breakfast', days: '30 days', said: 'glimepiride 1 mg subah shuru karo' },
+    { id: 2, name: 'Glimepiride 1 mg', when: '1 tablet, morning, before breakfast', days: '30 days', said: 'glimepiride 1 mg subah shuru karo', isNew: true },
     { id: 3, name: 'Telmisartan 40 mg', when: '1 tablet, morning', days: 'continue' },
   ],
   maybe: ['Type 2 diabetes, uncontrolled', 'Hypertension', 'Peripheral neuropathy, suspected'], dx: ['Type 2 diabetes, uncontrolled'], tests: DX_TESTS, advice: 'Log fasting sugar daily', back: 14,
@@ -173,7 +173,7 @@ function DxMedSheet({ med, allergy, who, onSave, onRemove, onClose }) {
     <BottomSheet title={med ? med.name : 'Add a medicine'} sub={!med ? undefined : med.said ? `You said “${med.said}”` : med.typed ? 'You typed this' : 'From the last prescription'} onClose={onClose}
       foot={<div className="stack s"><MButton block onClick={save}>{!med ? 'Add medicine' : med.change && !med.ok ? 'Confirm this dose' : 'Save'}</MButton>{med && <MButton variant="quiet" red block onClick={onRemove}>Remove</MButton>}</div>}>
       <div className="fields">
-        {med && med.change && <MBanner tone="warn" title={med.change}>The dose is not the same as last time.</MBanner>}
+        {med && med.change && <MBanner tone="warn" title={med.change}>{med.isNew ? 'You changed what the draft said.' : 'The dose is not the same as last time.'}</MBanner>}
         {field('name', 'Medicine and strength', 'Such as Metformin 500 mg')}
         {field('when', 'How much and when', 'Such as 1 tablet at night')}
         {field('days', 'For how long', 'Such as 30 days')}
@@ -202,7 +202,7 @@ function DxPartSheet({ part, rx, set, offer, onClose }) {
   );
 }
 
-const dxNew = (m) => (m.typed || (m.said && !m.change) ? 'New, ' : '');   // not on the last prescription
+const dxNew = (m) => (m.typed || m.isNew ? 'New, ' : '');   // not on the last prescription
 function ScreenDxRx({ nav, params }) {
   const [p] = useState(() => dxFind(params)), f = p.file || {}, who = dxFirst(p), given = params || {};
   const [rx, setRx] = useState(() => dxDraft(p));
@@ -230,17 +230,17 @@ function ScreenDxRx({ nav, params }) {
       </>
     );
   }
-  const many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, fresh = rx.meds.filter(dxNew).length;
   const part = (key, title, sub, none) => <MRow title={title || none} sub={title ? sub : undefined} onClick={() => setSheet(key)} />;
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Prescription" sub={p.name} />
       <div className="scroll">
-        <h2 className="say">{due.length ? `${many(due.length, 'dose')} changed, please confirm` : clash ? 'One medicine cannot stay' : empty ? 'Nothing is written yet' : 'Ready for you to sign'}</h2>
+        <h2 className="say">{due.length ? `${many(due.length, 'dose')} changed${fresh ? `, ${many(fresh, 'medicine')} new` : ''}` : clash ? 'One medicine cannot stay' : empty ? 'Nothing is written yet' : 'Ready for you to sign'}</h2>
         <p className="muted">{f.meds ? 'Drafted by AI only from your words and the last prescription. Check each line.' : 'Add what you prescribe. AI adds nothing.'}</p>
         <SectionLabel action="Add" onAction={() => setSheet('add')}>Medicines</SectionLabel>
         {rx.meds.length > 0 && <Slab>
-          {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={<>{dxNew(m)}{m.when}, {m.days.replace(' ', '\u00a0')}{m === check && <span className="s warn">{m.change}</span>}</>} onClick={() => setSheet(m)} />)}
+          {rx.meds.map(m => <MRow key={m.id} title={m.name} sub={<>{m.when}, {m.days.replace(' ', '\u00a0')}{dxNew(m) && <span className="s warn">New medicine</span>}{m === check && <span className="s warn">{m.change}</span>}</>} onClick={() => setSheet(m)} />)}
         </Slab>}
         <div className="gap" />
         {clash ? <MBanner tone="error" title={`${clash.name} is a ${allergy}`}>{who} is allergic to it. Change or remove it.</MBanner>
@@ -559,8 +559,9 @@ function ScreenPxConsent({ nav }) {
         <div className="gap-l" />
         <Slab>
           {PX.grants.map(g => <MRow key={g.id} lead={<Avatar>{g.initials}</Avatar>} title={g.name} sub={g.line} onClick={() => setOpen(g)} />)}
-          <MRow lead={<Avatar><I name="clock-history" /></Avatar>} title="Who saw my records" sub="3 views this week" onClick={() => nav.push('accessLog')} />
         </Slab>
+        <div className="gap-m" />
+        <Slab><MRow lead={<Avatar><I name="clock-history" /></Avatar>} title="Who saw my records" sub="3 views this week" onClick={() => nav.push('accessLog')} /></Slab>
         <SectionLabel>Other uses, only if you agree</SectionLabel>
         <Slab>
           <MRow title="Reminders and check-ins" sub="Needed for follow-up. Turn off to stop." end={use('care', 'Reminders and check-ins')} />

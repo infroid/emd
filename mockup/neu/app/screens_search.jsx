@@ -10,17 +10,18 @@ const SEARCH_RECENT = ['Lipid panel', 'Cardiologist', 'Metformin', 'Blood pressu
 const searchComma = (s) => s.replace(/ · /g, ', ');
 
 // `sub` is shown, `find` is only searched: a doctor is also found by hospital, focus and the everyday name of what they treat
+const VITAL_FIND = { hr: 'pulse', bp: 'bp', glucose: 'blood glucose blood sugar', weight: 'bmi body mass index', steps: 'activity walking', temp: 'fever' };
 function buildSearchIndex() {
   const { CAT_RECORDS, REC_CATS, RX, SPECIALTIES, ORGANS, medTypeImg } = window.DB;
   const records = Object.entries(CAT_RECORDS).flatMap(([cat, rows]) => {
     const meta = REC_CATS.find(c => c.id === cat) || {};
-    return rows.map(r => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: meta.title, icon: meta.icon || 'file-earmark-medical', go: r[4], to: recordTo(cat, r) }));
+    return rows.map(r => ({ kind: 'record', label: r[0], sub: searchComma(r[1]), find: `${meta.title} ${VITAL_FIND[(r[4] || '').slice(6)] || ''}`, icon: meta.icon || 'file-earmark-medical', go: r[4], to: recordTo(cat, r) }));
   });
   return [
     ...records,
-    ...allDoctors().map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: `${d.hospital} ${(d.subspec || []).join(' ')} ${d.specKey} ${SPEC_WORDS[d.specKey] || ''}`, lead: d.initials, id: d.id, gen: String(d.id).startsWith('gen-') ? d : null })),
+    ...allDoctors().map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: `${d.hospital} ${(d.subspec || []).join(' ')} ${d.specKey} ${SPEC_WORDS[d.specKey] || ''} ${SPEC_ALSO[d.specKey] || ''}`, lead: d.initials, id: d.id, gen: String(d.id).startsWith('gen-') ? d : null })),
     ...RX.map(r => ({ kind: 'med', label: `${r.name} ${r.dose}`, sub: r.freq, find: r.by, pic: medTypeImg(r.type).replace(/^.*\/|\.webp$/g, ''), id: r.id })),
-    ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, sub: SPEC_WORDS[s.label] !== s.label ? SPEC_WORDS[s.label] : undefined, find: 'speciality' })),
+    ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, sub: SPEC_WORDS[s.label] !== s.label ? SPEC_WORDS[s.label] : undefined, find: `speciality ${SPEC_ALSO[s.label] || ''}` })),
     ...Object.entries(ORGANS).map(([id, o]) => ({ kind: 'organ', label: o.label, find: 'body map', id })),
     { kind: 'page', label: 'Meal plan', sub: 'For your conditions, from MyFoodCraving', find: 'food diet nutrition', icon: 'egg-fried', to: ['dietSheet'] },
     { kind: 'page', label: 'Vitals', sub: 'Your readings and targets', find: 'log a reading sugar pressure pulse', icon: 'activity', to: ['vitals'] },
@@ -45,11 +46,12 @@ function openSearchHit(nav, it) {
 
 function ScreenSearch({ nav, params }) {
   const [q, setQ] = useSeState(''), [scope, setScope] = useSeState((params && params.scope) || 'all');
-  const input = useSeRef(null), index = useSeMemo(buildSearchIndex, [Object.values(window.DB.CAT_RECORDS).flat().length]), query = q.trim().toLowerCase(), narrow = scope !== 'all';
+  const input = useSeRef(null), index = useSeMemo(buildSearchIndex, [JSON.stringify(window.DB.CAT_RECORDS)]), query = q.trim().toLowerCase(), narrow = scope !== 'all';
   const search = (text) => { setQ(text); input.current.focus(); };
   // names that start with the words come first, then names that hold them, then everything else that matches
-  const rank = (it) => { const i = it.label.toLowerCase().indexOf(query); return i < 0 ? 2 : Math.min(i, 1); };
-  const hits = query ? index.filter(it => searchCovers(it, scope) && `${it.label} ${it.sub || ''} ${it.find}`.toLowerCase().includes(query)).sort((a, b) => rank(a) - rank(b)) : [];
+  const text = (it) => ` ${it.label} ${it.sub || ''} ${it.find} `.toLowerCase();   // a whole word counts more than a part: bp is not bpm
+  const rank = (it) => { const i = it.label.toLowerCase().indexOf(query); return i >= 0 ? Math.min(i, 1) : text(it).includes(` ${query} `) ? 2 : 3; };
+  const hits = query ? index.filter(it => searchCovers(it, scope) && text(it).includes(query)).sort((a, b) => rank(a) - rank(b)) : [];
   const groups = SEARCH_KINDS.map(([kind, label]) => ({ kind, label, all: hits.filter(h => h.kind === kind) })).filter(g => g.all.length);
   return (
     <>

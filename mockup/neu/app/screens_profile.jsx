@@ -40,7 +40,7 @@ function ScreenProfile({ nav }) {
 
 function ScreenAccount({ nav }) {
   const { USER, saveUser, readDay, now } = window.DB, [f, setF] = useState(() => ({ name: USER.name, phone: USER.phone, email: USER.email, dob: USER.dob, sex: USER.sex, address: USER.address })), [tried, setTried] = useState(false);
-  const wrong = { name: !f.name.trim() && 'Enter your name', phone: !/^\+?[\d\s-]{8,}$/.test(f.phone.trim()) && 'Enter a full phone number', email: !/^\S+@\S+\.\S+$/.test(f.email.trim()) && 'Enter a full email address',
+  const wrong = { name: !f.name.trim() && 'Enter your name', phone: !(/^\+?[\d\s-]+$/.test(f.phone.trim()) && f.phone.replace(/\D/g, '').length >= 8) && 'Enter a full phone number', email: !/^\S+@\S+\.\S+$/.test(f.email.trim()) && 'Enter a full email address',
     dob: f.dob.trim() && !(/\d{4}/.test(f.dob) && readDay(f.dob) && readDay(f.dob) <= now()) && 'Enter it like 14 Mar 1991' };
   const field = (k) => ({ value: f[k], onChange: (e) => setF({ ...f, [k]: e.target.value }), error: tried && wrong[k] });
   const save = () => {
@@ -187,10 +187,10 @@ function ScreenPrivacy({ nav }) {
         </Slab>
         <SectionLabel>Your data</SectionLabel>
         <Slab>
-          <MRow icon="eye" title="Who saw my records" onClick={() => nav.push('accessLog')} />
+          <MRow icon="people" title="Who can see my records" sub="Now. Stop any of them" onClick={() => nav.push('abhaConsent', { tab: 'active' })} />
+          <MRow icon="eye" title="Who saw my records" sub="Until now, view by view" onClick={() => nav.push('accessLog')} />
           <MRow icon="clipboard-check" title="Your data rights" sub="See, correct, erase, complain" onClick={() => nav.push('dataRights')} />
           <MRow icon="download" title="Export all data" sub="As FHIR and PDF" chev={false} onClick={() => (window.NetSim.offline ? nav.toast('You are offline. Nothing was exported', 'cloud-slash') : nav.toast('Preparing it. We will tell you when it is ready', 'download'))} />
-          <MRow icon="people" title="Who can see my records" sub="Stop any of them there" onClick={() => nav.push('abhaConsent', { tab: 'active' })} />
           <MRow icon="slash-circle" title="Stop all sharing" onClick={() => setSheet('revoke')} />
           <MRow icon="phone" title="Sign out other devices" onClick={() => setSheet('signout')} />
           <MRow icon="trash3" title="Delete account" sub="Also ends the use of your health data" danger onClick={() => setSheet('erase')} />

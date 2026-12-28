@@ -12,7 +12,7 @@ const sumFor = (ids, gens) => ids.reduce((a, id) => a + effPriceFor(id, gens), 0
 const RX_ONLY = { 1: true, 2: true, 4: true, 5: true, 6: true, 8: true };
 const rxOnly = (id) => !!RX_ONLY[id];
 const onWay = (id) => window.DB.ORDERS.some(o => o.active && (o.ids || []).includes(id));   // ordered here and not delivered yet
-const packOf = (r) => `${r.qty}\u00a0${window.DB.supplyUnit(r.type)}`;
+const packOf = (r) => (r.qty ? `${r.qty}\u00a0${window.DB.supplyUnit(r.type)}` : 'one pack');
 const picOf = (r) => window.DB.medTypeImg(r.type).replace(/^.*\/|\.webp$/g, '');
 const countOf = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const andList = (names) => new Intl.ListFormat('en-GB').format(names);
@@ -96,7 +96,7 @@ function ScreenRefillCart({ nav, params = {} }) {
   const toggle = (id) => setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id]));
   const shown = listed.map(id => active.find(r => r.id === id)), rest = active.filter(r => !listed.includes(r.id)), chosen = active.filter(r => picked.includes(r.id));
   const total = sumFor(chosen.map(r => r.id), gens), withGen = shown.filter(r => genFor(r.id)), needRx = chosen.filter(r => rxOnly(r.id));
-  const row = (r) => { const g = swapped(r.id, gens); return <MRow key={r.id} pic={picOf(r)} title={g ? g.name : `${r.name} ${r.dose.replace(/ /g, '\u00a0')}`} sub={g ? `Instead of ${r.name}, ${packOf(r)}` : `${supplyWords(r)}, pack\u00a0of\u00a0${r.qty}`} value={rupees(effPriceFor(r.id, gens))} picked={picked.includes(r.id)} square onClick={() => toggle(r.id)} />; };
+  const row = (r) => { const g = swapped(r.id, gens); return <MRow key={r.id} pic={picOf(r)} title={g ? g.name : `${r.name} ${r.dose.replace(/ /g, '\u00a0')}`} sub={g ? `Instead of ${r.name}, ${packOf(r)}` : `${supplyWords(r)}${r.qty ? `, pack\u00a0of\u00a0${r.qty}` : ''}`} value={rupees(effPriceFor(r.id, gens))} picked={picked.includes(r.id)} square onClick={() => toggle(r.id)} />; };
   const closeAdd = () => { setListed(l => [...new Set([...l, ...picked])]); setSheet(null); };
   const next = () => { cartDraft = { of: params, listed, picked, gens }; nav.push('pharmacyPick', { items: chosen.map(r => r.id), gens, pharmacy: params.pharmacy }); };
   const g = review && genFor(review.id);
@@ -201,7 +201,7 @@ function ScreenPharmacyCheckout({ nav, params = {} }) {
   const places = { home: ['house', 'Home', USER.address], office: ['building', 'Office', 'WeWork Galaxy, Residency Rd, Bengaluru 560025'] };
   const slots = /tomorrow/i.test(shop.eta) ? RX_SLOTS.slice(2) : [`Today, in about ${shop.eta}`, ...RX_SLOTS];   // never offer today when the pharmacy says tomorrow
   const [slot, setSlot] = useState(slots[0]), [addr, setAddr] = useState('home'), [method, setMethod] = useState('upi'), [sheet, setSheet] = useState(null);
-  const P = usePay(method, (ref) => { const p = { total, pharmacy: shop.name, mode, slot, method, ref, items: lines }; cartDraft = null; window.DB.ORDERS.unshift({ ...freshOrder(p), id: ref, active: true, ids: items }); nav.replace('orderDone', p); });
+  const P = usePay(method, (ref) => { const p = { total, pharmacy: shop.name, mode, slot, method, ref, items: lines, to: pickup ? undefined : places[addr][1] }; cartDraft = null; window.DB.ORDERS.unshift({ ...freshOrder(p), id: ref, active: true, ids: items }); nav.replace('orderDone', p); });
   const way = RX_PAY.find(m => m.id === method), close = () => setSheet(null), choose = (set, v) => () => { set(v); close(); };
   // a failed attempt brings its reason and the button back into view
   const failRef = useRef(null), payRef = useRef(null);
@@ -263,7 +263,7 @@ function ScreenOrderDone({ nav, params }) {
       <div className="scroll">
         <h1 className="sr">Order</h1>
         <Moment obj="bag" title="Order placed">
-          <p>{shop} is checking your prescription. {pickup ? 'We tell you when it is ready.' : `Planned for ${lowerFirst(p.slot || 'today')}.`}</p>
+          <p>{shop} is checking your prescription. {pickup ? 'We tell you when it is ready.' : `Planned for ${lowerFirst(p.slot || 'today')}${p.to ? `, to ${p.to}` : ''}.`}</p>
           <p className="small">{p.method === 'cod' ? `Pay ${rupees(p.total || 0)} on delivery` : `Paid ${rupees(p.total || 0)}`} for {countOf((p.items || []).length, 'medicine')}{p.ref && `, order ${p.ref}`}</p>
         </Moment>
       </div>
@@ -286,7 +286,7 @@ function freshOrder(p) {
   const pickup = p.mode === 'pickup', { RX } = window.DB, last = pickup ? ['Ready to collect', 'Collected'] : ['Out for delivery', 'Delivered'];
   return {
     pharmacy: p.pharmacy || 'Maple Pharmacy', pickup, stage: 1, total: rupees(p.total || 0), partner: '', vehicle: '', otp: '4471',
-    eta: pickup ? 'Usually ready in about 20 min' : `Planned for ${lowerFirst(p.slot || 'today')}`,
+    eta: pickup ? 'Usually ready in about 20 min' : `Planned for ${lowerFirst(p.slot || 'today')}${p.to ? `, to ${p.to}` : ''}`,
     items: (p.items || []).map(x => (Array.isArray(x) ? x : orderLine(RX.find(r => r.id === x) || RX[0], [], 1))),
     steps: [['Order placed', 'Just now'], ['Prescription verified', '~5 min'], ['Packed at store', '—'], ...last.map(t => [t, '—'])],
   };
