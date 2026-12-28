@@ -94,6 +94,156 @@ class AppWordsHi extends AppWords {
   String get sessionEnded => 'आप साइन आउट हैं। फिर से साइन इन करें।';
 
   @override
+  String get helpTitle => 'मदद';
+
+  @override
+  String get helpSearch => 'सवाल खोजें';
+
+  @override
+  String helpTopicName(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'sos': 'आपात स्थिति',
+      'records': 'रिकॉर्ड',
+      'visits': 'मुलाकातें',
+      'other': 'खाता',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpEmergency => 'आपात स्थिति में 112 पर कॉल करें। जब तक कोई सेवा जवाब न दे, मदद पक्की नहीं है।';
+
+  @override
+  String get helpCall112 => '112 पर कॉल करें';
+
+  @override
+  String get helpNone => 'यहाँ अभी कोई जवाब नहीं';
+
+  @override
+  String get helpNoneWhy => 'हमसे चैट करें।';
+
+  @override
+  String get helpNotFound => 'कोई जवाब नहीं मिला';
+
+  @override
+  String get helpNotFoundWhy => 'दूसरा शब्द लिखें, या हमसे चैट करें।';
+
+  @override
+  String get helpClear => 'खोज हटाएँ';
+
+  @override
+  String get helpReachUs => 'हमसे संपर्क';
+
+  @override
+  String get helpAskCall => 'कॉल मँगाएँ';
+
+  @override
+  String get helpSayAskCall => 'अपने खाते के नंबर पर कॉल मँगाएँ';
+
+  @override
+  String get helpAbdm => 'ABDM हेल्पलाइन';
+
+  @override
+  String get helpAbdmFree => '14477, मुफ़्त';
+
+  @override
+  String get helpSayAbdm => 'ABDM हेल्पलाइन, 14477, मुफ़्त, ABHA और KYC की दिक्कत के लिए';
+
+  @override
+  String get helpComplaint => 'शिकायत';
+
+  @override
+  String helpDays(int n) {
+    return '$n दिन';
+  }
+
+  @override
+  String helpSayComplaint(int n) {
+    return 'शिकायत अधिकारी से शिकायत, $n दिनों में जवाब';
+  }
+
+  @override
+  String get helpChat => 'हमसे चैट करें';
+
+  @override
+  String helpCallAsked(String end) {
+    return 'हम $end वाले नंबर पर कॉल करेंगे';
+  }
+
+  @override
+  String get helpCallAlready => 'आप पहले ही कह चुके हैं। हम कॉल करेंगे।';
+
+  @override
+  String get helpNoPhone => 'पहले अपनी जानकारी में नंबर जोड़ें';
+
+  @override
+  String get helpCare => 'EMD Care';
+
+  @override
+  String helpHello(String name) {
+    return 'नमस्ते $name। आज हम क्या मदद करें?';
+  }
+
+  @override
+  String get helpHelloAny => 'नमस्ते। आज हम क्या मदद करें?';
+
+  @override
+  String helpAbout(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'sos': 'यह SOS के बारे में है।',
+      'records': 'यह आपके रिकॉर्ड के बारे में है।',
+      'visit': 'यह आपकी मुलाकात के बारे में है।',
+      'payment': 'यह आपके भुगतान के बारे में है।',
+      'order': 'यह आपके ऑर्डर के बारे में है।',
+      'recordAccess': 'यह इस बारे में है कि आपके रिकॉर्ड किसने देखे।',
+      'consentRequest': 'यह सहमति के अनुरोध के बारे में है।',
+      'other': 'बताएँ, क्या हुआ।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get helpTopics => 'विषय';
+
+  @override
+  String helpTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'sos': 'SOS और आपात स्थिति',
+      'records': 'रिकॉर्ड और ABHA',
+      'visit': 'मुलाकात',
+      'payment': 'भुगतान',
+      'order': 'दवा का ऑर्डर',
+      'recordAccess': 'किसी ने मेरे रिकॉर्ड देखे',
+      'consentRequest': 'सहमति का अनुरोध',
+      'other': 'कुछ और',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpAutomatic(String time) {
+    return '$time, अपने आप भेजा जवाब';
+  }
+
+  @override
+  String get helpYou => 'आप';
+
+  @override
+  String get helpMessage => 'आपका संदेश';
+
+  @override
+  String get helpSend => 'भेजें';
+
+  @override
+  String get helpSending => 'भेज रहे हैं…';
+
+  @override
+  String get helpAttach => 'फ़ाइल जोड़ें';
+
+  @override
+  String get helpTooLong => 'यह बहुत लंबा है। इसे हिस्सों में भेजें।';
+
+  @override
   String get homeMorning => 'सुप्रभात';
 
   @override
@@ -356,6 +506,677 @@ class AppWordsHi extends AppWords {
   String homeEventReadings(int n) {
     return '$n माप जोड़े';
   }
+
+  @override
+  String get insuranceTitle => 'बीमा';
+
+  @override
+  String insuranceAmount(String unit, String n) {
+    String _temp0 = intl.Intl.selectLogic(unit, {'lakh': '$n लाख', 'crore': '$n करोड़', 'other': '$n'});
+    return '$_temp0';
+  }
+
+  @override
+  String insuranceLeft(String cover) {
+    return '$cover में से बाकी';
+  }
+
+  @override
+  String insuranceSayLeft(String left, String cover) {
+    return '$cover के कवर में से $left बाकी';
+  }
+
+  @override
+  String insuranceUsed(String used, String day) {
+    return '$used इस्तेमाल, $day को नया होगा';
+  }
+
+  @override
+  String insuranceEnded(String day) {
+    return 'यह पॉलिसी $day को खत्म हो गई';
+  }
+
+  @override
+  String get insuranceEndedDo => 'इसे नया कराने के लिए बीमा कंपनी से बात करें।';
+
+  @override
+  String get insurancePolicy => 'पॉलिसी';
+
+  @override
+  String get insuranceNone => 'यहाँ अभी कोई बीमा नहीं';
+
+  @override
+  String get insuranceNoneDo => 'इसे जोड़ने में हमारी टीम मदद करेगी।';
+
+  @override
+  String get insuranceAskUs => 'हमसे चैट करें';
+
+  @override
+  String get insuranceClaims => 'क्लेम';
+
+  @override
+  String insuranceNeedYou(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n में आपकी ज़रूरत है',
+      one: '1 में आपकी ज़रूरत है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insuranceThisYear(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'इस साल $n', zero: 'इस साल कोई नहीं');
+    return '$_temp0';
+  }
+
+  @override
+  String get insuranceMedicines => 'दवाएँ';
+
+  @override
+  String insuranceTiers(int from, int to) {
+    return 'कवर में: श्रेणी $from से $to';
+  }
+
+  @override
+  String insuranceTierList(String tiers) {
+    return 'कवर में: श्रेणी $tiers';
+  }
+
+  @override
+  String get insuranceNoTiers => 'कवर में नहीं';
+
+  @override
+  String get insuranceCashless => 'यहाँ कैशलेस';
+
+  @override
+  String insuranceAll(int n) {
+    return 'सभी $n';
+  }
+
+  @override
+  String get insuranceShowCard => 'मेरा कार्ड दिखाएँ';
+
+  @override
+  String get insuranceMember => 'सदस्य नंबर';
+
+  @override
+  String insuranceGroup(String number) {
+    return 'ग्रुप $number';
+  }
+
+  @override
+  String get insuranceDownload => 'कार्ड डाउनलोड करें';
+
+  @override
+  String insuranceClaimed(String sum) {
+    return 'इस साल $sum';
+  }
+
+  @override
+  String insuranceStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'inReview': 'जाँच चल रही है',
+      'documentsNeeded': 'आपको कुछ करना है',
+      'approved': 'मंज़ूर, पैसा अभी नहीं आया',
+      'settled': 'भुगतान हो गया',
+      'rejected': 'नामंज़ूर',
+      'other': '$status',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get insuranceNoAmount => 'रकम अभी पता नहीं';
+
+  @override
+  String insuranceAsked(String document) {
+    String _temp0 = intl.Intl.selectLogic(document, {
+      'prescription': 'बीमा कंपनी ने पर्चा माँगा है',
+      'bill': 'बीमा कंपनी ने बिल माँगा है',
+      'dischargeSummary': 'बीमा कंपनी ने डिस्चार्ज समरी माँगी है',
+      'testReport': 'बीमा कंपनी ने जाँच रिपोर्ट माँगी है',
+      'other': 'बीमा कंपनी ने एक कागज़ माँगा है',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String insuranceStepDone(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {
+      'preApprovalRequested': 'मंज़ूरी माँगी गई',
+      'submitted': 'क्लेम भेजा गया',
+      'documentsAsked': 'बीमा कंपनी ने कागज़ माँगा',
+      'documentsSent': 'कागज़ भेजा गया',
+      'documentsVerified': 'कागज़ जाँचे गए',
+      'payoutReviewed': 'भुगतान जाँचा गया',
+      'approved': 'बीमा कंपनी ने मंज़ूर किया',
+      'rejected': 'बीमा कंपनी ने नामंज़ूर किया',
+      'settled': 'भुगतान हो गया',
+      'other': '$step',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String insuranceStepOpen(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {
+      'documentsSent': 'आपके कागज़ का इंतज़ार',
+      'documentsVerified': 'बीमा कंपनी कागज़ जाँच रही है',
+      'payoutReviewed': 'बीमा कंपनी भुगतान जाँच रही है',
+      'approved': 'बीमा कंपनी की मंज़ूरी का इंतज़ार',
+      'settled': 'भुगतान का इंतज़ार',
+      'other': 'बीमा कंपनी के जवाब का इंतज़ार',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get insuranceNow => 'अभी';
+
+  @override
+  String get insuranceStands => 'क्लेम कहाँ तक पहुँचा';
+
+  @override
+  String get insuranceSteps => 'सभी कदम और जानकारी';
+
+  @override
+  String get insuranceReference => 'नंबर';
+
+  @override
+  String get insuranceKindOf => 'प्रकार';
+
+  @override
+  String insuranceKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'cashless': 'कैशलेस',
+      'reimbursement': 'पैसे वापसी',
+      'outpatient': 'बिना भर्ती की मुलाकात',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get insuranceStarted => 'शुरू हुआ';
+
+  @override
+  String get insuranceVia => 'किससे भेजा';
+
+  @override
+  String insuranceRoute(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {'nhcx': 'NHCX, राष्ट्रीय क्लेम एक्सचेंज', 'other': 'बीमा कंपनी'});
+    return '$_temp0';
+  }
+
+  @override
+  String get insuranceUpload => 'कागज़ भेजें';
+
+  @override
+  String get insuranceStart => 'क्लेम शुरू करें';
+
+  @override
+  String get insuranceNothing => 'आपको कुछ नहीं करना है';
+
+  @override
+  String get insuranceNoClaims => 'अभी कोई क्लेम नहीं';
+
+  @override
+  String get insurancePaid => 'क्या आप पैसे दे चुके हैं?';
+
+  @override
+  String get insuranceNotPaid => 'नहीं, कैशलेस माँगें';
+
+  @override
+  String get insuranceNotPaidSub => 'भर्ती होने से पहले';
+
+  @override
+  String get insurancePayBack => 'हाँ, पैसे वापस चाहिए';
+
+  @override
+  String get insurancePayBackSub => 'जो बिल भरे, वे भेजें';
+
+  @override
+  String insuranceDocument(String document) {
+    String _temp0 = intl.Intl.selectLogic(document, {
+      'prescription': 'पर्चा भेजें',
+      'bill': 'बिल भेजें',
+      'dischargeSummary': 'डिस्चार्ज समरी भेजें',
+      'testReport': 'जाँच रिपोर्ट भेजें',
+      'other': 'कागज़ भेजें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String insuranceOnlyThis(String insurer) {
+    return '$insurer को सिर्फ़ यह फ़ाइल मिलेगी, सिर्फ़ इस क्लेम के लिए।';
+  }
+
+  @override
+  String insuranceOnlyBills(String insurer) {
+    return '$insurer को सिर्फ़ ये बिल और जानकारी मिलेगी, और कुछ नहीं।';
+  }
+
+  @override
+  String insuranceOnlyPlan(String insurer) {
+    return '$insurer और अस्पताल को सिर्फ़ यह जानकारी मिलेगी, और कुछ नहीं।';
+  }
+
+  @override
+  String get insuranceInsurer => 'आपकी बीमा कंपनी';
+
+  @override
+  String insuranceSendTo(String insurer) {
+    return '$insurer को भेजें';
+  }
+
+  @override
+  String get insuranceSending => 'भेज रहे हैं…';
+
+  @override
+  String insuranceSent(String insurer) {
+    return '$insurer को भेज दिया';
+  }
+
+  @override
+  String get insuranceAskCashless => 'कैशलेस माँगें';
+
+  @override
+  String get insuranceHospital => 'अस्पताल';
+
+  @override
+  String get insuranceChoose => 'चुनें';
+
+  @override
+  String get insuranceTreatment => 'इलाज';
+
+  @override
+  String get insuranceTreatmentHint => 'जैसा डॉक्टर ने बताया';
+
+  @override
+  String get insuranceFirstDay => 'भर्ती का पहला दिन';
+
+  @override
+  String insuranceMissing(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'hospital': 'अस्पताल चुनें',
+      'treatment': 'इलाज लिखें',
+      'day': 'दिन चुनें',
+      'title': 'लिखें कि किस चीज़ के लिए',
+      'provider': 'लिखें कि किसे पैसे दिए',
+      'amount': 'कुल रकम रुपये में लिखें',
+      'other': 'कम से कम एक बिल जोड़ें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get insuranceGetBack => 'अपने पैसे वापस पाएँ';
+
+  @override
+  String get insuranceFor => 'किस चीज़ के लिए';
+
+  @override
+  String get insuranceForHint => 'लैब जाँच';
+
+  @override
+  String get insurancePaidTo => 'किसे पैसे दिए';
+
+  @override
+  String get insuranceTotal => 'बिलों की कुल रकम, ₹ में';
+
+  @override
+  String get insuranceAddBill => 'बिल जोड़ें';
+
+  @override
+  String get insuranceAddFile => 'कागज़ जोड़ें';
+
+  @override
+  String insuranceRefused(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'policy_not_active': 'यह पॉलिसी चालू नहीं है',
+      'already_requested': 'इस अस्पताल और दिन के लिए आप पहले ही माँग चुके हैं',
+      'hospital_not_cashless': 'यह अस्पताल अब कैशलेस नहीं है',
+      'day_passed': 'यह दिन बीत चुका है',
+      'bill_already_claimed': 'यह बिल दूसरे क्लेम में है',
+      'claim_closed': 'यह क्लेम बंद हो चुका है',
+      'document_not_asked': 'यह कागज़ बीमा कंपनी के पास पहले से है',
+      'other': 'अपनी भरी जानकारी जाँचें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileLanguage => 'भाषा';
+
+  @override
+  String get profileLanguageYours => 'आपकी भाषा';
+
+  @override
+  String get profileLanguageWhat => 'ऐप, सहमति और सूचनाओं के लिए';
+
+  @override
+  String get profileLanguageSet => 'ऐप अब हिन्दी में है';
+
+  @override
+  String get profileLanguageHere => 'सिर्फ़ इस फ़ोन पर बदली';
+
+  @override
+  String get startApp => 'EaseMyDisease';
+
+  @override
+  String get startWhat => 'आपकी सेहत, एक ही जगह';
+
+  @override
+  String get startRecords => 'रिकॉर्ड';
+
+  @override
+  String get startDoctors => 'डॉक्टर';
+
+  @override
+  String get startMedicines => 'दवाएँ';
+
+  @override
+  String get startSos => 'SOS';
+
+  @override
+  String get startCreate => 'अपना खाता बनाएँ';
+
+  @override
+  String get startHaveOne => 'मेरा खाता पहले से है';
+
+  @override
+  String get startWelcomeBack => 'फिर से स्वागत है';
+
+  @override
+  String get startAbha => 'ABHA';
+
+  @override
+  String get startAbhaWhat => 'सभी रिकॉर्ड के लिए एक हेल्थ ID';
+
+  @override
+  String get startWithAbha => 'ABHA से आगे बढ़ें';
+
+  @override
+  String get startSayAbha => 'ABHA, यानी आयुष्मान भारत हेल्थ अकाउंट से आगे बढ़ें';
+
+  @override
+  String startWay(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {'google': 'Google', 'apple': 'Apple', 'other': 'ईमेल'});
+    return '$_temp0';
+  }
+
+  @override
+  String startSayWay(String way) {
+    return '$way से आगे बढ़ें';
+  }
+
+  @override
+  String get startTerms => 'इस्तेमाल की शर्तें';
+
+  @override
+  String get startNotice => 'गोपनीयता सूचना';
+
+  @override
+  String get startChooseNext => 'किस बात पर सहमत हैं, यह आप आगे चुनेंगे।';
+
+  @override
+  String get startYourEmail => 'आपका ईमेल';
+
+  @override
+  String get startEmail => 'ईमेल';
+
+  @override
+  String get startEmailHow => 'हम एक लिंक भेजते हैं, पासवर्ड नहीं चाहिए।';
+
+  @override
+  String get startEmailWrong => 'सही ईमेल पता लिखें';
+
+  @override
+  String get startEmailWait => 'थोड़ा रुकें, फिर दोबारा भेजें';
+
+  @override
+  String get startSendLink => 'लिंक भेजें';
+
+  @override
+  String get startSending => 'भेज रहे हैं…';
+
+  @override
+  String get startOtherWays => 'साइन इन के दूसरे तरीके';
+
+  @override
+  String get startCheckEmail => 'अपना ईमेल देखें';
+
+  @override
+  String get startLinkSent => 'लिंक भेज दिया गया है';
+
+  @override
+  String get startNotYet => 'अभी साइन इन नहीं हुआ';
+
+  @override
+  String startWorksUntil(String time) {
+    return '$time तक चलेगा';
+  }
+
+  @override
+  String get startOnlyLast => 'सिर्फ़ आखिरी लिंक चलेगा';
+
+  @override
+  String get startSendAgain => 'फिर से भेजें';
+
+  @override
+  String startSendAgainIn(String time) {
+    return '$time में फिर से भेजें';
+  }
+
+  @override
+  String get startLinkAgain => 'नया लिंक भेज दिया गया';
+
+  @override
+  String get startChangeEmail => 'ईमेल बदलें';
+
+  @override
+  String get startPreviewLink => 'कोई ईमेल नहीं जाता। यह उस लिंक की जगह है।';
+
+  @override
+  String get startOpenLink => 'लिंक खोलें';
+
+  @override
+  String get startSigningIn => 'साइन इन हो रहा है…';
+
+  @override
+  String get startNotIn => 'साइन इन नहीं हुआ';
+
+  @override
+  String get startLinkEnded => 'लिंक का समय खत्म हो गया या वह इस्तेमाल हो चुका है।';
+
+  @override
+  String startLinkEndedTo(String email) {
+    return '$email पर भेजा लिंक खत्म हो गया या इस्तेमाल हो चुका है।';
+  }
+
+  @override
+  String get startTryOther => 'फिर कोशिश करें, या दूसरा तरीका चुनें।';
+
+  @override
+  String get startAgain => 'फिर से शुरू करें';
+
+  @override
+  String get startConfirm => 'अपनी जानकारी जाँचें';
+
+  @override
+  String startStep(int at, int all) {
+    return '$all में से कदम $at';
+  }
+
+  @override
+  String get startNumber => 'आपका मोबाइल नंबर';
+
+  @override
+  String get startNameNumber => 'आपका नाम और नंबर';
+
+  @override
+  String get startNumberWhy => 'आपसे संपर्क और SOS के लिए';
+
+  @override
+  String get startName => 'पूरा नाम';
+
+  @override
+  String get startNameMissing => 'अपना नाम लिखें';
+
+  @override
+  String get startPhone => 'मोबाइल नंबर';
+
+  @override
+  String get startPhoneMissing => 'अपना मोबाइल नंबर लिखें';
+
+  @override
+  String get startPhoneTen => '10 अंक, जैसे 98765 43210';
+
+  @override
+  String get startPhoneWrong => 'नंबर जाँचें, सिर्फ़ अंक लिखें';
+
+  @override
+  String get startPhoneChecked => 'पहले से जाँचा हुआ। नए नंबर के लिए कोड चाहिए।';
+
+  @override
+  String get startEmailFixed => 'जाँचा हुआ है, यहाँ नहीं बदल सकते';
+
+  @override
+  String get startNameEmail => 'आपका नाम और ईमेल';
+
+  @override
+  String get startSave => 'सेव करें';
+
+  @override
+  String get startUseNumber => 'यही नंबर रखें';
+
+  @override
+  String get startCollect => 'हम क्या लेते हैं';
+
+  @override
+  String startCollectName(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'identity': 'पहचान',
+      'health': 'रिकॉर्ड',
+      'location': 'स्थान',
+      'other': 'डिवाइस',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String startCollectShort(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'identity': 'आपसे संपर्क',
+      'health': 'साझा करने तक निजी',
+      'location': 'केवल SOS, पास खोजना',
+      'other': 'सुरक्षा, 1 वर्ष',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String startCollectTitle(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'identity': 'पहचान और संपर्क',
+      'health': 'स्वास्थ्य रिकॉर्ड',
+      'location': 'स्थान',
+      'other': 'डिवाइस और सुरक्षा लॉग',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String startCollectWhy(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'identity': 'खाता बनाने और आपसे संपर्क के लिए',
+      'health': 'संभालकर रखने और सिर्फ़ आपके चुने लोगों को दिखाने के लिए',
+      'location': 'केवल SOS या पास की खोज में',
+      'other': 'खाते की सुरक्षा के लिए। 1 वर्ष तक।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String startCollectItems(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'identity': 'नाम, जन्म तिथि, लिंग, मोबाइल, ईमेल, पता',
+      'health': 'रिपोर्ट, पर्चे, एलर्जी और बीमारियाँ, जो आप जोड़ें। माप सिर्फ़ तब, जब आप साझा करें।',
+      'location': 'SOS के दौरान या पास की खोज में आपकी जगह',
+      'other': 'डिवाइस मॉडल, ऐप संस्करण, IP पता, एक्सेस लॉग',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get startConsent => 'आपकी सहमति';
+
+  @override
+  String get startAdult => 'मेरी उम्र 18 वर्ष या अधिक है';
+
+  @override
+  String get startAdultNote => '18 से कम? माता-पिता या अभिभावक से कहें';
+
+  @override
+  String get startHealthData => 'मेरे स्वास्थ्य डेटा का यह उपयोग मुझे स्वीकार है';
+
+  @override
+  String get startHealthDataNote => 'कभी भी वापस लें: गोपनीयता, खाता हटाएँ';
+
+  @override
+  String get startTips => 'सेहत के सुझाव, ज़रूरी नहीं';
+
+  @override
+  String get startTickFirst => 'आगे बढ़ने के लिए पहले दो खाने चुनें।';
+
+  @override
+  String startFullNotice(String version) {
+    return 'पूरी सूचना $version';
+  }
+
+  @override
+  String get startTermsShort => 'शर्तें';
+
+  @override
+  String get startComplaint => 'शिकायत';
+
+  @override
+  String get startAgreeSend => 'सहमत, कोड भेजें';
+
+  @override
+  String get startAgreeFinish => 'सहमत, पूरा करें';
+
+  @override
+  String get startSignedIn => 'साइन इन हो गया';
+
+  @override
+  String get startEnded => 'बहुत देर हो गई। फिर से शुरू करें।';
+
+  @override
+  String get startCheckNumber => 'अपना नाम और नंबर जाँचें';
+
+  @override
+  String get startComplaintTo => 'शिकायत अधिकारी';
+
+  @override
+  String startComplaintDays(int n) {
+    return '$n दिनों में जवाब';
+  }
+
+  @override
+  String get startOfficerName => 'नाम';
+
+  @override
+  String get startOfficerNone => 'अभी तय नहीं';
+
+  @override
+  String get startOfficerAddress => 'पता';
+
+  @override
+  String get startAfterSignIn => 'साइन इन के बाद इसे मदद से भेज सकते हैं।';
 
   @override
   String medicineUnit(String unit, num n) {
@@ -662,6 +1483,143 @@ class AppWordsHi extends AppWords {
       'larynx': 'स्वर यंत्र',
       'mouth': 'जबड़ा और मुँह',
       'other': '$part',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String country(String country) {
+    String _temp0 = intl.Intl.selectLogic(country, {
+      'india': 'भारत',
+      'northAmerica': 'अमेरिका या कनाडा',
+      'britain': 'ब्रिटेन',
+      'spain': 'स्पेन',
+      'emirates': 'UAE',
+      'singapore': 'सिंगापुर',
+      'australia': 'ऑस्ट्रेलिया',
+      'other': '$country',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get countryOf => 'देश';
+
+  @override
+  String get codeTitle => '6 अंकों का कोड लिखें';
+
+  @override
+  String codeSentTo(String to) {
+    return '$to पर भेजा गया';
+  }
+
+  @override
+  String get codeChange => 'बदलें';
+
+  @override
+  String get codeBoxes => '6 अंकों का कोड';
+
+  @override
+  String codeMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'कोड $n मिनट और चलेगा',
+      one: 'कोड 1 मिनट और चलेगा',
+      zero: 'कोड का समय खत्म हो गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String codeLeft(String time, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n कोशिशें', one: '1 कोशिश');
+    return '$time तक चलेगा, $_temp0 बाकी';
+  }
+
+  @override
+  String codeWrong(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n कोशिशें', one: '1 कोशिश');
+    return 'यह कोड सही नहीं है। $_temp0 बाकी।';
+  }
+
+  @override
+  String get codeLocked => 'कई बार गलत कोड लिखा गया। नया कोड मँगाएँ।';
+
+  @override
+  String get codeEnded => 'इस कोड का समय खत्म हो गया। नया कोड मँगाएँ।';
+
+  @override
+  String codeNewIn(String time) {
+    return 'नया कोड $time में, तब यह बंद हो जाएगा';
+  }
+
+  @override
+  String get codeNew => 'नया कोड भेजें';
+
+  @override
+  String get codeCancels => 'तब यह बंद हो जाएगा';
+
+  @override
+  String get codeNewSent => 'नया कोड भेज दिया गया';
+
+  @override
+  String get codeTooSoon => 'थोड़ा रुकें, फिर दोबारा मँगाएँ';
+
+  @override
+  String get codeTooMany => 'आज बहुत सारे कोड भेजे गए। कल फिर कोशिश करें।';
+
+  @override
+  String get codeCheck => 'कोड जाँचें';
+
+  @override
+  String get codeChecking => 'कोड जाँच रहे हैं…';
+
+  @override
+  String get codeAsking => 'नया कोड मँगा रहे हैं…';
+
+  @override
+  String get previewOnly => 'प्रीव्यू';
+
+  @override
+  String get codePreview => 'कोई मैसेज नहीं जाता। कोड 123456 है।';
+
+  @override
+  String get call112 => 'आपात स्थिति में 112 पर कॉल करें';
+
+  @override
+  String get fileAdd => 'फ़ाइल जोड़ें';
+
+  @override
+  String get fileKinds => 'JPG, PNG, HEIC या PDF, 25 MB तक';
+
+  @override
+  String get fileTakePhoto => 'फ़ोटो खींचें';
+
+  @override
+  String get fileChoosePhoto => 'फ़ोटो चुनें';
+
+  @override
+  String get fileChooseFile => 'फ़ाइल चुनें';
+
+  @override
+  String get fileNoCamera => 'इस ऐप के लिए कैमरा बंद है';
+
+  @override
+  String get fileSettings => 'सेटिंग';
+
+  @override
+  String fileRemove(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String fileRefused(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'file_too_large': 'फ़ाइल 25 MB से बड़ी है',
+      'file_type_not_allowed': 'सिर्फ़ JPG, PNG, HEIC या PDF',
+      'file_unreadable': 'यह फ़ाइल पढ़ी नहीं जा सकती',
+      'other': 'फ़ाइल फिर से जोड़ें',
     });
     return '$_temp0';
   }

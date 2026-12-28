@@ -127,5 +127,96 @@
         "type": "String"
       }
     }
+  },
+  "country": "{country, select, india{India} northAmerica{US or Canada} britain{UK} spain{Spain} emirates{UAE} singapore{Singapore} australia{Australia} other{{country}}}",
+  "@country": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countryOf": "Country",
+  "codeTitle": "Enter the 6-digit code",
+  "codeSentTo": "Sent to {to}",
+  "@codeSentTo": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "codeChange": "Change",
+  "codeBoxes": "6-digit code",
+  "codeMinutes": "{n, plural, =0{The code has run out} =1{The code works for 1 more minute} other{The code works for {n} more minutes}}",
+  "@codeMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeLeft": "Works for {time}, {n, plural, =1{1 try} other{{n} tries}} left",
+  "@codeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeWrong": "That code is not right. {n, plural, =1{1 try} other{{n} tries}} left.",
+  "@codeWrong": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeLocked": "Too many wrong codes. Ask for a new one.",
+  "codeEnded": "This code has run out. Ask for a new one.",
+  "codeNewIn": "New code in {time}, it cancels this one",
+  "@codeNewIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeNew": "Send a new code",
+  "codeCancels": "It cancels this one",
+  "codeNewSent": "A new code is on its way",
+  "codeTooSoon": "Wait a little, then ask again",
+  "codeTooMany": "Too many codes today. Try again tomorrow.",
+  "codeCheck": "Check the code",
+  "codeChecking": "Checking the code…",
+  "codeAsking": "Asking for a new code…",
+  "previewOnly": "Preview",
+  "codePreview": "No message is sent. The code is 123456.",
+  "call112": "In an emergency, call 112",
+  "fileAdd": "Add a file",
+  "fileKinds": "JPG, PNG, HEIC or PDF, up to 25 MB",
+  "fileTakePhoto": "Take a photo",
+  "fileChoosePhoto": "Choose a photo",
+  "fileChooseFile": "Choose a file",
+  "fileNoCamera": "The camera is off for this app",
+  "fileSettings": "Settings",
+  "fileRemove": "Remove {name}",
+  "@fileRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fileRefused": "{code, select, file_too_large{The file is larger than 25 MB} file_type_not_allowed{Only JPG, PNG, HEIC or PDF} file_unreadable{This file can not be read} other{Add the file again}}",
+  "@fileRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }
