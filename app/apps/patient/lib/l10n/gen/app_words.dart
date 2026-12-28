@@ -677,6 +677,1254 @@ abstract class AppWords {
   /// **'{n} readings added'**
   String homeEventReadings(int n);
 
+  /// No description provided for @medicinesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get medicinesTitle;
+
+  /// No description provided for @medicinesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medicine'**
+  String get medicinesAdd;
+
+  /// No description provided for @medicinesNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get medicinesNow;
+
+  /// No description provided for @medicinesPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get medicinesPast;
+
+  /// No description provided for @medicinesPastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Past medicines'**
+  String get medicinesPastTitle;
+
+  /// No description provided for @medicinesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines yet'**
+  String get medicinesNone;
+
+  /// No description provided for @medicinesOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Order 1 refill} other{Order {n} refills}}'**
+  String medicinesOrder(int n);
+
+  /// No description provided for @medicinesPharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get medicinesPharmacy;
+
+  /// No description provided for @medicinesWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{share}% this week'**
+  String medicinesWeek(int share);
+
+  /// No description provided for @medicinesSayWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses taken each day: {days}'**
+  String medicinesSayWeek(String days);
+
+  /// No description provided for @medicinesPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Papers'**
+  String get medicinesPapers;
+
+  /// No description provided for @medicinesPapersNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get medicinesPapersNone;
+
+  /// No description provided for @medicinesPapersSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} saved'**
+  String medicinesPapersSaved(int n);
+
+  /// No description provided for @medicinesSayPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions on paper, {saved}'**
+  String medicinesSayPapers(String saved);
+
+  /// No description provided for @medicinesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String medicinesLeft(String amount);
+
+  /// No description provided for @medicinesNoneLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'None left'**
+  String get medicinesNoneLeft;
+
+  /// No description provided for @medicinesLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low'**
+  String get medicinesLow;
+
+  /// No description provided for @medicinesOfPack.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount} left'**
+  String medicinesOfPack(String amount);
+
+  /// No description provided for @medicinesUnitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} left'**
+  String medicinesUnitLeft(String unit);
+
+  /// No description provided for @medicinesSayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{left} of {amount} left'**
+  String medicinesSayOf(String left, String amount);
+
+  /// No description provided for @medicinesOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get medicinesOne;
+
+  /// No description provided for @medicinesGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This medicine is not in your list'**
+  String get medicinesGone;
+
+  /// No description provided for @medicinesAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All medicines'**
+  String get medicinesAll;
+
+  /// No description provided for @medicinesMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get medicinesMore;
+
+  /// No description provided for @medicinesFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get medicinesFinished;
+
+  /// No description provided for @medicinesCourseOver.
+  ///
+  /// In en, this message translates to:
+  /// **'The course ended on {day}'**
+  String medicinesCourseOver(String day);
+
+  /// No description provided for @medicinesCourseLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts on {day}'**
+  String medicinesCourseLater(String day);
+
+  /// No description provided for @medicinesADay.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit, select, tablet{Tablets a day} capsule{Capsules a day} lozenge{Lozenges a day} suppository{Suppositories a day} patch{Patches a day} drop{Drops a day} puff{Puffs a day} spray{Sprays a day} ml{ml a day} g{g a day} unit{Units a day} other{Doses a day}}'**
+  String medicinesADay(String unit);
+
+  /// No description provided for @medicinesNoAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount not recorded'**
+  String get medicinesNoAmount;
+
+  /// No description provided for @medicinesEachTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each time'**
+  String medicinesEachTime(String amount);
+
+  /// No description provided for @medicinesAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {last}'**
+  String medicinesAnd(String first, String last);
+
+  /// No description provided for @medicinesAsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'As needed'**
+  String get medicinesAsNeeded;
+
+  /// No description provided for @medicinesOnceADay.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day'**
+  String get medicinesOnceADay;
+
+  /// No description provided for @medicinesEveryHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Every hour} other{Every {n} hours}}'**
+  String medicinesEveryHours(int n);
+
+  /// No description provided for @medicinesEveryMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {n} minutes'**
+  String medicinesEveryMinutes(int n);
+
+  /// No description provided for @medicinesKeepOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on for {time}'**
+  String medicinesKeepOn(String time);
+
+  /// No description provided for @medicinesHoursLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 hour} other{{n} hours}}'**
+  String medicinesHoursLong(int n);
+
+  /// No description provided for @medicinesMinutesLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 minute} other{{n} minutes}}'**
+  String medicinesMinutesLong(int n);
+
+  /// No description provided for @medicinesNoSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'No times recorded'**
+  String get medicinesNoSchedule;
+
+  /// No description provided for @medicinesReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get medicinesReminders;
+
+  /// No description provided for @medicinesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get medicinesOff;
+
+  /// No description provided for @medicinesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} on'**
+  String medicinesOn(int n);
+
+  /// No description provided for @medicinesAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Refill alert'**
+  String get medicinesAlert;
+
+  /// No description provided for @medicinesSayAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Refill alert at {amount} left'**
+  String medicinesSayAlert(String amount);
+
+  /// No description provided for @medicinesTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get medicinesTaken;
+
+  /// No description provided for @medicinesTakenOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {all}'**
+  String medicinesTakenOf(int taken, int all);
+
+  /// No description provided for @medicinesSayTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken, {taken} of {all} doses in the last 14 days'**
+  String medicinesSayTaken(int taken, int all);
+
+  /// No description provided for @medicinesRefills.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No refills left, ask for more} =1{1 refill left} other{{n} refills left}}'**
+  String medicinesRefills(int n);
+
+  /// No description provided for @medicinesPrescribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribed it'**
+  String get medicinesPrescribed;
+
+  /// No description provided for @medicinesLogDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a dose'**
+  String get medicinesLogDose;
+
+  /// No description provided for @medicinesOrderOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Order refill'**
+  String get medicinesOrderOne;
+
+  /// No description provided for @medicinesDoseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose saved, {left}'**
+  String medicinesDoseSaved(String left);
+
+  /// No description provided for @medicinesDoseLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose saved. That was the last one'**
+  String get medicinesDoseLast;
+
+  /// No description provided for @medicinesDoseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose saved. Now correct your count'**
+  String get medicinesDoseCount;
+
+  /// No description provided for @medicinesCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the count'**
+  String get medicinesCorrect;
+
+  /// No description provided for @medicinesEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get medicinesEdit;
+
+  /// No description provided for @medicinesFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as finished'**
+  String get medicinesFinish;
+
+  /// No description provided for @medicinesAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it again'**
+  String get medicinesAgain;
+
+  /// No description provided for @medicinesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get medicinesDelete;
+
+  /// No description provided for @medicinesMovedPast.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} moved to past medicines'**
+  String medicinesMovedPast(String medicine);
+
+  /// No description provided for @medicinesMovedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} is back in your list'**
+  String medicinesMovedNow(String medicine);
+
+  /// No description provided for @medicinesDeleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {medicine}?'**
+  String medicinesDeleteAsk(String medicine);
+
+  /// No description provided for @medicinesDeleteSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Only stopping? Mark it as finished instead.'**
+  String get medicinesDeleteSub;
+
+  /// No description provided for @medicinesCountToo.
+  ///
+  /// In en, this message translates to:
+  /// **'Count goes too'**
+  String get medicinesCountToo;
+
+  /// No description provided for @medicinesDosesToo.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses go too'**
+  String get medicinesDosesToo;
+
+  /// No description provided for @medicinesRemindersToo.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders go too'**
+  String get medicinesRemindersToo;
+
+  /// No description provided for @medicinesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} deleted'**
+  String medicinesDeleted(String medicine);
+
+  /// No description provided for @medicinesHowManyLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'How many are left?'**
+  String get medicinesHowManyLeft;
+
+  /// No description provided for @medicinesTellMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when this many are left'**
+  String get medicinesTellMe;
+
+  /// No description provided for @medicinesLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get medicinesLess;
+
+  /// No description provided for @medicinesMoreOf.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get medicinesMoreOf;
+
+  /// No description provided for @medicinesSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get medicinesSave;
+
+  /// No description provided for @medicinesCountSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Count set to {amount}'**
+  String medicinesCountSet(String amount);
+
+  /// No description provided for @medicinesAlertSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert set at {amount}'**
+  String medicinesAlertSet(String amount);
+
+  /// No description provided for @medicinesTakenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {all} doses taken'**
+  String medicinesTakenTitle(int taken, int all);
+
+  /// No description provided for @medicinesLast14.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Last 14 days} other{Last 14 days, {n} missed}}'**
+  String medicinesLast14(int n);
+
+  /// No description provided for @medicinesSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String medicinesSpan(String from, String to);
+
+  /// No description provided for @medicinesAllTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'All taken'**
+  String get medicinesAllTaken;
+
+  /// No description provided for @medicinesNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started yet'**
+  String get medicinesNotStarted;
+
+  /// No description provided for @medicinesMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed on {days}'**
+  String medicinesMissed(String days);
+
+  /// No description provided for @medicinesMissedSome.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} ({n} of {all})'**
+  String medicinesMissedSome(String day, int n, int all);
+
+  /// No description provided for @medicinesNoReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders yet'**
+  String get medicinesNoReminders;
+
+  /// No description provided for @medicinesAddTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a time'**
+  String get medicinesAddTime;
+
+  /// No description provided for @medicinesReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get medicinesReminder;
+
+  /// No description provided for @medicinesSayReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} reminder'**
+  String medicinesSayReminder(String name);
+
+  /// No description provided for @medicinesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get medicinesDone;
+
+  /// No description provided for @medicinesRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get medicinesRemove;
+
+  /// No description provided for @medicinesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get medicinesName;
+
+  /// No description provided for @medicinesTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get medicinesTime;
+
+  /// No description provided for @medicinesDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get medicinesDays;
+
+  /// No description provided for @medicinesPickDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one day'**
+  String get medicinesPickDay;
+
+  /// No description provided for @medicinesWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'weekdays'**
+  String get medicinesWeekdays;
+
+  /// No description provided for @medicinesWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'weekend'**
+  String get medicinesWeekend;
+
+  /// No description provided for @medicinesCantRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off, so nothing would ring'**
+  String get medicinesCantRing;
+
+  /// No description provided for @medicinesSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get medicinesSettings;
+
+  /// No description provided for @medicinesSaveShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, biosimilar{Biosimilar, save {share}%} other{Generic, save {share}%}}'**
+  String medicinesSaveShare(String kind, int share);
+
+  /// No description provided for @medicinesGenericInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, biosimilar{Biosimilar for your next refill} other{Generic for your next refill}}'**
+  String medicinesGenericInUse(String kind);
+
+  /// No description provided for @medicinesSwitchFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch for {person}'**
+  String medicinesSwitchFor(String person);
+
+  /// No description provided for @medicinesSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch the medicine'**
+  String get medicinesSwitch;
+
+  /// No description provided for @medicinesSayFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to}'**
+  String medicinesSayFromTo(String from, String to);
+
+  /// No description provided for @medicinesNeedsPrescriber.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs your prescriber'**
+  String get medicinesNeedsPrescriber;
+
+  /// No description provided for @medicinesDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Different or not known: {what}. Your prescriber has to approve this change.'**
+  String medicinesDiffers(String what);
+
+  /// No description provided for @medicinesNoRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'We have no approval record that these two are equivalent. It can’t be switched here.'**
+  String get medicinesNoRecord;
+
+  /// No description provided for @medicinesMaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by'**
+  String get medicinesMaker;
+
+  /// No description provided for @medicinesPackPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Full pack'**
+  String get medicinesPackPrice;
+
+  /// No description provided for @medicinesPriceNow.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}, now {was}'**
+  String medicinesPriceNow(String price, String was);
+
+  /// No description provided for @medicinesSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same {what}'**
+  String medicinesSame(String what);
+
+  /// No description provided for @medicinesCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get medicinesCompare;
+
+  /// No description provided for @medicinesFact.
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, strength{Strength} form{Form} route{How} device{Device} pack{Pack} other{{what}}}'**
+  String medicinesFact(String what);
+
+  /// No description provided for @medicinesThen.
+  ///
+  /// In en, this message translates to:
+  /// **'{now}, then {next}'**
+  String medicinesThen(String now, String next);
+
+  /// No description provided for @medicinesNoDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get medicinesNoDevice;
+
+  /// No description provided for @medicinesMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'{match, select, same{Same} differs{Different} other{Not recorded}}'**
+  String medicinesMatch(String match);
+
+  /// No description provided for @medicinesNoApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'No approval record found.'**
+  String get medicinesNoApproval;
+
+  /// No description provided for @medicinesApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'{authority}, {number}, from {day}. {source}'**
+  String medicinesApproval(String authority, String number, String day, String source);
+
+  /// No description provided for @medicinesSwitchTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to this'**
+  String get medicinesSwitchTo;
+
+  /// No description provided for @medicinesSwitchBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to what is prescribed'**
+  String get medicinesSwitchBack;
+
+  /// No description provided for @medicinesSwitchedBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next refill is what is prescribed'**
+  String get medicinesSwitchedBack;
+
+  /// No description provided for @medicinesDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get medicinesDetails;
+
+  /// No description provided for @medicinesIngredient.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredient'**
+  String get medicinesIngredient;
+
+  /// No description provided for @medicinesFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get medicinesFood;
+
+  /// No description provided for @medicinesAnyFood.
+  ///
+  /// In en, this message translates to:
+  /// **'With or without food'**
+  String get medicinesAnyFood;
+
+  /// No description provided for @medicinesLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get medicinesLength;
+
+  /// No description provided for @medicinesNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get medicinesNotes;
+
+  /// No description provided for @medicinesBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribed by'**
+  String get medicinesBy;
+
+  /// No description provided for @medicinesDaysLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  String medicinesDaysLong(int n);
+
+  /// No description provided for @medicinesOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get medicinesOngoing;
+
+  /// No description provided for @medicinesFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {day}'**
+  String medicinesFrom(String day);
+
+  /// No description provided for @medicinesLengthFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{length}, from {day}'**
+  String medicinesLengthFrom(String length, String day);
+
+  /// No description provided for @medicinesStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {at} of {all}'**
+  String medicinesStep(int at, int all);
+
+  /// No description provided for @medicinesHowStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'How strong is it?'**
+  String get medicinesHowStrong;
+
+  /// No description provided for @medicinesHowMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'How much each time?'**
+  String get medicinesHowMuch;
+
+  /// No description provided for @medicinesWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When do you take it?'**
+  String get medicinesWhen;
+
+  /// No description provided for @medicinesRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this right?'**
+  String get medicinesRight;
+
+  /// No description provided for @medicinesNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get medicinesNext;
+
+  /// No description provided for @medicinesAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} added'**
+  String medicinesAdded(String medicine);
+
+  /// No description provided for @medicinesAddedSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} added. Its reminders are off'**
+  String medicinesAddedSilent(String medicine);
+
+  /// No description provided for @medicinesChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} saved'**
+  String medicinesChanged(String medicine);
+
+  /// No description provided for @medicinesClash.
+  ///
+  /// In en, this message translates to:
+  /// **'You are allergic to {allergy}'**
+  String medicinesClash(String allergy);
+
+  /// No description provided for @medicinesClashDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your doctor or pharmacist first.'**
+  String get medicinesClashDo;
+
+  /// No description provided for @medicinesPackName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name on the pack'**
+  String get medicinesPackName;
+
+  /// No description provided for @medicinesPackNameEg.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as Paracetamol'**
+  String get medicinesPackNameEg;
+
+  /// No description provided for @medicinesNameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the medicine name'**
+  String get medicinesNameMissing;
+
+  /// No description provided for @medicinesWhatForm.
+  ///
+  /// In en, this message translates to:
+  /// **'What form is it?'**
+  String get medicinesWhatForm;
+
+  /// No description provided for @medicinesFormMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a form'**
+  String get medicinesFormMissing;
+
+  /// No description provided for @medicinesSayForms.
+  ///
+  /// In en, this message translates to:
+  /// **'More, all {n} forms'**
+  String medicinesSayForms(int n);
+
+  /// No description provided for @medicinesAllForms.
+  ///
+  /// In en, this message translates to:
+  /// **'All forms'**
+  String get medicinesAllForms;
+
+  /// No description provided for @medicinesFindForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Patch, spray, drip'**
+  String get medicinesFindForm;
+
+  /// No description provided for @medicinesNoForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches {text}. Try tablet, spray or patch.'**
+  String medicinesNoForm(String text);
+
+  /// No description provided for @medicinesFormGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, swallowed{Swallowed} openings{Nose, eyes, ears and more} skin{On the skin} breathed{Breathed in} needle{By needle} other{{group}}}'**
+  String medicinesFormGroup(String group);
+
+  /// No description provided for @medicinesPackStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength on the pack'**
+  String get medicinesPackStrength;
+
+  /// No description provided for @medicinesSuchAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as {example}'**
+  String medicinesSuchAs(String example);
+
+  /// No description provided for @medicinesStrengthWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter number and unit, such as {example}'**
+  String medicinesStrengthWrong(String example);
+
+  /// No description provided for @medicinesIngredientIf.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ingredient, if you know it'**
+  String get medicinesIngredientIf;
+
+  /// No description provided for @medicinesIngredientEg.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as Acetaminophen'**
+  String get medicinesIngredientEg;
+
+  /// No description provided for @medicinesChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked against your allergies'**
+  String get medicinesChecked;
+
+  /// No description provided for @medicinesNoAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no allergies recorded'**
+  String get medicinesNoAllergies;
+
+  /// No description provided for @medicinesNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked against your allergies'**
+  String get medicinesNotChecked;
+
+  /// No description provided for @medicinesByIf.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribed by, if anyone'**
+  String get medicinesByIf;
+
+  /// No description provided for @medicinesByEg.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor’s name'**
+  String get medicinesByEg;
+
+  /// No description provided for @medicinesAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount in {unit}'**
+  String medicinesAmount(String unit);
+
+  /// No description provided for @medicinesAmountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'As your prescriber or the pack says'**
+  String get medicinesAmountHelp;
+
+  /// No description provided for @medicinesAmountWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number above 0'**
+  String get medicinesAmountWrong;
+
+  /// No description provided for @medicinesUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted in'**
+  String get medicinesUnit;
+
+  /// No description provided for @medicinesHowTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'How is it taken?'**
+  String get medicinesHowTaken;
+
+  /// No description provided for @medicinesHowMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick how it is taken'**
+  String get medicinesHowMissing;
+
+  /// No description provided for @medicinesWhichSide.
+  ///
+  /// In en, this message translates to:
+  /// **'{route, select, otic{Which ear?} other{Which eye?}}'**
+  String medicinesWhichSide(String route);
+
+  /// No description provided for @medicinesSideMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get medicinesSideMissing;
+
+  /// No description provided for @medicinesDontKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'I don’t know'**
+  String get medicinesDontKnow;
+
+  /// No description provided for @medicinesDontKnowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Then you can’t log a dose yet'**
+  String get medicinesDontKnowNote;
+
+  /// No description provided for @medicinesHowOften.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get medicinesHowOften;
+
+  /// No description provided for @medicinesByTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Times of day'**
+  String get medicinesByTimes;
+
+  /// No description provided for @medicinesByClock.
+  ///
+  /// In en, this message translates to:
+  /// **'By the clock'**
+  String get medicinesByClock;
+
+  /// No description provided for @medicinesTimesMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one time of day'**
+  String get medicinesTimesMissing;
+
+  /// No description provided for @medicinesTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Times'**
+  String get medicinesTimes;
+
+  /// No description provided for @medicinesDayNight.
+  ///
+  /// In en, this message translates to:
+  /// **'day and night'**
+  String get medicinesDayNight;
+
+  /// No description provided for @medicinesHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get medicinesHours;
+
+  /// No description provided for @medicinesMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get medicinesMinutes;
+
+  /// No description provided for @medicinesNoFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'No fixed times'**
+  String get medicinesNoFixed;
+
+  /// No description provided for @medicinesNoFixedDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Log each dose. We count what is left.'**
+  String get medicinesNoFixedDo;
+
+  /// No description provided for @medicinesFoodAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'With food?'**
+  String get medicinesFoodAsk;
+
+  /// No description provided for @medicinesHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'How long?'**
+  String get medicinesHowLong;
+
+  /// No description provided for @medicinesFirstDay.
+  ///
+  /// In en, this message translates to:
+  /// **'First day'**
+  String get medicinesFirstDay;
+
+  /// No description provided for @medicinesNotesIf.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes, if any'**
+  String get medicinesNotesIf;
+
+  /// No description provided for @medicinesNotesEg.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as with a full glass of water'**
+  String get medicinesNotesEg;
+
+  /// No description provided for @medicinesHave.
+  ///
+  /// In en, this message translates to:
+  /// **'You have'**
+  String get medicinesHave;
+
+  /// No description provided for @medicinesAlertAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert at'**
+  String get medicinesAlertAt;
+
+  /// No description provided for @medicinesMealPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal plan'**
+  String get medicinesMealPlan;
+
+  /// No description provided for @medicinesYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get medicinesYou;
+
+  /// No description provided for @medicinesSayWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health details would go to {who}. Nothing is shared yet'**
+  String medicinesSayWay(String who);
+
+  /// No description provided for @medicinesShareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with {who}?'**
+  String medicinesShareWith(String who);
+
+  /// No description provided for @medicinesPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'{linked, select, true{Our free partner app, already linked.} other{Our free partner app.}}'**
+  String medicinesPartner(String linked);
+
+  /// No description provided for @medicinesConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No conditions} =1{1 condition} other{{n} conditions}}'**
+  String medicinesConditions(int n);
+
+  /// No description provided for @medicinesMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No medicines} =1{1 medicine} other{{n} medicines}}'**
+  String medicinesMedicines(int n);
+
+  /// No description provided for @medicinesOnlyNames.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} would see these names.'**
+  String medicinesOnlyNames(String who);
+
+  /// No description provided for @medicinesUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} can collect them for {time}, and keeps what it has.'**
+  String medicinesUntil(String who, String time);
+
+  /// No description provided for @medicinesAllergiesNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies are not sent. Tell {who}.'**
+  String medicinesAllergiesNot(String who);
+
+  /// No description provided for @medicinesAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Share these, for meal plans that match'**
+  String get medicinesAgree;
+
+  /// No description provided for @medicinesEveryTime.
+  ///
+  /// In en, this message translates to:
+  /// **'We ask every time'**
+  String get medicinesEveryTime;
+
+  /// No description provided for @medicinesShareOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Share and open'**
+  String get medicinesShareOpen;
+
+  /// No description provided for @medicinesTickFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box first'**
+  String get medicinesTickFirst;
+
+  /// No description provided for @medicinesSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing…'**
+  String get medicinesSharing;
+
+  /// No description provided for @medicinesNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get medicinesNotNow;
+
+  /// No description provided for @medicinesShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with {who} until {time}'**
+  String medicinesShared(String who, String time);
+
+  /// No description provided for @medicinesNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Nothing was shared'**
+  String get medicinesNotShared;
+
+  /// No description provided for @medicinesListChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details have changed. Check them again'**
+  String get medicinesListChanged;
+
+  /// No description provided for @medicinesPartnerAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} can’t be reached. Nothing was shared'**
+  String medicinesPartnerAway(String who);
+
+  /// No description provided for @medicinesNothingToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to share yet'**
+  String get medicinesNothingToShare;
+
+  /// No description provided for @medicinesNothingToShareDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medicine first. Then a meal plan can match it.'**
+  String get medicinesNothingToShareDo;
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:

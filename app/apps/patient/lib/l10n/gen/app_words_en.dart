@@ -358,6 +358,853 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get medicinesTitle => 'Medicines';
+
+  @override
+  String get medicinesAdd => 'Add a medicine';
+
+  @override
+  String get medicinesNow => 'Now';
+
+  @override
+  String get medicinesPast => 'Past';
+
+  @override
+  String get medicinesPastTitle => 'Past medicines';
+
+  @override
+  String get medicinesNone => 'No medicines yet';
+
+  @override
+  String medicinesOrder(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Order $n refills', one: 'Order 1 refill');
+    return '$_temp0';
+  }
+
+  @override
+  String get medicinesPharmacy => 'Pharmacy';
+
+  @override
+  String medicinesWeek(int share) {
+    return '$share% this week';
+  }
+
+  @override
+  String medicinesSayWeek(String days) {
+    return 'Doses taken each day: $days';
+  }
+
+  @override
+  String get medicinesPapers => 'Papers';
+
+  @override
+  String get medicinesPapersNone => 'None yet';
+
+  @override
+  String medicinesPapersSaved(int n) {
+    return '$n saved';
+  }
+
+  @override
+  String medicinesSayPapers(String saved) {
+    return 'Prescriptions on paper, $saved';
+  }
+
+  @override
+  String medicinesLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get medicinesNoneLeft => 'None left';
+
+  @override
+  String get medicinesLow => 'Running low';
+
+  @override
+  String medicinesOfPack(String amount) {
+    return 'of $amount left';
+  }
+
+  @override
+  String medicinesUnitLeft(String unit) {
+    return '$unit left';
+  }
+
+  @override
+  String medicinesSayOf(String left, String amount) {
+    return '$left of $amount left';
+  }
+
+  @override
+  String get medicinesOne => 'Medicine';
+
+  @override
+  String get medicinesGone => 'This medicine is not in your list';
+
+  @override
+  String get medicinesAll => 'All medicines';
+
+  @override
+  String get medicinesMore => 'More';
+
+  @override
+  String get medicinesFinished => 'Finished';
+
+  @override
+  String medicinesCourseOver(String day) {
+    return 'The course ended on $day';
+  }
+
+  @override
+  String medicinesCourseLater(String day) {
+    return 'Starts on $day';
+  }
+
+  @override
+  String medicinesADay(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'tablet': 'Tablets a day',
+      'capsule': 'Capsules a day',
+      'lozenge': 'Lozenges a day',
+      'suppository': 'Suppositories a day',
+      'patch': 'Patches a day',
+      'drop': 'Drops a day',
+      'puff': 'Puffs a day',
+      'spray': 'Sprays a day',
+      'ml': 'ml a day',
+      'g': 'g a day',
+      'unit': 'Units a day',
+      'other': 'Doses a day',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get medicinesNoAmount => 'Amount not recorded';
+
+  @override
+  String medicinesEachTime(String amount) {
+    return '$amount each time';
+  }
+
+  @override
+  String medicinesAnd(String first, String last) {
+    return '$first and $last';
+  }
+
+  @override
+  String get medicinesAsNeeded => 'As needed';
+
+  @override
+  String get medicinesOnceADay => 'Once a day';
+
+  @override
+  String medicinesEveryHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Every $n hours', one: 'Every hour');
+    return '$_temp0';
+  }
+
+  @override
+  String medicinesEveryMinutes(int n) {
+    return 'Every $n minutes';
+  }
+
+  @override
+  String medicinesKeepOn(String time) {
+    return 'on for $time';
+  }
+
+  @override
+  String medicinesHoursLong(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n hours', one: '1 hour');
+    return '$_temp0';
+  }
+
+  @override
+  String medicinesMinutesLong(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n minutes', one: '1 minute');
+    return '$_temp0';
+  }
+
+  @override
+  String get medicinesNoSchedule => 'No times recorded';
+
+  @override
+  String get medicinesReminders => 'Reminders';
+
+  @override
+  String get medicinesOff => 'Off';
+
+  @override
+  String medicinesOn(int n) {
+    return '$n on';
+  }
+
+  @override
+  String get medicinesAlert => 'Refill alert';
+
+  @override
+  String medicinesSayAlert(String amount) {
+    return 'Refill alert at $amount left';
+  }
+
+  @override
+  String get medicinesTaken => 'Taken';
+
+  @override
+  String medicinesTakenOf(int taken, int all) {
+    return '$taken of $all';
+  }
+
+  @override
+  String medicinesSayTaken(int taken, int all) {
+    return 'Taken, $taken of $all doses in the last 14 days';
+  }
+
+  @override
+  String medicinesRefills(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n refills left',
+      one: '1 refill left',
+      zero: 'No refills left, ask for more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medicinesPrescribed => 'Prescribed it';
+
+  @override
+  String get medicinesLogDose => 'Log a dose';
+
+  @override
+  String get medicinesOrderOne => 'Order refill';
+
+  @override
+  String medicinesDoseSaved(String left) {
+    return 'Dose saved, $left';
+  }
+
+  @override
+  String get medicinesDoseLast => 'Dose saved. That was the last one';
+
+  @override
+  String get medicinesDoseCount => 'Dose saved. Now correct your count';
+
+  @override
+  String get medicinesCorrect => 'Correct the count';
+
+  @override
+  String get medicinesEdit => 'Edit';
+
+  @override
+  String get medicinesFinish => 'Mark as finished';
+
+  @override
+  String get medicinesAgain => 'Take it again';
+
+  @override
+  String get medicinesDelete => 'Delete';
+
+  @override
+  String medicinesMovedPast(String medicine) {
+    return '$medicine moved to past medicines';
+  }
+
+  @override
+  String medicinesMovedNow(String medicine) {
+    return '$medicine is back in your list';
+  }
+
+  @override
+  String medicinesDeleteAsk(String medicine) {
+    return 'Delete $medicine?';
+  }
+
+  @override
+  String get medicinesDeleteSub => 'Only stopping? Mark it as finished instead.';
+
+  @override
+  String get medicinesCountToo => 'Count goes too';
+
+  @override
+  String get medicinesDosesToo => 'Doses go too';
+
+  @override
+  String get medicinesRemindersToo => 'Reminders go too';
+
+  @override
+  String medicinesDeleted(String medicine) {
+    return '$medicine deleted';
+  }
+
+  @override
+  String get medicinesHowManyLeft => 'How many are left?';
+
+  @override
+  String get medicinesTellMe => 'Tell me when this many are left';
+
+  @override
+  String get medicinesLess => 'Less';
+
+  @override
+  String get medicinesMoreOf => 'More';
+
+  @override
+  String get medicinesSave => 'Save';
+
+  @override
+  String medicinesCountSet(String amount) {
+    return 'Count set to $amount';
+  }
+
+  @override
+  String medicinesAlertSet(String amount) {
+    return 'Alert set at $amount';
+  }
+
+  @override
+  String medicinesTakenTitle(int taken, int all) {
+    return '$taken of $all doses taken';
+  }
+
+  @override
+  String medicinesLast14(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Last 14 days, $n missed',
+      zero: 'Last 14 days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medicinesSpan(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get medicinesAllTaken => 'All taken';
+
+  @override
+  String get medicinesNotStarted => 'Not started yet';
+
+  @override
+  String medicinesMissed(String days) {
+    return 'Missed on $days';
+  }
+
+  @override
+  String medicinesMissedSome(String day, int n, int all) {
+    return '$day ($n of $all)';
+  }
+
+  @override
+  String get medicinesNoReminders => 'No reminders yet';
+
+  @override
+  String get medicinesAddTime => 'Add a time';
+
+  @override
+  String get medicinesReminder => 'Reminder';
+
+  @override
+  String medicinesSayReminder(String name) {
+    return '$name reminder';
+  }
+
+  @override
+  String get medicinesDone => 'Done';
+
+  @override
+  String get medicinesRemove => 'Remove';
+
+  @override
+  String get medicinesName => 'Name';
+
+  @override
+  String get medicinesTime => 'Time';
+
+  @override
+  String get medicinesDays => 'Days';
+
+  @override
+  String get medicinesPickDay => 'Pick at least one day';
+
+  @override
+  String get medicinesWeekdays => 'weekdays';
+
+  @override
+  String get medicinesWeekend => 'weekend';
+
+  @override
+  String get medicinesCantRing => 'Notifications are off, so nothing would ring';
+
+  @override
+  String get medicinesSettings => 'Settings';
+
+  @override
+  String medicinesSaveShare(String kind, int share) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'biosimilar': 'Biosimilar, save $share%',
+      'other': 'Generic, save $share%',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String medicinesGenericInUse(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'biosimilar': 'Biosimilar for your next refill',
+      'other': 'Generic for your next refill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String medicinesSwitchFor(String person) {
+    return 'Switch for $person';
+  }
+
+  @override
+  String get medicinesSwitch => 'Switch the medicine';
+
+  @override
+  String medicinesSayFromTo(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String get medicinesNeedsPrescriber => 'This needs your prescriber';
+
+  @override
+  String medicinesDiffers(String what) {
+    return 'Different or not known: $what. Your prescriber has to approve this change.';
+  }
+
+  @override
+  String get medicinesNoRecord =>
+      'We have no approval record that these two are equivalent. It can’t be switched here.';
+
+  @override
+  String get medicinesMaker => 'Made by';
+
+  @override
+  String get medicinesPackPrice => 'Full pack';
+
+  @override
+  String medicinesPriceNow(String price, String was) {
+    return '$price, now $was';
+  }
+
+  @override
+  String medicinesSame(String what) {
+    return 'Same $what';
+  }
+
+  @override
+  String get medicinesCompare => 'Compare';
+
+  @override
+  String medicinesFact(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'strength': 'Strength',
+      'form': 'Form',
+      'route': 'How',
+      'device': 'Device',
+      'pack': 'Pack',
+      'other': '$what',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String medicinesThen(String now, String next) {
+    return '$now, then $next';
+  }
+
+  @override
+  String get medicinesNoDevice => 'None';
+
+  @override
+  String medicinesMatch(String match) {
+    String _temp0 = intl.Intl.selectLogic(match, {'same': 'Same', 'differs': 'Different', 'other': 'Not recorded'});
+    return '$_temp0';
+  }
+
+  @override
+  String get medicinesNoApproval => 'No approval record found.';
+
+  @override
+  String medicinesApproval(String authority, String number, String day, String source) {
+    return '$authority, $number, from $day. $source';
+  }
+
+  @override
+  String get medicinesSwitchTo => 'Switch to this';
+
+  @override
+  String get medicinesSwitchBack => 'Go back to what is prescribed';
+
+  @override
+  String get medicinesSwitchedBack => 'Your next refill is what is prescribed';
+
+  @override
+  String get medicinesDetails => 'Details';
+
+  @override
+  String get medicinesIngredient => 'Ingredient';
+
+  @override
+  String get medicinesFood => 'Food';
+
+  @override
+  String get medicinesAnyFood => 'With or without food';
+
+  @override
+  String get medicinesLength => 'Length';
+
+  @override
+  String get medicinesNotes => 'Notes';
+
+  @override
+  String get medicinesBy => 'Prescribed by';
+
+  @override
+  String medicinesDaysLong(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String get medicinesOngoing => 'Ongoing';
+
+  @override
+  String medicinesFrom(String day) {
+    return 'From $day';
+  }
+
+  @override
+  String medicinesLengthFrom(String length, String day) {
+    return '$length, from $day';
+  }
+
+  @override
+  String medicinesStep(int at, int all) {
+    return 'Step $at of $all';
+  }
+
+  @override
+  String get medicinesHowStrong => 'How strong is it?';
+
+  @override
+  String get medicinesHowMuch => 'How much each time?';
+
+  @override
+  String get medicinesWhen => 'When do you take it?';
+
+  @override
+  String get medicinesRight => 'Is this right?';
+
+  @override
+  String get medicinesNext => 'Next';
+
+  @override
+  String medicinesAdded(String medicine) {
+    return '$medicine added';
+  }
+
+  @override
+  String medicinesAddedSilent(String medicine) {
+    return '$medicine added. Its reminders are off';
+  }
+
+  @override
+  String medicinesChanged(String medicine) {
+    return '$medicine saved';
+  }
+
+  @override
+  String medicinesClash(String allergy) {
+    return 'You are allergic to $allergy';
+  }
+
+  @override
+  String get medicinesClashDo => 'Ask your doctor or pharmacist first.';
+
+  @override
+  String get medicinesPackName => 'Name on the pack';
+
+  @override
+  String get medicinesPackNameEg => 'Such as Paracetamol';
+
+  @override
+  String get medicinesNameMissing => 'Enter the medicine name';
+
+  @override
+  String get medicinesWhatForm => 'What form is it?';
+
+  @override
+  String get medicinesFormMissing => 'Pick a form';
+
+  @override
+  String medicinesSayForms(int n) {
+    return 'More, all $n forms';
+  }
+
+  @override
+  String get medicinesAllForms => 'All forms';
+
+  @override
+  String get medicinesFindForm => 'Patch, spray, drip';
+
+  @override
+  String medicinesNoForm(String text) {
+    return 'Nothing matches $text. Try tablet, spray or patch.';
+  }
+
+  @override
+  String medicinesFormGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'swallowed': 'Swallowed',
+      'openings': 'Nose, eyes, ears and more',
+      'skin': 'On the skin',
+      'breathed': 'Breathed in',
+      'needle': 'By needle',
+      'other': '$group',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get medicinesPackStrength => 'Strength on the pack';
+
+  @override
+  String medicinesSuchAs(String example) {
+    return 'Such as $example';
+  }
+
+  @override
+  String medicinesStrengthWrong(String example) {
+    return 'Enter number and unit, such as $example';
+  }
+
+  @override
+  String get medicinesIngredientIf => 'Active ingredient, if you know it';
+
+  @override
+  String get medicinesIngredientEg => 'Such as Acetaminophen';
+
+  @override
+  String get medicinesChecked => 'Checked against your allergies';
+
+  @override
+  String get medicinesNoAllergies => 'You have no allergies recorded';
+
+  @override
+  String get medicinesNotChecked => 'Not checked against your allergies';
+
+  @override
+  String get medicinesByIf => 'Prescribed by, if anyone';
+
+  @override
+  String get medicinesByEg => 'Doctor’s name';
+
+  @override
+  String medicinesAmount(String unit) {
+    return 'Amount in $unit';
+  }
+
+  @override
+  String get medicinesAmountHelp => 'As your prescriber or the pack says';
+
+  @override
+  String get medicinesAmountWrong => 'Enter a number above 0';
+
+  @override
+  String get medicinesUnit => 'Counted in';
+
+  @override
+  String get medicinesHowTaken => 'How is it taken?';
+
+  @override
+  String get medicinesHowMissing => 'Pick how it is taken';
+
+  @override
+  String medicinesWhichSide(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {'otic': 'Which ear?', 'other': 'Which eye?'});
+    return '$_temp0';
+  }
+
+  @override
+  String get medicinesSideMissing => 'Pick one';
+
+  @override
+  String get medicinesDontKnow => 'I don’t know';
+
+  @override
+  String get medicinesDontKnowNote => 'Then you can’t log a dose yet';
+
+  @override
+  String get medicinesHowOften => 'How often';
+
+  @override
+  String get medicinesByTimes => 'Times of day';
+
+  @override
+  String get medicinesByClock => 'By the clock';
+
+  @override
+  String get medicinesTimesMissing => 'Pick at least one time of day';
+
+  @override
+  String get medicinesTimes => 'Times';
+
+  @override
+  String get medicinesDayNight => 'day and night';
+
+  @override
+  String get medicinesHours => 'Hours';
+
+  @override
+  String get medicinesMinutes => 'Minutes';
+
+  @override
+  String get medicinesNoFixed => 'No fixed times';
+
+  @override
+  String get medicinesNoFixedDo => 'Log each dose. We count what is left.';
+
+  @override
+  String get medicinesFoodAsk => 'With food?';
+
+  @override
+  String get medicinesHowLong => 'How long?';
+
+  @override
+  String get medicinesFirstDay => 'First day';
+
+  @override
+  String get medicinesNotesIf => 'Notes, if any';
+
+  @override
+  String get medicinesNotesEg => 'Such as with a full glass of water';
+
+  @override
+  String get medicinesHave => 'You have';
+
+  @override
+  String get medicinesAlertAt => 'Alert at';
+
+  @override
+  String get medicinesMealPlan => 'Meal plan';
+
+  @override
+  String get medicinesYou => 'You';
+
+  @override
+  String medicinesSayWay(String who) {
+    return 'Your health details would go to $who. Nothing is shared yet';
+  }
+
+  @override
+  String medicinesShareWith(String who) {
+    return 'Share with $who?';
+  }
+
+  @override
+  String medicinesPartner(String linked) {
+    String _temp0 = intl.Intl.selectLogic(linked, {
+      'true': 'Our free partner app, already linked.',
+      'other': 'Our free partner app.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String medicinesConditions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n conditions',
+      one: '1 condition',
+      zero: 'No conditions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medicinesMedicines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n medicines',
+      one: '1 medicine',
+      zero: 'No medicines',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medicinesOnlyNames(String who) {
+    return '$who would see these names.';
+  }
+
+  @override
+  String medicinesUntil(String who, String time) {
+    return '$who can collect them for $time, and keeps what it has.';
+  }
+
+  @override
+  String medicinesAllergiesNot(String who) {
+    return 'Allergies are not sent. Tell $who.';
+  }
+
+  @override
+  String get medicinesAgree => 'Share these, for meal plans that match';
+
+  @override
+  String get medicinesEveryTime => 'We ask every time';
+
+  @override
+  String get medicinesShareOpen => 'Share and open';
+
+  @override
+  String get medicinesTickFirst => 'Tick the box first';
+
+  @override
+  String get medicinesSharing => 'Sharing…';
+
+  @override
+  String get medicinesNotNow => 'Not now';
+
+  @override
+  String medicinesShared(String who, String time) {
+    return 'Shared with $who until $time';
+  }
+
+  @override
+  String get medicinesNotShared => 'You are offline. Nothing was shared';
+
+  @override
+  String get medicinesListChanged => 'Your details have changed. Check them again';
+
+  @override
+  String medicinesPartnerAway(String who) {
+    return '$who can’t be reached. Nothing was shared';
+  }
+
+  @override
+  String get medicinesNothingToShare => 'Nothing to share yet';
+
+  @override
+  String get medicinesNothingToShareDo => 'Add a medicine first. Then a meal plan can match it.';
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'tablets', one: 'tablet');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'capsules', one: 'capsule');
