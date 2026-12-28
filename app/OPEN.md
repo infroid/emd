@@ -10,6 +10,7 @@ What a person has to decide or check before real patients use the apps. Clinical
 - No notification rings: medicine and measurement reminders, the morning brief, red flags for the clinic, and what a carer is told (a dose that
   is not marked, an SOS).
 - A carer gets the day of a person only while that person has the app open. The real app has to send it in the background too.
+- "Who saw my records" lists openings of records only. A carer's last look is shown on their page. The server has to write down every look.
 - Played by the pretend phone (`emd_core`, `PhoneTools`): sign-in with Google, Apple or a passkey, camera, files, microphone, location, calls, health data, video.
 - A clinic does not sign in yet, its id is fixed. The clinic's web pages are drawn in the app; the real ones are plain web pages.
 - Faces stand in for photos. The application id `com.easemydisease.*` is a suggestion.
