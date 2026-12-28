@@ -45,7 +45,7 @@ function AbhaProvider({ children }) {
           purpose: r.purpose,
           hiTypes: artefact.hiTypes || r.hiTypes,
           from: artefact.from || r.from, to: artefact.to || r.to,
-          grantedOn: 'just now', expires: 'in ' + (artefact.expiry || r.expiry), accesses: 0,
+          grantedOn: 'just now', expires: 'in ' + (artefact.expiry || r.expiry),
         }, ...cs]);
       }
       return reqs.filter(x => x.id !== id);

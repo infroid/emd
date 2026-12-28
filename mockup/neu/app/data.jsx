@@ -256,13 +256,13 @@ const ORGANS = {
   brain:   { label: 'Brain', icon: 'cpu', obj: 'assets/obj/brain.webp', score: 88, status: 'Sharp', note: 'Cognitive markers strong. Sleep average 6.8h — aim for 7.5h.',
              metrics: [{ k: 'Sleep quality', v: '82%' }, { k: 'Stress load', v: 'Low' }, { k: 'Focus index', v: 'High' }], records: ['Sleep study · Mar 2026', 'Cognitive screen · 2025'] },
   heart:   { label: 'Heart', icon: 'heart-pulse', obj: 'assets/obj/heart.webp', score: 76, status: 'Watch', note: 'Triglycerides are a little high. LDL and resting heart rate are fine.',
-             metrics: [{ k: 'Resting HR', v: '68 bpm' }, { k: 'Blood pressure', v: '124/79' }, { k: 'VO\u2082 max', v: '38' }], records: ['Lipid Panel · Jun 2026', 'ECG · Jan 2026'] },
+             metrics: [{ k: 'Resting HR', get v() { return `${vitalNow('hr').current} bpm`; } }, { k: 'Blood pressure', get v() { return vitalNow('bp').current; } }, { k: 'VO\u2082 max', v: '38' }], records: ['Lipid Panel · Jun 2026', 'ECG · Jan 2026'] },
   lungs:   { label: 'Lungs', icon: 'lungs', obj: 'assets/obj/lungs.webp', score: 71, status: 'Watch', note: 'Mild asthma, well-controlled with albuterol. Spirometry within range.',
              metrics: [{ k: 'SpO\u2082', v: '98%' }, { k: 'Peak flow', v: '540 L/min' }, { k: 'Asthma', v: 'Controlled' }], records: ['Spirometry · Feb 2026', 'Asthma action plan'] },
   liver:   { label: 'Liver', icon: 'database', obj: 'assets/obj/liver.webp', score: 84, status: 'Healthy', note: 'Liver enzymes normal. Continue limiting alcohol and processed sugar.',
              metrics: [{ k: 'ALT', v: '24 U/L' }, { k: 'AST', v: '21 U/L' }, { k: 'Fibrosis', v: 'None' }], records: ['Liver panel · Apr 2026'] },
-  stomach: { label: 'Digestive', icon: 'egg-fried', obj: 'assets/obj/gut.webp', score: 79, status: 'Healthy', note: 'Glucose mostly in range. A1c due in 9 days — keep logging meals.',
-             metrics: [{ k: 'Fasting glucose', v: '112 mg/dL' }, { k: 'A1c (last)', v: '6.4%' }, { k: 'BMI', v: '24.7' }], records: ['A1c · Feb 2026', 'Nutrition plan'] },
+  stomach: { label: 'Digestive', icon: 'egg-fried', obj: 'assets/obj/gut.webp', score: 79, status: 'Healthy', get note() { const g = vitalNow('glucose'); return `Fasting glucose ${g.off ? `${g.words.toLowerCase()} today` : 'in your target'}. A1c due in 9 days, keep logging meals.`; },
+             metrics: [{ k: 'Fasting glucose', get v() { return `${vitalNow('glucose').current} mg/dL`; } }, { k: 'A1c (last)', v: '6.4%' }, { k: 'BMI', get v() { return bmiNow(); } }], records: ['A1c · Feb 2026', 'Nutrition plan'] },
   kidneys: { label: 'Kidneys', icon: 'droplet-half', obj: 'assets/obj/kidney.webp', score: 90, status: 'Excellent', note: 'Kidney function excellent. eGFR and creatinine well within range.',
              metrics: [{ k: 'eGFR', v: '98' }, { k: 'Creatinine', v: '0.9 mg/dL' }, { k: 'Hydration', v: 'Good' }], records: ['Renal panel · Apr 2026'] },
   vision:  { label: 'Vision', icon: 'eye', obj: 'assets/obj/eye.webp', score: 86, status: 'Healthy', note: 'Acuity 20/20 corrected. Eye pressure normal — next screen due in 8 months.',
@@ -292,7 +292,7 @@ const ORGANS = {
   muscle:  { label: 'Muscles', icon: 'activity', obj: 'assets/obj/muscle.webp', score: 85, status: 'Strong', note: 'Lean mass healthy and grip strength above average. Keep protein intake steady.',
              metrics: [{ k: 'Lean mass', v: '58 kg' }, { k: 'Grip', v: '46 kg' }, { k: 'Body fat', v: '18%' }], records: ['Body composition · 2026'] },
   arteries:{ label: 'Arteries', icon: 'reception-4', obj: 'assets/obj/artery.webp', score: 77, status: 'Watch', note: 'Arterial stiffness slightly elevated. Blood pressure well-managed — keep sodium low.',
-             metrics: [{ k: 'Pulse wave', v: '7.4 m/s' }, { k: 'BP', v: '124/79' }, { k: 'Plaque', v: 'Minimal' }], records: ['Vascular scan · 2025'] },
+             metrics: [{ k: 'Pulse wave', v: '7.4 m/s' }, { k: 'BP', get v() { return vitalNow('bp').current; } }, { k: 'Plaque', v: 'Minimal' }], records: ['Vascular scan · 2025'] },
   joints:  { label: 'Joints', icon: 'bezier2', obj: 'assets/obj/joint.webp', score: 79, status: 'Healthy', note: 'No inflammation flagged. Mild knee wear — low-impact cardio recommended.',
              metrics: [{ k: 'Mobility', v: 'Good' }, { k: 'Inflammation', v: 'Low' }, { k: 'Cartilage', v: 'Normal' }], records: ['Ortho review · 2025'] },
   voice:   { label: 'Larynx', icon: 'mic', obj: 'assets/obj/larynx.webp', score: 90, status: 'Healthy', note: 'Vocal cords healthy, no nodules. Airway clear on last laryngoscopy.',
@@ -369,13 +369,13 @@ const ABHA = {
   consents: [
     { id: 'c3', grantedTo: 'Dr. Amita Rao', org: 'Lakeside Hospital', kind: 'Doctor', tone: 'blue', initials: 'AR',
       purpose: 'Care Management', hiTypes: ['DiagnosticReport'],
-      from: '1 Jun 2026', to: '12 Jun 2026', grantedOn: '11 Jun 2026', expires: 'in 7 days', accesses: 1 },
+      from: '1 Jun 2026', to: '12 Jun 2026', grantedOn: '11 Jun 2026', expires: 'in 7 days' },
     { id: 'c1', grantedTo: 'Dr. Rina Desai', org: 'Maple Clinic', kind: 'Doctor', tone: 'purple', initials: 'RD',
       purpose: 'Care Management', hiTypes: ['DiagnosticReport', 'Prescription'],
-      from: '1 Mar 2026', to: '18 Apr 2026', grantedOn: '18 Apr 2026', expires: 'in 22 days', accesses: 3 },
+      from: '1 Mar 2026', to: '18 Apr 2026', grantedOn: '18 Apr 2026', expires: 'in 22 days' },
     { id: 'c2', grantedTo: 'Lakeside Hospital', org: 'Cardiology dept.', kind: 'Hospital', tone: 'blue', initials: 'LH',
       purpose: 'Care Management', hiTypes: ['OPConsultation', 'DiagnosticReport', 'Prescription'],
-      from: '1 Jan 2026', to: '12 Jun 2026', grantedOn: '11 Jun 2026', expires: 'in 5 months', accesses: 1 },
+      from: '1 Jan 2026', to: '12 Jun 2026', grantedOn: '11 Jun 2026', expires: 'in 5 months' },
   ],
   // Ended, stopped or denied
   history: [
@@ -511,11 +511,11 @@ const VITALS = {
   glucose: { label: 'Blood glucose', unit: 'mg/dL', current: '112', status: 'Slightly high', tone: 'amber', ref: 'Fasting · target 80–110', source: 'Glucometer · fasting', band: [80, 110], scale: [60, 160],
              series: [121, 118, 124, 115, 117, 112, 119, 114, 116, 111, 113, 116, 110, 112],
              readings: [['112 mg/dL', 'Today · 7:40 AM'], ['110 mg/dL', 'Yesterday · 7:35 AM'], ['116 mg/dL', 'Wed · 7:50 AM'], ['113 mg/dL', 'Tue · 7:42 AM']],
-             insight: 'The average is 6 above your target.', due: 'Your A1c recheck is due in 9 days.' },
-  weight:  { label: 'Weight', unit: 'kg', current: '78.0', status: 'BMI 24.7', tone: 'green', ref: 'Goal · 75 kg by August', source: 'Smart scale · weekly', goal: 75, by: ' by August', scale: [70, 85],
+             insight: 'The average is 6 above your target.', due: 'Due in 9 days' },
+  weight:  { label: 'Weight', unit: 'kg', current: '78.0', status: 'On track', tone: 'green', ref: 'Goal · 75 kg by August', source: 'Smart scale · weekly', goal: 75, by: ' by August', scale: [70, 85],
              series: [80.2, 80.0, 79.6, 79.8, 79.4, 79.1, 79.2, 78.8, 78.9, 78.5, 78.4, 78.2, 78.1, 78.0],
              readings: [['78.0 kg', 'Today · 7:00 AM'], ['78.1 kg', 'Mon · 7:05 AM'], ['78.4 kg', '18 May · 7:02 AM'], ['78.9 kg', '11 May · 7:10 AM']],
-             insight: '2.2\u00a0kg down since April.' },
+             insight: 'Down 2.2\u00a0kg since April.' },
   steps:   { label: 'Activity', unit: 'steps', current: '6,420', status: 'On track', tone: 'amber', ref: 'Goal · 8,000 steps/day', source: 'Phone + smartwatch', goal: 8000, scale: [0, 10000],
              series: [5200, 7100, 6400, 4800, 8200, 7600, 3900, 6800, 7200, 5900, 6100, 8400, 7000, 6420],
              readings: [['6,420 steps', 'Today'], ['7,000 steps', 'Yesterday'], ['8,400 steps', 'Wed'], ['6,100 steps', 'Tue']],
@@ -537,16 +537,21 @@ function vitalNow(key) {
   const target = key === 'bp' ? 'below 130/85' : b.band ? `${lo} to ${hi}${{ glucose: ', fasting', hr: ', at rest' }[key] || ''}` : `${b.goal.toLocaleString()} ${b.unit}${b.by || ''}`;   // a target only means something for the state it was set for
   return { ...b, key, name: VITAL_NAMES[key], icon: VITAL_ICONS[key], n, lo, hi, where, off: where !== 'in', words: where === 'in' ? '' : `${where === 'above' ? 'Above' : 'Below'} target`, target };
 }
-// The last two weeks in one line, worked out from the readings, and where they come from
+// The last 14 readings in one line, worked out from them
 function vitalSpan(v) {
   const f = (n) => n.toLocaleString('en-US', { maximumFractionDigits: v.key === 'weight' || v.key === 'temp' ? 1 : 0 }), mean = v.series.reduce((a, b) => a + b, 0) / v.series.length;
-  return `${v.key === 'bp' ? 'Top number: average' : 'Average'} ${f(mean)}, from ${f(Math.min(...v.series))} to ${f(Math.max(...v.series))}.${v.insight && ` ${v.insight}`}${v.due ? ` ${v.due}` : ''} Read from your ${v.source.split(' · ')[0].toLowerCase().replace(' + ', ' and ')}.`;
+  const both = v.series2 ? `/${f(v.series2.reduce((a, b) => a + b, 0) / v.series2.length)}, top number` : ',';
+  return `Average ${f(mean)}${both} from ${f(Math.min(...v.series))} to ${f(Math.max(...v.series))}.${v.insight && ` ${v.insight}`}${v.key === 'weight' ? ` BMI\u00a0${bmiNow()}.` : ''}`;
 }
-// add a reading to the shared data, so every screen shows it. The sentence about the last two weeks no longer holds, so it goes
+const bmiNow = () => (vitalNow('weight').n / (parseFloat(USER.height) / 100) ** 2).toFixed(1);
+// add a reading to the shared data, so every screen shows it. The sentence about the last two weeks no longer holds, so it goes.
+// Steps are a total for the day: a new count takes the place of today's
 function logVital(key, value, value2) {
   const b = VITALS[key], text = value2 ? `${value}/${value2}` : key === 'steps' ? Math.round(value).toLocaleString() : String(value);
-  b.series = [...b.series.slice(1), value]; b.current = text;
-  b.insight = ''; b.readings = [[key === 'bp' ? text : `${text} ${b.unit}`, 'Just now'], ...b.readings];
+  const again = key === 'steps' && /^(today|just now)/i.test(b.readings[0][1]);
+  b.series = [...(again ? b.series.slice(0, -1) : b.series.slice(1)), value]; b.current = text;
+  if (value2) b.series2 = [...b.series2.slice(1), value2];
+  b.insight = ''; b.readings = [[key === 'bp' ? text : `${text} ${b.unit}`, 'Just now'], ...(again ? b.readings.slice(1) : b.readings)];
 }
 
 // ── SOS incident history ───────────────────────────────────────────────────
@@ -597,8 +602,13 @@ const FAQS = [
 ];
 
 // ── Record access log (who saw what) ──────────────────────────────────────
+// `consent` ties a view to the consent that allowed it: the consent's own page shows the same views, never others
 const ACCESS_LOG = [
-  { who: 'Dr. Amita Rao', org: 'Lakeside Hospital · Cardiology', what: 'Viewed lipid panel + 2 records', when: 'Yesterday · 4:12 PM', via: 'ABHA consent', tone: 'blue', initials: 'AR' },
+  { who: 'Lakeside Hospital', org: 'Cardiology dept.', what: 'Viewed OP consultation', hi: 'OP परामर्श देखा', consent: 'c2', when: 'Yesterday · 5:40 PM', via: 'ABHA consent', tone: 'blue', initials: 'LH' },
+  { who: 'Dr. Amita Rao', org: 'Lakeside Hospital · Cardiology', what: 'Viewed lipid panel', hi: 'लिपिड पैनल देखा', consent: 'c3', when: 'Yesterday · 4:12 PM', via: 'ABHA consent', tone: 'blue', initials: 'AR' },
+  { who: 'Dr. Rina Desai', org: 'Maple Clinic', what: 'Viewed vitamin D test', hi: 'विटामिन D जाँच देखी', consent: 'c1', when: '7 Jun · 10:22 AM', via: 'ABHA consent', tone: 'purple', initials: 'RD' },
+  { who: 'Dr. Rina Desai', org: 'Maple Clinic', what: 'Viewed urine test', hi: 'मूत्र जाँच देखी', consent: 'c1', when: '7 Jun · 10:20 AM', via: 'ABHA consent', tone: 'purple', initials: 'RD' },
+  { who: 'Dr. Rina Desai', org: 'Maple Clinic', what: 'Viewed prescription', hi: 'पर्ची देखी', consent: 'c1', when: '7 Jun · 10:18 AM', via: 'ABHA consent', tone: 'purple', initials: 'RD' },
   { who: 'Sample Health', org: 'Claim CLM-4471', what: 'Viewed discharge summary', when: '20 May · 11:02 AM', via: 'ABHA consent', tone: 'amber', initials: 'SH' },
   { who: 'You', org: 'This device · Bengaluru', what: 'Exported a backup', when: '20 May · 9:00 AM', via: 'In-app', tone: 'green', initials: 'AP' },
   { who: 'Lakeside Hospital ER', org: 'Emergency team', what: 'Viewed critical records', when: '18 Feb · 6:44 PM', via: 'Break the Glass', tone: 'red', initials: 'ER' },
@@ -662,7 +672,7 @@ const GENERICS = {
   6: { name: 'Glargine biosimilar 20 U',      maker: 'Biocon',                      price: 640 },
 };
 const ORDERS = [
-  { id: 'ord1', pharmacy: 'Maple Pharmacy', branch: 'Koramangala 4th Block', status: 'Out for delivery', stage: 3, eta: 'Arriving ~1:40 PM', placed: 'Today · 10:12 AM', total: '₹222', tone: 'green', active: true, partner: 'Ravi K', vehicle: 'Bike · KA 05 MJ 4412', otp: '4471',
+  { id: 'ord1', ids: [1, 9], pharmacy: 'Maple Pharmacy', branch: 'Koramangala 4th Block', status: 'Out for delivery', stage: 3, eta: 'Arriving ~1:40 PM', placed: 'Today · 10:12 AM', total: '₹222', tone: 'green', active: true, partner: 'Ravi K', vehicle: 'Bike · KA 05 MJ 4412', otp: '4471',
     items: [['Metformin 500 mg', '60 tablets', '₹42'], ['Vitamin D3 2000 IU', '60 capsules', '₹180']],
     steps: [['Order placed', '10:12 AM'], ['Prescription verified', '10:20 AM'], ['Packed at store', '11:05 AM'], ['Out for delivery', '12:48 PM'], ['Delivered', '—']] },
   { id: 'ord0', pharmacy: 'Banyan Pharmacy', branch: '80 Feet Road', status: 'Delivered', stage: 5, eta: 'Delivered 2 May · 1:02 PM', placed: '2 May · 11:04 AM', total: '₹96', tone: 'gray', active: false, partner: 'Suresh M', vehicle: 'Bike', otp: '—',
@@ -735,8 +745,11 @@ function readDay(text) {
   const iso = /(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/.exec(s), short = /(?:^|\D)(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?!\d)/.exec(s);
   const [d, m, y] = words ? [+words[1], monthAt(words[2]), +words[3]] : iso ? [+iso[3], iso[2] - 1, +iso[1]] : short ? [+short[1], short[2] - 1, +short[3]] : [];
   if (!d) return null;
-  const at = (year) => new Date(year, m, d), year = y || now().getFullYear(), day = !y && at(year) > now() ? at(year - 1) : at(year);
-  return day.getMonth() === m && day.getDate() === d ? day : null;
+  for (let year = y || now().getFullYear(), tries = y ? 1 : 9; tries > 0; tries--, year--) {   // 29 Feb can be years back
+    const day = new Date(year, m, d);
+    if (day.getMonth() === m && day.getDate() === d && (y || day <= now())) return day;
+  }
+  return null;
 }
 const dayText = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 
@@ -751,8 +764,9 @@ const doseSize = (r) => { const a = rxAdmin(r.id), one = (s) => String(s || '').
 // clinician to confirm
 function logDose(r, { at, slot } = {}) {
   const clock = [now().getHours(), now().getMinutes()], [h, m] = at ? at.split(':').map(Number) : clock, min = h * 60 + m;
-  const near = DAY_DOSES.filter(d => d.med === r.id).sort((a, b) => Math.abs(a.at - min) - Math.abs(b.at - min))[0];
-  const open = near && near.at <= Math.max(min, clock[0] * 60 + clock[1]) + 60 && !DOSES.some(x => x.slot === near.id);
+  const slots = DAY_DOSES.filter(d => d.med === r.id), near = [...slots].sort((a, b) => Math.abs(a.at - min) - Math.abs(b.at - min))[0];
+  const by = slots.length > 1 ? min : Math.max(min, clock[0] * 60 + clock[1]);   // with a second dose today, only the time it was taken counts
+  const open = near && near.at <= by + 60 && !DOSES.some(x => x.slot === near.id);
   DOSES.push({ id: r.id, slot: slot || (open ? near.id : undefined), min, at: new Date(2026, 5, 12, h, m).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) });
   return (r.left = Math.max(0, r.left - doseSize(r)));
 }
@@ -765,4 +779,4 @@ function saveUser(x) {
   USER.age = born ? today.getFullYear() - born.getFullYear() - (today < new Date(today.getFullYear(), born.getMonth(), born.getDate()) ? 1 : 0) : null;
 }
 const ALLERGY_GROUPS = { penicillin: /cillin|augmentin|amoxyclav|co-amoxiclav/i };
-window.DB = { ALLERGY_GROUPS, DAY_DOSES, DOSES, logDose, now, MONTH_WORDS, monthAt, readDay, dayText, USER, saveUser, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, vitalSpan, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };
+window.DB = { SAVED: new Set(), ALLERGY_GROUPS, DAY_DOSES, DOSES, logDose, now, MONTH_WORDS, monthAt, readDay, dayText, USER, saveUser, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medTypeImg, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, vitalSpan, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };

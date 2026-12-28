@@ -16,12 +16,14 @@ function useLocationStatus() {
       .catch(() => {});
     return () => { live = false; };
   }, []);
-  const words = { granted: 'Allowed, accuracy not measured', denied: 'Blocked, not attached', unsupported: 'Not available on this phone' }[perm];
-  return { perm, granted: perm === 'granted', words: words || 'Not verified' };
+  const off = (window.DB.PRIVACY || {}).location === false;   // the person's own switch comes first
+  const words = off ? 'Off in Privacy, not sent' : { granted: 'Allowed, accuracy not measured', prompt: 'Off, not sent', denied: 'Blocked, not sent', unsupported: 'Not available on this phone' }[perm];
+  return { perm, off, granted: perm === 'granted' && !off, words: words || 'Not verified' };
 }
 
 // A prototype must never open a call. `who` is a number or a name
 function callNote(nav, who) { nav.toast(`Demo only. This would call ${who}`, 'telephone'); }
+const shareLocation = (nav, loc) => (loc.off ? nav.push('privacy') : nav.toast(loc.perm === 'denied' ? 'Demo only. This would open Settings, Location' : 'Demo only. This would share your location', 'geo-alt'));
 const fmtClock = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 function ScreenSos({ nav }) {
   const [progress, setProgress] = useState(0);
@@ -29,7 +31,7 @@ function ScreenSos({ nav }) {
   const [confirmSend, setConfirmSend] = useState(false);
   const stage = useRef(null);
   const timer = useRef(null);
-  const start = useRef(0);
+  const start = useRef(0), finger = useRef(null);
   const HOLD = 3000;
   const focusSos = () => { const b = stage.current && stage.current.querySelector('.dome'); if (b) b.focus(); };
   // Keyboard / switch control can't hold: Enter or Space opens a confirmation
@@ -48,8 +50,9 @@ function ScreenSos({ nav }) {
     setProgress(p);
     if (p >= 1) { stop(true); nav.replace('sosPending'); }
   };
-  const begin = (e) => { e.preventDefault(); setHolding(true); start.current = Date.now(); clearInterval(timer.current); timer.current = setInterval(tick, 40); };
-  const stop = (done) => { clearInterval(timer.current); setHolding(false); if (!done) setProgress(0); };
+  const begin = (e) => { e.preventDefault(); if (finger.current !== null) return; finger.current = e.pointerId; setHolding(true); start.current = Date.now(); clearInterval(timer.current); timer.current = setInterval(tick, 40); };
+  const letGo = (e) => { if (e.pointerId === finger.current) stop(false); };   // a second finger does not end the hold of the first
+  const stop = (done) => { finger.current = null; clearInterval(timer.current); setHolding(false); if (!done) setProgress(0); };
   useEffect(() => () => clearInterval(timer.current), []);
 
   const { CONTACTS, USER } = window.DB, loc = useLocationStatus(), online = useOnline(), send = () => { setConfirmSend(false); nav.replace('sosPending'); };
@@ -61,18 +64,18 @@ function ScreenSos({ nav }) {
         <div ref={stage}>
           <SosBig progress={progress} holding={holding} sub={holding ? 'Let go to cancel' : 'Hold 3 seconds'}
             aria-label="SOS. Ask for emergency help" aria-describedby="sos-how" aria-haspopup="dialog" onKeyDown={onKeyDown} onClick={onClick}
-            onPointerDown={begin} onPointerUp={() => stop(false)} onPointerLeave={() => stop(false)} />
+            onPointerDown={begin} onPointerUp={letGo} onPointerLeave={letGo} onPointerCancel={letGo} />
         </div>
         <span id="sos-how" className="sr">Press and hold for three seconds. With a keyboard, press Enter to open a confirmation first.</span>
-        <p className={`center small gap-t ${online ? 'muted' : 'warn'}`}>{online ? `It is only help once a service answers.${loc.granted ? '' : ' Say where you are.'}` : 'You are offline, an SOS cannot be sent. Call 112 and say where you are.'}</p>
+        <p className={`center small gap-t ${online ? 'muted' : 'warn'}`}>{online ? <>It is only help once a service answers.{!loc.granted && <><br />It goes without your location, so call&nbsp;112 and say where&nbsp;you&nbsp;are.</>}</> : 'You are offline, an SOS cannot be sent. Call\u00a0112 and say where you are.'}</p>
         <div className="gap" />
         <MButton variant="secondary" red block onClick={() => callNote(nav, '112')}>Call 112</MButton>
         <div className="gap-l" />
         <Slab>
           <MRow icon="person-vcard" title="Medical ID" sub={`${USER.blood}, ${USER.allergies.length} allergies`} onClick={() => nav.push('medical')} />
           <MRow icon="people" title="Contacts" sub={`${CONTACTS.length} saved`} onClick={() => nav.push('contacts')} />
-          <MRow icon="geo-alt" title="Location" sub={loc.perm === 'denied' ? 'Blocked, allow in Settings' : loc.perm === 'unsupported' ? loc.words : `${loc.granted ? 'On' : 'Off'}, share now`} tone={loc.granted ? '' : 'warn'} chev={false}
-            onClick={() => nav.toast(loc.perm === 'denied' ? 'Demo only. This would open Settings, Location' : 'Demo only. This would share your location', 'geo-alt')} />
+          <MRow icon="geo-alt" title="Location" sub={loc.off ? 'Off in Privacy, tap to change' : loc.perm === 'denied' ? 'Blocked, allow in Settings' : loc.perm === 'unsupported' ? loc.words : `${loc.granted ? 'On' : 'Off'}, tap to share now`} tone={loc.granted ? '' : 'warn'} chev={false}
+            onClick={() => shareLocation(nav, loc)} />
         </Slab>
         <p className="center small muted gap-t">Ambulance 108, patient transport 102.<br />This demo sends nothing.</p>
       </div>
@@ -89,11 +92,11 @@ function ScreenSos({ nav }) {
 // sending, then no answer yet, answered, not sent or offline, then cancelled.
 // The ring says it without words: right half sent, left half answered.
 const SOS_PHASE = {
-  sending: { ring: ['todo', 'todo'], icon: 'broadcast', title: 'Sending your request', text: 'Nothing is confirmed yet. Do not wait for this app, call\u00a0112.', service: 'Sending, not confirmed' },
-  unack: { ring: ['done', 'todo'], title: 'No answer yet', text: 'No help is confirmed. Do not wait for this app, call\u00a0112.', service: 'Sent, not confirmed' },
+  sending: { ring: ['todo', 'todo'], icon: 'broadcast', title: 'Sending your request', text: 'Nothing is confirmed yet. Do\u00a0not\u00a0wait for this app, call\u00a0112.', service: 'Sending, not confirmed' },
+  unack: { ring: ['done', 'todo'], title: 'No answer yet', text: 'No help is confirmed. Do\u00a0not\u00a0wait for this app, call\u00a0112.', service: 'Sent, not confirmed' },
   ack: { ring: ['done', 'done'], icon: 'check-lg', title: 'A service answered', text: 'It has your request. That does not confirm that anyone has left for you.' },
-  failed: { ring: ['late', 'todo'], icon: 'x-lg', title: 'Request not sent', text: 'No service has it and nobody is on the way. Call 112.' },
-  offline: { ring: ['late', 'todo'], icon: 'wifi-off', title: 'Request not sent', text: 'You are offline. No service has it and nobody is on the way. Call 112.' },
+  failed: { ring: ['late', 'todo'], icon: 'x-lg', title: 'Request not sent', text: 'No service has it and nobody is on the way. Call\u00a0112.' },
+  offline: { ring: ['late', 'todo'], icon: 'wifi-off', title: 'Request not sent', text: 'You are offline. No service has it and nobody is on the way. Call\u00a0112.' },
 };
 const SOS_SIM = [
   ['none', 'No answer', 'The usual case here'],
@@ -114,6 +117,8 @@ function makeAck(withResponder, located) {
   };
 }
 
+// The day and time as the other past requests show them: 12 Jun, 1:05 PM
+const incNow = () => { const { now, dayText } = window.DB, at = now(); return `${dayText(at).replace(/ \d{4}$/, '')} · ${at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`; };
 // The outcome goes into Past requests, word for word what is known and no more
 function saveSosRequest({ phase, began, ack, sentAt, attempt }) {
   const now = window.DB.now(), sent = phase !== 'offline' && phase !== 'failed';
@@ -122,7 +127,7 @@ function saveSosRequest({ phase, began, ack, sentAt, attempt }) {
       : ['Not sent', 'The request could not be delivered, then you cancelled it. No service was contacted.', 'Cancelled by you, never confirmed as delivered'];
   window.DB.INCIDENTS.unshift({
     id: `inc-${now.getTime()}`, kind: 'SOS request', icon: 'exclamation-triangle', tone: 'amber', status, outcome,
-    when: `${now.toLocaleDateString([], { weekday: 'short' })} · ${fmtClock(now)}`, responder: ack ? ack.provider : 'No service answered',
+    when: incNow(), responder: ack ? ack.provider : 'No service answered',
     timeline: [
       [fmtClock(sentAt), `Request started, attempt ${attempt}`],
       [fmtClock(sentAt), phase !== 'offline' ? 'The phone was online' : began ? 'The phone was online, then the connection dropped. Nothing was sent' : 'The phone was offline, nothing was sent'],
@@ -170,8 +175,9 @@ function ScreenSosRequest({ nav }) {
   };
 
   const now = SOS_PHASE[phase], failed = phase === 'failed' || phase === 'offline', crew = ack && ack.responder;
-  const where = (s) => (loc.granted || ack ? s : s.replace(/(call.112)\.$/i, '$1 and say where you are.'));   // nothing else tells them
-  const text = where(crew ? 'Their estimate, not live tracking. Nobody is confirmed to have left.' : phase === 'offline' && online && sim !== 'offline' ? 'No service has it. You are back online, try again now or call 112.' : now.text);
+  const located = ack ? ack.accepted.includes(SOS_DATA[0]) : loc.granted;
+  const where = (s) => (located ? s : ack ? `${s} They do not have your location, so call\u00a0112 and say where you are.` : s.replace(/(call.112)\.$/i, '$1 and say where you are.'));   // nothing else tells them
+  const text = where(crew ? 'Their estimate, not live tracking. Nobody is confirmed to have left.' : phase === 'offline' && online && sim !== 'offline' ? 'No service has it. You are back online, try again now or call\u00a0112.' : now.text);
   return (
     <>
       <MHeader leading={<MBack icon="x-lg" onClick={() => setLeaving(true)} ariaLabel="Cancel request" />} title="Your SOS" />
@@ -188,7 +194,7 @@ function ScreenSosRequest({ nav }) {
         {failed ? <Keys items={[
           { icon: 'arrow-clockwise', label: 'Try again', onClick: () => send() },
           { icon: 'chat-dots', label: 'Send SMS', onClick: () => nav.toast('This demo sends no SMS', 'chat-dots') },
-          { icon: 'geo-alt', label: 'Location', aria: 'Share location', onClick: () => nav.toast('Demo only. This would share your location', 'geo-alt') },
+          { icon: 'geo-alt', label: 'Location', aria: 'Share location', onClick: () => shareLocation(nav, loc) },
           { icon: 'people', label: 'Contacts', aria: 'Call your contacts', onClick: () => nav.push('contacts') },
         ]} /> : <Slab label="Who was told">
           {ack ? <MRow icon="headset" title={ack.provider} sub={crew ? `${crew.unit}, ${crew.vehicle}` : 'No crew or arrival time yet'} tone={crew ? '' : 'warn'} />
@@ -289,4 +295,4 @@ function ScreenMedical({ nav }) {
 }
 
 // One screen owns every state after the hold, so the older route sosActive can never show help on its own.
-Object.assign(window, { ScreenSos, ScreenSosRequest, ScreenSosActive: ScreenSosRequest, ScreenContacts, ScreenMedical });
+Object.assign(window, { incNow, ScreenSos, ScreenSosRequest, ScreenSosActive: ScreenSosRequest, ScreenContacts, ScreenMedical });

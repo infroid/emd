@@ -29,16 +29,17 @@ const FILE_CATS = ['labs', 'rx', 'imaging', 'notes', 'discharge'], catName = (id
 // lab's: one you corrected or did not check is not judged, it says so
 function saveRecord(fields, cat, original) {
   const { LABS, CAT_RECORDS, REC_CATS } = window.DB, at = (k) => fields.find(f => f.k === k), text = (k) => at(k).v || 'Not given';
-  const id = `own${LABS.length}`, title = text('Type'), lab = text('Lab'), date = text('Date');
+  const report = cat === 'labs' && !original, id = `own${LABS.length}`,   // only a lab report has values to show. Any other paper is kept as a document
+    title = text('Type'), lab = text('Lab'), date = text('Date');
   const values = LABS.find(l => l.id === 'lipid').values.map(x => {
     const f = at(x.name), draft = f.unsure && !f.checked, sure = f.v && f.v === f.read && !draft;
     return { ...x, val: f.v || 'Blank', unit: f.v ? x.unit : '', ...(!sure && { flag: draft ? 'Not checked' : 'Unreviewed', tone: 'amber', note: draft ? 'Not checked yet' : f.v ? 'Corrected by you' : 'Left blank by you' }) };
   });
   const note = at("Doctor's note"), paper = [['Patient', text('Patient')], [note.k, note.v || (note.checked ? 'Blank' : 'Not checked yet')]];
-  if (!original) LABS.push({ id, title, lab, date, own: true, ask: 'General medicine', values, paper });
-  CAT_RECORDS[cat].unshift([title, `${lab} · ${date}`, original ? 'Original only' : 'Added by you', 'blue', original ? '' : `lab:${id}`]);
+  if (report) LABS.push({ id, title, lab, date, own: true, ask: 'General medicine', values, paper });
+  CAT_RECORDS[cat].unshift([title, `${lab} · ${date}`, original ? 'Original only' : 'Added by you', 'blue', report ? `lab:${id}` : '']);
   REC_CATS.find(c => c.id === cat).n += 1;
-  return original ? recordTo(cat, CAT_RECORDS[cat][0]) : ['labDetail', { id }];
+  return report ? ['labDetail', { id }] : recordTo(cat, CAT_RECORDS[cat][0]);
 }
 
 // ── Correct one value ─────────────────────────────────────────────────

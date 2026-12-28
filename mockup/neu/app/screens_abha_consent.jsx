@@ -175,9 +175,6 @@ function ScreenAbhaConsentReq({ nav, params }) {
 }
 
 // ── One active consent: what they can see, until when, and stopping it ─
-// Sample views, newest first. Only the ones this consent covers, and no more than were made
-const CO_VIEWS = [['DiagnosticReport', 'Viewed lipid panel', 'लिपिड पैनल देखा', 'Yesterday'], ['OPConsultation', 'Viewed OP consultation', 'OP परामर्श देखा', '5 days ago'], ['Prescription', 'Viewed prescription', 'पर्ची देखी', '6 days ago'], ['DiagnosticReport', 'Viewed urine test', 'मूत्र जाँच देखी', '8 days ago']];
-
 function ScreenAbhaConsentDetail({ nav, params }) {
   const A = useAbha(), { tr } = A;
   const c = useConsentItem(A.consents, params.id, nav, 'abhaConsentDetail');
@@ -190,8 +187,8 @@ function ScreenAbhaConsentDetail({ nav, params }) {
     A.revoke(c.id); nav.pop();
     nav.toast(tr('Sharing stopped', 'साझाकरण रोका गया'), 'shield-slash', { label: tr('Receipt', 'रसीद'), go: ['abhaConsent', { tab: 'history' }] });
   };
-  const views = CO_VIEWS.filter(v => c.hiTypes.includes(v[0])).slice(0, c.accesses);
-  const log = [...views.map(([, en, hi, when]) => ({ t: tr(en, hi), s: coWhen(when, tr) })), { t: tr('You gave consent', 'आपने सहमति दी'), s: coWhen(c.grantedOn, tr) }];
+  const views = window.DB.ACCESS_LOG.filter(e => e.consent === c.id), n = views.length;
+  const log = [...views.map(e => ({ t: tr(e.what, e.hi), s: coWhen(e.when.split(' · ')[0], tr) })), { t: tr('You gave consent', 'आपने सहमति दी'), s: coWhen(c.grantedOn, tr) }];
   return (
     <>
       <AbhaHead title={tr('Active consent', 'सक्रिय सहमति')} onBack={() => nav.pop()} />
@@ -203,9 +200,9 @@ function ScreenAbhaConsentDetail({ nav, params }) {
         <Slab>
           <MRow icon="folder2" title={hiWords(c.hiTypes, tr)} sub={tr(`Dated ${c.from} to ${c.to}`, `${c.from} से ${c.to} तक के`)} />
           <MRow icon="clock" title={tr(`Ends ${c.expires}`, `${coWhen(c.expires, tr)} समाप्त`)} sub={tr('Then access stops by itself', 'फिर पहुँच अपने-आप रुकेगी')} />
-          <MRow icon="eye" title={tr('View only, not download', 'केवल देखना, डाउनलोड नहीं')} sub={c.accesses ? tr(`Opened ${c.accesses} ${c.accesses === 1 ? 'time' : 'times'} so far`, `अब तक ${c.accesses} बार देखा गया`) : tr('Not opened yet', 'अभी नहीं देखा गया')} />
+          <MRow icon="eye" title={tr('View only, not download', 'केवल देखना, डाउनलोड नहीं')} sub={n ? tr(`Opened ${n} ${n === 1 ? 'time' : 'times'} so far`, `अब तक ${n} बार देखा गया`) : tr('Not opened yet', 'अभी नहीं देखा गया')} />
         </Slab>
-        <SectionLabel>{tr('Access log', 'पहुँच लॉग')}</SectionLabel>
+        <SectionLabel>{tr('Who saw them', 'किसने देखे')}</SectionLabel>
         <Line items={log} />
         <div className="gap-l" />
         <div className="stack">

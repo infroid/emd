@@ -61,7 +61,7 @@ function ScreenHome({ nav }) {
         <Slab>
           {dose.blocked.map(b => <MRow key={b.id} icon="capsule" title={`${b.med.name}, ${dose.fmt(b.at)}`} sub="Dose not recorded, ask your prescriber" tone="warn" onClick={() => nav.push('rxDetail', { id: b.med.id })} />)}
           {off.map(v => <MRow key={v.key} icon={v.icon} title={v.name} sub={v.words} tone="warn" value={v.current} unit={v.unit} onClick={() => nav.push('vitalDetail', { metric: v.key })} />)}
-          <MRow icon="activity" title="Vitals" sub={off.length ? 'All your readings' : 'All in your target range'} onClick={() => nav.push('vitals')} />
+          <MRow icon="activity" title="Vitals" sub={off.length ? 'All your readings' : 'Nothing outside your target'} onClick={() => nav.push('vitals')} />
           {next && <MRow icon={{ Video: 'camera-video', Voice: 'telephone', Chat: 'chat-dots' }[next.mode] || 'geo-alt'} title={next.doc} sub={`${next.when.replace(',', '')}, ${next.time}, ${{ Video: 'video', Voice: 'by phone' }[next.mode] || 'in clinic'}`} onClick={() => nav.push('apptDetail', { id: next.id })} />}
         </Slab>
       </div>

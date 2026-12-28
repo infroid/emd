@@ -1,10 +1,11 @@
 # Features: kept, put back, moved, left out
 
 The calm screens in this folder were compared with the earlier app (`mockup/vnext`, `mockup/project`) and the
-earlier landing page, screen by screen, in the running apps. Use this list to check any new look: a screen is
+earlier landing page, screen by screen, in the running apps. The earlier apps are on the branch
+`claude/project-thread-hqt9jv` (pull request 1). Use this list to check any new look: a screen is
 done when it still does everything named here. How it should look is in [`DESIGN.md`](DESIGN.md).
 
-- **846** features were already there. They are listed by screen at the end.
+- **844** features were already there. They are listed by screen at the end.
 - **41** had been lost or weakened. They are back.
 - The rest moved one tap deeper, or were left out on purpose. Both are listed here.
 
@@ -13,25 +14,25 @@ done when it still does everything named here. How it should look is in [`DESIGN
 **Four that matter for safety, or for a whole task**
 
 - The glucose target says "fasting" and the heart rate range says "at rest".
-- A paper prescription can be saved under Prescriptions.
-- A doctor is found by condition or body part: heart, thyroid, diabetes, skin.
-- In an SOS without your location, the app says "Say where you are". If the phone blocks location, it leads to Settings.
+- A paper prescription can be saved, and is kept in Medicines, Past, Papers.
+- A doctor is found by an everyday word: heart, sugar, BP, asthma, knee, tooth, thyroid, skin. A clinician should confirm the list (`SPEC_ALSO`).
+- In an SOS without your location, the app says "call 112 and say where you are", also after a service answers. The Location row leads to the setting that is off, in Privacy or on the phone.
 
 **Home and vitals**
 
 - A Vitals row that is always there.
 - The next visit with its date and "video", "by phone" or "in clinic".
-- Average, lowest and highest of the last 14 readings, and which device they came from.
-- "Your A1c recheck is due in 9 days" on the glucose page. The date of the weight goal.
+- Average, lowest and highest of the last 14 readings, and which device they came from. For blood pressure, the average of both numbers and the range of the top one.
+- The A1c recheck with its due date on the glucose page. The date of the weight goal.
 - A screen reader says that there are new notifications.
 - Meal plan and Vitals are found in search.
 
 **Records and sharing**
 
-- The date and the lab's own word on every flagged result. The next vaccination date in the list.
+- The date and the lab's own word on every flagged result in the list of lab reports. The next vaccination date in the list.
 - Who reviewed a lab report, and its reference number.
 - The hospital of the doctor you share with.
-- The second fact of an event in Activity, such as the day of a confirmed visit.
+- The day of a confirmed visit in Activity.
 - Consent: every dated opening, and "Not verified" when a person is not in the doctor register.
 - What ABHA stands for, in English and Hindi.
 
@@ -45,7 +46,7 @@ done when it still does everything named here. How it should look is in [`DESIGN
 
 **Medicines and pharmacy**
 
-- "Taken, last 14 days", with a bead for every day and the number missed.
+- Doses taken in the last 14 days, with a bead for every day and the missed days by name.
 - A dose can be logged when the count is at zero. "Running low" in words.
 - The Pharmacy row when nothing is low. Prescription history under Past medicines.
 - Reminder times and notes in the review of a new medicine.
@@ -65,13 +66,15 @@ done when it still does everything named here. How it should look is in [`DESIGN
 | Meal plan (was a tile on Home) | Glucose, Weight, search |
 | ABHA, body map, medicines, steps, heart rate and BP tiles on Home | Vitals row, tabs, You, search |
 | Small line per vital | The page of that vital |
-| BMI | Records, Wellness, and Body map, Digestive |
+| BMI | Weight, and Body map, Digestive |
 | Counts per record group, who opened what | Spoken labels, and You, Privacy, "Who saw my records" |
 | Download PDF, talk to a specialist about a result | Lab report, More |
-| All 23 body parts as a grid, search, about the scores | Body map, list and menu |
-| Doctor's degree, college, council number, languages | Doctor page, "About" |
-| Cancel and refund rules, fee table, order number | Payment, details fold |
-| Directions, message, rebook, invoice, add to calendar | The visit, More |
+| All 23 body parts as a grid, search, about the scores | Body map, "All 23", and the note on the page |
+| Doctor's degree, college, council number, languages | Doctor page, "Training and languages" |
+| Search on the page of one speciality | Doctors, Search |
+| Cancel and refund rules, fee table, order number | Payment, "Fees and refunds" |
+| Invoice, add to calendar, help | The visit, More |
+| Directions, message, book again | Buttons on the visit |
 | Captions, chat and translation in a call | Call, More |
 | Food, course length, notes for a new medicine | "Food, length and notes" |
 | Update the count, reminder times | Medicine, More, and the Reminders row |
@@ -95,13 +98,17 @@ done when it still does everything named here. How it should look is in [`DESIGN
 - **Longer access than was asked for** in a consent. You can give the same or less.
 - **Recipe and grocery rows** on the meal plan. They did nothing and belong to MyFoodCraving.
 - **Claims nobody can prove yet**: "encrypted", ABDM Compliant badge, certificates, "under 3 minutes", "2 lakh+ facilities".
+- **Clinic tabs Patients, Desk and Me.** They only opened Today.
 - **Repeats**: green "Normal", "Active" and "Verified" badges, second buttons for the same thing, tips such as "on pace", percentages without a use such as "Profile 75% complete".
 - **Landing page**: footer links without a page (privacy policy, terms, careers, press, blog, social), the sections that said the same twice, "caregiver access" in the Family plan, and small facts the app does not show.
 
 ## Not in any version yet
 
 Skip, snooze or undo a dose. A check for medicines that do not go together. Cancel or return a medicine order.
-One lab value over several years. A call by tapping 108 or 102. A list of saved doctors. A privacy policy and terms.
+One lab value over several years. A call by tapping 108 or 102. A list of saved doctors. Gynaecology among the specialities.
+What to do after a very high or very low reading: a clinician has to set the limits and the words.
+At the clinic: marking a patient as arrived or a fee as paid, and a list of patients.
+The full legal text of the privacy policy and the terms: a lawyer has to write it.
 
 ## Everything that was kept, by screen
 
@@ -111,7 +118,7 @@ One lab value over several years. A call by tapping 108 or 102. A list of saved 
 - **notifications**: All five messages; New ones stand out; Open what it is about; Mark one as read; Mark all as read; Time of each message; Consent end date
 - **search**: Records, doctors, medicines; Specialities and body map; Search by doctor or hospital; Results in groups; Narrow to one kind; Widen to everything; Clear button; Recent searches; Four quick shortcuts; Nothing found state; Opens in caller's scope
 - **vitals**: Six vitals with values; Out of target stands out; Weight and steps goals; Open one vital; Log a reading (asks which)
-- **vitalDetail**: Current value on dial; Above or below target; 14 day chart; Target band on chart; Four last readings with times; Link to body map; Log a reading; Blood pressure takes both numbers; Wrong entry is refused; Saved message
+- **vitalDetail**: Current value on dial; Above or below target; 14 day chart; Target band on chart; Four last readings with times; Link to body map; Log a reading; Blood pressure takes both numbers; Impossible numbers are refused; Saved message
 - **activity**: All eight events; Newest first, by day; Open what happened; Who saw my records
 - **app shell**: Five tabs with SOS; Dark theme switch; Messages with a link; Back returns as left; Sheets close with Escape; Offline line, try again; Loading, slow, cancel; Error and permission states; Last synced, refresh; Offline and theme demo switches
 
@@ -133,7 +140,7 @@ One lab value over several years. A call by tapping 108 or 102. A list of saved 
 - **doctors**: search field opens search; shortcut to appointments; first free doctors listed; all doctors link; all specialities link; suggestions from own records; fee and next time
 - **docResults**: visit type filter; five sort orders; fee limit slider; free today switch; verified only switch; minimum experience slider; minimum rating choice; gender choice; qualification choice; six languages choice; live result count; clear all filters; loading and slow state; offline with last results; error keeps filters; no match with reset; unverified doctors marked
 - **specialties**: search specialities; most booked first; all 30 specialities; pharmacy shortcut; emergency opens SOS; no match message
-- **specialtyDocs**: all doctors listed; free today view; top rated view; count free today; search doctors button; empty state
+- **specialtyDocs**: all doctors listed; free today view; top rated view; count free today; empty state
 - **docProfile**: rating, patients, years; video and clinic fee; hospital and distance; registration number; date registration checked; council in fold; HPR ID in fold; degree, college, year; focus areas; languages in fold; about text; save doctor; message doctor; booking blocked if unverified
 - **pcpPicker**: search by name; search by speciality; pick main doctor; purpose explained; confirmation message
 - **booking**: four visit types; duration by type; fee by visit type; clinic name in person; days with full marked; times with AM PM; India time stated; clash blocks booking; open clashing visit; chat not for urgent
@@ -147,7 +154,7 @@ One lab value over several years. A call by tapping 108 or 102. A list of saved 
 
 ### Medicines and pharmacy
 
-- **rx**: Running low list first; Order refills button; Active medicines list; Open one medicine; Add a medicine; 94% taken this week; Seven day dose beads; Past medicines list; Pharmacy link (when something is low)
+- **rx**: Running low list first; Order refills button; Active medicines list; Open one medicine; Add a medicine; Share taken, last 7 days; Seven day dose beads; Past medicines list; Pharmacy link (when something is low)
 - **rxDetail**: Count left of total; Schedule and prescriber; Refills left; 14 day percentage; Log a dose; Correct the count; Refill alert level; Reminders on and off; Reminder time and days; Add, name, remove reminder; Generic saving and review; Order refill, offline refusal; Mark as finished; Delete (now asks first)
 - **take-a-dose sheet**: Patient and medicine name; Amount, strength, form; Route and device; Due time; Edit time taken; Not recorded blocks logging; Offline, retry logs once; Saving state; Cancel without change
 - **generic switch review**: Current against proposed product; Pack and price; Strength, form, route, device; Blocked without approval record; Prescriber must approve message
@@ -187,7 +194,7 @@ One lab value over several years. A call by tapping 108 or 102. A list of saved 
 - **abhaScan**: Camera with flash; Consent before sharing profile; Exactly what is shared; Only profile, no records; Token, counter, queue, wait; Records will link note; See linked records; Offline refusal
 - **abhaRecords**: New this week, earlier; Open each record; Refresh with fetching line; Original stays with provider; Link another facility
 - **abhaFacilities**: Name, records, last updated; Facility details with city; See records; Unlink a facility; Link nearby facility; Scan facility QR; Empty state
-- **abhaDependents**: Child list, open child; Create ABHA for child; Newborn or under 18 papers; Parent or legal guardian only; No adults here, why; Becomes theirs at 18
+- **abhaDependents**: Child list, create ABHA for a child; Create ABHA for child; Newborn or under 18 papers; Parent or legal guardian only; No adults here, why; Becomes theirs at 18
 - **consentArtefact**: One sentence summary; Kinds, dates, end, access; Signed or unsigned; Raw FHIR record; Copy and download; No longer available state
 - **abhaEmergency (in screens_abha_extra)**: Off until confirmed; Four readable items; 24 hours, 7 days, custom; Offline refusal; Change log and history link; Logged, notified, no recall
 
@@ -210,7 +217,7 @@ One lab value over several years. A call by tapping 108 or 102. A list of saved 
 - **helpCenter**: Search questions; No match message; Four topics; SOS note, call 112; Chat; Ask for a call; ABDM helpline 14477; Grievance Officer
 - **supportChat**: Four starter topics; Same prepared answers; Topic carried from other screens; Type and send; Attach a file; Help link
 - **compliance**: DPDP, ABDM, telemedicine, pharmacy; NHCX, consumer rules, CERT-In; GDPR, HIPAA, ISO, SOC 2; FHIR, WCAG; Plain sheet per rule; Link to where it applies; See a consent record; Access log, rights, complaint links
-- **privacyNotice**: Eight data kinds with reasons; Exact items collected; Who receives it; How long it is kept; Links to rights and complaint; Hindi switch; Terms in short; Full terms PDF; Notice version and law
+- **privacyNotice**: Eight data kinds with reasons; Exact items collected; Who receives it; How long it is kept; Links to rights and complaint; Hindi switch; Terms in short; Notice version and law
 - **dataRights**: See what we hold; Send full summary, 7 days; Download my data, 2 days; Correct or update; Withdraw a consent; Choose, change, remove nominee; Erase my data; Requests with reference and date; Notice and Grievance Officer
 - **delete account sheet**: What is erased; 14 days to change your mind; What the law keeps; ABHA stays yours; Download first; Tick before delete; Reference and erase date
 - **grievance**: Officer details (still placeholders); 24 hours, 15 days, 90 days; Raise a grievance; Email the officer; Six bodies to go to next; 14477 and 1915; Never affects your care
