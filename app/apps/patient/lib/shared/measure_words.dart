@@ -6,6 +6,9 @@ import 'package:flutter/widgets.dart';
 import '../app/words.dart';
 import 'visit_words.dart';
 
+/// The measure with this id. Null when an old link asks for one that does not exist.
+Measure? findMeasure(String id) => catalogue.where((m) => m.id == id).firstOrNull;
+
 /// How a measured value is written and drawn everywhere in the app.
 extension MeasureWords on BuildContext {
   String nameOf(Measure m) => m.name.of(say.locale);

@@ -3171,12 +3171,6 @@ class AppWordsHi extends AppWords {
       'नॉमिनी के तौर पर आप आपातकाल में जाँचे हुए अस्पताल को इनके रिकॉर्ड पढ़ने देते हैं। आप उन्हें कभी नहीं देखते।';
 
   @override
-  String get familyNobody => 'आपसे कुछ साझा नहीं';
-
-  @override
-  String get familyNobodyWhy => 'परिवार के लोग रिकॉर्ड साझा करेंगे तो यहाँ दिखेंगे।';
-
-  @override
   String familyLookUntil(String day) {
     return 'सिर्फ़ देखें, $day तक';
   }
@@ -3444,6 +3438,292 @@ class AppWordsHi extends AppWords {
   @override
   String familyConsentLeft(String number, String unit) {
     return 'सहमति, $number $unit बाकी';
+  }
+
+  @override
+  String get familyYouLookAfter => 'आप इनका ध्यान रखते हैं';
+
+  @override
+  String get familyLookAfterYou => 'ये आपका ध्यान रखते हैं';
+
+  @override
+  String get familyInvited => 'न्योता भेजा';
+
+  @override
+  String get familyAskSomeone => 'किसी से ध्यान रखने को कहें';
+
+  @override
+  String get familyAskNobody => 'अभी कोई नहीं';
+
+  @override
+  String get familyAskWhy => 'कोई अपना देख सकता है कि आपका दिन कैसा है।';
+
+  @override
+  String familyCall(String name) {
+    return '$name को कॉल करें';
+  }
+
+  @override
+  String get familyAskFirst => 'पहले पूछें। शायद ली जा चुकी हो।';
+
+  @override
+  String familyNewsSince(String time) {
+    return '$time से कोई ख़बर नहीं';
+  }
+
+  @override
+  String familyAsOf(String time) {
+    return '$time तक';
+  }
+
+  @override
+  String familyMarkedAt(String time) {
+    return '$time पर ली';
+  }
+
+  @override
+  String get familyMarkMissing => 'निशान नहीं';
+
+  @override
+  String get familyADose => 'एक खुराक';
+
+  @override
+  String familyLeftOver(String amount) {
+    return '$amount बची';
+  }
+
+  @override
+  String get familyVideo => 'वीडियो मुलाक़ात';
+
+  @override
+  String get familyYouSee => 'आप देखते हैं';
+
+  @override
+  String get familyTheySeeYou => 'वे देखते हैं कि आपने कब देखा।';
+
+  @override
+  String familyLeave(String name) {
+    return '$name का ध्यान रखना बंद करें';
+  }
+
+  @override
+  String familyLeaveWhy(String name) {
+    return '$name को बताया जाएगा, ताकि वे आप पर निर्भर न रहें।';
+  }
+
+  @override
+  String familyGone(String name) {
+    return 'अब आप $name का ध्यान नहीं रखते';
+  }
+
+  @override
+  String get familyCareEnded => 'यह ख़त्म हो गया';
+
+  @override
+  String get familyCareEndedWhy => 'उन्होंने बंद किया, या समय पूरा हुआ।';
+
+  @override
+  String get familyNothingSent => 'उनके फ़ोन से अभी कुछ नहीं आया।';
+
+  @override
+  String get familyWho => 'कौन';
+
+  @override
+  String get familySomeoneElse => 'कोई और';
+
+  @override
+  String get familyWhatSee => 'वे क्या देखें';
+
+  @override
+  String get familyHowLong => 'कब तक';
+
+  @override
+  String familyLength(String length) {
+    String _temp0 = intl.Intl.selectLogic(length, {
+      'thirtyDays': '30 दिन',
+      'sixMonths': '6 महीने',
+      'oneYear': '1 साल',
+      'other': '$length',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get familyName => 'नाम';
+
+  @override
+  String get familyPhone => 'मोबाइल नंबर';
+
+  @override
+  String get familyTheyAre => 'वे आपके';
+
+  @override
+  String get familyNameWrong => 'उनका नाम लिखें';
+
+  @override
+  String get familyPhoneWrong => 'यह नंबर जाँचें';
+
+  @override
+  String familyWillSee(String name, String items, String day) {
+    return '$name देखेंगे: $items, $day तक।';
+  }
+
+  @override
+  String familyPickItems(String name) {
+    return 'चुनें कि $name क्या देख सकें।';
+  }
+
+  @override
+  String get familyPickThem => 'चुनें कि वे क्या देख सकें।';
+
+  @override
+  String familyAsk(String name) {
+    return '$name से कहें';
+  }
+
+  @override
+  String get familyAskThem => 'उनसे कहें';
+
+  @override
+  String get familyAsking => 'भेज रहे हैं…';
+
+  @override
+  String familyAlready(String name) {
+    return '$name पहले से ध्यान रखते हैं, या न्योता जा चुका है।';
+  }
+
+  @override
+  String get familyOwnNumber => 'यह आपका अपना नंबर है';
+
+  @override
+  String familySendLink(String name) {
+    return '$name को लिंक भेजें';
+  }
+
+  @override
+  String get familySend => 'लिंक भेजें';
+
+  @override
+  String get familyOnlyTheirs => 'यह सिर्फ़ उनके फ़ोन नंबर से चलता है।';
+
+  @override
+  String familyLinkUntil(String day) {
+    return '$day तक चलता है।';
+  }
+
+  @override
+  String familyLinkText(String link) {
+    return 'EaseMyDisease में मेरा ध्यान रखें: $link';
+  }
+
+  @override
+  String get familyTakeBack => 'वापस लें';
+
+  @override
+  String familyLooksAfterYou(String name) {
+    return '$name आपका ध्यान रखते हैं';
+  }
+
+  @override
+  String familyLastLooked(String when) {
+    return 'पिछली बार देखा: $when';
+  }
+
+  @override
+  String get familyNeverLooked => 'अभी तक नहीं देखा';
+
+  @override
+  String familySeesNow(String name) {
+    return '$name देखते हैं';
+  }
+
+  @override
+  String familyAsTheySee(String name) {
+    return 'देखें कि $name को क्या दिखता है';
+  }
+
+  @override
+  String familyTheirPage(String name) {
+    return '$name को अभी क्या दिखता है';
+  }
+
+  @override
+  String get familyLastOne => 'कुछ न दिखाना हो, तो नीचे बंद करें।';
+
+  @override
+  String get familyStop => 'बंद करें';
+
+  @override
+  String familyStopAsk(String name) {
+    return '$name को अभी रोकें?';
+  }
+
+  @override
+  String get familyStopWhy => 'जो वे देख चुके हैं, वह उन्हें पता रहेगा।';
+
+  @override
+  String familyStopped(String name) {
+    return '$name को अब कुछ नहीं दिखता';
+  }
+
+  @override
+  String get familyLonger => 'समय बदलें';
+
+  @override
+  String familyInvite(String name) {
+    return '$name चाहते हैं कि आप उनका ध्यान रखें';
+  }
+
+  @override
+  String get familyYouWouldSee => 'आप देखेंगे';
+
+  @override
+  String get familyNotInName => 'आप उनके लिए बुक, ऑर्डर या भुगतान नहीं कर सकते।';
+
+  @override
+  String familyAccept(String name) {
+    return '$name का ध्यान रखें';
+  }
+
+  @override
+  String get familyDecline => 'नहीं, धन्यवाद';
+
+  @override
+  String familyDeclined(String name) {
+    return '$name को बताया जाएगा कि आपने मना किया';
+  }
+
+  @override
+  String get familyInviteOver => 'यह न्योता ख़त्म हो गया';
+
+  @override
+  String get familyInviteOverWhy => 'यह इस्तेमाल हो चुका, वापस लिया गया या पुराना है। नया माँगें।';
+
+  @override
+  String get familyInviteOther => 'यह किसी और नंबर के लिए है';
+
+  @override
+  String get familyInviteOtherWhy => 'उसी नंबर से साइन इन करें जिसके लिए यह भेजा गया।';
+
+  @override
+  String familySayAsk(String name) {
+    return 'आप $name से ध्यान रखने को कहते हैं';
+  }
+
+  @override
+  String familySayAsks(String name) {
+    return '$name आपको अपना दिन दिखाते हैं';
+  }
+
+  @override
+  String get familyAskTitle => 'मेरा ध्यान रखें';
+
+  @override
+  String get familyCallNow => 'अभी फ़ोन करें';
+
+  @override
+  String familyCovers(String what) {
+    return '$what उनके मानने से पहले कुछ नहीं दिखता।';
   }
 
   @override
@@ -11477,4 +11757,72 @@ class AppWordsHi extends AppWords {
 
   @override
   String get logAgain => 'फिर से मापें';
+
+  @override
+  String careItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'doses': 'आज की दवाएँ',
+      'missedDose': 'छूटी खुराक',
+      'visits': 'अगली मुलाक़ात',
+      'lowStock': 'कम बची दवाएँ',
+      'readings': 'माप',
+      'sos': 'SOS',
+      'other': '$item',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String careTaken(int n, int all) {
+    return '$all में से $n ली';
+  }
+
+  @override
+  String careNotMarked(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n खुराकों का निशान नहीं',
+      one: '1 खुराक का निशान नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get careNoNews => 'अभी कोई ख़बर नहीं';
+
+  @override
+  String careSos(String time) {
+    return 'SOS भेजा, $time';
+  }
+
+  @override
+  String careSayPerson(String name, String state) {
+    return '$name, $state';
+  }
+
+  @override
+  String newsDoseMissed(String who) {
+    return '$who: एक खुराक का निशान नहीं';
+  }
+
+  @override
+  String newsRelativeSos(String who) {
+    return '$who ने SOS भेजा';
+  }
+
+  @override
+  String newsCarerJoined(String who) {
+    return '$who अब आपका ध्यान रखते हैं';
+  }
+
+  @override
+  String newsCarerLeft(String who) {
+    return '$who अब आपका ध्यान नहीं रखते';
+  }
+
+  @override
+  String newsCareEnded(String who) {
+    return 'अब आप $who का ध्यान नहीं रखते';
+  }
 }

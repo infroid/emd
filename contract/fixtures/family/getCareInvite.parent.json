@@ -1,0 +1,15 @@
+{
+  "code": "RAJ24K",
+  "name": "Raj Patel",
+  "relation": "child",
+  "items": [
+    "doses",
+    "missed_dose",
+    "visits",
+    "low_stock",
+    "readings",
+    "sos"
+  ],
+  "endsAt": "2027-06-01T18:29:00Z",
+  "validUntil": "2026-06-19T07:35:00Z"
+}

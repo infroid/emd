@@ -3,36 +3,36 @@ import 'package:emd_data/emd_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// How somebody got to see records. Each ends in its own place.
-enum ViewerKind { consent, share, page, assistant }
+enum ViewerKind { consent, share, page, assistant, carer }
 
 /// Somebody who can see some of the records now.
 class Viewer {
-  const Viewer(this.kind, this.id, this.name, {required this.kinds, required this.from, required this.until});
+  const Viewer(this.kind, this.id, this.name, {required this.kinds, required this.until});
   final ViewerKind kind;
   final String id, name;
 
-  /// Empty for the one page a doctor got.
+  /// Empty for the one page a doctor got, and for a relative, who sees the day and no records.
   final List<RecordKind> kinds;
-  final DateTime from, until;
+  final DateTime until;
 }
 
 /// Everybody who can see records now, the one that ends first in front.
 final viewersProvider = FutureProvider.autoDispose<List<Viewer>>((ref) async {
   final consents = ref.watch(consentsProvider.future), shares = ref.watch(recordSharesProvider.future);
   final pages = ref.watch(doctorViewsProvider.future), assistants = ref.watch(aiAssistantsProvider.future);
-  await Future.wait([consents, shares, pages, assistants]);
+  final carers = ref.watch(carersProvider.future);
+  await Future.wait([consents, shares, pages, assistants, carers]);
   final known = await consents;
   return [
-    for (final c in known)
-      Viewer(ViewerKind.consent, c.id, c.to.name, kinds: c.kinds, from: c.givenAt, until: c.endsAt),
+    for (final c in known) Viewer(ViewerKind.consent, c.id, c.to.name, kinds: c.kinds, until: c.endsAt),
     // with an ABHA, a share is a consent of the same id
     for (final s in await shares)
       if (known.every((c) => c.id != s.id))
-        Viewer(ViewerKind.share, s.id, s.doctor.name, kinds: s.kinds, from: s.startedAt, until: s.endsAt),
-    for (final p in await pages)
-      Viewer(ViewerKind.page, p.id, p.doctor.name, kinds: const [], from: p.startedAt, until: p.endsAt),
-    for (final a in await assistants)
-      Viewer(ViewerKind.assistant, a.id, a.name, kinds: a.recordKinds, from: a.connectedAt, until: a.endsAt),
+        Viewer(ViewerKind.share, s.id, s.doctor.name, kinds: s.kinds, until: s.endsAt),
+    for (final p in await pages) Viewer(ViewerKind.page, p.id, p.doctor.name, kinds: const [], until: p.endsAt),
+    for (final a in await assistants) Viewer(ViewerKind.assistant, a.id, a.name, kinds: a.recordKinds, until: a.endsAt),
+    for (final c in await carers)
+      if (c.state == CarerState.active) Viewer(ViewerKind.carer, c.id, c.name, kinds: const [], until: c.endsAt),
   ]..sort((a, b) => a.until.compareTo(b.until));
 });
 
@@ -40,7 +40,8 @@ void loadViewersAgain(WidgetRef ref) => ref
   ..invalidate(consentsProvider)
   ..invalidate(recordSharesProvider)
   ..invalidate(doctorViewsProvider)
-  ..invalidate(aiAssistantsProvider);
+  ..invalidate(aiAssistantsProvider)
+  ..invalidate(carersProvider);
 
 /// The time until [end] in the largest unit that still says something: hours, days, months.
 ({String unit, int n}) timeLeft(DateTime end, DateTime now) {

@@ -235,7 +235,7 @@ void main() {
 
     test('stopping all sharing ends each share once, and leaves nothing to stop', () async {
       expect(await h.load(recordSharesProvider), isNotEmpty);
-      expect((await repo.stopAllSharing()).endedIds, ['c3', 'c2', 'c1', 'ai1']);
+      expect((await repo.stopAllSharing()).endedIds, ['c3', 'c2', 'c1', 'ai1', 'carer-aanya']);
       expect(await h.load(consentsProvider), isEmpty);
       final receipts = (await h.read(endedConsentsProvider.future)).items.take(3);
       expect(

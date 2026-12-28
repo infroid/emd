@@ -30,7 +30,7 @@ List<Object?> _endSharing(MockCall c) {
     endConsent(c, consent, 'stopped');
     ended.add(consent['id']);
   }
-  for (final operation in const ['listRecordShares', 'listDoctorViews', 'listAiAssistants']) {
+  for (final operation in const ['listRecordShares', 'listDoctorViews', 'listAiAssistants', 'listCarers']) {
     final given = c.server.list(operation), lasting = given.where((x) => _lasts(c, x)).toList();
     ended.addAll(lasting.map((x) => x['id']));
     if (operation == 'listRecordShares') {

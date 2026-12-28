@@ -44,7 +44,8 @@ class WhoCanSee extends ConsumerWidget {
     final left = context.leftUntil(v.until), pic = pictureOf(v.name), assistant = v.kind == ViewerKind.assistant;
     return RingItem(
       shortName(v.name),
-      sub: left,
+      // only when it is soon: a date months away changes nothing today
+      sub: v.until.difference(context.say.now).inDays > 60 ? null : left,
       obj: pic,
       icon: assistant ? EmdIcons.stars : null,
       number: pic == null && !assistant ? initialsOf(v.name) : null,
@@ -77,5 +78,6 @@ void openViewer(BuildContext context, Viewer v) => switch (v.kind) {
   ViewerKind.consent => context.open('abhaConsentDetail', {'id': v.id}),
   ViewerKind.page => context.open('doctorView'),
   ViewerKind.assistant => context.open('aiAccess'),
+  ViewerKind.carer => context.open('carer', {'id': v.id}),
   ViewerKind.share => context.open('privacy'),
 };

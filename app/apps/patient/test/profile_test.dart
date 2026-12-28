@@ -234,7 +234,7 @@ void main() {
     await phone.wait();
     expect(phone.memory.read(phoneSettingsProvider).keepsCopies, isFalse);
     phone.server.switches.offline = true;
-    tester.element(find.byType(EmdPage).last).open('rx');
+    tester.element(find.byType(EmdPage).last).open('ehr');
     await phone.wait();
     expect(find.text('This page needs the internet'), findsOneWidget);
     expect(find.text('Call 112'), findsOneWidget);

@@ -3229,12 +3229,6 @@ class AppWordsEn extends AppWords {
       'As nominee, you let a verified hospital read their records in an emergency. You never see them.';
 
   @override
-  String get familyNobody => 'Nothing shared with you';
-
-  @override
-  String get familyNobodyWhy => 'Records from your family show here once they share them.';
-
-  @override
   String familyLookUntil(String day) {
     return 'View only, until $day';
   }
@@ -3502,6 +3496,292 @@ class AppWordsEn extends AppWords {
   @override
   String familyConsentLeft(String number, String unit) {
     return 'Consent, $number $unit left';
+  }
+
+  @override
+  String get familyYouLookAfter => 'You look after';
+
+  @override
+  String get familyLookAfterYou => 'They look after you';
+
+  @override
+  String get familyInvited => 'Invited';
+
+  @override
+  String get familyAskSomeone => 'Ask someone to look after you';
+
+  @override
+  String get familyAskNobody => 'Nobody yet';
+
+  @override
+  String get familyAskWhy => 'A relative can see how your day goes.';
+
+  @override
+  String familyCall(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get familyAskFirst => 'Ask first. It may be taken.';
+
+  @override
+  String familyNewsSince(String time) {
+    return 'No news since $time';
+  }
+
+  @override
+  String familyAsOf(String time) {
+    return 'As of $time';
+  }
+
+  @override
+  String familyMarkedAt(String time) {
+    return 'Taken $time';
+  }
+
+  @override
+  String get familyMarkMissing => 'Not marked';
+
+  @override
+  String get familyADose => 'A dose';
+
+  @override
+  String familyLeftOver(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get familyVideo => 'Video visit';
+
+  @override
+  String get familyYouSee => 'You see';
+
+  @override
+  String get familyTheySeeYou => 'They see when you look.';
+
+  @override
+  String familyLeave(String name) {
+    return 'Stop looking after $name';
+  }
+
+  @override
+  String familyLeaveWhy(String name) {
+    return '$name is told, so they do not count on you.';
+  }
+
+  @override
+  String familyGone(String name) {
+    return 'You no longer look after $name';
+  }
+
+  @override
+  String get familyCareEnded => 'This has ended';
+
+  @override
+  String get familyCareEndedWhy => 'They stopped it, or its time is over.';
+
+  @override
+  String get familyNothingSent => 'Their phone has sent nothing yet.';
+
+  @override
+  String get familyWho => 'Who';
+
+  @override
+  String get familySomeoneElse => 'Someone else';
+
+  @override
+  String get familyWhatSee => 'What they see';
+
+  @override
+  String get familyHowLong => 'How long';
+
+  @override
+  String familyLength(String length) {
+    String _temp0 = intl.Intl.selectLogic(length, {
+      'thirtyDays': '30 days',
+      'sixMonths': '6 months',
+      'oneYear': '1 year',
+      'other': '$length',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get familyName => 'Name';
+
+  @override
+  String get familyPhone => 'Mobile number';
+
+  @override
+  String get familyTheyAre => 'They are your';
+
+  @override
+  String get familyNameWrong => 'Enter their name';
+
+  @override
+  String get familyPhoneWrong => 'Check this number';
+
+  @override
+  String familyWillSee(String name, String items, String day) {
+    return '$name will see $items, until $day.';
+  }
+
+  @override
+  String familyPickItems(String name) {
+    return 'Choose what $name may see.';
+  }
+
+  @override
+  String get familyPickThem => 'Choose what they may see.';
+
+  @override
+  String familyAsk(String name) {
+    return 'Ask $name';
+  }
+
+  @override
+  String get familyAskThem => 'Ask them';
+
+  @override
+  String get familyAsking => 'Asking…';
+
+  @override
+  String familyAlready(String name) {
+    return '$name already looks after you or was asked.';
+  }
+
+  @override
+  String get familyOwnNumber => 'This is your own number';
+
+  @override
+  String familySendLink(String name) {
+    return 'Send $name the link';
+  }
+
+  @override
+  String get familySend => 'Send the link';
+
+  @override
+  String get familyOnlyTheirs => 'It only works with their phone number.';
+
+  @override
+  String familyLinkUntil(String day) {
+    return 'Works until $day.';
+  }
+
+  @override
+  String familyLinkText(String link) {
+    return 'Please look after me in EaseMyDisease: $link';
+  }
+
+  @override
+  String get familyTakeBack => 'Take it back';
+
+  @override
+  String familyLooksAfterYou(String name) {
+    return '$name looks after you';
+  }
+
+  @override
+  String familyLastLooked(String when) {
+    return 'Last looked $when';
+  }
+
+  @override
+  String get familyNeverLooked => 'Has not looked yet';
+
+  @override
+  String familySeesNow(String name) {
+    return '$name sees';
+  }
+
+  @override
+  String familyAsTheySee(String name) {
+    return 'See what $name sees';
+  }
+
+  @override
+  String familyTheirPage(String name) {
+    return 'What $name sees now';
+  }
+
+  @override
+  String get familyLastOne => 'To show nothing, stop it below.';
+
+  @override
+  String get familyStop => 'Stop';
+
+  @override
+  String familyStopAsk(String name) {
+    return 'Stop $name now?';
+  }
+
+  @override
+  String get familyStopWhy => 'What they saw before stays known to them.';
+
+  @override
+  String familyStopped(String name) {
+    return '$name sees nothing any more';
+  }
+
+  @override
+  String get familyLonger => 'Change how long';
+
+  @override
+  String familyInvite(String name) {
+    return '$name asks you to look after them';
+  }
+
+  @override
+  String get familyYouWouldSee => 'You will see';
+
+  @override
+  String get familyNotInName => 'You cannot book, order or pay for them.';
+
+  @override
+  String familyAccept(String name) {
+    return 'Look after $name';
+  }
+
+  @override
+  String get familyDecline => 'No, thank you';
+
+  @override
+  String familyDeclined(String name) {
+    return '$name is told that you said no';
+  }
+
+  @override
+  String get familyInviteOver => 'This invitation is over';
+
+  @override
+  String get familyInviteOverWhy => 'It was used, taken back or is too old. Ask for a new one.';
+
+  @override
+  String get familyInviteOther => 'This is for another number';
+
+  @override
+  String get familyInviteOtherWhy => 'Sign in with the number it was sent for.';
+
+  @override
+  String familySayAsk(String name) {
+    return 'You ask $name to look after you';
+  }
+
+  @override
+  String familySayAsks(String name) {
+    return '$name lets you see their day';
+  }
+
+  @override
+  String get familyAskTitle => 'Look after me';
+
+  @override
+  String get familyCallNow => 'Call now';
+
+  @override
+  String familyCovers(String what) {
+    return '$what Nothing is shown before they accept.';
   }
 
   @override
@@ -11624,4 +11904,72 @@ class AppWordsEn extends AppWords {
 
   @override
   String get logAgain => 'Measure again';
+
+  @override
+  String careItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'doses': 'Today’s medicines',
+      'missedDose': 'Missed dose',
+      'visits': 'Next visit',
+      'lowStock': 'Running low',
+      'readings': 'Readings',
+      'sos': 'SOS',
+      'other': '$item',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String careTaken(int n, int all) {
+    return '$n of $all taken';
+  }
+
+  @override
+  String careNotMarked(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n doses not marked',
+      one: '1 dose not marked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get careNoNews => 'No news yet';
+
+  @override
+  String careSos(String time) {
+    return 'SOS sent, $time';
+  }
+
+  @override
+  String careSayPerson(String name, String state) {
+    return '$name, $state';
+  }
+
+  @override
+  String newsDoseMissed(String who) {
+    return '$who: a dose is not marked';
+  }
+
+  @override
+  String newsRelativeSos(String who) {
+    return '$who sent an SOS';
+  }
+
+  @override
+  String newsCarerJoined(String who) {
+    return '$who looks after you now';
+  }
+
+  @override
+  String newsCarerLeft(String who) {
+    return '$who no longer looks after you';
+  }
+
+  @override
+  String newsCareEnded(String who) {
+    return 'You no longer look after $who';
+  }
 }

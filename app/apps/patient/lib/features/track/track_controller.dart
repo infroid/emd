@@ -77,6 +77,3 @@ Day? dueDay(MeasureNow m) =>
 
 /// The topic with this name, as an address spells it.
 Topic? topicOf(String id) => Topic.values.asNameMap()[id];
-
-/// The measure with this id. Null when an old link asks for one that does not exist.
-Measure? findMeasure(String id) => catalogue.where((m) => m.id == id).firstOrNull;

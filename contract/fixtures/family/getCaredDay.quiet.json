@@ -1,0 +1,16 @@
+{
+  "person": {
+    "id": "cared-raj",
+    "name": "Raj Patel",
+    "phone": "+910000000014",
+    "items": [
+      "doses",
+      "missed_dose",
+      "visits",
+      "low_stock",
+      "readings",
+      "sos"
+    ],
+    "endsAt": "2027-06-01T18:29:00Z"
+  }
+}

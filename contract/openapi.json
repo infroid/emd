@@ -32,6 +32,9 @@
    "name": "emergency"
   },
   {
+   "name": "family"
+  },
+  {
    "name": "me"
   },
   {
@@ -4815,6 +4818,391 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/EmergencyAuthorisation"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/carers": {
+   "get": {
+    "operationId": "listCarers",
+    "tags": [
+     "family"
+    ],
+    "summary": "Who looks after this person, and who was asked to",
+    "description": "One that was stopped, declined or has ended is not in the list.",
+    "responses": {
+     "200": {
+      "description": "The carers, the newest first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Carer"
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "inviteCarer",
+    "tags": [
+     "family"
+    ],
+    "summary": "Let somebody look after this person",
+    "description": "This is the consent of the person. Nothing is shown before the other one has accepted. The person sends the link themselves. It only\nworks for an account with this phone number, so whoever else gets it sees nothing.\nCodes: `no_items`, `own_number`, `already_carer`, `invalid_fields` with `fields` holding `phone`.\n",
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/IdempotencyKey"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InviteCarerRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "The carer, with the link to send",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Carer"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/carers/{carerId}": {
+   "patch": {
+    "operationId": "changeCarer",
+    "tags": [
+     "family"
+    ],
+    "summary": "Show more or less, or for longer",
+    "description": "It counts at once. Codes: `not_found`, `no_items`.",
+    "parameters": [
+     {
+      "name": "carerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChangeCarerRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The carer as it is now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Carer"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "stopCarer",
+    "tags": [
+     "family"
+    ],
+    "summary": "Stop it now",
+    "description": "The other one is told that it ended, and not why. What they saw before cannot be taken back. Codes: `not_found`.",
+    "parameters": [
+     {
+      "name": "carerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The carers that are left",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Carer"
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/care-day": {
+   "put": {
+    "operationId": "sendCareDay",
+    "tags": [
+     "family"
+    ],
+    "summary": "The phone sends how the day goes, for the carers",
+    "description": "Doses, readings and what is left at home live on the phone. It sends them only while a carer may see them, and only the parts that at\nleast one of them may see. The server gives each carer their parts, keeps the newest day only, and deletes it with the last carer.\nIf a carer is told of missed doses, the server tells them when a dose is not marked an hour after it was due, and never names the medicine.\nA phone only sends while the app is open. When a day begins without it, the server fills in the doses from the medicines it knows, none marked.\nCodes: `no_carer`.\n",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CareDay"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "What the server keeps now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CareDay"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/care-invites/{code}": {
+   "get": {
+    "operationId": "getCareInvite",
+    "tags": [
+     "family"
+    ],
+    "summary": "What an invitation offers, before it is accepted",
+    "description": "Codes: `invite_over` (used, withdrawn or too old), `invite_other_number` (it was made for another phone number).",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Who asks, what they would show and until when",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CareInvite"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/care-invites/{code}/accept": {
+   "post": {
+    "operationId": "acceptCareInvite",
+    "tags": [
+     "family"
+    ],
+    "summary": "Look after this person",
+    "description": "Codes: `invite_over`, `invite_other_number`.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The person",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CaredPerson"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/care-invites/{code}/decline": {
+   "post": {
+    "operationId": "declineCareInvite",
+    "tags": [
+     "family"
+    ],
+    "summary": "Say no",
+    "description": "The one who asked is told that it was declined. Codes: `invite_over`, `invite_other_number`.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The invitation that is over now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CareInvite"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/cared-people": {
+   "get": {
+    "operationId": "listCaredPeople",
+    "tags": [
+     "family"
+    ],
+    "summary": "Everybody this person looks after, with their day in short",
+    "responses": {
+     "200": {
+      "description": "The people, an open SOS first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/CaredPerson"
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/cared-people/{personId}": {
+   "get": {
+    "operationId": "getCaredDay",
+    "tags": [
+     "family"
+    ],
+    "summary": "The day of one person",
+    "description": "The other one sees when it was last opened. Codes: `care_ended`, `not_found`.",
+    "parameters": [
+     {
+      "name": "personId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Only the parts they chose to show",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CaredDay"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "delete": {
+    "operationId": "leaveCaredPerson",
+    "tags": [
+     "family"
+    ],
+    "summary": "Stop looking after somebody",
+    "description": "The other one is told, so that they do not count on it any more. Codes: `not_found`.",
+    "parameters": [
+     {
+      "name": "personId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The people that are left",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/CaredPerson"
+         }
         }
        }
       }
@@ -12976,6 +13364,364 @@
      "emergency_care"
     ]
    },
+   "CareItem": {
+    "type": "string",
+    "description": "One thing a carer may see. `doses` are the medicines of today by name, `missed_dose` only tells that one was missed, `visits` is the next visit without its reason, `low_stock` the medicines that run out, `readings` the newest of each measure, `sos` an open SOS\n",
+    "enum": [
+     "doses",
+     "missed_dose",
+     "visits",
+     "low_stock",
+     "readings",
+     "sos"
+    ]
+   },
+   "CareLength": {
+    "type": "string",
+    "description": "How long it lasts, counted from the day it is chosen",
+    "enum": [
+     "thirty_days",
+     "six_months",
+     "one_year"
+    ]
+   },
+   "CarerState": {
+    "type": "string",
+    "enum": [
+     "invited",
+     "active"
+    ]
+   },
+   "Carer": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "relation",
+     "phone",
+     "state",
+     "items",
+     "endsAt"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string",
+      "description": "As this person wrote it"
+     },
+     "relation": {
+      "$ref": "#/components/schemas/ContactRelation"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "state": {
+      "$ref": "#/components/schemas/CarerState"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CareItem"
+      }
+     },
+     "endsAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "lastSeenAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When they last opened it"
+     },
+     "link": {
+      "type": "string",
+      "description": "Only while invited"
+     },
+     "linkUntil": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "InviteCarerRequest": {
+    "type": "object",
+    "required": [
+     "name",
+     "relation",
+     "phone",
+     "items",
+     "length"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "relation": {
+      "$ref": "#/components/schemas/ContactRelation"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CareItem"
+      }
+     },
+     "length": {
+      "$ref": "#/components/schemas/CareLength"
+     }
+    }
+   },
+   "ChangeCarerRequest": {
+    "type": "object",
+    "description": "What is left out stays as it is",
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CareItem"
+      }
+     },
+     "length": {
+      "$ref": "#/components/schemas/CareLength"
+     }
+    }
+   },
+   "CareDay": {
+    "type": "object",
+    "description": "How one day goes, as the phone of the person knew it at `madeAt`. A part that is not shown is left out",
+    "required": [
+     "madeAt"
+    ],
+    "properties": {
+     "madeAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "doses": {
+      "type": "array",
+      "description": "By the clock, in order. A dose as needed is not in it",
+      "items": {
+       "$ref": "#/components/schemas/CareDose"
+      }
+     },
+     "lowStock": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CareLowStock"
+      }
+     },
+     "readings": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CareReading"
+      }
+     }
+    }
+   },
+   "CareDose": {
+    "type": "object",
+    "required": [
+     "at"
+    ],
+    "properties": {
+     "medicine": {
+      "type": "string",
+      "description": "Name and strength. Left out when no carer may see `doses`"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it is due"
+     },
+     "takenAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the person marked it. Left out: not marked, which does not mean not taken"
+     }
+    }
+   },
+   "CareLowStock": {
+    "type": "object",
+    "required": [
+     "medicine",
+     "left",
+     "unit"
+    ],
+    "properties": {
+     "medicine": {
+      "type": "string"
+     },
+     "left": {
+      "type": "number",
+      "description": "As the phone counts it"
+     },
+     "unit": {
+      "$ref": "#/components/schemas/MedicineUnit"
+     }
+    }
+   },
+   "CareReading": {
+    "type": "object",
+    "description": "Measured at home and not checked by anybody. It comes without a target and without a verdict",
+    "required": [
+     "measure",
+     "value",
+     "at"
+    ],
+    "properties": {
+     "measure": {
+      "type": "string",
+      "description": "Key in the list of measures of the app, for example `glucose` or `bp`"
+     },
+     "value": {
+      "type": "number"
+     },
+     "secondValue": {
+      "type": "number",
+      "description": "The lower number of a blood pressure"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "CareInvite": {
+    "type": "object",
+    "required": [
+     "code",
+     "name",
+     "relation",
+     "items",
+     "endsAt",
+     "validUntil"
+    ],
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string",
+      "description": "Who asks to be looked after"
+     },
+     "relation": {
+      "$ref": "#/components/schemas/ContactRelation",
+      "description": "What the invited one is to them"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CareItem"
+      }
+     },
+     "endsAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "validUntil": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
+   },
+   "CaredPerson": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "phone",
+     "items",
+     "endsAt"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CareItem"
+      }
+     },
+     "endsAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "madeAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the phone of the person was heard of last. Missing: it has sent nothing yet"
+     },
+     "dosesDue": {
+      "type": "integer",
+      "description": "Doses of the day by the clock, only with `doses`"
+     },
+     "dosesTaken": {
+      "type": "integer"
+     },
+     "dosesMissed": {
+      "type": "integer",
+      "description": "Not marked an hour after they were due, with `doses` or `missed_dose`"
+     },
+     "sosAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "An SOS they sent and have not closed, only with `sos`"
+     }
+    }
+   },
+   "CaredDay": {
+    "type": "object",
+    "required": [
+     "person"
+    ],
+    "properties": {
+     "person": {
+      "$ref": "#/components/schemas/CaredPerson"
+     },
+     "day": {
+      "$ref": "#/components/schemas/CareDay"
+     },
+     "visit": {
+      "$ref": "#/components/schemas/CareVisit",
+      "description": "The next one"
+     }
+    }
+   },
+   "CareVisit": {
+    "type": "object",
+    "required": [
+     "doctorName",
+     "startsAt",
+     "video"
+    ],
+    "properties": {
+     "doctorName": {
+      "type": "string"
+     },
+     "startsAt": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "video": {
+      "type": "boolean"
+     },
+     "place": {
+      "type": "string",
+      "description": "The hospital, when it is not a video visit"
+     }
+    }
+   },
    "EmailLinkRequest": {
     "type": "object",
     "required": [
@@ -13772,7 +14518,9 @@
      "consent",
      "consent_request",
      "order",
-     "emergency_request"
+     "emergency_request",
+     "carer",
+     "cared_person"
     ]
    },
    "ThingRef": {
@@ -13791,13 +14539,13 @@
      },
      "name": {
       "type": "string",
-      "description": "As a row shows it. Left out where the app has the word: visit, speciality, body_part, consent, consent_request, order, emergency_request"
+      "description": "As a row shows it. Left out where the app has the word: visit, speciality, body_part, consent, consent_request, order, emergency_request, carer, cared_person"
      }
     }
    },
    "NotificationKind": {
     "type": "string",
-    "description": "lab_result: about the record, who is the lab. visit_confirmed: about the visit, who is the doctor, startsAt. consent_requested: about the request, who asks, recordKinds. Nothing is shared yet. records_viewed: about the consent that allowed it, who looked, recordKinds, endsAt of the consent. records_synced: count of records, opens nothing. emergency_access: about the emergency consent, who got access, endsAt. body_part_changed: about the body part, for one the person tracks. Not a diagnosis. data_copy_ready: the files are in `getDataRights`.\n",
+    "description": "lab_result: about the record, who is the lab. visit_confirmed: about the visit, who is the doctor, startsAt. consent_requested: about the request, who asks, recordKinds. Nothing is shared yet. records_viewed: about the consent that allowed it, who looked, recordKinds, endsAt of the consent. records_synced: count of records, opens nothing. emergency_access: about the emergency consent, who got access, endsAt. body_part_changed: about the body part, for one the person tracks. Not a diagnosis. data_copy_ready: the files are in `getDataRights`. dose_missed: about somebody the person looks after, who. The medicine is never named. relative_sos: about somebody the person looks after, who sent an SOS. carer_joined, carer_left: about the carer, who. care_ended: who is not looked after any more. Opens nothing.\n",
     "enum": [
      "lab_result",
      "visit_confirmed",
@@ -13806,7 +14554,12 @@
      "records_synced",
      "emergency_access",
      "body_part_changed",
-     "data_copy_ready"
+     "data_copy_ready",
+     "dose_missed",
+     "relative_sos",
+     "carer_joined",
+     "carer_left",
+     "care_ended"
     ]
    },
    "Notification": {

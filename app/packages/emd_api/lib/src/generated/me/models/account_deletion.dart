@@ -2,7 +2,7 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar1209 {
+abstract final class _Scalar1287 {
   static mapped1.Day read(Object? value) {
     if (!_matches38(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -32,7 +32,7 @@ class AccountDeletion {
   factory AccountDeletion.fromJson(Map<String, Object?> json) => AccountDeletion(
     reference: json["reference"] as String,
     closedAt: DateTime.parse(json["closedAt"] as String).toUtc(),
-    eraseOn: _Scalar1209.read(json["eraseOn"]),
+    eraseOn: _Scalar1287.read(json["eraseOn"]),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -55,7 +55,7 @@ class AccountDeletion {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "reference": this.reference,
     "closedAt": this.closedAt.toUtc().toIso8601String(),
-    "eraseOn": _Scalar1209.write(this.eraseOn),
+    "eraseOn": _Scalar1287.write(this.eraseOn),
   };
 }
 

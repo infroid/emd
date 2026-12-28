@@ -7,9 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/medical_id.dart';
+import '../../../shared/show_field.dart';
+import '../../../shared/visit_words.dart';
 import '../contact_draft.dart';
-import 'call_key.dart';
-import 'show_field.dart';
 
 /// Who they are, how to reach them, and what they get in an SOS.
 class ContactForm extends ConsumerStatefulWidget {
