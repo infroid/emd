@@ -1659,6 +1659,9 @@ class AppWordsHi extends AppWords {
   String get helpEmergency => 'आपात स्थिति में 112 पर कॉल करें। जब तक कोई सेवा जवाब न दे, मदद पक्की नहीं है।';
 
   @override
+  String get helpNotYet => 'जब तक कोई सेवा जवाब न दे, मदद पक्की नहीं है।';
+
+  @override
   String get helpCall112 => '112 पर कॉल करें';
 
   @override
@@ -1695,16 +1698,11 @@ class AppWordsHi extends AppWords {
   String get helpSayAbdm => 'ABDM हेल्पलाइन, 14477, मुफ़्त, ABHA और KYC की दिक्कत के लिए';
 
   @override
-  String get helpComplaint => 'शिकायत';
-
-  @override
-  String helpDays(int n) {
-    return '$n दिन';
-  }
+  String get helpComplaint => 'शिकायत करें';
 
   @override
   String helpSayComplaint(int n) {
-    return 'शिकायत अधिकारी से शिकायत, $n दिनों में जवाब';
+    return 'शिकायत अधिकारी से शिकायत करें, $n दिनों में जवाब';
   }
 
   @override
@@ -1726,23 +1724,26 @@ class AppWordsHi extends AppWords {
 
   @override
   String helpHello(String name) {
-    return 'नमस्ते $name। आज हम क्या मदद करें?';
+    return 'नमस्ते $name।';
   }
 
   @override
-  String get helpHelloAny => 'नमस्ते। आज हम क्या मदद करें?';
+  String get helpHelloAny => 'नमस्ते।';
+
+  @override
+  String get helpHow => 'हम क्या मदद करें?';
 
   @override
   String helpAbout(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
-      'sos': 'यह SOS के बारे में है।',
-      'records': 'यह आपके रिकॉर्ड के बारे में है।',
-      'visit': 'यह आपकी मुलाकात के बारे में है।',
-      'payment': 'यह आपके भुगतान के बारे में है।',
-      'order': 'यह आपके ऑर्डर के बारे में है।',
-      'recordAccess': 'यह इस बारे में है कि आपके रिकॉर्ड किसने देखे।',
-      'consentRequest': 'यह सहमति के अनुरोध के बारे में है।',
-      'other': 'बताएँ, क्या हुआ।',
+      'sos': 'क्या यह SOS के बारे में है?',
+      'records': 'क्या यह आपके रिकॉर्ड के बारे में है?',
+      'visit': 'क्या यह आपकी मुलाकात के बारे में है?',
+      'payment': 'क्या यह आपके भुगतान के बारे में है?',
+      'order': 'क्या यह आपके ऑर्डर के बारे में है?',
+      'recordAccess': 'क्या यह इस बारे में है कि आपके रिकॉर्ड किसने देखे?',
+      'consentRequest': 'क्या यह सहमति के अनुरोध के बारे में है?',
+      'other': 'क्या हुआ?',
     });
     return '$_temp0';
   }
@@ -1784,6 +1785,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get helpAttach => 'फ़ाइल जोड़ें';
+
+  @override
+  String get helpNotConfirmed => 'भेजा गया या नहीं, पक्का नहीं';
 
   @override
   String get helpTooLong => 'यह बहुत लंबा है। इसे हिस्सों में भेजें।';
@@ -3953,10 +3957,7 @@ class AppWordsHi extends AppWords {
   String get profileLanguage => 'भाषा';
 
   @override
-  String get profileLanguageYours => 'आपकी भाषा';
-
-  @override
-  String get profileLanguageWhat => 'ऐप, सहमति और सूचनाओं के लिए';
+  String get profileLanguageBoth => 'English या हिन्दी';
 
   @override
   String get profileLanguageSet => 'ऐप अब हिन्दी में है';
@@ -4945,7 +4946,7 @@ class AppWordsHi extends AppWords {
   String get startPhoneChecked => 'पहले से जाँचा हुआ। नए नंबर के लिए कोड चाहिए।';
 
   @override
-  String get startEmailFixed => 'जाँचा हुआ है, यहाँ नहीं बदल सकते';
+  String get startEmailFixed => 'जाँचा हुआ, यहाँ नहीं बदल सकते';
 
   @override
   String get startNameEmail => 'आपका नाम और ईमेल';
@@ -4957,7 +4958,7 @@ class AppWordsHi extends AppWords {
   String get startUseNumber => 'यही नंबर रखें';
 
   @override
-  String get startCollect => 'हम क्या लेते हैं';
+  String get startCollect => 'हम क्या लेंगे';
 
   @override
   String startCollectName(String kind) {
@@ -4974,9 +4975,9 @@ class AppWordsHi extends AppWords {
   String startCollectShort(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'identity': 'आपसे संपर्क',
-      'health': 'साझा करने तक निजी',
-      'location': 'केवल SOS, पास खोजना',
-      'other': 'सुरक्षा, 1 वर्ष',
+      'health': 'पूछकर ही साझा',
+      'location': 'SOS, नज़दीकी खोज',
+      'other': 'सुरक्षा, 1 साल',
     });
     return '$_temp0';
   }
@@ -4997,8 +4998,8 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'identity': 'खाता बनाने और आपसे संपर्क के लिए',
       'health': 'संभालकर रखने और सिर्फ़ आपके चुने लोगों को दिखाने के लिए',
-      'location': 'केवल SOS या पास की खोज में',
-      'other': 'खाते की सुरक्षा के लिए। 1 वर्ष तक।',
+      'location': 'सिर्फ़ SOS के दौरान या नज़दीकी खोज में',
+      'other': 'खाते की सुरक्षा के लिए। 1 साल तक।',
     });
     return '$_temp0';
   }
@@ -5021,7 +5022,7 @@ class AppWordsHi extends AppWords {
   String get startAdult => 'मेरी उम्र 18 वर्ष या अधिक है';
 
   @override
-  String get startAdultNote => '18 से कम? माता-पिता या अभिभावक से कहें';
+  String get startAdultNote => '18 से कम? माता-पिता/अभिभावक खाता बनाएँ।';
 
   @override
   String get startHealthData => 'मेरे स्वास्थ्य डेटा का यह उपयोग मुझे स्वीकार है';
@@ -5033,12 +5034,10 @@ class AppWordsHi extends AppWords {
   String get startTips => 'सेहत के सुझाव, ज़रूरी नहीं';
 
   @override
-  String get startTickFirst => 'आगे बढ़ने के लिए पहले दो खाने चुनें।';
+  String get startTickFirst => 'पहले दो खाने चुनें।';
 
   @override
-  String startFullNotice(String version) {
-    return 'पूरी सूचना $version';
-  }
+  String get startFullNotice => 'पूरी सूचना';
 
   @override
   String get startTermsShort => 'शर्तें';

@@ -1692,6 +1692,9 @@ class AppWordsEn extends AppWords {
   String get helpEmergency => 'In an emergency, call 112. A request is not help until a service answers.';
 
   @override
+  String get helpNotYet => 'A request is not help until a service answers.';
+
+  @override
   String get helpCall112 => 'Call 112';
 
   @override
@@ -1728,16 +1731,11 @@ class AppWordsEn extends AppWords {
   String get helpSayAbdm => 'ABDM helpline, 14477, free, for ABHA and KYC problems';
 
   @override
-  String get helpComplaint => 'Complaint';
-
-  @override
-  String helpDays(int n) {
-    return '$n days';
-  }
+  String get helpComplaint => 'Make a complaint';
 
   @override
   String helpSayComplaint(int n) {
-    return 'Complaint to the Grievance Officer, answered within $n days';
+    return 'Make a complaint to the Grievance Officer, answered within $n days';
   }
 
   @override
@@ -1759,23 +1757,26 @@ class AppWordsEn extends AppWords {
 
   @override
   String helpHello(String name) {
-    return 'Hi $name. How can we help today?';
+    return 'Hi $name.';
   }
 
   @override
-  String get helpHelloAny => 'Hi. How can we help today?';
+  String get helpHelloAny => 'Hi.';
+
+  @override
+  String get helpHow => 'How can we help?';
 
   @override
   String helpAbout(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
-      'sos': 'This is about an SOS.',
-      'records': 'This is about your records.',
-      'visit': 'This is about your visit.',
-      'payment': 'This is about your payment.',
-      'order': 'This is about your order.',
-      'recordAccess': 'This is about who opened your records.',
-      'consentRequest': 'This is about a consent request.',
-      'other': 'Tell us what happened.',
+      'sos': 'Is this about an SOS?',
+      'records': 'Is this about your records?',
+      'visit': 'Is this about your visit?',
+      'payment': 'Is this about your payment?',
+      'order': 'Is this about your order?',
+      'recordAccess': 'Is this about who opened your records?',
+      'consentRequest': 'Is this about a consent request?',
+      'other': 'What happened?',
     });
     return '$_temp0';
   }
@@ -1817,6 +1818,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get helpAttach => 'Attach a file';
+
+  @override
+  String get helpNotConfirmed => 'Not confirmed as sent';
 
   @override
   String get helpTooLong => 'That is too long. Send it in parts.';
@@ -4005,10 +4009,7 @@ class AppWordsEn extends AppWords {
   String get profileLanguage => 'Language';
 
   @override
-  String get profileLanguageYours => 'Your language';
-
-  @override
-  String get profileLanguageWhat => 'For the app, consents and notices';
+  String get profileLanguageBoth => 'English or हिन्दी';
 
   @override
   String get profileLanguageSet => 'The app is in English now';
@@ -5005,7 +5006,7 @@ class AppWordsEn extends AppWords {
   String get startPhoneChecked => 'Already checked. A new number needs a code.';
 
   @override
-  String get startEmailFixed => 'Checked, you can not change it here';
+  String get startEmailFixed => 'Checked, cannot be changed here';
 
   @override
   String get startNameEmail => 'Your name and email';
@@ -5035,7 +5036,7 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'identity': 'To reach you',
       'health': 'Private until shared',
-      'location': 'Only SOS, nearby search',
+      'location': 'SOS or nearby search',
       'other': 'Security, 1 year',
     });
     return '$_temp0';
@@ -5081,24 +5082,22 @@ class AppWordsEn extends AppWords {
   String get startAdult => 'I am 18 or older';
 
   @override
-  String get startAdultNote => 'Under 18, ask a parent or guardian';
+  String get startAdultNote => 'Under 18? A parent or guardian signs up.';
 
   @override
   String get startHealthData => 'I agree to this use of my health data';
 
   @override
-  String get startHealthDataNote => 'Withdraw any time: Privacy, Delete account';
+  String get startHealthDataNote => 'Withdraw any time under Privacy, Delete account.';
 
   @override
   String get startTips => 'Health tips, optional';
 
   @override
-  String get startTickFirst => 'Tick the first two boxes to go on.';
+  String get startTickFirst => 'Tick the first two boxes.';
 
   @override
-  String startFullNotice(String version) {
-    return 'Full notice $version';
-  }
+  String get startFullNotice => 'Full notice';
 
   @override
   String get startTermsShort => 'Terms';

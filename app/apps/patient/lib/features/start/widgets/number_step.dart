@@ -59,8 +59,8 @@ class _NumberStepState extends ConsumerState<NumberStep> {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, form = ref.watch(signUpForm(widget.signUp)), asksName = widget.signUp.name == null;
-    final email = widget.signUp.email;
+    final w = context.words, form = ref.watch(signUpForm(widget.signUp)), email = widget.signUp.email;
+    final asksName = (widget.signUp.name ?? '').isEmpty;
     return EmdPage(
       head: EmdHead(w.startConfirm, leading: const BackKey()),
       foot: EmdFoot(children: [EmdButton(w.startUseNumber, onPressed: _next)]),

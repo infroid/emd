@@ -50,6 +50,7 @@ class SignUpForm {
     this.ticked = const {},
     this.step = SignUpStep.number,
     this.code,
+    this.busy = false,
   });
   final String name;
   final DialCode country;
@@ -61,6 +62,9 @@ class SignUpForm {
 
   /// The last code that was sent.
   final PhoneCode? code;
+
+  /// The server has not answered yet. Until then nobody goes back, or the answer would open a page they have left.
+  final bool busy;
 
   String get phone => fullNumber(country, typed);
 
@@ -74,6 +78,7 @@ class SignUpForm {
     Set<SignUpConsent>? ticked,
     SignUpStep? step,
     PhoneCode? code,
+    bool? busy,
   }) => SignUpForm(
     name: name ?? this.name,
     country: country ?? this.country,
@@ -81,6 +86,7 @@ class SignUpForm {
     ticked: ticked ?? this.ticked,
     step: step ?? this.step,
     code: code ?? this.code,
+    busy: busy ?? this.busy,
   );
 }
 
@@ -110,10 +116,10 @@ class SignUpNotifier extends Notifier<SignUpForm> {
 
   void goTo(SignUpStep step) => state = state.copyWith(step: step);
 
-  void back() => goTo(SignUpStep.values[state.step.index - 1]);
+  void back() => state.busy ? null : goTo(SignUpStep.values[state.step.index - 1]);
 
   /// Keeps what was agreed to, and has the code sent. True: the number was checked before, so the account is open now.
-  Future<bool> agree(NoticeVersion notice, {required String language}) async {
+  Future<bool> agree(NoticeVersion notice, {required String language}) => _alone(() async {
     final answer = await _people.agreeToSignUp(
       signUp.id,
       SignUpRequest(
@@ -124,6 +130,7 @@ class SignUpNotifier extends Notifier<SignUpForm> {
         noticeLanguage: AppLanguage.fromJson(language),
       ),
     );
+    if (!ref.mounted) return false;
     if (answer.phoneChecked) {
       await _people.finishSignUp(signUp.id);
       return true;
@@ -131,7 +138,7 @@ class SignUpNotifier extends Notifier<SignUpForm> {
     if (!_codeIsNew) await sendCode();
     if (ref.mounted) goTo(SignUpStep.code);
     return false;
-  }
+  });
 
   /// Another one for the same number is refused so soon, and the last one still works.
   bool get _codeIsNew =>
@@ -143,6 +150,28 @@ class SignUpNotifier extends Notifier<SignUpForm> {
     return sent;
   }
 
-  /// Opens the account and the session.
-  Future<void> finish(String code) => _people.finishSignUp(signUp.id, code: code);
+  /// Opens the account and the session. A wrong code costs a try, also for whoever goes back and comes here again.
+  Future<void> finish(String code) => _alone(() async {
+    try {
+      await _people.finishSignUp(signUp.id, code: code);
+    } on Refused catch (e) {
+      final sent = ref.mounted ? state.code : null;
+      if (e.code == 'code_wrong') state = state.copyWith(code: sent?.withTries(sent.triesLeft - 1));
+      if (e.code == 'code_locked') state = state.copyWith(code: sent?.withTries(0));
+      rethrow;
+    }
+  });
+
+  Future<T> _alone<T>(Future<T> Function() work) async {
+    state = state.copyWith(busy: true);
+    try {
+      return await work();
+    } finally {
+      if (ref.mounted) state = state.copyWith(busy: false);
+    }
+  }
+}
+
+extension on PhoneCode {
+  PhoneCode withTries(int left) => PhoneCode(phone: phone, expiresAt: expiresAt, resendAt: resendAt, triesLeft: left);
 }

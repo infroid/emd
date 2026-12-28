@@ -2495,6 +2495,12 @@ abstract class AppWords {
   /// **'In an emergency, call 112. A request is not help until a service answers.'**
   String get helpEmergency;
 
+  /// No description provided for @helpNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'A request is not help until a service answers.'**
+  String get helpNotYet;
+
   /// No description provided for @helpCall112.
   ///
   /// In en, this message translates to:
@@ -2570,19 +2576,13 @@ abstract class AppWords {
   /// No description provided for @helpComplaint.
   ///
   /// In en, this message translates to:
-  /// **'Complaint'**
+  /// **'Make a complaint'**
   String get helpComplaint;
-
-  /// No description provided for @helpDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} days'**
-  String helpDays(int n);
 
   /// No description provided for @helpSayComplaint.
   ///
   /// In en, this message translates to:
-  /// **'Complaint to the Grievance Officer, answered within {n} days'**
+  /// **'Make a complaint to the Grievance Officer, answered within {n} days'**
   String helpSayComplaint(int n);
 
   /// No description provided for @helpChat.
@@ -2618,19 +2618,25 @@ abstract class AppWords {
   /// No description provided for @helpHello.
   ///
   /// In en, this message translates to:
-  /// **'Hi {name}. How can we help today?'**
+  /// **'Hi {name}.'**
   String helpHello(String name);
 
   /// No description provided for @helpHelloAny.
   ///
   /// In en, this message translates to:
-  /// **'Hi. How can we help today?'**
+  /// **'Hi.'**
   String get helpHelloAny;
+
+  /// No description provided for @helpHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help?'**
+  String get helpHow;
 
   /// No description provided for @helpAbout.
   ///
   /// In en, this message translates to:
-  /// **'{topic, select, sos{This is about an SOS.} records{This is about your records.} visit{This is about your visit.} payment{This is about your payment.} order{This is about your order.} recordAccess{This is about who opened your records.} consentRequest{This is about a consent request.} other{Tell us what happened.}}'**
+  /// **'{topic, select, sos{Is this about an SOS?} records{Is this about your records?} visit{Is this about your visit?} payment{Is this about your payment?} order{Is this about your order?} recordAccess{Is this about who opened your records?} consentRequest{Is this about a consent request?} other{What happened?}}'**
   String helpAbout(String topic);
 
   /// No description provided for @helpTopics.
@@ -2680,6 +2686,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Attach a file'**
   String get helpAttach;
+
+  /// No description provided for @helpNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed as sent'**
+  String get helpNotConfirmed;
 
   /// No description provided for @helpTooLong.
   ///
@@ -5915,17 +5927,11 @@ abstract class AppWords {
   /// **'Language'**
   String get profileLanguage;
 
-  /// No description provided for @profileLanguageYours.
+  /// No description provided for @profileLanguageBoth.
   ///
   /// In en, this message translates to:
-  /// **'Your language'**
-  String get profileLanguageYours;
-
-  /// No description provided for @profileLanguageWhat.
-  ///
-  /// In en, this message translates to:
-  /// **'For the app, consents and notices'**
-  String get profileLanguageWhat;
+  /// **'English or हिन्दी'**
+  String get profileLanguageBoth;
 
   /// No description provided for @profileLanguageSet.
   ///
@@ -7574,7 +7580,7 @@ abstract class AppWords {
   /// No description provided for @startEmailFixed.
   ///
   /// In en, this message translates to:
-  /// **'Checked, you can not change it here'**
+  /// **'Checked, cannot be changed here'**
   String get startEmailFixed;
 
   /// No description provided for @startNameEmail.
@@ -7610,7 +7616,7 @@ abstract class AppWords {
   /// No description provided for @startCollectShort.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, identity{To reach you} health{Private until shared} location{Only SOS, nearby search} other{Security, 1 year}}'**
+  /// **'{kind, select, identity{To reach you} health{Private until shared} location{SOS or nearby search} other{Security, 1 year}}'**
   String startCollectShort(String kind);
 
   /// No description provided for @startCollectTitle.
@@ -7646,7 +7652,7 @@ abstract class AppWords {
   /// No description provided for @startAdultNote.
   ///
   /// In en, this message translates to:
-  /// **'Under 18, ask a parent or guardian'**
+  /// **'Under 18? A parent or guardian signs up.'**
   String get startAdultNote;
 
   /// No description provided for @startHealthData.
@@ -7658,7 +7664,7 @@ abstract class AppWords {
   /// No description provided for @startHealthDataNote.
   ///
   /// In en, this message translates to:
-  /// **'Withdraw any time: Privacy, Delete account'**
+  /// **'Withdraw any time under Privacy, Delete account.'**
   String get startHealthDataNote;
 
   /// No description provided for @startTips.
@@ -7670,14 +7676,14 @@ abstract class AppWords {
   /// No description provided for @startTickFirst.
   ///
   /// In en, this message translates to:
-  /// **'Tick the first two boxes to go on.'**
+  /// **'Tick the first two boxes.'**
   String get startTickFirst;
 
   /// No description provided for @startFullNotice.
   ///
   /// In en, this message translates to:
-  /// **'Full notice {version}'**
-  String startFullNotice(String version);
+  /// **'Full notice'**
+  String get startFullNotice;
 
   /// No description provided for @startTermsShort.
   ///

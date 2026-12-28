@@ -10,6 +10,7 @@
     }
   },
   "helpEmergency": "In an emergency, call 112. A request is not help until a service answers.",
+  "helpNotYet": "A request is not help until a service answers.",
   "helpCall112": "Call 112",
   "helpNone": "No answers here yet",
   "helpNoneWhy": "Chat with us instead.",
@@ -22,16 +23,8 @@
   "helpAbdm": "ABDM helpline",
   "helpAbdmFree": "14477, free",
   "helpSayAbdm": "ABDM helpline, 14477, free, for ABHA and KYC problems",
-  "helpComplaint": "Complaint",
-  "helpDays": "{n} days",
-  "@helpDays": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "helpSayComplaint": "Complaint to the Grievance Officer, answered within {n} days",
+  "helpComplaint": "Make a complaint",
+  "helpSayComplaint": "Make a complaint to the Grievance Officer, answered within {n} days",
   "@helpSayComplaint": {
     "placeholders": {
       "n": {
@@ -51,7 +44,7 @@
   "helpCallAlready": "You already asked. We will call you.",
   "helpNoPhone": "Add your number in Your details first",
   "helpCare": "EMD Care",
-  "helpHello": "Hi {name}. How can we help today?",
+  "helpHello": "Hi {name}.",
   "@helpHello": {
     "placeholders": {
       "name": {
@@ -59,8 +52,9 @@
       }
     }
   },
-  "helpHelloAny": "Hi. How can we help today?",
-  "helpAbout": "{topic, select, sos{This is about an SOS.} records{This is about your records.} visit{This is about your visit.} payment{This is about your payment.} order{This is about your order.} recordAccess{This is about who opened your records.} consentRequest{This is about a consent request.} other{Tell us what happened.}}",
+  "helpHelloAny": "Hi.",
+  "helpHow": "How can we help?",
+  "helpAbout": "{topic, select, sos{Is this about an SOS?} records{Is this about your records?} visit{Is this about your visit?} payment{Is this about your payment?} order{Is this about your order?} recordAccess{Is this about who opened your records?} consentRequest{Is this about a consent request?} other{What happened?}}",
   "@helpAbout": {
     "placeholders": {
       "topic": {
@@ -90,5 +84,6 @@
   "helpSend": "Send",
   "helpSending": "Sending…",
   "helpAttach": "Attach a file",
+  "helpNotConfirmed": "Not confirmed as sent",
   "helpTooLong": "That is too long. Send it in parts."
 }

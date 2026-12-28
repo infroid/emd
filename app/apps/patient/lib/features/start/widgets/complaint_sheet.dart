@@ -6,13 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 
-/// Who takes a complaint from someone who has no account yet. In [words], the language the page behind it is read in.
+/// Who takes a complaint from someone who has no account yet.
 class ComplaintSheet extends ConsumerWidget {
-  const ComplaintSheet(this.words, {super.key});
-  final AppWords words;
+  const ComplaintSheet({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => EmdSheet(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final words = context.words;
+    return EmdSheet(
     title: words.startComplaintTo,
     foot: [EmdButton.secondary(words.close, onPressed: context.closeSheet<void>)],
     children: [
@@ -37,4 +38,5 @@ class ComplaintSheet extends ConsumerWidget {
       ),
     ],
   );
+  }
 }
