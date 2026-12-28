@@ -91,7 +91,7 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .switch:active::after { width: 31px; } .switch.on:active::after { transform: translateX(17px); }
 .switch:disabled { opacity: .55; cursor: not-allowed; }
 .seg { position: relative; display: flex; padding: 5px; border-radius: 99px; background: var(--well); --dent: 1; }
-.seg button { position: relative; flex: 1 1 0; min-width: 0; min-height: 44px; border: 0; background: none; cursor: pointer; padding: 6px 8px; border-radius: 99px; font-size: var(--t-small); font-weight: 600; color: var(--muted); white-space: nowrap; transition: color .25s; }
+.seg button { position: relative; flex: 1 1 0; min-width: 0; min-height: 44px; border: 0; background: none; cursor: pointer; padding: 6px 8px; border-radius: 99px; font-size: var(--t-small); font-weight: 600; color: var(--muted); line-height: 1.15; text-wrap: balance; transition: color .25s; }
 .seg button.active { color: var(--action-text); font-weight: 700; }
 .seg .roll-well { top: 5px; bottom: 5px; border-radius: 99px; width: calc((100% - 10px) / var(--n)); left: calc(5px + (100% - 10px) / var(--n) * var(--i)); background: var(--face); --dent: 0; --up: 1; --e: 3px; }
 .seg.sm { display: inline-flex; padding: 4px; } .seg.sm button { min-width: 44px; min-height: 40px; }

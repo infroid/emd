@@ -135,7 +135,7 @@ button.disc { cursor: pointer; }
 .dial.mini { flex-shrink: 0; margin: 0; --deep: 4px; } .mini .disc { width: 70%; height: 70%; padding: 0; gap: 0; --e: 4px; --deep: 3px; } .mini .disc .n { font-size: var(--t-head); line-height: 1.15; letter-spacing: -.03em; } .mini .u { font-size: var(--t-small); line-height: 1; color: var(--muted); }
 .mini .disc > .obj { width: 68%; height: 68%; } .mini .disc > .ic { font-size: 22px; color: var(--muted); } .mini .disc > .av { width: 100%; height: 100%; }
 .row > .dial.mini .n { font-size: var(--t-small); } .row > .dial.mini { margin: -4px 0; }
-.rings { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 8px; } .rings > * { flex: 0 0 calc((100% - 8px * (var(--cols, 3) - 1)) / var(--cols, 3)); min-width: 0; display: grid; justify-items: center; align-content: start; padding: 0; border: 0; background: none; text-align: center; } .rings > button { cursor: pointer; }
+.rings { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 8px; } .rings > * { flex: 0 0 max((100% - 8px * (var(--cols, 3) - 1)) / var(--cols, 3), 5.6rem); min-width: 0; display: grid; justify-items: center; align-content: start; padding: 0; border: 0; background: none; text-align: center; } .rings > button { cursor: pointer; }
 .rings .t { margin-top: 10px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; } .rings .s { font-size: var(--t-small); color: var(--muted); } .rings .s.warn { color: var(--amber-text); } .rings .s.bad { color: var(--red-text); }
 .rings button:active .disc { --up: 0; --dent: 1; transition-duration: var(--t-press); }
 /* from one side to the other: a groove, what rides on it, and who is at each end */
@@ -207,7 +207,7 @@ button.disc { cursor: pointer; }
 .days b { font-size: var(--t-head); font-weight: 700; color: var(--fg); }
 .days button[aria-pressed="true"] { background: var(--face); --up: 1; --e: 3px; } .days button[aria-pressed="true"], .days button[aria-pressed="true"] b { color: var(--action-text); }
 .days button:disabled { cursor: not-allowed; } .days button:disabled b { color: var(--faint); font-weight: 500; text-decoration: line-through; }
-.times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .row:has(.times) { gap: 8px; } .row .times { margin-right: -8px; }
+.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); gap: 4px; } .row:has(.times) { gap: 8px; } .row .times { margin-right: -8px; }
 .times button { min-height: 50px; padding: 0; border: 0; border-radius: 99px; background: none; cursor: pointer; font-weight: 600; white-space: nowrap; --deep: 3px; }
 .times button[aria-pressed="true"] { --dent: 1; background: var(--well); color: var(--action-text); font-weight: 700; } .times button:disabled { color: var(--faint); text-decoration: line-through; cursor: not-allowed; }
 .stepper { display: inline-flex; align-items: center; gap: 6px; padding: 5px; border-radius: 99px; background: var(--well); --dent: 1; --deep: 3px; }
@@ -285,7 +285,7 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
   .row .v small { display: block; margin-left: 0; } .row { gap: 12px; } .pair .row { gap: 8px; }
   .rings .t, .times button { font-size: var(--t-small); }
   .search { padding: 0 14px; gap: 8px; } button.search { font-size: var(--t-small); }
-  .head { gap: 4px; } .seg button { padding-inline: 2px; white-space: normal; line-height: 1.15; } .btns .btn { padding-inline: 10px; }
+  .head { gap: 4px; } .seg button { padding-inline: 2px; } .btns .btn { padding-inline: 10px; }
 }
 /* a low phone: the words under the picture matter more, above all in an SOS. Not in the drawn phone on a desk, which has its full height */
 @media (max-height: 780px) { .stage.bare .moment { padding-top: 8px; } .stage.bare .moment > .dial { --s: 144px !important; } .stage.bare .moment .disc { width: calc(100% - 36px); height: calc(100% - 36px); padding: 4px; } }
