@@ -41,8 +41,8 @@ class MedicineRings extends ConsumerWidget {
       RingItem(
         w.medicinesAlert,
         obj: Obj.bag,
-        sub: w.medicinesLeft(context.countShort(m, stock.alertAt)),
-        fill: RingShare((stock.alertAt / wholeOf(m, stock.left)).clamp(0, 1).toDouble()),
+        sub: w.medicinesAt(context.countShort(m, stock.alertAt)),
+        fill: RingShare(stock.alertAt > 0 ? 1 : 0),
         say: w.medicinesSayAlert(context.counted(m, stock.alertAt)),
         onPressed: () => _setAlert(context, ref, stock),
       ),

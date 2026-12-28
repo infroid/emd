@@ -1447,7 +1447,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String medicinesWeek(int share) {
-    return 'इस हफ़्ते $share%';
+    return '7 दिन, $share% ली गईं';
   }
 
   @override
@@ -1533,7 +1533,7 @@ class AppWordsHi extends AppWords {
       'drop': 'रोज़ की बूँदें',
       'puff': 'रोज़ के पफ',
       'spray': 'रोज़ के स्प्रे',
-      'ml': 'रोज़ के ml',
+      'ml': 'रोज़ के mL',
       'g': 'रोज़ के g',
       'unit': 'रोज़ की यूनिट',
       'other': 'रोज़ की खुराकें',
@@ -1573,7 +1573,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String medicinesKeepOn(String time) {
-    return '$time तक लगाएँ';
+    return '$time तक लगाए रखें';
   }
 
   @override
@@ -1602,6 +1602,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String get medicinesAlert => 'रिफ़िल अलर्ट';
+
+  @override
+  String medicinesAt(String amount) {
+    return '$amount पर';
+  }
 
   @override
   String medicinesSayAlert(String amount) {
@@ -1654,13 +1659,16 @@ class AppWordsHi extends AppWords {
   String get medicinesDoseCount => 'खुराक दर्ज। अब गिनती ठीक करें';
 
   @override
+  String get medicinesUndo => 'वापस लें';
+
+  @override
   String get medicinesCorrect => 'गिनती ठीक करें';
 
   @override
   String get medicinesEdit => 'बदलें';
 
   @override
-  String get medicinesFinish => 'पूरी हुई बताएँ';
+  String get medicinesFinish => 'दवा पूरी हो गई';
 
   @override
   String get medicinesAgain => 'फिर से लें';
@@ -1674,8 +1682,12 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String medicinesMovedNow(String medicine) {
-    return '$medicine फिर आपकी सूची में है';
+  String medicinesMovedNow(String medicine, String silent) {
+    String _temp0 = intl.Intl.selectLogic(silent, {
+      'true': '$medicine फिर सूची में है। इसके रिमाइंडर बंद हैं',
+      'other': '$medicine फिर आपकी सूची में है',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -1684,16 +1696,13 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get medicinesDeleteSub => 'सिर्फ़ बंद कर रहे हैं? तो पूरी हुई बताएँ।';
+  String get medicinesDeleteSub => 'सिर्फ़ बंद कर रहे हैं? तो “दवा पूरी हो गई” चुनें।';
 
   @override
-  String get medicinesCountToo => 'गिनती भी मिटेगी';
+  String get medicinesCountToo => 'गिनती और खुराकें मिटेंगी';
 
   @override
-  String get medicinesDosesToo => 'खुराकें भी मिटेंगी';
-
-  @override
-  String get medicinesRemindersToo => 'रिमाइंडर भी मिटेंगे';
+  String get medicinesRemindersToo => 'रिमाइंडर बंद होंगे';
 
   @override
   String medicinesDeleted(String medicine) {
@@ -1764,6 +1773,9 @@ class AppWordsHi extends AppWords {
   String get medicinesAddTime => 'समय जोड़ें';
 
   @override
+  String get medicinesAllReminders => 'सभी रिमाइंडर';
+
+  @override
   String get medicinesReminder => 'रिमाइंडर';
 
   @override
@@ -1820,97 +1832,13 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String medicinesSwitchFor(String person) {
-    return '$person के लिए बदलें';
-  }
-
-  @override
-  String get medicinesSwitch => 'दवा बदलें';
-
-  @override
-  String medicinesSayFromTo(String from, String to) {
-    return '$from से $to';
-  }
-
-  @override
-  String get medicinesNeedsPrescriber => 'इसमें आपके डॉक्टर की ज़रूरत है';
-
-  @override
-  String medicinesDiffers(String what) {
-    return 'अलग या पता नहीं: $what। आपके डॉक्टर को यह बदलाव मंज़ूर करना होगा।';
-  }
-
-  @override
-  String get medicinesNoRecord => 'दोनों के बराबर होने का कोई मंज़ूरी रिकॉर्ड नहीं है। यहाँ नहीं बदल सकते।';
-
-  @override
-  String get medicinesMaker => 'बनाने वाली कंपनी';
-
-  @override
-  String get medicinesPackPrice => 'पूरा पैक';
-
-  @override
-  String medicinesPriceNow(String price, String was) {
-    return '$price, अभी $was';
-  }
-
-  @override
-  String medicinesSame(String what) {
-    return 'एक जैसा: $what';
-  }
-
-  @override
-  String get medicinesCompare => 'तुलना करें';
-
-  @override
-  String medicinesFact(String what) {
-    String _temp0 = intl.Intl.selectLogic(what, {
-      'strength': 'ताकत',
-      'form': 'रूप',
-      'route': 'कैसे',
-      'device': 'साधन',
-      'pack': 'पैक',
-      'other': '$what',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String medicinesThen(String now, String next) {
-    return '$now, फिर $next';
-  }
-
-  @override
-  String get medicinesNoDevice => 'कोई नहीं';
-
-  @override
-  String medicinesMatch(String match) {
-    String _temp0 = intl.Intl.selectLogic(match, {'same': 'एक जैसा', 'differs': 'अलग', 'other': 'दर्ज नहीं'});
-    return '$_temp0';
-  }
-
-  @override
-  String get medicinesNoApproval => 'कोई मंज़ूरी रिकॉर्ड नहीं मिला।';
-
-  @override
-  String medicinesApproval(String authority, String number, String day, String source) {
-    return '$authority, $number, $day से। $source';
-  }
-
-  @override
-  String get medicinesSwitchTo => 'इसे चुनें';
-
-  @override
-  String get medicinesSwitchBack => 'लिखी हुई दवा पर लौटें';
-
-  @override
   String get medicinesSwitchedBack => 'अगला रिफ़िल लिखी हुई दवा का होगा';
 
   @override
   String get medicinesDetails => 'विवरण';
 
   @override
-  String get medicinesIngredient => 'असली दवा';
+  String get medicinesIngredient => 'सॉल्ट';
 
   @override
   String get medicinesFood => 'खाना';
@@ -2046,7 +1974,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get medicinesIngredientIf => 'असली दवा का नाम, अगर पता हो';
+  String get medicinesIngredientIf => 'सॉल्ट का नाम, अगर पता हो';
 
   @override
   String get medicinesIngredientEg => 'जैसे Acetaminophen';
@@ -2162,14 +2090,11 @@ class AppWordsHi extends AppWords {
   String get medicinesAlertAt => 'अलर्ट';
 
   @override
-  String get medicinesMealPlan => 'खाने की योजना';
-
-  @override
   String get medicinesYou => 'आप';
 
   @override
-  String medicinesSayWay(String who) {
-    return 'आपकी सेहत की जानकारी $who को जाएगी। अभी कुछ साझा नहीं हुआ';
+  String medicinesSayWay(String who, String partner) {
+    return 'आपकी सेहत की जानकारी $who को जाएगी। $partner। अभी कुछ साझा नहीं हुआ';
   }
 
   @override
@@ -2179,10 +2104,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String medicinesPartner(String linked) {
-    String _temp0 = intl.Intl.selectLogic(linked, {
-      'true': 'हमारा मुफ़्त साथी ऐप, पहले से जुड़ा है।',
-      'other': 'हमारा मुफ़्त साथी ऐप।',
-    });
+    String _temp0 = intl.Intl.selectLogic(linked, {'true': 'मुफ़्त साथी ऐप, जुड़ा हुआ', 'other': 'मुफ़्त साथी ऐप'});
     return '$_temp0';
   }
 
@@ -2197,9 +2119,6 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दवाएँ', zero: 'कोई दवा नहीं');
     return '$_temp0';
   }
-
-  @override
-  String get medicinesSeeNames => 'नाम देखें';
 
   @override
   String medicinesOnlyNames(String who) {
@@ -2226,7 +2145,7 @@ class AppWordsHi extends AppWords {
   String get medicinesShareOpen => 'साझा करें और खोलें';
 
   @override
-  String get medicinesTickFirst => 'पहले बॉक्स पर टिक करें';
+  String get medicinesTickFirst => 'पहले यहाँ टिक करें';
 
   @override
   String get medicinesSharing => 'साझा हो रहा है…';
@@ -4689,7 +4608,7 @@ class AppWordsHi extends AppWords {
       'drop': '$_temp1',
       'puff': 'पफ',
       'spray': 'स्प्रे',
-      'ml': 'ml',
+      'ml': 'mL',
       'g': 'g',
       'unit': 'यूनिट',
       'dose': 'खुराक',
@@ -4706,7 +4625,7 @@ class AppWordsHi extends AppWords {
       'syrup': 'सिरप',
       'suspension': 'सस्पेंशन',
       'lozenge': 'चूसने की गोली',
-      'sublingual': 'जीभ के नीचे की गोली',
+      'sublingual': 'जीभ के नीचे',
       'nasalSpray': 'नाक का स्प्रे',
       'eyeDrops': 'आँखों की दवा',
       'earDrops': 'कान की दवा',
@@ -4810,6 +4729,9 @@ class AppWordsHi extends AppWords {
   String get doseDue => 'समय';
 
   @override
+  String get doseOften => 'कितनी बार';
+
+  @override
   String get doseTook => 'मैंने ले ली';
 
   @override
@@ -4819,9 +4741,19 @@ class AppWordsHi extends AppWords {
   String get doseAhead => 'यह समय अभी नहीं आया';
 
   @override
-  String doseAlready(String time) {
-    return 'आपने आज $time पर यह ली थी।';
+  String doseAlready(String day, String time) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'today': 'आपने आज $time पर यह ली थी।',
+      'other': 'आपने कल $time पर यह ली थी।',
+    });
+    return '$_temp0';
   }
+
+  @override
+  String get doseNever => 'मैंने नहीं ली थी';
+
+  @override
+  String get doseRemoved => 'वह खुराक हटा दी गई';
 
   @override
   String get doseStop => 'यह खुराक अभी दर्ज नहीं हो सकती';
@@ -5455,12 +5387,23 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String switchKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'biosimilar': 'बायोसिमिलर', 'other': 'जेनेरिक'});
+    return '$_temp0';
+  }
+
+  @override
   String get switchNeeds => 'इसके लिए डॉक्टर की मंज़ूरी चाहिए';
 
   @override
   String switchDiffers(int count, String what) {
     String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$what अलग हैं।', one: '$what अलग है।');
     return '$_temp0 यह बदलाव डॉक्टर ही मंज़ूर कर सकते हैं।';
+  }
+
+  @override
+  String switchUnknown(String what) {
+    return 'पता नहीं: $what। यह बदलाव डॉक्टर ही मंज़ूर कर सकते हैं।';
   }
 
   @override
@@ -5531,6 +5474,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get switchDo => 'इससे बदलें';
+
+  @override
+  String get switchBack => 'लिखी हुई दवा पर लौटें';
 
   @override
   String get notMeasured => 'मापा नहीं';

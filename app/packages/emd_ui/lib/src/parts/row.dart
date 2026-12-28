@@ -29,10 +29,12 @@ class EmdRow extends StatelessWidget {
     this.lead,
     this.value,
     this.unit,
+    this.valueSub,
     this.valueTone = Tone.plain,
     this.end,
     this.onPressed,
     this.acts = false,
+    this.opens,
     this.danger = false,
     this.picked,
     this.many = false,
@@ -59,6 +61,9 @@ class EmdRow extends StatelessWidget {
 
   /// The number on the right.
   final String? value, unit;
+
+  /// One word under the number: "lowest".
+  final String? valueSub;
   final Tone valueTone;
 
   /// A switch, a stepper, a status, a small dial, a line or a leaf on the right.
@@ -67,6 +72,9 @@ class EmdRow extends StatelessWidget {
 
   /// It does something at once instead of opening a page.
   final bool acts;
+
+  /// Whether it ends in an arrow, where that is not plain from [onPressed]: in a slab that is one button as a whole.
+  final bool? opens;
 
   /// Takes something away.
   final bool danger;
@@ -179,8 +187,8 @@ class EmdRow extends StatelessWidget {
 
   Widget _right(BuildContext context) {
     final c = context.c, small = context.side < 24;
-    final arrow = onPressed != null && end == null && picked == null && !acts;
-    final unitText = unit == null ? null : EmdType.small.copyWith(color: c.muted);
+    final arrow = opens ?? (onPressed != null && end == null && picked == null && !acts);
+    final unitText = EmdType.small.copyWith(color: c.muted);
     return Row(
       mainAxisSize: MainAxisSize.min,
       spacing: 10,
@@ -190,7 +198,10 @@ class EmdRow extends StatelessWidget {
             child: Text.rich(
               TextSpan(
                 text: value,
-                children: [if (unit != null) TextSpan(text: small ? '\n$unit' : ' $unit', style: unitText)],
+                children: [
+                  if (unit != null) TextSpan(text: small ? '\n$unit' : ' $unit', style: unitText),
+                  if (valueSub != null) TextSpan(text: '\n$valueSub', style: unitText),
+                ],
               ),
               textAlign: TextAlign.right,
               style: EmdType.text.strong.digits.copyWith(letterSpacing: -.24, color: valueTone.of(c)),

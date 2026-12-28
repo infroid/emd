@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/medicine_words.dart';
+import '../../shared/order_state.dart';
 import 'medicine_texts.dart';
 import 'medicines_controller.dart';
 import 'widgets/past_sheet.dart';
@@ -17,14 +18,14 @@ class RxScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, shelf = ref.watch(shelfProvider);
+    final w = context.words, shelf = ref.watch(shelfProvider), coming = ref.watch(comingProvider);
     return EmdPage(
       head: EmdHead(
         w.medicinesTitle,
         leading: const BackKey(),
         trailing: [EmdKey(EmdIcons.plusLg, label: w.medicinesAdd, onPressed: () => context.open('rxNew'))],
       ),
-      foot: shelf.hasValue ? _foot(context, shelf.requireValue.low.length) : null,
+      foot: shelf.hasValue ? _foot(context, shelf.requireValue.low.where((m) => !coming.contains(m.id)).length) : null,
       children: [AsyncView(shelf, onRetry: () => ref.invalidate(medicinesProvider), builder: (_, s) => _ShelfView(s))],
     );
   }

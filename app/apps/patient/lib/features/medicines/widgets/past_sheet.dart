@@ -32,6 +32,7 @@ class PastSheet extends ConsumerWidget {
             KeyItem(
               m.name,
               obj: m.obj,
+              sub: m.strength,
               say: [m.name, ?m.strength, ?m.prescriber?.name].join(', '),
               onPressed: () => open('rxDetail', m.id),
             ),

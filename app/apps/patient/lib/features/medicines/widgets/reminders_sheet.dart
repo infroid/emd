@@ -26,7 +26,16 @@ class RemindersSheet extends ConsumerWidget {
     return EmdSheet(
       title: w.medicinesReminders,
       sub: all.isEmpty ? w.medicinesNoReminders : null,
-      foot: [EmdButton(w.medicinesDone, onPressed: context.closeSheet<void>)],
+      foot: [
+        EmdButton(w.medicinesDone, onPressed: context.closeSheet<void>),
+        EmdButton.quiet(
+          w.medicinesAllReminders,
+          onPressed: () {
+            context.closeSheet<void>();
+            context.open('reminders');
+          },
+        ),
+      ],
       children: [
         if (all.isNotEmpty) EmdSlab(children: [for (final r in all) _ReminderLine(r, key: ValueKey(r.id))]),
         const Gap.s(),

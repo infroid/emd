@@ -5,9 +5,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/switch_sheet.dart';
 import '../medicine_texts.dart';
 import '../medicines_controller.dart';
-import 'generic_sheet.dart';
 
 /// Who prescribed it, a cheaper version, and the rest of what is known.
 class MedicineFacts extends ConsumerWidget {
@@ -28,7 +28,7 @@ class MedicineFacts extends ConsumerWidget {
               ? w.medicinesGenericInUse(offer.kind.name)
               : w.medicinesSaveShare(offer.kind.name, savingOf(offer)),
           lead: const EmdAvatar('', pic: Obj.cash),
-          onPressed: () => context.sheet<void>((_) => GenericSheet(m, offerId: offer.id)),
+          onPressed: () => _switch(context, offer),
         ),
     ];
     final lines = _lines(context);
@@ -42,6 +42,12 @@ class MedicineFacts extends ConsumerWidget {
         ],
       ],
     );
+  }
+
+  Future<void> _switch(BuildContext context, GenericOffer offer) async {
+    if (!await askSwitch(context, offer) || !context.mounted) return;
+    if (offer.inUse) return context.toast(context.words.medicinesSwitchedBack);
+    context.open('refillCart', {'add': medicine.id});
   }
 
   EmdRow _prescriber(BuildContext context, MedicinePrescriber by, {required bool active}) {

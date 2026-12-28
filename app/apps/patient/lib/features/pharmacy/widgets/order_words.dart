@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/medicine_words.dart';
+import '../../../shared/order_state.dart';
 import '../pharmacy_controller.dart';
 
 /// How a product, a pharmacy and an order are written.

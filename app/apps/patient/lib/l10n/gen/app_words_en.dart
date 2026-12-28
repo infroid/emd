@@ -1449,7 +1449,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String medicinesWeek(int share) {
-    return '$share% this week';
+    return '7 days, $share% taken';
   }
 
   @override
@@ -1535,7 +1535,7 @@ class AppWordsEn extends AppWords {
       'drop': 'Drops a day',
       'puff': 'Puffs a day',
       'spray': 'Sprays a day',
-      'ml': 'ml a day',
+      'ml': 'mL a day',
       'g': 'g a day',
       'unit': 'Units a day',
       'other': 'Doses a day',
@@ -1608,6 +1608,11 @@ class AppWordsEn extends AppWords {
   String get medicinesAlert => 'Refill alert';
 
   @override
+  String medicinesAt(String amount) {
+    return 'At $amount';
+  }
+
+  @override
   String medicinesSayAlert(String amount) {
     return 'Refill alert at $amount left';
   }
@@ -1658,6 +1663,9 @@ class AppWordsEn extends AppWords {
   String get medicinesDoseCount => 'Dose saved. Now correct your count';
 
   @override
+  String get medicinesUndo => 'Undo';
+
+  @override
   String get medicinesCorrect => 'Correct the count';
 
   @override
@@ -1678,8 +1686,12 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String medicinesMovedNow(String medicine) {
-    return '$medicine is back in your list';
+  String medicinesMovedNow(String medicine, String silent) {
+    String _temp0 = intl.Intl.selectLogic(silent, {
+      'true': '$medicine is back. Its reminders are off',
+      'other': '$medicine is back in your list',
+    });
+    return '$_temp0';
   }
 
   @override
@@ -1691,13 +1703,10 @@ class AppWordsEn extends AppWords {
   String get medicinesDeleteSub => 'Only stopping? Mark it as finished instead.';
 
   @override
-  String get medicinesCountToo => 'Count goes too';
+  String get medicinesCountToo => 'Count and doses are deleted';
 
   @override
-  String get medicinesDosesToo => 'Doses go too';
-
-  @override
-  String get medicinesRemindersToo => 'Reminders go too';
+  String get medicinesRemindersToo => 'Reminders stop';
 
   @override
   String medicinesDeleted(String medicine) {
@@ -1773,6 +1782,9 @@ class AppWordsEn extends AppWords {
   String get medicinesAddTime => 'Add a time';
 
   @override
+  String get medicinesAllReminders => 'All reminders';
+
+  @override
   String get medicinesReminder => 'Reminder';
 
   @override
@@ -1827,91 +1839,6 @@ class AppWordsEn extends AppWords {
     });
     return '$_temp0';
   }
-
-  @override
-  String medicinesSwitchFor(String person) {
-    return 'Switch for $person';
-  }
-
-  @override
-  String get medicinesSwitch => 'Switch the medicine';
-
-  @override
-  String medicinesSayFromTo(String from, String to) {
-    return 'From $from to $to';
-  }
-
-  @override
-  String get medicinesNeedsPrescriber => 'This needs your prescriber';
-
-  @override
-  String medicinesDiffers(String what) {
-    return 'Different or not known: $what. Your prescriber has to approve this change.';
-  }
-
-  @override
-  String get medicinesNoRecord =>
-      'We have no approval record that these two are equivalent. It can’t be switched here.';
-
-  @override
-  String get medicinesMaker => 'Made by';
-
-  @override
-  String get medicinesPackPrice => 'Full pack';
-
-  @override
-  String medicinesPriceNow(String price, String was) {
-    return '$price, now $was';
-  }
-
-  @override
-  String medicinesSame(String what) {
-    return 'Same $what';
-  }
-
-  @override
-  String get medicinesCompare => 'Compare';
-
-  @override
-  String medicinesFact(String what) {
-    String _temp0 = intl.Intl.selectLogic(what, {
-      'strength': 'Strength',
-      'form': 'Form',
-      'route': 'How',
-      'device': 'Device',
-      'pack': 'Pack',
-      'other': '$what',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String medicinesThen(String now, String next) {
-    return '$now, then $next';
-  }
-
-  @override
-  String get medicinesNoDevice => 'None';
-
-  @override
-  String medicinesMatch(String match) {
-    String _temp0 = intl.Intl.selectLogic(match, {'same': 'Same', 'differs': 'Different', 'other': 'Not recorded'});
-    return '$_temp0';
-  }
-
-  @override
-  String get medicinesNoApproval => 'No approval record found.';
-
-  @override
-  String medicinesApproval(String authority, String number, String day, String source) {
-    return '$authority, $number, from $day. $source';
-  }
-
-  @override
-  String get medicinesSwitchTo => 'Switch to this';
-
-  @override
-  String get medicinesSwitchBack => 'Go back to what is prescribed';
 
   @override
   String get medicinesSwitchedBack => 'Your next refill is what is prescribed';
@@ -2173,14 +2100,11 @@ class AppWordsEn extends AppWords {
   String get medicinesAlertAt => 'Alert at';
 
   @override
-  String get medicinesMealPlan => 'Meal plan';
-
-  @override
   String get medicinesYou => 'You';
 
   @override
-  String medicinesSayWay(String who) {
-    return 'Your health details would go to $who. Nothing is shared yet';
+  String medicinesSayWay(String who, String partner) {
+    return 'Your health details would go to $who. $partner. Nothing is shared yet';
   }
 
   @override
@@ -2190,10 +2114,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String medicinesPartner(String linked) {
-    String _temp0 = intl.Intl.selectLogic(linked, {
-      'true': 'Our free partner app, already linked.',
-      'other': 'Our free partner app.',
-    });
+    String _temp0 = intl.Intl.selectLogic(linked, {'true': 'Free partner app, linked', 'other': 'Free partner app'});
     return '$_temp0';
   }
 
@@ -2222,9 +2143,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get medicinesSeeNames => 'See the names';
-
-  @override
   String medicinesOnlyNames(String who) {
     return '$who would see these names.';
   }
@@ -2249,7 +2167,7 @@ class AppWordsEn extends AppWords {
   String get medicinesShareOpen => 'Share and open';
 
   @override
-  String get medicinesTickFirst => 'Tick the box first';
+  String get medicinesTickFirst => 'Tick this box first';
 
   @override
   String get medicinesSharing => 'Sharing…';
@@ -4741,7 +4659,7 @@ class AppWordsEn extends AppWords {
       'drop': '$_temp5',
       'puff': '$_temp6',
       'spray': '$_temp7',
-      'ml': 'ml',
+      'ml': 'mL',
       'g': 'g',
       'unit': '$_temp8',
       'dose': '$_temp9',
@@ -4758,7 +4676,7 @@ class AppWordsEn extends AppWords {
       'syrup': 'Syrup',
       'suspension': 'Suspension',
       'lozenge': 'Lozenge',
-      'sublingual': 'Tablet under the tongue',
+      'sublingual': 'Under the tongue',
       'nasalSpray': 'Nasal spray',
       'eyeDrops': 'Eye drops',
       'earDrops': 'Ear drops',
@@ -4862,6 +4780,9 @@ class AppWordsEn extends AppWords {
   String get doseDue => 'Due';
 
   @override
+  String get doseOften => 'How often';
+
+  @override
   String get doseTook => 'I took it';
 
   @override
@@ -4871,9 +4792,19 @@ class AppWordsEn extends AppWords {
   String get doseAhead => 'That time is still to come';
 
   @override
-  String doseAlready(String time) {
-    return 'You took this at $time today.';
+  String doseAlready(String day, String time) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'today': 'You took this at $time today.',
+      'other': 'You took this at $time yesterday.',
+    });
+    return '$_temp0';
   }
+
+  @override
+  String get doseNever => 'I did not take it';
+
+  @override
+  String get doseRemoved => 'That dose is removed';
 
   @override
   String get doseStop => 'This dose can\'t be logged yet';
@@ -5517,6 +5448,12 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String switchKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'biosimilar': 'Biosimilar', 'other': 'Generic'});
+    return '$_temp0';
+  }
+
+  @override
   String get switchNeeds => 'This needs your prescriber';
 
   @override
@@ -5528,6 +5465,11 @@ class AppWordsEn extends AppWords {
       one: 'The $what is different.',
     );
     return '$_temp0 Your prescriber has to approve this change.';
+  }
+
+  @override
+  String switchUnknown(String what) {
+    return 'Not known: $what. Your prescriber has to approve this change.';
   }
 
   @override
@@ -5598,6 +5540,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get switchDo => 'Switch to this';
+
+  @override
+  String get switchBack => 'Go back to what is prescribed';
 
   @override
   String get notMeasured => 'Not measured';

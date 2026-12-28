@@ -43,7 +43,8 @@ class _MedicineMenuState extends ConsumerState<MedicineMenu> {
           MenuItem(
             w.medicinesAgain,
             icon: EmdIcons.arrowCounterclockwise,
-            onPressed: () => _leave(() => actions.takeAgain(_m), w.medicinesMovedNow(_m.name)),
+            onPressed: () =>
+                _leave(() => actions.takeAgain(_m), w.medicinesMovedNow(_m.name, '${_m.schedule?.times != null}')),
           ),
         MenuItem(w.medicinesDelete, icon: EmdIcons.trash3, danger: true, onPressed: _delete),
       ],
@@ -72,7 +73,6 @@ class _MedicineMenuState extends ConsumerState<MedicineMenu> {
       sub: _m.status == MedicineStatus.active ? w.medicinesDeleteSub : null,
       signs: [
         SignItem(w.medicinesCountToo, obj: _m.obj),
-        SignItem(w.medicinesDosesToo, obj: Obj.calendar),
         SignItem(w.medicinesRemindersToo, obj: Obj.bell),
       ],
       action: w.medicinesDelete,

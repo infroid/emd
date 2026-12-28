@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
-import '../pharmacy_controller.dart';
+import '../../../shared/order_state.dart';
 import 'order_words.dart';
 
 /// From the shop to the door. When it is collected: from the person to the shop where it waits.

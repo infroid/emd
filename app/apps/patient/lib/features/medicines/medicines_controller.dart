@@ -44,20 +44,13 @@ final medicineRemindersProvider = Provider.autoDispose.family<List<Reminder>, St
   return [
     ...own,
     for (final (i, t) in times.indexed)
-      if (!own.any((r) => r.id == _dueId(id, i))) _due(id, i, t, on: false),
+      if (!own.any((r) => r.id == _dueId(id, i))) _due(id, i, minutesOf(t.at), on: false),
   ]..sort((a, b) => a.at - b.at);
 });
 
 String _dueId(String id, int i) => '$id-${i + 1}';
-Reminder _due(String id, int i, MedicineTime t, {required bool on, Set<int> days = everyDay}) => Reminder(
-  id: _dueId(id, i),
-  kind: ReminderKind.medicine,
-  about: id,
-  at: minutesOf(t.at),
-  days: days,
-  on: on,
-  insists: true,
-);
+Reminder _due(String id, int i, int at, {required bool on, Set<int> days = everyDay}) =>
+    Reminder(id: _dueId(id, i), kind: ReminderKind.medicine, about: id, at: at, days: days, on: on, insists: true);
 
 /// A reminder the person adds. It starts at noon, and is kept once they save it.
 Reminder newReminderFor(String id, String label) => Reminder(
@@ -99,36 +92,45 @@ class MedicineActions {
   }
 
   /// Sets a reminder for each time [m] is due. After a change from [was], one whose dose did not move stays as the person set it, and one
-  /// whose dose did keeps its days and its switch. False: the phone does not allow notifications, so the new ones are off.
+  /// whose dose did keeps its days and its switch. What was taken today stays with its dose. False: the phone does not allow
+  /// notifications, so the new ones are off.
   Future<bool> remindOf(Medicine m, {Medicine? was}) async {
-    final times = m.schedule?.times ?? const <MedicineTime>[], before = was?.schedule?.times ?? const <MedicineTime>[];
-    final rings = times.isEmpty || await mayRing(), had = {for (final r in _ref.read(remindersProvider)) r.id: r};
-    for (final (i, t) in times.indexed) {
-      final old = had[_dueId(m.id, i)];
-      if (old != null && i < before.length && before[i].at == t.at) continue;
-      _reminders.set(_due(m.id, i, t, on: old?.on ?? rings, days: old?.days ?? everyDay));
-    }
-    for (var i = times.length; had.containsKey(_dueId(m.id, i)); i++) {
+    final before = _times(was), times = _times(m), from = _sameDoses(before, times);
+    _ref.read(takenDosesProvider.notifier).follow(m.id, {
+      for (final MapEntry(key: now, value: old) in from.entries) old + 1: now + 1,
+    }, _ref.read(clockProvider).now().indiaDay);
+    final rings = from.length == times.length || await mayRing();
+    final had = {for (final r in _ref.read(remindersProvider)) r.id: r};
+    for (var i = 0; i < before.length; i++) {
       _reminders.remove(_dueId(m.id, i));
+    }
+    for (final (i, at) in times.indexed) {
+      final old = from[i], set = old == null ? null : had[_dueId(m.id, old)];
+      if (old == null) {
+        _reminders.set(_due(m.id, i, at, on: rings));
+      } else if (set != null) {
+        _reminders.set(_due(m.id, i, before[old] == at ? set.at : at, on: set.on, days: set.days));
+      }
     }
     return rings;
   }
 
+  List<int> _times(Medicine? m) => [for (final t in m?.schedule?.times ?? const <MedicineTime>[]) minutesOf(t.at)];
+
+  /// Which dose of the day was which one before a change, both counted from 0: the one at the same time, else the one in the same place.
+  Map<int, int> _sameDoses(List<int> before, List<int> now) {
+    final same = {
+      for (final (i, at) in now.indexed)
+        if (before.contains(at)) i: before.indexOf(at),
+    };
+    for (var i = 0; i < now.length && i < before.length; i++) {
+      if (!same.containsKey(i) && !same.containsValue(i)) same[i] = i;
+    }
+    return same;
+  }
+
   Future<bool> mayRing() => _ref.read(phoneToolsProvider).allow(PhonePermission.notifications);
 }
-
-/// The five things that are compared before a switch.
-Map<String, GenericMatch> comparisonOf(GenericOffer o) => {
-  'strength': o.comparison.strength,
-  'form': o.comparison.form,
-  'route': o.comparison.route,
-  'device': o.comparison.device,
-  'pack': o.comparison.pack,
-};
-
-/// A switch needs an approval record, and nothing that differs or is unknown. The same salt, strength or price is not a proof. The server
-/// checks it again.
-bool maySwitch(GenericOffer o) => o.approval != null && comparisonOf(o).values.every((m) => m == GenericMatch.same);
 
 /// How much cheaper the full pack is, in percent.
 int savingOf(GenericOffer o) => (100 * (1 - o.pricePaise / o.prescribedPricePaise)).round();

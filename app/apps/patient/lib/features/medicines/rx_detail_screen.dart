@@ -75,13 +75,15 @@ class _Foot extends ConsumerWidget {
   final Medicine medicine;
 
   Future<void> _log(BuildContext context, WidgetRef ref) async {
-    final had = ref.read(stockProvider.notifier).of(medicine.id).left;
-    if (!await askDose(context, medicine) || !context.mounted) return;
-    final w = context.words, left = ref.read(stockProvider.notifier).of(medicine.id).left;
+    final log = ref.read(doseLog), often = context.howOften(medicine.schedule);
+    if (!await askDose(context, medicine, often: often) || !context.mounted) return;
+    final w = context.words, left = ref.read(stockProvider.notifier).of(medicine.id).left, dose = log.newest!;
     context.toast(
       left > 0
           ? w.medicinesDoseSaved(context.leftLong(medicine, left))
-          : (had > 0 ? w.medicinesDoseLast : w.medicinesDoseCount),
+          : (dose.used > 0 ? w.medicinesDoseLast : w.medicinesDoseCount),
+      action: w.medicinesUndo,
+      onAction: () => log.takeBack(dose),
     );
   }
 

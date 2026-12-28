@@ -2228,7 +2228,7 @@ abstract class AppWords {
   /// No description provided for @medicinesWeek.
   ///
   /// In en, this message translates to:
-  /// **'{share}% this week'**
+  /// **'7 days, {share}% taken'**
   String medicinesWeek(int share);
 
   /// No description provided for @medicinesSayWeek.
@@ -2342,7 +2342,7 @@ abstract class AppWords {
   /// No description provided for @medicinesADay.
   ///
   /// In en, this message translates to:
-  /// **'{unit, select, tablet{Tablets a day} capsule{Capsules a day} lozenge{Lozenges a day} suppository{Suppositories a day} patch{Patches a day} drop{Drops a day} puff{Puffs a day} spray{Sprays a day} ml{ml a day} g{g a day} unit{Units a day} other{Doses a day}}'**
+  /// **'{unit, select, tablet{Tablets a day} capsule{Capsules a day} lozenge{Lozenges a day} suppository{Suppositories a day} patch{Patches a day} drop{Drops a day} puff{Puffs a day} spray{Sprays a day} ml{mL a day} g{g a day} unit{Units a day} other{Doses a day}}'**
   String medicinesADay(String unit);
 
   /// No description provided for @medicinesNoAmount.
@@ -2435,6 +2435,12 @@ abstract class AppWords {
   /// **'Refill alert'**
   String get medicinesAlert;
 
+  /// No description provided for @medicinesAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At {amount}'**
+  String medicinesAt(String amount);
+
   /// No description provided for @medicinesSayAlert.
   ///
   /// In en, this message translates to:
@@ -2501,6 +2507,12 @@ abstract class AppWords {
   /// **'Dose saved. Now correct your count'**
   String get medicinesDoseCount;
 
+  /// No description provided for @medicinesUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get medicinesUndo;
+
   /// No description provided for @medicinesCorrect.
   ///
   /// In en, this message translates to:
@@ -2540,8 +2552,8 @@ abstract class AppWords {
   /// No description provided for @medicinesMovedNow.
   ///
   /// In en, this message translates to:
-  /// **'{medicine} is back in your list'**
-  String medicinesMovedNow(String medicine);
+  /// **'{silent, select, true{{medicine} is back. Its reminders are off} other{{medicine} is back in your list}}'**
+  String medicinesMovedNow(String medicine, String silent);
 
   /// No description provided for @medicinesDeleteAsk.
   ///
@@ -2558,19 +2570,13 @@ abstract class AppWords {
   /// No description provided for @medicinesCountToo.
   ///
   /// In en, this message translates to:
-  /// **'Count goes too'**
+  /// **'Count and doses are deleted'**
   String get medicinesCountToo;
-
-  /// No description provided for @medicinesDosesToo.
-  ///
-  /// In en, this message translates to:
-  /// **'Doses go too'**
-  String get medicinesDosesToo;
 
   /// No description provided for @medicinesRemindersToo.
   ///
   /// In en, this message translates to:
-  /// **'Reminders go too'**
+  /// **'Reminders stop'**
   String get medicinesRemindersToo;
 
   /// No description provided for @medicinesDeleted.
@@ -2675,6 +2681,12 @@ abstract class AppWords {
   /// **'Add a time'**
   String get medicinesAddTime;
 
+  /// No description provided for @medicinesAllReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'All reminders'**
+  String get medicinesAllReminders;
+
   /// No description provided for @medicinesReminder.
   ///
   /// In en, this message translates to:
@@ -2758,120 +2770,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{kind, select, biosimilar{Biosimilar for your next refill} other{Generic for your next refill}}'**
   String medicinesGenericInUse(String kind);
-
-  /// No description provided for @medicinesSwitchFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch for {person}'**
-  String medicinesSwitchFor(String person);
-
-  /// No description provided for @medicinesSwitch.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch the medicine'**
-  String get medicinesSwitch;
-
-  /// No description provided for @medicinesSayFromTo.
-  ///
-  /// In en, this message translates to:
-  /// **'From {from} to {to}'**
-  String medicinesSayFromTo(String from, String to);
-
-  /// No description provided for @medicinesNeedsPrescriber.
-  ///
-  /// In en, this message translates to:
-  /// **'This needs your prescriber'**
-  String get medicinesNeedsPrescriber;
-
-  /// No description provided for @medicinesDiffers.
-  ///
-  /// In en, this message translates to:
-  /// **'Different or not known: {what}. Your prescriber has to approve this change.'**
-  String medicinesDiffers(String what);
-
-  /// No description provided for @medicinesNoRecord.
-  ///
-  /// In en, this message translates to:
-  /// **'We have no approval record that these two are equivalent. It can’t be switched here.'**
-  String get medicinesNoRecord;
-
-  /// No description provided for @medicinesMaker.
-  ///
-  /// In en, this message translates to:
-  /// **'Made by'**
-  String get medicinesMaker;
-
-  /// No description provided for @medicinesPackPrice.
-  ///
-  /// In en, this message translates to:
-  /// **'Full pack'**
-  String get medicinesPackPrice;
-
-  /// No description provided for @medicinesPriceNow.
-  ///
-  /// In en, this message translates to:
-  /// **'{price}, now {was}'**
-  String medicinesPriceNow(String price, String was);
-
-  /// No description provided for @medicinesSame.
-  ///
-  /// In en, this message translates to:
-  /// **'Same {what}'**
-  String medicinesSame(String what);
-
-  /// No description provided for @medicinesCompare.
-  ///
-  /// In en, this message translates to:
-  /// **'Compare'**
-  String get medicinesCompare;
-
-  /// No description provided for @medicinesFact.
-  ///
-  /// In en, this message translates to:
-  /// **'{what, select, strength{Strength} form{Form} route{How} device{Device} pack{Pack} other{{what}}}'**
-  String medicinesFact(String what);
-
-  /// No description provided for @medicinesThen.
-  ///
-  /// In en, this message translates to:
-  /// **'{now}, then {next}'**
-  String medicinesThen(String now, String next);
-
-  /// No description provided for @medicinesNoDevice.
-  ///
-  /// In en, this message translates to:
-  /// **'None'**
-  String get medicinesNoDevice;
-
-  /// No description provided for @medicinesMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'{match, select, same{Same} differs{Different} other{Not recorded}}'**
-  String medicinesMatch(String match);
-
-  /// No description provided for @medicinesNoApproval.
-  ///
-  /// In en, this message translates to:
-  /// **'No approval record found.'**
-  String get medicinesNoApproval;
-
-  /// No description provided for @medicinesApproval.
-  ///
-  /// In en, this message translates to:
-  /// **'{authority}, {number}, from {day}. {source}'**
-  String medicinesApproval(String authority, String number, String day, String source);
-
-  /// No description provided for @medicinesSwitchTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch to this'**
-  String get medicinesSwitchTo;
-
-  /// No description provided for @medicinesSwitchBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Go back to what is prescribed'**
-  String get medicinesSwitchBack;
 
   /// No description provided for @medicinesSwitchedBack.
   ///
@@ -3305,12 +3203,6 @@ abstract class AppWords {
   /// **'Alert at'**
   String get medicinesAlertAt;
 
-  /// No description provided for @medicinesMealPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Meal plan'**
-  String get medicinesMealPlan;
-
   /// No description provided for @medicinesYou.
   ///
   /// In en, this message translates to:
@@ -3320,8 +3212,8 @@ abstract class AppWords {
   /// No description provided for @medicinesSayWay.
   ///
   /// In en, this message translates to:
-  /// **'Your health details would go to {who}. Nothing is shared yet'**
-  String medicinesSayWay(String who);
+  /// **'Your health details would go to {who}. {partner}. Nothing is shared yet'**
+  String medicinesSayWay(String who, String partner);
 
   /// No description provided for @medicinesShareWith.
   ///
@@ -3332,7 +3224,7 @@ abstract class AppWords {
   /// No description provided for @medicinesPartner.
   ///
   /// In en, this message translates to:
-  /// **'{linked, select, true{Our free partner app, already linked.} other{Our free partner app.}}'**
+  /// **'{linked, select, true{Free partner app, linked} other{Free partner app}}'**
   String medicinesPartner(String linked);
 
   /// No description provided for @medicinesConditions.
@@ -3346,12 +3238,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n, plural, =0{No medicines} =1{1 medicine} other{{n} medicines}}'**
   String medicinesMedicines(int n);
-
-  /// No description provided for @medicinesSeeNames.
-  ///
-  /// In en, this message translates to:
-  /// **'See the names'**
-  String get medicinesSeeNames;
 
   /// No description provided for @medicinesOnlyNames.
   ///
@@ -3392,7 +3278,7 @@ abstract class AppWords {
   /// No description provided for @medicinesTickFirst.
   ///
   /// In en, this message translates to:
-  /// **'Tick the box first'**
+  /// **'Tick this box first'**
   String get medicinesTickFirst;
 
   /// No description provided for @medicinesSharing.
@@ -7250,13 +7136,13 @@ abstract class AppWords {
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:
-  /// **'{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}'**
+  /// **'{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{mL} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}'**
   String medicineUnit(String unit, num n);
 
   /// No description provided for @medicineForm.
   ///
   /// In en, this message translates to:
-  /// **'{form, select, tablet{Tablet} capsule{Capsule} syrup{Syrup} suspension{Suspension} lozenge{Lozenge} sublingual{Tablet under the tongue} nasalSpray{Nasal spray} eyeDrops{Eye drops} earDrops{Ear drops} suppository{Suppository} cream{Cream} ointment{Ointment} gel{Gel} patch{Patch} inhaler{Inhaler} nebulizer{Nebuliser} injection{Injection} ivDrip{Drip} other{{form}}}'**
+  /// **'{form, select, tablet{Tablet} capsule{Capsule} syrup{Syrup} suspension{Suspension} lozenge{Lozenge} sublingual{Under the tongue} nasalSpray{Nasal spray} eyeDrops{Eye drops} earDrops{Ear drops} suppository{Suppository} cream{Cream} ointment{Ointment} gel{Gel} patch{Patch} inhaler{Inhaler} nebulizer{Nebuliser} injection{Injection} ivDrip{Drip} other{{form}}}'**
   String medicineForm(String form);
 
   /// No description provided for @medicineRoute.
@@ -7319,6 +7205,12 @@ abstract class AppWords {
   /// **'Due'**
   String get doseDue;
 
+  /// No description provided for @doseOften.
+  ///
+  /// In en, this message translates to:
+  /// **'How often'**
+  String get doseOften;
+
   /// No description provided for @doseTook.
   ///
   /// In en, this message translates to:
@@ -7340,8 +7232,20 @@ abstract class AppWords {
   /// No description provided for @doseAlready.
   ///
   /// In en, this message translates to:
-  /// **'You took this at {time} today.'**
-  String doseAlready(String time);
+  /// **'{day, select, today{You took this at {time} today.} other{You took this at {time} yesterday.}}'**
+  String doseAlready(String day, String time);
+
+  /// No description provided for @doseNever.
+  ///
+  /// In en, this message translates to:
+  /// **'I did not take it'**
+  String get doseNever;
+
+  /// No description provided for @doseRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'That dose is removed'**
+  String get doseRemoved;
 
   /// No description provided for @doseStop.
   ///
@@ -7829,6 +7733,12 @@ abstract class AppWords {
   /// **'From {from} to {to}'**
   String switchFromTo(String from, String to);
 
+  /// No description provided for @switchKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, biosimilar{Biosimilar} other{Generic}}'**
+  String switchKind(String kind);
+
   /// No description provided for @switchNeeds.
   ///
   /// In en, this message translates to:
@@ -7840,6 +7750,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{count, plural, =1{The {what} is different.} other{The {what} are different.}} Your prescriber has to approve this change.'**
   String switchDiffers(int count, String what);
+
+  /// No description provided for @switchUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known: {what}. Your prescriber has to approve this change.'**
+  String switchUnknown(String what);
 
   /// No description provided for @switchNoRecord.
   ///
@@ -7924,6 +7840,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Switch to this'**
   String get switchDo;
+
+  /// No description provided for @switchBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to what is prescribed'**
+  String get switchBack;
 
   /// No description provided for @notMeasured.
   ///

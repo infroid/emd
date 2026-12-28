@@ -21,6 +21,31 @@ class TakenDoses extends Notifier<List<TakenDose>> {
   List<TakenDose> build() => usesSamples ? sampleTaken(ref.watch(clockProvider).now()) : const [];
 
   void _add(TakenDose dose) => state = [...state, dose]..sort((a, b) => a.at.compareTo(b.at));
+  void _remove(TakenDose dose) => state = [
+    for (final d in state)
+      if (!identical(d, dose)) d,
+  ];
+
+  /// After the times of a medicine changed today: [became] says which dose of the day is which one now, counted from 1. What was logged
+  /// for a dose that is gone stays, as an extra one.
+  void follow(String medicineId, Map<int, int> became, Day today) {
+    final day = '$medicineId@${today.iso}#';
+    state = [
+      for (final d in state)
+        if (d.planned?.startsWith(day) ?? false)
+          TakenDose(
+            medicineId: medicineId,
+            at: d.at,
+            used: d.used,
+            planned: switch (became[int.parse(d.planned!.substring(day.length))]) {
+              final nth? => '$day$nth',
+              null => null,
+            },
+          )
+        else
+          d,
+    ];
+  }
 
   /// When a medicine is deleted, its doses go too.
   void forget(String medicineId) => state = [
@@ -61,6 +86,10 @@ class DoseLog {
   DoseLog(this._ref);
   final Ref _ref;
 
+  /// The dose that was logged last on this phone, whatever time the person gave it.
+  TakenDose? get newest => _newest;
+  TakenDose? _newest;
+
   /// Logs one dose and takes it off the count. Works without a connection. [planned] is the dose of the plan it was for. Left out, the
   /// rule in `emd_core` finds it. Answers how many are left.
   num log(Medicine medicine, DateTime at, {PlannedDose? planned}) {
@@ -71,20 +100,30 @@ class DoseLog {
       taken: _ref.read(takenDosesProvider),
     );
     final slot = planned ?? doseFor(medicine.id, at, day);
-    _ref.read(takenDosesProvider.notifier)._add(TakenDose(medicineId: medicine.id, at: at, planned: slot?.id));
-    final stocks = _ref.read(stockProvider.notifier), left = stocks.of(medicine.id).after(packUnitsPerDose(medicine));
+    final stocks = _ref.read(stockProvider.notifier), had = stocks.of(medicine.id);
+    final left = had.after(packUnitsPerDose(medicine));
+    final dose = _newest = TakenDose(medicineId: medicine.id, at: at, planned: slot?.id, used: had.left - left.left);
+    _ref.read(takenDosesProvider.notifier)._add(dose);
     stocks._put(medicine.id, left);
     return left.left;
   }
 
-  /// The last time today that this medicine was logged. Null: not yet.
-  DateTime? lastToday(String medicineId) {
-    final today = _ref.read(clockProvider).now().indiaDay;
+  /// It was logged by mistake: the dose is gone, and what it took is back in the count.
+  void takeBack(TakenDose dose) {
+    if (!_ref.read(takenDosesProvider).contains(dose)) return;
+    _ref.read(takenDosesProvider.notifier)._remove(dose);
+    final stocks = _ref.read(stockProvider.notifier);
+    stocks.setLeft(dose.medicineId, stocks.of(dose.medicineId).left + dose.used);
+  }
+
+  /// The last dose of this medicine today, or last night when it is just past midnight. Null: none.
+  TakenDose? lately(String medicineId) {
+    final now = _ref.read(clockProvider).now();
     return _ref
         .read(takenDosesProvider)
-        .where((t) => t.medicineId == medicineId && t.at.indiaDay == today)
-        .lastOrNull
-        ?.at;
+        .where((t) => t.medicineId == medicineId)
+        .where((t) => t.at.indiaDay == now.indiaDay || now.difference(t.at) <= lastNight)
+        .lastOrNull;
   }
 }
 

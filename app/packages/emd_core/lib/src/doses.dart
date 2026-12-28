@@ -22,12 +22,25 @@ class PlannedDose {
 
 /// One dose the person says they took.
 class TakenDose {
-  const TakenDose({required this.medicineId, required this.at, this.planned});
+  const TakenDose({required this.medicineId, required this.at, this.planned, this.used = 1});
   final String medicineId;
   final DateTime at;
 
+  /// How much it took from the count at home, so that it can be given back. 0 when nothing was left to count down.
+  final num used;
+
   /// The [PlannedDose.id] it was for. Null: an extra one.
   final String? planned;
+}
+
+/// How long ago a dose of last night still matters after midnight. For a clinician to confirm.
+const lastNight = Duration(hours: 6);
+
+/// The moment a person means with a time of day when they log a dose: today, or yesterday evening when it is just past midnight. Any other
+/// time that has not come yet stays ahead, and nothing can be logged for it.
+DateTime takenAt(int minuteOfDay, DateTime now) {
+  final today = now.indiaDay.at(minuteOfDay), before = now.indiaDay.add(-1).at(minuteOfDay);
+  return today.isAfter(now) && now.difference(before) <= lastNight ? before : today;
 }
 
 enum DoseState { taken, overdue, later }

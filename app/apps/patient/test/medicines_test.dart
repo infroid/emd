@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
+import 'package:emd_patient/features/medicines/medicines_controller.dart' show medicineActions;
 import 'package:emd_test/emd_test.dart';
 import 'package:flutter/widgets.dart';
 
@@ -53,6 +54,48 @@ void main() {
     await phone.press('I took it');
     expect(phone.leftOf('med1'), 17);
     expect(find.text('Dose saved, 17 tablets left'), findsOneWidget);
+  });
+
+  testWidgets('a double tap logs one dose, and a wrong one is taken back', (tester) async {
+    final phone = await _open(tester, '/medicines/med1');
+    int doses() => phone.memory.read(takenDosesProvider).length;
+    final before = doses();
+    await phone.press('Log a dose');
+    final took = tester.getCenter(find.text('I took it'));
+    await tester.tapAt(took);
+    await tester.tapAt(took);
+    await phone.wait();
+    expect((doses(), phone.leftOf('med1'), phone.page), (before + 1, 17, 'rxDetail'));
+    await phone.press('Undo');
+    expect((doses(), phone.leftOf('med1')), (before, 18));
+
+    await phone.press('Log a dose');
+    expect(find.text('You took this at 8:06 AM today.'), findsOneWidget);
+    await phone.press('I did not take it');
+    expect((doses(), phone.leftOf('med1')), (before - 1, 19));
+    expect(find.textContaining('You took this'), findsNothing);
+  });
+
+  testWidgets('new times keep what the person set for the dose that stays', (tester) async {
+    final phone = await _open(tester, '/medicines');
+    final was = (await phone.named('Metformin'))!, night = phone.remindersOf('med1').last;
+    phone.memory.read(remindersProvider.notifier).set(night.copyWith(at: 20 * 60 + 15, days: {1, 3}));
+    final now = Medicine.fromJson({
+      ...was.toJson(),
+      'schedule': {
+        'kind': 'times_of_day',
+        'times': [
+          {'partOfDay': 'night', 'at': '20:00'},
+        ],
+      },
+    });
+    unawaited(phone.memory.read(medicineActions).remindOf(now, was: was));
+    await phone.wait();
+    final left = phone.remindersOf('med1').single;
+    expect(left.at, 20 * 60 + 15);
+    expect(left.days, {1, 3});
+    final today = phone.memory.read(takenDosesProvider).where((d) => d.at.indiaDay == phone.clock.now().indiaDay);
+    expect(today.firstWhere((d) => d.medicineId == 'med1').planned, isNull, reason: 'tonight was not taken');
   });
 
   testWidgets('without an amount no dose can be logged, and the page says so', (tester) async {
@@ -190,7 +233,8 @@ void main() {
     tester,
   ) async {
     final phone = await _open(tester, '/medicines/diet-sheet');
-    await tester.tap(find.text('Tick the box first'), warnIfMissed: false);
+    await phone.press('Share and open');
+    expect(find.text('Tick this box first'), findsOneWidget);
     await phone.reach(RegExp('^Share these'));
     phone.server.switches.offline = true;
     await phone.press('Share and open');
@@ -203,7 +247,9 @@ void main() {
     await phone.wait();
     await phone.press('Share and open');
     expect(find.text('Your details have changed. Check them again'), findsOneWidget);
-    expect(find.text('Tick the box first'), findsOneWidget);
+    expect(phone.tools.done, isEmpty);
+    await phone.press('Share and open');
+    expect(find.text('Tick this box first'), findsOneWidget, reason: 'the yes was for the other list');
     expect(phone.tools.done, isEmpty);
 
     await phone.wait(const Duration(seconds: 8));

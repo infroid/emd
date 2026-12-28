@@ -35,12 +35,12 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | From one side to the other | `EmdWay` | `Way` |
 | Where an order or a claim stands | `EmdPath`; with more words `EmdTimeline`; steps of a task `EmdSteps` | `Path`, `Line`, `Steps` |
 | When a medicine is due | `EmdDoseDay`, `.small` | `DoseDay` |
-| A list | `EmdSection`, `EmdSlab`, `EmdRow` with `obj`, `lead: EmdAvatar`, `lead: EmdLeaf` (`.icon` without a date) or `icon`, `fact` for what to choose by | `SectionLabel`, `Slab`, `MRow` |
+| A list | `EmdSection`, `EmdSlab`, `EmdRow` with `obj`, `lead: EmdAvatar`, `lead: EmdLeaf` (`.icon` without a date) or `icon`, `fact` for what to choose by, `valueSub` for one word under the number, `opens: true` where the slab is the button | `SectionLabel`, `Slab`, `MRow` |
 | Facts | `EmdFactLines` (name and value), `EmdFacts` (2 to 4 numbers) | `KV`, `Facts` |
 | Faces | `EmdAvatar`, `EmdFaces` | `Avatar`, `Faces` |
 | Press | `EmdButton`, `.secondary`, `.quiet`, `.danger`; side by side `EmdButtons`; round `EmdKey`; `WordLink` | `MButton`, `.btns`, `MIconBtn` |
 | Choose | `EmdSeg` 2 to 4, `EmdPills` more, `EmdRow(picked:)`, `EmdDays`, `EmdTimes` (with `partOf` behind sun and moon), `EmdStepper`, `EmdSwitch`, `EmdSlider`, `EmdCheck` for consent | `MSeg`, `Pills`, `Days`, `Times`, `Stepper`, `MSwitch`, `MCheck` |
-| Type | `EmdField`, `EmdSearch`, `EmdOtp`; a list or a time instead of a keyboard: `EmdPicker` with `context.askOne/askTime/askDay` | `MField`, `MSearch`, `OtpFields` |
+| Type | `EmdField`, `EmdSearch`, `EmdOtp`; a list or a time instead of a keyboard: `EmdPicker` with `context.askOne` (`obj` for pictures), `askTime`, `askDay` | `MField`, `MSearch`, `OtpFields` |
 | Show a value | `EmdRange`, `EmdTrack`, `EmdTrend`, `EmdSpark`, `EmdBars`, `EmdBeads`, `EmdLab` | `Range`, `Track`, `Trend`, `Spark`, `Bars`, `Beads` |
 | Say | `EmdNote` (a sentence, never a box), `EmdPoints`, `EmdStatus`, `EmdStateLine`, `context.toast` | `MBanner`, `Points`, `MStatus`, `StateLine`, `MToast` |
 | Fold away | `EmdMore`, `showEmdMenu`, `EmdSheet` with `context.sheet` | `MDisclosure`, `MMenu`, `BottomSheet` |
