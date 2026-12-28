@@ -37,10 +37,10 @@ extension MeasureWords on BuildContext {
     _ => (valueOf(m, r), unitOf(m)),
   };
 
-  /// "9 days ago", "15 months ago".
+  /// "9 days ago", "15 months ago". From 62 days on it is two months in every calendar.
   String agoOf(DateTime at) {
     final now = say.now.indiaDay, then = at.indiaDay, days = now.since(then);
-    if (days < 60) return words.daysOld(days < 1 ? 1 : days);
+    if (days < 62) return words.daysOld(days < 1 ? 1 : days);
     return words.monthsOld((now.year - then.year) * 12 + now.month - then.month - (now.day < then.day ? 1 : 0));
   }
 

@@ -751,6 +751,196 @@ class AppWordsEn extends AppWords {
   String get trackYearly => 'Once a year';
 
   @override
+  String trackBookThe(String name) {
+    return 'Book the $name';
+  }
+
+  @override
+  String get trackNoSteps => 'Nothing to do';
+
+  @override
+  String get trackAllDone => 'All done';
+
+  @override
+  String get trackLeftWord => 'left';
+
+  @override
+  String trackLate(int n) {
+    return '$n late';
+  }
+
+  @override
+  String trackDone(String day) {
+    return 'Done $day';
+  }
+
+  @override
+  String trackDaysLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days late', one: '1 day late');
+    return '$_temp0';
+  }
+
+  @override
+  String trackBy(String day) {
+    return 'by $day';
+  }
+
+  @override
+  String trackChange(String choice) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'walk': 'Walk after dinner',
+      'bed': 'In bed by 11',
+      'other': 'Busy week',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackNothingSet => 'Nothing added this time';
+
+  @override
+  String get trackChangeSet => 'Added to your to-do list';
+
+  @override
+  String get trackSetIt => 'Set it';
+
+  @override
+  String get trackOneChange => 'One change for next week';
+
+  @override
+  String get trackBetter => 'Better';
+
+  @override
+  String get trackSlipped => 'Slipped';
+
+  @override
+  String get trackDoneToday => 'Done today';
+
+  @override
+  String get trackDoses => 'Doses';
+
+  @override
+  String get trackAtHome => 'Measured at home, not checked';
+
+  @override
+  String get trackTalk => 'Talk about';
+
+  @override
+  String trackWas(String value) {
+    return 'was $value';
+  }
+
+  @override
+  String trackLastOn(String day) {
+    return 'Last $day';
+  }
+
+  @override
+  String get trackChoose => 'What to show';
+
+  @override
+  String get trackChooseIt => 'Choose';
+
+  @override
+  String get trackChosen => 'Done';
+
+  @override
+  String get trackShareTitle => 'Share this page';
+
+  @override
+  String get trackShareIt => 'Share';
+
+  @override
+  String trackShareWith(String name) {
+    return 'Share with $name';
+  }
+
+  @override
+  String get trackCannotShareWith => 'You cannot share with this doctor';
+
+  @override
+  String get trackPageEmpty => 'Nothing to show yet';
+
+  @override
+  String get trackWith => 'Doctor';
+
+  @override
+  String get trackNoDoctor => 'No doctor yet';
+
+  @override
+  String get trackHowLong => 'For how long';
+
+  @override
+  String trackDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '24 hours');
+    return '$_temp0';
+  }
+
+  @override
+  String get trackAs => 'As';
+
+  @override
+  String get trackLink => 'Link';
+
+  @override
+  String get trackPdf => 'PDF';
+
+  @override
+  String trackEnds(String when) {
+    return 'Ends $when';
+  }
+
+  @override
+  String get trackAlsoShows => 'Also shows your name, age, sex and allergies';
+
+  @override
+  String get trackPdfStays => 'A saved PDF cannot be taken back';
+
+  @override
+  String get trackSharedNow => 'Shared now';
+
+  @override
+  String trackUntil(String when) {
+    return 'Until $when';
+  }
+
+  @override
+  String get trackSendLink => 'Send the link';
+
+  @override
+  String get trackSendPdf => 'Send the PDF';
+
+  @override
+  String get trackStop => 'Stop sharing';
+
+  @override
+  String get trackMe => 'Me';
+
+  @override
+  String trackCanOpen(String name) {
+    return '$name can open this page';
+  }
+
+  @override
+  String get trackWhoHasLink => 'Anyone with the link can read it';
+
+  @override
+  String trackStopAsk(String name) {
+    return 'Stop sharing with $name?';
+  }
+
+  @override
+  String get trackStopped => 'Sharing stopped';
+
+  @override
+  String get trackOnlyThis => 'This page only';
+
+  @override
+  String trackAim(String aim) {
+    return 'target $aim';
+  }
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'tablets', one: 'tablet');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'capsules', one: 'capsule');

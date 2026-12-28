@@ -739,6 +739,195 @@ class AppWordsHi extends AppWords {
   String get trackYearly => 'साल में एक बार';
 
   @override
+  String trackBookThe(String name) {
+    return '$name बुक करें';
+  }
+
+  @override
+  String get trackNoSteps => 'कुछ करना बाकी नहीं';
+
+  @override
+  String get trackAllDone => 'सब पूरा';
+
+  @override
+  String get trackLeftWord => 'बाकी';
+
+  @override
+  String trackLate(int n) {
+    return '$n देर से';
+  }
+
+  @override
+  String trackDone(String day) {
+    return '$day पूरा';
+  }
+
+  @override
+  String trackDaysLate(int n) {
+    return '$n दिन की देरी';
+  }
+
+  @override
+  String trackBy(String day) {
+    return '$day तक';
+  }
+
+  @override
+  String trackChange(String choice) {
+    String _temp0 = intl.Intl.selectLogic(choice, {
+      'walk': 'रात के खाने के बाद टहलें',
+      'bed': '11 बजे तक सोएँ',
+      'other': 'व्यस्त हफ़्ता',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackNothingSet => 'इस बार कुछ नहीं जोड़ा';
+
+  @override
+  String get trackChangeSet => 'आपकी सूची में जोड़ा गया';
+
+  @override
+  String get trackSetIt => 'तय करें';
+
+  @override
+  String get trackOneChange => 'अगले हफ़्ते एक बदलाव';
+
+  @override
+  String get trackBetter => 'बेहतर';
+
+  @override
+  String get trackSlipped => 'पीछे रहा';
+
+  @override
+  String get trackDoneToday => 'आज पूरा हुआ';
+
+  @override
+  String get trackDoses => 'खुराकें';
+
+  @override
+  String get trackAtHome => 'घर पर मापा, जाँचा नहीं गया';
+
+  @override
+  String get trackTalk => 'इस पर बात करें';
+
+  @override
+  String trackWas(String value) {
+    return 'पहले $value';
+  }
+
+  @override
+  String trackLastOn(String day) {
+    return 'पिछली बार $day';
+  }
+
+  @override
+  String get trackChoose => 'क्या दिखाना है';
+
+  @override
+  String get trackChooseIt => 'चुनें';
+
+  @override
+  String get trackChosen => 'हो गया';
+
+  @override
+  String get trackShareTitle => 'यह पन्ना शेयर करें';
+
+  @override
+  String get trackShareIt => 'शेयर करें';
+
+  @override
+  String trackShareWith(String name) {
+    return '$name के साथ शेयर करें';
+  }
+
+  @override
+  String get trackCannotShareWith => 'इस डॉक्टर के साथ शेयर नहीं कर सकते';
+
+  @override
+  String get trackPageEmpty => 'अभी दिखाने को कुछ नहीं';
+
+  @override
+  String get trackWith => 'डॉक्टर';
+
+  @override
+  String get trackNoDoctor => 'अभी कोई डॉक्टर नहीं';
+
+  @override
+  String get trackHowLong => 'कितने समय के लिए';
+
+  @override
+  String trackDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दिन', one: '24 घंटे');
+    return '$_temp0';
+  }
+
+  @override
+  String get trackAs => 'किस रूप में';
+
+  @override
+  String get trackLink => 'लिंक';
+
+  @override
+  String get trackPdf => 'PDF';
+
+  @override
+  String trackEnds(String when) {
+    return '$when को बंद होगा';
+  }
+
+  @override
+  String get trackAlsoShows => 'आपका नाम, उम्र, लिंग और एलर्जी भी दिखेगी';
+
+  @override
+  String get trackPdfStays => 'सेव किया PDF वापस नहीं लिया जा सकता';
+
+  @override
+  String get trackSharedNow => 'अभी शेयर है';
+
+  @override
+  String trackUntil(String when) {
+    return '$when तक';
+  }
+
+  @override
+  String get trackSendLink => 'लिंक भेजें';
+
+  @override
+  String get trackSendPdf => 'PDF भेजें';
+
+  @override
+  String get trackStop => 'शेयर करना बंद करें';
+
+  @override
+  String get trackMe => 'मैं';
+
+  @override
+  String trackCanOpen(String name) {
+    return '$name यह पन्ना खोल सकते हैं';
+  }
+
+  @override
+  String get trackWhoHasLink => 'जिसके पास लिंक है वह पढ़ सकता है';
+
+  @override
+  String trackStopAsk(String name) {
+    return '$name के साथ शेयर करना बंद करें?';
+  }
+
+  @override
+  String get trackStopped => 'शेयर करना बंद हुआ';
+
+  @override
+  String get trackOnlyThis => 'सिर्फ़ यह पन्ना';
+
+  @override
+  String trackAim(String aim) {
+    return 'लक्ष्य $aim';
+  }
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'गोलियाँ', one: 'गोली');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'बूँदें', one: 'बूँद');

@@ -1217,6 +1217,312 @@ abstract class AppWords {
   /// **'Once a year'**
   String get trackYearly;
 
+  /// No description provided for @trackBookThe.
+  ///
+  /// In en, this message translates to:
+  /// **'Book the {name}'**
+  String trackBookThe(String name);
+
+  /// No description provided for @trackNoSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do'**
+  String get trackNoSteps;
+
+  /// No description provided for @trackAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get trackAllDone;
+
+  /// No description provided for @trackLeftWord.
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get trackLeftWord;
+
+  /// No description provided for @trackLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} late'**
+  String trackLate(int n);
+
+  /// No description provided for @trackDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done {day}'**
+  String trackDone(String day);
+
+  /// No description provided for @trackDaysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day late} other{{n} days late}}'**
+  String trackDaysLate(int n);
+
+  /// No description provided for @trackBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by {day}'**
+  String trackBy(String day);
+
+  /// No description provided for @trackChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{choice, select, walk{Walk after dinner} bed{In bed by 11} other{Busy week}}'**
+  String trackChange(String choice);
+
+  /// No description provided for @trackNothingSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing added this time'**
+  String get trackNothingSet;
+
+  /// No description provided for @trackChangeSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your to-do list'**
+  String get trackChangeSet;
+
+  /// No description provided for @trackSetIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Set it'**
+  String get trackSetIt;
+
+  /// No description provided for @trackOneChange.
+  ///
+  /// In en, this message translates to:
+  /// **'One change for next week'**
+  String get trackOneChange;
+
+  /// No description provided for @trackBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Better'**
+  String get trackBetter;
+
+  /// No description provided for @trackSlipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Slipped'**
+  String get trackSlipped;
+
+  /// No description provided for @trackDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get trackDoneToday;
+
+  /// No description provided for @trackDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses'**
+  String get trackDoses;
+
+  /// No description provided for @trackAtHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured at home, not checked'**
+  String get trackAtHome;
+
+  /// No description provided for @trackTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about'**
+  String get trackTalk;
+
+  /// No description provided for @trackWas.
+  ///
+  /// In en, this message translates to:
+  /// **'was {value}'**
+  String trackWas(String value);
+
+  /// No description provided for @trackLastOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {day}'**
+  String trackLastOn(String day);
+
+  /// No description provided for @trackChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'What to show'**
+  String get trackChoose;
+
+  /// No description provided for @trackChooseIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get trackChooseIt;
+
+  /// No description provided for @trackChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get trackChosen;
+
+  /// No description provided for @trackShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this page'**
+  String get trackShareTitle;
+
+  /// No description provided for @trackShareIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get trackShareIt;
+
+  /// No description provided for @trackShareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with {name}'**
+  String trackShareWith(String name);
+
+  /// No description provided for @trackCannotShareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot share with this doctor'**
+  String get trackCannotShareWith;
+
+  /// No description provided for @trackPageEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show yet'**
+  String get trackPageEmpty;
+
+  /// No description provided for @trackWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get trackWith;
+
+  /// No description provided for @trackNoDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctor yet'**
+  String get trackNoDoctor;
+
+  /// No description provided for @trackHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'For how long'**
+  String get trackHowLong;
+
+  /// No description provided for @trackDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{24 hours} other{{n} days}}'**
+  String trackDays(int n);
+
+  /// No description provided for @trackAs.
+  ///
+  /// In en, this message translates to:
+  /// **'As'**
+  String get trackAs;
+
+  /// No description provided for @trackLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get trackLink;
+
+  /// No description provided for @trackPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get trackPdf;
+
+  /// No description provided for @trackEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {when}'**
+  String trackEnds(String when);
+
+  /// No description provided for @trackAlsoShows.
+  ///
+  /// In en, this message translates to:
+  /// **'Also shows your name, age, sex and allergies'**
+  String get trackAlsoShows;
+
+  /// No description provided for @trackPdfStays.
+  ///
+  /// In en, this message translates to:
+  /// **'A saved PDF cannot be taken back'**
+  String get trackPdfStays;
+
+  /// No description provided for @trackSharedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared now'**
+  String get trackSharedNow;
+
+  /// No description provided for @trackUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {when}'**
+  String trackUntil(String when);
+
+  /// No description provided for @trackSendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the link'**
+  String get trackSendLink;
+
+  /// No description provided for @trackSendPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the PDF'**
+  String get trackSendPdf;
+
+  /// No description provided for @trackStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get trackStop;
+
+  /// No description provided for @trackMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get trackMe;
+
+  /// No description provided for @trackCanOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can open this page'**
+  String trackCanOpen(String name);
+
+  /// No description provided for @trackWhoHasLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with the link can read it'**
+  String get trackWhoHasLink;
+
+  /// No description provided for @trackStopAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing with {name}?'**
+  String trackStopAsk(String name);
+
+  /// No description provided for @trackStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing stopped'**
+  String get trackStopped;
+
+  /// No description provided for @trackOnlyThis.
+  ///
+  /// In en, this message translates to:
+  /// **'This page only'**
+  String get trackOnlyThis;
+
+  /// No description provided for @trackAim.
+  ///
+  /// In en, this message translates to:
+  /// **'target {aim}'**
+  String trackAim(String aim);
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:

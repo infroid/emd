@@ -323,5 +323,161 @@
       }
     }
   },
-  "trackYearly": "Once a year"
+  "trackYearly": "Once a year",
+  "trackBookThe": "Book the {name}",
+  "@trackBookThe": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackNoSteps": "Nothing to do",
+  "trackAllDone": "All done",
+  "trackLeftWord": "left",
+  "trackLate": "{n} late",
+  "@trackLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackDone": "Done {day}",
+  "@trackDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trackDaysLate": "{n, plural, =1{1 day late} other{{n} days late}}",
+  "@trackDaysLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackBy": "by {day}",
+  "@trackBy": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trackChange": "{choice, select, walk{Walk after dinner} bed{In bed by 11} other{Busy week}}",
+  "@trackChange": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
+  "trackNothingSet": "Nothing added this time",
+  "trackChangeSet": "Added to your to-do list",
+  "trackSetIt": "Set it",
+  "trackOneChange": "One change for next week",
+  "trackBetter": "Better",
+  "trackSlipped": "Slipped",
+  "trackDoneToday": "Done today",
+  "trackDoses": "Doses",
+  "trackAtHome": "Measured at home, not checked",
+  "trackTalk": "Talk about",
+  "trackWas": "was {value}",
+  "@trackWas": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "trackLastOn": "Last {day}",
+  "@trackLastOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trackChoose": "What to show",
+  "trackChooseIt": "Choose",
+  "trackChosen": "Done",
+  "trackShareTitle": "Share this page",
+  "trackShareIt": "Share",
+  "trackShareWith": "Share with {name}",
+  "@trackShareWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackCannotShareWith": "You cannot share with this doctor",
+  "trackPageEmpty": "Nothing to show yet",
+  "trackWith": "Doctor",
+  "trackNoDoctor": "No doctor yet",
+  "trackHowLong": "For how long",
+  "trackDays": "{n, plural, =1{24 hours} other{{n} days}}",
+  "@trackDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackAs": "As",
+  "trackLink": "Link",
+  "trackPdf": "PDF",
+  "trackEnds": "Ends {when}",
+  "@trackEnds": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "trackAlsoShows": "Also shows your name, age, sex and allergies",
+  "trackPdfStays": "A saved PDF cannot be taken back",
+  "trackSharedNow": "Shared now",
+  "trackUntil": "Until {when}",
+  "@trackUntil": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "trackSendLink": "Send the link",
+  "trackSendPdf": "Send the PDF",
+  "trackStop": "Stop sharing",
+  "trackMe": "Me",
+  "trackCanOpen": "{name} can open this page",
+  "@trackCanOpen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackWhoHasLink": "Anyone with the link can read it",
+  "trackStopAsk": "Stop sharing with {name}?",
+  "@trackStopAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackStopped": "Sharing stopped",
+  "trackOnlyThis": "This page only",
+  "trackAim": "target {aim}",
+  "@trackAim": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  }
 }
