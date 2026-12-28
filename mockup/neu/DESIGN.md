@@ -65,6 +65,10 @@ where it was.
 - Under 360 px wide the sides are 16 instead of 24. Under 780 px high the hero shrinks, and once more under 700, so the
   words under it stay in view, above all in an SOS: from 640 px high it always shows who was told.
   `--safe` keeps the bars clear of the home line of the phone.
+- Large text: the sizes are in rem and follow what a person has set. At 130 % rings go from three to two side by side, times
+  to two in a row, and a choice breaks into two lines. Never fix a width around words.
+- Hindi: `hi: true` in `main.jsx` names the screens that speak it. They carry `lang="hi"`, which sets the letters less tight, and
+  their Back, Close and steps speak Hindi too (`Tongue` in `ui.jsx`).
 - More contrast: grey words turn to ink and every raised part gets an edge. Forced colours: every button has a border.
 - Less motion: pages and sheets fade.
 
