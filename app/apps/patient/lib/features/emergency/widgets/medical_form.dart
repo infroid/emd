@@ -84,6 +84,7 @@ class _MedicalFormState extends ConsumerState<MedicalForm> {
         children: [
           BloodDial(_draft.blood),
           const Gap(),
+          // What this promises about the people who answer is for a lawyer to confirm.
           Words(w.emergencyRely, tone: Tone.warn, center: true),
           const Gap(),
           EmdPills(

@@ -102,7 +102,7 @@ class _ContactFormState extends ConsumerState<ContactForm> {
         EmdSection(w.emergencyTheyAre),
         _relations(context),
         _first(w, others),
-        EmdSection(w.emergencyTheyGet),
+        EmdSection(w.emergencyTheyGet), // for a lawyer to confirm, together with the wording of the message
         EmdSigns([
           SignItem(w.emergencyGetPlace, obj: Obj.pin),
           SignItem(w.emergencyGetSms, obj: Obj.mobile),

@@ -48,6 +48,7 @@ class SosScreen extends ConsumerWidget {
         const Gap.slab(),
         const _Keys(),
         const Gap(),
+        // 108 and 102 are not the same in every state. For a lawyer to confirm.
         Words.small(w.emergencyNumbers, center: true),
         if (usesMock) Words.small(w.emergencyDemo, center: true),
       ],
