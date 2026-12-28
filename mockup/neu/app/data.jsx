@@ -307,7 +307,7 @@ const NOTIFS = [
   { id: 6, obj: 'sunrise', title: 'Morning brief', sub: '', when: '6 h ago', unread: false, go: ['brief', {}] },
   { id: 3, obj: 'calendar', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon', unread: false, go: ['appointments', {}] },
   { id: 4, obj: 'seen', title: 'Dr. Rao viewed your records', sub: 'Cardiology · ABHA consent expires in 7 days', when: '2 days ago', unread: false, go: ['abhaConsent', { tab: 'active' }] },
-  { id: 5, obj: 'upload', title: 'Records backed up', sub: '286 records synced', when: '20 May', unread: false },
+  { id: 5, obj: 'report', title: 'Report saved', sub: 'On this phone', when: '20 May', unread: false },
 ];
 
 // ── ABHA (Ayushman Bharat Health Account) ──────────────────────────────────
@@ -622,7 +622,7 @@ const ACTIVITY = [
   { obj: 'tablet', title: 'Metformin refill requested', sub: '60 tablets · Maple Pharmacy', when: 'Yesterday · 9:30 AM', go: ['orderTrack', { id: 'ord1' }] },
   { obj: 'calendar', title: 'Visit on Tue 16 Jun confirmed', sub: 'Dr. Amita Rao · 3:00 PM', when: 'Mon · 2:22 PM', go: ['apptDetail', { id: 1 }] },
   { obj: 'bell', title: 'SOS test', sub: 'Drill · nobody was told', when: 'Sat · 9:14 PM', go: ['incidentDetail', { id: 'inc2' }] },
-  { obj: 'upload', title: 'Records backed up', sub: '286 records synced', when: '20 May', go: null },
+  { obj: 'report', title: 'Report saved', sub: 'On this phone', when: '20 May', go: null },
   { obj: 'cuff', title: 'BP logged — 124/79', sub: 'Within your target range', when: '19 May · 8:05 AM', go: ['vitalDetail', { metric: 'bp' }] },
   { obj: 'bed', title: 'Discharge summary fetched', sub: 'Orchid Hospital · via ABHA', when: '2 Feb', go: ['abhaRecords', {}] },
 ];

@@ -133,7 +133,7 @@ Nothing a person can do was removed. The words went to one of three places.
 
 **Gone, because something else on the screen already says it**
 
-Helper lines that explain a control ("Tap to correct"), headings that repeat the title, "286 records synced" on Notifications
+Helper lines that explain a control ("Tap to correct"), headings that repeat the title, "On this phone" under "Report saved" on Notifications
 (still in Activity), the total of places that see your record (the rings show them), the fourth medicine under "Next to run
 out" (behind All).
 
