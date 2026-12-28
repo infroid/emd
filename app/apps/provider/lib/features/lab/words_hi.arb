@@ -109,7 +109,7 @@
   "labWhole": "पूरा",
   "labSignMissing": "हस्ताक्षर नहीं",
   "labReport": "स्कैन रिपोर्ट",
-  "labReportSigned": "हस्ताक्षर हुआ, भेजा गया",
+  "labReportSigned": "हस्ताक्षर हुए, भेजा गया",
   "labPart": "{part, select, lungs{फेफड़े} heart{दिल} bones{हड्डियाँ} other{}}",
   "labUsual": "सामान्य",
   "labWhatYouSee": "क्या दिखता है",

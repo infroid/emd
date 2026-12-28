@@ -517,7 +517,7 @@ class AppWordsHi extends AppWords {
   String get chainNone => 'अभी कोई शाखा नहीं';
 
   @override
-  String get chainVisits => 'कल की विज़िट';
+  String get chainVisits => 'कल की मुलाकातें';
 
   @override
   String get chainBranches => 'शाखाएँ';
@@ -529,7 +529,7 @@ class AppWordsHi extends AppWords {
   String get chainBranch => 'शाखा';
 
   @override
-  String get chainVisitsHead => 'विज़िट';
+  String get chainVisitsHead => 'मुलाकातें';
 
   @override
   String get chainBeds => 'बेड';
@@ -550,7 +550,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String chainVisitsOf(Object n) {
-    return '$n विज़िट';
+    return '$n मुलाकातें';
   }
 
   @override
@@ -803,7 +803,7 @@ class AppWordsHi extends AppWords {
   @override
   String consoleState(String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
-      'allowed': 'अब साइन कर सकते हैं',
+      'allowed': 'अब हस्ताक्षर कर सकते हैं',
       'asked': 'फिर से पूछा',
       'called': 'कॉल करना है',
       'open': '',
@@ -833,7 +833,7 @@ class AppWordsHi extends AppWords {
   String get consoleOpensInBrowser => 'ब्राउज़र में खुलेगा';
 
   @override
-  String get consoleAllow => 'साइन की अनुमति';
+  String get consoleAllow => 'हस्ताक्षर की अनुमति';
 
   @override
   String get consoleCall => 'कॉल करें';
@@ -885,7 +885,7 @@ class AppWordsHi extends AppWords {
   String get consoleDoctorsWord => 'डॉक्टर';
 
   @override
-  String get consoleVisits => 'हफ़्ते की विज़िट';
+  String get consoleVisits => 'हफ़्ते की मुलाकातें';
 
   @override
   String get consoleSetUp => 'सेट-अप';
@@ -958,7 +958,7 @@ class AppWordsHi extends AppWords {
   String get consoleShut => 'अभी बंद करें';
 
   @override
-  String get consultVisit => 'विज़िट';
+  String get consultVisit => 'मुलाकात';
 
   @override
   String get consultAskFirst => 'दवा लिखने से पहले पूछें';
@@ -987,7 +987,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get consultAudioDeleted => 'साइन करते ही ऑडियो मिट जाता है।';
+  String get consultAudioDeleted => 'हस्ताक्षर करते ही ऑडियो हट जाता है।';
 
   @override
   String consultAgrees(String name) {
@@ -995,7 +995,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get consultAskFirstAudio => 'पहले पूछें। साइन करते ही ऑडियो मिट जाता है।';
+  String get consultAskFirstAudio => 'पहले पूछें। हस्ताक्षर करते ही ऑडियो हट जाता है।';
 
   @override
   String get consultCannotRecord => 'यह ऐप अभी रिकॉर्ड नहीं कर सकता। पर्चा खुद लिखें।';
@@ -1018,10 +1018,10 @@ class AppWordsHi extends AppWords {
   String get consultNotes => 'नोट';
 
   @override
-  String get consultVitals => 'रीडिंग';
+  String get consultVitals => 'वाइटल';
 
   @override
-  String get consultVitalsAndHistory => 'रीडिंग और पुरानी जानकारी';
+  String get consultVitalsAndHistory => 'वाइटल और पुरानी जानकारी';
 
   @override
   String get consultTests => 'जाँच';
@@ -1038,7 +1038,7 @@ class AppWordsHi extends AppWords {
   String get consultStopAndDraft => 'रोकें और पर्चा बनाएँ';
 
   @override
-  String get consultIsSigned => 'इस विज़िट पर साइन हो चुका है';
+  String get consultIsSigned => 'इस मुलाकात पर हस्ताक्षर हो चुके हैं';
 
   @override
   String get consultSeePrescription => 'पर्चा देखें';
@@ -1056,22 +1056,22 @@ class AppWordsHi extends AppWords {
   String get consultOnlyClinic => 'इसे सिर्फ़ क्लिनिक देखता है';
 
   @override
-  String get consultDeleteRecording => 'रिकॉर्डिंग मिटाएँ';
+  String get consultDeleteRecording => 'रिकॉर्डिंग हटाएँ';
 
   @override
-  String get consultDeleteTitle => 'रिकॉर्डिंग मिटाएँ?';
+  String get consultDeleteTitle => 'रिकॉर्डिंग हटाएँ?';
 
   @override
-  String get consultDeleteAudio => 'ऑडियो और लिखा हुआ मिटेगा';
+  String get consultDeleteAudio => 'ऑडियो और लिखा हुआ हटेगा';
 
   @override
   String get consultDraftStays => 'पर्चा बना रहेगा';
 
   @override
-  String get consultDeleteIt => 'मिटाएँ';
+  String get consultDeleteIt => 'हटाएँ';
 
   @override
-  String get consultDeleted => 'रिकॉर्डिंग मिट गई';
+  String get consultDeleted => 'रिकॉर्डिंग हट गई';
 
   @override
   String get consultNothingRecorded => 'अभी कुछ दर्ज नहीं।';
@@ -1083,7 +1083,7 @@ class AppWordsHi extends AppWords {
   String get consultTakes => 'दवा';
 
   @override
-  String get consultLastVisit => 'पिछली विज़िट';
+  String get consultLastVisit => 'पिछली मुलाकात';
 
   @override
   String consultWhatShared(String name) {
@@ -1148,7 +1148,7 @@ class AppWordsHi extends AppWords {
   String get consultAdd => 'जोड़ें';
 
   @override
-  String get consultReady => 'आपके साइन के लिए तैयार';
+  String get consultReady => 'आपके हस्ताक्षर के लिए तैयार';
 
   @override
   String get consultNothingWritten => 'अभी कुछ लिखा नहीं है';
@@ -1196,7 +1196,7 @@ class AppWordsHi extends AppWords {
   String get consultAskAllergies => 'एलर्जी के बारे में पूछें';
 
   @override
-  String get consultSign => 'साइन करें';
+  String get consultSign => 'हस्ताक्षर करें';
 
   @override
   String consultHit(String medicine, String allergy) {
@@ -1204,7 +1204,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get consultChangeOrRemove => 'साइन से पहले इसे बदलें या हटाएँ।';
+  String get consultChangeOrRemove => 'हस्ताक्षर से पहले इसे बदलें या हटाएँ।';
 
   @override
   String get consultClashesNotChecked => 'दवाओं का आपसी टकराव नहीं जाँचा गया।';
@@ -1239,7 +1239,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get consultFromVisit => 'इस विज़िट में सुना';
+  String get consultFromVisit => 'इस मुलाकात में सुना';
 
   @override
   String get consultYouTyped => 'आपने लिखा';
@@ -1375,21 +1375,21 @@ class AppWordsHi extends AppWords {
   String get consultWhatToDo => 'उन्हें क्या करना है?';
 
   @override
-  String get consultNextVisit => 'अगली विज़िट';
+  String get consultNextVisit => 'अगली मुलाकात';
 
   @override
-  String get consultAddNext => 'अगली विज़िट जोड़ें';
+  String get consultAddNext => 'अगली मुलाकात जोड़ें';
 
   @override
   String consultNextIn(int n) {
-    return 'अगली विज़िट $n दिन में';
+    return 'अगली मुलाकात $n दिन में';
   }
 
   @override
-  String get consultReminderOn => 'याद दिलाना चालू';
+  String get consultReminderOn => 'रिमाइंडर चालू';
 
   @override
-  String get consultReminderOff => 'याद दिलाना बंद';
+  String get consultReminderOff => 'रिमाइंडर बंद';
 
   @override
   String get consultNone => 'नहीं';
@@ -1404,28 +1404,28 @@ class AppWordsHi extends AppWords {
 
   @override
   String consultSignFor(String name) {
-    return '$name के लिए साइन करें?';
+    return '$name के लिए हस्ताक्षर करें?';
   }
 
   @override
   String consultSignAndSend(String name) {
-    return 'साइन करके $name को भेजें';
+    return 'हस्ताक्षर करके $name को भेजें';
   }
 
   @override
   String get consultAllergies => 'एलर्जी';
 
   @override
-  String get consultLookAgain => 'पर्चा बदल गया है। साइन नहीं हुआ। फिर देखें।';
+  String get consultLookAgain => 'पर्चा बदल गया है। हस्ताक्षर नहीं हुए। फिर देखें।';
 
   @override
-  String get consultNotTheDoctor => 'सिर्फ़ इस विज़िट के डॉक्टर साइन कर सकते हैं।';
+  String get consultNotTheDoctor => 'सिर्फ़ इस मुलाकात के डॉक्टर हस्ताक्षर कर सकते हैं।';
 
   @override
-  String get consultNotSigned => 'न साइन हुआ, न भेजा गया';
+  String get consultNotSigned => 'न हस्ताक्षर हुए, न भेजा गया';
 
   @override
-  String get consultSigned => 'साइन हुआ';
+  String get consultSigned => 'हस्ताक्षर हुए';
 
   @override
   String consultCanOpen(String name) {
@@ -1433,7 +1433,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get consultRecordingDeleted => 'रिकॉर्डिंग मिट गई है।';
+  String get consultRecordingDeleted => 'रिकॉर्डिंग हट गई है।';
 
   @override
   String get consultNextPatient => 'अगला मरीज़';
@@ -1450,7 +1450,7 @@ class AppWordsHi extends AppWords {
   String get consultShared => 'साझा पेज';
 
   @override
-  String get consultStartVisit => 'विज़िट शुरू करें';
+  String get consultStartVisit => 'मुलाकात शुरू करें';
 
   @override
   String consultSharedUntil(String time) {
@@ -1480,7 +1480,7 @@ class AppWordsHi extends AppWords {
   String get consultAllMeasures => 'सभी माप';
 
   @override
-  String get consultPressure => 'बीपी';
+  String get consultPressure => 'रक्तचाप';
 
   @override
   String get consultMeasuredAtHome => 'घर पर नापा, जाँचा नहीं गया';
@@ -1495,7 +1495,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String consultReadings(int n) {
-    return '$n रीडिंग';
+    return '$n माप';
   }
 
   @override
@@ -1513,7 +1513,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String consultSayLine(String name, int n, String first, String last) {
-    return '$name, $n रीडिंग, $first से $last';
+    return '$name, $n माप, $first से $last';
   }
 
   @override
@@ -1534,7 +1534,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String consultCode(String name) {
-    return '$name की विज़िट का कोड';
+    return '$name की मुलाकात का कोड';
   }
 
   @override
@@ -1548,7 +1548,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get dayStart => 'विज़िट शुरू करें';
+  String get dayStart => 'मुलाकात शुरू करें';
 
   @override
   String get dayFeeDue => 'फ़ीस बाकी';
@@ -1667,7 +1667,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String dayNewSince(String symptoms) {
-    return 'विज़िट के बाद नया: $symptoms।';
+    return 'मुलाकात के बाद नया: $symptoms।';
   }
 
   @override
@@ -1726,7 +1726,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String dayOpenReadings(String name) {
-    return '$name की रीडिंग खोलें';
+    return '$name की माप खोलें';
   }
 
   @override
@@ -1802,7 +1802,7 @@ class AppWordsHi extends AppWords {
   String get dayRefills => 'दवा दोबारा चाहिए';
 
   @override
-  String get dayRefillsNote => 'पहले खुराक और पिछली विज़िट देखें।';
+  String get dayRefillsNote => 'पहले खुराक और पिछली मुलाकात देखें।';
 
   @override
   String dayRefillOf(String name, String date) {
@@ -1811,7 +1811,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String dayRefillNoVisit(String name) {
-    return '$name, कोई विज़िट दर्ज नहीं';
+    return '$name, कोई मुलाकात दर्ज नहीं';
   }
 
   @override
@@ -1865,7 +1865,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String dayVisitedOn(String date) {
-    return 'विज़िट $date को';
+    return 'मुलाकात $date को';
   }
 
   @override
@@ -1927,7 +1927,7 @@ class AppWordsHi extends AppWords {
   String get deskWalkIn => 'बिना बुकिंग';
 
   @override
-  String get deskPrivate => 'निजी मुलाक़ात';
+  String get deskPrivate => 'निजी मुलाकात';
 
   @override
   String get deskCalledTwice => 'दो बार बुलाया, नहीं आए';
@@ -1968,7 +1968,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String deskMovedUp(Object token) {
-    return '$token अगला है। लॉग में सहेजा गया।';
+    return '$token अगला है। लॉग में सेव हुआ।';
   }
 
   @override
@@ -1998,10 +1998,10 @@ class AppWordsHi extends AppWords {
   String get deskCancelWhat => 'मरीज़ को बताया जाएगा। दी गई फ़ीस वापस होगी।';
 
   @override
-  String get deskCancelVisit => 'मुलाक़ात रद्द करें';
+  String get deskCancelVisit => 'मुलाकात रद्द करें';
 
   @override
-  String get deskCancelled => 'मुलाक़ात रद्द हुई';
+  String get deskCancelled => 'मुलाकात रद्द हुई';
 
   @override
   String deskBookedFor(Object time) {
@@ -2172,13 +2172,13 @@ class AppWordsHi extends AppWords {
   String get deskCopyAsked => 'मालिक को अनुरोध मिल गया';
 
   @override
-  String get deskBookVisit => 'मुलाक़ात बुक करें';
+  String get deskBookVisit => 'मुलाकात बुक करें';
 
   @override
   String get deskSamePhone => 'इसी फ़ोन पर';
 
   @override
-  String get deskVisits => 'मुलाक़ातें';
+  String get deskVisits => 'मुलाकातें';
 
   @override
   String get deskNoRecord => 'डेस्क पर रिकॉर्ड नहीं दिखते।';
@@ -2188,7 +2188,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String deskFeeFor(Object doctor) {
-    return '$doctor से मुलाक़ात';
+    return '$doctor से मुलाकात';
   }
 
   @override
@@ -2310,11 +2310,11 @@ class AppWordsHi extends AppWords {
   String get deskMoveTo => 'यहाँ ले जाएँ';
 
   @override
-  String get deskMoveHere => 'मुलाक़ात बदलें';
+  String get deskMoveHere => 'मुलाकात बदलें';
 
   @override
   String deskMovedTo(Object name, Object time) {
-    return '$name की मुलाक़ात अब $time';
+    return '$name की मुलाकात अब $time';
   }
 
   @override
@@ -2333,7 +2333,7 @@ class AppWordsHi extends AppWords {
   String deskCallWhy(String kind, Object about) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'late': 'डॉक्टर को देर, बुकिंग $about',
-      'tomorrow': 'कल मुलाक़ात, $about',
+      'tomorrow': 'कल मुलाकात, $about',
       'followUp': 'दिन $about का सवाल',
       'missed': 'आज नहीं आए, $about',
       'other': '',
@@ -2346,7 +2346,7 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'late': '“डॉक्टर को 25 मिनट देर है। थोड़ी देर से आएँगे?”',
       'tomorrow': '“क्या आप कल $about पर आ रहे हैं?”',
-      'followUp': '“मुलाक़ात के बाद तबीयत कैसी है?”',
+      'followUp': '“मुलाकात के बाद तबीयत कैसी है?”',
       'missed': '“क्या नया समय देखें?”',
       'other': '',
     });
@@ -2599,7 +2599,7 @@ class AppWordsHi extends AppWords {
   String get entryPin => 'आपका PIN';
 
   @override
-  String get entryPinRule => 'PIN से कभी पर्चे पर हस्ताक्षर नहीं हो सकता।';
+  String get entryPinRule => 'PIN से कभी पर्चे पर हस्ताक्षर नहीं हो सकते।';
 
   @override
   String get entryPinWrong => 'यह PIN सही नहीं है। फिर कोशिश करें।';
@@ -2636,7 +2636,7 @@ class AppWordsHi extends AppWords {
   String get entryNoRecords => 'पर्चे नहीं दिखते';
 
   @override
-  String get entryLogged => 'आप जो करते हैं वह आपके नाम से सहेजा जाता है।';
+  String get entryLogged => 'आप जो करते हैं वह आपके नाम से सेव होता है।';
 
   @override
   String get entryClinics => 'क्लिनिक';
@@ -2983,7 +2983,7 @@ class AppWordsHi extends AppWords {
   String get hospitalBookEngineer => 'इंजीनियर बुलाएँ';
 
   @override
-  String get hospitalWasteDone => 'राउंड सहेजा गया';
+  String get hospitalWasteDone => 'राउंड सेव हुआ';
 
   @override
   String hospitalKilos(Object n) {
@@ -3000,7 +3000,7 @@ class AppWordsHi extends AppWords {
   String get hospitalTakePhoto => 'फ़ोटो लें';
 
   @override
-  String get hospitalSaveRound => 'राउंड सहेजें';
+  String get hospitalSaveRound => 'राउंड सेव करें';
 
   @override
   String hospitalBag(String bag) {
@@ -3413,7 +3413,7 @@ class AppWordsHi extends AppWords {
   String get labReport => 'स्कैन रिपोर्ट';
 
   @override
-  String get labReportSigned => 'हस्ताक्षर हुआ, भेजा गया';
+  String get labReportSigned => 'हस्ताक्षर हुए, भेजा गया';
 
   @override
   String labPart(String part) {
@@ -3465,7 +3465,12 @@ class AppWordsHi extends AppWords {
 
   @override
   String linkPagesDayAfter(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'विज़िट के बाद दिन $n', zero: 'विज़िट का दिन');
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'मुलाकात के बाद दिन $n',
+      zero: 'मुलाकात का दिन',
+    );
     return '$_temp0';
   }
 
@@ -3482,10 +3487,10 @@ class AppWordsHi extends AppWords {
   String get linkPagesMessagesOff => 'इन्होंने मैसेज बंद किए हैं। कॉल करें।';
 
   @override
-  String get linkPagesYourVisit => 'आपकी विज़िट';
+  String get linkPagesYourVisit => 'आपकी मुलाकात';
 
   @override
-  String get linkPagesNoVisit => 'इस लिंक पर कोई विज़िट नहीं है';
+  String get linkPagesNoVisit => 'इस लिंक पर कोई मुलाकात नहीं है';
 
   @override
   String get linkPagesNoVisitNote => 'क्लिनिक से लिंक फिर भेजने को कहें।';
@@ -3497,7 +3502,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesMedicines => 'दवाएँ';
 
   @override
-  String get linkPagesReminders => 'याद दिलाना';
+  String get linkPagesReminders => 'रिमाइंडर';
 
   @override
   String get linkPagesOn => 'चालू';
@@ -3523,7 +3528,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesTapForTime => 'समय बदलने के लिए लाइन दबाएँ';
 
   @override
-  String get linkPagesRemindersGoOn => 'बंद करने तक याद दिलाया जाएगा।';
+  String get linkPagesRemindersGoOn => 'बंद करने तक रिमाइंडर आते रहेंगे।';
 
   @override
   String get linkPagesNoNotifications => 'फ़ोन ने नोटिफ़िकेशन की इजाज़त नहीं दी, इसलिए कुछ चालू नहीं हुआ।';
@@ -3532,7 +3537,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesOpenSettings => 'फ़ोन की सेटिंग खोलें';
 
   @override
-  String get linkPagesNext => 'अगली विज़िट';
+  String get linkPagesNext => 'अगली मुलाकात';
 
   @override
   String get linkPagesBooked => 'बुक है';
@@ -3548,7 +3553,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String linkPagesLog(String measure) {
-    String _temp0 = intl.Intl.selectLogic(measure, {'glucose': 'शुगर लिखें', 'other': 'रीडिंग लिखें'});
+    String _temp0 = intl.Intl.selectLogic(measure, {'glucose': 'शुगर लिखें', 'other': 'माप लिखें'});
     return '$_temp0';
   }
 
@@ -3593,17 +3598,17 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get linkPagesPrescription => 'पर्ची';
+  String get linkPagesPrescription => 'पर्चा';
 
   @override
-  String get linkPagesDownload => 'पर्ची डाउनलोड करें';
+  String get linkPagesDownload => 'पर्चा डाउनलोड करें';
 
   @override
-  String get linkPagesValue => 'रीडिंग';
+  String get linkPagesValue => 'माप';
 
   @override
   String linkPagesValueIn(String unit) {
-    return 'रीडिंग, $unit में';
+    return 'माप, $unit में';
   }
 
   @override
@@ -3640,7 +3645,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String linkPagesSinceVisit(String date) {
-    return '$date की विज़िट के बाद से';
+    return '$date की मुलाकात के बाद से';
   }
 
   @override
@@ -3702,10 +3707,10 @@ class AppWordsHi extends AppWords {
   @override
   String linkPagesKind(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'opConsultation': 'विज़िट',
-      'prescription': 'पर्चियाँ',
+      'opConsultation': 'मुलाकातें',
+      'prescription': 'पर्चे',
       'diagnosticReport': 'लैब रिपोर्ट',
-      'wellness': 'घर की रीडिंग',
+      'wellness': 'घर की माप',
       'immunization': 'टीके',
       'invoice': 'बिल',
       'dischargeSummary': 'अस्पताल में भर्ती',
@@ -3718,7 +3723,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesNobody => 'अब कोई नहीं देख सकता';
 
   @override
-  String get linkPagesNobodyNote => 'जो देखा या सहेजा जा चुका है, वह उनके पास रहेगा।';
+  String get linkPagesNobodyNote => 'जो देखा या सेव किया जा चुका है, वह उनके पास रहेगा।';
 
   @override
   String get linkPagesWhoSaw => 'आपके रिकॉर्ड किसने देखे';
@@ -3735,7 +3740,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get linkPagesSayFollowUp => 'क्लिनिक से याद दिलाना और हाल-चाल';
+  String get linkPagesSayFollowUp => 'क्लिनिक के रिमाइंडर और हाल-चाल';
 
   @override
   String get linkPagesImprove => 'EMD को बेहतर बनाना';
@@ -3757,7 +3762,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get linkPagesStopNote => 'आगे वे कुछ नहीं देख पाएँगे। जो देखा या सहेजा जा चुका है, वह उनके पास रहेगा।';
+  String get linkPagesStopNote => 'आगे वे कुछ नहीं देख पाएँगे। जो देखा या सेव किया जा चुका है, वह उनके पास रहेगा।';
 
   @override
   String get linkPagesWithdrawAccess => 'पहुँच वापस लें';
@@ -3806,7 +3811,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesInTheApp => 'ऐप में';
 
   @override
-  String get linkPagesBook => 'विज़िट बुक करें';
+  String get linkPagesBook => 'मुलाकात बुक करें';
 
   @override
   String get linkPagesPickTime => 'समय चुनें';
@@ -3821,10 +3826,10 @@ class AppWordsHi extends AppWords {
   String get linkPagesNoTimesNote => 'कृपया क्लिनिक को कॉल करें।';
 
   @override
-  String get linkPagesEmergency => 'आपातकाल? 112 पर कॉल करें।';
+  String get linkPagesEmergency => 'आपात स्थिति? 112 पर कॉल करें।';
 
   @override
-  String get linkPagesWhoFor => 'विज़िट किसके लिए है?';
+  String get linkPagesWhoFor => 'मुलाकात किसके लिए है?';
 
   @override
   String get linkPagesName => 'नाम';
@@ -3836,7 +3841,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesPhone => 'फ़ोन';
 
   @override
-  String get linkPagesPhoneWhy => 'सिर्फ़ इस विज़िट के लिए';
+  String get linkPagesPhoneWhy => 'सिर्फ़ इस मुलाकात के लिए';
 
   @override
   String get linkPagesPhoneNeeded => '10 अंक लिखें';
@@ -3866,7 +3871,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesShareRecords => 'अपने रिकॉर्ड साझा करें';
 
   @override
-  String get linkPagesShareRecordsNote => 'इस क्लिनिक से, इस विज़िट के लिए। कभी भी वापस लें।';
+  String get linkPagesShareRecordsNote => 'इस क्लिनिक से, इस मुलाकात के लिए। कभी भी वापस लें।';
 
   @override
   String get linkPagesSignInFirst => 'सिर्फ़ झलक। पहले साइन इन करना होगा।';
@@ -3880,10 +3885,10 @@ class AppWordsHi extends AppWords {
   String get linkPagesUpiSample => 'सिर्फ़ झलक। यहाँ आपका UPI ऐप खुलेगा।';
 
   @override
-  String get linkPagesCancel => 'विज़िट रद्द करें';
+  String get linkPagesCancel => 'मुलाकात रद्द करें';
 
   @override
-  String get linkPagesCancelAsk => 'यह विज़िट रद्द करें?';
+  String get linkPagesCancelAsk => 'यह मुलाकात रद्द करें?';
 
   @override
   String get linkPagesKeep => 'रहने दें';
@@ -3895,7 +3900,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesBirthYear => 'आपका जन्म कब हुआ?';
 
   @override
-  String get linkPagesBirthYearWhy => 'ताकि यह विज़िट सिर्फ़ आप खोलें।';
+  String get linkPagesBirthYearWhy => 'ताकि यह मुलाकात सिर्फ़ आप खोलें।';
 
   @override
   String get linkPagesYear => 'जन्म का साल';
@@ -3904,7 +3909,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesWrongYear => 'क्लिनिक के पास यह साल नहीं है।';
 
   @override
-  String get linkPagesOpen => 'विज़िट खोलें';
+  String get linkPagesOpen => 'मुलाकात खोलें';
 
   @override
   String get linkPagesCodeEnded => 'यह कोड अब नहीं चलता';
@@ -3917,7 +3922,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String linkPagesVisitWith(String doctor) {
-    return 'विज़िट, $doctor';
+    return 'मुलाकात, $doctor';
   }
 
   @override
@@ -4041,10 +4046,10 @@ class AppWordsHi extends AppWords {
   String get nurseDoctorCame => 'डॉक्टर आ गए';
 
   @override
-  String get nurseVitalsSaved => 'वाइटल सहेजे गए';
+  String get nurseVitalsSaved => 'वाइटल सेव हुए';
 
   @override
-  String get nurseSaveAndCall => 'सहेजें, डॉक्टर बुलाएँ';
+  String get nurseSaveAndCall => 'सेव करें, डॉक्टर बुलाएँ';
 
   @override
   String get nurseSlip => 'क्या यह सही है? फिर लिखें।';
@@ -4139,7 +4144,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String nurseUsedSaved(num n) {
-    return '$n सामान सहेजा गया';
+    return '$n सामान सेव हुआ';
   }
 
   @override
@@ -4375,7 +4380,7 @@ class AppWordsHi extends AppWords {
   @override
   String ownerAsk(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
-      'refund': 'वापसी',
+      'refund': 'रिफ़ंड',
       'access': 'EMD देखना चाहता है',
       'stock': 'स्टॉक सुधार',
       'copy': 'रिकॉर्ड की कॉपी',
@@ -4417,7 +4422,7 @@ class AppWordsHi extends AppWords {
   String get ownerNothing => 'आपके लिए कुछ नहीं रुका';
 
   @override
-  String get ownerNothingWhat => 'वापसी और अनुमति के अनुरोध यहाँ दिखते हैं।';
+  String get ownerNothingWhat => 'रिफ़ंड और अनुमति के अनुरोध यहाँ दिखते हैं।';
 
   @override
   String get ownerThen => 'फिर';
@@ -4554,12 +4559,12 @@ class AppWordsHi extends AppWords {
   @override
   String ownerRight(String right) {
     String _temp0 = intl.Intl.selectLogic(right, {
-      'book': 'मुलाक़ात बुक और बदलना',
+      'book': 'मुलाकात बुक और बदलना',
       'vitals': 'वाइटल लिखना',
       'readRx': 'पर्चे पढ़ना',
       'signRx': 'पर्चे पर हस्ताक्षर',
       'takeFee': 'फ़ीस लेना',
-      'refund': 'वापसी तैयार करना',
+      'refund': 'रिफ़ंड तैयार करना',
       'dayTotal': 'दिन की आय देखना',
       'invite': 'लोगों को बुलाना',
       'other': '',
@@ -4570,7 +4575,7 @@ class AppWordsHi extends AppWords {
   @override
   String ownerSaveChanges(num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n बदलाव', one: '1 बदलाव');
-    return '$_temp0 सहेजें';
+    return '$_temp0 सेव करें';
   }
 
   @override
@@ -4623,7 +4628,7 @@ class AppWordsHi extends AppWords {
   @override
   String ownerPriceGroup(String group) {
     String _temp0 = intl.Intl.selectLogic(group, {
-      'visits': 'मुलाक़ातें',
+      'visits': 'मुलाकातें',
       'care': 'देखभाल',
       'papers': 'काग़ज़',
       'other': '',
@@ -4784,7 +4789,7 @@ class AppWordsHi extends AppWords {
   String get patientsNone => 'अभी कोई मरीज़ नहीं';
 
   @override
-  String get patientsNoneWhat => 'पहली मुलाक़ात के बाद वे यहाँ दिखते हैं।';
+  String get patientsNoneWhat => 'पहली मुलाकात के बाद वे यहाँ दिखते हैं।';
 
   @override
   String get patientsSearch => 'नाम';
@@ -4814,7 +4819,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get patientsShared => 'घर की रीडिंग';
+  String get patientsShared => 'घर की माप';
 
   @override
   String get patientsTakes => 'अभी लेते हैं';
@@ -4824,7 +4829,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String patientsLastVisits(Object n) {
-    return 'पिछली $n मुलाक़ातें';
+    return 'पिछली $n मुलाकातें';
   }
 
   @override
@@ -4978,7 +4983,7 @@ class AppWordsHi extends AppWords {
   String get patientsSummary => 'घर वापसी';
 
   @override
-  String get patientsSummarySigned => 'हस्ताक्षर हुआ, जाने को तैयार';
+  String get patientsSummarySigned => 'हस्ताक्षर हुए, जाने को तैयार';
 
   @override
   String get patientsSummaryWent => 'बिलिंग, फ़ार्मेसी और मरीज़ को मिल गया।';
@@ -5042,7 +5047,7 @@ class AppWordsHi extends AppWords {
   String get patientsAfter3 => 'दर्द और बुखार पूछेंगे';
 
   @override
-  String get patientsAfter14 => 'मुलाक़ात, 10:30 AM';
+  String get patientsAfter14 => 'मुलाकात, 10:30 AM';
 
   @override
   String get patientsAfter42 => 'एक्स-रे';
@@ -5591,7 +5596,7 @@ class AppWordsHi extends AppWords {
   String get setupClosesAt => 'बंद होने का समय';
 
   @override
-  String get setupVisitLength => 'एक मुलाक़ात';
+  String get setupVisitLength => 'एक मुलाकात';
 
   @override
   String get setupWalkIns => 'बिना बुकिंग';
@@ -5600,7 +5605,7 @@ class AppWordsHi extends AppWords {
   String get setupWalkInsWhat => 'हर 2 बुक मरीज़ों के बाद';
 
   @override
-  String get setupFirstVisit => 'पहली मुलाक़ात';
+  String get setupFirstVisit => 'पहली मुलाकात';
 
   @override
   String get setupLessFee => 'फ़ीस कम करें';
@@ -5666,7 +5671,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get setupShareLink => 'लिंक भेजें';
+  String get setupShareLink => 'लिंक साझा करें';
 
   @override
   String get setupLinkCopied => 'बुकिंग लिंक कॉपी हुआ';
@@ -5695,7 +5700,7 @@ class AppWordsHi extends AppWords {
   String get setupImportTitle => 'अपनी मरीज़ सूची लाएँ';
 
   @override
-  String get setupImportWhat => 'सहेजने से पहले आप सब देखते हैं।';
+  String get setupImportWhat => 'सेव करने से पहले आप सब देखते हैं।';
 
   @override
   String get setupOldSoftware => 'पुराना सॉफ़्टवेयर';
@@ -5722,7 +5727,7 @@ class AppWordsHi extends AppWords {
   String get setupMayTell => 'ये इसी क्लिनिक के मरीज़ हैं';
 
   @override
-  String get setupMayTellWhat => 'अगली मुलाक़ात पर उन्हें सूचना मिलेगी।';
+  String get setupMayTellWhat => 'अगली मुलाकात पर उन्हें सूचना मिलेगी।';
 
   @override
   String setupBring(Object n) {
@@ -6091,7 +6096,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get save => 'सहेजें';
+  String get save => 'सेव करें';
 
   @override
   String get done => 'हो गया';
@@ -6148,7 +6153,7 @@ class AppWordsHi extends AppWords {
   String get undo => 'वापस लें';
 
   @override
-  String get saved => 'सहेजा गया';
+  String get saved => 'सेव हुआ';
 
   @override
   String get print => 'प्रिंट';

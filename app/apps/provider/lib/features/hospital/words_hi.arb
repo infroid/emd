@@ -64,11 +64,11 @@
   "hospitalOutOfUse": "इस्तेमाल न करें",
   "hospitalOutOfUseWhat": "हर वार्ड को दिखेगा",
   "hospitalBookEngineer": "इंजीनियर बुलाएँ",
-  "hospitalWasteDone": "राउंड सहेजा गया",
+  "hospitalWasteDone": "राउंड सेव हुआ",
   "hospitalKilos": "{n} किलो गया",
   "hospitalKiloWord": "किलोग्राम",
   "hospitalSlip": "गाड़ी की पर्ची",
   "hospitalTakePhoto": "फ़ोटो लें",
-  "hospitalSaveRound": "राउंड सहेजें",
+  "hospitalSaveRound": "राउंड सेव करें",
   "hospitalBag": "{bag, select, yellow{पीला} red{लाल} white{सफ़ेद} blue{नीला} other{}}"
 }
