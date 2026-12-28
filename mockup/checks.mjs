@@ -1,5 +1,5 @@
-// What the checks share, whatever the look: the app in a browser, and the measurements that hold for every look.
-// neu/check.mjs, flat/check.mjs and shots.mjs use it. Needs Playwright.
+// What the checks share: the app in a browser, and the measurements that hold for any look.
+// neu/check.mjs and shots.mjs use it. Needs Playwright.
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 const need = createRequire(import.meta.url), { chromium } = need('playwright'), here = path.dirname(new URL(import.meta.url).pathname);
 const TYPES = { html: 'text/html', js: 'text/javascript', jsx: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', svg: 'image/svg+xml', woff2: 'font/woff2' };
@@ -57,20 +57,20 @@ export function access(TARGET = 44) {
   return [...notes];
 }
 
-/* Tab through the page: what has the focus is never under a bar, and always shows it. `shadow`: this look shows it with a shadow on fields */
-export async function tabWalk(p, shadow = false) {
+/* Tab through the page: what has the focus is never under a bar, and always shows it */
+export async function tabWalk(p) {
   const seen = new Map(), notes = []; let last = '';
   await p.evaluate(() => { const live = document.querySelector('.screen.live'), top = [...live.querySelectorAll('.sheet, .m-menu, .m-dialog')].pop() || live, had = top.getAttribute('tabindex'); top.tabIndex = -1; top.focus(); if (had === null) top.removeAttribute('tabindex'); });   // from the top, not from a field that took the focus by itself
   for (let i = 0; i < 120; i++) {
     await p.keyboard.press('Tab');
-    const f = await p.evaluate((shadow) => {
+    const f = await p.evaluate(() => {
       window.lookOf = (e) => [e, e.closest('.search') || e].map(x => { const s = getComputedStyle(x); return s.outline + s.boxShadow; }).join();
       const e = document.activeElement; if (!e || e === document.body) return null;
       const r = e.getBoundingClientRect(), id = (e.dataset.fid ||= String(Math.random())), x = r.left + r.width / 2, name = `${e.className.toString().split(' ')[0] || e.tagName} "${(e.getAttribute('aria-label') || e.textContent || e.placeholder || '').trim().slice(0, 24)}"`;
       const bar = [...document.querySelectorAll('.screen.live > :is(.head, .big-head, .foot, .talk-bar), .tabbar:not(.sunk)')].filter(b => !b.contains(e) && !e.closest('.sheet, .m-menu, .m-dialog')).find(b => { const q = b.getBoundingClientRect(); return r.top < q.bottom - 1 && r.bottom > q.top + 1 && x > q.left && x < q.right; });
-      const s = getComputedStyle(e), ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || (shadow && s.boxShadow !== 'none') || !!e.closest('.search:focus-within'), inView = r.bottom > 0 && r.top < innerHeight;
+      const s = getComputedStyle(e), ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || !!e.closest('.search:focus-within'), inView = r.bottom > 0 && r.top < innerHeight;
       return { id, name, under: bar && bar.className.split(' ')[0], ring, inView, look: lookOf(e) };
-    }, shadow);
+    });
     if (f && f.id === last) continue;   // a time or a date has more than one stop
     if (!f || seen.has(f.id)) break; seen.set(last = f.id, f);
     if (f.under && !f.name.startsWith('scroll')) notes.push(`focus under the ${f.under}: ${f.name}`); if (!f.ring) notes.push(`focus does not show: ${f.name}`); if (!f.inView) notes.push(`focus off the page: ${f.name}`);

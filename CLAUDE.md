@@ -9,10 +9,12 @@ app prototypes and the docs. There is no backend here.
 |---|---|
 | `site/` | the live landing page. **Merging a change here to `main` publishes it** |
 | `mockup/neu/` | **the app prototype**: 106 screens in the soft neumorphic look, the one the owner chose on 28 Dec 2026. Build here |
-| `mockup/flat/` | the same screens in a flat and glass look. Parked: keep, do not build on it |
 | `mockup/checks.mjs`, `mockup/shots.mjs` | what the checks share, and the script that takes the landing page pictures |
-| `mockup/project/`, `design/` | earlier looks and the first design system. Keep, do not build on them |
-| `docs/` | plan, decisions, status, findings |
+| `brand/logos/` | the logo in every size and shape. `site/` and `mockup/neu/` hold copies of what they show |
+| `docs/PRD.md` | the one PRD: what we build, for whom, what ships when. **Read this first** |
+| `docs/architecture.md` | how it is built |
+| `docs/plan/index.html` | one detail page per module, opens in a browser |
+| `docs/` | also the status, the decisions, the interview kit and the briefs for the lawyer and the clinician |
 
 ## Before you change something people see
 

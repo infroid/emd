@@ -1,6 +1,6 @@
 ---
 name: emd-ui
-description: Use when designing, building, changing or reviewing anything people see in EaseMyDisease - an app screen, part, colour, text size, movement, wording, or the landing page. Holds the rules every look follows, where each look lives, which outside design skill to load, and the checks to run before saying it is done.
+description: Use when designing, building, changing or reviewing anything people see in EaseMyDisease - an app screen, part, colour, text size, movement, wording, or the landing page. Holds the rules every screen follows, which outside design skill to load, and the checks to run before saying it is done.
 ---
 
 # EaseMyDisease UI
@@ -8,15 +8,10 @@ description: Use when designing, building, changing or reviewing anything people
 People open this app when they are ill, worried, old, in a hurry, or in bright sun. They should see the one thing that
 matters, press it, and know that it worked. A look may change how that feels, never whether it works.
 
-## 1. Build in the soft look
+## 1. One look: soft neumorphic
 
-| Look | Rules | Code | State |
-|---|---|---|---|
-| Soft neumorphic | [`mockup/neu/DESIGN.md`](../../../mockup/neu/DESIGN.md) | `mockup/neu/`, `site/` | **Build here.** Chosen by the owner on 28 Dec 2026 |
-| Flat and glass | [`mockup/flat/DESIGN.md`](../../../mockup/flat/DESIGN.md) | `mockup/flat/`, `mockup/flat/landing/` | Parked. Keep it, add nothing |
-
-Never mix two: no glass and no flat white cards in the soft look. The flat look loads its screens from `mockup/neu/app/`, so it goes
-on working by itself. It has to open without errors, it does not have to be polished.
+The owner chose it on 28 Dec 2026. Its rules are in [`mockup/neu/DESIGN.md`](../../../mockup/neu/DESIGN.md), its code in `mockup/neu/`
+and `site/`. Do not mix in another look: no glass, no flat white cards.
 
 What each screen has to do is listed in [`mockup/neu/FEATURES.md`](../../../mockup/neu/FEATURES.md). Simplify by moving things a
 tap deeper, not by dropping them. If something does go, write it there.
@@ -44,7 +39,7 @@ tap deeper, not by dropping them. If something does go, write it there.
 - Every screen that loads or lists also has: loading, empty, failed, offline, old data (`mockup/neu/app/states.jsx`).
 
 **Everyone can use it**
-- Text has a contrast of 4.5:1, and field edges and signs 3:1, in light and dark. Behind glass, measure the worst case.
+- Text has a contrast of 4.5:1, and field edges and signs 3:1, in light and dark.
 - Targets are 44 px or more. Focus is visible and never hidden under a bar. A sheet gives the focus back when it closes.
 - Never by colour alone: chosen has a tick or a filled icon, a warning has a word.
 - Every control has a spoken name, and the visible words are part of it.
