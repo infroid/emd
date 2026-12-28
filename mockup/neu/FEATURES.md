@@ -1,8 +1,8 @@
 # Features: kept, put back, moved, left out
 
-The calm screens in this folder were compared with the earlier app (`mockup/vnext`, `mockup/project`) and the
-earlier landing page, screen by screen, in the running apps. The earlier apps are on the branch
-`claude/project-thread-hqt9jv` (pull request 1). Use this list to check any new look: a screen is
+The calm screens in this folder were compared with the earlier app and the earlier landing page, screen by screen,
+in the running apps. The earlier apps are deleted. Git still has them: `mockup/vnext` and `mockup/project` in commit
+`d03b0ee` (pull request 2). Use this list to check any new screen: it is
 done when it still does everything named here. How it should look is in [`DESIGN.md`](DESIGN.md).
 
 - **844** features were already there. They are listed by screen at the end.

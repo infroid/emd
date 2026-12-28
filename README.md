@@ -36,16 +36,14 @@ site/            The landing page (the deliverable)
   styles.css       Palette, the relief recipe and the layout
   main.js          Theme, the phone that follows the story, groove and bead
   assets/          Logos, app screens (light and dark), 3D objects and the font
-design/          The exported EaseMyDisease design system (tokens, components, UI kits)
-mockup/          The high-fidelity app prototype (per-feature screens + screenshots)
-mockup/neu/      The neumorphic app: 90 screens, 3D objects and their Blender sources
-mockup/flat/     The same screens in a second look, flat cards and glass bars. Parked
+mockup/neu/      The app prototype: 90 screens, 3D objects and their Blender sources
+mockup/*.mjs     What the checks share, and the script that takes the pictures of the app
+brand/logos/     The logo in every size and shape
 .claude/skills/emd-ui/   Rules for everything people see, and the checks to run
 .github/workflows/deploy-pages.yml   Publishes site/ to GitHub Pages on push to main
 ```
 
-`design/` and `mockup/` are the source-of-truth handoffs the landing page is built
-from; the live site lives entirely in `site/`.
+The live site lives entirely in `site/`. Its phone shows pictures taken from `mockup/neu/`.
 
 ## Tech
 

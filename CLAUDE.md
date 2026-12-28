@@ -9,9 +9,8 @@ app prototypes and the docs. There is no backend here.
 |---|---|
 | `site/` | the live landing page. **Merging a change here to `main` publishes it** |
 | `mockup/neu/` | **the app prototype**: 90 screens in the soft neumorphic look, the one the owner chose on 28 Dec 2026. Build here |
-| `mockup/flat/` | the same screens in a flat and glass look. Parked: keep, do not build on it |
 | `mockup/checks.mjs`, `mockup/shots.mjs` | what the checks share, and the script that takes the landing page pictures |
-| `mockup/project/`, `design/` | earlier looks and the first design system. Keep, do not build on them |
+| `brand/logos/` | the logo in every size and shape. `site/` and `mockup/neu/` hold copies of what they show |
 | `docs/` | plan, decisions, status, findings |
 
 ## Before you change something people see
