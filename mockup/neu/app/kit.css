@@ -59,12 +59,14 @@ p .link, .note .link { min-width: 0; font-size: inherit; text-decoration: underl
 .foot::before { content: ''; position: absolute; inset: -20px 0 auto; height: 20px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .foot .small { text-align: center; text-wrap: balance; color: var(--muted); }
 /* round keys with a word under each: one cluster counts as one part */
-.keys { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 24px 8px; }
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 8px; } .keys button { flex: 0 0 max((100% - 8px * (var(--cols, 4) - 1)) / var(--cols, 4), var(--least, 4rem)); min-width: 0; } .keys.big { --least: 5.5rem; }   /* a last row that is not full stands in the middle, larger text gets fewer in a row */
 .keys button { display: grid; justify-items: center; align-content: start; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer; font-size: var(--t-small); line-height: 1.25; }
 .keys .key { width: 62px; height: 62px; font-size: 22px; }
 .keys button:active .key { --up: 0; --dent: 1; transition-duration: var(--t-press); }
 .keys .on .key { --up: 0; --dent: 1; background: var(--well); color: var(--action-text); } .keys .on { color: var(--action-text); font-weight: 700; }
-.keys .key .obj { width: 38px; height: 38px; }
+.keys .on .key::after { content: '\f633'; position: absolute; top: -2px; right: -2px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font: 13px/1 bootstrap-icons; color: var(--on); background: linear-gradient(145deg, var(--action-hi), var(--action-lo)); box-shadow: 0 0 0 3px var(--bg); }   /* chosen, also without the colour */
+.keys .key .obj { width: 42px; height: 42px; } .keys small { display: block; font-size: var(--t-small); font-weight: 500; color: var(--muted); } .keys small.warn { color: var(--amber-text); } .keys small.bad { color: var(--red-text); }
+.keys.big button { font-size: var(--t-text); font-weight: 600; letter-spacing: -.01em; } .keys.big small { margin: 2px 0 0; font-size: var(--t-small); letter-spacing: 0; } .keys.big .key { width: 88px; height: 88px; font-size: 30px; --e: 8px; } .keys.big .key .obj { width: 60px; height: 60px; } .keys.big .key .obj[data-is^='face-'] { width: 100%; height: 100%; border-radius: 50%; } .keys.big .key b { top: 6px; right: 6px; width: 14px; height: 14px; }
 
 /* ---------- slab: one raised group. Rows inside it are flat ---------- */
 .slab { display: block; width: 100%; padding: 8px 20px; border: 0; border-radius: 32px; background: var(--bg); text-align: left; --up: 1; --e: 10px; --deep: 5px; }
@@ -84,11 +86,11 @@ button.row:active { --dent: 1; background: var(--well); }
 .row .v { flex-shrink: 0; max-width: 60%; text-align: right; font-weight: 700; letter-spacing: -.015em; }
 .row .v small { margin-left: 3px; font-size: var(--t-small); font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .row .chev { width: 14px; margin-left: -4px; font-size: 14px; color: var(--faint); }
-.row > .av { width: 42px; height: 42px; }
+.row > .obj { width: 46px; height: 46px; margin: -4px 0; }
 .slab > .btn { margin: 8px 0 12px; }
 .pair { display: flex; align-items: center; gap: 12px; } .pair > .row { flex: 1; min-width: 0; width: auto; }
 .row.picked .t { color: var(--action-text); }
-button.row:not(.picked):not(:has(.chev, .tick, .switch, .st, .act-text)) .t:not(.bad) { color: var(--action-text); }   /* it acts at once: no arrow, so the name says it can be pressed */
+button.row:not(.picked):not(:has(.chev, .tick, .switch, .st, .act-text, .leaf, .mini, .spark)) .t:not(.bad) { color: var(--action-text); }   /* it acts at once: no arrow, so the name says it can be pressed */
 .scroll > p + button.row { margin-top: 12px; } .row > .key.flat:last-child { margin-right: -14px; }
 
 /* ---------- facts ---------- */
@@ -100,12 +102,15 @@ button.row:not(.picked):not(:has(.chev, .tick, .switch, .st, .act-text)) .t:not(
 .facts b { display: block; font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
 .facts span { font-size: var(--t-small); color: var(--muted); }
 .big { line-height: 1; } .big .l { display: block; margin-bottom: 8px; font-size: var(--t-small); font-weight: 600; line-height: 1.3; }
-.big b { font-size: var(--t-hero); font-weight: 700; letter-spacing: -.05em; } .big small { margin-left: 8px; font-size: var(--t-text); color: var(--muted); }
+.big b { font-size: var(--t-hero); font-weight: 700; letter-spacing: -.05em; } .big > small { margin-left: 8px; font-size: var(--t-text); color: var(--muted); }
 .who { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 8px 0 4px; }
 .who h2 { margin-top: 12px; font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
 .who p { color: var(--muted); }
 .av { display: grid; place-items: center; width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background: var(--well); color: var(--action-text); font-size: var(--t-small); font-weight: 700; --dent: 1; --deep: 3px; }
 .av.lg { width: 92px; height: 92px; font-size: 28px; letter-spacing: -.02em; --deep: 5px; }
+.av.face, .av.thing { overflow: hidden; } .av.face .obj { width: 100%; height: 100%; } .av.thing .obj { width: 70%; height: 70%; } .av.lg:is(.face, .thing) { width: 116px; height: 116px; }
+.faces { display: flex; flex-shrink: 0; } .faces .av { width: 38px; height: 38px; box-shadow: 0 0 0 3px var(--bg); --dent: 0; } .faces .av + .av { margin-left: -12px; }
+.leaf { display: grid; justify-items: center; align-content: center; flex-shrink: 0; width: 46px; height: 50px; border-radius: 16px; background: var(--well); font-size: var(--t-small); line-height: 1.15; font-weight: 600; color: var(--muted); --dent: 1; --deep: 3px; } .leaf b { font-size: var(--t-head); font-weight: 700; color: var(--action-text); }
 .st { display: inline-flex; align-items: center; gap: 7px; font-size: var(--t-small); font-weight: 600; color: var(--muted); }
 .st.amber { color: var(--amber-text); } .st.red { color: var(--red-text); } .st.violet { color: var(--action-text); }
 .st.dot::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
@@ -120,12 +125,35 @@ button.row:not(.picked):not(:has(.chev, .tick, .switch, .st, .act-text)) .t:not(
 .dial { position: relative; display: grid; place-items: center; width: var(--s, 260px); height: var(--s, 260px); margin: 8px auto 0; border-radius: 50%; background: var(--well); --dent: 1; --deep: 6px; }
 .dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .dial path { fill: none; stroke-linecap: round; transition: stroke-dashoffset .9s var(--settle), stroke .3s; }
-.dial .t-done { stroke: url(#emd-violet); } .dial .t-todo { stroke: color-mix(in srgb, var(--edge) 34%, transparent); } .dial .t-late { stroke: var(--red); } .dial .t-watch { stroke: var(--amber); } .dial .t-range { stroke: var(--action); opacity: .22; }
+.dial .t-over { stroke: var(--face); } .dial .t-done { stroke: url(#emd-violet); } .dial .t-todo { stroke: color-mix(in srgb, var(--edge) 34%, transparent); } .dial .t-late { stroke: var(--red); } .dial .t-watch { stroke: var(--amber); } .dial .t-range { stroke: var(--action); opacity: .3; } [data-bs-theme="dark"] .dial .t-range, .night .dial .t-range { opacity: .5; }
 .disc { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: calc(100% - 64px); height: calc(100% - 64px); padding: 12px; border: 0; border-radius: 50%; background: var(--face); text-align: center; --up: 1; --e: 12px; --deep: 6px; }
 button.disc { cursor: pointer; }
 .disc .t { font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; } .disc .s { font-size: var(--t-small); color: var(--muted); } .disc .s.bad { color: var(--red-text); } .disc .s.warn { color: var(--amber-text); }
 .disc .n { font-size: var(--t-hero); line-height: 1.05; font-weight: 700; letter-spacing: -.045em; }
+.disc .n.long { font-size: var(--t-page); }
 .disc .go { margin-top: 8px; font-weight: 700; color: var(--action-text); }
+/* the same dial, small: in a group, or at the end of a row */
+.dial.mini { flex-shrink: 0; margin: 0; --deep: 4px; } .mini .disc { width: 70%; height: 70%; padding: 0; gap: 0; --e: 4px; --deep: 3px; } .mini .disc .n { font-size: var(--t-head); line-height: 1.15; letter-spacing: -.03em; } .mini .u { font-size: var(--t-small); line-height: 1; color: var(--muted); }
+.mini .disc > .obj { width: 68%; height: 68%; } .mini .disc > .ic { font-size: 22px; color: var(--muted); } .mini .disc > .av { width: 100%; height: 100%; }
+.row > .dial.mini .n { font-size: var(--t-small); } .row > .dial.mini { margin: -4px 0; }
+.rings { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 8px; } .rings > * { flex: 0 0 max((100% - 8px * (var(--cols, 3) - 1)) / var(--cols, 3), 5.6rem); min-width: 0; display: grid; justify-items: center; align-content: start; padding: 0; border: 0; background: none; text-align: center; } .rings > button { cursor: pointer; }
+.rings .t { margin-top: 10px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; } .rings .s { font-size: var(--t-small); color: var(--muted); } .rings .s.warn { color: var(--amber-text); } .rings .s.bad { color: var(--red-text); }
+.rings button:active .disc { --up: 0; --dent: 1; transition-duration: var(--t-press); }
+/* from one side to the other: a groove, what rides on it, and who is at each end */
+.way { display: grid; grid-template-columns: 104px minmax(0, 1fr) 104px; align-items: start; padding: 8px 0; } .way .end { position: relative; z-index: 1; display: grid; justify-items: center; gap: 10px; text-align: center; line-height: 1.25; } .way .end b { font-weight: 600; } .way .end small { margin-top: -8px; font-size: var(--t-small); color: var(--muted); } .way .end small.warn { color: var(--amber-text); } .way .end small.bad { color: var(--red-text); } .way .end .av.lg { width: 92px; height: 92px; }
+.way .road { position: relative; height: 14px; margin: 39px -10px 0; background: var(--well); --dent: 1; --deep: 2.5px; } .way .road i { position: absolute; top: 4px; bottom: 4px; left: 0; width: calc(var(--at) * 100%); border-radius: 0 9px 9px 0; background: linear-gradient(90deg, var(--action-hi), var(--action)); } .way.watch .road i { background: var(--amber); } .way.late .road i { background: var(--red); }
+.way .road .obj { position: absolute; z-index: 2; left: calc(20px + var(--at) * (100% - 40px)); top: 50%; width: 60px; height: 60px; margin: -34px 0 0 -30px; } .way .road .obj[data-is='scooter'] { transform: scaleX(-1); }   /* it drives to the right */
+/* signs: a picture in a small dish and up to three words */
+.signs { display: flex; flex-wrap: wrap; gap: 8px; text-align: center; font-size: var(--t-small); font-weight: 600; line-height: 1.3; } .signs li { flex: 1 1 4rem; display: grid; justify-items: center; align-content: start; gap: 10px; text-wrap: balance; }
+.signs li > span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; font-size: 22px; color: var(--muted); background: var(--well); --dent: 1; --deep: 3px; } .signs .obj { width: 40px; height: 40px; } .signs .warn, .signs .warn > span { color: var(--amber-text); } .signs .bad, .signs .bad > span { color: var(--red-text); }
+/* stations on a line */
+.path { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .path li { position: relative; display: grid; justify-items: center; align-content: start; text-align: center; gap: 8px; font-size: var(--t-small); color: var(--muted); } .path small:not(.sr) { font-size: inherit; }
+.path li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 19px; background: var(--well); box-shadow: 0 0 0 4px var(--bg); color: var(--muted); } .path .done > span { color: var(--on); background: linear-gradient(145deg, var(--action-hi), var(--action-lo)); } .path .on > span { color: var(--action-text); background: var(--face); box-shadow: 0 0 0 3px var(--action), 5px 5px 12px var(--sd); }
+.path li + li::before { content: ''; position: absolute; top: 19px; right: 50%; width: 100%; height: 6px; background: var(--well); box-shadow: inset 1px 1px 2px var(--sd-in); } .path li + :is(.done, .on)::before { background: var(--action); box-shadow: none; }
+/* morning, midday, evening, night */
+.day4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: var(--t-small); color: var(--muted); } .day4 > span { display: grid; justify-items: center; gap: 4px; } .day4 b { font-size: var(--t-title); line-height: 1.2; font-weight: 700; color: var(--muted); } .day4 .on { color: var(--fg); font-weight: 600; } .day4 .on b { color: var(--fg); }
+.day4 .obj { width: 52px; height: 52px; } .day4 > span:not(.on) .obj { filter: grayscale(1); opacity: .28; }
+.spark { display: block; flex-shrink: 0; width: 72px; }
 /* dish: a round well that holds one of our objects, on screens about one moment */
 .dish { display: grid; place-items: center; width: var(--s, 200px); height: var(--s, 200px); margin: 8px auto 0; border-radius: 50%; background: var(--well); --dent: 1; --deep: 6px; }
 .dish .obj { width: 70%; height: 70%; }
@@ -138,12 +166,13 @@ button.disc { cursor: pointer; }
 .range { position: relative; height: 18px; border-radius: 99px; background: var(--well); --dent: 1; --deep: 3px; }
 .range .band { position: absolute; top: 5px; bottom: 5px; border-radius: 9px; background: var(--action); opacity: .6; }
 .range .knob { position: absolute; top: 50%; width: 4px; height: 26px; margin: -13px 0 0 -2px; border-radius: 9px; background: var(--fg); }
+.range.marked { margin-bottom: 26px; } .range small { position: absolute; top: calc(100% + 6px); transform: translateX(-50%); font-size: var(--t-small); font-weight: 600; color: var(--muted); }
 .range.sm { height: 10px; --deep: 2px; } .range.sm .band { top: 3px; bottom: 3px; } .range.sm .knob { height: 18px; margin-top: -9px; }
 .track { height: 14px; padding: 3px; border-radius: 99px; background: var(--well); --dent: 1; --deep: 2.5px; }
 .track i { display: block; height: 100%; min-width: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--action-hi), var(--action)); transition: width .6s var(--settle); } .track.amber i { background: var(--amber); }
 .trend { position: relative; margin-right: 6px; } .trend svg { display: block; width: 100%; overflow: visible; }
 .trend polyline { fill: none; stroke: var(--action); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(1px 3px 2px var(--sd)); }
-.trend rect { fill: var(--action); opacity: .07; }
+.trend rect { fill: var(--action); opacity: .1; } [data-bs-theme="dark"] .trend rect { opacity: .2; } .trend line { stroke: var(--action); stroke-dasharray: 2 5; stroke-linecap: round; opacity: .7; vector-effect: non-scaling-stroke; }   /* the edge of the target */
 .trend i { position: absolute; right: -6px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--action); border: 3px solid var(--bg); }
 .bars { display: flex; align-items: flex-end; gap: 7px; } .bars i { flex: 1; min-width: 4px; border-radius: 9px; background: var(--action); opacity: .3; } .bars i.hit { opacity: 1; }
 .beads { display: flex; justify-content: space-between; } .beads span { display: grid; justify-items: center; gap: 8px; font-size: var(--t-small); color: var(--muted); }
@@ -178,7 +207,7 @@ button.disc { cursor: pointer; }
 .days b { font-size: var(--t-head); font-weight: 700; color: var(--fg); }
 .days button[aria-pressed="true"] { background: var(--face); --up: 1; --e: 3px; } .days button[aria-pressed="true"], .days button[aria-pressed="true"] b { color: var(--action-text); }
 .days button:disabled { cursor: not-allowed; } .days button:disabled b { color: var(--faint); font-weight: 500; text-decoration: line-through; }
-.times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); gap: 4px; } .row:has(.times) { gap: 8px; } .row .times { margin-right: -8px; }
 .times button { min-height: 50px; padding: 0; border: 0; border-radius: 99px; background: none; cursor: pointer; font-weight: 600; white-space: nowrap; --deep: 3px; }
 .times button[aria-pressed="true"] { --dent: 1; background: var(--well); color: var(--action-text); font-weight: 700; } .times button:disabled { color: var(--faint); text-decoration: line-through; cursor: not-allowed; }
 .stepper { display: inline-flex; align-items: center; gap: 6px; padding: 5px; border-radius: 99px; background: var(--well); --dent: 1; --deep: 3px; }
@@ -194,7 +223,7 @@ button.disc { cursor: pointer; }
 .search { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 20px; border-radius: 99px; background: var(--well); color: var(--muted); --dent: 1; }
 button.search { width: 100%; border: 0; text-align: left; cursor: pointer; }
 .search input { flex: 1; min-width: 0; min-height: 56px; padding: 0; border: 0; background: none; color: var(--fg); outline: 0; } .search .ic { font-size: 19px; }
-.otp { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; } .otp input { width: 100%; min-width: 0; height: 60px; padding: 0; border: 0; border-radius: 20px; text-align: center; font-size: var(--t-title); font-weight: 700; background: var(--well); --dent: 1; --deep: 3px; }
+.otp { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: clamp(4px, 12vw - 36px, 10px); } .otp input { width: 100%; min-width: 0; height: 60px; padding: 0; border: 0; border-radius: 20px; text-align: center; font-size: var(--t-title); font-weight: 700; background: var(--well); --dent: 1; --deep: 3px; }
 :is(.field :is(input, textarea, select), .search, .otp input, .switch, .stepper) { outline: 1px solid var(--edge); outline-offset: -1px; }
 :is(.field :is(input, textarea, select), .otp input):focus, .search:focus-within { outline: 2.5px solid var(--action-text); }
 .switch:focus-visible { outline: 3px solid var(--action-text); outline-offset: 3px; }
@@ -251,9 +280,10 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
 @keyframes orbit { to { transform: rotate(1turn); } }
 
 /* ---------- small phones ---------- */
-@media (max-width: 379px) { .talk-bar { gap: 8px; padding-inline: 16px; } .talk-bar input { padding-inline: 14px; } }
+@media (max-width: 379px) { .row > .av.lg:is(.face, .thing) { width: 84px; height: 84px; } .talk-bar { gap: 8px; padding-inline: 16px; } .talk-bar input { padding-inline: 14px; } .head .pair { justify-content: center; } .head .pair .av { display: none; } }
 @media (max-width: 359px) {
   .row .v small { display: block; margin-left: 0; } .row { gap: 12px; } .pair .row { gap: 8px; }
+  .rings .t, .times button { font-size: var(--t-small); }
   .search { padding: 0 14px; gap: 8px; } button.search { font-size: var(--t-small); }
   .head { gap: 4px; } .seg button { padding-inline: 2px; } .btns .btn { padding-inline: 10px; }
 }
@@ -261,5 +291,9 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
 @media (max-height: 780px) { .stage.bare .moment { padding-top: 8px; } .stage.bare .moment > .dial { --s: 144px !important; } .stage.bare .moment .disc { width: calc(100% - 36px); height: calc(100% - 36px); padding: 4px; } }
 @media (max-height: 700px) {
   .stage.bare .moment { padding: 0; gap: 4px; } .stage.bare .moment h2 { margin-top: 8px; } .stage.bare .moment + .gap { height: 12px; }
-  .stage.bare .moment > :is(.dial, .dish) { --s: 132px !important; margin-top: 4px; } .stage.bare .moment > .dial .disc { width: calc(100% - 28px); height: calc(100% - 28px); }
+  .stage.bare .moment:not(.s) > :is(.dial, .dish) { --s: 132px !important; margin-top: 4px; } .stage.bare .moment > .dial .disc { width: calc(100% - 28px); height: calc(100% - 28px); }
+  .stage.bare .way .end .av.lg { width: 68px; height: 68px; } .stage.bare .way .road { margin: 27px -24px 0; } .stage.bare .way .road .obj { left: calc(34px + var(--at) * (100% - 68px)); }
+  .stage.bare .sheet .dial:not(.mini) { --s: 136px !important; } .stage.bare .sheet .dial:not(.mini) .disc { width: calc(100% - 28px); height: calc(100% - 28px); padding: 4px; }
 }
+/* ---------- Hindi: the letters hang from a line, so no tight spacing, and more room between lines ---------- */
+:lang(hi) { letter-spacing: 0 !important; word-spacing: .05em; } :is(h1, h2, h3, .say, .btn, .t, .s, .keys button, .signs li):lang(hi) { line-height: 1.45; }

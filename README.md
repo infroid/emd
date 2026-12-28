@@ -39,7 +39,7 @@ site/            The landing page (the deliverable)
   styles.css       Palette, the relief recipe and the layout
   main.js          Theme, the phone that follows the story, groove and bead
   assets/          Logos, app screens (light and dark), 3D objects and the font
-mockup/neu/      The app prototype: 90 screens, 3D objects and their Blender sources
+mockup/neu/      The app prototype: 106 screens, 3D objects and their Blender sources
 mockup/*.mjs     What the checks share, and the script that takes the pictures of the app
 brand/logos/     The logo in every size and shape
 docs/            The PRD, the plan, the decisions, the interview kit and the expert briefs

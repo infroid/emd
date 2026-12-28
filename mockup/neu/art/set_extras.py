@@ -30,20 +30,6 @@ def _puff(outline, depth=0.4, colour="violet", loc=(0, 0, 0), rot=(0, 0, 0), ful
     return _finish(_mesh("puff", bm), colour, finish, loc, rot, scale)
 
 
-@art("thermometer")
-def thermometer():
-    stem = cut(pill(0.40, 1.9, (0, 0, 0.27)), pill(0.15, 1.36, (0, -0.40, 0.36)), soften=0.03)
-    parts = [
-        stem,
-        ball(0.56, (0, 0, -0.72), "rose", finish="gloss"),
-        torus(0.41, 0.075, (0, 0, -0.27), "stone"),
-        pill(0.115, 1.05, (0, -0.32, 0.12), "rose", finish="gloss"),
-    ]
-    a = math.radians(42)
-    parts += [pill(0.045, 0.22, (0.39 * math.sin(a), -0.39 * math.cos(a), z), "violet", (0, 90, 42)) for z in (0.12, 0.42, 0.72)]
-    group([group(parts, rot=(0, 0, -26))], rot=(0, 38, 0))
-
-
 @art("allergy")
 def allergy():
     petals = [_puff(_round([(-0.12, 0.12), (0.12, 0.12), (0.40, 0.52), (0.33, 0.94), (-0.33, 0.94), (-0.40, 0.52)]), 0.38, "violet_soft", rot=(0, a, 0)) for a in range(0, 360, 72)]
@@ -53,15 +39,6 @@ def allergy():
     _puff(_round([(0, 0), (0.22, 0.26), (0.68, 0.32), (0.52, -0.06), (0.2, -0.14)]), 0.2, "mint", (-0.03, 0.02, -1.08))
     for p, r in (((0.49, -0.1, 0.94), 0.21), ((0.90, -0.1, 0.66), 0.14), ((0.86, -0.1, 1.18), 0.15)):
         ball(r, p, "honey")
-
-
-@art("shield")
-def shield():
-    half = [(0.42, 0.92), (0.92, 0.80), (0.95, 0.05), (0.72, -0.52), (0.28, -0.98)]
-    out = _round([(0, 1.06)] + half + [(0, -1.12)] + [(-x, z) for x, z in reversed(half)])
-    _puff(out, 0.66, "violet_soft", full=3)
-    _puff([(x * 0.79, z * 0.79) for x, z in out], 0.60, "violet", (-0.04, -0.10, 0.0), full=3)
-    tube([(-0.42, -0.40, 0.03), (-0.15, -0.41, -0.25), (0.30, -0.40, 0.32)], 0.13, "porcelain")
 
 
 @art("lock")

@@ -12,18 +12,18 @@ const L = (p, s) => p.locator('.screen.live ' + s);
 const hold = async (p) => { const d = await L(p, '.dome').boundingBox(); await p.mouse.move(d.x + d.width / 2, d.y + d.height / 2); await p.mouse.down(); await p.waitForTimeout(1900); await p.addStyleTag({ content: '.dome-dish path{opacity:0!important}' }); };   // the page draws the ring itself, so that it fills
 // Book the doctor the finger tapped, so the three pictures tell one story
 const tapOn = async (p, s, then) => { await L(p, s).first().click(); await L(p, then).first().waitFor(); await p.waitForTimeout(450); };
-const book = async (p) => { await tapOn(p, '.slab .row', '.row:has-text("Video")'); await tapOn(p, '.row:has-text("Video")', '.times'); };
+const book = async (p) => { await tapOn(p, '.rings button', '.keys button:has-text("Video")'); await tapOn(p, '.keys button:has-text("Video")', '.times'); };
 const pay = async (p) => { await book(p); await tapOn(p, '.foot .btn', '.btn:has-text("Pay")'); };
 const paid = async (p) => { await pay(p); await tapOn(p, '.foot .btn', 'h2:has-text("You are booked")'); };
 // Photograph a report and confirm what the app was not sure about
-const read = async (p) => { await tapOn(p, '.keys button', '.kv, .row .v'); while (await L(p, '.row:has-text("Please check")').count()) { await tapOn(p, '.row:has-text("Please check")', '.sheet .foot .btn, .sheet .btn'); await L(p, '.sheet .btn').first().click(); await p.waitForTimeout(700); } await p.waitForTimeout(4000); };
+const read = async (p) => { await tapOn(p, '.keys button', '[aria-label*="Please check"]'); while (await L(p, '[aria-label*="Please check"]').count()) { await tapOn(p, '[aria-label*="Please check"]', '.sheet .foot .btn, .sheet .btn'); await L(p, '.sheet .btn').first().click(); await p.waitForTimeout(700); } await p.waitForTimeout(4000); };
 const HEART = 'svg [aria-label*="Heart"], .body-heart';
 const SHOTS = [   // name, screen, what to do first, what the finger taps next
   ['home', 'home'], ['sos', 'sos', null, '.dome'], ['soshold', 'sos', hold], ['sospending', 'sosPending', null, '.foot .btn'],
   ['body', 'anatomy', null, HEART], ['bodyheart', 'anatomy', (p) => tapOn(p, HEART, '.slab .row:has-text("Heart")'), '.slab .row'], ['heart', 'organ'],
   ['vault', 'ehr', null, '.big-head .key'], ['review', 'upload', read, '.foot .btn'], ['lab', 'labDetail'],
-  ['doctors', 'doctors', null, '.slab .row'], ['booking', 'doctors', book, '.foot .btn'], ['payment', 'doctors', pay, '.foot .btn'], ['booked', 'doctors', paid],
-  ['meds', 'rx', null, '.slab .btn'], ['refill', 'refillCart', null, '.foot .btn'], ['shops', 'refillCart', (p) => tapOn(p, '.foot .btn', '.head:has-text("Which pharmacy")')],
+  ['doctors', 'doctors', null, '.rings button'], ['booking', 'doctors', book, '.foot .btn'], ['payment', 'doctors', pay, '.foot .btn'], ['booked', 'doctors', paid],
+  ['meds', 'rx', null, '.foot .btn'], ['refill', 'refillCart', null, '.foot .btn'], ['shops', 'refillCart', (p) => tapOn(p, '.foot .btn', '.head:has-text("Which pharmacy")')],
   ['share', 'share', null, '.foot .btn'], ['log', 'accessLog'],
 ];
 await Promise.all(['light', 'dark'].map(async (theme) => {

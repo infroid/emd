@@ -7,11 +7,11 @@ const { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } = R
 // One mounted screen. `state` is live, under (kept for a quick way back), or going (being replaced).
 function ScreenFrame({ entry, cfg, nav, state }) {
   const Comp = cfg.comp || (() => <div style={{ padding: 40 }}>Missing screen: {entry.key}</div>);
-  const off = state !== 'live';
+  const off = state !== 'live', A = useAbha(), lang = cfg.hi && A.lang === 'hi' ? 'hi' : 'en';
   return (
-    <div className={`screen ${state} ${cfg.tabs ? 'has-tabs' : ''} ${cfg.dark ? 'night' : ''}`}
+    <div className={`screen ${state} ${cfg.tabs ? 'has-tabs' : ''} ${cfg.dark ? 'night' : ''}`} lang={lang}
       data-screen-label={entry.key} data-eid={entry.id} tabIndex={-1} aria-hidden={off || undefined} inert={off ? '' : undefined}>
-      <Comp nav={nav} params={entry.params} />
+      <Tongue.Provider value={lang}><Comp nav={nav} params={entry.params} /></Tongue.Provider>
     </div>
   );
 }
@@ -125,9 +125,9 @@ function App() {
     <>
       {!bare && (
         <div className="stage-controls">
-          <button className="stage-btn" aria-pressed={!/^(dx|wa|px)/.test(top.key)} onClick={() => nav.reset('home')}><I name="person-heart" /> Patient</button>
-          <button className="stage-btn" aria-pressed={/^(dx|px)/.test(top.key)} onClick={() => nav.reset('dxToday')}><i className="bi bi-clipboard2-pulse" /> Clinic</button>
-          <button className="stage-btn" aria-pressed={/^wa/.test(top.key)} onClick={() => nav.reset('waBook')}><i className="bi bi-chat-dots" /> WhatsApp</button>
+          <button className="stage-btn" aria-pressed={!/^(dx|px)/.test(top.key)} onClick={() => nav.reset('home')}><I name="person-heart" /> Patient</button>
+          <button className="stage-btn" aria-pressed={/^(dx|px(?!Book))/.test(top.key)} onClick={() => nav.reset('dxToday')}><i className="bi bi-clipboard2-pulse" /> Clinic</button>
+          <button className="stage-btn" aria-pressed={top.key === 'pxBook'} onClick={() => nav.reset('pxBook')}><i className="bi bi-globe2" /> Booking page</button>
           <span className="stage-gap" />
           <button className="stage-btn" aria-pressed={simOff} onClick={() => { const n = !simOff; setSimOff(n); window.NetSim && window.NetSim.set(n); }}>
             <i className={`bi bi-${simOff ? 'wifi-off' : 'wifi'}`} /> {simOff ? 'Offline (on)' : 'Simulate offline'}
