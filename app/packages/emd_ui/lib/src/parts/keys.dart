@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../icons/emd_icon.dart';
 import '../icons/emd_icons.dart';
 import '../icons/obj.dart';
+import '../layout/whole_words.dart';
 import '../material/pressable.dart';
 import '../material/relief.dart';
 import '../material/soft_press.dart';
@@ -208,7 +209,9 @@ class _KeyWithWord extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          Text(item.label, textAlign: TextAlign.center, style: _style(c, on)),
+          WholeWords(
+            child: Text(item.label, textAlign: TextAlign.center, style: _style(c, on)),
+          ),
           if (item.sub != null)
             Text(
               item.sub!,

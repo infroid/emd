@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import '../layout/whole_words.dart';
 import '../material/pressable.dart';
 import '../material/relief.dart';
 import '../material/soft_press.dart';
@@ -160,13 +161,16 @@ class EmdDial extends StatelessWidget {
   }
 }
 
-/// The one number on a disc.
+/// The one number on a disc. It never breaks into two lines: a long one, such as 124/79, gets smaller.
 class DiscNumber extends StatelessWidget {
   const DiscNumber(this.words, {super.key});
   final String words;
 
   @override
-  Widget build(BuildContext context) => Text(words, style: EmdType.hero.copyWith(color: context.c.fg));
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Text(words, style: EmdType.hero.copyWith(color: context.c.fg)),
+  );
 }
 
 class DiscTitle extends StatelessWidget {
@@ -174,10 +178,12 @@ class DiscTitle extends StatelessWidget {
   final String words;
 
   @override
-  Widget build(BuildContext context) => Text(
-    words,
-    textAlign: TextAlign.center,
-    style: EmdType.title.copyWith(color: context.c.fg),
+  Widget build(BuildContext context) => WholeWords(
+    child: Text(
+      words,
+      textAlign: TextAlign.center,
+      style: EmdType.title.copyWith(color: context.c.fg),
+    ),
   );
 }
 

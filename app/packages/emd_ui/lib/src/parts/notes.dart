@@ -182,17 +182,16 @@ class EmdMore extends StatefulWidget {
 class _EmdMoreState extends State<EmdMore> {
   late bool _open = widget.open;
 
-  Widget get _body => _open
-      ? Padding(
-          padding: const EdgeInsets.only(bottom: 18),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
-        )
-      : const SizedBox(width: double.infinity);
-
   @override
   Widget build(BuildContext context) {
     final c = context.c, quiet = widget.quiet;
     final style = quiet ? EmdType.small.copyWith(color: c.muted) : EmdType.text.semi.copyWith(color: c.fg);
+    final body = _open
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 18),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
+          )
+        : const SizedBox(width: double.infinity);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -220,16 +219,16 @@ class _EmdMoreState extends State<EmdMore> {
             ),
           ),
         ),
-        // an AnimatedSize that takes no time lays itself out twice at once, which Flutter forbids
+        // without movement it opens at once: a size that is animated in no time is measured twice in one frame
         if (context.still)
-          _body
+          body
         else
           AnimatedSize(
             duration: EmdMotion.move,
             curve: EmdMotion.settle,
             alignment: Alignment.topCenter,
             clipBehavior: Clip.none,
-            child: _body,
+            child: body,
           ),
       ],
     );
