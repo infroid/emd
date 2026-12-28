@@ -48,24 +48,35 @@ class _ReadInEitherState extends State<ReadInEither> {
   @override
   Widget build(BuildContext context) {
     final now = _language ?? Localizations.localeOf(context).languageCode, hindi = now == 'hi';
-    return Localizations.override(
-      context: context,
-      locale: Locale(now),
+    return InTongue(
+      Locale(now),
       child: Builder(
-        builder: (context) => InLanguage(
-          words: context.dependOnInheritedWidgetOfExactType<FrameWordsScope>()!.wordsOf,
-          child: Builder(
-            builder: (context) => widget.builder(
-              context,
-              EmdKey.letters(
-                hindi ? 'EN' : 'हि',
-                label: hindi ? 'Show in English' : 'हिन्दी में देखें',
-                onPressed: () => setState(() => _language = hindi ? 'en' : 'hi'),
-              ),
-            ),
+        builder: (context) => widget.builder(
+          context,
+          EmdKey.letters(
+            hindi ? 'EN' : 'हि',
+            label: hindi ? 'Show in English' : 'हिन्दी में देखें',
+            onPressed: () => setState(() => _language = hindi ? 'en' : 'hi'),
           ),
         ),
       ),
     );
   }
+}
+
+/// Everything below speaks [locale], also the words of the frame and the way to write a day.
+class InTongue extends StatelessWidget {
+  const InTongue(this.locale, {super.key, required this.child});
+  final Locale locale;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Localizations.override(
+    context: context,
+    locale: locale,
+    child: Builder(
+      builder: (context) =>
+          InLanguage(words: context.dependOnInheritedWidgetOfExactType<FrameWordsScope>()!.wordsOf, child: child),
+    ),
+  );
 }

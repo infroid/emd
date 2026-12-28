@@ -38,6 +38,12 @@ abstract interface class PhoneTools {
 
   /// What a QR code in front of the camera says.
   Future<String?> scanCode();
+
+  /// The light of the camera while it looks for a code.
+  Future<void> light({required bool on});
+
+  /// The screen as bright as it goes, for a code that somebody else scans. Off: as the person had it.
+  Future<void> brighten({required bool on});
   Future<PhonePlace?> whereAmI();
 
   /// Opens the dialler with this number. The person presses call.
@@ -60,7 +66,10 @@ abstract interface class PhoneTools {
 /// The phone, played. Every tool works at once with made-up results. [notes] says what a real phone would have done, the app shows it
 /// in a short message.
 class PretendPhone implements PhoneTools {
-  PretendPhone({this.code = 'https://counter.example.com/lakeside', this.refuses = const {}});
+  PretendPhone({this.code = _counter, this.refuses = const {}});
+
+  /// The QR code of the counter in the samples.
+  static const _counter = 'https://phr.example.com/share-profile?hip-id=lakeside&counter-id=07';
 
   /// What the next scan reads.
   String code;
@@ -96,6 +105,11 @@ class PretendPhone implements PhoneTools {
       PickedFile(name: 'lab report.pdf', mime: 'application/pdf', bytes: utf8.encode('%PDF-1.4 sample'), pages: 2);
   @override
   Future<String?> scanCode() async => refuses.contains(PhonePermission.camera) ? null : code;
+  @override
+  Future<void> light({required bool on}) async => _note('Preview: the camera light would go ${on ? 'on' : 'off'}');
+  @override
+  Future<void> brighten({required bool on}) async =>
+      _note('Preview: the screen would be ${on ? 'as bright as it goes' : 'as bright as before'}');
   @override
   Future<PhonePlace?> whereAmI() async => refuses.contains(PhonePermission.location)
       ? null
