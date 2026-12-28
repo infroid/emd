@@ -615,11 +615,11 @@ function ScreenPxConsent({ nav }) {
           <div className="gap" />
         </> : <StateEmpty obj="lock" title={tr('No one can see it now', 'अब कोई नहीं देख सकता')}>{tr('What was already seen or saved stays with them.', 'जो देखा या सहेजा जा चुका है, वह उनके पास रहेगा।')}</StateEmpty>}
         <div className="gap" />
-        <Slab><MRow pic="seen" title={tr('Who saw your records', 'मेरे रिकॉर्ड किसने देखे')} sub={tr('3 views this week', 'इस हफ़्ते 3 बार')} onClick={() => nav.push('accessLog')} /></Slab>
+        <Slab><MRow pic="seen" title={tr('Who saw your records', 'आपके रिकॉर्ड किसने देखे')} sub={tr('3 views this week', 'इस हफ़्ते 3 बार')} onClick={() => nav.push('accessLog')} /></Slab>
         <SectionLabel>{tr('Only if you agree', 'केवल आपकी सहमति से')}</SectionLabel>
         <Slab>
           {use('care', 'bell', tr('Reminders', 'याद दिलाना'), tr('Check-ins and follow-up', 'हाल-चाल और अगली विज़िट'))}
-          {use('improve', 'report', tr('Improve EMD', 'EMD को बेहतर बनाना'), tr('With your anonymised data', 'मेरे डेटा से, नाम हटाकर'))}
+          {use('improve', 'report', tr('Improve EMD', 'EMD को बेहतर बनाना'), tr('With your anonymised data', 'आपके डेटा से, नाम हटाकर'))}
         </Slab>
       </div>
       {open && <PxGrantSheet g={open} nav={nav} onClose={() => setOpen(null)} />}
