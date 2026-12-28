@@ -140,6 +140,7 @@ class _Rows extends StatelessWidget {
             lead: EmdAvatar('SM'),
             onPressed: _nothing,
           ),
+          const EmdRow('Two kinds of record', end: EmdStatus('New'), arrow: true, onPressed: _nothing),
           const EmdRow('Delete account', icon: EmdIcons.trash, danger: true, onPressed: _nothing),
           const EmdRow(
             'Vitamin D',

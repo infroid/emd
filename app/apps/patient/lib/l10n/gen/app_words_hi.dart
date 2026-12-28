@@ -94,6 +94,346 @@ class AppWordsHi extends AppWords {
   String get sessionEnded => 'आप साइन आउट हैं। फिर से साइन इन करें।';
 
   @override
+  String get abhaConsentShow => 'दिखाएँ';
+
+  @override
+  String abhaConsentRequests(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'अनुरोध $n', zero: 'अनुरोध');
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentActive => 'सक्रिय';
+
+  @override
+  String get abhaConsentHistory => 'इतिहास';
+
+  @override
+  String get abhaConsentUntilYes => 'आपकी मंज़ूरी तक ये कुछ नहीं देख सकते';
+
+  @override
+  String get abhaConsentTheySee => 'ये कुछ रिकॉर्ड देख सकते हैं';
+
+  @override
+  String get abhaConsentNoRequests => 'कोई अनुरोध बाकी नहीं';
+
+  @override
+  String get abhaConsentSeeActive => 'देखें किसके पास पहुँच है';
+
+  @override
+  String get abhaConsentNoOne => 'किसी के पास पहुँच नहीं';
+
+  @override
+  String get abhaConsentSeeRequests => 'अनुरोध देखें';
+
+  @override
+  String get abhaConsentNoHistory => 'यहाँ अभी कुछ नहीं';
+
+  @override
+  String abhaConsentHoursAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n घंटे पहले', zero: 'अभी-अभी');
+    return '$_temp0';
+  }
+
+  @override
+  String abhaConsentEndsIn(String time) {
+    return '$time में खत्म';
+  }
+
+  @override
+  String abhaConsentOver(String outcome) {
+    String _temp0 = intl.Intl.selectLogic(outcome, {'denied': 'मना किया', 'stopped': 'रोका गया', 'other': 'समाप्त'});
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentPurpose => 'उद्देश्य';
+
+  @override
+  String get abhaConsentWho => 'कौन';
+
+  @override
+  String get abhaConsentRecords => 'रिकॉर्ड';
+
+  @override
+  String get abhaConsentLinkFirst => 'पहले अपना ABHA जोड़ें';
+
+  @override
+  String get abhaConsentLink => 'ABHA खोलें';
+
+  @override
+  String get abhaConsentRequest => 'सहमति का अनुरोध';
+
+  @override
+  String abhaConsentShare(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {
+      'careManagement': 'चल रही देखभाल के लिए साझा करें?',
+      'breakTheGlass': 'आपातकालीन इलाज के लिए साझा करें?',
+      'publicHealth': 'जन स्वास्थ्य रिपोर्ट के लिए साझा करें?',
+      'healthcarePayment': 'बीमा क्लेम के लिए साझा करें?',
+      'diseaseResearch': 'मेडिकल शोध के लिए साझा करें?',
+      'other': 'अपने अनुरोध पर साझा करें?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentOnlyTicked => 'सिर्फ़ चुने हुए रिकॉर्ड साझा होंगे';
+
+  @override
+  String get abhaConsentViewOnly => 'सिर्फ़ देखना';
+
+  @override
+  String abhaConsentSayDates(String dates) {
+    return '$dates के रिकॉर्ड। तारीखें बदलें';
+  }
+
+  @override
+  String abhaConsentSayDays(String time) {
+    return '$time तक सिर्फ़ देखना, फिर अपने-आप समाप्त। समय बदलें';
+  }
+
+  @override
+  String get abhaConsentReportThis => 'शिकायत करें';
+
+  @override
+  String get abhaConsentLater => 'बाद में तय करें';
+
+  @override
+  String get abhaConsentDetails => 'विवरण';
+
+  @override
+  String get abhaConsentAccess => 'पहुँच';
+
+  @override
+  String get abhaConsentNoDownload => 'सिर्फ़ देखना, डाउनलोड नहीं';
+
+  @override
+  String get abhaConsentCheck => 'जाँच';
+
+  @override
+  String abhaConsentInRegister(String day) {
+    return 'राष्ट्रीय चिकित्सा रजिस्टर, आखिरी जाँच $day';
+  }
+
+  @override
+  String abhaConsentInFacilities(String day) {
+    return 'ABDM स्वास्थ्य सुविधा रजिस्ट्री, आखिरी जाँच $day';
+  }
+
+  @override
+  String get abhaConsentYourAddress => 'आपका ABHA पता';
+
+  @override
+  String get abhaConsentRegistration => 'चिकित्सा पंजीकरण';
+
+  @override
+  String get abhaConsentFacilityId => 'HFR सुविधा ID';
+
+  @override
+  String get abhaConsentClaim => 'क्लेम नंबर';
+
+  @override
+  String get abhaConsentType => 'अनुरोध करने वाला';
+
+  @override
+  String get abhaConsentInformationUser => 'स्वास्थ्य सूचना उपयोगकर्ता';
+
+  @override
+  String get abhaConsentManager => 'प्रबंधक';
+
+  @override
+  String get abhaConsentSeeRawRequest => 'मूल अनुरोध देखें';
+
+  @override
+  String get abhaConsentSeeRaw => 'मूल सहमति देखें';
+
+  @override
+  String get abhaConsentDeny => 'मना करें';
+
+  @override
+  String abhaConsentApproveFor(String time) {
+    return '$time की मंज़ूरी दें';
+  }
+
+  @override
+  String get abhaConsentSending => 'भेज रहे हैं…';
+
+  @override
+  String get abhaConsentRecallLater => 'बाद में रोकने पर भी, देखा या सहेजा हुआ वापस नहीं आता।';
+
+  @override
+  String get abhaConsentRecall => 'जो देखा या सहेजा गया, वह वापस नहीं आता।';
+
+  @override
+  String get abhaConsentPickOne => 'मंज़ूरी के लिए कम से कम एक चुनें';
+
+  @override
+  String get abhaConsentGiven => 'सहमति दी गई';
+
+  @override
+  String get abhaConsentReceipt => 'रसीद';
+
+  @override
+  String get abhaConsentDenied => 'मना किया। कुछ साझा नहीं हुआ';
+
+  @override
+  String get abhaConsentOffline => 'आप ऑफ़लाइन हैं। कुछ नहीं बदला';
+
+  @override
+  String get abhaConsentUnsure => 'जवाब नहीं आया। हो सकता है यह हो गया हो';
+
+  @override
+  String get abhaConsentNotDone => 'यह नहीं हुआ। कुछ नहीं बदला';
+
+  @override
+  String get abhaConsentRequestGone => 'यह अनुरोध अब उपलब्ध नहीं है';
+
+  @override
+  String get abhaConsentSeeAll => 'अपनी सहमतियाँ देखें';
+
+  @override
+  String get abhaConsentWhichDates => 'कब के रिकॉर्ड?';
+
+  @override
+  String abhaConsentAsked(String what) {
+    return 'माँगे गए: $what।';
+  }
+
+  @override
+  String abhaConsentAskedTime(String time) {
+    return 'माँगा गया: $time। फिर अपने-आप समाप्त।';
+  }
+
+  @override
+  String get abhaConsentFrom => 'से';
+
+  @override
+  String get abhaConsentTo => 'तक';
+
+  @override
+  String get abhaConsentDone => 'हो गया';
+
+  @override
+  String get abhaConsentHowLong => 'पहुँच कब तक?';
+
+  @override
+  String abhaConsentUntil(String day) {
+    return '$day तक';
+  }
+
+  @override
+  String abhaConsentOpened(int n, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n बार खोला गया, आखिरी $day',
+      one: 'एक बार खोला गया, $day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentNotOpened => 'अभी नहीं खोला गया';
+
+  @override
+  String get abhaConsentOpenedSome => 'रिकॉर्ड खोले गए';
+
+  @override
+  String get abhaConsentYouGave => 'आपने सहमति दी';
+
+  @override
+  String get abhaConsentId => 'सहमति ID';
+
+  @override
+  String get abhaConsentEnds => 'समाप्ति';
+
+  @override
+  String get abhaConsentSignature => 'हस्ताक्षर';
+
+  @override
+  String get abhaConsentSigned => 'हस्ताक्षरित, HIE-CM';
+
+  @override
+  String get abhaConsentUnsigned => 'अभी हस्ताक्षर नहीं';
+
+  @override
+  String get abhaConsentStop => 'साझा करना रोकें';
+
+  @override
+  String get abhaConsentStopping => 'रोक रहे हैं…';
+
+  @override
+  String get abhaConsentStopSure => 'साझा करना रोकें?';
+
+  @override
+  String get abhaConsentStopsNow => 'यह सहमति तुरंत समाप्त होगी।';
+
+  @override
+  String get abhaConsentKeep => 'साझा रखें';
+
+  @override
+  String get abhaConsentStopYes => 'रोकें';
+
+  @override
+  String abhaConsentSayCloses(String who) {
+    return '$who की पहुँच बंद होगी';
+  }
+
+  @override
+  String get abhaConsentStopped => 'साझा करना रुक गया';
+
+  @override
+  String get abhaConsentStopOffline => 'आप ऑफ़लाइन हैं। साझा करना नहीं रुका';
+
+  @override
+  String get abhaConsentStopUnsure => 'जवाब नहीं आया। साझा करना शायद अब भी चालू है';
+
+  @override
+  String get abhaConsentStopFailed => 'यह नहीं हुआ। साझा करना जारी है';
+
+  @override
+  String get abhaConsentInactive => 'यह सहमति अब सक्रिय नहीं है';
+
+  @override
+  String get abhaConsentReportRequest => 'इस अनुरोध की शिकायत';
+
+  @override
+  String get abhaConsentReportMisuse => 'गलत इस्तेमाल की शिकायत';
+
+  @override
+  String get abhaConsentReportOpen => 'हम जाँच करेंगे। आपकी मंज़ूरी तक कुछ साझा नहीं होगा।';
+
+  @override
+  String get abhaConsentReportRuns => 'हम जाँच करेंगे। आपके रोकने तक साझा करना जारी रहेगा।';
+
+  @override
+  String get abhaConsentReportWhat => 'क्या गलत लगता है?';
+
+  @override
+  String get abhaConsentReportHelp => 'इसे खाली छोड़ सकते हैं';
+
+  @override
+  String get abhaConsentReportSend => 'शिकायत भेजें';
+
+  @override
+  String abhaConsentReported(String reference) {
+    return 'शिकायत दर्ज। आपका नंबर $reference है';
+  }
+
+  @override
+  String get abhaConsentReportChat => 'हमसे बात करें';
+
+  @override
+  String get abhaConsentReportOffline => 'आप ऑफ़लाइन हैं। शिकायत नहीं भेजी गई';
+
+  @override
+  String get abhaConsentReportUnsure => 'जवाब नहीं आया। हो सकता है शिकायत चली गई हो';
+
+  @override
+  String get abhaConsentReportFailed => 'यह नहीं हुआ। शिकायत नहीं भेजी गई';
+
+  @override
   String get doctorsTitle => 'डॉक्टर खोजें';
 
   @override
@@ -5659,6 +5999,152 @@ class AppWordsHi extends AppWords {
   @override
   String measureUnit(String unit) {
     String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'कदम', 'glasses': 'गिलास', 'other': '$unit'});
+    return '$_temp0';
+  }
+
+  @override
+  String get consentYou => 'आप';
+
+  @override
+  String get consentNothingYet => 'अभी कुछ साझा नहीं';
+
+  @override
+  String get consentNotVerified => 'पुष्टि नहीं हुई';
+
+  @override
+  String consentKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'डॉक्टर से मुलाकात',
+      'diagnosticReport': 'जाँच रिपोर्ट',
+      'prescription': 'पर्ची',
+      'dischargeSummary': 'छुट्टी का कागज़',
+      'immunization': 'टीका',
+      'invoice': 'बिल',
+      'wellness': 'सेहत का रिकॉर्ड',
+      'other': 'सेहत का कागज़',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentParty(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'doctor': 'डॉक्टर',
+      'hospital': 'अस्पताल या लैब',
+      'insurer': 'बीमा कंपनी',
+      'other': 'ऐप',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentPurpose(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {
+      'careManagement': 'देखभाल',
+      'breakTheGlass': 'आपातकालीन पहुँच',
+      'publicHealth': 'सार्वजनिक स्वास्थ्य',
+      'healthcarePayment': 'इलाज का भुगतान',
+      'diseaseResearch': 'बीमारी पर शोध',
+      'other': 'आपका अपना अनुरोध',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentWhy(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {
+      'careManagement': 'आपके चल रहे इलाज के लिए',
+      'breakTheGlass': 'आपातकालीन इलाज के लिए',
+      'publicHealth': 'सार्वजनिक स्वास्थ्य रिपोर्ट के लिए',
+      'healthcarePayment': 'आपके बीमा क्लेम के लिए',
+      'diseaseResearch': 'मेडिकल शोध के लिए',
+      'other': 'आपके अपने अनुरोध पर',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentAsksFor(String who, int n) {
+    return '$who $n तरह के रिकॉर्ड देखना चाहते हैं';
+  }
+
+  @override
+  String consentCanSee(String who, int n) {
+    return '$who $n तरह के रिकॉर्ड देख सकते हैं';
+  }
+
+  @override
+  String consentCanSeeFacts(String who) {
+    return '$who आपकी आपातकालीन जानकारी देख सकते हैं';
+  }
+
+  @override
+  String consentViewDated(String dates) {
+    return 'केवल देखना, $dates के रिकॉर्ड';
+  }
+
+  @override
+  String consentDates(String from, String to) {
+    return '$from से $to';
+  }
+
+  @override
+  String consentUnit(String unit, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'घंटे', one: 'घंटा');
+    String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'महीने', one: 'महीना');
+    String _temp2 = intl.Intl.selectLogic(unit, {'hour': '$_temp0', 'month': '$_temp1', 'year': 'साल', 'other': 'दिन'});
+    return '$_temp2';
+  }
+
+  @override
+  String get consentLeft => 'बाकी';
+
+  @override
+  String get consentIfYes => 'आपकी हाँ पर';
+
+  @override
+  String consentSayLeft(String time) {
+    return '$time बाकी, फिर पहुँच अपने आप बंद';
+  }
+
+  @override
+  String consentSayIfYes(String time) {
+    return 'आपकी हाँ पर $time, फिर पहुँच अपने आप बंद';
+  }
+
+  @override
+  String consentSayAsks(String who) {
+    return '$who आपके रिकॉर्ड देखना चाहते हैं। अभी कुछ साझा नहीं हुआ।';
+  }
+
+  @override
+  String consentSaySees(String who) {
+    return 'आपके रिकॉर्ड इनके लिए खुले हैं: $who';
+  }
+
+  @override
+  String consentDoctorChecked(String day) {
+    return 'NMC से पुष्टि हुई, $day';
+  }
+
+  @override
+  String get consentPlaceChecked => 'ABDM की अस्पताल सूची से पुष्टि हुई';
+
+  @override
+  String get consentNotChecked => 'किसी सरकारी सूची से इनकी पुष्टि नहीं हुई।';
+
+  @override
+  String get consentGone => 'यह सहमति अब उपलब्ध नहीं है';
+
+  @override
+  String emergencyFact(String fact) {
+    String _temp0 = intl.Intl.selectLogic(fact, {
+      'bloodGroup': 'ब्लड ग्रुप',
+      'allergies': 'एलर्जी',
+      'currentMedicines': 'चल रही दवाएँ',
+      'activeConditions': 'मौजूदा बीमारियाँ',
+      'other': 'आपातकालीन सारांश',
+    });
     return '$_temp0';
   }
 }

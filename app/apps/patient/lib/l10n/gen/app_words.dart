@@ -257,6 +257,588 @@ abstract class AppWords {
   /// **'You are signed out. Sign in again.'**
   String get sessionEnded;
 
+  /// No description provided for @abhaConsentShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get abhaConsentShow;
+
+  /// No description provided for @abhaConsentRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Requests} other{Requests {n}}}'**
+  String abhaConsentRequests(int n);
+
+  /// No description provided for @abhaConsentActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get abhaConsentActive;
+
+  /// No description provided for @abhaConsentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get abhaConsentHistory;
+
+  /// No description provided for @abhaConsentUntilYes.
+  ///
+  /// In en, this message translates to:
+  /// **'They see nothing until you approve'**
+  String get abhaConsentUntilYes;
+
+  /// No description provided for @abhaConsentTheySee.
+  ///
+  /// In en, this message translates to:
+  /// **'They can see some records'**
+  String get abhaConsentTheySee;
+
+  /// No description provided for @abhaConsentNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests waiting'**
+  String get abhaConsentNoRequests;
+
+  /// No description provided for @abhaConsentSeeActive.
+  ///
+  /// In en, this message translates to:
+  /// **'See who has access'**
+  String get abhaConsentSeeActive;
+
+  /// No description provided for @abhaConsentNoOne.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has access'**
+  String get abhaConsentNoOne;
+
+  /// No description provided for @abhaConsentSeeRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'See requests'**
+  String get abhaConsentSeeRequests;
+
+  /// No description provided for @abhaConsentNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get abhaConsentNoHistory;
+
+  /// No description provided for @abhaConsentHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Just now} other{{n} h ago}}'**
+  String abhaConsentHoursAgo(int n);
+
+  /// No description provided for @abhaConsentEndsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends in {time}'**
+  String abhaConsentEndsIn(String time);
+
+  /// No description provided for @abhaConsentOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{outcome, select, denied{Denied} stopped{Stopped} other{Ended}}'**
+  String abhaConsentOver(String outcome);
+
+  /// No description provided for @abhaConsentPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get abhaConsentPurpose;
+
+  /// No description provided for @abhaConsentWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who'**
+  String get abhaConsentWho;
+
+  /// No description provided for @abhaConsentRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get abhaConsentRecords;
+
+  /// No description provided for @abhaConsentLinkFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Link your ABHA first'**
+  String get abhaConsentLinkFirst;
+
+  /// No description provided for @abhaConsentLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Open ABHA'**
+  String get abhaConsentLink;
+
+  /// No description provided for @abhaConsentRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent request'**
+  String get abhaConsentRequest;
+
+  /// No description provided for @abhaConsentShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{purpose, select, careManagement{Share for your ongoing care?} breakTheGlass{Share for emergency treatment?} publicHealth{Share for public health reporting?} healthcarePayment{Share for your insurance claim?} diseaseResearch{Share for medical research?} other{Share at your own request?}}'**
+  String abhaConsentShare(String purpose);
+
+  /// No description provided for @abhaConsentOnlyTicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what you tick is shared'**
+  String get abhaConsentOnlyTicked;
+
+  /// No description provided for @abhaConsentViewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get abhaConsentViewOnly;
+
+  /// No description provided for @abhaConsentSayDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Records dated {dates}. Change the dates'**
+  String abhaConsentSayDates(String dates);
+
+  /// No description provided for @abhaConsentSayDays.
+  ///
+  /// In en, this message translates to:
+  /// **'View only for {time}, then it ends by itself. Change how long'**
+  String abhaConsentSayDays(String time);
+
+  /// No description provided for @abhaConsentReportThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this'**
+  String get abhaConsentReportThis;
+
+  /// No description provided for @abhaConsentLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide later'**
+  String get abhaConsentLater;
+
+  /// No description provided for @abhaConsentDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get abhaConsentDetails;
+
+  /// No description provided for @abhaConsentAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Access'**
+  String get abhaConsentAccess;
+
+  /// No description provided for @abhaConsentNoDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'View only, no download'**
+  String get abhaConsentNoDownload;
+
+  /// No description provided for @abhaConsentCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get abhaConsentCheck;
+
+  /// No description provided for @abhaConsentInRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'National Medical Register, last checked {day}'**
+  String abhaConsentInRegister(String day);
+
+  /// No description provided for @abhaConsentInFacilities.
+  ///
+  /// In en, this message translates to:
+  /// **'ABDM Health Facility Registry, last checked {day}'**
+  String abhaConsentInFacilities(String day);
+
+  /// No description provided for @abhaConsentYourAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ABHA address'**
+  String get abhaConsentYourAddress;
+
+  /// No description provided for @abhaConsentRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical registration'**
+  String get abhaConsentRegistration;
+
+  /// No description provided for @abhaConsentFacilityId.
+  ///
+  /// In en, this message translates to:
+  /// **'HFR facility ID'**
+  String get abhaConsentFacilityId;
+
+  /// No description provided for @abhaConsentClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim number'**
+  String get abhaConsentClaim;
+
+  /// No description provided for @abhaConsentType.
+  ///
+  /// In en, this message translates to:
+  /// **'Requester type'**
+  String get abhaConsentType;
+
+  /// No description provided for @abhaConsentInformationUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Information User'**
+  String get abhaConsentInformationUser;
+
+  /// No description provided for @abhaConsentManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Managed by'**
+  String get abhaConsentManager;
+
+  /// No description provided for @abhaConsentSeeRawRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'See the raw request'**
+  String get abhaConsentSeeRawRequest;
+
+  /// No description provided for @abhaConsentSeeRaw.
+  ///
+  /// In en, this message translates to:
+  /// **'See the raw consent'**
+  String get abhaConsentSeeRaw;
+
+  /// No description provided for @abhaConsentDeny.
+  ///
+  /// In en, this message translates to:
+  /// **'Deny'**
+  String get abhaConsentDeny;
+
+  /// No description provided for @abhaConsentApproveFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve for {time}'**
+  String abhaConsentApproveFor(String time);
+
+  /// No description provided for @abhaConsentSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get abhaConsentSending;
+
+  /// No description provided for @abhaConsentRecallLater.
+  ///
+  /// In en, this message translates to:
+  /// **'If you stop later, what was seen or saved can’t be taken back.'**
+  String get abhaConsentRecallLater;
+
+  /// No description provided for @abhaConsentRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'What was seen or saved can’t be taken back.'**
+  String get abhaConsentRecall;
+
+  /// No description provided for @abhaConsentPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'To approve, pick at least one'**
+  String get abhaConsentPickOne;
+
+  /// No description provided for @abhaConsentGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent given'**
+  String get abhaConsentGiven;
+
+  /// No description provided for @abhaConsentReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get abhaConsentReceipt;
+
+  /// No description provided for @abhaConsentDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied. Nothing was shared'**
+  String get abhaConsentDenied;
+
+  /// No description provided for @abhaConsentOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Nothing was changed'**
+  String get abhaConsentOffline;
+
+  /// No description provided for @abhaConsentUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. It may have gone through'**
+  String get abhaConsentUnsure;
+
+  /// No description provided for @abhaConsentNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Nothing was changed'**
+  String get abhaConsentNotDone;
+
+  /// No description provided for @abhaConsentRequestGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer available'**
+  String get abhaConsentRequestGone;
+
+  /// No description provided for @abhaConsentSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See your consents'**
+  String get abhaConsentSeeAll;
+
+  /// No description provided for @abhaConsentWhichDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Records from when?'**
+  String get abhaConsentWhichDates;
+
+  /// No description provided for @abhaConsentAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'They asked for {what}.'**
+  String abhaConsentAsked(String what);
+
+  /// No description provided for @abhaConsentAskedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'They asked for {time}. It ends by itself.'**
+  String abhaConsentAskedTime(String time);
+
+  /// No description provided for @abhaConsentFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get abhaConsentFrom;
+
+  /// No description provided for @abhaConsentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get abhaConsentTo;
+
+  /// No description provided for @abhaConsentDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get abhaConsentDone;
+
+  /// No description provided for @abhaConsentHowLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Access for how long?'**
+  String get abhaConsentHowLong;
+
+  /// No description provided for @abhaConsentUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {day}'**
+  String abhaConsentUntil(String day);
+
+  /// No description provided for @abhaConsentOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Opened once, {day}} other{Opened {n} times, last {day}}}'**
+  String abhaConsentOpened(int n, String day);
+
+  /// No description provided for @abhaConsentNotOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Not opened yet'**
+  String get abhaConsentNotOpened;
+
+  /// No description provided for @abhaConsentOpenedSome.
+  ///
+  /// In en, this message translates to:
+  /// **'Records opened'**
+  String get abhaConsentOpenedSome;
+
+  /// No description provided for @abhaConsentYouGave.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave consent'**
+  String get abhaConsentYouGave;
+
+  /// No description provided for @abhaConsentId.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent ID'**
+  String get abhaConsentId;
+
+  /// No description provided for @abhaConsentEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get abhaConsentEnds;
+
+  /// No description provided for @abhaConsentSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature'**
+  String get abhaConsentSignature;
+
+  /// No description provided for @abhaConsentSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed, HIE-CM'**
+  String get abhaConsentSigned;
+
+  /// No description provided for @abhaConsentUnsigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed yet'**
+  String get abhaConsentUnsigned;
+
+  /// No description provided for @abhaConsentStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get abhaConsentStop;
+
+  /// No description provided for @abhaConsentStopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping…'**
+  String get abhaConsentStopping;
+
+  /// No description provided for @abhaConsentStopSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing?'**
+  String get abhaConsentStopSure;
+
+  /// No description provided for @abhaConsentStopsNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This consent ends at once.'**
+  String get abhaConsentStopsNow;
+
+  /// No description provided for @abhaConsentKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep sharing'**
+  String get abhaConsentKeep;
+
+  /// No description provided for @abhaConsentStopYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get abhaConsentStopYes;
+
+  /// No description provided for @abhaConsentSayCloses.
+  ///
+  /// In en, this message translates to:
+  /// **'The way to {who} closes'**
+  String abhaConsentSayCloses(String who);
+
+  /// No description provided for @abhaConsentStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing stopped'**
+  String get abhaConsentStopped;
+
+  /// No description provided for @abhaConsentStopOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Sharing was not stopped'**
+  String get abhaConsentStopOffline;
+
+  /// No description provided for @abhaConsentStopUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Sharing may still be on'**
+  String get abhaConsentStopUnsure;
+
+  /// No description provided for @abhaConsentStopFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Sharing goes on'**
+  String get abhaConsentStopFailed;
+
+  /// No description provided for @abhaConsentInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This consent is no longer active'**
+  String get abhaConsentInactive;
+
+  /// No description provided for @abhaConsentReportRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this request'**
+  String get abhaConsentReportRequest;
+
+  /// No description provided for @abhaConsentReportMisuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Report misuse'**
+  String get abhaConsentReportMisuse;
+
+  /// No description provided for @abhaConsentReportOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'We look into it. Nothing is shared until you approve.'**
+  String get abhaConsentReportOpen;
+
+  /// No description provided for @abhaConsentReportRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'We look into it. Sharing goes on until you stop it.'**
+  String get abhaConsentReportRuns;
+
+  /// No description provided for @abhaConsentReportWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What looks wrong?'**
+  String get abhaConsentReportWhat;
+
+  /// No description provided for @abhaConsentReportHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this empty'**
+  String get abhaConsentReportHelp;
+
+  /// No description provided for @abhaConsentReportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get abhaConsentReportSend;
+
+  /// No description provided for @abhaConsentReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported. Your number is {reference}'**
+  String abhaConsentReported(String reference);
+
+  /// No description provided for @abhaConsentReportChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with us'**
+  String get abhaConsentReportChat;
+
+  /// No description provided for @abhaConsentReportOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. The report was not sent'**
+  String get abhaConsentReportOffline;
+
+  /// No description provided for @abhaConsentReportUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. The report may have been sent'**
+  String get abhaConsentReportUnsure;
+
+  /// No description provided for @abhaConsentReportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. The report was not sent'**
+  String get abhaConsentReportFailed;
+
   /// No description provided for @doctorsTitle.
   ///
   /// In en, this message translates to:
@@ -8110,6 +8692,150 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{unit, select, steps{steps} glasses{glasses} other{{unit}}}'**
   String measureUnit(String unit);
+
+  /// No description provided for @consentYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get consentYou;
+
+  /// No description provided for @consentNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing shared yet'**
+  String get consentNothingYet;
+
+  /// No description provided for @consentNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified'**
+  String get consentNotVerified;
+
+  /// No description provided for @consentKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, opConsultation{Clinic visit} diagnosticReport{Test report} prescription{Prescription} dischargeSummary{Discharge summary} immunization{Vaccination} invoice{Bill} wellness{Wellness record} other{Health document}}'**
+  String consentKind(String kind);
+
+  /// No description provided for @consentParty.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, doctor{Doctor} hospital{Hospital or lab} insurer{Insurer} other{App}}'**
+  String consentParty(String kind);
+
+  /// No description provided for @consentPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'{purpose, select, careManagement{Care Management} breakTheGlass{Break the Glass} publicHealth{Public Health} healthcarePayment{Healthcare Payment} diseaseResearch{Disease Research} other{Self Requested}}'**
+  String consentPurpose(String purpose);
+
+  /// No description provided for @consentWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{purpose, select, careManagement{For your ongoing care} breakTheGlass{For emergency treatment} publicHealth{For public health reporting} healthcarePayment{For your insurance claim} diseaseResearch{For medical research} other{At your own request}}'**
+  String consentWhy(String purpose);
+
+  /// No description provided for @consentAsksFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} asks to see {n, plural, =1{1 kind} other{{n} kinds}} of record'**
+  String consentAsksFor(String who, int n);
+
+  /// No description provided for @consentCanSee.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} can see {n, plural, =1{1 kind} other{{n} kinds}} of record'**
+  String consentCanSee(String who, int n);
+
+  /// No description provided for @consentCanSeeFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} can see your emergency facts'**
+  String consentCanSeeFacts(String who);
+
+  /// No description provided for @consentViewDated.
+  ///
+  /// In en, this message translates to:
+  /// **'View only, dated {dates}'**
+  String consentViewDated(String dates);
+
+  /// No description provided for @consentDates.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String consentDates(String from, String to);
+
+  /// No description provided for @consentUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit, select, hour{{n, plural, =1{hour} other{hours}}} month{{n, plural, =1{month} other{months}}} year{{n, plural, =1{year} other{years}}} other{{n, plural, =1{day} other{days}}}}'**
+  String consentUnit(String unit, int n);
+
+  /// No description provided for @consentLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'left'**
+  String get consentLeft;
+
+  /// No description provided for @consentIfYes.
+  ///
+  /// In en, this message translates to:
+  /// **'if you approve'**
+  String get consentIfYes;
+
+  /// No description provided for @consentSayLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} left, then access ends by itself'**
+  String consentSayLeft(String time);
+
+  /// No description provided for @consentSayIfYes.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} if you approve, then access ends by itself'**
+  String consentSayIfYes(String time);
+
+  /// No description provided for @consentSayAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} asks to see your records. Nothing is shared yet.'**
+  String consentSayAsks(String who);
+
+  /// No description provided for @consentSaySees.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are open to {who}'**
+  String consentSaySees(String who);
+
+  /// No description provided for @consentDoctorChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified with NMC, {day}'**
+  String consentDoctorChecked(String day);
+
+  /// No description provided for @consentPlaceChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified in the ABDM facility registry'**
+  String get consentPlaceChecked;
+
+  /// No description provided for @consentNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'No official register confirms who this is.'**
+  String get consentNotChecked;
+
+  /// No description provided for @consentGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This consent is no longer available'**
+  String get consentGone;
+
+  /// No description provided for @emergencyFact.
+  ///
+  /// In en, this message translates to:
+  /// **'{fact, select, bloodGroup{Blood group} allergies{Allergies} currentMedicines{Current medicines} activeConditions{Active conditions} other{Emergency summary}}'**
+  String emergencyFact(String fact);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

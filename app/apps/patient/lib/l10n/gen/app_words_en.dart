@@ -94,6 +94,346 @@ class AppWordsEn extends AppWords {
   String get sessionEnded => 'You are signed out. Sign in again.';
 
   @override
+  String get abhaConsentShow => 'Show';
+
+  @override
+  String abhaConsentRequests(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Requests $n', zero: 'Requests');
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentActive => 'Active';
+
+  @override
+  String get abhaConsentHistory => 'History';
+
+  @override
+  String get abhaConsentUntilYes => 'They see nothing until you approve';
+
+  @override
+  String get abhaConsentTheySee => 'They can see some records';
+
+  @override
+  String get abhaConsentNoRequests => 'No requests waiting';
+
+  @override
+  String get abhaConsentSeeActive => 'See who has access';
+
+  @override
+  String get abhaConsentNoOne => 'No one has access';
+
+  @override
+  String get abhaConsentSeeRequests => 'See requests';
+
+  @override
+  String get abhaConsentNoHistory => 'Nothing here yet';
+
+  @override
+  String abhaConsentHoursAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n h ago', zero: 'Just now');
+    return '$_temp0';
+  }
+
+  @override
+  String abhaConsentEndsIn(String time) {
+    return 'Ends in $time';
+  }
+
+  @override
+  String abhaConsentOver(String outcome) {
+    String _temp0 = intl.Intl.selectLogic(outcome, {'denied': 'Denied', 'stopped': 'Stopped', 'other': 'Ended'});
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentPurpose => 'Purpose';
+
+  @override
+  String get abhaConsentWho => 'Who';
+
+  @override
+  String get abhaConsentRecords => 'Records';
+
+  @override
+  String get abhaConsentLinkFirst => 'Link your ABHA first';
+
+  @override
+  String get abhaConsentLink => 'Open ABHA';
+
+  @override
+  String get abhaConsentRequest => 'Consent request';
+
+  @override
+  String abhaConsentShare(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {
+      'careManagement': 'Share for your ongoing care?',
+      'breakTheGlass': 'Share for emergency treatment?',
+      'publicHealth': 'Share for public health reporting?',
+      'healthcarePayment': 'Share for your insurance claim?',
+      'diseaseResearch': 'Share for medical research?',
+      'other': 'Share at your own request?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentOnlyTicked => 'Only what you tick is shared';
+
+  @override
+  String get abhaConsentViewOnly => 'View only';
+
+  @override
+  String abhaConsentSayDates(String dates) {
+    return 'Records dated $dates. Change the dates';
+  }
+
+  @override
+  String abhaConsentSayDays(String time) {
+    return 'View only for $time, then it ends by itself. Change how long';
+  }
+
+  @override
+  String get abhaConsentReportThis => 'Report this';
+
+  @override
+  String get abhaConsentLater => 'Decide later';
+
+  @override
+  String get abhaConsentDetails => 'Details';
+
+  @override
+  String get abhaConsentAccess => 'Access';
+
+  @override
+  String get abhaConsentNoDownload => 'View only, no download';
+
+  @override
+  String get abhaConsentCheck => 'Check';
+
+  @override
+  String abhaConsentInRegister(String day) {
+    return 'National Medical Register, last checked $day';
+  }
+
+  @override
+  String abhaConsentInFacilities(String day) {
+    return 'ABDM Health Facility Registry, last checked $day';
+  }
+
+  @override
+  String get abhaConsentYourAddress => 'Your ABHA address';
+
+  @override
+  String get abhaConsentRegistration => 'Medical registration';
+
+  @override
+  String get abhaConsentFacilityId => 'HFR facility ID';
+
+  @override
+  String get abhaConsentClaim => 'Claim number';
+
+  @override
+  String get abhaConsentType => 'Requester type';
+
+  @override
+  String get abhaConsentInformationUser => 'Health Information User';
+
+  @override
+  String get abhaConsentManager => 'Managed by';
+
+  @override
+  String get abhaConsentSeeRawRequest => 'See the raw request';
+
+  @override
+  String get abhaConsentSeeRaw => 'See the raw consent';
+
+  @override
+  String get abhaConsentDeny => 'Deny';
+
+  @override
+  String abhaConsentApproveFor(String time) {
+    return 'Approve for $time';
+  }
+
+  @override
+  String get abhaConsentSending => 'Sending…';
+
+  @override
+  String get abhaConsentRecallLater => 'If you stop later, what was seen or saved can’t be taken back.';
+
+  @override
+  String get abhaConsentRecall => 'What was seen or saved can’t be taken back.';
+
+  @override
+  String get abhaConsentPickOne => 'To approve, pick at least one';
+
+  @override
+  String get abhaConsentGiven => 'Consent given';
+
+  @override
+  String get abhaConsentReceipt => 'Receipt';
+
+  @override
+  String get abhaConsentDenied => 'Denied. Nothing was shared';
+
+  @override
+  String get abhaConsentOffline => 'You are offline. Nothing was changed';
+
+  @override
+  String get abhaConsentUnsure => 'No answer came. It may have gone through';
+
+  @override
+  String get abhaConsentNotDone => 'That did not work. Nothing was changed';
+
+  @override
+  String get abhaConsentRequestGone => 'This request is no longer available';
+
+  @override
+  String get abhaConsentSeeAll => 'See your consents';
+
+  @override
+  String get abhaConsentWhichDates => 'Records from when?';
+
+  @override
+  String abhaConsentAsked(String what) {
+    return 'They asked for $what.';
+  }
+
+  @override
+  String abhaConsentAskedTime(String time) {
+    return 'They asked for $time. It ends by itself.';
+  }
+
+  @override
+  String get abhaConsentFrom => 'From';
+
+  @override
+  String get abhaConsentTo => 'To';
+
+  @override
+  String get abhaConsentDone => 'Done';
+
+  @override
+  String get abhaConsentHowLong => 'Access for how long?';
+
+  @override
+  String abhaConsentUntil(String day) {
+    return 'Until $day';
+  }
+
+  @override
+  String abhaConsentOpened(int n, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Opened $n times, last $day',
+      one: 'Opened once, $day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaConsentNotOpened => 'Not opened yet';
+
+  @override
+  String get abhaConsentOpenedSome => 'Records opened';
+
+  @override
+  String get abhaConsentYouGave => 'You gave consent';
+
+  @override
+  String get abhaConsentId => 'Consent ID';
+
+  @override
+  String get abhaConsentEnds => 'Ends';
+
+  @override
+  String get abhaConsentSignature => 'Signature';
+
+  @override
+  String get abhaConsentSigned => 'Signed, HIE-CM';
+
+  @override
+  String get abhaConsentUnsigned => 'Not signed yet';
+
+  @override
+  String get abhaConsentStop => 'Stop sharing';
+
+  @override
+  String get abhaConsentStopping => 'Stopping…';
+
+  @override
+  String get abhaConsentStopSure => 'Stop sharing?';
+
+  @override
+  String get abhaConsentStopsNow => 'This consent ends at once.';
+
+  @override
+  String get abhaConsentKeep => 'Keep sharing';
+
+  @override
+  String get abhaConsentStopYes => 'Stop';
+
+  @override
+  String abhaConsentSayCloses(String who) {
+    return 'The way to $who closes';
+  }
+
+  @override
+  String get abhaConsentStopped => 'Sharing stopped';
+
+  @override
+  String get abhaConsentStopOffline => 'You are offline. Sharing was not stopped';
+
+  @override
+  String get abhaConsentStopUnsure => 'No answer came. Sharing may still be on';
+
+  @override
+  String get abhaConsentStopFailed => 'That did not work. Sharing goes on';
+
+  @override
+  String get abhaConsentInactive => 'This consent is no longer active';
+
+  @override
+  String get abhaConsentReportRequest => 'Report this request';
+
+  @override
+  String get abhaConsentReportMisuse => 'Report misuse';
+
+  @override
+  String get abhaConsentReportOpen => 'We look into it. Nothing is shared until you approve.';
+
+  @override
+  String get abhaConsentReportRuns => 'We look into it. Sharing goes on until you stop it.';
+
+  @override
+  String get abhaConsentReportWhat => 'What looks wrong?';
+
+  @override
+  String get abhaConsentReportHelp => 'You can leave this empty';
+
+  @override
+  String get abhaConsentReportSend => 'Send report';
+
+  @override
+  String abhaConsentReported(String reference) {
+    return 'Reported. Your number is $reference';
+  }
+
+  @override
+  String get abhaConsentReportChat => 'Chat with us';
+
+  @override
+  String get abhaConsentReportOffline => 'You are offline. The report was not sent';
+
+  @override
+  String get abhaConsentReportUnsure => 'No answer came. The report may have been sent';
+
+  @override
+  String get abhaConsentReportFailed => 'That did not work. The report was not sent';
+
+  @override
   String get doctorsTitle => 'Find a doctor';
 
   @override
@@ -5726,6 +6066,161 @@ class AppWordsEn extends AppWords {
   @override
   String measureUnit(String unit) {
     String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'steps', 'glasses': 'glasses', 'other': '$unit'});
+    return '$_temp0';
+  }
+
+  @override
+  String get consentYou => 'You';
+
+  @override
+  String get consentNothingYet => 'Nothing shared yet';
+
+  @override
+  String get consentNotVerified => 'Not verified';
+
+  @override
+  String consentKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'Clinic visit',
+      'diagnosticReport': 'Test report',
+      'prescription': 'Prescription',
+      'dischargeSummary': 'Discharge summary',
+      'immunization': 'Vaccination',
+      'invoice': 'Bill',
+      'wellness': 'Wellness record',
+      'other': 'Health document',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentParty(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'doctor': 'Doctor',
+      'hospital': 'Hospital or lab',
+      'insurer': 'Insurer',
+      'other': 'App',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentPurpose(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {
+      'careManagement': 'Care Management',
+      'breakTheGlass': 'Break the Glass',
+      'publicHealth': 'Public Health',
+      'healthcarePayment': 'Healthcare Payment',
+      'diseaseResearch': 'Disease Research',
+      'other': 'Self Requested',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentWhy(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {
+      'careManagement': 'For your ongoing care',
+      'breakTheGlass': 'For emergency treatment',
+      'publicHealth': 'For public health reporting',
+      'healthcarePayment': 'For your insurance claim',
+      'diseaseResearch': 'For medical research',
+      'other': 'At your own request',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String consentAsksFor(String who, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n kinds', one: '1 kind');
+    return '$who asks to see $_temp0 of record';
+  }
+
+  @override
+  String consentCanSee(String who, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n kinds', one: '1 kind');
+    return '$who can see $_temp0 of record';
+  }
+
+  @override
+  String consentCanSeeFacts(String who) {
+    return '$who can see your emergency facts';
+  }
+
+  @override
+  String consentViewDated(String dates) {
+    return 'View only, dated $dates';
+  }
+
+  @override
+  String consentDates(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String consentUnit(String unit, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'hours', one: 'hour');
+    String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'months', one: 'month');
+    String _temp2 = intl.Intl.pluralLogic(n, locale: localeName, other: 'years', one: 'year');
+    String _temp3 = intl.Intl.pluralLogic(n, locale: localeName, other: 'days', one: 'day');
+    String _temp4 = intl.Intl.selectLogic(unit, {
+      'hour': '$_temp0',
+      'month': '$_temp1',
+      'year': '$_temp2',
+      'other': '$_temp3',
+    });
+    return '$_temp4';
+  }
+
+  @override
+  String get consentLeft => 'left';
+
+  @override
+  String get consentIfYes => 'if you approve';
+
+  @override
+  String consentSayLeft(String time) {
+    return '$time left, then access ends by itself';
+  }
+
+  @override
+  String consentSayIfYes(String time) {
+    return '$time if you approve, then access ends by itself';
+  }
+
+  @override
+  String consentSayAsks(String who) {
+    return '$who asks to see your records. Nothing is shared yet.';
+  }
+
+  @override
+  String consentSaySees(String who) {
+    return 'Your records are open to $who';
+  }
+
+  @override
+  String consentDoctorChecked(String day) {
+    return 'Verified with NMC, $day';
+  }
+
+  @override
+  String get consentPlaceChecked => 'Verified in the ABDM facility registry';
+
+  @override
+  String get consentNotChecked => 'No official register confirms who this is.';
+
+  @override
+  String get consentGone => 'This consent is no longer available';
+
+  @override
+  String emergencyFact(String fact) {
+    String _temp0 = intl.Intl.selectLogic(fact, {
+      'bloodGroup': 'Blood group',
+      'allergies': 'Allergies',
+      'currentMedicines': 'Current medicines',
+      'activeConditions': 'Active conditions',
+      'other': 'Emergency summary',
+    });
     return '$_temp0';
   }
 }

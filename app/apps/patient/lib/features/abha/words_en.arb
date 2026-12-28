@@ -1,0 +1,214 @@
+{
+  "abhaConsentShow": "Show",
+  "abhaConsentRequests": "{n, plural, =0{Requests} other{Requests {n}}}",
+  "@abhaConsentRequests": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaConsentActive": "Active",
+  "abhaConsentHistory": "History",
+  "abhaConsentUntilYes": "They see nothing until you approve",
+  "abhaConsentTheySee": "They can see some records",
+  "abhaConsentNoRequests": "No requests waiting",
+  "abhaConsentSeeActive": "See who has access",
+  "abhaConsentNoOne": "No one has access",
+  "abhaConsentSeeRequests": "See requests",
+  "abhaConsentNoHistory": "Nothing here yet",
+  "abhaConsentHoursAgo": "{n, plural, =0{Just now} other{{n} h ago}}",
+  "@abhaConsentHoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaConsentEndsIn": "Ends in {time}",
+  "@abhaConsentEndsIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentOver": "{outcome, select, denied{Denied} stopped{Stopped} other{Ended}}",
+  "@abhaConsentOver": {
+    "placeholders": {
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentPurpose": "Purpose",
+  "abhaConsentWho": "Who",
+  "abhaConsentRecords": "Records",
+  "abhaConsentLinkFirst": "Link your ABHA first",
+  "abhaConsentLink": "Open ABHA",
+  "abhaConsentRequest": "Consent request",
+  "abhaConsentShare": "{purpose, select, careManagement{Share for your ongoing care?} breakTheGlass{Share for emergency treatment?} publicHealth{Share for public health reporting?} healthcarePayment{Share for your insurance claim?} diseaseResearch{Share for medical research?} other{Share at your own request?}}",
+  "@abhaConsentShare": {
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentOnlyTicked": "Only what you tick is shared",
+  "abhaConsentViewOnly": "View only",
+  "abhaConsentSayDates": "Records dated {dates}. Change the dates",
+  "@abhaConsentSayDates": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentSayDays": "View only for {time}, then it ends by itself. Change how long",
+  "@abhaConsentSayDays": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentReportThis": "Report this",
+  "abhaConsentLater": "Decide later",
+  "abhaConsentDetails": "Details",
+  "abhaConsentAccess": "Access",
+  "abhaConsentNoDownload": "View only, no download",
+  "abhaConsentCheck": "Check",
+  "abhaConsentInRegister": "National Medical Register, last checked {day}",
+  "@abhaConsentInRegister": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentInFacilities": "ABDM Health Facility Registry, last checked {day}",
+  "@abhaConsentInFacilities": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentYourAddress": "Your ABHA address",
+  "abhaConsentRegistration": "Medical registration",
+  "abhaConsentFacilityId": "HFR facility ID",
+  "abhaConsentClaim": "Claim number",
+  "abhaConsentType": "Requester type",
+  "abhaConsentInformationUser": "Health Information User",
+  "abhaConsentManager": "Managed by",
+  "abhaConsentSeeRawRequest": "See the raw request",
+  "abhaConsentSeeRaw": "See the raw consent",
+  "abhaConsentDeny": "Deny",
+  "abhaConsentApproveFor": "Approve for {time}",
+  "@abhaConsentApproveFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentSending": "Sending…",
+  "abhaConsentRecallLater": "If you stop later, what was seen or saved can’t be taken back.",
+  "abhaConsentRecall": "What was seen or saved can’t be taken back.",
+  "abhaConsentPickOne": "To approve, pick at least one",
+  "abhaConsentGiven": "Consent given",
+  "abhaConsentReceipt": "Receipt",
+  "abhaConsentDenied": "Denied. Nothing was shared",
+  "abhaConsentOffline": "You are offline. Nothing was changed",
+  "abhaConsentUnsure": "No answer came. It may have gone through",
+  "abhaConsentNotDone": "That did not work. Nothing was changed",
+  "abhaConsentRequestGone": "This request is no longer available",
+  "abhaConsentSeeAll": "See your consents",
+  "abhaConsentWhichDates": "Records from when?",
+  "abhaConsentAsked": "They asked for {what}.",
+  "@abhaConsentAsked": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentAskedTime": "They asked for {time}. It ends by itself.",
+  "@abhaConsentAskedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentFrom": "From",
+  "abhaConsentTo": "To",
+  "abhaConsentDone": "Done",
+  "abhaConsentHowLong": "Access for how long?",
+  "abhaConsentUntil": "Until {day}",
+  "@abhaConsentUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentOpened": "{n, plural, =1{Opened once, {day}} other{Opened {n} times, last {day}}}",
+  "@abhaConsentOpened": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentNotOpened": "Not opened yet",
+  "abhaConsentOpenedSome": "Records opened",
+  "abhaConsentYouGave": "You gave consent",
+  "abhaConsentId": "Consent ID",
+  "abhaConsentEnds": "Ends",
+  "abhaConsentSignature": "Signature",
+  "abhaConsentSigned": "Signed, HIE-CM",
+  "abhaConsentUnsigned": "Not signed yet",
+  "abhaConsentStop": "Stop sharing",
+  "abhaConsentStopping": "Stopping…",
+  "abhaConsentStopSure": "Stop sharing?",
+  "abhaConsentStopsNow": "This consent ends at once.",
+  "abhaConsentKeep": "Keep sharing",
+  "abhaConsentStopYes": "Stop",
+  "abhaConsentSayCloses": "The way to {who} closes",
+  "@abhaConsentSayCloses": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentStopped": "Sharing stopped",
+  "abhaConsentStopOffline": "You are offline. Sharing was not stopped",
+  "abhaConsentStopUnsure": "No answer came. Sharing may still be on",
+  "abhaConsentStopFailed": "That did not work. Sharing goes on",
+  "abhaConsentInactive": "This consent is no longer active",
+  "abhaConsentReportRequest": "Report this request",
+  "abhaConsentReportMisuse": "Report misuse",
+  "abhaConsentReportOpen": "We look into it. Nothing is shared until you approve.",
+  "abhaConsentReportRuns": "We look into it. Sharing goes on until you stop it.",
+  "abhaConsentReportWhat": "What looks wrong?",
+  "abhaConsentReportHelp": "You can leave this empty",
+  "abhaConsentReportSend": "Send report",
+  "abhaConsentReported": "Reported. Your number is {reference}",
+  "@abhaConsentReported": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaConsentReportChat": "Chat with us",
+  "abhaConsentReportOffline": "You are offline. The report was not sent",
+  "abhaConsentReportUnsure": "No answer came. The report may have been sent",
+  "abhaConsentReportFailed": "That did not work. The report was not sent"
+}

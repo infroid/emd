@@ -33,9 +33,9 @@ extension Ask on BuildContext {
   Future<int?> askTime(String title, {required int start, int step = 5}) =>
       sheet<int>((_) => _TimeSheet(title, start: start, step: step));
 
-  /// A day between [first] and [last].
-  Future<Day?> askDay(String title, {required Day start, required Day first, required Day last}) =>
-      sheet<Day>((_) => _DaySheet(title, start: start, first: first, last: last));
+  /// A day between [first] and [last]. [sub] says which days those are, where the person can not know it.
+  Future<Day?> askDay(String title, {String? sub, required Day start, required Day first, required Day last}) =>
+      sheet<Day>((_) => _DaySheet(title, sub: sub, start: start, first: first, last: last));
 
   /// Before something that can not be taken back. [signs] show what happens, [action] names it on a red button. True: go on.
   Future<bool> sure(
@@ -106,8 +106,9 @@ class _TimeSheetState extends State<_TimeSheet> {
 }
 
 class _DaySheet extends StatefulWidget {
-  const _DaySheet(this.title, {required this.start, required this.first, required this.last});
+  const _DaySheet(this.title, {this.sub, required this.start, required this.first, required this.last});
   final String title;
+  final String? sub;
   final Day start, first, last;
 
   @override
@@ -126,6 +127,7 @@ class _DaySheetState extends State<_DaySheet> {
     final words = FrameWords.of(context), first = widget.first.year;
     return EmdSheet(
       title: widget.title,
+      sub: widget.sub,
       foot: [EmdButton(words.set, onPressed: _fits ? () => context.closeSheet(_chosen) : null)],
       children: [
         EmdWheels([
