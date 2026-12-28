@@ -81,6 +81,7 @@ class LookCount {
 
   static bool _isPicture(Widget w) =>
       w is EmdObject ||
+      (w is EmdAvatar && w.pic != null) ||
       w is EmdDial ||
       w is EmdMiniDial ||
       w is EmdLeaf ||

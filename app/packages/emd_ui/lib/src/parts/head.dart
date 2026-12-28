@@ -5,12 +5,16 @@ import '../layout/side_by_side.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/space.dart';
 import '../tokens/type.dart';
+import 'avatar.dart';
 import 'words.dart';
 
 /// The top of a page: back on the left, the name of the page in the middle, at most two keys on the right.
 class EmdHead extends StatelessWidget {
-  const EmdHead(this.title, {super.key, this.sub, this.leading, this.trailing = const []});
+  const EmdHead(this.title, {super.key, this.face, this.sub, this.leading, this.trailing = const []});
   final String title;
+
+  /// A small [EmdAvatar] before the title, on a page that is a talk with someone.
+  final EmdAvatar? face;
   final String? sub;
   final Widget? leading;
   final List<Widget> trailing;
@@ -28,18 +32,17 @@ class EmdHead extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Semantics(
-                  header: true,
-                  child: Balanced(
-                    child: Text(
-                      title,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: EmdType.head.copyWith(height: 1.3, color: context.c.fg).inTongue(context),
-                    ),
+                if (face == null)
+                  _title(context)
+                else
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 12,
+                    children: [
+                      face!,
+                      Flexible(child: _title(context)),
+                    ],
                   ),
-                ),
                 if (sub != null) Words.small(sub!, center: true, lines: 2),
               ],
             ),
@@ -49,6 +52,19 @@ class EmdHead extends StatelessWidget {
             child: Row(mainAxisSize: MainAxisSize.min, spacing: 8, children: trailing),
           ),
         ],
+      ),
+    ),
+  );
+
+  Widget _title(BuildContext context) => Semantics(
+    header: true,
+    child: Balanced(
+      child: Text(
+        title,
+        textAlign: TextAlign.center,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: EmdType.head.copyWith(height: 1.3, color: context.c.fg).inTongue(context),
       ),
     ),
   );

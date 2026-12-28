@@ -21,6 +21,7 @@ class EmdRow extends StatelessWidget {
   const EmdRow(
     this.title, {
     super.key,
+    this.fact,
     this.sub,
     this.subTone = Tone.muted,
     this.icon,
@@ -41,6 +42,9 @@ class EmdRow extends StatelessWidget {
   });
 
   final String title;
+
+  /// What to choose by, strong and above [sub]: "Today, 4:30 PM". With it [subTone] is about this line, and [sub] stays quiet.
+  final String? fact;
   final String? sub;
 
   /// [Tone.warn] or [Tone.bad] when the line is about something to watch or something wrong.
@@ -163,7 +167,12 @@ class EmdRow extends StatelessWidget {
               )
               .inTongue(context, lang: lang),
         ),
-        if (sub != null) Text(sub!, style: EmdType.small.copyWith(color: subTone.of(c))),
+        if (fact != null)
+          Text(
+            fact!,
+            style: (subTone == Tone.muted ? EmdType.small.strong : EmdType.small).copyWith(color: subTone.of(c)),
+          ),
+        if (sub != null) Text(sub!, style: EmdType.small.copyWith(color: (fact == null ? subTone : Tone.muted).of(c))),
       ],
     );
   }

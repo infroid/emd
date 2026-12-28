@@ -34,7 +34,7 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | From one side to the other | `EmdWay` | `Way` |
 | Where an order or a claim stands | `EmdPath`; with more words `EmdTimeline`; steps of a task `EmdSteps` | `Path`, `Line`, `Steps` |
 | When a medicine is due | `EmdDoseDay`, `.small` | `DoseDay` |
-| A list | `EmdSection`, `EmdSlab`, `EmdRow` with `obj`, `lead: EmdAvatar`, `lead: EmdLeaf` or `icon` | `SectionLabel`, `Slab`, `MRow` |
+| A list | `EmdSection`, `EmdSlab`, `EmdRow` with `obj`, `lead: EmdAvatar`, `lead: EmdLeaf` or `icon`, `fact` for what to choose by | `SectionLabel`, `Slab`, `MRow` |
 | Facts | `EmdFactLines` (name and value), `EmdFacts` (2 to 4 numbers) | `KV`, `Facts` |
 | Faces | `EmdAvatar`, `EmdFaces` | `Avatar`, `Faces` |
 | Press | `EmdButton`, `.secondary`, `.quiet`, `.danger`; side by side `EmdButtons`; round `EmdKey`; `WordLink` | `MButton`, `.btns`, `MIconBtn` |
@@ -45,7 +45,7 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | Fold away | `EmdMore`, `showEmdMenu`, `EmdSheet` with `context.sheet` | `MDisclosure`, `MMenu`, `BottomSheet` |
 | Ask before something that cannot be undone | `EmdSheet` with `EmdSigns` for what happens, one `EmdButton.danger` and `EmdButton.quiet` | `ConfirmSheet` |
 | Nothing here, no permission | `EmdEmpty`, `EmdNoPermission` | `StateEmpty`, `StatePerm` |
-| Messages | `EmdBubble`, `EmdWhen`, `EmdTalkBar` | `Bubble`, `.talk` |
+| Messages | `EmdPage(fromEnd: true)` with `EmdHead(face:)`, `EmdBubble`, `EmdWhen`, `EmdTalkBar` | `Bubble`, `.talk` |
 | Call and camera | `EmdNight`, `EmdFace`, `EmdSelf`, `EmdFinder` | `.night`, `.finder` |
 | QR code | `EmdQr` | `Qr` |
 

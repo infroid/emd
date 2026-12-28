@@ -6,8 +6,11 @@ import '../app/words.dart';
 
 /// Loads the next part of a long list. Stands under the list while there is more.
 class Older extends StatefulWidget {
-  const Older(this.onMore, {super.key});
+  const Older(this.onMore, {super.key, this.words});
   final Future<void> Function() onMore;
+
+  /// Left out: "Older".
+  final String? words;
 
   @override
   State<Older> createState() => _OlderState();
@@ -27,6 +30,7 @@ class _OlderState extends State<Older> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      _busy ? EmdWait(FrameWords.of(context).loading) : EmdButton.quiet(context.words.older, onPressed: _more);
+  Widget build(BuildContext context) => _busy
+      ? EmdWait(FrameWords.of(context).loading)
+      : EmdButton.quiet(widget.words ?? context.words.older, onPressed: _more);
 }
