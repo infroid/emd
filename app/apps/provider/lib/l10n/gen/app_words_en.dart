@@ -82,6 +82,590 @@ class AppWordsEn extends AppWords {
   String get sessionEnded => 'You are signed out. Sign in again.';
 
   @override
+  String get consultVisit => 'Visit';
+
+  @override
+  String get consultAskFirst => 'Ask before you prescribe';
+
+  @override
+  String get consultListening => 'Listening';
+
+  @override
+  String get consultWriting => 'Writing it down';
+
+  @override
+  String get consultPaused => 'Paused';
+
+  @override
+  String get consultNotRecording => 'Not recording';
+
+  @override
+  String get consultStart => 'Start';
+
+  @override
+  String get consultPause => 'Pause';
+
+  @override
+  String consultAgreedAtCheckIn(String name) {
+    return '$name agreed at check-in.';
+  }
+
+  @override
+  String get consultAudioDeleted => 'Audio is deleted once you sign.';
+
+  @override
+  String consultAgrees(String name) {
+    return '$name agrees to recording';
+  }
+
+  @override
+  String get consultAskFirstAudio => 'Ask first. Audio is deleted once you sign.';
+
+  @override
+  String get consultCannotRecord => 'This app cannot record yet. Write the prescription yourself.';
+
+  @override
+  String get consultNoMicrophone => 'The microphone is not allowed. You can still write the prescription.';
+
+  @override
+  String get consultOpenSettings => 'Open settings';
+
+  @override
+  String get consultNotUsable => 'That recording could not be used. Please write it yourself.';
+
+  @override
+  String consultUnsent(String time) {
+    return '$time is not written down yet. It is only on this phone.';
+  }
+
+  @override
+  String get consultNotes => 'Notes';
+
+  @override
+  String get consultVitals => 'Vitals';
+
+  @override
+  String get consultVitalsAndHistory => 'Vitals and history';
+
+  @override
+  String get consultTests => 'Tests';
+
+  @override
+  String consultTestsMany(int n) {
+    return 'Tests, $n';
+  }
+
+  @override
+  String get consultDraft => 'Draft prescription';
+
+  @override
+  String get consultStopAndDraft => 'Stop and draft prescription';
+
+  @override
+  String get consultIsSigned => 'This visit is signed';
+
+  @override
+  String get consultSeePrescription => 'See the prescription';
+
+  @override
+  String get consultNothingHeard => 'Nothing heard yet.';
+
+  @override
+  String get consultYou => 'You';
+
+  @override
+  String get consultOwnNote => 'Your own note';
+
+  @override
+  String get consultOnlyClinic => 'Only the clinic sees this';
+
+  @override
+  String get consultDeleteRecording => 'Delete the recording';
+
+  @override
+  String get consultDeleteTitle => 'Delete the recording?';
+
+  @override
+  String get consultDeleteAudio => 'Audio and text go';
+
+  @override
+  String get consultDraftStays => 'The draft stays';
+
+  @override
+  String get consultDeleteIt => 'Delete';
+
+  @override
+  String get consultDeleted => 'Recording deleted';
+
+  @override
+  String get consultNothingRecorded => 'Nothing recorded yet.';
+
+  @override
+  String get consultHas => 'Has';
+
+  @override
+  String get consultTakes => 'Takes';
+
+  @override
+  String get consultLastVisit => 'Last visit';
+
+  @override
+  String consultWhatShared(String name) {
+    return 'What $name tracked';
+  }
+
+  @override
+  String get consultSharedLogged => 'The patient sees that you looked';
+
+  @override
+  String get consultTestsToOrder => 'Tests to order';
+
+  @override
+  String get consultAnotherTest => 'Another test';
+
+  @override
+  String get consultWhen => 'When';
+
+  @override
+  String get consultNow => 'Now';
+
+  @override
+  String consultInMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'In $n months', one: 'In 1 month');
+    return '$_temp0';
+  }
+
+  @override
+  String consultIsAllergic(String name) {
+    return 'Is $name allergic to a medicine?';
+  }
+
+  @override
+  String get consultMedicine => 'Medicine';
+
+  @override
+  String get consultMedicineHint => 'Such as penicillin';
+
+  @override
+  String get consultMoreThanOne => 'More than one? Put a comma between them.';
+
+  @override
+  String get consultAllergyNeeded => 'Enter a medicine, or choose None known';
+
+  @override
+  String get consultNoneKnown => 'None known';
+
+  @override
+  String consultRemoveAllergy(String names) {
+    return 'Remove the allergy to $names?';
+  }
+
+  @override
+  String get consultRemove => 'Remove';
+
+  @override
+  String get consultPrescription => 'Prescription';
+
+  @override
+  String get consultMedicines => 'Medicines';
+
+  @override
+  String get consultAdd => 'Add';
+
+  @override
+  String get consultReady => 'Ready for you to sign';
+
+  @override
+  String get consultNothingWritten => 'Nothing is written yet';
+
+  @override
+  String consultIncompleteMany(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n lines are not complete',
+      one: '1 line is not complete',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String consultChangedMany(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n doses changed', one: '1 dose changed');
+    return '$_temp0';
+  }
+
+  @override
+  String consultCannotStay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n medicines cannot stay',
+      one: 'One medicine cannot stay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consultAllergiesFirst => 'Ask about allergies first';
+
+  @override
+  String get consultAiDraft => 'AI draft. Check each line.';
+
+  @override
+  String get consultAiAddsNothing => 'Add what you prescribe. AI adds nothing.';
+
+  @override
+  String get consultNothingUnderstood => 'Nothing was understood. Add what you prescribe.';
+
+  @override
+  String consultCheck(String medicine) {
+    return 'Check $medicine';
+  }
+
+  @override
+  String get consultAskAllergies => 'Ask about allergies';
+
+  @override
+  String get consultSign => 'Sign';
+
+  @override
+  String consultHit(String medicine, String allergy) {
+    return '$medicine and the allergy to $allergy';
+  }
+
+  @override
+  String get consultChangeOrRemove => 'Change or remove it before you sign.';
+
+  @override
+  String get consultClashesNotChecked => 'Clashes between medicines are not checked.';
+
+  @override
+  String consultNoneByName(String allergy) {
+    return 'No $allergy by name';
+  }
+
+  @override
+  String get consultBrandsNotChecked => 'Brands, clashes not checked';
+
+  @override
+  String get consultNew => 'New';
+
+  @override
+  String get consultIncomplete => 'Not complete';
+
+  @override
+  String consultPerDay(String was, String now) {
+    return 'Was $was, now $now daily';
+  }
+
+  @override
+  String consultWas(String dose) {
+    return 'Was $dose';
+  }
+
+  @override
+  String consultYouSaid(String words) {
+    return 'You said “$words”';
+  }
+
+  @override
+  String get consultFromVisit => 'Heard in this visit';
+
+  @override
+  String get consultYouTyped => 'You typed this';
+
+  @override
+  String get consultFromLast => 'From the last prescription';
+
+  @override
+  String get consultNotAsLast => 'Not the same as last time.';
+
+  @override
+  String get consultNotAsHeard => 'Not what the draft said.';
+
+  @override
+  String get consultNoLength => 'No end given';
+
+  @override
+  String get consultConfirmDose => 'Confirm this dose';
+
+  @override
+  String consultConfirmed(String medicine) {
+    return '$medicine confirmed';
+  }
+
+  @override
+  String get consultChange => 'Change';
+
+  @override
+  String consultRemoved(String medicine) {
+    return '$medicine removed';
+  }
+
+  @override
+  String get consultAddMedicine => 'Add a medicine';
+
+  @override
+  String get consultAddMedicineNow => 'Add medicine';
+
+  @override
+  String consultIsAllergicTo(String name, String allergy) {
+    return '$name is allergic to $allergy';
+  }
+
+  @override
+  String get consultNameNeeded => 'Enter the name';
+
+  @override
+  String get consultStrength => 'Strength';
+
+  @override
+  String get consultStrengthHint => 'Such as 500 mg';
+
+  @override
+  String get consultStrengthNeeded => 'Enter the strength';
+
+  @override
+  String get consultAmount => 'How much each time';
+
+  @override
+  String get consultAmountNeeded => 'Enter a number, such as 1 or 0.5';
+
+  @override
+  String get consultUnit => 'Of what';
+
+  @override
+  String get consultUnitHint => 'Tablet, ml, drops';
+
+  @override
+  String get consultUnitNeeded => 'Choose tablet, ml or another';
+
+  @override
+  String get consultTimesNeeded => 'Choose when, or write it under Anything else';
+
+  @override
+  String get consultFood => 'Food';
+
+  @override
+  String get consultGoesOn => 'Goes on without an end';
+
+  @override
+  String get consultGoesOnNote => 'Until you stop it';
+
+  @override
+  String get consultDays => 'For how many days';
+
+  @override
+  String get consultDaysNeeded => 'Enter for how long';
+
+  @override
+  String get consultAnythingElse => 'Anything else';
+
+  @override
+  String get consultAnythingHint => 'Such as only when needed';
+
+  @override
+  String get consultAlsoOnIt => 'Also on it';
+
+  @override
+  String get consultDiagnosis => 'Diagnosis';
+
+  @override
+  String get consultAddDiagnosis => 'Add a diagnosis';
+
+  @override
+  String get consultAnotherDiagnosis => 'Another diagnosis';
+
+  @override
+  String consultSuspected(String diagnosis) {
+    return '$diagnosis, suspected';
+  }
+
+  @override
+  String get consultOnlySuspected => 'Only suspected';
+
+  @override
+  String get consultTestsNow => 'Tests, now';
+
+  @override
+  String consultTestsInMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tests, in $n months',
+      one: 'Tests, in 1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consultAddTest => 'Add a test';
+
+  @override
+  String get consultAdvice => 'Advice';
+
+  @override
+  String get consultAddAdvice => 'Add advice';
+
+  @override
+  String get consultWhatToDo => 'What should they do?';
+
+  @override
+  String get consultNextVisit => 'Next visit';
+
+  @override
+  String get consultAddNext => 'Add the next visit';
+
+  @override
+  String consultNextIn(int n) {
+    return 'Next visit in $n days';
+  }
+
+  @override
+  String get consultReminderOn => 'Reminder on';
+
+  @override
+  String get consultReminderOff => 'Reminder off';
+
+  @override
+  String get consultNone => 'None';
+
+  @override
+  String get consultRemindPatient => 'Remind the patient';
+
+  @override
+  String consultAround(String date) {
+    return 'On $date';
+  }
+
+  @override
+  String consultSignFor(String name) {
+    return 'Sign for $name?';
+  }
+
+  @override
+  String consultSignAndSend(String name) {
+    return 'Sign and send to $name';
+  }
+
+  @override
+  String get consultAllergies => 'Allergies';
+
+  @override
+  String get consultLookAgain => 'The draft has changed. Nothing was signed. Look again.';
+
+  @override
+  String get consultNotTheDoctor => 'Only the doctor of this visit can sign.';
+
+  @override
+  String get consultNotSigned => 'Nothing was signed or sent';
+
+  @override
+  String get consultSigned => 'Signed and sent';
+
+  @override
+  String consultCanOpen(String name) {
+    return '$name can open the prescription now.';
+  }
+
+  @override
+  String get consultRecordingDeleted => 'The recording is deleted.';
+
+  @override
+  String get consultNextPatient => 'Next patient';
+
+  @override
+  String get consultBackToToday => 'Back to today';
+
+  @override
+  String consultSeeItAs(String name) {
+    return 'See it as $name';
+  }
+
+  @override
+  String get consultShared => 'Shared page';
+
+  @override
+  String get consultStartVisit => 'Start the visit';
+
+  @override
+  String consultSharedUntil(String time) {
+    return 'Shared until $time';
+  }
+
+  @override
+  String get consultNotShared => 'This page is not shared';
+
+  @override
+  String get consultNotSharedNote => 'The patient has not shared it, or has stopped.';
+
+  @override
+  String consultSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String consultSinceUnchecked(String date) {
+    return 'Since $date, not checked';
+  }
+
+  @override
+  String get consultAll => 'All';
+
+  @override
+  String get consultAllMeasures => 'All measures';
+
+  @override
+  String get consultPressure => 'Pressure';
+
+  @override
+  String get consultMeasuredAtHome => 'Measured at home, not checked';
+
+  @override
+  String get consultDosesTaken => 'Doses';
+
+  @override
+  String consultOfDoses(int n) {
+    return 'of $n doses';
+  }
+
+  @override
+  String consultReadings(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n readings', one: '1 reading');
+    return '$_temp0';
+  }
+
+  @override
+  String get consultNoChange => 'no change';
+
+  @override
+  String consultBefore(String value) {
+    return 'was $value';
+  }
+
+  @override
+  String consultBand(String name, String low, String high) {
+    return '$name, target $low to $high';
+  }
+
+  @override
+  String consultSayLine(String name, int n, String first, String last) {
+    return '$name over $n readings, from $first to $last';
+  }
+
+  @override
+  String get consultTalkAbout => 'Talk about';
+
+  @override
+  String consultLastTested(String date) {
+    return 'Last $date';
+  }
+
+  @override
+  String get consultTestDue => 'Never tested here';
+
+  @override
   String dayOver(String date, int seen, int waiting) {
     return '$date, $seen seen, $waiting waiting';
   }
@@ -501,12 +1085,12 @@ class AppWordsEn extends AppWords {
 
   @override
   String forDays(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days', one: '1 day');
     return '$_temp0';
   }
 
   @override
-  String get goesOn => 'Goes on';
+  String get goesOn => 'Ongoing';
 
   @override
   String symptom(String symptom) {

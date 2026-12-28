@@ -233,6 +233,984 @@ abstract class AppWords {
   /// **'You are signed out. Sign in again.'**
   String get sessionEnded;
 
+  /// No description provided for @consultVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit'**
+  String get consultVisit;
+
+  /// No description provided for @consultAskFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask before you prescribe'**
+  String get consultAskFirst;
+
+  /// No description provided for @consultListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get consultListening;
+
+  /// No description provided for @consultWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing it down'**
+  String get consultWriting;
+
+  /// No description provided for @consultPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get consultPaused;
+
+  /// No description provided for @consultNotRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recording'**
+  String get consultNotRecording;
+
+  /// No description provided for @consultStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get consultStart;
+
+  /// No description provided for @consultPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get consultPause;
+
+  /// No description provided for @consultAgreedAtCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} agreed at check-in.'**
+  String consultAgreedAtCheckIn(String name);
+
+  /// No description provided for @consultAudioDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio is deleted once you sign.'**
+  String get consultAudioDeleted;
+
+  /// No description provided for @consultAgrees.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} agrees to recording'**
+  String consultAgrees(String name);
+
+  /// No description provided for @consultAskFirstAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask first. Audio is deleted once you sign.'**
+  String get consultAskFirstAudio;
+
+  /// No description provided for @consultCannotRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'This app cannot record yet. Write the prescription yourself.'**
+  String get consultCannotRecord;
+
+  /// No description provided for @consultNoMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is not allowed. You can still write the prescription.'**
+  String get consultNoMicrophone;
+
+  /// No description provided for @consultOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get consultOpenSettings;
+
+  /// No description provided for @consultNotUsable.
+  ///
+  /// In en, this message translates to:
+  /// **'That recording could not be used. Please write it yourself.'**
+  String get consultNotUsable;
+
+  /// No description provided for @consultUnsent.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} is not written down yet. It is only on this phone.'**
+  String consultUnsent(String time);
+
+  /// No description provided for @consultNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get consultNotes;
+
+  /// No description provided for @consultVitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Vitals'**
+  String get consultVitals;
+
+  /// No description provided for @consultVitalsAndHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Vitals and history'**
+  String get consultVitalsAndHistory;
+
+  /// No description provided for @consultTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests'**
+  String get consultTests;
+
+  /// No description provided for @consultTestsMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests, {n}'**
+  String consultTestsMany(int n);
+
+  /// No description provided for @consultDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft prescription'**
+  String get consultDraft;
+
+  /// No description provided for @consultStopAndDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop and draft prescription'**
+  String get consultStopAndDraft;
+
+  /// No description provided for @consultIsSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit is signed'**
+  String get consultIsSigned;
+
+  /// No description provided for @consultSeePrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'See the prescription'**
+  String get consultSeePrescription;
+
+  /// No description provided for @consultNothingHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing heard yet.'**
+  String get consultNothingHeard;
+
+  /// No description provided for @consultYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get consultYou;
+
+  /// No description provided for @consultOwnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own note'**
+  String get consultOwnNote;
+
+  /// No description provided for @consultOnlyClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the clinic sees this'**
+  String get consultOnlyClinic;
+
+  /// No description provided for @consultDeleteRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the recording'**
+  String get consultDeleteRecording;
+
+  /// No description provided for @consultDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the recording?'**
+  String get consultDeleteTitle;
+
+  /// No description provided for @consultDeleteAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio and text go'**
+  String get consultDeleteAudio;
+
+  /// No description provided for @consultDraftStays.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft stays'**
+  String get consultDraftStays;
+
+  /// No description provided for @consultDeleteIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get consultDeleteIt;
+
+  /// No description provided for @consultDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording deleted'**
+  String get consultDeleted;
+
+  /// No description provided for @consultNothingRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet.'**
+  String get consultNothingRecorded;
+
+  /// No description provided for @consultHas.
+  ///
+  /// In en, this message translates to:
+  /// **'Has'**
+  String get consultHas;
+
+  /// No description provided for @consultTakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes'**
+  String get consultTakes;
+
+  /// No description provided for @consultLastVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Last visit'**
+  String get consultLastVisit;
+
+  /// No description provided for @consultWhatShared.
+  ///
+  /// In en, this message translates to:
+  /// **'What {name} tracked'**
+  String consultWhatShared(String name);
+
+  /// No description provided for @consultSharedLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'The patient sees that you looked'**
+  String get consultSharedLogged;
+
+  /// No description provided for @consultTestsToOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests to order'**
+  String get consultTestsToOrder;
+
+  /// No description provided for @consultAnotherTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Another test'**
+  String get consultAnotherTest;
+
+  /// No description provided for @consultWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get consultWhen;
+
+  /// No description provided for @consultNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get consultNow;
+
+  /// No description provided for @consultInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{In 1 month} other{In {n} months}}'**
+  String consultInMonths(int n);
+
+  /// No description provided for @consultIsAllergic.
+  ///
+  /// In en, this message translates to:
+  /// **'Is {name} allergic to a medicine?'**
+  String consultIsAllergic(String name);
+
+  /// No description provided for @consultMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get consultMedicine;
+
+  /// No description provided for @consultMedicineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as penicillin'**
+  String get consultMedicineHint;
+
+  /// No description provided for @consultMoreThanOne.
+  ///
+  /// In en, this message translates to:
+  /// **'More than one? Put a comma between them.'**
+  String get consultMoreThanOne;
+
+  /// No description provided for @consultAllergyNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a medicine, or choose None known'**
+  String get consultAllergyNeeded;
+
+  /// No description provided for @consultNoneKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'None known'**
+  String get consultNoneKnown;
+
+  /// No description provided for @consultRemoveAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the allergy to {names}?'**
+  String consultRemoveAllergy(String names);
+
+  /// No description provided for @consultRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get consultRemove;
+
+  /// No description provided for @consultPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get consultPrescription;
+
+  /// No description provided for @consultMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get consultMedicines;
+
+  /// No description provided for @consultAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get consultAdd;
+
+  /// No description provided for @consultReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for you to sign'**
+  String get consultReady;
+
+  /// No description provided for @consultNothingWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is written yet'**
+  String get consultNothingWritten;
+
+  /// No description provided for @consultIncompleteMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 line is not complete} other{{n} lines are not complete}}'**
+  String consultIncompleteMany(int n);
+
+  /// No description provided for @consultChangedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 dose changed} other{{n} doses changed}}'**
+  String consultChangedMany(int n);
+
+  /// No description provided for @consultCannotStay.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One medicine cannot stay} other{{n} medicines cannot stay}}'**
+  String consultCannotStay(int n);
+
+  /// No description provided for @consultAllergiesFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about allergies first'**
+  String get consultAllergiesFirst;
+
+  /// No description provided for @consultAiDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft. Check each line.'**
+  String get consultAiDraft;
+
+  /// No description provided for @consultAiAddsNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you prescribe. AI adds nothing.'**
+  String get consultAiAddsNothing;
+
+  /// No description provided for @consultNothingUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was understood. Add what you prescribe.'**
+  String get consultNothingUnderstood;
+
+  /// No description provided for @consultCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check {medicine}'**
+  String consultCheck(String medicine);
+
+  /// No description provided for @consultAskAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about allergies'**
+  String get consultAskAllergies;
+
+  /// No description provided for @consultSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get consultSign;
+
+  /// No description provided for @consultHit.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} and the allergy to {allergy}'**
+  String consultHit(String medicine, String allergy);
+
+  /// No description provided for @consultChangeOrRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Change or remove it before you sign.'**
+  String get consultChangeOrRemove;
+
+  /// No description provided for @consultClashesNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Clashes between medicines are not checked.'**
+  String get consultClashesNotChecked;
+
+  /// No description provided for @consultNoneByName.
+  ///
+  /// In en, this message translates to:
+  /// **'No {allergy} by name'**
+  String consultNoneByName(String allergy);
+
+  /// No description provided for @consultBrandsNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Brands, clashes not checked'**
+  String get consultBrandsNotChecked;
+
+  /// No description provided for @consultNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get consultNew;
+
+  /// No description provided for @consultIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete'**
+  String get consultIncomplete;
+
+  /// No description provided for @consultPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Was {was}, now {now} daily'**
+  String consultPerDay(String was, String now);
+
+  /// No description provided for @consultWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Was {dose}'**
+  String consultWas(String dose);
+
+  /// No description provided for @consultYouSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You said “{words}”'**
+  String consultYouSaid(String words);
+
+  /// No description provided for @consultFromVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Heard in this visit'**
+  String get consultFromVisit;
+
+  /// No description provided for @consultYouTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'You typed this'**
+  String get consultYouTyped;
+
+  /// No description provided for @consultFromLast.
+  ///
+  /// In en, this message translates to:
+  /// **'From the last prescription'**
+  String get consultFromLast;
+
+  /// No description provided for @consultNotAsLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the same as last time.'**
+  String get consultNotAsLast;
+
+  /// No description provided for @consultNotAsHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Not what the draft said.'**
+  String get consultNotAsHeard;
+
+  /// No description provided for @consultNoLength.
+  ///
+  /// In en, this message translates to:
+  /// **'No end given'**
+  String get consultNoLength;
+
+  /// No description provided for @consultConfirmDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this dose'**
+  String get consultConfirmDose;
+
+  /// No description provided for @consultConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} confirmed'**
+  String consultConfirmed(String medicine);
+
+  /// No description provided for @consultChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get consultChange;
+
+  /// No description provided for @consultRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} removed'**
+  String consultRemoved(String medicine);
+
+  /// No description provided for @consultAddMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a medicine'**
+  String get consultAddMedicine;
+
+  /// No description provided for @consultAddMedicineNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medicine'**
+  String get consultAddMedicineNow;
+
+  /// No description provided for @consultIsAllergicTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is allergic to {allergy}'**
+  String consultIsAllergicTo(String name, String allergy);
+
+  /// No description provided for @consultNameNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name'**
+  String get consultNameNeeded;
+
+  /// No description provided for @consultStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get consultStrength;
+
+  /// No description provided for @consultStrengthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as 500 mg'**
+  String get consultStrengthHint;
+
+  /// No description provided for @consultStrengthNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the strength'**
+  String get consultStrengthNeeded;
+
+  /// No description provided for @consultAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'How much each time'**
+  String get consultAmount;
+
+  /// No description provided for @consultAmountNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number, such as 1 or 0.5'**
+  String get consultAmountNeeded;
+
+  /// No description provided for @consultUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Of what'**
+  String get consultUnit;
+
+  /// No description provided for @consultUnitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablet, ml, drops'**
+  String get consultUnitHint;
+
+  /// No description provided for @consultUnitNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose tablet, ml or another'**
+  String get consultUnitNeeded;
+
+  /// No description provided for @consultTimesNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose when, or write it under Anything else'**
+  String get consultTimesNeeded;
+
+  /// No description provided for @consultFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get consultFood;
+
+  /// No description provided for @consultGoesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes on without an end'**
+  String get consultGoesOn;
+
+  /// No description provided for @consultGoesOnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Until you stop it'**
+  String get consultGoesOnNote;
+
+  /// No description provided for @consultDays.
+  ///
+  /// In en, this message translates to:
+  /// **'For how many days'**
+  String get consultDays;
+
+  /// No description provided for @consultDaysNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter for how long'**
+  String get consultDaysNeeded;
+
+  /// No description provided for @consultAnythingElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else'**
+  String get consultAnythingElse;
+
+  /// No description provided for @consultAnythingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Such as only when needed'**
+  String get consultAnythingHint;
+
+  /// No description provided for @consultAlsoOnIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on it'**
+  String get consultAlsoOnIt;
+
+  /// No description provided for @consultDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis'**
+  String get consultDiagnosis;
+
+  /// No description provided for @consultAddDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a diagnosis'**
+  String get consultAddDiagnosis;
+
+  /// No description provided for @consultAnotherDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Another diagnosis'**
+  String get consultAnotherDiagnosis;
+
+  /// No description provided for @consultSuspected.
+  ///
+  /// In en, this message translates to:
+  /// **'{diagnosis}, suspected'**
+  String consultSuspected(String diagnosis);
+
+  /// No description provided for @consultOnlySuspected.
+  ///
+  /// In en, this message translates to:
+  /// **'Only suspected'**
+  String get consultOnlySuspected;
+
+  /// No description provided for @consultTestsNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests, now'**
+  String get consultTestsNow;
+
+  /// No description provided for @consultTestsInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Tests, in 1 month} other{Tests, in {n} months}}'**
+  String consultTestsInMonths(int n);
+
+  /// No description provided for @consultAddTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a test'**
+  String get consultAddTest;
+
+  /// No description provided for @consultAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice'**
+  String get consultAdvice;
+
+  /// No description provided for @consultAddAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add advice'**
+  String get consultAddAdvice;
+
+  /// No description provided for @consultWhatToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What should they do?'**
+  String get consultWhatToDo;
+
+  /// No description provided for @consultNextVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Next visit'**
+  String get consultNextVisit;
+
+  /// No description provided for @consultAddNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the next visit'**
+  String get consultAddNext;
+
+  /// No description provided for @consultNextIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next visit in {n} days'**
+  String consultNextIn(int n);
+
+  /// No description provided for @consultReminderOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder on'**
+  String get consultReminderOn;
+
+  /// No description provided for @consultReminderOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder off'**
+  String get consultReminderOff;
+
+  /// No description provided for @consultNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get consultNone;
+
+  /// No description provided for @consultRemindPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind the patient'**
+  String get consultRemindPatient;
+
+  /// No description provided for @consultAround.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date}'**
+  String consultAround(String date);
+
+  /// No description provided for @consultSignFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign for {name}?'**
+  String consultSignFor(String name);
+
+  /// No description provided for @consultSignAndSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign and send to {name}'**
+  String consultSignAndSend(String name);
+
+  /// No description provided for @consultAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get consultAllergies;
+
+  /// No description provided for @consultLookAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'The draft has changed. Nothing was signed. Look again.'**
+  String get consultLookAgain;
+
+  /// No description provided for @consultNotTheDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the doctor of this visit can sign.'**
+  String get consultNotTheDoctor;
+
+  /// No description provided for @consultNotSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was signed or sent'**
+  String get consultNotSigned;
+
+  /// No description provided for @consultSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed and sent'**
+  String get consultSigned;
+
+  /// No description provided for @consultCanOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can open the prescription now.'**
+  String consultCanOpen(String name);
+
+  /// No description provided for @consultRecordingDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording is deleted.'**
+  String get consultRecordingDeleted;
+
+  /// No description provided for @consultNextPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Next patient'**
+  String get consultNextPatient;
+
+  /// No description provided for @consultBackToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to today'**
+  String get consultBackToToday;
+
+  /// No description provided for @consultSeeItAs.
+  ///
+  /// In en, this message translates to:
+  /// **'See it as {name}'**
+  String consultSeeItAs(String name);
+
+  /// No description provided for @consultShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared page'**
+  String get consultShared;
+
+  /// No description provided for @consultStartVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the visit'**
+  String get consultStartVisit;
+
+  /// No description provided for @consultSharedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared until {time}'**
+  String consultSharedUntil(String time);
+
+  /// No description provided for @consultNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is not shared'**
+  String get consultNotShared;
+
+  /// No description provided for @consultNotSharedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The patient has not shared it, or has stopped.'**
+  String get consultNotSharedNote;
+
+  /// No description provided for @consultSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String consultSince(String date);
+
+  /// No description provided for @consultSinceUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}, not checked'**
+  String consultSinceUnchecked(String date);
+
+  /// No description provided for @consultAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get consultAll;
+
+  /// No description provided for @consultAllMeasures.
+  ///
+  /// In en, this message translates to:
+  /// **'All measures'**
+  String get consultAllMeasures;
+
+  /// No description provided for @consultPressure.
+  ///
+  /// In en, this message translates to:
+  /// **'Pressure'**
+  String get consultPressure;
+
+  /// No description provided for @consultMeasuredAtHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured at home, not checked'**
+  String get consultMeasuredAtHome;
+
+  /// No description provided for @consultDosesTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses'**
+  String get consultDosesTaken;
+
+  /// No description provided for @consultOfDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'of {n} doses'**
+  String consultOfDoses(int n);
+
+  /// No description provided for @consultReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 reading} other{{n} readings}}'**
+  String consultReadings(int n);
+
+  /// No description provided for @consultNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'no change'**
+  String get consultNoChange;
+
+  /// No description provided for @consultBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'was {value}'**
+  String consultBefore(String value);
+
+  /// No description provided for @consultBand.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, target {low} to {high}'**
+  String consultBand(String name, String low, String high);
+
+  /// No description provided for @consultSayLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} over {n} readings, from {first} to {last}'**
+  String consultSayLine(String name, int n, String first, String last);
+
+  /// No description provided for @consultTalkAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk about'**
+  String get consultTalkAbout;
+
+  /// No description provided for @consultLastTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {date}'**
+  String consultLastTested(String date);
+
+  /// No description provided for @consultTestDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Never tested here'**
+  String get consultTestDue;
+
   /// No description provided for @dayOver.
   ///
   /// In en, this message translates to:
@@ -764,13 +1742,13 @@ abstract class AppWords {
   /// No description provided for @forDays.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1 day} other{{n} days}}'**
+  /// **'{n, plural, =1{1 day} other{{n} days}}'**
   String forDays(int n);
 
   /// No description provided for @goesOn.
   ///
   /// In en, this message translates to:
-  /// **'Goes on'**
+  /// **'Ongoing'**
   String get goesOn;
 
   /// No description provided for @symptom.

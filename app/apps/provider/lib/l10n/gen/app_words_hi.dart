@@ -82,6 +82,576 @@ class AppWordsHi extends AppWords {
   String get sessionEnded => 'आप साइन आउट हैं। फिर से साइन इन करें।';
 
   @override
+  String get consultVisit => 'विज़िट';
+
+  @override
+  String get consultAskFirst => 'दवा लिखने से पहले पूछें';
+
+  @override
+  String get consultListening => 'सुन रहा है';
+
+  @override
+  String get consultWriting => 'लिखा जा रहा है';
+
+  @override
+  String get consultPaused => 'रुका हुआ';
+
+  @override
+  String get consultNotRecording => 'रिकॉर्डिंग नहीं हो रही';
+
+  @override
+  String get consultStart => 'शुरू करें';
+
+  @override
+  String get consultPause => 'रोकें';
+
+  @override
+  String consultAgreedAtCheckIn(String name) {
+    return '$name ने आते समय हाँ कहा।';
+  }
+
+  @override
+  String get consultAudioDeleted => 'साइन करते ही ऑडियो मिट जाता है।';
+
+  @override
+  String consultAgrees(String name) {
+    return '$name रिकॉर्डिंग के लिए राज़ी हैं';
+  }
+
+  @override
+  String get consultAskFirstAudio => 'पहले पूछें। साइन करते ही ऑडियो मिट जाता है।';
+
+  @override
+  String get consultCannotRecord => 'यह ऐप अभी रिकॉर्ड नहीं कर सकता। पर्चा खुद लिखें।';
+
+  @override
+  String get consultNoMicrophone => 'माइक की अनुमति नहीं है। आप पर्चा फिर भी लिख सकते हैं।';
+
+  @override
+  String get consultOpenSettings => 'सेटिंग खोलें';
+
+  @override
+  String get consultNotUsable => 'वह रिकॉर्डिंग काम नहीं आई। कृपया खुद लिखें।';
+
+  @override
+  String consultUnsent(String time) {
+    return '$time अभी लिखा नहीं गया। यह सिर्फ़ इस फ़ोन पर है।';
+  }
+
+  @override
+  String get consultNotes => 'नोट';
+
+  @override
+  String get consultVitals => 'रीडिंग';
+
+  @override
+  String get consultVitalsAndHistory => 'रीडिंग और पुरानी जानकारी';
+
+  @override
+  String get consultTests => 'जाँच';
+
+  @override
+  String consultTestsMany(int n) {
+    return 'जाँच, $n';
+  }
+
+  @override
+  String get consultDraft => 'पर्चा बनाएँ';
+
+  @override
+  String get consultStopAndDraft => 'रोकें और पर्चा बनाएँ';
+
+  @override
+  String get consultIsSigned => 'इस विज़िट पर साइन हो चुका है';
+
+  @override
+  String get consultSeePrescription => 'पर्चा देखें';
+
+  @override
+  String get consultNothingHeard => 'अभी कुछ सुना नहीं।';
+
+  @override
+  String get consultYou => 'आप';
+
+  @override
+  String get consultOwnNote => 'आपका अपना नोट';
+
+  @override
+  String get consultOnlyClinic => 'इसे सिर्फ़ क्लिनिक देखता है';
+
+  @override
+  String get consultDeleteRecording => 'रिकॉर्डिंग मिटाएँ';
+
+  @override
+  String get consultDeleteTitle => 'रिकॉर्डिंग मिटाएँ?';
+
+  @override
+  String get consultDeleteAudio => 'ऑडियो और लिखा हुआ मिटेगा';
+
+  @override
+  String get consultDraftStays => 'पर्चा बना रहेगा';
+
+  @override
+  String get consultDeleteIt => 'मिटाएँ';
+
+  @override
+  String get consultDeleted => 'रिकॉर्डिंग मिट गई';
+
+  @override
+  String get consultNothingRecorded => 'अभी कुछ दर्ज नहीं।';
+
+  @override
+  String get consultHas => 'बीमारी';
+
+  @override
+  String get consultTakes => 'दवा';
+
+  @override
+  String get consultLastVisit => 'पिछली विज़िट';
+
+  @override
+  String consultWhatShared(String name) {
+    return '$name ने क्या नोट किया';
+  }
+
+  @override
+  String get consultSharedLogged => 'मरीज़ को दिखता है कि आपने देखा';
+
+  @override
+  String get consultTestsToOrder => 'कौन सी जाँच';
+
+  @override
+  String get consultAnotherTest => 'दूसरी जाँच';
+
+  @override
+  String get consultWhen => 'कब';
+
+  @override
+  String get consultNow => 'अभी';
+
+  @override
+  String consultInMonths(int n) {
+    return '$n महीने में';
+  }
+
+  @override
+  String consultIsAllergic(String name) {
+    return 'क्या $name को किसी दवा से एलर्जी है?';
+  }
+
+  @override
+  String get consultMedicine => 'दवा';
+
+  @override
+  String get consultMedicineHint => 'जैसे पेनिसिलिन';
+
+  @override
+  String get consultMoreThanOne => 'एक से ज़्यादा? बीच में कॉमा लगाएँ।';
+
+  @override
+  String get consultAllergyNeeded => 'दवा लिखें, या कोई पता नहीं चुनें';
+
+  @override
+  String get consultNoneKnown => 'कोई पता नहीं';
+
+  @override
+  String consultRemoveAllergy(String names) {
+    return '$names की एलर्जी हटाएँ?';
+  }
+
+  @override
+  String get consultRemove => 'हटाएँ';
+
+  @override
+  String get consultPrescription => 'पर्चा';
+
+  @override
+  String get consultMedicines => 'दवाएँ';
+
+  @override
+  String get consultAdd => 'जोड़ें';
+
+  @override
+  String get consultReady => 'आपके साइन के लिए तैयार';
+
+  @override
+  String get consultNothingWritten => 'अभी कुछ लिखा नहीं है';
+
+  @override
+  String consultIncompleteMany(int n) {
+    return '$n लाइन अधूरी है';
+  }
+
+  @override
+  String consultChangedMany(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n खुराकें बदलीं', one: '1 खुराक बदली');
+    return '$_temp0';
+  }
+
+  @override
+  String consultCannotStay(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n दवाएँ नहीं रह सकतीं',
+      one: 'एक दवा नहीं रह सकती',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consultAllergiesFirst => 'पहले एलर्जी पूछें';
+
+  @override
+  String get consultAiDraft => 'AI का लिखा पर्चा। हर लाइन देखें।';
+
+  @override
+  String get consultAiAddsNothing => 'जो देना है, जोड़ें। AI कुछ नहीं जोड़ता।';
+
+  @override
+  String get consultNothingUnderstood => 'कुछ समझ नहीं आया। जो देना है, जोड़ें।';
+
+  @override
+  String consultCheck(String medicine) {
+    return '$medicine देखें';
+  }
+
+  @override
+  String get consultAskAllergies => 'एलर्जी के बारे में पूछें';
+
+  @override
+  String get consultSign => 'साइन करें';
+
+  @override
+  String consultHit(String medicine, String allergy) {
+    return '$medicine और $allergy की एलर्जी';
+  }
+
+  @override
+  String get consultChangeOrRemove => 'साइन से पहले इसे बदलें या हटाएँ।';
+
+  @override
+  String get consultClashesNotChecked => 'दवाओं का आपसी टकराव नहीं जाँचा गया।';
+
+  @override
+  String consultNoneByName(String allergy) {
+    return 'नाम में $allergy नहीं';
+  }
+
+  @override
+  String get consultBrandsNotChecked => 'ब्रांड, टकराव नहीं जाँचे';
+
+  @override
+  String get consultNew => 'नई';
+
+  @override
+  String get consultIncomplete => 'अधूरी';
+
+  @override
+  String consultPerDay(String was, String now) {
+    return 'पहले रोज़ $was, अब $now';
+  }
+
+  @override
+  String consultWas(String dose) {
+    return 'पहले $dose';
+  }
+
+  @override
+  String consultYouSaid(String words) {
+    return 'आपने कहा “$words”';
+  }
+
+  @override
+  String get consultFromVisit => 'इस विज़िट में सुना';
+
+  @override
+  String get consultYouTyped => 'आपने लिखा';
+
+  @override
+  String get consultFromLast => 'पिछले पर्चे से';
+
+  @override
+  String get consultNotAsLast => 'पिछली बार जैसी नहीं।';
+
+  @override
+  String get consultNotAsHeard => 'जैसा सुना था, वैसा नहीं।';
+
+  @override
+  String get consultNoLength => 'कब तक, यह नहीं लिखा';
+
+  @override
+  String get consultConfirmDose => 'यह खुराक सही है';
+
+  @override
+  String consultConfirmed(String medicine) {
+    return '$medicine की खुराक पक्की';
+  }
+
+  @override
+  String get consultChange => 'बदलें';
+
+  @override
+  String consultRemoved(String medicine) {
+    return '$medicine हटाई';
+  }
+
+  @override
+  String get consultAddMedicine => 'दवा जोड़ें';
+
+  @override
+  String get consultAddMedicineNow => 'दवा जोड़ें';
+
+  @override
+  String consultIsAllergicTo(String name, String allergy) {
+    return '$name को $allergy से एलर्जी है';
+  }
+
+  @override
+  String get consultNameNeeded => 'नाम लिखें';
+
+  @override
+  String get consultStrength => 'ताकत';
+
+  @override
+  String get consultStrengthHint => 'जैसे 500 mg';
+
+  @override
+  String get consultStrengthNeeded => 'ताकत लिखें';
+
+  @override
+  String get consultAmount => 'हर बार कितनी';
+
+  @override
+  String get consultAmountNeeded => 'संख्या लिखें, जैसे 1 या 0.5';
+
+  @override
+  String get consultUnit => 'किसकी';
+
+  @override
+  String get consultUnitHint => 'गोली, ml, बूँदें';
+
+  @override
+  String get consultUnitNeeded => 'गोली, ml या कुछ और चुनें';
+
+  @override
+  String get consultTimesNeeded => 'कब लेनी है चुनें, या नीचे लिखें';
+
+  @override
+  String get consultFood => 'खाना';
+
+  @override
+  String get consultGoesOn => 'बिना रुके जारी';
+
+  @override
+  String get consultGoesOnNote => 'जब तक आप बंद न करें';
+
+  @override
+  String get consultDays => 'कितने दिन';
+
+  @override
+  String get consultDaysNeeded => 'कितने दिन, यह लिखें';
+
+  @override
+  String get consultAnythingElse => 'और कुछ';
+
+  @override
+  String get consultAnythingHint => 'जैसे सिर्फ़ ज़रूरत पर';
+
+  @override
+  String get consultAlsoOnIt => 'पर्चे पर और';
+
+  @override
+  String get consultDiagnosis => 'बीमारी';
+
+  @override
+  String get consultAddDiagnosis => 'बीमारी जोड़ें';
+
+  @override
+  String get consultAnotherDiagnosis => 'दूसरी बीमारी';
+
+  @override
+  String consultSuspected(String diagnosis) {
+    return '$diagnosis, शक है';
+  }
+
+  @override
+  String get consultOnlySuspected => 'सिर्फ़ शक है';
+
+  @override
+  String get consultTestsNow => 'जाँच, अभी';
+
+  @override
+  String consultTestsInMonths(int n) {
+    return 'जाँच, $n महीने में';
+  }
+
+  @override
+  String get consultAddTest => 'जाँच जोड़ें';
+
+  @override
+  String get consultAdvice => 'सलाह';
+
+  @override
+  String get consultAddAdvice => 'सलाह जोड़ें';
+
+  @override
+  String get consultWhatToDo => 'उन्हें क्या करना है?';
+
+  @override
+  String get consultNextVisit => 'अगली विज़िट';
+
+  @override
+  String get consultAddNext => 'अगली विज़िट जोड़ें';
+
+  @override
+  String consultNextIn(int n) {
+    return 'अगली विज़िट $n दिन में';
+  }
+
+  @override
+  String get consultReminderOn => 'याद दिलाना चालू';
+
+  @override
+  String get consultReminderOff => 'याद दिलाना बंद';
+
+  @override
+  String get consultNone => 'नहीं';
+
+  @override
+  String get consultRemindPatient => 'मरीज़ को याद दिलाएँ';
+
+  @override
+  String consultAround(String date) {
+    return '$date को';
+  }
+
+  @override
+  String consultSignFor(String name) {
+    return '$name के लिए साइन करें?';
+  }
+
+  @override
+  String consultSignAndSend(String name) {
+    return 'साइन करके $name को भेजें';
+  }
+
+  @override
+  String get consultAllergies => 'एलर्जी';
+
+  @override
+  String get consultLookAgain => 'पर्चा बदल गया है। साइन नहीं हुआ। फिर देखें।';
+
+  @override
+  String get consultNotTheDoctor => 'सिर्फ़ इस विज़िट के डॉक्टर साइन कर सकते हैं।';
+
+  @override
+  String get consultNotSigned => 'न साइन हुआ, न भेजा गया';
+
+  @override
+  String get consultSigned => 'साइन हुआ और भेजा गया';
+
+  @override
+  String consultCanOpen(String name) {
+    return '$name अब पर्चा खोल सकते हैं।';
+  }
+
+  @override
+  String get consultRecordingDeleted => 'रिकॉर्डिंग मिट गई है।';
+
+  @override
+  String get consultNextPatient => 'अगला मरीज़';
+
+  @override
+  String get consultBackToToday => 'आज पर वापस';
+
+  @override
+  String consultSeeItAs(String name) {
+    return '$name की तरह देखें';
+  }
+
+  @override
+  String get consultShared => 'साझा पेज';
+
+  @override
+  String get consultStartVisit => 'विज़िट शुरू करें';
+
+  @override
+  String consultSharedUntil(String time) {
+    return '$time तक साझा';
+  }
+
+  @override
+  String get consultNotShared => 'यह पेज साझा नहीं है';
+
+  @override
+  String get consultNotSharedNote => 'मरीज़ ने इसे साझा नहीं किया, या बंद कर दिया।';
+
+  @override
+  String consultSince(String date) {
+    return '$date से';
+  }
+
+  @override
+  String consultSinceUnchecked(String date) {
+    return '$date से, जाँचा नहीं गया';
+  }
+
+  @override
+  String get consultAll => 'सभी';
+
+  @override
+  String get consultAllMeasures => 'सभी माप';
+
+  @override
+  String get consultPressure => 'बीपी';
+
+  @override
+  String get consultMeasuredAtHome => 'घर पर नापा, जाँचा नहीं गया';
+
+  @override
+  String get consultDosesTaken => 'खुराकें';
+
+  @override
+  String consultOfDoses(int n) {
+    return '$n खुराकों में से';
+  }
+
+  @override
+  String consultReadings(int n) {
+    return '$n रीडिंग';
+  }
+
+  @override
+  String get consultNoChange => 'वही है';
+
+  @override
+  String consultBefore(String value) {
+    return 'पहले $value';
+  }
+
+  @override
+  String consultBand(String name, String low, String high) {
+    return '$name, लक्ष्य $low से $high';
+  }
+
+  @override
+  String consultSayLine(String name, int n, String first, String last) {
+    return '$name, $n रीडिंग, $first से $last';
+  }
+
+  @override
+  String get consultTalkAbout => 'इन पर बात करें';
+
+  @override
+  String consultLastTested(String date) {
+    return 'पिछली $date';
+  }
+
+  @override
+  String get consultTestDue => 'यहाँ कभी जाँच नहीं हुई';
+
+  @override
   String dayOver(String date, int seen, int waiting) {
     return '$date, $seen देखे, $waiting इंतज़ार में';
   }
@@ -479,11 +1049,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String forDays(int n) {
-    return '$n दिन';
+    return '$n दिन';
   }
 
   @override
-  String get goesOn => 'जारी रखें';
+  String get goesOn => 'जारी';
 
   @override
   String symptom(String symptom) {

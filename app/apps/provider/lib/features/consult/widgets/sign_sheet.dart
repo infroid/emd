@@ -1,0 +1,87 @@
+import 'package:emd_core/emd_core.dart';
+import 'package:emd_data/emd_data.dart';
+import 'package:emd_frame/emd_frame.dart';
+import 'package:emd_ui/emd_ui.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../app/words.dart';
+import '../../../shared/busy.dart';
+import '../../../shared/patient_words.dart';
+import '../../../shared/prescription_words.dart';
+import '../listening.dart';
+import 'medicine_line.dart';
+import 'rest_of_draft.dart';
+
+/// Everything once more, in words, before the name of the doctor stands under it. It answers with the signed visit.
+///
+/// What a prescription has to hold in India, and whether this counts as a signature, is for a lawyer to confirm.
+class SignSheet extends ConsumerStatefulWidget {
+  const SignSheet(this.visit, {super.key});
+  final ClinicVisit visit;
+
+  @override
+  ConsumerState<SignSheet> createState() => _SignSheetState();
+}
+
+class _SignSheetState extends ConsumerState<SignSheet> with Busy {
+  /// One for this sheet: a second tap, or a try after a lost answer, is the same signature.
+  final _key = newKey();
+  ClinicVisit get _visit => widget.visit;
+
+  /// The version is the one on this sheet. If somebody changed the draft in the meantime, the server says no, and the doctor reads again.
+  Future<void> _sign() async {
+    late ClinicVisit signed;
+    final w = context.words;
+    final done = await attempt(
+      () async => signed = await ref.read(clinicRepository).sign(_visit.id, version: _visit.draft.version, key: _key),
+      refused: (code) => switch (code) {
+        'draft_changed' => w.consultLookAgain,
+        'not_the_doctor' => w.consultNotTheDoctor,
+        _ => w.consultNotSigned,
+      },
+    );
+    if (!done || !mounted) return;
+    await ref.read(listeningProvider(_visit.id).notifier).forget();
+    if (mounted) context.closeSheet(signed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words, d = _visit.draft, next = d.nextVisitInDays;
+    return EmdSheet(
+      title: w.consultSignFor(_visit.name ?? w.thePatient),
+      foot: [
+        EmdButton(w.consultSignAndSend(context.firstNameOf(_visit.name)), onPressed: busy ? null : _sign),
+        EmdButton.quiet(w.notYet, onPressed: busy ? null : () => context.closeSheet<ClinicVisit>()),
+      ],
+      children: [
+        for (final line in d.medicines)
+          EmdRow(
+            line.medicine.fullName,
+            obj: line.medicine.obj,
+            sub: [context.doseOf(line.medicine), context.lengthOf(line.medicine)!.toLowerCase()].join(', '),
+            under: context.marksOf(line, complete: true),
+          ),
+        const Gap.s(),
+        EmdFactLines([
+          FactLine(w.consultAllergies, context.allergyLine(_visit.allergies)),
+          if (d.diagnoses.isNotEmpty) FactLine(w.consultDiagnosis, d.diagnoses.map(context.diagnosisOf).join(', ')),
+          if (d.tests.isNotEmpty) FactLine(context.testsWhen(d.testsInMonths), d.tests.join(', ')),
+          if (d.advice != null) FactLine(w.consultAdvice, d.advice!),
+          FactLine(
+            w.consultNextVisit,
+            next == null
+                ? w.consultNone
+                : [
+                    context.say.date(context.say.now.indiaDay.add(next), weekday: true),
+                    (d.remindPatient ? w.consultReminderOn : w.consultReminderOff).toLowerCase(),
+                  ].join(', '),
+          ),
+        ]),
+        const Gap(),
+        Words.small('${_visit.doctor.name}, ${_visit.registrationNumber}'),
+      ],
+    );
+  }
+}
