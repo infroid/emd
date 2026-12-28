@@ -5683,5 +5683,300 @@
   "visitsDone": "Done",
   "visitCancelled": "Cancelled",
   "visitMissed": "Did not happen",
-  "visitNoTime": "chat, no fixed time"
+  "visitNoTime": "chat, no fixed time",
+  "abhaTitle": "ABHA",
+  "abhaCreateOrLink": "Create or link ABHA",
+  "abhaNone": "No ABHA yet",
+  "abhaNoneDo": "Create one or link yours first.",
+  "abhaOneId": "Your one health ID",
+  "abhaMeans": "Ayushman Bharat Health Account",
+  "abhaWhyTogether": "Records together",
+  "abhaWhyScan": "Check in by scan",
+  "abhaWhyAsked": "Shared with consent",
+  "abhaWhat": "What it does",
+  "abhaWhatRecords": "Brings in records from ABDM hospitals and labs",
+  "abhaWhatScan": "Checks you in at the counter with a scan",
+  "abhaWhatShared": "Shares only what you agree to",
+  "abhaFree": "Free, from the National Health Authority",
+  "abhaCardOf": "ABHA card of {name}, number ending in {last}, address {address}",
+  "@abhaCardOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaCheckIn": "Check in",
+  "abhaCheckInSay": "Check in at a counter with a scan",
+  "abhaLinkedRecords": "Records",
+  "abhaLinkedRecordsSay": "{count, plural, =0{Records, none linked yet} =1{Records, 1 linked} other{Records, {count} linked}}",
+  "@abhaLinkedRecordsSay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaAsks": "Consent",
+  "abhaAsksWaiting": "{count} waiting",
+  "@abhaAsksWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaAsksSay": "{count, plural, =0{Consent, who can see your records} =1{Consent, 1 request waits for your answer} other{Consent, {count} requests wait for your answer}}",
+  "@abhaAsksSay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaPlaces": "Hospitals",
+  "abhaPlacesSay": "{count, plural, =0{Hospitals and labs, none linked yet} other{Hospitals and labs, {count} linked}}",
+  "@abhaPlacesSay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaChildren": "Children",
+  "abhaChildrenSay": "Children and their ABHA",
+  "abhaUrgentAccess": "Emergency access",
+  "abhaProfile": "ABHA profile",
+  "abhaHelpline": "ABDM helpline",
+  "abhaPaused": "Your ABHA is paused on ABDM. Nothing new links or is shared.",
+  "abhaWake": "Make it active",
+  "abhaCardTitle": "ABHA card",
+  "abhaCode": "QR code of your ABHA card",
+  "abhaShowNumber": "{count, plural, =1{Show number} other{Show numbers}}",
+  "@abhaShowNumber": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaHideNumber": "{count, plural, =1{Hide number} other{Hide numbers}}",
+  "@abhaHideNumber": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaNumberSay": "ABHA number {number}",
+  "@abhaNumberSay": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaNumberEnds": "ABHA number ending in {last}",
+  "@abhaNumberEnds": {
+    "placeholders": {
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaBornOn": "Born {day}",
+  "@abhaBornOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaGender": "{who, select, female{Female} male{Male} other{Other}}",
+  "@abhaGender": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaChecked": "{how, select, aadhaar{Checked with Aadhaar} drivingLicence{Checked with licence} pan{Checked with PAN} none{Identity not checked} other{Identity checked}}",
+  "@abhaChecked": {
+    "placeholders": {
+      "how": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaDetails": "Details",
+  "abhaCreated": "Created",
+  "abhaCreatedWith": "Created with",
+  "abhaProof": "{how, select, aadhaar{Aadhaar} mobile{Mobile number} drivingLicence{Driving licence} pan{PAN card} other{Other}}",
+  "@abhaProof": {
+    "placeholders": {
+      "how": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaBrighten": "Brighten the screen",
+  "abhaDim": "Brightness as before",
+  "abhaDownload": "Download the card",
+  "abhaCardUse": "Counters scan it to register you or link records",
+  "abhaCreate": "Create ABHA",
+  "abhaLink": "Link ABHA",
+  "abhaStep": "Step {at} of {all}",
+  "@abhaStep": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "abhaHow": "How should we check it is you?",
+  "abhaIsFree": "Your ABHA is free.",
+  "abhaWaySay": "{way, select, aadhaar{Aadhaar, a code goes to its mobile} mobile{Mobile number, a code goes to it} drivingLicence{Driving licence, a code goes to its mobile} pan{PAN card, a code goes to its mobile} other{Other}}",
+  "@abhaWaySay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaHaveOne": "I already have an ABHA",
+  "abhaAsk": "{way, select, aadhaar{Enter your Aadhaar number} mobile{Enter your mobile number} drivingLicence{Enter your licence number} pan{Enter your PAN} other{Link the ABHA you have}}",
+  "@abhaAsk": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaAskWhy": "{way, select, mobile{We send a code to it. Your identity is not checked.} abhaNumber{We send a code to its registered mobile.} abhaAddress{We send a code to its registered mobile.} other{We send a code to its linked mobile.}}",
+  "@abhaAskWhy": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaFieldName": "{way, select, aadhaar{Aadhaar number, 12 digits} mobile{Mobile number} drivingLicence{Licence number} pan{PAN} abhaNumber{ABHA number, 14 digits} other{ABHA address}}",
+  "@abhaFieldName": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaIdWrong": "{way, select, aadhaar{Aadhaar has 12 digits.} mobile{Enter the full mobile number, 10 digits.} drivingLicence{Enter the full number, like KA01 2019 0000000.} pan{A PAN looks like ABCDE1234F.} abhaNumber{An ABHA number has 14 digits.} other{An ABHA address looks like name@abdm.}}",
+  "@abhaIdWrong": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaLinkBy": "Link with",
+  "abhaNumber": "Number",
+  "abhaAddress": "Address",
+  "abhaAgree": "I consent to ABDM verification",
+  "abhaAgreeNote": "{goal, select, link{The National Health Authority may verify my identity to link my ABHA} mobile{The National Health Authority may verify my identity to change my mobile} other{The National Health Authority may verify my identity to create my ABHA}}",
+  "@abhaAgreeNote": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaTickFirst": "Tick the consent first",
+  "abhaSendCode": "Send code",
+  "abhaSending": "Sending the code",
+  "abhaNotFound": "ABDM does not know this one",
+  "abhaNoMobile": "No mobile is linked to it. Try another way",
+  "abhaLinkedAlready": "Your ABHA is linked already",
+  "abhaCheckOver": "This check is over. Start again",
+  "abhaNotSignedIn": "You are not signed in until the code is right",
+  "abhaNothingLinked": "Nothing is linked until the code is right",
+  "abhaChooseAddress": "Choose your ABHA address",
+  "abhaChooseAddressWhy": "Like an email address for your records.",
+  "abhaAddressField": "ABHA address, the part before @abdm",
+  "abhaAddressOffers": "Suggestions",
+  "abhaAddressFree": "Available",
+  "abhaAddressLooking": "Checking if it is free",
+  "abhaAddressUnknown": "We could not check if it is free",
+  "abhaAddressTaken": "Someone has this one. Try another.",
+  "abhaAddressShort": "Use at least 3 letters or numbers.",
+  "abhaAddressWrong": "Use only letters, numbers and dots",
+  "abhaSaving": "Saving",
+  "abhaIsLinked": "ABHA linked",
+  "abhaIsCreated": "ABHA created",
+  "abhaFoundYours": "You had one already. This is it.",
+  "abhaNowLinks": "New records can now link to it.",
+  "abhaConfirmDetails": "Confirm your details",
+  "abhaSeeCard": "View ABHA card",
+  "abhaGoToHub": "Go to ABHA",
+  "abhaMore": "More",
+  "abhaMobile": "Mobile",
+  "abhaMobileSay": "Mobile {number}, change it",
+  "@abhaMobileSay": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaMobileEnds": "Mobile ending in {last}, change it",
+  "@abhaMobileEnds": {
+    "placeholders": {
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaLinkNew": "Link new records",
+  "abhaLinkNewSub": "Sharing needs consent",
+  "abhaLinkNewSay": "Link new records automatically, from linked hospitals and labs only",
+  "abhaLinkNewWhy": "New records link by themselves from linked hospitals and labs only. Sharing one still needs your consent.",
+  "abhaBorn": "Born",
+  "abhaGenderName": "Gender",
+  "abhaState": "State",
+  "abhaChangeMobile": "Change your mobile",
+  "abhaChangeMobileWhy": "A code goes to the new number.",
+  "abhaNewMobile": "New mobile number",
+  "abhaMobileChanged": "Mobile changed",
+  "abhaSwitchAddress": "Switch ABHA address",
+  "abhaSwitch": "Switch",
+  "abhaSwitched": "ABHA address switched",
+  "abhaLeave": "Unlink or delete",
+  "abhaLeaveTitle": "Unlink or delete ABHA",
+  "abhaUnlinkHere": "Unlink from this app",
+  "abhaUnlinkHereSub": "You keep your ABHA",
+  "abhaDeactivate": "Deactivate ABHA",
+  "abhaDeactivateSub": "Hidden for a time. On the ABDM site",
+  "abhaDelete": "Delete ABHA",
+  "abhaDeleteSub": "Permanent. On the ABDM site",
+  "abhaKeep": "Keep it as it is",
+  "abhaUnlinkSure": "Unlink your ABHA from this app?",
+  "abhaUnlinkKeep": "You keep your ABHA",
+  "abhaUnlinkStops": "No new records come in",
+  "abhaUnlinkGoesOn": "Consents you gave go on",
+  "abhaUnlink": "Unlink",
+  "abhaUnlinked": "ABHA unlinked",
+  "abhaStateName": "{code, select, AN{Andaman and Nicobar Islands} AP{Andhra Pradesh} AR{Arunachal Pradesh} AS{Assam} BR{Bihar} CH{Chandigarh} CG{Chhattisgarh} DH{Dadra, Nagar Haveli, Daman and Diu} DL{Delhi} GA{Goa} GJ{Gujarat} HR{Haryana} HP{Himachal Pradesh} JK{Jammu and Kashmir} JH{Jharkhand} KA{Karnataka} KL{Kerala} LA{Ladakh} LD{Lakshadweep} MP{Madhya Pradesh} MH{Maharashtra} MN{Manipur} ML{Meghalaya} MZ{Mizoram} NL{Nagaland} OD{Odisha} PY{Puducherry} PB{Punjab} RJ{Rajasthan} SK{Sikkim} TN{Tamil Nadu} TS{Telangana} TR{Tripura} UP{Uttar Pradesh} UK{Uttarakhand} WB{West Bengal} CT{Chhattisgarh} OR{Odisha} TG{Telangana} UT{Uttarakhand} other{{code}}}",
+  "@abhaStateName": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
 }
