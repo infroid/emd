@@ -98,6 +98,11 @@ extension PlacePicture on DeliveryAddress {
   Obj get obj => kind == DeliveryAddressKind.home ? Obj.home : Obj.pin;
 }
 
+/// The part of the day it comes in, or the scooter for one that starts at once.
+extension SlotPicture on DeliverySlot {
+  Obj get obj => from == null ? Obj.scooter : DayPart.of(from!.minuteOfDay).obj;
+}
+
 extension OrderPicture on Order {
   Obj get obj => status == OrderStatus.outForDelivery ? Obj.scooter : Obj.bag;
 }

@@ -45,16 +45,17 @@ class ShopRow extends StatelessWidget {
       if (_brings && _slot.from != null) context.say.day(_slot.from!),
       if (!offer.inStock) w.pharmacySoldOut,
       if (offer == shops.quickest) _brings ? w.pharmacyFastest : w.pharmacyNearest,
-      if (offer == shops.cheapest) w.pharmacyLowest,
     ];
+    final lowest = offer == shops.cheapest ? w.pharmacyLowest : null;
     return EmdRow(
       shop.name.replaceFirst(RegExp(r' Pharmacy$'), ''),
       lead: _dial(context),
       sub: marks.isEmpty ? null : [marks.first, ...marks.skip(1).map(lowerFirst)].join(', '),
       subTone: offer.inStock ? Tone.muted : Tone.warn,
       value: price,
+      valueSub: lowest,
       picked: offer.inStock ? picked : null,
-      say: [shop.name, _said(context), ...marks, price].join(', '),
+      say: [shop.name, _said(context), ...marks, price, ?lowest].join(', '),
       onPressed: offer.inStock ? onPressed : null,
     );
   }

@@ -62,7 +62,7 @@ class CartView extends ConsumerWidget {
           children: [
             if (cart.missing.isNotEmpty) _paper(context, ref),
             if (cart.rest.isNotEmpty)
-              EmdRow(w.pharmacyAddMedicine, icon: EmdIcons.plusLg, onPressed: () => _more(context, ref)),
+              EmdRow(w.pharmacyMore, icon: EmdIcons.plusLg, onPressed: () => _more(context, ref)),
             EmdRow(
               w.pharmacyGenerics,
               icon: EmdIcons.tag,

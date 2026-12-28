@@ -45,8 +45,9 @@ class PharmacyScreen extends ConsumerWidget {
             ..invalidate(ordersProvider),
           builder: (_, shelf) => ShelfView(shelf),
         ),
-        EmdKeys.big([
-          KeyItem(w.pharmacyUpload, obj: Obj.upload, say: w.pharmacySayUpload, onPressed: () => context.open('upload')),
+        const Gap.slab(),
+        EmdKeys(columns: 3, [
+          KeyItem(w.pharmacyUpload, obj: Obj.camera, say: w.pharmacySayUpload, onPressed: () => context.open('upload')),
           KeyItem(
             w.pharmacySearch,
             obj: Obj.pillbottle,
@@ -55,6 +56,7 @@ class PharmacyScreen extends ConsumerWidget {
           ),
           KeyItem(w.pharmacyNear, obj: Obj.shop, say: w.pharmacySayNear, onPressed: () => _near(context)),
         ]),
+        if (known?.live case final live?) ...[const Gap.slab(), LiveOrder(live)],
         const Gap(),
         EmdMore(w.pharmacyChecked, children: [Words(w.pharmacyCheckedWhy)]),
       ],

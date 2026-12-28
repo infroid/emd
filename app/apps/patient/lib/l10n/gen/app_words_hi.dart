@@ -1438,12 +1438,12 @@ class AppWordsHi extends AppWords {
 
   @override
   String medicinesOrder(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n रिफ़िल मँगाएँ', one: '1 रिफ़िल मँगाएँ');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दवाएँ मँगाएँ', one: '1 दवा मँगाएँ');
     return '$_temp0';
   }
 
   @override
-  String get medicinesPharmacy => 'फार्मेसी';
+  String get medicinesPharmacy => 'दवा की दुकान';
 
   @override
   String medicinesWeek(int share) {
@@ -1477,7 +1477,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get medicinesNoneLeft => 'बिल्कुल नहीं बची';
+  String get medicinesNoneLeft => 'खत्म हो गई';
 
   @override
   String get medicinesLow => 'कम बची है';
@@ -1645,7 +1645,7 @@ class AppWordsHi extends AppWords {
   String get medicinesLogDose => 'खुराक दर्ज करें';
 
   @override
-  String get medicinesOrderOne => 'रिफ़िल मँगाएँ';
+  String get medicinesOrderOne => 'फिर से मँगाएँ';
 
   @override
   String medicinesDoseSaved(String left) {
@@ -1914,7 +1914,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get medicinesClashDo => 'पहले अपने डॉक्टर या फार्मासिस्ट से पूछें।';
+  String get medicinesClashDo => 'पहले अपने डॉक्टर या फ़ार्मासिस्ट से पूछें।';
 
   @override
   String get medicinesPackName => 'पैक पर लिखा नाम';
@@ -2233,22 +2233,22 @@ class AppWordsHi extends AppWords {
   String get pharmacyChoose => 'दवाएँ चुनें';
 
   @override
-  String get pharmacyUpload => 'अपलोड';
+  String get pharmacyUpload => 'पर्चा';
 
   @override
   String get pharmacySayUpload => 'पर्चा अपलोड करें';
 
   @override
-  String get pharmacySearch => 'खोजें';
+  String get pharmacySearch => 'दवाएँ';
 
   @override
-  String get pharmacySaySearch => 'सभी दवाओं में खोजें';
+  String get pharmacySaySearch => 'दवाएँ, सब में खोजें';
 
   @override
   String get pharmacyNear => 'आपके पास';
 
   @override
-  String get pharmacySayNear => 'आपके पास की दवा की दुकानें';
+  String get pharmacySayNear => 'आपके पास, दवा की दुकानें';
 
   @override
   String get pharmacyChecked => 'फ़ार्मासिस्ट जाँचते हैं';
@@ -2322,6 +2322,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get pharmacySignCheck => 'फ़ार्मासिस्ट जाँचते हैं';
+
+  @override
+  String get pharmacyMore => 'और दवाएँ मँगाएँ';
 
   @override
   String get pharmacyNotDue => 'अभी ज़रूरी नहीं';
@@ -2455,7 +2458,7 @@ class AppWordsHi extends AppWords {
   String get pharmacyNearest => 'सबसे पास';
 
   @override
-  String get pharmacyLowest => 'सबसे कम दाम';
+  String get pharmacyLowest => 'सबसे कम';
 
   @override
   String get pharmacySoldOut => 'सब स्टॉक में नहीं';

@@ -3422,25 +3422,25 @@ abstract class AppWords {
   /// No description provided for @pharmacyUpload.
   ///
   /// In en, this message translates to:
-  /// **'Upload'**
+  /// **'Prescription'**
   String get pharmacyUpload;
 
   /// No description provided for @pharmacySayUpload.
   ///
   /// In en, this message translates to:
-  /// **'Upload a prescription'**
+  /// **'Prescription, upload it'**
   String get pharmacySayUpload;
 
   /// No description provided for @pharmacySearch.
   ///
   /// In en, this message translates to:
-  /// **'Search'**
+  /// **'Medicines'**
   String get pharmacySearch;
 
   /// No description provided for @pharmacySaySearch.
   ///
   /// In en, this message translates to:
-  /// **'Search all medicines'**
+  /// **'Medicines, search all'**
   String get pharmacySaySearch;
 
   /// No description provided for @pharmacyNear.
@@ -3452,7 +3452,7 @@ abstract class AppWords {
   /// No description provided for @pharmacySayNear.
   ///
   /// In en, this message translates to:
-  /// **'Pharmacies near you'**
+  /// **'Near you, pharmacies'**
   String get pharmacySayNear;
 
   /// No description provided for @pharmacyChecked.
@@ -3580,6 +3580,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Pharmacist checks'**
   String get pharmacySignCheck;
+
+  /// No description provided for @pharmacyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Order more medicines'**
+  String get pharmacyMore;
 
   /// No description provided for @pharmacyNotDue.
   ///
@@ -3818,7 +3824,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyLowest.
   ///
   /// In en, this message translates to:
-  /// **'Lowest price'**
+  /// **'lowest'**
   String get pharmacyLowest;
 
   /// No description provided for @pharmacySoldOut.

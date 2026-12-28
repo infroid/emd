@@ -2255,22 +2255,22 @@ class AppWordsEn extends AppWords {
   String get pharmacyChoose => 'Choose refills';
 
   @override
-  String get pharmacyUpload => 'Upload';
+  String get pharmacyUpload => 'Prescription';
 
   @override
-  String get pharmacySayUpload => 'Upload a prescription';
+  String get pharmacySayUpload => 'Prescription, upload it';
 
   @override
-  String get pharmacySearch => 'Search';
+  String get pharmacySearch => 'Medicines';
 
   @override
-  String get pharmacySaySearch => 'Search all medicines';
+  String get pharmacySaySearch => 'Medicines, search all';
 
   @override
   String get pharmacyNear => 'Near you';
 
   @override
-  String get pharmacySayNear => 'Pharmacies near you';
+  String get pharmacySayNear => 'Near you, pharmacies';
 
   @override
   String get pharmacyChecked => 'Checked by a pharmacist';
@@ -2344,6 +2344,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get pharmacySignCheck => 'Pharmacist checks';
+
+  @override
+  String get pharmacyMore => 'Order more medicines';
 
   @override
   String get pharmacyNotDue => 'Not due yet';
@@ -2477,7 +2480,7 @@ class AppWordsEn extends AppWords {
   String get pharmacyNearest => 'Nearest';
 
   @override
-  String get pharmacyLowest => 'Lowest price';
+  String get pharmacyLowest => 'lowest';
 
   @override
   String get pharmacySoldOut => 'Not all in stock';
