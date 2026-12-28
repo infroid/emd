@@ -623,6 +623,12 @@ class AppWordsEn extends AppWords {
   String get emergencyPhoneDigits => 'Use digits only';
 
   @override
+  String get emergencySaving => 'Saving…';
+
+  @override
+  String get emergencyGone => 'This contact is no longer saved';
+
+  @override
   String get emergencyTheyAre => 'They are your';
 
   @override
@@ -637,13 +643,13 @@ class AppWordsEn extends AppWords {
   String get emergencyTheyGet => 'They get in an SOS';
 
   @override
-  String get emergencyGetPlace => 'Your location';
+  String get emergencyGetPlace => 'Live location';
 
   @override
-  String get emergencyGetSms => 'A text message';
+  String get emergencyGetSms => 'A message';
 
   @override
-  String get emergencyGetUntil => 'Until you close it';
+  String get emergencyGetUntil => 'Until the SOS ends';
 
   @override
   String get emergencySaveContact => 'Save contact';

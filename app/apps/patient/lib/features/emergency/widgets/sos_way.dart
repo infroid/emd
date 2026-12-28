@@ -35,7 +35,12 @@ class SosWay extends ConsumerWidget {
       at: at,
       ride: ride,
       tone: tone,
-      from: WayEnd(w.emergencyYou, initials: initialsOf(name), pic: pictureOf(name)),
+      from: WayEnd(
+        w.emergencyYou,
+        initials: initialsOf(name),
+        pic: pictureOf(name),
+        icon: name.isEmpty ? EmdIcons.person : null,
+      ),
       to: WayEnd(
         service ?? w.emergencyService,
         pic: Obj.headset,

@@ -615,6 +615,12 @@ class AppWordsHi extends AppWords {
   String get emergencyPhoneDigits => 'सिर्फ़ अंक लिखें';
 
   @override
+  String get emergencySaving => 'सेव हो रहा है…';
+
+  @override
+  String get emergencyGone => 'यह संपर्क अब सेव नहीं है';
+
+  @override
   String get emergencyTheyAre => 'वे आपके';
 
   @override
@@ -629,13 +635,13 @@ class AppWordsHi extends AppWords {
   String get emergencyTheyGet => 'SOS में उन्हें मिलता है';
 
   @override
-  String get emergencyGetPlace => 'आपकी लोकेशन';
+  String get emergencyGetPlace => 'लाइव लोकेशन';
 
   @override
-  String get emergencyGetSms => 'एक SMS';
+  String get emergencyGetSms => 'एक संदेश';
 
   @override
-  String get emergencyGetUntil => 'जब तक आप बंद न करें';
+  String get emergencyGetUntil => 'SOS खत्म होने तक';
 
   @override
   String get emergencySaveContact => 'संपर्क सेव करें';

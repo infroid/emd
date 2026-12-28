@@ -995,6 +995,18 @@ abstract class AppWords {
   /// **'Use digits only'**
   String get emergencyPhoneDigits;
 
+  /// No description provided for @emergencySaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get emergencySaving;
+
+  /// No description provided for @emergencyGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This contact is no longer saved'**
+  String get emergencyGone;
+
   /// No description provided for @emergencyTheyAre.
   ///
   /// In en, this message translates to:
@@ -1022,19 +1034,19 @@ abstract class AppWords {
   /// No description provided for @emergencyGetPlace.
   ///
   /// In en, this message translates to:
-  /// **'Your location'**
+  /// **'Live location'**
   String get emergencyGetPlace;
 
   /// No description provided for @emergencyGetSms.
   ///
   /// In en, this message translates to:
-  /// **'A text message'**
+  /// **'A message'**
   String get emergencyGetSms;
 
   /// No description provided for @emergencyGetUntil.
   ///
   /// In en, this message translates to:
-  /// **'Until you close it'**
+  /// **'Until the SOS ends'**
   String get emergencyGetUntil;
 
   /// No description provided for @emergencySaveContact.
