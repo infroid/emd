@@ -15,8 +15,17 @@ sealed class Failure implements Exception {
       type: DioExceptionType.connectionTimeout || DioExceptionType.sendTimeout || DioExceptionType.receiveTimeout,
     ) =>
       const TooSlow(),
+    final DioException e when _broke(e) => const TooSlow(),
     DioException(type: DioExceptionType.connectionError) => const Offline(),
     _ => error,
+  };
+
+  /// The line broke once the request had left. It may have arrived, so this is not [Offline]. The errors of the phone are told apart by
+  /// their words, because the web does not have their types.
+  static bool _broke(DioException e) => switch (e.type) {
+    DioExceptionType.connectionError => '${e.error}'.startsWith('HttpException'),
+    DioExceptionType.unknown => RegExp(r'^(Http|Socket|Handshake|Tls)Exception').hasMatch('${e.error}'),
+    _ => false,
   };
 
   static Failure _answered(Response<dynamic> r) {
@@ -29,12 +38,12 @@ sealed class Failure implements Exception {
   }
 }
 
-/// No connection. What is saved on the phone can still be shown.
+/// No connection, so nothing left the phone. What is saved on it can still be shown.
 class Offline extends Failure {
   const Offline();
 }
 
-/// The server did not answer in time. What was asked may or may not have happened.
+/// The server did not answer in time, or the line broke on the way. What was asked may or may not have happened.
 class TooSlow extends Failure {
   const TooSlow();
 }

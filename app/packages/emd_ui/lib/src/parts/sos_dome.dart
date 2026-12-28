@@ -10,12 +10,14 @@ import '../motion/buzz.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/fill.dart';
+import '../tokens/space.dart';
 import '../tokens/type.dart';
 
 /// The red dome in a dish. Holding it for [hold] pushes it down while a red line runs around it, with one buzz a second.
 ///
 /// A short tap does not call for help: it calls [onTapped], to say how it works. With a keyboard, hold Space or Enter.
 /// A screen reader cannot hold, so there a double tap asks through [onAsked], and the screen then asks for a yes.
+/// A finger that slides still holds, and a second finger changes nothing: hands shake in an emergency.
 class SosDome extends StatefulWidget {
   const SosDome({
     super.key,
@@ -47,12 +49,34 @@ class _SosDomeState extends State<SosDome> with SingleTickerProviderStateMixin {
       AnimationController(vsync: this, duration: widget.hold, animationBehavior: AnimationBehavior.preserve)
         ..addListener(_tick)
         ..addStatusListener((s) => s == AnimationStatus.completed ? _reached() : null);
-  bool _down = false, _focus = false;
+  bool _down = false, _focus = false, _byKey = false;
   int _second = 0;
   Timer? _last;
 
+  /// The finger that holds it, and whether it went so far that it wanted to scroll.
+  int? _finger;
+  Offset _from = Offset.zero;
+  bool _slid = false;
+
+  void _touch(PointerDownEvent e) {
+    if (_finger != null || _down) return;
+    _finger = e.pointer;
+    _from = e.position;
+    _slid = false;
+    _press();
+  }
+
+  void _move(PointerMoveEvent e) {
+    if (e.pointer == _finger && (e.position - _from).distance > EmdSpace.target) _slid = true;
+  }
+
+  void _lift(PointerEvent e) {
+    if (e.pointer != _finger) return;
+    _finger = null;
+    _release(tap: e is PointerUpEvent && !_slid);
+  }
+
   void _press() {
-    if (_down) return;
     setState(() => _down = true);
     _second = 0;
     Buzz.once();
@@ -72,9 +96,9 @@ class _SosDomeState extends State<SosDome> with SingleTickerProviderStateMixin {
     _last = Timer(const Duration(milliseconds: 300), () => mounted ? _held.value = 0 : null);
   }
 
-  void _release() {
+  void _release({required bool tap}) {
     if (!_down) return;
-    final tapped = _held.value < .2;
+    final tapped = tap && _held.value < .2;
     setState(() => _down = false);
     _held.value = 0;
     if (tapped) widget.onTapped();
@@ -84,9 +108,23 @@ class _SosDomeState extends State<SosDome> with SingleTickerProviderStateMixin {
     if (event.logicalKey != LogicalKeyboardKey.space && event.logicalKey != LogicalKeyboardKey.enter) {
       return KeyEventResult.ignored;
     }
-    if (event is KeyDownEvent) _press();
-    if (event is KeyUpEvent) _release();
+    if (event is KeyDownEvent && !_down) {
+      _byKey = true;
+      _press();
+    }
+    if (event is KeyUpEvent) _letGoOfKey(tap: true);
     return KeyEventResult.handled;
+  }
+
+  void _letGoOfKey({required bool tap}) {
+    if (!_byKey) return;
+    _byKey = false;
+    _release(tap: tap);
+  }
+
+  void _focused(bool now) {
+    if (!now) _letGoOfKey(tap: false); // nobody would hear the key come up
+    setState(() => _focus = now && FocusManager.instance.highlightMode == FocusHighlightMode.traditional);
   }
 
   @override
@@ -102,17 +140,17 @@ class _SosDomeState extends State<SosDome> with SingleTickerProviderStateMixin {
     return Center(
       child: Focus(
         onKeyEvent: _key,
-        onFocusChange: (v) =>
-            setState(() => _focus = v && FocusManager.instance.highlightMode == FocusHighlightMode.traditional),
+        onFocusChange: _focused,
         child: Semantics(
           button: true,
           label: widget.label,
           onTap: widget.onAsked,
           excludeSemantics: true,
           child: Listener(
-            onPointerDown: (_) => _press(),
-            onPointerUp: (_) => _release(),
-            onPointerCancel: (_) => _release(),
+            onPointerDown: _touch,
+            onPointerMove: _move,
+            onPointerUp: _lift,
+            onPointerCancel: _lift,
             child: SizedBox.square(
               dimension: size,
               child: Relief(
