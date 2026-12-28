@@ -59,7 +59,7 @@ class _Sharing extends StatelessWidget {
             children: [
               EmdRow(
                 w.linkPagesWhoSaw,
-                obj: Obj.eye,
+                obj: Obj.seen,
                 sub: _lastSeen(context),
                 onPressed: () => context.sheet<void>((_) => _SeenSheet(shares)),
               ),
