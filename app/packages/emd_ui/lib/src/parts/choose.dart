@@ -14,10 +14,22 @@ import 'roll_well.dart';
 
 /// One choice as a pill. Pressed in and ticked when it is chosen. Leave [on] out for a pill that only does something.
 class EmdPill extends StatelessWidget {
-  const EmdPill(this.words, {super.key, this.on, this.icon, required this.onPressed, this.say, this.tight = false});
+  const EmdPill(
+    this.words, {
+    super.key,
+    this.on,
+    this.icon,
+    this.iconAfter,
+    required this.onPressed,
+    this.say,
+    this.tight = false,
+  });
   final String words;
   final bool? on;
   final EmdIcon? icon;
+
+  /// Behind the words: the cross of something you take off a list.
+  final EmdIcon? iconAfter;
   final VoidCallback? onPressed;
   final String? say;
 
@@ -47,6 +59,7 @@ class EmdPill extends StatelessWidget {
               children: [
                 if (sign != null) Ic(sign, size: 14),
                 Flexible(child: Text(words, textAlign: TextAlign.center)),
+                if (iconAfter != null) Ic(iconAfter!, size: 14),
               ],
             ),
           ),
@@ -127,6 +140,35 @@ class _BleedLayout extends SingleChildLayoutDelegate {
   Offset getPositionForChild(Size size, Size childSize) => Offset(-by, 0);
   @override
   bool shouldRelayout(_BleedLayout old) => old.by != by || old.text != text;
+}
+
+/// What is on a short list, such as allergies: each a pill with a cross, and a press takes it off.
+class EmdPillsOff<T> extends EmdPills<T> {
+  const EmdPillsOff({
+    super.key,
+    required super.label,
+    required super.options,
+    required this.say,
+    required ValueChanged<T> onOff,
+  }) : super(chosen: const {}, onChanged: onOff);
+
+  /// The spoken name of a pill: "Remove Penicillin".
+  final String Function(String words) say;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    explicitChildNodes: true,
+    label: label,
+    child: Wrap(
+      spacing: 12,
+      runSpacing: 14,
+      children: [
+        for (final (value, words) in options)
+          EmdPill(words, iconAfter: EmdIcons.xLg, say: say(words), onPressed: () => onChanged(value)),
+      ],
+    ),
+  );
 }
 
 /// On or off, at once. Next to it stands what it switches; [label] says the same to a screen reader.

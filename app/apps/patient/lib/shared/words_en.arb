@@ -621,5 +621,37 @@
         "type": "String"
       }
     }
-  }
+  },
+  "contactRelation": "{relation, select, spouse{Spouse} parent{Parent} sibling{Sibling} child{Child} friend{Friend} doctor{Doctor} neighbour{Neighbour} other{{relation}}}",
+  "@contactRelation": {
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "personSex": "{sex, select, male{Male} female{Female} other{Other}}",
+  "@personSex": {
+    "placeholders": {
+      "sex": {
+        "type": "String"
+      }
+    }
+  },
+  "yearsOld": "{n, plural, =1{1 year} other{{n} years}}",
+  "@yearsOld": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicalIdBlood": "Blood group",
+  "medicalIdAllergies": "Allergies",
+  "medicalIdConditions": "Conditions",
+  "medicalIdMedicines": "Medicines",
+  "medicalIdFirst": "Call first",
+  "medicalIdHidden": "Hidden",
+  "medicalIdNone": "None recorded",
+  "medicalIdNotLoaded": "Not loaded"
 }

@@ -106,7 +106,8 @@ class PretendPhone implements PhoneTools {
   Future<void> showOnMap(String name, {double? latitude, double? longitude}) async =>
       _note('Preview: the map would open at $name');
   @override
-  Future<void> openPage(Uri address) async => _note('Preview: ${address.host} would open');
+  Future<void> openPage(Uri address) async =>
+      _note('Preview: ${address.host.isEmpty ? address.scheme : address.host} would open');
   @override
   Future<void> handOver(String what) async => _note('Preview: the phone would share $what');
   @override

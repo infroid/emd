@@ -142,5 +142,16 @@
   "logWhen": "{name}, कब?",
   "logReplaces": "आज के {value} की जगह लेगा",
   "logFault": "{fault, select, missing{संख्या लिखें} unlikely{यह संख्या देखें} notLower{यह छोटी होनी चाहिए} other{{fault}}}",
-  "measureUnit": "{unit, select, steps{कदम} glasses{गिलास} other{{unit}}}"
+  "measureUnit": "{unit, select, steps{कदम} glasses{गिलास} other{{unit}}}",
+  "contactRelation": "{relation, select, spouse{पति या पत्नी} parent{माता या पिता} sibling{भाई या बहन} child{बेटा या बेटी} friend{दोस्त} doctor{डॉक्टर} neighbour{पड़ोसी} other{{relation}}}",
+  "personSex": "{sex, select, male{पुरुष} female{महिला} other{अन्य}}",
+  "yearsOld": "{n, plural, other{{n} साल}}",
+  "medicalIdBlood": "ब्लड ग्रुप",
+  "medicalIdAllergies": "एलर्जी",
+  "medicalIdConditions": "बीमारियाँ",
+  "medicalIdMedicines": "दवाएँ",
+  "medicalIdFirst": "पहले कॉल करें",
+  "medicalIdHidden": "छिपा है",
+  "medicalIdNone": "कुछ दर्ज नहीं",
+  "medicalIdNotLoaded": "नहीं खुला"
 }

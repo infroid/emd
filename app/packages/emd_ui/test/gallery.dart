@@ -256,6 +256,12 @@ class _Choose extends StatelessWidget {
       EmdSlider(value: 4, onChanged: (_) {}, label: 'Pain', say: (v) => '$v of 10'),
       EmdCheck('Share my allergies with this doctor', on: true, onChanged: (_) {}),
       EmdCheck('I agree to the notice', note: 'Needed to go on', wrong: true, on: false, onChanged: (_) {}),
+      EmdPillsOff(
+        label: 'Allergies',
+        options: const [('Penicillin', 'Penicillin'), ('Peanuts', 'Peanuts')],
+        say: (words) => 'Remove $words',
+        onOff: (_) {},
+      ),
     ],
   );
 }
@@ -378,6 +384,7 @@ class _Sos extends StatelessWidget {
       SosDome(
         words: 'SOS',
         sub: 'Hold 3 seconds',
+        subHeld: 'Let go to cancel',
         label: 'SOS',
         onHeld: _nothing,
         onTapped: _nothing,

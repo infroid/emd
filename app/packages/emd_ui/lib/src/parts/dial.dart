@@ -78,6 +78,9 @@ class EmdDial extends StatelessWidget {
   /// A word that shows in place of [children] for a moment after a press, with a tick: "Taken". See [SaidFor].
   final String? said;
 
+  /// On a low phone the ring of a dial this small is thinner, so that its words stay large enough to read.
+  bool get _low => size < 150;
+
   double _at(double v) => ((v - min) / (max - min)).clamp(0.0, 1.0);
 
   @override
@@ -112,7 +115,7 @@ class EmdDial extends StatelessWidget {
                   ),
                   child: disc,
                 ),
-                child: Padding(padding: const EdgeInsets.all(32), child: _disc(context)),
+                child: Padding(padding: EdgeInsets.all(_low ? 14 : 32), child: _disc(context)),
               ),
             ),
           ),
@@ -125,11 +128,11 @@ class EmdDial extends StatelessWidget {
     final face = context.c.face, word = said;
     final body = SizedBox.expand(
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: EdgeInsets.all(_low ? 6 : 12),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: size - 88),
+            constraints: BoxConstraints(maxWidth: size - (_low ? 40 : 88)),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               spacing: 2,
