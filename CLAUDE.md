@@ -11,7 +11,10 @@ app prototypes and the docs. There is no backend here.
 | `mockup/neu/` | **the app prototype**: 90 screens in the soft neumorphic look, the one the owner chose on 28 Dec 2026. Build here |
 | `mockup/checks.mjs`, `mockup/shots.mjs` | what the checks share, and the script that takes the landing page pictures |
 | `brand/logos/` | the logo in every size and shape. `site/` and `mockup/neu/` hold copies of what they show |
-| `docs/` | plan, decisions, status, findings |
+| `docs/PRD.md` | the one PRD: what we build, for whom, what ships when. **Read this first** |
+| `docs/architecture.md` | how it is built |
+| `docs/plan/index.html` | one detail page per module, opens in a browser |
+| `docs/` | also the status, the decisions, the interview kit and the briefs for the lawyer and the clinician |
 
 ## Before you change something people see
 

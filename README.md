@@ -30,6 +30,9 @@ short fade when the system asks for less.
 
 ## Repository layout
 
+What we build and for whom is in [`docs/PRD.md`](docs/PRD.md); read it first. How it is built is in
+[`docs/architecture.md`](docs/architecture.md), and `docs/plan/index.html` opens one page per module.
+
 ```
 site/            The landing page (the deliverable)
   index.html       Full single-page site
@@ -39,6 +42,7 @@ site/            The landing page (the deliverable)
 mockup/neu/      The app prototype: 90 screens, 3D objects and their Blender sources
 mockup/*.mjs     What the checks share, and the script that takes the pictures of the app
 brand/logos/     The logo in every size and shape
+docs/            The PRD, the plan, the decisions, the interview kit and the expert briefs
 .claude/skills/emd-ui/   Rules for everything people see, and the checks to run
 .github/workflows/deploy-pages.yml   Publishes site/ to GitHub Pages on push to main
 ```
