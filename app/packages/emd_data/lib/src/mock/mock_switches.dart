@@ -20,6 +20,9 @@ class MockSwitches {
   /// What happens to the next SOS: `answered`, `crew`, `waiting` or `notSent`.
   String sos = 'answered';
 
+  /// Every payment fails at the bank, nothing is charged.
+  bool bankSaysNo = false;
+
   /// A visit can be joined at any time.
   bool anyTime = false;
 }

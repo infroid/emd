@@ -9,6 +9,7 @@ import '../net/again.dart';
 import '../net/api.dart';
 import '../net/paged.dart';
 import 'abha.dart';
+import 'inbox.dart';
 import 'record_shares.dart';
 import 'rights.dart';
 
@@ -136,7 +137,8 @@ class RecordsRepository {
       ..invalidate(recordsProvider)
       ..invalidate(bodyPartsProvider)
       ..invalidate(bodyPartProvider)
-      ..invalidate(heldDataProvider);
+      ..invalidate(heldDataProvider)
+      ..invalidate(searchProvider);
     return done;
   }
 }

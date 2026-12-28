@@ -1,0 +1,32 @@
+name: Check the apps
+
+# Format, analyse, words, contract and all tests of app/, with the same command as on a desk. Publishes nothing.
+on:
+  pull_request:
+    paths: ['app/**', 'contract/**', '.github/workflows/app.yml']
+  push:
+    branches: [main]
+    paths: ['app/**', 'contract/**', '.github/workflows/app.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Flutter
+        run: |
+          git clone --quiet --depth 1 --branch 3.50.4 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - run: dart run tool/check.dart

@@ -29,11 +29,13 @@ List<Object?> _endSharing(MockCall c) {
     ended.add(consent['id']);
   }
   for (final operation in const ['listRecordShares', 'listDoctorViews', 'listAiAssistants']) {
-    final given = c.server.list(operation);
-    ended.addAll([
-      for (final x in given)
-        if (_lasts(c, x)) x['id'],
-    ]);
+    final given = c.server.list(operation), lasting = given.where((x) => _lasts(c, x)).toList();
+    ended.addAll(lasting.map((x) => x['id']));
+    if (operation == 'listRecordShares') {
+      c.server.keep('stoppedShares', () => <Json>[]).addAll([
+        for (final share in lasting) share..['stoppedAt'] = stamp(c.now),
+      ]);
+    }
     given.clear();
   }
   return ended.toList();

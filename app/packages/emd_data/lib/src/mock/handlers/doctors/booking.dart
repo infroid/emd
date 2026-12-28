@@ -81,10 +81,10 @@ void _checkPayment(MockCall c, Json order) {
   }
 }
 
-/// The money comes through, unless the person stopped the payment. It fails while `payVisit` is switched to fail.
+/// The money comes through, unless the person stopped the payment. It fails while `bankSaysNo` is on.
 void _bankAnswers(MockCall c, Json order, Json payment) {
   if (payment['state'] != 'waiting') return;
-  if (c.server.switches.failingCalls.contains('payVisit')) return _stop(payment, 'failed');
+  if (c.server.switches.bankSaysNo) return _stop(payment, 'failed');
   _stop(payment, 'paid');
   payment['chargedPaise'] = payment['amountPaise'];
   order['visitId'] = openVisit(c, order)['id'];

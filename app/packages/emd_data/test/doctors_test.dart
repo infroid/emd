@@ -200,11 +200,11 @@ void main() {
       expect((stopped.state, stopped.payUrl), (PaymentState.cancelled, null));
 
       await visits.pay(order.id, PaymentMethod.card, remoteConsent: true, key: 'p2');
-      h.server.switches.failingCalls.add('payVisit');
+      h.server.switches.bankSaysNo = true;
       final failed = (await after(second * 3, visitOrderProvider(order.id))).payment!;
       expect((failed.method, failed.state, failed.chargedPaise), (PaymentMethod.card, PaymentState.failed, 0));
 
-      h.server.switches.failingCalls.clear();
+      h.server.switches.bankSaysNo = false;
       await visits.pay(order.id, PaymentMethod.upi, remoteConsent: true, key: 'p3');
       expect((await after(second * 3, visitOrderProvider(order.id))).visitId, isNotNull);
       expect(await upcoming(), hasLength(3));

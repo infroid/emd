@@ -20,7 +20,7 @@ class _PanelState extends ConsumerState<Panel> {
   @override
   Widget build(BuildContext context) {
     final switches = ref.watch(mockServerProvider).switches;
-    final dark = context.c.isDark;
+    final dark = context.c.isDark, phone = ref.watch(phoneToolsProvider);
     void set(VoidCallback change) => setState(change);
     return ListView(
       padding: const EdgeInsets.all(24),
@@ -44,7 +44,22 @@ class _PanelState extends ConsumerState<Panel> {
             ),
             _switch('Server fault', switches.failing, (on) => set(() => switches.failing = on)),
             _switch('New account', switches.empty, (on) => set(() => switches.empty = on)),
+            _switch('Bank says no', switches.bankSaysNo, (on) => set(() => switches.bankSaysNo = on)),
+            _switch('Join a call at any time', switches.anyTime, (on) => set(() => switches.anyTime = on)),
+            if (phone is PretendPhone)
+              _switch(
+                'Camera and microphone blocked',
+                phone.refuses.isNotEmpty,
+                (on) => set(() => phone.refuses = on ? {PhonePermission.camera, PhonePermission.microphone} : const {}),
+              ),
           ],
+        ),
+        const EmdSection('The next SOS'),
+        EmdSeg(
+          label: 'The next SOS',
+          options: const [('answered', 'Answer'), ('crew', 'Crew'), ('waiting', 'None'), ('notSent', 'Not sent')],
+          chosen: switches.sos,
+          onChanged: (sos) => set(() => switches.sos = sos),
         ),
         const EmdSection('Screens'),
         EmdSlab(

@@ -122,12 +122,13 @@ void _pay(MockCall c, Json order, String method, {required bool comesThrough}) {
   };
   c.server.later(wait, () {
     if (order['status'] != 'awaiting_payment') return;
+    final paid = comesThrough && !c.server.switches.bankSaysNo;
     order['payment'] = {
       'method': method,
-      'state': comesThrough ? 'paid' : 'failed',
-      if (!comesThrough) 'failure': 'timed_out',
+      'state': paid ? 'paid' : 'failed',
+      if (!paid) 'failure': comesThrough ? 'declined' : 'timed_out',
     };
-    if (comesThrough) _accept(c, order);
+    if (paid) _accept(c, order);
   });
 }
 

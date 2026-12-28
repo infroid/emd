@@ -8,6 +8,7 @@ import 'consents.dart';
 import 'doctors.dart';
 import 'record_shares.dart';
 import 'rights.dart';
+import 'visits.dart';
 
 /// Who is signed in, with the rows that other areas fill in: main doctor, ABHA and insurer.
 final personProvider = FutureProvider<Person>((ref) => ask(() => ref.watch(apiProvider).me.getPerson()));
@@ -150,6 +151,8 @@ class PersonRepository {
     doctorViewProvider,
     aiAssistantsProvider,
     heldDataProvider,
+    visitsProvider,
+    visitProvider,
   ], _api.stopAllSharing);
 
   /// Runs it, and then lets everything load again that shows it.

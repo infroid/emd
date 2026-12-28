@@ -7,6 +7,7 @@ import '../net/paged.dart';
 import 'abha.dart';
 import 'record_shares.dart';
 import 'rights.dart';
+import 'visits.dart';
 
 /// Everybody who waits for an answer, newest first. None of them can see anything yet.
 final consentRequestsProvider = FutureProvider.autoDispose<List<ConsentRequest>>(
@@ -83,6 +84,8 @@ class ConsentsRepository {
     endedConsentsProvider,
     recordSharesProvider,
     heldDataProvider,
+    visitsProvider,
+    visitProvider,
   ], () => _api.stopConsent(consentId: consentId));
 
   /// Tells support that something looks wrong. It denies and stops nothing.

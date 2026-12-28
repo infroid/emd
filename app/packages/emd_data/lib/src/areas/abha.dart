@@ -9,9 +9,11 @@ import '../net/again.dart';
 import '../net/api.dart';
 import '../net/paged.dart';
 import 'consents.dart';
+import 'emergency.dart';
 import 'person.dart';
 import 'record_shares.dart';
 import 'rights.dart';
+import 'visits.dart';
 
 /// The ABHA, if there is one, and what is waiting.
 final abhaProvider = FutureProvider<AbhaOverview>((ref) => ask(() => ref.watch(apiProvider).abha.getAbha()));
@@ -183,6 +185,9 @@ class AbhaRepository {
     recordSharesProvider,
     personProvider,
     heldDataProvider,
+    emergencyAccessProvider,
+    visitsProvider,
+    visitProvider,
   ], call);
 
   Future<T> _change<T>(List<ProviderOrFamily> touched, Future<T> Function() call) async {
