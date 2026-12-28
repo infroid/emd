@@ -48,7 +48,7 @@ function DosesSheet({ dose, onClose, onAll }) {
       <div className="stack">
         {groups.map(g => (
           <div key={g.word} className="pair" role="group" aria-label={g.word}>
-            <div style={{ width: 64 }}><Signs items={[{ obj: g.obj, t: g.word }]} /></div>
+            <div style={{ width: 64, flexShrink: 0 }}><Signs items={[{ obj: g.obj, t: g.word }]} /></div>
             <div style={{ width: g.doses.length > 1 ? '100%' : 'calc((100% - 84px) / 2)' }}><Rings cols={Math.min(2, g.doses.length)} size={72} items={g.doses.map(ring)} /></div>
           </div>
         ))}

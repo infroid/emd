@@ -279,21 +279,21 @@ The full legal text of the privacy policy and the terms: a lawyer has to write i
 
 New on 28 Dec 2026, from the plan. All readings, targets, studies and doctors in them are samples.
 
-- **brief**: Last night on the dial; Up to five lines for today; Three quick questions; Opens from Notifications and at 7 AM
+- **brief**: Last night on the dial; Up to five lines for today, each opens its page; Three quick questions; Opens from Notifications and at 7 AM
 - **briefAsk**: One question at a time; Skip any, a skipped answer never counts as fine; Change answers later
 - **track**: Every topic with its state; What needs a look comes first; Log a reading; What to track; One page for your doctor. Opens from Home, "Your health"
 - **trackTopic**: The measure on top against its target, and whose target; The others with their age; What was never tested
 - **measure**: Last value against the goal; 14 nights; Average; Where it comes from; Reminders
-- **trackPlan**: What a doctor asked for; What you chose; What comes by itself; Find any measure
-- **reminders**: Every reminder in one place with a switch; Your week; Quiet hours; Test on this phone. Opens from You, Settings, and from the reminders of a medicine
-- **sources**: Each device and when it was last seen; Which one counts when two do; Add a device or a file. Opens from You, Settings, "Devices"
+- **trackPlan**: What a doctor asked for; What you chose; What comes by itself; Find any measure by name
+- **reminders**: Morning brief, fasting sugar and your week, each with a switch; Medicines on one line, a tap opens every time with its switch; Quiet hours; Test on this phone. Opens from You, Settings, and from the reminders of a medicine
+- **sources**: Each device and when it was last seen; Which one counts when two do, and you can change it; Add a device or a file. Opens from You, Settings, "Devices"
 - **todo**: Steps with who asked and until when; Tick off; Book the next one
 - **weekly**: Doses, sleep and steps of the week; One change for the next. Opens from Reminders
 - **doctorView**: Three numbers, the line, what to talk about; Share this page only, with an end date
 - **dxPatientTrack**: The same page at the clinic, allergy on top; Shared until. Opens from the face on Today
 - **research**: New studies that fit; Safety notices for your medicines; Matched on the phone
 - **researchDetail**: How sure it is; What it found; Studies, people, how many from India; What is not known; Who checked it; Ask your doctor
-- **aiAccess**: What an assistant can read and until when; Every read listed; Stop access; Connect one. Opens from Privacy
+- **aiAccess**: What an assistant can read and until when; Every read listed; Stop access, the same switch as in Privacy; Connect one. Opens from Privacy
 - **onPhone**: What works on the phone alone; Speech to download; Backup only if you say yes. Opens from You, Settings, "This phone"
 
 ### Clinic and landing page
@@ -302,8 +302,8 @@ New on 28 Dec 2026, from the plan. All readings, targets, studies and doctors in
 - **dxConsult**: Allergy warning on top; Name, age, sex; Recording timer, pause added; Recording consent line; Audio deletion note; Transcript with key words; Last visit, HbA1c, BP; Conditions, current medicines; Stop and draft prescription
 - **dxRx**: AI drafts only your words; Diagnosis, choose or add; Medicines, dose, timing, days; Dose change must be confirmed; Allergy name check, stricter; Tests in 3 months; Advice line; Next visit and reminders; Edit every line (now works); Sign, registration number; Signed and sent; See it as Sunita
 - **dxInbox**: Needs you, Routine, Done; Possible red flag first; Original words and translation; Why it was flagged; Call patient; Offer a visit today (calendar key); Open the chat to write or advise (message key); On track, refill approval; AI never advises note
-- **waBook**: Slot choice buttons; Booked with fee; Pay with UPI button; Share records, yes or no; Withdraw anytime note; Business account label; Hindi and English mix
-- **waFollow**: Day 3 question, three answers; Reply passed to doctor; 112 danger-sign warning; Doctor offers 12:30; Accept or another time; Doctor's side of chat
+- **pxBook** (was a WhatsApp chat): The clinic's booking page on the website, no account; Three free times; Name and phone only; Booked with fee; Pay with UPI button; Share records, asked after booking, withdraw any time; Cancel; Hindi switch
+- **pxChat** (was a WhatsApp chat): The clinic's chat in the app; Day 3 question, three answers; Reply passed to doctor; 112 danger-sign warning; Doctor offers 12:30; Accept or another time; Doctor's side of chat
 - **pxVisit**: Medicines with timing; Reminder switch per dose; Next visit date; Tests in 3 months; Log fasting sugar; Day 3 check-in; Hindi switch (now works); Download prescription; Signed by doctor
 - **pxCheckin**: Better, same, worse; All six symptoms; Free text; 112 row with a call key on every step and after sending; Hindi switch; Send to doctor
 - **pxConsent**: Who can see what; Purpose, end, last used; Change what is shared; Withdraw (now both places); Reminders consent switch; Improve EMD, off by default; Access log link; Hindi switch

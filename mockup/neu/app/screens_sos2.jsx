@@ -41,7 +41,7 @@ function ScreenIncidents({ nav }) {
 }
 
 // a step of a request in a few words. The whole sentence is in Details
-const INC_STEP = [[/glass/i, 'Records opened'], [/ambulance arrived/i, 'Ambulance arrived'], [/admitted/i, 'Admitted'], [/dropped/i, 'Connection lost'], [/cancelled/i, 'Cancelled by you'], [/answered/i, 'Service answered']];
+const INC_STEP = [[/glass/i, 'Record access, 24h'], [/ambulance arrived/i, 'Ambulance arrived'], [/admitted/i, 'Admitted'], [/dropped/i, 'Connection lost'], [/cancelled/i, 'Cancelled by you'], [/answered/i, 'Service answered']];
 const incStep = (what) => (INC_STEP.find(([re]) => re.test(what)) || [, what.split(/ [·—] |, /)[0]])[1];
 const upFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 

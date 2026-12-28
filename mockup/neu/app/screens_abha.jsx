@@ -219,7 +219,7 @@ function ScreenAbhaCreate({ nav, params }) {
         </>}
 
         {step === 'address' && <>
-          <AbhaCard tr={tr} identity={{ ...A.identity, number: '•••• ••••', address: newAddr }} />
+          <AbhaCard tr={tr} identity={{ ...A.identity, number: tr('Not created yet', 'अभी बना नहीं'), address: newAddr }} />
           <div className="gap-l" />
           <h2 className="say">{tr('Choose your ABHA address', 'अपना ABHA पता चुनें')}</h2>
           <p className="muted">{tr('Like an email address for your records.', 'रिकॉर्ड के लिए, ईमेल पते जैसा।')}</p>

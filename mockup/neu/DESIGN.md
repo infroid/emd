@@ -36,7 +36,7 @@ What every screen must be able to do, and what moved or was left out, is in [`FE
     visible, every target is 44 px or more, focus has a 3 px ring, and reduced motion becomes a short fade.
 
 `node check.mjs` opens every screen and fails the ones that break the countable rules.
-Allowed before scrolling: 6 raised parts, 6 pressed parts, 1 filled button, 45 or 60 words (chat messages do not count),
+Allowed before scrolling: 6 raised parts, 6 pressed parts, 1 filled button, 45 or 60 words (chat messages and the letters of the week do not count),
 14 words in one sentence, 4 amber or red words. And there has to be something to look at.
 It also measures contrast on the real pixels (words 4.5:1, edges of fields, switches and ticks 3:1), the size and name of
 every target, and words that are cut off. Options: `--dark`, `--size 320x640`, `--focus` (walk with the Tab key),
@@ -135,7 +135,7 @@ One object, one meaning. `Avatar name` finds the face or the place by itself (`D
 | Proof of who you are | `fingerprint` (Aadhaar) · `mobile` · `licence` · `pan` |
 | Bill or claim · money, refund · card · bank | `receipt` · `cash` · `card` · `bank` |
 | Order · parcel · on its way · done | `bag` · `box` · `scooter` · `tick` |
-| Family, contacts · children · help, the control room of an SOS · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
+| Family, contacts · children · help, the control room of an SOS, the Grievance Officer · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
 | SOS · a crew that is named · an alert, a reminder · food, meal plan | `sos` · `ambulance` · `bell` · `calorie` |
 | Video visit · advice, message | `video` · `chat` |
 | Law, rules and your rights · report misuse · delete · language | `scales` · `flag` · `bin` · `translate` |
@@ -170,8 +170,7 @@ second tap of a double tap is ignored.
 
 - QR codes stay dark on a light plaque in both themes. The ABHA card and the insurance card are the only violet slabs.
 - No red cross on white and no white cross on red, in art or UI (Geneva Conventions Act 1960, India). Lawyer to confirm.
-- `waBook` and `waFollow` show WhatsApp chats in our palette so the set reads as one. The real app draws its own
-  colours; only our words and buttons carry over.
+- There is no WhatsApp: patients use the app or the website. `pxBook` is a page in the browser, `pxChat` is in the app.
 - "Above target" compares a number with the person's own target. What it means is for a clinician. Targets
   and thresholds in the sample data need clinical review.
 

@@ -219,8 +219,8 @@ function NameSheet({ name, email, onSave, onClose }) {
 
 // What we need for an account, as four things to look at: row of NOTICE_ROWS, object, name, what for
 const COLLECT = [
-  [0, 'idcard', 'Identity', 'पहचान', 'To reach you', 'आपसे संपर्क'],
-  [1, 'records', 'Records', 'रिकॉर्ड', 'Private until shared', 'साझा करने तक निजी'],
+  [0, 'idcard', 'Identity', 'पहचान', 'Your account, and to reach you', 'आपका खाता और आपसे संपर्क'],
+  [1, 'records', 'Records', 'रिकॉर्ड', 'Kept, and shown only to who you choose', 'सुरक्षित, केवल आपके चुने लोगों को'],
   [6, 'pin', 'Location', 'स्थान', 'Only for SOS or a nearby search', 'केवल SOS या पास की खोज में'],
   [7, 'mobile', 'Device', 'डिवाइस', 'Security, 1 year', 'सुरक्षा, 1 वर्ष'],
 ];
@@ -240,7 +240,7 @@ function ConsentStep({ f, set, checked, bar, nav, onNext }) {
         <Keys big cols={2} items={COLLECT.map(([row, obj, en, hi, why, whyHi]) => ({ obj, label: tr(en, hi), s: tr(why, whyHi), onClick: () => setAbout(NOTICE_ROWS[row]) }))} />
         <div className="gap-l" />
         <div role="group" aria-label={tr('Your consent', 'आपकी सहमति')}>
-          <MCheck id="cf-adult" on={f.adult} onChange={set('adult')} invalid={tried && !f.adult} label={tr('I am 18 or older', 'उम्र 18 वर्ष या अधिक')} note={tr('Under 18? A parent or guardian signs up.', '18 से कम? खाता माता-पिता या अभिभावक बनाएँ।')} />
+          <MCheck id="cf-adult" on={f.adult} onChange={set('adult')} invalid={tried && !f.adult} label={tr('I am 18 or older', 'मेरी उम्र 18 वर्ष या अधिक है')} note={tr('Under 18? A parent or guardian signs up.', '18 से कम? खाता माता-पिता या अभिभावक बनाएँ।')} />
           <MCheck id="cf-agree" on={f.agree} onChange={set('agree')} invalid={tried && !f.agree} label={tr('I agree to this use of my health data', 'मेरे स्वास्थ्य डेटा का यह उपयोग स्वीकार है')} note={tr('Withdraw any time in Privacy, under Delete account.', 'Privacy में, Delete account के नीचे, कभी भी वापस लें।')} />
           <MCheck on={f.tips} onChange={set('tips')} label={tr('Health tips, optional', 'स्वास्थ्य सुझाव, वैकल्पिक')} />
         </div>

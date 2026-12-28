@@ -180,7 +180,7 @@ function ScreenVideoCall({ nav, params }) {
           <p className="small muted">Automatic {both ? 'translation' : 'captions'}, may contain errors</p>
         </div>}
         {offer && <Slab className="pad"><div className="stack" role="alert">
-          <MBanner tone="warn" title="Weak connection">Video may freeze. The visit goes on with sound only.</MBanner>
+          <MBanner tone="warn" title="Weak connection">Video may freeze. Sound only uses less data. The visit goes on either way.</MBanner>
           <div className="btns"><MButton variant="secondary" small onClick={() => setLowbw('dismissed')}>Keep video</MButton><MButton small onClick={() => soundOnly(true)}>Sound only</MButton></div>
         </div></Slab>}
       </div>

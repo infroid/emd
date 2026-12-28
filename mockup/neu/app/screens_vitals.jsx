@@ -44,7 +44,7 @@ function ScreenVitalDetail({ nav, params }) {
   const key = window.DB.VITALS[params && params.metric] ? params.metric : 'hr';
   const v = window.DB.vitalNow(key), [log, setLog] = useState(false);
   const meals = key === 'glucose' || key === 'weight', part = window.DB.ORGANS[VITAL_ORGAN[key]];
-  const [mn, mx] = v.scale, steps = key === 'steps', span = steps ? '14 days' : '14 readings', dec = key === 'weight' || key === 'temp' ? 1 : 0, f = (n) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const steps = key === 'steps', span = steps ? '14 days' : '14 readings', dec = key === 'weight' || key === 'temp' ? 1 : 0, f = (n) => n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   const mean = (list) => f(list.reduce((a, b) => a + b, 0) / list.length), low = f(Math.min(...v.series)), high = f(Math.max(...v.series)), hits = v.series.filter(x => x >= v.goal).length;
   const facts = key === 'bp' ? [[`${mean(v.series)}/${mean(v.series2)}`, 'Average'], [`${low} to ${high}`, 'Top number']]
     : [[mean(v.series), 'Average'], [low, 'Lowest'], [high, 'Highest'], steps ? [`${hits} of 14`, 'Goal met'] : key === 'weight' && [window.DB.bmiNow(), 'BMI']].filter(Boolean);
@@ -53,10 +53,10 @@ function ScreenVitalDetail({ nav, params }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={v.name} />
       <div className="scroll">
-        <Dial size={240} value={v.n} min={mn} max={steps ? v.goal : mx} lo={steps ? undefined : v.lo ?? undefined} hi={steps ? undefined : v.hi ?? undefined} tone={v.off ? 'watch' : 'done'} label={vitalRing(v).aria}>
-          <span className="n">{v.current}</span><span className="s">{v.unit}</span>
+        <Dial size={240} {...vitalDial(v)}>
+          <span className={heroClass(v.current)}>{v.current}</span><span className="s">{v.unit}</span>
         </Dial>
-        <p className="center gap-t">{v.words && <span className="warn strong">{v.words}<br /></span>}<span className="muted">{v.words ? '' : v.band ? 'Target ' : 'Goal '}{v.target}</span></p>
+        <p className="center gap-t">{v.words && <span className="warn strong">{v.words}<br /></span>}<span className="muted">{v.band ? 'Target ' : 'Goal '}{v.target}</span></p>
 
         <SectionLabel>Last {span}</SectionLabel>
         {steps ? <Bars series={v.series} goal={v.goal} label={`Steps each day for 14 days. ${window.DB.vitalSpan(v)}`} />
@@ -65,7 +65,7 @@ function ScreenVitalDetail({ nav, params }) {
         <Facts items={facts} />
 
         {(v.due || meals) && <><div className="gap-l" /><Slab>
-          {v.due && <MRow pic="lab" title="A1c recheck" end={days && <Leaf d={days[0]} m="days" />} ariaLabel={`A1c recheck, ${v.due.toLowerCase()}`} chev={false} onClick={() => nav.push('specialtyDocs', { spec: 'Endocrinology' })} />}
+          {v.due && <MRow pic="lab" title="HbA1c recheck" end={days && <Leaf d={days[0]} m="days" />} ariaLabel={`HbA1c recheck, ${v.due.toLowerCase()}`} chev={false} onClick={() => nav.push('specialtyDocs', { spec: 'Endocrinology' })} />}
           <MRow pic="calorie" title="Meal plan" value="1,820" unit="kcal" ariaLabel="Meal plan, 1,820 kcal a day, for diabetes" onClick={() => nav.push('dietSheet')} />
         </Slab></>}
 
@@ -86,9 +86,11 @@ function ScreenVitalDetail({ nav, params }) {
 // One vital as a small dial: how far round shows where it lies, violet is the target
 const vitalRing = (v, open) => ({
   n: v.current, u: v.unit, label: v.name, s: v.words || (v.goal && `Goal ${v.goal.toLocaleString()}`), tone: v.off ? 'watch' : 'done', onClick: open,
-  aria: `${v.name} ${v.current} ${v.unit}. ${v.words || (v.band ? 'In your target' : 'Goal')}, ${v.target}`,
-  value: v.n, min: v.key === 'steps' ? 0 : v.scale[0], max: v.key === 'steps' ? v.goal : v.scale[1], ...(v.band ? { lo: v.lo ?? undefined, hi: v.hi ?? undefined } : {}),
+  aria: `${v.name} ${v.current} ${v.unit}. ${v.words || (v.band ? 'In your target' : 'Not there yet')}, ${v.band ? 'target' : 'goal'} ${v.target}`,
+  value: v.n, min: v.key === 'steps' ? 0 : v.scale[0], max: v.key === 'steps' ? v.goal : v.scale[1], ...(v.band ? { lo: v.lo ?? undefined, hi: v.hi ?? undefined } : v.key === 'weight' ? { hi: v.goal } : {}),   // a weight above its goal must not look like a goal half reached
 });
+// the same reading on a large dial
+const vitalDial = (v) => { const { value, min, max, lo, hi, tone, aria } = vitalRing(v); return { value, min, max, lo, hi, tone, label: aria }; };
 
 function ScreenVitals({ nav }) {
   const { VITALS, vitalNow } = window.DB, [log, setLog] = useState(false);
@@ -98,10 +100,10 @@ function ScreenVitals({ nav }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Vitals" trailing={<MIconBtn icon="plus-lg" ariaLabel="Log a reading" onClick={() => setLog(true)} />} />
       <div className="scroll">
         {hero && <>
-          <Dial size={230} value={hero.n} min={hero.scale[0]} max={hero.scale[1]} lo={hero.lo ?? undefined} hi={hero.hi ?? undefined} tone="watch" onClick={open(hero)} label={vitalRing(hero).aria}>
-            <span className="s">{hero.name}</span><span className="n">{hero.current}</span><span className="s">{hero.unit}</span>
+          <Dial size={230} {...vitalDial(hero)} onClick={open(hero)}>
+            <span className="s">{hero.name}</span><span className={heroClass(hero.current)}>{hero.current}</span><span className="s">{hero.unit}</span>
           </Dial>
-          <p className="center gap-t"><span className="warn strong">{hero.words}</span><br /><span className="muted">{hero.target}</span></p>
+          <p className="center gap-t"><span className="warn strong">{hero.words}</span><br /><span className="muted">Target {hero.target}</span></p>
           <div className="gap-l" />
         </>}
         <Rings items={all.filter(v => v !== hero).map(v => vitalRing(v, open(v)))} />
@@ -111,4 +113,4 @@ function ScreenVitals({ nav }) {
   );
 }
 
-Object.assign(window, { ScreenVitalDetail, ScreenVitals, LogSheet, vitalRing });
+Object.assign(window, { ScreenVitalDetail, ScreenVitals, LogSheet, vitalRing, vitalDial });

@@ -1,4 +1,4 @@
-// screens_clinic.jsx: the solo clinic. The doctor's app (dx*), WhatsApp chats (wa*) and the patient's side of a visit (px*).
+// screens_clinic.jsx: the solo clinic. The doctor's app (dx*) and the patient's side of a visit (px*): booking page, chat, visit, check-in, consent.
 // All data is made up. The checks before signing, the red flags and every clinical word need a clinician's review.
 
 const { useState, useEffect, useRef } = React;
@@ -31,11 +31,11 @@ const DX_FILE = {
 const DX = {
   seen: 6, past: [], finished: [], routine: { onTrack: 9, refills: [{ id: 1, name: 'Rohit Joshi', med: 'Telmisartan 40 mg', last: '3 Oct' }, { id: 2, name: 'Sunita Deshmukh', med: 'Atorvastatin 10 mg', last: '12 Sep' }] },
   queue: [
-    { id: 'sd', at: '10:30', name: 'Sunita Deshmukh', age: '52, female', why: 'Diabetes', from: 'WhatsApp', here: true, file: DX_FILE },
-    { id: 'am', at: '10:45', name: 'Arjun Mehta', age: '34, male', why: 'Fever', from: 'WhatsApp', here: true },
+    { id: 'sd', at: '10:30', name: 'Sunita Deshmukh', age: '52, female', why: 'Diabetes', from: 'The website', here: true, file: DX_FILE },
+    { id: 'am', at: '10:45', name: 'Arjun Mehta', age: '34, male', why: 'Fever', from: 'The app', here: true },
     { id: 'kr', at: '11:00', name: 'Kavya Rao', age: '8, female', why: 'Cough', from: 'The app', fee: 'Paid ₹400', here: true },
     { id: 'w1', at: '11:15', name: 'Walk-in', why: 'New patient', fee: 'Due', here: true },
-    { id: 'rj', at: '11:30', name: 'Rohit Joshi', age: '61, male', why: 'Blood pressure', from: 'WhatsApp' },
+    { id: 'rj', at: '11:30', name: 'Rohit Joshi', age: '61, male', why: 'Blood pressure', from: 'The app' },
   ],
   replies: [
     { id: 'am', name: 'Arjun Mehta', who: '34, day 3, 12 min ago', red: true, en: 'Fever still 102°F, vomited twice', said: 'Bukhar abhi bhi 102 hai, do baar ulti hui.', short: 'Fever, vomiting', obj: 'thermometer', n: '102', u: '°F', also: 'Vomited twice',
@@ -97,7 +97,7 @@ function ScreenDxToday({ nav }) {
         <BottomSheet title={sheet.name} sub={`${sheet.why}, ${sheet.age || 'age not recorded'}`} onClose={close} foot={sheet.here ? <MButton variant="secondary" block onClick={() => first(sheet)}>Take next</MButton> : <MButton variant="quiet" block onClick={close}>Close</MButton>}>
           <Signs items={[
             { obj: 'clock', t: sheet.at }, { obj: 'pin', t: sheet.here ? 'Here, waiting' : 'Not here yet', tone: sheet.here ? '' : 'warn' },
-            { obj: sheet.from === 'WhatsApp' ? 'chat' : sheet.from ? 'mobile' : 'hospital', t: sheet.from ? `Booked on ${sheet.from.replace('The', 'the')}` : 'Walked in' },
+            { obj: sheet.from ? 'mobile' : 'hospital', t: sheet.from ? `Booked ${sheet.from === 'The app' ? 'in the app' : 'on the website'}` : 'Walked in' },
             sheet.fee && { obj: 'cash', t: sheet.fee === 'Due' ? 'Fee due' : sheet.fee, tone: sheet.fee === 'Due' ? 'warn' : '' },
           ]} />
         </BottomSheet>
@@ -158,9 +158,9 @@ function ScreenDxConsult({ nav, params }) {
 // ── Prescription: is every line right? Then the doctor signs ──────────
 // The times a doctor named, as pictures. A picture may not add to a prescription: "three times a day" or "after dinner" stays in words,
 // and an amount is only drawn when there is just one number, so "1 in the morning, 2 at night" is never shown as 1 and 1
-const dxTimes = (when) => { const at = [/morning/i, /midday|\bnoon/i, /evening/i, /night/i].map(re => (re.test(when) ? 1 : 0)); return at.some(Boolean) && !/afternoon|bed|lunch|dinner|hour|times|twice|needed|alternate|week/i.test(when) ? at : null; };
+const dxTimes = (when) => { const at = [/morning/i, /midday|\bnoon/i, /evening/i, /night/i].map(re => (re.test(when) ? 1 : 0)); return at.some(Boolean) && !/afternoon|bed|lunch|dinner|hour|times|twice|needed|alternate|every (other|\d|second)|week/i.test(when) ? at : null; };
 // in a row only the times that count. The whole day, with its amounts, is in the sheet
-const DxAt = ({ at, label }) => <span className="pair" role="img" aria-label={label || dayWords(at)}>{window.DB.DAY_PARTS.map(([obj], i) => at[i] ? <Obj key={obj} name={obj} size={28} /> : null)}</span>;
+const DxAt = ({ at }) => <span className="pair" aria-hidden="true">{window.DB.DAY_PARTS.map(([obj], i) => at[i] ? <Obj key={obj} name={obj} size={28} /> : null)}</span>;   // the words stand next to it
 const dxAmount = (when) => { const n = when.match(/\d+(\.\d+)?|½/g); return n && n.length === 1 && !/half|quarter/i.test(when) && n[0]; };
 const dxRest = (when) => { const t = when.split(', ').filter(w => !/^(morning|midday|noon|evening|night|and| )+$/i.test(w.trim())).join(', '); return t && t[0].toUpperCase() + t.slice(1); };
 const dxPic = (m) => (/syrup|\bml\b/i.test(m.name + m.when) ? 'syrup' : /capsule/i.test(m.name + m.when) ? 'capsule' : /tablet/i.test(m.name + m.when) ? 'tablet' : 'pillbottle');   // the form, if the words name one
@@ -178,7 +178,7 @@ function DxAllergySheet({ who, onSave, onClose }) {
 }
 
 function DxMedSheet({ med, allergy, who, onSave, onRemove, onClose }) {
-  const [f, setF] = useState(med || { name: '', when: '', days: '' }), [err, setErr] = useState({}), [edit, setEdit] = useState(!med), due = med && med.change && !med.ok;
+  const [f, setF] = useState(med || { name: '', when: '', days: '' }), [err, setErr] = useState({}), [edit, setEdit] = useState(!med), due = med && med.change && !med.ok, clash = med && !edit && dxHits(allergy, med.name);
   const field = (k, label, placeholder) => <MField label={label} placeholder={placeholder} value={f[k]} error={err[k]} onChange={e => { setF({ ...f, [k]: e.target.value }); setErr({}); }} />;
   const save = () => {
     const e = {};
@@ -192,9 +192,10 @@ function DxMedSheet({ med, allergy, who, onSave, onRemove, onClose }) {
   };
   return (
     <BottomSheet title={med ? med.name : 'Add a medicine'} sub={!med ? undefined : med.said ? `You said “${med.said}”` : med.typed ? 'You typed this' : 'From the last prescription'} onClose={onClose}
-      foot={<div className="stack"><MButton block onClick={edit || due ? save : onClose}>{!med ? 'Add medicine' : due ? 'Confirm this dose' : edit ? 'Save' : 'Done'}</MButton>
-        {med && <div className="btns">{!edit && <MButton variant="secondary" onClick={() => setEdit(true)}>Change</MButton>}<MButton variant="secondary" red onClick={onRemove}>Remove</MButton></div>}</div>}>
+      foot={<div className="stack"><MButton block onClick={clash ? () => setEdit(true) : edit || due ? save : onClose}>{clash ? 'Change it' : !med ? 'Add medicine' : due ? 'Confirm this dose' : edit ? 'Save' : 'Done'}</MButton>
+        {med && <div className="btns">{!edit && !clash && <MButton variant="secondary" onClick={() => setEdit(true)}>Change</MButton>}<MButton variant="secondary" red onClick={onRemove}>Remove</MButton></div>}</div>}>
       <div className="fields">
+        {clash && <MBanner tone="error" title={`This is a ${allergy}`}>{who} is allergic to it.</MBanner>}
         {dxTimes(f.when) && dxAmount(f.when) && <DoseDay at={dxTimes(f.when).map(x => x && dxAmount(f.when))} label={f.when} />}
         {!edit && <p className="center strong">{`${f.when}, ${f.days.replace(' ', '\u00a0')}`}</p>}
         {med && med.change && <MBanner tone="warn" title={med.change}>{med.isNew ? 'Not what the draft said.' : 'Not the same as last time.'}</MBanner>}
@@ -267,7 +268,7 @@ function ScreenDxRx({ nav, params }) {
         <p className="muted center">{f.meds ? 'AI draft. Check each line.' : 'Add what you prescribe. AI adds nothing.'}</p>
         <SectionLabel action="Add" onAction={() => setSheet('add')}>Medicines</SectionLabel>
         {rx.meds.length > 0 && <Slab>
-          {rx.meds.map(m => <MRow key={m.id} pic={dxPic(m)} title={m.name} sub={<>{dxTimes(m.when) ? <span className="pair"><DxAt at={dxTimes(m.when)} />{`${dxRest(m.when)}, ${m.days.replace(' ', '\u00a0')}`}</span> : `${m.when}, ${m.days}`}{dxNew(m) && <span className="s warn">New</span>}{m.change && !m.ok && <span className="s warn">{m.change}</span>}</>} onClick={() => setSheet(m)} />)}
+          {rx.meds.map(m => <MRow key={m.id} pic={dxPic(m)} title={m.name} sub={<>{dxTimes(m.when) ? <><span className="pair"><DxAt at={dxTimes(m.when)} />{dayWords(dxTimes(m.when)).replace(' and ', ', ')}</span>{[dxRest(m.when), m.days.replace(' ', '\u00a0')].filter(Boolean).join(', ')}</> : `${m.when}, ${m.days}`}{dxNew(m) && <span className="s warn">New</span>}{m.change && !m.ok && <span className="s warn">{m.change}</span>}</>} onClick={() => setSheet(m)} />)}
         </Slab>}
         <div className="gap-l" />
         {clash ? <MBanner tone="error" title={`${clash.name} is a ${allergy}`}>{who} is allergic to it. Change or remove it.</MBanner>
@@ -278,7 +279,7 @@ function ScreenDxRx({ nav, params }) {
           {part('dx', 'stethoscope', 'Diagnosis', rx.dx.join(', '), 'Add a diagnosis')}
           {part('tests', 'lab', p.file ? 'Tests, in 3 months' : 'Tests', rx.tests.join(', '), 'Add a test')}
           {part('advice', 'chat', 'Advice', rx.advice, 'Add advice')}
-          {part('back', 'calendar', rx.nudge ? 'Reminder on' : 'Reminder off', rx.back && `Next visit in ${rx.back} days`, 'Add the next visit')}
+          {part('back', 'calendar', rx.nudge ? 'Reminder on' : 'Reminder off', rx.back && `Next visit, ${rx.back} days`, 'Add the next visit')}
         </Slab>
       </div>
       <Foot>
@@ -302,7 +303,7 @@ function ScreenDxRx({ nav, params }) {
 // ── Follow-ups: which reply needs the doctor first? ───────────────────
 // A reply stays in the list until the doctor marks it done. Offering a visit or calling is not the end of it
 function DxReply({ r, nav, act, sheet }) {
-  const who = r.name.split(' ')[0], chat = () => nav.push('waFollow', { id: r.id });
+  const who = r.name.split(' ')[0], chat = () => nav.push('pxChat', { id: r.id });
   const call = () => { dxCall(nav, r.name); act(r, { did: 'You called just now', called: true }); }, done = () => { if (Date.now() - r.last > 900) act(r, { done: true }); };   // a double tap on the button before must not close it
   const offer = () => { if (dxOffline(nav, 'Nothing was sent')) return; act(r, { did: 'Visit offered for today, no answer yet', offered: true }); nav.toast('Visit offered for today, 12:30 PM', 'calendar4'); };
   const answered = r.called || (r.wrote && !r.red);   // the filled button is the next step: a red flag needs a call before it can be done
@@ -372,9 +373,9 @@ function ScreenDxInbox({ nav }) {
   );
 }
 
-// ── WhatsApp, drawn with our own parts ────────────────────────────────
+// ── The chat between the clinic and a patient, in our app ─────────────
 // log: { from: patient | clinic | doctor, t, at, ask: [button …] }. `mine` says whose phone this is
-function WaChat({ title, sub, day, log, mine, onAnswer, onSend, onCall, nav }) {
+function PxTalk({ title, sub, day, log, mine, onAnswer, onSend, onCall, nav }) {
   const [draft, setDraft] = useState(''), page = useRef(null), box = useRef(null);
   useEffect(() => { if (page.current) page.current.scrollTop = page.current.scrollHeight; }, [log.length]);
   const send = () => { const t = draft.trim(); if (!t || dxOffline(nav, 'Nothing was sent')) return; setDraft(''); onSend(t); box.current.focus(); };
@@ -382,7 +383,7 @@ function WaChat({ title, sub, day, log, mine, onAnswer, onSend, onCall, nav }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={title} sub={sub} trailing={<MIconBtn icon="telephone" ariaLabel={`Call ${title}`} onClick={onCall} />} />
       <div className="scroll" ref={page}>
-        <div className="talk" role="log" aria-label={`WhatsApp chat with ${title}`}>
+        <div className="talk" role="log" aria-label={`Chat with ${title}`}>
           <p className="when">{day}</p>
           {log.map((m, i) => (
             <React.Fragment key={i}>
@@ -400,7 +401,7 @@ function WaChat({ title, sub, day, log, mine, onAnswer, onSend, onCall, nav }) {
   );
 }
 // The chat so far. `say` adds lines now, `later` adds them after a moment and forgets them if the page closes
-function useWaLog(start) {
+function useTalkLog(start) {
   const [log, setLog] = useState(start), timers = useRef([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const say = (...lines) => setLog(l => [...l, ...lines]);
@@ -409,34 +410,61 @@ function useWaLog(start) {
   return { log, say, later, used };
 }
 
-const WA_SENT = <>Aapka jawab Dr. Nair ko bhej diya hai.<br /><br /><I name="exclamation-triangle" /> Agar saans lene mein takleef, behoshi ya bahut kamzori ho to <b>112</b> par call karein.</>;
-const WA_OFFER = 'Arjun, kya aap aaj 12:30 par aa sakte hain?';
+const PX_SENT = <>Aapka jawab Dr. Nair ko bhej diya hai.<br /><br /><I name="exclamation-triangle" /> Agar saans lene mein takleef, behoshi ya bahut kamzori ho to <b>112</b> par call karein.</>;
+const PX_OFFER = 'Arjun, kya aap aaj 12:30 par aa sakte hain?';
 
-function ScreenWaBook({ nav }) {
-  const PAY = 'Pay ₹400 with UPI', at = '5:03 PM';
-  const { log, say, later, used } = useWaLog([
-    { from: 'patient', t: 'Hi, doctor se milna hai. Sugar check-up.', at: '5:02 PM' },
-    { from: 'clinic', t: 'Namaste Sunita. Dr. Nair se kab milna hai?', at: '5:02 PM', ask: ['Tue 24, 10:30 AM', 'Tue 24, 5:30 PM'] },
-  ]);
-  const answer = (a, i) => {
-    if (a === PAY) { nav.toast('Demo only. This would open your UPI app', 'upi'); return; }
-    if (dxOffline(nav, 'Nothing was sent')) return;
-    used(i); say({ from: 'patient', t: a, at });
-    if (a === 'Yes, share') later(700, { from: 'clinic', t: 'Shared for this visit. You can withdraw anytime.', at });
-    else if (a === 'Not now') later(700, { from: 'clinic', t: 'Nothing was shared.', at });
-    else later(700,
-      { from: 'clinic', t: <><b>Booked</b><br />Dr. Meera Nair<br />{a.replace('24', '24 Dec')}<br />Fee ₹400</>, at, ask: [PAY] },
-      { from: 'clinic', t: 'Share your records with the clinic for this visit? You can withdraw anytime.', at, ask: ['Yes, share', 'Not now'] });
-  };
-  return <WaChat nav={nav} title="Nair Family Clinic" sub="Business account" day="Today" log={log} mine={['patient']} onAnswer={answer} onSend={t => say({ from: 'patient', t, at })} onCall={() => dxCall(nav, 'the clinic')} />;
+// The clinic's own booking page. Its link or the code at the desk opens it in the browser: a name and a phone number, no
+// account, nothing to install. Records are asked about only after the visit is booked
+const PX_SLOTS = [['24', 'Dec', 'Tuesday, 10:30 AM'], ['24', 'Dec', 'Tuesday, 5:30 PM'], ['26', 'Dec', 'Thursday, 11:00 AM']];
+function ScreenPxBook({ nav }) {
+  const { tr, toggle } = usePxWords(), [pick, setPick] = useState(null), [share, setShare] = useState(false), [step, setStep] = useState('times');   // times | who | booked
+  const [name, setName] = useState(''), [phone, setPhone] = useState(''), [tried, setTried] = useState(false), digits = phone.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+  const day = (s) => tr(s, s.replace('Tuesday', 'मंगलवार').replace('Thursday', 'गुरुवार').replace(/(\d+:\d+) AM/, 'सुबह $1').replace(/(\d+:\d+) PM/, 'शाम $1')), month = tr('Dec', 'दिस.');
+  const book = () => { if (dxOffline(nav, tr('Nothing was booked', 'आप ऑफ़लाइन हैं। कुछ बुक नहीं हुआ'))) return; setStep('booked'); };
+  const badName = !name.trim() && tr('Write your name', 'अपना नाम लिखें'), badPhone = !/^[6-9]\d{9}$/.test(digits) && tr('Write 10 digits', '10 अंक लिखें');
+  if (step === 'booked') {
+    const [d, , at] = PX_SLOTS[pick];
+    return (
+      <>
+        <div className="scroll">
+          <Moment obj="tick" title={tr('Booked', 'बुक हो गया')}><p>{tr(`${at.split(',')[0]} ${d} December,${at.split(',')[1]}`, `${day(at)}, ${d} दिसंबर`)}</p></Moment>
+          <div className="gap" />
+          <Signs items={[{ obj: 'cash', t: tr('₹400, pay at the clinic', '₹400, क्लिनिक में दें') }, { obj: 'phone', t: tr(`Confirmation to +91 ${digits}`, `पुष्टि +91 ${digits} पर`) }]} />
+          <div className="gap-l" />
+        <Slab><MRow pic="key" title={tr('Share my records', 'मेरे रिकॉर्ड साझा करें')} sub={tr('With this clinic, for this visit. Withdraw any time.', 'इस क्लिनिक से, इस विज़िट के लिए। कभी भी वापस लें।')} end={<MSwitch label={tr('Share my records with this clinic, for this visit', 'इस विज़िट के लिए इस क्लिनिक से मेरे रिकॉर्ड साझा करें')} on={share} onChange={(v) => { setShare(v); if (v) nav.toast(tr('Demo only. You would sign in first', 'सिर्फ़ डेमो। पहले साइन इन करना होगा'), 'person'); }} />} /></Slab>
+        </div>
+        <Foot><div className="stack s"><MButton block onClick={() => nav.toast('Demo only. This would open your UPI app', 'upi')}>{tr('Pay ₹400 now', 'अभी ₹400 दें')}</MButton><MButton variant="quiet" block onClick={() => { setStep('times'); setPick(null); setShare(false); nav.toast(tr('Cancelled. Nothing is booked', 'रद्द हुआ। कुछ बुक नहीं है'), 'x-circle'); }}>{tr('Cancel the visit', 'विज़िट रद्द करें')}</MButton></div></Foot>
+      </>
+    );
+  }
+  return (
+    <>
+      <MHeader leading={nav.stackKeys().length > 1 && <MBack onClick={() => nav.pop()} />} title={tr('Book a visit', 'विज़िट बुक करें')} trailing={toggle} />
+      <div className="scroll">
+        <div className="who"><Avatar large name="Dr. Meera Nair">MN</Avatar><h2>{tr('Dr. Meera Nair', 'डॉ. मीरा नायर')}</h2><p>{tr('Nair Family Clinic', 'नायर फ़ैमिली क्लिनिक')}</p></div>
+        <SectionLabel>{tr('Free times', 'खाली समय')}</SectionLabel>
+        <Slab choice={tr('Free times', 'खाली समय')}>{PX_SLOTS.map(([d, , at], i) => <MRow key={at} lead={<Leaf d={d} m={month} />} title={day(at)} picked={pick === i} onClick={() => setPick(i)} />)}</Slab>
+      </div>
+      <Foot note={tr('Emergency? Call 112.', 'आपातकाल? 112 पर कॉल करें।')}><MButton block disabled={pick == null} onClick={() => setStep('who')}>{pick == null ? tr('Pick a time', 'समय चुनें') : tr('Next', 'आगे')}</MButton></Foot>
+      {step === 'who' && (
+        <BottomSheet title={tr('Who is it for?', 'विज़िट किसके लिए है?')} sub={day(PX_SLOTS[pick][2])} onClose={() => setStep('times')}
+          foot={<MButton block onClick={() => (badName || badPhone ? setTried(true) : book())}>{tr('Book, ₹400', 'बुक करें, ₹400')}</MButton>}>
+          <div className="fields">
+            <MField label={tr('Name', 'नाम')} autoComplete="name" value={name} onChange={e => setName(e.target.value)} error={tried && badName} />
+            <MField label={tr('Phone', 'फ़ोन')} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)} help={tr('Only for this visit', 'सिर्फ़ इस विज़िट के लिए')} error={tried && badPhone} />
+          </div>
+        </BottomSheet>
+      )}
+    </>
+  );
 }
 
 // From the inbox (params.id) the doctor reads the same chat from the other side and can write back
-function ScreenWaFollow({ nav, params }) {
+function ScreenPxChat({ nav, params }) {
   const [r] = useState(() => DX.replies.find(x => x.id === (params && params.id)));
   const ask = { from: 'clinic', t: 'Namaste Arjun, Dr. Nair ne poocha hai: bukhar ab kaisa hai?', at: '9:00 AM' }, worse = ['Zyada hai', 'Bukhar abhi bhi 102 hai, do baar ulti hui.'].map(t => ({ from: 'patient', t, at: '9:12 AM' }));
-  const sent = { from: 'clinic', t: WA_SENT, at: '9:12 AM' }, offer = { from: 'doctor', t: WA_OFFER, at: '9:20 AM' };
-  const { log, say, later, used } = useWaLog(() => (!r ? [{ ...ask, ask: ['Behtar hai', 'Waisa hi hai', 'Zyada hai / aur takleef'] }]
+  const sent = { from: 'clinic', t: PX_SENT, at: '9:12 AM' }, offer = { from: 'doctor', t: PX_OFFER, at: '9:20 AM' };
+  const { log, say, later, used } = useTalkLog(() => (!r ? [{ ...ask, ask: ['Behtar hai', 'Waisa hi hai', 'Zyada hai / aur takleef'] }]
     : r.red ? [ask, ...worse, sent, ...(r.offered ? [offer] : []), ...(r.wrote || [])] : [{ from: 'patient', t: r.said, at: r.who.split(', ')[2] }, ...(r.wrote || [])]));
   const answer = (a, i) => {
     if (dxOffline(nav, 'Nothing was sent')) return;
@@ -449,7 +477,7 @@ function ScreenWaFollow({ nav, params }) {
     if (!r) { say({ from: 'patient', t, at: '9:21 AM' }); later(700, { ...sent, at: '9:21 AM' }); return; }
     const line = { from: 'doctor', t, at: '1:05 PM' }; r.wrote = [...(r.wrote || []), line]; Object.assign(r, { did: 'You wrote just now', last: Date.now() }); say(line);
   };
-  return <WaChat nav={nav} title={r ? r.name : 'Nair Family Clinic'} sub={r ? 'On WhatsApp' : 'Business account'} day="Day 3 after visit" log={log} mine={r ? ['clinic', 'doctor'] : ['patient']} onAnswer={answer} onSend={write} onCall={() => dxCall(nav, r ? r.name : 'the clinic')} />;
+  return <PxTalk nav={nav} title={r ? r.name : 'Nair Family Clinic'} sub={r ? 'In the app' : 'Dr. Meera Nair'} day="Day 3 after visit" log={log} mine={r ? ['clinic', 'doctor'] : ['patient']} onAnswer={answer} onSend={write} onCall={() => dxCall(nav, r ? r.name : 'the clinic')} />;
 }
 
 // ── After the visit: what do I take, and when do I go back? ───────────
@@ -476,7 +504,7 @@ function ScreenPxVisit({ nav }) {
         <DoseDay at={PX_DAY} names={PX_PARTS(tr)} label={tr(`Tablets a day: ${PX_DAY[0]} in the morning, ${PX_DAY[3]} at night`, `रोज़ की गोलियाँ: सुबह ${PX_DAY[0]}, रात ${PX_DAY[3]}`)} />
         <div className="gap" />
         <Slab>
-          {PX_MEDS.map(m => <MRow key={m[0]} pic="tablet" title={m[0]} sub={<span className="pair"><DxAt at={m[1]} label={when(m[1])} />{tr(m[2], m[3])}</span>} onClick={() => setSheet(m)} />)}
+          {PX_MEDS.map(m => <MRow key={m[0]} pic="tablet" title={m[0]} sub={<><span className="pair"><DxAt at={m[1]} />{when(m[1])}</span>{tr(m[2], m[3])}</>} onClick={() => setSheet(m)} />)}
           <MRow pic="bell" title={tr('Reminders', 'याद दिलाना')} value={on === 4 ? tr('On', 'चालू') : on ? tr(`${on} of 4`, `4 में से ${on}`) : tr('Off', 'बंद')} onClick={() => setSheet('remind')} />
         </Slab>
         <SectionLabel>{tr('Next', 'आगे')}</SectionLabel>
@@ -619,7 +647,7 @@ function ScreenPxConsent({ nav }) {
         <SectionLabel>{tr('Only if you agree', 'केवल आपकी सहमति से')}</SectionLabel>
         <Slab>
           {use('care', 'bell', tr('Reminders', 'याद दिलाना'), tr('Check-ins and follow-up', 'हाल-चाल और अगली विज़िट'))}
-          {use('improve', 'report', tr('Improve EMD', 'EMD को बेहतर बनाना'), tr('With your anonymised data', 'आपके डेटा से, नाम हटाकर'))}
+          {use('improve', 'report', tr('Improve EMD', 'EMD को बेहतर बनाना'), tr('With your anonymised data', 'ऐसे डेटा से, जिससे आपकी पहचान न हो'))}
         </Slab>
       </div>
       {open && <PxGrantSheet g={open} nav={nav} onClose={() => setOpen(null)} />}
@@ -629,5 +657,5 @@ function ScreenPxConsent({ nav }) {
 
 Object.assign(window, {
   CLINIC_TABS, TAB_ROOTS, ScreenDxToday, ScreenDxConsult, ScreenDxRx, ScreenDxInbox,
-  ScreenWaBook, ScreenWaFollow, ScreenPxVisit, ScreenPxCheckin, ScreenPxConsent,
+  ScreenPxBook, ScreenPxChat, ScreenPxVisit, ScreenPxCheckin, ScreenPxConsent,
 });

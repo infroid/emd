@@ -102,7 +102,7 @@ function ScreenActivity({ nav }) {
 }
 
 // ── Who saw what ──────────────────────────────────────────────────────
-const VA_SEEN = [[/panel|test/, 'lab'], [/consult|visit/, 'stethoscope'], [/prescription/, 'pillbottle'], [/discharge/, 'bed'], [/./, 'records']];
+const VA_SEEN = [[/panel|test/, 'lab'], [/consult|visit/, 'stethoscope'], [/prescription|medicine/, 'pillbottle'], [/discharge/, 'bed'], [/./, 'records']];
 const vaUrgent = (e) => e.via === 'Break the Glass';
 const vaSaw = (e) => { const what = e.what.replace('Viewed ', '').replace(' + ', ' and '); return what[0].toUpperCase() + what.slice(1); };
 function ScreenAccessLog({ nav }) {

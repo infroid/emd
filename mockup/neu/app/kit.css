@@ -59,7 +59,7 @@ p .link, .note .link { min-width: 0; font-size: inherit; text-decoration: underl
 .foot::before { content: ''; position: absolute; inset: -20px 0 auto; height: 20px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 .foot .small { text-align: center; text-wrap: balance; color: var(--muted); }
 /* round keys with a word under each: one cluster counts as one part */
-.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 8px; } .keys button { flex: 0 0 calc((100% - 8px * (var(--cols, 4) - 1)) / var(--cols, 4)); min-width: 0; }   /* a last row that is not full stands in the middle */
+.keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 8px; } .keys button { flex: 0 0 max((100% - 8px * (var(--cols, 4) - 1)) / var(--cols, 4), var(--least, 4rem)); min-width: 0; } .keys.big { --least: 5.5rem; }   /* a last row that is not full stands in the middle, larger text gets fewer in a row */
 .keys button { display: grid; justify-items: center; align-content: start; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer; font-size: var(--t-small); line-height: 1.25; }
 .keys .key { width: 62px; height: 62px; font-size: 22px; }
 .keys button:active .key { --up: 0; --dent: 1; transition-duration: var(--t-press); }
@@ -125,11 +125,12 @@ button.row:not(.picked):not(:has(.chev, .tick, .switch, .st, .act-text, .leaf, .
 .dial { position: relative; display: grid; place-items: center; width: var(--s, 260px); height: var(--s, 260px); margin: 8px auto 0; border-radius: 50%; background: var(--well); --dent: 1; --deep: 6px; }
 .dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .dial path { fill: none; stroke-linecap: round; transition: stroke-dashoffset .9s var(--settle), stroke .3s; }
-.dial .t-done { stroke: url(#emd-violet); } .dial .t-todo { stroke: color-mix(in srgb, var(--edge) 34%, transparent); } .dial .t-late { stroke: var(--red); } .dial .t-watch { stroke: var(--amber); } .dial .t-range { stroke: var(--action); opacity: .3; } [data-bs-theme="dark"] .dial .t-range, .night .dial .t-range { opacity: .5; }
+.dial .t-over { stroke: var(--face); } .dial .t-done { stroke: url(#emd-violet); } .dial .t-todo { stroke: color-mix(in srgb, var(--edge) 34%, transparent); } .dial .t-late { stroke: var(--red); } .dial .t-watch { stroke: var(--amber); } .dial .t-range { stroke: var(--action); opacity: .3; } [data-bs-theme="dark"] .dial .t-range, .night .dial .t-range { opacity: .5; }
 .disc { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: calc(100% - 64px); height: calc(100% - 64px); padding: 12px; border: 0; border-radius: 50%; background: var(--face); text-align: center; --up: 1; --e: 12px; --deep: 6px; }
 button.disc { cursor: pointer; }
 .disc .t { font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; } .disc .s { font-size: var(--t-small); color: var(--muted); } .disc .s.bad { color: var(--red-text); } .disc .s.warn { color: var(--amber-text); }
 .disc .n { font-size: var(--t-hero); line-height: 1.05; font-weight: 700; letter-spacing: -.045em; }
+.disc .n.long { font-size: var(--t-page); }
 .disc .go { margin-top: 8px; font-weight: 700; color: var(--action-text); }
 /* the same dial, small: in a group, or at the end of a row */
 .dial.mini { flex-shrink: 0; margin: 0; --deep: 4px; } .mini .disc { width: 70%; height: 70%; padding: 0; gap: 0; --e: 4px; --deep: 3px; } .mini .disc .n { font-size: var(--t-head); line-height: 1.15; letter-spacing: -.03em; } .mini .u { font-size: var(--t-small); line-height: 1; color: var(--muted); }
@@ -143,14 +144,14 @@ button.disc { cursor: pointer; }
 .way .road { position: relative; height: 14px; margin: 39px -10px 0; background: var(--well); --dent: 1; --deep: 2.5px; } .way .road i { position: absolute; top: 4px; bottom: 4px; left: 0; width: calc(var(--at) * 100%); border-radius: 0 9px 9px 0; background: linear-gradient(90deg, var(--action-hi), var(--action)); } .way.watch .road i { background: var(--amber); } .way.late .road i { background: var(--red); }
 .way .road .obj { position: absolute; z-index: 2; left: calc(20px + var(--at) * (100% - 40px)); top: 50%; width: 60px; height: 60px; margin: -34px 0 0 -30px; } .way .road .obj[data-is='scooter'] { transform: scaleX(-1); }   /* it drives to the right */
 /* signs: a picture in a small dish and up to three words */
-.signs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; text-align: center; font-size: var(--t-small); font-weight: 600; line-height: 1.3; } .signs li { display: grid; justify-items: center; align-content: start; gap: 10px; text-wrap: balance; }
+.signs { display: flex; flex-wrap: wrap; gap: 8px; text-align: center; font-size: var(--t-small); font-weight: 600; line-height: 1.3; } .signs li { flex: 1 1 4rem; display: grid; justify-items: center; align-content: start; gap: 10px; text-wrap: balance; }
 .signs li > span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; font-size: 22px; color: var(--muted); background: var(--well); --dent: 1; --deep: 3px; } .signs .obj { width: 40px; height: 40px; } .signs .warn, .signs .warn > span { color: var(--amber-text); } .signs .bad, .signs .bad > span { color: var(--red-text); }
 /* stations on a line */
 .path { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } .path li { position: relative; display: grid; justify-items: center; align-content: start; text-align: center; gap: 8px; font-size: var(--t-small); color: var(--muted); } .path small:not(.sr) { font-size: inherit; }
 .path li > span { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 19px; background: var(--well); box-shadow: 0 0 0 4px var(--bg); color: var(--muted); } .path .done > span { color: var(--on); background: linear-gradient(145deg, var(--action-hi), var(--action-lo)); } .path .on > span { color: var(--action-text); background: var(--face); box-shadow: 0 0 0 3px var(--action), 5px 5px 12px var(--sd); }
 .path li + li::before { content: ''; position: absolute; top: 19px; right: 50%; width: 100%; height: 6px; background: var(--well); box-shadow: inset 1px 1px 2px var(--sd-in); } .path li + :is(.done, .on)::before { background: var(--action); box-shadow: none; }
 /* morning, midday, evening, night */
-.day4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: var(--t-small); color: var(--muted); } .day4 > span { display: grid; justify-items: center; gap: 4px; } .day4 b { font-size: var(--t-title); line-height: 1.2; font-weight: 700; color: var(--faint); } .day4 .on { color: var(--fg); font-weight: 600; } .day4 .on b { color: var(--fg); }
+.day4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: var(--t-small); color: var(--muted); } .day4 > span { display: grid; justify-items: center; gap: 4px; } .day4 b { font-size: var(--t-title); line-height: 1.2; font-weight: 700; color: var(--muted); } .day4 .on { color: var(--fg); font-weight: 600; } .day4 .on b { color: var(--fg); }
 .day4 .obj { width: 52px; height: 52px; } .day4 > span:not(.on) .obj { filter: grayscale(1); opacity: .28; }
 .spark { display: block; flex-shrink: 0; width: 72px; }
 /* dish: a round well that holds one of our objects, on screens about one moment */

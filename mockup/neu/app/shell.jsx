@@ -125,9 +125,9 @@ function App() {
     <>
       {!bare && (
         <div className="stage-controls">
-          <button className="stage-btn" aria-pressed={!/^(dx|wa|px)/.test(top.key)} onClick={() => nav.reset('home')}><I name="person-heart" /> Patient</button>
-          <button className="stage-btn" aria-pressed={/^(dx|px)/.test(top.key)} onClick={() => nav.reset('dxToday')}><i className="bi bi-clipboard2-pulse" /> Clinic</button>
-          <button className="stage-btn" aria-pressed={/^wa/.test(top.key)} onClick={() => nav.reset('waBook')}><i className="bi bi-chat-dots" /> WhatsApp</button>
+          <button className="stage-btn" aria-pressed={!/^(dx|px)/.test(top.key)} onClick={() => nav.reset('home')}><I name="person-heart" /> Patient</button>
+          <button className="stage-btn" aria-pressed={/^(dx|px(?!Book))/.test(top.key)} onClick={() => nav.reset('dxToday')}><i className="bi bi-clipboard2-pulse" /> Clinic</button>
+          <button className="stage-btn" aria-pressed={top.key === 'pxBook'} onClick={() => nav.reset('pxBook')}><i className="bi bi-globe2" /> Booking page</button>
           <span className="stage-gap" />
           <button className="stage-btn" aria-pressed={simOff} onClick={() => { const n = !simOff; setSimOff(n); window.NetSim && window.NetSim.set(n); }}>
             <i className={`bi bi-${simOff ? 'wifi-off' : 'wifi'}`} /> {simOff ? 'Offline (on)' : 'Simulate offline'}

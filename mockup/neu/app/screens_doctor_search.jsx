@@ -82,7 +82,7 @@ function countActive(f) {
 
 // Where to look first, taken from the person's own records
 const DS_SUGGESTIONS = [
-  { spec: 'Endocrinology', pic: 'glucose', tag: 'A1c is due' },
+  { spec: 'Endocrinology', pic: 'glucose', tag: 'HbA1c is due' },
   { spec: 'Pulmonology', pic: 'lungs', tag: 'Asthma follow-up due' },
 ];
 // The everyday word under a picture. SPEC_WORDS says it in full, for the spoken name and the search
@@ -156,7 +156,7 @@ function ScreenDoctors({ nav }) {
           { obj: 'stethoscope', label: 'All', aria: 'All specialities', onClick: () => nav.push('specialties') },
         ]} />
         <SectionLabel action={`All ${all.length}`} onAction={() => nav.push('docResults', { filters: emptyFilters() })}>{today ? 'Available today' : 'Available soonest'}</SectionLabel>
-        <Rings size={90} items={soon.map(d => ({ name: d.name, label: d.name.replace(/ .* /, ' '), s: <>{`${SHORT_SPEC[d.specKey]}, ₹${visitFee(d)}`}<br />{today ? slotWords(d).replace('Today ', '') : slotWords(d)}</>, aria: `${d.name.replace(/ .* /, ' ')}, ${SHORT_SPEC[d.specKey]}, ₹${visitFee(d)}, ${slotWords(d)}. Full name ${d.name}`, onClick: () => openDoc(nav, d) }))} />
+        <Rings size={90} items={soon.map(d => ({ name: d.name, label: d.name.replace(/ .* /, ' '), s: <>{SHORT_SPEC[d.specKey]}<br />{`₹${visitFee(d)}`}<br />{today ? slotWords(d).replace('Today ', '') : slotWords(d)}</>, aria: `${d.name.replace(/ .* /, ' ')}, ${SHORT_SPEC[d.specKey]}, ₹${visitFee(d)}, ${slotWords(d)}. Full name ${d.name}`, onClick: () => openDoc(nav, d) }))} />
         <SectionLabel>From your records</SectionLabel>
         <Slab>{DS_SUGGESTIONS.map(s => <MRow key={s.spec} pic={s.pic} title={s.tag} sub={SHORT_SPEC[s.spec]} ariaLabel={`${s.tag}. See doctors for ${SHORT_SPEC[s.spec].toLowerCase()}, ${s.spec}`} onClick={() => spec(s.spec)} />)}</Slab>
       </div>

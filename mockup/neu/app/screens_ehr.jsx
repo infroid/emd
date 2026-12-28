@@ -124,12 +124,13 @@ function ScreenCat({ nav, params }) {
 
 // A measured value on a ring, and the lab's target in plain words. scale: [min, max, from, to]
 const labGauge = (text, scale) => { const n = parseFloat(text), [min, max, lo, hi] = scale || []; return scale ? { value: isNaN(n) ? undefined : n, min, max, lo: lo > min ? lo : undefined, hi: hi < max ? hi : undefined } : {}; };
-const labTarget = (v) => v.ref.replace(v.unit, '').replace('Optimal: ', 'Target ').replace('< ', 'below ').replace('> ', 'above ');
+const labTarget = (v) => v.ref.replace(v.unit, '').replace('Optimal: ', '').replace('< ', 'below ').replace('> ', 'above ');
 
 function ScreenLabDetail({ nav, params }) {
   const { LABS, labSummary } = window.DB, lab = LABS.find(l => l.id === (params.id || 'lipid')) || LABS[0], sum = labSummary(lab);
   const { top, flagged } = sum, n = flagged.length, all = lab.values.length, rest = [...flagged.filter(v => v !== top), ...lab.values.filter(v => !flagged.includes(v))];
   const word = (v) => flagged.includes(v) && [v.flag, (v.note || '').toLowerCase()].filter(Boolean).join(', ');
+  const asks = flagged.filter(v => !/not checked/i.test(v.flag)).length;   // one that nobody compared with the paper yet is not a question for a doctor
   const [menu, setMenu] = useState(false);
   return (
     <>
@@ -140,12 +141,13 @@ function ScreenLabDetail({ nav, params }) {
       ]} />}
       <div className="scroll">
         {top ? <>
-          <h2 className="say center">{all > 1 ? `${n} of ${all}: ask your doctor` : 'Ask your doctor what it means'}</h2>
+          <h2 className="say center">{!asks ? 'Compare it with the paper' : all > 1 ? `${asks} of ${all} ${asks > 1 ? 'results need' : 'results needs'} a look` : 'Ask your doctor what it means'}</h2>
+          {asks > 0 && asks < n && <p className="muted center">{n - asks} more to compare with the paper</p>}
           <div className="gap-s" />
           <Dial size={220} tone="watch" {...labGauge(top.val, top.scale)} label={`${top.name}, ${top.val} ${top.unit}`}><span className="s">{top.name}</span><span className="n">{top.val}</span><span className="s">{top.unit}</span></Dial>
-          <p className="center gap-t"><span className="warn strong">{word(top)}</span><br /><span className="muted">{labTarget(top)}</span></p>
+          <p className="center gap-t"><span className="warn strong">{word(top)}</span><br /><span className="muted">Target {labTarget(top)}</span></p>
         </> : <Dial size={208} parts={lab.values.map(() => 'done')}><Obj name="lab" size={64} /><span className="t">{sum.long}</span></Dial>}
-        {rest.length > 0 && <><div className="gap-l" /><Rings cols={rest.length > 3 ? 2 : 3} items={rest.map(v => ({ ...labGauge(v.val, v.scale), n: v.val, u: v.unit, label: v.name.replace(' / ', '/'), tone: word(v) ? 'watch' : 'done', s: <>{word(v) && <>{word(v)}<br /></>}<span className="muted">{labTarget(v)}</span></> }))} /></>}
+        {rest.length > 0 && <><div className="gap-l" /><Rings cols={rest.length > 3 ? 2 : 3} items={rest.map(v => ({ ...labGauge(v.val, v.scale), n: v.val, u: v.unit, label: v.name.replace(' / ', '/'), tone: word(v) ? 'watch' : 'done', s: <>{word(v) && <>{word(v)}<br /></>}<span className="muted">{labTarget(v)}</span></>, aria: `${v.name} ${v.val} ${v.unit}. ${word(v) || 'In range'}, target ${labTarget(v)}` }))} /></>}
         {lab.own && <p className="small muted center gap-t">You added this one yourself.</p>}
         {lab.by && <MDisclosure><KV rows={[['Reviewed by', lab.by], ['Lab reference', lab.ref.replace('-', '\u2011')]]} /></MDisclosure>}
         {lab.paper && <><SectionLabel>Also on the paper</SectionLabel><Slab><KV rows={lab.paper} /></Slab></>}
@@ -156,9 +158,10 @@ function ScreenLabDetail({ nav, params }) {
 }
 
 function ScreenShare({ nav, params }) {
-  const A = useAbha(), { DOCTORS } = window.DB, [pick, setPick] = useState('rao'), [expiry, setExpiry] = useState('7 days');
+  const A = useAbha(), { DOCTORS } = window.DB, [pick, setPick] = useState(params.pick || 'rao'), [expiry, setExpiry] = useState(params.expiry || '7 days');
   const doc = DOCTORS.find(d => d.id === pick) || DOCTORS[0], what = params.what || 'Lipid Panel', span = params.span || shareSpan('labs', ['10 Jun 2026']);
   const kind = hiWords(span.hiTypes).replace(/^[A-Z](?=[a-z])/, (x) => x.toLowerCase()), days = span.from === span.to ? span.from : `${span.from} to ${span.to}`;
+  const offer = [...DOCTORS.filter(d => d.id === params.pick), ...DOCTORS.filter(d => d.id !== params.pick)].slice(0, 3);   // the doctor it was made for comes first
   const share = () => {
     if (window.NetSim.offline) { nav.toast('You are offline. Nothing was shared', 'cloud-slash'); return; }
     A.share(doc, { ...span, expiry }); nav.pop(); nav.toast(`${doc.name} can see it for ${expiry}`, 'share', { label: 'View', go: ['abhaConsent', { tab: 'active' }] });
@@ -168,10 +171,10 @@ function ScreenShare({ nav, params }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={`Share ${what}`} />
       <div className="scroll">
         <Way at={0} ride="report" from={{ name: 'You', t: 'You' }} to={{ name: doc.name, icon: 'person', t: doc.name, s: doc.hospital }} label={`From you to ${doc.name}, ${doc.spec}, ${doc.hospital}. They can view, not download or change. Nothing is shared yet`} />
-        <p className="center gap-t">Every {kind} dated {days}</p>
+        <p className="center gap-t">{params.says || `Every ${kind} dated ${days}`}</p>
         {span.none && <p className="small muted center">A record without a date counts as of today.</p>}
         <div className="gap-m" />
-        <div role="group" aria-label="Share with"><Keys big items={DOCTORS.slice(0, 3).map(d => ({ obj: window.DB.faceOf(d.name), label: d.name.replace(/^Dr\. \S+ /, 'Dr. '), aria: `${d.name}, ${d.spec}, ${d.hospital}`, on: pick === d.id, onClick: () => setPick(d.id) }))} /></div>
+        <div role="group" aria-label="Share with"><Keys big items={offer.map(d => ({ obj: window.DB.faceOf(d.name), label: d.name.replace(/^Dr\. \S+ /, 'Dr. '), aria: `${d.name}, ${d.spec}, ${d.hospital}`, on: pick === d.id, onClick: () => setPick(d.id) }))} /></div>
         <div className="gap-m" />
         <MSeg label="Access ends after" options={['24 hours', '7 days', '30 days']} value={expiry} onChange={setExpiry} />
         <div className="gap-m" />

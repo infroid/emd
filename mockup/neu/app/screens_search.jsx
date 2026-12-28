@@ -19,9 +19,9 @@ function buildSearchIndex() {
   });
   return [
     ...records,
-    ...allDoctors().map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: `${d.hospital} ${(d.subspec || []).join(' ')} ${d.specKey} ${SPEC_WORDS[d.specKey] || ''} ${SPEC_ALSO[d.specKey] || ''}`, pic: null, id: d.id, gen: String(d.id).startsWith('gen-') ? d : null })),
+    ...allDoctors().map(d => ({ kind: 'doctor', label: d.name, sub: d.spec, find: `${d.hospital} ${(d.subspec || []).join(' ')} ${d.specKey} ${SPEC_WORDS[d.specKey] || ''} ${SHORT_SPEC[d.specKey] || ''} ${SPEC_ALSO[d.specKey] || ''}`, pic: null, id: d.id, gen: String(d.id).startsWith('gen-') ? d : null })),
     ...RX.map(r => ({ kind: 'med', label: `${r.name} ${r.dose}`, sub: r.active ? r.freq : 'Not taking now', say: !r.active, find: `${r.by} ${r.freq}`, pic: medObj(r.type), id: r.id })),
-    ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, sub: SPEC_WORDS[s.label] !== s.label ? SPEC_WORDS[s.label] : undefined, find: `speciality ${SPEC_ALSO[s.label] || ''}`, pic: s.obj })),
+    ...SPECIALTIES.map(s => ({ kind: 'spec', label: s.label, sub: SPEC_WORDS[s.label] !== s.label ? SPEC_WORDS[s.label] : undefined, find: `speciality ${SHORT_SPEC[s.label] || ''} ${SPEC_ALSO[s.label] || ''}`, pic: s.obj })),
     ...Object.entries(ORGANS).map(([id, o]) => ({ kind: 'organ', label: o.label, find: 'body map', pic: o.obj, id })),
     { kind: 'page', label: 'Meal plan', sub: 'For your conditions, from MyFoodCraving', find: 'food diet nutrition', pic: 'calorie', to: ['dietSheet'] },
     { kind: 'page', label: 'Vitals', sub: 'Your readings and targets', find: 'log a reading sugar pressure pulse', pic: 'heartmonitor', to: ['vitals'] },

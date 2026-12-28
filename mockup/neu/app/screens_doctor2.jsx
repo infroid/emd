@@ -141,10 +141,10 @@ function ScreenPayment({ nav, params }) {
         <div className="gap" />
         <Keys cols={inPerson ? 4 : 3} items={PAY_WAYS.filter((m) => m.id !== 'clinic' || inPerson).map((m) => ({ obj: m.obj, label: m.t, on: method === m.id, aria: `${m.t}, ${m.s}`, onClick: () => setMethod(m.id) }))} />
         <div className="gap-l" />
-        <Slab><MRow pic="receipt" title="Fees and refunds" sub={`−${rs(discount)} insurance`} onClick={() => setInfo(true)} /></Slab>
+        <Slab><MRow pic="receipt" title="Fees and refunds" sub={`${rs(fee)} +${rs(platform)} platform −${rs(discount)} insurance`} onClick={() => setInfo(true)} /></Slab>
       </div>
       <Foot>
-        <p className="small">{!inPerson && <>By paying you agree to a {mode === 'Chat' ? 'chat consultation' : `${mode.toLowerCase()} visit`} with this {reg ? `registered doctor, ${reg.replace(' ', '\u00a0')}` : 'doctor'}. It cannot replace an exam in person.<br /></>}<b>Emergency? Call 112.</b></p>
+        <p className="small">{!inPerson && <>You agree to a {mode === 'Chat' ? 'chat consultation' : `${mode.toLowerCase()} visit`} with {reg ? `registered doctor ${reg.replace(' ', '\u00a0')}` : 'this doctor'}. It cannot replace an exam in person.<br /></>}<b>Emergency? Call 112.</b></p>
         <MButton block disabled={!online} onClick={() => setPay('paying')}>{!online ? 'Waiting for connection' : pay === 'failed' ? `Try again, ${rs(total)}` : method === 'clinic' ? 'Book, pay at the clinic' : `Pay ${rs(total)}`}</MButton>
       </Foot>
       {info && (

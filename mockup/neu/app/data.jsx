@@ -258,15 +258,15 @@ const ORGANS = {
   heart:   { label: 'Heart', icon: 'heart-pulse', obj: 'heart', score: 76, status: 'Watch', note: 'Triglycerides are a little high. LDL and resting heart rate are fine.',
              metrics: [{ k: 'Resting heart rate', get v() { return `${vitalNow('hr').current} bpm`; } }, { k: 'Blood pressure', get v() { return vitalNow('bp').current; } }, { k: 'VO\u2082 max', v: '38 mL/kg/min' }], records: ['Lipid Panel · Jun 2026', 'ECG · Jan 2026'] },
   lungs:   { label: 'Lungs', icon: 'lungs', obj: 'lungs', score: 71, status: 'Watch', note: 'Mild asthma, well-controlled with albuterol. Spirometry within range.',
-             metrics: [{ k: 'SpO\u2082', v: '98%' }, { k: 'Peak flow', v: '540 L/min' }, { k: 'Asthma', v: 'Controlled' }], records: ['Spirometry · Feb 2026', 'Asthma action plan'] },
+             metrics: [{ k: 'Oxygen', v: '98%' }, { k: 'Peak flow', v: '540 L/min' }, { k: 'Asthma', v: 'Controlled' }], records: ['Spirometry · Feb 2026', 'Asthma action plan'] },
   liver:   { label: 'Liver', icon: 'database', obj: 'liver', score: 84, status: 'Healthy', note: 'Liver enzymes normal. Continue limiting alcohol and processed sugar.',
              metrics: [{ k: 'ALT', v: '24 U/L' }, { k: 'AST', v: '21 U/L' }, { k: 'Fibrosis', v: 'None' }], records: ['Liver panel · Apr 2026'] },
-  stomach: { label: 'Digestive', icon: 'egg-fried', obj: 'gut', score: 79, status: 'Healthy', get note() { const g = vitalNow('glucose'); return `Fasting glucose ${g.off ? `${g.words.toLowerCase()} today` : 'in your target'}. A1c due in 9 days, keep logging meals.`; },
-             metrics: [{ k: 'Fasting glucose', get v() { return `${vitalNow('glucose').current} mg/dL`; } }, { k: 'A1c (last)', v: '6.4%' }, { k: 'BMI', get v() { return bmiNow(); } }], records: ['A1c · Feb 2026', 'Nutrition plan'] },
+  stomach: { label: 'Digestive', icon: 'egg-fried', obj: 'gut', score: 79, status: 'Healthy', get note() { const g = vitalNow('glucose'); return `Fasting glucose ${g.off ? `${g.words.toLowerCase()} today` : 'in your target'}. HbA1c due in 9 days, keep logging meals.`; },
+             metrics: [{ k: 'Fasting glucose', get v() { return `${vitalNow('glucose').current} mg/dL`; } }, { k: 'HbA1c (last)', v: '6.4%' }, { k: 'BMI', get v() { return bmiNow(); } }], records: ['A1c · Feb 2026', 'Nutrition plan'] },
   kidneys: { label: 'Kidneys', icon: 'droplet-half', obj: 'kidney', score: 90, status: 'Excellent', note: 'Kidney function excellent. eGFR and creatinine well within range.',
              metrics: [{ k: 'eGFR', v: '98' }, { k: 'Creatinine', v: '0.9 mg/dL' }, { k: 'Hydration', v: 'Good' }], records: ['Renal panel · Apr 2026'] },
-  vision:  { label: 'Vision', icon: 'eye', obj: 'eye', score: 86, status: 'Healthy', note: 'Acuity 20/20 corrected. Eye pressure normal — next screen due in 8 months.',
-             metrics: [{ k: 'Acuity', v: '20/20' }, { k: 'IOP', v: '15 mmHg' }, { k: 'Screen time', v: '6.2 h/d' }], records: ['Eye exam · Nov 2025'] },
+  vision:  { label: 'Vision', icon: 'eye', obj: 'eye', score: 86, status: 'Healthy', note: 'Acuity 20/20 corrected. Eye pressure normal. The next check was due in April.',
+             metrics: [{ k: 'Acuity', v: '20/20' }, { k: 'IOP', v: '15 mmHg' }, { k: 'Screen time', v: '6.2 h/d' }], records: ['Eye exam · Apr 2025'] },
   nervous: { label: 'Nervous', icon: 'diagram-3', obj: 'neuron', score: 82, status: 'Healthy', note: 'Reflexes and nerve conduction normal. Keep stress and sleep in check.',
              metrics: [{ k: 'Reaction', v: '241 ms' }, { k: 'Balance', v: 'Good' }, { k: 'Nerve cond.', v: 'Normal' }], records: ['Neuro screen · 2025'] },
   blood:   { label: 'Circulation', icon: 'droplet', obj: 'blood', score: 74, status: 'Watch', note: 'Hemoglobin healthy; iron on the low side. Add leafy greens and recheck in 3 months.',
@@ -438,10 +438,10 @@ const CAT_RECORDS = {
   ],
   labs: [
     ['Lipid Panel', 'Bluebird Labs · 10 Jun', 'Normal', 'green', 'lab:lipid'],
-    ['A1c (HbA1c)', 'Bluebird Labs · pending', 'Pending', 'amber'],
     ['Complete Blood Count', 'Lakeside Hospital · 2 Apr', 'Normal', 'green'],
     ['Urinalysis', 'Cedar Labs · 18 Mar', 'Normal', 'green', 'lab:urine'],
     ['Vitamin D', 'Cedar Labs · 18 Mar', 'Low', 'red', 'lab:vitd'],
+    ['HbA1c', 'Bluebird Labs · 3 Feb', '6.4 %', 'gray'],
   ],
   imaging: [
     ['Chest X-ray', 'Lakeside Hospital · Apr 2026', 'Clear', 'green'],
@@ -479,8 +479,8 @@ const CAT_RECORDS = {
   ],
   dental: [
     ['Dental cleaning', 'BrightSmile · Mar 2026', 'Done', 'green'],
-    ['Eye exam', 'VisionOne · Feb 2026', '20/20', 'blue'],
-    ['Glasses prescription', 'VisionOne · Feb 2026', 'On file', 'amber'],
+    ['Eye exam', 'VisionOne · Apr 2025', '20/20', 'blue'],
+    ['Glasses prescription', 'VisionOne · Apr 2025', 'On file', 'amber'],
   ],
   consent: [
     ['Surgery consent', 'Hilltop Surgical · Apr 2026', 'Signed', 'green'],
@@ -560,9 +560,9 @@ const INCIDENTS = [
   { id: 'inc1', sim: true, kind: 'SOS response', detailTitle: 'Simulated SOS response', icon: 'truck-front', tone: 'red', when: '18 Feb · 6:42 PM', status: 'Resolved', responder: 'EMS-04 · Lakeside Hospital', outcome: 'Transported to Lakeside ER · discharged the same evening.',
     timeline: [['6:42 PM', 'SOS held — dispatch requested'], ['6:43 PM', 'EMS-04 assigned · 3 contacts notified'], ['6:44 PM', 'ABHA Break-the-Glass granted · 24h'], ['6:51 PM', 'Ambulance arrived at your location'], ['7:24 PM', 'Admitted to Lakeside ER'], ['9:10 PM', 'Resolved — discharged']],
     shared: ['Live location', 'Medical ID', 'Emergency contacts', 'ABHA critical records'] },
-  { id: 'inc2', sim: true, kind: 'Test alert', icon: 'check2', tone: 'green', when: '6 Jun · 9:14 PM', status: 'Resolved', responder: 'Drill — services not dispatched', outcome: 'Everything checked out. All 3 contacts received and acknowledged the test.',
-    timeline: [['9:14 PM', 'Test alert started'], ['9:14 PM', 'Contacts notified — marked as drill'], ['9:16 PM', 'Aanya acknowledged'], ['9:18 PM', 'Test closed']],
-    shared: ['Live location', 'Emergency contacts'] },
+  { id: 'inc2', sim: true, kind: 'Test alert', icon: 'check2', tone: 'green', when: '6 Jun · 9:14 PM', status: 'Resolved', responder: 'Drill — services not dispatched', outcome: 'The test worked on this phone. Nobody was told.',
+    timeline: [['9:14 PM', 'Test alert started'], ['9:14 PM', 'No message or call was sent'], ['9:15 PM', 'Test closed']],
+    shared: [] },
   { id: 'inc3', sim: true, kind: 'Location share', icon: 'geo-alt', tone: 'blue', when: '12 May · 8:05 AM', status: 'Ended', responder: 'Shared with Aanya Patel', outcome: 'Live location shared for 32 minutes during a commute.',
     timeline: [['8:05 AM', 'Live location shared with Aanya'], ['8:37 AM', 'Sharing ended by you']],
     shared: ['Live location'] },
@@ -587,7 +587,7 @@ const FAQS = [
     ['Can I cancel an SOS?', 'You can cancel the app’s request attempt and the app records the outcome. Cancelling here does not end a 112 call or guarantee that a service which already acknowledged the request will stop. Contact that service directly.'],
   ] },
   { group: 'Records & ABHA', icon: 'file-medical', tone: 'blue', qs: [
-    ['Where do my records live?', 'Hospital and lab records stay with the place that made them and come to you over ABDM, with your consent. What you add yourself is kept in EaseMyDisease.'],
+    ['Where do my records live?', 'Hospital and lab records stay with the place that made them and come to you over ABDM, with your consent. What you add yourself stays on this phone, unless you turn on the locked backup.'],
     ['How do I add an old paper report?', 'Open Records, tap the plus and take a photo. We read the values, you check them, and then they are filed.'],
     ['Who can see my records?', 'Nobody without your consent. Open You, then Privacy, then Who saw your records to see every view. To stop someone, open ABHA, then Consent.'],
   ] },
@@ -604,7 +604,10 @@ const FAQS = [
 
 // ── Record access log (who saw what) ──────────────────────────────────────
 // `consent` ties a view to the consent that allowed it: the consent's own page shows the same views, never others
+const AI_NAME = 'Your AI assistant';
 const ACCESS_LOG = [
+  { who: AI_NAME, org: 'Reads only', what: 'Viewed medicines', when: 'Today · 9:12 AM', via: 'Your yes, until 18 June', tone: 'purple', initials: 'AI' },
+  { who: AI_NAME, org: 'Reads only', what: 'Viewed lipid panel', when: 'Today · 9:11 AM', via: 'Your yes, until 18 June', tone: 'purple', initials: 'AI' },
   { who: 'Lakeside Hospital', org: 'Cardiology dept.', what: 'Viewed clinic visit', hi: 'OP परामर्श देखा', consent: 'c2', when: 'Yesterday · 5:40 PM', via: 'ABHA consent', tone: 'blue', initials: 'LH' },
   { who: 'Dr. Amita Rao', org: 'Lakeside Hospital · Cardiology', what: 'Viewed lipid panel', hi: 'लिपिड पैनल देखा', consent: 'c3', when: 'Yesterday · 4:12 PM', via: 'ABHA consent', tone: 'blue', initials: 'AR' },
   { who: 'Dr. Rina Desai', org: 'Maple Clinic', what: 'Viewed vitamin D test', hi: 'विटामिन D जाँच देखी', consent: 'c1', when: '7 Jun · 10:22 AM', via: 'ABHA consent', tone: 'purple', initials: 'RD' },
@@ -645,7 +648,7 @@ function docsForSpec(label) {
     if (out.some(d => d.name === name)) continue;
     const initials = name.replace('Dr. ', '').split(' ').map(w => w[0]).join('');
     out.push({
-      id: 'gen-' + h + '-' + i, initials, tone: GEN_TONES[(h + i) % 6], name, spec: SPEC_ROLE[label] || label, specKey: label,
+      id: 'gen-' + h + '-' + i, initials, tone: GEN_TONES[(h + i) % 6], name, gender: n % 2 ? 'M' : 'F', spec: SPEC_ROLE[label] || label, specKey: label,
       exp: (6 + (h + i * 3) % 14) + ' yr', rating: (4.5 + ((h + i) % 5) / 10).toFixed(1), reviews: String(120 + (h * 7 + i * 53) % 900),
       distance: (1 + (h + i * 2) % 8) + '.' + ((h + i) % 9) + ' km', price: '₹' + (350 + ((h + i) % 6) * 50),
       online: (h + i) % 3 !== 0, hospital: GEN_HOSPS[(h + i) % 6], langs: 'EN · HI',
@@ -812,4 +815,5 @@ function wordParts(words = '') {
 }
 // "Tue, 16 Jun" as a calendar leaf: { d: '16', m: 'Jun' }
 const leafOf = (text) => { const m = String(text || '').match(new RegExp(`(\\d{1,2}) ${MONTH_WORDS}`, 'i')); return m && { d: m[1], m: m[2].slice(0, 3) }; };
+window.AI_NAME = AI_NAME;
 window.DB = { SAVED: new Set(), faceOf, DAY_PARTS, dayPart, bmiNow, VITAL_OBJ, dayParts, wordParts, leafOf, ALLERGY_GROUPS, DAY_DOSES, DOSES, logDose, now, MONTH_WORDS, monthAt, readDay, dayText, USER, saveUser, CONTACTS, DOCTORS, SPECIALTIES, APPTS, RX, MED_TYPES, DOSAGE_FORMS, medObj, supplyUnit, RX_ADMIN, rxAdmin, GENERIC_EQUIV, genericEquiv, GENERIC_ADMIN, REC_CATS, REC_GROUPS, CAT_RECORDS, LABS, labSummary, clinicalState, ORGANS, NOTIFS, ABHA, HI_TYPES, VITALS, vitalNow, vitalSpan, logVital, INCIDENTS, CLAIMS, FAQS, ACCESS_LOG, ACTIVITY, ORGAN_SPEC, docsForSpec, PHARMACIES, MED_PRICES, GENERICS, ORDERS, docCred, NMC_LINE, NMC_LINE_HI };

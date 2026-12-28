@@ -137,15 +137,18 @@ function ScreenAnatomy({ nav }) {
 // A value of a part: a number in its ring, with the target where we know one. A long word goes under the part's own object
 const OR_VITALS = { 'Resting HR': 'hr', 'Resting heart rate': 'hr', 'Blood pressure': 'bp', BP: 'bp', 'Fasting glucose': 'glucose' };
 function orValue({ k, v }, o) {
+  if (/^vit(amin)? d$/i.test(k)) { const d = window.DB.LABS.find(l => l.id === 'vitd').values[0]; return { ...labGauge(d.val, d.scale), n: d.val, u: d.unit, label: 'Vitamin D', s: d.flag, tone: 'watch', aria: `Vitamin D ${d.val} ${d.unit}, ${d.flag.toLowerCase()}` }; }
   const [, n, u] = /^(\S*\d\S*)(?: (.+))?$/.exec(v) || [], base = { label: k, aria: `${k}, ${v}` }, b = OR_VITALS[k] && window.DB.vitalNow(OR_VITALS[k]);
   if (!n && v.length > 6) return { ...base, obj: o.obj, s: v };
-  return { ...base, n: n || v, ...(u && u.length > 7 ? { s: u } : { u: b ? b.unit : u }), ...(b && { value: b.n, min: b.scale[0], max: b.scale[1], lo: b.lo, hi: b.hi, tone: b.off ? 'watch' : 'done' }) };
+  return { ...base, n: n || v, ...(u && u.length > 7 ? { s: u } : { u: b ? b.unit : u }), ...(/%$/.test(v) && { value: parseFloat(v), max: 100 }), ...(b && { value: b.n, min: b.scale[0], max: b.scale[1], lo: b.lo, hi: b.hi, tone: b.off ? 'watch' : 'done' }) };
 }
 
 function ScreenOrgan({ nav, params }) {
   const { ORGANS, ORGAN_SPEC } = window.DB, key = ORGANS[params.key] ? params.key : 'heart', o = ORGANS[key], watch = orWatch(o);
   const note = orPlain(o.note).split(/(?<=\.) /), tell = note.find(s => /\b(low|high|elevated|mild|above|due)\b/i.test(s)) || note[0], rest = note.filter(s => s !== tell);   // the sentence that names what to look at stays in sight
   const [menu, setMenu] = useState(false), [track, setTrack] = useState(false);
+  // a number we have no range for stands as a plain number: an empty ring would read as zero
+  const plainOnes = o.metrics.filter(m => { const x = orValue(m, o); return x.n && x.value == null; }), drawn = o.metrics.filter(m => !plainOnes.includes(m)).map(m => orValue(m, o));
   const openRecord = (r) => {
     if (r.toLowerCase().includes('lipid')) return nav.push('labDetail', { id: 'lipid' });
     const [title, date] = r.split(' · ');
@@ -166,7 +169,8 @@ function ScreenOrgan({ nav, params }) {
         </Dial>
         <p className="center gap-t">{watch && <span className="warn strong">{orState(o)}<br /></span>}<span className="muted">{tell}</span></p>
         <div className="gap-l" />
-        <Rings items={o.metrics.map(m => orValue(m, o))} />
+        {drawn.length > 0 && <Rings items={drawn} />}
+        {plainOnes.length > 0 && <>{drawn.length > 0 && <div className="gap" />}<Facts items={plainOnes.map(m => [m.v, m.k])} /></>}
         <SectionLabel action="All tests" onAction={() => nav.push('catDetail', { id: 'labs', title: 'Lab results' })}>Records</SectionLabel>
         <Slab>{o.records.map(r => { const [title, date] = r.split(' · '); return <MRow key={r} lead={<RecLeaf words={date} />} title={title} ariaLabel={`${title}, ${date || 'on file'}`} chev onClick={() => openRecord(r)} />; })}</Slab>
         {rest.length > 0 && <MDisclosure>{rest.join(' ')}</MDisclosure>}

@@ -221,7 +221,7 @@ function ScreenEmergencyAuth({ nav }) {
           <Way at={1} ride="records" from={{ name: c.patient, t: c.patient }} to={{ name: place, t: place }} label={`${c.patient}’s records go to ${place}, not to you`} />
           <div className="gap" />
           <h2 className="say center">The hospital sees them, not you</h2>
-          <p className="muted center">You approved it as {c.first}’s nominee</p>
+          <p className="muted center">{c.scope}</p>
         </> : <Moment obj="lock" title="Emergency consent has ended"><p>Ended {saStamp(ends)}</p><p>Only the hospital had access. {c.first}’s records were never open to you.</p></Moment>}
         <div className="gap-l" />
         <Signs items={[{ obj: 'shield', t: 'Verified hospital' }, { obj: 'ambulance', t: c.purpose }, { obj: 'seen', t: `Opened ${c.audit.split(',')[0]}` }]} />

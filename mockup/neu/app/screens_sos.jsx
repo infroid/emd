@@ -181,13 +181,13 @@ function ScreenSosRequest({ nav }) {
   const now = SOS_PHASE[phase], failed = phase === 'failed' || phase === 'offline', crew = ack && ack.responder, people = `${CONTACTS.length} ${CONTACTS.length === 1 ? 'contact' : 'contacts'}`;
   const located = ack ? ack.accepted.includes(SOS_DATA[0]) : loc.granted;
   const where = (s) => (located ? s : ack ? `${s} They do not have your location, so call\u00a0112 and say where you are.` : s.replace(/(call.112)\.$/i, '$1 and say where you are.'));   // nothing else tells them
-  const text = where(crew ? 'Their estimate, not live. Nobody is confirmed to have left.' : phase === 'offline' && online && sim !== 'offline' ? 'You are back online. Try again now or call\u00a0112.' : now.text);
+  const text = where(phase === 'offline' && online && sim !== 'offline' ? 'You are back online. Try again now or call\u00a0112.' : now.text);
   return (
     <>
       <MHeader leading={<MBack icon="x-lg" onClick={() => setLeaving(true)} ariaLabel="Cancel request" />} title="Your SOS" />
       <div className="scroll">
         <div className="moment">
-          <Dial size={176} parts={now.ring} label={phase === 'unack' ? 'Sent, waiting for an answer' : crew ? `They say ${crew.etaMin} minutes` : now.title}>
+          <Dial size={ack ? 128 : 176} parts={now.ring} label={phase === 'unack' ? 'Sent, waiting for an answer' : crew ? `They say ${crew.etaMin} minutes` : now.title}>
             {phase === 'unack' ? <><span className="t num">{Math.floor(waited / 60)}:{String(waited % 60).padStart(2, '0')}</span><span className="s">waiting</span></>
               : crew ? <><span className="n num">{crew.etaMin}</span><span className="s">min, they say</span></> : <span className="n"><I name={now.icon} /></span>}
           </Dial>
@@ -199,15 +199,15 @@ function ScreenSosRequest({ nav }) {
           { icon: 'chat-dots', label: 'Send SMS', onClick: () => nav.toast('This demo sends no SMS', 'chat-dots') },
           { icon: 'geo-alt', label: 'Location', aria: 'Share location', onClick: () => shareLocation(nav, loc) },
           { icon: 'people', label: 'Contacts', aria: 'Call your contacts', onClick: () => nav.push('contacts') },
-        ]} /><div className="gap-l" /></> : <><div className="gap" /><Rings cols={crew ? 3 : 2} size={80} items={[
-          { obj: 'headset', value: now.at, tone: crew ? 'done' : 'watch', label: ack ? ack.provider : SERVICE.t, s: !crew && now.told },
+        ]} /><div className="gap-l" /></> : <><div className={crew ? undefined : ack ? "gap-s" : "gap"} /><Rings cols={crew ? 3 : 2} size={ack ? 56 : 80} items={[
+          { obj: 'headset', value: now.at, tone: crew ? 'done' : 'watch', label: ack ? 'Control room' : SERVICE.t, s: crew ? 'Simulated' : now.told },
           crew && { obj: 'ambulance', value: 100, label: crew.unit, s: crew.vehicle },
           { obj: 'people', value: 0, tone: 'watch', label: people, s: 'Not confirmed', aria: `Your ${people}, not confirmed`, onClick: () => nav.push('contacts') },
         ]} /><div className="gap" /></>}
         <MDisclosure label="Details">
           <KV rows={[
             ['Attempt', `${attempt}, ${fmtClock(sentAt)}`],
-            ack && ['Answered', fmtClock(ack.at)], ack && ['Case', ack.caseId],
+            ack && ['Service', ack.provider], ack && ['Answered', fmtClock(ack.at)], ack && ['Case', ack.caseId],
             crew && ['Crew', `${crew.unit}, ${crew.level}, confirmed ${fmtClock(crew.verifiedAt)}`],
             ['Connection', cut ? (began ? 'Dropped while sending' : 'Offline') : online ? 'Online' : 'Offline now, sent while online'],
             ['Location', loc.words],
@@ -250,14 +250,14 @@ function ScreenContacts({ nav }) {
         {first && <>
           <Dial size={180} value={100} onClick={edit(first)} label={`${first.name}, ${first.rel}, called first. Change or remove`}><Avatar large name={first.name}>{first.initials}</Avatar></Dial>
           <h2 className="say center gap-t">{first.name}</h2>
-          <p className="muted center">{first.rel}, called first</p>
+          <p className="muted center">{first.rel}, called first<br />{first.phone}</p>
           <div className="gap" />
           <MButton variant="secondary" block icon="telephone" {...call(first)}>Call {first.name.split(' ')[0]}</MButton>
           {rest.length > 0 && <SectionLabel>Then</SectionLabel>}
         </>}
         {rest.length > 0 && <Slab>{rest.map(c => (
           <div className="pair" key={c.name + c.phone}>
-            <MRow lead={<Avatar name={c.name}>{c.initials}</Avatar>} title={c.name} sub={c.rel} onClick={edit(c)} />
+            <MRow lead={<Avatar name={c.name}>{c.initials}</Avatar>} title={c.name} sub={<>{c.rel}<br />{c.phone}</>} onClick={edit(c)} />
             <MIconBtn icon="telephone" {...call(c)} />
           </div>
         ))}</Slab>}
@@ -300,8 +300,8 @@ function ScreenMedical({ nav }) {
         <div className="gap-l" />
         <Keys big items={[
           { obj: 'sos', label: 'Shown in an SOS', s: shown, tone: hidden.length ? 'warn' : '', onClick: () => setSheet(true) },
-          { obj: 'abha', label: A.linked ? 'ABHA card' : 'Link ABHA', s: A.linked ? A.identity.number : 'As your medical ID', onClick: () => nav.push(A.linked ? 'abhaCard' : 'abhaHub') },
-          { obj: 'key', label: 'Emergency access', s: 'For doctors', aria: 'Emergency access, for doctors when you cannot answer', onClick: () => nav.push('abhaEmergency') },
+          { obj: 'abha', label: A.linked ? 'ABHA card' : 'Link ABHA', s: A.linked ? abhaLast4(A.identity.number) : 'As your medical ID', onClick: () => nav.push(A.linked ? 'abhaCard' : 'abhaHub') },
+          { obj: 'lock', label: 'Emergency access', s: 'For doctors', aria: 'Emergency access, for doctors when you cannot answer', onClick: () => nav.push('abhaEmergency') },
         ]} />
       </div>
       {sheet && (

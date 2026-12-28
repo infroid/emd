@@ -87,11 +87,11 @@ function ScreenFamily({ nav }) {
         <Rings cols={1} size={148} items={[{ name: s.name, label: s.name, s: `View only, until ${saDay(s.endsAt)}`, value: s.endsAt - now, max: s.endsAt - s.from, onClick: () => nav.push('familyMember') }]} />
         <SectionLabel>You are nominee for</SectionLabel>
         <Rings cols={2} size={112} items={[
-          { name: c.patient, label: c.patient, s: left ? `${left} left` : 'Consent ended', tone: left ? 'late' : 'done', value: left ? ends - now : undefined, max: ends - c.activated, aria: `${c.patient}, emergency consent, ${left ? `${left} left` : 'consent ended'}`, onClick: () => nav.push('emergencyAuth') },
+          { name: c.patient, label: c.patient, s: left ? `Consent, ${left} left` : 'Consent ended', tone: left ? 'late' : 'done', value: left ? ends - now : undefined, max: ends - c.activated, aria: `${c.patient}, emergency consent, ${left ? `${left} left` : 'consent ended'}`, onClick: () => nav.push('emergencyAuth') },
           { name: nom.name, label: nom.name, s: nom.status, onClick: () => setInfo(true) },
         ]} />
         <div className="gap" />
-        <p className="small muted center">As nominee, you can let a verified hospital read their records in an emergency. You never see them.</p>
+        <p className="small muted center">As nominee, you let a verified hospital read their records in an emergency. You never see them.</p>
       </div>
       {info && (
         <BottomSheet title={`${nom.first} named you as nominee`} sub={nom.status} onClose={() => setInfo(false)} foot={<MButton variant="secondary" block onClick={() => setInfo(false)}>Close</MButton>}>
@@ -174,7 +174,7 @@ function ScreenLanguage({ nav }) {
         <Moment small obj="translate" title={<>English {tr('or\u00a0', 'या\u00a0')} <span lang="hi">हिन्दी</span></>} />
         <div className="gap-l" />
         <Slab choice={tr('App language', 'ऐप की भाषा')}>{APP_LANGS.map(([k, own, letter, en]) => <MRow key={k} lead={<Avatar><span lang={k}>{letter}</span></Avatar>} title={<span lang={k}>{own}</span>} picked={A.lang === k} ariaLabel={en && `${own}, ${en}`} onClick={() => pick(k, own)} />)}</Slab>
-        <p className="small muted center gap-t">{tr('For consents and notices. The rest stays in English for now.', 'सहमति और सूचनाओं के लिए। बाकी अभी अंग्रेज़ी में है।')}</p>
+        <p className="small muted center gap-t">{tr('For ABHA, consents, notices and your visit pages. The rest is in English for now.', 'ABHA, सहमति, सूचनाओं और विज़िट के पेजों के लिए। बाकी अभी अंग्रेज़ी में है।')}</p>
       </div>
     </>
   );
@@ -191,26 +191,27 @@ function ScreenPrivacy({ nav }) {
   const flip = (key, v) => setS(window.DB.PRIVACY = { ...s, [key]: v });
   const close = () => setSheet(null), offline = (words) => window.NetSim.offline && (nav.toast(`You are offline. ${words}`, 'cloud-slash'), true);
   const ring = (c) => { const left = accessDays(c.expires), gone = Math.max(0, (now() - (readDay(c.grantedOn) || now())) / 864e5), time = c.expires.replace(/^in /, ''), short = c.grantedTo.replace(/^(Dr\.) \S+ /, '$1 ').replace(/ Hospital$/, ''); return { name: c.grantedTo, label: short, s: `${time} left`, value: left, max: left + gone, aria: `${short} can see some of your records, ${time} left`, onClick: () => nav.push('abhaConsentDetail', { id: c.id }) }; };
+  const seers = [...A.consents.map(ring), A.ai && { icon: 'stars', label: 'AI assistant', s: '6 days left', value: 6, max: 7, aria: `${window.AI_NAME} can read medicines and tests, 6 days left`, onClick: () => nav.push('aiAccess') }].filter(Boolean);
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Privacy" />
       <div className="scroll">
-        {A.consents.length ? <>
-          <SectionLabel action="All" onAction={() => nav.push('abhaConsent', { tab: 'active' })}>Can see your records</SectionLabel>
-          <Rings items={A.consents.slice(0, 3).map(ring)} />
+        {seers.length ? <>
+          <SectionLabel action="Manage" onAction={() => nav.push('abhaConsent', { tab: 'active' })}>Can see your records</SectionLabel>
+          <Rings items={seers} />
         </> : <Moment small obj="shield" title="No one can see your records" />}
         <SectionLabel>Your data</SectionLabel>
         <Keys items={[
-          { obj: 'seen', label: 'Who saw your records', onClick: () => nav.push('accessLog') },
+          { obj: 'seen', label: 'Who looked', aria: 'Who saw your records', onClick: () => nav.push('accessLog') },
           { obj: 'scales', label: 'Your rights', aria: 'Your rights: see, correct, erase, complain', onClick: () => nav.push('dataRights') },
           { obj: 'pdf', label: 'Export', aria: 'Export all data, as FHIR and PDF', onClick: () => offline('Nothing was exported') || nav.toast('Preparing it. We will tell you when it is ready', 'download') },
           { obj: 'key', label: 'Stop all sharing', onClick: () => setSheet('revoke') },
         ]} />
         <SectionLabel>Settings</SectionLabel>
         <Slab>
-          <MRow icon="stars" title="AI assistants" value="1 on" onClick={() => nav.push('aiAccess')} />
+          <MRow icon="stars" title="AI assistants" value={A.ai ? '1 on' : 'None'} onClick={() => nav.push('aiAccess')} />
           {PRIVACY_SWITCHES.map(([key, icon, label]) => <MRow key={key} icon={icon} title={label} end={<MSwitch label={label} describedBy={`pv-${key}`} on={s[key]} onChange={v => (key === 'anon' && v ? setSheet(key) : flip(key, v))} />} />)}
-          <MDisclosure><div className="stack s">{PRIVACY_SWITCHES.map(([key, , label, words]) => <p key={key}><span className="strong">{label}. </span><span id={`pv-${key}`}>{words}</span></p>)}<p>Scan, sync, share and export run on our servers, for that task only.</p></div></MDisclosure>
+          <MDisclosure><div className="stack s">{PRIVACY_SWITCHES.map(([key, , label, words]) => <p key={key}><span className="strong">{label}. </span><span id={`pv-${key}`}>{words}</span></p>)}<p>This phone reads your reports. Sharing, export and a backup use our servers, for that task only.</p></div></MDisclosure>
         </Slab>
         <div className="gap-l" />
         <MButton variant="quiet" block onClick={() => setSheet('signout')}>Sign out other devices</MButton>
@@ -219,8 +220,8 @@ function ScreenPrivacy({ nav }) {
       </div>
       {sheet === 'revoke' && (
         <ConfirmSheet title="Stop all sharing?" confirmLabel="Stop all" onClose={close}
-          onConfirm={() => { close(); if (offline('Nothing was stopped')) return; A.consents.forEach((c) => A.revoke(c.id)); nav.toast('All shares and consents ended', 'slash-circle', { label: 'Receipt', go: ['abhaConsent', { tab: 'history' }] }); }}>
-          <Signs items={[{ obj: 'key', t: 'Every share and consent ends now' }, { obj: 'seen', t: 'What was seen or saved stays', tone: 'warn' }, { obj: 'calendar', t: 'Next visits may ask again' }]} />
+          onConfirm={() => { close(); if (offline('Nothing was stopped')) return; A.consents.forEach((c) => A.revoke(c.id)); A.stopAi(); nav.toast('All shares and consents ended', 'slash-circle', { label: 'Receipt', go: ['abhaConsent', { tab: 'history' }] }); }}>
+          <Signs items={[{ obj: 'key', t: 'Every share, consent and AI access ends now' }, { obj: 'seen', t: 'What was seen or saved stays', tone: 'warn' }, { obj: 'calendar', t: 'Next visits may ask again' }]} />
         </ConfirmSheet>
       )}
       {sheet === 'signout' && <ConfirmSheet title="Sign out other devices?" sub="This phone stays signed in." confirmLabel="Sign out" onClose={close} onConfirm={() => { close(); if (!offline('No device was signed out')) nav.toast('Signed out of all other devices'); }} />}

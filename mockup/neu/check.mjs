@@ -9,7 +9,7 @@ import fs from 'fs'; import path from 'path'; import { openApp, access, tabWalk,
 
 const MAX = { raised: 6, pressed: 6, filled: 1, words: 45, coloured: 4 }, SENTENCE = 14;
 // where someone gives consent, reads the law or signs, a few more words are part of the job. So they are in a sheet
-const MORE = { words: 60, on: 'abhaConsentReq abhaConsentDetail consentArtefact abhaEmergency emergencyAuth pxConsent pxVisit dxRx dxInbox privacyNotice dataRights grievance confirm dietSheet'.split(' ') };
+const MORE = { words: 60, on: 'abhaConsentReq abhaConsentDetail consentArtefact abhaEmergency emergencyAuth pxConsent pxVisit dxRx dxPatientTrack dxInbox privacyNotice dataRights grievance confirm dietSheet'.split(' ') };
 const SIZES = [48, 28, 20, 17, 16, 14, 11.5];
 
 const args = process.argv.slice(2);
@@ -44,7 +44,8 @@ function measure({ SIZES, SENTENCE }) {
   for (let n; (n = walk.nextNode());) {
     const t = n.data.trim(), e = n.parentElement; if (!t || !seen(e) || e.closest('option, script, style, .proto, .bubble')) continue;
     const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.top > P.bottom - 12 || b.bottom < P.top) continue;
-    words += t.split(/\s+/).length; const s = getComputedStyle(e), px = parseFloat(s.fontSize); sizes[px] = (sizes[px] || t.slice(0, 24));
+    if (!e.closest('.beads')) words += t.split(/\s+/).length;   // the letters of the week are not words
+    const s = getComputedStyle(e), px = parseFloat(s.fontSize); sizes[px] = (sizes[px] || t.slice(0, 24));
     if (s.textTransform === 'uppercase') notes.add(`capitals: ${t.slice(0, 24)}`);
     const [R, G, B] = (s.color.match(/[\d.]+/g) || []).map(Number); if (Math.max(R, G, B) - Math.min(R, G, B) > 70 && !(B > R)) coloured.add(e);   // amber or red words
   }

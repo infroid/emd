@@ -13,7 +13,7 @@ const NOTICE_ROWS = [
   ['file-earmark-medical', 'Health records', 'स्वास्थ्य रिकॉर्ड', 'Store them and show only who you choose', 'सुरक्षित रखने और केवल आपके चुने लोगों को दिखाने के लिए',
     'Reports, prescriptions, vitals, allergies and conditions you add or link', 'रिपोर्ट, पर्चे, वाइटल, एलर्जी और बीमारियाँ, जो आप जोड़ें', 'records', 'Health', 'स्वास्थ्य'],
   ['link-45deg', 'ABHA details', 'ABHA विवरण', 'Fetch records over ABDM, with consent', 'सहमति से ABDM पर रिकॉर्ड लाने के लिए',
-    'ABHA number and address, linked hospitals and labs, consent records', 'ABHA नंबर और पता, जुड़े अस्पताल और लैब, सहमति रिकॉर्ड', 'idcard', 'ABHA', 'ABHA'],
+    'ABHA number and address, linked hospitals and labs, consent records', 'ABHA नंबर और पता, जुड़े अस्पताल और लैब, सहमति रिकॉर्ड', 'abha', 'ABHA', 'ABHA'],
   ['camera-video', 'Consultations', 'परामर्श', 'Run online visits. Recording needs a separate consent', 'ऑनलाइन परामर्श के लिए। रिकॉर्डिंग अलग सहमति से',
     'Bookings, chat, consultation notes, e-prescriptions', 'बुकिंग, चैट, परामर्श नोट, ई-पर्चे', 'video', 'Visits', 'परामर्श'],
   ['bag-check', 'Medicine orders', 'दवा ऑर्डर', 'Shared with the pharmacy you pick', 'आपकी चुनी फ़ार्मेसी के साथ साझा',
@@ -38,12 +38,6 @@ function NoticeFold({ pic, title, say, children }) {
     </div>
   );
 }
-// What we collect: name and purpose show, a tap lists the exact items
-function NoticeTable({ tr, rows }) {
-  const T = tr || ((a) => a);
-  return <Slab>{(rows || NOTICE_ROWS).map(([, en, hi, why, whyHi, items, itemsHi, pic]) => <NoticeFold key={en} pic={pic} title={T(en, hi)} say={T(why, whyHi)}><p className="small">{T(items, itemsHi)}</p></NoticeFold>)}</Slab>;
-}
-
 // ── Privacy notice and terms ──────────────────────────────────────────
 // The three answers of the notice. what: eight kinds of data, the chosen one explained above them, so the keys stay where the finger is
 const NOTICE_WHO = [
@@ -248,7 +242,7 @@ function ScreenGrievance({ nav }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Make a complaint" />
       <div className="scroll">
-        <Way at={.5} ride="letter" from={{ name: 'You', t: 'You' }} to={{ pic: 'user', t: 'Grievance Officer', s: 'To be added' }} label="You write to our Grievance Officer in India. Name, email, phone and address are to be added" />
+        <Way at={.5} ride="letter" from={{ name: 'You', t: 'You' }} to={{ pic: 'headset', t: 'Grievance Officer', s: 'To be added' }} label="You write to our Grievance Officer in India. Name, email, phone and address are to be added" />
         <div className="gap" />
         <h2 className="say center">Write to us first</h2>
         <p className="muted center">It never affects your care.</p>
@@ -266,4 +260,4 @@ function ScreenGrievance({ nav }) {
   );
 }
 
-Object.assign(window, { NOTICE_ROWS, NoticeTable, ScreenPrivacyNotice, ScreenDataRights, ScreenGrievance, DeleteAccountSheet, ConfirmSheet });
+Object.assign(window, { NOTICE_ROWS, ScreenPrivacyNotice, ScreenDataRights, ScreenGrievance, DeleteAccountSheet, ConfirmSheet });

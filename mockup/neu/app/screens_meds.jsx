@@ -11,19 +11,18 @@ const leftShort = (r) => (r.left === 0 ? 'None left' : `${amountShort(r, r.left)
 
 function ScreenRx({ nav }) {
   const { RX, CAT_RECORDS } = window.DB, papers = CAT_RECORDS.rx.length, [past, setPast] = useState(false);
-  const active = RX.filter(r => r.active), done = RX.filter(r => !r.active);
-  const low = active.filter(supplyLow).sort((a, b) => a.left - b.left), shelf = [...low, ...active.filter(r => !supplyLow(r))];
-  const weeks = active.map(twoWeeks).filter(Boolean), all = weeks.reduce((n, w) => n + w.perDay, 0);
-  const week = Array.from({ length: 7 }, (_, i) => weeks.reduce((n, w) => n + w.days[7 + i] * w.perDay, 0) / all), share = (v) => `${Math.round(v * 100)}%`;
+  const { onWay } = window, active = RX.filter(r => r.active), done = RX.filter(r => !r.active);
+  const low = active.filter(r => supplyLow(r) && !onWay(r.id)).sort((a, b) => a.left - b.left), shelf = [...low, ...active.filter(r => !low.includes(r))];
+  const week = dosesTaken().slice(7), share = (v) => `${Math.round(v * 100)}%`;
   const open = (r) => () => nav.push('rxDetail', { id: r.id });
-  const ring = (r) => ({ obj: medPic(r), label: r.name, s: supplyLow(r) ? leftShort(r) : r.dose.replace(/ (gel|patch)$/, ''), value: r.left, max: r.qty, tone: supplyLow(r) ? 'watch' : 'done', onClick: open(r), aria: `${r.name} ${r.dose}, ${r.freq.toLowerCase()}, ${supplyLow(r) ? `running low, ${leftShort(r)}` : supplyWords(r)}` });
+  const ring = (r) => ({ obj: medPic(r), label: r.name, s: <><span className="muted">{r.dose.replace(/ (gel|patch)$/, '')}</span>{supplyLow(r) && <><br />{onWay(r.id) ? 'On its way' : leftShort(r)}</>}</>, value: r.left, max: r.qty, tone: low.includes(r) ? 'watch' : 'done', onClick: open(r), aria: `${r.name} ${r.dose}, ${r.freq.toLowerCase()}, ${supplyLow(r) ? `running low, ${leftShort(r)}${onWay(r.id) ? ', more on its way' : ''}` : supplyWords(r)}` });
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Medicines" trailing={<MIconBtn icon="plus-lg" ariaLabel="Add a medicine" onClick={() => nav.push('rxNew')} />} />
       <div className="scroll">
         <SectionLabel action="Past" onAction={() => setPast(true)}>Now</SectionLabel>
         <Rings items={shelf.map(ring)} />
-        {all > 0 && <>
+        {week.length > 0 && <>
           <SectionLabel>7 days, {share(week.reduce((a, b) => a + b, 0) / 7)} taken</SectionLabel>
           <Beads values={week} labels={WEEK_OF} label={`Doses taken each day: ${week.map((v, i) => `${doseDay(7 + i)} ${share(v)}`).join(', ')}`} />
         </>}
@@ -35,6 +34,14 @@ function ScreenRx({ nav }) {
       </BottomSheet>}
     </>
   );
+}
+
+// The reminders of a medicine. They start at its own doses of the day, switched on. Every page reads and changes this one list
+const remindOn = (x) => x.on && x.days.some(Boolean);   // without a day it is off
+function remindersOf(r) {
+  if (r.reminders) return r.reminders;
+  const { DAY_DOSES, dayPart } = window.DB, two = (n) => String(n).padStart(2, '0'), doses = r.active ? DAY_DOSES.filter(d => d.med === r.id) : [];
+  return (r.reminders = REMINDERS.map(([label, time], i) => { const d = doses.find(x => dayPart(x.at) === i); return { id: label, label, time: d ? `${two(Math.floor(d.at / 60))}:${two(d.at % 60)}` : time, on: !!d, days: EVERY_DAY }; }));
 }
 
 const DOW = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -92,6 +99,11 @@ function ReminderSheet({ list, setList, onClose, onAll }) {
 // The last 14 full days of a medicine with fixed times: how much of each day was taken, oldest first.
 // The sample data only has a share, so the missed doses are spread over the days the same way every time, on other days for each medicine
 const MISSED_ON = [9, 4, 12, 1, 7, 10, 2], WEEK_OF = ['F', 'S', 'S', 'M', 'T', 'W', 'T'];
+// The same 14 days for all medicines together: how much of each day was taken
+function dosesTaken() {
+  const weeks = window.DB.RX.filter(r => r.active).map(twoWeeks).filter(Boolean), all = weeks.reduce((n, w) => n + w.perDay, 0);
+  return all ? Array.from({ length: 14 }, (_, i) => weeks.reduce((n, w) => n + w.days[i] * w.perDay, 0) / all) : [];
+}
 const doseDay = (i) => new Date(2026, 4, 29 + i).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }).replace(',', '');   // 29 May is the first of the 14 days
 function twoWeeks(r) {
   const perDay = r.active && ({ 'Twice daily': 2, 'Three times daily': 3 }[r.freq] || (/^(once|daily)/i.test(r.freq) && 1));
@@ -105,10 +117,9 @@ function ScreenRxDetail({ nav, params }) {
   const { RX, GENERICS, MED_PRICES, supplyUnit, dayParts, rxAdmin } = window.DB, [r] = useState(() => RX.find(x => x.id === params.id) || RX[0]);
   const unit = supplyUnit(r.type), pic = medPic(r), total = r.qty || Math.max(r.left, 30), gen = r.active && (GENERICS || {})[r.id];
   const [supply, setSupply] = useState(r.left), [refillAt, setRefillAt] = useState(r.refillAt ?? Math.max(1, Math.round(total * .2)));
-  const [rem, setRem] = useState(() => r.reminders || REMINDERS.map(([label, time]) => ({ id: label, label, time, on: false, days: EVERY_DAY })));
-  r.reminders = rem.map(x => ({ ...x, on: x.on && x.days.some(Boolean) }));   // without a day it is off, also when the phone's Back closes the page
+  const [, again] = useState(0), rem = remindersOf(r), setRem = (f) => { r.reminders = f(remindersOf(r)); again(n => n + 1); };
   const [menu, setMenu] = useState(false), [sheet, setSheet] = useState(null), [draft, setDraft] = useState(supply);
-  const low = supply <= refillAt, on = rem.filter(x => x.on);
+  const low = supply <= refillAt, on = rem.filter(remindOn);
   const setLeft = (n) => { r.left = n; setSupply(n); };
   const logDose = ({ actual }) => { const n = window.DB.logDose(r, { at: actual }); setSupply(n); nav.toast(n ? `Dose saved, ${amountOf(r, n)} left` : supply ? 'Dose saved. That was the last one' : 'Dose saved. Now correct your count'); };
   const edit = (which, value) => { setDraft(value); setSheet(which); };
@@ -120,8 +131,8 @@ function ScreenRxDetail({ nav, params }) {
       : { icon: 'arrow-counterclockwise', label: 'Take it again', onClick: () => { r.active = true; leave(`${r.name} is back in your list`); } },
     { icon: 'trash3', label: 'Delete', tone: 'danger', onClick: () => setSheet('delete') },
   ];
-  const close = () => setSheet(null), two = twoWeeks(r), parts = r.active && dayParts(r), { amount, amountUnit } = rxAdmin(r.id), known = amount != null && amountUnit;
-  const dose = known ? `${amount} ${amountUnit}` : 'Amount not recorded', times = on.map(x => fmtTime(x.time).replace(':00', ''));
+  const close = () => setSheet(null), two = twoWeeks(r), parts = r.active && dayParts(r), { amount, amountUnit, route } = rxAdmin(r.id), eyes = /both eyes/.test(route), known = amount != null && amountUnit;
+  const dose = known ? `${amount} ${amountUnit}${eyes ? ' in each eye' : ''}` : 'Amount not recorded', times = on.map(x => fmtTime(x.time).replace(':00', ''));
   return (
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={r.name} sub={r.dose} trailing={<MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setMenu(true)} />} />
@@ -134,7 +145,7 @@ function ScreenRxDetail({ nav, params }) {
         </Dial>}
         {r.active ? low && <p className={`center strong gap-t ${supply ? 'warn' : 'bad'}`}>{supply ? 'Running low' : 'None left'}</p> : <p className="center strong gap-t">Finished</p>}
         {parts ? <>
-          {known ? <SectionLabel>{amountUnit.replace(/^./, c => c.toUpperCase()).replace(/s?$/, 's')} a day</SectionLabel> : <div className="gap-l" />}
+          {known ? <SectionLabel>{eyes ? 'Both eyes, 1 drop each' : `${amountUnit.replace(/^./, c => c.toUpperCase()).replace(/s?$/, 's')} a day`}</SectionLabel> : <div className="gap-l" />}
           <DoseDay at={known ? parts : parts.map(n => (n ? '?' : 0))} label={`${r.freq}, ${dayWords(parts).toLowerCase()}. ${known ? `${dose} each time` : dose}`} />
           {!known && <p className="small warn center gap-t">{dose}</p>}
         </> : r.active && <><div className="gap-l" /><h2 className="say center">{dose}, {r.freq.charAt(0).toLowerCase() + r.freq.slice(1)}</h2></>}
@@ -357,4 +368,4 @@ function ScreenDietSheet({ nav }) {
   );
 }
 
-Object.assign(window, { ScreenRx, ScreenRxNew, ScreenRxDetail, ScreenDietSheet, supplyLow, supplyWords, leftShort, medPic });
+Object.assign(window, { ScreenRx, ScreenRxNew, ScreenRxDetail, ScreenDietSheet, supplyLow, supplyWords, leftShort, medPic, remindersOf, remindOn, dosesTaken, fmtTime, daysSummary, EVERY_DAY });

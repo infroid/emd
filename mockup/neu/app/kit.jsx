@@ -20,6 +20,7 @@ function useTaken() {
 function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 260, mini, onClick, label, taken, children }) {
   const gauge = lo != null || hi != null, A = gauge ? -135 : 0, Z = gauge ? 135 : 360, R = 114;
   const at = (v) => A + (Z - A) * kitClamp((v - min) / (max - min));
+  const out = gauge && value != null && (tone !== 'done' || (hi != null && value > hi) || (lo != null && value < lo));   // the line covers the target, so the target is drawn again on top of it
   const Tag = onClick ? 'button' : 'div', w = parts ? 360 / parts.length : 0, g = parts && parts.length > 1 ? 9 : 0;
   return (
     <div className={`dial ${mini ? 'mini' : ''}`} style={{ '--s': `${size}px` }}>
@@ -28,12 +29,16 @@ function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 
         {parts && parts.map((p, i) => <path key={i} className={`t-${p}`} d={kitArc(R, i * w + g / 2, (i + 1) * w - g / 2)} />)}
         {gauge && <path className="t-range" d={kitArc(R, at(lo ?? min), at(hi ?? max))} />}
         {!parts && value != null && value > min && <path className={`t-${tone}`} d={kitArc(R, A, Z)} pathLength="100" strokeDasharray="100 200" strokeDashoffset={100 - 100 * kitClamp((value - min) / (max - min))} />}
+        {out && <path className="t-over" strokeWidth={mini ? 5 : 3} d={kitArc(R, at(lo ?? min), at(hi ?? max))} />}
       </svg>
       <Tag type={onClick ? 'button' : undefined} className="disc" onClick={onClick} aria-label={label} role={!onClick && label ? 'img' : undefined}>{taken ? <><Done size={72} /><span className="t gap-t">Taken</span></> : children}</Tag>
       {onClick && <span className="sr" role="status">{taken ? 'Dose saved' : ''}</span>}
     </div>
   );
 }
+
+// The class of the number on a large disc: seven signs, such as 164/102, are set smaller so they stay on it
+const heroClass = (text) => (String(text).length > 6 ? 'n long' : 'n');
 
 // Small dials side by side: [{ n + u (number, unit) | obj | icon | name (a face), value, min, max, lo, hi, tone, label, s, onClick, aria }]
 // The ring says how much, the disc says of what, one or two words under it say the name. Without value the ring stays empty.
@@ -125,4 +130,4 @@ function Steps({ n, at }) { const hi = React.useContext(Tongue) === 'hi'; return
 // events in order: [{ t, s, state: done | on | todo }]
 function Line({ items }) { return <ol className="line">{items.map((it, i) => <li key={i} className={it.state || 'done'} aria-current={it.state === 'on' ? 'step' : undefined}><div><span className="t">{it.t}</span>{it.s && <span className="s">{it.s}</span>}</div></li>)}</ol>; }
 
-Object.assign(window, { useTaken, Dial, Rings, Way, Signs, Path, DoseDay, dayWords, Leaf, Faces, Spark, Big, Range, Track, Trend, Bars, Beads, Facts, Moment, Steps, Line });
+Object.assign(window, { useTaken, Dial, heroClass, Rings, Way, Signs, Path, DoseDay, dayWords, Leaf, Faces, Spark, Big, Range, Track, Trend, Bars, Beads, Facts, Moment, Steps, Line });

@@ -127,7 +127,7 @@ function ScreenAbhaFacilities({ nav }) {
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Hospitals and labs', 'अस्पताल और लैब')} />
       <div className="scroll">
         {list.length ? <>
-          <Dial size={200} parts={list.map(() => 'done')} label={tr(`${total} records from ${list.length} hospitals and labs`, `${list.length} अस्पतालों और लैब से ${total} रिकॉर्ड`)}><span className="n">{total}</span><span className="s">{tr('records', 'रिकॉर्ड')}</span></Dial>
+          <Dial size={200} parts={list.map(() => 'done')} label={tr(`${total} records from ${list.length} hospitals and labs`, `${list.length} अस्पतालों और लैब से ${total} रिकॉर्ड`)}><span className="n">{list.length}</span><span className="s">{tr('places', 'जगहें')}</span></Dial>
           <div className="gap-l" />
           <Slab>{list.map(f => <MRow key={f.id} pic={window.DB.faceOf(f.name) || 'hospital'} title={f.name.split(',')[0]} value={f.records} chev onClick={() => setSheet(f)}
             ariaLabel={tr(`${f.name}, ${f.records} records, updated ${f.sync}`, `${f.name}, ${f.records} रिकॉर्ड, अपडेट ${abhaWords(tr, f.sync)}`)} />)}</Slab>

@@ -249,6 +249,7 @@ function ScreenUpload({ nav, params }) {
               {mode === 'values' && drafts > 0 && <MStatus tone="amber">{drafts > 1 ? `${drafts} values are still drafts` : '1 value is still a draft'}</MStatus>}
               {mode === 'original' && <p>It is in {catName(cat)} as a document only. No values were taken, so your scores do not change.</p>}
               {mode === 'sync' && <p>{src === 'health' ? 'Vitals, steps and sleep came in from Apple Health.' : `New records from ${srcName} came in with your ABHA consent.`}</p>}
+            {params && params.claim && <p>Demo only. Nothing was sent to the insurer.</p>}
             </Moment>
           </div>
           <Foot>
