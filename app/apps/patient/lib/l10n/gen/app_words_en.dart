@@ -4317,7 +4317,14 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get trackReadings => 'All readings';
+  String trackReadings(String shape) {
+    String _temp0 = intl.Intl.selectLogic(shape, {
+      'event': 'All days',
+      'choice': 'All answers',
+      'other': 'All readings',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get trackBodyMap => 'Body map';
@@ -4665,9 +4672,9 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(source, {
       'watch': 'From your watch',
       'phone': 'From this phone',
-      'meter': 'From your sugar meter',
-      'scale': 'From your weighing scale',
-      'cuff': 'From your blood pressure cuff',
+      'meter': 'From your meter',
+      'scale': 'From your scale',
+      'cuff': 'From your cuff',
       'lab': 'From a lab report',
       'clinic': 'From a visit',
       'person': 'Typed by you',

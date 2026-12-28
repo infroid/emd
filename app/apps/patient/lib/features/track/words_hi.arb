@@ -37,7 +37,7 @@
   "trackBmi": "BMI",
   "trackSameWeek": "पिछले हफ़्ते जितना ही",
   "trackThanWeek": "पिछले हफ़्ते से {amount} {way, select, more{ज़्यादा} less{कम} higher{ज़्यादा} other{कम}}",
-  "trackReadings": "सभी माप",
+  "trackReadings": "{shape, select, event{सभी दिन} choice{सभी जवाब} other{सभी माप}}",
   "trackBodyMap": "शरीर का नक्शा",
   "trackGoalBy": "कब तक पाना है",
   "trackNoDay": "कोई दिन तय नहीं",

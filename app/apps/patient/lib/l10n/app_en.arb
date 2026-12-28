@@ -3463,7 +3463,14 @@
       }
     }
   },
-  "trackReadings": "All readings",
+  "trackReadings": "{shape, select, event{All days} choice{All answers} other{All readings}}",
+  "@trackReadings": {
+    "placeholders": {
+      "shape": {
+        "type": "String"
+      }
+    }
+  },
   "trackBodyMap": "Body map",
   "trackGoalBy": "Reach it by",
   "trackNoDay": "No day set",
@@ -3748,7 +3755,7 @@
     }
   },
   "trackLastNight": "last night",
-  "trackFrom": "{source, select, watch{From your watch} phone{From this phone} meter{From your sugar meter} scale{From your weighing scale} cuff{From your blood pressure cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
+  "trackFrom": "{source, select, watch{From your watch} phone{From this phone} meter{From your meter} scale{From your scale} cuff{From your cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
   "@trackFrom": {
     "placeholders": {
       "source": {

@@ -6632,8 +6632,8 @@ abstract class AppWords {
   /// No description provided for @trackReadings.
   ///
   /// In en, this message translates to:
-  /// **'All readings'**
-  String get trackReadings;
+  /// **'{shape, select, event{All days} choice{All answers} other{All readings}}'**
+  String trackReadings(String shape);
 
   /// No description provided for @trackBodyMap.
   ///
@@ -7172,7 +7172,7 @@ abstract class AppWords {
   /// No description provided for @trackFrom.
   ///
   /// In en, this message translates to:
-  /// **'{source, select, watch{From your watch} phone{From this phone} meter{From your sugar meter} scale{From your weighing scale} cuff{From your blood pressure cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}'**
+  /// **'{source, select, watch{From your watch} phone{From this phone} meter{From your meter} scale{From your scale} cuff{From your cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}'**
   String trackFrom(String source);
 
   /// No description provided for @trackInWords.

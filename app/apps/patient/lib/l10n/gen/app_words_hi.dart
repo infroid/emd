@@ -4286,7 +4286,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get trackReadings => 'सभी माप';
+  String trackReadings(String shape) {
+    String _temp0 = intl.Intl.selectLogic(shape, {'event': 'सभी दिन', 'choice': 'सभी जवाब', 'other': 'सभी माप'});
+    return '$_temp0';
+  }
 
   @override
   String get trackBodyMap => 'शरीर का नक्शा';

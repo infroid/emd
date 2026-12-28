@@ -25,7 +25,7 @@ class MeasureRows extends ConsumerWidget {
     final rows = [
       if (last != null) _source(context, last),
       if (last != null)
-        EmdRow(w.trackReadings, obj: Obj.clock, onPressed: () => context.sheet<void>((_) => ReadingsSheet(m))),
+        EmdRow(w.trackReadings(m.shape.name), obj: Obj.clock, onPressed: () => context.sheet<void>((_) => ReadingsSheet(m))),
       if (said?.last case final answer?)
         EmdRow(
           context.nameOf(said!.measure),
