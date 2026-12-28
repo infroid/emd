@@ -1,9 +1,6 @@
 // parts.jsx: the few shared parts that need other markup in the flat look. Same names and same props as in
 // ../../neu/app/ui.jsx, kit.jsx and screens_anatomy.jsx. Loaded after the screens, so these are the ones they use.
 
-// a tick that draws itself: something was done
-function Done({ size = 28 }) { return <svg className="done" style={{ '--s': `${size}px` }} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path pathLength="1" d="m7 12.500 3.500 3.500L17 9" /></svg>; }
-
 // ── Buttons that stay in reach, on glass. The page has to know how much of it they cover ──
 function Foot({ children, note }) {
   const ref = React.useRef(null);
@@ -32,23 +29,12 @@ function TabBar({ active = 'home', onTab = () => {}, sunk, tabs = TABS }) {
   );
 }
 
-// ── Messages: a drawn tick and a short buzz when something worked ──
-function MToast({ children, icon = 'check-circle' }) {
-  const ref = React.useRef(null), ok = /check|receipt|calendar/.test(icon), bad = /^(cloud-slash|x-|exclamation)|-off$/.test(icon);   // the rest is news: its own icon, one buzz
-  React.useLayoutEffect(() => { const el = ref.current; Relief.bump(el); Relief.buzz(bad); return () => Relief.sinkCopy(el, 'bump'); }, []);
-  return <div className="m-toast" ref={ref} role="status">{ok ? <Done /> : <I name={icon} />}{children}</div>;
-}
-
 // ── Dial: a flat ring that also shows what is still to come. When a part gets done, the middle says so for a moment ──
 function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 260, onClick, label, children }) {
   const gauge = lo != null || hi != null, A0 = gauge ? -135 : 0, Z = gauge ? 135 : 360, R = 120;
   const at = (v) => A0 + (Z - A0) * kitClamp((v - min) / (max - min));
   const Tag = onClick ? 'button' : 'div', w = parts ? 360 / parts.length : 0, g = parts && parts.length > 1 ? 11 : 0;
-  const done = parts ? parts.filter(p => p === 'done').length : 0, was = React.useRef(done), [just, setJust] = React.useState(false);
-  React.useEffect(() => {
-    const more = done > was.current; was.current = done; if (!more || !onClick) { setJust(false); return; }   // only the dose dial can be pressed. An SOS ring that moves on is not a dose
-    setJust(true); Relief.buzz(); const t = setTimeout(() => setJust(false), 1800); return () => clearTimeout(t);
-  }, [done]);
+  const taken = useTaken(parts, onClick);
   return (
     <div className="dial" style={{ '--s': `${size}px` }}>
       <svg viewBox="0 0 260 260" aria-hidden="true" strokeWidth="12">
@@ -56,8 +42,8 @@ function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 
         {gauge && <path className="t-range" d={kitArc(R, at(lo ?? min), at(hi ?? max))} />}
         {!parts && value != null && value > min && <path className={`t-${tone}`} d={kitArc(R, A0, Z)} pathLength="100" strokeDasharray="100 200" strokeDashoffset={100 - 100 * kitClamp((value - min) / (max - min))} />}
       </svg>
-      <Tag type={onClick ? 'button' : undefined} className="disc" onClick={onClick} aria-label={label} role={!onClick && label ? 'img' : undefined}>{just ? <><Done size={72} /><span className="t gap-t">Taken</span></> : children}</Tag>
-      <span className="sr" role="status">{just ? 'Dose saved' : ''}</span>
+      <Tag type={onClick ? 'button' : undefined} className="disc" onClick={onClick} aria-label={label} role={!onClick && label ? 'img' : undefined}>{taken ? <><Done size={72} /><span className="t gap-t">Taken</span></> : children}</Tag>
+      <span className="sr" role="status">{taken ? 'Dose saved' : ''}</span>
     </div>
   );
 }
@@ -94,4 +80,4 @@ function OrDefs() {
   );
 }
 
-Object.assign(window, { Done, Foot, TabBar, MToast, Dial, SosBig, OrDefs });
+Object.assign(window, { Foot, TabBar, Dial, SosBig, OrDefs });

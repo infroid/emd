@@ -222,10 +222,13 @@ function Stepper({ value, onChange, min = 0, max = 99, label, unit }) {
 }
 
 // ── Messages ──────────────────────────────────────────────────
+// a tick that draws itself: something was done
+function Done({ size = 28 }) { return <svg className="done" style={{ '--s': `${size}px` }} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path pathLength="1" d="m7 12.500 3.500 3.500L17 9" /></svg>; }
+// What worked gets the tick and one short buzz, what failed gets two. The rest is news: its own icon, one buzz
 function MToast({ children, icon = 'check-circle' }) {
-  const ref = useRef(null);
-  useLayoutEffect(() => { const el = ref.current; Relief.bump(el); return () => Relief.sinkCopy(el, 'bump'); }, []);
-  return <div className="m-toast" ref={ref} role="status"><I name={icon} />{children}</div>;
+  const ref = useRef(null), ok = /check|receipt|calendar/.test(icon), bad = /^(cloud-slash|x-|exclamation)|-off$/.test(icon);
+  useLayoutEffect(() => { const el = ref.current; Relief.bump(el); Relief.buzz(bad); return () => Relief.sinkCopy(el, 'bump'); }, []);
+  return <div className="m-toast" ref={ref} role="status">{ok ? <Done /> : <I name={icon} />}{children}</div>;
 }
 
 // ── Bottom sheet ──────────────────────────────────────────────
@@ -307,6 +310,8 @@ function BottomSheet({ title, sub, children, foot, onClose, modal = true }) {
 // ── SOS ───────────────────────────────────────────────────────
 // A dome in a round dish. Holding it pushes the dome down while a red line runs around it.
 function SosBig({ progress = 0, holding, small, label = 'SOS', sub = 'Hold 3 seconds', ...handlers }) {
+  const second = Math.floor(progress * 3);
+  useEffect(() => { if (holding) Relief.buzz(); }, [holding, second]);   // one short buzz for each second held
   return (
     <div className={`dial dome-dish ${small ? 'sm' : ''} ${holding ? 'holding' : ''}`} style={{ '--p': progress }}>
       <svg viewBox="0 0 264 264" aria-hidden="true"><path d="M132 12a120 120 0 1 1-.01 0" pathLength="100" strokeDasharray="100" strokeDashoffset={100 * (1 - progress)} /></svg>
@@ -373,5 +378,5 @@ function fmtStamp(d) {
 Object.assign(window, {
   I, Obj, MHeader, MLargeHead, MIconBtn, MBack, SectionLabel, RollWell, TabBar, MButton, Foot, Keys, Slab, MRow, KV, Avatar, Who,
   MStatus, MBanner, Points, MSearch, MField, MChip, Pills, MSwitch, MSeg, Tick, MCheck, Days, Times, Stepper,
-  MToast, BottomSheet, useSheetMotion, SosBig, MMenu, MDisclosure, ProtoBox, fmtStamp,
+  Done, MToast, BottomSheet, useSheetMotion, SosBig, MMenu, MDisclosure, ProtoBox, fmtStamp,
 });

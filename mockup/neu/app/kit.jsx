@@ -6,23 +6,32 @@ const kitClamp = (v) => Math.max(0, Math.min(1, v));
 
 // ── Dial ──────────────────────────────────────────────────────
 // The hero of a screen: a groove with a tube of colour in it and a raised disc in the middle.
-//   parts  ['done', 'late', 'todo' …]   one piece of the ring for each
+//   parts  ['done', 'late', 'todo' …]   one piece of the ring for each. When one gets done, the disc says so for a moment
 //   value, max                          one line running round
 //   value, min, max, lo, hi             a gauge: three quarters of a ring with the target range marked
 // With onClick the disc is a button. Children go on the disc: .n number, .t title, .s support, .go action
+function useTaken(parts, onClick) {
+  const done = parts ? parts.filter(p => p === 'done').length : 0, was = React.useRef(done), [taken, setTaken] = React.useState(false);
+  React.useEffect(() => {
+    const more = done > was.current; was.current = done; if (!more || !onClick) { setTaken(false); return; }   // only the dose dial can be pressed. An SOS ring that moves on is not a dose
+    setTaken(true); Relief.buzz(); const t = setTimeout(() => setTaken(false), 1800); return () => clearTimeout(t);
+  }, [done]);
+  return taken;
+}
 function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 260, onClick, label, children }) {
   const gauge = lo != null || hi != null, A = gauge ? -135 : 0, Z = gauge ? 135 : 360, R = 114;
   const at = (v) => A + (Z - A) * kitClamp((v - min) / (max - min));
-  const Tag = onClick ? 'button' : 'div', w = parts ? 360 / parts.length : 0, g = parts && parts.length > 1 ? 9 : 0;
+  const Tag = onClick ? 'button' : 'div', w = parts ? 360 / parts.length : 0, g = parts && parts.length > 1 ? 9 : 0, taken = useTaken(parts, onClick);
   return (
     <div className="dial" style={{ '--s': `${size}px` }}>
       <svg viewBox="0 0 260 260" aria-hidden="true" strokeWidth="13">
         <defs><linearGradient id="emd-violet" gradientUnits="userSpaceOnUse" x1="40" y1="20" x2="220" y2="240"><stop offset="0" stopColor="var(--action-hi)" /><stop offset="1" stopColor="var(--action-lo)" /></linearGradient></defs>
-        {parts && parts.map((p, i) => p !== 'todo' && <path key={i} className={`t-${p}`} d={kitArc(R, i * w + g / 2, (i + 1) * w - g / 2)} />)}
+        {parts && parts.map((p, i) => <path key={i} className={`t-${p}`} d={kitArc(R, i * w + g / 2, (i + 1) * w - g / 2)} />)}
         {gauge && <path className="t-range" d={kitArc(R, at(lo ?? min), at(hi ?? max))} />}
         {!parts && value != null && value > min && <path className={`t-${tone}`} d={kitArc(R, A, Z)} pathLength="100" strokeDasharray="100 200" strokeDashoffset={100 - 100 * kitClamp((value - min) / (max - min))} />}
       </svg>
-      <Tag type={onClick ? 'button' : undefined} className="disc" onClick={onClick} aria-label={label} role={!onClick && label ? 'img' : undefined}>{children}</Tag>
+      <Tag type={onClick ? 'button' : undefined} className="disc" onClick={onClick} aria-label={label} role={!onClick && label ? 'img' : undefined}>{taken ? <><Done size={72} /><span className="t gap-t">Taken</span></> : children}</Tag>
+      {onClick && <span className="sr" role="status">{taken ? 'Dose saved' : ''}</span>}
     </div>
   );
 }
@@ -72,4 +81,4 @@ function Steps({ n, at }) { return <div className="steps" role="img" aria-label=
 // events in order: [{ t, s, state: done | on | todo }]
 function Line({ items }) { return <ol className="line">{items.map((it, i) => <li key={i} className={it.state || 'done'} aria-current={it.state === 'on' ? 'step' : undefined}><div><span className="t">{it.t}</span>{it.s && <span className="s">{it.s}</span>}</div></li>)}</ol>; }
 
-Object.assign(window, { Dial, Big, Range, Track, Trend, Bars, Beads, Facts, Moment, Steps, Line });
+Object.assign(window, { useTaken, Dial, Big, Range, Track, Trend, Bars, Beads, Facts, Moment, Steps, Line });

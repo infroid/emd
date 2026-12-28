@@ -101,6 +101,6 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bar { background: var(--bg); } }
 @media (prefers-reduced-transparency: reduce) { .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
-@media (prefers-contrast: more) { :root { --muted: var(--fg); } .card, .btn { outline: 1.5px solid var(--edge); outline-offset: -1px; } }
+@media (prefers-contrast: more) { :root { --muted: var(--fg); } :is(.card, .btn):not(:focus-visible) { outline: 1.5px solid var(--edge); outline-offset: -1px; } }
 @media (forced-colors: active) { .btn, .card, .phone { border: 1px solid ButtonBorder; } }
 @media print { .bar, .stage { display: none; } }

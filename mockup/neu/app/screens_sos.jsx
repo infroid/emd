@@ -43,7 +43,7 @@ function ScreenSos({ nav }) {
   };
 
   // Screen readers and voice control send a click without a press, or a very short one. A longer press let go is a cancel
-  const onClick = (e) => { const held = Date.now() - start.current; if (e.detail === 0 || held < 400) { stop(false); setConfirmSend(true); } };
+  const onClick = (e) => { const held = Date.now() - start.current; if (e.detail !== 0 && finger.current !== null) return; if (e.detail === 0 || held < 400) { stop(false); setConfirmSend(true); } };
 
   const tick = () => {
     const p = Math.min(1, (Date.now() - start.current) / HOLD);

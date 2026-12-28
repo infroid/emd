@@ -69,7 +69,7 @@ function OrFigure({ value, onPick }) {
     <svg viewBox="13 10 316 376" width="316" height="376" overflow="visible" role="group" aria-label="Body, front view. Choose a part">
       <OrDefs /><OrBody />
       {Object.keys(OR_SPOTS).map(k => {
-        const { hit: [x, y, width, height], art } = OR_SPOTS[k], o = ORGANS[k], on = k === value, ink = on ? 'url(#emd-body-on)' : 'color-mix(in srgb, var(--faint) 34%, var(--bg))';
+        const { hit: [x, y, width, height], art } = OR_SPOTS[k], o = ORGANS[k], on = k === value, ink = on ? 'url(#emd-body-on)' : 'color-mix(in srgb, var(--faint) 50%, var(--bg))';
         return (
           <g key={k} role="button" tabIndex={0} cursor="pointer" pointerEvents="none" aria-pressed={on} aria-label={`${o.label}, ${o.score} of 100, ${orState(o)}`} onClick={() => onPick(k)} onMouseDown={e => e.preventDefault() /* no focus ring after a tap */}
             onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(k); } }}>

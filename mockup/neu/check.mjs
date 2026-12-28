@@ -1,9 +1,11 @@
-// The clutter check. Every screen has a small budget (see DESIGN.md); this opens each one on a phone-sized page,
-// counts what a person would see before scrolling, and names whatever goes over.
-//   node check.mjs [--dir built/folder] [--all] [--click 'selector||selector'] [screen …]      needs Playwright
-// --all prints every screen, not only the ones that fail. --click opens a sheet or step first and checks that.
-import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
-const { chromium } = createRequire(import.meta.url)('playwright');
+// The check of the soft look. Every screen has a small budget (see DESIGN.md); this opens each one on a phone-sized page,
+// counts what a person would see before scrolling, and names whatever goes over. Then it measures what everyone needs to
+// read and press it: contrast against the real pixels, target size, spoken names, words cut off or running into each other.
+//   node check.mjs [--dark] [--size 320x640] [--focus] [--wait 2000] [--click 'selector||selector'] [--all] [screen ...]
+// --focus also walks every screen with the Tab key. --click opens a sheet or a step first and checks that.
+// --wait looks again later, for screens that change by themselves. --all prints every screen. --dir checks a built folder.
+// --local <node_modules> works without the internet, see ../checks.mjs. Needs Playwright.
+import fs from 'fs'; import path from 'path'; import { openApp, access, tabWalk, contrast } from '../checks.mjs';
 
 const MAX = { raised: 6, pressed: 6, filled: 1, words: 105, coloured: 4 };
 const SIZES = [48, 28, 20, 17, 16, 14, 11.5];
@@ -11,15 +13,8 @@ const SIZES = [48, 28, 20, 17, 16, 14, 11.5];
 const args = process.argv.slice(2);
 const flag = (k) => { const i = args.indexOf(k); if (i < 0) return false; args.splice(i, 1); return true; };
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
-const dir = path.resolve(opt('--dir', path.dirname(new URL(import.meta.url).pathname))), click = opt('--click', ''), json = opt('--json', ''), all = flag('--all');
-
-const TYPES = { html: 'text/html', js: 'text/javascript', jsx: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
-const server = http.createServer((q, r) => {
-  let f = '';
-  try { f = path.resolve(dir, '.' + decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); } catch (e) { /* not a readable address */ }
-  if (!f.startsWith(dir + path.sep)) { r.writeHead(403); r.end(); return; }   // nothing outside the folder
-  fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); r.end(e ? '' : b); });
-});
+const dir = opt('--dir', ''), click = opt('--click', ''), json = opt('--json', ''), wait = +opt('--wait', 0), local = opt('--local', ''), [W, H] = opt('--size', '390x844').split('x').map(Number);
+const all = flag('--all'), dark = flag('--dark'), focus = flag('--focus');
 
 /* runs in the page */
 function measure({ SIZES }) {
@@ -57,24 +52,28 @@ function measure({ SIZES }) {
   return { raised: raised.size, pressed: pressed.size, filled, words, coloured: coloured.size, sizes: Object.keys(sizes).length, notes: [...notes], raisedNames: names(raised), pressedNames: names(pressed) };
 }
 
-await new Promise(r => server.listen(0, '127.0.0.1', r));   // this machine only
-const base = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const { base, ctx, close } = await openApp({ ...(dir ? { root: path.resolve(dir), page: '/' } : {}), local, width: W, height: H });
 const first = await ctx.newPage(); await first.goto(base + '?still'); await first.waitForSelector('.screen.live');
 const screens = await first.evaluate(() => Object.keys(window.SCREENS)), names = args.length ? args : screens; await first.close();
-const unknown = names.filter(n => !screens.includes(n.split('?p=')[0])); if (unknown.length) { console.error(`No such screen: ${unknown.join(', ')}`); process.exit(1); }   // the app would open its first page instead
+const unknown = names.filter(n => !screens.includes(n.split('?p=')[0])); if (unknown.length) { console.error(`No such screen: ${unknown.join(', ')}`); await close(); process.exit(1); }   // the app would open its first page instead
 const queue = [...names], out = {};
-await Promise.all(Array.from({ length: 3 }, async () => {
-  const p = await ctx.newPage(); let cur; p.on('pageerror', e => { if (cur) (out[cur] ||= { notes: [] }).notes.push('script error: ' + e.message.slice(0, 140)); });
+await Promise.all(Array.from({ length: 4 }, async () => {
+  const p = await ctx.newPage(); let cur; const note = (t) => (out[cur] ||= { notes: [] }).notes.push(t); p.on('pageerror', e => cur && note('script error: ' + e.message.slice(0, 140)));
   for (; (cur = queue.shift());) {
     const [key, params] = cur.split('?p=');
-    await p.goto(`${base}?still&s=${key}${params ? '&p=' + encodeURIComponent(params) : ''}`); await p.waitForSelector('.screen.live', { timeout: 6000 }).catch(() => {});
-    await p.waitForFunction(() => !document.querySelector('.screen.live [aria-busy=true]'), null, { timeout: 4000 }).catch(() => (out[cur] ||= { notes: [] }).notes.push('still loading after 4 seconds')); await p.waitForTimeout(250);
-    for (const c of click ? click.split('||') : []) { await p.locator('.screen.live >> ' + c).first().click({ timeout: 2500 }).catch(() => (out[cur] ||= { notes: [] }).notes.push(`nothing to click at ${c}`)); await p.waitForTimeout(450); }
+    await p.setViewportSize({ width: W, height: H }); await p.goto(`${base}?still&s=${key}&t=${dark ? 'dark' : 'light'}${params ? '&p=' + encodeURIComponent(params) : ''}`); await p.waitForSelector('.screen.live', { timeout: 6000 }).catch(() => {});
+    await p.waitForFunction(() => !document.querySelector('.screen.live [aria-busy=true]'), null, { timeout: 4000 }).catch(() => note('still loading after 4 seconds')); await p.waitForTimeout(150);
+    for (const c of click ? click.split('||') : []) { await p.locator('.screen.live >> ' + c).first().click({ timeout: 2500 }).catch(() => note(`nothing to click at ${c}`)); await p.waitForTimeout(400); }
+    if (wait) await p.waitForTimeout(wait);
     const r = await p.evaluate(measure, { SIZES }).catch(e => ({ notes: ['did not open: ' + e.message.slice(0, 120)] }));
+    if (!r.notes[0]?.startsWith('did not open')) {
+      r.notes.push(...await p.evaluate(access, 44), ...(focus ? await tabWalk(p) : []));
+      await p.setViewportSize({ width: W, height: 2400 }); await p.waitForTimeout(120); r.notes.push(...await contrast(p));   // tall, so the whole page is in the picture
+    }
     r.notes = [...((out[cur] || {}).notes || []), ...r.notes]; out[cur] = r;
   }
 }));
-await browser.close(); server.close();
+await close();
 
 let failed = 0;
 for (const n of names) {
@@ -82,6 +81,6 @@ for (const n of names) {
   if (bad.length) failed++;
   if (bad.length || all) console.log(`${bad.length ? '✗' : '✓'} ${n.padEnd(18)} raised ${r.raised}  pressed ${r.pressed}  words ${r.words}  sizes ${r.sizes}${bad.map(b => '\n    ' + b).join('')}`);
 }
-console.log(`${names.length - failed} of ${names.length} screens inside the budget`);
+console.log(`${names.length - failed} of ${names.length} screens pass, ${dark ? 'dark' : 'light'}, ${W} x ${H}`);
 if (json) fs.writeFileSync(json, JSON.stringify(out));
 process.exitCode = failed ? 1 : 0;

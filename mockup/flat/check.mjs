@@ -5,7 +5,7 @@
 // --wait looks again later, for screens that change by themselves, such as sosPending.
 // --local <node_modules> answers the CDN addresses from npm packages on this computer, for work without the internet.
 // Needs Playwright.
-import fs from 'fs'; import path from 'path'; import { openApp } from './serve.mjs';
+import fs from 'fs'; import path from 'path'; import { openApp, access, tabWalk } from '../checks.mjs';
 
 const MAX = { cards: 6, filled: 1, words: 115, coloured: 4 };
 const RULES = { SIZES: [52, 28, 20, 17, 16, 14, 12], GLASS: '.head, .big-head, .tabbar, .foot, .talk-bar, .sheet, .m-menu, .m-dialog, .m-toast', SOLID: .85, TARGET: 44, TEXT: 4.5, LARGE: 3 };
@@ -25,7 +25,7 @@ for (const f of fs.readdirSync(path.join(here, 'app')).filter(f => f !== 'tokens
 }
 
 /* runs in the page */
-function measure({ SIZES, GLASS, SOLID, TARGET, TEXT, LARGE }) {
+function measure({ SIZES, GLASS, SOLID, TEXT, LARGE }) {
   const live = document.querySelector('.screen.live'), layer = [...live.querySelectorAll('.sheet, .m-menu, .m-dialog')].pop(), root = layer || live, P = live.getBoundingClientRect();
   const roots = layer ? [layer] : [live, ...(live.classList.contains('has-tabs') ? [document.querySelector('.tabbar')] : [])];
   const each = (sel) => roots.flatMap(r => [...r.querySelectorAll(sel)]);
@@ -58,8 +58,6 @@ function measure({ SIZES, GLASS, SOLID, TARGET, TEXT, LARGE }) {
     for (const c of e.classList) if (!known.has(c) && !/^(bi|bi-.*|screen|live|on|active)$/.test(c)) notes.add(`unknown class .${c}`);
     const css = (e.getAttribute('style') || '').split(';').map(x => x.split(':')[0].trim()).filter(k => k && !/^(--.*|width|height|left|right|top|animation.*|transform.*|translate|stroke.*)$/.test(k));
     if (css.length && !(e.matches('.ic') && css.every(k => /^(font-size|color)$/.test(k)))) notes.add(`own style on ${say(e)}: ${css.join(' ')}`);
-    const r = e.getBoundingClientRect(); if ((r.right > P.right + 1 || r.left < P.left - 1) && !e.closest('.pills.slide, .night .dish, svg, .roll-well') && r.width < P.width * 3) notes.add(`sticks out at the side: ${say(e)}`);
-    if (/hidden|clip/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 1 && e.children.length === 0 && e.textContent.trim()) notes.add(`text cut off: ${say(e)}`);
   }
   for (const e of each(GLASS).concat(roots)) if (e.matches(GLASS) && there(e) && !(e.closest('.sheet') && !e.matches('.sheet'))) { const a = rgba(getComputedStyle(e).backgroundColor)[3]; if (a < SOLID - .001) notes.add(`glass too thin on ${say(e)}: ${a.toFixed(2)}, at least ${SOLID}`); }
 
@@ -76,21 +74,11 @@ function measure({ SIZES, GLASS, SOLID, TARGET, TEXT, LARGE }) {
     } }
   for (const [size, t] of Object.entries(sizes)) if (!SIZES.includes(+size)) notes.add(`text size ${size}px: ${t}`);
 
-  /* what you press: big enough, with a name */
-  for (const e of each('button, a[href], input, select, textarea, summary, [role=button]')) {
-    if (!there(e) || e.closest('.proto') || e.type === 'hidden') continue;
-    let r = e.getBoundingClientRect(), w = r.width, h = r.height; const p = getComputedStyle(e, '::before');
-    if (p.content !== 'none' && p.position === 'absolute') { w = Math.max(w, parseFloat(p.width) || 0); h = Math.max(h, parseFloat(p.height) || 0); }
-    const label = e.labels && e.labels[0]; if (label) { const l = label.getBoundingClientRect(); w = Math.max(w, l.width); h = Math.max(h, l.height); } if (e.closest('.search')) h = Math.max(h, e.closest('.search').offsetHeight);
-    const inText = e.matches('p .link, .note .link, p a'), day = e.closest('.days');   // WCAG 2.2: links in a sentence are exempt, 24 is the floor for the rest
-    if (!inText && (h < TARGET - .5 || w < (day ? 36 : TARGET - .5))) notes.add(`target ${Math.round(w)} x ${Math.round(h)}: ${say(e)}`);
-    if (!(e.getAttribute('aria-label') || e.getAttribute('aria-labelledby') || (label && label.textContent.trim()) || e.textContent.trim() || e.title || e.placeholder)) notes.add(`no name: ${say(e)}`);
-  }
   const filled = each('.btn.primary, .btn.danger, .key.solid').filter(e => there(e) && first(e) && !e.closest('.head')).length;
   return { cards: cards.size, filled, words, coloured: coloured.size, notes: [...notes], cardsNames: [...cards].map(e => e.className.toString().split(' ')[0] || e.tagName).join(' ') };
 }
 
-const { base, ctx, close } = await openApp({ local, width: W, height: H });
+const { base, ctx, close } = await openApp({ page: '/flat/', local, width: W, height: H });
 const first = await ctx.newPage(); await first.goto(base + '?still'); await first.waitForSelector('.screen.live');
 const known = await first.evaluate(() => Object.keys(window.SCREENS)), names = args.length ? args : known, odd = names.filter(n => !known.includes(n.split('?p=')[0])); await first.close();
 if (odd.length) { console.log(`no such screen: ${odd.join(', ')}`); await close(); process.exit(1); }
@@ -104,21 +92,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     for (const c of click ? click.split('||') : []) { await p.locator('.screen.live >> ' + c).first().click({ timeout: 2500 }).catch(() => note(`nothing to click at ${c}`)); await p.waitForTimeout(300); }
     if (wait) await p.waitForTimeout(wait);
     const r = await p.evaluate(measure, RULES).catch(e => ({ notes: ['did not open: ' + e.message.slice(0, 160)] }));
-    if (focus) {   // Tab through the page: what has the focus is never under a bar, and always shows it
-      const seen = new Set();
-      for (let i = 0; i < 80; i++) {
-        await p.keyboard.press('Tab');
-        const f = await p.evaluate(() => {
-          const e = document.activeElement; if (!e || e === document.body) return null;
-          const r = e.getBoundingClientRect(), id = (e.dataset.fid ||= String(Math.random())), x = r.left + r.width / 2, name = `${e.className.toString().split(' ')[0] || e.tagName} "${(e.getAttribute('aria-label') || e.textContent || e.placeholder || '').trim().slice(0, 24)}"`;
-          const bar = [...document.querySelectorAll('.screen.live > :is(.head, .big-head, .foot, .talk-bar), .tabbar:not(.sunk)')].filter(b => !b.contains(e) && !e.closest('.sheet, .m-menu, .m-dialog')).find(b => { const q = b.getBoundingClientRect(); return r.top < q.bottom - 1 && r.bottom > q.top + 1 && x > q.left && x < q.right; });
-          const s = getComputedStyle(e), ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || s.boxShadow !== 'none' || !!e.closest('.search:focus-within'), inView = r.bottom > 0 && r.top < innerHeight;
-          return { id, name, under: bar && bar.className.split(' ')[0], ring, inView };
-        });
-        if (!f || seen.has(f.id)) break; seen.add(f.id);
-        if (f.under && !f.name.startsWith('scroll')) r.notes.push(`focus under the ${f.under}: ${f.name}`); if (!f.ring) r.notes.push(`focus does not show: ${f.name}`); if (!f.inView) r.notes.push(`focus off the page: ${f.name}`);
-      }
-    }
+    if (!r.notes[0]?.startsWith('did not open')) r.notes.push(...await p.evaluate(access, RULES.TARGET), ...(focus ? await tabWalk(p, true) : []));
     r.notes = [...((out[cur] || {}).notes || []), ...r.notes]; out[cur] = r;
   }
 }));
