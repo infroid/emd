@@ -28,9 +28,18 @@ class EmdKey extends StatelessWidget {
     this.news = false,
     this.size = 52,
     this.focusNode,
-  });
+  }) : letters = null;
 
-  final EmdIcon icon;
+  /// One or two letters instead of an icon: "EN" for the language.
+  const EmdKey.letters(String this.letters, {super.key, required this.label, required this.onPressed, this.focusNode})
+    : icon = null,
+      kind = KeyKind.raised,
+      on = null,
+      news = false,
+      size = 52;
+
+  final EmdIcon? icon;
+  final String? letters;
   final String label;
   final VoidCallback? onPressed;
   final KeyKind kind;
@@ -69,7 +78,12 @@ class EmdKey extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Ic(icon, size: 20, color: ink),
+            if (icon case final icon?) Ic(icon, size: 20, color: ink),
+            if (letters case final letters?)
+              Text(
+                letters,
+                style: EmdType.small.copyWith(color: ink, fontWeight: FontWeight.w700),
+              ),
             if (news) Positioned(top: size * .25 - 3, right: size * .25 - 3, child: const NewsDot()),
           ],
         ),

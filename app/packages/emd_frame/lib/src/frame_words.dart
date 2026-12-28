@@ -55,8 +55,17 @@ class FrameWords {
 }
 
 class FrameWordsScope extends InheritedWidget {
-  const FrameWordsScope({super.key, required this.words, required this.say, required super.child});
+  const FrameWordsScope({
+    super.key,
+    required this.words,
+    required this.wordsOf,
+    required this.say,
+    required super.child,
+  });
   final FrameWords words;
+
+  /// Finds them again below a change of the language.
+  final FrameWords Function(BuildContext context) wordsOf;
   final Say say;
 
   @override

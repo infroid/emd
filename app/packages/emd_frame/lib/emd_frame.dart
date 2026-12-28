@@ -7,6 +7,7 @@ export 'src/ask.dart';
 export 'src/async_view.dart';
 export 'src/frame_words.dart';
 export 'src/go.dart';
+export 'src/in_language.dart';
 export 'src/pictures.dart';
 export 'src/screens.dart';
 export 'src/shell.dart';

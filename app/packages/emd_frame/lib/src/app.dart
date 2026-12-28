@@ -1,4 +1,3 @@
-import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -7,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import 'frame_words.dart';
 import 'go.dart';
+import 'in_language.dart';
 import 'preview/desk.dart';
 import 'screens.dart';
 import 'shell.dart';
@@ -99,13 +99,13 @@ class _EmdAppState extends ConsumerState<EmdApp> {
             LookChoice.dark => Brightness.dark,
             LookChoice.system => MediaQuery.platformBrightnessOf(context),
           },
-          child: _WithWords(
+          child: InLanguage(
             words: widget.words,
             child: Desk(
               router: _router,
               screens: widget.screens,
               child: TouchOrigin(
-                child: EmdToasts(child: _SaysFarewell(child: child!)),
+                child: EmdToasts(child: _PhoneSpeaks(child: child!)),
               ),
             ),
           ),
@@ -115,25 +115,41 @@ class _EmdAppState extends ConsumerState<EmdApp> {
   }
 }
 
-/// Says once why the person is signed out.
-class _SaysFarewell extends ConsumerStatefulWidget {
-  const _SaysFarewell({required this.child});
+/// Says once why the person is signed out, and in the mock what a real phone would do now.
+class _PhoneSpeaks extends ConsumerStatefulWidget {
+  const _PhoneSpeaks({required this.child});
   final Widget child;
 
   @override
-  ConsumerState<_SaysFarewell> createState() => _SaysFarewellState();
+  ConsumerState<_PhoneSpeaks> createState() => _PhoneSpeaksState();
 }
 
-class _SaysFarewellState extends ConsumerState<_SaysFarewell> {
+class _PhoneSpeaksState extends ConsumerState<_PhoneSpeaks> {
+  late final _notes = switch (ref.read(phoneToolsProvider)) {
+    PretendPhone(:final notes) => notes,
+    _ => null,
+  };
+
   @override
   void initState() {
     super.initState();
+    _notes?.addListener(_sayNote);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final farewell = mounted ? ref.read(farewellProvider) : null;
       if (farewell == null) return;
       context.toast(farewell.say ?? FrameWords.of(context).sessionEnded);
       ref.read(farewellProvider.notifier).set(null);
     });
+  }
+
+  @override
+  void dispose() {
+    _notes?.removeListener(_sayNote);
+    super.dispose();
+  }
+
+  void _sayNote() {
+    if (_notes?.value case final note?) context.toast(note, kind: ToastKind.news);
   }
 
   @override
@@ -147,29 +163,4 @@ class LanguageChoice extends Notifier<Locale?> {
   @override
   Locale? build() => null;
   void set(String language) => state = Locale(language);
-}
-
-/// The words of the frame and the way to write a day, for everything below.
-class _WithWords extends ConsumerWidget {
-  const _WithWords({required this.words, required this.child});
-  final FrameWords Function(BuildContext context) words;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    // a new day changes what "today" means
-    ref.watch(nowProvider.select((now) => now.indiaDay));
-    final w = words(context);
-    return FrameWordsScope(
-      words: w,
-      say: Say(
-        locale: Localizations.localeOf(context).languageCode,
-        now: ref.read(clockProvider).now(),
-        today: w.today,
-        tomorrow: w.tomorrow,
-        yesterday: w.yesterday,
-      ),
-      child: child,
-    );
-  }
 }

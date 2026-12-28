@@ -8,6 +8,8 @@ final Map<String, WidgetBuilder> gallery = {
   'choose': (_) => const _Choose(),
   'typing': (_) => const _Typing(),
   'charts': (_) => const _Charts(),
+  'rings': (_) => const _RingsPage(),
+  'ways': (_) => const _Ways(),
   'moments': (_) => const _Moments(),
   'sos': (_) => const _Sos(),
   'talk': (_) => const _Talk(),
@@ -451,5 +453,97 @@ class _Camera extends StatelessWidget {
         ),
       ],
     ),
+  );
+}
+
+class _RingsPage extends StatelessWidget {
+  const _RingsPage();
+  @override
+  Widget build(BuildContext context) => const EmdPage(
+    head: EmdHead(
+      'Medicines',
+      leading: EmdBack(label: 'Back', onPressed: _nothing),
+      trailing: [EmdKey.letters('EN', label: 'Show in English', onPressed: _nothing)],
+    ),
+    children: [
+      EmdDoseDay(
+        {DayPart.morning: '1', DayPart.night: '1'},
+        label: 'One in the morning, one at night',
+        names: {
+          DayPart.morning: 'Morning',
+          DayPart.midday: 'Midday',
+          DayPart.evening: 'Evening',
+          DayPart.night: 'Night',
+        },
+      ),
+      EmdUnder('2 of 3 taken', onPressed: _nothing),
+      EmdRings([
+        RingItem('Metformin', sub: '9 PM', obj: Obj.pillbottle, onPressed: _nothing),
+        RingItem('Glucose', number: '118', unit: 'mg/dL', tone: RingPart.watch, onPressed: _nothing),
+        RingItem('Heart rate', number: '72', unit: 'bpm', onPressed: _nothing),
+        RingItem('Steps', number: '4,210', onPressed: _nothing),
+      ]),
+      Gap.group(),
+      EmdSlab(
+        children: [
+          EmdRow(
+            'Dr. Asha Menon',
+            sub: '4:30 PM, video',
+            lead: EmdAvatar('AM'),
+            end: EmdLeaf(day: '12', month: 'Jun'),
+            news: true,
+            onPressed: _nothing,
+          ),
+          EmdRow(
+            'Cholesterol',
+            obj: Obj.lab,
+            end: EmdMiniDial.end(tone: RingPart.watch),
+            onPressed: _nothing,
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
+class _Ways extends StatefulWidget {
+  const _Ways();
+  @override
+  State<_Ways> createState() => _WaysState();
+}
+
+class _WaysState extends State<_Ways> {
+  int _hour = 8;
+
+  @override
+  Widget build(BuildContext context) => EmdPage(
+    head: const EmdHead(
+      'Share',
+      leading: EmdBack(label: 'Back', onPressed: _nothing),
+    ),
+    children: [
+      const EmdWay(
+        from: WayEnd('You', initials: 'AS'),
+        to: WayEnd('Dr. Menon', initials: 'AM'),
+        ride: Obj.report,
+        label: 'Three reports go from you to Dr. Menon',
+      ),
+      const Gap.group(),
+      const EmdSigns([
+        SignItem('View only', obj: Obj.lock),
+        SignItem('24 hours', obj: Obj.clock),
+        SignItem('Stop any time', obj: Obj.shield),
+      ]),
+      const Gap.group(),
+      EmdWheels([
+        Wheel(
+          label: 'Hour',
+          items: [for (var h = 1; h <= 12; h++) '$h'],
+          at: _hour,
+          onChanged: (at) => setState(() => _hour = at),
+        ),
+        Wheel(label: 'Minute', items: const ['00', '15', '30', '45'], at: 1, onChanged: (_) {}),
+      ]),
+    ],
   );
 }

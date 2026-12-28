@@ -36,6 +36,27 @@ extension Ask on BuildContext {
   /// A day between [first] and [last].
   Future<Day?> askDay(String title, {required Day start, required Day first, required Day last}) =>
       sheet<Day>((_) => _DaySheet(title, start: start, first: first, last: last));
+
+  /// Before something that can not be taken back. [signs] show what happens, [action] names it on a red button. True: go on.
+  Future<bool> sure(
+    String title, {
+    String? sub,
+    List<SignItem> signs = const [],
+    required String action,
+    String? stay,
+  }) async =>
+      await sheet<bool>(
+        (context) => EmdSheet(
+          title: title,
+          sub: sub,
+          foot: [
+            EmdButton.danger(action, onPressed: () => context.closeSheet(true)),
+            EmdButton.quiet(stay ?? FrameWords.of(context).cancel, onPressed: context.closeSheet<bool>),
+          ],
+          children: [if (signs.isNotEmpty) EmdSigns(signs)],
+        ),
+      ) ??
+      false;
 }
 
 class _TimeSheet extends StatefulWidget {
