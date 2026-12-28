@@ -158,14 +158,16 @@ class UploadNotifier extends Notifier<UploadStep> {
     state = FiledStep(record);
   }
 
+  /// Asks one hospital. Who goes back does not wait for the answer: what comes in is in the records all the same.
   Future<void> fetch(AbhaFacility place) async {
-    state = FetchStep(place);
+    final step = state = FetchStep(place);
+    bool gone() => !ref.mounted || state != step;
     try {
       final before = (await ref.read(recordOverviewProvider.future)).abhaCount;
       final after = (await _records.refresh(facilityId: place.id)).abhaCount;
-      if (ref.mounted) state = FiledStep.fetched(place, after > before ? after - before : 0);
+      if (!gone()) state = FiledStep.fetched(place, after > before ? after - before : 0);
     } on Failure catch (e) {
-      if (ref.mounted) state = FetchStep(place, stopped: e);
+      if (!gone()) state = FetchStep(place, stopped: e);
     }
   }
 }

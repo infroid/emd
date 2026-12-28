@@ -55,13 +55,9 @@ class PaperView extends ConsumerWidget {
 
   /// An allergy speaks up although it is no result.
   SignItem _state(BuildContext context) {
-    final r = record, alert = r.alert, flag = r.flag;
-    if (alert != null) {
-      return SignItem(
-        context.words.recordsAlert(alert.name),
-        icon: EmdIcons.exclamationTriangle,
-        tone: alert == RecordAlert.alert ? Tone.bad : Tone.warn,
-      );
+    final r = record, flag = r.flag, loud = alertTone(r.alert);
+    if (loud != null) {
+      return SignItem(context.words.recordsAlert(r.alert!.name), icon: EmdIcons.exclamationTriangle, tone: loud);
     }
     if (flag != null) {
       final tone = flagTone(flag);

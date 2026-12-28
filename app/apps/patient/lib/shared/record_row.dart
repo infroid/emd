@@ -27,7 +27,7 @@ class RecordRow extends StatelessWidget {
       title,
       lead: day == null ? _undated(r) : context.leafOfDay(day),
       sub: remark?.words ?? (from ? issuer ?? r?.detail : r?.detail),
-      subTone: remark?.tone ?? Tone.muted,
+      subTone: remark?.tone ?? alertTone(r?.alert) ?? Tone.muted,
       say: [title, if (day != null) context.say.date(day), ?issuer, ?r?.detail, ?remark?.words].join(', '),
       onPressed: () => context.open(r?.labReport == null ? 'recordDetail' : 'labDetail', {'id': id}),
     );

@@ -42,10 +42,10 @@ class UploadScreen extends ConsumerWidget {
     switch (step) {
       case PickStep() || FiledStep():
         context.back<void>();
-      case BlockedStep() || PlacesStep() || FetchStep(stopped: _?):
+      case BlockedStep() || PlacesStep():
         upload.toPick();
       case FetchStep():
-        break;
+        upload.toPlaces();
       case DraftStep(:final draftId) when ref.read(reviewProvider(draftId)).checked.isNotEmpty:
         final go = await context.sure(
           w.recordsDiscardAsk,

@@ -67,6 +67,13 @@ Tone flagTone(ResultFlag flag) => switch (flag) {
   _ => Tone.warn,
 };
 
+/// How loud an allergy is. Null: it has no such word.
+Tone? alertTone(RecordAlert? alert) => switch (alert) {
+  RecordAlert.alert => Tone.bad,
+  RecordAlert.caution => Tone.warn,
+  null => null,
+};
+
 Obj groupObj(RecordGroupId id) => switch (id) {
   RecordGroupId.tests => Obj.lab,
   RecordGroupId.medicines => Obj.pillbottle,
