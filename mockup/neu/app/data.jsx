@@ -15,7 +15,7 @@ const USER = {
 const CONTACTS = [
   { name: 'Aanya Patel', rel: 'Spouse', phone: '+91 98200 11991', tone: 'red', initials: 'AP', primary: true },
   { name: 'Raj Patel', rel: 'Father', phone: '+91 98860 22114', tone: 'blue', initials: 'RP' },
-  { name: 'Dr. Amita Rao', rel: 'Main doctor', phone: '+91 90080 77881', tone: 'blue', initials: 'AR' },
+  { name: 'Dr. Amita Rao', rel: 'Doctor', phone: '+91 90080 77881', tone: 'blue', initials: 'AR' },
 ];
 
 // Doctor catalogue. Fields mirror what a doctor fills into their own EMD
@@ -256,7 +256,7 @@ const ORGANS = {
   brain:   { label: 'Brain', icon: 'cpu', obj: 'brain', score: 88, status: 'Sharp', note: 'Cognitive markers strong. Sleep average 6.8h — aim for 7.5h.',
              metrics: [{ k: 'Sleep quality', v: '82%' }, { k: 'Stress load', v: 'Low' }, { k: 'Focus index', v: 'High' }], records: ['Sleep study · Mar 2026', 'Cognitive screen · 2025'] },
   heart:   { label: 'Heart', icon: 'heart-pulse', obj: 'heart', score: 76, status: 'Watch', note: 'Triglycerides are a little high. LDL and resting heart rate are fine.',
-             metrics: [{ k: 'Resting HR', get v() { return `${vitalNow('hr').current} bpm`; } }, { k: 'Blood pressure', get v() { return vitalNow('bp').current; } }, { k: 'VO\u2082 max', v: '38' }], records: ['Lipid Panel · Jun 2026', 'ECG · Jan 2026'] },
+             metrics: [{ k: 'Resting heart rate', get v() { return `${vitalNow('hr').current} bpm`; } }, { k: 'Blood pressure', get v() { return vitalNow('bp').current; } }, { k: 'VO\u2082 max', v: '38 mL/kg/min' }], records: ['Lipid Panel · Jun 2026', 'ECG · Jan 2026'] },
   lungs:   { label: 'Lungs', icon: 'lungs', obj: 'lungs', score: 71, status: 'Watch', note: 'Mild asthma, well-controlled with albuterol. Spirometry within range.',
              metrics: [{ k: 'SpO\u2082', v: '98%' }, { k: 'Peak flow', v: '540 L/min' }, { k: 'Asthma', v: 'Controlled' }], records: ['Spirometry · Feb 2026', 'Asthma action plan'] },
   liver:   { label: 'Liver', icon: 'database', obj: 'liver', score: 84, status: 'Healthy', note: 'Liver enzymes normal. Continue limiting alcohol and processed sugar.',
@@ -303,10 +303,10 @@ const ORGANS = {
 
 const NOTIFS = [
   { id: 1, obj: 'lab', title: 'Lipid panel results are in', sub: 'Bluebird Labs shared a new lab result', when: '12 min ago', unread: true, go: ['labDetail', { id: 'lipid' }] },
-  { id: 2, obj: 'inhaler', title: 'Albuterol refill running low', sub: '1 day of doses left — refill now', when: '2 h ago', unread: true, go: ['refillCart', { add: 5 }] },
+  { id: 2, obj: 'inhaler', title: 'Albuterol refill running low', sub: '1 dose left — refill now', when: '2 h ago', unread: true, go: ['refillCart', { add: 5 }] },
   { id: 3, obj: 'calendar', title: 'Appointment confirmed', sub: 'Dr. Amita Rao · Tue 16 Jun, 3:00 PM', when: 'Mon', unread: false, go: ['appointments', {}] },
-  { id: 4, obj: 'seen', title: 'Dr. Rao viewed your records', sub: 'Cardiology · ABHA consent expires in 7 days', when: '2 days ago', unread: false, go: ['abhaConsent', {}] },
-  { id: 5, obj: 'upload', title: 'Vault backed up', sub: '286 records synced', when: '20 May', unread: false },
+  { id: 4, obj: 'seen', title: 'Dr. Rao viewed your records', sub: 'Cardiology · ABHA consent expires in 7 days', when: '2 days ago', unread: false, go: ['abhaConsent', { tab: 'active' }] },
+  { id: 5, obj: 'upload', title: 'Records backed up', sub: '286 records synced', when: '20 May', unread: false },
 ];
 
 // ── ABHA (Ayushman Bharat Health Account) ──────────────────────────────────
@@ -315,8 +315,8 @@ const NOTIFS = [
 // artefacts (pending requests, active grants, history). ABDM stores no
 // records itself — they stay with providers and move over consent.
 const HI_TYPES = {
-  OPConsultation:     { label: 'OP consultation',   hi: 'ओपीडी परामर्श',   obj: 'stethoscope', icon: 'chat-square-text', tone: 'purple' },
-  DiagnosticReport:   { label: 'Diagnostic report', hi: 'जाँच रिपोर्ट',     obj: 'lab', icon: 'clipboard2-pulse', tone: 'blue' },
+  OPConsultation:     { label: 'Clinic visit',      hi: 'ओपीडी परामर्श',   obj: 'stethoscope', icon: 'chat-square-text', tone: 'purple' },
+  DiagnosticReport:   { label: 'Test report',       hi: 'जाँच रिपोर्ट',     obj: 'lab', icon: 'clipboard2-pulse', tone: 'blue' },
   Prescription:       { label: 'Prescription',      hi: 'पर्ची / दवाइयाँ',  obj: 'pillbottle', icon: 'capsule',              tone: 'amber' },
   DischargeSummary:   { label: 'Discharge summary', hi: 'डिस्चार्ज सारांश', obj: 'bed', icon: 'file-earmark-medical', tone: 'green' },
   ImmunizationRecord: { label: 'Immunization',      hi: 'टीकाकरण',         obj: 'vial', icon: 'shield-fill-plus',     tone: 'teal' },
@@ -405,7 +405,7 @@ const CAT_RECORDS = {
   contacts: [
     ['Aanya Patel', 'Spouse · primary', 'Notify', 'red'],
     ['Raj Patel', 'Father', 'Notify', 'amber'],
-    ['Dr. Amita Rao', 'Main doctor', 'Notify', 'blue'],
+    ['Dr. Amita Rao', 'Doctor', 'Notify', 'blue'],
   ],
   insurance: [
     ['Sample Health', 'Member · active', 'Active', 'green'],
@@ -588,7 +588,7 @@ const FAQS = [
   { group: 'Records & ABHA', icon: 'file-medical', tone: 'blue', qs: [
     ['Where do my records live?', 'Hospital and lab records stay with the place that made them and come to you over ABDM, with your consent. What you add yourself is kept in EaseMyDisease.'],
     ['How do I add an old paper report?', 'Open Records, tap the plus and take a photo. We read the values, you check them, and then they are filed.'],
-    ['Who can see my records?', 'Nobody without your consent. Open You, then Privacy, then Who saw my records to see every view. To stop someone, open ABHA, then Consent.'],
+    ['Who can see my records?', 'Nobody without your consent. Open You, then Privacy, then Who saw your records to see every view. To stop someone, open ABHA, then Consent.'],
   ] },
   { group: 'Consults & payments', icon: 'chat-dots', tone: 'purple', qs: [
     ['How do video consults work?', 'Pick a time, pay in the app and join from Appointments. Notes and prescriptions are in Records after the call.'],
@@ -604,7 +604,7 @@ const FAQS = [
 // ── Record access log (who saw what) ──────────────────────────────────────
 // `consent` ties a view to the consent that allowed it: the consent's own page shows the same views, never others
 const ACCESS_LOG = [
-  { who: 'Lakeside Hospital', org: 'Cardiology dept.', what: 'Viewed OP consultation', hi: 'OP परामर्श देखा', consent: 'c2', when: 'Yesterday · 5:40 PM', via: 'ABHA consent', tone: 'blue', initials: 'LH' },
+  { who: 'Lakeside Hospital', org: 'Cardiology dept.', what: 'Viewed clinic visit', hi: 'OP परामर्श देखा', consent: 'c2', when: 'Yesterday · 5:40 PM', via: 'ABHA consent', tone: 'blue', initials: 'LH' },
   { who: 'Dr. Amita Rao', org: 'Lakeside Hospital · Cardiology', what: 'Viewed lipid panel', hi: 'लिपिड पैनल देखा', consent: 'c3', when: 'Yesterday · 4:12 PM', via: 'ABHA consent', tone: 'blue', initials: 'AR' },
   { who: 'Dr. Rina Desai', org: 'Maple Clinic', what: 'Viewed vitamin D test', hi: 'विटामिन D जाँच देखी', consent: 'c1', when: '7 Jun · 10:22 AM', via: 'ABHA consent', tone: 'purple', initials: 'RD' },
   { who: 'Dr. Rina Desai', org: 'Maple Clinic', what: 'Viewed urine test', hi: 'मूत्र जाँच देखी', consent: 'c1', when: '7 Jun · 10:20 AM', via: 'ABHA consent', tone: 'purple', initials: 'RD' },
@@ -620,8 +620,8 @@ const ACTIVITY = [
   { obj: 'share', title: 'Records shared with Dr. Rao', sub: 'Cardiology · expires in 7 days', when: 'Yesterday · 4:10 PM', go: ['accessLog', {}] },
   { obj: 'tablet', title: 'Metformin refill requested', sub: '60 tablets · Maple Pharmacy', when: 'Yesterday · 9:30 AM', go: ['orderTrack', { id: 'ord1' }] },
   { obj: 'calendar', title: 'Visit on Tue 16 Jun confirmed', sub: 'Dr. Amita Rao · 3:00 PM', when: 'Mon · 2:22 PM', go: ['apptDetail', { id: 1 }] },
-  { obj: 'bell', title: 'SOS test alert — resolved', sub: 'Drill · contacts acknowledged', when: 'Sat · 9:14 PM', go: ['incidentDetail', { id: 'inc2' }] },
-  { obj: 'upload', title: 'Vault backed up', sub: '286 records synced', when: '20 May', go: null },
+  { obj: 'bell', title: 'SOS test', sub: 'Drill · nobody was told', when: 'Sat · 9:14 PM', go: ['incidentDetail', { id: 'inc2' }] },
+  { obj: 'upload', title: 'Records backed up', sub: '286 records synced', when: '20 May', go: null },
   { obj: 'cuff', title: 'BP logged — 124/79', sub: 'Within your target range', when: '19 May · 8:05 AM', go: ['vitalDetail', { metric: 'bp' }] },
   { obj: 'bed', title: 'Discharge summary fetched', sub: 'Orchid Hospital · via ABHA', when: '2 Feb', go: ['abhaRecords', {}] },
 ];

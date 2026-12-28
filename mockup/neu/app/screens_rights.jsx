@@ -216,7 +216,7 @@ function ScreenDataRights({ nav, params }) {
       {sheet === 'summary' && (
         <BottomSheet title="What we hold about you" onClose={close} foot={<div className="stack s">
           <MButton block onClick={() => { close(); ask('Data summary', 7); }}>Send me the full copy</MButton>
-          <MButton variant="quiet" block onClick={() => { close(); nav.push('accessLog'); }}>Who saw my records</MButton>
+          <MButton variant="quiet" block onClick={() => { close(); nav.push('accessLog'); }}>Who saw your records</MButton>
         </div>}>
           <Facts items={[['286', 'records'], ['9', 'medicines'], [A.linked ? A.consents.length : 0, 'ABHA consents']]} />
           <div className="gap" />

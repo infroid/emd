@@ -80,7 +80,7 @@ function ScreenRecordDetail({ nav, params }) {
 
 // ── What happened lately ──────────────────────────────────────────────
 // the whole sentence is the spoken name. The picture says what kind of thing it was, so the name on the page is its first words
-const vaEvent = (s) => vaPlain(s).replace(" & OCR'd", ' and read').replace('encrypted & ', '').replace('Vault', 'Records').replace(/^BP logged, (.*)$/, 'BP $1 logged');
+const vaEvent = (s) => vaPlain(s).replace(" & OCR'd", ' and read').replace('encrypted & ', '').replace(/^BP logged, (.*)$/, 'BP $1 logged');
 const vaShort = (s) => vaEvent(s).replace(/ added and read$| requested$| logged$| fetched$| alert, resolved$|^Records (?=shared)/g, '').replace(/ on \w{3} (?=\d)/, ' on ').replace(/^[a-z]/, (x) => x.toUpperCase());
 function ScreenActivity({ nav }) {
   const { ACTIVITY } = window.DB, groups = { Today: [], Yesterday: [], Earlier: [] };
@@ -96,7 +96,7 @@ function ScreenActivity({ nav }) {
           </React.Fragment>
         ))}
       </div>
-      <Foot><MButton variant="secondary" block icon="eye" onClick={() => nav.push('accessLog')}>Who saw my records</MButton></Foot>
+      <Foot><MButton variant="secondary" block icon="eye" onClick={() => nav.push('accessLog')}>Who saw your records</MButton></Foot>
     </>
   );
 }
@@ -113,7 +113,7 @@ function ScreenAccessLog({ nav }) {
   const report = () => { setOpen(null); nav.push('supportChat', { topic: 'Report record access' }); };
   return (
     <>
-      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Who saw my records" />
+      <MHeader leading={<MBack onClick={() => nav.pop()} />} title="Who saw your records" />
       <div className="scroll">
         {days.map(([d, views]) => (
           <React.Fragment key={d}>
@@ -123,7 +123,7 @@ function ScreenAccessLog({ nav }) {
         ))}
         <p className="small muted gap-t">Someone you don’t know? Tap to report.</p>
       </div>
-      <Foot><MButton variant="secondary" block onClick={() => nav.push('abhaConsent')}>Manage consents</MButton></Foot>
+      <Foot><MButton variant="secondary" block onClick={() => nav.push('abhaConsent', { tab: 'active' })}>Manage consents</MButton></Foot>
       {open && (
         <BottomSheet title={open[0].who} sub={`${day(open[0])}, ${vaPlain(open[0].org)}`} onClose={() => setOpen(null)}
           foot={<MButton variant="secondary" red block icon="flag" onClick={report}>Report this</MButton>}>

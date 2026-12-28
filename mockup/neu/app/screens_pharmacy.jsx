@@ -344,7 +344,7 @@ function ScreenOrderTrack({ nav, params = {} }) {
         </div>
         <div className="gap-l" />
         <Slab>
-          {isRiding(o) && <MRow lead={<Avatar name={o.partner} />} title={o.partner} sub={o.vehicle.replace(/^.* · /, '')} end={<MIconBtn icon="telephone" ariaLabel={`Call ${o.partner}`} onClick={() => nav.toast(`Calling ${o.partner.split(' ')[0]}`, 'telephone')} />} />}
+          {isRiding(o) && <MRow lead={<Avatar name={o.partner} />} title={o.partner} sub={o.vehicle.replace(/^.* · /, '')} end={<MIconBtn icon="telephone" ariaLabel={`Call ${o.partner}`} onClick={() => nav.toast(`Demo only. This would call ${o.partner.split(' ')[0]}`, 'telephone')} />} />}
           {(isRiding(o) || (o.pickup && !delivered)) && <MRow lead={<Avatar pic="key" />} title="Your code" sub={o.pickup ? 'Show it at the counter' : 'Give it at the door'} end={<b className="say num">{o.otp}</b>} />}
           <MRow lead={<Avatar pic="bag" />} title={n} value={o.total} chev onClick={() => setItems(true)} />
         </Slab>

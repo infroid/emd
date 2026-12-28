@@ -152,7 +152,6 @@ button.disc { cursor: pointer; }
 /* morning, midday, evening, night */
 .day4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: var(--t-small); color: var(--muted); } .day4 > span { display: grid; justify-items: center; gap: 4px; } .day4 b { font-size: var(--t-title); line-height: 1.2; font-weight: 700; color: var(--faint); } .day4 .on { color: var(--fg); font-weight: 600; } .day4 .on b { color: var(--fg); }
 .day4 .obj { width: 52px; height: 52px; } .day4 > span:not(.on) .obj { filter: grayscale(1); opacity: .28; }
-.day4.sm { display: inline-grid; flex-shrink: 0; grid-template-columns: repeat(4, 22px); gap: 5px; } .day4.sm .obj { width: 22px; height: 22px; }
 .spark { display: block; flex-shrink: 0; width: 72px; }
 /* dish: a round well that holds one of our objects, on screens about one moment */
 .dish { display: grid; place-items: center; width: var(--s, 200px); height: var(--s, 200px); margin: 8px auto 0; border-radius: 50%; background: var(--well); --dent: 1; --deep: 6px; }
@@ -280,7 +279,7 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
 @keyframes orbit { to { transform: rotate(1turn); } }
 
 /* ---------- small phones ---------- */
-@media (max-width: 379px) { .row > .av.lg:is(.face, .thing) { width: 84px; height: 84px; } .talk-bar { gap: 8px; padding-inline: 16px; } .talk-bar input { padding-inline: 14px; } }
+@media (max-width: 379px) { .row > .av.lg:is(.face, .thing) { width: 84px; height: 84px; } .talk-bar { gap: 8px; padding-inline: 16px; } .talk-bar input { padding-inline: 14px; } .head .pair { justify-content: center; } .head .pair .av { display: none; } }
 @media (max-width: 359px) {
   .row .v small { display: block; margin-left: 0; } .row { gap: 12px; } .pair .row { gap: 8px; }
   .rings .t, .times button { font-size: var(--t-small); }
@@ -293,6 +292,7 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
   .stage.bare .moment { padding: 0; gap: 4px; } .stage.bare .moment h2 { margin-top: 8px; } .stage.bare .moment + .gap { height: 12px; }
   .stage.bare .moment:not(.s) > :is(.dial, .dish) { --s: 132px !important; margin-top: 4px; } .stage.bare .moment > .dial .disc { width: calc(100% - 28px); height: calc(100% - 28px); }
   .stage.bare .way .end .av.lg { width: 68px; height: 68px; } .stage.bare .way .road { margin: 27px -24px 0; } .stage.bare .way .road .obj { left: calc(34px + var(--at) * (100% - 68px)); }
+  .stage.bare .sheet .dial:not(.mini) { --s: 136px !important; } .stage.bare .sheet .dial:not(.mini) .disc { width: calc(100% - 28px); height: calc(100% - 28px); padding: 4px; }
 }
 /* ---------- Hindi: the letters hang from a line, so no tight spacing, and more room between lines ---------- */
 :lang(hi) { letter-spacing: 0 !important; word-spacing: .05em; } :is(h1, h2, h3, .say, .btn, .t, .s, .keys button, .signs li):lang(hi) { line-height: 1.45; }

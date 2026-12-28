@@ -96,7 +96,7 @@ function ScreenCompliance({ nav }) {
         <Slab label={topic}>{rules.map(r => <MRow key={r.name} title={r.name} sub={r.say} onClick={() => setOpen(r)} />)}</Slab>
         <SectionLabel>What you can do</SectionLabel>
         <Slab>
-          <MRow pic="seen" title="Who saw my records" onClick={() => nav.push('accessLog')} />
+          <MRow pic="seen" title="Who saw your records" onClick={() => nav.push('accessLog')} />
           <MRow pic="scales" title="Your data rights" onClick={() => nav.push('dataRights')} />
           <MRow pic="letter" title="Make a complaint" onClick={() => nav.push('grievance')} />
         </Slab>

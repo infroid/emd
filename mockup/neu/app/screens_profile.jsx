@@ -198,7 +198,7 @@ function ScreenPrivacy({ nav }) {
         </> : <Moment small obj="shield" title="No one can see your records" />}
         <SectionLabel>Your data</SectionLabel>
         <Keys items={[
-          { obj: 'seen', label: 'Who saw my records', onClick: () => nav.push('accessLog') },
+          { obj: 'seen', label: 'Who saw your records', onClick: () => nav.push('accessLog') },
           { obj: 'scales', label: 'Your rights', aria: 'Your rights: see, correct, erase, complain', onClick: () => nav.push('dataRights') },
           { obj: 'pdf', label: 'Export', aria: 'Export all data, as FHIR and PDF', onClick: () => offline('Nothing was exported') || nav.toast('Preparing it. We will tell you when it is ready', 'download') },
           { obj: 'key', label: 'Stop all sharing', onClick: () => setSheet('revoke') },

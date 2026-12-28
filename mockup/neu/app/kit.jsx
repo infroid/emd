@@ -36,15 +36,16 @@ function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 
 }
 
 // Small dials side by side: [{ n + u (number, unit) | obj | icon | name (a face), value, min, max, lo, hi, tone, label, s, onClick, aria }]
-// The ring says how much, the disc says of what, one or two words under it say the name. Without value the ring stays empty
+// The ring says how much, the disc says of what, one or two words under it say the name. Without value the ring stays empty.
+// Name every prop here: `...rest` in more than one file breaks the page without a build step, where all files share one scope
 function Rings({ items, cols = 3, size = 88 }) {
   return (
     <div className="rings" style={{ '--cols': cols }}>
-      {items.filter(Boolean).map(({ n, u, obj, icon, name, label, s, tone, onClick, aria, ...ring }) => {
+      {items.filter(Boolean).map(({ n, u, obj, icon, name, label, s, tone, onClick, aria, value, min, max, lo, hi, parts }) => {
         const Tag = onClick ? 'button' : 'div';
         return (
           <Tag key={label} type={onClick ? 'button' : undefined} role={onClick ? undefined : 'group'} aria-label={aria} onClick={onClick}>
-            <Dial mini size={size} tone={tone} {...ring}>{n != null ? <><b className="n">{n}</b>{u && <span className="u">{u}</span>}</> : name ? <Avatar name={name} /> : obj ? <Obj name={obj} /> : <I name={icon} />}</Dial>
+            <Dial mini size={size} tone={tone} value={value} min={min} max={max} lo={lo} hi={hi} parts={parts}>{n != null ? <><b className="n">{n}</b>{u && <span className="u">{u}</span>}</> : name ? <Avatar name={name} /> : obj ? <Obj name={obj} /> : <I name={icon} />}</Dial>
             <span className="t">{label}</span>{s && <span className={`s ${tone === 'late' ? 'bad' : tone === 'watch' ? 'warn' : ''}`}>{s}</span>}
           </Tag>
         );
@@ -68,8 +69,8 @@ function Path({ items, label }) {
 }
 // When a medicine is due: morning, midday, evening, night with the amount under each, as doctors write it (1-0-0-1). at: four amounts, '?' if none was recorded. names: the four words in another language
 const dayWords = (at) => window.DB.DAY_PARTS.filter((_, i) => at[i]).map(([, w], i) => (i ? w.toLowerCase() : w)).join(' and ');
-function DoseDay({ at, small, label, names }) {
-  return <span className={`day4 ${small ? 'sm' : ''}`} role="img" aria-label={label || dayWords(at)}>{window.DB.DAY_PARTS.map(([obj, w], i) => <span key={w} className={at[i] ? 'on' : ''}><Obj name={obj} />{!small && <><b>{at[i] || '0'}</b>{names ? names[i] : w}</>}</span>)}</span>;
+function DoseDay({ at, label, names }) {
+  return <span className="day4" role="img" aria-label={label || dayWords(at)}>{window.DB.DAY_PARTS.map(([obj, w], i) => <span key={w} className={at[i] ? 'on' : ''}><Obj name={obj} /><b>{at[i] || '0'}</b>{names ? names[i] : w}</span>)}</span>;
 }
 // a leaf of a calendar, in front of a row: day and month
 function Leaf({ d, m }) { return <span className="leaf" aria-hidden="true"><b>{d}</b>{m}</span>; }

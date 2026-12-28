@@ -81,7 +81,7 @@ function ScreenAbhaHub({ nav }) {
         <div className="gap-l" />
         <Slab>
           <MRow pic="abha" title={tr('ABHA profile', 'ABHA प्रोफ़ाइल')} onClick={go('abhaProfile')} />
-          <MRow pic="phone" title={tr('ABDM helpline', 'ABDM हेल्पलाइन')} value="14477" chev={false} onClick={() => nav.toast(tr('Calling the ABDM helpline 14477', 'ABDM हेल्पलाइन 14477 पर कॉल'), 'telephone')} />
+          <MRow pic="phone" title={tr('ABDM helpline', 'ABDM हेल्पलाइन')} value="14477" chev={false} onClick={() => nav.toast(tr('Demo only. This would call 14477', 'यह डेमो है। असली ऐप 14477 पर कॉल करेगा'), 'telephone')} />
         </Slab>
       </div>
     </>

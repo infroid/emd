@@ -123,7 +123,7 @@ function UpReview({ nav, meta, fields, setFields, cat, setCat, onSave }) {
 }
 
 // ── The flow ──────────────────────────────────────────────────────────
-function ScreenUpload({ nav }) {
+function ScreenUpload({ nav, params }) {
   const P = usePatient(), name = (P && P.active && P.active.name) || 'You';
   const fresh = () => OCR_INIT.map(f => { const v = f.k === 'Patient' ? name : f.v; return { ...f, v, read: v }; });
   const [stage, setStage] = useState('pick');   // pick, perm, provider, upload, reading, error, review, filed
@@ -168,7 +168,7 @@ function ScreenUpload({ nav }) {
 
   return (
     <>
-      {stage !== 'filed' && <MHeader title={{ review: 'Check and save', provider: 'Hospital or lab' }[stage] || 'Add a record'} sub={stage === 'review' && 'Nothing is saved yet'} leading={<MBack onClick={back} />}
+      {stage !== 'filed' && <MHeader title={{ review: 'Check and save', provider: 'Hospital or lab' }[stage] || 'Add a record'} sub={stage === 'review' ? 'Nothing is saved yet' : stage === 'pick' && params && params.claim ? `For your ${params.claim} claim` : undefined} leading={<MBack onClick={back} />}
         trailing={stage === 'review' && <MIconBtn icon="three-dots" ariaLabel="More" onClick={() => setMenu(true)} />} />}
       {menu && <MMenu onClose={() => setMenu(false)} items={[
         { icon: 'file-earmark-lock', label: 'Save the original only', onClick: () => file('original') },

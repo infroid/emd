@@ -48,7 +48,7 @@ window.SCREENS = {
   family:       { comp: ScreenFamily },
   insurance:    { comp: ScreenInsurance },
   notifPrefs:   { comp: ScreenNotifPrefs },
-  language:     { comp: ScreenLanguage },
+  language:     { hi: true, comp: ScreenLanguage },
   privacy:      { comp: ScreenPrivacy },
   notifications:{ comp: ScreenNotifications },
 
@@ -121,8 +121,8 @@ window.SCREENS = {
   waBook:    { comp: ScreenWaBook },
   waFollow:  { comp: ScreenWaFollow },
   pxVisit:   { hi: true, comp: ScreenPxVisit },
-  pxCheckin: { comp: ScreenPxCheckin },
-  pxConsent: { comp: ScreenPxConsent },
+  pxCheckin: { hi: true, comp: ScreenPxCheckin },
+  pxConsent: { hi: true, comp: ScreenPxConsent },
 };
 
 // Deep links for screenshots and for links from docs/plan: ?s=<screen key>&p=<JSON params>&t=dark. `sample` is what a screen shows when it is opened without params
