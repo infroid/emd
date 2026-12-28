@@ -509,6 +509,7 @@
       }
     }
   },
+  "dayRepliesMissing": "Replies could not be loaded",
   "dayAfterThat": "After that",
   "dayNobody": "No one is waiting",
   "dayAddWalkIn": "Add a walk-in",
@@ -565,6 +566,14 @@
   "dayNeedsYou": "Needs you",
   "dayRoutine": "Routine",
   "dayRedFlag": "Possible red flag",
+  "dayRedFlagWith": "Possible red flag: {symptoms}",
+  "@dayRedFlagWith": {
+    "placeholders": {
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
   "dayPleaseReview": "Please review",
   "dayAMessage": "A message",
   "daySaySymptoms": "{name}: {symptoms}",

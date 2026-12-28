@@ -32,9 +32,12 @@ class _DoctorChatPageState extends ConsumerState<DoctorChatPage> with Busy {
     return sent;
   }
 
-  Future<void> _call(String phone) async {
-    await ref.read(phoneToolsProvider).call(phone);
-    await attempt(() => ref.read(clinicRepository).noteCall(widget.replyId));
+  Future<void> _call(String number) async {
+    final phone = ref.read(phoneToolsProvider), clinic = ref.read(clinicRepository);
+    await attempt(() async {
+      await phone.call(number);
+      await clinic.noteCall(widget.replyId);
+    });
   }
 
   @override
@@ -44,6 +47,7 @@ class _DoctorChatPageState extends ConsumerState<DoctorChatPage> with Busy {
     return ChatPage(
       title: reply?.name ?? w.linkPagesChat,
       sub: w.linkPagesOnWhatsApp,
+      face: reply == null ? null : EmdAvatar(initialsOf(reply.name), pic: pictureOf(reply.name), size: 34),
       onCall: reply?.phone == null ? null : () => _call(reply!.phone!),
       lines: reply?.messages.length ?? 0,
       onSend: reply == null ? null : _write,

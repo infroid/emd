@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -25,27 +23,28 @@ class ReplyCard extends ConsumerStatefulWidget {
   ConsumerState<ReplyCard> createState() => _ReplyCardState();
 }
 
-class _ReplyCardState extends ConsumerState<ReplyCard> with Busy {
+class _ReplyCardState extends ConsumerState<ReplyCard> with Busy, Settling {
   /// The same on every try, so that a lost answer does not offer two visits.
-  final _offerKey = newKey();
-
-  /// "Mark as done" comes to the place of the button before it, so a double tap must not reach it.
-  Timer? _settling;
+  var _offerKey = newKey();
   PatientReply get _reply => widget.reply;
   ClinicRepository get _clinic => ref.read(clinicRepository);
 
+  /// The next patient, or the next step of this one, comes to the place that was just pressed.
   @override
-  void dispose() {
-    _settling?.cancel();
-    super.dispose();
+  void didUpdateWidget(ReplyCard old) {
+    super.didUpdateWidget(old);
+    final next = old.reply.id != _reply.id;
+    if (next) _offerKey = newKey();
+    if (next || old.reply.answered != _reply.answered) settle();
   }
 
-  void _settle() => _settling = Timer(const Duration(milliseconds: 900), () => _settling = null);
-
   Future<void> _call() async {
-    _settle();
-    await ref.read(phoneToolsProvider).call(_reply.phone!);
-    await attempt(() => _clinic.noteCall(_reply.id));
+    if (settling) return;
+    final reply = _reply, clinic = _clinic, phone = ref.read(phoneToolsProvider);
+    await attempt(() async {
+      await phone.call(reply.phone!);
+      await clinic.noteCall(reply.id);
+    });
   }
 
   Future<void> _offer() async {
@@ -58,13 +57,17 @@ class _ReplyCardState extends ConsumerState<ReplyCard> with Busy {
         _ => null,
       },
     );
-    if (!done || !mounted || now.offeredVisit == null) return;
+    if (!done) return;
+    // a second visit is another offer: with the old key the server would repeat its first answer
+    _offerKey = newKey();
+    if (!mounted || now.offeredVisit == null) return;
     context.toast(context.words.dayOffered(context.say.time(now.offeredVisit!.startsAt)), icon: EmdIcons.calendar4);
   }
 
   Future<void> _done() async {
-    if (_settling != null || !await attempt(() => _clinic.setReplyDone(_reply.id, done: true)) || !mounted) return;
-    context.toast(context.words.dayIsDone(_reply.name));
+    final reply = _reply;
+    if (settling || !await attempt(() => _clinic.setReplyDone(reply.id, done: true)) || !mounted) return;
+    context.toast(context.words.dayIsDone(reply.name));
     widget.onDone();
   }
 

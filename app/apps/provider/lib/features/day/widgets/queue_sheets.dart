@@ -56,11 +56,10 @@ class _PersonSheet extends ConsumerStatefulWidget {
 }
 
 class _PersonSheetState extends ConsumerState<_PersonSheet> with Busy {
-  QueuedVisit get _visit => widget.visit;
-
   Future<void> _takeNext() async {
-    if (!await attempt(() => ref.read(clinicRepository).takeNext(_visit.id), refused: _refused) || !mounted) return;
-    context.toast(context.words.dayIsNext(context.firstNameOf(_visit.name, starts: true)));
+    final QueuedVisit(:id, :name) = widget.visit;
+    if (!await attempt(() => ref.read(clinicRepository).takeNext(id), refused: _refused) || !mounted) return;
+    context.toast(context.words.dayIsNext(context.firstNameOf(name, starts: true)));
     context.closeSheet<void>();
   }
 
@@ -68,27 +67,29 @@ class _PersonSheetState extends ConsumerState<_PersonSheet> with Busy {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, fee = _visit.fee;
+    final w = context.words, queue = ref.watch(clinicDayProvider).value?.queue;
+    // they may arrive or pay while the sheet is open
+    final visit = queue?.where((v) => v.id == widget.visit.id).firstOrNull ?? widget.visit, fee = visit.fee;
     return EmdSheet(
-      title: context.patientName(_visit.name),
-      sub: [?_visit.reason, context.ageAndSex(_visit.age, _visit.sex) ?? w.dayAgeNotRecorded].join(', '),
+      title: context.patientName(visit.name),
+      sub: [?visit.reason, context.ageAndSex(visit.age, visit.sex) ?? w.dayAgeNotRecorded].join(', '),
       foot: [
-        if (_visit.here)
+        if (visit.here)
           EmdButton.secondary(w.dayTakeNext, onPressed: busy ? null : _takeNext)
         else
           EmdButton.quiet(w.close, onPressed: context.closeSheet<void>),
       ],
       children: [
         EmdSigns([
-          SignItem(context.say.time(_visit.startsAt), obj: Obj.clock),
+          SignItem(context.say.time(visit.startsAt), obj: Obj.clock),
           SignItem(
-            _visit.here ? w.dayHereWaiting : w.dayNotHereSign,
+            visit.here ? w.dayHereWaiting : w.dayNotHereSign,
             obj: Obj.pin,
-            tone: _visit.here ? Tone.plain : Tone.warn,
+            tone: visit.here ? Tone.plain : Tone.warn,
           ),
           SignItem(
-            w.dayBookedOn(_visit.bookedBy.name),
-            obj: switch (_visit.bookedBy) {
+            w.dayBookedOn(visit.bookedBy.name),
+            obj: switch (visit.bookedBy) {
               VisitSource.whatsapp => Obj.chat,
               VisitSource.app => Obj.mobile,
               VisitSource.walkIn => Obj.hospital,

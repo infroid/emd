@@ -55,6 +55,43 @@ void main() {
     expect((await replies(phone)).refillRequests.where((r) => r.approvedAt != null).single.medicine, 'Telmisartan');
   });
 
+  testWidgets('a second tap on "Mark as done" does not call the next patient', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
+    await phone.press('Call Arjun');
+    await tester.pump(const Duration(seconds: 1));
+    await phone.press('Mark as done');
+    await phone.press('Call Sunita');
+    expect((await replies(phone)).replies.where((r) => r.id == 'r-sunita').single.calledAt, isNull);
+  });
+
+  testWidgets('when somebody cannot come, a second visit can be offered', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
+    await phone.press('Offer a visit today');
+    final arjun = phone.server.live<Map<String, Object?>>('getFollowUps')['replies']! as List;
+    final offer = (arjun.first as Map)['offeredVisit'] as Map..['answer'] = 'other_time';
+    phone.memory.invalidate(followUpsProvider);
+    await phone.wait();
+    expect(find.textContaining('Arjun cannot come'), findsOneWidget);
+    await phone.press('Offer a visit today');
+    final now = (await replies(phone)).replies.first.offeredVisit!;
+    expect(now.answer, VisitOfferAnswer.waiting);
+    expect(now.startsAt.isAfter(DateTime.parse(offer['startsAt'] as String)), isTrue);
+  });
+
+  testWidgets('without a number an offered visit alone does not close a red flag, a message does', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
+    final all = phone.server.live<Map<String, Object?>>('getFollowUps')['replies']! as List;
+    (all.first as Map).remove('phone');
+    phone.memory.invalidate(followUpsProvider);
+    await phone.wait();
+    await phone.press('Offer a visit today');
+    expect(find.text('Mark as done'), findsNothing);
+    phone.clock.skip(const Duration(minutes: 1));
+    await phone.memory.read(clinicRepository).writeTo('r-arjun', 'Kripya aaj aaiye', key: newKey());
+    await phone.wait();
+    expect(find.text('Mark as done'), findsOneWidget);
+  });
+
   testWidgets('a walk-in needs a name, and then has a time', (tester) async {
     final phone = await openPhone(tester, const ProviderApp());
     await phone.press('Add a walk-in');
