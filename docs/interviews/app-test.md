@@ -49,13 +49,16 @@ One phone for all eight, else you compare phones and not people. Borrow one befo
 
 Steps for the app file:
 
-1. Send the two files, patient and clinic, to the phone by cable or your own Drive. Do not post them anywhere.
-2. Tap a file, allow "install unknown apps" for the app you opened it from, and install.
-3. Switch that permission off again.
+1. Remove an older build of the app first, else the phone may refuse the new one.
+2. Send the two files, patient (44 MB) and clinic (37 MB), to the phone by cable or your own Drive. Do not post them anywhere, and do not put them in this public repo.
+3. Tap a file, allow "install unknown apps" for the app you opened it from, and install.
+4. Switch that permission off again.
+
+The files have no permission to use the internet, so nothing that people type can leave the phone. They are for tests only, not for a store.
 
 Google already blocks unknown apps in four countries, not in India. The rest of the world follows in 2027 ([Google's questions page](https://developer.android.com/developer-verification/guides/faq), checked 28 Dec 2026). If the phone refuses, installing by cable with Google's `adb` tool stays allowed.
 
-**Hold the word SAMPLE in the top corner** to open the test panel: screens, offline, new account, clear edges. (It comes with the build for the test, the preview of 28 Dec does not have it.) **Between two people**, swipe the app away and open it again. Everything they typed is gone.
+**Hold the word SAMPLE in the top corner** to open the test panel: screens, offline, new account, and from build 2 clear edges. **Between two people**, swipe the app away and open it again. Everything they typed is gone.
 
 ### Check the phone first (10 minutes, alone)
 
@@ -66,6 +69,7 @@ The [tech page](../architecture.md) names this as its open risk: nobody has time
 - [ ] Every task below can be done
 - [ ] Next to a window you can still read the small grey words
 - [ ] In flight mode nothing breaks
+- [ ] Call 112 in the app opens nothing on the phone. If the phone's own dialler opens, do not use this build: a phone without a SIM card can still reach 112
 
 If scrolling jerks, stop and fix that first. People will blame themselves for a slow phone.
 
