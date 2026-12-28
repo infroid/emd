@@ -991,7 +991,7 @@ class AppWordsHi extends AppWords {
   String get medicinesIngredientEg => 'जैसे Acetaminophen';
 
   @override
-  String get medicinesChecked => 'आपकी एलर्जी से मिलाया जाता है';
+  String get medicinesChecked => 'नाम आपकी एलर्जी से मिलाए जाते हैं';
 
   @override
   String get medicinesNoAllergies => 'आपकी कोई एलर्जी दर्ज नहीं है';
@@ -1032,6 +1032,12 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String medicinesForEach(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {'otic': 'हर कान के लिए', 'other': 'हर आँख के लिए'});
+    return '$_temp0';
+  }
+
+  @override
   String get medicinesSideMissing => 'एक चुनें';
 
   @override
@@ -1063,6 +1069,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get medicinesMinutes => 'मिनट';
+
+  @override
+  String get medicinesMin => 'मिनट';
 
   @override
   String get medicinesNoFixed => 'कोई तय समय नहीं';
@@ -1129,6 +1138,9 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get medicinesSeeNames => 'नाम देखें';
+
+  @override
   String medicinesOnlyNames(String who) {
     return '$who को ये नाम दिखेंगे।';
   }
@@ -1168,6 +1180,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get medicinesNotShared => 'आप ऑफ़लाइन हैं। कुछ साझा नहीं हुआ';
+
+  @override
+  String get medicinesNoAnswer => 'अभी जवाब नहीं आया। फिर दबाएँ, साझा एक ही बार होगा';
 
   @override
   String get medicinesListChanged => 'आपकी जानकारी बदल गई है। फिर से देखें';

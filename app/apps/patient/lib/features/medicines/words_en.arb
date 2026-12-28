@@ -631,7 +631,7 @@
   },
   "medicinesIngredientIf": "Active ingredient, if you know it",
   "medicinesIngredientEg": "Such as Acetaminophen",
-  "medicinesChecked": "Checked against your allergies",
+  "medicinesChecked": "Names are checked against your allergies",
   "medicinesNoAllergies": "You have no allergies recorded",
   "medicinesNotChecked": "Not checked against your allergies",
   "medicinesByIf": "Prescribed by, if anyone",
@@ -657,6 +657,14 @@
       }
     }
   },
+  "medicinesForEach": "{route, select, otic{For each ear} other{For each eye}}",
+  "@medicinesForEach": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
   "medicinesSideMissing": "Pick one",
   "medicinesDontKnow": "I don’t know",
   "medicinesDontKnowNote": "Then you can’t log a dose yet",
@@ -668,6 +676,7 @@
   "medicinesDayNight": "day and night",
   "medicinesHours": "Hours",
   "medicinesMinutes": "Minutes",
+  "medicinesMin": "Min",
   "medicinesNoFixed": "No fixed times",
   "medicinesNoFixedDo": "Log each dose. We count what is left.",
   "medicinesFoodAsk": "With food?",
@@ -719,6 +728,7 @@
       }
     }
   },
+  "medicinesSeeNames": "See the names",
   "medicinesOnlyNames": "{who} would see these names.",
   "@medicinesOnlyNames": {
     "placeholders": {
@@ -764,6 +774,7 @@
     }
   },
   "medicinesNotShared": "You are offline. Nothing was shared",
+  "medicinesNoAnswer": "No answer yet. Press again, it shares only once",
   "medicinesListChanged": "Your details have changed. Check them again",
   "medicinesPartnerAway": "{who} can’t be reached. Nothing was shared",
   "@medicinesPartnerAway": {

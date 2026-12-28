@@ -1604,7 +1604,7 @@ abstract class AppWords {
   /// No description provided for @medicinesChecked.
   ///
   /// In en, this message translates to:
-  /// **'Checked against your allergies'**
+  /// **'Names are checked against your allergies'**
   String get medicinesChecked;
 
   /// No description provided for @medicinesNoAllergies.
@@ -1673,6 +1673,12 @@ abstract class AppWords {
   /// **'{route, select, otic{Which ear?} other{Which eye?}}'**
   String medicinesWhichSide(String route);
 
+  /// No description provided for @medicinesForEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{route, select, otic{For each ear} other{For each eye}}'**
+  String medicinesForEach(String route);
+
   /// No description provided for @medicinesSideMissing.
   ///
   /// In en, this message translates to:
@@ -1738,6 +1744,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Minutes'**
   String get medicinesMinutes;
+
+  /// No description provided for @medicinesMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get medicinesMin;
 
   /// No description provided for @medicinesNoFixed.
   ///
@@ -1835,6 +1847,12 @@ abstract class AppWords {
   /// **'{n, plural, =0{No medicines} =1{1 medicine} other{{n} medicines}}'**
   String medicinesMedicines(int n);
 
+  /// No description provided for @medicinesSeeNames.
+  ///
+  /// In en, this message translates to:
+  /// **'See the names'**
+  String get medicinesSeeNames;
+
   /// No description provided for @medicinesOnlyNames.
   ///
   /// In en, this message translates to:
@@ -1900,6 +1918,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You are offline. Nothing was shared'**
   String get medicinesNotShared;
+
+  /// No description provided for @medicinesNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer yet. Press again, it shares only once'**
+  String get medicinesNoAnswer;
 
   /// No description provided for @medicinesListChanged.
   ///

@@ -1000,7 +1000,7 @@ class AppWordsEn extends AppWords {
   String get medicinesIngredientEg => 'Such as Acetaminophen';
 
   @override
-  String get medicinesChecked => 'Checked against your allergies';
+  String get medicinesChecked => 'Names are checked against your allergies';
 
   @override
   String get medicinesNoAllergies => 'You have no allergies recorded';
@@ -1041,6 +1041,12 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String medicinesForEach(String route) {
+    String _temp0 = intl.Intl.selectLogic(route, {'otic': 'For each ear', 'other': 'For each eye'});
+    return '$_temp0';
+  }
+
+  @override
   String get medicinesSideMissing => 'Pick one';
 
   @override
@@ -1072,6 +1078,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get medicinesMinutes => 'Minutes';
+
+  @override
+  String get medicinesMin => 'Min';
 
   @override
   String get medicinesNoFixed => 'No fixed times';
@@ -1150,6 +1159,9 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get medicinesSeeNames => 'See the names';
+
+  @override
   String medicinesOnlyNames(String who) {
     return '$who would see these names.';
   }
@@ -1189,6 +1201,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get medicinesNotShared => 'You are offline. Nothing was shared';
+
+  @override
+  String get medicinesNoAnswer => 'No answer yet. Press again, it shares only once';
 
   @override
   String get medicinesListChanged => 'Your details have changed. Check them again';
