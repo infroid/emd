@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/consent_language.dart';
 import '../../shared/consent_picture.dart';
+import '../../shared/or_gone.dart';
 import 'consents_controller.dart';
 import 'widgets/consent_details.dart';
 import 'widgets/consent_gone.dart';

@@ -434,6 +434,186 @@ class AppWordsEn extends AppWords {
   String get abhaConsentReportFailed => 'That did not work. The report was not sent';
 
   @override
+  String get abhaEmergencyTitle => 'Emergency access';
+
+  @override
+  String get abhaEmergencyClosed => 'Closed';
+
+  @override
+  String get abhaEmergencyClosedSub => 'No doctor or hospital can ask for your records in an emergency.';
+
+  @override
+  String get abhaEmergencyOpen => 'Open on request';
+
+  @override
+  String get abhaEmergencyOpenSub => 'Nothing is shared until a verified doctor or hospital asks.';
+
+  @override
+  String get abhaEmergencyAllow => 'Allow emergency requests';
+
+  @override
+  String abhaEmergencyLength(String length) {
+    String _temp0 = intl.Intl.selectLogic(length, {
+      'oneDay': '24 hours',
+      'sevenDays': '7 days',
+      'other': 'Pick a date',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String abhaEmergencyLasts(String time) {
+    return 'Each lasts $time';
+  }
+
+  @override
+  String abhaEmergencyUntil(String when) {
+    return 'Until $when';
+  }
+
+  @override
+  String get abhaEmergencyCanRead => 'They can read only';
+
+  @override
+  String get abhaEmergencyIfAllowed => 'If allowed, they can read only';
+
+  @override
+  String get abhaEmergencyNotThese => 'No reports or prescriptions';
+
+  @override
+  String get abhaEmergencyTold => 'You are always told, and it is logged.';
+
+  @override
+  String get abhaEmergencyAlwaysTold => 'You are always told.';
+
+  @override
+  String get abhaEmergencyChanges => 'Changes';
+
+  @override
+  String get abhaEmergencyNoChanges => 'No changes yet';
+
+  @override
+  String abhaEmergencyChange(String change) {
+    String _temp0 = intl.Intl.selectLogic(change, {
+      'turnedOn': 'Turned on',
+      'turnedOff': 'Turned off',
+      'other': 'Ended by itself',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaEmergencySayHistory => 'Consent history';
+
+  @override
+  String get abhaEmergencyAsk => 'Turn on emergency access?';
+
+  @override
+  String get abhaEmergencyEach => 'Each request lasts';
+
+  @override
+  String get abhaEmergencyEnds => 'Ends';
+
+  @override
+  String get abhaEmergencyPick => 'Pick a date and a time';
+
+  @override
+  String get abhaEmergencyWhichDay => 'Which day?';
+
+  @override
+  String get abhaEmergencyWhichTime => 'What time?';
+
+  @override
+  String get abhaEmergencyFuture => 'Choose a time in the future.';
+
+  @override
+  String get abhaEmergencyUnlock => 'Unlock phone and turn on';
+
+  @override
+  String get abhaEmergencyTurningOn => 'Turning on…';
+
+  @override
+  String get abhaEmergencyLeave => 'Leave it off';
+
+  @override
+  String get abhaEmergencyLocked => 'Your phone was not unlocked. Emergency access stays off.';
+
+  @override
+  String get abhaEmergencyOffline => 'You are offline. Emergency access stays off.';
+
+  @override
+  String get abhaEmergencyUnsure => 'No answer came. It may be on, so check the switch.';
+
+  @override
+  String get abhaEmergencyFailed => 'That did not work. Emergency access stays off.';
+
+  @override
+  String get abhaEmergencyIsOn => 'Emergency access is on';
+
+  @override
+  String get abhaEmergencyIsOff => 'Emergency access is off';
+
+  @override
+  String get abhaEmergencyStillOnOffline => 'You are offline. Emergency access is still on';
+
+  @override
+  String get abhaEmergencyMaybeOn => 'No answer came. Emergency access may still be on';
+
+  @override
+  String get abhaEmergencyStillOn => 'That did not work. Emergency access is still on';
+
+  @override
+  String get abhaLinkedRecords => 'Linked records';
+
+  @override
+  String get abhaLinkedRecordsRefresh => 'Refresh records';
+
+  @override
+  String get abhaLinkedRecordsFetching => 'Fetching from ABDM…';
+
+  @override
+  String get abhaLinkedRecordsNew => 'New this week';
+
+  @override
+  String get abhaLinkedRecordsEarlier => 'Earlier';
+
+  @override
+  String get abhaLinkedRecordsAll => 'All records';
+
+  @override
+  String get abhaLinkedRecordsVisit => 'Visit';
+
+  @override
+  String get abhaLinkedRecordsFrom => 'Where these come from';
+
+  @override
+  String get abhaLinkedRecordsFromSub => 'Fetched over ABDM. The hospital or lab keeps the original.';
+
+  @override
+  String get abhaLinkedRecordsLink => 'Link a hospital or lab';
+
+  @override
+  String get abhaLinkedRecordsNone => 'No records yet';
+
+  @override
+  String get abhaLinkedRecordsNoneSub => 'Link a hospital or lab to bring them here.';
+
+  @override
+  String get abhaLinkedRecordsDone => 'Your records are up to date';
+
+  @override
+  String get abhaLinkedRecordsOffline => 'You are offline. Your saved records are here';
+
+  @override
+  String get abhaLinkedRecordsAbdm => 'ABDM did not answer. Try again later';
+
+  @override
+  String get abhaLinkedRecordsFacility => 'A hospital or lab did not answer. Try again later';
+
+  @override
+  String get abhaLinkedRecordsNotLinked => 'Link a hospital or lab first';
+
+  @override
   String get doctorsTitle => 'Find a doctor';
 
   @override
@@ -3336,6 +3516,48 @@ class AppWordsEn extends AppWords {
 
   @override
   String get pharmacyOrderMore => 'Order refills';
+
+  @override
+  String get privacyArtefactBack => 'Go back';
+
+  @override
+  String get privacyArtefactLogged => 'Every view logged';
+
+  @override
+  String get privacyArtefactStop => 'Stop any time';
+
+  @override
+  String get privacyArtefactSigned => 'Signed';
+
+  @override
+  String get privacyArtefactUnsigned => 'Not signed yet';
+
+  @override
+  String get privacyArtefactDevelopers => 'For developers';
+
+  @override
+  String get privacyArtefactRaw => 'Raw record';
+
+  @override
+  String get privacyArtefactFrom => 'FHIR R4, from the ABDM consent manager';
+
+  @override
+  String get privacyArtefactCopy => 'Copy';
+
+  @override
+  String get privacyArtefactDownload => 'Download';
+
+  @override
+  String get privacyArtefactCopied => 'Raw record copied';
+
+  @override
+  String get privacyArtefactNotCopied => 'Could not copy. Select the text instead';
+
+  @override
+  String get privacyArtefactVerify => 'Verify it with the HIE-CM public key.';
+
+  @override
+  String get privacyArtefactNoSignature => 'Unsigned. The signature is added when you approve.';
 
   @override
   String get profileLanguage => 'Language';

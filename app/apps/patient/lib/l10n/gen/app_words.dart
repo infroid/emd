@@ -839,6 +839,330 @@ abstract class AppWords {
   /// **'That did not work. The report was not sent'**
   String get abhaConsentReportFailed;
 
+  /// No description provided for @abhaEmergencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency access'**
+  String get abhaEmergencyTitle;
+
+  /// No description provided for @abhaEmergencyClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get abhaEmergencyClosed;
+
+  /// No description provided for @abhaEmergencyClosedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctor or hospital can ask for your records in an emergency.'**
+  String get abhaEmergencyClosedSub;
+
+  /// No description provided for @abhaEmergencyOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on request'**
+  String get abhaEmergencyOpen;
+
+  /// No description provided for @abhaEmergencyOpenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is shared until a verified doctor or hospital asks.'**
+  String get abhaEmergencyOpenSub;
+
+  /// No description provided for @abhaEmergencyAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow emergency requests'**
+  String get abhaEmergencyAllow;
+
+  /// No description provided for @abhaEmergencyLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{length, select, oneDay{24 hours} sevenDays{7 days} other{Pick a date}}'**
+  String abhaEmergencyLength(String length);
+
+  /// No description provided for @abhaEmergencyLasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Each lasts {time}'**
+  String abhaEmergencyLasts(String time);
+
+  /// No description provided for @abhaEmergencyUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {when}'**
+  String abhaEmergencyUntil(String when);
+
+  /// No description provided for @abhaEmergencyCanRead.
+  ///
+  /// In en, this message translates to:
+  /// **'They can read only'**
+  String get abhaEmergencyCanRead;
+
+  /// No description provided for @abhaEmergencyIfAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'If allowed, they can read only'**
+  String get abhaEmergencyIfAllowed;
+
+  /// No description provided for @abhaEmergencyNotThese.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports or prescriptions'**
+  String get abhaEmergencyNotThese;
+
+  /// No description provided for @abhaEmergencyTold.
+  ///
+  /// In en, this message translates to:
+  /// **'You are always told, and it is logged.'**
+  String get abhaEmergencyTold;
+
+  /// No description provided for @abhaEmergencyAlwaysTold.
+  ///
+  /// In en, this message translates to:
+  /// **'You are always told.'**
+  String get abhaEmergencyAlwaysTold;
+
+  /// No description provided for @abhaEmergencyChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get abhaEmergencyChanges;
+
+  /// No description provided for @abhaEmergencyNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes yet'**
+  String get abhaEmergencyNoChanges;
+
+  /// No description provided for @abhaEmergencyChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{change, select, turnedOn{Turned on} turnedOff{Turned off} other{Ended by itself}}'**
+  String abhaEmergencyChange(String change);
+
+  /// No description provided for @abhaEmergencySayHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent history'**
+  String get abhaEmergencySayHistory;
+
+  /// No description provided for @abhaEmergencyAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on emergency access?'**
+  String get abhaEmergencyAsk;
+
+  /// No description provided for @abhaEmergencyEach.
+  ///
+  /// In en, this message translates to:
+  /// **'Each request lasts'**
+  String get abhaEmergencyEach;
+
+  /// No description provided for @abhaEmergencyEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get abhaEmergencyEnds;
+
+  /// No description provided for @abhaEmergencyPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date and a time'**
+  String get abhaEmergencyPick;
+
+  /// No description provided for @abhaEmergencyWhichDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Which day?'**
+  String get abhaEmergencyWhichDay;
+
+  /// No description provided for @abhaEmergencyWhichTime.
+  ///
+  /// In en, this message translates to:
+  /// **'What time?'**
+  String get abhaEmergencyWhichTime;
+
+  /// No description provided for @abhaEmergencyFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time in the future.'**
+  String get abhaEmergencyFuture;
+
+  /// No description provided for @abhaEmergencyUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock phone and turn on'**
+  String get abhaEmergencyUnlock;
+
+  /// No description provided for @abhaEmergencyTurningOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning on…'**
+  String get abhaEmergencyTurningOn;
+
+  /// No description provided for @abhaEmergencyLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it off'**
+  String get abhaEmergencyLeave;
+
+  /// No description provided for @abhaEmergencyLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone was not unlocked. Emergency access stays off.'**
+  String get abhaEmergencyLocked;
+
+  /// No description provided for @abhaEmergencyOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Emergency access stays off.'**
+  String get abhaEmergencyOffline;
+
+  /// No description provided for @abhaEmergencyUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. It may be on, so check the switch.'**
+  String get abhaEmergencyUnsure;
+
+  /// No description provided for @abhaEmergencyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Emergency access stays off.'**
+  String get abhaEmergencyFailed;
+
+  /// No description provided for @abhaEmergencyIsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency access is on'**
+  String get abhaEmergencyIsOn;
+
+  /// No description provided for @abhaEmergencyIsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency access is off'**
+  String get abhaEmergencyIsOff;
+
+  /// No description provided for @abhaEmergencyStillOnOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Emergency access is still on'**
+  String get abhaEmergencyStillOnOffline;
+
+  /// No description provided for @abhaEmergencyMaybeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came. Emergency access may still be on'**
+  String get abhaEmergencyMaybeOn;
+
+  /// No description provided for @abhaEmergencyStillOn.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Emergency access is still on'**
+  String get abhaEmergencyStillOn;
+
+  /// No description provided for @abhaLinkedRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked records'**
+  String get abhaLinkedRecords;
+
+  /// No description provided for @abhaLinkedRecordsRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh records'**
+  String get abhaLinkedRecordsRefresh;
+
+  /// No description provided for @abhaLinkedRecordsFetching.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching from ABDM…'**
+  String get abhaLinkedRecordsFetching;
+
+  /// No description provided for @abhaLinkedRecordsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New this week'**
+  String get abhaLinkedRecordsNew;
+
+  /// No description provided for @abhaLinkedRecordsEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get abhaLinkedRecordsEarlier;
+
+  /// No description provided for @abhaLinkedRecordsAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All records'**
+  String get abhaLinkedRecordsAll;
+
+  /// No description provided for @abhaLinkedRecordsVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit'**
+  String get abhaLinkedRecordsVisit;
+
+  /// No description provided for @abhaLinkedRecordsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Where these come from'**
+  String get abhaLinkedRecordsFrom;
+
+  /// No description provided for @abhaLinkedRecordsFromSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetched over ABDM. The hospital or lab keeps the original.'**
+  String get abhaLinkedRecordsFromSub;
+
+  /// No description provided for @abhaLinkedRecordsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a hospital or lab'**
+  String get abhaLinkedRecordsLink;
+
+  /// No description provided for @abhaLinkedRecordsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet'**
+  String get abhaLinkedRecordsNone;
+
+  /// No description provided for @abhaLinkedRecordsNoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a hospital or lab to bring them here.'**
+  String get abhaLinkedRecordsNoneSub;
+
+  /// No description provided for @abhaLinkedRecordsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are up to date'**
+  String get abhaLinkedRecordsDone;
+
+  /// No description provided for @abhaLinkedRecordsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Your saved records are here'**
+  String get abhaLinkedRecordsOffline;
+
+  /// No description provided for @abhaLinkedRecordsAbdm.
+  ///
+  /// In en, this message translates to:
+  /// **'ABDM did not answer. Try again later'**
+  String get abhaLinkedRecordsAbdm;
+
+  /// No description provided for @abhaLinkedRecordsFacility.
+  ///
+  /// In en, this message translates to:
+  /// **'A hospital or lab did not answer. Try again later'**
+  String get abhaLinkedRecordsFacility;
+
+  /// No description provided for @abhaLinkedRecordsNotLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a hospital or lab first'**
+  String get abhaLinkedRecordsNotLinked;
+
   /// No description provided for @doctorsTitle.
   ///
   /// In en, this message translates to:
@@ -5134,6 +5458,90 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Order refills'**
   String get pharmacyOrderMore;
+
+  /// No description provided for @privacyArtefactBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get privacyArtefactBack;
+
+  /// No description provided for @privacyArtefactLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Every view logged'**
+  String get privacyArtefactLogged;
+
+  /// No description provided for @privacyArtefactStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop any time'**
+  String get privacyArtefactStop;
+
+  /// No description provided for @privacyArtefactSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed'**
+  String get privacyArtefactSigned;
+
+  /// No description provided for @privacyArtefactUnsigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed yet'**
+  String get privacyArtefactUnsigned;
+
+  /// No description provided for @privacyArtefactDevelopers.
+  ///
+  /// In en, this message translates to:
+  /// **'For developers'**
+  String get privacyArtefactDevelopers;
+
+  /// No description provided for @privacyArtefactRaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw record'**
+  String get privacyArtefactRaw;
+
+  /// No description provided for @privacyArtefactFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'FHIR R4, from the ABDM consent manager'**
+  String get privacyArtefactFrom;
+
+  /// No description provided for @privacyArtefactCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get privacyArtefactCopy;
+
+  /// No description provided for @privacyArtefactDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get privacyArtefactDownload;
+
+  /// No description provided for @privacyArtefactCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Raw record copied'**
+  String get privacyArtefactCopied;
+
+  /// No description provided for @privacyArtefactNotCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not copy. Select the text instead'**
+  String get privacyArtefactNotCopied;
+
+  /// No description provided for @privacyArtefactVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify it with the HIE-CM public key.'**
+  String get privacyArtefactVerify;
+
+  /// No description provided for @privacyArtefactNoSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsigned. The signature is added when you approve.'**
+  String get privacyArtefactNoSignature;
 
   /// No description provided for @profileLanguage.
   ///

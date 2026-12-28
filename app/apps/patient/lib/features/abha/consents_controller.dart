@@ -100,16 +100,6 @@ class ConsentAnswer extends Notifier<bool> {
   }
 }
 
-extension NotFromMemory<T> on AsyncValue<T> {
-  /// What the server no longer has is not shown from memory: an old copy would say that somebody waits, or can read, who does not.
-  /// Only a page that is [leaving] after the answer keeps what it showed.
-  AsyncValue<T> orGone({bool leaving = false}) => switch (error) {
-    _ when leaving && hasValue => AsyncData(requireValue),
-    final Refused e => AsyncError(e, stackTrace ?? StackTrace.empty),
-    _ => this,
-  };
-}
-
 /// Records that came over ABDM within the last seven days.
 bool cameThisWeek(AbhaRecord record, DateTime now) => now.indiaDay.since(record.fetchedAt.indiaDay) < 7;
 

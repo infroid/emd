@@ -210,5 +210,87 @@
   "abhaConsentReportChat": "Chat with us",
   "abhaConsentReportOffline": "You are offline. The report was not sent",
   "abhaConsentReportUnsure": "No answer came. The report may have been sent",
-  "abhaConsentReportFailed": "That did not work. The report was not sent"
+  "abhaConsentReportFailed": "That did not work. The report was not sent",
+  "abhaEmergencyTitle": "Emergency access",
+  "abhaEmergencyClosed": "Closed",
+  "abhaEmergencyClosedSub": "No doctor or hospital can ask for your records in an emergency.",
+  "abhaEmergencyOpen": "Open on request",
+  "abhaEmergencyOpenSub": "Nothing is shared until a verified doctor or hospital asks.",
+  "abhaEmergencyAllow": "Allow emergency requests",
+  "abhaEmergencyLength": "{length, select, oneDay{24 hours} sevenDays{7 days} other{Pick a date}}",
+  "@abhaEmergencyLength": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaEmergencyLasts": "Each lasts {time}",
+  "@abhaEmergencyLasts": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaEmergencyUntil": "Until {when}",
+  "@abhaEmergencyUntil": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaEmergencyCanRead": "They can read only",
+  "abhaEmergencyIfAllowed": "If allowed, they can read only",
+  "abhaEmergencyNotThese": "No reports or prescriptions",
+  "abhaEmergencyTold": "You are always told, and it is logged.",
+  "abhaEmergencyAlwaysTold": "You are always told.",
+  "abhaEmergencyChanges": "Changes",
+  "abhaEmergencyNoChanges": "No changes yet",
+  "abhaEmergencyChange": "{change, select, turnedOn{Turned on} turnedOff{Turned off} other{Ended by itself}}",
+  "@abhaEmergencyChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "abhaEmergencySayHistory": "Consent history",
+  "abhaEmergencyAsk": "Turn on emergency access?",
+  "abhaEmergencyEach": "Each request lasts",
+  "abhaEmergencyEnds": "Ends",
+  "abhaEmergencyPick": "Pick a date and a time",
+  "abhaEmergencyWhichDay": "Which day?",
+  "abhaEmergencyWhichTime": "What time?",
+  "abhaEmergencyFuture": "Choose a time in the future.",
+  "abhaEmergencyUnlock": "Unlock phone and turn on",
+  "abhaEmergencyTurningOn": "Turning on…",
+  "abhaEmergencyLeave": "Leave it off",
+  "abhaEmergencyLocked": "Your phone was not unlocked. Emergency access stays off.",
+  "abhaEmergencyOffline": "You are offline. Emergency access stays off.",
+  "abhaEmergencyUnsure": "No answer came. It may be on, so check the switch.",
+  "abhaEmergencyFailed": "That did not work. Emergency access stays off.",
+  "abhaEmergencyIsOn": "Emergency access is on",
+  "abhaEmergencyIsOff": "Emergency access is off",
+  "abhaEmergencyStillOnOffline": "You are offline. Emergency access is still on",
+  "abhaEmergencyMaybeOn": "No answer came. Emergency access may still be on",
+  "abhaEmergencyStillOn": "That did not work. Emergency access is still on",
+  "abhaLinkedRecords": "Linked records",
+  "abhaLinkedRecordsRefresh": "Refresh records",
+  "abhaLinkedRecordsFetching": "Fetching from ABDM…",
+  "abhaLinkedRecordsNew": "New this week",
+  "abhaLinkedRecordsEarlier": "Earlier",
+  "abhaLinkedRecordsAll": "All records",
+  "abhaLinkedRecordsVisit": "Visit",
+  "abhaLinkedRecordsFrom": "Where these come from",
+  "abhaLinkedRecordsFromSub": "Fetched over ABDM. The hospital or lab keeps the original.",
+  "abhaLinkedRecordsLink": "Link a hospital or lab",
+  "abhaLinkedRecordsNone": "No records yet",
+  "abhaLinkedRecordsNoneSub": "Link a hospital or lab to bring them here.",
+  "abhaLinkedRecordsDone": "Your records are up to date",
+  "abhaLinkedRecordsOffline": "You are offline. Your saved records are here",
+  "abhaLinkedRecordsAbdm": "ABDM did not answer. Try again later",
+  "abhaLinkedRecordsFacility": "A hospital or lab did not answer. Try again later",
+  "abhaLinkedRecordsNotLinked": "Link a hospital or lab first"
 }

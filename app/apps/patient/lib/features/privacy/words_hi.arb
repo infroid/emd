@@ -1,0 +1,16 @@
+{
+  "privacyArtefactBack": "वापस जाएँ",
+  "privacyArtefactLogged": "हर बार देखना दर्ज",
+  "privacyArtefactStop": "कभी भी रोकें",
+  "privacyArtefactSigned": "हस्ताक्षरित",
+  "privacyArtefactUnsigned": "अभी हस्ताक्षर नहीं",
+  "privacyArtefactDevelopers": "डेवलपर के लिए",
+  "privacyArtefactRaw": "मूल रिकॉर्ड",
+  "privacyArtefactFrom": "FHIR R4, ABDM सहमति प्रबंधक से",
+  "privacyArtefactCopy": "कॉपी करें",
+  "privacyArtefactDownload": "डाउनलोड करें",
+  "privacyArtefactCopied": "मूल रिकॉर्ड कॉपी हुआ",
+  "privacyArtefactNotCopied": "कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें",
+  "privacyArtefactVerify": "इसे HIE-CM की सार्वजनिक कुंजी से जाँचें।",
+  "privacyArtefactNoSignature": "बिना हस्ताक्षर। हस्ताक्षर आपकी मंज़ूरी पर जुड़ता है।"
+}

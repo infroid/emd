@@ -434,6 +434,182 @@ class AppWordsHi extends AppWords {
   String get abhaConsentReportFailed => 'यह नहीं हुआ। शिकायत नहीं भेजी गई';
 
   @override
+  String get abhaEmergencyTitle => 'आपातकालीन पहुँच';
+
+  @override
+  String get abhaEmergencyClosed => 'बंद';
+
+  @override
+  String get abhaEmergencyClosedSub => 'आपात स्थिति में कोई डॉक्टर या अस्पताल आपके रिकॉर्ड नहीं माँग सकता।';
+
+  @override
+  String get abhaEmergencyOpen => 'माँगने पर खुलेगी';
+
+  @override
+  String get abhaEmergencyOpenSub => 'सत्यापित डॉक्टर या अस्पताल के माँगने तक कुछ साझा नहीं होता।';
+
+  @override
+  String get abhaEmergencyAllow => 'आपातकालीन अनुरोध की अनुमति';
+
+  @override
+  String abhaEmergencyLength(String length) {
+    String _temp0 = intl.Intl.selectLogic(length, {'oneDay': '24 घंटे', 'sevenDays': '7 दिन', 'other': 'तारीख चुनें'});
+    return '$_temp0';
+  }
+
+  @override
+  String abhaEmergencyLasts(String time) {
+    return 'हर अनुरोध $time';
+  }
+
+  @override
+  String abhaEmergencyUntil(String when) {
+    return '$when तक';
+  }
+
+  @override
+  String get abhaEmergencyCanRead => 'वे केवल यह पढ़ सकेंगे';
+
+  @override
+  String get abhaEmergencyIfAllowed => 'अनुमति देने पर वे केवल यह पढ़ सकेंगे';
+
+  @override
+  String get abhaEmergencyNotThese => 'कोई रिपोर्ट या पर्ची नहीं';
+
+  @override
+  String get abhaEmergencyTold => 'हर बार आपको बताया जाता है और यह दर्ज होता है।';
+
+  @override
+  String get abhaEmergencyAlwaysTold => 'हर बार आपको बताया जाता है।';
+
+  @override
+  String get abhaEmergencyChanges => 'बदलाव';
+
+  @override
+  String get abhaEmergencyNoChanges => 'अभी कोई बदलाव नहीं';
+
+  @override
+  String abhaEmergencyChange(String change) {
+    String _temp0 = intl.Intl.selectLogic(change, {
+      'turnedOn': 'चालू किया',
+      'turnedOff': 'बंद किया',
+      'other': 'अपने-आप समाप्त',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get abhaEmergencySayHistory => 'सहमति का इतिहास';
+
+  @override
+  String get abhaEmergencyAsk => 'आपातकालीन पहुँच चालू करें?';
+
+  @override
+  String get abhaEmergencyEach => 'हर अनुरोध चलेगा';
+
+  @override
+  String get abhaEmergencyEnds => 'समाप्ति';
+
+  @override
+  String get abhaEmergencyPick => 'तारीख और समय चुनें';
+
+  @override
+  String get abhaEmergencyWhichDay => 'कौन सा दिन?';
+
+  @override
+  String get abhaEmergencyWhichTime => 'कितने बजे?';
+
+  @override
+  String get abhaEmergencyFuture => 'आगे का समय चुनें।';
+
+  @override
+  String get abhaEmergencyUnlock => 'फ़ोन अनलॉक करें और चालू करें';
+
+  @override
+  String get abhaEmergencyTurningOn => 'चालू कर रहे हैं…';
+
+  @override
+  String get abhaEmergencyLeave => 'बंद रहने दें';
+
+  @override
+  String get abhaEmergencyLocked => 'फ़ोन अनलॉक नहीं हुआ। आपातकालीन पहुँच बंद रहेगी।';
+
+  @override
+  String get abhaEmergencyOffline => 'आप ऑफ़लाइन हैं। आपातकालीन पहुँच बंद रहेगी।';
+
+  @override
+  String get abhaEmergencyUnsure => 'जवाब नहीं आया। शायद यह चालू हो, स्विच देख लें।';
+
+  @override
+  String get abhaEmergencyFailed => 'यह नहीं हुआ। आपातकालीन पहुँच बंद रहेगी।';
+
+  @override
+  String get abhaEmergencyIsOn => 'आपातकालीन पहुँच चालू है';
+
+  @override
+  String get abhaEmergencyIsOff => 'आपातकालीन पहुँच बंद है';
+
+  @override
+  String get abhaEmergencyStillOnOffline => 'आप ऑफ़लाइन हैं। आपातकालीन पहुँच अब भी चालू है';
+
+  @override
+  String get abhaEmergencyMaybeOn => 'जवाब नहीं आया। आपातकालीन पहुँच शायद अब भी चालू है';
+
+  @override
+  String get abhaEmergencyStillOn => 'यह नहीं हुआ। आपातकालीन पहुँच अब भी चालू है';
+
+  @override
+  String get abhaLinkedRecords => 'जुड़े रिकॉर्ड';
+
+  @override
+  String get abhaLinkedRecordsRefresh => 'रिकॉर्ड ताज़ा करें';
+
+  @override
+  String get abhaLinkedRecordsFetching => 'ABDM से ला रहे हैं…';
+
+  @override
+  String get abhaLinkedRecordsNew => 'इस हफ़्ते नए';
+
+  @override
+  String get abhaLinkedRecordsEarlier => 'पहले के';
+
+  @override
+  String get abhaLinkedRecordsAll => 'सभी रिकॉर्ड';
+
+  @override
+  String get abhaLinkedRecordsVisit => 'मुलाकात';
+
+  @override
+  String get abhaLinkedRecordsFrom => 'ये कहाँ से आए';
+
+  @override
+  String get abhaLinkedRecordsFromSub => 'ABDM से लाए गए। मूल रिकॉर्ड अस्पताल या लैब के पास रहता है।';
+
+  @override
+  String get abhaLinkedRecordsLink => 'अस्पताल या लैब जोड़ें';
+
+  @override
+  String get abhaLinkedRecordsNone => 'अभी कोई रिकॉर्ड नहीं';
+
+  @override
+  String get abhaLinkedRecordsNoneSub => 'उन्हें यहाँ लाने के लिए अस्पताल या लैब जोड़ें।';
+
+  @override
+  String get abhaLinkedRecordsDone => 'आपके रिकॉर्ड ताज़ा हैं';
+
+  @override
+  String get abhaLinkedRecordsOffline => 'आप ऑफ़लाइन हैं। आपके सहेजे रिकॉर्ड यहाँ हैं';
+
+  @override
+  String get abhaLinkedRecordsAbdm => 'ABDM से जवाब नहीं आया। बाद में कोशिश करें';
+
+  @override
+  String get abhaLinkedRecordsFacility => 'एक अस्पताल या लैब से जवाब नहीं आया। बाद में कोशिश करें';
+
+  @override
+  String get abhaLinkedRecordsNotLinked => 'पहले अस्पताल या लैब जोड़ें';
+
+  @override
   String get doctorsTitle => 'डॉक्टर खोजें';
 
   @override
@@ -3313,6 +3489,48 @@ class AppWordsHi extends AppWords {
 
   @override
   String get pharmacyOrderMore => 'दवाएँ मँगाएँ';
+
+  @override
+  String get privacyArtefactBack => 'वापस जाएँ';
+
+  @override
+  String get privacyArtefactLogged => 'हर बार देखना दर्ज';
+
+  @override
+  String get privacyArtefactStop => 'कभी भी रोकें';
+
+  @override
+  String get privacyArtefactSigned => 'हस्ताक्षरित';
+
+  @override
+  String get privacyArtefactUnsigned => 'अभी हस्ताक्षर नहीं';
+
+  @override
+  String get privacyArtefactDevelopers => 'डेवलपर के लिए';
+
+  @override
+  String get privacyArtefactRaw => 'मूल रिकॉर्ड';
+
+  @override
+  String get privacyArtefactFrom => 'FHIR R4, ABDM सहमति प्रबंधक से';
+
+  @override
+  String get privacyArtefactCopy => 'कॉपी करें';
+
+  @override
+  String get privacyArtefactDownload => 'डाउनलोड करें';
+
+  @override
+  String get privacyArtefactCopied => 'मूल रिकॉर्ड कॉपी हुआ';
+
+  @override
+  String get privacyArtefactNotCopied => 'कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें';
+
+  @override
+  String get privacyArtefactVerify => 'इसे HIE-CM की सार्वजनिक कुंजी से जाँचें।';
+
+  @override
+  String get privacyArtefactNoSignature => 'बिना हस्ताक्षर। हस्ताक्षर आपकी मंज़ूरी पर जुड़ता है।';
 
   @override
   String get profileLanguage => 'भाषा';
