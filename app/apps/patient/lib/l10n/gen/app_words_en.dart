@@ -358,6 +358,399 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get trackTitle => 'My health';
+
+  @override
+  String get trackLog => 'Log a reading';
+
+  @override
+  String get trackEmpty => 'Nothing measured yet';
+
+  @override
+  String trackNeedLook(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n topics need a look',
+      one: '1 topic needs a look',
+      zero: 'No alerts now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trackTarget(String aim) {
+    return 'Target $aim';
+  }
+
+  @override
+  String trackGoal(String aim) {
+    return 'Goal $aim';
+  }
+
+  @override
+  String trackDue(String day) {
+    return 'Due $day';
+  }
+
+  @override
+  String trackWasDue(String day) {
+    return 'Was due $day';
+  }
+
+  @override
+  String get trackTodo => 'To do';
+
+  @override
+  String trackLeft(int n) {
+    return '$n left';
+  }
+
+  @override
+  String get trackWeek => 'My week';
+
+  @override
+  String get trackDoctor => 'For my doctor';
+
+  @override
+  String get trackSources => 'Sources';
+
+  @override
+  String get trackTopics => 'Topics';
+
+  @override
+  String get trackPlan => 'What to track';
+
+  @override
+  String get trackNotChecked => 'Not checked';
+
+  @override
+  String trackDosesLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n doses late', one: '1 dose late');
+    return '$_temp0';
+  }
+
+  @override
+  String trackTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'glucose': 'Glucose',
+      'checks': 'Check-ups',
+      'heart': 'Heart',
+      'sleep': 'Sleep',
+      'move': 'Movement',
+      'body': 'Body',
+      'food': 'Food and water',
+      'mind': 'Mind',
+      'breath': 'Breathing',
+      'medicines': 'Medicines',
+      'labs': 'Lab tests',
+      'symptoms': 'Symptoms',
+      'cycle': 'Cycle',
+      'other': '$topic',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackAddReport => 'Add a lab report';
+
+  @override
+  String get trackBook => 'Book a check-up';
+
+  @override
+  String get trackNever => 'Not measured yet';
+
+  @override
+  String get trackNotThere => 'This page is not there';
+
+  @override
+  String get trackNoDoses => 'No doses planned';
+
+  @override
+  String get trackAllMedicines => 'All medicines';
+
+  @override
+  String trackDosesTaken(int taken, int all) {
+    return '$taken of $all doses taken';
+  }
+
+  @override
+  String get trackDays14 => 'Last 14 days';
+
+  @override
+  String trackShare(int n) {
+    return '$n%';
+  }
+
+  @override
+  String trackTested(String day) {
+    return 'Tested $day';
+  }
+
+  @override
+  String trackSource(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'watch': 'Watch',
+      'phone': 'This phone',
+      'meter': 'Sugar meter',
+      'scale': 'Weighing scale',
+      'cuff': 'Blood pressure cuff',
+      'lab': 'Lab report',
+      'clinic': 'From a visit',
+      'person': 'Typed in by you',
+      'other': '$source',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackAskDoctor => 'Ask your doctor what to do.';
+
+  @override
+  String get trackAskTest => 'Ask your doctor about a new test.';
+
+  @override
+  String get trackTimeForNext => 'It is time for the next one.';
+
+  @override
+  String trackInARow(int n, String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'above': 'above target', 'other': 'below target'});
+    return '$n readings in a row $_temp0';
+  }
+
+  @override
+  String trackMessage(String name) {
+    return 'Message $name';
+  }
+
+  @override
+  String get trackFindDoctor => 'Find a doctor';
+
+  @override
+  String trackLast(String kind, int n) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'days': 'Last $n days',
+      'nights': 'Last $n nights',
+      'other': 'Last $n readings',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trackSpan(String low, String high) {
+    return 'from $low to $high';
+  }
+
+  @override
+  String get trackAverage => 'Average';
+
+  @override
+  String get trackLowest => 'Lowest';
+
+  @override
+  String get trackHighest => 'Highest';
+
+  @override
+  String get trackGoalMet => 'Goal met';
+
+  @override
+  String trackOf(int n, int all) {
+    return '$n of $all';
+  }
+
+  @override
+  String get trackBmi => 'BMI';
+
+  @override
+  String get trackSameWeek => 'Same as the week before';
+
+  @override
+  String trackThanWeek(String amount, String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {'more': 'more', 'less': 'less', 'higher': 'higher', 'other': 'lower'});
+    return '$amount $_temp0 than the week before';
+  }
+
+  @override
+  String get trackReadings => 'Readings';
+
+  @override
+  String get trackBodyMap => 'Body map';
+
+  @override
+  String get trackMyGoal => 'My goal';
+
+  @override
+  String get trackGoalBy => 'Reach it by';
+
+  @override
+  String get trackNoDay => 'No day set';
+
+  @override
+  String trackLess(String name) {
+    return 'Less $name';
+  }
+
+  @override
+  String trackMore(String name) {
+    return 'More $name';
+  }
+
+  @override
+  String get trackGoalSet => 'Goal saved';
+
+  @override
+  String get trackMealPlan => 'Meal plan';
+
+  @override
+  String get trackNone => 'None';
+
+  @override
+  String get trackThis => 'Track this';
+
+  @override
+  String trackLogIt(String shape) {
+    String _temp0 = intl.Intl.selectLogic(shape, {
+      'event': 'Add the day',
+      'choice': 'Add an answer',
+      'other': 'Log a reading',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackAbout => 'About this';
+
+  @override
+  String trackSetBy(String name) {
+    return 'Target set by $name';
+  }
+
+  @override
+  String get trackEveryDay => 'Every day';
+
+  @override
+  String trackEveryOne(String day) {
+    return 'Every $day';
+  }
+
+  @override
+  String trackEveryMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Every $n months', one: 'Every month');
+    return '$_temp0';
+  }
+
+  @override
+  String get trackOff => 'Off';
+
+  @override
+  String get trackByItselfSub => 'No reminder needed';
+
+  @override
+  String get trackInBrief => 'In the morning brief';
+
+  @override
+  String get trackNoReminder => 'No reminder';
+
+  @override
+  String trackTellDoctor(String name) {
+    return 'Off. Please tell $name.';
+  }
+
+  @override
+  String get trackFind => 'Find more';
+
+  @override
+  String get trackNotFound => 'No such measure';
+
+  @override
+  String trackAskedFor(String name) {
+    return '$name asked for';
+  }
+
+  @override
+  String get trackOwn => 'I chose';
+
+  @override
+  String get trackAlone => 'Counted for you';
+
+  @override
+  String get trackReminders => 'Reminders';
+
+  @override
+  String trackSilent(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Not seen for $n days',
+      one: 'Not seen for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trackMinutesAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n min ago', zero: 'Just now');
+    return '$_temp0';
+  }
+
+  @override
+  String get trackPhoneSettings => 'Phone settings';
+
+  @override
+  String get trackWakeIt => 'Use it once with this app open.';
+
+  @override
+  String get trackAddSource => 'Add a device or a file';
+
+  @override
+  String get trackAddDevice => 'A watch or fitness app';
+
+  @override
+  String get trackAddTyped => 'Type it in';
+
+  @override
+  String get trackAllowed => 'Allowed';
+
+  @override
+  String get trackRefused => 'Health data is not allowed';
+
+  @override
+  String get trackRefusedWhy => 'You can change this in the phone settings.';
+
+  @override
+  String get trackNoSource => 'Nothing connected yet';
+
+  @override
+  String get trackLabReports => 'Lab reports';
+
+  @override
+  String trackReports(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n reports with values',
+      one: '1 report with values',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trackTwice => 'When two count the same';
+
+  @override
+  String trackFirst(String name) {
+    return '$name first. Never added up.';
+  }
+
+  @override
+  String trackWhoFirst(String name) {
+    return '$name: who counts first?';
+  }
+
+  @override
+  String get trackYearly => 'Once a year';
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'tablets', one: 'tablet');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'capsules', one: 'capsule');
@@ -534,9 +927,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get notMeasuredYet => 'Not yet';
-
-  @override
   String visitHow(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'video': 'video',
@@ -671,6 +1061,136 @@ class AppWordsEn extends AppWords {
       'mouth': 'Jaw and mouth',
       'other': '$part',
     });
+    return '$_temp0';
+  }
+
+  @override
+  String get notMeasured => 'Not measured';
+
+  @override
+  String get notTested => 'Not tested';
+
+  @override
+  String get notAnswered => 'Not answered';
+
+  @override
+  String monthsOld(int n) {
+    return '$n months ago';
+  }
+
+  @override
+  String get hourShort => 'h';
+
+  @override
+  String get minuteShort => 'min';
+
+  @override
+  String get hours => 'hours';
+
+  @override
+  String targetBelow(String n) {
+    return 'below $n';
+  }
+
+  @override
+  String targetBetween(String low, String high) {
+    return '$low to $high';
+  }
+
+  @override
+  String targetFrom(String n) {
+    return '$n or more';
+  }
+
+  @override
+  String targetUpTo(String n) {
+    return 'up to $n';
+  }
+
+  @override
+  String targetBy(String goal, String day) {
+    return '$goal by $day';
+  }
+
+  @override
+  String get targetFasting => 'fasting';
+
+  @override
+  String get targetAtRest => 'at rest';
+
+  @override
+  String get logWhich => 'What did you measure?';
+
+  @override
+  String get logOther => 'Something else';
+
+  @override
+  String get logSave => 'Save';
+
+  @override
+  String logSaved(String name) {
+    return '$name saved';
+  }
+
+  @override
+  String logLast(String value) {
+    return 'Last $value';
+  }
+
+  @override
+  String logReading(String unit) {
+    return 'Reading in $unit';
+  }
+
+  @override
+  String logAtRest(String unit) {
+    return 'Reading at rest in $unit';
+  }
+
+  @override
+  String logToday(String unit) {
+    return 'Total today in $unit';
+  }
+
+  @override
+  String get logTop => 'Top number';
+
+  @override
+  String get logBottom => 'Bottom number';
+
+  @override
+  String get logHours => 'Hours';
+
+  @override
+  String get logMinutes => 'Minutes';
+
+  @override
+  String get logAt => 'Measured at';
+
+  @override
+  String logWhen(String name) {
+    return '$name, when?';
+  }
+
+  @override
+  String logReplaces(String value) {
+    return 'Replaces today\'s $value';
+  }
+
+  @override
+  String logFault(String fault) {
+    String _temp0 = intl.Intl.selectLogic(fault, {
+      'missing': 'Enter a number',
+      'unlikely': 'Check this number',
+      'notLower': 'Must be the lower one',
+      'other': '$fault',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String measureUnit(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'steps', 'glasses': 'glasses', 'other': '$unit'});
     return '$_temp0';
   }
 }

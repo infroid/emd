@@ -12,48 +12,116 @@ extension MeasureWords on BuildContext {
   /// The value alone: "124/79", "6,420", "6 h 42 min", "Good", "12 Jun".
   String valueOf(Measure m, Reading r) => switch (m.shape) {
     Shape.pair => '${say.number(r.value)}/${say.number(r.low ?? 0)}',
-    Shape.span => say.span(Duration(minutes: r.value.round())),
     Shape.choice => m.choices[r.value.round().clamp(0, m.choices.length - 1)].of(say.locale),
     Shape.event => say.day(r.at),
-    _ => say.number(r.value, decimals: m.decimals),
+    _ => amountOf(m, r.value),
   };
 
-  /// What to say about it next to the value: against the target, or how old it is. Null when all is well.
+  /// One number of this measure: "112", "78.0", "7 h 30 min".
+  String amountOf(Measure m, num value) => m.shape == Shape.span
+      ? say.span(
+          Duration(minutes: value.round()),
+          hours: words.hourShort,
+          minutes: words.minuteShort,
+        )
+      : say.number(value, decimals: m.decimals, exact: true);
+
+  /// The value with its unit: "112 mg/dL".
+  String fullOf(Measure m, Reading r) => '${valueOf(m, r)} ${unitOf(m)}'.trim();
+  String unitOf(Measure m) => words.measureUnit(m.unit);
+
+  /// The number on a dial and its unit. A length of time is short there: "6:42", "hours". Null for an answer in words and for a day.
+  (String, String)? dialOf(Measure m, Reading r) => switch (m.shape) {
+    Shape.choice || Shape.event => null,
+    Shape.span => ('${r.value ~/ 60}:${'${r.value.round() % 60}'.padLeft(2, '0')}', words.hours),
+    _ => (valueOf(m, r), unitOf(m)),
+  };
+
+  /// "9 days ago", "15 months ago".
+  String agoOf(DateTime at) {
+    final now = say.now.indiaDay, then = at.indiaDay, days = now.since(then);
+    if (days < 60) return words.daysOld(days < 1 ? 1 : days);
+    return words.monthsOld((now.year - then.year) * 12 + now.month - then.month - (now.day < then.day ? 1 : 0));
+  }
+
+  /// What to say about it next to the value: against the target, or how old it is. Null when there is nothing to say.
   String? remarkOn(MeasureNow m) => switch (m.look) {
-    Look.never => words.notMeasuredYet,
-    Look.old => words.daysOld(m.age!.inDays < 1 ? 1 : m.age!.inDays),
+    Look.never => neverOf(m.measure),
+    Look.old => agoOf(m.last!.at),
     Look.off => m.against == Against.above ? words.aboveTarget : words.belowTarget,
     Look.fine => null,
   };
 
+  /// "Not measured", and for what a lab or a doctor does "Not tested".
+  String neverOf(Measure m) => switch (m.shape) {
+    Shape.choice => words.notAnswered,
+    Shape.event => words.notTested,
+    _ => m.fromLab ? words.notTested : words.notMeasured,
+  };
+
+  /// "80 to 110, fasting", "below 130/85", "75 kg by 1 Aug". A band only means something for the state it was set for, so it says which.
+  String targetOf(Measure m, Target t) {
+    String write(num n) => m.shape == Shape.span ? amountOf(m, n) : say.number(n, decimals: m.decimals);
+    final goal = t.goal, by = t.goalBy, low = t.low, high = t.high;
+    final band = switch ((low, high)) {
+      _ when !t.isBand && goal != null => '${write(goal)} ${unitOf(m)}'.trim(),
+      (_, final high?) when m.shape == Shape.pair => words.targetBelow('${write(high)}/${write(t.secondHigh ?? 0)}'),
+      (final low?, final high?) => words.targetBetween(write(low), write(high)),
+      (final low?, null) => words.targetFrom(write(low)),
+      (null, final high?) => words.targetUpTo(write(high)),
+      _ => '',
+    };
+    return [
+      if (by != null && !t.isBand) words.targetBy(band, say.date(by.indiaDay)) else band,
+      if (t.fasting) words.targetFasting,
+      if (t.atRest) words.targetAtRest,
+    ].join(', ');
+  }
+
   /// The whole of it for a screen reader: "Fasting sugar, 112 mg/dL, Above target".
   String sayMeasure(MeasureNow m) => [
     nameOf(m.measure),
-    if (m.last != null) '${valueOf(m.measure, m.last!)} ${m.measure.unit}'.trim(),
-    ?remarkOn(m),
+    if (m.last != null) fullOf(m.measure, m.last!) else neverOf(m.measure),
+    if (m.last != null) ?remarkOn(m),
   ].join(', ');
 
-  /// A small dial for [EmdRings].
+  /// A small dial for [EmdRings]. What needs a look is amber and says why. A value from a report or a visit says its day.
   RingItem measureRing(MeasureNow m, {VoidCallback? onPressed}) {
-    final last = m.last, plain = last == null || m.measure.shape == Shape.choice || m.measure.shape == Shape.event;
+    final last = m.last, dial = last == null ? null : dialOf(m.measure, last), shape = m.measure.shape;
+    final fine = last == null
+        ? neverOf(m.measure)
+        : shape == Shape.choice || shape == Shape.event
+        ? valueOf(m.measure, last)
+        : m.measure.fromLab
+        ? say.day(last.at)
+        : null;
+    // a face would look like an answer
+    final open = last == null && shape == Shape.choice;
     return RingItem(
       nameOf(m.measure),
-      number: plain ? null : valueOf(m.measure, last),
-      unit: plain || m.measure.unit.isEmpty ? null : m.measure.unit,
-      obj: plain ? measureObj(m.measure) : null,
+      number: dial?.$1,
+      unit: (dial?.$2 ?? '').isEmpty ? null : dial!.$2,
+      obj: dial != null || open ? null : answerObj(m) ?? measureObj(m.measure),
+      icon: open ? EmdIcons.questionCircle : null,
       fill: ringOf(m),
-      tone: m.off ? RingPart.watch : RingPart.done,
-      sub: remarkOn(m),
+      tone: m.look == Look.fine ? RingPart.done : RingPart.watch,
+      sub: remarkOn(m) ?? fine,
       say: sayMeasure(m),
       onPressed: onPressed,
     );
   }
 
-  /// How full the ring is: a share of the goal, else the place on the scale with the target marked. Null without a value or a scale.
+  /// How full the ring is: a share of the goal, for a check-up the time until the next one that is over, else the place on the scale with
+  /// the target marked. Null without a value or a scale.
   RingFill? ringOf(MeasureNow m) {
-    final value = m.last?.value, goal = m.target?.goal, scale = m.measure.scale;
+    final value = m.last?.value, goal = m.target?.goal, scale = m.measure.scale, every = m.measure.every;
     if (value == null) return null;
-    if (goal != null && m.measure.shape == Shape.dayTotal) return RingShare((value / goal).clamp(0, 1).toDouble());
+    if (m.measure.shape == Shape.event && every != null) {
+      return RingShare((m.age!.inHours / every.inHours).clamp(0, 1).toDouble());
+    }
+    if (goal != null && (m.measure.shape == Shape.dayTotal || m.measure.shape == Shape.span)) {
+      return RingShare((value / goal).clamp(0, 1).toDouble());
+    }
     if (scale == null) return null;
     return RingGauge(
       value.toDouble(),
@@ -64,3 +132,11 @@ extension MeasureWords on BuildContext {
     );
   }
 }
+
+/// The face for the last answer in words, the best first. Null for anything else, and while there is no answer.
+Obj? answerObj(MeasureNow m) => m.measure.shape == Shape.choice && m.last != null
+    ? choiceObj(m.last!.value.round(), m.measure.choices.length)
+    : null;
+
+/// The face for answer [i] of [count], the best first.
+Obj choiceObj(int i, int count) => i == 0 ? Obj.smile : (i >= count - 1 ? Obj.sad : Obj.neutral);

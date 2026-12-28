@@ -358,6 +358,387 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get trackTitle => 'मेरी सेहत';
+
+  @override
+  String get trackLog => 'माप लिखें';
+
+  @override
+  String get trackEmpty => 'अभी कुछ मापा नहीं';
+
+  @override
+  String trackNeedLook(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n विषयों पर ध्यान दें',
+      one: '1 विषय पर ध्यान दें',
+      zero: 'अभी कोई चेतावनी नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trackTarget(String aim) {
+    return 'लक्ष्य $aim';
+  }
+
+  @override
+  String trackGoal(String aim) {
+    return 'लक्ष्य $aim';
+  }
+
+  @override
+  String trackDue(String day) {
+    return 'अगली बार $day';
+  }
+
+  @override
+  String trackWasDue(String day) {
+    return '$day को होनी थी';
+  }
+
+  @override
+  String get trackTodo => 'करना है';
+
+  @override
+  String trackLeft(int n) {
+    return '$n बाकी';
+  }
+
+  @override
+  String get trackWeek => 'मेरा हफ़्ता';
+
+  @override
+  String get trackDoctor => 'डॉक्टर के लिए';
+
+  @override
+  String get trackSources => 'स्रोत';
+
+  @override
+  String get trackTopics => 'विषय';
+
+  @override
+  String get trackPlan => 'क्या मापना है';
+
+  @override
+  String get trackNotChecked => 'देखा नहीं गया';
+
+  @override
+  String trackDosesLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n खुराकें देर से', one: '1 खुराक देर से');
+    return '$_temp0';
+  }
+
+  @override
+  String trackTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'glucose': 'शुगर',
+      'checks': 'जाँचें',
+      'heart': 'दिल',
+      'sleep': 'नींद',
+      'move': 'चलना-फिरना',
+      'body': 'शरीर',
+      'food': 'खाना और पानी',
+      'mind': 'मन',
+      'breath': 'साँस',
+      'medicines': 'दवाएँ',
+      'labs': 'लैब जाँच',
+      'symptoms': 'लक्षण',
+      'cycle': 'माहवारी',
+      'other': '$topic',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackAddReport => 'लैब रिपोर्ट जोड़ें';
+
+  @override
+  String get trackBook => 'जाँच बुक करें';
+
+  @override
+  String get trackNever => 'अभी तक मापा नहीं';
+
+  @override
+  String get trackNotThere => 'यह पेज नहीं है';
+
+  @override
+  String get trackNoDoses => 'कोई खुराक तय नहीं';
+
+  @override
+  String get trackAllMedicines => 'सभी दवाएँ';
+
+  @override
+  String trackDosesTaken(int taken, int all) {
+    return '$all में से $taken खुराकें लीं';
+  }
+
+  @override
+  String get trackDays14 => 'पिछले 14 दिन';
+
+  @override
+  String trackShare(int n) {
+    return '$n%';
+  }
+
+  @override
+  String trackTested(String day) {
+    return 'जाँच $day को हुई';
+  }
+
+  @override
+  String trackSource(String source) {
+    String _temp0 = intl.Intl.selectLogic(source, {
+      'watch': 'घड़ी',
+      'phone': 'यह फ़ोन',
+      'meter': 'शुगर मीटर',
+      'scale': 'वज़न की मशीन',
+      'cuff': 'बीपी मशीन',
+      'lab': 'लैब रिपोर्ट',
+      'clinic': 'डॉक्टर के यहाँ से',
+      'person': 'आपने लिखा',
+      'other': '$source',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackAskDoctor => 'अपने डॉक्टर से पूछें कि क्या करें।';
+
+  @override
+  String get trackAskTest => 'अपने डॉक्टर से नई जाँच के बारे में पूछें।';
+
+  @override
+  String get trackTimeForNext => 'अब अगली जाँच का समय है।';
+
+  @override
+  String trackInARow(int n, String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'above': 'लक्ष्य से ऊपर', 'other': 'लक्ष्य से नीचे'});
+    return 'लगातार $n बार $_temp0';
+  }
+
+  @override
+  String trackMessage(String name) {
+    return '$name को संदेश भेजें';
+  }
+
+  @override
+  String get trackFindDoctor => 'डॉक्टर खोजें';
+
+  @override
+  String trackLast(String kind, int n) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'days': 'पिछले $n दिन',
+      'nights': 'पिछली $n रातें',
+      'other': 'पिछली $n माप',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trackSpan(String low, String high) {
+    return '$low से $high तक';
+  }
+
+  @override
+  String get trackAverage => 'औसत';
+
+  @override
+  String get trackLowest => 'सबसे कम';
+
+  @override
+  String get trackHighest => 'सबसे ज़्यादा';
+
+  @override
+  String get trackGoalMet => 'लक्ष्य पूरा';
+
+  @override
+  String trackOf(int n, int all) {
+    return '$all में से $n';
+  }
+
+  @override
+  String get trackBmi => 'BMI';
+
+  @override
+  String get trackSameWeek => 'पिछले हफ़्ते जैसा ही';
+
+  @override
+  String trackThanWeek(String amount, String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {'more': 'ज़्यादा', 'less': 'कम', 'higher': 'ऊपर', 'other': 'नीचे'});
+    return 'पिछले हफ़्ते से $amount $_temp0';
+  }
+
+  @override
+  String get trackReadings => 'माप';
+
+  @override
+  String get trackBodyMap => 'शरीर का नक्शा';
+
+  @override
+  String get trackMyGoal => 'मेरा लक्ष्य';
+
+  @override
+  String get trackGoalBy => 'कब तक पाना है';
+
+  @override
+  String get trackNoDay => 'कोई दिन तय नहीं';
+
+  @override
+  String trackLess(String name) {
+    return '$name कम करें';
+  }
+
+  @override
+  String trackMore(String name) {
+    return '$name बढ़ाएँ';
+  }
+
+  @override
+  String get trackGoalSet => 'लक्ष्य सेव हुआ';
+
+  @override
+  String get trackMealPlan => 'खाने की योजना';
+
+  @override
+  String get trackNone => 'कोई नहीं';
+
+  @override
+  String get trackThis => 'इस पर नज़र रखें';
+
+  @override
+  String trackLogIt(String shape) {
+    String _temp0 = intl.Intl.selectLogic(shape, {
+      'event': 'दिन जोड़ें',
+      'choice': 'जवाब जोड़ें',
+      'other': 'माप लिखें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get trackAbout => 'इसके बारे में';
+
+  @override
+  String trackSetBy(String name) {
+    return 'लक्ष्य $name ने तय किया';
+  }
+
+  @override
+  String get trackEveryDay => 'हर दिन';
+
+  @override
+  String trackEveryOne(String day) {
+    return 'हर $day';
+  }
+
+  @override
+  String trackEveryMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'हर $n महीने', one: 'हर महीने');
+    return '$_temp0';
+  }
+
+  @override
+  String get trackOff => 'बंद';
+
+  @override
+  String get trackByItselfSub => 'याद दिलाने की ज़रूरत नहीं';
+
+  @override
+  String get trackInBrief => 'सुबह की जानकारी में';
+
+  @override
+  String get trackNoReminder => 'कोई रिमाइंडर नहीं';
+
+  @override
+  String trackTellDoctor(String name) {
+    return 'बंद। कृपया $name को बताएँ।';
+  }
+
+  @override
+  String get trackFind => 'और खोजें';
+
+  @override
+  String get trackNotFound => 'ऐसा कोई माप नहीं';
+
+  @override
+  String trackAskedFor(String name) {
+    return '$name ने कहा है';
+  }
+
+  @override
+  String get trackOwn => 'मैंने चुना';
+
+  @override
+  String get trackAlone => 'अपने आप गिने जाते हैं';
+
+  @override
+  String get trackReminders => 'रिमाइंडर';
+
+  @override
+  String trackSilent(int n) {
+    return '$n दिन से नहीं दिखा';
+  }
+
+  @override
+  String trackMinutesAgo(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n मिनट पहले', zero: 'अभी');
+    return '$_temp0';
+  }
+
+  @override
+  String get trackPhoneSettings => 'फ़ोन की सेटिंग';
+
+  @override
+  String get trackWakeIt => 'इस ऐप को खोलकर इसे एक बार इस्तेमाल करें।';
+
+  @override
+  String get trackAddSource => 'डिवाइस या फ़ाइल जोड़ें';
+
+  @override
+  String get trackAddDevice => 'घड़ी या फ़िटनेस ऐप';
+
+  @override
+  String get trackAddTyped => 'खुद लिखें';
+
+  @override
+  String get trackAllowed => 'अनुमति मिली';
+
+  @override
+  String get trackRefused => 'सेहत के डेटा की अनुमति नहीं है';
+
+  @override
+  String get trackRefusedWhy => 'आप इसे फ़ोन की सेटिंग में बदल सकते हैं।';
+
+  @override
+  String get trackNoSource => 'अभी कुछ जुड़ा नहीं';
+
+  @override
+  String get trackLabReports => 'लैब रिपोर्ट';
+
+  @override
+  String trackReports(int n) {
+    return '$n रिपोर्ट में माप हैं';
+  }
+
+  @override
+  String get trackTwice => 'जब दो एक ही चीज़ गिनें';
+
+  @override
+  String trackFirst(String name) {
+    return 'पहले $name। कभी जोड़ा नहीं जाता।';
+  }
+
+  @override
+  String trackWhoFirst(String name) {
+    return '$name: पहले किसकी गिनती?';
+  }
+
+  @override
+  String get trackYearly => 'साल में एक बार';
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'गोलियाँ', one: 'गोली');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'बूँदें', one: 'बूँद');
@@ -526,9 +907,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get notMeasuredYet => 'अभी नहीं';
-
-  @override
   String visitHow(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'video': 'वीडियो',
@@ -663,6 +1041,136 @@ class AppWordsHi extends AppWords {
       'mouth': 'जबड़ा और मुँह',
       'other': '$part',
     });
+    return '$_temp0';
+  }
+
+  @override
+  String get notMeasured => 'मापा नहीं';
+
+  @override
+  String get notTested => 'जाँच नहीं हुई';
+
+  @override
+  String get notAnswered => 'जवाब नहीं दिया';
+
+  @override
+  String monthsOld(int n) {
+    return '$n महीने पहले';
+  }
+
+  @override
+  String get hourShort => 'घं';
+
+  @override
+  String get minuteShort => 'मि';
+
+  @override
+  String get hours => 'घंटे';
+
+  @override
+  String targetBelow(String n) {
+    return '$n से कम';
+  }
+
+  @override
+  String targetBetween(String low, String high) {
+    return '$low से $high';
+  }
+
+  @override
+  String targetFrom(String n) {
+    return '$n या ज़्यादा';
+  }
+
+  @override
+  String targetUpTo(String n) {
+    return '$n तक';
+  }
+
+  @override
+  String targetBy(String goal, String day) {
+    return '$day तक $goal';
+  }
+
+  @override
+  String get targetFasting => 'खाली पेट';
+
+  @override
+  String get targetAtRest => 'आराम में';
+
+  @override
+  String get logWhich => 'आपने क्या मापा?';
+
+  @override
+  String get logOther => 'कुछ और';
+
+  @override
+  String get logSave => 'सेव करें';
+
+  @override
+  String logSaved(String name) {
+    return '$name सेव हुआ';
+  }
+
+  @override
+  String logLast(String value) {
+    return 'पिछली बार $value';
+  }
+
+  @override
+  String logReading(String unit) {
+    return 'माप, $unit में';
+  }
+
+  @override
+  String logAtRest(String unit) {
+    return 'आराम में माप, $unit में';
+  }
+
+  @override
+  String logToday(String unit) {
+    return 'आज का कुल, $unit में';
+  }
+
+  @override
+  String get logTop => 'ऊपर वाला';
+
+  @override
+  String get logBottom => 'नीचे वाला';
+
+  @override
+  String get logHours => 'घंटे';
+
+  @override
+  String get logMinutes => 'मिनट';
+
+  @override
+  String get logAt => 'कब मापा';
+
+  @override
+  String logWhen(String name) {
+    return '$name, कब?';
+  }
+
+  @override
+  String logReplaces(String value) {
+    return 'आज के $value की जगह लेगा';
+  }
+
+  @override
+  String logFault(String fault) {
+    String _temp0 = intl.Intl.selectLogic(fault, {
+      'missing': 'संख्या लिखें',
+      'unlikely': 'यह संख्या देखें',
+      'notLower': 'यह छोटी होनी चाहिए',
+      'other': '$fault',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String measureUnit(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'कदम', 'glasses': 'गिलास', 'other': '$unit'});
     return '$_temp0';
   }
 }

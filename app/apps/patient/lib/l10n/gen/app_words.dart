@@ -677,6 +677,546 @@ abstract class AppWords {
   /// **'{n} readings added'**
   String homeEventReadings(int n);
 
+  /// No description provided for @trackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My health'**
+  String get trackTitle;
+
+  /// No description provided for @trackLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a reading'**
+  String get trackLog;
+
+  /// No description provided for @trackEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing measured yet'**
+  String get trackEmpty;
+
+  /// No description provided for @trackNeedLook.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No alerts now} =1{1 topic needs a look} other{{n} topics need a look}}'**
+  String trackNeedLook(int n);
+
+  /// No description provided for @trackTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target {aim}'**
+  String trackTarget(String aim);
+
+  /// No description provided for @trackGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal {aim}'**
+  String trackGoal(String aim);
+
+  /// No description provided for @trackDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {day}'**
+  String trackDue(String day);
+
+  /// No description provided for @trackWasDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Was due {day}'**
+  String trackWasDue(String day);
+
+  /// No description provided for @trackTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get trackTodo;
+
+  /// No description provided for @trackLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} left'**
+  String trackLeft(int n);
+
+  /// No description provided for @trackWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'My week'**
+  String get trackWeek;
+
+  /// No description provided for @trackDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'For my doctor'**
+  String get trackDoctor;
+
+  /// No description provided for @trackSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get trackSources;
+
+  /// No description provided for @trackTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get trackTopics;
+
+  /// No description provided for @trackPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'What to track'**
+  String get trackPlan;
+
+  /// No description provided for @trackNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get trackNotChecked;
+
+  /// No description provided for @trackDosesLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 dose late} other{{n} doses late}}'**
+  String trackDosesLate(int n);
+
+  /// No description provided for @trackTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, glucose{Glucose} checks{Check-ups} heart{Heart} sleep{Sleep} move{Movement} body{Body} food{Food and water} mind{Mind} breath{Breathing} medicines{Medicines} labs{Lab tests} symptoms{Symptoms} cycle{Cycle} other{{topic}}}'**
+  String trackTopic(String topic);
+
+  /// No description provided for @trackAddReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a lab report'**
+  String get trackAddReport;
+
+  /// No description provided for @trackBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a check-up'**
+  String get trackBook;
+
+  /// No description provided for @trackNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not measured yet'**
+  String get trackNever;
+
+  /// No description provided for @trackNotThere.
+  ///
+  /// In en, this message translates to:
+  /// **'This page is not there'**
+  String get trackNotThere;
+
+  /// No description provided for @trackNoDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses planned'**
+  String get trackNoDoses;
+
+  /// No description provided for @trackAllMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'All medicines'**
+  String get trackAllMedicines;
+
+  /// No description provided for @trackDosesTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{taken} of {all} doses taken'**
+  String trackDosesTaken(int taken, int all);
+
+  /// No description provided for @trackDays14.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 14 days'**
+  String get trackDays14;
+
+  /// No description provided for @trackShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}%'**
+  String trackShare(int n);
+
+  /// No description provided for @trackTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Tested {day}'**
+  String trackTested(String day);
+
+  /// No description provided for @trackSource.
+  ///
+  /// In en, this message translates to:
+  /// **'{source, select, watch{Watch} phone{This phone} meter{Sugar meter} scale{Weighing scale} cuff{Blood pressure cuff} lab{Lab report} clinic{From a visit} person{Typed in by you} other{{source}}}'**
+  String trackSource(String source);
+
+  /// No description provided for @trackAskDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your doctor what to do.'**
+  String get trackAskDoctor;
+
+  /// No description provided for @trackAskTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your doctor about a new test.'**
+  String get trackAskTest;
+
+  /// No description provided for @trackTimeForNext.
+  ///
+  /// In en, this message translates to:
+  /// **'It is time for the next one.'**
+  String get trackTimeForNext;
+
+  /// No description provided for @trackInARow.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} readings in a row {side, select, above{above target} other{below target}}'**
+  String trackInARow(int n, String side);
+
+  /// No description provided for @trackMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message {name}'**
+  String trackMessage(String name);
+
+  /// No description provided for @trackFindDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a doctor'**
+  String get trackFindDoctor;
+
+  /// No description provided for @trackLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, days{Last {n} days} nights{Last {n} nights} other{Last {n} readings}}'**
+  String trackLast(String kind, int n);
+
+  /// No description provided for @trackSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'from {low} to {high}'**
+  String trackSpan(String low, String high);
+
+  /// No description provided for @trackAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get trackAverage;
+
+  /// No description provided for @trackLowest.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest'**
+  String get trackLowest;
+
+  /// No description provided for @trackHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get trackHighest;
+
+  /// No description provided for @trackGoalMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal met'**
+  String get trackGoalMet;
+
+  /// No description provided for @trackOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all}'**
+  String trackOf(int n, int all);
+
+  /// No description provided for @trackBmi.
+  ///
+  /// In en, this message translates to:
+  /// **'BMI'**
+  String get trackBmi;
+
+  /// No description provided for @trackSameWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the week before'**
+  String get trackSameWeek;
+
+  /// No description provided for @trackThanWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} {way, select, more{more} less{less} higher{higher} other{lower}} than the week before'**
+  String trackThanWeek(String amount, String way);
+
+  /// No description provided for @trackReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings'**
+  String get trackReadings;
+
+  /// No description provided for @trackBodyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Body map'**
+  String get trackBodyMap;
+
+  /// No description provided for @trackMyGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'My goal'**
+  String get trackMyGoal;
+
+  /// No description provided for @trackGoalBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach it by'**
+  String get trackGoalBy;
+
+  /// No description provided for @trackNoDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No day set'**
+  String get trackNoDay;
+
+  /// No description provided for @trackLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less {name}'**
+  String trackLess(String name);
+
+  /// No description provided for @trackMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More {name}'**
+  String trackMore(String name);
+
+  /// No description provided for @trackGoalSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal saved'**
+  String get trackGoalSet;
+
+  /// No description provided for @trackMealPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal plan'**
+  String get trackMealPlan;
+
+  /// No description provided for @trackNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get trackNone;
+
+  /// No description provided for @trackThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Track this'**
+  String get trackThis;
+
+  /// No description provided for @trackLogIt.
+  ///
+  /// In en, this message translates to:
+  /// **'{shape, select, event{Add the day} choice{Add an answer} other{Log a reading}}'**
+  String trackLogIt(String shape);
+
+  /// No description provided for @trackAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About this'**
+  String get trackAbout;
+
+  /// No description provided for @trackSetBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Target set by {name}'**
+  String trackSetBy(String name);
+
+  /// No description provided for @trackEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get trackEveryDay;
+
+  /// No description provided for @trackEveryOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {day}'**
+  String trackEveryOne(String day);
+
+  /// No description provided for @trackEveryMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Every month} other{Every {n} months}}'**
+  String trackEveryMonths(int n);
+
+  /// No description provided for @trackOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get trackOff;
+
+  /// No description provided for @trackByItselfSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder needed'**
+  String get trackByItselfSub;
+
+  /// No description provided for @trackInBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'In the morning brief'**
+  String get trackInBrief;
+
+  /// No description provided for @trackNoReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder'**
+  String get trackNoReminder;
+
+  /// No description provided for @trackTellDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Please tell {name}.'**
+  String trackTellDoctor(String name);
+
+  /// No description provided for @trackFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find more'**
+  String get trackFind;
+
+  /// No description provided for @trackNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No such measure'**
+  String get trackNotFound;
+
+  /// No description provided for @trackAskedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked for'**
+  String trackAskedFor(String name);
+
+  /// No description provided for @trackOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'I chose'**
+  String get trackOwn;
+
+  /// No description provided for @trackAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted for you'**
+  String get trackAlone;
+
+  /// No description provided for @trackReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get trackReminders;
+
+  /// No description provided for @trackSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Not seen for 1 day} other{Not seen for {n} days}}'**
+  String trackSilent(int n);
+
+  /// No description provided for @trackMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Just now} other{{n} min ago}}'**
+  String trackMinutesAgo(int n);
+
+  /// No description provided for @trackPhoneSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone settings'**
+  String get trackPhoneSettings;
+
+  /// No description provided for @trackWakeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it once with this app open.'**
+  String get trackWakeIt;
+
+  /// No description provided for @trackAddSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a device or a file'**
+  String get trackAddSource;
+
+  /// No description provided for @trackAddDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'A watch or fitness app'**
+  String get trackAddDevice;
+
+  /// No description provided for @trackAddTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it in'**
+  String get trackAddTyped;
+
+  /// No description provided for @trackAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get trackAllowed;
+
+  /// No description provided for @trackRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Health data is not allowed'**
+  String get trackRefused;
+
+  /// No description provided for @trackRefusedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this in the phone settings.'**
+  String get trackRefusedWhy;
+
+  /// No description provided for @trackNoSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing connected yet'**
+  String get trackNoSource;
+
+  /// No description provided for @trackLabReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab reports'**
+  String get trackLabReports;
+
+  /// No description provided for @trackReports.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 report with values} other{{n} reports with values}}'**
+  String trackReports(int n);
+
+  /// No description provided for @trackTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'When two count the same'**
+  String get trackTwice;
+
+  /// No description provided for @trackFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} first. Never added up.'**
+  String trackFirst(String name);
+
+  /// No description provided for @trackWhoFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: who counts first?'**
+  String trackWhoFirst(String name);
+
+  /// No description provided for @trackYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a year'**
+  String get trackYearly;
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:
@@ -809,12 +1349,6 @@ abstract class AppWords {
   /// **'{n, plural, =1{1 day ago} other{{n} days ago}}'**
   String daysOld(int n);
 
-  /// No description provided for @notMeasuredYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Not yet'**
-  String get notMeasuredYet;
-
   /// No description provided for @visitHow.
   ///
   /// In en, this message translates to:
@@ -868,6 +1402,192 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{part, select, brain{Brain} heart{Heart} lungs{Lungs} liver{Liver} digestion{Digestion} kidneys{Kidneys} vision{Vision} nerves{Nerves} circulation{Circulation} skeleton{Skeleton} immuneSystem{Immune} hearing{Hearing} stomach{Stomach} gallbladder{Gallbladder} hormones{Hormones} smell{Smell} taste{Taste} metabolism{Metabolism} muscles{Muscles} arteries{Arteries} joints{Joints} larynx{Larynx} mouth{Jaw and mouth} other{{part}}}'**
   String bodyPart(String part);
+
+  /// No description provided for @notMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Not measured'**
+  String get notMeasured;
+
+  /// No description provided for @notTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tested'**
+  String get notTested;
+
+  /// No description provided for @notAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not answered'**
+  String get notAnswered;
+
+  /// No description provided for @monthsOld.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} months ago'**
+  String monthsOld(int n);
+
+  /// No description provided for @hourShort.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get hourShort;
+
+  /// No description provided for @minuteShort.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minuteShort;
+
+  /// No description provided for @hours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hours;
+
+  /// No description provided for @targetBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'below {n}'**
+  String targetBelow(String n);
+
+  /// No description provided for @targetBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high}'**
+  String targetBetween(String low, String high);
+
+  /// No description provided for @targetFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} or more'**
+  String targetFrom(String n);
+
+  /// No description provided for @targetUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'up to {n}'**
+  String targetUpTo(String n);
+
+  /// No description provided for @targetBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{goal} by {day}'**
+  String targetBy(String goal, String day);
+
+  /// No description provided for @targetFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'fasting'**
+  String get targetFasting;
+
+  /// No description provided for @targetAtRest.
+  ///
+  /// In en, this message translates to:
+  /// **'at rest'**
+  String get targetAtRest;
+
+  /// No description provided for @logWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you measure?'**
+  String get logWhich;
+
+  /// No description provided for @logOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get logOther;
+
+  /// No description provided for @logSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get logSave;
+
+  /// No description provided for @logSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} saved'**
+  String logSaved(String name);
+
+  /// No description provided for @logLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {value}'**
+  String logLast(String value);
+
+  /// No description provided for @logReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading in {unit}'**
+  String logReading(String unit);
+
+  /// No description provided for @logAtRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading at rest in {unit}'**
+  String logAtRest(String unit);
+
+  /// No description provided for @logToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Total today in {unit}'**
+  String logToday(String unit);
+
+  /// No description provided for @logTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Top number'**
+  String get logTop;
+
+  /// No description provided for @logBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom number'**
+  String get logBottom;
+
+  /// No description provided for @logHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours'**
+  String get logHours;
+
+  /// No description provided for @logMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get logMinutes;
+
+  /// No description provided for @logAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured at'**
+  String get logAt;
+
+  /// No description provided for @logWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, when?'**
+  String logWhen(String name);
+
+  /// No description provided for @logReplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces today\'\'s {value}'**
+  String logReplaces(String value);
+
+  /// No description provided for @logFault.
+  ///
+  /// In en, this message translates to:
+  /// **'{fault, select, missing{Enter a number} unlikely{Check this number} notLower{Must be the lower one} other{{fault}}}'**
+  String logFault(String fault);
+
+  /// No description provided for @measureUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit, select, steps{steps} glasses{glasses} other{{unit}}}'**
+  String measureUnit(String unit);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {
