@@ -1,0 +1,31 @@
+# Decisions
+
+One line per decision. Status: **proposed** (waiting for approval) or **decided** (with date). Reasons live in the linked page.
+
+| # | Decision | Status | Why, and the trade-off |
+|---|---|---|---|
+| 1 | 16 projects, built as 4 codebases: the apps (one Flutter workspace, patient and clinic), the website, the API, the Python tools | proposed, 28 Dec 2026 | One login and one record for a small team. Needs strict module borders. [Plan, section 4](plan/index.html#shape) |
+| 2 | One provider app with workspaces switched on by plan and role, not one app per department | proposed, 25 Dec 2026 | A clinic grows without moving software. Heavier single app. [Plan](plan/index.html#shape) |
+| 3 | First customer is the solo clinic, first paid product is the follow-up loop. The tracker is free and feeds it | proposed, 28 Dec 2026 | Small, testable, repeats often. Low price ceiling. [PRD](PRD.md#3-two-loops-one-bridge) |
+| 4 | Clinic website is a free front door, not the first paid product | proposed, 25 Dec 2026 | Easy to copy, does not bring patients back by itself. [Clinic website](plan/clinic-site.html) |
+| 5 | Prices to test start at ₹2,499 per doctor a month | proposed, 25 Dec 2026 | Covers running cost. 5 to 8 times the government app. [Prices](plan/index.html#pricing) |
+| 6 | SOS is only a plain 112 button in Phase 1. Medical ID in Phase 2, alerts and the ER board in Phase 4 | proposed, 25 Dec 2026 | We do not run ambulances. [SOS](plan/sos.html) |
+| 7 | Phases are gates, not dates | proposed, 25 Dec 2026 | Team size is not decided. [Roadmap](plan/index.html#roadmap) |
+| 8 | Buy video, payments, speech and the image viewer. Export to Tally | proposed, 25 Dec 2026 | Less to run, some vendor cost. [Connections](plan/connections.html) |
+| 9 | No AI diagnosis, no treatment advice, no organ scores | proposed, 25 Dec 2026 | Patient safety, possible medical device rules. [Clinical intelligence](plan/intelligence.html) |
+| 10 | Remove HIPAA, ISO 27001, "not even we can read", user counts and reviews from the landing page | done, 26 Dec 2026 | They are not true today. [Fix now](plan/index.html#fix) |
+| 11 | Everything about a patient is stored on Supabase in Mumbai: database, files, sign-in, audit log. Two exceptions, both in India: one locked backup copy with a second provider, and scan images from Phase 3 | proposed, 28 Dec 2026 | Cloudflare and Neon cannot promise India. Costs $130 a month from the first real patient. [How EMD is built](architecture.md#2-backend-cloudflare-or-supabase) |
+| 12 | WhatsApp and SMS carry a reminder or a secure link, never health details | proposed, 25 Dec 2026 | WhatsApp's health policy is unclear for India. One more tap for the patient. [Connections](plan/connections.html) |
+| 13 | Signed clinical records are locked and never erased until a lawyer sets the rule | proposed, 25 Dec 2026 | Record standards and the privacy law pull in opposite directions. [Keep and delete](plan/compliance.html#retention) |
+| 14 | ABDM in Phase 2, finished before the first hospital in Phase 3 | proposed, 25 Dec 2026 | Clinics can wait, new PM-JAY hospitals cannot. Takes months and outside audits. [ABDM](plan/compliance.html#abdm) |
+| 15 | The app rings medicine reminders by itself from Phase 1. People without the app add times to the phone's calendar. No daily WhatsApp | proposed, 28 Dec 2026 | A daily WhatsApp would add about ₹2,390 a doctor a month (assumed) and wipe out the margin. Some phones stop reminders, so it is a help, not a safety net. [Reminders](architecture.md#6-reminders-and-the-morning-brief) |
+| 16 | The apps are built in Flutter | proposed, 28 Dec 2026 | Reads the watch, rings offline, same soft look on every phone. The React screens are redrawn. Test the soft shadows on a cheap phone first. [App](architecture.md#3-app-flutter-or-something-else) |
+| 17 | Cloudflare runs the API, the MCP server and the public pages, and stores no patient data. The API is TypeScript | proposed, 28 Dec 2026 | Strongest MCP sign-in, queues, $5 a month. Two vendors. Changes the Python-first rule for this one part. Fallback: Supabase alone. [Backend](architecture.md#2-backend-cloudflare-or-supabase) |
+| 18 | Tracking stays on the phone. Backup and sharing are separate and off until switched on | proposed, 28 Dec 2026 | Free to run, works offline, less data to protect. A lost phone without a backup means lost readings. [Tracking engine](architecture.md#7-tracking-engine) |
+| 19 | The first tracker has about 30 measures, the rest follow in Phase 2 | proposed, 28 Dec 2026 | Only the clinic loop earns money, so the tracker must not hold it up. [PRD](PRD.md#4-what-ships-when) |
+| 20 | Research notes: one feed, the same for everybody, matched on the phone. A clinician signs each note | proposed, 28 Dec 2026 | We never learn who has which illness. Needs a clinician for an hour a week. [Research](architecture.md#8-new-research-matched-on-the-phone) |
+| 21 | An AI assistant can only read, one topic at a time, with an end date. A person accepts every change | proposed, 28 Dec 2026 | Safe start for MCP. What it has read cannot be taken back. [AI assistants](architecture.md#9-ai-assistants-mcp) |
+| 22 | One PRD: `docs/PRD.md`. One tech page: `docs/architecture.md`. The plan pages hold the detail per module | decided, 28 Dec 2026 | Asked for by the owner. Older versions live in git history only. |
+| 23 | The look is soft neumorphic, for the app and the website | decided, 28 Dec 2026 | Chosen by the owner over flat and glass, which are deleted. Contrast needs a check on every screen. Rules: `mockup/neu/DESIGN.md` |
+| 24 | The free tracker is for adults, names no illness and has no built-in medical range. A colour needs a target from the doctor, the person or the lab sheet | proposed, 28 Dec 2026 | Keeps it on the safe side of the medical device rules and the children's rule. Sounds less clever than rivals. [PRD](PRD.md#12-privacy-and-law) |
+| 25 | PHQ-9 and GAD-7 only when a doctor asks for them. No WHO-5, no PSQI | proposed, 28 Dec 2026 | Both screen for an illness, and a worrying answer needs a person. EMD shows answers and sum, no label. The other two are not free. [PRD](PRD.md#63-standard-questionnaires) |

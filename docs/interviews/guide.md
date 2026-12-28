@@ -71,7 +71,7 @@ Set before the first interview, so the answers cannot bend the rule. A guess **s
 |---|---|---|
 | Solo clinic is the first customer | decides alone and has paid for a clinic tool or service in the last 2 years | Interview five clinics with 2 to 5 doctors before building |
 | Follow-up is the job to sell first | already does something about missing patients and picks B or C | Lead with the job picked most, keep follow-up as a feature |
-| ₹2,499 a month works | says yes at ₹2,949 with GST and agrees to the one-week count | Test ₹1,499 plus WhatsApp at cost, as in the PRD |
+| ₹2,499 a month works | says yes at ₹2,949 with GST and agrees to the one-week count | Test a lower base price, for example ₹1,499, with messages and speech at cost ([prices to test](../plan/index.html#pricing)) |
 | Nobody else does this follow-up well | has no tool, or one that does not chase patients | See a demo of the tool they named, then narrow the idea |
 | WhatsApp is the right channel | gets patient messages there today and accepts replies, even if a helper reads first | Try SMS or a call list for the helper |
 | Hindi and English are enough to start | says most patients can read one of them | Add the language named most |
@@ -79,7 +79,7 @@ Set before the first interview, so the answers cannot bend the rule. A guess **s
 **Two traps in the plan to watch**
 
 - **Free return visits.** The plan says 8 extra visits a month at ₹400 pay for the product. If return visits are free, that sum fails. Question 5 checks it.
-- **Lowest workable price.** Running cost is about ₹1,316 a doctor a month 🟡. Keeping the 30% margin the PRD asks for needs at least ₹1,880 a month before GST (1,316 ÷ 0.7), about ₹2,219 with GST. If easy-yes prices sit below that, cut cost or change the offer. Do not just lower the price.
+- **Lowest workable price.** Running cost is about ₹1,216 a doctor a month 🟡, plus hosting of ₹12,150 a month shared by all paying doctors. With 25 doctors that is ₹1,702 each. A 30% margin then needs about ₹2,431 a month before GST (1,702 ÷ 0.7), or ₹2,869 with GST. If easy-yes prices sit below that, cut cost or change the offer. Do not just lower the price.
 
 **What this cannot prove.** Eight talks can show a guess is wrong. They cannot prove a price is right. Only paying doctors can.
 
