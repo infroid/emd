@@ -9,6 +9,7 @@ if (!nm) { console.error('Give the node_modules folder'); process.exit(1); }
 const { openApp } = await import(path.join(root, 'checks.mjs')), sharp = createRequire(import.meta.url)(path.resolve(nm, 'sharp'));
 const { base, ctx, close } = await openApp({ page: '/neu/', local: nm, width: 390, height: 844, dpr: 2 });
 await ctx.grantPermissions(['geolocation']); await ctx.setGeolocation({ latitude: 12.97, longitude: 77.59 });
+await ctx.addInitScript(() => { Math.random = () => .42; });   // same order numbers each time, so only real changes show
 const b = (p, name) => p.locator('.phone-screen').getByRole('button', { name }).last().click();
 // Screens after a tap: file name, screen, what to press
 const TAPPED = {

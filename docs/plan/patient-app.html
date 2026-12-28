@@ -258,7 +258,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 
 <h2 id="scope"><span class="n">02</span>Scope by phase</h2>
 <div class="grid">
-<div class="card"><h3>Phase 1 · Tracker and prescriptions</h3><ul><li>About 30 measures: typed, or from Health Connect and Apple Health</li><li>Morning brief, reminders that ring offline, a to-do list</li><li>One page for the doctor</li><li>My clinic: hours, call, map, book, move a visit</li><li>Signed prescription, visit summary, PDF</li><li>Day-3 check-in with a fixed 112 line</li><li>Who can see your record, withdraw in two taps</li><li>UPI payment and receipt</li><li>English and Hindi. The privacy notice is also in Marathi</li></ul></div>
+<div class="card"><h3>Phase 1 · Tracker and prescriptions</h3><ul><li>About 30 measures: typed, or from Health Connect and Apple Health</li><li>Morning brief, reminders that ring offline, a to-do list</li><li>One page for the doctor</li><li>Your clinic: hours, call, map, book, move a visit</li><li>Signed prescription, visit summary, PDF</li><li>Day-3 check-in with a fixed 112 line</li><li>Who can see your record, withdraw in two taps</li><li>UPI payment and receipt</li><li>English and Hindi. The privacy notice is also in Marathi</li></ul></div>
 <div class="card"><h3>Phase 2 · Full vault</h3><ul><li>Upload photo or PDF, text read, patient reviews before saving</li><li>ABHA create or link, records from other hospitals</li><li>Medicines from all clinics, refill request</li><li>All of about 200 measures, weekly look-back, questionnaires a doctor asks for <span class="lb" data-k="clinician">clinician</span></li><li>Research notes, AI assistants, locked backup</li><li>Family: children, sharing between adults, nominee</li><li>Video and voice consults</li><li>Insurance card, more languages, data rights desk</li></ul></div>
 <div class="card"><h3>Phase 3 and later</h3><ul><li>Claim status, from <a href="billing.html">Billing</a></li><li>Admission view: bed, tests, discharge plan</li><li>Bluetooth meters, bedside view for a tablet</li><li>Body map as a way to browse records, no scores <span class="lb" data-k="clinician">clinician</span></li><li>Emergency features: see <a href="sos.html">SOS</a>, Phase 4</li></ul></div>
 <div class="card"><h3>Not doing</h3><ul><li>Doctor marketplace, ratings, paid ranking</li><li>Health scores or advice written by AI</li><li>Diet plans: that is MyFoodCraving (MFC)</li><li>Ads, or selling data</li><li>A white-label app per clinic</li></ul></div>
@@ -266,10 +266,10 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <h3>Tabs: keep the design, open fewer doors first</h3>
 <p>The design has five tabs: Home, Vault, SOS, Doctors, You. All five stay from Phase 1, and each shows less at first.</p>
 <div class="tbl"><table><thead><tr><th>Tab in the design</th><th>Phase 1</th><th>Phase 2</th><th>Why</th></tr></thead><tbody>
-<tr><th>Home</th><td>Next dose, what needs a look today, My health, next visit, open check-in</td><td>Adds research notes, late check-ups, visits from every clinic</td><td>The daily loop starts here</td></tr>
+<tr><th>Home</th><td>Next dose, what needs a look today, Your health, next visit, open check-in</td><td>Adds research notes, late check-ups, visits from every clinic</td><td>The daily loop starts here</td></tr>
 <tr><th>Vault</th><td><b>Records.</b> What the clinic shared: visits, prescriptions, receipts. Read only</td><td><b>Vault.</b> Uploads, ABDM records, search, share</td><td>No upload until review and reading work well</td></tr>
 <tr><th>SOS</th><td><b>112.</b> One tap opens the phone dialler. Nothing else is promised</td><td>Same, plus a medical ID the patient fills</td><td>Alerts and tracking wait for <a href="sos.html">Phase 4</a></td></tr>
-<tr><th>Doctors</th><td><b>My clinic.</b> Doctor, hours, book, call. Without an EMD doctor: how to share the page with any doctor</td><td><b>My clinics.</b> Every clinic linked to this person. No public search</td><td>A marketplace turns our own customers into rivals</td></tr>
+<tr><th>Doctors</th><td><b>Your clinic.</b> Doctor, hours, book, call. Without an EMD doctor: how to share the page with any doctor</td><td><b>Your clinics.</b> Every clinic linked to this person. No public search</td><td>A marketplace turns our own customers into rivals</td></tr>
 <tr><th>You</th><td>Language, who can see, messages, data requests</td><td>Adds family, ABHA, insurance, nominee</td><td>Settings grow with the features</td></tr>
 </tbody></table></div>
 <h3>An app to track, a web page to answer</h3>
@@ -358,7 +358,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <div class="u-card"><p class="u-h">Medicines today <span>1 of 3</span></p><div class="u-ln"><span class="u-ring" style="--v:33"><span>1/3</span></span><div class="u-g" style="min-width:0"><div class="u-row"><div><b>Telmisartan</b><small>40 mg, 8 AM</small></div><i class="bi bi-check-circle-fill" style="color:var(--green)"></i></div><div class="u-row"><div><b>Metformin</b><small>500 mg, lunch</small></div><span class="u-btn" style="padding:4px 9px;min-height:28px">Take</span></div></div></div></div>
 <div class="u-card"><div class="u-row"><span class="u-av" data-t="green"><i class="bi bi-prescription2"></i></span><div><b>Prescription, 24 Dec</b><small>Signed, 3 lines</small></div><i class="bi bi-download"></i></div><div class="u-row"><span class="u-av"><i class="bi bi-eye"></i></span><div><b>Who can see</b><small>1 clinic, opened today</small></div><i class="bi bi-chevron-right"></i></div></div>
 <div class="u-tiles" style="--n:2;gap:8px"><span class="u-btn"><i class="bi bi-calendar-plus"></i>Book</span><span class="u-btn"><i class="bi bi-geo-alt"></i>Map</span></div>
-<div class="pa-tab"><span data-on><i class="bi bi-house-door-fill"></i>My clinic</span><span><i class="bi bi-folder2-open"></i>Records</span><span data-r><i class="bi bi-telephone-fill"></i>112</span><span><i class="bi bi-person-circle"></i>You</span></div>
+<div class="pa-tab"><span data-on><i class="bi bi-house-door-fill"></i>Your clinic</span><span><i class="bi bi-folder2-open"></i>Records</span><span data-r><i class="bi bi-telephone-fill"></i>112</span><span><i class="bi bi-person-circle"></i>You</span></div>
 </div>
 <div class="u-ph">
 <div class="pa-hd">Payments<span class="sp"></span><span class="u-tag">Nair Clinic</span></div>
@@ -368,7 +368,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <div class="u-ban"><i class="bi bi-arrow-repeat"></i>Bank slow? We check, you never pay twice</div>
 </div>
 </div>
-<p class="ui-cap"><b>Opened from WhatsApp, My clinic, Pay and receipt.</b> These three differ from the design: a code before any health data, one clinic instead of a doctor search, and no platform fee line. Sample data.</p>
+<p class="ui-cap"><b>Opened from WhatsApp, Your clinic, Pay and receipt.</b> These three differ from the design: a code before any health data, one clinic instead of a doctor search, and no platform fee line. Sample data.</p>
 
 <h3>Start</h3>
 <div class="shots">
@@ -399,7 +399,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 </div>
 <h3>Doctors and visits</h3>
 <div class="shots">
-<figure><img src="img/app/doctors.webp" alt="Find a doctor: search, specialities, who is free today"><figcaption><b>Doctors</b>Design shows a public search. We ship My clinics</figcaption></figure>
+<figure><img src="img/app/doctors.webp" alt="Find a doctor: search, specialities, who is free today"><figcaption><b>Doctors</b>Design shows a public search. We ship Your clinics</figcaption></figure>
 <figure><img src="img/app/docProfile.webp" alt="Doctor page with council number, the date it was checked, fees and next free time"><figcaption><b>Doctor profile</b>Council number, and the date it was checked</figcaption></figure>
 <figure><img src="img/app/booking.webp" alt="Book a visit: way to meet, day and time"><figcaption><b>Book</b>Way to meet, day, time. A clash turns Continue off</figcaption></figure>
 <figure><img src="img/app/bookingDone.webp" alt="Booking confirmation"><figcaption><b>Booked</b>One summary, one button</figcaption></figure>
@@ -441,7 +441,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 </div>
 <h3>Privacy and rights</h3>
 <div class="shots">
-<figure><img src="img/app/privacy.webp" alt="Privacy: who can see the records now, data rights, lock and optional uses"><figcaption><b>Privacy and data</b>Who can see it now, lock, optional uses off</figcaption></figure>
+<figure><img src="img/app/privacy.webp" alt="Privacy: who can see the records now, data rights, AI assistants, lock and optional uses"><figcaption><b>Privacy and data</b>Who can see it now, lock, optional uses off</figcaption></figure>
 <figure><img src="img/app/privacyNotice-items.webp" alt="What we collect, and why: eight kinds of data, health records open"><figcaption><b>Privacy notice</b>Each kind and why, English or Hindi</figcaption></figure>
 <figure><img src="img/app/dataRights.webp" alt="Data rights menu with nominee and requests"><figcaption><b>Data rights</b>See, download, correct, withdraw, erase</figcaption></figure>
 <figure><img src="img/app/grievance.webp" alt="Complaint page: grievance officer still to be added, answer times, then the Data Protection Board"><figcaption><b>Complaint</b>A named officer, then the Board</figcaption></figure>
@@ -456,14 +456,14 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <tr><th>"Erased after 14 days"</th><td>The law asks us to keep some data for at least one year. <a class="lb" data-k="verified" href="sources.html#one-year-min-retention">verified</a></td><td>"Hidden now. Erased when the law allows, by 25 Dec 2027" with the real date</td></tr>
 <tr><th>"By paying you agree to a video visit"</th><td>Fine for the call: a patient who starts it has agreed to it. <a class="lb" data-k="verified" href="sources.html#tpg-consent">verified</a> Not enough for using the data. <a class="lb" data-k="verified" href="sources.html#consent-standard-withdrawal">verified</a></td><td>Keep the line for the call. Data sharing gets its own tick above the pay button</td></tr>
 <tr><th>"Platform ₹49" in the fees</th><td>The patient pays the clinic, not EMD. The merchant fee on UPI may not be passed to the customer either. <a class="lb" data-k="verified" href="sources.html#upi-mdr-2026">verified</a></td><td>Only the clinic's own lines on the bill</td></tr>
-<tr><th>Ratings, "Best match" and "Top rated" doctors</th><td>Platforms may not sell rank, and must show how a list is sorted. <a class="lb" data-k="verified" href="sources.html#nmc-no-paid-ranking">verified</a></td><td>My clinics only. If a list ever comes back: sort by distance or next free slot, and say so</td></tr>
+<tr><th>Ratings, "Best match" and "Top rated" doctors</th><td>Platforms may not sell rank, and must show how a list is sorted. <a class="lb" data-k="verified" href="sources.html#nmc-no-paid-ranking">verified</a></td><td>Your clinics only. If a list ever comes back: sort by distance or next free slot, and say so</td></tr>
 </tbody></table></div>
 <h2 id="parts"><span class="n">05</span>Parts to build</h2>
 <p class="sub">New small API module: <code>patient</code>. It serves this app one screen per call and owns five small tables. The record itself stays in <a href="record-consent.html">Record and consent</a>.</p>
 <div class="tbl"><table><thead><tr><th>Part</th><th>What it does</th><th>Where</th><th>Phase</th></tr></thead><tbody>
 <tr><th>Link gate</th><td>Checks the token, sends the code, opens the right screen</td><td>api: patient + core</td><td>1</td></tr>
 <tr><th>Person picker</th><td>One phone number, several people. First names only until the code is right</td><td>patient app</td><td>1</td></tr>
-<tr><th>My clinic home</th><td>Next visit, open check-in, medicines today, call and map</td><td>patient app</td><td>1</td></tr>
+<tr><th>Your clinic home</th><td>Next visit, open check-in, medicines today, call and map</td><td>patient app</td><td>1</td></tr>
 <tr><th>Visit summary</th><td>Signed prescription in plain words, by time of day, with PDF</td><td>patient app</td><td>1</td></tr>
 <tr><th>Check-in form</th><td>Better, same, worse, symptoms, voice. Honest sent and seen states</td><td>patient app</td><td>1</td></tr>
 <tr><th>Consent list, access log</th><td>Who, what, why, until when, and every opening. Withdraw, then confirm: two taps</td><td>patient app + api: record-consent</td><td>1</td></tr>

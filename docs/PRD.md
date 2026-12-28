@@ -108,8 +108,8 @@ Soft neumorphic, chosen on 28 Dec 2026. One sheet of near-white material, lit fr
 <table><tr>
 <td><img src="plan/img/app/home.webp" width="190" alt="Home: a ring of today's doses, with the next one in the middle"><br><b>Home</b><br>Next dose, one tap</td>
 <td><img src="plan/img/app/brief.webp" width="190" alt="Morning brief: sleep ring and what to do before noon"><br><b>Morning brief</b><br>Last night, then what to do</td>
-<td><img src="plan/img/app/track.webp" width="190" alt="My health: a ring of topics, two of them amber"><br><b>My health</b><br>Every topic, 2 need a look</td>
-<td><img src="plan/img/app/doctorView.webp" width="190" alt="One page for the doctor: three numbers, a trend and what to talk about"><br><b>For my doctor</b><br>One page, one minute</td>
+<td><img src="plan/img/app/track.webp" width="190" alt="Your health: a ring of topics, two of them amber"><br><b>Your health</b><br>Every topic, 2 need a look</td>
+<td><img src="plan/img/app/doctorView.webp" width="190" alt="One page for the doctor: three numbers, a trend and what to talk about"><br><b>For your doctor</b><br>One page, one minute</td>
 </tr></table>
 
 Every screen by phase: [plan/screens.html](plan/screens.html).
@@ -121,7 +121,7 @@ Every screen by phase: [plan/screens.html](plan/screens.html).
 <table><tr>
 <td><img src="plan/img/app/trackTopic.webp" width="190" alt="Heart topic: blood pressure on top, other measures, and what was never done"><br><b>One topic</b><br>Also what was never done</td>
 <td><img src="plan/img/app/measure.webp" width="190" alt="Sleep: last night as a ring, 14 nights as bars"><br><b>One measure</b><br>Its shape picks the chart</td>
-<td><img src="plan/img/app/trackPlan.webp" width="190" alt="What to track, grouped by who asked for it"><br><b>What to track</b><br>Doctor's list, then mine</td>
+<td><img src="plan/img/app/trackPlan.webp" width="190" alt="What to track, grouped by who asked for it"><br><b>What to track</b><br>Doctor's list, then yours</td>
 <td><img src="plan/img/app/sources.webp" width="190" alt="Where data comes from: watch, phone, meter, scale, reports"><br><b>Sources</b><br>One wins, never added up</td>
 </tr></table>
 
@@ -257,7 +257,7 @@ flowchart LR
 ## 8. New research
 
 <table><tr>
-<td><img src="plan/img/app/research.webp" width="190" alt="Two new studies and safety notices"><br><b>New for me</b><br>Matched on the phone</td>
+<td><img src="plan/img/app/research.webp" width="190" alt="Two new studies and safety notices"><br><b>New research</b><br>Matched on the phone</td>
 <td><img src="plan/img/app/researchDetail.webp" width="190" alt="One study: what it found, how sure it is, how many people"><br><b>One study</b><br>How sure, in how many people</td>
 </tr></table>
 
@@ -291,7 +291,7 @@ A patient can connect their own AI assistant through MCP, the standard plug for 
 | AI-02 | Read only. A new reading or reminder arrives as a draft to accept | 2 | No tool can sign, pay, share, delete or change a consent |
 | AI-03 | Stop works on the next call | 2 | Tested with no delay |
 | AI-04 | Every read is in "Who saw your records" | 2 | The person sees it within a minute |
-| AI-05 | The consent says: "What it has read, we cannot take back" and names the company ⚖ | 2 | Shown above the yes button, before any topic is shared |
+| AI-05 | The consent says: "What it has read cannot be taken back" and names the company ⚖ | 2 | Shown above the yes button, before any topic is shared |
 | AI-06 | Never for a child's record | 2 | The choice is not there |
 
 ---
