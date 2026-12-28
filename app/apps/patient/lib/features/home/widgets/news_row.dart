@@ -77,7 +77,7 @@ class LowRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final left = ref.watch(stockProvider)[medicine.id]?.left ?? 0, unit = medicine.pack?.unit ?? MedicineUnit.dose;
+    final left = ref.watch(stockProvider)[medicine.id]?.left ?? 0, unit = countUnitOf(medicine);
     return EmdRow(
       context.words.homeNewsLow(medicine.name, context.amount(MedicineQuantity(amount: left, unit: unit))),
       obj: Obj.pillbottle,

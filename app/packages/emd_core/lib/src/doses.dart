@@ -32,12 +32,21 @@ class TakenDose {
 
 enum DoseState { taken, overdue, later }
 
+/// Whether [day] lies in the course of a medicine. Before its first day nothing is due, and after its last one nothing is asked for any
+/// more. Without a length it is ongoing. For a clinician to confirm.
+bool onCourse(Medicine m, Day day) {
+  final first = m.startsOn, days = m.courseDays;
+  if (first == null) return true;
+  final since = day.since(first);
+  return since >= 0 && (days == null || since < days);
+}
+
 /// The doses planned for [day], in the order of the day. Only medicines with fixed times have a plan: "as needed" and
 /// "every 6 hours" depend on the last dose.
 List<PlannedDose> planFor(Day day, Iterable<Medicine> medicines) {
   final plan = [
     for (final m in medicines)
-      if (m.status == MedicineStatus.active)
+      if (m.status == MedicineStatus.active && onCourse(m, day))
         for (final (i, t) in (m.schedule?.times ?? const <MedicineTime>[]).indexed)
           PlannedDose(medicine: m, at: day.at(minutesOf(t.at)), nth: i + 1),
   ];
@@ -101,9 +110,26 @@ PlannedDose? doseFor(String medicineId, DateTime at, DoseDay day) {
   return due && day.takenOf(near) == null ? near : null;
 }
 
-/// How much one dose takes from the pack. The amount, if the pack is counted in the same unit (2 g of a gel), else one: a puff, a pen
-/// or a bottle counts as one.
+/// What a medicine is counted in at home: the unit of its pack. One the person added has no pack, so its form says it.
+MedicineUnit countUnitOf(Medicine m) => m.pack?.unit ?? unitOfForm(m.form);
+
+MedicineUnit unitOfForm(MedicineForm form) => switch (form) {
+  MedicineForm.tablet || MedicineForm.sublingual => MedicineUnit.tablet,
+  MedicineForm.capsule => MedicineUnit.capsule,
+  MedicineForm.lozenge => MedicineUnit.lozenge,
+  MedicineForm.suppository => MedicineUnit.suppository,
+  MedicineForm.patch => MedicineUnit.patch,
+  MedicineForm.syrup || MedicineForm.suspension => MedicineUnit.ml,
+  MedicineForm.eyeDrops || MedicineForm.earDrops => MedicineUnit.drop,
+  MedicineForm.nasalSpray => MedicineUnit.spray,
+  MedicineForm.inhaler => MedicineUnit.puff,
+  MedicineForm.cream || MedicineForm.ointment || MedicineForm.gel => MedicineUnit.g,
+  MedicineForm.nebulizer || MedicineForm.injection || MedicineForm.ivDrip => MedicineUnit.dose,
+};
+
+/// How much one dose takes from the count. The amount, if both are in the same unit (2 g of a gel), else one: a puff, a pen or a bottle
+/// counts as one.
 num packUnitsPerDose(Medicine m) {
-  final dose = m.amountPerDose, pack = m.pack;
-  return dose != null && pack != null && dose.unit == pack.unit ? dose.amount : 1;
+  final dose = m.amountPerDose;
+  return dose != null && dose.unit == countUnitOf(m) ? dose.amount : 1;
 }

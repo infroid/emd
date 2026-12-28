@@ -12,5 +12,6 @@
     { "medicineId": "med8", "name": "Lidocaine" },
     { "medicineId": "med9", "name": "Vitamin D3" }
   ],
-  "allergiesNotShared": 2
+  "allergiesNotShared": 2,
+  "collectMinutes": 15
 }

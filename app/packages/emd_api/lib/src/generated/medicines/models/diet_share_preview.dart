@@ -16,6 +16,9 @@ class DietSharePreview {
     /// How many allergies the person has recorded. They are not handed over, and a meal plan made without them can harm. So above 0 the
     /// app asks the person to tell the recipient about them. A clinician has to check this rule.
     required this.allergiesNotShared,
+
+    /// How long the recipient can collect the details after the person agreed. The app says so before it asks
+    required this.collectMinutes,
     this.additionalProperties = const {},
   });
 
@@ -26,6 +29,7 @@ class DietSharePreview {
         .map((item) => DietShareMedicine.fromJson(item as Map<String, Object?>))
         .toList(),
     allergiesNotShared: json["allergiesNotShared"] as int,
+    collectMinutes: json["collectMinutes"] as int,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -44,7 +48,10 @@ class DietSharePreview {
   /// app asks the person to tell the recipient about them. A clinician has to check this rule.
   final int allergiesNotShared;
 
-  static const _knownKeys = <String>{"recipient", "conditions", "medicines", "allergiesNotShared"};
+  /// How long the recipient can collect the details after the person agreed. The app says so before it asks
+  final int collectMinutes;
+
+  static const _knownKeys = <String>{"recipient", "conditions", "medicines", "allergiesNotShared", "collectMinutes"};
 
   final Map<String, Object?> additionalProperties;
 
@@ -55,5 +62,6 @@ class DietSharePreview {
     "conditions": this.conditions.map((item) => item).toList(),
     "medicines": this.medicines.map((item) => item.toJson()).toList(),
     "allergiesNotShared": this.allergiesNotShared,
+    "collectMinutes": this.collectMinutes,
   };
 }
