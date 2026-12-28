@@ -284,7 +284,7 @@ abstract class AppWords {
   /// No description provided for @consultAgreedAtCheckIn.
   ///
   /// In en, this message translates to:
-  /// **'{name} agreed at check-in.'**
+  /// **'{name} agreed to recording at check-in.'**
   String consultAgreedAtCheckIn(String name);
 
   /// No description provided for @consultAudioDeleted.
@@ -614,7 +614,7 @@ abstract class AppWords {
   /// No description provided for @consultAllergiesFirst.
   ///
   /// In en, this message translates to:
-  /// **'Ask about allergies first'**
+  /// **'One question first'**
   String get consultAllergiesFirst;
 
   /// No description provided for @consultAiDraft.
@@ -674,7 +674,7 @@ abstract class AppWords {
   /// No description provided for @consultNoneByName.
   ///
   /// In en, this message translates to:
-  /// **'No {allergy} by name'**
+  /// **'Name search: no {allergy}'**
   String consultNoneByName(String allergy);
 
   /// No description provided for @consultBrandsNotChecked.
@@ -1460,8 +1460,14 @@ abstract class AppWords {
   /// No description provided for @dayCallAgain.
   ///
   /// In en, this message translates to:
-  /// **'Call again'**
-  String get dayCallAgain;
+  /// **'Call {name} again'**
+  String dayCallAgain(String name);
+
+  /// No description provided for @dayOpenReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the readings of {name}'**
+  String dayOpenReadings(String name);
 
   /// No description provided for @dayWriteTo.
   ///
@@ -1499,12 +1505,6 @@ abstract class AppWords {
   /// **'This patient stopped messages. Please call.'**
   String get dayFollowUpOff;
 
-  /// No description provided for @daySendAdvice.
-  ///
-  /// In en, this message translates to:
-  /// **'Send my advice'**
-  String get daySendAdvice;
-
   /// No description provided for @dayIsDone.
   ///
   /// In en, this message translates to:
@@ -1526,7 +1526,7 @@ abstract class AppWords {
   /// No description provided for @dayAiSorts.
   ///
   /// In en, this message translates to:
-  /// **'AI only sorts and translates, never advises.'**
+  /// **'AI only sorts and translates. It never sends advice by itself.'**
   String get dayAiSorts;
 
   /// No description provided for @dayNoReply.

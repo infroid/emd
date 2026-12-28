@@ -90,9 +90,8 @@ class _NeedsYou extends StatelessWidget {
         EmdRow(
           [top.name, if (top.age != null) '${top.age}'].join(', '),
           lead: PatientFace(top.name),
-          sub: top.isRed ? w.dayRedFlag : w.dayPleaseReview,
+          sub: '${top.isRed ? w.dayRedFlag : w.dayPleaseReview}, ${w.dayNumber(top.day).toLowerCase()}',
           subTone: top.isRed ? Tone.bad : Tone.warn,
-          value: w.dayNumber(top.day),
         ),
         const Gap(),
         ReplyCard(top, key: ValueKey(top.id), onWrite: () => _write(context, top), onDone: () {}),

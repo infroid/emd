@@ -10,7 +10,6 @@ import '../../../shared/patient_words.dart';
 import '../../../shared/prescription_words.dart';
 import '../consult_controller.dart';
 import 'line_form.dart';
-
 import 'medicine_line.dart';
 
 /// Opens one line of the draft, or an empty form for another medicine.
@@ -97,9 +96,14 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
         DraftMedicineSource.lastPrescription => w.consultFromLast,
       },
       foot: [
-        if (line.toConfirm) EmdButton(w.consultConfirmDose, onPressed: busy ? null : () => _confirm(line)),
-        EmdButton.secondary(w.consultChange, onPressed: busy ? null : () => setState(() => _changing = true)),
-        EmdButton.quiet(w.consultRemove, red: true, onPressed: busy ? null : () => _remove(line)),
+        if (line.toConfirm)
+          EmdButton(w.consultConfirmDose, onPressed: busy ? null : () => _confirm(line))
+        else if (allergic == null)
+          EmdButton(w.done, onPressed: context.closeSheet<void>),
+        EmdButtons([
+          EmdButton.secondary(w.consultChange, onPressed: busy ? null : () => setState(() => _changing = true)),
+          EmdButton.secondary(w.consultRemove, red: true, onPressed: busy ? null : () => _remove(line)),
+        ]),
       ],
       children: [
         if (m.parts.isNotEmpty) ...[
@@ -111,6 +115,8 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
             context.doseOf(m),
             (context.lengthOf(m) ?? w.consultNoLength).toLowerCase(),
           ].where((x) => x.isNotEmpty).join(', '),
+          strong: true,
+          center: true,
         ),
         if (allergic != null) ...[const Gap(), EmdNote(w.consultChangeOrRemove, title: allergic, tone: Tone.bad)],
         if (change != null) ...[

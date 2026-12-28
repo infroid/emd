@@ -68,7 +68,7 @@ void main() {
     await phone.wait();
     expect(find.text('One medicine cannot stay'), findsOneWidget);
     expect(find.text('Sign'), findsNothing);
-    expect(find.text('No penicillin by name'), findsNothing);
+    expect(find.text('Name search: no penicillin'), findsNothing);
     await phone.press('Check Amoxicillin');
     await phone.press('Remove');
     expect(find.text('Ready for you to sign'), findsOneWidget);

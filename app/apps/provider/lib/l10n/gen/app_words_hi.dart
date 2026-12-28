@@ -107,7 +107,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String consultAgreedAtCheckIn(String name) {
-    return '$name ने आते समय हाँ कहा।';
+    return '$name ने आते समय रिकॉर्डिंग के लिए हाँ कहा।';
   }
 
   @override
@@ -300,7 +300,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get consultAllergiesFirst => 'पहले एलर्जी पूछें';
+  String get consultAllergiesFirst => 'पहले एक सवाल';
 
   @override
   String get consultAiDraft => 'AI का लिखा पर्चा। हर लाइन देखें।';
@@ -335,7 +335,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String consultNoneByName(String allergy) {
-    return 'नाम में $allergy नहीं';
+    return 'नाम की खोज: $allergy नहीं';
   }
 
   @override
@@ -826,7 +826,14 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get dayCallAgain => 'फिर से कॉल करें';
+  String dayCallAgain(String name) {
+    return '$name को फिर कॉल करें';
+  }
+
+  @override
+  String dayOpenReadings(String name) {
+    return '$name की रीडिंग खोलें';
+  }
 
   @override
   String dayWriteTo(String name) {
@@ -851,9 +858,6 @@ class AppWordsHi extends AppWords {
   String get dayFollowUpOff => 'मरीज़ ने संदेश बंद किए हैं। कृपया कॉल करें।';
 
   @override
-  String get daySendAdvice => 'मेरी सलाह भेजें';
-
-  @override
   String dayIsDone(String name) {
     return '$name का जवाब पूरा हुआ';
   }
@@ -867,7 +871,7 @@ class AppWordsHi extends AppWords {
   String get dayThen => 'फिर';
 
   @override
-  String get dayAiSorts => 'AI सिर्फ़ छाँटता और अनुवाद करता है, सलाह नहीं देता।';
+  String get dayAiSorts => 'AI सिर्फ़ छाँटता और अनुवाद करता है। सलाह ख़ुद कभी नहीं भेजता।';
 
   @override
   String get dayNoReply => 'कोई जवाब बाकी नहीं है';

@@ -12,7 +12,7 @@ void main() {
   testWidgets('a possible red flag stays on top until it is called and marked as done', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
     expect(top(tester, 'Arjun Mehta'), lessThan(top(tester, 'Bukhar')));
-    expect(find.text('Possible red flag'), findsOneWidget);
+    expect(find.text('Possible red flag, day 3'), findsOneWidget);
     expect(find.text('Mark as done'), findsNothing);
 
     await phone.press('Call Arjun');
@@ -34,11 +34,9 @@ void main() {
 
   testWidgets('an offered visit does not close a red flag, and is offered once', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(first: '/follow-ups'));
-    await tester.drag(find.text('Fever'), const Offset(0, -260));
-    await phone.wait();
     await phone.press('Offer a visit today');
     expect(find.textContaining('no answer yet'), findsOneWidget);
-    expect(find.text('Offer a visit today'), findsNothing);
+    expect(find.bySemanticsLabel('Offer a visit today'), findsNothing);
     expect(find.text('Mark as done'), findsNothing);
   });
 
@@ -78,5 +76,14 @@ void main() {
     await phone.press(RegExp('^Rohit Joshi'));
     expect(find.text('Not here yet'), findsOneWidget);
     expect(find.text('Take next'), findsNothing);
+  });
+
+  testWidgets('the face of who is next opens the page they share', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp());
+    expect(phone.memory.read(clinicVisitProvider('v-sunita')).requireValue.patientId, 'pt-sunita');
+    await phone.press(RegExp(r'Open the readings of Sunita Deshmukh$'));
+    expect(phone.page, 'dxPatientTrack');
+    await phone.press('Start the visit');
+    expect(phone.page, 'dxConsult');
   });
 }

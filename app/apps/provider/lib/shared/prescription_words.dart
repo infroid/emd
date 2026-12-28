@@ -74,22 +74,29 @@ class DoseLine extends StatelessWidget {
   final String? after;
 
   @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: EmdSpace.gap,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    children: [
-      if (medicine.parts.isNotEmpty)
-        Semantics(
-          image: true,
-          label: context.timesOf(medicine),
-          excludeSemantics: true,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) {
+    final parts = DayPart.values.where(medicine.parts.contains).toList(), rest = after ?? '';
+    final pictures = Semantics(
+      image: true,
+      label: context.timesOf(medicine),
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: EmdSpace.s,
+        children: [for (final p in parts) EmdObject(p.obj, size: 28)],
+      ),
+    );
+    if (parts.isEmpty) return Words.small(rest);
+    if (rest.isEmpty) return pictures;
+    // three or four pictures leave no room beside them
+    return parts.length > 2
+        ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [pictures, Words.small(rest)])
+        : Row(
             spacing: EmdSpace.s,
-            children: [for (final p in DayPart.values.where(medicine.parts.contains)) EmdObject(p.obj, size: 28)],
-          ),
-        ),
-      if (after != null) Words.small(after!),
-    ],
-  );
+            children: [
+              pictures,
+              Expanded(child: Words.small(rest)),
+            ],
+          );
+  }
 }

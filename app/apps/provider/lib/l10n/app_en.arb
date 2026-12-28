@@ -32,7 +32,7 @@
   "consultNotRecording": "Not recording",
   "consultStart": "Start",
   "consultPause": "Pause",
-  "consultAgreedAtCheckIn": "{name} agreed at check-in.",
+  "consultAgreedAtCheckIn": "{name} agreed to recording at check-in.",
   "@consultAgreedAtCheckIn": {
     "placeholders": {
       "name": {
@@ -164,7 +164,7 @@
       }
     }
   },
-  "consultAllergiesFirst": "Ask about allergies first",
+  "consultAllergiesFirst": "One question first",
   "consultAiDraft": "AI draft. Check each line.",
   "consultAiAddsNothing": "Add what you prescribe. AI adds nothing.",
   "consultNothingUnderstood": "Nothing was understood. Add what you prescribe.",
@@ -191,7 +191,7 @@
   },
   "consultChangeOrRemove": "Change or remove it before you sign.",
   "consultClashesNotChecked": "Clashes between medicines are not checked.",
-  "consultNoneByName": "No {allergy} by name",
+  "consultNoneByName": "Name search: no {allergy}",
   "@consultNoneByName": {
     "placeholders": {
       "allergy": {
@@ -660,7 +660,22 @@
       }
     }
   },
-  "dayCallAgain": "Call again",
+  "dayCallAgain": "Call {name} again",
+  "@dayCallAgain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOpenReadings": "Open the readings of {name}",
+  "@dayOpenReadings": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "dayWriteTo": "Write to {name}",
   "@dayWriteTo": {
     "placeholders": {
@@ -681,7 +696,6 @@
   },
   "dayNoTimeToday": "No free time is left today",
   "dayFollowUpOff": "This patient stopped messages. Please call.",
-  "daySendAdvice": "Send my advice",
   "dayIsDone": "{name} is done",
   "@dayIsDone": {
     "placeholders": {
@@ -699,7 +713,7 @@
     }
   },
   "dayThen": "Then",
-  "dayAiSorts": "AI only sorts and translates, never advises.",
+  "dayAiSorts": "AI only sorts and translates. It never sends advice by itself.",
   "dayNoReply": "No reply needs you",
   "dayAiCanMiss": "AI sorts these and can miss one.",
   "daySeeRoutine": "See routine replies",

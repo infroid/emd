@@ -79,6 +79,7 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
                   ].join(', '),
           ),
         ]),
+        if (d.medicines.length > 1) ...[const Gap.s(), Words.small(w.consultClashesNotChecked, tone: Tone.warn)],
         const Gap(),
         Words.small('${_visit.doctor.name}, ${_visit.registrationNumber}'),
       ],

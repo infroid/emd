@@ -107,7 +107,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String consultAgreedAtCheckIn(String name) {
-    return '$name agreed at check-in.';
+    return '$name agreed to recording at check-in.';
   }
 
   @override
@@ -307,7 +307,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get consultAllergiesFirst => 'Ask about allergies first';
+  String get consultAllergiesFirst => 'One question first';
 
   @override
   String get consultAiDraft => 'AI draft. Check each line.';
@@ -342,7 +342,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String consultNoneByName(String allergy) {
-    return 'No $allergy by name';
+    return 'Name search: no $allergy';
   }
 
   @override
@@ -847,7 +847,14 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get dayCallAgain => 'Call again';
+  String dayCallAgain(String name) {
+    return 'Call $name again';
+  }
+
+  @override
+  String dayOpenReadings(String name) {
+    return 'Open the readings of $name';
+  }
 
   @override
   String dayWriteTo(String name) {
@@ -872,9 +879,6 @@ class AppWordsEn extends AppWords {
   String get dayFollowUpOff => 'This patient stopped messages. Please call.';
 
   @override
-  String get daySendAdvice => 'Send my advice';
-
-  @override
   String dayIsDone(String name) {
     return '$name is done';
   }
@@ -888,7 +892,7 @@ class AppWordsEn extends AppWords {
   String get dayThen => 'Then';
 
   @override
-  String get dayAiSorts => 'AI only sorts and translates, never advises.';
+  String get dayAiSorts => 'AI only sorts and translates. It never sends advice by itself.';
 
   @override
   String get dayNoReply => 'No reply needs you';

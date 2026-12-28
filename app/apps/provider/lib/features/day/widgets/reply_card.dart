@@ -12,7 +12,7 @@ import '../../../shared/patient_words.dart';
 import '../../../shared/symptom_words.dart';
 import 'reply_words.dart';
 
-/// One reply: what is wrong, in the patient's own words, why it is here, and the next step.
+/// One reply: what is wrong, the next step, then the patient's own words and why it is here.
 ///
 /// The filled button is always the next step: first the call, and "Mark as done" only after it. Neither a call nor an offered visit closes
 /// a reply by itself.
@@ -70,11 +70,11 @@ class _ReplyCardState extends ConsumerState<ReplyCard> with Busy {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, who = context.firstNameOf(_reply.name), second = _second(w);
+    final w = context.words, who = context.firstNameOf(_reply.name), words = _reply.words, did = context.didOf(_reply);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Said(_reply),
+        _Wrong(_reply),
         const Gap(),
         EmdButtons([
           if (_reply.answered)
@@ -84,53 +84,52 @@ class _ReplyCardState extends ConsumerState<ReplyCard> with Busy {
           else
             EmdButton(w.dayCall(who), icon: EmdIcons.telephone, onPressed: busy ? null : _call),
           EmdKey(EmdIcons.chatText, label: w.dayWriteTo(who), onPressed: widget.onWrite),
+          ?_third(w, who),
         ]),
-        if (second != null) ...[
-          const Gap(),
-          EmdButton.secondary(second.$1, wide: true, onPressed: busy ? null : second.$2),
-        ],
+        const Gap(),
+        if (did != null) ...[Words(did, strong: true, center: true), const Gap()],
+        if (words != null) ...[EmdBubble(words.original, note: context.ago(_reply.repliedAt)), const Gap.s()],
+        Words.small(context.whyOf(_reply)),
       ],
     );
   }
 
-  (String, VoidCallback)? _second(AppWords w) {
+  /// For a possible red flag a visit today, until one is offered. Then, after a call, another call.
+  Widget? _third(AppWords w, String who) {
     final offer = _reply.offeredVisit, canOffer = offer == null || offer.answer == VisitOfferAnswer.otherTime;
-    if (_reply.isRed && canOffer) return (w.dayOffer, _offer);
-    if (!_reply.isRed && _reply.written == null) return (w.daySendAdvice, widget.onWrite);
-    return _reply.phone != null && _reply.answered ? (w.dayCallAgain, _call) : null;
+    if (_reply.isRed && canOffer) {
+      return EmdKey(EmdIcons.calendarPlus, label: w.dayOffer, onPressed: busy ? null : _offer);
+    }
+    if (_reply.phone == null || !_reply.answered) return null;
+    return EmdKey(
+      EmdIcons.telephone,
+      label: _reply.calledAt == null ? w.dayCall(who) : w.dayCallAgain(who),
+      onPressed: busy ? null : _call,
+    );
   }
 }
 
-/// What is wrong as a picture, then what the patient wrote, and why it was put here.
-class _Said extends StatelessWidget {
-  const _Said(this.reply);
+/// What is wrong, as a picture and in one line.
+class _Wrong extends StatelessWidget {
+  const _Wrong(this.reply);
   final PatientReply reply;
 
   @override
   Widget build(BuildContext context) {
-    final words = reply.words, first = reply.symptoms.firstOrNull?.symptom, feeling = reply.feeling;
+    final first = reply.symptoms.firstOrNull?.symptom, feeling = reply.feeling;
     final name = first != null
         ? context.symptomOf(first)
         : (feeling != null ? context.feelingOf(feeling) : context.words.dayAMessage);
-    final meaning = words?.translation ?? context.symptomsOf(reply.symptoms.skip(1)), did = context.didOf(reply);
+    final meaning = reply.words?.translation ?? context.symptomsOf(reply.symptoms.skip(1));
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: EmdDial.parts(
-            [reply.isRed ? RingPart.late : RingPart.watch],
-            size: 188,
-            label: context.words.daySaySymptoms(reply.name, context.symptomsOf(reply.symptoms) ?? name),
-            children: [EmdObject(first?.obj ?? feeling?.obj ?? Obj.chat, size: 64), DiscTitle(name)],
-          ),
+        EmdDial.parts(
+          [reply.isRed ? RingPart.late : RingPart.watch],
+          size: 178,
+          label: context.words.daySaySymptoms(reply.name, context.symptomsOf(reply.symptoms) ?? name),
+          children: [EmdObject(first?.obj ?? feeling?.obj ?? Obj.chat, size: 64), DiscTitle(name)],
         ),
-        const Gap(),
-        if (meaning != null) ...[Words(meaning, strong: true, center: true), const Gap()],
-        if (words != null) ...[EmdBubble(words.original, note: context.ago(reply.repliedAt)), const Gap.s()],
-        WordParts.small([
-          WordPart(context.whyOf(reply)),
-          if (did != null) WordPart(' $did', strong: true, tone: Tone.plain),
-        ]),
+        if (meaning != null) ...[const Gap(), Words(meaning, strong: true, center: true)],
       ],
     );
   }
