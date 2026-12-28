@@ -89,7 +89,8 @@ button.row:active { background: var(--fill); }
 .row .t { display: block; font-weight: 600; line-height: 1.35; letter-spacing: -.005em; }
 .row .s { display: block; margin-top: 1px; font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
 .row .s.warn { color: var(--amber-text); font-weight: 600; } .row .s.bad { color: var(--red-text); font-weight: 600; }
-.row .v { flex-shrink: 0; max-width: 60%; text-align: right; font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }   /* numbers are read first */
+.row .v { flex-shrink: 0; max-width: 60%; text-align: right; font-size: var(--t-head); line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+.row .v:has(small) { font-size: var(--t-title); letter-spacing: -.02em; }   /* a reading with its unit is read first */
 .row .v.act-text { font-size: var(--t-text); letter-spacing: 0; }
 .row .v small { margin-left: 4px; font-size: var(--t-small); font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .row .chev { width: 14px; margin-left: -4px; font-size: 13px; color: var(--faint); }

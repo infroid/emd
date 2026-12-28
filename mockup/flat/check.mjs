@@ -4,8 +4,7 @@
 // --focus also walks every screen with the Tab key. --click opens a sheet or a step first and checks that.
 // --local <node_modules> answers the CDN addresses from npm packages on this computer, for work without the internet.
 // Needs Playwright.
-import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
-const need = createRequire(import.meta.url), { chromium } = need('playwright');
+import fs from 'fs'; import path from 'path'; import { openApp } from './serve.mjs';
 
 const MAX = { cards: 6, filled: 1, words: 115, coloured: 4 };
 const RULES = { SIZES: [52, 28, 20, 17, 16, 14, 12], GLASS: '.head, .big-head, .tabbar, .foot, .talk-bar, .sheet, .m-menu, .m-dialog, .m-toast', SOLID: .85, TARGET: 44, TEXT: 4.5, LARGE: 3 };
@@ -14,7 +13,7 @@ const args = process.argv.slice(2);
 const flag = (k) => { const i = args.indexOf(k); if (i < 0) return false; args.splice(i, 1); return true; };
 const opt = (k, d) => { const i = args.indexOf(k); return i < 0 ? d : args.splice(i, 2)[1]; };
 const dark = flag('--dark'), focus = flag('--focus'), all = flag('--all'), click = opt('--click', ''), local = opt('--local', ''), [W, H] = opt('--size', '390x844').split('x').map(Number);
-const here = path.dirname(new URL(import.meta.url).pathname), root = path.dirname(here);   // the screens are in ../neu
+const here = path.dirname(new URL(import.meta.url).pathname);
 
 /* the files: every colour is a token */
 const raw = [];
@@ -23,20 +22,6 @@ for (const f of fs.readdirSync(path.join(here, 'app')).filter(f => f !== 'tokens
     const m = l.replace(/url\("data:[^"]*"\)/g, '').match(/#[0-9a-f]{3,8}\b(?![-\w])|\b(?:rgb|hsl)a?\((?!var\()[^)]*\)/gi); if (m) raw.push(`app/${f}:${i + 1} ${m.join(' ')}`);
   });
 }
-
-const TYPES = { html: 'text/html', js: 'text/javascript', jsx: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2' };
-const Babel = local && need(path.resolve(local, '@babel/standalone/babel.min.js')), made = new Map();
-const compile = (f, b) => made.get(f) || made.set(f, Babel.transform(b.toString(), { presets: ['react', ['env', { modules: false }]], sourceType: 'script' }).code).get(f);
-const server = http.createServer((q, r) => {
-  let f = '';
-  try { f = path.resolve(root, '.' + decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); } catch (e) { /* not a readable address */ }
-  if (!f.startsWith(root + path.sep)) { r.writeHead(403); r.end(); return; }   // nothing outside the folder
-  fs.readFile(f, (e, b) => {
-    if (!e && local && f.endsWith('.jsx')) b = compile(f, b);
-    if (!e && local && f.endsWith('.html')) b = b.toString().replace(/<script[^>]*babel\.min\.js[^>]*><\/script>/, '').replace(/type="text\/babel" /g, '');
-    r.writeHead(e ? 404 : 200, { 'content-type': TYPES[f.split('.').pop()] || 'application/octet-stream' }); r.end(e ? '' : b);
-  });
-});
 
 /* runs in the page */
 function measure({ SIZES, GLASS, SOLID, TARGET, TEXT, LARGE }) {
@@ -104,14 +89,7 @@ function measure({ SIZES, GLASS, SOLID, TARGET, TEXT, LARGE }) {
   return { cards: cards.size, filled, words, coloured: coloured.size, notes: [...notes], cardsNames: [...cards].map(e => e.className.toString().split(' ')[0] || e.tagName).join(' ') };
 }
 
-const PKG = { 'https://unpkg.com/': '', 'https://cdn.jsdelivr.net/npm/': '' };
-await new Promise(r => server.listen(0, '127.0.0.1', r));   // this machine only
-const base = `http://127.0.0.1:${server.address().port}/flat/`, browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: W, height: H } });
-if (local) await ctx.route(/^https:/, r => {
-  const u = r.request().url(), k = Object.keys(PKG).find(k => u.startsWith(k)), f = k && path.resolve(local, u.slice(k.length).replace(/@\d[^/]*/, '').split('?')[0]);
-  if (f && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[f.split('.').pop()], headers: { 'access-control-allow-origin': '*' } });
-  return u.includes('fonts.googleapis') ? r.fulfill({ body: '', contentType: 'text/css' }) : r.abort();
-});
+const { base, ctx, close } = await openApp({ local, width: W, height: H });
 const first = await ctx.newPage(); await first.goto(base + '?still'); await first.waitForSelector('.screen.live');
 const names = args.length ? args : await first.evaluate(() => Object.keys(window.SCREENS)); await first.close();
 const queue = [...names], out = {};
@@ -141,7 +119,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     r.notes = [...((out[cur] || {}).notes || []), ...r.notes]; out[cur] = r;
   }
 }));
-await browser.close(); server.close();
+await close();
 
 let failed = 0;
 if (raw.length) console.log(`✗ raw colours outside tokens.css\n    ${raw.join('\n    ')}`);

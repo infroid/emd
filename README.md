@@ -39,6 +39,8 @@ site/            The landing page (the deliverable)
 design/          The exported EaseMyDisease design system (tokens, components, UI kits)
 mockup/          The high-fidelity app prototype (per-feature screens + screenshots)
 mockup/neu/      The neumorphic app: 90 screens, 3D objects and their Blender sources
+mockup/flat/     The same screens and a landing page in a second look: flat cards, glass bars
+.claude/skills/emd-ui/   Rules for everything people see, and the checks to run
 .github/workflows/deploy-pages.yml   Publishes site/ to GitHub Pages on push to main
 ```
 

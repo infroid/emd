@@ -6,6 +6,9 @@ user-invocable: true
 
 # EaseMyDisease — design skill
 
+> **Earlier look.** For app screens and the landing page use [`.claude/skills/emd-ui`](../../.claude/skills/emd-ui/SKILL.md). This one
+> describes the first brand pages. Its numbers of users, answer times and certificates are not verified: do not reuse them.
+
 ## How to use this skill
 
 1. **Read `README.md`** first. It documents the four product surfaces (SOS, EHR, Consult Doctor, Diet hand-off), the content voice ("calm urgency"), and the full visual foundations.

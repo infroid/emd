@@ -15,9 +15,9 @@ Add `?s=rx` for one screen, `?t=dark` for dark, `?still` to switch motion off.
    floats. A card never lies in a card, and a sheet is a card already.
 2. **Glass is for seven things:** top bar, tab bar, button bar, message bar, sheet, menu and pop-up message. It is
    at least 86% solid, so words on it are readable whatever is behind. Never on a card, a list or a button.
-3. **Numbers are read first.** The one number a screen is about is 52 px. A value in a list is 20 px, larger than its
-   name. All digits are equally wide, so they line up and do not jump when they change. The unit is smaller and grey.
-4. **Seven text sizes, one font.** 52 the number, 28 page, 20 title and value, 17 heading, 16 text, 14 support,
+3. **Numbers are read first.** The one number a screen is about is 52 px. A reading in a list is 20 px, larger than its
+   name; other values are 17 px and bold. All digits are equally wide, so they line up and do not jump when they change. The unit is smaller and grey.
+4. **Seven text sizes, one font.** 52 the number, 28 page, 20 title and reading, 17 heading, 16 text, 14 support,
    12 only under the tab icons. No capitals, no labels above titles.
 5. **One question a screen, one filled button.** The second thing to do is grey, the third is a word.
 6. **Colour has a job.** Blue: act, or chosen. Amber: keep an eye on this. Red: emergency, overdue, destroys

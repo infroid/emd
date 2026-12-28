@@ -95,8 +95,8 @@
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* ID numbers only */
   --t-hero: 52px;                   /* the one number a screen is about */
   --t-page: 28px;                   /* page title, the name of a moment */
-  --t-title: 20px;                  /* sheet titles, a person, the one sentence, a value in a list */
-  --t-head: 17px;                   /* header and group titles */
+  --t-title: 20px;                  /* sheet titles, a person, the one sentence, a reading in a list */
+  --t-head: 17px;                   /* header and group titles, other values */
   --t-text: 16px;                   /* everything you read */
   --t-small: 14px;                  /* support */
   --t-tab: 12px;                    /* under the tab icons only */
