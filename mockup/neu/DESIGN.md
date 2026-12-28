@@ -45,6 +45,7 @@ every target, and words that are cut off. Options: `--dark`, `--size 320x640`, `
 | Not yet | flat and grey, and the words next to it say what is missing |
 | Waiting | a bead rolls in its groove, and a line says what for |
 | Worked | the tick draws itself once and a sentence says what happened. A dose shows "Taken" on the dial, where the finger was |
+| Called off | its own icon and a sentence that says what did not happen. No tick, that is for what worked |
 | Failed | red words with what to do next |
 | Holding SOS | the ring fills in 3 seconds, letting go cancels. The next screen ignores the finger that is still down |
 
@@ -55,8 +56,9 @@ where it was.
 
 ## Small phones and settings
 
-- Under 360 px wide the sides are 16 instead of 24. Under 700 px high the hero shrinks, so the words under it stay in view,
-  above all in an SOS. `--safe` keeps the bars clear of the home line of the phone.
+- Under 360 px wide the sides are 16 instead of 24. Under 780 px high the hero shrinks, and once more under 700, so the
+  words under it stay in view, above all in an SOS: from 640 px high it always shows who was told.
+  `--safe` keeps the bars clear of the home line of the phone.
 - More contrast: grey words turn to ink and every raised part gets an edge. Forced colours: every button has a border.
 - Less motion: pages and sheets fade.
 

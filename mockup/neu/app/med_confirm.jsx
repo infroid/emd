@@ -107,10 +107,10 @@ function MedConfirmSheet({ nav, rx, kind = 'taken', scheduledAt, onConfirm, onCl
         </> : <>
           <KV rows={[
             ['Amount', ...seen(!missingAmount && `${a.amount} ${a.amountUnit}`)],
-            ['Strength', ...seen([a.strength, a.form].filter(Boolean).join(', '))],
+            ['Strength', ...seen([a.strength, a.form && a.form.toLowerCase()].filter(Boolean).join(', '))],
             ['How', ...seen(a.route === 'Oral' ? 'By mouth' : a.route)],
             a.device && ['Device', a.device],
-            ['Due', ...seen(scheduledAt)],
+            [kind === 'dose' ? 'How often' : 'Due', ...seen(scheduledAt)],
           ]} />
           {last && <MBanner tone="warn">You took this at {last.at} today.</MBanner>}
           <MField label="Taken at" type="time" value={actual} error={ahead ? 'That time is still to come' : ''} onChange={e => setActual(e.target.value)} />

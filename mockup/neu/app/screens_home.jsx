@@ -38,14 +38,14 @@ function ScreenHome({ nav }) {
   const [list, setList] = useHomeState(false), dose = useDoseSchedule(), d = dose.featured, late = d && d.at < dose.NOW;
   const next = APPTS.filter(a => a.status === 'upcoming' && a.mode !== 'Chat').sort((a, b) => apptAt(a) - apptAt(b))[0];
   const off = Object.keys(VITALS).map(vitalNow).filter(v => v.off);
-  const later = dose.track.find(t => t.state !== 'taken');
+  const later = dose.track.find(t => t.state !== 'taken'), [taken, sayTaken] = useTaken();
   return (
     <>
       <MLargeHead greeting="Good afternoon" title={USER.first}
         trailing={<MIconBtn icon="bell" dot={NOTIFS.some(n => n.unread)} onClick={() => nav.push('notifications')} ariaLabel="Notifications" />} />
       <div className="scroll">
         <Dial parts={dose.track.map(t => (t.state === 'taken' ? 'done' : t.state === 'overdue' ? 'late' : 'todo'))}
-          onClick={() => (d ? dose.setPending(d) : setList(true))} label={d ? `Take ${d.med.name} ${d.med.dose}, due ${dose.fmt(d.at)}${late ? ', overdue' : ''}` : 'Doses today'}>
+          taken={taken} onClick={() => (d ? dose.setPending(d) : setList(true))} label={d ? `Take ${d.med.name} ${d.med.dose}, due ${dose.fmt(d.at)}${late ? ', overdue' : ''}` : 'Doses today'}>
           {d ? <>
             <Obj src={dose.medTypeImg(d.med.type)} size={64} />
             <span className="t">{d.med.name}</span>
@@ -70,7 +70,7 @@ function ScreenHome({ nav }) {
       </BottomSheet>}
       {dose.pending && (
         <MedConfirmSheet nav={nav} rx={dose.pending.med} kind="taken" scheduledAt={dose.fmt(dose.pending.at)}
-          onConfirm={(e) => dose.take(dose.pending, e)} onClose={() => dose.setPending(null)} />
+          onConfirm={(e) => { dose.take(dose.pending, e); sayTaken(); }} onClose={() => dose.setPending(null)} />
       )}
     </>
   );

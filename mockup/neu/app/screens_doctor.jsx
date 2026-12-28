@@ -306,7 +306,7 @@ function ScreenChat({ nav, params }) {
 // ── Appointments ──────────────────────────────────────────────────────
 const apptAt = (a) => new Date(`${a.when.split(', ').pop()} 2026 ${a.time}`);
 const apptDay = (a) => apptAt(a).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
-const apptClock = (a, plus) => new Date(+apptAt(a) + plus * 60000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+const apptClock = (a, plus) => new Date(+apptAt(a) + plus * 60000).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s/, '\u00a0');
 const apptWith = (a) => `${a.mode === 'In person' ? 'Visit to' : `${a.mode} with`} ${a.doc}`;
 const apptIcon = (a) => (a.mode === 'Video' ? 'camera-video' : a.mode === 'Voice' ? 'telephone' : a.mode === 'Chat' ? 'chat-dots' : 'hospital');
 // a call opens 15 minutes before its time and is held for 10: '' while it is open, else early or late

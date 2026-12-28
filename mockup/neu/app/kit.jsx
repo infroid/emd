@@ -5,23 +5,21 @@ const kitArc = (r, a, b) => `M${kitPt(r, a)} A${r} ${r} 0 ${b - a > 180 ? 1 : 0}
 const kitClamp = (v) => Math.max(0, Math.min(1, v));
 
 // ── Dial ──────────────────────────────────────────────────────
+// "Taken" on the disc for a moment. It starts with the act: a count that changed for another reason is not a dose you just took
+function useTaken() {
+  const [n, setN] = React.useState(0);
+  React.useEffect(() => { if (!n) return; Relief.buzz(); const t = setTimeout(() => setN(0), 1800); return () => clearTimeout(t); }, [n]);
+  return [n > 0, () => setN(x => x + 1)];
+}
 // The hero of a screen: a groove with a tube of colour in it and a raised disc in the middle.
-//   parts  ['done', 'late', 'todo' …]   one piece of the ring for each. When one gets done, the disc says so for a moment
+//   parts  ['done', 'late', 'todo' …]   one piece of the ring for each
 //   value, max                          one line running round
 //   value, min, max, lo, hi             a gauge: three quarters of a ring with the target range marked
-// With onClick the disc is a button. Children go on the disc: .n number, .t title, .s support, .go action
-function useTaken(parts, onClick) {
-  const done = parts ? parts.filter(p => p === 'done').length : 0, was = React.useRef(done), [taken, setTaken] = React.useState(false);
-  React.useEffect(() => {
-    const more = done > was.current; was.current = done; if (!more || !onClick) { setTaken(false); return; }   // only the dose dial can be pressed. An SOS ring that moves on is not a dose
-    setTaken(true); Relief.buzz(); const t = setTimeout(() => setTaken(false), 1800); return () => clearTimeout(t);
-  }, [done]);
-  return taken;
-}
-function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 260, onClick, label, children }) {
+// With onClick the disc is a button. taken: it says "Taken" (see useTaken). Children go on the disc: .n number, .t title, .s support, .go action
+function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 260, onClick, label, taken, children }) {
   const gauge = lo != null || hi != null, A = gauge ? -135 : 0, Z = gauge ? 135 : 360, R = 114;
   const at = (v) => A + (Z - A) * kitClamp((v - min) / (max - min));
-  const Tag = onClick ? 'button' : 'div', w = parts ? 360 / parts.length : 0, g = parts && parts.length > 1 ? 9 : 0, taken = useTaken(parts, onClick);
+  const Tag = onClick ? 'button' : 'div', w = parts ? 360 / parts.length : 0, g = parts && parts.length > 1 ? 9 : 0;
   return (
     <div className="dial" style={{ '--s': `${size}px` }}>
       <svg viewBox="0 0 260 260" aria-hidden="true" strokeWidth="13">

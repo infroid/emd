@@ -140,15 +140,15 @@
   /* pull a sheet down by its handle, or tap the handle, to close it: the same as a tap on the page behind */
   function pull(el) {
     const h = el.querySelector(':scope > .handle'), scrim = el.previousElementSibling; if (!h || !scrim || !scrim.matches('.sheet-scrim')) return;
-    let from = null, by = 0;
+    let from = null, by = 0, far = 0;   // far: how much the finger moved, there and back. A tap does not move
     const back = () => { if (!el.style.transform) return; if (!still()) play(el, [{ transform: el.style.transform }, { transform: 'none' }], { duration: 420, easing: SPRING }); el.style.transform = ''; };
     const close = () => { scrim.click(); setTimeout(() => { if (el.isConnected) back(); }, 60); };   // still there: the sheet had a reason to stay, or went one step back
     h.setAttribute('role', 'button'); h.setAttribute('aria-label', 'Close'); h.tabIndex = -1;   // with a keyboard it is Escape
-    h.addEventListener('pointerdown', (e) => { if (e.button) return; from = e.clientY; by = 0; try { h.setPointerCapture(e.pointerId); } catch (_) { /* the finger has already left */ } });
-    h.addEventListener('pointermove', (e) => { if (from === null) return; by = Math.max(0, e.clientY - from) * el.offsetHeight / el.getBoundingClientRect().height; el.style.transform = by ? `translateY(${by}px)` : ''; });
+    h.addEventListener('pointerdown', (e) => { if (e.button) return; el.getAnimations().forEach(a => a.finish()); from = e.clientY; by = far = 0; try { h.setPointerCapture(e.pointerId); } catch (_) { /* the finger has already left */ } });
+    h.addEventListener('pointermove', (e) => { if (from === null) return; far = Math.max(far, Math.abs(e.clientY - from)); by = Math.max(0, e.clientY - from) * el.offsetHeight / el.getBoundingClientRect().height; el.style.transform = by ? `translateY(${by}px)` : ''; });
     h.addEventListener('pointerup', () => { if (from === null) return; from = null; if (by > 80) close(); else back(); });
     h.addEventListener('pointercancel', () => { from = null; back(); });
-    h.addEventListener('click', () => { if (by < 4) close(); });
+    h.addEventListener('click', () => { if (far < 4) close(); far = 0; });
   }
 
   /* a slab lifts out of the bottom edge */

@@ -18,7 +18,7 @@ p .link, .note .link { min-width: 0; font-size: inherit; text-decoration: underl
 .stack { display: grid; gap: var(--gap); } .stack.s { gap: 8px; } .stack.l { gap: var(--group); }
 
 .gap-t { margin-top: var(--gap); } .spread { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.say { font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; } .say + p { margin-top: 6px; }   /* the one sentence a page is about */
+.say { font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; } .say + p { margin-top: 6px; }   /* the one sentence a page is about */
 /* the line under a dial, and a part of the page you can tap that has no shape of its own */
 .under { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin: 12px 0; border: 0; background: none; cursor: pointer; color: var(--muted); text-wrap: balance; } .under .ic { font-size: 12px; color: var(--faint); }
 .open { display: grid; gap: 16px; width: 100%; padding: 4px 0; border: 0; background: none; text-align: left; cursor: pointer; }
@@ -57,7 +57,7 @@ p .link, .note .link { min-width: 0; font-size: inherit; text-decoration: underl
 /* the actions of a screen stay in reach under the page */
 .foot { flex-shrink: 0; position: relative; z-index: 5; display: grid; gap: 8px; padding: 12px var(--side) calc(16px + var(--safe)); background: var(--bg); }
 .foot::before { content: ''; position: absolute; inset: -20px 0 auto; height: 20px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
-.foot .small { text-align: center; color: var(--muted); }
+.foot .small { text-align: center; text-wrap: balance; color: var(--muted); }
 /* round keys with a word under each: one cluster counts as one part */
 .keys { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 24px 8px; }
 .keys button { display: grid; justify-items: center; align-content: start; gap: 10px; padding: 0; border: 0; background: none; cursor: pointer; font-size: var(--t-small); line-height: 1.25; }
@@ -187,7 +187,7 @@ button.disc { cursor: pointer; }
 /* ---------- typing ---------- */
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } .field > label { font-size: var(--t-small); font-weight: 600; color: var(--muted); }
 .field :is(input, textarea, select) { width: 100%; min-height: 56px; padding: 14px 20px; border: 0; border-radius: 22px; background: var(--well); --dent: 1; }
-.field textarea { resize: none; line-height: 1.5; } .field select { appearance: none; padding-right: 40px; background: var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238A84A3' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right 16px center / 14px no-repeat; }
+.field textarea { resize: none; line-height: 1.5; } .field select { appearance: none; padding-right: 40px; background: var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23817F8E' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E") right 16px center / 14px no-repeat; }
 .field small { font-size: var(--t-small); color: var(--muted); } .field small.bad { color: var(--red-text); font-weight: 600; }
 .field input[readonly] { color: var(--muted); }
 .fields { display: grid; gap: 20px; } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
@@ -198,7 +198,7 @@ button.search { width: 100%; border: 0; text-align: left; cursor: pointer; }
 :is(.field :is(input, textarea, select), .search, .otp input, .switch, .stepper) { outline: 1px solid var(--edge); outline-offset: -1px; }
 :is(.field :is(input, textarea, select), .otp input):focus, .search:focus-within { outline: 2.5px solid var(--action-text); }
 .switch:focus-visible { outline: 3px solid var(--action-text); outline-offset: 3px; }
-.field.error :is(input, textarea) { outline: 2px solid var(--red); }
+.field.error :is(input, textarea) { outline: 2px solid var(--red); } .field.error :is(input, textarea):focus { outline: 3px solid var(--action-text); }
 input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .slide:not(.pills) { display: grid; gap: 4px; } .slide b { font-weight: 600; }
 .slider { appearance: none; width: 100%; height: 14px; margin: 16px 0; border-radius: 99px; background: var(--well); box-shadow: inset 0 0 0 1px var(--edge), inset 2px 2px 5px var(--sd-in), inset -2px -2px 5px var(--sl-in); } .slider:focus-visible { outline: 2.5px solid var(--action-text); outline-offset: 3px; }
@@ -253,8 +253,13 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
 /* ---------- small phones ---------- */
 @media (max-width: 379px) { .talk-bar { gap: 8px; padding-inline: 16px; } .talk-bar input { padding-inline: 14px; } }
 @media (max-width: 359px) {
-  .row .v small { display: block; margin-left: 0; } .row { gap: 12px; }
+  .row .v small { display: block; margin-left: 0; } .row { gap: 12px; } .pair .row { gap: 8px; }
   .search { padding: 0 14px; gap: 8px; } button.search { font-size: var(--t-small); }
   .head { gap: 4px; } .seg button { padding-inline: 2px; } .btns .btn { padding-inline: 10px; }
 }
-@media (max-height: 700px) { .moment { padding-top: 4px; gap: 4px; } .moment > :is(.dial, .dish) { --s: 128px !important; } .moment h2 { margin-top: 10px; } }   /* the words under it matter more, above all in an SOS */
+/* a low phone: the words under the picture matter more, above all in an SOS. Not in the drawn phone on a desk, which has its full height */
+@media (max-height: 780px) { .stage.bare .moment { padding-top: 8px; } .stage.bare .moment > .dial { --s: 144px !important; } .stage.bare .moment .disc { width: calc(100% - 36px); height: calc(100% - 36px); padding: 4px; } }
+@media (max-height: 700px) {
+  .stage.bare .moment { padding: 0; gap: 4px; } .stage.bare .moment h2 { margin-top: 8px; } .stage.bare .moment + .gap { height: 12px; }
+  .stage.bare .moment > :is(.dial, .dish) { --s: 132px !important; margin-top: 4px; } .stage.bare .moment > .dial .disc { width: calc(100% - 28px); height: calc(100% - 28px); }
+}

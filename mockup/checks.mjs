@@ -59,19 +59,24 @@ export function access(TARGET = 44) {
 
 /* Tab through the page: what has the focus is never under a bar, and always shows it. `shadow`: this look shows it with a shadow on fields */
 export async function tabWalk(p, shadow = false) {
-  const seen = new Set(), notes = [];
-  for (let i = 0; i < 80; i++) {
+  const seen = new Map(), notes = []; let last = '';
+  await p.evaluate(() => { const live = document.querySelector('.screen.live'), top = [...live.querySelectorAll('.sheet, .m-menu, .m-dialog')].pop() || live, had = top.getAttribute('tabindex'); top.tabIndex = -1; top.focus(); if (had === null) top.removeAttribute('tabindex'); });   // from the top, not from a field that took the focus by itself
+  for (let i = 0; i < 120; i++) {
     await p.keyboard.press('Tab');
     const f = await p.evaluate((shadow) => {
+      window.lookOf = (e) => [e, e.closest('.search') || e].map(x => { const s = getComputedStyle(x); return s.outline + s.boxShadow; }).join();
       const e = document.activeElement; if (!e || e === document.body) return null;
       const r = e.getBoundingClientRect(), id = (e.dataset.fid ||= String(Math.random())), x = r.left + r.width / 2, name = `${e.className.toString().split(' ')[0] || e.tagName} "${(e.getAttribute('aria-label') || e.textContent || e.placeholder || '').trim().slice(0, 24)}"`;
       const bar = [...document.querySelectorAll('.screen.live > :is(.head, .big-head, .foot, .talk-bar), .tabbar:not(.sunk)')].filter(b => !b.contains(e) && !e.closest('.sheet, .m-menu, .m-dialog')).find(b => { const q = b.getBoundingClientRect(); return r.top < q.bottom - 1 && r.bottom > q.top + 1 && x > q.left && x < q.right; });
       const s = getComputedStyle(e), ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || (shadow && s.boxShadow !== 'none') || !!e.closest('.search:focus-within'), inView = r.bottom > 0 && r.top < innerHeight;
-      return { id, name, under: bar && bar.className.split(' ')[0], ring, inView };
+      return { id, name, under: bar && bar.className.split(' ')[0], ring, inView, look: lookOf(e) };
     }, shadow);
-    if (!f || seen.has(f.id)) break; seen.add(f.id);
+    if (f && f.id === last) continue;   // a time or a date has more than one stop
+    if (!f || seen.has(f.id)) break; seen.set(last = f.id, f);
     if (f.under && !f.name.startsWith('scroll')) notes.push(`focus under the ${f.under}: ${f.name}`); if (!f.ring) notes.push(`focus does not show: ${f.name}`); if (!f.inView) notes.push(`focus off the page: ${f.name}`);
   }
+  const same = await p.evaluate((all) => { document.activeElement.blur(); return all.filter(([id, look]) => { const e = document.querySelector(`[data-fid="${id}"]`); return e && lookOf(e) === look; }).map(([id]) => id); }, [...seen].map(([id, f]) => [id, f.look]));
+  for (const id of same) notes.push(`looks the same with and without the focus: ${seen.get(id).name}`);
   return notes;
 }
 
@@ -83,12 +88,12 @@ export async function contrast(p, { TEXT = 4.5, LARGE = 3, EDGE = 3 } = {}) {
     const roots = layer ? [layer] : [live, ...(live.classList.contains('has-tabs') ? [document.querySelector('.tabbar')] : [])];
     const gone = (e) => { const d = e.closest('details:not([open])'); return getComputedStyle(e).visibility === 'hidden' || e.closest('.sr, [hidden], option, script, style, .proto') || (d && !e.closest('summary')); };
     const inside = (e, q) => { const b = e.closest('.scroll, .body.long'), c = b ? b.getBoundingClientRect() : { top: 0, bottom: innerHeight }; return q.top >= c.top + 14 * !!b && q.bottom <= c.bottom - 14 * !!b; };   // not what has scrolled out of a long page or sheet, or is fading out
-    const add = (e, t, s, rects) => { const size = parseFloat(s.fontSize), r = rects.filter(q => inside(e, q) && q.width > 2 && q.height > 2).map(q => [q.left, q.top, q.width, q.height]); if (r.length) out.push({ t: t.slice(0, 24), colour: s.color, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), off: !!e.closest(':disabled, [aria-hidden=true]'), r }); };
+    const add = (e, t, s, rects) => { const size = parseFloat(s.fontSize), r = rects.filter(q => inside(e, q) && q.width > 2 && q.height > 2).map(q => [q.left, q.top, q.width, q.height]); let fade = 1; for (let x = e; x; x = x.parentElement) fade *= getComputedStyle(x).opacity; if (r.length) out.push({ t: t.slice(0, 24), colour: s.color, fade, large: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700), off: !!e.closest(':disabled, [aria-hidden=true]'), r }); };
     for (const root of roots) {
       const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       for (let n; (n = walk.nextNode());) { const t = n.data.trim(), e = n.parentElement; if (!t || gone(e)) continue; const r = document.createRange(); r.selectNodeContents(n); add(e, t, getComputedStyle(e), [...r.getClientRects()]); }
       for (const e of root.querySelectorAll('input[placeholder], textarea[placeholder]')) if (!gone(e) && !e.value) { const q = e.getBoundingClientRect(), s = getComputedStyle(e); add(e, e.placeholder, getComputedStyle(e, '::placeholder'), [new DOMRect(q.left + parseFloat(s.paddingLeft), q.top + q.height / 2 - 8, 60, 16)]); }
-      for (const e of root.querySelectorAll('.field :is(input, textarea, select), .search, .otp input, .switch:not(.on), .tick:not(.on)')) if (!gone(e) && !e.closest('.error, :disabled')) { const q = e.getBoundingClientRect(), s = getComputedStyle(e); if (q.width && inside(e, q) && e !== document.activeElement && !e.contains(document.activeElement)) out.push({ t: e.className || e.tagName.toLowerCase(), edge: true, colour: s.outlineStyle === 'none' ? s.borderTopColor : s.outlineColor, r: [[q.left + q.width / 2 - 4, q.top - 3, 8, 2]] }); }
+      for (const e of root.querySelectorAll('.field :is(input, textarea, select), .search, .otp input, .switch:not(.on), .tick:not(.on)')) if (!gone(e) && !e.closest('.error, :disabled')) { const q = e.getBoundingClientRect(), s = getComputedStyle(e); if (q.width && inside(e, q) && e !== document.activeElement && !e.contains(document.activeElement)) out.push({ t: e.className || e.tagName.toLowerCase(), edge: true, colour: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) ? s.outlineColor : parseFloat(s.borderTopWidth) ? s.borderTopColor : 'transparent', r: [[q.left + q.width / 2 - 4, q.top - 3, 8, 2]] }); }
     }
     const css = document.createElement('style'); css.id = 'no-words'; css.textContent = '*, *::before, *::after, *::placeholder { color: transparent !important; caret-color: transparent !important; transition: none !important; }'; document.head.append(css);
     return new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => ok(out))));   // the picture is taken once the words are gone
@@ -101,7 +106,7 @@ export async function contrast(p, { TEXT = 4.5, LARGE = 3, EDGE = 3 } = {}) {
     const one = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); one.canvas.width = one.canvas.height = 1; const rgba = (v) => { one.clearRect(0, 0, 1, 1); one.fillStyle = v; one.fillRect(0, 0, 1, 1); const d = one.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
     const f = (v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, lum = (r, g, b) => .2126 * f(r) + .7152 * f(g) + .0722 * f(b), notes = new Set();
     for (const it of items) {
-      const [R, G, B, A] = rgba(it.colour), got = [];
+      const [R, G, B, a] = rgba(it.colour), A = a * (it.fade ?? 1), got = [];
       for (const [x, y, w, h] of it.r) for (let i = x * k; i < (x + w) * k; i += 3) for (let j = y * k; j < (y + h) * k; j += 3) {
         const o = (Math.round(j) * img.width + Math.round(i)) * 4; if (D[o + 3] === undefined) continue; const [r, g, b] = [D[o], D[o + 1], D[o + 2]], m = lum(r, g, b), t = lum(R * A + r * (1 - A), G * A + g * (1 - A), B * A + b * (1 - A)); got.push((Math.max(m, t) + .05) / (Math.min(m, t) + .05));
       }

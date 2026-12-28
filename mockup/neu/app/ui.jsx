@@ -224,9 +224,9 @@ function Stepper({ value, onChange, min = 0, max = 99, label, unit }) {
 // ── Messages ──────────────────────────────────────────────────
 // a tick that draws itself: something was done
 function Done({ size = 28 }) { return <svg className="done" style={{ '--s': `${size}px` }} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" /><path pathLength="1" d="m7 12.500 3.500 3.500L17 9" /></svg>; }
-// What worked gets the tick and one short buzz, what failed gets two. The rest is news: its own icon, one buzz
+// What worked gets the tick and one short buzz, what failed gets two. The rest is news, such as something you called off: its own icon, one buzz
 function MToast({ children, icon = 'check-circle' }) {
-  const ref = useRef(null), ok = /check|receipt|calendar/.test(icon), bad = /^(cloud-slash|x-|exclamation)|-off$/.test(icon);
+  const ref = useRef(null), ok = /check|receipt|calendar/.test(icon), bad = /^(cloud-slash|exclamation)|-off$/.test(icon);
   useLayoutEffect(() => { const el = ref.current; Relief.bump(el); Relief.buzz(bad); return () => Relief.sinkCopy(el, 'bump'); }, []);
   return <div className="m-toast" ref={ref} role="status">{ok ? <Done /> : <I name={icon} />}{children}</div>;
 }

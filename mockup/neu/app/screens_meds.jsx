@@ -78,7 +78,7 @@ function ReminderSheet({ list, setList, onClose }) {
     <BottomSheet title="Reminders" onClose={onClose} foot={<MButton block onClick={onClose}>Done</MButton>}>
       {list.map(x => (
         <div className="pair" key={x.id}>
-          <MRow title={x.label} sub={`${fmtTime(x.time)}${x.on ? `, ${daysSummary(x.days).toLowerCase()}` : ''}`} chev={false} onClick={() => setEdit(x.id)} />
+          <MRow title={x.label} sub={`${fmtTime(x.time)}${x.on ? `, ${daysSummary(x.days).toLowerCase()}` : ''}`} onClick={() => setEdit(x.id)} />
           <MSwitch label={`${x.label} reminder`} on={x.on} onChange={(on) => turn(x, on)} />
         </div>
       ))}
@@ -232,7 +232,7 @@ function ScreenRxNew({ nav }) {
   };
   const next = () => {
     if (!validate()) { setTimeout(() => scrollToPart(page.current && page.current.querySelector('[role="alert"]')), 0); return; }
-    if (step < 3) setStep(step + 1); else { nav.pop(); nav.toast(`Demo only, ${name} is not saved`); }
+    if (step < 3) setStep(step + 1); else { nav.pop(); nav.toast(`Demo only, ${name} is not saved`, 'info-circle'); }
   };
   const back = () => (step > 0 ? setStep(step - 1) : nav.pop());
 

@@ -240,7 +240,7 @@ function ScreenContacts({ nav }) {
   const { CONTACTS } = window.DB, first = CONTACTS.filter(c => c.primary), rest = CONTACTS.filter(c => !c.primary);
   const list = (all) => <Slab>{all.map(c => (
     <div className="pair" key={c.name + c.phone}>
-      <MRow lead={<Avatar>{c.initials}</Avatar>} title={c.name} sub={<>{c.rel}<br />{c.phone}</>} chev={false} onClick={() => nav.push('addContact', { edit: c })} />
+      <MRow lead={<Avatar>{c.initials}</Avatar>} title={c.name} sub={<>{c.rel}<br />{c.phone}</>} onClick={() => nav.push('addContact', { edit: c })} />
       <MIconBtn icon="telephone" ariaLabel={`Call ${c.name}`} onClick={() => callNote(nav, c.name.split(' ')[0])} />
     </div>
   ))}</Slab>;

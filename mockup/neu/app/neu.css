@@ -17,12 +17,12 @@ button { -webkit-tap-highlight-color: transparent; }
 .key, .btn, .slab, .row, .disc, .dial, .pill, .pill .tick, .av, .field :is(input, textarea, select), .search, .otp input, .switch, .switch::after, .seg, .range, .range .knob,
 .track, .track i, .days, .days button, .times button, .stepper, .dome, .dish, .code, .bubble, .plate, .skel, .self, .finder {
   --o: calc(var(--up) * var(--lift) * var(--e));
-  --i: calc(var(--dent) * var(--lift) * var(--deep));
+  --d: calc(var(--dent) * var(--lift) * var(--deep));
   box-shadow:
     var(--o) var(--o) calc(var(--o) * 2.4) var(--sd),
     calc(var(--o) * -1) calc(var(--o) * -1) calc(var(--o) * 2.4) var(--sl),
-    inset var(--i) var(--i) calc(var(--i) * 2.4) var(--sd-in),
-    inset calc(var(--i) * -1) calc(var(--i) * -1) calc(var(--i) * 2.4) var(--sl-in);
+    inset var(--d) var(--d) calc(var(--d) * 2.4) var(--sd-in),
+    inset calc(var(--d) * -1) calc(var(--d) * -1) calc(var(--d) * 2.4) var(--sl-in);
   transition: --up var(--t-move) var(--spring), --dent .22s var(--settle), background-color .28s var(--settle), color .2s, opacity .2s;
 }
 .up { --up: 1; } .in { --dent: 1; background: var(--well); }
@@ -110,8 +110,9 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .sheet:has(> .body.long) { display: flex; flex-direction: column; overflow: hidden; }
 .sheet > .body.long { flex: 0 1 auto; min-height: 0; overflow: hidden auto; margin: 0 calc(var(--side) * -1); padding: 16px var(--side) 24px; scrollbar-width: none; mask-image: linear-gradient(transparent, #000 14px calc(100% - 20px), transparent); }
 .menu-scrim { position: absolute; inset: 0; z-index: 76; }
-.m-menu { position: absolute; z-index: 77; top: 60px; right: 20px; min-width: 220px; padding: 10px; border-radius: 28px; background: var(--face), var(--bg); box-shadow: 8px 14px 40px var(--sd), 0 0 0 1px color-mix(in srgb, var(--edge) 30%, transparent); transform-origin: calc(100% - 22px) -10px; }
+.m-menu { position: absolute; z-index: 77; top: 112px; right: 20px; min-width: 220px; padding: 10px; border-radius: 28px; background: var(--face), var(--bg); box-shadow: 8px 14px 40px var(--sd), 0 0 0 1px color-mix(in srgb, var(--edge) 30%, transparent); transform-origin: calc(100% - 22px) -10px; }
 .m-menu.left { right: auto; left: 20px; transform-origin: 22px -10px; }
+.stage.bare .m-menu { top: 76px; }
 .m-menu-item { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 50px; padding: 0 14px; border: 0; border-radius: 20px; background: none; cursor: pointer; text-align: left; --deep: 3px; }
 .m-menu-item:active { --dent: 1; }
 .m-menu-item .ic { font-size: 18px; color: var(--muted); }
@@ -137,7 +138,7 @@ svg.done path { fill: none; stroke: var(--action-text); stroke-width: 2.4; strok
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-contrast: more) {
   :root, :root[data-bs-theme="dark"], .night { --muted: var(--fg); }
-  :is(.btn, .pill, .key, .slab, .tabbar, .sheet, .seg .roll-well):not(:focus-visible) { outline: 1.5px solid var(--edge); outline-offset: -1px; }
+  :is(.btn, .pill, .key, .slab, .disc, .dome, .bubble, .plate, .tabbar, .tab:not(.active) .tab-dome, .sheet, .seg .roll-well):not(:focus-visible) { outline: 1.5px solid var(--edge); outline-offset: -1px; }
 }
 @media (forced-colors: active) {
   button, .slab, .sheet, .tabbar { border: 1px solid ButtonBorder !important; } .tick.on, .switch.on { forced-color-adjust: none; } .switch::after { background: ButtonText; }

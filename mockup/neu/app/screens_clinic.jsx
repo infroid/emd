@@ -439,7 +439,7 @@ function ScreenPxVisit({ nav }) {
     <>
       <MHeader leading={<MBack onClick={() => nav.pop()} />} title={tr('Your visit', 'आपकी विज़िट')} sub={tr('Dr. Meera Nair, 24 Dec', 'डॉ. मीरा नायर, 24 दिसंबर')} trailing={<LangToggle lang={lang} onChange={v => setTweak('lang', v)} />} />
       <div className="scroll">
-        <h2 className="say">{tr('3 medicines every day, next visit on 7 January', 'रोज़ 3 दवाएँ, अगली विज़िट 7 जनवरी को')}</h2>
+        <h2 className="say">{tr('3 medicines every day, next visit on 7\u00a0January', 'रोज़ 3 दवाएँ, अगली विज़िट 7 जनवरी को')}</h2>
         <div className="gap-l" />
         <Slab>
           <MRow title="Glimepiride 1 mg" sub={tr('Morning, before breakfast', 'सुबह, नाश्ते से पहले')} />

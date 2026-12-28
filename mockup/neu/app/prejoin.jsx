@@ -94,7 +94,8 @@ function PreJoinSheet({ doctor, appt, test: only, onCancel, onJoin }) {
   const micNote = env.micMissing ? 'No microphone found. Connect one' : busy.mic ? 'Asking for permission…' : mic ? 'On' : 'Off';
   const cta = test ? 'Done' : offline ? 'Waiting for connection' : cam && mic ? 'Join with camera and mic' : cam ? 'Join muted' : mic ? 'Join without camera' : 'Join without camera or mic';
   const join = () => {
-    if (shut || (!test && appt && !onTime && apptGate(appt))) return onCancel();   // the time may have passed while this sheet was open
+    if (shut) return onCancel();
+    if (!test && appt && !onTime && apptGate(appt)) return tick(n => n + 1);   // the time passed while this sheet was open: say so here
     if (!test && offline) return;
     if (!test) { joined.current = true; PjMedia.checked = { cam, mic, recording: rec }; }
     onJoin({ cam, mic, recording: rec });

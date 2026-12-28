@@ -68,7 +68,8 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     const r = await p.evaluate(measure, { SIZES }).catch(e => ({ notes: ['did not open: ' + e.message.slice(0, 120)] }));
     if (!r.notes[0]?.startsWith('did not open')) {
       r.notes.push(...await p.evaluate(access, 44), ...(focus ? await tabWalk(p) : []));
-      await p.setViewportSize({ width: W, height: 2400 }); await p.waitForTimeout(120); r.notes.push(...await contrast(p));   // tall, so the whole page is in the picture
+      const tall = await p.evaluate(() => { const e = document.querySelector('.screen.live .scroll'); return e ? e.scrollHeight + innerHeight - e.clientHeight : 0; });
+      await p.setViewportSize({ width: W, height: Math.max(2400, tall + 80) }); await p.waitForTimeout(120); r.notes.push(...await contrast(p));   // tall, so the whole page is in the picture
     }
     r.notes = [...((out[cur] || {}).notes || []), ...r.notes]; out[cur] = r;
   }

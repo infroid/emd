@@ -29,12 +29,11 @@ function TabBar({ active = 'home', onTab = () => {}, sunk, tabs = TABS }) {
   );
 }
 
-// ── Dial: a flat ring that also shows what is still to come. When a part gets done, the middle says so for a moment ──
-function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 260, onClick, label, children }) {
+// ── Dial: a flat ring that also shows what is still to come. `taken`: the middle says so (useTaken in ../../neu/app/kit.jsx) ──
+function Dial({ parts, value, min = 0, max = 100, lo, hi, tone = 'done', size = 260, onClick, label, taken, children }) {
   const gauge = lo != null || hi != null, A0 = gauge ? -135 : 0, Z = gauge ? 135 : 360, R = 120;
   const at = (v) => A0 + (Z - A0) * kitClamp((v - min) / (max - min));
   const Tag = onClick ? 'button' : 'div', w = parts ? 360 / parts.length : 0, g = parts && parts.length > 1 ? 11 : 0;
-  const taken = useTaken(parts, onClick);
   return (
     <div className="dial" style={{ '--s': `${size}px` }}>
       <svg viewBox="0 0 260 260" aria-hidden="true" strokeWidth="12">

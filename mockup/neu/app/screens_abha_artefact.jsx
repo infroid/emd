@@ -72,7 +72,7 @@ function RawRecordSheet({ artefact, asked, nav, tr, onClose }) {
   const json = JSON.stringify(artefact, null, 2);
   const copy = async () => {
     try { await navigator.clipboard.writeText(json); nav.toast(tr('Raw record copied', 'मूल रिकॉर्ड कॉपी हुआ'), 'clipboard-check'); }
-    catch (e) { nav.toast(tr('Could not copy. Select the text instead', 'कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें'), 'x-circle'); }   // the browser said no
+    catch (e) { nav.toast(tr('Could not copy. Select the text instead', 'कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें'), 'exclamation-circle'); }   // the browser said no
   };
   return (
     <BottomSheet title={tr('Raw record', 'मूल रिकॉर्ड')} sub={tr('The FHIR R4 file the ABDM consent manager exchanges', 'ABDM सहमति प्रबंधक यही FHIR R4 फ़ाइल भेजता है')} onClose={onClose} foot={<div className="btns">

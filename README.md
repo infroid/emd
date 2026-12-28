@@ -18,10 +18,10 @@ One phone stays in view while the words go by, and it plays the taps of each cha
 |---|---|
 | **Hero** | Home: the dose to take now, one reading to watch, the next visit |
 | **Hold for help** | An SOS button you can really hold for 3 seconds (demo, nothing is sent), then the request screen |
-| **Body map** | A tap on the heart, then the tests behind it |
+| **Body map** | A tap on the heart, its score, then the tests behind it |
 | **Records** | A photographed report, checked by you, then filed as a lab result |
-| **Doctors** | Find a doctor, pick a time, booked |
-| **Medicines** | What runs low, the refill basket, the order on its way |
+| **Doctors** | Find a doctor, pick a time, pay, booked |
+| **Medicines** | What runs low, the refill basket, which pharmacy brings it |
 | **Privacy** | Sharing a report for some days, and the log of who looked |
 | **Family, three steps, pricing, questions, coming soon** | No phone, few words |
 
