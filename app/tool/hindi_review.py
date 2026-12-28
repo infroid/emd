@@ -59,6 +59,9 @@ MUST = re.compile(
 )
 SOONEST = ("emergency", "medicalId", "call112", "dose", "medicine", "homeDose")
 LATER = re.compile(r"^(research|insurance|help|privacy(Ai|Rule|Artefact|Terms|Officer)|reminders|brief|profile|speciality|country|abha)")
+# The same for staff: what a patient reads or signs, medicines, results and the ward first, offices last.
+STAFF_MUST = re.compile(r"^(linkPages|consult|day|nurse|lab|pharmacy|patients|allergy)")
+STAFF_LATER = re.compile(r"^(owner|setup|store|chain|console|hospital|billing|tab|role)")
 
 Way = tuple[tuple[str, str, str], ...]
 
@@ -192,16 +195,17 @@ def terms() -> list[list[str]]:
     return rows[2:]
 
 
-def part_of(text: Text) -> str:
-    if MUST.match(text.key):
+def part_of(text: Text, app: str) -> str:
+    must, later = (STAFF_MUST, STAFF_LATER) if app == "provider" else (MUST, LATER)
+    if must.match(text.key):
         return FIRST
-    return LAST if LATER.match(text.key) else NEXT
+    return LAST if later.match(text.key) else NEXT
 
 
-def _once(texts: list[Text]) -> list[Text]:
+def _once(texts: list[Text], app: str) -> list[Text]:
     """The same words in several places are one row, where they matter most, with all their keys."""
     rows: dict[tuple[str, str], Text] = {}
-    for t in sorted(texts, key=lambda t: (part_of(t), not t.key.startswith(SOONEST[:3]), not t.key.startswith(SOONEST))):
+    for t in sorted(texts, key=lambda t: (part_of(t, app), not t.key.startswith(SOONEST[:3]), not t.key.startswith(SOONEST))):
         first = rows.get((t.english, t.hindi))
         rows[t.english, t.hindi] = Text(f"{first.key} {t.key}", first.where, t.english, t.hindi) if first else t
     return list(rows.values())
@@ -233,7 +237,7 @@ def _table(sheet: Worksheet, columns: list[tuple[str, int]], rows: list[list[obj
                 cell.fill = HEAD
             elif i in fill_in:
                 cell.fill = FILL
-    last, letter = len(rows) + 1, sheet.cell(1, verdict).column_letter
+    last, letter = max(len(rows) + 1, 2), sheet.cell(1, verdict).column_letter
     choice = DataValidation(type="list", formula1='"OK,Change"', allow_blank=True)
     choice.add(f"{letter}2:{letter}{last}")
     sheet.add_data_validation(choice)
@@ -246,8 +250,11 @@ def _table(sheet: Worksheet, columns: list[tuple[str, int]], rows: list[list[obj
 
 
 def _read_me(sheet: Worksheet, app: str, counts: dict[str, int]) -> None:
+    staff = app == "provider"
+    first = "visit, prescription, ward, lab, pharmacy, the pages for patients" if staff else "SOS, consent, medicines, readings, payments"
+    reader = "a nurse or a helper at the front desk" if staff else "your parents"
     lines = [
-        (f"Hindi texts of the {app} app", 16),
+        (f"Hindi texts of the {'staff apps' if staff else f'{app} app'}", 16),
         ("This is a draft made with a computer. Nobody who speaks Hindi as a first language has checked it.", 11),
         ("", 11),
         ("What to do", 13),
@@ -256,7 +263,7 @@ def _read_me(sheet: Worksheet, app: str, counts: dict[str, int]) -> None:
             11,
         ),
         (
-            "2. Then 1 First (SOS, consent, medicines, readings, payments), 2 Next, 3 Last. Every sheet you finish helps, also if you stop after the first.",
+            f"2. Then 1 First ({first}), 2 Next, 3 Last. Every sheet you finish helps, also if you stop after the first.",
             11,
         ),
         (
@@ -268,7 +275,7 @@ def _read_me(sheet: Worksheet, app: str, counts: dict[str, int]) -> None:
             11,
         ),
         ("5. Keep it short, polite (आप) and as people speak. Common English words such as रिपोर्ट may stay.", 11),
-        ("6. Most important question: would your parents understand it at once, and understand it correctly?", 11),
+        (f"6. Most important question: would {reader} understand it at once, and understand it correctly?", 11),
         ("", 11),
         ("An example", 13),
     ]
@@ -311,8 +318,8 @@ def _read_me(sheet: Worksheet, app: str, counts: dict[str, int]) -> None:
 
 
 def write(app: str, out: Path) -> None:
-    texts = _once(app_texts(app) + (measure_texts() if app == "patient" else []))
-    parts = {name: [t for t in texts if part_of(t) == name] for name in (FIRST, NEXT, LAST)}
+    texts = _once(app_texts(app) + (measure_texts() if app == "patient" else []), app)
+    parts = {name: [t for t in texts if part_of(t, app) == name] for name in (FIRST, NEXT, LAST)}
     book, words = Workbook(), terms()
     _read_me(book.active, app, {"Terms": len(words)} | {name: len(rows) for name, rows in parts.items()})
     book.active.title = "Read me"
