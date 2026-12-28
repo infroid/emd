@@ -90,7 +90,8 @@ export async function contrast(p, { TEXT = 4.5, LARGE = 3, EDGE = 3 } = {}) {
       for (const e of root.querySelectorAll('input[placeholder], textarea[placeholder]')) if (!gone(e) && !e.value) { const q = e.getBoundingClientRect(), s = getComputedStyle(e); add(e, e.placeholder, getComputedStyle(e, '::placeholder'), [new DOMRect(q.left + parseFloat(s.paddingLeft), q.top + q.height / 2 - 8, 60, 16)]); }
       for (const e of root.querySelectorAll('.field :is(input, textarea, select), .search, .otp input, .switch:not(.on), .tick:not(.on)')) if (!gone(e) && !e.closest('.error, :disabled')) { const q = e.getBoundingClientRect(), s = getComputedStyle(e); if (q.width && inside(e, q) && e !== document.activeElement && !e.contains(document.activeElement)) out.push({ t: e.className || e.tagName.toLowerCase(), edge: true, colour: s.outlineStyle === 'none' ? s.borderTopColor : s.outlineColor, r: [[q.left + q.width / 2 - 4, q.top - 3, 8, 2]] }); }
     }
-    const css = document.createElement('style'); css.id = 'no-words'; css.textContent = '*, *::before, *::after, *::placeholder { color: transparent !important; caret-color: transparent !important; }'; document.head.append(css); return out;
+    const css = document.createElement('style'); css.id = 'no-words'; css.textContent = '*, *::before, *::after, *::placeholder { color: transparent !important; caret-color: transparent !important; transition: none !important; }'; document.head.append(css);
+    return new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => ok(out))));   // the picture is taken once the words are gone
   });
   const png = (await p.screenshot()).toString('base64');
   return p.evaluate(async ({ png, items, TEXT, LARGE, EDGE }) => {
