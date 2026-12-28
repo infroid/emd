@@ -94,7 +94,11 @@ class _SheetViewState extends State<_SheetView> {
       alignment: Alignment.bottomCenter,
       child: LiftScope(
         lift: still ? Lift.full : _lift,
-        child: Builder(builder: widget.route.builder),
+        // on a computer it is as wide as on a large phone
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Builder(builder: widget.route.builder),
+        ),
       ),
     );
     return AnimatedBuilder(

@@ -2,7 +2,6 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';

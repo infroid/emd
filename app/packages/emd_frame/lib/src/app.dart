@@ -12,7 +12,7 @@ import 'screens.dart';
 import 'shell.dart';
 import 'start.dart';
 
-/// One of the two apps: its screens, its tabs and its words.
+/// One app: its screens, its tabs and its words.
 class EmdApp extends ConsumerStatefulWidget {
   const EmdApp({
     super.key,
@@ -24,6 +24,8 @@ class EmdApp extends ConsumerStatefulWidget {
     required this.locales,
     this.signIn,
     this.first,
+    this.rail,
+    this.siblings = const [],
   });
   final String title;
   final List<EmdScreen> screens;
@@ -38,6 +40,12 @@ class EmdApp extends ConsumerStatefulWidget {
   /// The address to begin with. Left out: the first tab.
   final String? first;
 
+  /// For an app that people also use on a computer: then its places stand at the side there.
+  final RailTop? rail;
+
+  /// The other apps of the preview, to switch between them on the desk.
+  final List<PreviewApp> siblings;
+
   @override
   ConsumerState<EmdApp> createState() => _EmdAppState();
 }
@@ -48,7 +56,9 @@ class _EmdAppState extends ConsumerState<EmdApp> {
   late final _byName = {for (final s in widget.screens) s.name!: s};
 
   late final _router = GoRouter(
-    initialLocation: widget.first ?? widget.screens.firstWhere((s) => s.tab == 0).path,
+    // the phone's own address belongs to the app that was opened first
+    overridePlatformDefaultLocation: widget.first != null,
+    initialLocation: widget.first ?? firstOf(widget.screens).path,
     refreshListenable: _session,
     redirect: (context, state) {
       if (widget.signIn == null || ref.read(sessionProvider) != null) return null;
@@ -58,19 +68,14 @@ class _EmdAppState extends ConsumerState<EmdApp> {
     routes: [
       ShellRoute(
         observers: [_watcher],
-        builder: (context, state, child) => EmdShell(watcher: _watcher, tabs: widget.tabs, child: child),
+        builder: (context, state, child) =>
+            EmdShell(watcher: _watcher, tabs: widget.tabs, rail: widget.rail, child: child),
         routes: widget.screens,
       ),
     ],
   );
 
-  EmdScreen? _screenAt(Uri uri) {
-    for (final s in widget.screens) {
-      final pattern = RegExp('^${s.path.replaceAll(RegExp(r':\w+'), '[^/]+')}\$');
-      if (pattern.hasMatch(uri.path)) return s;
-    }
-    return null;
-  }
+  EmdScreen? _screenAt(Uri uri) => widget.screens.where((s) => s.fits(uri.path)).firstOrNull;
 
   @override
   void dispose() {
@@ -104,6 +109,8 @@ class _EmdAppState extends ConsumerState<EmdApp> {
             child: Desk(
               router: _router,
               screens: widget.screens,
+              computer: widget.rail != null,
+              siblings: widget.siblings,
               child: TouchOrigin(
                 child: EmdToasts(child: _PhoneSpeaks(child: child!)),
               ),

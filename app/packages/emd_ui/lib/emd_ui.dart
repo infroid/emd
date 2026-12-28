@@ -2,6 +2,9 @@
 /// Knows no data and no routes. What each part is for: `README.md` in this package.
 library;
 
+// A screen that asks for a name says how to write it (`capitals:`) without knowing where Flutter keeps the word.
+export 'package:flutter/services.dart' show TextCapitalization;
+
 export 'src/icons/emd_icon.dart';
 export 'src/icons/emd_icons.dart';
 export 'src/icons/obj.dart';
@@ -9,6 +12,7 @@ export 'src/icons/svg_path.dart';
 export 'src/layout/balanced.dart';
 export 'src/layout/page.dart';
 export 'src/layout/side_by_side.dart';
+export 'src/layout/wide.dart';
 export 'src/material/lift.dart' show Lift, LiftScope;
 export 'src/material/pressable.dart' show PressRole, Pressable, announce;
 export 'src/material/relief.dart' show Relief, ReliefShape, RenderRelief;
@@ -18,6 +22,7 @@ export 'src/motion/ridge_page.dart';
 export 'src/motion/sheet_route.dart';
 export 'src/motion/touch_origin.dart';
 export 'src/parts/avatar.dart';
+export 'src/parts/bars.dart';
 export 'src/parts/body.dart';
 export 'src/parts/body_shape.dart' show BodyShape;
 export 'src/parts/button.dart';
@@ -37,6 +42,7 @@ export 'src/parts/notes.dart';
 export 'src/parts/object.dart';
 export 'src/parts/path.dart';
 export 'src/parts/pickers.dart';
+export 'src/parts/rail.dart';
 export 'src/parts/ring.dart' show RingPart;
 export 'src/parts/rings.dart';
 export 'src/parts/row.dart';
@@ -44,6 +50,7 @@ export 'src/parts/sheet.dart';
 export 'src/parts/slab.dart';
 export 'src/parts/sos_dome.dart';
 export 'src/parts/tab_bar.dart';
+export 'src/parts/table.dart';
 export 'src/parts/talk.dart';
 export 'src/parts/tick.dart';
 export 'src/parts/toast.dart';

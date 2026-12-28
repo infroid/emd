@@ -56,8 +56,35 @@ void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app,
   }
 }
 
+/// Opens every screen of a staff app on a computer and a large tablet. The limits are those of a room, not of a glance: more may stand
+/// there at once, but there is still one filled button and nothing to press that is too small or has no name.
+void testEveryScreenWide(List<EmdScreen> screens, Widget Function(String first) app, {int mostWords = 190}) {
+  setUpAll(loadLetters);
+  for (final screen in _chosen(screens)) {
+    group('${screen.name} on a computer', () {
+      final first = addressOf(screen);
+      for (final (words, size, dark) in [
+        ('large screen', const Size(1440, 900), false),
+        ('usual screen, dark', const Size(1280, 800), true),
+        ('large tablet', const Size(1024, 768), false),
+      ]) {
+        testWidgets('fits: $words', (tester) async {
+          final handle = tester.ensureSemantics();
+          await openPhone(tester, app(first), size: size, dark: dark, signedIn: !screen.open);
+          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          handle.dispose();
+          final look = LookCount.of(tester);
+          expect(look.filled, lessThanOrEqualTo(LookCount.mostFilled), reason: 'filled buttons');
+          expect(look.words.length, lessThanOrEqualTo(mostWords), reason: look.words.join(' '));
+        });
+      }
+    });
+  }
+}
+
 /// Draws every screen as a PNG, to look at: `flutter test test/pictures_test.dart --dart-define=OUT=/some/folder`, also with `WIDTH=320` or
-/// `LETTERS=200`.
+/// `LETTERS=200`. `WIDTH=1280` draws the computer, `LANGUAGE=hi` the Hindi words.
 void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app) {
   const out = String.fromEnvironment('OUT'), width = int.fromEnvironment('WIDTH', defaultValue: 390);
   const letters = int.fromEnvironment('LETTERS', defaultValue: 100) / 100;
@@ -66,7 +93,11 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
   for (final screen in _chosen(screens)) {
     for (final dark in [false, true]) {
       testWidgets('${screen.name} ${dark ? 'dark' : 'light'}', (tester) async {
-        const size = width < 360 ? Size(320, 640) : Size(390, 844);
+        const size = width >= 900
+            ? Size(width * 1.0, 800)
+            : width < 360
+            ? Size(320, 640)
+            : Size(390, 844);
         await openPhone(
           tester,
           app(addressOf(screen)),
@@ -74,6 +105,7 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
           pixels: 2,
           size: size,
           letters: letters,
+          language: const String.fromEnvironment('LANGUAGE', defaultValue: 'en'),
           signedIn: !screen.open,
         );
         await loadPictures(tester);

@@ -13,8 +13,6 @@
   "today": "आज",
   "tomorrow": "कल",
   "yesterday": "बीता कल",
-  "tabToday": "आज",
-  "tabInbox": "फ़ॉलो-अप",
   "set": "तय करें",
   "hour": "घंटा",
   "minute": "मिनट",
@@ -22,5 +20,6 @@
   "day": "दिन",
   "month": "महीना",
   "year": "साल",
-  "sessionEnded": "आप साइन आउट हैं। फिर से साइन इन करें।"
+  "sessionEnded": "आप साइन आउट हैं। फिर से साइन इन करें।",
+  "tab": "{id, select, dxToday{आज} dxInbox{फ़ॉलो-अप} dxPatients{मरीज़} dxRound{राउंड} owDay{क्लिनिक} owApprove{हाँ या ना} owStaff{लोग} owClinic{क्लिनिक} fdToday{कतार} fdWeek{बुकिंग} fdCalls{कॉल} fdClose{हिसाब} nuWard{वार्ड} nuRound{दवाएँ} nuTheatre{ऑपरेशन} nuHandover{सौंपना} nuQueue{कतार} nuAsk{सामान} lbSamples{सैंपल} lbRound{संग्रह} lbMachines{मशीनें} lbVerify{हस्ताक्षर} lbScans{स्कैन} lbFormF{रजिस्टर} pmQueue{काउंटर} pmRefills{रिफ़िल} pmStock{स्टॉक} pmRegister{रजिस्टर} blBills{बिल} blStays{भर्ती} blClaims{दावे} blDay{हिसाब} skStock{स्टॉक} skOrders{ऑर्डर} skAsks{अनुरोध} mgHome{आज} mgBeds{बिस्तर} mgDuty{ड्यूटी} mgMachines{मशीनें} chBoard{शाखाएँ} chRules{नियम} chItems{सामान} emHome{इनबॉक्स} emClinics{क्लिनिक} stMe{मैं} other{}}"
 }

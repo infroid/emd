@@ -3,34 +3,126 @@
   "thePatient": "the patient",
   "thePatientFirst": "The patient",
   "sex": "{sex, select, female{female} male{male} other{other}}",
-  "@sex": { "placeholders": { "sex": { "type": "String" } } },
+  "@sex": {
+    "placeholders": {
+      "sex": {
+        "type": "String"
+      }
+    }
+  },
   "agoNow": "Just now",
   "agoMinutes": "{n} min ago",
-  "@agoMinutes": { "placeholders": { "n": { "type": "int" } } },
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "agoHours": "{n, plural, =1{1 hour ago} other{{n} hours ago}}",
-  "@agoHours": { "placeholders": { "n": { "type": "int" } } },
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "dayNumber": "Day {n}",
-  "@dayNumber": { "placeholders": { "n": { "type": "int" } } },
+  "@dayNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "allergyTo": "{names} allergy",
-  "@allergyTo": { "placeholders": { "names": { "type": "String" } } },
+  "@allergyTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "allergyNone": "No known allergies",
   "allergyNotAsked": "Allergies not recorded",
   "prescribedUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
-  "@prescribedUnit": { "placeholders": { "unit": { "type": "String" }, "n": { "type": "num" } } },
+  "@prescribedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "num"
+      }
+    }
+  },
   "prescribedFood": "{food, select, beforeFood{Before food} withFood{With food} afterFood{After food} other{{food}}}",
-  "@prescribedFood": { "placeholders": { "food": { "type": "String" } } },
+  "@prescribedFood": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
   "dayPart": "{part, select, morning{Morning} midday{Midday} evening{Evening} night{Night} other{{part}}}",
-  "@dayPart": { "placeholders": { "part": { "type": "String" } } },
+  "@dayPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
   "forDays": "{n, plural, =1{1 day} other{{n} days}}",
-  "@forDays": { "placeholders": { "n": { "type": "int" } } },
+  "@forDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "goesOn": "Ongoing",
   "symptom": "{symptom, select, dizzy{Dizzy} shakyOrSweaty{Shaky or sweaty} nausea{Nausea} vomiting{Vomiting} skippedDose{Skipped a dose} fever{Fever} other{{symptom}}}",
-  "@symptom": { "placeholders": { "symptom": { "type": "String" } } },
+  "@symptom": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
   "feeling": "{feeling, select, better{Better} same{Same} worse{Worse} other{{feeling}}}",
-  "@feeling": { "placeholders": { "feeling": { "type": "String" } } },
+  "@feeling": {
+    "placeholders": {
+      "feeling": {
+        "type": "String"
+      }
+    }
+  },
   "save": "Save",
   "done": "Done",
   "notYet": "Not yet",
   "sayTabInbox": "{n, plural, =1{Follow-ups, 1 reply needs you} other{Follow-ups, {n} replies need you}}",
-  "@sayTabInbox": { "placeholders": { "n": { "type": "int" } } }
+  "@sayTabInbox": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "more": "More",
+  "roleName": "{role, select, doctor{Doctor} consultant{Hospital doctor} desk{Front desk} owner{Owner} waitingRoom{Waiting room} nurse{Ward nurse} clinicNurse{Clinic nurse} lab{Lab} pathologist{Pathologist} scan{Scan room} pharmacy{Pharmacy} billing{Billing} store{Store} hospital{Hospital} headOffice{Head office} console{EMD console} patientPages{Patient pages} other{Sign in}}",
+  "send": "Send",
+  "callVerb": "Call",
+  "next": "Next",
+  "continueOn": "Continue",
+  "undo": "Undo",
+  "saved": "Saved",
+  "print": "Print",
+  "printing": "Sent to the printer",
+  "other": "Other",
+  "search": "Search",
+  "nothingHere": "Nothing here yet",
+  "allDone": "All done",
+  "allow": "Allow",
+  "refuse": "Say no",
+  "remind": "Remind"
 }
