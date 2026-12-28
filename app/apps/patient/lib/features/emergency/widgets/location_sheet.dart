@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../location_controller.dart';
+import 'request_words.dart';
+import 'stop_sharing.dart';
 
 /// Opens the switch that is off, or else the sheet that lets contacts see where the person is, without an SOS.
 Future<void> openLocation(BuildContext context, WidgetRef ref) async {
@@ -116,28 +118,17 @@ class _ChooseState extends ConsumerState<_Choose> {
   );
 }
 
-class _Shared extends ConsumerWidget {
+class _Shared extends StatelessWidget {
   const _Shared(this.share);
   final EmergencyRequest share;
 
-  Future<void> _stop(BuildContext context, WidgetRef ref) async {
-    try {
-      await ref.read(emergencyRepository).endShare(share.id);
-      if (!context.mounted) return;
-      context.toast(context.words.emergencyShareStopped, icon: EmdIcons.geoAlt);
-      context.closeSheet<void>();
-    } on Failure catch (e) {
-      if (context.mounted) context.toastFailure(e);
-    }
-  }
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final w = context.words;
     return EmdSheet(
       title: w.emergencySharedTitle,
-      sub: w.emergencyTheySeeUntil(context.say.dayTime(share.endsAt!)),
-      foot: [EmdButton.danger(w.emergencyStopSharing, onPressed: () => _stop(context, ref))],
+      sub: w.emergencyTheySeeUntil(context.within(share.endsAt!)),
+      foot: [StopSharing(share.id, onStopped: context.closeSheet<void>)],
       children: [
         for (final c in share.contacts) EmdRow(c.name, lead: EmdAvatar(initialsOf(c.name), pic: pictureOf(c.name))),
         if (usesMock) Words.small(w.emergencyDemo, center: true),

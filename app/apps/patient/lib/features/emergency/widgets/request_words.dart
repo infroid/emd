@@ -6,9 +6,6 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
 
-/// In the mock everything from before today is one of its samples, and what the person tries comes after them.
-bool isSample(EmergencyRequest r) => usesMock && r.startedAt.isBefore(DemoClock.sampleNow);
-
 /// How a past or open request is written: only what is known, and never that somebody came unless the service said so.
 extension RequestWords on BuildContext {
   String kindOf(EmergencyRequest r) => words.emergencyKind(r.answer == null ? r.kind.name : '${r.kind.name}Answered');
@@ -17,9 +14,15 @@ extension RequestWords on BuildContext {
   String? statusOf(EmergencyRequest r) =>
       r.state == EmergencyRequestState.ended ? null : words.emergencyState(r.state.name);
 
+  /// "today, 4:30 PM", for the middle of a sentence. "Tue 9 Jun" keeps its letters.
+  String within(DateTime at) {
+    final day = say.day(at), near = [say.yesterday, say.today, say.tomorrow].contains(day);
+    return '${near ? day.toLowerCase() : day}, ${say.time(at)}';
+  }
+
   String eventOf(EmergencyTimelineEntry e) {
     final told = words.emergencyEvent(e.event.name, e.name ?? words.emergencyService);
-    return e.until == null ? told : '$told, ${words.emergencyUntil(say.dayTime(e.until!))}';
+    return e.until == null ? told : '$told, ${words.emergencyUntil(within(e.until!))}';
   }
 
   String itemsOf(List<EmergencyItem> items) =>
@@ -33,7 +36,7 @@ extension RequestWords on BuildContext {
   };
 
   (String, String) _shared(EmergencyRequest r) {
-    final end = say.dayTime(r.endsAt ?? r.timeline.last.at), open = r.state == EmergencyRequestState.sharing;
+    final end = within(r.endsAt ?? r.timeline.last.at), open = r.state == EmergencyRequestState.sharing;
     return (
       words.emergencySharedWith(r.contacts.map((c) => c.name).join(', ')),
       open ? words.emergencyTheySeeUntil(end) : words.emergencySharedTo(end),

@@ -224,6 +224,12 @@ class _Choose extends StatelessWidget {
         onChanged: (_) {},
         options: const [('Fever', 'Fever'), ('Cough', 'Cough'), ('Headache', 'Headache'), ('Tired', 'Tired')],
       ),
+      EmdPillsOff(
+        label: 'Allergies',
+        options: const [('Penicillin', 'Penicillin'), ('Peanuts', 'Peanuts')],
+        say: (words) => 'Remove $words',
+        onOff: (_) {},
+      ),
       const Gap.slab(),
       Wrap(
         spacing: 16,

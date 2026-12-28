@@ -8,6 +8,7 @@ import '../../../app/words.dart';
 import '../sos_controller.dart';
 import '../sos_run.dart';
 import 'call_112.dart';
+import 'request_words.dart';
 import 'sos_way.dart';
 
 /// Asks before anything is sent. Answers with true to send.
@@ -42,7 +43,7 @@ class StillOpenSheet extends StatelessWidget {
     final w = context.words;
     return EmdSheet(
       title: w.emergencyStillOpen,
-      sub: w.emergencyStillOpenSub(context.say.dayTime(startedAt)),
+      sub: w.emergencyStillOpenSub(context.within(startedAt)),
       foot: [
         const Call112(),
         EmdButton.secondary(w.emergencyShowIt, onPressed: () => context.closeSheet(StillOpenChoice.show)),

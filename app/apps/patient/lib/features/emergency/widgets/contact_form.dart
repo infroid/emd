@@ -9,6 +9,7 @@ import '../../../app/words.dart';
 import '../../../shared/medical_id.dart';
 import '../contact_draft.dart';
 import 'call_key.dart';
+import 'show_field.dart';
 
 /// Who they are, how to reach them, and what they get in an SOS.
 class ContactForm extends ConsumerStatefulWidget {
@@ -24,6 +25,7 @@ class _ContactFormState extends ConsumerState<ContactForm> {
 
   /// One key for this form, so that a second press adds them once.
   final _key = newKey();
+  final _fieldsAt = GlobalKey();
   var _tried = false, _busy = false;
 
   /// What the server found wrong with what was sent.
@@ -35,7 +37,10 @@ class _ContactFormState extends ConsumerState<ContactForm> {
   });
 
   Future<void> _save() async {
-    if (!_draft.nameFine || _draft.phoneFault != null) return setState(() => _tried = true);
+    if (!_draft.nameFine || _draft.phoneFault != null) {
+      _fieldsAt.show();
+      return setState(() => _tried = true);
+    }
     final w = context.words, name = callName(_draft.name.trim());
     final repository = ref.read(personRepository), old = widget.old;
     await _run(() async {
@@ -93,7 +98,7 @@ class _ContactFormState extends ConsumerState<ContactForm> {
       children: [
         Center(child: EmdAvatar(initialsOf(name), pic: name.isEmpty ? Obj.people : pictureOf(name), size: 92)),
         const Gap(),
-        ..._fields(w),
+        _fields(w),
         EmdSection(w.emergencyTheyAre),
         _relations(context),
         _first(w, others),
@@ -109,30 +114,33 @@ class _ContactFormState extends ConsumerState<ContactForm> {
     );
   }
 
-  List<Widget> _fields(AppWords w) => [
-    EmdField(
-      w.emergencyName,
-      start: _draft.name,
-      hint: w.emergencyNameHint,
-      capitals: TextCapitalization.words,
-      error: (_tried && !_draft.nameFine) || _refused.containsKey('name') ? w.emergencyNameWrong : null,
-      onChanged: (v) => _change(_draft.but(name: v)),
-    ),
-    const Gap(),
-    EmdField(
-      w.emergencyPhone,
-      start: _draft.phone,
-      hint: '+91 00000 00000',
-      help: widget.old == null ? w.emergencyByText : null,
-      keyboard: TextInputType.phone,
-      error: switch (_draft.phoneFault) {
-        PhoneFault.digits when _tried => w.emergencyPhoneDigits,
-        PhoneFault.short when _tried => w.emergencyPhoneShort,
-        _ => _refused.containsKey('phone') ? w.emergencyPhoneShort : null,
-      },
-      onChanged: (v) => _change(_draft.but(phone: v)),
-    ),
-  ];
+  Widget _fields(AppWords w) => Column(
+    key: _fieldsAt,
+    children: [
+      EmdField(
+        w.emergencyName,
+        start: _draft.name,
+        hint: w.emergencyNameHint,
+        capitals: TextCapitalization.words,
+        error: (_tried && !_draft.nameFine) || _refused.containsKey('name') ? w.emergencyNameWrong : null,
+        onChanged: (v) => _change(_draft.but(name: v)),
+      ),
+      const Gap(),
+      EmdField(
+        w.emergencyPhone,
+        start: _draft.phone,
+        hint: '+91 00000 00000',
+        help: widget.old == null ? w.emergencyByText : null,
+        keyboard: TextInputType.phone,
+        error: switch (_draft.phoneFault) {
+          PhoneFault.digits when _tried => w.emergencyPhoneDigits,
+          PhoneFault.short when _tried => w.emergencyPhoneShort,
+          _ => _refused.containsKey('phone') ? w.emergencyPhoneShort : null,
+        },
+        onChanged: (v) => _change(_draft.but(phone: v)),
+      ),
+    ],
+  );
 
   /// The one that was saved stands in view.
   Widget _relations(BuildContext context) {
