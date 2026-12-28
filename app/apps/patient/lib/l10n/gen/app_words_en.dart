@@ -668,6 +668,287 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get familyTitle => 'Family and sharing';
+
+  @override
+  String get familySharedWithYou => 'Shared with you';
+
+  @override
+  String get familyNomineeFor => 'You are nominee for';
+
+  @override
+  String get familyNomineeCan =>
+      'As nominee, you can let a verified hospital read their records in an emergency. You never see them.';
+
+  @override
+  String get familyNobody => 'Nothing shared with you';
+
+  @override
+  String get familyNobodyWhy => 'Records from your family show here once they share them.';
+
+  @override
+  String familyLookUntil(String day) {
+    return 'View only, until $day';
+  }
+
+  @override
+  String get familyNoRequest => 'No active request';
+
+  @override
+  String get familyConsentOver => 'Consent ended';
+
+  @override
+  String familyLeft(String number, String unit) {
+    return '$number $unit left';
+  }
+
+  @override
+  String familyUnitLeft(String unit) {
+    return '$unit left';
+  }
+
+  @override
+  String familyDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'days', one: 'day');
+    return '$_temp0';
+  }
+
+  @override
+  String familyHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'hours', one: 'hour');
+    return '$_temp0';
+  }
+
+  @override
+  String familyMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'minutes', one: 'minute');
+    return '$_temp0';
+  }
+
+  @override
+  String familySayRole(String name, String state) {
+    return '$name, emergency consent, $state';
+  }
+
+  @override
+  String familyNamedYou(String name) {
+    return '$name named you as nominee';
+  }
+
+  @override
+  String familySayWouldGo(String name) {
+    return '$name’s records would go to a verified hospital, never to you';
+  }
+
+  @override
+  String familyOnlyIf(String name) {
+    return 'Only if $name can’t answer in a serious emergency';
+  }
+
+  @override
+  String get familyYouApprove => 'You approve the hospital that treats them';
+
+  @override
+  String get familyNeverSee => 'You never get or see the records';
+
+  @override
+  String get familyYou => 'You';
+
+  @override
+  String familySayShares(String name) {
+    return '$name lets you look at their records, nothing more';
+  }
+
+  @override
+  String get familyLookOnly => 'View only';
+
+  @override
+  String familyCanEnd(String name) {
+    return '$name can end this any time';
+  }
+
+  @override
+  String familyUntil(String day) {
+    return 'Until $day';
+  }
+
+  @override
+  String familySayLeft(String number, String unit, String when) {
+    return '$number $unit left. Ends $when';
+  }
+
+  @override
+  String get familyRecords => 'Health records';
+
+  @override
+  String get familyMedicineList => 'Medicine list';
+
+  @override
+  String get familyMedicines => 'Medicines';
+
+  @override
+  String get familyDetails => 'Details';
+
+  @override
+  String get familySharedBy => 'Shared by';
+
+  @override
+  String get familyIncludes => 'Includes';
+
+  @override
+  String get familyStarted => 'Started';
+
+  @override
+  String get familyEnds => 'Ends';
+
+  @override
+  String familyView(String name) {
+    return 'View $name’s records';
+  }
+
+  @override
+  String get familyBack => 'Back to your profile';
+
+  @override
+  String get familyShareEnded => 'Sharing has ended';
+
+  @override
+  String get familyShareEndedWhy => 'You can’t see these records any more.';
+
+  @override
+  String familyRecordsOf(String name) {
+    return '$name’s records';
+  }
+
+  @override
+  String familyCopyUntil(String day) {
+    return 'A copy, view only, until $day';
+  }
+
+  @override
+  String get familyNothingYet => 'Nothing in it yet';
+
+  @override
+  String familyKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'doctor’s notes',
+      'diagnosticReport': 'test reports',
+      'prescription': 'prescriptions and medicines',
+      'dischargeSummary': 'discharge summaries',
+      'immunization': 'vaccines',
+      'invoice': 'bills',
+      'wellness': 'readings',
+      'healthDocument': 'other papers',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get familyConsent => 'Emergency consent';
+
+  @override
+  String familyEndsItself(String when) {
+    return 'Ends by itself $when';
+  }
+
+  @override
+  String familySayGoesTo(String name, String hospital) {
+    return '$name’s records go to $hospital, not to you';
+  }
+
+  @override
+  String get familyNotYou => 'The hospital sees them, not you';
+
+  @override
+  String familyAsNominee(String name) {
+    return 'You approved it as $name’s nominee';
+  }
+
+  @override
+  String get familyConsentEnded => 'Emergency consent has ended';
+
+  @override
+  String familyConsentEndedWhy(String when) {
+    return 'Ended $when. Only the hospital had access, never you.';
+  }
+
+  @override
+  String get familyChecked => 'Verified hospital';
+
+  @override
+  String get familyNotChecked => 'Hospital not verified';
+
+  @override
+  String familyPurpose(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {'emergencyCare': 'Emergency care', 'other': '$purpose'});
+    return '$_temp0';
+  }
+
+  @override
+  String familyOpened(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Opened $n times',
+      one: 'Opened once',
+      zero: 'Not opened yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get familyApproved => 'What you approved';
+
+  @override
+  String get familyPatient => 'Patient';
+
+  @override
+  String get familyApprovedBy => 'Approved by';
+
+  @override
+  String get familyYouNominee => 'You, as nominee';
+
+  @override
+  String get familyGoesTo => 'Goes to';
+
+  @override
+  String get familyAskedBy => 'Asked by';
+
+  @override
+  String get familyFor => 'For';
+
+  @override
+  String familyFact(String fact) {
+    String _temp0 = intl.Intl.selectLogic(fact, {
+      'bloodGroup': 'blood group',
+      'allergies': 'allergies',
+      'currentMedicines': 'current medicines',
+      'activeConditions': 'conditions',
+      'emergencySummary': 'emergency summary',
+      'other': '$fact',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get familyRecordsFrom => 'Records from';
+
+  @override
+  String familyDates(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get familyOpenedName => 'Opened';
+
+  @override
+  String familyOpenedTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n times', one: 'Once', zero: 'Not yet');
+    return '$_temp0, counted by the hospital';
+  }
+
+  @override
   String get helpTitle => 'Help';
 
   @override
@@ -3011,6 +3292,354 @@ class AppWordsEn extends AppWords {
 
   @override
   String get profileLanguageHere => 'Changed on this phone only';
+
+  @override
+  String get profileTitle => 'You';
+
+  @override
+  String profileSayEdit(String name, String end) {
+    return '$name, number ending $end. Edit your details';
+  }
+
+  @override
+  String get profileMedicalId => 'Medical ID';
+
+  @override
+  String get profileIncomplete => 'Incomplete';
+
+  @override
+  String get profileAbha => 'ABHA';
+
+  @override
+  String get profileNotLinked => 'Not linked';
+
+  @override
+  String profileSayAbha(String end) {
+    return 'ABHA, number ending $end';
+  }
+
+  @override
+  String get profileContacts => 'Contacts';
+
+  @override
+  String profileContactsOf(int n) {
+    return 'Contacts, $n';
+  }
+
+  @override
+  String profileSayContacts(int n) {
+    return 'Emergency contacts, $n saved';
+  }
+
+  @override
+  String get profileNoneYet => 'None yet';
+
+  @override
+  String get profileInsurance => 'Insurance';
+
+  @override
+  String profileSayInsurance(String insurer) {
+    return 'Insurance, $insurer';
+  }
+
+  @override
+  String get profileMainDoctor => 'Main doctor';
+
+  @override
+  String profileSayMainDoctor(String name) {
+    return 'Main doctor, $name';
+  }
+
+  @override
+  String get profileNotChosen => 'Not chosen';
+
+  @override
+  String get profileFamily => 'Family';
+
+  @override
+  String get profileSayFamily => 'Family and sharing';
+
+  @override
+  String get profileSettings => 'Settings';
+
+  @override
+  String get profilePrivacy => 'Privacy';
+
+  @override
+  String get profileNotifications => 'Notifications';
+
+  @override
+  String get profileReminders => 'Reminders';
+
+  @override
+  String get profileDevices => 'Devices';
+
+  @override
+  String get profileSayDevices => 'Devices, where your readings come from';
+
+  @override
+  String get profileThisPhone => 'This phone';
+
+  @override
+  String get profileSayThisPhone => 'This phone, what works on it';
+
+  @override
+  String get profileDarkTheme => 'Dark theme';
+
+  @override
+  String get profileLanguageName => 'English';
+
+  @override
+  String get profileHelp => 'Help';
+
+  @override
+  String get profileLaws => 'Laws';
+
+  @override
+  String get profileSayLaws => 'Laws and rules we design for';
+
+  @override
+  String get profileSignOut => 'Sign out';
+
+  @override
+  String get profileSignOutAsk => 'Sign out?';
+
+  @override
+  String get profileSignOutSub => 'This deletes what is only on this phone:';
+
+  @override
+  String get profileSignOutReadings => 'Readings';
+
+  @override
+  String get profileSignOutDoses => 'Doses taken';
+
+  @override
+  String get profileStay => 'Stay signed in';
+
+  @override
+  String get profileSignedOut => 'You are signed out';
+
+  @override
+  String get profileDetails => 'Your details';
+
+  @override
+  String get profileName => 'Full name';
+
+  @override
+  String get profilePhone => 'Phone number';
+
+  @override
+  String get profileEmail => 'Email';
+
+  @override
+  String get profileBirthDate => 'Date of birth';
+
+  @override
+  String get profileSex => 'Sex';
+
+  @override
+  String profileSexIs(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'male': 'Male', 'female': 'Female', 'other': 'Other'});
+    return '$_temp0';
+  }
+
+  @override
+  String get profileNotGiven => 'Not given';
+
+  @override
+  String get profileAddress => 'Address';
+
+  @override
+  String get profileUnchecked => 'Not checked, so not for signing in yet';
+
+  @override
+  String profileFault(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name': 'Enter your name',
+      'phone': 'Enter a full phone number',
+      'email': 'Enter a full email address',
+      'birthDate': 'This day is still to come',
+      'other': 'Check this',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileSave => 'Save';
+
+  @override
+  String get profileSaved => 'Your details are saved';
+
+  @override
+  String get profileSavedPhone => 'Saved. The new number is not checked.';
+
+  @override
+  String get profileSavedEmail => 'Saved. The new email is not checked.';
+
+  @override
+  String get profileSavedBoth => 'Saved. The new number and email are not checked.';
+
+  @override
+  String get profileLeaveAsk => 'Leave without saving?';
+
+  @override
+  String get profileLeave => 'Leave';
+
+  @override
+  String get profileKeepEditing => 'Keep editing';
+
+  @override
+  String get profileCare => 'Your care';
+
+  @override
+  String get profileSos => 'SOS';
+
+  @override
+  String get profileAlwaysOn => 'Always on';
+
+  @override
+  String get profileTestResults => 'Test results';
+
+  @override
+  String get profileMedicines => 'Medicines';
+
+  @override
+  String get profileSayDoses => 'Medicines, dose reminders';
+
+  @override
+  String get profileVisits => 'Visits';
+
+  @override
+  String get profileSharedRecords => 'Shared records';
+
+  @override
+  String get profileNews => 'News';
+
+  @override
+  String get profileHealthTips => 'Health tips';
+
+  @override
+  String get profileProductNews => 'Product news';
+
+  @override
+  String get profileNoneSet => 'None set';
+
+  @override
+  String get profileNoDoseRings => 'No dose rings';
+
+  @override
+  String profileSilenceAsk(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Silence $n dose reminders?',
+      one: 'Silence your dose reminder?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileSilenceSub => 'This phone will not ring for any dose.';
+
+  @override
+  String get profileSilence => 'Switch off';
+
+  @override
+  String get profileKeepRinging => 'Keep them on';
+
+  @override
+  String get profileCantNotify => 'This phone blocks our notifications';
+
+  @override
+  String get profileOnlyHere => 'Only on this phone';
+
+  @override
+  String get profileOnlyHereWhy => 'If you lose it, your readings are gone.';
+
+  @override
+  String profileSkill(String skill) {
+    String _temp0 = intl.Intl.selectLogic(skill, {
+      'trends': 'Trends and alerts',
+      'readReports': 'Read lab reports',
+      'speech': 'Hindi and English speech',
+      'plainWords': 'Plain words',
+      'other': '$skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileOn => 'On';
+
+  @override
+  String get profileOff => 'Off';
+
+  @override
+  String get profileGet => 'Get';
+
+  @override
+  String profileSayGet(String what) {
+    return 'Get $what';
+  }
+
+  @override
+  String get profileGetting => 'On its way';
+
+  @override
+  String get profileWifiOnly => 'Downloads on Wi-Fi only';
+
+  @override
+  String profileRemoveAsk(String what) {
+    return 'Remove $what?';
+  }
+
+  @override
+  String get profileRemoveSub => 'You can get it again any time.';
+
+  @override
+  String get profileRemove => 'Remove';
+
+  @override
+  String get profileIfYes => 'Only if you say yes';
+
+  @override
+  String get profileBackup => 'Locked backup';
+
+  @override
+  String get profileNoCopy => 'No copy made yet';
+
+  @override
+  String get profileBackupAsk => 'Keep a locked backup?';
+
+  @override
+  String get profileBackupSub => 'You can switch it off any time.';
+
+  @override
+  String get profileBackupWhat => 'Readings, doses, reminders';
+
+  @override
+  String get profileBackupLeaves => 'A copy leaves this phone';
+
+  @override
+  String get profileBackupNoShare => 'Not shared with anyone';
+
+  @override
+  String get profileBackupDo => 'Switch on backup';
+
+  @override
+  String get profileNotNow => 'Not now';
+
+  @override
+  String get profileBackupOffAsk => 'Switch off backup?';
+
+  @override
+  String get profileBackupOffSub => 'Your readings stay on this phone only.';
+
+  @override
+  String get profileBackupOff => 'Switch off';
+
+  @override
+  String get profileBackupIsOff => 'Backup is off';
 
   @override
   String get records => 'Records';

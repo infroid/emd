@@ -1115,6 +1115,396 @@ abstract class AppWords {
   /// **'{code, select, en{English} hi{Hindi} kn{Kannada} ta{Tamil} te{Telugu} gu{Gujarati} ml{Malayalam} mr{Marathi} bn{Bengali} pa{Punjabi} ur{Urdu} or{Odia} as{Assamese} other{{code}}}'**
   String doctorsLanguageName(String code);
 
+  /// No description provided for @familyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family and sharing'**
+  String get familyTitle;
+
+  /// No description provided for @familySharedWithYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with you'**
+  String get familySharedWithYou;
+
+  /// No description provided for @familyNomineeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'You are nominee for'**
+  String get familyNomineeFor;
+
+  /// No description provided for @familyNomineeCan.
+  ///
+  /// In en, this message translates to:
+  /// **'As nominee, you can let a verified hospital read their records in an emergency. You never see them.'**
+  String get familyNomineeCan;
+
+  /// No description provided for @familyNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing shared with you'**
+  String get familyNobody;
+
+  /// No description provided for @familyNobodyWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Records from your family show here once they share them.'**
+  String get familyNobodyWhy;
+
+  /// No description provided for @familyLookUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'View only, until {day}'**
+  String familyLookUntil(String day);
+
+  /// No description provided for @familyNoRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'No active request'**
+  String get familyNoRequest;
+
+  /// No description provided for @familyConsentOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent ended'**
+  String get familyConsentOver;
+
+  /// No description provided for @familyLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} {unit} left'**
+  String familyLeft(String number, String unit);
+
+  /// No description provided for @familyUnitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit} left'**
+  String familyUnitLeft(String unit);
+
+  /// No description provided for @familyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{day} other{days}}'**
+  String familyDays(int n);
+
+  /// No description provided for @familyHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{hour} other{hours}}'**
+  String familyHours(int n);
+
+  /// No description provided for @familyMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{minute} other{minutes}}'**
+  String familyMinutes(int n);
+
+  /// No description provided for @familySayRole.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, emergency consent, {state}'**
+  String familySayRole(String name, String state);
+
+  /// No description provided for @familyNamedYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} named you as nominee'**
+  String familyNamedYou(String name);
+
+  /// No description provided for @familySayWouldGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s records would go to a verified hospital, never to you'**
+  String familySayWouldGo(String name);
+
+  /// No description provided for @familyOnlyIf.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if {name} can’t answer in a serious emergency'**
+  String familyOnlyIf(String name);
+
+  /// No description provided for @familyYouApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'You approve the hospital that treats them'**
+  String get familyYouApprove;
+
+  /// No description provided for @familyNeverSee.
+  ///
+  /// In en, this message translates to:
+  /// **'You never get or see the records'**
+  String get familyNeverSee;
+
+  /// No description provided for @familyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get familyYou;
+
+  /// No description provided for @familySayShares.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} lets you look at their records, nothing more'**
+  String familySayShares(String name);
+
+  /// No description provided for @familyLookOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get familyLookOnly;
+
+  /// No description provided for @familyCanEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can end this any time'**
+  String familyCanEnd(String name);
+
+  /// No description provided for @familyUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {day}'**
+  String familyUntil(String day);
+
+  /// No description provided for @familySayLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} {unit} left. Ends {when}'**
+  String familySayLeft(String number, String unit, String when);
+
+  /// No description provided for @familyRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Health records'**
+  String get familyRecords;
+
+  /// No description provided for @familyMedicineList.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine list'**
+  String get familyMedicineList;
+
+  /// No description provided for @familyMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get familyMedicines;
+
+  /// No description provided for @familyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get familyDetails;
+
+  /// No description provided for @familySharedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by'**
+  String get familySharedBy;
+
+  /// No description provided for @familyIncludes.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes'**
+  String get familyIncludes;
+
+  /// No description provided for @familyStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get familyStarted;
+
+  /// No description provided for @familyEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get familyEnds;
+
+  /// No description provided for @familyView.
+  ///
+  /// In en, this message translates to:
+  /// **'View {name}’s records'**
+  String familyView(String name);
+
+  /// No description provided for @familyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to your profile'**
+  String get familyBack;
+
+  /// No description provided for @familyShareEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing has ended'**
+  String get familyShareEnded;
+
+  /// No description provided for @familyShareEndedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'You can’t see these records any more.'**
+  String get familyShareEndedWhy;
+
+  /// No description provided for @familyRecordsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s records'**
+  String familyRecordsOf(String name);
+
+  /// No description provided for @familyCopyUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy, view only, until {day}'**
+  String familyCopyUntil(String day);
+
+  /// No description provided for @familyNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in it yet'**
+  String get familyNothingYet;
+
+  /// No description provided for @familyKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, opConsultation{doctor’s notes} diagnosticReport{test reports} prescription{prescriptions and medicines} dischargeSummary{discharge summaries} immunization{vaccines} invoice{bills} wellness{readings} healthDocument{other papers} other{{kind}}}'**
+  String familyKind(String kind);
+
+  /// No description provided for @familyConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency consent'**
+  String get familyConsent;
+
+  /// No description provided for @familyEndsItself.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends by itself {when}'**
+  String familyEndsItself(String when);
+
+  /// No description provided for @familySayGoesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s records go to {hospital}, not to you'**
+  String familySayGoesTo(String name, String hospital);
+
+  /// No description provided for @familyNotYou.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital sees them, not you'**
+  String get familyNotYou;
+
+  /// No description provided for @familyAsNominee.
+  ///
+  /// In en, this message translates to:
+  /// **'You approved it as {name}’s nominee'**
+  String familyAsNominee(String name);
+
+  /// No description provided for @familyConsentEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency consent has ended'**
+  String get familyConsentEnded;
+
+  /// No description provided for @familyConsentEndedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended {when}. Only the hospital had access, never you.'**
+  String familyConsentEndedWhy(String when);
+
+  /// No description provided for @familyChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified hospital'**
+  String get familyChecked;
+
+  /// No description provided for @familyNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital not verified'**
+  String get familyNotChecked;
+
+  /// No description provided for @familyPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'{purpose, select, emergencyCare{Emergency care} other{{purpose}}}'**
+  String familyPurpose(String purpose);
+
+  /// No description provided for @familyOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Not opened yet} =1{Opened once} other{Opened {n} times}}'**
+  String familyOpened(int n);
+
+  /// No description provided for @familyApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'What you approved'**
+  String get familyApproved;
+
+  /// No description provided for @familyPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get familyPatient;
+
+  /// No description provided for @familyApprovedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by'**
+  String get familyApprovedBy;
+
+  /// No description provided for @familyYouNominee.
+  ///
+  /// In en, this message translates to:
+  /// **'You, as nominee'**
+  String get familyYouNominee;
+
+  /// No description provided for @familyGoesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes to'**
+  String get familyGoesTo;
+
+  /// No description provided for @familyAskedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked by'**
+  String get familyAskedBy;
+
+  /// No description provided for @familyFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get familyFor;
+
+  /// No description provided for @familyFact.
+  ///
+  /// In en, this message translates to:
+  /// **'{fact, select, bloodGroup{blood group} allergies{allergies} currentMedicines{current medicines} activeConditions{conditions} emergencySummary{emergency summary} other{{fact}}}'**
+  String familyFact(String fact);
+
+  /// No description provided for @familyRecordsFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Records from'**
+  String get familyRecordsFrom;
+
+  /// No description provided for @familyDates.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String familyDates(String from, String to);
+
+  /// No description provided for @familyOpenedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened'**
+  String get familyOpenedName;
+
+  /// No description provided for @familyOpenedTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Not yet} =1{Once} other{{n} times}}, counted by the hospital'**
+  String familyOpenedTimes(int n);
+
   /// No description provided for @helpTitle.
   ///
   /// In en, this message translates to:
@@ -4582,6 +4972,612 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Changed on this phone only'**
   String get profileLanguageHere;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get profileTitle;
+
+  /// No description provided for @profileSayEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, number ending {end}. Edit your details'**
+  String profileSayEdit(String name, String end);
+
+  /// No description provided for @profileMedicalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical ID'**
+  String get profileMedicalId;
+
+  /// No description provided for @profileIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete'**
+  String get profileIncomplete;
+
+  /// No description provided for @profileAbha.
+  ///
+  /// In en, this message translates to:
+  /// **'ABHA'**
+  String get profileAbha;
+
+  /// No description provided for @profileNotLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not linked'**
+  String get profileNotLinked;
+
+  /// No description provided for @profileSayAbha.
+  ///
+  /// In en, this message translates to:
+  /// **'ABHA, number ending {end}'**
+  String profileSayAbha(String end);
+
+  /// No description provided for @profileContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get profileContacts;
+
+  /// No description provided for @profileContactsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts, {n}'**
+  String profileContactsOf(int n);
+
+  /// No description provided for @profileSayContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contacts, {n} saved'**
+  String profileSayContacts(int n);
+
+  /// No description provided for @profileNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get profileNoneYet;
+
+  /// No description provided for @profileInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get profileInsurance;
+
+  /// No description provided for @profileSayInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance, {insurer}'**
+  String profileSayInsurance(String insurer);
+
+  /// No description provided for @profileMainDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Main doctor'**
+  String get profileMainDoctor;
+
+  /// No description provided for @profileSayMainDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Main doctor, {name}'**
+  String profileSayMainDoctor(String name);
+
+  /// No description provided for @profileNotChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen'**
+  String get profileNotChosen;
+
+  /// No description provided for @profileFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get profileFamily;
+
+  /// No description provided for @profileSayFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family and sharing'**
+  String get profileSayFamily;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSettings;
+
+  /// No description provided for @profilePrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get profilePrivacy;
+
+  /// No description provided for @profileNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get profileNotifications;
+
+  /// No description provided for @profileReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get profileReminders;
+
+  /// No description provided for @profileDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get profileDevices;
+
+  /// No description provided for @profileSayDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices, where your readings come from'**
+  String get profileSayDevices;
+
+  /// No description provided for @profileThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone'**
+  String get profileThisPhone;
+
+  /// No description provided for @profileSayThisPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone, what works on it'**
+  String get profileSayThisPhone;
+
+  /// No description provided for @profileDarkTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark theme'**
+  String get profileDarkTheme;
+
+  /// No description provided for @profileLanguageName.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get profileLanguageName;
+
+  /// No description provided for @profileHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get profileHelp;
+
+  /// No description provided for @profileLaws.
+  ///
+  /// In en, this message translates to:
+  /// **'Laws'**
+  String get profileLaws;
+
+  /// No description provided for @profileSayLaws.
+  ///
+  /// In en, this message translates to:
+  /// **'Laws and rules we design for'**
+  String get profileSayLaws;
+
+  /// No description provided for @profileSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get profileSignOut;
+
+  /// No description provided for @profileSignOutAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get profileSignOutAsk;
+
+  /// No description provided for @profileSignOutSub.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes what is only on this phone:'**
+  String get profileSignOutSub;
+
+  /// No description provided for @profileSignOutReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings'**
+  String get profileSignOutReadings;
+
+  /// No description provided for @profileSignOutDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses taken'**
+  String get profileSignOutDoses;
+
+  /// No description provided for @profileStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get profileStay;
+
+  /// No description provided for @profileSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed out'**
+  String get profileSignedOut;
+
+  /// No description provided for @profileDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get profileDetails;
+
+  /// No description provided for @profileName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get profileName;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get profilePhone;
+
+  /// No description provided for @profileEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get profileEmail;
+
+  /// No description provided for @profileBirthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get profileBirthDate;
+
+  /// No description provided for @profileSex.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex'**
+  String get profileSex;
+
+  /// No description provided for @profileSexIs.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, male{Male} female{Female} other{Other}}'**
+  String profileSexIs(String sex);
+
+  /// No description provided for @profileNotGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Not given'**
+  String get profileNotGiven;
+
+  /// No description provided for @profileAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get profileAddress;
+
+  /// No description provided for @profileUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked, so not for signing in yet'**
+  String get profileUnchecked;
+
+  /// No description provided for @profileFault.
+  ///
+  /// In en, this message translates to:
+  /// **'{field, select, name{Enter your name} phone{Enter a full phone number} email{Enter a full email address} birthDate{This day is still to come} other{Check this}}'**
+  String profileFault(String field);
+
+  /// No description provided for @profileSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profileSave;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details are saved'**
+  String get profileSaved;
+
+  /// No description provided for @profileSavedPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The new number is not checked.'**
+  String get profileSavedPhone;
+
+  /// No description provided for @profileSavedEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The new email is not checked.'**
+  String get profileSavedEmail;
+
+  /// No description provided for @profileSavedBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The new number and email are not checked.'**
+  String get profileSavedBoth;
+
+  /// No description provided for @profileLeaveAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get profileLeaveAsk;
+
+  /// No description provided for @profileLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get profileLeave;
+
+  /// No description provided for @profileKeepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get profileKeepEditing;
+
+  /// No description provided for @profileCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your care'**
+  String get profileCare;
+
+  /// No description provided for @profileSos.
+  ///
+  /// In en, this message translates to:
+  /// **'SOS'**
+  String get profileSos;
+
+  /// No description provided for @profileAlwaysOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on'**
+  String get profileAlwaysOn;
+
+  /// No description provided for @profileTestResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Test results'**
+  String get profileTestResults;
+
+  /// No description provided for @profileMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get profileMedicines;
+
+  /// No description provided for @profileSayDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines, dose reminders'**
+  String get profileSayDoses;
+
+  /// No description provided for @profileVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get profileVisits;
+
+  /// No description provided for @profileSharedRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared records'**
+  String get profileSharedRecords;
+
+  /// No description provided for @profileNews.
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get profileNews;
+
+  /// No description provided for @profileHealthTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Health tips'**
+  String get profileHealthTips;
+
+  /// No description provided for @profileProductNews.
+  ///
+  /// In en, this message translates to:
+  /// **'Product news'**
+  String get profileProductNews;
+
+  /// No description provided for @profileNoneSet.
+  ///
+  /// In en, this message translates to:
+  /// **'None set'**
+  String get profileNoneSet;
+
+  /// No description provided for @profileNoDoseRings.
+  ///
+  /// In en, this message translates to:
+  /// **'No dose rings'**
+  String get profileNoDoseRings;
+
+  /// No description provided for @profileSilenceAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Silence your dose reminder?} other{Silence {n} dose reminders?}}'**
+  String profileSilenceAsk(int n);
+
+  /// No description provided for @profileSilenceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone will not ring for any dose.'**
+  String get profileSilenceSub;
+
+  /// No description provided for @profileSilence.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off'**
+  String get profileSilence;
+
+  /// No description provided for @profileKeepRinging.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep them on'**
+  String get profileKeepRinging;
+
+  /// No description provided for @profileCantNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone blocks our notifications'**
+  String get profileCantNotify;
+
+  /// No description provided for @profileOnlyHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on this phone'**
+  String get profileOnlyHere;
+
+  /// No description provided for @profileOnlyHereWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'If you lose it, your readings are gone.'**
+  String get profileOnlyHereWhy;
+
+  /// No description provided for @profileSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'{skill, select, trends{Trends and alerts} readReports{Read lab reports} speech{Hindi and English speech} plainWords{Plain words} other{{skill}}}'**
+  String profileSkill(String skill);
+
+  /// No description provided for @profileOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get profileOn;
+
+  /// No description provided for @profileOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get profileOff;
+
+  /// No description provided for @profileGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Get'**
+  String get profileGet;
+
+  /// No description provided for @profileSayGet.
+  ///
+  /// In en, this message translates to:
+  /// **'Get {what}'**
+  String profileSayGet(String what);
+
+  /// No description provided for @profileGetting.
+  ///
+  /// In en, this message translates to:
+  /// **'On its way'**
+  String get profileGetting;
+
+  /// No description provided for @profileWifiOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads on Wi-Fi only'**
+  String get profileWifiOnly;
+
+  /// No description provided for @profileRemoveAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {what}?'**
+  String profileRemoveAsk(String what);
+
+  /// No description provided for @profileRemoveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You can get it again any time.'**
+  String get profileRemoveSub;
+
+  /// No description provided for @profileRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get profileRemove;
+
+  /// No description provided for @profileIfYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you say yes'**
+  String get profileIfYes;
+
+  /// No description provided for @profileBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked backup'**
+  String get profileBackup;
+
+  /// No description provided for @profileNoCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'No copy made yet'**
+  String get profileNoCopy;
+
+  /// No description provided for @profileBackupAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a locked backup?'**
+  String get profileBackupAsk;
+
+  /// No description provided for @profileBackupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You can switch it off any time.'**
+  String get profileBackupSub;
+
+  /// No description provided for @profileBackupWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings, doses, reminders'**
+  String get profileBackupWhat;
+
+  /// No description provided for @profileBackupLeaves.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy leaves this phone'**
+  String get profileBackupLeaves;
+
+  /// No description provided for @profileBackupNoShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Not shared with anyone'**
+  String get profileBackupNoShare;
+
+  /// No description provided for @profileBackupDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on backup'**
+  String get profileBackupDo;
+
+  /// No description provided for @profileNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get profileNotNow;
+
+  /// No description provided for @profileBackupOffAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off backup?'**
+  String get profileBackupOffAsk;
+
+  /// No description provided for @profileBackupOffSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your readings stay on this phone only.'**
+  String get profileBackupOffSub;
+
+  /// No description provided for @profileBackupOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off'**
+  String get profileBackupOff;
+
+  /// No description provided for @profileBackupIsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup is off'**
+  String get profileBackupIsOff;
 
   /// No description provided for @records.
   ///

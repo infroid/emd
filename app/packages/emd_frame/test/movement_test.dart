@@ -204,7 +204,9 @@ void main() {
     await wait();
     final first = memory();
     first.read(sessionProvider.notifier).open('one');
-    first.read(phoneSettingsProvider.notifier).setLook(LookChoice.dark);
+    first.read(phoneSettingsProvider.notifier)
+      ..setLook(LookChoice.dark)
+      ..setBackup(true);
     final kept = first.listen(medicinesProvider, (_, _) {});
     await wait();
     expect(kept.read().value, isNotEmpty);
@@ -214,6 +216,7 @@ void main() {
     expect(memory(), isNot(first));
     expect(memory().read(medicinesProvider).value, isNull);
     expect(memory().read(phoneSettingsProvider).look, LookChoice.dark);
+    expect(memory().read(phoneSettingsProvider).backup, isFalse);
     expect(find.text('Bye'), findsOneWidget);
     expect(find.text('welcome'), findsOneWidget);
     await tester.pump(const Duration(seconds: 10));

@@ -135,11 +135,22 @@ class EmdPoints extends StatelessWidget {
 
 /// The person or the place a screen is about.
 class EmdWho extends StatelessWidget {
-  const EmdWho({super.key, required this.initials, required this.name, this.pic, this.sub, this.children = const []});
+  const EmdWho({
+    super.key,
+    required this.initials,
+    required this.name,
+    this.pic,
+    this.sub,
+    this.children = const [],
+    this.small = false,
+  });
   final String initials, name;
   final Obj? pic;
   final String? sub;
   final List<Widget> children;
+
+  /// Above many things to press, such as on the page about yourself.
+  final bool small;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -147,7 +158,7 @@ class EmdWho extends StatelessWidget {
     child: Column(
       spacing: 4,
       children: [
-        EmdAvatar.large(initials, pic: pic),
+        small ? EmdAvatar(initials, pic: pic, size: 92) : EmdAvatar.large(initials, pic: pic),
         const SizedBox(height: 4),
         Words.title(name, center: true),
         if (sub != null)

@@ -272,6 +272,8 @@ class _Typing extends StatelessWidget {
       ],
     ),
     children: [
+      const EmdWho(initials: 'AK', name: 'Asha Kulkarni', small: true),
+      const Gap(),
       const EmdSearch('Search'),
       const Gap(),
       const EmdField('Name', start: 'Asha Menon'),

@@ -664,6 +664,287 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get familyTitle => 'परिवार और साझा रिकॉर्ड';
+
+  @override
+  String get familySharedWithYou => 'आपसे साझा';
+
+  @override
+  String get familyNomineeFor => 'आप इनके नॉमिनी हैं';
+
+  @override
+  String get familyNomineeCan =>
+      'नॉमिनी के तौर पर आप आपातकाल में जाँचे हुए अस्पताल को इनके रिकॉर्ड पढ़ने दे सकते हैं। आप उन्हें कभी नहीं देखते।';
+
+  @override
+  String get familyNobody => 'आपसे कुछ साझा नहीं';
+
+  @override
+  String get familyNobodyWhy => 'परिवार के लोग रिकॉर्ड साझा करेंगे तो यहाँ दिखेंगे।';
+
+  @override
+  String familyLookUntil(String day) {
+    return 'सिर्फ़ देखें, $day तक';
+  }
+
+  @override
+  String get familyNoRequest => 'कोई अनुरोध नहीं';
+
+  @override
+  String get familyConsentOver => 'सहमति खत्म';
+
+  @override
+  String familyLeft(String number, String unit) {
+    return '$number $unit बाकी';
+  }
+
+  @override
+  String familyUnitLeft(String unit) {
+    return '$unit बाकी';
+  }
+
+  @override
+  String familyDays(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'दिन');
+    return '$_temp0';
+  }
+
+  @override
+  String familyHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'घंटे', one: 'घंटा');
+    return '$_temp0';
+  }
+
+  @override
+  String familyMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'मिनट');
+    return '$_temp0';
+  }
+
+  @override
+  String familySayRole(String name, String state) {
+    return '$name, आपातकालीन सहमति, $state';
+  }
+
+  @override
+  String familyNamedYou(String name) {
+    return '$name ने आपको नॉमिनी चुना है';
+  }
+
+  @override
+  String familySayWouldGo(String name) {
+    return '$name के रिकॉर्ड जाँचे हुए अस्पताल को जाएँगे, आपको कभी नहीं';
+  }
+
+  @override
+  String familyOnlyIf(String name) {
+    return 'सिर्फ़ तब, जब गंभीर आपातकाल में $name जवाब न दे सकें';
+  }
+
+  @override
+  String get familyYouApprove => 'इलाज करने वाले अस्पताल को आप मंज़ूरी देते हैं';
+
+  @override
+  String get familyNeverSee => 'रिकॉर्ड आपको कभी नहीं मिलते या दिखते';
+
+  @override
+  String get familyYou => 'आप';
+
+  @override
+  String familySayShares(String name) {
+    return '$name आपको अपने रिकॉर्ड सिर्फ़ देखने देते हैं';
+  }
+
+  @override
+  String get familyLookOnly => 'सिर्फ़ देखने के लिए';
+
+  @override
+  String familyCanEnd(String name) {
+    return '$name इसे कभी भी बंद कर सकते हैं';
+  }
+
+  @override
+  String familyUntil(String day) {
+    return '$day तक';
+  }
+
+  @override
+  String familySayLeft(String number, String unit, String when) {
+    return '$number $unit बाकी। $when को खत्म';
+  }
+
+  @override
+  String get familyRecords => 'सेहत के रिकॉर्ड';
+
+  @override
+  String get familyMedicineList => 'दवाओं की सूची';
+
+  @override
+  String get familyMedicines => 'दवाएँ';
+
+  @override
+  String get familyDetails => 'पूरी जानकारी';
+
+  @override
+  String get familySharedBy => 'किसने साझा किया';
+
+  @override
+  String get familyIncludes => 'क्या शामिल है';
+
+  @override
+  String get familyStarted => 'शुरू';
+
+  @override
+  String get familyEnds => 'खत्म';
+
+  @override
+  String familyView(String name) {
+    return '$name के रिकॉर्ड देखें';
+  }
+
+  @override
+  String get familyBack => 'अपनी प्रोफ़ाइल पर लौटें';
+
+  @override
+  String get familyShareEnded => 'साझा करना खत्म हो गया';
+
+  @override
+  String get familyShareEndedWhy => 'अब आप ये रिकॉर्ड नहीं देख सकते।';
+
+  @override
+  String familyRecordsOf(String name) {
+    return '$name के रिकॉर्ड';
+  }
+
+  @override
+  String familyCopyUntil(String day) {
+    return 'कॉपी, सिर्फ़ देखें, $day तक';
+  }
+
+  @override
+  String get familyNothingYet => 'इसमें अभी कुछ नहीं';
+
+  @override
+  String familyKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'डॉक्टर के नोट',
+      'diagnosticReport': 'जाँच की रिपोर्ट',
+      'prescription': 'पर्चे और दवाएँ',
+      'dischargeSummary': 'डिस्चार्ज समरी',
+      'immunization': 'टीके',
+      'invoice': 'बिल',
+      'wellness': 'माप',
+      'healthDocument': 'दूसरे कागज़ात',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get familyConsent => 'आपातकालीन सहमति';
+
+  @override
+  String familyEndsItself(String when) {
+    return 'अपने आप खत्म: $when';
+  }
+
+  @override
+  String familySayGoesTo(String name, String hospital) {
+    return '$name के रिकॉर्ड $hospital को जाते हैं, आपको नहीं';
+  }
+
+  @override
+  String get familyNotYou => 'अस्पताल देखता है, आप नहीं';
+
+  @override
+  String familyAsNominee(String name) {
+    return 'आपने $name के नॉमिनी के तौर पर मंज़ूरी दी';
+  }
+
+  @override
+  String get familyConsentEnded => 'आपातकालीन सहमति खत्म हो गई';
+
+  @override
+  String familyConsentEndedWhy(String when) {
+    return '$when को खत्म हुई। सिर्फ़ अस्पताल देख सकता था, आप कभी नहीं।';
+  }
+
+  @override
+  String get familyChecked => 'जाँचा हुआ अस्पताल';
+
+  @override
+  String get familyNotChecked => 'अस्पताल जाँचा नहीं गया';
+
+  @override
+  String familyPurpose(String purpose) {
+    String _temp0 = intl.Intl.selectLogic(purpose, {'emergencyCare': 'आपातकालीन इलाज', 'other': '$purpose'});
+    return '$_temp0';
+  }
+
+  @override
+  String familyOpened(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n बार खोला गया',
+      one: 'एक बार खोला गया',
+      zero: 'अभी नहीं खोला गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get familyApproved => 'आपने क्या मंज़ूर किया';
+
+  @override
+  String get familyPatient => 'मरीज़';
+
+  @override
+  String get familyApprovedBy => 'किसने मंज़ूर किया';
+
+  @override
+  String get familyYouNominee => 'आपने, नॉमिनी के तौर पर';
+
+  @override
+  String get familyGoesTo => 'किसे मिलता है';
+
+  @override
+  String get familyAskedBy => 'किसने माँगा';
+
+  @override
+  String get familyFor => 'किसलिए';
+
+  @override
+  String familyFact(String fact) {
+    String _temp0 = intl.Intl.selectLogic(fact, {
+      'bloodGroup': 'ब्लड ग्रुप',
+      'allergies': 'एलर्जी',
+      'currentMedicines': 'अभी की दवाएँ',
+      'activeConditions': 'बीमारियाँ',
+      'emergencySummary': 'आपातकालीन सारांश',
+      'other': '$fact',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get familyRecordsFrom => 'रिकॉर्ड कब के';
+
+  @override
+  String familyDates(String from, String to) {
+    return '$from से $to';
+  }
+
+  @override
+  String get familyOpenedName => 'कितनी बार खोला';
+
+  @override
+  String familyOpenedTimes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n बार', one: 'एक बार', zero: 'अभी नहीं');
+    return '$_temp0, अस्पताल की गिनती';
+  }
+
+  @override
   String get helpTitle => 'मदद';
 
   @override
@@ -2988,6 +3269,354 @@ class AppWordsHi extends AppWords {
 
   @override
   String get profileLanguageHere => 'सिर्फ़ इस फ़ोन पर बदली';
+
+  @override
+  String get profileTitle => 'आप';
+
+  @override
+  String profileSayEdit(String name, String end) {
+    return '$name, नंबर के आखिरी अंक $end। अपनी जानकारी बदलें';
+  }
+
+  @override
+  String get profileMedicalId => 'मेडिकल ID';
+
+  @override
+  String get profileIncomplete => 'अधूरी';
+
+  @override
+  String get profileAbha => 'ABHA';
+
+  @override
+  String get profileNotLinked => 'नहीं जुड़ा';
+
+  @override
+  String profileSayAbha(String end) {
+    return 'ABHA, नंबर के आखिरी अंक $end';
+  }
+
+  @override
+  String get profileContacts => 'संपर्क';
+
+  @override
+  String profileContactsOf(int n) {
+    return 'संपर्क, $n';
+  }
+
+  @override
+  String profileSayContacts(int n) {
+    return 'आपातकालीन संपर्क, $n सहेजे हुए';
+  }
+
+  @override
+  String get profileNoneYet => 'अभी नहीं';
+
+  @override
+  String get profileInsurance => 'बीमा';
+
+  @override
+  String profileSayInsurance(String insurer) {
+    return 'बीमा, $insurer';
+  }
+
+  @override
+  String get profileMainDoctor => 'मुख्य डॉक्टर';
+
+  @override
+  String profileSayMainDoctor(String name) {
+    return 'मुख्य डॉक्टर, $name';
+  }
+
+  @override
+  String get profileNotChosen => 'नहीं चुना';
+
+  @override
+  String get profileFamily => 'परिवार';
+
+  @override
+  String get profileSayFamily => 'परिवार और साझा रिकॉर्ड';
+
+  @override
+  String get profileSettings => 'सेटिंग';
+
+  @override
+  String get profilePrivacy => 'निजता';
+
+  @override
+  String get profileNotifications => 'सूचनाएँ';
+
+  @override
+  String get profileReminders => 'रिमाइंडर';
+
+  @override
+  String get profileDevices => 'डिवाइस';
+
+  @override
+  String get profileSayDevices => 'डिवाइस, माप कहाँ से आती है';
+
+  @override
+  String get profileThisPhone => 'यह फ़ोन';
+
+  @override
+  String get profileSayThisPhone => 'यह फ़ोन, इस पर क्या चलता है';
+
+  @override
+  String get profileDarkTheme => 'गहरा रंग';
+
+  @override
+  String get profileLanguageName => 'हिन्दी';
+
+  @override
+  String get profileHelp => 'मदद';
+
+  @override
+  String get profileLaws => 'कानून';
+
+  @override
+  String get profileSayLaws => 'कानून और नियम जिनका हम ध्यान रखते हैं';
+
+  @override
+  String get profileSignOut => 'साइन आउट';
+
+  @override
+  String get profileSignOutAsk => 'साइन आउट करें?';
+
+  @override
+  String get profileSignOutSub => 'जो सिर्फ़ इस फ़ोन पर है, वह मिट जाएगा:';
+
+  @override
+  String get profileSignOutReadings => 'माप';
+
+  @override
+  String get profileSignOutDoses => 'ली हुई खुराकें';
+
+  @override
+  String get profileStay => 'साइन इन रहें';
+
+  @override
+  String get profileSignedOut => 'आप साइन आउट हो गए';
+
+  @override
+  String get profileDetails => 'आपकी जानकारी';
+
+  @override
+  String get profileName => 'पूरा नाम';
+
+  @override
+  String get profilePhone => 'फ़ोन नंबर';
+
+  @override
+  String get profileEmail => 'ईमेल';
+
+  @override
+  String get profileBirthDate => 'जन्म तारीख';
+
+  @override
+  String get profileSex => 'लिंग';
+
+  @override
+  String profileSexIs(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'male': 'पुरुष', 'female': 'महिला', 'other': 'अन्य'});
+    return '$_temp0';
+  }
+
+  @override
+  String get profileNotGiven => 'नहीं दिया';
+
+  @override
+  String get profileAddress => 'पता';
+
+  @override
+  String get profileUnchecked => 'जाँचा नहीं गया, इससे अभी साइन इन नहीं होगा';
+
+  @override
+  String profileFault(String field) {
+    String _temp0 = intl.Intl.selectLogic(field, {
+      'name': 'अपना नाम लिखें',
+      'phone': 'पूरा फ़ोन नंबर लिखें',
+      'email': 'पूरा ईमेल पता लिखें',
+      'birthDate': 'यह दिन अभी आया नहीं है',
+      'other': 'इसे जाँचें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileSave => 'सहेजें';
+
+  @override
+  String get profileSaved => 'आपकी जानकारी सहेजी गई';
+
+  @override
+  String get profileSavedPhone => 'सहेजा गया। नया नंबर जाँचा नहीं गया है।';
+
+  @override
+  String get profileSavedEmail => 'सहेजा गया। नया ईमेल जाँचा नहीं गया है।';
+
+  @override
+  String get profileSavedBoth => 'सहेजा गया। नया नंबर और ईमेल जाँचे नहीं गए हैं।';
+
+  @override
+  String get profileLeaveAsk => 'बिना सहेजे जाएँ?';
+
+  @override
+  String get profileLeave => 'जाएँ';
+
+  @override
+  String get profileKeepEditing => 'बदलते रहें';
+
+  @override
+  String get profileCare => 'आपकी देखभाल';
+
+  @override
+  String get profileSos => 'SOS';
+
+  @override
+  String get profileAlwaysOn => 'हमेशा चालू';
+
+  @override
+  String get profileTestResults => 'जाँच के नतीजे';
+
+  @override
+  String get profileMedicines => 'दवाएँ';
+
+  @override
+  String get profileSayDoses => 'दवाएँ, खुराक के रिमाइंडर';
+
+  @override
+  String get profileVisits => 'मुलाकातें';
+
+  @override
+  String get profileSharedRecords => 'साझा रिकॉर्ड';
+
+  @override
+  String get profileNews => 'खबरें';
+
+  @override
+  String get profileHealthTips => 'सेहत के सुझाव';
+
+  @override
+  String get profileProductNews => 'ऐप की खबरें';
+
+  @override
+  String get profileNoneSet => 'कोई नहीं';
+
+  @override
+  String get profileNoDoseRings => 'किसी खुराक पर नहीं बजेगा';
+
+  @override
+  String profileSilenceAsk(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'खुराक के $n रिमाइंडर बंद करें?',
+      one: 'खुराक का रिमाइंडर बंद करें?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileSilenceSub => 'यह फ़ोन किसी भी खुराक पर नहीं बजेगा।';
+
+  @override
+  String get profileSilence => 'बंद करें';
+
+  @override
+  String get profileKeepRinging => 'चालू रखें';
+
+  @override
+  String get profileCantNotify => 'यह फ़ोन हमारी सूचनाएँ रोकता है';
+
+  @override
+  String get profileOnlyHere => 'सिर्फ़ इस फ़ोन पर';
+
+  @override
+  String get profileOnlyHereWhy => 'फ़ोन खोया तो आपकी माप भी चली जाएगी।';
+
+  @override
+  String profileSkill(String skill) {
+    String _temp0 = intl.Intl.selectLogic(skill, {
+      'trends': 'रुझान और चेतावनी',
+      'readReports': 'लैब रिपोर्ट पढ़ना',
+      'speech': 'हिन्दी और अंग्रेज़ी बोली',
+      'plainWords': 'आसान शब्द',
+      'other': '$skill',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get profileOn => 'चालू';
+
+  @override
+  String get profileOff => 'बंद';
+
+  @override
+  String get profileGet => 'लें';
+
+  @override
+  String profileSayGet(String what) {
+    return '$what लें';
+  }
+
+  @override
+  String get profileGetting => 'आ रहा है';
+
+  @override
+  String get profileWifiOnly => 'सिर्फ़ Wi-Fi पर डाउनलोड होता है';
+
+  @override
+  String profileRemoveAsk(String what) {
+    return '$what हटाएँ?';
+  }
+
+  @override
+  String get profileRemoveSub => 'आप इसे कभी भी फिर ले सकते हैं।';
+
+  @override
+  String get profileRemove => 'हटाएँ';
+
+  @override
+  String get profileIfYes => 'सिर्फ़ आपकी हाँ पर';
+
+  @override
+  String get profileBackup => 'लॉक बैकअप';
+
+  @override
+  String get profileNoCopy => 'अभी कोई कॉपी नहीं बनी';
+
+  @override
+  String get profileBackupAsk => 'लॉक बैकअप रखें?';
+
+  @override
+  String get profileBackupSub => 'आप इसे कभी भी बंद कर सकते हैं।';
+
+  @override
+  String get profileBackupWhat => 'माप, खुराकें, रिमाइंडर';
+
+  @override
+  String get profileBackupLeaves => 'एक कॉपी फ़ोन से बाहर जाएगी';
+
+  @override
+  String get profileBackupNoShare => 'किसी से साझा नहीं';
+
+  @override
+  String get profileBackupDo => 'बैकअप चालू करें';
+
+  @override
+  String get profileNotNow => 'अभी नहीं';
+
+  @override
+  String get profileBackupOffAsk => 'बैकअप बंद करें?';
+
+  @override
+  String get profileBackupOffSub => 'आपकी माप सिर्फ़ इस फ़ोन पर रहेगी।';
+
+  @override
+  String get profileBackupOff => 'बंद करें';
+
+  @override
+  String get profileBackupIsOff => 'बैकअप बंद है';
 
   @override
   String get records => 'रिकॉर्ड';
