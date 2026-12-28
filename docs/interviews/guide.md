@@ -37,7 +37,7 @@ Short on time? Ask only the ones marked ★ (13 min).
 | 6 | How do patients reach you between visits? | WhatsApp or calls, own number or the clinic's, who replies, what gets sent | 3 |
 | 7 | Which languages can your patients read on their phone? | Hindi, English, Hindi in English letters, voice notes, any other language | 2 |
 | 8 ★ | Read out the four jobs below. If a tool did only one of these well, which one? Which one matters least? | The first pick, before any explaining | 2 |
-| 9 | Read out the idea below. What would worry you about this? | Time to read replies, a missed urgent reply, who is responsible, who reads first | 3 |
+| 9 | Read out the idea below. What would worry you about this? Then: could your helper show a QR code to each patient? Do most of your patients own a smartphone? | Time to read replies, a missed urgent reply, who is responsible, who reads first. A clear yes or no to both QR questions | 3 |
 | 10 ★ | What would you expect this to cost a month? Then say our price, below. | Their number first, then the reaction, then the price that is an easy yes | 3 |
 | 11 | Two small requests, below. | A real yes with a start date, or a polite maybe | 1 |
 
@@ -50,7 +50,7 @@ Short on time? Ask only the ones marked ★ (13 min).
 
 **The idea (question 9).** Read it as it is, then stop.
 
-> A few days after a visit, the clinic's app or web page asks the patient how they are. The patient opens it once with a QR code at your desk. Software sorts the replies so that worrying ones reach you first. You decide what to do. Patients who are due back get a reminder to book.
+> A few days after a visit, the clinic's app or web page asks the patient how they are. For that, the patient scans a QR code at your desk. Without the app, the patient adds the check-in and the next visit to the phone's calendar, or your helper calls. Software sorts the replies so that worrying ones reach you first. You decide what to do. Patients who are due back get a reminder in the app.
 
 **The price (question 10).** Write down their number first.
 

@@ -485,7 +485,7 @@ LIMIT  8;                                      -- joined with the exact-word res
 <tr><th>Shows another patient or clinic</th><td>Permission before search, database rules, one patient per question</td><td>500 tries across clinics, 0 leaks <span class="lb" data-k="assumed">assumed</span></td></tr>
 <tr><th>Report filed to the wrong person</th><td>Name, age and date match. A mismatch cannot be saved</td><td>Swapped pairs in the test set</td></tr>
 <tr><th>Old protocol quoted</th><td>Version and review date on every citation. Expired ones are not searched</td><td>Expire one, ask again, expect a refusal</td></tr>
-<tr><th>Staff stop reading what they confirm</th><td>One field per tap, no "accept all". Known errors are planted in 1 of 50 test reviews</td><td>Catch rate per site, shown to the owner</td></tr>
+<tr><th>Staff stop reading what they confirm</th><td>Unclear fields: one per tap. Clear ones: one tap, only with the scan open beside them. Never one tap for a whole report with unclear fields. Known errors are planted in 1 of 50 test reviews</td><td>Catch rate per site, shown to the owner</td></tr>
 <tr><th>Vendor goes down</th><td>Each task has a manual path. AI is never in the way of care</td><td>Monthly drill: switch off, run a clinic hour</td></tr>
 </tbody></table></div>
 <h3>Test set and gates</h3>

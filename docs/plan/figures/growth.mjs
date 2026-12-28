@@ -268,7 +268,7 @@ const pushOf = () => Math.max(...DUE.map((d) => pushAt(AT + (drum - d) * STEP)))
 function words() {
   const i = who(), d = DUE[i];
   if (day !== d) return "day " + day + " · next due on day " + d;
-  if (rang) return "day " + day + " · due · consent on · sent";
+  if (rang && rangOn === day) return "day " + day + " · due · consent on · sent";
   return yes[i] ? "day " + day + " · due · consent on" : "day " + day + " · due · no consent · held";
 }
 function draw() {
@@ -301,12 +301,12 @@ function tick(now) {
   const want = yes[who()] ? 1 : 0;
   keyIn = still.matches || Math.abs(want - keyIn) < 0.002 ? want : keyIn + (want - keyIn) * (1 - Math.exp(-dt / 0.13));
   // only a hammer that has already struck holds the gate open: until then a pulled key still stops the message
-  if (still.matches ? day !== rangOn : ham.at < HOLD) rang = false;
+  if (still.matches ? day !== rangOn : ham.at <= HOLD) rang = false;
   const inside = rang && ham.at > HOLD + 0.012, free = Math.min(GATE_SHIFT, (1 - keyIn) * KEY_OUT);
   slide = inside ? Math.min(free, 1.6) : free;
   const p = pushOf();
   push = still.matches || Math.abs(p - push) < 0.0008 ? p : push + (p - push) * (1 - Math.exp(-dt / (p > push ? 0.03 : 0.075)));
-  const stop = slide < 2 ? STRIKE : HOLD;
+  const stop = slide < 2 && !(inside && due && day !== rangOn) ? STRIKE : HOLD;   // an open gate is for its own patient only
   if (still.matches) { ham.at = Math.min(push, stop); ham.rate = 0; if (ham.at === STRIKE) { rang = true; rangOn = day; } }
   else for (let i = 0; i < 6; i++) {
     const h = dt / 6; ham.rate += ((push - ham.at) * 420 - ham.rate * 22) * h; ham.at += ham.rate * h;

@@ -320,7 +320,7 @@ flowchart TD
   G -- yes --> P["Web page: prescription,<br/>get the app, or add<br/>day 3 to the calendar"]
   G -- no --> L[Helper's call list]
   Q & P & L --> R{Answer?}
-  R -- no --> N[One nudge after 24 h] --> NR["Shown as no reply,<br/>never as fine"]
+  R -- no --> N["After 24 h: one app nudge,<br/>or the call list without the app"] --> NR["Shown as no reply,<br/>never as fine"]
   R -- yes --> T[Translate] --> F{Red-flag word<br/>or worse?}
   F -- yes --> U[Top of the list, alert to the doctor<br/>patient sees the 112 line]
   F -- no --> V[Routine, checked in one go]
@@ -365,13 +365,13 @@ flowchart TD
 
 | ID | Requirement | Phase | Accepted when |
 |---|---|---|---|
-| FR-37 | **QR code after signing**, on the screen and on the printed prescription. Works once, for 24 hours, and asks the year of birth, 3 tries 🟡 ⚖. Sign-in keeps the page | 1 | Prescription open in 30 seconds, nothing installed |
-| FR-38 | **Call list** for the helper: patients with no app and no scan, due today | 1 | Every such patient is on it, with a tap to call |
+| FR-37 | **QR code after signing**, on the screen and on the printed prescription. Works once, for 24 hours, and asks the year of birth, 3 tries 🟡 ⚖. Sign-in keeps the page. The day 3 calendar entry opens only the check-in question, asks the year of birth and shows no record | 1 | Prescription open in 30 seconds, nothing installed |
+| FR-38 | **Call list** for the helper: patients with no app and no scan, due today, and web-only patients who did not answer within 24 hours 🟡 | 1 | Every such patient is on it, with a tap to call |
 | FR-30 | Next visit set at signing. A nudge 2 days before | 1 | Booked in 2 taps |
 | FR-31 | Medicine reminders from the prescription: the app rings, or the phone's calendar without the app | 1 | In the app, one tap removes them all |
 | FR-32 | Day 3 check-in. The doctor can change the day or switch it off | 1 | No message on a day that is switched off |
 | FR-33 | A red-flag answer reaches the doctor's phone in 1 minute, day and night | 1 | Not opened: it rings again at 2 minutes, the clinic's second contact at 5 🟡 ⚕, until someone taps "seen". No internet on the doctor's phone shows a red bar |
-| FR-34 | No answer: one nudge, then "no reply" | 1 | Never more than two messages |
+| FR-34 | No answer: one app nudge, or the call list without the app, then "no reply" | 1 | Never more than two notices |
 | FR-35 | Refill requests go to the doctor, never by themselves | 2 | No refill without a doctor's tap |
 | FR-36 | Test reminders and results by photo | 2 | The photo reaches the doctor's inbox with the right visit |
 

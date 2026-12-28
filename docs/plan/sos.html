@@ -212,11 +212,11 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 </ol>
 <h3>Retry ladder when nobody answers</h3>
 <div class="tbl"><table><thead><tr><th>Time after send</th><th>What goes out</th><th>What the patient sees</th></tr></thead><tbody>
-<tr><th>0 s</th><td>Push to every contact with the app. The phone's SMS app opens for the rest, one tap to send</td><td>"Sent to 3 people. No one has answered yet." 112 button on top</td></tr>
-<tr><th>30 s</th><td>The primary contact's app rings like a call: "Tap if you have seen this"</td><td>"Calling Aanya"</td></tr>
-<tr><th>75 s</th><td>Contact 2 rings, then contact 3</td><td>Each name with its own state</td></tr>
-<tr><th>2 min</th><td>All ring again. The same link shows the newest place</td><td>"Still no answer. Call 112 now." Full-width red</td></tr>
-<tr><th>Every 5 min</th><td>Call round again, until 30 minutes</td><td>Same line, with a running clock</td></tr>
+<tr><th>0 s</th><td>Push to every contact with the app. The phone's SMS app opens for the rest, one tap to send</td><td>"Alert sent to 2 people. Text to Raj: tap Send." No one has answered yet. 112 button on top</td></tr>
+<tr><th>30 s</th><td>The primary contact's app rings like a call: "Tap if you have seen this". No app: EMD cannot ring them, so the patient gets a Call button</td><td>"Ringing Aanya's app", or "Call Aanya" as a button</td></tr>
+<tr><th>75 s</th><td>Contact 2, then contact 3, in the same way</td><td>Each name with its own state</td></tr>
+<tr><th>2 min</th><td>Every app rings again. The same link shows the newest place</td><td>"Still no answer. Call 112 now." Full-width red</td></tr>
+<tr><th>Every 5 min</th><td>Same round again, until 30 minutes</td><td>Same line, with a running clock</td></tr>
 <tr><th>First answer</th><td>Ladder stops. Others are told who answered</td><td>"Aanya has seen this at 6:43 PM"</td></tr>
 </tbody></table></div>
 <p class="sub">Times are <span class="lb" data-k="assumed">assumed</span> and kept as settings. The shared urgent ladder in <a href="core.html">Core</a> steps from one channel to the next. SOS does not: push and the ready text start together. Night quiet hours never apply.</p>
@@ -294,9 +294,9 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <div class="u-ph">
 <div class="u-ln"><span class="u-av" data-t="red"><i class="bi bi-hourglass-split"></i></span><div><b>Sent, no answer yet</b><br><small>Aarav's phone, Phase 4</small></div><span class="u-sp"></span><span class="u-num" data-s>0:48</span></div>
 <span class="u-btn" data-p style="padding:13px;font-size:15px"><i class="bi bi-telephone-fill"></i>Call 112 now</span>
-<div class="u-card"><p class="u-h">Contacts <span>sent to 2 of 3</span></p>
+<div class="u-card"><p class="u-h">Contacts <span>sent to 1 of 3</span></p>
 <div class="u-row"><span class="u-av" data-t="amber">AP</span><div><b>Aanya</b><small>Ringing on the app</small></div><span class="u-tag" data-t="amber">calling</span></div>
-<div class="u-row"><span class="u-av" data-t="blue">RP</span><div><b>Raj</b><small>Text opened on this phone</small></div><span class="u-tag">in 0:27</span></div>
+<div class="u-row"><span class="u-av" data-t="blue">RP</span><div><b>Raj</b><small>Text ready, not sent yet</small></div><span class="u-tag" data-t="amber">Tap Send</span></div>
 <div class="u-row"><span class="u-av" data-t="red">AR</span><div><b>Dr. Amita</b><small>Wrong number</small></div><span class="u-tag" data-t="red">failed</span></div></div>
 <div class="u-card"><div class="u-row"><i class="bi bi-geo-alt-fill" style="color:var(--green)"></i><div><b>Location on</b><small>within 18 m, 12 s ago</small></div></div><div class="u-row"><i class="bi bi-qr-code"></i><div><b>SOS code 482 160</b><small>opens your critical view</small></div></div></div>
 <div class="u-ban"><i class="bi bi-info-circle-fill"></i><span>Sent is not the same as help</span></div>
@@ -461,7 +461,7 @@ stage.addEventListener("focus", () => { touring = false; }); // a focused figure
 <tr><th>112 guidelines, January 2026 (ERSS 2.0, the emergency response system)</th><td>No published way for a private app to raise a case</td><td>The button dials 112. We ask the Home Ministry and C-DAC (the government's computing centre) in writing</td><td><a class="lb" data-k="verified" href="sources.html#erss2-no-private-app-route">verified</a></td></tr>
 <tr><th>Supreme Court order, May 2026</th><td>States were told to merge 108 and 102 into 112 within three months. We do not know which finished</td><td>112 first everywhere. From Phase 4 the screen can also show 108, state by state, from a list we can edit</td><td><a class="lb" data-k="verified" href="sources.html#sc-112-merge">verified</a></td></tr>
 <tr><th>National Ambulance Services guidelines, June 2026</th><td>Up to 20 minutes is the standard response time. All ambulances should be reachable through 112</td><td>No promised minutes. Partner time shown with its source</td><td><a class="lb" data-k="verified" href="sources.html#ambulance-20-minute-standard">verified</a></td></tr>
-<tr><th>Lock-screen text</th><td>Anyone near a contact's phone can read it</td><td>Name, time and link only. Place and medical ID stay on our page</td><td><a class="lb" data-k="verified" href="sources.html#wa-health-data-policy">verified</a></td></tr>
+<tr><th>Lock-screen text</th><td>Anyone near a contact's phone can read it</td><td>Name, time and link only. Place and medical ID stay on our page</td><td><span class="lb" data-k="assumed">our rule</span></td></tr>
 <tr><th>Medical device software guidance (CDSCO, the drug and device regulator)</th><td>Software that drives care in a critical condition is class C, on a risk scale from A to D</td><td>No severity score, no triage, no advice. Counts and clocks only</td><td><a class="lb" data-k="verified" href="sources.html#cdsco-cds-risk-class">verified</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Breach rule</th><td>Tell each person and the Data Protection Board without delay, full details to the Board in 72 hours</td><td>SOS places are part of the affected list that <a href="core.html">Core</a> builds</td><td><a class="lb" data-k="verified" href="sources.html#breach-72h">verified</a></td></tr>
 <tr><th>Good Samaritan law, duty of care, ambulance partner liability</th><td>Not opened or checked for this draft</td><td>No legal claim in the app until advice is written. Insurance before Phase 4</td><td><span class="lb" data-k="lawyer">lawyer</span></td></tr>

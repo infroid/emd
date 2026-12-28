@@ -126,7 +126,7 @@ const pushOf = () => Math.max(...DUE.map((d) => pushAt(AT + (drum - d) * STEP)))
 function words() {
   const i = who(), d = DUE[i];
   if (day !== d) return "day " + day + " · next due on day " + d;
-  if (rang) return "day " + day + " · due · consent on · sent";
+  if (rang && rangOn === day) return "day " + day + " · due · consent on · sent";
   return yes[i] ? "day " + day + " · due · consent on" : "day " + day + " · due · no consent · held";
 }
 function draw() {
@@ -159,12 +159,12 @@ function tick(now) {
   const want = yes[who()] ? 1 : 0;
   keyIn = still.matches || Math.abs(want - keyIn) < 0.002 ? want : keyIn + (want - keyIn) * (1 - Math.exp(-dt / 0.13));
   // only a hammer that has already struck holds the gate open: until then a pulled key still stops the message
-  if (still.matches ? day !== rangOn : ham.at < HOLD) rang = false;
+  if (still.matches ? day !== rangOn : ham.at <= HOLD) rang = false;
   const inside = rang && ham.at > HOLD + 0.012, free = Math.min(GATE_SHIFT, (1 - keyIn) * KEY_OUT);
   slide = inside ? Math.min(free, 1.6) : free;
   const p = pushOf();
   push = still.matches || Math.abs(p - push) < 0.0008 ? p : push + (p - push) * (1 - Math.exp(-dt / (p > push ? 0.03 : 0.075)));
-  const stop = slide < 2 ? STRIKE : HOLD;
+  const stop = slide < 2 && !(inside && due && day !== rangOn) ? STRIKE : HOLD;   // an open gate is for its own patient only
   if (still.matches) { ham.at = Math.min(push, stop); ham.rate = 0; if (ham.at === STRIKE) { rang = true; rangOn = day; } }
   else for (let i = 0; i < 6; i++) {
     const h = dt / 6; ham.rate += ((push - ham.at) * 420 - ham.rate * 22) * h; ham.at += ham.rate * h;
@@ -460,7 +460,7 @@ function maySend(person, branch, kind, template, now, visit?): Decision {
 <tr><th>The doctor carries the penalty</th><td>Warning first, then a money penalty, then up to 12 months of suspension. Repeats: 1 to 3 years off the register. Using a platform does not by itself excuse the doctor</td><td>Named approval on each campaign, kept 3 years</td><td><a class="lb" data-k="verified" href="sources.html#nmc-ad-penalties">verified</a></td></tr>
 <tr><th>Council registration number on messages</th><td>Every message that names a doctor</td><td>The template cannot be saved without it</td><td><a class="lb" data-k="verified" href="sources.html#tpg-regno-display">verified</a></td></tr>
 <tr><th>Notices: permission first, no health details, a person to talk to</th><td>A recall may not say why. "Call me" must reach a human</td><td>Neutral text, details after sign-in, call task with a time limit</td><td><span class="lb" data-k="assumed">our rule</span></td></tr>
-<tr><th>Medicines are not promoted</th><td>A draft rule would need approval for such adverts by shops</td><td>Medicine names are blocked in every growth template</td><td><a class="lb" data-k="verified" href="sources.html#wa-medicine-sale-ban">verified</a> <a class="lb" data-k="verified" href="sources.html#drug-ads-retailers-draft">verified</a></td></tr>
+<tr><th>Medicines are not promoted</th><td>A draft rule would need approval for such adverts by shops</td><td>Medicine names are blocked in every growth template</td><td> <a class="lb" data-k="verified" href="sources.html#drug-ads-retailers-draft">verified</a></td></tr>
 <tr><th>Abortion care stays confidential</th><td>A recall seen by family can reveal it</td><td><code>sensitive</code> visits never reach the desk's lists or any message</td><td><a class="lb" data-k="assumed" href="sources.html#mtp-confidential">assumed</a> <span class="lb" data-k="lawyer">lawyer</span></td></tr>
 <tr><th>Bulk SMS and marketing calls</th><td>We send none, so no sender registration and no message bill</td><td>Offers go in the app only</td><td><span class="lb" data-k="assumed">our rule</span></td></tr>
 </tbody></table></div>
