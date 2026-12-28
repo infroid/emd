@@ -330,6 +330,8 @@ class _Moments extends StatelessWidget {
       EmdSteps(at: 2, of: 4, label: 'Step 2 of 4'),
       EmdMoment('On its way', obj: Obj.scooter, words: 'Maple Pharmacy brings it between 5 and 6 PM.'),
       Gap(),
+      EmdWait('Waiting for the answer', center: true),
+      Gap(),
       EmdSlab.pad(
         children: [
           EmdTimeline([

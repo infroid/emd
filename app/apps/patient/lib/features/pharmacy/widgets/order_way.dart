@@ -97,7 +97,7 @@ class OrderSteps extends StatelessWidget {
           sub: s.at != null
               ? say.dayTime(s.at!)
               : s.expectedAt != null
-              ? w.pharmacyAbout(say.dayTime(s.expectedAt!))
+              ? w.pharmacyAbout(context.timeOf(s.expectedAt!))
               : null,
         ),
     ]);

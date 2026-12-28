@@ -869,6 +869,12 @@ abstract class AppWords {
   /// **'{km} km'**
   String pharmacyKm(String km);
 
+  /// No description provided for @pharmacyUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit, select, min{min} h{h} km{km} other{{unit}}}'**
+  String pharmacyUnit(String unit);
+
   /// No description provided for @pharmacyRefills.
   ///
   /// In en, this message translates to:
@@ -964,12 +970,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Medicines you take now show here.'**
   String get pharmacyNothingToOrderWhy;
-
-  /// No description provided for @pharmacyNotHere.
-  ///
-  /// In en, this message translates to:
-  /// **'{medicine} can\'\'t be ordered here'**
-  String pharmacyNotHere(String medicine);
 
   /// No description provided for @pharmacyPaper.
   ///
@@ -1286,7 +1286,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyInsuranceOff.
   ///
   /// In en, this message translates to:
-  /// **'{amount} off with insurance'**
+  /// **'less {amount} insurance'**
   String pharmacyInsuranceOff(String amount);
 
   /// No description provided for @pharmacyCollectCode.

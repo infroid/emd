@@ -65,7 +65,10 @@ class PayRows extends StatelessWidget {
     final prices = {for (final l in basket.offer.lines) l.productId: l.pricePaise}, w = context.words;
     context.sheet<void>(
       (sheet) => ItemsSheet(
-        [for (final l in basket.quote.lines) (l.product, prices[l.product.id] ?? l.product.mrpPaise)],
+        [
+          for (final l in basket.quote.lines)
+            if (prices[l.product.id] case final paise?) (l.product, paise),
+        ],
         title: w.pharmacyMedicines(basket.quote.lines.length),
         foot: [
           if (onEdit == null)

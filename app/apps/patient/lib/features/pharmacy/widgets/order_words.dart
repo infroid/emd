@@ -33,6 +33,9 @@ extension PharmacyWords on BuildContext {
       ? words.pharmacySoon(say.day(slot.to), shortSpan(slot.to.difference(say.now)))
       : words.pharmacyWindow(say.day(slot.to), say.time(slot.from!), say.time(slot.to));
 
+  /// "today, 6:00 PM" inside a sentence. A weekday keeps its capital.
+  String inside(String said, DateTime at) => at.indiaDay.since(say.now.indiaDay).abs() > 1 ? said : lowerFirst(said);
+
   /// "45 min", "1.5 h".
   String shortSpan(Duration time) {
     final (number, unit) = timeParts(time);
@@ -41,10 +44,15 @@ extension PharmacyWords on BuildContext {
 
   (String, String) timeParts(Duration time) {
     final minutes = time.inMinutes < 1 ? 1 : time.inMinutes;
-    return minutes < 60 ? ('$minutes', 'min') : (say.number(minutes / 60, decimals: 1), 'h');
+    return minutes < 60
+        ? ('$minutes', words.pharmacyUnit('min'))
+        : (say.number(minutes / 60, decimals: 1), words.pharmacyUnit('h'));
   }
 
   String orderState(Order o) => words.pharmacyState(o.status.name);
+
+  /// "1:40 PM" today, with the day on any other.
+  String timeOf(DateTime at) => at.indiaDay == say.now.indiaDay ? say.time(at) : inside(say.dayTime(at), at);
 
   /// The names of the medicines in it.
   String namesIn(Order o) => o.lines.map((l) => l.product.name).join(', ');
@@ -52,20 +60,21 @@ extension PharmacyWords on BuildContext {
   /// When it comes, came, or can be collected.
   String orderWhen(Order o) {
     final w = words, last = o.steps.last.at, at = o.expectedAt, slot = o.slot;
-    String around(DateTime at) => at.indiaDay == say.now.indiaDay ? say.time(at) : say.dayTime(at);
     return switch (o.status) {
       OrderStatus.delivered || OrderStatus.collected => last == null ? orderState(o) : say.dayTime(last),
       OrderStatus.cancelled || OrderStatus.awaitingPayment => orderState(o),
       OrderStatus.readyToCollect => w.pharmacyAtCounter,
-      OrderStatus.outForDelivery when at != null => w.pharmacyExpected(around(at)),
-      _ when slot?.from != null => w.pharmacyPlannedFor(slotOf(slot!)),
-      _ when at != null => o.pickup ? w.pharmacyReadyAround(around(at)) : w.pharmacyExpected(around(at)),
+      OrderStatus.outForDelivery when at != null => w.pharmacyExpected(timeOf(at)),
+      _ when slot?.from != null => w.pharmacyPlannedFor(inside(slotOf(slot!), slot.to)),
+      _ when at != null => o.pickup ? w.pharmacyReadyAround(timeOf(at)) : w.pharmacyExpected(timeOf(at)),
       _ => orderState(o),
     };
   }
 
   String placeOf(DeliveryAddress address) => words.pharmacyPlace(address.kind.name);
 }
+
+String lowerFirst(String words) => words[0].toLowerCase() + words.substring(1);
 
 /// "10:12" where there is no room for AM and PM.
 (String, String) splitTime(String time) {

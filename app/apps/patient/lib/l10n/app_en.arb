@@ -363,6 +363,14 @@
       }
     }
   },
+  "pharmacyUnit": "{unit, select, min{min} h{h} km{km} other{{unit}}}",
+  "@pharmacyUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "pharmacyRefills": "Your refills",
   "pharmacyStep": "Step {n} of 3",
   "@pharmacyStep": {
@@ -407,14 +415,6 @@
   "pharmacyPickFirst": "Pick a medicine first",
   "pharmacyNothingToOrder": "Nothing to refill",
   "pharmacyNothingToOrderWhy": "Medicines you take now show here.",
-  "pharmacyNotHere": "{medicine} can''t be ordered here",
-  "@pharmacyNotHere": {
-    "placeholders": {
-      "medicine": {
-        "type": "String"
-      }
-    }
-  },
   "pharmacyPaper": "Add the prescription",
   "pharmacyPaperFor": "For {names}",
   "@pharmacyPaperFor": {
@@ -536,7 +536,7 @@
     }
   },
   "pharmacyFreeDelivery": "Free delivery",
-  "pharmacyInsuranceOff": "{amount} off with insurance",
+  "pharmacyInsuranceOff": "less {amount} insurance",
   "@pharmacyInsuranceOff": {
     "placeholders": {
       "amount": {

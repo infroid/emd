@@ -469,6 +469,12 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String pharmacyUnit(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {'min': 'min', 'h': 'h', 'km': 'km', 'other': '$unit'});
+    return '$_temp0';
+  }
+
+  @override
   String get pharmacyRefills => 'Your refills';
 
   @override
@@ -523,11 +529,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get pharmacyNothingToOrderWhy => 'Medicines you take now show here.';
-
-  @override
-  String pharmacyNotHere(String medicine) {
-    return '$medicine can\'t be ordered here';
-  }
 
   @override
   String get pharmacyPaper => 'Add the prescription';
@@ -712,7 +713,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String pharmacyInsuranceOff(String amount) {
-    return '$amount off with insurance';
+    return 'less $amount insurance';
   }
 
   @override

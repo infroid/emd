@@ -42,25 +42,22 @@ class ShopRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final w = context.words, shop = offer.pharmacy, price = context.say.money(offer.bill(shops.handover).totalPaise);
     final marks = [
-      if (!offer.inStock) w.pharmacySoldOut,
       if (_brings && _slot.from != null) context.say.day(_slot.from!),
+      if (!offer.inStock) w.pharmacySoldOut,
       if (offer == shops.quickest) _brings ? w.pharmacyFastest : w.pharmacyNearest,
       if (offer == shops.cheapest) w.pharmacyLowest,
     ];
     return EmdRow(
       shop.name.replaceFirst(RegExp(r' Pharmacy$'), ''),
       lead: _dial(context),
-      sub: marks.isEmpty ? null : [marks.first, ...marks.skip(1).map(_inside)].join(', '),
+      sub: marks.isEmpty ? null : [marks.first, ...marks.skip(1).map(lowerFirst)].join(', '),
       subTone: offer.inStock ? Tone.muted : Tone.warn,
       value: price,
-      picked: picked,
+      picked: offer.inStock ? picked : null,
       say: [shop.name, _said(context), ...marks, price].join(', '),
       onPressed: offer.inStock ? onPressed : null,
     );
   }
-
-  /// "Tomorrow, lowest price".
-  static String _inside(String mark) => mark[0].toLowerCase() + mark.substring(1);
 
   String _said(BuildContext context) {
     final w = context.words, metres = offer.pharmacy.distanceMeters;
@@ -74,7 +71,13 @@ class ShopRow extends StatelessWidget {
     final metres = offer.pharmacy.distanceMeters;
     if (!_brings && metres != null) {
       final number = context.say.number(metres / 1000, decimals: 1);
-      return EmdMiniDial(flat: true, size: 64, number: number, unit: 'km', fill: RingShare(metres / 3000));
+      return EmdMiniDial(
+        flat: true,
+        size: 64,
+        number: number,
+        unit: context.words.pharmacyUnit('km'),
+        fill: RingShare(metres / 3000),
+      );
     }
     if (_brings && _slot.from == null) {
       final wait = _slot.to.difference(context.say.now), said = context.timeParts(wait), share = wait.inMinutes / 150;

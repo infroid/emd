@@ -44,6 +44,7 @@ class PayView extends ConsumerWidget {
       children: [
         if (note != null) ...[note, const Gap.slab()],
         PayAmount(basket),
+        if (now case NotPaid(:final order)) Words.small(w.payNumber(order.number), center: true),
         const Gap.slab(),
         rows,
         const Gap(),

@@ -114,7 +114,7 @@ class PayWait extends StatelessWidget {
           EmdNote(w.payNoAnswerWhy, title: w.payNoAnswer, tone: Tone.warn, alert: true),
           EmdButton.secondary(w.payCheckAgain, onPressed: onCheck),
         ] else ...[
-          EmdWait(w.payWaiting),
+          EmdWait(w.payWaiting, center: true),
           if (onOpen != null) EmdButton.quiet(w.payOpenAgain, onPressed: onOpen),
         ],
         if (number != null) Words.small(w.payNumber(number!), center: true),

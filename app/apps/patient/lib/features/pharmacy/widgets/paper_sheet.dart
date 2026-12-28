@@ -54,7 +54,7 @@ class _PaperSheetState extends ConsumerState<PaperSheet> {
       sub: w.pharmacyPaperFor(widget.names),
       children: [
         if (_busy)
-          EmdWait(w.pharmacyUploading)
+          EmdWait(w.pharmacyUploading, center: true)
         else
           EmdKeys.big([
             KeyItem(w.pharmacyTakePhoto, obj: Obj.camera, onPressed: _photo),

@@ -41,9 +41,8 @@ class OrderView extends ConsumerWidget {
                 w.pharmacyCode,
                 lead: const EmdAvatar('', pic: Obj.key),
                 sub: order.pickup ? w.pharmacyCodeCounter : w.pharmacyCodeDoor,
-                value: code,
-                say:
-                    '${w.pharmacyCode}, ${code.split('').join(' ')}, ${order.pickup ? w.pharmacyCodeCounter : w.pharmacyCodeDoor}',
+                // read digit by digit, as it is said at the door
+                end: Semantics(label: code.split('').join(' '), excludeSemantics: true, child: Words.title(code)),
               ),
             EmdRow(
               w.pharmacyMedicines(order.lines.length),

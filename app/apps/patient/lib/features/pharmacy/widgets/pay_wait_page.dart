@@ -37,7 +37,7 @@ class _Sending extends StatelessWidget {
           again ? w.payWaiting : w.pharmacyPlacing,
           obj: Obj.bag,
           words: order == null ? null : w.payStay(context.say.money(order.bill.totalPaise), order.offer.pharmacy.name),
-          children: [EmdWait(w.pharmacyOneMoment)],
+          children: [EmdWait(w.pharmacyOneMoment, center: true)],
         ),
       ],
     );

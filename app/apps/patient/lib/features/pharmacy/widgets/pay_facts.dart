@@ -11,6 +11,9 @@ class PayAmount extends StatelessWidget {
   const PayAmount(this.basket, {super.key});
   final Basket basket;
 
+  /// "Less ₹14 insurance" when nothing stands before it.
+  static String _start(String line) => line[0].toUpperCase() + line.substring(1);
+
   @override
   Widget build(BuildContext context) {
     final w = context.words, bill = basket.bill, money = context.say.money, off = bill.benefit?.amountPaise ?? 0;
@@ -21,7 +24,7 @@ class PayAmount extends StatelessWidget {
     return Column(
       children: [
         EmdBig(money(bill.totalPaise), over: w.pharmacyToShop(basket.offer.pharmacy.name), center: true),
-        if (parts.isNotEmpty) ...[const Gap(), Words.small(parts.join(', '), center: true)],
+        if (parts.isNotEmpty) ...[const Gap(), Words.small(_start(parts.join(', ')), center: true)],
       ],
     );
   }

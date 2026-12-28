@@ -27,7 +27,7 @@ class OrderDoneScreen extends ConsumerWidget {
       canPop: false,
       onPopInvokedWithResult: (left, _) => left ? null : leaveOrder(context),
       child: EmdPage(
-        head: const EmdHead(''),
+        head: const SizedBox.shrink(),
         foot: EmdFoot(
           children: [
             EmdButton(w.pharmacyTrack, onPressed: () => context.swap('orderTrack', {'id': id, 'fresh': 'true'})),
@@ -57,29 +57,24 @@ class _Placed extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdMoment(
-          w.pharmacyPlaced,
-          obj: Obj.bag,
-          words: _now(context),
-          children: [Words(_next(context), tone: Tone.muted, center: true)],
-        ),
+        EmdMoment(w.pharmacyPlaced, obj: Obj.bag, words: [?_now(context), _next(context)].join(' ')),
         const Gap.slab(),
         OrderPath(order),
         const Gap.slab(),
         EmdFacts([
           (context.say.money(order.bill.totalPaise), due ? w.pharmacyDueAtDoor : w.pharmacyPaid),
           ('$n', w.pharmacyCountMedicines(n)),
+          (order.number, w.pharmacyNumberIs),
         ]),
-        const Gap(),
-        Words.small(w.pharmacyOrderNumber(order.number), center: true),
       ],
     );
   }
 
-  String _now(BuildContext context) => switch (order.status) {
+  /// What the pharmacy does with it, while that is not the time itself.
+  String? _now(BuildContext context) => switch (order.status) {
     OrderStatus.checkingPrescription => context.words.pharmacyIsChecking(order.pharmacy.name),
     OrderStatus.packing => context.words.pharmacyIsPacking(order.pharmacy.name),
-    _ => context.orderWhen(order),
+    _ => null,
   };
 
   String _next(BuildContext context) {
