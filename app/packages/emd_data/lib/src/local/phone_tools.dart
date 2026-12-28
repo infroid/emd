@@ -53,6 +53,10 @@ abstract interface class PhoneTools {
   Future<void> handOver(String what);
   Future<void> openPhoneSettings();
 
+  /// Rings once in [after], with [words] on the lock screen. Anybody can read them there, so they never name a medicine, a reading or an
+  /// illness.
+  Future<void> ring(String words, {required Duration after});
+
   /// Face, fingerprint or code of the phone.
   Future<bool> unlock();
 }
@@ -111,6 +115,9 @@ class PretendPhone implements PhoneTools {
   Future<void> handOver(String what) async => _note('Preview: the phone would share $what');
   @override
   Future<void> openPhoneSettings() async => _note('Preview: the phone settings would open');
+  @override
+  Future<void> ring(String words, {required Duration after}) async =>
+      _note('Preview: in ${after.inSeconds} seconds the phone would ring and show “$words”');
   @override
   Future<bool> unlock() async => true;
 }

@@ -94,6 +94,123 @@ class AppWordsEn extends AppWords {
   String get sessionEnded => 'You are signed out. Sign in again.';
 
   @override
+  String get briefTitle => 'Morning brief';
+
+  @override
+  String get briefGoodMorning => 'Good morning';
+
+  @override
+  String get briefSlept => 'slept';
+
+  @override
+  String briefSaySlept(String time) {
+    return 'You slept $time. No goal set';
+  }
+
+  @override
+  String briefSaySleptOf(String time, String goal) {
+    return 'You slept $time, your goal is $goal';
+  }
+
+  @override
+  String briefMore(int n) {
+    return '$n more';
+  }
+
+  @override
+  String briefMedicines(int n) {
+    return '$n medicines';
+  }
+
+  @override
+  String get briefNotMarked => 'Not marked';
+
+  @override
+  String briefMessages(int n) {
+    return '$n new messages';
+  }
+
+  @override
+  String briefDaysLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days late', one: '1 day late');
+    return '$_temp0';
+  }
+
+  @override
+  String briefMonthsLate(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n months late', one: '1 month late');
+    return '$_temp0';
+  }
+
+  @override
+  String get briefStudy => '1 new study';
+
+  @override
+  String get briefNothing => 'Nothing due this morning';
+
+  @override
+  String get briefCut => 'Medicines and messages missing';
+
+  @override
+  String briefQuestions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n quick questions', one: '1 quick question');
+    return '$_temp0';
+  }
+
+  @override
+  String get briefChange => 'Change my answers';
+
+  @override
+  String get briefAskTitle => 'Quick questions';
+
+  @override
+  String briefQuestionOf(int n, int all) {
+    return 'Question $n of $all';
+  }
+
+  @override
+  String briefAsk(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'sleepSaid': 'How did you sleep?',
+      'energy': 'How is your energy?',
+      'mood': 'How is your mood?',
+      'stress': 'Do you feel stressed?',
+      'appetite': 'How is your appetite?',
+      'pain': 'Any pain?',
+      'dizzy': 'Any dizziness?',
+      'headache': 'Any headache?',
+      'other': 'How are you?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get briefNext => 'Next';
+
+  @override
+  String get briefSave => 'Save';
+
+  @override
+  String get briefSkip => 'Skip';
+
+  @override
+  String get briefSaved => 'Answers saved on this phone';
+
+  @override
+  String get briefNoneSaved => 'No answer saved';
+
+  @override
+  String get briefNoQuestions => 'No questions chosen';
+
+  @override
+  String get briefPlan => 'What to track';
+
+  @override
+  String briefToMeasure(int n) {
+    return '$n to measure';
+  }
+
+  @override
   String get doctorsTitle => 'Find a doctor';
 
   @override
@@ -868,7 +985,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String homeTakenOf(int taken, int all) {
-    return '$taken of $all taken';
+    return '$taken of $all doses taken';
   }
 
   @override
@@ -879,9 +996,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get homeAddMedicine => 'Add a medicine';
-
-  @override
-  String get homeMyHealth => 'My health';
 
   @override
   String get homeAllMedicines => 'All medicines';
@@ -917,40 +1031,8 @@ class AppWordsEn extends AppWords {
   String get homeEarlier => 'Earlier';
 
   @override
-  String homeNewsResult(String name) {
-    return '$name is in';
-  }
-
-  @override
-  String get homeNewsVisit => 'Visit confirmed';
-
-  @override
-  String homeNewsAsked(String who) {
-    return '$who asks for records';
-  }
-
-  @override
-  String homeNewsSeen(String who) {
-    return 'Seen by $who';
-  }
-
-  @override
-  String get homeNewsSynced => 'Records are up to date';
-
-  @override
-  String get homeNewsEmergency => 'Emergency access used';
-
-  @override
-  String homeNewsBody(String part) {
-    return '$part changed';
-  }
-
-  @override
-  String get homeNewsCopy => 'Your data copy is ready';
-
-  @override
-  String homeNewsLow(String medicine, String amount) {
-    return '$medicine, $amount left';
+  String homeNewsLow(String medicine) {
+    return '$medicine running low';
   }
 
   @override
@@ -965,7 +1047,7 @@ class AppWordsEn extends AppWords {
   String get homeNoActivity => 'Nothing happened yet';
 
   @override
-  String get homeWhoSaw => 'Who saw my records';
+  String get homeWhoSaw => 'Who saw your records';
 
   @override
   String homeEventAdded(String name) {
@@ -1079,6 +1161,27 @@ class AppWordsEn extends AppWords {
   @override
   String homeEventReadings(int n) {
     return '$n readings added';
+  }
+
+  @override
+  String get homeHealth => 'Your health';
+
+  @override
+  String homeDoseLateAt(String strength, String time) {
+    return '$strength, late, $time';
+  }
+
+  @override
+  String homeLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String get homeBrief => 'Morning brief';
+
+  @override
+  String homeEventVisitOn(String day) {
+    return 'Visit on $day confirmed';
   }
 
   @override
@@ -5728,4 +5831,36 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'steps', 'glasses': 'glasses', 'other': '$unit'});
     return '$_temp0';
   }
+
+  @override
+  String newsResult(String name) {
+    return '$name is in';
+  }
+
+  @override
+  String get newsVisit => 'Visit confirmed';
+
+  @override
+  String newsAsked(String who) {
+    return '$who asks for records';
+  }
+
+  @override
+  String newsSeen(String who) {
+    return 'Seen by $who';
+  }
+
+  @override
+  String get newsSynced => 'Records up to date';
+
+  @override
+  String get newsEmergency => 'Emergency access used';
+
+  @override
+  String newsBody(String part) {
+    return '$part changed';
+  }
+
+  @override
+  String get newsCopy => 'Your data copy is ready';
 }

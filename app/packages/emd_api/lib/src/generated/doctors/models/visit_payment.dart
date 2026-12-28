@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import '../../clinic/models/payment_state.dart';
 import 'payment_method.dart';
 
-abstract final class _Scalar937 {
+abstract final class _Scalar939 {
   static mapped1.Day read(Object? value) {
     if (!_matches33(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -52,7 +52,7 @@ class VisitPayment {
     chargedPaise: json["chargedPaise"] as int,
     payUrl: json.containsKey("payUrl") ? json["payUrl"] as String : null,
     expiresAt: json.containsKey("expiresAt") ? DateTime.parse(json["expiresAt"] as String).toUtc() : null,
-    refundDueOn: json.containsKey("refundDueOn") ? _Scalar937.read(json["refundDueOn"]) : null,
+    refundDueOn: json.containsKey("refundDueOn") ? _Scalar939.read(json["refundDueOn"]) : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -102,7 +102,7 @@ class VisitPayment {
     if (this.refundDueOn != null)
       "refundDueOn": switch (this.refundDueOn) {
         null => null,
-        final item => _Scalar937.write(item),
+        final item => _Scalar939.write(item),
       },
   };
 }

@@ -64,6 +64,16 @@ void main() {
     expect(h.read(measureProvider('glucose')).off, isFalse);
   });
 
+  test('an answer the person changed takes the place of the first one, and of no other', () {
+    final readings = h.read(readingsProvider.notifier), energy = measureOf('energy');
+    readings.add(energy, 2);
+    final first = h.read(measureProvider('energy')).last!, before = h.read(readingsProvider).length;
+    readings.add(energy, 0, insteadOf: first);
+    expect(h.read(readingsProvider), hasLength(before));
+    expect(h.read(readingsProvider), isNot(contains(first)));
+    expect(h.read(measureProvider('energy')).last!.value, 0);
+  });
+
   test('the topics that need a look are the ones with an alert or a value that is too old', () {
     final topics = {for (final t in h.read(topicsProvider)) t.topic: t.look};
     expect(topics[Topic.glucose], Look.off);

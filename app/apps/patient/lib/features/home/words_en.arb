@@ -65,7 +65,7 @@
       }
     }
   },
-  "homeTakenOf": "{taken} of {all} taken",
+  "homeTakenOf": "{taken} of {all} doses taken",
   "@homeTakenOf": {
     "placeholders": {
       "taken": {
@@ -79,7 +79,6 @@
   "homeNoAmount": "No dose recorded, ask your prescriber",
   "homeNoDoses": "Your medicines will show here",
   "homeAddMedicine": "Add a medicine",
-  "homeMyHealth": "My health",
   "homeAllMedicines": "All medicines",
   "homeDoseTaken": "Taken {time}",
   "@homeDoseTaken": {
@@ -110,49 +109,10 @@
   "homeNoNews": "Nothing new",
   "homeNew": "New",
   "homeEarlier": "Earlier",
-  "homeNewsResult": "{name} is in",
-  "@homeNewsResult": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "homeNewsVisit": "Visit confirmed",
-  "homeNewsAsked": "{who} asks for records",
-  "@homeNewsAsked": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "homeNewsSeen": "Seen by {who}",
-  "@homeNewsSeen": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "homeNewsSynced": "Records are up to date",
-  "homeNewsEmergency": "Emergency access used",
-  "homeNewsBody": "{part} changed",
-  "@homeNewsBody": {
-    "placeholders": {
-      "part": {
-        "type": "String"
-      }
-    }
-  },
-  "homeNewsCopy": "Your data copy is ready",
-  "homeNewsLow": "{medicine}, {amount} left",
+  "homeNewsLow": "{medicine} running low",
   "@homeNewsLow": {
     "placeholders": {
       "medicine": {
-        "type": "String"
-      },
-      "amount": {
         "type": "String"
       }
     }
@@ -167,7 +127,7 @@
   },
   "homeActivity": "Activity",
   "homeNoActivity": "Nothing happened yet",
-  "homeWhoSaw": "Who saw my records",
+  "homeWhoSaw": "Who saw your records",
   "homeEventAdded": "{name} added",
   "@homeEventAdded": {
     "placeholders": {
@@ -251,6 +211,35 @@
     "placeholders": {
       "n": {
         "type": "int"
+      }
+    }
+  },
+  "homeHealth": "Your health",
+  "homeDoseLateAt": "{strength}, late, {time}",
+  "@homeDoseLateAt": {
+    "placeholders": {
+      "strength": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLeft": "{amount} left",
+  "@homeLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBrief": "Morning brief",
+  "homeEventVisitOn": "Visit on {day} confirmed",
+  "@homeEventVisitOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
       }
     }
   }

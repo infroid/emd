@@ -9,7 +9,7 @@ import 'reply_flag.dart';
 import 'reply_symptom.dart';
 import 'translated_text.dart';
 
-abstract final class _Scalar642 {
+abstract final class _Scalar644 {
   static mapped1.Day read(Object? value) {
     if (!_matches25(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -71,7 +71,7 @@ class PatientReply {
     name: json["name"] as String,
     age: json.containsKey("age") ? json["age"] as int : null,
     phone: json.containsKey("phone") ? json["phone"] as String : null,
-    visitedOn: _Scalar642.read(json["visitedOn"]),
+    visitedOn: _Scalar644.read(json["visitedOn"]),
     repliedAt: DateTime.parse(json["repliedAt"] as String).toUtc(),
     flag: ReplyFlag.fromJson(json["flag"]),
     feeling: json.containsKey("feeling") ? CheckInFeeling.fromJson(json["feeling"]) : null,
@@ -162,7 +162,7 @@ class PatientReply {
     "name": this.name,
     if (this.age != null) "age": this.age,
     if (this.phone != null) "phone": this.phone,
-    "visitedOn": _Scalar642.write(this.visitedOn),
+    "visitedOn": _Scalar644.write(this.visitedOn),
     "repliedAt": this.repliedAt.toUtc().toIso8601String(),
     "flag": this.flag.toJson(),
     if (this.feeling != null) "feeling": this.feeling?.toJson(),

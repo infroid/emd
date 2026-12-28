@@ -15,13 +15,14 @@ class Readings extends Notifier<List<Reading>> {
   @override
   List<Reading> build() => usesSamples ? sampleReadings(ref.watch(clockProvider).now()) : const [];
 
-  /// Adds a value. For a total of the day it takes the place of today's.
-  void add(Measure measure, num value, {num? low, Source source = Source.person, DateTime? at}) {
+  /// Adds a value. For a total of the day it takes the place of today's. With [insteadOf] it takes the place of that one: an answer the
+  /// person changed.
+  void add(Measure measure, num value, {num? low, Source source = Source.person, DateTime? at, Reading? insteadOf}) {
     final now = at ?? ref.read(clockProvider).now();
     final again = measure.shape == Shape.dayTotal;
     state = [
       for (final r in state)
-        if (!(again && r.measure == measure.id && r.at.indiaDay == now.indiaDay)) r,
+        if (!identical(r, insteadOf) && !(again && r.measure == measure.id && r.at.indiaDay == now.indiaDay)) r,
       Reading(measure: measure.id, at: now, value: value, low: low, source: source),
     ];
   }

@@ -30,6 +30,7 @@ class EmdRow extends StatelessWidget {
     this.value,
     this.unit,
     this.valueTone = Tone.plain,
+    this.when,
     this.end,
     this.onPressed,
     this.acts = false,
@@ -60,6 +61,9 @@ class EmdRow extends StatelessWidget {
   /// The number on the right.
   final String? value, unit;
   final Tone valueTone;
+
+  /// A time or a day on the right, quiet, with the arrow after it.
+  final String? when;
 
   /// A switch, a stepper, a status, a small dial, a line or a leaf on the right.
   final Widget? end;
@@ -194,6 +198,14 @@ class EmdRow extends StatelessWidget {
               ),
               textAlign: TextAlign.right,
               style: EmdType.text.strong.digits.copyWith(letterSpacing: -.24, color: valueTone.of(c)),
+            ),
+          ),
+        if (when != null)
+          Flexible(
+            child: Text(
+              when!,
+              textAlign: TextAlign.right,
+              style: EmdType.small.digits.copyWith(color: c.muted),
             ),
           ),
         if (end != null) Flexible(child: end!),

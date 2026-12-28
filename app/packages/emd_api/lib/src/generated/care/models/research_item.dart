@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import 'evidence_strength.dart';
 import 'study_design.dart';
 
-abstract final class _Scalar384 {
+abstract final class _Scalar385 {
   static mapped1.Day read(Object? value) {
     if (!_matches17(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -22,7 +22,7 @@ abstract final class _Scalar384 {
   }
 }
 
-abstract final class _Scalar385 {
+abstract final class _Scalar386 {
   static mapped1.Day read(Object? value) {
     if (!_matches18(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -39,7 +39,7 @@ abstract final class _Scalar385 {
   }
 }
 
-abstract final class _Scalar386 {
+abstract final class _Scalar387 {
   static mapped1.Day read(Object? value) {
     if (!_matches19(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -86,6 +86,9 @@ class ResearchItem {
     required this.people,
     required this.whoWasStudied,
 
+    /// What the studies can not say yet, in a few words. The app always shows it
+    required this.notKnown,
+
     /// Only for research on a medicine
     this.soldInIndia,
     required this.publishedOn,
@@ -95,6 +98,9 @@ class ResearchItem {
 
     /// The day a clinician checked the summary and the strength
     required this.checkedOn,
+
+    /// The name of that clinician, with the title. Left out while nobody has checked it, as on a sample
+    this.checkedBy,
 
     /// The study itself. Opens in the browser
     required this.sourceUrl,
@@ -113,10 +119,12 @@ class ResearchItem {
     studiesFromIndia: json["studiesFromIndia"] as int,
     people: json["people"] as int,
     whoWasStudied: json["whoWasStudied"] as String,
+    notKnown: json["notKnown"] as String,
     soldInIndia: json.containsKey("soldInIndia") ? json["soldInIndia"] as bool : null,
-    publishedOn: _Scalar384.read(json["publishedOn"]),
-    addedOn: _Scalar385.read(json["addedOn"]),
-    checkedOn: _Scalar386.read(json["checkedOn"]),
+    publishedOn: _Scalar385.read(json["publishedOn"]),
+    addedOn: _Scalar386.read(json["addedOn"]),
+    checkedOn: _Scalar387.read(json["checkedOn"]),
+    checkedBy: json.containsKey("checkedBy") ? json["checkedBy"] as String : null,
     sourceUrl: json["sourceUrl"] as String,
     additionalProperties: {
       for (final entry in json.entries)
@@ -154,6 +162,9 @@ class ResearchItem {
 
   final String whoWasStudied;
 
+  /// What the studies can not say yet, in a few words. The app always shows it
+  final String notKnown;
+
   /// Only for research on a medicine
   final bool? soldInIndia;
 
@@ -164,6 +175,9 @@ class ResearchItem {
 
   /// The day a clinician checked the summary and the strength
   final mapped1.Day checkedOn;
+
+  /// The name of that clinician, with the title. Left out while nobody has checked it, as on a sample
+  final String? checkedBy;
 
   /// The study itself. Opens in the browser
   final String sourceUrl;
@@ -180,10 +194,12 @@ class ResearchItem {
     "studiesFromIndia",
     "people",
     "whoWasStudied",
+    "notKnown",
     "soldInIndia",
     "publishedOn",
     "addedOn",
     "checkedOn",
+    "checkedBy",
     "sourceUrl",
   };
 
@@ -203,10 +219,12 @@ class ResearchItem {
     "studiesFromIndia": this.studiesFromIndia,
     "people": this.people,
     "whoWasStudied": this.whoWasStudied,
+    "notKnown": this.notKnown,
     if (this.soldInIndia != null) "soldInIndia": this.soldInIndia,
-    "publishedOn": _Scalar384.write(this.publishedOn),
-    "addedOn": _Scalar385.write(this.addedOn),
-    "checkedOn": _Scalar386.write(this.checkedOn),
+    "publishedOn": _Scalar385.write(this.publishedOn),
+    "addedOn": _Scalar386.write(this.addedOn),
+    "checkedOn": _Scalar387.write(this.checkedOn),
+    if (this.checkedBy != null) "checkedBy": this.checkedBy,
     "sourceUrl": this.sourceUrl,
   };
 }

@@ -257,6 +257,168 @@ abstract class AppWords {
   /// **'You are signed out. Sign in again.'**
   String get sessionEnded;
 
+  /// No description provided for @briefTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning brief'**
+  String get briefTitle;
+
+  /// No description provided for @briefGoodMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get briefGoodMorning;
+
+  /// No description provided for @briefSlept.
+  ///
+  /// In en, this message translates to:
+  /// **'slept'**
+  String get briefSlept;
+
+  /// No description provided for @briefSaySlept.
+  ///
+  /// In en, this message translates to:
+  /// **'You slept {time}. No goal set'**
+  String briefSaySlept(String time);
+
+  /// No description provided for @briefSaySleptOf.
+  ///
+  /// In en, this message translates to:
+  /// **'You slept {time}, your goal is {goal}'**
+  String briefSaySleptOf(String time, String goal);
+
+  /// No description provided for @briefMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more'**
+  String briefMore(int n);
+
+  /// No description provided for @briefMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} medicines'**
+  String briefMedicines(int n);
+
+  /// No description provided for @briefNotMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get briefNotMarked;
+
+  /// No description provided for @briefMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} new messages'**
+  String briefMessages(int n);
+
+  /// No description provided for @briefDaysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day late} other{{n} days late}}'**
+  String briefDaysLate(int n);
+
+  /// No description provided for @briefMonthsLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 month late} other{{n} months late}}'**
+  String briefMonthsLate(int n);
+
+  /// No description provided for @briefStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'1 new study'**
+  String get briefStudy;
+
+  /// No description provided for @briefNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due this morning'**
+  String get briefNothing;
+
+  /// No description provided for @briefCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines and messages missing'**
+  String get briefCut;
+
+  /// No description provided for @briefQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 quick question} other{{n} quick questions}}'**
+  String briefQuestions(int n);
+
+  /// No description provided for @briefChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my answers'**
+  String get briefChange;
+
+  /// No description provided for @briefAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick questions'**
+  String get briefAskTitle;
+
+  /// No description provided for @briefQuestionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n} of {all}'**
+  String briefQuestionOf(int n, int all);
+
+  /// No description provided for @briefAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{id, select, sleepSaid{How did you sleep?} energy{How is your energy?} mood{How is your mood?} stress{Do you feel stressed?} appetite{How is your appetite?} pain{Any pain?} dizzy{Any dizziness?} headache{Any headache?} other{How are you?}}'**
+  String briefAsk(String id);
+
+  /// No description provided for @briefNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get briefNext;
+
+  /// No description provided for @briefSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get briefSave;
+
+  /// No description provided for @briefSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get briefSkip;
+
+  /// No description provided for @briefSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers saved on this phone'**
+  String get briefSaved;
+
+  /// No description provided for @briefNoneSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer saved'**
+  String get briefNoneSaved;
+
+  /// No description provided for @briefNoQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions chosen'**
+  String get briefNoQuestions;
+
+  /// No description provided for @briefPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'What to track'**
+  String get briefPlan;
+
+  /// No description provided for @briefToMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to measure'**
+  String briefToMeasure(int n);
+
   /// No description provided for @doctorsTitle.
   ///
   /// In en, this message translates to:
@@ -1412,7 +1574,7 @@ abstract class AppWords {
   /// No description provided for @homeTakenOf.
   ///
   /// In en, this message translates to:
-  /// **'{taken} of {all} taken'**
+  /// **'{taken} of {all} doses taken'**
   String homeTakenOf(int taken, int all);
 
   /// No description provided for @homeNoAmount.
@@ -1432,12 +1594,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Add a medicine'**
   String get homeAddMedicine;
-
-  /// No description provided for @homeMyHealth.
-  ///
-  /// In en, this message translates to:
-  /// **'My health'**
-  String get homeMyHealth;
 
   /// No description provided for @homeAllMedicines.
   ///
@@ -1493,59 +1649,11 @@ abstract class AppWords {
   /// **'Earlier'**
   String get homeEarlier;
 
-  /// No description provided for @homeNewsResult.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} is in'**
-  String homeNewsResult(String name);
-
-  /// No description provided for @homeNewsVisit.
-  ///
-  /// In en, this message translates to:
-  /// **'Visit confirmed'**
-  String get homeNewsVisit;
-
-  /// No description provided for @homeNewsAsked.
-  ///
-  /// In en, this message translates to:
-  /// **'{who} asks for records'**
-  String homeNewsAsked(String who);
-
-  /// No description provided for @homeNewsSeen.
-  ///
-  /// In en, this message translates to:
-  /// **'Seen by {who}'**
-  String homeNewsSeen(String who);
-
-  /// No description provided for @homeNewsSynced.
-  ///
-  /// In en, this message translates to:
-  /// **'Records are up to date'**
-  String get homeNewsSynced;
-
-  /// No description provided for @homeNewsEmergency.
-  ///
-  /// In en, this message translates to:
-  /// **'Emergency access used'**
-  String get homeNewsEmergency;
-
-  /// No description provided for @homeNewsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{part} changed'**
-  String homeNewsBody(String part);
-
-  /// No description provided for @homeNewsCopy.
-  ///
-  /// In en, this message translates to:
-  /// **'Your data copy is ready'**
-  String get homeNewsCopy;
-
   /// No description provided for @homeNewsLow.
   ///
   /// In en, this message translates to:
-  /// **'{medicine}, {amount} left'**
-  String homeNewsLow(String medicine, String amount);
+  /// **'{medicine} running low'**
+  String homeNewsLow(String medicine);
 
   /// No description provided for @homeConsentEnds.
   ///
@@ -1568,7 +1676,7 @@ abstract class AppWords {
   /// No description provided for @homeWhoSaw.
   ///
   /// In en, this message translates to:
-  /// **'Who saw my records'**
+  /// **'Who saw your records'**
   String get homeWhoSaw;
 
   /// No description provided for @homeEventAdded.
@@ -1750,6 +1858,36 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n} readings added'**
   String homeEventReadings(int n);
+
+  /// No description provided for @homeHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health'**
+  String get homeHealth;
+
+  /// No description provided for @homeDoseLateAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{strength}, late, {time}'**
+  String homeDoseLateAt(String strength, String time);
+
+  /// No description provided for @homeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String homeLeft(String amount);
+
+  /// No description provided for @homeBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning brief'**
+  String get homeBrief;
+
+  /// No description provided for @homeEventVisitOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit on {day} confirmed'**
+  String homeEventVisitOn(String day);
 
   /// No description provided for @insuranceTitle.
   ///
@@ -8110,6 +8248,54 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{unit, select, steps{steps} glasses{glasses} other{{unit}}}'**
   String measureUnit(String unit);
+
+  /// No description provided for @newsResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is in'**
+  String newsResult(String name);
+
+  /// No description provided for @newsVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit confirmed'**
+  String get newsVisit;
+
+  /// No description provided for @newsAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} asks for records'**
+  String newsAsked(String who);
+
+  /// No description provided for @newsSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen by {who}'**
+  String newsSeen(String who);
+
+  /// No description provided for @newsSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Records up to date'**
+  String get newsSynced;
+
+  /// No description provided for @newsEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency access used'**
+  String get newsEmergency;
+
+  /// No description provided for @newsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{part} changed'**
+  String newsBody(String part);
+
+  /// No description provided for @newsCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data copy is ready'**
+  String get newsCopy;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

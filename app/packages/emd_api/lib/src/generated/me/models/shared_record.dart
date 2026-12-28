@@ -4,7 +4,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import '../../abha/models/record_kind.dart';
 
-abstract final class _Scalar1243 {
+abstract final class _Scalar1245 {
   static mapped1.Day read(Object? value) {
     if (!_matches39(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -40,7 +40,7 @@ class SharedRecord {
     kind: RecordKind.fromJson(json["kind"]),
     title: json["title"] as String,
     source: json["source"] as String,
-    date: _Scalar1243.read(json["date"]),
+    date: _Scalar1245.read(json["date"]),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -70,7 +70,7 @@ class SharedRecord {
     "kind": this.kind.toJson(),
     "title": this.title,
     "source": this.source,
-    "date": _Scalar1243.write(this.date),
+    "date": _Scalar1245.write(this.date),
   };
 }
 

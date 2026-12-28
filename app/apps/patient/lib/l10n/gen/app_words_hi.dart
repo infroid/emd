@@ -94,6 +94,121 @@ class AppWordsHi extends AppWords {
   String get sessionEnded => 'आप साइन आउट हैं। फिर से साइन इन करें।';
 
   @override
+  String get briefTitle => 'सुबह की झलक';
+
+  @override
+  String get briefGoodMorning => 'सुप्रभात';
+
+  @override
+  String get briefSlept => 'की नींद';
+
+  @override
+  String briefSaySlept(String time) {
+    return 'आप $time सोए. कोई लक्ष्य नहीं';
+  }
+
+  @override
+  String briefSaySleptOf(String time, String goal) {
+    return 'आप $time सोए, लक्ष्य $goal है';
+  }
+
+  @override
+  String briefMore(int n) {
+    return '$n और';
+  }
+
+  @override
+  String briefMedicines(int n) {
+    return '$n दवाएँ';
+  }
+
+  @override
+  String get briefNotMarked => 'दर्ज नहीं';
+
+  @override
+  String briefMessages(int n) {
+    return '$n नए संदेश';
+  }
+
+  @override
+  String briefDaysLate(int n) {
+    return '$n दिन की देरी';
+  }
+
+  @override
+  String briefMonthsLate(int n) {
+    return '$n महीने की देरी';
+  }
+
+  @override
+  String get briefStudy => '1 नया अध्ययन';
+
+  @override
+  String get briefNothing => 'आज सुबह कुछ बाकी नहीं';
+
+  @override
+  String get briefCut => 'दवाएँ और संदेश नहीं खुले';
+
+  @override
+  String briefQuestions(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n छोटे सवाल', one: '1 छोटा सवाल');
+    return '$_temp0';
+  }
+
+  @override
+  String get briefChange => 'मेरे जवाब बदलें';
+
+  @override
+  String get briefAskTitle => 'छोटे सवाल';
+
+  @override
+  String briefQuestionOf(int n, int all) {
+    return 'सवाल $n, कुल $all';
+  }
+
+  @override
+  String briefAsk(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'sleepSaid': 'नींद कैसी रही?',
+      'energy': 'शरीर में ताकत कैसी है?',
+      'mood': 'मन कैसा है?',
+      'stress': 'क्या तनाव है?',
+      'appetite': 'भूख कैसी है?',
+      'pain': 'कहीं दर्द है?',
+      'dizzy': 'चक्कर आ रहे हैं?',
+      'headache': 'सिरदर्द है?',
+      'other': 'आप कैसे हैं?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get briefNext => 'आगे';
+
+  @override
+  String get briefSave => 'सेव करें';
+
+  @override
+  String get briefSkip => 'छोड़ें';
+
+  @override
+  String get briefSaved => 'जवाब इस फ़ोन पर सेव हुए';
+
+  @override
+  String get briefNoneSaved => 'कोई जवाब सेव नहीं हुआ';
+
+  @override
+  String get briefNoQuestions => 'कोई सवाल नहीं चुना';
+
+  @override
+  String get briefPlan => 'क्या मापना है';
+
+  @override
+  String briefToMeasure(int n) {
+    return '$n चीज़ें मापनी हैं';
+  }
+
+  @override
   String get doctorsTitle => 'डॉक्टर खोजें';
 
   @override
@@ -864,7 +979,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String homeTakenOf(int taken, int all) {
-    return '$all में से $taken ली';
+    return '$all में से $taken खुराक ली';
   }
 
   @override
@@ -875,9 +990,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get homeAddMedicine => 'दवा जोड़ें';
-
-  @override
-  String get homeMyHealth => 'मेरी सेहत';
 
   @override
   String get homeAllMedicines => 'सभी दवाएँ';
@@ -913,40 +1025,8 @@ class AppWordsHi extends AppWords {
   String get homeEarlier => 'पहले';
 
   @override
-  String homeNewsResult(String name) {
-    return '$name आ गई';
-  }
-
-  @override
-  String get homeNewsVisit => 'मुलाकात पक्की';
-
-  @override
-  String homeNewsAsked(String who) {
-    return '$who रिकॉर्ड माँग रहे हैं';
-  }
-
-  @override
-  String homeNewsSeen(String who) {
-    return '$who ने देखा';
-  }
-
-  @override
-  String get homeNewsSynced => 'रिकॉर्ड अपडेट हैं';
-
-  @override
-  String get homeNewsEmergency => 'आपातकालीन पहुँच का उपयोग';
-
-  @override
-  String homeNewsBody(String part) {
-    return '$part में बदलाव';
-  }
-
-  @override
-  String get homeNewsCopy => 'आपके डेटा की कॉपी तैयार है';
-
-  @override
-  String homeNewsLow(String medicine, String amount) {
-    return '$medicine, $amount बची';
+  String homeNewsLow(String medicine) {
+    return '$medicine खत्म होने वाली है';
   }
 
   @override
@@ -961,7 +1041,7 @@ class AppWordsHi extends AppWords {
   String get homeNoActivity => 'अभी कुछ नहीं हुआ';
 
   @override
-  String get homeWhoSaw => 'मेरे रिकॉर्ड किसने देखे';
+  String get homeWhoSaw => 'आपके रिकॉर्ड किसने देखे';
 
   @override
   String homeEventAdded(String name) {
@@ -1075,6 +1155,27 @@ class AppWordsHi extends AppWords {
   @override
   String homeEventReadings(int n) {
     return '$n माप जोड़े';
+  }
+
+  @override
+  String get homeHealth => 'आपकी सेहत';
+
+  @override
+  String homeDoseLateAt(String strength, String time) {
+    return '$strength, देर, $time';
+  }
+
+  @override
+  String homeLeft(String amount) {
+    return '$amount बची';
+  }
+
+  @override
+  String get homeBrief => 'सुबह की झलक';
+
+  @override
+  String homeEventVisitOn(String day) {
+    return '$day की मुलाकात पक्की';
   }
 
   @override
@@ -5661,4 +5762,36 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'कदम', 'glasses': 'गिलास', 'other': '$unit'});
     return '$_temp0';
   }
+
+  @override
+  String newsResult(String name) {
+    return '$name आ गई';
+  }
+
+  @override
+  String get newsVisit => 'मुलाकात पक्की';
+
+  @override
+  String newsAsked(String who) {
+    return '$who रिकॉर्ड माँग रहे हैं';
+  }
+
+  @override
+  String newsSeen(String who) {
+    return '$who ने देखा';
+  }
+
+  @override
+  String get newsSynced => 'रिकॉर्ड अपडेट हैं';
+
+  @override
+  String get newsEmergency => 'आपातकालीन पहुँच का उपयोग';
+
+  @override
+  String newsBody(String part) {
+    return '$part में बदलाव';
+  }
+
+  @override
+  String get newsCopy => 'आपके डेटा की कॉपी तैयार है';
 }

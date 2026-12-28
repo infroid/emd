@@ -83,7 +83,7 @@ class Reminder {
   bool ringsOn(Day day) => on && days.contains(day.weekday);
 
   /// A reminder without a day never rings, so it is off.
-  Reminder copyWith({int? at, Set<int>? days, bool? on, String? label}) {
+  Reminder copyWith({int? at, Set<int>? days, bool? on, String? label, bool? insists}) {
     final when = days ?? this.days;
     return Reminder(
       id: id,
@@ -93,7 +93,7 @@ class Reminder {
       on: (on ?? this.on) && when.isNotEmpty,
       about: about,
       label: label ?? this.label,
-      insists: insists,
+      insists: insists ?? this.insists,
     );
   }
 }

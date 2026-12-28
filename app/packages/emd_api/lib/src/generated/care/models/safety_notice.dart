@@ -2,7 +2,7 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar399 {
+abstract final class _Scalar401 {
   static mapped1.Day read(Object? value) {
     if (!_matches20(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -43,7 +43,7 @@ class SafetyNotice {
     title: json["title"] as String,
     summary: json["summary"] as String,
     ingredients: (json["ingredients"] as List<Object?>).map((item) => item as String).toList(),
-    publishedOn: _Scalar399.read(json["publishedOn"]),
+    publishedOn: _Scalar401.read(json["publishedOn"]),
     sourceUrl: json["sourceUrl"] as String,
     additionalProperties: {
       for (final entry in json.entries)
@@ -80,7 +80,7 @@ class SafetyNotice {
     "title": this.title,
     "summary": this.summary,
     "ingredients": this.ingredients.map((item) => item).toList(),
-    "publishedOn": _Scalar399.write(this.publishedOn),
+    "publishedOn": _Scalar401.write(this.publishedOn),
     "sourceUrl": this.sourceUrl,
   };
 }
