@@ -11,7 +11,7 @@ import '../recorder.dart';
 /// "2:14"
 String clockOf(int seconds) => '${seconds ~/ 60}:${'${seconds % 60}'.padLeft(2, '0')}';
 
-/// How long the visit was listened to, once round for each minute. The disc pauses it and goes on.
+/// How long the visit was listened to. The disc pauses it and goes on. A clock is no progress, so it has no ring.
 class ListenDial extends ConsumerWidget {
   const ListenDial(this.visit, this.ear, {super.key, required this.onPressed});
   final ClinicVisit visit;
@@ -27,9 +27,8 @@ class ListenDial extends ConsumerWidget {
         : (ear.sending ? w.consultWriting : (seconds > 0 ? w.consultPaused : w.consultNotRecording));
     final act = ear.on ? w.consultPause : w.consultStart, free = can && !ear.sending;
     return Center(
-      child: EmdDial.share(
-        seconds % 60 / 60,
-        size: 230,
+      child: EmdDial.plain(
+        size: 200,
         label: [state, clockOf(seconds), if (free) act].join(', '),
         onPressed: free ? onPressed : null,
         children: [DiscNumber(clockOf(seconds)), DiscSmall(state), if (free) DiscAction(act)],

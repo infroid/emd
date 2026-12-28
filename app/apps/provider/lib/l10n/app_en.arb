@@ -1783,7 +1783,7 @@
     }
   },
   "linkPagesNotRead": "The doctor may not have read it yet.",
-  "linkPagesWhoCanSee": "Who can see your record",
+  "linkPagesWhoCanSee": "Who sees your record",
   "linkPagesUntil": "Until {date}",
   "@linkPagesUntil": {
     "placeholders": {

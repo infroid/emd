@@ -946,7 +946,7 @@
   "linkPagesSendTo": "{doctor} को भेजें",
   "linkPagesSentTo": "{doctor} को भेजा गया",
   "linkPagesNotRead": "हो सकता है डॉक्टर ने अभी न पढ़ा हो।",
-  "linkPagesWhoCanSee": "आपका रिकॉर्ड कौन देख सकता है",
+  "linkPagesWhoCanSee": "रिकॉर्ड कौन देखता है",
   "linkPagesUntil": "{date} तक",
   "linkPagesNeverOpened": "अभी तक नहीं खोला",
   "linkPagesKind": "{kind, select, opConsultation{विज़िट} prescription{पर्चियाँ} diagnosticReport{लैब रिपोर्ट} wellness{घर की रीडिंग} immunization{टीके} invoice{बिल} dischargeSummary{अस्पताल में भर्ती} other{दूसरे काग़ज़}}",

@@ -41,6 +41,8 @@ class CarePage<T> extends StatelessWidget {
     this.numbers,
     this.acts = const [],
     this.root = false,
+    this.note,
+    this.refused,
   });
   final String title;
   final String? sub;
@@ -54,6 +56,12 @@ class CarePage<T> extends StatelessWidget {
 
   /// It is a place of the menu, so there is no way back.
   final bool root;
+
+  /// One short line under the button at the foot. On a computer it stands under the title.
+  final String? note;
+
+  /// What to show for a refusal that this page has an answer for.
+  final Widget? Function(String code)? refused;
 
   @override
   Widget build(BuildContext context) => context.wide ? _computer(context) : _phone(context);
@@ -69,7 +77,7 @@ class CarePage<T> extends StatelessWidget {
     return EmdPage.whole(
       head: EmdWideHead(
         title,
-        sub: sub,
+        sub: note == null ? sub : [?sub, note!].join('. '),
         leading: root ? null : const BackKey(),
         numbers: ready ? numbers?.call(data as T) ?? const [] : const [],
         trailing: [
@@ -129,7 +137,7 @@ class CarePage<T> extends StatelessWidget {
                   : Row(mainAxisSize: MainAxisSize.min, spacing: 12, children: keys),
             )
           : EmdHead(title, sub: sub, leading: const BackKey(), trailing: keys),
-      foot: foot.isEmpty ? null : EmdFoot(children: foot),
+      foot: foot.isEmpty ? null : EmdFoot(note: note, children: foot),
       children: [
         ?_stale(context),
         if (!ready) _waiting(),
@@ -143,7 +151,7 @@ class CarePage<T> extends StatelessWidget {
     );
   }
 
-  Widget _waiting() => AsyncView<T>(value, onRetry: retry, builder: (_, _) => const SizedBox());
+  Widget _waiting() => AsyncView<T>(value, onRetry: retry, refused: refused, builder: (_, _) => const SizedBox());
 
   static List<Widget> _keys(BuildContext context, List<Act> acts) => [
     for (final a in acts.length > 2 ? acts.take(1) : acts) EmdKey(a.icon, label: a.words, onPressed: a.onPressed),

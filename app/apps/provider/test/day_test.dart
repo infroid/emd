@@ -1,5 +1,6 @@
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_provider/app/app.dart';
+import 'package:emd_provider/shared/role.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:flutter/widgets.dart';
 
@@ -93,7 +94,7 @@ void main() {
   });
 
   testWidgets('a walk-in needs a name, and then has a time', (tester) async {
-    final phone = await openPhone(tester, const ProviderApp());
+    final phone = await openPhone(tester, const ProviderApp(role: StaffRole.doctor));
     await phone.press('Add a walk-in');
     await phone.press('Add to the queue');
     expect(find.text('Enter a name'), findsOneWidget);
@@ -106,7 +107,7 @@ void main() {
   });
 
   testWidgets('who is not here yet cannot be taken next, and an open fee shows', (tester) async {
-    final phone = await openPhone(tester, const ProviderApp());
+    final phone = await openPhone(tester, const ProviderApp(role: StaffRole.doctor));
     expect(find.textContaining('fee due', findRichText: true), findsOneWidget);
     await tester.drag(find.text('Start the visit'), const Offset(0, -500));
     await phone.wait();
@@ -116,7 +117,7 @@ void main() {
   });
 
   testWidgets('the face of who is next opens the page they share', (tester) async {
-    final phone = await openPhone(tester, const ProviderApp());
+    final phone = await openPhone(tester, const ProviderApp(role: StaffRole.doctor));
     expect(phone.memory.read(clinicVisitProvider('v-sunita')).requireValue.patientId, 'pt-sunita');
     await phone.press(RegExp(r'Open the readings of Sunita Deshmukh$'));
     expect(phone.page, 'dxPatientTrack');

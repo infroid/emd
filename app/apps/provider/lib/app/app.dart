@@ -39,8 +39,8 @@ class _ProviderAppState extends ConsumerState<ProviderApp> {
         StaffRole.door;
   }
 
-  /// People and pages that need no session.
-  static bool _isOpen(StaffRole role) => role == StaffRole.door || role == StaffRole.patientPages;
+  /// Before sign-in there is no session. A page behind a code gets one from the pretend server, as if the code had been typed.
+  static bool _isOpen(StaffRole role) => role == StaffRole.door;
 
   @override
   void initState() {

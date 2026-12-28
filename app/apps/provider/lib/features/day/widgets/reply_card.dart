@@ -133,8 +133,8 @@ class _Wrong extends StatelessWidget {
     final meaning = reply.words?.translation ?? context.symptomsOf(reply.symptoms.skip(1));
     return Column(
       children: [
-        EmdDial.parts(
-          [reply.isRed ? RingPart.late : RingPart.watch],
+        // no ring: a feeling is no progress. The red line above says that it cannot wait.
+        EmdDial.plain(
           size: 178,
           label: context.words.daySaySymptoms(reply.name, context.symptomsOf(reply.symptoms) ?? name),
           children: [EmdObject(first?.obj ?? feeling?.obj ?? Obj.chat, size: 64), DiscTitle(name)],

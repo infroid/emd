@@ -5768,7 +5768,7 @@ abstract class AppWords {
   /// No description provided for @linkPagesWhoCanSee.
   ///
   /// In en, this message translates to:
-  /// **'Who can see your record'**
+  /// **'Who sees your record'**
   String get linkPagesWhoCanSee;
 
   /// No description provided for @linkPagesUntil.

@@ -3664,7 +3664,7 @@ class AppWordsHi extends AppWords {
   String get linkPagesNotRead => 'हो सकता है डॉक्टर ने अभी न पढ़ा हो।';
 
   @override
-  String get linkPagesWhoCanSee => 'आपका रिकॉर्ड कौन देख सकता है';
+  String get linkPagesWhoCanSee => 'रिकॉर्ड कौन देखता है';
 
   @override
   String linkPagesUntil(String date) {

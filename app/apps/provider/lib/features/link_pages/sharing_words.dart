@@ -33,7 +33,4 @@ extension RecordKindPicture on RecordKind {
 
 extension ShareFacts on MyVisitShare {
   Obj get obj => purpose == MyVisitSharePurpose.orderedTests ? Obj.lab : Obj.hospital;
-
-  /// How much of a month is left, for the ring around it. Never quite empty while it is open.
-  double leftAt(DateTime now) => (until.difference(now).inHours / (30 * 24)).clamp(.03, 1);
 }
