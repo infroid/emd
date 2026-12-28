@@ -67,7 +67,7 @@ class _Consent extends StatelessWidget {
         ],
       ),
       const Gap.s(),
-      Words.small(w.familyEndsItself(context.say.dayTime(c.endsAt)), center: true),
+      Words.small(w.familyEndsItself(context.inSentence(c.endsAt)), center: true),
       const Gap(),
       EmdWay(
         at: 1,
@@ -86,7 +86,7 @@ class _Consent extends StatelessWidget {
     EmdMoment(
       context.words.familyConsentEnded,
       obj: Obj.lock,
-      words: context.words.familyConsentEndedWhy(context.say.dayTime(consent.endsAt)),
+      words: context.words.familyConsentEndedWhy(context.inSentence(consent.endsAt)),
     ),
   ];
 
@@ -99,10 +99,10 @@ class _Consent extends StatelessWidget {
       FactLine(w.familyGoesTo, c.hospital),
       FactLine(w.familyAskedBy, c.doctorName),
       FactLine(w.familyFor, w.familyPurpose(c.purpose.name)),
-      FactLine(w.familyIncludes, c.kinds.map((k) => w.familyFact(k.name)).join(', ')),
+      FactLine(w.familyIncludes, asLine(c.kinds.map((k) => w.familyFact(k.name)))),
       FactLine(w.familyRecordsFrom, w.familyDates(say.date(dates.from, year: true), say.date(dates.to, year: true))),
       FactLine(w.familyStarted, say.dayTime(c.startedAt)),
-      FactLine(w.familyEnds, say.dayTime(c.endsAt)),
+      FactLine(c.endsAt.isAfter(now) ? w.familyEnds : w.familyEnded, say.dayTime(c.endsAt)),
       FactLine(w.familyOpenedName, w.familyOpenedTimes(c.openedCount)),
     ];
   }

@@ -71,7 +71,7 @@ class _Share extends ConsumerWidget {
             number: left.number,
             unit: left.unit,
             fill: RingShare(shareLeft(s.startedOn.at(0), s.endsAt, now)),
-            say: w.familySayLeft(left.number, left.unit, context.say.dayTime(s.endsAt)),
+            say: w.familySayLeft(left.number, left.unit, context.inSentence(s.endsAt)),
           ),
           if (papers) RingItem(w.familyRecords, obj: Obj.records),
           if (s.recordKinds.contains(RecordKind.prescription)) RingItem(w.familyMedicineList, obj: Obj.pillbottle),

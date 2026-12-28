@@ -1319,6 +1319,12 @@ abstract class AppWords {
   /// **'Ends'**
   String get familyEnds;
 
+  /// No description provided for @familyEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get familyEnded;
+
   /// No description provided for @familyView.
   ///
   /// In en, this message translates to:

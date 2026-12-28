@@ -16,12 +16,12 @@ class ProfileScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words;
+    final w = context.words, me = ref.watch(personProvider);
     return EmdPage(
       head: EmdBigHead(w.profileTitle),
       children: [
         AsyncView(
-          ref.watch(personProvider),
+          me,
           rows: 1,
           onRetry: () => ref
             ..invalidate(personProvider)
@@ -29,7 +29,7 @@ class ProfileScreen extends ConsumerWidget {
             ..invalidate(medicalIdProvider),
           builder: (_, person) => _Who(person),
         ),
-        const Gap(),
+        me.hasValue ? const Gap() : const Gap.slab(),
         const PersonKeys(),
         EmdSection(w.profileSettings),
         const SettingsKeys(),

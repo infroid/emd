@@ -798,6 +798,9 @@ class AppWordsHi extends AppWords {
   String get familyEnds => 'खत्म';
 
   @override
+  String get familyEnded => 'खत्म हुई';
+
+  @override
   String familyView(String name) {
     return '$name के रिकॉर्ड देखें';
   }
@@ -866,7 +869,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String familyConsentEndedWhy(String when) {
-    return '$when को खत्म हुई। सिर्फ़ अस्पताल देख सकता था, आप कभी नहीं।';
+    return '$when तक थी। सिर्फ़ अस्पताल देख सकता था, आप कभी नहीं।';
   }
 
   @override

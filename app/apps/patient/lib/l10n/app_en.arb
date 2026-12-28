@@ -691,6 +691,7 @@
   "familyIncludes": "Includes",
   "familyStarted": "Started",
   "familyEnds": "Ends",
+  "familyEnded": "Ended",
   "familyView": "View {name}’s records",
   "@familyView": {
     "placeholders": {

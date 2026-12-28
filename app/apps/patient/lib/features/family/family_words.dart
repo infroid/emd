@@ -23,12 +23,24 @@ extension FamilyWords on BuildContext {
   /// "31 Aug".
   String untilDay(DateTime end) => say.date(end.indiaDay);
 
-  String kindsOf(IncomingShare share) => share.recordKinds.map((k) => words.familyKind(k.name)).join(', ');
+  /// "today, 7:23 AM" inside a sentence. A weekday keeps its capital.
+  String inSentence(DateTime at) {
+    final said = say.dayTime(at);
+    return at.indiaDay.since(say.now.indiaDay).abs() > 1 ? said : said[0].toLowerCase() + said.substring(1);
+  }
+
+  String kindsOf(IncomingShare share) => asLine(share.recordKinds.map((k) => words.familyKind(k.name)));
 
   /// Back to the person's own page, also when this one was opened from a link.
   void toOwnProfile() {
     if (!backTo('profile')) start('profile');
   }
+}
+
+/// "Allergies, current medicines"
+String asLine(Iterable<String> parts) {
+  final line = parts.join(', ');
+  return line.isEmpty ? line : line[0].toUpperCase() + line.substring(1);
 }
 
 Obj recordKindObj(RecordKind kind) => switch (kind) {

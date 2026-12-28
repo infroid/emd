@@ -802,6 +802,9 @@ class AppWordsEn extends AppWords {
   String get familyEnds => 'Ends';
 
   @override
+  String get familyEnded => 'Ended';
+
+  @override
   String familyView(String name) {
     return 'View $name’s records';
   }

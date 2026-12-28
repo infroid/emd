@@ -78,7 +78,7 @@ class _Shared extends StatelessWidget {
               FactLine(w.familySharedBy, share.ownerName),
               FactLine(w.familyIncludes, context.kindsOf(share)),
               FactLine(w.familyEnds, context.say.dayTime(share.endsAt)),
-              for (final r in records) FactLine(r.title, '${r.source}, ${context.say.date(r.date, year: true)}'),
+              for (final r in records) FactLine(r.title, '${r.source}\n${context.say.date(r.date, year: true)}'),
             ]),
           ],
         ),

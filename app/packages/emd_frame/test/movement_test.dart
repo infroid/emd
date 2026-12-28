@@ -118,9 +118,10 @@ void main() {
 
   testWidgets('a page opens on top, goes back, and the bar sinks and rises', (tester) async {
     final phone = await openPhone(tester, _app(), still: false);
-    expect((phone.page, barIsUp(tester)), ('home', true));
+    double room() => TabBarRoom.of(tester.element(find.byType(EmdPage).last));
+    expect((phone.page, barIsUp(tester), room()), ('home', true, 88));
     await phone.press('Open');
-    expect((phone.page, barIsUp(tester)), ('thing', false));
+    expect((phone.page, barIsUp(tester), room()), ('thing', false, 0));
     expect(find.text('thing 7 home'), findsOneWidget);
     await phone.press('Back');
     expect((phone.page, barIsUp(tester)), ('home', true));
