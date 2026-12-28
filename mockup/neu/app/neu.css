@@ -77,7 +77,7 @@ button:is(.key, .btn, .slab, .disc, .pill, .plate, .stage-btn):active:not(:disab
 .tab.active { color: var(--action-text); font-weight: 700; }
 .tab:active .ic { transform: scale(.86); }
 .tab b { position: absolute; top: 6px; right: calc(50% - 16px); width: 9px; height: 9px; border-radius: 50%; background: var(--action); box-shadow: 0 0 0 3px var(--bg); }
-.tab-dome { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--on); font-weight: 800; font-size: var(--t-small); letter-spacing: .04em; background: radial-gradient(circle at 34% 14%, var(--red-hi), var(--red) 38%, var(--red-lo)); --up: 1; --e: 3px; }
+.tab-dome { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: var(--on); font-weight: 800; font-size: var(--t-small); letter-spacing: .04em; background: radial-gradient(circle at 36% 4%, var(--red-hi), var(--red) 34%, var(--red-lo)); --up: 1; --e: 3px; }
 .tab.active .tab-dome, .tab:active .tab-dome { --up: 0; --dent: 1; --deep: 3px; --sd-in: rgba(92, 6, 24, .6); --sl-in: rgba(255, 255, 255, .25); }
 .tab.active .tab-dome { outline: 2px solid var(--red-text); outline-offset: 2px; }   /* it has no words to colour, so the open tab gets a ring */
 
