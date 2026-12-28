@@ -1247,6 +1247,12 @@ abstract class AppWords {
   /// **'{n, plural, =1{1 reply needs you} other{{n} replies need you}}'**
   String dayRepliesNeedYou(int n);
 
+  /// No description provided for @dayRepliesMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Replies could not be loaded'**
+  String get dayRepliesMissing;
+
   /// No description provided for @dayAfterThat.
   ///
   /// In en, this message translates to:
@@ -1378,6 +1384,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Possible red flag'**
   String get dayRedFlag;
+
+  /// No description provided for @dayRedFlagWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible red flag: {symptoms}'**
+  String dayRedFlagWith(String symptoms);
 
   /// No description provided for @dayPleaseReview.
   ///

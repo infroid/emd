@@ -13,8 +13,13 @@ extension ReplyFacts on PatientReply {
   /// Days since the visit when the answer came.
   int get day => repliedAt.indiaDay.since(visitedOn);
 
-  /// What the doctor wrote last, if anything.
-  ClinicMessage? get written => messages.where((m) => m.sender == ClinicMessageSender.doctor).lastOrNull;
+  /// What the doctor wrote last about this answer, if anything. An offered visit also goes out as a message: that one is not counted.
+  ClinicMessage? get written => messages
+      .where((m) => m.sender == ClinicMessageSender.doctor && m.sentAt.isAfter(repliedAt) && !_isOffer(m))
+      .lastOrNull;
+
+  bool _isOffer(ClinicMessage m) =>
+      offeredVisit != null && m.sentAt.difference(offeredVisit!.offeredAt).abs() < const Duration(seconds: 5);
 
   /// Something was done about it, so it can be closed. A possible red flag needs a voice: a message is not enough, unless there is no
   /// number to call. For a clinician to confirm.

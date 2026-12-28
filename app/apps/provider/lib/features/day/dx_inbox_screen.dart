@@ -94,7 +94,7 @@ class _NeedsYou extends StatelessWidget {
           subTone: top.isRed ? Tone.bad : Tone.warn,
         ),
         const Gap(),
-        ReplyCard(top, key: ValueKey(top.id), onWrite: () => _write(context, top), onDone: () {}),
+        ReplyCard(top, onWrite: () => _write(context, top), onDone: () {}),
         if (open.length > 1) ...[
           EmdSection(w.dayThen),
           EmdSlab(

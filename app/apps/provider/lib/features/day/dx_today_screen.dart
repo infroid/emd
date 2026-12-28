@@ -60,23 +60,34 @@ class DxTodayScreen extends ConsumerWidget {
   );
 }
 
-/// The replies that wait for the doctor. While they load, or when they cannot be loaded, the queue still stands.
+/// The replies that wait for the doctor. When they cannot be loaded the queue still stands, and the page says that they are missing.
 class _Replies extends ConsumerWidget {
   const _Replies();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final open = ref.watch(followUpsProvider).value?.open ?? const [];
+    final w = context.words, all = ref.watch(followUpsProvider), open = all.value?.open ?? const [];
+    if (all.hasError && !all.hasValue) {
+      return EmdStateLine(
+        w.dayRepliesMissing,
+        icon: EmdIcons.exclamationTriangle,
+        tone: Tone.warn,
+        action: w.tryAgain,
+        onAction: () => ref.invalidate(followUpsProvider),
+      );
+    }
     if (open.isEmpty) return const SizedBox();
+    final red = open.where((r) => r.isRed),
+        symptoms = context.symptomsOf((red.isEmpty ? open : red).expand((r) => r.symptoms));
     return EmdSlab(
       children: [
         EmdRow(
-          context.words.dayRepliesNeedYou(open.length),
+          w.dayRepliesNeedYou(open.length),
           lead: EmdFaces([
-            for (final r in open) (initials: initialsOf(r.name), pic: pictureOf(r.name)),
+            for (final r in open.take(3)) (initials: initialsOf(r.name), pic: pictureOf(r.name)),
           ], label: open.map((r) => r.name).join(', ')),
-          sub: context.symptomsOf(open.expand((r) => r.symptoms)),
-          subTone: open.any((r) => r.isRed) ? Tone.bad : Tone.warn,
+          sub: red.isEmpty ? symptoms : (symptoms == null ? w.dayRedFlag : w.dayRedFlagWith(symptoms.toLowerCase())),
+          subTone: red.isEmpty ? Tone.warn : Tone.bad,
           onPressed: () => context.start('dxInbox'),
         ),
       ],

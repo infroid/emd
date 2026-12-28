@@ -696,6 +696,9 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get dayRepliesMissing => 'Replies could not be loaded';
+
+  @override
   String get dayAfterThat => 'After that';
 
   @override
@@ -779,6 +782,11 @@ class AppWordsEn extends AppWords {
 
   @override
   String get dayRedFlag => 'Possible red flag';
+
+  @override
+  String dayRedFlagWith(String symptoms) {
+    return 'Possible red flag: $symptoms';
+  }
 
   @override
   String get dayPleaseReview => 'Please review';

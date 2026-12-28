@@ -676,6 +676,9 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get dayRepliesMissing => 'जवाब लोड नहीं हुए';
+
+  @override
   String get dayAfterThat => 'इसके बाद';
 
   @override
@@ -759,6 +762,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String get dayRedFlag => 'खतरे का संकेत हो सकता है';
+
+  @override
+  String dayRedFlagWith(String symptoms) {
+    return 'खतरे का संकेत हो सकता है: $symptoms';
+  }
 
   @override
   String get dayPleaseReview => 'कृपया देखें';

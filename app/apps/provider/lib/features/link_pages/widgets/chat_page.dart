@@ -13,12 +13,14 @@ class ChatPage extends StatefulWidget {
     super.key,
     required this.title,
     required this.sub,
+    this.face,
     this.onCall,
     required this.lines,
     required this.onSend,
     required this.children,
   });
   final String title, sub;
+  final Widget? face;
   final VoidCallback? onCall;
 
   /// How many lines there are, to notice a new one.
@@ -49,16 +51,17 @@ class _ChatPageState extends State<ChatPage> {
 
   void _toEnd() {
     if (!mounted || !_scroll.hasClients) return;
-    final end = _scroll.position.maxScrollExtent;
-    if (MediaQuery.disableAnimationsOf(context)) return _scroll.jumpTo(end);
-    unawaited(_scroll.animateTo(end, duration: const Duration(milliseconds: 300), curve: Curves.easeOut));
+    if (MediaQuery.disableAnimationsOf(context)) return _scroll.jumpTo(0);
+    unawaited(_scroll.animateTo(0, duration: const Duration(milliseconds: 300), curve: Curves.easeOut));
   }
 
   @override
   Widget build(BuildContext context) => EmdPage(
+    fromEnd: true,
     controller: _scroll,
     head: EmdHead(
       widget.title,
+      face: widget.face,
       sub: widget.sub,
       leading: const BackKey(),
       trailing: [
