@@ -6,8 +6,8 @@ import '../screens.dart';
 import 'panel.dart';
 
 /// `--dart-define=EMD_PREVIEW=true` puts the app in a phone on a desk, with a panel beside it to switch the network, the look and the
-/// screen. Only on a wide window: on a real phone the app is just the app.
-const _preview = bool.fromEnvironment('EMD_PREVIEW');
+/// screen. That needs a wide window: on a real phone the app has a ribbon that says it is a sample.
+const isPreview = bool.fromEnvironment('EMD_PREVIEW');
 
 class Desk extends StatelessWidget {
   const Desk({super.key, required this.router, required this.screens, required this.child});
@@ -18,7 +18,16 @@ class Desk extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    if (!_preview || media.size.shortestSide < 500) return child;
+    if (!isPreview) return child;
+    if (media.size.shortestSide < 500) {
+      return Banner(
+        message: 'SAMPLE',
+        location: BannerLocation.topEnd,
+        color: context.c.fg,
+        textStyle: EmdType.tab.copyWith(color: context.c.bg),
+        child: child,
+      );
+    }
     const phone = Size(390, 844);
     return ColoredBox(
       color: context.c.bg,

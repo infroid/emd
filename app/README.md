@@ -27,7 +27,8 @@ cd apps/patient && flutter run -d chrome --dart-define=EMD_PREVIEW=true
 ```
 
 `EMD_PREVIEW` puts a panel beside the phone: every screen, light and dark, large letters, slow, offline, failing and empty.
-`--dart-define=EMD_API=https://…` talks to a real server instead of the pretend one.
+On a phone a ribbon says SAMPLE. `--dart-define=EMD_API=https://…` talks to a real server instead of the pretend one. A release build needs one
+of the two, so an app with pretend data can not slip into a store.
 
 How to change something, and the one command that checks it all: [`CLAUDE.md`](CLAUDE.md).
 How it looks: [`packages/emd_ui/README.md`](packages/emd_ui/README.md).

@@ -1,15 +1,20 @@
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_data/mock.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'app.dart';
+import 'preview/desk.dart';
 
 /// Starts an app. With the mock it runs on the day of the samples, else on the real one.
+///
+/// A release with pretend data only starts as a preview: nobody may mistake a sample dose for their own.
 Future<void> startEmd(Widget app) async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (kReleaseMode && usesMock && !isPreview) throw StateError('Pretend data only: build with EMD_API or EMD_PREVIEW');
   await initializeDateFormatting();
   runApp(AppMemory(child: app));
 }

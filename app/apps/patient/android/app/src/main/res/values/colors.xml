@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the ground of the app, EmdColors.day.bg -->
+    <color name="ground">#F1F1F3</color>
+    <color name="icon_ground">#FDFCF8</color>
+</resources>
