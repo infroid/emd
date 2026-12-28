@@ -12,6 +12,7 @@ import '../tokens/colors.dart';
 import '../tokens/fill.dart';
 import '../tokens/motion.dart';
 import '../tokens/type.dart';
+import 'avatar.dart';
 import 'done.dart';
 import 'ring.dart';
 
@@ -71,7 +72,7 @@ class EmdDial extends StatelessWidget {
   /// What a screen reader says: the whole message of the dial, and what a press does.
   final String label;
 
-  /// What lies on the disc: [DiscNumber], [DiscTitle], [DiscSmall], [DiscAction], or one object.
+  /// What lies on the disc: [DiscNumber], [DiscTitle], [DiscSmall], [DiscAction], or one object. A single face fills it.
   final List<Widget> children;
   final VoidCallback? onPressed;
 
@@ -80,6 +81,7 @@ class EmdDial extends StatelessWidget {
 
   /// On a low phone the ring of a dial this small is thinner, so that its words stay large enough to read.
   bool get _low => size < 150;
+  bool get _isFace => children.length == 1 && children.first is EmdAvatar;
 
   double _at(double v) => ((v - min) / (max - min)).clamp(0.0, 1.0);
 
@@ -128,11 +130,11 @@ class EmdDial extends StatelessWidget {
     final face = context.c.face, word = said;
     final body = SizedBox.expand(
       child: Padding(
-        padding: EdgeInsets.all(_low ? 6 : 12),
+        padding: EdgeInsets.all(_isFace ? 0 : (_low ? 6 : 12)),
         child: FittedBox(
-          fit: BoxFit.scaleDown,
+          fit: _isFace ? BoxFit.contain : BoxFit.scaleDown,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: size - (_low ? 40 : 88)),
+            constraints: BoxConstraints(maxWidth: size - (_isFace ? 0 : (_low ? 40 : 88))),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               spacing: 2,
