@@ -1211,6 +1211,774 @@ abstract class AppWords {
   /// **'We could not check this doctor. Nothing was shared'**
   String get recordsShareNotVerified;
 
+  /// No description provided for @recordsCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get recordsCamera;
+
+  /// No description provided for @recordsSayCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera, photograph the paper'**
+  String get recordsSayCamera;
+
+  /// No description provided for @recordsPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get recordsPhotos;
+
+  /// No description provided for @recordsFile.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get recordsFile;
+
+  /// No description provided for @recordsPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital or lab'**
+  String get recordsPlace;
+
+  /// No description provided for @recordsSayPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital or lab, with your ABHA consent'**
+  String get recordsSayPlace;
+
+  /// No description provided for @recordsAppleHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Health'**
+  String get recordsAppleHealth;
+
+  /// No description provided for @recordsHealthConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Health Connect'**
+  String get recordsHealthConnect;
+
+  /// No description provided for @recordsYouCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'You check it before anything is saved.'**
+  String get recordsYouCheck;
+
+  /// No description provided for @recordsLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'JPG, PNG, HEIC, PDF. Up to 20 pages, 25 MB'**
+  String get recordsLimits;
+
+  /// No description provided for @recordsCameraOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is off'**
+  String get recordsCameraOff;
+
+  /// No description provided for @recordsCameraWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'It is only for photos of your papers. You check each one before it is saved.'**
+  String get recordsCameraWhy;
+
+  /// No description provided for @recordsHealthOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your health data is off'**
+  String get recordsHealthOff;
+
+  /// No description provided for @recordsHealthWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow it, and vitals, steps and sleep come in by themselves.'**
+  String get recordsHealthWhy;
+
+  /// No description provided for @recordsSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get recordsSettings;
+
+  /// No description provided for @recordsPhotoInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo instead'**
+  String get recordsPhotoInstead;
+
+  /// No description provided for @recordsTypeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Write readings by hand'**
+  String get recordsTypeInstead;
+
+  /// No description provided for @recordsStillOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Still blocked. Allow it in Settings first'**
+  String get recordsStillOff;
+
+  /// No description provided for @recordsLastSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync: {day}'**
+  String recordsLastSync(String day);
+
+  /// No description provided for @recordsNoSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get recordsNoSync;
+
+  /// No description provided for @recordsWithConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Only with your ABHA consent'**
+  String get recordsWithConsent;
+
+  /// No description provided for @recordsFindAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Find another'**
+  String get recordsFindAnother;
+
+  /// No description provided for @recordsNoPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'No hospital is linked yet'**
+  String get recordsNoPlace;
+
+  /// No description provided for @recordsNoPlaceWords.
+  ///
+  /// In en, this message translates to:
+  /// **'With ABHA, their reports come here by themselves.'**
+  String get recordsNoPlaceWords;
+
+  /// No description provided for @recordsUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading'**
+  String get recordsUploading;
+
+  /// No description provided for @recordsReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get recordsReading;
+
+  /// No description provided for @recordsStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get recordsStopped;
+
+  /// No description provided for @recordsSayWait.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}, {percent} percent'**
+  String recordsSayWait(String what, String percent);
+
+  /// No description provided for @recordsPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 page} other{{n} pages}}'**
+  String recordsPages(int n);
+
+  /// No description provided for @recordsNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is saved yet'**
+  String get recordsNotSaved;
+
+  /// No description provided for @recordsCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. Nothing was saved'**
+  String get recordsCancelled;
+
+  /// No description provided for @recordsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved'**
+  String get recordsLeft;
+
+  /// No description provided for @recordsUploadStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The upload stopped'**
+  String get recordsUploadStopped;
+
+  /// No description provided for @recordsUploadStoppedWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Your file is still on this phone. Trying again never makes a second copy.'**
+  String get recordsUploadStoppedWords;
+
+  /// No description provided for @recordsFileRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'We can not take this file'**
+  String get recordsFileRefused;
+
+  /// No description provided for @recordsWrongType.
+  ///
+  /// In en, this message translates to:
+  /// **'It has to be a JPG, PNG, HEIC or PDF.'**
+  String get recordsWrongType;
+
+  /// No description provided for @recordsTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'It is larger than 25 MB.'**
+  String get recordsTooLarge;
+
+  /// No description provided for @recordsTooManyPages.
+  ///
+  /// In en, this message translates to:
+  /// **'It has more than 20 pages.'**
+  String get recordsTooManyPages;
+
+  /// No description provided for @recordsPickAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another'**
+  String get recordsPickAnother;
+
+  /// No description provided for @recordsUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read it'**
+  String get recordsUnread;
+
+  /// No description provided for @recordsUnreadWords.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture may be unclear. Try again, or take the photo in better light.'**
+  String get recordsUnreadWords;
+
+  /// No description provided for @recordsAsPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the original only'**
+  String get recordsAsPaper;
+
+  /// No description provided for @recordsAsking.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking {name}'**
+  String recordsAsking(String name);
+
+  /// No description provided for @recordsSayFetch.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name} to you. {what}'**
+  String recordsSayFetch(String name, String what);
+
+  /// No description provided for @recordsNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} did not answer'**
+  String recordsNoAnswer(String name);
+
+  /// No description provided for @recordsNoAnswerWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was changed. Try again later.'**
+  String get recordsNoAnswerWords;
+
+  /// No description provided for @recordsCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and save'**
+  String get recordsCheckTitle;
+
+  /// No description provided for @recordsPleaseCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Please check 1 value} other{Please check {n} values}}'**
+  String recordsPleaseCheck(int n);
+
+  /// No description provided for @recordsIsItRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this right?'**
+  String get recordsIsItRight;
+
+  /// No description provided for @recordsOr.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} or {b}?'**
+  String recordsOr(String a, String b);
+
+  /// No description provided for @recordsNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be read'**
+  String get recordsNotRead;
+
+  /// No description provided for @recordsTwin.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in your records?'**
+  String get recordsTwin;
+
+  /// No description provided for @recordsLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get recordsLook;
+
+  /// No description provided for @recordsTwinSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving this one keeps both.'**
+  String get recordsTwinSub;
+
+  /// No description provided for @recordsOpenSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the saved one'**
+  String get recordsOpenSaved;
+
+  /// No description provided for @recordsKeepBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep both'**
+  String get recordsKeepBoth;
+
+  /// No description provided for @recordsReadClearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read clearly'**
+  String get recordsReadClearly;
+
+  /// No description provided for @recordsOnPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'On the paper'**
+  String get recordsOnPaper;
+
+  /// No description provided for @recordsCheckedByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked by you'**
+  String get recordsCheckedByYou;
+
+  /// No description provided for @recordsSavedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved with it'**
+  String get recordsSavedWith;
+
+  /// No description provided for @recordsTheOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'The original'**
+  String get recordsTheOriginal;
+
+  /// No description provided for @recordsUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept unchanged'**
+  String get recordsUnchanged;
+
+  /// No description provided for @recordsSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get recordsSuggested;
+
+  /// No description provided for @recordsYourChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice'**
+  String get recordsYourChoice;
+
+  /// No description provided for @recordsChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where it belongs'**
+  String get recordsChoose;
+
+  /// No description provided for @recordsSaveUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'Save under'**
+  String get recordsSaveUnder;
+
+  /// No description provided for @recordsSaveUnderSub.
+  ///
+  /// In en, this message translates to:
+  /// **'This never changes the document'**
+  String get recordsSaveUnderSub;
+
+  /// No description provided for @recordsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my records'**
+  String get recordsSave;
+
+  /// No description provided for @recordsSaveOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Save, {n} not checked'**
+  String recordsSaveOpen(String n);
+
+  /// No description provided for @recordsSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get recordsSaving;
+
+  /// No description provided for @recordsDraftsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Unchecked values stay drafts, not in your scores'**
+  String get recordsDraftsNote;
+
+  /// No description provided for @recordsFieldKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, title{Type} issuer{Lab or clinic} day{Date} patient{Patient} note{Doctor\'\'s note} other{Value}}'**
+  String recordsFieldKind(String kind);
+
+  /// No description provided for @recordsSayPlease.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}. Please check'**
+  String recordsSayPlease(String what);
+
+  /// No description provided for @recordsPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String recordsPage(String page);
+
+  /// No description provided for @recordsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, blurry{It is blurry.} handwriting{The writing could not be read.} other{We are not sure.}}'**
+  String recordsWhy(String why);
+
+  /// No description provided for @recordsCouldBe.
+  ///
+  /// In en, this message translates to:
+  /// **'It could be {a} or {b}.'**
+  String recordsCouldBe(String a, String b);
+
+  /// No description provided for @recordsWeRead.
+  ///
+  /// In en, this message translates to:
+  /// **'We read {value}.'**
+  String recordsWeRead(String value);
+
+  /// No description provided for @recordsWhichOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is on the paper?'**
+  String get recordsWhichOne;
+
+  /// No description provided for @recordsValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get recordsValue;
+
+  /// No description provided for @recordsValueIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Value in {unit}'**
+  String recordsValueIn(String unit);
+
+  /// No description provided for @recordsAsOnPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly as on the paper. Blank if you cannot read it.'**
+  String get recordsAsOnPaper;
+
+  /// No description provided for @recordsCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'This is correct'**
+  String get recordsCorrect;
+
+  /// No description provided for @recordsCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Save correction'**
+  String get recordsCorrection;
+
+  /// No description provided for @recordsLeaveBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it blank'**
+  String get recordsLeaveBlank;
+
+  /// No description provided for @recordsSeeOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'See the original'**
+  String get recordsSeeOriginal;
+
+  /// No description provided for @recordsNotADay.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a day. Choose one'**
+  String get recordsNotADay;
+
+  /// No description provided for @recordsAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'That day is still to come'**
+  String get recordsAhead;
+
+  /// No description provided for @recordsDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get recordsDiscard;
+
+  /// No description provided for @recordsDiscardAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get recordsDiscardAsk;
+
+  /// No description provided for @recordsDiscardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What you checked is lost.'**
+  String get recordsDiscardSub;
+
+  /// No description provided for @recordsStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep checking'**
+  String get recordsStay;
+
+  /// No description provided for @recordsDiscarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded. Nothing was saved'**
+  String get recordsDiscarded;
+
+  /// No description provided for @recordsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get recordsSaved;
+
+  /// No description provided for @recordsSavedWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is in {category}, with the original.'**
+  String recordsSavedWhere(String title, String category);
+
+  /// No description provided for @recordsPaperSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Original saved'**
+  String get recordsPaperSaved;
+
+  /// No description provided for @recordsPaperSavedWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'It is in {category} as a document only. Your scores do not change.'**
+  String recordsPaperSavedWhere(String category);
+
+  /// No description provided for @recordsDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 value is still a draft} other{{n} values are still drafts}}'**
+  String recordsDrafts(int n);
+
+  /// No description provided for @recordsCameIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{{name} has nothing new.} =1{1 new record came in from {name}.} other{{n} new records came in from {name}.}}'**
+  String recordsCameIn(int n, String name);
+
+  /// No description provided for @recordsSeeRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'See the record'**
+  String get recordsSeeRecord;
+
+  /// No description provided for @recordsSeeRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'See the records'**
+  String get recordsSeeRecords;
+
+  /// No description provided for @recordsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get recordsDone;
+
+  /// No description provided for @recordsBodyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Body map'**
+  String get recordsBodyMap;
+
+  /// No description provided for @recordsFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Body, front view. Choose a part'**
+  String get recordsFigure;
+
+  /// No description provided for @recordsAllParts.
+  ///
+  /// In en, this message translates to:
+  /// **'All body parts'**
+  String get recordsAllParts;
+
+  /// No description provided for @recordsPartsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart, sleep, cholesterol'**
+  String get recordsPartsHint;
+
+  /// No description provided for @recordsWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep an eye on this'**
+  String get recordsWatch;
+
+  /// No description provided for @recordsWatchList.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep an eye on'**
+  String get recordsWatchList;
+
+  /// No description provided for @recordsNothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing stands out'**
+  String get recordsNothingFound;
+
+  /// No description provided for @recordsAskAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a doctor about {values}.'**
+  String recordsAskAbout(String values);
+
+  /// No description provided for @recordsLookAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a look'**
+  String get recordsLookAt;
+
+  /// No description provided for @recordsRest.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest'**
+  String get recordsRest;
+
+  /// No description provided for @recordsAllOf.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n}'**
+  String recordsAllOf(String n);
+
+  /// No description provided for @recordsNoPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing for “{typed}”'**
+  String recordsNoPart(String typed);
+
+  /// No description provided for @recordsClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get recordsClearSearch;
+
+  /// No description provided for @recordsSayPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{part}, {score} of 100, {state}'**
+  String recordsSayPart(String part, String score, String state);
+
+  /// No description provided for @recordsScoresNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores come from your labs and papers. They are not a diagnosis. Talk to a doctor before you act on them.'**
+  String get recordsScoresNote;
+
+  /// No description provided for @recordsScoreNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The score is not a diagnosis. Ask a doctor before you act on it.'**
+  String get recordsScoreNote;
+
+  /// No description provided for @recordsNoScores.
+  ///
+  /// In en, this message translates to:
+  /// **'No scores yet'**
+  String get recordsNoScores;
+
+  /// No description provided for @recordsNoScoresWords.
+  ///
+  /// In en, this message translates to:
+  /// **'They come from your lab reports.'**
+  String get recordsNoScoresWords;
+
+  /// No description provided for @recordsOf100.
+  ///
+  /// In en, this message translates to:
+  /// **'of 100'**
+  String get recordsOf100;
+
+  /// No description provided for @recordsBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Records'**
+  String get recordsBehind;
+
+  /// No description provided for @recordsAllTests.
+  ///
+  /// In en, this message translates to:
+  /// **'All tests'**
+  String get recordsAllTests;
+
+  /// No description provided for @recordsTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track this'**
+  String get recordsTrack;
+
+  /// No description provided for @recordsTrackStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop tracking'**
+  String get recordsTrackStop;
+
+  /// No description provided for @recordsTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking {part}'**
+  String recordsTracked(String part);
+
+  /// No description provided for @recordsTrackEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped tracking {part}'**
+  String recordsTrackEnded(String part);
+
+  /// No description provided for @recordsShareSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Share summary'**
+  String get recordsShareSummary;
+
+  /// No description provided for @recordsPartSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{part} summary'**
+  String recordsPartSummary(String part);
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:

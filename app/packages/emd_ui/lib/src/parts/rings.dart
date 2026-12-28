@@ -168,6 +168,7 @@ class RingItem {
   const RingItem(
     this.label, {
     this.sub,
+    this.subTone,
     this.number,
     this.unit,
     this.obj,
@@ -181,8 +182,9 @@ class RingItem {
   /// One or two words.
   final String label;
 
-  /// Only when it changes what you do next. It takes the colour of [tone].
+  /// Only when it changes what you do next. It takes the colour of [tone], unless [subTone] says otherwise.
   final String? sub;
+  final Tone? subTone;
   final String? number, unit;
   final Obj? obj;
   final EmdIcon? icon;
@@ -222,11 +224,13 @@ class _Ring extends StatelessWidget {
 
   Widget _body(BuildContext context, bool down) {
     final c = context.c,
-        tone = switch (item.tone) {
-          RingPart.late => Tone.bad,
-          RingPart.watch => Tone.warn,
-          _ => Tone.muted,
-        };
+        tone =
+            item.subTone ??
+            switch (item.tone) {
+              RingPart.late => Tone.bad,
+              RingPart.watch => Tone.warn,
+              _ => Tone.muted,
+            };
     return Column(
       children: [
         EmdMiniDial(

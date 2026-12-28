@@ -696,6 +696,478 @@ class AppWordsEn extends AppWords {
   String get recordsShareNotVerified => 'We could not check this doctor. Nothing was shared';
 
   @override
+  String get recordsCamera => 'Camera';
+
+  @override
+  String get recordsSayCamera => 'Camera, photograph the paper';
+
+  @override
+  String get recordsPhotos => 'Photos';
+
+  @override
+  String get recordsFile => 'File';
+
+  @override
+  String get recordsPlace => 'Hospital or lab';
+
+  @override
+  String get recordsSayPlace => 'Hospital or lab, with your ABHA consent';
+
+  @override
+  String get recordsAppleHealth => 'Apple Health';
+
+  @override
+  String get recordsHealthConnect => 'Health Connect';
+
+  @override
+  String get recordsYouCheck => 'You check it before anything is saved.';
+
+  @override
+  String get recordsLimits => 'JPG, PNG, HEIC, PDF. Up to 20 pages, 25 MB';
+
+  @override
+  String get recordsCameraOff => 'The camera is off';
+
+  @override
+  String get recordsCameraWhy => 'It is only for photos of your papers. You check each one before it is saved.';
+
+  @override
+  String get recordsHealthOff => 'Reading your health data is off';
+
+  @override
+  String get recordsHealthWhy => 'Allow it, and vitals, steps and sleep come in by themselves.';
+
+  @override
+  String get recordsSettings => 'Open settings';
+
+  @override
+  String get recordsPhotoInstead => 'Choose a photo instead';
+
+  @override
+  String get recordsTypeInstead => 'Write readings by hand';
+
+  @override
+  String get recordsStillOff => 'Still blocked. Allow it in Settings first';
+
+  @override
+  String recordsLastSync(String day) {
+    return 'Last sync: $day';
+  }
+
+  @override
+  String get recordsNoSync => 'Not synced yet';
+
+  @override
+  String get recordsWithConsent => 'Only with your ABHA consent';
+
+  @override
+  String get recordsFindAnother => 'Find another';
+
+  @override
+  String get recordsNoPlace => 'No hospital is linked yet';
+
+  @override
+  String get recordsNoPlaceWords => 'With ABHA, their reports come here by themselves.';
+
+  @override
+  String get recordsUploading => 'Uploading';
+
+  @override
+  String get recordsReading => 'Reading';
+
+  @override
+  String get recordsStopped => 'Stopped';
+
+  @override
+  String recordsSayWait(String what, String percent) {
+    return '$what, $percent percent';
+  }
+
+  @override
+  String recordsPages(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n pages', one: '1 page');
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsNotSaved => 'Nothing is saved yet';
+
+  @override
+  String get recordsCancelled => 'Cancelled. Nothing was saved';
+
+  @override
+  String get recordsLeft => 'Nothing was saved';
+
+  @override
+  String get recordsUploadStopped => 'The upload stopped';
+
+  @override
+  String get recordsUploadStoppedWords => 'Your file is still on this phone. Trying again never makes a second copy.';
+
+  @override
+  String get recordsFileRefused => 'We can not take this file';
+
+  @override
+  String get recordsWrongType => 'It has to be a JPG, PNG, HEIC or PDF.';
+
+  @override
+  String get recordsTooLarge => 'It is larger than 25 MB.';
+
+  @override
+  String get recordsTooManyPages => 'It has more than 20 pages.';
+
+  @override
+  String get recordsPickAnother => 'Choose another';
+
+  @override
+  String get recordsUnread => 'We could not read it';
+
+  @override
+  String get recordsUnreadWords => 'The picture may be unclear. Try again, or take the photo in better light.';
+
+  @override
+  String get recordsAsPaper => 'Save the original only';
+
+  @override
+  String recordsAsking(String name) {
+    return 'Asking $name';
+  }
+
+  @override
+  String recordsSayFetch(String name, String what) {
+    return 'From $name to you. $what';
+  }
+
+  @override
+  String recordsNoAnswer(String name) {
+    return '$name did not answer';
+  }
+
+  @override
+  String get recordsNoAnswerWords => 'Nothing was changed. Try again later.';
+
+  @override
+  String get recordsCheckTitle => 'Check and save';
+
+  @override
+  String recordsPleaseCheck(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Please check $n values',
+      one: 'Please check 1 value',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsIsItRight => 'Is this right?';
+
+  @override
+  String recordsOr(String a, String b) {
+    return '$a or $b?';
+  }
+
+  @override
+  String get recordsNotRead => 'Could not be read';
+
+  @override
+  String get recordsTwin => 'Already in your records?';
+
+  @override
+  String get recordsLook => 'Look';
+
+  @override
+  String get recordsTwinSub => 'Saving this one keeps both.';
+
+  @override
+  String get recordsOpenSaved => 'Open the saved one';
+
+  @override
+  String get recordsKeepBoth => 'Keep both';
+
+  @override
+  String get recordsReadClearly => 'Read clearly';
+
+  @override
+  String get recordsOnPaper => 'On the paper';
+
+  @override
+  String get recordsCheckedByYou => 'Checked by you';
+
+  @override
+  String get recordsSavedWith => 'Saved with it';
+
+  @override
+  String get recordsTheOriginal => 'The original';
+
+  @override
+  String get recordsUnchanged => 'Kept unchanged';
+
+  @override
+  String get recordsSuggested => 'Suggested';
+
+  @override
+  String get recordsYourChoice => 'Your choice';
+
+  @override
+  String get recordsChoose => 'Choose where it belongs';
+
+  @override
+  String get recordsSaveUnder => 'Save under';
+
+  @override
+  String get recordsSaveUnderSub => 'This never changes the document';
+
+  @override
+  String get recordsSave => 'Save to my records';
+
+  @override
+  String recordsSaveOpen(String n) {
+    return 'Save, $n not checked';
+  }
+
+  @override
+  String get recordsSaving => 'Saving…';
+
+  @override
+  String get recordsDraftsNote => 'Unchecked values stay drafts, not in your scores';
+
+  @override
+  String recordsFieldKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'title': 'Type',
+      'issuer': 'Lab or clinic',
+      'day': 'Date',
+      'patient': 'Patient',
+      'note': 'Doctor\'s note',
+      'other': 'Value',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordsSayPlease(String what) {
+    return '$what. Please check';
+  }
+
+  @override
+  String recordsPage(String page) {
+    return 'Page $page';
+  }
+
+  @override
+  String recordsWhy(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'blurry': 'It is blurry.',
+      'handwriting': 'The writing could not be read.',
+      'other': 'We are not sure.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordsCouldBe(String a, String b) {
+    return 'It could be $a or $b.';
+  }
+
+  @override
+  String recordsWeRead(String value) {
+    return 'We read $value.';
+  }
+
+  @override
+  String get recordsWhichOne => 'Which one is on the paper?';
+
+  @override
+  String get recordsValue => 'Value';
+
+  @override
+  String recordsValueIn(String unit) {
+    return 'Value in $unit';
+  }
+
+  @override
+  String get recordsAsOnPaper => 'Exactly as on the paper. Blank if you cannot read it.';
+
+  @override
+  String get recordsCorrect => 'This is correct';
+
+  @override
+  String get recordsCorrection => 'Save correction';
+
+  @override
+  String get recordsLeaveBlank => 'Leave it blank';
+
+  @override
+  String get recordsSeeOriginal => 'See the original';
+
+  @override
+  String get recordsNotADay => 'This is not a day. Choose one';
+
+  @override
+  String get recordsAhead => 'That day is still to come';
+
+  @override
+  String get recordsDiscard => 'Discard';
+
+  @override
+  String get recordsDiscardAsk => 'Leave without saving?';
+
+  @override
+  String get recordsDiscardSub => 'What you checked is lost.';
+
+  @override
+  String get recordsStay => 'Keep checking';
+
+  @override
+  String get recordsDiscarded => 'Discarded. Nothing was saved';
+
+  @override
+  String get recordsSaved => 'Saved';
+
+  @override
+  String recordsSavedWhere(String title, String category) {
+    return '$title is in $category, with the original.';
+  }
+
+  @override
+  String get recordsPaperSaved => 'Original saved';
+
+  @override
+  String recordsPaperSavedWhere(String category) {
+    return 'It is in $category as a document only. Your scores do not change.';
+  }
+
+  @override
+  String recordsDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n values are still drafts',
+      one: '1 value is still a draft',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordsCameIn(int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n new records came in from $name.',
+      one: '1 new record came in from $name.',
+      zero: '$name has nothing new.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsSeeRecord => 'See the record';
+
+  @override
+  String get recordsSeeRecords => 'See the records';
+
+  @override
+  String get recordsDone => 'Done';
+
+  @override
+  String get recordsBodyMap => 'Body map';
+
+  @override
+  String get recordsFigure => 'Body, front view. Choose a part';
+
+  @override
+  String get recordsAllParts => 'All body parts';
+
+  @override
+  String get recordsPartsHint => 'Heart, sleep, cholesterol';
+
+  @override
+  String get recordsWatch => 'Keep an eye on this';
+
+  @override
+  String get recordsWatchList => 'Keep an eye on';
+
+  @override
+  String get recordsNothingFound => 'Nothing stands out';
+
+  @override
+  String recordsAskAbout(String values) {
+    return 'Ask a doctor about $values.';
+  }
+
+  @override
+  String get recordsLookAt => 'Needs a look';
+
+  @override
+  String get recordsRest => 'The rest';
+
+  @override
+  String recordsAllOf(String n) {
+    return 'All $n';
+  }
+
+  @override
+  String recordsNoPart(String typed) {
+    return 'Nothing for “$typed”';
+  }
+
+  @override
+  String get recordsClearSearch => 'Clear search';
+
+  @override
+  String recordsSayPart(String part, String score, String state) {
+    return '$part, $score of 100, $state';
+  }
+
+  @override
+  String get recordsScoresNote =>
+      'Scores come from your labs and papers. They are not a diagnosis. Talk to a doctor before you act on them.';
+
+  @override
+  String get recordsScoreNote => 'The score is not a diagnosis. Ask a doctor before you act on it.';
+
+  @override
+  String get recordsNoScores => 'No scores yet';
+
+  @override
+  String get recordsNoScoresWords => 'They come from your lab reports.';
+
+  @override
+  String get recordsOf100 => 'of 100';
+
+  @override
+  String get recordsBehind => 'Records';
+
+  @override
+  String get recordsAllTests => 'All tests';
+
+  @override
+  String get recordsTrack => 'Track this';
+
+  @override
+  String get recordsTrackStop => 'Stop tracking';
+
+  @override
+  String recordsTracked(String part) {
+    return 'Tracking $part';
+  }
+
+  @override
+  String recordsTrackEnded(String part) {
+    return 'Stopped tracking $part';
+  }
+
+  @override
+  String get recordsShareSummary => 'Share summary';
+
+  @override
+  String recordsPartSummary(String part) {
+    return '$part summary';
+  }
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'tablets', one: 'tablet');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'capsules', one: 'capsule');

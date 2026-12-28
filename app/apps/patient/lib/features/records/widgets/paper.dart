@@ -47,9 +47,10 @@ class PaperView extends ConsumerWidget {
     ];
   }
 
+  /// Papers come from a doctor or a place. A "health centre" is no insurance, whatever its name sounds like.
   SignItem _issuer(String name) {
-    final person = name.startsWith('Dr. ');
-    return SignItem(shortName(name), obj: pictureOf(name) ?? (person ? Obj.doctor : Obj.hospital));
+    final seen = pictureOf(name), other = name.startsWith('Dr. ') ? Obj.doctor : Obj.hospital;
+    return SignItem(shortName(name), obj: seen == null || seen == Obj.insurance ? other : seen);
   }
 
   /// An allergy speaks up although it is no result.

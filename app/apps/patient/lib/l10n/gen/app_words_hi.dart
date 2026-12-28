@@ -688,6 +688,478 @@ class AppWordsHi extends AppWords {
   String get recordsShareNotVerified => 'इस डॉक्टर की जाँच नहीं हो सकी। कुछ साझा नहीं हुआ';
 
   @override
+  String get recordsCamera => 'कैमरा';
+
+  @override
+  String get recordsSayCamera => 'कैमरा, कागज़ की फ़ोटो लें';
+
+  @override
+  String get recordsPhotos => 'फ़ोटो';
+
+  @override
+  String get recordsFile => 'फ़ाइल';
+
+  @override
+  String get recordsPlace => 'अस्पताल या लैब';
+
+  @override
+  String get recordsSayPlace => 'अस्पताल या लैब, आपकी ABHA सहमति से';
+
+  @override
+  String get recordsAppleHealth => 'Apple Health';
+
+  @override
+  String get recordsHealthConnect => 'Health Connect';
+
+  @override
+  String get recordsYouCheck => 'सहेजने से पहले आप खुद जाँचते हैं।';
+
+  @override
+  String get recordsLimits => 'JPG, PNG, HEIC, PDF. 20 पन्ने, 25 MB तक';
+
+  @override
+  String get recordsCameraOff => 'कैमरा बंद है';
+
+  @override
+  String get recordsCameraWhy => 'यह सिर्फ़ आपके कागज़ों की फ़ोटो के लिए है। सहेजने से पहले आप हर एक जाँचते हैं।';
+
+  @override
+  String get recordsHealthOff => 'सेहत का डेटा पढ़ना बंद है';
+
+  @override
+  String get recordsHealthWhy => 'अनुमति दें, फिर वाइटल्स, कदम और नींद अपने आप आते हैं।';
+
+  @override
+  String get recordsSettings => 'सेटिंग खोलें';
+
+  @override
+  String get recordsPhotoInstead => 'इसके बजाय फ़ोटो चुनें';
+
+  @override
+  String get recordsTypeInstead => 'रीडिंग खुद लिखें';
+
+  @override
+  String get recordsStillOff => 'अब भी बंद है। पहले सेटिंग में अनुमति दें';
+
+  @override
+  String recordsLastSync(String day) {
+    return 'पिछला अपडेट: $day';
+  }
+
+  @override
+  String get recordsNoSync => 'अभी अपडेट नहीं हुआ';
+
+  @override
+  String get recordsWithConsent => 'सिर्फ़ आपकी ABHA सहमति से';
+
+  @override
+  String get recordsFindAnother => 'कोई और खोजें';
+
+  @override
+  String get recordsNoPlace => 'अभी कोई अस्पताल नहीं जुड़ा';
+
+  @override
+  String get recordsNoPlaceWords => 'ABHA से उनकी रिपोर्ट अपने आप यहाँ आती हैं।';
+
+  @override
+  String get recordsUploading => 'भेज रहे हैं';
+
+  @override
+  String get recordsReading => 'पढ़ रहे हैं';
+
+  @override
+  String get recordsStopped => 'रुक गया';
+
+  @override
+  String recordsSayWait(String what, String percent) {
+    return '$what, $percent प्रतिशत';
+  }
+
+  @override
+  String recordsPages(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n पन्ने', one: '1 पन्ना');
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsNotSaved => 'अभी कुछ नहीं सहेजा';
+
+  @override
+  String get recordsCancelled => 'रद्द किया। कुछ नहीं सहेजा';
+
+  @override
+  String get recordsLeft => 'कुछ नहीं सहेजा';
+
+  @override
+  String get recordsUploadStopped => 'भेजना रुक गया';
+
+  @override
+  String get recordsUploadStoppedWords => 'फ़ाइल आपके फ़ोन में ही है। फिर कोशिश करने से दूसरी कॉपी नहीं बनती।';
+
+  @override
+  String get recordsFileRefused => 'यह फ़ाइल नहीं ली जा सकती';
+
+  @override
+  String get recordsWrongType => 'यह JPG, PNG, HEIC या PDF होनी चाहिए।';
+
+  @override
+  String get recordsTooLarge => 'यह 25 MB से बड़ी है।';
+
+  @override
+  String get recordsTooManyPages => 'इसमें 20 से ज़्यादा पन्ने हैं।';
+
+  @override
+  String get recordsPickAnother => 'दूसरी चुनें';
+
+  @override
+  String get recordsUnread => 'हम इसे पढ़ नहीं सके';
+
+  @override
+  String get recordsUnreadWords => 'शायद फ़ोटो साफ़ नहीं है। फिर कोशिश करें, या अच्छी रोशनी में फ़ोटो लें।';
+
+  @override
+  String get recordsAsPaper => 'सिर्फ़ मूल कागज़ सहेजें';
+
+  @override
+  String recordsAsking(String name) {
+    return '$name से पूछ रहे हैं';
+  }
+
+  @override
+  String recordsSayFetch(String name, String what) {
+    return '$name से आप तक। $what';
+  }
+
+  @override
+  String recordsNoAnswer(String name) {
+    return '$name से जवाब नहीं मिला';
+  }
+
+  @override
+  String get recordsNoAnswerWords => 'कुछ नहीं बदला। बाद में फिर कोशिश करें।';
+
+  @override
+  String get recordsCheckTitle => 'जाँचें और सहेजें';
+
+  @override
+  String recordsPleaseCheck(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'कृपया $n मान जाँचें',
+      one: 'कृपया 1 मान जाँचें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsIsItRight => 'क्या यह सही है?';
+
+  @override
+  String recordsOr(String a, String b) {
+    return '$a या $b?';
+  }
+
+  @override
+  String get recordsNotRead => 'पढ़ा नहीं जा सका';
+
+  @override
+  String get recordsTwin => 'पहले से आपके रिकॉर्ड में है?';
+
+  @override
+  String get recordsLook => 'देखें';
+
+  @override
+  String get recordsTwinSub => 'इसे सहेजने पर दोनों रहेंगे।';
+
+  @override
+  String get recordsOpenSaved => 'सहेजा हुआ खोलें';
+
+  @override
+  String get recordsKeepBoth => 'दोनों रखें';
+
+  @override
+  String get recordsReadClearly => 'साफ़ पढ़ा गया';
+
+  @override
+  String get recordsOnPaper => 'कागज़ पर';
+
+  @override
+  String get recordsCheckedByYou => 'आपने जाँचा';
+
+  @override
+  String get recordsSavedWith => 'इसके साथ सहेजेंगे';
+
+  @override
+  String get recordsTheOriginal => 'मूल कागज़';
+
+  @override
+  String get recordsUnchanged => 'बिना बदलाव रहेगा';
+
+  @override
+  String get recordsSuggested => 'सुझाव';
+
+  @override
+  String get recordsYourChoice => 'आपकी पसंद';
+
+  @override
+  String get recordsChoose => 'चुनें कि यह कहाँ रहे';
+
+  @override
+  String get recordsSaveUnder => 'कहाँ सहेजें';
+
+  @override
+  String get recordsSaveUnderSub => 'इससे कागज़ नहीं बदलता';
+
+  @override
+  String get recordsSave => 'मेरे रिकॉर्ड में सहेजें';
+
+  @override
+  String recordsSaveOpen(String n) {
+    return 'सहेजें, $n नहीं जाँचे';
+  }
+
+  @override
+  String get recordsSaving => 'सहेज रहे हैं…';
+
+  @override
+  String get recordsDraftsNote => 'बिना जाँचे मान ड्राफ़्ट रहेंगे, स्कोर में नहीं';
+
+  @override
+  String recordsFieldKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'title': 'किस्म',
+      'issuer': 'लैब या क्लिनिक',
+      'day': 'तारीख',
+      'patient': 'मरीज़',
+      'note': 'डॉक्टर का नोट',
+      'other': 'मान',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordsSayPlease(String what) {
+    return '$what। कृपया जाँचें';
+  }
+
+  @override
+  String recordsPage(String page) {
+    return 'पन्ना $page';
+  }
+
+  @override
+  String recordsWhy(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'blurry': 'यह धुंधला है।',
+      'handwriting': 'लिखावट पढ़ी नहीं जा सकी।',
+      'other': 'हमें पक्का नहीं है।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordsCouldBe(String a, String b) {
+    return 'यह $a या $b हो सकता है।';
+  }
+
+  @override
+  String recordsWeRead(String value) {
+    return 'हमने $value पढ़ा।';
+  }
+
+  @override
+  String get recordsWhichOne => 'कागज़ पर कौन सा है?';
+
+  @override
+  String get recordsValue => 'मान';
+
+  @override
+  String recordsValueIn(String unit) {
+    return 'मान, $unit में';
+  }
+
+  @override
+  String get recordsAsOnPaper => 'ठीक जैसा कागज़ पर है। न पढ़ पाएँ तो खाली छोड़ें।';
+
+  @override
+  String get recordsCorrect => 'यह सही है';
+
+  @override
+  String get recordsCorrection => 'सुधार सहेजें';
+
+  @override
+  String get recordsLeaveBlank => 'खाली छोड़ें';
+
+  @override
+  String get recordsSeeOriginal => 'मूल कागज़ देखें';
+
+  @override
+  String get recordsNotADay => 'यह तारीख नहीं है। एक चुनें';
+
+  @override
+  String get recordsAhead => 'वह दिन अभी आना है';
+
+  @override
+  String get recordsDiscard => 'हटाएँ';
+
+  @override
+  String get recordsDiscardAsk => 'बिना सहेजे जाएँ?';
+
+  @override
+  String get recordsDiscardSub => 'आपने जो जाँचा, वह चला जाएगा।';
+
+  @override
+  String get recordsStay => 'जाँचते रहें';
+
+  @override
+  String get recordsDiscarded => 'हटा दिया। कुछ नहीं सहेजा';
+
+  @override
+  String get recordsSaved => 'सहेज लिया';
+
+  @override
+  String recordsSavedWhere(String title, String category) {
+    return '$title, मूल कागज़ के साथ, यहाँ है: $category.';
+  }
+
+  @override
+  String get recordsPaperSaved => 'मूल कागज़ सहेज लिया';
+
+  @override
+  String recordsPaperSavedWhere(String category) {
+    return 'यह सिर्फ़ कागज़ के रूप में यहाँ है: $category. आपके स्कोर नहीं बदलते।';
+  }
+
+  @override
+  String recordsDrafts(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n मान अभी ड्राफ़्ट हैं',
+      one: '1 मान अभी ड्राफ़्ट है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordsCameIn(int n, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$name से $n नए रिकॉर्ड आए।',
+      one: '$name से 1 नया रिकॉर्ड आया।',
+      zero: '$name से कुछ नया नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordsSeeRecord => 'रिकॉर्ड देखें';
+
+  @override
+  String get recordsSeeRecords => 'रिकॉर्ड देखें';
+
+  @override
+  String get recordsDone => 'हो गया';
+
+  @override
+  String get recordsBodyMap => 'शरीर का नक्शा';
+
+  @override
+  String get recordsFigure => 'शरीर, सामने से। एक हिस्सा चुनें';
+
+  @override
+  String get recordsAllParts => 'शरीर के सब हिस्से';
+
+  @override
+  String get recordsPartsHint => 'दिल, sleep, cholesterol';
+
+  @override
+  String get recordsWatch => 'इस पर नज़र रखें';
+
+  @override
+  String get recordsWatchList => 'इन पर नज़र रखें';
+
+  @override
+  String get recordsNothingFound => 'कुछ अलग नहीं दिखा';
+
+  @override
+  String recordsAskAbout(String values) {
+    return 'डॉक्टर से पूछें: $values.';
+  }
+
+  @override
+  String get recordsLookAt => 'ध्यान दें';
+
+  @override
+  String get recordsRest => 'बाकी';
+
+  @override
+  String recordsAllOf(String n) {
+    return 'सभी $n';
+  }
+
+  @override
+  String recordsNoPart(String typed) {
+    return '“$typed” के लिए कुछ नहीं';
+  }
+
+  @override
+  String get recordsClearSearch => 'खोज हटाएँ';
+
+  @override
+  String recordsSayPart(String part, String score, String state) {
+    return '$part, 100 में से $score, $state';
+  }
+
+  @override
+  String get recordsScoresNote =>
+      'स्कोर आपकी जाँचों और कागज़ों से बनते हैं। ये बीमारी की पहचान नहीं हैं। कुछ करने से पहले डॉक्टर से बात करें।';
+
+  @override
+  String get recordsScoreNote => 'स्कोर बीमारी की पहचान नहीं है। कुछ करने से पहले डॉक्टर से पूछें।';
+
+  @override
+  String get recordsNoScores => 'अभी कोई स्कोर नहीं';
+
+  @override
+  String get recordsNoScoresWords => 'ये आपकी लैब रिपोर्ट से बनते हैं।';
+
+  @override
+  String get recordsOf100 => '100 में से';
+
+  @override
+  String get recordsBehind => 'रिकॉर्ड';
+
+  @override
+  String get recordsAllTests => 'सभी जाँचें';
+
+  @override
+  String get recordsTrack => 'इसे ट्रैक करें';
+
+  @override
+  String get recordsTrackStop => 'ट्रैक करना बंद करें';
+
+  @override
+  String recordsTracked(String part) {
+    return '$part ट्रैक हो रहा है';
+  }
+
+  @override
+  String recordsTrackEnded(String part) {
+    return '$part को ट्रैक करना बंद';
+  }
+
+  @override
+  String get recordsShareSummary => 'सारांश साझा करें';
+
+  @override
+  String recordsPartSummary(String part) {
+    return '$part का सारांश';
+  }
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'गोलियाँ', one: 'गोली');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'बूँदें', one: 'बूँद');

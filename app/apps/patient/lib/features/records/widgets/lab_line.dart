@@ -16,12 +16,13 @@ class LabLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.words, v = value, number = num.tryParse(v.value ?? '')?.toDouble();
-    final quiet = quietFlags.contains(v.flag), range = v.rangeText, entry = entryWords(context, v.entry);
+    final unchecked = v.entry == LabValueEntry.notChecked, quiet = quietFlags.contains(v.flag), range = v.rangeText;
+    final entry = unchecked ? null : entryWords(context, v.entry);
     return EmdLab(
       name: v.name,
       value: v.value ?? w.recordsBlank,
       unit: v.value == null ? null : v.unit,
-      flag: quiet ? null : context.flagWord(v.flag),
+      flag: unchecked ? w.recordsNotChecked : (quiet ? null : context.flagWord(v.flag)),
       tone: quiet ? Tone.muted : flagTone(v.flag),
       range: number == null || (v.rangeLow == null && v.rangeHigh == null) ? null : _range(context, number),
       note: [if (range != null) w.recordsLabRange(range), ?entry].join(', ').orNull,
