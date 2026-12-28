@@ -1,0 +1,110 @@
+{
+  "researchTitle": "New research",
+  "researchTopics": "Choose topics",
+  "researchTopicsStay": "Your choice stays on this phone.",
+  "researchCondition": "{condition, select, diabetes{Diabetes} bloodPressure{Blood pressure} other{Asthma}}",
+  "@researchCondition": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
+  "researchDone": "Done",
+  "researchOnPhone": "Matched on this phone. We do not see what you read",
+  "researchNew": "{n, plural, other{{n} new for you}}",
+  "@researchNew": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "researchAllRead": "All read",
+  "researchNone": "No study for you yet",
+  "researchSample": "Sample: {title}",
+  "@researchSample": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "researchSure": "{strength, select, early{Early signs} moderate{Some evidence} strong{Strong evidence} other{Very strong evidence}}",
+  "@researchSure": {
+    "placeholders": {
+      "strength": {
+        "type": "String"
+      }
+    }
+  },
+  "researchSaySure": "How sure is this? {sure}, {level} of {levels}",
+  "@researchSaySure": {
+    "placeholders": {
+      "sure": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      },
+      "levels": {
+        "type": "int"
+      }
+    }
+  },
+  "researchSafety": "Safety notices",
+  "researchNoNotice": "None for your medicines",
+  "researchCheckedNow": "Checked today",
+  "researchOpenNotice": "Open the notice",
+  "researchNeverAlone": "Never change a medicine alone",
+  "researchStudy": "Study",
+  "researchOpen": "Open the study",
+  "researchGone": "This study is no longer here",
+  "researchAsk": "Ask {doctor}",
+  "@researchAsk": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "researchFindDoctor": "Find a doctor to ask",
+  "researchStudies": "{n, plural, =1{Study} other{Studies}}",
+  "@researchStudies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "researchPeople": "People",
+  "researchIndia": "From India",
+  "researchOf": "{n, plural, =0{None} other{{n} of {all}}}",
+  "@researchOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "researchNotKnown": "Not known",
+  "researchCheckedBy": "Checked by",
+  "researchCheckedNobody": "Nobody yet",
+  "researchInIndia": "In India",
+  "researchNotSold": "Not sold yet",
+  "researchMore": "Details",
+  "researchWho": "Who took part",
+  "researchKind": "Kind",
+  "researchDesign": "{design, select, review{Many studies together} trial{A trial} other{People were watched}}",
+  "@researchDesign": {
+    "placeholders": {
+      "design": {
+        "type": "String"
+      }
+    }
+  },
+  "researchPublished": "Published"
+}

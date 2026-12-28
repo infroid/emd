@@ -15,7 +15,7 @@ List<EmdScreen> privacyScreens() => [
   EmdScreen('compliance', '/privacy/consent', (_) => const ComplianceScreen()),
   EmdScreen('privacyNotice', '/privacy/notice', (p) => PrivacyNoticeScreen(tab: p['tab']), open: true),
   EmdScreen('dataRights', '/privacy/rights', (_) => const DataRightsScreen()),
-  EmdScreen('grievance', '/privacy/complaint', (_) => const GrievanceScreen()),
+  EmdScreen('grievance', '/privacy/complaint', (_) => const GrievanceScreen(), open: true),
   EmdScreen('aiAccess', '/privacy/ai', (_) => const AiAccessScreen()),
   EmdScreen(
     'consentArtefact',

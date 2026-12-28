@@ -617,7 +617,7 @@
   "privacyOfficerCall": "Call",
   "privacyOfficerMissing": "Nobody is named yet. Your complaint in the app still counts.",
   "privacyComplainAbout": "What is it about?",
-  "privacyComplainTopic": "{topic, select, dataUse{My data} abha{ABHA} doctor{A doctor} pharmacy{Pharmacy} insuranceClaim{Insurance} payment{Payment} other{Something else}}",
+  "privacyComplainTopic": "{topic, select, dataUse{Your data} abha{ABHA} doctor{A doctor} pharmacy{Pharmacy} insuranceClaim{Insurance} payment{Payment} other{Something else}}",
   "@privacyComplainTopic": {
     "placeholders": {
       "topic": {

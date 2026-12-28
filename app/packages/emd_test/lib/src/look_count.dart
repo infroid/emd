@@ -25,6 +25,9 @@ class LookCount {
   final long = <String>[];
   int filled = 0;
 
+  /// The slab of the last rows: its switches are one group.
+  Element? _slab;
+
   /// A picture, a dial, a chart: every page needs one.
   bool hasPicture = false;
 
@@ -39,6 +42,7 @@ class LookCount {
 
   void _visit(Element e, Element? group, {required bool inHead}) {
     final w = e.widget;
+    if (w is EmdSlab) _slab = e;
     if (w is EmdBubble || w is EmdTabBar || (w is Offstage && w.offstage)) return;
     final head = inHead || w is EmdHead || w is EmdBigHead, own = group ?? (_isGroup(w) ? e : null);
     if (e is RenderObjectElement && _seen(e.renderObject)) {
@@ -47,7 +51,7 @@ class LookCount {
           _read(text.text.toPlainText(includePlaceholders: false));
         case final RenderRelief relief when !head:
           if (relief.isUp && !_isWell(own?.widget)) raised.add(own ?? e);
-          if (relief.isDent) pressed.add(own ?? e);
+          if (relief.isDent) pressed.add(own?.widget is EmdSwitch ? _slab ?? own! : own ?? e);
       }
     }
     if (_isPicture(w) && _seen(e.renderObject)) hasPicture = true;

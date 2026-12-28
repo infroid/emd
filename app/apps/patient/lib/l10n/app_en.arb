@@ -4939,7 +4939,7 @@
   "privacyOfficerCall": "Call",
   "privacyOfficerMissing": "Nobody is named yet. Your complaint in the app still counts.",
   "privacyComplainAbout": "What is it about?",
-  "privacyComplainTopic": "{topic, select, dataUse{My data} abha{ABHA} doctor{A doctor} pharmacy{Pharmacy} insuranceClaim{Insurance} payment{Payment} other{Something else}}",
+  "privacyComplainTopic": "{topic, select, dataUse{Your data} abha{ABHA} doctor{A doctor} pharmacy{Pharmacy} insuranceClaim{Insurance} payment{Payment} other{Something else}}",
   "@privacyComplainTopic": {
     "placeholders": {
       "topic": {
@@ -5204,7 +5204,6 @@
   "profileSilenceSub": "This phone will not ring for any dose.",
   "profileSilence": "Switch off",
   "profileKeepRinging": "Keep them on",
-  "profileCantNotify": "This phone blocks our notifications",
   "profileOnlyHere": "Only on this phone",
   "profileOnlyHereWhy": "If you lose it, your readings are gone.",
   "profileSkill": "{skill, select, trends{Trends and alerts} readReports{Read lab reports} speech{Hindi and English speech} plainWords{Plain words} other{{skill}}}",
@@ -5866,6 +5865,173 @@
       }
     }
   },
+  "remindersTitle": "Reminders",
+  "remindersAdd": "Add a reminder",
+  "remindersEveryDay": "Every day",
+  "remindersEach": "{day}s",
+  "@remindersEach": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersBrief": "Morning brief",
+  "remindersWeek": "Your week",
+  "remindersMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
+  "@remindersMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersOwn": "Reminder",
+  "remindersSay": "{name}, {time}, reminder",
+  "@remindersSay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersQuiet": "Quiet hours",
+  "remindersQuietOn": "Keep it quiet",
+  "remindersStillRing": "Your own reminders and SOS still ring",
+  "remindersFromTo": "{from} to {to}",
+  "@remindersFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersFrom": "From",
+  "remindersTo": "Until",
+  "remindersTime": "Time",
+  "remindersDone": "Done",
+  "remindersOpenBrief": "Open the brief",
+  "remindersOpenWeek": "Open your week",
+  "remindersOpenMeasure": "See your readings",
+  "remindersTest": "Test on this phone",
+  "remindersOffline": "Works without internet",
+  "remindersTestSoon": "A test rings in 10 seconds",
+  "remindersTestRings": "Test: your reminders ring",
+  "remindersOff": "Off",
+  "researchTitle": "New research",
+  "researchTopics": "Choose topics",
+  "researchTopicsStay": "Your choice stays on this phone.",
+  "researchCondition": "{condition, select, diabetes{Diabetes} bloodPressure{Blood pressure} other{Asthma}}",
+  "@researchCondition": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
+  "researchDone": "Done",
+  "researchOnPhone": "Matched on this phone. We do not see what you read",
+  "researchNew": "{n, plural, other{{n} new for you}}",
+  "@researchNew": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "researchAllRead": "All read",
+  "researchNone": "No study for you yet",
+  "researchSample": "Sample: {title}",
+  "@researchSample": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "researchSure": "{strength, select, early{Early signs} moderate{Some evidence} strong{Strong evidence} other{Very strong evidence}}",
+  "@researchSure": {
+    "placeholders": {
+      "strength": {
+        "type": "String"
+      }
+    }
+  },
+  "researchSaySure": "How sure is this? {sure}, {level} of {levels}",
+  "@researchSaySure": {
+    "placeholders": {
+      "sure": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      },
+      "levels": {
+        "type": "int"
+      }
+    }
+  },
+  "researchSafety": "Safety notices",
+  "researchNoNotice": "None for your medicines",
+  "researchCheckedNow": "Checked today",
+  "researchOpenNotice": "Open the notice",
+  "researchNeverAlone": "Never change a medicine alone",
+  "researchStudy": "Study",
+  "researchOpen": "Open the study",
+  "researchGone": "This study is no longer here",
+  "researchAsk": "Ask {doctor}",
+  "@researchAsk": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "researchFindDoctor": "Find a doctor to ask",
+  "researchStudies": "{n, plural, =1{Study} other{Studies}}",
+  "@researchStudies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "researchPeople": "People",
+  "researchIndia": "From India",
+  "researchOf": "{n, plural, =0{None} other{{n} of {all}}}",
+  "@researchOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "researchNotKnown": "Not known",
+  "researchCheckedBy": "Checked by",
+  "researchCheckedNobody": "Nobody yet",
+  "researchInIndia": "In India",
+  "researchNotSold": "Not sold yet",
+  "researchMore": "Details",
+  "researchWho": "Who took part",
+  "researchKind": "Kind",
+  "researchDesign": "{design, select, review{Many studies together} trial{A trial} other{People were watched}}",
+  "@researchDesign": {
+    "placeholders": {
+      "design": {
+        "type": "String"
+      }
+    }
+  },
+  "researchPublished": "Published",
   "startApp": "EaseMyDisease",
   "startWhat": "Your health in one place",
   "startRecords": "Records",
@@ -7122,7 +7288,7 @@
   "visitsCallEnded": "Call ended. Notes come once your doctor writes them",
   "visitsLeftBefore": "You left before connecting",
   "visitsReconnecting": "Reconnecting…",
-  "visitsHeld": "{n, plural, =0{Your doctor knows that you were cut off.} other{We hold your time for {n} minutes.}}",
+  "visitsHeld": "{n, plural, =0{We keep trying.} other{We hold your time for {n} minutes.}}",
   "@visitsHeld": {
     "placeholders": {
       "n": {
@@ -8099,5 +8265,7 @@
       }
     }
   },
-  "newsCopy": "Your data copy is ready"
+  "newsCopy": "Your data copy is ready",
+  "notifyBlocked": "This phone blocks our notifications",
+  "notifySettings": "Settings"
 }

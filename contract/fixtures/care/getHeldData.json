@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "My AI assistant",
+      "name": "Your AI assistant",
       "kind": "ai_assistant",
       "recordKinds": [
         "prescription",

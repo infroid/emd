@@ -6756,7 +6756,7 @@ class AppWordsEn extends AppWords {
   @override
   String privacyComplainTopic(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
-      'dataUse': 'My data',
+      'dataUse': 'Your data',
       'abha': 'ABHA',
       'doctor': 'A doctor',
       'pharmacy': 'Pharmacy',
@@ -7201,9 +7201,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get profileKeepRinging => 'Keep them on';
-
-  @override
-  String get profileCantNotify => 'This phone blocks our notifications';
 
   @override
   String get profileOnlyHere => 'Only on this phone';
@@ -8105,6 +8102,235 @@ class AppWordsEn extends AppWords {
   String recordsPartSummary(String part) {
     return '$part summary';
   }
+
+  @override
+  String get remindersTitle => 'Reminders';
+
+  @override
+  String get remindersAdd => 'Add a reminder';
+
+  @override
+  String get remindersEveryDay => 'Every day';
+
+  @override
+  String remindersEach(String day) {
+    return '${day}s';
+  }
+
+  @override
+  String get remindersBrief => 'Morning brief';
+
+  @override
+  String get remindersWeek => 'Your week';
+
+  @override
+  String remindersMedicines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n medicines', one: '1 medicine');
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersOwn => 'Reminder';
+
+  @override
+  String remindersSay(String name, String time) {
+    return '$name, $time, reminder';
+  }
+
+  @override
+  String get remindersQuiet => 'Quiet hours';
+
+  @override
+  String get remindersQuietOn => 'Keep it quiet';
+
+  @override
+  String get remindersStillRing => 'Your own reminders and SOS still ring';
+
+  @override
+  String remindersFromTo(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get remindersFrom => 'From';
+
+  @override
+  String get remindersTo => 'Until';
+
+  @override
+  String get remindersTime => 'Time';
+
+  @override
+  String get remindersDone => 'Done';
+
+  @override
+  String get remindersOpenBrief => 'Open the brief';
+
+  @override
+  String get remindersOpenWeek => 'Open your week';
+
+  @override
+  String get remindersOpenMeasure => 'See your readings';
+
+  @override
+  String get remindersTest => 'Test on this phone';
+
+  @override
+  String get remindersOffline => 'Works without internet';
+
+  @override
+  String get remindersTestSoon => 'A test rings in 10 seconds';
+
+  @override
+  String get remindersTestRings => 'Test: your reminders ring';
+
+  @override
+  String get remindersOff => 'Off';
+
+  @override
+  String get researchTitle => 'New research';
+
+  @override
+  String get researchTopics => 'Choose topics';
+
+  @override
+  String get researchTopicsStay => 'Your choice stays on this phone.';
+
+  @override
+  String researchCondition(String condition) {
+    String _temp0 = intl.Intl.selectLogic(condition, {
+      'diabetes': 'Diabetes',
+      'bloodPressure': 'Blood pressure',
+      'other': 'Asthma',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get researchDone => 'Done';
+
+  @override
+  String get researchOnPhone => 'Matched on this phone. We do not see what you read';
+
+  @override
+  String researchNew(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n new for you');
+    return '$_temp0';
+  }
+
+  @override
+  String get researchAllRead => 'All read';
+
+  @override
+  String get researchNone => 'No study for you yet';
+
+  @override
+  String researchSample(String title) {
+    return 'Sample: $title';
+  }
+
+  @override
+  String researchSure(String strength) {
+    String _temp0 = intl.Intl.selectLogic(strength, {
+      'early': 'Early signs',
+      'moderate': 'Some evidence',
+      'strong': 'Strong evidence',
+      'other': 'Very strong evidence',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String researchSaySure(String sure, int level, int levels) {
+    return 'How sure is this? $sure, $level of $levels';
+  }
+
+  @override
+  String get researchSafety => 'Safety notices';
+
+  @override
+  String get researchNoNotice => 'None for your medicines';
+
+  @override
+  String get researchCheckedNow => 'Checked today';
+
+  @override
+  String get researchOpenNotice => 'Open the notice';
+
+  @override
+  String get researchNeverAlone => 'Never change a medicine alone';
+
+  @override
+  String get researchStudy => 'Study';
+
+  @override
+  String get researchOpen => 'Open the study';
+
+  @override
+  String get researchGone => 'This study is no longer here';
+
+  @override
+  String researchAsk(String doctor) {
+    return 'Ask $doctor';
+  }
+
+  @override
+  String get researchFindDoctor => 'Find a doctor to ask';
+
+  @override
+  String researchStudies(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Studies', one: 'Study');
+    return '$_temp0';
+  }
+
+  @override
+  String get researchPeople => 'People';
+
+  @override
+  String get researchIndia => 'From India';
+
+  @override
+  String researchOf(int n, int all) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n of $all', zero: 'None');
+    return '$_temp0';
+  }
+
+  @override
+  String get researchNotKnown => 'Not known';
+
+  @override
+  String get researchCheckedBy => 'Checked by';
+
+  @override
+  String get researchCheckedNobody => 'Nobody yet';
+
+  @override
+  String get researchInIndia => 'In India';
+
+  @override
+  String get researchNotSold => 'Not sold yet';
+
+  @override
+  String get researchMore => 'Details';
+
+  @override
+  String get researchWho => 'Who took part';
+
+  @override
+  String get researchKind => 'Kind';
+
+  @override
+  String researchDesign(String design) {
+    String _temp0 = intl.Intl.selectLogic(design, {
+      'review': 'Many studies together',
+      'trial': 'A trial',
+      'other': 'People were watched',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get researchPublished => 'Published';
 
   @override
   String get startApp => 'EaseMyDisease';
@@ -9746,7 +9972,7 @@ class AppWordsEn extends AppWords {
       n,
       locale: localeName,
       other: 'We hold your time for $n minutes.',
-      zero: 'Your doctor knows that you were cut off.',
+      zero: 'We keep trying.',
     );
     return '$_temp0';
   }
@@ -11178,4 +11404,10 @@ class AppWordsEn extends AppWords {
 
   @override
   String get newsCopy => 'Your data copy is ready';
+
+  @override
+  String get notifyBlocked => 'This phone blocks our notifications';
+
+  @override
+  String get notifySettings => 'Settings';
 }

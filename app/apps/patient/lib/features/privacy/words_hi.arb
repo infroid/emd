@@ -215,7 +215,7 @@
   "privacyOfficerCall": "कॉल करें",
   "privacyOfficerMissing": "अभी कोई तय नहीं है। ऐप में की गई शिकायत फिर भी मान्य है।",
   "privacyComplainAbout": "यह किस बारे में है?",
-  "privacyComplainTopic": "{topic, select, dataUse{मेरा डेटा} abha{ABHA} doctor{डॉक्टर} pharmacy{फ़ार्मेसी} insuranceClaim{बीमा} payment{भुगतान} other{कुछ और}}",
+  "privacyComplainTopic": "{topic, select, dataUse{आपका डेटा} abha{ABHA} doctor{डॉक्टर} pharmacy{फ़ार्मेसी} insuranceClaim{बीमा} payment{भुगतान} other{कुछ और}}",
   "privacyComplainTopicMissing": "चुनें कि यह किस बारे में है",
   "privacyComplainText": "क्या हुआ?",
   "privacyComplainTextMissing": "लिखें कि क्या हुआ",

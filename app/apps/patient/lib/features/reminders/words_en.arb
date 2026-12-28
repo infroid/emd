@@ -1,0 +1,61 @@
+{
+  "remindersTitle": "Reminders",
+  "remindersAdd": "Add a reminder",
+  "remindersEveryDay": "Every day",
+  "remindersEach": "{day}s",
+  "@remindersEach": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersBrief": "Morning brief",
+  "remindersWeek": "Your week",
+  "remindersMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
+  "@remindersMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersOwn": "Reminder",
+  "remindersSay": "{name}, {time}, reminder",
+  "@remindersSay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersQuiet": "Quiet hours",
+  "remindersQuietOn": "Keep it quiet",
+  "remindersStillRing": "Your own reminders and SOS still ring",
+  "remindersFromTo": "{from} to {to}",
+  "@remindersFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersFrom": "From",
+  "remindersTo": "Until",
+  "remindersTime": "Time",
+  "remindersDone": "Done",
+  "remindersOpenBrief": "Open the brief",
+  "remindersOpenWeek": "Open your week",
+  "remindersOpenMeasure": "See your readings",
+  "remindersTest": "Test on this phone",
+  "remindersOffline": "Works without internet",
+  "remindersTestSoon": "A test rings in 10 seconds",
+  "remindersTestRings": "Test: your reminders ring",
+  "remindersOff": "Off"
+}

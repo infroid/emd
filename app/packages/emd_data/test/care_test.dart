@@ -276,10 +276,10 @@ void main() {
     });
 
     test('a stopped assistant is gone at once', () async {
-      expect(await receivers(), contains('My AI assistant'));
+      expect(await receivers(), contains('Your AI assistant'));
       expect((await rights.stopAiAssistant('ai1')).stoppedAt, h.clock.now());
       expect(await h.load(aiAssistantsProvider), isEmpty);
-      expect(await receivers(), isNot(contains('My AI assistant')));
+      expect(await receivers(), isNot(contains('Your AI assistant')));
       await expectLater(rights.stopAiAssistant('ai1'), refused('assistant_not_found'));
     });
 

@@ -4,7 +4,7 @@
       "id": "res1",
       "sample": true,
       "title": "Walking after meals and sugar",
-      "summary": "Sample text. What the studies found goes here in two plain sentences.",
+      "summary": "What it found, in two plain sentences.",
       "conditions": [
         "type_2_diabetes"
       ],
@@ -24,7 +24,7 @@
       "id": "res2",
       "sample": true,
       "title": "A new medicine",
-      "summary": "Sample text. What the trial found goes here in two plain sentences.",
+      "summary": "What it found, in two plain sentences.",
       "conditions": [
         "type_2_diabetes"
       ],
@@ -45,7 +45,7 @@
       "id": "res3",
       "sample": true,
       "title": "Sleep and blood pressure",
-      "summary": "Sample text. What the study found goes here in two plain sentences.",
+      "summary": "What it found, in two plain sentences.",
       "conditions": [
         "hypertension"
       ],

@@ -77,7 +77,6 @@
   "profileSilenceSub": "यह फ़ोन किसी भी खुराक पर नहीं बजेगा।",
   "profileSilence": "बंद करें",
   "profileKeepRinging": "चालू रखें",
-  "profileCantNotify": "यह फ़ोन हमारी सूचनाएँ रोकता है",
   "profileOnlyHere": "सिर्फ़ इस फ़ोन पर",
   "profileOnlyHereWhy": "फ़ोन खोया तो आपकी माप भी चली जाएगी।",
   "profileSkill": "{skill, select, trends{रुझान और चेतावनी} readReports{लैब रिपोर्ट पढ़ना} speech{हिन्दी और अंग्रेज़ी बोली} plainWords{आसान शब्द} other{{skill}}}",

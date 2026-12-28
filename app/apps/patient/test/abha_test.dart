@@ -2,6 +2,7 @@ import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:emd_ui/emd_ui.dart';
+import 'package:flutter/widgets.dart';
 
 void main() {
   setUpAll(loadLetters);
@@ -124,7 +125,7 @@ void main() {
       await phone.press('Add a child');
       await phone.press('Next, the paper');
       expect(find.text('Enter the name'), findsOneWidget);
-      await tester.enterText(find.bySemanticsLabel('Name on the birth certificate').first, 'Dev Patel');
+      await tester.enterText(find.byType(EditableText).first, 'Dev Patel');
       await phone.press(RegExp('^Date of birth'));
       await phone.press('Set');
       await phone.press('Male');

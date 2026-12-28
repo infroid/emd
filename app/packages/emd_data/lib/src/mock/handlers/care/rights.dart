@@ -29,8 +29,13 @@ Object? _askForCopy(MockCall c) {
     request
       ..['state'] = 'done'
       ..['files'] = [
-        fileRef(id, download ? 'My data.pdf' : 'My data, summary.pdf', 'application/pdf', download ? 5324800 : 184320),
-        if (download) fileRef('$id-fhir', 'My data, FHIR R4.json', 'application/fhir+json', 3993600),
+        fileRef(
+          id,
+          download ? 'Your data.pdf' : 'Your data, summary.pdf',
+          'application/pdf',
+          download ? 5324800 : 184320,
+        ),
+        if (download) fileRef('$id-fhir', 'Your data, FHIR R4.json', 'application/fhir+json', 3993600),
       ];
   });
   return request;

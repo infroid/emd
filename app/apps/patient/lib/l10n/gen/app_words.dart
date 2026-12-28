@@ -9824,7 +9824,7 @@ abstract class AppWords {
   /// No description provided for @privacyComplainTopic.
   ///
   /// In en, this message translates to:
-  /// **'{topic, select, dataUse{My data} abha{ABHA} doctor{A doctor} pharmacy{Pharmacy} insuranceClaim{Insurance} payment{Payment} other{Something else}}'**
+  /// **'{topic, select, dataUse{Your data} abha{ABHA} doctor{A doctor} pharmacy{Pharmacy} insuranceClaim{Insurance} payment{Payment} other{Something else}}'**
   String privacyComplainTopic(String topic);
 
   /// No description provided for @privacyComplainTopicMissing.
@@ -10600,12 +10600,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Keep them on'**
   String get profileKeepRinging;
-
-  /// No description provided for @profileCantNotify.
-  ///
-  /// In en, this message translates to:
-  /// **'This phone blocks our notifications'**
-  String get profileCantNotify;
 
   /// No description provided for @profileOnlyHere.
   ///
@@ -12064,6 +12058,372 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{part} summary'**
   String recordsPartSummary(String part);
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a reminder'**
+  String get remindersAdd;
+
+  /// No description provided for @remindersEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get remindersEveryDay;
+
+  /// No description provided for @remindersEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}s'**
+  String remindersEach(String day);
+
+  /// No description provided for @remindersBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning brief'**
+  String get remindersBrief;
+
+  /// No description provided for @remindersWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week'**
+  String get remindersWeek;
+
+  /// No description provided for @remindersMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 medicine} other{{n} medicines}}'**
+  String remindersMedicines(int n);
+
+  /// No description provided for @remindersOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get remindersOwn;
+
+  /// No description provided for @remindersSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {time}, reminder'**
+  String remindersSay(String name, String time);
+
+  /// No description provided for @remindersQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get remindersQuiet;
+
+  /// No description provided for @remindersQuietOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it quiet'**
+  String get remindersQuietOn;
+
+  /// No description provided for @remindersStillRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own reminders and SOS still ring'**
+  String get remindersStillRing;
+
+  /// No description provided for @remindersFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String remindersFromTo(String from, String to);
+
+  /// No description provided for @remindersFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get remindersFrom;
+
+  /// No description provided for @remindersTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get remindersTo;
+
+  /// No description provided for @remindersTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get remindersTime;
+
+  /// No description provided for @remindersDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get remindersDone;
+
+  /// No description provided for @remindersOpenBrief.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the brief'**
+  String get remindersOpenBrief;
+
+  /// No description provided for @remindersOpenWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your week'**
+  String get remindersOpenWeek;
+
+  /// No description provided for @remindersOpenMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'See your readings'**
+  String get remindersOpenMeasure;
+
+  /// No description provided for @remindersTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test on this phone'**
+  String get remindersTest;
+
+  /// No description provided for @remindersOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Works without internet'**
+  String get remindersOffline;
+
+  /// No description provided for @remindersTestSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'A test rings in 10 seconds'**
+  String get remindersTestSoon;
+
+  /// No description provided for @remindersTestRings.
+  ///
+  /// In en, this message translates to:
+  /// **'Test: your reminders ring'**
+  String get remindersTestRings;
+
+  /// No description provided for @remindersOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get remindersOff;
+
+  /// No description provided for @researchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New research'**
+  String get researchTitle;
+
+  /// No description provided for @researchTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose topics'**
+  String get researchTopics;
+
+  /// No description provided for @researchTopicsStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice stays on this phone.'**
+  String get researchTopicsStay;
+
+  /// No description provided for @researchCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'{condition, select, diabetes{Diabetes} bloodPressure{Blood pressure} other{Asthma}}'**
+  String researchCondition(String condition);
+
+  /// No description provided for @researchDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get researchDone;
+
+  /// No description provided for @researchOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched on this phone. We do not see what you read'**
+  String get researchOnPhone;
+
+  /// No description provided for @researchNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, other{{n} new for you}}'**
+  String researchNew(int n);
+
+  /// No description provided for @researchAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'All read'**
+  String get researchAllRead;
+
+  /// No description provided for @researchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No study for you yet'**
+  String get researchNone;
+
+  /// No description provided for @researchSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample: {title}'**
+  String researchSample(String title);
+
+  /// No description provided for @researchSure.
+  ///
+  /// In en, this message translates to:
+  /// **'{strength, select, early{Early signs} moderate{Some evidence} strong{Strong evidence} other{Very strong evidence}}'**
+  String researchSure(String strength);
+
+  /// No description provided for @researchSaySure.
+  ///
+  /// In en, this message translates to:
+  /// **'How sure is this? {sure}, {level} of {levels}'**
+  String researchSaySure(String sure, int level, int levels);
+
+  /// No description provided for @researchSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety notices'**
+  String get researchSafety;
+
+  /// No description provided for @researchNoNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'None for your medicines'**
+  String get researchNoNotice;
+
+  /// No description provided for @researchCheckedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked today'**
+  String get researchCheckedNow;
+
+  /// No description provided for @researchOpenNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the notice'**
+  String get researchOpenNotice;
+
+  /// No description provided for @researchNeverAlone.
+  ///
+  /// In en, this message translates to:
+  /// **'Never change a medicine alone'**
+  String get researchNeverAlone;
+
+  /// No description provided for @researchStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get researchStudy;
+
+  /// No description provided for @researchOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the study'**
+  String get researchOpen;
+
+  /// No description provided for @researchGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This study is no longer here'**
+  String get researchGone;
+
+  /// No description provided for @researchAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {doctor}'**
+  String researchAsk(String doctor);
+
+  /// No description provided for @researchFindDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a doctor to ask'**
+  String get researchFindDoctor;
+
+  /// No description provided for @researchStudies.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Study} other{Studies}}'**
+  String researchStudies(int n);
+
+  /// No description provided for @researchPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get researchPeople;
+
+  /// No description provided for @researchIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'From India'**
+  String get researchIndia;
+
+  /// No description provided for @researchOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{None} other{{n} of {all}}}'**
+  String researchOf(int n, int all);
+
+  /// No description provided for @researchNotKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known'**
+  String get researchNotKnown;
+
+  /// No description provided for @researchCheckedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked by'**
+  String get researchCheckedBy;
+
+  /// No description provided for @researchCheckedNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody yet'**
+  String get researchCheckedNobody;
+
+  /// No description provided for @researchInIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'In India'**
+  String get researchInIndia;
+
+  /// No description provided for @researchNotSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sold yet'**
+  String get researchNotSold;
+
+  /// No description provided for @researchMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get researchMore;
+
+  /// No description provided for @researchWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who took part'**
+  String get researchWho;
+
+  /// No description provided for @researchKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get researchKind;
+
+  /// No description provided for @researchDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'{design, select, review{Many studies together} trial{A trial} other{People were watched}}'**
+  String researchDesign(String design);
+
+  /// No description provided for @researchPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Published'**
+  String get researchPublished;
 
   /// No description provided for @startApp.
   ///
@@ -14618,7 +14978,7 @@ abstract class AppWords {
   /// No description provided for @visitsHeld.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =0{Your doctor knows that you were cut off.} other{We hold your time for {n} minutes.}}'**
+  /// **'{n, plural, =0{We keep trying.} other{We hold your time for {n} minutes.}}'**
   String visitsHeld(int n);
 
   /// No description provided for @visitsPaused.
@@ -16054,6 +16414,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Your data copy is ready'**
   String get newsCopy;
+
+  /// No description provided for @notifyBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone blocks our notifications'**
+  String get notifyBlocked;
+
+  /// No description provided for @notifySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get notifySettings;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

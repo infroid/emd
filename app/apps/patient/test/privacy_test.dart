@@ -102,4 +102,86 @@ void main() {
     await phone.press(RegExp('^पूरी सूचना पढ़ें'));
     expect((phone.memory.read(phoneToolsProvider) as PretendPhone).done.last, contains('files.example.com'));
   });
+
+  group('your data', () {
+    const rights = PatientApp(first: '/privacy/rights');
+
+    testWidgets('a copy that was asked for stands on top with its day, and is not asked for twice', (tester) async {
+      final phone = await openPhone(tester, rights);
+      await phone.press(RegExp('^Download my data'));
+      expect(find.text('Data export'), findsOneWidget);
+      expect(find.text('Ref DR-4121'), findsOneWidget);
+      await phone.press(RegExp('^Download my data'));
+      expect(find.text('Data export'), findsOneWidget);
+    });
+
+    testWidgets('offline nothing was asked for', (tester) async {
+      final phone = await openPhone(tester, rights);
+      phone.server.switches.offline = true;
+      await phone.press(RegExp('^Download my data'));
+      expect(find.text('You are offline'), findsOneWidget);
+      expect(find.text('Data export'), findsNothing);
+    });
+
+    testWidgets('a nominee is chosen from the contacts, and removed', (tester) async {
+      final phone = await openPhone(tester, rights);
+      await phone.press(RegExp('^Nominee: Not chosen'));
+      await phone.press(RegExp('^Aanya Patel'));
+      await phone.press('Choose Aanya Patel');
+      expect(find.bySemanticsLabel(RegExp('^Nominee: Aanya Patel')), findsOneWidget);
+      await phone.press(RegExp('^Nominee: Aanya'));
+      await phone.press('Remove nominee');
+      expect(find.bySemanticsLabel(RegExp('^Nominee: Not chosen')), findsOneWidget);
+    });
+  });
+
+  group('a complaint', () {
+    const complaint = PatientApp(first: '/privacy/complaint');
+
+    testWidgets('needs a topic and words, and gets a reference', (tester) async {
+      final phone = await openPhone(tester, complaint);
+      final before = phone.server.list('listComplaints').length;
+      await phone.press('Write your complaint');
+      await phone.press('Send complaint');
+      expect(find.text('Write what happened'), findsOneWidget);
+      expect(phone.server.list('listComplaints'), hasLength(before));
+      await phone.press(RegExp('^What is it about'));
+      await phone.press('Your data');
+      await tester.enterText(find.byType(EditableText), 'A sample complaint');
+      await phone.press('Send complaint');
+      expect(find.textContaining('Sent. Reference GR-'), findsOneWidget);
+      expect(phone.server.list('listComplaints'), hasLength(before + 1));
+    });
+
+    testWidgets('can be read about before sign-in, but not written', (tester) async {
+      await openPhone(tester, complaint, signedIn: false);
+      expect(find.text('Sign in to write'), findsOneWidget);
+    });
+  });
+
+  group('an AI assistant', () {
+    const assistants = PatientApp(first: '/privacy/ai');
+
+    testWidgets('is stopped at once, and what it read is not taken back', (tester) async {
+      final phone = await openPhone(tester, assistants);
+      expect(find.text('6 days left'), findsOneWidget);
+      expect(find.text('What it has read cannot be taken back'), findsOneWidget);
+      await phone.press(RegExp('^Your AI assistant'));
+      await phone.press('Stop access');
+      expect(find.text('No assistant can read'), findsWidgets);
+    });
+
+    testWidgets('reads only what was picked, after its own sign-in', (tester) async {
+      final phone = await openPhone(tester, assistants);
+      await phone.press('Connect an assistant');
+      expect(find.text('Pick at least one'), findsOneWidget, reason: 'nothing is picked beforehand');
+      await phone.press('Vaccines');
+      await phone.press('Agree, pick the assistant');
+      expect(find.text('It can read nothing yet.'), findsOneWidget);
+      phone.clock.skip(const Duration(seconds: 11));
+      await phone.wait(const Duration(seconds: 11));
+      expect(find.text('It can read nothing yet.'), findsNothing);
+      expect(phone.memory.read(aiAssistantsProvider).value!.first.recordKinds, [RecordKind.immunization]);
+    });
+  });
 }

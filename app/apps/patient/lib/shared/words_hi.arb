@@ -230,5 +230,7 @@
   "newsSynced": "रिकॉर्ड अपडेट हैं",
   "newsEmergency": "आपातकालीन पहुँच का उपयोग",
   "newsBody": "{part} में बदलाव",
-  "newsCopy": "आपके डेटा की कॉपी तैयार है"
+  "newsCopy": "आपके डेटा की कॉपी तैयार है",
+  "notifyBlocked": "यह फ़ोन हमारी सूचनाएँ रोकता है",
+  "notifySettings": "सेटिंग"
 }

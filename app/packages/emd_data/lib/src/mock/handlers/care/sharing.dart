@@ -40,7 +40,7 @@ Object? _connect(MockCall c) {
     if (stopsOfSharing(c).any((stopped) => !stopped.isBefore(asked))) return;
     c.server.list('listAiAssistants').insert(0, {
       'id': id,
-      'name': 'My AI assistant',
+      'name': 'Your AI assistant',
       'recordKinds': kinds,
       'connectedAt': stamp(at),
       'endsAt': stamp(at.add(const Duration(days: 7))),

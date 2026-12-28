@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/may_notify.dart';
 import 'profile_controller.dart';
 import 'widgets/dose_alarms_row.dart';
 

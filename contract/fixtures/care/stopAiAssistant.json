@@ -1,6 +1,6 @@
 {
   "id": "ai1",
-  "name": "My AI assistant",
+  "name": "Your AI assistant",
   "recordKinds": [
     "prescription",
     "diagnostic_report"

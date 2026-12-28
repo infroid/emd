@@ -143,7 +143,6 @@
   "profileSilenceSub": "This phone will not ring for any dose.",
   "profileSilence": "Switch off",
   "profileKeepRinging": "Keep them on",
-  "profileCantNotify": "This phone blocks our notifications",
   "profileOnlyHere": "Only on this phone",
   "profileOnlyHereWhy": "If you lose it, your readings are gone.",
   "profileSkill": "{skill, select, trends{Trends and alerts} readReports{Read lab reports} speech{Hindi and English speech} plainWords{Plain words} other{{skill}}}",

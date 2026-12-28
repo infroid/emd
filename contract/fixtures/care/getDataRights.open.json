@@ -28,14 +28,14 @@
       "files": [
         {
           "id": "f-dr1",
-          "name": "My data.pdf",
+          "name": "Your data.pdf",
           "mime": "application/pdf",
           "bytes": 5324800,
           "url": "https://files.example.com/f-dr1"
         },
         {
           "id": "f-dr2",
-          "name": "My data, FHIR R4.json",
+          "name": "Your data, FHIR R4.json",
           "mime": "application/fhir+json",
           "bytes": 3993600,
           "url": "https://files.example.com/f-dr2"

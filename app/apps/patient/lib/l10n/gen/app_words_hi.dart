@@ -6676,7 +6676,7 @@ class AppWordsHi extends AppWords {
   @override
   String privacyComplainTopic(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
-      'dataUse': 'मेरा डेटा',
+      'dataUse': 'आपका डेटा',
       'abha': 'ABHA',
       'doctor': 'डॉक्टर',
       'pharmacy': 'फ़ार्मेसी',
@@ -7121,9 +7121,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get profileKeepRinging => 'चालू रखें';
-
-  @override
-  String get profileCantNotify => 'यह फ़ोन हमारी सूचनाएँ रोकता है';
 
   @override
   String get profileOnlyHere => 'सिर्फ़ इस फ़ोन पर';
@@ -8017,6 +8014,235 @@ class AppWordsHi extends AppWords {
   String recordsPartSummary(String part) {
     return '$part का सारांश';
   }
+
+  @override
+  String get remindersTitle => 'रिमाइंडर';
+
+  @override
+  String get remindersAdd => 'रिमाइंडर जोड़ें';
+
+  @override
+  String get remindersEveryDay => 'हर दिन';
+
+  @override
+  String remindersEach(String day) {
+    return 'हर $day';
+  }
+
+  @override
+  String get remindersBrief => 'सुबह की झलक';
+
+  @override
+  String get remindersWeek => 'आपका हफ़्ता';
+
+  @override
+  String remindersMedicines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दवाएँ', one: '1 दवा');
+    return '$_temp0';
+  }
+
+  @override
+  String get remindersOwn => 'रिमाइंडर';
+
+  @override
+  String remindersSay(String name, String time) {
+    return '$name, $time, रिमाइंडर';
+  }
+
+  @override
+  String get remindersQuiet => 'शांत समय';
+
+  @override
+  String get remindersQuietOn => 'शांत रखें';
+
+  @override
+  String get remindersStillRing => 'आपके अपने रिमाइंडर और SOS फिर भी बजेंगे';
+
+  @override
+  String remindersFromTo(String from, String to) {
+    return '$from से $to';
+  }
+
+  @override
+  String get remindersFrom => 'कब से';
+
+  @override
+  String get remindersTo => 'कब तक';
+
+  @override
+  String get remindersTime => 'समय';
+
+  @override
+  String get remindersDone => 'हो गया';
+
+  @override
+  String get remindersOpenBrief => 'झलक खोलें';
+
+  @override
+  String get remindersOpenWeek => 'अपना हफ़्ता खोलें';
+
+  @override
+  String get remindersOpenMeasure => 'अपनी रीडिंग देखें';
+
+  @override
+  String get remindersTest => 'इस फ़ोन पर जाँचें';
+
+  @override
+  String get remindersOffline => 'बिना इंटरनेट भी चलता है';
+
+  @override
+  String get remindersTestSoon => '10 सेकंड में जाँच की घंटी बजेगी';
+
+  @override
+  String get remindersTestRings => 'जाँच: आपके रिमाइंडर बजते हैं';
+
+  @override
+  String get remindersOff => 'बंद';
+
+  @override
+  String get researchTitle => 'नई खोज';
+
+  @override
+  String get researchTopics => 'विषय चुनें';
+
+  @override
+  String get researchTopicsStay => 'आपका चुनाव इसी फ़ोन पर रहता है।';
+
+  @override
+  String researchCondition(String condition) {
+    String _temp0 = intl.Intl.selectLogic(condition, {
+      'diabetes': 'मधुमेह',
+      'bloodPressure': 'रक्तचाप',
+      'other': 'दमा',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get researchDone => 'हो गया';
+
+  @override
+  String get researchOnPhone => 'इसी फ़ोन पर चुना गया। आप क्या पढ़ते हैं, हम नहीं देखते';
+
+  @override
+  String researchNew(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'आपके लिए $n नई');
+    return '$_temp0';
+  }
+
+  @override
+  String get researchAllRead => 'सब पढ़ लिया';
+
+  @override
+  String get researchNone => 'अभी आपके लिए कोई अध्ययन नहीं';
+
+  @override
+  String researchSample(String title) {
+    return 'नमूना: $title';
+  }
+
+  @override
+  String researchSure(String strength) {
+    String _temp0 = intl.Intl.selectLogic(strength, {
+      'early': 'शुरुआती संकेत',
+      'moderate': 'कुछ प्रमाण',
+      'strong': 'मज़बूत प्रमाण',
+      'other': 'बहुत मज़बूत प्रमाण',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String researchSaySure(String sure, int level, int levels) {
+    return 'यह कितना पक्का है? $sure, $levels में से $level';
+  }
+
+  @override
+  String get researchSafety => 'सुरक्षा सूचनाएँ';
+
+  @override
+  String get researchNoNotice => 'आपकी दवाओं के लिए कोई नहीं';
+
+  @override
+  String get researchCheckedNow => 'आज जाँचा गया';
+
+  @override
+  String get researchOpenNotice => 'सूचना खोलें';
+
+  @override
+  String get researchNeverAlone => 'दवा अकेले कभी न बदलें';
+
+  @override
+  String get researchStudy => 'अध्ययन';
+
+  @override
+  String get researchOpen => 'अध्ययन खोलें';
+
+  @override
+  String get researchGone => 'यह अध्ययन अब यहाँ नहीं है';
+
+  @override
+  String researchAsk(String doctor) {
+    return '$doctor से पूछें';
+  }
+
+  @override
+  String get researchFindDoctor => 'पूछने के लिए डॉक्टर खोजें';
+
+  @override
+  String researchStudies(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'अध्ययन');
+    return '$_temp0';
+  }
+
+  @override
+  String get researchPeople => 'लोग';
+
+  @override
+  String get researchIndia => 'भारत से';
+
+  @override
+  String researchOf(int n, int all) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$all में से $n', zero: 'कोई नहीं');
+    return '$_temp0';
+  }
+
+  @override
+  String get researchNotKnown => 'पता नहीं';
+
+  @override
+  String get researchCheckedBy => 'जाँचा';
+
+  @override
+  String get researchCheckedNobody => 'अभी किसी ने नहीं';
+
+  @override
+  String get researchInIndia => 'भारत में';
+
+  @override
+  String get researchNotSold => 'अभी नहीं बिकती';
+
+  @override
+  String get researchMore => 'ब्योरा';
+
+  @override
+  String get researchWho => 'किसने भाग लिया';
+
+  @override
+  String get researchKind => 'प्रकार';
+
+  @override
+  String researchDesign(String design) {
+    String _temp0 = intl.Intl.selectLogic(design, {
+      'review': 'कई अध्ययन एक साथ',
+      'trial': 'एक परीक्षण',
+      'other': 'लोगों को देखा गया',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get researchPublished => 'प्रकाशित';
 
   @override
   String get startApp => 'EaseMyDisease';
@@ -9637,7 +9863,7 @@ class AppWordsHi extends AppWords {
       n,
       locale: localeName,
       other: 'हम आपका समय $n मिनट रोके रखेंगे।',
-      zero: 'डॉक्टर जानते हैं कि आपकी कॉल कट गई।',
+      zero: 'हम कोशिश कर रहे हैं।',
     );
     return '$_temp0';
   }
@@ -11037,4 +11263,10 @@ class AppWordsHi extends AppWords {
 
   @override
   String get newsCopy => 'आपके डेटा की कॉपी तैयार है';
+
+  @override
+  String get notifyBlocked => 'यह फ़ोन हमारी सूचनाएँ रोकता है';
+
+  @override
+  String get notifySettings => 'सेटिंग';
 }

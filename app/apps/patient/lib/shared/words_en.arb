@@ -954,5 +954,7 @@
       }
     }
   },
-  "newsCopy": "Your data copy is ready"
+  "newsCopy": "Your data copy is ready",
+  "notifyBlocked": "This phone blocks our notifications",
+  "notifySettings": "Settings"
 }
