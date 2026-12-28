@@ -13,7 +13,12 @@ import 'upload_screen.dart';
 List<EmdScreen> recordsScreens() => [
   EmdScreen('ehr', '/records', (_) => const EhrScreen(), tab: 1),
   EmdScreen('upload', '/records/upload', (_) => const UploadScreen()),
-  EmdScreen('share', '/records/share', (p) => ShareScreen(ids: p.list('ids'), what: p['what'])),
+  EmdScreen(
+    'share',
+    '/records/share',
+    (p) => ShareScreen(ids: p.list('ids'), category: p['category'], what: p['what']),
+    sample: const {'ids': 'lipid', 'what': 'Lipid panel'},
+  ),
   EmdScreen('anatomy', '/records/body', (_) => const AnatomyScreen()),
   EmdScreen('organ', '/records/body/:id', (p) => OrganScreen(id: p.id), sample: const {'id': 'heart'}),
   EmdScreen('recGroup', '/records/groups/:id', (p) => RecGroupScreen(id: p.id), sample: const {'id': 'tests'}),

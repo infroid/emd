@@ -29,12 +29,13 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | A line under the hero that opens a list | `EmdUnder` | `.under` |
 | Finished, or one object and one sentence | `EmdMoment`, `EmdDish` | `Moment`, `.dish` |
 | Small dials side by side, one at the end of a row | `EmdRings`, `EmdMiniDial.end` | `Rings`, `Dial mini` |
+| The body, with parts to choose | `EmdBody` with `BodySpot`s | `OrFigure` |
 | Things to press, by sight | `EmdKeys`, `EmdKeys.big` | `Keys`, `Keys big` |
 | What holds, not to press | `EmdSigns` | `Signs` |
 | From one side to the other | `EmdWay` | `Way` |
 | Where an order or a claim stands | `EmdPath`; with more words `EmdTimeline`; steps of a task `EmdSteps` | `Path`, `Line`, `Steps` |
 | When a medicine is due | `EmdDoseDay`, `.small` | `DoseDay` |
-| A list | `EmdSection`, `EmdSlab`, `EmdRow` with `obj`, `lead: EmdAvatar`, `lead: EmdLeaf` or `icon`, `fact` for what to choose by | `SectionLabel`, `Slab`, `MRow` |
+| A list | `EmdSection`, `EmdSlab`, `EmdRow` with `obj`, `lead: EmdAvatar`, `lead: EmdLeaf` (`.icon` without a date) or `icon`, `fact` for what to choose by | `SectionLabel`, `Slab`, `MRow` |
 | Facts | `EmdFactLines` (name and value), `EmdFacts` (2 to 4 numbers) | `KV`, `Facts` |
 | Faces | `EmdAvatar`, `EmdFaces` | `Avatar`, `Faces` |
 | Press | `EmdButton`, `.secondary`, `.quiet`, `.danger`; side by side `EmdButtons`; round `EmdKey`; `WordLink` | `MButton`, `.btns`, `MIconBtn` |

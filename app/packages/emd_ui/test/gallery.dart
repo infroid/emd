@@ -9,6 +9,7 @@ final Map<String, WidgetBuilder> gallery = {
   'typing': (_) => const _Typing(),
   'charts': (_) => const _Charts(),
   'rings': (_) => const _RingsPage(),
+  'body': (_) => const _Body(),
   'ways': (_) => const _Ways(),
   'moments': (_) => const _Moments(),
   'sos': (_) => const _Sos(),
@@ -319,6 +320,7 @@ class _Charts extends StatelessWidget {
             unit: 'mg/dL',
             range: EmdRange(value: 52, min: 20, max: 100, lo: 40, hi: 90, label: 'In range'),
           ),
+          EmdLab(name: 'Nitrite', value: 'Positive', flag: 'Positive', note: 'Corrected by you', tone: Tone.warn),
         ],
       ),
       Gap.group(),
@@ -503,6 +505,7 @@ class _RingsPage extends StatelessWidget {
         RingItem('Glucose', number: '118', unit: 'mg/dL', tone: RingPart.watch, onPressed: _nothing),
         RingItem('Heart rate', number: '72', unit: 'bpm', onPressed: _nothing),
         RingItem('Steps', number: '4,210', onPressed: _nothing),
+        RingItem('Heart', sub: '76', subTone: Tone.muted, tone: RingPart.watch, obj: Obj.heart, onPressed: _nothing),
       ]),
       Gap.group(),
       EmdSlab(
@@ -515,6 +518,7 @@ class _RingsPage extends StatelessWidget {
             news: true,
             onPressed: _nothing,
           ),
+          EmdRow('Sugar test', sub: 'Pending', lead: EmdLeaf.icon(EmdIcons.hourglassSplit), onPressed: _nothing),
           EmdRow(
             'Cholesterol',
             obj: Obj.lab,
@@ -523,6 +527,26 @@ class _RingsPage extends StatelessWidget {
           ),
         ],
       ),
+    ],
+  );
+}
+
+class _Body extends StatelessWidget {
+  const _Body();
+  @override
+  Widget build(BuildContext context) => EmdPage(
+    head: const EmdHead('Body map'),
+    children: [
+      EmdBody([
+        for (final shape in BodyShape.values)
+          BodySpot(
+            shape,
+            say: shape.name,
+            on: shape == BodyShape.lungs,
+            watch: shape == BodyShape.heart,
+            onPressed: _nothing,
+          ),
+      ], label: 'Body, front view'),
     ],
   );
 }
