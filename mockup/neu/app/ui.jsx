@@ -56,13 +56,13 @@ function SectionLabel({ children, action, onAction, id }) {
 
 // ── Rolling well ──────────────────────────────────────────────
 // The pressed spot under the chosen item. It rolls to a new place in its groove.
-function RollWell({ index, count, className = '', hidden }) {
+function RollWell({ index, count, className = '' }) {
   const ref = useRef(null), last = useRef(index);
   useLayoutEffect(() => {
     const from = last.current; last.current = index;
     if (ref.current && from !== index) Relief.roll(ref.current, (index - from) * ref.current.offsetWidth);
   }, [index]);
-  return <span ref={ref} aria-hidden="true" className={`roll-well ${className} ${hidden || index < 0 ? 'gone' : ''}`} style={{ '--n': count, '--i': Math.max(0, index) }} />;
+  return <span ref={ref} aria-hidden="true" className={`roll-well ${className} ${index < 0 ? 'gone' : ''}`} style={{ '--n': count, '--i': Math.max(0, index) }} />;
 }
 
 // ── Bottom tab bar ────────────────────────────────────────────
@@ -77,7 +77,7 @@ function TabBar({ active = 'home', onTab = () => {}, sunk, tabs = TABS }) {
   const at = tabs.findIndex(t => t.key === active);
   return (
     <nav className={`tabbar ${sunk ? 'sunk' : ''}`} aria-label="Main" aria-hidden={sunk || undefined} inert={sunk ? '' : undefined}>
-      <RollWell index={at} count={tabs.length} hidden={at >= 0 && tabs[at].sos} />
+      <RollWell index={at} count={tabs.length} />
       {tabs.map(t => (
         <button key={t.key} type="button" aria-current={active === t.key ? 'page' : undefined} aria-label={t.badge ? `${t.label}, ${t.badge} new` : undefined}
           className={`tab ${active === t.key ? 'active' : ''}`} onClick={() => onTab(t.key)}>
