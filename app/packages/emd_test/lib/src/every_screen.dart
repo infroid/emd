@@ -85,13 +85,13 @@ void testEveryScreenWide(List<EmdScreen> screens, Widget Function(String first) 
 }
 
 /// Draws every screen as a PNG, to look at: `flutter test test/pictures_test.dart --dart-define=OUT=/some/folder`, also with `WIDTH=320`,
-/// `WIDTH=1280` (a computer), `LETTERS=200`, `LANGUAGE=hi`, `SIDE=light`, `EDGES=true`, or how things stand: `STATE=empty`, `clinic` (new,
+/// `WIDTH=1280` (a computer), `LETTERS=200`, `SIDE=light`, `EDGES=true`, `HINDI=true`, or how things stand: `STATE=empty`, `clinic` (new,
 /// with a prescription of today), `offline` or `failing`.
 void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app) {
   const out = String.fromEnvironment('OUT'), width = int.fromEnvironment('WIDTH', defaultValue: 390);
   const letters = int.fromEnvironment('LETTERS', defaultValue: 100) / 100;
   const side = String.fromEnvironment('SIDE'), state = String.fromEnvironment('STATE');
-  const edges = bool.fromEnvironment('EDGES');
+  const edges = bool.fromEnvironment('EDGES'), hindi = bool.fromEnvironment('HINDI');
   if (out.isEmpty) return;
   setUpAll(loadLetters);
   for (final screen in _chosen(screens)) {
@@ -109,7 +109,7 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
           pixels: 2,
           size: size,
           letters: letters,
-          language: const String.fromEnvironment('LANGUAGE', defaultValue: 'en'),
+          language: hindi ? 'hi' : 'en',
           signedIn: !screen.open,
           change: (s) => s
             ..empty = state == 'empty' || state == 'clinic'

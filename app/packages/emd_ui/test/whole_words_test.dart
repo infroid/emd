@@ -1,5 +1,6 @@
 import 'package:emd_ui/src/layout/balanced.dart';
 import 'package:emd_ui/src/layout/whole_words.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -44,5 +45,29 @@ void main() {
     );
     final size = tester.getSize(find.byType(Text));
     expect((size.width >= 140, size.height), (true, 20));
+  });
+
+  testWidgets('a title of at most two lines uses all its width before it is cut', (tester) async {
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: SizedBox(
+            width: 180,
+            child: Balanced(
+              child: WholeWords(
+                child: Text(
+                  'Ask someone to look after you',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 10, height: 1),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(tester.renderObject<RenderParagraph>(find.byType(RichText)).didExceedMaxLines, isFalse);
   });
 }

@@ -24,11 +24,12 @@ class _PersonKeysState extends ConsumerState<PersonKeys> {
   Widget build(BuildContext context) {
     final w = context.words, person = ref.watch(personProvider).value;
     final contacts = ref.watch(contactsProvider).value?.length, doctor = person?.mainDoctor;
-    KeyItem key(String label, Obj obj, String screen, {String? missing, String? say}) => KeyItem(
+    KeyItem key(String label, Obj obj, String screen, {String? missing, bool helps = false, String? say}) => KeyItem(
       label,
       obj: obj,
       sub: missing,
-      tone: Tone.warn,
+      // amber only for what is missed in an emergency
+      tone: helps ? Tone.warn : Tone.muted,
       say: missing == null ? say : null,
       onPressed: () => context.open(screen),
     );
@@ -39,6 +40,7 @@ class _PersonKeysState extends ConsumerState<PersonKeys> {
         Obj.idcard,
         'medical',
         missing: ref.watch(medicalIdReadyProvider) == false ? w.profileIncomplete : null,
+        helps: true,
       ),
       key(
         w.profileAbha,
@@ -52,6 +54,7 @@ class _PersonKeysState extends ConsumerState<PersonKeys> {
         Obj.phone,
         'contacts',
         missing: contacts == 0 ? w.profileNoneYet : null,
+        helps: true,
         say: contacts == null ? null : w.profileSayContacts(contacts),
       ),
       key(

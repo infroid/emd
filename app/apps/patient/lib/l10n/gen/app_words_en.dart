@@ -9083,7 +9083,7 @@ class AppWordsEn extends AppWords {
   String get trackDoctor => 'For your doctor';
 
   @override
-  String get trackSources => 'Where data comes from';
+  String get trackSources => 'Data sources';
 
   @override
   String get trackPlan => 'What to track';

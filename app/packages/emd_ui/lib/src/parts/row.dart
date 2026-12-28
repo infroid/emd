@@ -73,7 +73,8 @@ class EmdRow extends StatelessWidget {
   final String? valueSub;
   final Tone valueTone;
 
-  /// A time or a day on the right, quiet, with the arrow after it.
+  /// A time or a day on the right, quiet, with the arrow after it. On a small phone with large letters it stands under the name, which would
+  /// shrink otherwise.
   final String? when;
 
   /// A switch, a stepper, a status, a small dial, a line or a leaf on the right.
@@ -174,6 +175,9 @@ class EmdRow extends StatelessWidget {
     );
   }
 
+  bool _whenBelow(BuildContext context) =>
+      when != null && context.side < 24 && MediaQuery.textScalerOf(context).scale(10) > 12;
+
   Widget _words(BuildContext context) {
     final c = context.c, violet = !danger && ((picked ?? false) || (acts && picked == null));
     return Column(
@@ -204,6 +208,7 @@ class EmdRow extends StatelessWidget {
             child: Text(sub!, style: EmdType.small.copyWith(color: (fact == null ? subTone : Tone.muted).of(c))),
           ),
         ...under,
+        if (_whenBelow(context)) Text(when!, style: EmdType.small.digits.copyWith(color: c.muted)),
       ],
     );
   }
@@ -230,7 +235,7 @@ class EmdRow extends StatelessWidget {
               style: EmdType.text.strong.digits.copyWith(letterSpacing: -.24, color: valueTone.of(c)),
             ),
           ),
-        if (when != null)
+        if (when != null && !_whenBelow(context))
           Flexible(
             child: Text(
               when!,
