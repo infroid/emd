@@ -4677,6 +4677,607 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get visitsBook => 'मुलाकात बुक करें';
+
+  @override
+  String get visitsMove => 'मुलाकात का समय बदलें';
+
+  @override
+  String visitsKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'video': 'वीडियो',
+      'voice': 'फ़ोन',
+      'inPerson': 'क्लिनिक',
+      'chat': 'चैट',
+      'other': '$kind',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsType => 'मुलाकात का तरीका';
+
+  @override
+  String get visitsDays => 'दिन';
+
+  @override
+  String get visitsTimes => 'समय, भारतीय समय';
+
+  @override
+  String visitsDayFull(String day) {
+    return '$day, सब भरा';
+  }
+
+  @override
+  String visitsLength(String kind, int n, String place) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'video': '$n मिनट, भारतीय समय',
+      'voice': 'फ़ोन पर $n मिनट, भारतीय समय',
+      'inPerson': '$place में $n मिनट',
+      'other': '$n मिनट',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String visitsContinue(String amount) {
+    return 'आगे बढ़ें, $amount';
+  }
+
+  @override
+  String visitsSayContinue(String amount, String when) {
+    return 'आगे बढ़ें, $amount, $when भारतीय समय';
+  }
+
+  @override
+  String get visitsHolding => 'आपका समय रख रहे हैं…';
+
+  @override
+  String get visitsPickTime => 'समय चुनें';
+
+  @override
+  String visitsClash(String name) {
+    return 'उस समय आप $name से मिल रहे हैं।';
+  }
+
+  @override
+  String get visitsClashOpen => 'वह मुलाकात खोलें';
+
+  @override
+  String visitsMoveTo(String when) {
+    return '$when पर बदलें';
+  }
+
+  @override
+  String get visitsMoving => 'समय बदल रहे हैं…';
+
+  @override
+  String get visitsSameTime => 'अभी यही आपका समय है';
+
+  @override
+  String visitsMoved(String when) {
+    return 'नया समय: $when';
+  }
+
+  @override
+  String get visitsNoTimes => 'इस हफ़्ते कोई समय खाली नहीं';
+
+  @override
+  String get visitsNoTimesWhy => 'दूसरा तरीका या दूसरा डॉक्टर देखें।';
+
+  @override
+  String get visitsOtherDoctors => 'दूसरे डॉक्टर देखें';
+
+  @override
+  String get visitsWritten => 'लिखकर जवाब';
+
+  @override
+  String visitsReplyAim(int n) {
+    return '$n घंटे की कोशिश';
+  }
+
+  @override
+  String visitsDaysTo(String first, String last) {
+    return '$first से $last';
+  }
+
+  @override
+  String get visitsNotUrgent => 'तुरंत की तकलीफ़ के लिए नहीं।';
+
+  @override
+  String visitsWhyNot(String code) {
+    String _temp0 = intl.Intl.selectLogic(code, {
+      'slot_taken': 'वह समय अभी भर गया। दूसरा चुनें।',
+      'visit_clash': 'उस समय आपकी दूसरी मुलाकात है।',
+      'kind_not_offered': 'यह डॉक्टर अभी ऐसे नहीं मिलते।',
+      'doctor_not_verified': 'ये डॉक्टर अभी बुक नहीं हो सकते।',
+      'too_late': 'अब यह मुलाकात बदली नहीं जा सकती।',
+      'not_upcoming': 'यह मुलाकात हो चुकी है।',
+      'other': 'अभी नहीं हो सकता।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsPayment => 'भुगतान';
+
+  @override
+  String get visitsNoFixedTime => 'कोई तय समय नहीं';
+
+  @override
+  String visitsAimsToReply(int n) {
+    return '$n घंटे में जवाब की कोशिश';
+  }
+
+  @override
+  String get visitsFees => 'फ़ीस और रिफ़ंड';
+
+  @override
+  String visitsInsuranceOff(String amount) {
+    return '$amount बीमा';
+  }
+
+  @override
+  String get visitsFeeDoctor => 'डॉक्टर';
+
+  @override
+  String get visitsFeePlatform => 'प्लेटफ़ॉर्म, GST सहित';
+
+  @override
+  String get visitsFeeInsurance => 'बीमा देता है';
+
+  @override
+  String get visitsFeeTotal => 'आप देंगे';
+
+  @override
+  String visitsFreeUntil(int n) {
+    return '$n घंटे पहले तक मुफ़्त में रद्द';
+  }
+
+  @override
+  String get visitsFreeUntilAnswer => 'डॉक्टर के जवाब तक मुफ़्त में रद्द';
+
+  @override
+  String visitsRefundDays(int from, int to) {
+    return 'रिफ़ंड $from से $to दिन में';
+  }
+
+  @override
+  String get visitsRefundMissed => 'डॉक्टर न आएँ या कॉल न लगे तो पूरा रिफ़ंड';
+
+  @override
+  String visitsOrder(String number) {
+    return 'ऑर्डर $number';
+  }
+
+  @override
+  String get visitsInvoiceAfter => 'भुगतान के बाद बिल सहेज सकते हैं';
+
+  @override
+  String visitsAgree(String kind, String number) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'video': 'वीडियो', 'voice': 'फ़ोन', 'chat': 'चैट', 'other': 'दूर से'});
+    return 'मैं इस पंजीकृत डॉक्टर, $number, से $_temp0 मुलाकात के लिए सहमत हूँ। यह सामने की जाँच की जगह नहीं ले सकती।';
+  }
+
+  @override
+  String visitsAgreePlain(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'video': 'वीडियो', 'voice': 'फ़ोन', 'chat': 'चैट', 'other': 'दूर से'});
+    return 'मैं इस पंजीकृत डॉक्टर से $_temp0 मुलाकात के लिए सहमत हूँ। यह सामने की जाँच की जगह नहीं ले सकती।';
+  }
+
+  @override
+  String get visitsAgreeFirst => 'पहले यहाँ सही लगाएँ';
+
+  @override
+  String visitsPay(String amount) {
+    return '$amount दें';
+  }
+
+  @override
+  String visitsTryAgain(String amount) {
+    return 'फिर कोशिश करें, $amount';
+  }
+
+  @override
+  String get visitsBookAtClinic => 'बुक करें, पैसे क्लिनिक में';
+
+  @override
+  String visitsPaying(String amount) {
+    return '$amount दे रहे हैं';
+  }
+
+  @override
+  String get visitsBooking => 'मुलाकात बुक हो रही है';
+
+  @override
+  String get visitsOneMoment => 'एक पल…';
+
+  @override
+  String get visitsChecking => 'देख रहे हैं…';
+
+  @override
+  String get visitsBankSlow => 'बैंक धीमा है, कृपया रुकें';
+
+  @override
+  String visitsBankUntil(String time) {
+    return 'बैंक के पास $time तक का समय';
+  }
+
+  @override
+  String visitsMoneyBack(int from, int to) {
+    return 'बुक नहीं हुई? पैसे $from से $to दिन में वापस';
+  }
+
+  @override
+  String get visitsStopPaying => 'यह भुगतान रद्द करें';
+
+  @override
+  String get visitsNotCharged => 'पैसा नहीं कटा। अभी कुछ बुक नहीं हुआ।';
+
+  @override
+  String visitsWasCharged(String amount, String date) {
+    return '$amount कटे, पर बुकिंग नहीं हुई। पैसे $date तक वापस आएँगे।';
+  }
+
+  @override
+  String visitsWasChargedOpen(String amount) {
+    return '$amount कटे, पर बुकिंग नहीं हुई। पैसे आपको वापस मिलेंगे।';
+  }
+
+  @override
+  String get visitsStopped => 'आपने भुगतान रद्द किया';
+
+  @override
+  String get visitsNoneArrived => 'कोई भुगतान नहीं पहुँचा';
+
+  @override
+  String get visitsWasI => 'क्या पैसा कटा?';
+
+  @override
+  String get visitsNoCharge => 'इस ऑर्डर का पैसा नहीं कटा';
+
+  @override
+  String get visitsGetHelp => 'मदद लें';
+
+  @override
+  String get visitsKept => 'आप ऑफ़लाइन हैं। आपका समय और चुनाव रखा है।';
+
+  @override
+  String get visitsHoldOver => 'यह समय अब आपके लिए नहीं रखा है';
+
+  @override
+  String get visitsHoldOverWhy => 'कुछ बुक नहीं हुआ। समय फिर से चुनें।';
+
+  @override
+  String get visitsNoOrder => 'यह बुकिंग नहीं मिली';
+
+  @override
+  String get visitsBooked => 'मुलाकात बुक हो गई';
+
+  @override
+  String get visitsChatOpen => 'आपकी चैट खुल गई';
+
+  @override
+  String get visitsWriteAny => 'जब चाहें लिखें।';
+
+  @override
+  String get visitsIndiaTime => 'भारतीय समय';
+
+  @override
+  String visitsPaid(String kind, String amount) {
+    return '$kind, $amount दिए';
+  }
+
+  @override
+  String visitsPayThere(String kind, String amount) {
+    return '$kind, $amount वहाँ देने हैं';
+  }
+
+  @override
+  String get visitsView => 'मुलाकात देखें';
+
+  @override
+  String get visitsGoHome => 'होम पर जाएँ';
+
+  @override
+  String get visitsAppointments => 'मुलाकातें';
+
+  @override
+  String get visitsShow => 'दिखाएँ';
+
+  @override
+  String get visitsUpcoming => 'आगे की';
+
+  @override
+  String get visitsPast => 'पिछली';
+
+  @override
+  String get visitsNoneComing => 'आगे कोई मुलाकात नहीं';
+
+  @override
+  String get visitsNoneComingWhy => 'बुक की हुई मुलाकात यहाँ दिखेगी।';
+
+  @override
+  String get visitsFindDoctor => 'डॉक्टर खोजें';
+
+  @override
+  String get visitsNoPast => 'कोई पिछली मुलाकात नहीं';
+
+  @override
+  String get visitsNoPastWhy => 'मुलाकात होने के बाद यहाँ आ जाती है।';
+
+  @override
+  String get visitsJoin => 'कॉल से जुड़ें';
+
+  @override
+  String visitsOpenFrom(String from, String until) {
+    return '$from से $until तक खुली';
+  }
+
+  @override
+  String get visitsDirections => 'रास्ता देखें';
+
+  @override
+  String get visitsMessageDoctor => 'डॉक्टर को लिखें';
+
+  @override
+  String visitsMessage(String name) {
+    return '$name को लिखें';
+  }
+
+  @override
+  String get visitsFollowUp => 'अगली मुलाकात बुक करें';
+
+  @override
+  String get visitsBookAgain => 'फिर से बुक करें';
+
+  @override
+  String get visitsNotFound => 'यह मुलाकात नहीं मिली';
+
+  @override
+  String visitsAboutAt(String about, String place) {
+    return '$about, $place में';
+  }
+
+  @override
+  String get visitsChatAny => 'कोई तय समय नहीं। जब चाहें लिखें।';
+
+  @override
+  String get visitsTest => 'कॉल जाँचें';
+
+  @override
+  String get visitsCheckIn => 'चेक इन';
+
+  @override
+  String get visitsSayCheckIn => 'ABHA से चेक इन। काउंटर पर फ़ॉर्म नहीं भरने होंगे';
+
+  @override
+  String get visitsShare => 'रिकॉर्ड दिखाएँ';
+
+  @override
+  String visitsSharedUntil(String day) {
+    return '$day तक साझा';
+  }
+
+  @override
+  String visitsSayShared(String day) {
+    return 'रिकॉर्ड दिखाएँ। डॉक्टर $day तक आपका साझा किया हुआ देख सकते हैं';
+  }
+
+  @override
+  String get visitsChangeKey => 'बदलें या रद्द करें';
+
+  @override
+  String get visitsCancel => 'रद्द करें';
+
+  @override
+  String get visitsQuiet => 'शांत जगह';
+
+  @override
+  String get visitsInternet => 'अच्छा इंटरनेट';
+
+  @override
+  String get visitsDoctorCalls => 'डॉक्टर आपको कॉल करेंगे';
+
+  @override
+  String get visitsMedicines => 'दवाएँ पास रखें';
+
+  @override
+  String get visitsComeEarly => '10 मिनट पहले आएँ';
+
+  @override
+  String get visitsBringCard => 'बीमा कार्ड साथ लाएँ';
+
+  @override
+  String get visitsSummary => 'मुलाकात का सार';
+
+  @override
+  String get visitsPrescription => 'पर्ची';
+
+  @override
+  String get visitsNoNotes => 'डॉक्टर के लिखने पर नोट यहाँ आएँगे।';
+
+  @override
+  String get visitsYouCancelled => 'आपने यह मुलाकात रद्द की';
+
+  @override
+  String get visitsDidNotHappen => 'यह मुलाकात नहीं हुई';
+
+  @override
+  String get visitsNothingCharged => 'पैसा नहीं कटा।';
+
+  @override
+  String visitsRefundBy(String amount, String date) {
+    return '$amount $date तक वापस आएँगे।';
+  }
+
+  @override
+  String visitsRefundOnWay(String amount) {
+    return '$amount आपको वापस मिलेंगे।';
+  }
+
+  @override
+  String get visitsMore => 'और विकल्प';
+
+  @override
+  String get visitsCalendar => 'कैलेंडर में जोड़ें';
+
+  @override
+  String visitsWith(String name) {
+    return '$name से मुलाकात';
+  }
+
+  @override
+  String get visitsInvoice => 'बिल सहेजें';
+
+  @override
+  String get visitsInvoiceLater => 'अभी बिल नहीं है। भुगतान के बाद मिलेगा।';
+
+  @override
+  String get visitsChange => 'बदलें या रद्द करें?';
+
+  @override
+  String get visitsCancelChat => 'यह चैट रद्द करें?';
+
+  @override
+  String get visitsPickAnother => 'दूसरा समय चुनें';
+
+  @override
+  String visitsCancelIt(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {'chat': 'चैट रद्द करें', 'other': 'यह मुलाकात रद्द करें'});
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsCancelling => 'रद्द कर रहे हैं…';
+
+  @override
+  String get visitsKeep => 'रहने दें';
+
+  @override
+  String visitsFreeBoth(int n) {
+    return 'दोनों $n घंटे पहले तक मुफ़्त';
+  }
+
+  @override
+  String get visitsFreeAnswer => 'डॉक्टर के जवाब तक मुफ़्त';
+
+  @override
+  String visitsFullRefund(int from, int to) {
+    return 'रद्द करने पर पूरा रिफ़ंड, $from से $to दिन में';
+  }
+
+  @override
+  String get visitsTooLate => 'अब बदला नहीं जा सकता';
+
+  @override
+  String visitsTooLateWhy(String time) {
+    return '$time तक बदलना या रद्द करना मुफ़्त था।';
+  }
+
+  @override
+  String get visitsTestTitle => 'कैमरा और माइक जाँचें';
+
+  @override
+  String get visitsTestSub => 'एक एक करके चालू करें। कुछ भेजा नहीं जाता।';
+
+  @override
+  String get visitsNotYet => 'अभी समय नहीं हुआ';
+
+  @override
+  String get visitsNotYetSub => 'अभी कैमरा और माइक जाँच लें। कुछ भेजा नहीं जाता।';
+
+  @override
+  String get visitsCallOpens => 'कॉल खुलेगी';
+
+  @override
+  String get visitsReady => 'जुड़ने के लिए तैयार?';
+
+  @override
+  String get visitsAllOff => 'जब तक आप चालू न करें, सब बंद है।';
+
+  @override
+  String visitsOnlyYou(String name) {
+    return '$name से जुड़ने तक यह सिर्फ़ आपको दिखता है।';
+  }
+
+  @override
+  String get visitsOver => 'यह मुलाकात हो चुकी है';
+
+  @override
+  String visitsHeldUntil(String time) {
+    return 'यह $time तक रखी गई थी। नया समय माँगें।';
+  }
+
+  @override
+  String get visitsOwnPicture => 'आपके कैमरे की तस्वीर। सिर्फ़ आपको दिखती है';
+
+  @override
+  String get visitsCamera => 'कैमरा';
+
+  @override
+  String get visitsMicrophone => 'माइक';
+
+  @override
+  String get visitsAskingPhone => 'अनुमति माँग रहे हैं…';
+
+  @override
+  String get visitsBlocked => 'इस ऐप के लिए बंद है';
+
+  @override
+  String get visitsBlockedWhy => 'फ़ोन की सेटिंग में अनुमति दें। इसके बिना भी जुड़ सकते हैं।';
+
+  @override
+  String visitsMissing(String what) {
+    return '$what नहीं मिला। एक जोड़ें';
+  }
+
+  @override
+  String get visitsRecordConsent => 'मैं रिकॉर्डिंग के लिए सहमत हूँ';
+
+  @override
+  String get visitsSayRecordConsent => 'मैं रिकॉर्डिंग के लिए सहमत हूँ। ज़रूरी नहीं, मुलाकात वैसे भी होगी';
+
+  @override
+  String get visitsOptional => 'ज़रूरी नहीं';
+
+  @override
+  String visitsRecordWho(String name) {
+    return 'शुरू और बंद आप करते हैं। इसे सिर्फ़ आप और $name खोल सकते हैं।';
+  }
+
+  @override
+  String get visitsYou => 'आप';
+
+  @override
+  String visitsSayTwo(String name, String when) {
+    return 'आप और $name, $when';
+  }
+
+  @override
+  String get visitsOffline => 'आप ऑफ़लाइन हैं';
+
+  @override
+  String get visitsWaitingNet => 'कनेक्शन का इंतज़ार';
+
+  @override
+  String visitsJoinWith(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'camera_mic': 'कैमरा और माइक के साथ जुड़ें',
+      'camera': 'माइक बंद रखकर जुड़ें',
+      'mic': 'कैमरे के बिना जुड़ें',
+      'other': 'कैमरा और माइक के बिना जुड़ें',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsNotNow => 'अभी नहीं';
+
+  @override
+  String get visitsDone => 'हो गया';
+
+  @override
   String medicineUnit(String unit, num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'गोलियाँ', one: 'गोली');
     String _temp1 = intl.Intl.pluralLogic(n, locale: localeName, other: 'बूँदें', one: 'बूँद');
@@ -5661,4 +6262,13 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.selectLogic(unit, {'steps': 'कदम', 'glasses': 'गिलास', 'other': '$unit'});
     return '$_temp0';
   }
+
+  @override
+  String get visitCancelled => 'रद्द';
+
+  @override
+  String get visitMissed => 'नहीं हुई';
+
+  @override
+  String get visitNoTime => 'चैट, कोई तय समय नहीं';
 }

@@ -7247,6 +7247,966 @@ abstract class AppWords {
   /// **'target {aim}'**
   String trackAim(String aim);
 
+  /// No description provided for @visitsBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a visit'**
+  String get visitsBook;
+
+  /// No description provided for @visitsMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move your visit'**
+  String get visitsMove;
+
+  /// No description provided for @visitsKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, video{Video} voice{Voice} inPerson{In person} chat{Chat} other{{kind}}}'**
+  String visitsKind(String kind);
+
+  /// No description provided for @visitsType.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit type'**
+  String get visitsType;
+
+  /// No description provided for @visitsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get visitsDays;
+
+  /// No description provided for @visitsTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Time, India time'**
+  String get visitsTimes;
+
+  /// No description provided for @visitsDayFull.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, full'**
+  String visitsDayFull(String day);
+
+  /// No description provided for @visitsLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, video{{n} minutes, India time} voice{{n} minutes by phone, India time} inPerson{{n} minutes at {place}} other{{n} minutes}}'**
+  String visitsLength(String kind, int n, String place);
+
+  /// No description provided for @visitsContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue, {amount}'**
+  String visitsContinue(String amount);
+
+  /// No description provided for @visitsSayContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue, {amount}, {when} India time'**
+  String visitsSayContinue(String amount, String when);
+
+  /// No description provided for @visitsHolding.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeping your time…'**
+  String get visitsHolding;
+
+  /// No description provided for @visitsPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get visitsPickTime;
+
+  /// No description provided for @visitsClash.
+  ///
+  /// In en, this message translates to:
+  /// **'You see {name} then.'**
+  String visitsClash(String name);
+
+  /// No description provided for @visitsClashOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open that visit'**
+  String get visitsClashOpen;
+
+  /// No description provided for @visitsMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {when}'**
+  String visitsMoveTo(String when);
+
+  /// No description provided for @visitsMoving.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving your visit…'**
+  String get visitsMoving;
+
+  /// No description provided for @visitsSameTime.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your time now'**
+  String get visitsSameTime;
+
+  /// No description provided for @visitsMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {when}'**
+  String visitsMoved(String when);
+
+  /// No description provided for @visitsNoTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times this week'**
+  String get visitsNoTimes;
+
+  /// No description provided for @visitsNoTimesWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another visit type or another doctor.'**
+  String get visitsNoTimesWhy;
+
+  /// No description provided for @visitsOtherDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'See other doctors'**
+  String get visitsOtherDoctors;
+
+  /// No description provided for @visitsWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Written reply'**
+  String get visitsWritten;
+
+  /// No description provided for @visitsReplyAim.
+  ///
+  /// In en, this message translates to:
+  /// **'Aims for {n} hours'**
+  String visitsReplyAim(int n);
+
+  /// No description provided for @visitsDaysTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last}'**
+  String visitsDaysTo(String first, String last);
+
+  /// No description provided for @visitsNotUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for urgent problems.'**
+  String get visitsNotUrgent;
+
+  /// No description provided for @visitsWhyNot.
+  ///
+  /// In en, this message translates to:
+  /// **'{code, select, slot_taken{That time was just taken. Pick another.} visit_clash{You have another visit at that time.} kind_not_offered{This doctor does not offer that now.} doctor_not_verified{This doctor can not be booked now.} too_late{It is too late to change this visit.} not_upcoming{This visit is over.} other{Not possible now.}}'**
+  String visitsWhyNot(String code);
+
+  /// No description provided for @visitsPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get visitsPayment;
+
+  /// No description provided for @visitsNoFixedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'No fixed time'**
+  String get visitsNoFixedTime;
+
+  /// No description provided for @visitsAimsToReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Aims to reply within {n} hours'**
+  String visitsAimsToReply(int n);
+
+  /// No description provided for @visitsFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and refunds'**
+  String get visitsFees;
+
+  /// No description provided for @visitsInsuranceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} insurance'**
+  String visitsInsuranceOff(String amount);
+
+  /// No description provided for @visitsFeeDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get visitsFeeDoctor;
+
+  /// No description provided for @visitsFeePlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform, with GST'**
+  String get visitsFeePlatform;
+
+  /// No description provided for @visitsFeeInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance pays'**
+  String get visitsFeeInsurance;
+
+  /// No description provided for @visitsFeeTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay'**
+  String get visitsFeeTotal;
+
+  /// No description provided for @visitsFreeUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel until {n} hours before'**
+  String visitsFreeUntil(int n);
+
+  /// No description provided for @visitsFreeUntilAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to cancel until the doctor answers'**
+  String get visitsFreeUntilAnswer;
+
+  /// No description provided for @visitsRefundDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund in {from} to {to} days'**
+  String visitsRefundDays(int from, int to);
+
+  /// No description provided for @visitsRefundMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Full refund if the doctor misses it or the call fails'**
+  String get visitsRefundMissed;
+
+  /// No description provided for @visitsOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number}'**
+  String visitsOrder(String number);
+
+  /// No description provided for @visitsInvoiceAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'You can save the invoice after paying'**
+  String get visitsInvoiceAfter;
+
+  /// No description provided for @visitsAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor, {number}. It cannot replace an exam in person.'**
+  String visitsAgree(String kind, String number);
+
+  /// No description provided for @visitsAgreePlain.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor. It cannot replace an exam in person.'**
+  String visitsAgreePlain(String kind);
+
+  /// No description provided for @visitsAgreeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick this first'**
+  String get visitsAgreeFirst;
+
+  /// No description provided for @visitsPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String visitsPay(String amount);
+
+  /// No description provided for @visitsTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again, {amount}'**
+  String visitsTryAgain(String amount);
+
+  /// No description provided for @visitsBookAtClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Book, pay at the clinic'**
+  String get visitsBookAtClinic;
+
+  /// No description provided for @visitsPaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Paying {amount}'**
+  String visitsPaying(String amount);
+
+  /// No description provided for @visitsBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking your visit'**
+  String get visitsBooking;
+
+  /// No description provided for @visitsOneMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment…'**
+  String get visitsOneMoment;
+
+  /// No description provided for @visitsChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get visitsChecking;
+
+  /// No description provided for @visitsBankSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank is slow, please wait'**
+  String get visitsBankSlow;
+
+  /// No description provided for @visitsBankUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank has until {time}'**
+  String visitsBankUntil(String time);
+
+  /// No description provided for @visitsMoneyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Not booked? Money back in {from} to {to} days'**
+  String visitsMoneyBack(int from, int to);
+
+  /// No description provided for @visitsStopPaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this payment'**
+  String get visitsStopPaying;
+
+  /// No description provided for @visitsNotCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was charged. Nothing is booked yet.'**
+  String get visitsNotCharged;
+
+  /// No description provided for @visitsWasCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} was charged, but nothing is booked. It comes back by {date}.'**
+  String visitsWasCharged(String amount, String date);
+
+  /// No description provided for @visitsWasChargedOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} was charged, but nothing is booked. It goes back to you.'**
+  String visitsWasChargedOpen(String amount);
+
+  /// No description provided for @visitsStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled the payment'**
+  String get visitsStopped;
+
+  /// No description provided for @visitsNoneArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'No payment arrived'**
+  String get visitsNoneArrived;
+
+  /// No description provided for @visitsWasI.
+  ///
+  /// In en, this message translates to:
+  /// **'Was I charged?'**
+  String get visitsWasI;
+
+  /// No description provided for @visitsNoCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was charged for this order'**
+  String get visitsNoCharge;
+
+  /// No description provided for @visitsGetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get visitsGetHelp;
+
+  /// No description provided for @visitsKept.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Your time and choice are kept.'**
+  String get visitsKept;
+
+  /// No description provided for @visitsHoldOver.
+  ///
+  /// In en, this message translates to:
+  /// **'This time is no longer kept'**
+  String get visitsHoldOver;
+
+  /// No description provided for @visitsHoldOverWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is booked. Pick a time again.'**
+  String get visitsHoldOverWhy;
+
+  /// No description provided for @visitsNoOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'This booking was not found'**
+  String get visitsNoOrder;
+
+  /// No description provided for @visitsBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'You are booked'**
+  String get visitsBooked;
+
+  /// No description provided for @visitsChatOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chat is open'**
+  String get visitsChatOpen;
+
+  /// No description provided for @visitsWriteAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Write whenever you like.'**
+  String get visitsWriteAny;
+
+  /// No description provided for @visitsIndiaTime.
+  ///
+  /// In en, this message translates to:
+  /// **'India time'**
+  String get visitsIndiaTime;
+
+  /// No description provided for @visitsPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, paid {amount}'**
+  String visitsPaid(String kind, String amount);
+
+  /// No description provided for @visitsPayThere.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, pay {amount} there'**
+  String visitsPayThere(String kind, String amount);
+
+  /// No description provided for @visitsView.
+  ///
+  /// In en, this message translates to:
+  /// **'View appointment'**
+  String get visitsView;
+
+  /// No description provided for @visitsGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go home'**
+  String get visitsGoHome;
+
+  /// No description provided for @visitsAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get visitsAppointments;
+
+  /// No description provided for @visitsShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get visitsShow;
+
+  /// No description provided for @visitsUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get visitsUpcoming;
+
+  /// No description provided for @visitsPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get visitsPast;
+
+  /// No description provided for @visitsNoneComing.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits coming up'**
+  String get visitsNoneComing;
+
+  /// No description provided for @visitsNoneComingWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A visit you book shows up here.'**
+  String get visitsNoneComingWhy;
+
+  /// No description provided for @visitsFindDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a doctor'**
+  String get visitsFindDoctor;
+
+  /// No description provided for @visitsNoPast.
+  ///
+  /// In en, this message translates to:
+  /// **'No past visits'**
+  String get visitsNoPast;
+
+  /// No description provided for @visitsNoPastWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A visit moves here once it is over.'**
+  String get visitsNoPastWhy;
+
+  /// No description provided for @visitsJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the call'**
+  String get visitsJoin;
+
+  /// No description provided for @visitsOpenFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Open from {from} to {until}'**
+  String visitsOpenFrom(String from, String until);
+
+  /// No description provided for @visitsDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get visitsDirections;
+
+  /// No description provided for @visitsMessageDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Message the doctor'**
+  String get visitsMessageDoctor;
+
+  /// No description provided for @visitsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message {name}'**
+  String visitsMessage(String name);
+
+  /// No description provided for @visitsFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a follow-up'**
+  String get visitsFollowUp;
+
+  /// No description provided for @visitsBookAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Book again'**
+  String get visitsBookAgain;
+
+  /// No description provided for @visitsNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit was not found'**
+  String get visitsNotFound;
+
+  /// No description provided for @visitsAboutAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{about}, at {place}'**
+  String visitsAboutAt(String about, String place);
+
+  /// No description provided for @visitsChatAny.
+  ///
+  /// In en, this message translates to:
+  /// **'No fixed time. Write whenever you like.'**
+  String get visitsChatAny;
+
+  /// No description provided for @visitsTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test the call'**
+  String get visitsTest;
+
+  /// No description provided for @visitsCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get visitsCheckIn;
+
+  /// No description provided for @visitsSayCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in with ABHA. Skips the forms at the desk'**
+  String get visitsSayCheckIn;
+
+  /// No description provided for @visitsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share records'**
+  String get visitsShare;
+
+  /// No description provided for @visitsSharedUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared until {day}'**
+  String visitsSharedUntil(String day);
+
+  /// No description provided for @visitsSayShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Share records. This doctor sees what you shared until {day}'**
+  String visitsSayShared(String day);
+
+  /// No description provided for @visitsChangeKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Move or cancel'**
+  String get visitsChangeKey;
+
+  /// No description provided for @visitsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get visitsCancel;
+
+  /// No description provided for @visitsQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet place'**
+  String get visitsQuiet;
+
+  /// No description provided for @visitsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Good internet'**
+  String get visitsInternet;
+
+  /// No description provided for @visitsDoctorCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor calls you'**
+  String get visitsDoctorCalls;
+
+  /// No description provided for @visitsMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines at hand'**
+  String get visitsMedicines;
+
+  /// No description provided for @visitsComeEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Come 10 min early'**
+  String get visitsComeEarly;
+
+  /// No description provided for @visitsBringCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your insurance card'**
+  String get visitsBringCard;
+
+  /// No description provided for @visitsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit summary'**
+  String get visitsSummary;
+
+  /// No description provided for @visitsPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get visitsPrescription;
+
+  /// No description provided for @visitsNoNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes come once your doctor writes them.'**
+  String get visitsNoNotes;
+
+  /// No description provided for @visitsYouCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled this visit'**
+  String get visitsYouCancelled;
+
+  /// No description provided for @visitsDidNotHappen.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit did not happen'**
+  String get visitsDidNotHappen;
+
+  /// No description provided for @visitsNothingCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was charged.'**
+  String get visitsNothingCharged;
+
+  /// No description provided for @visitsRefundBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} comes back by {date}.'**
+  String visitsRefundBy(String amount, String date);
+
+  /// No description provided for @visitsRefundOnWay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} goes back to you.'**
+  String visitsRefundOnWay(String amount);
+
+  /// No description provided for @visitsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get visitsMore;
+
+  /// No description provided for @visitsCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get visitsCalendar;
+
+  /// No description provided for @visitsWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit with {name}'**
+  String visitsWith(String name);
+
+  /// No description provided for @visitsInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save invoice'**
+  String get visitsInvoice;
+
+  /// No description provided for @visitsInvoiceLater.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoice yet. It comes after you pay.'**
+  String get visitsInvoiceLater;
+
+  /// No description provided for @visitsChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Move or cancel?'**
+  String get visitsChange;
+
+  /// No description provided for @visitsCancelChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this chat?'**
+  String get visitsCancelChat;
+
+  /// No description provided for @visitsPickAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another time'**
+  String get visitsPickAnother;
+
+  /// No description provided for @visitsCancelIt.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, chat{Cancel the chat} other{Cancel this visit}}'**
+  String visitsCancelIt(String kind);
+
+  /// No description provided for @visitsCancelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling…'**
+  String get visitsCancelling;
+
+  /// No description provided for @visitsKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get visitsKeep;
+
+  /// No description provided for @visitsFreeBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Both free until {n} hours before'**
+  String visitsFreeBoth(int n);
+
+  /// No description provided for @visitsFreeAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Free until the doctor answers'**
+  String get visitsFreeAnswer;
+
+  /// No description provided for @visitsFullRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'If you cancel, full refund in {from} to {to} days'**
+  String visitsFullRefund(int from, int to);
+
+  /// No description provided for @visitsTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Too late to change'**
+  String get visitsTooLate;
+
+  /// No description provided for @visitsTooLateWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'It was free to move or cancel until {time}.'**
+  String visitsTooLateWhy(String time);
+
+  /// No description provided for @visitsTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test camera and microphone'**
+  String get visitsTestTitle;
+
+  /// No description provided for @visitsTestSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn each one on. Nothing is sent.'**
+  String get visitsTestSub;
+
+  /// No description provided for @visitsNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not time yet'**
+  String get visitsNotYet;
+
+  /// No description provided for @visitsNotYetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Try your camera and microphone now. Nothing is sent.'**
+  String get visitsNotYetSub;
+
+  /// No description provided for @visitsCallOpens.
+  ///
+  /// In en, this message translates to:
+  /// **'Call opens'**
+  String get visitsCallOpens;
+
+  /// No description provided for @visitsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to join?'**
+  String get visitsReady;
+
+  /// No description provided for @visitsAllOff.
+  ///
+  /// In en, this message translates to:
+  /// **'All is off until you turn it on.'**
+  String get visitsAllOff;
+
+  /// No description provided for @visitsOnlyYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you see this until you join {name}.'**
+  String visitsOnlyYou(String name);
+
+  /// No description provided for @visitsOver.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit is over'**
+  String get visitsOver;
+
+  /// No description provided for @visitsHeldUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'It was held until {time}. Ask for a new time.'**
+  String visitsHeldUntil(String time);
+
+  /// No description provided for @visitsOwnPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Your camera picture. Only you see it'**
+  String get visitsOwnPicture;
+
+  /// No description provided for @visitsCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get visitsCamera;
+
+  /// No description provided for @visitsMicrophone.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone'**
+  String get visitsMicrophone;
+
+  /// No description provided for @visitsAskingPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking permission…'**
+  String get visitsAskingPhone;
+
+  /// No description provided for @visitsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked for this app'**
+  String get visitsBlocked;
+
+  /// No description provided for @visitsBlockedWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow it in the settings of your phone. You can also join without it.'**
+  String get visitsBlockedWhy;
+
+  /// No description provided for @visitsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{what} not found. Connect one'**
+  String visitsMissing(String what);
+
+  /// No description provided for @visitsRecordConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to a recording'**
+  String get visitsRecordConsent;
+
+  /// No description provided for @visitsSayRecordConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to a recording. Optional, the visit goes ahead either way'**
+  String get visitsSayRecordConsent;
+
+  /// No description provided for @visitsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get visitsOptional;
+
+  /// No description provided for @visitsRecordWho.
+  ///
+  /// In en, this message translates to:
+  /// **'You start and stop it. Only you and {name} can open it.'**
+  String visitsRecordWho(String name);
+
+  /// No description provided for @visitsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get visitsYou;
+
+  /// No description provided for @visitsSayTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'You and {name}, {when}'**
+  String visitsSayTwo(String name, String when);
+
+  /// No description provided for @visitsOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline'**
+  String get visitsOffline;
+
+  /// No description provided for @visitsWaitingNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for connection'**
+  String get visitsWaitingNet;
+
+  /// No description provided for @visitsJoinWith.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, camera_mic{Join with camera and mic} camera{Join muted} mic{Join without camera} other{Join without camera or mic}}'**
+  String visitsJoinWith(String on);
+
+  /// No description provided for @visitsNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get visitsNotNow;
+
+  /// No description provided for @visitsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get visitsDone;
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:
@@ -8110,6 +9070,24 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{unit, select, steps{steps} glasses{glasses} other{{unit}}}'**
   String measureUnit(String unit);
+
+  /// No description provided for @visitCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get visitCancelled;
+
+  /// No description provided for @visitMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not happen'**
+  String get visitMissed;
+
+  /// No description provided for @visitNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'chat, no fixed time'**
+  String get visitNoTime;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

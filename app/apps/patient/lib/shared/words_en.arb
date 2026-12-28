@@ -621,5 +621,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "visitCancelled": "Cancelled",
+  "visitMissed": "Did not happen",
+  "visitNoTime": "chat, no fixed time"
 }

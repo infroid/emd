@@ -142,5 +142,8 @@
   "logWhen": "{name}, कब?",
   "logReplaces": "आज के {value} की जगह लेगा",
   "logFault": "{fault, select, missing{संख्या लिखें} unlikely{यह संख्या देखें} notLower{यह छोटी होनी चाहिए} other{{fault}}}",
-  "measureUnit": "{unit, select, steps{कदम} glasses{गिलास} other{{unit}}}"
+  "measureUnit": "{unit, select, steps{कदम} glasses{गिलास} other{{unit}}}",
+  "visitCancelled": "रद्द",
+  "visitMissed": "नहीं हुई",
+  "visitNoTime": "चैट, कोई तय समय नहीं"
 }

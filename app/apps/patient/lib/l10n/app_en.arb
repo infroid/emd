@@ -3783,6 +3783,526 @@
       }
     }
   },
+  "visitsBook": "Book a visit",
+  "visitsMove": "Move your visit",
+  "visitsKind": "{kind, select, video{Video} voice{Voice} inPerson{In person} chat{Chat} other{{kind}}}",
+  "@visitsKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsType": "Visit type",
+  "visitsDays": "Day",
+  "visitsTimes": "Time, India time",
+  "visitsDayFull": "{day}, full",
+  "@visitsDayFull": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsLength": "{kind, select, video{{n} minutes, India time} voice{{n} minutes by phone, India time} inPerson{{n} minutes at {place}} other{{n} minutes}}",
+  "@visitsLength": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsContinue": "Continue, {amount}",
+  "@visitsContinue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsSayContinue": "Continue, {amount}, {when} India time",
+  "@visitsSayContinue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsHolding": "Keeping your time…",
+  "visitsPickTime": "Pick a time",
+  "visitsClash": "You see {name} then.",
+  "@visitsClash": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsClashOpen": "Open that visit",
+  "visitsMoveTo": "Move to {when}",
+  "@visitsMoveTo": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsMoving": "Moving your visit…",
+  "visitsSameTime": "This is your time now",
+  "visitsMoved": "Moved to {when}",
+  "@visitsMoved": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsNoTimes": "No free times this week",
+  "visitsNoTimesWhy": "Try another visit type or another doctor.",
+  "visitsOtherDoctors": "See other doctors",
+  "visitsWritten": "Written reply",
+  "visitsReplyAim": "Aims for {n} hours",
+  "@visitsReplyAim": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsDaysTo": "{first} to {last}",
+  "@visitsDaysTo": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsNotUrgent": "Not for urgent problems.",
+  "visitsWhyNot": "{code, select, slot_taken{That time was just taken. Pick another.} visit_clash{You have another visit at that time.} kind_not_offered{This doctor does not offer that now.} doctor_not_verified{This doctor can not be booked now.} too_late{It is too late to change this visit.} not_upcoming{This visit is over.} other{Not possible now.}}",
+  "@visitsWhyNot": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsPayment": "Payment",
+  "visitsNoFixedTime": "No fixed time",
+  "visitsAimsToReply": "Aims to reply within {n} hours",
+  "@visitsAimsToReply": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsFees": "Fees and refunds",
+  "visitsInsuranceOff": "{amount} insurance",
+  "@visitsInsuranceOff": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsFeeDoctor": "Doctor",
+  "visitsFeePlatform": "Platform, with GST",
+  "visitsFeeInsurance": "Insurance pays",
+  "visitsFeeTotal": "You pay",
+  "visitsFreeUntil": "Free to cancel until {n} hours before",
+  "@visitsFreeUntil": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsFreeUntilAnswer": "Free to cancel until the doctor answers",
+  "visitsRefundDays": "Refund in {from} to {to} days",
+  "@visitsRefundDays": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsRefundMissed": "Full refund if the doctor misses it or the call fails",
+  "visitsOrder": "Order {number}",
+  "@visitsOrder": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsInvoiceAfter": "You can save the invoice after paying",
+  "visitsAgree": "I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor, {number}. It cannot replace an exam in person.",
+  "@visitsAgree": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsAgreePlain": "I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor. It cannot replace an exam in person.",
+  "@visitsAgreePlain": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsAgreeFirst": "Tick this first",
+  "visitsPay": "Pay {amount}",
+  "@visitsPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsTryAgain": "Try again, {amount}",
+  "@visitsTryAgain": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsBookAtClinic": "Book, pay at the clinic",
+  "visitsPaying": "Paying {amount}",
+  "@visitsPaying": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsBooking": "Booking your visit",
+  "visitsOneMoment": "One moment…",
+  "visitsChecking": "Checking…",
+  "visitsBankSlow": "The bank is slow, please wait",
+  "visitsBankUntil": "The bank has until {time}",
+  "@visitsBankUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsMoneyBack": "Not booked? Money back in {from} to {to} days",
+  "@visitsMoneyBack": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsStopPaying": "Cancel this payment",
+  "visitsNotCharged": "Nothing was charged. Nothing is booked yet.",
+  "visitsWasCharged": "{amount} was charged, but nothing is booked. It comes back by {date}.",
+  "@visitsWasCharged": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsWasChargedOpen": "{amount} was charged, but nothing is booked. It goes back to you.",
+  "@visitsWasChargedOpen": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsStopped": "You cancelled the payment",
+  "visitsNoneArrived": "No payment arrived",
+  "visitsWasI": "Was I charged?",
+  "visitsNoCharge": "Nothing was charged for this order",
+  "visitsGetHelp": "Get help",
+  "visitsKept": "You are offline. Your time and choice are kept.",
+  "visitsHoldOver": "This time is no longer kept",
+  "visitsHoldOverWhy": "Nothing is booked. Pick a time again.",
+  "visitsNoOrder": "This booking was not found",
+  "visitsBooked": "You are booked",
+  "visitsChatOpen": "Your chat is open",
+  "visitsWriteAny": "Write whenever you like.",
+  "visitsIndiaTime": "India time",
+  "visitsPaid": "{kind}, paid {amount}",
+  "@visitsPaid": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsPayThere": "{kind}, pay {amount} there",
+  "@visitsPayThere": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsView": "View appointment",
+  "visitsGoHome": "Go home",
+  "visitsAppointments": "Appointments",
+  "visitsShow": "Show",
+  "visitsUpcoming": "Upcoming",
+  "visitsPast": "Past",
+  "visitsNoneComing": "No visits coming up",
+  "visitsNoneComingWhy": "A visit you book shows up here.",
+  "visitsFindDoctor": "Find a doctor",
+  "visitsNoPast": "No past visits",
+  "visitsNoPastWhy": "A visit moves here once it is over.",
+  "visitsJoin": "Join the call",
+  "visitsOpenFrom": "Open from {from} to {until}",
+  "@visitsOpenFrom": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsDirections": "Directions",
+  "visitsMessageDoctor": "Message the doctor",
+  "visitsMessage": "Message {name}",
+  "@visitsMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsFollowUp": "Book a follow-up",
+  "visitsBookAgain": "Book again",
+  "visitsNotFound": "This visit was not found",
+  "visitsAboutAt": "{about}, at {place}",
+  "@visitsAboutAt": {
+    "placeholders": {
+      "about": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsChatAny": "No fixed time. Write whenever you like.",
+  "visitsTest": "Test the call",
+  "visitsCheckIn": "Check in",
+  "visitsSayCheckIn": "Check in with ABHA. Skips the forms at the desk",
+  "visitsShare": "Share records",
+  "visitsSharedUntil": "Shared until {day}",
+  "@visitsSharedUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsSayShared": "Share records. This doctor sees what you shared until {day}",
+  "@visitsSayShared": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsChangeKey": "Move or cancel",
+  "visitsCancel": "Cancel",
+  "visitsQuiet": "Quiet place",
+  "visitsInternet": "Good internet",
+  "visitsDoctorCalls": "The doctor calls you",
+  "visitsMedicines": "Medicines at hand",
+  "visitsComeEarly": "Come 10 min early",
+  "visitsBringCard": "Bring your insurance card",
+  "visitsSummary": "Visit summary",
+  "visitsPrescription": "Prescription",
+  "visitsNoNotes": "Notes come once your doctor writes them.",
+  "visitsYouCancelled": "You cancelled this visit",
+  "visitsDidNotHappen": "This visit did not happen",
+  "visitsNothingCharged": "Nothing was charged.",
+  "visitsRefundBy": "{amount} comes back by {date}.",
+  "@visitsRefundBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsRefundOnWay": "{amount} goes back to you.",
+  "@visitsRefundOnWay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsMore": "More",
+  "visitsCalendar": "Add to calendar",
+  "visitsWith": "Visit with {name}",
+  "@visitsWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsInvoice": "Save invoice",
+  "visitsInvoiceLater": "No invoice yet. It comes after you pay.",
+  "visitsChange": "Move or cancel?",
+  "visitsCancelChat": "Cancel this chat?",
+  "visitsPickAnother": "Pick another time",
+  "visitsCancelIt": "{kind, select, chat{Cancel the chat} other{Cancel this visit}}",
+  "@visitsCancelIt": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsCancelling": "Cancelling…",
+  "visitsKeep": "Keep it",
+  "visitsFreeBoth": "Both free until {n} hours before",
+  "@visitsFreeBoth": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsFreeAnswer": "Free until the doctor answers",
+  "visitsFullRefund": "If you cancel, full refund in {from} to {to} days",
+  "@visitsFullRefund": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "visitsTooLate": "Too late to change",
+  "visitsTooLateWhy": "It was free to move or cancel until {time}.",
+  "@visitsTooLateWhy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsTestTitle": "Test camera and microphone",
+  "visitsTestSub": "Turn each one on. Nothing is sent.",
+  "visitsNotYet": "Not time yet",
+  "visitsNotYetSub": "Try your camera and microphone now. Nothing is sent.",
+  "visitsCallOpens": "Call opens",
+  "visitsReady": "Ready to join?",
+  "visitsAllOff": "All is off until you turn it on.",
+  "visitsOnlyYou": "Only you see this until you join {name}.",
+  "@visitsOnlyYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsOver": "This visit is over",
+  "visitsHeldUntil": "It was held until {time}. Ask for a new time.",
+  "@visitsHeldUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsOwnPicture": "Your camera picture. Only you see it",
+  "visitsCamera": "Camera",
+  "visitsMicrophone": "Microphone",
+  "visitsAskingPhone": "Asking permission…",
+  "visitsBlocked": "Blocked for this app",
+  "visitsBlockedWhy": "Allow it in the settings of your phone. You can also join without it.",
+  "visitsMissing": "{what} not found. Connect one",
+  "@visitsMissing": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsRecordConsent": "I agree to a recording",
+  "visitsSayRecordConsent": "I agree to a recording. Optional, the visit goes ahead either way",
+  "visitsOptional": "Optional",
+  "visitsRecordWho": "You start and stop it. Only you and {name} can open it.",
+  "@visitsRecordWho": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsYou": "You",
+  "visitsSayTwo": "You and {name}, {when}",
+  "@visitsSayTwo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsOffline": "You are offline",
+  "visitsWaitingNet": "Waiting for connection",
+  "visitsJoinWith": "{on, select, camera_mic{Join with camera and mic} camera{Join muted} mic{Join without camera} other{Join without camera or mic}}",
+  "@visitsJoinWith": {
+    "placeholders": {
+      "on": {
+        "type": "String"
+      }
+    }
+  },
+  "visitsNotNow": "Not now",
+  "visitsDone": "Done",
   "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
   "@medicineUnit": {
     "placeholders": {
@@ -4405,5 +4925,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "visitCancelled": "Cancelled",
+  "visitMissed": "Did not happen",
+  "visitNoTime": "chat, no fixed time"
 }

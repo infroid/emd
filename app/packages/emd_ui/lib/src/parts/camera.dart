@@ -1,15 +1,20 @@
 import 'package:flutter/widgets.dart';
 
+import '../icons/obj.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/fill.dart';
 import '../tokens/type.dart';
+import 'object.dart';
 
 /// Where the picture of a call would be, until there is a camera: the other person as a raised disc in a dish.
 class EmdFace extends StatelessWidget {
-  const EmdFace(this.initials, {super.key, this.size = 240});
+  const EmdFace(this.initials, {super.key, this.pic, this.size = 240});
+
+  /// Shown when there is no picture.
   final String initials;
+  final Obj? pic;
   final double size;
 
   @override
@@ -31,7 +36,9 @@ class EmdFace extends StatelessWidget {
               shape: const ReliefShape.pill(),
               fill: c.face,
               child: Center(
-                child: Text(initials, style: EmdType.hero.copyWith(color: c.actionText)),
+                child: pic == null
+                    ? Text(initials, style: EmdType.hero.copyWith(color: c.actionText))
+                    : ClipOval(child: EmdObject(pic!, size: size - 48)),
               ),
             ),
           ),
@@ -72,8 +79,11 @@ class EmdSelf extends StatelessWidget {
 
 /// The view of the scanner, with a line that goes up and down while it looks.
 class EmdFinder extends StatefulWidget {
-  const EmdFinder({super.key, this.looking = true, this.child, required this.label});
-  final bool looking;
+  const EmdFinder({super.key, this.looking = true, this.child, required this.label}) : wide = false;
+
+  /// As wide as its place and lower: the person's own picture before a call.
+  const EmdFinder.wide({super.key, required Widget this.child, required this.label}) : wide = true, looking = false;
+  final bool looking, wide;
   final Widget? child;
   final String label;
 
@@ -123,8 +133,9 @@ class _EmdFinderState extends State<EmdFinder> with SingleTickerProviderStateMix
           deep: 6,
           shape: const ReliefShape.round(56),
           fill: const EmdFill.flat(EmdColors.camera),
-          child: SizedBox.square(
-            dimension: 270,
+          child: SizedBox(
+            width: widget.wide ? double.infinity : 270,
+            height: widget.wide ? 150 : 270,
             child: Stack(
               alignment: Alignment.center,
               children: [

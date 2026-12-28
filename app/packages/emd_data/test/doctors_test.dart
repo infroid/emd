@@ -224,6 +224,14 @@ void main() {
       expect(await upcoming(), hasLength(3));
     });
 
+    test('two orders are there to look at: the one of the next visit, and one to pay', () async {
+      final paid = await h.load(visitOrderProvider('vo1')), visit = await h.load(visitProvider('1'));
+      expect((paid.visitId, paid.startsAt, paid.payment!.chargedPaise), (visit.id, visit.startsAt, 54900));
+      expect((await visits.invoice('1')).name, 'Invoice ${paid.number}.pdf');
+      final held = await h.load(visitOrderProvider('vo4'));
+      expect((held.payment, held.heldUntil), (null, _june(12, 7, 45)));
+    });
+
     test('paying at the clinic books at once and has no invoice and no refund', () async {
       final order = await visits.hold('rao', VisitKind.inPerson, startsAt: _june(12, 11, 0), key: 'h');
       final visitId = (await visits.pay(order.id, PaymentMethod.atClinic, key: 'p')).visitId!;

@@ -16,6 +16,7 @@ final Map<String, WidgetBuilder> gallery = {
   'talk': (_) => const _Talk(),
   'states': (_) => const _States(),
   'camera': (_) => const EmdNight(child: _Camera()),
+  'call': (_) => const EmdNight(child: _Call()),
 };
 
 void _nothing() {}
@@ -480,6 +481,28 @@ class _Camera extends StatelessWidget {
         ),
       ],
     ),
+  );
+}
+
+class _Call extends StatelessWidget {
+  const _Call();
+  @override
+  Widget build(BuildContext context) => const EmdPage(
+    head: EmdHead('Call', leading: EmdBack(label: 'Back')),
+    children: [
+      Center(child: EmdFace('AR', pic: Obj.faceAmita, size: 200)),
+      Gap(),
+      Center(child: EmdFace('AR', size: 128)),
+      Gap(),
+      EmdFinder.wide(
+        label: 'Your camera picture',
+        child: EmdAvatar.large('AS', pic: Obj.faceAarav),
+      ),
+      Gap(),
+      Center(
+        child: EmdSelf(label: 'Your camera is off', child: Ic(EmdIcons.cameraVideoOff)),
+      ),
+    ],
   );
 }
 

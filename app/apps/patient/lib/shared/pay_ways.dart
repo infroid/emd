@@ -40,17 +40,10 @@ extension PayWays on BuildContext {
 extension PaymentPicture on PaymentMethod {
   Obj get obj => switch (this) {
     PaymentMethod.upi => Obj.mobile,
-    PaymentMethod.card || PaymentMethod.netbanking => Obj.card,
+    PaymentMethod.card => Obj.card,
+    PaymentMethod.netbanking => Obj.bank,
     PaymentMethod.cash => Obj.cash,
     PaymentMethod.atClinic => Obj.hospital,
-  };
-
-  EmdIcon get icon => switch (this) {
-    PaymentMethod.upi => EmdIcons.upi,
-    PaymentMethod.card => EmdIcons.creditCard,
-    PaymentMethod.netbanking => EmdIcons.bank,
-    PaymentMethod.cash => EmdIcons.cash,
-    PaymentMethod.atClinic => EmdIcons.hospital,
   };
 }
 
@@ -66,7 +59,7 @@ class PayWayKeys extends StatelessWidget {
     for (final way in ways)
       KeyItem(
         context.payWay(way),
-        icon: way.icon,
+        obj: way.obj,
         on: way == chosen,
         say: '${context.payWay(way)}, ${context.payWayHow(way)}',
         onPressed: onChanged == null ? null : () => onChanged!(way),
@@ -83,6 +76,7 @@ class PayWait extends StatelessWidget {
     required this.to,
     this.number,
     this.silent = false,
+    this.small = false,
     required this.onCheck,
     this.onOpen,
   });
@@ -97,6 +91,9 @@ class PayWait extends StatelessWidget {
 
   /// The last question got no answer. Then nobody knows whether it was paid, and the page says exactly that.
   final bool silent;
+
+  /// The page has more to say below it.
+  final bool small;
   final VoidCallback onCheck;
 
   /// Opens the UPI app or the page of the bank once more.
@@ -108,6 +105,7 @@ class PayWait extends StatelessWidget {
     return EmdMoment(
       upi ? w.payOpenUpi : w.payAskingBank,
       obj: way.obj,
+      small: small,
       words: upi ? w.payApprove(amount, to) : w.payStay(amount, to),
       children: [
         if (silent) ...[

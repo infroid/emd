@@ -141,7 +141,7 @@ Object? _invoice(MockCall c) {
   final visit = visitOf(c), id = visit['id'];
   if ((visit['payment'] as Json)['chargedPaise'] == 0) throw const No('invoice_not_ready');
   final order = ordersOf(c).where((o) => o['visitId'] == id).firstOrNull;
-  // The visits of the sample have no order, so their numbers are made up: 471208 and on.
+  // Most visits of the sample have no order, so their numbers are made up: 471208 and on.
   final number = order?['number'] ?? 'EMD-${471207 + int.parse('$id')}';
   return {
     ...c.server.sample('getVisitInvoice') as Json,
