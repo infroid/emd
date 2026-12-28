@@ -186,6 +186,12 @@ class _EmdMoreState extends State<EmdMore> {
   Widget build(BuildContext context) {
     final c = context.c, quiet = widget.quiet;
     final style = quiet ? EmdType.small.copyWith(color: c.muted) : EmdType.text.semi.copyWith(color: c.fg);
+    final body = _open
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: 18),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
+          )
+        : const SizedBox(width: double.infinity);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -213,18 +219,17 @@ class _EmdMoreState extends State<EmdMore> {
             ),
           ),
         ),
-        AnimatedSize(
-          duration: context.still ? Duration.zero : EmdMotion.move,
-          curve: EmdMotion.settle,
-          alignment: Alignment.topCenter,
-          clipBehavior: Clip.none,
-          child: _open
-              ? Padding(
-                  padding: const EdgeInsets.only(bottom: 18),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: widget.children),
-                )
-              : const SizedBox(width: double.infinity),
-        ),
+        // without movement it opens at once: a size that is animated in no time is measured twice in one frame
+        if (context.still)
+          body
+        else
+          AnimatedSize(
+            duration: EmdMotion.move,
+            curve: EmdMotion.settle,
+            alignment: Alignment.topCenter,
+            clipBehavior: Clip.none,
+            child: body,
+          ),
       ],
     );
   }

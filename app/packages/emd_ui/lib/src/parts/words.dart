@@ -22,6 +22,7 @@ class Words extends StatelessWidget {
     this.lines,
     this.lang,
   }) : _style = EmdType.text,
+       digits = false,
        _heading = false;
   const Words.small(
     this.data, {
@@ -29,6 +30,7 @@ class Words extends StatelessWidget {
     this.tone = Tone.muted,
     this.strong = false,
     this.center = false,
+    this.digits = false,
     this.lines,
     this.lang,
   }) : _style = EmdType.small,
@@ -38,27 +40,34 @@ class Words extends StatelessWidget {
   const Words.head(this.data, {super.key, this.tone = Tone.plain, this.center = false, this.lines, this.lang})
     : _style = EmdType.head,
       strong = false,
+      digits = false,
       _heading = true;
 
   /// The one sentence a page is about.
   const Words.title(this.data, {super.key, this.tone = Tone.plain, this.center = false, this.lines, this.lang})
     : _style = EmdType.title,
       strong = false,
+      digits = false,
       _heading = true;
   const Words.page(this.data, {super.key, this.tone = Tone.plain, this.center = false, this.lines, this.lang})
     : _style = EmdType.page,
       strong = false,
+      digits = false,
       _heading = true;
 
   /// Id numbers.
   const Words.code(this.data, {super.key, this.tone = Tone.plain, this.center = false, this.lines, this.lang})
     : _style = EmdType.mono,
       strong = false,
+      digits = false,
       _heading = false;
 
   final String data;
   final Tone tone;
   final bool strong, center;
+
+  /// All digits equally wide, so that a time that runs does not make the line jump.
+  final bool digits;
 
   /// The most lines, for a name that may be long. Left out, all words show.
   final int? lines;
@@ -70,7 +79,7 @@ class Words extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = _style
+    final style = (digits ? _style.digits : _style)
         .copyWith(color: tone.of(context.c), fontWeight: strong ? FontWeight.w700 : null)
         .inTongue(context, lang: lang);
     final locale = lang == null ? null : Locale(lang!);

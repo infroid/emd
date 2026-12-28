@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
 import '../icons/obj.dart';
+import '../layout/whole_words.dart';
 import '../material/relief.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
@@ -178,10 +179,12 @@ class EmdSigns extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Text(
-                    item.words,
-                    textAlign: TextAlign.center,
-                    style: EmdType.small.semi.copyWith(height: 1.3, color: item.tone.of(c)),
+                  WholeWords(
+                    child: Text(
+                      item.words,
+                      textAlign: TextAlign.center,
+                      style: EmdType.small.semi.copyWith(height: 1.3, color: item.tone.of(c)),
+                    ),
                   ),
                 ],
               ),

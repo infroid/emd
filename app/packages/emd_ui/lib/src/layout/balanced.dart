@@ -13,14 +13,31 @@ class _RenderBalanced extends RenderProxyBox {
   /// The narrowest width that needs no more lines than the full one.
   double _width(double full) {
     if (!full.isFinite || child == null) return full;
-    final tall = child!.getMinIntrinsicHeight(full);
+    final tall = _height(full);
     if (child!.getMaxIntrinsicWidth(double.infinity) <= full) return full;
     var lo = full * .4, hi = full;
     for (var i = 0; i < 7; i++) {
       final m = (lo + hi) / 2;
-      child!.getMinIntrinsicHeight(m) > tall ? lo = m : hi = m;
+      _height(m) > tall ? lo = m : hi = m;
     }
     return hi;
+  }
+
+  /// How high all the words are. Words with a limit of lines would hide that they no longer fit.
+  double _height(double width) {
+    final words = child!;
+    if (words is! RenderParagraph || words.maxLines == null) return words.getMinIntrinsicHeight(width);
+    final all = TextPainter(
+      text: words.text,
+      textDirection: words.textDirection,
+      textScaler: words.textScaler,
+      strutStyle: words.strutStyle,
+      textHeightBehavior: words.textHeightBehavior,
+      locale: words.locale,
+    )..layout(maxWidth: width);
+    final height = all.height;
+    all.dispose();
+    return height;
   }
 
   @override

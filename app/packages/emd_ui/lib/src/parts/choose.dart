@@ -70,7 +70,9 @@ class EmdPills<T> extends StatelessWidget {
   /// What is chosen here, for a screen reader.
   final String label;
   final List<(T, String)> options;
-  final Set<T> chosen;
+
+  /// Null: the pills do something at once instead of being chosen.
+  final Set<T>? chosen;
   final ValueChanged<T> onChanged;
 
   /// All on one line that scrolls sideways, out to the edges of the phone.
@@ -80,7 +82,7 @@ class EmdPills<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final pills = [
       for (final (value, words) in options)
-        EmdPill(words, on: chosen.contains(value), onPressed: () => onChanged(value)),
+        EmdPill(words, on: chosen?.contains(value), onPressed: () => onChanged(value)),
     ];
     return Semantics(
       container: true,

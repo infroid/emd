@@ -225,6 +225,15 @@ class _Choose extends StatelessWidget {
         onChanged: (_) {},
         options: const [('Fever', 'Fever'), ('Cough', 'Cough'), ('Headache', 'Headache'), ('Tired', 'Tired')],
       ),
+      const Gap(),
+      EmdPills<String>(
+        label: 'Topics',
+        chosen: null,
+        onChanged: (_) {},
+        options: const [('A visit', 'A visit'), ('A payment', 'A payment')],
+      ),
+      const Gap(),
+      const Words.small('Works for 9:41', digits: true),
       const Gap.slab(),
       Wrap(
         spacing: 16,

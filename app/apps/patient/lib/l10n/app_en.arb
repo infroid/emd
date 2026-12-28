@@ -412,5 +412,638 @@
         "type": "String"
       }
     }
+  },
+  "helpTitle": "Help",
+  "helpSearch": "Search questions",
+  "helpTopicName": "{topic, select, sos{Emergencies} records{Records} visits{Visits} other{Account}}",
+  "@helpTopicName": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "helpEmergency": "In an emergency, call 112. A request is not help until a service answers.",
+  "helpCall112": "Call 112",
+  "helpNone": "No answers here yet",
+  "helpNoneWhy": "Chat with us instead.",
+  "helpNotFound": "No answer found",
+  "helpNotFoundWhy": "Try another word, or chat with us.",
+  "helpClear": "Clear search",
+  "helpReachUs": "Reach us",
+  "helpAskCall": "Ask for a call",
+  "helpSayAskCall": "Ask for a call, on the number in your account",
+  "helpAbdm": "ABDM helpline",
+  "helpAbdmFree": "14477, free",
+  "helpSayAbdm": "ABDM helpline, 14477, free, for ABHA and KYC problems",
+  "helpComplaint": "Complaint",
+  "helpDays": "{n} days",
+  "@helpDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "helpSayComplaint": "Complaint to the Grievance Officer, answered within {n} days",
+  "@helpSayComplaint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "helpChat": "Chat with us",
+  "helpCallAsked": "We will call the number ending {end}",
+  "@helpCallAsked": {
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "helpCallAlready": "You already asked. We will call you.",
+  "helpNoPhone": "Add your number in Your details first",
+  "helpCare": "EMD Care",
+  "helpHello": "Hi {name}. How can we help today?",
+  "@helpHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpHelloAny": "Hi. How can we help today?",
+  "helpAbout": "{topic, select, sos{This is about an SOS.} records{This is about your records.} visit{This is about your visit.} payment{This is about your payment.} order{This is about your order.} recordAccess{This is about who opened your records.} consentRequest{This is about a consent request.} other{Tell us what happened.}}",
+  "@helpAbout": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTopics": "Topics",
+  "helpTopic": "{topic, select, sos{SOS and emergencies} records{Records and ABHA} visit{A visit} payment{A payment} order{A medicine order} recordAccess{Someone opened my records} consentRequest{A consent request} other{Something else}}",
+  "@helpTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "helpAutomatic": "{time}, automatic answer",
+  "@helpAutomatic": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "helpYou": "You",
+  "helpMessage": "Your message",
+  "helpSend": "Send",
+  "helpSending": "Sending…",
+  "helpAttach": "Attach a file",
+  "helpTooLong": "That is too long. Send it in parts.",
+  "insuranceTitle": "Insurance",
+  "insuranceAmount": "{unit, select, lakh{{n} lakh} crore{{n} crore} other{{n}}}",
+  "@insuranceAmount": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceLeft": "of {cover} left",
+  "@insuranceLeft": {
+    "placeholders": {
+      "cover": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceSayLeft": "{left} of {cover} cover left",
+  "@insuranceSayLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "cover": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceUsed": "{used} used, renews {day}",
+  "@insuranceUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceEnded": "This policy ended on {day}",
+  "@insuranceEnded": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceEndedDo": "Ask your insurer to renew it.",
+  "insurancePolicy": "Policy",
+  "insuranceNone": "No insurance here yet",
+  "insuranceNoneDo": "Our team can help you add it.",
+  "insuranceAskUs": "Chat with us",
+  "insuranceClaims": "Claims",
+  "insuranceNeedYou": "{n, plural, =1{1 needs you} other{{n} need you}}",
+  "@insuranceNeedYou": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insuranceThisYear": "{n, plural, =0{None this year} other{{n} this year}}",
+  "@insuranceThisYear": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insuranceMedicines": "Medicines",
+  "insuranceTiers": "Covered: tiers {from} to {to}",
+  "@insuranceTiers": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "insuranceTierList": "Covered: tiers {tiers}",
+  "@insuranceTierList": {
+    "placeholders": {
+      "tiers": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceNoTiers": "Not covered",
+  "insuranceCashless": "Cashless at",
+  "insuranceAll": "All {n}",
+  "@insuranceAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insuranceShowCard": "Show my card",
+  "insuranceMember": "Member number",
+  "insuranceGroup": "Group {number}",
+  "@insuranceGroup": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceDownload": "Download card",
+  "insuranceClaimed": "{sum} this year",
+  "@insuranceClaimed": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceStatus": "{status, select, inReview{In review} documentsNeeded{Action needed} approved{Approved, not paid yet} settled{Paid} rejected{Refused} other{{status}}}",
+  "@insuranceStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceNoAmount": "Amount not known yet",
+  "insuranceAsked": "{document, select, prescription{The insurer asks for the prescription} bill{The insurer asks for the bill} dischargeSummary{The insurer asks for the discharge summary} testReport{The insurer asks for the test report} other{The insurer asks for a document}}",
+  "@insuranceAsked": {
+    "placeholders": {
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceStepDone": "{step, select, preApprovalRequested{Approval asked for} submitted{Claim sent} documentsAsked{Insurer asked for a document} documentsSent{Document sent} documentsVerified{Documents checked} payoutReviewed{Payment checked} approved{Approved by the insurer} rejected{Refused by the insurer} settled{Paid} other{{step}}}",
+  "@insuranceStepDone": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceStepOpen": "{step, select, documentsSent{Waiting for your document} documentsVerified{Insurer is checking the documents} payoutReviewed{Insurer is checking the payment} approved{Waiting for the insurer to approve} settled{Waiting for the payment} other{Waiting for the insurer}}",
+  "@insuranceStepOpen": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceNow": "Now",
+  "insuranceStands": "Where it stands",
+  "insuranceSteps": "Steps and details",
+  "insuranceReference": "Number",
+  "insuranceKindOf": "Type",
+  "insuranceKind": "{kind, select, cashless{Cashless} reimbursement{Pay back} outpatient{Visit without a stay} other{{kind}}}",
+  "@insuranceKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceStarted": "Started",
+  "insuranceVia": "Sent through",
+  "insuranceRoute": "{route, select, nhcx{NHCX, the national claims exchange} other{The insurer}}",
+  "@insuranceRoute": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceUpload": "Upload the document",
+  "insuranceStart": "Start a claim",
+  "insuranceNothing": "Nothing needed from you",
+  "insuranceNoClaims": "No claims yet",
+  "insurancePaid": "Have you paid already?",
+  "insuranceNotPaid": "No, ask for cashless",
+  "insuranceNotPaidSub": "Before a planned stay",
+  "insurancePayBack": "Yes, pay me back",
+  "insurancePayBackSub": "Upload the bills you paid",
+  "insuranceDocument": "{document, select, prescription{Send the prescription} bill{Send the bill} dischargeSummary{Send the discharge summary} testReport{Send the test report} other{Send the document}}",
+  "@insuranceDocument": {
+    "placeholders": {
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceOnlyThis": "{insurer} gets this one file, for this claim only.",
+  "@insuranceOnlyThis": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceOnlyBills": "{insurer} gets these bills and facts, nothing else.",
+  "@insuranceOnlyBills": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceOnlyPlan": "{insurer} and the hospital get these facts, nothing else.",
+  "@insuranceOnlyPlan": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceInsurer": "Your insurer",
+  "insuranceSendTo": "Send to {insurer}",
+  "@insuranceSendTo": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceSending": "Sending…",
+  "insuranceSent": "Sent to {insurer}",
+  "@insuranceSent": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceAskCashless": "Ask for cashless",
+  "insuranceHospital": "Hospital",
+  "insuranceChoose": "Choose",
+  "insuranceTreatment": "Treatment",
+  "insuranceTreatmentHint": "As your doctor calls it",
+  "insuranceFirstDay": "First day of the stay",
+  "insuranceMissing": "{what, select, hospital{Choose the hospital} treatment{Write the treatment} day{Choose the day} title{Write what it was for} provider{Write who you paid} amount{Write the total in rupees} other{Add at least one bill}}",
+  "@insuranceMissing": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceGetBack": "Get your money back",
+  "insuranceFor": "What it was for",
+  "insuranceForHint": "Lab tests",
+  "insurancePaidTo": "Who you paid",
+  "insuranceTotal": "Total of the bills in ₹",
+  "insuranceAddBill": "Add a bill",
+  "insuranceAddFile": "Add the document",
+  "insuranceRefused": "{code, select, policy_not_active{This policy is not in force} already_requested{You already asked for this hospital and day} hospital_not_cashless{This hospital is not cashless any more} day_passed{This day has passed} bill_already_claimed{This bill is in another claim} claim_closed{This claim is closed} document_not_asked{The insurer already has this document} other{Check what you filled in}}",
+  "@insuranceRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "profileLanguage": "Language",
+  "profileLanguageYours": "Your language",
+  "profileLanguageWhat": "For the app, consents and notices",
+  "profileLanguageSet": "The app is in English now",
+  "profileLanguageHere": "Changed on this phone only",
+  "startApp": "EaseMyDisease",
+  "startWhat": "Your health in one place",
+  "startRecords": "Records",
+  "startDoctors": "Doctors",
+  "startMedicines": "Medicines",
+  "startSos": "SOS",
+  "startCreate": "Create your account",
+  "startHaveOne": "I already have an account",
+  "startWelcomeBack": "Welcome back",
+  "startAbha": "ABHA",
+  "startAbhaWhat": "One health ID for all your records",
+  "startWithAbha": "Continue with ABHA",
+  "startSayAbha": "Continue with ABHA, the Ayushman Bharat Health Account",
+  "startWay": "{way, select, google{Google} apple{Apple} other{Email}}",
+  "@startWay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "startSayWay": "Continue with {way}",
+  "@startSayWay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "startTerms": "Terms of use",
+  "startNotice": "Privacy notice",
+  "startChooseNext": "You choose what to agree to next.",
+  "startYourEmail": "Your email",
+  "startEmail": "Email",
+  "startEmailHow": "We send a link, no password needed.",
+  "startEmailWrong": "Enter a valid email address",
+  "startEmailWait": "Wait a little, then send it again",
+  "startSendLink": "Send the link",
+  "startSending": "Sending…",
+  "startOtherWays": "Other ways to sign in",
+  "startCheckEmail": "Check your email",
+  "startLinkSent": "A link is on its way",
+  "startNotYet": "Not signed in yet",
+  "startWorksUntil": "Works until {time}",
+  "@startWorksUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "startOnlyLast": "Only the last link works",
+  "startSendAgain": "Send again",
+  "startSendAgainIn": "Send again in {time}",
+  "@startSendAgainIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "startLinkAgain": "A new link is on its way",
+  "startChangeEmail": "Change email",
+  "startPreviewLink": "No email is sent. This stands in for the link.",
+  "startOpenLink": "Open the link",
+  "startSigningIn": "Signing you in…",
+  "startNotIn": "You are not signed in",
+  "startLinkEnded": "The link ran out or was used before.",
+  "startLinkEndedTo": "The link to {email} ran out or was used before.",
+  "@startLinkEndedTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "startTryOther": "Try again, or choose another way.",
+  "startAgain": "Start again",
+  "startConfirm": "Confirm your details",
+  "startStep": "Step {at} of {all}",
+  "@startStep": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "startNumber": "Your mobile number",
+  "startNameNumber": "Your name and number",
+  "startNumberWhy": "To reach you, and for SOS",
+  "startName": "Full name",
+  "startNameMissing": "Enter your name",
+  "startPhone": "Mobile number",
+  "startPhoneMissing": "Enter your mobile number",
+  "startPhoneTen": "10 digits, like 98765 43210",
+  "startPhoneWrong": "Check the number, digits only",
+  "startPhoneChecked": "Already checked. A new number needs a code.",
+  "startEmailFixed": "Checked, you can not change it here",
+  "startNameEmail": "Your name and email",
+  "startSave": "Save",
+  "startUseNumber": "Use this number",
+  "startCollect": "What we collect",
+  "startCollectName": "{kind, select, identity{Identity} health{Records} location{Location} other{Device}}",
+  "@startCollectName": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startCollectShort": "{kind, select, identity{To reach you} health{Private until shared} location{Only SOS, nearby search} other{Security, 1 year}}",
+  "@startCollectShort": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startCollectTitle": "{kind, select, identity{Identity and contact} health{Health records} location{Location} other{Device and security logs}}",
+  "@startCollectTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startCollectWhy": "{kind, select, identity{To create your account and reach you} health{To store them and show only who you choose} location{Only during an SOS or a nearby search} other{To keep your account secure. Kept 1 year.}}",
+  "@startCollectWhy": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startCollectItems": "{kind, select, identity{Name, date of birth, sex, mobile, email, address} health{Reports, prescriptions, allergies and conditions you add or link. Readings only if you share them.} location{Your position while an SOS is active or you search nearby} other{Device model, app version, IP address, access logs}}",
+  "@startCollectItems": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startConsent": "Your consent",
+  "startAdult": "I am 18 or older",
+  "startAdultNote": "Under 18, ask a parent or guardian",
+  "startHealthData": "I agree to this use of my health data",
+  "startHealthDataNote": "Withdraw any time: Privacy, Delete account",
+  "startTips": "Health tips, optional",
+  "startTickFirst": "Tick the first two boxes to go on.",
+  "startFullNotice": "Full notice {version}",
+  "@startFullNotice": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "startTermsShort": "Terms",
+  "startComplaint": "Complaint",
+  "startAgreeSend": "Agree, send code",
+  "startAgreeFinish": "Agree and finish",
+  "startSignedIn": "You are signed in",
+  "startEnded": "This took too long. Please start again.",
+  "startCheckNumber": "Check your name and number",
+  "startComplaintTo": "Grievance Officer",
+  "startComplaintDays": "Answered within {n} days",
+  "@startComplaintDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "startOfficerName": "Name",
+  "startOfficerNone": "Not named yet",
+  "startOfficerAddress": "Address",
+  "startAfterSignIn": "Once signed in, you can send it from Help.",
+  "country": "{country, select, india{India} northAmerica{US or Canada} britain{UK} spain{Spain} emirates{UAE} singapore{Singapore} australia{Australia} other{{country}}}",
+  "@country": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countryOf": "Country",
+  "codeTitle": "Enter the 6-digit code",
+  "codeSentTo": "Sent to {to}",
+  "@codeSentTo": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "codeChange": "Change",
+  "codeBoxes": "6-digit code",
+  "codeMinutes": "{n, plural, =0{The code has run out} =1{The code works for 1 more minute} other{The code works for {n} more minutes}}",
+  "@codeMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeLeft": "Works for {time}, {n, plural, =1{1 try} other{{n} tries}} left",
+  "@codeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeWrong": "That code is not right. {n, plural, =1{1 try} other{{n} tries}} left.",
+  "@codeWrong": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeLocked": "Too many wrong codes. Ask for a new one.",
+  "codeEnded": "This code has run out. Ask for a new one.",
+  "codeNewIn": "New code in {time}, it cancels this one",
+  "@codeNewIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeNew": "Send a new code",
+  "codeCancels": "It cancels this one",
+  "codeNewSent": "A new code is on its way",
+  "codeTooSoon": "Wait a little, then ask again",
+  "codeTooMany": "Too many codes today. Try again tomorrow.",
+  "codeCheck": "Check the code",
+  "codeChecking": "Checking the code…",
+  "codeAsking": "Asking for a new code…",
+  "previewOnly": "Preview",
+  "codePreview": "No message is sent. The code is 123456.",
+  "call112": "In an emergency, call 112",
+  "fileAdd": "Add a file",
+  "fileKinds": "JPG, PNG, HEIC or PDF, up to 25 MB",
+  "fileTakePhoto": "Take a photo",
+  "fileChoosePhoto": "Choose a photo",
+  "fileChooseFile": "Choose a file",
+  "fileNoCamera": "The camera is off for this app",
+  "fileSettings": "Settings",
+  "fileRemove": "Remove {name}",
+  "@fileRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fileRefused": "{code, select, file_too_large{The file is larger than 25 MB} file_type_not_allowed{Only JPG, PNG, HEIC or PDF} file_unreadable{This file can not be read} other{Add the file again}}",
+  "@fileRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }
