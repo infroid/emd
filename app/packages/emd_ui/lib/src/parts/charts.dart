@@ -60,16 +60,19 @@ class EmdRange extends StatelessWidget {
     this.hi,
     required this.label,
     this.small = false,
+    this.marks,
   });
   final double value, min, max;
   final double? lo, hi;
   final String label;
   final bool small;
 
+  /// Writes the ends of the target under it, in these words.
+  final String Function(double value)? marks;
+
   @override
-  Widget build(BuildContext context) => _spoken(
-    label,
-    SizedBox(
+  Widget build(BuildContext context) {
+    final groove = SizedBox(
       height: small ? 10 : 18,
       child: Relief(
         dent: true,
@@ -87,6 +90,25 @@ class EmdRange extends StatelessWidget {
           ),
         ),
       ),
+    );
+    return _spoken(
+      label,
+      marks == null
+          ? groove
+          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: [groove, _marks(context)]),
+    );
+  }
+
+  Widget _marks(BuildContext context) => SizedBox(
+    height: 20,
+    child: Stack(
+      children: [
+        for (final v in [?lo, ?hi])
+          Align(
+            alignment: Alignment(_share(v, min, max).clamp(.04, .96) * 2 - 1, 0),
+            child: Text(marks!(v), style: EmdType.small.semi.digits.copyWith(color: context.c.muted)),
+          ),
+      ],
     ),
   );
 }
@@ -180,6 +202,21 @@ class EmdTrend extends StatelessWidget {
     Padding(
       padding: const EdgeInsets.only(right: 6),
       child: CustomPaint(size: Size(double.infinity, height), painter: _TrendPainter(context.c, series, lo, hi)),
+    ),
+  );
+}
+
+/// A line over time, small enough for the end of a row. The row says what it shows.
+class EmdSpark extends StatelessWidget {
+  const EmdSpark(this.series, {super.key, this.lo, this.hi});
+  final List<double> series;
+  final double? lo, hi;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox(
+      width: 72,
+      child: EmdTrend(series, label: '', lo: lo, hi: hi, height: 34),
     ),
   );
 }

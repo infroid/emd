@@ -7,7 +7,6 @@ import '../material/relief.dart';
 import '../material/soft_press.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
-import '../tokens/fill.dart';
 
 enum SlabTone { plain, violet, red }
 
@@ -149,41 +148,4 @@ class FactLine {
   const FactLine(this.name, this.value, [this.tone = Tone.plain]);
   final String name, value;
   final Tone tone;
-}
-
-/// A round well with the initials of a person or a place.
-class EmdAvatar extends StatelessWidget {
-  const EmdAvatar(this.initials, {super.key, this.size = 46});
-
-  /// For the one person a screen is about.
-  const EmdAvatar.large(this.initials, {super.key}) : size = 92;
-  final String initials;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: Relief(
-      dent: true,
-      deep: size > 60 ? 5 : 3,
-      shape: const ReliefShape.pill(),
-      fill: EmdFill.flat(context.c.well),
-      child: SizedBox.square(
-        dimension: size,
-        child: Center(
-          child: Text(
-            initials,
-            textScaler: TextScaler.noScaling,
-            maxLines: 1,
-            style: TextStyle(
-              fontSize: size > 60 ? 28 : 14,
-              height: 1,
-              fontWeight: FontWeight.w700,
-              letterSpacing: size > 60 ? -.56 : 0,
-              color: context.c.actionText,
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }

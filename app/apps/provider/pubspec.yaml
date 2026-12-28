@@ -12,6 +12,8 @@ dependencies:
     path: ../../packages/emd_core
   emd_data:
     path: ../../packages/emd_data
+  emd_frame:
+    path: ../../packages/emd_frame
   emd_ui:
     path: ../../packages/emd_ui
   flutter:
@@ -23,6 +25,8 @@ dependencies:
   intl: ^0.20.2
 
 dev_dependencies:
+  emd_test:
+    path: ../../packages/emd_test
   flutter_test:
     sdk: flutter
 

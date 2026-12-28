@@ -52,6 +52,7 @@ abstract final class EmdIcons {
   static const cameraVideoOff = EmdIcon.glyph(IconData(0xf21e, fontFamily: _font, fontPackage: _package));
   static const capsule = LineIcons.pill;
   static const capsulePill = LineIcons.pill;
+  static const carFront = EmdIcon.glyph(IconData(0xf7e1, fontFamily: _font, fontPackage: _package));
   static const cardImage = EmdIcon.glyph(IconData(0xf226, fontFamily: _font, fontPackage: _package));
   static const cardText = EmdIcon.glyph(IconData(0xf228, fontFamily: _font, fontPackage: _package));
   static const cash = EmdIcon.glyph(IconData(0xf247, fontFamily: _font, fontPackage: _package));
@@ -231,6 +232,7 @@ abstract final class EmdIcons {
   static const upi = LineIcons.upi;
   static const upload = EmdIcon.glyph(IconData(0xf603, fontFamily: _font, fontPackage: _package));
   static const virus = EmdIcon.glyph(IconData(0xf827, fontFamily: _font, fontPackage: _package));
+  static const volumeMute = EmdIcon.glyph(IconData(0xf60d, fontFamily: _font, fontPackage: _package));
   static const volumeUp = EmdIcon.glyph(IconData(0xf611, fontFamily: _font, fontPackage: _package));
   static const watch = EmdIcon.glyph(IconData(0xf616, fontFamily: _font, fontPackage: _package));
   static const water = EmdIcon.glyph(IconData(0xf617, fontFamily: _font, fontPackage: _package));

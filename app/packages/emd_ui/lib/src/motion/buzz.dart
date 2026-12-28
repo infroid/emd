@@ -6,6 +6,9 @@ import 'package:flutter/services.dart';
 abstract final class Buzz {
   static void once() => unawaited(HapticFeedback.lightImpact());
 
+  /// One line further on a wheel.
+  static void tick() => unawaited(HapticFeedback.selectionClick());
+
   static void failed() {
     unawaited(HapticFeedback.heavyImpact());
     Timer(const Duration(milliseconds: 90), () => unawaited(HapticFeedback.heavyImpact()));

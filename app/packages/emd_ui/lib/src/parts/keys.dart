@@ -11,6 +11,7 @@ import '../tokens/colors.dart';
 import '../tokens/fill.dart';
 import '../tokens/type.dart';
 import 'object.dart';
+import 'rings.dart';
 
 /// What a round key is there for. [solid] is violet and counts as the one filled button, [end] is red and hangs up.
 enum KeyKind { raised, flat, solid, end }
@@ -115,10 +116,24 @@ class EmdBack extends StatelessWidget {
 /// One of [EmdKeys].
 @immutable
 class KeyItem {
-  const KeyItem(this.label, {this.icon, this.obj, required this.onPressed, this.on, this.news = false, this.say});
+  const KeyItem(
+    this.label, {
+    this.icon,
+    this.obj,
+    this.sub,
+    this.tone = Tone.muted,
+    required this.onPressed,
+    this.on,
+    this.news = false,
+    this.say,
+  });
   final String label;
   final EmdIcon? icon;
   final Obj? obj;
+
+  /// Only when it changes what you do next, in the colour of [tone]. With [Tone.bad] the name is red too.
+  final String? sub;
+  final Tone tone;
   final VoidCallback? onPressed;
   final bool? on;
   final bool news;
@@ -128,40 +143,33 @@ class KeyItem {
 }
 
 /// Round keys with a word under each. The whole group counts as one raised part.
+///
+/// [EmdKeys.big] is for things you choose by sight: three to a row, each an object.
 class EmdKeys extends StatelessWidget {
-  const EmdKeys(this.items, {super.key, this.columns = 4});
+  const EmdKeys(this.items, {super.key, this.columns = 4}) : big = false;
+  const EmdKeys.big(this.items, {super.key, this.columns = 3}) : big = true;
   final List<KeyItem> items;
   final int columns;
+  final bool big;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      for (var i = 0; i < items.length; i += columns)
-        Padding(
-          padding: EdgeInsets.only(top: i == 0 ? 0 : 24),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 8,
-            children: [
-              for (var k = i; k < i + columns; k++)
-                Expanded(child: k < items.length ? _KeyWithWord(items[k]) : const SizedBox()),
-            ],
-          ),
-        ),
-    ],
+  Widget build(BuildContext context) => EmdGrid(
+    columns: columns,
+    children: [for (final item in items) _KeyWithWord(item, big: big)],
   );
 }
 
 class _KeyWithWord extends StatelessWidget {
-  const _KeyWithWord(this.item);
+  const _KeyWithWord(this.item, {required this.big});
   final KeyItem item;
+  final bool big;
 
   @override
   Widget build(BuildContext context) {
     final c = context.c, on = item.on ?? false;
     return Pressable(
       onPressed: item.onPressed,
-      label: item.say ?? item.label,
+      label: item.say ?? (item.sub == null ? item.label : '${item.label}, ${item.sub}'),
       on: item.on,
       shape: const ReliefShape.round(24),
       builder: (context, down) => Column(
@@ -169,34 +177,46 @@ class _KeyWithWord extends StatelessWidget {
           Relief(
             up: !down && !on,
             dent: down || on,
-            e: 6,
+            e: big ? 8 : 6,
             quick: down,
             shape: const ReliefShape.pill(),
             fill: EmdFill.flat(on || down ? c.well : c.bg),
             child: SizedBox.square(
-              dimension: 62,
+              dimension: big ? 88 : 62,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
-                  if (item.obj != null) EmdObject(item.obj!, size: 38),
-                  if (item.icon != null) Ic(item.icon!, size: 22, color: on ? c.actionText : c.muted),
-                  if (item.news) const Positioned(top: 12, right: 12, child: NewsDot()),
+                  if (item.obj != null) _object(item.obj!),
+                  if (item.icon != null) Ic(item.icon!, size: big ? 30 : 22, color: on ? c.actionText : c.muted),
+                  if (item.news) Positioned(top: big ? 6 : 12, right: big ? 6 : 12, child: const NewsDot()),
                 ],
               ),
             ),
           ),
           const SizedBox(height: 10),
-          Text(
-            item.label,
-            textAlign: TextAlign.center,
-            style: EmdType.small.copyWith(
-              height: 1.25,
-              color: on ? c.actionText : c.fg,
-              fontWeight: on ? FontWeight.w700 : null,
+          Text(item.label, textAlign: TextAlign.center, style: _style(c, on)),
+          if (item.sub != null)
+            Text(
+              item.sub!,
+              textAlign: TextAlign.center,
+              style: EmdType.small.copyWith(height: 1.25, color: item.tone.of(c)),
             ),
-          ),
         ],
       ),
+    );
+  }
+
+  Widget _object(Obj obj) {
+    final size = big ? 60.0 : 42.0;
+    return obj.isFace ? ClipOval(child: EmdObject(obj, size: big ? 76 : 52)) : EmdObject(obj, size: size);
+  }
+
+  TextStyle _style(EmdColors c, bool on) {
+    final base = big ? EmdType.text.semi.copyWith(letterSpacing: -.16) : EmdType.small;
+    return base.copyWith(
+      height: 1.25,
+      color: item.tone == Tone.bad ? c.redText : (on ? c.actionText : c.fg),
+      fontWeight: on ? FontWeight.w700 : null,
     );
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "check1",
   "goal": "change_mobile",
-  "mobileEnding": "3211",
+  "mobileEnding": "0011",
   "expiresAt": "2026-06-12T07:45:00Z",
   "resendAt": "2026-06-12T07:35:30Z",
   "triesLeft": 3,
@@ -18,7 +18,7 @@
     "identityCheck": "aadhaar",
     "createdOn": "2025-06-12",
     "createdWith": "aadhaar",
-    "qrContent": "{\"hidn\":\"91-4271-8850-3369\",\"hid\":\"aarav.patel@abdm\",\"name\":\"Aarav Patel\",\"gender\":\"M\",\"dob\":\"14-03-1991\",\"mobile\":\"9876543211\"}",
+    "qrContent": "{\"hidn\":\"91-4271-8850-3369\",\"hid\":\"aarav.patel@abdm\",\"name\":\"Aarav Patel\",\"gender\":\"M\",\"dob\":\"14-03-1991\",\"mobile\":\"0000000011\"}",
     "linkNewRecords": true
   }
 }

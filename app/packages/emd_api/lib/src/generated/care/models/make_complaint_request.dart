@@ -6,6 +6,8 @@ class MakeComplaintRequest {
   const MakeComplaintRequest({
     /// Also decides which outside body the app names if we do not solve it
     required this.topic,
+
+    /// Up to 2000 characters
     required this.text,
 
     /// From `uploadCareFile`
@@ -26,6 +28,7 @@ class MakeComplaintRequest {
   /// Also decides which outside body the app names if we do not solve it
   final ComplaintTopic topic;
 
+  /// Up to 2000 characters
   final String text;
 
   /// From `uploadCareFile`

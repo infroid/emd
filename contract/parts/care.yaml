@@ -569,7 +569,7 @@ components:
       type: object
       description: At least one of text, topic and file
       properties:
-        text: { type: string }
+        text: { type: string, description: Up to 2000 characters }
         topic: { $ref: "#/components/schemas/SupportTopic" }
         aboutId: { type: string, description: "Id of the visit, payment, order, SOS, log line or consent request in `topic`" }
         fileId: { type: string, description: From `uploadCareFile` }
@@ -648,7 +648,7 @@ components:
       type: object
       required: [what]
       properties:
-        what: { type: string, description: "What is wrong and what is right, in the words of the person" }
+        what: { type: string, description: "What is wrong and what is right, in the words of the person. Up to 2000 characters" }
         recordId: { type: string, description: The record it is about }
     ProfileFact:
       type: string
@@ -665,8 +665,8 @@ components:
         receivers: { type: array, description: Everybody who receives data now, items: { $ref: "#/components/schemas/DataReceiver" } }
     DataReceiverKind:
       type: string
-      description: "`processor`: a company that works for us, for example for cloud, SMS or payments"
-      enum: [doctor, hospital, insurer, pharmacy, ai_assistant, processor]
+      description: "`app`: a health app with a consent through ABHA. `processor`: a company that works for us, for example for cloud, SMS or payments"
+      enum: [doctor, hospital, insurer, pharmacy, app, ai_assistant, processor]
     DataReceiver:
       type: object
       required: [name, kind, recordKinds]
@@ -715,7 +715,7 @@ components:
       required: [topic, text]
       properties:
         topic: { $ref: "#/components/schemas/ComplaintTopic" }
-        text: { type: string }
+        text: { type: string, description: Up to 2000 characters }
         fileId: { type: string, description: From `uploadCareFile` }
 
     EvidenceStrength:
@@ -816,11 +816,11 @@ components:
     DoctorViewPatient:
       type: object
       description: Filled in by the server from the account and the Medical ID. The app tells the person before sharing
-      required: [name, age, sex, allergies]
+      required: [name, allergies]
       properties:
         name: { type: string }
-        age: { type: integer }
-        sex: { $ref: "#/components/schemas/DoctorViewSex" }
+        age: { type: integer, description: Missing when the person has not entered the birthday }
+        sex: { $ref: "#/components/schemas/DoctorViewSex", description: Missing when the person has not entered it }
         allergies: { type: array, description: "In the words of the person. Empty means none was entered, not that there is none", items: { type: string } }
     DoctorViewSex:
       type: string

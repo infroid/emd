@@ -46,17 +46,17 @@ class EmdRow extends StatelessWidget {
   final Tone subTone;
   final EmdIcon? icon;
 
-  /// Medicine types only.
+  /// One kind of front for all rows of a slab, so that the names line up.
   final Obj? obj;
 
-  /// Any part in front, such as an [EmdAvatar].
+  /// Any part in front: an [EmdAvatar], an `EmdLeaf`.
   final Widget? lead;
 
   /// The number on the right.
   final String? value, unit;
   final Tone valueTone;
 
-  /// A switch, a stepper or a status on the right.
+  /// A switch, a stepper, a status, a small dial, a line or a leaf on the right.
   final Widget? end;
   final VoidCallback? onPressed;
 
@@ -123,7 +123,7 @@ class EmdRow extends StatelessWidget {
     final front =
         lead ??
         (obj != null
-            ? EmdObject(obj!, size: 38)
+            ? EmdObject(obj!, size: 46)
             : icon != null
             ? SizedBox(
                 width: 26,

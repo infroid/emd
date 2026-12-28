@@ -2,7 +2,7 @@
 
 class AskForCorrectionRequest {
   const AskForCorrectionRequest({
-    /// What is wrong and what is right, in the words of the person
+    /// What is wrong and what is right, in the words of the person. Up to 2000 characters
     required this.what,
 
     /// The record it is about
@@ -19,7 +19,7 @@ class AskForCorrectionRequest {
     },
   );
 
-  /// What is wrong and what is right, in the words of the person
+  /// What is wrong and what is right, in the words of the person. Up to 2000 characters
   final String what;
 
   /// The record it is about

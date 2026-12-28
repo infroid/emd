@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../icons/obj.dart';
 
-/// One of our own 3D objects. At most one a screen, apart from medicine types. Hidden from screen readers.
+/// One of our own 3D objects. It takes the place of words, it is never there only to decorate. Hidden from screen readers.
 class EmdObject extends StatelessWidget {
   const EmdObject(this.obj, {super.key, this.size = 40});
   final Obj obj;

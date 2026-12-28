@@ -225,3 +225,5 @@ wind
 x
 x-circle
 x-lg
+car-front
+volume-mute

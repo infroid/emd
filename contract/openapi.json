@@ -6246,7 +6246,7 @@
      "records"
     ],
     "summary": "Ask the hospitals and labs for new records now, over ABHA",
-    "description": "The same fetch as `refreshAbhaRecords`, for the records tab and for adding from one hospital. Asks only facilities that are linked. Answers when they are done. Codes: `abha_not_linked`, `abha_deactivated`, `abdm_unreachable`, `facility_not_linked`, `facility_not_answering`. After each of them nothing new was saved, and what is here stays.\n",
+    "description": "For the records tab, for the records of the ABHA page and for adding from one hospital. Asks only facilities that are linked. Answers when they are done. Codes: `abha_not_linked`, `abha_deactivated`, `abdm_unreachable`, `facility_not_linked`, `facility_not_answering`. After each of them nothing new was saved, and what is here stays.\n",
     "requestBody": {
      "required": true,
      "content": {
@@ -6541,7 +6541,7 @@
      "records"
     ],
     "summary": "Save what the person checked as a record",
-    "description": "Only now the paper is in the records. The original is kept unchanged, whatever was corrected. A lab report keeps its values. Any other category keeps the document and its title, issuer and date. Saving the same draft again answers with the same record. Codes: `not_found`, `not_read_yet`, `invalid_fields`, with `fields` holding the field id and `not_a_date` or `date_in_future`.\n",
+    "description": "Only now the paper is in the records. The original is kept unchanged, whatever was corrected. A lab report keeps its values. Any other category keeps the document and its title, issuer and date. Without a title it takes the name of the file. A draft that `failed` can only be saved with `originalOnly`. Saving the same draft again answers with the same record. Codes: `not_found`, `not_read_yet` (also one that failed, without `originalOnly`), `invalid_fields`, with `fields` holding the field id and `not_a_date` or `date_in_future`, or `category` and `pick_one` for a category that cannot be saved.\n",
     "parameters": [
      {
       "name": "draftId",
@@ -8294,7 +8294,8 @@
     "description": "At least one of text, topic and file",
     "properties": {
      "text": {
-      "type": "string"
+      "type": "string",
+      "description": "Up to 2000 characters"
      },
      "topic": {
       "$ref": "#/components/schemas/SupportTopic"
@@ -8518,7 +8519,7 @@
     "properties": {
      "what": {
       "type": "string",
-      "description": "What is wrong and what is right, in the words of the person"
+      "description": "What is wrong and what is right, in the words of the person. Up to 2000 characters"
      },
      "recordId": {
       "type": "string",
@@ -8578,12 +8579,13 @@
    },
    "DataReceiverKind": {
     "type": "string",
-    "description": "`processor`: a company that works for us, for example for cloud, SMS or payments",
+    "description": "`app`: a health app with a consent through ABHA. `processor`: a company that works for us, for example for cloud, SMS or payments",
     "enum": [
      "doctor",
      "hospital",
      "insurer",
      "pharmacy",
+     "app",
      "ai_assistant",
      "processor"
     ]
@@ -8729,7 +8731,8 @@
       "$ref": "#/components/schemas/ComplaintTopic"
      },
      "text": {
-      "type": "string"
+      "type": "string",
+      "description": "Up to 2000 characters"
      },
      "fileId": {
       "type": "string",
@@ -9065,8 +9068,6 @@
     "description": "Filled in by the server from the account and the Medical ID. The app tells the person before sharing",
     "required": [
      "name",
-     "age",
-     "sex",
      "allergies"
     ],
     "properties": {
@@ -9074,10 +9075,12 @@
       "type": "string"
      },
      "age": {
-      "type": "integer"
+      "type": "integer",
+      "description": "Missing when the person has not entered the birthday"
      },
      "sex": {
-      "$ref": "#/components/schemas/DoctorViewSex"
+      "$ref": "#/components/schemas/DoctorViewSex",
+      "description": "Missing when the person has not entered it"
      },
      "allergies": {
       "type": "array",

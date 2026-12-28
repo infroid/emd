@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'india_time.dart';
 
 /// How times, days, money and numbers are written. One way in the whole app, in the language of the person.
+/// Call `initializeDateFormatting()` of `intl` once at the start.
 class Say {
   Say({required this.locale, required this.now, required this.today, required this.tomorrow, required this.yesterday});
 
@@ -38,6 +39,9 @@ class Say {
     return DateFormat(pattern, locale).format(DateTime.utc(d.year, d.month, d.day));
   }
 
+  /// Jun
+  String month(int month) => DateFormat('MMM', locale).format(DateTime.utc(2000, month));
+
   /// Friday, 12 June
   String longDay(DateTime at) => DateFormat('EEEE, d MMMM', locale).format(at.india);
 
@@ -47,9 +51,12 @@ class Say {
     return NumberFormat.currency(locale: 'en_IN', symbol: '₹', decimalDigits: whole ? 0 : 2).format(paise / 100);
   }
 
-  /// 6,420 or 36.8. At most [decimals], and none that say nothing.
-  String number(num n, {int decimals = 0}) =>
-      (NumberFormat.decimalPattern('en_IN')..maximumFractionDigits = decimals).format(n);
+  /// 6,420 or 36.8. At most [decimals], or with [exact] always that many: 78.0 kg.
+  String number(num n, {int decimals = 0, bool exact = false}) =>
+      (NumberFormat.decimalPattern('en_IN')
+            ..maximumFractionDigits = decimals
+            ..minimumFractionDigits = exact ? decimals : 0)
+          .format(n);
 
   /// 240 KB, 1.2 MB
   String size(int bytes) =>

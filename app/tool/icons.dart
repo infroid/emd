@@ -46,7 +46,7 @@ abstract final class EmdIcons {
   final obj = StringBuffer('''
 // Written by tool/icons.dart from the pictures in assets/obj. Do not edit.
 
-/// Our own 3D objects. One a screen, as the hero of a moment, or to tell medicines apart.
+/// Our own 3D objects. One object, one meaning, everywhere: the table is in `README.md`.
 enum Obj {
 ''');
   final seen = <String>{};
@@ -60,6 +60,9 @@ enum Obj {
 
   const Obj(this.file);
   final String file;
+
+  /// A made-up person, where the real app shows a photo.
+  bool get isFace => file.startsWith('face-');
 }
 ''');
 

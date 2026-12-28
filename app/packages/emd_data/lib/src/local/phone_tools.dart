@@ -1,0 +1,119 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Something the phone asks the person to allow.
+enum PhonePermission { camera, microphone, location, notifications, photos, health }
+
+/// A photo or a paper the person chose.
+@immutable
+class PickedFile {
+  const PickedFile({required this.name, required this.mime, required this.bytes, this.pages});
+  final String name, mime;
+  final Uint8List bytes;
+  final int? pages;
+}
+
+/// Where the phone is.
+@immutable
+class PhonePlace {
+  const PhonePlace({required this.latitude, required this.longitude, required this.metres});
+  final double latitude, longitude;
+
+  /// How exact it is.
+  final int metres;
+}
+
+/// What the phone itself can do. Screens and repositories only know this list. Each line gets its plugin when the app leaves the
+/// mock: camera and files, location, dialler, maps, share sheet, face or fingerprint.
+abstract interface class PhoneTools {
+  /// False when the person said no. It asks the first time only.
+  Future<bool> allow(PhonePermission what);
+
+  /// Null when the person changed their mind.
+  Future<PickedFile?> takePhoto();
+  Future<PickedFile?> choosePhoto();
+  Future<PickedFile?> chooseFile();
+
+  /// What a QR code in front of the camera says.
+  Future<String?> scanCode();
+  Future<PhonePlace?> whereAmI();
+
+  /// Opens the dialler with this number. The person presses call.
+  Future<void> call(String number);
+
+  /// Opens the map of the phone.
+  Future<void> showOnMap(String name, {double? latitude, double? longitude});
+
+  /// Opens a page outside the app.
+  Future<void> openPage(Uri address);
+
+  /// Hands a file or a text to the share sheet of the phone.
+  Future<void> handOver(String what);
+  Future<void> openPhoneSettings();
+
+  /// Face, fingerprint or code of the phone.
+  Future<bool> unlock();
+}
+
+/// The phone, played. Every tool works at once with made-up results. [notes] says what a real phone would have done, the app shows it
+/// in a short message.
+class PretendPhone implements PhoneTools {
+  PretendPhone({this.code = 'https://counter.example.com/lakeside', this.refuses = const {}});
+
+  /// What the next scan reads.
+  String code;
+
+  /// What the person does not allow.
+  Set<PhonePermission> refuses;
+  final notes = ValueNotifier<String?>(null);
+
+  /// Every note so far, for a test.
+  final done = <String>[];
+
+  void _note(String words) {
+    done.add(words);
+    notes.value = null;
+    notes.value = words;
+  }
+
+  static final _pixel = base64Decode(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+  );
+
+  @override
+  Future<bool> allow(PhonePermission what) async => !refuses.contains(what);
+  @override
+  Future<PickedFile?> takePhoto() async => refuses.contains(PhonePermission.camera)
+      ? null
+      : PickedFile(name: 'photo.png', mime: 'image/png', bytes: _pixel, pages: 1);
+  @override
+  Future<PickedFile?> choosePhoto() async =>
+      PickedFile(name: 'report photo.png', mime: 'image/png', bytes: _pixel, pages: 1);
+  @override
+  Future<PickedFile?> chooseFile() async =>
+      PickedFile(name: 'lab report.pdf', mime: 'application/pdf', bytes: utf8.encode('%PDF-1.4 sample'), pages: 2);
+  @override
+  Future<String?> scanCode() async => refuses.contains(PhonePermission.camera) ? null : code;
+  @override
+  Future<PhonePlace?> whereAmI() async => refuses.contains(PhonePermission.location)
+      ? null
+      : const PhonePlace(latitude: 12.9716, longitude: 77.5946, metres: 12);
+  @override
+  Future<void> call(String number) async => _note('Preview: the phone would call $number');
+  @override
+  Future<void> showOnMap(String name, {double? latitude, double? longitude}) async =>
+      _note('Preview: the map would open at $name');
+  @override
+  Future<void> openPage(Uri address) async => _note('Preview: ${address.host} would open');
+  @override
+  Future<void> handOver(String what) async => _note('Preview: the phone would share $what');
+  @override
+  Future<void> openPhoneSettings() async => _note('Preview: the phone settings would open');
+  @override
+  Future<bool> unlock() async => true;
+}
+
+/// Ask this for anything the phone does. A test puts its own [PretendPhone] here.
+final phoneToolsProvider = Provider<PhoneTools>((ref) => PretendPhone());

@@ -1,0 +1,284 @@
+import 'package:flutter/widgets.dart';
+
+import '../icons/emd_icon.dart';
+import '../icons/obj.dart';
+import '../material/pressable.dart';
+import '../material/relief.dart';
+import '../theme/emd_theme.dart';
+import '../tokens/colors.dart';
+import '../tokens/fill.dart';
+import '../tokens/motion.dart';
+import '../tokens/type.dart';
+import 'object.dart';
+import 'ring.dart';
+
+/// What the ring of a small dial says. Without one the ring stays empty.
+@immutable
+sealed class RingFill {
+  const RingFill();
+}
+
+/// How much of something, from 0 to 1.
+class RingShare extends RingFill {
+  const RingShare(this.share);
+  final double share;
+}
+
+/// A value on a scale, with the target marked.
+class RingGauge extends RingFill {
+  const RingGauge(this.value, {required this.min, required this.max, this.lo, this.hi});
+  final double value, min, max;
+  final double? lo, hi;
+  double at(double v) => ((v - min) / (max - min)).clamp(0.0, 1.0);
+}
+
+/// One piece for each: the doses of a day.
+class RingPieces extends RingFill {
+  const RingPieces(this.parts);
+  final List<RingPart> parts;
+}
+
+/// The dial, small: the ring says how much, the disc says of what. In [EmdRings], or alone at the end of a row.
+class EmdMiniDial extends StatelessWidget {
+  const EmdMiniDial({
+    super.key,
+    this.fill,
+    this.tone = RingPart.done,
+    this.number,
+    this.unit,
+    this.obj,
+    this.icon,
+    this.size = 88,
+    this.pressed = false,
+    this.label,
+  });
+
+  /// At the end of a row, instead of a value.
+  const EmdMiniDial.end({super.key, this.fill, this.tone = RingPart.done, this.number, this.label})
+    : unit = null,
+      obj = null,
+      icon = null,
+      size = 54,
+      pressed = false;
+
+  final RingFill? fill;
+  final RingPart tone;
+
+  /// One thing on the disc: a number, one of our objects or a face, or an icon.
+  final String? number, unit;
+  final Obj? obj;
+  final EmdIcon? icon;
+  final double size;
+  final bool pressed;
+
+  /// What a screen reader says. Left out inside [EmdRings], where the item has one.
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c, f = fill;
+    final share = switch (f) {
+      RingShare(:final share) => share.clamp(0.0, 1.0),
+      RingGauge(:final value) => f.at(value),
+      _ => 0.0,
+    };
+    final dial = Relief(
+      dent: true,
+      deep: 4,
+      shape: const ReliefShape.pill(),
+      fill: EmdFill.flat(c.well),
+      child: SizedBox.square(
+        dimension: size,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: context.still ? share : 0, end: share),
+          duration: context.still ? Duration.zero : const Duration(milliseconds: 900),
+          curve: EmdMotion.settle,
+          builder: (context, drawn, disc) => CustomPaint(
+            painter: RingPainter(
+              c: c,
+              parts: f is RingPieces ? f.parts : null,
+              from: f is RingGauge ? -135 : 0,
+              to: f is RingGauge ? 135 : 360,
+              share: drawn,
+              range: f is RingGauge && (f.lo != null || f.hi != null)
+                  ? (f.at(f.lo ?? f.min), f.at(f.hi ?? f.max))
+                  : null,
+              tone: tone,
+              width: 22,
+            ),
+            child: disc,
+          ),
+          child: Center(
+            child: Relief(
+              up: !pressed,
+              dent: pressed,
+              e: 4,
+              deep: 3,
+              quick: pressed,
+              shape: const ReliefShape.pill(),
+              fill: c.face,
+              child: SizedBox.square(
+                dimension: size * .7,
+                child: Center(child: _inside(c)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return label == null
+        ? ExcludeSemantics(child: dial)
+        : Semantics(image: true, label: label, excludeSemantics: true, child: dial);
+  }
+
+  Widget _inside(EmdColors c) {
+    final disc = size * .7;
+    if (number != null) {
+      return Padding(
+        padding: const EdgeInsets.all(5),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                number!,
+                style: (size > 60 ? EmdType.head : EmdType.small.strong).digits.copyWith(
+                  height: 1.15,
+                  letterSpacing: -.4,
+                  color: c.fg,
+                ),
+              ),
+              if (unit != null) Text(unit!, style: EmdType.small.copyWith(height: 1, color: c.muted)),
+            ],
+          ),
+        ),
+      );
+    }
+    if (obj != null) {
+      return obj!.isFace ? ClipOval(child: EmdObject(obj!, size: disc)) : EmdObject(obj!, size: disc * .68);
+    }
+    return icon == null ? const SizedBox() : Ic(icon!, size: 22, color: c.muted);
+  }
+}
+
+/// One of [EmdRings].
+@immutable
+class RingItem {
+  const RingItem(
+    this.label, {
+    this.sub,
+    this.number,
+    this.unit,
+    this.obj,
+    this.icon,
+    this.fill,
+    this.tone = RingPart.done,
+    this.onPressed,
+    this.say,
+  });
+
+  /// One or two words.
+  final String label;
+
+  /// Only when it changes what you do next. It takes the colour of [tone].
+  final String? sub;
+  final String? number, unit;
+  final Obj? obj;
+  final EmdIcon? icon;
+  final RingFill? fill;
+  final RingPart tone;
+  final VoidCallback? onPressed;
+
+  /// The spoken name, with all that the picture says.
+  final String? say;
+}
+
+/// Small dials side by side, for things you know by sight: medicines, readings, people. A last row that is not full stands in the
+/// middle. The whole group counts as one raised part.
+class EmdRings extends StatelessWidget {
+  const EmdRings(this.items, {super.key, this.columns = 3, this.size = 88});
+  final List<RingItem> items;
+  final int columns;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) =>
+      EmdGrid(columns: columns, children: [for (final item in items) _Ring(item, size)]);
+}
+
+class _Ring extends StatelessWidget {
+  const _Ring(this.item, this.size);
+  final RingItem item;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    if (item.onPressed == null) {
+      return Semantics(label: item.say, excludeSemantics: item.say != null, child: _body(context, false));
+    }
+    return Pressable(onPressed: item.onPressed, label: item.say, shape: const ReliefShape.round(24), builder: _body);
+  }
+
+  Widget _body(BuildContext context, bool down) {
+    final c = context.c,
+        tone = switch (item.tone) {
+          RingPart.late => Tone.bad,
+          RingPart.watch => Tone.warn,
+          _ => Tone.muted,
+        };
+    return Column(
+      children: [
+        EmdMiniDial(
+          fill: item.fill,
+          tone: item.tone,
+          number: item.number,
+          unit: item.unit,
+          obj: item.obj,
+          icon: item.icon,
+          size: size,
+          pressed: down,
+        ),
+        const SizedBox(height: 10),
+        Text(
+          item.label,
+          textAlign: TextAlign.center,
+          style: EmdType.text.semi.copyWith(height: 1.25, letterSpacing: -.16, color: c.fg),
+        ),
+        if (item.sub != null)
+          Text(
+            item.sub!,
+            textAlign: TextAlign.center,
+            style: EmdType.small.copyWith(color: tone.of(c)),
+          ),
+      ],
+    );
+  }
+}
+
+/// Equal places next to each other. A last row that is not full stands in the middle.
+class EmdGrid extends StatelessWidget {
+  const EmdGrid({super.key, required this.columns, required this.children, this.gap = 8, this.rowGap = 24});
+  final int columns;
+  final List<Widget> children;
+  final double gap, rowGap;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final width = (box.maxWidth - gap * (columns - 1)) / columns;
+      return Column(
+        spacing: rowGap,
+        children: [
+          for (var i = 0; i < children.length; i += columns)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: gap,
+              children: [for (final child in children.skip(i).take(columns)) SizedBox(width: width, child: child)],
+            ),
+        ],
+      );
+    },
+  );
+}

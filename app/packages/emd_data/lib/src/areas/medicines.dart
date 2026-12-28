@@ -2,6 +2,7 @@ import 'package:emd_api/emd_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../net/api.dart';
+import 'pharmacy.dart';
 
 /// What the prescriptions say. What was taken and how many are left stays on the phone: see `local/doses.dart`.
 final medicinesProvider = FutureProvider<List<Medicine>>(
@@ -70,7 +71,8 @@ class MedicinesRepository {
     final done = await ask(call);
     _ref
       ..invalidate(medicinesProvider)
-      ..invalidate(genericOffersProvider);
+      ..invalidate(genericOffersProvider)
+      ..invalidate(refillsProvider);
     return done;
   }
 }

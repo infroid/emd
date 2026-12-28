@@ -11,6 +11,8 @@ workspace:
   - packages/emd_api
   - packages/emd_core
   - packages/emd_data
+  - packages/emd_frame
+  - packages/emd_test
   - packages/emd_ui
 
 dev_dependencies:

@@ -36,6 +36,7 @@ class RingPainter extends CustomPainter {
     this.share = 0,
     this.range,
     this.tone = RingPart.done,
+    this.width = 13,
   });
   final EmdColors c;
 
@@ -46,6 +47,9 @@ class RingPainter extends CustomPainter {
   /// The target, as two shares of the way.
   final (double, double)? range;
   final RingPart tone;
+
+  /// Of the line, on a dial of 260.
+  final double width;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -71,7 +75,7 @@ class RingPainter extends CustomPainter {
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = 13 * k
+      ..strokeWidth = width * k
       ..color = p.of(c);
     if (p == RingPart.done) {
       paint.shader = LinearGradient(
@@ -93,5 +97,10 @@ class RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(RingPainter old) =>
-      old.c != c || old.parts != parts || old.share != share || old.range != range || old.tone != tone;
+      old.c != c ||
+      old.parts != parts ||
+      old.share != share ||
+      old.range != range ||
+      old.tone != tone ||
+      old.width != width;
 }

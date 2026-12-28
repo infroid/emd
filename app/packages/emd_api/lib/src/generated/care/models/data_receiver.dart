@@ -7,7 +7,7 @@ class DataReceiver {
   const DataReceiver({
     required this.name,
 
-    /// `processor`: a company that works for us, for example for cloud, SMS or payments
+    /// `app`: a health app with a consent through ABHA. `processor`: a company that works for us, for example for cloud, SMS or payments
     required this.kind,
 
     /// Empty when no health record goes there
@@ -31,7 +31,7 @@ class DataReceiver {
 
   final String name;
 
-  /// `processor`: a company that works for us, for example for cloud, SMS or payments
+  /// `app`: a health app with a consent through ABHA. `processor`: a company that works for us, for example for cloud, SMS or payments
   final DataReceiverKind kind;
 
   /// Empty when no health record goes there

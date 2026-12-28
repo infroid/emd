@@ -5,6 +5,7 @@ import 'support_topic.dart';
 /// At least one of text, topic and file
 class SendSupportMessageRequest {
   const SendSupportMessageRequest({
+    /// Up to 2000 characters
     this.text,
 
     /// What a message is about. `record_access` and `consent_request` report something the person does not recognise
@@ -29,6 +30,7 @@ class SendSupportMessageRequest {
     },
   );
 
+  /// Up to 2000 characters
   final String? text;
 
   /// What a message is about. `record_access` and `consent_request` report something the person does not recognise

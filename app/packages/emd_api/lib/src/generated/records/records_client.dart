@@ -58,7 +58,7 @@ class RecordsClient {
 
   /// Ask the hospitals and labs for new records now, over ABHA
   ///
-  /// The same fetch as `refreshAbhaRecords`, for the records tab and for adding from one hospital. Asks only facilities that are linked. Answers when they are done. Codes: `abha_not_linked`, `abha_deactivated`, `abdm_unreachable`, `facility_not_linked`, `facility_not_answering`. After each of them nothing new was saved, and what is here stays.
+  /// For the records tab, for the records of the ABHA page and for adding from one hospital. Asks only facilities that are linked. Answers when they are done. Codes: `abha_not_linked`, `abha_deactivated`, `abdm_unreachable`, `facility_not_linked`, `facility_not_answering`. After each of them nothing new was saved, and what is here stays.
   Future<models.RecordOverview> refreshRecords({
     Map<String, Object?> extra = const {
       "openapi.servers": [
@@ -375,7 +375,7 @@ class RecordsClient {
 
   /// Save what the person checked as a record
   ///
-  /// Only now the paper is in the records. The original is kept unchanged, whatever was corrected. A lab report keeps its values. Any other category keeps the document and its title, issuer and date. Saving the same draft again answers with the same record. Codes: `not_found`, `not_read_yet`, `invalid_fields`, with `fields` holding the field id and `not_a_date` or `date_in_future`.
+  /// Only now the paper is in the records. The original is kept unchanged, whatever was corrected. A lab report keeps its values. Any other category keeps the document and its title, issuer and date. Without a title it takes the name of the file. A draft that `failed` can only be saved with `originalOnly`. Saving the same draft again answers with the same record. Codes: `not_found`, `not_read_yet` (also one that failed, without `originalOnly`), `invalid_fields`, with `fields` holding the field id and `not_a_date` or `date_in_future`, or `category` and `pick_one` for a category that cannot be saved.
   Future<models.HealthRecord> saveRecordDraft({
     Map<String, Object?> extra = const {
       "openapi.servers": [

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
 import '../icons/emd_icons.dart';
+import '../icons/obj.dart';
 import '../layout/balanced.dart';
 import '../material/pressable.dart';
 import '../material/relief.dart';
@@ -9,7 +10,7 @@ import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/motion.dart';
 import '../tokens/type.dart';
-import 'slab.dart';
+import 'avatar.dart';
 import 'words.dart';
 
 /// A state in one or two words. Fine needs no colour. Amber and red come with a dot, so colour is never the only sign.
@@ -131,8 +132,9 @@ class EmdPoints extends StatelessWidget {
 
 /// The person or the place a screen is about.
 class EmdWho extends StatelessWidget {
-  const EmdWho({super.key, required this.initials, required this.name, this.sub, this.children = const []});
+  const EmdWho({super.key, required this.initials, required this.name, this.pic, this.sub, this.children = const []});
   final String initials, name;
+  final Obj? pic;
   final String? sub;
   final List<Widget> children;
 
@@ -142,7 +144,7 @@ class EmdWho extends StatelessWidget {
     child: Column(
       spacing: 4,
       children: [
-        EmdAvatar.large(initials),
+        EmdAvatar.large(initials, pic: pic),
         const SizedBox(height: 4),
         Words.title(name, center: true),
         if (sub != null)

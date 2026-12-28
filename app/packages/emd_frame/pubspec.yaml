@@ -1,0 +1,27 @@
+name: emd_frame
+description: What both apps share around their screens. Start-up, routes, bottom bar, states of loading, preview on a desk.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  emd_core:
+    path: ../emd_core
+  emd_data:
+    path: ../emd_data
+  emd_ui:
+    path: ../emd_ui
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.1
+  intl: ^0.20.2
+
+dev_dependencies:
+  emd_test:
+    path: ../emd_test
+  flutter_test:
+    sdk: flutter

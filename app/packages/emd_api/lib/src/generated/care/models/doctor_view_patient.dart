@@ -6,8 +6,10 @@ import 'doctor_view_sex.dart';
 class DoctorViewPatient {
   const DoctorViewPatient({
     required this.name,
-    required this.age,
-    required this.sex,
+
+    /// Missing when the person has not entered the birthday
+    this.age,
+    this.sex,
 
     /// In the words of the person. Empty means none was entered, not that there is none
     required this.allergies,
@@ -16,8 +18,8 @@ class DoctorViewPatient {
 
   factory DoctorViewPatient.fromJson(Map<String, Object?> json) => DoctorViewPatient(
     name: json["name"] as String,
-    age: json["age"] as int,
-    sex: DoctorViewSex.fromJson(json["sex"]),
+    age: json.containsKey("age") ? json["age"] as int : null,
+    sex: json.containsKey("sex") ? DoctorViewSex.fromJson(json["sex"]) : null,
     allergies: (json["allergies"] as List<Object?>).map((item) => item as String).toList(),
     additionalProperties: {
       for (final entry in json.entries)
@@ -27,9 +29,10 @@ class DoctorViewPatient {
 
   final String name;
 
-  final int age;
+  /// Missing when the person has not entered the birthday
+  final int? age;
 
-  final DoctorViewSex sex;
+  final DoctorViewSex? sex;
 
   /// In the words of the person. Empty means none was entered, not that there is none
   final List<String> allergies;
@@ -42,8 +45,8 @@ class DoctorViewPatient {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "name": this.name,
-    "age": this.age,
-    "sex": this.sex.toJson(),
+    if (this.age != null) "age": this.age,
+    if (this.sex != null) "sex": this.sex?.toJson(),
     "allergies": this.allergies.map((item) => item).toList(),
   };
 }
