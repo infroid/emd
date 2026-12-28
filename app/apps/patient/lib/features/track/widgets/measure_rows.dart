@@ -8,49 +8,53 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/measure_words.dart';
 import '../measure_controller.dart';
-import '../plan_controller.dart';
+import '../track_controller.dart';
 import 'goal_sheet.dart';
-import 'measure_dial.dart';
+import 'readings_sheet.dart';
+import 'source_words.dart';
 
-/// What belongs to a measure: its next lab test, the meal plan, the goal and whether it is tracked.
+/// What belongs to a measure: where it comes from, each reading, the goal, its lab test, the meal plan, its place in the body.
 class MeasureRows extends ConsumerWidget {
   const MeasureRows(this.now, {super.key});
   final MeasureNow now;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, m = now.measure, target = now.target, goal = target?.goal;
-    final deep = ref.watch(measureProvider('sleepDeep')).last;
-    final mine = canAimFor(m) && target?.setBy == null && (goal != null || now.last != null);
-    return EmdSlab(
-      children: [
-        if (m.id == 'sleep' && deep != null && deep.at.indiaDay == now.last?.at.indiaDay)
-          EmdRow(
-            context.nameOf(measureOf('sleepDeep')),
-            obj: Obj.moon,
-            value: context.valueOf(measureOf('sleepDeep'), deep),
-            onPressed: () => context.open('measure', {'id': 'sleepDeep'}),
-          ),
-        if (m.id == 'glucose') _labTest(context, ref.watch(measureProvider('hba1c'))),
-        if (m.id == 'glucose' || m.id == 'weight')
-          EmdRow(w.trackMealPlan, obj: Obj.calorie, onPressed: () => context.open('dietSheet')),
-        if (mine)
-          EmdRow(
-            w.trackMyGoal,
-            obj: Obj.flag,
-            value: goal == null ? w.trackNone : context.targetOf(m, Target(goal: goal)),
-            onPressed: () => _setGoal(context),
-          ),
+    final w = context.words, m = now.measure, goal = now.target?.goal, last = now.last, part = bodyPartOf(m);
+    final said = m.id == 'sleep' ? ref.watch(measureProvider('sleepSaid')) : null;
+    final rows = [
+      if (last != null) _source(context, last),
+      if (last != null)
+        EmdRow(w.trackReadings(m.shape.name), obj: Obj.clock, onPressed: () => context.sheet<void>((_) => ReadingsSheet(m))),
+      if (said?.last case final answer?)
         EmdRow(
-          w.trackThis,
-          obj: Obj.tick,
-          end: EmdSwitch(
-            on: ref.watch(planItemProvider(m.id))?.on ?? false,
-            label: w.trackThis,
-            onChanged: (on) => ref.read(planKeeper).track(m, on: on),
-          ),
+          context.nameOf(said!.measure),
+          obj: answerObj(said),
+          value: context.valueOf(said.measure, answer),
+          onPressed: () => context.open('measure', {'id': said.measure.id}),
         ),
-      ],
+      if (canAimFor(m) && now.target?.setBy == null && (goal != null || last != null))
+        EmdRow(goal == null ? w.trackSetGoal : w.trackChangeGoal, obj: measureObj(m), onPressed: () => _aim(context)),
+      if (m.id == 'glucose') _labTest(context, ref.watch(measureProvider('hba1c'))),
+      if (m.id == 'glucose' || m.id == 'weight')
+        EmdRow(w.trackMealPlan, obj: Obj.calorie, onPressed: () => context.open('dietSheet')),
+      if (part != null)
+        EmdRow(w.trackBodyMap, obj: bodyPartObj(part), onPressed: () => context.open('organ', {'id': part.value})),
+    ];
+    return rows.isEmpty ? const SizedBox() : EmdSlab(children: rows);
+  }
+
+  /// "From your watch, 7:02 AM". What came with a record opens it.
+  Widget _source(BuildContext context, Reading last) {
+    final m = now.measure, record = last.recordId;
+    final when = !m.fromLab && last.at.indiaDay == now.now.indiaDay ? context.say.time(last.at) : null;
+    return EmdRow(
+      context.words.trackFrom(last.source.name),
+      obj: sourceObj(last.source),
+      value: when ?? context.say.date(last.at.indiaDay),
+      onPressed: () => record == null
+          ? context.open('sources')
+          : context.open(m.fromLab ? 'labDetail' : 'recordDetail', {'id': record}),
     );
   }
 
@@ -69,8 +73,8 @@ class MeasureRows extends ConsumerWidget {
     );
   }
 
-  Future<void> _setGoal(BuildContext context) async {
-    final set = await context.sheet<bool>((_) => GoalSheet(now)) ?? false;
-    if (set && context.mounted) context.toast(context.words.trackGoalSet);
+  Future<void> _aim(BuildContext context) async {
+    final done = await context.sheet<String>((_) => GoalSheet(now));
+    if (done != null && context.mounted) context.toast(done);
   }
 }

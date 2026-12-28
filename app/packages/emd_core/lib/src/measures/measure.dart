@@ -81,6 +81,9 @@ class Measure {
 
   /// A mood or an eye check has no target.
   bool get canHaveTarget => shape != Shape.choice && shape != Shape.event;
+
+  /// Steps, exercise, sleep: one value a day, and two sources that count it are never added up.
+  bool get onceADay => shape == Shape.dayTotal || shape == Shape.span;
 }
 
 /// Where a value came from.

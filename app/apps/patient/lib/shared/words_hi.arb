@@ -113,7 +113,7 @@
   "switchRecordMissing": "मंज़ूरी का कोई रिकॉर्ड नहीं मिला।",
   "switchDo": "इससे बदलें",
   "notMeasured": "मापा नहीं",
-  "notTested": "जाँच नहीं हुई",
+  "notTested": "कभी नहीं हुई",
   "notAnswered": "जवाब नहीं दिया",
   "monthsOld": "{n} महीने पहले",
   "hourShort": "घं",
@@ -159,5 +159,18 @@
   "doseRemoved": "वह खुराक हटा दी गई",
   "switchKind": "{kind, select, biosimilar{बायोसिमिलर} other{जेनेरिक}}",
   "switchUnknown": "पता नहीं: {what}। यह बदलाव डॉक्टर ही मंज़ूर कर सकते हैं।",
-  "switchBack": "लिखी हुई दवा पर लौटें"
+  "switchBack": "लिखी हुई दवा पर लौटें",
+  "targetOfDoctor": "{name} का लक्ष्य, {aim}",
+  "targetGoal": "आपका लक्ष्य {aim}",
+  "targetOfLab": "लैब की सीमा, {aim}",
+  "targetOwn": "आपका लक्ष्य, {aim}",
+  "adultsTitle": "आपकी सेहत",
+  "adultsWhen": "आपका जन्म कब हुआ?",
+  "adultsBorn": "जन्म की तारीख",
+  "adultsChoose": "तारीख चुनें",
+  "adultsOnPhone": "आपकी माप सिर्फ़ इस फ़ोन पर हैं। फ़ोन खो गया तो वे भी चली जाएँगी।",
+  "adultsOnly": "सेहत पर नज़र सिर्फ़ बड़ों के लिए है",
+  "adultsStay": "आपके रिकॉर्ड और दवाएँ यहीं रहेंगी।",
+  "adultsRecords": "रिकॉर्ड",
+  "adultsMedicines": "दवाएँ"
 }

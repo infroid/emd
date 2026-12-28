@@ -8,77 +8,94 @@ import '../../app/words.dart';
 import '../../shared/log_measure.dart';
 import '../../shared/measure_words.dart';
 import 'track_controller.dart';
-import 'widgets/measure_dial.dart';
 
-/// What needs a look? The value that is furthest off stands in front, then what else to look at, then every topic.
+/// What needs a look? One piece of the dial and one ring for every topic, those to look at in front.
 class TrackScreen extends ConsumerWidget {
   const TrackScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, shelf = ref.watch(shelfProvider), steps = ref.watch(openStepsProvider);
-    void open(MeasureNow m) => context.open('measure', {'id': m.measure.id});
+    final w = context.words, topics = ref.watch(topicStatesProvider), late = ref.watch(lateDosesProvider);
     return EmdPage(
       head: EmdHead(
         w.trackTitle,
         leading: const BackKey(),
         trailing: [EmdKey(EmdIcons.plusLg, label: w.trackLog, onPressed: () => logMeasure(context))],
       ),
-      children: [
-        if (shelf.isEmpty)
-          EmdEmpty(
-            w.trackEmpty,
-            obj: Obj.heartmonitor,
-            action: w.trackLog,
-            actionIcon: EmdIcons.plusLg,
-            onAction: () => logMeasure(context),
-          )
-        else if (shelf.hero case final hero?) ...[
-          MeasureDial(hero, named: true, onPressed: () => open(hero)),
-          UnderDial(hero),
-          const Gap.group(),
-        ] else ...[
-          Words.title(w.trackNeedLook(shelf.needLook)),
-          const Gap.slab(),
+      foot: EmdFoot(
+        children: [
+          EmdButtons([
+            EmdButton.secondary(w.trackPlan, onPressed: () => context.open('trackPlan')),
+            EmdKey(EmdIcons.fileEarmarkPerson, label: w.trackDoctorPage, onPressed: () => context.open('doctorView')),
+          ]),
         ],
-        EmdRings([for (final m in shelf.rings) context.measureRing(m, onPressed: () => open(m))]),
+      ),
+      children: [
+        if (topics.every((t) => t.now.measured.isEmpty))
+          EmdEmpty(w.trackEmpty, obj: Obj.heartmonitor, action: w.trackLog, onAction: () => logMeasure(context))
+        else
+          _dial(context, topics),
         const Gap.group(),
-        EmdKeys([
-          KeyItem(
-            w.trackTodo,
-            icon: EmdIcons.check2All,
-            sub: steps.isEmpty ? null : w.trackLeft(steps.length),
-            tone: steps.any((s) => s.lateOn(context.say.now.indiaDay)) ? Tone.warn : Tone.muted,
-            onPressed: () => context.open('todo'),
-          ),
-          KeyItem(w.trackWeek, icon: EmdIcons.graphUp, onPressed: () => context.open('weekly')),
-          KeyItem(w.trackDoctor, icon: EmdIcons.stethoscope, onPressed: () => context.open('doctorView')),
-          KeyItem(w.trackSources, icon: EmdIcons.smartwatch, onPressed: () => context.open('sources')),
+        EmdRings(size: 80, [
+          for (final t in topics) _ring(context, t, late),
+          RingItem(w.trackRecords, obj: Obj.records, onPressed: () => context.open('ehr')),
         ]),
-        EmdSection(w.trackTopics, action: w.trackPlan, onAction: () => context.open('trackPlan')),
-        EmdKeys.big([for (final t in ref.watch(shownTopicsProvider)) _topic(context, ref, t)]),
       ],
     );
   }
 
-  KeyItem _topic(BuildContext context, WidgetRef ref, TopicNow t) {
-    final w = context.words, doses = t.topic == Topic.medicines, late = doses ? ref.watch(lateDosesProvider) : null;
-    final (words, tone) = switch (t.look) {
-      _ when doses =>
-        late == null
-            ? (w.trackNotChecked, Tone.muted)
-            : late == 0
-            ? (null, Tone.muted)
-            : (w.trackDosesLate(late), Tone.warn),
-      Look.fine => (t.measured.isEmpty ? w.notMeasured : null, Tone.muted),
-      _ => (context.remarkOn(t.worst!), Tone.warn),
-    };
-    return KeyItem(
-      w.trackTopic(t.topic.name),
-      obj: topicObj(t.topic),
-      sub: words,
-      tone: tone,
-      onPressed: () => doses ? context.open('rx') : context.open('trackTopic', {'id': t.topic.name}),
+  /// A piece for each ring below it, the last one for the records.
+  Widget _dial(BuildContext context, List<TopicState> topics) {
+    final w = context.words, look = topics.where((t) => t.toLookAt).length;
+    return EmdDial.parts(
+      [for (final t in topics) _part(t), RingPart.todo],
+      size: 200,
+      label: w.trackLooks(look, topics.length),
+      children: [DiscNumber('$look'), DiscSmall(w.trackToLookAt)],
     );
   }
+
+  /// Violet only for a topic that was looked at and found on target.
+  static RingPart _part(TopicState t) =>
+      t.toLookAt ? RingPart.watch : (t.look == Look.fine ? RingPart.done : RingPart.todo);
+
+  RingItem _ring(BuildContext context, TopicState t, int? late) {
+    final name = context.words.trackTopic(t.topic.name), part = _part(t), sub = _remark(context, t, late);
+    return RingItem(
+      name,
+      obj: topicObj(t.topic),
+      fill: part == RingPart.todo ? null : const RingShare(1),
+      tone: part,
+      sub: sub,
+      say: '$name, ${sub ?? _spoken(context, t)}',
+      onPressed: () => switch (t.topic) {
+        Topic.medicines => context.open('rx'),
+        Topic.sleep => context.open('measure', const {'id': 'sleep'}),
+        _ => context.open('trackTopic', {'id': t.topic.name}),
+      },
+    );
+  }
+
+  /// What to write under the name. Nothing while there is nothing to do.
+  String? _remark(BuildContext context, TopicState t, int? late) {
+    final w = context.words, worst = t.now.worst;
+    return switch (t.look) {
+      null => w.trackNotChecked,
+      Look.off when worst == null => w.trackDosesLate(late ?? 0),
+      Look.old when worst!.measure.shape == Shape.event => w.trackLateCheck(context.nameOf(worst.measure)),
+      Look.off || Look.old => context.remarkOn(worst!),
+      Look.never when t.now.look == Look.never => context.neverOf(worst!.measure),
+      _ => null,
+    };
+  }
+
+  /// What the ring alone says to those who see it.
+  String _spoken(BuildContext context, TopicState t) => switch (t.look) {
+    Look.plain => context.words.noTarget,
+    Look.never => t.topic == Topic.medicines ? context.words.trackNoDoses : context.words.notMeasured,
+    _ => switch (heroOf(t.now)) {
+      final lead? => context.sayMeasure(lead),
+      null => context.words.trackNoLook,
+    },
+  };
 }

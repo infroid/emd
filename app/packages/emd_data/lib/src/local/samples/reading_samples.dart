@@ -61,6 +61,23 @@ List<Reading> sampleReadings(DateTime now) {
       7000,
       6420,
     ], source: Source.watch),
+    // the phone counts them too, and misses those without it
+    ..._daily(today, 'steps', 780, [
+      4900,
+      6700,
+      6100,
+      4300,
+      7800,
+      7300,
+      3500,
+      6600,
+      6900,
+      5200,
+      5800,
+      7900,
+      6500,
+      6050,
+    ], source: Source.phone),
     ..._daily(today, 'activeMinutes', 780, [
       18,
       35,

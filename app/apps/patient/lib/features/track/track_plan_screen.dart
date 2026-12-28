@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/measure_words.dart';
 import '../../shared/visit_words.dart';
 import 'plan_controller.dart';
 import 'widgets/plan_row.dart';
@@ -51,16 +52,19 @@ class _TrackPlanScreenState extends ConsumerState<TrackPlanScreen> {
         EmdSection(w.trackAskedFor(shortName(doctor))),
         EmdSlab(children: [for (final t in items) PlanRow(measureOf(t.measure), key: ValueKey(t.measure))]),
       ],
-      if (groups.own.isNotEmpty) ...[EmdSection(w.trackOwn), PlanKeys(groups.own, timed: true)],
-      if (groups.brief.isNotEmpty) ...[EmdSection(w.trackInBrief), PlanKeys(groups.brief)],
+      if (groups.own.isNotEmpty) ...[EmdSection(w.trackOwn), PlanKeys(groups.own)],
       if (groups.alone.isNotEmpty) ...[
-        EmdSection(w.trackAlone, action: w.trackSources, onAction: () => context.open('sources')),
-        PlanKeys(groups.alone),
+        EmdSection(w.trackAlone),
+        EmdSlab(
+          children: [
+            EmdRow(
+              [for (final t in groups.alone) context.nameOf(measureOf(t.measure))].join(', '),
+              obj: Obj.watch,
+              onPressed: () => context.open('sources'),
+            ),
+          ],
+        ),
       ],
-      const Gap.group(),
-      EmdSlab(
-        children: [EmdRow(w.trackReminders, obj: Obj.bell, onPressed: () => context.open('reminders'))],
-      ),
     ];
   }
 }

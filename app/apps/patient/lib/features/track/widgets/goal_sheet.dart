@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
@@ -8,7 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/measure_words.dart';
 
-/// The person's own goal. It starts from the goal they have, else from their last value, never from one that we made up.
+/// The person's own goal. Closes with what was done. It starts from the goal they have, else from their last value, never from one that we made up.
 ///
 /// For a clinician to confirm: from which goal on, such as a very low weight, the app has to say something.
 class GoalSheet extends ConsumerStatefulWidget {
@@ -30,14 +32,20 @@ class _GoalSheetState extends ConsumerState<GoalSheet> {
     'weight' => .5,
     _ => 1,
   };
-  late num _goal = _old?.goal ?? (widget.now.last!.value / _step).round() * _step;
+
+  /// A goal of nothing is no goal.
+  late final num _least = max(_m.canBe?.$1 ?? 0, _step);
+  late num _goal = _old?.goal ?? max((widget.now.last!.value / _step).round() * _step, _least);
   late DateTime? _by = _old?.goalBy;
 
   void _save() {
-    ref
-        .read(targetsProvider.notifier)
-        .set(_m.id, Target(goal: _goal, goalBy: _by, low: _old?.low, high: _old?.high, atRest: _old?.atRest ?? false));
-    context.closeSheet(true);
+    ref.read(targetsProvider.notifier).set(_m.id, Target(goal: _goal, goalBy: _by));
+    context.closeSheet(context.words.trackGoalSet);
+  }
+
+  void _remove() {
+    ref.read(targetsProvider.notifier).remove(_m.id);
+    context.closeSheet(context.words.trackGoalRemoved);
   }
 
   Future<void> _pickDay(Day today) async {
@@ -57,15 +65,18 @@ class _GoalSheetState extends ConsumerState<GoalSheet> {
         ? context.amountOf(_m, _goal)
         : context.say.number(_goal, decimals: _m.decimals);
     return EmdSheet(
-      title: w.trackMyGoal,
+      title: w.trackYourGoal,
       sub: name,
-      foot: [EmdButton(w.logSave, onPressed: _save)],
+      foot: [
+        EmdButton(w.logSave, onPressed: _save),
+        if (_old?.goal != null) EmdButton.quiet(w.trackRemoveGoal, red: true, onPressed: _remove),
+      ],
       children: [
         Center(
           child: EmdStepper(
             value: _goal,
             step: _step,
-            min: _m.canBe?.$1 ?? _step,
+            min: _least,
             max: _m.canBe?.$2 ?? double.infinity,
             less: w.trackLess(name),
             more: w.trackMore(name),

@@ -2,14 +2,14 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The average of one measure over the last seven full days, against the seven before. It only compares numbers with the person's own
-/// target. From when on a change counts is for a clinician to confirm.
+/// The average of one measure over the last seven full days, against the seven before. It says how much more or less, never whether that
+/// is good.
 class WeekChange {
-  const WeekChange(this.now, this.mean, this.before);
-  final MeasureNow now;
-  final double mean, before;
+  const WeekChange(this.measure, this.by);
+  final Measure measure;
+  final double by;
 
-  static const _fewest = 3, _least = .015;
+  static const _fewest = 3;
 
   /// Null with fewer than three values in either week.
   static WeekChange? of(MeasureNow m) {
@@ -21,38 +21,16 @@ class WeekChange {
     final last = week(1), first = week(8);
     if (last.length < _fewest || first.length < _fewest) return null;
     double mean(List<num> all) => all.fold<num>(0, (sum, v) => sum + v) / all.length;
-    return WeekChange(m, mean(last), mean(first));
-  }
-
-  double get by => mean - before;
-
-  /// The change as a share of the week before.
-  double get size => before == 0 ? 0 : by.abs() / before.abs();
-
-  /// Nearer to the target, further from it, or null: no target, no real change, or inside it both weeks.
-  bool? get better {
-    if (size < _least) return null;
-    final off = _awayFrom(mean) - _awayFrom(before);
-    return off == 0 ? null : off < 0;
-  }
-
-  /// How far a value is from the target. Beyond a goal of steps, sleep or exercise nothing is missing.
-  double _awayFrom(double v) {
-    final t = now.target, goal = t?.goal, low = t?.low, high = t?.high;
-    if (goal != null) return v >= goal ? 0 : goal - v.toDouble();
-    if (high != null && v > high) return v - high.toDouble();
-    return low != null && v < low ? low - v.toDouble() : 0;
+    return WeekChange(m.measure, mean(last) - mean(first));
   }
 }
 
-/// The one that got nearest to its target, then the one that slipped the most. The others are on their own pages.
-final weekChangesProvider = Provider.autoDispose<List<WeekChange>>((ref) {
-  final all = [
-    for (final m in catalogue)
-      if (m.shape != Shape.choice && m.shape != Shape.event) ?WeekChange.of(ref.watch(measureProvider(m.id))),
-  ]..sort((a, b) => b.size.compareTo(a.size));
-  return [?all.where((c) => c.better ?? false).firstOrNull, ?all.where((c) => !(c.better ?? true)).firstOrNull];
-});
+/// Sleep and steps, where there was enough to compare.
+final weekChangesProvider = Provider.autoDispose<List<WeekChange>>(
+  (ref) => [
+    for (final id in const ['sleep', 'steps']) ?WeekChange.of(ref.watch(measureProvider(id))),
+  ],
+);
 
 /// The seven last full days: the doses taken of each, and all together.
 class DoseWeek {

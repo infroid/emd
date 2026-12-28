@@ -4,6 +4,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../app/words.dart';
+import 'visit_words.dart';
 
 /// How a measured value is written and drawn everywhere in the app.
 extension MeasureWords on BuildContext {
@@ -54,7 +55,7 @@ extension MeasureWords on BuildContext {
     Look.fine => null,
   };
 
-  /// "Not measured", and for what a lab or a doctor does "Not tested".
+  /// "Not measured", and for what a lab or a doctor does "Never done".
   String neverOf(Measure m) => switch (m.shape) {
     Shape.choice => words.notAnswered,
     Shape.event => words.notTested,
@@ -80,6 +81,19 @@ extension MeasureWords on BuildContext {
     ].join(', ');
   }
 
+  /// Whose target it is, then the target: "Dr. Rao's target, 80 to 110, fasting", "Your goal is 8,000 steps". Null without one.
+  String? aimOf(MeasureNow m) {
+    final target = m.target;
+    if (target == null) return null;
+    final aim = targetOf(m.measure, target);
+    return switch (target.setBy) {
+      final doctor? => words.targetOfDoctor(shortName(doctor), aim),
+      _ when !target.isBand => words.targetGoal(aim),
+      // nobody types a target for a lab value: it was printed on the report
+      _ => m.measure.fromLab ? words.targetOfLab(aim) : words.targetOwn(aim),
+    };
+  }
+
   /// The whole of it for a screen reader: "Fasting sugar, 112 mg/dL, Above target".
   String sayMeasure(MeasureNow m) => [
     nameOf(m.measure),
@@ -87,14 +101,15 @@ extension MeasureWords on BuildContext {
     if (m.last != null) ?remarkOn(m),
   ].join(', ');
 
-  /// A small dial for [EmdRings]. What needs a look is amber and says why. A value from a report or a visit says its day.
-  RingItem measureRing(MeasureNow m, {VoidCallback? onPressed}) {
+  /// A small dial for [EmdRings]. What needs a look is amber and says why. A value from a report or a visit says its day, and with [aged]
+  /// every other one too.
+  RingItem measureRing(MeasureNow m, {bool aged = false, VoidCallback? onPressed}) {
     final last = m.last, dial = last == null ? null : dialOf(m.measure, last), shape = m.measure.shape;
     final fine = last == null
         ? neverOf(m.measure)
         : shape == Shape.choice || shape == Shape.event
         ? valueOf(m.measure, last)
-        : m.measure.fromLab
+        : aged || m.measure.fromLab
         ? say.day(last.at)
         : null;
     // a face would look like an answer
@@ -115,20 +130,18 @@ extension MeasureWords on BuildContext {
 
   /// The colour of its ring. Without a target it has none.
   RingPart toneOf(MeasureNow m) => switch (m.look) {
-    Look.off => RingPart.watch,
-    Look.plain => RingPart.todo,
-    _ => RingPart.done,
+    Look.off || Look.old => RingPart.watch,
+    Look.plain || Look.never => RingPart.todo,
+    Look.fine => RingPart.done,
   };
 
-  /// How full the ring is: a share of the goal, for a check-up the time until the next one that is over, else the place on the scale with
-  /// the target marked. Null without a value or a scale.
+  /// How full the ring is: a share of the goal, all of it for a check-up with a rhythm, else the place on the scale with the target marked.
+  /// Null without a value or a scale.
   RingFill? ringOf(MeasureNow m) {
-    final value = m.last?.value, goal = m.target?.goal, scale = m.measure.scale, every = m.measure.every;
+    final value = m.last?.value, goal = m.target?.goal, scale = m.measure.scale;
     if (value == null) return null;
-    if (m.measure.shape == Shape.event && every != null) {
-      return RingShare((m.age!.inHours / every.inHours).clamp(0, 1).toDouble());
-    }
-    if (goal != null && (m.measure.shape == Shape.dayTotal || m.measure.shape == Shape.span)) {
+    if (m.measure.shape == Shape.event && m.measure.every != null) return const RingShare(1);
+    if (goal != null && goal > 0 && m.measure.onceADay) {
       return RingShare((value / goal).clamp(0, 1).toDouble());
     }
     if (scale == null) return null;

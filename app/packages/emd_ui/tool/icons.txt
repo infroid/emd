@@ -103,6 +103,7 @@ file-earmark-lock
 file-earmark-lock2
 file-earmark-medical
 file-earmark-pdf
+file-earmark-person
 file-earmark-text
 file-earmark-x
 file-medical

@@ -484,7 +484,7 @@
   "switchRecordMissing": "No approval record found.",
   "switchDo": "Switch to this",
   "notMeasured": "Not measured",
-  "notTested": "Not tested",
+  "notTested": "Never done",
   "notAnswered": "Not answered",
   "monthsOld": "{n} months ago",
   "@monthsOld": {
@@ -676,5 +676,49 @@
       }
     }
   },
-  "switchBack": "Go back to what is prescribed"
+  "switchBack": "Go back to what is prescribed",
+  "targetOfDoctor": "{name}''s target, {aim}",
+  "@targetOfDoctor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "targetGoal": "Your goal is {aim}",
+  "@targetGoal": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "targetOfLab": "The lab''s range, {aim}",
+  "@targetOfLab": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "targetOwn": "Your target, {aim}",
+  "@targetOwn": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "adultsTitle": "Your health",
+  "adultsWhen": "When were you born?",
+  "adultsBorn": "Date of birth",
+  "adultsChoose": "Choose a date",
+  "adultsOnPhone": "Your readings are only on this phone. If you lose it, they are gone.",
+  "adultsOnly": "Tracking is for adults",
+  "adultsStay": "Your records and medicines stay.",
+  "adultsRecords": "Records",
+  "adultsMedicines": "Medicines"
 }

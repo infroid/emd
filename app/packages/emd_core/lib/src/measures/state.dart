@@ -1,3 +1,6 @@
+import 'package:emd_api/emd_api.dart' show Day;
+
+import '../india_time.dart';
 import 'measure.dart';
 
 /// How a value lies against the target. It never says what that means: that is for a clinician.
@@ -62,16 +65,16 @@ class MeasureNow {
 
   bool get off => alerts && (against == Against.above || against == Against.below);
 
-  /// An alert stays an alert, even when the value is old.
+  /// An alert stays an alert, even when the value is old. A check-up has a day and no target: done in time it is fine.
   Look get look => off
       ? Look.off
       : old
       ? Look.old
-      : last == null && asked
-      ? Look.never
-      : last != null && (target == null || !alerts)
-      ? Look.plain
-      : Look.fine;
+      : last == null
+      ? (asked ? Look.never : Look.fine)
+      : measure.shape == Shape.event || target != null && alerts
+      ? Look.fine
+      : Look.plain;
 
   /// The last [count] values, oldest first.
   List<Reading> recent([int count = 14]) =>
@@ -101,6 +104,24 @@ class MeasureNow {
     }
     return count;
   }
+}
+
+/// The readings of [measure] that count. Single readings are all kept. Of a total of the day and of a night there is one a day, however
+/// many sources counted it: the one from the first source in [order]. What the person typed goes before any of them.
+List<Reading> countedOf(Measure measure, Iterable<Reading> readings, List<Source> order) {
+  final own = readings.where((r) => r.measure == measure.id);
+  if (!measure.onceADay) return own.toList();
+  int place(Reading r) => switch (order.indexOf(r.source)) {
+    _ when r.source == Source.person => -1,
+    -1 => order.length,
+    final i => i,
+  };
+  final days = <Day, Reading>{};
+  for (final r in own) {
+    final other = days[r.at.indiaDay], before = other == null ? -1 : place(r) - place(other);
+    if (before < 0 || before == 0 && !r.at.isBefore(other!.at)) days[r.at.indiaDay] = r;
+  }
+  return days.values.toList();
 }
 
 /// A topic is as good as its worst measure, so one with an open alert never looks fine.

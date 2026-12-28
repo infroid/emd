@@ -57,6 +57,40 @@ void main() {
     );
   });
 
+  test('a check-up that was done in time is fine, it has no target to miss', () {
+    expect(state('dentist', [(30, 1, null)]).look, Look.fine);
+    expect(state('dentist', [(300, 1, null)]).look, Look.old);
+  });
+
+  test('of two sources the first in the list counts, for each day, and what the person typed goes first', () {
+    Reading steps(int daysAgo, num value, Source source) => Reading(
+      measure: 'steps',
+      at: now.subtract(Duration(days: daysAgo)),
+      value: value,
+      source: source,
+    );
+    final all = [
+      steps(2, 5000, Source.phone),
+      steps(1, 7000, Source.watch),
+      steps(1, 6800, Source.phone),
+      steps(0, 6420, Source.watch),
+      steps(0, 6100, Source.phone),
+      steps(0, 9000, Source.person),
+    ];
+    List<num> counted(List<Source> order) =>
+        [for (final r in countedOf(measureOf('steps'), all, order)) r.value]..sort();
+    expect(counted([Source.watch, Source.phone]), [5000, 7000, 9000]);
+    expect(counted([Source.phone, Source.watch]), [5000, 6800, 9000]);
+  });
+
+  test('single readings of the same day are all kept', () {
+    final day = [
+      for (final source in [Source.meter, Source.person])
+        Reading(measure: 'glucose', at: now, value: 99, source: source),
+    ];
+    expect(countedOf(measureOf('glucose'), day, const [Source.watch]), hasLength(2));
+  });
+
   test('without alerts a value outside its target is only shown', () {
     const sugar = Target(low: 80, high: 110);
     final now = MeasureNow(

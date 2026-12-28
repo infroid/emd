@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../areas/person.dart';
 import '../clock.dart';
 import 'doses.dart' show nowProvider;
+import 'phone.dart';
 import 'plan.dart';
 import 'samples/dose_samples.dart' show usesSamples;
 import 'samples/reading_samples.dart';
@@ -15,16 +16,23 @@ class Readings extends Notifier<List<Reading>> {
   @override
   List<Reading> build() => usesSamples ? sampleReadings(ref.watch(clockProvider).now()) : const [];
 
-  /// Adds a value. For a total of the day it takes the place of today's.
+  /// Adds a value. A total of the day and a night take the place of the last one from the same source, never of another one's.
   void add(Measure measure, num value, {num? low, Source source = Source.person, DateTime? at}) {
     final now = at ?? ref.read(clockProvider).now();
-    final again = measure.shape == Shape.dayTotal;
+    bool sameAgain(Reading r) =>
+        measure.onceADay && r.measure == measure.id && r.source == source && r.at.indiaDay == now.indiaDay;
     state = [
       for (final r in state)
-        if (!(again && r.measure == measure.id && r.at.indiaDay == now.indiaDay)) r,
+        if (!sameAgain(r)) r,
       Reading(measure: measure.id, at: now, value: value, low: low, source: source),
     ];
   }
+
+  /// Takes back one that was wrong. What another source counted that day counts again.
+  void remove(Reading reading) => state = [
+    for (final r in state)
+      if (!identical(r, reading)) r,
+  ];
 }
 
 /// What the person is aiming for, by the id of the measure.
@@ -35,6 +43,7 @@ class Targets extends Notifier<Map<String, Target>> {
   Map<String, Target> build() => usesSamples ? sampleTargets(ref.watch(clockProvider).now()) : const {};
 
   void set(String measure, Target target) => state = {...state, measure: target};
+  void remove(String measure) => state = {...state}..remove(measure);
 }
 
 /// Whether the app may say by itself that a value is off its target. A lawyer has to answer first (medical device rules), so it is one
@@ -43,18 +52,19 @@ final alertsProvider = Provider<bool>((ref) => const bool.fromEnvironment('EMD_A
 
 /// Tracking is for adults: no trends, brief or reminders to measure for a child. Null: ask for the date of birth first. For a lawyer
 /// to confirm.
-final isAdultProvider = Provider.autoDispose<AsyncValue<bool?>>(
-  (ref) => ref.watch(personProvider).whenData((person) {
-    final born = person.birthDate;
-    return born == null ? null : ageOn(ref.watch(nowProvider).indiaDay, born) >= 18;
-  }),
-);
+final isAdultProvider = Provider.autoDispose<AsyncValue<bool?>>((ref) {
+  final person = ref.watch(personProvider);
+  // what is known stays known while the person is loaded again, also when that fails
+  if (!person.hasValue) return person.whenData((_) => null);
+  final born = person.requireValue.birthDate;
+  return AsyncData(born == null ? null : ageOn(ref.watch(nowProvider).indiaDay, born) >= 18);
+});
 
 /// One measure as it stands now.
 final measureProvider = Provider.autoDispose.family<MeasureNow, String>(
   (ref, id) => MeasureNow(
     measure: measureOf(id),
-    readings: ref.watch(readingsProvider),
+    readings: countedOf(measureOf(id), ref.watch(readingsProvider), ref.watch(sourceOrderProvider)),
     target: ref.watch(targetsProvider)[id],
     now: ref.watch(nowProvider),
     alerts: ref.watch(alertsProvider),

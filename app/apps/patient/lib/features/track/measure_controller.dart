@@ -16,6 +16,14 @@ class Fortnight {
   double get mean => now.mean();
   double get secondMean => readings.fold<num>(0, (sum, r) => sum + (r.low ?? 0)) / readings.length;
   int get goalMet => _values.where((v) => v >= (now.target?.goal ?? double.infinity)).length;
+
+  /// How many lie inside the band.
+  int get inside => readings
+      .where(
+        (r) =>
+            MeasureNow(measure: now.measure, readings: [r], now: now.now, target: now.target).against == Against.inside,
+      )
+      .length;
   List<double> get series => [for (final v in _values) v.toDouble()];
 }
 

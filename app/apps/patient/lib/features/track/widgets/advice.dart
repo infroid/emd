@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/visit_words.dart';
+import 'booking.dart';
 
 /// What to do about a value outside its target, or a test that is too old. Nothing while all is well, and nothing where a new reading
 /// at home is enough: the button below does that. It never says what a value means.
@@ -18,26 +19,35 @@ class Advice extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, m = now.measure, row = now.offInARow, visit = m.shape == Shape.event;
-    if (!now.off && !(now.old && (visit || m.fromLab))) return const SizedBox();
-    final doctor = visit ? null : ref.watch(personProvider).value?.mainDoctor;
+    final m = now.measure;
+    if (!now.off && !(now.old && context.canBook(m))) return const SizedBox();
     return Padding(
       padding: const EdgeInsets.only(top: EmdSpace.slab),
-      child: EmdSlab.pad(
+      child: EmdSlab(
         children: [
-          EmdNote(
-            now.off
-                ? w.trackAskDoctor
-                : m.fromLab
-                ? w.trackAskTest
-                : w.trackTimeForNext,
-            title: now.off && row > 1 ? w.trackInARow(row, now.against.name) : null,
-            icon: EmdIcons.stethoscope,
-            action: doctor == null ? w.trackFindDoctor : w.trackMessage(shortName(doctor.name)),
-            onAction: () => doctor == null ? context.open('doctors') : context.open('chat', {'id': doctor.id}),
-          ),
+          if (now.off || m.fromLab)
+            _ask(context, ref.watch(personProvider).value?.mainDoctor)
+          else
+            EmdRow(context.bookWords(m), obj: measureObj(m), onPressed: () => context.book(m)),
         ],
       ),
     );
+  }
+
+  Widget _ask(BuildContext context, DoctorRef? doctor) {
+    final w = context.words, row = now.offInARow;
+    final why = !now.off
+        ? w.trackAskTest
+        : row > 1
+        ? w.trackInARow(row, now.against.name)
+        : w.trackAskDoctor;
+    return doctor == null
+        ? EmdRow(w.trackFindDoctor, obj: Obj.doctor, sub: why, onPressed: () => context.open('doctors'))
+        : EmdRow(
+            w.trackMessage(shortName(doctor.name)),
+            lead: EmdAvatar(initialsOf(doctor.name), pic: pictureOf(doctor.name)),
+            sub: why,
+            onPressed: () => context.open('chat', {'id': doctor.id}),
+          );
   }
 }
