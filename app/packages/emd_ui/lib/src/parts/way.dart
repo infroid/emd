@@ -17,8 +17,12 @@ import 'ring.dart';
 /// One side of a [EmdWay]: a person or a place, and one word.
 @immutable
 class WayEnd {
-  const WayEnd(this.word, {this.pic, this.icon, this.initials = ''});
+  const WayEnd(this.word, {this.pic, this.icon, this.initials = '', this.sub, this.tone = Tone.muted});
   final String word, initials;
+
+  /// How it stands on this side, in the colour of [tone]: "Not confirmed".
+  final String? sub;
+  final Tone tone;
   final Obj? pic;
   final EmdIcon? icon;
 }
@@ -67,8 +71,17 @@ class EmdWay extends StatelessWidget {
       spacing: 10,
       children: [
         EmdAvatar(e.initials, pic: e.pic, icon: e.icon, size: 92),
-        Text(
-          e.word,
+        Text.rich(
+          TextSpan(
+            text: e.word,
+            children: [
+              if (e.sub != null)
+                TextSpan(
+                  text: '\n${e.sub}',
+                  style: EmdType.small.semi.copyWith(color: e.tone.of(context.c)),
+                ),
+            ],
+          ),
           textAlign: TextAlign.center,
           style: EmdType.text.semi.copyWith(height: 1.25, color: context.c.fg),
         ),

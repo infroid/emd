@@ -117,10 +117,14 @@ class WordLink extends StatelessWidget {
 
 /// The line under a dial that opens the list behind it: "2 of 7 taken". Quiet, with an arrow, as wide as the page.
 class EmdUnder extends StatelessWidget {
-  const EmdUnder(this.data, {super.key, required this.onPressed, this.label});
+  const EmdUnder(this.data, {super.key, required this.onPressed, this.label, this.lead, this.tone = Tone.muted});
   final String data;
   final VoidCallback? onPressed;
   final String? label;
+
+  /// In front of the words, which are small then: a few faces.
+  final Widget? lead;
+  final Tone tone;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -135,11 +139,14 @@ class EmdUnder extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: 8,
           children: [
+            ?lead,
             Flexible(
               child: Text(
                 data,
-                textAlign: TextAlign.center,
-                style: EmdType.text.copyWith(color: context.c.muted.withValues(alpha: down ? .6 : 1)),
+                textAlign: lead == null ? TextAlign.center : TextAlign.start,
+                style: (lead == null ? EmdType.text : EmdType.small).copyWith(
+                  color: tone.of(context.c).withValues(alpha: down ? .6 : 1),
+                ),
               ),
             ),
             Ic(EmdIcons.chevronRight, size: 12, color: context.c.faint),

@@ -355,6 +355,7 @@ class _Sos extends StatelessWidget {
       SosDome(
         words: 'SOS',
         sub: 'Hold 3 seconds',
+        subHeld: 'Let go to cancel',
         label: 'SOS',
         onHeld: _nothing,
         onTapped: _nothing,
@@ -477,6 +478,12 @@ class _RingsPage extends StatelessWidget {
         },
       ),
       EmdUnder('2 of 3 taken', onPressed: _nothing),
+      EmdUnder(
+        'No message confirmed',
+        lead: EmdFaces([(initials: 'AP', pic: null), (initials: 'RP', pic: null)], label: 'Two contacts'),
+        tone: Tone.warn,
+        onPressed: _nothing,
+      ),
       EmdRings([
         RingItem('Metformin', sub: '9 PM', obj: Obj.pillbottle, onPressed: _nothing),
         RingItem('Glucose', number: '118', unit: 'mg/dL', tone: RingPart.watch, onPressed: _nothing),
@@ -527,6 +534,13 @@ class _WaysState extends State<_Ways> {
         to: WayEnd('Dr. Menon', initials: 'AM'),
         ride: Obj.report,
         label: 'Three reports go from you to Dr. Menon',
+      ),
+      const EmdWay(
+        from: WayEnd('You', initials: 'AS'),
+        to: WayEnd('Service', pic: Obj.headset, sub: 'Not confirmed', tone: Tone.warn),
+        at: .2,
+        tone: RingPart.watch,
+        label: 'Your request is on its way to the service. Not confirmed',
       ),
       const Gap.group(),
       const EmdSigns([

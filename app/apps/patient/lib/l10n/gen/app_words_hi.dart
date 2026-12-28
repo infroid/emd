@@ -94,6 +94,962 @@ class AppWordsHi extends AppWords {
   String get sessionEnded => 'आप साइन आउट हैं। फिर से साइन इन करें।';
 
   @override
+  String get emergencyTitle => 'आपातकाल';
+
+  @override
+  String get emergencyPast => 'पुराने अनुरोध';
+
+  @override
+  String get emergencyHold => '3 सेकंड दबाए रखें';
+
+  @override
+  String get emergencyLetGo => 'रोकना हो तो छोड़ दें';
+
+  @override
+  String get emergencySaySos => 'SOS. आपातकालीन मदद माँगें';
+
+  @override
+  String get emergencyNotHelp => 'सेवा के जवाब तक मदद पक्की नहीं।';
+
+  @override
+  String get emergencyOffline => 'आप ऑफ़लाइन हैं, SOS नहीं जा सकता।';
+
+  @override
+  String get emergencyCallAndSay => '112 पर कॉल करें और बताएँ कि आप कहाँ हैं।';
+
+  @override
+  String get emergencyCall112 => '112 पर कॉल करें';
+
+  @override
+  String get emergencyMedicalId => 'मेडिकल आईडी';
+
+  @override
+  String emergencySayMedicalId(String blood, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n एलर्जी', zero: 'कोई एलर्जी दर्ज नहीं');
+    return 'मेडिकल आईडी, ब्लड ग्रुप $blood, $_temp0';
+  }
+
+  @override
+  String get emergencyContacts => 'संपर्क';
+
+  @override
+  String emergencySaved(int n) {
+    return '$n सेव हैं';
+  }
+
+  @override
+  String get emergencyLocation => 'लोकेशन';
+
+  @override
+  String emergencyPlace(String place) {
+    String _temp0 = intl.Intl.selectLogic(place, {
+      'on': 'चालू',
+      'notChecked': 'जाँची नहीं',
+      'offInPrivacy': 'प्राइवेसी में बंद',
+      'refused': 'फ़ोन में बंद',
+      'other': 'जाँची नहीं',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyPlaceNotSent(String state) {
+    return '$state, नहीं भेजी';
+  }
+
+  @override
+  String emergencySharedUntil(String time) {
+    return '$time तक शेयर';
+  }
+
+  @override
+  String get emergencyNumbers => 'एम्बुलेंस 108, मरीज़ वाहन 102।';
+
+  @override
+  String get emergencyDemo => 'यह डेमो कुछ नहीं भेजता।';
+
+  @override
+  String emergencyOpenFrom(String time) {
+    return '$time का आपका SOS खुला है';
+  }
+
+  @override
+  String emergencyFailedFrom(String time) {
+    return '$time का आपका SOS नहीं गया';
+  }
+
+  @override
+  String get emergencyShow => 'दिखाएँ';
+
+  @override
+  String get emergencyShowIt => 'इसे दिखाएँ';
+
+  @override
+  String get emergencyAskTitle => 'आपातकालीन मदद माँगें?';
+
+  @override
+  String get emergencyAskSub => 'सेवा के जवाब तक मदद पक्की नहीं। अभी ज़रूरत हो तो 112 पर कॉल करें।';
+
+  @override
+  String get emergencySend => 'अनुरोध भेजें';
+
+  @override
+  String get emergencyYou => 'आप';
+
+  @override
+  String get emergencyService => 'सेवा';
+
+  @override
+  String get emergencySayNothingSent => 'आपसे आपातकालीन सेवा तक। अभी कुछ नहीं भेजा गया';
+
+  @override
+  String get emergencyStillOpen => 'आपका SOS अभी खुला है';
+
+  @override
+  String emergencyStillOpenSub(String time) {
+    return 'यह $time पर शुरू हुआ। नया भेजने से यह बंद नहीं होगा।';
+  }
+
+  @override
+  String get emergencyAnother => 'नया भेजें';
+
+  @override
+  String get emergencyYours => 'आपका SOS';
+
+  @override
+  String emergencyPhase(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'sending': 'अनुरोध भेजा जा रहा है',
+      'waiting': 'अभी कोई जवाब नहीं',
+      'answered': 'एक सेवा ने जवाब दिया',
+      'notSent': 'अनुरोध नहीं गया',
+      'offline': 'अनुरोध नहीं गया',
+      'unsure': 'कोई जवाब नहीं आया',
+      'other': 'यह अनुरोध बंद है',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyPhaseSub(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'sending': 'अभी कुछ पक्का नहीं।',
+      'waiting': 'कोई मदद पक्की नहीं।',
+      'answered': 'कोई निकला है, यह पक्का नहीं।',
+      'notSent': 'कोई नहीं आ रहा।',
+      'offline': 'आप ऑफ़लाइन हैं। कोई नहीं आ रहा।',
+      'unsure': 'पता नहीं कि यह गया या नहीं।',
+      'other': 'यह पुराने अनुरोधों में मिलेगा।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyDoNotWait(String where) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'known': 'रुकें नहीं, 112 पर कॉल करें।',
+      'other': 'रुकें नहीं, 112 पर कॉल करें और बताएँ कि आप कहाँ हैं।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyJustCall(String where) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'known': '112 पर कॉल करें।',
+      'other': '112 पर कॉल करें और बताएँ कि आप कहाँ हैं।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyBackOnline => 'आप फिर ऑनलाइन हैं।';
+
+  @override
+  String emergencyTryOrCall(String where) {
+    String _temp0 = intl.Intl.selectLogic(where, {
+      'known': 'अभी फिर कोशिश करें या 112 पर कॉल करें।',
+      'other': 'अभी फिर कोशिश करें, या 112 पर कॉल करके बताएँ कि आप कहाँ हैं।',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyTheirEstimate => 'यह उनका अंदाज़ा है, लाइव नहीं। कोई निकला है, यह पक्का नहीं।';
+
+  @override
+  String get emergencyTheyLackIt => 'उनके पास आपकी लोकेशन नहीं है। 112 पर कॉल करें और बताएँ कि आप कहाँ हैं।';
+
+  @override
+  String get emergencyWaiting => 'इंतज़ार';
+
+  @override
+  String get emergencySayWaiting => 'भेजा गया, जवाब का इंतज़ार';
+
+  @override
+  String get emergencyTheySay => 'मिनट, उनका कहना';
+
+  @override
+  String emergencySayMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'उनका कहना है $n मिनट');
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyNoCrew => 'अभी कोई टीम नहीं';
+
+  @override
+  String get emergencyNotConfirmed => 'पक्का नहीं';
+
+  @override
+  String get emergencyNotReached => 'नहीं पहुँचा';
+
+  @override
+  String emergencySayWay(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'sending': 'आपका अनुरोध आपातकालीन सेवा को जा रहा है',
+      'waiting': 'आपका अनुरोध आपातकालीन सेवा को भेजा गया',
+      'unsure': 'पता नहीं कि आपका अनुरोध आपातकालीन सेवा तक पहुँचा या नहीं',
+      'other': 'आपका अनुरोध आपातकालीन सेवा तक नहीं पहुँचा',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencySayHasIt(String service) {
+    return '$service को आपका अनुरोध मिला';
+  }
+
+  @override
+  String get emergencyNoMessage => 'कोई संदेश पक्का नहीं';
+
+  @override
+  String emergencyReached(int n, int all) {
+    return '$all में से $n को संदेश मिला';
+  }
+
+  @override
+  String get emergencyMayBeOld => 'ऑफ़लाइन, यह पुराना हो सकता है';
+
+  @override
+  String get emergencyCancel => 'अनुरोध रद्द करें';
+
+  @override
+  String get emergencySendSms => 'SMS भेजें';
+
+  @override
+  String get emergencySaySms => 'अपने संपर्कों को SMS भेजें';
+
+  @override
+  String get emergencySms => 'मुझे मदद चाहिए। कृपया मुझे अभी कॉल करें।';
+
+  @override
+  String emergencySmsPlace(String place) {
+    return 'मेरी लोकेशन: $place';
+  }
+
+  @override
+  String get emergencySayCallContacts => 'अपने संपर्कों को कॉल करें';
+
+  @override
+  String get emergencyNone => 'कोई SOS खुला नहीं है';
+
+  @override
+  String get emergencyDetails => 'जानकारी';
+
+  @override
+  String get emergencyAttempt => 'कोशिश';
+
+  @override
+  String get emergencyAnswered => 'जवाब मिला';
+
+  @override
+  String get emergencyCase => 'केस';
+
+  @override
+  String get emergencyCrew => 'टीम';
+
+  @override
+  String emergencyLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'firstResponder': 'फ़र्स्ट रिस्पॉन्डर',
+      'patientTransport': 'मरीज़ वाहन',
+      'basicLifeSupport': 'बेसिक लाइफ़ सपोर्ट',
+      'advancedLifeSupport': 'एडवांस्ड लाइफ़ सपोर्ट',
+      'other': '$level',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyConfirmedAt(String time) {
+    return '$time पर पक्की';
+  }
+
+  @override
+  String get emergencyConnection => 'कनेक्शन';
+
+  @override
+  String emergencyConnectionIs(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'online': 'ऑनलाइन',
+      'offline': 'ऑफ़लाइन',
+      'lost': 'अभी ऑफ़लाइन, ऑनलाइन रहते भेजा गया',
+      'dropped': 'भेजते समय टूट गया',
+      'other': '$state',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencySent => 'भेजी गई';
+
+  @override
+  String get emergencyTheyAccepted => 'उन्होंने लिया';
+
+  @override
+  String get emergencyTriedToSend => 'भेजने की कोशिश';
+
+  @override
+  String get emergencyGoesWithIt => 'साथ जाता है';
+
+  @override
+  String emergencyItem(String item) {
+    String _temp0 = intl.Intl.selectLogic(item, {
+      'location': 'लोकेशन',
+      'medicalId': 'मेडिकल आईडी',
+      'contactList': 'संपर्क सूची',
+      'abhaFacts': 'ABHA की जानकारी',
+      'other': '$item',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyNothing => 'कुछ नहीं';
+
+  @override
+  String get emergencyTrial => 'डेमो के बटन';
+
+  @override
+  String get emergencyTrialWhy => 'कोई आपातकालीन सेवा जुड़ी नहीं है। नकली जवाब चुनें।';
+
+  @override
+  String emergencyTrialAnswer(String answer) {
+    String _temp0 = intl.Intl.selectLogic(answer, {
+      'waiting': 'कोई जवाब नहीं',
+      'answered': 'एक सेवा जवाब देती है',
+      'notSent': 'भेजना नहीं होता',
+      'offline': 'कनेक्शन नहीं',
+      'other': '$answer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyTrialSub(String answer) {
+    String _temp0 = intl.Intl.selectLogic(answer, {
+      'waiting': 'यहाँ आम बात',
+      'answered': 'नकली कंट्रोल रूम मान लेता है',
+      'notSent': 'पहुँचना पक्का नहीं',
+      'offline': 'फ़ोन से कुछ नहीं जाता',
+      'other': '$answer',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyTrialCrew => 'जवाब में टीम का नाम हो';
+
+  @override
+  String get emergencyCancelTitle => 'यह अनुरोध रद्द करें?';
+
+  @override
+  String get emergencyCallGoesOn => '112 की कॉल चलती रहेगी';
+
+  @override
+  String emergencyWhoHasIt(String phase) {
+    String _temp0 = intl.Intl.selectLogic(phase, {
+      'answered': 'एक सेवा ने जवाब दिया है',
+      'notSent': 'किसी सेवा को नहीं मिला',
+      'offline': 'किसी सेवा को नहीं मिला',
+      'unsure': 'शायद किसी सेवा को मिला हो',
+      'other': 'किसी सेवा ने जवाब नहीं दिया',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyCallsNobodyOff => 'इससे कोई वापस नहीं लौटता';
+
+  @override
+  String get emergencyTell112 => 'अगर 112 पर कॉल किया था, तो उन्हें खुद बताएँ।';
+
+  @override
+  String get emergencyTellThem => 'सेवा फिर भी आ सकती है, इसलिए उन्हें बताएँ।';
+
+  @override
+  String get emergencyCancelAndKeep => 'रद्द करें, रिकॉर्ड रखें';
+
+  @override
+  String get emergencyCancelling => 'रद्द हो रहा है…';
+
+  @override
+  String get emergencyNotCancelled => 'रद्द नहीं हुआ';
+
+  @override
+  String get emergencyNotCancelledSub => 'अनुरोध अभी खुला है। फिर कोशिश करें या 112 पर कॉल करें।';
+
+  @override
+  String get emergencyKeepOpen => 'अनुरोध खुला रखें';
+
+  @override
+  String get emergencyCancelledAnswered => 'यहाँ रद्द हुआ। सेवा को खुद बताएँ';
+
+  @override
+  String get emergencyCancelledUnanswered => 'रद्द हुआ। कोई मदद पक्की नहीं थी';
+
+  @override
+  String get emergencyShareTitle => 'अपनी लोकेशन शेयर करें';
+
+  @override
+  String get emergencyShareSub => 'किसी आपातकालीन सेवा को नहीं बताया जाता।';
+
+  @override
+  String get emergencyShareWith => 'किसके साथ';
+
+  @override
+  String get emergencyHowLong => 'कितनी देर';
+
+  @override
+  String emergencyHours(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n घंटे');
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyShareUntil(String time) {
+    return '$time तक शेयर करें';
+  }
+
+  @override
+  String get emergencySharing => 'शेयर हो रही है…';
+
+  @override
+  String get emergencyNoPlace => 'आप कहाँ हैं, यह पता नहीं चला';
+
+  @override
+  String get emergencySharedTitle => 'आपकी लोकेशन शेयर है';
+
+  @override
+  String emergencyTheySeeUntil(String time) {
+    return 'वे इसे $time तक देख सकते हैं।';
+  }
+
+  @override
+  String get emergencyStopSharing => 'शेयर करना रोकें';
+
+  @override
+  String get emergencyShareStopped => 'शेयर करना बंद हुआ';
+
+  @override
+  String get emergencyContactsTitle => 'आपातकालीन संपर्क';
+
+  @override
+  String emergencyCalledFirst(String relation) {
+    return '$relation, पहले कॉल';
+  }
+
+  @override
+  String emergencySayFirst(String name, String relation) {
+    return '$name, $relation, पहले कॉल। बदलें या हटाएँ';
+  }
+
+  @override
+  String emergencyCallPerson(String name) {
+    return '$name को कॉल करें';
+  }
+
+  @override
+  String emergencySayCallPerson(String name, String phone) {
+    return '$name को कॉल करें, $phone';
+  }
+
+  @override
+  String get emergencyThen => 'फिर';
+
+  @override
+  String get emergencyGoesWithSos => 'हर SOS के साथ जाता है।';
+
+  @override
+  String get emergencyAddContact => 'संपर्क जोड़ें';
+
+  @override
+  String get emergencyNoContacts => 'कोई संपर्क सेव नहीं';
+
+  @override
+  String get emergencyNoContactsSub => 'किसी ऐसे को जोड़ें जिसे आपातकाल में पता होना चाहिए।';
+
+  @override
+  String get emergencyChangeContact => 'संपर्क बदलें';
+
+  @override
+  String get emergencyName => 'नाम';
+
+  @override
+  String get emergencyNameHint => 'पूरा नाम';
+
+  @override
+  String get emergencyPhone => 'फ़ोन';
+
+  @override
+  String get emergencyByText => 'वे SMS से हाँ कहते हैं';
+
+  @override
+  String get emergencyNameWrong => 'उनका नाम लिखें';
+
+  @override
+  String get emergencyPhoneShort => 'पूरा नंबर लिखें';
+
+  @override
+  String get emergencyPhoneDigits => 'सिर्फ़ अंक लिखें';
+
+  @override
+  String get emergencyTheyAre => 'वे आपके';
+
+  @override
+  String get emergencyCallFirst => 'पहले इन्हें कॉल करें';
+
+  @override
+  String emergencyInsteadOf(String name) {
+    return '$name की जगह';
+  }
+
+  @override
+  String get emergencyTheyGet => 'SOS में उन्हें मिलता है';
+
+  @override
+  String get emergencyGetPlace => 'आपकी लोकेशन';
+
+  @override
+  String get emergencyGetSms => 'एक SMS';
+
+  @override
+  String get emergencyGetUntil => 'जब तक आप बंद न करें';
+
+  @override
+  String get emergencySaveContact => 'संपर्क सेव करें';
+
+  @override
+  String get emergencyRemove => 'हटाएँ';
+
+  @override
+  String emergencyRemoveTitle(String name) {
+    return '$name को हटाएँ?';
+  }
+
+  @override
+  String get emergencyRemoveSub => 'आपके SOS भेजने पर उन्हें नहीं बताया जाएगा।';
+
+  @override
+  String emergencyContactAdded(String name) {
+    return '$name को जोड़ा';
+  }
+
+  @override
+  String emergencyContactSaved(String name) {
+    return '$name सेव हुआ';
+  }
+
+  @override
+  String emergencyContactRemoved(String name) {
+    return '$name को हटाया';
+  }
+
+  @override
+  String get emergencyLastContact => 'कम से कम एक संपर्क रखें';
+
+  @override
+  String get emergencyEditMedicalId => 'मेडिकल आईडी बदलें';
+
+  @override
+  String emergencyAllergicTo(String list) {
+    return '$list से एलर्जी';
+  }
+
+  @override
+  String get emergencyNoAllergies => 'कोई एलर्जी दर्ज नहीं';
+
+  @override
+  String get emergencyNoConditions => 'कोई बीमारी दर्ज नहीं';
+
+  @override
+  String emergencyCountOf(String part, int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n एलर्जी', zero: 'कोई एलर्जी नहीं');
+    String _temp1 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n बीमारियाँ',
+      one: '1 बीमारी',
+      zero: 'कोई बीमारी नहीं',
+    );
+    String _temp2 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दवाएँ', one: '1 दवा', zero: 'कोई दवा नहीं');
+    String _temp3 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n संपर्क', zero: 'कोई संपर्क नहीं');
+    String _temp4 = intl.Intl.selectLogic(part, {
+      'allergies': '$_temp0',
+      'conditions': '$_temp1',
+      'medicines': '$_temp2',
+      'other': '$_temp3',
+    });
+    return '$_temp4';
+  }
+
+  @override
+  String emergencyNotLoaded(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {'medicines': 'दवाएँ नहीं खुलीं', 'other': 'संपर्क नहीं खुले'});
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyHeight => 'कद';
+
+  @override
+  String get emergencyWeight => 'वज़न';
+
+  @override
+  String emergencyCm(String amount) {
+    return '$amount cm';
+  }
+
+  @override
+  String emergencyKg(String amount) {
+    return '$amount kg';
+  }
+
+  @override
+  String get emergencySex => 'लिंग';
+
+  @override
+  String get emergencyCallHead => 'कॉल करें';
+
+  @override
+  String emergencyAll(int n) {
+    return 'सभी $n';
+  }
+
+  @override
+  String emergencySayAllContacts(int n) {
+    return 'सभी $n संपर्क';
+  }
+
+  @override
+  String get emergencyShown => 'SOS में दिखता है';
+
+  @override
+  String get emergencyShownSub => 'मदद करने वाले क्या पढ़ सकते हैं';
+
+  @override
+  String get emergencyShownAll => 'सब कुछ';
+
+  @override
+  String emergencyShownNot(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'allergies': 'एलर्जी नहीं',
+      'conditions': 'बीमारियाँ नहीं',
+      'medicines': 'दवाएँ नहीं',
+      'other': 'संपर्क नहीं',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyShownHidden(int n) {
+    return '$n हिस्से छिपे हैं';
+  }
+
+  @override
+  String get emergencyHidden => 'छिपा है';
+
+  @override
+  String emergencySayShow(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'allergies': 'SOS में एलर्जी दिखाएँ',
+      'conditions': 'SOS में बीमारियाँ दिखाएँ',
+      'medicines': 'SOS में दवाएँ दिखाएँ',
+      'other': 'SOS में संपर्क दिखाएँ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyAbhaCard => 'ABHA कार्ड';
+
+  @override
+  String emergencyAbhaEnds(String end) {
+    return 'अंत में $end';
+  }
+
+  @override
+  String get emergencyLinkAbha => 'ABHA जोड़ें';
+
+  @override
+  String get emergencyAbhaNone => 'जुड़ा नहीं';
+
+  @override
+  String get emergencyAccess => 'आपातकालीन पहुँच';
+
+  @override
+  String get emergencyAccessSub => 'डॉक्टरों के लिए';
+
+  @override
+  String get emergencyDone => 'हो गया';
+
+  @override
+  String get emergencyRely => 'हर SOS में मदद करने वाले इसी पर भरोसा करते हैं।';
+
+  @override
+  String get emergencyBlood => 'ब्लड ग्रुप';
+
+  @override
+  String emergencySayBlood(String group) {
+    return 'ब्लड ग्रुप $group';
+  }
+
+  @override
+  String get emergencyNoBlood => 'ब्लड ग्रुप दर्ज नहीं';
+
+  @override
+  String emergencyListTitle(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {'allergies': 'एलर्जी', 'other': 'बीमारियाँ'});
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyAdd => 'जोड़ें';
+
+  @override
+  String emergencySayAdd(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {'allergies': 'एलर्जी जोड़ें', 'other': 'बीमारी जोड़ें'});
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyExample(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {'allergies': 'जैसे पेनिसिलिन', 'other': 'जैसे दमा'});
+    return '$_temp0';
+  }
+
+  @override
+  String emergencySayRemove(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String get emergencyNoneRecorded => 'कुछ दर्ज नहीं';
+
+  @override
+  String get emergencyFromList => 'आपकी दवाओं की सूची से';
+
+  @override
+  String get emergencySaveMedicalId => 'मेडिकल आईडी सेव करें';
+
+  @override
+  String get emergencyMedicalSaved => 'मेडिकल आईडी सेव हुई';
+
+  @override
+  String get emergencyHeightHint => 'cm में';
+
+  @override
+  String get emergencyWeightHint => 'kg में';
+
+  @override
+  String emergencyBetween(String least, String most) {
+    return '$least से $most के बीच';
+  }
+
+  @override
+  String get emergencyLeaveTitle => 'बदलाव सेव करें?';
+
+  @override
+  String get emergencyLeaveSub => 'ये अभी सेव नहीं हुए।';
+
+  @override
+  String get emergencyLeave => 'बिना सेव किए जाएँ';
+
+  @override
+  String get emergencyTried => 'इस डेमो में आज़माए';
+
+  @override
+  String get emergencySamples => 'नमूने';
+
+  @override
+  String emergencyKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'sos': 'SOS अनुरोध',
+      'sosAnswered': 'SOS का जवाब',
+      'test': 'टेस्ट अलर्ट',
+      'other': 'लोकेशन शेयर',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String emergencyState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'sending': 'भेजा जा रहा है',
+      'waiting': 'अभी जवाब नहीं',
+      'answered': 'जवाब मिला, अभी खुला',
+      'notSent': 'नहीं गया',
+      'sharing': 'अभी शेयर है',
+      'cancelled': 'रद्द',
+      'other': 'खत्म',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get emergencyNobodyWasTold => 'किसी को नहीं बताया गया, कोई रिकॉर्ड नहीं खोला गया।';
+
+  @override
+  String get emergencyRunTest => 'टेस्ट अलर्ट चलाएँ';
+
+  @override
+  String get emergencyNobodyIsTold => 'किसी को नहीं बताया जाता';
+
+  @override
+  String get emergencyTestSaved => 'टेस्ट सेव हुआ। किसी को नहीं बताया';
+
+  @override
+  String get emergencyNoRequests => 'कोई पुराना अनुरोध नहीं';
+
+  @override
+  String get emergencyNoRequestsSub => 'हर SOS और हर टेस्ट यहाँ रहता है।';
+
+  @override
+  String get emergencyUnknown => 'यह अनुरोध नहीं मिला';
+
+  @override
+  String get emergencyTestDone => 'किसी को नहीं बताया गया';
+
+  @override
+  String get emergencyTestWords => 'टेस्ट से न संदेश जाता है, न कॉल।';
+
+  @override
+  String emergencySharedWith(String names) {
+    return '$names के साथ शेयर';
+  }
+
+  @override
+  String emergencySharedTo(String time) {
+    return '$time तक।';
+  }
+
+  @override
+  String get emergencyOutcomeNotSent => 'किसी सेवा को नहीं मिला। कोई नहीं आ रहा।';
+
+  @override
+  String get emergencyEndAnswered => 'जवाब के बाद आपने रद्द किया';
+
+  @override
+  String get emergencyOutcomeAnswered => 'इससे वह सेवा वापस नहीं लौटती जिसने हाँ कहा था।';
+
+  @override
+  String get emergencyEndWaiting => 'जवाब से पहले आपने रद्द किया';
+
+  @override
+  String get emergencyOutcomeWaiting => 'किसी सेवा ने जवाब नहीं दिया था।';
+
+  @override
+  String get emergencyOutcomeNoService => 'पहुँचा नहीं, फिर आपने रद्द किया।';
+
+  @override
+  String get emergencyEndSending => 'आपने इसे रद्द किया';
+
+  @override
+  String get emergencyOutcomeSending => 'पता नहीं कि यह गया या नहीं।';
+
+  @override
+  String emergencyTakenTo(String place) {
+    return '$place ले जाया गया';
+  }
+
+  @override
+  String get emergencyEnded => 'यह SOS खत्म है';
+
+  @override
+  String get emergencyStillOpenTitle => 'अभी खुला है';
+
+  @override
+  String get emergencyOutcomeOpen => 'अभी क्या पता है, यह देखने के लिए खोलें।';
+
+  @override
+  String get emergencyOpenIt => 'अपना SOS खोलें';
+
+  @override
+  String get emergencySampleNote => 'एक नकली नमूना, असली आपातकाल नहीं।';
+
+  @override
+  String get emergencyTriedNote => 'इस डेमो में आज़माया। किसी तक नहीं पहुँचा।';
+
+  @override
+  String get emergencyWhatHappened => 'क्या हुआ';
+
+  @override
+  String get emergencyStatus => 'स्थिति';
+
+  @override
+  String get emergencyWho => 'किसने जवाब दिया';
+
+  @override
+  String get emergencyShared => 'शेयर हुआ';
+
+  @override
+  String get emergencyNobody => 'किसी ने नहीं';
+
+  @override
+  String get emergencyNoData => 'असल में कोई जानकारी शेयर नहीं हुई।';
+
+  @override
+  String get emergencyMore => 'और';
+
+  @override
+  String get emergencyShareReport => 'रिपोर्ट शेयर करें';
+
+  @override
+  String get emergencyReportIssue => 'समस्या बताएँ';
+
+  @override
+  String emergencyUntil(String time) {
+    return '$time तक';
+  }
+
+  @override
+  String emergencyEvent(String event, String name) {
+    String _temp0 = intl.Intl.selectLogic(event, {
+      'started': 'SOS शुरू हुआ',
+      'triedAgain': 'फिर कोशिश की',
+      'delivered': 'सेवा तक पहुँचा',
+      'deliveryFailed': 'नहीं पहुँचा',
+      'answered': '$name ने जवाब दिया',
+      'crewNamed': 'टीम बताई गई, $name',
+      'contactsTold': 'संपर्कों को बताया गया',
+      'abhaAccessGranted': 'ABHA आपातकालीन पहुँच, $name',
+      'crewArrived': 'टीम पहुँची, $name',
+      'admitted': 'भर्ती, $name',
+      'discharged': 'छुट्टी मिली',
+      'closedByService': 'सेवा ने बंद किया',
+      'cancelled': 'आपने यहाँ रद्द किया',
+      'sharingStarted': 'शेयर करना शुरू',
+      'sharingStopped': 'शेयर करना रुका',
+      'sharingExpired': 'शेयर का समय पूरा हुआ',
+      'testStarted': 'टेस्ट शुरू हुआ',
+      'testFinished': 'कुछ नहीं भेजा गया',
+      'other': '$name',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get homeMorning => 'सुप्रभात';
 
   @override
@@ -665,4 +1621,52 @@ class AppWordsHi extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String contactRelation(String relation) {
+    String _temp0 = intl.Intl.selectLogic(relation, {
+      'spouse': 'पति या पत्नी',
+      'parent': 'माता या पिता',
+      'sibling': 'भाई या बहन',
+      'child': 'बेटा या बेटी',
+      'friend': 'दोस्त',
+      'doctor': 'डॉक्टर',
+      'neighbour': 'पड़ोसी',
+      'other': '$relation',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String personSex(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'male': 'पुरुष', 'female': 'महिला', 'other': 'अन्य'});
+    return '$_temp0';
+  }
+
+  @override
+  String yearsOld(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n साल');
+    return '$_temp0';
+  }
+
+  @override
+  String get medicalIdBlood => 'ब्लड ग्रुप';
+
+  @override
+  String get medicalIdAllergies => 'एलर्जी';
+
+  @override
+  String get medicalIdConditions => 'बीमारियाँ';
+
+  @override
+  String get medicalIdMedicines => 'दवाएँ';
+
+  @override
+  String get medicalIdFirst => 'पहले कॉल करें';
+
+  @override
+  String get medicalIdHidden => 'छिपा है';
+
+  @override
+  String get medicalIdNone => 'कुछ दर्ज नहीं';
 }

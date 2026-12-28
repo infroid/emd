@@ -21,6 +21,7 @@ class SosDome extends StatefulWidget {
     super.key,
     required this.words,
     required this.sub,
+    this.subHeld,
     required this.label,
     required this.onHeld,
     required this.onTapped,
@@ -29,6 +30,9 @@ class SosDome extends StatefulWidget {
     this.small = false,
   });
   final String words, sub, label;
+
+  /// Stands in place of [sub] while it is held: "Let go to cancel".
+  final String? subHeld;
   final VoidCallback onHeld, onTapped, onAsked;
   final Duration hold;
   final bool small;
@@ -151,7 +155,10 @@ class _SosDomeState extends State<SosDome> with SingleTickerProviderStateMixin {
                   color: EmdColors.on,
                 ),
               ),
-              Text(widget.sub, style: EmdType.small.semi.copyWith(color: EmdColors.on)),
+              Text(
+                _down ? widget.subHeld ?? widget.sub : widget.sub,
+                style: EmdType.small.semi.copyWith(color: EmdColors.on),
+              ),
             ],
           ),
         ),
