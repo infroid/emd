@@ -1,5 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
+import 'package:emd_patient/features/doctors/chat_controller.dart';
 import 'package:emd_patient/features/visits/booking_screen.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -54,7 +57,9 @@ void main() {
     await phone.wait();
     expect(find.text('Show 49'), findsOneWidget);
     expect(find.text('83 found'), findsOneWidget);
+    await tester.ensureVisible(find.text('More filters'));
     await phone.press('More filters');
+    expect(find.text('Qualification'), findsOneWidget);
     await phone.press('Show 49');
     expect(find.text('49 found, 1 filter'), findsOneWidget);
   });
@@ -148,5 +153,15 @@ void main() {
     await phone.press('Try again');
     expect((await _onServer(phone)).first.file!.name, 'lab report.pdf');
     expect(find.textContaining('lab report.pdf'), findsOneWidget);
+  });
+
+  test('a file that the server would refuse is refused before it leaves the phone', () {
+    String? refused(String mime, int bytes, {int? pages}) =>
+        refusalOf(PickedFile(name: 'a file', mime: mime, bytes: Uint8List(bytes), pages: pages));
+    expect(refused('image/png', photoLimit), isNull);
+    expect(refused('image/png', photoLimit + 1), 'file_too_big');
+    expect(refused('application/pdf', 1000, pages: pageLimit), isNull);
+    expect(refused('application/pdf', 1000, pages: pageLimit + 1), 'too_many_pages');
+    expect(refused('application/msword', 1000), 'file_type_not_accepted');
   });
 }
