@@ -387,8 +387,8 @@ components:
         searchWords:
           type: array
           description: >-
-            More words people look for it with. A sample that a clinician has to check. Signs of an emergency are left out on purpose,
-            they belong to SOS
+            More words people look for it with, in English and in Hindi. A sample that a clinician has to check. Signs of an
+            emergency are left out on purpose, they belong to SOS
           items: { type: string }
     SpecialitySuggestion:
       type: object

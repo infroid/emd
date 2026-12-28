@@ -88,10 +88,10 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
         const Gap.slab(),
         _Fee(f.maxFeePaise, onChanged: (fee) => _set(f.change(maxFeePaise: () => fee))),
         EmdRow(
-          w.doctorsFreeToday,
+          w.doctorsAvailableToday,
           end: EmdSwitch(
             on: f.freeToday,
-            label: w.doctorsFreeToday,
+            label: w.doctorsAvailableToday,
             onChanged: (on) => _set(f.change(freeToday: on)),
           ),
         ),

@@ -13,4 +13,5 @@ export 'src/measures/measure.dart';
 export 'src/measures/state.dart';
 export 'src/plan.dart';
 export 'src/say.dart';
+export 'src/search.dart';
 export 'src/stock.dart';

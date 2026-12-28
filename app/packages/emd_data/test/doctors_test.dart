@@ -61,6 +61,8 @@ void main() {
     test('every filter fits, and an everyday word finds the speciality', () async {
       final skin = await list(doctorSearchProvider(const DoctorQuery(text: 'Skin')));
       expect({for (final d in skin.items) d.speciality}, {'dermatology'});
+      final knee = await list(doctorSearchProvider(const DoctorQuery(text: 'घुटना')));
+      expect({for (final d in knee.items) d.speciality}, {'orthopedics'});
       const strict = DoctorQuery(
         kind: VisitKind.voice,
         maxFeePaise: 30000,

@@ -8,7 +8,7 @@ class Speciality {
     /// The medical name in English, for an id the app does not know yet
     required this.name,
 
-    /// More words people look for it with. A sample that a clinician has to check. Signs of an emergency are left out on purpose, they belong to SOS
+    /// More words people look for it with, in English and in Hindi. A sample that a clinician has to check. Signs of an emergency are left out on purpose, they belong to SOS
     required this.searchWords,
     this.additionalProperties = const {},
   });
@@ -29,7 +29,7 @@ class Speciality {
   /// The medical name in English, for an id the app does not know yet
   final String name;
 
-  /// More words people look for it with. A sample that a clinician has to check. Signs of an emergency are left out on purpose, they belong to SOS
+  /// More words people look for it with, in English and in Hindi. A sample that a clinician has to check. Signs of an emergency are left out on purpose, they belong to SOS
   final List<String> searchWords;
 
   static const _knownKeys = <String>{"id", "name", "searchWords"};

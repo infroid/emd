@@ -44,7 +44,7 @@
       }
     }
   },
-  "doctorsSoonest": "Free soonest",
+  "doctorsSoonest": "Available soonest",
   "doctorsAllOf": "All {n}",
   "@doctorsAllOf": {
     "placeholders": {
@@ -61,7 +61,7 @@
       }
     }
   },
-  "doctorsNoneSoon": "No one is free this week",
+  "doctorsNoneSoon": "No one is available this week",
   "doctorsFromRecords": "From your records",
   "doctorsTestDue": "{what} is due",
   "@doctorsTestDue": {
@@ -107,7 +107,7 @@
       }
     }
   },
-  "doctorsNoTimes": "No free times",
+  "doctorsNoTimes": "No open times",
   "doctorsRated": "Rated {n}",
   "@doctorsRated": {
     "placeholders": {
@@ -161,7 +161,7 @@
       }
     }
   },
-  "doctorsSort": "{by, select, bestMatch{Best match} soonestFree{Free soonest} nearest{Nearest} lowestFee{Low fee} topRated{Top rated} mostExperience{Experience} other{{by}}}",
+  "doctorsSort": "{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} topRated{Top rated} mostExperience{Experience} other{{by}}}",
   "@doctorsSort": {
     "placeholders": {
       "by": {
@@ -173,7 +173,7 @@
   "doctorsNoMatch": "No one matches",
   "doctorsNoMatchWhy": "Try a higher fee or fewer filters.",
   "doctorsClearFilters": "Clear filters",
-  "doctorsLastResults": "Your last results",
+  "doctorsLastResults": "Not loaded. Your last results, without the new filters",
   "doctorsMore": "Show more",
   "doctorsNoHome": "Where do you live?",
   "doctorsNoHomeWhy": "Add your home address to see who is near.",
@@ -204,7 +204,6 @@
     }
   },
   "doctorsAny": "Any",
-  "doctorsFreeToday": "Free today",
   "doctorsVerifiedOnly": "Verified only",
   "doctorsSayVerifiedOnly": "Verified only, found in the register of their council",
   "doctorsMoreFilters": "More filters",
@@ -263,15 +262,7 @@
   "doctorsNoSpeciality": "No speciality matches",
   "doctorsNoSpecialityWhy": "Try a part of the body, such as skin.",
   "doctorsSearchAll": "Search all doctors",
-  "doctorsFreeCount": "{n} free today",
-  "@doctorsFreeCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "doctorsNoneToday": "No one is free today",
+  "doctorsNoneToday": "No one is available today",
   "doctorsNoneTodayWhy": "You can still book a time later.",
   "doctorsShowAll": "Show all {n}",
   "@doctorsShowAll": {
@@ -367,7 +358,7 @@
       }
     }
   },
-  "doctorsAnswers": "Answers {days}, {from} to {to}.",
+  "doctorsAnswers": "Replies {days}, {from} to {to}.",
   "@doctorsAnswers": {
     "placeholders": {
       "days": {
@@ -5161,5 +5152,26 @@
   "adultsOnly": "Tracking is for adults",
   "adultsStay": "Your records and medicines stay.",
   "adultsRecords": "Records",
-  "adultsMedicines": "Medicines"
+  "adultsMedicines": "Medicines",
+  "doctorsFinding": "Finding doctors…",
+  "doctorsAvailableToday": "Available today",
+  "doctorsToday": "Today",
+  "doctorsSearchMore": "doctor specialist problem disease",
+  "doctorsAvailableCount": "{n} available today",
+  "@doctorsAvailableCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsMainNow": "Your main doctor now",
+  "doctorsReplyTomorrow": "Aims to reply tomorrow, {time}",
+  "@doctorsReplyTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

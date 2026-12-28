@@ -9,7 +9,7 @@ import '../../app/words.dart';
 import '../../shared/visit_words.dart';
 import 'doctors_controller.dart';
 
-/// Which doctor fits? By a part of the body, by who is free first, or by what is due in the person's own records.
+/// Which doctor fits? By a part of the body, by who can be seen first, or by what is due in the person's own records.
 class DoctorsScreen extends ConsumerWidget {
   const DoctorsScreen({super.key});
 
@@ -58,12 +58,13 @@ class _Soonest extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words;
+    final w = context.words, now = context.say.now.indiaDay;
+    final today = doctors.isNotEmpty && doctors.every((d) => d.nextFreeAt!.indiaDay == now);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EmdSection(
-          w.doctorsSoonest,
+          today ? w.doctorsAvailableToday : w.doctorsSoonest,
           action: w.doctorsAllOf(all),
           say: w.doctorsSayAllOf(all),
           onAction: () => context.open('docResults'),
@@ -71,14 +72,15 @@ class _Soonest extends StatelessWidget {
         if (doctors.isEmpty)
           EmdNote(w.doctorsNoneSoon, icon: EmdIcons.clock)
         else
-          EmdRings(doctors.map((d) => _ring(context, d)).toList(), size: 90),
+          EmdRings(doctors.map((d) => _ring(context, d, today: today)).toList(), size: 90),
       ],
     );
   }
 
-  RingItem _ring(BuildContext context, Doctor d) {
+  /// With [today] the heading says the day.
+  RingItem _ring(BuildContext context, Doctor d, {required bool today}) {
     final w = context.words, say = context.say, at = d.nextFreeAt!, what = w.specialityShort(d.speciality);
-    final fee = say.money(d.fees.first.feePaise), today = at.indiaDay == say.now.indiaDay;
+    final fee = say.money(d.fees.first.feePaise);
     return RingItem(
       shortName(d.name),
       obj: pictureOf(d.name) ?? Obj.doctor,
@@ -110,7 +112,8 @@ class _FromRecords extends ConsumerWidget {
             for (final hint in hints)
               EmdRow(
                 why(hint),
-                obj: hint.reason == SuggestionReason.testDue ? Obj.lab : specialityObj(hint.speciality),
+                obj: _picture(hint),
+                sub: w.specialityShort(hint.speciality),
                 say: w.doctorsSaySuggestion(why(hint), w.speciality(hint.speciality)),
                 onPressed: () => context.open('docResults', {'speciality': hint.speciality}),
               ),
@@ -118,5 +121,12 @@ class _FromRecords extends ConsumerWidget {
         ),
       ],
     );
+  }
+
+  /// A test has the picture of what it measures: HbA1c that of glucose.
+  static Obj _picture(SpecialitySuggestion hint) {
+    if (hint.reason == SuggestionReason.followUpDue) return specialityObj(hint.speciality);
+    final measure = catalogue.where((m) => m.name.en == hint.subject).firstOrNull;
+    return measure == null ? Obj.lab : topicObj(measure.topic);
   }
 }

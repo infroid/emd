@@ -72,9 +72,9 @@ bool _freeToday(MockCall c, Json doctor) => switch (doctor['nextFreeAt']) {
 bool _fits(MockCall c, Json d, Map<Object?, String> words) {
   num? least(String name) => num.tryParse(c.ask(name) ?? '');
   bool anyOf(String name, Iterable<Object?> has) => c.query[name]?.any(has.contains) ?? true;
-  final kind = c.ask('kind'), text = c.ask('q')?.trim().toLowerCase() ?? '';
-  final inText = [d['name'], d['hospital'], ...?d['focusAreas'] as List?, words[d['speciality']]].join('\n');
-  return inText.toLowerCase().contains(text) &&
+  final kind = c.ask('kind');
+  final texts = [d['name'], d['hospital'], ...?d['focusAreas'] as List?, words[d['speciality']]];
+  return findsWords(c.ask('q') ?? '', texts.cast<String?>()) &&
       anyOf('speciality', [d['speciality']]) &&
       anyOf('gender', [d['gender']]) &&
       anyOf('language', d['languages'] as List) &&

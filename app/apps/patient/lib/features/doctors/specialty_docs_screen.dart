@@ -9,7 +9,7 @@ import 'doctors_controller.dart';
 import 'widgets/filter_sheet.dart';
 import 'widgets/found_doctor.dart';
 
-/// The doctors of one speciality: all, those who are free today, or the best rated first.
+/// The doctors of one speciality: all, those who can be seen today, or the best rated first.
 class SpecialtyDocsScreen extends ConsumerStatefulWidget {
   const SpecialtyDocsScreen({super.key, required this.id});
   final String id;
@@ -20,7 +20,7 @@ class SpecialtyDocsScreen extends ConsumerStatefulWidget {
 
 class _SpecialtyDocsScreenState extends ConsumerState<SpecialtyDocsScreen> {
   late final _all = DoctorQuery(speciality: widget.id);
-  late final _free = _all.change(freeToday: true), _top = _all.change(sort: DoctorSort.topRated);
+  late final _today = _all.change(freeToday: true), _top = _all.change(sort: DoctorSort.topRated);
   late DoctorQuery _shown = _all;
 
   /// More filters make it a search of its own.
@@ -46,22 +46,23 @@ class _SpecialtyDocsScreenState extends ConsumerState<SpecialtyDocsScreen> {
           name: w.specialityShort(widget.id),
           sub: [
             if (w.speciality(widget.id) != w.specialityShort(widget.id)) w.speciality(widget.id),
-            if (all != null) w.doctorsFreeCount(all.freeTodayCount),
+            if (all != null) w.doctorsAvailableCount(all.freeTodayCount),
           ].join(', '),
         ),
         const Gap(),
         EmdSeg(
           label: w.doctorsShow,
-          options: [(_all, w.doctorsAll), (_free, w.doctorsFreeToday), (_top, w.doctorsSort(DoctorSort.topRated.name))],
+          options: [(_all, w.doctorsAll), (_today, w.doctorsToday), (_top, w.doctorsSort(DoctorSort.topRated.name))],
           chosen: _shown,
           onChanged: (query) => setState(() => _shown = query),
         ),
         const Gap.group(),
         AsyncView(
           found,
+          loading: w.doctorsFinding,
           rows: 5,
           onRetry: () => ref.invalidate(doctorSearchProvider(_shown)),
-          builder: (_, page) => page.items.isEmpty ? _none(context, all?.total ?? 0) : _list(page),
+          builder: (_, page) => page.items.isEmpty ? _none(w, all?.total) : _list(page),
         ),
       ],
     );
@@ -70,9 +71,9 @@ class _SpecialtyDocsScreenState extends ConsumerState<SpecialtyDocsScreen> {
   Widget _list(DoctorPage page) =>
       FoundDoctors(page, query: _shown, onMore: () => ref.read(doctorSearchProvider(_shown).notifier).more());
 
-  Widget _none(BuildContext context, int all) {
-    final w = context.words;
-    if (all == 0) {
+  /// [all] is how many there are on any day. Null: that did not load.
+  Widget _none(AppWords w, int? all) {
+    if (_shown != _today || all == 0) {
       return EmdEmpty(
         w.doctorsNoMatch,
         icon: EmdIcons.search,
@@ -84,7 +85,7 @@ class _SpecialtyDocsScreenState extends ConsumerState<SpecialtyDocsScreen> {
       w.doctorsNoneToday,
       obj: Obj.clock,
       words: w.doctorsNoneTodayWhy,
-      action: w.doctorsShowAll(all),
+      action: all == null ? w.doctorsAllDoctors : w.doctorsShowAll(all),
       onAction: () => setState(() => _shown = _all),
     );
   }

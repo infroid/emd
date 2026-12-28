@@ -278,16 +278,19 @@ class _EmdSearchState extends State<EmdSearch> with _Typed {
           shape: const ReliefShape.pill(),
           fill: EmdFill.flat(c.well),
           edge: BorderSide(color: c.edge),
-          child: Padding(
-            padding: pad,
-            child: Row(
-              spacing: small ? 8 : 12,
-              children: [
-                glass,
-                Expanded(
-                  child: Text(widget.hint, style: (small ? EmdType.small : EmdType.text).copyWith(color: c.muted)),
-                ),
-              ],
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Padding(
+              padding: pad,
+              child: Row(
+                spacing: small ? 8 : 12,
+                children: [
+                  glass,
+                  Expanded(
+                    child: Text(widget.hint, style: (small ? EmdType.small : EmdType.text).copyWith(color: c.muted)),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -296,7 +296,7 @@ abstract class AppWords {
   /// No description provided for @doctorsSoonest.
   ///
   /// In en, this message translates to:
-  /// **'Free soonest'**
+  /// **'Available soonest'**
   String get doctorsSoonest;
 
   /// No description provided for @doctorsAllOf.
@@ -314,7 +314,7 @@ abstract class AppWords {
   /// No description provided for @doctorsNoneSoon.
   ///
   /// In en, this message translates to:
-  /// **'No one is free this week'**
+  /// **'No one is available this week'**
   String get doctorsNoneSoon;
 
   /// No description provided for @doctorsFromRecords.
@@ -350,7 +350,7 @@ abstract class AppWords {
   /// No description provided for @doctorsNoTimes.
   ///
   /// In en, this message translates to:
-  /// **'No free times'**
+  /// **'No open times'**
   String get doctorsNoTimes;
 
   /// No description provided for @doctorsRated.
@@ -404,7 +404,7 @@ abstract class AppWords {
   /// No description provided for @doctorsSort.
   ///
   /// In en, this message translates to:
-  /// **'{by, select, bestMatch{Best match} soonestFree{Free soonest} nearest{Nearest} lowestFee{Low fee} topRated{Top rated} mostExperience{Experience} other{{by}}}'**
+  /// **'{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} topRated{Top rated} mostExperience{Experience} other{{by}}}'**
   String doctorsSort(String by);
 
   /// No description provided for @doctorsSortBy.
@@ -434,8 +434,14 @@ abstract class AppWords {
   /// No description provided for @doctorsLastResults.
   ///
   /// In en, this message translates to:
-  /// **'Your last results'**
+  /// **'Not loaded. Your last results, without the new filters'**
   String get doctorsLastResults;
+
+  /// No description provided for @doctorsFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding doctors…'**
+  String get doctorsFinding;
 
   /// No description provided for @doctorsMore.
   ///
@@ -491,11 +497,17 @@ abstract class AppWords {
   /// **'Any'**
   String get doctorsAny;
 
-  /// No description provided for @doctorsFreeToday.
+  /// No description provided for @doctorsAvailableToday.
   ///
   /// In en, this message translates to:
-  /// **'Free today'**
-  String get doctorsFreeToday;
+  /// **'Available today'**
+  String get doctorsAvailableToday;
+
+  /// No description provided for @doctorsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get doctorsToday;
 
   /// No description provided for @doctorsVerifiedOnly.
   ///
@@ -593,6 +605,12 @@ abstract class AppWords {
   /// **'Search {n} specialities'**
   String doctorsSearchSpecialities(int n);
 
+  /// No description provided for @doctorsSearchMore.
+  ///
+  /// In en, this message translates to:
+  /// **'doctor specialist problem disease'**
+  String get doctorsSearchMore;
+
   /// No description provided for @doctorsMostBooked.
   ///
   /// In en, this message translates to:
@@ -635,16 +653,16 @@ abstract class AppWords {
   /// **'Search all doctors'**
   String get doctorsSearchAll;
 
-  /// No description provided for @doctorsFreeCount.
+  /// No description provided for @doctorsAvailableCount.
   ///
   /// In en, this message translates to:
-  /// **'{n} free today'**
-  String doctorsFreeCount(int n);
+  /// **'{n} available today'**
+  String doctorsAvailableCount(int n);
 
   /// No description provided for @doctorsNoneToday.
   ///
   /// In en, this message translates to:
-  /// **'No one is free today'**
+  /// **'No one is available today'**
   String get doctorsNoneToday;
 
   /// No description provided for @doctorsNoneTodayWhy.
@@ -791,6 +809,12 @@ abstract class AppWords {
   /// **'Main doctor'**
   String get doctorsMain;
 
+  /// No description provided for @doctorsMainNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your main doctor now'**
+  String get doctorsMainNow;
+
   /// No description provided for @doctorsMainWhy.
   ///
   /// In en, this message translates to:
@@ -839,10 +863,16 @@ abstract class AppWords {
   /// **'Aims to reply by {when}'**
   String doctorsReplyBy(String when);
 
+  /// No description provided for @doctorsReplyTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Aims to reply tomorrow, {time}'**
+  String doctorsReplyTomorrow(String time);
+
   /// No description provided for @doctorsAnswers.
   ///
   /// In en, this message translates to:
-  /// **'Answers {days}, {from} to {to}.'**
+  /// **'Replies {days}, {from} to {to}.'**
   String doctorsAnswers(String days, String from, String to);
 
   /// No description provided for @doctorsEveryDay.
