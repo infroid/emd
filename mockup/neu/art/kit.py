@@ -5,7 +5,8 @@ Every picture in the app is a small relief made from this kit, so all of them sh
 
 1. Made of the sheet: matte white, seen straight from the front. Violet is the one part that says what it is.
 2. Red only for blood, the heart and an emergency. Amber only for the sun. Organs have one flesh tone, people have skin.
-3. Bold: no part thinner than 0.14 of the 2 x 2 box. If it does not read at 40 px, take something away.
+3. Ink only on top of a lighter part, never at the edge: on the dark sheet it would disappear. Hair is the exception.
+4. Bold: no part thinner than 0.14 of the 2 x 2 box. If it does not read at 40 px, take something away.
 
 Axes: x = right, z = up, the camera looks along +y (so -y is towards the viewer).
 Model inside roughly a 2 x 2 x 2 box around the origin; render() frames it and gives it its size.

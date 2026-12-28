@@ -133,6 +133,8 @@ There are two kinds, and they belong to the same sheet as the keys they sit on.
 - **Colour tells, it does not decorate.** White and stone are the body. Violet is the one part that says what it is: the hand
   of the clock, the cross of the hospital. Red is only for blood, the heart and an emergency. Amber is only for the sun.
   Organs share one flesh tone, people a skin tone and white or violet clothes. The colours are `PALETTE` in `art/kit.py`.
+- **It works on both sheets.** Ink stays inside a lighter part. At the edge it would vanish in the dark, so wheels and handles are
+  violet. Only hair is dark.
 - **One idea each.** The outline alone must say what it is at 40 px. No small text, no scene, no second thing beside it.
 - **The same size to the eye.** `finish()` in `art/kit.py` evens out how large an object looks, not how wide it is.
 - **The same shape in both kinds.** A bell is the same bell as an object and as a line.
@@ -159,7 +161,7 @@ One object, one meaning. `Avatar name` finds the face or the place by itself (`D
 | Bill or claim · money, refund · card · bank | `receipt` · `cash` · `card` · `bank` |
 | Order · parcel · on its way · done | `bag` · `box` · `scooter` · `tick` |
 | Family, contacts · children · help, the control room of an SOS, the Grievance Officer · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
-| SOS · a crew that is named · an alert, a reminder · food, meal plan | `sos` · `ambulance` · `bell` · `calorie` |
+| SOS · a crew that is named · an alert, a reminder · food, meal plan · drinking water | `sos` · `ambulance` · `bell` · `calorie` · `water` |
 | Video visit · advice, message | `video` · `chat` |
 | Law, rules and your rights · report misuse · delete · language | `scales` · `flag` · `bin` · `translate` |
 | Take a photo · picture · phone or this device · scan a code · watch | `camera` · `photo` · `mobile` · `scan` · `watch` |
