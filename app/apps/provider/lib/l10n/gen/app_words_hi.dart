@@ -954,6 +954,390 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get linkPagesMessage => 'मैसेज';
+
+  @override
+  String get linkPagesSend => 'भेजें';
+
+  @override
+  String linkPagesCall(String name) {
+    return '$name को कॉल करें';
+  }
+
+  @override
+  String get linkPagesSample => 'नमूना चैट';
+
+  @override
+  String get linkPagesBusiness => 'बिज़नेस अकाउंट, नमूना';
+
+  @override
+  String get linkPagesNothingSent => 'यहाँ से कुछ भेजा नहीं जाता';
+
+  @override
+  String get linkPagesNobodyCalled => 'सिर्फ़ नमूना है। किसी को कॉल नहीं होती।';
+
+  @override
+  String get linkPagesNotPaid => 'सिर्फ़ नमूना है। कोई पैसा नहीं कटता।';
+
+  @override
+  String get linkPagesAnswers => 'जवाब';
+
+  @override
+  String linkPagesFromDoctor(String time) {
+    return '$time, डॉक्टर की ओर से';
+  }
+
+  @override
+  String linkPagesAutomatic(String time) {
+    return '$time, अपने आप';
+  }
+
+  @override
+  String linkPagesDayAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'विज़िट के बाद दिन $n', zero: 'विज़िट का दिन');
+    return '$_temp0';
+  }
+
+  @override
+  String get linkPagesChat => 'चैट';
+
+  @override
+  String get linkPagesOnWhatsApp => 'WhatsApp पर';
+
+  @override
+  String get linkPagesNoChat => 'यह चैट यहाँ नहीं है';
+
+  @override
+  String get linkPagesNoChatNote => 'शायद यह फ़ॉलो-अप की सूची से पुरानी है।';
+
+  @override
+  String get linkPagesMessagesOff => 'इन्होंने मैसेज बंद किए हैं। कॉल करें।';
+
+  @override
+  String get linkPagesYourVisit => 'आपकी विज़िट';
+
+  @override
+  String get linkPagesNoVisit => 'इस लिंक पर कोई विज़िट नहीं है';
+
+  @override
+  String get linkPagesNoVisitNote => 'क्लिनिक से लिंक फिर भेजने को कहें।';
+
+  @override
+  String get linkPagesDailyTablets => 'गोलियाँ';
+
+  @override
+  String get linkPagesMedicines => 'दवाएँ';
+
+  @override
+  String get linkPagesReminders => 'याद दिलाना';
+
+  @override
+  String get linkPagesOn => 'चालू';
+
+  @override
+  String get linkPagesOff => 'बंद';
+
+  @override
+  String linkPagesSomeOn(int n, int all) {
+    return '$all में से $n';
+  }
+
+  @override
+  String get linkPagesAskAmount => 'मात्रा यहाँ नहीं लिखी है। क्लिनिक से पूछें।';
+
+  @override
+  String get linkPagesClose => 'बंद करें';
+
+  @override
+  String get linkPagesRemindMe => 'मुझे याद दिलाएँ';
+
+  @override
+  String get linkPagesTapForTime => 'समय बदलने के लिए लाइन दबाएँ';
+
+  @override
+  String get linkPagesRemindersGoOn => 'बंद करने तक याद दिलाया जाएगा।';
+
+  @override
+  String get linkPagesNoNotifications => 'फ़ोन ने नोटिफ़िकेशन की इजाज़त नहीं दी, इसलिए कुछ चालू नहीं हुआ।';
+
+  @override
+  String get linkPagesOpenSettings => 'फ़ोन की सेटिंग खोलें';
+
+  @override
+  String get linkPagesNext => 'अगली विज़िट';
+
+  @override
+  String get linkPagesBooked => 'बुक है';
+
+  @override
+  String get linkPagesShareDate => 'तारीख़ शेयर करें';
+
+  @override
+  String get linkPagesCallToChange => 'बदलने के लिए कॉल करें';
+
+  @override
+  String get linkPagesCheckIn => 'हाल-चाल';
+
+  @override
+  String get linkPagesSent => 'भेज दिया';
+
+  @override
+  String linkPagesLog(String measure) {
+    String _temp0 = intl.Intl.selectLogic(measure, {'glucose': 'शुगर लिखें', 'other': 'रीडिंग लिखें'});
+    return '$_temp0';
+  }
+
+  @override
+  String get linkPagesTests => 'जाँच';
+
+  @override
+  String linkPagesInMonths(int n) {
+    return '$n महीने में';
+  }
+
+  @override
+  String linkPagesTestsBy(String date) {
+    return 'जाँच, $date तक';
+  }
+
+  @override
+  String get linkPagesAnyLab => 'आपकी पसंद की लैब में';
+
+  @override
+  String get linkPagesMyRecord => 'आपका रिकॉर्ड';
+
+  @override
+  String get linkPagesWhoSees => 'कौन देखता है';
+
+  @override
+  String linkPagesDoctorGets(String doctor) {
+    return 'हाल-चाल $doctor को मिलता है।';
+  }
+
+  @override
+  String get linkPagesAdvice => 'सलाह';
+
+  @override
+  String linkPagesTranslated(String original) {
+    return 'मशीन का अनुवाद। असल में लिखा है: $original';
+  }
+
+  @override
+  String linkPagesSignedBy(String doctor) {
+    return '$doctor के हस्ताक्षर';
+  }
+
+  @override
+  String get linkPagesPrescription => 'पर्ची';
+
+  @override
+  String get linkPagesDownload => 'पर्ची डाउनलोड करें';
+
+  @override
+  String get linkPagesValue => 'रीडिंग';
+
+  @override
+  String linkPagesValueIn(String unit) {
+    return 'रीडिंग, $unit में';
+  }
+
+  @override
+  String get linkPagesNumberNeeded => 'नंबर लिखें';
+
+  @override
+  String linkPagesNumberBetween(String low, String high) {
+    return '$low से $high के बीच का नंबर लिखें';
+  }
+
+  @override
+  String get linkPagesOnlyHere => 'सिर्फ़ इसी फ़ोन पर रहेगा';
+
+  @override
+  String get linkPagesSavedHere => 'इस फ़ोन पर सेव हुआ';
+
+  @override
+  String linkPagesDayCheckIn(int n) {
+    return 'दिन $n का हाल-चाल';
+  }
+
+  @override
+  String linkPagesStep(int at, int of) {
+    return '$of में से चरण $at';
+  }
+
+  @override
+  String get linkPagesHowAreYou => 'अब तबीयत कैसी है?';
+
+  @override
+  String linkPagesDaysOn(int n, String medicine) {
+    return '$medicine के $n दिन';
+  }
+
+  @override
+  String linkPagesSinceVisit(String date) {
+    return '$date की विज़िट के बाद से';
+  }
+
+  @override
+  String get linkPagesAnyOfThese => 'इनमें से कुछ हुआ?';
+
+  @override
+  String get linkPagesAllThatFit => 'जो भी हुआ हो, चुनें';
+
+  @override
+  String get linkPagesNoneOfThese => 'इनमें से कोई नहीं';
+
+  @override
+  String linkPagesAnythingElse(String doctor) {
+    return '$doctor से और कुछ कहना है?';
+  }
+
+  @override
+  String get linkPagesCanBeEmpty => 'खाली छोड़ सकते हैं';
+
+  @override
+  String get linkPagesYourWords => 'अपने शब्दों में';
+
+  @override
+  String get linkPagesUnwell => 'बेहोशी या बहुत ख़राब हाल?';
+
+  @override
+  String get linkPagesUnwellNow => 'अभी 112 पर कॉल करें या पास के अस्पताल जाएँ।';
+
+  @override
+  String get linkPagesUnwellNoWait => '112 पर कॉल करें या पास के अस्पताल जाएँ। जवाब का इंतज़ार न करें।';
+
+  @override
+  String get linkPagesNextStep => 'आगे';
+
+  @override
+  String linkPagesSendTo(String doctor) {
+    return '$doctor को भेजें';
+  }
+
+  @override
+  String linkPagesSentTo(String doctor) {
+    return '$doctor को भेजा गया';
+  }
+
+  @override
+  String get linkPagesNotRead => 'हो सकता है डॉक्टर ने अभी न पढ़ा हो।';
+
+  @override
+  String get linkPagesWhoCanSee => 'आपका रिकॉर्ड कौन देख सकता है';
+
+  @override
+  String linkPagesUntil(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String get linkPagesNeverOpened => 'अभी तक नहीं खोला';
+
+  @override
+  String linkPagesKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'विज़िट',
+      'prescription': 'पर्चियाँ',
+      'diagnosticReport': 'लैब रिपोर्ट',
+      'wellness': 'घर की रीडिंग',
+      'immunization': 'टीके',
+      'invoice': 'बिल',
+      'dischargeSummary': 'अस्पताल में भर्ती',
+      'other': 'दूसरे काग़ज़',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get linkPagesNobody => 'अब कोई नहीं देख सकता';
+
+  @override
+  String get linkPagesNobodyNote => 'जो देखा या सहेजा जा चुका है, वह उनके पास रहेगा।';
+
+  @override
+  String get linkPagesWhoSaw => 'आपके रिकॉर्ड किसने देखे';
+
+  @override
+  String get linkPagesLastTimeOnly => 'यहाँ सिर्फ़ आख़िरी बार का समय है';
+
+  @override
+  String get linkPagesIfYouAgree => 'केवल आपकी सहमति से';
+
+  @override
+  String linkPagesCheckInsUntil(String date) {
+    return 'WhatsApp पर हाल-चाल, $date तक';
+  }
+
+  @override
+  String get linkPagesSayFollowUp => 'WhatsApp पर याद दिलाना और हाल-चाल';
+
+  @override
+  String get linkPagesImprove => 'EMD को बेहतर बनाना';
+
+  @override
+  String get linkPagesAnonymised => 'आपके डेटा से, नाम हटाकर';
+
+  @override
+  String get linkPagesSayImprove => 'आपके डेटा से, नाम हटाकर, EMD को बेहतर बनाना';
+
+  @override
+  String linkPagesNowSees(String name, int n, int all) {
+    return '$name अब $all में से $n तरह के रिकॉर्ड देख सकता है';
+  }
+
+  @override
+  String linkPagesStop(String name) {
+    return '$name को रोकें?';
+  }
+
+  @override
+  String get linkPagesStopNote => 'आगे वे कुछ नहीं देख पाएँगे। जो देखा या सहेजा जा चुका है, वह उनके पास रहेगा।';
+
+  @override
+  String get linkPagesWithdrawAccess => 'पहुँच वापस लें';
+
+  @override
+  String get linkPagesKeepSharing => 'साझा रखें';
+
+  @override
+  String linkPagesStopped(String name) {
+    return '$name अब आपका रिकॉर्ड नहीं देख सकता';
+  }
+
+  @override
+  String get linkPagesChange => 'बदलें';
+
+  @override
+  String get linkPagesWithdraw => 'वापस लें';
+
+  @override
+  String get linkPagesOrderOnly => 'सिर्फ़ जाँच का ऑर्डर';
+
+  @override
+  String get linkPagesWhy => 'क्यों';
+
+  @override
+  String get linkPagesEnds => 'कब तक';
+
+  @override
+  String get linkPagesLastUsed => 'आख़िरी बार खोला';
+
+  @override
+  String get linkPagesTreatment => 'इस क्लिनिक में आपका इलाज';
+
+  @override
+  String linkPagesToRun(String tests) {
+    return 'डॉक्टर की लिखी जाँच करने के लिए: $tests';
+  }
+
+  @override
+  String get linkPagesWhatCanTheySee => 'वे क्या देख सकते हैं?';
+
+  @override
+  String get linkPagesNothingChosen => 'कुछ भी साझा न करना हो तो पीछे जाकर वापस लें।';
+
+  @override
   String get walkIn => 'बिना बुकिंग';
 
   @override

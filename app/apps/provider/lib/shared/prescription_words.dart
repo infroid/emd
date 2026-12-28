@@ -67,7 +67,7 @@ extension PrescriptionWords on BuildContext {
   ].join(', ');
 }
 
-/// The four times of the day as pictures, and one word after them: how long it goes on, or with or without food.
+/// The times of the day that count, as pictures, and after them the rest of the dose. The whole day, with its amounts, is in the sheet.
 class DoseLine extends StatelessWidget {
   const DoseLine(this.medicine, {super.key, this.after});
   final PrescribedMedicine medicine;
@@ -78,7 +78,17 @@ class DoseLine extends StatelessWidget {
     spacing: EmdSpace.gap,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      if (medicine.parts.isNotEmpty) EmdDoseDay.small(context.dayOf(medicine), label: context.timesOf(medicine)),
+      if (medicine.parts.isNotEmpty)
+        Semantics(
+          image: true,
+          label: context.timesOf(medicine),
+          excludeSemantics: true,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: EmdSpace.s,
+            children: [for (final p in DayPart.values.where(medicine.parts.contains)) EmdObject(p.obj, size: 28)],
+          ),
+        ),
       if (after != null) Words.small(after!),
     ],
   );

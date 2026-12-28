@@ -1649,6 +1649,642 @@ abstract class AppWords {
   /// **'Put {name} back'**
   String dayPutBack(String name);
 
+  /// No description provided for @linkPagesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get linkPagesMessage;
+
+  /// No description provided for @linkPagesSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get linkPagesSend;
+
+  /// No description provided for @linkPagesCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String linkPagesCall(String name);
+
+  /// No description provided for @linkPagesSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample chat'**
+  String get linkPagesSample;
+
+  /// No description provided for @linkPagesBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business account, sample'**
+  String get linkPagesBusiness;
+
+  /// No description provided for @linkPagesNothingSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here is sent'**
+  String get linkPagesNothingSent;
+
+  /// No description provided for @linkPagesNobodyCalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a sample. Nobody is called.'**
+  String get linkPagesNobodyCalled;
+
+  /// No description provided for @linkPagesNotPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a sample. Nothing is paid.'**
+  String get linkPagesNotPaid;
+
+  /// No description provided for @linkPagesAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers'**
+  String get linkPagesAnswers;
+
+  /// No description provided for @linkPagesFromDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, from the doctor'**
+  String linkPagesFromDoctor(String time);
+
+  /// No description provided for @linkPagesAutomatic.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, automatic'**
+  String linkPagesAutomatic(String time);
+
+  /// No description provided for @linkPagesDayAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Day of the visit} other{Day {n} after the visit}}'**
+  String linkPagesDayAfter(int n);
+
+  /// No description provided for @linkPagesChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get linkPagesChat;
+
+  /// No description provided for @linkPagesOnWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'On WhatsApp'**
+  String get linkPagesOnWhatsApp;
+
+  /// No description provided for @linkPagesNoChat.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is not here'**
+  String get linkPagesNoChat;
+
+  /// No description provided for @linkPagesNoChatNote.
+  ///
+  /// In en, this message translates to:
+  /// **'It may be older than the list of follow-ups.'**
+  String get linkPagesNoChatNote;
+
+  /// No description provided for @linkPagesMessagesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'They stopped messages. Please call.'**
+  String get linkPagesMessagesOff;
+
+  /// No description provided for @linkPagesYourVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit'**
+  String get linkPagesYourVisit;
+
+  /// No description provided for @linkPagesNoVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'This link shows no visit'**
+  String get linkPagesNoVisit;
+
+  /// No description provided for @linkPagesNoVisitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the clinic to send it again.'**
+  String get linkPagesNoVisitNote;
+
+  /// No description provided for @linkPagesDailyTablets.
+  ///
+  /// In en, this message translates to:
+  /// **'Tablets'**
+  String get linkPagesDailyTablets;
+
+  /// No description provided for @linkPagesMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get linkPagesMedicines;
+
+  /// No description provided for @linkPagesReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get linkPagesReminders;
+
+  /// No description provided for @linkPagesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get linkPagesOn;
+
+  /// No description provided for @linkPagesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get linkPagesOff;
+
+  /// No description provided for @linkPagesSomeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all}'**
+  String linkPagesSomeOn(int n, int all);
+
+  /// No description provided for @linkPagesAskAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is not written here. Ask the clinic.'**
+  String get linkPagesAskAmount;
+
+  /// No description provided for @linkPagesClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get linkPagesClose;
+
+  /// No description provided for @linkPagesRemindMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get linkPagesRemindMe;
+
+  /// No description provided for @linkPagesTapForTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a line to change its time'**
+  String get linkPagesTapForTime;
+
+  /// No description provided for @linkPagesRemindersGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders go on until you switch them off.'**
+  String get linkPagesRemindersGoOn;
+
+  /// No description provided for @linkPagesNoNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone does not allow notifications, so nothing is on.'**
+  String get linkPagesNoNotifications;
+
+  /// No description provided for @linkPagesOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone settings'**
+  String get linkPagesOpenSettings;
+
+  /// No description provided for @linkPagesNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next visit'**
+  String get linkPagesNext;
+
+  /// No description provided for @linkPagesBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get linkPagesBooked;
+
+  /// No description provided for @linkPagesShareDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the date'**
+  String get linkPagesShareDate;
+
+  /// No description provided for @linkPagesCallToChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Call to change it'**
+  String get linkPagesCallToChange;
+
+  /// No description provided for @linkPagesCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get linkPagesCheckIn;
+
+  /// No description provided for @linkPagesSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get linkPagesSent;
+
+  /// No description provided for @linkPagesLog.
+  ///
+  /// In en, this message translates to:
+  /// **'{measure, select, glucose{Log sugar} other{Log a reading}}'**
+  String linkPagesLog(String measure);
+
+  /// No description provided for @linkPagesTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests'**
+  String get linkPagesTests;
+
+  /// No description provided for @linkPagesInMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{In 1 month} other{In {n} months}}'**
+  String linkPagesInMonths(int n);
+
+  /// No description provided for @linkPagesTestsBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests, by {date}'**
+  String linkPagesTestsBy(String date);
+
+  /// No description provided for @linkPagesAnyLab.
+  ///
+  /// In en, this message translates to:
+  /// **'At a lab you choose'**
+  String get linkPagesAnyLab;
+
+  /// No description provided for @linkPagesMyRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Your record'**
+  String get linkPagesMyRecord;
+
+  /// No description provided for @linkPagesWhoSees.
+  ///
+  /// In en, this message translates to:
+  /// **'Who sees it'**
+  String get linkPagesWhoSees;
+
+  /// No description provided for @linkPagesDoctorGets.
+  ///
+  /// In en, this message translates to:
+  /// **'{doctor} gets your check-in.'**
+  String linkPagesDoctorGets(String doctor);
+
+  /// No description provided for @linkPagesAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Advice'**
+  String get linkPagesAdvice;
+
+  /// No description provided for @linkPagesTranslated.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated by a machine from: {original}'**
+  String linkPagesTranslated(String original);
+
+  /// No description provided for @linkPagesSignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by {doctor}'**
+  String linkPagesSignedBy(String doctor);
+
+  /// No description provided for @linkPagesPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get linkPagesPrescription;
+
+  /// No description provided for @linkPagesDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download prescription'**
+  String get linkPagesDownload;
+
+  /// No description provided for @linkPagesValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get linkPagesValue;
+
+  /// No description provided for @linkPagesValueIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Value in {unit}'**
+  String linkPagesValueIn(String unit);
+
+  /// No description provided for @linkPagesNumberNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get linkPagesNumberNeeded;
+
+  /// No description provided for @linkPagesNumberBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number from {low} to {high}'**
+  String linkPagesNumberBetween(String low, String high);
+
+  /// No description provided for @linkPagesOnlyHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this phone only'**
+  String get linkPagesOnlyHere;
+
+  /// No description provided for @linkPagesSavedHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone'**
+  String get linkPagesSavedHere;
+
+  /// No description provided for @linkPagesDayCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n} check-in'**
+  String linkPagesDayCheckIn(int n);
+
+  /// No description provided for @linkPagesStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {at} of {of}'**
+  String linkPagesStep(int at, int of);
+
+  /// No description provided for @linkPagesHowAreYou.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you feeling?'**
+  String get linkPagesHowAreYou;
+
+  /// No description provided for @linkPagesDaysOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 day on {medicine}} other{{n} days on {medicine}}}'**
+  String linkPagesDaysOn(int n, String medicine);
+
+  /// No description provided for @linkPagesSinceVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Since the visit on {date}'**
+  String linkPagesSinceVisit(String date);
+
+  /// No description provided for @linkPagesAnyOfThese.
+  ///
+  /// In en, this message translates to:
+  /// **'Any of these?'**
+  String get linkPagesAnyOfThese;
+
+  /// No description provided for @linkPagesAllThatFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick all that fit'**
+  String get linkPagesAllThatFit;
+
+  /// No description provided for @linkPagesNoneOfThese.
+  ///
+  /// In en, this message translates to:
+  /// **'None of these'**
+  String get linkPagesNoneOfThese;
+
+  /// No description provided for @linkPagesAnythingElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else for {doctor}?'**
+  String linkPagesAnythingElse(String doctor);
+
+  /// No description provided for @linkPagesCanBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave it empty'**
+  String get linkPagesCanBeEmpty;
+
+  /// No description provided for @linkPagesYourWords.
+  ///
+  /// In en, this message translates to:
+  /// **'In your own words'**
+  String get linkPagesYourWords;
+
+  /// No description provided for @linkPagesUnwell.
+  ///
+  /// In en, this message translates to:
+  /// **'Faint or very unwell?'**
+  String get linkPagesUnwell;
+
+  /// No description provided for @linkPagesUnwellNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 112 or go to the nearest hospital now.'**
+  String get linkPagesUnwellNow;
+
+  /// No description provided for @linkPagesUnwellNoWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 112 or go to the nearest hospital. Don’t wait for a reply.'**
+  String get linkPagesUnwellNoWait;
+
+  /// No description provided for @linkPagesNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get linkPagesNextStep;
+
+  /// No description provided for @linkPagesSendTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {doctor}'**
+  String linkPagesSendTo(String doctor);
+
+  /// No description provided for @linkPagesSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {doctor}'**
+  String linkPagesSentTo(String doctor);
+
+  /// No description provided for @linkPagesNotRead.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor may not have read it yet.'**
+  String get linkPagesNotRead;
+
+  /// No description provided for @linkPagesWhoCanSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see your record'**
+  String get linkPagesWhoCanSee;
+
+  /// No description provided for @linkPagesUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String linkPagesUntil(String date);
+
+  /// No description provided for @linkPagesNeverOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Not opened yet'**
+  String get linkPagesNeverOpened;
+
+  /// No description provided for @linkPagesKind.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, opConsultation{Visits} prescription{Prescriptions} diagnosticReport{Lab reports} wellness{Home readings} immunization{Vaccines} invoice{Bills} dischargeSummary{Hospital stays} other{Other papers}}'**
+  String linkPagesKind(String kind);
+
+  /// No description provided for @linkPagesNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No one can see it now'**
+  String get linkPagesNobody;
+
+  /// No description provided for @linkPagesNobodyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'What was already seen or saved stays with them.'**
+  String get linkPagesNobodyNote;
+
+  /// No description provided for @linkPagesWhoSaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Who saw your records'**
+  String get linkPagesWhoSaw;
+
+  /// No description provided for @linkPagesLastTimeOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the last time is kept here'**
+  String get linkPagesLastTimeOnly;
+
+  /// No description provided for @linkPagesIfYouAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you agree'**
+  String get linkPagesIfYouAgree;
+
+  /// No description provided for @linkPagesCheckInsUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-ins on WhatsApp, until {date}'**
+  String linkPagesCheckInsUntil(String date);
+
+  /// No description provided for @linkPagesSayFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and check-ins on WhatsApp'**
+  String get linkPagesSayFollowUp;
+
+  /// No description provided for @linkPagesImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Improve EMD'**
+  String get linkPagesImprove;
+
+  /// No description provided for @linkPagesAnonymised.
+  ///
+  /// In en, this message translates to:
+  /// **'With your anonymised data'**
+  String get linkPagesAnonymised;
+
+  /// No description provided for @linkPagesSayImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Improve EMD with your anonymised data'**
+  String get linkPagesSayImprove;
+
+  /// No description provided for @linkPagesNowSees.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can see {n} of {all} kinds'**
+  String linkPagesNowSees(String name, int n, int all);
+
+  /// No description provided for @linkPagesStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {name}?'**
+  String linkPagesStop(String name);
+
+  /// No description provided for @linkPagesStopNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This stops future access. What they saw or saved stays with them.'**
+  String get linkPagesStopNote;
+
+  /// No description provided for @linkPagesWithdrawAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw access'**
+  String get linkPagesWithdrawAccess;
+
+  /// No description provided for @linkPagesKeepSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep sharing'**
+  String get linkPagesKeepSharing;
+
+  /// No description provided for @linkPagesStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can no longer see your record'**
+  String linkPagesStopped(String name);
+
+  /// No description provided for @linkPagesChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get linkPagesChange;
+
+  /// No description provided for @linkPagesWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get linkPagesWithdraw;
+
+  /// No description provided for @linkPagesOrderOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The test order only'**
+  String get linkPagesOrderOnly;
+
+  /// No description provided for @linkPagesWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why'**
+  String get linkPagesWhy;
+
+  /// No description provided for @linkPagesEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get linkPagesEnds;
+
+  /// No description provided for @linkPagesLastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used'**
+  String get linkPagesLastUsed;
+
+  /// No description provided for @linkPagesTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'Your treatment at this clinic'**
+  String get linkPagesTreatment;
+
+  /// No description provided for @linkPagesToRun.
+  ///
+  /// In en, this message translates to:
+  /// **'To run the tests your doctor ordered: {tests}'**
+  String linkPagesToRun(String tests);
+
+  /// No description provided for @linkPagesWhatCanTheySee.
+  ///
+  /// In en, this message translates to:
+  /// **'What can they see?'**
+  String get linkPagesWhatCanTheySee;
+
+  /// No description provided for @linkPagesNothingChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'To share nothing, go back and withdraw.'**
+  String get linkPagesNothingChosen;
+
   /// No description provided for @walkIn.
   ///
   /// In en, this message translates to:

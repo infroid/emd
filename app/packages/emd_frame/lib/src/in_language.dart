@@ -57,7 +57,7 @@ class ReadInEither extends StatefulWidget {
   const ReadInEither(this.builder, {super.key, this.start, this.onChanged});
   final Widget Function(BuildContext context, Widget key) builder;
 
-  /// `en` or `hi`, when the person chose one on the page before. [onChanged] says what they choose here.
+  /// `en` or `hi`, when the person chose one on another page. A new one changes this page too. [onChanged] says what they choose here.
   final String? start;
   final ValueChanged<String>? onChanged;
 
@@ -67,6 +67,12 @@ class ReadInEither extends StatefulWidget {
 
 class _ReadInEitherState extends State<ReadInEither> {
   late String? _language = widget.start;
+
+  @override
+  void didUpdateWidget(ReadInEither old) {
+    super.didUpdateWidget(old);
+    if (widget.start != old.start) _language = widget.start;
+  }
 
   void _show(String language) {
     setState(() => _language = language);

@@ -981,6 +981,402 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get linkPagesMessage => 'Message';
+
+  @override
+  String get linkPagesSend => 'Send';
+
+  @override
+  String linkPagesCall(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get linkPagesSample => 'Sample chat';
+
+  @override
+  String get linkPagesBusiness => 'Business account, sample';
+
+  @override
+  String get linkPagesNothingSent => 'Nothing here is sent';
+
+  @override
+  String get linkPagesNobodyCalled => 'Only a sample. Nobody is called.';
+
+  @override
+  String get linkPagesNotPaid => 'Only a sample. Nothing is paid.';
+
+  @override
+  String get linkPagesAnswers => 'Answers';
+
+  @override
+  String linkPagesFromDoctor(String time) {
+    return '$time, from the doctor';
+  }
+
+  @override
+  String linkPagesAutomatic(String time) {
+    return '$time, automatic';
+  }
+
+  @override
+  String linkPagesDayAfter(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Day $n after the visit',
+      zero: 'Day of the visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get linkPagesChat => 'Chat';
+
+  @override
+  String get linkPagesOnWhatsApp => 'On WhatsApp';
+
+  @override
+  String get linkPagesNoChat => 'This chat is not here';
+
+  @override
+  String get linkPagesNoChatNote => 'It may be older than the list of follow-ups.';
+
+  @override
+  String get linkPagesMessagesOff => 'They stopped messages. Please call.';
+
+  @override
+  String get linkPagesYourVisit => 'Your visit';
+
+  @override
+  String get linkPagesNoVisit => 'This link shows no visit';
+
+  @override
+  String get linkPagesNoVisitNote => 'Ask the clinic to send it again.';
+
+  @override
+  String get linkPagesDailyTablets => 'Tablets';
+
+  @override
+  String get linkPagesMedicines => 'Medicines';
+
+  @override
+  String get linkPagesReminders => 'Reminders';
+
+  @override
+  String get linkPagesOn => 'On';
+
+  @override
+  String get linkPagesOff => 'Off';
+
+  @override
+  String linkPagesSomeOn(int n, int all) {
+    return '$n of $all';
+  }
+
+  @override
+  String get linkPagesAskAmount => 'The amount is not written here. Ask the clinic.';
+
+  @override
+  String get linkPagesClose => 'Close';
+
+  @override
+  String get linkPagesRemindMe => 'Remind me';
+
+  @override
+  String get linkPagesTapForTime => 'Tap a line to change its time';
+
+  @override
+  String get linkPagesRemindersGoOn => 'Reminders go on until you switch them off.';
+
+  @override
+  String get linkPagesNoNotifications => 'Your phone does not allow notifications, so nothing is on.';
+
+  @override
+  String get linkPagesOpenSettings => 'Open phone settings';
+
+  @override
+  String get linkPagesNext => 'Next visit';
+
+  @override
+  String get linkPagesBooked => 'Booked';
+
+  @override
+  String get linkPagesShareDate => 'Share the date';
+
+  @override
+  String get linkPagesCallToChange => 'Call to change it';
+
+  @override
+  String get linkPagesCheckIn => 'Check-in';
+
+  @override
+  String get linkPagesSent => 'Sent';
+
+  @override
+  String linkPagesLog(String measure) {
+    String _temp0 = intl.Intl.selectLogic(measure, {'glucose': 'Log sugar', 'other': 'Log a reading'});
+    return '$_temp0';
+  }
+
+  @override
+  String get linkPagesTests => 'Tests';
+
+  @override
+  String linkPagesInMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'In $n months', one: 'In 1 month');
+    return '$_temp0';
+  }
+
+  @override
+  String linkPagesTestsBy(String date) {
+    return 'Tests, by $date';
+  }
+
+  @override
+  String get linkPagesAnyLab => 'At a lab you choose';
+
+  @override
+  String get linkPagesMyRecord => 'Your record';
+
+  @override
+  String get linkPagesWhoSees => 'Who sees it';
+
+  @override
+  String linkPagesDoctorGets(String doctor) {
+    return '$doctor gets your check-in.';
+  }
+
+  @override
+  String get linkPagesAdvice => 'Advice';
+
+  @override
+  String linkPagesTranslated(String original) {
+    return 'Translated by a machine from: $original';
+  }
+
+  @override
+  String linkPagesSignedBy(String doctor) {
+    return 'Signed by $doctor';
+  }
+
+  @override
+  String get linkPagesPrescription => 'Prescription';
+
+  @override
+  String get linkPagesDownload => 'Download prescription';
+
+  @override
+  String get linkPagesValue => 'Value';
+
+  @override
+  String linkPagesValueIn(String unit) {
+    return 'Value in $unit';
+  }
+
+  @override
+  String get linkPagesNumberNeeded => 'Enter a number';
+
+  @override
+  String linkPagesNumberBetween(String low, String high) {
+    return 'Enter a number from $low to $high';
+  }
+
+  @override
+  String get linkPagesOnlyHere => 'Kept on this phone only';
+
+  @override
+  String get linkPagesSavedHere => 'Saved on this phone';
+
+  @override
+  String linkPagesDayCheckIn(int n) {
+    return 'Day $n check-in';
+  }
+
+  @override
+  String linkPagesStep(int at, int of) {
+    return 'Step $at of $of';
+  }
+
+  @override
+  String get linkPagesHowAreYou => 'How are you feeling?';
+
+  @override
+  String linkPagesDaysOn(int n, String medicine) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days on $medicine',
+      one: '1 day on $medicine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String linkPagesSinceVisit(String date) {
+    return 'Since the visit on $date';
+  }
+
+  @override
+  String get linkPagesAnyOfThese => 'Any of these?';
+
+  @override
+  String get linkPagesAllThatFit => 'Pick all that fit';
+
+  @override
+  String get linkPagesNoneOfThese => 'None of these';
+
+  @override
+  String linkPagesAnythingElse(String doctor) {
+    return 'Anything else for $doctor?';
+  }
+
+  @override
+  String get linkPagesCanBeEmpty => 'You can leave it empty';
+
+  @override
+  String get linkPagesYourWords => 'In your own words';
+
+  @override
+  String get linkPagesUnwell => 'Faint or very unwell?';
+
+  @override
+  String get linkPagesUnwellNow => 'Call 112 or go to the nearest hospital now.';
+
+  @override
+  String get linkPagesUnwellNoWait => 'Call 112 or go to the nearest hospital. Don’t wait for a reply.';
+
+  @override
+  String get linkPagesNextStep => 'Next';
+
+  @override
+  String linkPagesSendTo(String doctor) {
+    return 'Send to $doctor';
+  }
+
+  @override
+  String linkPagesSentTo(String doctor) {
+    return 'Sent to $doctor';
+  }
+
+  @override
+  String get linkPagesNotRead => 'The doctor may not have read it yet.';
+
+  @override
+  String get linkPagesWhoCanSee => 'Who can see your record';
+
+  @override
+  String linkPagesUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get linkPagesNeverOpened => 'Not opened yet';
+
+  @override
+  String linkPagesKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'opConsultation': 'Visits',
+      'prescription': 'Prescriptions',
+      'diagnosticReport': 'Lab reports',
+      'wellness': 'Home readings',
+      'immunization': 'Vaccines',
+      'invoice': 'Bills',
+      'dischargeSummary': 'Hospital stays',
+      'other': 'Other papers',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get linkPagesNobody => 'No one can see it now';
+
+  @override
+  String get linkPagesNobodyNote => 'What was already seen or saved stays with them.';
+
+  @override
+  String get linkPagesWhoSaw => 'Who saw your records';
+
+  @override
+  String get linkPagesLastTimeOnly => 'Only the last time is kept here';
+
+  @override
+  String get linkPagesIfYouAgree => 'Only if you agree';
+
+  @override
+  String linkPagesCheckInsUntil(String date) {
+    return 'Check-ins on WhatsApp, until $date';
+  }
+
+  @override
+  String get linkPagesSayFollowUp => 'Reminders and check-ins on WhatsApp';
+
+  @override
+  String get linkPagesImprove => 'Improve EMD';
+
+  @override
+  String get linkPagesAnonymised => 'With your anonymised data';
+
+  @override
+  String get linkPagesSayImprove => 'Improve EMD with your anonymised data';
+
+  @override
+  String linkPagesNowSees(String name, int n, int all) {
+    return '$name can see $n of $all kinds';
+  }
+
+  @override
+  String linkPagesStop(String name) {
+    return 'Stop $name?';
+  }
+
+  @override
+  String get linkPagesStopNote => 'This stops future access. What they saw or saved stays with them.';
+
+  @override
+  String get linkPagesWithdrawAccess => 'Withdraw access';
+
+  @override
+  String get linkPagesKeepSharing => 'Keep sharing';
+
+  @override
+  String linkPagesStopped(String name) {
+    return '$name can no longer see your record';
+  }
+
+  @override
+  String get linkPagesChange => 'Change';
+
+  @override
+  String get linkPagesWithdraw => 'Withdraw';
+
+  @override
+  String get linkPagesOrderOnly => 'The test order only';
+
+  @override
+  String get linkPagesWhy => 'Why';
+
+  @override
+  String get linkPagesEnds => 'Ends';
+
+  @override
+  String get linkPagesLastUsed => 'Last used';
+
+  @override
+  String get linkPagesTreatment => 'Your treatment at this clinic';
+
+  @override
+  String linkPagesToRun(String tests) {
+    return 'To run the tests your doctor ordered: $tests';
+  }
+
+  @override
+  String get linkPagesWhatCanTheySee => 'What can they see?';
+
+  @override
+  String get linkPagesNothingChosen => 'To share nothing, go back and withdraw.';
+
+  @override
   String get walkIn => 'Walk-in';
 
   @override

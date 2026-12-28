@@ -33,15 +33,17 @@ class MedicineLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final m = line.medicine, rest = context.restOf(m);
+    final m = line.medicine;
     final open = whatStops(visit).where((p) => p.draftMedicineId == line.id).map((p) => p.code);
     return EmdRow(
       m.fullName,
       obj: m.obj,
       danger: open.contains(DraftProblemCode.allergyHit),
       under: [
-        DoseLine(m, after: context.lengthOf(m)),
-        if (rest.isNotEmpty) Words.small(rest),
+        DoseLine(
+          m,
+          after: [context.restOf(m), ?context.lengthOf(m)?.toLowerCase()].where((s) => s.isNotEmpty).join(', '),
+        ),
         ...context.marksOf(line, complete: !open.contains(DraftProblemCode.lineIncomplete)),
       ],
       onPressed: () => openMedicine(context, visit, line),
