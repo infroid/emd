@@ -627,12 +627,12 @@ class AppWordsHi extends AppWords {
 
   @override
   String recordsShareDay(String kinds, String day) {
-    return '$day का हर $kinds';
+    return '$day के रिकॉर्ड: हर $kinds';
   }
 
   @override
   String recordsShareDays(String kinds, String from, String to) {
-    return '$from से $to तक का हर $kinds';
+    return '$from से $to तक के रिकॉर्ड: हर $kinds';
   }
 
   @override
