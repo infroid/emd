@@ -1,3 +1,4 @@
+import 'package:emd_ui/src/layout/balanced.dart';
 import 'package:emd_ui/src/layout/whole_words.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,5 +28,21 @@ void main() {
 
   testWidgets('words that fit keep their size and break between words', (tester) async {
     expect(await height(tester, 'Knee surgery', 80), 20);
+  });
+
+  testWidgets('lines of the same length never cost a word its last letters', (tester) async {
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: SizedBox(
+            width: 160,
+            child: Balanced(child: Text('Share with MyFoodCraving?', style: TextStyle(fontSize: 10, height: 1))),
+          ),
+        ),
+      ),
+    );
+    final size = tester.getSize(find.byType(Text));
+    expect((size.width >= 140, size.height), (true, 20));
   });
 }

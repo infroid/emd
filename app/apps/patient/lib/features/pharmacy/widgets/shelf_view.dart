@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -7,14 +8,14 @@ import '../../../shared/medicine_words.dart';
 import '../pharmacy_controller.dart';
 import 'order_words.dart';
 
-/// The dial is the medicine that runs out first, the small ones come after it, and under them the order on its way.
+/// The dial is the medicine that runs out first, the small ones come after it.
 class ShelfView extends StatelessWidget {
   const ShelfView(this.shelf, {super.key});
   final Shelf shelf;
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, all = shelf.medicines, live = shelf.live;
+    final w = context.words, all = shelf.medicines;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -31,31 +32,17 @@ class ShelfView extends StatelessWidget {
           EmdSection(w.pharmacyNext, action: w.pharmacyAll, say: w.pharmacySayAll, onAction: () => context.open('rx')),
           EmdRings([for (final m in all.skip(1).take(3)) _ring(context, m)]),
         ],
-        if (live != null) ...[
-          const Gap.slab(),
-          EmdSlab(
-            children: [
-              EmdRow(
-                context.orderState(live),
-                obj: live.obj,
-                sub: context.orderWhen(live),
-                onPressed: () => context.open('orderTrack', {'id': live.id}),
-              ),
-            ],
-          ),
-        ],
-        const Gap.slab(),
       ],
     );
   }
 
   Widget _dial(BuildContext context, OnShelf m) => EmdDial.share(
     m.share ?? 0,
-    size: 220,
+    size: 200,
     tone: m.tone,
     label: context.words.pharmacyRunsOutFirst(m.medicine.name, context.leftOf(m)),
     children: [
-      EmdObject(m.medicine.obj, size: 64),
+      EmdObject(m.medicine.obj, size: 52),
       DiscTitle(m.medicine.name),
       DiscSmall(
         context.leftOf(m),
@@ -80,4 +67,22 @@ class ShelfView extends StatelessWidget {
       onPressed: () => context.open('refillCart', {'add': m.medicine.id}),
     );
   }
+}
+
+/// The order that is on its way.
+class LiveOrder extends StatelessWidget {
+  const LiveOrder(this.order, {super.key});
+  final Order order;
+
+  @override
+  Widget build(BuildContext context) => EmdSlab(
+    children: [
+      EmdRow(
+        context.orderState(order),
+        obj: order.obj,
+        sub: context.orderWhen(order),
+        onPressed: () => context.open('orderTrack', {'id': order.id}),
+      ),
+    ],
+  );
 }

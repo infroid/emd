@@ -27,7 +27,41 @@ void main() {
     expect(today().takenCount, 3);
     expect(today().next, isNull);
     expect(h.read(stockProvider)['med2']!.left, 11);
-    expect(h.read(doseLog).lastToday('med2'), h.clock.now());
+    expect(h.read(doseLog).lately('med2')!.at, h.clock.now());
+  });
+
+  test('a dose logged by mistake is taken back once, and the count is what it was', () {
+    final log = h.read(doseLog)..log(med('med2'), h.clock.now(), planned: today().next);
+    final dose = log.newest!;
+    log
+      ..takeBack(dose)
+      ..takeBack(dose);
+    expect(today().next!.medicine.id, 'med2');
+    expect(h.read(stockProvider)['med2']!.left, 12);
+    h.read(stockProvider.notifier).setLeft('med2', 0);
+    log
+      ..log(med('med2'), h.clock.now())
+      ..takeBack(log.newest!);
+    expect(h.read(stockProvider)['med2']!.left, 0, reason: 'nothing was taken from an empty box');
+  });
+
+  test('a dose of last night is still told just after midnight, one of this morning not the day after', () {
+    final day = h.clock.now().indiaDay;
+    h.read(doseLog).log(med('med4'), h.clock.now());
+    h.clock.at = day.add(1).at(5);
+    expect(h.read(doseLog).lately('med4'), isNull);
+    h.read(doseLog).log(med('med4'), day.at(23 * 60 + 50));
+    expect(h.read(doseLog).lately('med4'), isNotNull);
+  });
+
+  test('after a change of times the doses of today follow, and one that is gone counts as extra', () {
+    final day = h.clock.now().indiaDay, before = today().takenCount;
+    h.read(takenDosesProvider.notifier).follow('med1', {2: 1}, day);
+    expect(today().takenCount, before - 1, reason: 'the morning dose is gone, tonight is not taken yet');
+    expect(
+      h.read(takenDosesProvider).where((d) => d.medicineId == 'med1' && d.at.indiaDay == day).single.planned,
+      isNull,
+    );
   });
 
   test('a count never falls below nothing, and running low is told at the level the person chose', () {

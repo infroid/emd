@@ -11,14 +11,18 @@ import '../../shared/medicine_words.dart';
 
 /// How a count, a dose and a schedule are written on these pages.
 extension MedicineTexts on BuildContext {
-  /// "9 ml", "18 tablets".
+  /// "9 mL", "18 tablets".
   String counted(Medicine m, num n) => amount(MedicineQuantity(amount: n, unit: countUnitOf(m)));
 
-  /// "18" next to the picture can only be tablets. Of what flows or is weighed the unit is said: "9 ml".
+  /// "18" next to the picture can only be tablets, capsules or patches. Anything else is named: "9 mL", "1 dose".
   String countShort(Medicine m, num n) => switch (countUnitOf(m)) {
-    MedicineUnit.ml || MedicineUnit.g || MedicineUnit.drop => counted(m, n),
-    _ => say.number(n, decimals: 2),
+    MedicineUnit.tablet || MedicineUnit.capsule || MedicineUnit.patch => say.number(n, decimals: 2),
+    _ => counted(m, n),
   };
+
+  /// "Tablets" over a list of counts. A short unit stays as it is written: "mL".
+  String unitTitle(MedicineUnit unit) =>
+      words.medicineUnit(unit.name, 2).replaceFirstMapped(RegExp('^[a-z](?=[a-z])'), (m) => m[0]!.toUpperCase());
 
   String leftShort(Medicine m, num left) =>
       left <= 0 ? words.medicinesNoneLeft : words.medicinesLeft(countShort(m, left));

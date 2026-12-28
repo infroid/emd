@@ -1872,7 +1872,7 @@
     }
   },
   "medicinesPharmacy": "Pharmacy",
-  "medicinesWeek": "{share}% this week",
+  "medicinesWeek": "7 days, {share}% taken",
   "@medicinesWeek": {
     "placeholders": {
       "share": {
@@ -1964,7 +1964,7 @@
       }
     }
   },
-  "medicinesADay": "{unit, select, tablet{Tablets a day} capsule{Capsules a day} lozenge{Lozenges a day} suppository{Suppositories a day} patch{Patches a day} drop{Drops a day} puff{Puffs a day} spray{Sprays a day} ml{ml a day} g{g a day} unit{Units a day} other{Doses a day}}",
+  "medicinesADay": "{unit, select, tablet{Tablets a day} capsule{Capsules a day} lozenge{Lozenges a day} suppository{Suppositories a day} patch{Patches a day} drop{Drops a day} puff{Puffs a day} spray{Sprays a day} ml{mL a day} g{g a day} unit{Units a day} other{Doses a day}}",
   "@medicinesADay": {
     "placeholders": {
       "unit": {
@@ -2111,10 +2111,13 @@
       }
     }
   },
-  "medicinesMovedNow": "{medicine} is back in your list",
+  "medicinesMovedNow": "{silent, select, true{{medicine} is back. Its reminders are off} other{{medicine} is back in your list}}",
   "@medicinesMovedNow": {
     "placeholders": {
       "medicine": {
+        "type": "String"
+      },
+      "silent": {
         "type": "String"
       }
     }
@@ -2128,9 +2131,8 @@
     }
   },
   "medicinesDeleteSub": "Only stopping? Mark it as finished instead.",
-  "medicinesCountToo": "Count goes too",
-  "medicinesDosesToo": "Doses go too",
-  "medicinesRemindersToo": "Reminders go too",
+  "medicinesCountToo": "Count and doses are deleted",
+  "medicinesRemindersToo": "Reminders stop",
   "medicinesDeleted": "{medicine} deleted",
   "@medicinesDeleted": {
     "placeholders": {
@@ -2254,106 +2256,6 @@
       }
     }
   },
-  "medicinesSwitchFor": "Switch for {person}",
-  "@medicinesSwitchFor": {
-    "placeholders": {
-      "person": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesSwitch": "Switch the medicine",
-  "medicinesSayFromTo": "From {from} to {to}",
-  "@medicinesSayFromTo": {
-    "placeholders": {
-      "from": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesNeedsPrescriber": "This needs your prescriber",
-  "medicinesDiffers": "Different or not known: {what}. Your prescriber has to approve this change.",
-  "@medicinesDiffers": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesNoRecord": "We have no approval record that these two are equivalent. It can’t be switched here.",
-  "medicinesMaker": "Made by",
-  "medicinesPackPrice": "Full pack",
-  "medicinesPriceNow": "{price}, now {was}",
-  "@medicinesPriceNow": {
-    "placeholders": {
-      "price": {
-        "type": "String"
-      },
-      "was": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesSame": "Same {what}",
-  "@medicinesSame": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesCompare": "Compare",
-  "medicinesFact": "{what, select, strength{Strength} form{Form} route{How} device{Device} pack{Pack} other{{what}}}",
-  "@medicinesFact": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesThen": "{now}, then {next}",
-  "@medicinesThen": {
-    "placeholders": {
-      "now": {
-        "type": "String"
-      },
-      "next": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesNoDevice": "None",
-  "medicinesMatch": "{match, select, same{Same} differs{Different} other{Not recorded}}",
-  "@medicinesMatch": {
-    "placeholders": {
-      "match": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesNoApproval": "No approval record found.",
-  "medicinesApproval": "{authority}, {number}, from {day}. {source}",
-  "@medicinesApproval": {
-    "placeholders": {
-      "authority": {
-        "type": "String"
-      },
-      "number": {
-        "type": "String"
-      },
-      "day": {
-        "type": "String"
-      },
-      "source": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesSwitchTo": "Switch to this",
-  "medicinesSwitchBack": "Go back to what is prescribed",
   "medicinesSwitchedBack": "Your next refill is what is prescribed",
   "medicinesDetails": "Details",
   "medicinesIngredient": "Ingredient",
@@ -2544,12 +2446,14 @@
   "medicinesNotesEg": "Such as with a full glass of water",
   "medicinesHave": "You have",
   "medicinesAlertAt": "Alert at",
-  "medicinesMealPlan": "Meal plan",
   "medicinesYou": "You",
-  "medicinesSayWay": "Your health details would go to {who}. Nothing is shared yet",
+  "medicinesSayWay": "Your health details would go to {who}. {partner}. Nothing is shared yet",
   "@medicinesSayWay": {
     "placeholders": {
       "who": {
+        "type": "String"
+      },
+      "partner": {
         "type": "String"
       }
     }
@@ -2562,7 +2466,7 @@
       }
     }
   },
-  "medicinesPartner": "{linked, select, true{Our free partner app, already linked.} other{Our free partner app.}}",
+  "medicinesPartner": "{linked, select, true{Free partner app, linked} other{Free partner app}}",
   "@medicinesPartner": {
     "placeholders": {
       "linked": {
@@ -2586,7 +2490,6 @@
       }
     }
   },
-  "medicinesSeeNames": "See the names",
   "medicinesOnlyNames": "{who} would see these names.",
   "@medicinesOnlyNames": {
     "placeholders": {
@@ -2617,7 +2520,7 @@
   "medicinesAgree": "Share these, for meal plans that match",
   "medicinesEveryTime": "We ask every time",
   "medicinesShareOpen": "Share and open",
-  "medicinesTickFirst": "Tick the box first",
+  "medicinesTickFirst": "Tick this box first",
   "medicinesSharing": "Sharing…",
   "medicinesNotNow": "Not now",
   "medicinesShared": "Shared with {who} until {time}",
@@ -2699,12 +2602,12 @@
     }
   },
   "pharmacyChoose": "Choose refills",
-  "pharmacyUpload": "Upload",
-  "pharmacySayUpload": "Upload a prescription",
-  "pharmacySearch": "Search",
-  "pharmacySaySearch": "Search all medicines",
+  "pharmacyUpload": "Prescription",
+  "pharmacySayUpload": "Prescription, upload it",
+  "pharmacySearch": "Medicines",
+  "pharmacySaySearch": "Medicines, search all",
   "pharmacyNear": "Near you",
-  "pharmacySayNear": "Pharmacies near you",
+  "pharmacySayNear": "Near you, pharmacies",
   "pharmacyChecked": "Checked by a pharmacist",
   "pharmacyCheckedWhy": "Your prescriptions go with the order. A registered pharmacist checks them before dispatch. Sold by licensed pharmacies.",
   "pharmacyFromHome": "Distance from your home",
@@ -2848,7 +2751,7 @@
   "pharmacyCollect": "I collect it",
   "pharmacyFastest": "Fastest",
   "pharmacyNearest": "Nearest",
-  "pharmacyLowest": "Lowest price",
+  "pharmacyLowest": "lowest",
   "pharmacySoldOut": "Not all in stock",
   "pharmacyAway": "away",
   "pharmacyReadyIn": "ready in about",
@@ -4481,7 +4384,7 @@
       }
     }
   },
-  "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
+  "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{mL} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
   "@medicineUnit": {
     "placeholders": {
       "unit": {
@@ -4492,7 +4395,7 @@
       }
     }
   },
-  "medicineForm": "{form, select, tablet{Tablet} capsule{Capsule} syrup{Syrup} suspension{Suspension} lozenge{Lozenge} sublingual{Tablet under the tongue} nasalSpray{Nasal spray} eyeDrops{Eye drops} earDrops{Ear drops} suppository{Suppository} cream{Cream} ointment{Ointment} gel{Gel} patch{Patch} inhaler{Inhaler} nebulizer{Nebuliser} injection{Injection} ivDrip{Drip} other{{form}}}",
+  "medicineForm": "{form, select, tablet{Tablet} capsule{Capsule} syrup{Syrup} suspension{Suspension} lozenge{Lozenge} sublingual{Under the tongue} nasalSpray{Nasal spray} eyeDrops{Eye drops} earDrops{Ear drops} suppository{Suppository} cream{Cream} ointment{Ointment} gel{Gel} patch{Patch} inhaler{Inhaler} nebulizer{Nebuliser} injection{Injection} ivDrip{Drip} other{{form}}}",
   "@medicineForm": {
     "placeholders": {
       "form": {
@@ -4551,9 +4454,12 @@
   "doseTook": "I took it",
   "doseTakenAt": "Taken at",
   "doseAhead": "That time is still to come",
-  "doseAlready": "You took this at {time} today.",
+  "doseAlready": "{day, select, today{You took this at {time} today.} other{You took this at {time} yesterday.}}",
   "@doseAlready": {
     "placeholders": {
+      "day": {
+        "type": "String"
+      },
       "time": {
         "type": "String"
       }
@@ -5135,5 +5041,36 @@
   "medicalIdFirst": "Call first",
   "medicalIdHidden": "Hidden",
   "medicalIdNone": "None recorded",
-  "medicalIdNotLoaded": "Not loaded"
+  "medicalIdNotLoaded": "Not loaded",
+  "medicinesAt": "At {amount}",
+  "@medicinesAt": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesUndo": "Undo",
+  "medicinesAllReminders": "All reminders",
+  "pharmacyMore": "Order more medicines",
+  "doseOften": "How often",
+  "doseNever": "I did not take it",
+  "doseRemoved": "That dose is removed",
+  "switchKind": "{kind, select, biosimilar{Biosimilar} other{Generic}}",
+  "@switchKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "switchUnknown": "Not known: {what}. Your prescriber has to approve this change.",
+  "@switchUnknown": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "switchBack": "Go back to what is prescribed"
 }

@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import 'pharmacy_controller.dart';
+import '../../shared/order_state.dart';
 import 'widgets/leave_order.dart';
 import 'widgets/order_view.dart';
 import 'widgets/order_words.dart';

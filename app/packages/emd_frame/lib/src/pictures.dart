@@ -20,8 +20,7 @@ String initialsOf(String name) {
 Obj medicineObj(MedicineForm form) => switch (form) {
   MedicineForm.tablet => Obj.tablet,
   MedicineForm.capsule => Obj.capsule,
-  MedicineForm.syrup => Obj.syrup,
-  MedicineForm.suspension => Obj.pillbottle,
+  MedicineForm.syrup || MedicineForm.suspension => Obj.syrup,
   MedicineForm.lozenge => Obj.lozenge,
   MedicineForm.sublingual => Obj.tongue,
   MedicineForm.nasalSpray => Obj.nose,

@@ -1,6 +1,6 @@
 {
-  "medicineUnit": "{unit, select, tablet{{n, plural, =1{गोली} other{गोलियाँ}}} capsule{कैप्सूल} lozenge{चूसने की गोली} suppository{सपोसिटरी} patch{पैच} drop{{n, plural, =1{बूँद} other{बूँदें}}} puff{पफ} spray{स्प्रे} ml{ml} g{g} unit{यूनिट} dose{खुराक} other{{unit}}}",
-  "medicineForm": "{form, select, tablet{गोली} capsule{कैप्सूल} syrup{सिरप} suspension{सस्पेंशन} lozenge{चूसने की गोली} sublingual{जीभ के नीचे की गोली} nasalSpray{नाक का स्प्रे} eyeDrops{आँखों की दवा} earDrops{कान की दवा} suppository{सपोसिटरी} cream{क्रीम} ointment{मरहम} gel{जेल} patch{पैच} inhaler{इनहेलर} nebulizer{नेबुलाइज़र} injection{इंजेक्शन} ivDrip{ड्रिप} other{{form}}}",
+  "medicineUnit": "{unit, select, tablet{{n, plural, =1{गोली} other{गोलियाँ}}} capsule{कैप्सूल} lozenge{चूसने की गोली} suppository{सपोसिटरी} patch{पैच} drop{{n, plural, =1{बूँद} other{बूँदें}}} puff{पफ} spray{स्प्रे} ml{mL} g{g} unit{यूनिट} dose{खुराक} other{{unit}}}",
+  "medicineForm": "{form, select, tablet{गोली} capsule{कैप्सूल} syrup{सिरप} suspension{सस्पेंशन} lozenge{चूसने की गोली} sublingual{जीभ के नीचे} nasalSpray{नाक का स्प्रे} eyeDrops{आँखों की दवा} earDrops{कान की दवा} suppository{सपोसिटरी} cream{क्रीम} ointment{मरहम} gel{जेल} patch{पैच} inhaler{इनहेलर} nebulizer{नेबुलाइज़र} injection{इंजेक्शन} ivDrip{ड्रिप} other{{form}}}",
   "medicineRoute": "{route, select, oral{मुँह से} sublingual{जीभ के नीचे} nasal{नाक में} ophthalmic{आँख में} ophthalmicboth{दोनों आँखें} ophthalmicleft{बाईं आँख} ophthalmicright{दाईं आँख} otic{कान में} oticboth{दोनों कान} oticleft{बायाँ कान} oticright{दायाँ कान} rectal{मलाशय में} vaginal{योनि में} topical{त्वचा पर} transdermal{त्वचा पर} inhaled{साँस से} subcutaneous{त्वचा के नीचे} intramuscular{मांसपेशी में} intravenous{नस में} other{{route}}}",
   "medicineDevice": "{device, select, dropperBottle{ड्रॉपर बोतल} meteredDoseInhaler{इनहेलर} meteredDoseInhalerWithSpacer{इनहेलर और स्पेसर} dryPowderInhaler{पाउडर इनहेलर} prefilledPen{पेन} vialAndSyringe{शीशी और सिरिंज} other{{device}}}",
   "medicineFood": "{food, select, anyTime{कभी भी} beforeFood{खाने से पहले} withFood{खाने के साथ} afterFood{खाने के बाद} other{{food}}}",
@@ -14,7 +14,7 @@
   "doseTook": "मैंने ले ली",
   "doseTakenAt": "कब ली",
   "doseAhead": "यह समय अभी नहीं आया",
-  "doseAlready": "आपने आज {time} पर यह ली थी।",
+  "doseAlready": "{day, select, today{आपने आज {time} पर यह ली थी।} other{आपने कल {time} पर यह ली थी।}}",
   "doseStop": "यह खुराक अभी दर्ज नहीं हो सकती",
   "doseStopWhy": "जो कमी है, अपने डॉक्टर से भरवाएँ। हम खुराक का अंदाज़ा नहीं लगाते।",
   "doseTaken": "ले ली",
@@ -153,5 +153,11 @@
   "medicalIdFirst": "पहले कॉल करें",
   "medicalIdHidden": "छिपा है",
   "medicalIdNone": "कुछ दर्ज नहीं",
-  "medicalIdNotLoaded": "नहीं खुला"
+  "medicalIdNotLoaded": "नहीं खुला",
+  "doseOften": "कितनी बार",
+  "doseNever": "मैंने नहीं ली थी",
+  "doseRemoved": "वह खुराक हटा दी गई",
+  "switchKind": "{kind, select, biosimilar{बायोसिमिलर} other{जेनेरिक}}",
+  "switchUnknown": "पता नहीं: {what}। यह बदलाव डॉक्टर ही मंज़ूर कर सकते हैं।",
+  "switchBack": "लिखी हुई दवा पर लौटें"
 }

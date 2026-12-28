@@ -8,7 +8,7 @@ import '../../../app/words.dart';
 import '../pharmacy_controller.dart';
 import 'order_words.dart';
 
-/// One medicine to order, with a tick. It says out loud what the picture and the dial of the page before showed: how much is left.
+/// One medicine to order, with a tick: how much is left at home, and what comes.
 class RefillRow extends ConsumerWidget {
   const RefillRow(this.line, {super.key, required this.cart, required this.onPressed});
   final RefillLine line;
@@ -21,14 +21,14 @@ class RefillRow extends ConsumerWidget {
     final mine = (ref.watch(medicinesProvider).value ?? const []).where((m) => m.id == id).firstOrNull;
     final coming = cart.coming.contains(id), pack = context.packOf(product), name = mine?.name;
     final sub = product.generic && name != null ? w.pharmacyGenericFor(name, pack) : pack;
-    final left = mine == null
-        ? null
-        : context.leftOf(OnShelf(mine, ref.watch(stockProvider)[id] ?? unknownStock, onWay: coming));
+    final shelf = mine == null ? null : OnShelf(mine, ref.watch(stockProvider)[id] ?? unknownStock, onWay: coming);
+    final left = shelf == null ? null : context.leftOf(shelf);
     return EmdRow(
       product.name,
       obj: product.obj,
-      sub: coming ? w.pharmacyAlreadyComing : sub,
-      subTone: coming ? Tone.warn : Tone.muted,
+      fact: coming ? w.pharmacyAlreadyComing : left,
+      sub: sub,
+      subTone: coming || (shelf?.stock.low ?? false) ? Tone.warn : Tone.muted,
       value: price,
       many: true,
       picked: cart.picked.contains(id),
@@ -54,12 +54,13 @@ class AddSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, cart = ref.watch(cartProvider(add)).value, keeper = ref.read(cartProvider(add).notifier);
     return EmdSheet(
-      title: w.pharmacyNotDue,
+      title: w.pharmacyMore,
+      sub: w.pharmacyNotDue,
       foot: [EmdButton(w.pharmacyDone, onPressed: () => context.closeSheet<void>())],
       children: [
         if (cart != null)
           EmdSlab(
-            label: w.pharmacyNotDue,
+            label: w.pharmacyMore,
             children: [
               for (final line in cart.rest)
                 RefillRow(line, cart: cart, onPressed: () => keeper.toggle(line.medicineId!)),

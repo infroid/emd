@@ -7,7 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app/words.dart';
 import 'medicine_words.dart';
 
-/// The one sheet in front of every switch to a cheaper product. Nothing changes before the person confirms it. True when it did.
+/// The one sheet in front of every switch to a cheaper product, and back to what is prescribed. Nothing changes before the person confirms
+/// it. True when it did.
 Future<bool> askSwitch(BuildContext context, GenericOffer offer) async =>
     await context.sheet<bool>((_) => SwitchSheet(offer)) ?? false;
 
@@ -30,6 +31,7 @@ class SwitchFacts {
   ];
 
   List<String> get differ => _fields(GenericMatch.differs);
+  List<String> get unknown => _fields(GenericMatch.unknown);
   List<String> get same => _fields(GenericMatch.same);
 
   /// The server decides in the end. This keeps the button off when it is sure to refuse.
@@ -49,9 +51,10 @@ class _SwitchSheetState extends ConsumerState<SwitchSheet> {
   var _busy = false;
 
   Future<void> _switch() async {
+    if (_busy) return;
     setState(() => _busy = true);
     try {
-      await ref.read(medicinesRepository).chooseGeneric(widget.offer.id, use: true);
+      await ref.read(medicinesRepository).chooseGeneric(widget.offer.id, use: !widget.offer.inUse);
       if (mounted) context.closeSheet(true);
     } on Failure catch (e) {
       if (!mounted) return;
@@ -68,20 +71,23 @@ class _SwitchSheetState extends ConsumerState<SwitchSheet> {
   Widget build(BuildContext context) {
     final w = context.words, offer = widget.offer;
     final now = (ref.watch(medicinesProvider).value ?? const []).where((m) => m.id == offer.medicineId).firstOrNull;
-    final person = ref.watch(personProvider).value?.name.split(' ').first, form = now?.form ?? offer.form;
-    final obj = form == null ? Obj.pillbottle : medicineObj(form);
+    final person = ref.watch(personProvider).value?.name.split(' ').first, used = offer.inUse;
+    Obj looks(MedicineForm? form) => form == null ? Obj.pillbottle : medicineObj(form);
     final from = now?.name ?? '', price = context.say.money(offer.pricePaise);
     return EmdSheet(
       title: person == null ? w.switchTitle : w.switchFor(person),
       foot: [
-        EmdButton(w.switchDo, onPressed: _facts.allowed && !_busy ? _switch : null),
+        if (used)
+          EmdButton.secondary(w.switchBack, onPressed: _busy ? null : _switch)
+        else
+          EmdButton(w.switchDo, onPressed: _facts.allowed && !_busy ? _switch : null),
         EmdButton.quiet(w.cancel, onPressed: () => context.closeSheet(false)),
       ],
       children: [
         EmdWay(
-          from: WayEnd(from, pic: obj),
-          to: WayEnd(offer.name, pic: obj),
-          at: _facts.allowed ? .5 : 0,
+          from: WayEnd(from, pic: looks(now?.form ?? offer.form)),
+          to: WayEnd(offer.name, pic: looks(offer.form ?? now?.form), sub: w.switchKind(offer.kind.name)),
+          at: used ? 1 : (_facts.allowed ? .5 : 0),
           label: w.switchFromTo(from, offer.name),
         ),
         const Gap(),
@@ -108,9 +114,13 @@ class _Stop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, differ = facts.differ;
+    final w = context.words, differ = facts.differ, open = facts.unknown;
     return EmdNote(
-      differ.isEmpty ? w.switchNoRecord : w.switchDiffers(differ.length, differ.map(w.switchField).join(', ')),
+      differ.isNotEmpty
+          ? w.switchDiffers(differ.length, differ.map(w.switchField).join(', '))
+          : facts.offer.approval == null || open.isEmpty
+          ? w.switchNoRecord
+          : w.switchUnknown(open.map(w.switchField).join(', ')),
       title: w.switchNeeds,
       tone: Tone.warn,
     );

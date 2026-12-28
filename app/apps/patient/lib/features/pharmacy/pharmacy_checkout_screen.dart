@@ -77,6 +77,7 @@ class _PharmacyCheckoutScreenState extends ConsumerState<PharmacyCheckoutScreen>
       all.keys.toList(),
       say: (id) => context.placeOf(all[id]!),
       sub: (id) => all[id]!.text,
+      obj: (id) => all[id]!.obj,
       chosen: basket.address?.id,
     );
     if (id != null && mounted) setState(() => _address = id);
@@ -88,6 +89,7 @@ class _PharmacyCheckoutScreenState extends ConsumerState<PharmacyCheckoutScreen>
       context.words.pharmacyWhen,
       all.keys.toList(),
       say: (id) => context.slotOf(all[id]!),
+      obj: (id) => all[id]!.obj,
       chosen: basket.slot?.id,
     );
     if (id != null && mounted) setState(() => _slot = id);

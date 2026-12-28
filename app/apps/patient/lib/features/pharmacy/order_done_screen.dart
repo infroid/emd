@@ -5,8 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/order_state.dart';
 import 'order_track_screen.dart';
-import 'pharmacy_controller.dart';
 import 'widgets/leave_order.dart';
 import 'widgets/order_way.dart';
 import 'widgets/order_words.dart';

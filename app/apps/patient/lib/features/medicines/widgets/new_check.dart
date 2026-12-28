@@ -44,7 +44,7 @@ class NewCheck extends StatelessWidget {
         const Gap(),
         EmdSigns(_signs(context)),
         if (!checked) ...[const Gap(), EmdNote(w.medicinesNotChecked, tone: Tone.warn)],
-        if (form.isNew) ...[const Gap.slab(), _Supply(form)],
+        if (form.isNew) _Supply(form),
         EmdSection(w.medicinesDetails, action: w.medicinesEdit, onAction: onEdit),
         EmdFactLines(_facts(context)),
       ],
@@ -84,44 +84,30 @@ class _Supply extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, d = form.draft, unit = w.medicineUnit(unitOfForm(d.form!).name, 2);
-    // on a small phone the stepper goes under the words
-    Widget line(String title, Obj obj, num value, num max, void Function(MedicineDraft d, num n) change) => Wrap(
-      alignment: WrapAlignment.spaceBetween,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: EmdSpace.gap,
-      runSpacing: EmdSpace.s,
+    final w = context.words, d = form.draft;
+    EmdRow line(String title, num value, num max, void Function(MedicineDraft d, num n) change) => EmdRow(
+      title,
+      end: EmdStepper(
+        value: value,
+        max: max,
+        less: '$title, ${w.medicinesLess}',
+        more: '$title, ${w.medicinesMoreOf}',
+        onChanged: (n) => form.set((d) => change(d, n)),
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: EmdSpace.gap,
+        EmdSection(context.unitTitle(unitOfForm(d.form!))),
+        EmdSlab(
           children: [
-            EmdObject(obj),
-            Flexible(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [Words(title, strong: true), Words.small(unit)],
-              ),
-            ),
+            line(w.medicinesHave, d.left, 999, (d, n) {
+              d.left = n;
+              if (d.alertAt > n) d.alertAt = n;
+            }),
+            line(w.medicinesAlertAt, d.alertAt, d.left, (d, n) => d.alertAt = n),
           ],
         ),
-        EmdStepper(
-          value: value,
-          max: max,
-          less: '$title, ${w.medicinesLess}',
-          more: '$title, ${w.medicinesMoreOf}',
-          onChanged: (n) => form.set((d) => change(d, n)),
-        ),
-      ],
-    );
-    return EmdSlab.pad(
-      children: [
-        line(w.medicinesHave, medicineObj(d.form!), d.left, 999, (d, n) {
-          d.left = n;
-          if (d.alertAt > n) d.alertAt = n;
-        }),
-        const Gap(),
-        line(w.medicinesAlertAt, Obj.bell, d.alertAt, d.left, (d, n) => d.alertAt = n),
       ],
     );
   }

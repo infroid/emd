@@ -2,11 +2,7 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-extension OrderState on Order {
-  bool get arrived => status == OrderStatus.delivered || status == OrderStatus.collected;
-  bool get live => !arrived && status != OrderStatus.cancelled;
-  bool get pickup => handover == Handover.pickup;
-}
+import '../../shared/order_state.dart';
 
 /// A medicine in use, and how much of it is left at home.
 class OnShelf {
@@ -44,18 +40,12 @@ class Shelf {
   int get toOrder => medicines.where((m) => m.toOrder).length;
 }
 
-/// Medicines that somebody is bringing.
-Set<String> _coming(Iterable<Order> orders) => {
-  for (final o in orders.where((o) => o.live))
-    for (final line in o.lines) ?line.medicineId,
-};
-
 /// The count of what is left is only on the phone, the orders are only on the server. Both are needed: without the orders the page could
 /// ask for something that is already coming.
 final shelfProvider = FutureProvider.autoDispose<Shelf>((ref) async {
   final asked = ref.watch(ordersProvider.future), stocks = ref.watch(stockProvider);
   final medicines = await ref.watch(medicinesProvider.future);
-  final orders = (await asked).items, coming = _coming(orders);
+  final orders = (await asked).items, coming = comingIn(orders);
   final active = [
     for (final m in medicines)
       if (m.status == MedicineStatus.active) OnShelf(m, stocks[m.id] ?? unknownStock, onWay: coming.contains(m.id)),
@@ -100,7 +90,7 @@ class CartKeeper extends AsyncNotifier<Cart> {
       for (final l in await ref.watch(refillsProvider.future))
         if (l.medicineId != null) l,
     ];
-    final coming = _coming((await asked).items), added = add.split(',');
+    final coming = comingIn((await asked).items), added = add.split(',');
     if (before != null) return Cart(lines: lines, coming: coming, listed: before.listed, picked: before.picked);
     bool due(String id) => added.contains(id) || (!coming.contains(id) && (stocks[id] ?? unknownStock).low);
     final all = {for (final l in lines) l.medicineId!}, picked = all.where(due).toSet();

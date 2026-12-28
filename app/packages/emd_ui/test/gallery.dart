@@ -155,6 +155,7 @@ class _Rows extends StatelessWidget {
         label: 'Payment',
         children: [
           EmdRow('UPI', sub: 'asha@okbank', icon: EmdIcons.upi, picked: true, onPressed: _nothing),
+          EmdRow('Cash', value: '₹120', valueSub: 'lowest', icon: EmdIcons.cash, picked: false, onPressed: _nothing),
           EmdRow('Card', icon: EmdIcons.creditCard, picked: false, onPressed: _nothing),
         ],
       ),

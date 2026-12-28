@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
@@ -10,12 +12,13 @@ class Balanced extends SingleChildRenderObjectWidget {
 }
 
 class _RenderBalanced extends RenderProxyBox {
-  /// The narrowest width that needs no more lines than the full one.
+  /// The narrowest width that needs no more lines than the full one, and breaks no word.
   double _width(double full) {
     if (!full.isFinite || child == null) return full;
     final tall = _height(full);
     if (child!.getMaxIntrinsicWidth(double.infinity) <= full) return full;
-    var lo = full * .4, hi = full;
+    var lo = math.max(full * .4, child!.getMinIntrinsicWidth(double.infinity).ceilToDouble()), hi = full;
+    if (lo >= full) return full;
     for (var i = 0; i < 7; i++) {
       final m = (lo + hi) / 2;
       _height(m) > tall ? lo = m : hi = m;

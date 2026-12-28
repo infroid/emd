@@ -6,12 +6,13 @@ import 'frame_words.dart';
 
 /// Small questions in a sheet. Null: the person closed it without an answer.
 extension Ask on BuildContext {
-  /// One of a list. [say] writes an option, [sub] a second line under it.
+  /// One of a list. [say] writes an option, [sub] a second line under it, [obj] is its picture.
   Future<T?> askOne<T extends Object>(
     String title,
     List<T> options, {
     required String Function(T option) say,
     String? Function(T option)? sub,
+    Obj Function(T option)? obj,
     T? chosen,
   }) => sheet<T>(
     (context) => EmdSheet(
@@ -22,7 +23,13 @@ extension Ask on BuildContext {
           choice: true,
           children: [
             for (final o in options)
-              EmdRow(say(o), sub: sub?.call(o), picked: o == chosen, onPressed: () => context.closeSheet(o)),
+              EmdRow(
+                say(o),
+                sub: sub?.call(o),
+                obj: obj?.call(o),
+                picked: o == chosen,
+                onPressed: () => context.closeSheet(o),
+              ),
           ],
         ),
       ],

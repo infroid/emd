@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/medicine_words.dart';
+import '../../../shared/order_state.dart';
 import '../pharmacy_controller.dart';
 
 /// How a product, a pharmacy and an order are written.
@@ -95,6 +96,11 @@ extension ShelfPicture on OnShelf {
 
 extension PlacePicture on DeliveryAddress {
   Obj get obj => kind == DeliveryAddressKind.home ? Obj.home : Obj.pin;
+}
+
+/// The part of the day it comes in, or the scooter for one that starts at once.
+extension SlotPicture on DeliverySlot {
+  Obj get obj => from == null ? Obj.scooter : DayPart.of(from!.minuteOfDay).obj;
 }
 
 extension OrderPicture on Order {

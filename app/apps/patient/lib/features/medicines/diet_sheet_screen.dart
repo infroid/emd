@@ -10,16 +10,27 @@ import 'diet_controller.dart';
 import 'medicine_texts.dart';
 
 /// Shall the partner app see these details? A consent of its own each time: what goes, who gets it and until when. For a lawyer to confirm.
-class DietSheetScreen extends ConsumerWidget {
+class DietSheetScreen extends ConsumerStatefulWidget {
   const DietSheetScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DietSheetScreen> createState() => _DietSheetScreenState();
+}
+
+class _DietSheetScreenState extends ConsumerState<DietSheetScreen> {
+  final _box = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
     final preview = ref.watch(dietSharePreviewProvider), seen = preview.value;
     return ReadInEither(
       (context, language) => EmdPage(
-        head: EmdHead(context.words.medicinesMealPlan, leading: const BackKey(), trailing: [language]),
-        foot: seen == null || _isEmpty(seen) ? null : _Foot(seen),
+        head: EmdHead(
+          seen == null ? '' : context.words.medicinesShareWith(seen.recipient.name),
+          leading: const BackKey(),
+          trailing: [language],
+        ),
+        foot: seen == null || _isEmpty(seen) ? null : _Foot(seen, box: _box),
         children: [
           AsyncView(
             preview,
@@ -32,7 +43,7 @@ class DietSheetScreen extends ConsumerWidget {
                     action: context.words.medicinesAdd,
                     onAction: () => context.swap('rxNew'),
                   )
-                : _Consent(seen),
+                : _Consent(seen, box: _box),
           ),
         ],
       ),
@@ -43,29 +54,29 @@ class DietSheetScreen extends ConsumerWidget {
 }
 
 class _Consent extends ConsumerWidget {
-  const _Consent(this.seen);
+  const _Consent(this.seen, {required this.box});
   final DietSharePreview seen;
+
+  /// Where the tick is, to bring it into view.
+  final GlobalKey box;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, who = seen.recipient.name, consent = ref.watch(dietConsentProvider);
-    final me = ref.watch(personProvider).value?.name ?? '';
+    final me = ref.watch(personProvider).value?.name ?? '', partner = w.medicinesPartner('${seen.recipient.linked}');
     final forms = {for (final m in ref.watch(medicinesProvider).value ?? const <Medicine>[]) m.id: m.obj};
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EmdWay(
           from: WayEnd(w.medicinesYou, pic: pictureOf(me), initials: initialsOf(me)),
-          to: WayEnd(_breakable(who), pic: Obj.calorie),
+          to: WayEnd(_breakable(who), pic: Obj.calorie, sub: partner),
           ride: Obj.records,
           at: 0,
-          label: w.medicinesSayWay(who),
+          label: w.medicinesSayWay(who, partner),
         ),
         const Gap(),
-        Words.title(w.medicinesShareWith(who), center: true),
-        Words(w.medicinesPartner('${seen.recipient.linked}'), tone: Tone.muted, center: true),
-        const Gap.slab(),
-        EmdKeys.big(columns: 2, [
+        EmdKeys(columns: 2, [
           _key(context, w.medicinesConditions(seen.conditions.length), Obj.mannequin, [
             for (final c in seen.conditions) EmdRow(c, icon: EmdIcons.heartPulse),
           ]),
@@ -73,13 +84,15 @@ class _Consent extends ConsumerWidget {
             for (final m in seen.medicines) EmdRow(m.name, obj: forms[m.medicineId] ?? Obj.pillbottle),
           ]),
         ]),
-        const Gap.slab(),
+        const Gap(),
         EmdNote(w.medicinesUntil(who, context.lasting(seen.collectMinutes)), icon: EmdIcons.clock),
         if (seen.allergiesNotShared > 0) ...[const Gap.s(), EmdNote(w.medicinesAllergiesNot(who), tone: Tone.warn)],
         const Gap.s(),
         EmdCheck(
+          key: box,
           w.medicinesAgree,
-          note: w.medicinesEveryTime,
+          note: consent.missed ? w.medicinesTickFirst : w.medicinesEveryTime,
+          wrong: consent.missed,
           on: consent.agreed,
           onChanged: consent.busy ? null : ref.read(dietConsentProvider.notifier).agree,
         ),
@@ -94,7 +107,6 @@ class _Consent extends ConsumerWidget {
     return KeyItem(
       count,
       obj: obj,
-      sub: names.isEmpty ? null : context.words.medicinesSeeNames,
       say: names.isEmpty ? null : '$count: $all',
       onPressed: names.isEmpty
           ? null
@@ -115,10 +127,17 @@ class _Consent extends ConsumerWidget {
 }
 
 class _Foot extends ConsumerWidget {
-  const _Foot(this.seen);
+  const _Foot(this.seen, {required this.box});
   final DietSharePreview seen;
+  final GlobalKey box;
 
   Future<void> _share(BuildContext context, WidgetRef ref) async {
+    if (!ref.read(dietConsentProvider).agreed) {
+      ref.read(dietConsentProvider.notifier).miss();
+      final spot = box.currentContext;
+      if (spot == null) return;
+      return Scrollable.ensureVisible(spot, alignment: .5, duration: context.still ? Duration.zero : EmdMotion.move);
+    }
     final w = context.words, who = seen.recipient.name;
     void failed(String words, EmdIcon? icon) => context.toast(words, kind: ToastKind.failed, icon: icon);
     try {
@@ -149,13 +168,12 @@ class _Foot extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words;
-    final (:agreed, :busy) = ref.watch(dietConsentProvider);
+    final w = context.words, busy = ref.watch(dietConsentProvider).busy;
     return EmdFoot(
       children: [
         EmdButton(
-          busy ? w.medicinesSharing : (agreed ? w.medicinesShareOpen : w.medicinesTickFirst),
-          onPressed: agreed && !busy ? () => _share(context, ref) : null,
+          busy ? w.medicinesSharing : w.medicinesShareOpen,
+          onPressed: busy ? null : () => _share(context, ref),
         ),
         EmdButton.quiet(w.medicinesNotNow, onPressed: () => context.back<void>()),
       ],

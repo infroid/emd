@@ -22,10 +22,12 @@ extension MedicineWords on BuildContext {
   String formOf(MedicineForm form) => words.medicineForm(form.name);
   String deviceOf(MedicineDevice device) => words.medicineDevice(device.name);
 
-  /// Form and device in one line. The form is only said when neither the amount nor the device says it: a capsule is a capsule.
+  /// Form and device in one line. The form is only said when neither the amount, the device nor the way it is taken says it: a capsule is
+  /// a capsule.
   String? toolOf(Medicine m) {
     final form = formOf(m.form), device = m.device == null ? null : deviceOf(m.device!);
-    final said = '${m.amountPerDose == null ? '' : amount(m.amountPerDose!)} ${device ?? ''}'.toLowerCase();
+    final dose = m.amountPerDose == null ? null : amount(m.amountPerDose!);
+    final said = [?dose, ?device, ?routeOf(m)].join(' ').toLowerCase();
     final parts = [if (!said.contains(form.toLowerCase())) form, ?device];
     return parts.isEmpty ? null : parts.join(', ');
   }

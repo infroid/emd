@@ -88,6 +88,7 @@ class _StepsState extends ConsumerState<_Steps> {
   }
 
   Future<void> _save() async {
+    if (_busy) return;
     final w = context.words;
     setState(() => _busy = true);
     try {

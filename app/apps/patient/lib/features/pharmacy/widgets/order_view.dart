@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
-import '../pharmacy_controller.dart';
+import '../../../shared/order_state.dart';
 import 'invoice_button.dart';
 import 'items_sheet.dart';
 import 'order_way.dart';

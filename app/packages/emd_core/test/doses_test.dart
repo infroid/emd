@@ -67,6 +67,14 @@ void main() {
     expect(day(taken).takenCount, 1);
   });
 
+  test('just past midnight, late last night was yesterday, and any other time to come stays ahead', () {
+    final late = today.at(5), noon = at('12:00');
+    expect(takenAt(23 * 60 + 50, late), today.add(-1).at(23 * 60 + 50));
+    expect(takenAt(2, late), today.at(2));
+    expect(takenAt(8 * 60, late).isAfter(late), isTrue);
+    expect(takenAt(22 * 60, noon).isAfter(noon), isTrue);
+  });
+
   test('a dose takes its amount from the pack only when both are counted alike', () {
     expect(packUnitsPerDose(med('gel', [], amount: 2, unit: MedicineUnit.g, pack: MedicineUnit.g)), 2);
     expect(packUnitsPerDose(med('pen', [], amount: 20, unit: MedicineUnit.unit, pack: MedicineUnit.dose)), 1);
