@@ -119,6 +119,7 @@
   "doseTaken": "ले ली",
   "aboveTarget": "लक्ष्य से ज़्यादा",
   "belowTarget": "लक्ष्य से कम",
+  "noTarget": "कोई लक्ष्य तय नहीं",
   "daysOld": "{n, plural, =1{1 दिन पहले} other{{n} दिन पहले}}",
   "notMeasuredYet": "अभी नहीं",
   "visitHow": "{kind, select, video{वीडियो} voice{फ़ोन पर} inPerson{क्लिनिक में} chat{चैट} other{{kind}}}",

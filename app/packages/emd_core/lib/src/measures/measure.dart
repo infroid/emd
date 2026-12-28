@@ -78,6 +78,9 @@ class Measure {
 
   /// What it is, in one plain line.
   final Named? plain;
+
+  /// A mood or an eye check has no target.
+  bool get canHaveTarget => shape != Shape.choice && shape != Shape.event;
 }
 
 /// Where a value came from.

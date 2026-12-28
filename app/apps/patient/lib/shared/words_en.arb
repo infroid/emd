@@ -82,6 +82,7 @@
   "doseTaken": "Taken",
   "aboveTarget": "Above target",
   "belowTarget": "Below target",
+  "noTarget": "No target set",
   "daysOld": "{n, plural, =1{1 day ago} other{{n} days ago}}",
   "@daysOld": {
     "placeholders": {

@@ -4,7 +4,18 @@ import 'measure.dart';
 enum Against { inside, above, below, noBand }
 
 /// How much a measure wants to be looked at. The order counts: a topic is as good as its worst measure.
-enum Look { fine, never, old, off }
+enum Look {
+  /// It has a value and nobody set a target, so the app can not say how it is. Never show it as fine.
+  plain,
+  fine,
+
+  /// Asked for and not there yet.
+  never,
+  old,
+
+  /// Outside the target.
+  off,
+}
 
 /// One measure right now, worked out by fixed rules from its readings and its target.
 class MeasureNow {
@@ -52,6 +63,8 @@ class MeasureNow {
       ? Look.old
       : last == null && asked
       ? Look.never
+      : last != null && target == null
+      ? Look.plain
       : Look.fine;
 
   /// The last [count] values, oldest first.

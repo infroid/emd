@@ -803,6 +803,12 @@ abstract class AppWords {
   /// **'Below target'**
   String get belowTarget;
 
+  /// No description provided for @noTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'No target set'**
+  String get noTarget;
+
   /// No description provided for @daysOld.
   ///
   /// In en, this message translates to:

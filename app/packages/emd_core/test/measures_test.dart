@@ -47,6 +47,16 @@ void main() {
     expect(state('ecg', [], asked: true).look, Look.never);
   });
 
+  test('a value without a target is plain, never fine', () {
+    expect(state('hba1c', [(3, 6.1, null)]).look, Look.plain);
+    expect(
+      TopicNow(Topic.glucose, [
+        state('hba1c', [(3, 6.1, null)]),
+      ]).look,
+      Look.plain,
+    );
+  });
+
   test('a topic with an open alert never looks fine, not even when the value is old', () {
     const sugar = Target(low: 80, high: 110);
     final off = state('glucose', [(40, 180, null)], target: sugar), fine = state('hba1c', [(3, 6.1, null)]);

@@ -528,6 +528,9 @@ class AppWordsEn extends AppWords {
   String get belowTarget => 'Below target';
 
   @override
+  String get noTarget => 'No target set';
+
+  @override
   String daysOld(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days ago', one: '1 day ago');
     return '$_temp0';

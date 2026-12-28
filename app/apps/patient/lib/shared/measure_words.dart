@@ -18,11 +18,13 @@ extension MeasureWords on BuildContext {
     _ => say.number(r.value, decimals: m.decimals),
   };
 
-  /// What to say about it next to the value: against the target, or how old it is. Null when all is well.
+  /// What to say about it next to the value: against the target, how old it is, or that there is no target. Null when all is well.
   String? remarkOn(MeasureNow m) => switch (m.look) {
     Look.never => words.notMeasuredYet,
     Look.old => words.daysOld(m.age!.inDays < 1 ? 1 : m.age!.inDays),
     Look.off => m.against == Against.above ? words.aboveTarget : words.belowTarget,
+    Look.plain when !m.measure.canHaveTarget => null,
+    Look.plain => words.noTarget,
     Look.fine => null,
   };
 
@@ -42,12 +44,19 @@ extension MeasureWords on BuildContext {
       unit: plain || m.measure.unit.isEmpty ? null : m.measure.unit,
       obj: plain ? measureObj(m.measure) : null,
       fill: ringOf(m),
-      tone: m.off ? RingPart.watch : RingPart.done,
+      tone: toneOf(m),
       sub: remarkOn(m),
       say: sayMeasure(m),
       onPressed: onPressed,
     );
   }
+
+  /// The colour of its ring. Without a target it has none.
+  RingPart toneOf(MeasureNow m) => switch (m.look) {
+    Look.off => RingPart.watch,
+    Look.plain => RingPart.todo,
+    _ => RingPart.done,
+  };
 
   /// How full the ring is: a share of the goal, else the place on the scale with the target marked. Null without a value or a scale.
   RingFill? ringOf(MeasureNow m) {

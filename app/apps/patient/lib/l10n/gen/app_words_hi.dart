@@ -520,6 +520,9 @@ class AppWordsHi extends AppWords {
   String get belowTarget => 'लक्ष्य से कम';
 
   @override
+  String get noTarget => 'कोई लक्ष्य तय नहीं';
+
+  @override
   String daysOld(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दिन पहले', one: '1 दिन पहले');
     return '$_temp0';
