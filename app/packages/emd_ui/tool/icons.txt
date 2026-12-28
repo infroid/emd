@@ -1,6 +1,6 @@
 activity
 alarm
-app
+ambulance
 apple
 archive
 arrow-clockwise
@@ -13,7 +13,6 @@ arrow-right
 arrow-up
 arrow-up-right
 at
-back
 badge-cc
 bag
 bag-check
@@ -21,6 +20,7 @@ bank
 bell
 bell-slash
 bezier2
+body
 bookmark
 bookmark-fill
 box-arrow-in-right
@@ -42,6 +42,7 @@ camera-video
 camera-video-off
 capsule
 capsule-pill
+car-front
 card-image
 card-text
 cash
@@ -67,7 +68,6 @@ clock
 clock-history
 cloud-arrow-up
 cloud-slash
-code
 cpu
 credit-card
 credit-card-2-front
@@ -77,7 +77,6 @@ dash
 dash-circle
 database
 diagram-3
-disc
 dot
 download
 droplet
@@ -108,7 +107,6 @@ file-earmark-text
 file-earmark-x
 file-medical
 files
-filter
 fingerprint
 flag
 folder2
@@ -126,7 +124,6 @@ hexagon
 hospital
 hourglass-split
 house
-hr
 image
 inbox
 info
@@ -136,7 +133,6 @@ journal-text
 key
 lightning
 lightning-charge
-line
 link
 link-45deg
 lock
@@ -163,6 +159,7 @@ person-vcard
 person-walking
 person-x
 phone
+pill
 play
 plus
 plus-lg
@@ -172,7 +169,6 @@ qr-code-scan
 question-circle
 receipt
 reception-4
-record
 record-circle
 robot
 scissors
@@ -194,29 +190,32 @@ smartwatch
 sort-alpha-down
 sort-down
 speedometer2
-square
-stack
 star
 star-fill
 stars
+stethoscope
 stop
 sun
 sunrise
 sunset
+syringe
 tablet
 tag
 telephone
 telephone-x
 thermometer-half
 three-dots
+tooth
 translate
 trash
 trash3
 truck-front
 umbrella
 unlock
+upi
 upload
 virus
+volume-mute
 volume-up
 watch
 water
@@ -226,5 +225,3 @@ wind
 x
 x-circle
 x-lg
-car-front
-volume-mute

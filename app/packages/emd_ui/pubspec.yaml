@@ -32,6 +32,6 @@ flutter:
         - {asset: assets/fonts/NotoSansDevanagari-500.ttf, weight: 500}
         - {asset: assets/fonts/NotoSansDevanagari-600.ttf, weight: 600}
         - {asset: assets/fonts/NotoSansDevanagari-700.ttf, weight: 700}
-    - family: BootstrapIcons
+    - family: EmdIcons
       fonts:
-        - asset: assets/fonts/bootstrap-icons.ttf
+        - asset: assets/fonts/emd-icons.ttf

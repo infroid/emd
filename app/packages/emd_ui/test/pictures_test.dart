@@ -61,7 +61,7 @@ Future<void> loadEmdFonts() async {
   for (final (family, files) in [
     ('Jakarta', ['PlusJakartaSans-500', 'PlusJakartaSans-600', 'PlusJakartaSans-700', 'PlusJakartaSans-800']),
     ('Devanagari', ['NotoSansDevanagari-500', 'NotoSansDevanagari-600', 'NotoSansDevanagari-700']),
-    ('BootstrapIcons', ['bootstrap-icons']),
+    ('EmdIcons', ['emd-icons']),
   ]) {
     final loader = FontLoader('packages/emd_ui/$family');
     for (final f in files) {

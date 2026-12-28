@@ -135,7 +135,7 @@ class _TabFace extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              Ic(item.icon!, size: 20, color: ink),
+              Ic(item.icon!, size: 20, color: ink, chosen: open),
               if (item.news)
                 Positioned(
                   top: -5,

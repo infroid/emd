@@ -1,6 +1,7 @@
 /// Writes the names of the icons and the 3D objects as Dart, so a wrong name does not compile.
 ///
-/// A new icon: add its Bootstrap Icons name (icons.getbootstrap.com) to `packages/emd_ui/tool/icons.txt`.
+/// A new icon: how it is drawn is in `mockup/neu/DESIGN.md`. Copy the new font and `icons.json`, and add the name to
+/// `packages/emd_ui/tool/icons.txt`.
 /// A new object: put the picture in `packages/emd_ui/assets/obj/`. Then run `dart run tool/icons.dart`.
 library;
 
@@ -9,26 +10,12 @@ import 'dart:io';
 
 const _ui = 'packages/emd_ui';
 
-/// Drawn by hand in `line_icons.dart`: Bootstrap has no line version of these.
-const _drawn = {
-  'pill',
-  'capsule',
-  'capsule-pill',
-  'stethoscope',
-  'tooth',
-  'body',
-  'syringe',
-  'scooter',
-  'ambulance',
-  'upi',
-};
-
 void main(List<String> args) {
-  final codes = (jsonDecode(File('$_ui/tool/bootstrap-icons.json').readAsStringSync()) as Map).cast<String, int>();
+  final codes = (jsonDecode(File('$_ui/tool/icons.json').readAsStringSync()) as Map).cast<String, List<dynamic>>();
   final names = File('$_ui/tool/icons.txt').readAsLinesSync().map((l) => l.trim()).where((l) => l.isNotEmpty).toSet();
-  final unknown = names.where((n) => !codes.containsKey(n) && !_drawn.contains(n));
+  final unknown = names.where((n) => !codes.containsKey(n));
   if (unknown.isNotEmpty) {
-    stderr.writeln('Not in Bootstrap Icons: ${unknown.join(', ')}');
+    stderr.writeln('No drawing for: ${unknown.join(', ')}');
     exit(1);
   }
   final icons = StringBuffer('''
@@ -36,22 +23,18 @@ void main(List<String> args) {
 import 'package:flutter/widgets.dart';
 
 import 'emd_icon.dart';
-import 'line_icons.dart';
 
-/// One family of thin line icons, in ink. The names are those of Bootstrap Icons, in camelCase.
+/// One family of line icons, in ink, each over a soft fill of its own colour.
 abstract final class EmdIcons {
 ''');
-  for (final name in {...names, ..._drawn}.toList()..sort()) {
-    final dart = camel(name);
-    icons.writeln(
-      _drawn.contains(name)
-          ? '  static const $dart = LineIcons.${camel(name == 'capsule' || name == 'capsule-pill' ? 'pill' : name)};'
-          : '  static const $dart = EmdIcon.glyph(IconData(0x${codes[name]!.toRadixString(16)}, fontFamily: _font, fontPackage: _package));',
-    );
+  for (final name in names.toList()..sort()) {
+    final [line as int, fill as int] = codes[name]!;
+    final under = fill == 0 ? '' : ', ${_letter(fill)}';
+    icons.writeln('  static const ${camel(name)} = EmdIcon(${_letter(line)}$under);');
   }
   icons.write('''
 
-  static const _font = 'BootstrapIcons', _package = 'emd_ui';
+  static const _font = 'EmdIcons', _package = 'emd_ui';
 }
 ''');
 
@@ -97,6 +80,8 @@ enum Obj {
   }
   if (stale) exit(1);
 }
+
+String _letter(int code) => 'IconData(0x${code.toRadixString(16)}, fontFamily: _font, fontPackage: _package)';
 
 String camel(String name) {
   final parts = name.split(RegExp('[-_]'));
