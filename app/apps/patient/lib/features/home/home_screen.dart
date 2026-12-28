@@ -7,18 +7,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/measure_words.dart';
+import '../../shared/medical_id.dart';
 import '../../shared/visit_words.dart';
 import 'home_controller.dart';
 import 'widgets/dose_dial.dart';
+import 'widgets/first_day.dart';
 
-/// What should I do now? The dial is the day's doses and its disc is the button.
+/// What should I do now? The dial is the day's doses and its disc is the button. On the first day it is one thing: open the prescription of
+/// today, or add a medicine. After that one next step at a time.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, visit = ref.watch(nextVisitProvider), minute = ref.watch(nowProvider).minuteOfDay;
-    final unread = ref.watch(unreadProvider);
+    final w = context.words, minute = ref.watch(nowProvider).minuteOfDay, unread = ref.watch(unreadProvider);
+    final given = ref.watch(newPrescriptionProvider), isNew = ref.watch(isNewHereProvider);
     return EmdPage(
       head: EmdBigHead(
         ref.watch(personProvider).value?.name.split(' ').first ?? '',
@@ -30,22 +33,31 @@ class HomeScreen extends ConsumerWidget {
           onPressed: () => context.open('notifications'),
         ),
       ),
-      children: [
-        AsyncView(
-          ref.watch(doseDayProvider),
-          onRetry: () => ref.invalidate(medicinesProvider),
-          builder: (_, day) => DoseDial(day),
-        ),
-        if (visit != null) ...[
-          EmdSlab(children: [VisitRow(visit)]),
-          const Gap.group(),
-        ],
-        EmdRings([
-          for (final m in ref.watch(homeReadingsProvider))
-            context.measureRing(m, onPressed: () => context.open('measure', {'id': m.measure.id})),
-          RingItem(w.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
-        ]),
-      ],
+      children: given != null && isNew ? [FirstPrescription(given)] : _day(context, ref, given),
     );
+  }
+
+  List<Widget> _day(BuildContext context, WidgetRef ref, Visit? given) {
+    final day = ref.watch(doseDayProvider), visit = ref.watch(nextVisitProvider), step = ref.watch(nextStepProvider);
+    final readings = ref.watch(homeReadingsProvider), any = ref.watch(currentMedicinesProvider)?.isNotEmpty ?? false;
+    return [
+      AsyncView(
+        day,
+        onRetry: () => ref.invalidate(medicinesProvider),
+        builder: (_, day) => DoseDial(day, any: any),
+      ),
+      if (given != null || visit != null) ...[
+        EmdSlab(children: [if (given != null) PrescriptionRow(given), if (visit != null) VisitRow(visit)]),
+        const Gap.group(),
+      ],
+      if (step != null)
+        NextStepRow(step)
+      else if (any || readings.isNotEmpty)
+        EmdRings([
+          for (final m in readings)
+            context.measureRing(m, onPressed: () => context.open('measure', {'id': m.measure.id})),
+          RingItem(context.words.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
+        ]),
+    ];
   }
 }

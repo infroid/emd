@@ -9,12 +9,24 @@ final Map<String, Handler> recordListHandlers = {
   'getRecord': _record,
   'getRecordFile': _file,
   'getBodyPart': _bodyPart,
-  'trackBodyPart': (c) => _bodyPart(c)..['tracked'] = c.body['tracked'],
+  'listBodyParts': (c) => [for (final part in c.server.list('listBodyParts')) _seen(c, part)],
+  'trackBodyPart': (c) {
+    c.server.find(c.server.list('listBodyParts'), c.path['bodyPartId'])['tracked'] = c.body['tracked'];
+    return _bodyPart(c);
+  },
 };
 
 List<Json> allRecords(MockCall c) => c.server.list('listRecords');
 Json _record(MockCall c) => c.server.find(allRecords(c), c.path['recordId']);
-Json _bodyPart(MockCall c) => c.server.find(c.server.list('listBodyParts'), c.path['bodyPartId']);
+Json _bodyPart(MockCall c) => _seen(c, c.server.find(c.server.list('listBodyParts'), c.path['bodyPartId']));
+
+/// Without the score and the state as long as no clinician has approved how they are worked out.
+Json _seen(MockCall c, Json part) => c.server.switches.scores
+    ? part
+    : {
+        for (final MapEntry(:key, :value) in part.entries)
+          if (key != 'score' && key != 'state') key: value,
+      };
 
 /// The originals of the papers that were added here, by record.
 Map<String, Json> originals(MockCall c) => c.server.keep('recordOriginals', () => {});

@@ -58,6 +58,8 @@ class _OwRoleScreenState extends ConsumerState<OwRoleScreen> with Busy {
               row: (r) => EmdRow(w.ownerRight(r.name)),
             )
           else ...[
+            Center(child: EmdObject(_role.obj, size: 92)),
+            const Gap(),
             EmdPills<StaffRole>(
               label: w.ownerJob,
               slide: true,

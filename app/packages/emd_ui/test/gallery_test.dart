@@ -26,7 +26,7 @@ void main() {
         for (final side in Brightness.values) {
           await tester.pumpWidget(phone(build, side));
           await tester.pump(const Duration(seconds: 1));
-          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
           await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
         }
         await tester.pumpWidget(const SizedBox());
@@ -34,6 +34,30 @@ void main() {
       });
     }
   }
+
+  testWidgets('clear edges draw a line around what can be pressed, and around nothing else', (tester) async {
+    Future<int> lines(Widget part, {required bool clear}) async {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: EmdTheme(
+            brightness: Brightness.light,
+            clearEdges: clear,
+            child: Center(child: part),
+          ),
+        ),
+      );
+      return tester.allRenderObjects.whereType<RenderRelief>().toSet().where((r) => r.isLined).length;
+    }
+
+    void press() {}
+    final key = EmdKey(EmdIcons.bell, label: 'Notifications', onPressed: press);
+    expect(await lines(key, clear: false), 0);
+    expect(await lines(key, clear: true), 1);
+    expect(await lines(EmdButton('Take', onPressed: press), clear: true), 0, reason: 'its colour shows it');
+    expect(await lines(const EmdDial.plain(label: '18 left', children: [DiscNumber('18')]), clear: true), 0);
+    expect(await lines(const EmdMiniDial(number: '18'), clear: true), 0);
+  });
 }
 
 Widget phone(WidgetBuilder build, Brightness side) => WidgetsApp(

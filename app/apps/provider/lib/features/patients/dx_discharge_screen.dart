@@ -21,9 +21,9 @@ class DxDischargeScreen extends ConsumerStatefulWidget {
 
 class _DxDischargeScreenState extends ConsumerState<DxDischargeScreen> {
   static const _lines = [
-    ('operation', 'Right hip replacement, 8 Jun', 'Theatre note'),
-    ('stay', 'No fever since 10 Jun, walks with a frame', 'Ward chart'),
-    ('medicines', '4 medicines, 10 to 30 days', 'Orders'),
+    ('operation', Obj.surgeon, 'Right hip replacement, 8 Jun', 'Theatre note'),
+    ('stay', Obj.bed, 'No fever since 10 Jun', 'Ward chart'),
+    ('medicines', Obj.tablet, '4 medicines, 10 to 30 days', 'Orders'),
   ];
   String? _stitches;
   int? _weeks;
@@ -75,21 +75,23 @@ class _DxDischargeScreenState extends ConsumerState<DxDischargeScreen> {
           Pane(
             [
               if (_open > 0) ...[
-                EmdNote(w.patientsOpenWhat, title: w.patientsOpenLines(_open), tone: Tone.warn),
+                EmdStateLine(w.patientsOpenLines(_open), icon: EmdIcons.exclamationTriangle, tone: Tone.warn),
                 const Gap(),
               ],
               EmdSlab(
                 children: [
-                  for (final (key, text, source) in _lines)
-                    EmdRow(w.patientsLine(key), fact: text, sub: w.patientsSource(source)),
+                  for (final (key, obj, text, source) in _lines)
+                    EmdRow(w.patientsLine(key), obj: obj, fact: text, sub: source),
                   EmdRow(
                     w.patientsStitches,
+                    obj: Obj.calendar,
                     fact: _stitches ?? w.patientsNotWritten,
                     subTone: _stitches == null ? Tone.warn : Tone.muted,
                     onPressed: _fillStitches,
                   ),
                   EmdRow(
                     w.patientsFrame,
+                    obj: Obj.shoe,
                     fact: _weeks == null ? w.patientsTwoAnswers : w.patientsWeeks(_weeks!),
                     subTone: _weeks == null ? Tone.warn : Tone.muted,
                     onPressed: _chooseWeeks,

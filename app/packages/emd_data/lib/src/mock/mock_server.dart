@@ -47,9 +47,13 @@ class MockServer {
   dynamic sample(String operation, [String of = '']) => copy((_samples[operation] as Json)[of]);
   bool hasSample(String operation, String of) => (_samples[operation] as Json).containsKey(of);
 
-  /// The live data of an operation: its sample at first, then whatever handlers made of it. Change it in place.
-  T live<T>(String operation, [String of = '']) =>
-      _live.putIfAbsent('$operation.$of', () => sample(operation, of)) as T;
+  /// The live data of an operation: its sample at first, then whatever handlers made of it. Change it in place. A new account begins with
+  /// the empty sample, if there is one, and grows from there.
+  T live<T>(String operation, [String of = '']) {
+    final which = of.isEmpty && switches.empty && hasSample(operation, 'empty') ? 'empty' : of;
+    return _live.putIfAbsent('$operation.$which', () => sample(operation, which)) as T;
+  }
+
   List<Json> list(String operation) {
     final data = live<dynamic>(operation);
     return ((data is Map ? data['items'] : data) as List).cast<Json>();
@@ -96,11 +100,25 @@ class MockServer {
       switches.lostAnswers.contains(id) ? throw const MockLost() : (status, text);
 
   Object? _reply(MockCall call) {
-    if (switches.empty && hasSample(call.id, 'empty')) return sample(call.id, 'empty');
+    if (switches.empty) _comeFromClinic();
+    // empty until something is added
+    if (switches.empty && hasSample(call.id, 'empty') && !_live.containsKey('${call.id}.empty')) {
+      return sample(call.id, 'empty');
+    }
     final handler = handlers[call.id];
     final answer = handler == null ? live<Object?>(call.id) : handler(call);
     onAnswer?.call(call.id, answer);
     return answer;
+  }
+
+  /// The visit of this morning and what was prescribed at it, for a new account that begins with those.
+  void _comeFromClinic() {
+    if (!switches.fromClinic || _live.containsKey('#fromClinic')) return;
+    _live['#fromClinic'] = true;
+    final today = clock.now().toUtc().subtract(const Duration(hours: 3)).toIso8601String();
+    final visit = copy(find(((sample('listVisits') as Json)['items'] as List).cast<Json>(), '3')) as Json;
+    list('listVisits').add(visit..addAll({'startsAt': today, 'kind': 'in_person', 'reason': 'First visit'}));
+    list('listMedicines').add(find((sample('listMedicines') as List).cast<Json>(), 'med1')..['addedAt'] = today);
   }
 
   void _catchUp() {

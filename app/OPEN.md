@@ -14,7 +14,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 - Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
 - What to say after a very high or very low reading. Now it is the same for all: "Ask your doctor what to do".
-- Which lab results and scores count as "needs a look", the body scores, and which reading belongs to which body part.
+- The scores out of 100 for parts of the body. The server leaves `score` and `state` out until a clinician has approved how they are worked
+  out, so the app shows the values of the lab only (`MockSwitches.scores` shows them in a test).
+- Which lab results count as "needs a look", and which reading belongs to which body part.
 - What counts as better or slipped in a week: three values in each week, a change of 1.5 percent.
 - Medicines: the tables of forms, units and ways to take (`medicine_forms.dart`), the usual times 8 AM, 1 PM, 6 PM, 9 PM, whether the first day starts with the next dose, inhalers and injections counted by one for each dose.
 - Reminders go off when a medicine is marked as finished, and stay on after a course that was not.

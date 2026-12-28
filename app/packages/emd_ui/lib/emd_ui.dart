@@ -42,6 +42,7 @@ export 'src/parts/notes.dart';
 export 'src/parts/object.dart';
 export 'src/parts/path.dart';
 export 'src/parts/pickers.dart';
+export 'src/parts/places.dart';
 export 'src/parts/rail.dart';
 export 'src/parts/ring.dart' show RingPart;
 export 'src/parts/rings.dart';

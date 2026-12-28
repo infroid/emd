@@ -359,7 +359,7 @@
     }
   },
   "privacyTermsNoSos": "Not an emergency service",
-  "privacyTermsName": "{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} scores{Scores are not a diagnosis} fees{Fees show before you pay} other{18 or older}}",
+  "privacyTermsName": "{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} diagnosis{The app makes no diagnosis} fees{Fees show before you pay} other{18 or older}}",
   "@privacyTermsName": {
     "placeholders": {
       "term": {
@@ -367,7 +367,7 @@
       }
     }
   },
-  "privacyTermsSay": "{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} scores{They are wellness insights.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}",
+  "privacyTermsSay": "{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} diagnosis{Ask a doctor before you act on a value.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}",
   "@privacyTermsSay": {
     "placeholders": {
       "term": {

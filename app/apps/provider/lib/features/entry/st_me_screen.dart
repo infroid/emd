@@ -15,7 +15,7 @@ class StMeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, role = RoleScope.of(context), seat = seatOf(role);
-    final look = ref.watch(phoneSettingsProvider.select((s) => s.look));
+    final phone = ref.watch(phoneSettingsProvider), keep = ref.read(phoneSettingsProvider.notifier);
     return EmdPage(
       head: EmdBigHead(w.entryMe),
       children: [
@@ -46,8 +46,14 @@ class StMeScreen extends ConsumerWidget {
         EmdSeg(
           label: w.entryLook,
           options: [(LookChoice.system, w.entryAuto), (LookChoice.light, w.entryLight), (LookChoice.dark, w.entryDark)],
-          chosen: look,
-          onChanged: (l) => ref.read(phoneSettingsProvider.notifier).setLook(l),
+          chosen: phone.look,
+          onChanged: keep.setLook,
+        ),
+        const Gap(),
+        EmdRow(
+          w.entryEdges,
+          sub: w.entryEdgesWhy,
+          end: EmdSwitch(label: w.entryEdges, on: phone.clearEdges, onChanged: keep.setClearEdges),
         ),
         const Gap.slab(),
         EmdButton.quiet(w.entrySignOut, red: true, onPressed: () => _signOut(context, ref)),

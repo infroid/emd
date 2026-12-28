@@ -75,6 +75,9 @@ class DoctorLine {
     this.childrenOnly = false,
   });
   final String id, name, subject;
+
+  /// "Dr. Kulkarni", where three have to stand side by side.
+  String get short => 'Dr. ${name.split(' ').last}';
   final int room, lateBy, seen, missed;
 
   /// How many visits the day has room for, and how long one takes on average.

@@ -19,7 +19,7 @@ class DxStayScreen extends ConsumerWidget {
     final s = ref.watch(staysProvider).value?.where((s) => s.bed == id).firstOrNull;
     return CarePage(
       context.words.patientsBed(id),
-      sub: s == null ? null : '${s.name}, ${s.age}, ${context.words.sex(s.sex)}',
+      sub: s == null ? null : '${s.name}, ${s.age}',
       value: ref.watch(staysProvider),
       retry: () => ref.invalidate(staysProvider),
       panes: (context, all) => [

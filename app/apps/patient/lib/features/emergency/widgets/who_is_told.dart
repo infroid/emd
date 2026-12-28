@@ -8,8 +8,8 @@ import '../../../app/words.dart';
 import '../medical_draft.dart';
 import '../sos_run.dart';
 
-/// Who was told: the service, with a ring that goes as far as the request got, the crew that it named, and the contacts. It counts only
-/// what is known to have arrived.
+/// Who was told: the service, the crew that it named, and the contacts, with a ring for how many of them were reached. It counts only what
+/// is known to have arrived.
 class WhoIsTold extends ConsumerWidget {
   const WhoIsTold(this.now, {super.key});
   final SosNow now;
@@ -27,7 +27,6 @@ class WhoIsTold extends ConsumerWidget {
               crew.unit,
               sub: crew.vehicle,
               obj: Obj.ambulance,
-              fill: const RingShare(1),
               say: [context.words.emergencyCrew, crew.unit, ?crew.vehicle].join(', '),
             ),
           ?contacts,
@@ -43,11 +42,6 @@ class WhoIsTold extends ConsumerWidget {
     return RingItem(
       answer?.service ?? w.emergencyService,
       obj: Obj.headset,
-      fill: RingShare(switch (now.phase) {
-        SosPhase.waiting => .5,
-        SosPhase.answered => 1,
-        _ => .2,
-      }),
       tone: crew == null ? RingPart.watch : RingPart.done,
       sub: crew != null ? null : (answer == null ? w.emergencyNotConfirmed : w.emergencyNoCrew),
     );
@@ -63,7 +57,7 @@ class WhoIsTold extends ConsumerWidget {
     return RingItem(
       who,
       obj: Obj.people,
-      fill: RingShare(all == 0 ? 0 : reached / all),
+      fill: all == 0 ? null : RingShare(reached / all),
       tone: all > 0 && reached == all ? RingPart.done : RingPart.watch,
       sub: sub,
       say: sub == null ? null : w.emergencySayTold(who, sub),

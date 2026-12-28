@@ -87,7 +87,7 @@ class _Way extends StatelessWidget {
   }
 }
 
-/// The longest it takes, each ring drawn against the longest of them. For a lawyer to confirm.
+/// The longest it takes. For a lawyer to confirm.
 class _Latest extends StatelessWidget {
   const _Latest(this.officer);
   final GrievanceOfficer officer;
@@ -97,13 +97,7 @@ class _Latest extends StatelessWidget {
     final w = context.words, most = officer.dataRequestWithinDays;
     RingItem ring(String what, int n, {bool hours = false}) {
       final unit = hours ? w.privacyLatestHours : w.privacyLatestDays, name = w.privacyLatestWhat(what);
-      return RingItem(
-        name,
-        number: '$n',
-        unit: unit,
-        fill: RingShare((hours ? n / 24 : n) / most),
-        say: w.privacySayLatest(name, n, unit),
-      );
+      return RingItem(name, number: '$n', unit: unit, say: w.privacySayLatest(name, n, unit));
     }
 
     return Column(

@@ -39,6 +39,15 @@ class _DxRoundScreenState extends ConsumerState<DxRoundScreen> with Picks {
         final open = all.where((s) => s.bed == picked).firstOrNull ?? all.first;
         return [
           Pane([
+            EmdDayBar([
+              for (final s in all)
+                s.seen
+                    ? BarPart.done
+                    : s.watch
+                    ? BarPart.bad
+                    : BarPart.waiting,
+            ], label: w.patientsBarSay(all.where((s) => s.seen).length, all.length)),
+            const Gap.slab(),
             EmdSlab(
               children: [
                 for (final s in all)

@@ -11,16 +11,17 @@ void testApps(List<StaffRole> roles) {
   for (final role in roles) {
     final screens = screensOf(role);
     Widget app(String first) => ProviderApp(role: role, first: first);
-    // a prescription, for who signs it and who takes it, and a consent need every word
-    testEveryScreen(screens, app, signs: const {'dxRx', 'pxConsent', 'pxVisit'});
+    // what somebody signs or agrees to needs every word
+    testEveryScreen(screens, app, signs: const {'dxRx', 'dxDischarge', 'fdAdmit', 'pxConsent', 'pxVisit'});
     testEveryScreenWide(screens, app);
   }
 }
 
 /// The screens that [role] is the first to have.
 List<EmdScreen> screensOf(StaffRole role) {
+  final order = [StaffRole.patientPages, ...StaffRole.values.where((r) => r != StaffRole.patientPages)];
   final before = {
-    for (final r in StaffRole.values.take(role.index))
+    for (final r in order.take(order.indexOf(role)))
       for (final s in roleApps[r]!.screens) s.name,
   };
   return [

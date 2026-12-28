@@ -74,6 +74,7 @@ class SoftPress extends StatelessWidget {
           shape: shape,
           quick: down,
           light: light,
+          edge: inward || flat || filled ? null : context.keyEdge,
           fill: filled
               ? fill
               : inward

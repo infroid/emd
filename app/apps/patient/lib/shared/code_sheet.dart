@@ -207,14 +207,12 @@ class _Fields extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.words, left = secondsUntil(sent.expiresAt, now), wait = secondsUntil(sent.resendAt, now);
-    final whole = secondsUntil(sent.expiresAt, since), low = MediaQuery.sizeOf(context).height < 700;
+    final low = MediaQuery.sizeOf(context).height < 700;
     return Column(
       children: [
         EmdMiniDial(
           // on a low phone the words under the code matter more
           size: low ? 88 : 132,
-          fill: RingShare(whole == 0 ? 0 : left / whole),
-          tone: fault == null ? RingPart.done : RingPart.late,
           obj: Obj.mobile,
           label: w.codeMinutes((left / 60).ceil()),
         ),

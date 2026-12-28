@@ -37,5 +37,6 @@
   "allDone": "सब हो गया",
   "allow": "अनुमति दें",
   "refuse": "मना करें",
-  "remind": "याद दिलाएँ"
+  "remind": "याद दिलाएँ",
+  "bedState": "{state, select, taken{भरा} free{खाली} cleaning{सफ़ाई} held{रखा हुआ} leaving{जा रहे} bad{ध्यान चाहिए} other{}}"
 }

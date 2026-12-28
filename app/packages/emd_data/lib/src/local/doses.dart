@@ -18,7 +18,7 @@ final takenDosesProvider = NotifierProvider<TakenDoses, List<TakenDose>>(TakenDo
 
 class TakenDoses extends Notifier<List<TakenDose>> {
   @override
-  List<TakenDose> build() => usesSamples ? sampleTaken(ref.watch(clockProvider).now()) : const [];
+  List<TakenDose> build() => ref.watch(samplesProvider) ? sampleTaken(ref.watch(clockProvider).now()) : const [];
 
   void _add(TakenDose dose) => state = [...state, dose]..sort((a, b) => a.at.compareTo(b.at));
   void _remove(TakenDose dose) => state = [
@@ -59,7 +59,7 @@ final stockProvider = NotifierProvider<Stocks, Map<String, Stock>>(Stocks.new);
 
 class Stocks extends Notifier<Map<String, Stock>> {
   @override
-  Map<String, Stock> build() => usesSamples ? sampleStock : const {};
+  Map<String, Stock> build() => ref.watch(samplesProvider) ? sampleStock : const {};
 
   void setLeft(String medicineId, num left) => _put(medicineId, Stock(left: left, alertAt: of(medicineId).alertAt));
   void setAlert(String medicineId, num at) => _put(medicineId, of(medicineId).withAlertAt(at));

@@ -79,6 +79,11 @@ class _PanelState extends ConsumerState<Panel> {
               (on) => ref.read(phoneSettingsProvider.notifier).setLook(on ? LookChoice.dark : LookChoice.light),
             ),
             _switch(
+              'Clear edges',
+              ref.watch(phoneSettingsProvider).clearEdges,
+              ref.read(phoneSettingsProvider.notifier).setClearEdges,
+            ),
+            _switch(
               'Hindi',
               Localizations.localeOf(context).languageCode == 'hi',
               (on) => ref.read(languageProvider.notifier).set(on ? 'hi' : 'en'),

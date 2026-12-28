@@ -1760,8 +1760,8 @@ abstract class AppWords {
   /// No description provided for @deskOnTime.
   ///
   /// In en, this message translates to:
-  /// **'{subject}, room {n}, on time'**
-  String deskOnTime(Object subject, Object n);
+  /// **'{subject}, on time'**
+  String deskOnTime(Object subject);
 
   /// No description provided for @deskLateBy.
   ///
@@ -1778,7 +1778,7 @@ abstract class AppWords {
   /// No description provided for @deskInside.
   ///
   /// In en, this message translates to:
-  /// **'With the doctor'**
+  /// **'Inside now'**
   String get deskInside;
 
   /// No description provided for @deskNobody.
@@ -1808,8 +1808,8 @@ abstract class AppWords {
   /// No description provided for @deskNotHere.
   ///
   /// In en, this message translates to:
-  /// **'{time}, not here yet'**
-  String deskNotHere(Object time);
+  /// **'Not here yet'**
+  String get deskNotHere;
 
   /// No description provided for @deskPaid.
   ///
@@ -2008,12 +2008,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Phone number'**
   String get deskPhone;
-
-  /// No description provided for @deskPhoneHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'One phone is often a whole family.'**
-  String get deskPhoneHelp;
 
   /// No description provided for @deskWho.
   ///
@@ -2615,12 +2609,6 @@ abstract class AppWords {
   /// **'{n} free'**
   String deskBedsFree(Object n);
 
-  /// No description provided for @deskADay.
-  ///
-  /// In en, this message translates to:
-  /// **'a day'**
-  String get deskADay;
-
   /// No description provided for @deskWhoPays.
   ///
   /// In en, this message translates to:
@@ -2642,7 +2630,7 @@ abstract class AppWords {
   /// No description provided for @deskConsent.
   ///
   /// In en, this message translates to:
-  /// **'The patient agrees to be admitted'**
+  /// **'The patient agrees'**
   String get deskConsent;
 
   /// No description provided for @deskConsentWhat.
@@ -2692,6 +2680,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Next {token}'**
   String deskTvNext(Object token);
+
+  /// No description provided for @deskBedADay.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed, price a day'**
+  String get deskBedADay;
 
   /// No description provided for @entryApp.
   ///
@@ -3058,6 +3052,708 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Checked out at {time}'**
   String entryCheckedOut(Object time);
+
+  /// No description provided for @entryEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear edges'**
+  String get entryEdges;
+
+  /// No description provided for @entryEdgesWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'For bright light'**
+  String get entryEdgesWhy;
+
+  /// No description provided for @labSamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Samples'**
+  String get labSamples;
+
+  /// No description provided for @labOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'in the lab'**
+  String get labOpen;
+
+  /// No description provided for @labToSign.
+  ///
+  /// In en, this message translates to:
+  /// **'to sign'**
+  String get labToSign;
+
+  /// No description provided for @labLate.
+  ///
+  /// In en, this message translates to:
+  /// **'late'**
+  String get labLate;
+
+  /// No description provided for @labScanTube.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a tube'**
+  String get labScanTube;
+
+  /// No description provided for @labNoTubes.
+  ///
+  /// In en, this message translates to:
+  /// **'No samples yet'**
+  String get labNoTubes;
+
+  /// No description provided for @labShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get labShow;
+
+  /// No description provided for @labInLab.
+  ///
+  /// In en, this message translates to:
+  /// **'In the lab'**
+  String get labInLab;
+
+  /// No description provided for @labReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Released'**
+  String get labReleased;
+
+  /// No description provided for @labTube.
+  ///
+  /// In en, this message translates to:
+  /// **'Tube'**
+  String get labTube;
+
+  /// No description provided for @labPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get labPatient;
+
+  /// No description provided for @labTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests'**
+  String get labTests;
+
+  /// No description provided for @labWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get labWhere;
+
+  /// No description provided for @labDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get labDue;
+
+  /// No description provided for @labTrouble.
+  ///
+  /// In en, this message translates to:
+  /// **'{what, select, clotted{Clotted} little{Too little blood} other{}}'**
+  String labTrouble(String what);
+
+  /// No description provided for @labTroubleWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'It has to be collected again.'**
+  String get labTroubleWhat;
+
+  /// No description provided for @labStage.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage, select, collected{Collected} received{Received} running{On the machine} checked{First check done} released{Released} other{}}'**
+  String labStage(String stage);
+
+  /// No description provided for @labNoTube.
+  ///
+  /// In en, this message translates to:
+  /// **'No tube with this number'**
+  String get labNoTube;
+
+  /// No description provided for @labTubeNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tube {no}'**
+  String labTubeNo(Object no);
+
+  /// No description provided for @labAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect it again'**
+  String get labAgain;
+
+  /// No description provided for @labAgainAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'The ward will collect it again'**
+  String get labAgainAsked;
+
+  /// No description provided for @labReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'It has arrived'**
+  String get labReceive;
+
+  /// No description provided for @labStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Put it on the machine'**
+  String get labStart;
+
+  /// No description provided for @labEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Look over the results'**
+  String get labEnter;
+
+  /// No description provided for @labWaitsSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for the pathologist'**
+  String get labWaitsSign;
+
+  /// No description provided for @labPrintReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the report'**
+  String get labPrintReport;
+
+  /// No description provided for @labFirstDone.
+  ///
+  /// In en, this message translates to:
+  /// **'First check done, one to go'**
+  String get labFirstDone;
+
+  /// No description provided for @labResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get labResults;
+
+  /// No description provided for @labFromMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'From {machine}. Change only what is wrong.'**
+  String labFromMachine(Object machine);
+
+  /// No description provided for @labFirstCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'First check done'**
+  String get labFirstCheck;
+
+  /// No description provided for @labRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual range {lo} to {hi}'**
+  String labRange(Object lo, Object hi);
+
+  /// No description provided for @labToSignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'To sign'**
+  String get labToSignTitle;
+
+  /// No description provided for @labAllSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waits for you'**
+  String get labAllSigned;
+
+  /// No description provided for @labCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: call now'**
+  String labCritical(Object name);
+
+  /// No description provided for @labOffIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} out of range, {tests}'**
+  String labOffIn(Object n, Object tests);
+
+  /// No description provided for @labDoctorKnows.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor knows'**
+  String get labDoctorKnows;
+
+  /// No description provided for @labCallFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the doctor first'**
+  String get labCallFirst;
+
+  /// No description provided for @labFirstBy.
+  ///
+  /// In en, this message translates to:
+  /// **'First check: {name}'**
+  String labFirstBy(Object name);
+
+  /// No description provided for @labLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last time {value}'**
+  String labLast(Object value);
+
+  /// No description provided for @labRunAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Run again'**
+  String get labRunAgain;
+
+  /// No description provided for @labRunsAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'It runs again'**
+  String get labRunsAgain;
+
+  /// No description provided for @labSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get labSign;
+
+  /// No description provided for @labIsReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Released to the doctor'**
+  String get labIsReleased;
+
+  /// No description provided for @labCallNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call now'**
+  String get labCallNow;
+
+  /// No description provided for @labOnDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'On duty'**
+  String get labOnDuty;
+
+  /// No description provided for @labCallPretend.
+  ///
+  /// In en, this message translates to:
+  /// **'This sample makes no calls'**
+  String get labCallPretend;
+
+  /// No description provided for @labIfNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'If there is no answer'**
+  String get labIfNoAnswer;
+
+  /// No description provided for @labReadBack.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor read the value back'**
+  String get labReadBack;
+
+  /// No description provided for @labReached.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor knows'**
+  String get labReached;
+
+  /// No description provided for @labCallNoted.
+  ///
+  /// In en, this message translates to:
+  /// **'Call noted with the time'**
+  String get labCallNoted;
+
+  /// No description provided for @labRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection round'**
+  String get labRound;
+
+  /// No description provided for @labNoRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to collect'**
+  String get labNoRound;
+
+  /// No description provided for @labRoundSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {all} collected'**
+  String labRoundSay(Object done, Object all);
+
+  /// No description provided for @labBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Box at 5 °C, oldest tube 25 min'**
+  String get labBox;
+
+  /// No description provided for @labCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get labCollect;
+
+  /// No description provided for @labWhyNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Why not?'**
+  String get labWhyNot;
+
+  /// No description provided for @labReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, away{Not in bed} vein{No vein found} food{Has eaten} no{Does not want it} other{}}'**
+  String labReason(String why);
+
+  /// No description provided for @labWardTold.
+  ///
+  /// In en, this message translates to:
+  /// **'The ward knows'**
+  String get labWardTold;
+
+  /// No description provided for @labCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'All tubes taken'**
+  String get labCollected;
+
+  /// No description provided for @labNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{note, select, bleeds{Bleeds easily. Press for 5 minutes.} other{}}'**
+  String labNote(String note);
+
+  /// No description provided for @labPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Person'**
+  String get labPerson;
+
+  /// No description provided for @labPersonRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right person'**
+  String get labPersonRight;
+
+  /// No description provided for @labPersonAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for the name'**
+  String get labPersonAsk;
+
+  /// No description provided for @labScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get labScan;
+
+  /// No description provided for @labColour.
+  ///
+  /// In en, this message translates to:
+  /// **'{colour, select, yellow{Yellow tube} purple{Purple tube} grey{Grey tube} other{}}'**
+  String labColour(String colour);
+
+  /// No description provided for @labCouldNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not collect'**
+  String get labCouldNot;
+
+  /// No description provided for @labMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'Machines'**
+  String get labMachines;
+
+  /// No description provided for @labNoMachines.
+  ///
+  /// In en, this message translates to:
+  /// **'No machines listed yet'**
+  String get labNoMachines;
+
+  /// No description provided for @labControlOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Control passed'**
+  String get labControlOk;
+
+  /// No description provided for @labOut.
+  ///
+  /// In en, this message translates to:
+  /// **'out'**
+  String get labOut;
+
+  /// No description provided for @labRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'running'**
+  String get labRunning;
+
+  /// No description provided for @labControlSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Last controls: {values}'**
+  String labControlSay(Object values);
+
+  /// No description provided for @labControlDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Control is due'**
+  String get labControlDue;
+
+  /// No description provided for @labRunControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the control'**
+  String get labRunControl;
+
+  /// No description provided for @labPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Next pickup {time}'**
+  String labPickup(Object time);
+
+  /// No description provided for @labControlPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Control passed {time}'**
+  String labControlPassed(Object time);
+
+  /// No description provided for @labScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan room'**
+  String get labScans;
+
+  /// No description provided for @labNoScans.
+  ///
+  /// In en, this message translates to:
+  /// **'No scans today'**
+  String get labNoScans;
+
+  /// No description provided for @labFormFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Form F comes first'**
+  String get labFormFirst;
+
+  /// No description provided for @labToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get labToday;
+
+  /// No description provided for @labScanState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, waiting{Waiting} inside{Inside now} toReport{To report} signed{Signed} other{}}'**
+  String labScanState(String state);
+
+  /// No description provided for @labFillForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill Form F'**
+  String get labFillForm;
+
+  /// No description provided for @labCallIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Call in'**
+  String get labCallIn;
+
+  /// No description provided for @labScanDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan is done'**
+  String get labScanDone;
+
+  /// No description provided for @labSeeReport.
+  ///
+  /// In en, this message translates to:
+  /// **'See the report'**
+  String get labSeeReport;
+
+  /// No description provided for @labWriteReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the report'**
+  String get labWriteReport;
+
+  /// No description provided for @labForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Form F'**
+  String get labForm;
+
+  /// No description provided for @labFormFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled from the record. Check it.'**
+  String get labFormFilled;
+
+  /// No description provided for @labFormSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Form F is whole'**
+  String get labFormSaved;
+
+  /// No description provided for @labWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get labWeek;
+
+  /// No description provided for @labReasonFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get labReasonFor;
+
+  /// No description provided for @labReasonGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth of the baby'**
+  String get labReasonGrowth;
+
+  /// No description provided for @labAskedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked by'**
+  String get labAskedBy;
+
+  /// No description provided for @labPatientSays.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient: I do not want to know the sex.'**
+  String get labPatientSays;
+
+  /// No description provided for @labDoctorSays.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor: I have not told the sex.'**
+  String get labDoctorSays;
+
+  /// No description provided for @labRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Form F register'**
+  String get labRegister;
+
+  /// No description provided for @labFormGapSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Is {name}’s form signed now?'**
+  String labFormGapSure(Object name);
+
+  /// No description provided for @labFormGapWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The signature of the doctor was missing.'**
+  String get labFormGapWhat;
+
+  /// No description provided for @labFormSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'It is signed'**
+  String get labFormSigned;
+
+  /// No description provided for @labNoForms.
+  ///
+  /// In en, this message translates to:
+  /// **'No forms yet'**
+  String get labNoForms;
+
+  /// No description provided for @labFormsWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'All forms are whole'**
+  String get labFormsWhole;
+
+  /// No description provided for @labFormGaps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 form has a gap} other{{n} forms have gaps}}'**
+  String labFormGaps(num n);
+
+  /// No description provided for @labReportDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report due 5 July'**
+  String get labReportDue;
+
+  /// No description provided for @labMakeReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Print the report'**
+  String get labMakeReport;
+
+  /// No description provided for @labNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get labNo;
+
+  /// No description provided for @labDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get labDay;
+
+  /// No description provided for @labFormShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Form'**
+  String get labFormShort;
+
+  /// No description provided for @labWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole'**
+  String get labWhole;
+
+  /// No description provided for @labSignMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Signature missing'**
+  String get labSignMissing;
+
+  /// No description provided for @labReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan report'**
+  String get labReport;
+
+  /// No description provided for @labReportSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed and sent'**
+  String get labReportSigned;
+
+  /// No description provided for @labPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{part, select, lungs{Lungs} heart{Heart} bones{Bones} other{}}'**
+  String labPart(String part);
+
+  /// No description provided for @labUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual'**
+  String get labUsual;
+
+  /// No description provided for @labWhatYouSee.
+  ///
+  /// In en, this message translates to:
+  /// **'What you see'**
+  String get labWhatYouSee;
+
+  /// No description provided for @labInShort.
+  ///
+  /// In en, this message translates to:
+  /// **'In short'**
+  String get labInShort;
 
   /// No description provided for @linkPagesMessage.
   ///
@@ -3905,6 +4601,600 @@ abstract class AppWords {
   /// **'The app is not in the store yet'**
   String get linkPagesNoStoreYet;
 
+  /// No description provided for @nurseWard.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward B'**
+  String get nurseWard;
+
+  /// No description provided for @nurseInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'in use'**
+  String get nurseInUse;
+
+  /// No description provided for @nurseFree.
+  ///
+  /// In en, this message translates to:
+  /// **'free'**
+  String get nurseFree;
+
+  /// No description provided for @nurseLeaving.
+  ///
+  /// In en, this message translates to:
+  /// **'leaving'**
+  String get nurseLeaving;
+
+  /// No description provided for @nurseSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplies'**
+  String get nurseSupplies;
+
+  /// No description provided for @nurseNoBeds.
+  ///
+  /// In en, this message translates to:
+  /// **'No beds yet'**
+  String get nurseNoBeds;
+
+  /// No description provided for @nurseShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get nurseShow;
+
+  /// No description provided for @nurseMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine {n}'**
+  String nurseMine(Object n);
+
+  /// No description provided for @nurseAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward {n}'**
+  String nurseAll(Object n);
+
+  /// No description provided for @nurseBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed {no}'**
+  String nurseBed(Object no);
+
+  /// No description provided for @nurseCleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Being cleaned'**
+  String get nurseCleaning;
+
+  /// No description provided for @nurseIsClean.
+  ///
+  /// In en, this message translates to:
+  /// **'It is clean'**
+  String get nurseIsClean;
+
+  /// No description provided for @nurseBedFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed {no} is free'**
+  String nurseBedFree(Object no);
+
+  /// No description provided for @nurseNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No one is in this bed'**
+  String get nurseNobody;
+
+  /// No description provided for @nurseDay.
+  ///
+  /// In en, this message translates to:
+  /// **'day {n}'**
+  String nurseDay(Object n);
+
+  /// No description provided for @nurseVitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Vitals'**
+  String get nurseVitals;
+
+  /// No description provided for @nurseGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get nurseGive;
+
+  /// No description provided for @nurseDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 dose due} other{{n} doses due}}'**
+  String nurseDue(num n);
+
+  /// No description provided for @nurseUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Items used'**
+  String get nurseUsed;
+
+  /// No description provided for @nurseToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get nurseToDo;
+
+  /// No description provided for @nurseVital.
+  ///
+  /// In en, this message translates to:
+  /// **'{name, select, oxygen{Oxygen} pulse{Pulse} breaths{Breaths a minute} heat{Temperature} upper{Upper BP} lower{Lower BP} other{}}'**
+  String nurseVital(String name);
+
+  /// No description provided for @nurseRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Line of the ward: {lo} to {hi}'**
+  String nurseRange(Object lo, Object hi);
+
+  /// No description provided for @nurseCallDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the doctor'**
+  String get nurseCallDoctor;
+
+  /// No description provided for @nurseCalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Calling the doctor'**
+  String get nurseCalling;
+
+  /// No description provided for @nurseNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer, {time}'**
+  String nurseNoAnswer(Object time);
+
+  /// No description provided for @nurseRings.
+  ///
+  /// In en, this message translates to:
+  /// **'It rings now'**
+  String get nurseRings;
+
+  /// No description provided for @nurseIn5.
+  ///
+  /// In en, this message translates to:
+  /// **'In 5 minutes'**
+  String get nurseIn5;
+
+  /// No description provided for @nurseDoctorCame.
+  ///
+  /// In en, this message translates to:
+  /// **'A doctor is here'**
+  String get nurseDoctorCame;
+
+  /// No description provided for @nurseVitalsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Vitals saved'**
+  String get nurseVitalsSaved;
+
+  /// No description provided for @nurseSaveAndCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and call the doctor'**
+  String get nurseSaveAndCall;
+
+  /// No description provided for @nurseSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Is that right? Type it again.'**
+  String get nurseSlip;
+
+  /// No description provided for @nursePastLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Past the line of this ward'**
+  String get nursePastLine;
+
+  /// No description provided for @nurseLastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'In grey: the last time'**
+  String get nurseLastTime;
+
+  /// No description provided for @nurseRound.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} round'**
+  String nurseRound(Object time);
+
+  /// No description provided for @nurseNoDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses are due'**
+  String get nurseNoDoses;
+
+  /// No description provided for @nurseOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {n} done'**
+  String nurseOf(Object n);
+
+  /// No description provided for @nurseBarSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {all} doses are done'**
+  String nurseBarSay(Object done, Object all);
+
+  /// No description provided for @nurseHeldOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One held'**
+  String get nurseHeldOne;
+
+  /// No description provided for @nurseBedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'This bed is done'**
+  String get nurseBedDone;
+
+  /// No description provided for @nurseWhyNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Why not?'**
+  String get nurseWhyNot;
+
+  /// No description provided for @nurseReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, sick{Vomits} low{BP or pulse too low} away{Not in bed} out{Not in stock} no{Does not want it} other{}}'**
+  String nurseReason(String why);
+
+  /// No description provided for @nurseGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} given'**
+  String nurseGiven(Object name);
+
+  /// No description provided for @nurseNotGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} not given, noted'**
+  String nurseNotGiven(Object name);
+
+  /// No description provided for @nurseLateBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min after due'**
+  String nurseLateBy(Object n);
+
+  /// No description provided for @nurseWrist.
+  ///
+  /// In en, this message translates to:
+  /// **'Wristband'**
+  String get nurseWrist;
+
+  /// No description provided for @nurseStrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine strip'**
+  String get nurseStrip;
+
+  /// No description provided for @nurseRightPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Right person'**
+  String get nurseRightPerson;
+
+  /// No description provided for @nurseRightMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Right medicine'**
+  String get nurseRightMedicine;
+
+  /// No description provided for @nurseScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get nurseScan;
+
+  /// No description provided for @nurseGivenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get nurseGivenNow;
+
+  /// No description provided for @nurseHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold'**
+  String get nurseHold;
+
+  /// No description provided for @nurseRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get nurseRefused;
+
+  /// No description provided for @nurseUsedWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'The store and the bill know at once.'**
+  String get nurseUsedWhere;
+
+  /// No description provided for @nurseUsedSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 item} other{{n} items}} saved'**
+  String nurseUsedSaved(num n);
+
+  /// No description provided for @nurseLeftHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} left'**
+  String nurseLeftHere(Object n);
+
+  /// No description provided for @nurseLess.
+  ///
+  /// In en, this message translates to:
+  /// **'One {name} less'**
+  String nurseLess(Object name);
+
+  /// No description provided for @nurseMore.
+  ///
+  /// In en, this message translates to:
+  /// **'One {name} more'**
+  String nurseMore(Object name);
+
+  /// No description provided for @nurseScanOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan something else'**
+  String get nurseScanOther;
+
+  /// No description provided for @nurseScanPretend.
+  ///
+  /// In en, this message translates to:
+  /// **'This sample has no camera'**
+  String get nurseScanPretend;
+
+  /// No description provided for @nurseAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'The store has the request'**
+  String get nurseAsked;
+
+  /// No description provided for @nurseLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low'**
+  String get nurseLow;
+
+  /// No description provided for @nurseOnItsWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On its way'**
+  String get nurseOnItsWay;
+
+  /// No description provided for @nurseHereOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {usual}'**
+  String nurseHereOf(Object n, Object usual);
+
+  /// No description provided for @nurseAskStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the store'**
+  String get nurseAskStore;
+
+  /// No description provided for @nurseNoSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'No supplies listed yet'**
+  String get nurseNoSupplies;
+
+  /// No description provided for @nurseEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Enough'**
+  String get nurseEnough;
+
+  /// No description provided for @nurseQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Vitals first'**
+  String get nurseQueue;
+
+  /// No description provided for @nurseQueueDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All vitals are taken'**
+  String get nurseQueueDone;
+
+  /// No description provided for @nurseTakeVitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the vitals'**
+  String get nurseTakeVitals;
+
+  /// No description provided for @nurseThen.
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get nurseThen;
+
+  /// No description provided for @nurseWithDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get nurseWithDoctor;
+
+  /// No description provided for @nurseTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre'**
+  String get nurseTheatre;
+
+  /// No description provided for @nurseNoTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'No operations today'**
+  String get nurseNoTheatre;
+
+  /// No description provided for @nurseStage.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage, select, ward{Still on the ward} theatre{In theatre} recovery{Waking up} back{Back on the ward} other{}}'**
+  String nurseStage(String stage);
+
+  /// No description provided for @nurseWardCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{check, select, fasting{Nothing eaten since 6 AM} consent{Consent signed} band{Wristband on} rings{Rings, teeth out} line{IV line works} other{}}'**
+  String nurseWardCheck(String check);
+
+  /// No description provided for @nurseChecksLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 check} other{{n} checks}} left'**
+  String nurseChecksLeft(num n);
+
+  /// No description provided for @nurseToTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to theatre'**
+  String get nurseToTheatre;
+
+  /// No description provided for @nurseOpenStops.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the checklist'**
+  String get nurseOpenStops;
+
+  /// No description provided for @nurseToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get nurseToday;
+
+  /// No description provided for @nurseStop.
+  ///
+  /// In en, this message translates to:
+  /// **'{stop, select, sleep{Before sleep} cut{Before the cut} out{Before leaving} other{}}'**
+  String nurseStop(String stop);
+
+  /// No description provided for @nurseStopSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop {n} of {all}'**
+  String nurseStopSay(Object n, Object all);
+
+  /// No description provided for @nurseReadAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it aloud'**
+  String get nurseReadAloud;
+
+  /// No description provided for @nurseStopLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{line, select, person{Name, operation, side} consent{Consent signed} mark{Side is marked} allergy{Allergies known} airway{Airway checked} names{Names and jobs said} side{Patient, operation, side} antibiotic{Antibiotic given} scans{Scans on the screen} blood{Blood ready} count{Swabs, needles counted} label{Samples labelled} machine{Faulty machines noted} plan{Plan for waking up} other{}}'**
+  String nurseStopLine(String line);
+
+  /// No description provided for @nurseYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get nurseYes;
+
+  /// No description provided for @nurseNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get nurseNo;
+
+  /// No description provided for @nurseSolveFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve this first'**
+  String get nurseSolveFirst;
+
+  /// No description provided for @nurseAnswersLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 answer} other{{n} answers}} left'**
+  String nurseAnswersLeft(num n);
+
+  /// No description provided for @nurseStopTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Team, stop'**
+  String get nurseStopTeam;
+
+  /// No description provided for @nurseCloseStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get nurseCloseStop;
+
+  /// No description provided for @nurseStopClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'{stop}: closed'**
+  String nurseStopClosed(Object stop);
+
+  /// No description provided for @nurseHandover.
+  ///
+  /// In en, this message translates to:
+  /// **'Handover'**
+  String get nurseHandover;
+
+  /// No description provided for @nurseHandoverSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{watch} to watch, {changed} changed, {same} the same'**
+  String nurseHandoverSay(Object watch, Object changed, Object same);
+
+  /// No description provided for @nurseWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch closely'**
+  String get nurseWatch;
+
+  /// No description provided for @nurseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get nurseNote;
+
+  /// No description provided for @nurseAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note'**
+  String get nurseAddNote;
+
+  /// No description provided for @nurseTakesOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} takes over'**
+  String nurseTakesOver(Object name);
+
+  /// No description provided for @nurseLeftForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Left for you'**
+  String get nurseLeftForYou;
+
+  /// No description provided for @nurseHandedOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get nurseHandedOver;
+
+  /// No description provided for @nurseHandedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Rita has your 6 beds until 8:00 PM.'**
+  String get nurseHandedWhat;
+
   /// No description provided for @ownerClinic.
   ///
   /// In en, this message translates to:
@@ -4034,7 +5324,7 @@ abstract class AppWords {
   /// No description provided for @ownerAccessWhat.
   ///
   /// In en, this message translates to:
-  /// **'The patient sees this look in their log.'**
+  /// **'The patient sees this'**
   String get ownerAccessWhat;
 
   /// No description provided for @ownerPeople.
@@ -4412,7 +5702,7 @@ abstract class AppWords {
   /// No description provided for @ownerLive.
   ///
   /// In en, this message translates to:
-  /// **'Page is live'**
+  /// **'Live'**
   String get ownerLive;
 
   /// No description provided for @ownerOpened.
@@ -4442,13 +5732,13 @@ abstract class AppWords {
   /// No description provided for @ownerWordBad.
   ///
   /// In en, this message translates to:
-  /// **'“{word}” is not allowed on a doctor’s page.'**
+  /// **'“{word}” is not allowed here.'**
   String ownerWordBad(Object word);
 
   /// No description provided for @ownerWordFix.
   ///
   /// In en, this message translates to:
-  /// **'Say it plainly'**
+  /// **'Fix it'**
   String get ownerWordFix;
 
   /// No description provided for @ownerOnPage.
@@ -4456,12 +5746,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'On the page'**
   String get ownerOnPage;
-
-  /// No description provided for @ownerLiveAtOnce.
-  ///
-  /// In en, this message translates to:
-  /// **'Changes show at once'**
-  String get ownerLiveAtOnce;
 
   /// No description provided for @ownerAbout.
   ///
@@ -4478,7 +5762,7 @@ abstract class AppWords {
   /// No description provided for @ownerOneWord.
   ///
   /// In en, this message translates to:
-  /// **'One word is not allowed'**
+  /// **'One word too many'**
   String get ownerOneWord;
 
   /// No description provided for @ownerLanguages.
@@ -4490,7 +5774,7 @@ abstract class AppWords {
   /// No description provided for @ownerNoRatings.
   ///
   /// In en, this message translates to:
-  /// **'No stars and no praise. The rules forbid it.'**
+  /// **'No stars, no praise.'**
   String get ownerNoRatings;
 
   /// No description provided for @ownerShow.
@@ -4600,6 +5884,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Not part of this sample'**
   String get ownerNotInSample;
+
+  /// No description provided for @ownerLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth a look'**
+  String get ownerLook;
 
   /// No description provided for @patientsTitle.
   ///
@@ -4724,13 +6014,13 @@ abstract class AppWords {
   /// No description provided for @patientsLabCalled.
   ///
   /// In en, this message translates to:
-  /// **'The lab called about this at 12:24 PM.'**
+  /// **'Lab called, 12:24 PM'**
   String get patientsLabCalled;
 
   /// No description provided for @patientsRead.
   ///
   /// In en, this message translates to:
-  /// **'I have read it'**
+  /// **'Seen'**
   String get patientsRead;
 
   /// No description provided for @patientsTell.
@@ -4754,13 +6044,13 @@ abstract class AppWords {
   /// No description provided for @patientsOff.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1 value} other{{n} values}} out of range'**
-  String patientsOff(num n);
+  /// **'{n} out of range'**
+  String patientsOff(Object n);
 
   /// No description provided for @patientsRange.
   ///
   /// In en, this message translates to:
-  /// **'Usual {lo} to {hi}'**
+  /// **'{lo} to {hi}'**
   String patientsRange(Object lo, Object hi);
 
   /// No description provided for @patientsRound.
@@ -4814,7 +6104,7 @@ abstract class AppWords {
   /// No description provided for @patientsSign.
   ///
   /// In en, this message translates to:
-  /// **'{name, select, Oxygen{Oxygen} Pulse{Pulse} Breaths{Breaths a minute} Temperature{Temperature} other{}}'**
+  /// **'{name, select, Oxygen{Oxygen} Pulse{Pulse} Breaths{Breaths} Temperature{Temperature} other{}}'**
   String patientsSign(String name);
 
   /// No description provided for @patientsOrders.
@@ -4856,13 +6146,13 @@ abstract class AppWords {
   /// No description provided for @patientsSeenDone.
   ///
   /// In en, this message translates to:
-  /// **'Seen today'**
+  /// **'Noted'**
   String get patientsSeenDone;
 
   /// No description provided for @patientsWasHere.
   ///
   /// In en, this message translates to:
-  /// **'I was here'**
+  /// **'Seen today'**
   String get patientsWasHere;
 
   /// No description provided for @patientsNoted.
@@ -4931,23 +6221,11 @@ abstract class AppWords {
   /// **'{n, plural, =1{1 line needs you} other{{n} lines need you}}'**
   String patientsOpenLines(num n);
 
-  /// No description provided for @patientsOpenWhat.
-  ///
-  /// In en, this message translates to:
-  /// **'The record does not say it.'**
-  String get patientsOpenWhat;
-
   /// No description provided for @patientsLine.
   ///
   /// In en, this message translates to:
   /// **'{key, select, operation{Operation} stay{In hospital} medicines{At home} other{}}'**
   String patientsLine(String key);
-
-  /// No description provided for @patientsSource.
-  ///
-  /// In en, this message translates to:
-  /// **'From: {source}'**
-  String patientsSource(Object source);
 
   /// No description provided for @patientsStitches.
   ///
@@ -4958,7 +6236,7 @@ abstract class AppWords {
   /// No description provided for @patientsNotWritten.
   ///
   /// In en, this message translates to:
-  /// **'Not written anywhere'**
+  /// **'Not written down'**
   String get patientsNotWritten;
 
   /// No description provided for @patientsFrame.
@@ -4970,7 +6248,7 @@ abstract class AppWords {
   /// No description provided for @patientsTwoAnswers.
   ///
   /// In en, this message translates to:
-  /// **'Order says 4 weeks, note says 6'**
+  /// **'4 or 6 weeks?'**
   String get patientsTwoAnswers;
 
   /// No description provided for @patientsWeeks.
@@ -4994,7 +6272,7 @@ abstract class AppWords {
   /// No description provided for @patientsAiDraft.
   ///
   /// In en, this message translates to:
-  /// **'Drafted by AI from the record. You sign it.'**
+  /// **'Drafted by AI. You sign it.'**
   String get patientsAiDraft;
 
   /// No description provided for @patientsSignSummary.
@@ -5032,6 +6310,570 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'X-ray'**
   String get patientsAfter42;
+
+  /// No description provided for @patientsBarSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{seen} of {all} seen'**
+  String patientsBarSay(Object seen, Object all);
+
+  /// No description provided for @pharmacyCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter'**
+  String get pharmacyCounter;
+
+  /// No description provided for @pharmacyWards.
+  ///
+  /// In en, this message translates to:
+  /// **'From the wards'**
+  String get pharmacyWards;
+
+  /// No description provided for @pharmacyWardsAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 ward waits} other{{n} wards wait}}'**
+  String pharmacyWardsAsk(num n);
+
+  /// No description provided for @pharmacyScanRx.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a prescription'**
+  String get pharmacyScanRx;
+
+  /// No description provided for @pharmacyNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'No one is waiting'**
+  String get pharmacyNobody;
+
+  /// No description provided for @pharmacyLines.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 medicine} other{{n} medicines}}'**
+  String pharmacyLines(num n);
+
+  /// No description provided for @pharmacyMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String pharmacyMin(Object n);
+
+  /// No description provided for @pharmacyGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give medicines'**
+  String get pharmacyGive;
+
+  /// No description provided for @pharmacyLineAct.
+  ///
+  /// In en, this message translates to:
+  /// **'{act, select, part{Give a part} home{Has it at home} swap{Another brand} other{}}'**
+  String pharmacyLineAct(String act);
+
+  /// No description provided for @pharmacyLineActWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'{act, select, part{The rest stays open} home{Not billed} swap{The doctor says yes first} other{}}'**
+  String pharmacyLineActWhat(String act);
+
+  /// No description provided for @pharmacyAskedDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor has the question'**
+  String get pharmacyAskedDoctor;
+
+  /// No description provided for @pharmacyPartNoted.
+  ///
+  /// In en, this message translates to:
+  /// **'The rest stays open'**
+  String get pharmacyPartNoted;
+
+  /// No description provided for @pharmacyGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get pharmacyGiven;
+
+  /// No description provided for @pharmacySignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed, {doctor}'**
+  String pharmacySignedBy(Object doctor);
+
+  /// No description provided for @pharmacyAtHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Has it at home'**
+  String get pharmacyAtHome;
+
+  /// No description provided for @pharmacyOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {need}'**
+  String pharmacyOf(Object n, Object need);
+
+  /// No description provided for @pharmacyScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get pharmacyScan;
+
+  /// No description provided for @pharmacyToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get pharmacyToPay;
+
+  /// No description provided for @pharmacyRegisterH1.
+  ///
+  /// In en, this message translates to:
+  /// **'H1 register'**
+  String get pharmacyRegisterH1;
+
+  /// No description provided for @pharmacyWritesItself.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes itself'**
+  String get pharmacyWritesItself;
+
+  /// No description provided for @pharmacyNotNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get pharmacyNotNeeded;
+
+  /// No description provided for @pharmacyClashes.
+  ///
+  /// In en, this message translates to:
+  /// **'Do they fit together? You check.'**
+  String get pharmacyClashes;
+
+  /// No description provided for @pharmacyPaidSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Is {sum} paid?'**
+  String pharmacyPaidSure(Object sum);
+
+  /// No description provided for @pharmacyExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Explained how to take'**
+  String get pharmacyExplained;
+
+  /// No description provided for @pharmacyLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels are on'**
+  String get pharmacyLabels;
+
+  /// No description provided for @pharmacyGiveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over'**
+  String get pharmacyGiveNow;
+
+  /// No description provided for @pharmacyGivenTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has the medicines'**
+  String pharmacyGivenTo(Object name);
+
+  /// No description provided for @pharmacyHandOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over'**
+  String get pharmacyHandOver;
+
+  /// No description provided for @pharmacyLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 medicine} other{{n} medicines}} left to scan'**
+  String pharmacyLeft(num n);
+
+  /// No description provided for @pharmacyRefills.
+  ///
+  /// In en, this message translates to:
+  /// **'Refills'**
+  String get pharmacyRefills;
+
+  /// No description provided for @pharmacyNoRefills.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests'**
+  String get pharmacyNoRefills;
+
+  /// No description provided for @pharmacyPackedTold.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can pick it up'**
+  String pharmacyPackedTold(Object name);
+
+  /// No description provided for @pharmacyRefillSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{given} given, asks for {asks}, {allowed} allowed'**
+  String pharmacyRefillSay(Object given, Object asks, Object allowed);
+
+  /// No description provided for @pharmacyGivenWord.
+  ///
+  /// In en, this message translates to:
+  /// **'given'**
+  String get pharmacyGivenWord;
+
+  /// No description provided for @pharmacyAsks.
+  ///
+  /// In en, this message translates to:
+  /// **'asks now'**
+  String get pharmacyAsks;
+
+  /// No description provided for @pharmacyAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'allowed'**
+  String get pharmacyAllowed;
+
+  /// No description provided for @pharmacyFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed until {day}'**
+  String pharmacyFits(Object day);
+
+  /// No description provided for @pharmacyUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'The prescription is used up'**
+  String get pharmacyUsedUp;
+
+  /// No description provided for @pharmacyRefillState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, packed{Packed, patient told} toDoctor{Waits for the doctor} other{}}'**
+  String pharmacyRefillState(String state);
+
+  /// No description provided for @pharmacyPacked.
+  ///
+  /// In en, this message translates to:
+  /// **'It is packed'**
+  String get pharmacyPacked;
+
+  /// No description provided for @pharmacyAskDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the doctor'**
+  String get pharmacyAskDoctor;
+
+  /// No description provided for @pharmacyThen.
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get pharmacyThen;
+
+  /// No description provided for @pharmacyStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get pharmacyStock;
+
+  /// No description provided for @pharmacyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count a shelf'**
+  String get pharmacyCount;
+
+  /// No description provided for @pharmacyNoStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in stock yet'**
+  String get pharmacyNoStock;
+
+  /// No description provided for @pharmacyShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get pharmacyShow;
+
+  /// No description provided for @pharmacyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low {n}'**
+  String pharmacyLow(Object n);
+
+  /// No description provided for @pharmacyEnding.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring {n}'**
+  String pharmacyEnding(Object n);
+
+  /// No description provided for @pharmacyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get pharmacyAll;
+
+  /// No description provided for @pharmacyAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do here'**
+  String get pharmacyAllGood;
+
+  /// No description provided for @pharmacyOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {n, plural, =1{1 medicine} other{{n} medicines}}'**
+  String pharmacyOrder(num n);
+
+  /// No description provided for @pharmacyOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 order} other{{n} orders}} on the list'**
+  String pharmacyOrdered(num n);
+
+  /// No description provided for @pharmacyOnItsWay.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} on the way'**
+  String pharmacyOnItsWay(Object n);
+
+  /// No description provided for @pharmacyEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends {when}'**
+  String pharmacyEnds(Object when);
+
+  /// No description provided for @pharmacyOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get pharmacyOut;
+
+  /// No description provided for @pharmacyHave.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} left'**
+  String pharmacyHave(Object n);
+
+  /// No description provided for @pharmacyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get pharmacyDays;
+
+  /// No description provided for @pharmacyMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get pharmacyMedicine;
+
+  /// No description provided for @pharmacyHoldSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {batch} off the shelf?'**
+  String pharmacyHoldSure(Object batch);
+
+  /// No description provided for @pharmacyHoldWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot be billed any more.'**
+  String get pharmacyHoldWhat;
+
+  /// No description provided for @pharmacyHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it off'**
+  String get pharmacyHold;
+
+  /// No description provided for @pharmacyIsHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'{batch} is off the shelf'**
+  String pharmacyIsHeld(Object batch);
+
+  /// No description provided for @pharmacyShelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf {name}'**
+  String pharmacyShelf(Object name);
+
+  /// No description provided for @pharmacyOnShelf.
+  ///
+  /// In en, this message translates to:
+  /// **'on the shelf'**
+  String get pharmacyOnShelf;
+
+  /// No description provided for @pharmacyADay.
+  ///
+  /// In en, this message translates to:
+  /// **'a day'**
+  String get pharmacyADay;
+
+  /// No description provided for @pharmacyHeldBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Off the shelf'**
+  String get pharmacyHeldBack;
+
+  /// No description provided for @pharmacyOrderMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Order for a month'**
+  String get pharmacyOrderMonth;
+
+  /// No description provided for @pharmacyWhyGap.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is it different?'**
+  String get pharmacyWhyGap;
+
+  /// No description provided for @pharmacyGapReason.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, broken{Broken strip} unbilled{Given, not billed} unknown{Not known} other{}}'**
+  String pharmacyGapReason(String why);
+
+  /// No description provided for @pharmacyCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'The shelf is counted'**
+  String get pharmacyCounted;
+
+  /// No description provided for @pharmacyCountedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner sees each gap.'**
+  String get pharmacyCountedWhat;
+
+  /// No description provided for @pharmacyCountSay.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all} counted'**
+  String pharmacyCountSay(Object n, Object all);
+
+  /// No description provided for @pharmacyBatchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch {batch}, shelf {shelf}'**
+  String pharmacyBatchOn(Object batch, Object shelf);
+
+  /// No description provided for @pharmacyHowMany.
+  ///
+  /// In en, this message translates to:
+  /// **'How many are there?'**
+  String get pharmacyHowMany;
+
+  /// No description provided for @pharmacyInBook.
+  ///
+  /// In en, this message translates to:
+  /// **'in the book'**
+  String get pharmacyInBook;
+
+  /// No description provided for @pharmacyGap.
+  ///
+  /// In en, this message translates to:
+  /// **'gap'**
+  String get pharmacyGap;
+
+  /// No description provided for @pharmacyChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get pharmacyChoose;
+
+  /// No description provided for @pharmacyRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'H1 register'**
+  String get pharmacyRegister;
+
+  /// No description provided for @pharmacyNoRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'No lines yet'**
+  String get pharmacyNoRegister;
+
+  /// No description provided for @pharmacyNoGaps.
+  ///
+  /// In en, this message translates to:
+  /// **'No gaps'**
+  String get pharmacyNoGaps;
+
+  /// No description provided for @pharmacyGaps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 line has a gap} other{{n} lines have gaps}}'**
+  String pharmacyGaps(num n);
+
+  /// No description provided for @pharmacyKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept for 3 years'**
+  String get pharmacyKept;
+
+  /// No description provided for @pharmacyNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No.'**
+  String get pharmacyNo;
+
+  /// No description provided for @pharmacyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get pharmacyDay;
+
+  /// No description provided for @pharmacyPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get pharmacyPatient;
+
+  /// No description provided for @pharmacyDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get pharmacyDoctor;
+
+  /// No description provided for @pharmacyState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get pharmacyState;
+
+  /// No description provided for @pharmacyWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole'**
+  String get pharmacyWhole;
+
+  /// No description provided for @pharmacyNoAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address missing'**
+  String get pharmacyNoAddress;
+
+  /// No description provided for @pharmacySentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'On its way to {ward}'**
+  String pharmacySentTo(Object ward);
+
+  /// No description provided for @pharmacyNoWards.
+  ///
+  /// In en, this message translates to:
+  /// **'No ward is waiting'**
+  String get pharmacyNoWards;
+
+  /// No description provided for @pharmacyUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get pharmacyUrgent;
+
+  /// No description provided for @pharmacySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it'**
+  String get pharmacySend;
 
   /// No description provided for @setupTitle.
   ///
@@ -5186,7 +7028,7 @@ abstract class AppWords {
   /// No description provided for @setupFound.
   ///
   /// In en, this message translates to:
-  /// **'Number found in the register'**
+  /// **'Number is in the register'**
   String get setupFound;
 
   /// No description provided for @setupMatches.
@@ -5198,7 +7040,7 @@ abstract class AppWords {
   /// No description provided for @setupPerson.
   ///
   /// In en, this message translates to:
-  /// **'A person at EMD looks at it'**
+  /// **'EMD looks at it'**
   String get setupPerson;
 
   /// No description provided for @setupPersonWhen.
@@ -5824,6 +7666,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Remind'**
   String get remind;
+
+  /// No description provided for @bedState.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, taken{In use} free{Free} cleaning{Being cleaned} held{Held} leaving{Leaving} bad{Needs a person} other{}}'**
+  String bedState(String state);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

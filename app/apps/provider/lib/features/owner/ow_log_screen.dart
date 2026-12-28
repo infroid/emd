@@ -50,11 +50,11 @@ class _OwLogScreenState extends ConsumerState<OwLogScreen> {
                   EmdCol(w.ownerWhat, (l) => EmdCell(l.what, tone: l.watch ? Tone.warn : Tone.plain), flex: 5),
                 ],
                 row: (l) => EmdRow(
-                  l.who,
+                  l.what,
                   lead: EmdAvatar(initialsOf(l.who), pic: pictureOf(l.who)),
-                  sub: l.what,
-                  subTone: l.watch ? Tone.warn : Tone.muted,
-                  when: context.say.clock(l.at),
+                  sub: l.watch ? w.ownerLook : null,
+                  subTone: Tone.warn,
+                  onPressed: () => context.sheet<void>((_) => _LineSheet(l)),
                 ),
               ),
             const Gap(),
@@ -62,6 +62,29 @@ class _OwLogScreenState extends ConsumerState<OwLogScreen> {
           ]),
         ];
       },
+    );
+  }
+}
+
+/// A line of the log in full: who, when, what.
+class _LineSheet extends StatelessWidget {
+  const _LineSheet(this.line);
+  final LogLine line;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words;
+    return EmdSheet(
+      title: line.what,
+      children: [
+        EmdRow(
+          line.who,
+          lead: EmdAvatar(initialsOf(line.who), pic: pictureOf(line.who)),
+          sub: context.say.clock(line.at),
+        ),
+        const Gap(),
+        Words.small(w.ownerLogSafe),
+      ],
     );
   }
 }

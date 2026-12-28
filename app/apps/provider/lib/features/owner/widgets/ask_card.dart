@@ -42,7 +42,7 @@ class _AskCardState extends ConsumerState<AskCard> with Busy {
           EmdButton.secondary(w.refuse, onPressed: busy ? null : () => _answer(yes: false)),
           EmdButton(w.allow, onPressed: busy ? null : () => _answer(yes: true)),
         ]),
-        if (a.kind == AskKind.access) ...[const Gap(), Words.small(w.ownerAccessWhat, center: true)],
+        if (a.kind == AskKind.access) ...[const Gap(), EmdStateLine(w.ownerAccessWhat, icon: EmdIcons.eye)],
       ],
     );
   }

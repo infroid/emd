@@ -11,6 +11,7 @@ import '../material/soft_press.dart';
 import '../theme/emd_theme.dart';
 import '../tokens/colors.dart';
 import '../tokens/fill.dart';
+import '../tokens/space.dart';
 import '../tokens/type.dart';
 import 'day_parts.dart';
 import 'object.dart';
@@ -49,10 +50,12 @@ class EmdDays<T> extends StatelessWidget {
       label: label,
       child: Relief(
         dent: true,
+        edge: context.keyEdge,
         shape: const ReliefShape.round(30),
         fill: EmdFill.flat(c.well),
         child: Padding(
-          padding: const EdgeInsets.all(6),
+          // so little that each of seven days is as wide as a finger on a usual phone
+          padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 5),
           child: Row(children: [for (final d in days) Expanded(child: _day(context, d))]),
         ),
       ),
@@ -245,7 +248,7 @@ class _EmdStepperState extends State<EmdStepper> {
           children: [
             _key(context, EmdIcons.dash, widget.less, -widget.step),
             ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 44),
+              constraints: const BoxConstraints(minWidth: EmdSpace.target),
               child: Semantics(
                 liveRegion: true,
                 child: Text(
@@ -276,7 +279,7 @@ class _EmdStepperState extends State<EmdStepper> {
         flat: to == null,
         fill: context.c.face,
         child: SizedBox.square(
-          dimension: 44,
+          dimension: EmdSpace.target,
           child: Center(child: Ic(icon, size: 18, color: to == null ? context.c.faint : context.c.muted)),
         ),
       ),

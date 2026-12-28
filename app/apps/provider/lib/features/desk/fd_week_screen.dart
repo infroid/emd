@@ -45,7 +45,9 @@ class _FdWeekScreenState extends ConsumerState<FdWeekScreen> with Busy {
           Pane([
             EmdDays<int>(
               label: w.day,
-              days: [for (var i = 0; i < 6; i++) _dayItem(context, i, week)],
+              days: [
+                for (var i = 0; i < (MediaQuery.sizeOf(context).width < 360 ? 5 : 6); i++) _dayItem(context, i, week),
+              ],
               chosen: _day,
               onChanged: (i) => setState(() => _day = i),
             ),
@@ -54,7 +56,7 @@ class _FdWeekScreenState extends ConsumerState<FdWeekScreen> with Busy {
               EmdPills<String>(
                 label: w.deskDoctor,
                 slide: !context.wide,
-                options: [for (final d in doctors) (d.id, d.name)],
+                options: [for (final d in doctors) (d.id, d.short)],
                 chosen: {_line},
                 onChanged: (id) => setState(() => _line = id),
               ),
@@ -81,7 +83,7 @@ class _FdWeekScreenState extends ConsumerState<FdWeekScreen> with Busy {
                     EmdRow(
                       s.name!,
                       lead: EmdAvatar(initialsOf(s.name!)),
-                      sub: [context.say.clock(s.at), s.from].join(', '),
+                      value: context.say.clock(s.at),
                       onPressed: () => context.sheet<void>((_) => MoveSheet(day: _day, slot: s)),
                     ),
                 ],

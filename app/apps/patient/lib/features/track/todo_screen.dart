@@ -43,7 +43,7 @@ class TodoScreen extends ConsumerWidget {
                 ].join(', '),
                 children: open.isEmpty
                     ? [const EmdObject(Obj.tick, size: 72), DiscTitle(w.trackAllDone)]
-                    : [DiscNumber('${open.length}'), DiscSmall(w.trackLeftWord)],
+                    : [DiscNumber(w.trackOf(done.length, all.length)), DiscSmall(w.trackDone.toLowerCase())],
               ),
               const Gap.group(),
               EmdSlab(children: [for (final s in all) _row(context, ref, s, today)]),

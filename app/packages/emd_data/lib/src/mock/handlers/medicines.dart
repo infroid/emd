@@ -25,7 +25,7 @@ final Map<String, Handler> medicinesHandlers = {
 };
 
 /// What only the server knows. The form does not send it.
-const _kept = {'id', 'status', 'refillsLeft', 'pack'};
+const _kept = {'id', 'status', 'refillsLeft', 'pack', 'addedAt'};
 
 List<Json> _all(MockCall c) => c.server.list('listMedicines');
 Json _medicine(MockCall c) => c.server.find(_all(c), c.path['medicineId'], 'medicine_not_found');
@@ -37,7 +37,13 @@ List<Json> _taken(MockCall c) => [
 
 Object? _add(MockCall c) {
   _check(c.body);
-  final all = _all(c), added = <String, dynamic>{'id': c.server.newId('med'), 'status': 'active', ...c.body};
+  final all = _all(c),
+      added = <String, dynamic>{
+        'id': c.server.newId('med'),
+        'status': 'active',
+        ...c.body,
+        'addedAt': c.now.toUtc().toIso8601String(),
+      };
   all.insert(all.lastIndexWhere((m) => m['status'] == 'active') + 1, added);
   return added;
 }

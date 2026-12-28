@@ -29,9 +29,11 @@ class _FdTodayScreenState extends ConsumerState<FdTodayScreen> {
       value: ref.watch(deskProvider),
       retry: () => ref.invalidate(deskProvider),
       numbers: (day) => [
-        ('${day.allWaiting}', w.deskWaiting),
-        ('${day.allSeen}', w.deskSeen),
-        (context.say.money(day.due * 100), w.deskDue),
+        if (context.wide) ...[
+          ('${day.allWaiting}', w.deskWaiting),
+          ('${day.allSeen}', w.deskSeen),
+          (context.say.money(day.due * 100), w.deskDue),
+        ],
       ],
       acts: [
         Act(w.deskAddWalkIn, EmdIcons.personPlus, () => context.open('fdWalkIn'), main: true),

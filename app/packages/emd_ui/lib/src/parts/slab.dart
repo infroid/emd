@@ -100,6 +100,7 @@ class _OnFill extends StatelessWidget {
     colors: context.c.onFill,
     still: context.still,
     outlined: context.outlined,
+    clearEdges: EmdScope.of(context).clearEdges,
     side: context.side,
     child: DefaultTextStyle.merge(
       style: const TextStyle(color: EmdColors.on),

@@ -55,5 +55,5 @@ abstract final class Notice {
 /// What the terms say in short. The first two are limits that have to be read, so they are not folded away.
 abstract final class Terms {
   static const shown = {'doctors': Obj.stethoscope, 'pharmacies': Obj.shop};
-  static const folded = {'scores': Obj.heartmonitor, 'fees': Obj.receipt, 'adults': Obj.people};
+  static const folded = {'diagnosis': Obj.heartmonitor, 'fees': Obj.receipt, 'adults': Obj.people};
 }

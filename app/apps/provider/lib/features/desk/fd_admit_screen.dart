@@ -44,7 +44,7 @@ class _FdAdmitScreenState extends ConsumerState<FdAdmitScreen> {
           Pane(
             [
               EmdRow(w.deskAskedBy('Dr. Neha Sheikh'), obj: Obj.doctor, sub: w.deskAskedFor),
-              EmdSection(w.deskBed),
+              EmdSection(w.deskBedADay),
               EmdSlab(
                 choice: true,
                 label: w.deskBed,
@@ -55,7 +55,6 @@ class _FdAdmitScreenState extends ConsumerState<FdAdmitScreen> {
                       sub: free == 0 ? w.deskNoBed : w.deskBedsFree(free),
                       subTone: free == 0 ? Tone.warn : Tone.muted,
                       value: context.say.money(price * 100),
-                      unit: w.deskADay,
                       picked: kind == _bed,
                       onPressed: free == 0 ? null : () => setState(() => _bed = kind),
                     ),

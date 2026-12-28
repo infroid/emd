@@ -48,7 +48,7 @@ class _DxReportsScreenState extends ConsumerState<DxReportsScreen> with Busy {
         return [
           Pane(
             [
-              EmdRow(now.patient, lead: PatientFace(now.patient), sub: '${now.name}, ${now.when}'),
+              EmdRow(now.patient, lead: PatientFace(now.patient), sub: now.name, when: now.when),
               const Gap(),
               EmdSlab.pad(
                 children: [

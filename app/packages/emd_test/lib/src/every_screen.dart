@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
@@ -42,7 +43,7 @@ void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app,
         testWidgets('fits: $words', (tester) async {
           final handle = tester.ensureSemantics();
           await openPhone(tester, app(first), size: size, letters: letters, dark: dark, signedIn: !screen.open);
-          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
           await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
           handle.dispose();
         });
@@ -71,7 +72,7 @@ void testEveryScreenWide(List<EmdScreen> screens, Widget Function(String first) 
         testWidgets('fits: $words', (tester) async {
           final handle = tester.ensureSemantics();
           await openPhone(tester, app(first), size: size, dark: dark, signedIn: !screen.open);
-          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
           await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
           handle.dispose();
           final look = LookCount.of(tester);
@@ -83,22 +84,25 @@ void testEveryScreenWide(List<EmdScreen> screens, Widget Function(String first) 
   }
 }
 
-/// Draws every screen as a PNG, to look at: `flutter test test/pictures_test.dart --dart-define=OUT=/some/folder`, also with `WIDTH=320` or
-/// `LETTERS=200`. `WIDTH=1280` draws the computer, `LANGUAGE=hi` the Hindi words.
+/// Draws every screen as a PNG, to look at: `flutter test test/pictures_test.dart --dart-define=OUT=/some/folder`, also with `WIDTH=320`,
+/// `WIDTH=1280` (a computer), `LETTERS=200`, `LANGUAGE=hi`, `SIDE=light`, `EDGES=true`, or how things stand: `STATE=empty`, `clinic` (new,
+/// with a prescription of today), `offline` or `failing`.
 void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app) {
   const out = String.fromEnvironment('OUT'), width = int.fromEnvironment('WIDTH', defaultValue: 390);
   const letters = int.fromEnvironment('LETTERS', defaultValue: 100) / 100;
+  const side = String.fromEnvironment('SIDE'), state = String.fromEnvironment('STATE');
+  const edges = bool.fromEnvironment('EDGES');
   if (out.isEmpty) return;
   setUpAll(loadLetters);
   for (final screen in _chosen(screens)) {
-    for (final dark in [false, true]) {
+    for (final dark in [if (side != 'dark') false, if (side != 'light') true]) {
       testWidgets('${screen.name} ${dark ? 'dark' : 'light'}', (tester) async {
         const size = width >= 900
             ? Size(width * 1.0, 800)
             : width < 360
             ? Size(320, 640)
             : Size(390, 844);
-        await openPhone(
+        final phone = await openPhone(
           tester,
           app(addressOf(screen)),
           dark: dark,
@@ -107,7 +111,13 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
           letters: letters,
           language: const String.fromEnvironment('LANGUAGE', defaultValue: 'en'),
           signedIn: !screen.open,
+          change: (s) => s
+            ..empty = state == 'empty' || state == 'clinic'
+            ..fromClinic = state == 'clinic'
+            ..offline = state == 'offline'
+            ..failing = state == 'failing',
         );
+        if (edges) phone.memory.read(phoneSettingsProvider.notifier).setClearEdges(true);
         await loadPictures(tester);
         await tester.pump(const Duration(seconds: 1));
         await savePicture(tester, '$out/${dark ? 'dark' : 'light'}/${screen.name}.png');

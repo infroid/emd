@@ -21,9 +21,8 @@ class NewAmount extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdDial.parts(
-          const [RingPart.todo],
-          size: 190,
+        EmdDial.plain(
+          size: 168,
           label: '${w.doseAmount}: $words',
           children: [EmdObject(medicineObj(d.form!), size: 60), DiscTitle(dose == null ? '?' : words)],
         ),

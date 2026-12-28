@@ -58,9 +58,8 @@ class _InOrder extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdDial.share(
-          1,
-          size: 180,
+        EmdDial.plain(
+          size: 148,
           label: w.emergencySayFirst(first.name, relation),
           onPressed: () => _change(context, first),
           children: [EmdAvatar(initialsOf(first.name), pic: pictureOf(first.name), size: 92)],

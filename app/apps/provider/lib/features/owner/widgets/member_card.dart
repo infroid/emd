@@ -60,15 +60,14 @@ class _MemberCardState extends ConsumerState<MemberCard> with Busy {
             children: [
               EmdRow(
                 m.passkey ? w.ownerPasskey : w.ownerNoPasskey,
-                icon: EmdIcons.fingerprint,
+                obj: Obj.fingerprint,
                 sub: m.passkey ? w.ownerPasskeyWhat : w.ownerNoPasskeyWhat,
                 subTone: m.passkey ? Tone.muted : Tone.warn,
               ),
-              if (m.role == StaffRole.doctor)
-                EmdRow(w.ownerRegistered, icon: EmdIcons.patchCheck, sub: w.ownerRegisteredWhat),
+              if (m.role == StaffRole.doctor) EmdRow(w.ownerRegistered, obj: Obj.idcard, sub: w.ownerRegisteredWhat),
               EmdRow(
                 w.ownerDevice,
-                icon: EmdIcons.phone,
+                obj: Obj.mobile,
                 sub: w.ownerDeviceSeen,
                 end: EmdButton.quiet(
                   w.ownerSignOutThere,
@@ -76,7 +75,7 @@ class _MemberCardState extends ConsumerState<MemberCard> with Busy {
                   onPressed: () => context.toast(w.ownerSignedOutThere),
                 ),
               ),
-              if (m.ends != null) EmdRow(w.ownerEnds, icon: EmdIcons.calendar, value: m.ends),
+              if (m.ends != null) EmdRow(w.ownerEnds, obj: Obj.calendar, value: m.ends),
             ],
           ),
         const Gap(),

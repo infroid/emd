@@ -23,7 +23,7 @@ class DoctorColumn extends ConsumerWidget {
         EmdRow(
           d.name,
           lead: EmdAvatar(initialsOf(d.name), pic: pictureOf(d.name)),
-          sub: d.lateBy == 0 ? w.deskOnTime(d.subject, d.room) : w.deskLateBy(d.lateBy),
+          sub: d.lateBy == 0 ? w.deskOnTime(d.subject) : w.deskLateBy(d.lateBy),
           subTone: d.lateBy == 0 ? Tone.muted : Tone.warn,
           onPressed: () => context.open('fdLate', {'id': d.id}),
         ),
@@ -94,10 +94,11 @@ class TokenRow extends StatelessWidget {
           : late
           ? w.deskCalledTwice
           : t.state == TokenState.booked
-          ? w.deskNotHere(when)
+          ? w.deskNotHere
           : [when, if (t.why.isNotEmpty) t.why].join(', '),
       subTone: t.unwell || late ? Tone.bad : Tone.muted,
-      end: t.paid == Paid.due ? EmdStatus(context.say.money(t.fee * 100), tone: Tone.warn) : EmdStatus(w.deskPaid),
+      end: t.paid == Paid.due ? EmdStatus(context.say.money(t.fee * 100), tone: Tone.warn) : null,
+      opens: true,
       onPressed: () => openToken(context, t.id),
     );
   }

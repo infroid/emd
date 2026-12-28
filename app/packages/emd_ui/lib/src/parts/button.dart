@@ -116,7 +116,7 @@ class EmdButton extends StatelessWidget {
       fill: filled ? (kind == ButtonKind.primary ? c.violet : c.danger) : null,
       focusNode: focusNode,
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: small ? 44 : 56, minWidth: wide ? double.infinity : 0),
+        constraints: BoxConstraints(minHeight: small ? EmdSpace.target : 56, minWidth: wide ? double.infinity : 0),
         child: Padding(
           padding: small
               ? const EdgeInsets.symmetric(horizontal: 18, vertical: 6)

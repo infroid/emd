@@ -9,11 +9,5 @@ final incomingShareProvider = Provider.autoDispose.family<AsyncValue<IncomingSha
       .whenData((family) => family.shares.where((s) => s.id == id && s.endsAt.isAfter(now)).firstOrNull);
 });
 
-/// How much of the time from [start] to [end] is left, from 0 to 1.
-double shareLeft(DateTime start, DateTime end, DateTime now) {
-  final all = end.difference(start).inSeconds;
-  return all <= 0 ? 0 : (end.difference(now).inSeconds / all).clamp(0, 1).toDouble();
-}
-
 /// "Meera" of "Meera Patel".
 String firstName(String name) => name.split(' ').first;

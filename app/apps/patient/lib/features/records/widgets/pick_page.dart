@@ -18,9 +18,8 @@ class PickPage extends ConsumerWidget {
     return EmdPage(
       head: EmdHead(w.recordsAdd, leading: const BackKey()),
       children: [
-        EmdDial.share(
-          0,
-          size: 220,
+        EmdDial.plain(
+          size: 196,
           label: w.recordsSayCamera,
           onPressed: upload.camera,
           children: [const EmdObject(Obj.camera, size: 104), DiscTitle(w.recordsCamera)],

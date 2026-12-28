@@ -171,5 +171,6 @@
   "startOfficerName": "Name",
   "startOfficerNone": "Not named yet",
   "startOfficerAddress": "Address",
-  "startAfterSignIn": "Once signed in, you can send it from Help."
+  "startAfterSignIn": "Once signed in, you can send it from Help.",
+  "startLanguage": "Language"
 }

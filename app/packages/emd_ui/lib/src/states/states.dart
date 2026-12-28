@@ -87,7 +87,7 @@ class EmdStateLine extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 44),
+        constraints: const BoxConstraints(minHeight: EmdSpace.target),
         child: Row(
           spacing: 12,
           children: [

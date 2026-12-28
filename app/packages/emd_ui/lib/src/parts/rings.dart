@@ -12,24 +12,26 @@ import '../tokens/type.dart';
 import 'object.dart';
 import 'ring.dart';
 
-/// What the ring of a small dial says. Without one the ring stays empty.
+/// What the ring of a small dial says. It means what the ring of [EmdDial] means: how much is done, or where a reading lies against its
+/// target. For anything else (time left, a count, a stock, an age, a grade) leave it out: then there is no ring at all.
 @immutable
 sealed class RingFill {
   const RingFill();
 }
 
-/// How much of something, from 0 to 1.
+/// How much is done, from 0 to 1. Full is finished.
 class RingShare extends RingFill {
   const RingShare(this.share);
   final double share;
 }
 
-/// A value on a scale, with the target marked.
+/// A value on a scale, with the target marked. Without a target there is nothing to compare, so no ring is drawn.
 class RingGauge extends RingFill {
   const RingGauge(this.value, {required this.min, required this.max, this.lo, this.hi});
   final double value, min, max;
   final double? lo, hi;
   double at(double v) => ((v - min) / (max - min)).clamp(0.0, 1.0);
+  bool get hasTarget => lo != null || hi != null;
 }
 
 /// One piece for each: the doses of a day.
@@ -38,7 +40,8 @@ class RingPieces extends RingFill {
   final List<RingPart> parts;
 }
 
-/// The dial, small: the ring says how much, the disc says of what. In [EmdRings], or alone at the end of a row.
+/// The dial, small: the ring says how much is done or how a reading stands, the disc says of what. In [EmdRings], or alone in a row.
+/// Without a [fill] there is no ring: a round key when [raised] is set, a dish in front of a row, else only what it holds.
 class EmdMiniDial extends StatelessWidget {
   const EmdMiniDial({
     super.key,
@@ -51,6 +54,7 @@ class EmdMiniDial extends StatelessWidget {
     this.size = 88,
     this.pressed = false,
     this.flat = false,
+    this.raised = false,
     this.label,
   });
 
@@ -61,7 +65,8 @@ class EmdMiniDial extends StatelessWidget {
       icon = null,
       size = 54,
       pressed = false,
-      flat = false;
+      flat = false,
+      raised = false;
 
   final RingFill? fill;
   final RingPart tone;
@@ -76,18 +81,55 @@ class EmdMiniDial extends StatelessWidget {
   /// In front of a row: what lies on a slab is not raised once more.
   final bool flat;
 
+  /// It can be pressed, so its disc stands up. Without a ring it looks like any other key.
+  final bool raised;
+
   /// What a screen reader says. Left out inside [EmdRings], where the item has one.
   final String? label;
 
+  bool get _isPlain => switch (fill) {
+    null => true,
+    final RingGauge gauge => !gauge.hasTarget,
+    _ => false,
+  };
+
   @override
   Widget build(BuildContext context) {
+    final dial = _isPlain ? _plain(context) : _ring(context);
+    return label == null
+        ? ExcludeSemantics(child: dial)
+        : Semantics(image: true, label: label, excludeSemantics: true, child: dial);
+  }
+
+  Widget _plain(BuildContext context) {
+    final c = context.c;
+    final up = raised && !pressed && !flat;
+    final body = SizedBox.square(
+      dimension: size,
+      child: Center(child: _inside(c, size * .98)),
+    );
+    if (!raised && !flat) return body;
+    return Relief(
+      up: up,
+      dent: !up,
+      e: 8,
+      deep: 4,
+      quick: pressed,
+      edge: up ? context.keyEdge : null,
+      shape: const ReliefShape.pill(),
+      fill: EmdFill.flat(up ? c.bg : c.well),
+      child: body,
+    );
+  }
+
+  Widget _ring(BuildContext context) {
     final c = context.c, f = fill;
     final share = switch (f) {
       RingShare(:final share) => share.clamp(0.0, 1.0),
       RingGauge(:final value) => f.at(value),
       _ => 0.0,
     };
-    final dial = Relief(
+    return Relief(
       dent: true,
       deep: 4,
       shape: const ReliefShape.pill(),
@@ -105,9 +147,7 @@ class EmdMiniDial extends StatelessWidget {
               from: f is RingGauge ? -135 : 0,
               to: f is RingGauge ? 135 : 360,
               share: drawn,
-              range: f is RingGauge && (f.lo != null || f.hi != null)
-                  ? (f.at(f.lo ?? f.min), f.at(f.hi ?? f.max))
-                  : null,
+              range: f is RingGauge ? (f.at(f.lo ?? f.min), f.at(f.hi ?? f.max)) : null,
               tone: tone,
               width: 22,
             ),
@@ -115,32 +155,30 @@ class EmdMiniDial extends StatelessWidget {
           ),
           child: Center(
             child: Relief(
-              up: !pressed && !flat,
+              up: raised && !pressed && !flat,
               dent: pressed,
               e: 4,
               deep: 3,
               quick: pressed,
+              edge: raised ? context.keyEdge : null,
               shape: const ReliefShape.pill(),
-              fill: c.face,
+              fill: raised ? c.face : null,
               child: SizedBox.square(
                 dimension: size * .7,
-                child: Center(child: _inside(c)),
+                child: Center(child: _inside(c, size * .7)),
               ),
             ),
           ),
         ),
       ),
     );
-    return label == null
-        ? ExcludeSemantics(child: dial)
-        : Semantics(image: true, label: label, excludeSemantics: true, child: dial);
   }
 
-  Widget _inside(EmdColors c) {
-    final disc = size * .7;
+  /// [disc] is how wide the part is that it lies on.
+  Widget _inside(EmdColors c, double disc) {
     if (number != null) {
       return Padding(
-        padding: const EdgeInsets.all(5),
+        padding: EdgeInsets.all(_isPlain ? 12 : 5),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Column(
@@ -148,7 +186,7 @@ class EmdMiniDial extends StatelessWidget {
             children: [
               Text(
                 number!,
-                style: (size > 60 ? EmdType.head : EmdType.small.strong).digits.copyWith(
+                style: (size > 60 ? (_isPlain ? EmdType.title : EmdType.head) : EmdType.small.strong).digits.copyWith(
                   height: 1.15,
                   letterSpacing: -.4,
                   color: c.fg,
@@ -205,8 +243,8 @@ class RingItem {
   final String? say;
 }
 
-/// Small dials side by side, for things you know by sight: medicines, readings, people. A last row that is not full stands in the
-/// middle. The whole group counts as one raised part.
+/// Small dials side by side, for things you know by sight: medicines, readings, people. One with a ring may stand next to one without. A
+/// last row that is not full stands in the middle. The whole group counts as one raised part.
 class EmdRings extends StatelessWidget {
   const EmdRings(this.items, {super.key, this.columns = 3, this.size = 88});
   final List<RingItem> items;
@@ -251,6 +289,7 @@ class _Ring extends StatelessWidget {
           icon: item.icon,
           size: size,
           pressed: down,
+          raised: item.onPressed != null,
         ),
         const SizedBox(height: 10),
         Text(

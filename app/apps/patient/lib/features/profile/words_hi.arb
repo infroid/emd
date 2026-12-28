@@ -29,7 +29,6 @@
   "profileSayDevices": "डिवाइस, माप कहाँ से आती है",
   "profileThisPhone": "यह फ़ोन",
   "profileSayThisPhone": "यह फ़ोन, इस पर क्या चलता है",
-  "profileDarkTheme": "गहरा रंग",
   "profileLanguageName": "हिन्दी",
   "profileHelp": "मदद",
   "profileLaws": "कानून",
@@ -102,5 +101,12 @@
   "profileBackupOffAsk": "बैकअप बंद करें?",
   "profileBackupOffSub": "आपकी माप सिर्फ़ इस फ़ोन पर रहेगी।",
   "profileBackupOff": "बंद करें",
-  "profileBackupIsOff": "बैकअप बंद है"
+  "profileBackupIsOff": "बैकअप बंद है",
+  "profileLook": "दिखावट",
+  "profileSayLook": "दिखावट, हल्की या गहरी, और साफ़ किनारे",
+  "profileLookPhone": "फ़ोन जैसी",
+  "profileLookLight": "हल्की",
+  "profileLookDark": "गहरी",
+  "profileClearEdges": "साफ़ किनारे",
+  "profileClearEdgesWhy": "तेज़ धूप के लिए"
 }

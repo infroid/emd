@@ -7073,7 +7073,7 @@
     "tags": [
      "records"
     ],
-    "summary": "All 23 body parts with score, state, key values and records",
+    "summary": "All 23 body parts with their key values and records, and with score and state once a clinician has approved these",
     "responses": {
      "200": {
       "description": "Full objects. The app sorts and searches them",
@@ -14115,6 +14115,11 @@
       "type": "string",
       "description": "The person's own words"
      },
+     "addedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it came into this list. A dose that was due before is not asked for and not missed"
+     },
      "refillsLeft": {
       "type": "integer",
       "description": "Of the prescription. 0: ask the prescriber. Left out: no prescription is known"
@@ -16257,11 +16262,9 @@
    },
    "BodyPart": {
     "type": "object",
-    "description": "Not a diagnosis. The score comes from the lab values and papers in the records. Readings stay on the phone and are not in it, and neither are values nobody checked. How it is worked out, every score and every state have to be checked by a clinician\n",
+    "description": "Not a diagnosis. The score comes from the lab values and papers in the records. Readings stay on the phone and are not in it, and neither are values nobody checked. Without a score and a state the app shows the values and the records only\n",
     "required": [
      "id",
-     "score",
-     "state",
      "values",
      "records",
      "speciality",
@@ -16273,10 +16276,11 @@
      },
      "score": {
       "type": "integer",
-      "description": "0 to 100"
+      "description": "0 to 100. Left out until a clinician has approved how it is worked out"
      },
      "state": {
-      "$ref": "#/components/schemas/BodyPartState"
+      "$ref": "#/components/schemas/BodyPartState",
+      "description": "Comes and goes with the score"
      },
      "values": {
       "type": "array",

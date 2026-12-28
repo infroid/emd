@@ -125,16 +125,14 @@ class ConsentPicture extends StatelessWidget {
     );
   }
 
-  /// The number of days in a ring that empties while the consent runs.
+  /// How long it runs, or how much of it is left. Time is no progress, so it has no ring.
   RingItem _time(BuildContext context) {
     final w = context.words, given = facts.given, now = context.say.now;
     final span = given == null ? spanOf(facts.days) : spanUntil(given.endsAt, now), long = context.longOf(span);
-    final all = given?.endsAt.difference(given.at).inMinutes ?? 0;
     return RingItem(
       given == null ? w.consentIfYes : w.consentLeft,
       number: '${span.n}',
       unit: w.consentUnit(span.unit, span.n),
-      fill: RingShare(given == null || all == 0 ? 1 : given.endsAt.difference(now).inMinutes / all),
       say: given == null ? w.consentSayIfYes(long) : w.consentSayLeft(long),
     );
   }

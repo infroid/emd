@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../../../app/words.dart';
 import '../../../shared/record_words.dart';
 
-/// How many records of a list need a look, with a piece for each. Nothing at all when none does: fine is silent.
+/// How many records of a list need a look. Nothing at all when none does: fine is silent.
 class LookDial extends StatelessWidget {
   const LookDial(this.records, {super.key, required this.obj, required this.all});
   final List<HealthRecord> records;
@@ -15,15 +15,10 @@ class LookDial extends StatelessWidget {
   /// These are all of them. Else the number is only about these.
   final bool all;
 
-  /// More pieces than this are too thin to see.
-  static const _most = 24;
-
   @override
   Widget build(BuildContext context) {
-    final w = context.words, parts = [for (final r in records) _part(context, r)];
-    final look = parts.where((p) => p == RingPart.watch).length, n = records.length;
+    final w = context.words, look = records.where((r) => _needsLook(context, r)).length, n = records.length;
     if (look == 0) return const SizedBox();
-    final label = w.recordsNeedOf(look, '$n');
     final disc = [
       EmdObject(obj, size: 52),
       DiscNumber(context.say.number(look)),
@@ -31,17 +26,14 @@ class LookDial extends StatelessWidget {
     ];
     return Column(
       children: [
-        n > _most
-            ? EmdDial.share(look / n, tone: RingPart.watch, label: label, size: 208, children: disc)
-            : EmdDial.parts(parts, label: label, size: 208, children: disc),
+        EmdDial.plain(label: w.recordsNeedOf(look, '$n'), children: disc),
         const Gap.slab(),
       ],
     );
   }
 
-  RingPart _part(BuildContext context, HealthRecord r) => switch (context.remarkOnRecord(r)?.tone) {
-    Tone.warn || Tone.bad => RingPart.watch,
-    Tone.muted => RingPart.todo,
-    _ => RingPart.done,
+  bool _needsLook(BuildContext context, HealthRecord r) => switch (context.remarkOnRecord(r)?.tone) {
+    Tone.warn || Tone.bad => true,
+    _ => false,
   };
 }

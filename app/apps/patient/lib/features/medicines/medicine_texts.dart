@@ -82,6 +82,5 @@ extension MedicineTexts on BuildContext {
   }
 }
 
-/// How full the ring of a medicine is. Without a known pack it is drawn against 30, or more if there is more.
-double shareLeft(Medicine m, num left) => (left / wholeOf(m, left)).clamp(0, 1).toDouble();
+/// How many a pack holds. Without a known pack it is 30, or more if there is more.
 num wholeOf(Medicine m, num left) => m.pack?.amount ?? (left > 30 ? left : 30);

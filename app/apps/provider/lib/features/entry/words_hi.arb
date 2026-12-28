@@ -59,5 +59,7 @@
   "entryUntil": "{time} तक",
   "entryOffDuty": "ड्यूटी ख़त्म",
   "entryCheckedIn": "आप ड्यूटी पर हैं",
-  "entryCheckedOut": "{time} पर ड्यूटी ख़त्म"
+  "entryCheckedOut": "{time} पर ड्यूटी ख़त्म",
+  "entryEdges": "साफ़ किनारे",
+  "entryEdgesWhy": "तेज़ रोशनी के लिए"
 }

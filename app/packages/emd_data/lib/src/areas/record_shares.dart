@@ -31,7 +31,7 @@ class RecordAccessesNotifier extends PagedNotifier<RecordAccess> {
   }
 }
 
-/// All 23, with score, state, key values and records. What the phone measures is not in it.
+/// All 23, with key values and records, and with score and state once a clinician has approved these. What the phone measures is not in it.
 final bodyPartsProvider = FutureProvider.autoDispose<List<BodyPart>>(
   (ref) => ask(() => ref.watch(apiProvider).records.listBodyParts()),
 );

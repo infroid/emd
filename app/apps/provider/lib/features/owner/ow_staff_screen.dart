@@ -27,7 +27,9 @@ class _OwStaffScreenState extends ConsumerState<OwStaffScreen> with Picks {
       root: RoleScope.of(context) == StaffRole.owner,
       value: ref.watch(staffProvider),
       retry: () => ref.invalidate(staffProvider),
-      numbers: (all) => [('${all.length}', w.ownerPeopleWord), ('${all.where((m) => m.on).length}', w.ownerHereNow)],
+      numbers: (all) => context.wide
+          ? [('${all.length}', w.ownerPeopleWord), ('${all.where((m) => m.on).length}', w.ownerHereNow)]
+          : const [],
       acts: [
         Act(
           w.ownerInvite,

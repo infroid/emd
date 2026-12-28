@@ -2,7 +2,7 @@ import 'package:emd_core/emd_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../clock.dart';
-import 'samples/dose_samples.dart' show usesSamples;
+import 'samples/dose_samples.dart' show samplesProvider;
 import 'samples/plan_samples.dart';
 
 /// What the person wants to track, or was asked to.
@@ -10,7 +10,7 @@ final trackPlanProvider = NotifierProvider<TrackPlan, List<TrackItem>>(TrackPlan
 
 class TrackPlan extends Notifier<List<TrackItem>> {
   @override
-  List<TrackItem> build() => usesSamples ? samplePlan : const [];
+  List<TrackItem> build() => ref.watch(samplesProvider) ? samplePlan : const [];
 
   void set(TrackItem item) {
     final i = state.indexWhere((t) => t.measure == item.measure);
@@ -23,7 +23,7 @@ final remindersProvider = NotifierProvider<Reminders, List<Reminder>>(Reminders.
 
 class Reminders extends Notifier<List<Reminder>> {
   @override
-  List<Reminder> build() => usesSamples ? sampleReminders : _ours;
+  List<Reminder> build() => ref.watch(samplesProvider) ? sampleReminders : _ours;
 
   /// What the app offers by itself. The person can move them and switch them off.
   static const _ours = [
@@ -62,7 +62,7 @@ final stepsProvider = NotifierProvider<Steps, List<Step>>(Steps.new);
 
 class Steps extends Notifier<List<Step>> {
   @override
-  List<Step> build() => usesSamples ? sampleSteps(ref.watch(clockProvider).now()) : const [];
+  List<Step> build() => ref.watch(samplesProvider) ? sampleSteps(ref.watch(clockProvider).now()) : const [];
 
   void add(Step step) => state = [...state, step];
 

@@ -58,22 +58,6 @@
   },
   "medicinesNoneLeft": "None left",
   "medicinesLow": "Running low",
-  "medicinesOfPack": "of {amount} left",
-  "@medicinesOfPack": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "medicinesUnitLeft": "{unit} left",
-  "@medicinesUnitLeft": {
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "medicinesSayOf": "{left} of {amount} left",
   "@medicinesSayOf": {
     "placeholders": {
@@ -699,5 +683,6 @@
   },
   "medicinesNothingToShare": "Nothing to share yet",
   "medicinesNothingToShareDo": "Add a medicine first. Then a meal plan can match it.",
-  "medicinesOnWay": "On its way"
+  "medicinesOnWay": "On its way",
+  "medicinesTakenToday": "taken today"
 }

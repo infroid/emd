@@ -59,5 +59,7 @@
   "entryUntil": "Until {time}",
   "entryOffDuty": "Checked out",
   "entryCheckedIn": "You are on duty",
-  "entryCheckedOut": "Checked out at {time}"
+  "entryCheckedOut": "Checked out at {time}",
+  "entryEdges": "Clear edges",
+  "entryEdgesWhy": "For bright light"
 }

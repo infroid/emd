@@ -93,9 +93,7 @@ class _StudyState extends ConsumerState<_Study> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Center(
-          child: EmdDial.parts(
-            [for (var i = 0; i < levels; i++) i < level ? RingPart.done : RingPart.todo],
-            size: 200,
+          child: EmdDial.plain(
             label: w.researchSaySure(sure, level, levels),
             children: [EmdObject(studyObj(s), size: 64), DiscTitle(sure)],
           ),

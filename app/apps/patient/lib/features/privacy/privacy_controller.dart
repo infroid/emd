@@ -14,12 +14,6 @@ class Viewer {
   /// Empty for the one page a doctor got.
   final List<RecordKind> kinds;
   final DateTime from, until;
-
-  /// How much of the time is left, from 0 to 1.
-  double leftAt(DateTime now) {
-    final all = until.difference(from).inMinutes;
-    return all <= 0 ? 0 : (until.difference(now).inMinutes / all).clamp(0, 1).toDouble();
-  }
 }
 
 /// Everybody who can see records now, the one that ends first in front.

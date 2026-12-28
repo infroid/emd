@@ -68,6 +68,7 @@ class _FdLateScreenState extends ConsumerState<FdLateScreen> with Busy {
                   children: [
                     EmdRow(
                       w.deskWaitingHere,
+                      obj: Obj.people,
                       sub: w.deskPeople(here),
                       end: EmdSwitch(
                         label: w.deskWaitingHere,
@@ -77,6 +78,7 @@ class _FdLateScreenState extends ConsumerState<FdLateScreen> with Busy {
                     ),
                     EmdRow(
                       w.deskComing,
+                      obj: Obj.home,
                       sub: w.deskPeople(coming),
                       end: EmdSwitch(label: w.deskComing, on: _coming, onChanged: (on) => setState(() => _coming = on)),
                     ),

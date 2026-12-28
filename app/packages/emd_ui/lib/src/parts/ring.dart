@@ -26,7 +26,8 @@ enum RingPart {
   };
 }
 
-/// Draws the tube of colour in the groove of a dial. All angles in degrees, clockwise from the top.
+/// Draws what lies in the groove of a dial: a tube of colour as long as what is done, or, for a reading, the stretch of the target with a
+/// bead where the reading lies. So nobody takes a reading for progress. All angles in degrees, clockwise from the top.
 class RingPainter extends CustomPainter {
   const RingPainter({
     required this.c,
@@ -44,7 +45,7 @@ class RingPainter extends CustomPainter {
   final List<RingPart>? parts;
   final double from, to, share;
 
-  /// The target, as two shares of the way.
+  /// The target of a reading, as two shares of the way. Then [share] is a place and no length.
   final (double, double)? range;
   final RingPart tone;
 
@@ -65,10 +66,20 @@ class RingPainter extends CustomPainter {
     if (r != null) {
       final band = _paint(RingPart.done, size, k)
         ..shader = null
-        ..color = c.action.withValues(alpha: c.isDark ? .5 : .3);
+        ..color = c.action.withValues(alpha: c.isDark ? .62 : .42);
       _arc(canvas, size, k, from + all * r.$1, from + all * r.$2, band);
+      _bead(canvas, size, k, from + all * share);
+      return;
     }
     if (share > 0) _arc(canvas, size, k, from, from + all * share, _paint(tone, size, k));
+  }
+
+  /// A round bead with an edge of the sheet, so that it stands out on the target too.
+  void _bead(Canvas canvas, Size size, double k, double at) {
+    final a = (at - 90) * math.pi / 180, place = size.center(Offset(math.cos(a), math.sin(a)) * 114 * k);
+    canvas
+      ..drawCircle(place, (width * .5 + 11) * k, Paint()..color = c.bg)
+      ..drawCircle(place, (width * .5 + 5) * k, Paint()..color = tone == RingPart.todo ? c.muted : tone.of(c));
   }
 
   Paint _paint(RingPart p, Size size, double k) {

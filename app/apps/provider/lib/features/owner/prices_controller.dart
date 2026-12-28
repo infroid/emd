@@ -1,3 +1,4 @@
+import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -5,7 +6,8 @@ import '../../shared/sample_desk.dart';
 
 @immutable
 class Price {
-  const Price(this.group, this.name, this.price, {this.was});
+  const Price(this.group, this.name, this.price, this.obj, {this.was});
+  final Obj obj;
 
   /// `visits`, `care` or `papers`.
   final String group, name;
@@ -20,17 +22,17 @@ final pricesProvider = AsyncNotifierProvider<PricesKeeper, List<Price>>(PricesKe
 class PricesKeeper extends SampleDesk<List<Price>> {
   @override
   List<Price> filled() => const [
-    Price('visits', 'First visit', 500),
-    Price('visits', 'Follow-up in 7 days', 0),
-    Price('visits', 'Child, first visit', 600),
-    Price('care', 'ECG', 300),
-    Price('care', 'Dressing', 150),
-    Price('care', 'Nebuliser', 120),
-    Price('papers', 'Fitness certificate', 200),
+    Price('visits', 'First visit', 500, Obj.stethoscope),
+    Price('visits', 'Follow-up in 7 days', 0, Obj.calendar),
+    Price('visits', 'Child, first visit', 600, Obj.people),
+    Price('care', 'ECG', 300, Obj.heartmonitor),
+    Price('care', 'Dressing', 150, Obj.patch),
+    Price('care', 'Nebuliser', 120, Obj.nebulizer),
+    Price('papers', 'Fitness certificate', 200, Obj.report),
   ];
   @override
   List<Price> empty() => const [];
 
   Future<void> set(String name, int price) =>
-      change((all) => all.withOne((p) => p.name == name, (p) => Price(p.group, p.name, price, was: p.price)));
+      change((all) => all.withOne((p) => p.name == name, (p) => Price(p.group, p.name, price, p.obj, was: p.price)));
 }

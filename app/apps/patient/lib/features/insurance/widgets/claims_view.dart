@@ -41,7 +41,11 @@ class _WaitingDial extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = claim, sum = context.claimSum(c), status = context.claimStatus(c);
     return EmdDial.parts(
-      [for (final s in c.steps) s.doneOn == null ? RingPart.watch : RingPart.done],
+      [
+        for (final (i, s) in c.steps.indexed)
+          // the step it waits at is amber, the ones after it are still to come
+          s.doneOn != null ? RingPart.done : (i == c.stepsDone ? RingPart.watch : RingPart.todo),
+      ],
       size: 220,
       label: '${c.title}, $sum, ${c.provider}. $status',
       onPressed: () => showClaim(context, c),

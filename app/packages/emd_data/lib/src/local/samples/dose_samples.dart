@@ -1,9 +1,11 @@
 import 'package:emd_core/emd_core.dart';
 
-import '../../net/api.dart' show usesMock;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The made-up history belongs to the made-up person of the mock. With a real server the phone starts empty.
-const usesSamples = usesMock;
+import '../../net/api.dart' show mockServerProvider, usesMock;
+
+/// The made-up history belongs to the made-up person of the mock. With a real server, or for a new account, the phone starts empty.
+final samplesProvider = Provider<bool>((ref) => usesMock && !ref.watch(mockServerProvider).switches.empty);
 
 final sampleStock = <String, Stock>{
   'med1': const Stock(left: 18, alertAt: 14),

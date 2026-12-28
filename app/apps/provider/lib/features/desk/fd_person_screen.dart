@@ -3,7 +3,6 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../app/words.dart';
-import '../../shared/patient_words.dart';
 import 'people.dart';
 
 /// Who somebody is and when they came. The medical record is not here, and no setting brings it here.
@@ -23,13 +22,11 @@ class FdPersonScreen extends StatelessWidget {
       head: EmdHead(p.name, sub: '${p.age}, ${w.sex(p.sex)}', leading: const BackKey()),
       foot: EmdFoot(children: [EmdButton(w.deskBookVisit, onPressed: () => context.start('fdWeek'))]),
       children: [
-        Center(child: PatientFace.large(p.name)),
-        const Gap(),
-        EmdKeys([
-          KeyItem(w.callVerb, icon: EmdIcons.telephone, onPressed: () => context.toast(w.deskCallPretend)),
-          KeyItem(w.deskNewNumber, icon: EmdIcons.phone, onPressed: () => _changeNumber(context, p)),
-          KeyItem(w.deskCopy, icon: EmdIcons.files, onPressed: () => _askCopy(context)),
-        ], columns: 3),
+        EmdKeys.big([
+          KeyItem(w.callVerb, obj: Obj.phone, onPressed: () => context.toast(w.deskCallPretend)),
+          KeyItem(w.deskNewNumber, obj: Obj.mobile, onPressed: () => _changeNumber(context, p)),
+          KeyItem(w.deskCopy, obj: Obj.records, onPressed: () => _askCopy(context)),
+        ]),
         const Gap.slab(),
         EmdSlab.pad(
           children: [

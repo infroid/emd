@@ -44,6 +44,7 @@ class _OwPricesScreenState extends ConsumerState<OwPricesScreen> with Busy {
                   if (p.group == group)
                     EmdRow(
                       p.name,
+                      obj: p.obj,
                       sub: p.was == null ? null : w.ownerPriceWas(context.say.money(p.was! * 100)),
                       subTone: Tone.warn,
                       value: context.say.money(p.price * 100),

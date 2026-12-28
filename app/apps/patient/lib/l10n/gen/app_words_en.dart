@@ -3695,15 +3695,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String homeTakenOf(int taken, int all) {
-    return '$taken of $all doses taken';
-  }
-
-  @override
   String get homeNoAmount => 'No dose recorded, ask your prescriber';
-
-  @override
-  String get homeNoDoses => 'Your medicines will show here';
 
   @override
   String get homeAddMedicine => 'Add a medicine';
@@ -3893,6 +3885,42 @@ class AppWordsEn extends AppWords {
   @override
   String homeEventVisitOn(String day) {
     return 'Visit on $day confirmed';
+  }
+
+  @override
+  String get homePhotoOfRx => 'Photo of a prescription';
+
+  @override
+  String get homeNoDosesToday => 'No doses today';
+
+  @override
+  String get homeTodaysRx => 'Today’s prescription';
+
+  @override
+  String get homeOpen => 'Open';
+
+  @override
+  String get homeNext => 'Next';
+
+  @override
+  String get homeNotNow => 'Not now';
+
+  @override
+  String get homeStepContact => 'Add an emergency contact';
+
+  @override
+  String get homeStepContactWhy => 'Told when you press SOS';
+
+  @override
+  String get homeStepMedicalId => 'Fill in your Medical ID';
+
+  @override
+  String get homeStepMedicalIdWhy => 'For whoever helps you';
+
+  @override
+  String homeRxMedicines(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n medicines', one: '1 medicine');
+    return '$_temp0';
   }
 
   @override
@@ -4297,16 +4325,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get medicinesLow => 'Running low';
-
-  @override
-  String medicinesOfPack(String amount) {
-    return 'of $amount left';
-  }
-
-  @override
-  String medicinesUnitLeft(String unit) {
-    return '$unit left';
-  }
 
   @override
   String medicinesSayOf(String left, String amount) {
@@ -5016,6 +5034,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get medicinesOnWay => 'On its way';
+
+  @override
+  String get medicinesTakenToday => 'taken today';
 
   @override
   String get pharmacyTitle => 'Pharmacy';
@@ -6368,7 +6389,7 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(term, {
       'doctors': 'Doctors are independent',
       'pharmacies': 'Sold by licensed pharmacies',
-      'scores': 'Scores are not a diagnosis',
+      'diagnosis': 'The app makes no diagnosis',
       'fees': 'Fees show before you pay',
       'other': '18 or older',
     });
@@ -6380,7 +6401,7 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(term, {
       'doctors': 'Registered. An online visit can’t replace a physical exam.',
       'pharmacies': 'Some medicines need a prescription.',
-      'scores': 'They are wellness insights.',
+      'diagnosis': 'Ask a doctor before you act on a value.',
       'fees': 'Fees and refunds are both shown before you pay.',
       'other': 'A parent or guardian manages a child’s account.',
     });
@@ -7052,9 +7073,6 @@ class AppWordsEn extends AppWords {
   String get profileSayThisPhone => 'This phone, what works on it';
 
   @override
-  String get profileDarkTheme => 'Dark theme';
-
-  @override
   String get profileLanguageName => 'English';
 
   @override
@@ -7305,6 +7323,27 @@ class AppWordsEn extends AppWords {
 
   @override
   String get profileBackupIsOff => 'Backup is off';
+
+  @override
+  String get profileLook => 'Look';
+
+  @override
+  String get profileSayLook => 'Look, light or dark, and clear edges';
+
+  @override
+  String get profileLookPhone => 'As phone';
+
+  @override
+  String get profileLookLight => 'Light';
+
+  @override
+  String get profileLookDark => 'Dark';
+
+  @override
+  String get profileClearEdges => 'Clear edges';
+
+  @override
+  String get profileClearEdgesWhy => 'For bright sun';
 
   @override
   String get records => 'Records';
@@ -7862,7 +7901,7 @@ class AppWordsEn extends AppWords {
   String get recordsSaving => 'Saving…';
 
   @override
-  String get recordsDraftsNote => 'Unchecked values stay drafts, not in your scores';
+  String get recordsDraftsNote => 'Unchecked values stay drafts';
 
   @override
   String recordsFieldKind(String kind) {
@@ -7967,7 +8006,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String recordsPaperSavedWhere(String category) {
-    return 'It is in $category as a document only. Your scores do not change.';
+    return 'It is in $category as a document only.';
   }
 
   @override
@@ -8057,12 +8096,6 @@ class AppWordsEn extends AppWords {
   String get recordsScoreNote => 'The score is not a diagnosis. Ask a doctor before you act on it.';
 
   @override
-  String get recordsNoScores => 'No scores yet';
-
-  @override
-  String get recordsNoScoresWords => 'They come from your lab reports.';
-
-  @override
   String get recordsOf100 => 'of 100';
 
   @override
@@ -8128,6 +8161,33 @@ class AppWordsEn extends AppWords {
   @override
   String recordsMin(String value) {
     return 'min $value';
+  }
+
+  @override
+  String get recordsNoParts => 'Nothing here yet';
+
+  @override
+  String get recordsNoPartsWords => 'It fills from your lab reports.';
+
+  @override
+  String get recordsValuesNote => 'From your labs and papers. Not a diagnosis.';
+
+  @override
+  String get recordsAskList => 'Ask a doctor about';
+
+  @override
+  String get recordsAlsoAsk => 'Also ask about';
+
+  @override
+  String recordsValues(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n values',
+      one: '1 value',
+      zero: 'No values yet',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -8676,6 +8736,9 @@ class AppWordsEn extends AppWords {
   String get startAfterSignIn => 'Once signed in, you can send it from Help.';
 
   @override
+  String get startLanguage => 'Language';
+
+  @override
   String get trackTitle => 'Your health';
 
   @override
@@ -9016,9 +9079,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get trackAllDone => 'All done';
-
-  @override
-  String get trackLeftWord => 'left';
 
   @override
   String trackLate(int n) {
@@ -11451,4 +11511,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get notifySettings => 'Settings';
+
+  @override
+  String dosesTakenOf(int taken, int all) {
+    return '$taken of $all doses taken';
+  }
 }

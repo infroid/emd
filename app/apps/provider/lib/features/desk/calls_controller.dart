@@ -1,10 +1,19 @@
+import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/sample_desk.dart';
 
 /// Why the desk calls somebody: people without the app hear by phone what the others get as a message.
-enum CallKind { late, tomorrow, followUp, missed }
+enum CallKind {
+  late(Obj.clock),
+  tomorrow(Obj.calendar),
+  followUp(Obj.chat),
+  missed(Obj.people);
+
+  const CallKind(this.obj);
+  final Obj obj;
+}
 
 enum CallEnd { open, reached, noAnswer }
 

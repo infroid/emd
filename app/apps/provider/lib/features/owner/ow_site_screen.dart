@@ -55,8 +55,8 @@ class _OwSiteScreenState extends ConsumerState<OwSiteScreen> {
           EmdSection(w.ownerOnPage, first: context.wide),
           EmdSlab(
             children: [
-              EmdRow(w.ownerHours, icon: EmdIcons.clock, sub: w.ownerLiveAtOnce, onPressed: () => _to('suHours')),
-              EmdRow(w.ownerPrices, icon: EmdIcons.tag, sub: w.ownerLiveAtOnce, onPressed: () => _to('owPrices')),
+              EmdRow(w.ownerHours, icon: EmdIcons.clock, onPressed: () => _to('suHours')),
+              EmdRow(w.ownerPrices, icon: EmdIcons.tag, onPressed: () => _to('owPrices')),
               EmdRow(
                 w.ownerAbout,
                 icon: EmdIcons.chatText,

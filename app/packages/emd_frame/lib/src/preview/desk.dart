@@ -155,7 +155,11 @@ class _Device extends StatelessWidget {
           size: size,
           child: MediaQuery(
             data: MediaQuery.of(context).copyWith(size: size, padding: room, viewPadding: room),
-            child: EmdTheme(brightness: context.c.brightness, child: child),
+            child: EmdTheme(
+              brightness: context.c.brightness,
+              clearEdges: EmdScope.of(context).clearEdges,
+              child: child,
+            ),
           ),
         ),
       ),

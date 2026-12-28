@@ -232,5 +232,6 @@
   "newsBody": "{part} में बदलाव",
   "newsCopy": "आपके डेटा की कॉपी तैयार है",
   "notifyBlocked": "यह फ़ोन हमारी सूचनाएँ रोकता है",
-  "notifySettings": "सेटिंग"
+  "notifySettings": "सेटिंग",
+  "dosesTakenOf": "{all} में से {taken} खुराक ली"
 }

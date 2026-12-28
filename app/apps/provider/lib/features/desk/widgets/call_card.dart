@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
-import '../../../shared/patient_words.dart';
 import '../calls_controller.dart';
 
 /// One call: who, why, what to say, and how it ended.
@@ -29,7 +28,7 @@ class _CallCardState extends ConsumerState<CallCard> with Busy {
     final w = context.words, c = widget.call;
     return EmdSlab.pad(
       children: [
-        Center(child: PatientFace.large(c.name)),
+        Center(child: EmdObject(c.kind.obj, size: 92)),
         const Gap(),
         Words.title(c.name, center: true),
         Words.small(w.deskCallWhy(c.kind.name, c.about), center: true),

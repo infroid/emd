@@ -11,8 +11,8 @@ abstract final class EmdSpace {
   static const slab = 24.0;
   static const group = 32.0;
 
-  /// The smallest part a finger can hit.
-  static const target = 44.0;
+  /// The smallest part a finger can hit. 48 is what Android asks for, more than the 44 of an iPhone.
+  static const target = 48.0;
 
   /// What the floating tab bar covers above the home line of the phone.
   static const tabBar = 68.0;

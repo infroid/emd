@@ -32,6 +32,7 @@ class FdTvScreen extends ConsumerWidget {
               ),
               for (final d in day.doctors)
                 if (d.lateBy > 0) EmdNote(w.deskTvLate(d.lateBy), title: w.deskRoom(d.room), tone: Tone.warn),
+              Center(child: EmdObject(Obj.bell, size: context.wide ? 120 : 64)),
               Words.head(w.deskTvAsk, center: true, tone: Tone.muted),
             ],
           ),

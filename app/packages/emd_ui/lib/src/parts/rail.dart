@@ -52,6 +52,7 @@ class EmdRail extends StatelessWidget {
                 up: true,
                 e: 8,
                 shape: const ReliefShape.round(30),
+                edge: context.keyEdge,
                 child: Padding(
                   padding: const EdgeInsets.all(6),
                   child: Stack(

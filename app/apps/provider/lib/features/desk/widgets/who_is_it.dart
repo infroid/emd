@@ -30,14 +30,7 @@ class WhoIsIt extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdField(
-          w.deskPhone,
-          start: phone,
-          hint: '90000 04417',
-          keyboard: TextInputType.phone,
-          help: w.deskPhoneHelp,
-          onChanged: onPhone,
-        ),
+        EmdField(w.deskPhone, start: phone, hint: '90000 04417', keyboard: TextInputType.phone, onChanged: onPhone),
         const Gap(),
         if (typed)
           EmdSlab(

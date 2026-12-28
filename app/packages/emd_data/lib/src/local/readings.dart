@@ -6,7 +6,7 @@ import '../clock.dart';
 import 'doses.dart' show nowProvider;
 import 'phone.dart';
 import 'plan.dart';
-import 'samples/dose_samples.dart' show usesSamples;
+import 'samples/dose_samples.dart' show samplesProvider;
 import 'samples/reading_samples.dart';
 
 /// Every value of every measure. Stays on the phone unless the person shares a page with a doctor.
@@ -14,7 +14,7 @@ final readingsProvider = NotifierProvider<Readings, List<Reading>>(Readings.new)
 
 class Readings extends Notifier<List<Reading>> {
   @override
-  List<Reading> build() => usesSamples ? sampleReadings(ref.watch(clockProvider).now()) : const [];
+  List<Reading> build() => ref.watch(samplesProvider) ? sampleReadings(ref.watch(clockProvider).now()) : const [];
 
   /// Adds a value. A total of the day and a night take the place of the last one from the same source, never of another one's. With
   /// [insteadOf] it takes the place of that one: an answer the person changed.
@@ -41,7 +41,7 @@ final targetsProvider = NotifierProvider<Targets, Map<String, Target>>(Targets.n
 
 class Targets extends Notifier<Map<String, Target>> {
   @override
-  Map<String, Target> build() => usesSamples ? sampleTargets(ref.watch(clockProvider).now()) : const {};
+  Map<String, Target> build() => ref.watch(samplesProvider) ? sampleTargets(ref.watch(clockProvider).now()) : const {};
 
   void set(String measure, Target target) => state = {...state, measure: target};
   void remove(String measure) => state = {...state}..remove(measure);
