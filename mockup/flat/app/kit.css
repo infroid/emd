@@ -59,7 +59,8 @@ p .link, .note .link { min-width: 0; font-size: inherit; text-decoration: underl
 .btns > .key { flex: none; width: 52px; height: 52px; }
 /* the actions of a screen stay in reach, on glass. parts.jsx tells the page how tall this is */
 .foot { position: absolute; inset: auto 0 0; z-index: 5; display: grid; gap: 8px; padding: 12px var(--side) 30px; box-shadow: 0 -1px 0 rgb(var(--shade) / .05), 0 -4px 20px rgb(var(--shade) / .06); }
-.foot .small { text-align: center; color: var(--muted); }
+.foot .small { text-align: center; text-wrap: balance; color: var(--muted); }
+.screen > .foot, .screen > .talk-bar { transition: opacity var(--t-move); } .screen:has(> .sheet:not(.leaving-copy)) > :is(.foot, .talk-bar) { opacity: 0; }   /* or its buttons shine through the sheet */
 .sheet .foot { position: static; padding: 12px 0 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* shortcuts: a white tile with a word under it */
 .keys { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 18px 8px; }
@@ -68,7 +69,7 @@ p .link, .note .link { min-width: 0; font-size: inherit; text-decoration: underl
 .keys button:active .key { transform: scale(.94); background: var(--tint); }
 .keys .on .key { background: var(--action); color: var(--on); box-shadow: none; } .keys .on { color: var(--action-text); font-weight: 700; }
 .sheet .keys .key { background: var(--fill); box-shadow: none; } .sheet .keys .on .key { background: var(--action); }
-.keys .key .obj { width: 40px; height: 40px; } .keys .on .key .obj { --art: #fff; --art-soft: rgb(255 255 255 / .45); --art-hole: var(--action); }
+.keys .key .obj { width: 40px; height: 40px; } .keys .on .key .obj { --art: var(--on); --art-soft: color-mix(in srgb, var(--on) 45%, transparent); --art-hole: var(--action); }
 
 /* ---------- card: white, a small shadow. Rows inside it are flat ---------- */
 .slab { display: block; width: 100%; padding: 4px 16px; border: 0; border-radius: var(--r-card); background: var(--card); text-align: left; box-shadow: var(--e1); }
@@ -76,7 +77,7 @@ p .link, .note .link { min-width: 0; font-size: inherit; text-decoration: underl
 .slab + .slab { margin-top: 12px; }
 button.slab { cursor: pointer; } button.slab:active { background: var(--tint); }
 .sheet .slab { background: none; box-shadow: none; padding: 0; border-radius: 0; }   /* a sheet is a card already */
-.slab.violet, .slab.red, .sheet .slab.violet { color: var(--on); padding: 20px; border-radius: var(--r-card); background: var(--action); --muted: rgb(255 255 255 / .92); --fg: #fff; }
+.slab.violet, .slab.red, .sheet .slab.violet { color: var(--on); padding: 20px; border-radius: var(--r-card); background: var(--action); --muted: var(--on); --fg: var(--on); }
 button.slab.violet:active { background: var(--action-press); }
 .slab.red { background: var(--red); }
 .row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 62px; padding: 9px 0; border: 0; background: none; text-align: left; }
@@ -88,7 +89,8 @@ button.row:active { background: var(--fill); }
 .row .t { display: block; font-weight: 600; line-height: 1.35; letter-spacing: -.005em; }
 .row .s { display: block; margin-top: 1px; font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
 .row .s.warn { color: var(--amber-text); font-weight: 600; } .row .s.bad { color: var(--red-text); font-weight: 600; }
-.row .v { flex-shrink: 0; max-width: 60%; text-align: right; font-size: var(--t-head); font-weight: 700; letter-spacing: -.01em; }
+.row .v { flex-shrink: 0; max-width: 60%; text-align: right; font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }   /* numbers are read first */
+.row .v.act-text { font-size: var(--t-text); letter-spacing: 0; }
 .row .v small { margin-left: 4px; font-size: var(--t-small); font-weight: 500; letter-spacing: 0; color: var(--muted); }
 .row .chev { width: 14px; margin-left: -4px; font-size: 13px; color: var(--faint); }
 .row > .av { width: 42px; height: 42px; }
@@ -99,8 +101,8 @@ button.row:active { background: var(--fill); }
 
 /* ---------- facts ---------- */
 .kv { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 8px 0; }
-.kv dt { color: var(--muted); flex-shrink: 0; max-width: 45%; }
-.kv dd { font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.kv dt { color: var(--muted); flex-shrink: 0; min-width: 88px; max-width: 45%; }
+.kv dd { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }   /* short facts sit at the right edge, long ones read from the left */
 .kv.total { padding-top: 12px; } .kv.total :is(dt, dd) { font-weight: 700; font-size: var(--t-head); color: var(--fg); }
 .facts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; text-align: center; }
 .facts b { display: block; font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.015em; }
@@ -127,7 +129,7 @@ button.row:active { background: var(--fill); }
 .dial { position: relative; display: grid; place-items: center; width: var(--s, 260px); height: var(--s, 260px); margin: 8px auto 0; }
 .dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .dial > svg path { fill: none; stroke-linecap: round; transition: stroke-dashoffset .6s var(--ease), stroke var(--t-move); }
-.dial .t-track { stroke: var(--fill); } .dial .t-done { stroke: var(--action); } .dial .t-late { stroke: var(--red); } .dial .t-watch { stroke: var(--amber); } .dial .t-range { stroke: var(--action); opacity: .24; }
+.dial .t-track { stroke: var(--fill); } .dial .t-done { stroke: var(--action); } .dial .t-late { stroke: var(--red); } .dial .t-watch { stroke: var(--amber); } .dial .t-range { stroke: var(--band); }
 .disc { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: calc(100% - 52px); height: calc(100% - 52px); padding: 12px; border: 0; border-radius: 50%; background: none; text-align: center; }
 button.disc { cursor: pointer; background: var(--card); box-shadow: var(--e1); transition: transform var(--t-press), background-color var(--t-move); } button.disc:active { transform: scale(.98); background: var(--tint); }
 .disc .t { font-size: var(--t-title); line-height: 1.3; font-weight: 700; letter-spacing: -.015em; } .disc .s { font-size: var(--t-small); color: var(--muted); } .disc .s.bad { color: var(--red-text); font-weight: 600; } .disc .s.warn { color: var(--amber-text); font-weight: 600; }
@@ -136,7 +138,7 @@ button.disc { cursor: pointer; background: var(--card); box-shadow: var(--e1); t
 .screen:not(:has(.foot, .btn.primary)) .disc .go { color: var(--on); background: var(--action); }   /* the only thing to do here, so it is the filled button */
 /* a pictogram on a tinted disc, on screens about one moment */
 .dish { position: relative; display: grid; place-items: center; width: var(--s, 172px); height: var(--s, 172px); margin: 8px auto 0; border-radius: 50%; background: var(--tint); }
-.dish .obj { width: 60%; height: 60%; } .dish > .done { --s: 48px; position: absolute; right: 2px; bottom: 2px; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg); }
+.dish .obj { width: 60%; height: 60%; } .dish > svg.done { --s: 48px; position: absolute; right: 2px; bottom: 2px; border-radius: 50%; box-shadow: 0 0 0 5px var(--bg); }
 .moment { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 20px 0 8px; }
 .moment h2 { margin-top: 20px; font-size: var(--t-page); line-height: 1.2; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
 .moment p { max-width: 300px; text-wrap: balance; color: var(--muted); }
@@ -144,7 +146,7 @@ button.disc { cursor: pointer; background: var(--card); box-shadow: var(--e1); t
 
 /* ---------- scales ---------- */
 .range { position: relative; height: 10px; margin: 6px 0; border-radius: 99px; background: var(--fill); }
-.range .band { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: color-mix(in srgb, var(--action) 42%, var(--card)); }
+.range .band { position: absolute; top: 0; bottom: 0; border-radius: 9px; background: var(--band); }
 .range .knob { position: absolute; top: 50%; width: 6px; height: 24px; margin: -12px 0 0 -3px; border-radius: 9px; background: var(--fg); box-shadow: 0 0 0 3px var(--card); }
 .open > .range .knob { box-shadow: 0 0 0 3px var(--bg); }
 .range.sm { height: 8px; } .range.sm .knob { height: 18px; margin-top: -9px; width: 5px; }
@@ -155,7 +157,7 @@ button.disc { cursor: pointer; background: var(--card); box-shadow: var(--e1); t
 .trend rect { fill: var(--action); opacity: .1; }
 .trend i { position: absolute; right: -6px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--action); border: 3px solid var(--bg); }
 .slab .trend i { border-color: var(--card); }
-.bars { display: flex; align-items: flex-end; gap: 6px; } .bars i { flex: 1; min-width: 4px; border-radius: 6px; background: color-mix(in srgb, var(--action) 34%, var(--card)); } .bars i.hit { background: var(--action); }
+.bars { display: flex; align-items: flex-end; gap: 6px; } .bars i { flex: 1; min-width: 4px; border-radius: 6px; background: var(--band); } .bars i.hit { background: var(--action); }
 .beads { display: flex; justify-content: space-between; } .beads span { display: grid; justify-items: center; gap: 6px; font-size: var(--t-small); color: var(--muted); }
 .beads i { width: 26px; height: 26px; border-radius: 50%; background: var(--fill); box-shadow: inset 0 0 0 1.5px var(--edge); }
 .beads .full i { background: var(--action); box-shadow: none; } .beads .part i { background: conic-gradient(var(--action) var(--p), var(--fill) 0); }
@@ -165,7 +167,7 @@ button.disc { cursor: pointer; background: var(--card); box-shadow: var(--e1); t
 .line li:not(:last-child)::after { content: ''; position: absolute; left: 7px; top: 23px; bottom: -1px; width: 2px; border-radius: 2px; background: var(--fill-2); }
 .line li.done::before { background: var(--action); border-color: var(--action); } .line li.on::before { border-color: var(--action); border-width: 4px; } .line li.done:not(:last-child)::after { background: var(--action); }
 .line .t { display: block; font-weight: 600; line-height: 1.35; } .line .s { display: block; margin-top: 1px; font-size: var(--t-small); color: var(--muted); } .line li.todo .t { color: var(--muted); font-weight: 500; }
-.lab { display: grid; gap: 10px; padding: 14px 0; } .lab .t { font-weight: 600; } .lab .v { font-size: var(--t-head); font-weight: 700; } .lab .v small { margin-left: 4px; font-size: var(--t-small); font-weight: 500; color: var(--muted); }
+.lab { display: grid; gap: 10px; padding: 14px 0; } .lab .t { font-weight: 600; } .lab .v { font-size: var(--t-title); line-height: 1.25; font-weight: 700; letter-spacing: -.02em; } .lab .v small { margin-left: 4px; font-size: var(--t-small); font-weight: 500; color: var(--muted); }
 
 /* ---------- choosing ---------- */
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -180,7 +182,7 @@ button.disc { cursor: pointer; background: var(--card); box-shadow: var(--e1); t
 .tick.on { color: var(--on); background: var(--action); box-shadow: none; }
 .check { display: flex; align-items: flex-start; gap: 14px; width: 100%; padding: 10px 0; border: 0; background: none; text-align: left; cursor: pointer; }
 .check small { display: block; margin-top: 2px; font-size: var(--t-small); color: var(--muted); } .check.invalid .tick { box-shadow: inset 0 0 0 2px var(--red); } .check.invalid small { color: var(--red-text); }
-.days { display: flex; gap: 4px; padding: 6px; border-radius: var(--r-card); background: var(--card); box-shadow: var(--e1); }
+.days { display: flex; gap: 2px; padding: 6px; border-radius: var(--r-card); background: var(--card); box-shadow: var(--e1); }
 .days button { flex: 1 1 0; display: grid; justify-items: center; gap: 1px; padding: 9px 0; border: 0; border-radius: var(--r-part); background: none; cursor: pointer; font-size: var(--t-small); color: var(--muted); transition: background-color var(--t-move); }
 .days b { font-size: var(--t-head); font-weight: 700; color: var(--fg); }
 .days button:active { background: var(--fill); } .days button[aria-pressed="true"] { background: var(--action); } .days button[aria-pressed="true"], .days button[aria-pressed="true"] b { color: var(--on); }
@@ -208,8 +210,8 @@ button.search { width: 100%; text-align: left; cursor: pointer; } button.search:
 input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .slide:not(.pills) { display: grid; gap: 4px; } .slide b { font-weight: 600; }
 .slider { appearance: none; width: 100%; height: 8px; margin: 18px 0; border-radius: 99px; background: var(--fill-2); }
-.slider::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; border-radius: 50%; border: 8px solid var(--action); cursor: pointer; background: #fff; box-shadow: var(--e1); }
-.slider::-moz-range-thumb { width: 14px; height: 14px; border: 8px solid var(--action); border-radius: 50%; cursor: pointer; background: #fff; box-shadow: var(--e1); }
+.slider::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; border-radius: 50%; border: 8px solid var(--action); cursor: pointer; background: var(--on); box-shadow: var(--e1); }
+.slider::-moz-range-thumb { width: 14px; height: 14px; border: 8px solid var(--action); border-radius: 50%; cursor: pointer; background: var(--on); box-shadow: var(--e1); }
 
 /* ---------- more on demand ---------- */
 .more > summary { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 0; cursor: pointer; font-weight: 600; list-style: none; } .more > summary::-webkit-details-marker { display: none; }
@@ -223,7 +225,6 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
 .dome b { font-size: var(--t-hero); line-height: 1.1; font-weight: 800; letter-spacing: .01em; } .dome span { font-size: var(--t-small); font-weight: 700; }
 .dome-dish.sm .dome b { font-size: 36px; }
 .holding .dome { transform: scale(.94); background: var(--red-press); }
-[data-bs-theme="dark"] .holding .dome { background: #B91C1C; }
 .dome-dish path { stroke: var(--red); stroke-width: 10; opacity: 0; } .dome-dish.holding path { opacity: 1; }
 
 /* ---------- talk ---------- */
@@ -259,5 +260,5 @@ input[type="number"] { appearance: textfield; } input[type="number"]::-webkit-in
 @keyframes turn { to { transform: rotate(1turn); } }
 
 /* ---------- pictograms, drawn in art.jsx ---------- */
-.obj { --art: var(--action); --art-soft: color-mix(in srgb, var(--action) 30%, var(--card)); --art-hole: var(--card); }
+.obj { --art: var(--pic); --art-soft: var(--pic-soft); --art-hole: var(--card); } .dish .obj { --art-hole: var(--tint); }
 .art-tick { stroke-dasharray: 1; animation: draw .4s .25s var(--ease) backwards; }

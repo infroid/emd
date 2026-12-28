@@ -30,6 +30,8 @@
   /* a short buzz where the phone has one: something was done, or it went wrong */
   const buzz = (bad) => { if (!asked && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(bad ? [30, 60, 30] : 12); };
 
+  addEventListener('click', (e) => { if (e.target.closest('[role="switch"], [role="checkbox"], [role="radio"]')) buzz(); });
+
   let running = null;
   const settle = () => { if (running) { const r = running; running = null; r.forEach(a => { try { a && a.finish(); } catch (e) { /* it is over already */ } }); } };
 

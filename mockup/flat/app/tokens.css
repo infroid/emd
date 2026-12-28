@@ -28,6 +28,9 @@
   --action: #1F5FD6; --action-press: #1A50B6;
   --action-text: #1A50B6;
   --tint: #E6EEFC;                  /* behind something chosen */
+  --band: #A5BFEE;                  /* your target range on a scale */
+  --thumb: #FFFFFF;                 /* the chosen part of a row of segments */
+  --pic: #1F5FD6; --pic-soft: #BCCFF3;   /* pictograms, two tones */
   /* done, for a moment, right after you did it */
   --ok: #15803D; --ok-tint: #DDF5E5;
   /* keep an eye on this */
@@ -63,9 +66,12 @@
   --action: #2F6BE0; --action-press: #4A80EA;
   --action-text: #9CC0FF;
   --tint: #21365F;
+  --band: #4668A8;
+  --thumb: #43547C;
+  --pic: #6FA2FA; --pic-soft: #3A5690;
   --ok: #4ADE80; --ok-tint: #173B2B;
   --amber: #F0A52B; --amber-text: #F9CB77; --amber-tint: #3B2E17;
-  --red: #DC2F2F; --red-press: #EF4C4C;
+  --red: #DC2F2F; --red-press: #B91C1C;
   --red-text: #FFA3A3; --red-tint: #43202B;
 
   --e1: 0 1px 2px rgb(0 0 0 / .35);
@@ -76,17 +82,21 @@
 }
 
 :root, .night {
-  --on: #FFFFFF;                    /* words on a filled part */
+  --on: #FFFFFF;                    /* words and marks on a filled part, the knob of a switch */
   --ink: #0F172A; --plaque: #FFFFFF; --plaque-mark: #1A50B6;   /* QR codes stay dark on white in both themes */
   --cam: #070C17;                   /* camera views */
+  /* names the shared screens still use from the other look */
+  --well: var(--fill); --action-hi: var(--action); --action-lo: var(--action); --sd: transparent; --sl: transparent;
+}
 
+:root {
   /* one family, seven sizes. Digits are all one width, so numbers line up and do not jump */
   --font: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* ID numbers only */
   --t-hero: 52px;                   /* the one number a screen is about */
   --t-page: 28px;                   /* page title, the name of a moment */
-  --t-title: 20px;                  /* sheet titles, a person, the one sentence */
-  --t-head: 17px;                   /* header and group titles, values in a list */
+  --t-title: 20px;                  /* sheet titles, a person, the one sentence, a value in a list */
+  --t-head: 17px;                   /* header and group titles */
   --t-text: 16px;                   /* everything you read */
   --t-small: 14px;                  /* support */
   --t-tab: 12px;                    /* under the tab icons only */
@@ -101,7 +111,4 @@
   /* one set of timings, see motion.js. Things arrive quickly and never bounce */
   --t-press: .09s; --t-move: .2s;
   --ease: cubic-bezier(.2, .8, .2, 1);
-
-  /* names the shared screens still use from the other look */
-  --well: var(--fill); --action-hi: var(--action); --action-lo: var(--action); --sd: transparent; --sl: transparent;
 }

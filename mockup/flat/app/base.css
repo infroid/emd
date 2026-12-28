@@ -20,7 +20,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .device-scaler { transform-origin: center; }
 .phone { width: 390px; height: 844px; padding: 10px; border-radius: 58px; position: relative; background: var(--ink); box-shadow: var(--e2); }
-[data-bs-theme="dark"] .phone { background: #32405F; }
+[data-bs-theme="dark"] .phone { background: var(--fill-2); }
 .phone-screen { position: relative; width: 100%; height: 100%; border-radius: 48px; overflow: hidden; overflow: clip; background: var(--bg); isolation: isolate; }
 .stage-controls { position: fixed; top: 50%; right: 24px; transform: translateY(-50%); z-index: 100; display: flex; flex-direction: column; gap: 10px; }
 .stage-gap { height: 8px; }
@@ -38,7 +38,7 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
 /* ---------- screens ---------- */
 .viewport { position: absolute; inset: 0; overflow: hidden; overflow: clip; }
-.screen { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; padding-top: var(--top); background: var(--bg); color: var(--fg); overflow: hidden; overflow: clip; outline: 0; }
+.screen { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; padding-top: var(--top); background: var(--bg); color: var(--fg); overflow: hidden; overflow: clip; outline: 0; box-shadow: -1px 0 0 rgb(var(--shade) / .05), -8px 0 24px rgb(var(--shade) / .08); }
 .screen.under { visibility: hidden; }
 .screen.going { pointer-events: none; }
 .scroll { flex: 1; min-height: 0; overflow: hidden auto; padding: 12px var(--side) 40px; scroll-padding: 24px 0 40px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -49,6 +49,8 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .screen.has-tabs > .scroll { padding-bottom: 116px; scroll-padding-bottom: 108px; }
 .screen > .scroll:has(~ .foot) { padding-bottom: calc(var(--foot, 112px) + 20px); scroll-padding-bottom: calc(var(--foot, 112px) + 12px); }
 .screen > .scroll:has(~ .talk-bar) { padding-bottom: 120px; scroll-padding-bottom: 108px; }
+/* a screen about one moment stands in the middle */
+.scroll:has(> .moment:last-child):not(:has(> :not(.moment, .sr))) { display: grid; align-content: center; }
 /* a bar gets its shadow only when something lies under it */
 .head::after, .big-head::after { content: ''; position: absolute; inset: 0; z-index: -1; box-shadow: 0 1px 0 rgb(var(--shade) / .06), 0 4px 16px rgb(var(--shade) / .07); opacity: 0; transition: opacity var(--t-move); pointer-events: none; }
 .screen.scrolled > :is(.head, .big-head)::after { opacity: 1; }
@@ -72,14 +74,14 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 /* ---------- switch, segments ---------- */
 .switch { position: relative; flex-shrink: 0; width: 52px; height: 32px; padding: 0; border: 0; border-radius: 99px; cursor: pointer; background: var(--edge); transition: background-color var(--t-move); }
 .switch::before { content: ''; position: absolute; inset: -6px -4px; }
-.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: transform var(--t-move) var(--ease), width .15s; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--on); box-shadow: 0 1px 3px rgb(var(--shade) / .3); transition: transform var(--t-move) var(--ease), width .15s; }
 .switch.on { background: var(--action); } .switch.on::after { transform: translateX(20px); }
 .switch:active::after { width: 30px; } .switch.on:active::after { transform: translateX(16px); }
 .switch:disabled { opacity: .5; cursor: not-allowed; }
 .seg { position: relative; display: flex; padding: 4px; border-radius: 16px; background: var(--fill); }
 .seg button { position: relative; flex: 1 1 0; min-width: 0; min-height: 44px; border: 0; background: none; cursor: pointer; padding: 4px 8px; border-radius: 12px; font-size: var(--t-small); font-weight: 600; color: var(--muted); white-space: nowrap; transition: color var(--t-move); }
 .seg button.active { color: var(--action-text); font-weight: 700; }
-.seg .roll-well { top: 4px; bottom: 4px; border-radius: 12px; width: calc((100% - 8px) / var(--n)); left: calc(4px + (100% - 8px) / var(--n) * var(--i)); background: var(--card); box-shadow: var(--e1); }
+.seg .roll-well { top: 4px; bottom: 4px; border-radius: 12px; width: calc((100% - 8px) / var(--n)); left: calc(4px + (100% - 8px) / var(--n) * var(--i)); background: var(--thumb); box-shadow: var(--e1); }
 .seg.sm { display: inline-flex; } .seg.sm button { min-width: 44px; min-height: 40px; }
 
 /* ---------- what floats: sheet, menu, message ---------- */
@@ -108,15 +110,15 @@ button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .toast-slot .leaving-copy { position: absolute; inset: 0 0 auto; }
 
 /* ---------- done: a tick that draws itself, once ---------- */
-.done { flex-shrink: 0; display: block; width: var(--s, 28px); height: var(--s, 28px); }
-.done circle { fill: var(--ok-tint); } .done path { fill: none; stroke: var(--ok); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: draw .32s .1s var(--ease) backwards; }
+svg.done { flex-shrink: 0; display: block; width: var(--s, 28px); height: var(--s, 28px); }
+svg.done circle { fill: var(--ok-tint); } svg.done path { fill: none; stroke: var(--ok); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: draw .32s .1s var(--ease) backwards; }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* ---------- focus, contrast, calm ---------- */
 :focus-visible { outline: 3px solid var(--action-text); outline-offset: 2px; }
 :where(a, button, summary):where(:focus-visible) { border-radius: 8px; }
 .sheet h3:focus-visible, .sheet:focus-visible, .screen:focus-visible { outline: 0; }   /* they take focus for screen readers, they are not controls */
-.tab:focus-visible, .row:focus-visible, .m-menu-item:focus-visible { outline-offset: -3px; }
+.tab:focus-visible, .row:focus-visible, .m-menu-item:focus-visible, .scroll:focus-visible { outline-offset: -3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-contrast: more) {
   :root { --muted: var(--fg); }
