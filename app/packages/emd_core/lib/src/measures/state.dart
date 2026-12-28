@@ -5,9 +5,11 @@ enum Against { inside, above, below, noBand }
 
 /// How much a measure wants to be looked at. The order counts: a topic is as good as its worst measure.
 enum Look {
+  /// On target, or nobody asked for it.
+  fine,
+
   /// It has a value and nobody set a target, so the app can not say how it is. Never show it as fine.
   plain,
-  fine,
 
   /// Asked for and not there yet.
   never,
@@ -25,6 +27,7 @@ class MeasureNow {
     required this.now,
     this.target,
     this.asked = false,
+    this.alerts = true,
   }) : readings = readings.where((r) => r.measure == measure.id).toList()..sort((a, b) => a.at.compareTo(b.at));
 
   final Measure measure;
@@ -33,6 +36,9 @@ class MeasureNow {
 
   /// The person or their doctor wants this one. Without it, a missing value is no news.
   final bool asked;
+
+  /// Whether the app may say by itself that a value lies outside its target. Without it, value and target only stand side by side.
+  final bool alerts;
 
   /// Oldest first.
   final List<Reading> readings;
@@ -54,7 +60,7 @@ class MeasureNow {
     return t.low != null && r.value < t.low! ? Against.below : Against.inside;
   }
 
-  bool get off => against == Against.above || against == Against.below;
+  bool get off => alerts && (against == Against.above || against == Against.below);
 
   /// An alert stays an alert, even when the value is old.
   Look get look => off
@@ -63,7 +69,7 @@ class MeasureNow {
       ? Look.old
       : last == null && asked
       ? Look.never
-      : last != null && target == null
+      : last != null && (target == null || !alerts)
       ? Look.plain
       : Look.fine;
 
@@ -83,7 +89,13 @@ class MeasureNow {
     final side = against;
     var count = 0;
     for (var i = readings.length; i > 0; i--) {
-      final then = MeasureNow(measure: measure, readings: readings.sublist(0, i), now: now, target: target);
+      final then = MeasureNow(
+        measure: measure,
+        readings: readings.sublist(0, i),
+        now: now,
+        target: target,
+        alerts: alerts,
+      );
       if (then.against != side) break;
       count++;
     }

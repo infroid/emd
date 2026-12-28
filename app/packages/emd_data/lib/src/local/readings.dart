@@ -1,6 +1,7 @@
 import 'package:emd_core/emd_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../areas/person.dart';
 import '../clock.dart';
 import 'doses.dart' show nowProvider;
 import 'plan.dart';
@@ -36,6 +37,19 @@ class Targets extends Notifier<Map<String, Target>> {
   void set(String measure, Target target) => state = {...state, measure: target};
 }
 
+/// Whether the app may say by itself that a value is off its target. A lawyer has to answer first (medical device rules), so it is one
+/// switch: `--dart-define=EMD_ALERTS=false` shows value and target side by side and says nothing more.
+final alertsProvider = Provider<bool>((ref) => const bool.fromEnvironment('EMD_ALERTS', defaultValue: true));
+
+/// Tracking is for adults: no trends, brief or reminders to measure for a child. Null: ask for the date of birth first. For a lawyer
+/// to confirm.
+final isAdultProvider = Provider.autoDispose<AsyncValue<bool?>>(
+  (ref) => ref.watch(personProvider).whenData((person) {
+    final born = person.birthDate;
+    return born == null ? null : ageOn(ref.watch(nowProvider).indiaDay, born) >= 18;
+  }),
+);
+
 /// One measure as it stands now.
 final measureProvider = Provider.autoDispose.family<MeasureNow, String>(
   (ref, id) => MeasureNow(
@@ -43,6 +57,7 @@ final measureProvider = Provider.autoDispose.family<MeasureNow, String>(
     readings: ref.watch(readingsProvider),
     target: ref.watch(targetsProvider)[id],
     now: ref.watch(nowProvider),
+    alerts: ref.watch(alertsProvider),
     asked: ref.watch(trackPlanProvider).any((t) => t.measure == id && t.on),
   ),
 );

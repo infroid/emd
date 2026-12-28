@@ -57,6 +57,18 @@ void main() {
     );
   });
 
+  test('without alerts a value outside its target is only shown', () {
+    const sugar = Target(low: 80, high: 110);
+    final now = MeasureNow(
+      measure: measureOf('glucose'),
+      readings: [Reading(measure: 'glucose', at: DateTime(2026, 6, 12), value: 180)],
+      now: DateTime(2026, 6, 12),
+      target: sugar,
+      alerts: false,
+    );
+    expect((now.off, now.look, now.against), (false, Look.plain, Against.above));
+  });
+
   test('a topic with an open alert never looks fine, not even when the value is old', () {
     const sugar = Target(low: 80, high: 110);
     final off = state('glucose', [(40, 180, null)], target: sugar), fine = state('hba1c', [(3, 6.1, null)]);

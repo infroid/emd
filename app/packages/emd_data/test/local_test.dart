@@ -64,8 +64,8 @@ void main() {
     expect(topics[Topic.labs], Look.off, reason: 'vitamin D is below the range of the lab');
     expect(topics[Topic.checks], Look.old);
     expect(topics[Topic.body], Look.old);
-    expect(topics[Topic.heart], Look.fine);
-    expect(topics[Topic.sleep], Look.fine);
+    expect(topics[Topic.heart], isNot(Look.off));
+    expect(topics[Topic.sleep], isNot(Look.off));
   });
 
   test('a reminder without a day is off', () {

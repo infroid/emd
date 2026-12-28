@@ -23,7 +23,7 @@ extension MeasureWords on BuildContext {
     Look.never => words.notMeasuredYet,
     Look.old => words.daysOld(m.age!.inDays < 1 ? 1 : m.age!.inDays),
     Look.off => m.against == Against.above ? words.aboveTarget : words.belowTarget,
-    Look.plain when !m.measure.canHaveTarget => null,
+    Look.plain when m.target != null || !m.measure.canHaveTarget => null,
     Look.plain => words.noTarget,
     Look.fine => null,
   };
