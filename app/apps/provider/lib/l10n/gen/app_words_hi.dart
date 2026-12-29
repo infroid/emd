@@ -4947,6 +4947,54 @@ class AppWordsHi extends AppWords {
   String get linkPagesQuickCall => 'मैं आज आपको कॉल करूँगा';
 
   @override
+  String get linkPagesYouAre => 'आपका नंबर';
+
+  @override
+  String linkPagesAboutMinutes(Object n) {
+    return 'लगभग $n मिनट';
+  }
+
+  @override
+  String linkPagesYourTurn(Object n) {
+    return 'आपकी बारी है। कमरा $n';
+  }
+
+  @override
+  String get linkPagesWasCalled => 'आपको बुलाया गया था। काउंटर पर पूछें';
+
+  @override
+  String get linkPagesOver => 'यह मुलाकात हो चुकी है';
+
+  @override
+  String get linkPagesInside => 'अभी अंदर';
+
+  @override
+  String get linkPagesBefore => 'आपसे पहले';
+
+  @override
+  String get linkPagesRoom => 'कमरा';
+
+  @override
+  String linkPagesLate(Object n) {
+    return 'डॉक्टर $n मिनट देर से हैं। ऊपर के समय में यह शामिल है।';
+  }
+
+  @override
+  String get linkPagesCallClinic => 'क्लिनिक को फ़ोन करें';
+
+  @override
+  String get linkPagesWayThere => 'वहाँ का रास्ता';
+
+  @override
+  String get linkPagesNoName => 'इस पेज पर कोई नाम नहीं है। आज रात यह हट जाएगा।';
+
+  @override
+  String get linkPagesOldToken => 'यह नंबर आज का नहीं है';
+
+  @override
+  String get linkPagesOldTokenNote => 'काउंटर पर नया नंबर माँगें।';
+
+  @override
   String get noticesWhich => 'कौन सी सूचनाएँ';
 
   @override
@@ -6140,7 +6188,7 @@ class AppWordsHi extends AppWords {
   String get ownerWhat => 'क्या';
 
   @override
-  String get ownerLogSafe => 'कोई भी लाइन बदल या हटा नहीं सकता।';
+  String get ownerLogSafe => 'कोई लाइन बदली नहीं जा सकती।';
 
   @override
   String ownerTrial(Object n) {

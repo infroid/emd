@@ -1,6 +1,7 @@
 import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_provider/app/app.dart';
+import 'package:emd_provider/shared/queue.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -229,5 +230,25 @@ void main() {
     }
     expect(find.text('This code has ended'), findsWidgets);
     expect(find.byType(EditableText), findsNothing);
+  });
+
+  testWidgets('the code on a token shows the wait of today, in numbers only', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/t/A14'));
+    expect(phone.page, 'pxQueue');
+    expect(find.text('A14'), findsOneWidget);
+    expect(find.text('inside now'), findsOneWidget);
+    final names = [for (final t in phone.memory.read(deskProvider).requireValue.tokens) t.name];
+    for (final name in names) {
+      expect(find.textContaining(name), findsNothing, reason: name);
+    }
+    await phone.press('Call the clinic');
+    expect(tools(phone).done, isNotEmpty);
+    await phone.answer(phone.memory.read(deskProvider.notifier).set('A14', state: TokenState.called));
+    expect(find.textContaining('Your turn. Room'), findsOneWidget);
+  });
+
+  testWidgets('a token of another day shows no wait', (tester) async {
+    await openPhone(tester, const ProviderApp(first: '/t/Z99'));
+    expect(find.text('This number is not from today'), findsOneWidget);
   });
 }

@@ -15,6 +15,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Staff sign-in, seats and roles are played on the phone. Which screens an app holds is only what is shown: the server has to refuse the same.
 - Which place a person works at is chosen on the phone and forgotten after a restart. The real app lists the seats a clinic or hospital gave them;
   only "My own practice" and "On my own" may be chosen freely, after the registration number was checked.
+- Visits by video, voice and chat are switched off (`remoteVisitsProvider`, build with `EMD_REMOTE_VISITS=true`): no staff app can take one yet.
+- The code of the clinic, the queue of a visit and the web page behind a token are played: the desk of the staff app and the patient app do not
+  know of each other. The real link of a token needs a long random code and ends with the day.
 - A visit at home has no kind in the contract yet (`VisitKind` is in person, voice, video, chat), so the patient app cannot ask for one and does
   not show who comes. The fee, the message to a contact or team, and the call to the ordering doctor are played.
 - The four staff apps are built for the web and for Android phones, with sample data. The Android files carry a test signature, so they are not for a store. iPhone still needs a scheme for each.
@@ -41,7 +44,12 @@ What a person has to decide or check before real patients use the apps. Clinical
 - What counts as better or slipped in a week: three values in each week, a change of 1.5 percent.
 - Medicines: the tables of forms, units and ways to take (`medicine_forms.dart`), the usual times 8 AM, 1 PM, 6 PM, 9 PM, whether the first day starts with the next dose, inhalers and injections counted by one for each dose.
 - Reminders go off when a medicine is marked as finished, and stay on after a course that was not.
-- Allergies are compared by name only, for the patient and for the doctor who signs.
+- The allergy families, brands and doubles in `medicine_check.dart`. Every line is a sample. What is not on the list is called "not checked".
+- For children: the growth ranges, which vaccine is due when, and that no dose is worked out from the weight.
+- A dangerous result: which values count, and what has to be done before it leaves the page.
+- The doctor's note in plain words (`VisitNote`): who writes it, who checks it, and the line "Go to a hospital".
+- On the ward: the first check of a new patient, how long after a medicine "as needed" the next one may follow, fluids, what stops an order.
+- The day 3 call: what the desk says when somebody is worse, and when it says 112.
 - Check-in: the symptoms, the words around 112, and what makes and closes a red flag.
 - What it means for care when a person hides allergies, conditions or medicines in an SOS.
 - Which check-up is due when, which speciality does it, and the weekly tasks offered to everyone.
@@ -60,6 +68,13 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 ## Lawyer
 
+- The code of the clinic in the patient app: whether name and year of birth of the account are enough proof, and how long a code works.
+- A corrected prescription is a new version and the old one stays. Letters: what each has to say, and that none is dated back.
+- Returns at the counter (sealed, no fridge, last 7 days, never back on the shelf), sales without a prescription, and which medicines stand in
+  the group of the controlled ones.
+- Admission: what may come later in an emergency, police cases, the wording of the consent. An order by phone, read back and signed later.
+- Less than 11 hours between two shifts is asked about. What each state asks for.
+- Rates on display, the share of a visiting doctor, and which licences a hospital must show.
 - Consents: sign-up (three ticks), records share, meal plan share (15 minutes), doctor's page share, AI access, clinic check-in, listening in a visit, ABHA.
 - Under 18: today the app stops and points to a parent. The DPDP Act asks for a parent's checked consent.
 - SOS: "no help is confirmed", what contacts receive, sharing the location, 108 and 102, which differ between states. An SOS that did not
@@ -97,12 +112,13 @@ What a person has to decide or check before real patients use the apps. Clinical
 - The roles and what each may open: `docs/personas.md`, `apps/provider/lib/app/roles.dart`. Prices of the plans in the owner's app are samples.
 - The names of the four staff apps, and that lab work is in the nurse's app and pharmacy in the reception's. Moving a job is one line in
   `staff_app.dart`.
-- The limit of 25,000 rupees for an order without the manager, and discounts at the bill, are samples: each hospital sets its own.
+- The limit of 25,000 rupees for an order without the manager is a sample: each hospital sets its own.
 - Name and contact of the Grievance Officer. Name of the support chat.
 - Sign-in without SMS (Google, Apple, passkey, code by email) is only proposed. A changed phone number or email is saved without a check.
 - May a person write to any verified doctor without a paid visit?
 - Refund when a visit is cancelled less than two hours before.
-- Orders cannot be cancelled or returned: the contract has no call for it.
+- An order can be cancelled for free until it leaves the pharmacy. Medicines that were handed over do not come back. Is that the wish?
+- A refund, and a discount above 10%, wait for the owner's yes. An export of all data can be opened for 7 days.
 - A share covers a kind of record between two dates. Should single records be possible?
 - While its page is open, an SOS goes out by itself when the connection returns. Is that right after an hour too? Should an SOS work after the
   session ended?

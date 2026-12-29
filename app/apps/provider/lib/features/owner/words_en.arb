@@ -100,7 +100,7 @@
   "ownerWhen": "When",
   "ownerWho": "Who",
   "ownerWhat": "What",
-  "ownerLogSafe": "No one can change or delete a line.",
+  "ownerLogSafe": "No line can be changed.",
   "ownerTrial": "{n} days left to try",
   "ownerTrialWhat": "Nothing is charged before you say so.",
   "ownerDoctors": "{n, plural, =1{1 doctor} other{{n} doctors}}",

@@ -132,7 +132,7 @@ class DutyKeeper extends SampleDesk<Duty> {
   @override
   Duty filled() => Duty(
     const [
-      (ward: 'ER', shifts: {_m: (3, 3), _e: (3, 3), _n: (2, 2)}),
+      (ward: 'Emergency', shifts: {_m: (3, 3), _e: (3, 3), _n: (2, 2)}),
       (ward: 'General', shifts: {_m: (5, 5), _e: (4, 4), _n: (3, 3)}),
       (ward: 'Ward 3', shifts: {_m: (4, 4), _e: (4, 4), _n: (3, 3)}),
       (ward: 'ICU', shifts: {_m: (4, 4), _e: (4, 4), _n: (3, 4)}),
@@ -142,7 +142,7 @@ class DutyKeeper extends SampleDesk<Duty> {
       RosterLine('Reshma Pawar', 'Ward 3', [_m, _m, null, _e, _e, _n, null]),
       RosterLine('Rita Dsouza', 'Ward 3', [null, _e, _m, _m, null, _e, _n]),
       RosterLine('Joel Mathew', 'ICU', [null, _n, _n, null, _m, _m, _e]),
-      RosterLine('Nikhil Jadhav', 'ER', [null, _m, _e, _n, null, _m, _m]),
+      RosterLine('Nikhil Jadhav', 'Emergency', [null, _m, _e, _n, null, _m, _m]),
       RosterLine('Sunil Bhat', 'General', [_e, null, _m, _m, _e, null, _n]),
       RosterLine('Leena Thomas', 'General', [_n, null, null, _m, _m, _e, null], leave: {1, 2}),
     ],

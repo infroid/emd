@@ -145,5 +145,19 @@
   "linkPagesQuick": "झटपट जवाब",
   "linkPagesQuickGood": "अच्छा है, ऐसे ही जारी रखें",
   "linkPagesQuickCome": "कृपया कल आएँ",
-  "linkPagesQuickCall": "मैं आज आपको कॉल करूँगा"
+  "linkPagesQuickCall": "मैं आज आपको कॉल करूँगा",
+  "linkPagesYouAre": "आपका नंबर",
+  "linkPagesAboutMinutes": "लगभग {n} मिनट",
+  "linkPagesYourTurn": "आपकी बारी है। कमरा {n}",
+  "linkPagesWasCalled": "आपको बुलाया गया था। काउंटर पर पूछें",
+  "linkPagesOver": "यह मुलाकात हो चुकी है",
+  "linkPagesInside": "अभी अंदर",
+  "linkPagesBefore": "आपसे पहले",
+  "linkPagesRoom": "कमरा",
+  "linkPagesLate": "डॉक्टर {n} मिनट देर से हैं। ऊपर के समय में यह शामिल है।",
+  "linkPagesCallClinic": "क्लिनिक को फ़ोन करें",
+  "linkPagesWayThere": "वहाँ का रास्ता",
+  "linkPagesNoName": "इस पेज पर कोई नाम नहीं है। आज रात यह हट जाएगा।",
+  "linkPagesOldToken": "यह नंबर आज का नहीं है",
+  "linkPagesOldTokenNote": "काउंटर पर नया नंबर माँगें।"
 }

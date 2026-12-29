@@ -387,5 +387,19 @@
   "linkPagesQuick": "Quick answers",
   "linkPagesQuickGood": "Good, carry on",
   "linkPagesQuickCome": "Please come tomorrow",
-  "linkPagesQuickCall": "I will call you today"
+  "linkPagesQuickCall": "I will call you today",
+  "linkPagesYouAre": "You are",
+  "linkPagesAboutMinutes": "About {n} minutes",
+  "linkPagesYourTurn": "Your turn. Room {n}",
+  "linkPagesWasCalled": "You were called. Ask at the desk",
+  "linkPagesOver": "This visit is over",
+  "linkPagesInside": "inside now",
+  "linkPagesBefore": "before you",
+  "linkPagesRoom": "room",
+  "linkPagesLate": "The doctor is {n} minutes late. The time above counts it in.",
+  "linkPagesCallClinic": "Call the clinic",
+  "linkPagesWayThere": "Way there",
+  "linkPagesNoName": "No name stands on this page. It is gone tonight.",
+  "linkPagesOldToken": "This number is not from today",
+  "linkPagesOldTokenNote": "Ask at the desk for a new one."
 }

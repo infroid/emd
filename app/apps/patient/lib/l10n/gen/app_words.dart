@@ -4322,7 +4322,7 @@ abstract class AppWords {
   /// No description provided for @emergencyByText.
   ///
   /// In en, this message translates to:
-  /// **'Tell them that you chose them. {demo}'**
+  /// **'Tell them you chose them. {demo}'**
   String emergencyByText(Object demo);
 
   /// No description provided for @emergencyNameWrong.

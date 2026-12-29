@@ -184,7 +184,7 @@ class WardKeeper extends SampleDesk<List<WardBed>> {
     ('General', 101, 32, 25, 4, 1, 2),
     ('Maternity', 201, 10, 7, 2, 0, 1),
     ('ICU', 401, 8, 7, 1, 0, 0),
-    ('ER', 1, 6, 5, 0, 1, 0),
+    ('Emergency', 1, 6, 5, 0, 1, 0),
   ];
   static const _first = ['Asmita', 'Imran', 'Shalini', 'Deepak', 'Rukhsana', 'Vijay', 'Lina', 'Harish'];
   static const _last = ['Pawar', 'Khan', 'Dsouza', 'Kadam', 'Iyer'];

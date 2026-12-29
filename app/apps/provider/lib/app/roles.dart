@@ -46,7 +46,7 @@ const _consult = [
     'stCall',
   ],
 ];
-const _patientPages = ['pxBook', 'pxChat', 'pxCode', 'pxVisit', 'pxCheckin', 'pxConsent'];
+const _patientPages = ['pxBook', 'pxChat', 'pxCode', 'pxQueue', 'pxVisit', 'pxCheckin', 'pxConsent'];
 const _clinicSetup = [
   'suHours',
   'suFee',

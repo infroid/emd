@@ -5006,6 +5006,54 @@ class AppWordsEn extends AppWords {
   String get linkPagesQuickCall => 'I will call you today';
 
   @override
+  String get linkPagesYouAre => 'You are';
+
+  @override
+  String linkPagesAboutMinutes(Object n) {
+    return 'About $n minutes';
+  }
+
+  @override
+  String linkPagesYourTurn(Object n) {
+    return 'Your turn. Room $n';
+  }
+
+  @override
+  String get linkPagesWasCalled => 'You were called. Ask at the desk';
+
+  @override
+  String get linkPagesOver => 'This visit is over';
+
+  @override
+  String get linkPagesInside => 'inside now';
+
+  @override
+  String get linkPagesBefore => 'before you';
+
+  @override
+  String get linkPagesRoom => 'room';
+
+  @override
+  String linkPagesLate(Object n) {
+    return 'The doctor is $n minutes late. The time above counts it in.';
+  }
+
+  @override
+  String get linkPagesCallClinic => 'Call the clinic';
+
+  @override
+  String get linkPagesWayThere => 'Way there';
+
+  @override
+  String get linkPagesNoName => 'No name stands on this page. It is gone tonight.';
+
+  @override
+  String get linkPagesOldToken => 'This number is not from today';
+
+  @override
+  String get linkPagesOldTokenNote => 'Ask at the desk for a new one.';
+
+  @override
   String get noticesWhich => 'Which notices';
 
   @override
@@ -6208,7 +6256,7 @@ class AppWordsEn extends AppWords {
   String get ownerWhat => 'What';
 
   @override
-  String get ownerLogSafe => 'No one can change or delete a line.';
+  String get ownerLogSafe => 'No line can be changed.';
 
   @override
   String ownerTrial(Object n) {

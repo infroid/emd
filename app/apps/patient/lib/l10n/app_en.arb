@@ -1858,7 +1858,7 @@
   "emergencyName": "Name",
   "emergencyNameHint": "Full name",
   "emergencyPhone": "Phone",
-  "emergencyByText": "Tell them that you chose them. {demo}",
+  "emergencyByText": "Tell them you chose them. {demo}",
   "emergencyNameWrong": "Enter their name",
   "emergencyPhoneShort": "Enter the full number",
   "emergencyPhoneDigits": "Use digits only",

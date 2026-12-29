@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'money_book.dart';
 import 'sample_desk.dart';
 
+/// The clinic of the samples, for pages that show how to get there.
+const sampleClinic = (name: 'Asha Clinic', phone: '+910000000200', address: 'Shop 4, Lakshmi Road, Pune');
+
 enum TokenState { booked, waiting, called, inside, late, done }
 
 /// One person in the queue of one doctor. The desk sees the reason in a word, never a record.

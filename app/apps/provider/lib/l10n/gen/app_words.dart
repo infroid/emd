@@ -7745,6 +7745,90 @@ abstract class AppWords {
   /// **'I will call you today'**
   String get linkPagesQuickCall;
 
+  /// No description provided for @linkPagesYouAre.
+  ///
+  /// In en, this message translates to:
+  /// **'You are'**
+  String get linkPagesYouAre;
+
+  /// No description provided for @linkPagesAboutMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'About {n} minutes'**
+  String linkPagesAboutMinutes(Object n);
+
+  /// No description provided for @linkPagesYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn. Room {n}'**
+  String linkPagesYourTurn(Object n);
+
+  /// No description provided for @linkPagesWasCalled.
+  ///
+  /// In en, this message translates to:
+  /// **'You were called. Ask at the desk'**
+  String get linkPagesWasCalled;
+
+  /// No description provided for @linkPagesOver.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit is over'**
+  String get linkPagesOver;
+
+  /// No description provided for @linkPagesInside.
+  ///
+  /// In en, this message translates to:
+  /// **'inside now'**
+  String get linkPagesInside;
+
+  /// No description provided for @linkPagesBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'before you'**
+  String get linkPagesBefore;
+
+  /// No description provided for @linkPagesRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'room'**
+  String get linkPagesRoom;
+
+  /// No description provided for @linkPagesLate.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor is {n} minutes late. The time above counts it in.'**
+  String linkPagesLate(Object n);
+
+  /// No description provided for @linkPagesCallClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the clinic'**
+  String get linkPagesCallClinic;
+
+  /// No description provided for @linkPagesWayThere.
+  ///
+  /// In en, this message translates to:
+  /// **'Way there'**
+  String get linkPagesWayThere;
+
+  /// No description provided for @linkPagesNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name stands on this page. It is gone tonight.'**
+  String get linkPagesNoName;
+
+  /// No description provided for @linkPagesOldToken.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is not from today'**
+  String get linkPagesOldToken;
+
+  /// No description provided for @linkPagesOldTokenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask at the desk for a new one.'**
+  String get linkPagesOldTokenNote;
+
   /// No description provided for @noticesWhich.
   ///
   /// In en, this message translates to:
@@ -9488,7 +9572,7 @@ abstract class AppWords {
   /// No description provided for @ownerLogSafe.
   ///
   /// In en, this message translates to:
-  /// **'No one can change or delete a line.'**
+  /// **'No line can be changed.'**
   String get ownerLogSafe;
 
   /// No description provided for @ownerTrial.

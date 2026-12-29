@@ -60,7 +60,7 @@ class IncidentsKeeper extends SampleDesk<List<Incident>> {
       'i3',
       IncidentKind.needle,
       'Needle injury while the bin was full.',
-      'ER',
+      'Emergency',
       hurt: Hurt.little,
       by: 'Nikhil Jadhav',
       at: DateTime.utc(2026, 6, 4, 9, 15),

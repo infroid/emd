@@ -100,7 +100,7 @@
   "ownerWhen": "कब",
   "ownerWho": "कौन",
   "ownerWhat": "क्या",
-  "ownerLogSafe": "कोई भी लाइन बदल या हटा नहीं सकता।",
+  "ownerLogSafe": "कोई लाइन बदली नहीं जा सकती।",
   "ownerTrial": "आज़माने के {n} दिन बाकी",
   "ownerTrialWhat": "आपकी हाँ से पहले कोई पैसा नहीं लगेगा।",
   "ownerDoctors": "{n} डॉक्टर",

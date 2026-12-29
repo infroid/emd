@@ -2793,7 +2793,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String emergencyByText(Object demo) {
-    return 'Tell them that you chose them. $demo';
+    return 'Tell them you chose them. $demo';
   }
 
   @override

@@ -199,7 +199,7 @@ class RefillsKeeper extends SampleDesk<List<Refill>> {
   @override
   List<Refill> filled() => const [
     Refill('r1', 'Sunil More', 'Metformin 500 mg', 60, 180, 60, '12 Aug'),
-    Refill('r2', 'Sunita Deshmukh', 'Telmisartan 20 mg', 30, 90, 90, '29 May'),
+    Refill('r2', 'Sunita Deshmukh', 'Telmisartan 40 mg', 30, 90, 90, '29 May'),
     Refill('r3', 'Rohit Joshi', 'Ramipril 5 mg', 30, 90, 30, '20 Aug', state: RefillState.packed),
   ];
   @override

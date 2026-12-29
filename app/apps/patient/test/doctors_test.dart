@@ -51,12 +51,12 @@ void main() {
 
   testWidgets('filters count while they are chosen and change the list only with the button', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/doctors/results'));
-    expect(find.text('83 found'), findsOneWidget);
+    expect(find.textContaining('found'), findsNothing, reason: 'nothing was asked for yet');
     await phone.press('Filters');
     await tester.tap(find.byType(EmdSwitch).first);
     await phone.wait();
     expect(find.text('Show 49'), findsOneWidget);
-    expect(find.text('83 found'), findsOneWidget);
+    expect(find.textContaining('found'), findsNothing, reason: 'the list is the same until the button');
     await tester.ensureVisible(find.text('More filters'));
     await phone.press('More filters');
     expect(find.text('Qualification'), findsOneWidget);

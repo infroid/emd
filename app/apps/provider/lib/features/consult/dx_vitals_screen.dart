@@ -1,4 +1,4 @@
-import 'package:emd_data/emd_data.dart';
+import 'package:emd_data/emd_data.dart' hide VisitNote;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/services.dart';
