@@ -979,6 +979,28 @@
     }
   },
   "briefNoMessages": "Messages missing",
+  "clinicCodeTitle": "Code from your clinic",
+  "clinicFromClinic": "Bring your prescription here",
+  "clinicWhere": "The code is on your paper, or on the screen at the clinic.",
+  "clinicScan": "Scan the code",
+  "clinicTypeIt": "Or type it",
+  "clinicGoOn": "Go on",
+  "clinicNoCamera": "No camera. You can type the code.",
+  "clinicOtherCode": "This is not the code of a clinic.",
+  "clinicVisitOf": "Your visit of {day}",
+  "clinicFor": "For",
+  "clinicPrescription": "Prescription",
+  "clinicTests": "Tests",
+  "clinicNextVisit": "Next visit",
+  "clinicSees": "The clinic sees that you have it.",
+  "clinicTake": "Put it into my records",
+  "clinicTaking": "One moment…",
+  "clinicTaken": "It is in your records now",
+  "clinicNotYours": "This code is for somebody else",
+  "clinicNotYoursWhy": "Name or year of birth differ from yours. Ask the clinic to check.",
+  "clinicCodeOver": "This code does not work",
+  "clinicCodeOverWhy": "It was used, is too old, or has a typing mistake. The clinic can make a new one.",
+  "clinicTryOther": "Try another code",
   "doctorsTitle": "Find a doctor",
   "doctorsYourVisits": "Your appointments",
   "doctorsSearch": "Doctor or condition",
@@ -1059,14 +1081,6 @@
     }
   },
   "doctorsNoTimes": "No open times",
-  "doctorsRated": "Rated {n}",
-  "@doctorsRated": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "doctorsYearsWork": "{n, plural, =1{1 year} other{{n} years}}",
   "@doctorsYearsWork": {
     "placeholders": {
@@ -1112,14 +1126,7 @@
       }
     }
   },
-  "doctorsSort": "{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} topRated{Top rated} mostExperience{Experience} other{{by}}}",
-  "@doctorsSort": {
-    "placeholders": {
-      "by": {
-        "type": "String"
-      }
-    }
-  },
+  "doctorsSort": "{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} mostExperience{Experience} other{{by}}}",
   "doctorsSortBy": "Sort by",
   "doctorsNoMatch": "No one matches",
   "doctorsNoMatchWhy": "Try a higher fee or fewer filters.",
@@ -1178,7 +1185,6 @@
       }
     }
   },
-  "doctorsRating": "Rating",
   "doctorsGender": "{who, select, any{Anyone} female{Women} male{Men} other{{who}}}",
   "@doctorsGender": {
     "placeholders": {
@@ -1239,15 +1245,6 @@
   "doctorsUnsave": "Saved. Tap to remove",
   "doctorsSaved": "Saved",
   "doctorsRemoved": "Removed from saved",
-  "doctorsPatientsRated": "Patients rated",
-  "doctorsYears": "{n, plural, =1{Year} other{Years}}",
-  "@doctorsYears": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "doctorsInClinic": "In clinic",
   "doctorsMinutes": "{n} minutes",
   "@doctorsMinutes": {
@@ -1291,9 +1288,9 @@
       }
     }
   },
-  "doctorsMain": "Main doctor",
-  "doctorsMainNow": "Your main doctor now",
-  "doctorsMainWhy": "For referrals and shared records.",
+  "doctorsMain": "My doctor",
+  "doctorsMainNow": "Your doctor now",
+  "doctorsMainWhy": "First when you book or share records.",
   "doctorsMainSearch": "Name or speciality",
   "doctorsPickFirst": "Pick a doctor first",
   "doctorsChoose": "Choose {name}",
@@ -1304,14 +1301,7 @@
       }
     }
   },
-  "doctorsChosen": "{name} is your main doctor. Nothing was shared",
-  "@doctorsChosen": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "doctorsChosen": "{name} is your doctor now. Nothing was shared",
   "doctorsShorter": "Try a shorter name.",
   "doctorsClearSearch": "Clear search",
   "doctorsReplyBy": "Aims to reply by {when}",
@@ -1510,6 +1500,10 @@
       }
     }
   },
+  "doctorsYearsWorking": "{n, plural, =1{Year of work} other{Years of work}}",
+  "doctorsFromHome": "From home",
+  "doctorsCity": "City",
+  "doctorsAllCities": "All",
   "emergencyTitle": "Emergency",
   "emergencyPast": "Past requests",
   "emergencyHold": "Hold 3 seconds",
@@ -1864,14 +1858,7 @@
   "emergencyName": "Name",
   "emergencyNameHint": "Full name",
   "emergencyPhone": "Phone",
-  "emergencyByText": "They confirm by text. {demo}",
-  "@emergencyByText": {
-    "placeholders": {
-      "demo": {
-        "type": "String"
-      }
-    }
-  },
+  "emergencyByText": "Tell them you chose them. {demo}",
   "emergencyNameWrong": "Enter their name",
   "emergencyPhoneShort": "Enter the full number",
   "emergencyPhoneDigits": "Use digits only",
@@ -2283,14 +2270,6 @@
     }
   },
   "familyLookOnly": "View only",
-  "familyCanEnd": "{name} can end this any time",
-  "@familyCanEnd": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "familyUntil": "Until {day}",
   "@familyUntil": {
     "placeholders": {
@@ -2317,7 +2296,6 @@
   "familyMedicineList": "Medicine list",
   "familyMedicines": "Medicines",
   "familyDetails": "Details",
-  "familySharedBy": "Shared by",
   "familyIncludes": "Includes",
   "familyStarted": "Started",
   "familyEnds": "Ends",
@@ -2341,7 +2319,7 @@
       }
     }
   },
-  "familyCopyUntil": "A copy, view only, until {day}",
+  "familyCopyUntil": "A copy, until {day}",
   "@familyCopyUntil": {
     "placeholders": {
       "day": {
@@ -2379,14 +2357,6 @@
     }
   },
   "familyNotYou": "The hospital sees them, not you",
-  "familyAsNominee": "You approved it as {name}’s nominee",
-  "@familyAsNominee": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "familyConsentEnded": "Emergency consent has ended",
   "familyConsentEndedWhy": "Ended {when}. Only the hospital had access, never you.",
   "@familyConsentEndedWhy": {
@@ -2454,7 +2424,6 @@
   "familyInvited": "Invited",
   "familyAskSomeone": "Ask someone to look after you",
   "familyAskNobody": "Nobody yet",
-  "familyAskWhy": "A relative can see how your day goes.",
   "familyCall": "Call {name}",
   "@familyCall": {
     "placeholders": {
@@ -2500,7 +2469,7 @@
   },
   "familyVideo": "Video visit",
   "familyYouSee": "You see",
-  "familyTheySeeYou": "They see when you look.",
+  "familyTheySeeYou": "They see your name, your email and when you look.",
   "familyLeave": "Stop looking after {name}",
   "@familyLeave": {
     "placeholders": {
@@ -2559,15 +2528,6 @@
       }
     }
   },
-  "familyPickItems": "Choose what {name} may see.",
-  "@familyPickItems": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "familyPickThem": "Choose what they may see.",
   "familyAsk": "Ask {name}",
   "@familyAsk": {
     "placeholders": {
@@ -2596,7 +2556,6 @@
     }
   },
   "familySend": "Send the link",
-  "familyOnlyTheirs": "It only works with their phone number.",
   "familyLinkUntil": "Works until {day}.",
   "@familyLinkUntil": {
     "placeholders": {
@@ -2674,7 +2633,6 @@
       }
     }
   },
-  "familyLonger": "Change how long",
   "familyInvite": "{name} asks you to look after them",
   "@familyInvite": {
     "placeholders": {
@@ -2684,7 +2642,6 @@
     }
   },
   "familyYouWouldSee": "You will see",
-  "familyNotInName": "You cannot book, order or pay for them.",
   "familyAccept": "Look after {name}",
   "@familyAccept": {
     "placeholders": {
@@ -2723,14 +2680,7 @@
     }
   },
   "familyAskTitle": "Look after me",
-  "familyCovers": "{what} Nothing is shown before they accept.",
-  "@familyCovers": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
+  "familyCovers": "{what} Nothing is shown before you confirm who accepted.",
   "familyYouHelp": "People you help",
   "familyRecordsUntil": "Records, until {day}",
   "@familyRecordsUntil": {
@@ -2768,14 +2718,12 @@
       }
     }
   },
-  "familyNowYours": "You look after {name} now",
-  "@familyNowYours": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "familyIsIt": "Is it {name} who accepted?",
+  "familyIsThem": "Yes, it is {name}",
+  "familyNotThem": "No, stop it",
+  "familyConfirm": "Is it them?",
+  "familyWaits": "Not confirmed yet",
+  "familyConfirmsYou": "{name} has to confirm that it is you",
   "helpTitle": "Help",
   "helpSearch": "Search all answers",
   "helpTopicName": "{topic, select, medicines{Medicines} records{Records and ABHA} visits{Visits and payments} sos{How SOS works} other{Account and privacy}}",
@@ -3127,6 +3075,7 @@
       }
     }
   },
+  "homeClinicCode": "I have a code from my clinic",
   "insuranceTitle": "Insurance",
   "insuranceAmount": "{unit, select, lakh{{n} lakh} crore{{n} crore} other{{n}}}",
   "@insuranceAmount": {
@@ -3199,27 +3148,7 @@
       }
     }
   },
-  "insuranceMedicines": "Medicines",
-  "insuranceTiers": "Covered: tiers {from} to {to}",
-  "@insuranceTiers": {
-    "placeholders": {
-      "from": {
-        "type": "int"
-      },
-      "to": {
-        "type": "int"
-      }
-    }
-  },
-  "insuranceTierList": "Covered: tiers {tiers}",
-  "@insuranceTierList": {
-    "placeholders": {
-      "tiers": {
-        "type": "String"
-      }
-    }
-  },
-  "insuranceNoTiers": "Not covered",
+  "insuranceMedicines": "Medicines without a hospital stay",
   "insuranceCashless": "Cashless at",
   "insuranceAll": "All {n}",
   "@insuranceAll": {
@@ -3392,6 +3321,8 @@
       }
     }
   },
+  "insuranceMedicinesPaid": "Paid for",
+  "insuranceMedicinesNot": "Not paid for",
   "medicinesTitle": "Medicines",
   "medicinesAdd": "Add a medicine",
   "medicinesNow": "Now",
@@ -3919,7 +3850,7 @@
     }
   },
   "medicinesIngredientIf": "Active ingredient, if you know it",
-  "medicinesIngredientEg": "Such as Acetaminophen",
+  "medicinesIngredientEg": "Such as Paracetamol",
   "medicinesChecked": "Names are checked against your allergies",
   "medicinesNoAllergies": "You have no allergies recorded",
   "medicinesNotChecked": "Not checked against your allergies",
@@ -4554,14 +4485,7 @@
   },
   "pharmacyAtCounter": "Waiting for you at the counter",
   "pharmacyNotPaid": "The pharmacy gets it once it is paid.",
-  "pharmacyCancelReason": "{why, select, notPaid{It was not paid in time. Nothing was ordered.} prescriptionRefused{The pharmacist could not accept your prescription.} outOfStock{The pharmacy ran out of a medicine.} other{The pharmacy could not send it.}}",
-  "@pharmacyCancelReason": {
-    "placeholders": {
-      "why": {
-        "type": "String"
-      }
-    }
-  },
+  "pharmacyCancelReason": "{why, select, notPaid{It was not paid in time. Nothing was ordered.} prescriptionRefused{The pharmacist could not accept your prescription.} outOfStock{The pharmacy ran out of a medicine.} byPerson{You cancelled it.} other{The pharmacy could not send it.}}",
   "pharmacySentBack": "{amount} was sent back to you.",
   "@pharmacySentBack": {
     "placeholders": {
@@ -4636,6 +4560,11 @@
   "pharmacyNoOrders": "No orders yet",
   "pharmacyNoOrdersWhy": "Your refills will show up here.",
   "pharmacyOrderMore": "Order refills",
+  "pharmacyCancel": "Cancel this order",
+  "pharmacyCancelAsk": "Cancel this order?",
+  "pharmacyCancelSub": "It is free. What you paid comes back.",
+  "pharmacyCancelLate": "It has left the pharmacy. You can refuse it at the door.",
+  "pharmacyCancelKeep": "Keep it",
   "privacyArtefactBack": "Go back",
   "privacyArtefactLogged": "Every view logged",
   "privacyArtefactStop": "Stop any time",
@@ -5438,15 +5367,8 @@
       }
     }
   },
-  "profileMainDoctor": "Main doctor",
-  "profileSayMainDoctor": "Main doctor, {name}",
-  "@profileSayMainDoctor": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "profileMainDoctor": "My doctor",
+  "profileSayMainDoctor": "My doctor, {name}",
   "profileNotChosen": "Not chosen",
   "profileFamily": "Family",
   "profileSayFamily": "Family and sharing",
@@ -6226,6 +6148,10 @@
       }
     }
   },
+  "recordsClinicCode": "Code from a clinic",
+  "recordsToDo": "What to do",
+  "recordsDoctorWrote": "What the doctor wrote",
+  "recordsGoToHospital": "Go to a hospital",
   "remindersTitle": "Reminders",
   "remindersAdd": "Add a reminder",
   "remindersEveryDay": "Every day",
@@ -6428,48 +6354,13 @@
   "startChooseNext": "You choose what to agree to next.",
   "startYourEmail": "Your email",
   "startEmail": "Email",
-  "startEmailHow": "We send a link, no password needed.",
+  "startEmailHow": "We send a code, no password needed.",
   "startEmailWrong": "Enter a valid email address",
   "startEmailWait": "Wait a little, then send it again",
-  "startSendLink": "Send the link",
   "startSending": "Sending…",
   "startOtherWays": "Other ways to sign in",
-  "startCheckEmail": "Check your email",
-  "startLinkSent": "A link is on its way",
-  "startNotYet": "Not signed in yet",
-  "startWorksUntil": "Works until {time}",
-  "@startWorksUntil": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "startOnlyLast": "Only the last link works",
-  "startSendAgain": "Send again",
-  "startSendAgainIn": "Send again in {time}",
-  "@startSendAgainIn": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "startLinkAgain": "A new link is on its way",
-  "startChangeEmail": "Change email",
-  "startPreviewLink": "No email is sent. This stands in for the link.",
-  "startOpenLink": "Open the link",
   "startSigningIn": "Signing you in…",
   "startNotIn": "You are not signed in",
-  "startLinkEnded": "The link ran out or was used before.",
-  "startLinkEndedTo": "The link to {email} ran out or was used before.",
-  "@startLinkEndedTo": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
   "startTryOther": "Try again, or choose another way.",
   "startAgain": "Start again",
   "startConfirm": "Confirm your details",
@@ -6493,7 +6384,7 @@
   "startPhoneMissing": "Enter your mobile number",
   "startPhoneTen": "10 digits, like 98765 43210",
   "startPhoneWrong": "Check the number, digits only",
-  "startPhoneChecked": "Already checked. A new number needs a code.",
+  "startPhoneChecked": "Checked by ABHA",
   "startEmailFixed": "Checked, cannot be changed here",
   "startNameEmail": "Your name and email",
   "startSave": "Save",
@@ -6549,7 +6440,6 @@
   "startFullNotice": "Full notice",
   "startTermsShort": "Terms",
   "startComplaint": "Complaint",
-  "startAgreeSend": "Agree, send code",
   "startAgreeFinish": "Agree and finish",
   "startSignedIn": "You are signed in",
   "startEnded": "This took too long. Please start again.",
@@ -6568,6 +6458,8 @@
   "startOfficerAddress": "Address",
   "startAfterSignIn": "Once signed in, you can send it from Help.",
   "startLanguage": "Language",
+  "startSendCode": "Send the code",
+  "startPhoneRead": "Read it once more. No code is sent to it.",
   "trackTitle": "Your health",
   "trackLog": "Log a reading",
   "trackEmpty": "Nothing measured yet",
@@ -7097,7 +6989,7 @@
   },
   "visitsType": "Visit type",
   "visitsDays": "Day",
-  "visitsTimes": "Time, India time",
+  "visitsTimes": "Time",
   "visitsDayFull": "{day}, full",
   "@visitsDayFull": {
     "placeholders": {
@@ -7106,18 +6998,12 @@
       }
     }
   },
-  "visitsLength": "{kind, select, video{{n} minutes, India time} voice{{n} minutes by phone, India time} inPerson{{n} minutes at {place}} other{{n} minutes}}",
+  "visitsLength": "{kind, select, video{{n} minutes by video} voice{{n} minutes by phone} inPerson{{n} minutes at {place}} other{{n} minutes}}",
   "@visitsLength": {
     "placeholders": {
-      "kind": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      },
-      "place": {
-        "type": "String"
-      }
+      "kind": {},
+      "n": {},
+      "place": {}
     }
   },
   "visitsContinue": "Continue, {amount}",
@@ -7128,15 +7014,11 @@
       }
     }
   },
-  "visitsSayContinue": "Continue, {amount}, {when} India time",
+  "visitsSayContinue": "Continue, {amount}, {when}",
   "@visitsSayContinue": {
     "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "when": {
-        "type": "String"
-      }
+      "amount": {},
+      "when": {}
     }
   },
   "visitsHolding": "Keeping your time…",
@@ -7220,7 +7102,6 @@
     }
   },
   "visitsFeeDoctor": "Doctor",
-  "visitsFeePlatform": "Platform, with GST",
   "visitsFeeInsurance": "Insurance pays",
   "visitsFeeTotal": "You pay",
   "visitsFreeUntil": "Free to cancel until {n} hours before",
@@ -7331,7 +7212,6 @@
   "visitsBooked": "You are booked",
   "visitsChatOpen": "Your chat is open",
   "visitsWriteAny": "Write whenever you like.",
-  "visitsIndiaTime": "India time",
   "visitsPaid": "{kind}, paid {amount}",
   "@visitsPaid": {
     "placeholders": {
@@ -7428,8 +7308,6 @@
   "visitsInternet": "Good internet",
   "visitsDoctorCalls": "The doctor calls you",
   "visitsMedicines": "Medicines at hand",
-  "visitsComeEarly": "Come 10 min early",
-  "visitsBringCard": "Bring your insurance card",
   "visitsSummary": "Visit summary",
   "visitsPrescription": "Prescription",
   "visitsNoNotes": "Notes come once your doctor writes them.",
@@ -7659,6 +7537,32 @@
     }
   },
   "visitsNotDone": "The payment did not go through.",
+  "visitsComeAt": "come at {time}",
+  "visitsStarts": "starts",
+  "visitsMinutes": "{n} minutes",
+  "visitsYourNumber": "your number",
+  "visitsTopic": "{topic, select, followUp{Follow-up} newProblem{New problem} report{Show a report} medicine{Medicine} other{{topic}}}",
+  "visitsWhy": "What is it about?",
+  "visitsWhySub": "Your doctor reads it before the visit.",
+  "visitsMayBeEmpty": "May stay empty",
+  "visitsOwnWords": "In your words",
+  "visitsOwnWordsHint": "Dizzy in the morning",
+  "visitsCallClinic": "Call the clinic",
+  "visitsOldReports": "Old reports",
+  "visitsYourMedicines": "Your medicines",
+  "visitsAbhaCard": "ABHA card",
+  "visitsPayThereRow": "{amount} at the clinic",
+  "visitsQueue": "My place in the queue",
+  "visitsYouAre": "You are",
+  "visitsInside": "inside now",
+  "visitsAhead": "before you",
+  "visitsAboutThen": "about then",
+  "visitsAboutMinutes": "{n, plural, =0{Any moment now} other{About {n} minutes}}",
+  "visitsLate": "The doctor is {n} minutes late. The time above counts it in.",
+  "visitsOpensAt": "Opens {when}",
+  "visitsYourTurn": "Your turn. Please go in",
+  "visitsCannotCome": "I cannot come",
+  "visitsNoQueue": "This visit has no queue",
   "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{mL} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
   "@medicineUnit": {
     "placeholders": {
@@ -7756,7 +7660,7 @@
   "emergencyRequest": "SOS",
   "order": "Order",
   "consent": "Consent",
-  "speciality": "{id, select, general_medicine{General medicine} dentistry{Dentistry} dermatology{Dermatology} pediatrics{Pediatrics} cardiology{Cardiology} orthopedics{Orthopedics} ent{ENT} ophthalmology{Ophthalmology} psychiatry{Psychiatry} gastroenterology{Gastroenterology} pulmonology{Pulmonology} neurology{Neurology} endocrinology{Endocrinology} nutrition{Nutrition} physiotherapy{Physiotherapy} general_surgery{General surgery} nephrology{Nephrology} allergy{Allergy} rheumatology{Rheumatology} hepatology{Hepatology} oncology{Oncology} hematology{Hematology} immunology{Immunology} radiology{Radiology} pathology{Pathology} anaesthesiology{Anaesthesiology} vascular{Vascular} neurosurgery{Neurosurgery} speech_therapy{Speech therapy} geriatrics{Geriatrics} emergency{Emergency} pharmacy{Pharmacy} other{{id}}}",
+  "speciality": "{id, select, general_medicine{General medicine} dentistry{Dentistry} dermatology{Dermatology} pediatrics{Paediatrics} cardiology{Cardiology} orthopedics{Orthopaedics} ent{ENT} ophthalmology{Ophthalmology} psychiatry{Psychiatry} gastroenterology{Gastroenterology} pulmonology{Pulmonology} neurology{Neurology} endocrinology{Endocrinology} nutrition{Nutrition} physiotherapy{Physiotherapy} general_surgery{General surgery} nephrology{Nephrology} allergy{Allergy} rheumatology{Rheumatology} hepatology{Hepatology} oncology{Oncology} hematology{Hematology} immunology{Immunology} radiology{Radiology} pathology{Pathology} anaesthesiology{Anaesthesiology} vascular{Vascular} neurosurgery{Neurosurgery} speech_therapy{Speech therapy} geriatrics{Geriatrics} emergency{Emergency} pharmacy{Pharmacy} other{{id}}}",
   "@speciality": {
     "placeholders": {
       "id": {
@@ -7872,7 +7776,7 @@
     }
   },
   "specialityShort": "{id, select, general_medicine{General} dentistry{Teeth} dermatology{Skin} pediatrics{Children} cardiology{Heart} orthopedics{Bones} ent{Ear, nose, throat} ophthalmology{Eyes} psychiatry{Mind} gastroenterology{Stomach} pulmonology{Lungs} neurology{Brain} endocrinology{Diabetes} nutrition{Diet} physiotherapy{Muscles} general_surgery{Operations} nephrology{Kidneys} allergy{Allergy} rheumatology{Arthritis} hepatology{Liver} oncology{Cancer} hematology{Blood} immunology{Immunity} radiology{Scans} pathology{Lab tests} anaesthesiology{Anaesthesia} vascular{Blood vessels} neurosurgery{Brain surgery} speech_therapy{Speech} geriatrics{Older people} other{{id}}}",
-  "specialityDoctor": "{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Pediatrician} cardiology{Cardiologist} orthopedics{Orthopedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}",
+  "specialityDoctor": "{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Paediatrician} cardiology{Cardiologist} orthopedics{Orthopaedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}",
   "doctorNotVerified": "Not verified yet",
   "doctorAway": "{km} km away",
   "@specialityShort": {
@@ -8720,7 +8624,7 @@
       }
     }
   },
-  "newsCarerJoined": "{who} looks after you now",
+  "newsCarerJoined": "{who} accepted. Is it them?",
   "@newsCarerJoined": {
     "placeholders": {
       "who": {
@@ -8752,5 +8656,6 @@
       }
     }
   },
-  "careCallNow": "Call now"
+  "careCallNow": "Call now",
+  "doctorKm": "{km} km"
 }

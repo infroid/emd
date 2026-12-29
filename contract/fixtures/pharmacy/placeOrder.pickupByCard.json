@@ -24,9 +24,9 @@
     },
     {
       "product": {
-        "id": "albuterol-90-inhaler",
-        "name": "Albuterol",
-        "strength": "90 mcg",
+        "id": "salbutamol-100-inhaler",
+        "name": "Salbutamol",
+        "strength": "100 mcg",
         "form": "inhaler",
         "packSize": 200,
         "packUnit": "dose",

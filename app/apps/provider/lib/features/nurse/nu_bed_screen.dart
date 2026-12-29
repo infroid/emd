@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/ward.dart';
+import 'widgets/bed_more.dart';
 import 'widgets/bed_view.dart';
 
 class NuBedScreen extends ConsumerWidget {
@@ -20,6 +21,7 @@ class NuBedScreen extends ConsumerWidget {
       w.nurseBed(id),
       value: ref.watch(wardProvider),
       retry: () => ref.invalidate(wardProvider),
+      acts: [if (b?.isUsed ?? false) Act(w.nurseBedMore, EmdIcons.threeDots, () => openBedMore(context, id))],
       panes: (context, _) => [
         if (b?.name == null)
           Pane([EmdEmpty(w.nurseNobody, obj: Obj.bed)])

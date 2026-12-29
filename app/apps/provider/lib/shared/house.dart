@@ -38,7 +38,7 @@ class HouseKeeper extends SampleDesk<House> {
       (name: 'Ward 3', taken: 19, free: 2, cleaning: 2, held: 1),
       (name: 'Maternity', taken: 7, free: 2, cleaning: 0, held: 1),
       (name: 'ICU', taken: 7, free: 1, cleaning: 0, held: 0),
-      (name: 'ER', taken: 5, free: 0, cleaning: 1, held: 0),
+      (name: 'Emergency', taken: 5, free: 0, cleaning: 1, held: 0),
     ],
     [
       (kind: NeedKind.bed, about: 'Suresh Yadav', minutes: 18),

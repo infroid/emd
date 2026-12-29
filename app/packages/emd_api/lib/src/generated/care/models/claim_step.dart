@@ -4,7 +4,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import 'claim_step_kind.dart';
 
-abstract final class _Scalar219 {
+abstract final class _Scalar220 {
   static mapped1.Day read(Object? value) {
     if (!_matches10(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -32,7 +32,7 @@ class ClaimStep {
 
   factory ClaimStep.fromJson(Map<String, Object?> json) => ClaimStep(
     kind: ClaimStepKind.fromJson(json["kind"]),
-    doneOn: json.containsKey("doneOn") ? _Scalar219.read(json["doneOn"]) : null,
+    doneOn: json.containsKey("doneOn") ? _Scalar220.read(json["doneOn"]) : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -55,7 +55,7 @@ class ClaimStep {
     if (this.doneOn != null)
       "doneOn": switch (this.doneOn) {
         null => null,
-        final item => _Scalar219.write(item),
+        final item => _Scalar220.write(item),
       },
   };
 }

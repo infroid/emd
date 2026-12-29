@@ -48,8 +48,9 @@ class FamilyClient {
 
   /// Let somebody look after this person
   ///
-  /// This is the consent of the person. Nothing is shown before the other one has accepted. The person sends the link themselves. It only
-  /// works for an account with this phone number, so whoever else gets it sees nothing.
+  /// This is the consent of the person. The person sends the link themselves. It only works for an account with this phone number. That
+  /// stops a mistake, not somebody who types this number into their own account: signing in proves no number. So nothing is shown before
+  /// the other one has accepted and the person has said that it is them (`confirmCarer`).
   /// Codes: `no_items`, `own_number`, `already_carer`, `invalid_fields` with `fields` holding `phone`.
   Future<models.Carer> inviteCarer({
     Map<String, Object?> extra = const {
@@ -173,6 +174,44 @@ class FamilyClient {
     return models.Carer.fromJson(response.data as Map<String, Object?>);
   }
 
+  /// Yes, whoever accepted is the one who was asked
+  ///
+  /// From now on they see what was chosen. A "no" is `stopCarer`. Who is neither confirmed nor stopped by `linkUntil` is stopped by itself.
+  /// Codes: `not_found`, `not_accepted`.
+  Future<models.Carer> confirmCarer({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [
+        {"session": []},
+      ],
+      "openapi.securitySchemes": {
+        "session": {"type": "http", "scheme": "bearer"},
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String carerId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(carerId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/carers/" + Uri.encodeComponent(carerId) + "/confirm",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.Carer.fromJson(response.data as Map<String, Object?>);
+  }
+
   /// The phone sends how the day goes, for the carers
   ///
   /// Doses, readings and what is left at home live on the phone. It sends them only while a carer may see them, and only the parts that at
@@ -256,7 +295,8 @@ class FamilyClient {
 
   /// Look after this person
   ///
-  /// Codes: `invite_over`, `invite_other_number`.
+  /// The one who asked sees the name and the email address of the account that accepted, and has to say that it is them. Until then the
+  /// answer is `waiting`, with nothing about their day and without their phone number. Codes: `invite_over`, `invite_other_number`.
   Future<models.CaredPerson> acceptCareInvite({
     Map<String, Object?> extra = const {
       "openapi.servers": [
@@ -359,7 +399,7 @@ class FamilyClient {
 
   /// The day of one person
   ///
-  /// The other one sees when it was last opened. Codes: `care_ended`, `not_found`.
+  /// The other one sees when it was last opened. Codes: `care_ended`, `not_confirmed`, `not_found`.
   Future<models.CaredDay> getCaredDay({
     Map<String, Object?> extra = const {
       "openapi.servers": [

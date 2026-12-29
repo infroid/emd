@@ -35,11 +35,14 @@ class HomeDay extends SampleDesk<List<HomeVisit>> {
       change((all) => all.withOne((v) => v.id == id, (v) => v.copyWith(step: HomeStep.done, missed: why)));
 
   /// A task ends: done, or left out for a reason. Work without the order it needs cannot be done.
-  Future<void> end(String id, HomeWork work, {String? whyNot}) => change(
+  Future<void> end(String id, HomeWork work, {String? whyNot, String? note, bool picture = false}) => change(
     (all) => all.withOne(
       (v) => v.id == id,
       (v) => v.copyWith(
-        tasks: v.tasks.withOne((t) => t.work == work && (whyNot != null || !t.blocked), (t) => t.ended(whyNot: whyNot)),
+        tasks: v.tasks.withOne(
+          (t) => t.work == work && (whyNot != null || !t.blocked),
+          (t) => t.ended(whyNot: whyNot, note: note, picture: picture),
+        ),
       ),
     ),
   );

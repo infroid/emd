@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../visit_controller.dart';
 import 'check_sheet.dart';
+import 'visit_keys.dart';
 
 /// What can be done about a visit right now: get into it, find the way, write to the doctor, or book the next one.
 class VisitFoot extends ConsumerWidget {
@@ -48,16 +50,12 @@ class VisitFoot extends ConsumerWidget {
         kind: ref.watch(gateProvider(visit)) == Gate.open ? ButtonKind.primary : ButtonKind.secondary,
         onPressed: () => joinVisit(context, ref, visit),
       ),
-      VisitKind.inPerson => EmdButton(
-        w.visitsDirections,
-        onPressed: () => ref
-            .read(phoneToolsProvider)
-            .showOnMap(
-              doctor.hospital,
-              latitude: visit.location?.latitude.toDouble(),
-              longitude: visit.location?.longitude.toDouble(),
-            ),
+      // the queue counts on the day itself
+      VisitKind.inPerson when visit.startsAt?.indiaDay == ref.watch(nowProvider).indiaDay => EmdButton(
+        w.visitsQueue,
+        onPressed: () => context.open('queue', {'id': visit.id}),
       ),
+      VisitKind.inPerson => EmdButton(w.visitsDirections, onPressed: () => showWay(ref, visit)),
       VisitKind.voice || VisitKind.chat => null,
     };
   }

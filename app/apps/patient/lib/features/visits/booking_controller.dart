@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 VisitKind? kindOf(String? name) => VisitKind.values.asNameMap()[name];
 
 /// What somebody wants to book. A chat has no time.
-typedef Wish = ({String doctorId, VisitKind kind, DateTime? at});
+typedef Wish = ({String doctorId, VisitKind kind, DateTime? at, VisitTopic? topic, String? reason});
 
 final holdsProvider = Provider(Holds.new);
 
@@ -23,7 +23,9 @@ class Holds {
     _orders.remove(wish);
     final key = _keys[wish] ??= newKey();
     try {
-      final order = await _ref.read(visitsRepository).hold(wish.doctorId, wish.kind, startsAt: wish.at, key: key);
+      final order = await _ref
+          .read(visitsRepository)
+          .hold(wish.doctorId, wish.kind, startsAt: wish.at, topic: wish.topic, reason: wish.reason, key: key);
       _keys.remove(wish);
       return _orders[wish] = order.id;
     } on Refused {

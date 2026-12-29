@@ -54,14 +54,14 @@
   {
     "id": "med5",
     "status": "active",
-    "name": "Albuterol",
+    "name": "Salbutamol",
     "form": "inhaler",
-    "strength": "90 mcg",
+    "strength": "100 mcg",
     "amountPerDose": { "amount": 2, "unit": "puff" },
     "route": "inhaled",
     "device": "metered_dose_inhaler_with_spacer",
     "schedule": { "kind": "as_needed" },
-    "prescriber": { "name": "Dr. Marcus Rivera", "doctorId": "rivera" },
+    "prescriber": { "name": "Dr. Manish Rathod", "doctorId": "rathod" },
     "refillsLeft": 0,
     "pack": { "amount": 200, "unit": "dose" }
   },
@@ -88,7 +88,7 @@
     "amountPerDose": { "amount": 2, "unit": "g" },
     "route": "topical",
     "schedule": { "kind": "as_needed" },
-    "prescriber": { "name": "Dr. Sara Okafor" },
+    "prescriber": { "name": "Dr. Sara Oommen" },
     "refillsLeft": 1,
     "pack": { "amount": 60, "unit": "g" }
   },
@@ -101,7 +101,7 @@
     "amountPerDose": { "amount": 1, "unit": "patch" },
     "route": "transdermal",
     "schedule": { "kind": "interval", "intervalMinutes": 1440, "keepOnMinutes": 720 },
-    "prescriber": { "name": "Dr. James Park" },
+    "prescriber": { "name": "Dr. Jatin Parekh" },
     "refillsLeft": 2,
     "pack": { "amount": 30, "unit": "patch" }
   },
@@ -124,7 +124,7 @@
     "name": "Azithromycin",
     "form": "suspension",
     "strength": "200 mg/5 mL",
-    "prescriber": { "name": "Dr. Marcus Rivera", "doctorId": "rivera" },
+    "prescriber": { "name": "Dr. Manish Rathod", "doctorId": "rathod" },
     "refillsLeft": 0
   },
   {
@@ -133,7 +133,7 @@
     "name": "Iron sucrose",
     "form": "iv_drip",
     "strength": "100 mg",
-    "prescriber": { "name": "Dr. Leah Cohen" },
+    "prescriber": { "name": "Dr. Lata Kohli" },
     "refillsLeft": 0
   },
   {
@@ -142,7 +142,7 @@
     "name": "Mupirocin",
     "form": "ointment",
     "strength": "2%",
-    "prescriber": { "name": "Dr. Sara Okafor" },
+    "prescriber": { "name": "Dr. Sara Oommen" },
     "refillsLeft": 0
   },
   {
@@ -158,7 +158,7 @@
     "status": "finished",
     "name": "Benzocaine",
     "form": "lozenge",
-    "prescriber": { "name": "Dr. Marcus Rivera", "doctorId": "rivera" },
+    "prescriber": { "name": "Dr. Manish Rathod", "doctorId": "rathod" },
     "refillsLeft": 0
   }
 ]

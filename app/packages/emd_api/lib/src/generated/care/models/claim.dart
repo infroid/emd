@@ -8,7 +8,7 @@ import 'claim_route.dart';
 import 'claim_status.dart';
 import 'claim_step.dart';
 
-abstract final class _Scalar235 {
+abstract final class _Scalar236 {
   static mapped1.Day read(Object? value) {
     if (!_matches11(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -67,7 +67,7 @@ class Claim {
     provider: json["provider"] as String,
     amountPaise: json.containsKey("amountPaise") ? json["amountPaise"] as int : null,
     status: ClaimStatus.fromJson(json["status"]),
-    startedOn: _Scalar235.read(json["startedOn"]),
+    startedOn: _Scalar236.read(json["startedOn"]),
     route: ClaimRoute.fromJson(json["route"]),
     steps: (json["steps"] as List<Object?>).map((item) => ClaimStep.fromJson(item as Map<String, Object?>)).toList(),
     documents: (json["documents"] as List<Object?>)
@@ -139,7 +139,7 @@ class Claim {
     "provider": this.provider,
     if (this.amountPaise != null) "amountPaise": this.amountPaise,
     "status": this.status.toJson(),
-    "startedOn": _Scalar235.write(this.startedOn),
+    "startedOn": _Scalar236.write(this.startedOn),
     "route": this.route.toJson(),
     "steps": this.steps.map((item) => item.toJson()).toList(),
     "documents": this.documents.map((item) => item.toJson()).toList(),

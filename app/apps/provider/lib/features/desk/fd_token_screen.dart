@@ -5,7 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'desk_controller.dart';
+import '../../shared/queue.dart';
+import '../../shared/rupees.dart';
 
 /// The token to show or to print. Its code opens a page with the live wait, without an app and without a name.
 class FdTokenScreen extends ConsumerWidget {
@@ -43,9 +44,9 @@ class FdTokenScreen extends ConsumerWidget {
             foot: [
               EmdButtons([
                 EmdButton.secondary(w.print, icon: EmdIcons.printer, onPressed: () => context.toast(w.printing)),
-                if (t.paid == Paid.due)
+                if (t.open > 0)
                   EmdButton(
-                    w.deskTakeFee(context.say.money(t.fee * 100)),
+                    w.deskTakeFee(context.say.rupees(t.open)),
                     onPressed: () => context.swap('fdFee', {'id': t.id}),
                   )
                 else

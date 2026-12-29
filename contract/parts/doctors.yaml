@@ -46,7 +46,7 @@ paths:
         - { name: savedOnly, in: query, description: "true: only doctors the person has saved", schema: { type: boolean } }
         - { name: maxFeePaise, in: query, schema: { type: integer } }
         - { name: minYears, in: query, description: Years of practice, schema: { type: integer } }
-        - { name: minRating, in: query, schema: { type: number } }
+        - { name: city, in: query, description: "One of the `cities` of an answer, or `all`. Left out: the city of the home address, or every city without one and for the saved ones", schema: { type: string } }
         - { name: gender, in: query, schema: { $ref: "#/components/schemas/DoctorGender" } }
         - { name: degree, in: query, description: "One or more names of degrees, such as MD. Any of them fits", schema: { type: array, items: { type: string } } }
         - { name: language, in: query, description: "One or more language codes, such as hi. Any of them fits", schema: { type: array, items: { type: string } } }
@@ -201,6 +201,22 @@ paths:
         "200":
           description: The visit
           content: { application/json: { schema: { $ref: "#/components/schemas/Visit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /visits/{visitId}/queue:
+    get:
+      operationId: getVisitQueue
+      tags: [doctors]
+      summary: Where the person stands in the queue of the clinic
+      description: >-
+        Asked every half minute while the page is open. It names nobody else, only numbers.
+        Codes: `no_queue` (not a visit in person, or it was cancelled), `not_found`.
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The queue as the desk sees it now
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitQueue" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
 
   /visits/{visitId}/move:
@@ -403,34 +419,35 @@ components:
       enum: [test_due, follow_up_due]
     DoctorSort:
       type: string
-      enum: [best_match, soonest_free, nearest, lowest_fee, top_rated, most_experience]
+      enum: [best_match, soonest_free, nearest, lowest_fee, most_experience]
     DoctorGender:
       type: string
       enum: [female, male, other]
     DoctorPage:
       type: object
-      required: [items, total, freeTodayCount]
+      required: [items, total, freeTodayCount, cities]
       properties:
         items: { type: array, items: { $ref: "#/components/schemas/Doctor" } }
         next: { type: string, description: Left out on the last page }
         total: { type: integer, description: How many fit in all }
         freeTodayCount: { type: integer, description: How many of these can still be booked today }
+        city: { type: string, description: "The one that was looked in. Left out: every city" }
+        cities: { type: array, description: "Where doctors on the platform work, the city of the home address first. Not narrowed by the filters", items: { type: string } }
     Doctor:
       type: object
-      description: The doctor fills most of this in, so texts are in their words. Ratings, counts and fees in the samples are made up
-      required: [id, name, speciality, hospital, gender, languages, yearsOfPractice, ratingCount, degrees, fees, saved]
+      description: The doctor fills most of this in, so texts are in their words. Fees in the samples are made up. There are no ratings and no reviews, because doctors may not be praised (a lawyer has to confirm it)
+      required: [id, name, speciality, hospital, gender, languages, yearsOfPractice, degrees, fees, saved]
       properties:
         id: { type: string }
         name: { type: string, description: "With the title, for example Dr. Amita Rao" }
         speciality: { type: string, description: Id of a speciality }
         hospital: { type: string, description: Where a visit in person takes place }
+        place: { $ref: "#/components/schemas/ClinicPlace" }
         location: { $ref: "common.yaml#/components/schemas/GeoPoint" }
         distanceMetres: { type: integer, description: From the home address in the profile. Left out without one }
         gender: { $ref: "#/components/schemas/DoctorGender" }
         languages: { type: array, description: "Codes such as en, hi, kn", items: { type: string } }
         yearsOfPractice: { type: integer }
-        rating: { type: number, description: "1 to 5, from people who had a visit. Left out before the first one" }
-        ratingCount: { type: integer }
         registration: { $ref: "#/components/schemas/DoctorRegistration" }
         hprId: { type: string, description: "Number in the Healthcare Professionals Registry of ABDM. Not the registration, and many doctors have none" }
         degrees: { type: array, items: { $ref: "#/components/schemas/DoctorDegree" } }
@@ -438,10 +455,18 @@ components:
         graduationYear: { type: integer }
         focusAreas: { type: array, items: { type: string } }
         about: { type: string }
-        fees: { type: array, description: "The kinds of visit they offer. The first one is what a list shows when no kind is chosen", items: { $ref: "#/components/schemas/DoctorFee" } }
+        fees: { type: array, description: "The kinds of visit they offer now. Only in_person until doctors can take calls and chats. The first one is what a list shows when no kind is chosen", items: { $ref: "#/components/schemas/DoctorFee" } }
         nextFreeAt: { type: string, format: date-time, description: The first time that can be booked. Left out when there is none and while the doctor is not verified }
         chatHours: { $ref: "#/components/schemas/ChatHours" }
         saved: { type: boolean, description: The person has saved this doctor }
+    ClinicPlace:
+      type: object
+      description: How to get to a clinic and how to reach it
+      required: [address, city]
+      properties:
+        address: { type: string, description: "Street and area, with the floor" }
+        city: { type: string }
+        phone: { type: string, description: "Of the front desk, with the country code and no spaces" }
     DoctorRegistration:
       type: object
       description: >-
@@ -463,7 +488,7 @@ components:
       required: [kind, feePaise]
       properties:
         kind: { $ref: "common.yaml#/components/schemas/VisitKind" }
-        feePaise: { type: integer, description: "The doctor's fee, before the platform fee and insurance" }
+        feePaise: { type: integer, description: "The doctor's fee, before insurance. The app adds nothing to it" }
         minutes: { type: integer, description: How long the visit is. Left out for chat }
     ChatHours:
       type: object
@@ -512,6 +537,12 @@ components:
         doctorId: { type: string }
         kind: { $ref: "common.yaml#/components/schemas/VisitKind" }
         startsAt: { type: string, format: date-time, description: One of the free times. Needed for every kind except chat }
+        topic: { $ref: "#/components/schemas/VisitTopic" }
+        reason: { type: string, maxLength: 200, description: "In the person's own words, for the doctor. Never needed" }
+    VisitTopic:
+      type: string
+      description: What the person comes for, picked and not typed
+      enum: [follow_up, new_problem, report, medicine]
     VisitOrder:
       type: object
       description: One wish for a visit, from the held time to the booking
@@ -531,11 +562,10 @@ components:
         visitId: { type: string, description: The booked visit. Left out until it is booked }
     VisitPrice:
       type: object
-      description: The total is the fee plus the platform fee minus what the insurance pays
-      required: [doctorFeePaise, platformFeePaise, insurancePaise, totalPaise]
+      description: The total is the fee minus what the insurance pays. The app is free, so there is no other fee
+      required: [doctorFeePaise, insurancePaise, totalPaise]
       properties:
         doctorFeePaise: { type: integer }
-        platformFeePaise: { type: integer, description: With GST }
         insurancePaise: { type: integer, description: "What the insurance pays, 0 without one" }
         totalPaise: { type: integer, description: What the person pays }
     VisitRefundRule:
@@ -601,7 +631,10 @@ components:
         doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
         kind: { $ref: "common.yaml#/components/schemas/VisitKind" }
         status: { $ref: "#/components/schemas/VisitStatus" }
-        reason: { type: string, description: "What it is about, as the clinic wrote it. Left out: show the speciality" }
+        topic: { $ref: "#/components/schemas/VisitTopic" }
+        reason: { type: string, description: "What it is about, as the clinic or the person wrote it. Left out: show the topic or the speciality" }
+        token: { type: string, description: "The number in the queue of the clinic, for example A6. Only for a visit in person" }
+        place: { $ref: "#/components/schemas/ClinicPlace" }
         startsAt: { type: string, format: date-time, description: Left out for chat }
         minutes: { type: integer, description: Left out for chat }
         location: { $ref: "common.yaml#/components/schemas/GeoPoint" }
@@ -612,6 +645,21 @@ components:
         share: { $ref: "#/components/schemas/VisitShare" }
         summaryRecordId: { type: string, description: The record with the doctor's notes. Left out until the doctor has written them }
         prescription: { $ref: "#/components/schemas/VisitPrescription" }
+    VisitQueue:
+      type: object
+      required: [state, token, opensAt]
+      properties:
+        state: { $ref: "#/components/schemas/VisitQueueState" }
+        token: { type: string, description: The number of the person }
+        opensAt: { type: string, format: date-time, description: When the clinic starts that day }
+        insideToken: { type: string, description: The number that is with the doctor. Left out when nobody is }
+        ahead: { type: integer, description: How many come before the person. Only while waiting }
+        aboutAt: { type: string, format: date-time, description: "When it is likely the turn of the person, with the delay counted in. An estimate" }
+        lateMinutes: { type: integer, description: How far the doctor is behind the plan. Left out when on time }
+    VisitQueueState:
+      type: string
+      description: "`inside` means that it is the turn of the person"
+      enum: [not_open, waiting, inside, over]
     VisitShare:
       type: object
       description: >-

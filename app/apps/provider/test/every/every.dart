@@ -17,7 +17,13 @@ void testApps(List<StaffRole> roles, {Map<StaffRole, Set<String>> again = const 
     ];
     Widget app(String first) => ProviderApp(role: role, first: first);
     // what somebody signs or agrees to needs every word
-    testEveryScreen(screens, app, signs: const {'dxRx', 'dxDischarge', 'fdAdmit', 'pxConsent', 'pxVisit'});
+    testEveryScreen(
+      screens,
+      app,
+      signs: const {
+        ...{'dxRx', 'dxSigned', 'dxPrint', 'dxCorrect', 'dxDischarge', 'fdAdmitForm', 'pxConsent', 'pxVisit'},
+      },
+    );
     testEveryScreenWide(screens, app);
   }
 }

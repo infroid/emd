@@ -221,5 +221,9 @@
   "recordsValuesNote": "आपकी जाँचों और कागज़ों से। बीमारी की पहचान नहीं।",
   "recordsAskList": "डॉक्टर से पूछें",
   "recordsAlsoAsk": "इनके बारे में भी पूछें",
-  "recordsValues": "{n, plural, =0{अभी कोई मान नहीं} =1{1 मान} other{{n} मान}}"
+  "recordsValues": "{n, plural, =0{अभी कोई मान नहीं} =1{1 मान} other{{n} मान}}",
+  "recordsClinicCode": "क्लिनिक का कोड",
+  "recordsToDo": "क्या करना है",
+  "recordsDoctorWrote": "डॉक्टर ने क्या लिखा",
+  "recordsGoToHospital": "अस्पताल जाएँ"
 }

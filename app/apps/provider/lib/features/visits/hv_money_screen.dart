@@ -9,6 +9,7 @@ import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/rupees.dart';
 import 'area_controller.dart';
+import 'visits_controller.dart';
 
 /// What came in this month, and who still owes.
 class HvMoneyScreen extends ConsumerStatefulWidget {
@@ -19,19 +20,26 @@ class HvMoneyScreen extends ConsumerStatefulWidget {
 }
 
 class _HvMoneyScreenState extends ConsumerState<HvMoneyScreen> with Busy {
-  Future<void> _remind(HomeDue d) async {
-    if (!await attempt(() => ref.read(homeMoneyProvider.notifier).remind(d.name)) || !mounted) return;
-    context.toast(context.words.visitsReminded(d.name));
+  /// Remind them, or note that they paid.
+  Future<void> _open(HomeDue d) async {
+    final w = context.words, desk = ref.read(homeMoneyProvider(context.carer).notifier);
+    final paid = await context.askOne('${d.name}, ${context.say.rupees(d.sum)}', [
+      true,
+      if (!d.asked) false,
+    ], say: (paid) => paid ? w.visitsTheyPaid : w.remind);
+    if (paid == null || !mounted || !await attempt(() => paid ? desk.paid(d) : desk.remind(d)) || !mounted) return;
+    context.toast(paid ? w.visitsPaidNoted(d.name) : w.visitsReminded(d.name));
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, say = context.say;
+    final w = context.words, say = context.say, money = homeMoneyProvider(context.carer);
     return CarePage(
       w.visitsMoney,
-      root: true,
-      value: ref.watch(homeMoneyProvider),
-      retry: () => ref.invalidate(homeMoneyProvider),
+      // a doctor has no room for it in the menu and opens it from Me
+      root: context.carer == HomeCarer.nurse,
+      value: ref.watch(money),
+      retry: () => ref.invalidate(money),
       panes: (context, m) => [
         Pane([
           if (m.month == 0)
@@ -59,14 +67,7 @@ class _HvMoneyScreenState extends ConsumerState<HvMoneyScreen> with Busy {
                     lead: PatientFace(d.name),
                     fact: say.rupees(d.sum),
                     sub: d.asked ? w.visitsAsked : w.visitsDaysAgo(d.day),
-                    end: d.asked
-                        ? null
-                        : EmdButton.secondary(
-                            w.remind,
-                            small: true,
-                            label: w.visitsRemindSay(d.name),
-                            onPressed: busy ? null : () => _remind(d),
-                          ),
+                    onPressed: busy ? null : () => _open(d),
                   ),
               ],
             ),

@@ -25,6 +25,13 @@ final visitProvider = FutureProvider.autoDispose.family<Visit, String>(
   (ref, id) => ask(() => ref.watch(keptApiProvider).doctors.getVisit(visitId: id)),
 );
 
+/// Where the person stands at the clinic. It looks again every half minute until the visit is over.
+final visitQueueProvider = FutureProvider.autoDispose.family<VisitQueue, String>((ref, visitId) async {
+  final queue = await ask(() => ref.watch(apiProvider).doctors.getVisitQueue(visitId: visitId));
+  if (ref.mounted && queue.state != VisitQueueState.over) ref.again(const Duration(seconds: 30));
+  return queue;
+});
+
 /// A held time and its payment. It loads again by itself while the payment waits. With a `visitId` the visit is booked,
 /// never before.
 final visitOrderProvider = FutureProvider.autoDispose.family<VisitOrder, String>((ref, id) async {
@@ -65,10 +72,17 @@ class VisitsRepository {
 
   /// Keeps a time and a price for some minutes. A chat has no [startsAt]. Refused with `slot_taken` or `visit_clash`,
   /// for example.
-  Future<VisitOrder> hold(String doctorId, VisitKind kind, {DateTime? startsAt, required String key}) => ask(
+  Future<VisitOrder> hold(
+    String doctorId,
+    VisitKind kind, {
+    DateTime? startsAt,
+    VisitTopic? topic,
+    String? reason,
+    required String key,
+  }) => ask(
     () => _api.holdTime(
       idempotencyKey: key,
-      body: HoldTimeRequest(doctorId: doctorId, kind: kind, startsAt: startsAt),
+      body: HoldTimeRequest(doctorId: doctorId, kind: kind, startsAt: startsAt, topic: topic, reason: reason),
     ),
   );
 

@@ -12,6 +12,7 @@ import 'visit_texts.dart';
 import 'widgets/booking_foot.dart';
 import 'widgets/chat_part.dart';
 import 'widgets/time_part.dart';
+import 'widgets/why_sheet.dart';
 
 /// How and when do I see this doctor? With [move] the visit that is there gets another time.
 class BookingScreen extends ConsumerStatefulWidget {
@@ -32,6 +33,9 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
   late VisitKind? _kind = kindOf(widget.kind);
   Day? _day;
   DateTime? _at;
+
+  /// What the doctor reads before the visit. It may stay empty.
+  Why _why = (topic: null, words: null);
 
   /// A time stands chosen from the start. After a time was refused the person picks the next one.
   var _suggest = true, _busy = false;
@@ -72,9 +76,20 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
   }
 
   Future<void> _book(VisitKind kind, DateTime? at) => _go(() async {
-    final order = await ref.read(holdsProvider).hold((doctorId: widget.id, kind: kind, at: at));
+    final order = await ref.read(holdsProvider).hold((
+      doctorId: widget.id,
+      kind: kind,
+      at: at,
+      topic: _why.topic,
+      reason: _why.words,
+    ));
     if (mounted) context.open('payment', {'id': order});
   });
+
+  Future<void> _ask() async {
+    final why = await context.sheet<Why>((_) => WhySheet(_why));
+    if (why != null && mounted) setState(() => _why = why);
+  }
 
   Future<void> _move(DateTime at) => _go(() async {
     await ref.read(movesProvider).move(widget.move!, at);
@@ -123,6 +138,19 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
             ChatPart(d!.chatHours)
           else
             _when(week, pick, d!),
+        if (fee != null && widget.move == null && (week == null || pick != null)) ...[
+          const Gap.slab(),
+          EmdSlab(
+            children: [
+              EmdRow(
+                w.visitsWhy,
+                obj: Obj.letter,
+                sub: context.whyOf(_why) ?? w.visitsMayBeEmpty,
+                onPressed: _busy ? null : _ask,
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

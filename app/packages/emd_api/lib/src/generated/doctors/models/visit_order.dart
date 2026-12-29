@@ -28,7 +28,7 @@ class VisitOrder {
     /// Until then the time and the price are kept. Longer while a payment waits
     required this.heldUntil,
 
-    /// The total is the fee plus the platform fee minus what the insurance pays
+    /// The total is the fee minus what the insurance pays. The app is free, so there is no other fee
     required this.price,
 
     /// How this visit can be paid. at_clinic only for a visit in person
@@ -83,7 +83,7 @@ class VisitOrder {
   /// Until then the time and the price are kept. Longer while a payment waits
   final DateTime heldUntil;
 
-  /// The total is the fee plus the platform fee minus what the insurance pays
+  /// The total is the fee minus what the insurance pays. The app is free, so there is no other fee
   final VisitPrice price;
 
   /// How this visit can be paid. at_clinic only for a visit in person

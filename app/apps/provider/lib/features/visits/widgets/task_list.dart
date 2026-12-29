@@ -8,6 +8,7 @@ import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../visits_controller.dart';
 import 'order_sheets.dart';
+import 'wound_sheet.dart';
 
 /// What to do at this home. It opens once the nurse is there. Ordered work without an order stays shut.
 class TaskList extends ConsumerStatefulWidget {
@@ -21,9 +22,9 @@ class TaskList extends ConsumerStatefulWidget {
 class _TaskListState extends ConsumerState<TaskList> with Busy {
   HomeVisit get _visit => widget.visit;
 
-  Future<void> _end(HomeTask t, {String? whyNot}) async {
+  Future<void> _end(HomeTask t, {String? whyNot, String? note, bool picture = false}) async {
     final day = ref.read(homeDayProvider(context.carer).notifier);
-    await attempt(() => day.end(_visit.id, t.work, whyNot: whyNot));
+    await attempt(() => day.end(_visit.id, t.work, whyNot: whyNot, note: note, picture: picture));
   }
 
   Future<void> _leaveOut(HomeTask t) async {
@@ -49,7 +50,11 @@ class _TaskListState extends ConsumerState<TaskList> with Busy {
         final given = await context.sheet<bool>((_) => OrderSheet(v, t));
         if (given == null || !mounted) return;
         given ? await _end(t) : await _leaveOut(t);
-      case HomeWork.dressing || HomeWork.check:
+      case HomeWork.dressing:
+        final wound = await context.sheet<Wound>((_) => const WoundSheet());
+        if (wound == null || !mounted) return;
+        wound.note == null ? await _leaveOut(t) : await _end(t, note: wound.note, picture: wound.picture);
+      case HomeWork.check:
         final done = await context.askOne(context.words.visitsTask(t.work.name), const [
           true,
           false,
@@ -72,7 +77,9 @@ class _TaskListState extends ConsumerState<TaskList> with Busy {
                 ? w.visitsReason(t.whyNot!)
                 : t.blocked
                 ? w.visitsNoOrder
-                : t.order?.what,
+                : t.note == null
+                ? t.order?.what
+                : [t.note, if (t.picture) w.visitsPictureTaken].join(' '),
             subTone: t.blocked || t.whyNot != null ? Tone.warn : Tone.muted,
             end: t.done ? const EmdTick(on: true) : null,
             onPressed: there && t.open && !busy ? () => _open(t) : null,

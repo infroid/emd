@@ -62,13 +62,7 @@ class _PmCountScreenState extends ConsumerState<PmCountScreen> {
         ];
         if (_at >= lines.length) {
           return [
-            Pane([
-              EmdMoment(
-                lines.isEmpty ? w.pharmacyNoStock : w.pharmacyCounted,
-                obj: Obj.tick,
-                words: lines.isEmpty ? null : w.pharmacyCountedWhat,
-              ),
-            ]),
+            Pane([EmdMoment(lines.isEmpty ? w.pharmacyNoStock : w.pharmacyCounted, obj: Obj.tick)]),
           ];
         }
         final (s, b) = lines[_at];

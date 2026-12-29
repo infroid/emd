@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/rupees.dart';
 import 'group_controller.dart';
 import 'widgets/branch_view.dart';
 
@@ -23,7 +24,6 @@ class _ChBoardScreenState extends ConsumerState<ChBoardScreen> with Picks {
     return CarePage(
       'Asha Health',
       root: true,
-      sub: w.chainNoNames,
       value: ref.watch(groupProvider),
       retry: () => ref.invalidate(groupProvider),
       acts: [
@@ -41,7 +41,7 @@ class _ChBoardScreenState extends ConsumerState<ChBoardScreen> with Picks {
           Pane([
             EmdFacts([
               ('${all.fold(0, (a, b) => a + b.visits)}', w.chainVisits),
-              ('${all.length}', w.chainBranches),
+              (context.say.rupees(all.fold(0, (a, b) => a + b.took)), w.chainTook),
               ('${all.where((b) => b.news).length}', w.chainNeeds),
             ]),
             const Gap.slab(),
@@ -52,6 +52,13 @@ class _ChBoardScreenState extends ConsumerState<ChBoardScreen> with Picks {
               columns: [
                 EmdCol(w.chainBranch, (b) => EmdCell(b.name, strong: true)),
                 EmdCol(w.chainVisitsHead, (b) => EmdCell('${b.visits}', end: true), end: true),
+                EmdCol(
+                  w.chainMoney,
+                  (b) => EmdCell(context.say.rupees(b.took), end: true),
+                  end: true,
+                  flex: 2,
+                  from: 620,
+                ),
                 EmdCol(
                   w.chainBeds,
                   (b) => EmdCell(b.beds == null ? '' : '${b.beds}%', end: true),

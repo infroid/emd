@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 extension OrderState on Order {
   bool get arrived => status == OrderStatus.delivered || status == OrderStatus.collected;
   bool get live => !arrived && status != OrderStatus.cancelled;
+
+  /// It has not left the pharmacy yet.
+  bool get canCancel => status == OrderStatus.checkingPrescription || status == OrderStatus.packing;
   bool get pickup => handover == Handover.pickup;
 }
 

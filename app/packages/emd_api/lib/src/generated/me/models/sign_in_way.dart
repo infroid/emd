@@ -4,7 +4,7 @@ enum SignInWay {
   abha("abha"),
   google("google"),
   apple("apple"),
-  emailLink("email_link");
+  emailCode("email_code");
 
   const SignInWay(this.value);
 

@@ -76,8 +76,6 @@ class _SuPosterScreenState extends ConsumerState<SuPosterScreen> with Busy {
                 chosen: _language,
                 onChanged: (l) => setState(() => _language = l),
               ),
-              const Gap(),
-              Words.small(w.setupPosterWhere, center: true),
             ],
           ),
         ),

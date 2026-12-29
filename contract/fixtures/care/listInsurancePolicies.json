@@ -23,11 +23,7 @@
         "name": "Maple Clinic"
       }
     ],
-    "medicineTiers": [
-      1,
-      2,
-      3
-    ],
+    "paysForMedicines": true,
     "card": {
       "id": "f-card",
       "name": "Family Cover Plus card.pdf",
@@ -35,5 +31,27 @@
       "bytes": 86016,
       "url": "https://files.example.com/f-card"
     }
+  },
+  {
+    "id": "pol2",
+    "insurer": "Ayushman Bharat",
+    "plan": "PM-JAY",
+    "memberName": "Aarav Patel",
+    "memberNumber": "PMJAY-SAMPLE-0417",
+    "coverPaise": 50000000,
+    "usedPaise": 0,
+    "renewsOn": "2027-03-31",
+    "cashlessHospitals": [
+      {
+        "id": "greenfield",
+        "name": "Greenfield Hospital"
+      },
+      {
+        "id": "orchid",
+        "name": "Orchid Hospital"
+      }
+    ],
+    "paysForMedicines": false,
+    "scheme": "pm_jay"
   }
 ]

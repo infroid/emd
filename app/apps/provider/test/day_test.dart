@@ -93,17 +93,42 @@ void main() {
     expect(find.text('Mark as done'), findsOneWidget);
   });
 
-  testWidgets('a walk-in needs a name, and then has a time', (tester) async {
+  testWidgets('a walk-in says name, phone, age and sex, and then has a time', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(role: StaffRole.doctor));
+    Future<List<QueuedVisit>> queue() async => (await phone.answer(phone.memory.read(clinicDayProvider.future))).queue;
+    final field = find.byType(EditableText);
+    await phone.press('Add a walk-in');
+    await tester.enterText(field.first, 'Asha Rao');
+    await phone.press('Add to the queue');
+    for (final missing in ['10 digits are needed', 'Write the age in years', 'Choose one']) {
+      expect(find.text(missing), findsOneWidget);
+    }
+    expect(await queue(), hasLength(5));
+
+    await tester.enterText(field.at(1), '90000 04417');
+    await tester.enterText(field.at(2), '34');
+    await phone.press('Female');
+    await phone.press('Add to the queue');
+    expect(find.text('Asha Rao is in the queue for 2:15 PM'), findsOneWidget);
+    final added = (await queue()).last;
+    expect((added.name, added.phone, added.age, added.sex), ('Asha Rao', '+919000004417', 34, PatientSex.female));
+
+    await tester.drag(find.text('Start the visit'), const Offset(0, -900));
+    await phone.wait();
+    await phone.press(RegExp('^Asha Rao'));
+    expect(find.text('+91 90000 04417'), findsOneWidget);
+    expect(find.text('Age not recorded'), findsNothing);
+  });
+
+  testWidgets('a child who walks in comes with a grown-up', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(role: StaffRole.doctor));
     await phone.press('Add a walk-in');
+    await tester.enterText(find.bySemanticsLabel('Name'), 'Vihaan More');
+    await tester.enterText(find.bySemanticsLabel('Phone number'), '90000 04417');
+    await tester.enterText(find.bySemanticsLabel('Age'), '4');
+    await phone.press('Male');
     await phone.press('Add to the queue');
-    expect(find.text('Enter a name'), findsOneWidget);
-    expect((await phone.answer(phone.memory.read(clinicDayProvider.future))).queue, hasLength(5));
-
-    await tester.enterText(find.byType(EditableText).first, 'Asha Rao');
-    await phone.press('Add to the queue');
-    expect((await phone.answer(phone.memory.read(clinicDayProvider.future))).queue.last.name, 'Asha Rao');
-    expect(find.text('Asha Rao is in the queue for 2:15 PM'), findsOneWidget);
+    expect(find.text('A child needs a grown-up'), findsOneWidget);
   });
 
   testWidgets('who is not here yet cannot be taken next, and an open fee shows', (tester) async {

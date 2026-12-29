@@ -15,20 +15,57 @@ const _amoxicillin = PrescribedMedicine(
   ongoing: false,
 );
 
+PrescribedMedicine _named(String name) => PrescribedMedicine(
+  name: name,
+  strength: '500 mg',
+  amount: 1,
+  unit: PrescribedUnit.tablet,
+  times: const [PrescribedTime.morning],
+  days: 5,
+  ongoing: false,
+);
+
+/// As on the last prescription of Sunita.
+const _metformin = PrescribedMedicine(
+  name: 'Metformin',
+  strength: '500 mg',
+  amount: 1,
+  unit: PrescribedUnit.tablet,
+  times: [PrescribedTime.morning],
+  food: PrescribedFood.afterFood,
+  ongoing: true,
+);
+
+/// A brand of the same.
+const _glycomet = PrescribedMedicine(
+  name: 'Glycomet',
+  strength: '500 mg',
+  amount: 1,
+  unit: PrescribedUnit.tablet,
+  times: [PrescribedTime.morning, PrescribedTime.night],
+  days: 30,
+  ongoing: false,
+);
+
 /// The line as the last answer had it.
 DraftMedicineInput _line(DraftMedicine m, {PrescribedMedicine? now, bool confirmed = false}) =>
     DraftMedicineInput(id: m.id, medicine: now ?? m.medicine, changeConfirmed: confirmed);
 
-SaveVisitDraftRequest _draft(List<DraftMedicineInput> medicines, {List<String> tests = const [], String? advice}) =>
-    SaveVisitDraftRequest(
-      medicines: medicines,
-      diagnoses: const [],
-      tests: tests,
-      testsInMonths: 3,
-      advice: advice,
-      nextVisitInDays: 14,
-      remindPatient: true,
-    );
+SaveVisitDraftRequest _draft(
+  List<DraftMedicineInput> medicines, {
+  List<String> tests = const [],
+  String? advice,
+  bool? uncheckedSeen,
+}) => SaveVisitDraftRequest(
+  medicines: medicines,
+  diagnoses: const [],
+  tests: tests,
+  testsInMonths: 3,
+  advice: advice,
+  nextVisitInDays: 14,
+  remindPatient: true,
+  uncheckedSeen: uncheckedSeen,
+);
 
 void main() {
   late Harness h;
@@ -54,7 +91,7 @@ void main() {
 
   test('a walk-in gets the next free time that has not gone by, once per key', () async {
     final first = await clinic.addWalkIn(
-      const AddWalkInRequest(name: ' Meena ', reason: 'Cough'),
+      const AddWalkInRequest(name: ' Meena ', phone: '+910000000046', age: 34, sex: PatientSex.female, reason: 'Cough'),
       key: 'k',
     );
     final again = await clinic.addWalkIn(
@@ -66,7 +103,16 @@ void main() {
     expect((day.queue.last.id, day.queue.last.name, day.queue.length), (first.id, 'Meena', 6));
     expect(first.startsAt, DateTime.utc(2026, 6, 12, 8, 45));
     expect(day.nextFreeAt, DateTime.utc(2026, 6, 12, 9));
-    expect((await visit(first.id)).allergies.status, AllergyStatus.notAsked);
+    expect((day.queue.last.phone, day.queue.last.age), ('+910000000046', 34));
+    final opened = await visit(first.id);
+    expect((opened.age, opened.sex, opened.allergies.status), (34, PatientSex.female, AllergyStatus.notAsked));
+    await expectLater(
+      clinic.addWalkIn(
+        const AddWalkInRequest(name: 'Meena', phone: '4417', age: 340),
+        key: 'k3',
+      ),
+      refused('invalid_fields', {'phone': 'invalid', 'age': 'invalid'}),
+    );
     await expectLater(
       clinic.addWalkIn(const AddWalkInRequest(name: ' '), key: 'k2'),
       refused('invalid_fields', {'name': 'required'}),
@@ -155,6 +201,90 @@ void main() {
     );
     expect(changed.draft.problems, isEmpty);
     expect((await h.load(sharedPatientPageProvider('pt-sunita'))).allergies.status, AllergyStatus.noneKnown);
+  });
+
+  /// Writes one medicine for Sunita, whose only allergy is [allergy].
+  Future<VisitDraft> writes(String allergy, List<String> medicines) async {
+    await clinic.recordAllergies('v-sunita', PatientAllergies(status: AllergyStatus.known, names: [allergy]));
+    return clinic.saveDraft(
+      'v-sunita',
+      _draft([for (final name in medicines) DraftMedicineInput(medicine: _named(name), changeConfirmed: false)]),
+    );
+  }
+
+  test('each family on the list stops the signature, by name and by brand', () async {
+    for (final (allergy, medicine) in const [
+      ('Sulfa', 'Cotrimoxazole'),
+      ('sulpha drugs', 'Septran DS'),
+      ('Penicillin', 'Augmentin 625'),
+      ('Penicillin', 'Cefixime'),
+      ('Aspirin', 'Brufen'),
+      ('Painkillers', 'Diclofenac'),
+      ('Ciprofloxacin', 'Levofloxacin'),
+      ('Azithromycin', 'Erythromycin'),
+      ('Doxycycline', 'Tetracycline'),
+      ('Crocin', 'Paracetamol'),
+    ]) {
+      final draft = await writes(allergy, [medicine]);
+      expect(draft.problems.map((p) => p.code), [DraftProblemCode.allergyHit], reason: '$allergy and $medicine');
+      expect(draft.uncheckedAllergies, isEmpty);
+    }
+    expect((await writes('Sulfa', ['Amoxicillin'])).problems, isEmpty);
+  });
+
+  test('an allergy that is on no list is said to be not checked, and somebody has to look', () async {
+    final draft = await writes('Contrast dye', ['Amoxicillin']);
+    expect((draft.uncheckedAllergies.single, draft.uncheckedSeen), ('Contrast dye', false));
+    await expectLater(sign('v-sunita', draft.version), refused('allergy_not_checked'));
+    final line = draft.medicines.single;
+    final seen = await clinic.saveDraft('v-sunita', _draft([_line(line)], uncheckedSeen: true));
+    expect(seen.problems, isEmpty);
+    const other = DraftMedicineInput(medicine: _metformin, changeConfirmed: false);
+    final more = await clinic.saveDraft('v-sunita', _draft([_line(line), other], uncheckedSeen: true));
+    expect(more.problems.single.code, DraftProblemCode.allergyNotChecked, reason: 'the look was at one medicine');
+  });
+
+  test('a medicine is only given in spite of an allergy with a reason, and the reason stays', () async {
+    final draft = await writes('Sulfa', ['Cotrimoxazole']), line = draft.medicines.single;
+    DraftMedicineInput because(DraftMedicine m, String name) =>
+        DraftMedicineInput(id: m.id, medicine: _named(name), changeConfirmed: false, allergyReason: 'Took it in May');
+    final given = await clinic.saveDraft('v-sunita', _draft([because(line, 'Cotrimoxazole')]));
+    expect((given.problems.length, given.medicines.single.allergyReason), (0, 'Took it in May'));
+    final other = await clinic.saveDraft('v-sunita', _draft([because(line, 'Septran')]));
+    expect(other.problems.single.code, DraftProblemCode.allergyHit, reason: 'the reason was for another name');
+    final again = await clinic.saveDraft('v-sunita', _draft([because(line, 'Septran')]));
+    expect(again.problems, isEmpty);
+    await writes('Penicillin', ['Paracetamol']);
+  });
+
+  test('the same medicine on two lines needs a yes, also under a brand name', () async {
+    await clinic.recordAllergies('v-sunita', const PatientAllergies(status: AllergyStatus.noneKnown, names: []));
+    final draft = await clinic.saveDraft(
+      'v-sunita',
+      _draft(const [
+        DraftMedicineInput(medicine: _metformin, changeConfirmed: false),
+        DraftMedicineInput(medicine: _glycomet, changeConfirmed: false),
+      ]),
+    );
+    final twice = draft.problems.firstWhere((p) => p.code == DraftProblemCode.medicineTwice);
+    expect((twice.draftMedicineId, twice.otherMedicineId), (draft.medicines.last.id, draft.medicines.first.id));
+    expect(twice.perDay!.amount, 1500);
+    DraftMedicineInput both(DraftMedicine m, PrescribedMedicine now) =>
+        DraftMedicineInput(id: m.id, medicine: now, changeConfirmed: true, bothOnPurpose: m == draft.medicines.last);
+    final yes = await clinic.saveDraft(
+      'v-sunita',
+      _draft([both(draft.medicines.first, _metformin), both(draft.medicines.last, _glycomet)]),
+    );
+    expect(yes.problems, isEmpty);
+    final more = await clinic.saveDraft(
+      'v-sunita',
+      _draft([both(yes.medicines.first, _glycomet), both(yes.medicines.last, _glycomet)]),
+    );
+    expect(
+      more.problems.map((p) => p.code),
+      contains(DraftProblemCode.medicineTwice),
+      reason: 'the other line changed',
+    );
   });
 
   test('a line has to be complete and allergies asked before a medicine is signed', () async {

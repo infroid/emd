@@ -17,18 +17,20 @@ _29 Dec 2026. Extends the people of the PRD (section 2) and the 14 roles of the 
 | App | Place | Bottom bar | Also there |
 |---|---|---|---|
 | Owner | Clinic | Today, Yes or no, People, Clinic | Prices, rights, web page, log, plan |
-| | Hospital | Today, Yes or no, **Hospital**, People | Beds, theatre, duty, machines, store, waste. Counts, never the name of a patient |
+| | Hospital | Today, Yes or no, **Hospital**, People | Beds, theatre, duty and its week, machines, store, waste, quality, licences. Counts, never the name of a patient |
 | | Several branches | Branches, Rules, Items | New branch, moving stock |
 | Reception | Clinic | Queue, Bookings, Calls, Day end | Walk-in, tokens, fee, home visits, waiting-room screen |
 | | Hospital | Queue, Stays, Bills, **More** | Bookings, calls, admission, home visits, claims, day end |
 | Doctor | My own practice | Today, Patients, Follow-ups, Clinic | Consult, prescription, own fees and web page |
 | | Small clinic | Today, Patients, Follow-ups | The same without fees and settings |
-| | Hospital | Today, Round, Patients, Follow-ups | Ward stay, discharge |
-| | At home | **Visits, Requests**, Patients, Follow-ups | Way there, area and hours, consult, "Not safe" |
-| Nurse | On my own | **Visits, Requests, Earned** | Area and hours, vitals, items used, "Not safe" |
-| | Small clinic | Queue, Supplies | Vitals |
-| | Hospital | Ward, Medicines, Theatre, Handover | Beds, vitals, supplies |
+| | Hospital | Today, Round, Patients, Follow-ups | Ward stay, chart, what comes next, discharge, own operations |
+| | At home | **Visits, Requests**, Patients, Follow-ups | Way there, area and hours, consult, earned, "Not safe" |
+| Nurse | On my own | **Visits, Requests, Patients, Earned** | Area and hours, vitals, items used, "Not safe" |
+| | Small clinic | Queue, Supplies | Vitals, very high BP, jobs such as a dressing, items used |
+| | Hospital | Ward, Medicines, Theatre, Handover | Beds, first check, chart, vitals, supplies |
 | | Home-care team | **Visits**, Supplies | Vitals, items used, "Not safe" |
+
+Every staff app also has notices, an urgent call, own details and help. Whoever works in shifts has *My week* and *Something went wrong*. What each page is for: [`AUDIT.md`](../AUDIT.md).
 
 *Me* is the last place in every app. Bold: new on 29 Dec 2026, the rest are the screens that were there, put together again.
 

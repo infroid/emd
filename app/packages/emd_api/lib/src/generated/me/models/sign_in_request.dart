@@ -6,7 +6,7 @@ class SignInRequest {
   const SignInRequest({
     required this.way,
 
-    /// abha: the id of the verified AbhaCheck. google, apple: their ID token. email_link: the token in the link
+    /// abha: the id of the verified AbhaCheck. google, apple: their ID token. email_code: the id of the verified EmailCode
     required this.proof,
 
     /// What the phone is called. Shown in the list of signed-in devices
@@ -26,7 +26,7 @@ class SignInRequest {
 
   final SignInWay way;
 
-  /// abha: the id of the verified AbhaCheck. google, apple: their ID token. email_link: the token in the link
+  /// abha: the id of the verified AbhaCheck. google, apple: their ID token. email_code: the id of the verified EmailCode
   final String proof;
 
   /// What the phone is called. Shown in the list of signed-in devices

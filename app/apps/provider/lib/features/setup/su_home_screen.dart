@@ -31,7 +31,6 @@ class SuHomeScreen extends ConsumerWidget {
       foot: now == null
           ? null
           : EmdFoot(
-              note: open ? null : w.setupNote,
               children: [
                 if (open)
                   EmdButton(w.setupOpen, onPressed: () => _open(context, ref))

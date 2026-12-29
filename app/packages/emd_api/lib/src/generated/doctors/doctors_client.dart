@@ -29,6 +29,7 @@ import 'models/visit_call.dart' as models show VisitCall;
 import 'models/visit_kind.dart' as models show VisitKind;
 import 'models/visit_order.dart' as models show VisitOrder;
 import 'models/visit_page.dart' as models show VisitPage;
+import 'models/visit_queue.dart' as models show VisitQueue;
 import 'models/visit_when.dart' as models show VisitWhen;
 
 class DoctorsClient {
@@ -141,7 +142,9 @@ class DoctorsClient {
 
     /// Years of practice
     int? minYears,
-    num? minRating,
+
+    /// One of the `cities` of an answer, or `all`. Left out: the city of the home address, or every city without one and for the saved ones
+    String? city,
     models.DoctorGender? gender,
 
     /// One or more names of degrees, such as MD. Any of them fits
@@ -175,7 +178,7 @@ class DoctorsClient {
         if (savedOnly != null) "savedOnly": savedOnly,
         if (maxFeePaise != null) "maxFeePaise": maxFeePaise,
         if (minYears != null) "minYears": minYears,
-        if (minRating != null) "minRating": minRating,
+        if (city != null) "city": city,
         if (gender != null) "gender": gender.toJson(),
         if (degree != null) "degree": ListParam(degree, ListFormat.multi),
         if (language != null) "language": ListParam(language, ListFormat.multi),
@@ -551,6 +554,43 @@ class DoctorsClient {
       cancelToken: cancelToken,
     );
     return models.Visit.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// Where the person stands in the queue of the clinic
+  ///
+  /// Asked every half minute while the page is open. It names nobody else, only numbers. Codes: `no_queue` (not a visit in person, or it was cancelled), `not_found`.
+  Future<models.VisitQueue> getVisitQueue({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [
+        {"session": []},
+      ],
+      "openapi.securitySchemes": {
+        "session": {"type": "http", "scheme": "bearer"},
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String visitId,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(visitId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/visits/" + Uri.encodeComponent(visitId) + "/queue",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.VisitQueue.fromJson(response.data as Map<String, Object?>);
   }
 
   /// Move a visit to another free time of the same doctor

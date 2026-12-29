@@ -5,7 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
-import '../desk_controller.dart';
+import '../../../shared/queue.dart';
+import '../../../shared/rupees.dart';
 import 'token_sheet.dart';
 
 /// The queue of one doctor: the whole day as one line, who is inside, who comes next.
@@ -97,7 +98,7 @@ class TokenRow extends StatelessWidget {
           ? w.deskNotHere
           : [when, if (t.why.isNotEmpty) t.why].join(', '),
       subTone: t.unwell || late ? Tone.bad : Tone.muted,
-      end: t.paid == Paid.due ? EmdStatus(context.say.money(t.fee * 100), tone: Tone.warn) : null,
+      end: t.owes ? EmdStatus(context.say.rupees(t.open), tone: Tone.warn) : null,
       opens: true,
       onPressed: () => openToken(context, t.id),
     );

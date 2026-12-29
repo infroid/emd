@@ -63,3 +63,6 @@ class PatientFace extends StatelessWidget {
     return large ? EmdAvatar.large(initials, pic: pic, icon: icon) : EmdAvatar(initials, pic: pic, icon: icon);
   }
 }
+
+/// "+919000004417" as people read it: "+91 90000 04417".
+String sayPhone(String full) => full.replaceFirstMapped(RegExp(r'^\+91(\d{5})(\d{5})$'), (m) => '+91 ${m[1]} ${m[2]}');

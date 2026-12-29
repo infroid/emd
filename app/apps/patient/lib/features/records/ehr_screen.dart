@@ -82,6 +82,7 @@ class _Overview extends ConsumerWidget {
         EmdSection(w.recordsMore),
         EmdSlab(
           children: [
+            EmdRow(w.recordsClinicCode, obj: Obj.key, onPressed: () => context.open('code')),
             if (linked) EmdRow(w.recordsCounter, obj: Obj.scan, onPressed: () => context.open('abhaScan')),
             EmdRow(
               context.groupName(RecordGroupId.keptInApp),

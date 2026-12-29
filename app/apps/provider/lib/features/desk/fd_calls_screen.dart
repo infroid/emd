@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/money_book.dart';
+import '../../shared/role.dart';
 import 'calls_controller.dart';
 import 'widgets/call_card.dart';
 
@@ -25,16 +27,16 @@ class _FdCallsScreenState extends ConsumerState<FdCallsScreen> {
     return CarePage(
       w.deskCalls,
       root: true,
-      value: ref.watch(callsProvider),
+      value: ref.watch(openCallsProvider(RoleScope.of(context).firm)),
       retry: () => ref.invalidate(callsProvider),
       panes: (context, all) {
         final open = [
           for (final c in all)
-            if (c.end != CallEnd.reached) c,
+            if (!c.isOver) c,
         ];
         final done = [
           for (final c in all)
-            if (c.end == CallEnd.reached) c,
+            if (c.isOver) c,
         ];
         if (open.isEmpty) {
           return [
@@ -43,9 +45,9 @@ class _FdCallsScreenState extends ConsumerState<FdCallsScreen> {
         }
         final now = open.where((c) => c.id == _picked).firstOrNull ?? open.first;
         return [
-          Pane([CallCard(now)], flex: 2),
+          Pane([CallCard(now, key: ValueKey(now.id))], flex: 2),
           Pane([
-            EmdSection(w.deskThenCall, first: context.wide),
+            if (open.length > 1) EmdSection(w.deskThenCall, first: context.wide),
             EmdSlab(
               children: [
                 for (final c in open)

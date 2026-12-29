@@ -15,6 +15,8 @@ class StMeScreen extends ConsumerWidget {
   /// What a person sets for themselves at this place. In a clinic or a hospital others do that.
   static const _settings = {StaffRole.doctor: 'owClinic', StaffRole.homeDoctor: 'hvArea', StaffRole.ownNurse: 'hvArea'};
 
+  bool _has(BuildContext context, String page) => EmdRoutes.of(context).byName.containsKey(page);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, role = RoleScope.of(context), seat = seatOf(role);
@@ -33,12 +35,21 @@ class StMeScreen extends ConsumerWidget {
         if (seat.until != null) ...[Duty(seat), const Gap.slab()],
         EmdSlab(
           children: [
+            if (_has(context, 'stWeek'))
+              EmdRow(w.entryWeek, icon: EmdIcons.calendar3, onPressed: () => context.open('stWeek')),
+            EmdRow(w.entryOwn, icon: EmdIcons.personVcard, onPressed: () => context.open('stOwn')),
+            EmdRow(w.noticesWhich, icon: EmdIcons.bell, onPressed: () => context.open('stNoticesSet')),
+            if (_has(context, 'stWrong'))
+              EmdRow(w.wentWrong, icon: EmdIcons.flag, onPressed: () => context.open('stWrong')),
+            EmdRow(w.entryHelp, icon: EmdIcons.questionCircle, onPressed: () => context.open('stHelp')),
             EmdRow(
               w.entrySwitch,
               icon: EmdIcons.geoAlt,
               sub: StaffApp.of(role) == null ? null : w.placeOfWork(role.name),
               onPressed: () => context.open('stWhich'),
             ),
+            if (role == StaffRole.homeDoctor)
+              EmdRow(w.tab('hvMoney'), icon: EmdIcons.cash, onPressed: () => context.open('hvMoney')),
             if (_settings[role] case final page?)
               EmdRow(w.entrySettings(role.name), icon: EmdIcons.gear, onPressed: () => context.open(page)),
             if (RoleScope.sharesScreen(context))
@@ -63,7 +74,6 @@ class StMeScreen extends ConsumerWidget {
         const Gap(),
         EmdRow(
           w.entryEdges,
-          sub: w.entryEdgesWhy,
           end: EmdSwitch(label: w.entryEdges, on: phone.clearEdges, onChanged: keep.setClearEdges),
         ),
         const Gap.slab(),
@@ -74,7 +84,7 @@ class StMeScreen extends ConsumerWidget {
 
   Future<void> _signOut(BuildContext context, WidgetRef ref) async {
     final w = context.words;
-    if (!await context.sure(w.entrySignOutSure, sub: w.entrySignOutWhat, action: w.entrySignOut)) return;
+    if (!await context.sure(w.entrySignOutSure, action: w.entrySignOut)) return;
     ref.read(farewellProvider.notifier).set(Farewell(w.entrySignedOut));
     ref.read(sessionProvider.notifier).close();
   }

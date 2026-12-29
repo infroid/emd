@@ -4,15 +4,20 @@
 /// `nothing_written`: no medicine, no test and no advice.
 /// `line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.
 /// `change_not_confirmed`: see `DoseChange`.
-/// `allergy_hit`: the name fits an allergy, or a group such as penicillin. Only names are compared. Brand names, and medicines that
-/// do not go together, are not checked, and the app says so.
+/// `allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.
+/// `medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.
+/// `perDay` is what they come to together, when the server is sure of it.
+/// `allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.
 /// `allergies_not_asked`: there is a medicine, and nobody has asked about allergies.
-/// A clinician has to check these rules and the groups.
+/// Medicines that do not go together are not checked, and the app says so.
+/// A clinician has to check these rules, the families and the brands.
 enum DraftProblemCode {
   nothingWritten("nothing_written"),
   lineIncomplete("line_incomplete"),
   changeNotConfirmed("change_not_confirmed"),
   allergyHit("allergy_hit"),
+  medicineTwice("medicine_twice"),
+  allergyNotChecked("allergy_not_checked"),
   allergiesNotAsked("allergies_not_asked");
 
   const DraftProblemCode(this.value);

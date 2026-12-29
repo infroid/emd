@@ -29,13 +29,7 @@ class FamilyScreen extends ConsumerWidget {
       foot: nobody ? null : EmdFoot(children: [EmdButton.quiet(w.familyAskSomeone, onPressed: ask)]),
       children: nobody
           ? [
-              EmdEmpty(
-                w.familyAskNobody,
-                obj: Obj.people,
-                words: w.familyAskWhy,
-                action: w.familyAskSomeone,
-                onAction: ask,
-              ),
+              EmdEmpty(w.familyAskNobody, obj: Obj.people, action: w.familyAskSomeone, onAction: ask),
               const Gap.group(),
               const _Rest([]),
             ]

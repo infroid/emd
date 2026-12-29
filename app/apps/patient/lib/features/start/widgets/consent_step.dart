@@ -41,8 +41,8 @@ class _ConsentStepState extends ConsumerState<ConsentStep> {
     if (form.busy) return;
     if (!form.agreed) return _refuse();
     try {
-      final open = await notifier.agree(notice, language: language);
-      if (!mounted || !open) return;
+      await notifier.agree(notice, language: language);
+      if (!mounted) return;
       context.toast(context.words.startSignedIn);
       context.start('home');
     } on Failure catch (e) {
@@ -68,10 +68,10 @@ class _ConsentStepState extends ConsumerState<ConsentStep> {
               children: [
                 if (missing) EmdNote(w.startTickFirst, tone: Tone.bad, alert: true),
                 if (form.busy)
-                  EmdWait(notifier.checked ? w.startSigningIn : w.startSending)
+                  EmdWait(w.startSigningIn)
                 else
                   EmdButton(
-                    notifier.checked ? w.startAgreeFinish : w.startAgreeSend,
+                    w.startAgreeFinish,
                     onPressed: () => _agree(notice.value!, Localizations.localeOf(context).languageCode),
                   ),
               ],

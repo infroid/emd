@@ -15,6 +15,12 @@ class QueuedVisit {
     this.age,
     this.sex,
 
+    /// With the country code and no spaces. Left out: nobody wrote it down
+    this.phone,
+
+    /// Who is with a child
+    this.guardian,
+
     /// In the words of the patient or the desk. Left out: not said
     this.reason,
     required this.bookedBy,
@@ -33,6 +39,8 @@ class QueuedVisit {
     name: json.containsKey("name") ? json["name"] as String : null,
     age: json.containsKey("age") ? json["age"] as int : null,
     sex: json.containsKey("sex") ? PatientSex.fromJson(json["sex"]) : null,
+    phone: json.containsKey("phone") ? json["phone"] as String : null,
+    guardian: json.containsKey("guardian") ? json["guardian"] as String : null,
     reason: json.containsKey("reason") ? json["reason"] as String : null,
     bookedBy: VisitSource.fromJson(json["bookedBy"]),
     fee: json.containsKey("fee") ? VisitFee.fromJson(json["fee"] as Map<String, Object?>) : null,
@@ -55,6 +63,12 @@ class QueuedVisit {
 
   final PatientSex? sex;
 
+  /// With the country code and no spaces. Left out: nobody wrote it down
+  final String? phone;
+
+  /// Who is with a child
+  final String? guardian;
+
   /// In the words of the patient or the desk. Left out: not said
   final String? reason;
 
@@ -66,7 +80,19 @@ class QueuedVisit {
   /// The patient has arrived
   final bool here;
 
-  static const _knownKeys = <String>{"id", "startsAt", "name", "age", "sex", "reason", "bookedBy", "fee", "here"};
+  static const _knownKeys = <String>{
+    "id",
+    "startsAt",
+    "name",
+    "age",
+    "sex",
+    "phone",
+    "guardian",
+    "reason",
+    "bookedBy",
+    "fee",
+    "here",
+  };
 
   final Map<String, Object?> additionalProperties;
 
@@ -78,6 +104,8 @@ class QueuedVisit {
     if (this.name != null) "name": this.name,
     if (this.age != null) "age": this.age,
     if (this.sex != null) "sex": this.sex?.toJson(),
+    if (this.phone != null) "phone": this.phone,
+    if (this.guardian != null) "guardian": this.guardian,
     if (this.reason != null) "reason": this.reason,
     "bookedBy": this.bookedBy.toJson(),
     if (this.fee != null) "fee": this.fee?.toJson(),

@@ -54,12 +54,12 @@ class ClinicRepository {
       _change([clinicDayProvider], () => _api.takeNext(clinicId: _clinic, visitId: visitId));
 
   /// A no after a yes deletes the audio and the transcript at once.
-  Future<ClinicVisit> setRecordingConsent(String visitId, {required bool agreed}) => _change(
+  Future<ClinicVisit> setRecordingConsent(String visitId, {required bool agreed, String? agreedBy}) => _change(
     [clinicVisitProvider(visitId)],
     () => _api.setRecordingConsent(
       clinicId: _clinic,
       visitId: visitId,
-      body: SetRecordingConsentRequest(agreed: agreed),
+      body: SetRecordingConsentRequest(agreed: agreed, agreedBy: agreedBy),
     ),
   );
 

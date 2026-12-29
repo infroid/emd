@@ -257,6 +257,8 @@
     "advice": "Log fasting sugar daily",
     "nextVisitInDays": 14,
     "remindPatient": true,
+    "uncheckedAllergies": [],
+    "uncheckedSeen": false,
     "problems": []
   },
   "signedAt": "2026-06-12T07:35:00Z",

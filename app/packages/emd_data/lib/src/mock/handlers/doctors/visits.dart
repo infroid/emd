@@ -5,6 +5,7 @@ import 'booking.dart';
 import 'calls.dart';
 import 'finding.dart';
 import 'messages.dart';
+import 'queue.dart';
 import 'week.dart';
 
 /// The visits of the person.
@@ -14,11 +15,13 @@ final Map<String, Handler> visitHandlers = {
   'moveVisit': _move,
   'cancelVisit': _cancel,
   'getVisitInvoice': _invoice,
+  'getVisitQueue': (c) => queueOf(c, visitOf(c)),
 };
 
 /// All visits. One whose time has passed is done.
 List<Json> visitsOf(MockCall c) {
   final all = c.server.list('listVisits');
+  if (c.server.switches.remoteVisits) c.server.keep('byVideo', () => _byVideo(all));
   for (final visit in all) {
     if (visit['status'] != 'booked' || visit['startsAt'] == null || c.now.isBefore(endOf(visit))) continue;
     final payment = visit['payment'] as Json;
@@ -26,6 +29,20 @@ List<Json> visitsOf(MockCall c) {
     _close(c, visit, 'done');
   }
   return all;
+}
+
+/// The next visit as a call, for when doctors take calls.
+bool _byVideo(List<Json> all) {
+  for (final visit in all.where((v) => v['id'] == '1')) {
+    visit
+      ..addAll({
+        'minutes': 20,
+        'payment': {...visit['payment'] as Json, 'amountPaise': 50000, 'chargedPaise': 50000},
+      })
+      ..addAll(_timed(visit['kind'] = 'video', startOf(visit)))
+      ..removeWhere((key, _) => const ['place', 'location', 'token'].contains(key));
+  }
+  return true;
 }
 
 Json visitOf(MockCall c) => c.server.find(visitsOf(c), c.path['visitId']);
@@ -58,7 +75,10 @@ Json openVisit(MockCall c, Json order) {
     'kind': kind,
     'status': 'booked',
     if (order['minutes'] != null) 'minutes': order['minutes'],
-    if (kind == 'in_person') 'location': doctorOf(c, doctor['id'])['location'],
+    if (kind == 'in_person') ...{
+      for (final key in const ['place', 'location']) key: doctorOf(c, doctor['id'])[key],
+      'token': tokenAt(DateTime.parse(order['startsAt'] as String)),
+    },
     'payment': order['payment'],
     ..._timed(kind, DateTime.tryParse('${order['startsAt']}')),
   };
@@ -110,6 +130,7 @@ Object? _move(MockCall c) {
   final doctor = doctorOf(c, (visit['doctor'] as Json)['id']);
   final at = takeTime(c, doctor, {'minutes': visit['minutes']});
   callsOf(c).remove(visit['id']);
+  if (visit['kind'] == 'in_person') visit['token'] = tokenAt(at);
   return _shown(c, visit..addAll(_timed(visit['kind'], at)));
 }
 

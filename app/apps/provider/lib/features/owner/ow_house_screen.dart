@@ -33,7 +33,8 @@ class OwHouseScreen extends ConsumerWidget {
               key(w.ownerMachines, Obj.wrench, 'mgMachines', const [NeedKind.machine]),
               key(w.ownerStore, Obj.box, 'skStock'),
               key(w.ownerWaste, Obj.bin, 'mgWaste'),
-              key(w.ownerPrices, Obj.pricetag, 'owPrices'),
+              key(w.ownerQuality, Obj.clipboard, 'mgQuality'),
+              key(w.ownerLicences, Obj.licence, 'mgLicences'),
               key(w.ownerSite, Obj.website, 'owSite'),
               key(w.ownerRightsShort, Obj.rulebook, 'owRole'),
             ]),
@@ -42,6 +43,7 @@ class OwHouseScreen extends ConsumerWidget {
             EmdSlab(
               children: [
                 EmdRow(w.ownerOrders, icon: EmdIcons.truckFront, onPressed: () => context.open('skOrders')),
+                EmdRow(w.ownerPrices, icon: EmdIcons.tag, onPressed: () => context.open('owPrices')),
                 EmdRow(w.ownerRequests, icon: EmdIcons.inbox, onPressed: () => context.open('skAsks')),
                 EmdRow(w.ownerLog, icon: EmdIcons.clockHistory, onPressed: () => context.open('owLog')),
                 EmdRow(w.ownerPlan, icon: EmdIcons.creditCard, onPressed: () => context.open('owPlan')),

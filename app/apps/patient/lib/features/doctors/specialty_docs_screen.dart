@@ -9,7 +9,7 @@ import 'doctors_controller.dart';
 import 'widgets/filter_sheet.dart';
 import 'widgets/found_doctor.dart';
 
-/// The doctors of one speciality: all, those who can be seen today, or the best rated first.
+/// The doctors of one speciality: all, those who can be seen today, or the nearest first.
 class SpecialtyDocsScreen extends ConsumerStatefulWidget {
   const SpecialtyDocsScreen({super.key, required this.id});
   final String id;
@@ -20,7 +20,7 @@ class SpecialtyDocsScreen extends ConsumerStatefulWidget {
 
 class _SpecialtyDocsScreenState extends ConsumerState<SpecialtyDocsScreen> {
   late final _all = DoctorQuery(speciality: widget.id);
-  late final _today = _all.change(freeToday: true), _top = _all.change(sort: DoctorSort.topRated);
+  late final _today = _all.change(freeToday: true), _near = _all.change(sort: DoctorSort.nearest);
   late DoctorQuery _shown = _all;
 
   /// More filters make it a search of its own.
@@ -52,7 +52,7 @@ class _SpecialtyDocsScreenState extends ConsumerState<SpecialtyDocsScreen> {
         const Gap(),
         EmdSeg(
           label: w.doctorsShow,
-          options: [(_all, w.doctorsAll), (_today, w.doctorsToday), (_top, w.doctorsSort(DoctorSort.topRated.name))],
+          options: [(_all, w.doctorsAll), (_today, w.doctorsToday), (_near, w.doctorsSort(DoctorSort.nearest.name))],
           chosen: _shown,
           onChanged: (query) => setState(() => _shown = query),
         ),
@@ -61,13 +61,16 @@ class _SpecialtyDocsScreenState extends ConsumerState<SpecialtyDocsScreen> {
           found,
           loading: w.doctorsFinding,
           rows: 5,
-          onRetry: () => ref.invalidate(doctorSearchProvider(_shown)),
+          onRetry: _again,
           part: true,
+          refused: (code) => code == 'no_home_address' ? NoHome(onAdded: _again) : null,
           builder: (_, page) => page.items.isEmpty ? _none(w, all?.total) : _list(page),
         ),
       ],
     );
   }
+
+  void _again() => ref.invalidate(doctorSearchProvider(_shown));
 
   Widget _list(DoctorPage page) =>
       FoundDoctors(page, query: _shown, onMore: () => ref.read(doctorSearchProvider(_shown).notifier).more());

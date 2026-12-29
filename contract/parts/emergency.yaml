@@ -331,7 +331,7 @@ components:
       required: [enabled, kinds, lasts, log]
       properties:
         enabled: { type: boolean }
-        kinds: { type: array, description: All that can ever be read this way. The same while it is off, so the person can see it before saying yes, items: { $ref: "#/components/schemas/EmergencyDataKind" } }
+        kinds: { type: array, description: "All that can ever be read this way. The same while it is off, so the person can see it before saying yes", items: { $ref: "#/components/schemas/EmergencyDataKind" } }
         lasts: { $ref: "#/components/schemas/EmergencyAccessLength" }
         until: { type: string, format: date-time, description: "Only with `until_date`. Every granted request ends then at the latest, and the setting turns itself off" }
         log: { type: array, description: "Changes of this setting, newest first, at most the last 20. Not the requests", items: { $ref: "#/components/schemas/EmergencyAccessChange" } }

@@ -59,7 +59,7 @@ void main() {
     final phone = await openPhone(tester, const PatientApp(first: '/you'), change: (s) => s.empty = true);
     expect(find.text('Medical ID'), findsOneWidget);
     expect(find.text('Insurance'), findsNothing);
-    await phone.press('ABHA, Insurance, Main doctor');
+    await phone.press('ABHA, Insurance, My doctor');
     expect(find.text('Insurance'), findsOneWidget);
   });
 

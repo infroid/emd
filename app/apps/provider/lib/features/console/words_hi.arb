@@ -1,6 +1,5 @@
 {
   "consoleChecks": "डॉक्टरों की जाँच",
-  "consoleStaffOnly": "सिर्फ़ EMD स्टाफ़",
   "consoleNoChecks": "कोई डॉक्टर इंतज़ार में नहीं",
   "consoleHealth": "हमारा हाल",
   "consoleFailed": "संदेश नहीं गए",

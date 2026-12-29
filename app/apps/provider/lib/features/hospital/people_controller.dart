@@ -1,49 +1,10 @@
+import 'package:emd_core/emd_core.dart';
+import 'package:emd_data/emd_data.dart' show clockProvider;
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/sample_desk.dart';
-
-enum Shift { morning, evening, night }
-
-/// The nurses of one ward today: how many are here, and how many it needs.
-typedef DutyRow = ({String ward, Map<Shift, (int here, int need)> shifts});
-
-@immutable
-class Duty {
-  const Duty(this.rows, {this.asked = false});
-  final List<DutyRow> rows;
-
-  /// The free nurses were asked to fill the gap.
-  final bool asked;
-  Iterable<(String, Shift)> get gaps => [
-    for (final r in rows)
-      for (final MapEntry(:key, :value) in r.shifts.entries)
-        if (value.$1 < value.$2) (r.ward, key),
-  ];
-}
-
-final dutyProvider = AsyncNotifierProvider<DutyKeeper, Duty>(DutyKeeper.new);
-
-class DutyKeeper extends SampleDesk<Duty> {
-  static const _m = Shift.morning, _e = Shift.evening, _n = Shift.night;
-
-  /// Trained for the ICU, off today and rested for eleven hours.
-  static const free = ['Joel Mathew', 'Rita Dsouza', 'Nikhil Jadhav'];
-
-  @override
-  Duty filled() => const Duty([
-    (ward: 'ER', shifts: {_m: (3, 3), _e: (3, 3), _n: (2, 2)}),
-    (ward: 'General', shifts: {_m: (5, 5), _e: (4, 4), _n: (3, 3)}),
-    (ward: 'Ward 3', shifts: {_m: (4, 4), _e: (4, 4), _n: (3, 3)}),
-    (ward: 'ICU', shifts: {_m: (4, 4), _e: (4, 4), _n: (3, 4)}),
-    (ward: 'Theatre', shifts: {_m: (5, 5), _e: (3, 3), _n: (1, 1)}),
-  ]);
-  @override
-  Duty empty() => const Duty([]);
-
-  Future<void> ask() => change((d) => Duty(d.rows, asked: true));
-}
 
 enum MachineState { ready, stopped, repair }
 
@@ -58,6 +19,7 @@ class Machine {
     this.state = MachineState.ready,
     this.booked,
     this.obj = Obj.heartmonitor,
+    this.past = const [],
   });
   final String id, name, place;
 
@@ -68,9 +30,30 @@ class Machine {
   final String? booked;
   final Obj obj;
 
-  Machine copyWith({MachineState? state, String? booked}) =>
-      Machine(id, name, place, days, why, state: state ?? this.state, booked: booked ?? this.booked, obj: obj);
+  /// What was done to it, the newest first.
+  final List<MachineDone> past;
+
+  Machine copyWith({
+    MachineState? state,
+    String? Function()? booked,
+    int? days,
+    MachineWhy? why,
+    List<MachineDone>? past,
+  }) => Machine(
+    id,
+    name,
+    place,
+    days ?? this.days,
+    why ?? this.why,
+    state: state ?? this.state,
+    booked: booked == null ? this.booked : booked(),
+    obj: obj,
+    past: past ?? this.past,
+  );
 }
+
+/// "12 Jun 2025, pressure test, Kaveri Engineering".
+typedef MachineDone = ({Day day, MachineWhy why, String by});
 
 enum MachineWhy { pressure, calibration, contract, broken, daily }
 
@@ -78,7 +61,7 @@ final machinesProvider = AsyncNotifierProvider<MachinesKeeper, List<Machine>>(Ma
 
 class MachinesKeeper extends SampleDesk<List<Machine>> {
   @override
-  List<Machine> filled() => const [
+  List<Machine> filled() => [
     Machine(
       'autoclave',
       'Autoclave 1',
@@ -87,6 +70,10 @@ class MachinesKeeper extends SampleDesk<List<Machine>> {
       MachineWhy.pressure,
       state: MachineState.stopped,
       obj: Obj.thermometer,
+      past: [
+        (day: Day(2025, 6, 10), why: MachineWhy.pressure, by: 'Kaveri Engineering'),
+        (day: Day(2024, 6, 12), why: MachineWhy.pressure, by: 'Kaveri Engineering'),
+      ],
     ),
     Machine(
       'suction',
@@ -97,15 +84,74 @@ class MachinesKeeper extends SampleDesk<List<Machine>> {
       state: MachineState.repair,
       booked: '12:25 PM',
       obj: Obj.nebulizer,
+      past: [(day: Day(2026, 2, 3), why: MachineWhy.broken, by: 'Biocare Service')],
     ),
-    Machine('ventilator', 'Ventilator 2', 'ICU', 3, MachineWhy.calibration, booked: '14 Jun', obj: Obj.lungs),
-    Machine('lift', 'Lift B', 'House', 12, MachineWhy.contract, obj: Obj.door),
-    Machine('defibrillator', 'Defibrillator', 'ICU', 74, MachineWhy.daily),
+    const Machine('ventilator', 'Ventilator 2', 'ICU', 3, MachineWhy.calibration, booked: '14 Jun', obj: Obj.lungs),
+    const Machine('lift', 'Lift B', 'House', 12, MachineWhy.contract, obj: Obj.door),
+    const Machine('defibrillator', 'Defibrillator', 'ICU', 74, MachineWhy.daily),
   ];
   @override
   List<Machine> empty() => const [];
 
-  Future<void> book(String id) => change((all) => all.withOne((m) => m.id == id, (m) => m.copyWith(booked: '13 Jun')));
+  Future<void> book(String id) =>
+      change((all) => all.withOne((m) => m.id == id, (m) => m.copyWith(booked: () => '13 Jun')));
   Future<void> set(String id, MachineState state) =>
       change((all) => all.withOne((m) => m.id == id, (m) => m.copyWith(state: state)));
+
+  /// The engineer was here: it is ready again, and the next check is a year away.
+  Future<void> serviced(String id, String by) => change(
+    (all) => _sorted(
+      all.withOne(
+        (m) => m.id == id,
+        (m) => m.copyWith(
+          state: MachineState.ready,
+          booked: () => null,
+          days: m.why == MachineWhy.broken ? 90 : 365,
+          why: m.why == MachineWhy.broken ? MachineWhy.calibration : m.why,
+          past: [(day: ref.read(clockProvider).now().indiaDay, why: m.why, by: by), ...m.past],
+        ),
+      ),
+    ),
+  );
+
+  Future<void> add(String name, String place, int days, MachineWhy why) =>
+      change((all) => _sorted([...all, Machine('m${all.length + 1}', name, place, days, why, obj: Obj.wrench)]));
+
+  static List<Machine> _sorted(List<Machine> all) => [...all]..sort((a, b) => a.days.compareTo(b.days));
+}
+
+/// One round of waste: the kilograms of each bag, and the slip of the van.
+typedef WasteRound = ({Day day, Map<WasteBag, double> kilos});
+
+enum WasteBag { yellow, red, white, blue }
+
+extension Kilos on WasteRound {
+  double get sum => kilos.values.fold(0, (a, b) => a + b);
+}
+
+/// The rounds so far, the newest first. For a lawyer to confirm: how long they are kept, and what goes to the pollution board.
+final wasteProvider = AsyncNotifierProvider<WasteKeeper, List<WasteRound>>(WasteKeeper.new);
+
+class WasteKeeper extends SampleDesk<List<WasteRound>> {
+  static WasteRound _of(int day, double yellow, double red, double white, double blue) => (
+    day: Day(2026, 6, day),
+    kilos: {WasteBag.yellow: yellow, WasteBag.red: red, WasteBag.white: white, WasteBag.blue: blue},
+  );
+
+  @override
+  List<WasteRound> filled() => [
+    _of(11, 18.4, 9.2, 0.8, 3.1),
+    _of(10, 17.9, 8.6, 0.6, 2.8),
+    _of(9, 21.3, 10.1, 0.9, 3.4),
+    _of(8, 16.2, 8.8, 0.7, 2.9),
+  ];
+  @override
+  List<WasteRound> empty() => const [];
+
+  Future<void> add(Map<WasteBag, double> kilos) => change(
+    (all) => [
+      (day: ref.read(clockProvider).now().indiaDay, kilos: {...kilos}),
+      ...all,
+    ],
+  );
 }

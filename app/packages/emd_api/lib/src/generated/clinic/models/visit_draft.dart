@@ -27,6 +27,13 @@ class VisitDraft {
     /// Remind the patient of the next visit, if they allow messages
     required this.remindPatient,
 
+    /// Allergies of the patient that no family on the list of the server covers, so no medicine was checked against them. The app names
+    /// them and never says that there is no clash. Empty without a medicine
+    required this.uncheckedAllergies,
+
+    /// The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now
+    required this.uncheckedSeen,
+
     /// What stops the signature. Empty means ready to sign
     required this.problems,
     this.additionalProperties = const {},
@@ -46,6 +53,8 @@ class VisitDraft {
     advice: json.containsKey("advice") ? json["advice"] as String : null,
     nextVisitInDays: json.containsKey("nextVisitInDays") ? json["nextVisitInDays"] as int : null,
     remindPatient: json["remindPatient"] as bool,
+    uncheckedAllergies: (json["uncheckedAllergies"] as List<Object?>).map((item) => item as String).toList(),
+    uncheckedSeen: json["uncheckedSeen"] as bool,
     problems: (json["problems"] as List<Object?>)
         .map((item) => DraftProblem.fromJson(item as Map<String, Object?>))
         .toList(),
@@ -79,6 +88,13 @@ class VisitDraft {
   /// Remind the patient of the next visit, if they allow messages
   final bool remindPatient;
 
+  /// Allergies of the patient that no family on the list of the server covers, so no medicine was checked against them. The app names
+  /// them and never says that there is no clash. Empty without a medicine
+  final List<String> uncheckedAllergies;
+
+  /// The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now
+  final bool uncheckedSeen;
+
   /// What stops the signature. Empty means ready to sign
   final List<DraftProblem> problems;
 
@@ -92,6 +108,8 @@ class VisitDraft {
     "advice",
     "nextVisitInDays",
     "remindPatient",
+    "uncheckedAllergies",
+    "uncheckedSeen",
     "problems",
   };
 
@@ -109,6 +127,8 @@ class VisitDraft {
     if (this.advice != null) "advice": this.advice,
     if (this.nextVisitInDays != null) "nextVisitInDays": this.nextVisitInDays,
     "remindPatient": this.remindPatient,
+    "uncheckedAllergies": this.uncheckedAllergies.map((item) => item).toList(),
+    "uncheckedSeen": this.uncheckedSeen,
     "problems": this.problems.map((item) => item.toJson()).toList(),
   };
 }

@@ -1,0 +1,19 @@
+{
+  "noticesWhich": "Which notices",
+  "noticesNone": "Nothing new today",
+  "noticesNow": "Now",
+  "noticesTitle": "{kind, select, danger{{name}, dangerous result} call{{name} needs you now} reply{{name} answered your question} wrote{{name} wrote to you} reports{{n, plural, =1{1 new report} other{{n} new reports}}} task{New task from {name}} coming{{name} is on the way} order{New order for {name}} arrived{{name} is on the ward now} booked{{name} booked a visit} cancelled{{name} cancelled} late{{name} is running late} worse{{name} feels worse} claim{The insurer asks about {name}} bedReady{Bed {name} is ready} approve{{n, plural, =1{1 thing needs your yes} other{{n} things need your yes}}} joined{{name} joined the team} paper{{name} needs a signature} low{{name} is running low} urgent{{n, plural, =1{1 urgent sample} other{{n} urgent samples}}} again{{name}, new sample needed} register{{n, plural, =1{1 gap in the register} other{{n} gaps in the register}}} refill{{name} asks for a refill} away{{name} cannot come tomorrow} clinic{{name} wants to join} other{{name}}}",
+  "noticesKind": "{kind, select, danger{Dangerous results} call{Urgent calls} reply{Answers after a visit} wrote{Messages} reports{New reports} task{New tasks} coming{A doctor is coming} order{New orders} arrived{New on the ward} booked{New bookings} cancelled{Cancelled visits} late{A doctor is late} worse{A patient feels worse} claim{Questions of insurers} bedReady{Beds that are ready} approve{Waiting for your yes} joined{New in the team} paper{Missing signatures} low{Low stock} urgent{Urgent samples} again{Samples needed again} register{Gaps in the register} refill{Refills} away{Staff who cannot come} clinic{New clinics} other{Other}}",
+  "noticesAlways": "Always on",
+  "noticesQuiet": "Quiet when off duty",
+  "noticesQuietWhat": "An urgent call still rings",
+  "noticesCall": "Needs you now",
+  "noticesNoCall": "This call is over",
+  "noticesWhere": "Where",
+  "noticesFrom": "Called by",
+  "noticesSince": "Called",
+  "noticesKnows": "{name} knows that you are coming",
+  "noticesComing": "I am coming",
+  "noticesOpenBed": "See the bed",
+  "noticesCallBack": "I call back now"
+}

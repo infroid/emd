@@ -7,14 +7,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/vitals.dart';
 import 'consult_controller.dart';
-import 'widgets/allergy_sheet.dart';
+import 'widgets/allergy_row.dart';
+import 'widgets/checks.dart';
 import 'widgets/medicine_line.dart';
 import 'widgets/medicine_sheet.dart';
 import 'widgets/rest_of_draft.dart';
 import 'widgets/sign_sheet.dart';
 import 'widgets/signed.dart';
 import 'widgets/unsent_note.dart';
+import 'widgets/usual_sheet.dart';
 
 /// Is every line right? Then the doctor signs. [heard]: it comes from a visit that was recorded.
 class DxRxScreen extends ConsumerStatefulWidget {
@@ -43,6 +46,9 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
       context.words.consultPrescription,
       value: loaded,
       retry: () => ref.invalidate(clinicVisitProvider(widget.id)),
+      acts: [
+        Act(context.words.consultUsual, EmdIcons.bookmark, () => context.sheet<void>((_) => UsualSheet(widget.id))),
+      ],
       panes: (context, visit) => [
         Pane(_medicines(context, visit), flex: 3),
         Pane([RestOfDraft(visit)], flex: 2, foot: [_next(context, visit)]),
@@ -52,14 +58,30 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
 
   /// The one next step: the first thing that stops the signature, or the signature.
   Widget _next(BuildContext context, ClinicVisit visit) {
+    if (visit.isChild && visit.draft.medicines.isNotEmpty && _weight(visit) == null) {
+      return EmdButton(
+        context.words.consultWeightFirst,
+        icon: EmdIcons.pencil,
+        onPressed: () => context.open('dxVitals', {'id': visit.id}),
+      );
+    }
     final w = context.words, problem = whatStops(visit).firstOrNull, line = visit.lineOf(problem?.draftMedicineId);
     if (line != null) {
       return EmdButton(w.consultCheck(line.medicine.name), onPressed: () => openMedicine(context, visit, line));
     }
+    if (problem?.code == DraftProblemCode.allergyNotChecked) {
+      return EmdButton(w.consultLookUnchecked, onPressed: () => context.sheet<void>((_) => ChecksSheet(visit.id)));
+    }
     if (problem?.code == DraftProblemCode.allergiesNotAsked) {
-      return EmdButton(w.consultAskAllergies, onPressed: () => context.sheet<void>((_) => AllergySheet(visit)));
+      return EmdButton(w.consultAskAllergies, onPressed: () => askAllergies(context, visit));
     }
     return EmdButton(w.consultSign, onPressed: problem == null ? () => _sign(visit) : null);
+  }
+
+  /// The weight of today. The dose of a child goes by it, so nothing is signed without. For a clinician to confirm.
+  double? _weight(ClinicVisit visit) {
+    final now = ref.watch(vitalsProvider).value?[visit.id];
+    return now?.at == null ? null : now!.values[Vital.weight];
   }
 
   List<Widget> _medicines(BuildContext context, ClinicVisit visit) {
@@ -75,6 +97,14 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
           AllergyStatus.noneKnown => Tone.muted,
         },
       ),
+      if (visit.isChild)
+        EmdStateLine(
+          _weight(visit) == null
+              ? w.consultNoWeight
+              : w.consultDoseByWeight(context.vitalShown(Vital.weight, _weight(visit)!)),
+          icon: EmdIcons.exclamationCircle,
+          tone: Tone.warn,
+        ),
       const Gap.s(),
       Words.title(_headline(w, stops), center: true),
       Words(_from(w, visit), tone: Tone.muted, center: true),
@@ -84,7 +114,7 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
         EmdSlab(children: [for (final line in lines) MedicineLine(visit, line)]),
         const Gap(),
       ],
-      _NotChecked(visit, stops),
+      Checks(visit),
     ];
   }
 
@@ -96,6 +126,8 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
       DraftProblemCode.lineIncomplete => w.consultIncompleteMany(many),
       DraftProblemCode.changeNotConfirmed => w.consultChangedMany(many),
       DraftProblemCode.allergyHit => w.consultCannotStay(many),
+      DraftProblemCode.medicineTwice => w.consultTwice,
+      DraftProblemCode.allergyNotChecked => w.consultUncheckedMany(many),
       DraftProblemCode.allergiesNotAsked => w.consultAllergiesFirst,
     };
   }
@@ -104,39 +136,5 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
   String _from(AppWords w, ClinicVisit visit) {
     if (visit.hasDictated) return w.consultAiDraft;
     return widget.heard && visit.transcript.isEmpty ? w.consultNothingUnderstood : w.consultAiAddsNothing;
-  }
-}
-
-/// What the app compared, and what it did not. Only names can be compared.
-class _NotChecked extends StatelessWidget {
-  const _NotChecked(this.visit, this.stops);
-  final ClinicVisit visit;
-  final List<DraftProblem> stops;
-
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words, a = visit.allergies;
-    final hits = stops.where((p) => p.code == DraftProblemCode.allergyHit).toList();
-    if (hits.isNotEmpty) {
-      return Column(
-        spacing: EmdSpace.gap,
-        children: [
-          for (final hit in hits)
-            EmdNote(
-              w.consultChangeOrRemove,
-              title: w.consultHit(visit.lineOf(hit.draftMedicineId)?.medicine.name ?? '', hit.allergy ?? ''),
-              tone: Tone.bad,
-              alert: true,
-            ),
-        ],
-      );
-    }
-    if (a.status != AllergyStatus.known || visit.draft.medicines.isEmpty) {
-      return EmdNote(w.consultClashesNotChecked, tone: Tone.warn);
-    }
-    return EmdSigns([
-      SignItem(w.consultNoneByName(a.names.join(', ')), icon: EmdIcons.search),
-      SignItem(w.consultBrandsNotChecked, icon: EmdIcons.exclamationTriangle, tone: Tone.warn),
-    ]);
   }
 }

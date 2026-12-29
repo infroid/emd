@@ -475,14 +475,7 @@
   },
   "pharmacyAtCounter": "Waiting for you at the counter",
   "pharmacyNotPaid": "The pharmacy gets it once it is paid.",
-  "pharmacyCancelReason": "{why, select, notPaid{It was not paid in time. Nothing was ordered.} prescriptionRefused{The pharmacist could not accept your prescription.} outOfStock{The pharmacy ran out of a medicine.} other{The pharmacy could not send it.}}",
-  "@pharmacyCancelReason": {
-    "placeholders": {
-      "why": {
-        "type": "String"
-      }
-    }
-  },
+  "pharmacyCancelReason": "{why, select, notPaid{It was not paid in time. Nothing was ordered.} prescriptionRefused{The pharmacist could not accept your prescription.} outOfStock{The pharmacy ran out of a medicine.} byPerson{You cancelled it.} other{The pharmacy could not send it.}}",
   "pharmacySentBack": "{amount} was sent back to you.",
   "@pharmacySentBack": {
     "placeholders": {
@@ -556,5 +549,10 @@
   "pharmacyEarlier": "Earlier",
   "pharmacyNoOrders": "No orders yet",
   "pharmacyNoOrdersWhy": "Your refills will show up here.",
-  "pharmacyOrderMore": "Order refills"
+  "pharmacyOrderMore": "Order refills",
+  "pharmacyCancel": "Cancel this order",
+  "pharmacyCancelAsk": "Cancel this order?",
+  "pharmacyCancelSub": "It is free. What you paid comes back.",
+  "pharmacyCancelLate": "It has left the pharmacy. You can refuse it at the door.",
+  "pharmacyCancelKeep": "Keep it"
 }

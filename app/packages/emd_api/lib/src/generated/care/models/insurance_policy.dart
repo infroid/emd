@@ -4,6 +4,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import '../../abha/models/file_ref.dart';
 import 'cashless_hospital.dart';
+import 'insurance_scheme.dart';
 
 abstract final class _Scalar198 {
   static mapped1.Day read(Object? value) {
@@ -41,8 +42,11 @@ class InsurancePolicy {
     required this.renewsOn,
     required this.cashlessHospitals,
 
-    /// The price groups of medicines the policy pays for, 1 is the cheapest
-    required this.medicineTiers,
+    /// It pays for medicines that are bought without a hospital stay. Most policies in India do not
+    required this.paysForMedicines,
+
+    /// `pm_jay`: Ayushman Bharat, the cover of the state. Left out: a policy that was bought
+    this.scheme,
 
     /// A file that can be opened or downloaded. The address works for a short time only
     this.card,
@@ -62,7 +66,8 @@ class InsurancePolicy {
     cashlessHospitals: (json["cashlessHospitals"] as List<Object?>)
         .map((item) => CashlessHospital.fromJson(item as Map<String, Object?>))
         .toList(),
-    medicineTiers: (json["medicineTiers"] as List<Object?>).map((item) => item as int).toList(),
+    paysForMedicines: json["paysForMedicines"] as bool,
+    scheme: json.containsKey("scheme") ? InsuranceScheme.fromJson(json["scheme"]) : null,
     card: json.containsKey("card") ? FileRef.fromJson(json["card"] as Map<String, Object?>) : null,
     additionalProperties: {
       for (final entry in json.entries)
@@ -93,8 +98,11 @@ class InsurancePolicy {
 
   final List<CashlessHospital> cashlessHospitals;
 
-  /// The price groups of medicines the policy pays for, 1 is the cheapest
-  final List<int> medicineTiers;
+  /// It pays for medicines that are bought without a hospital stay. Most policies in India do not
+  final bool paysForMedicines;
+
+  /// `pm_jay`: Ayushman Bharat, the cover of the state. Left out: a policy that was bought
+  final InsuranceScheme? scheme;
 
   /// A file that can be opened or downloaded. The address works for a short time only
   final FileRef? card;
@@ -110,7 +118,8 @@ class InsurancePolicy {
     "usedPaise",
     "renewsOn",
     "cashlessHospitals",
-    "medicineTiers",
+    "paysForMedicines",
+    "scheme",
     "card",
   };
 
@@ -129,7 +138,8 @@ class InsurancePolicy {
     "usedPaise": this.usedPaise,
     "renewsOn": _Scalar198.write(this.renewsOn),
     "cashlessHospitals": this.cashlessHospitals.map((item) => item.toJson()).toList(),
-    "medicineTiers": this.medicineTiers.map((item) => item).toList(),
+    "paysForMedicines": this.paysForMedicines,
+    if (this.scheme != null) "scheme": this.scheme?.toJson(),
     if (this.card != null) "card": this.card?.toJson(),
   };
 }

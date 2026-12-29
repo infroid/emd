@@ -68,10 +68,65 @@ void main() {
     await phone.wait();
     expect(find.text('One medicine cannot stay'), findsOneWidget);
     expect(find.text('Sign'), findsNothing);
-    expect(find.text('Name search: no penicillin'), findsNothing);
+    expect(find.text('No clash with penicillin'), findsNothing);
     await phone.press('Check Amoxicillin');
     await phone.press('Remove');
     expect(find.text('Ready for you to sign'), findsOneWidget);
+  });
+
+  testWidgets('a sulfa medicine is stopped by a sulfa allergy, and given all the same only with a reason', (
+    tester,
+  ) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/visits/v-arjun/prescription'));
+    await add(tester, phone, 'Cotrimoxazole');
+    await phone.press('Ask about allergies');
+    await type(tester, 0, 'Sulfa');
+    await phone.press('Save');
+    expect(find.text('Sign'), findsNothing);
+    await phone.press('Check Cotrimoxazole');
+    expect(find.text('Arjun is allergic to Sulfa'), findsOneWidget);
+    await phone.press('Give it all the same');
+    expect(
+      tester.widget<EmdButton>(find.widgetWithText(EmdButton, 'Give it all the same').last).onPressed,
+      isNull,
+      reason: 'not without a reason',
+    );
+    await phone.press('Took it before without harm');
+    await tester.tap(find.text('Give it all the same').last);
+    await phone.wait();
+    expect(find.text('Given in spite of the allergy'), findsWidgets);
+    expect(visit(phone, 'v-arjun').draft.medicines.single.allergyReason, 'Sulfa: Took it before without harm');
+    expect(find.text('Sign'), findsOneWidget);
+  });
+
+  testWidgets('an allergy that is on no list is said to be not checked, never "no"', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/visits/v-arjun/prescription'));
+    await add(tester, phone, 'Paracetamol');
+    await phone.press('Ask about allergies');
+    await type(tester, 0, 'Contrast dye');
+    await phone.press('Save');
+    expect(find.text('Contrast dye: not checked'), findsOneWidget);
+    expect(find.textContaining('No clash'), findsNothing);
+    expect(find.text('Sign'), findsNothing);
+    await phone.press('Look at what was not checked');
+    expect(tester.widget<EmdButton>(find.widgetWithText(EmdButton, 'Continue')).onPressed, isNull);
+    await phone.press('I looked at what was not checked');
+    await phone.press('Continue');
+    expect(find.text('Sign'), findsOneWidget);
+  });
+
+  testWidgets('the same medicine twice asks which one stays', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: _prescription));
+    await phone.press('Check Metformin');
+    await phone.press('Confirm this dose');
+    await add(tester, phone, 'Metformin');
+    await phone.press('Confirm this dose');
+    expect(find.text('One medicine is on it twice'), findsWidgets);
+    expect(find.text('Sign'), findsNothing);
+    await phone.press('Check Metformin');
+    expect(find.text('Together 1,500 mg a day'), findsOneWidget);
+    await phone.press('Keep both, on purpose');
+    expect(find.text('Sign'), findsOneWidget);
   });
 
   testWidgets('nobody signs medicines before somebody asked about allergies', (tester) async {

@@ -1,0 +1,19 @@
+{
+  "noticesWhich": "कौन सी सूचनाएँ",
+  "noticesNone": "आज कुछ नया नहीं",
+  "noticesNow": "अभी",
+  "noticesTitle": "{kind, select, danger{{name}, ख़तरनाक नतीजा} call{{name} को अभी आपकी ज़रूरत है} reply{{name} ने जवाब दिया} wrote{{name} ने आपको लिखा} reports{{n} नई रिपोर्ट} task{{name} का नया काम} coming{{name} आ रहे हैं} order{{name} के लिए डॉक्टर का नया आदेश} arrived{{name} अब वार्ड में हैं} booked{{name} ने मुलाकात बुक की} cancelled{{name} ने मुलाकात रद्द की} late{{name} को देर हो रही है} worse{{name} की तबीयत और खराब है} claim{बीमा कंपनी {name} के बारे में पूछ रही है} bedReady{बेड {name} तैयार है} approve{{n} काम आपकी हाँ के लिए रुके हैं} joined{{name} टीम में आए} paper{{name} पर हस्ताक्षर बाकी हैं} low{{name} कम हो रहा है} urgent{{n} ज़रूरी सैंपल} again{{name}, नया सैंपल चाहिए} register{रजिस्टर में {n} जगह खाली} refill{{name} रिफ़िल माँग रहे हैं} away{{name} कल नहीं आ सकते} clinic{{name} जुड़ना चाहता है} other{{name}}}",
+  "noticesKind": "{kind, select, danger{ख़तरनाक नतीजे} call{ज़रूरी कॉल} reply{मुलाकात के बाद के जवाब} wrote{संदेश} reports{नई रिपोर्ट} task{नए काम} coming{डॉक्टर आ रहे हैं} order{डॉक्टर के नए आदेश} arrived{वार्ड में नए} booked{नई बुकिंग} cancelled{रद्द मुलाकातें} late{डॉक्टर को देर} worse{तबीयत और खराब} claim{बीमा कंपनी के सवाल} bedReady{तैयार बेड} approve{आपकी हाँ बाकी} joined{टीम में नए} paper{बाकी हस्ताक्षर} low{कम स्टॉक} urgent{ज़रूरी सैंपल} again{दोबारा सैंपल} register{रजिस्टर में खाली जगह} refill{रिफ़िल} away{जो नहीं आ सकते} clinic{नए क्लिनिक} other{अन्य}}",
+  "noticesAlways": "हमेशा चालू",
+  "noticesQuiet": "ड्यूटी के बाद शांत",
+  "noticesQuietWhat": "ज़रूरी कॉल फिर भी बजेगी",
+  "noticesCall": "अभी ज़रूरत है",
+  "noticesNoCall": "यह कॉल पूरी हो गई",
+  "noticesWhere": "कहाँ",
+  "noticesFrom": "किसने बुलाया",
+  "noticesSince": "कब",
+  "noticesKnows": "{name} को पता है कि आप आ रहे हैं",
+  "noticesComing": "मैं आ रहा हूँ",
+  "noticesOpenBed": "बेड देखें",
+  "noticesCallBack": "मैं अभी वापस कॉल करता हूँ"
+}

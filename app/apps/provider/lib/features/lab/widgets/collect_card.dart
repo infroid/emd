@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
-import '../lab_controller.dart';
+import '../round_controller.dart';
 
 /// Takes the blood of one person. The person first, then each tube at the bedside, so that no tube is ever labelled later. It works
 /// without a network. The order of the tubes is a sample. For a clinician to confirm.

@@ -30,7 +30,7 @@ paths:
       summary: Put somebody who walked in at the end of the queue
       description: |
         The visit gets the time `nextFreeAt` of the day, or the next one if that has gone. The person is here and the fee is open.
-        Codes: `clinic_not_found`, `invalid_fields` with `fields` holding `required` (name).
+        Codes: `clinic_not_found`, `invalid_fields` with `fields` holding `required` (name) or `invalid` (phone, age).
       parameters:
         - { name: clinicId, in: path, required: true, schema: { type: string } }
         - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
@@ -539,6 +539,37 @@ paths:
           description: The booking with `cancelledAt`
           content: { application/json: { schema: { $ref: "#/components/schemas/PageBooking" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/visit-codes/{code}:
+    get:
+      operationId: lookUpVisitCode
+      tags: [clinic]
+      summary: What a code from a clinic would bring into the records of the person
+      description: >-
+        For somebody with the app. The code opens only for the person on the prescription: the server holds the name and the year of birth
+        against the account and tells nothing about the visit when they differ. Whether that is enough proof is for a lawyer to confirm.
+        Codes: `code_ended` (used, too old, too many tries or mistyped), `not_yours`.
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The visit behind the code. Nothing is kept yet
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitCodeFound" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: takeVisitCode
+      tags: [clinic]
+      summary: Put the visit behind the code into the person's own records
+      description: |
+        The prescription, the note and the next visit are there from then on, and the clinic sees that the person has them. The code ends.
+        Codes: `code_ended`, `not_yours`.
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      responses:
+        "200":
+          description: Where it is now
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitCodeTaken" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
   /visit-codes/{code}:
     post:
       operationId: openVisitCode
@@ -583,6 +614,8 @@ components:
         name: { type: string, description: "Left out: a walk-in whose name nobody has asked yet" }
         age: { type: integer }
         sex: { $ref: "#/components/schemas/PatientSex" }
+        phone: { type: string, description: "With the country code and no spaces. Left out: nobody wrote it down" }
+        guardian: { type: string, description: "Who is with a child" }
         reason: { type: string, description: "In the words of the patient or the desk. Left out: not said" }
         bookedBy: { $ref: "#/components/schemas/VisitSource" }
         fee: { $ref: "#/components/schemas/VisitFee" }
@@ -602,9 +635,14 @@ components:
         state: { $ref: "common.yaml#/components/schemas/PaymentState" }
     AddWalkInRequest:
       type: object
+      description: "The app asks for all of it but the reason. Only the name is needed here, for somebody who cannot tell more"
       required: [name]
       properties:
         name: { type: string }
+        phone: { type: string, description: With the country code and no spaces }
+        age: { type: integer, minimum: 0, maximum: 120 }
+        sex: { $ref: "#/components/schemas/PatientSex" }
+        guardian: { type: string, description: "Who is with a child" }
         reason: { type: string }
 
     # One visit
@@ -670,6 +708,7 @@ components:
       properties:
         agreed: { type: boolean }
         asked: { $ref: "#/components/schemas/RecordingConsentAsked" }
+        agreedBy: { type: string, description: "The parent or guardian who answered for somebody under 18. Left out: the patient" }
         answeredAt: { type: string, format: date-time }
         until: { type: string, format: date-time, description: "The audio is deleted when the doctor signs, and at this moment if nobody signs" }
     RecordingConsentAsked:
@@ -681,6 +720,11 @@ components:
       required: [agreed]
       properties:
         agreed: { type: boolean }
+        agreedBy:
+          type: string
+          description: |
+            Needed for a yes for somebody under 18, otherwise `invalid_fields` with `agreedBy: required`. How a parent has to be checked is
+            for a lawyer to confirm.
     VisitAudioUpload:
       type: object
       required: [audio]
@@ -709,7 +753,7 @@ components:
     # The prescription
     VisitDraft:
       type: object
-      required: [version, medicines, diagnoses, tests, remindPatient, problems]
+      required: [version, medicines, diagnoses, tests, remindPatient, uncheckedAllergies, uncheckedSeen, problems]
       properties:
         version: { type: integer, description: Goes up with every change. Signing names the one on the screen }
         clinicNote: { type: string, description: "The doctor's own note. Only the clinic sees it, it is never on the prescription" }
@@ -720,6 +764,13 @@ components:
         advice: { type: string, description: In the words of the doctor }
         nextVisitInDays: { type: integer, description: "The app offers 7, 14 and 30. Left out: no next visit" }
         remindPatient: { type: boolean, description: "Remind the patient of the next visit, if they allow messages" }
+        uncheckedAllergies:
+          type: array
+          description: |
+            Allergies of the patient that no family on the list of the server covers, so no medicine was checked against them. The app names
+            them and never says that there is no clash. Empty without a medicine
+          items: { type: string }
+        uncheckedSeen: { type: boolean, description: "The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now" }
         problems:
           type: array
           description: What stops the signature. Empty means ready to sign
@@ -737,6 +788,7 @@ components:
         advice: { type: string }
         nextVisitInDays: { type: integer }
         remindPatient: { type: boolean }
+        uncheckedSeen: { type: boolean, description: "Only counts for the medicines that the last answer had. Left out: no" }
     DraftMedicine:
       type: object
       required: [id, medicine, source, comparedToLast]
@@ -747,6 +799,8 @@ components:
         said: { type: string, description: "The doctor's words that this line comes from. Only with `dictated`" }
         comparedToLast: { $ref: "#/components/schemas/MedicineComparison" }
         change: { $ref: "#/components/schemas/DoseChange" }
+        allergyReason: { type: string, description: "Why the doctor gives it in spite of the allergy. It is kept with the prescription" }
+        bothOnPurpose: { type: boolean, description: "The doctor wants this medicine on two lines. Left out: no" }
     DraftMedicineInput:
       type: object
       required: [medicine, changeConfirmed]
@@ -758,6 +812,8 @@ components:
           description: |
             The doctor has seen `change` and says that it is right. It only counts for a line that is sent exactly as the last answer had it.
             Any other line with a change comes back unconfirmed.
+        allergyReason: { type: string, description: "Only counts for a line that has its medicine already. Another medicine needs a reason of its own" }
+        bothOnPurpose: { type: boolean, description: "Only counts while both lines are as the last answer had them" }
     DraftMedicineSource:
       type: string
       description: "`dictated`: heard in this visit. `last_prescription`: goes on as before. `typed`: entered by the doctor"
@@ -828,8 +884,10 @@ components:
       required: [code]
       properties:
         code: { $ref: "#/components/schemas/DraftProblemCode" }
-        draftMedicineId: { type: string, description: "The line, for `line_incomplete`, `change_not_confirmed` and `allergy_hit`" }
-        allergy: { type: string, description: "The allergy that was hit, for `allergy_hit`" }
+        draftMedicineId: { type: string, description: "The line, for `line_incomplete`, `change_not_confirmed`, `allergy_hit` and `medicine_twice`" }
+        allergy: { type: string, description: "The allergy that was hit, for `allergy_hit`, or that was not checked, for `allergy_not_checked`" }
+        otherMedicineId: { type: string, description: "The line above it with the same medicine, for `medicine_twice`" }
+        perDay: { $ref: "#/components/schemas/DailyDose" }
     DraftProblemCode:
       type: string
       description: |
@@ -837,11 +895,14 @@ components:
         `nothing_written`: no medicine, no test and no advice.
         `line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.
         `change_not_confirmed`: see `DoseChange`.
-        `allergy_hit`: the name fits an allergy, or a group such as penicillin. Only names are compared. Brand names, and medicines that
-        do not go together, are not checked, and the app says so.
+        `allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.
+        `medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.
+        `perDay` is what they come to together, when the server is sure of it.
+        `allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.
         `allergies_not_asked`: there is a medicine, and nobody has asked about allergies.
-        A clinician has to check these rules and the groups.
-      enum: [nothing_written, line_incomplete, change_not_confirmed, allergy_hit, allergies_not_asked]
+        Medicines that do not go together are not checked, and the app says so.
+        A clinician has to check these rules, the families and the brands.
+      enum: [nothing_written, line_incomplete, change_not_confirmed, allergy_hit, medicine_twice, allergy_not_checked, allergies_not_asked]
     SignPrescriptionRequest:
       type: object
       required: [version]
@@ -1163,6 +1224,23 @@ components:
       properties:
         url: { type: string, description: "The address in the code. It says nothing about the person" }
         until: { type: string, format: date-time }
+    VisitCodeFound:
+      type: object
+      required: [clinicName, doctor, visitedOn, patientName, medicines, tests]
+      properties:
+        clinicName: { type: string }
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        visitedOn: { type: string, format: date }
+        patientName: { type: string, description: As it stands on the prescription }
+        medicines: { type: array, description: "Name and strength of each", items: { type: string } }
+        tests: { type: array, items: { type: string } }
+        nextVisitOn: { type: string, format: date, description: "Left out: none is planned" }
+    VisitCodeTaken:
+      type: object
+      required: [recordId, visitId]
+      properties:
+        recordId: { type: string, description: The record with the note of the doctor }
+        visitId: { type: string }
     OpenVisitCodeRequest:
       type: object
       required: [birthYear]

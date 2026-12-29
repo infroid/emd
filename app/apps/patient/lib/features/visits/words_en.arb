@@ -11,7 +11,7 @@
   },
   "visitsType": "Visit type",
   "visitsDays": "Day",
-  "visitsTimes": "Time, India time",
+  "visitsTimes": "Time",
   "visitsDayFull": "{day}, full",
   "@visitsDayFull": {
     "placeholders": {
@@ -20,20 +20,7 @@
       }
     }
   },
-  "visitsLength": "{kind, select, video{{n} minutes, India time} voice{{n} minutes by phone, India time} inPerson{{n} minutes at {place}} other{{n} minutes}}",
-  "@visitsLength": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      },
-      "place": {
-        "type": "String"
-      }
-    }
-  },
+  "visitsLength": "{kind, select, video{{n} minutes by video} voice{{n} minutes by phone} inPerson{{n} minutes at {place}} other{{n} minutes}}",
   "visitsContinue": "Continue, {amount}",
   "@visitsContinue": {
     "placeholders": {
@@ -42,17 +29,7 @@
       }
     }
   },
-  "visitsSayContinue": "Continue, {amount}, {when} India time",
-  "@visitsSayContinue": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "when": {
-        "type": "String"
-      }
-    }
-  },
+  "visitsSayContinue": "Continue, {amount}, {when}",
   "visitsHolding": "Keeping your time…",
   "visitsPickTime": "Pick a time",
   "visitsClash": "You see {name} then.",
@@ -134,7 +111,6 @@
     }
   },
   "visitsFeeDoctor": "Doctor",
-  "visitsFeePlatform": "Platform, with GST",
   "visitsFeeInsurance": "Insurance pays",
   "visitsFeeTotal": "You pay",
   "visitsFreeUntil": "Free to cancel until {n} hours before",
@@ -245,7 +221,6 @@
   "visitsBooked": "You are booked",
   "visitsChatOpen": "Your chat is open",
   "visitsWriteAny": "Write whenever you like.",
-  "visitsIndiaTime": "India time",
   "visitsPaid": "{kind}, paid {amount}",
   "@visitsPaid": {
     "placeholders": {
@@ -342,8 +317,6 @@
   "visitsInternet": "Good internet",
   "visitsDoctorCalls": "The doctor calls you",
   "visitsMedicines": "Medicines at hand",
-  "visitsComeEarly": "Come 10 min early",
-  "visitsBringCard": "Bring your insurance card",
   "visitsSummary": "Visit summary",
   "visitsPrescription": "Prescription",
   "visitsNoNotes": "Notes come once your doctor writes them.",
@@ -572,5 +545,31 @@
       }
     }
   },
-  "visitsNotDone": "The payment did not go through."
+  "visitsNotDone": "The payment did not go through.",
+  "visitsComeAt": "come at {time}",
+  "visitsStarts": "starts",
+  "visitsMinutes": "{n} minutes",
+  "visitsYourNumber": "your number",
+  "visitsTopic": "{topic, select, followUp{Follow-up} newProblem{New problem} report{Show a report} medicine{Medicine} other{{topic}}}",
+  "visitsWhy": "What is it about?",
+  "visitsWhySub": "Your doctor reads it before the visit.",
+  "visitsMayBeEmpty": "May stay empty",
+  "visitsOwnWords": "In your words",
+  "visitsOwnWordsHint": "Dizzy in the morning",
+  "visitsCallClinic": "Call the clinic",
+  "visitsOldReports": "Old reports",
+  "visitsYourMedicines": "Your medicines",
+  "visitsAbhaCard": "ABHA card",
+  "visitsPayThereRow": "{amount} at the clinic",
+  "visitsQueue": "My place in the queue",
+  "visitsYouAre": "You are",
+  "visitsInside": "inside now",
+  "visitsAhead": "before you",
+  "visitsAboutThen": "about then",
+  "visitsAboutMinutes": "{n, plural, =0{Any moment now} other{About {n} minutes}}",
+  "visitsLate": "The doctor is {n} minutes late. The time above counts it in.",
+  "visitsOpensAt": "Opens {when}",
+  "visitsYourTurn": "Your turn. Please go in",
+  "visitsCannotCome": "I cannot come",
+  "visitsNoQueue": "This visit has no queue"
 }

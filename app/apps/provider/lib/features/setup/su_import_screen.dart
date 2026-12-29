@@ -40,7 +40,7 @@ class _SuImportScreenState extends ConsumerState<SuImportScreen> with Busy {
               icon: EmdIcons.fileEarmarkArrowUp,
               onPressed: () => setState(() => _read = true),
             ),
-            EmdButton.quiet(w.setupOneByOne, onPressed: () => context.back<void>()),
+            EmdButton.quiet(w.setupOneByOne, onPressed: () => context.open('suPatient')),
           ],
         ],
       ),
@@ -59,7 +59,7 @@ class _SuImportScreenState extends ConsumerState<SuImportScreen> with Busy {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdMoment(w.setupImportTitle, obj: Obj.records, words: w.setupImportWhat),
+        EmdMoment(w.setupImportTitle, obj: Obj.records),
         const Gap.group(),
         EmdSigns([
           const SignItem('Excel, CSV', obj: Obj.report),
@@ -81,7 +81,7 @@ class _SuImportScreenState extends ConsumerState<SuImportScreen> with Busy {
           children: [
             EmdRow(w.setupGood, value: '397', icon: EmdIcons.personCheck),
             EmdRow(w.setupNoPhone, value: '6', icon: EmdIcons.telephoneX, valueTone: Tone.warn),
-            EmdRow(w.setupTwice, value: '9', icon: EmdIcons.people, valueTone: Tone.warn, sub: w.setupTwiceWhat),
+            EmdRow(w.setupTwice, value: '9', icon: EmdIcons.people, valueTone: Tone.warn),
           ],
         ),
         const Gap(),

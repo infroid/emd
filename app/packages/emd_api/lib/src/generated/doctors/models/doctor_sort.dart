@@ -5,7 +5,6 @@ enum DoctorSort {
   soonestFree("soonest_free"),
   nearest("nearest"),
   lowestFee("lowest_fee"),
-  topRated("top_rated"),
   mostExperience("most_experience");
 
   const DoctorSort(this.value);

@@ -39,7 +39,7 @@ class HomeAreaKeeper extends Notifier<HomeArea> {
   void set(HomeArea to) => state = to;
 }
 
-/// What a nurse on their own earned, and who still owes.
+/// What somebody on their own earned, and who still owes.
 @immutable
 class HomeMoney {
   const HomeMoney({required this.weeks, required this.due});
@@ -61,24 +61,45 @@ class HomeDue {
   final bool asked;
 }
 
-final homeMoneyProvider = AsyncNotifierProvider<HomeMoneyDesk, HomeMoney>(HomeMoneyDesk.new);
+final homeMoneyProvider = AsyncNotifierProvider.family<HomeMoneyDesk, HomeMoney, HomeCarer>(HomeMoneyDesk.new);
 
 class HomeMoneyDesk extends SampleDesk<HomeMoney> {
+  HomeMoneyDesk(this.carer);
+  final HomeCarer carer;
+
   @override
   HomeMoney empty() => const HomeMoney(weeks: [0, 0, 0, 0], due: []);
 
   @override
-  HomeMoney filled() => const HomeMoney(
-    weeks: [6200, 7400, 5900, 4300],
-    due: [HomeDue('Vimal Shah', 3, 900), HomeDue('Shanta Kale', 7, 500)],
-  );
+  HomeMoney filled() => carer == HomeCarer.doctor
+      ? const HomeMoney(weeks: [9600, 11200, 8800, 5600], due: [HomeDue('Rohit Joshi', 5, 800)])
+      : const HomeMoney(
+          weeks: [6200, 7400, 5900, 4300],
+          due: [HomeDue('Vimal Shah', 3, 900), HomeDue('Shanta Kale', 7, 500)],
+        );
 
-  Future<void> remind(String name) => change(
+  Future<void> remind(HomeDue due) => change(
     (m) => HomeMoney(
       weeks: m.weeks,
-      due: m.due.withOne((d) => d.name == name, (d) => HomeDue(d.name, d.day, d.sum, asked: true)),
+      due: m.due.withOne((d) => d == due, (d) => HomeDue(d.name, d.day, d.sum, asked: true)),
     ),
   );
+
+  /// They paid what was open.
+  Future<void> paid(HomeDue due) =>
+      change((m) => HomeMoney(weeks: _more(m.weeks, due.sum), due: [...m.due]..remove(due)));
+
+  /// The fee at the end of a visit: taken, or still to come.
+  Future<void> fee(String name, int sum, {required bool later}) async {
+    await future;
+    await change(
+      (m) => later
+          ? HomeMoney(weeks: m.weeks, due: [HomeDue(name, 0, sum), ...m.due])
+          : HomeMoney(weeks: _more(m.weeks, sum), due: m.due),
+    );
+  }
+
+  static List<int> _more(List<int> weeks, int sum) => [...weeks.take(weeks.length - 1), weeks.last + sum];
 }
 
 /// Somebody who goes to homes for this clinic, and what they do now.
@@ -96,8 +117,11 @@ class OnRoad {
 /// A visit at home that nobody has yet. The desk sees who, where and when, never a record.
 @immutable
 class HomeOpen {
-  const HomeOpen(this.name, this.area, this.at, this.work);
-  final String name, area;
+  const HomeOpen(this.name, this.area, this.at, this.work, {this.phone = '', this.orderedBy});
+  final String name, area, phone;
+
+  /// The doctor who ordered an injection, a drip or a blood sample. Null: this work needs no order.
+  final String? orderedBy;
   final int at;
   final HomeWork work;
 }
@@ -129,6 +153,10 @@ class HomeBoardDesk extends SampleDesk<HomeBoard> {
 
   /// A check by a doctor goes to a doctor, the rest to a nurse.
   static bool fits(OnRoad who, HomeOpen visit) => who.doctor == (visit.work == HomeWork.check);
+
+  /// Somebody called and wants a visit today.
+  Future<void> add(HomeOpen visit) =>
+      change((b) => HomeBoard([...b.open, visit]..sort((x, y) => x.at.compareTo(y.at)), b.team));
 
   Future<void> give(HomeOpen visit, OnRoad who) =>
       change((b) => HomeBoard([...b.open]..remove(visit), b.team.withOne((t) => t.name == who.name, (t) => t.oneMore)));

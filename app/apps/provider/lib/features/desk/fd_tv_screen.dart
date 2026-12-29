@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import 'desk_controller.dart';
+import '../../shared/queue.dart';
 
 /// The screen on the wall of the waiting room. Token numbers and rooms, never a name, a reason or what a doctor treats.
 class FdTvScreen extends ConsumerWidget {

@@ -13,10 +13,7 @@
   "insuranceClaims": "क्लेम",
   "insuranceNeedYou": "{n, plural, =1{1 में आपकी ज़रूरत है} other{{n} में आपकी ज़रूरत है}}",
   "insuranceThisYear": "{n, plural, =0{इस साल कोई नहीं} other{इस साल {n}}}",
-  "insuranceMedicines": "दवाएँ",
-  "insuranceTiers": "कवर में: श्रेणी {from} से {to}",
-  "insuranceTierList": "कवर में: श्रेणी {tiers}",
-  "insuranceNoTiers": "कवर में नहीं",
+  "insuranceMedicines": "अस्पताल में भर्ती के बिना दवाएँ",
   "insuranceCashless": "यहाँ कैशलेस",
   "insuranceAll": "सभी {n}",
   "insuranceShowCard": "अपना कार्ड दिखाएँ",
@@ -69,5 +66,7 @@
   "insuranceTotal": "बिलों की कुल रकम, ₹ में",
   "insuranceAddBill": "बिल जोड़ें",
   "insuranceAddFile": "कागज़ जोड़ें",
-  "insuranceRefused": "{code, select, policy_not_active{यह पॉलिसी चालू नहीं है} already_requested{इस अस्पताल और दिन के लिए आप पहले ही माँग चुके हैं} hospital_not_cashless{यह अस्पताल अब कैशलेस नहीं है} day_passed{यह दिन बीत चुका है} bill_already_claimed{यह बिल दूसरे क्लेम में है} claim_closed{यह क्लेम बंद हो चुका है} document_not_asked{यह कागज़ बीमा कंपनी के पास पहले से है} other{अपनी भरी जानकारी जाँचें}}"
+  "insuranceRefused": "{code, select, policy_not_active{यह पॉलिसी चालू नहीं है} already_requested{इस अस्पताल और दिन के लिए आप पहले ही माँग चुके हैं} hospital_not_cashless{यह अस्पताल अब कैशलेस नहीं है} day_passed{यह दिन बीत चुका है} bill_already_claimed{यह बिल दूसरे क्लेम में है} claim_closed{यह क्लेम बंद हो चुका है} document_not_asked{यह कागज़ बीमा कंपनी के पास पहले से है} other{अपनी भरी जानकारी जाँचें}}",
+  "insuranceMedicinesPaid": "भुगतान होता है",
+  "insuranceMedicinesNot": "भुगतान नहीं होता"
 }

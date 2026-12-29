@@ -71,27 +71,7 @@
       }
     }
   },
-  "insuranceMedicines": "Medicines",
-  "insuranceTiers": "Covered: tiers {from} to {to}",
-  "@insuranceTiers": {
-    "placeholders": {
-      "from": {
-        "type": "int"
-      },
-      "to": {
-        "type": "int"
-      }
-    }
-  },
-  "insuranceTierList": "Covered: tiers {tiers}",
-  "@insuranceTierList": {
-    "placeholders": {
-      "tiers": {
-        "type": "String"
-      }
-    }
-  },
-  "insuranceNoTiers": "Not covered",
+  "insuranceMedicines": "Medicines without a hospital stay",
   "insuranceCashless": "Cashless at",
   "insuranceAll": "All {n}",
   "@insuranceAll": {
@@ -263,5 +243,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "insuranceMedicinesPaid": "Paid for",
+  "insuranceMedicinesNot": "Not paid for"
 }

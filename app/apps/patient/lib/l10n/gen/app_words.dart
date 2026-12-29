@@ -2609,6 +2609,138 @@ abstract class AppWords {
   /// **'Messages missing'**
   String get briefNoMessages;
 
+  /// No description provided for @clinicCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from your clinic'**
+  String get clinicCodeTitle;
+
+  /// No description provided for @clinicFromClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your prescription here'**
+  String get clinicFromClinic;
+
+  /// No description provided for @clinicWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is on your paper, or on the screen at the clinic.'**
+  String get clinicWhere;
+
+  /// No description provided for @clinicScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the code'**
+  String get clinicScan;
+
+  /// No description provided for @clinicTypeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type it'**
+  String get clinicTypeIt;
+
+  /// No description provided for @clinicGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get clinicGoOn;
+
+  /// No description provided for @clinicNoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera. You can type the code.'**
+  String get clinicNoCamera;
+
+  /// No description provided for @clinicOtherCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not the code of a clinic.'**
+  String get clinicOtherCode;
+
+  /// No description provided for @clinicVisitOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visit of {day}'**
+  String clinicVisitOf(Object day);
+
+  /// No description provided for @clinicFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get clinicFor;
+
+  /// No description provided for @clinicPrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get clinicPrescription;
+
+  /// No description provided for @clinicTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Tests'**
+  String get clinicTests;
+
+  /// No description provided for @clinicNextVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Next visit'**
+  String get clinicNextVisit;
+
+  /// No description provided for @clinicSees.
+  ///
+  /// In en, this message translates to:
+  /// **'The clinic sees that you have it.'**
+  String get clinicSees;
+
+  /// No description provided for @clinicTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Put it into my records'**
+  String get clinicTake;
+
+  /// No description provided for @clinicTaking.
+  ///
+  /// In en, this message translates to:
+  /// **'One moment…'**
+  String get clinicTaking;
+
+  /// No description provided for @clinicTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'It is in your records now'**
+  String get clinicTaken;
+
+  /// No description provided for @clinicNotYours.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is for somebody else'**
+  String get clinicNotYours;
+
+  /// No description provided for @clinicNotYoursWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Name or year of birth differ from yours. Ask the clinic to check.'**
+  String get clinicNotYoursWhy;
+
+  /// No description provided for @clinicCodeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'This code does not work'**
+  String get clinicCodeOver;
+
+  /// No description provided for @clinicCodeOverWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'It was used, is too old, or has a typing mistake. The clinic can make a new one.'**
+  String get clinicCodeOverWhy;
+
+  /// No description provided for @clinicTryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another code'**
+  String get clinicTryOther;
+
   /// No description provided for @doctorsTitle.
   ///
   /// In en, this message translates to:
@@ -2705,12 +2837,6 @@ abstract class AppWords {
   /// **'No open times'**
   String get doctorsNoTimes;
 
-  /// No description provided for @doctorsRated.
-  ///
-  /// In en, this message translates to:
-  /// **'Rated {n}'**
-  String doctorsRated(String n);
-
   /// No description provided for @doctorsYearsWork.
   ///
   /// In en, this message translates to:
@@ -2756,7 +2882,7 @@ abstract class AppWords {
   /// No description provided for @doctorsSort.
   ///
   /// In en, this message translates to:
-  /// **'{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} topRated{Top rated} mostExperience{Experience} other{{by}}}'**
+  /// **'{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} mostExperience{Experience} other{{by}}}'**
   String doctorsSort(String by);
 
   /// No description provided for @doctorsSortBy.
@@ -2896,12 +3022,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n, plural, =1{1 year or more} other{{n} years or more}}'**
   String doctorsYearsOrMore(int n);
-
-  /// No description provided for @doctorsRating.
-  ///
-  /// In en, this message translates to:
-  /// **'Rating'**
-  String get doctorsRating;
 
   /// No description provided for @doctorsGender.
   ///
@@ -3053,18 +3173,6 @@ abstract class AppWords {
   /// **'Removed from saved'**
   String get doctorsRemoved;
 
-  /// No description provided for @doctorsPatientsRated.
-  ///
-  /// In en, this message translates to:
-  /// **'Patients rated'**
-  String get doctorsPatientsRated;
-
-  /// No description provided for @doctorsYears.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =1{Year} other{Years}}'**
-  String doctorsYears(int n);
-
   /// No description provided for @doctorsInClinic.
   ///
   /// In en, this message translates to:
@@ -3158,19 +3266,19 @@ abstract class AppWords {
   /// No description provided for @doctorsMain.
   ///
   /// In en, this message translates to:
-  /// **'Main doctor'**
+  /// **'My doctor'**
   String get doctorsMain;
 
   /// No description provided for @doctorsMainNow.
   ///
   /// In en, this message translates to:
-  /// **'Your main doctor now'**
+  /// **'Your doctor now'**
   String get doctorsMainNow;
 
   /// No description provided for @doctorsMainWhy.
   ///
   /// In en, this message translates to:
-  /// **'For referrals and shared records.'**
+  /// **'First when you book or share records.'**
   String get doctorsMainWhy;
 
   /// No description provided for @doctorsMainSearch.
@@ -3194,8 +3302,8 @@ abstract class AppWords {
   /// No description provided for @doctorsChosen.
   ///
   /// In en, this message translates to:
-  /// **'{name} is your main doctor. Nothing was shared'**
-  String doctorsChosen(String name);
+  /// **'{name} is your doctor now. Nothing was shared'**
+  String doctorsChosen(Object name);
 
   /// No description provided for @doctorsShorter.
   ///
@@ -3496,6 +3604,30 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{code, select, en{English} hi{Hindi} kn{Kannada} ta{Tamil} te{Telugu} gu{Gujarati} ml{Malayalam} mr{Marathi} bn{Bengali} pa{Punjabi} ur{Urdu} or{Odia} as{Assamese} other{{code}}}'**
   String doctorsLanguageName(String code);
+
+  /// No description provided for @doctorsYearsWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Year of work} other{Years of work}}'**
+  String doctorsYearsWorking(num n);
+
+  /// No description provided for @doctorsFromHome.
+  ///
+  /// In en, this message translates to:
+  /// **'From home'**
+  String get doctorsFromHome;
+
+  /// No description provided for @doctorsCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get doctorsCity;
+
+  /// No description provided for @doctorsAllCities.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get doctorsAllCities;
 
   /// No description provided for @emergencyTitle.
   ///
@@ -4190,8 +4322,8 @@ abstract class AppWords {
   /// No description provided for @emergencyByText.
   ///
   /// In en, this message translates to:
-  /// **'They confirm by text. {demo}'**
-  String emergencyByText(String demo);
+  /// **'Tell them you chose them. {demo}'**
+  String emergencyByText(Object demo);
 
   /// No description provided for @emergencyNameWrong.
   ///
@@ -4949,12 +5081,6 @@ abstract class AppWords {
   /// **'View only'**
   String get familyLookOnly;
 
-  /// No description provided for @familyCanEnd.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} can end this any time'**
-  String familyCanEnd(String name);
-
   /// No description provided for @familyUntil.
   ///
   /// In en, this message translates to:
@@ -4990,12 +5116,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Details'**
   String get familyDetails;
-
-  /// No description provided for @familySharedBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared by'**
-  String get familySharedBy;
 
   /// No description provided for @familyIncludes.
   ///
@@ -5054,7 +5174,7 @@ abstract class AppWords {
   /// No description provided for @familyCopyUntil.
   ///
   /// In en, this message translates to:
-  /// **'A copy, view only, until {day}'**
+  /// **'A copy, until {day}'**
   String familyCopyUntil(String day);
 
   /// No description provided for @familyNothingYet.
@@ -5092,12 +5212,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'The hospital sees them, not you'**
   String get familyNotYou;
-
-  /// No description provided for @familyAsNominee.
-  ///
-  /// In en, this message translates to:
-  /// **'You approved it as {name}’s nominee'**
-  String familyAsNominee(String name);
 
   /// No description provided for @familyConsentEnded.
   ///
@@ -5231,12 +5345,6 @@ abstract class AppWords {
   /// **'Nobody yet'**
   String get familyAskNobody;
 
-  /// No description provided for @familyAskWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'A relative can see how your day goes.'**
-  String get familyAskWhy;
-
   /// No description provided for @familyCall.
   ///
   /// In en, this message translates to:
@@ -5300,7 +5408,7 @@ abstract class AppWords {
   /// No description provided for @familyTheySeeYou.
   ///
   /// In en, this message translates to:
-  /// **'They see when you look.'**
+  /// **'They see your name, your email and when you look.'**
   String get familyTheySeeYou;
 
   /// No description provided for @familyLeave.
@@ -5405,18 +5513,6 @@ abstract class AppWords {
   /// **'{name} will see {items}, until {day}.'**
   String familyWillSee(String name, String items, String day);
 
-  /// No description provided for @familyPickItems.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what {name} may see.'**
-  String familyPickItems(String name);
-
-  /// No description provided for @familyPickThem.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what they may see.'**
-  String get familyPickThem;
-
   /// No description provided for @familyAsk.
   ///
   /// In en, this message translates to:
@@ -5458,12 +5554,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Send the link'**
   String get familySend;
-
-  /// No description provided for @familyOnlyTheirs.
-  ///
-  /// In en, this message translates to:
-  /// **'It only works with their phone number.'**
-  String get familyOnlyTheirs;
 
   /// No description provided for @familyLinkUntil.
   ///
@@ -5549,12 +5639,6 @@ abstract class AppWords {
   /// **'{name} sees nothing any more'**
   String familyStopped(String name);
 
-  /// No description provided for @familyLonger.
-  ///
-  /// In en, this message translates to:
-  /// **'Change how long'**
-  String get familyLonger;
-
   /// No description provided for @familyInvite.
   ///
   /// In en, this message translates to:
@@ -5566,12 +5650,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You will see'**
   String get familyYouWouldSee;
-
-  /// No description provided for @familyNotInName.
-  ///
-  /// In en, this message translates to:
-  /// **'You cannot book, order or pay for them.'**
-  String get familyNotInName;
 
   /// No description provided for @familyAccept.
   ///
@@ -5636,8 +5714,8 @@ abstract class AppWords {
   /// No description provided for @familyCovers.
   ///
   /// In en, this message translates to:
-  /// **'{what} Nothing is shown before they accept.'**
-  String familyCovers(String what);
+  /// **'{what} Nothing is shown before you confirm who accepted.'**
+  String familyCovers(Object what);
 
   /// No description provided for @familyYouHelp.
   ///
@@ -5675,11 +5753,41 @@ abstract class AppWords {
   /// **'{name}’s day'**
   String familyDayOf(String name);
 
-  /// No description provided for @familyNowYours.
+  /// No description provided for @familyIsIt.
   ///
   /// In en, this message translates to:
-  /// **'You look after {name} now'**
-  String familyNowYours(String name);
+  /// **'Is it {name} who accepted?'**
+  String familyIsIt(Object name);
+
+  /// No description provided for @familyIsThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it is {name}'**
+  String familyIsThem(Object name);
+
+  /// No description provided for @familyNotThem.
+  ///
+  /// In en, this message translates to:
+  /// **'No, stop it'**
+  String get familyNotThem;
+
+  /// No description provided for @familyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it them?'**
+  String get familyConfirm;
+
+  /// No description provided for @familyWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed yet'**
+  String get familyWaits;
+
+  /// No description provided for @familyConfirmsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has to confirm that it is you'**
+  String familyConfirmsYou(Object name);
 
   /// No description provided for @helpTitle.
   ///
@@ -6359,6 +6467,12 @@ abstract class AppWords {
   /// **'{n, plural, =1{1 medicine} other{{n} medicines}}'**
   String homeRxMedicines(int n);
 
+  /// No description provided for @homeClinicCode.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a code from my clinic'**
+  String get homeClinicCode;
+
   /// No description provided for @insuranceTitle.
   ///
   /// In en, this message translates to:
@@ -6446,26 +6560,8 @@ abstract class AppWords {
   /// No description provided for @insuranceMedicines.
   ///
   /// In en, this message translates to:
-  /// **'Medicines'**
+  /// **'Medicines without a hospital stay'**
   String get insuranceMedicines;
-
-  /// No description provided for @insuranceTiers.
-  ///
-  /// In en, this message translates to:
-  /// **'Covered: tiers {from} to {to}'**
-  String insuranceTiers(int from, int to);
-
-  /// No description provided for @insuranceTierList.
-  ///
-  /// In en, this message translates to:
-  /// **'Covered: tiers {tiers}'**
-  String insuranceTierList(String tiers);
-
-  /// No description provided for @insuranceNoTiers.
-  ///
-  /// In en, this message translates to:
-  /// **'Not covered'**
-  String get insuranceNoTiers;
 
   /// No description provided for @insuranceCashless.
   ///
@@ -6784,6 +6880,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{code, select, policy_not_active{This policy is not in force} already_requested{You already asked for this hospital and day} hospital_not_cashless{This hospital is not cashless any more} day_passed{This day has passed} bill_already_claimed{This bill is in another claim} claim_closed{This claim is closed} document_not_asked{The insurer already has this document} other{Check what you filled in}}'**
   String insuranceRefused(String code);
+
+  /// No description provided for @insuranceMedicinesPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid for'**
+  String get insuranceMedicinesPaid;
+
+  /// No description provided for @insuranceMedicinesNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid for'**
+  String get insuranceMedicinesNot;
 
   /// No description provided for @medicinesTitle.
   ///
@@ -7592,7 +7700,7 @@ abstract class AppWords {
   /// No description provided for @medicinesIngredientEg.
   ///
   /// In en, this message translates to:
-  /// **'Such as Acetaminophen'**
+  /// **'Such as Paracetamol'**
   String get medicinesIngredientEg;
 
   /// No description provided for @medicinesChecked.
@@ -8900,7 +9008,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyCancelReason.
   ///
   /// In en, this message translates to:
-  /// **'{why, select, notPaid{It was not paid in time. Nothing was ordered.} prescriptionRefused{The pharmacist could not accept your prescription.} outOfStock{The pharmacy ran out of a medicine.} other{The pharmacy could not send it.}}'**
+  /// **'{why, select, notPaid{It was not paid in time. Nothing was ordered.} prescriptionRefused{The pharmacist could not accept your prescription.} outOfStock{The pharmacy ran out of a medicine.} byPerson{You cancelled it.} other{The pharmacy could not send it.}}'**
   String pharmacyCancelReason(String why);
 
   /// No description provided for @pharmacySentBack.
@@ -9052,6 +9160,36 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Order refills'**
   String get pharmacyOrderMore;
+
+  /// No description provided for @pharmacyCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this order'**
+  String get pharmacyCancel;
+
+  /// No description provided for @pharmacyCancelAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this order?'**
+  String get pharmacyCancelAsk;
+
+  /// No description provided for @pharmacyCancelSub.
+  ///
+  /// In en, this message translates to:
+  /// **'It is free. What you paid comes back.'**
+  String get pharmacyCancelSub;
+
+  /// No description provided for @pharmacyCancelLate.
+  ///
+  /// In en, this message translates to:
+  /// **'It has left the pharmacy. You can refuse it at the door.'**
+  String get pharmacyCancelLate;
+
+  /// No description provided for @pharmacyCancelKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get pharmacyCancelKeep;
 
   /// No description provided for @privacyArtefactBack.
   ///
@@ -10772,14 +10910,14 @@ abstract class AppWords {
   /// No description provided for @profileMainDoctor.
   ///
   /// In en, this message translates to:
-  /// **'Main doctor'**
+  /// **'My doctor'**
   String get profileMainDoctor;
 
   /// No description provided for @profileSayMainDoctor.
   ///
   /// In en, this message translates to:
-  /// **'Main doctor, {name}'**
-  String profileSayMainDoctor(String name);
+  /// **'My doctor, {name}'**
+  String profileSayMainDoctor(Object name);
 
   /// No description provided for @profileNotChosen.
   ///
@@ -12695,6 +12833,30 @@ abstract class AppWords {
   /// **'{n, plural, =0{No values yet} =1{1 value} other{{n} values}}'**
   String recordsValues(int n);
 
+  /// No description provided for @recordsClinicCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code from a clinic'**
+  String get recordsClinicCode;
+
+  /// No description provided for @recordsToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do'**
+  String get recordsToDo;
+
+  /// No description provided for @recordsDoctorWrote.
+  ///
+  /// In en, this message translates to:
+  /// **'What the doctor wrote'**
+  String get recordsDoctorWrote;
+
+  /// No description provided for @recordsGoToHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to a hospital'**
+  String get recordsGoToHospital;
+
   /// No description provided for @remindersTitle.
   ///
   /// In en, this message translates to:
@@ -13190,7 +13352,7 @@ abstract class AppWords {
   /// No description provided for @startEmailHow.
   ///
   /// In en, this message translates to:
-  /// **'We send a link, no password needed.'**
+  /// **'We send a code, no password needed.'**
   String get startEmailHow;
 
   /// No description provided for @startEmailWrong.
@@ -13205,12 +13367,6 @@ abstract class AppWords {
   /// **'Wait a little, then send it again'**
   String get startEmailWait;
 
-  /// No description provided for @startSendLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Send the link'**
-  String get startSendLink;
-
   /// No description provided for @startSending.
   ///
   /// In en, this message translates to:
@@ -13223,72 +13379,6 @@ abstract class AppWords {
   /// **'Other ways to sign in'**
   String get startOtherWays;
 
-  /// No description provided for @startCheckEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Check your email'**
-  String get startCheckEmail;
-
-  /// No description provided for @startLinkSent.
-  ///
-  /// In en, this message translates to:
-  /// **'A link is on its way'**
-  String get startLinkSent;
-
-  /// No description provided for @startNotYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Not signed in yet'**
-  String get startNotYet;
-
-  /// No description provided for @startWorksUntil.
-  ///
-  /// In en, this message translates to:
-  /// **'Works until {time}'**
-  String startWorksUntil(String time);
-
-  /// No description provided for @startOnlyLast.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the last link works'**
-  String get startOnlyLast;
-
-  /// No description provided for @startSendAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Send again'**
-  String get startSendAgain;
-
-  /// No description provided for @startSendAgainIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Send again in {time}'**
-  String startSendAgainIn(String time);
-
-  /// No description provided for @startLinkAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'A new link is on its way'**
-  String get startLinkAgain;
-
-  /// No description provided for @startChangeEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Change email'**
-  String get startChangeEmail;
-
-  /// No description provided for @startPreviewLink.
-  ///
-  /// In en, this message translates to:
-  /// **'No email is sent. This stands in for the link.'**
-  String get startPreviewLink;
-
-  /// No description provided for @startOpenLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the link'**
-  String get startOpenLink;
-
   /// No description provided for @startSigningIn.
   ///
   /// In en, this message translates to:
@@ -13300,18 +13390,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You are not signed in'**
   String get startNotIn;
-
-  /// No description provided for @startLinkEnded.
-  ///
-  /// In en, this message translates to:
-  /// **'The link ran out or was used before.'**
-  String get startLinkEnded;
-
-  /// No description provided for @startLinkEndedTo.
-  ///
-  /// In en, this message translates to:
-  /// **'The link to {email} ran out or was used before.'**
-  String startLinkEndedTo(String email);
 
   /// No description provided for @startTryOther.
   ///
@@ -13394,7 +13472,7 @@ abstract class AppWords {
   /// No description provided for @startPhoneChecked.
   ///
   /// In en, this message translates to:
-  /// **'Already checked. A new number needs a code.'**
+  /// **'Checked by ABHA'**
   String get startPhoneChecked;
 
   /// No description provided for @startEmailFixed.
@@ -13517,12 +13595,6 @@ abstract class AppWords {
   /// **'Complaint'**
   String get startComplaint;
 
-  /// No description provided for @startAgreeSend.
-  ///
-  /// In en, this message translates to:
-  /// **'Agree, send code'**
-  String get startAgreeSend;
-
   /// No description provided for @startAgreeFinish.
   ///
   /// In en, this message translates to:
@@ -13588,6 +13660,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Language'**
   String get startLanguage;
+
+  /// No description provided for @startSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code'**
+  String get startSendCode;
+
+  /// No description provided for @startPhoneRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it once more. No code is sent to it.'**
+  String get startPhoneRead;
 
   /// No description provided for @trackTitle.
   ///
@@ -14504,7 +14588,7 @@ abstract class AppWords {
   /// No description provided for @visitsTimes.
   ///
   /// In en, this message translates to:
-  /// **'Time, India time'**
+  /// **'Time'**
   String get visitsTimes;
 
   /// No description provided for @visitsDayFull.
@@ -14516,8 +14600,8 @@ abstract class AppWords {
   /// No description provided for @visitsLength.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, video{{n} minutes, India time} voice{{n} minutes by phone, India time} inPerson{{n} minutes at {place}} other{{n} minutes}}'**
-  String visitsLength(String kind, int n, String place);
+  /// **'{kind, select, video{{n} minutes by video} voice{{n} minutes by phone} inPerson{{n} minutes at {place}} other{{n} minutes}}'**
+  String visitsLength(String kind, Object n, Object place);
 
   /// No description provided for @visitsContinue.
   ///
@@ -14528,8 +14612,8 @@ abstract class AppWords {
   /// No description provided for @visitsSayContinue.
   ///
   /// In en, this message translates to:
-  /// **'Continue, {amount}, {when} India time'**
-  String visitsSayContinue(String amount, String when);
+  /// **'Continue, {amount}, {when}'**
+  String visitsSayContinue(Object amount, Object when);
 
   /// No description provided for @visitsHolding.
   ///
@@ -14662,12 +14746,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Doctor'**
   String get visitsFeeDoctor;
-
-  /// No description provided for @visitsFeePlatform.
-  ///
-  /// In en, this message translates to:
-  /// **'Platform, with GST'**
-  String get visitsFeePlatform;
 
   /// No description provided for @visitsFeeInsurance.
   ///
@@ -14854,12 +14932,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Write whenever you like.'**
   String get visitsWriteAny;
-
-  /// No description provided for @visitsIndiaTime.
-  ///
-  /// In en, this message translates to:
-  /// **'India time'**
-  String get visitsIndiaTime;
 
   /// No description provided for @visitsPaid.
   ///
@@ -15070,18 +15142,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Medicines at hand'**
   String get visitsMedicines;
-
-  /// No description provided for @visitsComeEarly.
-  ///
-  /// In en, this message translates to:
-  /// **'Come 10 min early'**
-  String get visitsComeEarly;
-
-  /// No description provided for @visitsBringCard.
-  ///
-  /// In en, this message translates to:
-  /// **'Bring your insurance card'**
-  String get visitsBringCard;
 
   /// No description provided for @visitsSummary.
   ///
@@ -15647,6 +15707,162 @@ abstract class AppWords {
   /// **'The payment did not go through.'**
   String get visitsNotDone;
 
+  /// No description provided for @visitsComeAt.
+  ///
+  /// In en, this message translates to:
+  /// **'come at {time}'**
+  String visitsComeAt(Object time);
+
+  /// No description provided for @visitsStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'starts'**
+  String get visitsStarts;
+
+  /// No description provided for @visitsMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} minutes'**
+  String visitsMinutes(Object n);
+
+  /// No description provided for @visitsYourNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'your number'**
+  String get visitsYourNumber;
+
+  /// No description provided for @visitsTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, followUp{Follow-up} newProblem{New problem} report{Show a report} medicine{Medicine} other{{topic}}}'**
+  String visitsTopic(String topic);
+
+  /// No description provided for @visitsWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it about?'**
+  String get visitsWhy;
+
+  /// No description provided for @visitsWhySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your doctor reads it before the visit.'**
+  String get visitsWhySub;
+
+  /// No description provided for @visitsMayBeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'May stay empty'**
+  String get visitsMayBeEmpty;
+
+  /// No description provided for @visitsOwnWords.
+  ///
+  /// In en, this message translates to:
+  /// **'In your words'**
+  String get visitsOwnWords;
+
+  /// No description provided for @visitsOwnWordsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dizzy in the morning'**
+  String get visitsOwnWordsHint;
+
+  /// No description provided for @visitsCallClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the clinic'**
+  String get visitsCallClinic;
+
+  /// No description provided for @visitsOldReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Old reports'**
+  String get visitsOldReports;
+
+  /// No description provided for @visitsYourMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Your medicines'**
+  String get visitsYourMedicines;
+
+  /// No description provided for @visitsAbhaCard.
+  ///
+  /// In en, this message translates to:
+  /// **'ABHA card'**
+  String get visitsAbhaCard;
+
+  /// No description provided for @visitsPayThereRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} at the clinic'**
+  String visitsPayThereRow(Object amount);
+
+  /// No description provided for @visitsQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'My place in the queue'**
+  String get visitsQueue;
+
+  /// No description provided for @visitsYouAre.
+  ///
+  /// In en, this message translates to:
+  /// **'You are'**
+  String get visitsYouAre;
+
+  /// No description provided for @visitsInside.
+  ///
+  /// In en, this message translates to:
+  /// **'inside now'**
+  String get visitsInside;
+
+  /// No description provided for @visitsAhead.
+  ///
+  /// In en, this message translates to:
+  /// **'before you'**
+  String get visitsAhead;
+
+  /// No description provided for @visitsAboutThen.
+  ///
+  /// In en, this message translates to:
+  /// **'about then'**
+  String get visitsAboutThen;
+
+  /// No description provided for @visitsAboutMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Any moment now} other{About {n} minutes}}'**
+  String visitsAboutMinutes(num n);
+
+  /// No description provided for @visitsLate.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor is {n} minutes late. The time above counts it in.'**
+  String visitsLate(Object n);
+
+  /// No description provided for @visitsOpensAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens {when}'**
+  String visitsOpensAt(Object when);
+
+  /// No description provided for @visitsYourTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your turn. Please go in'**
+  String get visitsYourTurn;
+
+  /// No description provided for @visitsCannotCome.
+  ///
+  /// In en, this message translates to:
+  /// **'I cannot come'**
+  String get visitsCannotCome;
+
+  /// No description provided for @visitsNoQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit has no queue'**
+  String get visitsNoQueue;
+
   /// No description provided for @medicineUnit.
   ///
   /// In en, this message translates to:
@@ -15818,7 +16034,7 @@ abstract class AppWords {
   /// No description provided for @speciality.
   ///
   /// In en, this message translates to:
-  /// **'{id, select, general_medicine{General medicine} dentistry{Dentistry} dermatology{Dermatology} pediatrics{Pediatrics} cardiology{Cardiology} orthopedics{Orthopedics} ent{ENT} ophthalmology{Ophthalmology} psychiatry{Psychiatry} gastroenterology{Gastroenterology} pulmonology{Pulmonology} neurology{Neurology} endocrinology{Endocrinology} nutrition{Nutrition} physiotherapy{Physiotherapy} general_surgery{General surgery} nephrology{Nephrology} allergy{Allergy} rheumatology{Rheumatology} hepatology{Hepatology} oncology{Oncology} hematology{Hematology} immunology{Immunology} radiology{Radiology} pathology{Pathology} anaesthesiology{Anaesthesiology} vascular{Vascular} neurosurgery{Neurosurgery} speech_therapy{Speech therapy} geriatrics{Geriatrics} emergency{Emergency} pharmacy{Pharmacy} other{{id}}}'**
+  /// **'{id, select, general_medicine{General medicine} dentistry{Dentistry} dermatology{Dermatology} pediatrics{Paediatrics} cardiology{Cardiology} orthopedics{Orthopaedics} ent{ENT} ophthalmology{Ophthalmology} psychiatry{Psychiatry} gastroenterology{Gastroenterology} pulmonology{Pulmonology} neurology{Neurology} endocrinology{Endocrinology} nutrition{Nutrition} physiotherapy{Physiotherapy} general_surgery{General surgery} nephrology{Nephrology} allergy{Allergy} rheumatology{Rheumatology} hepatology{Hepatology} oncology{Oncology} hematology{Hematology} immunology{Immunology} radiology{Radiology} pathology{Pathology} anaesthesiology{Anaesthesiology} vascular{Vascular} neurosurgery{Neurosurgery} speech_therapy{Speech therapy} geriatrics{Geriatrics} emergency{Emergency} pharmacy{Pharmacy} other{{id}}}'**
   String speciality(String id);
 
   /// No description provided for @specialityPlain.
@@ -16034,7 +16250,7 @@ abstract class AppWords {
   /// No description provided for @specialityDoctor.
   ///
   /// In en, this message translates to:
-  /// **'{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Pediatrician} cardiology{Cardiologist} orthopedics{Orthopedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}'**
+  /// **'{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Paediatrician} cardiology{Cardiologist} orthopedics{Orthopaedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}'**
   String specialityDoctor(String id);
 
   /// No description provided for @doctorNotVerified.
@@ -17258,7 +17474,7 @@ abstract class AppWords {
   /// No description provided for @newsCarerJoined.
   ///
   /// In en, this message translates to:
-  /// **'{who} looks after you now'**
+  /// **'{who} accepted. Is it them?'**
   String newsCarerJoined(String who);
 
   /// No description provided for @newsCarerLeft.
@@ -17284,6 +17500,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Call now'**
   String get careCallNow;
+
+  /// No description provided for @doctorKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String doctorKm(Object km);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

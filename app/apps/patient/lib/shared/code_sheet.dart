@@ -7,13 +7,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app/words.dart';
 import 'every_second.dart';
 
-/// A code of six digits that was sent to a phone, as the server tells of it: a `PhoneCode` or an `AbhaCheck`.
+/// A code of six digits, as the server tells of it: an `EmailCode` from us, or an `AbhaCheck` that ABHA sends to a phone.
 @immutable
 class SentCode {
-  const SentCode({required this.to, required this.expiresAt, required this.resendAt, required this.triesLeft});
+  const SentCode({
+    required this.to,
+    required this.expiresAt,
+    required this.resendAt,
+    required this.triesLeft,
+    this.obj = Obj.mobile,
+  });
 
-  /// Where to, as the person reads it: "+91 98765 43210".
+  /// Where to, as the person reads it.
   final String to;
+
+  /// Where to look for it: the phone or the mailbox.
+  final Obj obj;
   final DateTime expiresAt, resendAt;
   final int triesLeft;
 }
@@ -213,7 +222,7 @@ class _Fields extends StatelessWidget {
         EmdMiniDial(
           // on a low phone the words under the code matter more
           size: low ? 88 : 132,
-          obj: Obj.mobile,
+          obj: sent.obj,
           label: w.codeMinutes((left / 60).ceil()),
         ),
         const Gap(),

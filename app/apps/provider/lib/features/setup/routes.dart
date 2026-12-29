@@ -7,6 +7,7 @@ import 'su_helper_screen.dart';
 import 'su_home_screen.dart';
 import 'su_hours_screen.dart';
 import 'su_import_screen.dart';
+import 'su_patient_screen.dart';
 import 'su_poster_screen.dart';
 import 'su_you_screen.dart';
 
@@ -19,5 +20,6 @@ List<EmdScreen> setupScreens() => [
   EmdScreen('suFee', '/set-up/fee', (_) => const SuFeeScreen(), open: true),
   EmdScreen('suPoster', '/set-up/poster', (_) => const SuPosterScreen(), open: true),
   EmdScreen('suHelper', '/set-up/helper', (_) => const SuHelperScreen(), open: true),
+  EmdScreen('suPatient', '/set-up/patient', (_) => const SuPatientScreen(), open: true),
   EmdScreen('suImport', '/set-up/patients', (_) => const SuImportScreen(), open: true),
 ];

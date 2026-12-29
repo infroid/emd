@@ -2,7 +2,7 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar546 {
+abstract final class _Scalar553 {
   static mapped1.Day read(Object? value) {
     if (!_matches24(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -37,7 +37,7 @@ class ClinicReading {
     value: json["value"] as num,
     secondValue: json.containsKey("secondValue") ? json["secondValue"] as num : null,
     unit: json["unit"] as String,
-    measuredOn: _Scalar546.read(json["measuredOn"]),
+    measuredOn: _Scalar553.read(json["measuredOn"]),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -67,7 +67,7 @@ class ClinicReading {
     "value": this.value,
     if (this.secondValue != null) "secondValue": this.secondValue,
     "unit": this.unit,
-    "measuredOn": _Scalar546.write(this.measuredOn),
+    "measuredOn": _Scalar553.write(this.measuredOn),
   };
 }
 

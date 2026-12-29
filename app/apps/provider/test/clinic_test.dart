@@ -1,8 +1,8 @@
 import 'package:emd_provider/app/app.dart';
-import 'package:emd_provider/features/desk/desk_controller.dart';
-import 'package:emd_provider/features/desk/people.dart';
 import 'package:emd_provider/features/setup/setup_controller.dart';
 import 'package:emd_provider/l10n/gen/app_words_en.dart';
+import 'package:emd_provider/shared/people.dart';
+import 'package:emd_provider/shared/queue.dart';
 import 'package:emd_provider/shared/role.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:flutter/widgets.dart';
@@ -44,7 +44,7 @@ void main() {
     final before = phone.memory.read(deskProvider).requireValue;
     await tester.enterText(find.byType(EditableText).first, '90000 04417');
     await phone.wait();
-    final who = onPhoneNumber('90000 04417').firstWhere((p) => p.age >= 18);
+    final who = phone.memory.read(peopleProvider).requireValue.onNumber('90000 04417').firstWhere((p) => p.age >= 18);
     await phone.press(RegExp('^${who.name}'));
     await phone.press(w.deskWhy('fever'));
     final free = before.doctors.firstWhere((d) => !d.childrenOnly),
@@ -64,8 +64,9 @@ void main() {
   testWidgets('a fee is taken once', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(role: StaffRole.desk, first: '/desk/tokens/A13/fee'));
     Token token() => phone.memory.read(deskProvider).requireValue.tokens.firstWhere((t) => t.id == 'A13');
-    expect(token().paid, Paid.due);
-    await phone.press(w.deskUpiSample);
-    expect(token().paid, Paid.upi);
+    expect(token().owes, isTrue);
+    await phone.press(w.payPretend);
+    expect(token().open, 0);
+    expect(phone.page, 'fdReceipt');
   });
 }

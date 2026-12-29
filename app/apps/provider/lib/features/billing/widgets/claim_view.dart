@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/claims.dart';
 import '../../../shared/rupees.dart';
-import '../claims_controller.dart';
 
 /// What happens next with a claim, in one short line.
 String claimNews(BuildContext context, Claim c) {
@@ -58,7 +58,7 @@ class ClaimView extends ConsumerWidget {
         if (c.question != null)
           EmdNote(c.question!, title: w.billingTheyAsk, tone: c.asked ? Tone.muted : Tone.bad)
         else if (c.cut > 0)
-          EmdNote(w.billingCutWhat, title: w.billingCut(context.say.rupees(c.cut)), tone: Tone.warn)
+          EmdNote(null, title: w.billingCut(context.say.rupees(c.cut)), tone: Tone.warn)
         else if (c.stage == ClaimStage.papers)
           EmdSlab(
             children: [

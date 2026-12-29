@@ -59,5 +59,20 @@
   "storeLess": "Less {name}",
   "storeMore": "More {name}",
   "storeDaysHead": "Days",
-  "storeSeeAll": "See all {n}"
+  "storeSeeAll": "See all {n}",
+  "storeNew": "Add an item",
+  "storeName": "Name of the item",
+  "storeTwice": "It is in the store already",
+  "storeUnit": "Counted in",
+  "storeUnitHint": "Pieces, boxes, rolls",
+  "storeUsed": "Used in a day",
+  "storePriceOne": "Price of one, in rupees",
+  "storeNewSupplier": "New supplier",
+  "storeAdded": "{name} is in the list",
+  "storeCountIt": "Count it",
+  "storeHowMany": "How many came",
+  "storeBatch": "Batch number",
+  "storeEnds": "End date",
+  "storeEndsSoon": "Ends in under 90 days. You can send it back.",
+  "storeNeverEnds": "It has no end date"
 }

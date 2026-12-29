@@ -1,1 +1,7 @@
-{ "id": "invoice-1", "name": "Invoice EMD-471208.pdf", "mime": "application/pdf", "bytes": 84120, "url": "https://files.example.com/invoice-1.pdf" }
+{
+  "id": "invoice-1",
+  "name": "Invoice EMD-471208.pdf",
+  "mime": "application/pdf",
+  "bytes": 84120,
+  "url": "https://files.example.com/invoice-1.pdf"
+}

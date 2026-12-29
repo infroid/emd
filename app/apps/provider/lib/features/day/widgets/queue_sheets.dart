@@ -1,13 +1,15 @@
+import 'dart:async';
+
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/patient_words.dart';
+import '../../../shared/person_fields.dart';
 
 extension QueueWords on BuildContext {
   /// What the desk has to know of somebody in the queue: why they came, and in amber an open fee and that they are not here yet.
@@ -101,6 +103,23 @@ class _PersonSheetState extends ConsumerState<_PersonSheet> with Busy {
               tone: fee.due ? Tone.warn : Tone.plain,
             ),
         ]),
+        if (visit.phone case final phone?) ...[
+          const Gap(),
+          EmdSlab(
+            children: [
+              EmdRow(
+                sayPhone(phone),
+                obj: Obj.phone,
+                sub: visit.guardian == null ? null : w.dayWith(visit.guardian!),
+                end: EmdKey(
+                  EmdIcons.telephone,
+                  label: w.dayCall(context.patientName(visit.name)),
+                  onPressed: () => unawaited(ref.read(phoneToolsProvider).call(phone)),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -117,34 +136,32 @@ class _WalkInSheet extends ConsumerStatefulWidget {
 }
 
 class _WalkInSheetState extends ConsumerState<_WalkInSheet> with Busy {
-  final _name = TextEditingController(), _reason = TextEditingController();
+  final _person = NewPerson();
+  String _reason = '';
 
   /// The same on every try, so that an answer that got lost does not put somebody in the queue twice.
   var _key = newKey();
-  bool _missing = false;
-
-  @override
-  void dispose() {
-    _name.dispose();
-    _reason.dispose();
-    super.dispose();
-  }
+  bool _tried = false;
 
   Future<void> _add() async {
-    final name = _name.text.trim(), reason = _reason.text.trim();
-    if (name.isEmpty) return setState(() => _missing = true);
+    if (_person.gaps.isNotEmpty) return setState(() => _tried = true);
     late QueuedVisit added;
-    final who = AddWalkInRequest(name: name, reason: reason.isEmpty ? null : reason);
+    final p = _person, name = p.name.trim(), reason = _reason.trim();
+    final who = AddWalkInRequest(
+      name: name,
+      phone: p.fullPhone,
+      age: p.years,
+      sex: PatientSex.fromJson(p.sex),
+      guardian: p.isChild ? p.guardian.trim() : null,
+      reason: reason.isEmpty ? null : reason,
+    );
     final done = await attempt(() async => added = await ref.read(clinicRepository).addWalkIn(who, key: _key));
     if (!done || !mounted) return;
     context.toast(context.words.dayInQueue(name, context.say.time(added.startsAt)));
     context.closeSheet<void>();
   }
 
-  void _typed() => setState(() {
-    _key = newKey();
-    _missing = false;
-  });
+  void _typed() => setState(() => _key = newKey());
 
   @override
   Widget build(BuildContext context) {
@@ -154,15 +171,15 @@ class _WalkInSheetState extends ConsumerState<_WalkInSheet> with Busy {
       foot: [EmdButton(w.dayAddToQueue, onPressed: busy ? null : _add)],
       children: [
         if (free != null) ...[EmdBig(context.say.time(free), over: w.dayNextFree), const Gap()],
-        EmdField(
-          w.dayName,
-          controller: _name,
-          capitals: TextCapitalization.words,
-          error: _missing ? w.dayNameNeeded : null,
-          onChanged: (_) => _typed(),
-        ),
+        PersonFields(_person, gaps: _tried ? _person.gaps : const {}, onChanged: _typed),
         const Gap(),
-        EmdField(w.dayReason, controller: _reason, hint: w.dayReasonHint, onChanged: (_) => _typed()),
+        EmdField(
+          w.dayReason,
+          onChanged: (t) {
+            _reason = t;
+            _typed();
+          },
+        ),
       ],
     );
   }

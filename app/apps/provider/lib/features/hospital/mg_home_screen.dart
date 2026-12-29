@@ -77,6 +77,8 @@ class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy {
         if (!noNames) Act(w.hospitalLeaving, EmdIcons.house, () => context.open('mgLeaving')),
         Act(w.hospitalTheatre, EmdIcons.clock, () => context.open('mgTheatre')),
         Act(w.hospitalWaste, EmdIcons.trash, () => context.open('mgWaste')),
+        Act(w.hospitalQuality, EmdIcons.clipboardCheck, () => context.open('mgQuality')),
+        Act(w.hospitalLicences, EmdIcons.fileMedical, () => context.open('mgLicences')),
       ],
       panes: (context, h) {
         if (h.wards.isEmpty) {

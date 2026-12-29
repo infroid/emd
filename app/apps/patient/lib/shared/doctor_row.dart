@@ -10,12 +10,20 @@ import '../app/words.dart';
 /// `DoctorRow(d.name, sub: context.words.specialityDoctor(d.speciality))` says who it is. With [picked] it is a choice.
 class DoctorRow extends StatelessWidget {
   const DoctorRow(this.name, {super.key, this.fact, this.sub, this.subTone = Tone.muted, this.picked, this.onPressed})
-    : large = false;
+    : large = false,
+      value = null;
 
   /// With the face in full size, for a list in which people compare doctors.
-  const DoctorRow.large(this.name, {super.key, this.fact, this.sub, this.subTone = Tone.muted, this.onPressed})
-    : large = true,
-      picked = null;
+  const DoctorRow.large(
+    this.name, {
+    super.key,
+    this.fact,
+    this.sub,
+    this.subTone = Tone.muted,
+    this.value,
+    this.onPressed,
+  }) : large = true,
+       picked = null;
 
   final String name;
 
@@ -23,6 +31,9 @@ class DoctorRow extends StatelessWidget {
   final String? fact;
   final String? sub;
   final Tone subTone;
+
+  /// What a visit costs.
+  final String? value;
   final bool? picked;
   final VoidCallback? onPressed;
   final bool large;
@@ -36,6 +47,7 @@ class DoctorRow extends StatelessWidget {
     fact: fact,
     sub: sub,
     subTone: subTone,
+    value: value,
     picked: picked,
     onPressed: onPressed,
   );
@@ -50,6 +62,10 @@ extension DoctorFacts on Doctor {
 }
 
 extension DoctorWords on BuildContext {
+  /// "3.4 km". Null while the person has no home address.
+  String? kmOf(Doctor d) =>
+      d.distanceMetres == null ? null : words.doctorKm(say.number(d.distanceMetres! / 1000, decimals: 1));
+
   /// "3.4 km away". Null while the person has no home address.
   String? awayOf(Doctor d) =>
       d.distanceMetres == null ? null : words.doctorAway(say.number(d.distanceMetres! / 1000, decimals: 1));

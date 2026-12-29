@@ -2075,7 +2075,7 @@
      "clinic"
     ],
     "summary": "Put somebody who walked in at the end of the queue",
-    "description": "The visit gets the time `nextFreeAt` of the day, or the next one if that has gone. The person is here and the fee is open.\nCodes: `clinic_not_found`, `invalid_fields` with `fields` holding `required` (name).\n",
+    "description": "The visit gets the time `nextFreeAt` of the day, or the next one if that has gone. The person is here and the fee is open.\nCodes: `clinic_not_found`, `invalid_fields` with `fields` holding `required` (name) or `invalid` (phone, age).\n",
     "parameters": [
      {
       "name": "clinicId",
@@ -3382,6 +3382,77 @@
     }
    }
   },
+  "/me/visit-codes/{code}": {
+   "get": {
+    "operationId": "lookUpVisitCode",
+    "tags": [
+     "clinic"
+    ],
+    "summary": "What a code from a clinic would bring into the records of the person",
+    "description": "For somebody with the app. The code opens only for the person on the prescription: the server holds the name and the year of birth against the account and tells nothing about the visit when they differ. Whether that is enough proof is for a lawyer to confirm. Codes: `code_ended` (used, too old, too many tries or mistyped), `not_yours`.",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The visit behind the code. Nothing is kept yet",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VisitCodeFound"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "takeVisitCode",
+    "tags": [
+     "clinic"
+    ],
+    "summary": "Put the visit behind the code into the person's own records",
+    "description": "The prescription, the note and the next visit are there from then on, and the clinic sees that the person has them. The code ends.\nCodes: `code_ended`, `not_yours`.\n",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/IdempotencyKey"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Where it is now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VisitCodeTaken"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/visit-codes/{code}": {
    "post": {
     "operationId": "openVisitCode",
@@ -3557,10 +3628,11 @@
       }
      },
      {
-      "name": "minRating",
+      "name": "city",
       "in": "query",
+      "description": "One of the `cities` of an answer, or `all`. Left out: the city of the home address, or every city without one and for the saved ones",
       "schema": {
-       "type": "number"
+       "type": "string"
       }
      },
      {
@@ -3967,6 +4039,41 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/Visit"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/visits/{visitId}/queue": {
+   "get": {
+    "operationId": "getVisitQueue",
+    "tags": [
+     "doctors"
+    ],
+    "summary": "Where the person stands in the queue of the clinic",
+    "description": "Asked every half minute while the page is open. It names nobody else, only numbers. Codes: `no_queue` (not a visit in person, or it was cancelled), `not_found`.",
+    "parameters": [
+     {
+      "name": "visitId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The queue as the desk sees it now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VisitQueue"
         }
        }
       }
@@ -4861,7 +4968,7 @@
      "family"
     ],
     "summary": "Let somebody look after this person",
-    "description": "This is the consent of the person. Nothing is shown before the other one has accepted. The person sends the link themselves. It only\nworks for an account with this phone number, so whoever else gets it sees nothing.\nCodes: `no_items`, `own_number`, `already_carer`, `invalid_fields` with `fields` holding `phone`.\n",
+    "description": "This is the consent of the person. The person sends the link themselves. It only works for an account with this phone number. That\nstops a mistake, not somebody who types this number into their own account: signing in proves no number. So nothing is shown before\nthe other one has accepted and the person has said that it is them (`confirmCarer`).\nCodes: `no_items`, `own_number`, `already_carer`, `invalid_fields` with `fields` holding `phone`.\n",
     "parameters": [
      {
       "$ref": "#/components/parameters/IdempotencyKey"
@@ -4975,6 +5082,41 @@
     }
    }
   },
+  "/carers/{carerId}/confirm": {
+   "post": {
+    "operationId": "confirmCarer",
+    "tags": [
+     "family"
+    ],
+    "summary": "Yes, whoever accepted is the one who was asked",
+    "description": "From now on they see what was chosen. A \"no\" is `stopCarer`. Who is neither confirmed nor stopped by `linkUntil` is stopped by itself.\nCodes: `not_found`, `not_accepted`.\n",
+    "parameters": [
+     {
+      "name": "carerId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The carer as it is now",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Carer"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/care-day": {
    "put": {
     "operationId": "sendCareDay",
@@ -5052,7 +5194,7 @@
      "family"
     ],
     "summary": "Look after this person",
-    "description": "Codes: `invite_over`, `invite_other_number`.",
+    "description": "The one who asked sees the name and the email address of the account that accepted, and has to say that it is them. Until then the\nanswer is `waiting`, with nothing about their day and without their phone number. Codes: `invite_over`, `invite_other_number`.\n",
     "parameters": [
      {
       "name": "code",
@@ -5149,7 +5291,7 @@
      "family"
     ],
     "summary": "The day of one person",
-    "description": "The other one sees when it was last opened. Codes: `care_ended`, `not_found`.",
+    "description": "The other one sees when it was last opened. Codes: `care_ended`, `not_confirmed`, `not_found`.",
     "parameters": [
      {
       "name": "personId",
@@ -5213,32 +5355,78 @@
     }
    }
   },
-  "/email-links": {
+  "/email-codes": {
    "post": {
-    "operationId": "sendEmailLink",
+    "operationId": "sendEmailCode",
     "tags": [
      "me"
     ],
     "security": [],
-    "summary": "Send a link to sign in or sign up with",
-    "description": "Works without a session. Also sends the next link; a new one ends the last one. The answer is the same whether there is an account or not, so nobody can find out who has one. The token in the link goes to `signIn`. Codes: `invalid_email`, `resend_too_early` (before `resendAt`).\n",
+    "summary": "Send a 6-digit code to sign in or sign up with",
+    "description": "Works without a session. Also sends the next code; a new one ends the last one and gives all tries back. The answer is the same whether there is an account or not, so nobody can find out who has one. No code ever goes out by SMS. Codes: `invalid_email`, `resend_too_early` (before `resendAt`), `too_many_codes` (this address got too many today).\n",
     "requestBody": {
      "required": true,
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/EmailLinkRequest"
+        "$ref": "#/components/schemas/EmailCodeRequest"
        }
       }
      }
     },
     "responses": {
      "200": {
-      "description": "The link is on its way. Nobody is signed in yet",
+      "description": "The code is on its way. Nobody is signed in yet",
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/EmailLink"
+         "$ref": "#/components/schemas/EmailCode"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/email-codes/{codeId}/verify": {
+   "post": {
+    "operationId": "verifyEmailCode",
+    "tags": [
+     "me"
+    ],
+    "security": [],
+    "summary": "Check the code",
+    "description": "Works without a session. The `id` of the right one then goes to `signIn` as the proof. Codes: `code_wrong` (one try less: the app takes one off `triesLeft`), `code_locked` (no tries left), `code_ended` (it ran out, was used, or a newer one was sent).\n",
+    "parameters": [
+     {
+      "name": "codeId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VerifyEmailCodeRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The code was right",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EmailCode"
         }
        }
       }
@@ -5256,8 +5444,8 @@
      "me"
     ],
     "security": [],
-    "summary": "Show who you are, with ABHA, Google, Apple or an email link",
-    "description": "Works without a session. Someone with an account is signed in. Anyone else gets a sign-up to finish. With ABHA the check of the area `abha` comes first, also without a session: `startAbhaCheck` and `verifyAbhaCode`, and `createAbha` for a new one. In the 14 days after `deleteAccount` it answers with a sign-up too, name and number filled in: the consent was taken back, so the person agrees again, and finishing it brings the account back. Codes: `proof_refused` (the proof is wrong, too old or was used already), `link_ended` (the email link ran out, was used, or a newer one was sent).\n",
+    "summary": "Show who you are, with ABHA, Google, Apple or a code by email",
+    "description": "Works without a session. Someone with an account is signed in. Anyone else gets a sign-up to finish. With ABHA the check of the area `abha` comes first, also without a session: `startAbhaCheck` and `verifyAbhaCode`, and `createAbha` for a new one. In the 14 days after `deleteAccount` it answers with a sign-up too, name and number filled in: the consent was taken back, so the person agrees again, and finishing it brings the account back. Codes: `proof_refused` (the proof is wrong, too old or was used already).\n",
     "requestBody": {
      "required": true,
      "content": {
@@ -5293,7 +5481,7 @@
     ],
     "security": [],
     "summary": "Save the name, the number and the consents of a new person",
-    "description": "Works without a session. Comes before any code is sent, so the number is only used after the person agreed. Another number is saved the same way, and ends the code sent to the last one. Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone), `consent_missing` (adult or health_data is not ticked), `sign_up_ended` (sign in again to start over).\n",
+    "description": "Works without a session, and can be called again until the sign-up is finished. The number is only a way to reach the person. Nothing proves it here, so it opens no record and joins no booking. Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone), `consent_missing` (adult or health_data is not ticked), `sign_up_ended` (sign in again to start over).\n",
     "parameters": [
      {
       "name": "signUpId",
@@ -5316,47 +5504,11 @@
     },
     "responses": {
      "200": {
-      "description": "The sign-up. When `phoneChecked` is false, `sendPhoneCode` comes next, otherwise `finishSignUp`",
+      "description": "The sign-up. `finishSignUp` comes next",
       "content": {
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/SignUp"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   }
-  },
-  "/sign-ups/{signUpId}/phone-codes": {
-   "post": {
-    "operationId": "sendPhoneCode",
-    "tags": [
-     "me"
-    ],
-    "security": [],
-    "summary": "Send a 6-digit code to the number of the sign-up",
-    "description": "Works without a session. Also sends the next code; a new one ends the last one and gives all tries back. Codes: `consent_missing` (`agreeToSignUp` has to come first), `resend_too_early` (before `resendAt`), `too_many_codes` (this number got too many today), `sign_up_ended`.\n",
-    "parameters": [
-     {
-      "name": "signUpId",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "The code is on its way",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/PhoneCode"
         }
        }
       }
@@ -5374,8 +5526,8 @@
      "me"
     ],
     "security": [],
-    "summary": "Check the code, open the account and sign in",
-    "description": "Works without a session. Nothing is opened without the right code, or a number that was checked before. Codes: `code_wrong` (one try less: the app takes one off `triesLeft`), `code_locked` (no tries left), `code_expired`, `code_missing` (the number still needs one), `consent_missing`, `sign_up_ended`.\n",
+    "summary": "Open the account and sign in",
+    "description": "Works without a session. Codes: `consent_missing` (`agreeToSignUp` has to come first), `sign_up_ended`.\n",
     "parameters": [
      {
       "name": "signUpId",
@@ -5386,16 +5538,6 @@
       }
      }
     ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/FinishSignUpRequest"
-       }
-      }
-     }
-    },
     "responses": {
      "200": {
       "description": "The account is open and this device is signed in",
@@ -5633,7 +5775,7 @@
      "me"
     ],
     "summary": "Add an emergency contact",
-    "description": "Asks them by text message to confirm, so it takes a key. Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone).\n",
+    "description": "Asks them with a link to confirm, so it takes a key. Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone).\n",
     "parameters": [
      {
       "$ref": "#/components/parameters/IdempotencyKey"
@@ -6848,6 +6990,44 @@
     "responses": {
      "200": {
       "description": "The order with its new payment",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/orders/{orderId}/cancel": {
+   "post": {
+    "operationId": "cancelOrder",
+    "tags": [
+     "pharmacy"
+    ],
+    "summary": "Cancel an order that has not left the pharmacy",
+    "description": "Free, without a reason. What was paid goes back the way it came. Once it is on its way or ready at the counter the person refuses it there instead. Medicines that were handed over do not come back, a lawyer has to confirm the rule. Codes: `order_not_found`, `too_late`.",
+    "parameters": [
+     {
+      "name": "orderId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "$ref": "#/components/parameters/IdempotencyKey"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The order, cancelled",
       "content": {
        "application/json": {
         "schema": {
@@ -8539,7 +8719,7 @@
      "usedPaise",
      "renewsOn",
      "cashlessHospitals",
-     "medicineTiers"
+     "paysForMedicines"
     ],
     "properties": {
      "id": {
@@ -8579,17 +8759,24 @@
        "$ref": "#/components/schemas/CashlessHospital"
       }
      },
-     "medicineTiers": {
-      "type": "array",
-      "description": "The price groups of medicines the policy pays for, 1 is the cheapest",
-      "items": {
-       "type": "integer"
-      }
+     "paysForMedicines": {
+      "type": "boolean",
+      "description": "It pays for medicines that are bought without a hospital stay. Most policies in India do not"
+     },
+     "scheme": {
+      "$ref": "#/components/schemas/InsuranceScheme"
      },
      "card": {
       "$ref": "#/components/schemas/FileRef"
      }
     }
+   },
+   "InsuranceScheme": {
+    "type": "string",
+    "description": "`pm_jay`: Ayushman Bharat, the cover of the state. Left out: a policy that was bought",
+    "enum": [
+     "pm_jay"
+    ]
    },
    "CashlessHospital": {
     "type": "object",
@@ -9990,6 +10177,14 @@
      "sex": {
       "$ref": "#/components/schemas/PatientSex"
      },
+     "phone": {
+      "type": "string",
+      "description": "With the country code and no spaces. Left out: nobody wrote it down"
+     },
+     "guardian": {
+      "type": "string",
+      "description": "Who is with a child"
+     },
      "reason": {
       "type": "string",
       "description": "In the words of the patient or the desk. Left out: not said"
@@ -10040,12 +10235,29 @@
    },
    "AddWalkInRequest": {
     "type": "object",
+    "description": "The app asks for all of it but the reason. Only the name is needed here, for somebody who cannot tell more",
     "required": [
      "name"
     ],
     "properties": {
      "name": {
       "type": "string"
+     },
+     "phone": {
+      "type": "string",
+      "description": "With the country code and no spaces"
+     },
+     "age": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "sex": {
+      "$ref": "#/components/schemas/PatientSex"
+     },
+     "guardian": {
+      "type": "string",
+      "description": "Who is with a child"
      },
      "reason": {
       "type": "string"
@@ -10247,6 +10459,10 @@
      "asked": {
       "$ref": "#/components/schemas/RecordingConsentAsked"
      },
+     "agreedBy": {
+      "type": "string",
+      "description": "The parent or guardian who answered for somebody under 18. Left out: the patient"
+     },
      "answeredAt": {
       "type": "string",
       "format": "date-time"
@@ -10274,6 +10490,10 @@
     "properties": {
      "agreed": {
       "type": "boolean"
+     },
+     "agreedBy": {
+      "type": "string",
+      "description": "Needed for a yes for somebody under 18, otherwise `invalid_fields` with `agreedBy: required`. How a parent has to be checked is\nfor a lawyer to confirm.\n"
      }
     }
    },
@@ -10341,6 +10561,8 @@
      "diagnoses",
      "tests",
      "remindPatient",
+     "uncheckedAllergies",
+     "uncheckedSeen",
      "problems"
     ],
     "properties": {
@@ -10385,6 +10607,17 @@
      "remindPatient": {
       "type": "boolean",
       "description": "Remind the patient of the next visit, if they allow messages"
+     },
+     "uncheckedAllergies": {
+      "type": "array",
+      "description": "Allergies of the patient that no family on the list of the server covers, so no medicine was checked against them. The app names\nthem and never says that there is no clash. Empty without a medicine\n",
+      "items": {
+       "type": "string"
+      }
+     },
+     "uncheckedSeen": {
+      "type": "boolean",
+      "description": "The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now"
      },
      "problems": {
       "type": "array",
@@ -10437,6 +10670,10 @@
      },
      "remindPatient": {
       "type": "boolean"
+     },
+     "uncheckedSeen": {
+      "type": "boolean",
+      "description": "Only counts for the medicines that the last answer had. Left out: no"
      }
     }
    },
@@ -10467,6 +10704,14 @@
      },
      "change": {
       "$ref": "#/components/schemas/DoseChange"
+     },
+     "allergyReason": {
+      "type": "string",
+      "description": "Why the doctor gives it in spite of the allergy. It is kept with the prescription"
+     },
+     "bothOnPurpose": {
+      "type": "boolean",
+      "description": "The doctor wants this medicine on two lines. Left out: no"
      }
     }
    },
@@ -10487,6 +10732,14 @@
      "changeConfirmed": {
       "type": "boolean",
       "description": "The doctor has seen `change` and says that it is right. It only counts for a line that is sent exactly as the last answer had it.\nAny other line with a change comes back unconfirmed.\n"
+     },
+     "allergyReason": {
+      "type": "string",
+      "description": "Only counts for a line that has its medicine already. Another medicine needs a reason of its own"
+     },
+     "bothOnPurpose": {
+      "type": "boolean",
+      "description": "Only counts while both lines are as the last answer had them"
      }
     }
    },
@@ -10669,22 +10922,31 @@
      },
      "draftMedicineId": {
       "type": "string",
-      "description": "The line, for `line_incomplete`, `change_not_confirmed` and `allergy_hit`"
+      "description": "The line, for `line_incomplete`, `change_not_confirmed`, `allergy_hit` and `medicine_twice`"
      },
      "allergy": {
       "type": "string",
-      "description": "The allergy that was hit, for `allergy_hit`"
+      "description": "The allergy that was hit, for `allergy_hit`, or that was not checked, for `allergy_not_checked`"
+     },
+     "otherMedicineId": {
+      "type": "string",
+      "description": "The line above it with the same medicine, for `medicine_twice`"
+     },
+     "perDay": {
+      "$ref": "#/components/schemas/DailyDose"
      }
     }
    },
    "DraftProblemCode": {
     "type": "string",
-    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the name fits an allergy, or a group such as penicillin. Only names are compared. Brand names, and medicines that\ndo not go together, are not checked, and the app says so.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nA clinician has to check these rules and the groups.\n",
+    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.\n`medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.\n`perDay` is what they come to together, when the server is sure of it.\n`allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nMedicines that do not go together are not checked, and the app says so.\nA clinician has to check these rules, the families and the brands.\n",
     "enum": [
      "nothing_written",
      "line_incomplete",
      "change_not_confirmed",
      "allergy_hit",
+     "medicine_twice",
+     "allergy_not_checked",
      "allergies_not_asked"
     ]
    },
@@ -11567,6 +11829,67 @@
      }
     }
    },
+   "VisitCodeFound": {
+    "type": "object",
+    "required": [
+     "clinicName",
+     "doctor",
+     "visitedOn",
+     "patientName",
+     "medicines",
+     "tests"
+    ],
+    "properties": {
+     "clinicName": {
+      "type": "string"
+     },
+     "doctor": {
+      "$ref": "#/components/schemas/DoctorRef"
+     },
+     "visitedOn": {
+      "type": "string",
+      "format": "date"
+     },
+     "patientName": {
+      "type": "string",
+      "description": "As it stands on the prescription"
+     },
+     "medicines": {
+      "type": "array",
+      "description": "Name and strength of each",
+      "items": {
+       "type": "string"
+      }
+     },
+     "tests": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "nextVisitOn": {
+      "type": "string",
+      "format": "date",
+      "description": "Left out: none is planned"
+     }
+    }
+   },
+   "VisitCodeTaken": {
+    "type": "object",
+    "required": [
+     "recordId",
+     "visitId"
+    ],
+    "properties": {
+     "recordId": {
+      "type": "string",
+      "description": "The record with the note of the doctor"
+     },
+     "visitId": {
+      "type": "string"
+     }
+    }
+   },
    "OpenVisitCodeRequest": {
     "type": "object",
     "required": [
@@ -11737,8 +12060,7 @@
      },
      "title": {
       "type": "string",
-      "description": "For the log",
-      "never shown to the person": null
+      "description": "For the log, never shown to the person"
      },
      "fields": {
       "type": "object",
@@ -11843,8 +12165,7 @@
      },
      "speciality": {
       "type": "string",
-      "description": "Id of a speciality",
-      "for example cardiology": null
+      "description": "Id of a speciality, for example cardiology"
      },
      "hospital": {
       "type": "string"
@@ -11944,7 +12265,6 @@
      "soonest_free",
      "nearest",
      "lowest_fee",
-     "top_rated",
      "most_experience"
     ]
    },
@@ -11961,7 +12281,8 @@
     "required": [
      "items",
      "total",
-     "freeTodayCount"
+     "freeTodayCount",
+     "cities"
     ],
     "properties": {
      "items": {
@@ -11981,12 +12302,23 @@
      "freeTodayCount": {
       "type": "integer",
       "description": "How many of these can still be booked today"
+     },
+     "city": {
+      "type": "string",
+      "description": "The one that was looked in. Left out: every city"
+     },
+     "cities": {
+      "type": "array",
+      "description": "Where doctors on the platform work, the city of the home address first. Not narrowed by the filters",
+      "items": {
+       "type": "string"
+      }
      }
     }
    },
    "Doctor": {
     "type": "object",
-    "description": "The doctor fills most of this in, so texts are in their words. Ratings, counts and fees in the samples are made up",
+    "description": "The doctor fills most of this in, so texts are in their words. Fees in the samples are made up. There are no ratings and no reviews, because doctors may not be praised (a lawyer has to confirm it)",
     "required": [
      "id",
      "name",
@@ -11995,7 +12327,6 @@
      "gender",
      "languages",
      "yearsOfPractice",
-     "ratingCount",
      "degrees",
      "fees",
      "saved"
@@ -12016,6 +12347,9 @@
       "type": "string",
       "description": "Where a visit in person takes place"
      },
+     "place": {
+      "$ref": "#/components/schemas/ClinicPlace"
+     },
      "location": {
       "$ref": "#/components/schemas/GeoPoint"
      },
@@ -12034,13 +12368,6 @@
       }
      },
      "yearsOfPractice": {
-      "type": "integer"
-     },
-     "rating": {
-      "type": "number",
-      "description": "1 to 5, from people who had a visit. Left out before the first one"
-     },
-     "ratingCount": {
       "type": "integer"
      },
      "registration": {
@@ -12073,7 +12400,7 @@
      },
      "fees": {
       "type": "array",
-      "description": "The kinds of visit they offer. The first one is what a list shows when no kind is chosen",
+      "description": "The kinds of visit they offer now. Only in_person until doctors can take calls and chats. The first one is what a list shows when no kind is chosen",
       "items": {
        "$ref": "#/components/schemas/DoctorFee"
       }
@@ -12089,6 +12416,27 @@
      "saved": {
       "type": "boolean",
       "description": "The person has saved this doctor"
+     }
+    }
+   },
+   "ClinicPlace": {
+    "type": "object",
+    "description": "How to get to a clinic and how to reach it",
+    "required": [
+     "address",
+     "city"
+    ],
+    "properties": {
+     "address": {
+      "type": "string",
+      "description": "Street and area, with the floor"
+     },
+     "city": {
+      "type": "string"
+     },
+     "phone": {
+      "type": "string",
+      "description": "Of the front desk, with the country code and no spaces"
      }
     }
    },
@@ -12144,7 +12492,7 @@
      },
      "feePaise": {
       "type": "integer",
-      "description": "The doctor's fee, before the platform fee and insurance"
+      "description": "The doctor's fee, before insurance. The app adds nothing to it"
      },
      "minutes": {
       "type": "integer",
@@ -12274,8 +12622,26 @@
       "type": "string",
       "format": "date-time",
       "description": "One of the free times. Needed for every kind except chat"
+     },
+     "topic": {
+      "$ref": "#/components/schemas/VisitTopic"
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "In the person's own words, for the doctor. Never needed"
      }
     }
+   },
+   "VisitTopic": {
+    "type": "string",
+    "description": "What the person comes for, picked and not typed",
+    "enum": [
+     "follow_up",
+     "new_problem",
+     "report",
+     "medicine"
+    ]
    },
    "VisitOrder": {
     "type": "object",
@@ -12342,20 +12708,15 @@
    },
    "VisitPrice": {
     "type": "object",
-    "description": "The total is the fee plus the platform fee minus what the insurance pays",
+    "description": "The total is the fee minus what the insurance pays. The app is free, so there is no other fee",
     "required": [
      "doctorFeePaise",
-     "platformFeePaise",
      "insurancePaise",
      "totalPaise"
     ],
     "properties": {
      "doctorFeePaise": {
       "type": "integer"
-     },
-     "platformFeePaise": {
-      "type": "integer",
-      "description": "With GST"
      },
      "insurancePaise": {
       "type": "integer",
@@ -12501,9 +12862,19 @@
      "status": {
       "$ref": "#/components/schemas/VisitStatus"
      },
+     "topic": {
+      "$ref": "#/components/schemas/VisitTopic"
+     },
      "reason": {
       "type": "string",
-      "description": "What it is about, as the clinic wrote it. Left out: show the speciality"
+      "description": "What it is about, as the clinic or the person wrote it. Left out: show the topic or the speciality"
+     },
+     "token": {
+      "type": "string",
+      "description": "The number in the queue of the clinic, for example A6. Only for a visit in person"
+     },
+     "place": {
+      "$ref": "#/components/schemas/ClinicPlace"
      },
      "startsAt": {
       "type": "string",
@@ -12544,6 +12915,55 @@
       "$ref": "#/components/schemas/VisitPrescription"
      }
     }
+   },
+   "VisitQueue": {
+    "type": "object",
+    "required": [
+     "state",
+     "token",
+     "opensAt"
+    ],
+    "properties": {
+     "state": {
+      "$ref": "#/components/schemas/VisitQueueState"
+     },
+     "token": {
+      "type": "string",
+      "description": "The number of the person"
+     },
+     "opensAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the clinic starts that day"
+     },
+     "insideToken": {
+      "type": "string",
+      "description": "The number that is with the doctor. Left out when nobody is"
+     },
+     "ahead": {
+      "type": "integer",
+      "description": "How many come before the person. Only while waiting"
+     },
+     "aboutAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it is likely the turn of the person, with the delay counted in. An estimate"
+     },
+     "lateMinutes": {
+      "type": "integer",
+      "description": "How far the doctor is behind the plan. Left out when on time"
+     }
+    }
+   },
+   "VisitQueueState": {
+    "type": "string",
+    "description": "`inside` means that it is the turn of the person",
+    "enum": [
+     "not_open",
+     "waiting",
+     "inside",
+     "over"
+    ]
    },
    "VisitShare": {
     "type": "object",
@@ -13198,8 +13618,7 @@
      },
      "kinds": {
       "type": "array",
-      "description": "All that can ever be read this way. The same while it is off",
-      "so the person can see it before saying yes": null,
+      "description": "All that can ever be read this way. The same while it is off, so the person can see it before saying yes",
       "items": {
        "$ref": "#/components/schemas/EmergencyDataKind"
       }
@@ -13387,10 +13806,32 @@
    },
    "CarerState": {
     "type": "string",
+    "description": "`accepted`: somebody used the link, and the person has not said yet that it is them. They see nothing before `active`",
     "enum": [
      "invited",
+     "accepted",
      "active"
     ]
+   },
+   "CareAccepter": {
+    "type": "object",
+    "description": "The account that used the link. Its name was typed by its owner, its email address is proven",
+    "required": [
+     "name",
+     "at"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "email": {
+      "type": "string"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time"
+     }
+    }
    },
    "Carer": {
     "type": "object",
@@ -13435,13 +13876,18 @@
       "format": "date-time",
       "description": "When they last opened it"
      },
+     "acceptedBy": {
+      "$ref": "#/components/schemas/CareAccepter",
+      "description": "Only while accepted"
+     },
      "link": {
       "type": "string",
       "description": "Only while invited"
      },
      "linkUntil": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "description": "Only before `active`. After it the invitation is over"
      }
     }
    },
@@ -13628,13 +14074,21 @@
      }
     }
    },
+   "CaredPersonState": {
+    "type": "string",
+    "description": "`waiting`: the invitation was accepted, and the one who asked has not said yet that it was the right person",
+    "enum": [
+     "waiting",
+     "active"
+    ]
+   },
    "CaredPerson": {
     "type": "object",
     "description": "Somebody the person looks after. Their missed dose or their SOS reaches the phone as a push that opens this one. It is never in `listNotifications`: that list is about the person who is signed in.\n",
     "required": [
      "id",
      "name",
-     "phone",
+     "state",
      "items",
      "endsAt"
     ],
@@ -13645,8 +14099,12 @@
      "name": {
       "type": "string"
      },
+     "state": {
+      "$ref": "#/components/schemas/CaredPersonState"
+     },
      "phone": {
-      "type": "string"
+      "type": "string",
+      "description": "Left out while `waiting`, like everything about their day"
      },
      "items": {
       "type": "array",
@@ -13723,7 +14181,7 @@
      }
     }
    },
-   "EmailLinkRequest": {
+   "EmailCodeRequest": {
     "type": "object",
     "required": [
      "email"
@@ -13734,14 +14192,19 @@
      }
     }
    },
-   "EmailLink": {
+   "EmailCode": {
     "type": "object",
     "required": [
+     "id",
      "email",
      "expiresAt",
-     "resendAt"
+     "resendAt",
+     "triesLeft"
     ],
     "properties": {
+     "id": {
+      "type": "string"
+     },
      "email": {
       "type": "string"
      },
@@ -13754,6 +14217,22 @@
       "type": "string",
       "format": "date-time",
       "description": "From then on another one can be sent, 30 seconds later"
+     },
+     "triesLeft": {
+      "type": "integer",
+      "description": "3 for a new code"
+     }
+    }
+   },
+   "VerifyEmailCodeRequest": {
+    "type": "object",
+    "required": [
+     "code"
+    ],
+    "properties": {
+     "code": {
+      "type": "string",
+      "description": "6 digits"
      }
     }
    },
@@ -13763,7 +14242,7 @@
      "abha",
      "google",
      "apple",
-     "email_link"
+     "email_code"
     ]
    },
    "SignInRequest": {
@@ -13779,7 +14258,7 @@
      },
      "proof": {
       "type": "string",
-      "description": "abha: the id of the verified AbhaCheck. google, apple: their ID token. email_link: the token in the link"
+      "description": "abha: the id of the verified AbhaCheck. google, apple: their ID token. email_code: the id of the verified EmailCode"
      },
      "deviceName": {
       "type": "string",
@@ -13838,7 +14317,7 @@
      },
      "name": {
       "type": "string",
-      "description": "As Google, Apple or ABHA gave it, until the person changes it. An email link gives none"
+      "description": "As Google, Apple or ABHA gave it, until the person changes it. A code by email gives none"
      },
      "email": {
       "type": "string",
@@ -13850,7 +14329,7 @@
      },
      "phoneChecked": {
       "type": "boolean",
-      "description": "This very number was checked before, by ABHA or for an account that is coming back. Any other one needs a code"
+      "description": "ABHA checked this very number. Any other one is only what the person typed"
      }
     }
    },
@@ -13893,44 +14372,6 @@
      },
      "noticeLanguage": {
       "$ref": "#/components/schemas/AppLanguage"
-     }
-    }
-   },
-   "PhoneCode": {
-    "type": "object",
-    "required": [
-     "phone",
-     "expiresAt",
-     "resendAt",
-     "triesLeft"
-    ],
-    "properties": {
-     "phone": {
-      "type": "string",
-      "description": "The number it was sent to"
-     },
-     "expiresAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "10 minutes after it was sent"
-     },
-     "resendAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "From then on another one can be sent, 30 seconds later"
-     },
-     "triesLeft": {
-      "type": "integer",
-      "description": "3 for a new code"
-     }
-    }
-   },
-   "FinishSignUpRequest": {
-    "type": "object",
-    "properties": {
-     "code": {
-      "type": "string",
-      "description": "6 digits. Left out when `phoneChecked` is true"
      }
     }
    },
@@ -14545,7 +14986,7 @@
    },
    "NotificationKind": {
     "type": "string",
-    "description": "lab_result: about the record, who is the lab. visit_confirmed: about the visit, who is the doctor, startsAt. consent_requested: about the request, who asks, recordKinds. Nothing is shared yet. records_viewed: about the consent that allowed it, who looked, recordKinds, endsAt of the consent. records_synced: count of records, opens nothing. emergency_access: about the emergency consent, who got access, endsAt. body_part_changed: about the body part, for one the person tracks. Not a diagnosis. data_copy_ready: the files are in `getDataRights`. carer_joined, carer_left: about the carer, who. care_ended: who is not looked after any more. Opens nothing. This list is about the person who is signed in. A missed dose or an SOS of somebody they look after is never in it: see `CaredPerson` in family.yaml.\n",
+    "description": "lab_result: about the record, who is the lab. visit_confirmed: about the visit, who is the doctor, startsAt. consent_requested: about the request, who asks, recordKinds. Nothing is shared yet. records_viewed: about the consent that allowed it, who looked, recordKinds, endsAt of the consent. records_synced: count of records, opens nothing. emergency_access: about the emergency consent, who got access, endsAt. body_part_changed: about the body part, for one the person tracks. Not a diagnosis. data_copy_ready: the files are in `getDataRights`. carer_joined, carer_left: about the carer, who. After carer_joined the person still has to say that it is them. care_ended: who is not looked after any more. Opens nothing. This list is about the person who is signed in. A missed dose or an SOS of somebody they look after is never in it: see `CaredPerson` in family.yaml.\n",
     "enum": [
      "lab_result",
      "visit_confirmed",
@@ -16032,7 +16473,8 @@
     "enum": [
      "not_paid",
      "prescription_refused",
-     "out_of_stock"
+     "out_of_stock",
+     "by_person"
     ]
    },
    "Order": {
@@ -16430,8 +16872,7 @@
      },
      "issuer": {
       "type": "string",
-      "description": "The lab",
-      "the hospital or the doctor it is from": null
+      "description": "The lab, the hospital or the doctor it is from"
      },
      "detail": {
       "type": "string",
@@ -16466,6 +16907,86 @@
      },
      "labReport": {
       "$ref": "#/components/schemas/LabReport"
+     },
+     "note": {
+      "$ref": "#/components/schemas/VisitNote"
+     }
+    }
+   },
+   "VisitNote": {
+    "type": "object",
+    "description": "What the doctor wrote at a visit, in plain words, so that it is read without opening a file. The signed paper stays the one that counts. How a note is put into plain words, and who checks it, is for a clinician to confirm",
+    "required": [
+     "summary",
+     "steps",
+     "findings"
+    ],
+    "properties": {
+     "summary": {
+      "type": "string",
+      "description": "One or two sentences"
+     },
+     "steps": {
+      "type": "array",
+      "description": "What to do now",
+      "items": {
+       "$ref": "#/components/schemas/NoteStep"
+      }
+     },
+     "findings": {
+      "type": "array",
+      "description": "What the doctor found, in the order of the paper",
+      "items": {
+       "$ref": "#/components/schemas/NoteFinding"
+      }
+     },
+     "warning": {
+      "type": "string",
+      "description": "When to go to a hospital at once"
+     }
+    }
+   },
+   "NoteStep": {
+    "type": "object",
+    "required": [
+     "kind",
+     "title"
+    ],
+    "properties": {
+     "kind": {
+      "$ref": "#/components/schemas/NoteStepKind"
+     },
+     "title": {
+      "type": "string"
+     },
+     "detail": {
+      "type": "string"
+     }
+    }
+   },
+   "NoteStepKind": {
+    "type": "string",
+    "enum": [
+     "medicine",
+     "measure",
+     "test",
+     "next_visit",
+     "advice"
+    ]
+   },
+   "NoteFinding": {
+    "type": "object",
+    "required": [
+     "name",
+     "value"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "For example Blood pressure"
+     },
+     "value": {
+      "type": "string"
      }
     }
    },

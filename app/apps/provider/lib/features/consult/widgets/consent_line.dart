@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +13,7 @@ import '../../../shared/patient_words.dart';
 import '../consult_controller.dart';
 import '../listening.dart';
 import '../recorder.dart';
+import 'child_row.dart';
 
 /// Asks before it takes back the yes of the patient, because the audio and the text of it go with it. True: it was deleted.
 Future<bool> deleteRecording(BuildContext context, WidgetRef ref, String visitId) async {
@@ -42,12 +44,15 @@ class ConsentLine extends ConsumerStatefulWidget {
 class _ConsentLineState extends ConsumerState<ConsentLine> with Busy {
   ClinicVisit get _visit => widget.visit;
 
-  Future<void> _set(bool agreed) => attempt(() async {
+  /// Who answers for a child when the clinic has no file of them.
+  String _with = '';
+
+  Future<void> _set(bool agreed, {String? by}) => attempt(() async {
     final heard = _visit.wasRecorded || ref.read(listeningProvider(_visit.id)).begun;
     if (!agreed && heard) {
       await deleteRecording(context, ref, _visit.id);
     } else {
-      await ref.read(clinicRepository).setRecordingConsent(_visit.id, agreed: agreed);
+      await ref.read(clinicRepository).setRecordingConsent(_visit.id, agreed: agreed, agreedBy: by);
     }
   });
 
@@ -56,12 +61,30 @@ class _ConsentLineState extends ConsumerState<ConsentLine> with Busy {
     final w = context.words, who = context.firstNameOf(_visit.name, starts: true);
     if (ref.watch(recorderProvider) == null) return Words.small(w.consultCannotRecord, center: true);
     final agreed = _visit.mayRecordAt(ref.watch(nowProvider));
+    final onFile = _visit.isChild ? ref.watch(childFileProvider(_visit.id))?.guardian : null;
+    final parent = _visit.isChild ? _visit.recordingConsent?.agreedBy ?? onFile ?? _with.trim() : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (agreed && _visit.agreedAtCheckIn)
-          Words.small('${w.consultAgreedAtCheckIn(who)}\n${w.consultAudioDeleted}', center: true)
-        else
+          Words.small(w.consultAgreedAtCheckIn(who), center: true)
+        else if (parent != null) ...[
+          if (onFile == null && !agreed) ...[
+            EmdField(
+              w.consultWhoIsWith,
+              help: w.consultParentAgrees,
+              capitals: TextCapitalization.words,
+              onChanged: (t) => setState(() => _with = t),
+            ),
+            const Gap(),
+          ],
+          EmdCheck(
+            parent.isEmpty ? w.consultParentAgrees : w.consultAgreesFor(parent, who),
+            on: agreed,
+            note: w.consultAskFirstAudio,
+            onChanged: busy || parent.isEmpty ? null : (on) => _set(on, by: parent),
+          ),
+        ] else
           EmdCheck(w.consultAgrees(who), on: agreed, note: w.consultAskFirstAudio, onChanged: busy ? null : _set),
         if (ref.watch(listeningProvider(_visit.id)).refused) ...[
           const Gap(),

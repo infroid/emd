@@ -142,11 +142,12 @@ class _InviteCarerScreenState extends ConsumerState<InviteCarerScreen> {
     onPressed: () => _choose(() => _pick(c)),
   );
 
-  /// "Raj will see today's medicines, SOS, until 11 Dec 2026. Nothing is shown before they accept." Always in view, beside the button that
+  /// "Raj will see today's medicines, SOS, until 11 Dec 2026. Nothing is shown before you
+  /// confirm who accepted." Always in view, beside the button that
   /// gives the consent. For a lawyer to confirm: the words of the consent, in both languages.
-  String _covers(BuildContext context, String? name) {
+  String? _covers(BuildContext context, String? name) {
     final w = context.words;
-    if (_items.isEmpty) return name == null ? w.familyPickThem : w.familyPickItems(name);
+    if (_items.isEmpty) return null;
     final who = name ?? w.familySomeoneElse;
     return w.familyCovers(
       w.familyWillSee(who, context.itemsSaid(_items), context.say.date(context.endOf(_length), year: true)),

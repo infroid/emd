@@ -43,4 +43,7 @@ class MockSwitches {
 
   /// A visit can be joined at any time.
   bool anyTime = false;
+
+  /// Doctors offer visits by video, by phone and by chat, and the next visit is by video. Off until their app can take calls.
+  bool remoteVisits = false;
 }

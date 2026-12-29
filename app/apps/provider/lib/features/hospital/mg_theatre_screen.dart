@@ -5,15 +5,41 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/operation_sheet.dart';
+import '../../shared/reason_sheet.dart';
 import '../../shared/role.dart';
 import '../../shared/theatre.dart';
 
-/// The rooms side by side, each with its day on one line. The nurse moves the operations; this page only watches.
+/// The rooms side by side, each with its day on one line. The manager plans here: a new operation, another time, or none. How far it is says
+/// the nurse.
 class MgTheatreScreen extends ConsumerWidget {
   const MgTheatreScreen({super.key});
 
   /// Between 9 AM and 6 PM, in half hours.
   static const _from = 9 * 60, _parts = 18, _length = 90, _now = 13 * 60;
+
+  /// Not begun yet: another time or room, or no operation at all.
+  Future<void> _change(BuildContext context, WidgetRef ref, Operation o) async {
+    final w = context.words;
+    final what = await context.askOne('${o.what}, ${o.name}', const [
+      'move',
+      'cancel',
+    ], say: (a) => a == 'move' ? w.operationMove : w.operationCancel);
+    if (what == null || !context.mounted) return;
+    if (what == 'move') return context.sheet<void>((_) => OperationSheet(now: o));
+    final why = await context.askReason(
+      w.operationCancelAsk,
+      sub: '${o.what}, ${o.name}',
+      offered: [
+        for (final r in const ['ill', 'no', 'room']) w.operationCancelWhy(r),
+      ],
+      action: w.operationCancel,
+      danger: true,
+    );
+    if (why == null) return;
+    await ref.read(theatreProvider.notifier).cancel(o.bed);
+    if (context.mounted) context.toast(w.operationCancelled);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -22,7 +48,11 @@ class MgTheatreScreen extends ConsumerWidget {
       w.hospitalTheatre,
       value: ref.watch(theatreProvider),
       retry: () => ref.invalidate(theatreProvider),
-      acts: [Act(w.print, EmdIcons.printer, () => context.toast(w.printing))],
+      acts: [
+        if (!noNames)
+          Act(w.operationNew, EmdIcons.plusLg, () => context.sheet<void>((_) => const OperationSheet()), main: true),
+        Act(w.print, EmdIcons.printer, () => context.toast(w.printing)),
+      ],
       panes: (context, all) {
         if (all.isEmpty) {
           return [
@@ -45,9 +75,14 @@ class MgTheatreScreen extends ConsumerWidget {
                     EmdRow(
                       noNames ? w.hospitalStage(o.stage.name) : o.name,
                       lead: EmdAvatar(o.bed),
-                      sub: noNames ? null : w.hospitalStage(o.stage.name),
+                      sub: noNames
+                          ? null
+                          : o.stage == TheatreStage.ward
+                          ? '${o.what}, ${o.by}'
+                          : w.hospitalStage(o.stage.name),
                       subTone: o.stage == TheatreStage.theatre ? Tone.act : Tone.muted,
                       value: context.say.clock(o.at),
+                      onPressed: noNames || o.stage != TheatreStage.ward ? null : () => _change(context, ref, o),
                     ),
                 ],
               ),

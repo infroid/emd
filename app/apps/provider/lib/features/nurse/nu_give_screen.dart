@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'care_controller.dart';
+import '../../shared/doses.dart';
 import 'widgets/dose_card.dart';
 
 class NuGiveScreen extends ConsumerWidget {

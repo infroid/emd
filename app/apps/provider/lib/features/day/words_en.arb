@@ -43,10 +43,7 @@
   "dayNobody": "No one is waiting",
   "dayAddWalkIn": "Add a walk-in",
   "dayNextFree": "Next free time",
-  "dayName": "Name",
-  "dayNameNeeded": "Enter a name",
   "dayReason": "Reason, if they say",
-  "dayReasonHint": "Such as cough",
   "dayAddToQueue": "Add to the queue",
   "dayInQueue": "{name} is in the queue for {time}",
   "@dayInQueue": {
@@ -244,7 +241,7 @@
     }
   },
   "dayThen": "Then",
-  "dayAiSorts": "AI only sorts and translates. It never sends advice by itself.",
+  "dayAiSorts": "Sorted by AI. It can be wrong.",
   "dayNoReply": "No reply needs you",
   "dayAiCanMiss": "AI sorts these and can miss one.",
   "daySeeRoutine": "See routine replies",
@@ -333,7 +330,6 @@
   },
   "dayToCall": "To call",
   "dayWithoutApp": "Check-in, no app",
-  "dayToCallNote": "Their check-in is due, and they have no app.",
   "dayNoNumber": "No phone number",
   "dayVisitedOn": "Visit on {date}",
   "@dayVisitedOn": {
@@ -351,5 +347,25 @@
         "type": "String"
       }
     }
-  }
+  },
+  "dayAway": "Late or away",
+  "dayAwayKind": "{how, select, late{I am late} hours{Some hours} days{Days} other{}}",
+  "dayHowLong": "How long",
+  "dayFrom": "From",
+  "dayUntil": "Until",
+  "dayUntilDay": "until {day}",
+  "dayFromTo": "{from} to {to}",
+  "dayPeopleThen": "{n, plural, =0{No one has a visit then} =1{1 person has a visit then} other{{n} people have a visit then}}",
+  "dayTheyRead": "In the app, or by a call from the desk.",
+  "dayTheyPick": "They pick a new time, or the desk calls.",
+  "dayTellPeople": "{n, plural, =1{Tell 1 person} other{Tell {n} people}}",
+  "dayToldPeople": "{n, plural, =1{1 person is told} other{{n} people are told}}",
+  "dayTextLate": "{doctor} is running {n} min late. Please come later.",
+  "dayTextHours": "{doctor} is away on {day}, {from} to {to}. Please pick another time.",
+  "dayTextDay": "{doctor} is away on {day}. Please pick another day.",
+  "dayTextDays": "{doctor} is away from {day} to {last}. Please pick another day.",
+  "dayOpenAgain": "Open again",
+  "dayLabCalled": "{name}, lab called {time}",
+  "dayOutpatients": "Outpatients",
+  "dayWith": "With {name}"
 }

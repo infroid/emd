@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/queue.dart';
 import '../../shared/role.dart';
-import 'desk_controller.dart';
 import 'widgets/doctor_column.dart';
 
 /// Who is next, for each doctor? On a computer all queues stand side by side, on a phone one at a time.
@@ -37,6 +37,7 @@ class _FdTodayScreenState extends ConsumerState<FdTodayScreen> {
         ],
       ],
       acts: [
+        Act(w.deskFind, EmdIcons.search, () => context.open('fdFind')),
         Act(w.deskAddWalkIn, EmdIcons.personPlus, () => context.open('fdWalkIn'), main: true),
         // a clinic has no beds, a hospital has its visits at home under "More"
         if (inHospital)

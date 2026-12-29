@@ -15,14 +15,23 @@ extension VisitTexts on BuildContext {
   /// "June"
   String monthOf(Day day) => DateFormat('LLLL', say.locale).format(DateTime.utc(day.year, day.month));
 
-  /// The day and the time as the two facts of a page.
-  List<(String, String)> whenFacts(DateTime at) => [
+  /// The day, the time and the number in the queue as the facts of a page. [come]: with the time to be there for a visit that is ahead.
+  List<(String, String)> whenFacts(DateTime at, {int? minutes, bool come = false, String? token}) => [
     (say.date(at.indiaDay), weekdayOf(at.indiaDay)),
-    (say.time(at), words.visitsIndiaTime),
+    (
+      say.time(at),
+      come
+          ? words.visitsComeAt(say.time(at.subtract(const Duration(minutes: 10))))
+          : (minutes == null ? words.visitsStarts : words.visitsMinutes(minutes)),
+    ),
+    if (token != null) (token, words.visitsYourNumber),
   ];
 
-  /// What it is about, as the clinic wrote it, or the speciality.
-  String aboutOf(Visit visit) => visit.reason ?? words.speciality(visit.doctor.speciality);
+  /// What it is about, as the clinic or the person wrote it, or the speciality.
+  String aboutOf(Visit visit) {
+    final topic = visit.topic;
+    return visit.reason ?? (topic == null ? words.speciality(visit.doctor.speciality) : words.visitsTopic(topic.name));
+  }
 
   /// Why the server said no to booking, moving or cancelling.
   String whyNot(String code) => words.visitsWhyNot(code);

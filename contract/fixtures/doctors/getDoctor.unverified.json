@@ -3,21 +3,70 @@
   "name": "Dr. Kavya Reddy",
   "speciality": "cardiology",
   "hospital": "Riverbend Hospital",
-  "location": { "latitude": 12.9609, "longitude": 77.5521 },
+  "place": {
+    "address": "2 Magadi Road, Rajajinagar, first floor",
+    "city": "Bengaluru",
+    "phone": "+910000000202"
+  },
+  "location": {
+    "latitude": 12.9609,
+    "longitude": 77.5521
+  },
   "distanceMetres": 8600,
   "gender": "female",
-  "languages": ["en", "hi"],
+  "languages": [
+    "en",
+    "hi"
+  ],
   "yearsOfPractice": 15,
-  "ratingCount": 0,
-  "degrees": [{"name": "MBBS"}, {"name": "MD", "field": "General Medicine"}, {"name": "DM", "field": "Cardiology"}],
+  "degrees": [
+    {
+      "name": "MBBS"
+    },
+    {
+      "name": "MD",
+      "field": "General Medicine"
+    },
+    {
+      "name": "DM",
+      "field": "Cardiology"
+    }
+  ],
   "college": "State Medical College, Udupi",
   "graduationYear": 2005,
   "fees": [
-    { "kind": "video", "feePaise": 60000, "minutes": 20 },
-    { "kind": "voice", "feePaise": 50000, "minutes": 15 },
-    { "kind": "in_person", "feePaise": 75000, "minutes": 30 },
-    { "kind": "chat", "feePaise": 19900 }
+    {
+      "kind": "video",
+      "feePaise": 60000,
+      "minutes": 20
+    },
+    {
+      "kind": "voice",
+      "feePaise": 50000,
+      "minutes": 15
+    },
+    {
+      "kind": "in_person",
+      "feePaise": 75000,
+      "minutes": 30
+    },
+    {
+      "kind": "chat",
+      "feePaise": 19900
+    }
   ],
-  "chatHours": { "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], "from": "09:00", "to": "18:00", "replyWithinHours": 24 },
+  "chatHours": {
+    "days": [
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday"
+    ],
+    "from": "09:00",
+    "to": "18:00",
+    "replyWithinHours": 24
+  },
   "saved": false
 }

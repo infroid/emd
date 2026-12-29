@@ -58,6 +58,7 @@ void main() {
     final phone = await openPhone(tester, const PatientApp(first: '/you/claims'));
     Future<void> askFor(String treatment) async {
       await phone.press('Start a claim');
+      await phone.press(RegExp('^Family Cover Plus'));
       await phone.press(RegExp('No, ask for cashless'));
       await phone.press(RegExp('^Send to'));
       expect(find.text('Choose the hospital'), findsOneWidget);
@@ -80,6 +81,7 @@ void main() {
   testWidgets('money back needs what it was for, who was paid, the total and a bill', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/you/claims'));
     await phone.press('Start a claim');
+    await phone.press(RegExp('^Family Cover Plus'));
     await phone.press(RegExp('Yes, pay me back'));
     await phone.press(RegExp('^Send to'));
     expect(find.text('Add at least one bill'), findsOneWidget);
@@ -98,7 +100,7 @@ void main() {
     final phone = await openPhone(tester, const PatientApp(first: '/you/insurance'));
     phone.clock.skip(const Duration(days: 300));
     await phone.wait(const Duration(minutes: 2));
-    expect(find.textContaining('This policy ended on'), findsOneWidget);
+    expect(find.textContaining('This policy ended on'), findsWidgets);
     await phone.press(RegExp('^Claims'));
     await phone.press('Start a claim');
     expect(find.text('This policy is not in force'), findsOneWidget);

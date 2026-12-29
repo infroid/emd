@@ -1,9 +1,11 @@
+import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/rupees.dart';
 import '../group_controller.dart';
 
 /// The one thing to know about a branch today.
@@ -36,7 +38,9 @@ class BranchView extends ConsumerWidget {
           children: [
             EmdFactLines([
               FactLine(w.chainVisitsHead, '${b.visits}, ${b.change > 0 ? '+' : '−'}${b.change.abs()}%'),
-              if (b.beds != null) FactLine(w.chainBeds, '${b.beds}%'),
+              FactLine(w.chainMoney, w.chainTookOf(context.say.rupees(b.took), context.say.rupees(b.billed))),
+              if (b.beds != null) FactLine(w.chainBeds, w.chainFullOf(b.beds!, b.bedCount)),
+              FactLine(w.chainStaff, '${b.people}'),
               FactLine(w.chainOut, '${b.out}', b.out >= 5 ? Tone.bad : Tone.plain),
               FactLine(w.chainOwnRules, '${b.ownRules}'),
             ]),

@@ -26,6 +26,12 @@ class DraftMedicine {
     /// The medicine or its dose is not what it was, so it needs a yes of its own before signing. Left out: nothing to confirm.
     /// The totals of a day are only there when the server is sure of them.
     this.change,
+
+    /// Why the doctor gives it in spite of the allergy. It is kept with the prescription
+    this.allergyReason,
+
+    /// The doctor wants this medicine on two lines. Left out: no
+    this.bothOnPurpose,
     this.additionalProperties = const {},
   });
 
@@ -36,6 +42,8 @@ class DraftMedicine {
     said: json.containsKey("said") ? json["said"] as String : null,
     comparedToLast: MedicineComparison.fromJson(json["comparedToLast"]),
     change: json.containsKey("change") ? DoseChange.fromJson(json["change"] as Map<String, Object?>) : null,
+    allergyReason: json.containsKey("allergyReason") ? json["allergyReason"] as String : null,
+    bothOnPurpose: json.containsKey("bothOnPurpose") ? json["bothOnPurpose"] as bool : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -62,7 +70,22 @@ class DraftMedicine {
   /// The totals of a day are only there when the server is sure of them.
   final DoseChange? change;
 
-  static const _knownKeys = <String>{"id", "medicine", "source", "said", "comparedToLast", "change"};
+  /// Why the doctor gives it in spite of the allergy. It is kept with the prescription
+  final String? allergyReason;
+
+  /// The doctor wants this medicine on two lines. Left out: no
+  final bool? bothOnPurpose;
+
+  static const _knownKeys = <String>{
+    "id",
+    "medicine",
+    "source",
+    "said",
+    "comparedToLast",
+    "change",
+    "allergyReason",
+    "bothOnPurpose",
+  };
 
   final Map<String, Object?> additionalProperties;
 
@@ -75,5 +98,7 @@ class DraftMedicine {
     if (this.said != null) "said": this.said,
     "comparedToLast": this.comparedToLast.toJson(),
     if (this.change != null) "change": this.change?.toJson(),
+    if (this.allergyReason != null) "allergyReason": this.allergyReason,
+    if (this.bothOnPurpose != null) "bothOnPurpose": this.bothOnPurpose,
   };
 }

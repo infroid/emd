@@ -38,6 +38,7 @@ class _HvBoardScreenState extends ConsumerState<HvBoardScreen> with Busy {
       w.visitsBoard,
       value: ref.watch(homeBoardProvider),
       retry: () => ref.invalidate(homeBoardProvider),
+      acts: [Act(w.visitsNew, EmdIcons.plusLg, () => context.open('hvNew'), main: true)],
       panes: (context, b) => [
         Pane([
           if (b.open.isEmpty)

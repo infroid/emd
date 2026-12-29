@@ -1,0 +1,19 @@
+{
+  "clinicName": "Asha Clinic",
+  "doctor": {
+    "id": "arjun-kulkarni",
+    "name": "Dr. Arjun Kulkarni",
+    "speciality": "general_medicine",
+    "hospital": "Asha Clinic",
+    "verified": true
+  },
+  "visitedOn": "2026-06-12",
+  "patientName": "Aarav Patel",
+  "medicines": [
+    "Telmisartan 40 mg"
+  ],
+  "tests": [
+    "Creatinine, potassium"
+  ],
+  "nextVisitOn": "2026-06-26"
+}

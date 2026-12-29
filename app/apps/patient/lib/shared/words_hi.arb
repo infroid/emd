@@ -267,9 +267,10 @@
   "careNoNews": "अभी कोई खबर नहीं",
   "careSos": "SOS भेजा, {time}",
   "careSayPerson": "{name}, {state}",
-  "newsCarerJoined": "{who} अब आपका ध्यान रखते हैं",
+  "newsCarerJoined": "{who} ने माना। क्या ये वही हैं?",
   "newsCarerLeft": "{who} अब आपका ध्यान नहीं रखते",
   "newsCareEnded": "अब आप {who} का ध्यान नहीं रखते",
   "careSosOf": "{who} ने SOS भेजा",
-  "careCallNow": "अभी फ़ोन करें"
+  "careCallNow": "अभी फ़ोन करें",
+  "doctorKm": "{km} किमी"
 }

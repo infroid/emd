@@ -1,63 +1,88 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
-import '../people.dart';
+import '../../../shared/people.dart';
+import '../../../shared/who_is_it.dart';
 import '../week_controller.dart';
 
-/// Books a free time for somebody on the phone or at the counter.
+/// Books a free time for somebody on the phone or at the counter. The number is needed: without it nobody can be called back.
 class BookSheet extends ConsumerStatefulWidget {
-  const BookSheet({super.key, required this.day, required this.line, required this.at});
-  final int day, at;
-  final String line;
+  const BookSheet(this.slot, {super.key});
+  final Slot slot;
 
   @override
   ConsumerState<BookSheet> createState() => _BookSheetState();
 }
 
 class _BookSheetState extends ConsumerState<BookSheet> with Busy {
-  String _name = '', _phone = '';
+  final _who = AtDesk();
+  bool _tried = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (ref.read(bookingForProvider) case final p?) {
+      _who
+        ..phone = p.phone
+        ..known = p;
+    }
+  }
 
   Future<void> _book() async {
-    final w = context.words, slot = Slot(widget.day, widget.line, widget.at);
-    if (!await attempt(() => ref.read(weekProvider.notifier).book(slot, _name.trim())) || !mounted) return;
-    context
-      ..toast(w.deskIsBooked(_name.trim(), context.say.clock(widget.at)))
-      ..closeSheet<void>();
+    if (_who.gaps.isNotEmpty) return setState(() => _tried = true);
+    final done = await attempt(() async {
+      final p = await _who.save(ref.read(peopleProvider.notifier));
+      await ref.read(weekProvider.notifier).book(widget.slot, p.name, p.phone);
+    });
+    if (!done || !mounted) return;
+    ref.read(bookingForProvider.notifier).take(null);
+    _showSlip();
+  }
+
+  void _showSlip() {
+    final id = widget.slot.id, go = context;
+    go.closeSheet<void>();
+    go.open('fdBooked', {'id': id});
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, at = context.say.now.add(Duration(days: widget.day)), known = onPhoneNumber(_phone);
+    final w = context.words, say = context.say, today = say.now.indiaDay;
+    ref.watch(peopleProvider);
+    final week = ref.watch(weekProvider).value, known = _who.known;
+    final old = known == null ? null : week?.openFor(known.name, known.phone);
     return EmdSheet(
-      title: context.say.clock(widget.at),
-      sub: context.say.day(at),
-      foot: [EmdButton(w.deskBook, onPressed: busy || _name.trim().isEmpty ? null : _book)],
+      title: say.clock(widget.slot.at),
+      sub: say.onDay(today.add(widget.slot.day)),
+      foot: [
+        EmdButton(
+          old == null ? w.deskBook : w.deskMoveHere,
+          onPressed: busy || (known == null && _who.fresh == null) ? null : _book,
+        ),
+      ],
       children: [
-        EmdField(w.deskPhone, keyboard: TextInputType.phone, onChanged: (t) => setState(() => _phone = t)),
-        const Gap(),
-        if (known.isNotEmpty) ...[
-          EmdPills<String>(
-            label: w.deskWho,
-            options: [for (final p in known) (p.name, p.name)],
-            chosen: {_name},
-            onChanged: (n) => setState(() => _name = n),
+        WhoIsIt(_who, gaps: _tried ? _who.gaps : const {}, onChanged: () => setState(() {})),
+        if (old != null) ...[
+          const Gap(),
+          EmdNote(
+            w.deskBookedAlready(say.onDay(today.add(old.day)), say.clock(old.at)),
+            title: w.deskOneBooking,
+            tone: Tone.warn,
           ),
-        ] else
-          EmdField(w.deskName, capitals: TextCapitalization.words, onChanged: (t) => setState(() => _name = t)),
+        ],
       ],
     );
   }
 }
 
-/// A booking that is there already: another time, or none.
+/// A booking that is there already: another day or time, or none.
 class MoveSheet extends ConsumerStatefulWidget {
-  const MoveSheet({super.key, required this.day, required this.slot});
-  final int day;
+  const MoveSheet({super.key, required this.slot});
   final Slot slot;
 
   @override
@@ -66,42 +91,77 @@ class MoveSheet extends ConsumerStatefulWidget {
 
 class _MoveSheetState extends ConsumerState<MoveSheet> with Busy {
   Slot? _to;
+  late int _day = widget.slot.day;
 
-  Future<void> _move(Slot? to) async {
-    final w = context.words, week = ref.read(weekProvider.notifier), s = widget.slot;
-    final done = await attempt(() async {
-      if (to != null) await week.book(to, s.name, from: s.from);
-      await week.book(s, null);
-    });
-    if (!done || !mounted) return;
+  Future<void> _move(Slot to) async {
+    final w = context.words, s = widget.slot;
+    final ok = await attempt(() => ref.read(weekProvider.notifier).book(to, s.name!, s.phone, from: s.from));
+    if (!ok || !mounted) return;
     context
-      ..toast(to == null ? w.deskCancelled : w.deskMovedTo(s.name!, context.say.clock(to.at)))
+      ..toast(w.deskMovedTo(s.name!, context.say.clock(to.at)))
       ..closeSheet<void>();
+  }
+
+  Future<void> _cancel() async {
+    final w = context.words, s = widget.slot;
+    if (!await context.sure(w.deskCancelOf(s.name!), sub: w.deskCancelWhat, action: w.deskCancelVisit)) return;
+    if (!await attempt(() => ref.read(weekProvider.notifier).cancel(s)) || !mounted) return;
+    context
+      ..toast(w.deskCancelled)
+      ..closeSheet<void>();
+  }
+
+  Future<void> _pickDay() async {
+    final today = context.say.now.indiaDay;
+    final to = await context.askBookingDay(today.add(_day));
+    if (to != null) {
+      setState(() {
+        _day = to.since(today);
+        _to = null;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, s = widget.slot;
+    final w = context.words, s = widget.slot, say = context.say, today = say.now.indiaDay;
     final free = [
-      for (final o in ref.watch(weekProvider).value?.of(widget.day, s.line) ?? const <Slot>[])
+      for (final o in ref.watch(weekProvider).value?.of(_day, s.line) ?? const <Slot>[])
         if (o.name == null) o,
     ];
     return EmdSheet(
       title: s.name!,
-      sub: '${context.say.day(context.say.now.add(Duration(days: s.day)))}, ${context.say.clock(s.at)}',
+      sub: '${say.onDay(today.add(s.day))}, ${say.clock(s.at)}',
       foot: [
-        EmdButton(w.deskMoveHere, onPressed: _to == null || busy ? null : () => _move(_to)),
-        EmdButton.quiet(w.deskCancelVisit, red: true, onPressed: busy ? null : () => _move(null)),
+        EmdButton(w.deskMoveVisit, onPressed: _to == null || busy ? null : () => _move(_to!)),
+        EmdButton.quiet(w.deskCancelVisit, red: true, onPressed: busy ? null : _cancel),
       ],
       children: [
-        EmdSection(w.deskMoveTo, first: true),
-        EmdTimes<int>(
-          label: w.deskMoveTo,
-          times: [for (final o in free) (value: o.at, words: context.say.clock(o.at), off: false)],
-          chosen: _to?.at,
-          onChanged: (at) => setState(() => _to = free.firstWhere((o) => o.at == at)),
+        EmdSlab(
+          children: [
+            if (s.phone.isNotEmpty) EmdRow('+91 ${s.phone}', icon: EmdIcons.telephone),
+            EmdRow(w.deskMoveTo, icon: EmdIcons.calendar4, value: say.onDay(today.add(_day)), onPressed: _pickDay),
+          ],
         ),
+        const Gap(),
+        if (free.isEmpty)
+          Words.small(w.deskNoneFree, center: true)
+        else
+          EmdTimes<int>(
+            label: w.deskMoveTo,
+            times: [for (final o in free) (value: o.at, words: say.clock(o.at), off: false)],
+            chosen: _to?.at,
+            onChanged: (at) => setState(() => _to = free.firstWhere((o) => o.at == at)),
+          ),
       ],
     );
+  }
+}
+
+extension AskBookingDay on BuildContext {
+  /// Any day of the next three months.
+  Future<Day?> askBookingDay(Day start) {
+    final today = say.now.indiaDay;
+    return askDay(words.deskWhichDay, start: start, first: today, last: today.add(WeekKeeper.days - 1));
   }
 }
