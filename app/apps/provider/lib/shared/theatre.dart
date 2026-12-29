@@ -22,6 +22,7 @@ class Operation {
     this.note,
   });
   static const nair = 'Dr. Meera Nair';
+  static const surgeons = [nair, 'Dr. Vivek Rao', 'Dr. Neha Sheikh'];
   final String bed, name, what;
 
   /// The surgeon.

@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,8 +23,19 @@ class OrderLine {
   /// What we hold back: the pieces that did not come, and the price that nobody agreed to.
   int get held => missing * price + (came ?? 0) * dearer;
 
-  OrderLine got(int n) => OrderLine(name, ordered, price, came: n, billed: billed, asks: asks, batch: batch ?? 'K77');
+  OrderLine got(Goods g) => OrderLine(
+    name,
+    ordered,
+    price,
+    came: g.count,
+    billed: billed,
+    asks: asks,
+    batch: g.batch.isEmpty ? null : g.batch,
+  );
 }
+
+/// What was in the box: how many, "N44, Oct 2029" as it stands on it, and the day it ends. Null: it does not end.
+typedef Goods = ({int count, String batch, Day? ends});
 
 @immutable
 class StoreOrder {
@@ -68,6 +80,11 @@ class OrdersKeeper extends SampleDesk<List<StoreOrder>> {
   Future<void> _on(String id, StoreOrder Function(StoreOrder o) to) =>
       change((all) => all.withOne((o) => o.id == id, to));
   Future<void> credit(String id) => _on(id, (o) => o.to(asked: true));
-  Future<void> receive(String id, Map<String, int> came) =>
-      _on(id, (o) => o.to(stage: OrderStage.here, lines: [for (final l in o.lines) l.got(came[l.name] ?? 0)]));
+  Future<void> receive(String id, Map<String, Goods> came) => _on(
+    id,
+    (o) => o.to(
+      stage: OrderStage.here,
+      lines: [for (final l in o.lines) l.got(came[l.name] ?? (count: 0, batch: '', ends: null))],
+    ),
+  );
 }

@@ -7,6 +7,7 @@ import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import 'items_controller.dart';
 import 'widgets/item_view.dart';
+import 'widgets/new_item_sheet.dart';
 
 /// How long does each thing last? The one that runs out first is on top.
 class SkStockScreen extends ConsumerStatefulWidget {
@@ -28,7 +29,10 @@ class _SkStockScreenState extends ConsumerState<SkStockScreen> with Picks {
       root: true,
       value: ref.watch(itemsProvider),
       retry: () => ref.invalidate(itemsProvider),
-      acts: [Act(w.storeBasket(buys), EmdIcons.bagCheck, () => context.open('skBuy'), main: buys > 0)],
+      acts: [
+        Act(w.storeBasket(buys), EmdIcons.bagCheck, () => context.open('skBuy'), main: buys > 0),
+        Act(w.storeNew, EmdIcons.plusLg, () => context.sheet<void>((_) => const NewItemSheet())),
+      ],
       panes: (context, all) {
         if (all.isEmpty) {
           return [

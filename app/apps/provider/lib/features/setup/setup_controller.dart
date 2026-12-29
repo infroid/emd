@@ -30,6 +30,8 @@ class ClinicSetup {
     this.doctor = '',
     this.council = '',
     this.number = '',
+    this.degree = '',
+    this.field = '',
     this.photo = false,
     this.name = '',
     this.city = '',
@@ -39,7 +41,6 @@ class ClinicSetup {
     this.evening = const (from: 17 * 60, to: 20 * 60),
     this.minutes = 15,
     this.walkIns = true,
-    this.fee = 400,
     this.freeDays = 7,
     this.upi = '',
     this.helper = '',
@@ -51,6 +52,8 @@ class ClinicSetup {
     doctor: 'Dr. Meera Nair',
     council: 'Maharashtra Medical Council',
     number: '00000',
+    degree: 'MBBS, MD',
+    field: 'General medicine',
     photo: true,
     name: 'Nair Family Clinic',
     city: 'Pune',
@@ -60,7 +63,7 @@ class ClinicSetup {
   );
 
   final Set<SetupStep> done;
-  final String doctor, council, number, name, city, address, upi, helper;
+  final String doctor, council, number, degree, field, name, city, address, upi, helper;
   final bool photo, walkIns;
   final Set<int> days;
   final Opening? morning, evening;
@@ -68,8 +71,8 @@ class ClinicSetup {
   /// How long one visit is.
   final int minutes;
 
-  /// In rupees. A second visit within [freeDays] is free.
-  final int fee, freeDays;
+  /// A second visit within so many days is free. What the first one costs stands in the price list.
+  final int freeDays;
 
   bool get canOpen => SetupStep.values.every((s) => !s.needed || done.contains(s));
   SetupStep? get nextStep => SetupStep.values.where((s) => !done.contains(s)).firstOrNull;
@@ -85,6 +88,8 @@ class ClinicSetup {
     String? doctor,
     String? council,
     String? number,
+    String? degree,
+    String? field,
     bool? photo,
     String? name,
     String? city,
@@ -94,7 +99,6 @@ class ClinicSetup {
     Opening? Function()? evening,
     int? minutes,
     bool? walkIns,
-    int? fee,
     int? freeDays,
     String? upi,
     String? helper,
@@ -103,6 +107,8 @@ class ClinicSetup {
     doctor: doctor ?? this.doctor,
     council: council ?? this.council,
     number: number ?? this.number,
+    degree: degree ?? this.degree,
+    field: field ?? this.field,
     photo: photo ?? this.photo,
     name: name ?? this.name,
     city: city ?? this.city,
@@ -112,7 +118,6 @@ class ClinicSetup {
     evening: evening == null ? this.evening : evening(),
     minutes: minutes ?? this.minutes,
     walkIns: walkIns ?? this.walkIns,
-    fee: fee ?? this.fee,
     freeDays: freeDays ?? this.freeDays,
     upi: upi ?? this.upi,
     helper: helper ?? this.helper,

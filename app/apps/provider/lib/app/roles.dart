@@ -47,7 +47,17 @@ const _consult = [
   ],
 ];
 const _patientPages = ['pxBook', 'pxChat', 'pxCode', 'pxVisit', 'pxCheckin', 'pxConsent'];
-const _clinicSetup = ['suHours', 'suFee', 'suHelper', 'suPoster', 'suCheck', 'suImport', 'suYou', 'suClinic'];
+const _clinicSetup = [
+  'suHours',
+  'suFee',
+  'suHelper',
+  'suPoster',
+  'suCheck',
+  'suImport',
+  'suPatient',
+  'suYou',
+  'suClinic',
+];
 const _owner = [
   ...['owPerson', 'owRole', 'owPrices', 'owLog', 'owPlan', 'owSite'],
   ...['owTaken', 'owDue', 'owMonth', 'owDecided', 'owPay', 'owExport'],
@@ -99,7 +109,7 @@ final roleApps = <StaffRole, RoleApp>{
     ['owDay', 'owApprove', 'owHouse', 'owStaff', 'stMe'],
     [
       ..._me,
-      ...['mgHome', 'mgBeds', 'mgTheatre', 'mgDuty', 'mgMachines', 'mgWaste'],
+      ...['mgHome', 'mgBeds', 'mgTheatre', 'mgDuty', 'mgMachines', 'mgWaste', 'mgWeek', 'mgQuality', 'mgLicences'],
       ...['skStock', 'skOrders', 'skAsks', ..._store],
       ..._owner,
     ],
@@ -133,13 +143,13 @@ final roleApps = <StaffRole, RoleApp>{
   StaffRole.scan: const RoleApp(['lbScans', 'lbFormF', 'stMe'], [..._me, ..._shift, 'lbScanReport', 'lbForm']),
   StaffRole.pharmacy: const RoleApp(
     ['pmQueue', 'pmRefills', 'pmStock', 'pmRegister', 'stMe'],
-    [..._me, ..._shift, 'pmDispense', 'pmItem', 'pmCount', 'pmWard'],
+    [..._me, ..._shift, 'pmDispense', 'pmSale', 'pmPaper', 'pmItem', 'pmCount', 'pmWard'],
   ),
   StaffRole.billing: const RoleApp(['blBills', 'blStays', 'blClaims', 'blDay', 'stMe'], [..._me, ..._shift, ..._bills]),
   StaffRole.store: const RoleApp(['skStock', 'skOrders', 'skAsks', 'stMe'], [..._me, ..._shift, ..._store]),
   StaffRole.hospital: const RoleApp(
     ['mgHome', 'mgBeds', 'mgDuty', 'mgMachines', 'stMe'],
-    [..._me, ..._shift, 'mgLeaving', 'mgTheatre', 'mgWaste'],
+    [..._me, ..._shift, 'mgLeaving', 'mgTheatre', 'mgWaste', 'mgWeek', 'mgQuality', 'mgLicences'],
   ),
   StaffRole.headOffice: const RoleApp(
     ['chBoard', 'chRules', 'chItems', 'stMe'],

@@ -55,7 +55,7 @@ class _StCallScreenState extends ConsumerState<StCallScreen> with Busy {
             foot: [
               if (coming == null)
                 EmdButton(
-                  w.noticesComing,
+                  c.byPhone ? w.noticesCallBack : w.noticesComing,
                   onPressed: busy ? null : () => attempt(() => ref.read(callsProvider.notifier).coming(c.id)),
                 ),
               if (c.onWard && EmdRoutes.of(context).byName.containsKey('dxStay'))

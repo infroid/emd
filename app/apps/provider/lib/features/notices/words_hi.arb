@@ -14,5 +14,6 @@
   "noticesSince": "कब",
   "noticesKnows": "{name} को पता है कि आप आ रहे हैं",
   "noticesComing": "मैं आ रहा हूँ",
-  "noticesOpenBed": "बेड देखें"
+  "noticesOpenBed": "बेड देखें",
+  "noticesCallBack": "मैं अभी वापस कॉल करता हूँ"
 }

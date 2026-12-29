@@ -7,6 +7,8 @@ import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import 'people_controller.dart';
+import 'widgets/machine_view.dart';
+import 'widgets/new_machine_sheet.dart';
 
 /// Which machine must nobody use, and which one is due next?
 class MgMachinesScreen extends ConsumerStatefulWidget {
@@ -21,7 +23,7 @@ class _MgMachinesScreenState extends ConsumerState<MgMachinesScreen> with Busy {
 
   void _open(Machine m) {
     if (context.wide) return setState(() => _picked = m.id);
-    context.sheet<void>((_) => _MachineSheet(m.id));
+    context.sheet<void>((_) => MachineSheet(m.id));
   }
 
   @override
@@ -32,6 +34,7 @@ class _MgMachinesScreenState extends ConsumerState<MgMachinesScreen> with Busy {
       root: true,
       value: ref.watch(machinesProvider),
       retry: () => ref.invalidate(machinesProvider),
+      acts: [Act(w.hospitalAddMachine, EmdIcons.plusLg, () => context.sheet<void>((_) => const NewMachineSheet()))],
       panes: (context, all) {
         if (all.isEmpty) {
           return [
@@ -68,69 +71,3 @@ class _MgMachinesScreenState extends ConsumerState<MgMachinesScreen> with Busy {
 String machineNews(BuildContext context, Machine m) => m.state == MachineState.ready
     ? context.words.hospitalMachineWhy(m.why.name)
     : context.words.hospitalMachineState(m.state.name);
-
-class _MachineSheet extends StatelessWidget {
-  const _MachineSheet(this.id);
-  final String id;
-
-  @override
-  Widget build(BuildContext context) => EmdSheet(title: context.words.hospitalMachine, children: [MachineView(id)]);
-}
-
-/// One machine: what is due, who comes, and the switch that takes it out of use.
-class MachineView extends ConsumerStatefulWidget {
-  const MachineView(this.id, {super.key});
-  final String id;
-
-  @override
-  ConsumerState<MachineView> createState() => _MachineViewState();
-}
-
-class _MachineViewState extends ConsumerState<MachineView> with Busy {
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words, m = ref.watch(machinesProvider).requireValue.firstWhere((m) => m.id == widget.id);
-    final keep = ref.read(machinesProvider.notifier), off = m.state != MachineState.ready;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Center(child: EmdObject(m.obj, size: 92)),
-        const Gap(),
-        Words.title(m.name, center: true),
-        Words.small(m.place, center: true),
-        const Gap(),
-        EmdSlab.pad(
-          children: [
-            EmdFactLines([
-              FactLine(
-                w.hospitalMachineWhy(m.why.name),
-                m.days < 0 ? w.hospitalLate(-m.days) : w.hospitalIn(m.days),
-                m.days < 0 ? Tone.bad : Tone.plain,
-              ),
-              FactLine(w.hospitalEngineer, m.booked ?? w.hospitalNotBooked, m.booked == null ? Tone.warn : Tone.plain),
-            ]),
-          ],
-        ),
-        const Gap(),
-        EmdSlab(
-          children: [
-            EmdRow(
-              w.hospitalOutOfUse,
-              sub: w.hospitalOutOfUseWhat,
-              end: EmdSwitch(
-                on: off,
-                label: w.hospitalOutOfUse,
-                onChanged: busy
-                    ? null
-                    : (on) => attempt(() => keep.set(m.id, on ? MachineState.stopped : MachineState.ready)),
-              ),
-            ),
-          ],
-        ),
-        const Gap(),
-        if (m.booked == null)
-          EmdButton(w.hospitalBookEngineer, wide: true, onPressed: busy ? null : () => attempt(() => keep.book(m.id))),
-      ],
-    );
-  }
-}

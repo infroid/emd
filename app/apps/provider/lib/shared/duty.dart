@@ -28,6 +28,15 @@ class RosterLine {
   /// Which of the days are leave.
   final Set<int> leave;
 
+  /// Hours of rest before the shift of [day], and after it. Null: free on the other side. Under eleven it is too short; for a lawyer to
+  /// confirm.
+  int? rest(int day, Shift shift) {
+    int hours(Shift a, Shift b) => (24 * 60 + b.from - a.from - 6 * 60 - (a == Shift.night ? 6 * 60 : 0)) ~/ 60;
+    final before = day > 0 ? days[day - 1] : null, after = day < days.length - 1 ? days[day + 1] : null;
+    final gaps = [if (before != null) hours(before, shift), if (after != null) hours(shift, after)];
+    return gaps.isEmpty ? null : gaps.reduce((a, b) => a < b ? a : b);
+  }
+
   RosterLine withDay(int day, Shift? shift, {bool leave = false}) => RosterLine(person, ward, [
     for (final (i, s) in days.indexed) i == day ? shift : s,
   ], leave: leave ? {...this.leave, day} : ({...this.leave}..remove(day)));
@@ -75,6 +84,38 @@ class Duty {
       for (final MapEntry(:key, :value) in r.shifts.entries)
         if (value.$1 < value.$2) (r.ward, key),
   ];
+
+  /// Leave that waits for an answer.
+  List<LeaveAsk> get waiting => [
+    for (final l in leaves)
+      if (l.yes == null) l,
+  ];
+
+  /// Who works in [ward] today: first the people of the plan, then made-up colleagues, as many as the count says.
+  List<String> here(String ward, Shift shift) {
+    final n = rows.where((r) => r.ward == ward).firstOrNull?.shifts[shift]?.$1 ?? 0;
+    final at = rows.indexWhere((r) => r.ward == ward) * 3 + shift.index;
+    return [
+      for (final r in roster)
+        if (r.ward == ward && r.days.first == shift) r.person,
+      for (var i = 0; i < n; i++) '${_first[(at * 5 + i) % _first.length]} ${_last[(at + i * 3) % _last.length]}',
+    ].take(n).toList();
+  }
+
+  static const _first = [
+    'Asha',
+    'Bina',
+    'Celine',
+    'Dilip',
+    'Elsa',
+    'Firoz',
+    'Gauri',
+    'Hina',
+    'Jyoti',
+    'Kiran',
+    'Lalit',
+  ];
+  static const _last = ['Salvi', 'Mathew', 'Khan', 'Gaware', 'Dsilva', 'Rane', 'Koli'];
 
   Duty copyWith({List<DutyRow>? rows, List<RosterLine>? roster, List<DutyAsk>? asks, List<LeaveAsk>? leaves}) =>
       Duty(rows ?? this.rows, roster: roster ?? this.roster, asks: asks ?? this.asks, leaves: leaves ?? this.leaves);

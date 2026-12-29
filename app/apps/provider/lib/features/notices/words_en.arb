@@ -14,5 +14,6 @@
   "noticesSince": "Called",
   "noticesKnows": "{name} knows that you are coming",
   "noticesComing": "I am coming",
-  "noticesOpenBed": "See the bed"
+  "noticesOpenBed": "See the bed",
+  "noticesCallBack": "I call back now"
 }

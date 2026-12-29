@@ -19,6 +19,9 @@ class DoctorCall {
 
   /// From a bed. The rest come from the queue of a clinic, and their id is a token.
   bool get onWard => int.tryParse(id) != null;
+
+  /// The patient told the desk by phone that it got worse. The doctor calls back.
+  bool get byPhone => id.startsWith('phone');
 }
 
 final callsProvider = AsyncNotifierProvider<CallsKeeper, List<DoctorCall>>(CallsKeeper.new);

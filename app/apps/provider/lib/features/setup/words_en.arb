@@ -51,9 +51,7 @@
   "setupVisitLength": "One visit",
   "setupWalkIns": "Walk-ins",
   "setupWalkInsWhat": "After every 2 booked patients",
-  "setupFirstVisit": "First visit",
-  "setupLessFee": "Lower fee",
-  "setupMoreFee": "Higher fee",
+  "setupFirstVisit": "First visit, in rupees",
   "setupAgainFree": "Free follow-up",
   "setupNever": "Not free",
   "setupWithinDays": "Within {n} days",
@@ -91,5 +89,15 @@
   "setupMayTell": "These are patients of this clinic",
   "setupMayTellWhat": "They get a notice at their next visit.",
   "setupBring": "Bring in {n} patients",
-  "setupBrought": "{n} patients are in"
+  "setupBrought": "{n} patients are in",
+  "setupFeeHelp": "The first line of your price list",
+  "setupDegree": "Degrees",
+  "setupDegreeHelp": "As on your certificate",
+  "setupField": "Speciality",
+  "setupFind": "Search",
+  "setupOldPatient": "Add a patient",
+  "setupPersonIn": "{name} is in the list",
+  "setupOnNumber": "On this number already",
+  "setupTyped": "{n, plural, =1{1 added} other{{n} added}}",
+  "setupSaveNext": "Save, then the next"
 }

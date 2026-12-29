@@ -343,5 +343,6 @@
   "tillPassTo": "Who takes over",
   "tillPassBoth": "We both counted it",
   "tillPassed": "{name} has the drawer now",
-  "tillPassLast": "{name} took it at {time} with {sum}"
+  "tillPassLast": "{name} took it at {time} with {sum}",
+  "operationBy": "Who operates"
 }

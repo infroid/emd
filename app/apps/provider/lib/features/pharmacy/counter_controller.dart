@@ -1,7 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/money_book.dart';
 import '../../shared/sample_desk.dart';
+import 'register_controller.dart';
+import 'stock_controller.dart';
 
 /// One medicine of a prescription at the counter.
 @immutable
@@ -15,6 +18,7 @@ class RxLine {
     this.pack = 15,
     this.atHome = false,
     this.h1 = false,
+    this.part = false,
   });
   final String name;
 
@@ -27,9 +31,23 @@ class RxLine {
 
   /// On the list of medicines that go into a register (Schedule H1).
   final bool h1;
-  bool get whole => atHome || scanned >= need;
 
-  RxLine copyWith({int? scanned, bool? atHome}) => RxLine(
+  /// Only what was scanned is given now. The rest stays open on the prescription.
+  final bool part;
+  bool get whole => atHome || scanned >= need || (part && scanned > 0);
+
+  /// What it costs now, in rupees.
+  int get now => atHome ? 0 : (part && scanned < need ? (rupees * scanned / need).round() : rupees);
+
+  /// How many days it lasts. Null: it cannot be read from [times].
+  int? get days {
+    final each = [for (final n in times.split('-')) int.tryParse(n)];
+    if (each.length != 3 || each.contains(null)) return null;
+    final aDay = each.fold(0, (a, b) => a + b!);
+    return aDay == 0 ? null : (need / aDay).ceil();
+  }
+
+  RxLine copyWith({int? scanned, bool? atHome, bool? part}) => RxLine(
     name,
     times,
     need,
@@ -38,6 +56,7 @@ class RxLine {
     pack: pack,
     atHome: atHome ?? this.atHome,
     h1: h1,
+    part: part ?? this.part,
   );
 }
 
@@ -52,18 +71,25 @@ class CounterVisit {
     this.allergy,
     this.waits = 0,
     this.given = false,
+    this.paper = false,
+    this.address = '',
   });
-  final String token, name, doctor;
+
+  /// [address]: only for the register, when a medicine of it is given.
+  final String token, name, doctor, address;
   final int age, waits;
   final String? allergy;
   final List<RxLine> lines;
   final bool given;
 
+  /// The prescription came on paper, from a doctor outside.
+  final bool paper;
+
   bool get whole => lines.every((l) => l.whole);
-  int get sum => lines.where((l) => !l.atHome).fold(0, (a, l) => a + l.rupees);
+  int get sum => lines.fold(0, (a, l) => a + l.now);
   bool get h1 => lines.any((l) => l.h1 && !l.atHome);
 
-  CounterVisit copyWith({List<RxLine>? lines, bool? given}) => CounterVisit(
+  CounterVisit copyWith({List<RxLine>? lines, bool? given, String? address}) => CounterVisit(
     token,
     name,
     age,
@@ -72,6 +98,8 @@ class CounterVisit {
     allergy: allergy,
     waits: waits,
     given: given ?? this.given,
+    paper: paper,
+    address: address ?? this.address,
   );
 }
 
@@ -113,8 +141,30 @@ class CounterKeeper extends SampleDesk<List<CounterVisit>> {
   Future<void> line(String token, String name, RxLine Function(RxLine l) to) => change(
     (all) => all.withOne((v) => v.token == token, (v) => v.copyWith(lines: v.lines.withOne((l) => l.name == name, to))),
   );
-  Future<void> give(String token) =>
-      change((all) => all.withOne((v) => v.token == token, (v) => v.copyWith(given: true)));
+
+  /// The bag goes over the counter: the shelf has less, the book has the money, and the register writes its own line.
+  Future<void> give(String token, PayWay way, {required String by, String address = ''}) async {
+    final v = state.requireValue.firstWhere((v) => v.token == token).copyWith(address: address);
+    await change((all) => all.withOne((o) => o.token == token, (_) => v.copyWith(given: true)));
+    await ref.read(stockProvider.future);
+    for (final l in v.lines) {
+      if (!l.atHome) await ref.read(stockProvider.notifier).use(l.name, l.scanned, l.days ?? 0);
+    }
+    await ref.read(registerProvider.future);
+    await ref.read(registerProvider.notifier).write(v);
+    if (v.sum > 0) {
+      await ref
+          .read(moneyProvider(Firm.hospital).notifier)
+          .take(v.name, 'Medicines', v.sum, way, by: by, no: token, part: Part.pharmacy);
+    }
+  }
+
+  /// A prescription on paper from a doctor outside. It answers with its number at the counter.
+  Future<String> paper(String name, int age, String doctor, List<RxLine> lines, {String address = ''}) async {
+    final no = 'P${(await future).where((v) => v.paper).length + 1}';
+    await change((all) => [...all, CounterVisit(no, name, age, doctor, lines, paper: true, address: address)]);
+    return no;
+  }
 }
 
 enum RefillState { asked, packed, toDoctor }

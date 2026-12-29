@@ -51,9 +51,7 @@
   "setupVisitLength": "एक मुलाकात",
   "setupWalkIns": "बिना बुकिंग",
   "setupWalkInsWhat": "हर 2 बुक मरीज़ों के बाद",
-  "setupFirstVisit": "पहली मुलाकात",
-  "setupLessFee": "फ़ीस कम करें",
-  "setupMoreFee": "फ़ीस बढ़ाएँ",
+  "setupFirstVisit": "पहली विज़िट, रुपये में",
   "setupAgainFree": "मुफ़्त दोबारा जाँच",
   "setupNever": "मुफ़्त नहीं",
   "setupWithinDays": "{n} दिन के अंदर",
@@ -91,5 +89,15 @@
   "setupMayTell": "ये इसी क्लिनिक के मरीज़ हैं",
   "setupMayTellWhat": "अगली मुलाकात पर उन्हें सूचना मिलेगी।",
   "setupBring": "{n} मरीज़ लाएँ",
-  "setupBrought": "{n} मरीज़ आ गए"
+  "setupBrought": "{n} मरीज़ आ गए",
+  "setupFeeHelp": "आपकी दाम सूची की पहली लाइन",
+  "setupDegree": "डिग्री",
+  "setupDegreeHelp": "जैसा प्रमाणपत्र पर है",
+  "setupField": "विशेषता",
+  "setupFind": "खोजें",
+  "setupOldPatient": "मरीज़ जोड़ें",
+  "setupPersonIn": "{name} सूची में हैं",
+  "setupOnNumber": "इस नंबर पर पहले से",
+  "setupTyped": "{n} जोड़े गए",
+  "setupSaveNext": "सेव करें, फिर अगला"
 }

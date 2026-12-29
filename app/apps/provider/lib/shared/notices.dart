@@ -116,7 +116,11 @@ bool _seesReports(StaffRole r) =>
 extension CallsFor on List<DoctorCall> {
   List<DoctorCall> openFor(StaffRole role) => [
     for (final c in this)
-      if (c.comingAt == null && (c.onWard ? role == StaffRole.consultant : _inClinic.contains(role))) c,
+      if (c.comingAt == null &&
+          (c.onWard
+              ? role == StaffRole.consultant
+              : _inClinic.contains(role) || (c.byPhone && role == StaffRole.consultant)))
+        c,
   ];
 }
 
@@ -167,8 +171,8 @@ List<Notice> _of(StaffRole role) => switch (role) {
   StaffRole.homeDoctor => [Notice(NoticeKind.booked, _at(11, 50), name: 'Anil Kumar', opens: 'hvAsk')],
   StaffRole.desk || StaffRole.hospitalDesk => [
     Notice(NoticeKind.cancelled, _at(12, 52), name: 'Farah Khan', opens: 'fdWeek'),
-    Notice(NoticeKind.worse, _at(12, 10), name: 'Anil Kumar', opens: 'fdCalls'),
-    Notice(NoticeKind.booked, _at(11, 34), name: 'Meena Joshi', opens: 'fdWeek'),
+    Notice(NoticeKind.worse, _at(12, 10), name: 'Dinesh Lokhande', opens: 'fdCalls'),
+    Notice(NoticeKind.booked, _at(11, 34), name: 'Ramesh Thorat', opens: 'fdWeek'),
     if (role == StaffRole.hospitalDesk) ...[
       Notice(NoticeKind.claim, _at(12, 30), name: 'Leela Kulkarni', opens: 'blClaims'),
       Notice(NoticeKind.bedReady, _at(12, 5), name: '304', opens: 'blStays'),

@@ -221,5 +221,7 @@
   "ownerEachMonth": "हर महीने",
   "ownerEachYear": "हर साल",
   "ownerByItself": "अपने आप जाता है",
-  "ownerToBeSet": "तय होना है"
+  "ownerToBeSet": "तय होना है",
+  "ownerQuality": "गुणवत्ता",
+  "ownerLicences": "लाइसेंस"
 }

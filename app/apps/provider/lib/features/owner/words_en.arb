@@ -221,5 +221,7 @@
   "ownerEachMonth": "Each month",
   "ownerEachYear": "Each year",
   "ownerByItself": "Goes by itself",
-  "ownerToBeSet": "To be set"
+  "ownerToBeSet": "To be set",
+  "ownerQuality": "Quality",
+  "ownerLicences": "Licences"
 }

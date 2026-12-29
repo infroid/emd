@@ -12,13 +12,13 @@ import 'ward.dart';
 
 /// Plans an operation, or moves one: who, what, when, in which room. A time that another operation needs cannot be taken.
 class OperationSheet extends ConsumerStatefulWidget {
-  const OperationSheet({super.key, this.now, required this.by});
+  const OperationSheet({super.key, this.now, this.by});
 
   /// Null: a new one.
   final Operation? now;
 
-  /// The surgeon of a new one.
-  final String by;
+  /// The surgeon of a new one. Null: it is asked, because somebody else plans it.
+  final String? by;
 
   @override
   ConsumerState<OperationSheet> createState() => _OperationSheetState();
@@ -30,6 +30,7 @@ class _OperationSheetState extends ConsumerState<OperationSheet> with Busy {
   late int? _at = widget.now?.at;
   late int _room = widget.now?.room ?? 1;
   late int _minutes = widget.now?.minutes ?? 60;
+  late String? _by = widget.by;
 
   Future<void> _pickTime() async {
     final at = await context.askTime(context.words.operationWhen, start: _at ?? 15 * 60, step: 15);
@@ -51,20 +52,16 @@ class _OperationSheetState extends ConsumerState<OperationSheet> with Busy {
     final ok = await attempt(
       () => widget.now == null
           ? keep.add(
-              Operation(
-                who.no,
-                who.name!,
-                _what.trim(),
-                _at!,
-                _room,
-                TheatreStage.ward,
-                by: widget.by,
-                minutes: _minutes,
-              ),
+              Operation(who.no, who.name!, _what.trim(), _at!, _room, TheatreStage.ward, by: _by!, minutes: _minutes),
             )
           : keep.plan(who.no, at: _at!, room: _room),
     );
     if (ok && mounted) context.closeSheet<void>();
+  }
+
+  Future<void> _pickSurgeon() async {
+    final by = await context.askOne(context.words.operationBy, Operation.surgeons, say: (s) => s, chosen: _by);
+    if (by != null && mounted) setState(() => _by = by);
   }
 
   @override
@@ -83,7 +80,14 @@ class _OperationSheetState extends ConsumerState<OperationSheet> with Busy {
       foot: [
         EmdButton(
           w.save,
-          onPressed: busy || who == null || _what.trim().isEmpty || _at == null || past || other != null
+          onPressed:
+              busy ||
+                  who == null ||
+                  (widget.now == null && _by == null) ||
+                  _what.trim().isEmpty ||
+                  _at == null ||
+                  past ||
+                  other != null
               ? null
               : () => _save(who),
         ),
@@ -92,6 +96,10 @@ class _OperationSheetState extends ConsumerState<OperationSheet> with Busy {
         if (widget.now == null) ...[
           EmdPicker(w.operationWho, value: who?.name, hint: w.operationWhoHint, onPressed: () => _pickWho(beds)),
           const Gap(),
+          if (widget.by == null) ...[
+            EmdPicker(w.operationBy, value: _by, hint: w.operationWhoHint, onPressed: _pickSurgeon),
+            const Gap(),
+          ],
           EmdField(
             w.operationWhat,
             hint: w.operationWhatHint,

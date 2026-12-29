@@ -30,13 +30,13 @@ class StoreItem {
   final String? ends;
   final Obj obj;
 
-  int get days => have ~/ aDay;
+  int get days => aDay == 0 ? 0 : have ~/ aDay;
 
   /// Under a week, and nothing on the way: it goes into the basket by itself.
   bool get toBuy => days < 7 && coming == 0;
   int get buys => ((aDay * 21 - have) / 10).ceil() * 10;
 
-  StoreItem copyWith({int? have, int? coming}) => StoreItem(
+  StoreItem copyWith({int? have, int? coming, String? ends}) => StoreItem(
     id,
     name,
     unit,
@@ -46,7 +46,7 @@ class StoreItem {
     rupees,
     shelf: shelf,
     coming: coming ?? this.coming,
-    ends: ends,
+    ends: ends ?? this.ends,
     obj: obj,
   );
 }
@@ -72,6 +72,16 @@ class ItemsKeeper extends SampleDesk<List<StoreItem>> {
 
   Future<void> take(String id, int n) =>
       change((all) => all.withOne((i) => i.id == id, (i) => i.copyWith(have: i.have - n)));
+
+  /// [count] came in. [ends]: "18 Jul", when it has to go out before the others.
+  Future<void> arrived(String name, int count, {String? ends}) => change(
+    (all) => all.withOne((i) => i.name == name, (i) => i.copyWith(have: i.have + count, coming: 0, ends: ends)),
+  );
+
+  Future<void> add(StoreItem item) => change((all) => [...all, item]);
+
+  /// Everybody the store buys from.
+  static List<String> suppliers(List<StoreItem> all) => {for (final i in all) i.from}.toList();
 
   /// The basket is sent, so the same thing is not ordered twice.
   Future<void> ordered() => change((all) => all.withOne((i) => i.toBuy, (i) => i.copyWith(coming: i.buys)));

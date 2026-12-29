@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/admissions.dart';
+import '../../shared/bills.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
@@ -33,6 +34,27 @@ class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
   Future<void> _clean(WardBed b) async {
     final done = await attempt(() => ref.read(wardProvider.notifier).set(b.no, PlaceState.free, ''));
     if (done && mounted) context.toast(context.words.hospitalIsClean(b.no));
+  }
+
+  /// To another free bed, on any ward. The bill goes along.
+  Future<void> _move(WardBed b) async {
+    final w = context.words;
+    final to = await context.askOne(
+      w.hospitalMoveTo(b.name!.split(' ').first),
+      [
+        for (final f in ref.read(wardProvider).value ?? const <WardBed>[])
+          if (f.state == PlaceState.free) f,
+      ],
+      say: (f) => w.hospitalBed(f.no),
+      sub: (f) => [f.ward, ?f.news].join(', '),
+      obj: (_) => Obj.bed,
+    );
+    if (to == null || !mounted) return;
+    final ok = await attempt(() async {
+      await ref.read(wardProvider.notifier).move(b.no, to.no);
+      await ref.read(staysProvider.notifier).move(b.no, to.no);
+    });
+    if (ok && mounted) context.toast(w.hospitalMoved(b.name!, to.no));
   }
 
   void _open(WardBed b) {
@@ -75,14 +97,23 @@ class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
       else if (b.state == PlaceState.cleaning)
         EmdButton(w.hospitalItIsClean, wide: true, onPressed: busy ? null : () => then(() => _clean(b)))
       else if (b.state == PlaceState.leaving)
-        EmdButton.secondary(w.hospitalLeaving, wide: true, onPressed: () => this.context.open('mgLeaving')),
+        EmdButton.secondary(w.hospitalLeaving, wide: true, onPressed: () => this.context.open('mgLeaving'))
+      else if (b.isUsed)
+        EmdButton.secondary(
+          w.hospitalMove,
+          icon: EmdIcons.arrowRepeat,
+          wide: true,
+          onPressed: busy ? null : () => then(() => _move(b)),
+        ),
     ];
   }
 
   @override
   Widget build(BuildContext context) {
     final w = context.words;
-    ref.watch(bedAsksProvider);
+    ref
+      ..watch(bedAsksProvider)
+      ..watch(staysProvider);
     final asks = _asks;
     return CarePage(
       w.hospitalBeds,

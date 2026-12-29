@@ -256,5 +256,6 @@
   "tillPassTo": "अब किसके पास",
   "tillPassBoth": "हम दोनों ने गिना",
   "tillPassed": "दराज़ अब {name} के पास है",
-  "tillPassLast": "{name} ने {time} पर {sum} के साथ ली"
+  "tillPassLast": "{name} ने {time} पर {sum} के साथ ली",
+  "operationBy": "ऑपरेशन कौन करेगा"
 }

@@ -26,6 +26,9 @@ class StockItem {
     this.shelf = 'B3',
     this.ordered = 0,
     this.obj = Obj.tablet,
+    this.price = 0,
+    this.free = false,
+    this.h1 = false,
   });
   final String id, name, shelf;
   final Obj obj;
@@ -35,6 +38,21 @@ class StockItem {
   final List<Batch> batches;
   final int ordered;
 
+  /// In rupees for one: a tablet, a sachet, a pen.
+  final double price;
+
+  /// May be sold without a prescription. For a lawyer and a pharmacist to confirm: which medicines are on this list.
+  final bool free;
+
+  /// It goes into the H1 register.
+  final bool h1;
+
+  /// What is given next: the batch that ends first, but not before the course of [days] is over.
+  Batch? next({int days = 0}) => ([
+    for (final b in batches)
+      if (!b.held && b.have > 0 && b.months * 30 >= days && b.months > 0) b,
+  ]..sort((a, b) => a.months.compareTo(b.months))).firstOrNull;
+
   int get have => batches.where((b) => !b.held).fold(0, (a, b) => a + b.have);
   int get days => aDay == 0 ? 999 : (have / aDay).floor();
   bool get low => days < 7;
@@ -42,8 +60,18 @@ class StockItem {
   /// A batch that ends before it can be sold.
   bool get ending => batches.any((b) => !b.held && b.months <= 2);
 
-  StockItem copyWith({List<Batch>? batches, int? ordered}) =>
-      StockItem(id, name, aDay, batches ?? this.batches, shelf: shelf, ordered: ordered ?? this.ordered, obj: obj);
+  StockItem copyWith({List<Batch>? batches, int? ordered}) => StockItem(
+    id,
+    name,
+    aDay,
+    batches ?? this.batches,
+    shelf: shelf,
+    ordered: ordered ?? this.ordered,
+    obj: obj,
+    price: price,
+    free: free,
+    h1: h1,
+  );
 }
 
 final stockProvider = AsyncNotifierProvider<StockKeeper, List<StockItem>>(StockKeeper.new);
@@ -51,14 +79,14 @@ final stockProvider = AsyncNotifierProvider<StockKeeper, List<StockItem>>(StockK
 class StockKeeper extends SampleDesk<List<StockItem>> {
   @override
   List<StockItem> filled() => const [
-    StockItem('ors', 'ORS sachets', 14, [], shelf: 'A1', obj: Obj.water),
-    StockItem('metformin', 'Metformin 500 mg', 60, [Batch('MT2207', 'Nov 2027', 17, 240)]),
+    StockItem('ors', 'ORS sachets', 14, [], shelf: 'A1', obj: Obj.water, price: 22, free: true),
+    StockItem('metformin', 'Metformin 500 mg', 60, [Batch('MT2207', 'Nov 2027', 17, 240)], price: 2),
     StockItem('telmisartan', 'Telmisartan 40 mg', 15, [
       Batch('TL4102', 'Jun 2026', 0, 15),
       Batch('TL4409', 'Aug 2026', 2, 15),
       Batch('TL5120', 'Feb 2028', 20, 60),
-    ]),
-    StockItem('pantoprazole', 'Pantoprazole 40 mg', 1, [Batch('PN3307', 'Jul 2026', 1, 45)], shelf: 'B1'),
+    ], price: 7),
+    StockItem('pantoprazole', 'Pantoprazole 40 mg', 1, [Batch('PN3307', 'Jul 2026', 1, 45)], shelf: 'B1', price: 9),
     StockItem(
       'insulin',
       'Insulin glargine pen',
@@ -66,15 +94,69 @@ class StockKeeper extends SampleDesk<List<StockItem>> {
       [Batch('IG7745', 'Aug 2026', 2, 6)],
       shelf: 'Fridge',
       obj: Obj.injection,
+      price: 640,
     ),
-    StockItem('amlodipine', 'Amlodipine 5 mg', 4, [Batch('AM1190', 'Jul 2027', 13, 120)]),
-    StockItem('paracetamol', 'Paracetamol 650 mg', 22, [Batch('PC8841', 'Mar 2028', 21, 900)], shelf: 'A2'),
+    StockItem('amlodipine', 'Amlodipine 5 mg', 4, [Batch('AM1190', 'Jul 2027', 13, 120)], price: 3),
+    StockItem(
+      'paracetamol',
+      'Paracetamol 650 mg',
+      22,
+      [Batch('PC8841', 'Mar 2028', 21, 900)],
+      shelf: 'A2',
+      price: 2,
+      free: true,
+    ),
+    StockItem(
+      'pregabalin',
+      'Pregabalin 75 mg',
+      3,
+      [Batch('PG2214', 'Jan 2028', 19, 90)],
+      shelf: 'Locked',
+      price: 11.3,
+      h1: true,
+    ),
+    StockItem('cefixime', 'Cefixime 200 mg', 2, [Batch('CX0931', 'Oct 2027', 16, 60)], price: 12, h1: true),
+    StockItem(
+      'bandage',
+      'Crepe bandage',
+      1,
+      [Batch('BD110', 'Dec 2029', 42, 24)],
+      shelf: 'C1',
+      obj: Obj.bandage,
+      price: 85,
+      free: true,
+    ),
+    StockItem(
+      'saline',
+      'Saline nose drops',
+      1,
+      [Batch('SN402', 'Sep 2027', 15, 18)],
+      shelf: 'C2',
+      obj: Obj.syrup,
+      price: 60,
+      free: true,
+    ),
   ];
   @override
   List<StockItem> empty() => const [];
 
   Future<void> order(Iterable<String> ids) =>
       change((all) => all.withOne((s) => ids.contains(s.id), (s) => s.copyWith(ordered: (s.aDay * 30).ceil())));
+
+  /// [count] of a medicine left the shelf.
+  Future<void> use(String name, int count, int days) => change(
+    (all) => all.withOne((s) => s.name == name, (s) {
+      final from = s.next(days: days);
+      return from == null
+          ? s
+          : s.copyWith(
+              batches: s.batches.withOne(
+                (b) => b == from,
+                (b) => Batch(b.no, b.ends, b.months, b.have > count ? b.have - count : 0),
+              ),
+            );
+    }),
+  );
   Future<void> hold(String id, String batch) => change(
     (all) => all.withOne(
       (s) => s.id == id,
@@ -83,64 +165,6 @@ class StockKeeper extends SampleDesk<List<StockItem>> {
       ),
     ),
   );
-}
-
-/// A line of the register for medicines of Schedule H1. Kept for three years. For a lawyer to confirm.
-typedef H1Line = ({int no, String day, String patient, String medicine, int count, String doctor, bool whole});
-
-final registerProvider = AsyncNotifierProvider<RegisterKeeper, List<H1Line>>(RegisterKeeper.new);
-
-class RegisterKeeper extends SampleDesk<List<H1Line>> {
-  @override
-  List<H1Line> filled() => const [
-    (
-      no: 412,
-      day: '12 Jun',
-      patient: 'Imran Shaikh',
-      medicine: 'Tramadol 50 mg',
-      count: 10,
-      doctor: 'Dr. Arjun Kulkarni',
-      whole: true,
-    ),
-    (
-      no: 411,
-      day: '12 Jun',
-      patient: 'Hema Dixit',
-      medicine: 'Cefixime 200 mg',
-      count: 10,
-      doctor: 'Dr. Neha Sheikh',
-      whole: false,
-    ),
-    (
-      no: 410,
-      day: '11 Jun',
-      patient: 'Javed Ansari',
-      medicine: 'Alprazolam 0.25 mg',
-      count: 15,
-      doctor: 'Dr. Neha Sheikh',
-      whole: true,
-    ),
-    (
-      no: 409,
-      day: '11 Jun',
-      patient: 'Usha Gore',
-      medicine: 'Zolpidem 5 mg',
-      count: 10,
-      doctor: 'Dr. Arjun Kulkarni',
-      whole: true,
-    ),
-    (
-      no: 408,
-      day: '10 Jun',
-      patient: 'Vinod Hegde',
-      medicine: 'Cefpodoxime 200 mg',
-      count: 14,
-      doctor: 'Dr. Arjun Kulkarni',
-      whole: true,
-    ),
-  ];
-  @override
-  List<H1Line> empty() => const [];
 }
 
 /// What a ward asks for: by bed, or for its cupboard.

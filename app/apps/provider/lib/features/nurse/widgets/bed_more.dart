@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/bills.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/leavers.dart';
 import '../../../shared/ward.dart';
@@ -35,8 +36,12 @@ class _BedMoreState extends ConsumerState<_BedMore> with Busy {
       sub: (b) => b.news,
       obj: (_) => Obj.bed,
     );
-    if (to == null || !mounted || !await attempt(() => ref.read(wardProvider.notifier).move(widget.bed, to.no))) return;
-    if (!mounted) return;
+    if (to == null || !mounted) return;
+    final ok = await attempt(() async {
+      await ref.read(wardProvider.notifier).move(widget.bed, to.no);
+      await ref.read(staysProvider.notifier).move(widget.bed, to.no); // the bill goes along
+    });
+    if (!ok || !mounted) return;
     context
       ..toast(w.nurseMoved(to.no))
       ..closeSheet<void>();
@@ -54,6 +59,7 @@ class _BedMoreState extends ConsumerState<_BedMore> with Busy {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(staysProvider);
     final w = context.words, all = ref.watch(myWardProvider).value ?? const <WardBed>[];
     final b = all.where((b) => b.no == widget.bed).firstOrNull;
     final leaver = ref.watch(leaversProvider).value?.where((l) => l.bed == widget.bed).firstOrNull;
