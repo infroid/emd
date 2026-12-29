@@ -12,7 +12,7 @@ import 'medicine_schedule.dart';
 import 'medicine_side.dart';
 import 'medicine_status.dart';
 
-abstract final class _Scalar1473 {
+abstract final class _Scalar1483 {
   static mapped1.Day read(Object? value) {
     if (!_matches42(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -98,7 +98,7 @@ class Medicine {
     device: json.containsKey("device") ? MedicineDevice.fromJson(json["device"]) : null,
     schedule: json.containsKey("schedule") ? MedicineSchedule.fromJson(json["schedule"] as Map<String, Object?>) : null,
     food: json.containsKey("food") ? FoodTiming.fromJson(json["food"]) : null,
-    startsOn: json.containsKey("startsOn") ? _Scalar1473.read(json["startsOn"]) : null,
+    startsOn: json.containsKey("startsOn") ? _Scalar1483.read(json["startsOn"]) : null,
     courseDays: json.containsKey("courseDays") ? json["courseDays"] as int : null,
     prescriber: json.containsKey("prescriber")
         ? MedicinePrescriber.fromJson(json["prescriber"] as Map<String, Object?>)
@@ -207,7 +207,7 @@ class Medicine {
     if (this.startsOn != null)
       "startsOn": switch (this.startsOn) {
         null => null,
-        final item => _Scalar1473.write(item),
+        final item => _Scalar1483.write(item),
       },
     if (this.courseDays != null) "courseDays": this.courseDays,
     if (this.prescriber != null) "prescriber": this.prescriber?.toJson(),

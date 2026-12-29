@@ -18,9 +18,11 @@ extension LineWords on BuildContext {
   }
 
   /// What the doctor has to know of a line besides its dose: that it is new, that its dose changed, that something is missing.
-  List<Widget> marksOf(DraftMedicine line, {required bool complete}) => [
+  List<Widget> marksOf(DraftMedicine line, {required bool complete, bool twice = false}) => [
     if (line.isNew) Words.small(words.consultNew, tone: Tone.warn),
     if (line.change case final change?) Words.small(changeOf(change), tone: change.confirmed ? Tone.muted : Tone.warn),
+    if (line.allergyReason != null) Words.small(words.consultInSpite, tone: Tone.warn),
+    if (twice) Words.small(words.consultTwice, tone: Tone.warn),
     if (!complete) Words.small(words.consultIncomplete, tone: Tone.warn),
   ];
 }
@@ -44,7 +46,11 @@ class MedicineLine extends StatelessWidget {
           m,
           after: [context.restOf(m), ?context.lengthOf(m)?.toLowerCase()].where((s) => s.isNotEmpty).join(', '),
         ),
-        ...context.marksOf(line, complete: !open.contains(DraftProblemCode.lineIncomplete)),
+        ...context.marksOf(
+          line,
+          complete: !open.contains(DraftProblemCode.lineIncomplete),
+          twice: open.contains(DraftProblemCode.medicineTwice),
+        ),
       ],
       onPressed: () => openMedicine(context, visit, line),
     );

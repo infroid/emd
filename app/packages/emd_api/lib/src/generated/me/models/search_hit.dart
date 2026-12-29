@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import '../../abha/models/record_kind.dart';
 import 'thing_ref.dart';
 
-abstract final class _Scalar1436 {
+abstract final class _Scalar1446 {
   static mapped1.Day read(Object? value) {
     if (!_matches41(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -47,7 +47,7 @@ class SearchHit {
   factory SearchHit.fromJson(Map<String, Object?> json) => SearchHit(
     thing: ThingRef.fromJson(json["thing"] as Map<String, Object?>),
     who: json.containsKey("who") ? json["who"] as String : null,
-    date: json.containsKey("date") ? _Scalar1436.read(json["date"]) : null,
+    date: json.containsKey("date") ? _Scalar1446.read(json["date"]) : null,
     recordKind: json.containsKey("recordKind") ? RecordKind.fromJson(json["recordKind"]) : null,
     speciality: json.containsKey("speciality") ? json["speciality"] as String : null,
     form: json.containsKey("form") ? json["form"] as String : null,
@@ -87,7 +87,7 @@ class SearchHit {
     if (this.date != null)
       "date": switch (this.date) {
         null => null,
-        final item => _Scalar1436.write(item),
+        final item => _Scalar1446.write(item),
       },
     if (this.recordKind != null) "recordKind": this.recordKind?.toJson(),
     if (this.speciality != null) "speciality": this.speciality,

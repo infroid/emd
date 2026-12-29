@@ -1227,14 +1227,6 @@ class AppWordsEn extends AppWords {
   String get consultClashesNotChecked => 'Clashes between medicines are not checked.';
 
   @override
-  String consultNoneByName(String allergy) {
-    return 'Name search: no $allergy';
-  }
-
-  @override
-  String get consultBrandsNotChecked => 'Brands, clashes not checked';
-
-  @override
   String get consultNew => 'New';
 
   @override
@@ -1560,6 +1552,108 @@ class AppWordsEn extends AppWords {
   String consultCode(String name) {
     return 'Code for the visit of $name';
   }
+
+  @override
+  String get consultTwice => 'One medicine is on it twice';
+
+  @override
+  String consultTogether(String total) {
+    return 'Together $total a day';
+  }
+
+  @override
+  String consultAlsoThere(String line) {
+    return 'Also on it: $line';
+  }
+
+  @override
+  String get consultKeepBoth => 'Keep both, on purpose';
+
+  @override
+  String consultUncheckedMany(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n allergies were not checked',
+      one: 'One allergy was not checked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consultLookUnchecked => 'Look at what was not checked';
+
+  @override
+  String get consultWhatChecked => 'What was checked';
+
+  @override
+  String get consultInSpite => 'Given in spite of the allergy';
+
+  @override
+  String consultNoClash(String names) {
+    return 'No clash with $names';
+  }
+
+  @override
+  String get consultNoClashShort => 'No clash';
+
+  @override
+  String get consultNotChecked => 'Not checked';
+
+  @override
+  String consultNotCheckedFor(String names) {
+    return '$names: not checked';
+  }
+
+  @override
+  String get consultClashesShort => 'Clashes between medicines not checked';
+
+  @override
+  String get consultClashes => 'Clashes between medicines';
+
+  @override
+  String get consultSameTwice => 'Same medicine twice';
+
+  @override
+  String get consultNo => 'No';
+
+  @override
+  String get consultOnPurpose => 'On purpose';
+
+  @override
+  String get consultNotOnList => 'Not on the list';
+
+  @override
+  String get consultFamilyAndBrands => 'Family and brands';
+
+  @override
+  String consultMedicinesMany(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n medicines', one: '1 medicine');
+    return '$_temp0';
+  }
+
+  @override
+  String get consultLooked => 'I looked at what was not checked';
+
+  @override
+  String get consultGiveAllTheSame => 'Give it all the same';
+
+  @override
+  String consultWhyGive(String medicine) {
+    return 'Why $medicine all the same?';
+  }
+
+  @override
+  String get consultStaysInRecord => 'Your reason stays in the record.';
+
+  @override
+  String get consultTookBefore => 'Took it before without harm';
+
+  @override
+  String get consultNoOther => 'No other choice';
+
+  @override
+  String get consultDoubtful => 'The allergy is doubtful';
 
   @override
   String dayOver(String date, int seen, int waiting) {
@@ -6848,4 +6942,10 @@ class AppWordsEn extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String get reasonWhy => 'Why';
+
+  @override
+  String get reasonOwn => 'In your words';
 }

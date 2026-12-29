@@ -30,6 +30,7 @@ export 'src/local/phone.dart';
 export 'src/local/phone_tools.dart';
 export 'src/local/plan.dart';
 export 'src/local/readings.dart';
+export 'src/mock/medicine_check.dart' show allergyHits, allergyIsOnList, sameMedicine;
 export 'src/mock/mock_switches.dart';
 export 'src/net/again.dart';
 export 'src/net/api.dart' show SessionKeeper, mockServerProvider, newKey, sessionProvider, usesMock;

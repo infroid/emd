@@ -74,6 +74,13 @@ Object? _recordAllergies(MockCall c) {
   ];
   if (status == 'not_asked') throw const No.fields({'status': 'pick_one'});
   if (status == 'known' && names.isEmpty) throw const No.fields({'names': 'required'});
+  if ('${(visit['allergies'] as Json)['names']}' != '$names') {
+    // what was said about another allergy does not count for this one
+    final draft = visit['draft'] as Json..['uncheckedSeen'] = false;
+    for (final line in jsons(draft['medicines'])) {
+      line.remove('allergyReason');
+    }
+  }
   visit['allergies'] = {'status': status, 'names': status == 'known' ? names : <String>[]};
   checkDraft(visit);
   return visit;

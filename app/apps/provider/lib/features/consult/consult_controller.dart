@@ -18,6 +18,15 @@ extension VisitFacts on ClinicVisit {
 extension LineFacts on DraftMedicine {
   bool get toConfirm => change != null && !change!.confirmed;
   bool get isNew => comparedToLast == MedicineComparison.new2;
+
+  /// The line as it stands, to be sent back. What the doctor said about it goes with it.
+  DraftMedicineInput asInput({bool? changeConfirmed, String? allergyReason, bool? bothOnPurpose}) => DraftMedicineInput(
+    id: id,
+    medicine: medicine,
+    changeConfirmed: changeConfirmed ?? change?.confirmed ?? false,
+    allergyReason: allergyReason ?? this.allergyReason,
+    bothOnPurpose: bothOnPurpose ?? this.bothOnPurpose,
+  );
 }
 
 /// What stops the signature, the server's reasons first and in its order.
@@ -40,27 +49,30 @@ List<DraftProblem> whatStops(ClinicVisit visit) {
 class DraftEdit {
   DraftEdit(VisitDraft d)
     : clinicNote = d.clinicNote,
-      medicines = [
-        for (final m in d.medicines)
-          DraftMedicineInput(id: m.id, medicine: m.medicine, changeConfirmed: m.change?.confirmed ?? false),
-      ],
+      medicines = [for (final m in d.medicines) m.asInput()],
       diagnoses = [...d.diagnoses],
       tests = [...d.tests],
       testsInMonths = d.testsInMonths,
       advice = d.advice,
       nextVisitInDays = d.nextVisitInDays,
-      remindPatient = d.remindPatient;
+      remindPatient = d.remindPatient,
+      uncheckedSeen = d.uncheckedSeen;
 
   String? clinicNote, advice;
   List<DraftMedicineInput> medicines;
   List<VisitDiagnosis> diagnoses;
   List<String> tests;
   int? testsInMonths, nextVisitInDays;
-  bool remindPatient;
+  bool remindPatient, uncheckedSeen;
 
   /// The yes of the doctor to the line as it stands.
-  void confirm(DraftMedicine line) =>
-      _put(line.id, DraftMedicineInput(id: line.id, medicine: line.medicine, changeConfirmed: true));
+  void confirm(DraftMedicine line) => _put(line.id, line.asInput(changeConfirmed: true));
+
+  /// Given in spite of the allergy. The reason stays in the record.
+  void giveAllTheSame(DraftMedicine line, String reason) => _put(line.id, line.asInput(allergyReason: reason));
+
+  /// The same medicine stands on two lines, and it should.
+  void keepBoth(DraftMedicine line) => _put(line.id, line.asInput(bothOnPurpose: true));
 
   /// Another dose or another medicine on the same line. A yes to what stood there before does not count for it.
   void replace(String id, PrescribedMedicine medicine) =>
@@ -80,6 +92,7 @@ class DraftEdit {
     advice: advice,
     nextVisitInDays: nextVisitInDays,
     remindPatient: remindPatient,
+    uncheckedSeen: uncheckedSeen,
   );
 }
 

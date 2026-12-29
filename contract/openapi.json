@@ -10341,6 +10341,8 @@
      "diagnoses",
      "tests",
      "remindPatient",
+     "uncheckedAllergies",
+     "uncheckedSeen",
      "problems"
     ],
     "properties": {
@@ -10385,6 +10387,17 @@
      "remindPatient": {
       "type": "boolean",
       "description": "Remind the patient of the next visit, if they allow messages"
+     },
+     "uncheckedAllergies": {
+      "type": "array",
+      "description": "Allergies of the patient that no family on the list of the server covers, so no medicine was checked against them. The app names\nthem and never says that there is no clash. Empty without a medicine\n",
+      "items": {
+       "type": "string"
+      }
+     },
+     "uncheckedSeen": {
+      "type": "boolean",
+      "description": "The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now"
      },
      "problems": {
       "type": "array",
@@ -10437,6 +10450,10 @@
      },
      "remindPatient": {
       "type": "boolean"
+     },
+     "uncheckedSeen": {
+      "type": "boolean",
+      "description": "Only counts for the medicines that the last answer had. Left out: no"
      }
     }
    },
@@ -10467,6 +10484,14 @@
      },
      "change": {
       "$ref": "#/components/schemas/DoseChange"
+     },
+     "allergyReason": {
+      "type": "string",
+      "description": "Why the doctor gives it in spite of the allergy. It is kept with the prescription"
+     },
+     "bothOnPurpose": {
+      "type": "boolean",
+      "description": "The doctor wants this medicine on two lines. Left out: no"
      }
     }
    },
@@ -10487,6 +10512,14 @@
      "changeConfirmed": {
       "type": "boolean",
       "description": "The doctor has seen `change` and says that it is right. It only counts for a line that is sent exactly as the last answer had it.\nAny other line with a change comes back unconfirmed.\n"
+     },
+     "allergyReason": {
+      "type": "string",
+      "description": "Only counts for a line that has its medicine already. Another medicine needs a reason of its own"
+     },
+     "bothOnPurpose": {
+      "type": "boolean",
+      "description": "Only counts while both lines are as the last answer had them"
      }
     }
    },
@@ -10669,22 +10702,31 @@
      },
      "draftMedicineId": {
       "type": "string",
-      "description": "The line, for `line_incomplete`, `change_not_confirmed` and `allergy_hit`"
+      "description": "The line, for `line_incomplete`, `change_not_confirmed`, `allergy_hit` and `medicine_twice`"
      },
      "allergy": {
       "type": "string",
-      "description": "The allergy that was hit, for `allergy_hit`"
+      "description": "The allergy that was hit, for `allergy_hit`, or that was not checked, for `allergy_not_checked`"
+     },
+     "otherMedicineId": {
+      "type": "string",
+      "description": "The line above it with the same medicine, for `medicine_twice`"
+     },
+     "perDay": {
+      "$ref": "#/components/schemas/DailyDose"
      }
     }
    },
    "DraftProblemCode": {
     "type": "string",
-    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the name fits an allergy, or a group such as penicillin. Only names are compared. Brand names, and medicines that\ndo not go together, are not checked, and the app says so.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nA clinician has to check these rules and the groups.\n",
+    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.\n`medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.\n`perDay` is what they come to together, when the server is sure of it.\n`allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nMedicines that do not go together are not checked, and the app says so.\nA clinician has to check these rules, the families and the brands.\n",
     "enum": [
      "nothing_written",
      "line_incomplete",
      "change_not_confirmed",
      "allergy_hit",
+     "medicine_twice",
+     "allergy_not_checked",
      "allergies_not_asked"
     ]
    },

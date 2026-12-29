@@ -1219,14 +1219,6 @@ class AppWordsHi extends AppWords {
   String get consultClashesNotChecked => 'दवाओं का आपसी टकराव नहीं जाँचा गया।';
 
   @override
-  String consultNoneByName(String allergy) {
-    return 'नाम की खोज: $allergy नहीं';
-  }
-
-  @override
-  String get consultBrandsNotChecked => 'ब्रांड, टकराव नहीं जाँचे';
-
-  @override
   String get consultNew => 'नई';
 
   @override
@@ -1545,6 +1537,107 @@ class AppWordsHi extends AppWords {
   String consultCode(String name) {
     return '$name की मुलाकात का कोड';
   }
+
+  @override
+  String get consultTwice => 'एक दवा दो बार लिखी है';
+
+  @override
+  String consultTogether(String total) {
+    return 'दोनों मिलाकर दिन में $total';
+  }
+
+  @override
+  String consultAlsoThere(String line) {
+    return 'यह भी लिखा है: $line';
+  }
+
+  @override
+  String get consultKeepBoth => 'दोनों रखें, जानकर लिखा है';
+
+  @override
+  String consultUncheckedMany(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n एलर्जी जाँची नहीं गईं',
+      one: 'एक एलर्जी जाँची नहीं गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consultLookUnchecked => 'देखें क्या जाँचा नहीं गया';
+
+  @override
+  String get consultWhatChecked => 'क्या जाँचा गया';
+
+  @override
+  String get consultInSpite => 'एलर्जी के बावजूद दी';
+
+  @override
+  String consultNoClash(String names) {
+    return '$names से टकराव नहीं';
+  }
+
+  @override
+  String get consultNoClashShort => 'टकराव नहीं';
+
+  @override
+  String get consultNotChecked => 'जाँचा नहीं गया';
+
+  @override
+  String consultNotCheckedFor(String names) {
+    return '$names: जाँचा नहीं गया';
+  }
+
+  @override
+  String get consultClashesShort => 'दवाओं के आपसी टकराव जाँचे नहीं गए';
+
+  @override
+  String get consultClashes => 'दवाओं के आपसी टकराव';
+
+  @override
+  String get consultSameTwice => 'एक ही दवा दो बार';
+
+  @override
+  String get consultNo => 'नहीं';
+
+  @override
+  String get consultOnPurpose => 'जानकर लिखा है';
+
+  @override
+  String get consultNotOnList => 'सूची में नहीं';
+
+  @override
+  String get consultFamilyAndBrands => 'दवा का परिवार और ब्रांड';
+
+  @override
+  String consultMedicinesMany(int n) {
+    return '$n दवाएँ';
+  }
+
+  @override
+  String get consultLooked => 'जो जाँचा नहीं गया, वह मैंने देखा';
+
+  @override
+  String get consultGiveAllTheSame => 'फिर भी दें';
+
+  @override
+  String consultWhyGive(String medicine) {
+    return 'फिर भी $medicine क्यों?';
+  }
+
+  @override
+  String get consultStaysInRecord => 'आपका कारण रिकॉर्ड में रहता है।';
+
+  @override
+  String get consultTookBefore => 'पहले ली, कोई नुकसान नहीं हुआ';
+
+  @override
+  String get consultNoOther => 'और कोई विकल्प नहीं';
+
+  @override
+  String get consultDoubtful => 'एलर्जी पक्की नहीं है';
 
   @override
   String dayOver(String date, int seen, int waiting) {
@@ -6782,4 +6875,10 @@ class AppWordsHi extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String get reasonWhy => 'क्यों';
+
+  @override
+  String get reasonOwn => 'अपने शब्दों में';
 }

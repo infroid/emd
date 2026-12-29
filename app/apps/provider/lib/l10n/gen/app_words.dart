@@ -1859,18 +1859,6 @@ abstract class AppWords {
   /// **'Clashes between medicines are not checked.'**
   String get consultClashesNotChecked;
 
-  /// No description provided for @consultNoneByName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name search: no {allergy}'**
-  String consultNoneByName(String allergy);
-
-  /// No description provided for @consultBrandsNotChecked.
-  ///
-  /// In en, this message translates to:
-  /// **'Brands, clashes not checked'**
-  String get consultBrandsNotChecked;
-
   /// No description provided for @consultNew.
   ///
   /// In en, this message translates to:
@@ -2410,6 +2398,168 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Code for the visit of {name}'**
   String consultCode(String name);
+
+  /// No description provided for @consultTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'One medicine is on it twice'**
+  String get consultTwice;
+
+  /// No description provided for @consultTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Together {total} a day'**
+  String consultTogether(String total);
+
+  /// No description provided for @consultAlsoThere.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on it: {line}'**
+  String consultAlsoThere(String line);
+
+  /// No description provided for @consultKeepBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep both, on purpose'**
+  String get consultKeepBoth;
+
+  /// No description provided for @consultUncheckedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One allergy was not checked} other{{n} allergies were not checked}}'**
+  String consultUncheckedMany(int n);
+
+  /// No description provided for @consultLookUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at what was not checked'**
+  String get consultLookUnchecked;
+
+  /// No description provided for @consultWhatChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'What was checked'**
+  String get consultWhatChecked;
+
+  /// No description provided for @consultInSpite.
+  ///
+  /// In en, this message translates to:
+  /// **'Given in spite of the allergy'**
+  String get consultInSpite;
+
+  /// No description provided for @consultNoClash.
+  ///
+  /// In en, this message translates to:
+  /// **'No clash with {names}'**
+  String consultNoClash(String names);
+
+  /// No description provided for @consultNoClashShort.
+  ///
+  /// In en, this message translates to:
+  /// **'No clash'**
+  String get consultNoClashShort;
+
+  /// No description provided for @consultNotChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get consultNotChecked;
+
+  /// No description provided for @consultNotCheckedFor.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}: not checked'**
+  String consultNotCheckedFor(String names);
+
+  /// No description provided for @consultClashesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Clashes between medicines not checked'**
+  String get consultClashesShort;
+
+  /// No description provided for @consultClashes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clashes between medicines'**
+  String get consultClashes;
+
+  /// No description provided for @consultSameTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'Same medicine twice'**
+  String get consultSameTwice;
+
+  /// No description provided for @consultNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get consultNo;
+
+  /// No description provided for @consultOnPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'On purpose'**
+  String get consultOnPurpose;
+
+  /// No description provided for @consultNotOnList.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the list'**
+  String get consultNotOnList;
+
+  /// No description provided for @consultFamilyAndBrands.
+  ///
+  /// In en, this message translates to:
+  /// **'Family and brands'**
+  String get consultFamilyAndBrands;
+
+  /// No description provided for @consultMedicinesMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 medicine} other{{n} medicines}}'**
+  String consultMedicinesMany(int n);
+
+  /// No description provided for @consultLooked.
+  ///
+  /// In en, this message translates to:
+  /// **'I looked at what was not checked'**
+  String get consultLooked;
+
+  /// No description provided for @consultGiveAllTheSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it all the same'**
+  String get consultGiveAllTheSame;
+
+  /// No description provided for @consultWhyGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Why {medicine} all the same?'**
+  String consultWhyGive(String medicine);
+
+  /// No description provided for @consultStaysInRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Your reason stays in the record.'**
+  String get consultStaysInRecord;
+
+  /// No description provided for @consultTookBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Took it before without harm'**
+  String get consultTookBefore;
+
+  /// No description provided for @consultNoOther.
+  ///
+  /// In en, this message translates to:
+  /// **'No other choice'**
+  String get consultNoOther;
+
+  /// No description provided for @consultDoubtful.
+  ///
+  /// In en, this message translates to:
+  /// **'The allergy is doubtful'**
+  String get consultDoubtful;
 
   /// No description provided for @dayOver.
   ///
@@ -10396,6 +10546,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{state, select, taken{In use} free{Free} cleaning{Being cleaned} held{Held} leaving{Leaving} bad{Needs a person} other{}}'**
   String bedState(String state);
+
+  /// No description provided for @reasonWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why'**
+  String get reasonWhy;
+
+  /// No description provided for @reasonOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'In your words'**
+  String get reasonOwn;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

@@ -66,6 +66,10 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
         const Gap.s(),
         EmdFactLines([
           FactLine(w.consultAllergies, context.allergyLine(_visit.allergies)),
+          for (final m in d.medicines)
+            if (m.allergyReason case final reason?) FactLine(m.medicine.name, reason, Tone.warn),
+          if (d.uncheckedAllergies.isNotEmpty)
+            FactLine(w.consultNotChecked, d.uncheckedAllergies.map(firstLetterUp).join(', '), Tone.warn),
           if (d.diagnoses.isNotEmpty) FactLine(w.consultDiagnosis, d.diagnoses.map(context.diagnosisOf).join(', ')),
           if (d.tests.isNotEmpty) FactLine(context.testsWhen(d.testsInMonths), d.tests.join(', ')),
           if (d.advice != null) FactLine(w.consultAdvice, d.advice!),

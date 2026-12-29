@@ -166,15 +166,6 @@
   },
   "consultChangeOrRemove": "Change or remove it before you sign.",
   "consultClashesNotChecked": "Clashes between medicines are not checked.",
-  "consultNoneByName": "Name search: no {allergy}",
-  "@consultNoneByName": {
-    "placeholders": {
-      "allergy": {
-        "type": "String"
-      }
-    }
-  },
-  "consultBrandsNotChecked": "Brands, clashes not checked",
   "consultNew": "New",
   "consultIncomplete": "Not complete",
   "consultPerDay": "Was {was}, now {now} daily",
@@ -460,5 +451,81 @@
         "type": "String"
       }
     }
-  }
+  },
+  "consultTwice": "One medicine is on it twice",
+  "consultTogether": "Together {total} a day",
+  "@consultTogether": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAlsoThere": "Also on it: {line}",
+  "@consultAlsoThere": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "consultKeepBoth": "Keep both, on purpose",
+  "consultUncheckedMany": "{n, plural, =1{One allergy was not checked} other{{n} allergies were not checked}}",
+  "@consultUncheckedMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultLookUnchecked": "Look at what was not checked",
+  "consultWhatChecked": "What was checked",
+  "consultInSpite": "Given in spite of the allergy",
+  "consultNoClash": "No clash with {names}",
+  "@consultNoClash": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "consultNoClashShort": "No clash",
+  "consultNotChecked": "Not checked",
+  "consultNotCheckedFor": "{names}: not checked",
+  "@consultNotCheckedFor": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "consultClashesShort": "Clashes between medicines not checked",
+  "consultClashes": "Clashes between medicines",
+  "consultSameTwice": "Same medicine twice",
+  "consultNo": "No",
+  "consultOnPurpose": "On purpose",
+  "consultNotOnList": "Not on the list",
+  "consultFamilyAndBrands": "Family and brands",
+  "consultMedicinesMany": "{n, plural, =1{1 medicine} other{{n} medicines}}",
+  "@consultMedicinesMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultLooked": "I looked at what was not checked",
+  "consultGiveAllTheSame": "Give it all the same",
+  "consultWhyGive": "Why {medicine} all the same?",
+  "@consultWhyGive": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "consultStaysInRecord": "Your reason stays in the record.",
+  "consultTookBefore": "Took it before without harm",
+  "consultNoOther": "No other choice",
+  "consultDoubtful": "The allergy is doubtful"
 }

@@ -9,6 +9,7 @@ import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
 import 'consult_controller.dart';
 import 'widgets/allergy_sheet.dart';
+import 'widgets/checks.dart';
 import 'widgets/medicine_line.dart';
 import 'widgets/medicine_sheet.dart';
 import 'widgets/rest_of_draft.dart';
@@ -56,6 +57,9 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
     if (line != null) {
       return EmdButton(w.consultCheck(line.medicine.name), onPressed: () => openMedicine(context, visit, line));
     }
+    if (problem?.code == DraftProblemCode.allergyNotChecked) {
+      return EmdButton(w.consultLookUnchecked, onPressed: () => context.sheet<void>((_) => ChecksSheet(visit.id)));
+    }
     if (problem?.code == DraftProblemCode.allergiesNotAsked) {
       return EmdButton(w.consultAskAllergies, onPressed: () => context.sheet<void>((_) => AllergySheet(visit)));
     }
@@ -84,7 +88,7 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
         EmdSlab(children: [for (final line in lines) MedicineLine(visit, line)]),
         const Gap(),
       ],
-      _NotChecked(visit, stops),
+      Checks(visit),
     ];
   }
 
@@ -96,6 +100,8 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
       DraftProblemCode.lineIncomplete => w.consultIncompleteMany(many),
       DraftProblemCode.changeNotConfirmed => w.consultChangedMany(many),
       DraftProblemCode.allergyHit => w.consultCannotStay(many),
+      DraftProblemCode.medicineTwice => w.consultTwice,
+      DraftProblemCode.allergyNotChecked => w.consultUncheckedMany(many),
       DraftProblemCode.allergiesNotAsked => w.consultAllergiesFirst,
     };
   }
@@ -104,39 +110,5 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
   String _from(AppWords w, ClinicVisit visit) {
     if (visit.hasDictated) return w.consultAiDraft;
     return widget.heard && visit.transcript.isEmpty ? w.consultNothingUnderstood : w.consultAiAddsNothing;
-  }
-}
-
-/// What the app compared, and what it did not. Only names can be compared.
-class _NotChecked extends StatelessWidget {
-  const _NotChecked(this.visit, this.stops);
-  final ClinicVisit visit;
-  final List<DraftProblem> stops;
-
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words, a = visit.allergies;
-    final hits = stops.where((p) => p.code == DraftProblemCode.allergyHit).toList();
-    if (hits.isNotEmpty) {
-      return Column(
-        spacing: EmdSpace.gap,
-        children: [
-          for (final hit in hits)
-            EmdNote(
-              w.consultChangeOrRemove,
-              title: w.consultHit(visit.lineOf(hit.draftMedicineId)?.medicine.name ?? '', hit.allergy ?? ''),
-              tone: Tone.bad,
-              alert: true,
-            ),
-        ],
-      );
-    }
-    if (a.status != AllergyStatus.known || visit.draft.medicines.isEmpty) {
-      return EmdNote(w.consultClashesNotChecked, tone: Tone.warn);
-    }
-    return EmdSigns([
-      SignItem(w.consultNoneByName(a.names.join(', ')), icon: EmdIcons.search),
-      SignItem(w.consultBrandsNotChecked, icon: EmdIcons.exclamationTriangle, tone: Tone.warn),
-    ]);
   }
 }

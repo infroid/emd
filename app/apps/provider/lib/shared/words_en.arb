@@ -131,5 +131,7 @@
   "allow": "Allow",
   "refuse": "Say no",
   "remind": "Remind",
-  "bedState": "{state, select, taken{In use} free{Free} cleaning{Being cleaned} held{Held} leaving{Leaving} bad{Needs a person} other{}}"
+  "bedState": "{state, select, taken{In use} free{Free} cleaning{Being cleaned} held{Held} leaving{Leaving} bad{Needs a person} other{}}",
+  "reasonWhy": "Why",
+  "reasonOwn": "In your words"
 }
