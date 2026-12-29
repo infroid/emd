@@ -82,7 +82,6 @@
   "patientsNoVaccine": "यह टीका लग चुका है",
   "patientsNotDue": "अभी समय नहीं: {when}",
   "patientsBatch": "बैच नंबर",
-  "patientsBatchWhere": "यह शीशी पर लिखा है",
   "patientsBatchNeeded": "बैच नंबर लिखें",
   "patientsWhere": "कहाँ",
   "patientsArm": "{place, select, left{बायाँ हाथ} right{दायाँ हाथ} thigh{जाँघ} other{}}",
@@ -125,12 +124,10 @@
   "patientsAskedNote": "{name} से पूछा: {question}",
   "patientsPaper": "{kind, select, home{घर जाना} refer{दूसरे अस्पताल में} against{सलाह के ख़िलाफ़} died{मृत्यु के बाद} other{}}",
   "patientsPaperSigned": "{kind, select, home{हस्ताक्षर हो गए, जा सकते हैं} refer{हस्ताक्षर हो गए, जा सकते हैं} other{हस्ताक्षर हो गए}}",
-  "patientsPaperWent": "{kind, select, home{बिलिंग, फ़ार्मेसी और मरीज़ को मिल गया।} refer{बिलिंग और परिवार को मिल गया।} against{बिलिंग और परिवार को मिल गया।} other{फ़्रंट डेस्क को मिल गया। परिवार से कोई ख़ुद मिलेगा।}}",
   "patientsLeaveNews": "{kind, select, home{घर जा रहे हैं} refer{दूसरे अस्पताल जा रहे हैं} against{सलाह के ख़िलाफ़ जा रहे हैं} died{मृत्यु हो गई} other{}}",
   "patientsLeaveLine": "{key, select, stitches{टाँके निकालना} frame{वॉकर} found{क्या था} advice{घर पर क्या करें} again{वापस कब} where{कौन सा अस्पताल} whyThere{वहाँ क्यों} travel{कैसे जाएँगे} risk{जो ख़तरे आपने समझाए} signer{किसने हस्ताक्षर किए} hour{मृत्यु का समय} cause{कारण} family{किसे बताया गया} police{पुलिस केस} other{}}",
   "patientsLeaveHint": "{key, select, found{जैसे छाती का संक्रमण, इलाज हुआ} advice{आराम, और कब फ़ोन करें} where{नाम और शहर} whyThere{जैसे दिल का ऑपरेशन चाहिए} risk{आपके अपने शब्दों में} cause{जैसा प्रमाणपत्र पर है} family{नाम और रिश्ता} other{}}",
   "patientsLeaveAnswer": "{a, select, patient{मरीज़ ने} family{परिवार ने} refused{हस्ताक्षर से मना किया} ambulance{एम्बुलेंस} own{अपनी गाड़ी} yes{हाँ} no{नहीं} other{}}",
-  "patientsFromChart": "चार्ट से। बाक़ी आप लिखें।",
   "patientsWardChart": "वार्ड चार्ट",
   "patientsRunning": "{n, plural, =0{कोई दवा नहीं} =1{1 दवा} other{{n} दवाएँ}}",
   "patientsOperations": "ऑपरेशन",
@@ -141,10 +138,10 @@
   "patientsHasSigned": "मरीज़ ने हस्ताक्षर किए",
   "patientsTalk": "आपने बात की",
   "patientsTalkedOf": "{what, select, what{क्या किया जाएगा} risks{ख़तरे} instead{और क्या हो सकता है} questions{उनके सवाल} other{}}",
-  "patientsLawyer": "कौन से शब्द ज़रूरी हैं: वकील पुष्टि करेंगे।",
   "patientsNoteLine": "{key, select, did{क्या किया गया} found{क्या मिला} blood{कितना ख़ून गया} plan{इसके बाद} other{}}",
   "patientsNoteHint": "{key, select, did{जैसे अपेंडिक्स निकाला, छोटे छेद से} found{जैसे सूजा हुआ, फटा नहीं} blood{जैसे 50 ml} plan{जैसे 6 घंटे बाद पानी} other{}}",
   "patientsSignNote": "नोट पर हस्ताक्षर करें",
   "patientsNoteSigned": "नोट पर हस्ताक्षर हो गए",
-  "patientsNoteSignedAt": "हस्ताक्षर: {when}"
+  "patientsNoteSignedAt": "हस्ताक्षर: {when}",
+  "patientsMetByPerson": "परिवार से कोई ख़ुद मिलेगा।"
 }

@@ -50,7 +50,6 @@ class DxLettersScreen extends ConsumerWidget {
                   EmdRow(
                     w.papersLetter(k.name),
                     obj: k.obj,
-                    sub: w.papersLetterWhat(k.name),
                     onPressed: () => context.open('dxLetter', {'id': id, 'kind': k.name, 'name': ?name}),
                   ),
               ],

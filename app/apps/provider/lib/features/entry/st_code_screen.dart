@@ -66,7 +66,7 @@ class _StCodeScreenState extends State<StCodeScreen> {
           center: true,
           tone: _wrong ? Tone.bad : Tone.muted,
         ),
-        if (usesMock) ...[const Gap(), EmdNote(w.entrySampleCode('407 193'))],
+        if (usesMock) Words.small(w.entrySampleCode('407 193'), center: true),
       ],
     );
   }

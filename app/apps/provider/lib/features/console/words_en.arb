@@ -1,6 +1,5 @@
 {
   "consoleChecks": "Doctors to check",
-  "consoleStaffOnly": "EMD staff only",
   "consoleNoChecks": "No doctor is waiting",
   "consoleHealth": "How we run",
   "consoleFailed": "Messages failed",

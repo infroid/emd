@@ -83,8 +83,8 @@ class _WoundSheetState extends ConsumerState<WoundSheet> {
         EmdRow(
           w.visitsPicture,
           obj: Obj.camera,
-          sub: _picture ? w.visitsPictureTaken : w.visitsPictureWhy,
-          subTone: _picture ? Tone.act : Tone.muted,
+          sub: _picture ? w.visitsPictureTaken : null,
+          subTone: Tone.act,
           end: _picture ? const EmdTick(on: true) : null,
           onPressed: _photo,
         ),

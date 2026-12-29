@@ -94,12 +94,7 @@ class VisitKeys extends StatelessWidget {
             ),
           if (visit.tests.isNotEmpty)
             KeyItem(w.linkPagesTests, obj: Obj.lab, sub: _due(context), onPressed: () => context.sheet<void>(_tests)),
-          KeyItem(
-            w.linkPagesMyRecord,
-            obj: Obj.key,
-            sub: w.linkPagesWhoSees,
-            onPressed: () => context.open('pxConsent', {'id': visit.id}),
-          ),
+          KeyItem(w.linkPagesMyRecord, obj: Obj.key, onPressed: () => context.open('pxConsent', {'id': visit.id})),
         ]),
         const Gap(),
         EmdSlab(
@@ -107,7 +102,6 @@ class VisitKeys extends StatelessWidget {
             EmdRow(
               w.linkPagesGetApp,
               obj: Obj.mobile,
-              sub: w.linkPagesGetAppWhy,
               onPressed: () => context.toast(w.linkPagesNoStoreYet, kind: ToastKind.news),
             ),
           ],

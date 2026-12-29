@@ -25,7 +25,7 @@ class _BlockedTimesState extends ConsumerState<BlockedTimes> with Busy {
         const Gap.slab(),
         EmdSlab(
           children: [
-            EmdRow(w.dayAway, icon: EmdIcons.calendar4, sub: w.dayAwayWhat, onPressed: () => context.open('dxBlock')),
+            EmdRow(w.dayAway, icon: EmdIcons.calendar4, onPressed: () => context.open('dxBlock')),
             for (final b in blocks)
               EmdRow(
                 b.last == null || b.last == b.day

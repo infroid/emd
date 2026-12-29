@@ -83,12 +83,7 @@ class _LeaveSheetState extends ConsumerState<LeaveSheet> with Busy {
           EmdPicker(w.entryLastDay, value: day(_last, weekday: true), onPressed: () => _pick(last: true)),
         ],
         const Gap(),
-        EmdField(
-          w.reasonWhy,
-          hint: w.entryWhyHint,
-          capitals: TextCapitalization.sentences,
-          onChanged: (t) => setState(() => _why = t),
-        ),
+        EmdField(w.reasonWhy, capitals: TextCapitalization.sentences, onChanged: (t) => setState(() => _why = t)),
       ],
     );
   }

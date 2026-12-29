@@ -48,7 +48,6 @@ class _NewMachineSheetState extends ConsumerState<NewMachineSheet> with Busy {
       children: [
         EmdField(
           w.hospitalMachineName,
-          hint: w.hospitalMachineNameHint,
           capitals: TextCapitalization.sentences,
           onChanged: (t) => setState(() => _name = t),
         ),

@@ -44,7 +44,6 @@
   "dayAddWalkIn": "Add a walk-in",
   "dayNextFree": "Next free time",
   "dayReason": "Reason, if they say",
-  "dayReasonHint": "Such as cough",
   "dayAddToQueue": "Add to the queue",
   "dayInQueue": "{name} is in the queue for {time}",
   "@dayInQueue": {
@@ -242,7 +241,7 @@
     }
   },
   "dayThen": "Then",
-  "dayAiSorts": "AI only sorts and translates. It never sends advice by itself.",
+  "dayAiSorts": "Sorted by AI. It can be wrong.",
   "dayNoReply": "No reply needs you",
   "dayAiCanMiss": "AI sorts these and can miss one.",
   "daySeeRoutine": "See routine replies",
@@ -331,7 +330,6 @@
   },
   "dayToCall": "To call",
   "dayWithoutApp": "Check-in, no app",
-  "dayToCallNote": "Their check-in is due, and they have no app.",
   "dayNoNumber": "No phone number",
   "dayVisitedOn": "Visit on {date}",
   "@dayVisitedOn": {
@@ -351,7 +349,6 @@
     }
   },
   "dayAway": "Late or away",
-  "dayAwayWhat": "Patients are told",
   "dayAwayKind": "{how, select, late{I am late} hours{Some hours} days{Days} other{}}",
   "dayHowLong": "How long",
   "dayFrom": "From",
@@ -359,8 +356,8 @@
   "dayUntilDay": "until {day}",
   "dayFromTo": "{from} to {to}",
   "dayPeopleThen": "{n, plural, =0{No one has a visit then} =1{1 person has a visit then} other{{n} people have a visit then}}",
-  "dayTheyRead": "They read this in the app. The desk calls the others.",
-  "dayTheyPick": "They pick a new time in the app. The desk calls the others.",
+  "dayTheyRead": "In the app, or by a call from the desk.",
+  "dayTheyPick": "They pick a new time, or the desk calls.",
   "dayTellPeople": "{n, plural, =1{Tell 1 person} other{Tell {n} people}}",
   "dayToldPeople": "{n, plural, =1{1 person is told} other{{n} people are told}}",
   "dayTextLate": "{doctor} is running {n} min late. Please come later.",

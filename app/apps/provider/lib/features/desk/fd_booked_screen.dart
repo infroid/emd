@@ -41,12 +41,10 @@ class FdBookedScreen extends ConsumerWidget {
               if (d != null) Words.small(d.name, center: true),
               const Gap.slab(),
               Center(child: EmdQr('https://clinic.example.com/b/${s.id}', label: w.deskSlipQr, size: 160)),
-              const Gap(),
-              Words.small(w.deskSlipWhat, center: true),
               const Gap.slab(),
               EmdSlab(
                 children: [
-                  EmdRow('+91 ${s.phone}', icon: EmdIcons.telephone, sub: w.deskCallsIfChanged),
+                  EmdRow('+91 ${s.phone}', icon: EmdIcons.telephone),
                   EmdRow(
                     w.deskMoveOrCancel,
                     icon: EmdIcons.calendar4,

@@ -69,7 +69,6 @@ class _AllergySheetState extends ConsumerState<AllergySheet> with Busy {
         EmdField(
           w.lineMedicine,
           controller: _names,
-          hint: w.allergyMedicineHint,
           help: w.allergyMoreThanOne,
           error: _missing ? w.allergyNeeded : null,
           onChanged: (_) => _missing ? setState(() => _missing = false) : null,

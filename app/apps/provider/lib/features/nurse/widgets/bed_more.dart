@@ -50,7 +50,7 @@ class _BedMoreState extends ConsumerState<_BedMore> with Busy {
   /// Nobody leaves while the summary, the bill or the medicines are open. Whoever goes all the same is written down by the doctor.
   Future<void> _left(WardBed b, Leaver? leaver) async {
     final w = context.words;
-    if (!await context.sure(w.nurseLeftAsk(b.name!), sub: w.nurseLeftWhat, action: w.nurseHasLeft) || !mounted) return;
+    if (!await context.sure(w.nurseLeftAsk(b.name!), action: w.nurseHasLeft) || !mounted) return;
     if (!await attempt(() => ref.read(leaversProvider.notifier).gone(b.no)) || !mounted) return;
     context
       ..toast(w.nurseLeftDone(b.no))

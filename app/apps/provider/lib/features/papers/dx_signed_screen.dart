@@ -41,10 +41,7 @@ class _DxSignedScreenState extends ConsumerState<DxSignedScreen> {
           : [
               Pane(_what(context, rx, v), flex: 3),
               Pane(
-                [
-                  if (rx.versions.length > 1) ..._versions(context, rx, v),
-                  Words.small(w.papersNeverChanges(context.firstNameOf(rx.name, starts: true)), center: true),
-                ],
+                [if (rx.versions.length > 1) ..._versions(context, rx, v)],
                 flex: 2,
                 foot: [
                   EmdButtons([

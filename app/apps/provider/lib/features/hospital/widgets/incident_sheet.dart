@@ -47,7 +47,6 @@ class _IncidentSheetState extends ConsumerState<IncidentSheet> with Busy {
         if (i.open)
           EmdField(
             w.hospitalWhatChanges,
-            hint: w.hospitalWhatChangesHint,
             lines: 2,
             capitals: TextCapitalization.sentences,
             onChanged: (t) => setState(() => _answer = t),

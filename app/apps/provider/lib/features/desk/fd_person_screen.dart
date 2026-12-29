@@ -39,7 +39,6 @@ class _FdPersonScreenState extends ConsumerState<FdPersonScreen> with Busy {
       (context) => StatefulBuilder(
         builder: (context, set) => EmdSheet(
           title: w.deskNewNumber,
-          sub: w.deskNewNumberWhat,
           foot: [
             EmdButton(
               w.save,
@@ -154,8 +153,6 @@ class _FdPersonScreenState extends ConsumerState<FdPersonScreen> with Busy {
                   ],
                 ),
               ],
-              const Gap(),
-              Words.small(w.deskNoRecord, center: true),
             ],
             foot: [
               EmdButtons([

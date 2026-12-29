@@ -12,7 +12,7 @@ class ChatPage extends StatefulWidget {
   const ChatPage({
     super.key,
     required this.title,
-    required this.sub,
+    this.sub,
     this.face,
     this.onCall,
     required this.lines,
@@ -20,7 +20,8 @@ class ChatPage extends StatefulWidget {
     this.text,
     required this.children,
   });
-  final String title, sub;
+  final String title;
+  final String? sub;
   final EmdAvatar? face;
   final VoidCallback? onCall;
 

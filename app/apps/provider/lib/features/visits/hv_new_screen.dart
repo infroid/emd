@@ -93,7 +93,6 @@ class _HvNewScreenState extends ConsumerState<HvNewScreen> with Busy {
             ],
             EmdField(
               w.visitsWhere,
-              hint: w.visitsWhereHint,
               capitals: TextCapitalization.words,
               error: _tried && _where.trim().isEmpty ? w.visitsWhereNeeded : null,
               onChanged: (t) => setState(() => _where = t),

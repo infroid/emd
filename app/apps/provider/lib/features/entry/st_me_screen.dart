@@ -74,7 +74,6 @@ class StMeScreen extends ConsumerWidget {
         const Gap(),
         EmdRow(
           w.entryEdges,
-          sub: w.entryEdgesWhy,
           end: EmdSwitch(label: w.entryEdges, on: phone.clearEdges, onChanged: keep.setClearEdges),
         ),
         const Gap.slab(),
@@ -85,7 +84,7 @@ class StMeScreen extends ConsumerWidget {
 
   Future<void> _signOut(BuildContext context, WidgetRef ref) async {
     final w = context.words;
-    if (!await context.sure(w.entrySignOutSure, sub: w.entrySignOutWhat, action: w.entrySignOut)) return;
+    if (!await context.sure(w.entrySignOutSure, action: w.entrySignOut)) return;
     ref.read(farewellProvider.notifier).set(Farewell(w.entrySignedOut));
     ref.read(sessionProvider.notifier).close();
   }

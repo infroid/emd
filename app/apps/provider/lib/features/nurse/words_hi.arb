@@ -46,7 +46,6 @@
   "nurseGivenNow": "दे दी",
   "nurseHold": "रोकें",
   "nurseRefused": "मना किया",
-  "nurseUsedWhere": "स्टोर और बिल को तुरंत पता चलता है।",
   "nurseUsedSaved": "{n} सामान सेव हुआ",
   "nurseLeftHere": "{n} बचे",
   "nurseLess": "एक {name} कम",
@@ -147,7 +146,6 @@
   "nurseSore": "त्वचा पर घाव",
   "nurseSoreWhere": "घाव कहाँ है?",
   "nurseThings": "साथ लाए सामान",
-  "nurseThingsHint": "जैसे चश्मा, फ़ोन, अंगूठी",
   "nurseBedMore": "और",
   "nurseMoveTo": "किस बेड पर?",
   "nurseMoved": "अब बेड {no} पर",
@@ -157,7 +155,6 @@
   "nurseNotSentHome": "डॉक्टर ने अभी घर नहीं भेजा",
   "nurseStillOpen": "{n, plural, =1{1 चीज़ बाक़ी है} other{{n} चीज़ें बाक़ी हैं}}",
   "nurseLeftAsk": "क्या {name} चले गए?",
-  "nurseLeftWhat": "बेड सफ़ाई में जाएगा।",
   "nurseLeftDone": "बेड {no} की सफ़ाई हो रही है",
   "nurseLastGiven": "आख़िरी बार {time} पर दी",
   "nurseNotYetToday": "आज अभी नहीं दी",
@@ -168,7 +165,6 @@
   "nurseReadsIt": "{name} यहाँ पढ़ें",
   "nurseTookAt": "{name} ने {time} पर {n} बेड लिए।",
   "nurseTakeOver": "ज़िम्मा लें",
-  "nurseTickRead": "पढ़े हुए हर बेड पर निशान लगाएँ",
   "nurseITake": "ये बेड अब मेरे हैं",
   "nurseReadLeft": "{n, plural, =1{1 बेड} other{{n} बेड}} पढ़ने बाक़ी"
 }

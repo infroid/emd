@@ -70,12 +70,7 @@ class _SpendSheetState extends ConsumerState<SpendSheet> with Busy {
           onChanged: (t) => setState(() => _rupees = int.tryParse(t)),
         ),
         const Gap(),
-        EmdField(
-          w.spendWhat,
-          hint: w.spendHint,
-          capitals: TextCapitalization.sentences,
-          onChanged: (t) => setState(() => _what = t),
-        ),
+        EmdField(w.spendWhat, capitals: TextCapitalization.sentences, onChanged: (t) => setState(() => _what = t)),
         const Gap(),
         EmdPills<SpentOn>(
           label: w.spendWhat,

@@ -48,7 +48,6 @@ class _TillSheetState extends State<TillSheet> {
         if (widget.askAddress) ...[
           EmdField(
             w.pharmacyAddress,
-            hint: w.pharmacyAddressHint,
             help: w.pharmacyAddressWhat,
             capitals: TextCapitalization.words,
             onChanged: (t) => setState(() => _address = t),

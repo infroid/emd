@@ -39,7 +39,7 @@ class StSignInScreen extends ConsumerWidget {
         ],
       ),
       children: [
-        EmdMoment(w.entryWelcome, obj: app?.obj ?? Obj.hospital, words: w.entryWelcomeWhat),
+        EmdMoment(w.entryWelcome, obj: app?.obj ?? Obj.hospital),
         const Gap.group(),
         EmdKeys([
           // the pretend server knows everybody
@@ -58,9 +58,7 @@ class StSignInScreen extends ConsumerWidget {
         if (usesMock && app == null) ...[
           const Gap.group(),
           EmdSlab(
-            children: [
-              EmdRow(w.entrySamples, obj: Obj.people, sub: w.entrySamplesWhat, onPressed: () => context.open('stApps')),
-            ],
+            children: [EmdRow(w.entrySamples, obj: Obj.people, onPressed: () => context.open('stApps'))],
           ),
         ],
       ],

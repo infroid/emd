@@ -82,7 +82,6 @@
   "patientsNoVaccine": "This vaccine is given already",
   "patientsNotDue": "Not due yet: {when}",
   "patientsBatch": "Batch number",
-  "patientsBatchWhere": "It stands on the vial",
   "patientsBatchNeeded": "Write the batch number",
   "patientsWhere": "Where",
   "patientsArm": "{place, select, left{Left arm} right{Right arm} thigh{Thigh} other{}}",
@@ -125,12 +124,10 @@
   "patientsAskedNote": "Asked {name}: {question}",
   "patientsPaper": "{kind, select, home{Going home} refer{To another hospital} against{Against advice} died{After a death} other{}}",
   "patientsPaperSigned": "{kind, select, home{Signed, ready to go} refer{Signed, ready to go} other{Signed}}",
-  "patientsPaperWent": "{kind, select, home{Billing, pharmacy and the patient have it.} refer{Billing and the family have it.} against{Billing and the family have it.} other{The front desk has it. The family is met by a person.}}",
   "patientsLeaveNews": "{kind, select, home{Goes home} refer{Goes to another hospital} against{Leaves against advice} died{Has died} other{}}",
   "patientsLeaveLine": "{key, select, stitches{Stitches out} frame{Walking frame} found{What it was} advice{What to do at home} again{Comes back on} where{Which hospital} whyThere{Why there} travel{How they go} risk{Risks that you explained} signer{Who signed} hour{Time of death} cause{Cause} family{Who was told} police{Police case} other{}}",
   "patientsLeaveHint": "{key, select, found{Such as chest infection, treated} advice{Rest, and when to call} where{Name and city} whyThere{Such as needs heart surgery} risk{In the words you used} cause{As on the certificate} family{Name and relation} other{}}",
   "patientsLeaveAnswer": "{a, select, patient{The patient} family{The family} refused{Did not want to sign} ambulance{Ambulance} own{Own car} yes{Yes} no{No} other{}}",
-  "patientsFromChart": "From the chart. The rest is yours.",
   "patientsWardChart": "Ward chart",
   "patientsRunning": "{n, plural, =0{No medicines} =1{1 medicine} other{{n} medicines}}",
   "patientsOperations": "Operations",
@@ -141,10 +138,10 @@
   "patientsHasSigned": "The patient has signed",
   "patientsTalk": "You talked about",
   "patientsTalkedOf": "{what, select, what{What is done} risks{The risks} instead{What else is possible} questions{Their questions} other{}}",
-  "patientsLawyer": "Which words are needed: for a lawyer to confirm.",
   "patientsNoteLine": "{key, select, did{What was done} found{What was found} blood{Blood lost} plan{After it} other{}}",
   "patientsNoteHint": "{key, select, did{Such as appendix out, keyhole} found{Such as inflamed, not burst} blood{Such as 50 ml} plan{Such as drink after 6 hours} other{}}",
   "patientsSignNote": "Sign the note",
   "patientsNoteSigned": "The note is signed",
-  "patientsNoteSignedAt": "Signed {when}"
+  "patientsNoteSignedAt": "Signed {when}",
+  "patientsMetByPerson": "The family is met by a person."
 }

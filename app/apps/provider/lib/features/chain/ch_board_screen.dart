@@ -24,7 +24,6 @@ class _ChBoardScreenState extends ConsumerState<ChBoardScreen> with Picks {
     return CarePage(
       'Asha Health',
       root: true,
-      sub: w.chainNoNames,
       value: ref.watch(groupProvider),
       retry: () => ref.invalidate(groupProvider),
       acts: [

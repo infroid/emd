@@ -52,7 +52,7 @@ class _NuJobScreenState extends ConsumerState<NuJobScreen> with Busy {
     return EmdPage(
       head: EmdHead(j.what, sub: '${j.person}, ${j.age}, ${j.token}', leading: const BackKey()),
       foot: EmdFoot(
-        note: j.needle ? w.nurseWaits15(who) : w.nurseUsedWhere,
+        note: j.needle ? w.nurseWaits15(who) : null,
         children: [
           EmdButton(
             j.needle ? w.nurseGivenNow : w.done,

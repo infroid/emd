@@ -73,8 +73,6 @@ class _OwSiteScreenState extends ConsumerState<OwSiteScreen> {
               EmdRow(w.ownerLanguages, icon: EmdIcons.translate, sub: 'English, हिन्दी, मराठी'),
             ],
           ),
-          const Gap(),
-          Words.small(w.ownerNoRatings, center: true),
         ]),
       ],
     );

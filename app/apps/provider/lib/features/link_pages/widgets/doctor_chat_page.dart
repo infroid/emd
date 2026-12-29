@@ -46,7 +46,6 @@ class _DoctorChatPageState extends ConsumerState<DoctorChatPage> with Busy {
     final reply = all.value?.replies.where((r) => r.id == widget.replyId).firstOrNull;
     return ChatPage(
       title: reply?.name ?? w.linkPagesChat,
-      sub: w.linkPagesInTheApp,
       face: reply == null ? null : EmdAvatar(initialsOf(reply.name), pic: pictureOf(reply.name), size: 34),
       onCall: reply?.phone == null ? null : () => _call(reply!.phone!),
       lines: reply?.messages.length ?? 0,

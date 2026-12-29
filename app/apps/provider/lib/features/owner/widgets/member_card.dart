@@ -84,13 +84,7 @@ class _MemberCardState extends ConsumerState<MemberCard> with Busy {
         ),
         const Gap(),
         if (m.held) ...[
-          EmdNote(
-            w.ownerHeldWhat,
-            title: w.ownerHeld,
-            tone: Tone.warn,
-            action: w.ownerLetIn,
-            onAction: () => _hold(on: false),
-          ),
+          EmdNote(null, title: w.ownerHeld, tone: Tone.warn, action: w.ownerLetIn, onAction: () => _hold(on: false)),
           const Gap(),
         ],
         if (m.invited)
@@ -127,8 +121,8 @@ class _MemberCardState extends ConsumerState<MemberCard> with Busy {
               EmdRow(
                 m.passkey ? w.ownerPasskey : w.ownerNoPasskey,
                 obj: Obj.fingerprint,
-                sub: m.passkey ? w.ownerPasskeyWhat : w.ownerNoPasskeyWhat,
-                subTone: m.passkey ? Tone.muted : Tone.warn,
+                sub: m.passkey ? null : w.ownerNoPasskeyWhat,
+                subTone: Tone.warn,
               ),
               if (m.role.isDoctor) EmdRow(w.ownerRegistered, obj: Obj.idcard, sub: w.ownerRegisteredWhat),
               if (m.ends != null) EmdRow(w.ownerEnds, obj: Obj.calendar, value: say.date(m.ends!)),

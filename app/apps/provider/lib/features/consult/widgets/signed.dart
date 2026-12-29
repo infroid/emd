@@ -41,7 +41,6 @@ class SignedPage extends ConsumerWidget {
           hero: code == null ? null : EmdQr(code.url, label: w.consultCode(who)),
           words: code == null ? w.consultCanOpen(who) : w.consultScan(who),
         ),
-        if (visit.audioDeletedAt != null) ...[const Gap(), Words.small(w.consultRecordingDeleted, center: true)],
       ],
     );
   }

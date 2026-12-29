@@ -69,8 +69,6 @@ class _OwDueScreenState extends ConsumerState<OwDueScreen> with Busy {
                     ),
                 ],
               ),
-              const Gap(),
-              Words.small(w.ownerDueWhat, center: true),
             ],
             foot: [
               if (old.isNotEmpty)

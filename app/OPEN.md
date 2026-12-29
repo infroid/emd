@@ -76,6 +76,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Returns at the counter (sealed, no fridge, last 7 days, never back on the shelf), sales without a prescription, and which medicines stand in
   the group of the controlled ones.
 - Admission: what may come later in an emergency, police cases, the wording of the consent. An order by phone, read back and signed later.
+- Before an operation: which words the talk with the patient needs, and that the patient has signed.
+- Small lines taken off the staff screens, if one of them has to be there: "Every search is written down", "Audio is deleted once you sign" after a yes
+  at check-in (it stays where the doctor asks), "A signed prescription never changes", "Kept for 3 years" on the register.
 - Less than 11 hours between two shifts is asked about. What each state asks for.
 - Rates on display, the share of a visiting doctor, and which licences a hospital must show.
 - Consents: sign-up (three ticks), records share, meal plan share (15 minutes), doctor's page share, AI access, clinic check-in, listening in a visit, ABHA.

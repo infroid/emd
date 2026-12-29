@@ -102,12 +102,7 @@ class _DxLetterScreenState extends ConsumerState<DxLetterScreen> with Busy {
               const Gap(),
             ],
             if (k == LetterKind.referral) ...[
-              EmdField(
-                w.papersTo,
-                hint: w.papersToHint,
-                capitals: TextCapitalization.words,
-                onChanged: (t) => setState(() => _to = t),
-              ),
+              EmdField(w.papersTo, capitals: TextCapitalization.words, onChanged: (t) => setState(() => _to = t)),
               const Gap(),
             ],
             EmdField(

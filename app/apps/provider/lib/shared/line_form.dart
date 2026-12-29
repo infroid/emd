@@ -138,12 +138,7 @@ class _LineFormState extends State<LineForm> {
         const Gap(),
         ..._howLong(w),
         const Gap(),
-        EmdField(
-          w.lineAnythingElse,
-          start: _entry.instructions,
-          hint: w.lineAnythingHint,
-          onChanged: (t) => _set(() => _entry.instructions = t),
-        ),
+        EmdField(w.lineAnythingElse, start: _entry.instructions, onChanged: (t) => _set(() => _entry.instructions = t)),
       ],
     );
   }

@@ -40,7 +40,6 @@
   "billingAnswerIn": "Answer within {n} min",
   "billingPaperMissing": "1 paper is missing",
   "billingCut": "They took off {sum}",
-  "billingCutWhat": "Accept it, or argue with papers.",
   "billingUntil": "Reply due {when}",
   "billingTheyAsk": "The insurer asks",
   "billingWith": "{name} has it",

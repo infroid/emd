@@ -73,7 +73,6 @@
   "storeHowMany": "How many came",
   "storeBatch": "Batch number",
   "storeEnds": "End date",
-  "storeOnTheBox": "It stands on the box",
   "storeEndsSoon": "Ends in under 90 days. You can send it back.",
   "storeNeverEnds": "It has no end date"
 }

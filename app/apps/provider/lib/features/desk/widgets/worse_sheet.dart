@@ -34,7 +34,6 @@ class _WorseSheetState extends State<WorseSheet> {
         const Gap(),
         EmdField(
           w.deskWorseWords,
-          hint: w.deskWorseHint,
           lines: 2,
           capitals: TextCapitalization.sentences,
           onChanged: (t) => setState(() => _words = t),

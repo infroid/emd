@@ -95,7 +95,6 @@ class _DxPrintScreenState extends ConsumerState<DxPrintScreen> {
             const Gap(),
             EmdRow(
               w.papersLetterhead,
-              sub: w.papersLetterheadWhat,
               end: EmdSwitch(
                 label: w.papersLetterhead,
                 on: _letterhead,

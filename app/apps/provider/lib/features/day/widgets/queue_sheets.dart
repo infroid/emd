@@ -175,7 +175,6 @@ class _WalkInSheetState extends ConsumerState<_WalkInSheet> with Busy {
         const Gap(),
         EmdField(
           w.dayReason,
-          hint: w.dayReasonHint,
           onChanged: (t) {
             _reason = t;
             _typed();

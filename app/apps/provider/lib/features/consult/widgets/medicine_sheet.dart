@@ -46,7 +46,6 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
     final w = context.words;
     final reason = await context.askReason(
       w.consultWhyGive(line.medicine.name),
-      sub: w.consultStaysInRecord,
       offered: [w.consultTookBefore, w.consultNoOther, w.consultDoubtful],
       action: w.consultGiveAllTheSame,
       danger: true,

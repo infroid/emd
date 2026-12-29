@@ -68,7 +68,6 @@ class _MachineViewState extends ConsumerState<MachineView> with Busy {
           children: [
             EmdRow(
               w.hospitalOutOfUse,
-              sub: w.hospitalOutOfUseWhat,
               end: EmdSwitch(
                 on: off,
                 label: w.hospitalOutOfUse,

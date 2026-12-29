@@ -143,8 +143,7 @@ class _PaymentSheet extends StatelessWidget {
             ),
           ],
         ),
-        const Gap(),
-        Words.small(t.why ?? w.ownerNoUndo, center: true),
+        if (t.why case final why?) ...[const Gap(), Words.small(why, center: true)],
       ],
     );
   }

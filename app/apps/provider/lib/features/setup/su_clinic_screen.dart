@@ -38,7 +38,6 @@ class SuClinicScreen extends StatelessWidget {
         EmdField(
           w.setupAddress,
           start: now.address,
-          help: w.setupAddressHelp,
           lines: 2,
           capitals: TextCapitalization.sentences,
           onChanged: (t) => set(now.copyWith(address: t)),

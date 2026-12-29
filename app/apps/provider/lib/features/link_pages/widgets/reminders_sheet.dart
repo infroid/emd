@@ -36,7 +36,6 @@ class _RemindersSheetState extends ConsumerState<RemindersSheet> {
     final w = context.words, set = ref.watch(visitRemindersProvider(widget.visit.id)), doses = dosesOf(widget.visit);
     return EmdSheet(
       title: w.linkPagesRemindMe,
-      sub: w.linkPagesTapForTime,
       foot: [EmdButton(w.done, onPressed: context.closeSheet<void>)],
       children: [
         if (_refused) ...[
@@ -50,7 +49,6 @@ class _RemindersSheetState extends ConsumerState<RemindersSheet> {
           const Gap(),
         ],
         for (final d in doses) _dose(context, d, set[d.id]),
-        if (doses.any((d) => d.medicine.days != null)) ...[const Gap(), Words.small(w.linkPagesRemindersGoOn)],
       ],
     );
   }

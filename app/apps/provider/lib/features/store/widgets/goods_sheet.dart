@@ -67,12 +67,7 @@ class _GoodsSheetState extends State<GoodsSheet> {
         ),
         const Gap(),
         if (!_never) ...[
-          EmdPicker(
-            w.storeEnds,
-            value: _ends == null ? null : context.say.date(_ends!, year: true),
-            hint: w.storeOnTheBox,
-            onPressed: _pick,
-          ),
+          EmdPicker(w.storeEnds, value: _ends == null ? null : context.say.date(_ends!, year: true), onPressed: _pick),
           if (soon) Words.small(w.storeEndsSoon, tone: Tone.warn),
           const Gap(),
         ],

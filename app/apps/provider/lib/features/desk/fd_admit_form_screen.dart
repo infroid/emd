@@ -95,7 +95,6 @@ class _FdAdmitFormScreenState extends ConsumerState<FdAdmitFormScreen> with Busy
               EmdMoment(
                 w.deskAdmitted(_a.bed!),
                 obj: Obj.bed,
-                words: w.deskAdmittedWhat,
                 children: [EmdButton(w.done, onPressed: () => context.back<void>())],
               ),
             ]),
