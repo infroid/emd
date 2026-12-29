@@ -142,7 +142,6 @@
       }
     }
   },
-  "visitsInvoiceAfter": "You can save the invoice after paying",
   "visitsAgree": "I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor, {number}. It cannot replace an exam in person.",
   "@visitsAgree": {
     "placeholders": {
@@ -250,10 +249,8 @@
   "visitsUpcoming": "Upcoming",
   "visitsPast": "Past",
   "visitsNoneComing": "No visits coming up",
-  "visitsNoneComingWhy": "A visit you book shows up here.",
   "visitsFindDoctor": "Find a doctor",
   "visitsNoPast": "No past visits",
-  "visitsNoPastWhy": "A visit moves here once it is over.",
   "visitsJoin": "Join the call",
   "visitsOpenFrom": "Open from {from} to {until}",
   "@visitsOpenFrom": {
@@ -552,8 +549,6 @@
   "visitsYourNumber": "your number",
   "visitsTopic": "{topic, select, followUp{Follow-up} newProblem{New problem} report{Show a report} medicine{Medicine} other{{topic}}}",
   "visitsWhy": "What is it about?",
-  "visitsWhySub": "Your doctor reads it before the visit.",
-  "visitsMayBeEmpty": "May stay empty",
   "visitsOwnWords": "In your words",
   "visitsOwnWordsHint": "Dizzy in the morning",
   "visitsCallClinic": "Call the clinic",

@@ -41,7 +41,6 @@ class _InsuranceScreenState extends ConsumerState<InsuranceScreen> {
               ? EmdEmpty(
                   w.insuranceNone,
                   obj: Obj.insurance,
-                  words: w.insuranceNoneDo,
                   action: w.insuranceAskUs,
                   onAction: () => context.open('supportChat'),
                 )

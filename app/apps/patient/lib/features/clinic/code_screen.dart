@@ -43,7 +43,7 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
       head: EmdHead(w.clinicCodeTitle, leading: const BackKey()),
       foot: EmdFoot(children: [EmdButton(w.clinicGoOn, onPressed: whole ? () => _open(_code) : null)]),
       children: [
-        EmdMoment(w.clinicFromClinic, obj: Obj.prescription, words: w.clinicWhere),
+        EmdMoment(w.clinicFromClinic, obj: Obj.prescription),
         const Gap.group(),
         EmdButton.secondary(w.clinicScan, icon: EmdIcons.camera, onPressed: _scan),
         const Gap.group(),

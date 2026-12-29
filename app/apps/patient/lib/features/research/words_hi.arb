@@ -4,7 +4,6 @@
   "researchTopicsStay": "आपका चुनाव इसी फ़ोन पर रहता है।",
   "researchCondition": "{condition, select, diabetes{मधुमेह} bloodPressure{रक्तचाप} other{दमा}}",
   "researchDone": "हो गया",
-  "researchOnPhone": "इसी फ़ोन पर चुना गया। आप क्या पढ़ते हैं, हम नहीं देखते",
   "researchNew": "{n, plural, other{आपके लिए {n} नई}}",
   "researchAllRead": "सब पढ़ लिया",
   "researchNone": "अभी आपके लिए कोई अध्ययन नहीं",

@@ -91,13 +91,5 @@
   "helpSending": "Sending…",
   "helpAttach": "Attach a file",
   "helpTooLong": "That is too long. Send it in parts.",
-  "helpAsk": "What do you need help with?",
-  "helpAnswers": "{n, plural, =1{1 answer} other{{n} answers}}",
-  "@helpAnswers": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  }
+  "helpAsk": "What do you need help with?"
 }

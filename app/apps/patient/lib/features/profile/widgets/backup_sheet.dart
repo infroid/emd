@@ -30,7 +30,6 @@ class BackupSheet extends StatelessWidget {
     final w = context.words;
     return EmdSheet(
       title: w.profileBackupAsk,
-      sub: w.profileBackupSub,
       foot: [
         EmdButton(w.profileBackupDo, onPressed: () => context.closeSheet(true)),
         EmdButton.quiet(w.profileNotNow, onPressed: context.closeSheet<bool>),

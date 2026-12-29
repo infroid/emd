@@ -133,7 +133,6 @@
   "doctorsFinding": "Finding doctors…",
   "doctorsMore": "Show more",
   "doctorsNoHome": "Where do you live?",
-  "doctorsNoHomeWhy": "Add your home address to see who is near.",
   "doctorsOpenDetails": "Add address",
   "doctorsWay": "{kind, select, any{Any} video{Video} voice{Voice} inPerson{In person} other{{kind}}}",
   "@doctorsWay": {
@@ -288,7 +287,6 @@
   },
   "doctorsMain": "My doctor",
   "doctorsMainNow": "Your doctor now",
-  "doctorsMainWhy": "First when you book or share records.",
   "doctorsMainSearch": "Name or speciality",
   "doctorsPickFirst": "Pick a doctor first",
   "doctorsChoose": "Choose {name}",

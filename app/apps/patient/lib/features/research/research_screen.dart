@@ -28,7 +28,6 @@ class ResearchScreen extends ConsumerWidget {
           ),
         ],
       ),
-      foot: EmdFoot(note: w.researchOnPhone, children: const []),
       children: [
         AsyncView(
           ref.watch(myResearchProvider(language)),

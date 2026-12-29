@@ -47,7 +47,6 @@ class GrievanceScreen extends ConsumerWidget {
       children: [
         _Way(officer.value, me: signedIn ? ref.watch(personProvider).value?.name : null),
         Words.title(w.privacyComplainFirst, center: true),
-        Words(w.privacyComplainCare, tone: Tone.muted, center: true),
         AsyncView(
           officer,
           onRetry: () => ref.invalidate(grievanceOfficerProvider),

@@ -28,11 +28,7 @@ class OnPhoneScreen extends ConsumerWidget {
 
   Future<void> _remove(BuildContext context, WidgetRef ref, PhoneSkill skill) async {
     final w = context.words, skills = ref.read(phoneSkillsProvider.notifier);
-    final go = await context.sure(
-      w.profileRemoveAsk(w.profileSkill(skill.name)),
-      sub: w.profileRemoveSub,
-      action: w.profileRemove,
-    );
+    final go = await context.sure(w.profileRemoveAsk(w.profileSkill(skill.name)), action: w.profileRemove);
     if (go) skills.remove(skill);
   }
 
@@ -58,7 +54,6 @@ class OnPhoneScreen extends ConsumerWidget {
             EmdRow(
               w.profileCopies,
               obj: Obj.pdf,
-              sub: keepsCopies ? w.profileCopiesOf : w.profileCopiesOff,
               end: EmdSwitch(
                 label: w.profileCopies,
                 on: keepsCopies,

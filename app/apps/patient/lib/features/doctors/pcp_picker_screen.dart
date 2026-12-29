@@ -76,8 +76,6 @@ class _PcpPickerScreenState extends ConsumerState<PcpPickerScreen> {
         ],
       ),
       children: [
-        Words(w.doctorsMainWhy, tone: Tone.muted),
-        const Gap(),
         EmdSearch(w.doctorsMainSearch, controller: _field, onChanged: _typed),
         const Gap.group(),
         AsyncView(

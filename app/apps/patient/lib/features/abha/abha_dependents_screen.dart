@@ -66,17 +66,13 @@ class _Children extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (children.isEmpty)
-          EmdEmpty(w.abhaChildNone, obj: Obj.child, words: w.abhaChildNoneSub)
+          EmdEmpty(w.abhaChildNone, obj: Obj.child)
         else ...[
           const Gap.slab(),
           EmdRings(columns: math.min(children.length, 2), size: one == null ? 128 : 232, [
             for (final child in children) _ring(context, child),
           ]),
         ],
-        const Gap.slab(),
-        EmdNote(one == null ? w.abhaChildTheirs : w.abhaChildTheirsIn(_grown - _age(context, one)), icon: EmdIcons.key),
-        const Gap(),
-        EmdNote(w.abhaChildOnly, icon: EmdIcons.personCheck),
       ],
     );
   }

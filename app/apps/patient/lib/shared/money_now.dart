@@ -153,8 +153,7 @@ class _BankShowsItState extends ConsumerState<_BankShowsIt> {
           FactLine(w.moneyBackBy, ruled ? context.say.date(last, weekday: true) : w.moneyAskBank),
           if (ruled) FactLine(w.moneyAfter, w.moneyPerDay(context.say.money(_BankShowsIt._perDay))),
         ]),
-        const Gap(),
-        Words.small(ruled ? w.moneyRule : w.moneyRuleNone, center: true),
+        if (!ruled) ...[const Gap(), Words.small(w.moneyRuleNone, center: true)],
       ],
     );
   }

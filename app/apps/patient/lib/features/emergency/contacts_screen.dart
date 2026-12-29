@@ -80,9 +80,6 @@ class _InOrder extends ConsumerWidget {
           EmdSection(w.emergencyThen),
           EmdSlab(children: [for (final c in all.skip(1)) CallRow(c, onPressed: () => _change(context, c))]),
         ],
-        const Gap(),
-        Words.small(w.emergencyGoesWithSos, center: true),
-        if (usesMock) Words.small(w.emergencyDemo, center: true),
       ],
     );
   }

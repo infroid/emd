@@ -38,13 +38,12 @@ class _ReportSheetState extends ConsumerState<_ReportSheet> {
     final w = context.words, running = widget.running;
     return EmdSheet(
       title: running ? w.abhaConsentReportMisuse : w.abhaConsentReportRequest,
-      sub: running ? w.abhaConsentReportRuns : w.abhaConsentReportOpen,
+      sub: running ? w.abhaConsentReportRuns : null,
       foot: [EmdButton(_sending ? w.abhaConsentSending : w.abhaConsentReportSend, onPressed: _sending ? null : _send)],
       children: [
         EmdField(
           w.abhaConsentReportWhat,
           controller: _note,
-          help: w.abhaConsentReportHelp,
           lines: 3,
           readOnly: _sending,
           capitals: TextCapitalization.sentences,

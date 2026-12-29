@@ -10,22 +10,22 @@ import '../../../shared/measure_words.dart';
 import '../measure_controller.dart';
 import '../week_controller.dart';
 
-/// The last 14 values as a drawing, as numbers, and folded away in words. Nothing with fewer than two, or without a number to draw.
+/// The last 14 values as a drawing and as numbers. Nothing with fewer than two, or without a number to draw.
 class FortnightView extends ConsumerWidget {
   const FortnightView(this.now, {super.key});
   final MeasureNow now;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final m = now.measure, last = Fortnight(now), plain = m.plain;
+    final m = now.measure, last = Fortnight(now), plain = m.plain?.of(context.say.locale);
     if (last.readings.length < 2 || m.shape == Shape.choice || m.shape == Shape.event) {
-      return plain == null ? const SizedBox() : _inWords(context, [plain.of(context.say.locale)]);
+      return plain == null ? const SizedBox() : _line(plain);
     }
     final w = context.words, target = now.target;
     final kind = m.topic == Topic.sleep ? 'nights' : (m.shape == Shape.dayTotal ? 'days' : 'readings');
     final title = w.trackLast(kind, last.readings.length);
     final label = '$title, ${w.trackSpan(context.amountOf(m, last.least), context.amountOf(m, last.most))}';
-    final words = [?plain?.of(context.say.locale), ?_inside(context, last), ?_change(context)];
+    final line = plain ?? _change(context) ?? _inside(context, last);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -41,14 +41,15 @@ class FortnightView extends ConsumerWidget {
           _ when m.onceADay => [_average(context, last), ..._goal(context, last)],
           _ => _facts(context, last, null),
         }),
-        if (words.isNotEmpty) _inWords(context, words),
+        if (line != null) _line(line),
       ],
     );
   }
 
-  Widget _inWords(BuildContext context, List<String> words) => Padding(
+  /// One line and no more: what the name of the measure means, or how the week went.
+  Widget _line(String words) => Padding(
     padding: const EdgeInsets.only(top: EmdSpace.slab),
-    child: EmdMore(context.words.trackInWords, children: [for (final line in words) Words(line, tone: Tone.muted)]),
+    child: Words(words, tone: Tone.muted, center: true),
   );
 
   (String, String) _average(BuildContext context, Fortnight last) => (

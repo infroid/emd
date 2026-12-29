@@ -52,7 +52,6 @@
   "insuranceEndedDo": "Ask your insurer to renew it.",
   "insurancePolicy": "Policy",
   "insuranceNone": "No insurance here yet",
-  "insuranceNoneDo": "Our team can help you add it.",
   "insuranceAskUs": "Chat with us",
   "insuranceClaims": "Claims",
   "insuranceNeedYou": "{n, plural, =1{1 needs you} other{{n} need you}}",
@@ -162,9 +161,7 @@
   "insuranceNoClaims": "No claims yet",
   "insurancePaid": "Have you paid already?",
   "insuranceNotPaid": "No, ask for cashless",
-  "insuranceNotPaidSub": "Before a planned stay",
   "insurancePayBack": "Yes, pay me back",
-  "insurancePayBackSub": "Upload the bills you paid",
   "insuranceDocument": "{document, select, prescription{Send the prescription} bill{Send the bill} dischargeSummary{Send the discharge summary} testReport{Send the test report} other{Send the document}}",
   "@insuranceDocument": {
     "placeholders": {

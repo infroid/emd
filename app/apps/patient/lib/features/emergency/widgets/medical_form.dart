@@ -59,7 +59,6 @@ class _MedicalFormState extends ConsumerState<MedicalForm> {
     final save = await context.sheet<bool>(
       (context) => EmdSheet(
         title: w.emergencyLeaveTitle,
-        sub: w.emergencyLeaveSub,
         foot: [
           EmdButton(w.emergencySaveMedicalId, onPressed: () => context.closeSheet(true)),
           EmdButton.quiet(w.emergencyLeave, red: true, onPressed: () => context.closeSheet(false)),
@@ -122,7 +121,6 @@ class _MedicalFormState extends ConsumerState<MedicalForm> {
           child: EmdField(
             w.emergencyHeight,
             start: _draft.height,
-            help: w.emergencyHeightHint,
             error: _tried && !_draft.heightFine ? w.emergencyBetween('$low', '$high') : null,
             keyboard: keyboard,
             onChanged: (v) => _change(_draft.withHeight(v)),
@@ -132,7 +130,6 @@ class _MedicalFormState extends ConsumerState<MedicalForm> {
           child: EmdField(
             w.emergencyWeight,
             start: _draft.weight,
-            help: w.emergencyWeightHint,
             error: _tried && !_draft.weightFine ? w.emergencyBetween('$light', '$heavy') : null,
             keyboard: keyboard,
             onChanged: (v) => _change(_draft.withWeight(v)),
@@ -154,7 +151,6 @@ class _FromList extends ConsumerWidget {
       children: [
         EmdRow(
           all == null ? w.emergencyNotLoaded(part) : w.emergencyCountOf(part, all.length),
-          sub: w.emergencyFromList,
           obj: Obj.pillbottle,
           onPressed: () => context.open('rx'),
         ),

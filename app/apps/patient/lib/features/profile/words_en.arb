@@ -166,13 +166,11 @@
       }
     }
   },
-  "profileRemoveSub": "You can get it again any time.",
   "profileRemove": "Remove",
   "profileIfYes": "Only if you say yes",
   "profileBackup": "Locked backup",
   "profileNoCopy": "No copy made yet",
   "profileBackupAsk": "Keep a locked backup?",
-  "profileBackupSub": "You can switch it off any time.",
   "profileBackupWhat": "Readings, doses, reminders",
   "profileBackupLeaves": "A copy leaves this phone",
   "profileBackupNoShare": "Not shared with anyone",
@@ -188,11 +186,8 @@
   "profileLookLight": "Light",
   "profileLookDark": "Dark",
   "profileClearEdges": "Clear edges",
-  "profileClearEdgesWhy": "For bright sun",
   "profileNoInternet": "Without internet",
   "profileCopies": "Keep copies",
-  "profileCopiesOf": "Medicines, visits, records, cards",
-  "profileCopiesOff": "Off, for a shared phone",
   "profileToCheck": "{n} to check",
   "@profileToCheck": {
     "placeholders": {

@@ -36,7 +36,11 @@ class RecordMenu extends ConsumerWidget {
       EmdKey(EmdIcons.threeDots, label: context.words.recordsMenu, onPressed: () => _open(context, ref));
 
   void _open(BuildContext context, WidgetRef ref) {
-    final w = context.words, speciality = record.labReport?.speciality;
+    final w = context.words, report = record.labReport, speciality = report?.speciality;
+    final facts = [
+      if (report?.reviewedBy case final by?) FactLine(w.recordsReviewedBy, by),
+      if (report?.reference case final number?) FactLine(w.recordsReference, number),
+    ];
     showEmdMenu(
       context,
       close: FrameWords.of(context).close,
@@ -48,7 +52,18 @@ class RecordMenu extends ConsumerWidget {
           icon: EmdIcons.stethoscope,
           onPressed: () => context.open('specialtyDocs', {'id': speciality ?? 'general_medicine'}),
         ),
+        if (facts.isNotEmpty)
+          MenuItem(w.recordsDetails, icon: EmdIcons.infoCircle, onPressed: () => _details(context, facts)),
       ],
     );
   }
+
+  /// What the lab asks for when somebody calls about the report.
+  void _details(BuildContext context, List<FactLine> facts) => context.sheet<void>(
+    (sheet) => EmdSheet(
+      title: context.words.recordsDetails,
+      foot: [EmdButton.secondary(FrameWords.of(context).close, onPressed: sheet.closeSheet<void>)],
+      children: [EmdFactLines(facts)],
+    ),
+  );
 }

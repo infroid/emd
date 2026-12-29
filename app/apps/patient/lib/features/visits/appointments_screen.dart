@@ -67,11 +67,10 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
 
   Widget _empty(BuildContext context, {required bool coming}) {
     final w = context.words;
-    if (!coming) return EmdEmpty(w.visitsNoPast, obj: Obj.calendar, words: w.visitsNoPastWhy);
+    if (!coming) return EmdEmpty(w.visitsNoPast, obj: Obj.calendar);
     return EmdEmpty(
       w.visitsNoneComing,
       obj: Obj.calendar,
-      words: w.visitsNoneComingWhy,
       action: w.visitsFindDoctor,
       onAction: () => context.start('doctors'),
     );

@@ -30,7 +30,6 @@ class TopicRows extends StatelessWidget {
           EmdRow(
             _known.containsKey(t.id) ? w.helpTopicName(t.id) : t.title,
             obj: _known[t.id] ?? Obj.info,
-            sub: w.helpAnswers(t.questions.length),
             onPressed: () => context.sheet<void>((_) => _TopicSheet(t)),
           ),
       ],

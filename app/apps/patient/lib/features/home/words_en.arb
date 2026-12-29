@@ -232,16 +232,6 @@
     }
   },
   "homePhotoOfRx": "Photo of a prescription",
-  "homeNoDosesToday": "No doses today",
-  "homeTodaysRx": "Today’s prescription",
-  "homeOpen": "Open",
-  "homeNext": "Next",
-  "homeNotNow": "Not now",
-  "homeStepContact": "Add an emergency contact",
-  "homeStepContactWhy": "Told when you press SOS",
-  "homeStepMedicalId": "Fill in your Medical ID",
-  "homeStepMedicalIdWhy": "For whoever helps you",
-  "homeRxMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
   "@homeRxMedicines": {
     "placeholders": {
       "n": {
@@ -249,5 +239,15 @@
       }
     }
   },
+  "homeCode": "Clinic code",
+  "homePhoto": "Photo",
+  "homeNoDosesToday": "No doses today",
+  "homeTodaysRx": "Today’s prescription",
+  "homeOpen": "Open",
+  "homeNext": "Next",
+  "homeNotNow": "Not now",
+  "homeStepContact": "Add an emergency contact",
+  "homeStepMedicalId": "Fill in your Medical ID",
+  "homeRxMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
   "homeClinicCode": "I have a code from my clinic"
 }

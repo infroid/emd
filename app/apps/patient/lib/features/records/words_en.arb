@@ -62,8 +62,6 @@
   "recordsNone": "Nothing here yet",
   "recordsNoneWords": "Take a photo of a paper and save it here.",
   "recordsNewest": "Newest of each",
-  "recordsSomeFromAbha": "Some of these came from ABHA",
-  "recordsOnlyHere": "Stored only in this app",
   "recordsMenu": "More",
   "recordsSortAz": "Sort A to Z",
   "recordsSortNew": "Newest first",
@@ -102,7 +100,6 @@
   "recordsNoReadings": "No readings yet",
   "recordsNoReadingsWords": "Write down a reading, or connect a device.",
   "recordsAskDoctor": "Ask your doctor what it means",
-  "recordsOwn": "You added this one yourself.",
   "recordsBlank": "Blank",
   "recordsCorrected": "Corrected by you",
   "recordsLeftBlank": "Left blank by you",
@@ -115,18 +112,7 @@
       }
     }
   },
-  "recordsDetails": "Details",
   "recordsReviewedBy": "Reviewed by",
-  "recordsReference": "Lab reference",
-  "recordsAlsoOnPaper": "Also on the paper",
-  "recordsPatient": "Patient",
-  "recordsNote": "Note",
-  "recordsShareDoctor": "Share with a doctor",
-  "recordsPdf": "Download PDF",
-  "recordsSpecialist": "Talk to a specialist",
-  "recordsOriginal": "Full document",
-  "recordsNoOriginal": "No paper was saved for this one",
-  "recordsAlert": "{alert, select, alert{Alert} other{Caution}}",
   "@recordsAlert": {
     "placeholders": {
       "alert": {
@@ -134,7 +120,6 @@
       }
     }
   },
-  "recordsShareWhat": "Share {what}",
   "@recordsShareWhat": {
     "placeholders": {
       "what": {
@@ -142,12 +127,6 @@
       }
     }
   },
-  "recordsShareNothing": "Nothing to share yet",
-  "recordsShareNoDoctor": "No doctor to share with yet",
-  "recordsShareNoDoctorWords": "Book a visit. Then your doctor is listed here.",
-  "recordsFindDoctor": "Find a doctor",
-  "recordsYou": "You",
-  "recordsSayWay": "From you to {doctor}, {speciality}, {hospital}. They can view, not download or change. Nothing is shared yet",
   "@recordsSayWay": {
     "placeholders": {
       "doctor": {
@@ -161,7 +140,6 @@
       }
     }
   },
-  "recordsKind": "{kind, select, opConsultation{visit note} diagnosticReport{test report} prescription{prescription} dischargeSummary{hospital paper} immunization{vaccine record} invoice{bill} wellness{wellness record} other{health paper}}",
   "@recordsKind": {
     "placeholders": {
       "kind": {
@@ -169,7 +147,6 @@
       }
     }
   },
-  "recordsAnd": "{a} and {b}",
   "@recordsAnd": {
     "placeholders": {
       "a": {
@@ -180,7 +157,6 @@
       }
     }
   },
-  "recordsShareDay": "Every {kinds} dated {day}",
   "@recordsShareDay": {
     "placeholders": {
       "kinds": {
@@ -191,7 +167,6 @@
       }
     }
   },
-  "recordsShareDays": "Every {kinds} dated {from} to {to}",
   "@recordsShareDays": {
     "placeholders": {
       "kinds": {
@@ -205,11 +180,6 @@
       }
     }
   },
-  "recordsShareUndated": "A record without a date counts as of today.",
-  "recordsShareMind": "Mental health notes of these days are in it too.",
-  "recordsShareWith": "Share with",
-  "recordsAccessEnds": "Access ends after",
-  "recordsLength": "{length, select, oneDay{24 hours} sevenDays{7 days} other{30 days}}",
   "@recordsLength": {
     "placeholders": {
       "length": {
@@ -217,9 +187,6 @@
       }
     }
   },
-  "recordsViewOnly": "View only",
-  "recordsStopAnyTime": "Stop any time",
-  "recordsShareFor": "Share for {length}",
   "@recordsShareFor": {
     "placeholders": {
       "length": {
@@ -227,9 +194,6 @@
       }
     }
   },
-  "recordsSharing": "Sharing…",
-  "recordsShareWarn": "What was seen cannot be taken back",
-  "recordsShared": "{doctor} can see it for {length}",
   "@recordsShared": {
     "placeholders": {
       "doctor": {
@@ -240,6 +204,289 @@
       }
     }
   },
+  "@recordsLastSync": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsSayWait": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsPages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recordsAsking": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsSayFetch": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsNoAnswer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsPleaseCheck": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recordsOr": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsSaveOpen": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsFieldKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsSayPlease": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsPage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsWhy": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsCouldBe": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsWeRead": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsValueIn": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsSavedWhere": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsPaperSavedWhere": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsDrafts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recordsCameIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsAskAbout": {
+    "placeholders": {
+      "values": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsAllOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsNoPart": {
+    "placeholders": {
+      "typed": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsSayPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsTracked": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsTrackEnded": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsPartSummary": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsResults": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsMoreToCompare": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recordsMax": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsMin": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordsValues": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordsDetails": "Details",
+  "recordsReference": "Lab reference",
+  "recordsAlsoOnPaper": "Also on the paper",
+  "recordsPatient": "Patient",
+  "recordsNote": "Note",
+  "recordsShareDoctor": "Share with a doctor",
+  "recordsPdf": "Download PDF",
+  "recordsSpecialist": "Talk to a specialist",
+  "recordsOriginal": "Full document",
+  "recordsNoOriginal": "No paper was saved for this one",
+  "recordsAlert": "{alert, select, alert{Alert} other{Caution}}",
+  "recordsShareWhat": "Share {what}",
+  "recordsShareNothing": "Nothing to share yet",
+  "recordsShareNoDoctor": "No doctor to share with yet",
+  "recordsShareNoDoctorWords": "Book a visit. Then your doctor is listed here.",
+  "recordsFindDoctor": "Find a doctor",
+  "recordsYou": "You",
+  "recordsSayWay": "From you to {doctor}, {speciality}, {hospital}. They can view, not download or change. Nothing is shared yet",
+  "recordsKind": "{kind, select, opConsultation{visit note} diagnosticReport{test report} prescription{prescription} dischargeSummary{hospital paper} immunization{vaccine record} invoice{bill} wellness{wellness record} other{health paper}}",
+  "recordsAnd": "{a} and {b}",
+  "recordsShareDay": "Every {kinds} dated {day}",
+  "recordsShareDays": "Every {kinds} dated {from} to {to}",
+  "recordsShareMind": "Mental health notes of these days are in it too.",
+  "recordsShareWith": "Share with",
+  "recordsAccessEnds": "Access ends after",
+  "recordsLength": "{length, select, oneDay{24 hours} sevenDays{7 days} other{30 days}}",
+  "recordsViewOnly": "View only",
+  "recordsStopAnyTime": "Stop any time",
+  "recordsShareFor": "Share for {length}",
+  "recordsSharing": "Sharing…",
+  "recordsShareWarn": "What was seen cannot be taken back",
+  "recordsShared": "{doctor} can see it for {length}",
   "recordsView": "View",
   "recordsShareOffline": "You are offline. Nothing was shared",
   "recordsShareUnsure": "No answer came. Press again, it is shared only once",
@@ -252,8 +499,6 @@
   "recordsSayPlace": "Hospital or lab, with your ABHA consent",
   "recordsAppleHealth": "Apple Health",
   "recordsHealthConnect": "Health Connect",
-  "recordsYouCheck": "You check it before anything is saved.",
-  "recordsLimits": "JPG, PNG, HEIC, PDF. Up to 20 pages, 25 MB",
   "recordsCameraOff": "The camera is off",
   "recordsCameraWhy": "It is only for photos of your papers. You check each one before it is saved.",
   "recordsHealthOff": "Reading your health data is off",
@@ -263,13 +508,6 @@
   "recordsTypeInstead": "Write readings by hand",
   "recordsStillOff": "Still blocked. Allow it in Settings first",
   "recordsLastSync": "Last sync: {day}",
-  "@recordsLastSync": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
   "recordsNoSync": "Not synced yet",
   "recordsWithConsent": "Only with your ABHA consent",
   "recordsFindAnother": "Find another",
@@ -279,25 +517,7 @@
   "recordsReading": "Reading",
   "recordsStopped": "Stopped",
   "recordsSayWait": "{what}, {percent} percent",
-  "@recordsSayWait": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
   "recordsPages": "{n, plural, =1{1 page} other{{n} pages}}",
-  "@recordsPages": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
-  "recordsNotSaved": "Nothing is saved yet",
   "recordsCancelled": "Cancelled. Nothing was saved",
   "recordsLeft": "Nothing was saved",
   "recordsUploadStopped": "The upload stopped",
@@ -311,54 +531,13 @@
   "recordsUnreadWords": "The picture may be unclear. Try again, or take the photo in better light.",
   "recordsAsPaper": "Save the original only",
   "recordsAsking": "Asking {name}",
-  "@recordsAsking": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "recordsSayFetch": "From {name} to you. {what}",
-  "@recordsSayFetch": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "what": {
-        "type": "String"
-      }
-    }
-  },
   "recordsNoAnswer": "{name} did not answer",
-  "@recordsNoAnswer": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "recordsNoAnswerWords": "Nothing was changed. Try again later.",
   "recordsCheckTitle": "Check and save",
   "recordsPleaseCheck": "{n, plural, =1{Please check 1 value} other{Please check {n} values}}",
-  "@recordsPleaseCheck": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "recordsIsItRight": "Is this right?",
   "recordsOr": "{a} or {b}?",
-  "@recordsOr": {
-    "placeholders": {
-      "a": {
-        "type": "String"
-      },
-      "b": {
-        "type": "String"
-      }
-    }
-  },
   "recordsNotRead": "Could not be read",
   "recordsTwin": "Already in your records?",
   "recordsLook": "Look",
@@ -375,80 +554,20 @@
   "recordsYourChoice": "Your choice",
   "recordsChoose": "Choose where it belongs",
   "recordsSaveUnder": "Save under",
-  "recordsSaveUnderSub": "This never changes the document",
   "recordsSave": "Save to your records",
   "recordsSaveOpen": "Save, {n} not checked",
-  "@recordsSaveOpen": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "recordsSaving": "Saving…",
   "recordsDraftsNote": "Unchecked values stay drafts",
   "recordsFieldKind": "{kind, select, title{Type} issuer{Lab or clinic} day{Date} patient{Patient} note{Doctor''s note} other{Value}}",
-  "@recordsFieldKind": {
-    "placeholders": {
-      "kind": {
-        "type": "String"
-      }
-    }
-  },
   "recordsSayPlease": "{what}. Please check",
-  "@recordsSayPlease": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
   "recordsPage": "Page {page}",
-  "@recordsPage": {
-    "placeholders": {
-      "page": {
-        "type": "String"
-      }
-    }
-  },
   "recordsWhy": "{why, select, blurry{It is blurry.} handwriting{The writing could not be read.} other{We are not sure.}}",
-  "@recordsWhy": {
-    "placeholders": {
-      "why": {
-        "type": "String"
-      }
-    }
-  },
   "recordsCouldBe": "It could be {a} or {b}.",
-  "@recordsCouldBe": {
-    "placeholders": {
-      "a": {
-        "type": "String"
-      },
-      "b": {
-        "type": "String"
-      }
-    }
-  },
   "recordsWeRead": "We read {value}.",
-  "@recordsWeRead": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
   "recordsWhichOne": "Which one is on the paper?",
   "recordsValue": "Value",
   "recordsValueIn": "Value in {unit}",
-  "@recordsValueIn": {
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "recordsAsOnPaper": "Exactly as on the paper. Blank if you cannot read it.",
+  "recordsAsOnPaper": "Blank if you cannot read it.",
   "recordsCorrect": "This is correct",
   "recordsCorrection": "Save correction",
   "recordsLeaveBlank": "Leave it blank",
@@ -462,44 +581,10 @@
   "recordsDiscarded": "Discarded. Nothing was saved",
   "recordsSaved": "Saved",
   "recordsSavedWhere": "{title} is in {category}, with the original.",
-  "@recordsSavedWhere": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "category": {
-        "type": "String"
-      }
-    }
-  },
   "recordsPaperSaved": "Original saved",
   "recordsPaperSavedWhere": "It is in {category} as a document only.",
-  "@recordsPaperSavedWhere": {
-    "placeholders": {
-      "category": {
-        "type": "String"
-      }
-    }
-  },
   "recordsDrafts": "{n, plural, =1{1 value is still a draft} other{{n} values are still drafts}}",
-  "@recordsDrafts": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "recordsCameIn": "{n, plural, =0{{name} has nothing new.} =1{1 new record came in from {name}.} other{{n} new records came in from {name}.}}",
-  "@recordsCameIn": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "recordsSeeRecord": "See the record",
   "recordsSeeRecords": "See the records",
   "recordsDone": "Done",
@@ -511,45 +596,11 @@
   "recordsWatchList": "Keep an eye on",
   "recordsNothingFound": "Nothing stands out",
   "recordsAskAbout": "Ask a doctor about {values}.",
-  "@recordsAskAbout": {
-    "placeholders": {
-      "values": {
-        "type": "String"
-      }
-    }
-  },
   "recordsRest": "The rest",
   "recordsAllOf": "All {n}",
-  "@recordsAllOf": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "recordsNoPart": "Nothing for “{typed}”",
-  "@recordsNoPart": {
-    "placeholders": {
-      "typed": {
-        "type": "String"
-      }
-    }
-  },
   "recordsClearSearch": "Clear search",
   "recordsSayPart": "{part}, {score} of 100, {state}",
-  "@recordsSayPart": {
-    "placeholders": {
-      "part": {
-        "type": "String"
-      },
-      "score": {
-        "type": "String"
-      },
-      "state": {
-        "type": "String"
-      }
-    }
-  },
   "recordsScoresNote": "Scores come from your labs and papers. They are not a diagnosis. Talk to a doctor before you act on them.",
   "recordsScoreNote": "The score is not a diagnosis. Ask a doctor before you act on it.",
   "recordsOf100": "of 100",
@@ -558,81 +609,22 @@
   "recordsTrack": "Track this",
   "recordsTrackStop": "Stop tracking",
   "recordsTracked": "Tracking {part}",
-  "@recordsTracked": {
-    "placeholders": {
-      "part": {
-        "type": "String"
-      }
-    }
-  },
   "recordsTrackEnded": "Stopped tracking {part}",
-  "@recordsTrackEnded": {
-    "placeholders": {
-      "part": {
-        "type": "String"
-      }
-    }
-  },
   "recordsShareSummary": "Share summary",
   "recordsPartSummary": "{part} summary",
-  "@recordsPartSummary": {
-    "placeholders": {
-      "part": {
-        "type": "String"
-      }
-    }
-  },
   "recordsResults": "{n, plural, =1{1 of {all} needs a look} other{{n} of {all} need a look}}",
-  "@recordsResults": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "all": {
-        "type": "String"
-      }
-    }
-  },
   "recordsCompare": "Compare it with the paper",
   "recordsAlsoWatch": "Also keep an eye on",
   "recordsNothingElse": "Nothing else stands out",
   "recordsMoreToCompare": "{n} more to compare with the paper",
-  "@recordsMoreToCompare": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "recordsMax": "max {value}",
-  "@recordsMax": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
   "recordsMin": "min {value}",
-  "@recordsMin": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
   "recordsNoParts": "Nothing here yet",
   "recordsNoPartsWords": "It fills from your lab reports.",
-  "recordsValuesNote": "From your labs and papers. Not a diagnosis.",
+  "recordsValuesNote": "Not a diagnosis.",
   "recordsAskList": "Ask a doctor about",
   "recordsAlsoAsk": "Also ask about",
   "recordsValues": "{n, plural, =0{No values yet} =1{1 value} other{{n} values}}",
-  "@recordsValues": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "recordsClinicCode": "Code from a clinic",
   "recordsToDo": "What to do",
   "recordsDoctorWrote": "What the doctor wrote",

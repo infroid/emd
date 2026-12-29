@@ -34,9 +34,7 @@ class AbhaFacilitiesScreen extends ConsumerWidget {
           (_, _) => AsyncView(
             ref.watch(abhaFacilitiesProvider),
             onRetry: () => ref.invalidate(abhaFacilitiesProvider),
-            builder: (context, all) => all.isEmpty
-                ? EmdEmpty(w.abhaFacilitiesNone, obj: Obj.hospital, words: w.abhaFacilitiesNoneSub)
-                : _Linked(all),
+            builder: (context, all) => all.isEmpty ? EmdEmpty(w.abhaFacilitiesNone, obj: Obj.hospital) : _Linked(all),
           ),
         ),
       ],
