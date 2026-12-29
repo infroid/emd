@@ -4,28 +4,18 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import 'scan_controller.dart';
+import 'form_f_controller.dart';
 
 /// The register of ultrasounds in pregnancy: is every form whole before the monthly report goes out?
-class LbFormFScreen extends ConsumerStatefulWidget {
+class LbFormFScreen extends ConsumerWidget {
   const LbFormFScreen({super.key});
 
   @override
-  ConsumerState<LbFormFScreen> createState() => _LbFormFScreenState();
-}
-
-class _LbFormFScreenState extends ConsumerState<LbFormFScreen> with Busy {
-  Future<void> _complete(FormLine f) async {
+  Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words;
-    if (!await context.sure(w.labFormGapSure(f.name), sub: w.labFormGapWhat, action: w.labFormSigned)) return;
-    if (await attempt(() => ref.read(formsProvider.notifier).complete(f.no)) && mounted) context.toast(w.labFormSaved);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words;
+    void open(FormF f) => context.open('lbForm', {'no': '${f.no}'});
+    String gap(FormF f) => f.waitsForDoctor ? w.labSignMissing : w.labGapsIn(f.gaps.length);
     return CarePage(
       w.labRegister,
       root: true,
@@ -54,34 +44,26 @@ class _LbFormFScreenState extends ConsumerState<LbFormFScreen> with Busy {
             ],
           ),
           Pane([
-            EmdTable<FormLine>(
+            EmdTable<FormF>(
               rows: all,
+              onOpen: open,
               columns: [
                 EmdCol(w.labNo, (f) => EmdCell('${f.no}', strong: true)),
                 EmdCol(w.labPatient, (f) => EmdCell(f.name), flex: 3),
-                EmdCol(w.labDay, (f) => EmdCell(f.day)),
-                EmdCol(w.labWeek, (f) => EmdCell(f.week)),
+                EmdCol(w.labDay, (f) => EmdCell(context.say.date(f.day))),
+                EmdCol(w.labWeek, (f) => EmdCell('${f.week}')),
                 EmdCol(
                   w.labFormShort,
-                  (f) => f.whole
-                      ? EmdCell(w.labWhole, tone: Tone.muted)
-                      : Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: EmdButton.quiet(
-                            w.labSignMissing,
-                            small: true,
-                            onPressed: busy ? null : () => _complete(f),
-                          ),
-                        ),
+                  (f) => f.whole ? EmdCell(w.labWhole, tone: Tone.muted) : EmdCell(gap(f), tone: Tone.warn),
                   flex: 3,
                 ),
               ],
               row: (f) => EmdRow(
                 f.name,
                 lead: EmdAvatar('${f.no}'),
-                sub: f.whole ? f.day : w.labSignMissing,
+                sub: f.whole ? context.say.date(f.day) : gap(f),
                 subTone: f.whole ? Tone.muted : Tone.warn,
-                onPressed: f.whole || busy ? null : () => _complete(f),
+                onPressed: () => open(f),
               ),
             ),
           ]),

@@ -48,6 +48,8 @@ class StMeScreen extends ConsumerWidget {
               sub: StaffApp.of(role) == null ? null : w.placeOfWork(role.name),
               onPressed: () => context.open('stWhich'),
             ),
+            if (role == StaffRole.homeDoctor)
+              EmdRow(w.tab('hvMoney'), icon: EmdIcons.cash, onPressed: () => context.open('hvMoney')),
             if (_settings[role] case final page?)
               EmdRow(w.entrySettings(role.name), icon: EmdIcons.gear, onPressed: () => context.open(page)),
             if (RoleScope.sharesScreen(context))

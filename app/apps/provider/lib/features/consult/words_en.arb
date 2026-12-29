@@ -463,5 +463,15 @@
   "consultNotAsked": "Not asked",
   "consultDaily": "Readings every morning",
   "consultWhichDay": "On which day",
-  "consultMoreValues": "Oxygen, temperature, sugar, height"
+  "consultMoreValues": "Oxygen, temperature, sugar, height",
+  "consultUsual": "My usual ones",
+  "consultUsualNone": "No usual prescription yet",
+  "consultUsualKeep": "Keep this one as usual",
+  "consultUsualName": "Name",
+  "consultUsualHint": "Such as \"Fever, adult\"",
+  "consultUsualKept": "{name} is kept",
+  "consultUsualAdd": "{n, plural, =0{Pick a medicine} =1{Add 1 medicine} other{Add {n} medicines}}",
+  "consultUsualAdded": "{n, plural, =1{1 medicine added} other{{n} medicines added}}",
+  "consultUsualDrop": "Take off the list",
+  "consultUsualChild": "For adults only. For a child, type each dose by weight."
 }

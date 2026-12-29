@@ -8,6 +8,7 @@ import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/role.dart';
 import 'lab_controller.dart';
+import 'widgets/value_sheets.dart';
 
 /// The results that came from the machine, for the technician to look over. This is the first of two checks: nothing leaves the lab yet.
 class LbEnterScreen extends ConsumerStatefulWidget {
@@ -24,6 +25,10 @@ class _LbEnterScreenState extends ConsumerState<LbEnterScreen> with Busy {
   Future<void> _save(Tube t) async {
     final w = context.words, me = seatOf(RoleScope.of(context)).person;
     final values = [for (final v in t.values) v.withValue(_typed[v.name] ?? v.value)];
+    // a slip of the finger here would call a doctor for nothing, or hide a danger
+    for (final v in values.where((v) => v.critical)) {
+      if (await context.sheet<bool>((_) => AgainSheet(v)) != true || !mounted) return;
+    }
     if (!await attempt(() => ref.read(tubesProvider.notifier).firstCheck(t.id, values, me)) || !mounted) return;
     context
       ..toast(w.labFirstDone)
@@ -60,7 +65,7 @@ class _LbEnterScreenState extends ConsumerState<LbEnterScreen> with Busy {
   }
 
   Widget _value(BuildContext context, LabValue v) {
-    final now = _typed[v.name] ?? v.value, off = now < v.lo || now > v.hi;
+    final now = _typed[v.name] ?? v.value, off = now < v.lo || now > v.hi, critical = v.withValue(now).critical;
     String n(double x) => context.say.number(x, decimals: 1);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -79,7 +84,7 @@ class _LbEnterScreenState extends ConsumerState<LbEnterScreen> with Busy {
           now,
           lo: v.lo,
           hi: v.hi,
-          tone: off ? Tone.warn : Tone.plain,
+          tone: critical ? Tone.bad : (off ? Tone.warn : Tone.plain),
           label: context.words.labRange(n(v.lo), n(v.hi)),
         ),
       ],

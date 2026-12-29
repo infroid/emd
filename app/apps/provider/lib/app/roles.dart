@@ -77,7 +77,7 @@ final roleApps = <StaffRole, RoleApp>{
   ),
   StaffRole.homeDoctor: const RoleApp(
     ['hvToday', 'hvAsk', 'dxPatients', 'dxInbox', 'stMe'],
-    [..._me, 'hvVisit', 'hvArea', ..._consult, ..._patientPages],
+    [..._me, 'hvVisit', 'hvArea', 'hvMoney', ..._consult, ..._patientPages],
   ),
   StaffRole.desk: const RoleApp(['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'], [..._me, ..._shift, ..._desk]),
   StaffRole.hospitalDesk: const RoleApp(
@@ -111,8 +111,8 @@ final roleApps = <StaffRole, RoleApp>{
     [..._me, ..._shift, 'nuVitals', 'nuHigh', 'nuTodo', 'nuJob', 'nuUse'],
   ),
   StaffRole.ownNurse: const RoleApp(
-    ['hvToday', 'hvAsk', 'hvMoney', 'stMe'],
-    [..._me, 'hvVisit', 'hvArea', 'nuVitals', 'nuUse'],
+    ['hvToday', 'hvAsk', 'hvPeople', 'hvMoney', 'stMe'],
+    [..._me, 'hvVisit', 'hvPerson', 'hvArea', 'nuVitals', 'nuUse'],
   ),
   StaffRole.homeNurse: const RoleApp(['hvToday', 'nuAsk', 'stMe'], [..._me, ..._shift, 'hvVisit', 'nuVitals', 'nuUse']),
   StaffRole.lab: const RoleApp(
@@ -123,7 +123,7 @@ final roleApps = <StaffRole, RoleApp>{
     ['lbVerify', 'lbSamples', 'stMe'],
     [..._me, ..._shift, 'lbSample', 'lbCheck', 'lbCallNow'],
   ),
-  StaffRole.scan: const RoleApp(['lbScans', 'lbFormF', 'stMe'], [..._me, ..._shift, 'lbScanReport']),
+  StaffRole.scan: const RoleApp(['lbScans', 'lbFormF', 'stMe'], [..._me, ..._shift, 'lbScanReport', 'lbForm']),
   StaffRole.pharmacy: const RoleApp(
     ['pmQueue', 'pmRefills', 'pmStock', 'pmRegister', 'stMe'],
     [..._me, ..._shift, 'pmDispense', 'pmItem', 'pmCount', 'pmWard'],
@@ -177,6 +177,7 @@ const _icons = {
   'fdMore': EmdIcons.grid,
   'hvToday': EmdIcons.scooter,
   'hvAsk': EmdIcons.inbox,
+  'hvPeople': EmdIcons.people,
   'hvMoney': EmdIcons.cash,
   'nuWard': EmdIcons.grid,
   'nuRound': EmdIcons.capsule,

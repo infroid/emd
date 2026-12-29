@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'lab_controller.dart';
+import 'round_controller.dart';
 import 'widgets/collect_card.dart';
 
 class LbCollectScreen extends ConsumerWidget {

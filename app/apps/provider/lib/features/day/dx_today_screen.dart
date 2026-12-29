@@ -8,6 +8,7 @@ import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/open_replies.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/role.dart';
 import 'widgets/blocked_times.dart';
 import 'widgets/cannot_wait.dart';
 import 'widgets/next_patient.dart';
@@ -51,8 +52,11 @@ class DxTodayScreen extends ConsumerWidget {
     );
   }
 
+  /// In a hospital it says that these are the ones who come by the day: the beds are on the round.
   String _over(BuildContext context, ClinicDay day) => context.words.dayOver(
-    context.say.date(day.date, weekday: true),
+    RoleScope.of(context) == StaffRole.consultant
+        ? context.words.dayOutpatients
+        : context.say.date(day.date, weekday: true),
     day.seen,
     day.queue.skip(1).where((p) => p.here).length,
   );

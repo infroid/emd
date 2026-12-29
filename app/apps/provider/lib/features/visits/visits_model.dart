@@ -36,7 +36,7 @@ class HomeOrder {
 
 @immutable
 class HomeTask {
-  const HomeTask(this.work, {this.order, this.done = false, this.whyNot});
+  const HomeTask(this.work, {this.order, this.done = false, this.whyNot, this.note, this.picture = false});
   final HomeWork work;
   final HomeOrder? order;
   final bool done;
@@ -44,10 +44,15 @@ class HomeTask {
   /// Why it was left out: a code of [homeReasons].
   final String? whyNot;
 
+  /// How the wound looked, and whether there is a picture of it.
+  final String? note;
+  final bool picture;
+
   bool get blocked => work.ordered && order == null;
   bool get open => !done && whyNot == null;
 
-  HomeTask ended({String? whyNot}) => HomeTask(work, order: order, done: whyNot == null, whyNot: whyNot);
+  HomeTask ended({String? whyNot, String? note, bool picture = false}) =>
+      HomeTask(work, order: order, done: whyNot == null, whyNot: whyNot, note: note, picture: picture);
 }
 
 const homeReasons = ['order', 'refused', 'unwell', 'supplies'];

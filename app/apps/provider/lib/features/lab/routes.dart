@@ -5,6 +5,7 @@ import 'lb_check_screen.dart';
 import 'lb_collect_screen.dart';
 import 'lb_enter_screen.dart';
 import 'lb_form_f_screen.dart';
+import 'lb_form_screen.dart';
 import 'lb_machines_screen.dart';
 import 'lb_round_screen.dart';
 import 'lb_sample_screen.dart';
@@ -25,5 +26,12 @@ List<EmdScreen> labScreens() => [
   EmdScreen('lbCallNow', '/lab/call/:id', (p) => LbCallNowScreen(id: p.id), sample: const {'id': '4471'}),
   EmdScreen('lbScans', '/scans', (_) => const LbScansScreen(), wide: true),
   EmdScreen('lbFormF', '/scans/register', (_) => const LbFormFScreen(), wide: true),
+  EmdScreen(
+    'lbForm',
+    '/scans/register/:no',
+    (p) => LbFormScreen(no: p['no']!),
+    wide: true,
+    sample: const {'no': '119'},
+  ),
   EmdScreen('lbScanReport', '/scans/:id', (p) => LbScanReportScreen(id: p.id), sample: const {'id': 's2'}),
 ];

@@ -194,5 +194,15 @@
   "consultNotAsked": "नहीं पूछता",
   "consultDaily": "हर सुबह माप",
   "consultWhichDay": "किस दिन",
-  "consultMoreValues": "ऑक्सीजन, तापमान, शुगर, लंबाई"
+  "consultMoreValues": "ऑक्सीजन, तापमान, शुगर, लंबाई",
+  "consultUsual": "मेरे आम पर्चे",
+  "consultUsualNone": "अभी कोई आम पर्चा नहीं",
+  "consultUsualKeep": "इसे आम पर्चा बनाएँ",
+  "consultUsualName": "नाम",
+  "consultUsualHint": "जैसे \"बुखार, वयस्क\"",
+  "consultUsualKept": "{name} रख लिया गया",
+  "consultUsualAdd": "{n, plural, =0{दवा चुनें} =1{1 दवा जोड़ें} other{{n} दवाएँ जोड़ें}}",
+  "consultUsualAdded": "{n, plural, =1{1 दवा जोड़ी गई} other{{n} दवाएँ जोड़ी गईं}}",
+  "consultUsualDrop": "सूची से हटाएँ",
+  "consultUsualChild": "सिर्फ़ वयस्कों के लिए। बच्चे की हर खुराक वज़न से लिखें।"
 }

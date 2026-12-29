@@ -5,8 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/role.dart';
 import 'lab_controller.dart';
 import 'widgets/tube_view.dart';
+import 'widgets/walk_in_sheet.dart';
 
 /// Where is each tube, and which one is late?
 class LbSamplesScreen extends ConsumerStatefulWidget {
@@ -34,7 +36,11 @@ class _LbSamplesScreenState extends ConsumerState<LbSamplesScreen> with Picks {
               ('${all.where((t) => t.late).length}', w.labLate),
             ]
           : const [],
-      acts: [Act(w.labScanTube, EmdIcons.qrCodeScan, () => pick('4468', 'lbSample'))],
+      acts: [
+        Act(w.labScanTube, EmdIcons.qrCodeScan, () => pick('4468', 'lbSample')),
+        if (RoleScope.of(context) == StaffRole.lab)
+          Act(w.labAddPerson, EmdIcons.personPlus, () => context.sheet<void>((_) => const WalkInSheet())),
+      ],
       panes: (context, all) {
         if (all.isEmpty) {
           return [

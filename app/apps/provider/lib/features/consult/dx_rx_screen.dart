@@ -17,6 +17,7 @@ import 'widgets/rest_of_draft.dart';
 import 'widgets/sign_sheet.dart';
 import 'widgets/signed.dart';
 import 'widgets/unsent_note.dart';
+import 'widgets/usual_sheet.dart';
 
 /// Is every line right? Then the doctor signs. [heard]: it comes from a visit that was recorded.
 class DxRxScreen extends ConsumerStatefulWidget {
@@ -45,6 +46,9 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
       context.words.consultPrescription,
       value: loaded,
       retry: () => ref.invalidate(clinicVisitProvider(widget.id)),
+      acts: [
+        Act(context.words.consultUsual, EmdIcons.bookmark, () => context.sheet<void>((_) => UsualSheet(widget.id))),
+      ],
       panes: (context, visit) => [
         Pane(_medicines(context, visit), flex: 3),
         Pane([RestOfDraft(visit)], flex: 2, foot: [_next(context, visit)]),

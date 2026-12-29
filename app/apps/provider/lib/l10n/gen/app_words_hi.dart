@@ -83,6 +83,7 @@ class AppWordsHi extends AppWords {
       'fdMore': 'और',
       'hvToday': 'मुलाकातें',
       'hvAsk': 'अनुरोध',
+      'hvPeople': 'मरीज़',
       'hvMoney': 'कमाई',
       'dxToday': 'आज',
       'dxInbox': 'फ़ॉलो-अप',
@@ -1668,6 +1669,50 @@ class AppWordsHi extends AppWords {
   String get consultMoreValues => 'ऑक्सीजन, तापमान, शुगर, लंबाई';
 
   @override
+  String get consultUsual => 'मेरे आम पर्चे';
+
+  @override
+  String get consultUsualNone => 'अभी कोई आम पर्चा नहीं';
+
+  @override
+  String get consultUsualKeep => 'इसे आम पर्चा बनाएँ';
+
+  @override
+  String get consultUsualName => 'नाम';
+
+  @override
+  String get consultUsualHint => 'जैसे \"बुखार, वयस्क\"';
+
+  @override
+  String consultUsualKept(Object name) {
+    return '$name रख लिया गया';
+  }
+
+  @override
+  String consultUsualAdd(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n दवाएँ जोड़ें',
+      one: '1 दवा जोड़ें',
+      zero: 'दवा चुनें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String consultUsualAdded(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दवाएँ जोड़ी गईं', one: '1 दवा जोड़ी गई');
+    return '$_temp0';
+  }
+
+  @override
+  String get consultUsualDrop => 'सूची से हटाएँ';
+
+  @override
+  String get consultUsualChild => 'सिर्फ़ वयस्कों के लिए। बच्चे की हर खुराक वज़न से लिखें।';
+
+  @override
   String dayOver(String date, int seen, int waiting) {
     return '$date, $seen देखे, $waiting इंतज़ार में';
   }
@@ -2096,6 +2141,9 @@ class AppWordsHi extends AppWords {
   String dayLabCalled(Object name, Object time) {
     return '$name, लैब का कॉल $time';
   }
+
+  @override
+  String get dayOutpatients => 'ओपीडी';
 
   @override
   String get deskWaiting => 'इंतज़ार में';
@@ -3798,9 +3846,6 @@ class AppWordsHi extends AppWords {
   String get labForm => 'फ़ॉर्म F';
 
   @override
-  String get labFormFilled => 'रिकॉर्ड से भरा। जाँच लें।';
-
-  @override
   String get labFormSaved => 'फ़ॉर्म F पूरा है';
 
   @override
@@ -3808,9 +3853,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get labReasonFor => 'कारण';
-
-  @override
-  String get labReasonGrowth => 'बच्चे का विकास';
 
   @override
   String get labAskedBy => 'किसने कहा';
@@ -3823,17 +3865,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get labRegister => 'फ़ॉर्म F रजिस्टर';
-
-  @override
-  String labFormGapSure(Object name) {
-    return 'क्या $name के फ़ॉर्म पर हस्ताक्षर हैं?';
-  }
-
-  @override
-  String get labFormGapWhat => 'डॉक्टर के हस्ताक्षर नहीं थे।';
-
-  @override
-  String get labFormSigned => 'हस्ताक्षर हैं';
 
   @override
   String get labNoForms => 'अभी कोई फ़ॉर्म नहीं';
@@ -3875,7 +3906,27 @@ class AppWordsHi extends AppWords {
 
   @override
   String labPart(String part) {
-    String _temp0 = intl.Intl.selectLogic(part, {'lungs': 'फेफड़े', 'heart': 'दिल', 'bones': 'हड्डियाँ', 'other': ''});
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'lungs': 'फेफड़े',
+      'heart': 'दिल',
+      'bones': 'हड्डियाँ',
+      'liver': 'लिवर',
+      'gallbladder': 'पित्त की थैली',
+      'kidneys': 'किडनी',
+      'spleen': 'तिल्ली',
+      'bladder': 'पेशाब की थैली',
+      'bone': 'हड्डी',
+      'joint': 'जोड़',
+      'soft': 'हड्डी के आसपास',
+      'right': 'दायाँ स्तन',
+      'left': 'बायाँ स्तन',
+      'armpits': 'बगल',
+      'heartbeat': 'धड़कन',
+      'growth': 'बढ़त',
+      'water': 'बच्चे के आसपास का पानी',
+      'placenta': 'प्लेसेंटा',
+      'other': '',
+    });
     return '$_temp0';
   }
 
@@ -3887,6 +3938,217 @@ class AppWordsHi extends AppWords {
 
   @override
   String get labInShort => 'संक्षेप में';
+
+  @override
+  String labControlFailed(Object time) {
+    return 'कंट्रोल फेल $time। मशीन बंद है।';
+  }
+
+  @override
+  String get labControlAgain => 'कंट्रोल फिर चलाएँ';
+
+  @override
+  String labControlStops(Object name) {
+    return '$name अभी कोई ट्यूब नहीं लेगी';
+  }
+
+  @override
+  String get labControlValue => 'कंट्रोल में क्या आया?';
+
+  @override
+  String labControlRange(Object lo, Object hi) {
+    return '$lo से $hi होना चाहिए';
+  }
+
+  @override
+  String get labNoneReady => 'किसी मशीन का कंट्रोल अभी पास नहीं हुआ';
+
+  @override
+  String get labWhichMachine => 'किस मशीन पर?';
+
+  @override
+  String get labAddPerson => 'व्यक्ति जोड़ें';
+
+  @override
+  String labAdded(Object name) {
+    return '$name सूची में हैं';
+  }
+
+  @override
+  String get labCounter => 'लैब काउंटर';
+
+  @override
+  String get labPickTest => 'जाँच चुनें';
+
+  @override
+  String labAgainType(Object name) {
+    return '$name: फिर से लिखें';
+  }
+
+  @override
+  String get labAgainWhy => 'यह सीमा से बहुत बाहर है।';
+
+  @override
+  String get labAgainSame => 'यह वही है';
+
+  @override
+  String get labNotSame => 'पहले जैसा नहीं। मशीन पर देखें।';
+
+  @override
+  String get labComment => 'टिप्पणी';
+
+  @override
+  String get labCommentWhat => 'डॉक्टर इसे नतीजों के साथ पढ़ते हैं।';
+
+  @override
+  String get labCommentAdd => 'टिप्पणी जोड़ें';
+
+  @override
+  String get labCommentChange => 'टिप्पणी बदलें';
+
+  @override
+  String get labCorrect => 'रिपोर्ट सुधारें';
+
+  @override
+  String get labCorrectWhat => 'पुराना नतीजा भी रहता है। डॉक्टर को दोनों मिलते हैं।';
+
+  @override
+  String get labCorrectSign => 'नई रिपोर्ट पर हस्ताक्षर करें';
+
+  @override
+  String get labCorrectedSent => 'डॉक्टर को नई रिपोर्ट मिलेगी';
+
+  @override
+  String labCorrectedWas(Object name, Object value) {
+    return '$name सुधारा गया, पहले $value';
+  }
+
+  @override
+  String get labWhichValue => 'कौन सा नतीजा?';
+
+  @override
+  String labRightValue(Object name, Object unit) {
+    return 'सही नतीजा: $name, $unit';
+  }
+
+  @override
+  String labWas(Object value) {
+    return 'लिखा है $value';
+  }
+
+  @override
+  String get labWhyWrong => 'क्या गलत था?';
+
+  @override
+  String labPictures(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n तस्वीरें',
+      one: '1 तस्वीर',
+      zero: 'अभी कोई तस्वीर नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get labCannotWait => 'यह रुक नहीं सकता। डॉक्टर को अभी पता चले।';
+
+  @override
+  String labToldTo(Object name) {
+    return '$name को पता है';
+  }
+
+  @override
+  String get labSaidBack => 'डॉक्टर ने इसे दोहराया';
+
+  @override
+  String labCallWho(Object name) {
+    return '$name को कॉल करें';
+  }
+
+  @override
+  String labFormOf(Object no, Object week, Object day) {
+    return 'नं. $no, हफ़्ता $week, $day';
+  }
+
+  @override
+  String labFormSignedBy(Object name, Object day) {
+    return '$name के हस्ताक्षर, $day';
+  }
+
+  @override
+  String get labFormNever => 'बच्चे का लिंग न पूछा जाता है, न लिखा जाता है।';
+
+  @override
+  String get labRelative => 'पति या पिता';
+
+  @override
+  String get labAddress => 'पूरा पता';
+
+  @override
+  String get labChildren => 'जीवित बच्चे';
+
+  @override
+  String labChildrenSay(Object sons, Object daughters) {
+    return '$sons बेटे, $daughters बेटियाँ';
+  }
+
+  @override
+  String get labSons => 'बेटे';
+
+  @override
+  String get labDaughters => 'बेटियाँ';
+
+  @override
+  String get labNotAsked => 'अभी पूछा नहीं';
+
+  @override
+  String get labNone => 'कोई नहीं';
+
+  @override
+  String labNoneOf(Object name) {
+    return '$name: कोई नहीं';
+  }
+
+  @override
+  String labFormReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'dates': 'गर्भ के हफ़्ते',
+      'growth': 'बच्चे की बढ़त',
+      'bleeding': 'खून आना',
+      'position': 'बच्चा कैसे लेटा है',
+      'water': 'बच्चे के आसपास का पानी',
+      'pain': 'दर्द',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get labNeeded => 'अभी बाकी है';
+
+  @override
+  String get labSignForm => 'फ़ॉर्म F पर हस्ताक्षर करें';
+
+  @override
+  String get labPrintForm => 'फ़ॉर्म प्रिंट करें';
+
+  @override
+  String labAskToSign(Object name) {
+    return '$name से हस्ताक्षर माँगें';
+  }
+
+  @override
+  String labAskedToSign(Object name) {
+    return '$name से हस्ताक्षर माँगे गए';
+  }
+
+  @override
+  String labGapsIn(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n लाइनें बाकी', one: '1 लाइन बाकी');
+    return '$_temp0';
+  }
 
   @override
   String get linkPagesMessage => 'मैसेज';
@@ -7840,13 +8102,8 @@ class AppWordsHi extends AppWords {
 
   @override
   String visitsDaysAgo(num n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दिन पहले', one: 'कल');
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दिन पहले', one: 'कल', zero: 'आज');
     return '$_temp0';
-  }
-
-  @override
-  String visitsRemindSay(Object name) {
-    return '$name को याद दिलाएँ';
   }
 
   @override
@@ -7893,6 +8150,112 @@ class AppWordsHi extends AppWords {
 
   @override
   String get visitsTeam => 'रास्ते पर';
+
+  @override
+  String get visitsWound => 'घाव कैसा दिखता है?';
+
+  @override
+  String get visitsWoundDone => 'पट्टी हो गई';
+
+  @override
+  String get visitsWoundSizeAsk => 'आकार';
+
+  @override
+  String visitsWoundSize(String size) {
+    String _temp0 = intl.Intl.selectLogic(size, {
+      'smaller': 'पहले से छोटा',
+      'same': 'उतना ही बड़ा',
+      'bigger': 'पहले से बड़ा',
+      'first': 'पहली बार',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsWoundLook => 'कैसा दिखता है';
+
+  @override
+  String visitsWoundState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'clean': 'साफ़ और सूखा',
+      'wet': 'गीला',
+      'red': 'आसपास लाल',
+      'smells': 'बदबू',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsWoundWorse => 'जाने से पहले डॉक्टर को बताएँ।';
+
+  @override
+  String get visitsWoundOwn => 'और जो भी दिखे';
+
+  @override
+  String get visitsPicture => 'घाव की तस्वीर';
+
+  @override
+  String get visitsPictureWhy => 'अगली मुलाकात और डॉक्टर के लिए';
+
+  @override
+  String get visitsPictureTaken => 'तस्वीर ली गई।';
+
+  @override
+  String get visitsPictureSure => 'क्या मरीज़ तस्वीर के लिए हाँ कहते हैं?';
+
+  @override
+  String get visitsPictureWhat => 'सिर्फ़ घाव, चेहरा कभी नहीं। यह रिकॉर्ड में रहती है, आपके फ़ोन में नहीं।';
+
+  @override
+  String get visitsPictureYes => 'वे हाँ कहते हैं';
+
+  @override
+  String get visitsPeople => 'मेरे मरीज़';
+
+  @override
+  String get visitsNoPeople => 'अभी कोई मरीज़ नहीं';
+
+  @override
+  String get visitsAddPatient => 'मरीज़ जोड़ें';
+
+  @override
+  String visitsNextAt(Object day, Object time) {
+    return 'अगली मुलाकात $day, $time';
+  }
+
+  @override
+  String get visitsBefore => 'क्या किया गया';
+
+  @override
+  String get visitsNoneBefore => 'अभी कोई मुलाकात नहीं';
+
+  @override
+  String get visitsPlan => 'मुलाकात तय करें';
+
+  @override
+  String get visitsWhy => 'किसलिए?';
+
+  @override
+  String get visitsStreet => 'मकान और गली';
+
+  @override
+  String get visitsAreaOf => 'इलाका';
+
+  @override
+  String get visitsAllergyAsk => 'एलर्जी, अगर कोई हो';
+
+  @override
+  String get visitsNeeded => 'कृपया इसे भरें';
+
+  @override
+  String get visitsTheyPaid => 'उन्होंने पैसे दे दिए';
+
+  @override
+  String visitsPaidNoted(Object name) {
+    return '$name ने पैसे दे दिए';
+  }
 
   @override
   String get walkIn => 'बिना बुकिंग';

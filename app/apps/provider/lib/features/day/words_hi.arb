@@ -99,5 +99,6 @@
   "dayTextDay": "{day} को {doctor} नहीं हैं। कृपया दूसरा दिन चुनें।",
   "dayTextDays": "{day} से {last} तक {doctor} नहीं हैं। कृपया दूसरा दिन चुनें।",
   "dayOpenAgain": "फिर खोलें",
-  "dayLabCalled": "{name}, लैब का कॉल {time}"
+  "dayLabCalled": "{name}, लैब का कॉल {time}",
+  "dayOutpatients": "ओपीडी"
 }

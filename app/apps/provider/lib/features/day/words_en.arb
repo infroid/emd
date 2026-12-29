@@ -370,5 +370,6 @@
   "dayTextDay": "{doctor} is away on {day}. Please pick another day.",
   "dayTextDays": "{doctor} is away from {day} to {last}. Please pick another day.",
   "dayOpenAgain": "Open again",
-  "dayLabCalled": "{name}, lab called {time}"
+  "dayLabCalled": "{name}, lab called {time}",
+  "dayOutpatients": "Outpatients"
 }

@@ -6,20 +6,68 @@ import '../../shared/sample_desk.dart';
 
 enum ScanState { waiting, inside, toReport, signed }
 
+/// What was looked at. It decides the lines of the report. Which lines a report needs is for a clinician to confirm.
+enum ScanKind {
+  chest(['lungs', 'heart', 'bones']),
+  belly(['liver', 'gallbladder', 'kidneys', 'spleen', 'bladder']),
+  limb(['bone', 'joint', 'soft']),
+  breast(['right', 'left', 'armpits']),
+
+  /// Nothing here tells the sex of the baby.
+  pregnancy(['heartbeat', 'growth', 'water', 'placenta']);
+
+  const ScanKind(this.parts);
+  final List<String> parts;
+}
+
 @immutable
 class Scan {
-  const Scan(this.id, this.name, this.age, this.what, this.obj, this.at, this.state, {this.form, this.report});
+  const Scan(
+    this.id,
+    this.name,
+    this.age,
+    this.what,
+    this.kind,
+    this.obj,
+    this.at,
+    this.state, {
+    this.pictures = 0,
+    this.seen = const {},
+    this.report,
+    this.told,
+  });
   final String id, name, what;
   final int age, at;
   final Obj obj;
+  final ScanKind kind;
   final ScanState state;
 
-  /// Null: no pregnancy, so no form. False: the form must be filled before the scan begins.
-  final bool? form;
+  /// How many the machine has sent.
+  final int pictures;
+
+  /// What was seen at each part. An empty line: as usual.
+  final Map<String, String> seen;
+
+  /// The finding in short.
   final String? report;
 
-  Scan copyWith({ScanState? state, bool? form, String? report}) =>
-      Scan(id, name, age, what, obj, at, state ?? this.state, form: form ?? this.form, report: report ?? this.report);
+  /// The doctor who was called about something that could not wait.
+  final String? told;
+
+  Scan copyWith({ScanState? state, int? pictures, Map<String, String>? seen, String? report, String? told}) => Scan(
+    id,
+    name,
+    age,
+    what,
+    kind,
+    obj,
+    at,
+    state ?? this.state,
+    pictures: pictures ?? this.pictures,
+    seen: seen ?? this.seen,
+    report: report ?? this.report,
+    told: told ?? this.told,
+  );
 }
 
 final scansProvider = AsyncNotifierProvider<ScansKeeper, List<Scan>>(ScansKeeper.new);
@@ -34,41 +82,53 @@ class ScansKeeper extends SampleDesk<List<Scan>> {
       'Pooja Deshpande',
       28,
       'Ultrasound, week 20',
-      Obj.heartmonitor,
+      ScanKind.pregnancy,
+      Obj.scan,
       13 * 60 + 10,
       ScanState.waiting,
-      form: false,
     ),
-    Scan('s2', 'Kavita Joshi', 61, 'Chest X-ray', Obj.xray, 12 * 60 + 40, ScanState.toReport),
-    Scan('s3', 'Mohan Kale', 57, 'Ultrasound, belly', Obj.heartmonitor, 13 * 60 + 30, ScanState.waiting),
-    Scan('s4', 'Farhan Qureshi', 28, 'X-ray, wrist', Obj.bone, 12 * 60 + 55, ScanState.inside),
-    Scan('s5', 'Hema Dixit', 49, 'Mammogram', Obj.heartmonitor, 11 * 60 + 30, ScanState.signed, report: 'No change.'),
+    Scan(
+      's2',
+      'Kavita Joshi',
+      61,
+      'Chest X-ray',
+      ScanKind.chest,
+      Obj.xray,
+      12 * 60 + 40,
+      ScanState.toReport,
+      pictures: 2,
+    ),
+    Scan('s3', 'Mohan Kale', 57, 'Ultrasound, belly', ScanKind.belly, Obj.scan, 13 * 60 + 30, ScanState.waiting),
+    Scan('s4', 'Farhan Qureshi', 28, 'X-ray, wrist', ScanKind.limb, Obj.bone, 12 * 60 + 55, ScanState.inside),
+    Scan(
+      's5',
+      'Hema Dixit',
+      49,
+      'Mammogram',
+      ScanKind.breast,
+      Obj.scan,
+      11 * 60 + 30,
+      ScanState.signed,
+      pictures: 4,
+      seen: {'right': '', 'left': '', 'armpits': ''},
+      report: 'No change since last year.',
+    ),
   ];
   @override
   List<Scan> empty() => const [];
 
-  Future<void> set(String id, {ScanState? state, bool? form, String? report}) =>
-      change((all) => all.withOne((s) => s.id == id, (s) => s.copyWith(state: state, form: form, report: report)));
-}
+  Future<void> set(String id, ScanState state) => change(
+    (all) => all.withOne(
+      (s) => s.id == id,
+      (s) => s.copyWith(state: state, pictures: state == ScanState.toReport && s.pictures == 0 ? 3 : null),
+    ),
+  );
 
-/// A line of the register of Form F.
-typedef FormLine = ({int no, String name, String day, String week, bool whole});
-
-final formsProvider = AsyncNotifierProvider<FormsKeeper, List<FormLine>>(FormsKeeper.new);
-
-class FormsKeeper extends SampleDesk<List<FormLine>> {
-  @override
-  List<FormLine> filled() => const [
-    (no: 118, name: 'Anjali Sathe', day: '12 Jun', week: '12', whole: true),
-    (no: 117, name: 'Ritu Bansal', day: '11 Jun', week: '20', whole: false),
-    (no: 116, name: 'Farida Khan', day: '11 Jun', week: '32', whole: true),
-    (no: 115, name: 'Sneha Pawar', day: '10 Jun', week: '8', whole: true),
-    (no: 114, name: 'Asmita Rao', day: '9 Jun', week: '20', whole: true),
-  ];
-  @override
-  List<FormLine> empty() => const [];
-
-  Future<void> complete(int no) => change(
-    (all) => all.withOne((f) => f.no == no, (f) => (no: f.no, name: f.name, day: f.day, week: f.week, whole: true)),
+  /// The report with the name of the doctor under it.
+  Future<void> sign(String id, {required Map<String, String> seen, required String report, String? told}) => change(
+    (all) => all.withOne(
+      (s) => s.id == id,
+      (s) => s.copyWith(state: ScanState.signed, seen: seen, report: report, told: told),
+    ),
   );
 }

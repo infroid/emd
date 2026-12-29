@@ -6,8 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import 'form_f_controller.dart';
 import 'scan_controller.dart';
-import 'widgets/form_f_sheet.dart';
 
 /// Who comes in next, and what has to be written first?
 class LbScansScreen extends ConsumerStatefulWidget {
@@ -29,6 +29,7 @@ class _LbScansScreenState extends ConsumerState<LbScansScreen> with Busy {
       value: ref.watch(scansProvider),
       retry: () => ref.invalidate(scansProvider),
       panes: (context, all) {
+        final forms = ref.watch(formsProvider).value ?? const <FormF>[];
         if (all.isEmpty) {
           return [
             Pane([EmdEmpty(w.labNoScans, obj: Obj.scan)]),
@@ -37,6 +38,9 @@ class _LbScansScreenState extends ConsumerState<LbScansScreen> with Busy {
         final now =
             all.where((s) => s.id == _picked).firstOrNull ??
             all.firstWhere((s) => s.state == ScanState.waiting, orElse: () => all.first);
+        // no form, no scan: also while the register is still loading
+        final form = forms.where((f) => f.scanId == now.id).firstOrNull;
+        final locked = now.state == ScanState.waiting && now.kind == ScanKind.pregnancy && !(form?.whole ?? false);
         return [
           Pane([
             EmdSlab.pad(
@@ -46,11 +50,8 @@ class _LbScansScreenState extends ConsumerState<LbScansScreen> with Busy {
                 Words.title('${now.name}, ${now.age}', center: true),
                 Words(now.what, center: true),
                 const Gap(),
-                if (now.form == false && now.state == ScanState.waiting) ...[
-                  EmdStateLine(w.labFormFirst, icon: EmdIcons.lock, tone: Tone.warn),
-                  const Gap(),
-                ],
-                _act(context, now),
+                if (locked) ...[EmdStateLine(w.labFormFirst, icon: EmdIcons.lock, tone: Tone.warn), const Gap()],
+                _act(context, now, form, locked: locked),
               ],
             ),
           ], flex: 3),
@@ -76,14 +77,14 @@ class _LbScansScreenState extends ConsumerState<LbScansScreen> with Busy {
     );
   }
 
-  Widget _act(BuildContext context, Scan s) {
+  Widget _act(BuildContext context, Scan s, FormF? form, {required bool locked}) {
     final w = context.words, keep = ref.read(scansProvider.notifier);
-    void to(ScanState state) => attempt(() => keep.set(s.id, state: state));
+    void to(ScanState state) => attempt(() => keep.set(s.id, state));
     return switch (s.state) {
-      ScanState.waiting when s.form == false => EmdButton(
+      ScanState.waiting when locked => EmdButton(
         w.labFillForm,
         wide: true,
-        onPressed: () => context.sheet<void>((_) => FormFSheet(s)),
+        onPressed: form == null ? null : () => context.open('lbForm', {'no': '${form.no}'}),
       ),
       ScanState.waiting => EmdButton(w.labCallIn, wide: true, onPressed: busy ? null : () => to(ScanState.inside)),
       ScanState.inside => EmdButton(w.labScanDone, wide: true, onPressed: busy ? null : () => to(ScanState.toReport)),
