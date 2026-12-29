@@ -1,4 +1,5 @@
 """The sums behind app-readability.md. python3 measure.py <results of measure.sh>, or
+python3 measure.py compare <results> <results with CLEAR=true> for the same parts with and without clear edges, or
 python3 measure.py glare <lux> <picture.png> <result.png> to see what bright light leaves of a picture."""
 
 import collections
@@ -61,7 +62,10 @@ def edge(light: np.ndarray, box: list[float]) -> tuple[float, float] | None:
 
 def read(folder: Path) -> tuple[list[dict], list[dict], list[tuple[str, str]]]:
     presses, still, cut = [], [], []
-    for file in sorted(folder.glob("*/*.json")):
+    files = sorted(folder.glob("*/*.json"))
+    if not files:
+        sys.exit(f"No results in {folder}")
+    for file in files:
         data = json.loads(file.read_text())
         light = linear(np.asarray(Image.open(file.with_suffix(".png")).convert("RGB"))) @ np.array([0.2126, 0.7152, 0.0722])
         cut += [(data["screen"], w["text"]) for w in data["words"] if w["cut"]]
@@ -96,6 +100,28 @@ def is_disc(relief: dict) -> bool:
     return abs(w - h) < 3 and 40 <= w <= 100
 
 
+def show(name: str, edges: list[tuple[float, float]]) -> None:
+    print(f"{name}: {statistics.median(contrast(*e) for e in edges):.2f} to 1 in a room, guideline {GUIDE_EDGE:.0f} to 1")
+    for lux in (1_000, 10_000, 30_000):
+        print(f"  {statistics.median(contrast_in(lux, *e) for e in edges):.2f} to 1 at {lux:,} lux")
+
+
+def compare(before: Path, after: Path) -> None:
+    """The parts that have only a soft edge in the first results, measured in both. So the choice does not depend on the second result."""
+
+    def place(p: dict) -> tuple:
+        return p["screen"], p["label"], *map(round, p["box"])
+
+    then = {place(p): p["edge"] for p in read(after)[0]}
+    soft = [p for p in read(before)[0] if sign(p) == "soft edge only"]
+    pairs = [(p["edge"], then[place(p)]) for p in soft if then.get(place(p))]
+    if not pairs:
+        sys.exit("No part is in both results")
+    print(f"{len(pairs)} of {len(soft)} parts with only a soft edge found in both")
+    show("before", [b for b, _ in pairs])
+    show("after", [a for _, a in pairs])
+
+
 def report(folder: Path) -> None:
     presses, still, cut = read(folder)
     signs = collections.Counter(sign(p) for p in presses)
@@ -104,13 +130,11 @@ def report(folder: Path) -> None:
         print(f"  {n:4}  {name}")
     soft = [p["edge"] for p in presses if sign(p) == "soft edge only" and p["edge"]]
     if soft:
-        print(f"soft edges: {statistics.median(contrast(*e) for e in soft):.2f} to 1 in a room, guideline {GUIDE_EDGE:.0f} to 1")
-        for lux in (1_000, 10_000, 30_000):
-            print(f"  {statistics.median(contrast_in(lux, *e) for e in soft):.2f} to 1 at {lux:,} lux")
+        show("parts with only a soft edge", soft)
     discs = [s for s in still if is_disc(s) and s["owner"] in ("EmdSigns", "EmdMiniDial") and (s["up"] or s["owner"] == "EmdSigns")]
     print(f"{len(discs)} round discs that do nothing, on {len({d['screen'] for d in discs})} screens")
-    small = [p for p in presses if min(p["box"][2:]) < GUIDE_TOUCH - 0.5]
-    print(f"{len(small)} parts under {GUIDE_TOUCH} dp, the smallest {min((min(p['box'][2:]) for p in presses), default=0):.0f}")
+    small = [p for p in presses if min(p["box"][2:]) < GUIDE_TOUCH - 0.01]  # 0.01: rounding of the layout
+    print(f"{len(small)} parts under {GUIDE_TOUCH} dp, the smallest {min((min(p['box'][2:]) for p in presses), default=0):.1f}")
     print(f"{len(cut)} cut lines: {cut}")
 
 
@@ -122,7 +146,9 @@ def glare(lux: float, source: Path, result: Path) -> None:
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "glare":
+    if sys.argv[1] == "compare":
+        compare(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif sys.argv[1] == "glare":
         glare(float(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]))
     else:
         report(Path(sys.argv[1]))

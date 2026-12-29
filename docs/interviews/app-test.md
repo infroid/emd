@@ -12,7 +12,7 @@ Numbers marked 🟡 are assumed. Hindi is a draft until a native reader has chec
 
 ```
  Phone check ─▶ Trial with a friend ─▶ 5 patients, 3 doctors ─▶ Sheet says what to fix ─▶ Fix ─▶ Same tasks again
-   (you)          (does not count)       (same build for all)
+   (you)          (does not count)         (note the build)  
 ```
 
 ## Who to find
@@ -128,14 +128,14 @@ The exact words are in the [session sheets](app-test-sheets.pdf). 🔴 marks a t
 
 ### What can you press? (all eight, 5 minutes, next to a window or in shade outside)
 
-Copy the folder *hindi* or *english* with the pictures to the phone. Show the 3 pictures A, B and C full screen. *"Do not press. Point at everything you think can be pressed."* Tick each hit, each miss, and each thing they point at that does nothing. Then show the same 3 with clear edges.
+Copy the folder *hindi* or *english* with the pictures to the phone. Show the 3 pictures A, B and C full screen. *"Do not press. Point at everything you think can be pressed."* Tick each hit, each miss, and each thing they point at that does nothing. Then show the same 3 in the other look.
 
-- P1, P3, P5, D1 and D3 see the soft pictures first. P2, P4 and D2 see the clear ones first.
+- P1, P3, P5, D1 and D3 see the soft pictures first, then the clear ones. P2, P4 and D2 the other way round.
 - The answer key is on the last page of the session sheets: 21 parts in all. The pictures come with the app files.
 
 ### Two questions after the tasks
 
-- Open Home. *"What does this ring tell you?"* Right: how many of today's medicines are taken.
+- Open Home. *"What does this ring tell you?"* Right: how many of today's medicines are taken. For doctors, on Today: how many patients of today are seen.
 - Open the sugar page. *"What does this dot on the ring tell you?"* Right: the reading, against the doctor's target.
 
 ## How to tick
@@ -153,7 +153,7 @@ Set before the first talk, so that nobody bends the rule afterwards 🟡.
 
 | When | Then |
 |---|---|
-| Anyone gets **No** or **Wrong but sure** on a 🔴 task | Stop, fix, go on with a new build. Note which build each person had |
+| Anyone gets **No** or **Wrong but sure** on a 🔴 task | Stop, fix, go on with a new build |
 | 2 or more patients, or 2 or more doctors, are not **Alone** on the same task | That screen is redesigned |
 | Of all the parts to press, people find under 80% in the soft pictures, or 10 points fewer than in the clear ones | Clear edges become the usual look |
 | 2 or more patients look somewhere else first than at the ring on Home for their medicines (task 3) | Medicines gets its own place in the bottom bar |
@@ -161,6 +161,8 @@ Set before the first talk, so that nobody bends the rule afterwards 🟡.
 | 2 or more people hold the phone closer or ask for larger letters | The usual letters get larger |
 | Fewer than 6 of 8 explain the ring, or the dot | It goes, a plain number takes its place |
 | Anyone asks what a Hindi word means | It goes on the Hindi reader's list |
+
+**After a new build:** copy the answer sheet and go on in the copy. Keep the answers for screens that did not change. Empty the fixed task for everyone who had the old build. The sheet then says how many more people this task needs. They must be new people, who have not seen the app.
 
 **What this cannot prove.** Five people find about 84% of the problems that hit one person in three, but only about 4 in 10 of those that hit one in ten. Three doctors find about 67% of the first kind. It finds problems. It does not prove the app is safe, or that anyone will pay.
 

@@ -1,6 +1,6 @@
 # Can people read the soft look?
 
-_Measured twice, at the size of a cheap phone (360 x 800): on 28 Dec 2026 on the first app code (pull request 13, `d9e48af`), and on 30 Dec 2026 on the code of build 5 (pull request 19, `9197c66`), after the fixes and with all five apps in it. No person was asked. That is the job of the [app test](../interviews/app-test.md)._
+_Measured twice, at the width of a cheap phone (360), each page at its full length (up to 2,600), so that nothing is below the fold: on 28 Dec 2026 on the first app code (pull request 13, `d9e48af`), and on 30 Dec 2026 on the code of build 5 (pull request 19, `9197c66`), after the fixes and with all five apps in it. No person was asked. That is the job of the [app test](../interviews/app-test.md)._
 
 **Answer:** the words are fine indoors. What looked like a button and was none is gone. The soft edge itself is as faint as before, but each person can now switch on clear edges.
 
@@ -14,7 +14,7 @@ _Screens of the first measurement. Pairs: as it is, then with clear edges. Top r
 |---|---|---|---|
 | Screens (patients + staff) | 105 (94 + 11) | 278 (101 + 177) | |
 | Raised or sunken discs that look like buttons and do nothing | 72 | **0** | |
-| Parts to press smaller than 48 | 106 | **0** | 48 (Android) |
+| Parts to press smaller than 48 | 106 | **0** in English. 2 in Hindi, 47.7 wide (`nuStops`, nurse) | 48 (Android) |
 | Titles that are cut off, English and Hindi | 3 | **0** | |
 | Parts to press with only a soft edge | 365 of 874 | 769 of 2,204 | |
 | Of these, with no word inside, only a picture | 144 | 330 | |
@@ -33,7 +33,7 @@ _Screens of the first measurement. Pairs: as it is, then with clear edges. Top r
 - **No rule is broken by the soft edge alone.** The guideline does not ask for a visible edge where a word or a clear picture names the button. The risk is another one: a person cannot tell a button from decoration. Only people can show how bad that is.
 - **Clear edges help a lot, but not everywhere.** Outside they stay under 3 to 1 too. Small grey words fall to 2.8 to 1 at 10,000 lux.
 - **Dark look:** the soft edge is weaker still, 1.17 to 1.
-- Hindi gives the same counts as English.
+- Hindi gives almost the same counts as English.
 
 🟡 Assumed: a screen of 450 nits that throws back 5% of the light. Old phones measured 4.4% to 15.5%, so it can be worse. 10,000 lux is moderate daylight outside, 30,000 is bright but not direct sun.
 
@@ -44,7 +44,7 @@ All five are built and measured, in pull requests 16 and 17, and still hold in 1
 1. Things that do nothing are flat. Only things to press have relief.
 2. A switch **Clear edges** in the app, on every phone. Before, clear edges came only with the phone's high-contrast setting, on iPhones and on Android 14 or newer.
 3. A choice of language on the first page.
-4. Nothing to press is smaller than 48.
+4. Nothing to press is clearly smaller than 48.
 5. No cut titles. The two dead ends that were found are gone.
 
 **Not decided here:** whether clear edges become the usual look. The app test decides it with a rule set before the first talk.
@@ -58,7 +58,8 @@ Pages that open on top of a page, letters set larger than usual, real glass in r
 After a change to the look, one to two minutes. The scripts fit the code from pull requests 16 and 17 on. Needs Flutter, and Python with `numpy` and `Pillow`:
 
 ```sh
-docs/findings/app-readability/measure.sh <folder app/> <folder for results> [--dart-define=HI=true] [--dart-define=DARK=true] [--dart-define=CLEAR=true] [--dart-define=ONLY=home,rx]
+docs/findings/app-readability/measure.sh <folder app/> <new folder for results> [--dart-define=HI=true] [--dart-define=DARK=true] [--dart-define=CLEAR=true] [--dart-define=ONLY=home,rx]
+python3 docs/findings/app-readability/measure.py compare <results> <results with CLEAR=true>
 python3 docs/findings/app-readability/measure.py glare 10000 screen.png seen-in-shade.png
 ```
 
