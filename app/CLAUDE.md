@@ -42,7 +42,7 @@ A feature never imports another feature. It opens a screen of another one by nam
 ## Words
 
 - In `words_en.arb` and `words_hi.arb` beside the screens. A key starts with the name of the feature. Then `dart run tool/words.dart`.
-- Few and plain: 45 on a page before scrolling, 60 where someone gives consent or signs. No sentence over 14 words. No dash between parts of a sentence.
+- Few and plain: 45 on a page before scrolling, 60 where someone gives consent or signs, or opens an article to read it (`researchDetail`). No sentence over 14 words. No dash between parts of a sentence.
 - No small line that repeats its title, explains how the app works, or says what the next page holds. Under a title stands a fact about this case
   or nothing. A field gets an example only if its name is not enough.
 - No folding line that hides only one or two things. Show them, or leave them out.

@@ -12488,7 +12488,7 @@ abstract class AppWords {
   /// No description provided for @researchDraft.
   ///
   /// In en, this message translates to:
-  /// **'Draft. No doctor has checked it.'**
+  /// **'Not checked by a doctor'**
   String get researchDraft;
 
   /// No description provided for @researchPapers.
@@ -12556,6 +12556,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Paper {n}'**
   String researchPaper(int n);
+
+  /// No description provided for @researchChange.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get researchChange;
 
   /// No description provided for @startApp.
   ///

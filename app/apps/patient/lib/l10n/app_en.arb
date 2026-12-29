@@ -6147,7 +6147,7 @@
   "researchNotSaid": "Not said",
   "researchFound": "What was found",
   "researchAskFirst": "Ask first",
-  "researchDraft": "Draft. No doctor has checked it.",
+  "researchDraft": "Not checked by a doctor",
   "researchPapers": "Papers",
   "researchFromId": "Pick by my Medical ID",
   "researchOffer": "Short reads for you",
@@ -6166,6 +6166,7 @@
       }
     }
   },
+  "researchChange": "New",
   "startApp": "EaseMyDisease",
   "startWhat": "Your health in one place",
   "startRecords": "Records",

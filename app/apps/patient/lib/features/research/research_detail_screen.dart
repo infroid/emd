@@ -22,7 +22,7 @@ class ResearchDetailScreen extends ConsumerWidget {
     final read = all.value?.items.where((s) => s.id == id).firstOrNull;
     return EmdPage(
       head: EmdHead(w.researchTitle, leading: const BackKey()),
-      foot: read == null ? null : EmdFoot(note: w.researchNeverAlone, children: const [_Ask()]),
+      foot: read == null ? null : const EmdFoot(children: [_Ask()]),
       children: [
         AsyncView(
           all,
@@ -82,29 +82,25 @@ class _PageState extends ConsumerState<_Page> {
       children: [
         // a server for real patients never sends a page that nobody signed. For a clinician to confirm: the whole page.
         if (r.checkedBy == null) EmdNote(w.researchDraft, icon: EmdIcons.exclamationTriangle, tone: Tone.warn),
-        EmdDial.plain(size: 160, label: _sayHowSure(sure), children: [EmdObject(r.obj, size: 64), DiscTitle(sure)]),
+        EmdDial.plain(label: _sayHowSure(sure), children: [EmdObject(r.obj, size: 64), DiscTitle(sure)]),
         const Gap(),
-        Words.title(r.title, center: true),
+        Words.page(r.title, center: true),
         const Gap.s(),
         Words(r.answer, center: true),
-        const Gap(),
+        const Gap.group(),
         EmdFacts([
           (say.number(r.studies), w.researchStudies(r.studies)),
           (say.number(r.people), w.researchPeople),
           (india == null ? w.researchNotSaid : w.researchOf(india, r.studies), w.researchIndia),
         ]),
+        if (r.askFirst != null) ...[const Gap.group(), EmdNote(r.askFirst, title: w.researchAskFirst, tone: Tone.warn)],
         EmdSection(w.researchFound),
-        EmdSlab.pad(
-          children: [
-            if (r.change != null) ...[EmdStatus(r.change!, news: true), const Gap.s()],
-            for (final p in r.points) Point(p),
-          ],
-        ),
+        EmdSlab.pad(children: [for (final p in r.points) Point(p)]),
         const Gap(),
         EmdSlab.pad(
           children: [
             EmdFactLines([
-              if (r.askFirst != null) FactLine(w.researchAskFirst, r.askFirst!, Tone.warn),
+              if (r.change != null) FactLine(w.researchChange, r.change!),
               FactLine(w.researchNotKnown, r.notKnown),
               FactLine(w.researchWho, r.whoWasStudied),
               if (r.gradedIn != null) FactLine(w.researchGradedIn, w.researchPaper(r.gradedIn!)),
@@ -113,6 +109,8 @@ class _PageState extends ConsumerState<_Page> {
           ],
         ),
         Papers(r.sources),
+        const Gap(),
+        EmdNote(w.researchNeverAlone, tone: Tone.warn),
       ],
     );
   }

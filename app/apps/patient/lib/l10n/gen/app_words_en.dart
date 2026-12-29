@@ -8389,7 +8389,7 @@ class AppWordsEn extends AppWords {
   String get researchAskFirst => 'Ask first';
 
   @override
-  String get researchDraft => 'Draft. No doctor has checked it.';
+  String get researchDraft => 'Not checked by a doctor';
 
   @override
   String get researchPapers => 'Papers';
@@ -8425,6 +8425,9 @@ class AppWordsEn extends AppWords {
   String researchPaper(int n) {
     return 'Paper $n';
   }
+
+  @override
+  String get researchChange => 'New';
 
   @override
   String get startApp => 'EaseMyDisease';

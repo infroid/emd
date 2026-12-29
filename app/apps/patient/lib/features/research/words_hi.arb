@@ -30,7 +30,7 @@
   "researchNotSaid": "नहीं बताया",
   "researchFound": "क्या मिला",
   "researchAskFirst": "पहले पूछें",
-  "researchDraft": "मसौदा। किसी डॉक्टर ने इसे नहीं जाँचा।",
+  "researchDraft": "किसी डॉक्टर ने नहीं जाँचा",
   "researchPapers": "शोध पत्र",
   "researchFromId": "मेरी मेडिकल आईडी से चुनें",
   "researchOffer": "आपके लिए छोटे लेख",
@@ -41,5 +41,6 @@
   "researchPickOwn": "विषय खुद चुनें",
   "researchNotNow": "अभी नहीं",
   "researchGradedIn": "दर्जा दिया",
-  "researchPaper": "शोध पत्र {n}"
+  "researchPaper": "शोध पत्र {n}",
+  "researchChange": "नया"
 }

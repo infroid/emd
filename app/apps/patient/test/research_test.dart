@@ -2,6 +2,7 @@ import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_patient/shared/research_fit.dart';
 import 'package:emd_test/emd_test.dart';
+import 'package:flutter/widgets.dart' show Size, ValueKey;
 
 final _today = Day(2026, 6, 12);
 
@@ -93,7 +94,7 @@ void main() {
     await phone.press(RegExp('^Does yoga help'));
     expect(phone.page, 'researchDetail');
     expect(find.bySemanticsLabel('How sure is this? Early signs, 1 of 3'), findsOneWidget);
-    expect(find.text('Draft. No doctor has checked it.'), findsOneWidget);
+    expect(find.text('Not checked by a doctor'), findsOneWidget);
     await phone.press('Back');
     expect(find.text('Today’s read'), findsNothing, reason: 'it was read');
     await phone.press('Your health');
@@ -101,6 +102,40 @@ void main() {
     await phone.press('Research');
     expect(find.text('Read again'), findsOneWidget);
   });
+
+  testWidgets('every page and the list keep to the limits of the look', (tester) async {
+    final wrong = <String, List<String>>{};
+    for (final id in ['yoga', 'walk', 'remission', 'salt', 'homebp', 'breathing']) {
+      final phone = await openPhone(tester, PatientApp(key: ValueKey(id), first: '/research/$id'));
+      await loadPictures(tester);
+      if (LookCount.of(tester).wrong(signs: true) case final all when all.isNotEmpty) wrong[id] = all;
+      expect(phone.page, 'researchDetail');
+    }
+    expect(wrong, isEmpty);
+    final phone = await openPhone(tester, const PatientApp(key: ValueKey('list'), first: '/research'));
+    phone.memory.read(readTopicsProvider.notifier).useMedicalId();
+    await phone.wait();
+    expect(LookCount.of(tester).wrong(), isEmpty);
+  });
+
+  for (final (size, letters) in [(const Size(320, 640), 1.3), (const Size(412, 915), 2.0)]) {
+    testWidgets('the list, Home and a page with a warning fit with letters of $letters', (tester) async {
+      for (final page in ['/research', '/home', '/research/salt']) {
+        final handle = tester.ensureSemantics();
+        final phone = await openPhone(
+          tester,
+          PatientApp(key: ValueKey(page), first: page),
+          size: size,
+          letters: letters,
+        );
+        phone.memory.read(readTopicsProvider.notifier).useMedicalId();
+        await phone.wait();
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        handle.dispose();
+      }
+    });
+  }
 
   testWidgets('without a grade in the papers it says so, and a doctor can be asked', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/research/walk'));

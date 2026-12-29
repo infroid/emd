@@ -8303,7 +8303,7 @@ class AppWordsHi extends AppWords {
   String get researchAskFirst => 'पहले पूछें';
 
   @override
-  String get researchDraft => 'मसौदा। किसी डॉक्टर ने इसे नहीं जाँचा।';
+  String get researchDraft => 'किसी डॉक्टर ने नहीं जाँचा';
 
   @override
   String get researchPapers => 'शोध पत्र';
@@ -8339,6 +8339,9 @@ class AppWordsHi extends AppWords {
   String researchPaper(int n) {
     return 'शोध पत्र $n';
   }
+
+  @override
+  String get researchChange => 'नया';
 
   @override
   String get startApp => 'EaseMyDisease';

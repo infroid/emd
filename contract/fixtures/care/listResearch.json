@@ -3,28 +3,28 @@
     {
       "id": "walk",
       "title": "Does a walk after meals help?",
-      "answer": "It seems to make the sugar rise after that meal smaller.",
+      "answer": "Sugar seems to rise less after that meal.",
       "points": [
         {
-          "text": "Walking after eating worked better than before eating.",
+          "text": "After eating worked better than before.",
           "sources": [
             1
           ]
         },
         {
-          "text": "Sooner after the meal was better than later.",
+          "text": "Sooner was better than later.",
           "sources": [
             1
           ]
         },
         {
-          "text": "In the trials, 20 minutes was already enough to help.",
+          "text": "In the trials, 20 minutes was enough to help.",
           "sources": [
             1
           ]
         },
         {
-          "text": "Over some weeks, three-month sugar (HbA1c) fell only a little.",
+          "text": "Three-month sugar (HbA1c) fell only a little.",
           "sources": [
             2
           ]
@@ -61,7 +61,7 @@
       "answer": "Most likely. The upper pressure falls by about 5 points.",
       "points": [
         {
-          "text": "This salt has potassium in place of some sodium.",
+          "text": "Potassium takes the place of some sodium.",
           "sources": [
             1
           ]
@@ -85,7 +85,7 @@
           ]
         }
       ],
-      "askFirst": "Anyone with kidney disease, pregnant, or on medicines that raise potassium",
+      "askFirst": "In pregnancy, kidney disease, or on medicines that raise potassium",
       "conditions": [
         "hypertension"
       ],
@@ -285,19 +285,19 @@
       "answer": "It may, together with medicines.",
       "points": [
         {
-          "text": "Three-month sugar (HbA1c) fell by about 0.6 points more than without yoga.",
+          "text": "With yoga, three-month sugar (HbA1c) fell 0.6 points more.",
           "sources": [
             1
           ]
         },
         {
-          "text": "People with higher sugar gained the most.",
+          "text": "People with higher sugar gained most.",
           "sources": [
             1
           ]
         },
         {
-          "text": "A usual plan was three hours a week, for three months.",
+          "text": "A usual plan: three hours a week, three months.",
           "sources": [
             1
           ]

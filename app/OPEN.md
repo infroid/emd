@@ -61,7 +61,10 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Visits at home: which work needs a doctor's order (today injection, drip and blood sample), the two checks before "Given", the usual ranges
   outside a ward, that the nurse stays until a doctor has answered, and what may be left out with a reason.
 - Lab: tube order and handling, usual ranges, which values call a doctor at once, what may be signed in one go, and the read-back.
-- Every text under Research, help and topics is marked "Sample".
+- Research: the six pages (`contract/fixtures/care/listResearch.json`). The papers are real, the words are ours and nobody has checked them. Above
+  all the lines under "Ask first", the grade copied for each answer, and which illnesses on a Medical ID a page fits. Who signs a page, and how many
+  a week: [`daily-read.md`](../docs/findings/daily-read.md).
+- Every text under safety notices, help and topics is marked "Sample".
 
 ## Pharmacist
 
@@ -117,6 +120,8 @@ What a person has to decide or check before real patients use the apps. Clinical
   say before the yes (age, sex, area, reason; no name or address), and who is told where a nurse is when "Not safe" is pressed.
 - Records of two workplaces of one doctor stay apart. Head office sees numbers of a branch, never a patient.
 - Grievance Officer: 15 days, the bodies to complain to, the ABDM helpline 14477.
+- Reads picked by the illnesses on the Medical ID: whether the yes on the phone is enough when nothing leaves it, and whether a proof of it has to
+  be kept. Whether a page such as "Can type 2 diabetes go away?" can count as an advert under the Drugs and Magic Remedies Act, 1954.
 - Alerts about a trend (`EMD_ALERTS`), as they may count as medical software.
 
 ## Hindi reader
@@ -125,6 +130,7 @@ What a person has to decide or check before real patients use the apps. Clinical
   corrections back. First the terms, then SOS, consents, medicines, readings and payments.
 - Words where people may say something else than the draft: बीपी for रक्तचाप, इमरजेंसी for आपातकालीन, अपॉइंटमेंट for मुलाकात.
 - The doctor search finds English words only.
+- The six pages under Research are in English only. Who turns them into Hindi, and who checks that?
 
 ## Owner
 
