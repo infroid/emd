@@ -9,7 +9,7 @@ class ThingRef {
     required this.kind,
     required this.id,
 
-    /// As a row shows it. Left out where the app has the word: visit, speciality, body_part, consent, consent_request, order, emergency_request, carer, cared_person
+    /// As a row shows it. Left out where the app has the word: visit, speciality, body_part, consent, consent_request, order, emergency_request, carer
     this.name,
     this.additionalProperties = const {},
   });
@@ -29,7 +29,7 @@ class ThingRef {
 
   final String id;
 
-  /// As a row shows it. Left out where the app has the word: visit, speciality, body_part, consent, consent_request, order, emergency_request, carer, cared_person
+  /// As a row shows it. Left out where the app has the word: visit, speciality, body_part, consent, consent_request, order, emergency_request, carer
   final String? name;
 
   static const _knownKeys = <String>{"kind", "id", "name"};

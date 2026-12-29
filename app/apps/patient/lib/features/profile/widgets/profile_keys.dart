@@ -24,6 +24,7 @@ class _PersonKeysState extends ConsumerState<PersonKeys> {
   Widget build(BuildContext context) {
     final w = context.words, person = ref.watch(personProvider).value;
     final contacts = ref.watch(contactsProvider).value?.length, doctor = person?.mainDoctor;
+    final check = ref.watch(peopleToCheckProvider);
     KeyItem key(String label, Obj obj, String screen, {String? missing, bool helps = false, String? say}) => KeyItem(
       label,
       obj: obj,
@@ -71,7 +72,15 @@ class _PersonKeysState extends ConsumerState<PersonKeys> {
         missing: unless(doctor, w.profileNotChosen),
         say: doctor == null ? null : w.profileSayMainDoctor(doctor.name),
       ),
-      key(w.profileFamily, Obj.people, 'family', say: w.profileSayFamily),
+      // the only door to other people: a number and no name, and only when something needs a look
+      key(
+        w.profileFamily,
+        Obj.people,
+        'family',
+        missing: check == 0 ? null : w.profileToCheck(check),
+        helps: true,
+        say: w.profileSayFamily,
+      ),
     ];
     final later = [
       if (!_all && person != null) ...[

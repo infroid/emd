@@ -6,7 +6,6 @@
   "medicineFood": "{food, select, anyTime{कभी भी} beforeFood{खाने से पहले} withFood{खाने के साथ} afterFood{खाने के बाद} other{{food}}}",
   "dayPart": "{part, select, morning{सुबह} midday{दोपहर} evening{शाम} night{रात} other{{part}}}",
   "notRecorded": "दर्ज नहीं",
-  "doseTitle": "{medicine}, {person} के लिए",
   "doseAmount": "मात्रा",
   "doseStrength": "ताकत",
   "doseHow": "कैसे",
@@ -92,7 +91,6 @@
   "payNotDone": "भुगतान पूरा नहीं हुआ",
   "payTimedOut": "समय पर मंज़ूरी नहीं मिली।",
   "payDeclined": "आपके बैंक ने मना किया।",
-  "switchFor": "{person} के लिए बदलें",
   "switchTitle": "यह दवा बदलें",
   "switchFromTo": "{from} से {to}",
   "switchNeeds": "इसके लिए डॉक्टर की मंज़ूरी चाहिए",
@@ -269,9 +267,9 @@
   "careNoNews": "अभी कोई खबर नहीं",
   "careSos": "SOS भेजा, {time}",
   "careSayPerson": "{name}, {state}",
-  "newsDoseMissed": "{who}: एक खुराक का निशान नहीं",
-  "newsRelativeSos": "{who} ने SOS भेजा",
   "newsCarerJoined": "{who} अब आपका ध्यान रखते हैं",
   "newsCarerLeft": "{who} अब आपका ध्यान नहीं रखते",
-  "newsCareEnded": "अब आप {who} का ध्यान नहीं रखते"
+  "newsCareEnded": "अब आप {who} का ध्यान नहीं रखते",
+  "careSosOf": "{who} ने SOS भेजा",
+  "careCallNow": "अभी फ़ोन करें"
 }

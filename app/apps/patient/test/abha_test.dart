@@ -1,5 +1,6 @@
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
+import 'package:emd_patient/app/screens.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -14,6 +15,14 @@ void main() {
   }
 
   Map<String, dynamic> access(Phone phone) => phone.memory.read(emergencyAccessProvider).requireValue.toJson();
+
+  testWidgets('without an ABHA no page says that something went wrong', (tester) async {
+    for (final screen in allScreens) {
+      final app = PatientApp(key: UniqueKey(), first: addressOf(screen));
+      await openPhone(tester, app, signedIn: !screen.open, change: (s) => s.noAbha = true);
+      expect(find.text('This did not load'), findsNothing, reason: screen.name);
+    }
+  });
 
   group('check in', () {
     testWidgets('shows what the counter gets, shares it after a yes and gives a token', (tester) async {

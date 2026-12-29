@@ -37,6 +37,9 @@ class AppWordsHi extends AppWords {
   String get faultTitle => 'यह नहीं हो पाया';
 
   @override
+  String get loadFault => 'यह लोड नहीं हुआ';
+
+  @override
   String get faultBody => 'गड़बड़ी हमारी ओर से है। कृपया फिर कोशिश करें।';
 
   @override

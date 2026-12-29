@@ -13,6 +13,9 @@ enum RuleTopic {
 
 /// A law or a rule we design for. Its words are in the texts of the app, by [name]. [opens] is where the app does what it asks for.
 ///
+/// Only what binds an app for people in India. GDPR, HIPAA, SOC 2 and ISO 27001 are left out: beside the others they read like a certificate
+/// that nobody gave us.
+///
 /// For a lawyer to confirm: the list, what each one asks for, and that none of it reads like a certificate.
 @immutable
 class Rule {
@@ -27,8 +30,6 @@ class Rule {
 
 const rules = [
   Rule('dpdp', RuleTopic.privacy, 'dataRights'),
-  Rule('gdpr', RuleTopic.privacy, 'privacy'),
-  Rule('hipaa', RuleTopic.privacy),
   Rule('abdm', RuleTopic.records, 'abhaHub'),
   Rule('fhir', RuleTopic.records, 'privacy'),
   Rule('telemedicine', RuleTopic.care, 'doctors'),
@@ -36,7 +37,5 @@ const rules = [
   Rule('consumer', RuleTopic.care, 'grievance'),
   Rule('nhcx', RuleTopic.care, 'claims'),
   Rule('cert', RuleTopic.security),
-  Rule('iso', RuleTopic.security),
-  Rule('soc', RuleTopic.security),
   Rule('wcag', RuleTopic.security),
 ];

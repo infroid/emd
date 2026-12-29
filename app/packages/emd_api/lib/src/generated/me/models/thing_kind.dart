@@ -12,8 +12,7 @@ enum ThingKind {
   consentRequest("consent_request"),
   order("order"),
   emergencyRequest("emergency_request"),
-  carer("carer"),
-  caredPerson("cared_person");
+  carer("carer");
 
   const ThingKind(this.value);
 

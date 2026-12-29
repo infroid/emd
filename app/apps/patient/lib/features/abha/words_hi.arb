@@ -24,7 +24,6 @@
   "abhaPlaces": "अस्पताल",
   "abhaPlacesSay": "{count, plural, =0{अस्पताल और लैब, अभी कोई नहीं जुड़ा} other{अस्पताल और लैब, {count} जुड़े}}",
   "abhaChildren": "बच्चे",
-  "abhaChildrenSay": "बच्चे और उनका ABHA",
   "abhaUrgentAccess": "आपातकालीन पहुँच",
   "abhaProfile": "ABHA प्रोफ़ाइल",
   "abhaHelpline": "ABDM हेल्पलाइन",

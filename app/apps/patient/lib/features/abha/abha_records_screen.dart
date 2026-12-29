@@ -11,6 +11,7 @@ import '../../shared/consent_words.dart';
 import '../../shared/older.dart';
 import '../../shared/record_words.dart';
 import 'consents_controller.dart';
+import 'widgets/consent_gone.dart';
 
 /// Everything that came in from linked hospitals and labs.
 class AbhaRecordsScreen extends ConsumerWidget {
@@ -39,6 +40,7 @@ class AbhaRecordsScreen extends ConsumerWidget {
         AsyncView(
           ref.watch(abhaRecordsProvider),
           onRetry: () => ref.invalidate(abhaRecordsProvider),
+          refused: (code) => noAbhaView(context, code),
           builder: (_, records) => _All(records),
         ),
       ],

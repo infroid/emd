@@ -33,8 +33,6 @@ extension OpenThing on BuildContext {
         open('incidentDetail', id);
       case ThingKind.carer:
         open('carer', id);
-      case ThingKind.caredPerson:
-        open('caredPerson', id);
     }
   }
 }

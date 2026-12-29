@@ -37,6 +37,9 @@ class AppWordsEn extends AppWords {
   String get faultTitle => 'That did not work';
 
   @override
+  String get loadFault => 'This did not load';
+
+  @override
   String get faultBody => 'The fault is on our side. Please try again.';
 
   @override
@@ -222,9 +225,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get abhaChildren => 'Children';
-
-  @override
-  String get abhaChildrenSay => 'Children and their ABHA';
 
   @override
   String get abhaUrgentAccess => 'Emergency access';
@@ -3216,22 +3216,10 @@ class AppWordsEn extends AppWords {
   String get emergencyKeepsTrying => 'Keeps trying';
 
   @override
-  String get familyTitle => 'Family and sharing';
+  String get familyTitle => 'Family';
 
   @override
   String get familySharedWithYou => 'Shared with you';
-
-  @override
-  String get familyNomineeFor => 'You are nominee for';
-
-  @override
-  String get familyNomineeCan =>
-      'As nominee, you let a verified hospital read their records in an emergency. You never see them.';
-
-  @override
-  String familyLookUntil(String day) {
-    return 'View only, until $day';
-  }
 
   @override
   String get familyNoRequest => 'No active request';
@@ -3265,11 +3253,6 @@ class AppWordsEn extends AppWords {
   String familyMinutes(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'minutes', one: 'minute');
     return '$_temp0';
-  }
-
-  @override
-  String familySayRole(String name, String state) {
-    return '$name, emergency consent, $state';
   }
 
   @override
@@ -3492,14 +3475,6 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n times', one: 'Once', zero: 'Not yet');
     return '$_temp0, counted by the hospital';
   }
-
-  @override
-  String familyConsentLeft(String number, String unit) {
-    return 'Consent, $number $unit left';
-  }
-
-  @override
-  String get familyYouLookAfter => 'You look after';
 
   @override
   String get familyLookAfterYou => 'They look after you';
@@ -3777,35 +3752,61 @@ class AppWordsEn extends AppWords {
   String get familyAskTitle => 'Look after me';
 
   @override
-  String get familyCallNow => 'Call now';
-
-  @override
   String familyCovers(String what) {
     return '$what Nothing is shown before they accept.';
+  }
+
+  @override
+  String get familyYouHelp => 'People you help';
+
+  @override
+  String familyRecordsUntil(String day) {
+    return 'Records, until $day';
+  }
+
+  @override
+  String familyEmergencyLeft(String number, String unit) {
+    return 'Emergency, $number $unit left';
+  }
+
+  @override
+  String familyNomineeOf(String name) {
+    return 'Nominee for $name';
+  }
+
+  @override
+  String get familyChildAbha => 'ABHA for your children';
+
+  @override
+  String familyDayOf(String name) {
+    return '$name’s day';
+  }
+
+  @override
+  String familyNowYours(String name) {
+    return 'You look after $name now';
   }
 
   @override
   String get helpTitle => 'Help';
 
   @override
-  String get helpSearch => 'Search questions';
+  String get helpSearch => 'Search all answers';
 
   @override
   String helpTopicName(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
-      'sos': 'Emergencies',
-      'records': 'Records',
-      'visits': 'Visits',
-      'other': 'Account',
+      'medicines': 'Medicines',
+      'records': 'Records and ABHA',
+      'visits': 'Visits and payments',
+      'sos': 'How SOS works',
+      'other': 'Account and privacy',
     });
     return '$_temp0';
   }
 
   @override
   String get helpEmergency => 'In an emergency, call 112. A request is not help until a service answers.';
-
-  @override
-  String get helpNotYet => 'A request is not help until a service answers.';
 
   @override
   String get helpCall112 => 'Call 112';
@@ -3826,7 +3827,7 @@ class AppWordsEn extends AppWords {
   String get helpClear => 'Clear search';
 
   @override
-  String get helpReachUs => 'Reach us';
+  String get helpReachUs => 'Or talk to us';
 
   @override
   String get helpAskCall => 'Ask for a call';
@@ -3883,9 +3884,6 @@ class AppWordsEn extends AppWords {
   String get helpHelloAny => 'Hi.';
 
   @override
-  String get helpHow => 'How can we help?';
-
-  @override
   String helpAbout(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
       'sos': 'Is this about an SOS?',
@@ -3939,10 +3937,16 @@ class AppWordsEn extends AppWords {
   String get helpAttach => 'Attach a file';
 
   @override
-  String get helpNotConfirmed => 'Not confirmed as sent';
+  String get helpTooLong => 'That is too long. Send it in parts.';
 
   @override
-  String get helpTooLong => 'That is too long. Send it in parts.';
+  String get helpAsk => 'What do you need help with?';
+
+  @override
+  String helpAnswers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n answers', one: '1 answer');
+    return '$_temp0';
+  }
 
   @override
   String get homeMorning => 'Good morning';
@@ -6409,8 +6413,6 @@ class AppWordsEn extends AppWords {
   String privacyRuleName(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'DPDP Act 2023',
-      'gdpr': 'GDPR',
-      'hipaa': 'HIPAA',
       'abdm': 'ABDM',
       'fhir': 'HL7 FHIR R4',
       'telemedicine': 'Telemedicine',
@@ -6418,8 +6420,6 @@ class AppWordsEn extends AppWords {
       'consumer': 'Consumer rules',
       'nhcx': 'NHCX',
       'cert': 'IT Act and CERT-In',
-      'iso': 'ISO 27001:2022',
-      'soc': 'SOC 2 Type II',
       'other': 'WCAG 2.1 AA',
     });
     return '$_temp0';
@@ -6429,8 +6429,6 @@ class AppWordsEn extends AppWords {
   String privacyRuleFull(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'Digital Personal Data Protection Act',
-      'gdpr': 'General Data Protection Regulation',
-      'hipaa': 'Health Insurance Portability and Accountability Act',
       'abdm': 'Ayushman Bharat Digital Mission',
       'fhir': 'Fast Healthcare Interoperability Resources',
       'telemedicine': 'Telemedicine Practice Guidelines, India',
@@ -6438,8 +6436,6 @@ class AppWordsEn extends AppWords {
       'consumer': 'Consumer Protection (E-Commerce) Rules, 2020',
       'nhcx': 'National Health Claims Exchange',
       'cert': 'Information Technology Act, 2000, and CERT-In Directions, 2022',
-      'iso': 'Information security management',
-      'soc': 'Service Organization Controls',
       'other': 'Web Content Accessibility Guidelines, and India’s IS 17802',
     });
     return '$_temp0';
@@ -6449,8 +6445,6 @@ class AppWordsEn extends AppWords {
   String privacyRuleSay(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'India',
-      'gdpr': 'European Union',
-      'hipaa': 'United States',
       'abdm': 'India’s record network',
       'fhir': 'Shared file format',
       'telemedicine': 'Online visits',
@@ -6458,8 +6452,6 @@ class AppWordsEn extends AppWords {
       'consumer': 'Prices and refunds',
       'nhcx': 'Insurance claims',
       'cert': 'Cyber attacks',
-      'iso': 'Managing security',
-      'soc': 'Security audit',
       'other': 'Usable by everyone',
     });
     return '$_temp0';
@@ -6469,8 +6461,6 @@ class AppWordsEn extends AppWords {
   String privacyRuleWhat(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'India’s data protection law.',
-      'gdpr': 'It covers people in the EU.',
-      'hipaa': 'For care partners in the US: doctors, insurers and those who work for them.',
       'abdm': 'It links your records to one ABHA number. They are shared only with your consent.',
       'fhir': 'The common format for health records. ABDM uses it too.',
       'telemedicine': 'India’s rules for seeing a doctor online.',
@@ -6478,8 +6468,6 @@ class AppWordsEn extends AppWords {
       'consumer': 'India’s rules for anyone who sells online.',
       'nhcx': 'India’s shared system for sending claims to insurers.',
       'cert': 'India’s law on keeping digital data safe.',
-      'iso': 'An international standard for security in a company.',
-      'soc': 'How an outside auditor tests a service.',
       'other': 'Apps that people with disabilities can use.',
     });
     return '$_temp0';
@@ -6489,8 +6477,6 @@ class AppWordsEn extends AppWords {
   String privacyRuleAsks(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'A plain notice first\nWithdrawing as easy as agreeing\nWays to see, correct and erase\nSomeone you name to act for you\nLeaks told to you and the Data Protection Board\nA parent’s verified consent under 18',
-      'gdpr': 'A copy of your data to take with you\nYour data erased when you ask\nSomeone to reach about your data',
-      'hipaa': 'Health data kept safe, stored or sent\nAccess only for those who need it\nA log of who opened what\nA signed agreement with partners',
       'abdm': 'ABHA created, linked and checked\nEach record linked to its visit\nRecords fetched only with consent',
       'fhir': 'Records other systems can read\nA copy you can take elsewhere',
       'telemedicine': 'A registered doctor, with name, degree and number\nYour age and identity checked first\nYour consent before any recording\nNo Schedule X or narcotic drugs\nAdvice from a doctor, never from AI',
@@ -6498,8 +6484,6 @@ class AppWordsEn extends AppWords {
       'consumer': 'Full price with taxes before you pay\nThe seller’s name and refund terms\nComplaints confirmed in 48 hours\nComplaints settled within a month',
       'nhcx': 'Claims sent in one standard form\nCashless approval without paper\nClaim status from the insurer',
       'cert': 'Attacks reported within 6 hours\nLogs kept in India for 180 days\nA yearly security audit from outside',
-      'iso': 'Risks that are known and planned for\nChanges made in a controlled way\nChecks on suppliers and cloud services\nYearly audits from outside',
-      'soc': 'Controls that keep it secure, running and private\nA test over months, not on one day',
       'other':
           'Enough contrast to read every word\nNames for screen readers to speak\nText that can grow and still fit',
     });
@@ -6510,7 +6494,6 @@ class AppWordsEn extends AppWords {
   String privacyRuleDo(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'Use your data rights',
-      'gdpr': 'Open privacy',
       'abdm': 'Open ABHA',
       'fhir': 'Export your data',
       'telemedicine': 'Find a doctor',
@@ -6634,7 +6617,7 @@ class AppWordsEn extends AppWords {
       'abdm': 'Only under your ABDM consent',
       'contacts': 'During an SOS you start',
       'assistants': 'Only what you pick, for 7 days',
-      'other': 'Cloud, SMS and payments, for us',
+      'other': 'Cloud, email and payments, for us',
     });
     return '$_temp0';
   }
@@ -7655,6 +7638,11 @@ class AppWordsEn extends AppWords {
 
   @override
   String get profileCopiesOff => 'Off, for a shared phone';
+
+  @override
+  String profileToCheck(int n) {
+    return '$n to check';
+  }
 
   @override
   String get records => 'Records';
@@ -10517,11 +10505,6 @@ class AppWordsEn extends AppWords {
   String get notRecorded => 'Not recorded';
 
   @override
-  String doseTitle(String medicine, String person) {
-    return '$medicine, for $person';
-  }
-
-  @override
   String get doseAmount => 'Amount';
 
   @override
@@ -11175,11 +11158,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get payDeclined => 'Your bank said no.';
-
-  @override
-  String switchFor(String person) {
-    return 'Switch for $person';
-  }
 
   @override
   String get switchTitle => 'Switch this medicine';
@@ -11949,16 +11927,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String newsDoseMissed(String who) {
-    return '$who: a dose is not marked';
-  }
-
-  @override
-  String newsRelativeSos(String who) {
-    return '$who sent an SOS';
-  }
-
-  @override
   String newsCarerJoined(String who) {
     return '$who looks after you now';
   }
@@ -11972,4 +11940,12 @@ class AppWordsEn extends AppWords {
   String newsCareEnded(String who) {
     return 'You no longer look after $who';
   }
+
+  @override
+  String careSosOf(String who) {
+    return '$who sent an SOS';
+  }
+
+  @override
+  String get careCallNow => 'Call now';
 }

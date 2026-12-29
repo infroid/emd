@@ -1,9 +1,6 @@
 {
-  "familyTitle": "परिवार और साझा रिकॉर्ड",
+  "familyTitle": "परिवार",
   "familySharedWithYou": "आपसे साझा",
-  "familyNomineeFor": "आप इनके नॉमिनी हैं",
-  "familyNomineeCan": "नॉमिनी के तौर पर आप आपातकाल में जाँचे हुए अस्पताल को इनके रिकॉर्ड पढ़ने देते हैं। आप उन्हें कभी नहीं देखते।",
-  "familyLookUntil": "सिर्फ़ देखें, {day} तक",
   "familyNoRequest": "कोई अनुरोध नहीं",
   "familyConsentOver": "सहमति खत्म",
   "familyLeft": "{number} {unit} बाकी",
@@ -11,7 +8,6 @@
   "familyDays": "{n, plural, other{दिन}}",
   "familyHours": "{n, plural, =1{घंटा} other{घंटे}}",
   "familyMinutes": "{n, plural, other{मिनट}}",
-  "familySayRole": "{name}, आपातकालीन सहमति, {state}",
   "familyNamedYou": "{name} ने आपको नॉमिनी चुना है",
   "familySayWouldGo": "{name} के रिकॉर्ड जाँचे हुए अस्पताल को जाएँगे, आपको कभी नहीं",
   "familyOnlyIf": "सिर्फ़ तब, जब गंभीर आपातकाल में {name} जवाब न दे सकें",
@@ -63,8 +59,6 @@
   "familyDates": "{from} से {to}",
   "familyOpenedName": "कितनी बार खोला",
   "familyOpenedTimes": "{n, plural, =0{अभी नहीं} =1{एक बार} other{{n} बार}}, अस्पताल की गिनती",
-  "familyConsentLeft": "सहमति, {number} {unit} बाकी",
-  "familyYouLookAfter": "आप इनका ध्यान रखते हैं",
   "familyLookAfterYou": "ये आपका ध्यान रखते हैं",
   "familyInvited": "न्योता भेजा",
   "familyAskSomeone": "किसी से ध्यान रखने को कहें",
@@ -136,6 +130,12 @@
   "familySayAsk": "आप {name} से ध्यान रखने को कहते हैं",
   "familySayAsks": "{name} आपको अपना दिन दिखाते हैं",
   "familyAskTitle": "मेरा ध्यान रखें",
-  "familyCallNow": "अभी फ़ोन करें",
-  "familyCovers": "{what} उनके मानने से पहले कुछ नहीं दिखता।"
+  "familyCovers": "{what} उनके मानने से पहले कुछ नहीं दिखता।",
+  "familyYouHelp": "आप इनकी मदद करते हैं",
+  "familyRecordsUntil": "रिकॉर्ड, {day} तक",
+  "familyEmergencyLeft": "आपातकालीन सहमति, {number} {unit} बाकी",
+  "familyNomineeOf": "{name} के नॉमिनी",
+  "familyChildAbha": "आपके बच्चों का ABHA",
+  "familyDayOf": "{name} का दिन",
+  "familyNowYours": "अब आप {name} का ध्यान रखते हैं"
 }

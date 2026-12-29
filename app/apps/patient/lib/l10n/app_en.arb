@@ -9,6 +9,7 @@
   "offlineTitle": "You are offline",
   "offlineBody": "Connect to the internet and try again.",
   "faultTitle": "That did not work",
+  "loadFault": "This did not load",
   "faultBody": "The fault is on our side. Please try again.",
   "today": "Today",
   "tomorrow": "Tomorrow",
@@ -115,7 +116,6 @@
     }
   },
   "abhaChildren": "Children",
-  "abhaChildrenSay": "Children and their ABHA",
   "abhaUrgentAccess": "Emergency access",
   "abhaProfile": "ABHA profile",
   "abhaHelpline": "ABDM helpline",
@@ -2200,18 +2200,8 @@
     }
   },
   "emergencyKeepsTrying": "Keeps trying",
-  "familyTitle": "Family and sharing",
+  "familyTitle": "Family",
   "familySharedWithYou": "Shared with you",
-  "familyNomineeFor": "You are nominee for",
-  "familyNomineeCan": "As nominee, you let a verified hospital read their records in an emergency. You never see them.",
-  "familyLookUntil": "View only, until {day}",
-  "@familyLookUntil": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
   "familyNoRequest": "No active request",
   "familyConsentOver": "Consent ended",
   "familyLeft": "{number} {unit} left",
@@ -2254,17 +2244,6 @@
     "placeholders": {
       "n": {
         "type": "int"
-      }
-    }
-  },
-  "familySayRole": "{name}, emergency consent, {state}",
-  "@familySayRole": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "state": {
-        "type": "String"
       }
     }
   },
@@ -2471,18 +2450,6 @@
       }
     }
   },
-  "familyConsentLeft": "Consent, {number} {unit} left",
-  "@familyConsentLeft": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "familyYouLookAfter": "You look after",
   "familyLookAfterYou": "They look after you",
   "familyInvited": "Invited",
   "familyAskSomeone": "Ask someone to look after you",
@@ -2756,7 +2723,6 @@
     }
   },
   "familyAskTitle": "Look after me",
-  "familyCallNow": "Call now",
   "familyCovers": "{what} Nothing is shown before they accept.",
   "@familyCovers": {
     "placeholders": {
@@ -2765,9 +2731,54 @@
       }
     }
   },
+  "familyYouHelp": "People you help",
+  "familyRecordsUntil": "Records, until {day}",
+  "@familyRecordsUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyEmergencyLeft": "Emergency, {number} {unit} left",
+  "@familyEmergencyLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNomineeOf": "Nominee for {name}",
+  "@familyNomineeOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyChildAbha": "ABHA for your children",
+  "familyDayOf": "{name}’s day",
+  "@familyDayOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNowYours": "You look after {name} now",
+  "@familyNowYours": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "helpTitle": "Help",
-  "helpSearch": "Search questions",
-  "helpTopicName": "{topic, select, sos{Emergencies} records{Records} visits{Visits} other{Account}}",
+  "helpSearch": "Search all answers",
+  "helpTopicName": "{topic, select, medicines{Medicines} records{Records and ABHA} visits{Visits and payments} sos{How SOS works} other{Account and privacy}}",
   "@helpTopicName": {
     "placeholders": {
       "topic": {
@@ -2776,14 +2787,13 @@
     }
   },
   "helpEmergency": "In an emergency, call 112. A request is not help until a service answers.",
-  "helpNotYet": "A request is not help until a service answers.",
   "helpCall112": "Call 112",
   "helpNone": "No answers here yet",
   "helpNoneWhy": "Chat with us instead.",
   "helpNotFound": "No answer found",
   "helpNotFoundWhy": "Try another word, or chat with us.",
   "helpClear": "Clear search",
-  "helpReachUs": "Reach us",
+  "helpReachUs": "Or talk to us",
   "helpAskCall": "Ask for a call",
   "helpSayAskCall": "Ask for a call, on the number in your account",
   "helpAbdm": "ABDM helpline",
@@ -2827,7 +2837,6 @@
     }
   },
   "helpHelloAny": "Hi.",
-  "helpHow": "How can we help?",
   "helpAbout": "{topic, select, sos{Is this about an SOS?} records{Is this about your records?} visit{Is this about your visit?} payment{Is this about your payment?} order{Is this about your order?} recordAccess{Is this about who opened your records?} consentRequest{Is this about a consent request?} other{What happened?}}",
   "@helpAbout": {
     "placeholders": {
@@ -2858,8 +2867,16 @@
   "helpSend": "Send",
   "helpSending": "Sending…",
   "helpAttach": "Attach a file",
-  "helpNotConfirmed": "Not confirmed as sent",
   "helpTooLong": "That is too long. Send it in parts.",
+  "helpAsk": "What do you need help with?",
+  "helpAnswers": "{n, plural, =1{1 answer} other{{n} answers}}",
+  "@helpAnswers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "homeMorning": "Good morning",
   "homeAfternoon": "Good afternoon",
   "homeEvening": "Good evening",
@@ -4831,7 +4848,7 @@
       }
     }
   },
-  "privacyRuleName": "{rule, select, dpdp{DPDP Act 2023} gdpr{GDPR} hipaa{HIPAA} abdm{ABDM} fhir{HL7 FHIR R4} telemedicine{Telemedicine} pharmacy{Pharmacy rules} consumer{Consumer rules} nhcx{NHCX} cert{IT Act and CERT-In} iso{ISO 27001:2022} soc{SOC 2 Type II} other{WCAG 2.1 AA}}",
+  "privacyRuleName": "{rule, select, dpdp{DPDP Act 2023} abdm{ABDM} fhir{HL7 FHIR R4} telemedicine{Telemedicine} pharmacy{Pharmacy rules} consumer{Consumer rules} nhcx{NHCX} cert{IT Act and CERT-In} other{WCAG 2.1 AA}}",
   "@privacyRuleName": {
     "placeholders": {
       "rule": {
@@ -4839,7 +4856,7 @@
       }
     }
   },
-  "privacyRuleFull": "{rule, select, dpdp{Digital Personal Data Protection Act} gdpr{General Data Protection Regulation} hipaa{Health Insurance Portability and Accountability Act} abdm{Ayushman Bharat Digital Mission} fhir{Fast Healthcare Interoperability Resources} telemedicine{Telemedicine Practice Guidelines, India} pharmacy{Drugs and Cosmetics Act, Schedules H and H1} consumer{Consumer Protection (E-Commerce) Rules, 2020} nhcx{National Health Claims Exchange} cert{Information Technology Act, 2000, and CERT-In Directions, 2022} iso{Information security management} soc{Service Organization Controls} other{Web Content Accessibility Guidelines, and India’s IS 17802}}",
+  "privacyRuleFull": "{rule, select, dpdp{Digital Personal Data Protection Act} abdm{Ayushman Bharat Digital Mission} fhir{Fast Healthcare Interoperability Resources} telemedicine{Telemedicine Practice Guidelines, India} pharmacy{Drugs and Cosmetics Act, Schedules H and H1} consumer{Consumer Protection (E-Commerce) Rules, 2020} nhcx{National Health Claims Exchange} cert{Information Technology Act, 2000, and CERT-In Directions, 2022} other{Web Content Accessibility Guidelines, and India’s IS 17802}}",
   "@privacyRuleFull": {
     "placeholders": {
       "rule": {
@@ -4847,7 +4864,7 @@
       }
     }
   },
-  "privacyRuleSay": "{rule, select, dpdp{India} gdpr{European Union} hipaa{United States} abdm{India’s record network} fhir{Shared file format} telemedicine{Online visits} pharmacy{Selling medicines} consumer{Prices and refunds} nhcx{Insurance claims} cert{Cyber attacks} iso{Managing security} soc{Security audit} other{Usable by everyone}}",
+  "privacyRuleSay": "{rule, select, dpdp{India} abdm{India’s record network} fhir{Shared file format} telemedicine{Online visits} pharmacy{Selling medicines} consumer{Prices and refunds} nhcx{Insurance claims} cert{Cyber attacks} other{Usable by everyone}}",
   "@privacyRuleSay": {
     "placeholders": {
       "rule": {
@@ -4855,7 +4872,7 @@
       }
     }
   },
-  "privacyRuleWhat": "{rule, select, dpdp{India’s data protection law.} gdpr{It covers people in the EU.} hipaa{For care partners in the US: doctors, insurers and those who work for them.} abdm{It links your records to one ABHA number. They are shared only with your consent.} fhir{The common format for health records. ABDM uses it too.} telemedicine{India’s rules for seeing a doctor online.} pharmacy{Who may sell medicines, and which need a prescription.} consumer{India’s rules for anyone who sells online.} nhcx{India’s shared system for sending claims to insurers.} cert{India’s law on keeping digital data safe.} iso{An international standard for security in a company.} soc{How an outside auditor tests a service.} other{Apps that people with disabilities can use.}}",
+  "privacyRuleWhat": "{rule, select, dpdp{India’s data protection law.} abdm{It links your records to one ABHA number. They are shared only with your consent.} fhir{The common format for health records. ABDM uses it too.} telemedicine{India’s rules for seeing a doctor online.} pharmacy{Who may sell medicines, and which need a prescription.} consumer{India’s rules for anyone who sells online.} nhcx{India’s shared system for sending claims to insurers.} cert{India’s law on keeping digital data safe.} other{Apps that people with disabilities can use.}}",
   "@privacyRuleWhat": {
     "placeholders": {
       "rule": {
@@ -4863,7 +4880,7 @@
       }
     }
   },
-  "privacyRuleAsks": "{rule, select, dpdp{A plain notice first\nWithdrawing as easy as agreeing\nWays to see, correct and erase\nSomeone you name to act for you\nLeaks told to you and the Data Protection Board\nA parent’s verified consent under 18} gdpr{A copy of your data to take with you\nYour data erased when you ask\nSomeone to reach about your data} hipaa{Health data kept safe, stored or sent\nAccess only for those who need it\nA log of who opened what\nA signed agreement with partners} abdm{ABHA created, linked and checked\nEach record linked to its visit\nRecords fetched only with consent} fhir{Records other systems can read\nA copy you can take elsewhere} telemedicine{A registered doctor, with name, degree and number\nYour age and identity checked first\nYour consent before any recording\nNo Schedule X or narcotic drugs\nAdvice from a doctor, never from AI} pharmacy{Sale only by licensed pharmacies\nA pharmacist’s check on every order\nA prescription for Schedule H and H1\nGenerics only from licensed makers} consumer{Full price with taxes before you pay\nThe seller’s name and refund terms\nComplaints confirmed in 48 hours\nComplaints settled within a month} nhcx{Claims sent in one standard form\nCashless approval without paper\nClaim status from the insurer} cert{Attacks reported within 6 hours\nLogs kept in India for 180 days\nA yearly security audit from outside} iso{Risks that are known and planned for\nChanges made in a controlled way\nChecks on suppliers and cloud services\nYearly audits from outside} soc{Controls that keep it secure, running and private\nA test over months, not on one day} other{Enough contrast to read every word\nNames for screen readers to speak\nText that can grow and still fit}}",
+  "privacyRuleAsks": "{rule, select, dpdp{A plain notice first\nWithdrawing as easy as agreeing\nWays to see, correct and erase\nSomeone you name to act for you\nLeaks told to you and the Data Protection Board\nA parent’s verified consent under 18} abdm{ABHA created, linked and checked\nEach record linked to its visit\nRecords fetched only with consent} fhir{Records other systems can read\nA copy you can take elsewhere} telemedicine{A registered doctor, with name, degree and number\nYour age and identity checked first\nYour consent before any recording\nNo Schedule X or narcotic drugs\nAdvice from a doctor, never from AI} pharmacy{Sale only by licensed pharmacies\nA pharmacist’s check on every order\nA prescription for Schedule H and H1\nGenerics only from licensed makers} consumer{Full price with taxes before you pay\nThe seller’s name and refund terms\nComplaints confirmed in 48 hours\nComplaints settled within a month} nhcx{Claims sent in one standard form\nCashless approval without paper\nClaim status from the insurer} cert{Attacks reported within 6 hours\nLogs kept in India for 180 days\nA yearly security audit from outside} other{Enough contrast to read every word\nNames for screen readers to speak\nText that can grow and still fit}}",
   "@privacyRuleAsks": {
     "placeholders": {
       "rule": {
@@ -4871,7 +4888,7 @@
       }
     }
   },
-  "privacyRuleDo": "{rule, select, dpdp{Use your data rights} gdpr{Open privacy} abdm{Open ABHA} fhir{Export your data} telemedicine{Find a doctor} pharmacy{Open pharmacy} consumer{Make a complaint} other{See your claims}}",
+  "privacyRuleDo": "{rule, select, dpdp{Use your data rights} abdm{Open ABHA} fhir{Export your data} telemedicine{Find a doctor} pharmacy{Open pharmacy} consumer{Make a complaint} other{See your claims}}",
   "@privacyRuleDo": {
     "placeholders": {
       "rule": {
@@ -4935,7 +4952,7 @@
       }
     }
   },
-  "privacyNoticeToWhen": "{who, select, care{Only what the task needs} abdm{Only under your ABDM consent} contacts{During an SOS you start} assistants{Only what you pick, for 7 days} other{Cloud, SMS and payments, for us}}",
+  "privacyNoticeToWhen": "{who, select, care{Only what the task needs} abdm{Only under your ABDM consent} contacts{During an SOS you start} assistants{Only what you pick, for 7 days} other{Cloud, email and payments, for us}}",
   "@privacyNoticeToWhen": {
     "placeholders": {
       "who": {
@@ -5567,6 +5584,14 @@
   "profileCopies": "Keep copies",
   "profileCopiesOf": "Medicines, visits, records, cards",
   "profileCopiesOff": "Off, for a shared phone",
+  "profileToCheck": "{n} to check",
+  "@profileToCheck": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "records": "Records",
   "recordsAdd": "Add a record",
   "recordsLoading": "Opening your records…",
@@ -7686,17 +7711,6 @@
     }
   },
   "notRecorded": "Not recorded",
-  "doseTitle": "{medicine}, for {person}",
-  "@doseTitle": {
-    "placeholders": {
-      "medicine": {
-        "type": "String"
-      },
-      "person": {
-        "type": "String"
-      }
-    }
-  },
   "doseAmount": "Amount",
   "doseStrength": "Strength",
   "doseHow": "How",
@@ -8014,14 +8028,6 @@
   "payNotDone": "Payment not completed",
   "payTimedOut": "It was not approved in time.",
   "payDeclined": "Your bank said no.",
-  "switchFor": "Switch for {person}",
-  "@switchFor": {
-    "placeholders": {
-      "person": {
-        "type": "String"
-      }
-    }
-  },
   "switchTitle": "Switch this medicine",
   "switchFromTo": "From {from} to {to}",
   "@switchFromTo": {
@@ -8714,22 +8720,6 @@
       }
     }
   },
-  "newsDoseMissed": "{who}: a dose is not marked",
-  "@newsDoseMissed": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "newsRelativeSos": "{who} sent an SOS",
-  "@newsRelativeSos": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
   "newsCarerJoined": "{who} looks after you now",
   "@newsCarerJoined": {
     "placeholders": {
@@ -8753,5 +8743,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "careSosOf": "{who} sent an SOS",
+  "@careSosOf": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "careCallNow": "Call now"
 }

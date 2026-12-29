@@ -6,29 +6,38 @@ import '../tokens/fill.dart';
 import '../tokens/motion.dart';
 import 'lift.dart';
 
-/// The outline of a part: a box with round corners, or a circle.
+/// The outline of a part: a box with round corners, a pill, or a circle.
 @immutable
 class ReliefShape {
-  const ReliefShape.round(double radius) : corners = null, _radius = radius;
-  const ReliefShape.corners(BorderRadius this.corners) : _radius = 0;
+  const ReliefShape.round(double radius) : corners = null, _radius = radius, _disc = false;
+  const ReliefShape.corners(BorderRadius this.corners) : _radius = 0, _disc = false;
 
   /// As round as it gets: a pill, or a circle if the part is square.
-  const ReliefShape.pill() : corners = null, _radius = double.infinity;
+  const ReliefShape.pill() : corners = null, _radius = double.infinity, _disc = false;
+
+  /// A circle in the middle, as large as fits, also when the part is wider than it is high.
+  const ReliefShape.disc() : corners = null, _radius = double.infinity, _disc = true;
 
   final BorderRadius? corners;
   final double _radius;
+  final bool _disc;
 
   RRect of(Rect rect) {
     final c = corners;
     if (c != null) return c.toRRect(rect);
+    if (_disc) {
+      final half = rect.shortestSide / 2;
+      return RRect.fromRectAndRadius(Rect.fromCircle(center: rect.center, radius: half), Radius.circular(half));
+    }
     final r = _radius < rect.shortestSide / 2 ? _radius : rect.shortestSide / 2;
     return RRect.fromRectAndRadius(rect, Radius.circular(r));
   }
 
   @override
-  bool operator ==(Object other) => other is ReliefShape && other.corners == corners && other._radius == _radius;
+  bool operator ==(Object other) =>
+      other is ReliefShape && other.corners == corners && other._radius == _radius && other._disc == _disc;
   @override
-  int get hashCode => Object.hash(corners, _radius);
+  int get hashCode => Object.hash(corners, _radius, _disc);
 }
 
 /// One part of the sheet, raised or pressed in. The light comes from the top left.

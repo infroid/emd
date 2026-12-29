@@ -1,4 +1,5 @@
 import '../mock_server.dart';
+import 'abha/link.dart';
 
 /// SOS, test alerts, shared positions, and who may read a few facts in an emergency.
 final Map<String, Handler> emergencyHandlers = {
@@ -187,10 +188,7 @@ Json _endShare(Json share, DateTime at, String event) {
 Json _access(MockCall c) => c.server.live<Json>('getEmergencyAccess');
 
 /// Nothing can be read through an ABHA that is switched off, so it counts as none.
-bool _hasAbha(MockCall c) {
-  final abha = c.server.live<Json>('getAbha', c.server.switches.empty ? 'notLinked' : '');
-  return (abha['account'] as Json?)?['status'] == 'active';
-}
+bool _hasAbha(MockCall c) => linkedAbha(c)?['status'] == 'active';
 
 Object? _turnOn(MockCall c) {
   if (!_hasAbha(c)) throw const No('abha_not_linked');

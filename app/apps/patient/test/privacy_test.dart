@@ -1,6 +1,7 @@
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_patient/app/app.dart';
+import 'package:emd_patient/features/privacy/compliance_controller.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -14,6 +15,12 @@ extension on Phone {
 
 void main() {
   setUpAll(loadLetters);
+
+  testWidgets('without an ABHA it still says who can see the records', (tester) async {
+    await openPhone(tester, const PatientApp(first: '/privacy'), change: (s) => s.noAbha = true);
+    expect(find.bySemanticsLabel(RegExp('^Aanya Patel.* can see some of your records')), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+  });
   Finder ring(String name) => find.bySemanticsLabel(RegExp('^$name.* can see some of your records'));
 
   testWidgets('stopping all sharing asks first, and says what stays', (tester) async {
@@ -183,5 +190,12 @@ void main() {
       expect(find.text('It can read nothing yet.'), findsNothing);
       expect(phone.memory.read(aiAssistantsProvider).value!.first.recordKinds, [RecordKind.immunization]);
     });
+  });
+
+  testWidgets('only rules for people in India are listed, and the full terms open', (tester) async {
+    expect({for (final r in rules) r.name}.intersection({'gdpr', 'hipaa', 'soc', 'iso'}), isEmpty);
+    final phone = await openPhone(tester, const PatientApp(first: '/privacy/notice?tab=terms'));
+    await phone.press('Read the full terms');
+    expect((phone.memory.read(phoneToolsProvider) as PretendPhone).done, [contains('would open')]);
   });
 }

@@ -1,20 +1,20 @@
 [
   {
-    "id": "sos",
-    "title": "SOS and emergencies",
-    "emergency": true,
+    "id": "medicines",
+    "title": "Medicines",
+    "emergency": false,
     "questions": [
       {
-        "question": "What happens when I hold SOS?",
-        "answer": "It sends a request for help. Help is not confirmed until a service answers. If you need help now, call 112."
+        "question": "How do I add a medicine?",
+        "answer": "Open Records, Medicines and tap the plus. Copy the dose from your prescription."
       },
       {
-        "question": "Will responders see my records?",
-        "answer": "Not by themselves. In an emergency your nominee can allow one verified hospital to read a few kinds of record for a set time. You see who, why and until when."
+        "question": "How do I mark a dose as taken?",
+        "answer": "Tap the ring on Home, check the dose, then tap I took it."
       },
       {
-        "question": "Can I cancel an SOS?",
-        "answer": "Yes, in the app. It does not end a 112 call or stop a service that has already answered. Call that service yourself."
+        "question": "How do I change a reminder?",
+        "answer": "Open You, Reminders, Medicines and tap a time."
       }
     ]
   },
@@ -68,6 +68,29 @@
       {
         "question": "How do I delete my account?",
         "answer": "Open You, Privacy, Delete account. Your ABHA stays yours, we only unlink it."
+      },
+      {
+        "question": "Where do I see somebody I look after?",
+        "answer": "Open You, Family. Everything else in the app is only about you."
+      }
+    ]
+  },
+  {
+    "id": "sos",
+    "title": "How SOS works",
+    "emergency": true,
+    "questions": [
+      {
+        "question": "What happens when I hold SOS?",
+        "answer": "It sends a request for help. Help is not confirmed until a service answers. If you need help now, call 112."
+      },
+      {
+        "question": "Will responders see my records?",
+        "answer": "Not by themselves. In an emergency your nominee can allow one verified hospital to read a few kinds of record for a set time. You see who, why and until when."
+      },
+      {
+        "question": "Can I cancel an SOS?",
+        "answer": "Yes, in the app. It does not end a 112 call or stop a service that has already answered. Call that service yourself."
       }
     ]
   }

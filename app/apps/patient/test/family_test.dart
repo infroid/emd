@@ -14,30 +14,35 @@ void main() {
     await phone.wait(const Duration(minutes: 1));
   }
 
-  testWidgets('looking and being a nominee are told apart', (tester) async {
+  testWidgets('own things come first, and each person has one thing to know', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/you/family'));
-    expect(find.text('View only, until 31 Aug'), findsOneWidget);
-    await tester.ensureVisible(find.textContaining('You never see them'));
-    await phone.wait();
-    expect(find.text('Consent, 42 hours left'), findsOneWidget);
-    expect(find.textContaining('You never see them'), findsOneWidget);
-    await phone.press(RegExp('^Aanya Patel, View only'));
+    double top(String text) => tester.getTopLeft(find.text(text)).dy;
+    expect(top('They look after you'), lessThan(top('People you help')));
+    await phone.press('Aanya Patel, Records, until 31 Aug');
     expect(phone.page, 'familyMember');
     await phone.press('Back');
-    await phone.press(RegExp('^Meera Patel'));
+    await phone.press('Meera Patel, Emergency, 42 hours left');
     expect(phone.page, 'emergencyAuth');
   });
 
   testWidgets('a nominee without a request gets an explanation and nothing to approve', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/you/family'));
-    await tester.ensureVisible(find.textContaining('You never see them'));
+    await tester.ensureVisible(find.text('Nominee for Raj'));
     await phone.wait();
-    await phone.press(RegExp('^Raj Patel, emergency'));
+    await phone.press(RegExp('^Nominee for Raj'));
     expect(phone.page, 'family');
     expect(find.text('You never get or see the records'), findsOneWidget);
     expect(find.descendant(of: find.byType(EmdSheet), matching: find.byType(EmdButton)), findsOneWidget);
     await phone.press('Close');
     expect(find.byType(EmdSheet), findsNothing);
+  });
+
+  testWidgets('the ABHA of the children is here, not inside the own one', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/you/family'));
+    await tester.ensureVisible(find.text('ABHA for your children'));
+    await phone.wait();
+    await phone.press(RegExp('^ABHA for your children'));
+    expect(phone.page, 'abhaDependents');
   });
 
   testWidgets('records of someone else are to look at only, and say whose and until when', (tester) async {

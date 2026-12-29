@@ -1,7 +1,7 @@
 {
   "helpTitle": "Help",
-  "helpSearch": "Search questions",
-  "helpTopicName": "{topic, select, sos{Emergencies} records{Records} visits{Visits} other{Account}}",
+  "helpSearch": "Search all answers",
+  "helpTopicName": "{topic, select, medicines{Medicines} records{Records and ABHA} visits{Visits and payments} sos{How SOS works} other{Account and privacy}}",
   "@helpTopicName": {
     "placeholders": {
       "topic": {
@@ -10,14 +10,13 @@
     }
   },
   "helpEmergency": "In an emergency, call 112. A request is not help until a service answers.",
-  "helpNotYet": "A request is not help until a service answers.",
   "helpCall112": "Call 112",
   "helpNone": "No answers here yet",
   "helpNoneWhy": "Chat with us instead.",
   "helpNotFound": "No answer found",
   "helpNotFoundWhy": "Try another word, or chat with us.",
   "helpClear": "Clear search",
-  "helpReachUs": "Reach us",
+  "helpReachUs": "Or talk to us",
   "helpAskCall": "Ask for a call",
   "helpSayAskCall": "Ask for a call, on the number in your account",
   "helpAbdm": "ABDM helpline",
@@ -61,7 +60,6 @@
     }
   },
   "helpHelloAny": "Hi.",
-  "helpHow": "How can we help?",
   "helpAbout": "{topic, select, sos{Is this about an SOS?} records{Is this about your records?} visit{Is this about your visit?} payment{Is this about your payment?} order{Is this about your order?} recordAccess{Is this about who opened your records?} consentRequest{Is this about a consent request?} other{What happened?}}",
   "@helpAbout": {
     "placeholders": {
@@ -92,6 +90,14 @@
   "helpSend": "Send",
   "helpSending": "Sending…",
   "helpAttach": "Attach a file",
-  "helpNotConfirmed": "Not confirmed as sent",
-  "helpTooLong": "That is too long. Send it in parts."
+  "helpTooLong": "That is too long. Send it in parts.",
+  "helpAsk": "What do you need help with?",
+  "helpAnswers": "{n, plural, =1{1 answer} other{{n} answers}}",
+  "@helpAnswers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }
