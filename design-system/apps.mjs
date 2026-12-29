@@ -1,10 +1,25 @@
 // The five canvases: what stands on which page, and in which order. Screens come from the apps themselves; nothing about how they look is said here.
-/** Only in the preview: a list of all apps to jump to. */
-export const leftOut = new Set(['stApps']);
+// `only` takes the screens of a place whose name fits: a page with more than about forty screens opens slowly.
+/** Not on a canvas: the list of all sample apps, and the PIN of a shared computer, which only the reception app has. */
+export const leftOut = (app, id) => id === 'stApps' || (id === 'stPin' && app !== 'reception');
+/** Screens that show a face or a picture where others have a title. */
+export const named = { specialtyDocs: 'Doctors for the heart', docProfile: 'One doctor', apptDetail: 'One visit' };
+/** On a computer these have no menu beside them: a patient opens them from a link, or they hang on the wall of the waiting room. */
+export const alone = /^(px|fdTv$)/;
+/** What only the version with made-up data says, and what stands there instead. What has no words left goes. */
+export const onlySample = [
+  [/No email is sent\. The sample code is [\d ]+\./, ''],
+  [/Sample PIN: \d+/, ''],
+  [/ ?This demo sends nothing\./, ''],
+  [/A simulated sample, not a real emergency\./, ''],
+  [/^Demo controls$/, ''],
+  [/^Sample chat$/, ''],
+  [/^Pretend it is paid$/, 'It is paid'],
+];
 const signIn = { name: 'Sign in', from: ['door'] };
 export const apps = {
   patient: {
-    title: 'EaseMyDisease, Patient app', first: 'home',
+    title: 'EaseMyDisease, patient app', first: 'home',
     pages: [
       { name: 'Home', from: ['home', 'brief', 'start'] },
       { name: 'Medicines', from: ['medicines', 'pharmacy'] },
@@ -19,22 +34,22 @@ export const apps = {
     dark: ['home', 'rx', 'rxDetail', 'track', 'ehr', 'sos', 'doctors', 'chat', 'medical', 'abhaCard'],
   },
   owner: {
-    title: 'EaseMyDisease, Hospital Owner app', first: 'owner/owDay',
+    title: 'EaseMyDisease, owner app', first: 'owner/owDay',
     pages: [{ name: 'Clinic', from: ['owner'] }, { name: 'Hospital', from: ['hospitalOwner'] }, { name: 'Head office of a chain', from: ['headOffice'] }, { name: 'Running the hospital', from: ['hospital'] }, { name: 'Store', from: ['store'] }, signIn],
     dark: ['owner/owDay', 'owner/owApprove', 'owner/owStaff', 'hospitalOwner/owHouse', 'hospitalOwner/mgBeds', 'headOffice/chBoard', 'hospital/mgHome', 'store/skStock'],
   },
   reception: {
-    title: 'EaseMyDisease, Reception app', first: 'desk/fdToday',
+    title: 'EaseMyDisease, reception app', first: 'desk/fdToday',
     pages: [{ name: 'Clinic desk', from: ['desk'] }, { name: 'Hospital desk', from: ['hospitalDesk'] }, { name: 'Billing', from: ['billing'] }, { name: 'Pharmacy counter', from: ['pharmacy'] }, signIn],
     dark: ['desk/fdToday', 'desk/fdWeek', 'desk/fdToken', 'hospitalDesk/blStays', 'hospitalDesk/blBill', 'pharmacy/pmQueue'],
   },
   doctor: {
-    title: 'EaseMyDisease, Doctor app', first: 'doctor/dxToday',
-    pages: [{ name: 'Own practice', from: ['doctor'] }, { name: 'Small clinic', from: ['clinicDoctor'] }, { name: 'Hospital', from: ['consultant'] }, { name: 'At home', from: ['homeDoctor'] }, { name: 'Pathologist', from: ['pathologist'] }, { name: 'Scans', from: ['scan'] }, signIn],
+    title: 'EaseMyDisease, doctor app', first: 'doctor/dxToday',
+    pages: [{ name: 'Own practice', from: ['doctor'], only: /^(dx|st)/ }, { name: 'Running the clinic', from: ['doctor'], only: /^ow/ }, { name: 'Setting up', from: ['doctor'], only: /^su/ }, { name: 'What the patient sees', from: ['doctor'], only: /^px/ }, { name: 'Small clinic', from: ['clinicDoctor'] }, { name: 'Hospital', from: ['consultant'] }, { name: 'At home', from: ['homeDoctor'] }, { name: 'Pathologist', from: ['pathologist'] }, { name: 'Scans', from: ['scan'] }, signIn],
     dark: ['doctor/dxToday', 'doctor/dxConsult', 'doctor/dxRx', 'doctor/dxPatients', 'consultant/dxRound', 'homeDoctor/hvToday', 'pathologist/lbVerify', 'scan/lbScans'],
   },
   nurse: {
-    title: 'EaseMyDisease, Nurse app', first: 'ownNurse/hvToday',
+    title: 'EaseMyDisease, nurse app', first: 'ownNurse/hvToday',
     pages: [{ name: 'Own practice', from: ['ownNurse'] }, { name: 'Small clinic', from: ['clinicNurse'] }, { name: 'Hospital', from: ['nurse'] }, { name: 'At home', from: ['homeNurse'] }, { name: 'Lab', from: ['lab'] }, signIn],
     dark: ['ownNurse/hvToday', 'ownNurse/hvVisit', 'clinicNurse/nuQueue', 'nurse/nuWard', 'nurse/nuRound', 'nurse/nuHandover', 'lab/lbSamples'],
   },

@@ -1,4 +1,4 @@
-// Doctor app: the screens the audit found missing (AUDIT.md, D2 to D11), made of the parts of the system. Not in the app yet.
+// Doctor app: the screens the audit found missing (AUDIT.md, D2 to D11 and D23), made of the parts of the system. Not in the app yet.
 import { Foot, Keys, Page, Pills, Slab, Facts, Timeline, beside, button, fact, field, gap, gapS, gapSlab, head, key, keyItem, obj, pills, row, section, seg, small, status, text, toggle, Buttons, Numbers, Rings, Signs, TalkBar, Days } from './kit.mjs';
 import { staff } from './staff.mjs';
 const today = 'doctor/dxToday', patient = 'doctor/dxPatient', me = 'doctor/stMe';
@@ -52,6 +52,51 @@ export const screens = [
       ['Note', { tone: 'warn', title: 'Version 1 was opened by a pharmacy', words: '12 June, 2:05 PM. Call Sunita, too.' }],
     ),
     Foot({ note: 'Sunita and the pharmacy see the new one' }, button('Sign version 2', { icon: 'pen', href: link('signed') })),
+  ] },
+  // ---- what the check knows and what it does not (D23), and one medicine on two lines (D7)
+  { key: 'allergy', title: 'Stopped by an allergy', tree: (link) => [
+    head('Prescription', link('doctor/dxRx')),
+    Page(
+      row('Imran Sheikh, 44', { initials: 'IS', picSize: 48, sub: 'Sulfa allergy', subTone: 'bad' }), gapSlab,
+      ['Moment', { small: true, title: 'Cotrimoxazole is a sulfa medicine', words: 'Not added', obj: 'tablet' }], gapSlab,
+      Slab(
+        row('Sulfa allergy', { icon: 'exclamation-octagon', sub: 'Rash in 2019, told today', href: link(patient) }),
+        row('Cotrimoxazole', { icon: 'capsule', sub: 'Family: sulfa' }),
+      ), gap,
+      ['Button', { words: 'Give it all the same', kind: 'quiet' }],
+      small('Asks for your reason and keeps it in the record'),
+    ),
+    Foot(button('Choose another medicine', { icon: 'search', href: link('doctor/dxRx') })),
+  ] },
+  { key: 'checked', title: 'What was checked', tree: (link) => [
+    head('What was checked', link('doctor/dxRx'), { sub: 'Imran Sheikh, 2 medicines' }),
+    Page(
+      section('Allergies', { first: true }),
+      Slab(
+        row('Sulfa', { icon: 'shield-check', sub: 'Family and brands' }, status('No clash', 'ok')),
+        row('Contrast dye', { icon: 'exclamation-triangle', sub: 'Not on the list' }, status('Not checked', 'warn')),
+      ),
+      section('Medicines'),
+      Slab(
+        row('Same medicine twice', { icon: 'capsule' }, status('No', 'ok')),
+        row('Clashes between medicines', { icon: 'exclamation-triangle' }, status('Not checked', 'warn')),
+      ), gapSlab,
+      Slab(['Check', { words: 'I looked at the two not checked', on: true }]),
+    ),
+    Foot(button('Go on to sign', { icon: 'pen', href: link('doctor/dxRx') })),
+  ] },
+  { key: 'twice', title: 'The same medicine twice', tree: (link) => [
+    head('Prescription', link('doctor/dxRx'), { sub: 'Sunita Deshmukh' }),
+    Page(
+      ['Moment', { small: true, title: 'Metformin is on it twice', words: 'Together 2,000 mg a day', obj: 'tablet' }],
+      section('Which one stays?'),
+      Slab({ choice: true },
+        row('Metformin 1,000 mg', { obj: 'tablet', sub: '1 after dinner, added now', picked: true, press: true }),
+        row('Metformin 500 mg', { obj: 'tablet', sub: '1 after breakfast, 1 after dinner', picked: false, press: true }),
+        row('Both, on purpose', { obj: 'pillbottle', sub: 'Shown to Sunita as one plan', picked: false, press: true }),
+      ),
+    ),
+    Foot({ note: 'The other one stops today' }, button('Keep 1,000 mg', { href: link('doctor/dxRx') })),
   ] },
   // ---- in the visit
   { key: 'vitals', title: 'Vitals of today', tree: (link) => [

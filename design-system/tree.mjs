@@ -49,7 +49,7 @@ export function trees(nodes, where = () => undefined) {
       ...(p.when ? [span('w', p.when)] : []), ...end,
       ...((p.opens ?? (press && !end.length && p.picked == null && !p.acts)) ? [['Icon', { name: 'chevron-right', size: 14 }]] : []),
     ];
-    return [press ? 'a' : 'div', { className: cls('e-row', press && 'press', p.danger && 'danger', p.news != null && (p.news ? 'news' : 'seen')), ...(p.href ? { href: p.href } : {}) },
+    return [press ? 'a' : 'div', { className: cls(press && 'e-tap', 'e-row', press && 'press', p.danger && 'danger', p.news != null && (p.news ? 'news' : 'seen')), ...(p.href ? { href: p.href } : {}) },
       ...front, span('m', span('t', p.title), ...(p.fact ? [span(cls('f', p.subTone), p.fact)] : []), ...(p.sub ? [span(cls('s', !p.fact && p.subTone), p.sub)] : []), ...(under || [])), ...(right.length ? [span('r', ...right)] : [])];
   }
   function moment({ hero, title, words, small }, more) {

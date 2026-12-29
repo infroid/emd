@@ -97,8 +97,8 @@ export const screens = [
     Page(
       ['Search', { hint: 'Name or scan the box' }], gap,
       Slab(
-        row('ORS sachets', { obj: 'water', sub: '₹22 each' }, ['Stepper', { value: 2, min: 0 }]),
-        row('Paracetamol', { obj: 'tablet', sub: '₹18 a strip' }, ['Stepper', { value: 1, min: 0 }]),
+        row('ORS sachets', { sub: '₹22 each' }, ['Stepper', { value: 2, min: 0 }]),
+        row('Paracetamol 500 mg', { sub: '₹18 a strip' }, ['Stepper', { value: 1, min: 0 }]),
       ), gap,
       ['Note', { tone: 'warn', words: 'Antibiotics and sleeping tablets need a prescription' }], gap,
       Slab({ pad: true }, Facts(fact('With GST', '₹62', { total: true }))),

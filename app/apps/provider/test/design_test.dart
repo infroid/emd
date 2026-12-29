@@ -22,7 +22,7 @@ void main() {
             s,
       ];
       seen.addAll(screens.map((s) => s.name!));
-      writeForDesign('${app.name}/${role.name}', screens, (first) => ProviderApp(role: role, first: first));
+      writeForDesign('${app.name}/${role.name}', screens, (first) => ProviderApp(app: app, role: role, first: first));
     }
   }
 }

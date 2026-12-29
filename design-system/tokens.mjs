@@ -1,5 +1,5 @@
 // The one list of colours, letters, spaces, corners and shadows for Claude Design.
-// The same numbers as app/packages/emd_ui/lib/src/tokens/*.dart: `node design-system/check.mjs` compares them.
+// The same numbers as app/packages/emd_ui/lib/src/tokens/*.dart: `node design-system/check.mjs` compares the colours.
 const c = (name, light, dark, usage) => ({ name, value: dark ? { light, dark } : light, usage });
 
 export const color = {

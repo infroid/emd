@@ -34,5 +34,5 @@ The four staff apps: `dart run tool/apps.dart web` builds them, `--dart-define=E
 address says which opens (`/desk`, `/ward`, `/home-visits`). In the preview the panel switches between the places of work.
 
 How to change something, and the one command that checks it all: [`CLAUDE.md`](CLAUDE.md).
-How it looks: [`packages/emd_ui/README.md`](packages/emd_ui/README.md).
+How it looks: [`packages/emd_ui/README.md`](packages/emd_ui/README.md). The same in Claude Design: [`../design-system/README.md`](../design-system/README.md).
 What a person still has to decide or check, and what is only pretend: [`OPEN.md`](OPEN.md).

@@ -3,13 +3,13 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { apps, leftOut } from './apps.mjs';
+import { alone, apps, leftOut, named, onlySample } from './apps.mjs';
 import { markup, trees } from './tree.mjs';
 import { heights } from './measure.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), [, , APP, READS, SYSTEM, OUT] = process.argv, app = apps[APP];
 const { parts } = JSON.parse(readFileSync(`${SYSTEM.replace(/\/$/, '')}-names.json`, 'utf8')), PARTS = new Set(parts);
-const PHONE = 390, LOW = 844, WIDE = 1280, WIDE_LOW = 900, GAP = 80, ROW = 120, TITLE = 223, ACROSS = 6400;
+const PHONE = 390, LOW = 844, WIDE = 1280, WIDE_LOW = 900, GAP = 80, ROW = 120, TITLE = 223;
 const slug = (s) => s.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---------------------------------------------------------------- the screens, in the order of the app
@@ -19,8 +19,8 @@ const load = (path) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')
 const listOf = (from) => (patient
   ? inFeature(from).map((id) => ({ id, key: id, phone: load(join(READS, 'patient/390', `${id}.json`)) }))
   : JSON.parse(readFileSync(join(READS, APP, from, 'order.json'), 'utf8')).map((id) => ({ id, key: `${from}/${id}`, phone: load(join(READS, APP, from, '390', `${id}.json`)), wide: load(join(READS, APP, from, '1280', `${id}.json`)) }))
-).filter((s) => s.phone && !leftOut.has(s.id));
-const pages = app.pages.map((p) => ({ ...p, screens: p.from.flatMap((from) => listOf(from).map((s) => ({ ...s, from }))) }));
+).filter((s) => s.phone && !leftOut(APP, s.id));
+const pages = app.pages.map((p) => ({ ...p, screens: p.from.flatMap((from) => listOf(from).filter((s) => !p.only || p.only.test(s.id)).map((s) => ({ ...s, from }))) }));
 const added = existsSync(join(HERE, 'new', `${APP}.mjs`)) ? (await import(`./new/${APP}.mjs`)).screens : [];
 
 // ---------------------------------------------------------------- the file of each board
@@ -34,25 +34,46 @@ const title = (s) => {
   const seen = (nodes, c) => { for (const n of nodes || []) { if (n.c === c) return n; const f = seen(n.k, c); if (f) return f; } return null; };
   const on = (n) => (seen(n, 'TabBar')?.k || []).find((t) => t.p.on)?.p.label;
   const head = seen(s.phone.nodes, 'Head') || seen(s.phone.nodes, 'BigHead'), moment = seen(s.phone.nodes, 'Moment');
-  return (s.phone.tab != null && on(s.phone.nodes)) || head?.p.title || moment?.p.title || s.id;
+  return (s.phone.tab != null && on(s.phone.nodes)) || head?.p.title || moment?.p.title || named[s.id] || s.id;
 };
+// sheets of one shape that come more than three times (24 beds, 7 prices) are drawn once; the others lead to that one
+const OFTEN = 3;
+const shape = (nodes) => (nodes || []).map((n) => (typeof n === 'string' ? 't' : `${n.c}(${shape(n.k)})`)).join();
+const oneOfEach = (over = {}) => {
+  const same = Object.groupBy(Object.keys(over), (id) => shape(over[id].nodes)), to = {};
+  for (const ids of Object.values(same)) for (const id of ids) to[id] = ids.length > OFTEN ? ids[0] : id;
+  return { to, kept: Object.keys(over).filter((id) => to[id] === id) };
+};
+const without = (kids, drop) => kids.filter((k) => !drop(k)).map((k) => (typeof k === 'string' ? k : [k[0], k[1], ...without(k.slice(2), drop)]));
+// without the words of the version with made-up data
+const say = (t) => (typeof t === 'string' ? onlySample.reduce((x, [what, instead]) => x.replace(what, instead), t) : t);
+const real = (kids) => kids.flatMap((k) => {
+  if (typeof k === 'string') return say(k) ? [say(k)] : [];
+  const [part, props, ...inside] = k, said = Object.fromEntries(Object.entries(props).map(([n, v]) => [n, say(v)]).filter(([n, v]) => v !== '' || props[n] === '')), left = real(inside);
+  const gone = ['words', 'title'].some((n) => props[n] && !said[n]) || (inside.length && !left.length && inside.every((x) => typeof x === 'string'));
+  return gone ? [] : [[part, said, ...left]];
+});
+// a screen without a menu, such as sign-in, stands in a middle column on a computer
+const onComputer = (s, tree) => (tree[0][0] !== 'Wide' ? [['Wide', {}, ['WideMain', {}, ['div', { className: 'e-column' }, ...tree]]]] : alone.test(s.id) ? without(tree, (k) => k[0] === 'Rail') : tree);
 const boards = [];
 for (const [at, p] of pages.entries()) {
   for (const s of p.screens) {
-    const name = title(s), lead = (leads, base, wide) => (tap) => {
+    const { to: sheetOf, kept } = oneOfEach(s.phone.over), name = title(s), lead = (leads, base, wide) => (tap) => {
       const to = leads[tap];
       if (to?.page) { const k = find(s.from, to.page); return board(wide ? wideFile[k] || undefined : file[k]); }
-      return to?.over && !wide ? board(`${base}--${slug(to.over)}`) : undefined;
+      return to?.over && !wide ? board(`${base}--${slug(sheetOf[to.over] ?? to.over)}`) : undefined;
     };
     const base = file[s.key], own = trees(s.phone.nodes, lead(s.phone.leads, base));
     boards.push({ page: at, group: s.key, key: s.key, file: base, title: name, w: PHONE, tree: own, night: own.night });
-    for (const [id, o] of Object.entries(s.phone.over || {})) {
+    for (const id of kept) {
+      const o = s.phone.over[id];
       const inside = trees(o.nodes, lead(o.leads || {}, base));
       boards.push({ page: at, group: s.key, file: `${base}--${slug(id)}`, title: o.title || name, w: PHONE, under: base, tree: closing(inside, board(base)), night: own.night });
     }
-    if (s.wide) boards.push({ page: at, group: s.key, file: wideFile[s.key], title: name, w: WIDE, tree: trees(s.wide.nodes, lead(s.wide.leads, base, true)) });
+    if (s.wide) boards.push({ page: at, group: s.key, file: wideFile[s.key], title: name, w: WIDE, tree: onComputer(s, trees(s.wide.nodes, lead(s.wide.leads, base, true))) });
   }
 }
+for (const b of boards) b.tree = real(b.tree);
 // screens that are drawn here first, and not in the app yet
 if (added.length) pages.push({ name: 'New, to review', screens: [] });
 for (const s of added) boards.push({ page: pages.length - 1, group: s.group || 'new', key: s.key, file: file[s.key], title: s.title, w: s.wide ? WIDE : PHONE, tree: s.tree((k) => { if (!file[k]) throw new Error(`${s.key} leads to ${k}, which is not there`); return board(file[k]); }) });
@@ -64,14 +85,16 @@ await heights(boards, SYSTEM, { [PHONE]: LOW, [WIDE]: WIDE_LOW });
 // a page holds one size: a page with more than about forty live screens is slow
 const place = {}, notes = {}, order = [], sheets = [];
 const put = (b, x, y, page) => { const f = b === boards[0] ? board('Main') : board(b.file); place[f] = { x, y, w: b.w, h: b.h, title: b.title, page: `p${page}`, ...(b.w === PHONE ? { radius: 44 } : { radius: 20, expand: 'fill' }), is_interactive: true }; order.push(f); };
-const heading = (id, words, y, page) => { notes[id] = { x: 0, y: y - TITLE, text: words, kind: 'title1', maxW: 3000, page: `p${page}` }; };
+const heading = (id, words, y, page) => { notes[id] = { x: 0, y: y - TITLE, text: words, kind: 'title1', maxW: 1840, page: `p${page}` }; };
 function rows(groups, y, page) {
+  // rows as wide as makes the page a screen's shape, so that it opens as large as it can
+  const all = groups.flat(), ACROSS = Math.max(4 * (PHONE + GAP), Math.sqrt(all.reduce((s, b) => s + (b.w + GAP) * (b.h + ROW), 0) * 2.5));
   let x = 0, high = 0;
   const line = () => { if (x) y += high + ROW; x = 0; high = 0; };
   for (const g of groups) {
     const across = g.reduce((s, b) => s + b.w + GAP, 0);
     if (x && x + across > ACROSS) line();
-    for (const b of g) { if (x + b.w > ACROSS + 1200) line(); put(b, x, y, page); x += b.w + GAP; high = Math.max(high, b.h); }
+    for (const b of g) { if (x && x + b.w > ACROSS * 1.15) line(); put(b, x, y, page); x += b.w + GAP; high = Math.max(high, b.h); }
   }
   line();
   return y;
