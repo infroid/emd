@@ -17,9 +17,9 @@ export const screens = [
     head('Asha Clinic', link('code')),
     Page(
       ['Who', { name: 'Dr. Arjun Kulkarni', sub: 'Visit of 12 June', pic: 'face-arjun', small: true }], gap,
-      Slab(row('Prescription', { obj: 'prescription', sub: '3 medicines' }), row('Tests', { obj: 'lab', sub: 'HbA1c, in 3 months' }), row('Next visit', { obj: 'calendar', sub: '26 June' })),
-      section('Whose is it?'),
-      ['Slab', { choice: true, label: 'Whose is it?' }, row('Mine', { pic: 'face-aarav', picked: true, press: true }), row('Someone I look after', { obj: 'people', picked: false, press: true })], gapSlab,
+      Slab(row('Prescription', { obj: 'prescription', sub: '3 medicines' }), row('Tests', { obj: 'lab', sub: 'HbA1c, in 3 months' }), row('Next visit', { obj: 'calendar', sub: '26 June' })), gap,
+      // never asked whose it is: another name than that of the person who is signed in stops here
+      Slab(row('Aarav Patel', { pic: 'face-aarav', sub: 'Name on the prescription' })), gapSlab,
       field('Year of birth of the patient', { hint: '1980', help: 'So that nobody else can open it' }),
     ),
     Foot({ note: 'The clinic sees that you have it' }, button('Put it into my records', { href: link('note') })),
@@ -45,20 +45,19 @@ export const screens = [
     ),
     Foot(button('Get the app', { kind: 'quiet', href: link('code') })),
   ] },
-  // ---- care for others, and booking
-  { key: 'who', title: 'Who is it for?', tree: (link) => [
-    head('Who is it for?', link('booking'), { sub: 'Dr. Amita Rao, 16 June' }),
+  // ---- booking. It is always for the person who is signed in, so nobody is asked who it is for
+  { key: 'about', title: 'What is it about?', tree: (link) => [
+    head('Your visit', link('booking'), { sub: 'Dr. Amita Rao, 16 June' }),
     Page(
-      ['Slab', { choice: true, label: 'Who is it for?' }, row('Me', { pic: 'face-aarav', picSize: 48, picked: true, press: true }), row('Ira, 6', { initials: 'IP', picSize: 48, sub: 'Daughter', picked: false, press: true }), row('Raj Patel, 68', { pic: 'face-raj', picSize: 48, sub: 'Father', picked: false, press: true })], gap,
-      button('Add someone', { kind: 'quiet', icon: 'person-plus', href: link('addPerson') }), gapSlab,
       section('What is it about?', { first: true }),
       pills('What is it about?', ['Follow-up', 'New problem', 'Report', 'Medicine'], ['Follow-up']), gap,
       field('In your words', { hint: 'May stay empty', lines: 2 }),
     ),
     Foot(button('Go on', { href: link('payment') })),
   ] },
+  // ---- care for others: only under Family, and only for who has somebody there
   { key: 'addPerson', title: 'Someone I look after', tree: (link) => [
-    head('Add someone', link('who')),
+    head('Add someone', link('family')),
     Page(
       Keys({ columns: 3 }, keyItem('My child', { obj: 'teddy', big: true, on: true, press: true }), keyItem('My parent', { obj: 'people', big: true, press: true }), keyItem('Other', { obj: 'user', big: true, press: true })), gapSlab,
       field('Name', { value: 'Ira Patel' }), gap,
@@ -70,8 +69,8 @@ export const screens = [
   { key: 'person', title: 'One place for each person', tree: (link) => [
     head('Ira Patel', link('family'), { sub: '6 years' }, key('three-dots', 'More')),
     Page(
-      Keys({ columns: 3 }, keyItem('Book a visit', { obj: 'calendar', big: true, href: link('who') }), keyItem('Records', { obj: 'records', big: true, press: true }), keyItem('Medicines', { obj: 'pillbottle', big: true, press: true })), gapSlab,
-      Slab({ tone: 'violet' }, row('Typhoid vaccine', { obj: 'injection', sub: 'Due since May', href: link('who') })),
+      Keys({ columns: 3 }, keyItem('Book a visit', { obj: 'calendar', big: true, href: link('about') }), keyItem('Records', { obj: 'records', big: true, press: true }), keyItem('Medicines', { obj: 'pillbottle', big: true, press: true })), gapSlab,
+      Slab({ tone: 'violet' }, row('Typhoid vaccine', { obj: 'injection', sub: 'Due since May', href: link('about') })),
       section('Growing'),
       ['Rings', { columns: 2 }, ['Ring', { label: 'Weight', number: '19.6', unit: 'kg', tone: 'ok', value: 19.6, lo: 16, hi: 25, min: 10, max: 32, under: 'Usual' }], ['Ring', { label: 'Height', number: '114', unit: 'cm', tone: 'ok', value: 114, lo: 106, hi: 123, min: 95, max: 135, under: 'Usual' }]],
       section('So far'),

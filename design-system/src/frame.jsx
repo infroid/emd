@@ -47,7 +47,7 @@ export function Tab({ label, icon, on, news, dome, href }) {
   const open = yes(on);
   return (
     <Tap className={cx('e-tab', !yes(dome) && 'e-relief', yes(dome) && 'dome', open && 'on')} href={href} aria-current={open ? 'page' : undefined}>
-      {yes(dome) ? <span className="e-dome-tab e-relief">{label}</span> : <Fragment><Ic name={icon} on={open} /><span>{label}</span>{yes(news) && <span className="e-news" />}</Fragment>}
+      {yes(dome) ? <span className="e-dome-well e-relief"><span className="e-dome-tab e-relief">{label}</span></span> : <Fragment><Ic name={icon} on={open} /><span>{label}</span>{yes(news) && <span className="e-news" />}</Fragment>}
     </Tap>
   );
 }

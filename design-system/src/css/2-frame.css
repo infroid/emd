@@ -35,7 +35,9 @@
 .e-tab .e-ic { font-size: 20px; } .e-tab .e-news { width: 15px; height: 15px; top: 5px; left: calc(50% + 4px); }
 .e-tab.on { --dent: 1; background: var(--well); color: var(--action-text); font-weight: 700; }
 .e-dome-tab { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; font-size: 14px; font-weight: 800; letter-spacing: .56px; color: var(--on); background: radial-gradient(farthest-corner at 36% 4%, var(--red-hi), var(--red) 34%, var(--red-lo)); --up: 1; --h: 3px; --deep: 3px; }
-.e-tab.dome { background: none; } .e-tab.dome.on .e-dome-tab { --up: 0; --dent: 1; --si: rgba(92, 6, 24, .6); --li: rgba(255, 255, 255, .25); outline: 2px solid var(--red-text); outline-offset: 2px; }
+/* the open SOS lies in a round dish, like the button itself */
+.e-tab.dome { --dent: 0; background: none; } .e-dome-well { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; } .e-tab.dome.on .e-dome-well { --dent: 1; background: var(--well); }
+.e-tab.dome.on .e-dome-tab { --up: 0; --dent: 1; --si: rgba(92, 6, 24, .6); --li: rgba(255, 255, 255, .25); }
 .e-rail { flex: none; width: 116px; padding: 14px 12px 24px 16px; text-align: center; font-size: 14px; font-weight: 700; }
 .e-rail > .e-obj { width: 46px; height: 46px; } .e-rail > p { margin: 2px 0 18px; }
 .e-rail > nav { padding: 6px; border-radius: 30px; --h: 8px; } .e-rail .e-tab { height: 66px; gap: 5px; border-radius: 24px; } .e-rail .e-tab .e-ic { font-size: 21px; }
