@@ -47,7 +47,7 @@
 .e-wide-head > .mid { flex: 1; min-width: 0; } .e-wide-head h1 { font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: -.4px; } .e-wide-head .mid p { font-size: 14px; color: var(--muted); }
 .e-number { flex: none; padding-right: 8px; text-align: center; font-size: 14px; color: var(--muted); } .e-number b { display: block; font-size: 17px; line-height: 1.35; letter-spacing: -.25px; color: var(--fg); }
 .e-panes { flex: 1; display: flex; padding: 0 10px; }
-.e-pane { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: stretch; padding: 16px 18px 32px; }
+.e-pane { flex: 1 1 0; min-width: 0; display: flex; } .e-pane > .in { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; padding: 16px 18px 32px; }
 
 /* what lies over a page */
 .e-over { position: absolute; inset: 0; z-index: 80; display: flex; flex-direction: column; justify-content: flex-end; background: var(--scrim); }

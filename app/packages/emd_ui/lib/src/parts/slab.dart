@@ -46,6 +46,9 @@ class EmdSlab extends StatelessWidget {
   final SlabTone tone;
   final bool _pad;
 
+  /// Has space of its own, for anything but rows.
+  bool get isPad => _pad;
+
   static const _shape = ReliefShape.round(32);
 
   @override

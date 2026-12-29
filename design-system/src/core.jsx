@@ -67,3 +67,20 @@ export function Fit({ children, className = '' }) {
   });
   return <span ref={ref} className={cx(className, 'fit')}>{children}</span>;
 }
+
+/** Words that never break inside a word: when the longest is wider than its place, the letters get smaller. */
+export function Whole({ className, children }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = '';
+      const room = el.parentElement ? el.parentElement.clientWidth : 0, k = room / Math.max(1, el.scrollWidth);
+      if (room > 0 && k < 1) el.style.fontSize = `${Math.floor(parseFloat(getComputedStyle(el).fontSize) * k * 10) / 10}px`;
+    };
+    fit();
+    document.fonts && document.fonts.ready.then(fit);
+  });
+  return <span ref={ref} className={className}>{children}</span>;
+}

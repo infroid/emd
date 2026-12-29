@@ -17,6 +17,8 @@
 /* equal places next to each other; a last row that is not full stands in the middle */
 .e-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 8px; }
 .e-grid > *, .e-grid > .sc-host-x > * { flex: 0 0 calc((100% - 8px * (var(--cols) - 1)) / var(--cols)); min-width: 0; width: auto; }
+:where(.e-section, .e-grid, .e-signs, .e-field, .e-more, .e-timeline, .e-note, .e-state-line, .e-facts, .e-numbers, .e-beads, .e-bars, .e-trend, .e-track, .e-day-bar, .e-way, .e-places, .e-days, .e-points, .e-rings, .e-row, .e-btns, .e-pick, .e-search) { width: 100%; }
+:is(.e-key-item, .e-sign, .e-ring, .e-row .s, .e-row .f) { white-space: pre-line; }
 .e-key-item { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: 14px; line-height: 1.25; }
 .e-key-item .disc { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; color: var(--muted); --up: 1; --h: 6px; background: var(--bg); }
 .e-key-item .disc .e-ic { font-size: 22px; } .e-key-item .disc .e-obj { width: 42px; height: 42px; } .e-key-item .disc .e-obj.face { width: 52px; height: 52px; border-radius: 50%; } .e-key-item .e-news { top: 12px; right: 12px; }
@@ -24,7 +26,6 @@
 .e-key-item.big { font-size: 16px; font-weight: 600; letter-spacing: -.16px; } .e-key-item.big .disc { width: 88px; height: 88px; --h: 8px; } .e-key-item.big .disc .e-ic { font-size: 30px; } .e-key-item.big .disc .e-obj { width: 60px; height: 60px; } .e-key-item.big .disc .e-obj.face { width: 76px; height: 76px; } .e-key-item.big .e-news { top: 6px; right: 6px; }
 .e-key-item.on { color: var(--action-text); font-weight: 700; } .e-key-item.on .disc { --up: 0; --dent: 1; background: var(--well); color: var(--action-text); }
 .e-chosen { position: absolute; top: -2px; right: -2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--bg); background: var(--action); color: var(--on); } .e-key-item .disc .e-chosen .e-ic { font-size: 13px; }
-:is(.e-key-item, .e-ring, .e-sign, .e-row, .e-end, .e-disc) .warn { color: var(--amber-text); } :is(.e-key-item, .e-ring, .e-sign, .e-row, .e-end, .e-disc) .bad { color: var(--red-text); }
 
 /* ---------- slab: one raised group, what lies in it is flat ---------- */
 .e-slab { display: flex; flex-direction: column; align-items: stretch; width: 100%; padding: 8px 20px; border-radius: 32px; text-align: left; --up: 1; --h: 10px; --deep: 5px; background: var(--bg); }

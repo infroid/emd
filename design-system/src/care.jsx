@@ -10,11 +10,23 @@ export function Qr({ data, size = 190, onSlab, label }) {
   return <div className={cx('e-plaque e-relief', yes(onSlab) && 'slab')} role="img" aria-label={label || 'QR code'}><svg width={s} height={s} viewBox={`0 0 ${n} ${n}`} shapeRendering="crispEdges"><path d={d} fill="var(--ink)" /></svg></div>;
 }
 
+/** A page as it leaves the printer: dark on white, also at night. lines: what stands under the name. Put the text inside. */
+export function Paper({ name, lines, to, date, warn, code, signed, children }) {
+  return (
+    <article className="e-paper e-relief">
+      <header><b>{name}</b>{lines && <span>{lines}</span>}</header>
+      <div className="to"><span>{to}</span><span>{date}</span></div>
+      {warn && <p className="warn">{warn}</p>}
+      {children}
+      {(code || signed) && <footer>{code && <Qr data={code} size={64} onSlab label="Code to check this page" />}<span>{signed}</span></footer>}
+    </article>
+  );
+}
 /** A board of places read at one look: a ward with its beds. wide: with names, for a computer. Put Place inside. */
 export function Places({ wide, children }) { return <div className={cx('e-places', yes(wide) && 'wide')}>{children}</div>; }
 const SIGN = { cleaning: 'droplet', held: 'lock', leaving: 'box-arrow-right', bad: 'exclamation-triangle' };
 /** One place. state: taken, free, cleaning, held, leaving, bad. */
-export function Place({ name, sub, state = 'taken', on, href, say }) { const icon = SIGN[state]; return <Tap className={cx('e-place', state, yes(on) && 'on')} href={href} say={say}><span>{name}</span>{icon && <Ic name={icon} />}{sub && <small>{sub}</small>}</Tap>; }
+export function Place({ name, sub, state = 'taken', on, href, say }) { const icon = SIGN[state]; return <Tap className={cx('e-place', state, yes(on) && 'on')} href={href} say={say}><span>{name}{icon && <Ic name={icon} />}</span>{sub && <small>{sub}</small>}</Tap>; }
 
 /** One message. Theirs is raised on the left, mine is pressed in on the right. */
 export function Bubble({ words, mine, icon, note, children }) { return <div className={cx('e-bubble e-relief', yes(mine) && 'mine')}>{icon && <Fragment><Ic name={icon} /> </Fragment>}{words}{children}{note && <small>{note}</small>}</div>; }

@@ -19,9 +19,9 @@ class OwClinicScreen extends StatelessWidget {
         EmdKeys.big([
           _key(context, w.ownerHours, Obj.clock, 'suHours'),
           _key(context, w.ownerFees, Obj.cash, 'suFee'),
-          _key(context, w.ownerPrices, Obj.receipt, 'owPrices'),
-          _key(context, w.ownerSite, Obj.mobile, 'owSite'),
-          _key(context, w.ownerPoster, Obj.scan, 'suPoster'),
+          _key(context, w.ownerPrices, Obj.pricetag, 'owPrices'),
+          _key(context, w.ownerSite, Obj.website, 'owSite'),
+          _key(context, w.ownerPoster, Obj.poster, 'suPoster'),
           _key(context, w.ownerPeople, Obj.people, 'owStaff'),
         ]),
         const Gap.group(),

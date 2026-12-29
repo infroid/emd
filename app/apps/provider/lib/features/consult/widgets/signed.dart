@@ -33,7 +33,7 @@ class SignedPage extends ConsumerWidget {
       children: [
         EmdMoment(
           w.consultSigned,
-          obj: Obj.report,
+          obj: Obj.prescription,
           hero: code == null ? null : EmdQr(code.url, label: w.consultCode(who)),
           words: code == null ? w.consultCanOpen(who) : w.consultScan(who),
         ),

@@ -112,7 +112,7 @@ class _DispenseActsState extends ConsumerState<DispenseActs> with Busy {
           EmdSlab(
             children: [
               EmdRow(w.pharmacyExplained, obj: Obj.chat),
-              EmdRow(w.pharmacyLabels, obj: Obj.receipt),
+              EmdRow(w.pharmacyLabels, obj: Obj.printer),
             ],
           ),
         ],

@@ -58,14 +58,14 @@ class ItemsKeeper extends SampleDesk<List<StoreItem>> {
 
   @override
   List<StoreItem> filled() => const [
-    StoreItem('gauze', 'Gauze roll', 'rolls', 45, 15, _k, 28, shelf: 'C2', obj: Obj.patch),
+    StoreItem('gauze', 'Gauze roll', 'rolls', 45, 15, _k, 28, shelf: 'C2', obj: Obj.bandage),
     StoreItem('iv', 'IV set, adult', 'pieces', 96, 32, _s, 62, shelf: 'B1', coming: 400, obj: Obj.iv),
     StoreItem('cannula', 'Cannula 20G', 'pieces', 64, 16, _k, 38, shelf: 'B2', obj: Obj.injection),
     StoreItem('saline', 'Saline 500 ml', 'bags', 140, 28, _s, 24, shelf: 'A4', obj: Obj.iv),
-    StoreItem('gloves', 'Gloves, nitrile M', 'boxes', 38, 6, _k, 310, shelf: 'C1'),
+    StoreItem('gloves', 'Gloves, nitrile M', 'boxes', 38, 6, _k, 310, shelf: 'C1', obj: Obj.gloves),
     StoreItem('syringe', 'Syringe 5 ml', 'pieces', 1900, 190, _s, 4, shelf: 'B3', obj: Obj.injection),
     StoreItem('ecg', 'ECG paper', 'rolls', 22, 1, _s, 90, shelf: 'D1', obj: Obj.heartmonitor),
-    StoreItem('suture', 'Suture 3-0', 'pieces', 24, 1, _k, 140, shelf: 'D2', ends: '3 Aug', obj: Obj.box),
+    StoreItem('suture', 'Suture 3-0', 'pieces', 24, 1, _k, 140, shelf: 'D2', ends: '3 Aug', obj: Obj.suture),
   ];
   @override
   List<StoreItem> empty() => const [];

@@ -20,7 +20,7 @@ export function Head({ title, sub, back, close, backSay = 'Back', pic, initials,
   return (
     <header className="e-head">
       <div className="side">{leading}{left && <Key icon={yes(close) ? 'x-lg' : 'chevron-left'} say={backSay} href={typeof back === 'string' && back !== '' && back !== 'true' ? back : undefined} />}</div>
-      <div className="mid"><h1>{(pic || initials) && <Avatar pic={pic} initials={initials} />}<span>{title}</span></h1>{sub && <small>{sub}</small>}</div>
+      <div className="mid"><h1>{(pic || initials) && <Avatar pic={pic} initials={initials} size={34} />}<span>{title}</span></h1>{sub && <small>{sub}</small>}</div>
       <div className="side">{children}</div>
     </header>
   );
@@ -65,7 +65,7 @@ export function WideHead({ title, sub, back, children }) {
 export function Count({ value, word }) { return <div className="e-number"><b>{value}</b>{word}</div>; }
 /** Columns next to each other on a computer. Put Pane inside. */
 export function Panes({ children }) { return <div className="e-panes">{children}</div>; }
-export function Pane({ flex = 1, width, children }) { return <section className="e-pane" style={width ? { flex: `0 0 ${parseFloat(width)}px` } : { flex: `${flex} 1 0` }}>{children}</section>; }
+export function Pane({ flex = 1, width, children }) { return <section className="e-pane" style={width ? { flex: `0 0 ${parseFloat(width)}px` } : { flex: `${flex} 1 0` }}><div className="in">{children}</div></section>; }
 
 /** What lifts out of the bottom edge and asks one thing. Its buttons go into SheetFoot. */
 export function Sheet({ title, sub, middle, children }) {

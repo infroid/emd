@@ -17,7 +17,7 @@ class SuHomeScreen extends ConsumerWidget {
     SetupStep.clinic: Obj.hospital,
     SetupStep.hours: Obj.clock,
     SetupStep.fee: Obj.cash,
-    SetupStep.poster: Obj.scan,
+    SetupStep.poster: Obj.poster,
     SetupStep.helper: Obj.people,
     SetupStep.patients: Obj.records,
   };

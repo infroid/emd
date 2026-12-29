@@ -1,4 +1,4 @@
-import { h, Fragment, cx, px, yes, num, nums, list, Tap, Ic, Obj, Pic, Fit } from './core.jsx';
+import { h, Fragment, cx, px, yes, num, nums, list, Tap, Ic, Obj, Pic, Fit, Whole, useRef, useLayoutEffect } from './core.jsx';
 
 const pt = (r, a) => { const t = (a * Math.PI) / 180; return `${(130 + r * Math.sin(t)).toFixed(2)} ${(130 - r * Math.cos(t)).toFixed(2)}`; };
 const arc = (r, a, b) => `M${pt(r, a)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${pt(r, Math.min(b, a + 359.9))}`;
@@ -24,14 +24,28 @@ const read = ({ share, value, min, max, lo, hi }) => ({ share: num(share), value
 export function Dial({ parts, plain, size, tone, label, href, press, said, children, ...f }) {
   const s = num(size, yes(plain) ? 184 : 260), low = s < 150, pressed = href || yes(press), Box = pressed ? Tap : 'div';
   return (
-    <div className={cx('e-dial e-relief', yes(plain) && 'plain', low && 'low')} style={{ '--size': `${s}px`, '--rim': low ? '28px' : '64px' }}>
+    <div className={cx('e-dial e-relief', yes(plain) && 'plain', low && 'low')} style={{ '--size': `${s}px`, '--dial': `${s}px`, '--rim': yes(plain) ? '0px' : low ? '28px' : '64px' }}>
       {!yes(plain) && <Groove parts={parts} tone={tone} {...read(f)} />}
       <Box className={cx('e-disc e-relief', pressed && 'press')} {...(pressed ? { href, say: label } : { role: 'img', 'aria-label': label })}><Fit>{children}</Fit></Box>
     </div>
   );
 }
-/** The one number on a disc. */
-export function DiscNumber({ words, children }) { return <span className="n">{words || children}</span>; }
+/** The one number on a disc. It never breaks into two lines: a long one, such as 124/79, gets smaller. */
+export function DiscNumber({ words, children }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = '';
+      const disc = el.closest('.e-disc'), room = disc ? disc.clientWidth - (disc.closest('.plain') ? 40 : disc.closest('.low') ? 12 : 24) : 0, k = room / Math.max(1, el.scrollWidth);
+      if (room > 0 && k < 1) el.style.fontSize = `${Math.floor(48 * k * 10) / 10}px`;
+    };
+    fit();
+    document.fonts && document.fonts.ready.then(fit);
+  });
+  return <span ref={ref} className="n">{words || children}</span>;
+}
 export function DiscTitle({ words, children }) { return <span className="t">{words || children}</span>; }
 export function DiscSmall({ words, tone, children }) { return <span className={cx('s', tone)}>{words || children}</span>; }
 /** What a press on the disc does: "Mark taken". */
@@ -52,7 +66,7 @@ export function Rings({ columns = 3, children }) { return <div className="e-grid
 /** One small dial with its name. subTone or the tone of the ring colours the last line. */
 export function Ring({ label, under, sub, subTone, href, press, say, tone, size, ...dial }) {
   const pressed = href || yes(press), Box = pressed ? Tap : 'div', t = subTone || { late: 'bad', watch: 'warn' }[tone];
-  return <Box className="e-ring" {...(pressed ? { href, say } : { 'aria-label': say })}><MiniDial {...dial} tone={tone} size={size} raised={!!pressed} /><span className="t">{label}</span>{under && <span className="s">{under}</span>}{sub && <span className={cx('s', t)}>{sub}</span>}</Box>;
+  return <Box className="e-ring" {...(pressed ? { href, say } : { 'aria-label': say })}><MiniDial {...dial} tone={tone} size={size} raised={!!pressed} /><Whole className="t">{label}</Whole>{under && <span className="s">{under}</span>}{sub && <span className={cx('s', t)}>{sub}</span>}</Box>;
 }
 
 /** The one number of a screen, with its unit and a short line above it. */

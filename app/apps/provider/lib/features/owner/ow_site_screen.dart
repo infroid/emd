@@ -32,7 +32,7 @@ class _OwSiteScreenState extends ConsumerState<OwSiteScreen> {
             children: [
               EmdRow(
                 w.ownerLive,
-                obj: Obj.mobile,
+                obj: Obj.website,
                 sub: 'clinic.example.com/nair',
                 end: EmdSwitch(label: w.ownerLive, on: _live, onChanged: (on) => setState(() => _live = on)),
               ),

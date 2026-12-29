@@ -1,4 +1,4 @@
-import { h, cx, px, yes, Tap, Ic, Obj, Pic, useChosen } from './core.jsx';
+import { h, cx, px, yes, Tap, Ic, Obj, Pic, useChosen , Whole } from './core.jsx';
 
 /** A button with words: a verb and what it acts on. kind: primary (one a screen), danger, secondary, quiet. */
 export function Button({ words, kind = 'primary', icon, iconAfter, small, red, wide, off, href, say, onClick, children }) {
@@ -31,7 +31,7 @@ export function KeyItem({ label, sub, tone, icon, obj, big, on, news, href, say 
   return (
     <Tap className={cx('e-key-item', yes(big) && 'big', chosen && 'on')} href={href} say={say} aria-pressed={on != null ? chosen : undefined} onClick={on != null && !href ? turn : undefined}>
       <span className="disc e-relief e-sinks"><Pic obj={obj} icon={icon} />{yes(news) && <span className="e-news" />}{chosen && <span className="e-chosen"><Ic name="check2" /></span>}</span>
-      <span className={tone === 'bad' ? 'bad' : undefined}>{label}{sub && <small className={tone}>{sub}</small>}</span>
+      <Whole className={tone === 'bad' ? 'bad' : undefined}>{label}{sub && <small className={tone}>{sub}</small>}</Whole>
     </Tap>
   );
 }

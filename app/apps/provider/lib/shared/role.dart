@@ -25,17 +25,17 @@ enum StaffRole {
 
   /// A doctor on the way to patients at home.
   homeDoctor(Obj.scooter),
-  desk(Obj.bell),
+  desk(Obj.deskbell),
 
   /// The reception of a hospital: the queue, and also stays, bills and claims.
-  hospitalDesk(Obj.bell),
+  hospitalDesk(Obj.deskbell),
   owner(Obj.shop),
 
   /// Owns a hospital: the clinic owner's pages, and every department of the house in numbers.
   hospitalOwner(Obj.hospital),
-  waitingRoom(Obj.people),
+  waitingRoom(Obj.tv),
   nurse(Obj.bed),
-  clinicNurse(Obj.injection),
+  clinicNurse(Obj.nurse),
 
   /// A nurse on their own: takes requests, sets the fee.
   ownNurse(Obj.scooter),
@@ -51,7 +51,7 @@ enum StaffRole {
   billing(Obj.receipt),
   store(Obj.box),
   hospital(Obj.hospital),
-  headOffice(Obj.home),
+  headOffice(Obj.pin),
 
   /// EMD's own people.
   console(Obj.headset),

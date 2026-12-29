@@ -52,4 +52,5 @@
 @media (prefers-reduced-motion: reduce) { [class^="e-"], [class^="e-"] *, [class^="e-"]::before, [class^="e-"]::after { animation: none !important; transition-duration: .01ms !important; } }
 
 /* the page of a design system or a canvas has its own spaces round headings and lists */
-:where([class^="e-"]) :where(h1, h2, p, dl, dd, figure), :where(dl.e-list) { margin: 0; }
+:where([class^="e-"]) :where(h1, h2, h3, p, dl, dd, figure), :where(dl.e-list) { margin: 0; }
+.page.center, .title.center, .head.center, .text.center, .small.center { text-wrap: balance; }

@@ -6,8 +6,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as tokens from './tokens.mjs';
 import { previews, notes, groupOf } from './previews.mjs';
+import { markup } from './tree.mjs';
 
-const HERE = dirname(fileURLToPath(import.meta.url)), UI = join(HERE, '../app/packages/emd_ui'), OUT = process.argv[2] || join(HERE, 'build'), NS = 'EMD', TITLE = 'EaseMyDisease soft look';
+const HERE = dirname(fileURLToPath(import.meta.url)), UI = join(HERE, '../app/packages/emd_ui'), OUT = process.argv[2] || join(HERE, 'build'), NS = 'EMD', PARTS = new Set(Object.keys(groupOf)), TITLE = 'EaseMyDisease soft look';
 const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); writeFileSync(join(OUT, p), s); };
 const src = (p) => join(HERE, 'src', p);
 rmSync(OUT, { recursive: true, force: true });
@@ -35,13 +36,17 @@ const drawn = readdirSync(join(UI, 'assets/obj')).filter((f) => f.endsWith('.web
 const faces = drawn.filter((n) => n.startsWith('face-')), objects = drawn.filter((n) => !n.startsWith('face-'));
 for (const n of drawn) { const to = join(OUT, 'assets', n.startsWith('face-') ? 'Faces' : 'Objects'); mkdirSync(to, { recursive: true }); cpSync(join(UI, `assets/obj/${n}.webp`), join(to, `${n}.webp`)); }
 mkdirSync(join(OUT, 'assets/Logos'), { recursive: true }); cpSync(join(UI, 'assets/logos/logo-128.png'), join(OUT, 'assets/Logos/logo-128.png'));
+for (const [app, file] of [['patient', 'patient/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher'], ...['owner', 'reception', 'doctor', 'nurse'].map((a) => [a, `provider/android/app/src/main/res/mipmap-xxxhdpi/ic_${a}`])]) { mkdirSync(join(OUT, 'assets/App icons'), { recursive: true }); cpSync(join(HERE, `../app/apps/${file}.png`), join(OUT, `assets/App icons/${app}.png`)); }
 cpSync(join(UI, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 const css = readdirSync(src('css')).sort().map((f) => readFileSync(src(`css/${f}`), 'utf8')).join('\n');
-write('components/bundle.css', `${css}\n/* our own objects */\n${[...objects.map((o) => [o, 'Objects']), ...faces.map((o) => [o, 'Faces'])].map(([o, dir]) => `.o-${o}{background-image:url("../assets/${dir}/${o}.webp")}`).join('\n')}\n`);
+execFileSync('uv', ['run', '--quiet', join(HERE, 'pictures.py'), join(OUT, 'components')], { stdio: ['ignore', 'ignore', 'inherit'] });
+const lies = JSON.parse(readFileSync(join(OUT, 'components/pictures.json'), 'utf8')); rmSync(join(OUT, 'components/pictures.json'));
+const sheet = (kind, sel) => { const { '': size, ...at } = lies[kind]; return `${sel}{background-image:url("${kind}.webp");background-size:${size}}\n${Object.entries(at).map(([n, xy]) => `.o-${n}{background-position:${xy}}`).join('\n')}`; };
+write('components/bundle.css', `${css}\n/* our own objects: all in one picture, see pictures.py */\n${sheet('objects', '.e-obj')}\n${sheet('faces', '.e-obj.face')}\n`);
 
 // a name that has no drawing would show a question mark
 const walk = (t, f) => { if (Array.isArray(t)) { f(t[1] || {}); t.slice(2).forEach((k) => walk(k, f)); } };
-for (const [n, p] of Object.entries(previews)) walk(p.tree, (a) => { for (const k of ['icon', 'actionIcon', 'iconAfter']) if (a[k] && !icons[a[k]]) throw new Error(`${n}: no line icon ${a[k]}`); for (const k of ['obj', 'pic', 'ride', 'fromPic', 'toPic']) if (a[k] && !drawn.includes(a[k])) throw new Error(`${n}: no object ${a[k]}`); });
+for (const [n, p] of Object.entries(previews)) walk(p.tree, (a) => { for (const k of ['icon', 'actionIcon', 'iconAfter']) if (a[k] && !icons[a[k]]) throw new Error(`${n}: no line icon ${a[k]}`); for (const k of ['obj', 'pic', 'ride', 'startPic', 'endPic']) if (a[k] && !drawn.includes(a[k])) throw new Error(`${n}: no object ${a[k]}`); });
 
 // 5. types, a page and a live card for each part
 write('components/index.d.ts', types());
@@ -74,17 +79,9 @@ function typeOf(n) {
 }
 function types() { const a = api(); return `import * as React from 'react';\n${order.map((n) => `/** ${a[n]?.doc || ''} */\nexport interface ${n}Props {\n${(a[n]?.props || []).map((p) => `  ${p.name}?: ${typeOf(p.name)};`).join('\n')}\n}\nexport declare const ${n}: React.FC<${n}Props>;`).join('\n')}\n`; }
 function index() { const a = api(), by = {}; for (const n of order) (by[groupOf[n]] ??= []).push(n); return Object.entries(by).map(([g, list]) => `### ${g}\n\n${list.map((n) => `- \`EMD.${n}\`: ${a[n]?.doc || ''}`).join('\n')}`).join('\n\n'); }
-// a tree of previews.mjs as markup for a canvas, and as JSX
-function kebab(k) { return k.replace(/[A-Z]/g, (x) => `-${x.toLowerCase()}`); }
-function esc(v) { return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
+// a tree of previews.mjs as markup for a canvas, and as JSX, both without the place that the card gives it
 function inner(t) { return t[0] === 'div' ? t.slice(2).flatMap(inner) : [t]; }
-export function markup(t, pad = '') {
-  if (typeof t === 'string') return pad + t;
-  const [n, p, ...kids] = t, part = groupOf[n], tag = part ? 'x-import' : n;
-  const attrs = Object.entries(p || {}).filter(([k]) => k !== 'style' && k !== 'className').map(([k, v]) => (typeof v === 'boolean' ? ` ${kebab(k)}="{{ ${v} }}"` : ` ${kebab(k)}="${esc(v)}"`)).join('');
-  const open = `${pad}<${tag}${part ? ` component-from-global-scope="${NS}.${n}"` : ''}${attrs}>`;
-  return kids.length ? `${open}\n${kids.map((k) => markup(k, `${pad}  `)).join('\n')}\n${pad}</${tag}>` : `${open}</${tag}>`;
-}
+function bare(t) { if (typeof t === 'string') return t; const { style, className, ...p } = t[1] || {}; return [t[0], p, ...t.slice(2).map(bare)]; }
 function jsx(t, pad = '') {
   if (typeof t === 'string') return pad + t;
   const [n, p, ...kids] = t, name = groupOf[n] ? `${NS}.${n}` : n;
@@ -94,7 +91,7 @@ function jsx(t, pad = '') {
 function guide(n) {
   const a = api()[n], parts = inner(previews[n].tree);
   const rows = (a?.props || []).filter((p) => p.name !== 'children').map((p) => `| \`${p.name}\` | ${typeOf(p.name).replace(/\|/g, 'or')} | ${p.or || ''} |`);
-  return [a?.doc || n, notes[n], '## On a canvas', '```html\n' + parts.map((t) => markup(t)).join('\n') + '\n```', '## In React', '```jsx\n' + parts.map((t) => jsx(t)).join('\n') + '\n```', rows.length ? `## Props\n\n| Name | Takes | If left out |\n|---|---|---|\n${rows.join('\n')}` : ''].filter(Boolean).join('\n\n') + '\n';
+  return [a?.doc || n, notes[n], '## On a canvas', '```html\n' + parts.map((t) => markup(bare(t), PARTS)).join('\n') + '\n```', '## In React', '```jsx\n' + parts.map((t) => jsx(t)).join('\n') + '\n```', rows.length ? `## Props\n\n| Name | Takes | If left out |\n|---|---|---|\n${rows.join('\n')}` : ''].filter(Boolean).join('\n\n') + '\n';
 }
 function card(n) {
   const { height, width, tree } = previews[n];

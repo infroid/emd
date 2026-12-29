@@ -65,7 +65,7 @@ class OwnerAsk {
     AskKind.access => Obj.key,
     AskKind.stock => Obj.box,
     AskKind.copy => Obj.records,
-    AskKind.price => Obj.receipt,
+    AskKind.price => Obj.pricetag,
   };
 }
 

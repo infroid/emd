@@ -1,4 +1,4 @@
-import { h, Fragment, cx, yes, num, list, Tap, Ic, Obj, Pic } from './core.jsx';
+import { h, Fragment, cx, yes, num, list, Tap, Ic, Obj, Pic, Whole } from './core.jsx';
 import { Avatar, Note } from './lists.jsx';
 import { Button, Buttons } from './actions.jsx';
 
@@ -17,10 +17,10 @@ export function NoPermission({ title, why, icon = 'shield-lock', settings, manua
 /** Where a longer task stands: the first step is 1. */
 export function Steps({ at, of, label }) { return <div className="e-steps" role="img" aria-label={label || `Step ${at} of ${of}`}>{Array.from({ length: num(of, 0) }, (_, i) => <i key={i} className={cx('e-relief', i < num(at, 0) && 'on')} />)}</div>; }
 
-const End = ({ word, pic, icon, initials, sub, tone }) => <div className="e-end"><Avatar pic={pic} icon={icon} initials={initials} size={92} /><span>{word}</span>{sub && <small className={tone}>{sub}</small>}</div>;
+const End = ({ word, pic, icon, initials, sub, tone }) => <div className="e-end"><Avatar pic={pic} icon={icon} initials={initials} size={92} /><Whole>{word}</Whole>{sub && <small className={tone}>{sub}</small>}</div>;
 /** Something on its way from one side to the other. ride: the object on the line. at: 0 not gone yet, 1 there. */
-export function Way({ from, fromPic, fromIcon, fromInitials, fromSub, fromTone, to, toPic, toIcon, toInitials, toSub, toTone, ride, at = .5, tone, label }) {
-  return <div className={cx('e-way', tone)} role="img" aria-label={label} style={{ '--at': num(at) }}><End word={from} pic={fromPic} icon={fromIcon} initials={fromInitials} sub={fromSub} tone={fromTone} /><div className="e-road e-relief"><i />{ride && <Obj name={ride} />}</div><End word={to} pic={toPic} icon={toIcon} initials={toInitials} sub={toSub} tone={toTone} /></div>;
+export function Way({ start, startPic, startIcon, startInitials, startSub, startTone, end, endPic, endIcon, endInitials, endSub, endTone, ride, at = .5, tone, label }) {
+  return <div className={cx('e-way', tone)} role="img" aria-label={label} style={{ '--at': num(at) }}><End word={start} pic={startPic} icon={startIcon} initials={startInitials} sub={startSub} tone={startTone} /><div className="e-road e-relief"><i />{ride && <Obj name={ride} />}</div><End word={end} pic={endPic} icon={endIcon} initials={endInitials} sub={endSub} tone={endTone} /></div>;
 }
 /** Two to four signs side by side, for what holds, not for what you press. Put Sign inside. */
 export function Signs({ children }) { return <div className="e-signs">{children}</div>; }

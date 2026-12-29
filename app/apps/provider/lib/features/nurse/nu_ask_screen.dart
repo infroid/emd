@@ -16,10 +16,10 @@ class _Supplies extends SampleDesk<List<_Thing>> {
   @override
   List<_Thing> filled() => const [
     (name: 'IV line', obj: Obj.iv, here: 4, usual: 20, asked: false),
-    (name: 'Gloves, box', obj: Obj.box, here: 2, usual: 6, asked: false),
+    (name: 'Gloves, box', obj: Obj.gloves, here: 2, usual: 6, asked: false),
     (name: 'Nebuliser mask', obj: Obj.nebulizer, here: 1, usual: 8, asked: true),
     (name: 'Syringe 5 ml', obj: Obj.injection, here: 40, usual: 50, asked: false),
-    (name: 'Dressing', obj: Obj.patch, here: 22, usual: 25, asked: false),
+    (name: 'Dressing', obj: Obj.bandage, here: 22, usual: 25, asked: false),
   ];
   @override
   List<_Thing> empty() => const [];

@@ -18,7 +18,7 @@ RES = APP / "apps/provider/android/app/src/main/res"
 WEB = APP / "apps/provider/web_apps"
 GROUND = (0xF1, 0xF1, 0xF3, 255)
 # the same objects as `StaffApp` in apps/provider/lib/shared/staff_app.dart
-ICONS = {"owner": "hospital", "reception": "bell", "doctor": "doctor", "nurse": "injection"}
+ICONS = {"owner": "hospital", "reception": "deskbell", "doctor": "doctor", "nurse": "nurse"}
 DENSITIES = {"mdpi": 1.0, "hdpi": 1.5, "xhdpi": 2.0, "xxhdpi": 3.0, "xxxhdpi": 4.0}
 ADAPTIVE = """<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">

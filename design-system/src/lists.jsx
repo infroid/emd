@@ -6,13 +6,13 @@ export function Slab({ pad, tone, choice, label, href, children }) {
   return href ? <Tap className={cls} href={href} say={label}>{body}</Tap> : <div className={cls} role={yes(choice) ? 'radiogroup' : label ? 'group' : undefined} aria-label={label}>{body}</div>;
 }
 
-/** One line of a list, in a Slab. In front: icon, obj, or a picture (pic, initials) or a day (day, month). At the end: value and unit, when, or children (a Switch, a Status). */
-export function Row({ title, fact, sub, subTone, icon, obj, pic, initials, day, month, value, unit, valueSub, valueTone, when, press, href, acts, opens, danger, picked, many, news, say, lang, lead, under, children }) {
+/** One line of a list, in a Slab. In front: icon, obj, a face or a place (pic, initials, avatar) or a day (day, month). At the end: value and unit, when, or children (a Switch, a Status). */
+export function Row({ title, fact, sub, subTone, icon, obj, pic, picSize, initials, avatar, day, month, value, unit, valueSub, valueTone, when, press, href, acts, opens, danger, picked, many, news, say, lang, children }) {
   const choice = picked != null && picked !== '', [on, turn] = useChosen(picked, yes(many));
   const pressed = href || yes(press) || choice || yes(acts);
   const arrow = opens != null ? yes(opens) : pressed && !children && !choice && !yes(acts);
   const Box = pressed ? Tap : 'div';
-  const front = lead || (day ? <Leaf day={day} month={month} /> : pic || initials ? <Avatar pic={pic} initials={initials} /> : obj ? <Obj name={obj} /> : icon ? <span className="icon"><Ic name={icon} /></span> : null);
+  const front = day ? <Leaf day={day} month={month} /> : pic || initials || avatar ? <Avatar pic={pic} initials={initials} icon={avatar} size={picSize} /> : obj ? <Obj name={obj} /> : icon ? <span className="icon"><Ic name={icon} /></span> : null;
   const right = value != null || when || children || choice || arrow;
   return (
     <Box className={cx('e-row', pressed && 'press', yes(acts) && !choice && 'acts', choice && on && 'picked', yes(danger) && 'danger', news != null && news !== '' && (yes(news) ? 'news' : 'seen'))} {...(pressed ? { href, say, role: choice ? (yes(many) ? 'checkbox' : 'radio') : undefined, 'aria-checked': choice ? on : undefined, onClick: choice && !href ? turn : undefined } : {})}>
@@ -21,7 +21,6 @@ export function Row({ title, fact, sub, subTone, icon, obj, pic, initials, day, 
         <span className="t" lang={lang}>{title}</span>
         {fact && <span className={cx('f', subTone)}>{fact}</span>}
         {sub && <span className={cx('s', !fact && subTone)}>{sub}</span>}
-        {under}
       </span>
       {right && (
         <span className="r">

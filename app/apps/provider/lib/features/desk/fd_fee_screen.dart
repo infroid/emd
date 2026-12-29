@@ -39,7 +39,7 @@ class _FdFeeScreenState extends ConsumerState<FdFeeScreen> with Busy {
         final t = day.tokens.where((t) => t.id == widget.id).firstOrNull;
         if (t == null) {
           return [
-            Pane([EmdEmpty(w.deskTokenGone, obj: Obj.people)]),
+            Pane([EmdEmpty(w.deskTokenGone, obj: Obj.ticket)]),
           ];
         }
         final d = day.doctors.firstWhere((d) => d.id == t.line), fee = context.say.money(t.fee * 100);

@@ -35,7 +35,7 @@ class _MgMachinesScreenState extends ConsumerState<MgMachinesScreen> with Busy {
       panes: (context, all) {
         if (all.isEmpty) {
           return [
-            Pane([EmdEmpty(w.hospitalNoMachines, obj: Obj.heartmonitor)]),
+            Pane([EmdEmpty(w.hospitalNoMachines, obj: Obj.wrench)]),
           ];
         }
         final now = all.where((m) => m.id == _picked).firstOrNull ?? all.first;

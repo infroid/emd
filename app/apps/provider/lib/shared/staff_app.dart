@@ -11,14 +11,18 @@ enum StaffApp {
     places: [StaffRole.owner, StaffRole.hospitalOwner, StaffRole.headOffice],
     jobs: [StaffRole.hospital, StaffRole.store],
   ),
-  reception(Obj.bell, places: [StaffRole.desk, StaffRole.hospitalDesk], jobs: [StaffRole.billing, StaffRole.pharmacy]),
+  reception(
+    Obj.deskbell,
+    places: [StaffRole.desk, StaffRole.hospitalDesk],
+    jobs: [StaffRole.billing, StaffRole.pharmacy],
+  ),
   doctor(
     Obj.doctor,
     places: [StaffRole.doctor, StaffRole.clinicDoctor, StaffRole.consultant, StaffRole.homeDoctor],
     jobs: [StaffRole.pathologist, StaffRole.scan],
   ),
   nurse(
-    Obj.injection,
+    Obj.nurse,
     places: [StaffRole.ownNurse, StaffRole.clinicNurse, StaffRole.nurse, StaffRole.homeNurse],
     jobs: [StaffRole.lab],
   );

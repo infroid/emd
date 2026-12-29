@@ -66,7 +66,7 @@ class _DxDischargeScreenState extends ConsumerState<DxDischargeScreen> {
           Pane([
             EmdMoment(
               w.patientsSummarySigned,
-              obj: Obj.home,
+              obj: Obj.door,
               words: w.patientsSummaryWent,
               children: [EmdButton(w.done, onPressed: () => context.back<void>())],
             ),

@@ -27,7 +27,7 @@ class FdTvScreen extends ConsumerWidget {
               for (final d in day.doctors) _Room(d, day),
               for (final d in day.doctors)
                 if (d.lateBy > 0) EmdNote(w.deskTvLate(d.lateBy), title: w.deskRoom(d.room), tone: Tone.warn),
-              const Center(child: EmdObject(Obj.bell, size: 64)),
+              const Center(child: EmdObject(Obj.ticket, size: 64)),
               Words.head(w.deskTvAsk, center: true, tone: Tone.muted),
             ],
           ),
@@ -67,7 +67,7 @@ class FdTvScreen extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 16,
               children: [
-                const EmdObject(Obj.bell, size: 48),
+                const EmdObject(Obj.ticket, size: 48),
                 Flexible(child: Words.head(w.deskTvAsk, tone: Tone.muted)),
               ],
             ),

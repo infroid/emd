@@ -58,10 +58,10 @@ class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy {
 
   static Obj _obj(NeedKind k) => switch (k) {
     NeedKind.bed => Obj.bed,
-    NeedKind.clean => Obj.water,
+    NeedKind.clean => Obj.mop,
     NeedKind.insurer => Obj.insurance,
-    NeedKind.nurse => Obj.injection,
-    NeedKind.machine => Obj.heartmonitor,
+    NeedKind.nurse => Obj.nurse,
+    NeedKind.machine => Obj.wrench,
     NeedKind.order => Obj.box,
   };
 

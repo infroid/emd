@@ -1,4 +1,4 @@
-import { h, Fragment, cx, yes, num, list, Tap, Ic, Obj, OneOf, useChosen, useLive } from './core.jsx';
+import { h, Fragment, cx, yes, num, list, Tap, Ic, Obj, OneOf, useChosen, useLive, useState } from './core.jsx';
 import { Tick } from './lists.jsx';
 import { Key } from './actions.jsx';
 
@@ -49,3 +49,18 @@ export function Search({ hint = 'Search', value, opens, href }) {
 }
 /** A code from a message, one well for each digit. */
 export function Otp({ value = '', length = 6, wrong, label }) { const d = String(value); return <div className={cx('e-otp', yes(wrong) && 'wrong')} role="img" aria-label={label}>{Array.from({ length: num(length) }, (_, i) => <i key={i} className={cx('e-relief', i === d.length && 'next')}>{d[i]}</i>)}</div>; }
+
+/** A month to pick one day from. first: the weekday of the 1st (0 Monday). full: days with nothing free. off: days that are closed. */
+export function Month({ name, first = 0, days = 30, today, on, full, off }) {
+  const dates = (v) => list(v || '').map(Number), closed = dates(off), taken = dates(full), now = num(today, 0), [day, pick] = useState(num(on, 0));
+  return (
+    <div className="e-month" role="group" aria-label={name}>
+      <div className="top"><Key icon="chevron-left" say="The month before" kind="flat" /><b>{name}</b><Key icon="chevron-right" say="The month after" kind="flat" /></div>
+      <div className="days">
+        {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <i key={i} aria-hidden="true">{d}</i>)}
+        {Array.from({ length: num(first) }, (_, i) => <span key={`e${i}`} />)}
+        {Array.from({ length: num(days) }, (_, i) => i + 1).map((d) => { const out = d < now || closed.includes(d) || taken.includes(d); return <Tap key={d} className={cx('e-date e-relief', d === day && 'on', d === now && 'now', taken.includes(d) && 'full')} off={out} aria-pressed={d === day} say={`${d} ${name}${taken.includes(d) ? ', full' : closed.includes(d) ? ', closed' : ''}`} onClick={() => pick(d)}>{d}</Tap>; })}
+      </div>
+    </div>
+  );
+}
