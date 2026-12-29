@@ -103,6 +103,8 @@ export 'care/models/profile_fact.dart';
 export 'care/models/request_pre_approval_request.dart';
 export 'care/models/research_item.dart';
 export 'care/models/research_page.dart';
+export 'care/models/research_point.dart';
+export 'care/models/research_source.dart';
 export 'care/models/safety_notice.dart';
 export 'care/models/send_claim_document_request.dart';
 export 'care/models/send_support_message_request.dart';

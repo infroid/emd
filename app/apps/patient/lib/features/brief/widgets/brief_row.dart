@@ -9,6 +9,7 @@ import '../../../app/words.dart';
 import '../../../shared/measure_words.dart';
 import '../../../shared/medicine_words.dart';
 import '../../../shared/news_words.dart';
+import '../../../shared/research_fit.dart';
 import '../../../shared/things.dart';
 import '../../../shared/visit_words.dart';
 import '../brief_controller.dart';
@@ -24,7 +25,12 @@ class BriefRow extends ConsumerWidget {
     final DueLine due => _due(context, due),
     FromClinic(:final news) => _news(context, ref, news),
     LateSteps(:final steps) => _late(context, steps),
-    NewStudy() => EmdRow(context.words.briefStudy, obj: Obj.report, onPressed: () => context.open('research')),
+    TodaysRead(:final read) => EmdRow(
+      read.title,
+      obj: read.obj,
+      sub: context.words.briefRead,
+      onPressed: () => context.open('researchDetail', {'id': read.id}),
+    ),
   };
 
   Widget _off(BuildContext context, MeasureNow m, int more) => EmdRow(

@@ -9,10 +9,12 @@ import '../../app/words.dart';
 import '../../shared/cared_person.dart';
 import '../../shared/measure_words.dart';
 import '../../shared/medical_id.dart';
+import '../../shared/research_fit.dart';
 import '../../shared/visit_words.dart';
 import 'home_controller.dart';
 import 'widgets/dose_dial.dart';
 import 'widgets/first_day.dart';
+import 'widgets/read_row.dart';
 
 /// What should I do now? The dial is the day's doses and its disc is the button. On the first day it is one thing: open the prescription of
 /// today, or add a medicine. After that one next step at a time. It is about the person who is signed in: only an SOS of somebody they look
@@ -46,16 +48,19 @@ class HomeScreen extends ConsumerWidget {
   List<Widget> _day(BuildContext context, WidgetRef ref, Visit? given) {
     final day = ref.watch(doseDayProvider), visit = ref.watch(nextVisitProvider), step = ref.watch(nextStepProvider);
     final readings = ref.watch(homeReadingsProvider), any = ref.watch(currentMedicinesProvider)?.isNotEmpty ?? false;
+    final read = ref.watch(newReadProvider(context.say.locale)).value;
+    final rows = [
+      if (given != null) PrescriptionRow(given),
+      if (visit != null) VisitRow(visit),
+      if (read != null) ReadRow(read) else if (ref.watch(offersReadsProvider)) const ReadOffer(),
+    ];
     return [
       AsyncView(
         day,
         onRetry: () => ref.invalidate(medicinesProvider),
         builder: (_, day) => DoseDial(day, any: any),
       ),
-      if (given != null || visit != null) ...[
-        EmdSlab(children: [if (given != null) PrescriptionRow(given), if (visit != null) VisitRow(visit)]),
-        const Gap.group(),
-      ],
+      if (rows.isNotEmpty) ...[EmdSlab(children: rows), const Gap.group()],
       if (step != null)
         NextStepRow(step)
       else if (any || readings.isNotEmpty)

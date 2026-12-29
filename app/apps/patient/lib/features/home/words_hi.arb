@@ -73,5 +73,7 @@
   "homeStepContact": "आपात संपर्क जोड़ें",
   "homeStepMedicalId": "अपनी मेडिकल आईडी भरें",
   "homeRxMedicines": "{n, plural, =1{1 दवा} other{{n} दवाएँ}}",
-  "homeClinicCode": "मेरे पास क्लिनिक का कोड है"
+  "homeClinicCode": "मेरे पास क्लिनिक का कोड है",
+  "homeRead": "आज का लेख",
+  "homeReadOffer": "आपके लिए छोटे लेख"
 }

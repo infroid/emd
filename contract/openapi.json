@@ -1733,8 +1733,8 @@
     "tags": [
      "care"
     ],
-    "summary": "New research on all conditions in plain words, newest first",
-    "description": "The same list for everybody. The phone picks what fits the person's conditions, so the server learns neither the conditions nor what\nis read. An item is in the list only after a clinician has checked it. Research never tells anybody to change a medicine.\n",
+    "summary": "What research says about all conditions, one question a page, newest first",
+    "description": "The same list for everybody. The phone picks what fits the person's conditions and which page is the read of the day, so the server\nlearns neither the conditions nor what is read. A page is in the list only after a clinician has checked it, and leaves it on the day a\nsource is withdrawn. Research never tells anybody to change a medicine.\n",
     "parameters": [
      {
       "$ref": "#/components/parameters/Cursor"
@@ -9611,57 +9611,112 @@
    },
    "EvidenceStrength": {
     "type": "string",
-    "description": "How sure the finding is, from the weakest to the strongest. The app draws it as 1 to 4 of 4. A clinician has to give and check it",
+    "description": "How sure the finding is, from the weakest to the strongest: the grades low, moderate and high of GRADE. It is copied from a source, never given by us. What is graded very low is not in the list",
     "enum": [
      "early",
      "moderate",
-     "strong",
-     "very_strong"
+     "strong"
     ]
    },
    "StudyDesign": {
     "type": "string",
-    "description": "`review`: many studies looked at together. `trial`: people were given one thing or another. `observation`: people were only watched",
+    "description": "`guideline`: advice of a health body, made from many studies. `review`: many studies looked at together. `trial`: people were given one thing or another. `observation`: people were only watched",
     "enum": [
+     "guideline",
      "review",
      "trial",
      "observation"
     ]
    },
+   "ResearchPoint": {
+    "type": "object",
+    "description": "One thing that was found, in one plain sentence",
+    "required": [
+     "text",
+     "sources"
+    ],
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "array",
+      "description": "Which of the `sources` of the page say so, counted from 1. At least one",
+      "items": {
+       "type": "integer"
+      }
+     }
+    }
+   },
+   "ResearchSource": {
+    "type": "object",
+    "description": "A paper or a guideline that the page is made from",
+    "required": [
+     "title",
+     "publisher",
+     "year",
+     "design",
+     "url"
+    ],
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": "As it was published. Not translated"
+     },
+     "publisher": {
+      "type": "string",
+      "description": "The journal, or the body that wrote it"
+     },
+     "year": {
+      "type": "integer"
+     },
+     "design": {
+      "$ref": "#/components/schemas/StudyDesign"
+     },
+     "url": {
+      "type": "string",
+      "description": "The paper itself, by its DOI where it has one. Opens in the browser"
+     }
+    }
+   },
    "ResearchItem": {
     "type": "object",
+    "description": "One page to read: a question, the answer, and what stands behind it. We write it in our own words from several papers. It is written again when something new comes out, and says then what changed. Never copied from a paper, never a brand, never a medicine to ask for.\n",
     "required": [
      "id",
-     "sample",
      "title",
-     "summary",
+     "answer",
+     "points",
      "conditions",
-     "strength",
-     "design",
      "studies",
-     "studiesFromIndia",
      "people",
      "whoWasStudied",
      "notKnown",
-     "publishedOn",
-     "addedOn",
-     "checkedOn",
-     "sourceUrl"
+     "sources",
+     "addedOn"
     ],
     "properties": {
      "id": {
       "type": "string"
      },
-     "sample": {
-      "type": "boolean",
-      "description": "Made up, to show the page. The app says so next to the title, and nobody may act on it"
-     },
      "title": {
-      "type": "string"
-     },
-     "summary": {
       "type": "string",
-      "description": "What it found, in one or two plain sentences"
+      "description": "The question"
+     },
+     "answer": {
+      "type": "string",
+      "description": "In one plain sentence, no surer than `strength`: early \"may\", moderate \"most likely\", missing \"seems to\". Only strong is said as a fact"
+     },
+     "points": {
+      "type": "array",
+      "description": "Three or four",
+      "items": {
+       "$ref": "#/components/schemas/ResearchPoint"
+      }
+     },
+     "askFirst": {
+      "type": "string",
+      "description": "Who has to ask a doctor before they try it. The app always shows it"
      },
      "conditions": {
       "type": "array",
@@ -9671,22 +9726,24 @@
       }
      },
      "strength": {
-      "$ref": "#/components/schemas/EvidenceStrength"
+      "$ref": "#/components/schemas/EvidenceStrength",
+      "description": "Missing when no source graded it. The app says so"
      },
-     "design": {
-      "$ref": "#/components/schemas/StudyDesign"
+     "gradedIn": {
+      "type": "integer",
+      "description": "The number of the source that gave the grade, the first is 1. Only with `strength`"
      },
      "studies": {
       "type": "integer",
-      "description": "How many studies are in it, 1 for a single one"
+      "description": "How many studies stand behind it. The largest source counts, because the same study is often in several"
      },
      "studiesFromIndia": {
       "type": "integer",
-      "description": "How many of them had people in India"
+      "description": "How many of them had people in India. Missing when the source does not say"
      },
      "people": {
       "type": "integer",
-      "description": "How many people took part"
+      "description": "How many people took part, in the largest source"
      },
      "whoWasStudied": {
       "type": "string"
@@ -9695,31 +9752,35 @@
       "type": "string",
       "description": "What the studies can not say yet, in a few words. The app always shows it"
      },
-     "soldInIndia": {
-      "type": "boolean",
-      "description": "Only for research on a medicine"
-     },
-     "publishedOn": {
-      "type": "string",
-      "format": "date"
+     "sources": {
+      "type": "array",
+      "description": "At least one",
+      "items": {
+       "$ref": "#/components/schemas/ResearchSource"
+      }
      },
      "addedOn": {
       "type": "string",
       "format": "date",
       "description": "The day it came into this list"
      },
+     "changedOn": {
+      "type": "string",
+      "format": "date",
+      "description": "The day it was written again. Missing on one that never was"
+     },
+     "change": {
+      "type": "string",
+      "description": "What is new since then, in one plain sentence. Only with `changedOn`"
+     },
      "checkedOn": {
       "type": "string",
       "format": "date",
-      "description": "The day a clinician checked the summary and the strength"
+      "description": "The day a clinician checked the page. Missing on a draft"
      },
      "checkedBy": {
       "type": "string",
-      "description": "The name of that clinician, with the title. Left out while nobody has checked it, as on a sample"
-     },
-     "sourceUrl": {
-      "type": "string",
-      "description": "The study itself. Opens in the browser"
+      "description": "The name of that clinician, with the title. Missing on a draft, and the app says so. A server for real patients never sends a draft"
      }
     }
    },

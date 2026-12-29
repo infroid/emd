@@ -2261,12 +2261,6 @@ abstract class AppWords {
   /// **'{n, plural, =1{1 month late} other{{n} months late}}'**
   String briefMonthsLate(int n);
 
-  /// No description provided for @briefStudy.
-  ///
-  /// In en, this message translates to:
-  /// **'1 new study'**
-  String get briefStudy;
-
   /// No description provided for @briefNothing.
   ///
   /// In en, this message translates to:
@@ -2362,6 +2356,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Messages missing'**
   String get briefNoMessages;
+
+  /// No description provided for @briefRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s read'**
+  String get briefRead;
 
   /// No description provided for @clinicCodeTitle.
   ///
@@ -6053,6 +6053,18 @@ abstract class AppWords {
   /// **'I have a code from my clinic'**
   String get homeClinicCode;
 
+  /// No description provided for @homeRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s read'**
+  String get homeRead;
+
+  /// No description provided for @homeReadOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Short reads for you'**
+  String get homeReadOffer;
+
   /// No description provided for @insuranceTitle.
   ///
   /// In en, this message translates to:
@@ -8954,13 +8966,13 @@ abstract class AppWords {
   /// No description provided for @privacySwitch.
   ///
   /// In en, this message translates to:
-  /// **'{which, select, lock{Face or fingerprint lock} location{Location in SOS} usage{Usage data} other{Anonymous research}}'**
+  /// **'{which, select, lock{Face or fingerprint lock} reads{Reads from my Medical ID} location{Location in SOS} usage{Usage data} other{Anonymous research}}'**
   String privacySwitch(String which);
 
   /// No description provided for @privacySwitchMeans.
   ///
   /// In en, this message translates to:
-  /// **'{which, select, lock{Needed to open the app.} location{Sent only during an active SOS. Without it, say where you are.} usage{Counts how the app is used. Never holds health data.} other{Trends without your identity. Kept up to 24 months, deleted within 30 days of leaving.}}'**
+  /// **'{which, select, lock{Needed to open the app.} reads{Your illnesses pick what you read. This happens on the phone.} location{Sent only during an active SOS. Without it, say where you are.} usage{Counts how the app is used. Never holds health data.} other{Trends without your identity. Kept up to 24 months, deleted within 30 days of leaving.}}'**
   String privacySwitchMeans(String which);
 
   /// No description provided for @privacyDetails.
@@ -12290,7 +12302,7 @@ abstract class AppWords {
   /// No description provided for @researchTitle.
   ///
   /// In en, this message translates to:
-  /// **'New research'**
+  /// **'Research'**
   String get researchTitle;
 
   /// No description provided for @researchTopics.
@@ -12317,12 +12329,6 @@ abstract class AppWords {
   /// **'Done'**
   String get researchDone;
 
-  /// No description provided for @researchNew.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, other{{n} new for you}}'**
-  String researchNew(int n);
-
   /// No description provided for @researchAllRead.
   ///
   /// In en, this message translates to:
@@ -12332,7 +12338,7 @@ abstract class AppWords {
   /// No description provided for @researchNone.
   ///
   /// In en, this message translates to:
-  /// **'No study for you yet'**
+  /// **'Nothing to read yet'**
   String get researchNone;
 
   /// No description provided for @researchSample.
@@ -12344,7 +12350,7 @@ abstract class AppWords {
   /// No description provided for @researchSure.
   ///
   /// In en, this message translates to:
-  /// **'{strength, select, early{Early signs} moderate{Some evidence} strong{Strong evidence} other{Very strong evidence}}'**
+  /// **'{strength, select, early{Early signs} moderate{Fairly sure} strong{Strong evidence} other{Not graded}}'**
   String researchSure(String strength);
 
   /// No description provided for @researchSaySure.
@@ -12365,12 +12371,6 @@ abstract class AppWords {
   /// **'None for your medicines'**
   String get researchNoNotice;
 
-  /// No description provided for @researchCheckedNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Checked today'**
-  String get researchCheckedNow;
-
   /// No description provided for @researchOpenNotice.
   ///
   /// In en, this message translates to:
@@ -12383,22 +12383,10 @@ abstract class AppWords {
   /// **'Never change a medicine alone'**
   String get researchNeverAlone;
 
-  /// No description provided for @researchStudy.
-  ///
-  /// In en, this message translates to:
-  /// **'Study'**
-  String get researchStudy;
-
-  /// No description provided for @researchOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the study'**
-  String get researchOpen;
-
   /// No description provided for @researchGone.
   ///
   /// In en, this message translates to:
-  /// **'This study is no longer here'**
+  /// **'This page is no longer here'**
   String get researchGone;
 
   /// No description provided for @researchAsk.
@@ -12449,53 +12437,131 @@ abstract class AppWords {
   /// **'Checked by'**
   String get researchCheckedBy;
 
-  /// No description provided for @researchCheckedNobody.
-  ///
-  /// In en, this message translates to:
-  /// **'Nobody yet'**
-  String get researchCheckedNobody;
-
-  /// No description provided for @researchInIndia.
-  ///
-  /// In en, this message translates to:
-  /// **'In India'**
-  String get researchInIndia;
-
-  /// No description provided for @researchNotSold.
-  ///
-  /// In en, this message translates to:
-  /// **'Not sold yet'**
-  String get researchNotSold;
-
-  /// No description provided for @researchMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Details'**
-  String get researchMore;
-
   /// No description provided for @researchWho.
   ///
   /// In en, this message translates to:
   /// **'Who took part'**
   String get researchWho;
 
-  /// No description provided for @researchKind.
-  ///
-  /// In en, this message translates to:
-  /// **'Kind'**
-  String get researchKind;
-
   /// No description provided for @researchDesign.
   ///
   /// In en, this message translates to:
-  /// **'{design, select, review{Many studies together} trial{A trial} other{People were watched}}'**
+  /// **'{design, select, guideline{Guideline} review{Review of studies} trial{One trial} other{People were watched}}'**
   String researchDesign(String design);
 
-  /// No description provided for @researchPublished.
+  /// No description provided for @researchRead.
   ///
   /// In en, this message translates to:
-  /// **'Published'**
-  String get researchPublished;
+  /// **'Read'**
+  String get researchRead;
+
+  /// No description provided for @researchReadAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again'**
+  String get researchReadAgain;
+
+  /// No description provided for @researchNoTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'No topic chosen'**
+  String get researchNoTopic;
+
+  /// No description provided for @researchNotSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Not said'**
+  String get researchNotSaid;
+
+  /// No description provided for @researchFound.
+  ///
+  /// In en, this message translates to:
+  /// **'What was found'**
+  String get researchFound;
+
+  /// No description provided for @researchAskFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask first'**
+  String get researchAskFirst;
+
+  /// No description provided for @researchDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked by a doctor'**
+  String get researchDraft;
+
+  /// No description provided for @researchPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Papers'**
+  String get researchPapers;
+
+  /// No description provided for @researchFromId.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick by my Medical ID'**
+  String get researchFromId;
+
+  /// No description provided for @researchOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Short reads for you'**
+  String get researchOffer;
+
+  /// No description provided for @researchSignId.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks at your illnesses'**
+  String get researchSignId;
+
+  /// No description provided for @researchSignPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays on this phone'**
+  String get researchSignPhone;
+
+  /// No description provided for @researchSignStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop any time'**
+  String get researchSignStop;
+
+  /// No description provided for @researchUseId.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my Medical ID'**
+  String get researchUseId;
+
+  /// No description provided for @researchPickOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose topics myself'**
+  String get researchPickOwn;
+
+  /// No description provided for @researchNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get researchNotNow;
+
+  /// No description provided for @researchGradedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Graded in'**
+  String get researchGradedIn;
+
+  /// No description provided for @researchPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper {n}'**
+  String researchPaper(int n);
+
+  /// No description provided for @researchChange.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get researchChange;
 
   /// No description provided for @startApp.
   ///
@@ -13756,6 +13822,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Your medicines'**
   String get trackMedicines;
+
+  /// No description provided for @trackResearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Research'**
+  String get trackResearch;
 
   /// No description provided for @visitsBook.
   ///

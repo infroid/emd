@@ -389,7 +389,7 @@ flowchart LR
 | `insurance`, `claims` | use the insurance | Good. Tiers (A8), PM-JAY (P10) |
 | `track`, `trackTopic`, `measure`, `trackPlan`, `weekly`, `todo` | follow their health | Complete ⚕. No target means no colour |
 | `sources`, `doctorView`, `brief`, `briefAsk` | save effort | Complete |
-| `research`, `researchDetail` | learn | Complete as a sample. "Checked by: nobody yet" is honest |
+| `research`, `researchDetail` | learn | Asks first, then one short read a day from real papers. Each page says "Not checked by a doctor" ⚕ ⚖ |
 | `sos`, `sosPending`, `sosActive`, `incidents`, `incidentDetail` | get help | Complete ⚕ ⚖. "Call 112" always on top |
 | `contacts`, `addContact`, `medical`, `editMedical` | be ready for an emergency | Relations (P11), "by text" (A9) |
 | `family`, `inviteCarer`, `carer`, `caredPerson`, `careInvite` | look after each other | Complete for two people with phones, see P20. Not for a child or a parent without one (P1) |

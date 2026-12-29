@@ -1402,9 +1402,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get briefStudy => '1 नया अध्ययन';
-
-  @override
   String get briefNothing => 'आज सुबह कुछ बाकी नहीं';
 
   @override
@@ -1471,6 +1468,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get briefNoMessages => 'संदेश नहीं खुले';
+
+  @override
+  String get briefRead => 'आज का लेख';
 
   @override
   String get clinicCodeTitle => 'आपके क्लिनिक का कोड';
@@ -3991,6 +3991,12 @@ class AppWordsHi extends AppWords {
   String get homeClinicCode => 'मेरे पास क्लिनिक का कोड है';
 
   @override
+  String get homeRead => 'आज का लेख';
+
+  @override
+  String get homeReadOffer => 'आपके लिए छोटे लेख';
+
+  @override
   String get insuranceTitle => 'बीमा';
 
   @override
@@ -5941,6 +5947,7 @@ class AppWordsHi extends AppWords {
   String privacySwitch(String which) {
     String _temp0 = intl.Intl.selectLogic(which, {
       'lock': 'चेहरे या उँगली का लॉक',
+      'reads': 'मेरी मेडिकल आईडी से लेख',
       'location': 'SOS में लोकेशन',
       'usage': 'इस्तेमाल का डेटा',
       'other': 'बिना नाम के शोध',
@@ -5952,6 +5959,7 @@ class AppWordsHi extends AppWords {
   String privacySwitchMeans(String which) {
     String _temp0 = intl.Intl.selectLogic(which, {
       'lock': 'ऐप खोलने के लिए ज़रूरी।',
+      'reads': 'आपकी बीमारियों से लेख चुने जाते हैं। यह फ़ोन पर ही होता है।',
       'location': 'सिर्फ़ चालू SOS में भेजी जाती है। इसके बिना खुद बताएँ कि आप कहाँ हैं।',
       'usage': 'गिनता है कि ऐप कैसे इस्तेमाल होता है। इसमें स्वास्थ्य डेटा कभी नहीं होता।',
       'other': 'आपकी पहचान के बिना रुझान। 24 महीने तक रखे जाते हैं, छोड़ने के 30 दिन में मिटाए जाते हैं।',
@@ -8167,7 +8175,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get researchTitle => 'नई खोज';
+  String get researchTitle => 'शोध';
 
   @override
   String get researchTopics => 'विषय चुनें';
@@ -8189,16 +8197,10 @@ class AppWordsHi extends AppWords {
   String get researchDone => 'हो गया';
 
   @override
-  String researchNew(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'आपके लिए $n नई');
-    return '$_temp0';
-  }
-
-  @override
   String get researchAllRead => 'सब पढ़ लिया';
 
   @override
-  String get researchNone => 'अभी आपके लिए कोई अध्ययन नहीं';
+  String get researchNone => 'अभी पढ़ने के लिए कुछ नहीं';
 
   @override
   String researchSample(String title) {
@@ -8209,9 +8211,9 @@ class AppWordsHi extends AppWords {
   String researchSure(String strength) {
     String _temp0 = intl.Intl.selectLogic(strength, {
       'early': 'शुरुआती संकेत',
-      'moderate': 'कुछ प्रमाण',
+      'moderate': 'काफ़ी पक्का',
       'strong': 'मज़बूत प्रमाण',
-      'other': 'बहुत मज़बूत प्रमाण',
+      'other': 'दर्जा नहीं मिला',
     });
     return '$_temp0';
   }
@@ -8228,22 +8230,13 @@ class AppWordsHi extends AppWords {
   String get researchNoNotice => 'आपकी दवाओं के लिए कोई नहीं';
 
   @override
-  String get researchCheckedNow => 'आज जाँचा गया';
-
-  @override
   String get researchOpenNotice => 'सूचना खोलें';
 
   @override
   String get researchNeverAlone => 'दवा अकेले कभी न बदलें';
 
   @override
-  String get researchStudy => 'अध्ययन';
-
-  @override
-  String get researchOpen => 'अध्ययन खोलें';
-
-  @override
-  String get researchGone => 'यह अध्ययन अब यहाँ नहीं है';
+  String get researchGone => 'यह पन्ना अब यहाँ नहीं है';
 
   @override
   String researchAsk(String doctor) {
@@ -8278,27 +8271,13 @@ class AppWordsHi extends AppWords {
   String get researchCheckedBy => 'जाँचा';
 
   @override
-  String get researchCheckedNobody => 'अभी किसी ने नहीं';
-
-  @override
-  String get researchInIndia => 'भारत में';
-
-  @override
-  String get researchNotSold => 'अभी नहीं बिकती';
-
-  @override
-  String get researchMore => 'ब्योरा';
-
-  @override
   String get researchWho => 'किसने भाग लिया';
-
-  @override
-  String get researchKind => 'प्रकार';
 
   @override
   String researchDesign(String design) {
     String _temp0 = intl.Intl.selectLogic(design, {
-      'review': 'कई अध्ययन एक साथ',
+      'guideline': 'दिशानिर्देश',
+      'review': 'कई अध्ययनों की समीक्षा',
       'trial': 'एक परीक्षण',
       'other': 'लोगों को देखा गया',
     });
@@ -8306,7 +8285,63 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get researchPublished => 'प्रकाशित';
+  String get researchRead => 'पढ़ें';
+
+  @override
+  String get researchReadAgain => 'फिर से पढ़ें';
+
+  @override
+  String get researchNoTopic => 'कोई विषय नहीं चुना';
+
+  @override
+  String get researchNotSaid => 'नहीं बताया';
+
+  @override
+  String get researchFound => 'क्या मिला';
+
+  @override
+  String get researchAskFirst => 'पहले पूछें';
+
+  @override
+  String get researchDraft => 'किसी डॉक्टर ने नहीं जाँचा';
+
+  @override
+  String get researchPapers => 'शोध पत्र';
+
+  @override
+  String get researchFromId => 'मेरी मेडिकल आईडी से चुनें';
+
+  @override
+  String get researchOffer => 'आपके लिए छोटे लेख';
+
+  @override
+  String get researchSignId => 'आपकी बीमारियाँ देखता है';
+
+  @override
+  String get researchSignPhone => 'इसी फ़ोन पर रहता है';
+
+  @override
+  String get researchSignStop => 'जब चाहें बंद करें';
+
+  @override
+  String get researchUseId => 'मेरी मेडिकल आईडी से चुनें';
+
+  @override
+  String get researchPickOwn => 'विषय खुद चुनें';
+
+  @override
+  String get researchNotNow => 'अभी नहीं';
+
+  @override
+  String get researchGradedIn => 'दर्जा दिया';
+
+  @override
+  String researchPaper(int n) {
+    return 'शोध पत्र $n';
+  }
+
+  @override
+  String get researchChange => 'नया';
 
   @override
   String get startApp => 'EaseMyDisease';
@@ -9144,6 +9179,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get trackMedicines => 'आपकी दवाएँ';
+
+  @override
+  String get trackResearch => 'शोध';
 
   @override
   String get visitsBook => 'मुलाकात बुक करें';
