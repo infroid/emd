@@ -1,6 +1,6 @@
 # How EMD is built
 
-_28 Dec 2026. The backend (section 2) was decided on 29 Dec, the rest waits for approval. The product itself is in [PRD.md](PRD.md). Facts with links and check dates are in [plan/sources.html](plan/sources.html#app-tech)._
+_28 Dec 2026. Decided on 29 Dec: the backend (section 2) and five apps from two codebases (section 3). The rest, Flutter included, waits for approval. The product itself is in [PRD.md](PRD.md). Facts with links and check dates are in [plan/sources.html](plan/sources.html#app-tech)._
 
 **The answer in one line:** one Flutter codebase for the apps, Supabase in Mumbai for everything about a patient, Cloudflare for the code and the public pages, and as much work as possible on the phone.
 
