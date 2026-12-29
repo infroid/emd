@@ -25,6 +25,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 ## Clinician
 
+- The pictures of the body: 27 objects (`design-system/art/set_anatomy.py`) and the shapes on the body map (`BodyShape`). They follow the plates of
+  Gray's Anatomy (1918) where one is named, and what is commonly drawn elsewhere. No clinician has looked at them yet.
 - Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
 - Very high and very low readings. The code only knows the dial of a measure (`isOffDial`, `isFarOff`): a value outside of it is asked for
   once more, and then the app offers "Measure again", the doctor and 112. It names no illness and no amount. Oxygen has no lower end yet.

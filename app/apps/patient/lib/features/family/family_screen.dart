@@ -82,7 +82,7 @@ class _Rest extends StatelessWidget {
           EmdRow(
             w.familyNomineeOf(callName(r.patientName)),
             lead: EmdAvatar(initialsOf(r.patientName), pic: pictureOf(r.patientName)),
-            sub: r.authorisationId == null ? w.familyNoRequest : w.familyConsentOver,
+            sub: r.authorisationId == null ? null : w.familyConsentOver,
             onPressed: () => switch (r.authorisationId) {
               null => context.sheet<void>((_) => NomineeSheet(r)),
               final id => context.open('emergencyAuth', {'id': id}),

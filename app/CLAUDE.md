@@ -43,12 +43,14 @@ A feature never imports another feature. It opens a screen of another one by nam
 
 - In `words_en.arb` and `words_hi.arb` beside the screens. A key starts with the name of the feature. Then `dart run tool/words.dart`.
 - Few and plain: 45 on a page before scrolling, 60 where someone gives consent or signs. No sentence over 14 words. No dash between parts of a sentence.
-- Never cut: what is not confirmed yet, call 112, who sees what until when, name, amount and time of a dose, "not checked".
+- Never cut: what is not confirmed yet, call 112 (where somebody in danger lands, so not on Help), who sees what until when, name, amount and time of a dose, "not checked".
 - Hindi is a draft until a native reader has checked it. One word for each thing: `HINDI.md`.
 
 ## Rules that protect people
 
 - Made-up data only. This repository is public.
+- The patient app is about the one person who is signed in. Nobody else's name, face or numbers stand on Home, Records, Doctors, You or in the
+  news. Others live under You, Family. One exception: an open SOS of somebody they look after. `apps/patient/test/one_person_test.dart` holds this.
 - The app never guesses a dose, a target or a result. Something missing says "Not recorded" and stops the action.
 - What needs a clinician or a lawyer to confirm says so in a comment: `For a clinician to confirm.`
 - Readings, doses, reminders and targets stay on the phone. They are not in the contract.

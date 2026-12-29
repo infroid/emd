@@ -20,7 +20,7 @@ app/ (Flutter) ──▶ design_test.dart ──▶ screens as JSON ──▶ tr
 | `previews.mjs` | What each part looks like in the design system, and when to use it |
 | `apps.mjs` | Which screens stand on which page of which canvas |
 | `new/` | Screens that are designed and not in the apps yet: the page "New, to review" |
-| `art/` | How the 3D objects of the staff apps are made (Blender) |
+| `art/` | How the 3D objects are made (Blender): `set_staff.py` for the staff apps, `set_anatomy.py` for the body, `set_redrawn.py` for a few more. `sculpt.py` is the clay for soft shapes |
 
 ## Make it again
 
@@ -38,12 +38,24 @@ It writes to `design-system/out/` and sends nothing. The private pages are updat
 |---|---|
 | A screen in the app | `make.sh`, and send the boards that differ |
 | A colour, a space, a letter | In `app/packages/emd_ui/lib/src/tokens/` and in `tokens.mjs`, then `check.mjs` |
+| An object | In `art/`, see below, then `dart run tool/icons.dart` in `app/` |
 | A part | In `app/packages/emd_ui/lib/src/parts/` and in `src/` |
 | Something on a canvas, in Claude Design | Read that board first, bring the change into the app or into `new/`, then make the canvas again |
 | A new screen is agreed | Build it in the app, take it out of `new/` |
 
 **A canvas that is made again replaces the boards of the same name.** An edit made in Claude Design that is not yet in the code
 would be lost, so compare the live board with the last sent one before sending.
+
+## Make an object
+
+The files in `art/` use `kit.py` (light, camera, simple solids), which is in `mockup/neu/art/` of PR #14 until that is merged. Python 3.13 with
+`pip install bpy==5.2.6 numpy scipy scikit-image pillow`, both folders on `PYTHONPATH`:
+
+```sh
+python -c "import kit, set_anatomy; kit.render('heart', 'heart.webp', 384, 48)"   # SCULPT_COARSE=1.6 for a quick look
+```
+
+Make it 256 px wide, and look at it at 60, 44 and 32 px, on light and on dark, before it goes into `app/packages/emd_ui/assets/obj/`.
 
 ## Good to know
 

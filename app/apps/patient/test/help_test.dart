@@ -26,15 +26,42 @@ void main() {
     await phone.wait();
     expect(find.text('No answer found'), findsOneWidget);
     await phone.press('Clear search');
-    expect(find.text('Reach us'), findsOneWidget);
+    expect(find.text('What do you need help with?'), findsOneWidget);
+    expect(find.text('Medicines'), findsOneWidget);
   });
 
-  testWidgets('112 is one tap away, on the page and under Emergencies', (tester) async {
+  testWidgets('each topic says how many answers it holds, opens them, and leads on to the chat', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/help'));
-    await phone.press('In an emergency, call 112');
-    await phone.press('SOS and emergencies');
+    await phone.press(RegExp('Visits and payments.*3 answers', dotAll: true));
+    await phone.press('How do refunds work?');
+    expect(find.textContaining('more than 2 hours before'), findsOneWidget);
+    await phone.press('Chat with us');
+    expect(phone.page, 'supportChat');
+    expect(find.text('A payment'), findsOneWidget);
+  });
+
+  testWidgets('112 is not on the page, but under SOS and when somebody looks for an emergency', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/help'));
+    expect(find.textContaining('112'), findsNothing);
+    await phone.press(RegExp('How SOS works'));
+    expect(
+      find.text('Chat with us'),
+      findsOneWidget,
+      reason: 'only the one on the page: nobody watches the chat for emergencies',
+    );
     await phone.press('Call 112');
+    await phone.press('Close');
+    await tester.enterText(field, 'SOS');
+    await phone.wait();
+    await phone.press('In an emergency, call 112');
     expect(done(phone), [contains('call 112'), contains('call 112')]);
+  });
+
+  testWidgets('the ABDM helpline is with the answers about ABHA', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/help'));
+    await phone.press(RegExp('Records and ABHA'));
+    await phone.press(RegExp('ABDM helpline'));
+    expect(done(phone), [contains('call 14477')]);
   });
 
   testWidgets('a call is asked for once', (tester) async {

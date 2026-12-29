@@ -10,8 +10,34 @@ are the patient side and are done here. What a clinician, a lawyer, a Hindi read
 | One meaning for the ring | Doses, targets, time left, stock and counts all had the same ring | Filled: how much is done. A bead on a band: a reading against its target. Every other number has no ring | `packages/emd_ui`, rule 3 |
 | Scores out of 100 | Body map and weekly page showed a score per organ | The server leaves score and state out until a clinician has approved how they are worked out. The page shows what was measured | `features/records`, `features/track` |
 | Bad moments | No page without internet. A lost payment could be checked, but did not say whether money was gone. An unlikely reading was saved as typed | No internet: a saved copy and how old it is. Payment: first whether money left the account. Reading: "Is this right?" once, then undo. SOS: says that it was not sent, 112 first, sends itself when back online | `shared/`, `features/emergency`, `features/visits`, `features/pharmacy` |
-| Family and caregiver | Only records that others had shared, and nominees for an emergency | Ask, choose what they see and until when, accept or refuse, see the day, stop from both sides. Home for somebody who only looks after another person | `features/family` |
+| Family and caregiver | Only records that others had shared, and nominees for an emergency | Ask, choose what they see and until when, accept or refuse, see the day, stop from both sides. | `features/family` |
 | Hindi | A draft with several words for the same thing | Still a draft. One word for each thing, and a sheet for a native reader | [`app/HINDI.md`](../../app/HINDI.md) |
+
+## About one person only (29 December 2026)
+
+Aman, after trying the app on a phone: Home says Aarav and shows Raj, "very confusing". The app is about its user and nobody else. All 98 pages
+were looked through for a second person.
+
+| Where a second person stood | Now |
+| --- | --- |
+| Home: a row and a dial for the person they look after | Gone. An open SOS of that person is the one exception |
+| News: "a dose of Raj is not marked" | Gone. The Family key under You says "1 to check" |
+| Dose sheets: whose dose it is | Always the user's, so no name |
+| ABHA page: the children | Under Family, "ABHA for your children" |
+| Family page: six lists side by side | Two: who looks after you, whom you help |
+| "Who is it for?" when booking (P1 of the audit) | Not asked. A booking, an order and a record belong to the person who is signed in |
+
+Somebody without family sharing meets none of this. A parent without a phone, and booking for a child, wait for the rule on who may consent for
+them (see `app/OPEN.md`). They get a place under Family then, never a switch on Home.
+
+Found on the way:
+
+- **Privacy said "That did not work" over a page that was there.** Not intended. It came whenever no ABHA was linked, because one of five questions
+  to the server is refused then. "Linked records" had the same. All 98 pages are now tested without an ABHA. A page that does not load says
+  "This did not load"; without internet it still says that it needs the internet.
+- The open SOS tab lay in a dent shaped like a pill. It is round now, like the button.
+- Help asks "What do you need help with?" and each topic says how many answers it holds. 112 is under "How SOS works" and in the chat.
+- "Read the full terms" did nothing. GDPR, HIPAA, SOC 2 and ISO 27001 are off the list of laws: nobody certified us for them.
 
 ## Rules that came out of it
 

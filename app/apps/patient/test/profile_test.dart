@@ -37,7 +37,7 @@ void main() {
       (RegExp('^Emergency contacts'), 'contacts'),
       (RegExp('^Insurance'), 'insurance'),
       (RegExp('^Main doctor'), 'pcpPicker'),
-      ('Family and sharing', 'family'),
+      (RegExp('^Family'), 'family'),
       ('Privacy', 'privacy'),
       ('Notifications', 'notifPrefs'),
       ('Reminders', 'reminders'),
