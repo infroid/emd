@@ -169,7 +169,7 @@
   },
   "codeLocked": "Too many wrong codes. Ask for a new one.",
   "codeEnded": "This code has run out. Ask for a new one.",
-  "codeNewIn": "New code in {time}, it cancels this one",
+  "codeNewIn": "New code in {time}",
   "@codeNewIn": {
     "placeholders": {
       "time": {
@@ -178,7 +178,6 @@
     }
   },
   "codeNew": "Send a new code",
-  "codeCancels": "It cancels this one",
   "codeNewSent": "A new code is on its way",
   "codeTooSoon": "Wait a little, then ask again",
   "codeTooMany": "Too many codes today. Try again tomorrow.",

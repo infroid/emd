@@ -45,6 +45,7 @@ A feature never imports another feature. It opens a screen of another one by nam
 - Few and plain: 45 on a page before scrolling, 60 where someone gives consent or signs. No sentence over 14 words. No dash between parts of a sentence.
 - No small line that repeats its title, explains how the app works, or says what the next page holds. Under a title stands a fact about this case
   or nothing. A field gets an example only if its name is not enough.
+- No folding line that hides only one or two things. Show them, or leave them out.
 - Never cut: what is not confirmed yet, call 112 (where somebody in danger lands, so not on Help), who sees what until when, name, amount and time of a dose, "not checked".
 - Hindi is a draft until a native reader has checked it. One word for each thing: `HINDI.md`.
 

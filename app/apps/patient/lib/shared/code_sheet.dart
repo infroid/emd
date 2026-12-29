@@ -245,7 +245,7 @@ class _Fields extends StatelessWidget {
         if (wait > 0)
           Words.small(w.codeNewIn(runningTime(wait)), digits: true, center: true)
         else
-          _line([WordLink(w.codeNew, onPressed: onAgain), Words.small(w.codeCancels)]),
+          WordLink(w.codeNew, onPressed: onAgain),
         // no message is sent yet: the code stands here to tap, as the keyboard offers it once one comes
         if (usesMock)
           EmdButton.quiet(

@@ -171,6 +171,7 @@
   "profileBackup": "Locked backup",
   "profileNoCopy": "No copy made yet",
   "profileBackupAsk": "Keep a locked backup?",
+  "profileBackupSub": "You can switch it off any time.",
   "profileBackupWhat": "Readings, doses, reminders",
   "profileBackupLeaves": "A copy leaves this phone",
   "profileBackupNoShare": "Not shared with anyone",
