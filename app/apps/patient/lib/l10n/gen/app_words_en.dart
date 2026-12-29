@@ -3353,11 +3353,6 @@ class AppWordsEn extends AppWords {
   String get familyLookOnly => 'View only';
 
   @override
-  String familyCanEnd(String name) {
-    return '$name can end this any time';
-  }
-
-  @override
   String familyUntil(String day) {
     return 'Until $day';
   }
@@ -3378,9 +3373,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get familyDetails => 'Details';
-
-  @override
-  String get familySharedBy => 'Shared by';
 
   @override
   String get familyIncludes => 'Includes';
@@ -3415,7 +3407,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String familyCopyUntil(String day) {
-    return 'A copy, view only, until $day';
+    return 'A copy, until $day';
   }
 
   @override
@@ -3452,11 +3444,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get familyNotYou => 'The hospital sees them, not you';
-
-  @override
-  String familyAsNominee(String name) {
-    return 'You approved it as $name’s nominee';
-  }
 
   @override
   String get familyConsentEnded => 'Emergency consent has ended';
@@ -3554,9 +3541,6 @@ class AppWordsEn extends AppWords {
   String get familyAskNobody => 'Nobody yet';
 
   @override
-  String get familyAskWhy => 'A relative can see how your day goes.';
-
-  @override
   String familyCall(String name) {
     return 'Call $name';
   }
@@ -3597,7 +3581,7 @@ class AppWordsEn extends AppWords {
   String get familyYouSee => 'You see';
 
   @override
-  String get familyTheySeeYou => 'They see when you look.';
+  String get familyTheySeeYou => 'They see your name, your email and when you look.';
 
   @override
   String familyLeave(String name) {
@@ -3667,14 +3651,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String familyPickItems(String name) {
-    return 'Choose what $name may see.';
-  }
-
-  @override
-  String get familyPickThem => 'Choose what they may see.';
-
-  @override
   String familyAsk(String name) {
     return 'Ask $name';
   }
@@ -3700,9 +3676,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get familySend => 'Send the link';
-
-  @override
-  String get familyOnlyTheirs => 'It only works with their phone number.';
 
   @override
   String familyLinkUntil(String day) {
@@ -3765,18 +3738,12 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get familyLonger => 'Change how long';
-
-  @override
   String familyInvite(String name) {
     return '$name asks you to look after them';
   }
 
   @override
   String get familyYouWouldSee => 'You will see';
-
-  @override
-  String get familyNotInName => 'You cannot book, order or pay for them.';
 
   @override
   String familyAccept(String name) {
@@ -3817,8 +3784,8 @@ class AppWordsEn extends AppWords {
   String get familyAskTitle => 'Look after me';
 
   @override
-  String familyCovers(String what) {
-    return '$what Nothing is shown before they accept.';
+  String familyCovers(Object what) {
+    return '$what Nothing is shown before you confirm who accepted.';
   }
 
   @override
@@ -3848,8 +3815,27 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String familyNowYours(String name) {
-    return 'You look after $name now';
+  String familyIsIt(Object name) {
+    return 'Is it $name who accepted?';
+  }
+
+  @override
+  String familyIsThem(Object name) {
+    return 'Yes, it is $name';
+  }
+
+  @override
+  String get familyNotThem => 'No, stop it';
+
+  @override
+  String get familyConfirm => 'Is it them?';
+
+  @override
+  String get familyWaits => 'Not confirmed yet';
+
+  @override
+  String familyConfirmsYou(Object name) {
+    return '$name has to confirm that it is you';
   }
 
   @override
@@ -12060,7 +12046,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String newsCarerJoined(String who) {
-    return '$who looks after you now';
+    return '$who accepted. Is it them?';
   }
 
   @override

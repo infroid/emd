@@ -87,7 +87,8 @@ What a person has to decide or check before real patients use the apps. Clinical
   leave the phone goes out by itself when the internet is back. 112 also takes text messages ([112.gov.in](https://112.gov.in/about)), but
   how a person sends one is not described there, so the app does not offer it.
 - Family: the sentence of the consent ("Raj will see today's medicines, until 11 Dec 2026"), that it ends after at most a year, and that the
-  carer's own use counts as personal under the DPDP Act, section 3(c)(i).
+  carer's own use counts as personal under the DPDP Act, section 3(c)(i). Whoever accepts reads that their name, email and looks are seen. The
+  line "You cannot book, order or pay for them" was taken off that page.
 - Nobody can act for a person who cannot consent (a child, or an adult with a lawful guardian, DPDP Act sections 2(j) and 9). A carer cannot
   book, order or pay in the other's name either.
 - A payment the bank took and the shop did not see: the app says what the RBI rule of 2019 promises, five days and then ₹100 a day
@@ -122,9 +123,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Name and contact of the Grievance Officer. Name of the support chat.
 - Sign-in without SMS is decided ([decision 27](https://github.com/infroid/emd/blob/main/docs/decisions.md)) and in all five apps. Patients have
   no passkey yet: it comes with the real sign-in. A changed phone number or email is saved without a check.
-- A phone number in an account is not proven any more. The invitation to look after somebody only compares the number, so whoever has the link
-  could type that number. Before real use: prove the number ([decision 29](https://github.com/infroid/emd/blob/main/docs/decisions.md)), or let
-  the person who asks confirm who said yes.
+- A phone number in an account is not proven any more. So whoever sends an invitation to look after them confirms who accepted, by name and
+  email, before anything is shown. Is that enough for health data, or should the number be proven too
+  ([decision 29](https://github.com/infroid/emd/blob/main/docs/decisions.md))?
 - May a person write to any verified doctor without a paid visit?
 - Refund when a visit is cancelled less than two hours before.
 - An order can be cancelled for free until it leaves the pharmacy. Medicines that were handed over do not come back. Is that the wish?

@@ -2,6 +2,7 @@
   "person": {
     "id": "cared-raj",
     "name": "Raj Patel",
+    "state": "active",
     "phone": "+910000000014",
     "items": [
       "doses",

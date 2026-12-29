@@ -22,6 +22,9 @@ class CaredPersonScreen extends ConsumerWidget {
     final w = context.words, now = ref.watch(nowProvider);
     final shown = ref.watch(caredDayProvider(id)).whenData((d) => d.person.endsAt.isAfter(now) ? d : null);
     final person = shown.value?.person;
+    final waiting = (ref.watch(caredPeopleProvider).value ?? const [])
+        .where((p) => p.id == id && p.state == CaredPersonState.waiting)
+        .firstOrNull;
     return EmdPage(
       head: EmdHead(
         person == null ? w.familyTitle : w.familyDayOf(callName(person.name)),
@@ -36,18 +39,28 @@ class CaredPersonScreen extends ConsumerWidget {
           : EmdFoot(
               children: [
                 if (person.sosAt != null) const EmergencyLine(),
-                EmdButton(
-                  w.familyCall(callName(person.name)),
-                  icon: EmdIcons.telephone,
-                  onPressed: () => ref.read(phoneToolsProvider).call(person.phone),
-                ),
+                if (person.phone case final phone?)
+                  EmdButton(
+                    w.familyCall(callName(person.name)),
+                    icon: EmdIcons.telephone,
+                    onPressed: () => ref.read(phoneToolsProvider).call(phone),
+                  ),
               ],
             ),
       children: [
         AsyncView(
           shown,
           onRetry: () => ref.invalidate(caredDayProvider(id)),
-          refused: (code) => code == 'care_ended' || code == 'not_found' ? const _Ended() : null,
+          refused: (code) => switch (code) {
+            'not_confirmed' when waiting != null => EmdEmpty(
+              w.familyConfirmsYou(callName(waiting.name)),
+              obj: Obj.clock,
+              action: w.familyLeave(callName(waiting.name)),
+              onAction: () => _leave(context, ref, waiting),
+            ),
+            'care_ended' || 'not_found' => const _Ended(),
+            _ => null,
+          },
           builder: (_, shown) => shown == null ? const _Ended() : _Day(shown, now: now),
         ),
       ],
@@ -55,24 +68,24 @@ class CaredPersonScreen extends ConsumerWidget {
   }
 }
 
+Future<void> _leave(BuildContext context, WidgetRef ref, CaredPerson person) async {
+  final w = context.words, name = callName(person.name), repository = ref.read(familyRepository);
+  if (!await context.sure(w.familyLeave(name), sub: w.familyLeaveWhy(name), action: w.familyStop)) return;
+  try {
+    await repository.leave(person.id);
+    if (!context.mounted) return;
+    context
+      ..toast(w.familyGone(name))
+      ..back<void>();
+  } on Failure catch (e) {
+    if (context.mounted) context.toastFailure(e);
+  }
+}
+
 class _Day extends ConsumerWidget {
   const _Day(this.shown, {required this.now});
   final CaredDay shown;
   final DateTime now;
-
-  Future<void> _leave(BuildContext context, WidgetRef ref) async {
-    final w = context.words, name = callName(shown.person.name), repository = ref.read(familyRepository);
-    if (!await context.sure(w.familyLeave(name), sub: w.familyLeaveWhy(name), action: w.familyStop)) return;
-    try {
-      await repository.leave(shown.person.id);
-      if (!context.mounted) return;
-      context
-        ..toast(w.familyGone(name))
-        ..back<void>();
-    } on Failure catch (e) {
-      if (context.mounted) context.toastFailure(e);
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -86,17 +99,12 @@ class _Day extends ConsumerWidget {
         ],
         CaredDayView(shown, now: now),
         const Gap.slab(),
-        EmdMore(
-          w.familyDetails,
-          children: [
-            EmdFactLines([
-              FactLine(w.familyYouSee, asLine(p.items.map(context.careItem))),
-              FactLine(w.familyEnds, context.say.date(p.endsAt.indiaDay, year: true)),
-            ]),
-            Words.small(w.familyTheySeeYou),
-            EmdButton.quiet(w.familyLeave(callName(p.name)), red: true, onPressed: () => _leave(context, ref)),
-          ],
-        ),
+        EmdFactLines([
+          FactLine(w.familyYouSee, asLine(p.items.map(context.careItem))),
+          FactLine(w.familyEnds, context.say.date(p.endsAt.indiaDay, year: true)),
+        ]),
+        const Gap(),
+        EmdButton.quiet(w.familyLeave(callName(p.name)), red: true, onPressed: () => _leave(context, ref, p)),
       ],
     );
   }

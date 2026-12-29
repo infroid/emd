@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import 'family_controller.dart';
 import 'family_words.dart';
 
 /// The consent this person gave as nominee, for someone who could not answer. It tells about the consent and never shows a record.
@@ -76,7 +75,6 @@ class _Consent extends StatelessWidget {
       ),
       const Gap(),
       Words.title(w.familyNotYou, center: true),
-      Words(w.familyAsNominee(firstName(patient)), tone: Tone.muted, center: true),
     ];
   }
 

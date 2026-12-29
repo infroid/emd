@@ -711,7 +711,7 @@ components:
         emergency_access: about the emergency consent, who got access, endsAt.
         body_part_changed: about the body part, for one the person tracks. Not a diagnosis.
         data_copy_ready: the files are in `getDataRights`.
-        carer_joined, carer_left: about the carer, who.
+        carer_joined, carer_left: about the carer, who. After carer_joined the person still has to say that it is them.
         care_ended: who is not looked after any more. Opens nothing.
         This list is about the person who is signed in. A missed dose or an SOS of somebody they look after is never in it: see
         `CaredPerson` in family.yaml.

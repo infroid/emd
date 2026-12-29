@@ -1060,7 +1060,7 @@
       }
     }
   },
-  "newsCarerJoined": "{who} looks after you now",
+  "newsCarerJoined": "{who} accepted. Is it them?",
   "@newsCarerJoined": {
     "placeholders": {
       "who": {

@@ -53,7 +53,7 @@ void main() {
     expect(find.text('Lipid profile'), findsOneWidget);
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
     await phone.wait();
-    expect(find.text('A copy, view only, until 31 Aug').hitTestable(), findsOneWidget);
+    expect(find.text('A copy, until 31 Aug').hitTestable(), findsOneWidget);
     await phone.press('Back to your profile');
     expect(phone.page, 'profile');
   });
