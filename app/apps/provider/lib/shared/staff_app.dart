@@ -1,5 +1,5 @@
+import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
-import 'package:flutter/services.dart' show appFlavor;
 
 import 'role.dart';
 
@@ -36,12 +36,14 @@ enum StaffApp {
 
   static StaffApp? of(StaffRole role) => values.where((a) => a.roles.contains(role)).firstOrNull;
 
-  /// The app this build was made for: `--flavor nurse` on a phone, `--dart-define=EMD_APP=nurse` on the web. Null: all in one.
-  static final StaffApp? built = values
-      .where(
-        (a) => a.name == (const bool.hasEnvironment('EMD_APP') ? const String.fromEnvironment('EMD_APP') : appFlavor),
-      )
-      .firstOrNull;
+  /// The app this build was made for: `--dart-define=EMD_APP=nurse`. Null: all in one. In the preview one build serves them all, and the
+  /// page `nurse.html` is the app of the nurse.
+  static final StaffApp? built = values.where((a) => a.name == _asked).firstOrNull;
+  static final String? _asked = const bool.hasEnvironment('EMD_APP')
+      ? const String.fromEnvironment('EMD_APP')
+      : isPreview
+      ? Uri.base.pathSegments.lastOrNull?.split('.').first
+      : null;
 }
 
 /// The picture of a place of work, beside its name.

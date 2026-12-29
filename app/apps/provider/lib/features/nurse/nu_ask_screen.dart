@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import '../../shared/role.dart';
 import '../../shared/sample_desk.dart';
 
 typedef _Thing = ({String name, Obj obj, int here, int usual, bool asked});
@@ -54,7 +53,7 @@ class _NuAskScreenState extends ConsumerState<NuAskScreen> with Busy {
     final w = context.words;
     return CarePage(
       w.nurseSupplies,
-      root: RoleScope.of(context) == StaffRole.clinicNurse,
+      root: true,
       value: ref.watch(_suppliesProvider),
       retry: () => ref.invalidate(_suppliesProvider),
       panes: (context, all) {

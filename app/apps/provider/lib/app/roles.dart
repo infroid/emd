@@ -124,7 +124,7 @@ const _icons = {
   'owStaff': EmdIcons.people,
   'owClinic': EmdIcons.shop,
   'owHouse': EmdIcons.hospital,
-  'fdToday': EmdIcons.calendar4,
+  'fdToday': EmdIcons.people,
   'fdWeek': EmdIcons.calendar3,
   'fdCalls': EmdIcons.telephone,
   'fdClose': EmdIcons.cash,

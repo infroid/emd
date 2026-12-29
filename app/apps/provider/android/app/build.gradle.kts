@@ -4,6 +4,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// `--dart-define=EMD_APP=nurse` makes the app of one job, with its own name, icon and place on the phone. Without it: all in one.
+val staffApps = mapOf("owner" to "EMD Owner", "reception" to "EMD Reception", "doctor" to "EMD Doctor", "nurse" to "EMD Nurse")
+val staffApp: String? =
+    (findProperty("dart-defines") as String?).orEmpty().split(",").filter { it.isNotEmpty() }
+        .map { String(java.util.Base64.getDecoder().decode(it)) }
+        .firstOrNull { it.startsWith("EMD_APP=") }?.substringAfter("=")
+require(staffApp == null || staffApp in staffApps) { "No staff app is called $staffApp. There are: ${staffApps.keys}" }
+
 android {
     namespace = "com.easemydisease.emd_provider"
     compileSdk = flutter.compileSdkVersion
@@ -17,6 +25,9 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.easemydisease.emd_provider"
+        if (staffApp != null) applicationIdSuffix = ".$staffApp"
+        manifestPlaceholders["staffName"] = staffApps[staffApp] ?: "EMD Clinic"
+        manifestPlaceholders["staffIcon"] = "@mipmap/ic_${staffApp ?: "launcher"}"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 26 // Health Connect needs it

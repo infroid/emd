@@ -104,6 +104,18 @@ void main() {
     });
   }
 
+  testWidgets('a place in the menu has no way back, in any app', (tester) async {
+    for (final MapEntry(key: role, value: app) in roleApps.entries) {
+      if (app.tabs.length < 2) continue;
+      for (final id in app.tabs) {
+        final place = _filled(screenNamed(id).path);
+        final phone = await openPhone(tester, ProviderApp(key: ValueKey('$role $id'), role: role, first: place));
+        expect(phone.page, id);
+        expect(find.byType(BackKey), findsNothing, reason: '$id in the app of ${role.name}');
+      }
+    }
+  });
+
   testWidgets('a computer shows the places at the side, a phone at the bottom', (tester) async {
     await openPhone(tester, const ProviderApp(role: StaffRole.desk), size: const Size(1280, 800));
     expect(find.byType(EmdRail), findsOneWidget);

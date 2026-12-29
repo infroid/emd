@@ -38,6 +38,10 @@ uv run tool/hindi_review.py back patient hindi.xlsx    # puts the corrections in
 | Target | लक्ष्य | टारगेट | Readings |
 | Reminder | रिमाइंडर | अनुस्मारक | Medicines, readings |
 | Visit (with a doctor) | मुलाकात | विज़िट, अपॉइंटमेंट | Booking |
+| Visit at home | घर पर मुलाकात | होम विज़िट | Staff apps |
+| Request (for a visit) | अनुरोध | रिक्वेस्ट | Staff apps |
+| Order (of a doctor) | डॉक्टर का आदेश | ऑर्डर | Staff apps. ऑर्डर is only for goods |
+| Dressing (of a wound) | पट्टी | ड्रेसिंग | Staff apps |
 | Record | रिकॉर्ड | अभिलेख | Records |
 | Report | रिपोर्ट | | Records, lab |
 | Test in a lab | जाँच | टेस्ट | Lab. टेस्ट is only for the SOS trial |
