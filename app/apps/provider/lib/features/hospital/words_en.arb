@@ -70,5 +70,6 @@
   "hospitalSlip": "Slip of the van",
   "hospitalTakePhoto": "Take a picture",
   "hospitalSaveRound": "Save the round",
-  "hospitalBag": "{bag, select, yellow{Yellow} red{Red} white{White} blue{Blue} other{}}"
+  "hospitalBag": "{bag, select, yellow{Yellow} red{Red} white{White} blue{Blue} other{}}",
+  "hospitalAPatient": "A patient"
 }

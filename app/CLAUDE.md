@@ -1,6 +1,6 @@
 # The apps of EaseMyDisease
 
-One Flutter codebase, two apps: `apps/patient` and `apps/provider`. The second is one app for each role: nurse, lab, front desk and so on (`lib/app/roles.dart`, who they are: `../docs/personas.md`). Everything runs against a pretend server on the phone.
+One Flutter codebase, five apps: `apps/patient`, and out of `apps/provider` the four for staff: owner, reception, doctor, nurse (`lib/shared/staff_app.dart`). Inside, the place of work decides the screens (`lib/app/roles.dart`, who they are: `../docs/personas.md`). Everything runs against a pretend server on the phone.
 How it should look: `packages/emd_ui/README.md`. What the server offers: `../contract/README.md`.
 
 ## Where things go
@@ -34,6 +34,8 @@ A feature never imports another feature. It opens a screen of another one by nam
 
 - `CarePage` with `Pane`s: columns on a computer, one below the other on a phone. `wide: true` in `routes.dart` when it has a computer layout.
 - Say in `lib/app/roles.dart` which apps hold it: `tabs` (at most five) or `more`. Two apps open it by the same name.
+- A page can be a tab in one app and lie deeper in another: `root: true` and `context.goTo(page)` do the right thing in both.
+- `role.seesNumbersOnly` (owner of a hospital, head office): counts, never the name of a patient.
 - Things without a contract yet live in a `SampleDesk` (`shared/sample_desk.dart`), so loading, empty and failing work like the real ones.
 - Its checks: `test/every/<role>_test.dart` for how it looks, `test/rooms_test.dart` for steps that must not be skipped.
 
@@ -60,7 +62,9 @@ dart run tool/check.dart patient         # one app or package
 dart run tool/words.dart                 # after a change to a words file
 dart run tool/contract.dart              # after a change in ../contract
 cd apps/patient && flutter run -d chrome --dart-define=EMD_PREVIEW=true      # with a panel to switch screens
-cd apps/provider && flutter run -d chrome --dart-define=EMD_ROLE=nurse       # the app of one role
+cd apps/provider && flutter run -d chrome --dart-define=EMD_APP=nurse        # one of the four staff apps
+cd apps/provider && flutter run -d chrome --dart-define=EMD_ROLE=homeNurse   # one place of work
+dart run tool/apps.dart web              # builds the four staff apps, `apk 3` for Android phones
 flutter test test/every_screen_test.dart --dart-define=ONLY=home,search      # some screens only
 flutter test test/pictures_test.dart --dart-define=OUT=/tmp/pics             # draws them as PNG
 ```

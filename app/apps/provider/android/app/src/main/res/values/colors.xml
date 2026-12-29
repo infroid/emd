@@ -3,4 +3,6 @@
     <!-- the ground of the app, EmdColors.day.bg -->
     <color name="ground">#F1F1F3</color>
     <color name="icon_ground">#1C1915</color>
+    <!-- behind the object of one staff app, day and night -->
+    <color name="icon_staff">#F1F1F3</color>
 </resources>

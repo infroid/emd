@@ -12,6 +12,9 @@ import 'widgets/duty.dart';
 class StMeScreen extends ConsumerWidget {
   const StMeScreen({super.key});
 
+  /// What a person sets for themselves at this place. In a clinic or a hospital others do that.
+  static const _settings = {StaffRole.doctor: 'owClinic', StaffRole.homeDoctor: 'hvArea', StaffRole.ownNurse: 'hvArea'};
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, role = RoleScope.of(context), seat = seatOf(role);
@@ -23,15 +26,23 @@ class StMeScreen extends ConsumerWidget {
           initials: initialsOf(seat.person),
           pic: pictureOf(seat.person),
           name: seat.person,
-          sub: '${context.roleName(role)}, ${seat.place}',
+          sub: seat.place.isEmpty ? context.roleName(role) : '${context.roleName(role)}, ${seat.place}',
           small: true,
         ),
         const Gap.slab(),
         if (seat.until != null) ...[Duty(seat), const Gap.slab()],
         EmdSlab(
           children: [
-            EmdRow(w.entrySwitch, icon: EmdIcons.grid, onPressed: () => context.open('stWhich')),
-            EmdRow(w.entryLock, icon: EmdIcons.lock, onPressed: () => context.open('stPin')),
+            EmdRow(
+              w.entrySwitch,
+              icon: EmdIcons.geoAlt,
+              sub: StaffApp.of(role) == null ? null : w.placeOfWork(role.name),
+              onPressed: () => context.open('stWhich'),
+            ),
+            if (_settings[role] case final page?)
+              EmdRow(w.entrySettings(role.name), icon: EmdIcons.gear, onPressed: () => context.open(page)),
+            if (RoleScope.sharesScreen(context))
+              EmdRow(w.entryLock, icon: EmdIcons.lock, onPressed: () => context.open('stPin')),
           ],
         ),
         const Gap.slab(),

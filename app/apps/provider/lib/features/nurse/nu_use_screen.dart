@@ -8,10 +8,11 @@ import '../../shared/ward.dart';
 
 /// What was used at a bed. One entry tells the store and the bill at once, so nothing is written down twice.
 class NuUseScreen extends ConsumerStatefulWidget {
-  const NuUseScreen({super.key, required this.id});
+  const NuUseScreen({super.key, required this.id, this.name});
 
-  /// A bed or a token.
+  /// A bed, a token, or a visit at home. Then [name] is the patient's.
   final String id;
+  final String? name;
 
   @override
   ConsumerState<NuUseScreen> createState() => _NuUseScreenState();
@@ -32,7 +33,7 @@ class _NuUseScreenState extends ConsumerState<NuUseScreen> {
   Widget build(BuildContext context) {
     final w = context.words, bed = ref.watch(wardProvider).value?.where((b) => b.no == widget.id).firstOrNull;
     return EmdPage(
-      head: EmdHead(w.nurseUsed, sub: bed?.name ?? widget.id, leading: const BackKey()),
+      head: EmdHead(w.nurseUsed, sub: widget.name ?? bed?.name ?? widget.id, leading: const BackKey()),
       foot: EmdFoot(
         note: w.nurseUsedWhere,
         children: [

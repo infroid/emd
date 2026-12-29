@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
+import 'role.dart';
 import 'sample_desk.dart';
 
 /// One bed of a ward, as the nurse, the manager and the ward's pharmacy see it.
@@ -129,16 +130,18 @@ class WardBoard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words;
+    final w = context.words, noNames = RoleScope.of(context).seesNumbersOnly;
+    String? name(WardBed b) => noNames ? null : b.short;
+    String? news(WardBed b) => noNames && b.state != PlaceState.free ? null : b.news;
     return EmdPlaces(
       [
         for (final b in beds)
           EmdPlace(
             b.no,
-            sub: [?b.short, b.news ?? (b.day == null ? w.bedState(b.state.name) : w.dayNumber(b.day!))].join('\n'),
+            sub: [?name(b), news(b) ?? (b.day == null ? w.bedState(b.state.name) : w.dayNumber(b.day!))].join('\n'),
             state: b.state,
             on: b.no == open,
-            say: [b.no, w.bedState(b.state.name), ?b.short, ?b.news].join(', '),
+            say: [b.no, w.bedState(b.state.name), ?name(b), ?news(b)].join(', '),
           ),
       ],
       wide: context.wide,

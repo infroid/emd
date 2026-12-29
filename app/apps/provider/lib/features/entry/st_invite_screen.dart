@@ -10,14 +10,28 @@ import '../../shared/role.dart';
 class StInviteScreen extends ConsumerWidget {
   const StInviteScreen({super.key});
 
+  /// The sample invite of each app.
+  static StaffRole _role(StaffApp app) => switch (app) {
+    StaffApp.owner => StaffRole.hospital,
+    StaffApp.reception => StaffRole.desk,
+    StaffApp.doctor => StaffRole.clinicDoctor,
+    StaffApp.nurse => StaffRole.nurse,
+  };
+  static Obj _too(StaffApp app) => switch (app) {
+    StaffApp.owner => Obj.bed,
+    StaffApp.reception => Obj.cash,
+    StaffApp.doctor => Obj.report,
+    StaffApp.nurse => Obj.pillbottle,
+  };
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words;
+    final w = context.words, app = RoleScope.appOf(context) ?? StaffApp.reception, role = _role(app);
     return EmdPage(
       head: EmdHead(w.entryInvite, leading: const BackKey()),
       foot: EmdFoot(
         children: [
-          EmdButton(w.entryAccept, onPressed: () => ref.read(roleProvider.notifier).go(StaffRole.desk)),
+          EmdButton(w.entryAccept, onPressed: () => ref.read(roleProvider.notifier).go(role)),
           EmdButton.quiet(
             w.entryNotMe,
             onPressed: () {
@@ -28,12 +42,12 @@ class StInviteScreen extends ConsumerWidget {
         ],
       ),
       children: [
-        EmdMoment('Asha Clinic', obj: StaffRole.desk.obj, words: w.entryInvitedAs(context.roleName(StaffRole.desk))),
+        EmdMoment(seatOf(role).place, obj: role.obj, words: w.entryInvitedAs(context.roleName(role))),
         const Gap.group(),
         EmdSigns([
-          SignItem(w.entrySeesQueue, obj: Obj.people),
-          SignItem(w.entryTakesFees, obj: Obj.cash),
-          SignItem(w.entryNoRecords, obj: Obj.lock),
+          SignItem(w.entryMay(role.name), obj: Obj.people),
+          SignItem(w.entryMayToo(role.name), obj: _too(app)),
+          SignItem(w.entryNever(role.name), obj: Obj.lock),
         ]),
         const Gap.slab(),
         Words.small(w.entryLogged, center: true),

@@ -2,7 +2,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
-import '../house_controller.dart';
+import '../../../shared/house.dart';
 
 /// The beds of a ward on one line: taken, being cleaned or held, free.
 class WardBar extends StatelessWidget {

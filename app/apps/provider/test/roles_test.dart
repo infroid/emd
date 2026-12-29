@@ -1,3 +1,4 @@
+import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_provider/app/app.dart';
 import 'package:emd_provider/app/roles.dart';
 import 'package:emd_provider/app/screens.dart';
@@ -63,10 +64,56 @@ void main() {
   testWidgets('one person changes the seat without a new sign-in', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(role: StaffRole.doctor, first: '/where'));
     expect(phone.page, 'stWhich');
-    await phone.press(RegExp('^${w.roleName('consultant')}'));
+    await phone.press(RegExp('^${w.placeOfWork('consultant')}'));
     expect(phone.page, 'dxToday');
     expect(phone.memory.read(roleProvider), StaffRole.consultant);
     expect(find.text(w.tab('dxRound')), findsWidgets);
+  });
+
+  test('every job is in exactly one of the four apps', () {
+    final inApps = [for (final app in StaffApp.values) ...app.roles];
+    expect(inApps.toSet(), hasLength(inApps.length));
+    // the screen on the wall, EMD's own people and the links of the patients are no app on a phone
+    expect(StaffRole.values.toSet().difference(inApps.toSet()), {
+      StaffRole.door,
+      StaffRole.waitingRoom,
+      StaffRole.console,
+      StaffRole.patientPages,
+    });
+  });
+
+  for (final app in StaffApp.values) {
+    testWidgets('${app.name}: a person picks each place of work, and an address of another app stays shut', (
+      tester,
+    ) async {
+      final own = {
+        for (final role in app.roles) ...[...roleApps[role]!.tabs, ...roleApps[role]!.more],
+      };
+      final foreign = roleApps.values.expand((a) => a.tabs).firstWhere((id) => id != 'stSignIn' && !own.contains(id));
+      final phone = await openPhone(tester, ProviderApp(app: app, first: _filled(screenNamed(foreign).path)));
+      expect(phone.page, 'stSignIn');
+      phone.memory.read(roleProvider.notifier).go(app.places.last);
+      await phone.wait();
+      for (final place in app.places) {
+        tester.element(find.byType(EmdPage).last).open('stWhich');
+        await phone.wait();
+        await phone.press(RegExp('^${RegExp.escape(w.placeOfWork(place.name))}'));
+        expect(phone.memory.read(roleProvider), place);
+        expect(phone.page, roleApps[place]!.tabs.first);
+      }
+    });
+  }
+
+  testWidgets('a place in the menu has no way back, in any app', (tester) async {
+    for (final MapEntry(key: role, value: app) in roleApps.entries) {
+      if (app.tabs.length < 2) continue;
+      for (final id in app.tabs) {
+        final place = _filled(screenNamed(id).path);
+        final phone = await openPhone(tester, ProviderApp(key: ValueKey('$role $id'), role: role, first: place));
+        expect(phone.page, id);
+        expect(find.byType(BackKey), findsNothing, reason: '$id in the app of ${role.name}');
+      }
+    }
   });
 
   testWidgets('a computer shows the places at the side, a phone at the bottom', (tester) async {

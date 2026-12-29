@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/role.dart';
 import '../../shared/theatre.dart';
 
 /// The rooms side by side, each with its day on one line. The nurse moves the operations; this page only watches.
@@ -16,7 +17,7 @@ class MgTheatreScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words;
+    final w = context.words, noNames = RoleScope.of(context).seesNumbersOnly;
     return CarePage(
       w.hospitalTheatre,
       value: ref.watch(theatreProvider),
@@ -42,9 +43,9 @@ class MgTheatreScreen extends ConsumerWidget {
                 children: [
                   for (final o in [...all.where((o) => o.room == r)]..sort((a, b) => a.at.compareTo(b.at)))
                     EmdRow(
-                      o.name,
+                      noNames ? w.hospitalStage(o.stage.name) : o.name,
                       lead: EmdAvatar(o.bed),
-                      sub: w.hospitalStage(o.stage.name),
+                      sub: noNames ? null : w.hospitalStage(o.stage.name),
                       subTone: o.stage == TheatreStage.theatre ? Tone.act : Tone.muted,
                       value: context.say.clock(o.at),
                     ),

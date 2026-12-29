@@ -22,6 +22,8 @@ const _consult = ['dxConsult', 'dxRx', 'dxPatientTrack', 'dxPatient', 'dxReports
 const _patientPages = ['pxBook', 'pxChat', 'pxCode', 'pxVisit', 'pxCheckin', 'pxConsent'];
 const _clinicSetup = ['suHours', 'suFee', 'suHelper', 'suPoster', 'suCheck', 'suImport', 'suYou', 'suClinic'];
 const _owner = ['owApprove', 'owStaff', 'owPerson', 'owRole', 'owPrices', 'owLog', 'owPlan', 'owSite'];
+const _desk = ['fdWalkIn', 'fdToken', 'fdPerson', 'fdFee', 'fdLate', 'fdTv', 'hvBoard'];
+const _store = ['skItem', 'skOrder', 'skReceive', 'skBuy'];
 
 final roleApps = <StaffRole, RoleApp>{
   StaffRole.door: const RoleApp(['stSignIn'], ['stCode', 'stInvite', ..._me, 'suHome', ..._clinicSetup]),
@@ -29,17 +31,35 @@ final roleApps = <StaffRole, RoleApp>{
     ['dxToday', 'dxPatients', 'dxInbox', 'owDay', 'stMe'],
     [..._me, ..._consult, ..._patientPages, 'suHome', ..._clinicSetup, 'owClinic', ..._owner],
   ),
+  StaffRole.clinicDoctor: const RoleApp(
+    ['dxToday', 'dxPatients', 'dxInbox', 'stMe'],
+    [..._me, ..._consult, ..._patientPages],
+  ),
   StaffRole.consultant: const RoleApp(
     ['dxToday', 'dxRound', 'dxPatients', 'dxInbox', 'stMe'],
     [..._me, ..._consult, ..._patientPages, 'dxStay', 'dxDischarge'],
   ),
-  StaffRole.desk: const RoleApp(
-    ['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'],
-    [..._me, 'fdWalkIn', 'fdToken', 'fdPerson', 'fdFee', 'fdLate', 'fdAdmit', 'fdTv'],
+  StaffRole.homeDoctor: const RoleApp(
+    ['hvToday', 'hvAsk', 'dxPatients', 'dxInbox', 'stMe'],
+    [..._me, 'hvVisit', 'hvArea', ..._consult, ..._patientPages],
+  ),
+  StaffRole.desk: const RoleApp(['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'], [..._me, ..._desk]),
+  StaffRole.hospitalDesk: const RoleApp(
+    ['fdToday', 'blStays', 'blBills', 'fdMore', 'stMe'],
+    [..._me, ..._desk, 'fdAdmit', 'fdWeek', 'fdCalls', 'blBill', 'blStay', 'blClaims', 'blClaim', 'blDay'],
   ),
   StaffRole.owner: const RoleApp(
     ['owDay', 'owApprove', 'owStaff', 'owClinic', 'stMe'],
     [..._me, 'owPerson', 'owRole', 'owPrices', 'owLog', 'owPlan', 'owSite', ..._clinicSetup],
+  ),
+  StaffRole.hospitalOwner: const RoleApp(
+    ['owDay', 'owApprove', 'owHouse', 'owStaff', 'stMe'],
+    [
+      ..._me,
+      ...['mgHome', 'mgBeds', 'mgTheatre', 'mgDuty', 'mgMachines', 'mgWaste'],
+      ...['skStock', 'skOrders', 'skAsks', ..._store],
+      ...['owPerson', 'owRole', 'owPrices', 'owLog', 'owPlan', 'owSite'],
+    ],
   ),
   StaffRole.waitingRoom: const RoleApp(['fdTv'], []),
   StaffRole.nurse: const RoleApp(
@@ -47,6 +67,11 @@ final roleApps = <StaffRole, RoleApp>{
     [..._me, 'nuBed', 'nuGive', 'nuVitals', 'nuUse', 'nuAsk', 'nuStops'],
   ),
   StaffRole.clinicNurse: const RoleApp(['nuQueue', 'nuAsk', 'stMe'], [..._me, 'nuVitals', 'nuUse']),
+  StaffRole.ownNurse: const RoleApp(
+    ['hvToday', 'hvAsk', 'hvMoney', 'stMe'],
+    [..._me, 'hvVisit', 'hvArea', 'nuVitals', 'nuUse'],
+  ),
+  StaffRole.homeNurse: const RoleApp(['hvToday', 'nuAsk', 'stMe'], [..._me, 'hvVisit', 'nuVitals', 'nuUse']),
   StaffRole.lab: const RoleApp(
     ['lbSamples', 'lbRound', 'lbMachines', 'stMe'],
     [..._me, 'lbSample', 'lbEnter', 'lbCollect'],
@@ -61,10 +86,7 @@ final roleApps = <StaffRole, RoleApp>{
     ['blBills', 'blStays', 'blClaims', 'blDay', 'stMe'],
     [..._me, 'blBill', 'blStay', 'blClaim'],
   ),
-  StaffRole.store: const RoleApp(
-    ['skStock', 'skOrders', 'skAsks', 'stMe'],
-    [..._me, 'skItem', 'skOrder', 'skReceive', 'skBuy'],
-  ),
+  StaffRole.store: const RoleApp(['skStock', 'skOrders', 'skAsks', 'stMe'], [..._me, ..._store]),
   StaffRole.hospital: const RoleApp(
     ['mgHome', 'mgBeds', 'mgDuty', 'mgMachines', 'stMe'],
     [..._me, 'mgLeaving', 'mgTheatre', 'mgWaste'],
@@ -101,10 +123,15 @@ const _icons = {
   'owApprove': EmdIcons.checkCircle,
   'owStaff': EmdIcons.people,
   'owClinic': EmdIcons.shop,
-  'fdToday': EmdIcons.calendar4,
+  'owHouse': EmdIcons.hospital,
+  'fdToday': EmdIcons.people,
   'fdWeek': EmdIcons.calendar3,
   'fdCalls': EmdIcons.telephone,
   'fdClose': EmdIcons.cash,
+  'fdMore': EmdIcons.grid,
+  'hvToday': EmdIcons.scooter,
+  'hvAsk': EmdIcons.inbox,
+  'hvMoney': EmdIcons.cash,
   'nuWard': EmdIcons.grid,
   'nuRound': EmdIcons.capsule,
   'nuTheatre': EmdIcons.scissors,
@@ -142,6 +169,8 @@ const _icons = {
 
 List<TabItem> tabsOf(AppWords w, StaffRole role) {
   final tabs = roleApps[role]!.tabs;
+  // a doctor who owns the clinic has a day of their own, for them this page is the clinic
+  String word(String id) => id == 'owDay' && role != StaffRole.doctor ? 'owToday' : id;
   // one place alone needs no menu
-  return tabs.length < 2 ? const [] : [for (final id in tabs) TabItem(w.tab(id), icon: _icons[id]!)];
+  return tabs.length < 2 ? const [] : [for (final id in tabs) TabItem(w.tab(word(id)), icon: _icons[id]!)];
 }

@@ -13,7 +13,12 @@ What a person has to decide or check before real patients use the apps. Clinical
 - "Who saw my records" lists openings of records only. A carer's last look is shown on their page. The server has to write down every look.
 - Played by the pretend phone (`emd_core`, `PhoneTools`): sign-in with Google, Apple or a passkey, camera, files, microphone, location, calls, health data, video.
 - Staff sign-in, seats and roles are played on the phone. Which screens an app holds is only what is shown: the server has to refuse the same.
-- Made up without a contract: front desk, set-up, owner, ward, theatre, lab, scans, pharmacy, billing, claims, store, hospital manager, head office and EMD's console. Each lives in a `SampleDesk` in its feature.
+- Which place a person works at is chosen on the phone and forgotten after a restart. The real app lists the seats a clinic or hospital gave them;
+  only "My own practice" and "On my own" may be chosen freely, after the registration number was checked.
+- A visit at home has no kind in the contract yet (`VisitKind` is in person, voice, video, chat), so the patient app cannot ask for one and does
+  not show who comes. The fee, the message to a contact or team, and the call to the ordering doctor are played.
+- The four staff apps are built for the web and for Android phones, with sample data. The Android files carry a test signature, so they are not for a store. iPhone still needs a scheme for each.
+- Made up without a contract: visits at home, front desk, set-up, owner, ward, theatre, lab, scans, pharmacy, billing, claims, store, hospital manager, head office and EMD's console. Each lives in a `SampleDesk` in its feature.
 - Nothing leaves the app: no claim goes to an insurer or NHCX, no order to a supplier, no payment, no machine or printer is connected, no register is looked up.
 - The clinic's web pages are drawn in the app; the real ones are plain web pages.
 - Faces stand in for photos. The application id `com.easemydisease.*` is a suggestion.
@@ -40,6 +45,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Which check-up is due when, which speciality does it, and the weekly tasks offered to everyone.
 - Ward: the times of the round, what "late" means, both scans before a dose, when vitals call a doctor, what a handover must hold.
 - Theatre: the three stops and their lines. Who may go on with one of them missing.
+- Visits at home: which work needs a doctor's order (today injection, drip and blood sample), the two checks before "Given", the usual ranges
+  outside a ward, that the nurse stays until a doctor has answered, and what may be left out with a reason.
 - Lab: tube order and handling, usual ranges, which values call a doctor at once, what may be signed in one go, and the read-back.
 - Every text under Research, help and topics is marked "Sample".
 
@@ -69,6 +76,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Registers that write themselves: Schedule H1, Form F of the scan room, medical waste. Whether an electronic one is enough in each state.
 - EMD's own people see one record for 30 minutes with a reason and the owner's yes. Whether that is enough, and what the patient is told.
 - What the front desk may keep of an ABHA card, what the waiting room screen may show (token numbers only today), and who may see money and records in which role.
+- Visits at home: that a nurse on their own acts only on a doctor's order, which registration has to be checked and shown
+  ([Nursing and Midwifery Commission Act, 2023](https://prsindia.org/billtrack/the-national-nursing-and-midwifery-commission-bill-2023); what of it is in force was not checked), what a request may
+  say before the yes (age, sex, area, reason; no name or address), and who is told where a nurse is when "Not safe" is pressed.
 - Records of two workplaces of one doctor stay apart. Head office sees numbers of a branch, never a patient.
 - Grievance Officer: 15 days, the bodies to complain to, the ABDM helpline 14477.
 - Alerts about a trend (`EMD_ALERTS`), as they may count as medical software.
@@ -83,6 +93,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 ## Owner
 
 - The roles and what each may open: `docs/personas.md`, `apps/provider/lib/app/roles.dart`. Prices of the plans in the owner's app are samples.
+- The names of the four staff apps, and that lab work is in the nurse's app and pharmacy in the reception's. Moving a job is one line in
+  `staff_app.dart`.
 - The limit of 25,000 rupees for an order without the manager, and discounts at the bill, are samples: each hospital sets its own.
 - Name and contact of the Grievance Officer. Name of the support chat.
 - Sign-in without SMS (Google, Apple, passkey, code by email) is only proposed. A changed phone number or email is saved without a check.

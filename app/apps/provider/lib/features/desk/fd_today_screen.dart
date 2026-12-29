@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/role.dart';
 import 'desk_controller.dart';
 import 'widgets/doctor_column.dart';
 
@@ -21,9 +22,9 @@ class _FdTodayScreenState extends ConsumerState<FdTodayScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words;
+    final w = context.words, inHospital = RoleScope.of(context) == StaffRole.hospitalDesk;
     return CarePage(
-      'Asha Clinic',
+      inHospital ? 'Asha Hospital' : 'Asha Clinic',
       root: true,
       sub: context.say.longDay(context.say.now),
       value: ref.watch(deskProvider),
@@ -37,7 +38,11 @@ class _FdTodayScreenState extends ConsumerState<FdTodayScreen> {
       ],
       acts: [
         Act(w.deskAddWalkIn, EmdIcons.personPlus, () => context.open('fdWalkIn'), main: true),
-        Act(w.deskAdmit, EmdIcons.hospital, () => context.open('fdAdmit')),
+        // a clinic has no beds, a hospital has its visits at home under "More"
+        if (inHospital)
+          Act(w.deskAdmit, EmdIcons.hospital, () => context.open('fdAdmit'))
+        else
+          Act(w.deskHomeVisits, EmdIcons.scooter, () => context.open('hvBoard')),
         Act(w.deskScreen, EmdIcons.broadcast, () => context.open('fdTv')),
       ],
       panes: (context, day) {

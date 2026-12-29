@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/house.dart';
 import '../../shared/role.dart';
 import 'owner_controller.dart';
 
@@ -14,12 +15,12 @@ class OwDayScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, solo = RoleScope.of(context) == StaffRole.doctor;
+    final w = context.words, role = RoleScope.of(context), solo = role == StaffRole.doctor;
     final asks = ref.watch(asksProvider).value ?? const [];
     return CarePage(
       solo ? w.ownerClinic : w.today,
       root: true,
-      sub: solo ? 'Nair Family Clinic' : 'Asha Clinic',
+      sub: seatOf(role).place,
       value: ref.watch(ownerDayProvider),
       retry: () => ref.invalidate(ownerDayProvider),
       acts: [if (solo) Act(w.ownerSettings, EmdIcons.gear, () => context.open('owClinic'))],
@@ -41,18 +42,19 @@ class OwDayScreen extends ConsumerWidget {
                   obj: Obj.bell,
                   sub: asks.map((a) => w.ownerAsk(a.kind.name)).join(', '),
                   subTone: Tone.act,
-                  onPressed: () => solo ? context.open('owApprove') : context.start('owApprove'),
+                  onPressed: () => context.goTo('owApprove'),
                 ),
               ],
             ),
             const Gap.slab(),
           ],
-          if (day.due > 0)
-            EmdSlab(
-              children: [
+          EmdSlab(
+            children: [
+              if (role == StaffRole.hospitalOwner) const _Beds(),
+              if (day.due > 0)
                 EmdRow(w.ownerDue, obj: Obj.receipt, value: context.say.money(day.due * 100), valueTone: Tone.warn),
-              ],
-            ),
+            ],
+          ),
         ]),
         Pane([
           EmdSection(w.ownerWeek, first: context.wide),
@@ -81,6 +83,23 @@ class OwDayScreen extends ConsumerWidget {
           ],
         ]),
       ],
+    );
+  }
+}
+
+/// How full the house is. One line, the page behind it has the wards.
+class _Beds extends ConsumerWidget {
+  const _Beds();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final w = context.words, h = ref.watch(houseProvider).value;
+    return EmdRow(
+      w.ownerBeds,
+      obj: Obj.bed,
+      sub: h == null || h.beds == 0 ? null : w.ownerBedsFree(h.free),
+      value: h == null || h.beds == 0 ? null : '${(h.taken / h.beds * 100).round()}%',
+      onPressed: () => context.open('mgHome'),
     );
   }
 }

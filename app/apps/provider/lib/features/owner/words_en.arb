@@ -114,5 +114,16 @@
   "ownerExport": "Take all your data",
   "ownerExportWhat": "One file, any time, free",
   "ownerNotInSample": "Not part of this sample",
-  "ownerLook": "Worth a look"
+  "ownerLook": "Worth a look",
+  "ownerHouse": "Hospital",
+  "ownerBeds": "Beds",
+  "ownerBedsFree": "{n} free",
+  "ownerTheatre": "Theatre",
+  "ownerDuty": "Duty",
+  "ownerMachines": "Machines",
+  "ownerStore": "Store",
+  "ownerWaste": "Waste",
+  "ownerRightsShort": "Rights",
+  "ownerOrders": "Orders",
+  "ownerRequests": "Ward requests"
 }

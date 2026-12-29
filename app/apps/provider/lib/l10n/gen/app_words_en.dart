@@ -75,6 +75,12 @@ class AppWordsEn extends AppWords {
   @override
   String tab(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
+      'owToday': 'Today',
+      'owHouse': 'Hospital',
+      'fdMore': 'More',
+      'hvToday': 'Visits',
+      'hvAsk': 'Requests',
+      'hvMoney': 'Earned',
       'dxToday': 'Today',
       'dxInbox': 'Follow-ups',
       'dxPatients': 'Patients',
@@ -2534,6 +2540,21 @@ class AppWordsEn extends AppWords {
   String get deskBedADay => 'Bed, price a day';
 
   @override
+  String get deskMore => 'More';
+
+  @override
+  String get deskBookings => 'Bookings';
+
+  @override
+  String get deskCallList => 'Calls to make';
+
+  @override
+  String get deskHomeVisits => 'Home visits';
+
+  @override
+  String get deskClaims => 'Claims';
+
+  @override
   String get entryApp => 'EMD Clinic';
 
   @override
@@ -2610,7 +2631,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get entryWhich => 'Pick your workplace';
+  String get entryWhich => 'Where do you work?';
 
   @override
   String get entryShared => 'Shared computer';
@@ -2656,31 +2677,13 @@ class AppWordsEn extends AppWords {
   String get entryTold => 'We told the clinic';
 
   @override
-  String get entrySeesQueue => 'Sees the queue';
-
-  @override
-  String get entryTakesFees => 'Takes the fee';
-
-  @override
-  String get entryNoRecords => 'No prescriptions';
-
-  @override
   String get entryLogged => 'What you do is saved under your name.';
-
-  @override
-  String get entryClinics => 'Clinics';
-
-  @override
-  String get entryHospitals => 'Hospitals';
-
-  @override
-  String get entryAbove => 'Chains, EMD, patients';
 
   @override
   String get entryMe => 'Me';
 
   @override
-  String get entrySwitch => 'Switch app or place';
+  String get entrySwitch => 'Where I work';
 
   @override
   String get entryLock => 'Lock this screen';
@@ -2736,6 +2739,57 @@ class AppWordsEn extends AppWords {
 
   @override
   String get entryEdgesWhy => 'For bright light';
+
+  @override
+  String get entryWhichApp => 'Pick your app';
+
+  @override
+  String get entryOtherJobs => 'Other jobs';
+
+  @override
+  String get entryBeside => 'Beside the apps';
+
+  @override
+  String entrySettings(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {'doctor': 'Clinic settings', 'other': 'My visits and hours'});
+    return '$_temp0';
+  }
+
+  @override
+  String entryMay(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'hospital': 'Beds and duty',
+      'desk': 'Sees the queue',
+      'clinicDoctor': 'Sees the queue',
+      'nurse': 'Sees the ward',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String entryMayToo(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'hospital': 'Gives beds',
+      'desk': 'Takes the fee',
+      'clinicDoctor': 'Signs prescriptions',
+      'nurse': 'Gives medicines',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String entryNever(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'hospital': 'No prescriptions',
+      'desk': 'No prescriptions',
+      'clinicDoctor': 'No money pages',
+      'nurse': 'No bills',
+      'other': '',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get hospitalLeaving => 'Leaving today';
@@ -3054,6 +3108,9 @@ class AppWordsEn extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String get hospitalAPatient => 'A patient';
 
   @override
   String get labSamples => 'Samples';
@@ -4108,6 +4165,9 @@ class AppWordsEn extends AppWords {
   String get nursePastLine => 'Past the line of this ward';
 
   @override
+  String get nursePastUsual => 'Outside the usual range';
+
+  @override
   String get nurseLastTime => 'In grey: the last time';
 
   @override
@@ -4818,6 +4878,41 @@ class AppWordsEn extends AppWords {
 
   @override
   String get ownerLook => 'Worth a look';
+
+  @override
+  String get ownerHouse => 'Hospital';
+
+  @override
+  String get ownerBeds => 'Beds';
+
+  @override
+  String ownerBedsFree(Object n) {
+    return '$n free';
+  }
+
+  @override
+  String get ownerTheatre => 'Theatre';
+
+  @override
+  String get ownerDuty => 'Duty';
+
+  @override
+  String get ownerMachines => 'Machines';
+
+  @override
+  String get ownerStore => 'Store';
+
+  @override
+  String get ownerWaste => 'Waste';
+
+  @override
+  String get ownerRightsShort => 'Rights';
+
+  @override
+  String get ownerOrders => 'Orders';
+
+  @override
+  String get ownerRequests => 'Ward requests';
 
   @override
   String get patientsTitle => 'Patients';
@@ -6022,6 +6117,405 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get visitsToday => 'Home visits';
+
+  @override
+  String get visitsOne => 'Home visit';
+
+  @override
+  String get visitsNone => 'No visits today';
+
+  @override
+  String get visitsSeeAsks => 'See requests';
+
+  @override
+  String get visitsAllDone => 'All homes done';
+
+  @override
+  String visitsSeen(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n homes today', one: '1 home today');
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsAfterThat => 'After that';
+
+  @override
+  String get visitsDone => 'Done';
+
+  @override
+  String get visitsOpen => 'Open the visit';
+
+  @override
+  String visitsStep(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {'planned': 'I am on my way', 'onWay': 'I am here', 'other': ''});
+    return '$_temp0';
+  }
+
+  @override
+  String visitsState(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {
+      'planned': 'Not left yet',
+      'onWay': 'On the way',
+      'there': 'At the home',
+      'done': 'Done',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String visitsDialSay(Object name, Object done, Object all) {
+    return 'Next: $name. $done of $all homes done';
+  }
+
+  @override
+  String visitsKm(Object km) {
+    return '$km km';
+  }
+
+  @override
+  String visitsWaySay(Object name, Object km, Object state) {
+    return 'You to $name, $km. $state';
+  }
+
+  @override
+  String get visitsYou => 'You';
+
+  @override
+  String get visitsGone => 'This visit is not here any more';
+
+  @override
+  String get visitsToDo => 'To do';
+
+  @override
+  String get visitsUsed => 'What I used';
+
+  @override
+  String get visitsLast => 'Last visit';
+
+  @override
+  String visitsOpensDoor(Object who) {
+    return '$who, opens the door';
+  }
+
+  @override
+  String get visitsDirections => 'Directions';
+
+  @override
+  String get visitsCall => 'Call';
+
+  @override
+  String get visitsUnsafe => 'Not safe';
+
+  @override
+  String get visitsLeaveFirst => 'Leave first';
+
+  @override
+  String get visitsCall112 => 'Call 112';
+
+  @override
+  String get visitsTellContact => 'Tell my contact';
+
+  @override
+  String get visitsTellTeam => 'Tell my team';
+
+  @override
+  String get visitsTellWhat => 'They get your name and this address.';
+
+  @override
+  String get visitsContactTold => 'Your contact was told';
+
+  @override
+  String get visitsTeamTold => 'Your team was told';
+
+  @override
+  String visitsTask(String work) {
+    String _temp0 = intl.Intl.selectLogic(work, {
+      'vitals': 'Vitals',
+      'injection': 'Injection',
+      'drip': 'Drip',
+      'dressing': 'Dressing',
+      'sample': 'Blood sample',
+      'check': 'Doctor visit',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsWhyNot => 'Why not?';
+
+  @override
+  String visitsReason(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'order': 'No order from a doctor',
+      'refused': 'Patient said no',
+      'unwell': 'Too unwell',
+      'supplies': 'Something is missing',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsLeaveOut => 'Leave it out';
+
+  @override
+  String get visitsNoOrder => 'Needs an order from a doctor';
+
+  @override
+  String get visitsOffRange => 'Outside the usual range';
+
+  @override
+  String get visitsOffWhat => 'Stay until a doctor has answered.';
+
+  @override
+  String get visitsCallDoctor => 'Call the doctor';
+
+  @override
+  String visitsOrderedBy(Object name) {
+    return 'Ordered by $name';
+  }
+
+  @override
+  String visitsRightPerson(Object name, Object age) {
+    return 'This is $name, $age';
+  }
+
+  @override
+  String get visitsRightStrip => 'Name, strength and expiry match';
+
+  @override
+  String get visitsGiven => 'Given';
+
+  @override
+  String get visitsAskDoctor => 'Ask a doctor first';
+
+  @override
+  String get visitsAskDoctorWhat => 'It opens once a doctor has signed the order.';
+
+  @override
+  String get visitsStart => 'Write the visit';
+
+  @override
+  String get visitsFinish => 'Finish the visit';
+
+  @override
+  String visitsLeft(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n things left', one: '1 thing left');
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsTheySee => 'They know you are coming, not where you are';
+
+  @override
+  String get visitsNotPossible => 'Visit not possible';
+
+  @override
+  String get visitsWhyNone => 'What happened?';
+
+  @override
+  String visitsMiss(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'away': 'Nobody at home',
+      'refused': 'Visit not wanted',
+      'address': 'Address not found',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String visitsFee(Object sum) {
+    return 'Fee: $sum';
+  }
+
+  @override
+  String visitsWay(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'upi': 'Paid by UPI',
+      'cash': 'Paid in cash',
+      'later': 'Pays later',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsFinished => 'Visit finished';
+
+  @override
+  String get visitsAsks => 'Requests';
+
+  @override
+  String get visitsNoAsks => 'No requests now';
+
+  @override
+  String get visitsPaused => 'New requests are paused';
+
+  @override
+  String get visitsMoreAsks => 'More requests';
+
+  @override
+  String get visitsArea => 'Area and hours';
+
+  @override
+  String get visitsWhen => 'Today';
+
+  @override
+  String get visitsYouGet => 'You get';
+
+  @override
+  String get visitsNoOrderYet => 'No order from a doctor yet. Ask first.';
+
+  @override
+  String get visitsNameAfter => 'Name and address come after your yes.';
+
+  @override
+  String get visitsTake => 'Take it';
+
+  @override
+  String get visitsPass => 'Not for me';
+
+  @override
+  String visitsTaken(Object time) {
+    return 'Added at $time';
+  }
+
+  @override
+  String get visitsTaking => 'New requests';
+
+  @override
+  String get visitsKmAround => 'km around';
+
+  @override
+  String get visitsHowFar => 'How far you go';
+
+  @override
+  String get visitsDays => 'Days';
+
+  @override
+  String visitsWeekday(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'd1': 'Mon',
+      'd2': 'Tue',
+      'd3': 'Wed',
+      'd4': 'Thu',
+      'd5': 'Fri',
+      'd6': 'Sat',
+      'other': 'Sun',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsHours => 'Hours';
+
+  @override
+  String visitsFromTo(Object from, Object to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get visitsFeeEach => 'Fee';
+
+  @override
+  String get visitsFeeLess => 'Lower fee';
+
+  @override
+  String get visitsFeeMore => 'Higher fee';
+
+  @override
+  String get visitsFirst => 'First visit';
+
+  @override
+  String get visitsLastAt => 'Last visit';
+
+  @override
+  String get visitsHoursWrong => 'The last visit has to be later';
+
+  @override
+  String get visitsMoney => 'Earned';
+
+  @override
+  String get visitsNoMoney => 'Nothing earned yet';
+
+  @override
+  String get visitsThisMonth => 'This month';
+
+  @override
+  String visitsWeeksSay(Object sums) {
+    return 'Week by week: $sums';
+  }
+
+  @override
+  String get visitsFourWeeks => 'The last four weeks';
+
+  @override
+  String get visitsStillDue => 'Still due';
+
+  @override
+  String get visitsAsked => 'Reminded';
+
+  @override
+  String visitsDaysAgo(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n days ago', one: 'Yesterday');
+    return '$_temp0';
+  }
+
+  @override
+  String visitsRemindSay(Object name) {
+    return 'Remind $name';
+  }
+
+  @override
+  String visitsReminded(Object name) {
+    return '$name was reminded';
+  }
+
+  @override
+  String get visitsBoard => 'Home visits';
+
+  @override
+  String get visitsWhoGoes => 'Who goes?';
+
+  @override
+  String visitsCount(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n homes left',
+      one: '1 home left',
+      zero: 'No homes left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String visitsGivenTo(Object name) {
+    return '$name has it now';
+  }
+
+  @override
+  String get visitsAllGiven => 'Every visit has somebody';
+
+  @override
+  String get visitsNobodyYet => 'Nobody yet';
+
+  @override
+  String get visitsGive => 'Give to';
+
+  @override
+  String visitsGiveSay(Object name) {
+    return 'Give the visit of $name to somebody';
+  }
+
+  @override
+  String get visitsTeam => 'On the road';
+
+  @override
   String get walkIn => 'Walk-in';
 
   @override
@@ -6186,23 +6680,109 @@ class AppWordsEn extends AppWords {
   String roleName(String role) {
     String _temp0 = intl.Intl.selectLogic(role, {
       'doctor': 'Doctor',
+      'clinicDoctor': 'Clinic doctor',
       'consultant': 'Hospital doctor',
+      'homeDoctor': 'Home-visit doctor',
       'desk': 'Front desk',
+      'hospitalDesk': 'Hospital reception',
       'owner': 'Owner',
+      'hospitalOwner': 'Hospital owner',
       'waitingRoom': 'Waiting room',
       'nurse': 'Ward nurse',
       'clinicNurse': 'Clinic nurse',
+      'ownNurse': 'Private nurse',
+      'homeNurse': 'Home nurse',
       'lab': 'Lab',
       'pathologist': 'Pathologist',
       'scan': 'Scan room',
       'pharmacy': 'Pharmacy',
       'billing': 'Billing',
       'store': 'Store',
-      'hospital': 'Hospital',
+      'hospital': 'Hospital manager',
       'headOffice': 'Head office',
       'console': 'EMD console',
       'patientPages': 'Patient pages',
       'other': 'Sign in',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String appName(String app) {
+    String _temp0 = intl.Intl.selectLogic(app, {
+      'owner': 'EMD Owner',
+      'reception': 'EMD Reception',
+      'doctor': 'EMD Doctor',
+      'nurse': 'EMD Nurse',
+      'other': 'EMD Clinic',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String appFor(String app) {
+    String _temp0 = intl.Intl.selectLogic(app, {
+      'owner': 'The whole clinic or hospital',
+      'reception': 'Queue, bookings, bills',
+      'doctor': 'Patients and prescriptions',
+      'nurse': 'Ward, clinic or home',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String placeOfWork(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'doctor': 'My own practice',
+      'clinicDoctor': 'Small clinic',
+      'consultant': 'Hospital',
+      'homeDoctor': 'At home',
+      'ownNurse': 'On my own',
+      'clinicNurse': 'Small clinic',
+      'nurse': 'Hospital',
+      'homeNurse': 'Home-care team',
+      'desk': 'Clinic',
+      'hospitalDesk': 'Hospital',
+      'owner': 'Clinic',
+      'hospitalOwner': 'Hospital',
+      'headOffice': 'Several branches',
+      'pathologist': 'Lab reports',
+      'scan': 'Scans',
+      'lab': 'Lab',
+      'billing': 'Billing',
+      'pharmacy': 'Pharmacy',
+      'hospital': 'Hospital manager',
+      'store': 'Store',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String placeHolds(String role) {
+    String _temp0 = intl.Intl.selectLogic(role, {
+      'doctor': 'Queue, fees, web page',
+      'clinicDoctor': 'Queue, follow-ups',
+      'consultant': 'Ward round, queue',
+      'homeDoctor': 'Visits, directions',
+      'ownNurse': 'Requests, visits, fees',
+      'clinicNurse': 'Vitals, supplies',
+      'nurse': 'Beds, medicines, theatre',
+      'homeNurse': 'Planned visits, supplies',
+      'desk': 'Queue, bookings, calls',
+      'hospitalDesk': 'Queue, stays, bills',
+      'owner': 'Money, people, prices',
+      'hospitalOwner': 'Every department',
+      'headOffice': 'Counts and rules',
+      'pathologist': 'Check and sign',
+      'scan': 'Form F, reports',
+      'lab': 'Samples, results',
+      'billing': 'Bills, stays, claims',
+      'pharmacy': 'Counter, refills, stock',
+      'hospital': 'Beds, duty, theatre',
+      'store': 'Stock, orders',
+      'other': '',
     });
     return '$_temp0';
   }

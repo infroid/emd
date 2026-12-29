@@ -54,7 +54,7 @@ class CarePage<T> extends StatelessWidget {
   final List<(String, String)> Function(T data)? numbers;
   final List<Act> acts;
 
-  /// It is a place of the menu, so there is no way back.
+  /// It can be a place of the menu, and then there is no way back. An app that has it deeper shows the way back.
   final bool root;
 
   /// One short line under the button at the foot. On a computer it stands under the title.
@@ -71,7 +71,7 @@ class CarePage<T> extends StatelessWidget {
       AsyncView<T>(value, onRetry: retry, rows: 5, refused: refused, builder: (_, _) => const SizedBox());
 
   Widget _computer(BuildContext context) {
-    final data = value.value, ready = value.hasValue;
+    final data = value.value, ready = value.hasValue, root = this.root && context.isPlace;
     return EmdPage.whole(
       head: EmdWideHead(
         title,
@@ -112,7 +112,7 @@ class CarePage<T> extends StatelessWidget {
   }
 
   Widget _phone(BuildContext context) {
-    final data = value.value, ready = value.hasValue;
+    final data = value.value, ready = value.hasValue, root = this.root && context.isPlace;
     final shown = ready ? panes(context, data as T).where((p) => p.phone).toList() : const <Pane>[];
     final main = root || !ready ? null : acts.where((a) => a.main).firstOrNull;
     final rest = [
@@ -167,6 +167,16 @@ class CarePage<T> extends StatelessWidget {
         ),
       ),
   ];
+}
+
+extension PlaceInMenu on BuildContext {
+  bool _inMenu(String? page) => EmdRoutes.of(this).byName[page]?.tab != null;
+
+  /// Whether this page is a place in the menu of the app that is open.
+  bool get isPlace => _inMenu(ModalRoute.of(this)?.settings.name);
+
+  /// To another page of the work: a place in the menu is switched to, anything else opens on top.
+  void goTo(String page) => _inMenu(page) ? start(page) : open(page);
 }
 
 /// Which line of a list is open. On a computer it stands beside the list, on a phone it is a page of its own.

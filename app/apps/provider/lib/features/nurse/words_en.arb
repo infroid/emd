@@ -31,6 +31,7 @@
   "nurseSaveAndCall": "Save and call the doctor",
   "nurseSlip": "Is that right? Type it again.",
   "nursePastLine": "Past the line of this ward",
+  "nursePastUsual": "Outside the usual range",
   "nurseLastTime": "In grey: the last time",
   "nurseRound": "{time} round",
   "nurseNoDoses": "No doses are due",

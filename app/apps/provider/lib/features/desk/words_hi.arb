@@ -161,5 +161,10 @@
   "deskTvAsk": "टोकन दिखाएँ. Please show your token.",
   "deskTvFree": "खाली",
   "deskTvNext": "अगला {token}",
-  "deskBedADay": "बेड, एक दिन की दर"
+  "deskBedADay": "बेड, एक दिन की दर",
+  "deskMore": "और",
+  "deskBookings": "बुकिंग",
+  "deskCallList": "कॉल सूची",
+  "deskHomeVisits": "घर पर मुलाकातें",
+  "deskClaims": "क्लेम"
 }

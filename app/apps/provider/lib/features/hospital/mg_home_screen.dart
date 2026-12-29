@@ -6,7 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import 'house_controller.dart';
+import '../../shared/house.dart';
+import '../../shared/role.dart';
 import 'widgets/ward_bar.dart';
 
 /// Is the house full, and what waits for a person?
@@ -22,13 +23,13 @@ class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy {
     final w = context.words, keep = ref.read(houseProvider.notifier);
     switch (n.kind) {
       case NeedKind.bed:
-        return context.start('mgBeds');
+        return context.goTo('mgBeds');
       case NeedKind.insurer:
         return context.open('mgLeaving');
       case NeedKind.nurse:
-        return context.start('mgDuty');
+        return context.goTo('mgDuty');
       case NeedKind.machine:
-        return context.start('mgMachines');
+        return context.goTo('mgMachines');
       case NeedKind.clean:
         if (await attempt(() => keep.done(n.kind)) && mounted) context.toast(w.hospitalCleanerCalled);
       case NeedKind.order:
@@ -66,14 +67,14 @@ class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words;
+    final w = context.words, noNames = RoleScope.of(context).seesNumbersOnly;
     return CarePage(
       'Asha Hospital',
       root: true,
       value: ref.watch(houseProvider),
       retry: () => ref.invalidate(houseProvider),
       acts: [
-        Act(w.hospitalLeaving, EmdIcons.house, () => context.open('mgLeaving')),
+        if (!noNames) Act(w.hospitalLeaving, EmdIcons.house, () => context.open('mgLeaving')),
         Act(w.hospitalTheatre, EmdIcons.clock, () => context.open('mgTheatre')),
         Act(w.hospitalWaste, EmdIcons.trash, () => context.open('mgWaste')),
       ],
@@ -96,7 +97,7 @@ class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy {
               const Gap.slab(),
               EmdTable<WardCount>(
                 rows: h.wards,
-                onOpen: (_) => context.start('mgBeds'),
+                onOpen: (_) => context.goTo('mgBeds'),
                 columns: [
                   EmdCol(w.hospitalWard, (c) => EmdCell(c.name, strong: true)),
                   EmdCol(w.hospitalBeds, WardBar.new, flex: 5),
@@ -115,7 +116,7 @@ class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy {
                 children: [
                   for (final n in h.needs)
                     EmdRow(
-                      w.hospitalNeed(n.kind.name, n.about),
+                      w.hospitalNeed(n.kind.name, noNames && n.isPatient ? w.hospitalAPatient : n.about),
                       obj: _obj(n.kind),
                       when: n.minutes == null ? null : w.hospitalMin(n.minutes!),
                       onPressed: busy ? null : () => _open(n),

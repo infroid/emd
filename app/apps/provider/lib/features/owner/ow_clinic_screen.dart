@@ -3,6 +3,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../app/words.dart';
+import '../../shared/care_page.dart';
 import '../../shared/role.dart';
 
 /// Everything about the clinic that is not the day itself. A doctor alone finds it all here, a clinic with a team has some of it as tabs.
@@ -38,11 +39,5 @@ class OwClinicScreen extends StatelessWidget {
   }
 
   static KeyItem _key(BuildContext context, String name, Obj obj, String page) =>
-      // somebody with the tab of the people goes there
-      KeyItem(
-        name,
-        obj: obj,
-        onPressed: () =>
-            page == 'owStaff' && RoleScope.of(context) == StaffRole.owner ? context.start(page) : context.open(page),
-      );
+      KeyItem(name, obj: obj, onPressed: () => context.goTo(page));
 }

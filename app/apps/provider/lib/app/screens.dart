@@ -16,6 +16,7 @@ import '../features/patients/routes.dart';
 import '../features/pharmacy/routes.dart';
 import '../features/setup/routes.dart';
 import '../features/store/routes.dart';
+import '../features/visits/routes.dart';
 
 /// Every screen for staff and for patients without the app. A feature adds its own in its `routes.dart`. Which app holds which of them
 /// is in `roles.dart`.
@@ -29,6 +30,7 @@ final List<EmdScreen> allScreens = [
   ...deskScreens(),
   ...ownerScreens(),
   ...nurseScreens(),
+  ...visitsScreens(),
   ...labScreens(),
   ...pharmacyScreens(),
   ...billingScreens(),
