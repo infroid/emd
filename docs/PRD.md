@@ -1,6 +1,6 @@
 # EaseMyDisease: product requirements
 
-_28 Dec 2026. This is the one PRD. It replaces the first-slice PRD of 24 Dec. Waiting for approval._
+_29 Dec 2026. This is the one PRD. It replaces the first-slice PRD of 24 Dec. Waiting for approval._
 
 **Goal in one line:** a patient tracks their whole health for free on their own phone and shares one page with their doctor. The doctor pays for the tool that brings the patient back at the right time.
 
@@ -41,8 +41,16 @@ All people, clinics, readings and studies in the pictures are made up.
 | **Aarav**, 35, diabetes and asthma, has a watch | One place for everything, and to know what matters today | Patient app |
 | **Sunita Deshmukh**, 52, diabetes and BP, chats on the phone all day | To know if dizziness is serious, without a trip | The web page behind the QR code, later the app |
 | **Priya**, looks after a child and a parent | One place for the family's papers and medicines | Patient app, family |
-| **Dr. Meera Nair**, solo doctor, 25 patients a day | To finish the prescription fast, and to know who got worse | Clinic app |
-| **Ramesh**, clinic helper | One list for bookings and walk-ins | Clinic app |
+| **Dr. Meera Nair**, solo doctor, 25 patients a day | To finish the prescription fast, and to know who got worse | Doctor app |
+| **Ramesh**, clinic helper | One list for bookings and walk-ins | Reception app |
+| **A nurse**, in a clinic, a ward or at a patient's home | The next task, and who needs help first | Nurse app |
+| **The owner** of a clinic, a hospital or several branches | Today's numbers and what waits for a yes | Owner app |
+
+**Five apps, one look:** Owner, Reception, Doctor, Nurse and Patient ([decision 28](decisions.md)). At the first start a doctor or nurse picks where they work (own practice, small clinic, hospital, at home) and sees only what belongs there.
+- **A solo doctor needs one app.** The owner's pages and the queue are inside the Doctor app.
+- **Smaller jobs live inside the five:** billing and pharmacy in Reception, lab reports in Doctor, lab work in Nurse, store and hospital manager in Owner.
+- **What ships first does not change:** Phase 1 still sells the follow-up loop to a solo doctor. All screens are drawn now, and later ones stay behind a switch.
+- Which place shows which screens: `docs/personas.md`, which comes with [PR 18](https://github.com/infroid/emd/pull/18).
 
 ---
 

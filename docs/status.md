@@ -3,8 +3,8 @@
 _Updated 29 Dec 2026_
 
 - **Now:** one final [PRD](PRD.md), one [tech page](architecture.md), and one detail page per module in [plan/index.html](plan/index.html) (open in a browser). Waiting for approval.
-- **Being built:** the full app UI in Flutter with made-up answers, no backend.
-- **Decisions:** 11 and 17 (Supabase in Mumbai stores, Cloudflare runs), 22 (one PRD), 23 (the look) and 26 (no WhatsApp) are decided. The rest wait for a yes: [decisions.md](decisions.md).
+- **Being built:** the UI of all five apps in Flutter with made-up answers, no backend (pull requests 13 and 16 to 18).
+- **Decisions:** 11 and 17 (Supabase in Mumbai stores, Cloudflare runs), 22 (one PRD), 23 (the look), 26 (no WhatsApp) and 28 (five apps) are decided. The rest wait for a yes: [decisions.md](decisions.md).
 - **Design:** soft neumorphic, 106 screens in `mockup/neu` (pull requests 9 and 10). Pull request 11 deletes the older looks. After a design change, retake the plan's pictures with `docs/plan/img/app-shots.mjs` and read the captions again.
 - **Unconfirmed:** solo clinic as the first customer, Hindi and English first, every price and target.
 - **Not started:** doctor interviews ([kit](interviews/guide.md)), [lawyer](reviews/lawyer-brief.md) and [clinician](reviews/clinician-brief.md) reviews. Hospital running cost is not modelled.
