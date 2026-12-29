@@ -99,7 +99,7 @@ class MachinesKeeper extends SampleDesk<List<Machine>> {
       obj: Obj.nebulizer,
     ),
     Machine('ventilator', 'Ventilator 2', 'ICU', 3, MachineWhy.calibration, booked: '14 Jun', obj: Obj.lungs),
-    Machine('lift', 'Lift B', 'House', 12, MachineWhy.contract, obj: Obj.hospital),
+    Machine('lift', 'Lift B', 'House', 12, MachineWhy.contract, obj: Obj.door),
     Machine('defibrillator', 'Defibrillator', 'ICU', 74, MachineWhy.daily),
   ];
   @override

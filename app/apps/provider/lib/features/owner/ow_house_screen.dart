@@ -29,13 +29,13 @@ class OwHouseScreen extends ConsumerWidget {
             EmdKeys.big([
               key(w.ownerBeds, Obj.bed, 'mgHome', const [NeedKind.bed, NeedKind.clean]),
               key(w.ownerTheatre, Obj.surgeon, 'mgTheatre'),
-              key(w.ownerDuty, Obj.people, 'mgDuty', const [NeedKind.nurse]),
-              key(w.ownerMachines, Obj.heartmonitor, 'mgMachines', const [NeedKind.machine]),
+              key(w.ownerDuty, Obj.roster, 'mgDuty', const [NeedKind.nurse]),
+              key(w.ownerMachines, Obj.wrench, 'mgMachines', const [NeedKind.machine]),
               key(w.ownerStore, Obj.box, 'skStock'),
               key(w.ownerWaste, Obj.bin, 'mgWaste'),
-              key(w.ownerPrices, Obj.receipt, 'owPrices'),
-              key(w.ownerSite, Obj.mobile, 'owSite'),
-              key(w.ownerRightsShort, Obj.lock, 'owRole'),
+              key(w.ownerPrices, Obj.pricetag, 'owPrices'),
+              key(w.ownerSite, Obj.website, 'owSite'),
+              key(w.ownerRightsShort, Obj.rulebook, 'owRole'),
             ]),
           ]),
           Pane([

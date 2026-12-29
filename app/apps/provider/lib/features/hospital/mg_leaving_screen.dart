@@ -37,7 +37,7 @@ class _MgLeavingScreenState extends ConsumerState<MgLeavingScreen> with Busy {
       panes: (context, all) {
         if (all.isEmpty) {
           return [
-            Pane([EmdEmpty(w.hospitalNoLeavers, obj: Obj.home)]),
+            Pane([EmdEmpty(w.hospitalNoLeavers, obj: Obj.door)]),
           ];
         }
         final now = all.where((l) => l.bed == _picked).firstOrNull ?? all.first;

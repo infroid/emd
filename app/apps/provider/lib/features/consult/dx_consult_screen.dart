@@ -172,7 +172,7 @@ class _Signed extends StatelessWidget {
   @override
   Widget build(BuildContext context) => EmdMoment(
     context.words.consultIsSigned,
-    obj: Obj.report,
+    obj: Obj.prescription,
     small: true,
     children: [
       EmdButton.secondary(

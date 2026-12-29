@@ -45,7 +45,7 @@ class _ChRulesScreenState extends ConsumerState<ChRulesScreen> {
       panes: (context, all) {
         if (all.isEmpty) {
           return [
-            Pane([EmdEmpty(w.chainNoRules, obj: Obj.lock)]),
+            Pane([EmdEmpty(w.chainNoRules, obj: Obj.rulebook)]),
           ];
         }
         final now = all.where((r) => r.name == _picked).firstOrNull ?? all.first;

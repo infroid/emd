@@ -61,7 +61,7 @@ class _LbMachinesScreenState extends ConsumerState<LbMachinesScreen> with Busy {
       value: ref.watch(_machinesProvider),
       retry: () => ref.invalidate(_machinesProvider),
       panes: (context, all) => [
-        if (all.isEmpty) Pane([EmdEmpty(w.labNoMachines, obj: Obj.lab)]),
+        if (all.isEmpty) Pane([EmdEmpty(w.labNoMachines, obj: Obj.microscope)]),
         for (final m in all)
           Pane([
             EmdSlab.pad(

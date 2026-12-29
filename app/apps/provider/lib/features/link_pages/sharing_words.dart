@@ -21,7 +21,7 @@ extension SharingWords on BuildContext {
 extension RecordKindPicture on RecordKind {
   Obj get obj => switch (this) {
     RecordKind.opConsultation => Obj.stethoscope,
-    RecordKind.prescription => Obj.pdf,
+    RecordKind.prescription => Obj.prescription,
     RecordKind.diagnosticReport => Obj.lab,
     RecordKind.wellness => Obj.glucose,
     RecordKind.immunization => Obj.injection,

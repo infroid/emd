@@ -41,7 +41,7 @@ class SuCheckScreen extends StatelessWidget {
         EmdSigns([
           SignItem(w.setupQueue, obj: Obj.people, tone: Tone.act),
           SignItem(w.setupDrafts, obj: Obj.report, tone: Tone.act),
-          SignItem(w.setupSigning, obj: Obj.lock, tone: Tone.warn),
+          SignItem(w.setupSigning, obj: Obj.sign, tone: Tone.warn),
         ]),
       ],
     );

@@ -24,9 +24,9 @@ class PricesKeeper extends SampleDesk<List<Price>> {
   List<Price> filled() => const [
     Price('visits', 'First visit', 500, Obj.stethoscope),
     Price('visits', 'Follow-up in 7 days', 0, Obj.calendar),
-    Price('visits', 'Child, first visit', 600, Obj.people),
+    Price('visits', 'Child, first visit', 600, Obj.teddy),
     Price('care', 'ECG', 300, Obj.heartmonitor),
-    Price('care', 'Dressing', 150, Obj.patch),
+    Price('care', 'Dressing', 150, Obj.bandage),
     Price('care', 'Nebuliser', 120, Obj.nebulizer),
     Price('papers', 'Fitness certificate', 200, Obj.report),
   ];

@@ -62,7 +62,7 @@ class _NuHandoverScreenState extends ConsumerState<NuHandoverScreen> {
         if (_done) {
           return [
             Pane([
-              EmdMoment(w.nurseHandedOver, obj: Obj.people, words: w.nurseHandedWhat),
+              EmdMoment(w.nurseHandedOver, obj: Obj.clipboard, words: w.nurseHandedWhat),
               const Gap(),
               EmdButton.secondary(w.undo, wide: true, onPressed: () => setState(() => _done = false)),
             ]),

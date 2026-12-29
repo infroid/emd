@@ -35,7 +35,7 @@ class _OwPricesScreenState extends ConsumerState<OwPricesScreen> with Busy {
       acts: [Act(w.ownerRateCard, EmdIcons.printer, () => context.toast(w.printing))],
       panes: (context, all) => [
         Pane([
-          if (all.isEmpty) EmdEmpty(w.ownerNoPrices, obj: Obj.receipt),
+          if (all.isEmpty) EmdEmpty(w.ownerNoPrices, obj: Obj.pricetag),
           for (final (i, group) in {for (final p in all) p.group}.indexed) ...[
             EmdSection(w.ownerPriceGroup(group), first: i == 0),
             EmdSlab(
@@ -56,7 +56,7 @@ class _OwPricesScreenState extends ConsumerState<OwPricesScreen> with Busy {
         ], flex: 3),
         Pane([
           // For a lawyer to confirm: rates on display in Marathi, Hindi and English, by the new law of Maharashtra.
-          EmdMoment(w.ownerCardTitle, obj: Obj.receipt, words: w.ownerCardWhat, small: true),
+          EmdMoment(w.ownerCardTitle, obj: Obj.pricetag, words: w.ownerCardWhat, small: true),
         ], flex: 2),
       ],
     );

@@ -18,7 +18,7 @@ enum HomeWork {
   vitals(Obj.cuff),
   injection(Obj.injection, ordered: true),
   drip(Obj.iv, ordered: true),
-  dressing(Obj.patch),
+  dressing(Obj.bandage),
   sample(Obj.vial, ordered: true),
   check(Obj.stethoscope);
 

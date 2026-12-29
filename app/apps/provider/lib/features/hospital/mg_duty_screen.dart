@@ -30,7 +30,7 @@ class _MgDutyScreenState extends ConsumerState<MgDutyScreen> with Busy {
       panes: (context, duty) {
         if (duty.rows.isEmpty) {
           return [
-            Pane([EmdEmpty(w.hospitalNoWards, obj: Obj.people)]),
+            Pane([EmdEmpty(w.hospitalNoWards, obj: Obj.roster)]),
           ];
         }
         final gap = duty.gaps.firstOrNull;

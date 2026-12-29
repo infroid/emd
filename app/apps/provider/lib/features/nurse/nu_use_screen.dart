@@ -22,8 +22,8 @@ class _NuUseScreenState extends ConsumerState<NuUseScreen> {
   static const _things = [
     ('IV line', Obj.iv, 18),
     ('Syringe 5 ml', Obj.injection, 40),
-    ('Dressing', Obj.patch, 22),
-    ('Gloves, pair', Obj.box, 60),
+    ('Dressing', Obj.bandage, 22),
+    ('Gloves, pair', Obj.gloves, 60),
   ];
   final _used = <String, int>{};
 

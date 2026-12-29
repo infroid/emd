@@ -26,7 +26,7 @@ String addressOf(EmdScreen screen) {
 /// `--dart-define=ONLY=rx,rxDetail` does only these. [signs] are the screens where someone gives consent or signs: they may have more words.
 void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app, {Set<String> signs = const {}}) {
   setUpAll(loadLetters);
-  for (final screen in _chosen(screens)) {
+  for (final screen in chosenScreens(screens)) {
     group(screen.name!, () {
       final first = addressOf(screen);
       testWidgets('keeps to the limits of the look', (tester) async {
@@ -63,7 +63,7 @@ void testEveryScreen(List<EmdScreen> screens, Widget Function(String first) app,
 /// there at once, but there is still one filled button and nothing to press that is too small or has no name.
 void testEveryScreenWide(List<EmdScreen> screens, Widget Function(String first) app, {int mostWords = 190}) {
   setUpAll(loadLetters);
-  for (final screen in _chosen(screens)) {
+  for (final screen in chosenScreens(screens)) {
     group('${screen.name} on a computer', () {
       final first = addressOf(screen);
       for (final (words, size, dark) in [
@@ -96,7 +96,7 @@ void drawEveryScreen(List<EmdScreen> screens, Widget Function(String first) app)
   const edges = bool.fromEnvironment('EDGES'), hindi = bool.fromEnvironment('HINDI');
   if (out.isEmpty) return;
   setUpAll(loadLetters);
-  for (final screen in _chosen(screens)) {
+  for (final screen in chosenScreens(screens)) {
     for (final dark in [if (side != 'dark') false, if (side != 'light') true]) {
       testWidgets('${screen.name} ${dark ? 'dark' : 'light'}', (tester) async {
         const size = width >= 900
@@ -141,5 +141,7 @@ Future<void> savePicture(WidgetTester tester, String path) => tester.runAsync(()
 });
 
 const _only = String.fromEnvironment('ONLY');
-Iterable<EmdScreen> _chosen(List<EmdScreen> screens) =>
+
+/// The screens that `ONLY` names, or all.
+Iterable<EmdScreen> chosenScreens(List<EmdScreen> screens) =>
     _only.isEmpty ? screens : screens.where((s) => _only.split(',').contains(s.name));
