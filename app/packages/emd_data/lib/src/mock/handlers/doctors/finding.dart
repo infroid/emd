@@ -74,7 +74,13 @@ Object? _search(MockCall c) {
   ];
   final all = c.asked('freeToday') ? free : found;
   mergeSort(all, compare: (a, b) => _rank(c, a).compareTo(_rank(c, b)));
-  return {...pageOf(c, all), 'total': all.length, 'freeTodayCount': free.length, 'cities': _cities(c), 'city': ?_where(c)};
+  return {
+    ...pageOf(c, all),
+    'total': all.length,
+    'freeTodayCount': free.length,
+    'cities': _cities(c),
+    'city': ?_where(c),
+  };
 }
 
 bool _freeToday(MockCall c, Json doctor) => switch (doctor['nextFreeAt']) {

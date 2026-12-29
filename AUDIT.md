@@ -436,7 +436,7 @@ The full list, with the place in the code for each point, is in [`app/OPEN.md`](
 | 10 screens at computer width | Queue and beds use the space, bills do not (R17) |
 | The project's own tests | All pass: 1,407 for staff, 872 for patients |
 | Outside sources, opened on 29 Dec 2026 | Linked where used. NABH: 6th edition standards for hospitals, January 2025. Rivals were read on their own web pages, not tried |
-| After building, 30 December: every screen of all five apps by the project's own tests, on a phone, a small phone with large letters and a computer, light and dark, in English and Hindi, and without internet | All pass: 1,946 for staff, 911 for patients, and the data behind them |
+| After building, 30 December: every screen of all five apps by the project's own tests, on a phone, a small phone with large letters and a computer, light and dark, in English and Hindi, and without internet | All pass: 1,948 for staff, 911 for patients, and the data behind them |
 | New steps were walked by tests, such as code to records, order cancelled, "worse" to the doctor, sulfa stopped on the ward | Pass |
 
 **Not checked:** a real phone, a screen reader, the Hindi texts, slow or no internet by hand, real users, a clinician, a lawyer. No robot walk was repeated after building. The console of EMD's own people is not one of the five apps and was left out. The people in the texts above are made up.
