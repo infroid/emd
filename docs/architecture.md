@@ -404,7 +404,8 @@ At ₹90 to the dollar 🟡. Prices read on 28 Dec 2026 ✅, usage is a guess �
 | Service | Cost 🟡 | Verdict |
 |---|---|---|
 | WhatsApp | ₹399 a doctor a month | **Dropped.** The app and the website do the same |
-| SMS, also for sign-in codes | ₹0.20 each, and ₹5,900 a year to register | **Dropped, needs a yes.** Google, Apple, passkey or email code |
+| SMS, also for sign-in codes | ₹0.20 each, and ₹5,900 a year to register | **Dropped.** Google, Apple, passkey or email code |
+| Proof of a phone number, only when needed | ₹0: the person sends us a WhatsApp message, [not charged by Meta](plan/sources.html#wa-service-messages-paid) ✅. Needs one spare Indian number | **Optional.** [How it works](plan/core.html#phone-check) |
 | App notices, calendar entries | ₹0 | **Keep** |
 | Speech for dictation | ₹404 a doctor a month | **Keep.** It is what the doctor pays for. The open model is tested first |
 | Language model for the draft | ₹412 a doctor a month | **Keep.** Same reason |

@@ -306,7 +306,7 @@ A patient can connect their own AI assistant through MCP, the standard plug for 
 
 ## 10. The clinic loop
 
-The first thing we sell. **A patient reaches EMD in two ways only: the app or the website.** No WhatsApp, no SMS ([decisions 26 and 27](decisions.md)).
+The first thing we sell. **A patient reaches EMD in two ways only: the app or the website.** No WhatsApp, no SMS ([decisions 26 and 27](decisions.md)). One exception, only when a phone number must be proven: the person sends us one ready message ([decision 29](decisions.md)).
 
 <table><tr>
 <td><img src="plan/img/app/pxBook.webp" width="190" alt="The clinic's booking page: one doctor, three free times"><br><b>1 · Book</b><br>App or web page</td>
@@ -548,8 +548,7 @@ All targets 🟡, never on a child's profile. **How we count the tracker:** afte
 1. Yes or no to Flutter for the apps ([decision 16](decisions.md)).
 2. Can you introduce 5 to 10 doctors? Everything about "doctors want" is a guess until then.
 3. Is a solo clinic the right first customer, or is a hospital already waiting?
-4. Yes or no to sign-in without SMS codes ([decision 27](decisions.md))?
-5. Who is on the team, and how many hours a week? Dates come after this.
+4. Who is on the team, and how many hours a week? Dates come after this.
 
 **To find out ourselves**
 - Do Noise, boAt and Titan watches share data with Health Connect? Buy three and test.
