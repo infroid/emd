@@ -8,10 +8,9 @@ import 'models/account_deletion.dart' as models show AccountDeletion;
 import 'models/activity_page.dart' as models show ActivityPage;
 import 'models/contact.dart' as models show Contact;
 import 'models/contact_request.dart' as models show ContactRequest;
-import 'models/email_link.dart' as models show EmailLink;
-import 'models/email_link_request.dart' as models show EmailLinkRequest;
+import 'models/email_code.dart' as models show EmailCode;
+import 'models/email_code_request.dart' as models show EmailCodeRequest;
 import 'models/family.dart' as models show Family;
-import 'models/finish_sign_up_request.dart' as models show FinishSignUpRequest;
 import 'models/medical_id.dart' as models show MedicalId;
 import 'models/medical_id_request.dart' as models show MedicalIdRequest;
 import 'models/medical_id_shown.dart' as models show MedicalIdShown;
@@ -20,7 +19,6 @@ import 'models/notification_page.dart' as models show NotificationPage;
 import 'models/person.dart' as models show Person;
 import 'models/person_request.dart' as models show PersonRequest;
 import 'models/person_settings.dart' as models show PersonSettings;
-import 'models/phone_code.dart' as models show PhoneCode;
 import 'models/read_all_request.dart' as models show ReadAllRequest;
 import 'models/search_kind.dart' as models show SearchKind;
 import 'models/search_results.dart' as models show SearchResults;
@@ -33,16 +31,17 @@ import 'models/sign_in_result.dart' as models show SignInResult;
 import 'models/sign_up.dart' as models show SignUp;
 import 'models/sign_up_request.dart' as models show SignUpRequest;
 import 'models/signed_in_device.dart' as models show SignedInDevice;
+import 'models/verify_email_code_request.dart' as models show VerifyEmailCodeRequest;
 
 class MeClient {
   MeClient(this._transport);
 
   final Dio _transport;
 
-  /// Send a link to sign in or sign up with
+  /// Send a 6-digit code to sign in or sign up with
   ///
-  /// Works without a session. Also sends the next link; a new one ends the last one. The answer is the same whether there is an account or not, so nobody can find out who has one. The token in the link goes to `signIn`. Codes: `invalid_email`, `resend_too_early` (before `resendAt`).
-  Future<models.EmailLink> sendEmailLink({
+  /// Works without a session. Also sends the next code; a new one ends the last one and gives all tries back. The answer is the same whether there is an account or not, so nobody can find out who has one. No code ever goes out by SMS. Codes: `invalid_email`, `resend_too_early` (before `resendAt`), `too_many_codes` (this address got too many today).
+  Future<models.EmailCode> sendEmailCode({
     Map<String, Object?> extra = const {
       "openapi.servers": [
         {"url": "/"},
@@ -52,7 +51,7 @@ class MeClient {
     },
     CancelToken? cancelToken,
     Options? options,
-    required models.EmailLinkRequest body,
+    required models.EmailCodeRequest body,
   }) async {
     final _options = (options ?? Options()).copyWith(
       method: "POST",
@@ -67,17 +66,57 @@ class MeClient {
       validateStatus: (status) => status != null && (status == 200),
     );
     final response = await _transport.request<dynamic>(
-      "/email-links",
+      "/email-codes",
       options: _options,
       data: convert.jsonEncode(body),
       cancelToken: cancelToken,
     );
-    return models.EmailLink.fromJson(response.data as Map<String, Object?>);
+    return models.EmailCode.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// Show who you are, with ABHA, Google, Apple or an email link
+  /// Check the code
   ///
-  /// Works without a session. Someone with an account is signed in. Anyone else gets a sign-up to finish. With ABHA the check of the area `abha` comes first, also without a session: `startAbhaCheck` and `verifyAbhaCode`, and `createAbha` for a new one. In the 14 days after `deleteAccount` it answers with a sign-up too, name and number filled in: the consent was taken back, so the person agrees again, and finishing it brings the account back. Codes: `proof_refused` (the proof is wrong, too old or was used already), `link_ended` (the email link ran out, was used, or a newer one was sent).
+  /// Works without a session. The `id` of the right one then goes to `signIn` as the proof. Codes: `code_wrong` (one try less: the app takes one off `triesLeft`), `code_locked` (no tries left), `code_ended` (it ran out, was used, or a newer one was sent).
+  Future<models.EmailCode> verifyEmailCode({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [],
+      "openapi.securitySchemes": {},
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String codeId,
+    required models.VerifyEmailCodeRequest body,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(codeId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      contentType: "application/json",
+      headers: {
+        for (final entry in (options?.headers ?? const <String, Object?>{}).entries)
+          if (entry.key.toLowerCase() != 'content-type') entry.key: entry.value,
+        'Accept': "application/json",
+      },
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/email-codes/" + Uri.encodeComponent(codeId) + "/verify",
+      options: _options,
+      data: convert.jsonEncode(body),
+      cancelToken: cancelToken,
+    );
+    return models.EmailCode.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// Show who you are, with ABHA, Google, Apple or a code by email
+  ///
+  /// Works without a session. Someone with an account is signed in. Anyone else gets a sign-up to finish. With ABHA the check of the area `abha` comes first, also without a session: `startAbhaCheck` and `verifyAbhaCode`, and `createAbha` for a new one. In the 14 days after `deleteAccount` it answers with a sign-up too, name and number filled in: the consent was taken back, so the person agrees again, and finishing it brings the account back. Codes: `proof_refused` (the proof is wrong, too old or was used already).
   Future<models.SignInResult> signIn({
     Map<String, Object?> extra = const {
       "openapi.servers": [
@@ -113,7 +152,7 @@ class MeClient {
 
   /// Save the name, the number and the consents of a new person
   ///
-  /// Works without a session. Comes before any code is sent, so the number is only used after the person agreed. Another number is saved the same way, and ends the code sent to the last one. Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone), `consent_missing` (adult or health_data is not ticked), `sign_up_ended` (sign in again to start over).
+  /// Works without a session, and can be called again until the sign-up is finished. The number is only a way to reach the person. Nothing proves it here, so it opens no record and joins no booking. Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone), `consent_missing` (adult or health_data is not ticked), `sign_up_ended` (sign in again to start over).
   Future<models.SignUp> agreeToSignUp({
     Map<String, Object?> extra = const {
       "openapi.servers": [
@@ -151,10 +190,10 @@ class MeClient {
     return models.SignUp.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// Send a 6-digit code to the number of the sign-up
+  /// Open the account and sign in
   ///
-  /// Works without a session. Also sends the next code; a new one ends the last one and gives all tries back. Codes: `consent_missing` (`agreeToSignUp` has to come first), `resend_too_early` (before `resendAt`), `too_many_codes` (this number got too many today), `sign_up_ended`.
-  Future<models.PhoneCode> sendPhoneCode({
+  /// Works without a session. Codes: `consent_missing` (`agreeToSignUp` has to come first), `sign_up_ended`.
+  Future<models.Session> finishSignUp({
     Map<String, Object?> extra = const {
       "openapi.servers": [
         {"url": "/"},
@@ -177,48 +216,8 @@ class MeClient {
       validateStatus: (status) => status != null && (status == 200),
     );
     final response = await _transport.request<dynamic>(
-      "/sign-ups/" + Uri.encodeComponent(signUpId) + "/phone-codes",
-      options: _options,
-      cancelToken: cancelToken,
-    );
-    return models.PhoneCode.fromJson(response.data as Map<String, Object?>);
-  }
-
-  /// Check the code, open the account and sign in
-  ///
-  /// Works without a session. Nothing is opened without the right code, or a number that was checked before. Codes: `code_wrong` (one try less: the app takes one off `triesLeft`), `code_locked` (no tries left), `code_expired`, `code_missing` (the number still needs one), `consent_missing`, `sign_up_ended`.
-  Future<models.Session> finishSignUp({
-    Map<String, Object?> extra = const {
-      "openapi.servers": [
-        {"url": "/"},
-      ],
-      "openapi.security": [],
-      "openapi.securitySchemes": {},
-    },
-    CancelToken? cancelToken,
-    Options? options,
-    required String signUpId,
-    required models.FinishSignUpRequest body,
-  }) async {
-    if (const {'', '.', '..'}.contains(Uri.encodeComponent(signUpId))) {
-      throw ArgumentError('Invalid path segment.');
-    }
-    final _options = (options ?? Options()).copyWith(
-      method: "POST",
-      responseType: ResponseType.json,
-      extra: {...?options?.extra, ...extra},
-      contentType: "application/json",
-      headers: {
-        for (final entry in (options?.headers ?? const <String, Object?>{}).entries)
-          if (entry.key.toLowerCase() != 'content-type') entry.key: entry.value,
-        'Accept': "application/json",
-      },
-      validateStatus: (status) => status != null && (status == 200),
-    );
-    final response = await _transport.request<dynamic>(
       "/sign-ups/" + Uri.encodeComponent(signUpId) + "/finish",
       options: _options,
-      data: convert.jsonEncode(body),
       cancelToken: cancelToken,
     );
     return models.Session.fromJson(response.data as Map<String, Object?>);

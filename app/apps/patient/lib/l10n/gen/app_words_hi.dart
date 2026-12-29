@@ -8782,7 +8782,7 @@ class AppWordsHi extends AppWords {
   String get startEmail => 'ईमेल';
 
   @override
-  String get startEmailHow => 'हम एक लिंक भेजते हैं, पासवर्ड नहीं चाहिए।';
+  String get startEmailHow => 'हम एक कोड भेजते हैं, पासवर्ड नहीं चाहिए।';
 
   @override
   String get startEmailWrong => 'सही ईमेल पता लिखें';
@@ -8791,64 +8791,16 @@ class AppWordsHi extends AppWords {
   String get startEmailWait => 'थोड़ा रुकें, फिर दोबारा भेजें';
 
   @override
-  String get startSendLink => 'लिंक भेजें';
-
-  @override
   String get startSending => 'भेज रहे हैं…';
 
   @override
   String get startOtherWays => 'साइन इन के दूसरे तरीके';
 
   @override
-  String get startCheckEmail => 'अपना ईमेल देखें';
-
-  @override
-  String get startLinkSent => 'लिंक भेज दिया गया है';
-
-  @override
-  String get startNotYet => 'अभी साइन इन नहीं हुआ';
-
-  @override
-  String startWorksUntil(String time) {
-    return '$time तक चलेगा';
-  }
-
-  @override
-  String get startOnlyLast => 'सिर्फ़ आखिरी लिंक चलेगा';
-
-  @override
-  String get startSendAgain => 'फिर से भेजें';
-
-  @override
-  String startSendAgainIn(String time) {
-    return '$time में फिर से भेजें';
-  }
-
-  @override
-  String get startLinkAgain => 'नया लिंक भेज दिया गया';
-
-  @override
-  String get startChangeEmail => 'ईमेल बदलें';
-
-  @override
-  String get startPreviewLink => 'कोई ईमेल नहीं जाता। यह उस लिंक की जगह है।';
-
-  @override
-  String get startOpenLink => 'लिंक खोलें';
-
-  @override
   String get startSigningIn => 'साइन इन हो रहा है…';
 
   @override
   String get startNotIn => 'साइन इन नहीं हुआ';
-
-  @override
-  String get startLinkEnded => 'लिंक का समय खत्म हो गया या वह इस्तेमाल हो चुका है।';
-
-  @override
-  String startLinkEndedTo(String email) {
-    return '$email पर भेजा लिंक खत्म हो गया या इस्तेमाल हो चुका है।';
-  }
 
   @override
   String get startTryOther => 'फिर कोशिश करें, या दूसरा तरीका चुनें।';
@@ -8892,7 +8844,7 @@ class AppWordsHi extends AppWords {
   String get startPhoneWrong => 'नंबर जाँचें, सिर्फ़ अंक लिखें';
 
   @override
-  String get startPhoneChecked => 'पहले से जाँचा हुआ। नए नंबर के लिए कोड चाहिए।';
+  String get startPhoneChecked => 'ABHA का जाँचा हुआ';
 
   @override
   String get startEmailFixed => 'जाँचा हुआ, यहाँ नहीं बदल सकते';
@@ -8995,9 +8947,6 @@ class AppWordsHi extends AppWords {
   String get startComplaint => 'शिकायत';
 
   @override
-  String get startAgreeSend => 'सहमत, कोड भेजें';
-
-  @override
   String get startAgreeFinish => 'सहमत, पूरा करें';
 
   @override
@@ -9031,6 +8980,12 @@ class AppWordsHi extends AppWords {
 
   @override
   String get startLanguage => 'भाषा';
+
+  @override
+  String get startSendCode => 'कोड भेजें';
+
+  @override
+  String get startPhoneRead => 'एक बार फिर पढ़ लें। इस पर कोई कोड नहीं जाता।';
 
   @override
   String get trackTitle => 'आपकी सेहत';

@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/phone_number.dart';
 
-/// How somebody comes in: a `SignInWay`, and what proves who they are when that is known already (the token of a link, an ABHA check).
+/// How somebody comes in: a `SignInWay`, and what proves who they are when that is known already (a code by email or an ABHA check that was right).
 typedef Arrival = ({String via, String? proof});
 
 /// Asks Google or Apple who the person is. Null when they changed their mind. With the pretend server any text is a proof; a real one
@@ -38,7 +38,7 @@ final noticeInForceProvider = FutureProvider.autoDispose<NoticeVersion>((ref) as
   return all.where((n) => n.kind == NoticeKind.privacyNotice && holds(n)).firstOrNull ?? (throw const ServerDown());
 });
 
-enum SignUpStep { number, consent, code }
+enum SignUpStep { number, consent }
 
 /// What the person wrote and ticked so far. Nothing is ticked beforehand.
 @immutable
@@ -49,7 +49,6 @@ class SignUpForm {
     required this.typed,
     this.ticked = const {},
     this.step = SignUpStep.number,
-    this.code,
     this.busy = false,
   });
   final String name;
@@ -59,9 +58,6 @@ class SignUpForm {
   final String typed;
   final Set<SignUpConsent> ticked;
   final SignUpStep step;
-
-  /// The last code that was sent.
-  final PhoneCode? code;
 
   /// The server has not answered yet. Until then nobody goes back, or the answer would open a page they have left.
   final bool busy;
@@ -77,7 +73,6 @@ class SignUpForm {
     String? typed,
     Set<SignUpConsent>? ticked,
     SignUpStep? step,
-    PhoneCode? code,
     bool? busy,
   }) => SignUpForm(
     name: name ?? this.name,
@@ -85,14 +80,13 @@ class SignUpForm {
     typed: typed ?? this.typed,
     ticked: ticked ?? this.ticked,
     step: step ?? this.step,
-    code: code ?? this.code,
     busy: busy ?? this.busy,
   );
 }
 
 final signUpForm = NotifierProvider.autoDispose.family<SignUpNotifier, SignUpForm, SignUp>(SignUpNotifier.new);
 
-/// Number, consent, code. The number goes to the server only together with the consent, and a code is only sent after that.
+/// Number, then consent. The number goes to the server only together with the consent. It is a way to reach the person and proves nothing.
 class SignUpNotifier extends Notifier<SignUpForm> {
   SignUpNotifier(this.signUp);
   final SignUp signUp;
@@ -105,7 +99,7 @@ class SignUpNotifier extends Notifier<SignUpForm> {
     return SignUpForm(name: signUp.name ?? '', country: country, typed: typed);
   }
 
-  /// This very number was checked before, by ABHA or for an account that comes back.
+  /// ABHA checked this very number.
   bool get checked => signUp.phoneChecked && state.phone == signUp.phone;
 
   void write({String? name, DialCode? country, String? typed}) =>
@@ -118,9 +112,9 @@ class SignUpNotifier extends Notifier<SignUpForm> {
 
   void back() => state.busy ? null : goTo(SignUpStep.values[state.step.index - 1]);
 
-  /// Keeps what was agreed to, and has the code sent. True: the number was checked before, so the account is open now.
-  Future<bool> agree(NoticeVersion notice, {required String language}) => _alone(() async {
-    final answer = await _people.agreeToSignUp(
+  /// Keeps what was agreed to, and opens the account and the session.
+  Future<void> agree(NoticeVersion notice, {required String language}) => _alone(() async {
+    await _people.agreeToSignUp(
       signUp.id,
       SignUpRequest(
         name: state.name.trim(),
@@ -130,36 +124,7 @@ class SignUpNotifier extends Notifier<SignUpForm> {
         noticeLanguage: AppLanguage.fromJson(language),
       ),
     );
-    if (!ref.mounted) return false;
-    if (answer.phoneChecked) {
-      await _people.finishSignUp(signUp.id);
-      return true;
-    }
-    if (!_codeIsNew) await sendCode();
-    if (ref.mounted) goTo(SignUpStep.code);
-    return false;
-  });
-
-  /// Another one for the same number is refused so soon, and the last one still works.
-  bool get _codeIsNew =>
-      state.code?.phone == state.phone && ref.read(clockProvider).now().isBefore(state.code!.resendAt);
-
-  Future<PhoneCode> sendCode() async {
-    final sent = await _people.sendPhoneCode(signUp.id);
-    if (ref.mounted) state = state.copyWith(code: sent);
-    return sent;
-  }
-
-  /// Opens the account and the session. A wrong code costs a try, also for whoever goes back and comes here again.
-  Future<void> finish(String code) => _alone(() async {
-    try {
-      await _people.finishSignUp(signUp.id, code: code);
-    } on Refused catch (e) {
-      final sent = ref.mounted ? state.code : null;
-      if (e.code == 'code_wrong') state = state.copyWith(code: sent?.withTries(sent.triesLeft - 1));
-      if (e.code == 'code_locked') state = state.copyWith(code: sent?.withTries(0));
-      rethrow;
-    }
+    if (ref.mounted) await _people.finishSignUp(signUp.id);
   });
 
   Future<T> _alone<T>(Future<T> Function() work) async {
@@ -170,8 +135,4 @@ class SignUpNotifier extends Notifier<SignUpForm> {
       if (ref.mounted) state = state.copyWith(busy: false);
     }
   }
-}
-
-extension on PhoneCode {
-  PhoneCode withTries(int left) => PhoneCode(phone: phone, expiresAt: expiresAt, resendAt: resendAt, triesLeft: left);
 }

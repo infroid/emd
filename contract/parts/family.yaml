@@ -26,7 +26,8 @@ paths:
       summary: Let somebody look after this person
       description: |
         This is the consent of the person. Nothing is shown before the other one has accepted. The person sends the link themselves. It only
-        works for an account with this phone number, so whoever else gets it sees nothing.
+        works for an account with this phone number. That stops a mistake, not somebody who types this number into their own account: signing
+        in proves no number.
         Codes: `no_items`, `own_number`, `already_carer`, `invalid_fields` with `fields` holding `phone`.
       parameters:
         - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }

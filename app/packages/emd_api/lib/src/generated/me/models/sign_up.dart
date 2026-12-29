@@ -5,7 +5,7 @@ class SignUp {
   const SignUp({
     required this.id,
 
-    /// As Google, Apple or ABHA gave it, until the person changes it. An email link gives none
+    /// As Google, Apple or ABHA gave it, until the person changes it. A code by email gives none
     this.name,
 
     /// Already checked, so it cannot be changed here. ABHA gives none
@@ -14,7 +14,7 @@ class SignUp {
     /// With country code and no spaces, for example +910000000010. ABHA fills it in
     this.phone,
 
-    /// This very number was checked before, by ABHA or for an account that is coming back. Any other one needs a code
+    /// ABHA checked this very number. Any other one is only what the person typed
     required this.phoneChecked,
     this.additionalProperties = const {},
   });
@@ -33,7 +33,7 @@ class SignUp {
 
   final String id;
 
-  /// As Google, Apple or ABHA gave it, until the person changes it. An email link gives none
+  /// As Google, Apple or ABHA gave it, until the person changes it. A code by email gives none
   final String? name;
 
   /// Already checked, so it cannot be changed here. ABHA gives none
@@ -42,7 +42,7 @@ class SignUp {
   /// With country code and no spaces, for example +910000000010. ABHA fills it in
   final String? phone;
 
-  /// This very number was checked before, by ABHA or for an account that is coming back. Any other one needs a code
+  /// ABHA checked this very number. Any other one is only what the person typed
   final bool phoneChecked;
 
   static const _knownKeys = <String>{"id", "name", "email", "phone", "phoneChecked"};

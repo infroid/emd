@@ -1,4 +1,5 @@
 import '../../mock_server.dart';
+import '../me/person.dart' show phoneFault;
 
 /// Who is next, who comes after, and who walked in.
 final Map<String, Handler> dayHandlers = {'getClinicDay': dayOf, 'addWalkIn': _addWalkIn, 'takeNext': _takeNext};
@@ -52,11 +53,21 @@ Json queueUp(MockCall c, Json place, {Json onFile = const {}}) {
 }
 
 Object? _addWalkIn(MockCall c) {
-  final name = words(c.body['name']), reason = words(c.body['reason']);
-  if (name.isEmpty) throw const No.fields({'name': 'required'});
+  final name = words(c.body['name']), reason = words(c.body['reason']), guardian = words(c.body['guardian']);
+  final phone = c.body['phone'], age = c.body['age'] as int?;
+  final fields = {
+    if (name.isEmpty) 'name': 'required',
+    if (phone != null) 'phone': ?phoneFault(phone),
+    if (age != null && (age < 0 || age > 120)) 'age': 'invalid',
+  };
+  if (fields.isNotEmpty) throw No.fields(fields);
   return queueUp(c, {
     'startsAt': takeTime(c),
     'name': name,
+    'phone': ?phone,
+    'age': ?age,
+    'sex': ?c.body['sex'],
+    if (guardian.isNotEmpty) 'guardian': guardian,
     if (reason.isNotEmpty) 'reason': reason,
     'bookedBy': 'walk_in',
     'fee': {'amountPaise': 40000, 'state': 'waiting'},

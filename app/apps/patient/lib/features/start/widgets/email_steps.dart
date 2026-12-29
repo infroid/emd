@@ -5,13 +5,15 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
-import '../../../shared/every_second.dart';
+import '../../../shared/code_sheet.dart';
 
-/// Where the sign-in link goes.
+/// Where the code goes.
 class EmailStep extends ConsumerStatefulWidget {
-  const EmailStep({super.key, this.start = '', required this.onSent, required this.onOther});
-  final String start;
-  final void Function(EmailLink link) onSent;
+  const EmailStep({super.key, this.last, required this.onSent, required this.onOther});
+
+  /// The last code that was sent, for whoever came back to change the address.
+  final EmailCode? last;
+  final void Function(EmailCode code) onSent;
   final VoidCallback onOther;
 
   @override
@@ -19,7 +21,7 @@ class EmailStep extends ConsumerStatefulWidget {
 }
 
 class _EmailStepState extends ConsumerState<EmailStep> {
-  late var _email = widget.start;
+  late var _email = widget.last?.email ?? '';
   final _focus = FocusNode();
   String? _fault;
   var _busy = false;
@@ -39,10 +41,14 @@ class _EmailStepState extends ConsumerState<EmailStep> {
   Future<void> _send() async {
     final w = context.words, email = _email.trim();
     if (!_looksLikeEmail(email)) return _refuse(w.startEmailWrong);
+    // so soon after the last one another is refused, and the last one still works
+    if (widget.last case final last? when last.email == email.toLowerCase()) {
+      if (ref.read(clockProvider).now().isBefore(last.resendAt)) return widget.onSent(last);
+    }
     setState(() => _busy = true);
     try {
-      final link = await ref.read(personRepository).sendEmailLink(email);
-      if (mounted) widget.onSent(link);
+      final code = await ref.read(personRepository).sendEmailCode(email);
+      if (mounted) widget.onSent(code);
     } on Failure catch (e) {
       if (!mounted) return;
       switch (e) {
@@ -50,6 +56,8 @@ class _EmailStepState extends ConsumerState<EmailStep> {
           _refuse(w.startEmailWrong);
         case Refused(code: 'resend_too_early'):
           _refuse(w.startEmailWait);
+        case Refused(code: 'too_many_codes'):
+          _refuse(w.codeTooMany);
         default:
           context.toastFailure(e);
       }
@@ -69,7 +77,7 @@ class _EmailStepState extends ConsumerState<EmailStep> {
       title: w.startYourEmail,
       sub: w.startEmailHow,
       foot: [
-        if (_busy) EmdWait(w.startSending) else EmdButton(w.startSendLink, onPressed: _send),
+        if (_busy) EmdWait(w.startSending) else EmdButton(w.startSendCode, onPressed: _send),
         EmdButton.quiet(w.startOtherWays, onPressed: _busy ? null : widget.onOther),
       ],
       children: [
@@ -93,80 +101,53 @@ class _EmailStepState extends ConsumerState<EmailStep> {
   }
 }
 
-/// Only against a slip of the finger. Whether the address is the person's own, only the link can tell.
+/// Only against a slip of the finger. Whether the address is the person's own, only the code can tell.
 bool _looksLikeEmail(String email) => RegExp(r'^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$').hasMatch(email);
 
-/// The link is on its way, and nobody is signed in before it was opened.
-class LinkSentStep extends ConsumerStatefulWidget {
-  const LinkSentStep(this.link, {super.key, required this.onSent, required this.onChange, required this.onOpen});
-  final EmailLink link;
-  final void Function(EmailLink link) onSent;
+/// The six digits from the email. The right ones prove the address, and the next page signs in with that.
+class EmailCodeStep extends ConsumerWidget {
+  const EmailCodeStep(this.code, {super.key, required this.onChange, required this.onNew, required this.onRight});
+  final EmailCode code;
   final VoidCallback onChange;
+  final void Function(EmailCode code) onNew, onRight;
 
-  /// Only while there is no server that sends mail: what the link would open.
-  final void Function(String token) onOpen;
-
-  @override
-  ConsumerState<LinkSentStep> createState() => _LinkSentStepState();
-}
-
-class _LinkSentStepState extends ConsumerState<LinkSentStep> {
-  var _busy = false;
-
-  Future<void> _again() async {
-    final w = context.words;
-    setState(() => _busy = true);
-    try {
-      final link = await ref.read(personRepository).sendEmailLink(widget.link.email);
-      if (!mounted) return;
-      widget.onSent(link);
-      context.toast(w.startLinkAgain);
-    } on Failure catch (e) {
-      if (!mounted) return;
-      context.toastFailure(e, refused: (code) => code == 'resend_too_early' ? w.startEmailWait : null);
-    }
-    setState(() => _busy = false);
-  }
+  // with large letters a long address may only break before the @
+  SentCode _sent(EmailCode code) => SentCode(
+    to: code.email.replaceFirst('@', '\u200B@'),
+    expiresAt: code.expiresAt,
+    resendAt: code.resendAt,
+    triesLeft: code.triesLeft,
+    obj: Obj.letter,
+  );
 
   @override
-  Widget build(BuildContext context) {
-    final w = context.words, link = widget.link, token = ref.read(personRepository).mailedToken;
-    return EmdSheet(
-      title: w.startCheckEmail,
-      foot: [
-        if (_busy)
-          EmdWait(w.startSending)
-        else
-          EverySecond((context, now) => _againButton(secondsUntil(link.resendAt, now))),
-        EmdButton.quiet(w.startChangeEmail, onPressed: _busy ? null : widget.onChange),
-      ],
-      children: [
-        // with large letters a long address may only break before the @
-        EmdWho(initials: '', pic: Obj.letter, name: link.email.replaceFirst('@', '\u200B@'), sub: w.startLinkSent),
-        const Gap.group(),
-        EmdSigns([
-          SignItem(w.startNotYet, obj: Obj.lock),
-          SignItem(w.startWorksUntil(context.say.time(link.expiresAt).replaceAll(' ', '\u00A0')), obj: Obj.clock),
-          SignItem(w.startOnlyLast, obj: Obj.letter),
-        ]),
-        if (token != null) ...[
-          const Gap(),
-          EmdMore(
-            w.previewOnly,
-            quiet: true,
-            children: [
-              Words.small(w.startPreviewLink, center: true),
-              const Gap.s(),
-              EmdButton.secondary(w.startOpenLink, onPressed: () => widget.onOpen(token)),
-            ],
-          ),
-        ],
-      ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final people = ref.read(personRepository);
+    return CodeAsk(
+      _sent(code),
+      check: (digits) async {
+        try {
+          onRight(await people.verifyEmailCode(code.id, digits));
+        } on Refused catch (e) {
+          // a wrong one costs a try, also for whoever goes back and comes here again
+          if (e.code == 'code_wrong') onNew(code.withTries(code.triesLeft - 1));
+          if (e.code == 'code_locked') onNew(code.withTries(0));
+          rethrow;
+        }
+      },
+      again: () async {
+        final next = await people.sendEmailCode(code.email);
+        onNew(next);
+        return _sent(next);
+      },
+      onChange: onChange,
+      builder: (context, fields, button) =>
+          EmdSheet(title: context.words.codeTitle, foot: [button], children: [fields]),
     );
   }
+}
 
-  Widget _againButton(int wait) => EmdButton.secondary(
-    wait > 0 ? context.words.startSendAgainIn(runningTime(wait)) : context.words.startSendAgain,
-    onPressed: wait > 0 ? null : _again,
-  );
+extension on EmailCode {
+  EmailCode withTries(int left) =>
+      EmailCode(id: id, email: email, expiresAt: expiresAt, resendAt: resendAt, triesLeft: left);
 }

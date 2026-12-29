@@ -4,7 +4,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import 'free_time.dart';
 
-abstract final class _Scalar955 {
+abstract final class _Scalar961 {
   static mapped1.Day read(Object? value) {
     if (!_matches35(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -32,7 +32,7 @@ class FreeDay {
   });
 
   factory FreeDay.fromJson(Map<String, Object?> json) => FreeDay(
-    date: _Scalar955.read(json["date"]),
+    date: _Scalar961.read(json["date"]),
     times: (json["times"] as List<Object?>).map((item) => FreeTime.fromJson(item as Map<String, Object?>)).toList(),
     additionalProperties: {
       for (final entry in json.entries)
@@ -53,7 +53,7 @@ class FreeDay {
   Map<String, Object?> toJson() => {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
-    "date": _Scalar955.write(this.date),
+    "date": _Scalar961.write(this.date),
     "times": this.times.map((item) => item.toJson()).toList(),
   };
 }

@@ -117,7 +117,11 @@ What a person has to decide or check before real patients use the apps. Clinical
   `staff_app.dart`.
 - The limit of 25,000 rupees for an order without the manager is a sample: each hospital sets its own.
 - Name and contact of the Grievance Officer. Name of the support chat.
-- Sign-in without SMS (Google, Apple, passkey, code by email) is only proposed. A changed phone number or email is saved without a check.
+- Sign-in without SMS is decided ([decision 27](https://github.com/infroid/emd/blob/main/docs/decisions.md)) and in all five apps. Patients have
+  no passkey yet: it comes with the real sign-in. A changed phone number or email is saved without a check.
+- A phone number in an account is not proven any more. The invitation to look after somebody only compares the number, so whoever has the link
+  could type that number. Before real use: prove the number ([decision 29](https://github.com/infroid/emd/blob/main/docs/decisions.md)), or let
+  the person who asks confirm who said yes.
 - May a person write to any verified doctor without a paid visit?
 - Refund when a visit is cancelled less than two hours before.
 - An order can be cancelled for free until it leaves the pharmacy. Medicines that were handed over do not come back. Is that the wish?

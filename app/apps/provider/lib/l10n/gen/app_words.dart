@@ -2801,18 +2801,6 @@ abstract class AppWords {
   /// **'Next free time'**
   String get dayNextFree;
 
-  /// No description provided for @dayName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get dayName;
-
-  /// No description provided for @dayNameNeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a name'**
-  String get dayNameNeeded;
-
   /// No description provided for @dayReason.
   ///
   /// In en, this message translates to:
@@ -3346,6 +3334,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Outpatients'**
   String get dayOutpatients;
+
+  /// No description provided for @dayWith.
+  ///
+  /// In en, this message translates to:
+  /// **'With {name}'**
+  String dayWith(Object name);
 
   /// No description provided for @deskWaiting.
   ///

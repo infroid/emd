@@ -30,7 +30,7 @@ paths:
       summary: Put somebody who walked in at the end of the queue
       description: |
         The visit gets the time `nextFreeAt` of the day, or the next one if that has gone. The person is here and the fee is open.
-        Codes: `clinic_not_found`, `invalid_fields` with `fields` holding `required` (name).
+        Codes: `clinic_not_found`, `invalid_fields` with `fields` holding `required` (name) or `invalid` (phone, age).
       parameters:
         - { name: clinicId, in: path, required: true, schema: { type: string } }
         - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
@@ -614,6 +614,8 @@ components:
         name: { type: string, description: "Left out: a walk-in whose name nobody has asked yet" }
         age: { type: integer }
         sex: { $ref: "#/components/schemas/PatientSex" }
+        phone: { type: string, description: "With the country code and no spaces. Left out: nobody wrote it down" }
+        guardian: { type: string, description: "Who is with a child" }
         reason: { type: string, description: "In the words of the patient or the desk. Left out: not said" }
         bookedBy: { $ref: "#/components/schemas/VisitSource" }
         fee: { $ref: "#/components/schemas/VisitFee" }
@@ -633,9 +635,14 @@ components:
         state: { $ref: "common.yaml#/components/schemas/PaymentState" }
     AddWalkInRequest:
       type: object
+      description: "The app asks for all of it but the reason. Only the name is needed here, for somebody who cannot tell more"
       required: [name]
       properties:
         name: { type: string }
+        phone: { type: string, description: With the country code and no spaces }
+        age: { type: integer, minimum: 0, maximum: 120 }
+        sex: { $ref: "#/components/schemas/PatientSex" }
+        guardian: { type: string, description: "Who is with a child" }
         reason: { type: string }
 
     # One visit

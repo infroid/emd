@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/patient_words.dart';
+import '../../../shared/person_fields.dart';
 import '../records_controller.dart';
 
 /// Starts the visit of somebody who is in the queue of today. Anybody else gets the next free time first.
@@ -23,7 +24,13 @@ class _StartVisitState extends ConsumerState<StartVisit> with Busy {
 
   Future<void> _queue() async {
     late QueuedVisit added;
-    final who = AddWalkInRequest(name: widget.p.name);
+    final p = widget.p;
+    final who = AddWalkInRequest(
+      name: p.name,
+      phone: (NewPerson()..phone = p.phone).fullPhone,
+      age: p.age,
+      sex: PatientSex.fromJson(p.sex),
+    );
     final done = await attempt(() async => added = await ref.read(clinicRepository).addWalkIn(who, key: _key));
     if (!done || !mounted) return;
     context.toast(context.words.patientsInQueue(context.say.time(added.startsAt)));

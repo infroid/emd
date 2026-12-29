@@ -10,8 +10,6 @@
   "dayNobody": "कोई इंतज़ार में नहीं है",
   "dayAddWalkIn": "बिना बुकिंग वाला मरीज़ जोड़ें",
   "dayNextFree": "अगला खाली समय",
-  "dayName": "नाम",
-  "dayNameNeeded": "नाम लिखें",
   "dayReason": "वजह, अगर बताएँ",
   "dayReasonHint": "जैसे खाँसी",
   "dayAddToQueue": "लाइन में जोड़ें",
@@ -100,5 +98,6 @@
   "dayTextDays": "{day} से {last} तक {doctor} नहीं हैं। कृपया दूसरा दिन चुनें।",
   "dayOpenAgain": "फिर खोलें",
   "dayLabCalled": "{name}, लैब का कॉल {time}",
-  "dayOutpatients": "ओपीडी"
+  "dayOutpatients": "ओपीडी",
+  "dayWith": "{name} के साथ"
 }
