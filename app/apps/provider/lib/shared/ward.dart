@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,14 +18,25 @@ class WardBed {
     this.day,
     this.why,
     this.news,
-    this.allergy,
+    this.allergy = '',
     this.mine = false,
+    this.ward = three,
+    this.from,
   });
-  final String no;
+
+  /// The ward of the sample, where the doctor and the nurse work.
+  static const three = 'Ward 3';
+  final String no, ward;
   final PlaceState state;
 
   /// Null: nobody lies here.
-  final String? name, why, allergy;
+  final String? name, why;
+
+  /// "Sulfa". Empty: none known. Null: nobody has asked yet.
+  final String? allergy;
+
+  /// Where somebody comes from who is on the way to this bed: "ER".
+  final String? from;
 
   /// One short line: what is new, or until when.
   final String? news;
@@ -39,6 +51,10 @@ class WardBed {
     return parts == null ? null : '${parts.first} ${parts.last[0]}.';
   }
 
+  /// Somebody is promised this bed but does not lie in it yet.
+  bool get isExpected => state == PlaceState.held && name != null;
+  bool get isUsed => name != null && !isExpected;
+
   WardBed copyWith({PlaceState? state, String? news}) => WardBed(
     no,
     state ?? this.state,
@@ -49,8 +65,50 @@ class WardBed {
     news: news ?? this.news,
     allergy: allergy,
     mine: mine,
+    ward: ward,
+    from: from,
   );
+
+  /// The same person in another state, or in another bed.
+  WardBed holding({String? no, String? ward, PlaceState? state, int? day, String? news, String? allergy, bool? mine}) =>
+      WardBed(
+        no ?? this.no,
+        state ?? this.state,
+        name: name,
+        age: age,
+        day: day ?? this.day,
+        why: why,
+        news: news,
+        allergy: allergy ?? this.allergy,
+        mine: mine ?? this.mine,
+        ward: ward ?? this.ward,
+      );
 }
+
+/// The allergy as the parts for allergies know it.
+PatientAllergies allergiesOf(String? allergy) => PatientAllergies(
+  status: switch (allergy) {
+    null => AllergyStatus.notAsked,
+    '' => AllergyStatus.noneKnown,
+    _ => AllergyStatus.known,
+  },
+  names: [
+    for (final a in allergy?.split(',') ?? const <String>[])
+      if (a.trim().isNotEmpty) a.trim(),
+  ],
+);
+
+/// The beds of the ward where the doctor and the nurse of the sample work.
+final myWardProvider = Provider<AsyncValue<List<WardBed>>>(
+  (ref) => ref
+      .watch(wardProvider)
+      .whenData(
+        (all) => [
+          for (final b in all)
+            if (b.ward == WardBed.three) b,
+        ],
+      ),
+);
 
 final wardProvider = AsyncNotifierProvider<WardKeeper, List<WardBed>>(WardKeeper.new);
 
@@ -101,14 +159,59 @@ class WardKeeper extends SampleDesk<List<WardBed>> {
       WardBed('310', _t, name: 'Lata Mane', age: 47, day: 1, why: 'Gall bladder', news: 'Theatre 2:30 PM', mine: true),
       WardBed('311', _t, name: 'Prakash Rane', age: 58, day: 3, why: 'Asthma', news: 'Steady', mine: true),
       WardBed('312', PlaceState.cleaning, news: '47 min, late'),
-      WardBed('313', PlaceState.held, news: 'New at 3:30 PM'),
+      WardBed(
+        '313',
+        PlaceState.held,
+        name: 'Farida Shaikh',
+        age: 62,
+        why: 'Chest pain, to watch',
+        news: 'New at 3:30 PM',
+        allergy: null,
+        mine: true,
+        from: 'Front desk',
+      ),
       WardBed('316', PlaceState.free, news: 'Oxygen, window'),
       WardBed('317', _go, name: 'Usha Gore', age: 64, day: 6, news: '4:00 PM'),
       WardBed('318', _go, name: 'Arun Tambe', age: 58, day: 5, news: 'Waits for insurer'),
     ],
     for (final MapEntry(key: no, value: (name, age, day)) in _names.entries)
       WardBed(no, _t, name: name, age: age, day: day),
+    ..._others,
   ]..sort((a, b) => a.no.compareTo(b.no));
+
+  /// The other wards, made from their numbers: they fit the page of the whole hospital.
+  static const _wards = [
+    ('General', 101, 32, 25, 4, 1, 2),
+    ('Maternity', 201, 10, 7, 2, 0, 1),
+    ('ICU', 401, 8, 7, 1, 0, 0),
+    ('Emergency', 1, 6, 5, 0, 1, 0),
+  ];
+  static const _first = ['Asmita', 'Imran', 'Shalini', 'Deepak', 'Rukhsana', 'Vijay', 'Lina', 'Harish'];
+  static const _last = ['Pawar', 'Khan', 'Dsouza', 'Kadam', 'Iyer'];
+
+  static List<WardBed> get _others => [
+    for (final (ward, start, beds, taken, free, cleaning, _) in _wards)
+      for (var i = 0; i < beds; i++)
+        if (i < taken)
+          WardBed(
+            '${start + i}',
+            _t,
+            name: '${_first[i % 8]} ${_last[(i + start) % 5]}',
+            age: 24 + (i * 7 + start) % 50,
+            day: 1 + i % 6,
+            ward: ward,
+          )
+        else
+          WardBed(
+            '${start + i}',
+            i < taken + free
+                ? PlaceState.free
+                : i < taken + free + cleaning
+                ? PlaceState.cleaning
+                : PlaceState.held,
+            ward: ward,
+          ),
+  ];
 
   @override
   List<WardBed> empty() => const [];
@@ -116,9 +219,79 @@ class WardKeeper extends SampleDesk<List<WardBed>> {
   Future<void> set(String no, PlaceState state, String news) =>
       change((all) => all.withOne((b) => b.no == no, (b) => b.copyWith(state: state, news: news)));
 
-  /// Somebody is brought into a free bed.
-  Future<void> give(String no, String name) =>
-      change((all) => all.withOne((b) => b.no == no, (b) => WardBed(no, PlaceState.held, news: name)));
+  /// Keeps a free bed for somebody. The nurse of the ward takes them in when they are there.
+  Future<void> give(String no, {required String name, required int age, required String why, String? from}) => change(
+    (all) => all.withOne(
+      (b) => b.no == no,
+      (b) => WardBed(
+        no,
+        PlaceState.held,
+        name: name,
+        age: age,
+        why: why,
+        news: from,
+        allergy: null,
+        mine: b.ward == WardBed.three,
+        ward: b.ward,
+        from: from,
+      ),
+    ),
+  );
+
+  /// Whoever was expected lies in the bed now.
+  Future<void> takeIn(String no, {required String? allergy}) => change(
+    (all) => all.withOne(
+      (b) => b.no == no,
+      (b) => WardBed(
+        no,
+        PlaceState.taken,
+        name: b.name,
+        age: b.age,
+        why: b.why,
+        day: 1,
+        allergy: allergy,
+        mine: b.mine,
+        ward: b.ward,
+      ),
+    ),
+  );
+
+  Future<void> allergies(String no, PatientAllergies now) => change(
+    (all) => all.withOne(
+      (b) => b.no == no,
+      (b) => WardBed(
+        no,
+        b.state,
+        name: b.name,
+        age: b.age,
+        day: b.day,
+        why: b.why,
+        news: b.news,
+        allergy: now.status == AllergyStatus.notAsked ? null : now.names.join(', '),
+        mine: b.mine,
+        ward: b.ward,
+        from: b.from,
+      ),
+    ),
+  );
+
+  /// To another bed. The old one has to be cleaned.
+  Future<void> move(String from, String to) => change((all) {
+    final who = all.firstWhere((b) => b.no == from), bed = all.firstWhere((b) => b.no == to);
+    return [
+      for (final b in all)
+        if (b.no == from)
+          WardBed(from, PlaceState.cleaning, ward: b.ward)
+        else if (b.no == to)
+          who.holding(no: to, ward: bed.ward, state: who.state, news: who.news, mine: who.mine && bed.ward == who.ward)
+        else
+          b,
+    ];
+  });
+
+  /// The bed is empty and has to be cleaned.
+  Future<void> left(String no) =>
+      change((all) => all.withOne((b) => b.no == no, (b) => WardBed(no, PlaceState.cleaning, ward: b.ward)));
 }
 
 /// All beds of a ward at one look.

@@ -29,6 +29,8 @@
     "diagnoses": [],
     "tests": [],
     "remindPatient": true,
+    "uncheckedAllergies": [],
+    "uncheckedSeen": false,
     "problems": [
       {
         "code": "nothing_written"

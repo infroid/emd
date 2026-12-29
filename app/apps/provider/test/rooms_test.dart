@@ -1,10 +1,10 @@
 import 'package:emd_provider/app/app.dart';
-import 'package:emd_provider/features/billing/bills_controller.dart';
 import 'package:emd_provider/features/console/console_controller.dart';
 import 'package:emd_provider/features/lab/lab_controller.dart';
-import 'package:emd_provider/features/nurse/care_controller.dart';
 import 'package:emd_provider/features/pharmacy/counter_controller.dart';
 import 'package:emd_provider/l10n/gen/app_words_en.dart';
+import 'package:emd_provider/shared/bills.dart';
+import 'package:emd_provider/shared/doses.dart';
 import 'package:emd_provider/shared/role.dart';
 import 'package:emd_provider/shared/ward.dart';
 import 'package:emd_test/emd_test.dart';
@@ -53,7 +53,7 @@ void main() {
     final due = bill().due;
     expect(due, greaterThan(0));
     await phone.press(RegExp('^Take'));
-    await phone.press(w.billingWay('cash'));
+    await phone.press(w.payWay('cash'));
     await tester.enterText(find.byType(EditableText).last, '${due - 1}');
     await phone.wait();
     expect(isOpen(tester, RegExp('^I have')), isFalse, reason: 'too little');
@@ -84,11 +84,14 @@ void main() {
 
   testWidgets('a free bed goes to who waits longest', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(role: StaffRole.hospital, first: '/hospital/beds'));
-    List<WardBed> free() =>
-        phone.memory.read(wardProvider).requireValue.where((b) => b.state == PlaceState.free).toList();
+    List<WardBed> free() => phone.memory
+        .read(wardProvider)
+        .requireValue
+        .where((b) => b.ward == WardBed.three && b.state == PlaceState.free)
+        .toList();
     final before = free();
     await phone.press(RegExp(before.first.no));
-    await phone.press(w.hospitalGiveBed('Suresh Y.'));
+    await phone.press(w.hospitalGiveBed('Suresh'));
     expect(free(), hasLength(before.length - 1));
   });
 
@@ -104,5 +107,15 @@ void main() {
     expect(phone.memory.read(glassProvider).requireValue, GlassStep.open);
     await phone.press(w.consoleShut);
     expect(find.text('Metformin 500 mg'), findsNothing);
+  });
+
+  testWidgets('the owner reads how today compares with a week ago', (tester) async {
+    await openPhone(tester, const ProviderApp(role: StaffRole.doctor, first: '/owner/taken'));
+    expect(find.textContaining(RegExp(r'^₹[\d,]+ (less|more) than a week ago$')), findsOneWidget);
+  });
+
+  testWidgets('a walk-in who owes money and gave no name is still a line to read', (tester) async {
+    await openPhone(tester, const ProviderApp(role: StaffRole.doctor, first: '/owner/due'));
+    expect(find.text('Walk-in'), findsOneWidget);
   });
 }

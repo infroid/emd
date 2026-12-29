@@ -6,8 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/leavers.dart';
 import '../../shared/patient_words.dart';
-import 'house_controller.dart';
 
 /// Three things hold a bed on the last day: the summary, the bill, the medicines. Who has it, and since when?
 class MgLeavingScreen extends ConsumerStatefulWidget {

@@ -5,7 +5,7 @@ class Problem {
     /// What the app switches on, for example `slot_taken`
     required this.code,
 
-    /// For the log
+    /// For the log, never shown to the person
     required this.title,
 
     /// Field name to error code, for a form
@@ -28,7 +28,7 @@ class Problem {
   /// What the app switches on, for example `slot_taken`
   final String code;
 
-  /// For the log
+  /// For the log, never shown to the person
   final String title;
 
   /// Field name to error code, for a form

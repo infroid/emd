@@ -60,7 +60,7 @@ class _LbCallNowScreenState extends ConsumerState<LbCallNowScreen> with Busy {
                       onPressed: () => context.toast(w.labCallPretend),
                     ),
                   ),
-                  EmdRow('Dr. Neha Patil', obj: Obj.people, sub: w.labIfNoAnswer),
+                  EmdRow('Dr. Neha Sheikh', obj: Obj.people, sub: w.labIfNoAnswer),
                 ],
               ),
               const Gap.slab(),

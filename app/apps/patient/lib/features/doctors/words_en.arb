@@ -79,14 +79,6 @@
     }
   },
   "doctorsNoTimes": "No open times",
-  "doctorsRated": "Rated {n}",
-  "@doctorsRated": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "doctorsYearsWork": "{n, plural, =1{1 year} other{{n} years}}",
   "@doctorsYearsWork": {
     "placeholders": {
@@ -132,14 +124,7 @@
       }
     }
   },
-  "doctorsSort": "{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} topRated{Top rated} mostExperience{Experience} other{{by}}}",
-  "@doctorsSort": {
-    "placeholders": {
-      "by": {
-        "type": "String"
-      }
-    }
-  },
+  "doctorsSort": "{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} mostExperience{Experience} other{{by}}}",
   "doctorsSortBy": "Sort by",
   "doctorsNoMatch": "No one matches",
   "doctorsNoMatchWhy": "Try a higher fee or fewer filters.",
@@ -198,7 +183,6 @@
       }
     }
   },
-  "doctorsRating": "Rating",
   "doctorsGender": "{who, select, any{Anyone} female{Women} male{Men} other{{who}}}",
   "@doctorsGender": {
     "placeholders": {
@@ -259,15 +243,6 @@
   "doctorsUnsave": "Saved. Tap to remove",
   "doctorsSaved": "Saved",
   "doctorsRemoved": "Removed from saved",
-  "doctorsPatientsRated": "Patients rated",
-  "doctorsYears": "{n, plural, =1{Year} other{Years}}",
-  "@doctorsYears": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "doctorsInClinic": "In clinic",
   "doctorsMinutes": "{n} minutes",
   "@doctorsMinutes": {
@@ -311,9 +286,9 @@
       }
     }
   },
-  "doctorsMain": "Main doctor",
-  "doctorsMainNow": "Your main doctor now",
-  "doctorsMainWhy": "For referrals and shared records.",
+  "doctorsMain": "My doctor",
+  "doctorsMainNow": "Your doctor now",
+  "doctorsMainWhy": "First when you book or share records.",
   "doctorsMainSearch": "Name or speciality",
   "doctorsPickFirst": "Pick a doctor first",
   "doctorsChoose": "Choose {name}",
@@ -324,14 +299,7 @@
       }
     }
   },
-  "doctorsChosen": "{name} is your main doctor. Nothing was shared",
-  "@doctorsChosen": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "doctorsChosen": "{name} is your doctor now. Nothing was shared",
   "doctorsShorter": "Try a shorter name.",
   "doctorsClearSearch": "Clear search",
   "doctorsReplyBy": "Aims to reply by {when}",
@@ -529,5 +497,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "doctorsYearsWorking": "{n, plural, =1{Year of work} other{Years of work}}",
+  "doctorsFromHome": "From home",
+  "doctorsCity": "City",
+  "doctorsAllCities": "All"
 }

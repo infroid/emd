@@ -17,6 +17,9 @@ class Branch {
     this.fortnight, {
     this.beds,
     this.asked = false,
+    this.bedCount = 0,
+    this.people = 0,
+    this.billed = 0,
   });
   final String id, name;
 
@@ -37,10 +40,30 @@ class Branch {
   final List<double> fortnight;
   final bool asked;
 
+  /// How many beds and how many people at work the branch has, and what it billed yesterday in rupees.
+  final int bedCount, people, billed;
+
+  /// What came in of it.
+  int get took => billed * collected ~/ 100;
+
   bool get late => collected < 85;
   bool get news => (late || out >= 5) && !asked;
 
-  Branch get ask => Branch(id, name, visits, change, collected, out, ownRules, fortnight, beds: beds, asked: true);
+  Branch get ask => Branch(
+    id,
+    name,
+    visits,
+    change,
+    collected,
+    out,
+    ownRules,
+    fortnight,
+    beds: beds,
+    asked: true,
+    bedCount: bedCount,
+    people: people,
+    billed: billed,
+  );
 }
 
 final groupProvider = AsyncNotifierProvider<GroupKeeper, List<Branch>>(GroupKeeper.new);
@@ -48,9 +71,46 @@ final groupProvider = AsyncNotifierProvider<GroupKeeper, List<Branch>>(GroupKeep
 class GroupKeeper extends SampleDesk<List<Branch>> {
   @override
   List<Branch> filled() => const [
-    Branch('pune', 'Pune', 412, 5, 89, 3, 4, [88, 90, 87, 89, 91, 90, 88, 86, 89, 90, 91, 88, 90, 89], beds: 79),
-    Branch('nashik', 'Nashik', 104, 6, 93, 1, 2, [90, 91, 92, 90, 93, 94, 92, 91, 93, 92, 94, 93, 92, 93], beds: 60),
-    Branch('nagpur', 'Nagpur', 86, -3, 75, 5, 3, [89, 88, 90, 87, 88, 86, 87, 85, 86, 84, 83, 80, 77, 75]),
+    Branch(
+      'pune',
+      'Pune',
+      412,
+      5,
+      89,
+      3,
+      4,
+      [88, 90, 87, 89, 91, 90, 88, 86, 89, 90, 91, 88, 90, 89],
+      beds: 79,
+      bedCount: 80,
+      people: 164,
+      billed: 684000,
+    ),
+    Branch(
+      'nashik',
+      'Nashik',
+      104,
+      6,
+      93,
+      1,
+      2,
+      [90, 91, 92, 90, 93, 94, 92, 91, 93, 92, 94, 93, 92, 93],
+      beds: 60,
+      bedCount: 30,
+      people: 58,
+      billed: 172000,
+    ),
+    Branch(
+      'nagpur',
+      'Nagpur',
+      86,
+      -3,
+      75,
+      5,
+      3,
+      [89, 88, 90, 87, 88, 86, 87, 85, 86, 84, 83, 80, 77, 75],
+      people: 21,
+      billed: 61000,
+    ),
   ];
   @override
   List<Branch> empty() => const [];

@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/doses.dart';
 import '../../shared/ward.dart';
-import 'care_controller.dart';
 import 'widgets/dose_card.dart';
 
 /// The medicine round: which beds still wait, bed by bed.
@@ -20,11 +20,11 @@ class NuRoundScreen extends ConsumerStatefulWidget {
 class _NuRoundScreenState extends ConsumerState<NuRoundScreen> with Picks {
   @override
   Widget build(BuildContext context) {
-    final w = context.words, beds = ref.watch(wardProvider).value ?? const <WardBed>[];
+    final w = context.words, beds = ref.watch(myWardProvider).value ?? const <WardBed>[];
     return CarePage(
       w.nurseRound(context.say.clock(13 * 60)),
       root: true,
-      value: ref.watch(dosesProvider),
+      value: ref.watch(roundProvider),
       retry: () => ref.invalidate(dosesProvider),
       panes: (context, all) {
         if (all.isEmpty) {

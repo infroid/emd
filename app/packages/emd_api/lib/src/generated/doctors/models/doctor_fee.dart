@@ -6,7 +6,7 @@ class DoctorFee {
   const DoctorFee({
     required this.kind,
 
-    /// The doctor's fee, before the platform fee and insurance
+    /// The doctor's fee, before insurance. The app adds nothing to it
     required this.feePaise,
 
     /// How long the visit is. Left out for chat
@@ -26,7 +26,7 @@ class DoctorFee {
 
   final VisitKind kind;
 
-  /// The doctor's fee, before the platform fee and insurance
+  /// The doctor's fee, before insurance. The app adds nothing to it
   final int feePaise;
 
   /// How long the visit is. Left out for chat

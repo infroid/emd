@@ -77,7 +77,7 @@ class _Booked extends StatelessWidget {
         else ...[
           EmdMoment(w.visitsBooked, obj: Obj.calendar),
           const Gap(),
-          EmdFacts(context.whenFacts(at)),
+          EmdFacts(context.whenFacts(at, minutes: order.minutes, come: order.kind == VisitKind.inPerson)),
         ],
         const Gap.slab(),
         EmdSlab(

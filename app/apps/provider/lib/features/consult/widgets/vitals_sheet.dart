@@ -3,17 +3,21 @@ import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/measures.dart';
 import '../../../shared/patient_words.dart';
 import '../../../shared/prescription_words.dart';
+import '../../../shared/visit_notes.dart';
+import '../../../shared/vitals.dart';
+import '../consult_controller.dart';
 
 /// What the clinic knows from before, and the way to the page that the patient shares.
 class VitalsSheet extends StatelessWidget {
-  const VitalsSheet(this.visit, {super.key, required this.onShared});
+  const VitalsSheet(this.visit, {super.key, required this.onShared, required this.onToday});
   final ClinicVisit visit;
-  final VoidCallback onShared;
+  final VoidCallback onShared, onToday;
 
   @override
   Widget build(BuildContext context) => EmdSheet(
@@ -22,6 +26,8 @@ class VitalsSheet extends StatelessWidget {
     children: [
       VitalsView(
         visit,
+        sheet: true,
+        onToday: onToday,
         onShared: () {
           context.closeSheet<void>();
           onShared();
@@ -32,17 +38,46 @@ class VitalsSheet extends StatelessWidget {
 }
 
 /// The last readings, what the patient has and takes, and the way to the page they share.
-class VitalsView extends StatelessWidget {
-  const VitalsView(this.visit, {super.key, required this.onShared});
+class VitalsView extends ConsumerWidget {
+  const VitalsView(this.visit, {super.key, required this.onShared, required this.onToday, this.sheet = false});
   final ClinicVisit visit;
-  final VoidCallback onShared;
+  final VoidCallback onShared, onToday;
+
+  /// It stands in a sheet, which closes before a page opens.
+  final bool sheet;
 
   @override
-  Widget build(BuildContext context) {
-    final w = context.words, h = visit.history;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final w = context.words, h = visit.history, now = ref.watch(vitalsProvider).value?[visit.id];
+    final today = now?.at == null ? null : now, note = ref.watch(visitNotesProvider).value?[visit.id];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (today != null) ...[
+          EmdFactLines([
+            if (today.pressure != null) FactLine(w.vitalPressure, '${today.pressure} mmHg'),
+            for (final e in today.values.entries)
+              if (e.key != Vital.upper && e.key != Vital.lower)
+                FactLine(context.vitalName(e.key), context.vitalShown(e.key, e.value)),
+            if (note != null && note.complaint.isNotEmpty) FactLine(w.consultComplaint, note.complaint),
+            if (note != null && note.found.isNotEmpty) FactLine(w.consultFound, note.found),
+          ]),
+          const Gap.s(),
+          Words.small(w.consultMeasuredBy(today.by ?? '', context.say.time(today.at!))),
+          const Gap(),
+        ],
+        if (!visit.signed) ...[
+          EmdButton.secondary(
+            today == null ? w.consultWriteToday : w.consultChangeToday,
+            icon: EmdIcons.pencil,
+            wide: true,
+            onPressed: () {
+              if (sheet) context.closeSheet<void>();
+              onToday();
+            },
+          ),
+          EmdSection(w.consultBeforeToday),
+        ],
         if (h == null)
           Words(w.consultNothingRecorded, tone: Tone.muted)
         else ...[

@@ -14,6 +14,12 @@ class DoctorPage {
 
     /// How many of these can still be booked today
     required this.freeTodayCount,
+
+    /// The one that was looked in. Left out: every city
+    this.city,
+
+    /// Where doctors on the platform work, the city of the home address first. Not narrowed by the filters
+    required this.cities,
     this.additionalProperties = const {},
   });
 
@@ -22,6 +28,8 @@ class DoctorPage {
     next: json.containsKey("next") ? json["next"] as String : null,
     total: json["total"] as int,
     freeTodayCount: json["freeTodayCount"] as int,
+    city: json.containsKey("city") ? json["city"] as String : null,
+    cities: (json["cities"] as List<Object?>).map((item) => item as String).toList(),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -39,7 +47,13 @@ class DoctorPage {
   /// How many of these can still be booked today
   final int freeTodayCount;
 
-  static const _knownKeys = <String>{"items", "next", "total", "freeTodayCount"};
+  /// The one that was looked in. Left out: every city
+  final String? city;
+
+  /// Where doctors on the platform work, the city of the home address first. Not narrowed by the filters
+  final List<String> cities;
+
+  static const _knownKeys = <String>{"items", "next", "total", "freeTodayCount", "city", "cities"};
 
   final Map<String, Object?> additionalProperties;
 
@@ -50,5 +64,7 @@ class DoctorPage {
     if (this.next != null) "next": this.next,
     "total": this.total,
     "freeTodayCount": this.freeTodayCount,
+    if (this.city != null) "city": this.city,
+    "cities": this.cities.map((item) => item).toList(),
   };
 }

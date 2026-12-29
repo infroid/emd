@@ -1,3 +1,4 @@
+import '../../medicine_check.dart';
 import '../../mock_server.dart';
 import 'day.dart';
 
@@ -8,9 +9,6 @@ final Map<String, Handler> draftHandlers = {'saveVisitDraft': _save};
 /// What makes a dose. How long it goes on is not part of it.
 const _dose = ['strength', 'amount', 'unit', 'times', 'food', 'instructions'];
 
-/// Names that belong to one family. Somebody who is allergic to one of them is warned of all.
-final _allergyGroups = [RegExp('cillin|augmentin|amoxyclav|co-amoxiclav', caseSensitive: false)];
-
 Object? _save(MockCall c) {
   final visit = openVisitOf(c), before = visit['draft'] as Json;
   final fields = {
@@ -20,10 +18,17 @@ Object? _save(MockCall c) {
       if (words(diagnosis['name']).isEmpty) 'diagnoses.$i.name': 'required',
   };
   if (fields.isNotEmpty) throw No.fields(fields);
+  final lines = [for (final line in jsons(c.body['medicines'])) _line(c, visit, line)],
+      were = jsons(before['medicines']);
+  for (final line in lines) {
+    // a yes to a double counts while both lines are as they were on the screen
+    if (line['bothOnPurpose'] == true && _double(lines, line) != _double(were, line)) line.remove('bothOnPurpose');
+  }
   visit['draft'] = {
     ...c.body,
     'version': (before['version'] as int) + 1,
-    'medicines': [for (final line in jsons(c.body['medicines'])) _line(c, visit, line)],
+    'medicines': lines,
+    'uncheckedSeen': c.body['uncheckedSeen'] == true && '${_names(lines)}' == '${_names(were)}',
   };
   checkDraft(visit);
   return visit['draft'];
@@ -34,6 +39,7 @@ Json _line(MockCall c, Json visit, Json sent) {
   final before = jsons((visit['draft'] as Json)['medicines']).where((l) => l['id'] == sent['id']).firstOrNull;
   final now = sent['medicine'] as Json, last = _lastTime(visit, now), change = _change(c, before, last, now);
   final seen = before != null && _same(['name', ..._dose, 'days', 'ongoing'], before['medicine'] as Json, now);
+  final reason = words(sent['allergyReason']), sameName = (before?['medicine'] as Json?)?['name'] == now['name'];
   return {
     'id': before?['id'] ?? c.server.newId('dm'),
     'medicine': now,
@@ -41,8 +47,22 @@ Json _line(MockCall c, Json visit, Json sent) {
     'said': ?before?['said'],
     'comparedToLast': last == null ? 'new' : (_same(_dose, last, now) ? 'same' : 'changed'),
     if (change != null) 'change': {...change, 'confirmed': seen && sent['changeConfirmed'] == true},
+    if (reason.isNotEmpty && sameName) 'allergyReason': reason,
+    if (seen && sent['bothOnPurpose'] == true) 'bothOnPurpose': true,
   };
 }
+
+String _nameOf(Json line) => '${(line['medicine'] as Json)['name']}';
+List<String> _names(List<Json> lines) => [for (final l in lines) _nameOf(l)];
+
+/// All lines with the medicine of this one, as they stand.
+String _double(List<Json> lines, Json line) => [
+  for (final l in lines)
+    if (sameMedicine(_nameOf(l), _nameOf(line)))
+      [
+        for (final f in ['name', ..._dose]) (l['medicine'] as Json)[f],
+      ],
+].join();
 
 /// The same medicine on the last prescription of this clinic.
 Json? _lastTime(Json visit, Json medicine) {
@@ -84,6 +104,10 @@ Json? _perDay(Json medicine) {
 void checkDraft(Json visit) {
   final draft = visit['draft'] as Json, lines = jsons(draft['medicines']), allergies = visit['allergies'] as Json;
   final nothing = lines.isEmpty && (draft['tests'] as List).isEmpty && words(draft['advice']).isEmpty;
+  final names = (allergies['names'] as List).cast<String>();
+  final unchecked = lines.isEmpty ? <String>[] : [...names.where((a) => !allergyIsOnList(a))];
+  draft['uncheckedAllergies'] = unchecked;
+  draft['uncheckedSeen'] = draft['uncheckedSeen'] == true && unchecked.isNotEmpty;
   draft['problems'] = [
     if (nothing) {'code': 'nothing_written'},
     for (final l in lines)
@@ -91,19 +115,37 @@ void checkDraft(Json visit) {
     for (final l in lines)
       if (l['change'] case {'confirmed': false}) {'code': 'change_not_confirmed', 'draftMedicineId': l['id']},
     for (final l in lines)
-      for (final allergy in (allergies['names'] as List).cast<String>())
-        if (_hits(allergy, '${(l['medicine'] as Json)['name']}'))
-          {'code': 'allergy_hit', 'draftMedicineId': l['id'], 'allergy': allergy},
+      if (l['allergyReason'] == null)
+        for (final allergy in names)
+          if (allergyHits(allergy, _nameOf(l))) {'code': 'allergy_hit', 'draftMedicineId': l['id'], 'allergy': allergy},
+    for (final (i, l) in lines.indexed)
+      if (l['bothOnPurpose'] != true)
+        if (lines.take(i).where((o) => sameMedicine(_nameOf(o), _nameOf(l))).firstOrNull case final other?)
+          {
+            'code': 'medicine_twice',
+            'draftMedicineId': l['id'],
+            'otherMedicineId': other['id'],
+            'perDay': ?_together(other['medicine'] as Json, l['medicine'] as Json),
+          },
+    if (draft['uncheckedSeen'] != true)
+      for (final allergy in unchecked) {'code': 'allergy_not_checked', 'allergy': allergy},
     if (lines.isNotEmpty && allergies['status'] == 'not_asked') {'code': 'allergies_not_asked'},
   ];
+}
+
+/// What two lines come to in a day. Null when one of them is not certain, or when they are not one and the same medicine.
+Json? _together(Json a, Json b) {
+  final one = _perDay(a), two = _perDay(b);
+  if (one == null ||
+      two == null ||
+      one['unit'] != two['unit'] ||
+      '${ingredientsOf('${a['name']}')}' != '${ingredientsOf('${b['name']}')}') {
+    return null;
+  }
+  return {'amount': (one['amount'] as num) + (two['amount'] as num), 'unit': one['unit']};
 }
 
 bool _complete(Json m) =>
     words(m['strength']).isNotEmpty &&
     ((m['times'] as List? ?? const []).isNotEmpty || words(m['instructions']).isNotEmpty) &&
     (m['days'] != null || m['ongoing'] == true);
-
-/// Only names are compared, not what is in a brand.
-bool _hits(String allergy, String medicine) =>
-    medicine.toLowerCase().contains(allergy.toLowerCase()) ||
-    _allergyGroups.any((group) => group.hasMatch(allergy) && group.hasMatch(medicine));

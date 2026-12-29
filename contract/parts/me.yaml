@@ -202,7 +202,7 @@ paths:
       tags: [me]
       summary: Add an emergency contact
       description: >
-        Asks them by text message to confirm, so it takes a key.
+        Asks them with a link to confirm, so it takes a key.
         Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone).
       parameters:
         - $ref: "common.yaml#/components/parameters/IdempotencyKey"

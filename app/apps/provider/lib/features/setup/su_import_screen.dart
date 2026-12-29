@@ -40,7 +40,7 @@ class _SuImportScreenState extends ConsumerState<SuImportScreen> with Busy {
               icon: EmdIcons.fileEarmarkArrowUp,
               onPressed: () => setState(() => _read = true),
             ),
-            EmdButton.quiet(w.setupOneByOne, onPressed: () => context.back<void>()),
+            EmdButton.quiet(w.setupOneByOne, onPressed: () => context.open('suPatient')),
           ],
         ],
       ),

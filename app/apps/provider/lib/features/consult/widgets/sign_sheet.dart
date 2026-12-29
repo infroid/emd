@@ -9,6 +9,9 @@ import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/patient_words.dart';
 import '../../../shared/prescription_words.dart';
+import '../../../shared/signed_rx.dart';
+import '../../../shared/visit_notes.dart';
+import '../../../shared/vitals.dart';
 import '../listening.dart';
 import 'medicine_line.dart';
 import 'rest_of_draft.dart';
@@ -43,7 +46,20 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
     );
     if (!done || !mounted) return;
     await ref.read(listeningProvider(_visit.id).notifier).forget();
+    await _keep(signed);
     if (mounted) context.closeSheet(signed);
+  }
+
+  /// Puts it with the other prescriptions, to open, print and correct. It is signed already, whether this works or not.
+  Future<void> _keep(ClinicVisit signed) async {
+    final measured = ref.read(vitalsProvider).value?[signed.id], note = ref.read(visitNotesProvider).value?[signed.id];
+    final rx = SignedRx.of(
+      signed,
+      vitals: measured?.at == null ? const {} : measured!.values,
+      complaint: note?.complaint ?? '',
+      found: note?.found ?? '',
+    );
+    await ref.read(signedRxProvider.notifier).add(rx).onError((_, _) {});
   }
 
   @override
@@ -66,6 +82,10 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
         const Gap.s(),
         EmdFactLines([
           FactLine(w.consultAllergies, context.allergyLine(_visit.allergies)),
+          for (final m in d.medicines)
+            if (m.allergyReason case final reason?) FactLine(m.medicine.name, reason, Tone.warn),
+          if (d.uncheckedAllergies.isNotEmpty)
+            FactLine(w.consultNotChecked, d.uncheckedAllergies.map(firstLetterUp).join(', '), Tone.warn),
           if (d.diagnoses.isNotEmpty) FactLine(w.consultDiagnosis, d.diagnoses.map(context.diagnosisOf).join(', ')),
           if (d.tests.isNotEmpty) FactLine(context.testsWhen(d.testsInMonths), d.tests.join(', ')),
           if (d.advice != null) FactLine(w.consultAdvice, d.advice!),

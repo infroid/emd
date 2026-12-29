@@ -4,7 +4,8 @@
 enum OrderCancelReason {
   notPaid("not_paid"),
   prescriptionRefused("prescription_refused"),
-  outOfStock("out_of_stock");
+  outOfStock("out_of_stock"),
+  byPerson("by_person");
 
   const OrderCancelReason(this.value);
 

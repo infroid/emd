@@ -3,7 +3,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../app/words.dart';
-import '../desk_controller.dart';
+import '../../../shared/queue.dart';
 
 /// The doctors with how long somebody would wait for each. One who only sees children cannot be picked for an adult.
 class DoctorChoice extends StatelessWidget {

@@ -4,9 +4,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/bills.dart';
 import '../../shared/care_page.dart';
 import '../../shared/rupees.dart';
-import 'bills_controller.dart';
 import 'widgets/stay_view.dart';
 
 /// Whose bill on the ward comes close to what is approved or paid ahead? The closest first.

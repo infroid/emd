@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'claims_controller.dart';
+import '../../shared/claims.dart';
 import 'widgets/claim_view.dart';
 
 class BlClaimScreen extends ConsumerWidget {

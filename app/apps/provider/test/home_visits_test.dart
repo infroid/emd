@@ -1,4 +1,5 @@
 import 'package:emd_provider/app/app.dart';
+import 'package:emd_provider/features/visits/area_controller.dart';
 import 'package:emd_provider/features/visits/visits_controller.dart';
 import 'package:emd_provider/l10n/gen/app_words_en.dart';
 import 'package:emd_provider/shared/house.dart';
@@ -46,7 +47,11 @@ void main() {
     expect(visitOf(phone, 'v-sunita').left, 2);
 
     await reach(tester, phone, w.visitsTask('dressing'));
-    await phone.press(w.done);
+    expect(button(tester, w.visitsWoundDone).onPressed, isNull, reason: 'nobody wrote how the wound looks');
+    await phone.press(w.visitsWoundSize('smaller'));
+    await phone.press(w.visitsWoundState('clean'));
+    await phone.press(w.visitsWoundDone);
+    expect(visitOf(phone, 'v-sunita').tasks.last.note, 'Smaller. Clean and dry.');
     await reach(tester, phone, w.visitsTask('vitals'));
     expect(phone.page, 'nuVitals');
     expect(find.text('Sunita Deshmukh'), findsOneWidget);
@@ -67,6 +72,17 @@ void main() {
     expect(visitOf(phone, 'h-vimal').left, 2);
     await phone.press(w.visitsLeaveOut);
     expect(visitOf(phone, 'h-vimal').tasks.last.whyNot, 'order');
+  });
+
+  testWidgets('a fee that comes later is owed until they paid', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(role: StaffRole.ownNurse, first: '/home-visits/money'));
+    final desk = homeMoneyProvider(HomeCarer.nurse);
+    await phone.answer(phone.memory.read(desk.notifier).fee('Sunita Deshmukh', 700, later: true));
+    expect(phone.memory.read(desk).requireValue.due.first.sum, 700);
+    await reach(tester, phone, 'Shanta Kale');
+    await phone.press(w.visitsTheyPaid);
+    final now = phone.memory.read(desk).requireValue;
+    expect((now.due.length, now.weeks.last), (2, 4800));
   });
 
   testWidgets('a request shows the name and the address only after the yes', (tester) async {

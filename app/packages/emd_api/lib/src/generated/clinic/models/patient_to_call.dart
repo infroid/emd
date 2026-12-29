@@ -2,7 +2,7 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar687 {
+abstract final class _Scalar700 {
   static mapped1.Day read(Object? value) {
     if (!_matches26(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -37,7 +37,7 @@ class PatientToCall {
     visitId: json["visitId"] as String,
     name: json["name"] as String,
     phone: json.containsKey("phone") ? json["phone"] as String : null,
-    visitedOn: _Scalar687.read(json["visitedOn"]),
+    visitedOn: _Scalar700.read(json["visitedOn"]),
     calledAt: json.containsKey("calledAt") ? DateTime.parse(json["calledAt"] as String).toUtc() : null,
     additionalProperties: {
       for (final entry in json.entries)
@@ -67,7 +67,7 @@ class PatientToCall {
     "visitId": this.visitId,
     "name": this.name,
     if (this.phone != null) "phone": this.phone,
-    "visitedOn": _Scalar687.write(this.visitedOn),
+    "visitedOn": _Scalar700.write(this.visitedOn),
     if (this.calledAt != null) "calledAt": this.calledAt?.toUtc().toIso8601String(),
   };
 }

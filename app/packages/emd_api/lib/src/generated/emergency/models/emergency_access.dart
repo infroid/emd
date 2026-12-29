@@ -9,7 +9,7 @@ class EmergencyAccess {
   const EmergencyAccess({
     required this.enabled,
 
-    /// All that can ever be read this way. The same while it is off
+    /// All that can ever be read this way. The same while it is off, so the person can see it before saying yes
     required this.kinds,
 
     /// How long the requester can read after a request is granted. While the setting is off, the last choice, or `one_day` if there was none
@@ -39,7 +39,7 @@ class EmergencyAccess {
 
   final bool enabled;
 
-  /// All that can ever be read this way. The same while it is off
+  /// All that can ever be read this way. The same while it is off, so the person can see it before saying yes
   final List<EmergencyDataKind> kinds;
 
   /// How long the requester can read after a request is granted. While the setting is off, the last choice, or `one_day` if there was none

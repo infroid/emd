@@ -9,10 +9,11 @@ import 'record_category_id.dart';
 import 'record_source.dart';
 import 'record_state.dart';
 import 'result_flag.dart';
+import 'visit_note.dart';
 
-abstract final class _Scalar1751 {
+abstract final class _Scalar1797 {
   static mapped1.Day read(Object? value) {
-    if (!_matches47(value) || value == null) {
+    if (!_matches49(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -20,16 +21,16 @@ abstract final class _Scalar1751 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches47(wire)) {
+    if (!_matches49(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
   }
 }
 
-abstract final class _Scalar1752 {
+abstract final class _Scalar1798 {
   static mapped1.Day read(Object? value) {
-    if (!_matches48(value) || value == null) {
+    if (!_matches50(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -37,7 +38,7 @@ abstract final class _Scalar1752 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches48(wire)) {
+    if (!_matches50(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -57,7 +58,7 @@ class HealthRecord {
     /// As the paper says it
     required this.title,
 
-    /// The lab
+    /// The lab, the hospital or the doctor it is from
     this.issuer,
 
     /// One more fact in the words of whoever wrote it, for example the reaction to an allergen
@@ -82,6 +83,9 @@ class HealthRecord {
     required this.source,
     required this.addedAt,
     this.labReport,
+
+    /// What the doctor wrote at a visit, in plain words, so that it is read without opening a file. The signed paper stays the one that counts. How a note is put into plain words, and who checks it, is for a clinician to confirm
+    this.note,
     this.additionalProperties = const {},
   });
 
@@ -92,14 +96,15 @@ class HealthRecord {
     title: json["title"] as String,
     issuer: json.containsKey("issuer") ? json["issuer"] as String : null,
     detail: json.containsKey("detail") ? json["detail"] as String : null,
-    date: json.containsKey("date") ? _Scalar1751.read(json["date"]) : null,
-    nextDueOn: json.containsKey("nextDueOn") ? _Scalar1752.read(json["nextDueOn"]) : null,
+    date: json.containsKey("date") ? _Scalar1797.read(json["date"]) : null,
+    nextDueOn: json.containsKey("nextDueOn") ? _Scalar1798.read(json["nextDueOn"]) : null,
     state: RecordState.fromJson(json["state"]),
     flag: json.containsKey("flag") ? ResultFlag.fromJson(json["flag"]) : null,
     alert: json.containsKey("alert") ? RecordAlert.fromJson(json["alert"]) : null,
     source: RecordSource.fromJson(json["source"]),
     addedAt: DateTime.parse(json["addedAt"] as String).toUtc(),
     labReport: json.containsKey("labReport") ? LabReport.fromJson(json["labReport"] as Map<String, Object?>) : null,
+    note: json.containsKey("note") ? VisitNote.fromJson(json["note"] as Map<String, Object?>) : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -117,7 +122,7 @@ class HealthRecord {
   /// As the paper says it
   final String title;
 
-  /// The lab
+  /// The lab, the hospital or the doctor it is from
   final String? issuer;
 
   /// One more fact in the words of whoever wrote it, for example the reaction to an allergen
@@ -145,6 +150,9 @@ class HealthRecord {
 
   final LabReport? labReport;
 
+  /// What the doctor wrote at a visit, in plain words, so that it is read without opening a file. The signed paper stays the one that counts. How a note is put into plain words, and who checks it, is for a clinician to confirm
+  final VisitNote? note;
+
   static const _knownKeys = <String>{
     "id",
     "category",
@@ -160,6 +168,7 @@ class HealthRecord {
     "source",
     "addedAt",
     "labReport",
+    "note",
   };
 
   final Map<String, Object?> additionalProperties;
@@ -176,12 +185,12 @@ class HealthRecord {
     if (this.date != null)
       "date": switch (this.date) {
         null => null,
-        final item => _Scalar1751.write(item),
+        final item => _Scalar1797.write(item),
       },
     if (this.nextDueOn != null)
       "nextDueOn": switch (this.nextDueOn) {
         null => null,
-        final item => _Scalar1752.write(item),
+        final item => _Scalar1798.write(item),
       },
     "state": this.state.toJson(),
     if (this.flag != null) "flag": this.flag?.toJson(),
@@ -189,8 +198,9 @@ class HealthRecord {
     "source": this.source.toJson(),
     "addedAt": this.addedAt.toUtc().toIso8601String(),
     if (this.labReport != null) "labReport": this.labReport?.toJson(),
+    if (this.note != null) "note": this.note?.toJson(),
   };
 }
 
-bool _matches47(Object? value) => ((value is String));
-bool _matches48(Object? value) => ((value is String));
+bool _matches49(Object? value) => ((value is String));
+bool _matches50(Object? value) => ((value is String));

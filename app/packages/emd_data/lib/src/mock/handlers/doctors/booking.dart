@@ -22,16 +22,19 @@ final Map<String, Handler> bookingHandlers = {
 List<Json> ordersOf(MockCall c) => c.server.keep('visitOrders', () => [_paidOrder(c), _heldOrder(c)]);
 
 Json _paidOrder(MockCall c) {
-  final visit = c.server.list('listVisits').firstWhere((v) => v['id'] == '1');
+  final visit = visitsOf(c).firstWhere((v) => v['id'] == '1');
   return c.server.sample('getVisitOrder') as Json..addAll({
     'id': 'vo1',
     'number': 'EMD-471208',
     'visitId': visit['id'],
-    for (final same in ['startsAt', 'refundRule', 'payment']) same: visit[same],
+    for (final same in ['kind', 'startsAt', 'minutes', 'refundRule', 'payment']) same: visit[same],
+    'price': _price(c, (visit['payment'] as Json)['amountPaise'] as int, paid: true),
   });
 }
 
-Json _heldOrder(MockCall c) => c.server.sample('holdTime') as Json..['heldUntil'] = _holdEnd(c);
+Json _heldOrder(MockCall c) => c.server.sample('holdTime', c.server.switches.remoteVisits ? '' : 'inPerson') as Json
+  ..['id'] = 'vo4'
+  ..['heldUntil'] = _holdEnd(c);
 
 /// A time is held for 10 minutes.
 String _holdEnd(MockCall c) => stamp(c.now.add(const Duration(minutes: 10)));
@@ -39,7 +42,7 @@ String _holdEnd(MockCall c) => stamp(c.now.add(const Duration(minutes: 10)));
 Json _order(MockCall c) => c.server.find(ordersOf(c), c.path['orderId']);
 
 Object? _hold(MockCall c) {
-  final doctor = verified(c, c.body['doctorId']), kind = c.body['kind'], fee = feeOf(doctor, kind);
+  final doctor = verified(c, c.body['doctorId']), kind = c.body['kind'], fee = feeOf(c, doctor, kind);
   final at = kind == 'chat' ? null : takeTime(c, doctor, fee);
   final orders = ordersOf(c);
   final order = {
@@ -54,17 +57,22 @@ Object? _hold(MockCall c) {
     'refundRule': refundRule(at),
   };
   orders.add(order);
+  _wishes(c)[order['id']] = {
+    for (final key in const ['topic', 'reason']) key: ?c.body[key],
+  };
   return order;
 }
 
-Json _price(MockCall c, int fee) {
-  const platform = 4900;
+/// What the person wrote for the doctor, by the order. It goes to the visit once that is booked.
+Map<Object?, Json> _wishes(MockCall c) => c.server.keep('visitWishes', () => {});
+
+/// With [paid] the [fee] is what the person paid, after the insurance.
+Json _price(MockCall c, int fee, {bool paid = false}) {
   final insurance = c.server.live<Json>('getPerson')['insurer'] == null ? 0 : 10000;
   return {
-    'doctorFeePaise': fee,
-    'platformFeePaise': platform,
+    'doctorFeePaise': paid ? fee + insurance : fee,
     'insurancePaise': insurance,
-    'totalPaise': fee + platform - insurance,
+    'totalPaise': paid ? fee : fee - insurance,
   };
 }
 
@@ -78,7 +86,7 @@ Object? _pay(MockCall c) {
     'chargedPaise': 0,
   };
   order['payment'] = payment;
-  if (method == 'at_clinic') return order..['visitId'] = openVisit(c, order)['id'];
+  if (method == 'at_clinic') return order..['visitId'] = _open(c, order)['id'];
   payment['payUrl'] = 'https://pay.example.com/${order['number']}';
   payment['expiresAt'] = stamp(c.now.add(const Duration(minutes: 30)));
   c.server.later(const Duration(seconds: 3), () => _bankAnswers(c, order, payment));
@@ -104,8 +112,10 @@ void _bankAnswers(MockCall c, Json order, Json payment) {
   if (c.server.switches.bankSaysNo) return _stop(payment, 'failed');
   _stop(payment, 'paid');
   payment['chargedPaise'] = payment['amountPaise'];
-  order['visitId'] = openVisit(c, order)['id'];
+  order['visitId'] = _open(c, order)['id'];
 }
+
+Json _open(MockCall c, Json order) => openVisit(c, order)..addAll(_wishes(c)[order['id']] ?? const {});
 
 void _stop(Json payment, String state) => payment
   ..['state'] = state

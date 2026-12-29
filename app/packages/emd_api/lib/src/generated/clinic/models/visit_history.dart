@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import 'clinic_reading.dart';
 import 'prescribed_medicine.dart';
 
-abstract final class _Scalar520 {
+abstract final class _Scalar521 {
   static mapped1.Day read(Object? value) {
     if (!_matches23(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -35,7 +35,7 @@ class VisitHistory {
   });
 
   factory VisitHistory.fromJson(Map<String, Object?> json) => VisitHistory(
-    lastVisitOn: json.containsKey("lastVisitOn") ? _Scalar520.read(json["lastVisitOn"]) : null,
+    lastVisitOn: json.containsKey("lastVisitOn") ? _Scalar521.read(json["lastVisitOn"]) : null,
     conditions: (json["conditions"] as List<Object?>).map((item) => item as String).toList(),
     medicines: (json["medicines"] as List<Object?>)
         .map((item) => PrescribedMedicine.fromJson(item as Map<String, Object?>))
@@ -68,7 +68,7 @@ class VisitHistory {
     if (this.lastVisitOn != null)
       "lastVisitOn": switch (this.lastVisitOn) {
         null => null,
-        final item => _Scalar520.write(item),
+        final item => _Scalar521.write(item),
       },
     "conditions": this.conditions.map((item) => item).toList(),
     "medicines": this.medicines.map((item) => item.toJson()).toList(),

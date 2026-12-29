@@ -1,0 +1,9 @@
+{
+  "state": "waiting",
+  "token": "A15",
+  "opensAt": "2026-06-12T04:00:00Z",
+  "insideToken": "A12",
+  "ahead": 2,
+  "aboutAt": "2026-06-12T08:07:00Z",
+  "lateMinutes": 25
+}

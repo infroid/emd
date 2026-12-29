@@ -105,9 +105,8 @@ class _Doctor extends StatelessWidget {
         ),
         const Gap(),
         EmdFacts([
-          if (d.rating != null) (context.say.number(d.rating!, decimals: 1), w.doctorsRating),
-          if (d.ratingCount > 0) (context.say.number(d.ratingCount), w.doctorsPatientsRated),
-          (context.say.number(d.yearsOfPractice), w.doctorsYears(d.yearsOfPractice)),
+          (context.say.number(d.yearsOfPractice), w.doctorsYearsWorking(d.yearsOfPractice)),
+          if (context.kmOf(d) case final km?) (km, w.doctorsFromHome),
         ]),
         const Gap.group(),
         _Ways(d, asked: asked, onBook: d.verified ? onBook : null),
@@ -115,10 +114,15 @@ class _Doctor extends StatelessWidget {
         if (register == null)
           EmdNote(w.doctorsNotVerifiedWhy, title: w.doctorNotVerified, tone: Tone.warn)
         else
-          EmdRow(
-            w.doctorsRegistered(register.number),
-            obj: Obj.shield,
-            sub: w.doctorsChecked(context.say.date(register.checkedOn, year: true)),
+          EmdSlab(
+            children: [
+              EmdRow(
+                w.doctorsRegistered(register.number),
+                obj: Obj.shield,
+                sub: w.doctorsChecked(context.say.date(register.checkedOn, year: true)),
+              ),
+              if (d.place case final place?) EmdRow(d.hospital, obj: Obj.pin, sub: place.address),
+            ],
           ),
         Training(d),
       ],

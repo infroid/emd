@@ -59,5 +59,21 @@
   "storeLess": "{name} कम",
   "storeMore": "{name} ज़्यादा",
   "storeDaysHead": "दिन",
-  "storeSeeAll": "सभी {n} देखें"
+  "storeSeeAll": "सभी {n} देखें",
+  "storeNew": "चीज़ जोड़ें",
+  "storeName": "चीज़ का नाम",
+  "storeTwice": "यह पहले से स्टोर में है",
+  "storeUnit": "किसमें गिनते हैं",
+  "storeUnitHint": "नग, डिब्बे, रोल",
+  "storeUsed": "एक दिन में लगता है",
+  "storePriceOne": "एक की क़ीमत, रुपये में",
+  "storeNewSupplier": "नया सप्लायर",
+  "storeAdded": "{name} सूची में है",
+  "storeCountIt": "गिनें",
+  "storeHowMany": "कितने आए",
+  "storeBatch": "बैच नंबर",
+  "storeEnds": "आख़िरी तारीख़",
+  "storeOnTheBox": "डिब्बे पर लिखी है",
+  "storeEndsSoon": "90 दिन से कम बचे हैं। वापस भेज सकते हैं।",
+  "storeNeverEnds": "इसकी आख़िरी तारीख़ नहीं है"
 }

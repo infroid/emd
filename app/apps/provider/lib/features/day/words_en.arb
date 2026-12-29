@@ -351,5 +351,25 @@
         "type": "String"
       }
     }
-  }
+  },
+  "dayAway": "Late or away",
+  "dayAwayWhat": "Patients are told",
+  "dayAwayKind": "{how, select, late{I am late} hours{Some hours} days{Days} other{}}",
+  "dayHowLong": "How long",
+  "dayFrom": "From",
+  "dayUntil": "Until",
+  "dayUntilDay": "until {day}",
+  "dayFromTo": "{from} to {to}",
+  "dayPeopleThen": "{n, plural, =0{No one has a visit then} =1{1 person has a visit then} other{{n} people have a visit then}}",
+  "dayTheyRead": "They read this in the app. The desk calls the others.",
+  "dayTheyPick": "They pick a new time in the app. The desk calls the others.",
+  "dayTellPeople": "{n, plural, =1{Tell 1 person} other{Tell {n} people}}",
+  "dayToldPeople": "{n, plural, =1{1 person is told} other{{n} people are told}}",
+  "dayTextLate": "{doctor} is running {n} min late. Please come later.",
+  "dayTextHours": "{doctor} is away on {day}, {from} to {to}. Please pick another time.",
+  "dayTextDay": "{doctor} is away on {day}. Please pick another day.",
+  "dayTextDays": "{doctor} is away from {day} to {last}. Please pick another day.",
+  "dayOpenAgain": "Open again",
+  "dayLabCalled": "{name}, lab called {time}",
+  "dayOutpatients": "Outpatients"
 }

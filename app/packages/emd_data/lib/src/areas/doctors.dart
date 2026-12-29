@@ -21,6 +21,12 @@ final specialitySuggestionsProvider = FutureProvider.autoDispose<List<Speciality
   (ref) => ask(() => ref.watch(apiProvider).doctors.listSpecialitySuggestions()),
 );
 
+/// Doctors can be seen by video, by phone and by chat too. Off until their app can take calls: then nothing in the app speaks of it.
+final remoteVisitsProvider = Provider<bool>(
+  (ref) =>
+      usesMock ? ref.watch(mockServerProvider).switches.remoteVisits : const bool.fromEnvironment('EMD_REMOTE_VISITS'),
+);
+
 /// What a doctor has to fit. What is left out does not matter.
 @immutable
 class DoctorQuery {
@@ -33,7 +39,7 @@ class DoctorQuery {
     this.savedOnly = false,
     this.maxFeePaise,
     this.minYears,
-    this.minRating,
+    this.city,
     this.gender,
     this.degrees = const [],
     this.languages = const [],
@@ -43,20 +49,24 @@ class DoctorQuery {
   /// Part of a name, hospital, focus area or speciality, or an everyday word such as skin.
   final String text;
   final String? speciality;
+
+  /// One of the cities of an answer or [everywhere]. Null: where the person lives.
+  final String? city;
   final VisitKind? kind;
   final bool freeToday, verifiedOnly, savedOnly;
   final int? maxFeePaise, minYears;
-  final num? minRating;
   final DoctorGender? gender;
+
+  static const everywhere = 'all';
 
   /// Any of them fits.
   final List<String> degrees, languages;
   final DoctorSort sort;
 
   Object get _all => (
-    (text, speciality, kind, gender, sort),
+    (text, speciality, city, kind, gender, sort),
     (freeToday, verifiedOnly, savedOnly),
-    (maxFeePaise, minYears, minRating),
+    (maxFeePaise, minYears),
     (degrees.join(','), languages.join(',')),
   );
 
@@ -90,6 +100,8 @@ class DoctorSearchNotifier extends AsyncNotifier<DoctorPage> {
         next: page.next,
         total: page.total,
         freeTodayCount: page.freeTodayCount,
+        cities: page.cities,
+        city: page.city,
       ),
     );
   }
@@ -109,7 +121,7 @@ class DoctorSearchNotifier extends AsyncNotifier<DoctorPage> {
             savedOnly: q.savedOnly ? true : null,
             maxFeePaise: q.maxFeePaise,
             minYears: q.minYears,
-            minRating: q.minRating,
+            city: q.city,
             gender: q.gender,
             degree: q.degrees.isEmpty ? null : q.degrees,
             language: q.languages.isEmpty ? null : q.languages,

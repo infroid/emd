@@ -14,6 +14,9 @@ class SaveVisitDraftRequest {
     this.advice,
     this.nextVisitInDays,
     required this.remindPatient,
+
+    /// Only counts for the medicines that the last answer had. Left out: no
+    this.uncheckedSeen,
     this.additionalProperties = const {},
   });
 
@@ -30,6 +33,7 @@ class SaveVisitDraftRequest {
     advice: json.containsKey("advice") ? json["advice"] as String : null,
     nextVisitInDays: json.containsKey("nextVisitInDays") ? json["nextVisitInDays"] as int : null,
     remindPatient: json["remindPatient"] as bool,
+    uncheckedSeen: json.containsKey("uncheckedSeen") ? json["uncheckedSeen"] as bool : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -52,6 +56,9 @@ class SaveVisitDraftRequest {
 
   final bool remindPatient;
 
+  /// Only counts for the medicines that the last answer had. Left out: no
+  final bool? uncheckedSeen;
+
   static const _knownKeys = <String>{
     "clinicNote",
     "medicines",
@@ -61,6 +68,7 @@ class SaveVisitDraftRequest {
     "advice",
     "nextVisitInDays",
     "remindPatient",
+    "uncheckedSeen",
   };
 
   final Map<String, Object?> additionalProperties;
@@ -76,5 +84,6 @@ class SaveVisitDraftRequest {
     if (this.advice != null) "advice": this.advice,
     if (this.nextVisitInDays != null) "nextVisitInDays": this.nextVisitInDays,
     "remindPatient": this.remindPatient,
+    if (this.uncheckedSeen != null) "uncheckedSeen": this.uncheckedSeen,
   };
 }

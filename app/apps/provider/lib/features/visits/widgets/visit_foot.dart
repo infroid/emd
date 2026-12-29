@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -7,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/rupees.dart';
+import '../area_controller.dart';
+import '../people_controller.dart';
 import '../visits_controller.dart';
 
 /// The one button of a visit: on my way, I am here, and the end. The doctor writes the visit in between.
@@ -28,16 +31,25 @@ class _VisitFootState extends ConsumerState<VisitFoot> with Busy {
   }
 
   Future<void> _finish() async {
-    final w = context.words;
+    final w = context.words, carer = context.carer, today = context.say.now.indiaDay;
+    String? way;
     if (context.onOwn && _visit.fee > 0) {
-      final way = await context.askOne(w.visitsFee(context.say.rupees(_visit.fee)), const [
+      way = await context.askOne(w.visitsFee(context.say.rupees(_visit.fee)), const [
         'upi',
         'cash',
         'later',
       ], say: w.visitsWay);
       if (way == null || !mounted) return;
     }
-    if (!await attempt(() => _day.finish(_visit.id)) || !mounted) return;
+    final paid = way;
+    final saved = await attempt(() async {
+      await _day.finish(_visit.id);
+      if (paid != null) {
+        await ref.read(homeMoneyProvider(carer).notifier).fee(_visit.name, _visit.fee, later: paid == 'later');
+      }
+      if (carer == HomeCarer.nurse) await ref.read(homePeopleProvider.notifier).wrote(_visit, today);
+    });
+    if (!saved || !mounted) return;
     context
       ..toast(w.visitsFinished)
       ..back<void>();

@@ -18,6 +18,7 @@ void main() {
   late VisitsRepository visits;
   setUp(() {
     h = Harness();
+    h.server.switches.remoteVisits = true;
     doctors = h.read(doctorsRepository);
     visits = h.read(visitsRepository);
   });
@@ -68,14 +69,13 @@ void main() {
         maxFeePaise: 30000,
         gender: DoctorGender.female,
         degrees: ['DM', 'DNB'],
-        minRating: 4.6,
         minYears: 10,
       );
       final few = await list(doctorSearchProvider(strict));
       expect(few.items, isNotEmpty);
       for (final d in few.items) {
         expect(d.fees.firstWhere((f) => f.kind == VisitKind.voice).feePaise, lessThanOrEqualTo(30000), reason: d.id);
-        expect((d.gender, d.rating! >= 4.6, d.yearsOfPractice >= 10), (DoctorGender.female, true, true), reason: d.id);
+        expect((d.gender, d.yearsOfPractice >= 10), (DoctorGender.female, true), reason: d.id);
         expect({for (final g in d.degrees) g.name}.intersection({'DM', 'DNB'}), isNotEmpty, reason: d.id);
       }
       expect(await found(const DoctorQuery(languages: ['ta', 'gu'])), ['iyer', 'desai']);
@@ -89,7 +89,6 @@ void main() {
       expect((await top(DoctorSort.soonestFree)).id, 'vikram-bhat');
       expect((await top(DoctorSort.nearest)).id, 'sneha-menon');
       expect((await top(DoctorSort.lowestFee)).id, 'arjun-kumar');
-      expect((await top(DoctorSort.topRated)).id, 'rao');
       expect((await top(DoctorSort.mostExperience)).id, 'arjun-kumar');
       h.server.live<Json>('getPerson').remove('address');
       await expectLater(found(const DoctorQuery(sort: DoctorSort.nearest)), refused('no_home_address'));
@@ -99,14 +98,14 @@ void main() {
     test('a saved doctor is found among the saved ones', () async {
       const saved = DoctorQuery(savedOnly: true);
       expect(await found(saved), isEmpty);
-      await doctors.setSaved('okafor', saved: true);
-      expect(await found(saved), ['okafor']);
-      expect((await h.load(doctorProvider('okafor'))).saved, isTrue);
+      await doctors.setSaved('oak', saved: true);
+      expect(await found(saved), ['oak']);
+      expect((await h.load(doctorProvider('oak'))).saved, isTrue);
       await expectLater(doctors.setSaved('nobody', saved: true), refused('not_found'));
     });
 
     test('the free times are those of the samples', () async {
-      for (final id in ['rao', 'rivera', 'iyer', 'desai', 'okafor']) {
+      for (final id in ['rao', 'rathod', 'iyer', 'desai', 'oak']) {
         final days = await h.load(freeTimesProvider((doctorId: id, kind: VisitKind.video)));
         expect(
           [for (final d in days) d.toJson()],
@@ -126,9 +125,9 @@ void main() {
 
     test('only a doctor from the register becomes the main doctor', () async {
       await h.load(shareDoctorsProvider);
-      await doctors.chooseMain('okafor');
-      expect((await h.load(personProvider)).mainDoctor?.id, 'okafor');
-      expect((await h.load(shareDoctorsProvider)).first.id, 'okafor');
+      await doctors.chooseMain('oak');
+      expect((await h.load(personProvider)).mainDoctor?.id, 'oak');
+      expect((await h.load(shareDoctorsProvider)).first.id, 'oak');
       await expectLater(doctors.chooseMain('kavya-reddy'), refused('doctor_not_verified'));
     });
   });
@@ -136,14 +135,14 @@ void main() {
   group('booking', () {
     test('a held time is paid for and becomes one visit', () async {
       final at = _june(12, 11, 0), order = await visits.hold('rao', VisitKind.video, startsAt: at, key: 'h');
-      expect((order.price.totalPaise, order.heldUntil), (54900, _june(12, 7, 45)));
+      expect((order.price.totalPaise, order.heldUntil), (50000, _june(12, 7, 45)));
       final waiting = await visits.pay(order.id, PaymentMethod.upi, remoteConsent: true, key: 'p');
       expect((waiting.payment!.state, waiting.visitId), (PaymentState.waiting, null));
       await expectLater(visits.pay(order.id, PaymentMethod.card, key: 'p2'), refused('payment_waiting'));
       expect(await upcoming(), hasLength(2));
 
       final paid = await after(second * 3, visitOrderProvider(order.id));
-      expect((paid.payment!.state, paid.payment!.chargedPaise), (PaymentState.paid, 54900));
+      expect((paid.payment!.state, paid.payment!.chargedPaise), (PaymentState.paid, 50000));
       final visit = (await upcoming()).first;
       expect((visit.id, visit.startsAt, visit.joinFrom), (paid.visitId, at, _june(12, 10, 45)));
       expect(visit.share?.kinds, [RecordKind.diagnosticReport]);
@@ -158,7 +157,7 @@ void main() {
       expect((time.startsAt, time.clash?.visitId), (_june(12, 11, 0), visit.id));
       expect((await h.load(doctorProvider('rao'))).nextFreeAt, _june(12, 11, 45));
       await expectLater(
-        visits.hold('rivera', VisitKind.voice, startsAt: _june(12, 11, 0), key: 'k'),
+        visits.hold('rathod', VisitKind.voice, startsAt: _june(12, 11, 0), key: 'k'),
         refused('visit_clash'),
       );
     });
@@ -181,7 +180,7 @@ void main() {
 
     test('a visit from a distance needs consent, and a hold ends', () async {
       final order = await visits.hold('rao', VisitKind.chat, key: 'h');
-      expect((order.startsAt, order.price.totalPaise), (null, 14800));
+      expect((order.startsAt, order.price.totalPaise), (null, 9900));
       await expectLater(visits.pay(order.id, PaymentMethod.upi, key: 'k'), refused('consent_missing'));
       await expectLater(
         visits.pay(order.id, PaymentMethod.atClinic, remoteConsent: true, key: 'k'),
@@ -228,7 +227,7 @@ void main() {
 
     test('two orders are there to look at: the one of the next visit, and one to pay', () async {
       final paid = await h.load(visitOrderProvider('vo1')), visit = await h.load(visitProvider('1'));
-      expect((paid.visitId, paid.startsAt, paid.payment!.chargedPaise), (visit.id, visit.startsAt, 54900));
+      expect((paid.visitId, paid.startsAt, paid.payment!.chargedPaise), (visit.id, visit.startsAt, 50000));
       expect((await visits.invoice('1')).name, 'Invoice ${paid.number}.pdf');
       final held = await h.load(visitOrderProvider('vo4'));
       expect((held.payment, held.heldUntil), (null, _june(12, 7, 45)));

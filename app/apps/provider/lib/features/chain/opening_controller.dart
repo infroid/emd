@@ -21,37 +21,64 @@ class OpenStep {
 
 @immutable
 class Opening {
-  const Opening(this.name, this.days, this.copied, this.steps);
+  const Opening(this.name, this.days, this.copied, this.steps, {this.like = 'Nashik'});
   final String name;
   final int days;
 
-  /// What the template of another branch did by itself.
+  /// What the template of [like], another branch, did by itself.
   final int copied;
+  final String like;
   final List<OpenStep> steps;
   int get done => copied + steps.where((s) => s.done).length;
   int get all => copied + steps.length;
 }
 
-final openingProvider = AsyncNotifierProvider<OpeningKeeper, Opening?>(OpeningKeeper.new);
+final openingProvider = AsyncNotifierProvider<OpeningKeeper, List<Opening>>(OpeningKeeper.new);
 
-class OpeningKeeper extends SampleDesk<Opening?> {
+class OpeningKeeper extends SampleDesk<List<Opening>> {
   @override
-  Opening? filled() => const Opening('Kolhapur', 10, 9, [
-    OpenStep(StepKind.licence, who: 'Sana Khan', blocks: true),
-    OpenStep(StepKind.doctors, who: 'EMD', blocks: true),
-    OpenStep(StepKind.stock, who: 'Sana Khan'),
-    OpenStep(StepKind.printer, who: 'Bhavesh More'),
-    OpenStep(StepKind.practice, who: 'Bhavesh More', blocks: true),
-    OpenStep(StepKind.gst, done: true, blocks: true),
-    OpenStep(StepKind.agreement, done: true, blocks: true),
-    OpenStep(StepKind.page, done: true),
-    OpenStep(StepKind.tv, done: true),
-  ]);
+  List<Opening> filled() => const [
+    Opening('Kolhapur', 10, 9, [
+      OpenStep(StepKind.licence, who: 'Sana Khan', blocks: true),
+      OpenStep(StepKind.doctors, who: 'EMD', blocks: true),
+      OpenStep(StepKind.stock, who: 'Sana Khan'),
+      OpenStep(StepKind.printer, who: 'Bhavesh More'),
+      OpenStep(StepKind.practice, who: 'Bhavesh More', blocks: true),
+      OpenStep(StepKind.gst, done: true, blocks: true),
+      OpenStep(StepKind.agreement, done: true, blocks: true),
+      OpenStep(StepKind.page, done: true),
+      OpenStep(StepKind.tv, done: true),
+    ]),
+  ];
   @override
-  Opening? empty() => null;
+  List<Opening> empty() => const [];
 
-  Future<void> remind() => change(
-    (o) => o == null ? null : Opening(o.name, o.days, o.copied, [for (final s in o.steps) s.done ? s : s.remind]),
+  /// A new branch copies the prices, rules, lists and jobs of [like]. What only a person can do is still open.
+  Future<void> start(String name, {required String like, required int days, required String who}) => change(
+    (all) => [
+      ...all,
+      Opening(name, days, 9, [
+        for (final k in StepKind.values)
+          OpenStep(k, who: k == StepKind.doctors ? 'EMD' : who, blocks: k.index < 4 || k == StepKind.practice),
+      ], like: like),
+    ],
+  );
+
+  Future<void> remind(String name) => change(
+    (all) => all.withOne(
+      (o) => o.name == name,
+      (o) => Opening(o.name, o.days, o.copied, [for (final s in o.steps) s.done ? s : s.remind], like: o.like),
+    ),
+  );
+
+  /// A person says that it is done.
+  Future<void> tick(String name, StepKind kind) => change(
+    (all) => all.withOne(
+      (o) => o.name == name,
+      (o) => Opening(o.name, o.days, o.copied, [
+        for (final s in o.steps) s.kind == kind ? OpenStep(kind, done: true, who: s.who, blocks: s.blocks) : s,
+      ], like: o.like),
+    ),
   );
 }
 

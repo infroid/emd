@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/record_words.dart';
 import '../../../shared/visit_words.dart';
+import 'doctors_note.dart';
 import 'record_actions.dart';
 
 /// A record without values: what it is, where it is from, and the paper itself.
@@ -18,9 +19,15 @@ class PaperView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      EmdMoment(record.title, obj: categoryObj(record.category), words: record.detail),
+      EmdMoment(
+        record.title,
+        obj: categoryObj(record.category),
+        words: record.note?.summary ?? record.detail,
+        small: record.note != null,
+      ),
       const Gap(),
       EmdSigns(_signs(context)),
+      if (record.note case final note?) DoctorsNote(note),
       if (!isTypedIn(record.category)) ...[
         const Gap.slab(),
         EmdSlab(

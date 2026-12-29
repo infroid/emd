@@ -4,8 +4,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
+import 'notices.dart';
+import 'role.dart';
 
-/// Something to do on a page of staff. On a computer it is a button with words in the bar. On a phone the first one is a key in the head
+/// Something to do on a page of staff. On a computer it is a button with words in the bar, and a key or a menu from the fourth on. On a phone the first one is a key in the head
 /// and the rest is a menu, but the [main] one of a page that is no tab is the button at the foot.
 @immutable
 class Act {
@@ -79,7 +81,7 @@ class CarePage<T> extends StatelessWidget {
         leading: root ? null : const BackKey(),
         numbers: ready ? numbers?.call(data as T) ?? const [] : const [],
         trailing: [
-          for (final a in acts)
+          for (final a in acts.take(3))
             EmdButton(
               a.words,
               icon: a.icon,
@@ -88,6 +90,8 @@ class CarePage<T> extends StatelessWidget {
               kind: a.main ? ButtonKind.primary : ButtonKind.secondary,
               onPressed: ready ? a.onPressed : null,
             ),
+          if (ready) ..._keys(context, acts.skip(3).toList(), most: 1),
+          if (root && context.isFirstPlace) const BellKey(),
         ],
       ),
       body: ready
@@ -124,7 +128,9 @@ class CarePage<T> extends StatelessWidget {
         for (final p in shown) ...p.foot,
       if (main != null) EmdButton(main.words, icon: main.icon, onPressed: main.onPressed),
     ];
-    final keys = ready ? _keys(context, rest) : const <Widget>[], count = ready ? numbers?.call(data as T) : null;
+    final bell = root && context.isFirstPlace;
+    final keys = [if (ready) ..._keys(context, rest, most: bell ? 1 : 2), if (bell) const BellKey()],
+        count = ready ? numbers?.call(data as T) : null;
     return EmdPage(
       head: root
           ? EmdBigHead(
@@ -148,9 +154,11 @@ class CarePage<T> extends StatelessWidget {
     );
   }
 
-  static List<Widget> _keys(BuildContext context, List<Act> acts) => [
-    for (final a in acts.length > 2 ? acts.take(1) : acts) EmdKey(a.icon, label: a.words, onPressed: a.onPressed),
-    if (acts.length > 2)
+  /// [most]: how many keys there is room for. With more to do than that, the last one is a menu.
+  static List<Widget> _keys(BuildContext context, List<Act> acts, {required int most}) => [
+    for (final a in acts.length > most ? acts.take(most - 1) : acts)
+      EmdKey(a.icon, label: a.words, onPressed: a.onPressed),
+    if (acts.length > most)
       Builder(
         builder: (context) => EmdKey(
           EmdIcons.threeDots,
@@ -159,7 +167,7 @@ class CarePage<T> extends StatelessWidget {
             context,
             close: context.words.close,
             items: [
-              for (final a in acts.skip(1))
+              for (final a in acts.skip(most - 1))
                 if (a.onPressed case final onPressed?)
                   MenuItem(a.words, icon: a.icon, onPressed: onPressed, danger: a.danger),
             ],
@@ -169,8 +177,28 @@ class CarePage<T> extends StatelessWidget {
   ];
 }
 
+/// The bell of the first page: a dot says that something is new. An app without notices has none.
+class BellKey extends ConsumerWidget {
+  const BellKey({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!EmdRoutes.of(context).byName.containsKey('stNotices')) return const SizedBox();
+    final w = context.words, n = ref.watch(newNoticesProvider(RoleScope.of(context)));
+    return EmdKey(
+      EmdIcons.bell,
+      label: n == 0 ? w.notices : w.noticesNew(n),
+      news: n > 0,
+      onPressed: () => context.open('stNotices'),
+    );
+  }
+}
+
 extension PlaceInMenu on BuildContext {
   bool _inMenu(String? page) => EmdRoutes.of(this).byName[page]?.tab != null;
+
+  /// Whether this page is the first place in the menu: it carries the bell.
+  bool get isFirstPlace => EmdRoutes.of(this).byName[ModalRoute.of(this)?.settings.name]?.tab == 0;
 
   /// Whether this page is a place in the menu of the app that is open.
   bool get isPlace => _inMenu(ModalRoute.of(this)?.settings.name);

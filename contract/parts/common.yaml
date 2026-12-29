@@ -21,7 +21,7 @@ components:
       required: [code, title]
       properties:
         code: { type: string, description: "What the app switches on, for example `slot_taken`" }
-        title: { type: string, description: For the log, never shown to the person }
+        title: { type: string, description: "For the log, never shown to the person" }
         fields:
           type: object
           description: Field name to error code, for a form
@@ -58,7 +58,7 @@ components:
       properties:
         id: { type: string }
         name: { type: string, description: "With the title, for example Dr. Amita Rao" }
-        speciality: { type: string, description: Id of a speciality, for example cardiology }
+        speciality: { type: string, description: "Id of a speciality, for example cardiology" }
         hospital: { type: string }
         verified: { type: boolean, description: Found in the register of the medical council }
     FileRef:

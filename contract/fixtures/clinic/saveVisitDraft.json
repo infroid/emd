@@ -91,5 +91,7 @@
   "advice": "Log fasting sugar daily",
   "nextVisitInDays": 14,
   "remindPatient": true,
+  "uncheckedAllergies": [],
+  "uncheckedSeen": false,
   "problems": []
 }

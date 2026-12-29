@@ -1,55 +1,44 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import 'prices_controller.dart';
+import '../../shared/money_book.dart';
+import '../../shared/prices.dart';
+import '../../shared/role.dart';
+import '../../shared/rupees.dart';
+import 'widgets/price_sheet.dart';
 
-/// One price list for the desk, the bills and the web page. No bill can ask for more than what stands here.
-class OwPricesScreen extends ConsumerStatefulWidget {
+/// One price list for the desk, the bills, the set-up and the web page. No bill can ask for more than what stands here.
+class OwPricesScreen extends ConsumerWidget {
   const OwPricesScreen({super.key});
 
   @override
-  ConsumerState<OwPricesScreen> createState() => _OwPricesScreenState();
-}
-
-class _OwPricesScreenState extends ConsumerState<OwPricesScreen> with Busy {
-  Future<void> _edit(Price p) async {
-    final to = await context.sheet<int>((_) => _PriceSheet(p));
-    if (to == null || !mounted) return;
-    if (await attempt(() => ref.read(pricesProvider.notifier).set(p.name, to)) && mounted) {
-      context.toast(context.words.ownerPriceFrom(context.say.money(to * 100)));
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final w = context.words, firm = RoleScope.of(context).firm;
     return CarePage(
       w.ownerPrices,
-      value: ref.watch(pricesProvider),
-      retry: () => ref.invalidate(pricesProvider),
-      acts: [Act(w.ownerRateCard, EmdIcons.printer, () => context.toast(w.printing))],
+      value: ref.watch(pricesProvider(firm)),
+      retry: () => ref.invalidate(pricesProvider(firm)),
+      acts: [
+        Act(w.ownerPriceAdd, EmdIcons.plusLg, () => context.sheet<void>((_) => PriceSheet(firm)), main: context.wide),
+        Act(w.ownerRateCard, EmdIcons.printer, () => context.toast(w.printing)),
+      ],
       panes: (context, all) => [
         Pane([
           if (all.isEmpty) EmdEmpty(w.ownerNoPrices, obj: Obj.pricetag),
-          for (final (i, group) in {for (final p in all) p.group}.indexed) ...[
-            EmdSection(w.ownerPriceGroup(group), first: i == 0),
+          for (final (i, group) in [
+            for (final g in PriceGroup.values)
+              if (all.any((p) => p.group == g)) g,
+          ].indexed) ...[
+            EmdSection(w.ownerPriceGroup(group.name), first: i == 0),
             EmdSlab(
               children: [
                 for (final p in all)
-                  if (p.group == group)
-                    EmdRow(
-                      p.name,
-                      obj: p.obj,
-                      sub: p.was == null ? null : w.ownerPriceWas(context.say.money(p.was! * 100)),
-                      subTone: Tone.warn,
-                      value: context.say.money(p.price * 100),
-                      onPressed: () => _edit(p),
-                    ),
+                  if (p.group == group) _row(context, firm, p),
               ],
             ),
           ],
@@ -61,39 +50,22 @@ class _OwPricesScreenState extends ConsumerState<OwPricesScreen> with Busy {
       ],
     );
   }
-}
 
-class _PriceSheet extends StatefulWidget {
-  const _PriceSheet(this.price);
-  final Price price;
-
-  @override
-  State<_PriceSheet> createState() => _PriceSheetState();
-}
-
-class _PriceSheetState extends State<_PriceSheet> {
-  late int _now = widget.price.price;
-
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words;
-    return EmdSheet(
-      title: widget.price.name,
-      sub: w.ownerPriceWhen,
-      foot: [EmdButton(w.save, onPressed: _now == widget.price.price ? null : () => context.closeSheet(_now))],
-      children: [
-        Center(
-          child: EmdStepper(
-            value: _now,
-            step: 10,
-            max: 100000,
-            words: context.say.money(_now * 100),
-            less: w.ownerLess,
-            more: w.ownerMore,
-            onChanged: (n) => setState(() => _now = n.toInt()),
-          ),
-        ),
-      ],
+  Widget _row(BuildContext context, Firm firm, Price p) {
+    final w = context.words, today = context.say.now.indiaDay, soon = p.from != null && p.from! > today;
+    return EmdRow(
+      p.name,
+      obj: p.picture,
+      sub: soon
+          ? w.ownerPriceSoon(context.say.rupees(p.price), context.say.date(p.from!))
+          : p.was != null
+          ? w.ownerPriceWas(context.say.rupees(p.was!))
+          : p.agreed.isEmpty
+          ? null
+          : w.ownerAgreed(p.agreed.length),
+      subTone: p.was != null ? Tone.warn : Tone.muted,
+      value: context.say.rupees(p.on(today)),
+      onPressed: () => context.sheet<void>((_) => PriceSheet(firm, price: p)),
     );
   }
 }

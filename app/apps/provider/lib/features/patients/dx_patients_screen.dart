@@ -6,8 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/reports.dart';
 import 'records_controller.dart';
+import 'widgets/add_patient_sheet.dart';
 import 'widgets/record_view.dart';
+import 'widgets/start_visit.dart';
 
 enum _Show { all, back }
 
@@ -23,9 +26,16 @@ class _DxPatientsScreenState extends ConsumerState<DxPatientsScreen> with Picks 
   _Show _show = _Show.all;
   String _search = '';
 
+  Future<void> _add() async {
+    final id = await context.sheet<String>((_) => const AddPatientSheet());
+    if (id == null || !mounted) return;
+    context.toast(context.words.saved);
+    pick(id, 'dxPatient');
+  }
+
   @override
   Widget build(BuildContext context) {
-    final w = context.words, reports = ref.watch(reportsProvider).value?.where((r) => !r.seen).length ?? 0;
+    final w = context.words, reports = ref.watch(reportsProvider).value?.where((r) => r.open).length ?? 0;
     return CarePage(
       w.patientsTitle,
       root: true,
@@ -37,21 +47,30 @@ class _DxPatientsScreenState extends ConsumerState<DxPatientsScreen> with Picks 
           EmdIcons.fileEarmarkMedical,
           () => context.open('dxReports'),
         ),
+        Act(w.patientsAdd, EmdIcons.personPlus, _add),
       ],
       panes: (context, all) {
         if (all.isEmpty) {
           return [
-            Pane([EmdEmpty(w.patientsNone, obj: Obj.people, words: w.patientsNoneWhat)]),
+            Pane([
+              EmdEmpty(
+                w.patientsNone,
+                obj: Obj.people,
+                words: w.patientsNoneWhat,
+                action: w.patientsAdd,
+                onAction: _add,
+              ),
+            ]),
           ];
         }
         final shown = [
           for (final p in all)
-            if ((_show == _Show.all || p.lateBack) && p.name.toLowerCase().contains(_search.toLowerCase())) p,
+            if ((_show == _Show.all || p.lateBack) && p.answersTo(_search)) p,
         ];
         final open = all.where((p) => p.id == picked).firstOrNull ?? shown.firstOrNull ?? all.first;
         return [
           Pane([
-            EmdSearch(w.patientsSearch, onChanged: (t) => setState(() => _search = t.trim())),
+            EmdSearch(w.patientsSearch, onChanged: (t) => setState(() => _search = t)),
             const Gap(),
             EmdSeg(
               label: w.patientsShow,
@@ -64,7 +83,7 @@ class _DxPatientsScreenState extends ConsumerState<DxPatientsScreen> with Picks 
             ),
             const Gap(),
             if (shown.isEmpty)
-              EmdEmpty(w.patientsNoMatch, obj: Obj.people)
+              EmdEmpty(w.patientsNoMatch, obj: Obj.people, action: w.patientsAdd, onAction: _add)
             else
               EmdSlab(
                 children: [
@@ -75,7 +94,7 @@ class _DxPatientsScreenState extends ConsumerState<DxPatientsScreen> with Picks 
                       sub: p.lateBack
                           ? w.patientsShouldBe(p.back!)
                           : p.about.isEmpty
-                          ? w.patientsLast(p.last)
+                          ? (p.last == null ? w.patientsNew : w.patientsLast(p.last!))
                           : p.about.join(', '),
                       subTone: p.lateBack ? Tone.warn : Tone.muted,
                       picked: context.wide ? p == open : null,
@@ -84,7 +103,7 @@ class _DxPatientsScreenState extends ConsumerState<DxPatientsScreen> with Picks 
                 ],
               ),
           ], width: 400),
-          Pane([RecordView(open)], phone: false),
+          Pane([RecordView(open)], phone: false, foot: [StartVisit(open)]),
         ];
       },
     );

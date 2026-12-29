@@ -26,7 +26,7 @@ void main() {
     final phone = await openPhone(tester, const PatientApp(first: '/pharmacy'));
     await phone.press('Order 2 refills');
     final cart = phone.memory.read(cartProvider('')).requireValue;
-    expect(cart.chosen.map((l) => l.product.name), ['Cetirizine', 'Albuterol']);
+    expect(cart.chosen.map((l) => l.product.name), ['Cetirizine', 'Salbutamol']);
     expect(find.text('Metformin'), findsNothing, reason: 'it is on its way');
     await phone.press(RegExp('^Cetirizine'));
     expect(find.text('Choose a pharmacy, ₹420'), findsOneWidget);
@@ -81,6 +81,43 @@ void main() {
     await phone.press(RegExp('^Try again, '));
     expect(find.text('Open your UPI app'), findsOneWidget);
     expect(_orders(phone).length, before + 1);
+  });
+
+  group('an order can be cancelled', () {
+    Future<Phone> placed(WidgetTester tester) async {
+      final phone = await openPhone(tester, const PatientApp(first: _checkout));
+      await _choose(phone, 'Change how you pay', '^Cash');
+      await phone.press(RegExp('^Order, pay'));
+      await phone.press('Track the order');
+      expect(phone.page, 'orderTrack');
+      return phone;
+    }
+
+    Future<void> cancel(WidgetTester tester, Phone phone) async {
+      await phone.press('Cancel this order');
+      expect(find.text('Cancel this order?'), findsOneWidget);
+      await tester.tap(find.text('Cancel this order').last);
+      await phone.wait();
+    }
+
+    testWidgets('until it leaves the pharmacy, after one question', (tester) async {
+      final phone = await placed(tester);
+      await phone.press('Cancel this order');
+      await phone.press('Keep it');
+      expect(find.text('Cancel this order'), findsOneWidget);
+      await cancel(tester, phone);
+      expect(_orders(phone).where((o) => o['cancelReason'] == 'by_person'), hasLength(1));
+      expect(find.text('You cancelled it.'), findsOneWidget);
+      expect(find.text('Cancel this order'), findsNothing);
+    });
+
+    testWidgets('and not after', (tester) async {
+      final phone = await placed(tester);
+      phone.clock.skip(const Duration(days: 2));
+      await cancel(tester, phone);
+      expect(find.textContaining('It has left the pharmacy'), findsOneWidget);
+      expect(_orders(phone).where((o) => o['cancelReason'] == 'by_person'), isEmpty);
+    });
   });
 
   testWidgets('a UPI payment nobody approved was not charged, and the next try pays the same order', (tester) async {

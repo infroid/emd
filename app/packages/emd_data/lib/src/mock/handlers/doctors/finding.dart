@@ -11,7 +11,7 @@ final Map<String, Handler> findingHandlers = {
   'setDoctorSaved': (c) => _shown(c, doctorOf(c, c.path['doctorId'])..['saved'] = c.body['saved']),
   'listFreeTimes': (c) {
     final doctor = doctorOf(c, c.path['doctorId']);
-    return freeDays(c, doctor, feeOf(doctor, c.ask('kind')));
+    return freeDays(c, doctor, feeOf(c, doctor, c.ask('kind')));
   },
   'setMainDoctor': (c) => c.server.live<Json>('getPerson')['mainDoctor'] = refOf(verified(c, c.body['doctorId'])),
 };
@@ -31,18 +31,32 @@ Json refOf(Json doctor) => {
 };
 
 /// What this kind of visit costs and how long it is.
-Json feeOf(Json doctor, Object? kind) =>
-    _fees(doctor).firstWhere((fee) => fee['kind'] == kind, orElse: () => throw const No('kind_not_offered'));
+Json feeOf(MockCall c, Json doctor, Object? kind) =>
+    _fees(c, doctor).firstWhere((fee) => fee['kind'] == kind, orElse: () => throw const No('kind_not_offered'));
 
-List<Json> _fees(Json doctor) => (doctor['fees'] as List).cast<Json>();
+/// Only visits at the clinic, until doctors can take calls and chats.
+List<Json> _fees(MockCall c, Json doctor) => [
+  for (final fee in (doctor['fees'] as List).cast<Json>())
+    if (c.server.switches.remoteVisits || fee['kind'] == 'in_person') fee,
+];
+List<String> _cities(MockCall c) => {for (final d in c.server.list('searchDoctors')) ?_city(d)}.toList();
+
+/// Where the search looks. Null: everywhere.
+String? _where(MockCall c) {
+  final asked = c.ask('city'), home = '${c.server.live<Json>('getPerson')['address']}';
+  if (asked != null || c.asked('savedOnly')) return asked == 'all' ? null : asked;
+  return _cities(c).where(home.contains).firstOrNull;
+}
+
+String? _city(Json doctor) => (doctor['place'] as Json?)?['city'] as String?;
 bool _hasHome(MockCall c) => c.server.live<Json>('getPerson')['address'] != null;
 
 /// A doctor as the person sees them now: the next free time moves on with the clock and with what is booked.
 Json _shown(MockCall c, Json doctor) {
-  final next = nextFree(c, doctor, _fees(doctor).first);
+  final fees = _fees(c, doctor), next = nextFree(c, doctor, fees.first);
   return {
     for (final MapEntry(:key, :value) in doctor.entries)
-      if (key != 'nextFreeAt' && (key != 'distanceMetres' || _hasHome(c))) key: value,
+      if (key != 'nextFreeAt' && (key != 'distanceMetres' || _hasHome(c))) key: key == 'fees' ? fees : value,
     if (next != null) 'nextFreeAt': stamp(next),
   };
 }
@@ -60,7 +74,13 @@ Object? _search(MockCall c) {
   ];
   final all = c.asked('freeToday') ? free : found;
   mergeSort(all, compare: (a, b) => _rank(c, a).compareTo(_rank(c, b)));
-  return {...pageOf(c, all), 'total': all.length, 'freeTodayCount': free.length};
+  return {
+    ...pageOf(c, all),
+    'total': all.length,
+    'freeTodayCount': free.length,
+    'cities': _cities(c),
+    'city': ?_where(c),
+  };
 }
 
 bool _freeToday(MockCall c, Json doctor) => switch (doctor['nextFreeAt']) {
@@ -72,31 +92,30 @@ bool _freeToday(MockCall c, Json doctor) => switch (doctor['nextFreeAt']) {
 bool _fits(MockCall c, Json d, Map<Object?, String> words) {
   num? least(String name) => num.tryParse(c.ask(name) ?? '');
   bool anyOf(String name, Iterable<Object?> has) => c.query[name]?.any(has.contains) ?? true;
-  final kind = c.ask('kind');
+  final kind = c.ask('kind'), where = _where(c);
   final texts = [d['name'], d['hospital'], ...?d['focusAreas'] as List?, words[d['speciality']]];
   return findsWords(c.ask('q') ?? '', texts.cast<String?>()) &&
       anyOf('speciality', [d['speciality']]) &&
+      (where == null || _city(d) == where) &&
       anyOf('gender', [d['gender']]) &&
       anyOf('language', d['languages'] as List) &&
       anyOf('degree', (d['degrees'] as List).cast<Json>().map((degree) => degree['name'])) &&
-      (kind == null || _fees(d).any((fee) => fee['kind'] == kind)) &&
+      (kind == null || _fees(c, d).any((fee) => fee['kind'] == kind)) &&
       (!c.asked('verifiedOnly') || d['registration'] != null) &&
       (!c.asked('savedOnly') || d['saved'] == true) &&
       _fee(c, d) <= (least('maxFeePaise') ?? double.infinity) &&
-      (d['yearsOfPractice'] as num) >= (least('minYears') ?? 0) &&
-      (d['rating'] as num? ?? 0) >= (least('minRating') ?? 0);
+      (d['yearsOfPractice'] as num) >= (least('minYears') ?? 0);
 }
 
 /// For the kind that was asked for, or the one that a list shows.
 num _fee(MockCall c, Json d) =>
-    _fees(d).firstWhere((fee) => fee['kind'] == c.ask('kind'), orElse: () => _fees(d).first)['feePaise'] as num;
+    _fees(c, d).firstWhere((fee) => fee['kind'] == c.ask('kind'), orElse: () => _fees(c, d).first)['feePaise'] as num;
 
 /// Small comes first. The best match is the order of the sample.
 num _rank(MockCall c, Json d) => switch (c.ask('sort')) {
   'soonest_free' => DateTime.tryParse('${d['nextFreeAt']}')?.millisecondsSinceEpoch ?? double.infinity,
-  'nearest' => d['distanceMetres'] as num,
+  'nearest' => d['distanceMetres'] as num? ?? double.infinity,
   'lowest_fee' => _fee(c, d),
-  'top_rated' => -(d['rating'] as num? ?? 0),
   'most_experience' => -(d['yearsOfPractice'] as num),
   _ => 0,
 };

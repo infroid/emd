@@ -6,6 +6,7 @@ import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import 'records_controller.dart';
 import 'widgets/record_view.dart';
+import 'widgets/start_visit.dart';
 
 class DxPatientScreen extends ConsumerWidget {
   const DxPatientScreen({super.key, required this.id});
@@ -19,7 +20,10 @@ class DxPatientScreen extends ConsumerWidget {
     panes: (context, all) {
       final p = all.where((p) => p.id == id).firstOrNull;
       return [
-        Pane([if (p == null) EmdEmpty(context.words.patientsNoMatch, obj: Obj.records) else RecordView(p)]),
+        if (p == null)
+          Pane([EmdEmpty(context.words.patientsNoMatch, obj: Obj.records)])
+        else
+          Pane([RecordView(p)], foot: [StartVisit(p)]),
       ];
     },
   );

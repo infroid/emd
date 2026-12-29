@@ -36,7 +36,7 @@ void main() {
       (RegExp('^ABHA'), 'abhaHub'),
       (RegExp('^Emergency contacts'), 'contacts'),
       (RegExp('^Insurance'), 'insurance'),
-      (RegExp('^Main doctor'), 'pcpPicker'),
+      (RegExp('^My doctor'), 'pcpPicker'),
       (RegExp('^Family'), 'family'),
       ('Privacy', 'privacy'),
       ('Notifications', 'notifPrefs'),

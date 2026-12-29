@@ -8,7 +8,7 @@ import 'my_visit_advice.dart';
 import 'my_visit_check_in.dart';
 import 'my_visit_medicine.dart';
 
-abstract final class _Scalar753 {
+abstract final class _Scalar766 {
   static mapped1.Day read(Object? value) {
     if (!_matches29(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -25,7 +25,7 @@ abstract final class _Scalar753 {
   }
 }
 
-abstract final class _Scalar762 {
+abstract final class _Scalar775 {
   static mapped1.Day read(Object? value) {
     if (!_matches30(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -72,13 +72,13 @@ class MyVisit {
     id: json["id"] as String,
     doctor: DoctorRef.fromJson(json["doctor"] as Map<String, Object?>),
     clinicPhone: json.containsKey("clinicPhone") ? json["clinicPhone"] as String : null,
-    visitedOn: _Scalar753.read(json["visitedOn"]),
+    visitedOn: _Scalar766.read(json["visitedOn"]),
     medicines: (json["medicines"] as List<Object?>)
         .map((item) => MyVisitMedicine.fromJson(item as Map<String, Object?>))
         .toList(),
     nextVisitAt: json.containsKey("nextVisitAt") ? DateTime.parse(json["nextVisitAt"] as String).toUtc() : null,
     tests: (json["tests"] as List<Object?>).map((item) => item as String).toList(),
-    testsDueOn: json.containsKey("testsDueOn") ? _Scalar762.read(json["testsDueOn"]) : null,
+    testsDueOn: json.containsKey("testsDueOn") ? _Scalar775.read(json["testsDueOn"]) : null,
     advice: json.containsKey("advice") ? MyVisitAdvice.fromJson(json["advice"] as Map<String, Object?>) : null,
     checkIn: MyVisitCheckIn.fromJson(json["checkIn"] as Map<String, Object?>),
     prescription: FileRef.fromJson(json["prescription"] as Map<String, Object?>),
@@ -137,14 +137,14 @@ class MyVisit {
     "id": this.id,
     "doctor": this.doctor.toJson(),
     if (this.clinicPhone != null) "clinicPhone": this.clinicPhone,
-    "visitedOn": _Scalar753.write(this.visitedOn),
+    "visitedOn": _Scalar766.write(this.visitedOn),
     "medicines": this.medicines.map((item) => item.toJson()).toList(),
     if (this.nextVisitAt != null) "nextVisitAt": this.nextVisitAt?.toUtc().toIso8601String(),
     "tests": this.tests.map((item) => item).toList(),
     if (this.testsDueOn != null)
       "testsDueOn": switch (this.testsDueOn) {
         null => null,
-        final item => _Scalar762.write(item),
+        final item => _Scalar775.write(item),
       },
     if (this.advice != null) "advice": this.advice?.toJson(),
     "checkIn": this.checkIn.toJson(),

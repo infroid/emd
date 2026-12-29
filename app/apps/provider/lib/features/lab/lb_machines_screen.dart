@@ -6,60 +6,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import '../../shared/sample_desk.dart';
-
-typedef _Machine = ({String name, String tests, int? passed, int running, List<double> control});
-
-final _machinesProvider = AsyncNotifierProvider<_Machines, List<_Machine>>(_Machines.new);
-
-/// Before patients' tubes, each machine runs a control whose value is known. Limits are samples. For a clinician to confirm.
-class _Machines extends SampleDesk<List<_Machine>> {
-  @override
-  List<_Machine> filled() => const [
-    (
-      name: 'Machine 1',
-      tests: 'Sugar, kidney, liver',
-      passed: 485,
-      running: 8,
-      control: [4.0, 4.1, 3.9, 4.0, 4.2, 4.1],
-    ),
-    (name: 'Machine 2', tests: 'Blood count', passed: null, running: 0, control: [12.1, 12.0, 12.3, 12.2, 12.4]),
-    (name: 'Suvidha Lab', tests: 'Thyroid, rare tests', passed: 500, running: 3, control: []),
-  ];
-  @override
-  List<_Machine> empty() => const [];
-
-  Future<void> pass(String name, int at) => change(
-    (all) => all.withOne(
-      (m) => m.name == name,
-      (m) => (name: m.name, tests: m.tests, passed: at, running: m.running, control: m.control),
-    ),
-  );
-}
+import 'machines_controller.dart';
 
 /// Can I trust the machines today?
-class LbMachinesScreen extends ConsumerStatefulWidget {
+class LbMachinesScreen extends ConsumerWidget {
   const LbMachinesScreen({super.key});
 
   @override
-  ConsumerState<LbMachinesScreen> createState() => _LbMachinesScreenState();
-}
-
-class _LbMachinesScreenState extends ConsumerState<LbMachinesScreen> with Busy {
-  Future<void> _pass(_Machine m) async {
-    final now = context.say.now;
-    if (!await attempt(() => ref.read(_machinesProvider.notifier).pass(m.name, now.hour * 60 + now.minute))) return;
-    if (mounted) context.toast(context.words.labControlOk);
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words;
     return CarePage(
       w.labMachines,
       root: true,
-      value: ref.watch(_machinesProvider),
-      retry: () => ref.invalidate(_machinesProvider),
+      value: ref.watch(machinesProvider),
+      retry: () => ref.invalidate(machinesProvider),
       panes: (context, all) => [
         if (all.isEmpty) Pane([EmdEmpty(w.labNoMachines, obj: Obj.microscope)]),
         for (final m in all)
@@ -68,36 +28,84 @@ class _LbMachinesScreenState extends ConsumerState<LbMachinesScreen> with Busy {
               children: [
                 EmdRow(
                   m.name,
-                  lead: EmdAvatar('', icon: m.control.isEmpty ? EmdIcons.truckFront : EmdIcons.speedometer2),
+                  lead: EmdAvatar('', icon: m.outside ? EmdIcons.truckFront : EmdIcons.speedometer2),
                   sub: m.tests,
                   value: '${m.running}',
-                  valueSub: m.control.isEmpty ? w.labOut : w.labRunning,
+                  valueSub: m.outside ? w.labOut : w.labRunning,
                 ),
-                if (m.control.isNotEmpty) ...[
+                if (!m.outside) ...[
                   const Gap.s(),
-                  EmdTrend(
-                    m.control,
-                    lo: m.control.first - .5,
-                    hi: m.control.first + .5,
-                    height: 70,
-                    label: w.labControlSay(m.control.join(', ')),
-                  ),
+                  EmdTrend(m.control, lo: m.lo, hi: m.hi, height: 70, label: w.labControlSay(m.control.join(', '))),
                 ],
                 const Gap.s(),
-                if (m.passed == null) ...[
-                  EmdStateLine(w.labControlDue, icon: EmdIcons.exclamationTriangle, tone: Tone.warn),
-                  const Gap(),
-                  EmdButton(w.labRunControl, wide: true, onPressed: busy ? null : () => _pass(m)),
-                ] else
-                  EmdStateLine(
-                    m.control.isEmpty
-                        ? w.labPickup(context.say.clock(16 * 60))
-                        : w.labControlPassed(context.say.clock(m.passed!)),
-                    icon: EmdIcons.check2,
-                  ),
+                ..._state(context, m),
               ],
             ),
           ]),
+      ],
+    );
+  }
+
+  List<Widget> _state(BuildContext context, LabMachine m) {
+    final w = context.words;
+    if (m.outside) return [EmdStateLine(w.labPickup(context.say.clock(16 * 60)), icon: EmdIcons.check2)];
+    if (m.passed case final at?) {
+      return [EmdStateLine(w.labControlPassed(context.say.clock(at)), icon: EmdIcons.check2)];
+    }
+    return [
+      EmdStateLine(
+        m.failed == null ? w.labControlDue : w.labControlFailed(context.say.clock(m.failed!)),
+        icon: EmdIcons.exclamationTriangle,
+        tone: m.failed == null ? Tone.warn : Tone.bad,
+      ),
+      const Gap(),
+      EmdButton(
+        m.failed == null ? w.labRunControl : w.labControlAgain,
+        wide: true,
+        onPressed: () => context.sheet<void>((_) => _ControlSheet(m)),
+      ),
+    ];
+  }
+}
+
+/// What the control gave. Outside its limits the machine stands still until a control passes.
+class _ControlSheet extends ConsumerStatefulWidget {
+  const _ControlSheet(this.machine);
+  final LabMachine machine;
+
+  @override
+  ConsumerState<_ControlSheet> createState() => _ControlSheetState();
+}
+
+class _ControlSheetState extends ConsumerState<_ControlSheet> with Busy {
+  double? _value;
+
+  Future<void> _save() async {
+    final w = context.words, m = widget.machine, now = context.say.now, value = _value!;
+    final keep = ref.read(machinesProvider.notifier);
+    if (!await attempt(() => keep.ran(m.name, value, now.hour * 60 + now.minute)) || !mounted) return;
+    final fits = value >= m.lo && value <= m.hi;
+    context
+      ..toast(fits ? w.labControlOk : w.labControlStops(m.name), kind: fits ? ToastKind.done : ToastKind.news)
+      ..closeSheet<void>();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words, m = widget.machine;
+    String n(double x) => context.say.number(x, decimals: 1);
+    return EmdSheet(
+      title: w.labControlValue,
+      sub: w.labControlRange(n(m.lo), n(m.hi)),
+      foot: [EmdButton(w.save, onPressed: _value == null || busy ? null : _save)],
+      children: [
+        const Center(child: EmdObject(Obj.microscope, size: 92)),
+        const Gap(),
+        EmdField(
+          m.name,
+          keyboard: const TextInputType.numberWithOptions(decimal: true),
+          onChanged: (t) => setState(() => _value = double.tryParse(t.trim().replaceAll(',', '.'))),
+        ),
       ],
     );
   }

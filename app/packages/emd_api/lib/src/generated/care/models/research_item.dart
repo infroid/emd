@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import 'evidence_strength.dart';
 import 'study_design.dart';
 
-abstract final class _Scalar385 {
+abstract final class _Scalar386 {
   static mapped1.Day read(Object? value) {
     if (!_matches17(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -22,7 +22,7 @@ abstract final class _Scalar385 {
   }
 }
 
-abstract final class _Scalar386 {
+abstract final class _Scalar387 {
   static mapped1.Day read(Object? value) {
     if (!_matches18(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -39,7 +39,7 @@ abstract final class _Scalar386 {
   }
 }
 
-abstract final class _Scalar387 {
+abstract final class _Scalar388 {
   static mapped1.Day read(Object? value) {
     if (!_matches19(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -121,9 +121,9 @@ class ResearchItem {
     whoWasStudied: json["whoWasStudied"] as String,
     notKnown: json["notKnown"] as String,
     soldInIndia: json.containsKey("soldInIndia") ? json["soldInIndia"] as bool : null,
-    publishedOn: _Scalar385.read(json["publishedOn"]),
-    addedOn: _Scalar386.read(json["addedOn"]),
-    checkedOn: _Scalar387.read(json["checkedOn"]),
+    publishedOn: _Scalar386.read(json["publishedOn"]),
+    addedOn: _Scalar387.read(json["addedOn"]),
+    checkedOn: _Scalar388.read(json["checkedOn"]),
     checkedBy: json.containsKey("checkedBy") ? json["checkedBy"] as String : null,
     sourceUrl: json["sourceUrl"] as String,
     additionalProperties: {
@@ -221,9 +221,9 @@ class ResearchItem {
     "whoWasStudied": this.whoWasStudied,
     "notKnown": this.notKnown,
     if (this.soldInIndia != null) "soldInIndia": this.soldInIndia,
-    "publishedOn": _Scalar385.write(this.publishedOn),
-    "addedOn": _Scalar386.write(this.addedOn),
-    "checkedOn": _Scalar387.write(this.checkedOn),
+    "publishedOn": _Scalar386.write(this.publishedOn),
+    "addedOn": _Scalar387.write(this.addedOn),
+    "checkedOn": _Scalar388.write(this.checkedOn),
     if (this.checkedBy != null) "checkedBy": this.checkedBy,
     "sourceUrl": this.sourceUrl,
   };

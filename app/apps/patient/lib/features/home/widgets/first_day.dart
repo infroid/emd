@@ -68,6 +68,7 @@ class FirstMedicine extends StatelessWidget {
           ],
         ),
         const Gap.s(),
+        EmdUnder(w.homeClinicCode, onPressed: () => context.open('code')),
         EmdUnder(w.homePhotoOfRx, onPressed: () => context.open('upload')),
       ],
     );

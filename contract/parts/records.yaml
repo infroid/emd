@@ -339,7 +339,7 @@ components:
         category: { $ref: "#/components/schemas/RecordCategoryId" }
         kind: { $ref: "common.yaml#/components/schemas/RecordKind", description: What the record counts as in a share or consent }
         title: { type: string, description: As the paper says it }
-        issuer: { type: string, description: The lab, the hospital or the doctor it is from }
+        issuer: { type: string, description: "The lab, the hospital or the doctor it is from" }
         detail: { type: string, description: "One more fact in the words of whoever wrote it, for example the reaction to an allergen" }
         date: { type: string, format: date, description: The day on the paper. Left out when it has none }
         nextDueOn: { type: string, format: date, description: When a vaccination is due again }
@@ -351,6 +351,34 @@ components:
         source: { $ref: "#/components/schemas/RecordSource" }
         addedAt: { type: string, format: date-time }
         labReport: { $ref: "#/components/schemas/LabReport" }
+        note: { $ref: "#/components/schemas/VisitNote" }
+    VisitNote:
+      type: object
+      description: >-
+        What the doctor wrote at a visit, in plain words, so that it is read without opening a file. The signed paper stays the one that
+        counts. How a note is put into plain words, and who checks it, is for a clinician to confirm
+      required: [summary, steps, findings]
+      properties:
+        summary: { type: string, description: One or two sentences }
+        steps: { type: array, description: What to do now, items: { $ref: "#/components/schemas/NoteStep" } }
+        findings: { type: array, description: "What the doctor found, in the order of the paper", items: { $ref: "#/components/schemas/NoteFinding" } }
+        warning: { type: string, description: When to go to a hospital at once }
+    NoteStep:
+      type: object
+      required: [kind, title]
+      properties:
+        kind: { $ref: "#/components/schemas/NoteStepKind" }
+        title: { type: string }
+        detail: { type: string }
+    NoteStepKind:
+      type: string
+      enum: [medicine, measure, test, next_visit, advice]
+    NoteFinding:
+      type: object
+      required: [name, value]
+      properties:
+        name: { type: string, description: "For example Blood pressure" }
+        value: { type: string }
     RecordState:
       type: string
       description: "Where the paper stands, never what it says about health. `original_only`: saved without its values, so it counts to no score"

@@ -8,6 +8,9 @@ import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/open_replies.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/role.dart';
+import 'widgets/blocked_times.dart';
+import 'widgets/cannot_wait.dart';
 import 'widgets/next_patient.dart';
 import 'widgets/queue_sheets.dart';
 import 'widgets/reply_words.dart';
@@ -31,6 +34,7 @@ class DxTodayScreen extends ConsumerWidget {
       acts: [Act(w.dayAddWalkIn, EmdIcons.personPlus, () => addWalkIn(context))],
       panes: (context, day) => [
         Pane([
+          const CannotWait(),
           if (day.queue.isEmpty)
             EmdEmpty(w.dayNobody, obj: Obj.calendar, action: w.dayAddWalkIn, onAction: () => addWalkIn(context))
           else
@@ -38,6 +42,7 @@ class DxTodayScreen extends ConsumerWidget {
         ]),
         Pane([
           const _Replies(),
+          const BlockedTimes(),
           if (day.queue.length > 1) ...[
             EmdSection(w.dayAfterThat),
             EmdSlab(children: [for (final p in day.queue.skip(1)) QueuedRow(p)]),
@@ -47,8 +52,11 @@ class DxTodayScreen extends ConsumerWidget {
     );
   }
 
+  /// In a hospital it says that these are the ones who come by the day: the beds are on the round.
   String _over(BuildContext context, ClinicDay day) => context.words.dayOver(
-    context.say.date(day.date, weekday: true),
+    RoleScope.of(context) == StaffRole.consultant
+        ? context.words.dayOutpatients
+        : context.say.date(day.date, weekday: true),
     day.seen,
     day.queue.skip(1).where((p) => p.here).length,
   );

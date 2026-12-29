@@ -1,12 +1,19 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/bills.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/money_book.dart';
+import '../../../shared/money_sheets.dart';
+import '../../../shared/owner_asks.dart';
+import '../../../shared/pay_ways.dart';
+import '../../../shared/prices.dart';
+import '../../../shared/role.dart';
 import '../../../shared/rupees.dart';
-import '../bills_controller.dart';
 import 'pay_sheet.dart';
 
 /// One bill: what is still due on top, then its lines, which fill themselves.
@@ -19,35 +26,65 @@ class BillView extends ConsumerStatefulWidget {
 }
 
 class _BillViewState extends ConsumerState<BillView> with Busy {
+  BillsKeeper get _bills => ref.read(billsProvider.notifier);
+
   /// Up to ten percent at the desk. Above that the owner says yes.
   Future<void> _discount(Bill b) async {
-    final w = context.words;
-    final percent = await context.askOne(
-      w.billingDiscount,
-      const [0, 5, 10, 20],
-      say: (p) => p == 0 ? w.billingNoDiscount : '$p%',
-      sub: (p) => p == 20 ? w.billingOwnerYes : null,
-      chosen: b.off,
-    );
+    final w = context.words, role = RoleScope.of(context), percent = await context.askDiscount(chosen: b.off);
     if (percent == null || !mounted) return;
-    if (percent > 10) return context.toast(w.billingOwnerAsked);
-    await attempt(() => ref.read(billsProvider.notifier).discount(b.no, percent));
+    if (percent <= deskDiscount) {
+      await attempt(() => _bills.discount(b.no, percent));
+      return;
+    }
+    final why = await context.askDiscountReason();
+    if (why == null || !mounted) return;
+    final ok = await attempt(
+      () => ref
+          .read(asksProvider(role.firm).notifier)
+          .add(
+            AskKind.discount,
+            seatOf(role).person,
+            role,
+            '${w.billingBill(b.no)}, $percent%',
+            why,
+            about: b.name,
+            no: b.no,
+            sum: (b.services * percent / 100).round(),
+          ),
+    );
+    if (ok && mounted) context.toast(w.backAsked);
   }
 
   Future<void> _back(Bill b) async {
     final w = context.words;
-    final sure = await context.sure(
-      w.billingBackSure(context.say.rupees(b.paid)),
-      sub: w.billingBackWhat,
-      action: w.billingBack,
+    final sum = await context.sheet<int>(
+      (_) => GiveBackSheet(who: b.name, no: b.no, what: w.billingBill(b.no), paid: b.paid, way: b.payments.last.way),
     );
-    if (sure) await attempt(() => ref.read(billsProvider.notifier).giveBack(b.no));
+    if (sum == null || !mounted) return;
+    await attempt(() => _bills.giveBack(b.no, sum));
+    if (mounted) context.toast(w.backAsked);
+  }
+
+  Future<void> _addLine(Bill b) async {
+    final p = await context.sheet<Price>((_) => const PricePick(Firm.hospital));
+    if (p != null) await attempt(() => _bills.addLine(b.no, p));
+  }
+
+  /// A line goes out only while nobody has paid anything. Afterwards money goes back, and the owner knows.
+  Future<void> _takeOut(Bill b, BillLine l) async {
+    final w = context.words;
+    if (await context.sure(w.billingTakeOut(l.name), action: w.lineRemove)) {
+      await attempt(() => _bills.takeOut(b.no, l));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final w = context.words, b = ref.watch(billsProvider).requireValue.where((b) => b.no == widget.no).firstOrNull;
     if (b == null) return EmdEmpty(w.billingNone, obj: Obj.receipt);
+    final asks = ref.watch(asksProvider(Firm.hospital)).value ?? const <OwnerAsk>[];
+    final waits = asks.any((a) => a.open && a.kind == AskKind.refund && a.no == b.no);
+    ref.watch(moneyProvider(Firm.hospital));
     String money(int r) => context.say.rupees(r);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,7 +102,7 @@ class _BillViewState extends ConsumerState<BillView> with Busy {
           children: [
             EmdFactLines([
               for (final l in b.lines) FactLine(l.name, money(l.rupees)),
-              if (b.off > 0) FactLine(w.billingOff(b.off), '−${money(b.less)}', Tone.act),
+              if (b.off > 0) FactLine(w.discountOf(b.off), '−${money(b.less)}', Tone.act),
               FactLine(w.billingTotal, money(b.total)),
             ], total: true),
           ],
@@ -73,15 +110,18 @@ class _BillViewState extends ConsumerState<BillView> with Busy {
         const Gap.slab(),
         EmdSlab(
           children: [
+            if (b.due > 0) EmdRow(w.billingAddLine, icon: EmdIcons.plusLg, onPressed: busy ? null : () => _addLine(b)),
+            if (b.payments.isEmpty && b.lines.length > 1)
+              EmdRow(w.billingTakeOutLine, icon: EmdIcons.dash, onPressed: busy ? null : () => _pickOut(b)),
             for (final p in b.payments)
-              EmdRow(w.billingWay(p.way.name), obj: _obj(p.way), sub: p.at, value: money(p.rupees)),
-            EmdRow(w.billingDiscount, value: '${b.off}%', onPressed: busy ? null : () => _discount(b)),
+              EmdRow(w.payWay(p.way.name), obj: wayPicture(p.way), sub: _when(p.at), value: money(p.rupees)),
+            EmdRow(w.discount, value: '${b.off}%', onPressed: busy ? null : () => _discount(b)),
             if (b.paid > 0)
               EmdRow(
-                w.billingBack,
-                sub: b.back > 0 ? w.billingBackWaits : null,
+                w.backTitle,
+                sub: waits ? w.backWaits : null,
                 subTone: Tone.warn,
-                onPressed: busy || b.back > 0 ? null : () => _back(b),
+                onPressed: busy || waits ? null : () => _back(b),
               ),
           ],
         ),
@@ -89,11 +129,19 @@ class _BillViewState extends ConsumerState<BillView> with Busy {
     );
   }
 
-  static Obj _obj(PayWay way) => switch (way) {
-    PayWay.upi => Obj.mobile,
-    PayWay.cash => Obj.cash,
-    PayWay.card => Obj.card,
-  };
+  Future<void> _pickOut(Bill b) async {
+    final w = context.words;
+    final l = await context.askOne(
+      w.billingTakeOutLine,
+      b.lines,
+      say: (l) => l.name,
+      sub: (l) => context.say.rupees(l.rupees),
+    );
+    if (l != null && mounted) await _takeOut(b, l);
+  }
+
+  /// Today only the time counts.
+  String _when(DateTime at) => at.indiaDay == context.say.now.indiaDay ? context.say.time(at) : context.say.dayTime(at);
 }
 
 /// The one button of a bill: takes what is due, or prints.
@@ -116,7 +164,13 @@ class BillPay extends ConsumerWidget {
     return EmdButton(
       w.billingTake(context.say.rupees(b.due)),
       wide: true,
-      onPressed: () => context.sheet<void>((_) => PaySheet(b)),
+      onPressed: () => context.sheet<void>(
+        (_) => PaySheet(
+          b.name,
+          due: b.due,
+          take: (rupees, way, by) => ref.read(billsProvider.notifier).pay(b.no, rupees, way, by: by),
+        ),
+      ),
     );
   }
 }

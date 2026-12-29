@@ -271,5 +271,6 @@
   "newsCarerLeft": "{who} अब आपका ध्यान नहीं रखते",
   "newsCareEnded": "अब आप {who} का ध्यान नहीं रखते",
   "careSosOf": "{who} ने SOS भेजा",
-  "careCallNow": "अभी फ़ोन करें"
+  "careCallNow": "अभी फ़ोन करें",
+  "doctorKm": "{km} किमी"
 }

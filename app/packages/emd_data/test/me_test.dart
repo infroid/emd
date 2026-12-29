@@ -285,7 +285,7 @@ void main() {
     test('names that start with the text come first', () async {
       final papers = (await h.load(searchProvider((text: 'dis', kind: SearchKind.record)))).groups.single;
       expect(papers.hits.first.thing.name, 'Discharge summary');
-      expect(papers.hits.map((x) => x.thing.name), contains('ER discharge'));
+      expect(papers.hits.map((x) => x.thing.name), contains('Emergency discharge'));
       final sugar = await h.load(searchProvider((text: 'sugar', kind: null)));
       expect(sugar.groups.map((g) => g.kind), [SearchKind.doctor, SearchKind.speciality]);
       expect(sugar.groups.first.hits, hasLength(3));

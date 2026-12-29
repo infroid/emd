@@ -4,9 +4,9 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import '../../abha/models/record_kind.dart';
 
-abstract final class _Scalar1348 {
+abstract final class _Scalar1394 {
   static mapped1.Day read(Object? value) {
-    if (!_matches40(value) || value == null) {
+    if (!_matches42(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -14,7 +14,7 @@ abstract final class _Scalar1348 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches40(wire)) {
+    if (!_matches42(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -40,7 +40,7 @@ class SharedRecord {
     kind: RecordKind.fromJson(json["kind"]),
     title: json["title"] as String,
     source: json["source"] as String,
-    date: _Scalar1348.read(json["date"]),
+    date: _Scalar1394.read(json["date"]),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -70,8 +70,8 @@ class SharedRecord {
     "kind": this.kind.toJson(),
     "title": this.title,
     "source": this.source,
-    "date": _Scalar1348.write(this.date),
+    "date": _Scalar1394.write(this.date),
   };
 }
 
-bool _matches40(Object? value) => ((value is String));
+bool _matches42(Object? value) => ((value is String));

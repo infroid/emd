@@ -163,6 +163,24 @@ paths:
           content: { application/json: { schema: { $ref: "#/components/schemas/Order" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
 
+  /orders/{orderId}/cancel:
+    post:
+      operationId: cancelOrder
+      tags: [pharmacy]
+      summary: Cancel an order that has not left the pharmacy
+      description: >-
+        Free, without a reason. What was paid goes back the way it came. Once it is on its way or ready at the counter the person refuses
+        it there instead. Medicines that were handed over do not come back, a lawyer has to confirm the rule.
+        Codes: `order_not_found`, `too_late`.
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      responses:
+        "200":
+          description: The order, cancelled
+          content: { application/json: { schema: { $ref: "#/components/schemas/Order" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
   /orders/{orderId}/invoice:
     get:
       operationId: getOrderInvoice
@@ -393,7 +411,7 @@ components:
     OrderCancelReason:
       type: string
       description: prescription_refused is the decision of the pharmacist. not_paid means that no payment came in time
-      enum: [not_paid, prescription_refused, out_of_stock]
+      enum: [not_paid, prescription_refused, out_of_stock, by_person]
     Order:
       type: object
       required: [id, number, status, pharmacy, handover, lines, bill, payment, steps]

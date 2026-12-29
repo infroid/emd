@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'harness.dart';
 
 const _syrup = QuoteItem(productId: 'cetirizine-syrup', medicineId: 'med3');
-const _inhaler = QuoteItem(productId: 'albuterol-90-inhaler', medicineId: 'med5');
+const _inhaler = QuoteItem(productId: 'salbutamol-100-inhaler', medicineId: 'med5');
 const _searched = QuoteItem(productId: 'amlodipine-5-tablet');
 
 void main() {
@@ -77,7 +77,7 @@ void main() {
     }
 
     expect(await search(' OMEP'), ['Omeprazole', 'Omeprazole']);
-    expect(await search('l'), containsAllInOrder(['Latanoprost', 'Lidocaine', 'Albuterol']));
+    expect(await search('l'), containsAllInOrder(['Latanoprost', 'Lidocaine', 'Salbutamol']));
     expect(await search('xyz'), isEmpty);
   });
 

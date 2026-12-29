@@ -15,6 +15,12 @@ class DraftMedicineInput {
     /// The doctor has seen `change` and says that it is right. It only counts for a line that is sent exactly as the last answer had it.
     /// Any other line with a change comes back unconfirmed.
     required this.changeConfirmed,
+
+    /// Only counts for a line that has its medicine already. Another medicine needs a reason of its own
+    this.allergyReason,
+
+    /// Only counts while both lines are as the last answer had them
+    this.bothOnPurpose,
     this.additionalProperties = const {},
   });
 
@@ -22,6 +28,8 @@ class DraftMedicineInput {
     id: json.containsKey("id") ? json["id"] as String : null,
     medicine: PrescribedMedicine.fromJson(json["medicine"] as Map<String, Object?>),
     changeConfirmed: json["changeConfirmed"] as bool,
+    allergyReason: json.containsKey("allergyReason") ? json["allergyReason"] as String : null,
+    bothOnPurpose: json.containsKey("bothOnPurpose") ? json["bothOnPurpose"] as bool : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -40,7 +48,13 @@ class DraftMedicineInput {
   /// Any other line with a change comes back unconfirmed.
   final bool changeConfirmed;
 
-  static const _knownKeys = <String>{"id", "medicine", "changeConfirmed"};
+  /// Only counts for a line that has its medicine already. Another medicine needs a reason of its own
+  final String? allergyReason;
+
+  /// Only counts while both lines are as the last answer had them
+  final bool? bothOnPurpose;
+
+  static const _knownKeys = <String>{"id", "medicine", "changeConfirmed", "allergyReason", "bothOnPurpose"};
 
   final Map<String, Object?> additionalProperties;
 
@@ -50,5 +64,7 @@ class DraftMedicineInput {
     if (this.id != null) "id": this.id,
     "medicine": this.medicine.toJson(),
     "changeConfirmed": this.changeConfirmed,
+    if (this.allergyReason != null) "allergyReason": this.allergyReason,
+    if (this.bothOnPurpose != null) "bothOnPurpose": this.bothOnPurpose,
   };
 }

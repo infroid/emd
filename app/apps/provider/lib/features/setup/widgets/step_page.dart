@@ -18,6 +18,7 @@ class StepPage extends ConsumerStatefulWidget {
     required this.save,
     this.ready = _always,
     this.button,
+    this.also,
   });
   final SetupStep step;
   final String title;
@@ -27,6 +28,9 @@ class StepPage extends ConsumerStatefulWidget {
   final bool Function(ClinicSetup now) ready;
   final ClinicSetup Function(ClinicSetup saved, ClinicSetup draft) save;
   final String? button;
+
+  /// Saved together with the step, in another place.
+  final Future<void> Function()? also;
 
   static bool _always(ClinicSetup _) => true;
 
@@ -39,7 +43,11 @@ class _StepPageState extends ConsumerState<StepPage> with Busy {
 
   Future<void> _save(ClinicSetup draft) async {
     final keeper = ref.read(setupProvider.notifier);
-    if (!await attempt(() => keeper.finish(widget.step, (saved) => widget.save(saved, draft)))) return;
+    final ok = await attempt(() async {
+      await widget.also?.call();
+      await keeper.finish(widget.step, (saved) => widget.save(saved, draft));
+    });
+    if (!ok) return;
     if (!mounted) return;
     context.toast(context.words.saved);
     context.back<void>();

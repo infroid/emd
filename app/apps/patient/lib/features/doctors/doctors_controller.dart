@@ -17,7 +17,7 @@ DoctorQuery queryOf(ScreenParams p) => DoctorQuery(
   verifiedOnly: p.has('verifiedOnly'),
   maxFeePaise: int.tryParse(p['maxFee'] ?? ''),
   minYears: int.tryParse(p['minYears'] ?? ''),
-  minRating: num.tryParse(p['minRating'] ?? ''),
+  city: p['city'],
   gender: DoctorGender.values.asNameMap()[p['gender']],
   degrees: p.list('degrees'),
   languages: p.list('languages'),
@@ -34,7 +34,7 @@ extension DoctorFilters on DoctorQuery {
     if (verifiedOnly) 'verifiedOnly': 'true',
     'maxFee': ?maxFeePaise?.toString(),
     'minYears': ?minYears?.toString(),
-    'minRating': ?minRating?.toString(),
+    'city': ?city,
     'gender': ?gender?.name,
     if (degrees.isNotEmpty) 'degrees': degrees.join(','),
     if (languages.isNotEmpty) 'languages': languages.join(','),
@@ -42,22 +42,17 @@ extension DoctorFilters on DoctorQuery {
   };
 
   /// The ones that lie folded away in the sheet.
-  int get folded => [
-    minYears != null,
-    minRating != null,
-    gender != null,
-    degrees.isNotEmpty,
-    languages.isNotEmpty,
-  ].where((on) => on).length;
+  int get folded =>
+      [minYears != null, gender != null, degrees.isNotEmpty, languages.isNotEmpty].where((on) => on).length;
   int get active => folded + [kind != null, freeToday, verifiedOnly, maxFeePaise != null].where((on) => on).length;
-  DoctorQuery get withoutFilters => DoctorQuery(text: text, speciality: speciality);
+  DoctorQuery get withoutFilters => DoctorQuery(text: text, speciality: speciality, city: city);
 
   /// The same search with some filters changed. One that can be off comes as a function: `kind: () => null`.
   DoctorQuery change({
     ValueGetter<VisitKind?>? kind,
     ValueGetter<int?>? maxFeePaise,
     ValueGetter<int?>? minYears,
-    ValueGetter<num?>? minRating,
+    String? city,
     ValueGetter<DoctorGender?>? gender,
     bool? freeToday,
     bool? verifiedOnly,
@@ -70,7 +65,7 @@ extension DoctorFilters on DoctorQuery {
     kind: kind == null ? this.kind : kind(),
     maxFeePaise: maxFeePaise == null ? this.maxFeePaise : maxFeePaise(),
     minYears: minYears == null ? this.minYears : minYears(),
-    minRating: minRating == null ? this.minRating : minRating(),
+    city: city ?? this.city,
     gender: gender == null ? this.gender : gender(),
     freeToday: freeToday ?? this.freeToday,
     verifiedOnly: verifiedOnly ?? this.verifiedOnly,

@@ -6,10 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import 'desk_controller.dart';
-import 'people.dart';
+import '../../shared/money_book.dart';
+import '../../shared/people.dart';
+import '../../shared/prices.dart';
+import '../../shared/queue.dart';
+import '../../shared/role.dart';
+import '../../shared/who_is_it.dart';
+import 'week_controller.dart';
 import 'widgets/doctor_choice.dart';
-import 'widgets/who_is_it.dart';
 
 /// Phone, reason, doctor, token: under 20 seconds for somebody who was here before.
 class FdWalkInScreen extends ConsumerStatefulWidget {
@@ -20,52 +24,63 @@ class FdWalkInScreen extends ConsumerStatefulWidget {
 }
 
 class _FdWalkInScreenState extends ConsumerState<FdWalkInScreen> with Busy {
-  String _phone = '', _newName = '';
-  Person? _who;
-  bool _isNew = false;
+  final _who = AtDesk();
   String? _why, _line;
+  bool _tried = false;
 
-  String get _name => _isNew ? _newName.trim() : _who?.name ?? '';
-  bool get _child => !_isNew && _who != null && _who!.age < 18;
+  @override
+  void initState() {
+    super.initState();
+    if (ref.read(bookingForProvider) case final p?) {
+      _who
+        ..phone = p.phone
+        ..known = p;
+    }
+  }
 
   Future<void> _give(DoctorLine d) async {
+    if (_who.gaps.isNotEmpty) return setState(() => _tried = true);
     var token = '';
-    final why = context.words.deskWhy(_why!);
-    if (!await attempt(() async => token = await ref.read(deskProvider.notifier).add(d, _name, why)) || !mounted) {
-      return;
-    }
+    final why = context.words.deskWhy(_why!), prices = ref.read(pricesProvider(RoleScope.of(context).firm)).value;
+    final done = await attempt(() async {
+      final p = await _who.save(ref.read(peopleProvider.notifier));
+      token = await ref
+          .read(deskProvider.notifier)
+          .add(
+            d,
+            p.name,
+            why,
+            fee: (prices ?? const []).firstVisit(ofChild: d.childrenOnly),
+            phone: p.phone,
+            age: p.age,
+            sex: p.sex,
+          );
+    });
+    if (!done || !mounted) return;
+    ref.read(bookingForProvider.notifier).take(null);
     context.swap('fdToken', {'id': token});
   }
 
   @override
   Widget build(BuildContext context) {
     final w = context.words, day = ref.watch(deskProvider);
+    ref
+      ..watch(peopleProvider)
+      ..watch(pricesProvider(RoleScope.of(context).firm));
     return CarePage(
       w.deskAddWalkIn,
       value: day,
       retry: () => ref.invalidate(deskProvider),
       panes: (context, day) {
-        final d = day.doctors.where((d) => d.id == _line).firstOrNull;
+        final d = day.doctors.where((d) => d.id == _line).firstOrNull, child = _who.isChild;
         return [
           Pane([
             WhoIsIt(
-              phone: _phone,
-              chosen: _who,
-              isNew: _isNew,
-              onPhone: (t) => setState(() {
-                _phone = t;
-                _who = null;
-                _isNew = false;
+              _who,
+              gaps: _tried ? _who.gaps : const {},
+              onChanged: () => setState(() {
+                if (d != null && d.childrenOnly && !_who.isChild) _line = null;
               }),
-              onChosen: (p) => setState(() {
-                _who = p;
-                _isNew = false;
-              }),
-              onNew: () => setState(() {
-                _who = null;
-                _isNew = true;
-              }),
-              onName: (t) => setState(() => _newName = t),
             ),
           ]),
           Pane(
@@ -80,12 +95,14 @@ class _FdWalkInScreenState extends ConsumerState<FdWalkInScreen> with Busy {
                 onChanged: (r) => setState(() => _why = r),
               ),
               EmdSection(w.deskWhichDoctor),
-              DoctorChoice(day, chosen: _line, child: _child, onChanged: (id) => setState(() => _line = id)),
+              DoctorChoice(day, chosen: _line, child: child, onChanged: (id) => setState(() => _line = id)),
             ],
             foot: [
               EmdButton(
                 d == null ? w.deskGiveToken : w.deskGiveTokenWait(day.waitFor(d)),
-                onPressed: d == null || _name.isEmpty || _why == null || busy ? null : () => _give(d),
+                onPressed: d == null || _why == null || busy || (_who.known == null && _who.fresh == null)
+                    ? null
+                    : () => _give(d),
               ),
             ],
           ),

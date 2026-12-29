@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import 'desk_controller.dart';
+import '../../shared/queue.dart';
 
 /// A doctor is behind. The app works out who is affected, a person decides whether they are told.
 class FdLateScreen extends ConsumerStatefulWidget {

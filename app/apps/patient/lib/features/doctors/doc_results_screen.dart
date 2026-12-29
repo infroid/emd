@@ -71,7 +71,7 @@ class _DocResultsScreenState extends ConsumerState<DocResultsScreen> {
             loading: w.doctorsFinding,
             rows: 5,
             onRetry: _again,
-            refused: (code) => code == 'no_home_address' ? _noHome(w) : null,
+            refused: (code) => code == 'no_home_address' ? NoHome(onAdded: _again) : null,
             builder: (_, page) => page.items.isEmpty ? _none(w) : _list(page, _query),
           ),
       ],
@@ -87,14 +87,27 @@ class _DocResultsScreenState extends ConsumerState<DocResultsScreen> {
   /// "46 found, 2 filters".
   String? _count(AppWords w, int? total, int on) {
     final filters = on == 0 ? null : w.doctorsFilterCount(on);
-    if (total == null) return filters;
+    if (total == null || (on == 0 && _query.text.isEmpty && _query.speciality == null)) return filters;
     return filters == null ? w.doctorsFound(total) : w.doctorsFoundWith(total, filters);
   }
 
   Widget _list(DoctorPage page, DoctorQuery query) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      EmdSection(context.words.doctorsSort(query.sort.name), first: true),
+      if (page.cities.length > 1) ...[
+        EmdPills<String>(
+          label: context.words.doctorsCity,
+          options: [
+            for (final city in page.cities) (city, city),
+            (DoctorQuery.everywhere, context.words.doctorsAllCities),
+          ],
+          chosen: {page.city ?? DoctorQuery.everywhere},
+          slide: true,
+          onChanged: (city) => _ask(query.change(city: city)),
+        ),
+        const Gap(),
+      ],
+      if (query.sort != DoctorSort.bestMatch) EmdSection(context.words.doctorsSort(query.sort.name), first: true),
       FoundDoctors(page, query: query, onMore: () => ref.read(doctorSearchProvider(query).notifier).more()),
     ],
   );
@@ -110,16 +123,4 @@ class _DocResultsScreenState extends ConsumerState<DocResultsScreen> {
       onAction: () => _ask(filtered ? _query.withoutFilters : const DoctorQuery()),
     );
   }
-
-  /// "Nearest" counts from the home address, and there is none in the profile. The search goes on once it was added.
-  Widget _noHome(AppWords w) => EmdEmpty(
-    w.doctorsNoHome,
-    obj: Obj.home,
-    words: w.doctorsNoHomeWhy,
-    action: w.doctorsOpenDetails,
-    onAction: () async {
-      await context.openFor<void>('account');
-      if (mounted) _again();
-    },
-  );
 }

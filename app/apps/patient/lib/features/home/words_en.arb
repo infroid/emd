@@ -248,5 +248,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "homeClinicCode": "I have a code from my clinic"
 }

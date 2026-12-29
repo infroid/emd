@@ -354,7 +354,7 @@ void main() {
   });
 
   test('help, research, notices and the officer are there to read, some before sign-in', () async {
-    expect((await h.load(insurancePoliciesProvider)).single.id, 'pol1');
+    expect([for (final p in await h.load(insurancePoliciesProvider)) p.id], ['pol1', 'pol2']);
     expect((await h.load(helpTopicsProvider('hi'))).last.emergency, isTrue);
     expect((await h.load(safetyNoticesProvider('en'))).single.sample, isTrue);
     h.app.listen(researchProvider('en'), (_, _) {});

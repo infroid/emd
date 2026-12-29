@@ -5,7 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/role.dart';
 import '../lab_controller.dart';
+import '../machines_controller.dart';
+import 'value_list.dart';
+import 'value_sheets.dart';
 
 /// One tube: whose it is, and where it was when.
 class TubeView extends ConsumerWidget {
@@ -28,6 +32,7 @@ class TubeView extends ConsumerWidget {
           const Gap(),
           EmdNote(w.labTroubleWhat, title: w.labTrouble(t.trouble!), tone: Tone.bad),
         ],
+        if (t.stage == TubeStage.released && t.values.isNotEmpty) ...[const Gap(), ValueList(t)],
         const Gap(),
         EmdSlab.pad(
           children: [
@@ -70,12 +75,34 @@ class _TubeActsState extends ConsumerState<TubeActs> with Busy {
     if (await attempt(() => ref.read(tubesProvider.notifier).move(widget.id, to)) && mounted) context.toast(said);
   }
 
+  Future<void> _again() async {
+    if (await attempt(() => ref.read(tubesProvider.notifier).again(widget.id)) && mounted) {
+      context.toast(context.words.labAgainAsked);
+    }
+  }
+
+  /// Only a machine whose control passed today takes a patient's tube.
+  Future<void> _start() async {
+    final w = context.words,
+        ready = [
+          for (final m in ref.read(machinesProvider).value ?? const <LabMachine>[])
+            if (m.mayRun) m.name,
+        ];
+    if (ready.isEmpty) return context.toast(w.labNoneReady, kind: ToastKind.news);
+    final on = await context.askOne(w.labWhichMachine, ready, say: (m) => m);
+    if (on == null || !mounted) return;
+    final keep = ref.read(tubesProvider.notifier);
+    if (await attempt(() => keep.move(widget.id, TubeStage.running, where: on)) && mounted) context.toast(on);
+  }
+
   @override
   Widget build(BuildContext context) {
+    // loaded beforehand, so that the question for the machine comes at once
+    ref.watch(machinesProvider);
     final w = context.words, t = ref.watch(tubesProvider).requireValue.where((t) => t.id == widget.id).firstOrNull;
     if (t == null) return const SizedBox();
     if (t.trouble != null) {
-      return EmdButton(w.labAgain, wide: true, onPressed: busy ? null : () => context.toast(w.labAgainAsked));
+      return EmdButton(w.labAgain, wide: true, onPressed: busy ? null : _again);
     }
     return switch (t.stage) {
       TubeStage.collected => EmdButton.secondary(
@@ -83,23 +110,23 @@ class _TubeActsState extends ConsumerState<TubeActs> with Busy {
         wide: true,
         onPressed: busy ? null : () => _move(TubeStage.received, w.labStage('received')),
       ),
-      TubeStage.received => EmdButton.secondary(
-        w.labStart,
-        wide: true,
-        onPressed: busy ? null : () => _move(TubeStage.running, w.labStage('running')),
-      ),
+      TubeStage.received => EmdButton.secondary(w.labStart, wide: true, onPressed: busy ? null : _start),
       TubeStage.running => EmdButton.secondary(
         w.labEnter,
         wide: true,
         onPressed: t.values.isEmpty ? null : () => context.open('lbEnter', {'id': t.id}),
       ),
       TubeStage.checked => EmdButton.secondary(w.labWaitsSign, wide: true, onPressed: null),
-      TubeStage.released => EmdButton.secondary(
-        w.labPrintReport,
-        icon: EmdIcons.printer,
-        wide: true,
-        onPressed: () => context.toast(w.printing),
-      ),
+      TubeStage.released => EmdButtons([
+        if (RoleScope.of(context) == StaffRole.pathologist && t.values.isNotEmpty)
+          EmdButton.quiet(w.labCorrect, onPressed: () => context.sheet<void>((_) => CorrectSheet(t))),
+        EmdButton.secondary(
+          w.labPrintReport,
+          icon: EmdIcons.printer,
+          wide: true,
+          onPressed: () => context.toast(w.printing),
+        ),
+      ]),
     };
   }
 }

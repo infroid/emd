@@ -5,8 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/duty.dart';
+import '../../shared/money_book.dart';
+import '../../shared/owner_asks.dart';
+import '../../shared/role.dart';
+import '../../shared/rupees.dart';
 import 'owner_controller.dart';
 import 'widgets/ask_card.dart';
+import 'widgets/leave_rows.dart';
 
 /// What waits for a yes or a no. The first one whole, the others as a list.
 class OwApproveScreen extends ConsumerStatefulWidget {
@@ -21,33 +27,40 @@ class _OwApproveScreenState extends ConsumerState<OwApproveScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words;
+    final w = context.words, firm = RoleScope.of(context).firm;
+    final leaves = firm == Firm.own ? const <LeaveAsk>[] : ref.watch(openLeavesProvider);
     return CarePage(
       w.ownerYesOrNo,
       root: true,
-      value: ref.watch(asksProvider),
-      retry: () => ref.invalidate(asksProvider),
-      panes: (context, all) {
-        if (all.isEmpty) {
+      value: ref.watch(asksProvider(firm)),
+      retry: () => ref.invalidate(asksProvider(firm)),
+      acts: [Act(w.ownerDecided, EmdIcons.clockHistory, () => context.open('owDecided'))],
+      panes: (context, asks) {
+        final all = asks.open;
+        if (all.isEmpty && leaves.isEmpty) {
           return [
             Pane([EmdEmpty(w.ownerNothing, obj: Obj.tick, words: w.ownerNothingWhat)]),
           ];
         }
-        final now = all.where((a) => a.id == _picked).firstOrNull ?? all.first;
+        final now = all.where((a) => a.id == _picked).firstOrNull ?? all.firstOrNull;
         return [
-          Pane([AskCard(now)], flex: 3),
+          if (now != null) Pane([AskCard(now, firm)], flex: 3),
           Pane([
+            if (leaves.isNotEmpty) ...[
+              EmdSection(w.ownerDaysOff, first: context.wide || now == null),
+              LeaveRows(leaves),
+            ],
             if (all.length > 1) ...[
-              EmdSection(w.ownerThen, first: context.wide),
+              EmdSection(w.ownerThen, first: context.wide && leaves.isEmpty),
               EmdSlab(
                 children: [
                   for (final a in all)
                     if (a != now)
                       EmdRow(
                         w.ownerAsk(a.kind.name),
-                        obj: a.obj,
+                        obj: a.kind.obj,
                         sub: a.who,
-                        value: a.sum == null ? null : context.say.money(a.sum! * 100),
+                        value: a.sum == null ? null : context.say.rupees(a.sum!),
                         onPressed: () => setState(() => _picked = a.id),
                       ),
                 ],

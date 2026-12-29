@@ -2,15 +2,40 @@
   "items": [
     {
       "id": "3",
-      "doctor": { "id": "desai", "name": "Dr. Rina Desai", "speciality": "endocrinology", "hospital": "Hilltop Hospital", "verified": true },
-      "kind": "video",
+      "doctor": {
+        "id": "desai",
+        "name": "Dr. Rina Desai",
+        "speciality": "endocrinology",
+        "hospital": "Hilltop Hospital",
+        "verified": true
+      },
+      "kind": "in_person",
       "status": "done",
       "reason": "Diabetes review",
       "startsAt": "2026-04-18T03:45:00Z",
       "minutes": 20,
-      "payment": { "method": "upi", "state": "paid", "amountPaise": 39900, "chargedPaise": 39900 },
+      "payment": {
+        "method": "upi",
+        "state": "paid",
+        "amountPaise": 50000,
+        "chargedPaise": 50000
+      },
       "summaryRecordId": "endocrine-check-in",
-      "prescription": { "medicineIds": ["med1"], "note": "Metformin dose adjusted" }
+      "prescription": {
+        "medicineIds": [
+          "med1"
+        ],
+        "note": "Metformin dose adjusted"
+      },
+      "place": {
+        "address": "8 Hosur Road, Adugodi, second floor, lift",
+        "city": "Bengaluru",
+        "phone": "+910000000204"
+      },
+      "location": {
+        "latitude": 12.9262,
+        "longitude": 77.6032
+      }
     }
   ]
 }

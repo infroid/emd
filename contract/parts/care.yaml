@@ -426,7 +426,7 @@ components:
   schemas:
     InsurancePolicy:
       type: object
-      required: [id, insurer, plan, memberName, memberNumber, coverPaise, usedPaise, renewsOn, cashlessHospitals, medicineTiers]
+      required: [id, insurer, plan, memberName, memberNumber, coverPaise, usedPaise, renewsOn, cashlessHospitals, paysForMedicines]
       properties:
         id: { type: string }
         insurer: { type: string }
@@ -438,8 +438,13 @@ components:
         usedPaise: { type: integer, description: How much of it is used. The rest is the cover left }
         renewsOn: { type: string, format: date }
         cashlessHospitals: { type: array, items: { $ref: "#/components/schemas/CashlessHospital" } }
-        medicineTiers: { type: array, description: "The price groups of medicines the policy pays for, 1 is the cheapest", items: { type: integer } }
+        paysForMedicines: { type: boolean, description: "It pays for medicines that are bought without a hospital stay. Most policies in India do not" }
+        scheme: { $ref: "#/components/schemas/InsuranceScheme" }
         card: { $ref: "common.yaml#/components/schemas/FileRef" }
+    InsuranceScheme:
+      type: string
+      description: "`pm_jay`: Ayushman Bharat, the cover of the state. Left out: a policy that was bought"
+      enum: [pm_jay]
     CashlessHospital:
       type: object
       description: The insurer pays this hospital directly
