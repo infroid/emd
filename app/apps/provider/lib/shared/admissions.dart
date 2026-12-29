@@ -172,7 +172,6 @@ class _BedAskSheetState extends ConsumerState<BedAskSheet> with Busy {
         EmdField(
           w.admitWhy,
           start: _why,
-          hint: w.admitWhyHint,
           capitals: TextCapitalization.sentences,
           onChanged: (t) => setState(() => _why = t),
         ),

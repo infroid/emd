@@ -35,7 +35,6 @@ class _NuUseScreenState extends ConsumerState<NuUseScreen> {
     return EmdPage(
       head: EmdHead(w.nurseUsed, sub: widget.name ?? bed?.name ?? widget.id, leading: const BackKey()),
       foot: EmdFoot(
-        note: w.nurseUsedWhere,
         children: [
           EmdButton(
             w.save,

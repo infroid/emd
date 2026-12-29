@@ -110,7 +110,6 @@ class SuYouScreen extends StatelessWidget {
         EmdField(
           w.setupNumber,
           start: now.number,
-          help: w.setupNumberHelp,
           onChanged: (t) => set(now.copyWith(number: t)),
         ),
         const Gap(),
@@ -118,7 +117,6 @@ class SuYouScreen extends StatelessWidget {
           w.setupDegree,
           start: now.degree,
           hint: 'MBBS, MD',
-          help: w.setupDegreeHelp,
           onChanged: (t) => set(now.copyWith(degree: t)),
         ),
         const Gap(),

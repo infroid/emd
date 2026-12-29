@@ -85,8 +85,6 @@ class _Wait extends ConsumerWidget {
           KeyItem(w.linkPagesCallClinic, obj: Obj.phone, onPressed: () => phone.call(sampleClinic.phone)),
           KeyItem(w.linkPagesWayThere, obj: Obj.pin, onPressed: () => phone.showOnMap(sampleClinic.address)),
         ]),
-        const Gap(),
-        Words.small(w.linkPagesNoName, center: true),
       ],
     );
   }

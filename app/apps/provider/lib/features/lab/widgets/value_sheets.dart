@@ -72,7 +72,6 @@ class _CommentSheetState extends ConsumerState<CommentSheet> with Busy {
     final w = context.words;
     return EmdSheet(
       title: w.labComment,
-      sub: w.labCommentWhat,
       foot: [EmdButton(w.save, onPressed: busy || _text.trim().isEmpty ? null : _save)],
       children: [
         EmdField(

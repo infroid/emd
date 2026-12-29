@@ -108,8 +108,6 @@ class _OwLogScreenState extends ConsumerState<OwLogScreen> {
                   onPressed: () => _open(l),
                 ),
               ),
-            const Gap(),
-            Words.small(w.ownerLogSafe, center: true),
           ]),
         ];
       },
@@ -161,8 +159,7 @@ class _LineSheetState extends ConsumerState<_LineSheet> with Busy {
             for (final m in l.more) EmdRow(m, obj: Obj.records),
           ],
         ),
-        const Gap(),
-        Words.small(l.watch ? w.ownerWatchWhy : w.ownerLogSafe),
+        if (l.watch) ...[const Gap(), Words.small(w.ownerWatchWhy)],
       ],
     );
   }

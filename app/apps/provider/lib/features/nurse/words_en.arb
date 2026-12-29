@@ -46,7 +46,6 @@
   "nurseGivenNow": "Given",
   "nurseHold": "Hold",
   "nurseRefused": "Refused",
-  "nurseUsedWhere": "The store and the bill know at once.",
   "nurseUsedSaved": "{n, plural, =1{1 item} other{{n} items}} saved",
   "nurseLeftHere": "{n} left",
   "nurseLess": "One {name} less",
@@ -147,7 +146,6 @@
   "nurseSore": "Sore skin",
   "nurseSoreWhere": "Where is it sore?",
   "nurseThings": "Brought along",
-  "nurseThingsHint": "Such as glasses, phone, ring",
   "nurseBedMore": "More",
   "nurseMoveTo": "To which bed?",
   "nurseMoved": "Now in bed {no}",
@@ -157,7 +155,6 @@
   "nurseNotSentHome": "No doctor has sent them home",
   "nurseStillOpen": "{n, plural, =1{1 thing is open} other{{n} things are open}}",
   "nurseLeftAsk": "Has {name} left?",
-  "nurseLeftWhat": "The bed goes to cleaning.",
   "nurseLeftDone": "Bed {no} is being cleaned",
   "nurseLastGiven": "Last given at {time}",
   "nurseNotYetToday": "Not given yet today",
@@ -168,7 +165,6 @@
   "nurseReadsIt": "{name} reads it here",
   "nurseTookAt": "{name} took {n} beds at {time}.",
   "nurseTakeOver": "Take over",
-  "nurseTickRead": "Tick each bed you have read",
   "nurseITake": "I take the beds",
   "nurseReadLeft": "{n, plural, =1{1 bed} other{{n} beds}} to read"
 }

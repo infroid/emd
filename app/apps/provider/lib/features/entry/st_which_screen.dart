@@ -23,7 +23,7 @@ class StWhichScreen extends ConsumerWidget {
           EmdSlab(
             children: [
               for (final a in StaffApp.values)
-                EmdRow(w.appName(a.name), obj: a.obj, sub: w.appFor(a.name), onPressed: () => go(a.places.first)),
+                EmdRow(w.appName(a.name), obj: a.obj, onPressed: () => go(a.places.first)),
             ],
           ),
           const Gap.slab(),
@@ -31,13 +31,8 @@ class StWhichScreen extends ConsumerWidget {
         ],
       );
     }
-    Widget choice(StaffRole role, Obj obj) => EmdRow(
-      w.placeOfWork(role.name),
-      obj: obj,
-      sub: w.placeHolds(role.name),
-      picked: role == now,
-      onPressed: () => go(role),
-    );
+    Widget choice(StaffRole role, Obj obj) =>
+        EmdRow(w.placeOfWork(role.name), obj: obj, picked: role == now, onPressed: () => go(role));
     return EmdPage(
       head: EmdHead(w.entryWhich, leading: const BackKey()),
       children: [
@@ -56,7 +51,7 @@ class StWhichScreen extends ConsumerWidget {
     final w = context.words;
     return EmdSlab(
       children: [
-        EmdRow(w.entryShared, obj: Obj.lock, sub: w.entrySharedWhat, onPressed: () => context.open('stPin')),
+        EmdRow(w.entryShared, obj: Obj.lock, onPressed: () => context.open('stPin')),
         if (samples) EmdRow(w.entrySamples, obj: Obj.people, onPressed: () => context.open('stApps')),
       ],
     );

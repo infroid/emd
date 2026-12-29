@@ -45,7 +45,7 @@ class OwPricesScreen extends ConsumerWidget {
         ], flex: 3),
         Pane([
           // For a lawyer to confirm: rates on display in Marathi, Hindi and English, by the new law of Maharashtra.
-          EmdMoment(w.ownerCardTitle, obj: Obj.pricetag, words: w.ownerCardWhat, small: true),
+          EmdMoment(w.ownerCardTitle, obj: Obj.pricetag, small: true),
         ], flex: 2),
       ],
     );

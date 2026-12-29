@@ -45,7 +45,6 @@ class _PmRegisterScreenState extends ConsumerState<PmRegisterScreen> {
             EmdRow(
               gaps == 0 ? w.pharmacyNoGaps : w.pharmacyGaps(gaps),
               obj: Obj.records,
-              sub: w.pharmacyKept,
               onPressed: gaps == 0 ? null : () => open(all.firstWhere((l) => !l.whole)),
             ),
             const Gap(),

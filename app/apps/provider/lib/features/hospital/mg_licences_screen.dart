@@ -74,8 +74,6 @@ class _MgLicencesScreenState extends ConsumerState<MgLicencesScreen> with Busy {
                   ),
               ],
             ),
-          const Gap(),
-          Words.small(w.hospitalPapersRemind, center: true),
         ]),
       ],
     );

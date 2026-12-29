@@ -56,7 +56,7 @@ class OwPlanScreen extends ConsumerWidget {
               EmdRow(
                 w.ownerExport,
                 icon: EmdIcons.download,
-                sub: plan.files == null ? w.ownerExportWhat : w.ownerFilesComing,
+                sub: plan.files == null ? null : w.ownerFilesComing,
                 onPressed: () => context.open('owExport'),
               ),
             ],

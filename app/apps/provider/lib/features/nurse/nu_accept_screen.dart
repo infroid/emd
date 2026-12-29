@@ -36,7 +36,7 @@ class _NuAcceptScreenState extends ConsumerState<NuAcceptScreen> with Busy {
           [
             const Center(child: EmdObject(Obj.clipboard, size: 72)),
             const Gap(),
-            EmdRow(HandoverKeeper.next, sub: w.nurseTickRead),
+            const EmdRow(HandoverKeeper.next),
             const Gap(),
             HandoverNews(
               read: _read,

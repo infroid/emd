@@ -89,8 +89,6 @@ class _FdFindScreenState extends ConsumerState<FdFindScreen> {
                   ),
                 ],
               ],
-              const Gap(),
-              Words.small(w.deskFindLogged, center: true),
             ],
             foot: [
               EmdButton.secondary(

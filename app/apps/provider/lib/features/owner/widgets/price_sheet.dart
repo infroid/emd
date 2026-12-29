@@ -73,7 +73,6 @@ class _PriceSheetState extends ConsumerState<PriceSheet> with Busy {
         if (p == null) ...[
           EmdField(
             w.ownerName,
-            hint: w.ownerPriceHint,
             capitals: TextCapitalization.sentences,
             error: _name.trim().isNotEmpty && _taken ? w.ownerPriceThere : null,
             onChanged: (t) => setState(() => _name = t),

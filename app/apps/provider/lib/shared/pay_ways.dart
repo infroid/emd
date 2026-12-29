@@ -66,8 +66,7 @@ class _HowToPayState extends State<HowToPay> {
           Center(child: EmdQr('upi://pay?pa=asha@example&am=${widget.rupees}', label: w.payQr(sum), size: 180))
         else
           const Center(child: EmdObject(Obj.card, size: 120)),
-        const Gap(),
-        Words.small(w.payWayWhat(widget.way.name), center: true),
+        if (widget.way == PayWay.upi) ...[const Gap(), Words.small(w.payWayWhat, center: true)],
       ],
     );
   }

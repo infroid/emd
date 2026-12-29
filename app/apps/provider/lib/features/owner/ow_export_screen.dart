@@ -1,4 +1,3 @@
-import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -35,22 +34,15 @@ class _OwExportScreenState extends ConsumerState<OwExportScreen> with Busy {
       value: ref.watch(planProvider(firm)),
       retry: () => ref.invalidate(planProvider(firm)),
       panes: (context, plan) {
-        if (plan.files case final files?) {
+        if (plan.files != null) {
           return [
-            Pane([
-              EmdMoment(
-                w.ownerFilesComing,
-                obj: Obj.records,
-                words: w.ownerFilesWhat(context.say.dayTime(files.at)),
-                children: [EmdNote(w.ownerFilesSafe, icon: EmdIcons.shieldLock)],
-              ),
-            ]),
+            Pane([EmdMoment(w.ownerFilesComing, obj: Obj.records, words: w.ownerFilesWhat)]),
           ];
         }
         return [
           Pane(
             [
-              EmdMoment(w.ownerExportTitle, obj: Obj.records, words: w.ownerExportReady, small: true),
+              EmdMoment(w.ownerExportTitle, obj: Obj.records, small: true),
               const Gap(),
               EmdSlab(
                 children: [

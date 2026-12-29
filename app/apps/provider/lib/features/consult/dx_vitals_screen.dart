@@ -91,7 +91,6 @@ class _DxVitalsScreenState extends ConsumerState<DxVitalsScreen> with Busy {
             EmdField(
               w.consultComplaint,
               start: all[widget.id]?.complaint ?? '',
-              hint: w.consultComplaintHint,
               lines: 2,
               capitals: TextCapitalization.sentences,
               onChanged: (t) => _complaint = t.trim(),

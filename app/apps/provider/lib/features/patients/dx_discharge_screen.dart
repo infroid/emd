@@ -76,7 +76,7 @@ class _DxDischargeScreenState extends ConsumerState<DxDischargeScreen> with Busy
             EmdMoment(
               w.patientsPaperSigned(widget.kind.name),
               obj: widget.kind == LeaveKind.died ? Obj.report : Obj.door,
-              words: w.patientsPaperWent(widget.kind.name),
+              words: widget.kind == LeaveKind.died ? w.patientsMetByPerson : null,
               children: [EmdButton(w.done, onPressed: () => context.back<void>())],
             ),
           ])
@@ -101,8 +101,7 @@ class _DxDischargeScreenState extends ConsumerState<DxDischargeScreen> with Busy
                     ),
                 ],
               ),
-              const Gap(),
-              Words.small(_hip ? w.patientsAiDraft : w.patientsFromChart, center: true),
+              if (_hip) ...[const Gap(), Words.small(w.patientsAiDraft, center: true)],
             ],
             flex: 3,
             foot: [

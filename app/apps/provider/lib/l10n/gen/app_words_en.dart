@@ -329,9 +329,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get billingCutWhat => 'Accept it, or argue with papers.';
-
-  @override
   String billingUntil(Object when) {
     return 'Reply due $when';
   }
@@ -457,9 +454,6 @@ class AppWordsEn extends AppWords {
   String billingMoved(Object name, Object bed) {
     return '$name lies in bed $bed now';
   }
-
-  @override
-  String get chainNoNames => 'Counts only, no names';
 
   @override
   String get chainNew => 'New branch';
@@ -771,9 +765,6 @@ class AppWordsEn extends AppWords {
   String get consoleChecks => 'Doctors to check';
 
   @override
-  String get consoleStaffOnly => 'EMD staff only';
-
-  @override
   String get consoleNoChecks => 'No doctor is waiting';
 
   @override
@@ -986,9 +977,6 @@ class AppWordsEn extends AppWords {
   String consultAgreedAtCheckIn(String name) {
     return '$name agreed to recording at check-in.';
   }
-
-  @override
-  String get consultAudioDeleted => 'Audio is deleted once you sign.';
 
   @override
   String consultAgrees(String name) {
@@ -1360,9 +1348,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get consultRecordingDeleted => 'The recording is deleted.';
-
-  @override
   String get consultNextPatient => 'Next patient';
 
   @override
@@ -1551,9 +1536,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get consultStaysInRecord => 'Your reason stays in the record.';
-
-  @override
   String get consultTookBefore => 'Took it before without harm';
 
   @override
@@ -1573,9 +1555,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get consultComplaint => 'Complaint';
-
-  @override
-  String get consultComplaintHint => 'In their words';
 
   @override
   String get consultFound => 'What I found';
@@ -1631,9 +1610,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get consultPlan => 'Follow-up plan';
-
-  @override
-  String get consultPlanWhat => 'Targets, question on day 3';
 
   @override
   String get consultTargets => 'Targets';
@@ -1765,9 +1741,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get dayReason => 'Reason, if they say';
-
-  @override
-  String get dayReasonHint => 'Such as cough';
 
   @override
   String get dayAddToQueue => 'Add to the queue';
@@ -1947,7 +1920,7 @@ class AppWordsEn extends AppWords {
   String get dayThen => 'Then';
 
   @override
-  String get dayAiSorts => 'AI only sorts and translates. It never sends advice by itself.';
+  String get dayAiSorts => 'Sorted by AI. It can be wrong.';
 
   @override
   String get dayNoReply => 'No reply needs you';
@@ -2046,9 +2019,6 @@ class AppWordsEn extends AppWords {
   String get dayWithoutApp => 'Check-in, no app';
 
   @override
-  String get dayToCallNote => 'Their check-in is due, and they have no app.';
-
-  @override
   String get dayNoNumber => 'No phone number';
 
   @override
@@ -2066,9 +2036,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get dayAway => 'Late or away';
-
-  @override
-  String get dayAwayWhat => 'Patients are told';
 
   @override
   String dayAwayKind(String how) {
@@ -2113,10 +2080,10 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get dayTheyRead => 'They read this in the app. The desk calls the others.';
+  String get dayTheyRead => 'In the app, or by a call from the desk.';
 
   @override
-  String get dayTheyPick => 'They pick a new time in the app. The desk calls the others.';
+  String get dayTheyPick => 'They pick a new time, or the desk calls.';
 
   @override
   String dayTellPeople(num n) {
@@ -2380,13 +2347,10 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get deskTokenScan => 'Scan to follow the queue. No app needed.';
+  String get deskTokenScan => 'Scan to follow the queue';
 
   @override
   String get deskNewNumber => 'New number';
-
-  @override
-  String get deskNewNumberWhat => 'The old number gets a notice.';
 
   @override
   String get deskNumberChanged => 'Number changed';
@@ -2417,9 +2381,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get deskVisits => 'Visits';
-
-  @override
-  String get deskNoRecord => 'Records are not shown at the desk.';
 
   @override
   String get deskFee => 'Fee';
@@ -2605,9 +2566,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get deskAdmittedWhat => 'The ward and billing know.';
-
-  @override
   String deskTvLate(Object n) {
     return 'About $n min late';
   }
@@ -2645,9 +2603,6 @@ class AppWordsEn extends AppWords {
   String get deskPartOnly => 'Take a part';
 
   @override
-  String get deskPartWhat => 'The rest stays due';
-
-  @override
   String get deskVisitToday => 'Visit today';
 
   @override
@@ -2657,9 +2612,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get deskNewTime => 'New time';
-
-  @override
-  String get deskPersonWhat => 'Number, visits, copy';
 
   @override
   String get deskFind => 'Find a patient';
@@ -2693,9 +2645,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get deskFindLogged => 'Every search is written down.';
-
-  @override
   String get deskPassPrint => 'Print a pass';
 
   @override
@@ -2724,7 +2673,7 @@ class AppWordsEn extends AppWords {
   String get deskPatient => 'Patient';
 
   @override
-  String get deskOpenBooking => 'Booked. Press to move it.';
+  String get deskOpenBooking => 'Booked';
 
   @override
   String deskFileNo(Object no) {
@@ -2769,12 +2718,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get deskSlipQr => 'Code with the booking';
-
-  @override
-  String get deskSlipWhat => 'Shown at the desk, it saves the typing.';
-
-  @override
-  String get deskCallsIfChanged => 'We call this number if it changes';
 
   @override
   String get deskMoveOrCancel => 'Move or cancel';
@@ -2840,9 +2783,6 @@ class AppWordsEn extends AppWords {
   String get deskWorseWords => 'In their words';
 
   @override
-  String get deskWorseHint => 'Fever is back since last night';
-
-  @override
   String get deskNobodyToAdmit => 'No one waits for a bed';
 
   @override
@@ -2852,7 +2792,7 @@ class AppWordsEn extends AppWords {
   String get deskPapersMissing => 'Papers missing';
 
   @override
-  String get deskPapersWhat => 'Has the bed. Family and payment are open.';
+  String get deskPapersWhat => 'Family and payment are open';
 
   @override
   String get deskEmergency => 'Emergency without a request';
@@ -2932,7 +2872,7 @@ class AppWordsEn extends AppWords {
   String get deskAdvance => 'Advance, in rupees';
 
   @override
-  String get deskAdvanceWhat => 'May be empty. Treatment does not wait for it.';
+  String get deskAdvanceWhat => 'Treatment does not wait for it.';
 
   @override
   String get deskWhichInsurer => 'Which insurer';
@@ -2944,16 +2884,13 @@ class AppWordsEn extends AppWords {
   String get deskPolicyNeeded => 'Choose the insurer and write the number';
 
   @override
-  String get deskSchemeWhat => 'Check the scheme card. The hospital sends the claim.';
+  String get deskSchemeWhat => 'Check the scheme card.';
 
   @override
   String get entryApp => 'EMD Clinic';
 
   @override
   String get entryWelcome => 'Welcome to work';
-
-  @override
-  String get entryWelcomeWhat => 'Sign in without a password.';
 
   @override
   String get entryPasskey => 'Passkey';
@@ -2971,13 +2908,7 @@ class AppWordsEn extends AppWords {
   String get entrySamples => 'All sample apps';
 
   @override
-  String get entrySamplesWhat => 'One app for each job, made-up people';
-
-  @override
   String get entryYourEmail => 'Your email';
-
-  @override
-  String get entryEmailHow => 'We send 6 digits, no password needed.';
 
   @override
   String get entryEmailWrong => 'Enter a valid email address';
@@ -3000,7 +2931,7 @@ class AppWordsEn extends AppWords {
   String get entryCodeLabel => '6 digit code';
 
   @override
-  String get entryCodeRules => 'Works for 10 minutes. EMD never calls to ask for it.';
+  String get entryCodeRules => 'EMD never calls to ask for it.';
 
   @override
   String entryCodeWrong(num n) {
@@ -3019,7 +2950,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String entrySampleCode(Object code) {
-    return 'No email is sent. The sample code is $code.';
+    return 'Sample code: $code';
   }
 
   @override
@@ -3029,9 +2960,6 @@ class AppWordsEn extends AppWords {
   String get entryShared => 'Shared computer';
 
   @override
-  String get entrySharedWhat => 'A 4 digit PIN for each person';
-
-  @override
   String get entryLockedScreen => 'Screen locked';
 
   @override
@@ -3039,9 +2967,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get entryPin => 'Your PIN';
-
-  @override
-  String get entryPinRule => 'A PIN can never sign a prescription.';
 
   @override
   String get entryPinWrong => 'That PIN is not right. Try again.';
@@ -3102,9 +3027,6 @@ class AppWordsEn extends AppWords {
   String get entrySignOutSure => 'Sign out?';
 
   @override
-  String get entrySignOutWhat => 'Nothing stays on this device.';
-
-  @override
   String get entrySignedOut => 'You are signed out';
 
   @override
@@ -3128,9 +3050,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get entryEdges => 'Clear edges';
-
-  @override
-  String get entryEdgesWhy => 'For bright light';
 
   @override
   String get entryWhichApp => 'Pick your app';
@@ -3336,9 +3255,6 @@ class AppWordsEn extends AppWords {
   String get entryWhoTakes => 'Who takes it';
 
   @override
-  String get entryWhyHint => 'Such as a wedding';
-
-  @override
   String get entryWrongSent => 'Thank you, it is written down';
 
   @override
@@ -3437,7 +3353,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get hospitalOrderWhat => 'The store asks. It is over ₹25,000.';
+  String get hospitalOrderWhat => 'Over ₹25,000';
 
   @override
   String get hospitalYes => 'Yes, order it';
@@ -3643,9 +3559,6 @@ class AppWordsEn extends AppWords {
   String get hospitalOutOfUse => 'Do not use';
 
   @override
-  String get hospitalOutOfUseWhat => 'Every ward sees it';
-
-  @override
   String get hospitalBookEngineer => 'Book an engineer';
 
   @override
@@ -3786,9 +3699,6 @@ class AppWordsEn extends AppWords {
   String get hospitalWhatChanges => 'What changes from now on';
 
   @override
-  String get hospitalWhatChangesHint => 'So that it does not happen again';
-
-  @override
   String get hospitalNewPaper => 'The new one is here';
 
   @override
@@ -3804,9 +3714,6 @@ class AppWordsEn extends AppWords {
   String get hospitalNoPapers => 'No licences yet';
 
   @override
-  String get hospitalPapersRemind => 'You are reminded 90 days before.';
-
-  @override
   String get hospitalPaperName => 'What is it for?';
 
   @override
@@ -3820,9 +3727,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get hospitalMachineName => 'Name of the machine';
-
-  @override
-  String get hospitalMachineNameHint => 'Such as ventilator 3';
 
   @override
   String get hospitalPlace => 'Where it stands';
@@ -4321,9 +4225,6 @@ class AppWordsEn extends AppWords {
   String get labComment => 'Comment';
 
   @override
-  String get labCommentWhat => 'The doctor reads it beside the values.';
-
-  @override
   String get labCommentAdd => 'Add a comment';
 
   @override
@@ -4333,7 +4234,7 @@ class AppWordsEn extends AppWords {
   String get labCorrect => 'Correct the report';
 
   @override
-  String get labCorrectWhat => 'The old value stays on it. The doctor gets both.';
+  String get labCorrectWhat => 'The doctor gets both values.';
 
   @override
   String get labCorrectSign => 'Sign the new report';
@@ -4568,12 +4469,6 @@ class AppWordsEn extends AppWords {
   String get linkPagesRemindMe => 'Remind me';
 
   @override
-  String get linkPagesTapForTime => 'Tap a line to change its time';
-
-  @override
-  String get linkPagesRemindersGoOn => 'Reminders go on until you switch them off.';
-
-  @override
   String get linkPagesNoNotifications => 'Your phone does not allow notifications, so nothing is on.';
 
   @override
@@ -4619,9 +4514,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get linkPagesMyRecord => 'Your record';
-
-  @override
-  String get linkPagesWhoSees => 'Who sees it';
 
   @override
   String linkPagesDoctorGets(String doctor) {
@@ -4858,9 +4750,6 @@ class AppWordsEn extends AppWords {
   String get linkPagesNothingChosen => 'To share nothing, go back and withdraw.';
 
   @override
-  String get linkPagesInTheApp => 'In the app';
-
-  @override
   String get linkPagesBook => 'Book a visit';
 
   @override
@@ -4979,9 +4868,6 @@ class AppWordsEn extends AppWords {
   String get linkPagesGetApp => 'Get the app';
 
   @override
-  String get linkPagesGetAppWhy => 'It asks how you are and reminds you';
-
-  @override
   String get linkPagesNoStoreYet => 'The app is not in the store yet';
 
   @override
@@ -5034,7 +4920,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String linkPagesLate(Object n) {
-    return 'The doctor is $n minutes late. The time above counts it in.';
+    return 'The doctor is $n minutes late.';
   }
 
   @override
@@ -5042,9 +4928,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get linkPagesWayThere => 'Way there';
-
-  @override
-  String get linkPagesNoName => 'No name stands on this page. It is gone tonight.';
 
   @override
   String get linkPagesOldToken => 'This number is not from today';
@@ -5358,9 +5241,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get nurseRefused => 'Refused';
-
-  @override
-  String get nurseUsedWhere => 'The store and the bill know at once.';
 
   @override
   String nurseUsedSaved(num n) {
@@ -5786,9 +5666,6 @@ class AppWordsEn extends AppWords {
   String get nurseThings => 'Brought along';
 
   @override
-  String get nurseThingsHint => 'Such as glasses, phone, ring';
-
-  @override
   String get nurseBedMore => 'More';
 
   @override
@@ -5821,9 +5698,6 @@ class AppWordsEn extends AppWords {
   String nurseLeftAsk(Object name) {
     return 'Has $name left?';
   }
-
-  @override
-  String get nurseLeftWhat => 'The bed goes to cleaning.';
 
   @override
   String nurseLeftDone(Object no) {
@@ -5866,9 +5740,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get nurseTakeOver => 'Take over';
-
-  @override
-  String get nurseTickRead => 'Tick each bed you have read';
 
   @override
   String get nurseITake => 'I take the beds';
@@ -6045,13 +5916,10 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get ownerInvitedWhat => 'They have not joined yet. The invite works for 7 days.';
+  String get ownerInvitedWhat => 'They have not joined yet.';
 
   @override
   String get ownerInviteAgain => 'Send again';
-
-  @override
-  String get ownerPasskeyWhat => 'Signs in with finger or face';
 
   @override
   String get ownerNoPasskeyWhat => 'Signs in with a code by email';
@@ -6176,9 +6044,6 @@ class AppWordsEn extends AppWords {
   String get ownerCardTitle => 'One list, everywhere';
 
   @override
-  String get ownerCardWhat => 'Desk, bills and web page use it. No bill goes above it.';
-
-  @override
   String get ownerPriceWhen => 'Bills already begun keep the old price.';
 
   @override
@@ -6226,9 +6091,6 @@ class AppWordsEn extends AppWords {
   String get ownerLanguages => 'Languages';
 
   @override
-  String get ownerNoRatings => 'No stars, no praise.';
-
-  @override
   String get ownerShow => 'Show';
 
   @override
@@ -6253,9 +6115,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get ownerWhat => 'What';
-
-  @override
-  String get ownerLogSafe => 'No line can be changed.';
 
   @override
   String ownerTrial(Object n) {
@@ -6291,9 +6150,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get ownerExport => 'Take all your data';
-
-  @override
-  String get ownerExportWhat => 'One file, any time, free';
 
   @override
   String get ownerLook => 'Worth a look';
@@ -6405,9 +6261,6 @@ class AppWordsEn extends AppWords {
   String get ownerWentBack => 'Went back';
 
   @override
-  String get ownerNoUndo => 'No line can be changed. A mistake is a new line.';
-
-  @override
   String get ownerHowLong => 'How long';
 
   @override
@@ -6443,9 +6296,6 @@ class AppWordsEn extends AppWords {
   String ownerBillNo(Object no) {
     return 'Bill $no';
   }
-
-  @override
-  String get ownerDueWhat => 'The desk asks for it. You only see it.';
 
   @override
   String get ownerDeskCalls => 'The desk calls them';
@@ -6583,9 +6433,6 @@ class AppWordsEn extends AppWords {
   String get ownerHeld => 'Sign-in stopped';
 
   @override
-  String get ownerHeldWhat => 'They cannot open the app until you let them in.';
-
-  @override
   String ownerHeldNow(Object name) {
     return '$name is kept out for now';
   }
@@ -6632,9 +6479,6 @@ class AppWordsEn extends AppWords {
   String get ownerPriceTakeOff => 'Take it off the list';
 
   @override
-  String get ownerPriceHint => 'Such as nebuliser';
-
-  @override
   String get ownerPriceThere => 'This is on the list already';
 
   @override
@@ -6658,7 +6502,7 @@ class AppWordsEn extends AppWords {
   String get ownerWhere => 'Where';
 
   @override
-  String get ownerWatchWhy => 'More than usual, and not on duty. Talk to them first.';
+  String get ownerWatchWhy => 'More than usual, and not on duty.';
 
   @override
   String get ownerNoPriceYet => 'The price for a hospital is not set yet.';
@@ -6670,18 +6514,10 @@ class AppWordsEn extends AppWords {
   String get ownerFilesComing => 'The files are being made';
 
   @override
-  String ownerFilesWhat(Object time) {
-    return 'Asked $time. You get a notice when they are ready.';
-  }
-
-  @override
-  String get ownerFilesSafe => 'They open only with your passkey, and are gone after 7 days.';
+  String get ownerFilesWhat => 'You get a notice when they are ready. They stay for 7 days.';
 
   @override
   String get ownerExportTitle => 'All of it, in files you can open';
-
-  @override
-  String get ownerExportReady => 'Free, at any time.';
 
   @override
   String ownerDataPart(String part) {
@@ -6744,11 +6580,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get papersNotFound => 'This prescription was not found';
-
-  @override
-  String papersNeverChanges(Object name) {
-    return 'A signed prescription never changes. $name sees the newest version.';
-  }
 
   @override
   String get papersCorrect => 'Correct it';
@@ -6815,9 +6646,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get papersLetterhead => 'Letterhead';
-
-  @override
-  String get papersLetterheadWhat => 'Off for paper that has one';
 
   @override
   String papersSignVersionSure(Object n, Object name) {
@@ -6899,17 +6727,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String papersLetterWhat(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'sick': 'Rest until a day',
-      'fit': 'Fit for work or school',
-      'referral': 'To another doctor',
-      'other': '',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String get papersBefore => 'Written before';
 
   @override
@@ -6940,9 +6757,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get papersTo => 'To';
-
-  @override
-  String get papersToHint => 'Doctor or hospital';
 
   @override
   String papersReason(String kind) {
@@ -7289,9 +7103,6 @@ class AppWordsEn extends AppWords {
   String get patientsBatch => 'Batch number';
 
   @override
-  String get patientsBatchWhere => 'It stands on the vial';
-
-  @override
   String get patientsBatchNeeded => 'Write the batch number';
 
   @override
@@ -7474,17 +7285,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String patientsPaperWent(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'home': 'Billing, pharmacy and the patient have it.',
-      'refer': 'Billing and the family have it.',
-      'against': 'Billing and the family have it.',
-      'other': 'The front desk has it. The family is met by a person.',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String patientsLeaveNews(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'home': 'Goes home',
@@ -7549,9 +7349,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get patientsFromChart => 'From the chart. The rest is yours.';
-
-  @override
   String get patientsWardChart => 'Ward chart';
 
   @override
@@ -7610,9 +7407,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get patientsLawyer => 'Which words are needed: for a lawyer to confirm.';
-
-  @override
   String patientsNoteLine(String key) {
     String _temp0 = intl.Intl.selectLogic(key, {
       'did': 'What was done',
@@ -7646,6 +7440,9 @@ class AppWordsEn extends AppWords {
   String patientsNoteSignedAt(Object when) {
     return 'Signed $when';
   }
+
+  @override
+  String get patientsMetByPerson => 'The family is met by a person.';
 
   @override
   String get pharmacyCounter => 'Counter';
@@ -7927,9 +7724,6 @@ class AppWordsEn extends AppWords {
   String get pharmacyCounted => 'The shelf is counted';
 
   @override
-  String get pharmacyCountedWhat => 'The owner sees each gap.';
-
-  @override
   String pharmacyCountSay(Object n, Object all) {
     return '$n of $all counted';
   }
@@ -7965,9 +7759,6 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n lines have gaps', one: '1 line has a gap');
     return '$_temp0';
   }
-
-  @override
-  String get pharmacyKept => 'Kept for 3 years';
 
   @override
   String get pharmacyNo => 'No.';
@@ -8104,9 +7895,6 @@ class AppWordsEn extends AppWords {
   String get pharmacyAddress => 'Address of the patient';
 
   @override
-  String get pharmacyAddressHint => 'House, street, city';
-
-  @override
   String get pharmacyAddressWhat => 'The register needs it';
 
   @override
@@ -8144,9 +7932,6 @@ class AppWordsEn extends AppWords {
     });
     return '$_temp0';
   }
-
-  @override
-  String get setupNote => 'The first 4 are enough to open.';
 
   @override
   String get setupOpen => 'Open the clinic';
@@ -8198,9 +7983,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get setupNumber => 'Registration number';
-
-  @override
-  String get setupNumberHelp => 'It stands on every prescription.';
 
   @override
   String get setupPhoto => 'Photo of the certificate';
@@ -8255,9 +8037,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get setupAddress => 'Address';
-
-  @override
-  String get setupAddressHelp => 'Patients see it when they book.';
 
   @override
   String get setupPlaces => 'places a day';
@@ -8395,9 +8174,6 @@ class AppWordsEn extends AppWords {
   String get setupPosterLanguage => 'Language of the poster';
 
   @override
-  String get setupPosterWhere => 'For the counter and the door. No app needed.';
-
-  @override
   String get setupPickFile => 'Pick a file';
 
   @override
@@ -8405,9 +8181,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get setupImportTitle => 'Bring your patient list';
-
-  @override
-  String get setupImportWhat => 'You see everything before it is saved.';
 
   @override
   String get setupOldSoftware => 'Old software';
@@ -8428,9 +8201,6 @@ class AppWordsEn extends AppWords {
   String get setupTwice => 'Maybe twice';
 
   @override
-  String get setupTwiceWhat => 'You decide each one';
-
-  @override
   String get setupMayTell => 'These are patients of this clinic';
 
   @override
@@ -8447,13 +8217,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get setupFeeHelp => 'The first line of your price list';
-
-  @override
   String get setupDegree => 'Degrees';
-
-  @override
-  String get setupDegreeHelp => 'As on your certificate';
 
   @override
   String get setupField => 'Speciality';
@@ -8750,9 +8514,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get storeEnds => 'End date';
-
-  @override
-  String get storeOnTheBox => 'It stands on the box';
 
   @override
   String get storeEndsSoon => 'Ends in under 90 days. You can send it back.';
@@ -9200,9 +8961,6 @@ class AppWordsEn extends AppWords {
   String get visitsPicture => 'Picture of the wound';
 
   @override
-  String get visitsPictureWhy => 'For the next visit and the doctor';
-
-  @override
   String get visitsPictureTaken => 'Picture taken.';
 
   @override
@@ -9274,9 +9032,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get visitsWhere => 'Where';
-
-  @override
-  String get visitsWhereHint => 'House, street, area';
 
   @override
   String get visitsWhereNeeded => 'Write where to go';
@@ -9501,18 +9256,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String appFor(String app) {
-    String _temp0 = intl.Intl.selectLogic(app, {
-      'owner': 'The whole clinic or hospital',
-      'reception': 'Queue, bookings, bills',
-      'doctor': 'Patients and prescriptions',
-      'nurse': 'Ward, clinic or home',
-      'other': '',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String placeOfWork(String role) {
     String _temp0 = intl.Intl.selectLogic(role, {
       'doctor': 'My own practice',
@@ -9535,34 +9278,6 @@ class AppWordsEn extends AppWords {
       'pharmacy': 'Pharmacy',
       'hospital': 'Hospital manager',
       'store': 'Store',
-      'other': '',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String placeHolds(String role) {
-    String _temp0 = intl.Intl.selectLogic(role, {
-      'doctor': 'Queue, fees, web page',
-      'clinicDoctor': 'Queue, follow-ups',
-      'consultant': 'Ward round, queue',
-      'homeDoctor': 'Visits, directions',
-      'ownNurse': 'Requests, visits, fees',
-      'clinicNurse': 'Vitals, supplies',
-      'nurse': 'Beds, medicines, theatre',
-      'homeNurse': 'Planned visits, supplies',
-      'desk': 'Queue, bookings, calls',
-      'hospitalDesk': 'Queue, stays, bills',
-      'owner': 'Money, people, prices',
-      'hospitalOwner': 'Every department',
-      'headOffice': 'Counts and rules',
-      'pathologist': 'Check and sign',
-      'scan': 'Form F, reports',
-      'lab': 'Samples, results',
-      'billing': 'Bills, stays, claims',
-      'pharmacy': 'Counter, refills, stock',
-      'hospital': 'Beds, duty, theatre',
-      'store': 'Stock, orders',
       'other': '',
     });
     return '$_temp0';
@@ -9669,9 +9384,6 @@ class AppWordsEn extends AppWords {
   String get lineAnythingElse => 'Anything else';
 
   @override
-  String get lineAnythingHint => 'Such as only when needed';
-
-  @override
   String get lineDays => 'For how many days';
 
   @override
@@ -9723,9 +9435,6 @@ class AppWordsEn extends AppWords {
   String allergyAsk(Object name) {
     return 'Is $name allergic to a medicine?';
   }
-
-  @override
-  String get allergyMedicineHint => 'Such as penicillin';
 
   @override
   String get allergyMoreThanOne => 'More than one? Put a comma between them.';
@@ -9999,9 +9708,6 @@ class AppWordsEn extends AppWords {
   String get admitWhy => 'Why';
 
   @override
-  String get admitWhyHint => 'Such as chest pain, to watch';
-
-  @override
   String get admitNow => 'Right now';
 
   @override
@@ -10199,9 +9905,6 @@ class AppWordsEn extends AppWords {
   String get spendWhat => 'For what';
 
   @override
-  String get spendHint => 'Such as courier';
-
-  @override
   String spentOn(String on) {
     String _temp0 = intl.Intl.selectLogic(on, {
       'pay': 'Pay of the staff',
@@ -10294,15 +9997,7 @@ class AppWordsEn extends AppWords {
   String get payChange => 'Give back';
 
   @override
-  String payWayWhat(String way) {
-    String _temp0 = intl.Intl.selectLogic(way, {
-      'upi': 'Turns to paid when the bank confirms.',
-      'cash': 'Count it first, then press.',
-      'card': 'Use the card machine.',
-      'other': '',
-    });
-    return '$_temp0';
-  }
+  String get payWayWhat => 'Turns to paid when the bank confirms.';
 
   @override
   String payHave(Object sum) {
@@ -10397,9 +10092,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get tillClosed => 'The day is closed';
-
-  @override
-  String get tillClosedWhat => 'The owner sees these numbers.';
 
   @override
   String get tillTaken => 'Collected';

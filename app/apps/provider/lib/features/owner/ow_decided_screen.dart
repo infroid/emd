@@ -100,8 +100,6 @@ class _DecisionSheet extends StatelessWidget {
           Stop(a.yes! ? w.ownerYouYes : w.ownerYouNo, sub: context.say.dayTime(a.saidAt!)),
           if (a.yes! && a.kind == AskKind.refund) Stop(w.ownerMoneyBack, sub: w.payWay(a.way.name)),
         ]),
-        const Gap(),
-        Words.small(w.ownerNoUndo, center: true),
       ],
     );
   }

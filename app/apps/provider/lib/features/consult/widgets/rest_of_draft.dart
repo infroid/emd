@@ -56,12 +56,7 @@ class RestOfDraft extends StatelessWidget {
           none: w.consultAddNext,
           sheet: NextVisitSheet(visit),
         ),
-        EmdRow(
-          w.consultPlan,
-          obj: Obj.heartmonitor,
-          sub: w.consultPlanWhat,
-          onPressed: () => context.open('dxPlan', {'id': visit.id}),
-        ),
+        EmdRow(w.consultPlan, obj: Obj.heartmonitor, onPressed: () => context.open('dxPlan', {'id': visit.id})),
       ],
     );
   }

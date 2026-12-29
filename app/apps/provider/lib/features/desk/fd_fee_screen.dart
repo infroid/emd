@@ -82,7 +82,6 @@ class _FdFeeScreenState extends ConsumerState<FdFeeScreen> with Busy {
       (context) => StatefulBuilder(
         builder: (context, set) => EmdSheet(
           title: w.deskPartOnly,
-          sub: w.deskPartWhat,
           foot: [
             EmdButton(
               w.save,

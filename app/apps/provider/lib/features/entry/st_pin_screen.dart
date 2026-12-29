@@ -71,7 +71,7 @@ class _StPinScreenState extends ConsumerState<StPinScreen> {
         const Gap.slab(),
         EmdOtp(label: w.entryPin, length: 4, wrong: _wrong, controller: _digits, autofocus: false, onChanged: _typed),
         const Gap(),
-        Words.small(_wrong ? w.entryPinWrong : w.entryPinRule, center: true, tone: _wrong ? Tone.bad : Tone.muted),
+        if (_wrong) Words.small(w.entryPinWrong, center: true, tone: Tone.bad),
         if (usesMock) Words.small(w.entrySamplePin('2580'), center: true),
       ],
     );

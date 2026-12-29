@@ -30,7 +30,6 @@ class _EmailSheetState extends State<EmailSheet> {
           w.entryEmail,
           keyboard: TextInputType.emailAddress,
           autofill: const [AutofillHints.email],
-          help: w.entryEmailHow,
           error: _wrong ? w.entryEmailWrong : null,
           onChanged: (to) => setState(() {
             _to = to;

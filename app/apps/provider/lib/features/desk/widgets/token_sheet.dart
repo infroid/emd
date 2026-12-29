@@ -134,7 +134,7 @@ class _TokenSheetState extends ConsumerState<TokenSheet> with Busy {
         EmdSlab(
           children: [
             if (widget.person && who != null && !t.private)
-              EmdRow('${who.name}, ${who.age}', obj: Obj.people, sub: w.deskPersonWhat, onPressed: () => _person(who)),
+              EmdRow('${who.name}, ${who.age}', obj: Obj.people, onPressed: () => _person(who)),
             if (t.paid > 0)
               EmdRow(
                 w.deskReceipt,

@@ -40,7 +40,6 @@
   "billingAnswerIn": "{n} मिनट में जवाब",
   "billingPaperMissing": "1 कागज़ कम है",
   "billingCut": "{sum} काटे गए",
-  "billingCutWhat": "मानें, या कागज़ से जवाब दें।",
   "billingUntil": "जवाब {when} तक",
   "billingTheyAsk": "बीमा कंपनी पूछती है",
   "billingWith": "{name} के पास है",

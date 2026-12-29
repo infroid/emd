@@ -40,7 +40,6 @@ class _SuFeeScreenState extends ConsumerState<SuFeeScreen> {
           EmdField(
             w.setupFirstVisit,
             start: '${prices.firstVisit()}',
-            help: w.setupFeeHelp,
             keyboard: TextInputType.number,
             formatters: [FilteringTextInputFormatter.digitsOnly],
             onChanged: (t) => setState(() => _fee = int.tryParse(t) ?? 0),

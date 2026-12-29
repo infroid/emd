@@ -132,7 +132,6 @@ class _NuFirstScreenState extends ConsumerState<NuFirstScreen> with Busy {
                 const Gap(),
                 EmdField(
                   w.nurseThings,
-                  hint: w.nurseThingsHint,
                   capitals: TextCapitalization.sentences,
                   onChanged: (t) => setState(() => _things = t),
                 ),

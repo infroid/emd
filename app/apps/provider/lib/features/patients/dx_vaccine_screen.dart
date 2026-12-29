@@ -55,7 +55,6 @@ class _DxVaccineScreenState extends ConsumerState<DxVaccineScreen> with Busy {
               const Gap(),
               EmdField(
                 w.patientsBatch,
-                help: w.patientsBatchWhere,
                 error: _tried && _batch.trim().isEmpty ? w.patientsBatchNeeded : null,
                 onChanged: (t) => setState(() => _batch = t),
               ),

@@ -114,8 +114,6 @@ class _DxOperationScreenState extends ConsumerState<DxOperationScreen> with Busy
                 ),
             ],
           ),
-          const Gap.s(),
-          Words.small(w.patientsLawyer),
         ],
       ],
       foot: [

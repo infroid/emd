@@ -67,7 +67,7 @@ class _ConsentLineState extends ConsumerState<ConsentLine> with Busy {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (agreed && _visit.agreedAtCheckIn)
-          Words.small('${w.consultAgreedAtCheckIn(who)}\n${w.consultAudioDeleted}', center: true)
+          Words.small(w.consultAgreedAtCheckIn(who), center: true)
         else if (parent != null) ...[
           if (onFile == null && !agreed) ...[
             EmdField(

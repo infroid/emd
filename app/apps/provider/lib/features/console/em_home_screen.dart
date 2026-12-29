@@ -22,7 +22,6 @@ class _EmHomeScreenState extends ConsumerState<EmHomeScreen> with Picks {
     return CarePage(
       w.consoleChecks,
       root: true,
-      sub: w.consoleStaffOnly,
       value: ref.watch(checksProvider),
       retry: () => ref.invalidate(checksProvider),
       panes: (context, all) {

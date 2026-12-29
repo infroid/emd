@@ -37,7 +37,6 @@ class _DxWriteScreenState extends ConsumerState<DxWriteScreen> with Busy {
     final lines = all.value?[widget.id] ?? const <ClinicLine>[];
     return ChatPage(
       title: name ?? w.linkPagesChat,
-      sub: w.linkPagesInTheApp,
       face: name == null ? null : EmdAvatar(initialsOf(name), pic: pictureOf(name), size: 34),
       lines: lines.length,
       text: _text,

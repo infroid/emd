@@ -75,7 +75,6 @@ class AdmitBed extends ConsumerWidget {
           EmdField(
             w.admitWhy,
             start: a.why,
-            hint: w.admitWhyHint,
             capitals: TextCapitalization.sentences,
             error: tried && a.why.trim().isEmpty ? w.deskEmergencyWhy : null,
             onChanged: (t) => _set(() => a.why = t),

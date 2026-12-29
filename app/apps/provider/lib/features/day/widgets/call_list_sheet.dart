@@ -30,7 +30,6 @@ class _CallListSheetState extends ConsumerState<CallListSheet> with Busy {
     final w = context.words, people = ref.watch(followUpsProvider).value?.toCall ?? const [];
     return EmdSheet(
       title: w.dayToCall,
-      sub: w.dayToCallNote,
       children: [
         EmdSlab(label: w.dayToCall, children: [for (final who in people) _row(context, who)]),
       ],

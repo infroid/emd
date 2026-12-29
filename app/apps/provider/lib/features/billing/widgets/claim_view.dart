@@ -58,7 +58,7 @@ class ClaimView extends ConsumerWidget {
         if (c.question != null)
           EmdNote(c.question!, title: w.billingTheyAsk, tone: c.asked ? Tone.muted : Tone.bad)
         else if (c.cut > 0)
-          EmdNote(w.billingCutWhat, title: w.billingCut(context.say.rupees(c.cut)), tone: Tone.warn)
+          EmdNote(null, title: w.billingCut(context.say.rupees(c.cut)), tone: Tone.warn)
         else if (c.stage == ClaimStage.papers)
           EmdSlab(
             children: [

@@ -111,7 +111,6 @@ class _DayEndPageState extends ConsumerState<DayEndPage> with Busy {
               EmdMoment(
                 w.tillClosed,
                 obj: Obj.tick,
-                words: w.tillClosedWhat,
                 children: [EmdButton.quiet(w.tillOpenAgain, onPressed: () => attempt(_keeper.openAgain))],
               ),
             ]),
