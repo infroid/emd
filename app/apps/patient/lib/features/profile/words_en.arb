@@ -199,5 +199,13 @@
   "profileNoInternet": "Without internet",
   "profileCopies": "Keep copies",
   "profileCopiesOf": "Medicines, visits, records, cards",
-  "profileCopiesOff": "Off, for a shared phone"
+  "profileCopiesOff": "Off, for a shared phone",
+  "profileToCheck": "{n} to check",
+  "@profileToCheck": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

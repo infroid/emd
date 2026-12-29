@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import '../app/words.dart';
 import 'visit_words.dart';
 
-/// Somebody this person looks after, the same on Home and in Family.
+/// Somebody this person looks after. Only Family and the pages below it show them, and Home while an SOS of theirs is open.
 extension CaredWords on BuildContext {
   String careItem(CareItem item) => words.careItem(item.name);
 
@@ -31,22 +31,26 @@ Obj careItemObj(CareItem item) => switch (item) {
   CareItem.sos => Obj.sos,
 };
 
-/// One line: the face, the name, and what to know first.
-class CaredRow extends StatelessWidget {
-  const CaredRow(this.person, {super.key});
+/// Somebody this person looks after sent an SOS: who, when, and what to do. It stands above everything, on Home and on the page about them.
+class SosRow extends StatelessWidget {
+  const SosRow(this.person, {super.key, this.opens = true});
   final CaredPerson person;
 
+  /// Not on the page about them: the call is right there.
+  final bool opens;
+
   @override
-  Widget build(BuildContext context) {
-    final p = person, state = context.stateOf(p);
-    return EmdRow(
-      callName(p.name),
-      lead: EmdAvatar(initialsOf(p.name), pic: pictureOf(p.name)),
-      sub: state.text,
-      subTone: state.tone,
-      onPressed: () => context.openCared(p),
-    );
-  }
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: EmdRow(
+      context.words.careSosOf(callName(person.name)),
+      obj: Obj.sos,
+      sub: context.words.careCallNow,
+      subTone: Tone.bad,
+      when: context.say.time(person.sosAt!),
+      onPressed: opens ? () => context.openCared(person) : null,
+    ),
+  );
 }
 
 /// The doses of today, a piece for each: taken, not marked although late, or still to come. [doses] in their order when the page has them,
@@ -64,14 +68,13 @@ List<RingPart> dosePartsOf(CaredPerson p, {List<CareDose>? doses, DateTime? now}
 /// Their doses of today as a ring, a piece for each: taken, not marked although it is late, or still to come. The face where nothing was
 /// shown or sent yet.
 class CaredDial extends StatelessWidget {
-  const CaredDial(this.person, {super.key, this.doses, required this.now, this.size = 220, this.onPressed});
+  const CaredDial(this.person, {super.key, this.doses, required this.now, this.size = 220});
   final CaredPerson person;
 
   /// In order, when the page has them. Else the counts are enough.
   final List<CareDose>? doses;
   final DateTime now;
   final double size;
-  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -79,18 +82,12 @@ class CaredDial extends StatelessWidget {
     final label = context.words.careSayPerson(p.name, state.text), face = pictureOf(p.name);
     final portrait = face == null ? DiscNumber(initialsOf(p.name)) : EmdObject(face, size: size * .36);
     if (due == 0) {
-      return EmdDial.plain(
-        size: size * .84,
-        label: label,
-        onPressed: onPressed,
-        children: [portrait, DiscSmall(state.text)],
-      );
+      return EmdDial.plain(size: size * .84, label: label, children: [portrait, DiscSmall(state.text)]);
     }
     return EmdDial.parts(
       dosePartsOf(p, doses: doses, now: now),
       size: size,
       label: label,
-      onPressed: onPressed,
       children: [portrait, DiscSmall(context.words.careTaken(taken, due))],
     );
   }

@@ -13,12 +13,25 @@ final carersProvider = FutureProvider.autoDispose<List<Carer>>((ref) async {
   return all;
 });
 
-/// Everybody this person looks after, with their day in short. Asked again once a minute while somebody looks. Never kept on this phone:
-/// it is about somebody else, and they can end it any time.
-final caredPeopleProvider = FutureProvider.autoDispose<List<CaredPerson>>((ref) {
-  ref.again(const Duration(minutes: 1));
-  return ask(() => ref.watch(apiProvider).family.listCaredPeople());
+/// Everybody this person looks after, with their day in short. Asked again once a minute while somebody looks, unless there is nobody.
+/// Never kept on this phone: it is about somebody else, and they can end it any time.
+final caredPeopleProvider = FutureProvider.autoDispose<List<CaredPerson>>((ref) async {
+  var somebody = true;
+  try {
+    final all = await ask(() => ref.watch(apiProvider).family.listCaredPeople());
+    somebody = all.isNotEmpty;
+    return all;
+  } finally {
+    if (somebody) ref.again(const Duration(minutes: 1));
+  }
 });
+
+/// How many of them need a look now: an SOS, or a dose that is not marked. 0 also while it is not known.
+final peopleToCheckProvider = Provider.autoDispose<int>(
+  (ref) => (ref.watch(caredPeopleProvider).value ?? const [])
+      .where((p) => p.sosAt != null || (p.dosesMissed ?? 0) > 0)
+      .length,
+);
 
 /// The day of one of them. They see when it was opened. Refused with `care_ended` once it is over.
 final caredDayProvider = FutureProvider.autoDispose.family<CaredDay, String>((ref, id) {

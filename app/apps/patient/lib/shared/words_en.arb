@@ -51,17 +51,6 @@
     }
   },
   "notRecorded": "Not recorded",
-  "doseTitle": "{medicine}, for {person}",
-  "@doseTitle": {
-    "placeholders": {
-      "medicine": {
-        "type": "String"
-      },
-      "person": {
-        "type": "String"
-      }
-    }
-  },
   "doseAmount": "Amount",
   "doseStrength": "Strength",
   "doseHow": "How",
@@ -379,14 +368,6 @@
   "payNotDone": "Payment not completed",
   "payTimedOut": "It was not approved in time.",
   "payDeclined": "Your bank said no.",
-  "switchFor": "Switch for {person}",
-  "@switchFor": {
-    "placeholders": {
-      "person": {
-        "type": "String"
-      }
-    }
-  },
   "switchTitle": "Switch this medicine",
   "switchFromTo": "From {from} to {to}",
   "@switchFromTo": {
@@ -1079,22 +1060,6 @@
       }
     }
   },
-  "newsDoseMissed": "{who}: a dose is not marked",
-  "@newsDoseMissed": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "newsRelativeSos": "{who} sent an SOS",
-  "@newsRelativeSos": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
   "newsCarerJoined": "{who} looks after you now",
   "@newsCarerJoined": {
     "placeholders": {
@@ -1118,5 +1083,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "careSosOf": "{who} sent an SOS",
+  "@careSosOf": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "careCallNow": "Call now"
 }

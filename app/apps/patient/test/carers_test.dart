@@ -29,21 +29,34 @@ void main() {
 
     testWidgets('an SOS comes first on Home and on their page, with 112', (tester) async {
       final phone = await openPhone(tester, const PatientApp(), change: (s) => s.relativeSos = true);
-      expect(tester.widget<EmdRow>(find.byType(EmdRow).first).title, 'Raj');
+      expect(tester.widget<EmdRow>(find.byType(EmdRow).first).title, 'Raj sent an SOS');
       await phone.press(RegExp('^Raj'));
       expect(phone.page, 'caredPerson');
       expect(find.text('Raj sent an SOS'), findsOneWidget);
       expect(find.textContaining('112'), findsOneWidget);
     });
 
-    testWidgets('without medicines of their own, that day is their Home', (tester) async {
+    testWidgets('finds them under Family, and Home stays their own', (tester) async {
       final phone = await openPhone(tester, const PatientApp(first: '/care/RAJ24K'), change: (s) => s.empty = true);
       await phone.press('Look after Raj');
+      expect(phone.page, 'family');
+      await phone.press(RegExp('^Raj Patel'));
       expect(phone.page, 'caredPerson');
+      expect(find.text('Raj’s day'), findsOneWidget);
+      await phone.wait(const Duration(seconds: 3));
+      await phone.press('Back');
       await phone.press('Back');
       expect(phone.page, 'home');
-      expect(find.text('2 of 4 taken'), findsOneWidget);
-      expect(find.text('Add a medicine'), findsOneWidget, reason: 'their own first medicine stays one press away');
+      expect(find.text('Raj'), findsNothing);
+      expect(find.text('Add a medicine'), findsOneWidget, reason: 'the first day of the person who is signed in');
+    });
+
+    testWidgets('sees on You that somebody needs a look, as a number without a name', (tester) async {
+      final phone = await openPhone(tester, const PatientApp(first: '/you'));
+      expect(find.text('1 to check'), findsOneWidget);
+      expect(find.textContaining('Raj'), findsNothing);
+      await phone.press(RegExp('^Family'));
+      expect(phone.page, 'family');
     });
 
     testWidgets('can leave, and then sees nothing of them any more', (tester) async {
@@ -55,7 +68,7 @@ void main() {
       await phone.press('Stop looking after Raj');
       await phone.press('Stop');
       expect(phone.page, 'family');
-      expect(find.text('You look after'), findsNothing);
+      expect(find.bySemanticsLabel(RegExp('^Raj Patel')), findsNothing);
     });
 
     testWidgets('an invitation that is over, or for another number, shows nobody', (tester) async {

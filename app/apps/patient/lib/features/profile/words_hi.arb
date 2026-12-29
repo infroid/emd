@@ -112,5 +112,6 @@
   "profileNoInternet": "बिना इंटरनेट के",
   "profileCopies": "कॉपी रखें",
   "profileCopiesOf": "दवाएँ, मुलाकातें, रिकॉर्ड, कार्ड",
-  "profileCopiesOff": "बंद, साझा फ़ोन के लिए"
+  "profileCopiesOff": "बंद, साझा फ़ोन के लिए",
+  "profileToCheck": "{n} देखें"
 }

@@ -455,12 +455,6 @@ abstract class AppWords {
   /// **'Children'**
   String get abhaChildren;
 
-  /// No description provided for @abhaChildrenSay.
-  ///
-  /// In en, this message translates to:
-  /// **'Children and their ABHA'**
-  String get abhaChildrenSay;
-
   /// No description provided for @abhaUrgentAccess.
   ///
   /// In en, this message translates to:
@@ -4856,7 +4850,7 @@ abstract class AppWords {
   /// No description provided for @familyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Family and sharing'**
+  /// **'Family'**
   String get familyTitle;
 
   /// No description provided for @familySharedWithYou.
@@ -4864,24 +4858,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Shared with you'**
   String get familySharedWithYou;
-
-  /// No description provided for @familyNomineeFor.
-  ///
-  /// In en, this message translates to:
-  /// **'You are nominee for'**
-  String get familyNomineeFor;
-
-  /// No description provided for @familyNomineeCan.
-  ///
-  /// In en, this message translates to:
-  /// **'As nominee, you let a verified hospital read their records in an emergency. You never see them.'**
-  String get familyNomineeCan;
-
-  /// No description provided for @familyLookUntil.
-  ///
-  /// In en, this message translates to:
-  /// **'View only, until {day}'**
-  String familyLookUntil(String day);
 
   /// No description provided for @familyNoRequest.
   ///
@@ -4924,12 +4900,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n, plural, =1{minute} other{minutes}}'**
   String familyMinutes(int n);
-
-  /// No description provided for @familySayRole.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}, emergency consent, {state}'**
-  String familySayRole(String name, String state);
 
   /// No description provided for @familyNamedYou.
   ///
@@ -5236,18 +5206,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{n, plural, =0{Not yet} =1{Once} other{{n} times}}, counted by the hospital'**
   String familyOpenedTimes(int n);
-
-  /// No description provided for @familyConsentLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Consent, {number} {unit} left'**
-  String familyConsentLeft(String number, String unit);
-
-  /// No description provided for @familyYouLookAfter.
-  ///
-  /// In en, this message translates to:
-  /// **'You look after'**
-  String get familyYouLookAfter;
 
   /// No description provided for @familyLookAfterYou.
   ///
@@ -5675,17 +5633,53 @@ abstract class AppWords {
   /// **'Look after me'**
   String get familyAskTitle;
 
-  /// No description provided for @familyCallNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Call now'**
-  String get familyCallNow;
-
   /// No description provided for @familyCovers.
   ///
   /// In en, this message translates to:
   /// **'{what} Nothing is shown before they accept.'**
   String familyCovers(String what);
+
+  /// No description provided for @familyYouHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'People you help'**
+  String get familyYouHelp;
+
+  /// No description provided for @familyRecordsUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Records, until {day}'**
+  String familyRecordsUntil(String day);
+
+  /// No description provided for @familyEmergencyLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency, {number} {unit} left'**
+  String familyEmergencyLeft(String number, String unit);
+
+  /// No description provided for @familyNomineeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominee for {name}'**
+  String familyNomineeOf(String name);
+
+  /// No description provided for @familyChildAbha.
+  ///
+  /// In en, this message translates to:
+  /// **'ABHA for your children'**
+  String get familyChildAbha;
+
+  /// No description provided for @familyDayOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s day'**
+  String familyDayOf(String name);
+
+  /// No description provided for @familyNowYours.
+  ///
+  /// In en, this message translates to:
+  /// **'You look after {name} now'**
+  String familyNowYours(String name);
 
   /// No description provided for @helpTitle.
   ///
@@ -11363,6 +11357,12 @@ abstract class AppWords {
   /// **'Off, for a shared phone'**
   String get profileCopiesOff;
 
+  /// No description provided for @profileToCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to check'**
+  String profileToCheck(int n);
+
   /// No description provided for @records.
   ///
   /// In en, this message translates to:
@@ -15695,12 +15695,6 @@ abstract class AppWords {
   /// **'Not recorded'**
   String get notRecorded;
 
-  /// No description provided for @doseTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'{medicine}, for {person}'**
-  String doseTitle(String medicine, String person);
-
   /// No description provided for @doseAmount.
   ///
   /// In en, this message translates to:
@@ -16210,12 +16204,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Your bank said no.'**
   String get payDeclined;
-
-  /// No description provided for @switchFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch for {person}'**
-  String switchFor(String person);
 
   /// No description provided for @switchTitle.
   ///
@@ -17273,18 +17261,6 @@ abstract class AppWords {
   /// **'{name}, {state}'**
   String careSayPerson(String name, String state);
 
-  /// No description provided for @newsDoseMissed.
-  ///
-  /// In en, this message translates to:
-  /// **'{who}: a dose is not marked'**
-  String newsDoseMissed(String who);
-
-  /// No description provided for @newsRelativeSos.
-  ///
-  /// In en, this message translates to:
-  /// **'{who} sent an SOS'**
-  String newsRelativeSos(String who);
-
   /// No description provided for @newsCarerJoined.
   ///
   /// In en, this message translates to:
@@ -17302,6 +17278,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You no longer look after {who}'**
   String newsCareEnded(String who);
+
+  /// No description provided for @careSosOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} sent an SOS'**
+  String careSosOf(String who);
+
+  /// No description provided for @careCallNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call now'**
+  String get careCallNow;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

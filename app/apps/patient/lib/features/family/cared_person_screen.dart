@@ -24,7 +24,7 @@ class CaredPersonScreen extends ConsumerWidget {
     final person = shown.value?.person;
     return EmdPage(
       head: EmdHead(
-        person == null ? w.familyYouLookAfter : callName(person.name),
+        person == null ? w.familyTitle : w.familyDayOf(callName(person.name)),
         // only when it is soon, the full date is under Details
         sub: person == null || person.endsAt.difference(now).inDays > 30
             ? null
@@ -80,21 +80,8 @@ class _Day extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (p.sosAt case final at?) ...[
-          EmdSlab(
-            children: [
-              Semantics(
-                liveRegion: true,
-                child: EmdRow(
-                  w.newsRelativeSos(callName(p.name)),
-                  obj: Obj.sos,
-                  sub: w.familyCallNow,
-                  subTone: Tone.bad,
-                  when: context.say.time(at),
-                ),
-              ),
-            ],
-          ),
+        if (p.sosAt != null) ...[
+          EmdSlab(children: [SosRow(p, opens: false)]),
           const Gap(),
         ],
         CaredDayView(shown, now: now),

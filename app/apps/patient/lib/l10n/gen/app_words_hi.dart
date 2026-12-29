@@ -225,9 +225,6 @@ class AppWordsHi extends AppWords {
   String get abhaChildren => 'बच्चे';
 
   @override
-  String get abhaChildrenSay => 'बच्चे और उनका ABHA';
-
-  @override
   String get abhaUrgentAccess => 'आपातकालीन पहुँच';
 
   @override
@@ -3161,22 +3158,10 @@ class AppWordsHi extends AppWords {
   String get emergencyKeepsTrying => 'कोशिश जारी है';
 
   @override
-  String get familyTitle => 'परिवार और साझा रिकॉर्ड';
+  String get familyTitle => 'परिवार';
 
   @override
   String get familySharedWithYou => 'आपसे साझा';
-
-  @override
-  String get familyNomineeFor => 'आप इनके नॉमिनी हैं';
-
-  @override
-  String get familyNomineeCan =>
-      'नॉमिनी के तौर पर आप आपातकाल में जाँचे हुए अस्पताल को इनके रिकॉर्ड पढ़ने देते हैं। आप उन्हें कभी नहीं देखते।';
-
-  @override
-  String familyLookUntil(String day) {
-    return 'सिर्फ़ देखें, $day तक';
-  }
 
   @override
   String get familyNoRequest => 'कोई अनुरोध नहीं';
@@ -3210,11 +3195,6 @@ class AppWordsHi extends AppWords {
   String familyMinutes(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'मिनट');
     return '$_temp0';
-  }
-
-  @override
-  String familySayRole(String name, String state) {
-    return '$name, आपातकालीन सहमति, $state';
   }
 
   @override
@@ -3437,14 +3417,6 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n बार', one: 'एक बार', zero: 'अभी नहीं');
     return '$_temp0, अस्पताल की गिनती';
   }
-
-  @override
-  String familyConsentLeft(String number, String unit) {
-    return 'सहमति, $number $unit बाकी';
-  }
-
-  @override
-  String get familyYouLookAfter => 'आप इनका ध्यान रखते हैं';
 
   @override
   String get familyLookAfterYou => 'ये आपका ध्यान रखते हैं';
@@ -3722,11 +3694,39 @@ class AppWordsHi extends AppWords {
   String get familyAskTitle => 'मेरा ध्यान रखें';
 
   @override
-  String get familyCallNow => 'अभी फ़ोन करें';
-
-  @override
   String familyCovers(String what) {
     return '$what उनके मानने से पहले कुछ नहीं दिखता।';
+  }
+
+  @override
+  String get familyYouHelp => 'आप इनकी मदद करते हैं';
+
+  @override
+  String familyRecordsUntil(String day) {
+    return 'रिकॉर्ड, $day तक';
+  }
+
+  @override
+  String familyEmergencyLeft(String number, String unit) {
+    return 'आपातकालीन सहमति, $number $unit बाकी';
+  }
+
+  @override
+  String familyNomineeOf(String name) {
+    return '$name के नॉमिनी';
+  }
+
+  @override
+  String get familyChildAbha => 'आपके बच्चों का ABHA';
+
+  @override
+  String familyDayOf(String name) {
+    return '$name का दिन';
+  }
+
+  @override
+  String familyNowYours(String name) {
+    return 'अब आप $name का ध्यान रखते हैं';
   }
 
   @override
@@ -7580,6 +7580,11 @@ class AppWordsHi extends AppWords {
   String get profileCopiesOff => 'बंद, साझा फ़ोन के लिए';
 
   @override
+  String profileToCheck(int n) {
+    return '$n देखें';
+  }
+
+  @override
   String get records => 'रिकॉर्ड';
 
   @override
@@ -10397,11 +10402,6 @@ class AppWordsHi extends AppWords {
   String get notRecorded => 'दर्ज नहीं';
 
   @override
-  String doseTitle(String medicine, String person) {
-    return '$medicine, $person के लिए';
-  }
-
-  @override
   String get doseAmount => 'मात्रा';
 
   @override
@@ -11045,11 +11045,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get payDeclined => 'आपके बैंक ने मना किया।';
-
-  @override
-  String switchFor(String person) {
-    return '$person के लिए बदलें';
-  }
 
   @override
   String get switchTitle => 'यह दवा बदलें';
@@ -11805,16 +11800,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String newsDoseMissed(String who) {
-    return '$who: एक खुराक का निशान नहीं';
-  }
-
-  @override
-  String newsRelativeSos(String who) {
-    return '$who ने SOS भेजा';
-  }
-
-  @override
   String newsCarerJoined(String who) {
     return '$who अब आपका ध्यान रखते हैं';
   }
@@ -11828,4 +11813,12 @@ class AppWordsHi extends AppWords {
   String newsCareEnded(String who) {
     return 'अब आप $who का ध्यान नहीं रखते';
   }
+
+  @override
+  String careSosOf(String who) {
+    return '$who ने SOS भेजा';
+  }
+
+  @override
+  String get careCallNow => 'अभी फ़ोन करें';
 }

@@ -1,16 +1,6 @@
 {
-  "familyTitle": "Family and sharing",
+  "familyTitle": "Family",
   "familySharedWithYou": "Shared with you",
-  "familyNomineeFor": "You are nominee for",
-  "familyNomineeCan": "As nominee, you let a verified hospital read their records in an emergency. You never see them.",
-  "familyLookUntil": "View only, until {day}",
-  "@familyLookUntil": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
   "familyNoRequest": "No active request",
   "familyConsentOver": "Consent ended",
   "familyLeft": "{number} {unit} left",
@@ -53,17 +43,6 @@
     "placeholders": {
       "n": {
         "type": "int"
-      }
-    }
-  },
-  "familySayRole": "{name}, emergency consent, {state}",
-  "@familySayRole": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "state": {
-        "type": "String"
       }
     }
   },
@@ -270,18 +249,6 @@
       }
     }
   },
-  "familyConsentLeft": "Consent, {number} {unit} left",
-  "@familyConsentLeft": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "familyYouLookAfter": "You look after",
   "familyLookAfterYou": "They look after you",
   "familyInvited": "Invited",
   "familyAskSomeone": "Ask someone to look after you",
@@ -555,11 +522,55 @@
     }
   },
   "familyAskTitle": "Look after me",
-  "familyCallNow": "Call now",
   "familyCovers": "{what} Nothing is shown before they accept.",
   "@familyCovers": {
     "placeholders": {
       "what": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYouHelp": "People you help",
+  "familyRecordsUntil": "Records, until {day}",
+  "@familyRecordsUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyEmergencyLeft": "Emergency, {number} {unit} left",
+  "@familyEmergencyLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNomineeOf": "Nominee for {name}",
+  "@familyNomineeOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyChildAbha": "ABHA for your children",
+  "familyDayOf": "{name}’s day",
+  "@familyDayOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNowYours": "You look after {name} now",
+  "@familyNowYours": {
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }
