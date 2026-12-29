@@ -15,9 +15,13 @@ app/ (Flutter) ──▶ design_test.dart ──▶ screens as JSON ──▶ tr
 | Where | What |
 |---|---|
 | `BOOK.md` | The rules of the look, first page of the design system |
+| `book/` | Its other sections: depth and contrast, states, forms, on a computer |
+| `guide.mjs` | For each part: when to use it, what to take instead, keyboard and screen reader. Also `soon`, the list of what is not in the apps yet |
 | `tokens.mjs` | Colours, letters, spaces, corners, shadows. `check.mjs` compares the colours with the app |
-| `src/` | The parts (React, 117 of them) with their styles in `src/css/`. All five apps use the same ones |
-| `previews.mjs` | What each part looks like in the design system, and when to use it |
+| `src/` | The parts (React, 122 of them) with their styles in `src/css/`. All five apps use the same ones |
+| `previews.mjs` | What each part looks like in the design system |
+| `pages.mjs` | The cards that show no single part: the look, every state side by side, 14 page templates |
+| `cards.mjs` | Draws every card and says what is wrong with it: contrast, small targets, no focus line, a page that does not fit |
 | `apps.mjs` | Which screens stand on which page of which canvas |
 | `new/` | Screens that are designed and not in the apps yet: the page "New, to review" |
 | `art/` | How the 3D objects are made (Blender): `set_staff.py` for the staff apps, `set_anatomy.py` for the body, `set_redrawn.py` for a few more. `sculpt.py` is the clay for soft shapes |
@@ -40,6 +44,8 @@ It writes to `design-system/out/` and sends nothing. The private pages are updat
 | A colour, a space, a letter | In `app/packages/emd_ui/lib/src/tokens/` and in `tokens.mjs`, then `check.mjs` |
 | An object | In `art/`, see below, then `dart run tool/icons.dart` in `app/` |
 | A part | In `app/packages/emd_ui/lib/src/parts/` and in `src/` |
+| A part that is only designed is built | Take its line out of `soon` in `guide.mjs` |
+| A new part | A card in `previews.mjs`, a line in `guide.mjs`, then `check.mjs` |
 | Something on a canvas, in Claude Design | Read that board first, bring the change into the app or into `new/`, then make the canvas again |
 | A new screen is agreed | Build it in the app, take it out of `new/` |
 

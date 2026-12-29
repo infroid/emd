@@ -7,4 +7,5 @@ export * from './numbers.jsx';
 export * from './moments.jsx';
 export * from './choose.jsx';
 export * from './care.jsx';
+export * from './desk.jsx';
 export { Ic as Icon, Obj };

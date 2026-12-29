@@ -21,8 +21,20 @@ The apps differ in what they show, never in how it looks.
 7. **Space instead of boxes.** 24 at the sides, 16 inside a group, 32 between groups.
 8. **The second thing is one tap deeper**, in a sheet, a menu or `More`. Every sheet has a way out.
 9. **Everyone can use it.** Words 4.5:1, edges of fields 3:1, targets 48 px, a visible focus ring, and less motion when the
-   phone asks for it.
+   phone asks for it. A soft shadow is never the only sign that something can be pressed.
 10. **The ring has one meaning**: how much is done, or how a reading stands against its target. Never a score.
+
+## Where to look
+
+| Question | Section |
+|---|---|
+| Which part do I take, and when not? | Which part, and the page of each part |
+| How high, how strong, how fast? | Depth, contrast and motion |
+| How does it look when it is off, wrong, loading, empty? | States |
+| What goes where on a page? | Page templates |
+| How do I ask for something? | Forms |
+| What changes with a mouse and a wide window? | On a computer |
+| What can I see here that the apps do not have yet? | Not in the apps yet |
 
 ## Words
 
@@ -54,7 +66,9 @@ A phone is a `Screen` with a `Page`, and a `TabBar` or a `Foot`. A computer, fro
 - With `href="Other.dc.html"` a part goes to that artboard in Play.
 - Words on the page itself are plain markup with a type class: `hero`, `page`, `title`, `head`, `text`, `small`, `code`,
   and `muted`, `act`, `warn` or `bad` for colour. Space is a `div` with `gap-s`, `gap`, `gap-slab` or `gap-group`.
-- Dark is `dark="{{ true }}"` on `Screen`, or `data-theme="dark"` on any box.
+- Dark is `dark="{{ true }}"` on `Screen`, or `data-theme="dark"` on any box. Clear edges are `clear="{{ true }}"` on `Screen`, or
+  `data-edges="clear"`.
+- To draw a part as if somebody were using it, put it in a box with `data-look="over"`, `"focus"` or `"down"`.
 - Made from code: `design-system/` in the repo, by `node design-system/build.mjs`. The Flutter parts have the same names
   with `Emd` in front (`EmdRow`). Change both, or the apps and the designs part ways.
 
