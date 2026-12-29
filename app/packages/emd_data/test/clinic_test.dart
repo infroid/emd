@@ -91,7 +91,7 @@ void main() {
 
   test('a walk-in gets the next free time that has not gone by, once per key', () async {
     final first = await clinic.addWalkIn(
-      const AddWalkInRequest(name: ' Meena ', reason: 'Cough'),
+      const AddWalkInRequest(name: ' Meena ', phone: '+910000000046', age: 34, sex: PatientSex.female, reason: 'Cough'),
       key: 'k',
     );
     final again = await clinic.addWalkIn(
@@ -103,7 +103,16 @@ void main() {
     expect((day.queue.last.id, day.queue.last.name, day.queue.length), (first.id, 'Meena', 6));
     expect(first.startsAt, DateTime.utc(2026, 6, 12, 8, 45));
     expect(day.nextFreeAt, DateTime.utc(2026, 6, 12, 9));
-    expect((await visit(first.id)).allergies.status, AllergyStatus.notAsked);
+    expect((day.queue.last.phone, day.queue.last.age), ('+910000000046', 34));
+    final opened = await visit(first.id);
+    expect((opened.age, opened.sex, opened.allergies.status), (34, PatientSex.female, AllergyStatus.notAsked));
+    await expectLater(
+      clinic.addWalkIn(
+        const AddWalkInRequest(name: 'Meena', phone: '4417', age: 340),
+        key: 'k3',
+      ),
+      refused('invalid_fields', {'phone': 'invalid', 'age': 'invalid'}),
+    );
     await expectLater(
       clinic.addWalkIn(const AddWalkInRequest(name: ' '), key: 'k2'),
       refused('invalid_fields', {'name': 'required'}),

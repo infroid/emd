@@ -16,6 +16,9 @@ class NewPerson {
     _ => null,
   };
   String get digits => phone.replaceAll(RegExp(r'\D'), '');
+
+  /// As the server takes it: with the code of the country and no spaces.
+  String get fullPhone => digits.length == 10 ? '+91$digits' : '+$digits';
   bool get isChild => years != null && years! < 18;
 
   /// What is missing: `name`, `phone`, `age`, `sex` or `guardian`.

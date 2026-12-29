@@ -26,8 +26,9 @@ void main() {
       repo.signIn(way, proof: proof, deviceName: 'Test phone');
 
   Future<SignInResult> openMail() async {
-    await repo.sendEmailLink(_mail);
-    return signIn(repo.mailedToken!, SignInWay.emailLink);
+    final code = await repo.sendEmailCode(_mail);
+    await repo.verifyEmailCode(code.id, '123456');
+    return signIn(code.id, SignInWay.emailCode);
   }
 
   group('signing up', () {
@@ -37,14 +38,13 @@ void main() {
       id = (await signIn('proof')).signUp!.id;
     });
 
-    test('name, consents and the code open the account, and the next sign-in needs nothing more', () async {
+    test('name and consents open the account, and the next sign-in needs nothing more', () async {
       final saved = await repo.agreeToSignUp(
         id,
         _agreed(name: 'Asha Verma', consents: const [.adult, .healthData, .healthTips]),
       );
       expect(saved.phoneChecked, isFalse);
-      expect((await repo.sendPhoneCode(id)).triesLeft, 3);
-      await repo.finishSignUp(id, code: '123456');
+      await repo.finishSignUp(id);
 
       final person = await h.load(personProvider), settings = await h.load(settingsProvider);
       expect((person.name, person.birthDate), ('Asha Verma', null));
@@ -56,9 +56,8 @@ void main() {
       expect(h.read(sessionProvider), isNotNull);
     });
 
-    test('nothing is sent or opened before the person agreed', () async {
-      await expectLater(repo.sendPhoneCode(id), refused('consent_missing'));
-      await expectLater(repo.finishSignUp(id, code: '123456'), refused('consent_missing'));
+    test('nothing is opened before the person agreed', () async {
+      await expectLater(repo.finishSignUp(id), refused('consent_missing'));
       await expectLater(repo.agreeToSignUp(id, _agreed(consents: const [.adult])), refused('consent_missing'));
       await expectLater(
         repo.agreeToSignUp(id, _agreed(name: ' ', phone: '98 76')),
@@ -66,59 +65,50 @@ void main() {
       );
     });
 
-    test('a code has three tries and ten minutes, and a new one gives both back', () async {
+    test('a finished sign-up is over', () async {
       await repo.agreeToSignUp(id, _agreed());
-      await expectLater(repo.finishSignUp(id, code: '123456'), refused('code_missing'));
-      await repo.sendPhoneCode(id);
-      await expectLater(repo.sendPhoneCode(id), refused('resend_too_early'));
-      for (final code in ['code_wrong', 'code_wrong', 'code_locked']) {
-        await expectLater(repo.finishSignUp(id, code: '000000'), refused(code));
-      }
-      await expectLater(repo.finishSignUp(id, code: '123456'), refused('code_locked'));
-      h.clock.skip(const Duration(seconds: 30));
-      await repo.sendPhoneCode(id);
-      h.clock.skip(const Duration(minutes: 10));
-      await expectLater(repo.finishSignUp(id, code: '123456'), refused('code_expired'));
-      await repo.sendPhoneCode(id);
-      await repo.finishSignUp(id, code: '123456');
-      await expectLater(repo.finishSignUp(id, code: '123456'), refused('sign_up_ended'));
+      await repo.finishSignUp(id);
+      await expectLater(repo.finishSignUp(id), refused('sign_up_ended'));
     });
 
-    test('another number ends the code of the last one, and one number gets five codes a day', () async {
-      await repo.agreeToSignUp(id, _agreed());
-      await repo.sendPhoneCode(id);
-      await repo.agreeToSignUp(id, _agreed(phone: '+910000000099'));
-      await expectLater(repo.finishSignUp(id, code: '123456'), refused('code_missing'));
+    test('a code by email has three tries and ten minutes, and a new one ends the last one', () async {
+      await expectLater(repo.sendEmailCode('aarav@example'), refused('invalid_email'));
+      final first = await repo.sendEmailCode(_mail);
+      expect(first.triesLeft, 3);
+      await expectLater(repo.sendEmailCode(_mail), refused('resend_too_early'));
+      for (final code in ['code_wrong', 'code_wrong', 'code_locked']) {
+        await expectLater(repo.verifyEmailCode(first.id, '000000'), refused(code));
+      }
+      await expectLater(repo.verifyEmailCode(first.id, '123456'), refused('code_locked'));
+
+      h.clock.skip(const Duration(seconds: 30));
+      final second = await repo.sendEmailCode(_mail);
+      await expectLater(repo.verifyEmailCode(first.id, '123456'), refused('code_ended'));
+      h.clock.skip(const Duration(minutes: 10));
+      await expectLater(repo.verifyEmailCode(second.id, '123456'), refused('code_ended'));
+    });
+
+    test('a proof works once, and an email code only after it was right', () async {
+      await expectLater(signIn('proof'), refused('proof_refused'));
+      final code = await repo.sendEmailCode(_mail);
+      await expectLater(signIn(code.id, SignInWay.emailCode), refused('proof_refused'));
+      await repo.verifyEmailCode(code.id, '123456');
+      expect((await signIn(code.id, SignInWay.emailCode)).signUp!.email, _mail);
+      await expectLater(signIn(code.id, SignInWay.emailCode), refused('proof_refused'));
+    });
+
+    test('one address gets five codes a day', () async {
       for (var i = 0; i < 5; i++) {
-        await repo.sendPhoneCode(id);
+        await repo.sendEmailCode(_mail);
         h.clock.skip(const Duration(minutes: 1));
       }
-      await expectLater(repo.sendPhoneCode(id), refused('too_many_codes'));
+      await expectLater(repo.sendEmailCode(_mail), refused('too_many_codes'));
       h.clock.skip(const Duration(days: 1));
-      await repo.sendPhoneCode(id);
-    });
-
-    test('a proof and a link work once, and a newer link ends the last one', () async {
-      await expectLater(signIn('proof'), refused('proof_refused'));
-      await expectLater(signIn('made up', SignInWay.emailLink), refused('proof_refused'));
-      await expectLater(repo.sendEmailLink('aarav@example'), refused('invalid_email'));
-
-      expect((await openMail()).signUp!.email, _mail);
-      final used = repo.mailedToken!;
-      await expectLater(signIn(used, SignInWay.emailLink), refused('link_ended'));
-      await expectLater(repo.sendEmailLink(_mail), refused('resend_too_early'));
-      h.clock.skip(const Duration(seconds: 30));
-      await repo.sendEmailLink(_mail);
-      final old = repo.mailedToken!;
-      h.clock.skip(const Duration(seconds: 30));
-      await repo.sendEmailLink(_mail);
-      await expectLater(signIn(old, SignInWay.emailLink), refused('link_ended'));
-      h.clock.skip(const Duration(minutes: 10));
-      await expectLater(signIn(repo.mailedToken!, SignInWay.emailLink), refused('link_ended'));
+      await repo.sendEmailCode(_mail);
     });
   });
 
-  test('an ABHA that was checked fills in name and number, and needs no code', () async {
+  test('an ABHA that was checked fills in name and number', () async {
     open(signedIn: false);
     final abha = h.read(abhaRepository);
     final check = await abha.startCheck(.link, .abhaAddress, 'aarav.patel@abdm', consented: true);
@@ -152,7 +142,7 @@ void main() {
 
       h.clock.skip(const Duration(days: 13));
       final back = (await signIn('proof')).signUp!;
-      expect((back.name, back.phone, back.phoneChecked), ('Aarav Patel', _phone, true));
+      expect((back.name, back.phone, back.phoneChecked), ('Aarav Patel', _phone, false));
       await expectLater(repo.finishSignUp(back.id), refused('consent_missing'));
       await repo.agreeToSignUp(back.id, _agreed());
       await repo.finishSignUp(back.id);

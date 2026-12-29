@@ -8,7 +8,7 @@ List<EmdScreen> startScreens() => [
   EmdScreen(
     'confirm',
     '/welcome/confirm',
-    (p) => ConfirmScreen(via: p['via'] ?? '', email: p['email'] ?? '', proof: p['proof']),
+    (p) => ConfirmScreen(via: p['via'] ?? '', proof: p['proof']),
     open: true,
     sample: const {'via': 'google'},
   ),

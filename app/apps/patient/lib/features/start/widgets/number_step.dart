@@ -91,7 +91,8 @@ class _NumberStepState extends ConsumerState<NumberStep> {
           start: form.typed,
           focusNode: _phone,
           hint: form.country == DialCode.india ? '98765 43210' : null,
-          help: _form.checked ? w.startPhoneChecked : null,
+          // nothing checks the number, so a slip of the finger is only found here
+          help: _form.checked ? w.startPhoneChecked : w.startPhoneRead,
           error: _tried ? _phoneFault(w, form) : null,
           keyboard: TextInputType.phone,
           autofill: const [AutofillHints.telephoneNumberNational],

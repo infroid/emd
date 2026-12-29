@@ -27,75 +27,40 @@ void main() {
     return phone;
   }
 
-  Future<Phone> toCode(WidgetTester tester) async {
-    final phone = await toConsent(tester);
-    await phone.press(RegExp('I am 18 or older'));
-    await phone.press(RegExp('I agree to this use'));
-    await phone.press('Agree, send code');
-    return phone;
-  }
-
-  Future<void> typeCode(WidgetTester tester, Phone phone, String code) async {
-    await tester.enterText(find.byType(EditableText), code);
-    await phone.wait();
-    await phone.press('Check the code');
-  }
-
-  testWidgets('nothing is ticked beforehand, and no code goes out without both consents', (tester) async {
+  testWidgets('nothing is ticked beforehand, and no account opens without both consents', (tester) async {
     final phone = await toConsent(tester);
     expect(tester.widgetList<EmdCheck>(find.byType(EmdCheck)).map((c) => c.on), everyElement(isFalse));
-    await phone.press('Agree, send code');
+    await phone.press('Agree and finish');
     expect(find.text('Tick the first two boxes.'), findsOneWidget);
     await phone.press(RegExp('I agree to this use'));
-    await phone.press('Agree, send code');
+    await phone.press('Agree and finish');
     expect(find.text('Tick the first two boxes.'), findsOneWidget, reason: 'under 18 nobody goes on alone');
-    await phone.press(RegExp('I am 18 or older'));
-    await phone.press('Agree, send code');
-    expect(find.text('Enter the 6-digit code'), findsOneWidget);
     expect(phone.memory.read(sessionProvider), isNull);
   });
 
-  testWidgets('only the right code opens the account, and health tips stay off', (tester) async {
-    final phone = await toCode(tester);
-    await typeCode(tester, phone, '111111');
-    expect(find.textContaining('2 tries left'), findsOneWidget);
-    expect(phone.memory.read(sessionProvider), isNull);
-    await typeCode(tester, phone, '123456');
+  testWidgets('from Google to Home without any code, and health tips stay off', (tester) async {
+    final phone = await toConsent(tester);
+    expect(find.bySemanticsLabel('Step 2 of 2'), findsOneWidget);
+    await phone.press(RegExp('I am 18 or older'));
+    await phone.press(RegExp('I agree to this use'));
+    await phone.press('Agree and finish');
     expect(phone.page, 'home');
     expect(phone.memory.read(sessionProvider), isNotNull);
+    final person = await answerOf(phone, phone.memory.read(personProvider.future));
+    expect(person.phone, '+919876543210');
     final settings = await answerOf(phone, phone.memory.read(settingsProvider.future));
     expect(settings.notifications.healthTips, isFalse);
   });
 
-  testWidgets('three wrong codes lock it, and a new one can be asked for after 30 seconds', (tester) async {
-    final phone = await toCode(tester);
-    for (final wrong in ['111111', '222222', '333333']) {
-      await typeCode(tester, phone, wrong);
-    }
-    expect(find.text('Too many wrong codes. Ask for a new one.'), findsOneWidget);
-    await tester.enterText(find.byType(EditableText), '123456');
-    await phone.wait();
-    expect(tester.widget<EmdButton>(find.byType(EmdButton)).onPressed, isNull);
-    phone.clock.skip(const Duration(seconds: 31));
-    await phone.wait(const Duration(seconds: 1));
-    await phone.press('Send a new code');
-    await typeCode(tester, phone, '123456');
-    expect(phone.page, 'home');
-  });
-
-  testWidgets('another number needs its own code', (tester) async {
-    final phone = await toCode(tester);
-    await phone.press('Change');
+  testWidgets('a number with a digit missing is found before anything is sent', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/welcome/confirm?via=google'), signedIn: false);
+    expect(find.text('Read it once more. No code is sent to it.'), findsOneWidget);
     await tester.enterText(mobile, '9876');
     await phone.press('Use this number');
     expect(find.text('10 digits, like 98765 43210'), findsOneWidget);
-    await tester.enterText(mobile, '91234 56789');
-    await phone.press('Use this number');
-    await phone.press('Agree, send code');
-    expect(find.textContaining('+91 91234 56789'), findsOneWidget);
   });
 
-  testWidgets('a number that ABHA checked needs no code', (tester) async {
+  testWidgets('a number that ABHA checked says so', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/welcome'), signedIn: false);
     final abha = phone.memory.read(abhaRepository);
     final check = await answerOf(
@@ -105,6 +70,7 @@ void main() {
     await answerOf(phone, abha.verifyCode(check.id, '123456'));
     tester.element(find.byType(EmdPage)).open('confirm', {'via': 'abha', 'proof': check.id});
     await phone.wait();
+    expect(find.text('Checked by ABHA'), findsOneWidget);
     await phone.press('Use this number');
     await phone.press(RegExp('I am 18 or older'));
     await phone.press(RegExp('I agree to this use'));
@@ -112,26 +78,53 @@ void main() {
     expect(phone.page, 'home');
   });
 
-  testWidgets('an email link signs nobody in before it was opened, and works once', (tester) async {
+  /// From the first page to the six wells in the sheet.
+  Future<Phone> toEmailCode(WidgetTester tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/welcome'), signedIn: false);
     await phone.press('I already have an account');
     await phone.press('Continue with Email');
     await tester.enterText(find.byType(EditableText), 'nobody');
-    await phone.press('Send the link');
+    await phone.press('Send the code');
     expect(find.text('Enter a valid email address'), findsOneWidget);
     await tester.enterText(find.byType(EditableText), 'someone@example.com');
-    await phone.press('Send the link');
-    expect(find.text('Not signed in yet'), findsOneWidget);
+    await phone.press('Send the code');
+    expect(find.text('Enter the 6-digit code'), findsOneWidget);
+    return phone;
+  }
+
+  Future<void> typeCode(WidgetTester tester, Phone phone, String code) async {
+    await tester.enterText(find.byType(EditableText), code);
+    await phone.wait();
+    await phone.press('Check the code');
+  }
+
+  testWidgets('only the right code by email goes on, and a wrong one costs a try', (tester) async {
+    final phone = await toEmailCode(tester);
+    await typeCode(tester, phone, '111111');
+    expect(find.textContaining('2 tries left'), findsOneWidget);
+    await phone.press('Change');
+    await phone.press('Send the code');
+    expect(find.textContaining('2 tries left'), findsOneWidget, reason: 'the last code still works');
     expect(phone.memory.read(sessionProvider), isNull);
-    final token = phone.memory.read(personRepository).mailedToken!;
-    await phone.press('Preview');
-    await phone.press('Open the link');
+    await typeCode(tester, phone, '123456');
+    expect(phone.page, 'confirm');
     expect(find.text('Your name and number'), findsOneWidget);
-    tester.element(find.byType(EmdPage).last).start('splash');
+  });
+
+  testWidgets('three wrong codes lock it, and a new one can be asked for after 30 seconds', (tester) async {
+    final phone = await toEmailCode(tester);
+    for (final wrong in ['111111', '222222', '333333']) {
+      await typeCode(tester, phone, wrong);
+    }
+    expect(find.text('Too many wrong codes. Ask for a new one.'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText), '123456');
     await phone.wait();
-    tester.element(find.byType(EmdPage)).open('confirm', {'via': 'email_link', 'proof': token});
-    await phone.wait();
-    expect(find.text('You are not signed in'), findsOneWidget);
+    expect(tester.widget<EmdButton>(find.widgetWithText(EmdButton, 'Check the code')).onPressed, isNull);
+    phone.clock.skip(const Duration(seconds: 31));
+    await phone.wait(const Duration(seconds: 1));
+    await phone.press('Send a new code');
+    await typeCode(tester, phone, '123456');
+    expect(phone.page, 'confirm');
   });
 
   testWidgets('without a connection it says so, and goes on from there', (tester) async {

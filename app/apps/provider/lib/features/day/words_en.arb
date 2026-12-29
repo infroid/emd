@@ -43,8 +43,6 @@
   "dayNobody": "No one is waiting",
   "dayAddWalkIn": "Add a walk-in",
   "dayNextFree": "Next free time",
-  "dayName": "Name",
-  "dayNameNeeded": "Enter a name",
   "dayReason": "Reason, if they say",
   "dayReasonHint": "Such as cough",
   "dayAddToQueue": "Add to the queue",
@@ -371,5 +369,6 @@
   "dayTextDays": "{doctor} is away from {day} to {last}. Please pick another day.",
   "dayOpenAgain": "Open again",
   "dayLabCalled": "{name}, lab called {time}",
-  "dayOutpatients": "Outpatients"
+  "dayOutpatients": "Outpatients",
+  "dayWith": "With {name}"
 }

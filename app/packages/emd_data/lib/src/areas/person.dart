@@ -2,7 +2,6 @@ import 'package:emd_api/emd_api.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
-import '../mock/handlers/me/sign_in.dart' show lastMailedToken;
 import '../net/api.dart';
 import '../net/kept.dart';
 import 'consents.dart';
@@ -48,10 +47,16 @@ class PersonRepository {
 
   // ── Signing up and in ──
 
-  Future<EmailLink> sendEmailLink(String email) => ask(() => _api.sendEmailLink(body: EmailLinkRequest(email: email)));
+  /// A code of six digits by email, never by SMS. A new one ends the last one.
+  Future<EmailCode> sendEmailCode(String email) => ask(() => _api.sendEmailCode(body: EmailCodeRequest(email: email)));
 
-  /// The token in the last email link. Only the pretend server tells: a real one sends it by mail and nowhere else.
-  String? get mailedToken => usesMock ? lastMailedToken(_ref.read(mockServerProvider)) : null;
+  /// The id of the right one is the proof that [signIn] takes, once.
+  Future<EmailCode> verifyEmailCode(String id, String code) => ask(
+    () => _api.verifyEmailCode(
+      codeId: id,
+      body: VerifyEmailCodeRequest(code: code),
+    ),
+  );
 
   /// Opens the session of someone with an account. Anyone else gets a sign-up to finish.
   Future<SignInResult> signIn(SignInWay way, {required String proof, required String deviceName}) async {
@@ -64,20 +69,13 @@ class PersonRepository {
     return result;
   }
 
-  /// Comes before any code is sent. Also for another number, which ends the code of the last one.
+  /// Can be sent again until the sign-up is finished. The number is only a way to reach the person: nothing proves it.
   Future<SignUp> agreeToSignUp(String id, SignUpRequest agreed) =>
       ask(() => _api.agreeToSignUp(signUpId: id, body: agreed));
 
-  Future<PhoneCode> sendPhoneCode(String signUpId) => ask(() => _api.sendPhoneCode(signUpId: signUpId));
-
-  /// Opens the account and the session. No [code] when the number was checked before.
-  Future<void> finishSignUp(String id, {String? code}) async {
-    final session = await ask(
-      () => _api.finishSignUp(
-        signUpId: id,
-        body: FinishSignUpRequest(code: code),
-      ),
-    );
+  /// Opens the account and the session.
+  Future<void> finishSignUp(String id) async {
+    final session = await ask(() => _api.finishSignUp(signUpId: id));
     _begin(session.token);
   }
 
@@ -120,7 +118,7 @@ class PersonRepository {
   Future<MedicalId> setMedicalIdShown(MedicalIdShown shown) =>
       _change([medicalIdProvider], () => _api.setMedicalIdShown(body: shown));
 
-  /// Asks them by text message to confirm. Answers with all contacts, as the next two do.
+  /// Asks them with a link to confirm. Answers with all contacts, as the next two do.
   Future<List<Contact>> addContact(ContactRequest contact, {required String key}) =>
       _change([contactsProvider], () => _api.addContact(body: contact, idempotencyKey: key));
 

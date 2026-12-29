@@ -8876,7 +8876,7 @@ class AppWordsEn extends AppWords {
   String get startEmail => 'Email';
 
   @override
-  String get startEmailHow => 'We send a link, no password needed.';
+  String get startEmailHow => 'We send a code, no password needed.';
 
   @override
   String get startEmailWrong => 'Enter a valid email address';
@@ -8885,64 +8885,16 @@ class AppWordsEn extends AppWords {
   String get startEmailWait => 'Wait a little, then send it again';
 
   @override
-  String get startSendLink => 'Send the link';
-
-  @override
   String get startSending => 'Sending…';
 
   @override
   String get startOtherWays => 'Other ways to sign in';
 
   @override
-  String get startCheckEmail => 'Check your email';
-
-  @override
-  String get startLinkSent => 'A link is on its way';
-
-  @override
-  String get startNotYet => 'Not signed in yet';
-
-  @override
-  String startWorksUntil(String time) {
-    return 'Works until $time';
-  }
-
-  @override
-  String get startOnlyLast => 'Only the last link works';
-
-  @override
-  String get startSendAgain => 'Send again';
-
-  @override
-  String startSendAgainIn(String time) {
-    return 'Send again in $time';
-  }
-
-  @override
-  String get startLinkAgain => 'A new link is on its way';
-
-  @override
-  String get startChangeEmail => 'Change email';
-
-  @override
-  String get startPreviewLink => 'No email is sent. This stands in for the link.';
-
-  @override
-  String get startOpenLink => 'Open the link';
-
-  @override
   String get startSigningIn => 'Signing you in…';
 
   @override
   String get startNotIn => 'You are not signed in';
-
-  @override
-  String get startLinkEnded => 'The link ran out or was used before.';
-
-  @override
-  String startLinkEndedTo(String email) {
-    return 'The link to $email ran out or was used before.';
-  }
 
   @override
   String get startTryOther => 'Try again, or choose another way.';
@@ -8986,7 +8938,7 @@ class AppWordsEn extends AppWords {
   String get startPhoneWrong => 'Check the number, digits only';
 
   @override
-  String get startPhoneChecked => 'Already checked. A new number needs a code.';
+  String get startPhoneChecked => 'Checked by ABHA';
 
   @override
   String get startEmailFixed => 'Checked, cannot be changed here';
@@ -9089,9 +9041,6 @@ class AppWordsEn extends AppWords {
   String get startComplaint => 'Complaint';
 
   @override
-  String get startAgreeSend => 'Agree, send code';
-
-  @override
   String get startAgreeFinish => 'Agree and finish';
 
   @override
@@ -9125,6 +9074,12 @@ class AppWordsEn extends AppWords {
 
   @override
   String get startLanguage => 'Language';
+
+  @override
+  String get startSendCode => 'Send the code';
+
+  @override
+  String get startPhoneRead => 'Read it once more. No code is sent to it.';
 
   @override
   String get trackTitle => 'Your health';

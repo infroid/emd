@@ -1742,12 +1742,6 @@ class AppWordsHi extends AppWords {
   String get dayNextFree => 'अगला खाली समय';
 
   @override
-  String get dayName => 'नाम';
-
-  @override
-  String get dayNameNeeded => 'नाम लिखें';
-
-  @override
   String get dayReason => 'वजह, अगर बताएँ';
 
   @override
@@ -2134,6 +2128,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String get dayOutpatients => 'ओपीडी';
+
+  @override
+  String dayWith(Object name) {
+    return '$name के साथ';
+  }
 
   @override
   String get deskWaiting => 'इंतज़ार में';

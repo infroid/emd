@@ -1,38 +1,57 @@
 # The person: signing up and in, details, Medical ID, contacts, family, settings, notifications, activity, search.
 paths:
   # ── Signing up and in. These work without a session ──
-  /email-links:
+  /email-codes:
     post:
-      operationId: sendEmailLink
+      operationId: sendEmailCode
       tags: [me]
       security: []
-      summary: Send a link to sign in or sign up with
+      summary: Send a 6-digit code to sign in or sign up with
       description: >
-        Works without a session. Also sends the next link; a new one ends the last one. The answer is the same whether
-        there is an account or not, so nobody can find out who has one. The token in the link goes to `signIn`.
-        Codes: `invalid_email`, `resend_too_early` (before `resendAt`).
+        Works without a session. Also sends the next code; a new one ends the last one and gives all tries back. The answer is the
+        same whether there is an account or not, so nobody can find out who has one. No code ever goes out by SMS.
+        Codes: `invalid_email`, `resend_too_early` (before `resendAt`), `too_many_codes` (this address got too many today).
       requestBody:
         required: true
-        content: { application/json: { schema: { $ref: "#/components/schemas/EmailLinkRequest" } } }
+        content: { application/json: { schema: { $ref: "#/components/schemas/EmailCodeRequest" } } }
       responses:
         "200":
-          description: The link is on its way. Nobody is signed in yet
-          content: { application/json: { schema: { $ref: "#/components/schemas/EmailLink" } } }
+          description: The code is on its way. Nobody is signed in yet
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmailCode" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /email-codes/{codeId}/verify:
+    post:
+      operationId: verifyEmailCode
+      tags: [me]
+      security: []
+      summary: Check the code
+      description: >
+        Works without a session. The `id` of the right one then goes to `signIn` as the proof.
+        Codes: `code_wrong` (one try less: the app takes one off `triesLeft`), `code_locked` (no tries left), `code_ended` (it ran
+        out, was used, or a newer one was sent).
+      parameters:
+        - { name: codeId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/VerifyEmailCodeRequest" } } }
+      responses:
+        "200":
+          description: The code was right
+          content: { application/json: { schema: { $ref: "#/components/schemas/EmailCode" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
   /sign-ins:
     post:
       operationId: signIn
       tags: [me]
       security: []
-      summary: Show who you are, with ABHA, Google, Apple or an email link
+      summary: Show who you are, with ABHA, Google, Apple or a code by email
       description: >
         Works without a session. Someone with an account is signed in. Anyone else gets a sign-up to finish.
         With ABHA the check of the area `abha` comes first, also without a session: `startAbhaCheck` and `verifyAbhaCode`, and
         `createAbha` for a new one.
         In the 14 days after `deleteAccount` it answers with a sign-up too, name and number filled in: the consent was taken
         back, so the person agrees again, and finishing it brings the account back.
-        Codes: `proof_refused` (the proof is wrong, too old or was used already), `link_ended` (the email link ran out, was
-        used, or a newer one was sent).
+        Codes: `proof_refused` (the proof is wrong, too old or was used already).
       requestBody:
         required: true
         content: { application/json: { schema: { $ref: "#/components/schemas/SignInRequest" } } }
@@ -48,8 +67,8 @@ paths:
       security: []
       summary: Save the name, the number and the consents of a new person
       description: >
-        Works without a session. Comes before any code is sent, so the number is only used after the person agreed.
-        Another number is saved the same way, and ends the code sent to the last one.
+        Works without a session, and can be called again until the sign-up is finished. The number is only a way to reach the person.
+        Nothing proves it here, so it opens no record and joins no booking.
         Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone), `consent_missing` (adult or
         health_data is not ticked), `sign_up_ended` (sign in again to start over).
       parameters:
@@ -59,41 +78,20 @@ paths:
         content: { application/json: { schema: { $ref: "#/components/schemas/SignUpRequest" } } }
       responses:
         "200":
-          description: The sign-up. When `phoneChecked` is false, `sendPhoneCode` comes next, otherwise `finishSignUp`
+          description: The sign-up. `finishSignUp` comes next
           content: { application/json: { schema: { $ref: "#/components/schemas/SignUp" } } }
-        default: { $ref: "common.yaml#/components/responses/Problem" }
-  /sign-ups/{signUpId}/phone-codes:
-    post:
-      operationId: sendPhoneCode
-      tags: [me]
-      security: []
-      summary: Send a 6-digit code to the number of the sign-up
-      description: >
-        Works without a session. Also sends the next code; a new one ends the last one and gives all tries back.
-        Codes: `consent_missing` (`agreeToSignUp` has to come first), `resend_too_early` (before `resendAt`),
-        `too_many_codes` (this number got too many today), `sign_up_ended`.
-      parameters:
-        - { name: signUpId, in: path, required: true, schema: { type: string } }
-      responses:
-        "200":
-          description: The code is on its way
-          content: { application/json: { schema: { $ref: "#/components/schemas/PhoneCode" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
   /sign-ups/{signUpId}/finish:
     post:
       operationId: finishSignUp
       tags: [me]
       security: []
-      summary: Check the code, open the account and sign in
+      summary: Open the account and sign in
       description: >
-        Works without a session. Nothing is opened without the right code, or a number that was checked before.
-        Codes: `code_wrong` (one try less: the app takes one off `triesLeft`), `code_locked` (no tries left), `code_expired`,
-        `code_missing` (the number still needs one), `consent_missing`, `sign_up_ended`.
+        Works without a session.
+        Codes: `consent_missing` (`agreeToSignUp` has to come first), `sign_up_ended`.
       parameters:
         - { name: signUpId, in: path, required: true, schema: { type: string } }
-      requestBody:
-        required: true
-        content: { application/json: { schema: { $ref: "#/components/schemas/FinishSignUpRequest" } } }
       responses:
         "200":
           description: The account is open and this device is signed in
@@ -406,27 +404,34 @@ paths:
 components:
   schemas:
     # ── Signing up and in ──
-    EmailLinkRequest:
+    EmailCodeRequest:
       type: object
       required: [email]
       properties:
         email: { type: string }
-    EmailLink:
+    EmailCode:
       type: object
-      required: [email, expiresAt, resendAt]
+      required: [id, email, expiresAt, resendAt, triesLeft]
       properties:
+        id: { type: string }
         email: { type: string }
         expiresAt: { type: string, format: date-time, description: 10 minutes after it was sent }
         resendAt: { type: string, format: date-time, description: "From then on another one can be sent, 30 seconds later" }
+        triesLeft: { type: integer, description: 3 for a new code }
+    VerifyEmailCodeRequest:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, description: 6 digits }
     SignInWay:
       type: string
-      enum: [abha, google, apple, email_link]
+      enum: [abha, google, apple, email_code]
     SignInRequest:
       type: object
       required: [way, proof, deviceName]
       properties:
         way: { $ref: "#/components/schemas/SignInWay" }
-        proof: { type: string, description: "abha: the id of the verified AbhaCheck. google, apple: their ID token. email_link: the token in the link" }
+        proof: { type: string, description: "abha: the id of the verified AbhaCheck. google, apple: their ID token. email_code: the id of the verified EmailCode" }
         deviceName: { type: string, description: What the phone is called. Shown in the list of signed-in devices }
     SignInState:
       type: string
@@ -452,10 +457,10 @@ components:
       required: [id, phoneChecked]
       properties:
         id: { type: string }
-        name: { type: string, description: "As Google, Apple or ABHA gave it, until the person changes it. An email link gives none" }
+        name: { type: string, description: "As Google, Apple or ABHA gave it, until the person changes it. A code by email gives none" }
         email: { type: string, description: "Already checked, so it cannot be changed here. ABHA gives none" }
         phone: { type: string, description: "With country code and no spaces, for example +910000000010. ABHA fills it in" }
-        phoneChecked: { type: boolean, description: "This very number was checked before, by ABHA or for an account that is coming back. Any other one needs a code" }
+        phoneChecked: { type: boolean, description: "ABHA checked this very number. Any other one is only what the person typed" }
     SignUpConsent:
       type: string
       description: >
@@ -476,19 +481,6 @@ components:
           items: { $ref: "#/components/schemas/SignUpConsent" }
         noticeVersion: { type: string, description: "The privacy notice they had in front of them, for example 3.0. Kept with the consent" }
         noticeLanguage: { $ref: "#/components/schemas/AppLanguage" }
-    PhoneCode:
-      type: object
-      required: [phone, expiresAt, resendAt, triesLeft]
-      properties:
-        phone: { type: string, description: The number it was sent to }
-        expiresAt: { type: string, format: date-time, description: 10 minutes after it was sent }
-        resendAt: { type: string, format: date-time, description: "From then on another one can be sent, 30 seconds later" }
-        triesLeft: { type: integer, description: 3 for a new code }
-    FinishSignUpRequest:
-      type: object
-      properties:
-        code: { type: string, description: 6 digits. Left out when `phoneChecked` is true }
-
     # ── The person ──
     PersonSex:
       type: string

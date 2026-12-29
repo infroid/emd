@@ -86,7 +86,7 @@ class ClinicClient {
   /// Put somebody who walked in at the end of the queue
   ///
   /// The visit gets the time `nextFreeAt` of the day, or the next one if that has gone. The person is here and the fee is open.
-  /// Codes: `clinic_not_found`, `invalid_fields` with `fields` holding `required` (name).
+  /// Codes: `clinic_not_found`, `invalid_fields` with `fields` holding `required` (name) or `invalid` (phone, age).
   Future<models.QueuedVisit> addWalkIn({
     Map<String, Object?> extra = const {
       "openapi.servers": [

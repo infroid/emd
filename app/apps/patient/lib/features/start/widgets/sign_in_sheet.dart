@@ -9,7 +9,7 @@ import 'email_steps.dart';
 /// Where the way in goes on, once the sheet is closed.
 typedef NextPage = ({String name, Map<String, String> params});
 
-/// One sheet that changes what it holds: the ways to sign in, the email address, the link that was sent. Answers with a [NextPage].
+/// One sheet that changes what it holds: the ways to sign in, the email address, the code that was sent. Answers with a [NextPage].
 class SignInSheet extends StatefulWidget {
   const SignInSheet({super.key, required this.known});
 
@@ -21,41 +21,38 @@ class SignInSheet extends StatefulWidget {
 }
 
 class _SignInSheetState extends State<SignInSheet> {
-  var _withEmail = false;
-  var _email = '';
-  EmailLink? _sent;
+  var _step = _Step.ways;
+  EmailCode? _code;
 
   void _go(String name, Map<String, String> params) => context.closeSheet<NextPage>((name: name, params: params));
 
   @override
-  Widget build(BuildContext context) {
-    if (_sent case final sent?) {
-      return LinkSentStep(
-        sent,
-        onSent: (again) => setState(() => _sent = again),
-        onChange: () => setState(() => _sent = null),
-        onOpen: (token) => _go('confirm', {'via': SignInWay.emailLink.value, 'email': sent.email, 'proof': token}),
-      );
-    }
-    if (_withEmail) {
-      return EmailStep(
-        start: _email,
-        onSent: (link) => setState(() {
-          _email = link.email;
-          _sent = link;
-        }),
-        onOther: () => setState(() => _withEmail = false),
-      );
-    }
-    return _Ways(
+  Widget build(BuildContext context) => switch ((_step, _code)) {
+    (_Step.code, final code?) => EmailCodeStep(
+      code,
+      onChange: () => setState(() => _step = _Step.email),
+      onNew: (next) => setState(() => _code = next),
+      onRight: (right) => _go('confirm', {'via': SignInWay.emailCode.value, 'proof': right.id}),
+    ),
+    (_Step.email, _) => EmailStep(
+      last: _code,
+      onSent: (code) => setState(() {
+        _code = code;
+        _step = _Step.code;
+      }),
+      onOther: () => setState(() => _step = _Step.ways),
+    ),
+    _ => _Ways(
       known: widget.known,
       // ABHA always checks who somebody is: a new person picks a way there, others link the ABHA they have
       onAbha: () => _go('abhaCreate', {'auth': 'true', if (widget.known) 'start': 'existing'}),
       onWay: (way) => _go('confirm', {'via': way.value}),
-      onEmail: () => setState(() => _withEmail = true),
-    );
-  }
+      onEmail: () => setState(() => _step = _Step.email),
+    ),
+  };
 }
+
+enum _Step { ways, email, code }
 
 class _Ways extends StatelessWidget {
   const _Ways({required this.known, required this.onAbha, required this.onWay, required this.onEmail});

@@ -13376,7 +13376,7 @@ abstract class AppWords {
   /// No description provided for @startEmailHow.
   ///
   /// In en, this message translates to:
-  /// **'We send a link, no password needed.'**
+  /// **'We send a code, no password needed.'**
   String get startEmailHow;
 
   /// No description provided for @startEmailWrong.
@@ -13391,12 +13391,6 @@ abstract class AppWords {
   /// **'Wait a little, then send it again'**
   String get startEmailWait;
 
-  /// No description provided for @startSendLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Send the link'**
-  String get startSendLink;
-
   /// No description provided for @startSending.
   ///
   /// In en, this message translates to:
@@ -13409,72 +13403,6 @@ abstract class AppWords {
   /// **'Other ways to sign in'**
   String get startOtherWays;
 
-  /// No description provided for @startCheckEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Check your email'**
-  String get startCheckEmail;
-
-  /// No description provided for @startLinkSent.
-  ///
-  /// In en, this message translates to:
-  /// **'A link is on its way'**
-  String get startLinkSent;
-
-  /// No description provided for @startNotYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Not signed in yet'**
-  String get startNotYet;
-
-  /// No description provided for @startWorksUntil.
-  ///
-  /// In en, this message translates to:
-  /// **'Works until {time}'**
-  String startWorksUntil(String time);
-
-  /// No description provided for @startOnlyLast.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the last link works'**
-  String get startOnlyLast;
-
-  /// No description provided for @startSendAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Send again'**
-  String get startSendAgain;
-
-  /// No description provided for @startSendAgainIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Send again in {time}'**
-  String startSendAgainIn(String time);
-
-  /// No description provided for @startLinkAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'A new link is on its way'**
-  String get startLinkAgain;
-
-  /// No description provided for @startChangeEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Change email'**
-  String get startChangeEmail;
-
-  /// No description provided for @startPreviewLink.
-  ///
-  /// In en, this message translates to:
-  /// **'No email is sent. This stands in for the link.'**
-  String get startPreviewLink;
-
-  /// No description provided for @startOpenLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the link'**
-  String get startOpenLink;
-
   /// No description provided for @startSigningIn.
   ///
   /// In en, this message translates to:
@@ -13486,18 +13414,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You are not signed in'**
   String get startNotIn;
-
-  /// No description provided for @startLinkEnded.
-  ///
-  /// In en, this message translates to:
-  /// **'The link ran out or was used before.'**
-  String get startLinkEnded;
-
-  /// No description provided for @startLinkEndedTo.
-  ///
-  /// In en, this message translates to:
-  /// **'The link to {email} ran out or was used before.'**
-  String startLinkEndedTo(String email);
 
   /// No description provided for @startTryOther.
   ///
@@ -13580,7 +13496,7 @@ abstract class AppWords {
   /// No description provided for @startPhoneChecked.
   ///
   /// In en, this message translates to:
-  /// **'Already checked. A new number needs a code.'**
+  /// **'Checked by ABHA'**
   String get startPhoneChecked;
 
   /// No description provided for @startEmailFixed.
@@ -13703,12 +13619,6 @@ abstract class AppWords {
   /// **'Complaint'**
   String get startComplaint;
 
-  /// No description provided for @startAgreeSend.
-  ///
-  /// In en, this message translates to:
-  /// **'Agree, send code'**
-  String get startAgreeSend;
-
   /// No description provided for @startAgreeFinish.
   ///
   /// In en, this message translates to:
@@ -13774,6 +13684,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Language'**
   String get startLanguage;
+
+  /// No description provided for @startSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code'**
+  String get startSendCode;
+
+  /// No description provided for @startPhoneRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it once more. No code is sent to it.'**
+  String get startPhoneRead;
 
   /// No description provided for @trackTitle.
   ///

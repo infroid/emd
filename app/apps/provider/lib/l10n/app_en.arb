@@ -819,8 +819,6 @@
   "dayNobody": "No one is waiting",
   "dayAddWalkIn": "Add a walk-in",
   "dayNextFree": "Next free time",
-  "dayName": "Name",
-  "dayNameNeeded": "Enter a name",
   "dayReason": "Reason, if they say",
   "dayReasonHint": "Such as cough",
   "dayAddToQueue": "Add to the queue",
@@ -1187,6 +1185,7 @@
     }
   },
   "dayOutpatients": "Outpatients",
+  "dayWith": "With {name}",
   "deskWaiting": "waiting",
   "deskSeen": "seen",
   "deskDue": "due",
