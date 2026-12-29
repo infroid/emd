@@ -16,7 +16,7 @@ _Draft, 26 December 2026. No doctor has checked anything here yet. All numbers a
 flowchart TB
   subgraph V["Visit day"]
     direction LR
-    A["Patient books<br/>on WhatsApp"] --> C["Doctor dictates,<br/>AI fills the draft<br/><b>Q2</b>"] --> D["Rules flag problems,<br/>doctor signs<br/><b>Q1</b>"] --> E["Patient gets<br/>a secure link<br/><b>Q3</b>"]
+    A["Patient books in the app<br/>or on the web page"] --> C["Doctor dictates,<br/>AI fills the draft<br/><b>Q2</b>"] --> D["Rules flag problems,<br/>doctor signs<br/><b>Q1</b>"] --> E["Patient opens the app<br/>or scans a QR code<br/><b>Q3</b>"]
   end
   subgraph F["After the visit"]
     direction LR
@@ -110,7 +110,7 @@ flowchart TB
 
 ### 6. What happens after a worrying reply?
 
-**Plan today:** alert on the doctor's phone within 1 minute, SMS at 2 minutes if not opened, the clinic's second contact at 5 minutes. The patient sees only "sent to your doctor" and "for an emergency, call 112".
+**Plan today:** alert on the doctor's phone within 1 minute, it rings again at 2 minutes if not opened, the clinic's second contact at 5 minutes. There is no SMS behind it. Is that acceptable? The patient sees only "sent to your doctor" and "for an emergency, call 112".
 
 - Are these times right?
 - Who answers at night, on Sundays, or when the doctor is busy? Our plan does not say. Should messages go out only when the doctor can read the replies? **(new)**
