@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 import '../net/again.dart';
 import '../net/api.dart';
 
-/// Who looks after this person, and who was asked to. While somebody was asked it looks again: from the moment they accept, this phone has
-/// to send what they may see.
+/// Who looks after this person, and who was asked to. While somebody was asked it looks again: once they accept, this person has to say that
+/// it is them.
 final carersProvider = FutureProvider.autoDispose<List<Carer>>((ref) async {
   final all = await ask(() => ref.watch(apiProvider).family.listCarers());
   if (all.any((c) => c.state == CarerState.invited)) ref.again(const Duration(minutes: 1));
@@ -52,7 +52,7 @@ class FamilyRepository {
   final Ref _ref;
   FamilyClient get _api => _ref.read(apiProvider).family;
 
-  /// This is the consent. Nothing is shown before the other one has accepted.
+  /// This is the consent. Nothing is shown before the other one has accepted and this person has confirmed them.
   Future<Carer> invite(InviteCarerRequest who, {required String key}) =>
       _change([carersProvider], () => _api.inviteCarer(idempotencyKey: key, body: who));
 
@@ -64,6 +64,9 @@ class FamilyRepository {
     ),
   );
 
+  /// Yes, whoever accepted is the one who was asked. From now on this phone sends what they may see. A no is [stop].
+  Future<Carer> confirm(String carerId) => _change([carersProvider], () => _api.confirmCarer(carerId: carerId));
+
   Future<List<Carer>> stop(String carerId) => _change([carersProvider], () => _api.stopCarer(carerId: carerId));
 
   Future<CaredPerson> accept(String code) =>
@@ -73,7 +76,7 @@ class FamilyRepository {
       _change([careInviteProvider(code)], () => _api.declineCareInvite(code: code));
 
   Future<List<CaredPerson>> leave(String personId) =>
-      _change([caredPeopleProvider], () => _api.leaveCaredPerson(personId: personId));
+      _change([caredPeopleProvider, caredDayProvider(personId)], () => _api.leaveCaredPerson(personId: personId));
 
   Future<T> _change<T>(List<ProviderOrFamily> stale, Future<T> Function() call) async {
     final done = await ask(call);

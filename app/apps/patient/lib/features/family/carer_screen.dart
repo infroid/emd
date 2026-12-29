@@ -11,9 +11,10 @@ import 'family_words.dart';
 import 'widgets/item_keys.dart';
 import 'widgets/length_sheet.dart';
 import 'widgets/their_view_sheet.dart';
+import 'widgets/who_accepted.dart';
 
 /// One person who looks after this one: what they see, until when, and one button that ends it. While they have not accepted, it is
-/// the link to send.
+/// the link to send. Once somebody has accepted, it asks if that is them, and until the yes they see nothing.
 class CarerScreen extends ConsumerStatefulWidget {
   const CarerScreen({super.key, required this.id});
   final String id;
@@ -48,6 +49,11 @@ class _CarerScreenState extends ConsumerState<CarerScreen> {
       ..back<void>();
   }
 
+  Future<void> _confirm(Carer carer) async {
+    if (!await _run((r) => r.confirm(carer.id)) || !mounted) return;
+    context.toast(context.words.familyLooksAfterYou(callName(carer.name)));
+  }
+
   Future<void> _longer(Carer carer) async {
     final length = await context.sheet<CareLength>((_) => LengthSheet(carer));
     if (length != null) await _run((r) => r.change(carer.id, length: length));
@@ -63,6 +69,8 @@ class _CarerScreenState extends ConsumerState<CarerScreen> {
           ? null
           : EmdFoot(
               children: [
+                if (carer.state == CarerState.accepted)
+                  EmdButton(w.familyIsThem(callName(carer.name)), onPressed: _busy ? null : () => _confirm(carer)),
                 if (carer.link case final link?)
                   EmdButton(
                     w.familySend,
@@ -70,7 +78,11 @@ class _CarerScreenState extends ConsumerState<CarerScreen> {
                     onPressed: () => ref.read(phoneToolsProvider).handOver(w.familyLinkText(link)),
                   ),
                 EmdButton.quiet(
-                  carer.state == CarerState.active ? w.familyStop : w.familyTakeBack,
+                  switch (carer.state) {
+                    CarerState.invited => w.familyTakeBack,
+                    CarerState.accepted => w.familyNotThem,
+                    CarerState.active => w.familyStop,
+                  },
                   red: true,
                   onPressed: _busy ? null : () => _stop(carer),
                 ),
@@ -82,6 +94,8 @@ class _CarerScreenState extends ConsumerState<CarerScreen> {
           onRetry: () => ref.invalidate(carersProvider),
           builder: (_, _) => carer == null
               ? EmdEmpty(w.familyCareEnded, obj: Obj.people, action: w.familyAskSomeone, onAction: _askAgain)
+              : carer.state == CarerState.accepted
+              ? WhoAccepted(carer)
               : _parts(context, carer),
         ),
       ],
@@ -106,16 +120,14 @@ class _CarerScreenState extends ConsumerState<CarerScreen> {
         const Gap(),
         Words.title(waits ? w.familySendLink(name) : w.familyLooksAfterYou(name), center: true),
         Words(
-          waits
-              ? w.familyOnlyTheirs
+          carer.linkUntil != null
+              ? w.familyLinkUntil(context.untilDay(carer.linkUntil!))
               : seen == null
               ? w.familyNeverLooked
               : w.familyLastLooked(context.inSentence(seen)),
           tone: Tone.muted,
           center: true,
         ),
-        if (carer.linkUntil case final until?)
-          Words(w.familyLinkUntil(context.untilDay(until)), tone: Tone.muted, center: true),
         EmdSection(w.familySeesNow(name)),
         ItemKeys(carer.items.toSet(), onChanged: _busy ? null : (items) => _show(carer, items)),
         const Gap.slab(),
@@ -124,7 +136,6 @@ class _CarerScreenState extends ConsumerState<CarerScreen> {
             EmdRow(
               w.familyUntil(context.say.date(carer.endsAt.indiaDay, year: true)),
               obj: Obj.clock,
-              sub: w.familyLonger,
               onPressed: _busy ? null : () => _longer(carer),
             ),
             EmdRow(

@@ -9,7 +9,7 @@ import '../../app/words.dart';
 import '../../shared/visit_words.dart';
 import 'widgets/item_keys.dart';
 
-/// Somebody asks to be looked after: what one would see, until when, and what one can not do. Then yes or no.
+/// Somebody asks to be looked after: what one would see, until when, and what they see of oneself. Then yes or no.
 class CareInviteScreen extends ConsumerStatefulWidget {
   const CareInviteScreen({super.key, required this.code});
   final String code;
@@ -32,7 +32,7 @@ class _CareInviteScreenState extends ConsumerState<CareInviteScreen> {
         if (!mounted) return;
         // where they find this person from now on
         context
-          ..toast(w.familyNowYours(callName(offer.name)))
+          ..toast(w.familyConfirmsYou(callName(offer.name)))
           ..swap('family');
         return;
       }
@@ -107,7 +107,7 @@ class _Offer extends ConsumerWidget {
         ItemSigns(offer.items),
         const Gap.slab(),
         // for a lawyer to confirm
-        Words.small('${w.familyNotInName} ${w.familyTheySeeYou}', center: true),
+        Words.small(w.familyTheySeeYou, center: true),
       ],
     );
   }

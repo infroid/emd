@@ -27,7 +27,8 @@ class HelpedRings extends StatelessWidget {
 
   /// The ring is the doses of today.
   RingItem _day(BuildContext context, CaredPerson p) {
-    final state = context.stateOf(p);
+    final waits = p.state == CaredPersonState.waiting;
+    final state = waits ? (text: context.words.familyWaits, tone: Tone.warn) : context.stateOf(p);
     return personRing(
       p.name,
       sub: state.text,
@@ -71,11 +72,16 @@ class CarerRings extends StatelessWidget {
     final w = context.words;
     return _Group(w.familyLookAfterYou, [
       for (final c in carers)
-        if (c.state == CarerState.invited ? w.familyInvited : w.familyUntil(context.untilDay(c.endsAt)) case final sub)
+        if (switch (c.state) {
+              CarerState.invited => w.familyInvited,
+              CarerState.accepted => w.familyConfirm,
+              CarerState.active => w.familyUntil(context.untilDay(c.endsAt)),
+            }
+            case final sub)
           personRing(
             c.name,
             sub: sub,
-            subTone: c.state == CarerState.invited ? Tone.warn : Tone.muted,
+            subTone: c.state == CarerState.active ? Tone.muted : Tone.warn,
             say: '${c.name}, $sub',
             onPressed: () => context.open('carer', {'id': c.id}),
           ),

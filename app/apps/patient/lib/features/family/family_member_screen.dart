@@ -62,7 +62,6 @@ class _Share extends ConsumerWidget {
         ),
         const Gap(),
         Words.title(w.familyLookOnly, center: true),
-        Words(w.familyCanEnd(firstName(name)), tone: Tone.muted, center: true),
         const Gap.group(),
         EmdRings([
           RingItem(
@@ -75,17 +74,11 @@ class _Share extends ConsumerWidget {
           if (s.recordKinds.contains(RecordKind.prescription)) RingItem(w.familyMedicineList, obj: Obj.pillbottle),
         ]),
         const Gap.group(),
-        EmdMore(
-          w.familyDetails,
-          children: [
-            EmdFactLines([
-              FactLine(w.familySharedBy, name),
-              FactLine(w.familyIncludes, context.kindsOf(s)),
-              FactLine(w.familyStarted, context.say.date(s.startedOn, year: true)),
-              FactLine(w.familyEnds, context.say.dayTime(s.endsAt)),
-            ]),
-          ],
-        ),
+        EmdFactLines([
+          FactLine(w.familyIncludes, context.kindsOf(s)),
+          FactLine(w.familyStarted, context.say.date(s.startedOn, year: true)),
+          FactLine(w.familyEnds, context.say.dayTime(s.endsAt)),
+        ]),
       ],
     );
   }

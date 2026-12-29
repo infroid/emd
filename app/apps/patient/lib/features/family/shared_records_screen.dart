@@ -49,7 +49,7 @@ class _Shared extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, share = shared.share, records = shared.records, medicines = shared.medicines;
+    final w = context.words, records = shared.records, medicines = shared.medicines;
     if (records.isEmpty && medicines.isEmpty) return EmdEmpty(w.familyNothingYet, obj: Obj.records);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -58,7 +58,8 @@ class _Shared extends StatelessWidget {
           EmdSlab(
             label: w.familyRecords,
             children: [
-              for (final r in records) EmdRow(r.title, obj: recordKindObj(r.kind), end: context.leafOfDay(r.date)),
+              for (final r in records)
+                EmdRow(r.title, obj: recordKindObj(r.kind), sub: r.source, end: context.leafOfDay(r.date)),
             ],
           ),
         if (medicines.isNotEmpty) ...[
@@ -70,18 +71,6 @@ class _Shared extends StatelessWidget {
             ],
           ),
         ],
-        const Gap(),
-        EmdMore(
-          w.familyDetails,
-          children: [
-            EmdFactLines([
-              FactLine(w.familySharedBy, share.ownerName),
-              FactLine(w.familyIncludes, context.kindsOf(share)),
-              FactLine(w.familyEnds, context.say.dayTime(share.endsAt)),
-              for (final r in records) FactLine(r.title, '${r.source}\n${context.say.date(r.date, year: true)}'),
-            ]),
-          ],
-        ),
       ],
     );
   }
