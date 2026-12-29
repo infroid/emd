@@ -60,7 +60,7 @@ export const screens = [
   { key: 'addPerson', title: 'Someone I look after', tree: (link) => [
     head('Add someone', link('who')),
     Page(
-      Keys({ columns: 3 }, keyItem('My child', { obj: 'teddy', big: true, on: true, press: true }), keyItem('My parent', { obj: 'people', big: true, press: true }), keyItem('Other', { obj: 'user', big: true, press: true })), gapSlab,
+      Keys({ columns: 3 }, keyItem('My child', { obj: 'child', big: true, on: true, press: true }), keyItem('My parent', { obj: 'people', big: true, press: true }), keyItem('Other', { obj: 'user', big: true, press: true })), gapSlab,
       field('Name', { value: 'Ira Patel' }), gap,
       beside(field('Born', { value: '4 Mar 2020' }), ['div', {}, ['p', { className: 'small' }, 'Sex'], gapS, seg('Sex', ['Girl', 'Boy'], 'Girl')]), gapSlab,
       ['Check', { words: 'I am a parent or guardian of Ira', note: 'You decide about the records until Ira is 18' }],

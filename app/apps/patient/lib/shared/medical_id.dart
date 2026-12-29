@@ -56,6 +56,7 @@ final _conditions = {
   RegExp('kidney|renal|गुर्द|किडनी', caseSensitive: false): Obj.kidney,
   RegExp('liver|hepat|लिवर|यकृत', caseSensitive: false): Obj.liver,
   RegExp('epilep|stroke|migraine|मिर्गी|लकवा|माइग्रेन', caseSensitive: false): Obj.brain,
+  RegExp('thyroid|थायर', caseSensitive: false): Obj.thyroid,
   RegExp('arthrit|joint|गठिया|जोड़', caseSensitive: false): Obj.joint,
 };
 
