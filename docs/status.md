@@ -1,12 +1,12 @@
 # Status
 
-_Updated 28 Dec 2026_
+_Updated 29 Dec 2026_
 
 - **Now:** one final [PRD](PRD.md), one [tech page](architecture.md), and one detail page per module in [plan/index.html](plan/index.html) (open in a browser). Waiting for approval.
 - **Being built:** the full app UI in Flutter with made-up answers, no backend.
-- **Decisions:** 22 (one PRD), 23 (the look) and 26 (no WhatsApp) are decided. The rest wait for a yes: [decisions.md](decisions.md).
+- **Decisions:** 11 and 17 (Supabase in Mumbai stores, Cloudflare runs), 22 (one PRD), 23 (the look) and 26 (no WhatsApp) are decided. The rest wait for a yes: [decisions.md](decisions.md).
 - **Design:** soft neumorphic, 106 screens in `mockup/neu` (pull requests 9 and 10). Pull request 11 deletes the older looks. After a design change, retake the plan's pictures with `docs/plan/img/app-shots.mjs` and read the captions again.
 - **Unconfirmed:** solo clinic as the first customer, Hindi and English first, every price and target.
 - **Not started:** doctor interviews ([kit](interviews/guide.md)), [lawyer](reviews/lawyer-brief.md) and [clinician](reviews/clinician-brief.md) reviews. Hospital running cost is not modelled.
 - **Facts:** checked on 25 and 28 Dec 2026, each with its source, in [plan/sources.html](plan/sources.html).
-- **Next:** approve or change decisions 16 and 17, then 5 doctor interviews, then the tracker on real phones.
+- **Next:** approve or change decision 16 (Flutter), then 5 doctor interviews, then the tracker on real phones.

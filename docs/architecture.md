@@ -1,6 +1,6 @@
 # How EMD is built
 
-_28 Dec 2026. Proposed, waiting for approval. The product itself is in [PRD.md](PRD.md). Facts with links and check dates are in [plan/sources.html](plan/sources.html#app-tech)._
+_28 Dec 2026. The backend (section 2) was decided on 29 Dec, the rest waits for approval. The product itself is in [PRD.md](PRD.md). Facts with links and check dates are in [plan/sources.html](plan/sources.html#app-tech)._
 
 **The answer in one line:** one Flutter codebase for the apps, Supabase in Mumbai for everything about a patient, Cloudflare for the code and the public pages, and as much work as possible on the phone.
 
@@ -63,7 +63,7 @@ Three rules hold it together:
 
 ## 2. Backend: Cloudflare or Supabase
 
-**Recommendation: both, split by one rule. Supabase in Mumbai stores, Cloudflare runs.**
+**Decided on 29 Dec 2026: both, split by one rule. Supabase in Mumbai stores, Cloudflare runs.**
 
 | | A. Cloudflare only | B. Supabase only | **C. Supabase stores, Cloudflare runs** | D. Python server in AWS Mumbai (earlier plan) |
 |---|---|---|---|---|

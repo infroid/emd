@@ -537,7 +537,7 @@ All targets 🟡, never on a child's profile. **How we count the tracker:** afte
 ## 16. Open questions
 
 **For the founder**
-1. Yes or no to the two big choices: Flutter for the apps, and Supabase Mumbai with Cloudflare in front ([decisions 16 and 17](decisions.md)).
+1. Yes or no to Flutter for the apps ([decision 16](decisions.md)).
 2. Can you introduce 5 to 10 doctors? Everything about "doctors want" is a guess until then.
 3. Is a solo clinic the right first customer, or is a hospital already waiting?
 4. Yes or no to sign-in without SMS codes ([decision 27](decisions.md))?
