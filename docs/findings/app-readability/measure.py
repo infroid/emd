@@ -34,7 +34,7 @@ def contrast_in(lux: float, a: float, b: float) -> float:
 
 
 def edge(light: np.ndarray, box: list[float]) -> tuple[float, float] | None:
-    """The brightness of the part, and the brightness next to it that differs most: up to 9 dp outside, in the middle of each side."""
+    """The brightness of the part, and the brightness that differs most from it on its edge or up to 9 dp outside, in the middle of each side."""
     x, y, w, h = (v * PIXELS for v in box)
     rows, cols = light.shape
     best: tuple[float, float] | None = None
@@ -42,18 +42,18 @@ def edge(light: np.ndarray, box: list[float]) -> tuple[float, float] | None:
         lines = []
         for t in (0.42, 0.46, 0.5, 0.54, 0.58):
             line = []
-            for d in range(-5, 19):
+            for d in range(-10, 19):
                 px, py = {"l": (x - d, y + h * t), "r": (x + w - 1 + d, y + h * t), "t": (x + w * t, y - d), "b": (x + w * t, y + h - 1 + d)}[side]
                 px, py = round(px), round(py)
                 line.append(light[py, px] if 0 <= px < cols and 0 <= py < rows else math.nan)
             lines.append(line)
         p = np.array(lines)
         p = p[:, ~np.isnan(p).any(axis=0)]
-        if p.shape[1] < 12:
+        if p.shape[1] < 17:
             continue
         p = np.median(p, axis=0)
-        face = float(np.median(p[1:4]))
-        for out in (float(p[6:].min()), float(p[6:].max())):
+        face = float(np.median(p[:4]))
+        for out in (float(p[7:].min()), float(p[7:].max())):
             if best is None or contrast(face, out) > contrast(*best):
                 best = face, out
     return best

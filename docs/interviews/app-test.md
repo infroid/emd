@@ -50,7 +50,7 @@ One phone for all eight, else you compare phones and not people. Borrow one befo
 Steps for the app file:
 
 1. Remove an older build of the app first, else the phone may refuse the new one.
-2. Send the two files, patient (44 MB) and clinic (37 MB), to the phone by cable or your own Drive. Do not post them anywhere, and do not put them in this public repo.
+2. Send the two files, *EaseMyDisease-build-2* (patient, 44 MB) and *EMD-Clinic-build-2* (40 MB), to the phone by cable or your own Drive. Do not post them anywhere, and do not put them in this public repo.
 3. Tap a file, allow "install unknown apps" for the app you opened it from, and install.
 4. Switch that permission off again.
 
@@ -58,7 +58,15 @@ The files have no permission to use the internet, so nothing that people type ca
 
 Google already blocks unknown apps in four countries, not in India. The rest of the world follows in 2027 ([Google's questions page](https://developer.android.com/developer-verification/guides/faq), checked 28 Dec 2026). If the phone refuses, installing by cable with Google's `adb` tool stays allowed.
 
-**Hold the word SAMPLE in the top corner** to open the test panel: screens, offline, new account, and from build 2 clear edges. **Between two people**, swipe the app away and open it again. Everything they typed is gone.
+Build 2 is made from pull requests 16 and 17 (`b26b190`). The files are in the project files, folder `app-test`, never in this repo. Note the build number on each sheet.
+
+**Hold the word SAMPLE in the top corner** to open the test panel. It switches Hindi, clear edges, offline and more, and opens any screen.
+
+- **Before each patient:** in the clinic app hold SAMPLE and choose *Patient pages*. Hold it again and choose *pxCheckin* at the bottom of the list. Now task 5 is ready, and Hindi has to be on here too.
+- **For the helper in task 2:** in the clinic app hold SAMPLE and choose *Front desk*.
+- **For a doctor:** just open the clinic app. It starts at the first page.
+
+**Between two people**, swipe the app away and open it again. Everything they typed is gone.
 
 ### Check the phone first (10 minutes, alone)
 
@@ -66,7 +74,7 @@ The [tech page](../architecture.md) names this as its open risk: nobody has time
 
 - [ ] The app opens in under 3 seconds (goal in the PRD)
 - [ ] Home, Medicines and Records scroll without jerks
-- [ ] Every task below can be done
+- [ ] Every task below can be done. On 29 Dec 2026 all 13 worked in automated taps on the finished screens, not on a phone
 - [ ] Next to a window you can still read the small grey words
 - [ ] In flight mode nothing breaks
 - [ ] Call 112 in the app opens nothing on the phone. If the phone's own dialler opens, do not use this build: a phone without a SIM card can still reach 112
@@ -112,15 +120,15 @@ The exact words are in the [session sheets](app-test-sheets.pdf). 🔴 marks a t
 
 ### What can you press? (all eight, 5 minutes, next to a window or in shade outside)
 
-Show 3 pictures of screens on the phone. *"Do not press. Point at everything you think can be pressed."* Tick each hit, each miss, and each thing they point at that does nothing. Then show the same 3 with clear edges.
+Copy the folder *hindi* or *english* with the pictures to the phone. Show the 3 pictures A, B and C full screen. *"Do not press. Point at everything you think can be pressed."* Tick each hit, each miss, and each thing they point at that does nothing. Then show the same 3 with clear edges.
 
 - P1, P3, P5, D1 and D3 see the soft pictures first. P2, P4 and D2 see the clear ones first.
-- The 3 pictures and the answer key come with the app files, made from the same screens.
+- The answer key is on the last page of the session sheets: 21 parts in all. The pictures come with the app files.
 
 ### Two questions after the tasks
 
 - Open Home. *"What does this ring tell you?"* Right: how many of today's medicines are taken.
-- Open the sugar page. *"What does this dot tell you?"* Right: the reading, against the doctor's target.
+- Open the sugar page. *"What does this dot on the ring tell you?"* Right: the reading, against the doctor's target.
 
 ## How to tick
 

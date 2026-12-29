@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:APP/app/app.dart';
 import 'package:APP/app/screens.dart';
+import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -17,7 +18,10 @@ const shard = int.fromEnvironment('SHARD'), shards = int.fromEnvironment('SHARDS
 
 /// As long as the longest page, so that nothing is below the fold.
 const height = int.fromEnvironment('HEIGHT', defaultValue: 2600);
-const hindi = bool.fromEnvironment('HI'), dark = bool.fromEnvironment('DARK');
+const hindi = bool.fromEnvironment('HI'), dark = bool.fromEnvironment('DARK'), clear = bool.fromEnvironment('CLEAR');
+
+/// Some screens only: `ONLY=home,profile`.
+const only = String.fromEnvironment('ONLY');
 
 List<double> boxOf(RenderBox r) {
   final at = MatrixUtils.transformRect(r.getTransformTo(null), Offset.zero & r.size);
@@ -25,19 +29,22 @@ List<double> boxOf(RenderBox r) {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized(); // also where ONLY leaves a part without screens
   setUpAll(loadLetters);
   for (final (i, screen) in allScreens.indexed) {
-    if (i % shards != shard) continue;
+    if (i % shards != shard || (only.isNotEmpty && !only.split(',').contains(screen.name))) continue;
     testWidgets(screen.name!, (tester) async {
-      if (hindi) tester.platformDispatcher.localesTestValue = const [Locale('hi', 'IN')];
-      await openPhone(
+      final phone = await openPhone(
         tester,
         MAKE(first: addressOf(screen)),
         size: Size(360, height.toDouble()),
         pixels: 2,
         dark: dark,
+        language: hindi ? 'hi' : 'en',
         signedIn: !screen.open,
       );
+      if (clear) phone.memory.read(phoneSettingsProvider.notifier).setClearEdges(true);
+      await phone.wait();
       await loadPictures(tester);
       await tester.pump(const Duration(seconds: 1));
       final presses = <Map<String, Object?>>[], still = <Map<String, Object?>>[], words = <Map<String, Object?>>[];

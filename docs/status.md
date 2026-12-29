@@ -9,5 +9,5 @@ _Updated 28 Dec 2026_
 - **Unconfirmed:** solo clinic as the first customer, Hindi and English first, every price and target.
 - **Not started:** doctor interviews ([kit](interviews/guide.md)), the app test with 5 patients and 3 doctors ([kit](interviews/app-test.md)), [lawyer](reviews/lawyer-brief.md) and [clinician](reviews/clinician-brief.md) reviews. Hospital running cost is not modelled.
 - **Facts:** checked on 25 and 28 Dec 2026, each with its source, in [plan/sources.html](plan/sources.html).
-- **Readability:** soft edges of buttons are very faint (1.27 to 1), and 72 discs look like buttons and do nothing. Fixes are agreed, not built yet: [app-readability.md](findings/app-readability.md).
+- **Readability:** no fake buttons (was 72) and nothing too small to press (was 106) in pull requests 16 and 17. Soft edges stay faint (1.27 to 1), a switch gives clear ones (3.5 to 1): [app-readability.md](findings/app-readability.md).
 - **Next:** approve or change decisions 16 and 17, then 5 doctor interviews, then the tracker on real phones.
