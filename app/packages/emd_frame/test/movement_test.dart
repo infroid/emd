@@ -22,6 +22,7 @@ const _words = FrameWords(
   needsInternet: 'This page needs the internet',
   needsInternetToo: 'Needs the internet too',
   faultTitle: 'That did not work',
+  loadFault: 'This did not load',
   faultBody: 'Please try again.',
   notLoaded: 'Not loaded',
   today: 'Today',
@@ -254,7 +255,7 @@ void main() {
 
   testWidgets('a page says once that it could not load, and one press tries all of it again', (tester) async {
     final phone = await openPhone(tester, _app('/two'), change: (s) => s.failing = true);
-    expect(find.text('That did not work'), findsOneWidget);
+    expect(find.text('This did not load'), findsOneWidget);
     expect(find.text('Not loaded'), findsOneWidget);
     phone.server.switches
       ..failing = false

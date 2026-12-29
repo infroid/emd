@@ -28,6 +28,7 @@ FrameWords frameWords(BuildContext context) {
     needsInternet: w.needsInternet,
     needsInternetToo: w.needsInternetToo,
     faultTitle: w.faultTitle,
+    loadFault: w.loadFault,
     faultBody: w.faultBody,
     notLoaded: w.notLoaded,
     today: w.today,

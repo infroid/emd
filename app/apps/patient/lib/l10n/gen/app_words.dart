@@ -143,6 +143,12 @@ abstract class AppWords {
   /// **'That did not work'**
   String get faultTitle;
 
+  /// No description provided for @loadFault.
+  ///
+  /// In en, this message translates to:
+  /// **'This did not load'**
+  String get loadFault;
+
   /// No description provided for @faultBody.
   ///
   /// In en, this message translates to:

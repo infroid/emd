@@ -26,6 +26,9 @@ class MockSwitches {
   /// With [empty]: the person was at a clinic this morning, and its prescription is all there is.
   bool fromClinic = false;
 
+  /// The person has not linked an ABHA, or unlinked it.
+  bool noAbha = false;
+
   /// What happens to the next SOS: `answered`, `crew`, `waiting` or `notSent`.
   String sos = 'answered';
 

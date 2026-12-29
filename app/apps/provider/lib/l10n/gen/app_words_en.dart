@@ -37,6 +37,9 @@ class AppWordsEn extends AppWords {
   String get faultTitle => 'That did not work';
 
   @override
+  String get loadFault => 'This did not load';
+
+  @override
   String get faultBody => 'The fault is on our side. Please try again.';
 
   @override

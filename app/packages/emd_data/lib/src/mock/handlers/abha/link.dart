@@ -1,7 +1,10 @@
 import '../../mock_server.dart';
 
 /// The live answer of `getAbha`. A brand new account starts without an ABHA and can link one.
-Json overview(MockCall c) => c.server.live('getAbha', c.server.switches.empty ? 'notLinked' : '');
+Json overview(MockCall c) {
+  final switches = c.server.switches;
+  return c.server.live('getAbha', switches.empty || switches.noAbha ? 'notLinked' : '');
+}
 
 /// The ABHA that is linked to this app, active or not.
 Json? linkedAbha(MockCall c) => overview(c)['account'] as Json?;

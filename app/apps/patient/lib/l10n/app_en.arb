@@ -9,6 +9,7 @@
   "offlineTitle": "You are offline",
   "offlineBody": "Connect to the internet and try again.",
   "faultTitle": "That did not work",
+  "loadFault": "This did not load",
   "faultBody": "The fault is on our side. Please try again.",
   "today": "Today",
   "tomorrow": "Tomorrow",

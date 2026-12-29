@@ -23,6 +23,7 @@ class FrameWords {
     required this.needsInternet,
     required this.needsInternetToo,
     required this.faultTitle,
+    required this.loadFault,
     required this.faultBody,
     required this.notLoaded,
     required this.today,
@@ -49,8 +50,8 @@ class FrameWords {
   /// A page of which the phone has no copy, and a second part of such a page.
   final String needsInternet, needsInternetToo;
 
-  /// A fault on our side, and a second part of the page that has it.
-  final String faultTitle, faultBody, notLoaded;
+  /// A fault on our side: for what the person did, and for a page that was only opened. [notLoaded]: a second part of that page.
+  final String faultTitle, loadFault, faultBody, notLoaded;
 
   /// The three days around now.
   final String today, tomorrow, yesterday;
