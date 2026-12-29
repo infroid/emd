@@ -79,12 +79,19 @@ class _PmSaleScreenState extends ConsumerState<PmSaleScreen> with Busy {
                     for (final s in shown)
                       EmdRow(
                         s.name,
-                        // the two keys need the room on a narrow phone
-                        obj: MediaQuery.sizeOf(context).width < 390 ? null : s.obj,
+                        // the two keys need the room on a phone, so the picture goes once something is taken
+                        obj: !context.wide && (_count[s.id] ?? 0) > 0 ? null : s.obj,
                         sub: s.have == 0 ? w.pharmacyOut : w.pharmacyEach(context.say.rupees(s.price.round())),
                         subTone: s.have == 0 ? Tone.warn : Tone.muted,
                         end: s.have == 0
                             ? null
+                            : (_count[s.id] ?? 0) == 0
+                            ? EmdKey(
+                                EmdIcons.plusLg,
+                                kind: KeyKind.flat,
+                                label: '${w.pharmacyMore}, ${s.name}',
+                                onPressed: () => setState(() => _count[s.id] = 1),
+                              )
                             : EmdStepper(
                                 value: _count[s.id] ?? 0,
                                 max: s.have.clamp(0, 50),

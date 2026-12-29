@@ -8,6 +8,7 @@ import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/money_book.dart';
+import '../../shared/patient_words.dart';
 import '../../shared/role.dart';
 import '../../shared/rupees.dart';
 
@@ -56,8 +57,12 @@ class _OwDueScreenState extends ConsumerState<OwDueScreen> with Busy {
                 children: [
                   for (final d in all)
                     EmdRow(
-                      role.seesNumbersOnly ? w.ownerBillNo(d.no) : d.who,
-                      lead: role.seesNumbersOnly ? null : EmdAvatar(d.no.isEmpty ? initialsOf(d.who) : d.no),
+                      role.seesNumbersOnly ? w.ownerBillNo(d.no) : context.patientName(d.who.isEmpty ? null : d.who),
+                      lead: role.seesNumbersOnly
+                          ? null
+                          : d.no.isEmpty
+                          ? PatientFace(d.who.isEmpty ? null : d.who)
+                          : EmdAvatar(d.no),
                       sub: d.since == today ? w.today : w.ownerSinceDays(today.since(d.since)),
                       subTone: d.since == today ? Tone.muted : Tone.warn,
                       value: context.say.rupees(d.rupees),

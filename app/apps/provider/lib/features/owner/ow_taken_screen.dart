@@ -50,7 +50,7 @@ class _OwTakenScreenState extends ConsumerState<OwTakenScreen> {
               context.say.rupees(taken.rupees),
               over: last.isEmpty || taken.isEmpty
                   ? null
-                  : w.ownerThanBefore(context.say.rupees(more.abs()), more < 0 ? 'less' : 'more', span.long.name),
+                  : w.ownerThanBefore(more < 0 ? 'less' : 'more', context.say.rupees(more.abs()), span.long.name),
               center: true,
             ),
             const Gap.slab(),

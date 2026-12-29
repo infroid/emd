@@ -108,4 +108,14 @@ void main() {
     await phone.press(w.consoleShut);
     expect(find.text('Metformin 500 mg'), findsNothing);
   });
+
+  testWidgets('the owner reads how today compares with a week ago', (tester) async {
+    await openPhone(tester, const ProviderApp(role: StaffRole.doctor, first: '/owner/taken'));
+    expect(find.textContaining(RegExp(r'^₹[\d,]+ (less|more) than a week ago$')), findsOneWidget);
+  });
+
+  testWidgets('a walk-in who owes money and gave no name is still a line to read', (tester) async {
+    await openPhone(tester, const ProviderApp(role: StaffRole.doctor, first: '/owner/due'));
+    expect(find.text('Walk-in'), findsOneWidget);
+  });
 }
