@@ -82,14 +82,6 @@
     }
   },
   "familyLookOnly": "View only",
-  "familyCanEnd": "{name} can end this any time",
-  "@familyCanEnd": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "familyUntil": "Until {day}",
   "@familyUntil": {
     "placeholders": {
@@ -116,7 +108,6 @@
   "familyMedicineList": "Medicine list",
   "familyMedicines": "Medicines",
   "familyDetails": "Details",
-  "familySharedBy": "Shared by",
   "familyIncludes": "Includes",
   "familyStarted": "Started",
   "familyEnds": "Ends",
@@ -140,7 +131,7 @@
       }
     }
   },
-  "familyCopyUntil": "A copy, view only, until {day}",
+  "familyCopyUntil": "A copy, until {day}",
   "@familyCopyUntil": {
     "placeholders": {
       "day": {
@@ -178,14 +169,6 @@
     }
   },
   "familyNotYou": "The hospital sees them, not you",
-  "familyAsNominee": "You approved it as {name}’s nominee",
-  "@familyAsNominee": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "familyConsentEnded": "Emergency consent has ended",
   "familyConsentEndedWhy": "Ended {when}. Only the hospital had access, never you.",
   "@familyConsentEndedWhy": {
@@ -253,7 +236,6 @@
   "familyInvited": "Invited",
   "familyAskSomeone": "Ask someone to look after you",
   "familyAskNobody": "Nobody yet",
-  "familyAskWhy": "A relative can see how your day goes.",
   "familyCall": "Call {name}",
   "@familyCall": {
     "placeholders": {
@@ -299,7 +281,7 @@
   },
   "familyVideo": "Video visit",
   "familyYouSee": "You see",
-  "familyTheySeeYou": "They see when you look.",
+  "familyTheySeeYou": "They see your name, your email and when you look.",
   "familyLeave": "Stop looking after {name}",
   "@familyLeave": {
     "placeholders": {
@@ -358,15 +340,6 @@
       }
     }
   },
-  "familyPickItems": "Choose what {name} may see.",
-  "@familyPickItems": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "familyPickThem": "Choose what they may see.",
   "familyAsk": "Ask {name}",
   "@familyAsk": {
     "placeholders": {
@@ -395,7 +368,6 @@
     }
   },
   "familySend": "Send the link",
-  "familyOnlyTheirs": "It only works with their phone number.",
   "familyLinkUntil": "Works until {day}.",
   "@familyLinkUntil": {
     "placeholders": {
@@ -473,7 +445,6 @@
       }
     }
   },
-  "familyLonger": "Change how long",
   "familyInvite": "{name} asks you to look after them",
   "@familyInvite": {
     "placeholders": {
@@ -483,7 +454,6 @@
     }
   },
   "familyYouWouldSee": "You will see",
-  "familyNotInName": "You cannot book, order or pay for them.",
   "familyAccept": "Look after {name}",
   "@familyAccept": {
     "placeholders": {
@@ -522,14 +492,7 @@
     }
   },
   "familyAskTitle": "Look after me",
-  "familyCovers": "{what} Nothing is shown before they accept.",
-  "@familyCovers": {
-    "placeholders": {
-      "what": {
-        "type": "String"
-      }
-    }
-  },
+  "familyCovers": "{what} Nothing is shown before you confirm who accepted.",
   "familyYouHelp": "People you help",
   "familyRecordsUntil": "Records, until {day}",
   "@familyRecordsUntil": {
@@ -567,12 +530,10 @@
       }
     }
   },
-  "familyNowYours": "You look after {name} now",
-  "@familyNowYours": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  }
+  "familyIsIt": "Is it {name} who accepted?",
+  "familyIsThem": "Yes, it is {name}",
+  "familyNotThem": "No, stop it",
+  "familyConfirm": "Is it them?",
+  "familyWaits": "Not confirmed yet",
+  "familyConfirmsYou": "{name} has to confirm that it is you"
 }

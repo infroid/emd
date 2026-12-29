@@ -2,11 +2,11 @@
 
 _Audit: 29 December 2026. Decisions and new screens: 30 December 2026. Each app was judged as the person who uses it: can they finish their day with these screens alone?_
 
-**Short answer:** with made-up data, all five apps can now finish a normal day. The audit found 99 gaps, and four more came up while building. Each one was decided, on the safe side when in doubt. The server behind the apps is still pretend, so nobody can work with them yet.
+**Short answer:** with made-up data, all five apps can now finish a normal day. The audit found 99 gaps, and five more came up while building. Each one was decided, on the safe side when in doubt. The server behind the apps is still pretend, so nobody can work with them yet.
 
-| Of 103 findings | How many | Which |
+| Of 104 findings | How many | Which |
 |---|---|---|
-| Built | 91 | The last column of each table says what |
+| Built | 92 | The last column of each table says what |
 | Decided, so that there is nothing to build | 4 | Only clinic visits (A4), one person for each patient app (P1), no platform fee (P6), no ratings (P8) |
 | Partly done | 2 | Name of the Grievance Officer (P12) ⚖, small lines of text (A12) |
 | Open | 4 | Screen reader in the browser (A10), Hindi reader (A11), where the lab lives (N16), Medicines in the bar (P9) |
@@ -363,6 +363,7 @@ flowchart LR
 | P17 | **Stops** | 1 | _Found while building._ Privacy and Linked records said "That did not work" to everybody without a linked ABHA | No fault where there is none | **Built** |
 | P18 | Slows | 1 | _Found while building._ Home, news, dose sheets and the ABHA page showed other people | Only the user | **Built** |
 | P19 | Later | 1 | _Found while building._ The open SOS tab lay in a dent of the wrong shape | A round one | **Built** |
+| P20 | **Stops** | 1 | _Found while building._ Sign-up sends no SMS any more, so a phone number is not proven. Whoever got hold of an invitation could type the invited number and see somebody's medicines | Nothing shows before the sender knows who it is | **Built.** The sender sees the name and email of who accepted, can call the person they asked, and says "Yes, it is Raj" or "No, stop it". Until then the other side sees nothing |
 
 ### Each screen
 
@@ -391,7 +392,7 @@ flowchart LR
 | `research`, `researchDetail` | learn | Complete as a sample. "Checked by: nobody yet" is honest |
 | `sos`, `sosPending`, `sosActive`, `incidents`, `incidentDetail` | get help | Complete ⚕ ⚖. "Call 112" always on top |
 | `contacts`, `addContact`, `medical`, `editMedical` | be ready for an emergency | Relations (P11), "by text" (A9) |
-| `family`, `inviteCarer`, `carer`, `caredPerson`, `careInvite` | look after each other | Complete for two people with phones. Not for a child or a parent without one (P1) |
+| `family`, `inviteCarer`, `carer`, `caredPerson`, `careInvite` | look after each other | Complete for two people with phones, see P20. Not for a child or a parent without one (P1) |
 | `familyMember`, `sharedRecords`, `emergencyAuth` | see what was shared | Complete |
 | `abhaHub`, `abhaCreate`, `abhaCard`, `abhaProfile`, `abhaScan` | have and use an ABHA | Complete, with Hindi on each page. Best at a counter: scan and get a token |
 | `abhaRecords`, `abhaFacilities`, `abhaDependents`, `abhaEmergency` | join up records | Complete. A child ends here (P1) |

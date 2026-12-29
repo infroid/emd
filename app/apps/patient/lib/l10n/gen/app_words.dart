@@ -4709,12 +4709,6 @@ abstract class AppWords {
   /// **'View only'**
   String get familyLookOnly;
 
-  /// No description provided for @familyCanEnd.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} can end this any time'**
-  String familyCanEnd(String name);
-
   /// No description provided for @familyUntil.
   ///
   /// In en, this message translates to:
@@ -4750,12 +4744,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Details'**
   String get familyDetails;
-
-  /// No description provided for @familySharedBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared by'**
-  String get familySharedBy;
 
   /// No description provided for @familyIncludes.
   ///
@@ -4814,7 +4802,7 @@ abstract class AppWords {
   /// No description provided for @familyCopyUntil.
   ///
   /// In en, this message translates to:
-  /// **'A copy, view only, until {day}'**
+  /// **'A copy, until {day}'**
   String familyCopyUntil(String day);
 
   /// No description provided for @familyNothingYet.
@@ -4852,12 +4840,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'The hospital sees them, not you'**
   String get familyNotYou;
-
-  /// No description provided for @familyAsNominee.
-  ///
-  /// In en, this message translates to:
-  /// **'You approved it as {name}’s nominee'**
-  String familyAsNominee(String name);
 
   /// No description provided for @familyConsentEnded.
   ///
@@ -4991,12 +4973,6 @@ abstract class AppWords {
   /// **'Nobody yet'**
   String get familyAskNobody;
 
-  /// No description provided for @familyAskWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'A relative can see how your day goes.'**
-  String get familyAskWhy;
-
   /// No description provided for @familyCall.
   ///
   /// In en, this message translates to:
@@ -5060,7 +5036,7 @@ abstract class AppWords {
   /// No description provided for @familyTheySeeYou.
   ///
   /// In en, this message translates to:
-  /// **'They see when you look.'**
+  /// **'They see your name, your email and when you look.'**
   String get familyTheySeeYou;
 
   /// No description provided for @familyLeave.
@@ -5165,18 +5141,6 @@ abstract class AppWords {
   /// **'{name} will see {items}, until {day}.'**
   String familyWillSee(String name, String items, String day);
 
-  /// No description provided for @familyPickItems.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what {name} may see.'**
-  String familyPickItems(String name);
-
-  /// No description provided for @familyPickThem.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what they may see.'**
-  String get familyPickThem;
-
   /// No description provided for @familyAsk.
   ///
   /// In en, this message translates to:
@@ -5218,12 +5182,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Send the link'**
   String get familySend;
-
-  /// No description provided for @familyOnlyTheirs.
-  ///
-  /// In en, this message translates to:
-  /// **'It only works with their phone number.'**
-  String get familyOnlyTheirs;
 
   /// No description provided for @familyLinkUntil.
   ///
@@ -5309,12 +5267,6 @@ abstract class AppWords {
   /// **'{name} sees nothing any more'**
   String familyStopped(String name);
 
-  /// No description provided for @familyLonger.
-  ///
-  /// In en, this message translates to:
-  /// **'Change how long'**
-  String get familyLonger;
-
   /// No description provided for @familyInvite.
   ///
   /// In en, this message translates to:
@@ -5326,12 +5278,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You will see'**
   String get familyYouWouldSee;
-
-  /// No description provided for @familyNotInName.
-  ///
-  /// In en, this message translates to:
-  /// **'You cannot book, order or pay for them.'**
-  String get familyNotInName;
 
   /// No description provided for @familyAccept.
   ///
@@ -5396,8 +5342,8 @@ abstract class AppWords {
   /// No description provided for @familyCovers.
   ///
   /// In en, this message translates to:
-  /// **'{what} Nothing is shown before they accept.'**
-  String familyCovers(String what);
+  /// **'{what} Nothing is shown before you confirm who accepted.'**
+  String familyCovers(Object what);
 
   /// No description provided for @familyYouHelp.
   ///
@@ -5435,11 +5381,41 @@ abstract class AppWords {
   /// **'{name}’s day'**
   String familyDayOf(String name);
 
-  /// No description provided for @familyNowYours.
+  /// No description provided for @familyIsIt.
   ///
   /// In en, this message translates to:
-  /// **'You look after {name} now'**
-  String familyNowYours(String name);
+  /// **'Is it {name} who accepted?'**
+  String familyIsIt(Object name);
+
+  /// No description provided for @familyIsThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it is {name}'**
+  String familyIsThem(Object name);
+
+  /// No description provided for @familyNotThem.
+  ///
+  /// In en, this message translates to:
+  /// **'No, stop it'**
+  String get familyNotThem;
+
+  /// No description provided for @familyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it them?'**
+  String get familyConfirm;
+
+  /// No description provided for @familyWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'Not confirmed yet'**
+  String get familyWaits;
+
+  /// No description provided for @familyConfirmsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has to confirm that it is you'**
+  String familyConfirmsYou(Object name);
 
   /// No description provided for @helpTitle.
   ///
@@ -15453,7 +15429,7 @@ abstract class AppWords {
   ///
   /// In en, this message translates to:
   /// **'Fill in the code {code}'**
-  String codeFill(Object code);
+  String codeFill(String code);
 
   /// No description provided for @call112.
   ///
@@ -16736,7 +16712,7 @@ abstract class AppWords {
   /// No description provided for @newsCarerJoined.
   ///
   /// In en, this message translates to:
-  /// **'{who} looks after you now'**
+  /// **'{who} accepted. Is it them?'**
   String newsCarerJoined(String who);
 
   /// No description provided for @newsCarerLeft.

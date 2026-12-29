@@ -20,13 +20,37 @@ void main() {
       );
   Map<String, dynamic>? sent() => h.server.keep('careDay', () => <String, dynamic>{});
 
-  test('an invitation shows nothing before it is accepted, and it can be stopped', () async {
+  test('whoever accepts an invitation has to be confirmed, and can be stopped', () async {
     final carer = await invite();
     expect((carer.state, carer.link != null), (CarerState.invited, true));
+    await expectLater(repo().confirm(carer.id), refused('not_accepted'));
     h.clock.skip(const Duration(minutes: 1));
     final now = (await h.load(carersProvider)).first;
-    expect((now.id, now.state, now.link), (carer.id, CarerState.active, null));
+    expect((now.id, now.state, now.link), (carer.id, CarerState.accepted, null));
+    expect((now.acceptedBy?.name, now.acceptedBy?.email), ('Meera Patel', 'meera.patel@example.com'));
+    final sure = await repo().confirm(carer.id);
+    expect((sure.state, sure.acceptedBy, sure.linkUntil), (CarerState.active, null, null));
     expect((await repo().stop(carer.id)).map((c) => c.name), ['Aanya Patel']);
+  });
+
+  test('nothing leaves the phone for somebody who is not confirmed, and after a week they are gone', () async {
+    await repo().stop('carer-aanya');
+    final carer = await invite(items: const [CareItem.doses]);
+    h.clock.skip(const Duration(minutes: 1));
+    h.app.listen(careDaySenderProvider, (_, _) {});
+    await h.load(medicinesProvider);
+    expect((await h.load(carersProvider)).single.state, CarerState.accepted);
+    await pumpEventQueue();
+    expect(sent(), isEmpty);
+    await repo().confirm(carer.id);
+    await h.load(carersProvider);
+    await pumpEventQueue();
+    expect(sent()!['doses'], isNotEmpty);
+    await repo().stop(carer.id);
+    await invite();
+    h.clock.skip(const Duration(days: 8));
+    h.app.invalidate(carersProvider);
+    expect(await h.load(carersProvider), isEmpty);
   });
 
   test('nobody is invited for nothing, twice, or to look after themselves', () async {
@@ -68,7 +92,12 @@ void main() {
     await expectLater(h.load(careInviteProvider('NOTYOU')), refused('invite_other_number'));
     expect((await h.load(careInviteProvider('MEE7RA'))).name, 'Meera Patel');
     final person = await repo().accept('MEE7RA');
+    expect((person.state, person.phone), (CaredPersonState.waiting, null));
     expect((await h.load(caredPeopleProvider)).map((p) => p.name), ['Raj Patel', 'Meera Patel']);
+    await expectLater(h.load(caredDayProvider(person.id)), refused('not_confirmed'));
+    h.clock.skip(const Duration(minutes: 1));
+    h.app.invalidate(caredDayProvider(person.id));
+    expect((await h.load(caredDayProvider(person.id))).person.state, CaredPersonState.active);
     await expectLater(repo().accept('MEE7RA'), refused('invite_over'));
     expect((await repo().leave(person.id)).single.name, 'Raj Patel');
     await expectLater(h.load(caredDayProvider(person.id)), refused('care_ended'));

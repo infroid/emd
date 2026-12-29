@@ -3090,11 +3090,6 @@ class AppWordsHi extends AppWords {
   String get familyLookOnly => 'सिर्फ़ देखने के लिए';
 
   @override
-  String familyCanEnd(String name) {
-    return '$name इसे कभी भी बंद कर सकते हैं';
-  }
-
-  @override
   String familyUntil(String day) {
     return '$day तक';
   }
@@ -3115,9 +3110,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get familyDetails => 'पूरी जानकारी';
-
-  @override
-  String get familySharedBy => 'किसने साझा किया';
 
   @override
   String get familyIncludes => 'क्या शामिल है';
@@ -3152,7 +3144,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String familyCopyUntil(String day) {
-    return 'कॉपी, सिर्फ़ देखें, $day तक';
+    return 'कॉपी, $day तक';
   }
 
   @override
@@ -3189,11 +3181,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get familyNotYou => 'अस्पताल देखता है, आप नहीं';
-
-  @override
-  String familyAsNominee(String name) {
-    return 'आपने $name के नॉमिनी के तौर पर मंज़ूरी दी';
-  }
 
   @override
   String get familyConsentEnded => 'आपातकालीन सहमति खत्म हो गई';
@@ -3291,9 +3278,6 @@ class AppWordsHi extends AppWords {
   String get familyAskNobody => 'अभी कोई नहीं';
 
   @override
-  String get familyAskWhy => 'कोई अपना देख सकता है कि आपका दिन कैसा है।';
-
-  @override
   String familyCall(String name) {
     return '$name को कॉल करें';
   }
@@ -3334,7 +3318,7 @@ class AppWordsHi extends AppWords {
   String get familyYouSee => 'आप देखते हैं';
 
   @override
-  String get familyTheySeeYou => 'वे देखते हैं कि आपने कब देखा।';
+  String get familyTheySeeYou => 'वे आपका नाम, ईमेल और देखने का समय देखते हैं।';
 
   @override
   String familyLeave(String name) {
@@ -3404,14 +3388,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String familyPickItems(String name) {
-    return 'चुनें कि $name क्या देख सकें।';
-  }
-
-  @override
-  String get familyPickThem => 'चुनें कि वे क्या देख सकें।';
-
-  @override
   String familyAsk(String name) {
     return '$name से कहें';
   }
@@ -3437,9 +3413,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get familySend => 'लिंक भेजें';
-
-  @override
-  String get familyOnlyTheirs => 'यह सिर्फ़ उनके फ़ोन नंबर से चलता है।';
 
   @override
   String familyLinkUntil(String day) {
@@ -3502,18 +3475,12 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get familyLonger => 'समय बदलें';
-
-  @override
   String familyInvite(String name) {
     return '$name चाहते हैं कि आप उनका ध्यान रखें';
   }
 
   @override
   String get familyYouWouldSee => 'आप देखेंगे';
-
-  @override
-  String get familyNotInName => 'आप उनके लिए बुक, ऑर्डर या भुगतान नहीं कर सकते।';
 
   @override
   String familyAccept(String name) {
@@ -3554,8 +3521,8 @@ class AppWordsHi extends AppWords {
   String get familyAskTitle => 'मेरा ध्यान रखें';
 
   @override
-  String familyCovers(String what) {
-    return '$what उनके मानने से पहले कुछ नहीं दिखता।';
+  String familyCovers(Object what) {
+    return '$what आपकी पुष्टि से पहले कुछ नहीं दिखता।';
   }
 
   @override
@@ -3585,8 +3552,27 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String familyNowYours(String name) {
-    return 'अब आप $name का ध्यान रखते हैं';
+  String familyIsIt(Object name) {
+    return 'क्या $name ने ही माना?';
+  }
+
+  @override
+  String familyIsThem(Object name) {
+    return 'हाँ, $name ने ही';
+  }
+
+  @override
+  String get familyNotThem => 'नहीं, रोकें';
+
+  @override
+  String get familyConfirm => 'क्या ये वही हैं?';
+
+  @override
+  String get familyWaits => 'अभी पुष्टि नहीं';
+
+  @override
+  String familyConfirmsYou(Object name) {
+    return '$name पुष्टि करेंगे कि यह आप हैं';
   }
 
   @override
@@ -10397,7 +10383,7 @@ class AppWordsHi extends AppWords {
   String get codeAsking => 'नया कोड मँगा रहे हैं…';
 
   @override
-  String codeFill(Object code) {
+  String codeFill(String code) {
     return 'कोड $code भरें';
   }
 
@@ -11506,7 +11492,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String newsCarerJoined(String who) {
-    return '$who अब आपका ध्यान रखते हैं';
+    return '$who ने माना। क्या ये वही हैं?';
   }
 
   @override

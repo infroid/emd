@@ -36,6 +36,10 @@ no labels in colour above titles. Hindi runs longer: leave a third more room. Na
 - A **part of the body** is drawn after the anatomy, not after a sign for it: the right number of lobes, chambers and bones,
   the sides of a person who faces us, a slim arm and not an athlete's. It wears its own colour, softened: violet for veins, red
   for arteries, green for bile. It has to be known at 44 px without its name, so the outline says it first and depth second.
+- **Good to look at first, as true to the body as that allows.** Both have to hold; where they pull apart, leave the detail out
+  and keep the shape right. One clear outline, three or four parts, three or four colours, smooth skin. Nothing smaller than a
+  twelfth of the picture: no pores, fibres, small vessels or grain. The truth sits in shape, proportion, number and side.
+  Teeth is the measure: a white molar with its cusps and two roots, in pink gum. The jaw bone around it was true, and too much.
 - A **line icon** (`EMD.Icon`) is for an action or a small sign next to a word. `on` fills it, for the open tab.
 - Never add an icon from outside. No red cross: the law keeps it for the Red Cross.
 

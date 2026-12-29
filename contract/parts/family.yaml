@@ -25,9 +25,9 @@ paths:
       tags: [family]
       summary: Let somebody look after this person
       description: |
-        This is the consent of the person. Nothing is shown before the other one has accepted. The person sends the link themselves. It only
-        works for an account with this phone number. That stops a mistake, not somebody who types this number into their own account: signing
-        in proves no number.
+        This is the consent of the person. The person sends the link themselves. It only works for an account with this phone number. That
+        stops a mistake, not somebody who types this number into their own account: signing in proves no number. So nothing is shown before
+        the other one has accepted and the person has said that it is them (`confirmCarer`).
         Codes: `no_items`, `own_number`, `already_carer`, `invalid_fields` with `fields` holding `phone`.
       parameters:
         - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
@@ -66,6 +66,21 @@ paths:
         "200":
           description: The carers that are left
           content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Carer" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /carers/{carerId}/confirm:
+    post:
+      operationId: confirmCarer
+      tags: [family]
+      summary: Yes, whoever accepted is the one who was asked
+      description: |
+        From now on they see what was chosen. A "no" is `stopCarer`. Who is neither confirmed nor stopped by `linkUntil` is stopped by itself.
+        Codes: `not_found`, `not_accepted`.
+      parameters:
+        - { name: carerId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The carer as it is now
+          content: { application/json: { schema: { $ref: "#/components/schemas/Carer" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
   /care-day:
     put:
@@ -106,7 +121,9 @@ paths:
       operationId: acceptCareInvite
       tags: [family]
       summary: Look after this person
-      description: "Codes: `invite_over`, `invite_other_number`."
+      description: |
+        The one who asked sees the name and the email address of the account that accepted, and has to say that it is them. Until then the
+        answer is `waiting`, with nothing about their day and without their phone number. Codes: `invite_over`, `invite_other_number`.
       parameters:
         - { name: code, in: path, required: true, schema: { type: string } }
       responses:
@@ -142,7 +159,7 @@ paths:
       operationId: getCaredDay
       tags: [family]
       summary: The day of one person
-      description: "The other one sees when it was last opened. Codes: `care_ended`, `not_found`."
+      description: "The other one sees when it was last opened. Codes: `care_ended`, `not_confirmed`, `not_found`."
       parameters:
         - { name: personId, in: path, required: true, schema: { type: string } }
       responses:
@@ -177,7 +194,16 @@ components:
       enum: [thirty_days, six_months, one_year]
     CarerState:
       type: string
-      enum: [invited, active]
+      description: "`accepted`: somebody used the link, and the person has not said yet that it is them. They see nothing before `active`"
+      enum: [invited, accepted, active]
+    CareAccepter:
+      type: object
+      description: The account that used the link. Its name was typed by its owner, its email address is proven
+      required: [name, at]
+      properties:
+        name: { type: string }
+        email: { type: string }
+        at: { type: string, format: date-time }
     Carer:
       type: object
       required: [id, name, relation, phone, state, items, endsAt]
@@ -190,8 +216,9 @@ components:
         items: { type: array, items: { $ref: "#/components/schemas/CareItem" } }
         endsAt: { type: string, format: date-time }
         lastSeenAt: { type: string, format: date-time, description: When they last opened it }
+        acceptedBy: { $ref: "#/components/schemas/CareAccepter", description: Only while accepted }
         link: { type: string, description: Only while invited }
-        linkUntil: { type: string, format: date-time }
+        linkUntil: { type: string, format: date-time, description: "Only before `active`. After it the invitation is over" }
     InviteCarerRequest:
       type: object
       required: [name, relation, phone, items, length]
@@ -249,16 +276,21 @@ components:
         items: { type: array, items: { $ref: "#/components/schemas/CareItem" } }
         endsAt: { type: string, format: date-time }
         validUntil: { type: string, format: date-time }
+    CaredPersonState:
+      type: string
+      description: "`waiting`: the invitation was accepted, and the one who asked has not said yet that it was the right person"
+      enum: [waiting, active]
     CaredPerson:
       type: object
       description: >
         Somebody the person looks after. Their missed dose or their SOS reaches the phone as a push that opens this one. It is never in
         `listNotifications`: that list is about the person who is signed in.
-      required: [id, name, phone, items, endsAt]
+      required: [id, name, state, items, endsAt]
       properties:
         id: { type: string }
         name: { type: string }
-        phone: { type: string }
+        state: { $ref: "#/components/schemas/CaredPersonState" }
+        phone: { type: string, description: "Left out while `waiting`, like everything about their day" }
         items: { type: array, items: { $ref: "#/components/schemas/CareItem" } }
         endsAt: { type: string, format: date-time }
         madeAt: { type: string, format: date-time, description: "When the phone of the person was heard of last. Missing: it has sent nothing yet" }

@@ -29,7 +29,7 @@ class TheirViewSheet extends ConsumerWidget {
             person: CaredPerson(
               id: '',
               name: me?.name ?? '',
-              phone: '',
+              state: CaredPersonState.active,
               items: items,
               endsAt: carer.endsAt,
               madeAt: day?.madeAt,

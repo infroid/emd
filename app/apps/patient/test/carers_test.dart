@@ -13,6 +13,13 @@ void main() {
     await phone.wait();
   }
 
+  /// The other side answers within a minute, and then the page asks again.
+  Future<void> later(Phone phone) async {
+    phone.clock.skip(const Duration(minutes: 1));
+    await phone.wait(const Duration(seconds: 61));
+    await phone.wait();
+  }
+
   group('whoever looks after somebody', () {
     const raj = '/you/family/people/cared-raj';
 
@@ -40,8 +47,13 @@ void main() {
       final phone = await openPhone(tester, const PatientApp(first: '/care/RAJ24K'), change: (s) => s.empty = true);
       await phone.press('Look after Raj');
       expect(phone.page, 'family');
-      await phone.press(RegExp('^Raj Patel'));
+      await phone.press(RegExp('^Raj Patel, Not confirmed yet'));
       expect(phone.page, 'caredPerson');
+      await phone.wait(const Duration(seconds: 4)); // the toast says the same
+      expect(find.text('Raj has to confirm that it is you'), findsOneWidget);
+      expect(find.byType(EmdDial), findsNothing, reason: 'nothing of their day before the yes');
+      expect(find.text('Call Raj'), findsNothing);
+      await later(phone);
       expect(find.text('Raj’s day'), findsOneWidget);
       await phone.wait(const Duration(seconds: 3));
       await phone.press('Back');
@@ -62,8 +74,6 @@ void main() {
     testWidgets('can leave, and then sees nothing of them any more', (tester) async {
       final phone = await openPhone(tester, const PatientApp(first: '/you/family'));
       await phone.press(RegExp('^Raj Patel, 1 dose'));
-      await show(tester, phone, 'Details');
-      await phone.press('Details');
       await show(tester, phone, 'Stop looking after Raj');
       await phone.press('Stop looking after Raj');
       await phone.press('Stop');
@@ -79,7 +89,7 @@ void main() {
 
     testWidgets('says no and nothing is kept', (tester) async {
       final phone = await openPhone(tester, const PatientApp(first: '/care/MEE7RA'));
-      expect(find.textContaining('You cannot book, order or pay for them'), findsOneWidget);
+      expect(find.text('They see your name, your email and when you look.'), findsOneWidget);
       await phone.press('No, thank you');
       expect(phone.memory.read(caredPeopleProvider).value?.map((p) => p.name), isNot(contains('Meera Patel')));
     });
@@ -90,14 +100,15 @@ void main() {
 
     testWidgets('nothing is chosen beforehand, and the consent says all of it', (tester) async {
       final phone = await openPhone(tester, const PatientApp(first: '/you/family/invite'));
-      expect(find.text('Choose what they may see.'), findsOneWidget);
       expect(tester.widget<EmdButton>(find.byType(EmdButton).last).onPressed, isNull);
       await phone.press(RegExp('^Raj'));
       await phone.press(RegExp('^Missed dose'));
       await phone.press(RegExp('^SOS'));
       await phone.press('30 days');
       expect(
-        find.text('Raj will see missed dose, SOS, until 12 Jul 2026. Nothing is shown before they accept.'),
+        find.text(
+          'Raj will see missed dose, SOS, until 12 Jul 2026. Nothing is shown before you confirm who accepted.',
+        ),
         findsOneWidget,
       );
       await phone.press('Ask Raj');
@@ -108,6 +119,34 @@ void main() {
       expect(carer.items, [CareItem.missedDose, CareItem.sos]);
       await phone.press('Back');
       expect(phone.page, 'home', reason: 'a second Ask would be a second invitation');
+    });
+
+    testWidgets('says who accepted before that one sees anything', (tester) async {
+      final phone = await openPhone(tester, const PatientApp(first: '/you/family/invite'));
+      Carer raj() => phone.memory.read(carersProvider).value!.first;
+      await phone.press(RegExp('^Raj'));
+      await phone.press(RegExp('^SOS'));
+      await phone.press('Ask Raj');
+      expect(find.text('Send Raj the link'), findsOneWidget);
+      await later(phone);
+      expect(raj().state, CarerState.accepted);
+      expect(find.text('Is it Raj who accepted?'), findsOneWidget);
+      expect(find.text('raj.patel@example.com'), findsOneWidget);
+      await phone.press('Call Raj');
+      expect(find.textContaining(raj().phone), findsOneWidget);
+      await phone.press('Yes, it is Raj');
+      expect(raj().state, CarerState.active);
+      expect(find.text('Has not looked yet'), findsOneWidget);
+    });
+
+    testWidgets('a stranger who accepted is stopped with one press', (tester) async {
+      final phone = await openPhone(tester, const PatientApp(first: '/you/family/invite'));
+      await phone.press(RegExp('^Raj'));
+      await phone.press(RegExp('^SOS'));
+      await phone.press('Ask Raj');
+      await later(phone);
+      await phone.press('No, stop it');
+      expect(phone.memory.read(carersProvider).value!.map((c) => c.name), ['Aanya Patel']);
     });
 
     testWidgets('somebody new needs a name and a number that can be right', (tester) async {

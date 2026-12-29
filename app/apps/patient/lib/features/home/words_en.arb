@@ -232,13 +232,6 @@
     }
   },
   "homePhotoOfRx": "Photo of a prescription",
-  "@homeRxMedicines": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "homeCode": "Clinic code",
   "homePhoto": "Photo",
   "homeNoDosesToday": "No doses today",
@@ -249,5 +242,12 @@
   "homeStepContact": "Add an emergency contact",
   "homeStepMedicalId": "Fill in your Medical ID",
   "homeRxMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
+  "@homeRxMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "homeClinicCode": "I have a code from my clinic"
 }

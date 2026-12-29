@@ -13,6 +13,14 @@ final Map<String, Handler> familyHandlers = {
     if (c.body['length'] case final String length) carer['endsAt'] = _end(c, length);
     return carer;
   },
+  'confirmCarer': (c) {
+    final carer = c.server.find(_carers(c), c.path['carerId']);
+    if (carer['state'] != 'accepted') throw const No('not_accepted');
+    return carer
+      ..['state'] = 'active'
+      ..remove('acceptedBy')
+      ..remove('linkUntil');
+  },
   'stopCarer': (c) => _carers(c)..remove(c.server.find(_carers(c), c.path['carerId'])),
   'sendCareDay': (c) {
     if (_carers(c).every((x) => x['state'] != 'active')) throw const No('no_carer');
@@ -25,6 +33,7 @@ final Map<String, Handler> familyHandlers = {
     final offer = _offer(c), person = _person(c, offer);
     _used(c).add(offer['code']);
     _people(c).add(person);
+    _confirmLater(c, person);
     return person;
   },
   'declineCareInvite': (c) {
@@ -42,7 +51,9 @@ final Map<String, Handler> familyHandlers = {
 List<Json> _carers(MockCall c) => c.server.list('listCarers')..removeWhere((x) => !_lasts(c, x));
 List<Json> _people(MockCall c) => c.server.list('listCaredPeople')..removeWhere((x) => !_lasts(c, x));
 Set<Object?> _used(MockCall c) => c.server.keep('usedCareInvites', () => <Object?>{});
-bool _lasts(MockCall c, Json x) => DateTime.parse(x['endsAt'] as String).isAfter(c.now);
+
+/// Nobody stays unconfirmed for longer than the link would have worked.
+bool _lasts(MockCall c, Json x) => DateTime.parse((x['linkUntil'] ?? x['endsAt']) as String).isAfter(c.now);
 
 List<dynamic> _some(List<dynamic> items) => items.isEmpty ? throw const No('no_items', status: 422) : items;
 
@@ -77,16 +88,17 @@ Object? _invite(MockCall c) {
   return carer;
 }
 
-/// The other one opens the link after a while and accepts.
+/// The other one opens the link after a while and accepts. The person has to say that it is them.
 void _acceptLater(MockCall c, Json carer) {
   const wait = Duration(seconds: 30);
   final at = stamp(c.now.add(wait));
   c.server.later(wait, () {
     if (!c.server.list('listCarers').contains(carer)) return;
+    final name = carer['name'] as String;
     carer
-      ..['state'] = 'active'
-      ..remove('link')
-      ..remove('linkUntil');
+      ..['state'] = 'accepted'
+      ..['acceptedBy'] = {'name': name, 'email': '${name.toLowerCase().replaceAll(' ', '.')}@example.com', 'at': at}
+      ..remove('link');
     c.server.list('listNotifications').insert(0, {
       'id': c.server.newId('n'),
       'kind': 'carer_joined',
@@ -109,22 +121,25 @@ Json _offer(MockCall c) {
   throw const No('invite_over');
 }
 
-Json _person(MockCall c, Json offer) {
-  final known = c.server.sample('acceptCareInvite') as Json;
-  // the father of the samples has a phone that already sends his day
-  if (offer['name'] == known['name']) return known;
-  return {
-    'id': 'cared-${offer['code']}'.toLowerCase(),
-    'name': offer['name'],
-    'phone': '+910000000023',
-    'items': offer['items'],
-    'endsAt': offer['endsAt'],
-  };
-}
+Json _person(MockCall c, Json offer) => {
+  'id': 'cared-${offer['code']}'.toLowerCase(),
+  'name': offer['name'],
+  'state': 'waiting',
+  'items': offer['items'],
+  'endsAt': offer['endsAt'],
+};
+
+/// After a while the one who asked says that it is them. The father of the samples has a phone that already sends his day.
+void _confirmLater(MockCall c, Json person) => c.server.later(const Duration(seconds: 30), () {
+  final known = (c.server.sample('listCaredPeople') as List).cast<Json>().first;
+  person.addAll(
+    known['name'] == person['name'] ? ({...known}..remove('id')) : {'state': 'active', 'phone': '+910000000023'},
+  );
+});
 
 Json _withSos(MockCall c, Json person) => {
   ...person,
-  if (c.server.switches.relativeSos && (person['items'] as List).contains('sos'))
+  if (c.server.switches.relativeSos && person['state'] == 'active' && (person['items'] as List).contains('sos'))
     'sosAt': stamp(c.now.subtract(const Duration(minutes: 4))),
 };
 
@@ -132,6 +147,7 @@ Object? _day(MockCall c) {
   final gone = !_people(c).any((p) => p['id'] == c.path['personId']);
   if (gone) throw const No('care_ended');
   final person = _withSos(c, c.server.find(_people(c), c.path['personId']));
+  if (person['state'] == 'waiting') throw const No('not_confirmed');
   final sample = c.server.sample('getCaredDay') as Json;
   final sends = person['madeAt'] != null;
   return {'person': person, if (sends) 'day': sample['day'], if (sends) 'visit': sample['visit']};
