@@ -1,6 +1,6 @@
 # Can people read the soft look?
 
-_Measured twice, at the width of a cheap phone (360), each page at its full length (up to 2,600), so that nothing is below the fold: on 28 Dec 2026 on the first app code (pull request 13, `d9e48af`), and on 30 Dec 2026 on the code of build 5 (pull request 19, `9197c66`), after the fixes and with all five apps in it. No person was asked. That is the job of the [app test](../interviews/app-test.md)._
+_Measured twice, at the width of a cheap phone (360), each page at its full length (up to 2,600), so that nothing is below the fold: on 28 Dec 2026 on the first app code (pull request 13, `d9e48af`), and on 30 Dec 2026 on the code of build 6 (pull requests 23 and 26 together, `c1cab64` and `a73fe58`), after the fixes and with all five apps in it. No person was asked. That is the job of the [app test](../interviews/app-test.md)._
 
 **Answer:** the words are fine indoors. What looked like a button and was none is gone. The soft edge itself is as faint as before, but each person can now switch on clear edges.
 
@@ -16,8 +16,8 @@ _Screens of the first measurement. Pairs: as it is, then with clear edges. Top r
 | Raised or sunken discs that look like buttons and do nothing | 72 | **0** | |
 | Parts to press smaller than 48 | 106 | **0** in English. 2 in Hindi, 47.7 wide (`nuStops`, nurse) | 48 (Android) |
 | Titles that are cut off, English and Hindi | 3 | **0** | |
-| Parts to press with only a soft edge | 365 of 874 | 769 of 2,204 | |
-| Of these, with no word inside, only a picture | 144 | 330 | |
+| Parts to press with only a soft edge | 365 of 874 | 770 of 2,224 | |
+| Of these, with no word inside, only a picture | 144 | 328 | |
 | Contrast of that edge in a room | 1.27 to 1 | 1.27 to 1 | 3 to 1 |
 | The same edges with "Clear edges" on | no switch | **3.5 to 1** | 3 to 1 |
 | Small grey words, in a room | 6.7 to 1, good | not measured again | 4.5 to 1 |
@@ -39,7 +39,7 @@ _Screens of the first measurement. Pairs: as it is, then with clear edges. Top r
 
 ## What was fixed
 
-All five are built and measured, in pull requests 16 and 17, and still hold in 19. Not merged yet.
+All five are built and measured, in pull requests 16 and 17, and still hold in build 6. Not merged yet.
 
 1. Things that do nothing are flat. Only things to press have relief.
 2. A switch **Clear edges** in the app, on every phone. Before, clear edges came only with the phone's high-contrast setting, on iPhones and on Android 14 or newer.

@@ -54,9 +54,9 @@ Steps for the app file:
 
    | File | For | Size |
    |---|---|---|
-   | *EaseMyDisease-build-5* | Patients | 45 MB |
-   | *EMD-Doctor-build-5* | Doctors, and task 5 of the patients | 44 MB |
-   | *EMD-Reception-build-5* | The helper in task 2 | 44 MB |
+   | *EaseMyDisease-build-6* | Patients | 45 MB |
+   | *EMD-Doctor-build-6* | Doctors, and task 5 of the patients | 44 MB |
+   | *EMD-Reception-build-6* | The helper in task 2 | 44 MB |
 
    The Owner and Nurse apps are not part of this test.
 3. Tap a file, allow "install unknown apps" for the app you opened it from, and install.
@@ -66,7 +66,7 @@ The files have no permission to use the internet, so nothing that people type ca
 
 Google already blocks unknown apps in four countries, not in India. The rest of the world follows in 2027 ([Google's questions page](https://developer.android.com/developer-verification/guides/faq), checked 28 Dec 2026). If the phone refuses, installing by cable with Google's `adb` tool stays allowed.
 
-Build 5 is made from pull request 19 (`816d9a6`), which holds all app changes so far. The files are in the project files, folder `five-apps/apk`, the pictures in `app-test`, never in this repo. Note the build number on each sheet.
+Build 6 is made from pull requests 23 and 26 together (`c1cab64` and `a73fe58`). They hold all app changes so far, except the trial of the 3D body (pull request 25). The files are in the project files, folder `five-apps/apk`, the pictures in `app-test`, never in this repo. Note the build number on each sheet.
 
 **Hold the word SAMPLE in the top corner** to open the test panel. It switches Hindi, clear edges, offline and more, and opens any screen.
 
@@ -82,7 +82,7 @@ The [tech page](../architecture.md) names this as its open risk: nobody has time
 
 - [ ] The app opens in under 3 seconds (goal in the PRD)
 - [ ] Home, Medicines and Records scroll without jerks
-- [ ] Every task below can be done. On 30 Dec 2026 all 13 worked in automated taps on the code of build 5, in English, not on a phone
+- [ ] Every task below can be done. On 30 Dec 2026 all 13 worked in automated taps on the code of build 6, in English, not on a phone
 - [ ] Next to a window you can still read the small grey words
 - [ ] In flight mode nothing breaks
 - [ ] Call 112 in the app opens nothing on the phone. If the phone's own dialler opens, do not use this build: a phone without a SIM card can still reach 112
@@ -107,9 +107,9 @@ The exact words are in the [session sheets](app-test-sheets.pdf). 🔴 marks a t
 
 | Patient | Done when |
 |---|---|
-| 1. Get into the app | They reach the first page |
+| 1. Get into the app | They reach the first page. No code is sent to the phone. Who picks Email or ABHA needs a code: it is always 123456 |
 | 2. 🔴 Say that you took a medicine | The right dose is marked once, and they know it |
-| 3. 🔴 Find when and how much of the next one | They say the right time and the right number |
+| 3. 🔴 Find when and how much of the next one | They say the right time and the right number. The list on Home shows the time only. The number is on the page of the medicine |
 | 4. Write down a sugar reading | 118 is saved, and they can say if it is high |
 | 5. 🔴 Answer the clinic's check-in, feeling worse | It is sent, and they noticed what to do in an emergency |
 | 6. 🔴 Stop a doctor from seeing your records | It is stopped, not only looked at |
