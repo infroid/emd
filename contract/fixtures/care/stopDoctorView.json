@@ -1,0 +1,137 @@
+{
+  "id": "dv1",
+  "doctor": {
+    "id": "rao",
+    "name": "Dr. Amita Rao",
+    "speciality": "cardiology",
+    "hospital": "Lakeside Hospital",
+    "verified": true
+  },
+  "patient": {
+    "name": "Aarav Patel",
+    "age": 35,
+    "sex": "male",
+    "allergies": [
+      "Penicillin",
+      "Peanuts"
+    ]
+  },
+  "format": "link",
+  "page": {
+    "period": {
+      "from": "2026-05-22",
+      "to": "2026-06-12"
+    },
+    "measures": [
+      {
+        "measure": "fasting_glucose",
+        "unit": "mg/dL",
+        "value": 112,
+        "valueBefore": 121,
+        "readings": 14,
+        "trend": [
+          {
+            "at": "2026-05-22T02:10:00Z",
+            "value": 121
+          },
+          {
+            "at": "2026-05-24T02:10:00Z",
+            "value": 118
+          },
+          {
+            "at": "2026-05-25T02:10:00Z",
+            "value": 124
+          },
+          {
+            "at": "2026-05-27T02:10:00Z",
+            "value": 115
+          },
+          {
+            "at": "2026-05-29T02:10:00Z",
+            "value": 117
+          },
+          {
+            "at": "2026-05-31T02:10:00Z",
+            "value": 112
+          },
+          {
+            "at": "2026-06-01T02:10:00Z",
+            "value": 119
+          },
+          {
+            "at": "2026-06-03T02:10:00Z",
+            "value": 114
+          },
+          {
+            "at": "2026-06-05T02:10:00Z",
+            "value": 116
+          },
+          {
+            "at": "2026-06-07T02:10:00Z",
+            "value": 111
+          },
+          {
+            "at": "2026-06-09T02:10:00Z",
+            "value": 113
+          },
+          {
+            "at": "2026-06-10T02:10:00Z",
+            "value": 116
+          },
+          {
+            "at": "2026-06-11T02:10:00Z",
+            "value": 110
+          },
+          {
+            "at": "2026-06-12T02:10:00Z",
+            "value": 112
+          }
+        ],
+        "target": {
+          "low": 80,
+          "high": 110
+        }
+      },
+      {
+        "measure": "blood_pressure",
+        "unit": "mmHg",
+        "value": 124,
+        "secondValue": 79,
+        "readings": 9
+      },
+      {
+        "measure": "doses_taken",
+        "value": 0.92,
+        "readings": 100
+      },
+      {
+        "measure": "weight",
+        "unit": "kg",
+        "value": 78,
+        "valueBefore": 78.4,
+        "readings": 4
+      }
+    ],
+    "notes": [
+      {
+        "kind": "symptom",
+        "about": "dizziness",
+        "days": [
+          "2026-06-08",
+          "2026-06-09"
+        ],
+        "words": "Before food"
+      },
+      {
+        "kind": "test_due",
+        "about": "hba1c",
+        "days": [
+          "2026-02-20"
+        ]
+      }
+    ]
+  },
+  "startedAt": "2026-06-12T07:35:00Z",
+  "endsAt": "2026-06-13T07:35:00Z",
+  "stoppedAt": "2026-06-12T09:00:00Z"
+}

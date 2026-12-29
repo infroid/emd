@@ -1,0 +1,19 @@
+swagger_parser:
+  schema_path: ../../../contract/openapi.json
+  output_directory: lib/src/generated
+  generation:
+    root_api_class_name: EmdApi
+    http_client: dio
+    serializer: plain
+    # an enum in the contract is a promise: a value the app does not know is a fault, not a guess
+    unknown_enum_values: reject
+    page_width: 120
+    type_mappings:
+      - type: string
+        format: date
+        dart_type: Day
+        import: package:emd_api/src/day.dart
+        codec:
+          import: package:emd_api/src/day.dart
+          from_json: dayFromJson
+          to_json: dayToJson

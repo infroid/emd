@@ -1,0 +1,1222 @@
+# A small clinic: its day, a visit with the drafted prescription, the replies of patients after it, and the patient's side of the visit.
+# The clinic is one tenant, so its paths start with /clinics/{clinicId}. The patient's side starts with /my-visits.
+#
+# What holds everywhere in this part:
+#   1. AI writes down, translates and sorts. It adds no medicine, dose, test or diagnosis that the doctor did not say, it never signs,
+#      and it never sends advice to a patient.
+#   2. The checks before signing, the red flags, the questions of the check-in and every clinical value in the samples are samples:
+#      a clinician has to check them.
+#   3. `clinic_not_found` is also the answer for somebody who does not work at that clinic, and `visit_not_found` for a visit of others.
+#   4. Reminders for each dose stay on the phone of the patient. Who opened a record is in the area `records`.
+paths:
+  # The day
+  /clinics/{clinicId}/day:
+    get:
+      operationId: getClinicDay
+      tags: [clinic]
+      summary: Today at the clinic, who is next and who comes after
+      description: "Codes: `clinic_not_found`."
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The day
+          content: { application/json: { schema: { $ref: "#/components/schemas/ClinicDay" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits:
+    post:
+      operationId: addWalkIn
+      tags: [clinic]
+      summary: Put somebody who walked in at the end of the queue
+      description: |
+        The visit gets the time `nextFreeAt` of the day, or the next one if that has gone. The person is here and the fee is open.
+        Codes: `clinic_not_found`, `invalid_fields` with `fields` holding `required` (name).
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AddWalkInRequest" } } }
+      responses:
+        "201":
+          description: The new place in the queue
+          content: { application/json: { schema: { $ref: "#/components/schemas/QueuedVisit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # One visit
+  /clinics/{clinicId}/visits/{visitId}:
+    get:
+      operationId: getClinicVisit
+      tags: [clinic]
+      summary: One visit, for the consultation and the prescription
+      description: |
+        What comes from the patient's own records is only in here while they share it with the clinic.
+        Codes: `clinic_not_found`, `visit_not_found`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The visit
+          content: { application/json: { schema: { $ref: "#/components/schemas/ClinicVisit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits/{visitId}/next:
+    post:
+      operationId: takeNext
+      tags: [clinic]
+      summary: Take somebody next, ahead of the others
+      description: |
+        The others keep their order and their times. Nothing changes when they are next already.
+        Codes: `clinic_not_found`, `visit_not_found`, `not_here_yet`, `visit_signed`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The day with the queue in its new order
+          content: { application/json: { schema: { $ref: "#/components/schemas/ClinicDay" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits/{visitId}/recording-consent:
+    put:
+      operationId: setRecordingConsent
+      tags: [clinic]
+      summary: Write down whether the patient agrees that this visit is recorded
+      description: |
+        The doctor asks first and enters the answer. Without a yes nothing may be recorded. A no after a yes stops it and deletes the
+        audio and the transcript at once. Lines that are on the draft already stay there for the doctor to check.
+        A lawyer has to check this rule.
+        Codes: `clinic_not_found`, `visit_not_found`, `visit_signed`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SetRecordingConsentRequest" } } }
+      responses:
+        "200":
+          description: The visit with the answer
+          content: { application/json: { schema: { $ref: "#/components/schemas/ClinicVisit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits/{visitId}/recordings:
+    post:
+      operationId: draftFromRecording
+      tags: [clinic]
+      summary: Send what was recorded and get the transcript and the draft
+      description: |
+        For each stretch of recording. It is added to the transcript, and what the doctor said becomes lines on the draft. Lines that the
+        doctor typed or changed stay as they are. When nothing was understood, the visit comes back without new lines.
+        This can take longer than other calls.
+        Codes: `clinic_not_found`, `visit_not_found`, `recording_not_agreed`, `visit_signed`, `file_too_big`, `file_type_not_accepted`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { multipart/form-data: { schema: { $ref: "#/components/schemas/VisitAudioUpload" } } }
+      responses:
+        "200":
+          description: The visit with its transcript and its draft
+          content: { application/json: { schema: { $ref: "#/components/schemas/ClinicVisit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits/{visitId}/allergies:
+    put:
+      operationId: recordAllergies
+      tags: [clinic]
+      summary: Write down what the patient says about allergies
+      description: |
+        Replaces what the clinic had, and the draft is checked again.
+        Codes: `clinic_not_found`, `visit_not_found`, `visit_signed`, `invalid_fields` with `fields` holding `required` (names, when the
+        status is `known`) or `pick_one` (status, when it is `not_asked`).
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/PatientAllergies" } } }
+      responses:
+        "200":
+          description: The visit with the allergies and the checked draft
+          content: { application/json: { schema: { $ref: "#/components/schemas/ClinicVisit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits/{visitId}/draft:
+    put:
+      operationId: saveVisitDraft
+      tags: [clinic]
+      summary: Save the prescription and the doctor's own note, not signed yet
+      description: |
+        Replaces the whole draft, so a line that is left out is removed. A failed check never refuses the saving: it is in `problems`
+        of the answer, and only signing waits for it. The patient sees nothing of a draft.
+        Codes: `clinic_not_found`, `visit_not_found`, `visit_signed`, `invalid_fields` with `fields` such as `medicines.0.name` holding
+        `required` (only the name of a medicine or a diagnosis).
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SaveVisitDraftRequest" } } }
+      responses:
+        "200":
+          description: The draft as it is now, checked
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitDraft" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits/{visitId}/signature:
+    post:
+      operationId: signPrescription
+      tags: [clinic]
+      summary: Sign the prescription and send it to the patient
+      description: |
+        Only the doctor can do this, after seeing every line. It cannot be taken back. The patient gets the link to the visit, the next
+        visit is booked, the audio is deleted, and the visit leaves the queue and counts as seen.
+        Codes, in this order: `clinic_not_found`, `visit_not_found`, `not_the_doctor` (the person signed in is not the doctor of this
+        visit), `visit_signed`, `draft_changed` (not the version that was on the screen, so show the draft again), then the codes of
+        `DraftProblemCode`. After each of them nothing was signed or sent.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SignPrescriptionRequest" } } }
+      responses:
+        "200":
+          description: The visit with `signedAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/ClinicVisit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits/{visitId}/code:
+    post:
+      operationId: makeVisitCode
+      tags: [clinic]
+      summary: A code that the patient scans at the desk to get the visit without the app
+      description: |
+        A new code ends the one before. The address holds no health data. Codes: `clinic_not_found`, `visit_not_found`, `not_signed`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The code
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitCode" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # After the visit
+  /clinics/{clinicId}/follow-ups:
+    get:
+      operationId: getFollowUps
+      tags: [clinic]
+      summary: Replies of patients, refill requests and who is on track
+      description: |
+        Everything that is open, and what was done in the last 7 days: that has a `doneAt`, `approvedAt` or `readAt`.
+        Somebody who did not answer is in none of the lists, so silence never reads as fine.
+        Codes: `clinic_not_found`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The three lists
+          content: { application/json: { schema: { $ref: "#/components/schemas/FollowUps" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/replies/{replyId}/calls:
+    post:
+      operationId: noteReplyCall
+      tags: [clinic]
+      summary: Write down that the clinic called the patient
+      description: |
+        The phone makes the call. This only keeps the moment, and the reply stays open.
+        Codes: `clinic_not_found`, `reply_not_found`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: replyId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The reply with `calledAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/PatientReply" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/replies/{replyId}/seen:
+    post:
+      operationId: noteReplySeen
+      tags: [clinic]
+      summary: Somebody at the clinic has seen a possible red flag
+      description: |
+        Until then it rings on the phone of the doctor, then on the one of the second contact. The first time counts, and the reply stays
+        open. How often and how loud is for a clinician to confirm. Codes: `clinic_not_found`, `reply_not_found`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: replyId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The reply with `seenAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/PatientReply" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/call-list/{visitId}/calls:
+    post:
+      operationId: noteCheckInCall
+      tags: [clinic]
+      summary: Write down that somebody without the app was called for the check-in
+      description: |
+        The phone makes the call. This only keeps the moment. Codes: `clinic_not_found`, `visit_not_found`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The person with `calledAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/PatientToCall" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/replies/{replyId}/messages:
+    post:
+      operationId: sendReplyMessage
+      tags: [clinic]
+      summary: Write to the patient, in the doctor's own words
+      description: |
+        Shows in the app of the patient as it was typed. The reply stays open.
+        Codes: `clinic_not_found`, `reply_not_found`, `message_empty`, `follow_up_off` (the patient has stopped messages, so call).
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: replyId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SendReplyMessageRequest" } } }
+      responses:
+        "201":
+          description: The reply with the new message at the end of `messages`
+          content: { application/json: { schema: { $ref: "#/components/schemas/PatientReply" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/replies/{replyId}/visit-offer:
+    post:
+      operationId: offerVisit
+      tags: [clinic]
+      summary: Offer the patient a visit today
+      description: |
+        Holds the next free time of today and asks the patient in the app. The reply stays open, also after a yes.
+        Codes: `clinic_not_found`, `reply_not_found`, `already_offered`, `no_time_today`, `follow_up_off` (the patient has stopped
+        messages, so call).
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: replyId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      responses:
+        "201":
+          description: The reply with `offeredVisit`
+          content: { application/json: { schema: { $ref: "#/components/schemas/PatientReply" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/replies/{replyId}/done:
+    put:
+      operationId: setReplyDone
+      tags: [clinic]
+      summary: Mark a reply as done, or put it back
+      description: |
+        Only this closes a reply. A call, a message or an offer does not. Setting what it already is changes nothing and works.
+        Codes: `clinic_not_found`, `reply_not_found`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: replyId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SetReplyDoneRequest" } } }
+      responses:
+        "200":
+          description: The reply, with `doneAt` or without it
+          content: { application/json: { schema: { $ref: "#/components/schemas/PatientReply" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/refill-requests/approve:
+    post:
+      operationId: approveRefills
+      tags: [clinic]
+      summary: Approve one or more refills
+      description: |
+        All of them or none. The patients are told. One that is approved already stays as it is.
+        Codes: `clinic_not_found`, `not_the_doctor`, `none_chosen`, `refill_not_found`.
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ApproveRefillsRequest" } } }
+      responses:
+        "200":
+          description: The approved ones
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ClinicRefillRequest" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/on-track/read:
+    post:
+      operationId: readOnTrack
+      tags: [clinic]
+      summary: Mark the patients who are on track as read
+      description: "Codes: `clinic_not_found`."
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ReadOnTrackRequest" } } }
+      responses:
+        "200":
+          description: The group that was read
+          content: { application/json: { schema: { $ref: "#/components/schemas/OnTrackGroup" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/patients/{patientId}/shared-page:
+    get:
+      operationId: getSharedPatientPage
+      tags: [clinic]
+      summary: The one page that a patient shares with the clinic
+      description: |
+        The phone of the patient made the page from its own readings, the patient saw it and shared it (`shareDoctorView` in `care`).
+        The clinic gets this page and not the readings behind it. Each opening goes into the patient's log of who saw their records.
+        Codes: `clinic_not_found`, `page_not_shared` (never shared, stopped or ended).
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: patientId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The page
+          content: { application/json: { schema: { $ref: "#/components/schemas/SharedPatientPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # The patient's side
+  /my-visits/{visitId}:
+    get:
+      operationId: getMyVisit
+      tags: [clinic]
+      summary: The visit for the patient, what to take and what comes next
+      description: |
+        There is one as soon as the doctor has signed. The id comes with the link that the patient gets then.
+        Codes: `visit_not_found`.
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The visit
+          content: { application/json: { schema: { $ref: "#/components/schemas/MyVisit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /my-visits/{visitId}/check-ins:
+    post:
+      operationId: sendCheckIn
+      tags: [clinic]
+      summary: Tell the doctor how it is going after the visit
+      description: |
+        Becomes a reply in the clinic's follow-ups. It is taken before the day too, and again and again, because somebody who gets worse has
+        to get through. It is not an emergency call, and an answer here does not mean that a doctor has read it.
+        Codes: `visit_not_found`.
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SendCheckInRequest" } } }
+      responses:
+        "201":
+          description: The check-in with the answer as it was sent
+          content: { application/json: { schema: { $ref: "#/components/schemas/MyVisitCheckIn" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /my-visits/{visitId}/sharing:
+    get:
+      operationId: getMyVisitSharing
+      tags: [clinic]
+      summary: Who can see the patient's records because of this visit
+      description: "Only what is open now. Shares by ABHA consent are in `abha`, the others in `records`. Codes: `visit_not_found`."
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The shares, and the consent to reminders and check-ins
+          content: { application/json: { schema: { $ref: "#/components/schemas/MyVisitSharing" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /my-visits/{visitId}/sharing/{shareId}:
+    put:
+      operationId: changeMyVisitShare
+      tags: [clinic]
+      summary: Change which kinds of record a share covers
+      description: |
+        Never more than was asked for. The end stays the same. A kind that is taken away can no longer be opened from now on.
+        Codes: `visit_not_found`, `share_not_found` (also when it has ended), `kinds_empty` (to share nothing, withdraw),
+        `more_than_asked` (a kind that is not in `askedKinds`, or there are none).
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+        - { name: shareId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ChangeMyVisitShareRequest" } } }
+      responses:
+        "200":
+          description: The share as it is now
+          content: { application/json: { schema: { $ref: "#/components/schemas/MyVisitShare" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: withdrawMyVisitShare
+      tags: [clinic]
+      summary: Withdraw a share now
+      description: |
+        Stops every opening from now on, for the clinic also of a page that the patient shares with it (`getSharedPatientPage`). What was
+        seen or saved before cannot be called back, and the clinic keeps its own notes.
+        Codes: `visit_not_found`, `share_not_found` (also when it has ended).
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+        - { name: shareId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The share with `withdrawnAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/MyVisitShare" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /my-visits/{visitId}/follow-up-consent:
+    put:
+      operationId: setFollowUpConsent
+      tags: [clinic]
+      summary: Allow reminders and check-ins of the clinic, or stop them
+      description: |
+        Off means that the clinic sends no more messages about this visit. A check-in that the patient sends anyway still arrives.
+        Codes: `visit_not_found`.
+      parameters:
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SetFollowUpConsentRequest" } } }
+      responses:
+        "200":
+          description: The consent as it is now
+          content: { application/json: { schema: { $ref: "#/components/schemas/FollowUpConsent" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /my-visits/sample-chat:
+    get:
+      operationId: getSampleChat
+      tags: [clinic]
+      summary: What the chat with a clinic looks like to a patient
+      description: |
+        A made-up check-in three days after a visit, with what follows after each button. Nothing is sent, booked or shared. No codes of
+        its own.
+      responses:
+        "200":
+          description: The conversation
+          content: { application/json: { schema: { $ref: "#/components/schemas/SampleChat" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # Without the app: the booking page of the clinic, and the code that a patient scans after the visit
+  /booking-pages/{clinicId}:
+    get:
+      operationId: getBookingPage
+      tags: [clinic]
+      security: []
+      summary: The page of a clinic on the website, with its free times
+      description: "Codes: `clinic_not_found`."
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The page
+          content: { application/json: { schema: { $ref: "#/components/schemas/BookingPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /booking-pages/{clinicId}/bookings:
+    post:
+      operationId: bookFromPage
+      tags: [clinic]
+      security: []
+      summary: Book a visit with a name and a phone number, without an account
+      description: |
+        The fee is paid at the clinic or with UPI. Codes: `clinic_not_found`, `time_taken` (load the page again), `invalid_fields` with
+        `fields` holding `required` (name) or `invalid` (phone).
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/BookFromPageRequest" } } }
+      responses:
+        "201":
+          description: The booking
+          content: { application/json: { schema: { $ref: "#/components/schemas/PageBooking" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /booking-pages/{clinicId}/bookings/{bookingId}/cancel:
+    post:
+      operationId: cancelPageBooking
+      tags: [clinic]
+      security: []
+      summary: Cancel a visit booked on the page
+      description: "Only whoever booked knows the id. The time is free again. Codes: `booking_not_found`."
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: bookingId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The booking with `cancelledAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/PageBooking" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /visit-codes/{code}:
+    post:
+      operationId: openVisitCode
+      tags: [clinic]
+      security: []
+      summary: Open the visit behind a scanned code
+      description: |
+        Works once, until its end, and only with the year of birth. How long, how many tries, and whether this is enough proof is for a
+        lawyer to confirm. Codes: `code_ended` (used, too old or too many tries), `wrong_year`.
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/OpenVisitCodeRequest" } } }
+      responses:
+        "200":
+          description: Which visit to open
+          content: { application/json: { schema: { $ref: "#/components/schemas/OpenedVisit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+components:
+  schemas:
+    # The day
+    ClinicDay:
+      type: object
+      required: [date, doctor, seen, queue, nextFreeAt]
+      properties:
+        date: { type: string, format: date }
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        seen: { type: integer, description: Visits signed today }
+        queue:
+          type: array
+          description: "Everybody still to be seen. The first one is next, whatever the times say. Waiting are those with `here`"
+          items: { $ref: "#/components/schemas/QueuedVisit" }
+        nextFreeAt: { type: string, format: date-time, description: The time that a walk-in would get }
+    QueuedVisit:
+      type: object
+      required: [id, startsAt, bookedBy, here]
+      properties:
+        id: { type: string, description: Id of the visit }
+        startsAt: { type: string, format: date-time }
+        name: { type: string, description: "Left out: a walk-in whose name nobody has asked yet" }
+        age: { type: integer }
+        sex: { $ref: "#/components/schemas/PatientSex" }
+        reason: { type: string, description: "In the words of the patient or the desk. Left out: not said" }
+        bookedBy: { $ref: "#/components/schemas/VisitSource" }
+        fee: { $ref: "#/components/schemas/VisitFee" }
+        here: { type: boolean, description: The patient has arrived }
+    PatientSex:
+      type: string
+      enum: [female, male, other]
+    VisitSource:
+      type: string
+      enum: [app, website, walk_in]
+    VisitFee:
+      type: object
+      description: "`waiting` means that it is still due. Without a fee, none is recorded"
+      required: [amountPaise, state]
+      properties:
+        amountPaise: { type: integer }
+        state: { $ref: "common.yaml#/components/schemas/PaymentState" }
+    AddWalkInRequest:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        reason: { type: string }
+
+    # One visit
+    ClinicVisit:
+      type: object
+      required: [id, doctor, registrationNumber, allergies, recordedSeconds, transcript, offeredDiagnoses, offeredTests, draft]
+      properties:
+        id: { type: string }
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        registrationNumber: { type: string, description: "Of the doctor, as it is printed on the prescription. Shown before signing" }
+        patientId: { type: string, description: "Left out: the clinic has no file of them yet" }
+        name: { type: string }
+        age: { type: integer }
+        sex: { $ref: "#/components/schemas/PatientSex" }
+        reason: { type: string }
+        allergies: { $ref: "#/components/schemas/PatientAllergies" }
+        history: { $ref: "#/components/schemas/VisitHistory" }
+        recordingConsent: { $ref: "#/components/schemas/RecordingConsent" }
+        recordedSeconds: { type: integer, description: How much was recorded so far }
+        transcript: { type: array, description: Empty when nothing was heard yet, items: { $ref: "#/components/schemas/TranscriptTurn" } }
+        offeredDiagnoses:
+          type: array
+          description: "To choose from with a tap: conditions on file and what the doctor said. Only `draft.diagnoses` goes on the prescription"
+          items: { $ref: "#/components/schemas/VisitDiagnosis" }
+        offeredTests: { type: array, description: "Common tests to choose from with a tap. Never ordered by themselves", items: { type: string } }
+        draft: { $ref: "#/components/schemas/VisitDraft" }
+        signedAt: { type: string, format: date-time, description: "Signed and sent. From then on nothing changes any more" }
+        audioDeletedAt: { type: string, format: date-time }
+    PatientAllergies:
+      type: object
+      required: [status, names]
+      properties:
+        status: { $ref: "#/components/schemas/AllergyStatus" }
+        names: { type: array, description: "Medicines, for example penicillin. Empty unless `known`", items: { type: string } }
+    AllergyStatus:
+      type: string
+      description: "`not_asked` never means that there is none. The doctor has to ask before signing"
+      enum: [not_asked, none_known, known]
+    VisitHistory:
+      type: object
+      description: "What the clinic knows from before. Left out: nothing"
+      required: [conditions, medicines, readings]
+      properties:
+        lastVisitOn: { type: string, format: date }
+        conditions: { type: array, items: { type: string } }
+        medicines: { type: array, description: What they took before this visit, items: { $ref: "#/components/schemas/PrescribedMedicine" } }
+        readings: { type: array, items: { $ref: "#/components/schemas/ClinicReading" } }
+    ClinicReading:
+      type: object
+      required: [measure, value, unit, measuredOn]
+      properties:
+        measure: { type: string, description: "Key in the list of measures of the app, for example `hba1c` or `blood_pressure`" }
+        value: { type: number }
+        secondValue: { type: number, description: The lower number of a blood pressure }
+        unit: { type: string }
+        measuredOn: { type: string, format: date }
+    RecordingConsent:
+      type: object
+      description: |
+        The patient's answer to: may this visit be recorded? The recipient is this clinic, the kind is the audio of this one visit, and
+        the end is the signature, at the latest `until`. Left out: not asked yet, so nothing may be recorded.
+      required: [agreed, asked, answeredAt, until]
+      properties:
+        agreed: { type: boolean }
+        asked: { $ref: "#/components/schemas/RecordingConsentAsked" }
+        answeredAt: { type: string, format: date-time }
+        until: { type: string, format: date-time, description: "The audio is deleted when the doctor signs, and at this moment if nobody signs" }
+    RecordingConsentAsked:
+      type: string
+      description: "`at_check_in`: answered on arrival. `in_the_visit`: the doctor asked and entered the answer"
+      enum: [at_check_in, in_the_visit]
+    SetRecordingConsentRequest:
+      type: object
+      required: [agreed]
+      properties:
+        agreed: { type: boolean }
+    VisitAudioUpload:
+      type: object
+      required: [audio]
+      properties:
+        audio: { type: string, format: binary, description: "One stretch of recording (M4A, OGG or WAV), 50 MB at most" }
+    TranscriptTurn:
+      type: object
+      description: "One person speaking, in the language they spoke. A machine wrote it down, so it can be wrong"
+      required: [speaker, spans]
+      properties:
+        speaker: { $ref: "#/components/schemas/TranscriptSpeaker" }
+        spans:
+          type: array
+          description: "The text in pieces. Put together without spaces in between, they are the whole"
+          items: { $ref: "#/components/schemas/TranscriptSpan" }
+    TranscriptSpeaker:
+      type: string
+      enum: [patient, doctor]
+    TranscriptSpan:
+      type: object
+      required: [text, matters]
+      properties:
+        text: { type: string }
+        matters: { type: boolean, description: "A reading, a symptom, a medicine, a dose or a date: shown strong" }
+
+    # The prescription
+    VisitDraft:
+      type: object
+      required: [version, medicines, diagnoses, tests, remindPatient, problems]
+      properties:
+        version: { type: integer, description: Goes up with every change. Signing names the one on the screen }
+        clinicNote: { type: string, description: "The doctor's own note. Only the clinic sees it, it is never on the prescription" }
+        medicines: { type: array, items: { $ref: "#/components/schemas/DraftMedicine" } }
+        diagnoses: { type: array, items: { $ref: "#/components/schemas/VisitDiagnosis" } }
+        tests: { type: array, items: { type: string } }
+        testsInMonths: { type: integer, description: "When to do the tests. Left out: now, or there are none" }
+        advice: { type: string, description: In the words of the doctor }
+        nextVisitInDays: { type: integer, description: "The app offers 7, 14 and 30. Left out: no next visit" }
+        remindPatient: { type: boolean, description: "Remind the patient of the next visit, if they allow messages" }
+        problems:
+          type: array
+          description: What stops the signature. Empty means ready to sign
+          items: { $ref: "#/components/schemas/DraftProblem" }
+    SaveVisitDraftRequest:
+      type: object
+      description: The fields mean the same as in `VisitDraft`
+      required: [medicines, diagnoses, tests, remindPatient]
+      properties:
+        clinicNote: { type: string }
+        medicines: { type: array, items: { $ref: "#/components/schemas/DraftMedicineInput" } }
+        diagnoses: { type: array, items: { $ref: "#/components/schemas/VisitDiagnosis" } }
+        tests: { type: array, items: { type: string } }
+        testsInMonths: { type: integer }
+        advice: { type: string }
+        nextVisitInDays: { type: integer }
+        remindPatient: { type: boolean }
+    DraftMedicine:
+      type: object
+      required: [id, medicine, source, comparedToLast]
+      properties:
+        id: { type: string }
+        medicine: { $ref: "#/components/schemas/PrescribedMedicine" }
+        source: { $ref: "#/components/schemas/DraftMedicineSource" }
+        said: { type: string, description: "The doctor's words that this line comes from. Only with `dictated`" }
+        comparedToLast: { $ref: "#/components/schemas/MedicineComparison" }
+        change: { $ref: "#/components/schemas/DoseChange" }
+    DraftMedicineInput:
+      type: object
+      required: [medicine, changeConfirmed]
+      properties:
+        id: { type: string, description: "Left out: a new line, typed by the doctor" }
+        medicine: { $ref: "#/components/schemas/PrescribedMedicine" }
+        changeConfirmed:
+          type: boolean
+          description: |
+            The doctor has seen `change` and says that it is right. It only counts for a line that is sent exactly as the last answer had it.
+            Any other line with a change comes back unconfirmed.
+    DraftMedicineSource:
+      type: string
+      description: "`dictated`: heard in this visit. `last_prescription`: goes on as before. `typed`: entered by the doctor"
+      enum: [dictated, last_prescription, typed]
+    MedicineComparison:
+      type: string
+      description: Against the last prescription of this clinic
+      enum: [new, changed, same]
+    DoseChange:
+      type: object
+      description: |
+        The medicine or its dose is not what it was, so it needs a yes of its own before signing. Left out: nothing to confirm.
+        The totals of a day are only there when the server is sure of them.
+      required: [against, was, confirmed]
+      properties:
+        against: { $ref: "#/components/schemas/DoseChangeBase" }
+        was: { $ref: "#/components/schemas/PrescribedMedicine" }
+        wasPerDay: { $ref: "#/components/schemas/DailyDose" }
+        nowPerDay: { $ref: "#/components/schemas/DailyDose" }
+        confirmed: { type: boolean }
+    DoseChangeBase:
+      type: string
+      description: "`last_prescription`: other than the last time. `draft`: the doctor changed what the draft had heard"
+      enum: [last_prescription, draft]
+    DailyDose:
+      type: object
+      description: All of one medicine in a day
+      required: [amount, unit]
+      properties:
+        amount: { type: number }
+        unit: { type: string, description: For example mg }
+    PrescribedMedicine:
+      type: object
+      description: |
+        One line of a prescription. When to take it is in `times` and `food`, so the app can say it in the language of the patient. What does
+        not fit there is in `instructions`. A line is complete with a strength, with `times` or `instructions`, and with `days` or `ongoing`.
+        Only a line on a draft can be incomplete, because nothing is filled in that the doctor did not say.
+      required: [name, ongoing]
+      properties:
+        name: { type: string }
+        strength: { type: string, description: "As on the pack, for example 500 mg" }
+        amount: { type: number, description: "Each time, in `unit`" }
+        unit: { $ref: "#/components/schemas/PrescribedUnit" }
+        times: { type: array, description: In the order of the day, items: { $ref: "#/components/schemas/PrescribedTime" } }
+        food: { $ref: "#/components/schemas/PrescribedFood" }
+        days: { type: integer, description: For how long }
+        ongoing: { type: boolean, description: "Goes on until the doctor stops it, so there are no `days`. Never set because the days are missing" }
+        instructions: { type: string, description: "In the words of the doctor, not translated" }
+    PrescribedUnit:
+      type: string
+      description: The same words as `MedicineUnit` in `medicines`
+      enum: [tablet, capsule, lozenge, suppository, patch, drop, puff, spray, ml, g, unit, dose]
+    PrescribedTime:
+      type: string
+      enum: [morning, midday, evening, night]
+    PrescribedFood:
+      type: string
+      description: "Left out: nothing was said about food"
+      enum: [before_food, with_food, after_food]
+    VisitDiagnosis:
+      type: object
+      required: [name, suspected]
+      properties:
+        name: { type: string, description: In the words of the doctor }
+        suspected: { type: boolean, description: "Not confirmed. The app always says so next to the name" }
+    DraftProblem:
+      type: object
+      required: [code]
+      properties:
+        code: { $ref: "#/components/schemas/DraftProblemCode" }
+        draftMedicineId: { type: string, description: "The line, for `line_incomplete`, `change_not_confirmed` and `allergy_hit`" }
+        allergy: { type: string, description: "The allergy that was hit, for `allergy_hit`" }
+    DraftProblemCode:
+      type: string
+      description: |
+        In the order in which `signPrescription` answers them.
+        `nothing_written`: no medicine, no test and no advice.
+        `line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.
+        `change_not_confirmed`: see `DoseChange`.
+        `allergy_hit`: the name fits an allergy, or a group such as penicillin. Only names are compared. Brand names, and medicines that
+        do not go together, are not checked, and the app says so.
+        `allergies_not_asked`: there is a medicine, and nobody has asked about allergies.
+        A clinician has to check these rules and the groups.
+      enum: [nothing_written, line_incomplete, change_not_confirmed, allergy_hit, allergies_not_asked]
+    SignPrescriptionRequest:
+      type: object
+      required: [version]
+      properties:
+        version: { type: integer, description: The `version` of the draft that the doctor has on the screen }
+
+    # After the visit
+    FollowUps:
+      type: object
+      required: [replies, toCall, refillRequests, onTrack]
+      properties:
+        replies:
+          type: array
+          description: "Possible red flags first, then the ones that wait longest. Done ones last"
+          items: { $ref: "#/components/schemas/PatientReply" }
+        toCall:
+          type: array
+          description: "Whose check-in is due today and who neither has the app nor scanned the code, so only a call reaches them"
+          items: { $ref: "#/components/schemas/PatientToCall" }
+        refillRequests: { type: array, items: { $ref: "#/components/schemas/ClinicRefillRequest" } }
+        onTrack: { type: array, description: "At most one group that is not read yet, first", items: { $ref: "#/components/schemas/OnTrackGroup" } }
+    PatientToCall:
+      type: object
+      required: [visitId, name, visitedOn]
+      properties:
+        visitId: { type: string }
+        name: { type: string }
+        phone: { type: string, description: "With the country code and no spaces. Left out: the clinic has none" }
+        visitedOn: { type: string, format: date }
+        calledAt: { type: string, format: date-time, description: The last call of the clinic }
+    PatientReply:
+      type: object
+      required: [id, name, visitedOn, repliedAt, flag, symptoms, startedMedicines, messages]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        age: { type: integer }
+        phone: { type: string, description: "To call them, with the country code and no spaces" }
+        visitedOn: { type: string, format: date, description: The visit that the reply is about }
+        repliedAt: { type: string, format: date-time }
+        flag: { $ref: "#/components/schemas/ReplyFlag" }
+        feeling: { $ref: "#/components/schemas/CheckInFeeling" }
+        words: { $ref: "#/components/schemas/TranslatedText" }
+        symptoms: { type: array, description: "Why it is here, from the answers and the words", items: { $ref: "#/components/schemas/ReplySymptom" } }
+        startedMedicines: { type: array, description: "What that visit started, by name", items: { type: string } }
+        messages: { type: array, description: "The chat since the visit, oldest first", items: { $ref: "#/components/schemas/ClinicMessage" } }
+        seenAt: { type: string, format: date-time, description: "Left out: a possible red flag still rings" }
+        calledAt: { type: string, format: date-time, description: The last call of the clinic }
+        offeredVisit: { $ref: "#/components/schemas/OfferedVisit" }
+        doneAt: { type: string, format: date-time, description: "Left out: still needs the doctor" }
+    ReplyFlag:
+      type: string
+      description: |
+        A list of words sorts first. AI can raise a reply to `possible_red_flag`, never lower it, and both can miss one. The list is a
+        sample, and a clinician has to sign it for each language.
+      enum: [possible_red_flag, please_review]
+    ReplySymptom:
+      type: object
+      required: [symptom, isNew]
+      properties:
+        symptom: { $ref: "#/components/schemas/CheckInSymptom" }
+        isNew: { type: boolean, description: "false: they had it at the visit and it has not settled" }
+    TranslatedText:
+      type: object
+      description: |
+        What a person said or wrote, with a machine translation that can be wrong. The app always shows or offers the original.
+        Without a translation, the original is already in the language of the reader.
+      required: [original, originalLanguage]
+      properties:
+        original: { type: string }
+        originalLanguage: { type: string, description: "Language tag, for example en, hi, or hi-Latn for Hindi in Latin letters" }
+        translation: { type: string }
+        translationLanguage: { type: string }
+    ClinicMessage:
+      type: object
+      required: [id, sender, text, sentAt]
+      properties:
+        id: { type: string }
+        sender: { $ref: "#/components/schemas/ClinicMessageSender" }
+        text: { type: string, description: "As it was written, in that language" }
+        sentAt: { type: string, format: date-time }
+    ClinicMessageSender:
+      type: string
+      description: "`clinic` is an automatic message, `doctor` was typed by the doctor or sent with their tap"
+      enum: [patient, clinic, doctor]
+    OfferedVisit:
+      type: object
+      required: [startsAt, offeredAt, answer]
+      properties:
+        startsAt: { type: string, format: date-time }
+        offeredAt: { type: string, format: date-time }
+        answer: { $ref: "#/components/schemas/VisitOfferAnswer" }
+    VisitOfferAnswer:
+      type: string
+      description: "`waiting`: no answer yet. `accepted`: the visit is in the queue. `other_time`: they want another time, and this one is free again"
+      enum: [waiting, accepted, other_time]
+    SendReplyMessageRequest:
+      type: object
+      required: [text]
+      properties:
+        text: { type: string }
+    SetReplyDoneRequest:
+      type: object
+      required: [done]
+      properties:
+        done: { type: boolean }
+    ClinicRefillRequest:
+      type: object
+      required: [id, name, medicine, strength]
+      properties:
+        id: { type: string }
+        name: { type: string, description: The patient }
+        medicine: { type: string }
+        strength: { type: string }
+        lastVisitOn: { type: string, format: date }
+        approvedAt: { type: string, format: date-time, description: "Left out: still open" }
+    ApproveRefillsRequest:
+      type: object
+      required: [refillRequestIds]
+      properties:
+        refillRequestIds: { type: array, items: { type: string } }
+    OnTrackGroup:
+      type: object
+      description: "Patients who answered that they took their medicines as planned, and named no symptom. AI sorted them, so it can be wrong"
+      required: [count, until]
+      properties:
+        count: { type: integer }
+        until: { type: string, format: date-time, description: The newest answer that is counted }
+        readAt: { type: string, format: date-time, description: "Left out: not read yet" }
+    ReadOnTrackRequest:
+      type: object
+      required: [until]
+      properties:
+        until: { type: string, format: date-time, description: "From the group on the screen, so an answer that came in later stays unread" }
+
+    # The page that a patient shares
+    SharedPatientPage:
+      type: object
+      description: |
+        The recipient is this clinic, the kinds are the `measures` that the patient chose, and the end is `sharedUntil`.
+        Allergies come from the file of the clinic.
+      required: [patientId, name, allergies, sharedUntil, period, measures, notes]
+      properties:
+        patientId: { type: string }
+        visitId: { type: string, description: "Their open visit at this clinic, to start it from here" }
+        name: { type: string }
+        age: { type: integer }
+        sex: { $ref: "#/components/schemas/PatientSex" }
+        allergies: { $ref: "#/components/schemas/PatientAllergies" }
+        sharedUntil: { type: string, format: date-time }
+        period: { $ref: "common.yaml#/components/schemas/DateRange" }
+        measures: { type: array, items: { $ref: "#/components/schemas/SharedMeasure" } }
+        notes: { type: array, description: What the patient wants to tell, items: { $ref: "#/components/schemas/SharedNote" } }
+    SharedMeasure:
+      type: object
+      description: "One measure in the period, taken at home or by a device. Nobody has checked it"
+      required: [measure, value, readings]
+      properties:
+        measure: { type: string, description: "Key in the list of measures of the app, for example `fasting_glucose`, `doses_taken` or `weight`" }
+        unit: { type: string, description: Left out for a share }
+        value: { type: number, description: "The newest one. For `doses_taken` the share of doses taken, 0 to 1" }
+        secondValue: { type: number, description: The lower number of a blood pressure }
+        valueBefore: { type: number, description: At the start of the period }
+        readings: { type: integer, description: "How many readings, or how many doses were due" }
+        trend:
+          type: array
+          description: "Every reading, oldest first, when the page has a line for it"
+          items: { $ref: "#/components/schemas/SharedReading" }
+        target: { $ref: "#/components/schemas/SharedTarget" }
+    SharedReading:
+      type: object
+      required: [at, value]
+      properties:
+        at: { type: string, format: date-time }
+        value: { type: number }
+    SharedTarget:
+      type: object
+      description: "The target that the doctor set for this patient. The numbers in the samples are samples, a clinician has to check them"
+      required: [low, high]
+      properties:
+        low: { type: number }
+        high: { type: number }
+    SharedNote:
+      type: object
+      required: [kind, about, days]
+      properties:
+        kind: { $ref: "#/components/schemas/SharedNoteKind" }
+        about: { type: string, description: "Key of the symptom or the test, for example `dizziness` or `hba1c`" }
+        days:
+          type: array
+          description: "The days with the symptom. For a test the day of the last one, empty when there was none"
+          items: { type: string, format: date }
+        words: { type: string, description: In the words of the patient }
+    SharedNoteKind:
+      type: string
+      enum: [symptom, test_due]
+
+    # The patient's side
+    MyVisit:
+      type: object
+      required: [id, doctor, visitedOn, medicines, tests, checkIn, prescription]
+      properties:
+        id: { type: string }
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        clinicPhone: { type: string, description: "To change the next visit, with the country code and no spaces" }
+        visitedOn: { type: string, format: date }
+        medicines: { type: array, items: { $ref: "#/components/schemas/MyVisitMedicine" } }
+        nextVisitAt: { type: string, format: date-time, description: "Booked with the signature. Left out: none" }
+        tests: { type: array, description: At a lab that the patient chooses, items: { type: string } }
+        testsDueOn: { type: string, format: date }
+        advice: { $ref: "#/components/schemas/MyVisitAdvice" }
+        checkIn: { $ref: "#/components/schemas/MyVisitCheckIn" }
+        prescription: { $ref: "common.yaml#/components/schemas/FileRef" }
+    MyVisitMedicine:
+      type: object
+      required: [medicine, comparedToLast]
+      properties:
+        medicine: { $ref: "#/components/schemas/PrescribedMedicine" }
+        comparedToLast: { $ref: "#/components/schemas/MedicineComparison" }
+    MyVisitAdvice:
+      type: object
+      required: [words]
+      properties:
+        words: { $ref: "#/components/schemas/TranslatedText" }
+        measure: { type: string, description: "When the advice is to write down a reading: its key in the list of measures of the app, for example `fasting_glucose`" }
+    MyVisitCheckIn:
+      type: object
+      required: [dueOn, symptoms]
+      properties:
+        dueOn: { type: string, format: date, description: The day on which the clinic asks }
+        symptoms:
+          type: array
+          description: "Which ones to ask about, in this order. The list is a sample, a clinician has to check it"
+          items: { $ref: "#/components/schemas/CheckInSymptom" }
+        answer: { $ref: "#/components/schemas/CheckInAnswer" }
+    CheckInAnswer:
+      type: object
+      description: The last one that was sent
+      required: [feeling, symptoms, sentAt]
+      properties:
+        feeling: { $ref: "#/components/schemas/CheckInFeeling" }
+        symptoms: { type: array, items: { $ref: "#/components/schemas/CheckInSymptom" } }
+        note: { type: string }
+        sentAt: { type: string, format: date-time }
+    SendCheckInRequest:
+      type: object
+      required: [feeling, symptoms]
+      properties:
+        feeling: { $ref: "#/components/schemas/CheckInFeeling" }
+        symptoms:
+          type: array
+          description: "Empty only when the patient chose none of these"
+          items: { $ref: "#/components/schemas/CheckInSymptom" }
+        note: { type: string, description: "In the patient's own words and language" }
+    CheckInFeeling:
+      type: string
+      enum: [better, same, worse]
+    CheckInSymptom:
+      type: string
+      description: "`vomiting` is not asked for in the samples. It is found in what a patient writes"
+      enum: [dizzy, shaky_or_sweaty, nausea, vomiting, skipped_dose, fever]
+    MyVisitSharing:
+      type: object
+      required: [shares, followUp]
+      properties:
+        shares:
+          type: array
+          description: Empty when nobody can see anything because of this visit
+          items: { $ref: "#/components/schemas/MyVisitShare" }
+        followUp: { $ref: "#/components/schemas/FollowUpConsent" }
+    MyVisitShare:
+      type: object
+      required: [id, recipient, purpose, kinds, until]
+      properties:
+        id: { type: string }
+        recipient: { type: string, description: Name of the clinic or the lab }
+        doctorName: { type: string, description: "With the title. Left out for a lab" }
+        purpose: { $ref: "#/components/schemas/MyVisitSharePurpose" }
+        kinds:
+          type: array
+          description: "What they can see now. Empty with `ordered_tests`: they see the order of `tests` and no record"
+          items: { $ref: "common.yaml#/components/schemas/RecordKind" }
+        askedKinds:
+          type: array
+          description: "All that was asked for, to choose from. Left out: it can only be withdrawn"
+          items: { $ref: "common.yaml#/components/schemas/RecordKind" }
+        tests: { type: array, description: "Only with `ordered_tests`", items: { type: string } }
+        until: { type: string, format: date-time, description: After that they see nothing any more }
+        lastUsedAt: { type: string, format: date-time, description: "Left out: never opened" }
+        withdrawnAt: { type: string, format: date-time, description: Only in the answer to withdrawMyVisitShare }
+    MyVisitSharePurpose:
+      type: string
+      description: "`treatment`: at this clinic. `ordered_tests`: a lab does the tests that the doctor ordered"
+      enum: [treatment, ordered_tests]
+    ChangeMyVisitShareRequest:
+      type: object
+      required: [kinds]
+      properties:
+        kinds: { type: array, description: All that they may see from now on, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+    FollowUpConsent:
+      type: object
+      description: |
+        Consent to reminders and check-ins of the clinic in the app. The recipient is the clinic of the visit, the kind is what the patient answers,
+        and the end is `until`. A question of its own, separate from sharing records.
+      required: [agreed, until]
+      properties:
+        agreed: { type: boolean }
+        until: { type: string, format: date-time }
+    SetFollowUpConsentRequest:
+      type: object
+      required: [agreed]
+      properties:
+        agreed: { type: boolean }
+
+    # Without the app
+    VisitCode:
+      type: object
+      required: [url, until]
+      properties:
+        url: { type: string, description: "The address in the code. It says nothing about the person" }
+        until: { type: string, format: date-time }
+    OpenVisitCodeRequest:
+      type: object
+      required: [birthYear]
+      properties:
+        birthYear: { type: integer }
+    OpenedVisit:
+      type: object
+      required: [visitId]
+      properties:
+        visitId: { type: string }
+    BookingPage:
+      type: object
+      required: [doctor, feePaise, freeTimes]
+      properties:
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        feePaise: { type: integer }
+        freeTimes: { type: array, description: "The next ones, earliest first. Empty: none", items: { type: string, format: date-time } }
+    BookFromPageRequest:
+      type: object
+      required: [startsAt, name, phone]
+      properties:
+        startsAt: { type: string, format: date-time }
+        name: { type: string }
+        phone: { type: string, description: "With the country code and no spaces. Only for this visit" }
+    PageBooking:
+      type: object
+      required: [id, startsAt, feePaise]
+      properties:
+        id: { type: string }
+        startsAt: { type: string, format: date-time }
+        feePaise: { type: integer }
+        cancelledAt: { type: string, format: date-time }
+
+    # The sample chat
+    SampleChat:
+      type: object
+      required: [clinicName, messages]
+      properties:
+        clinicName: { type: string }
+        messages: { type: array, items: { $ref: "#/components/schemas/SampleChatMessage" } }
+    SampleChatMessage:
+      type: object
+      required: [sender, text, sentAt]
+      properties:
+        sender: { $ref: "#/components/schemas/ClinicMessageSender" }
+        text: { type: string, description: "In the language of the chat. Lines are split by a line break" }
+        sentAt: { type: string, format: date-time }
+        choices: { type: array, description: "The buttons under it. Each set works once", items: { $ref: "#/components/schemas/SampleChatChoice" } }
+    SampleChatChoice:
+      type: object
+      required: [label, then]
+      properties:
+        label: { type: string, description: The words on the button }
+        then:
+          type: array
+          description: "Everything that follows, the patient's own line first"
+          items: { $ref: "#/components/schemas/SampleChatMessage" }

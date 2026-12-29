@@ -1,0 +1,22 @@
+{
+  "id": "q1",
+  "to": {
+    "name": "Dr. Amita Rao",
+    "kind": "doctor",
+    "organisation": "Lakeside Hospital",
+    "registryCheck": {
+      "registry": "doctor_register",
+      "registrationId": "KMC 00001",
+      "council": "Karnataka Medical Council",
+      "checkedOn": "2026-06-02"
+    }
+  },
+  "purpose": "care_management",
+  "kinds": [
+    "op_consultation",
+    "diagnostic_report",
+    "prescription"
+  ],
+  "outcome": "denied",
+  "endedAt": "2026-06-12T07:35:00Z"
+}

@@ -1,0 +1,128 @@
+{
+  "replies": [
+    {
+      "id": "r-arjun",
+      "name": "Arjun Mehta",
+      "age": 34,
+      "phone": "+910000000034",
+      "visitedOn": "2026-06-09",
+      "repliedAt": "2026-06-12T07:23:00Z",
+      "flag": "possible_red_flag",
+      "feeling": "worse",
+      "words": {
+        "original": "Bukhar abhi bhi 102 hai, do baar ulti hui.",
+        "originalLanguage": "hi-Latn",
+        "translation": "Fever still 102°F, vomited twice",
+        "translationLanguage": "en"
+      },
+      "symptoms": [
+        {
+          "symptom": "fever",
+          "isNew": false
+        },
+        {
+          "symptom": "vomiting",
+          "isNew": true
+        }
+      ],
+      "startedMedicines": [
+        "Paracetamol",
+        "ORS"
+      ],
+      "messages": [
+        {
+          "id": "m-1",
+          "sender": "clinic",
+          "text": "Namaste Arjun, Dr. Nair ne poocha hai: bukhar ab kaisa hai?",
+          "sentAt": "2026-06-12T03:30:00Z"
+        },
+        {
+          "id": "m-2",
+          "sender": "patient",
+          "text": "Zyada hai",
+          "sentAt": "2026-06-12T07:23:00Z"
+        },
+        {
+          "id": "m-3",
+          "sender": "patient",
+          "text": "Bukhar abhi bhi 102 hai, do baar ulti hui.",
+          "sentAt": "2026-06-12T07:23:00Z"
+        },
+        {
+          "id": "m-4",
+          "sender": "clinic",
+          "text": "Aapka jawab Dr. Nair ko bhej diya hai.\n\nAgar saans lene mein takleef, behoshi ya bahut kamzori ho to 112 par call karein.",
+          "sentAt": "2026-06-12T07:23:00Z"
+        }
+      ]
+    },
+    {
+      "id": "r-sunita",
+      "name": "Sunita Deshmukh",
+      "age": 52,
+      "phone": "+910000000052",
+      "visitedOn": "2026-06-09",
+      "repliedAt": "2026-06-12T06:35:00Z",
+      "flag": "please_review",
+      "words": {
+        "original": "Chakkar aaya subah, nashta nahi kiya tha.",
+        "originalLanguage": "hi-Latn",
+        "translation": "Felt dizzy this morning, had skipped breakfast",
+        "translationLanguage": "en"
+      },
+      "symptoms": [
+        {
+          "symptom": "dizzy",
+          "isNew": true
+        }
+      ],
+      "startedMedicines": [
+        "Glimepiride"
+      ],
+      "messages": [
+        {
+          "id": "m-5",
+          "sender": "patient",
+          "text": "Chakkar aaya subah, nashta nahi kiya tha.",
+          "sentAt": "2026-06-12T06:35:00Z"
+        }
+      ]
+    }
+  ],
+  "toCall": [
+    {
+      "visitId": "v-meena",
+      "name": "Meena Kulkarni",
+      "phone": "+910000000067",
+      "visitedOn": "2026-06-09"
+    },
+    {
+      "visitId": "v-imran",
+      "name": "Imran Shaikh",
+      "phone": "+910000000045",
+      "visitedOn": "2026-06-09"
+    }
+  ],
+  "refillRequests": [
+    {
+      "id": "rf-1",
+      "name": "Rohit Joshi",
+      "medicine": "Telmisartan",
+      "strength": "40 mg",
+      "lastVisitOn": "2026-03-20"
+    },
+    {
+      "id": "rf-2",
+      "name": "Sunita Deshmukh",
+      "medicine": "Atorvastatin",
+      "strength": "10 mg",
+      "lastVisitOn": "2026-05-22"
+    }
+  ],
+  "onTrack": [
+    {
+      "count": 9,
+      "until": "2026-06-12T07:10:00Z"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "insuranceTitle": "Insurance",
+  "insuranceAmount": "{unit, select, lakh{{n} lakh} crore{{n} crore} other{{n}}}",
+  "@insuranceAmount": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceLeft": "of {cover} left",
+  "@insuranceLeft": {
+    "placeholders": {
+      "cover": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceSayLeft": "{left} of {cover} cover left",
+  "@insuranceSayLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "cover": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceUsed": "{used} used, renews {day}",
+  "@insuranceUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceEnded": "This policy ended on {day}",
+  "@insuranceEnded": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceEndedDo": "Ask your insurer to renew it.",
+  "insurancePolicy": "Policy",
+  "insuranceNone": "No insurance here yet",
+  "insuranceNoneDo": "Our team can help you add it.",
+  "insuranceAskUs": "Chat with us",
+  "insuranceClaims": "Claims",
+  "insuranceNeedYou": "{n, plural, =1{1 needs you} other{{n} need you}}",
+  "@insuranceNeedYou": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insuranceThisYear": "{n, plural, =0{None this year} other{{n} this year}}",
+  "@insuranceThisYear": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insuranceMedicines": "Medicines",
+  "insuranceTiers": "Covered: tiers {from} to {to}",
+  "@insuranceTiers": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "insuranceTierList": "Covered: tiers {tiers}",
+  "@insuranceTierList": {
+    "placeholders": {
+      "tiers": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceNoTiers": "Not covered",
+  "insuranceCashless": "Cashless at",
+  "insuranceAll": "All {n}",
+  "@insuranceAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "insuranceShowCard": "Show your card",
+  "insuranceMember": "Member number",
+  "insuranceGroup": "Group {number}",
+  "@insuranceGroup": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceDownload": "Download card",
+  "insuranceClaimed": "{sum} this year",
+  "@insuranceClaimed": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceStatus": "{status, select, inReview{In review} documentsNeeded{Action needed} approved{Approved, not paid yet} settled{Paid} rejected{Refused} other{{status}}}",
+  "@insuranceStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceNoAmount": "Amount not known yet",
+  "insuranceAsked": "{document, select, prescription{The insurer asks for the prescription} bill{The insurer asks for the bill} dischargeSummary{The insurer asks for the discharge summary} testReport{The insurer asks for the test report} other{The insurer asks for a document}}",
+  "@insuranceAsked": {
+    "placeholders": {
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceStepDone": "{step, select, preApprovalRequested{Approval asked for} submitted{Claim sent} documentsAsked{Insurer asked for a document} documentsSent{Document sent} documentsVerified{Documents checked} payoutReviewed{Payment checked} approved{Approved by the insurer} rejected{Refused by the insurer} settled{Paid} other{{step}}}",
+  "@insuranceStepDone": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceStepOpen": "{step, select, documentsSent{Waiting for your document} documentsVerified{Insurer is checking the documents} payoutReviewed{Insurer is checking the payment} approved{Waiting for the insurer to approve} settled{Waiting for the payment} other{Waiting for the insurer}}",
+  "@insuranceStepOpen": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceNow": "Now",
+  "insuranceStands": "Where it stands",
+  "insuranceSteps": "Steps and details",
+  "insuranceReference": "Number",
+  "insuranceKindOf": "Type",
+  "insuranceKind": "{kind, select, cashless{Cashless} reimbursement{Pay back} outpatient{Visit without a stay} other{{kind}}}",
+  "@insuranceKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceStarted": "Started",
+  "insuranceVia": "Sent through",
+  "insuranceRoute": "{route, select, nhcx{NHCX, the national claims exchange} other{The insurer}}",
+  "@insuranceRoute": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceUpload": "Upload the document",
+  "insuranceStart": "Start a claim",
+  "insuranceNothing": "Nothing needed from you",
+  "insuranceNoClaims": "No claims yet",
+  "insurancePaid": "Have you paid already?",
+  "insuranceNotPaid": "No, ask for cashless",
+  "insuranceNotPaidSub": "Before a planned stay",
+  "insurancePayBack": "Yes, pay me back",
+  "insurancePayBackSub": "Upload the bills you paid",
+  "insuranceDocument": "{document, select, prescription{Send the prescription} bill{Send the bill} dischargeSummary{Send the discharge summary} testReport{Send the test report} other{Send the document}}",
+  "@insuranceDocument": {
+    "placeholders": {
+      "document": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceOnlyThis": "{insurer} gets this one file, for this claim only.",
+  "@insuranceOnlyThis": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceOnlyBills": "{insurer} gets these bills and facts, nothing else.",
+  "@insuranceOnlyBills": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceOnlyPlan": "{insurer} and the hospital get these facts, nothing else.",
+  "@insuranceOnlyPlan": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceInsurer": "Your insurer",
+  "insuranceSendTo": "Send to {insurer}",
+  "@insuranceSendTo": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceSending": "Sending…",
+  "insuranceSent": "Sent to {insurer}",
+  "@insuranceSent": {
+    "placeholders": {
+      "insurer": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceAskCashless": "Ask for cashless",
+  "insuranceHospital": "Hospital",
+  "insuranceChoose": "Choose",
+  "insuranceTreatment": "Treatment",
+  "insuranceTreatmentHint": "As your doctor calls it",
+  "insuranceFirstDay": "First day of the stay",
+  "insuranceMissing": "{what, select, hospital{Choose the hospital} treatment{Write the treatment} day{Choose the day} title{Write what it was for} provider{Write who you paid} amount{Write the total in rupees} other{Add at least one bill}}",
+  "@insuranceMissing": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "insuranceGetBack": "Get your money back",
+  "insuranceFor": "What it was for",
+  "insuranceForHint": "Lab tests",
+  "insurancePaidTo": "Who you paid",
+  "insuranceTotal": "Total of the bills in ₹",
+  "insuranceAddBill": "Add a bill",
+  "insuranceAddFile": "Add the document",
+  "insuranceRefused": "{code, select, policy_not_active{This policy is not in force} already_requested{You already asked for this hospital and day} hospital_not_cashless{This hospital is not cashless any more} day_passed{This day has passed} bill_already_claimed{This bill is in another claim} claim_closed{This claim is closed} document_not_asked{The insurer already has this document} other{Check what you filled in}}",
+  "@insuranceRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
+}

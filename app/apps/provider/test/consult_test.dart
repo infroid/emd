@@ -1,0 +1,162 @@
+import 'package:emd_data/emd_data.dart';
+import 'package:emd_provider/app/app.dart';
+import 'package:emd_test/emd_test.dart';
+import 'package:emd_ui/emd_ui.dart';
+import 'package:flutter/widgets.dart';
+
+const _visit = '/visits/v-sunita', _prescription = '$_visit/prescription';
+
+void main() {
+  setUpAll(loadLetters);
+
+  ClinicVisit visit(Phone phone, [String id = 'v-sunita']) => phone.memory.read(clinicVisitProvider(id)).requireValue;
+  Future<void> type(WidgetTester tester, int field, String words) =>
+      tester.enterText(find.byType(EditableText).at(field), words);
+
+  /// Fills the form of a medicine and saves it.
+  Future<void> add(WidgetTester tester, Phone phone, String name) async {
+    await phone.press('Add');
+    await type(tester, 0, name);
+    await type(tester, 1, '500 mg');
+    await type(tester, 2, '1');
+    await phone.press(RegExp('Of what'));
+    await phone.press('Tablet');
+    await tester.drag(find.text('Strength'), const Offset(0, -200));
+    await phone.wait();
+    await phone.press('Morning');
+    await tester.drag(find.text('Morning').last, const Offset(0, -300));
+    await phone.wait();
+    await tester.tap(find.byType(EmdSwitch));
+    await phone.press('Add medicine');
+  }
+
+  testWidgets('a changed dose has to be confirmed before signing', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: _prescription));
+    expect(find.text('1 dose changed'), findsOneWidget);
+    expect(find.text('Sign'), findsNothing);
+    await phone.press('Check Metformin');
+    expect(find.text('Was 500, now 1,000 mg daily'), findsWidgets);
+    await phone.press('Confirm this dose');
+    expect(find.text('Ready for you to sign'), findsOneWidget);
+    expect(find.text('Sign'), findsOneWidget);
+    expect(visit(phone).signedAt, isNull);
+  });
+
+  testWidgets('another dose needs another yes', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: _prescription));
+    await phone.press('Check Metformin');
+    await phone.press('Confirm this dose');
+    await phone.press(RegExp('^Metformin 500 mg'));
+    await phone.press('Change');
+    await type(tester, 2, '1,000');
+    await phone.press('Save');
+    expect(find.text('Enter a number, such as 1 or 0.5'), findsOneWidget, reason: 'a comma could mean two things');
+    await type(tester, 2, '2');
+    await phone.press('Save');
+    expect(find.text('Confirm this dose'), findsOneWidget);
+    expect(find.text('Not what the draft said.'), findsOneWidget);
+    expect(visit(phone).draft.problems.single.code, DraftProblemCode.changeNotConfirmed);
+  });
+
+  testWidgets('an allergy blocks the signature until the medicine is gone', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: _prescription));
+    await phone.press('Check Metformin');
+    await phone.press('Confirm this dose');
+    await add(tester, phone, 'Amoxicillin');
+    expect(find.text('Sunita is allergic to penicillin'), findsOneWidget);
+    await tester.tapAt(const Offset(195, 30));
+    await phone.wait();
+    expect(find.text('One medicine cannot stay'), findsOneWidget);
+    expect(find.text('Sign'), findsNothing);
+    expect(find.text('Name search: no penicillin'), findsNothing);
+    await phone.press('Check Amoxicillin');
+    await phone.press('Remove');
+    expect(find.text('Ready for you to sign'), findsOneWidget);
+  });
+
+  testWidgets('nobody signs medicines before somebody asked about allergies', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/visits/v-arjun/prescription'));
+    await add(tester, phone, 'Paracetamol');
+    expect(find.text('Sign'), findsNothing);
+    await phone.press('Ask about allergies');
+    await phone.press('Save');
+    expect(find.text('Enter a medicine, or choose None known'), findsOneWidget, reason: 'an empty field is no answer');
+    await phone.press('None known');
+    expect(find.text('Sign'), findsOneWidget);
+  });
+
+  testWidgets('without a connection nothing is signed, and signing twice sends once', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: _prescription));
+    await phone.press('Check Metformin');
+    await phone.press('Confirm this dose');
+    await phone.press('Sign');
+    phone.server.switches.offline = true;
+    await phone.press('Sign and send to Sunita');
+    expect(find.text('Signed'), findsNothing);
+    expect(find.text('You are offline'), findsWidgets);
+
+    phone.server.switches.offline = false;
+    final sign = find.text('Sign and send to Sunita');
+    await tester.tap(sign);
+    await tester.tap(sign, warnIfMissed: false);
+    await phone.wait();
+    expect(find.text('Signed'), findsOneWidget);
+    expect(visit(phone).signedAt, isNotNull);
+    await phone.press('Next patient');
+    final day = phone.memory.read(clinicDayProvider).requireValue;
+    expect(day.seen, 7);
+    expect(day.queue.map((q) => q.id), isNot(contains('v-sunita')));
+  });
+
+  testWidgets('what the doctor did not say is asked for, not filled in', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/visits/v-arjun/prescription'));
+    await phone.press('Add');
+    await type(tester, 0, 'Paracetamol');
+    await phone.press('Add medicine');
+    expect(find.text('Enter the strength'), findsOneWidget);
+    expect(find.text('Enter a number, such as 1 or 0.5'), findsOneWidget);
+    expect(visit(phone, 'v-arjun').draft.medicines, isEmpty);
+  });
+
+  testWidgets('without a yes nothing is recorded', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: '/visits/v-arjun'));
+    expect(find.text('Not recording'), findsOneWidget);
+    expect(find.text('Start'), findsNothing);
+    await phone.press(RegExp('^Arjun agrees to recording'));
+    await phone.press(RegExp('Start'));
+    expect(find.text('Listening'), findsOneWidget);
+  });
+
+  testWidgets('what was said without a connection is kept and written down later', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: _visit));
+    expect(find.text('Listening'), findsOneWidget);
+    phone.clock.skip(const Duration(seconds: 65));
+    phone.server.switches.offline = true;
+    await phone.press(RegExp('Pause'));
+    expect(find.textContaining('1:05 is not written down yet'), findsOneWidget);
+    phone.server.switches.offline = false;
+    await phone.press('Try again');
+    expect(find.textContaining('not written down yet'), findsNothing);
+    expect(visit(phone).recordedSeconds, 134 + 65);
+  });
+
+  testWidgets('a recording is only deleted after a second yes, and the draft stays', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(first: _visit));
+    await phone.press('Notes');
+    await phone.press('Delete the recording');
+    await phone.press('Cancel');
+    expect(visit(phone).transcript, isNotEmpty);
+    await phone.press('Delete the recording');
+    await phone.press('Delete');
+    final now = visit(phone);
+    expect(now.transcript, isEmpty);
+    expect(now.recordingConsent!.agreed, isFalse);
+    expect(now.draft.medicines, hasLength(3));
+  });
+
+  testWidgets('a page that is not shared says so and shows nothing', (tester) async {
+    await openPhone(tester, const ProviderApp(first: '/patients/pt-arjun/shared'));
+    expect(find.text('This page is not shared'), findsOneWidget);
+    expect(find.text('Start the visit'), findsNothing);
+  });
+}

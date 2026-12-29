@@ -1,0 +1,113 @@
+{
+  "briefTitle": "Morning brief",
+  "briefGoodMorning": "Good morning",
+  "briefSlept": "slept",
+  "briefSaySlept": "You slept {time}. No goal set",
+  "@briefSaySlept": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "briefSaySleptOf": "You slept {time}, your goal is {goal}",
+  "@briefSaySleptOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "briefMore": "{n} more",
+  "@briefMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefMedicines": "{n} medicines",
+  "@briefMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefNotMarked": "Not marked",
+  "briefMessages": "{n} new messages",
+  "@briefMessages": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefDaysLate": "{n, plural, =1{1 day late} other{{n} days late}}",
+  "@briefDaysLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefMonthsLate": "{n, plural, =1{1 month late} other{{n} months late}}",
+  "@briefMonthsLate": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefStudy": "1 new study",
+  "briefNothing": "Nothing due this morning",
+  "briefCut": "Medicines and messages missing",
+  "briefQuestions": "{n, plural, =1{1 quick question} other{{n} quick questions}}",
+  "@briefQuestions": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefChange": "Change your answers",
+  "briefAskTitle": "Quick questions",
+  "briefQuestionOf": "Question {n} of {all}",
+  "@briefQuestionOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "briefAsk": "{id, select, sleepSaid{How did you sleep?} energy{How is your energy?} mood{How is your mood?} stress{Do you feel stressed?} appetite{How is your appetite?} pain{Any pain?} dizzy{Any dizziness?} headache{Any headache?} other{How are you?}}",
+  "@briefAsk": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "briefNext": "Next",
+  "briefSave": "Save",
+  "briefSkip": "Skip",
+  "briefSaved": "Answers saved on this phone",
+  "briefNoneSaved": "No answer saved",
+  "briefNoQuestions": "No questions chosen",
+  "briefPlan": "What to track",
+  "briefToMeasure": "{n} to measure",
+  "@briefToMeasure": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "briefNoMessages": "Messages missing"
+}

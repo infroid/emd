@@ -1,0 +1,14 @@
+{
+  "id": "carer-meera",
+  "name": "Meera Patel",
+  "relation": "sibling",
+  "phone": "+910000000023",
+  "state": "invited",
+  "items": [
+    "missed_dose",
+    "sos"
+  ],
+  "endsAt": "2026-07-12T18:29:00Z",
+  "link": "https://app.example.com/care/AB12CD",
+  "linkUntil": "2026-06-19T07:35:00Z"
+}

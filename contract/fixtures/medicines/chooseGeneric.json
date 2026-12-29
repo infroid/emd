@@ -1,0 +1,14 @@
+{
+  "id": "gen2",
+  "medicineId": "med2",
+  "kind": "generic",
+  "name": "Omeprazole",
+  "maker": "Sample Generics",
+  "strength": "20 mg",
+  "form": "capsule",
+  "route": "oral",
+  "pricePaise": 3800,
+  "prescribedPricePaise": 9600,
+  "comparison": { "strength": "same", "form": "same", "route": "same", "device": "same", "pack": "same" },
+  "inUse": false
+}

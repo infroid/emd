@@ -1,0 +1,51 @@
+{
+  "back": "Back",
+  "close": "Close",
+  "cancel": "Cancel",
+  "tryAgain": "Try again",
+  "loading": "Loading…",
+  "slow": "Slow connection",
+  "offlineTitle": "You are offline",
+  "offlineBody": "Connect to the internet and try again.",
+  "faultTitle": "That did not work",
+  "faultBody": "The fault is on our side. Please try again.",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "yesterday": "Yesterday",
+  "tabHome": "Home",
+  "tabRecords": "Records",
+  "tabSos": "SOS",
+  "tabDoctors": "Doctors",
+  "tabYou": "You",
+  "sayTabSos": "SOS, emergency help",
+  "set": "Set",
+  "hour": "Hour",
+  "minute": "Minute",
+  "halfOfDay": "Morning or afternoon",
+  "day": "Day",
+  "month": "Month",
+  "year": "Year",
+  "sessionEnded": "You are signed out. Sign in again.",
+  "noInternet": "No internet",
+  "noInternetSince": "No internet, updated {at}",
+  "@noInternetSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "mayBeOld": "Some of this may be old",
+  "mayBeOldSince": "Some of this is from {at}",
+  "@mayBeOldSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "refresh": "Reload",
+  "needsInternet": "This page needs the internet",
+  "needsInternetToo": "This needs the internet",
+  "notLoaded": "Not loaded"
+}

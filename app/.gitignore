@@ -1,0 +1,8 @@
+# made by the tools, never by hand
+.dart_tool/
+build/
+coverage/
+.flutter-plugins-dependencies
+.idea/
+*.iml
+**/test/**/failures/

@@ -1,0 +1,8 @@
+{
+  "id": "draft1",
+  "state": "reading",
+  "progress": 0,
+  "file": {"id": "draft1-original", "name": "Lipid_Panel_Report.pdf", "mime": "application/pdf", "bytes": 1258291, "url": "https://files.example.com/draft1.pdf"},
+  "pages": 2,
+  "fields": []
+}

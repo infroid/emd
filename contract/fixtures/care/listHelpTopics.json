@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sos",
+    "title": "SOS and emergencies",
+    "emergency": true,
+    "questions": [
+      {
+        "question": "What happens when I hold SOS?",
+        "answer": "It sends a request for help. Help is not confirmed until a service answers. If you need help now, call 112."
+      },
+      {
+        "question": "Will responders see my records?",
+        "answer": "Not by themselves. In an emergency your nominee can allow one verified hospital to read a few kinds of record for a set time. You see who, why and until when."
+      },
+      {
+        "question": "Can I cancel an SOS?",
+        "answer": "Yes, in the app. It does not end a 112 call or stop a service that has already answered. Call that service yourself."
+      }
+    ]
+  },
+  {
+    "id": "records",
+    "title": "Records and ABHA",
+    "emergency": false,
+    "questions": [
+      {
+        "question": "Where do my records live?",
+        "answer": "With the hospital or lab that made them. They come to you over ABDM with your consent. What you add yourself is kept in EaseMyDisease."
+      },
+      {
+        "question": "How do I add an old paper report?",
+        "answer": "Open Records, tap the plus and take a photo. We read the values and you check them before they are saved."
+      },
+      {
+        "question": "Who can see my records?",
+        "answer": "Nobody without your consent. Under You, Privacy you see everybody who opened them, and you can stop each one."
+      }
+    ]
+  },
+  {
+    "id": "visits",
+    "title": "Visits and payments",
+    "emergency": false,
+    "questions": [
+      {
+        "question": "How do video visits work?",
+        "answer": "Pick a time, pay in the app and join from Appointments. Notes and prescriptions are in Records after the call."
+      },
+      {
+        "question": "Can I pay at the clinic instead?",
+        "answer": "Yes, for a visit in person. A video visit is paid first."
+      },
+      {
+        "question": "How do refunds work?",
+        "answer": "Cancel more than 2 hours before the visit and you get everything back, the way you paid."
+      }
+    ]
+  },
+  {
+    "id": "account",
+    "title": "Account and privacy",
+    "emergency": false,
+    "questions": [
+      {
+        "question": "How do I take my data with me?",
+        "answer": "Open You, Privacy, Export all data. You get a PDF and a file that other health apps can read."
+      },
+      {
+        "question": "How do I delete my account?",
+        "answer": "Open You, Privacy, Delete account. Your ABHA stays yours, we only unlink it."
+      }
+    ]
+  }
+]

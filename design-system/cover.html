@@ -1,0 +1,24 @@
+<!-- @dsCard height=288 -->
+<style>
+body{margin:0;background:var(--bg)}
+.cover{position:relative;width:960px;height:288px;background:var(--bg);overflow:hidden;font-family:var(--font-sans)}
+.cover svg{position:absolute;inset:0}
+.words{position:absolute;left:32px;bottom:32px}
+.words b{display:block;font-size:64px;line-height:.95;font-weight:800;letter-spacing:-2.8px;color:var(--fg)}
+.words span{display:block;margin-top:12px;font-size:14px;font-weight:500;color:var(--muted)}
+.violet{fill:var(--action)}.deep{fill:var(--action-lo)}.hi{fill:var(--action-hi)}.fg{fill:var(--fg)}.amber{fill:var(--amber)}.red{fill:var(--red)}.ground{fill:var(--bg)}
+</style>
+<div class="cover">
+<svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+<!-- blocks: action 256 half-round, fg 224 pill, action-hi 192 half-round, action-lo 128, amber 56, red 24; all 112 high or cut from it
+     arrangement: one strip that comes in at the left edge and leaves at the right, like a day in its groove
+     pattern: discs, pills, half-rounds, because "one sheet of soft material" has no sharp corner and the dial is its hero
+     scales: gap 16 between blocks, 56 = half of 112, ends are radius-pill (half of the short side) -->
+<path class="violet" d="M0 0h200a56 56 0 0 1 0 112H0z"/><circle class="ground" cx="200" cy="56" r="28"/>
+<rect class="fg" x="272" width="224" height="112" rx="56"/><circle class="amber" cx="440" cy="56" r="28"/>
+<circle class="deep" cx="568" cy="56" r="56"/><path class="ground" d="M568 28a28 28 0 0 1 0 56z"/>
+<rect class="violet" x="640" y="0" width="112" height="48" rx="24"/><rect class="hi" x="640" y="64" width="112" height="48" rx="24"/><circle class="red" cx="728" cy="88" r="12"/>
+<path class="hi" d="M960 0H824a56 56 0 0 0 0 112h136z"/><circle class="ground" cx="824" cy="56" r="28"/><circle class="violet" cx="912" cy="56" r="28"/>
+</svg>
+<div class="words"><b>EaseMyDisease</b><span>One sheet, one thing. Show it, then name it.</span></div>
+</div>

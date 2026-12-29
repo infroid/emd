@@ -1,0 +1,688 @@
+{
+  "medicinesTitle": "Medicines",
+  "medicinesAdd": "Add a medicine",
+  "medicinesNow": "Now",
+  "medicinesPast": "Past",
+  "medicinesPastTitle": "Past medicines",
+  "medicinesNone": "No medicines yet",
+  "medicinesOrder": "{n, plural, =1{Order 1 refill} other{Order {n} refills}}",
+  "@medicinesOrder": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesPharmacy": "Pharmacy",
+  "medicinesWeek": "7 days, {share}% taken",
+  "@medicinesWeek": {
+    "placeholders": {
+      "share": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesSayWeek": "Doses taken each day: {days}",
+  "@medicinesSayWeek": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesPapers": "Papers",
+  "medicinesPapersNone": "None yet",
+  "medicinesPapersSaved": "{n} saved",
+  "@medicinesPapersSaved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesSayPapers": "Prescriptions on paper, {saved}",
+  "@medicinesSayPapers": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesLeft": "{amount} left",
+  "@medicinesLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesNoneLeft": "None left",
+  "medicinesLow": "Running low",
+  "medicinesSayOf": "{left} of {amount} left",
+  "@medicinesSayOf": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesOne": "Medicine",
+  "medicinesGone": "This medicine is not in your list",
+  "medicinesAll": "All medicines",
+  "medicinesMore": "More",
+  "medicinesFinished": "Finished",
+  "medicinesCourseOver": "The course ended on {day}",
+  "@medicinesCourseOver": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesCourseLater": "Starts on {day}",
+  "@medicinesCourseLater": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesADay": "{unit, select, tablet{Tablets a day} capsule{Capsules a day} lozenge{Lozenges a day} suppository{Suppositories a day} patch{Patches a day} drop{Drops a day} puff{Puffs a day} spray{Sprays a day} ml{mL a day} g{g a day} unit{Units a day} other{Doses a day}}",
+  "@medicinesADay": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesNoAmount": "Amount not recorded",
+  "medicinesEachTime": "{amount} each time",
+  "@medicinesEachTime": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAnd": "{first} and {last}",
+  "@medicinesAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAsNeeded": "As needed",
+  "medicinesOnceADay": "Once a day",
+  "medicinesEveryHours": "{n, plural, =1{Every hour} other{Every {n} hours}}",
+  "@medicinesEveryHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesEveryMinutes": "Every {n} minutes",
+  "@medicinesEveryMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesKeepOn": "on for {time}",
+  "@medicinesKeepOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesHoursLong": "{n, plural, =1{1 hour} other{{n} hours}}",
+  "@medicinesHoursLong": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesMinutesLong": "{n, plural, =1{1 minute} other{{n} minutes}}",
+  "@medicinesMinutesLong": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesNoSchedule": "No times recorded",
+  "medicinesReminders": "Reminders",
+  "medicinesOff": "Off",
+  "medicinesOn": "{n} on",
+  "@medicinesOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesAlert": "Refill alert",
+  "medicinesAt": "At {amount}",
+  "@medicinesAt": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesSayAlert": "Refill alert at {amount} left",
+  "@medicinesSayAlert": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesTaken": "Taken",
+  "medicinesTakenOf": "{taken} of {all}",
+  "@medicinesTakenOf": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesSayTaken": "Taken, {taken} of {all} doses in the last 14 days",
+  "@medicinesSayTaken": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesRefills": "{n, plural, =0{No refills left, ask for more} =1{1 refill left} other{{n} refills left}}",
+  "@medicinesRefills": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesPrescribed": "Prescribed it",
+  "medicinesLogDose": "Log a dose",
+  "medicinesOrderOne": "Order refill",
+  "medicinesDoseSaved": "Dose saved, {left}",
+  "@medicinesDoseSaved": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesDoseLast": "Dose saved. That was the last one",
+  "medicinesDoseCount": "Dose saved. Now correct your count",
+  "medicinesUndo": "Undo",
+  "medicinesCorrect": "Correct the count",
+  "medicinesEdit": "Edit",
+  "medicinesFinish": "Mark as finished",
+  "medicinesAgain": "Take it again",
+  "medicinesDelete": "Delete",
+  "medicinesMovedPast": "{medicine} moved to past medicines",
+  "@medicinesMovedPast": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesMovedNow": "{silent, select, true{{medicine} is back. Its reminders are off} other{{medicine} is back in your list}}",
+  "@medicinesMovedNow": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "silent": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesDeleteAsk": "Delete {medicine}?",
+  "@medicinesDeleteAsk": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesDeleteSub": "Only stopping? Mark it as finished instead.",
+  "medicinesCountToo": "Count and doses are deleted",
+  "medicinesRemindersToo": "Reminders stop",
+  "medicinesDeleted": "{medicine} deleted",
+  "@medicinesDeleted": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesHowManyLeft": "How many are left?",
+  "medicinesTellMe": "Tell me when this many are left",
+  "medicinesLess": "Less",
+  "medicinesMoreOf": "More",
+  "medicinesSave": "Save",
+  "medicinesCountSet": "Count set to {amount}",
+  "@medicinesCountSet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAlertSet": "Alert set at {amount}",
+  "@medicinesAlertSet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesTakenTitle": "{taken} of {all} doses taken",
+  "@medicinesTakenTitle": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesLast14": "{n, plural, =0{Last 14 days} other{Last 14 days, {n} missed}}",
+  "@medicinesLast14": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesSpan": "{from} to {to}",
+  "@medicinesSpan": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAllTaken": "All taken",
+  "medicinesNotStarted": "Not started yet",
+  "medicinesMissed": "Missed on {days}",
+  "@medicinesMissed": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesMissedSome": "{day} ({n} of {all})",
+  "@medicinesMissedSome": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesNoReminders": "No reminders yet",
+  "medicinesAddTime": "Add a time",
+  "medicinesAllReminders": "All reminders",
+  "medicinesReminder": "Reminder",
+  "medicinesSayReminder": "{name} reminder",
+  "@medicinesSayReminder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesDone": "Done",
+  "medicinesRemove": "Remove",
+  "medicinesName": "Name",
+  "medicinesTime": "Time",
+  "medicinesDays": "Days",
+  "medicinesPickDay": "Pick at least one day",
+  "medicinesWeekdays": "weekdays",
+  "medicinesWeekend": "weekend",
+  "medicinesCantRing": "Notifications are off, so nothing would ring",
+  "medicinesSettings": "Settings",
+  "medicinesSaveShare": "{kind, select, biosimilar{Biosimilar, save {share}%} other{Generic, save {share}%}}",
+  "@medicinesSaveShare": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "share": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesGenericInUse": "{kind, select, biosimilar{Biosimilar for your next refill} other{Generic for your next refill}}",
+  "@medicinesGenericInUse": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesSwitchedBack": "Your next refill is what is prescribed",
+  "medicinesDetails": "Details",
+  "medicinesIngredient": "Ingredient",
+  "medicinesFood": "Food",
+  "medicinesAnyFood": "With or without food",
+  "medicinesLength": "Length",
+  "medicinesNotes": "Notes",
+  "medicinesBy": "Prescribed by",
+  "medicinesDaysLong": "{n, plural, =1{1 day} other{{n} days}}",
+  "@medicinesDaysLong": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesOngoing": "Ongoing",
+  "medicinesFrom": "From {day}",
+  "@medicinesFrom": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesLengthFrom": "{length}, from {day}",
+  "@medicinesLengthFrom": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesStep": "Step {at} of {all}",
+  "@medicinesStep": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesHowStrong": "How strong is it?",
+  "medicinesHowMuch": "How much each time?",
+  "medicinesWhen": "When do you take it?",
+  "medicinesRight": "Is this right?",
+  "medicinesNext": "Next",
+  "medicinesAdded": "{medicine} added",
+  "@medicinesAdded": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAddedSilent": "{medicine} added. Its reminders are off",
+  "@medicinesAddedSilent": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesChanged": "{medicine} saved",
+  "@medicinesChanged": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesClash": "You are allergic to {allergy}",
+  "@medicinesClash": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesClashDo": "Ask your doctor or pharmacist first.",
+  "medicinesPackName": "Name on the pack",
+  "medicinesPackNameEg": "Such as Paracetamol",
+  "medicinesNameMissing": "Enter the medicine name",
+  "medicinesWhatForm": "What form is it?",
+  "medicinesFormMissing": "Pick a form",
+  "medicinesSayForms": "More, all {n} forms",
+  "@medicinesSayForms": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesAllForms": "All forms",
+  "medicinesFindForm": "Patch, spray, drip",
+  "medicinesNoForm": "Nothing matches {text}. Try tablet, spray or patch.",
+  "@medicinesNoForm": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesFormGroup": "{group, select, swallowed{Swallowed} openings{Nose, eyes, ears and more} skin{On the skin} breathed{Breathed in} needle{By needle} other{{group}}}",
+  "@medicinesFormGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesPackStrength": "Strength on the pack",
+  "medicinesSuchAs": "Such as {example}",
+  "@medicinesSuchAs": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesStrengthWrong": "Enter number and unit, such as {example}",
+  "@medicinesStrengthWrong": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesIngredientIf": "Active ingredient, if you know it",
+  "medicinesIngredientEg": "Such as Acetaminophen",
+  "medicinesChecked": "Names are checked against your allergies",
+  "medicinesNoAllergies": "You have no allergies recorded",
+  "medicinesNotChecked": "Not checked against your allergies",
+  "medicinesByIf": "Prescribed by, if anyone",
+  "medicinesByEg": "Doctor’s name",
+  "medicinesAmount": "Amount in {unit}",
+  "@medicinesAmount": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAmountHelp": "As your prescriber or the pack says",
+  "medicinesAmountWrong": "Enter a number above 0",
+  "medicinesUnit": "Counted in",
+  "medicinesHowTaken": "How is it taken?",
+  "medicinesHowMissing": "Pick how it is taken",
+  "medicinesWhichSide": "{route, select, otic{Which ear?} other{Which eye?}}",
+  "@medicinesWhichSide": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesForEach": "{route, select, otic{For each ear} other{For each eye}}",
+  "@medicinesForEach": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesSideMissing": "Pick one",
+  "medicinesDontKnow": "I don’t know",
+  "medicinesDontKnowNote": "Then you can’t log a dose yet",
+  "medicinesHowOften": "How often",
+  "medicinesByTimes": "Times of day",
+  "medicinesByClock": "By the clock",
+  "medicinesTimesMissing": "Pick at least one time of day",
+  "medicinesTimes": "Times",
+  "medicinesDayNight": "day and night",
+  "medicinesHours": "Hours",
+  "medicinesMinutes": "Minutes",
+  "medicinesMin": "Min",
+  "medicinesNoFixed": "No fixed times",
+  "medicinesNoFixedDo": "Log each dose. We count what is left.",
+  "medicinesFoodAsk": "With food?",
+  "medicinesHowLong": "How long?",
+  "medicinesFirstDay": "First day",
+  "medicinesNotesIf": "Notes, if any",
+  "medicinesNotesEg": "Such as with a full glass of water",
+  "medicinesHave": "You have",
+  "medicinesAlertAt": "Alert at",
+  "medicinesYou": "You",
+  "medicinesSayWay": "Your health details would go to {who}. {partner}. Nothing is shared yet",
+  "@medicinesSayWay": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "partner": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesShareWith": "Share with {who}?",
+  "@medicinesShareWith": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesPartner": "{linked, select, true{Free partner app, linked} other{Free partner app}}",
+  "@medicinesPartner": {
+    "placeholders": {
+      "linked": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesConditions": "{n, plural, =0{No conditions} =1{1 condition} other{{n} conditions}}",
+  "@medicinesConditions": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesMedicines": "{n, plural, =0{No medicines} =1{1 medicine} other{{n} medicines}}",
+  "@medicinesMedicines": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicinesOnlyNames": "{who} would see these names.",
+  "@medicinesOnlyNames": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesUntil": "{who} can collect them for {time}, and keeps what it has.",
+  "@medicinesUntil": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAllergiesNot": "Allergies are not sent. Tell {who}.",
+  "@medicinesAllergiesNot": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesAgree": "Share these, for meal plans that match",
+  "medicinesEveryTime": "We ask every time",
+  "medicinesShareOpen": "Share and open",
+  "medicinesTickFirst": "Tick this box first",
+  "medicinesSharing": "Sharing…",
+  "medicinesNotNow": "Not now",
+  "medicinesShared": "Shared with {who} until {time}",
+  "@medicinesShared": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesNotShared": "You are offline. Nothing was shared",
+  "medicinesNoAnswer": "No answer yet. Press again, it shares only once",
+  "medicinesListChanged": "Your details have changed. Check them again",
+  "medicinesPartnerAway": "{who} can’t be reached. Nothing was shared",
+  "@medicinesPartnerAway": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "medicinesNothingToShare": "Nothing to share yet",
+  "medicinesNothingToShareDo": "Add a medicine first. Then a meal plan can match it.",
+  "medicinesOnWay": "On its way",
+  "medicinesTakenToday": "taken today"
+}

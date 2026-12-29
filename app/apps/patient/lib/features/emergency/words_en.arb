@@ -1,0 +1,692 @@
+{
+  "emergencyTitle": "Emergency",
+  "emergencyPast": "Past requests",
+  "emergencyHold": "Hold 3 seconds",
+  "emergencyLetGo": "Let go to cancel",
+  "emergencySaySos": "SOS, hold 3 seconds. Ask for emergency help",
+  "emergencyNotHelp": "No help is confirmed until a service answers.",
+  "emergencyOffline": "You are offline, an SOS cannot be sent.",
+  "emergencyCallAndSay": "Call 112 and say where you are.",
+  "emergencyCall112": "Call 112",
+  "emergencyMedicalId": "Medical ID",
+  "emergencySayMedicalId": "Medical ID, blood group {blood}, {n, plural, =0{no allergies recorded} =1{1 allergy} other{{n} allergies}}",
+  "@emergencySayMedicalId": {
+    "placeholders": {
+      "blood": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyContacts": "Contacts",
+  "emergencySaved": "{n} saved",
+  "@emergencySaved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyLocation": "Location",
+  "emergencyPlace": "{place, select, on{On} notChecked{Not checked} offInPrivacy{Off in Privacy} refused{Blocked} other{Not checked}}",
+  "@emergencyPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyPlaceNotSent": "{state}, not sent",
+  "@emergencyPlaceNotSent": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyPlaceKey": "{place, select, on{On, share now} notChecked{Not checked} offInPrivacy{Off in Privacy} refused{Blocked, not sent} other{Not checked}}",
+  "@emergencyPlaceKey": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencySharedUntil": "Shared until {time}",
+  "@emergencySharedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyNumbers": "Ambulance 108, patient transport 102.",
+  "emergencyDemo": "This demo sends nothing.",
+  "emergencyOpenFrom": "Your SOS from {time} is open",
+  "@emergencyOpenFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyFailedFrom": "Your SOS from {time} was not sent",
+  "@emergencyFailedFrom": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyShow": "Show",
+  "emergencyShowIt": "Show it",
+  "emergencyAskTitle": "Ask for emergency help?",
+  "emergencyAskSub": "No help is confirmed until a service answers. Call 112 if you need it now.",
+  "emergencySend": "Send request",
+  "emergencyYou": "You",
+  "emergencyService": "Emergency service",
+  "emergencySayNothingSent": "From you to the emergency service. Nothing is sent yet",
+  "emergencyStillOpen": "Your SOS is still open",
+  "emergencyStillOpenSub": "It started {time}. A new one does not close it.",
+  "@emergencyStillOpenSub": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyAnother": "Send a new one",
+  "emergencyYours": "Your SOS",
+  "emergencyPhase": "{phase, select, sending{Sending your request} waiting{No answer yet} answered{A service answered} notSent{Request not sent} offline{Request not sent} unsure{No reply came} other{This request is over}}",
+  "@emergencyPhase": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyPhaseSub": "{phase, select, sending{Nothing is confirmed.} waiting{No help is confirmed.} answered{Nobody is confirmed to have left for you.} notSent{Nobody is on the way.} offline{You are offline. Nobody is on the way.} unsure{We do not know if it was sent.} other{You find it in Past requests.}}",
+  "@emergencyPhaseSub": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyDoNotWait": "{where, select, known{Do not wait, call 112.} other{Do not wait, call 112 and say where you are.}}",
+  "@emergencyDoNotWait": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyJustCall": "{where, select, known{Call 112.} other{Call 112 and say where you are.}}",
+  "@emergencyJustCall": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyTheirEstimate": "Their estimate, not live. Nobody is confirmed to have left.",
+  "emergencyTheyLackIt": "They do not have your location, so call 112 and say where you are.",
+  "emergencyWaiting": "waiting",
+  "emergencySayWaiting": "Sent, waiting for an answer",
+  "emergencyTheySay": "min, they say",
+  "emergencySayMinutes": "{n, plural, =1{They say 1 minute} other{They say {n} minutes}}",
+  "@emergencySayMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyNoCrew": "No crew yet",
+  "emergencyNotConfirmed": "Not confirmed",
+  "emergencySayTold": "Your {who}, {told}",
+  "@emergencySayTold": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "told": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyReached": "{n} of {all} reached",
+  "@emergencyReached": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyMayBeOld": "Offline, this may be old",
+  "emergencyCancel": "Cancel request",
+  "emergencySendSms": "Send SMS",
+  "emergencySaySms": "Send an SMS to your contacts",
+  "emergencySms": "I need help. Please call me now.",
+  "emergencySmsPlace": "My location: {place}",
+  "@emergencySmsPlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencySayCallContacts": "Call your contacts",
+  "emergencyNone": "No SOS is open",
+  "emergencyDetails": "Details",
+  "emergencyAttempt": "Attempt",
+  "emergencyAnswered": "Answered",
+  "emergencyCase": "Case",
+  "emergencyCrew": "Crew",
+  "emergencyLevel": "{level, select, firstResponder{first responder} patientTransport{patient transport} basicLifeSupport{basic life support} advancedLifeSupport{advanced life support} other{{level}}}",
+  "@emergencyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyConfirmedAt": "confirmed {time}",
+  "@emergencyConfirmedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyConnection": "Connection",
+  "emergencyConnectionIs": "{state, select, online{Online} offline{Offline} lost{Offline now, sent while online} dropped{Dropped while sending} other{{state}}}",
+  "@emergencyConnectionIs": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencySent": "Sent",
+  "emergencyTheyAccepted": "They accepted",
+  "emergencyTriedToSend": "Tried to send",
+  "emergencyGoesWithIt": "Goes with it",
+  "emergencyItem": "{item, select, location{Location} medicalId{Medical ID} contactList{Contact list} abhaFacts{ABHA facts} other{{item}}}",
+  "@emergencyItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyNothing": "Nothing",
+  "emergencyTrial": "Demo controls",
+  "emergencyTrialWhy": "No emergency service is connected. Pick the answer to simulate.",
+  "emergencyTrialAnswer": "{answer, select, waiting{No answer} answered{A service answers} notSent{Sending fails} offline{No connection} other{{answer}}}",
+  "@emergencyTrialAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyTrialSub": "{answer, select, waiting{The usual case here} answered{A pretend control room accepts} notSent{Delivery is not confirmed} offline{Nothing leaves the phone} other{{answer}}}",
+  "@emergencyTrialSub": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyTrialCrew": "The answer names a crew",
+  "emergencyCancelTitle": "Cancel this request?",
+  "emergencyCallGoesOn": "Any 112 call stays open",
+  "emergencyWhoHasIt": "{phase, select, answered{A service has answered} notSent{No service has it} offline{No service has it} unsure{A service may have it} other{No service has answered}}",
+  "@emergencyWhoHasIt": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyCallsNobodyOff": "{who, select, nobody{This does not stop a 112 call} other{This does not stop 112 or a service}}",
+  "@emergencyCallsNobodyOff": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyTell112": "If you called 112, tell them yourself.",
+  "emergencyTellThem": "A service may still come, so tell them.",
+  "emergencyCancelAndKeep": "Cancel and keep a record",
+  "emergencyCancelling": "Cancelling…",
+  "emergencyNotCancelled": "Not cancelled",
+  "emergencyNotCancelledSub": "The request is still open. Try again or call 112.",
+  "emergencyKeepOpen": "Keep the request open",
+  "emergencyCancelledAnswered": "Cancelled here. Tell the service yourself",
+  "emergencyCancelledUnanswered": "Cancelled. No help was confirmed",
+  "emergencyShareTitle": "Share your location",
+  "emergencyShareSub": "No emergency service is told.",
+  "emergencyShareWith": "Share with",
+  "emergencyHowLong": "For how long",
+  "emergencyHours": "{n, plural, =1{1 hour} other{{n} hours}}",
+  "@emergencyHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyShareUntil": "Share until {time}",
+  "@emergencyShareUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencySharing": "Sharing…",
+  "emergencyNoPlace": "We could not find where you are",
+  "emergencySharedTitle": "Your location is shared",
+  "emergencyTheySeeUntil": "They can see it until {time}.",
+  "@emergencyTheySeeUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyStopSharing": "Stop sharing",
+  "emergencyShareStopped": "Sharing stopped",
+  "emergencyContactsTitle": "Emergency contacts",
+  "emergencyCalledFirst": "{relation}, called first",
+  "@emergencyCalledFirst": {
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencySayFirst": "{name}, {relation}, called first. Change or remove",
+  "@emergencySayFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyCallPerson": "Call {name}",
+  "@emergencyCallPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencySayCallPerson": "Call {name}, {phone}",
+  "@emergencySayCallPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyThen": "Then",
+  "emergencyGoesWithSos": "This list goes with every SOS.",
+  "emergencyAddContact": "Add a contact",
+  "emergencyNoContacts": "No contacts saved",
+  "emergencyNoContactsSub": "Add someone who should know in an emergency.",
+  "emergencyChangeContact": "Change a contact",
+  "emergencyName": "Name",
+  "emergencyNameHint": "Full name",
+  "emergencyPhone": "Phone",
+  "emergencyByText": "They confirm by text. {demo}",
+  "@emergencyByText": {
+    "placeholders": {
+      "demo": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyNameWrong": "Enter their name",
+  "emergencyPhoneShort": "Enter the full number",
+  "emergencyPhoneDigits": "Use digits only",
+  "emergencySaving": "Saving…",
+  "emergencyGone": "This contact is no longer saved",
+  "emergencyTheyAre": "They are your",
+  "emergencyCallFirst": "Call them first",
+  "emergencyInsteadOf": "Instead of {name}",
+  "@emergencyInsteadOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyTheyGet": "In an SOS they get",
+  "emergencyGetPlace": "Your live location",
+  "emergencyGetSms": "A message",
+  "emergencyGetUntil": "Until the SOS ends",
+  "emergencySaveContact": "Save contact",
+  "emergencyRemove": "Remove",
+  "emergencyRemoveTitle": "Remove {name}?",
+  "@emergencyRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyRemoveSub": "They are no longer told when you send an SOS.",
+  "emergencyContactAdded": "{name} added",
+  "@emergencyContactAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyContactSaved": "{name} saved",
+  "@emergencyContactSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyContactRemoved": "{name} removed",
+  "@emergencyContactRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyLastContact": "Keep at least one contact",
+  "emergencyEditMedicalId": "Edit Medical ID",
+  "emergencyAllergicTo": "Allergic to {list}",
+  "@emergencyAllergicTo": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyNoAllergies": "No allergies recorded",
+  "emergencyNoConditions": "No conditions recorded",
+  "emergencyCountOf": "{part, select, allergies{{n, plural, =0{No allergies} =1{1 allergy} other{{n} allergies}}} conditions{{n, plural, =0{No conditions} =1{1 condition} other{{n} conditions}}} medicines{{n, plural, =0{No medicines} =1{1 medicine} other{{n} medicines}}} other{{n, plural, =0{No contacts} =1{1 contact} other{{n} contacts}}}}",
+  "@emergencyCountOf": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyNotLoaded": "{part, select, medicines{Medicines did not load} other{Contacts did not load}}",
+  "@emergencyNotLoaded": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyHeight": "Height",
+  "emergencyWeight": "Weight",
+  "emergencyCm": "{amount} cm",
+  "@emergencyCm": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyKg": "{amount} kg",
+  "@emergencyKg": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencySex": "Sex",
+  "emergencyCallHead": "Call",
+  "emergencyAll": "All {n}",
+  "@emergencyAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencySayAllContacts": "All {n} contacts",
+  "@emergencySayAllContacts": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyShown": "Shown in an SOS",
+  "emergencyShownSub": "What responders can read",
+  "emergencyShownAll": "All of it",
+  "emergencyShownNot": "{part, select, allergies{Not your allergies} conditions{Not your conditions} medicines{Not your medicines} other{Not your contacts}}",
+  "@emergencyShownNot": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyShownHidden": "{n} parts hidden",
+  "@emergencyShownHidden": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "emergencyHidden": "Hidden",
+  "emergencySayShow": "{part, select, allergies{Show allergies in an SOS} conditions{Show conditions in an SOS} medicines{Show medicines in an SOS} other{Show contacts in an SOS}}",
+  "@emergencySayShow": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyAbhaCard": "ABHA card",
+  "emergencyAbhaEnds": "Ends in {end}",
+  "@emergencyAbhaEnds": {
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyLinkAbha": "Link ABHA",
+  "emergencyAbhaNone": "Not linked",
+  "emergencyAccess": "Emergency access",
+  "emergencyAccessSub": "For doctors",
+  "emergencyDone": "Done",
+  "emergencyRely": "Shared in every SOS and emergency access. Keep it exact.",
+  "emergencyBlood": "Blood group",
+  "emergencySayBlood": "Blood group {group}",
+  "@emergencySayBlood": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyNoBlood": "Blood group not recorded",
+  "emergencyListTitle": "{part, select, allergies{Allergies} other{Conditions}}",
+  "@emergencyListTitle": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyAdd": "Add",
+  "emergencySayAdd": "{part, select, allergies{Add an allergy} other{Add a condition}}",
+  "@emergencySayAdd": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyExample": "{part, select, allergies{For example Penicillin} other{For example Asthma}}",
+  "@emergencyExample": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencySayRemove": "Remove {name}",
+  "@emergencySayRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyNoneRecorded": "None recorded",
+  "emergencyFromList": "From your medicine list",
+  "emergencySaveMedicalId": "Save Medical ID",
+  "emergencyMedicalSaved": "Medical ID saved",
+  "emergencyHeightHint": "In cm",
+  "emergencyWeightHint": "In kg",
+  "emergencyBetween": "Between {least} and {most}",
+  "@emergencyBetween": {
+    "placeholders": {
+      "least": {
+        "type": "String"
+      },
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyLeaveTitle": "Save your changes?",
+  "emergencyLeaveSub": "They are not saved yet.",
+  "emergencyLeave": "Leave without saving",
+  "emergencyTried": "Tried in this demo",
+  "emergencySamples": "Samples",
+  "emergencyKind": "{kind, select, sos{SOS request} sosAnswered{SOS response} test{Test alert} other{Location share}}",
+  "@emergencyKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyState": "{state, select, sending{Sending} waiting{No answer yet} answered{Answered, still open} notSent{Not sent} sharing{Sharing now} cancelled{Cancelled} other{Ended}}",
+  "@emergencyState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyMadeUp": "These are made-up samples. None of this happened.",
+  "emergencyRunTest": "Run a test alert",
+  "emergencyNobodyIsTold": "Nobody is told",
+  "emergencyTestSaved": "Test saved. Nobody was told",
+  "emergencyNoRequests": "No past requests",
+  "emergencyNoRequestsSub": "Every SOS and every test is kept here.",
+  "emergencyUnknown": "This request was not found",
+  "emergencyTestDone": "Nobody was told",
+  "emergencyTestWords": "A test sends no message and no call.",
+  "emergencySharedWith": "Shared with {names}",
+  "@emergencySharedWith": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencySharedTo": "Until {time}.",
+  "@emergencySharedTo": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyOutcomeNotSent": "No service has it. Nobody is on the way.",
+  "emergencyEndAnswered": "You cancelled after an answer",
+  "emergencyOutcomeAnswered": "That does not call off a service that accepted.",
+  "emergencyEndWaiting": "You cancelled before any answer",
+  "emergencyOutcomeWaiting": "No service had answered.",
+  "emergencyOutcomeNoService": "Not delivered, then you cancelled.",
+  "emergencyEndSending": "You cancelled it",
+  "emergencyOutcomeSending": "We do not know if it was sent.",
+  "emergencyTakenTo": "Taken to {place}",
+  "@emergencyTakenTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyEnded": "This SOS is over",
+  "emergencyStillOpenTitle": "Still open",
+  "emergencyOutcomeOpen": "Open it to see what is known now.",
+  "emergencyOpenIt": "Open your SOS",
+  "emergencySampleNote": "A simulated sample, not a real emergency.",
+  "emergencyTriedNote": "Tried in this demo. Nobody was reached.",
+  "emergencyStatus": "Status",
+  "emergencyWho": "Who answered",
+  "emergencyShared": "Shared",
+  "emergencyNobody": "Nobody",
+  "emergencyNoData": "No data was actually shared.",
+  "emergencyMore": "More",
+  "emergencyShareReport": "Share a report",
+  "emergencyReportIssue": "Report an issue",
+  "emergencyUntil": "until {time}",
+  "@emergencyUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyEvent": "{event, select, started{SOS started} triedAgain{Tried again} delivered{Delivered to the service} deliveryFailed{Not delivered} answered{{name} answered} crewNamed{Crew named, {name}} contactsTold{Contacts told} abhaAccessGranted{ABHA emergency access, {name}} crewArrived{Crew arrived, {name}} admitted{Admitted, {name}} discharged{Discharged} closedByService{Closed by the service} cancelled{Cancelled here by you} sharingStarted{Sharing started} sharingStopped{Sharing stopped} sharingExpired{Sharing time was over} testStarted{Test started} testFinished{Nothing was sent} other{{name}}}",
+  "@emergencyEvent": {
+    "placeholders": {
+      "event": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyStep": "{event, select, answered{Service answered} crewNamed{Crew named} abhaAccessGranted{Records opened} crewArrived{Crew arrived} admitted{Admitted} other{}}",
+  "@emergencyStep": {
+    "placeholders": {
+      "event": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyKeepsTrying": "Keeps trying"
+}

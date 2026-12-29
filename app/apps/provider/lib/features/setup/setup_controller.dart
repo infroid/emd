@@ -1,0 +1,140 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../shared/sample_desk.dart';
+
+/// What has to be done before a clinic can see its first patient, in this order. The last three can wait.
+enum SetupStep {
+  you('suYou', 3),
+  clinic('suClinic', 2),
+  hours('suHours', 3),
+  fee('suFee', 2),
+  poster('suPoster', 3),
+  helper('suHelper', 2),
+  patients('suImport', 4);
+
+  const SetupStep(this.page, this.minutes);
+  final String page;
+  final int minutes;
+
+  bool get needed => index <= fee.index;
+}
+
+/// Morning or evening, in minutes since midnight. Null: closed then.
+typedef Opening = ({int from, int to});
+
+@immutable
+class ClinicSetup {
+  const ClinicSetup({
+    this.done = const {},
+    this.doctor = '',
+    this.council = '',
+    this.number = '',
+    this.photo = false,
+    this.name = '',
+    this.city = '',
+    this.address = '',
+    this.days = const {1, 2, 3, 4, 5, 6},
+    this.morning = const (from: 9 * 60 + 30, to: 13 * 60),
+    this.evening = const (from: 17 * 60, to: 20 * 60),
+    this.minutes = 15,
+    this.walkIns = true,
+    this.fee = 400,
+    this.freeDays = 7,
+    this.upi = '',
+    this.helper = '',
+  });
+
+  /// The clinic of the samples, for everybody who opens a step from the settings later on.
+  static const sample = ClinicSetup(
+    done: {...SetupStep.values},
+    doctor: 'Dr. Meera Nair',
+    council: 'Maharashtra Medical Council',
+    number: '00000',
+    photo: true,
+    name: 'Nair Family Clinic',
+    city: 'Pune',
+    address: 'Shop 4, Lakshmi Road',
+    upi: 'nairclinic@example',
+    helper: 'Ramesh Patil',
+  );
+
+  final Set<SetupStep> done;
+  final String doctor, council, number, name, city, address, upi, helper;
+  final bool photo, walkIns;
+  final Set<int> days;
+  final Opening? morning, evening;
+
+  /// How long one visit is.
+  final int minutes;
+
+  /// In rupees. A second visit within [freeDays] is free.
+  final int fee, freeDays;
+
+  bool get canOpen => SetupStep.values.every((s) => !s.needed || done.contains(s));
+  SetupStep? get nextStep => SetupStep.values.where((s) => !done.contains(s)).firstOrNull;
+
+  /// Places in one day, from the hours and the length of a visit.
+  int get places => [
+    for (final o in [morning, evening])
+      if (o != null) (o.to - o.from) ~/ minutes,
+  ].fold(0, (a, b) => a + b);
+
+  ClinicSetup copyWith({
+    Set<SetupStep>? done,
+    String? doctor,
+    String? council,
+    String? number,
+    bool? photo,
+    String? name,
+    String? city,
+    String? address,
+    Set<int>? days,
+    Opening? Function()? morning,
+    Opening? Function()? evening,
+    int? minutes,
+    bool? walkIns,
+    int? fee,
+    int? freeDays,
+    String? upi,
+    String? helper,
+  }) => ClinicSetup(
+    done: done ?? this.done,
+    doctor: doctor ?? this.doctor,
+    council: council ?? this.council,
+    number: number ?? this.number,
+    photo: photo ?? this.photo,
+    name: name ?? this.name,
+    city: city ?? this.city,
+    address: address ?? this.address,
+    days: days ?? this.days,
+    morning: morning == null ? this.morning : morning(),
+    evening: evening == null ? this.evening : evening(),
+    minutes: minutes ?? this.minutes,
+    walkIns: walkIns ?? this.walkIns,
+    fee: fee ?? this.fee,
+    freeDays: freeDays ?? this.freeDays,
+    upi: upi ?? this.upi,
+    helper: helper ?? this.helper,
+  );
+}
+
+/// Begins empty at the door, and is the sample clinic for somebody who already has a seat.
+final setupProvider = AsyncNotifierProvider<SetupKeeper, ClinicSetup>(SetupKeeper.new);
+
+class SetupKeeper extends SampleDesk<ClinicSetup> {
+  @override
+  ClinicSetup filled() => const ClinicSetup();
+  @override
+  ClinicSetup empty() => const ClinicSetup();
+
+  /// Saves one step and ticks it.
+  Future<void> finish(SetupStep step, ClinicSetup Function(ClinicSetup now) next) =>
+      change((now) => next(now).copyWith(done: {...now.done, step}));
+}
+
+/// The step as somebody opens it: what they saved, or the sample clinic when they came from its settings.
+ClinicSetup draftOf(AsyncValue<ClinicSetup> value, {required bool isNew}) {
+  final now = value.value ?? const ClinicSetup();
+  return !isNew && now.done.isEmpty ? ClinicSetup.sample : now;
+}

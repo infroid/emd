@@ -1,0 +1,264 @@
+{
+  "id": "v-sunita",
+  "doctor": {
+    "id": "nair",
+    "name": "Dr. Meera Nair",
+    "speciality": "general_medicine",
+    "hospital": "Nair Family Clinic"
+  },
+  "registrationNumber": "MMC-2011/XXXX",
+  "patientId": "pt-sunita",
+  "name": "Sunita Deshmukh",
+  "age": 52,
+  "sex": "female",
+  "reason": "Diabetes",
+  "allergies": {
+    "status": "known",
+    "names": [
+      "penicillin"
+    ]
+  },
+  "history": {
+    "lastVisitOn": "2026-05-22",
+    "conditions": [
+      "Type 2 diabetes",
+      "Hypertension"
+    ],
+    "medicines": [
+      {
+        "name": "Metformin",
+        "strength": "500 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning"
+        ],
+        "food": "after_food",
+        "ongoing": true
+      },
+      {
+        "name": "Telmisartan",
+        "strength": "40 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning"
+        ],
+        "ongoing": true
+      }
+    ],
+    "readings": [
+      {
+        "measure": "hba1c",
+        "value": 7.4,
+        "unit": "%",
+        "measuredOn": "2026-03-14"
+      },
+      {
+        "measure": "blood_pressure",
+        "value": 138,
+        "secondValue": 86,
+        "unit": "mmHg",
+        "measuredOn": "2026-06-12"
+      }
+    ]
+  },
+  "recordingConsent": {
+    "agreed": true,
+    "asked": "at_check_in",
+    "answeredAt": "2026-06-12T07:20:00Z",
+    "until": "2026-06-12T18:29:59Z"
+  },
+  "recordedSeconds": 134,
+  "transcript": [
+    {
+      "speaker": "patient",
+      "spans": [
+        {
+          "text": "Sugar subah ",
+          "matters": false
+        },
+        {
+          "text": "fasting 148",
+          "matters": true
+        },
+        {
+          "text": " aa raha hai, aur pairon mein ",
+          "matters": false
+        },
+        {
+          "text": "jhunjhuni",
+          "matters": true
+        },
+        {
+          "text": " hoti hai.",
+          "matters": false
+        }
+      ]
+    },
+    {
+      "speaker": "doctor",
+      "spans": [
+        {
+          "text": "HbA1c 7.4 hai, ",
+          "matters": false
+        },
+        {
+          "text": "sugar control mein nahi hai",
+          "matters": true
+        },
+        {
+          "text": ". ",
+          "matters": false
+        },
+        {
+          "text": "Metformin 500 ko 1000 mg per day",
+          "matters": true
+        },
+        {
+          "text": " karte hain, ",
+          "matters": false
+        },
+        {
+          "text": "glimepiride 1 mg subah",
+          "matters": true
+        },
+        {
+          "text": " shuru karo. Sugar log karna, ",
+          "matters": false
+        },
+        {
+          "text": "2 hafte mein revisit",
+          "matters": true
+        },
+        {
+          "text": ". ",
+          "matters": false
+        },
+        {
+          "text": "HbA1c aur lipid 3 mahine baad",
+          "matters": true
+        },
+        {
+          "text": " repeat karenge.",
+          "matters": false
+        }
+      ]
+    }
+  ],
+  "offeredDiagnoses": [
+    {
+      "name": "Type 2 diabetes, uncontrolled",
+      "suspected": false
+    },
+    {
+      "name": "Hypertension",
+      "suspected": false
+    },
+    {
+      "name": "Peripheral neuropathy",
+      "suspected": true
+    }
+  ],
+  "offeredTests": [
+    "HbA1c",
+    "Lipid profile"
+  ],
+  "draft": {
+    "version": 2,
+    "medicines": [
+      {
+        "id": "dm-metformin",
+        "medicine": {
+          "name": "Metformin",
+          "strength": "500 mg",
+          "amount": 1,
+          "unit": "tablet",
+          "times": [
+            "morning",
+            "night"
+          ],
+          "food": "after_food",
+          "days": 30,
+          "ongoing": false
+        },
+        "source": "dictated",
+        "said": "Metformin 500 ko 1000 mg per day",
+        "comparedToLast": "changed",
+        "change": {
+          "against": "last_prescription",
+          "was": {
+            "name": "Metformin",
+            "strength": "500 mg",
+            "amount": 1,
+            "unit": "tablet",
+            "times": [
+              "morning"
+            ],
+            "food": "after_food",
+            "ongoing": true
+          },
+          "wasPerDay": {
+            "amount": 500,
+            "unit": "mg"
+          },
+          "nowPerDay": {
+            "amount": 1000,
+            "unit": "mg"
+          },
+          "confirmed": true
+        }
+      },
+      {
+        "id": "dm-glimepiride",
+        "medicine": {
+          "name": "Glimepiride",
+          "strength": "1 mg",
+          "amount": 1,
+          "unit": "tablet",
+          "times": [
+            "morning"
+          ],
+          "food": "before_food",
+          "days": 30,
+          "ongoing": false
+        },
+        "source": "dictated",
+        "said": "glimepiride 1 mg subah shuru karo",
+        "comparedToLast": "new"
+      },
+      {
+        "id": "dm-telmisartan",
+        "medicine": {
+          "name": "Telmisartan",
+          "strength": "40 mg",
+          "amount": 1,
+          "unit": "tablet",
+          "times": [
+            "morning"
+          ],
+          "ongoing": true
+        },
+        "source": "last_prescription",
+        "comparedToLast": "same"
+      }
+    ],
+    "diagnoses": [
+      {
+        "name": "Type 2 diabetes, uncontrolled",
+        "suspected": false
+      }
+    ],
+    "tests": [
+      "HbA1c",
+      "Lipid profile"
+    ],
+    "testsInMonths": 3,
+    "advice": "Log fasting sugar daily",
+    "nextVisitInDays": 14,
+    "remindPatient": true,
+    "problems": []
+  },
+  "signedAt": "2026-06-12T07:35:00Z",
+  "audioDeletedAt": "2026-06-12T07:35:00Z"
+}

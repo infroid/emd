@@ -1,0 +1,135 @@
+{
+  "walkIn": "Walk-in",
+  "thePatient": "the patient",
+  "thePatientFirst": "The patient",
+  "sex": "{sex, select, female{female} male{male} other{other}}",
+  "@sex": {
+    "placeholders": {
+      "sex": {
+        "type": "String"
+      }
+    }
+  },
+  "agoNow": "Just now",
+  "agoMinutes": "{n} min ago",
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "h",
+  "minutesShort": "min",
+  "agoHours": "{n, plural, =1{1 hour ago} other{{n} hours ago}}",
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayNumber": "Day {n}",
+  "@dayNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "allergyTo": "{names} allergy",
+  "@allergyTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "allergyNone": "No known allergies",
+  "allergyNotAsked": "Allergies not recorded",
+  "prescribedUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
+  "@prescribedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "prescribedFood": "{food, select, beforeFood{Before food} withFood{With food} afterFood{After food} other{{food}}}",
+  "@prescribedFood": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "dayPart": "{part, select, morning{Morning} midday{Midday} evening{Evening} night{Night} other{{part}}}",
+  "@dayPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "forDays": "{n, plural, =1{1 day} other{{n} days}}",
+  "@forDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "goesOn": "Ongoing",
+  "symptom": "{symptom, select, dizzy{Dizzy} shakyOrSweaty{Shaky or sweaty} nausea{Nausea} vomiting{Vomiting} skippedDose{Skipped a dose} fever{Fever} other{{symptom}}}",
+  "@symptom": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
+  "feeling": "{feeling, select, better{Better} same{Same} worse{Worse} other{{feeling}}}",
+  "@feeling": {
+    "placeholders": {
+      "feeling": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Save",
+  "done": "Done",
+  "notYet": "Not yet",
+  "sayTabInbox": "{n, plural, =1{Follow-ups, 1 reply needs you} other{Follow-ups, {n} replies need you}}",
+  "@sayTabInbox": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "more": "More",
+  "roleName": "{role, select, doctor{Doctor} clinicDoctor{Clinic doctor} consultant{Hospital doctor} homeDoctor{Home-visit doctor} desk{Front desk} hospitalDesk{Hospital reception} owner{Owner} hospitalOwner{Hospital owner} waitingRoom{Waiting room} nurse{Ward nurse} clinicNurse{Clinic nurse} ownNurse{Private nurse} homeNurse{Home nurse} lab{Lab} pathologist{Pathologist} scan{Scan room} pharmacy{Pharmacy} billing{Billing} store{Store} hospital{Hospital manager} headOffice{Head office} console{EMD console} patientPages{Patient pages} other{Sign in}}",
+  "appName": "{app, select, owner{EMD Owner} reception{EMD Reception} doctor{EMD Doctor} nurse{EMD Nurse} other{EMD Clinic}}",
+  "appFor": "{app, select, owner{The whole clinic or hospital} reception{Queue, bookings, bills} doctor{Patients and prescriptions} nurse{Ward, clinic or home} other{}}",
+  "placeOfWork": "{role, select, doctor{My own practice} clinicDoctor{Small clinic} consultant{Hospital} homeDoctor{At home} ownNurse{On my own} clinicNurse{Small clinic} nurse{Hospital} homeNurse{Home-care team} desk{Clinic} hospitalDesk{Hospital} owner{Clinic} hospitalOwner{Hospital} headOffice{Several branches} pathologist{Lab reports} scan{Scans} lab{Lab} billing{Billing} pharmacy{Pharmacy} hospital{Hospital manager} store{Store} other{}}",
+  "placeHolds": "{role, select, doctor{Queue, fees, web page} clinicDoctor{Queue, follow-ups} consultant{Ward round, queue} homeDoctor{Visits, directions} ownNurse{Requests, visits, fees} clinicNurse{Vitals, supplies} nurse{Beds, medicines, theatre} homeNurse{Planned visits, supplies} desk{Queue, bookings, calls} hospitalDesk{Queue, stays, bills} owner{Money, people, prices} hospitalOwner{Every department} headOffice{Counts and rules} pathologist{Check and sign} scan{Form F, reports} lab{Samples, results} billing{Bills, stays, claims} pharmacy{Counter, refills, stock} hospital{Beds, duty, theatre} store{Stock, orders} other{}}",
+  "send": "Send",
+  "callVerb": "Call",
+  "next": "Next",
+  "continueOn": "Continue",
+  "undo": "Undo",
+  "saved": "Saved",
+  "print": "Print",
+  "printing": "Sent to the printer",
+  "other": "Other",
+  "search": "Search",
+  "nothingHere": "Nothing here yet",
+  "allDone": "All done",
+  "allow": "Allow",
+  "refuse": "Say no",
+  "remind": "Remind",
+  "bedState": "{state, select, taken{In use} free{Free} cleaning{Being cleaned} held{Held} leaving{Leaving} bad{Needs a person} other{}}"
+}

@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "recordId": "ar1",
+      "kind": "op_consultation",
+      "title": "OP consultation, Cardiology",
+      "facilityName": "Lakeside Hospital",
+      "date": "2026-06-12",
+      "fetchedAt": "2026-06-12T04:11:00Z"
+    },
+    {
+      "recordId": "lipid",
+      "kind": "diagnostic_report",
+      "title": "Lipid panel",
+      "facilityName": "Bluebird Labs",
+      "date": "2026-06-10",
+      "fetchedAt": "2026-06-12T03:32:00Z"
+    },
+    {
+      "recordId": "ar5",
+      "kind": "prescription",
+      "title": "Prescription, Metformin",
+      "facilityName": "Maple Clinic",
+      "date": "2026-04-18",
+      "fetchedAt": "2026-04-18T11:30:00Z"
+    },
+    {
+      "recordId": "ar3",
+      "kind": "discharge_summary",
+      "title": "Discharge summary",
+      "facilityName": "Orchid Hospital",
+      "date": "2026-02-02",
+      "fetchedAt": "2026-02-02T09:10:00Z"
+    },
+    {
+      "recordId": "ar4",
+      "kind": "diagnostic_report",
+      "title": "Chest X-ray report",
+      "facilityName": "Orchid Hospital",
+      "date": "2026-02-02",
+      "fetchedAt": "2026-02-02T09:10:00Z"
+    },
+    {
+      "recordId": "ar6",
+      "kind": "immunization",
+      "title": "COVID-19 booster",
+      "facilityName": "City health centre",
+      "date": "2025-09-11",
+      "fetchedAt": "2025-09-11T11:30:00Z"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "med15",
+  "status": "active",
+  "name": "Paracetamol",
+  "form": "tablet",
+  "strength": "500 mg",
+  "ingredient": "Acetaminophen",
+  "schedule": { "kind": "times_of_day", "times": [{"partOfDay": "morning", "at": "08:00"}, {"partOfDay": "night", "at": "21:00"}] },
+  "food": "after_food",
+  "startsOn": "2026-06-12",
+  "courseDays": 7,
+  "notes": "With a full glass of water"
+}

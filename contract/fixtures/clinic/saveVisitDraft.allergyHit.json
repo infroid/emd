@@ -1,0 +1,120 @@
+{
+  "version": 2,
+  "medicines": [
+    {
+      "id": "dm-metformin",
+      "medicine": {
+        "name": "Metformin",
+        "strength": "500 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning",
+          "night"
+        ],
+        "food": "after_food",
+        "days": 30,
+        "ongoing": false
+      },
+      "source": "dictated",
+      "said": "Metformin 500 ko 1000 mg per day",
+      "comparedToLast": "changed",
+      "change": {
+        "against": "last_prescription",
+        "was": {
+          "name": "Metformin",
+          "strength": "500 mg",
+          "amount": 1,
+          "unit": "tablet",
+          "times": [
+            "morning"
+          ],
+          "food": "after_food",
+          "ongoing": true
+        },
+        "wasPerDay": {
+          "amount": 500,
+          "unit": "mg"
+        },
+        "nowPerDay": {
+          "amount": 1000,
+          "unit": "mg"
+        },
+        "confirmed": true
+      }
+    },
+    {
+      "id": "dm-glimepiride",
+      "medicine": {
+        "name": "Glimepiride",
+        "strength": "1 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning"
+        ],
+        "food": "before_food",
+        "days": 30,
+        "ongoing": false
+      },
+      "source": "dictated",
+      "said": "glimepiride 1 mg subah shuru karo",
+      "comparedToLast": "new"
+    },
+    {
+      "id": "dm-telmisartan",
+      "medicine": {
+        "name": "Telmisartan",
+        "strength": "40 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning"
+        ],
+        "ongoing": true
+      },
+      "source": "last_prescription",
+      "comparedToLast": "same"
+    },
+    {
+      "id": "dm-typed-1",
+      "medicine": {
+        "name": "Amoxicillin",
+        "strength": "500 mg",
+        "amount": 1,
+        "unit": "capsule",
+        "times": [
+          "morning",
+          "midday",
+          "night"
+        ],
+        "food": "after_food",
+        "days": 5,
+        "ongoing": false
+      },
+      "source": "typed",
+      "comparedToLast": "new"
+    }
+  ],
+  "diagnoses": [
+    {
+      "name": "Type 2 diabetes, uncontrolled",
+      "suspected": false
+    }
+  ],
+  "tests": [
+    "HbA1c",
+    "Lipid profile"
+  ],
+  "testsInMonths": 3,
+  "advice": "Log fasting sugar daily",
+  "nextVisitInDays": 14,
+  "remindPatient": true,
+  "problems": [
+    {
+      "code": "allergy_hit",
+      "draftMedicineId": "dm-typed-1",
+      "allergy": "penicillin"
+    }
+  ]
+}

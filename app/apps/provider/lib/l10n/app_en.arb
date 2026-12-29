@@ -1,0 +1,2866 @@
+{
+  "@@locale": "en",
+  "back": "Back",
+  "close": "Close",
+  "cancel": "Cancel",
+  "tryAgain": "Try again",
+  "loading": "Loading…",
+  "slow": "Slow connection",
+  "offlineTitle": "You are offline",
+  "offlineBody": "Connect to the internet and try again.",
+  "faultTitle": "That did not work",
+  "faultBody": "The fault is on our side. Please try again.",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "yesterday": "Yesterday",
+  "set": "Set",
+  "hour": "Hour",
+  "minute": "Minute",
+  "halfOfDay": "Morning or afternoon",
+  "day": "Day",
+  "month": "Month",
+  "year": "Year",
+  "sessionEnded": "You are signed out. Sign in again.",
+  "tab": "{id, select, owToday{Today} owHouse{Hospital} fdMore{More} hvToday{Visits} hvAsk{Requests} hvMoney{Earned} dxToday{Today} dxInbox{Follow-ups} dxPatients{Patients} dxRound{Round} owDay{Clinic} owApprove{Yes or no} owStaff{People} owClinic{Clinic} fdToday{Queue} fdWeek{Bookings} fdCalls{Calls} fdClose{Day end} nuWard{Ward} nuRound{Medicines} nuTheatre{Theatre} nuHandover{Handover} nuQueue{Queue} nuAsk{Supplies} lbSamples{Samples} lbRound{Collect} lbMachines{Machines} lbVerify{To sign} lbScans{Scans} lbFormF{Register} pmQueue{Counter} pmRefills{Refills} pmStock{Stock} pmRegister{Registers} blBills{Bills} blStays{Stays} blClaims{Claims} blDay{Day end} skStock{Stock} skOrders{Orders} skAsks{Requests} mgHome{Today} mgBeds{Beds} mgDuty{Duty} mgMachines{Machines} chBoard{Branches} chRules{Rules} chItems{Items} emHome{Inbox} emClinics{Clinics} stMe{Me} other{}}",
+  "noInternet": "No internet",
+  "noInternetSince": "No internet, updated {at}",
+  "@noInternetSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "mayBeOld": "Some of this may be old",
+  "mayBeOldSince": "Some of this is from {at}",
+  "@mayBeOldSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "refresh": "Reload",
+  "needsInternet": "This page needs the internet",
+  "needsInternetToo": "This needs the internet",
+  "notLoaded": "Not loaded",
+  "billingBills": "Bills",
+  "billingBill": "Bill {no}",
+  "billingIn": "taken today",
+  "billingDue": "still due",
+  "billingNone": "No bills yet",
+  "billingAllPaid": "Everybody has paid",
+  "billingPaid": "Paid",
+  "billingStillDue": "still due",
+  "billingTotal": "Total",
+  "billingOff": "Discount, {n}%",
+  "billingDiscount": "Discount",
+  "billingNoDiscount": "None",
+  "billingOwnerYes": "The owner says yes first",
+  "billingOwnerAsked": "The owner has the question",
+  "billingWay": "{way, select, upi{UPI} cash{Cash} card{Card} other{}}",
+  "billingBack": "Give money back",
+  "billingBackSure": "Give {sum} back?",
+  "billingBackWhat": "A second person says yes first.",
+  "billingBackWaits": "Waits for a second yes",
+  "billingReceipt": "Print the receipt",
+  "billingTake": "Take {sum}",
+  "billingTaken": "{name} has paid",
+  "billingHave": "I have {sum}",
+  "billingPretend": "Pretend it is paid",
+  "billingHow": "Paid by",
+  "billingUpiQr": "UPI code for {sum}",
+  "billingGiven": "Given",
+  "billingChange": "Give back",
+  "billingWayWhat": "{way, select, upi{Turns to paid when the bank confirms.} cash{Count it first, then press.} card{Use the card machine.} other{}}",
+  "billingStays": "On the ward",
+  "billingStay": "Bed {bed}",
+  "billingNoStays": "No one is on a ward",
+  "billingBed": "Bed",
+  "billingWho": "Patient",
+  "billingPayer": "Who pays",
+  "billingFamily": "Family",
+  "billingSoFar": "So far",
+  "billingUsed": "Used",
+  "billingUsedSay": "{n}% used",
+  "billingPaidAhead": "{sum} paid ahead",
+  "billingApproved": "{payer} approved {sum}",
+  "@billingApproved": {
+    "placeholders": {
+      "payer": {},
+      "sum": {}
+    }
+  },
+  "billingPart": "{part, select, room{Room} theatre{Theatre} implant{Implant} medicines{Medicines} tests{Tests} other{}}",
+  "billingAsked": "Asked, waiting",
+  "billingAskMore": "Ask the insurer for more",
+  "billingAskAhead": "Ask the family for an advance",
+  "billingClaims": "Claims",
+  "billingClaim": "Claim",
+  "billingNoClaims": "No claims here",
+  "billingShow": "Show",
+  "billingMine": "We act {n}",
+  "billingTheirs": "They act {n}",
+  "billingSum": "Sum",
+  "billingSteps": "Way",
+  "billingNext": "Next",
+  "billingStage": "{stage, select, asked{Approval asked} approved{Approved, on the ward} papers{Papers} sent{Sent, money due} paid{Paid} other{}}",
+  "billingAnswerIn": "Answer within {n} min",
+  "billingPaperMissing": "1 paper is missing",
+  "billingCut": "They took off {sum}",
+  "billingCutWhat": "Accept it, or argue with papers.",
+  "billingUntil": "Reply due {when}",
+  "billingTheyAsk": "The insurer asks",
+  "billingWith": "{name} has it",
+  "billingPaper": "{paper, select, summary{Discharge summary} finalBill{Final bill} reports{Lab reports} theatre{Theatre notes} letter{Approval letter} consent{Patient consent} sticker{Implant sticker} other{}}",
+  "billingAskDoctor": "Ask the doctor",
+  "billingAskPerson": "Ask {name}",
+  "billingSendClaim": "Send the claim",
+  "billingArgue": "Ask for it back",
+  "billingDay": "Day close",
+  "billingDayClosed": "The day is closed",
+  "billingDayWhat": "The owner has the numbers.",
+  "billingCollected": "Collected",
+  "billingToClear": "To clear",
+  "billingDrawer": "Cash in the drawer",
+  "billingCountFirst": "Count it",
+  "billingRight": "Right",
+  "billingList": "The list says {sum}",
+  "billingGap": "{sum} {way, select, more{too much} less{short} other{}}",
+  "@billingGap": {
+    "placeholders": {
+      "sum": {},
+      "way": {}
+    }
+  },
+  "billingWhyGap": "Why?",
+  "billingGapReason": "{why, select, change{Wrong change} expense{Tea or supplies} unknown{Not known} other{}}",
+  "billingLoose": "UPI {sum}",
+  "billingNoBill": "Belongs to no bill",
+  "billingLooseWhat": "10:42 AM, the name ends in Rao",
+  "billingLink": "Link them",
+  "billingCloseDay": "Close the day",
+  "billingItIs": "It is {sum}",
+  "chainNoNames": "Counts only, no names",
+  "chainNew": "New branch",
+  "chainMoves": "Between branches",
+  "chainNone": "No branches yet",
+  "chainVisits": "visits yesterday",
+  "chainBranches": "branches",
+  "chainNeeds": "needs a call",
+  "chainBranch": "Branch",
+  "chainVisitsHead": "Visits",
+  "chainBeds": "Beds",
+  "chainCollected": "Collected",
+  "chainFortnight": "Last 14 days",
+  "chainAsked": "The manager was asked",
+  "chainCollects": "Collects only {n}%",
+  "chainVisitsOf": "{n} visits",
+  "chainLimit": "The group wants {n}%",
+  "chainOut": "Must-haves at zero",
+  "chainOwnRules": "Own rules",
+  "chainAsk": "Ask the manager",
+  "chainRules": "Rules",
+  "chainNoRules": "No rules yet",
+  "chainRuleHead": "Rule",
+  "chainRule": "{rule, select, discount{Discount at the desk} refund{Refund needs} fee{Consultation fee} revisit{Fee stays valid} advance{Advance for a bed} dues{Reminder for dues} drawer{Cash in a drawer} other{}}",
+  "chainMode": "Kind",
+  "chainModeName": "{mode, select, locked{Locked} usual{Usual} open{Open} other{}}",
+  "chainModeWhat": "{mode, select, locked{Every branch copies it} usual{A branch may change it} open{Each branch sets its own} other{}}",
+  "chainGroup": "Group",
+  "chainSecond": "waits for a second yes",
+  "chainOther": "{branch} has its own",
+  "chainDays": "{n} days",
+  "chainPeople": "{n, plural, =1{1 person} other{{n} people}}",
+  "chainPreview": "It would have touched {n} bills last month.",
+  "chainChange": "Change it",
+  "chainItems": "One list",
+  "chainJoined": "Joined",
+  "chainKept": "Kept apart",
+  "chainAllJoined": "Every thing has one name",
+  "chainSame": "Is this the same?",
+  "chainOurs": "In our list",
+  "chainYesSame": "Yes, the same",
+  "chainNotSame": "No, keep both",
+  "chainThen": "{n, plural, =0{Done} other{{n} more}}",
+  "chainNoNew": "No branch opens soon",
+  "chainOf": "of {n}",
+  "chainDone": "{n} of {all} steps done",
+  "@chainDone": {
+    "placeholders": {
+      "n": {},
+      "all": {}
+    }
+  },
+  "chainOpensIn": "Opens in {n} days",
+  "chainCopied": "{n} copied from Nashik",
+  "chainCanOpen": "It can open",
+  "chainStep": "{step, select, gst{GST number} agreement{Data agreement} licence{Clinic registration} doctors{Doctors checked} page{Web page} practice{Practice run} stock{Opening stock} printer{Label printer} tv{Waiting-room screen} other{}}",
+  "chainReminded": "Reminded",
+  "chainMust": "Must",
+  "chainRemind": "Remind {n} people",
+  "chainNoMoves": "Nobody moves today",
+  "chainMoveStage": "{stage, select, asked{A bed is asked} bed{The bed is kept} way{On the way} there{Arrived} other{}}",
+  "chainWay": "{from} to {to}",
+  "@chainWay": {
+    "placeholders": {
+      "from": {},
+      "to": {}
+    }
+  },
+  "chainMoveNeeds": "{needs, select, icu{ICU bed} theatre{operation} near{nearer to home} other{}}",
+  "chainTimeLeft": "Time left",
+  "chainKeepBed": "{branch} keeps a bed",
+  "chainAlso": "Also",
+  "consoleChecks": "Doctors to check",
+  "consoleStaffOnly": "EMD staff only",
+  "consoleNoChecks": "No doctor is waiting",
+  "consoleHealth": "How we run",
+  "consoleFailed": "Messages failed",
+  "consoleOf": "of {n}",
+  "consoleOpenNow": "Records open now",
+  "consoleSays": "{says, select, same{Same name in the register} initials{Only initials fit} missing{Not in the register} other{}}",
+  "consoleState": "{state, select, allowed{May sign now} asked{Asked again} called{To be called} open{} other{}}",
+  "consoleMin": "{n} min",
+  "consoleCheck": "Check a doctor",
+  "consoleTyped": "Typed by the doctor",
+  "consoleRegister": "In the register",
+  "consoleOpenRegister": "Open the register",
+  "consoleOpensInBrowser": "It opens in the browser",
+  "consoleAllow": "Allow signing",
+  "consoleCall": "Call",
+  "consoleAskAgain": "Ask for the number again",
+  "consoleClinics": "Clinics",
+  "consoleClinic": "Clinic",
+  "consoleNoClinics": "No clinics yet",
+  "consoleFind": "Clinic or ticket",
+  "consoleCity": "City",
+  "consoleDoctors": "Doctors",
+  "consoleStateHead": "State",
+  "consoleTicket": "They asked",
+  "consoleClinicState": "{state, select, active{Active} trial{Trial} late{Payment late} other{}}",
+  "consoleTrial": "Trial, {n} days left",
+  "consoleDoctorsWord": "doctors",
+  "consoleVisits": "visits a week",
+  "consoleSetUp": "set up",
+  "consoleTicketNo": "Ticket {no}",
+  "consoleLook": "Ask to see one record",
+  "consoleWrite": "Write to the clinic",
+  "consoleWritten": "The chat opens here",
+  "consoleOneRecord": "One record",
+  "consoleWhy": "Why?",
+  "consoleReason": "{why, select, pdf{A wrong PDF} missing{Something is missing} wrong{It is the wrong person} other{}}",
+  "consoleChoose": "Choose",
+  "consoleOnlyOne": "One prescription, to read only",
+  "consoleHalfHour": "Shuts after 30 minutes",
+  "consoleInLog": "The patient sees it in the log",
+  "consoleGlass": "{step, select, reason{Ask the owner first} waiting{Waiting for the owner} open{Open, to read only} shut{It is shut} other{}}",
+  "consoleShutsIn": "Shuts in",
+  "consoleAskOwner": "Ask the owner",
+  "consolePretendYes": "Pretend they said yes",
+  "consoleShut": "Shut it now",
+  "consultVisit": "Visit",
+  "consultAskFirst": "Ask before you prescribe",
+  "consultListening": "Listening",
+  "consultWriting": "Writing it down",
+  "consultPaused": "Paused",
+  "consultNotRecording": "Not recording",
+  "consultStart": "Start",
+  "consultPause": "Pause",
+  "consultAgreedAtCheckIn": "{name} agreed to recording at check-in.",
+  "@consultAgreedAtCheckIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAudioDeleted": "Audio is deleted once you sign.",
+  "consultAgrees": "{name} agrees to recording",
+  "@consultAgrees": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAskFirstAudio": "Ask first. Audio is deleted once you sign.",
+  "consultCannotRecord": "This app cannot record yet. Write the prescription yourself.",
+  "consultNoMicrophone": "The microphone is not allowed. You can still write the prescription.",
+  "consultOpenSettings": "Open settings",
+  "consultNotUsable": "That recording could not be used. Please write it yourself.",
+  "consultUnsent": "{time} is not written down yet. It is only on this phone.",
+  "@consultUnsent": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consultNotes": "Notes",
+  "consultVitals": "Vitals",
+  "consultVitalsAndHistory": "Vitals and history",
+  "consultTests": "Tests",
+  "consultTestsMany": "Tests, {n}",
+  "@consultTestsMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultDraft": "Draft prescription",
+  "consultStopAndDraft": "Stop and draft prescription",
+  "consultIsSigned": "This visit is signed",
+  "consultSeePrescription": "See the prescription",
+  "consultNothingHeard": "Nothing heard yet.",
+  "consultYou": "You",
+  "consultOwnNote": "Your own note",
+  "consultOnlyClinic": "Only the clinic sees this",
+  "consultDeleteRecording": "Delete the recording",
+  "consultDeleteTitle": "Delete the recording?",
+  "consultDeleteAudio": "Audio and text go",
+  "consultDraftStays": "The draft stays",
+  "consultDeleteIt": "Delete",
+  "consultDeleted": "Recording deleted",
+  "consultNothingRecorded": "Nothing recorded yet.",
+  "consultHas": "Has",
+  "consultTakes": "Takes",
+  "consultLastVisit": "Last visit",
+  "consultWhatShared": "What {name} tracked",
+  "@consultWhatShared": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSharedLogged": "The patient sees that you looked",
+  "consultTestsToOrder": "Tests to order",
+  "consultAnotherTest": "Another test",
+  "consultWhen": "When",
+  "consultNow": "Now",
+  "consultInMonths": "{n, plural, =1{In 1 month} other{In {n} months}}",
+  "@consultInMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultIsAllergic": "Is {name} allergic to a medicine?",
+  "@consultIsAllergic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultMedicine": "Medicine",
+  "consultMedicineHint": "Such as penicillin",
+  "consultMoreThanOne": "More than one? Put a comma between them.",
+  "consultAllergyNeeded": "Enter a medicine, or choose None known",
+  "consultNoneKnown": "None known",
+  "consultRemoveAllergy": "Remove the allergy to {names}?",
+  "@consultRemoveAllergy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "consultRemove": "Remove",
+  "consultPrescription": "Prescription",
+  "consultMedicines": "Medicines",
+  "consultAdd": "Add",
+  "consultReady": "Ready for you to sign",
+  "consultNothingWritten": "Nothing is written yet",
+  "consultIncompleteMany": "{n, plural, =1{1 line is not complete} other{{n} lines are not complete}}",
+  "@consultIncompleteMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultChangedMany": "{n, plural, =1{1 dose changed} other{{n} doses changed}}",
+  "@consultChangedMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultCannotStay": "{n, plural, =1{One medicine cannot stay} other{{n} medicines cannot stay}}",
+  "@consultCannotStay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultAllergiesFirst": "One question first",
+  "consultAiDraft": "AI draft. Check each line.",
+  "consultAiAddsNothing": "Add what you prescribe. AI adds nothing.",
+  "consultNothingUnderstood": "Nothing was understood. Add what you prescribe.",
+  "consultCheck": "Check {medicine}",
+  "@consultCheck": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAskAllergies": "Ask about allergies",
+  "consultSign": "Sign",
+  "consultHit": "{medicine} and the allergy to {allergy}",
+  "@consultHit": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "consultChangeOrRemove": "Change or remove it before you sign.",
+  "consultClashesNotChecked": "Clashes between medicines are not checked.",
+  "consultNoneByName": "Name search: no {allergy}",
+  "@consultNoneByName": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "consultBrandsNotChecked": "Brands, clashes not checked",
+  "consultNew": "New",
+  "consultIncomplete": "Not complete",
+  "consultPerDay": "Was {was}, now {now} daily",
+  "@consultPerDay": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "consultWas": "Was {dose}",
+  "@consultWas": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "consultYouSaid": "You said “{words}”",
+  "@consultYouSaid": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "consultFromVisit": "Heard in this visit",
+  "consultYouTyped": "You typed this",
+  "consultFromLast": "From the last prescription",
+  "consultNotAsLast": "Not the same as last time.",
+  "consultNotAsHeard": "Not what the draft said.",
+  "consultNoLength": "No end given",
+  "consultConfirmDose": "Confirm this dose",
+  "consultConfirmed": "{medicine} confirmed",
+  "@consultConfirmed": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "consultChange": "Change",
+  "consultRemoved": "{medicine} removed",
+  "@consultRemoved": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAddMedicine": "Add a medicine",
+  "consultAddMedicineNow": "Add medicine",
+  "consultIsAllergicTo": "{name} is allergic to {allergy}",
+  "@consultIsAllergicTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "consultNameNeeded": "Enter the name",
+  "consultStrength": "Strength",
+  "consultStrengthHint": "Such as 500 mg",
+  "consultStrengthNeeded": "Enter the strength",
+  "consultAmount": "How much each time",
+  "consultAmountNeeded": "Enter a number, such as 1 or 0.5",
+  "consultUnit": "Of what",
+  "consultUnitHint": "Tablet, ml, drops",
+  "consultUnitNeeded": "Choose tablet, ml or another",
+  "consultTimesNeeded": "Choose when, or write it under Anything else",
+  "consultFood": "Food",
+  "consultGoesOn": "Goes on without an end",
+  "consultGoesOnNote": "Until you stop it",
+  "consultDays": "For how many days",
+  "consultDaysNeeded": "Enter for how long",
+  "consultAnythingElse": "Anything else",
+  "consultAnythingHint": "Such as only when needed",
+  "consultAlsoOnIt": "Also on it",
+  "consultDiagnosis": "Diagnosis",
+  "consultAddDiagnosis": "Add a diagnosis",
+  "consultAnotherDiagnosis": "Another diagnosis",
+  "consultSuspected": "{diagnosis}, suspected",
+  "@consultSuspected": {
+    "placeholders": {
+      "diagnosis": {
+        "type": "String"
+      }
+    }
+  },
+  "consultOnlySuspected": "Only suspected",
+  "consultTestsNow": "Tests, now",
+  "consultTestsInMonths": "{n, plural, =1{Tests, in 1 month} other{Tests, in {n} months}}",
+  "@consultTestsInMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultAddTest": "Add a test",
+  "consultAdvice": "Advice",
+  "consultAddAdvice": "Add advice",
+  "consultWhatToDo": "What should they do?",
+  "consultNextVisit": "Next visit",
+  "consultAddNext": "Add the next visit",
+  "consultNextIn": "Next visit in {n} days",
+  "@consultNextIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultReminderOn": "Reminder on",
+  "consultReminderOff": "Reminder off",
+  "consultNone": "None",
+  "consultRemindPatient": "Remind the patient",
+  "consultAround": "On {date}",
+  "@consultAround": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSignFor": "Sign for {name}?",
+  "@consultSignFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSignAndSend": "Sign and send to {name}",
+  "@consultSignAndSend": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAllergies": "Allergies",
+  "consultLookAgain": "The draft has changed. Nothing was signed. Look again.",
+  "consultNotTheDoctor": "Only the doctor of this visit can sign.",
+  "consultNotSigned": "Nothing was signed or sent",
+  "consultSigned": "Signed",
+  "consultCanOpen": "{name} can open the prescription now.",
+  "@consultCanOpen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultRecordingDeleted": "The recording is deleted.",
+  "consultNextPatient": "Next patient",
+  "consultBackToToday": "Back to today",
+  "consultSeeItAs": "See it as {name}",
+  "@consultSeeItAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultShared": "Shared page",
+  "consultStartVisit": "Start the visit",
+  "consultSharedUntil": "Shared until {time}",
+  "@consultSharedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consultNotShared": "This page is not shared",
+  "consultNotSharedNote": "The patient has not shared it, or has stopped.",
+  "consultSince": "Since {date}",
+  "@consultSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSinceUnchecked": "Since {date}, not checked",
+  "@consultSinceUnchecked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAll": "All",
+  "consultAllMeasures": "All measures",
+  "consultPressure": "Pressure",
+  "consultMeasuredAtHome": "Measured at home, not checked",
+  "consultDosesTaken": "Doses",
+  "consultOfDoses": "of {n} doses",
+  "@consultOfDoses": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultReadings": "{n, plural, =1{1 reading} other{{n} readings}}",
+  "@consultReadings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultNoChange": "no change",
+  "consultBefore": "was {value}",
+  "@consultBefore": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "consultBand": "{name}, target {low} to {high}",
+  "@consultBand": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSayLine": "{name} over {n} readings, from {first} to {last}",
+  "@consultSayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "consultTalkAbout": "Talk about",
+  "consultLastTested": "Last {date}",
+  "@consultLastTested": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consultTestDue": "Never tested here",
+  "consultScan": "{name} scans this once, within 24 hours.",
+  "@consultScan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultCode": "Code for the visit of {name}",
+  "@consultCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOver": "{date}, {seen} seen, {waiting} waiting",
+  "@dayOver": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "seen": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "daySayDial": "{name} is next. {seen} seen today, {left} to come",
+  "@daySayDial": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "seen": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "dayStart": "Start the visit",
+  "dayFeeDue": "fee due",
+  "dayNotHere": "not here yet",
+  "dayRepliesNeedYou": "{n, plural, =1{1 reply needs you} other{{n} replies need you}}",
+  "@dayRepliesNeedYou": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayRepliesMissing": "Replies could not be loaded",
+  "dayAfterThat": "After that",
+  "dayNobody": "No one is waiting",
+  "dayAddWalkIn": "Add a walk-in",
+  "dayNextFree": "Next free time",
+  "dayName": "Name",
+  "dayNameNeeded": "Enter a name",
+  "dayReason": "Reason, if they say",
+  "dayReasonHint": "Such as cough",
+  "dayAddToQueue": "Add to the queue",
+  "dayInQueue": "{name} is in the queue for {time}",
+  "@dayInQueue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayAgeNotRecorded": "Age not recorded",
+  "dayHereWaiting": "Here, waiting",
+  "dayNotHereSign": "Not here yet",
+  "dayBookedOn": "{by, select, app{Booked in the app} website{Booked on the website} other{Walked in}}",
+  "dayFee": "{state, select, due{{amount} due} paid{Paid {amount}} back{{amount} refunded} other{{amount}}}",
+  "@dayFee": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dayTakeNext": "Take next",
+  "dayIsNext": "{name} is next",
+  "@dayIsNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayFollowUps": "Follow-ups",
+  "dayShow": "Show",
+  "dayNeedsYou": "Needs you",
+  "dayRoutine": "Routine",
+  "dayRedFlag": "Possible red flag",
+  "dayRedFlagWith": "Possible red flag: {symptoms}",
+  "@dayRedFlagWith": {
+    "placeholders": {
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
+  "dayPleaseReview": "Please review",
+  "dayAMessage": "A message",
+  "daySaySymptoms": "{name}: {symptoms}",
+  "@daySaySymptoms": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
+  "dayNewSince": "New since the visit: {symptoms}.",
+  "@dayNewSince": {
+    "placeholders": {
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
+  "dayStillThere": "{n, plural, =0{Not gone: {symptoms}.} =1{Not gone after 1 day: {symptoms}.} other{Not gone after {n} days: {symptoms}.}}",
+  "@dayStillThere": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
+  "dayFeelsWorse": "Feels worse.",
+  "dayStarted": "Started {names}.",
+  "@dayStarted": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "dayYouCalled": "You opened the call {ago}.",
+  "@dayYouCalled": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "dayYouWrote": "You wrote {ago}.",
+  "@dayYouWrote": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOfferOpen": "Visit offered for {time}, no answer yet.",
+  "@dayOfferOpen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOfferTaken": "{name} comes at {time}.",
+  "@dayOfferTaken": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOfferOther": "{name} cannot come at {time}.",
+  "@dayOfferOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayCall": "Call {name}",
+  "@dayCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayCallAgain": "Call {name} again",
+  "@dayCallAgain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOpenReadings": "Open the readings of {name}",
+  "@dayOpenReadings": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayWriteTo": "Write to {name}",
+  "@dayWriteTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayMarkDone": "Mark as done",
+  "dayOffer": "Offer a visit today",
+  "dayOffered": "Visit offered for {time}",
+  "@dayOffered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayNoTimeToday": "No free time is left today",
+  "dayFollowUpOff": "This patient stopped messages. Please call.",
+  "dayIsDone": "{name} is done",
+  "@dayIsDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayNeedsAgain": "{name} needs you again",
+  "@dayNeedsAgain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayThen": "Then",
+  "dayAiSorts": "AI only sorts and translates. It never sends advice by itself.",
+  "dayNoReply": "No reply needs you",
+  "dayAiCanMiss": "AI sorts these and can miss one.",
+  "daySeeRoutine": "See routine replies",
+  "dayOnTrack": "On track",
+  "dayAsPlanned": "Took medicines as planned",
+  "dayOnTrackMany": "{n, plural, =1{1 patient on track} other{{n} patients on track}}",
+  "@dayOnTrackMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayOnTrackNote": "Took medicines as planned. AI sorted these and can be wrong.",
+  "dayReadAll": "Mark all as read",
+  "dayMarkedRead": "{n} marked as read",
+  "@dayMarkedRead": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayRefills": "Refill requests",
+  "dayRefillsNote": "Check the dose and the last visit first.",
+  "dayRefillOf": "{name}, seen {date}",
+  "@dayRefillOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dayRefillNoVisit": "{name}, no visit recorded",
+  "@dayRefillNoVisit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayApprove": "{n, plural, =0{Approve refill} =1{Approve refill} other{Approve {n} refills}}",
+  "@dayApprove": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayApproved": "{n, plural, =1{Refill approved} other{{n} refills approved}}",
+  "@dayApproved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayRefillDone": "{medicine}, refill approved",
+  "@dayRefillDone": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "dayReadDone": "Marked as read",
+  "dayNoRoutine": "No routine replies",
+  "dayNothingDone": "Nothing is done yet",
+  "dayPutBack": "Put {name} back",
+  "@dayPutBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@dayBookedOn": {
+    "placeholders": {
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "dayToCall": "To call",
+  "dayWithoutApp": "Check-in, no app",
+  "dayToCallNote": "Their check-in is due, and they have no app.",
+  "dayNoNumber": "No phone number",
+  "dayVisitedOn": "Visit on {date}",
+  "@dayVisitedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daySeen": "Seen, stop ringing",
+  "daySeenAt": "Seen {ago}",
+  "@daySeenAt": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "deskWaiting": "waiting",
+  "deskSeen": "seen",
+  "deskDue": "due",
+  "deskAddWalkIn": "Add a walk-in",
+  "deskAdmit": "Admit to a bed",
+  "deskScreen": "Waiting-room screen",
+  "deskDoctor": "Doctor",
+  "deskRoom": "Room {n}",
+  "deskOnTime": "{subject}, on time",
+  "deskLateBy": "{n} min late",
+  "deskBarSay": "{seen} seen, {waiting} waiting, {free} free",
+  "@deskBarSay": {
+    "placeholders": {
+      "seen": {},
+      "waiting": {},
+      "free": {}
+    }
+  },
+  "deskInside": "Inside now",
+  "deskNobody": "No one is waiting",
+  "deskWalkIn": "Walk-in",
+  "deskPrivate": "Private visit",
+  "deskCalledTwice": "Called twice, not there",
+  "deskNotHere": "Not here yet",
+  "deskPaid": "Paid",
+  "deskNobodyNext": "No one to call",
+  "deskCall": "Call {token}",
+  "deskCalled": "{token}, please go to room {room}",
+  "@deskCalled": {
+    "placeholders": {
+      "token": {},
+      "room": {}
+    }
+  },
+  "deskWhyUp": "Why move up?",
+  "deskReason": "{why, select, unwell{Feels unwell} old{Very old} pregnant{Pregnant} baby{Small baby} other{}}",
+  "deskMovedUp": "{token} is next. Saved in the log.",
+  "deskUnwell": "Unwell now",
+  "deskUnwellSure": "Call the doctor now?",
+  "deskUnwellWhat": "Doctor and nurse are alerted at once",
+  "deskUnwellSos": "In danger? Call 112",
+  "deskUnwellTell": "Alert them",
+  "deskUnwellTold": "Doctor alerted",
+  "deskCancelSure": "Cancel {token}?",
+  "deskCancelWhat": "The patient is told. A paid fee goes back.",
+  "deskCancelVisit": "Cancel visit",
+  "deskCancelled": "Visit cancelled",
+  "deskBookedFor": "Booked for {time}",
+  "deskTakeFee": "Take {fee}",
+  "deskArrived": "They are here",
+  "deskHere": "Here",
+  "deskIsHere": "{token} is in the queue",
+  "deskMoveUp": "Move up",
+  "deskAway": "Not there",
+  "deskMarkedAway": "{token} goes behind the others",
+  "deskToken": "Token",
+  "deskCallPretend": "This sample makes no calls",
+  "deskWhyHere": "Why are they here?",
+  "deskWhy": "{why, select, fever{Fever} sugar{BP, sugar} report{Report} followUp{Follow-up} private{Private} other{Other}}",
+  "deskWhichDoctor": "Which doctor?",
+  "deskGiveToken": "Give a token",
+  "deskGiveTokenWait": "Give a token, {n} min",
+  "deskPhone": "Phone number",
+  "deskWho": "Who is it?",
+  "deskNeverHere": "First time here",
+  "deskLastHere": "Last here {day}",
+  "deskNewPerson": "New person",
+  "deskScanAbha": "Scan ABHA",
+  "deskName": "Name",
+  "deskAge": "Age",
+  "deskFile": "File",
+  "deskTwice": "Maybe twice in the list",
+  "deskTwiceWhat": "{name}, same age, other phone",
+  "deskCompare": "Compare",
+  "deskSamePerson": "The same person?",
+  "deskAskMerge": "Ask the doctor to join them",
+  "deskMergeAsked": "The doctor will decide",
+  "deskTwoPeople": "Two people",
+  "deskChildrenOnly": "Children only",
+  "deskWaitAbout": "About {n} min",
+  "deskTokenGone": "This token is not in use",
+  "deskAboutMinutes": "About {n} minutes",
+  "deskTokenQr": "Code with the live wait of {token}",
+  "deskTokenScan": "Scan to follow the queue. No app needed.",
+  "deskNewNumber": "New number",
+  "deskNewNumberWhat": "The old number gets a notice.",
+  "deskNumberChanged": "Number changed",
+  "deskCopy": "Record copy",
+  "deskCopyWhat": "The owner sends it, not the desk.",
+  "deskCopyAsk": "Ask for the copy",
+  "deskCopyTime": "Within 72 hours",
+  "deskCopyOwner": "Owner checks it",
+  "deskCopyAsked": "The owner has the request",
+  "deskBookVisit": "Book a visit",
+  "deskSamePhone": "On the same phone",
+  "deskVisits": "Visits",
+  "deskNoRecord": "Records are not shown at the desk.",
+  "deskFee": "Fee",
+  "deskFeeFor": "Visit with {doctor}",
+  "deskHowPaid": "Paid by",
+  "deskCash": "Cash",
+  "deskUpiQr": "UPI code for {fee}",
+  "deskUpiWait": "Turns to paid when the bank confirms.",
+  "deskCashWhat": "Count it first, then press.",
+  "deskGot": "{fee} received",
+  "deskUpiSample": "Pretend it is paid",
+  "deskCashGot": "I have {fee}",
+  "deskAlreadyPaid": "Already paid",
+  "deskRunningLate": "Running late",
+  "deskHowLate": "How late?",
+  "deskOnTimeShort": "On time",
+  "deskOnTimeAgain": "On time again",
+  "deskMinutes": "{n} min",
+  "deskTellWhom": "Who hears it?",
+  "deskWaitingHere": "Waiting here",
+  "deskComing": "Still to come",
+  "deskPeople": "{n, plural, =1{1 person} other{{n} people}}",
+  "deskTheyRead": "They read",
+  "deskLateText": "{doctor} is running about {n} min late. Your new time is near {time}.",
+  "@deskLateText": {
+    "placeholders": {
+      "doctor": {},
+      "n": {},
+      "time": {}
+    }
+  },
+  "deskTell": "Tell {n, plural, =1{1 person} other{{n} people}}",
+  "deskTold": "{n, plural, =1{1 person was} other{{n} people were}} told",
+  "deskWeek": "Bookings",
+  "deskFreeTimes": "Free times",
+  "deskNoneFree": "Nothing free this day",
+  "deskFreeCount": "{n} free",
+  "deskBooked": "Booked, {n}",
+  "deskNoneBooked": "No bookings yet",
+  "deskBook": "Book it",
+  "deskIsBooked": "{name} is booked, {time}",
+  "@deskIsBooked": {
+    "placeholders": {
+      "name": {},
+      "time": {}
+    }
+  },
+  "deskMoveTo": "Move to",
+  "deskMoveHere": "Move the visit",
+  "deskMovedTo": "{name} moved to {time}",
+  "@deskMovedTo": {
+    "placeholders": {
+      "name": {},
+      "time": {}
+    }
+  },
+  "deskCalls": "Calls",
+  "deskNoCalls": "No one to call",
+  "deskNoCallsWhat": "People without the app show up here.",
+  "deskThenCall": "Then",
+  "deskCallWhy": "{kind, select, late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} other{}}",
+  "@deskCallWhy": {
+    "placeholders": {
+      "kind": {},
+      "about": {}
+    }
+  },
+  "deskCallSay": "{kind, select, late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} other{}}",
+  "@deskCallSay": {
+    "placeholders": {
+      "kind": {},
+      "about": {}
+    }
+  },
+  "deskNoAnswer": "No answer",
+  "deskNoAnswerTimes": "{n, plural, =1{No answer once} other{No answer {n} times}}",
+  "deskReachedShort": "Talked",
+  "deskReached": "{name} knows",
+  "deskTryLater": "{name} comes up again later",
+  "deskReachedToday": "{n} reached today",
+  "deskDayEnd": "Day end",
+  "deskTakenToday": "Taken today",
+  "deskByBank": "Confirmed by the bank",
+  "deskByList": "By the list",
+  "deskStillDue": "Still due",
+  "deskCounted": "Cash in the drawer",
+  "deskOffBy": "{sum} {way, select, more{more} other{less}} than the list",
+  "@deskOffBy": {
+    "placeholders": {
+      "sum": {},
+      "way": {}
+    }
+  },
+  "deskCloseDay": "Close the day",
+  "deskWhyOff": "Why is it different?",
+  "deskOffReason": "{why, select, change{Change given wrong} expense{Something was bought} other{Not known}}",
+  "deskClosed": "The day is closed",
+  "deskClosedWhat": "The owner has the numbers, without names.",
+  "deskOpenAgain": "Open it again",
+  "deskAskedBy": "Asked by {doctor}",
+  "deskAskedFor": "Watch overnight",
+  "deskBed": "Bed",
+  "deskBedKind": "{kind, select, general{General ward} shared{Shared room} single{Single room} icu{ICU} other{}}",
+  "deskNoBed": "None free",
+  "deskBedsFree": "{n} free",
+  "deskWhoPays": "Who pays?",
+  "deskInsurance": "Insurance",
+  "deskSelf": "The family",
+  "deskConsent": "The patient agrees",
+  "deskConsentWhat": "Read out in their language, then signed.",
+  "deskAdmitNow": "Give the bed",
+  "deskAdmitted": "Bed {bed} is theirs",
+  "deskAdmittedWhat": "The ward and billing know.",
+  "deskTvLate": "About {n} min late",
+  "deskTvAsk": "टोकन दिखाएँ. Please show your token.",
+  "deskTvFree": "Free",
+  "deskTvNext": "Next {token}",
+  "deskBedADay": "Bed, price a day",
+  "deskMore": "More",
+  "deskBookings": "Bookings",
+  "deskCallList": "Calls to make",
+  "deskHomeVisits": "Home visits",
+  "deskClaims": "Claims",
+  "entryApp": "EMD Clinic",
+  "entryWelcome": "Welcome to work",
+  "entryWelcomeWhat": "Sign in without a password.",
+  "entryPasskey": "Passkey",
+  "entryEmail": "Email",
+  "entryNewClinic": "Start a new clinic",
+  "entryHaveInvite": "I have an invite",
+  "entrySamples": "All sample apps",
+  "entrySamplesWhat": "One app for each job, made-up people",
+  "entryYourEmail": "Your email",
+  "entryEmailHow": "We send 6 digits, no password needed.",
+  "entryEmailWrong": "Enter a valid email address",
+  "entrySendCode": "Send the code",
+  "entryCheckEmail": "Check your email",
+  "entryCodeSent": "Enter the 6 digits",
+  "entryCodeTo": "Sent to {email}",
+  "entryCodeLabel": "6 digit code",
+  "entryCodeRules": "Works for 10 minutes. EMD never calls to ask for it.",
+  "entryCodeWrong": "That code is not right. {n, plural, =1{1 try} other{{n} tries}} left.",
+  "entryLocked": "Too many tries. Send a new code.",
+  "entrySendAgain": "Send a new code",
+  "entryNewCode": "A new code is on its way",
+  "entrySampleCode": "No email is sent. The sample code is {code}.",
+  "entryWhich": "Where do you work?",
+  "entryShared": "Shared computer",
+  "entrySharedWhat": "A 4 digit PIN for each person",
+  "entryLockedScreen": "Screen locked",
+  "entryWhoAreYou": "Who are you?",
+  "entryPin": "Your PIN",
+  "entryPinRule": "A PIN can never sign a prescription.",
+  "entryPinWrong": "That PIN is not right. Try again.",
+  "entrySamplePin": "Sample PIN: {pin}",
+  "entryInvite": "You are invited",
+  "entryInvitedAs": "wants you to join as: {role}",
+  "entryAccept": "Join the clinic",
+  "entryNotMe": "This is not for me",
+  "entryTold": "We told the clinic",
+  "entryLogged": "What you do is saved under your name.",
+  "entryMe": "Me",
+  "entrySwitch": "Where I work",
+  "entryLock": "Lock this screen",
+  "entryLanguage": "Language",
+  "entryLook": "Look",
+  "entryAuto": "Auto",
+  "entryLight": "Light",
+  "entryDark": "Dark",
+  "entrySignOut": "Sign out",
+  "entrySignOutSure": "Sign out?",
+  "entrySignOutWhat": "Nothing stays on this device.",
+  "entrySignedOut": "You are signed out",
+  "entryOnDuty": "On duty",
+  "entryUntil": "Until {time}",
+  "entryOffDuty": "Checked out",
+  "entryCheckedIn": "You are on duty",
+  "entryCheckedOut": "Checked out at {time}",
+  "entryEdges": "Clear edges",
+  "entryEdgesWhy": "For bright light",
+  "entryWhichApp": "Pick your app",
+  "entryOtherJobs": "Other jobs",
+  "entryBeside": "Beside the apps",
+  "entrySettings": "{role, select, doctor{Clinic settings} other{My visits and hours}}",
+  "entryMay": "{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} nurse{Sees the ward} other{}}",
+  "entryMayToo": "{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} nurse{Gives medicines} other{}}",
+  "entryNever": "{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} nurse{No bills} other{}}",
+  "hospitalLeaving": "Leaving today",
+  "hospitalTheatre": "Theatre",
+  "hospitalWaste": "Waste round",
+  "hospitalNoWards": "No wards yet",
+  "hospitalFull": "Full",
+  "hospitalFree": "free now",
+  "hospitalLeave": "leave today",
+  "hospitalBedsWord": "beds",
+  "hospitalWard": "Ward",
+  "hospitalBeds": "Beds",
+  "hospitalFreeHead": "Free",
+  "hospitalWardSay": "{ward}, {taken} taken, {free} free",
+  "@hospitalWardSay": {
+    "placeholders": {
+      "ward": {},
+      "taken": {},
+      "free": {}
+    }
+  },
+  "hospitalNeeds": "Needs a person",
+  "hospitalNoNeeds": "Nothing waits",
+  "hospitalNeed": "{kind, select, bed{{about} needs a bed} clean{Bed {about} is not clean} insurer{{about} waits for the insurer} nurse{{about}, 1 nurse short tonight} machine{{about} is overdue} order{Order of {about}} other{}}",
+  "@hospitalNeed": {
+    "placeholders": {
+      "kind": {},
+      "about": {}
+    }
+  },
+  "hospitalMin": "{n} min",
+  "hospitalCleanerCalled": "Cleaning is on its way",
+  "hospitalOrderOf": "Order for {sum}?",
+  "hospitalOrderWhat": "The store asks. It is over ₹25,000.",
+  "hospitalYes": "Yes, order it",
+  "hospitalNo": "Not now",
+  "hospitalOrderYes": "The store can order",
+  "hospitalOrderNo": "The store knows",
+  "hospitalBed": "Bed {no}",
+  "hospitalBedGiven": "{name} gets bed {no}",
+  "@hospitalBedGiven": {
+    "placeholders": {
+      "name": {},
+      "no": {}
+    }
+  },
+  "hospitalIsClean": "Bed {no} is free",
+  "hospitalGiveBed": "Give it to {name}",
+  "hospitalItIsClean": "It is clean",
+  "hospitalWantsBed": "Needs a bed with oxygen",
+  "hospitalBedFree": "Bed {no} can be cleaned",
+  "hospitalNoLeavers": "Nobody leaves today",
+  "hospitalToldFor": "Told \"home today\", {span} ago",
+  "hospitalHold": "{kind, select, summary{Summary} bill{Bill} medicines{Medicines} other{}}",
+  "hospitalReminded": "Reminded",
+  "hospitalGone": "They have left",
+  "hospitalHoldsLeft": "{n, plural, =1{1 thing} other{{n} things}} left",
+  "hospitalAlso": "Also leaving",
+  "hospitalReady": "Ready to leave",
+  "hospitalNoTheatre": "No operations today",
+  "hospitalRoom": "Room {n}",
+  "hospitalStage": "{stage, select, ward{On the ward} theatre{In theatre} recovery{Waking up} back{Back on the ward} other{}}",
+  "hospitalOps": "{n, plural, =1{1 operation} other{{n} operations}}",
+  "hospitalDuty": "On duty",
+  "hospitalShift": "Shift",
+  "hospitalShiftName": "{shift, select, morning{Morning} evening{Evening} night{Night} other{}}",
+  "hospitalAllHere": "Everybody is here",
+  "hospitalShort": "{ward} tonight, 1 short",
+  "hospitalAsked": "Asked",
+  "hospitalRested": "Trained and rested",
+  "hospitalFirstYes": "The first yes gets it",
+  "hospitalAskAll": "Ask all {n}",
+  "hospitalHere": "{here} of {need} here",
+  "@hospitalHere": {
+    "placeholders": {
+      "here": {},
+      "need": {}
+    }
+  },
+  "hospitalMachines": "Machines",
+  "hospitalMachine": "Machine",
+  "hospitalNoMachines": "No machines yet",
+  "hospitalDays": "days",
+  "hospitalMachineWhy": "{why, select, pressure{Pressure test} calibration{Calibration} contract{Yearly contract} broken{Repair} daily{Yearly check} other{}}",
+  "hospitalMachineState": "{state, select, stopped{Do not use} repair{In repair} ready{Ready} other{}}",
+  "hospitalLate": "{n} days late",
+  "hospitalIn": "{n, plural, =0{Today} other{in {n} days}}",
+  "hospitalEngineer": "Engineer",
+  "hospitalNotBooked": "Not booked",
+  "hospitalOutOfUse": "Do not use",
+  "hospitalOutOfUseWhat": "Every ward sees it",
+  "hospitalBookEngineer": "Book an engineer",
+  "hospitalWasteDone": "The round is saved",
+  "hospitalKilos": "{n} kg went out",
+  "hospitalKiloWord": "Kilograms",
+  "hospitalSlip": "Slip of the van",
+  "hospitalTakePhoto": "Take a picture",
+  "hospitalSaveRound": "Save the round",
+  "hospitalBag": "{bag, select, yellow{Yellow} red{Red} white{White} blue{Blue} other{}}",
+  "hospitalAPatient": "A patient",
+  "labSamples": "Samples",
+  "labOpen": "in the lab",
+  "labToSign": "to sign",
+  "labLate": "late",
+  "labScanTube": "Scan a tube",
+  "labNoTubes": "No samples yet",
+  "labShow": "Show",
+  "labInLab": "In the lab",
+  "labReleased": "Released",
+  "labTube": "Tube",
+  "labPatient": "Patient",
+  "labTests": "Tests",
+  "labWhere": "Where",
+  "labDue": "Due",
+  "labTrouble": "{what, select, clotted{Clotted} little{Too little blood} other{}}",
+  "labTroubleWhat": "It has to be collected again.",
+  "labStage": "{stage, select, collected{Collected} received{Received} running{On the machine} checked{First check done} released{Released} other{}}",
+  "labNoTube": "No tube with this number",
+  "labTubeNo": "Tube {no}",
+  "labAgain": "Collect it again",
+  "labAgainAsked": "The ward will collect it again",
+  "labReceive": "It has arrived",
+  "labStart": "Put it on the machine",
+  "labEnter": "Look over the results",
+  "labWaitsSign": "Waits for the pathologist",
+  "labPrintReport": "Print the report",
+  "labFirstDone": "First check done, one to go",
+  "labResults": "Results",
+  "labFromMachine": "From {machine}. Change only what is wrong.",
+  "labFirstCheck": "First check done",
+  "labRange": "Usual range {lo} to {hi}",
+  "@labRange": {
+    "placeholders": {
+      "lo": {},
+      "hi": {}
+    }
+  },
+  "labToSignTitle": "To sign",
+  "labAllSigned": "Nothing waits for you",
+  "labCritical": "{name}: call now",
+  "labOffIn": "{n} out of range, {tests}",
+  "@labOffIn": {
+    "placeholders": {
+      "n": {},
+      "tests": {}
+    }
+  },
+  "labDoctorKnows": "The doctor knows",
+  "labCallFirst": "Call the doctor first",
+  "labFirstBy": "First check: {name}",
+  "labLast": "Last time {value}",
+  "labRunAgain": "Run again",
+  "labRunsAgain": "It runs again",
+  "labSign": "Sign",
+  "labIsReleased": "Released to the doctor",
+  "labCallNow": "Call now",
+  "labOnDuty": "On duty",
+  "labCallPretend": "This sample makes no calls",
+  "labIfNoAnswer": "If there is no answer",
+  "labReadBack": "The doctor read the value back",
+  "labReached": "The doctor knows",
+  "labCallNoted": "Call noted with the time",
+  "labRound": "Collection round",
+  "labNoRound": "Nothing to collect",
+  "labRoundSay": "{done} of {all} collected",
+  "@labRoundSay": {
+    "placeholders": {
+      "done": {},
+      "all": {}
+    }
+  },
+  "labBox": "Box at 5 °C, oldest tube 25 min",
+  "labCollect": "Collect",
+  "labWhyNot": "Why not?",
+  "labReason": "{why, select, away{Not in bed} vein{No vein found} food{Has eaten} no{Does not want it} other{}}",
+  "labWardTold": "The ward knows",
+  "labCollected": "All tubes taken",
+  "labNote": "{note, select, bleeds{Bleeds easily. Press for 5 minutes.} other{}}",
+  "labPerson": "Person",
+  "labPersonRight": "Right person",
+  "labPersonAsk": "Ask for the name",
+  "labScan": "Scan",
+  "labColour": "{colour, select, yellow{Yellow tube} purple{Purple tube} grey{Grey tube} other{}}",
+  "labCouldNot": "Could not collect",
+  "labMachines": "Machines",
+  "labNoMachines": "No machines listed yet",
+  "labControlOk": "Control passed",
+  "labOut": "out",
+  "labRunning": "running",
+  "labControlSay": "Last controls: {values}",
+  "labControlDue": "Control is due",
+  "labRunControl": "Run the control",
+  "labPickup": "Next pickup {time}",
+  "labControlPassed": "Control passed {time}",
+  "labScans": "Scan room",
+  "labNoScans": "No scans today",
+  "labFormFirst": "Form F comes first",
+  "labToday": "Today",
+  "labScanState": "{state, select, waiting{Waiting} inside{Inside now} toReport{To report} signed{Signed} other{}}",
+  "labFillForm": "Fill Form F",
+  "labCallIn": "Call in",
+  "labScanDone": "Scan is done",
+  "labSeeReport": "See the report",
+  "labWriteReport": "Write the report",
+  "labForm": "Form F",
+  "labFormFilled": "Filled from the record. Check it.",
+  "labFormSaved": "Form F is whole",
+  "labWeek": "Week",
+  "labReasonFor": "Reason",
+  "labReasonGrowth": "Growth of the baby",
+  "labAskedBy": "Asked by",
+  "labPatientSays": "Patient: I do not want to know the sex.",
+  "labDoctorSays": "Doctor: I have not told the sex.",
+  "labRegister": "Form F register",
+  "labFormGapSure": "Is {name}’s form signed now?",
+  "labFormGapWhat": "The signature of the doctor was missing.",
+  "labFormSigned": "It is signed",
+  "labNoForms": "No forms yet",
+  "labFormsWhole": "All forms are complete",
+  "labFormGaps": "{n, plural, =1{1 form has a gap} other{{n} forms have gaps}}",
+  "labReportDue": "Monthly report due 5 July",
+  "labMakeReport": "Print the report",
+  "labNo": "No.",
+  "labDay": "Day",
+  "labFormShort": "Form",
+  "labWhole": "Complete",
+  "labSignMissing": "Signature missing",
+  "labReport": "Scan report",
+  "labReportSigned": "Signed and sent",
+  "labPart": "{part, select, lungs{Lungs} heart{Heart} bones{Bones} other{}}",
+  "labUsual": "Usual",
+  "labWhatYouSee": "What you see",
+  "labInShort": "In short",
+  "linkPagesMessage": "Message",
+  "linkPagesSend": "Send",
+  "linkPagesCall": "Call {name}",
+  "@linkPagesCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesSample": "Sample chat",
+  "linkPagesNothingSent": "Nothing here is sent",
+  "linkPagesNobodyCalled": "Only a sample. Nobody is called.",
+  "linkPagesAnswers": "Answers",
+  "linkPagesFromDoctor": "{time}, from the doctor",
+  "@linkPagesFromDoctor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesAutomatic": "{time}, automatic",
+  "@linkPagesAutomatic": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesDayAfter": "{n, plural, =0{Day of the visit} other{Day {n} after the visit}}",
+  "@linkPagesDayAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesChat": "Chat",
+  "linkPagesNoChat": "This chat is not here",
+  "linkPagesNoChatNote": "It may be older than the list of follow-ups.",
+  "linkPagesMessagesOff": "They stopped messages. Please call.",
+  "linkPagesYourVisit": "Your visit",
+  "linkPagesNoVisit": "This link shows no visit",
+  "linkPagesNoVisitNote": "Ask the clinic to send it again.",
+  "linkPagesDailyTablets": "Tablets",
+  "linkPagesMedicines": "Medicines",
+  "linkPagesReminders": "Reminders",
+  "linkPagesOn": "On",
+  "linkPagesOff": "Off",
+  "linkPagesSomeOn": "{n} of {all}",
+  "@linkPagesSomeOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesAskAmount": "The amount is not written here. Ask the clinic.",
+  "linkPagesClose": "Close",
+  "linkPagesRemindMe": "Remind me",
+  "linkPagesTapForTime": "Tap a line to change its time",
+  "linkPagesRemindersGoOn": "Reminders go on until you switch them off.",
+  "linkPagesNoNotifications": "Your phone does not allow notifications, so nothing is on.",
+  "linkPagesOpenSettings": "Open phone settings",
+  "linkPagesNext": "Next visit",
+  "linkPagesBooked": "Booked",
+  "linkPagesCallToChange": "Call to change it",
+  "linkPagesCheckIn": "Check-in",
+  "linkPagesSent": "Sent",
+  "linkPagesLog": "{measure, select, glucose{Log sugar} other{Log a reading}}",
+  "@linkPagesLog": {
+    "placeholders": {
+      "measure": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesTests": "Tests",
+  "linkPagesInMonths": "{n, plural, =1{In 1 month} other{In {n} months}}",
+  "@linkPagesInMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesTestsBy": "Tests, by {date}",
+  "@linkPagesTestsBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesAnyLab": "At a lab you choose",
+  "linkPagesMyRecord": "Your record",
+  "linkPagesWhoSees": "Who sees it",
+  "linkPagesDoctorGets": "{doctor} gets your check-in.",
+  "@linkPagesDoctorGets": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesAdvice": "Advice",
+  "linkPagesTranslated": "Translated by a machine from: {original}",
+  "@linkPagesTranslated": {
+    "placeholders": {
+      "original": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesSignedBy": "Signed by {doctor}",
+  "@linkPagesSignedBy": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesPrescription": "Prescription",
+  "linkPagesDownload": "Download prescription",
+  "linkPagesValue": "Value",
+  "linkPagesValueIn": "Value in {unit}",
+  "@linkPagesValueIn": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesNumberNeeded": "Enter a number",
+  "linkPagesNumberBetween": "Enter a number from {low} to {high}",
+  "@linkPagesNumberBetween": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesOnlyHere": "Kept on this phone only",
+  "linkPagesSavedHere": "Saved on this phone",
+  "linkPagesDayCheckIn": "Day {n} check-in",
+  "@linkPagesDayCheckIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesStep": "Step {at} of {of}",
+  "@linkPagesStep": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesHowAreYou": "How are you feeling?",
+  "linkPagesDaysOn": "{n, plural, =1{1 day on {medicine}} other{{n} days on {medicine}}}",
+  "@linkPagesDaysOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesSinceVisit": "Since the visit on {date}",
+  "@linkPagesSinceVisit": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesAnyOfThese": "Any of these?",
+  "linkPagesAllThatFit": "Pick all that fit",
+  "linkPagesNoneOfThese": "None of these",
+  "linkPagesAnythingElse": "Anything else for {doctor}?",
+  "@linkPagesAnythingElse": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesCanBeEmpty": "You can leave it empty",
+  "linkPagesYourWords": "In your own words",
+  "linkPagesUnwell": "Faint or very unwell?",
+  "linkPagesUnwellNow": "Call 112 or go to the nearest hospital now.",
+  "linkPagesUnwellNoWait": "Call 112 or go to the nearest hospital. Don’t wait for a reply.",
+  "linkPagesNextStep": "Next",
+  "linkPagesSendTo": "Send to {doctor}",
+  "@linkPagesSendTo": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesSentTo": "Sent to {doctor}",
+  "@linkPagesSentTo": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesNotRead": "The doctor may not have read it yet.",
+  "linkPagesWhoCanSee": "Who sees your record",
+  "linkPagesUntil": "Until {date}",
+  "@linkPagesUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesNeverOpened": "Not opened yet",
+  "linkPagesKind": "{kind, select, opConsultation{Visits} prescription{Prescriptions} diagnosticReport{Lab reports} wellness{Home readings} immunization{Vaccines} invoice{Bills} dischargeSummary{Hospital stays} other{Other papers}}",
+  "@linkPagesKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesNobody": "No one can see it now",
+  "linkPagesNobodyNote": "What was already seen or saved stays with them.",
+  "linkPagesWhoSaw": "Who saw your records",
+  "linkPagesLastTimeOnly": "Only the last time is kept here",
+  "linkPagesIfYouAgree": "Only if you agree",
+  "linkPagesCheckInsUntil": "Check-ins, until {date}",
+  "linkPagesSayFollowUp": "Reminders and check-ins of the clinic",
+  "linkPagesImprove": "Improve EMD",
+  "linkPagesAnonymised": "With your anonymised data",
+  "linkPagesSayImprove": "Improve EMD with your anonymised data",
+  "linkPagesNowSees": "{name} can see {n} of {all} kinds",
+  "@linkPagesNowSees": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesStop": "Stop {name}?",
+  "@linkPagesStop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesStopNote": "This stops future access. What they saw or saved stays with them.",
+  "linkPagesWithdrawAccess": "Withdraw access",
+  "linkPagesKeepSharing": "Keep sharing",
+  "linkPagesStopped": "{name} can no longer see your record",
+  "@linkPagesStopped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesChange": "Change",
+  "linkPagesWithdraw": "Withdraw",
+  "linkPagesOrderOnly": "The test order only",
+  "linkPagesWhy": "Why",
+  "linkPagesEnds": "Ends",
+  "linkPagesLastUsed": "Last used",
+  "linkPagesTreatment": "Your treatment at this clinic",
+  "linkPagesToRun": "To run the tests your doctor ordered: {tests}",
+  "@linkPagesToRun": {
+    "placeholders": {
+      "tests": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesWhatCanTheySee": "What can they see?",
+  "linkPagesNothingChosen": "To share nothing, go back and withdraw.",
+  "linkPagesInTheApp": "In the app",
+  "@linkPagesCheckInsUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesBook": "Book a visit",
+  "linkPagesPickTime": "Pick a time",
+  "linkPagesFreeTimes": "Free times",
+  "linkPagesNoTimes": "No free times",
+  "linkPagesNoTimesNote": "Please call the clinic.",
+  "linkPagesEmergency": "Emergency? Call 112.",
+  "linkPagesWhoFor": "Who is it for?",
+  "linkPagesName": "Name",
+  "linkPagesNameNeeded": "Write a name",
+  "linkPagesPhone": "Phone",
+  "linkPagesPhoneWhy": "Only for this visit",
+  "linkPagesPhoneNeeded": "Write 10 digits",
+  "linkPagesBookIt": "Book",
+  "linkPagesBookFor": "Book, {fee}",
+  "@linkPagesBookFor": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesTimeTaken": "Somebody just took this time. Pick another.",
+  "linkPagesPayThere": "{fee}, pay at the clinic",
+  "@linkPagesPayThere": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesCallsYou": "The clinic calls {phone}",
+  "@linkPagesCallsYou": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesShareRecords": "Share your records",
+  "linkPagesShareRecordsNote": "With this clinic, for this visit. Withdraw any time.",
+  "linkPagesSignInFirst": "Only a preview. You would sign in first.",
+  "linkPagesPayNow": "Pay {fee} now",
+  "@linkPagesPayNow": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesUpiSample": "Only a preview. This would open your UPI app.",
+  "linkPagesCancel": "Cancel the visit",
+  "linkPagesCancelAsk": "Cancel this visit?",
+  "linkPagesKeep": "Keep it",
+  "linkPagesCancelled": "Cancelled. Nothing is booked.",
+  "linkPagesBirthYear": "When were you born?",
+  "linkPagesBirthYearWhy": "So that only you open this visit.",
+  "linkPagesYear": "Year of birth",
+  "linkPagesWrongYear": "That is not the year the clinic has.",
+  "linkPagesOpen": "Open the visit",
+  "linkPagesCodeEnded": "This code has ended",
+  "linkPagesCodeEndedNote": "It opens once, for a day. Ask the clinic for a new one.",
+  "linkPagesToCalendar": "Add to your calendar",
+  "linkPagesVisitWith": "Visit, {doctor}",
+  "@linkPagesVisitWith": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesGetApp": "Get the app",
+  "linkPagesGetAppWhy": "It asks how you are and reminds you",
+  "linkPagesNoStoreYet": "The app is not in the store yet",
+  "nurseWard": "Ward B",
+  "nurseInUse": "in use",
+  "nurseFree": "free",
+  "nurseLeaving": "leaving",
+  "nurseSupplies": "Supplies",
+  "nurseNoBeds": "No beds yet",
+  "nurseShow": "Show",
+  "nurseMine": "Mine {n}",
+  "nurseAll": "Ward {n}",
+  "nurseBed": "Bed {no}",
+  "nurseCleaning": "Being cleaned",
+  "nurseIsClean": "It is clean",
+  "nurseBedFree": "Bed {no} is free",
+  "nurseNobody": "No one is in this bed",
+  "nurseDay": "day {n}",
+  "nurseVitals": "Vitals",
+  "nurseGive": "Medicines",
+  "nurseDue": "{n, plural, =1{1 dose due} other{{n} doses due}}",
+  "nurseUsed": "Items used",
+  "nurseToDo": "To do",
+  "nurseVital": "{name, select, oxygen{Oxygen} pulse{Pulse} breaths{Breaths a minute} heat{Temperature} upper{Upper BP} lower{Lower BP} other{}}",
+  "nurseRange": "Line of the ward: {lo} to {hi}",
+  "@nurseRange": {
+    "placeholders": {
+      "lo": {},
+      "hi": {}
+    }
+  },
+  "nurseCallDoctor": "Call the doctor",
+  "nurseCalling": "Calling the doctor",
+  "nurseNoAnswer": "No answer, {time}",
+  "nurseRings": "It rings now",
+  "nurseIn5": "In 5 minutes",
+  "nurseDoctorCame": "A doctor is here",
+  "nurseVitalsSaved": "Vitals saved",
+  "nurseSaveAndCall": "Save and call the doctor",
+  "nurseSlip": "Is that right? Type it again.",
+  "nursePastLine": "Past the line of this ward",
+  "nursePastUsual": "Outside the usual range",
+  "nurseLastTime": "In grey: the last time",
+  "nurseRound": "{time} round",
+  "nurseNoDoses": "No doses are due",
+  "nurseOf": "of {n} done",
+  "nurseBarSay": "{done} of {all} doses are done",
+  "@nurseBarSay": {
+    "placeholders": {
+      "done": {},
+      "all": {}
+    }
+  },
+  "nurseHeldOne": "One held",
+  "nurseBedDone": "This bed is done",
+  "nurseWhyNot": "Why not?",
+  "nurseReason": "{why, select, sick{Vomits} low{BP or pulse too low} away{Not in bed} out{Not in stock} no{Does not want it} other{}}",
+  "nurseGiven": "{name} given",
+  "nurseNotGiven": "{name} not given, noted",
+  "nurseLateBy": "{n} min after due",
+  "nurseWrist": "Wristband",
+  "nurseStrip": "Medicine strip",
+  "nurseRightPerson": "Right person",
+  "nurseRightMedicine": "Right medicine",
+  "nurseScan": "Scan",
+  "nurseGivenNow": "Given",
+  "nurseHold": "Hold",
+  "nurseRefused": "Refused",
+  "nurseUsedWhere": "The store and the bill know at once.",
+  "nurseUsedSaved": "{n, plural, =1{1 item} other{{n} items}} saved",
+  "nurseLeftHere": "{n} left",
+  "nurseLess": "One {name} less",
+  "nurseMore": "One {name} more",
+  "nurseScanOther": "Scan something else",
+  "nurseScanPretend": "This sample has no camera",
+  "nurseAsked": "The store has the request",
+  "nurseLow": "Running low",
+  "nurseOnItsWay": "On its way",
+  "nurseHereOf": "{n} of {usual}",
+  "@nurseHereOf": {
+    "placeholders": {
+      "n": {},
+      "usual": {}
+    }
+  },
+  "nurseAskStore": "Ask the store",
+  "nurseNoSupplies": "No supplies listed yet",
+  "nurseEnough": "Enough",
+  "nurseQueue": "Vitals first",
+  "nurseQueueDone": "All vitals are taken",
+  "nurseTakeVitals": "Take the vitals",
+  "nurseThen": "Then",
+  "nurseWithDoctor": "Done",
+  "nurseTheatre": "Theatre",
+  "nurseNoTheatre": "No operations today",
+  "nurseStage": "{stage, select, ward{Still on the ward} theatre{In theatre} recovery{Waking up} back{Back on the ward} other{}}",
+  "nurseWardCheck": "{check, select, fasting{Nothing eaten since 6 AM} consent{Consent signed} band{Wristband on} rings{Rings, teeth out} line{IV line works} other{}}",
+  "nurseChecksLeft": "{n, plural, =1{1 check} other{{n} checks}} left",
+  "nurseToTheatre": "Go to theatre",
+  "nurseOpenStops": "Open the checklist",
+  "nurseToday": "Today",
+  "nurseStop": "{stop, select, sleep{Before sleep} cut{Before the cut} out{Before leaving} other{}}",
+  "nurseStopSay": "Stop {n} of {all}",
+  "@nurseStopSay": {
+    "placeholders": {
+      "n": {},
+      "all": {}
+    }
+  },
+  "nurseReadAloud": "Read it aloud",
+  "nurseStopLine": "{line, select, person{Name, operation, side} consent{Consent signed} mark{Side is marked} allergy{Allergies known} airway{Airway checked} names{Names and jobs said} side{Patient, operation, side} antibiotic{Antibiotic given} scans{Scans on the screen} blood{Blood ready} count{Swabs, needles counted} label{Samples labelled} machine{Faulty machines noted} plan{Plan for waking up} other{}}",
+  "nurseYes": "Yes",
+  "nurseNo": "No",
+  "nurseSolveFirst": "Solve this first",
+  "nurseAnswersLeft": "{n, plural, =1{1 answer} other{{n} answers}} left",
+  "nurseStopTeam": "Team, stop",
+  "nurseCloseStop": "Go on",
+  "nurseStopClosed": "{stop}: closed",
+  "nurseHandover": "Handover",
+  "nurseHandoverSay": "{watch} to watch, {changed} changed, {same} the same",
+  "@nurseHandoverSay": {
+    "placeholders": {
+      "watch": {},
+      "changed": {},
+      "same": {}
+    }
+  },
+  "nurseWatch": "Watch closely",
+  "nurseNote": "Note",
+  "nurseAddNote": "Add a note",
+  "nurseTakesOver": "{name} takes over",
+  "nurseLeftForYou": "Left for you",
+  "nurseHandedOver": "Handed over",
+  "nurseHandedWhat": "Rita has your 6 beds until 8:00 PM.",
+  "ownerClinic": "Clinic",
+  "ownerSettings": "Clinic settings",
+  "ownerTaken": "Taken today",
+  "ownerSeen": "seen",
+  "ownerWaiting": "waiting",
+  "ownerMissed": "missed",
+  "ownerNeedYou": "{n, plural, =1{1 thing needs you} other{{n} things need you}}",
+  "ownerAsk": "{kind, select, refund{Refund} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} other{}}",
+  "ownerDue": "Still due",
+  "ownerWeek": "This week",
+  "ownerWeekSay": "Taken on the last 7 days, in thousand rupees: {days}",
+  "ownerThousands": "Thousand rupees a day",
+  "ownerWait": "Usual wait",
+  "ownerSeenBy": "{n} seen",
+  "ownerMin": "min",
+  "ownerYesOrNo": "Yes or no",
+  "ownerNothing": "Nothing waits for you",
+  "ownerNothingWhat": "Refunds and access requests show up here.",
+  "ownerThen": "Then",
+  "ownerAllowed": "{name} can go on",
+  "ownerRefused": "{name} was told no",
+  "ownerAccessWhat": "The patient sees this",
+  "ownerPeople": "People",
+  "ownerPeopleWord": "people",
+  "ownerHereNow": "here now",
+  "ownerInvite": "Invite someone",
+  "ownerRights": "What each job can do",
+  "ownerName": "Name",
+  "ownerJob": "Job",
+  "ownerNow": "Now",
+  "ownerSignIn": "Sign-in",
+  "ownerPasskey": "Passkey on",
+  "ownerNoPasskey": "No passkey",
+  "ownerInvited": "Invited, not in yet",
+  "ownerHere": "Here",
+  "ownerAway": "Not here",
+  "ownerUntil": "Until {time}",
+  "ownerSendInvite": "Send the invite",
+  "ownerIsInvited": "{name} has an invite",
+  "ownerDoctorCheck": "EMD checks the registration before they can sign.",
+  "ownerRemoveSure": "Take {name} off?",
+  "ownerSignedOutNow": "Signed out at once",
+  "ownerWorkStays": "Their work stays",
+  "ownerRemove": "Remove",
+  "ownerRemoved": "{name} has no access any more",
+  "ownerInvitedWhat": "They have not joined yet. The invite works for 7 days.",
+  "ownerInviteAgain": "Send again",
+  "ownerPasskeyWhat": "Signs in with finger or face",
+  "ownerNoPasskeyWhat": "Signs in with a code by email",
+  "ownerRegistered": "Registration checked",
+  "ownerRegisteredWhat": "By EMD, may sign",
+  "ownerDevice": "Phone",
+  "ownerDeviceSeen": "Used today",
+  "ownerSignOutThere": "Sign out",
+  "ownerSignedOutThere": "That phone is signed out",
+  "ownerEnds": "Last day",
+  "ownerNotHere": "This person is not here any more",
+  "ownerCanThey": "Can they",
+  "ownerRight": "{right, select, book{Book and move visits} vitals{Write vitals} readRx{Read prescriptions} signRx{Sign prescriptions} takeFee{Take a fee} refund{Prepare a refund} dayTotal{See the day total} invite{Invite people} other{}}",
+  "ownerSaveChanges": "Save {n, plural, =1{1 change} other{{n} changes}}",
+  "ownerAlways": "Always",
+  "ownerNever": "Never",
+  "ownerLocked": "Always and never are fixed by EMD.",
+  "ownerHours": "Hours",
+  "ownerFees": "Fee, UPI",
+  "ownerPrices": "Prices",
+  "ownerSite": "Web page",
+  "ownerPoster": "Poster",
+  "ownerLog": "Who did what",
+  "ownerPlan": "EMD plan and data",
+  "ownerImport": "Bring old patients",
+  "ownerCheck": "Registration check",
+  "ownerPriceFrom": "{price} for new bills",
+  "ownerRateCard": "Print the rate card",
+  "ownerNoPrices": "No prices yet",
+  "ownerPriceGroup": "{group, select, visits{Visits} care{Care} papers{Papers} other{}}",
+  "ownerPriceWas": "Was {price}, print the card again",
+  "ownerCardTitle": "One list, everywhere",
+  "ownerCardWhat": "Desk, bills and web page use it. No bill goes above it.",
+  "ownerPriceWhen": "Bills already begun keep the old price.",
+  "ownerLess": "Lower price",
+  "ownerMore": "Higher price",
+  "ownerSeePage": "See the page",
+  "ownerSeePageWhat": "The sample page is under Patient pages",
+  "ownerLive": "Live",
+  "ownerOpened": "opened",
+  "ownerTapped": "tapped Book",
+  "ownerBooked": "booked",
+  "ownerWordTitle": "One word has to go",
+  "ownerWordBad": "“{word}” is not allowed here.",
+  "ownerWordFix": "Fix it",
+  "ownerOnPage": "On the page",
+  "ownerAbout": "About the doctor",
+  "ownerReady": "Ready",
+  "ownerOneWord": "One word too many",
+  "ownerLanguages": "Languages",
+  "ownerNoRatings": "No stars, no praise.",
+  "ownerShow": "Show",
+  "ownerAll": "All",
+  "ownerLogKind": "{kind, select, records{Records} money{Money} access{Access} other{}}",
+  "ownerWhen": "When",
+  "ownerWho": "Who",
+  "ownerWhat": "What",
+  "ownerLogSafe": "No one can change or delete a line.",
+  "ownerTrial": "{n} days left to try",
+  "ownerTrialWhat": "Nothing is charged before you say so.",
+  "ownerDoctors": "{n, plural, =1{1 doctor} other{{n} doctors}}",
+  "ownerBranches": "{n, plural, =1{1 branch} other{{n} branches}}",
+  "ownerTax": "GST, 18%",
+  "ownerAMonth": "A month",
+  "ownerPayBy": "Pay by",
+  "ownerPayByWhat": "Not set",
+  "ownerExport": "Take all your data",
+  "ownerExportWhat": "One file, any time, free",
+  "ownerNotInSample": "Not part of this sample",
+  "ownerLook": "Worth a look",
+  "ownerHouse": "Hospital",
+  "ownerBeds": "Beds",
+  "ownerBedsFree": "{n} free",
+  "ownerTheatre": "Theatre",
+  "ownerDuty": "Duty",
+  "ownerMachines": "Machines",
+  "ownerStore": "Store",
+  "ownerWaste": "Waste",
+  "ownerRightsShort": "Rights",
+  "ownerOrders": "Orders",
+  "ownerRequests": "Ward requests",
+  "patientsTitle": "Patients",
+  "patientsReports": "Reports",
+  "patientsReportsNew": "{n, plural, =1{1 new report} other{{n} new reports}}",
+  "patientsNone": "No patients yet",
+  "patientsNoneWhat": "They show up here after the first visit.",
+  "patientsSearch": "Name",
+  "patientsShow": "Show",
+  "patientsAll": "All",
+  "patientsLateBack": "Did not come back {n}",
+  "patientsNoMatch": "No one found",
+  "patientsShouldBe": "Should have come {day}",
+  "patientsLast": "Last here {day}",
+  "patientsShared": "Home readings",
+  "patientsTakes": "Takes now",
+  "patientsHappened": "So far",
+  "patientsLastVisits": "Last {n} visits",
+  "patientsRecord": "Patient",
+  "patientsTold": "{name} is told",
+  "patientsMarkedRead": "Marked as read",
+  "patientsNoReports": "Every report is read",
+  "patientsLabCalled": "Lab called, 12:24 PM",
+  "patientsRead": "Seen",
+  "patientsTell": "Tell the patient",
+  "patientsThen": "Then",
+  "patientsAllInRange": "All in range",
+  "patientsOff": "{n} out of range",
+  "patientsRange": "{lo} to {hi}",
+  "@patientsRange": {
+    "placeholders": {
+      "lo": {},
+      "hi": {}
+    }
+  },
+  "patientsRound": "Ward round",
+  "patientsBeds": "patients",
+  "patientsSeen": "seen",
+  "patientsLeaving": "going home",
+  "patientsNoBeds": "No one of yours is on a ward",
+  "patientsBed": "Bed {bed}",
+  "patientsDay": "day {n}",
+  "patientsWeek": "week {n}",
+  "patientsSign": "{name, select, Oxygen{Oxygen} Pulse{Pulse} Breaths{Breaths} Temperature{Temperature} other{}}",
+  "patientsOrders": "Orders",
+  "patientsAddOrder": "Add",
+  "patientsNotSigned": "Not signed",
+  "patientsSignOrders": "Sign {n, plural, =1{1 order} other{{n} orders}}",
+  "patientsOrdersSigned": "The ward has it now",
+  "patientsHome": "Send home",
+  "patientsSeenDone": "Noted",
+  "patientsWasHere": "Seen today",
+  "patientsNoted": "Round noted",
+  "patientsNewOrder": "New order",
+  "patientsOrderKind": "{kind, select, medicine{Medicine} test{Test} care{Care} other{}}",
+  "patientsWhat": "What",
+  "patientsWhatHint": "{kind, select, medicine{Such as Paracetamol 650 mg} test{Such as chest X-ray} care{Such as dressing} other{}}",
+  "patientsHow": "How often",
+  "patientsHowHint": "{kind, select, medicine{By mouth, every 8 hours} test{Today} care{Every morning} other{}}",
+  "patientsSummary": "Going home",
+  "patientsSummarySigned": "Signed, ready to go",
+  "patientsSummaryWent": "Billing, pharmacy and the patient have it.",
+  "patientsOpenLines": "{n, plural, =1{1 line needs you} other{{n} lines need you}}",
+  "patientsLine": "{key, select, operation{Operation} stay{In hospital} medicines{At home} other{}}",
+  "patientsStitches": "Stitches out",
+  "patientsNotWritten": "Not written down",
+  "patientsFrame": "Walking frame",
+  "patientsTwoAnswers": "4 or 6 weeks?",
+  "patientsWeeks": "{n} weeks",
+  "patientsFromOrder": "From the order",
+  "patientsFromNote": "From the theatre note",
+  "patientsAiDraft": "Drafted by AI. You sign it.",
+  "patientsSignSummary": "Sign",
+  "patientsLinesLeft": "Fill {n, plural, =1{1 line} other{{n} lines}} first",
+  "patientsAfterHome": "After home",
+  "patientsAfter3": "Asks about pain and fever",
+  "patientsAfter14": "Visit, 10:30 AM",
+  "patientsAfter42": "X-ray",
+  "patientsBarSay": "{seen} of {all} seen",
+  "@patientsBarSay": {
+    "placeholders": {
+      "seen": {},
+      "all": {}
+    }
+  },
+  "pharmacyCounter": "Counter",
+  "pharmacyWards": "From the wards",
+  "pharmacyWardsAsk": "{n, plural, =1{1 ward waits} other{{n} wards wait}}",
+  "pharmacyScanRx": "Scan a prescription",
+  "pharmacyNobody": "No one is waiting",
+  "pharmacyLines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
+  "pharmacyMin": "{n} min",
+  "pharmacyGive": "Give medicines",
+  "pharmacyLineAct": "{act, select, part{Give a part} home{Has it at home} swap{Another brand} other{}}",
+  "pharmacyLineActWhat": "{act, select, part{The rest stays open} home{Not billed} swap{The doctor says yes first} other{}}",
+  "pharmacyAskedDoctor": "The doctor has the question",
+  "pharmacyPartNoted": "The rest stays open",
+  "pharmacyGiven": "Handed over",
+  "pharmacySignedBy": "Signed, {doctor}",
+  "pharmacyAtHome": "Has it at home",
+  "pharmacyOf": "{n} of {need}",
+  "@pharmacyOf": {
+    "placeholders": {
+      "n": {},
+      "need": {}
+    }
+  },
+  "pharmacyScan": "Scan",
+  "pharmacyToPay": "To pay",
+  "pharmacyRegisterH1": "H1 register",
+  "pharmacyWritesItself": "Writes itself",
+  "pharmacyClashes": "Do they fit together? You check.",
+  "pharmacyPaidSure": "Is {sum} paid?",
+  "pharmacyExplained": "Explained how to take",
+  "pharmacyLabels": "Labels are on",
+  "pharmacyGiveNow": "Hand over",
+  "pharmacyGivenTo": "{name} has the medicines",
+  "pharmacyHandOver": "Hand over",
+  "pharmacyLeft": "{n, plural, =1{1 medicine} other{{n} medicines}} left to scan",
+  "pharmacyRefills": "Refills",
+  "pharmacyNoRefills": "No requests",
+  "pharmacyPackedTold": "{name} can pick it up",
+  "pharmacyRefillSay": "{given} given, asks for {asks}, {allowed} allowed",
+  "@pharmacyRefillSay": {
+    "placeholders": {
+      "given": {},
+      "asks": {},
+      "allowed": {}
+    }
+  },
+  "pharmacyGivenWord": "given",
+  "pharmacyAsks": "asks now",
+  "pharmacyAllowed": "allowed",
+  "pharmacyFits": "Allowed until {day}",
+  "pharmacyUsedUp": "The prescription is used up",
+  "pharmacyRefillState": "{state, select, packed{Packed, patient told} toDoctor{Waits for the doctor} other{}}",
+  "pharmacyPacked": "It is packed",
+  "pharmacyAskDoctor": "Ask the doctor",
+  "pharmacyThen": "Then",
+  "pharmacyStock": "Stock",
+  "pharmacyCount": "Count a shelf",
+  "pharmacyNoStock": "Nothing in stock yet",
+  "pharmacyShow": "Show",
+  "pharmacyLow": "Low {n}",
+  "pharmacyEnding": "Expiring {n}",
+  "pharmacyAll": "All",
+  "pharmacyAllGood": "Nothing to do here",
+  "pharmacyOrder": "Order {n, plural, =1{1 medicine} other{{n} medicines}}",
+  "pharmacyOrdered": "{n, plural, =1{1 order} other{{n} orders}} on the list",
+  "pharmacyOnItsWay": "{n} on the way",
+  "pharmacyEnds": "Ends {when}",
+  "pharmacyOut": "Out of stock",
+  "pharmacyHave": "{n} left",
+  "pharmacyDays": "days",
+  "pharmacyMedicine": "Medicine",
+  "pharmacyHoldSure": "Take {batch} off the shelf?",
+  "pharmacyHoldWhat": "It cannot be billed any more.",
+  "pharmacyHold": "Take it off",
+  "pharmacyIsHeld": "{batch} is off the shelf",
+  "pharmacyShelf": "Shelf {name}",
+  "pharmacyOnShelf": "on the shelf",
+  "pharmacyADay": "a day",
+  "pharmacyHeldBack": "Off the shelf",
+  "pharmacyOrderMonth": "Order for a month",
+  "pharmacyWhyGap": "Why is it different?",
+  "pharmacyGapReason": "{why, select, broken{Broken strip} unbilled{Given, not billed} unknown{Not known} other{}}",
+  "pharmacyCounted": "The shelf is counted",
+  "pharmacyCountedWhat": "The owner sees each gap.",
+  "pharmacyCountSay": "{n} of {all} counted",
+  "@pharmacyCountSay": {
+    "placeholders": {
+      "n": {},
+      "all": {}
+    }
+  },
+  "pharmacyBatchOn": "Batch {batch}, shelf {shelf}",
+  "@pharmacyBatchOn": {
+    "placeholders": {
+      "batch": {},
+      "shelf": {}
+    }
+  },
+  "pharmacyHowMany": "How many are there?",
+  "pharmacyInBook": "in the book",
+  "pharmacyGap": "gap",
+  "pharmacyChoose": "Choose",
+  "pharmacyRegister": "H1 register",
+  "pharmacyNoRegister": "No lines yet",
+  "pharmacyNoGaps": "No gaps",
+  "pharmacyGaps": "{n, plural, =1{1 line has a gap} other{{n} lines have gaps}}",
+  "pharmacyKept": "Kept for 3 years",
+  "pharmacyNo": "No.",
+  "pharmacyDay": "Day",
+  "pharmacyPatient": "Patient",
+  "pharmacyDoctor": "Doctor",
+  "pharmacyState": "State",
+  "pharmacyWhole": "Complete",
+  "pharmacyNoAddress": "Address missing",
+  "pharmacySentTo": "On its way to {ward}",
+  "pharmacyNoWards": "No ward is waiting",
+  "pharmacyUrgent": "Urgent",
+  "pharmacySend": "Send it",
+  "setupTitle": "Your clinic",
+  "setupStep": "{step, select, you{You} clinic{Clinic} hours{Hours} fee{Fee} poster{Booking poster} helper{Helper} patients{Old patients} other{}}",
+  "setupNote": "The first 4 are enough to open.",
+  "setupOpen": "Open the clinic",
+  "setupStart": "Start",
+  "setupNext": "Next: {step}",
+  "setupDone": "{n} of {all} steps done",
+  "@setupDone": {
+    "placeholders": {
+      "n": {},
+      "all": {}
+    }
+  },
+  "setupReady": "Ready for your first patient",
+  "setupFirstDay": "See patients today",
+  "setupMinutes": "{n} min",
+  "setupLater": "Can wait",
+  "setupChecking": "Registration check",
+  "setupCheckingWhat": "Signing opens after it",
+  "setupYourName": "Your name",
+  "setupYourNameHint": "Dr. …",
+  "setupCouncil": "Medical council",
+  "setupChoose": "Choose",
+  "setupNumber": "Registration number",
+  "setupNumberHelp": "It stands on every prescription.",
+  "setupPhoto": "Photo of the certificate",
+  "setupPhotoWhat": "Take it now",
+  "setupPhotoTaken": "Taken",
+  "setupCallEmd": "Call EMD",
+  "setupCallPretend": "This sample makes no calls",
+  "setupSent": "You sent it",
+  "setupFound": "Number is in the register",
+  "setupMatches": "Name matches",
+  "setupPerson": "EMD looks at it",
+  "setupPersonWhen": "Now, usually the same day",
+  "setupMaySign": "You can sign",
+  "setupMeanwhile": "Until then",
+  "setupQueue": "Queue and bookings work",
+  "setupDrafts": "Drafts work",
+  "setupSigning": "Signing is locked",
+  "setupClinicName": "Name of the clinic",
+  "setupCity": "City",
+  "setupAddress": "Address",
+  "setupAddressHelp": "Patients see it when they book.",
+  "setupPlaces": "places a day",
+  "setupPlacesSay": "{n} places on an open day",
+  "setupDays": "Open on",
+  "setupWeekday": "{day, select, d1{Mon} d2{Tue} d3{Wed} d4{Thu} d5{Fri} d6{Sat} d7{Sun} other{}}",
+  "setupMorning": "Morning",
+  "setupEvening": "Evening",
+  "setupClosed": "Closed",
+  "setupFromTo": "{from} to {to}",
+  "@setupFromTo": {
+    "placeholders": {
+      "from": {},
+      "to": {}
+    }
+  },
+  "setupSetTimes": "Open",
+  "setupOpensAt": "Opens at",
+  "setupClosesAt": "Closes at",
+  "setupVisitLength": "One visit",
+  "setupWalkIns": "Walk-ins",
+  "setupWalkInsWhat": "After every 2 booked patients",
+  "setupFirstVisit": "First visit",
+  "setupLessFee": "Lower fee",
+  "setupMoreFee": "Higher fee",
+  "setupAgainFree": "Free follow-up",
+  "setupNever": "Not free",
+  "setupWithinDays": "Within {n} days",
+  "setupLessDays": "Fewer days",
+  "setupMoreDays": "More days",
+  "setupUpi": "UPI ID of the clinic",
+  "setupUpiHelp": "You can add it later.",
+  "setupToYou": "Goes straight to you",
+  "setupCashToo": "Cash works too",
+  "setupHelperName": "Name of the helper",
+  "setupHelperJob": "Job",
+  "setupSeesQueue": "Sees the queue",
+  "setupTakesFee": "Takes the fee",
+  "setupNotesVitals": "Notes vitals",
+  "setupNeverSigns": "Never signs",
+  "setupHelperCode": "Code for {name} to join",
+  "setupHelperScan": "{name} scans this and is in.",
+  "setupShareLink": "Share link",
+  "setupLinkCopied": "Booking link copied",
+  "setupQr": "Code that opens the booking page",
+  "setupDoctorReg": "{doctor}, Reg. {number}",
+  "@setupDoctorReg": {
+    "placeholders": {
+      "doctor": {},
+      "number": {}
+    }
+  },
+  "setupPosterLanguage": "Language of the poster",
+  "setupPosterWhere": "For the counter and the door. No app needed.",
+  "setupPickFile": "Pick a file",
+  "setupOneByOne": "Add them one by one",
+  "setupImportTitle": "Bring your patient list",
+  "setupImportWhat": "You see everything before it is saved.",
+  "setupOldSoftware": "Old software",
+  "setupPhonebook": "Phone book",
+  "setupRowsFound": "rows found",
+  "setupGood": "Name and phone",
+  "setupNoPhone": "No phone number",
+  "setupTwice": "Maybe twice",
+  "setupTwiceWhat": "You decide each one",
+  "setupMayTell": "These are patients of this clinic",
+  "setupMayTellWhat": "They get a notice at their next visit.",
+  "setupBring": "Bring in {n} patients",
+  "setupBrought": "{n} patients are in",
+  "storeStock": "Store",
+  "storeBasket": "{n, plural, =0{Nothing to buy} other{{n} to buy}}",
+  "storeNoItems": "No things in the store yet",
+  "storeFind": "Find an item",
+  "storeThing": "Item",
+  "storeShelfWord": "Shelf",
+  "storeLeft": "Left",
+  "storeLasts": "Lasts",
+  "storeDays": "days",
+  "storeComing": "{n} on the way",
+  "storeHave": "{n} {unit}",
+  "@storeHave": {
+    "placeholders": {
+      "n": {},
+      "unit": {}
+    }
+  },
+  "storeLastsSay": "Lasts {n} days",
+  "storeGone": "Take one off",
+  "storeGoneWhy": "{why, select, broken{Broken} expired{Expired} lost{Lost} other{}}",
+  "storeWritten": "{name}, written down",
+  "storeShelf": "Shelf {name}",
+  "storeADay": "a day",
+  "storeFrom": "From",
+  "storePrice": "Price",
+  "storeOnTheWay": "On the way",
+  "storeUseFirst": "Use first, ends",
+  "storeToBuy": "To buy",
+  "storeNothingToBuy": "Nothing to buy",
+  "storeBeforeTax": "Before tax",
+  "storeOverLimit": "Over {sum}, the manager says yes",
+  "storeAskManager": "Ask the manager",
+  "storeSendOrder": "Send the orders",
+  "storeManagerAsked": "The manager has the question",
+  "storeSent": "The orders are sent",
+  "storeOrders": "Orders",
+  "storeOrder": "Order {id}",
+  "storeNoOrders": "No orders yet",
+  "storeClash": "The bill does not match",
+  "storeStage": "{stage, select, asked{Waits for the manager} sent{On the way} here{Here} matched{To pay} paid{Paid} other{}}",
+  "storeOrdered": "Ordered",
+  "storeCame": "Came",
+  "storeBilled": "On the bill",
+  "storeMissing": "{n} did not come",
+  "storeDearer": "{sum} dearer",
+  "storeFits": "All fits",
+  "storeHeld": "Held back",
+  "storeCredit": "Ask to correct the bill",
+  "storeCreditAsked": "Asked, the rest will be paid",
+  "storeIsHere": "It is here",
+  "storeGoodsIn": "Goods in",
+  "storeOnShelf": "On the shelf, the bill is checked",
+  "storeAsOrdered": "As ordered",
+  "storeWasOrdered": "{n} were ordered",
+  "storeBillPhoto": "Picture of the bill",
+  "storeTakePhoto": "Take it",
+  "storePutAway": "Put it on the shelf",
+  "storeAsks": "Requests",
+  "storeNoAsks": "No ward is waiting",
+  "storeUrgent": "Urgent, {at}",
+  "storeSendAll": "Send it",
+  "storeThen": "Then",
+  "storeOnItsWay": "On its way to {ward}",
+  "storeLess": "Less {name}",
+  "storeMore": "More {name}",
+  "storeDaysHead": "Days",
+  "storeSeeAll": "See all {n}",
+  "visitsToday": "Home visits",
+  "visitsOne": "Home visit",
+  "visitsNone": "No visits today",
+  "visitsSeeAsks": "See requests",
+  "visitsAllDone": "All homes done",
+  "visitsSeen": "{n, plural, =1{1 home today} other{{n} homes today}}",
+  "visitsAfterThat": "After that",
+  "visitsDone": "Done",
+  "visitsOpen": "Open the visit",
+  "visitsStep": "{step, select, planned{I am on my way} onWay{I am here} other{}}",
+  "visitsState": "{step, select, planned{Not left yet} onWay{On the way} there{At the home} done{Done} other{}}",
+  "visitsDialSay": "Next: {name}. {done} of {all} homes done",
+  "@visitsDialSay": {
+    "placeholders": {
+      "name": {},
+      "done": {},
+      "all": {}
+    }
+  },
+  "visitsKm": "{km} km",
+  "visitsWaySay": "You to {name}, {km}. {state}",
+  "@visitsWaySay": {
+    "placeholders": {
+      "name": {},
+      "km": {},
+      "state": {}
+    }
+  },
+  "visitsYou": "You",
+  "visitsGone": "This visit is not here any more",
+  "visitsToDo": "To do",
+  "visitsUsed": "What I used",
+  "visitsLast": "Last visit",
+  "visitsOpensDoor": "{who}, opens the door",
+  "visitsDirections": "Directions",
+  "visitsCall": "Call",
+  "visitsUnsafe": "Not safe",
+  "visitsLeaveFirst": "Leave first",
+  "visitsCall112": "Call 112",
+  "visitsTellContact": "Tell my contact",
+  "visitsTellTeam": "Tell my team",
+  "visitsTellWhat": "They get your name and this address.",
+  "visitsContactTold": "Your contact was told",
+  "visitsTeamTold": "Your team was told",
+  "visitsTask": "{work, select, vitals{Vitals} injection{Injection} drip{Drip} dressing{Dressing} sample{Blood sample} check{Doctor visit} other{}}",
+  "visitsWhyNot": "Why not?",
+  "visitsReason": "{why, select, order{No order from a doctor} refused{Patient said no} unwell{Too unwell} supplies{Something is missing} other{}}",
+  "visitsLeaveOut": "Leave it out",
+  "visitsNoOrder": "Needs an order from a doctor",
+  "visitsOffRange": "Outside the usual range",
+  "visitsOffWhat": "Stay until a doctor has answered.",
+  "visitsCallDoctor": "Call the doctor",
+  "visitsOrderedBy": "Ordered by {name}",
+  "visitsRightPerson": "This is {name}, {age}",
+  "@visitsRightPerson": {
+    "placeholders": {
+      "name": {},
+      "age": {}
+    }
+  },
+  "visitsRightStrip": "Name, strength and expiry match",
+  "visitsGiven": "Given",
+  "visitsAskDoctor": "Ask a doctor first",
+  "visitsAskDoctorWhat": "It opens once a doctor has signed the order.",
+  "visitsStart": "Write the visit",
+  "visitsFinish": "Finish the visit",
+  "visitsLeft": "{n, plural, =1{1 thing left} other{{n} things left}}",
+  "visitsTheySee": "They know you are coming, not where you are",
+  "visitsNotPossible": "Visit not possible",
+  "visitsWhyNone": "What happened?",
+  "visitsMiss": "{why, select, away{Nobody at home} refused{Visit not wanted} address{Address not found} other{}}",
+  "visitsFee": "Fee: {sum}",
+  "visitsWay": "{way, select, upi{Paid by UPI} cash{Paid in cash} later{Pays later} other{}}",
+  "visitsFinished": "Visit finished",
+  "visitsAsks": "Requests",
+  "visitsNoAsks": "No requests now",
+  "visitsPaused": "New requests are paused",
+  "visitsMoreAsks": "More requests",
+  "visitsArea": "Area and hours",
+  "visitsWhen": "Today",
+  "visitsYouGet": "You get",
+  "visitsNoOrderYet": "No order from a doctor yet. Ask first.",
+  "visitsNameAfter": "Name and address come after your yes.",
+  "visitsTake": "Take it",
+  "visitsPass": "Not for me",
+  "visitsTaken": "Added at {time}",
+  "visitsTaking": "New requests",
+  "visitsKmAround": "km around",
+  "visitsHowFar": "How far you go",
+  "visitsDays": "Days",
+  "visitsWeekday": "{day, select, d1{Mon} d2{Tue} d3{Wed} d4{Thu} d5{Fri} d6{Sat} other{Sun}}",
+  "visitsHours": "Hours",
+  "visitsFromTo": "{from} to {to}",
+  "@visitsFromTo": {
+    "placeholders": {
+      "from": {},
+      "to": {}
+    }
+  },
+  "visitsFeeEach": "Fee",
+  "visitsFeeLess": "Lower fee",
+  "visitsFeeMore": "Higher fee",
+  "visitsFirst": "First visit",
+  "visitsLastAt": "Last visit",
+  "visitsHoursWrong": "The last visit has to be later",
+  "visitsMoney": "Earned",
+  "visitsNoMoney": "Nothing earned yet",
+  "visitsThisMonth": "This month",
+  "visitsWeeksSay": "Week by week: {sums}",
+  "visitsFourWeeks": "The last four weeks",
+  "visitsStillDue": "Still due",
+  "visitsAsked": "Reminded",
+  "visitsDaysAgo": "{n, plural, =1{Yesterday} other{{n} days ago}}",
+  "visitsRemindSay": "Remind {name}",
+  "visitsReminded": "{name} was reminded",
+  "visitsBoard": "Home visits",
+  "visitsWhoGoes": "Who goes?",
+  "visitsCount": "{n, plural, =0{No homes left} =1{1 home left} other{{n} homes left}}",
+  "visitsGivenTo": "{name} has it now",
+  "visitsAllGiven": "Every visit has somebody",
+  "visitsNobodyYet": "Nobody yet",
+  "visitsGive": "Give to",
+  "visitsGiveSay": "Give the visit of {name} to somebody",
+  "visitsTeam": "On the road",
+  "walkIn": "Walk-in",
+  "thePatient": "the patient",
+  "thePatientFirst": "The patient",
+  "sex": "{sex, select, female{female} male{male} other{other}}",
+  "@sex": {
+    "placeholders": {
+      "sex": {
+        "type": "String"
+      }
+    }
+  },
+  "agoNow": "Just now",
+  "agoMinutes": "{n} min ago",
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursShort": "h",
+  "minutesShort": "min",
+  "agoHours": "{n, plural, =1{1 hour ago} other{{n} hours ago}}",
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayNumber": "Day {n}",
+  "@dayNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "allergyTo": "{names} allergy",
+  "@allergyTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "allergyNone": "No known allergies",
+  "allergyNotAsked": "Allergies not recorded",
+  "prescribedUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
+  "@prescribedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "prescribedFood": "{food, select, beforeFood{Before food} withFood{With food} afterFood{After food} other{{food}}}",
+  "@prescribedFood": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "dayPart": "{part, select, morning{Morning} midday{Midday} evening{Evening} night{Night} other{{part}}}",
+  "@dayPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "forDays": "{n, plural, =1{1 day} other{{n} days}}",
+  "@forDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "goesOn": "Ongoing",
+  "symptom": "{symptom, select, dizzy{Dizzy} shakyOrSweaty{Shaky or sweaty} nausea{Nausea} vomiting{Vomiting} skippedDose{Skipped a dose} fever{Fever} other{{symptom}}}",
+  "@symptom": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
+  "feeling": "{feeling, select, better{Better} same{Same} worse{Worse} other{{feeling}}}",
+  "@feeling": {
+    "placeholders": {
+      "feeling": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Save",
+  "done": "Done",
+  "notYet": "Not yet",
+  "sayTabInbox": "{n, plural, =1{Follow-ups, 1 reply needs you} other{Follow-ups, {n} replies need you}}",
+  "@sayTabInbox": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "more": "More",
+  "roleName": "{role, select, doctor{Doctor} clinicDoctor{Clinic doctor} consultant{Hospital doctor} homeDoctor{Home-visit doctor} desk{Front desk} hospitalDesk{Hospital reception} owner{Owner} hospitalOwner{Hospital owner} waitingRoom{Waiting room} nurse{Ward nurse} clinicNurse{Clinic nurse} ownNurse{Private nurse} homeNurse{Home nurse} lab{Lab} pathologist{Pathologist} scan{Scan room} pharmacy{Pharmacy} billing{Billing} store{Store} hospital{Hospital manager} headOffice{Head office} console{EMD console} patientPages{Patient pages} other{Sign in}}",
+  "appName": "{app, select, owner{EMD Owner} reception{EMD Reception} doctor{EMD Doctor} nurse{EMD Nurse} other{EMD Clinic}}",
+  "appFor": "{app, select, owner{The whole clinic or hospital} reception{Queue, bookings, bills} doctor{Patients and prescriptions} nurse{Ward, clinic or home} other{}}",
+  "placeOfWork": "{role, select, doctor{My own practice} clinicDoctor{Small clinic} consultant{Hospital} homeDoctor{At home} ownNurse{On my own} clinicNurse{Small clinic} nurse{Hospital} homeNurse{Home-care team} desk{Clinic} hospitalDesk{Hospital} owner{Clinic} hospitalOwner{Hospital} headOffice{Several branches} pathologist{Lab reports} scan{Scans} lab{Lab} billing{Billing} pharmacy{Pharmacy} hospital{Hospital manager} store{Store} other{}}",
+  "placeHolds": "{role, select, doctor{Queue, fees, web page} clinicDoctor{Queue, follow-ups} consultant{Ward round, queue} homeDoctor{Visits, directions} ownNurse{Requests, visits, fees} clinicNurse{Vitals, supplies} nurse{Beds, medicines, theatre} homeNurse{Planned visits, supplies} desk{Queue, bookings, calls} hospitalDesk{Queue, stays, bills} owner{Money, people, prices} hospitalOwner{Every department} headOffice{Counts and rules} pathologist{Check and sign} scan{Form F, reports} lab{Samples, results} billing{Bills, stays, claims} pharmacy{Counter, refills, stock} hospital{Beds, duty, theatre} store{Stock, orders} other{}}",
+  "send": "Send",
+  "callVerb": "Call",
+  "next": "Next",
+  "continueOn": "Continue",
+  "undo": "Undo",
+  "saved": "Saved",
+  "print": "Print",
+  "printing": "Sent to the printer",
+  "other": "Other",
+  "search": "Search",
+  "nothingHere": "Nothing here yet",
+  "allDone": "All done",
+  "allow": "Allow",
+  "refuse": "Say no",
+  "remind": "Remind",
+  "bedState": "{state, select, taken{In use} free{Free} cleaning{Being cleaned} held{Held} leaving{Leaving} bad{Needs a person} other{}}"
+}

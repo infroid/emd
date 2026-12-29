@@ -1,0 +1,19 @@
+{
+  "id": "sh-clinic",
+  "recipient": "Nair Family Clinic",
+  "doctorName": "Dr. Meera Nair",
+  "purpose": "treatment",
+  "kinds": [
+    "op_consultation",
+    "prescription",
+    "diagnostic_report"
+  ],
+  "askedKinds": [
+    "op_consultation",
+    "prescription",
+    "diagnostic_report",
+    "wellness"
+  ],
+  "until": "2026-06-26T18:29:59Z",
+  "lastUsedAt": "2026-06-12T05:11:00Z"
+}

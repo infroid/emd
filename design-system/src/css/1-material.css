@@ -1,0 +1,56 @@
+/* The material. One soft sheet, lit from the top left. A part is raised (--up) or pressed in (--dent).
+   Both are animated numbers, so a touch turns a bump into a dent. */
+@property --up { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --dent { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --h { syntax: '<length>'; inherits: false; initial-value: 5px; }
+@property --deep { syntax: '<length>'; inherits: false; initial-value: 4px; }
+
+:root, [data-theme="light"], [data-theme="dark"] {
+  --face: linear-gradient(145deg, var(--face-hi), var(--face-lo));
+  --violet: linear-gradient(150deg, var(--action-hi), var(--action) 50%, var(--action-lo));
+  --danger: linear-gradient(150deg, #e04058, var(--red) 50%, var(--red-lo));
+  --bead: linear-gradient(145deg, var(--action-hi), var(--action-lo));
+  --knob: radial-gradient(circle at 34% 28%, #fff, #efeff2 52%, #cfcfd7);
+  --l: var(--light); --s: var(--shade); --li: var(--light-in); --si: var(--shade-in);
+  --settle: cubic-bezier(.22, .9, .24, 1);
+  --spring: linear(0, .034 3%, .118 6%, .275 10%, .491 15%, .688 20%, .844 25%, .953 30%, 1.02 35%, 1.053 40%, 1.063 46%, 1.055 52%, 1.033 60%, 1.011 70%, .999 80%, 1);
+  --side: 24px; --safe: 20px;
+}
+[class^="e-"], [class^="e-"] *, [class^="e-"]::before, [class^="e-"]::after { box-sizing: border-box; }
+.e-relief {
+  --o: calc(var(--up) * var(--h)); --d: calc(var(--dent) * var(--deep));
+  box-shadow:
+    var(--o) var(--o) calc(var(--o) * 2.4) var(--s),
+    calc(var(--o) * -1) calc(var(--o) * -1) calc(var(--o) * 2.4) var(--l),
+    inset var(--d) var(--d) calc(var(--d) * 2.4) var(--si),
+    inset calc(var(--d) * -1) calc(var(--d) * -1) calc(var(--d) * 2.4) var(--li);
+  transition: --up .42s var(--spring), --dent .22s var(--settle), background-color .28s var(--settle), color .2s;
+}
+.e-up { --up: 1; background: var(--bg); }
+.e-in { --dent: 1; background: var(--well); }
+
+/* whatever is pressed: a link, a button, a label */
+.e-tap { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.e-tap:focus-visible { outline: 3px solid var(--action-text); outline-offset: 3px; }
+.e-tap:disabled { cursor: not-allowed; }
+.e-tap.e-relief:active:not(:disabled), .e-tap:active:not(:disabled) > .e-relief.e-sinks { --up: 0; --dent: 1; transition-duration: .12s; }
+
+/* pictures and line icons */
+.e-obj { display: inline-block; flex: none; width: 40px; height: 40px; background: center / contain no-repeat; vertical-align: middle; }
+.e-ic { position: relative; display: inline-block; flex: none; width: 1em; height: 1em; font: 400 21px/1 'EMD Icons'; letter-spacing: 0; }
+.e-ic::before { content: attr(data-f); position: absolute; inset: 0; opacity: .14; }
+.e-ic::after { content: attr(data-l); position: relative; display: block; }
+.e-ic.on::before { opacity: .34; }
+.e-news { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--action); border: 3px solid var(--bg); }
+
+/* words in plain markup: a type style and one of these */
+.muted { color: var(--muted); } .act { color: var(--action-text); } .warn { color: var(--amber-text); } .bad { color: var(--red-text); } .on-fill { color: var(--on); }
+.strong { font-weight: 700; } .center { text-align: center; text-wrap: balance; } .num { font-variant-numeric: tabular-nums; }
+.gap { flex: none; width: 16px; height: 16px; } .gap-s { flex: none; width: 8px; height: 8px; } .gap-slab { flex: none; width: 24px; height: 24px; } .gap-group { flex: none; width: 32px; height: 32px; }
+.e-screen :where(p, h1, h2, h3, ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none; }
+
+@media (prefers-reduced-motion: reduce) { [class^="e-"], [class^="e-"] *, [class^="e-"]::before, [class^="e-"]::after { animation: none !important; transition-duration: .01ms !important; } }
+
+/* the page of a design system or a canvas has its own spaces round headings and lists */
+:where([class^="e-"]) :where(h1, h2, h3, p, dl, dd, figure), :where(dl.e-list) { margin: 0; }
+.page.center, .title.center, .head.center, .text.center, .small.center { text-wrap: balance; }

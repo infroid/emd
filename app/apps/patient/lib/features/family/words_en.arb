@@ -1,0 +1,567 @@
+{
+  "familyTitle": "Family and sharing",
+  "familySharedWithYou": "Shared with you",
+  "familyNomineeFor": "You are nominee for",
+  "familyNomineeCan": "As nominee, you let a verified hospital read their records in an emergency. You never see them.",
+  "familyLookUntil": "View only, until {day}",
+  "@familyLookUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNoRequest": "No active request",
+  "familyConsentOver": "Consent ended",
+  "familyLeft": "{number} {unit} left",
+  "@familyLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "familyUnitLeft": "{unit} left",
+  "@familyUnitLeft": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "familyDays": "{n, plural, =1{day} other{days}}",
+  "@familyDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "familyHours": "{n, plural, =1{hour} other{hours}}",
+  "@familyHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "familyMinutes": "{n, plural, =1{minute} other{minutes}}",
+  "@familyMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "familySayRole": "{name}, emergency consent, {state}",
+  "@familySayRole": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNamedYou": "{name} named you as nominee",
+  "@familyNamedYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familySayWouldGo": "{name}’s records would go to a verified hospital, never to you",
+  "@familySayWouldGo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOnlyIf": "Only if {name} can’t answer in a serious emergency",
+  "@familyOnlyIf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYouApprove": "You approve the hospital that treats them",
+  "familyNeverSee": "You never get or see the records",
+  "familyYou": "You",
+  "familySayShares": "{name} lets you look at their records, nothing more",
+  "@familySayShares": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLookOnly": "View only",
+  "familyCanEnd": "{name} can end this any time",
+  "@familyCanEnd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyUntil": "Until {day}",
+  "@familyUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familySayLeft": "{number} {unit} left. Ends {when}",
+  "@familySayLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familyRecords": "Health records",
+  "familyMedicineList": "Medicine list",
+  "familyMedicines": "Medicines",
+  "familyDetails": "Details",
+  "familySharedBy": "Shared by",
+  "familyIncludes": "Includes",
+  "familyStarted": "Started",
+  "familyEnds": "Ends",
+  "familyEnded": "Ended",
+  "familyView": "View {name}’s records",
+  "@familyView": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyBack": "Back to your profile",
+  "familyShareEnded": "Sharing has ended",
+  "familyShareEndedWhy": "You can’t see these records any more.",
+  "familyRecordsOf": "{name}’s records",
+  "@familyRecordsOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyCopyUntil": "A copy, view only, until {day}",
+  "@familyCopyUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNothingYet": "Nothing in it yet",
+  "familyKind": "{kind, select, opConsultation{doctor’s notes} diagnosticReport{test reports} prescription{prescriptions and medicines} dischargeSummary{discharge summaries} immunization{vaccines} invoice{bills} wellness{readings} healthDocument{other papers} other{{kind}}}",
+  "@familyKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "familyConsent": "Emergency consent",
+  "familyEndsItself": "Ends by itself {when}",
+  "@familyEndsItself": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familySayGoesTo": "{name}’s records go to {hospital}, not to you",
+  "@familySayGoesTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "hospital": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNotYou": "The hospital sees them, not you",
+  "familyAsNominee": "You approved it as {name}’s nominee",
+  "@familyAsNominee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyConsentEnded": "Emergency consent has ended",
+  "familyConsentEndedWhy": "Ended {when}. Only the hospital had access, never you.",
+  "@familyConsentEndedWhy": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familyChecked": "Verified hospital",
+  "familyNotChecked": "Hospital not verified",
+  "familyPurpose": "{purpose, select, emergencyCare{Emergency care} other{{purpose}}}",
+  "@familyPurpose": {
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOpened": "{n, plural, =0{Not opened yet} =1{Opened once} other{Opened {n} times}}",
+  "@familyOpened": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "familyApproved": "What you approved",
+  "familyPatient": "Patient",
+  "familyApprovedBy": "Approved by",
+  "familyYouNominee": "You, as nominee",
+  "familyGoesTo": "Goes to",
+  "familyAskedBy": "Asked by",
+  "familyFor": "For",
+  "familyFact": "{fact, select, bloodGroup{blood group} allergies{allergies} currentMedicines{current medicines} activeConditions{conditions} emergencySummary{emergency summary} other{{fact}}}",
+  "@familyFact": {
+    "placeholders": {
+      "fact": {
+        "type": "String"
+      }
+    }
+  },
+  "familyRecordsFrom": "Records from",
+  "familyDates": "{from} to {to}",
+  "@familyDates": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOpenedName": "Opened",
+  "familyOpenedTimes": "{n, plural, =0{Not yet} =1{Once} other{{n} times}}, counted by the hospital",
+  "@familyOpenedTimes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "familyConsentLeft": "Consent, {number} {unit} left",
+  "@familyConsentLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYouLookAfter": "You look after",
+  "familyLookAfterYou": "They look after you",
+  "familyInvited": "Invited",
+  "familyAskSomeone": "Ask someone to look after you",
+  "familyAskNobody": "Nobody yet",
+  "familyAskWhy": "A relative can see how your day goes.",
+  "familyCall": "Call {name}",
+  "@familyCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAskFirst": "Ask first. It may be taken.",
+  "familyNewsSince": "No news since {time}",
+  "@familyNewsSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAsOf": "As of {time}",
+  "@familyAsOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "familyMarkedAt": "Taken {time}",
+  "@familyMarkedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "familyMarkMissing": "Not marked",
+  "familyADose": "A dose",
+  "familyLeftOver": "{amount} left",
+  "@familyLeftOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "familyVideo": "Video visit",
+  "familyYouSee": "You see",
+  "familyTheySeeYou": "They see when you look.",
+  "familyLeave": "Stop looking after {name}",
+  "@familyLeave": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLeaveWhy": "{name} is told, so they do not count on you.",
+  "@familyLeaveWhy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyGone": "You no longer look after {name}",
+  "@familyGone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyCareEnded": "This has ended",
+  "familyCareEndedWhy": "They stopped it, or its time is over.",
+  "familyNothingSent": "Their phone has sent nothing yet.",
+  "familyWho": "Who",
+  "familySomeoneElse": "Someone else",
+  "familyWhatSee": "What they see",
+  "familyHowLong": "How long",
+  "familyLength": "{length, select, thirtyDays{30 days} sixMonths{6 months} oneYear{1 year} other{{length}}}",
+  "@familyLength": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "familyName": "Name",
+  "familyPhone": "Mobile number",
+  "familyTheyAre": "They are your",
+  "familyNameWrong": "Enter their name",
+  "familyPhoneWrong": "Check this number",
+  "familyWillSee": "{name} will see {items}, until {day}.",
+  "@familyWillSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "items": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyPickItems": "Choose what {name} may see.",
+  "@familyPickItems": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyPickThem": "Choose what they may see.",
+  "familyAsk": "Ask {name}",
+  "@familyAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAskThem": "Ask them",
+  "familyAsking": "Asking…",
+  "familyAlready": "{name} already looks after you or was asked.",
+  "@familyAlready": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyOwnNumber": "This is your own number",
+  "familySendLink": "Send {name} the link",
+  "@familySendLink": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familySend": "Send the link",
+  "familyOnlyTheirs": "It only works with their phone number.",
+  "familyLinkUntil": "Works until {day}.",
+  "@familyLinkUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLinkText": "Please look after me in EaseMyDisease: {link}",
+  "@familyLinkText": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "familyTakeBack": "Take it back",
+  "familyLooksAfterYou": "{name} looks after you",
+  "@familyLooksAfterYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLastLooked": "Last looked {when}",
+  "@familyLastLooked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNeverLooked": "Has not looked yet",
+  "familySeesNow": "{name} sees",
+  "@familySeesNow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAsTheySee": "See what {name} sees",
+  "@familyAsTheySee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyTheirPage": "What {name} sees now",
+  "@familyTheirPage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLastOne": "To show nothing, stop it below.",
+  "familyStop": "Stop",
+  "familyStopAsk": "Stop {name} now?",
+  "@familyStopAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyStopWhy": "What they saw before stays known to them.",
+  "familyStopped": "{name} sees nothing any more",
+  "@familyStopped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyLonger": "Change how long",
+  "familyInvite": "{name} asks you to look after them",
+  "@familyInvite": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYouWouldSee": "You will see",
+  "familyNotInName": "You cannot book, order or pay for them.",
+  "familyAccept": "Look after {name}",
+  "@familyAccept": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyDecline": "No, thank you",
+  "familyDeclined": "{name} is told that you said no",
+  "@familyDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyInviteOver": "This invitation is over",
+  "familyInviteOverWhy": "It was used, taken back or is too old. Ask for a new one.",
+  "familyInviteOther": "This is for another number",
+  "familyInviteOtherWhy": "Sign in with the number it was sent for.",
+  "familySayAsk": "You ask {name} to look after you",
+  "@familySayAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familySayAsks": "{name} lets you see their day",
+  "@familySayAsks": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyAskTitle": "Look after me",
+  "familyCallNow": "Call now",
+  "familyCovers": "{what} Nothing is shown before they accept.",
+  "@familyCovers": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  }
+}

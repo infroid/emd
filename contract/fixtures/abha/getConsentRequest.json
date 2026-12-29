@@ -1,0 +1,28 @@
+{
+  "id": "q1",
+  "artefactId": "00002827-9b04-42d8-91ee-000000000001",
+  "from": {
+    "name": "Dr. Amita Rao",
+    "kind": "doctor",
+    "organisation": "Lakeside Hospital",
+    "registryCheck": {
+      "registry": "doctor_register",
+      "registrationId": "KMC 00001",
+      "council": "Karnataka Medical Council",
+      "checkedOn": "2026-06-02"
+    }
+  },
+  "purpose": "care_management",
+  "kinds": [
+    "op_consultation",
+    "diagnostic_report",
+    "prescription"
+  ],
+  "recordDates": {
+    "from": "2026-01-01",
+    "to": "2026-06-20"
+  },
+  "accessDays": 30,
+  "requestedAt": "2026-06-12T05:35:00Z",
+  "consentManager": "easemydisease-cm@abdm"
+}

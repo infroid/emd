@@ -1,0 +1,1122 @@
+{
+  "medicineUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{mL} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
+  "@medicineUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "medicineForm": "{form, select, tablet{Tablet} capsule{Capsule} syrup{Syrup} suspension{Suspension} lozenge{Lozenge} sublingual{Under the tongue} nasalSpray{Nasal spray} eyeDrops{Eye drops} earDrops{Ear drops} suppository{Suppository} cream{Cream} ointment{Ointment} gel{Gel} patch{Patch} inhaler{Inhaler} nebulizer{Nebuliser} injection{Injection} ivDrip{Drip} other{{form}}}",
+  "@medicineForm": {
+    "placeholders": {
+      "form": {
+        "type": "String"
+      }
+    }
+  },
+  "medicineRoute": "{route, select, oral{By mouth} sublingual{Under the tongue} nasal{In the nose} ophthalmic{In the eye} ophthalmiceach{In each eye} ophthalmicboth{Both eyes} ophthalmicleft{Left eye} ophthalmicright{Right eye} otic{In the ear} oticeach{In each ear} oticboth{Both ears} oticleft{Left ear} oticright{Right ear} rectal{In the rectum} vaginal{In the vagina} topical{On the skin} transdermal{On the skin} inhaled{Breathe in} subcutaneous{Under the skin} intramuscular{Into a muscle} intravenous{Into a vein} other{{route}}}",
+  "@medicineRoute": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
+  "medicineDevice": "{device, select, dropperBottle{Dropper bottle} meteredDoseInhaler{Inhaler} meteredDoseInhalerWithSpacer{Inhaler and spacer} dryPowderInhaler{Dry powder inhaler} prefilledPen{Pen} vialAndSyringe{Vial and syringe} other{{device}}}",
+  "@medicineDevice": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "medicineFood": "{food, select, anyTime{Any time} beforeFood{Before food} withFood{With food} afterFood{After food} other{{food}}}",
+  "@medicineFood": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "dayPart": "{part, select, morning{Morning} midday{Midday} evening{Evening} night{Night} other{{part}}}",
+  "@dayPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "notRecorded": "Not recorded",
+  "doseTitle": "{medicine}, for {person}",
+  "@doseTitle": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "doseAmount": "Amount",
+  "doseStrength": "Strength",
+  "doseHow": "How",
+  "doseDue": "Due",
+  "doseTook": "I took it",
+  "doseTakenAt": "Taken at",
+  "doseAhead": "That time is still to come",
+  "doseAlready": "{day, select, today{You took this at {time} today.} other{You took this at {time} yesterday.}}",
+  "@doseAlready": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "doseStop": "This dose can''t be logged yet",
+  "doseStopWhy": "Ask your prescriber to add what is missing. We never assume a dose.",
+  "doseTaken": "Taken",
+  "aboveTarget": "Above target",
+  "belowTarget": "Below target",
+  "noTarget": "No target set",
+  "daysOld": "{n, plural, =1{1 day ago} other{{n} days ago}}",
+  "@daysOld": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "visitHow": "{kind, select, video{video} voice{by phone} inPerson{in clinic} chat{chat} other{{kind}}}",
+  "@visitHow": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "older": "Older",
+  "visit": "Visit",
+  "emergencyRequest": "SOS",
+  "order": "Order",
+  "consent": "Consent",
+  "speciality": "{id, select, general_medicine{General medicine} dentistry{Dentistry} dermatology{Dermatology} pediatrics{Pediatrics} cardiology{Cardiology} orthopedics{Orthopedics} ent{ENT} ophthalmology{Ophthalmology} psychiatry{Psychiatry} gastroenterology{Gastroenterology} pulmonology{Pulmonology} neurology{Neurology} endocrinology{Endocrinology} nutrition{Nutrition} physiotherapy{Physiotherapy} general_surgery{General surgery} nephrology{Nephrology} allergy{Allergy} rheumatology{Rheumatology} hepatology{Hepatology} oncology{Oncology} hematology{Hematology} immunology{Immunology} radiology{Radiology} pathology{Pathology} anaesthesiology{Anaesthesiology} vascular{Vascular} neurosurgery{Neurosurgery} speech_therapy{Speech therapy} geriatrics{Geriatrics} emergency{Emergency} pharmacy{Pharmacy} other{{id}}}",
+  "@speciality": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "specialityPlain": "{id, select, general_medicine{General health} dentistry{Teeth and gums} dermatology{Skin, hair and nails} pediatrics{Children} cardiology{Heart} orthopedics{Bones and joints} ent{Ear, nose and throat} ophthalmology{Eyes} psychiatry{Mind and mood} gastroenterology{Stomach and gut} pulmonology{Lungs} neurology{Brain and nerves} endocrinology{Diabetes and hormones} nutrition{Food and diet} physiotherapy{Movement and muscles} general_surgery{Operations} nephrology{Kidneys} allergy{Allergy} rheumatology{Arthritis} hepatology{Liver} oncology{Cancer} hematology{Blood} immunology{Immune system} radiology{Scans and X-rays} pathology{Lab tests} anaesthesiology{Anaesthesia} vascular{Blood vessels} neurosurgery{Brain and spine surgery} speech_therapy{Speech and voice} geriatrics{Older people} emergency{Emergency} pharmacy{Pharmacy} other{{id}}}",
+  "@specialityPlain": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyPart": "{part, select, brain{Brain} heart{Heart} lungs{Lungs} liver{Liver} digestion{Digestion} kidneys{Kidneys} vision{Vision} nerves{Nerves} circulation{Circulation} skeleton{Skeleton} immuneSystem{Immune} hearing{Hearing} stomach{Stomach} gallbladder{Gallbladder} hormones{Hormones} smell{Smell} taste{Taste} metabolism{Metabolism} muscles{Muscles} arteries{Arteries} joints{Joints} larynx{Larynx} mouth{Jaw and mouth} other{{part}}}",
+  "@bodyPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "country": "{country, select, india{India} northAmerica{US or Canada} britain{UK} spain{Spain} emirates{UAE} singapore{Singapore} australia{Australia} other{{country}}}",
+  "@country": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "countryOf": "Country",
+  "codeTitle": "Enter the 6-digit code",
+  "codeSentTo": "Sent to {to}",
+  "@codeSentTo": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "codeChange": "Change",
+  "codeBoxes": "6-digit code",
+  "codeMinutes": "{n, plural, =0{The code has run out} =1{The code works for 1 more minute} other{The code works for {n} more minutes}}",
+  "@codeMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeLeft": "Works for {time}, {n, plural, =1{1 try} other{{n} tries}} left",
+  "@codeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeWrong": "That code is not right. {n, plural, =1{1 try} other{{n} tries}} left.",
+  "@codeWrong": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "codeLocked": "Too many wrong codes. Ask for a new one.",
+  "codeEnded": "This code has run out. Ask for a new one.",
+  "codeNewIn": "New code in {time}, it cancels this one",
+  "@codeNewIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeNew": "Send a new code",
+  "codeCancels": "It cancels this one",
+  "codeNewSent": "A new code is on its way",
+  "codeTooSoon": "Wait a little, then ask again",
+  "codeTooMany": "Too many codes today. Try again tomorrow.",
+  "codeCheck": "Check the code",
+  "codeChecking": "Checking the code…",
+  "codeAsking": "Asking for a new code…",
+  "previewOnly": "Preview",
+  "codePreview": "No message is sent. The code is 123456.",
+  "call112": "In an emergency, call 112",
+  "fileAdd": "Add a file",
+  "fileKinds": "JPG, PNG, HEIC or PDF, up to 25 MB",
+  "fileTakePhoto": "Take a photo",
+  "fileChoosePhoto": "Choose a photo",
+  "fileChooseFile": "Choose a file",
+  "fileNoCamera": "The camera is off for this app",
+  "fileSettings": "Settings",
+  "fileRemove": "Remove {name}",
+  "@fileRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fileRefused": "{code, select, file_too_large{The file is larger than 25 MB} file_type_not_allowed{Only JPG, PNG, HEIC or PDF} file_unreadable{This file can not be read} other{Add the file again}}",
+  "@fileRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "specialityShort": "{id, select, general_medicine{General} dentistry{Teeth} dermatology{Skin} pediatrics{Children} cardiology{Heart} orthopedics{Bones} ent{Ear, nose, throat} ophthalmology{Eyes} psychiatry{Mind} gastroenterology{Stomach} pulmonology{Lungs} neurology{Brain} endocrinology{Diabetes} nutrition{Diet} physiotherapy{Muscles} general_surgery{Operations} nephrology{Kidneys} allergy{Allergy} rheumatology{Arthritis} hepatology{Liver} oncology{Cancer} hematology{Blood} immunology{Immunity} radiology{Scans} pathology{Lab tests} anaesthesiology{Anaesthesia} vascular{Blood vessels} neurosurgery{Brain surgery} speech_therapy{Speech} geriatrics{Older people} other{{id}}}",
+  "specialityDoctor": "{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Pediatrician} cardiology{Cardiologist} orthopedics{Orthopedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}",
+  "doctorNotVerified": "Not verified yet",
+  "doctorAway": "{km} km away",
+  "@specialityShort": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "@specialityDoctor": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "@doctorAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "recordGroup": "{group, select, tests{Tests} medicines{Medicines} visits{Visits} stays{Stays} vaccines{Vaccines} wellness{Wellness} papers{Papers} keptInApp{Kept in this app} other{{group}}}",
+  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}",
+  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}",
+  "recordState": "{state, select, onFile{On file} signed{Signed} active{Active} ended{Ended} originalOnly{Original only} other{{state}}}",
+  "resultFlag": "{flag, select, normal{In range} negative{Negative} benign{Benign} borderline{Borderline} low{Low} high{High} positive{Positive} abnormal{Not in range} critical{Critical} pending{Pending} notReviewed{Not reviewed} other{{flag}}}",
+  "recordResults": "{flag, select, borderline{{n, plural, =1{1 borderline result} other{{n} borderline results}}} low{{n, plural, =1{1 low result} other{{n} low results}}} high{{n, plural, =1{1 high result} other{{n} high results}}} positive{{n, plural, =1{1 positive result} other{{n} positive results}}} abnormal{{n, plural, =1{1 result not in range} other{{n} results not in range}}} critical{{n, plural, =1{1 critical result} other{{n} critical results}}} pending{{n, plural, =1{1 result pending} other{{n} results pending}}} other{{n, plural, =1{1 result not reviewed} other{{n} results not reviewed}}}}",
+  "recordsNeedLook": "{n, plural, =1{1 needs a look} other{{n} need a look}}",
+  "recordNextDue": "Next due {date}",
+  "recordWasDue": "Was due {date}",
+  "@recordGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordCategory": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordCategoryShort": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "@resultFlag": {
+    "placeholders": {
+      "flag": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordResults": {
+    "placeholders": {
+      "flag": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recordsNeedLook": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@recordNextDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@recordWasDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "payWay": "{way, select, upi{UPI} card{Card} netbanking{Netbanking} cash{Cash} atClinic{At the clinic} other{{way}}}",
+  "@payWay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "payWayHow": "{way, select, upi{Any UPI app} card{Credit or debit} netbanking{Your bank''s page} cash{Pay the rider} atClinic{When you are there} other{{way}}}",
+  "@payWayHow": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "payWith": "Pay with",
+  "payOpenUpi": "Open your UPI app",
+  "payAskingBank": "Asking your bank",
+  "payApprove": "Approve {amount} to {who}, then come back here.",
+  "@payApprove": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "payStay": "{amount} to {who}. Stay here until it is done.",
+  "@payStay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "payWaiting": "Waiting for the answer",
+  "payNumber": "Order {number}, never charged twice",
+  "@payNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "payOpenAgain": "Open it again",
+  "payNoAnswer": "No answer yet",
+  "payNoAnswerWhy": "We can''t say yet if you paid. Check again before you pay another time.",
+  "payCheckAgain": "Check again",
+  "payNotDone": "Payment not completed",
+  "payTimedOut": "It was not approved in time.",
+  "payDeclined": "Your bank said no.",
+  "switchFor": "Switch for {person}",
+  "@switchFor": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "switchTitle": "Switch this medicine",
+  "switchFromTo": "From {from} to {to}",
+  "@switchFromTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "switchNeeds": "This needs your prescriber",
+  "switchDiffers": "{count, plural, =1{The {what} is different.} other{The {what} are different.}} Your prescriber has to approve this change.",
+  "@switchDiffers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "switchNoRecord": "We have no approval record that these two are equivalent. It can''t be switched here.",
+  "switchMadeBy": "Made by",
+  "switchPack": "Pack",
+  "switchPrice": "Price",
+  "switchPriceNot": "{now}, not {before}",
+  "@switchPriceNot": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "switchSame": "Same {what}.",
+  "@switchSame": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "switchCompare": "Compare",
+  "switchField": "{field, select, strength{strength} form{form} route{way to take it} device{device} pack{pack} other{{field}}}",
+  "@switchField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "switchFieldName": "{field, select, strength{Strength} form{Form} route{How} device{With} other{{field}}}",
+  "@switchFieldName": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "switchThen": "{now}, then {next}",
+  "@switchThen": {
+    "placeholders": {
+      "now": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      }
+    }
+  },
+  "switchNoDevice": "Nothing else",
+  "switchRecord": "{authority}, {number}, from {day}. {source}",
+  "@switchRecord": {
+    "placeholders": {
+      "authority": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "switchRecordMissing": "No approval record found.",
+  "switchDo": "Switch to this",
+  "notMeasured": "Not measured",
+  "notTested": "Never done",
+  "notAnswered": "Not answered",
+  "monthsOld": "{n} months ago",
+  "@monthsOld": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hourShort": "h",
+  "minuteShort": "min",
+  "hours": "hours",
+  "targetBelow": "below {n}",
+  "@targetBelow": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "targetBetween": "{low} to {high}",
+  "@targetBetween": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "targetFrom": "{n} or more",
+  "@targetFrom": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "targetUpTo": "up to {n}",
+  "@targetUpTo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "targetBy": "{goal} by {day}",
+  "@targetBy": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "targetFasting": "fasting",
+  "targetAtRest": "at rest",
+  "logWhich": "What did you measure?",
+  "logOther": "Something else",
+  "logSave": "Save",
+  "logSaved": "{name} saved",
+  "@logSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logLast": "Last {value}",
+  "@logLast": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "logReading": "Reading in {unit}",
+  "@logReading": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "logAtRest": "Reading at rest in {unit}",
+  "@logAtRest": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "logToday": "Total today in {unit}",
+  "@logToday": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "logTop": "Top number",
+  "logBottom": "Bottom number",
+  "logHours": "Hours",
+  "logMinutes": "Minutes",
+  "logAt": "Measured at",
+  "logWhen": "{name}, when?",
+  "@logWhen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logReplaces": "Replaces today''s {value}",
+  "@logReplaces": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "logFault": "{fault, select, missing{Enter a number} unlikely{Check this number} notLower{Must be the lower one} other{{fault}}}",
+  "@logFault": {
+    "placeholders": {
+      "fault": {
+        "type": "String"
+      }
+    }
+  },
+  "measureUnit": "{unit, select, steps{steps} glasses{glasses} other{{unit}}}",
+  "@measureUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "contactRelation": "{relation, select, spouse{Spouse} parent{Parent} sibling{Sibling} child{Child} friend{Friend} doctor{Doctor} neighbour{Neighbour} other{{relation}}}",
+  "@contactRelation": {
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "personSex": "{sex, select, male{Male} female{Female} other{Other}}",
+  "@personSex": {
+    "placeholders": {
+      "sex": {
+        "type": "String"
+      }
+    }
+  },
+  "yearsOld": "{n, plural, =1{1 year} other{{n} years}}",
+  "@yearsOld": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medicalIdBlood": "Blood group",
+  "medicalIdAllergies": "Allergies",
+  "medicalIdConditions": "Conditions",
+  "medicalIdMedicines": "Medicines",
+  "medicalIdFirst": "Call first",
+  "medicalIdHidden": "Hidden",
+  "medicalIdNone": "None recorded",
+  "medicalIdNotLoaded": "Not loaded",
+  "doseOften": "How often",
+  "doseNever": "I did not take it",
+  "doseRemoved": "That dose is removed",
+  "switchKind": "{kind, select, biosimilar{Biosimilar} other{Generic}}",
+  "@switchKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "switchUnknown": "Not known: {what}. Your prescriber has to approve this change.",
+  "@switchUnknown": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "switchBack": "Go back to what is prescribed",
+  "targetOfDoctor": "{name}''s target, {aim}",
+  "@targetOfDoctor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "targetGoal": "Your goal is {aim}",
+  "@targetGoal": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "targetOfLab": "The lab''s range, {aim}",
+  "@targetOfLab": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "targetOwn": "Your target, {aim}",
+  "@targetOwn": {
+    "placeholders": {
+      "aim": {
+        "type": "String"
+      }
+    }
+  },
+  "adultsTitle": "Your health",
+  "adultsWhen": "When were you born?",
+  "adultsBorn": "Date of birth",
+  "adultsChoose": "Choose a date",
+  "adultsOnPhone": "Your readings are only on this phone. If you lose it, they are gone.",
+  "adultsOnly": "Tracking is for adults",
+  "adultsStay": "Your records and medicines stay.",
+  "adultsRecords": "Records",
+  "adultsMedicines": "Medicines",
+  "visitCancelled": "Cancelled",
+  "visitMissed": "Did not happen",
+  "visitNoTime": "chat, no fixed time",
+  "consentYou": "You",
+  "consentNothingYet": "Nothing shared yet",
+  "consentNotVerified": "Not verified",
+  "consentKind": "{kind, select, opConsultation{Clinic visit} diagnosticReport{Test report} prescription{Prescription} dischargeSummary{Discharge summary} immunization{Vaccination} invoice{Bill} wellness{Wellness record} other{Health document}}",
+  "@consentKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "consentParty": "{kind, select, doctor{Doctor} hospital{Hospital or lab} insurer{Insurer} other{App}}",
+  "@consentParty": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "consentPurpose": "{purpose, select, careManagement{Care Management} breakTheGlass{Break the Glass} publicHealth{Public Health} healthcarePayment{Healthcare Payment} diseaseResearch{Disease Research} other{Self Requested}}",
+  "@consentPurpose": {
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      }
+    }
+  },
+  "consentWhy": "{purpose, select, careManagement{For your ongoing care} breakTheGlass{For emergency treatment} publicHealth{For public health reporting} healthcarePayment{For your insurance claim} diseaseResearch{For medical research} other{At your own request}}",
+  "@consentWhy": {
+    "placeholders": {
+      "purpose": {
+        "type": "String"
+      }
+    }
+  },
+  "consentAsksFor": "{who} asks to see {n, plural, =1{1 kind} other{{n} kinds}} of record",
+  "@consentAsksFor": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consentCanSee": "{who} can see {n, plural, =1{1 kind} other{{n} kinds}} of record",
+  "@consentCanSee": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consentCanSeeFacts": "{who} can see your emergency facts",
+  "@consentCanSeeFacts": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "consentViewDated": "View only, dated {dates}",
+  "@consentViewDated": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "consentDates": "{from} to {to}",
+  "@consentDates": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "consentUnit": "{unit, select, hour{{n, plural, =1{hour} other{hours}}} month{{n, plural, =1{month} other{months}}} year{{n, plural, =1{year} other{years}}} other{{n, plural, =1{day} other{days}}}}",
+  "@consentUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consentLeft": "left",
+  "consentIfYes": "if you approve",
+  "consentSayLeft": "{time} left, then access ends by itself",
+  "@consentSayLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consentSayIfYes": "{time} if you approve, then access ends by itself",
+  "@consentSayIfYes": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consentSayAsks": "{who} asks to see your records. Nothing is shared yet.",
+  "@consentSayAsks": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "consentSaySees": "Your records are open to {who}",
+  "@consentSaySees": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "consentDoctorChecked": "Verified with NMC, {day}",
+  "@consentDoctorChecked": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "consentPlaceChecked": "Verified in the ABDM facility registry",
+  "consentNotChecked": "No official register confirms who this is.",
+  "consentGone": "This consent is no longer available",
+  "emergencyFact": "{fact, select, bloodGroup{Blood group} allergies{Allergies} currentMedicines{Current medicines} activeConditions{Active conditions} other{Emergency summary}}",
+  "@emergencyFact": {
+    "placeholders": {
+      "fact": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteTitle": "Delete your account?",
+  "deleteSub": "Your records, medicines and contacts go.",
+  "deleteAfter": "Erased after 14 days",
+  "deleteLaw": "Law keeps some records",
+  "deleteAbha": "Your ABHA stays",
+  "deleteTick": "I understand: after 14 days it can’t be undone",
+  "deleteTickFirst": "Tick the box first",
+  "deleteDo": "Delete your account",
+  "deleteBusy": "Closing your account…",
+  "deleteKeep": "Keep your account",
+  "deleteCopyFirst": "Download your data first",
+  "deleteCopyWait": "Your copy comes by {day}. Wait for it before you delete.",
+  "@deleteCopyWait": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteCopyReady": "Your copy is ready in Your data rights.",
+  "deleteMeans": "What this means",
+  "deleteMeansClose": "It closes now and is erased after 14 days. Sign in before then to keep it.",
+  "deleteMeansLaw": "Kept by law, locked and unused: consultations 3 years, invoices, logs 1 year.",
+  "deleteMeansAbha": "Your ABHA stays with the NHA. We only unlink it.",
+  "deleteMeansShares": "All shares, consents and use of your health data end. They stay ended.",
+  "deleteMeansPhone": "Readings and doses on this phone go now, also if you come back.",
+  "deleteDone": "Account closed. Erased on {day}, reference {reference}",
+  "@deleteDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteUnsure": "No answer came. Check your connection and try again",
+  "copyComing": "Your data comes by {day}",
+  "@copyComing": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "copyAlready": "It is already on its way",
+  "newsResult": "{name} is in",
+  "@newsResult": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newsVisit": "Visit confirmed",
+  "newsAsked": "{who} asks for records",
+  "@newsAsked": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsSeen": "Seen by {who}",
+  "@newsSeen": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsSynced": "Records up to date",
+  "newsEmergency": "Emergency access used",
+  "newsBody": "{part} changed",
+  "@newsBody": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCopy": "Your data copy is ready",
+  "notifyBlocked": "This phone blocks our notifications",
+  "notifySettings": "Settings",
+  "dosesTakenOf": "{taken} of {all} doses taken",
+  "@dosesTakenOf": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "worksOffline": "These still work",
+  "worksOfflineMedicines": "Medicines",
+  "worksOfflineMedicalId": "Medical ID",
+  "worksOfflineCall": "Call 112",
+  "moneyYou": "You",
+  "moneyNotCharged": "Nothing was charged",
+  "moneyNotSent": "Nothing was sent",
+  "moneyGoingBack": "{amount} is coming back",
+  "@moneyGoingBack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyUnknown": "We do not know yet if you paid",
+  "moneyCheckFirst": "Check before you pay again.",
+  "moneyBankShows": "My bank took it",
+  "moneyHelp": "Get help",
+  "moneyBankTook": "If your bank took {amount}",
+  "@moneyBankTook": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyComesBack": "It comes back by itself.",
+  "moneyBackBy": "Back by",
+  "moneyAfter": "After that, from your bank",
+  "moneyPerDay": "{amount} a day",
+  "@moneyPerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "moneyAskBank": "Ask your bank",
+  "moneyRule": "A rule of the Reserve Bank for UPI and cards",
+  "moneyRuleNone": "Your bank decides how long it takes.",
+  "moneyAskAgain": "Check the payment again",
+  "logMessage": "Message {name}",
+  "@logMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logFindDoctor": "Find a doctor",
+  "logRemove": "Remove",
+  "logUndo": "Undo",
+  "logRemoved": "{name} removed",
+  "@logRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "logIsRight": "Is this right?",
+  "logYesSave": "Yes, save it",
+  "logChangeIt": "Change it",
+  "logAgain": "Measure again",
+  "careItem": "{item, select, doses{Today’s medicines} missedDose{Missed dose} visits{Next visit} lowStock{Running low} readings{Readings} sos{SOS} other{{item}}}",
+  "@careItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "careTaken": "{n} of {all} taken",
+  "@careTaken": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "careNotMarked": "{n, plural, =1{1 dose not marked} other{{n} doses not marked}}",
+  "@careNotMarked": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "careNoNews": "No news yet",
+  "careSos": "SOS sent, {time}",
+  "@careSos": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "careSayPerson": "{name}, {state}",
+  "@careSayPerson": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "newsDoseMissed": "{who}: a dose is not marked",
+  "@newsDoseMissed": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsRelativeSos": "{who} sent an SOS",
+  "@newsRelativeSos": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCarerJoined": "{who} looks after you now",
+  "@newsCarerJoined": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCarerLeft": "{who} no longer looks after you",
+  "@newsCarerLeft": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "newsCareEnded": "You no longer look after {who}",
+  "@newsCareEnded": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  }
+}

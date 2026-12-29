@@ -1,0 +1,73 @@
+[
+  {
+    "id": "gen2",
+    "medicineId": "med2",
+    "kind": "generic",
+    "name": "Omeprazole",
+    "maker": "Sample Generics",
+    "strength": "20 mg",
+    "form": "capsule",
+    "route": "oral",
+    "pricePaise": 3800,
+    "prescribedPricePaise": 9600,
+    "comparison": { "strength": "same", "form": "same", "route": "same", "device": "same", "pack": "same" },
+    "inUse": false
+  },
+  {
+    "id": "gen3",
+    "medicineId": "med3",
+    "kind": "generic",
+    "name": "Cetirizine",
+    "maker": "Example Generics",
+    "form": "syrup",
+    "pricePaise": 3400,
+    "prescribedPricePaise": 8800,
+    "comparison": { "strength": "unknown", "form": "unknown", "route": "unknown", "device": "unknown", "pack": "unknown" },
+    "inUse": false
+  },
+  {
+    "id": "gen4",
+    "medicineId": "med4",
+    "kind": "generic",
+    "name": "Latanoprost",
+    "maker": "Sample Eye Care",
+    "strength": "0.005%",
+    "form": "eye_drops",
+    "route": "ophthalmic",
+    "device": "dropper_bottle",
+    "pricePaise": 16500,
+    "prescribedPricePaise": 31000,
+    "comparison": { "strength": "same", "form": "same", "route": "same", "device": "same", "pack": "same" },
+    "inUse": false
+  },
+  {
+    "id": "gen5",
+    "medicineId": "med5",
+    "kind": "generic",
+    "name": "Salbutamol",
+    "maker": "Example Generics",
+    "strength": "100 mcg",
+    "form": "inhaler",
+    "route": "inhaled",
+    "device": "dry_powder_inhaler",
+    "pricePaise": 19000,
+    "prescribedPricePaise": 42000,
+    "comparison": { "strength": "differs", "form": "same", "route": "same", "device": "differs", "pack": "same" },
+    "inUse": false
+  },
+  {
+    "id": "gen6",
+    "medicineId": "med6",
+    "kind": "biosimilar",
+    "name": "Insulin glargine",
+    "maker": "Sample Biologics",
+    "strength": "20 units",
+    "form": "injection",
+    "route": "subcutaneous",
+    "device": "vial_and_syringe",
+    "pricePaise": 64000,
+    "prescribedPricePaise": 89000,
+    "comparison": { "strength": "same", "form": "same", "route": "same", "device": "differs", "pack": "same" },
+    "inUse": false
+  }
+]

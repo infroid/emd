@@ -1,0 +1,485 @@
+# Buying medicines. How it goes: listRefills or searchProducts, quoteRefill, placeOrder, then getOrder until it is there.
+# Ordering again is a new quote for the lines of the old order. How many are left stays on the phone.
+# Cheaper generics, their approval record and the switch itself are in medicines.yaml.
+paths:
+  /medicine-products:
+    get:
+      operationId: searchProducts
+      tags: [pharmacy]
+      summary: Medicines to buy, by name
+      parameters:
+        - { name: q, in: query, required: true, description: Part of a name is enough, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: The best match first
+          content: { application/json: { schema: { $ref: "#/components/schemas/ProductPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /refills:
+    get:
+      operationId: listRefills
+      tags: [pharmacy]
+      summary: The next refill of each medicine that the person takes now
+      description: >-
+        The prescribed product, or the generic if the person switched to it. The phone knows which ones run low, and the lines of
+        the live orders say which are on their way.
+      responses:
+        "200":
+          description: In the order of the person's medicine list. Each with its `medicineId`
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/RefillLine" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /pharmacies:
+    get:
+      operationId: listPharmacies
+      tags: [pharmacy]
+      summary: Pharmacies nearby, for the list and the map
+      description: >-
+        Send the place only when the person allowed it, and use it for this answer only. Without it the distance is counted
+        from their home address. Codes: `place_unknown` when there is neither.
+      parameters:
+        - { name: latitude, in: query, schema: { type: number } }
+        - { name: longitude, in: query, schema: { type: number } }
+      responses:
+        "200":
+          description: The nearest first, 20 at most
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Pharmacy" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /refill-quotes:
+    post:
+      operationId: quoteRefill
+      tags: [pharmacy]
+      summary: What a set of medicines costs at each pharmacy, and how and when it can come
+      description: >-
+        Orders nothing and costs nothing. Codes: `nothing_chosen`, and in `fields` for one line (`items.0`):
+        `product_gone`, `not_sold_here` (schedule x and ndps), `switch_not_approved` (not the prescribed product
+        of that medicine, and not a generic that the person was allowed to switch to).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/QuoteRequest" } } }
+      responses:
+        "201":
+          description: The quote. No offers when no pharmacy sells these
+          content: { application/json: { schema: { $ref: "#/components/schemas/RefillQuote" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /delivery-addresses:
+    get:
+      operationId: listDeliveryAddresses
+      tags: [pharmacy]
+      summary: Where an order can go
+      responses:
+        "200":
+          description: The one used last comes first
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/DeliveryAddress" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /order-prescriptions:
+    post:
+      operationId: uploadOrderPrescription
+      tags: [pharmacy]
+      summary: Upload a prescription for the next order
+      description: >-
+        For a line whose prescription is `missing`. No pharmacy sees it until an order names it in `prescriptionIds`.
+        Codes: `file_too_big`, `file_type_not_accepted`.
+      requestBody:
+        required: true
+        content: { multipart/form-data: { schema: { $ref: "#/components/schemas/OrderPrescriptionUpload" } } }
+      responses:
+        "201":
+          description: The upload, to name in the order
+          content: { application/json: { schema: { $ref: "#/components/schemas/OrderPrescription" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /orders:
+    get:
+      operationId: listOrders
+      tags: [pharmacy]
+      summary: Orders, live and past
+      description: An order that was never paid is not in the list.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: The live ones first, then the newest
+          content: { application/json: { schema: { $ref: "#/components/schemas/OrderPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: placeOrder
+      tags: [pharmacy]
+      summary: Place an order from a quote
+      description: >-
+        With cash the order goes to the pharmacy at once. With UPI or a card it answers `awaiting_payment` with a `payUrl`, and
+        goes to the pharmacy only when the money is there. After a lost connection send the same key again. After a failed
+        payment use payOrder, so there is one order and one charge. The prescriptions go to the pharmacy with the order, not before,
+        and as `prescriptionShare` of the offer said.
+        Codes: `quote_expired`, `out_of_stock`, `slot_gone`, `address_not_served`, `prescription_needed`,
+        `method_not_offered`, `key_reused` (the same key with another order).
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/PlaceOrderRequest" } } }
+      responses:
+        "201":
+          description: The order
+          content: { application/json: { schema: { $ref: "#/components/schemas/Order" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /orders/{orderId}:
+    get:
+      operationId: getOrder
+      tags: [pharmacy]
+      summary: One order. Ask again while the payment waits and while it is on its way
+      description: "Codes: `order_not_found`."
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The order
+          content: { application/json: { schema: { $ref: "#/components/schemas/Order" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /orders/{orderId}/payments:
+    post:
+      operationId: payOrder
+      tags: [pharmacy]
+      summary: Pay the same order again after a payment failed, the same way or another
+      description: >-
+        The order and its number stay the same. Money that still arrives for an attempt that failed is sent back.
+        Codes: `order_not_found`, `payment_waiting` (the last attempt is still open), `already_paid`, `method_not_offered`,
+        `order_expired` (it waited too long, ask for a new quote).
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/PayOrderRequest" } } }
+      responses:
+        "200":
+          description: The order with its new payment
+          content: { application/json: { schema: { $ref: "#/components/schemas/Order" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /orders/{orderId}/invoice:
+    get:
+      operationId: getOrderInvoice
+      tags: [pharmacy]
+      summary: The invoice of the pharmacy, as a file
+      description: "Codes: `order_not_found`, `invoice_not_ready` (nothing is packed yet)."
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The file
+          content: { application/json: { schema: { $ref: "common.yaml#/components/schemas/FileRef" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+components:
+  schemas:
+    # What can be bought
+    DrugSchedule:
+      type: string
+      description: >-
+        How the law lets it be sold. h and h1 need a prescription. x and ndps (narcotics) are never sold through the app,
+        the search shows them so that it can say so. The schedules in the samples are samples, a pharmacist has to check them
+      enum: [none, h, h1, x, ndps]
+    PackUnit:
+      type: string
+      description: "`dose` is for a pack that counts doses, such as an inhaler or pens"
+      enum: [tablet, capsule, lozenge, suppository, patch, drop, ml, g, dose]
+    Product:
+      type: object
+      description: One pack as it is sold. A line of an order is always one full pack
+      required: [id, name, form, packSize, packUnit, mrpPaise, schedule, generic]
+      properties:
+        id: { type: string }
+        name: { type: string, description: "Without the strength, for example Metformin" }
+        strength: { type: string, description: "As printed on the pack, for example 5 mg/5 mL. Left out when it is not recorded" }
+        form: { type: string, description: "The dosage form as in medicines, for example tablet or eye_drops" }
+        packSize: { type: integer }
+        packUnit: { $ref: "#/components/schemas/PackUnit" }
+        mrpPaise: { type: integer, description: The highest price allowed for the pack (MRP) with all taxes. No pharmacy asks more }
+        schedule: { $ref: "#/components/schemas/DrugSchedule" }
+        generic: { type: boolean }
+        maker: { type: string }
+    ProductPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Product" } }
+        next: { type: string, description: Left out on the last page }
+    PrescriptionNeed:
+      type: string
+      description: >-
+        on_file goes with the order by itself, and the pharmacist decides whether it still counts. missing has to be uploaded first
+      enum: [not_needed, on_file, missing]
+    RefillLine:
+      type: object
+      required: [product, prescription]
+      properties:
+        medicineId: { type: string, description: The medicine on the person's list. Left out for one that was only searched }
+        product: { $ref: "#/components/schemas/Product" }
+        prescription: { $ref: "#/components/schemas/PrescriptionNeed" }
+
+    # Pharmacies
+    Pharmacy:
+      type: object
+      required: [id, name, rating, openAllHours]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        branch: { type: string, description: The street or area. Left out for one that only delivers }
+        distanceMeters: { type: integer }
+        location: { $ref: "common.yaml#/components/schemas/GeoPoint" }
+        rating: { type: number, description: From 1 to 5 }
+        openAllHours: { type: boolean, description: "Day and night, every day" }
+        licenceNumber: { type: string, description: The drug licence for retail sale. Left out while the pharmacy has not given it }
+        pharmacist: { $ref: "#/components/schemas/Pharmacist" }
+    Pharmacist:
+      type: object
+      description: The registered pharmacist who answers for the orders. Left out while the pharmacy has not named one
+      required: [name, registrationNumber]
+      properties:
+        name: { type: string }
+        registrationNumber: { type: string }
+
+    # The quote
+    QuoteRequest:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/QuoteItem" } }
+    QuoteItem:
+      type: object
+      description: One full pack
+      required: [productId]
+      properties:
+        productId: { type: string }
+        medicineId: { type: string, description: The medicine that this refills. It finds the prescription on file }
+    RefillQuote:
+      type: object
+      required: [id, validUntil, lines, offers]
+      properties:
+        id: { type: string }
+        validUntil: { type: string, format: date-time, description: Until then the prices hold. Then ask again }
+        lines: { type: array, items: { $ref: "#/components/schemas/RefillLine" } }
+        offers: { type: array, description: The fastest delivery first, items: { $ref: "#/components/schemas/PharmacyOffer" } }
+    PharmacyOffer:
+      type: object
+      description: >-
+        One pharmacy, which is also the seller. One that lacks a line is listed too, and cannot take the order (`out_of_stock`)
+      required: [pharmacy, lines, stockCheckedAt]
+      properties:
+        pharmacy: { $ref: "#/components/schemas/Pharmacy" }
+        lines: { type: array, items: { $ref: "#/components/schemas/OfferLine" } }
+        genericSavingPaise:
+          type: integer
+          description: What the generics save against the prescribed products here. Left out without generics
+        stockCheckedAt: { type: string, format: date-time }
+        delivery: { $ref: "#/components/schemas/DeliveryOffer" }
+        pickup: { $ref: "#/components/schemas/PickupOffer" }
+        prescriptionShare: { $ref: "#/components/schemas/PrescriptionShare" }
+    OfferLine:
+      type: object
+      required: [productId, pricePaise, inStock]
+      properties:
+        productId: { type: string }
+        pricePaise: { type: integer }
+        inStock: { type: boolean }
+    DeliveryOffer:
+      type: object
+      description: Left out when this pharmacy does not deliver
+      required: [slots, bill, paymentMethods]
+      properties:
+        slots: { type: array, description: The soonest first, items: { $ref: "#/components/schemas/DeliverySlot" } }
+        bill: { $ref: "#/components/schemas/OrderBill" }
+        paymentMethods: { type: array, items: { $ref: "common.yaml#/components/schemas/PaymentMethod" } }
+    DeliverySlot:
+      type: object
+      required: [id, to]
+      properties:
+        id: { type: string }
+        from:
+          type: string
+          format: date-time
+          description: Left out when it comes as soon as it is packed. Then `to` is an estimate
+        to: { type: string, format: date-time }
+    PickupOffer:
+      type: object
+      description: Left out when nothing can be collected here
+      required: [readyAt, bill, paymentMethods]
+      properties:
+        readyAt: { type: string, format: date-time, description: An estimate }
+        bill: { $ref: "#/components/schemas/OrderBill" }
+        paymentMethods: { type: array, items: { $ref: "common.yaml#/components/schemas/PaymentMethod" } }
+    OrderBill:
+      type: object
+      description: Medicines and delivery, less the benefit, is the total
+      required: [medicinesPaise, deliveryPaise, totalPaise]
+      properties:
+        medicinesPaise: { type: integer, description: The sum of the lines }
+        deliveryPaise: { type: integer, description: 0 is free delivery or pickup }
+        benefit: { $ref: "#/components/schemas/InsuranceBenefit" }
+        totalPaise: { type: integer }
+    InsuranceBenefit:
+      type: object
+      description: What the insurance takes off
+      required: [insurer, share, amountPaise]
+      properties:
+        insurer: { type: string }
+        share: { type: number, description: "Of the medicines, 0 to 1" }
+        amountPaise: { type: integer, description: Rounded to a rupee }
+    PrescriptionShare:
+      type: object
+      description: >-
+        What goes to the pharmacy with the order. In an offer it says what will be shared, in an order what was. Left out when
+        no line needs a prescription
+      required: [recipient, kinds, until]
+      properties:
+        recipient: { type: string, description: The pharmacy by name }
+        kinds: { type: array, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        until: { type: string, format: date, description: The last day on which the pharmacy can open it in the app }
+    DeliveryAddress:
+      type: object
+      required: [id, kind, text]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/DeliveryAddressKind" }
+        text: { type: string, description: The address as the person wrote it }
+    DeliveryAddressKind:
+      type: string
+      enum: [home, office, other]
+    OrderPrescriptionUpload:
+      type: object
+      required: [file]
+      properties:
+        file: { type: string, format: binary, description: "A photo (JPEG, PNG) or a PDF, 10 MB at most" }
+    OrderPrescription:
+      type: object
+      required: [id, file]
+      properties:
+        id: { type: string }
+        file: { $ref: "common.yaml#/components/schemas/FileRef" }
+
+    # The order
+    Handover:
+      type: string
+      enum: [delivery, pickup]
+    PlaceOrderRequest:
+      type: object
+      required: [quoteId, pharmacyId, handover, paymentMethod]
+      properties:
+        quoteId: { type: string }
+        pharmacyId: { type: string }
+        handover: { $ref: "#/components/schemas/Handover" }
+        slotId: { type: string, description: Needed for delivery }
+        addressId: { type: string, description: Needed for delivery }
+        paymentMethod: { $ref: "common.yaml#/components/schemas/PaymentMethod" }
+        prescriptionIds: { type: array, description: "Uploads for lines whose prescription is missing", items: { type: string } }
+    PayOrderRequest:
+      type: object
+      required: [method]
+      properties:
+        method: { $ref: "common.yaml#/components/schemas/PaymentMethod" }
+    OrderStatus:
+      type: string
+      description: >-
+        awaiting_payment is not placed yet, the pharmacy knows nothing of it. ready_to_collect and collected are for pickup,
+        out_for_delivery and delivered for delivery. Live is everything except delivered, collected and cancelled
+      enum: [awaiting_payment, checking_prescription, packing, out_for_delivery, ready_to_collect, delivered, collected, cancelled]
+    OrderCancelReason:
+      type: string
+      description: prescription_refused is the decision of the pharmacist. not_paid means that no payment came in time
+      enum: [not_paid, prescription_refused, out_of_stock]
+    Order:
+      type: object
+      required: [id, number, status, pharmacy, handover, lines, bill, payment, steps]
+      properties:
+        id: { type: string }
+        number: { type: string, description: What the person sees and reads out. It stays the same when a payment is tried again }
+        status: { $ref: "#/components/schemas/OrderStatus" }
+        cancelReason: { $ref: "#/components/schemas/OrderCancelReason" }
+        pharmacy: { $ref: "#/components/schemas/OrderPharmacy" }
+        handover: { $ref: "#/components/schemas/Handover" }
+        slot: { $ref: "#/components/schemas/DeliverySlot" }
+        address: { $ref: "#/components/schemas/DeliveryAddress" }
+        expectedAt:
+          type: string
+          format: date-time
+          description: "The latest estimate for the door, or for ready to collect. Left out when there is none"
+        steps:
+          type: array
+          description: "In order, the ones still to come too. The status says which is under way"
+          items: { $ref: "#/components/schemas/OrderStep" }
+        rider: { $ref: "#/components/schemas/DeliveryRider" }
+        handoverCode:
+          type: string
+          description: The person gives it at the door or shows it at the counter. Left out before there is one and after the handover
+        lines:
+          type: array
+          description: "With `productId` and `medicineId` of each, enough to order again"
+          items: { $ref: "#/components/schemas/OrderLine" }
+        bill: { $ref: "#/components/schemas/OrderBill" }
+        payment: { $ref: "#/components/schemas/OrderPayment" }
+        prescriptionShare: { $ref: "#/components/schemas/PrescriptionShare" }
+    OrderPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Order" } }
+        next: { type: string, description: Left out on the last page }
+    OrderPharmacy:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        branch: { type: string }
+    OrderLine:
+      type: object
+      required: [product, pricePaise]
+      properties:
+        product: { $ref: "#/components/schemas/Product" }
+        medicineId: { type: string, description: The medicine on the person's list that this refills }
+        pricePaise: { type: integer }
+    OrderStepKind:
+      type: string
+      enum: [placed, prescription_checked, packed, out_for_delivery, delivered, ready_to_collect, collected]
+    OrderStep:
+      type: object
+      required: [kind]
+      properties:
+        kind: { $ref: "#/components/schemas/OrderStepKind" }
+        at: { type: string, format: date-time, description: When it happened. Left out while it is to come }
+        expectedAt: { type: string, format: date-time, description: An estimate for a step to come }
+    DeliveryRider:
+      type: object
+      description: Left out until someone has the order
+      required: [name, vehicle]
+      properties:
+        name: { type: string }
+        vehicle: { $ref: "#/components/schemas/RiderVehicle" }
+        plate: { type: string }
+        phone: { type: string, description: Only while the order is on its way }
+    RiderVehicle:
+      type: string
+      enum: [motorbike, bicycle, car]
+    OrderPayment:
+      type: object
+      description: The last attempt. An order has only one at a time. For cash, waiting means due at the door
+      required: [method, state]
+      properties:
+        method: { $ref: "common.yaml#/components/schemas/PaymentMethod" }
+        state: { $ref: "common.yaml#/components/schemas/PaymentState" }
+        failure: { $ref: "#/components/schemas/OrderPaymentFailure" }
+        payUrl:
+          type: string
+          description: "Opens the UPI app or the page of the bank. Only while the state is waiting, never for cash"
+        expiresAt: { type: string, format: date-time, description: Without an answer by then the attempt fails with `timed_out` }
+    OrderPaymentFailure:
+      type: string
+      description: Nothing was charged
+      enum: [timed_out, declined]

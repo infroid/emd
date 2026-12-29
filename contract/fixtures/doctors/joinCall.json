@@ -1,0 +1,10 @@
+{
+  "visitId": "1",
+  "state": "waiting_room",
+  "serverUrl": "wss://calls.example.com/visit-1",
+  "token": "sample-token-visit-1",
+  "tokenExpiresAt": "2026-06-16T09:40:00Z",
+  "heldMinutes": 10,
+  "captionLanguages": ["en", "hi"],
+  "recording": { "consent": false, "running": false }
+}

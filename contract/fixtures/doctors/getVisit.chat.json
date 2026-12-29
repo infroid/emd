@@ -1,0 +1,9 @@
+{
+  "id": "4",
+  "doctor": { "id": "rao", "name": "Dr. Amita Rao", "speciality": "cardiology", "hospital": "Lakeside Hospital", "verified": true },
+  "kind": "chat",
+  "status": "booked",
+  "payment": { "method": "upi", "state": "paid", "amountPaise": 14800, "chargedPaise": 14800 },
+  "refundRule": { "minDays": 3, "maxDays": 5 },
+  "share": { "kinds": ["diagnostic_report"], "until": "2026-06-19T07:35:00Z" }
+}

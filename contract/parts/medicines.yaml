@@ -1,0 +1,409 @@
+# What a person takes and how, now and in the past. Doses taken, how many are left, the refill alert and the reminders
+# stay on the phone. The words for a form, a route, a device, a unit or a schedule belong to the app.
+paths:
+  /medicines:
+    get:
+      operationId: listMedicines
+      tags: [medicines]
+      summary: Every medicine of the person, now and in the past
+      description: Full objects in one piece, those taken now first.
+      responses:
+        "200":
+          description: The medicines, empty before the first one is added
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Medicine" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: addMedicine
+      tags: [medicines]
+      summary: Add a medicine the person takes
+      description: |
+        Takes a key, because the same medicine twice in the list means twice the doses.
+        The app compares name and ingredient with the person's allergies before this and warns. The server does not refuse for it.
+        Codes: `invalid_fields`, with `fields` holding `required` (name, form, strength, schedule), `number_and_unit_needed` (strength),
+        `pick_one` (schedule.times) or `out_of_range` (amountPerDose, schedule.intervalMinutes, courseDays).
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/MedicineInput" } } }
+      responses:
+        "201":
+          description: The new medicine, with the status `active`
+          content: { application/json: { schema: { $ref: "#/components/schemas/Medicine" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /medicines/{medicineId}:
+    get:
+      operationId: getMedicine
+      tags: [medicines]
+      summary: One medicine, as its page and the check before a dose show it
+      description: "Codes: `medicine_not_found`."
+      parameters:
+        - { name: medicineId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The medicine
+          content: { application/json: { schema: { $ref: "#/components/schemas/Medicine" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    put:
+      operationId: changeMedicine
+      tags: [medicines]
+      summary: Correct or complete a medicine
+      description: |
+        Replaces everything in `MedicineInput`, so send the whole of it: a field that is left out is emptied. Status, refills and pack stay.
+        Codes: `medicine_not_found`, `invalid_fields` (as in `addMedicine`).
+      parameters:
+        - { name: medicineId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/MedicineInput" } } }
+      responses:
+        "200":
+          description: The medicine as it is now
+          content: { application/json: { schema: { $ref: "#/components/schemas/Medicine" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: deleteMedicine
+      tags: [medicines]
+      summary: Delete a medicine, also from the past ones
+      description: |
+        For one that was added by mistake. To stop taking it, `setMedicineStatus` keeps it among the past ones. The app deletes its count,
+        its doses and its reminders on the phone.
+        Codes: `medicine_not_found`.
+      parameters:
+        - { name: medicineId, in: path, required: true, schema: { type: string } }
+      responses:
+        "204": { description: It is gone }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /medicines/{medicineId}/status:
+    put:
+      operationId: setMedicineStatus
+      tags: [medicines]
+      summary: Mark a medicine as finished, or take it again
+      description: "Setting the status it already has changes nothing and works. Codes: `medicine_not_found`."
+      parameters:
+        - { name: medicineId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SetMedicineStatusRequest" } } }
+      responses:
+        "200":
+          description: The medicine as it is now
+          content: { application/json: { schema: { $ref: "#/components/schemas/Medicine" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /generic-offers:
+    get:
+      operationId: listGenericOffers
+      tags: [medicines]
+      summary: The cheaper products for the medicines taken now
+      description: At most one for a medicine. One list serves the page of a medicine and the refill list. Medicines without an offer are not in it.
+      responses:
+        "200":
+          description: The offers
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/GenericOffer" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /generic-offers/{offerId}/choice:
+    put:
+      operationId: chooseGeneric
+      tags: [medicines]
+      summary: Switch to the offered product, or go back to the prescribed one
+      description: |
+        A switch works only with an approval record and with all five details of the comparison `same`. An unknown detail stops it, and
+        nothing is taken as approved because the ingredient, the maker or the price fits. A clinician has to check this rule.
+        Going back always works.
+        Codes, in this order: `offer_not_found`, `product_differs` (a detail differs, so the prescriber has to approve),
+        `no_approval_record` (no record that the two are equivalent, or a detail is unknown).
+        No sample has an approval record, so the mock refuses every switch.
+      parameters:
+        - { name: offerId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ChooseGenericRequest" } } }
+      responses:
+        "200":
+          description: The offer, with what the person takes now
+          content: { application/json: { schema: { $ref: "#/components/schemas/GenericOffer" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /prescription-papers:
+    get:
+      operationId: listPrescriptionPapers
+      tags: [medicines]
+      summary: Prescriptions on paper that the person saved, newest first
+      description: A paper is added, opened, shared and deleted as a record. It does not change the list of medicines.
+      responses:
+        "200":
+          description: The papers, empty before the first one is saved
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/PrescriptionPaper" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /diet-shares/preview:
+    get:
+      operationId: previewDietShare
+      tags: [medicines]
+      summary: What MyFoodCraving would receive for a meal plan
+      description: Shares nothing. The app shows all of it before it asks for consent, every time.
+      responses:
+        "200":
+          description: The recipient and every detail
+          content: { application/json: { schema: { $ref: "#/components/schemas/DietSharePreview" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /diet-shares:
+    post:
+      operationId: shareForDiet
+      tags: [medicines]
+      summary: Hand the shown details to MyFoodCraving, with consent
+      description: |
+        One consent for one handover: the next one asks again. Only the details that were on the screen are shared.
+        Codes: `consent_missing` (`agreed` is not true), `details_changed` (the conditions, the medicines or the recipient are no longer
+        what was shown, so load the preview again and ask again), `partner_unavailable`. After each of them nothing was shared.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ShareForDietRequest" } } }
+      responses:
+        "201":
+          description: What was shared, with whom and until when
+          content: { application/json: { schema: { $ref: "#/components/schemas/DietShare" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+components:
+  schemas:
+    Medicine:
+      type: object
+      description: |
+        One medicine of the person. A fact that nobody recorded is left out, never guessed. Without `amountPerDose` or `route` the app
+        lets nobody log a dose. The medicines in the samples are made up: a clinician has to check amounts, routes and times.
+      required: [id, status, name, form]
+      properties:
+        id: { type: string }
+        status: { $ref: "#/components/schemas/MedicineStatus" }
+        name: { type: string }
+        form: { $ref: "#/components/schemas/MedicineForm" }
+        strength: { type: string, description: "As printed on the pack, number and unit, for example 5 mg/5 mL. Only shown, never calculated with" }
+        ingredient: { type: string, description: The active ingredient }
+        amountPerDose: { $ref: "#/components/schemas/MedicineQuantity" }
+        route: { $ref: "#/components/schemas/MedicineRoute" }
+        side: { $ref: "#/components/schemas/MedicineSide" }
+        device: { $ref: "#/components/schemas/MedicineDevice" }
+        schedule: { $ref: "#/components/schemas/MedicineSchedule" }
+        food: { $ref: "#/components/schemas/FoodTiming" }
+        startsOn: { type: string, format: date, description: First day of the course }
+        courseDays: { type: integer, description: "How many days the course lasts. Left out: ongoing, or not recorded" }
+        prescriber: { $ref: "#/components/schemas/MedicinePrescriber" }
+        notes: { type: string, description: "The person's own words" }
+        addedAt: { type: string, format: date-time, description: "When it came into this list. A dose that was due before is not asked for and not missed" }
+        refillsLeft: { type: integer, description: "Of the prescription. 0: ask the prescriber. Left out: no prescription is known" }
+        pack: { $ref: "#/components/schemas/MedicineQuantity" }
+    MedicineInput:
+      type: object
+      description: What the person enters or corrects. The fields mean the same as in `Medicine`. Amount and route only as the prescriber or the pack says
+      required: [name, form, strength, schedule]
+      properties:
+        name: { type: string }
+        form: { $ref: "#/components/schemas/MedicineForm" }
+        strength: { type: string, description: A number and a unit }
+        ingredient: { type: string }
+        amountPerDose: { $ref: "#/components/schemas/MedicineQuantity" }
+        route: { $ref: "#/components/schemas/MedicineRoute" }
+        side: { $ref: "#/components/schemas/MedicineSide" }
+        device: { $ref: "#/components/schemas/MedicineDevice" }
+        schedule: { $ref: "#/components/schemas/MedicineSchedule" }
+        food: { $ref: "#/components/schemas/FoodTiming" }
+        startsOn: { type: string, format: date }
+        courseDays: { type: integer, description: "1 or more. Left out: ongoing" }
+        prescriber: { $ref: "#/components/schemas/MedicinePrescriber" }
+        notes: { type: string }
+    SetMedicineStatusRequest:
+      type: object
+      required: [status]
+      properties:
+        status: { $ref: "#/components/schemas/MedicineStatus" }
+    MedicineStatus:
+      type: string
+      description: Taken now, or a past one. Only the person changes it. The end of a course does not
+      enum: [active, finished]
+    MedicineForm:
+      type: string
+      enum:
+        - tablet
+        - capsule
+        - syrup
+        - suspension
+        - lozenge
+        - sublingual
+        - nasal_spray
+        - eye_drops
+        - ear_drops
+        - suppository
+        - cream
+        - ointment
+        - gel
+        - patch
+        - inhaler
+        - nebulizer
+        - injection
+        - iv_drip
+    MedicineQuantity:
+      type: object
+      description: An amount with its unit. Used for one dose and for a full pack
+      required: [amount, unit]
+      properties:
+        amount: { type: number }
+        unit: { $ref: "#/components/schemas/MedicineUnit" }
+    MedicineUnit:
+      type: string
+      description: "`unit` is the international unit, as for insulin. `dose` is for a pack that counts doses, such as an inhaler or pens"
+      enum: [tablet, capsule, lozenge, suppository, patch, drop, puff, spray, ml, g, unit, dose]
+    MedicineRoute:
+      type: string
+      description: How it gets into the body
+      enum: [oral, sublingual, nasal, ophthalmic, otic, rectal, vaginal, topical, transdermal, inhaled, subcutaneous, intramuscular, intravenous]
+    MedicineSide:
+      type: string
+      description: Which eye or ear, where it matters. With `both`, `amountPerDose` is for each of the two
+      enum: [left, right, both]
+    MedicineDevice:
+      type: string
+      description: "What it is taken with. Left out: none is needed or none is recorded"
+      enum: [dropper_bottle, metered_dose_inhaler, metered_dose_inhaler_with_spacer, dry_powder_inhaler, prefilled_pen, vial_and_syringe]
+    MedicineSchedule:
+      type: object
+      description: When it is taken. `kind` says which of the other fields is there
+      required: [kind]
+      properties:
+        kind: { $ref: "#/components/schemas/MedicineScheduleKind" }
+        times: { type: array, items: { $ref: "#/components/schemas/MedicineTime" }, description: "With `times_of_day`, at least one, in the order of the day" }
+        intervalMinutes: { type: integer, description: "With `interval`, day and night: 1 to 1440. Every 6 hours is 360" }
+        keepOnMinutes: { type: integer, description: "Of a patch: it comes off after this long, before the next one goes on" }
+    MedicineScheduleKind:
+      type: string
+      enum: [times_of_day, interval, as_needed]
+    MedicineTime:
+      type: object
+      required: [partOfDay, at]
+      properties:
+        partOfDay: { $ref: "#/components/schemas/MedicinePartOfDay" }
+        at:
+          type: string
+          description: When the dose is due, HH:mm on the person's clock, for example 08:00. The reminder on the phone can ring at another time
+    MedicinePartOfDay:
+      type: string
+      enum: [morning, midday, evening, night]
+    FoodTiming:
+      type: string
+      enum: [any_time, before_food, with_food, after_food]
+    MedicinePrescriber:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, description: "With the title. A name that the person typed is not checked" }
+        doctorId: { type: string, description: "Left out: the doctor is not in the app" }
+    GenericOffer:
+      type: object
+      description: |
+        A cheaper product that could replace what is prescribed, and what is known about it. A fact that is left out is not known, except
+        `device`: there the comparison says whether none is needed. The offers in the samples are made up: a clinician or a pharmacist has to check them.
+      required: [id, medicineId, kind, name, pricePaise, prescribedPricePaise, comparison, inUse]
+      properties:
+        id: { type: string }
+        medicineId: { type: string }
+        kind: { $ref: "#/components/schemas/GenericKind" }
+        name: { type: string }
+        maker: { type: string }
+        strength: { type: string }
+        form: { $ref: "#/components/schemas/MedicineForm" }
+        route: { $ref: "#/components/schemas/MedicineRoute" }
+        device: { $ref: "#/components/schemas/MedicineDevice" }
+        pricePaise: { type: integer, description: For one full pack }
+        prescribedPricePaise: { type: integer, description: The same pack of what is prescribed }
+        comparison: { $ref: "#/components/schemas/GenericComparison" }
+        approval: { $ref: "#/components/schemas/GenericApproval" }
+        inUse: { type: boolean, description: The person switched to it. The next refill is this product }
+    GenericKind:
+      type: string
+      description: A biosimilar is close to a biological medicine such as insulin, but it is not a generic
+      enum: [generic, biosimilar]
+    GenericComparison:
+      type: object
+      description: The offered product against the prescribed one. Only facts from a source, never worked out from names
+      required: [strength, form, route, device, pack]
+      properties:
+        strength: { $ref: "#/components/schemas/GenericMatch" }
+        form: { $ref: "#/components/schemas/GenericMatch" }
+        route: { $ref: "#/components/schemas/GenericMatch" }
+        device: { $ref: "#/components/schemas/GenericMatch" }
+        pack: { $ref: "#/components/schemas/GenericMatch" }
+    GenericMatch:
+      type: string
+      enum: [same, differs, unknown]
+    GenericApproval:
+      type: object
+      description: "The record that the two products are equivalent. Left out: there is none, and no switch is possible"
+      required: [authority, number, effectiveFrom, source]
+      properties:
+        authority: { type: string, description: Who approved it }
+        number: { type: string }
+        effectiveFrom: { type: string, format: date }
+        source: { type: string, description: Where the record was taken from }
+    ChooseGenericRequest:
+      type: object
+      required: [useGeneric]
+      properties:
+        useGeneric: { type: boolean, description: "True: switch to the offer. False: back to what is prescribed" }
+    PrescriptionPaper:
+      type: object
+      description: The facts a row shows, as the person confirmed them. The record has the rest
+      required: [recordId, title]
+      properties:
+        recordId: { type: string }
+        title: { type: string }
+        issuedBy: { type: string, description: The doctor or the clinic }
+        issuedOn: { type: string, format: date }
+    DietRecipient:
+      type: object
+      required: [id, name, linked]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        linked: { type: boolean, description: The person has connected their account there }
+    DietShareMedicine:
+      type: object
+      description: "All that is shared of a medicine: its name, not how much or when"
+      required: [medicineId, name]
+      properties:
+        medicineId: { type: string }
+        name: { type: string }
+    DietSharePreview:
+      type: object
+      required: [recipient, conditions, medicines, allergiesNotShared, collectMinutes]
+      properties:
+        recipient: { $ref: "#/components/schemas/DietRecipient" }
+        conditions: { type: array, items: { type: string }, description: "As in the person's Medical ID" }
+        medicines: { type: array, items: { $ref: "#/components/schemas/DietShareMedicine" }, description: Those taken now }
+        allergiesNotShared:
+          type: integer
+          description: |
+            How many allergies the person has recorded. They are not handed over, and a meal plan made without them can harm. So above 0 the
+            app asks the person to tell the recipient about them. A clinician has to check this rule.
+        collectMinutes:
+          type: integer
+          description: How long the recipient can collect the details after the person agreed. The app says so before it asks
+    ShareForDietRequest:
+      type: object
+      description: The consent. It names everything the person saw, so nothing else can go along with it
+      required: [recipientId, conditions, medicineIds, agreed]
+      properties:
+        recipientId: { type: string }
+        conditions: { type: array, items: { type: string } }
+        medicineIds: { type: array, items: { type: string } }
+        agreed: { type: boolean, description: "The person ticked the box, now and for exactly this. Never ticked beforehand" }
+    DietShare:
+      type: object
+      description: One handover to the recipient
+      required: [id, recipient, conditions, medicines, sharedAt, endsAt, openUrl]
+      properties:
+        id: { type: string }
+        recipient: { $ref: "#/components/schemas/DietRecipient" }
+        conditions: { type: array, items: { type: string } }
+        medicines: { type: array, items: { $ref: "#/components/schemas/DietShareMedicine" } }
+        sharedAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time, description: The recipient can collect the details until then. What it has collected cannot be called back from here }
+        openUrl: { type: string, description: Opens the recipient with this handover. Works once and until `endsAt` }

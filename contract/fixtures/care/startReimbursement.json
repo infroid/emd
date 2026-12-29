@@ -1,0 +1,34 @@
+{
+  "id": "clm4",
+  "reference": "CLM-4531",
+  "policyId": "pol1",
+  "kind": "reimbursement",
+  "title": "Lipid panel",
+  "provider": "Bluebird Labs",
+  "amountPaise": 90000,
+  "status": "in_review",
+  "startedOn": "2026-06-12",
+  "route": "nhcx",
+  "steps": [
+    {
+      "kind": "submitted",
+      "doneOn": "2026-06-12"
+    },
+    {
+      "kind": "documents_verified"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc4a",
+      "kind": "bill",
+      "file": {
+        "id": "f-9",
+        "name": "Bill.jpg",
+        "mime": "image/jpeg",
+        "bytes": 1884160,
+        "url": "https://files.example.com/f-9"
+      }
+    }
+  ]
+}

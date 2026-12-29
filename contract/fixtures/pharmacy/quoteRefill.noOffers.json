@@ -1,0 +1,21 @@
+{
+  "id": "quote3",
+  "validUntil": "2026-06-12T08:05:00Z",
+  "lines": [
+    {
+      "product": {
+        "id": "amlodipine-5-tablet",
+        "name": "Amlodipine",
+        "strength": "5 mg",
+        "form": "tablet",
+        "packSize": 30,
+        "packUnit": "tablet",
+        "mrpPaise": 5800,
+        "schedule": "h",
+        "generic": false
+      },
+      "prescription": "missing"
+    }
+  ],
+  "offers": []
+}

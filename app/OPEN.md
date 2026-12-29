@@ -1,0 +1,110 @@
+# Still open
+
+What a person has to decide or check before real patients use the apps. Clinical words and limits in the code are drafts, not advice. Take a line out when it is settled.
+
+## Not real yet
+
+- The server is pretend. Readings, doses, reminders, stock and an unsent SOS are kept in memory and are gone after a restart.
+- The copies for when there is no internet are in memory too. The real ones have to be locked with the key of the phone, filled in the
+  background, and wiped when the person signs out.
+- No notification rings: medicine and measurement reminders, the morning brief, red flags for the clinic, and what a carer is told (a dose that
+  is not marked, an SOS).
+- A carer gets the day of a person only while that person has the app open. The real app has to send it in the background too.
+- "Who saw my records" lists openings of records only. A carer's last look is shown on their page. The server has to write down every look.
+- Played by the pretend phone (`emd_core`, `PhoneTools`): sign-in with Google, Apple or a passkey, camera, files, microphone, location, calls, health data, video.
+- Staff sign-in, seats and roles are played on the phone. Which screens an app holds is only what is shown: the server has to refuse the same.
+- Which place a person works at is chosen on the phone and forgotten after a restart. The real app lists the seats a clinic or hospital gave them;
+  only "My own practice" and "On my own" may be chosen freely, after the registration number was checked.
+- A visit at home has no kind in the contract yet (`VisitKind` is in person, voice, video, chat), so the patient app cannot ask for one and does
+  not show who comes. The fee, the message to a contact or team, and the call to the ordering doctor are played.
+- The four staff apps are built for the web and for Android phones, with sample data. The Android files carry a test signature, so they are not for a store. iPhone still needs a scheme for each.
+- Made up without a contract: visits at home, front desk, set-up, owner, ward, theatre, lab, scans, pharmacy, billing, claims, store, hospital manager, head office and EMD's console. Each lives in a `SampleDesk` in its feature.
+- Nothing leaves the app: no claim goes to an insurer or NHCX, no order to a supplier, no payment, no machine or printer is connected, no register is looked up.
+- The clinic's web pages are drawn in the app; the real ones are plain web pages.
+- Faces stand in for photos. The application id `com.easemydisease.*` is a suggestion.
+
+## Clinician
+
+- Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
+- Very high and very low readings. The code only knows the dial of a measure (`isOffDial`, `isFarOff`): a value outside of it is asked for
+  once more, and then the app offers "Measure again", the doctor and 112. It names no illness and no amount. Oxygen has no lower end yet.
+  Published limits to start from, not in the code: blood pressure above 180/120 is an emergency with symptoms and a call to the doctor without
+  ([AHA](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/high-bp-top-10)), sugar below 70 mg/dL
+  is low and below 54 serious ([ADA](https://professional.diabetes.org/sites/dpro/files/2025-05/hypoglycemia-hcp-5-27-25.pdf)).
+- A dose counts as "not marked" an hour after its time (`missedAfter`), and a carer reads "Ask first. It may be taken." Both the hour and the
+  words, and whether some medicines need a shorter time.
+- The scores out of 100 for parts of the body. The server leaves `score` and `state` out until a clinician has approved how they are worked
+  out, so the app shows the values of the lab only (`MockSwitches.scores` shows them in a test).
+- Which lab results count as "needs a look", and which reading belongs to which body part.
+- What counts as better or slipped in a week: three values in each week, a change of 1.5 percent.
+- Medicines: the tables of forms, units and ways to take (`medicine_forms.dart`), the usual times 8 AM, 1 PM, 6 PM, 9 PM, whether the first day starts with the next dose, inhalers and injections counted by one for each dose.
+- Reminders go off when a medicine is marked as finished, and stay on after a course that was not.
+- Allergies are compared by name only, for the patient and for the doctor who signs.
+- Check-in: the symptoms, the words around 112, and what makes and closes a red flag.
+- What it means for care when a person hides allergies, conditions or medicines in an SOS.
+- Which check-up is due when, which speciality does it, and the weekly tasks offered to everyone.
+- Ward: the times of the round, what "late" means, both scans before a dose, when vitals call a doctor, what a handover must hold.
+- Theatre: the three stops and their lines. Who may go on with one of them missing.
+- Visits at home: which work needs a doctor's order (today injection, drip and blood sample), the two checks before "Given", the usual ranges
+  outside a ward, that the nurse stays until a doctor has answered, and what may be left out with a reason.
+- Lab: tube order and handling, usual ranges, which values call a doctor at once, what may be signed in one go, and the read-back.
+- Every text under Research, help and topics is marked "Sample".
+
+## Pharmacist
+
+- The switch rule: same strength, form, way to take, device and pack, plus an approval record. Also the words for biosimilars.
+- At the counter: clashes between medicines (no list yet, the page says so), swaps, part of a strip, batches that end before the course does.
+- That a pharmacist checks each order and switch before it leaves, and that the doctor is told.
+
+## Lawyer
+
+- Consents: sign-up (three ticks), records share, meal plan share (15 minutes), doctor's page share, AI access, clinic check-in, listening in a visit, ABHA.
+- Under 18: today the app stops and points to a parent. The DPDP Act asks for a parent's checked consent.
+- SOS: "no help is confirmed", what contacts receive, sharing the location, 108 and 102, which differ between states. An SOS that did not
+  leave the phone goes out by itself when the internet is back. 112 also takes text messages ([112.gov.in](https://112.gov.in/about)), but
+  how a person sends one is not described there, so the app does not offer it.
+- Family: the sentence of the consent ("Raj will see today's medicines, until 11 Dec 2026"), that it ends after at most a year, and that the
+  carer's own use counts as personal under the DPDP Act, section 3(c)(i).
+- Nobody can act for a person who cannot consent (a child, or an adult with a lawful guardian, DPDP Act sections 2(j) and 9). A carer cannot
+  book, order or pay in the other's name either.
+- A payment the bank took and the shop did not see: the app says what the RBI rule of 2019 promises, five days and then ₹100 a day
+  ([RBI](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693)). Whether it holds for each way to pay here.
+- A record sent in a chat cannot be taken back, and stays open to the doctor.
+- What a signed prescription must hold, and whether signing in the app counts.
+- Proof on the visit link: year of birth, three tries, a day's pause.
+- Pharmacy claims, the MRP line, how long a pharmacy keeps a prescription. How long recordings are kept.
+- Registers that write themselves: Schedule H1, Form F of the scan room, medical waste. Whether an electronic one is enough in each state.
+- EMD's own people see one record for 30 minutes with a reason and the owner's yes. Whether that is enough, and what the patient is told.
+- What the front desk may keep of an ABHA card, what the waiting room screen may show (token numbers only today), and who may see money and records in which role.
+- Visits at home: that a nurse on their own acts only on a doctor's order, which registration has to be checked and shown
+  ([Nursing and Midwifery Commission Act, 2023](https://prsindia.org/billtrack/the-national-nursing-and-midwifery-commission-bill-2023); what of it is in force was not checked), what a request may
+  say before the yes (age, sex, area, reason; no name or address), and who is told where a nurse is when "Not safe" is pressed.
+- Records of two workplaces of one doctor stay apart. Head office sees numbers of a branch, never a patient.
+- Grievance Officer: 15 days, the bodies to complain to, the ABDM helpline 14477.
+- Alerts about a trend (`EMD_ALERTS`), as they may count as medical software.
+
+## Hindi reader
+
+- Nobody has checked the Hindi yet. `HINDI.md` holds the word chosen for each thing and says how to make the sheet for a reader and take the
+  corrections back. First the terms, then SOS, consents, medicines, readings and payments.
+- Words where people may say something else than the draft: बीपी for रक्तचाप, इमरजेंसी for आपातकालीन, अपॉइंटमेंट for मुलाकात.
+- The doctor search finds English words only.
+
+## Owner
+
+- The roles and what each may open: `docs/personas.md`, `apps/provider/lib/app/roles.dart`. Prices of the plans in the owner's app are samples.
+- The names of the four staff apps, and that lab work is in the nurse's app and pharmacy in the reception's. Moving a job is one line in
+  `staff_app.dart`.
+- The limit of 25,000 rupees for an order without the manager, and discounts at the bill, are samples: each hospital sets its own.
+- Name and contact of the Grievance Officer. Name of the support chat.
+- Sign-in without SMS (Google, Apple, passkey, code by email) is only proposed. A changed phone number or email is saved without a check.
+- May a person write to any verified doctor without a paid visit?
+- Refund when a visit is cancelled less than two hours before.
+- Orders cannot be cancelled or returned: the contract has no call for it.
+- A share covers a kind of record between two dates. Should single records be possible?
+- While its page is open, an SOS goes out by itself when the connection returns. Is that right after an hour too? Should an SOS work after the
+  session ended?
+- Whoever looks after somebody needs the app. Should a relative without the app get a page in the browser?
+- May a person edit a medicine that no doctor of the app prescribed?
+- The amount and way to take must be filled in for a new medicine. Without them no dose can be ticked.
+- A guest cannot make an ABHA. Medicine times do not go to the phone's calendar.

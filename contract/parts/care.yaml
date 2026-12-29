@@ -1,0 +1,876 @@
+# Insurance and claims, help and support, the privacy notice, data rights, complaints, new research, AI assistants that may
+# read the record, and the one page for a doctor. The words for kinds, steps and states belong to the app. So do the numbers
+# of other bodies (112, 14477, 1915), the terms in short and the list of rules we design for.
+paths:
+  /insurance-policies:
+    get:
+      operationId: listInsurancePolicies
+      tags: [care]
+      summary: The health insurance of the person, with the card
+      description: Most people have none or one. The one in force first.
+      responses:
+        "200":
+          description: The policies, empty when none is known
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/InsurancePolicy" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /claims:
+    get:
+      operationId: listClaims
+      tags: [care]
+      summary: Every claim with its steps and documents, newest first
+      description: Full objects, so there is no call for one claim. The app adds up the amounts and puts `documents_needed` on top.
+      responses:
+        "200":
+          description: The claims
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Claim" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: startReimbursement
+      tags: [care]
+      summary: Ask the insurer to pay back a bill the person has paid
+      description: |
+        The insurer gets the bills and what is in the request, nothing else from the record. The server decides between
+        `reimbursement` and `outpatient`.
+        Codes: `policy_not_active`, `file_not_found`, `bill_already_claimed`, `invalid_fields` with `fields` holding `required`.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/StartReimbursementRequest" } } }
+      responses:
+        "201":
+          description: The new claim
+          content: { application/json: { schema: { $ref: "#/components/schemas/Claim" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /pre-approvals:
+    post:
+      operationId: requestPreApproval
+      tags: [care]
+      summary: Ask for cashless approval before a planned stay
+      description: |
+        Goes to the insurer and the hospital, and becomes a claim of the kind `cashless`. They get only what is in the request.
+        For more, the insurer asks for a document (`documents_needed`) or sends a consent request through ABHA.
+        Codes: `policy_not_active`, `hospital_not_cashless`, `already_requested`, `day_passed`, `invalid_fields` with `fields` holding `required`.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/RequestPreApprovalRequest" } } }
+      responses:
+        "201":
+          description: The new claim, waiting for the insurer
+          content: { application/json: { schema: { $ref: "#/components/schemas/Claim" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /claims/{claimId}/documents:
+    post:
+      operationId: sendClaimDocument
+      tags: [care]
+      summary: Send a document the insurer asked for
+      description: |
+        The insurer gets this one file, for this claim only. Sending the same document again replaces the file while the claim still waits for it.
+        Codes: `claim_not_found`, `document_not_asked`, `file_not_found`, `claim_closed`.
+      parameters:
+        - { name: claimId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SendClaimDocumentRequest" } } }
+      responses:
+        "200":
+          description: The claim as it is now. `in_review` when nothing else is missing
+          content: { application/json: { schema: { $ref: "#/components/schemas/Claim" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /care-files:
+    post:
+      operationId: uploadCareFile
+      tags: [care]
+      summary: Upload a file for a claim, a support message or a complaint
+      description: |
+        The first of two steps: the `id` of the answer then goes into the claim, the message or the complaint. Nobody else can open the
+        file before that, and it does not become a health record. JPG, PNG, HEIC or PDF, up to 25 MB.
+        Codes: `file_too_large`, `file_type_not_allowed`, `file_unreadable`.
+      requestBody:
+        required: true
+        content: { multipart/form-data: { schema: { $ref: "#/components/schemas/UploadCareFileRequest" } } }
+      responses:
+        "201":
+          description: The file
+          content: { application/json: { schema: { $ref: "common.yaml#/components/schemas/FileRef" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /help-topics:
+    get:
+      operationId: listHelpTopics
+      tags: [care]
+      summary: Help topics with their questions and answers
+      description: All of it in one piece, so the app can search it without a connection.
+      parameters:
+        - { name: language, in: query, description: "`en` or `hi`. English when it is missing or not written yet", schema: { type: string } }
+      responses:
+        "200":
+          description: The topics, in the order to show them
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/HelpTopic" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /support-messages:
+    get:
+      operationId: listSupportMessages
+      tags: [care]
+      summary: The chat with the support team, newest first
+      description: The app asks again while the chat is open. `next` goes back in time.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: The messages, empty before the first one
+          content: { application/json: { schema: { $ref: "#/components/schemas/SupportMessagePage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: sendSupportMessage
+      tags: [care]
+      summary: Write to the support team, pick a topic or send a file
+      description: |
+        The answer is only the message that was sent. A reply comes later, in `listSupportMessages`. Not for emergencies: the app names 112.
+        Codes: `message_empty` (no text, no topic and no file), `message_too_long`, `file_not_found`.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SendSupportMessageRequest" } } }
+      responses:
+        "201":
+          description: The message as it was sent
+          content: { application/json: { schema: { $ref: "#/components/schemas/SupportMessage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /support-calls:
+    post:
+      operationId: askForSupportCall
+      tags: [care]
+      summary: Ask the support team to call the number of the account
+      description: "Codes: `phone_missing`, `call_already_asked` (one at a time)."
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      responses:
+        "201":
+          description: The call that was asked for. It does not promise a time
+          content: { application/json: { schema: { $ref: "#/components/schemas/SupportCall" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /notice-versions:
+    get:
+      operationId: listNoticeVersions
+      tags: [care]
+      summary: The versions of the privacy notice and the terms, newest first
+      description: |
+        Works before sign-in. The app holds the notice in short, in its own words, for one version. When the version in force is another one,
+        it opens the file instead. Old versions stay, because a consent names the version it was given for.
+      security: []
+      responses:
+        "200":
+          description: The versions
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/NoticeVersion" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /data-rights:
+    get:
+      operationId: getDataRights
+      tags: [care]
+      summary: The nominee, and the requests the person has made about their data
+      description: |
+        The other rights work at once and have their own operations in the area `me`: change the account details, switch research off, stop all
+        sharing, delete the account. Stopping all sharing also ends every page for a doctor and every AI assistant of this area.
+      responses:
+        "200":
+          description: Both, as the page shows them
+          content: { application/json: { schema: { $ref: "#/components/schemas/DataRights" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /data-rights/held-data:
+    get:
+      operationId: getHeldData
+      tags: [care]
+      summary: What we hold about the person in short, and who received it
+      description: Counts and names only. The content comes with `askForDataCopy`. What stays on the phone is not in here.
+      responses:
+        "200":
+          description: What is held now
+          content: { application/json: { schema: { $ref: "#/components/schemas/HeldData" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /data-rights/copies:
+    post:
+      operationId: askForDataCopy
+      tags: [care]
+      summary: Ask for the full summary, or for a download of all data
+      description: "The files come later, in `getDataRights`. Codes: `already_in_progress` (one of each kind at a time)."
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AskForDataCopyRequest" } } }
+      responses:
+        "201":
+          description: The request, with its reference and due date
+          content: { application/json: { schema: { $ref: "#/components/schemas/DataRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /data-rights/corrections:
+    post:
+      operationId: askForCorrection
+      tags: [care]
+      summary: Ask to correct something the person cannot change in the app
+      description: |
+        For a wrong record or a wrong entry. Name, phone and address are changed directly in the account, without a request.
+        Codes: `invalid_fields` with `fields` holding `required` or `too_long`.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AskForCorrectionRequest" } } }
+      responses:
+        "201":
+          description: The request, with its reference and due date
+          content: { application/json: { schema: { $ref: "#/components/schemas/DataRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /data-rights/nominee:
+    put:
+      operationId: setDataNominee
+      tags: [care]
+      summary: Choose or change who may use the data rights if the person dies or cannot act
+      description: |
+        A nominee under the data protection law. It gives no access to the records now, and it is not the nominee of an emergency.
+        Codes: `contact_not_found`.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/SetDataNomineeRequest" } } }
+      responses:
+        "200":
+          description: The data rights with the new nominee
+          content: { application/json: { schema: { $ref: "#/components/schemas/DataRights" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: removeDataNominee
+      tags: [care]
+      summary: Remove the nominee
+      description: Without a nominee it changes nothing.
+      responses:
+        "200":
+          description: The data rights, now without a nominee
+          content: { application/json: { schema: { $ref: "#/components/schemas/DataRights" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /grievance-officer:
+    get:
+      operationId: getGrievanceOfficer
+      tags: [care]
+      summary: Who answers complaints, and the longest it may take
+      description: Works before sign-in.
+      security: []
+      responses:
+        "200":
+          description: The officer. Without a name until the company has chosen somebody
+          content: { application/json: { schema: { $ref: "#/components/schemas/GrievanceOfficer" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /complaints:
+    get:
+      operationId: listComplaints
+      tags: [care]
+      summary: The complaints of the person with their due dates, newest first
+      responses:
+        "200":
+          description: The complaints
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Complaint" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: makeComplaint
+      tags: [care]
+      summary: Complain to the Grievance Officer
+      description: "Codes: `invalid_fields` with `fields` holding `required` or `too_long`, `file_not_found`."
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/MakeComplaintRequest" } } }
+      responses:
+        "201":
+          description: The complaint, with its reference and due dates
+          content: { application/json: { schema: { $ref: "#/components/schemas/Complaint" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /research-items:
+    get:
+      operationId: listResearch
+      tags: [care]
+      summary: New research on all conditions in plain words, newest first
+      description: |
+        The same list for everybody. The phone picks what fits the person's conditions, so the server learns neither the conditions nor what
+        is read. An item is in the list only after a clinician has checked it. Research never tells anybody to change a medicine.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+        - { name: language, in: query, description: "`en` or `hi`. English when it is missing or not written yet", schema: { type: string } }
+      responses:
+        "200":
+          description: One page of full items
+          content: { application/json: { schema: { $ref: "#/components/schemas/ResearchPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /safety-notices:
+    get:
+      operationId: listSafetyNotices
+      tags: [care]
+      summary: Safety notices about medicines that are open now, newest first
+      description: The same list for everybody. The phone picks the ones for the person's medicines, by active ingredient.
+      parameters:
+        - { name: language, in: query, description: "`en` or `hi`. English when it is missing or not written yet", schema: { type: string } }
+      responses:
+        "200":
+          description: The notices
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/SafetyNotice" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /ai-assistants:
+    get:
+      operationId: listAiAssistants
+      tags: [care]
+      summary: The AI assistants that can read part of the record now
+      description: One that was stopped or has ended is not in the list. Every reading is in the log of who saw the records.
+      responses:
+        "200":
+          description: The assistants
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AiAssistant" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: connectAiAssistant
+      tags: [care]
+      summary: Start to connect an assistant that may read the chosen kinds of record
+      description: |
+        Nothing can be read yet. The person signs in to the assistant on the page of the answer, and it is in `listAiAssistants` after that.
+        An assistant can only read. It cannot sign, pay, share or delete, and it ends by itself 7 days after it was connected.
+        Codes: `no_kinds`.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ConnectAiAssistantRequest" } } }
+      responses:
+        "201":
+          description: Where to sign in
+          content: { application/json: { schema: { $ref: "#/components/schemas/AiAssistantSignIn" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /ai-assistants/{assistantId}:
+    delete:
+      operationId: stopAiAssistant
+      tags: [care]
+      summary: Stop an assistant now
+      description: |
+        It can read nothing from now on. What it has already read cannot be taken back.
+        Codes: `assistant_not_found`.
+      parameters:
+        - { name: assistantId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The assistant, with `stoppedAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/AiAssistant" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  /doctor-views:
+    get:
+      operationId: listDoctorViews
+      tags: [care]
+      summary: The one-page views the person shares now
+      description: One that was stopped or has ended is not in the list.
+      responses:
+        "200":
+          description: The views, newest first
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/DoctorView" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: shareDoctorView
+      tags: [care]
+      summary: Share one page with one doctor, for a set time, as a link or a PDF
+      description: |
+        The readings live on the phone, so the phone sends the page. The person has seen it and has chosen the measures. The doctor gets this page
+        only, plus name, age, sex and allergies. The server deletes the page when it ends. A PDF that was saved cannot be taken back.
+        Codes: `doctor_not_found`, `doctor_not_verified`, `page_empty`, `invalid_fields` with `fields` holding `out_of_range` (hours).
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ShareDoctorViewRequest" } } }
+      responses:
+        "201":
+          description: The view, with its link or its PDF
+          content: { application/json: { schema: { $ref: "#/components/schemas/DoctorView" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /doctor-views/{viewId}:
+    get:
+      operationId: getDoctorView
+      tags: [care]
+      summary: One page, as the doctor sees it
+      description: |
+        For the person who shared it and the doctor it was shared with. When the doctor opens it, the log of who saw the records gets a line.
+        Codes: `view_not_found` (also for anybody else), `view_ended`.
+      parameters:
+        - { name: viewId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The view with its page
+          content: { application/json: { schema: { $ref: "#/components/schemas/DoctorView" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: stopDoctorView
+      tags: [care]
+      summary: Stop sharing a page now
+      description: |
+        The link stops and the page is deleted. What the doctor has seen or saved cannot be taken back.
+        Codes: `view_not_found`.
+      parameters:
+        - { name: viewId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The view, with `stoppedAt`
+          content: { application/json: { schema: { $ref: "#/components/schemas/DoctorView" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+components:
+  schemas:
+    InsurancePolicy:
+      type: object
+      required: [id, insurer, plan, memberName, memberNumber, coverPaise, usedPaise, renewsOn, cashlessHospitals, medicineTiers]
+      properties:
+        id: { type: string }
+        insurer: { type: string }
+        plan: { type: string }
+        memberName: { type: string, description: As printed on the card }
+        memberNumber: { type: string }
+        groupNumber: { type: string }
+        coverPaise: { type: integer, description: The sum insured for this policy year }
+        usedPaise: { type: integer, description: How much of it is used. The rest is the cover left }
+        renewsOn: { type: string, format: date }
+        cashlessHospitals: { type: array, items: { $ref: "#/components/schemas/CashlessHospital" } }
+        medicineTiers: { type: array, description: "The price groups of medicines the policy pays for, 1 is the cheapest", items: { type: integer } }
+        card: { $ref: "common.yaml#/components/schemas/FileRef" }
+    CashlessHospital:
+      type: object
+      description: The insurer pays this hospital directly
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+
+    ClaimKind:
+      type: string
+      description: "`cashless`: the insurer pays the hospital. `reimbursement`: it pays the person back. `outpatient`: the same for a visit without a stay"
+      enum: [cashless, reimbursement, outpatient]
+    ClaimStatus:
+      type: string
+      description: "`documents_needed` waits for the person. `approved` is not paid yet, `settled` is"
+      enum: [in_review, documents_needed, approved, settled, rejected]
+    ClaimRoute:
+      type: string
+      description: "`nhcx` is the National Health Claims Exchange"
+      enum: [nhcx, insurer]
+    ClaimStepKind:
+      type: string
+      enum: [pre_approval_requested, submitted, documents_asked, documents_sent, documents_verified, payout_reviewed, approved, rejected, settled]
+    ClaimStep:
+      type: object
+      required: [kind]
+      properties:
+        kind: { $ref: "#/components/schemas/ClaimStepKind" }
+        doneOn: { type: string, format: date, description: Missing on the step the claim waits for now }
+    ClaimDocumentKind:
+      type: string
+      enum: [prescription, bill, discharge_summary, test_report, other]
+    ClaimDocument:
+      type: object
+      description: Something the insurer asked for or already has. Without `file` it is still missing
+      required: [id, kind]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/ClaimDocumentKind" }
+        note: { type: string, description: What exactly is asked for in the words of the insurer. Always there for `other` }
+        file: { $ref: "common.yaml#/components/schemas/FileRef" }
+    Claim:
+      type: object
+      required: [id, reference, policyId, kind, title, provider, status, startedOn, route, steps, documents]
+      properties:
+        id: { type: string }
+        reference: { type: string, description: The number to name on the phone }
+        policyId: { type: string }
+        kind: { $ref: "#/components/schemas/ClaimKind" }
+        title: { type: string, description: "What it is for, for example knee arthroscopy" }
+        provider: { type: string, description: "The hospital, clinic or lab" }
+        amountPaise: { type: integer, description: Missing until the hospital has sent its estimate }
+        status: { $ref: "#/components/schemas/ClaimStatus" }
+        startedOn: { type: string, format: date }
+        route: { $ref: "#/components/schemas/ClaimRoute" }
+        steps: { type: array, description: Oldest first, items: { $ref: "#/components/schemas/ClaimStep" } }
+        documents: { type: array, items: { $ref: "#/components/schemas/ClaimDocument" } }
+    StartReimbursementRequest:
+      type: object
+      required: [policyId, title, provider, amountPaise, billFileIds]
+      properties:
+        policyId: { type: string }
+        title: { type: string, description: What the bill is for }
+        provider: { type: string, description: Who was paid }
+        amountPaise: { type: integer, description: "The total of the bills, checked by the person" }
+        billFileIds: { type: array, description: "From `uploadCareFile`, at least one", items: { type: string } }
+    RequestPreApprovalRequest:
+      type: object
+      required: [policyId, hospitalId, treatment, plannedOn]
+      properties:
+        policyId: { type: string }
+        hospitalId: { type: string, description: One of `cashlessHospitals` }
+        treatment: { type: string, description: In the words of the person or of the doctor }
+        plannedOn: { type: string, format: date, description: First day of the stay }
+    SendClaimDocumentRequest:
+      type: object
+      required: [documentId, fileId]
+      properties:
+        documentId: { type: string, description: The document of the claim that is missing }
+        fileId: { type: string, description: From `uploadCareFile` }
+    UploadCareFileRequest:
+      type: object
+      required: [file]
+      properties:
+        file: { type: string, format: binary }
+
+    HelpTopic:
+      type: object
+      required: [id, title, emergency, questions]
+      properties:
+        id: { type: string, description: "For example `sos`. The app has a picture for the ones it knows" }
+        title: { type: string }
+        emergency: { type: boolean, description: "Can be read by somebody in danger, so the app puts its line about 112 on top" }
+        questions: { type: array, items: { $ref: "#/components/schemas/HelpQuestion" } }
+    HelpQuestion:
+      type: object
+      required: [question, answer]
+      properties:
+        question: { type: string }
+        answer: { type: string }
+    SupportTopic:
+      type: string
+      description: "What a message is about. `record_access` and `consent_request` report something the person does not recognise"
+      enum: [sos, records, visit, payment, order, record_access, consent_request, other]
+    SupportSender:
+      type: string
+      description: "`team` is a person. `automatic` is a prepared answer, and the app says so"
+      enum: [me, team, automatic]
+    SupportMessage:
+      type: object
+      required: [id, sender, sentAt]
+      properties:
+        id: { type: string }
+        sender: { $ref: "#/components/schemas/SupportSender" }
+        sentAt: { type: string, format: date-time }
+        text: { type: string }
+        topic: { $ref: "#/components/schemas/SupportTopic" }
+        aboutId: { type: string, description: "Id of the visit, payment, order, SOS, log line or consent request in `topic`" }
+        file: { $ref: "common.yaml#/components/schemas/FileRef" }
+    SupportMessagePage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/SupportMessage" } }
+        next: { type: string, description: Missing on the last page }
+    SendSupportMessageRequest:
+      type: object
+      description: At least one of text, topic and file
+      properties:
+        text: { type: string, description: Up to 2000 characters }
+        topic: { $ref: "#/components/schemas/SupportTopic" }
+        aboutId: { type: string, description: "Id of the visit, payment, order, SOS, log line or consent request in `topic`" }
+        fileId: { type: string, description: From `uploadCareFile` }
+    SupportCall:
+      type: object
+      required: [id, askedAt, phoneEnding]
+      properties:
+        id: { type: string }
+        askedAt: { type: string, format: date-time }
+        phoneEnding: { type: string, description: Last four digits of the number we call }
+
+    NoticeKind:
+      type: string
+      enum: [privacy_notice, terms_of_use]
+    NoticeVersion:
+      type: object
+      required: [kind, version, validFrom, texts]
+      properties:
+        kind: { $ref: "#/components/schemas/NoticeKind" }
+        version: { type: string, description: "For example `3.0`. Unique for its kind" }
+        validFrom: { type: string, format: date }
+        validUntil: { type: string, format: date, description: Last day it was in force. Missing on the one in force }
+        texts: { type: array, description: The same text in each language, items: { $ref: "#/components/schemas/NoticeText" } }
+    NoticeText:
+      type: object
+      required: [language, file]
+      properties:
+        language: { type: string, description: "`en` or `hi`" }
+        file: { $ref: "common.yaml#/components/schemas/FileRef" }
+
+    DataRights:
+      type: object
+      required: [requests]
+      properties:
+        nominee: { $ref: "#/components/schemas/DataNominee" }
+        requests: { type: array, description: Newest first, items: { $ref: "#/components/schemas/DataRequest" } }
+    DataNominee:
+      type: object
+      description: "May use the data rights if the person dies or cannot act, and nothing before that"
+      required: [contactId, name, chosenAt]
+      properties:
+        contactId: { type: string, description: One of the emergency contacts }
+        name: { type: string }
+        chosenAt: { type: string, format: date-time }
+    SetDataNomineeRequest:
+      type: object
+      required: [contactId]
+      properties:
+        contactId: { type: string }
+    DataRequestKind:
+      type: string
+      enum: [summary, download, correction]
+    DataRequestState:
+      type: string
+      enum: [in_progress, done]
+    DataRequest:
+      type: object
+      required: [reference, kind, state, askedAt, dueOn]
+      properties:
+        reference: { type: string, description: "The number to name on the phone, for example DR-4121. Also its id" }
+        kind: { $ref: "#/components/schemas/DataRequestKind" }
+        state: { $ref: "#/components/schemas/DataRequestState" }
+        askedAt: { type: string, format: date-time }
+        dueOn: { type: string, format: date, description: The last day for an answer }
+        files: { type: array, description: "With a `summary` or a `download` that is done. A download has a PDF and a FHIR R4 file", items: { $ref: "common.yaml#/components/schemas/FileRef" } }
+    DataCopyKind:
+      type: string
+      description: "`summary`: what is held and who received it, to read. `download`: all of it, to take elsewhere"
+      enum: [summary, download]
+    AskForDataCopyRequest:
+      type: object
+      required: [kind]
+      properties:
+        kind: { $ref: "#/components/schemas/DataCopyKind" }
+    AskForCorrectionRequest:
+      type: object
+      required: [what]
+      properties:
+        what: { type: string, description: "What is wrong and what is right, in the words of the person. Up to 2000 characters" }
+        recordId: { type: string, description: The record it is about }
+    ProfileFact:
+      type: string
+      enum: [name, birth_date, sex, mobile, email, address]
+    HeldData:
+      type: object
+      required: [profileFacts, recordCount, medicineCount, receivers]
+      properties:
+        profileFacts: { type: array, description: The facts we hold in the account. Not their values, items: { $ref: "#/components/schemas/ProfileFact" } }
+        recordCount: { type: integer }
+        medicineCount: { type: integer }
+        abhaFacilityCount: { type: integer, description: Linked hospitals and labs. Missing when no ABHA is linked }
+        abhaConsentCount: { type: integer, description: Active consents. Missing when no ABHA is linked }
+        receivers: { type: array, description: Everybody who receives data now, items: { $ref: "#/components/schemas/DataReceiver" } }
+    DataReceiverKind:
+      type: string
+      description: "`app`: a health app with a consent through ABHA. `processor`: a company that works for us, for example for cloud, SMS or payments"
+      enum: [doctor, hospital, insurer, pharmacy, app, ai_assistant, processor]
+    DataReceiver:
+      type: object
+      required: [name, kind, recordKinds]
+      properties:
+        name: { type: string }
+        kind: { $ref: "#/components/schemas/DataReceiverKind" }
+        recordKinds: { type: array, description: Empty when no health record goes there, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        endsAt: { type: string, format: date-time, description: "When it ends by itself. Missing for one order, one claim or a processor, which end with the task" }
+
+    GrievanceOfficer:
+      type: object
+      description: >-
+        Also the contact for data protection. Name, email, phone and address are missing until the company has chosen somebody, and the app says
+        so. The three limits are the longest the rules allow, not a promise to be faster. A lawyer has to check them.
+      required: [confirmWithinHours, answerWithinDays, dataRequestWithinDays]
+      properties:
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        address: { type: string }
+        confirmWithinHours: { type: integer, description: To confirm that a complaint has arrived }
+        answerWithinDays: { type: integer, description: To answer a complaint }
+        dataRequestWithinDays: { type: integer, description: To answer a request about data }
+    ComplaintTopic:
+      type: string
+      description: Also decides which outside body the app names if we do not solve it
+      enum: [data_use, abha, doctor, pharmacy, insurance_claim, payment, other]
+    ComplaintState:
+      type: string
+      enum: [sent, confirmed, answered]
+    Complaint:
+      type: object
+      required: [reference, topic, text, state, sentAt, confirmBy, answerBy]
+      properties:
+        reference: { type: string, description: Also its id }
+        topic: { $ref: "#/components/schemas/ComplaintTopic" }
+        text: { type: string }
+        file: { $ref: "common.yaml#/components/schemas/FileRef" }
+        state: { $ref: "#/components/schemas/ComplaintState" }
+        sentAt: { type: string, format: date-time }
+        confirmBy: { type: string, format: date-time }
+        answerBy: { type: string, format: date }
+        answer: { type: string, description: "What the officer wrote. There when the state is `answered`" }
+    MakeComplaintRequest:
+      type: object
+      required: [topic, text]
+      properties:
+        topic: { $ref: "#/components/schemas/ComplaintTopic" }
+        text: { type: string, description: Up to 2000 characters }
+        fileId: { type: string, description: From `uploadCareFile` }
+
+    EvidenceStrength:
+      type: string
+      description: How sure the finding is, from the weakest to the strongest. The app draws it as 1 to 4 of 4. A clinician has to give and check it
+      enum: [early, moderate, strong, very_strong]
+    StudyDesign:
+      type: string
+      description: "`review`: many studies looked at together. `trial`: people were given one thing or another. `observation`: people were only watched"
+      enum: [review, trial, observation]
+    ResearchItem:
+      type: object
+      required: [id, sample, title, summary, conditions, strength, design, studies, studiesFromIndia, people, whoWasStudied, notKnown, publishedOn, addedOn, checkedOn, sourceUrl]
+      properties:
+        id: { type: string }
+        sample: { type: boolean, description: "Made up, to show the page. The app says so next to the title, and nobody may act on it" }
+        title: { type: string }
+        summary: { type: string, description: "What it found, in one or two plain sentences" }
+        conditions: { type: array, description: "Ids of conditions, for example `type_2_diabetes`. Only the phone compares them with the person's own", items: { type: string } }
+        strength: { $ref: "#/components/schemas/EvidenceStrength" }
+        design: { $ref: "#/components/schemas/StudyDesign" }
+        studies: { type: integer, description: "How many studies are in it, 1 for a single one" }
+        studiesFromIndia: { type: integer, description: How many of them had people in India }
+        people: { type: integer, description: How many people took part }
+        whoWasStudied: { type: string }
+        notKnown: { type: string, description: "What the studies can not say yet, in a few words. The app always shows it" }
+        soldInIndia: { type: boolean, description: Only for research on a medicine }
+        publishedOn: { type: string, format: date }
+        addedOn: { type: string, format: date, description: The day it came into this list }
+        checkedOn: { type: string, format: date, description: The day a clinician checked the summary and the strength }
+        checkedBy: { type: string, description: "The name of that clinician, with the title. Left out while nobody has checked it, as on a sample" }
+        sourceUrl: { type: string, description: The study itself. Opens in the browser }
+    ResearchPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/ResearchItem" } }
+        next: { type: string, description: Missing on the last page }
+    SafetyNotice:
+      type: object
+      required: [id, sample, title, summary, ingredients, publishedOn, sourceUrl]
+      properties:
+        id: { type: string }
+        sample: { type: boolean, description: "Made up, to show the page. The app says so next to the title, and nobody may act on it" }
+        title: { type: string }
+        summary: { type: string }
+        ingredients: { type: array, description: "Active ingredients, for example Metformin. Only the phone compares them, without regard to capital letters", items: { type: string } }
+        publishedOn: { type: string, format: date }
+        sourceUrl: { type: string, description: The notice of the authority. Opens in the browser }
+
+    AiAssistant:
+      type: object
+      description: Outside software that may read some kinds of record for a few days
+      required: [id, name, recordKinds, connectedAt, endsAt]
+      properties:
+        id: { type: string }
+        name: { type: string, description: As the assistant calls itself. We do not check it }
+        recordKinds: { type: array, description: All it can read, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        connectedAt: { type: string, format: date-time }
+        lastReadAt: { type: string, format: date-time, description: Missing when it has read nothing yet }
+        endsAt: { type: string, format: date-time, description: Ends by itself then }
+        stoppedAt: { type: string, format: date-time, description: Stopped by the person before the end }
+    ConnectAiAssistantRequest:
+      type: object
+      required: [recordKinds]
+      properties:
+        recordKinds: { type: array, description: "What it may read, chosen by the person. At least one", items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+    AiAssistantSignIn:
+      type: object
+      required: [url, validUntil]
+      properties:
+        url: { type: string, description: The page where the person picks the assistant and signs in to it. Opens in the browser }
+        validUntil: { type: string, format: date-time }
+
+    DoctorViewFormat:
+      type: string
+      enum: [link, pdf]
+    ShareDoctorViewRequest:
+      type: object
+      required: [doctorId, format, hours, page]
+      properties:
+        doctorId: { type: string }
+        format: { $ref: "#/components/schemas/DoctorViewFormat" }
+        hours: { type: integer, description: "How long it lasts, 1 to 720. The app offers 24, 168 and 720" }
+        page: { $ref: "#/components/schemas/DoctorViewPage" }
+    DoctorView:
+      type: object
+      required: [id, doctor, patient, format, page, startedAt, endsAt]
+      properties:
+        id: { type: string }
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        patient: { $ref: "#/components/schemas/DoctorViewPatient" }
+        format: { $ref: "#/components/schemas/DoctorViewFormat" }
+        page: { $ref: "#/components/schemas/DoctorViewPage" }
+        startedAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        stoppedAt: { type: string, format: date-time, description: Stopped by the person before the end }
+        link: { type: string, description: "For `link`, only for the person who shares. Whoever has it can read the page until it ends" }
+        file: { $ref: "common.yaml#/components/schemas/FileRef" }
+    DoctorViewPatient:
+      type: object
+      description: Filled in by the server from the account and the Medical ID. The app tells the person before sharing
+      required: [name, allergies]
+      properties:
+        name: { type: string }
+        age: { type: integer, description: Missing when the person has not entered the birthday }
+        sex: { $ref: "#/components/schemas/DoctorViewSex", description: Missing when the person has not entered it }
+        allergies: { type: array, description: "In the words of the person. Empty means none was entered, not that there is none", items: { type: string } }
+    DoctorViewSex:
+      type: string
+      enum: [female, male, other]
+    DoctorViewPage:
+      type: object
+      description: What a doctor needs in one minute. The phone makes it from its own readings
+      required: [period, measures, notes]
+      properties:
+        period: { $ref: "common.yaml#/components/schemas/DateRange" }
+        measures: { type: array, description: "Only the ones the person chose, in the order to show them", items: { $ref: "#/components/schemas/DoctorViewMeasure" } }
+        notes: { type: array, description: What to tell the doctor, items: { $ref: "#/components/schemas/DoctorViewNote" } }
+    DoctorViewMeasure:
+      type: object
+      description: One measure in the period. Measured at home or by a device, and not checked by anybody
+      required: [measure, value, readings]
+      properties:
+        measure: { type: string, description: "Key in the list of measures of the app, for example `fasting_glucose`, `blood_pressure`, `doses_taken` or `weight`" }
+        unit: { type: string, description: "For example mg/dL. Missing for a share" }
+        value: { type: number, description: "The newest one. For `doses_taken` the share of doses taken, 0 to 1" }
+        secondValue: { type: number, description: The lower number of a blood pressure }
+        valueBefore: { type: number, description: At the start of the period }
+        readings: { type: integer, description: "How many readings, or how many doses were due" }
+        trend: { type: array, description: "Every reading, oldest first, when the page shows a line", items: { $ref: "#/components/schemas/DoctorViewReading" } }
+        target: { $ref: "#/components/schemas/DoctorViewTarget" }
+    DoctorViewReading:
+      type: object
+      required: [at, value]
+      properties:
+        at: { type: string, format: date-time }
+        value: { type: number }
+    DoctorViewTarget:
+      type: object
+      description: >-
+        The target the person's own doctor set. The app draws it as a band and gives no verdict. The numbers in the samples are samples,
+        a clinician has to check them
+      properties:
+        low: { type: number }
+        high: { type: number }
+    DoctorViewNoteKind:
+      type: string
+      enum: [symptom, test_due]
+    DoctorViewNote:
+      type: object
+      description: "Something to talk about. The rules on the phone that pick it are samples, a clinician has to check them"
+      required: [kind, about, days]
+      properties:
+        kind: { $ref: "#/components/schemas/DoctorViewNoteKind" }
+        about: { type: string, description: "Key of the symptom or test, for example `dizziness` or `hba1c`" }
+        days: { type: array, description: "The days of the symptom. For a test, the day of the last one, or empty when there was none", items: { type: string, format: date } }
+        words: { type: string, description: "What the person wrote about it, for example before food" }

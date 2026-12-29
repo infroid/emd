@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "id": "m4",
+      "from": "person",
+      "sentAt": "2026-06-12T04:35:00Z",
+      "readAt": "2026-06-12T04:36:00Z",
+      "text": "Sounds good. Should I book a follow-up?"
+    },
+    {
+      "id": "m3",
+      "from": "doctor",
+      "sentAt": "2026-06-12T04:34:00Z",
+      "text": "They are only slightly above range, nothing alarming. Let us adjust your diet before considering medication."
+    },
+    {
+      "id": "m2",
+      "from": "person",
+      "sentAt": "2026-06-12T04:33:00Z",
+      "readAt": "2026-06-12T04:34:00Z",
+      "text": "Thanks doctor! I was worried about the triglycerides."
+    },
+    { "id": "m1", "from": "doctor", "sentAt": "2026-06-12T04:32:00Z", "text": "Hello, I reviewed your lipid panel. Overall it looks good." }
+  ],
+  "hours": { "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], "from": "09:00", "to": "18:00", "replyWithinHours": 24 },
+  "replyBy": "2026-06-13T04:35:00Z"
+}

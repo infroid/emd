@@ -1,0 +1,11 @@
+{
+  "id": "own1",
+  "category": "lab_reports",
+  "kind": "diagnostic_report",
+  "title": "Lipid panel",
+  "issuer": "Bluebird Labs",
+  "date": "2026-06-10",
+  "state": "original_only",
+  "source": "added_by_you",
+  "addedAt": "2026-06-12T07:35:00Z"
+}

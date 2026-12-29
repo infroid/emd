@@ -1,0 +1,13 @@
+[
+  {
+    "id": "sn1",
+    "sample": true,
+    "title": "One batch taken back",
+    "summary": "Sample text. What to do goes here in one plain sentence.",
+    "ingredients": [
+      "Sampletinib"
+    ],
+    "publishedOn": "2026-06-05",
+    "sourceUrl": "https://notices.example.org/sn1"
+  }
+]

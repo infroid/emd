@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "kinds": [
+    "blood_group",
+    "allergies",
+    "current_medicines",
+    "active_conditions"
+  ],
+  "lasts": "one_day",
+  "log": []
+}

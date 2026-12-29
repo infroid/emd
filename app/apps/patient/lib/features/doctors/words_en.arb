@@ -1,0 +1,533 @@
+{
+  "doctorsTitle": "Find a doctor",
+  "doctorsYourVisits": "Your appointments",
+  "doctorsSearch": "Doctor or condition",
+  "doctorsAll": "All",
+  "doctorsAllSpecialities": "All specialities",
+  "doctorsSayBoth": "{word}, {name}",
+  "@doctorsSayBoth": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSoonest": "Available soonest",
+  "doctorsAllOf": "All {n}",
+  "@doctorsAllOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsSayAllOf": "All {n} doctors",
+  "@doctorsSayAllOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsNoneSoon": "No one is available this week",
+  "doctorsFromRecords": "From your records",
+  "doctorsTestDue": "{what} is due",
+  "@doctorsTestDue": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsFollowUpDue": "{what} follow-up due",
+  "@doctorsFollowUpDue": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSaySuggestion": "{why}. See doctors: {speciality}",
+  "@doctorsSaySuggestion": {
+    "placeholders": {
+      "why": {
+        "type": "String"
+      },
+      "speciality": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSayRing": "{name}, {speciality}, {fee}, {when}",
+  "@doctorsSayRing": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "speciality": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsNoTimes": "No open times",
+  "doctorsRated": "Rated {n}",
+  "@doctorsRated": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsYearsWork": "{n, plural, =1{1 year} other{{n} years}}",
+  "@doctorsYearsWork": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsAllDoctors": "All doctors",
+  "doctorsFound": "{n} found",
+  "@doctorsFound": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsFoundWith": "{n} found, {filters}",
+  "@doctorsFoundWith": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "filters": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsFilterCount": "{n, plural, =1{1 filter} other{{n} filters}}",
+  "@doctorsFilterCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsFilters": "Filters",
+  "doctorsFiltersOn": "Filters, {n} on",
+  "@doctorsFiltersOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsSort": "{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} topRated{Top rated} mostExperience{Experience} other{{by}}}",
+  "@doctorsSort": {
+    "placeholders": {
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSortBy": "Sort by",
+  "doctorsNoMatch": "No one matches",
+  "doctorsNoMatchWhy": "Try a higher fee or fewer filters.",
+  "doctorsClearFilters": "Clear filters",
+  "doctorsLastResults": "Not loaded. Your last results, without the new filters",
+  "doctorsFinding": "Finding doctors…",
+  "doctorsMore": "Show more",
+  "doctorsNoHome": "Where do you live?",
+  "doctorsNoHomeWhy": "Add your home address to see who is near.",
+  "doctorsOpenDetails": "Add address",
+  "doctorsWay": "{kind, select, any{Any} video{Video} voice{Voice} inPerson{In person} other{{kind}}}",
+  "@doctorsWay": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSayWay": "{way} visit",
+  "@doctorsSayWay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsFee": "Fee",
+  "doctorsUpTo": "Up to {amount}",
+  "@doctorsUpTo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsAny": "Any",
+  "doctorsAvailableToday": "Available today",
+  "doctorsToday": "Today",
+  "doctorsVerifiedOnly": "Verified only",
+  "doctorsSayVerifiedOnly": "Verified only, found in the register of their council",
+  "doctorsMoreFilters": "More filters",
+  "doctorsMoreFiltersOn": "More filters, {n} on",
+  "@doctorsMoreFiltersOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsExperience": "Experience",
+  "doctorsYearsOrMore": "{n, plural, =1{1 year or more} other{{n} years or more}}",
+  "@doctorsYearsOrMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsRating": "Rating",
+  "doctorsGender": "{who, select, any{Anyone} female{Women} male{Men} other{{who}}}",
+  "@doctorsGender": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSayGender": "Gender",
+  "doctorsQualification": "Qualification",
+  "doctorsLanguage": "Language",
+  "doctorsClear": "Clear",
+  "doctorsShow": "Show",
+  "doctorsShowCount": "Show {n}",
+  "@doctorsShowCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsSpecialities": "Specialities",
+  "doctorsSearchSpecialities": "Search {n} specialities",
+  "@doctorsSearchSpecialities": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsSearchMore": "doctor specialist problem disease",
+  "doctorsMostBooked": "Most booked",
+  "doctorsOthers": "All others",
+  "doctorsNotDoctor": "Not a doctor",
+  "doctorsEmergency": "Emergency, SOS",
+  "doctorsNoSpeciality": "No speciality matches",
+  "doctorsNoSpecialityWhy": "Try a part of the body, such as skin.",
+  "doctorsSearchAll": "Search all doctors",
+  "doctorsAvailableCount": "{n} available today",
+  "@doctorsAvailableCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsNoneToday": "No one is available today",
+  "doctorsNoneTodayWhy": "You can still book a time later.",
+  "doctorsShowAll": "Show all {n}",
+  "@doctorsShowAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsSave": "Save this doctor",
+  "doctorsUnsave": "Saved. Tap to remove",
+  "doctorsSaved": "Saved",
+  "doctorsRemoved": "Removed from saved",
+  "doctorsPatientsRated": "Patients rated",
+  "doctorsYears": "{n, plural, =1{Year} other{Years}}",
+  "@doctorsYears": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsInClinic": "In clinic",
+  "doctorsMinutes": "{n} minutes",
+  "@doctorsMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsRegistered": "Registered, {number}",
+  "@doctorsRegistered": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsChecked": "Checked {day}",
+  "@doctorsChecked": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsNotVerifiedWhy": "Booking opens once their council confirms them.",
+  "doctorsAbout": "About and training",
+  "doctorsDegree": "Degree",
+  "doctorsCollege": "College",
+  "doctorsCouncil": "Council",
+  "doctorsHpr": "HPR ID",
+  "doctorsFocus": "Focus",
+  "doctorsSpeaks": "Speaks",
+  "doctorsBook": "Book a visit",
+  "doctorsNotOpen": "Not open for booking",
+  "doctorsMessage": "Message {name}",
+  "@doctorsMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsMain": "Main doctor",
+  "doctorsMainNow": "Your main doctor now",
+  "doctorsMainWhy": "For referrals and shared records.",
+  "doctorsMainSearch": "Name or speciality",
+  "doctorsPickFirst": "Pick a doctor first",
+  "doctorsChoose": "Choose {name}",
+  "@doctorsChoose": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsChosen": "{name} is your main doctor. Nothing was shared",
+  "@doctorsChosen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsShorter": "Try a shorter name.",
+  "doctorsClearSearch": "Clear search",
+  "doctorsReplyBy": "Aims to reply by {when}",
+  "@doctorsReplyBy": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsReplyTomorrow": "Aims to reply tomorrow, {time}",
+  "@doctorsReplyTomorrow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsAnswers": "Replies {days}, {from} to {to}.",
+  "@doctorsAnswers": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsEveryDay": "every day",
+  "doctorsDaysTo": "{first} to {last}",
+  "@doctorsDaysTo": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsUrgent": "Book an urgent video",
+  "doctorsBookVideo": "Book a video visit",
+  "doctorsBackToCall": "Back to the call",
+  "doctorsNoMessages": "No messages yet",
+  "doctorsYou": "You",
+  "doctorsSending": "sending…",
+  "doctorsSent": "sent",
+  "doctorsRead": "read",
+  "doctorsNotSent": "Not sent",
+  "doctorsNotConfirmed": "Not confirmed as sent",
+  "doctorsRemove": "Remove",
+  "doctorsStillOffline": "Still offline. Your message is kept here",
+  "doctorsDoNotWait": "Chest pain, breathless, heavy bleeding? Do not wait.",
+  "doctorsOpenSos": "Open SOS",
+  "doctorsYourMessage": "Your message",
+  "doctorsSend": "Send",
+  "doctorsAddFile": "Add a photo, record or PDF",
+  "doctorsSendFile": "Send a file",
+  "doctorsSendFileWhy": "A photo or PDF goes to {name} at once. Nothing else is shared.",
+  "@doctorsSendFileWhy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsPhoto": "Photo",
+  "doctorsRecord": "Record",
+  "doctorsPdf": "PDF",
+  "doctorsSayPhoto": "Photo, JPG or PNG, up to {size}",
+  "@doctorsSayPhoto": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSayPdf": "PDF, up to {pages} pages and {size}",
+  "@doctorsSayPdf": {
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsViewOnly": "View only",
+  "doctorsTooBig": "Too big. The limit is {size}.",
+  "@doctorsTooBig": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsTooLong": "Too long. The limit is {pages} pages.",
+  "@doctorsTooLong": {
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsWrongType": "Only JPG, PNG or PDF.",
+  "doctorsSendRecordWhy": "{name} can look at it, not download it.",
+  "@doctorsSendRecordWhy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsOpenFor": "Open for",
+  "doctorsHours": "{n} hours",
+  "@doctorsHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsDaysOpen": "{n} days",
+  "@doctorsDaysOpen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "doctorsOpenUntil": "Open until {when}. You can''t end it earlier.",
+  "@doctorsOpenUntil": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSendThis": "Send {title}",
+  "@doctorsSendThis": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSendTo": "Send to {name}",
+  "@doctorsSendTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsSayWayTo": "{title} goes from you to {name}. Nothing is sent yet.",
+  "@doctorsSayWayTo": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsPickRecord": "Pick a record",
+  "doctorsNoRecords": "No records yet",
+  "doctorsRecordOver": "No longer open",
+  "doctorsNoChatWhy": "You can write once their council confirms them.",
+  "doctorsRecordOpen": "View only until {when}",
+  "@doctorsRecordOpen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsWeekday": "{day, select, monday{Mon} tuesday{Tue} wednesday{Wed} thursday{Thu} friday{Fri} saturday{Sat} sunday{Sun} other{{day}}}",
+  "@doctorsWeekday": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "doctorsLanguageName": "{code, select, en{English} hi{Hindi} kn{Kannada} ta{Tamil} te{Telugu} gu{Gujarati} ml{Malayalam} mr{Marathi} bn{Bengali} pa{Punjabi} ur{Urdu} or{Odia} as{Assamese} other{{code}}}",
+  "@doctorsLanguageName": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  }
+}

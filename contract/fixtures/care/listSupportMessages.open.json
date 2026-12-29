@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "id": "sm4",
+      "sender": "team",
+      "sentAt": "2026-06-12T07:31:00Z",
+      "text": "Thank you. I can see the payment and the visit on 16 June. The second payment did not go through, so nothing was taken twice."
+    },
+    {
+      "id": "sm3",
+      "sender": "me",
+      "sentAt": "2026-06-12T07:24:00Z",
+      "file": {
+        "id": "f-8",
+        "name": "Screenshot.png",
+        "mime": "image/png",
+        "bytes": 419840,
+        "url": "https://files.example.com/f-8"
+      }
+    },
+    {
+      "id": "sm2",
+      "sender": "automatic",
+      "sentAt": "2026-06-12T07:20:02Z",
+      "text": "You can move a visit for free until 2 hours before it. Which visit is this about?"
+    },
+    {
+      "id": "sm1",
+      "sender": "me",
+      "sentAt": "2026-06-12T07:20:00Z",
+      "topic": "visit",
+      "aboutId": "1"
+    }
+  ]
+}
