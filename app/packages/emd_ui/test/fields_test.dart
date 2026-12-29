@@ -1,6 +1,7 @@
 import 'dart:ui' show Tristate;
 
 import 'package:emd_ui/emd_ui.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,4 +30,24 @@ void main() {
       reader.dispose();
     });
   }
+
+  testWidgets('a second click on a code keeps what is typed', (tester) async {
+    await tester.pumpWidget(
+      phone(
+        (_) => Center(
+          child: EmdOtp(label: '6 digit code', onChanged: (_) {}),
+        ),
+        Brightness.light,
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    final code = tester.widget<EditableText>(find.byType(EditableText));
+    await tester.enterText(find.byType(EditableText), '12');
+    var lost = 0;
+    code.focusNode.addListener(() => lost += code.focusNode.hasFocus ? 0 : 1);
+    await tester.tap(find.byType(EmdOtp), kind: PointerDeviceKind.mouse);
+    await tester.pump(const Duration(seconds: 1));
+    expect(code.focusNode.hasFocus, isTrue);
+    expect(lost, 0, reason: 'a field that gets the focus again marks all, and the next digit replaces it');
+  }, variant: TargetPlatformVariant.desktop());
 }

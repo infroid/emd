@@ -398,8 +398,9 @@ class _EmdOtpState extends State<EmdOtp> with _Typed {
         ),
       ],
     );
-    // one thing for a screen reader: the field, with its name
-    return MergeSemantics(child: wells);
+    // One thing for a screen reader: the field, with its name. A click on the wells is a click in the field: else it loses the
+    // focus for a moment, marks all when it is back, and the next digit replaces the others.
+    return TextFieldTapRegion(child: MergeSemantics(child: wells));
   }
 
   Widget _digit(BuildContext context, int i) {
