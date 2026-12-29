@@ -44,7 +44,6 @@ class _AnatomyScreenState extends ConsumerState<AnatomyScreen> {
   Widget _empty() => EmdEmpty(
     context.words.recordsNoParts,
     obj: Obj.mannequin,
-    words: context.words.recordsNoPartsWords,
     action: context.words.recordsAdd,
     onAction: () => context.open('upload'),
   );

@@ -36,7 +36,6 @@ class _ShownSheetState extends ConsumerState<ShownSheet> {
     final w = context.words, id = ref.watch(medicalIdProvider);
     return EmdSheet(
       title: w.emergencyShown,
-      sub: w.emergencyShownSub,
       foot: [EmdButton(w.emergencyDone, onPressed: () => context.closeSheet<void>())],
       children: [
         AsyncView(

@@ -33,7 +33,6 @@ class DataRightsScreen extends ConsumerWidget {
           rows: 1,
           builder: (_, rights) => Requests(rights.requests),
         ),
-        Words(w.privacyRightsFree, tone: Tone.muted, center: true),
         const Gap.slab(),
         EmdKeys.big(_keys(context, ref, rights.value?.nominee)),
         const Gap.group(),
@@ -53,12 +52,11 @@ class DataRightsScreen extends ConsumerWidget {
   }
 
   List<KeyItem> _keys(BuildContext context, WidgetRef ref, DataNominee? nominee) {
-    final w = context.words, name = nominee?.name ?? w.privacyNomineeNone;
+    final w = context.words, name = nominee?.name;
     return [
       KeyItem(
         w.privacySee,
         obj: Obj.records,
-        sub: w.privacySeeWhat,
         say: w.privacySaySee,
         onPressed: () => context.sheet<void>((_) => const HeldSheet()),
       ),
@@ -69,18 +67,13 @@ class DataRightsScreen extends ConsumerWidget {
         say: w.privacySayDownload,
         onPressed: () => unawaited(askForDataCopy(context, ref, DataCopyKind.download)),
       ),
-      KeyItem(
-        w.privacyCorrect,
-        obj: Obj.idcard,
-        sub: w.privacyCorrectWhat,
-        onPressed: () => context.sheet<void>((_) => const CorrectSheet()),
-      ),
-      KeyItem(w.privacyWithdraw, obj: Obj.key, sub: w.privacyWithdrawWhat, onPressed: () => context.open('privacy')),
+      KeyItem(w.privacyCorrect, obj: Obj.idcard, onPressed: () => context.sheet<void>((_) => const CorrectSheet())),
+      KeyItem(w.privacyWithdraw, obj: Obj.key, onPressed: () => context.open('privacy')),
       KeyItem(
         w.privacyNominee,
         obj: Obj.people,
         sub: name,
-        say: w.privacySayNominee(name),
+        say: w.privacySayNominee(name ?? w.privacyNomineeNone),
         onPressed: () => context.sheet<void>((_) => const NomineeSheet()),
       ),
       KeyItem(

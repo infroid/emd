@@ -409,7 +409,6 @@
     }
   },
   "trackStopped": "Sharing stopped",
-  "trackOnlyThis": "This page only",
   "trackAim": "target {aim}",
   "@trackAim": {
     "placeholders": {
@@ -450,7 +449,6 @@
       }
     }
   },
-  "trackInWords": "In words",
   "trackInside": "{n} of {all} inside the target",
   "@trackInside": {
     "placeholders": {
@@ -462,7 +460,6 @@
       }
     }
   },
-  "trackWrong": "Press a wrong one to correct it",
   "trackRemoveAsk": "Remove {value}?",
   "@trackRemoveAsk": {
     "placeholders": {

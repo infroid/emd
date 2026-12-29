@@ -141,14 +141,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
         if (fee != null && widget.move == null && (week == null || pick != null)) ...[
           const Gap.slab(),
           EmdSlab(
-            children: [
-              EmdRow(
-                w.visitsWhy,
-                obj: Obj.letter,
-                sub: context.whyOf(_why) ?? w.visitsMayBeEmpty,
-                onPressed: _busy ? null : _ask,
-              ),
-            ],
+            children: [EmdRow(w.visitsWhy, obj: Obj.letter, sub: context.whyOf(_why), onPressed: _busy ? null : _ask)],
           ),
         ],
       ],
@@ -195,7 +188,6 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
           ? EmdEmpty(
               w.visitsNoTimes,
               obj: Obj.calendar,
-              words: w.visitsNoTimesWhy,
               action: w.visitsOtherDoctors,
               onAction: () => context.open('specialtyDocs', {'id': d.speciality}),
             )

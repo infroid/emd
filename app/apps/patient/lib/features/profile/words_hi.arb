@@ -86,7 +86,6 @@
   "profileGetting": "आ रहा है",
   "profileWifiOnly": "सिर्फ़ Wi-Fi पर डाउनलोड होता है",
   "profileRemoveAsk": "{what} हटाएँ?",
-  "profileRemoveSub": "आप इसे कभी भी फिर ले सकते हैं।",
   "profileRemove": "हटाएँ",
   "profileIfYes": "सिर्फ़ आपकी हाँ पर",
   "profileBackup": "लॉक बैकअप",
@@ -108,10 +107,7 @@
   "profileLookLight": "हल्की",
   "profileLookDark": "गहरी",
   "profileClearEdges": "साफ़ किनारे",
-  "profileClearEdgesWhy": "तेज़ धूप के लिए",
   "profileNoInternet": "बिना इंटरनेट के",
   "profileCopies": "कॉपी रखें",
-  "profileCopiesOf": "दवाएँ, मुलाकातें, रिकॉर्ड, कार्ड",
-  "profileCopiesOff": "बंद, साझा फ़ोन के लिए",
   "profileToCheck": "{n} देखें"
 }

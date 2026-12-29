@@ -63,7 +63,6 @@ class _MobileSheetState extends ConsumerState<_MobileSheet> {
     final w = context.words, way = AbhaCheckMethod.mobile.name;
     return EmdSheet(
       title: w.abhaChangeMobile,
-      sub: w.abhaChangeMobileWhy,
       foot: [if (_busy) EmdWait(w.abhaSending) else EmdButton(w.abhaSendCode, onPressed: _send)],
       children: [
         EmdField(

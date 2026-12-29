@@ -56,22 +56,13 @@ class _PaperSheet extends StatelessWidget {
     final w = context.words;
     return EmdSheet(
       title: w.abhaChildCreate(firstName(child.name)),
-      sub: w.abhaChildPapers,
       children: [
         EmdRow(
           w.abhaChildCertificate,
           obj: Obj.child,
-          sub: w.abhaChildCertificateSub,
           onPressed: () => context.closeSheet(AbhaChildPaperKind.birthCertificate),
         ),
-        EmdRow(
-          w.abhaChildCourt,
-          obj: Obj.scales,
-          sub: w.abhaChildCourtSub,
-          onPressed: () => context.closeSheet(AbhaChildPaperKind.courtOrder),
-        ),
-        const Gap(),
-        Words.small(w.abhaChildAdults),
+        EmdRow(w.abhaChildCourt, obj: Obj.scales, onPressed: () => context.closeSheet(AbhaChildPaperKind.courtOrder)),
       ],
     );
   }

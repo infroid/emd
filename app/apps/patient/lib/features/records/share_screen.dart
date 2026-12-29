@@ -35,7 +35,6 @@ class ShareScreen extends ConsumerWidget {
               : EmdEmpty(
                   w.recordsShareNoDoctor,
                   obj: Obj.doctor,
-                  words: w.recordsShareNoDoctorWords,
                   action: w.recordsFindDoctor,
                   onAction: () => context.start('doctors'),
                 ),

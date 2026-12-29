@@ -56,12 +56,7 @@ class ConsentWay extends ConsumerWidget {
     return EmdWay(
       at: at,
       ride: ride,
-      from: WayEnd(
-        w.consentYou,
-        pic: pictureOf(me) ?? (me.isEmpty ? Obj.user : null),
-        initials: initialsOf(me),
-        sub: at == 0 ? w.consentNothingYet : null,
-      ),
+      from: WayEnd(w.consentYou, pic: pictureOf(me) ?? (me.isEmpty ? Obj.user : null), initials: initialsOf(me)),
       to: WayEnd(
         who.name,
         pic: pictureOf(who.name),

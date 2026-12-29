@@ -42,19 +42,8 @@ class _PaidSheet extends StatelessWidget {
     return EmdSheet(
       title: w.insurancePaid,
       children: [
-        if (cashless)
-          EmdRow(
-            w.insuranceNotPaid,
-            sub: w.insuranceNotPaidSub,
-            obj: Obj.hospital,
-            onPressed: () => context.closeSheet(false),
-          ),
-        EmdRow(
-          w.insurancePayBack,
-          sub: w.insurancePayBackSub,
-          obj: Obj.receipt,
-          onPressed: () => context.closeSheet(true),
-        ),
+        if (cashless) EmdRow(w.insuranceNotPaid, obj: Obj.hospital, onPressed: () => context.closeSheet(false)),
+        EmdRow(w.insurancePayBack, obj: Obj.receipt, onPressed: () => context.closeSheet(true)),
       ],
     );
   }

@@ -6,7 +6,7 @@ void main() {
   testWidgets('a new account is asked for one thing: a medicine, typed in or from a photo', (tester) async {
     final phone = await openPhone(tester, const PatientApp(), change: (s) => s.empty = true);
     expect(find.text('Add a medicine'), findsOneWidget);
-    expect(find.text('Photo of a prescription'), findsOneWidget);
+    expect(find.bySemanticsLabel('Photo of a prescription'), findsOneWidget);
     for (final later in ['Your health', 'Blood pressure', 'Next']) {
       expect(find.text(later), findsNothing, reason: '$later comes when there is something in it');
     }
@@ -55,12 +55,14 @@ void main() {
     expect(find.text('Next'), findsNothing);
   });
 
-  testWidgets('You shows what an emergency needs, the rest that is empty waits behind one line', (tester) async {
+  testWidgets('You shows all six keys at once, and names only what an emergency would miss', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/you'), change: (s) => s.empty = true);
-    expect(find.text('Medical ID'), findsOneWidget);
-    expect(find.text('Insurance'), findsNothing);
-    await phone.press('ABHA, Insurance, My doctor');
-    expect(find.text('Insurance'), findsOneWidget);
+    for (final key in ['Medical ID', 'ABHA', 'Contacts', 'Insurance', 'My doctor', 'Family']) {
+      expect(find.text(key), findsOneWidget);
+    }
+    expect(find.text('Not chosen'), findsNothing, reason: 'it is spoken, and the page behind says it');
+    await phone.press('My doctor, Not chosen');
+    expect(phone.page, 'pcpPicker');
   });
 
   testWidgets('the language is chosen before anything else', (tester) async {

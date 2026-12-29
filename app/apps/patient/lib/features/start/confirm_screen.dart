@@ -49,7 +49,6 @@ class _NotIn extends StatelessWidget {
   Widget build(BuildContext context) => EmdEmpty(
     context.words.startNotIn,
     obj: Obj.lock,
-    words: context.words.startTryOther,
     action: context.words.startAgain,
     onAction: () => context.start('splash'),
   );

@@ -23,14 +23,13 @@ class TopicRows extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.words;
-    if (topics.isEmpty) return EmdEmpty(w.helpNone, obj: Obj.info, words: w.helpNoneWhy);
+    if (topics.isEmpty) return EmdEmpty(w.helpNone, obj: Obj.info);
     return EmdSlab(
       children: [
         for (final t in topics)
           EmdRow(
             _known.containsKey(t.id) ? w.helpTopicName(t.id) : t.title,
             obj: _known[t.id] ?? Obj.info,
-            sub: w.helpAnswers(t.questions.length),
             onPressed: () => context.sheet<void>((_) => _TopicSheet(t)),
           ),
       ],

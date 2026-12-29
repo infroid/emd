@@ -22,7 +22,7 @@ class SosScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, online = ref.watch(onlineProvider(0)).value ?? true;
-    final located = ref.watch(placeProvider) == Place.on, still = ref.watch(stillOpenProvider);
+    final still = ref.watch(stillOpenProvider);
     return EmdPage(
       notice: false,
       head: EmdBigHead(
@@ -42,16 +42,12 @@ class SosScreen extends ConsumerWidget {
           onAsked: () => unawaited(_ask(context, ref)),
         ),
         const Gap(),
-        if (context.tight) ...[const Call112.quiet(), const Gap()],
+        if (context.tight) ...[const CallKeys(), const Gap()],
         Words(online ? w.emergencyNotHelp : w.emergencyOffline, tone: online ? Tone.muted : Tone.warn, center: true),
-        if (!online || !located) Words(w.emergencyCallAndSay, tone: online ? Tone.muted : Tone.warn, center: true),
-        if (!context.tight) ...[const Gap(), const Call112.quiet()],
+        if (!online) Words(w.emergencyCallAndSay, tone: Tone.warn, center: true),
+        if (!context.tight) ...[const Gap(), const CallKeys()],
         const Gap.slab(),
         const _Keys(),
-        const Gap(),
-        // 108 and 102 are not the same in every state. For a lawyer to confirm.
-        Words.small(w.emergencyNumbers, center: true),
-        if (usesMock) Words.small(w.emergencyDemo, center: true),
       ],
     );
   }
@@ -111,7 +107,7 @@ class _Keys extends ConsumerWidget {
         share = ref.watch(openShareProvider),
         on = place == Place.on || share != null;
     if (share != null) ref.watch(followMeProvider(share.id));
-    final blood = medical == null ? null : medical.bloodGroup?.sign ?? w.notRecorded;
+    final none = contacts?.isEmpty ?? false, blood = medical == null ? null : medical.bloodGroup?.sign ?? w.notRecorded;
     return EmdKeys.big([
       KeyItem(
         w.emergencyMedicalId,
@@ -123,8 +119,8 @@ class _Keys extends ConsumerWidget {
       KeyItem(
         w.emergencyContacts,
         obj: Obj.people,
-        sub: contacts == null ? null : w.emergencySaved(contacts.length),
-        tone: contacts?.isEmpty ?? false ? Tone.warn : Tone.muted,
+        sub: none ? w.emergencySaved(0) : null,
+        tone: Tone.warn,
         onPressed: () => context.open('contacts'),
       ),
       KeyItem(

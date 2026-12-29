@@ -574,7 +574,6 @@
   "medicinesMinutes": "Minutes",
   "medicinesMin": "Min",
   "medicinesNoFixed": "No fixed times",
-  "medicinesNoFixedDo": "Log each dose. We count what is left.",
   "medicinesFoodAsk": "With food?",
   "medicinesHowLong": "How long?",
   "medicinesFirstDay": "First day",
@@ -626,14 +625,6 @@
       }
     }
   },
-  "medicinesOnlyNames": "{who} would see these names.",
-  "@medicinesOnlyNames": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
   "medicinesUntil": "{who} can collect them for {time}, and keeps what it has.",
   "@medicinesUntil": {
     "placeholders": {
@@ -654,7 +645,6 @@
     }
   },
   "medicinesAgree": "Share these, for meal plans that match",
-  "medicinesEveryTime": "We ask every time",
   "medicinesShareOpen": "Share and open",
   "medicinesTickFirst": "Tick this box first",
   "medicinesSharing": "Sharing…",
@@ -682,7 +672,6 @@
     }
   },
   "medicinesNothingToShare": "Nothing to share yet",
-  "medicinesNothingToShareDo": "Add a medicine first. Then a meal plan can match it.",
   "medicinesOnWay": "On its way",
   "medicinesTakenToday": "taken today"
 }

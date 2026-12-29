@@ -74,8 +74,6 @@ class _Held extends StatelessWidget {
         EmdRow('ABHA', obj: Obj.abha, sub: linked == null ? w.privacyHeldNoAbha : w.privacyHeldAbha(linked)),
         EmdRow(w.privacyHeldShared, obj: Obj.share, sub: shared.isEmpty ? w.privacyHeldNobody : shared),
         EmdRow(w.privacyHeldProcessors, obj: Obj.mobile, sub: _names(processors: true)),
-        const Gap.s(),
-        Words.small(w.privacyHeldPhone, center: true),
       ],
     );
   }

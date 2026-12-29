@@ -91,25 +91,17 @@ class _Profile extends ConsumerWidget {
               EmdRow(
                 w.abhaLinkNew,
                 obj: Obj.records,
-                sub: w.abhaLinkNewSub,
                 end: _LinkNewRecords(on: a.linkNewRecords),
               ),
               EmdRow(w.abhaLeave, obj: Obj.bin, onPressed: () => leaveAbha(context, ref)),
             ],
           ),
           const Gap(),
-          EmdMore(
-            w.abhaDetails,
-            children: [
-              EmdFactLines([
-                FactLine(w.abhaBorn, context.say.date(a.birthDate, year: true)),
-                FactLine(w.abhaGenderName, w.abhaGender(a.gender.name)),
-                FactLine(w.abhaState, w.abhaStateName(a.homeState.split('-').last)),
-              ]),
-              const Gap(),
-              Words.small(w.abhaLinkNewWhy),
-            ],
-          ),
+          EmdSigns([
+            SignItem(w.abhaBornOn(context.say.date(a.birthDate, year: true)), obj: Obj.calendar),
+            SignItem(w.abhaGender(a.gender.name), obj: Obj.user),
+            SignItem(w.abhaStateName(a.homeState.split('-').last), obj: Obj.pin),
+          ]),
         ],
       ),
     );

@@ -68,7 +68,6 @@
   "privacyStopAllStays": "Emergency access stays as you set it.",
   "privacyStopAllEnds": "Every share, consent and AI access ends now",
   "privacyStopAllSeen": "What was seen or saved stays",
-  "privacyStopAllNext": "Next visits may ask again",
   "privacyStopAllDo": "Stop all",
   "privacyStopAllDone": "All shares and consents ended",
   "privacyStopAllNone": "Nothing was shared",
@@ -138,7 +137,6 @@
   "privacyResearchJoin": "Join",
   "privacySignOutOthers": "Sign out other devices",
   "privacySignOutAsk": "Sign out other devices?",
-  "privacySignOutStays": "This phone stays signed in.",
   "privacySignOutLast": "Last used {day}",
   "@privacySignOutLast": {
     "placeholders": {
@@ -164,7 +162,6 @@
       }
     }
   },
-  "privacyLogUnknown": "Someone you don’t know? Tap to report.",
   "privacyLogManage": "Manage consents",
   "privacyLogAllowedBy": "Allowed by",
   "privacyLogBasis": "{basis, select, consent{Your consent} emergency{Emergency access} other{You}}",
@@ -185,8 +182,6 @@
     }
   },
   "privacyLogEndedEarly": "Ended early",
-  "privacyLogGlass": "Also called Break the Glass.",
-  "privacyLogReportWhy": "Don’t know them? Report it, we look into it.",
   "privacyLogReportedOn": "You reported this {day}. We look into it.",
   "@privacyLogReportedOn": {
     "placeholders": {
@@ -196,7 +191,6 @@
     }
   },
   "privacyLogStillOpen": "Reporting does not end their access.",
-  "privacyLogNotYou": "Was this not you? Tell us.",
   "privacyLogReport": "Report this",
   "privacyLogReportDone": "Reported. We look into it",
   "privacyLogAccess": "See their access",
@@ -260,7 +254,6 @@
     }
   },
   "privacyRuleAsksFor": "It asks for",
-  "privacyRuleNoProof": "Not a certificate.",
   "privacyRuleConsent": "See a consent record",
   "privacyYouCan": "What you can do",
   "privacyNoticeTitle": "Privacy and terms",
@@ -377,7 +370,6 @@
   },
   "privacyTermsLaw": "Governed by the laws of India",
   "privacyTermsFull": "Read the full terms",
-  "privacyRightsFree": "Free. It never affects your care.",
   "privacyRightsComing": "On its way by",
   "privacyRightsReady": "Ready",
   "privacyRequestKind": "{kind, select, summary{Data summary} download{Data export} other{Correction}}",
@@ -412,16 +404,13 @@
   },
   "privacyRequestFiles": "Tap a file to open it.",
   "privacyRequestAnswered": "Answered",
-  "privacySee": "See",
-  "privacySeeWhat": "Your data",
+  "privacySee": "See data",
   "privacySaySee": "See your data: what we hold and who receives it",
   "privacyDownload": "Download",
   "privacyDownloadIn": "In 2 days",
   "privacySayDownload": "Download your data, in 2 days, as PDF and FHIR R4",
   "privacyCorrect": "Correct",
-  "privacyCorrectWhat": "Your details",
-  "privacyWithdraw": "Withdraw",
-  "privacyWithdrawWhat": "A consent",
+  "privacyWithdraw": "Withdraw consent",
   "privacyNominee": "Nominee",
   "privacyNomineeNone": "Not chosen",
   "privacySayNominee": "Nominee: {name}. Acts only if you die or can’t",
@@ -469,10 +458,9 @@
   "privacyHeldShared": "Shared with",
   "privacyHeldNobody": "Nobody now",
   "privacyHeldProcessors": "Processors",
-  "privacyHeldPhone": "Readings and doses stay on this phone, unless you share them.",
   "privacyHeldCopy": "Send me the full copy",
   "privacyNomineeTitle": "Choose a nominee",
-  "privacyNomineeWhat": "Uses your data rights if you die or can’t act. Change it any time.",
+  "privacyNomineeWhat": "Uses your data rights if you die or can’t act.",
   "privacyNomineeNever": "Never sees your records now.",
   "privacyNomineeChoose": "Choose {name}",
   "@privacyNomineeChoose": {
@@ -513,7 +501,6 @@
   },
   "privacyCorrectTitle": "Correct your data",
   "privacyCorrectNow": "Name, phone, address",
-  "privacyCorrectAtOnce": "Change it yourself",
   "privacyCorrectElse": "Something else, such as a record",
   "privacyCorrectHint": "What is wrong, and what is right?",
   "privacyCorrectMissing": "Write what is wrong",
@@ -540,7 +527,6 @@
     }
   },
   "privacyComplainFirst": "Write to us first",
-  "privacyComplainCare": "It never affects your care.",
   "privacyLatest": "At the latest",
   "privacyLatestHours": "hours",
   "privacyLatestDays": "days",
@@ -711,7 +697,6 @@
   "privacyAiNotBack": "What it has read cannot be taken back",
   "privacyAiConnect": "Connect an assistant",
   "privacyAiWaiting": "Waiting for you to sign in to it",
-  "privacyAiWaitingNothing": "It can read nothing yet.",
   "privacyAiOpenAgain": "Open the page again",
   "privacyAiRead": "Can read",
   "privacyAiCannot": "Cannot",
@@ -729,11 +714,9 @@
   "privacyAiPickPapers": "Papers include allergies and mental health notes.",
   "privacyAiPickFirst": "Pick at least one",
   "privacyAiGoOn": "Agree, pick the assistant",
-  "privacyAiOpens": "A page opens. There you sign in to it.",
   "privacyAiAdults": "Only for adults",
   "privacyAiAdultsWhy": "Under 18, no assistant can be connected.",
   "privacyAiBorn": "Add your date of birth first",
-  "privacyAiBornWhy": "Assistants are only for adults.",
   "privacyAiBornAdd": "Your details",
   "privacyManage": "Manage",
   "privacySayManage": "Manage who can see your records",

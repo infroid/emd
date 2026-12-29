@@ -34,8 +34,6 @@ class _RuleSheet extends ConsumerWidget {
         Words(w.privacyRuleAsksFor, strong: true),
         const Gap.s(),
         EmdPoints([for (final ask in w.privacyRuleAsks(id).split('\n')) (EmdIcons.check2, ask)]),
-        const Gap(),
-        Words.small(w.privacyRuleNoProof),
       ],
     );
   }

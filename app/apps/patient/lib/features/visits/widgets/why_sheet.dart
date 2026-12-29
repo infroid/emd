@@ -40,7 +40,6 @@ class _WhySheetState extends State<WhySheet> {
     final w = context.words;
     return EmdSheet(
       title: w.visitsWhy,
-      sub: w.visitsWhySub,
       foot: [EmdButton(w.visitsDone, onPressed: _done)],
       children: [
         EmdPills<VisitTopic>(

@@ -44,7 +44,6 @@ class _ShareFormState extends ConsumerState<ShareForm> {
         _way(context),
         const Gap(),
         Words(_covers(context), center: true),
-        if (plan.undated) Words.small(w.recordsShareUndated, center: true),
         if (plan.withMind) Words.small(w.recordsShareMind, center: true, tone: Tone.warn),
         const Gap.slab(),
         Semantics(

@@ -27,7 +27,6 @@ class DoctorViewScreen extends ConsumerWidget {
     return EmdPage(
       head: EmdHead(w.trackDoctor, leading: const BackKey()),
       foot: EmdFoot(
-        note: w.trackOnlyThis,
         children: [
           // without the medicines the page would leave out the doses and not say so
           EmdButton(

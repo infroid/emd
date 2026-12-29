@@ -6,9 +6,9 @@ _Audit: 29 December 2026. Decisions and new screens: 30 December 2026. Each app 
 
 | Of 104 findings | How many | Which |
 |---|---|---|
-| Built | 92 | The last column of each table says what |
+| Built | 93 | The last column of each table says what |
 | Decided, so that there is nothing to build | 4 | Only clinic visits (A4), one person for each patient app (P1), no platform fee (P6), no ratings (P8) |
-| Partly done | 2 | Name of the Grievance Officer (P12) ⚖, small lines of text (A12) |
+| Partly done | 1 | Name of the Grievance Officer (P12) ⚖ |
 | Open | 4 | Screen reader in the browser (A10), Hindi reader (A11), where the lab lives (N16), Medicines in the bar (P9) |
 | Later | 2 | Ordering a lab test (P7), a visit at home from the patient app (P14) |
 
@@ -64,7 +64,7 @@ _The lists "Each screen" say what the audit found on 29 December. What changed s
 | A9 | Slows | 1 | **Words that break the "no SMS" decision:** "They confirm by text" for an emergency contact, "Cloud, SMS and payments" in the privacy notice | The app says how it really reaches them | **Built.** No page speaks of an SMS sent by the app. Sign-up has two steps and no code to the phone, and signing in by email takes a 6-digit code |
 | A10 | **Stops** | 1 | **In the browser, typed letters go nowhere once screen-reader mode is on.** The field shows its cursor and stays empty (ran, in Chromium without a screen). A blind helper or doctor could not work | Try it with a real screen reader, then fix or report it to Flutter | **Open.** A fault of Flutter on the web, not of a page. The Android app is not touched by it. Try a real screen reader before the web version goes to staff |
 | A11 | Slows | 1 | Hindi is a draft nobody has read. _known_ | A Hindi reader goes through `HINDI.md` | **Open.** Needs a Hindi reader. The new words are drafts as well |
-| A12 | Slows | 1 | **Small grey lines under titles, fields and buttons** that repeat the title, tell how the app works or what the next page holds. The owner of EMD read them as clutter | A small line stays only if somebody needs it to act safely | **Partly.** The four staff apps lost 73 of them, and 17 are shorter. The patient app follows |
+| A12 | Slows | 1 | **Small grey lines under titles, fields and buttons** that repeat the title, tell how the app works or what the next page holds. The owner of EMD read them as clutter | A small line stays only if somebody needs it to act safely | **Built.** The four staff apps lost 73 of them, and 17 are shorter. The patient app lost 149 texts. Folding lines that hid only one or two things are open now, such as "My doctor" under You. What a lawyer or a clinician may want back is in `app/OPEN.md` |
 
 ---
 

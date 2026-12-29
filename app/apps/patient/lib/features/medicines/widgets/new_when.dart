@@ -41,12 +41,7 @@ class NewWhen extends StatelessWidget {
             child: _parts(context),
           ),
           MedicineScheduleKind.interval => NewInterval(form),
-          MedicineScheduleKind.asNeeded => EmdMoment(
-            w.medicinesNoFixed,
-            obj: medicineObj(d.form!),
-            words: w.medicinesNoFixedDo,
-            small: true,
-          ),
+          MedicineScheduleKind.asNeeded => EmdMoment(w.medicinesNoFixed, obj: medicineObj(d.form!), small: true),
         },
         const Gap.slab(),
         EmdSlab(children: _rows(context)),

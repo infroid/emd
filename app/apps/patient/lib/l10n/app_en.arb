@@ -53,16 +53,11 @@
   "abhaTitle": "ABHA",
   "abhaCreateOrLink": "Create or link ABHA",
   "abhaNone": "No ABHA yet",
-  "abhaNoneDo": "Create one or link yours first.",
   "abhaOneId": "Your one health ID",
   "abhaMeans": "Ayushman Bharat Health Account",
   "abhaWhyTogether": "Records together",
   "abhaWhyScan": "Check in by scan",
   "abhaWhyAsked": "Shared with consent",
-  "abhaWhat": "What it does",
-  "abhaWhatRecords": "Brings in records from ABDM hospitals and labs",
-  "abhaWhatScan": "Checks you in at the counter with a scan",
-  "abhaWhatShared": "Shares only what you agree to",
   "abhaFree": "Free, from the National Health Authority",
   "abhaCardOf": "ABHA card of {name}, number ending in {last}, address {address}",
   "@abhaCardOf": {
@@ -179,9 +174,6 @@
       }
     }
   },
-  "abhaDetails": "Details",
-  "abhaCreated": "Created",
-  "abhaCreatedWith": "Created with",
   "abhaProof": "{how, select, aadhaar{Aadhaar} mobile{Mobile number} drivingLicence{Driving licence} pan{PAN card} other{Other}}",
   "@abhaProof": {
     "placeholders": {
@@ -193,7 +185,6 @@
   "abhaBrighten": "Brighten the screen",
   "abhaDim": "Brightness as before",
   "abhaDownload": "Download the card",
-  "abhaCardUse": "Counters scan it to register you or link records",
   "abhaCreate": "Create ABHA",
   "abhaLink": "Link ABHA",
   "abhaStep": "Step {at} of {all}",
@@ -208,7 +199,6 @@
     }
   },
   "abhaHow": "How should we check it is you?",
-  "abhaIsFree": "Your ABHA is free.",
   "abhaWaySay": "{way, select, aadhaar{Aadhaar, a code goes to its mobile} mobile{Mobile number, a code goes to it} drivingLicence{Driving licence, a code goes to its mobile} pan{PAN card, a code goes to its mobile} other{Other}}",
   "@abhaWaySay": {
     "placeholders": {
@@ -220,14 +210,6 @@
   "abhaHaveOne": "I already have an ABHA",
   "abhaAsk": "{way, select, aadhaar{Enter your Aadhaar number} mobile{Enter your mobile number} drivingLicence{Enter your licence number} pan{Enter your PAN} other{Link the ABHA you have}}",
   "@abhaAsk": {
-    "placeholders": {
-      "way": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaAskWhy": "{way, select, mobile{We send a code to it. Your identity is not checked.} abhaNumber{We send a code to its registered mobile.} abhaAddress{We send a code to its registered mobile.} other{We send a code to its linked mobile.}}",
-  "@abhaAskWhy": {
     "placeholders": {
       "way": {
         "type": "String"
@@ -269,10 +251,7 @@
   "abhaNoMobile": "No mobile is linked to it. Try another way",
   "abhaLinkedAlready": "Your ABHA is linked already",
   "abhaCheckOver": "This check is over. Start again",
-  "abhaNotSignedIn": "You are not signed in until the code is right",
-  "abhaNothingLinked": "Nothing is linked until the code is right",
   "abhaChooseAddress": "Choose your ABHA address",
-  "abhaChooseAddressWhy": "Like an email address for your records.",
   "abhaAddressField": "ABHA address, the part before @abdm",
   "abhaAddressOffers": "Suggestions",
   "abhaAddressFree": "Available",
@@ -285,7 +264,6 @@
   "abhaIsLinked": "ABHA linked",
   "abhaIsCreated": "ABHA created",
   "abhaFoundYours": "You had one already. This is it.",
-  "abhaNowLinks": "New records can now link to it.",
   "abhaConfirmDetails": "Confirm your details",
   "abhaSeeCard": "View ABHA card",
   "abhaGoToHub": "Go to ABHA",
@@ -308,14 +286,9 @@
     }
   },
   "abhaLinkNew": "Link new records",
-  "abhaLinkNewSub": "Sharing needs consent",
   "abhaLinkNewSay": "Link new records automatically, from linked hospitals and labs only",
-  "abhaLinkNewWhy": "New records link by themselves from linked hospitals and labs only. Sharing one still needs your consent.",
-  "abhaBorn": "Born",
   "abhaGenderName": "Gender",
-  "abhaState": "State",
   "abhaChangeMobile": "Change your mobile",
-  "abhaChangeMobileWhy": "A code goes to the new number.",
   "abhaNewMobile": "New mobile number",
   "abhaMobileChanged": "Mobile changed",
   "abhaSwitchAddress": "Switch ABHA address",
@@ -324,11 +297,10 @@
   "abhaLeave": "Unlink or delete",
   "abhaLeaveTitle": "Unlink or delete ABHA",
   "abhaUnlinkHere": "Unlink from this app",
-  "abhaUnlinkHereSub": "You keep your ABHA",
   "abhaDeactivate": "Deactivate ABHA",
-  "abhaDeactivateSub": "Hidden for a time. On the ABDM site",
+  "abhaDeactivateSub": "For a time",
   "abhaDelete": "Delete ABHA",
-  "abhaDeleteSub": "Permanent. On the ABDM site",
+  "abhaDeleteSub": "Permanent",
   "abhaKeep": "Keep it as it is",
   "abhaUnlinkSure": "Unlink your ABHA from this app?",
   "abhaUnlinkKeep": "You keep your ABHA",
@@ -479,7 +451,7 @@
       }
     }
   },
-  "abhaConsentAskedTime": "They asked for {time}. It ends by itself.",
+  "abhaConsentAskedTime": "They asked for {time}.",
   "@abhaConsentAskedTime": {
     "placeholders": {
       "time": {
@@ -521,7 +493,6 @@
   "abhaConsentStop": "Stop sharing",
   "abhaConsentStopping": "Stopping…",
   "abhaConsentStopSure": "Stop sharing?",
-  "abhaConsentStopsNow": "This consent ends at once.",
   "abhaConsentKeep": "Keep sharing",
   "abhaConsentStopYes": "Stop",
   "abhaConsentSayCloses": "The way to {who} closes",
@@ -539,10 +510,8 @@
   "abhaConsentInactive": "This consent is no longer active",
   "abhaConsentReportRequest": "Report this request",
   "abhaConsentReportMisuse": "Report misuse",
-  "abhaConsentReportOpen": "We look into it. Nothing is shared until you approve.",
-  "abhaConsentReportRuns": "We look into it. Sharing goes on until you stop it.",
-  "abhaConsentReportWhat": "What looks wrong?",
-  "abhaConsentReportHelp": "You can leave this empty",
+  "abhaConsentReportRuns": "Sharing goes on until you stop it.",
+  "abhaConsentReportWhat": "What looks wrong? (optional)",
   "abhaConsentReportSend": "Send report",
   "abhaConsentReported": "Reported. Your number is {reference}",
   "@abhaConsentReported": {
@@ -558,7 +527,6 @@
   "abhaConsentReportFailed": "That did not work. The report was not sent",
   "abhaEmergencyTitle": "Emergency access",
   "abhaEmergencyClosed": "Closed",
-  "abhaEmergencyClosedSub": "No doctor or hospital can ask for your records in an emergency.",
   "abhaEmergencyOpen": "Open on request",
   "abhaEmergencyOpenSub": "Nothing is shared until a verified doctor or hospital asks.",
   "abhaEmergencyAllow": "Allow emergency requests",
@@ -588,8 +556,6 @@
   },
   "abhaEmergencyCanRead": "They can read only",
   "abhaEmergencyIfAllowed": "If allowed, they can read only",
-  "abhaEmergencyNotThese": "No reports or prescriptions",
-  "abhaEmergencyTold": "You are always told, and it is logged.",
   "abhaEmergencyAlwaysTold": "You are always told.",
   "abhaEmergencyChanges": "Changes",
   "abhaEmergencyNoChanges": "No changes yet",
@@ -627,11 +593,8 @@
   "abhaLinkedRecordsEarlier": "Earlier",
   "abhaLinkedRecordsAll": "All records",
   "abhaLinkedRecordsVisit": "Visit",
-  "abhaLinkedRecordsFrom": "Where these come from",
-  "abhaLinkedRecordsFromSub": "Fetched over ABDM. The hospital or lab keeps the original.",
   "abhaLinkedRecordsLink": "Link a hospital or lab",
   "abhaLinkedRecordsNone": "No records yet",
-  "abhaLinkedRecordsNoneSub": "Link a hospital or lab to bring them here.",
   "abhaLinkedRecordsDone": "Your records are up to date",
   "abhaLinkedRecordsOffline": "You are offline. Your saved records are here",
   "abhaLinkedRecordsAbdm": "ABDM did not answer. Try again later",
@@ -640,7 +603,6 @@
   "abhaLinkedRecordsTitle": "Linked records",
   "abhaFacilitiesTitle": "Hospitals and labs",
   "abhaFacilitiesNone": "Nothing is linked",
-  "abhaFacilitiesNoneSub": "Link one to bring its records here.",
   "abhaFacilitiesSay": "{records, plural, =1{1 record} other{{records} records}} from {places, plural, =1{1 hospital or lab} other{{places} hospitals and labs}}",
   "@abhaFacilitiesSay": {
     "placeholders": {
@@ -691,7 +653,6 @@
     }
   },
   "abhaFacilitiesAlready": "It is linked already",
-  "abhaFacilitiesAddAll": "Add every place you visit.",
   "abhaFacilitiesScan": "Scan their QR code",
   "abhaFacilitiesNoneNear": "We found none near you.",
   "abhaFacilitiesLink": "Link",
@@ -704,7 +665,6 @@
     }
   },
   "abhaScanTitle": "Check in",
-  "abhaScanSub": "Scan and share",
   "abhaScanLight": "Light",
   "abhaScanView": "Camera view",
   "abhaScanPoint": "Point at the ABHA QR code",
@@ -794,25 +754,14 @@
     }
   },
   "abhaScanWait": "Wait",
-  "abhaScanLinks": "Today’s prescription and lab reports will link to your ABHA.",
   "abhaChildUnder": "Under 18",
   "abhaChildNone": "No child added yet",
-  "abhaChildNoneSub": "Add one with a birth certificate.",
   "abhaChildAdd": "Add a child",
   "abhaChildCreate": "Create ABHA for {name}",
   "@abhaChildCreate": {
     "placeholders": {
       "name": {
         "type": "String"
-      }
-    }
-  },
-  "abhaChildTheirs": "At 18 the ABHA becomes theirs.",
-  "abhaChildTheirsIn": "{n, plural, =1{At 18 the ABHA becomes theirs, in 1 year.} other{At 18 the ABHA becomes theirs, in {n} years.}}",
-  "@abhaChildTheirsIn": {
-    "placeholders": {
-      "n": {
-        "type": "int"
       }
     }
   },
@@ -857,12 +806,8 @@
   "abhaChildCheckYou": "Your own ABHA needs an identity check first",
   "abhaChildWrongPaper": "For a newborn only a birth certificate counts",
   "abhaChildHasOne": "This child has an ABHA already",
-  "abhaChildPapers": "You need one of these papers",
   "abhaChildCertificate": "Birth certificate",
-  "abhaChildCertificateSub": "It has to name you",
   "abhaChildCourt": "Court order",
-  "abhaChildCourtSub": "Not for a newborn",
-  "abhaChildAdults": "Adults create their own ABHA and can share records with you.",
   "abhaChildNext": "Next, the paper",
   "abhaChildName": "Name on the birth certificate",
   "abhaChildNameMissing": "Enter the name",
@@ -981,7 +926,6 @@
   "briefNoMessages": "Messages missing",
   "clinicCodeTitle": "Code from your clinic",
   "clinicFromClinic": "Bring your prescription here",
-  "clinicWhere": "The code is on your paper, or on the screen at the clinic.",
   "clinicScan": "Scan the code",
   "clinicTypeIt": "Or type it",
   "clinicGoOn": "Go on",
@@ -1129,13 +1073,11 @@
   "doctorsSort": "{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} mostExperience{Experience} other{{by}}}",
   "doctorsSortBy": "Sort by",
   "doctorsNoMatch": "No one matches",
-  "doctorsNoMatchWhy": "Try a higher fee or fewer filters.",
   "doctorsClearFilters": "Clear filters",
   "doctorsLastResults": "Not loaded. Your last results, without the new filters",
   "doctorsFinding": "Finding doctors…",
   "doctorsMore": "Show more",
   "doctorsNoHome": "Where do you live?",
-  "doctorsNoHomeWhy": "Add your home address to see who is near.",
   "doctorsOpenDetails": "Add address",
   "doctorsWay": "{kind, select, any{Any} video{Video} voice{Voice} inPerson{In person} other{{kind}}}",
   "@doctorsWay": {
@@ -1221,7 +1163,6 @@
   "doctorsNotDoctor": "Not a doctor",
   "doctorsEmergency": "Emergency, SOS",
   "doctorsNoSpeciality": "No speciality matches",
-  "doctorsNoSpecialityWhy": "Try a part of the body, such as skin.",
   "doctorsSearchAll": "Search all doctors",
   "doctorsAvailableCount": "{n} available today",
   "@doctorsAvailableCount": {
@@ -1232,7 +1173,6 @@
     }
   },
   "doctorsNoneToday": "No one is available today",
-  "doctorsNoneTodayWhy": "You can still book a time later.",
   "doctorsShowAll": "Show all {n}",
   "@doctorsShowAll": {
     "placeholders": {
@@ -1290,7 +1230,6 @@
   },
   "doctorsMain": "My doctor",
   "doctorsMainNow": "Your doctor now",
-  "doctorsMainWhy": "First when you book or share records.",
   "doctorsMainSearch": "Name or speciality",
   "doctorsPickFirst": "Pick a doctor first",
   "doctorsChoose": "Choose {name}",
@@ -1302,7 +1241,6 @@
     }
   },
   "doctorsChosen": "{name} is your doctor now. Nothing was shared",
-  "doctorsShorter": "Try a shorter name.",
   "doctorsClearSearch": "Clear search",
   "doctorsReplyBy": "Aims to reply by {when}",
   "@doctorsReplyBy": {
@@ -1513,6 +1451,9 @@
   "emergencyOffline": "You are offline, an SOS cannot be sent.",
   "emergencyCallAndSay": "Call 112 and say where you are.",
   "emergencyCall112": "Call 112",
+  "emergencyDial112": "Call 112",
+  "emergencyCallAmbulance": "Ambulance",
+  "emergencySayAmbulance": "Call the ambulance, 108",
   "emergencyMedicalId": "Medical ID",
   "emergencySayMedicalId": "Medical ID, blood group {blood}, {n, plural, =0{no allergies recorded} =1{1 allergy} other{{n} allergies}}",
   "@emergencySayMedicalId": {
@@ -1567,8 +1508,6 @@
       }
     }
   },
-  "emergencyNumbers": "Ambulance 108, patient transport 102.",
-  "emergencyDemo": "This demo sends nothing.",
   "emergencyOpenFrom": "Your SOS from {time} is open",
   "@emergencyOpenFrom": {
     "placeholders": {
@@ -1588,7 +1527,7 @@
   "emergencyShow": "Show",
   "emergencyShowIt": "Show it",
   "emergencyAskTitle": "Ask for emergency help?",
-  "emergencyAskSub": "No help is confirmed until a service answers. Call 112 if you need it now.",
+  "emergencyAskSub": "No help is confirmed until a service answers.",
   "emergencySend": "Send request",
   "emergencyYou": "You",
   "emergencyService": "Emergency service",
@@ -1732,7 +1671,6 @@
   },
   "emergencyNothing": "Nothing",
   "emergencyTrial": "Demo controls",
-  "emergencyTrialWhy": "No emergency service is connected. Pick the answer to simulate.",
   "emergencyTrialAnswer": "{answer, select, waiting{No answer} answered{A service answers} notSent{Sending fails} offline{No connection} other{{answer}}}",
   "@emergencyTrialAnswer": {
     "placeholders": {
@@ -1741,17 +1679,8 @@
       }
     }
   },
-  "emergencyTrialSub": "{answer, select, waiting{The usual case here} answered{A pretend control room accepts} notSent{Delivery is not confirmed} offline{Nothing leaves the phone} other{{answer}}}",
-  "@emergencyTrialSub": {
-    "placeholders": {
-      "answer": {
-        "type": "String"
-      }
-    }
-  },
   "emergencyTrialCrew": "The answer names a crew",
   "emergencyCancelTitle": "Cancel this request?",
-  "emergencyCallGoesOn": "Any 112 call stays open",
   "emergencyWhoHasIt": "{phase, select, answered{A service has answered} notSent{No service has it} offline{No service has it} unsure{A service may have it} other{No service has answered}}",
   "@emergencyWhoHasIt": {
     "placeholders": {
@@ -1850,15 +1779,12 @@
     }
   },
   "emergencyThen": "Then",
-  "emergencyGoesWithSos": "This list goes with every SOS.",
   "emergencyAddContact": "Add a contact",
   "emergencyNoContacts": "No contacts saved",
-  "emergencyNoContactsSub": "Add someone who should know in an emergency.",
   "emergencyChangeContact": "Change a contact",
   "emergencyName": "Name",
   "emergencyNameHint": "Full name",
   "emergencyPhone": "Phone",
-  "emergencyByText": "Tell them you chose them. {demo}",
   "emergencyNameWrong": "Enter their name",
   "emergencyPhoneShort": "Enter the full number",
   "emergencyPhoneDigits": "Use digits only",
@@ -1944,8 +1870,8 @@
       }
     }
   },
-  "emergencyHeight": "Height",
-  "emergencyWeight": "Weight",
+  "emergencyHeight": "Height in cm",
+  "emergencyWeight": "Weight in kg",
   "emergencyCm": "{amount} cm",
   "@emergencyCm": {
     "placeholders": {
@@ -1981,8 +1907,6 @@
     }
   },
   "emergencyShown": "Shown in an SOS",
-  "emergencyShownSub": "What responders can read",
-  "emergencyShownAll": "All of it",
   "emergencyShownNot": "{part, select, allergies{Not your allergies} conditions{Not your conditions} medicines{Not your medicines} other{Not your contacts}}",
   "@emergencyShownNot": {
     "placeholders": {
@@ -2018,11 +1942,9 @@
     }
   },
   "emergencyLinkAbha": "Link ABHA",
-  "emergencyAbhaNone": "Not linked",
   "emergencyAccess": "Emergency access",
-  "emergencyAccessSub": "For doctors",
   "emergencyDone": "Done",
-  "emergencyRely": "Shared in every SOS and emergency access. Keep it exact.",
+  "emergencyRely": "Shared in every SOS and emergency access.",
   "emergencyBlood": "Blood group",
   "emergencySayBlood": "Blood group {group}",
   "@emergencySayBlood": {
@@ -2067,11 +1989,8 @@
     }
   },
   "emergencyNoneRecorded": "None recorded",
-  "emergencyFromList": "From your medicine list",
   "emergencySaveMedicalId": "Save Medical ID",
   "emergencyMedicalSaved": "Medical ID saved",
-  "emergencyHeightHint": "In cm",
-  "emergencyWeightHint": "In kg",
   "emergencyBetween": "Between {least} and {most}",
   "@emergencyBetween": {
     "placeholders": {
@@ -2084,7 +2003,6 @@
     }
   },
   "emergencyLeaveTitle": "Save your changes?",
-  "emergencyLeaveSub": "They are not saved yet.",
   "emergencyLeave": "Leave without saving",
   "emergencyTried": "Tried in this demo",
   "emergencySamples": "Samples",
@@ -2104,12 +2022,10 @@
       }
     }
   },
-  "emergencyMadeUp": "These are made-up samples. None of this happened.",
   "emergencyRunTest": "Run a test alert",
   "emergencyNobodyIsTold": "Nobody is told",
   "emergencyTestSaved": "Test saved. Nobody was told",
   "emergencyNoRequests": "No past requests",
-  "emergencyNoRequestsSub": "Every SOS and every test is kept here.",
   "emergencyUnknown": "This request was not found",
   "emergencyTestDone": "Nobody was told",
   "emergencyTestWords": "A test sends no message and no call.",
@@ -2149,13 +2065,10 @@
   "emergencyStillOpenTitle": "Still open",
   "emergencyOutcomeOpen": "Open it to see what is known now.",
   "emergencyOpenIt": "Open your SOS",
-  "emergencySampleNote": "A simulated sample, not a real emergency.",
-  "emergencyTriedNote": "Tried in this demo. Nobody was reached.",
   "emergencyStatus": "Status",
   "emergencyWho": "Who answered",
   "emergencyShared": "Shared",
   "emergencyNobody": "Nobody",
-  "emergencyNoData": "No data was actually shared.",
   "emergencyMore": "More",
   "emergencyShareReport": "Share a report",
   "emergencyReportIssue": "Report an issue",
@@ -2737,9 +2650,7 @@
   "helpEmergency": "In an emergency, call 112. A request is not help until a service answers.",
   "helpCall112": "Call 112",
   "helpNone": "No answers here yet",
-  "helpNoneWhy": "Chat with us instead.",
   "helpNotFound": "No answer found",
-  "helpNotFoundWhy": "Try another word, or chat with us.",
   "helpClear": "Clear search",
   "helpReachUs": "Or talk to us",
   "helpAskCall": "Ask for a call",
@@ -2817,14 +2728,6 @@
   "helpAttach": "Attach a file",
   "helpTooLong": "That is too long. Send it in parts.",
   "helpAsk": "What do you need help with?",
-  "helpAnswers": "{n, plural, =1{1 answer} other{{n} answers}}",
-  "@helpAnswers": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "homeMorning": "Good morning",
   "homeAfternoon": "Good afternoon",
   "homeEvening": "Good evening",
@@ -2992,7 +2895,6 @@
       }
     }
   },
-  "homeCheckSpelling": "Check the spelling, or try another name.",
   "homeSearchEverywhere": "Search everywhere",
   "homeAllOf": "All {n}",
   "@homeAllOf": {
@@ -3058,15 +2960,15 @@
     }
   },
   "homePhotoOfRx": "Photo of a prescription",
+  "homeCode": "Clinic code",
+  "homePhoto": "Prescription",
   "homeNoDosesToday": "No doses today",
   "homeTodaysRx": "Today’s prescription",
   "homeOpen": "Open",
   "homeNext": "Next",
   "homeNotNow": "Not now",
   "homeStepContact": "Add an emergency contact",
-  "homeStepContactWhy": "Told when you press SOS",
   "homeStepMedicalId": "Fill in your Medical ID",
-  "homeStepMedicalIdWhy": "For whoever helps you",
   "homeRxMedicines": "{n, plural, =1{1 medicine} other{{n} medicines}}",
   "@homeRxMedicines": {
     "placeholders": {
@@ -3129,7 +3031,6 @@
   "insuranceEndedDo": "Ask your insurer to renew it.",
   "insurancePolicy": "Policy",
   "insuranceNone": "No insurance here yet",
-  "insuranceNoneDo": "Our team can help you add it.",
   "insuranceAskUs": "Chat with us",
   "insuranceClaims": "Claims",
   "insuranceNeedYou": "{n, plural, =1{1 needs you} other{{n} need you}}",
@@ -3239,9 +3140,7 @@
   "insuranceNoClaims": "No claims yet",
   "insurancePaid": "Have you paid already?",
   "insuranceNotPaid": "No, ask for cashless",
-  "insuranceNotPaidSub": "Before a planned stay",
   "insurancePayBack": "Yes, pay me back",
-  "insurancePayBackSub": "Upload the bills you paid",
   "insuranceDocument": "{document, select, prescription{Send the prescription} bill{Send the bill} dischargeSummary{Send the discharge summary} testReport{Send the test report} other{Send the document}}",
   "@insuranceDocument": {
     "placeholders": {
@@ -3898,7 +3797,6 @@
   "medicinesMinutes": "Minutes",
   "medicinesMin": "Min",
   "medicinesNoFixed": "No fixed times",
-  "medicinesNoFixedDo": "Log each dose. We count what is left.",
   "medicinesFoodAsk": "With food?",
   "medicinesHowLong": "How long?",
   "medicinesFirstDay": "First day",
@@ -3950,14 +3848,6 @@
       }
     }
   },
-  "medicinesOnlyNames": "{who} would see these names.",
-  "@medicinesOnlyNames": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
   "medicinesUntil": "{who} can collect them for {time}, and keeps what it has.",
   "@medicinesUntil": {
     "placeholders": {
@@ -3978,7 +3868,6 @@
     }
   },
   "medicinesAgree": "Share these, for meal plans that match",
-  "medicinesEveryTime": "We ask every time",
   "medicinesShareOpen": "Share and open",
   "medicinesTickFirst": "Tick this box first",
   "medicinesSharing": "Sharing…",
@@ -4006,7 +3895,6 @@
     }
   },
   "medicinesNothingToShare": "Nothing to share yet",
-  "medicinesNothingToShareDo": "Add a medicine first. Then a meal plan can match it.",
   "medicinesOnWay": "On its way",
   "medicinesTakenToday": "taken today",
   "pharmacyTitle": "Pharmacy",
@@ -4070,16 +3958,12 @@
   "pharmacySaySearch": "Medicines, search all",
   "pharmacyNear": "Near you",
   "pharmacySayNear": "Near you, pharmacies",
-  "pharmacyChecked": "Checked by a pharmacist",
-  "pharmacyCheckedWhy": "Your prescriptions go with the order. A registered pharmacist checks them before dispatch. Sold by licensed pharmacies.",
-  "pharmacyFromHome": "Distance from your home",
   "pharmacyFromHere": "Distance from where you are",
   "pharmacyUseHere": "Use your location",
   "pharmacyLocationOff": "Location is off for this app",
   "pharmacyOpenMap": "Open the map",
   "pharmacyOnMap": "Pharmacy",
   "pharmacyNoPlace": "Where should we look?",
-  "pharmacyNoPlaceWhy": "We don''t have your home address yet.",
   "pharmacyNoneNear": "No pharmacy near you",
   "pharmacyKm": "{km} km",
   "@pharmacyKm": {
@@ -4122,15 +4006,6 @@
   "pharmacyMore": "Order more medicines",
   "pharmacyNotDue": "Not due yet",
   "pharmacyDone": "Done",
-  "pharmacyWhichRx": "Which need a prescription",
-  "pharmacyOnFile": "{names}. The one on file goes with the order.",
-  "@pharmacyOnFile": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "pharmacyChooseShop": "Choose a pharmacy, {amount}",
   "@pharmacyChooseShop": {
     "placeholders": {
@@ -4141,7 +4016,6 @@
   },
   "pharmacyPickFirst": "Pick a medicine first",
   "pharmacyNothingToOrder": "Nothing to refill",
-  "pharmacyNothingToOrderWhy": "Medicines you take now show here.",
   "pharmacyPaper": "Add the prescription",
   "pharmacyPaperFor": "For {names}",
   "@pharmacyPaperFor": {
@@ -4437,7 +4311,6 @@
       }
     }
   },
-  "pharmacyWeTell": "We tell you when it is ready.",
   "pharmacyPaid": "paid",
   "pharmacyDueAtDoor": "due on delivery",
   "pharmacyCountMedicines": "{n, plural, =1{medicine} other{medicines}}",
@@ -4539,9 +4412,8 @@
       }
     }
   },
-  "pharmacyCode": "Your code",
-  "pharmacyCodeDoor": "Give it at the door",
-  "pharmacyCodeCounter": "Show it at the counter",
+  "pharmacyCodeDoor": "Code for the door",
+  "pharmacyCodeCounter": "Code for the counter",
   "pharmacyEveryStep": "Every step",
   "pharmacyHelp": "Get help",
   "pharmacyInvoice": "Get the invoice",
@@ -4558,7 +4430,6 @@
   "pharmacyNotFound": "We can''t find this order",
   "pharmacyEarlier": "Earlier",
   "pharmacyNoOrders": "No orders yet",
-  "pharmacyNoOrdersWhy": "Your refills will show up here.",
   "pharmacyOrderMore": "Order refills",
   "pharmacyCancel": "Cancel this order",
   "pharmacyCancelAsk": "Cancel this order?",
@@ -4634,7 +4505,6 @@
   "privacyStopAllStays": "Emergency access stays as you set it.",
   "privacyStopAllEnds": "Every share, consent and AI access ends now",
   "privacyStopAllSeen": "What was seen or saved stays",
-  "privacyStopAllNext": "Next visits may ask again",
   "privacyStopAllDo": "Stop all",
   "privacyStopAllDone": "All shares and consents ended",
   "privacyStopAllNone": "Nothing was shared",
@@ -4704,7 +4574,6 @@
   "privacyResearchJoin": "Join",
   "privacySignOutOthers": "Sign out other devices",
   "privacySignOutAsk": "Sign out other devices?",
-  "privacySignOutStays": "This phone stays signed in.",
   "privacySignOutLast": "Last used {day}",
   "@privacySignOutLast": {
     "placeholders": {
@@ -4730,7 +4599,6 @@
       }
     }
   },
-  "privacyLogUnknown": "Someone you don’t know? Tap to report.",
   "privacyLogManage": "Manage consents",
   "privacyLogAllowedBy": "Allowed by",
   "privacyLogBasis": "{basis, select, consent{Your consent} emergency{Emergency access} other{You}}",
@@ -4751,8 +4619,6 @@
     }
   },
   "privacyLogEndedEarly": "Ended early",
-  "privacyLogGlass": "Also called Break the Glass.",
-  "privacyLogReportWhy": "Don’t know them? Report it, we look into it.",
   "privacyLogReportedOn": "You reported this {day}. We look into it.",
   "@privacyLogReportedOn": {
     "placeholders": {
@@ -4762,7 +4628,6 @@
     }
   },
   "privacyLogStillOpen": "Reporting does not end their access.",
-  "privacyLogNotYou": "Was this not you? Tell us.",
   "privacyLogReport": "Report this",
   "privacyLogReportDone": "Reported. We look into it",
   "privacyLogAccess": "See their access",
@@ -4826,7 +4691,6 @@
     }
   },
   "privacyRuleAsksFor": "It asks for",
-  "privacyRuleNoProof": "Not a certificate.",
   "privacyRuleConsent": "See a consent record",
   "privacyYouCan": "What you can do",
   "privacyNoticeTitle": "Privacy and terms",
@@ -4943,7 +4807,6 @@
   },
   "privacyTermsLaw": "Governed by the laws of India",
   "privacyTermsFull": "Read the full terms",
-  "privacyRightsFree": "Free. It never affects your care.",
   "privacyRightsComing": "On its way by",
   "privacyRightsReady": "Ready",
   "privacyRequestKind": "{kind, select, summary{Data summary} download{Data export} other{Correction}}",
@@ -4978,16 +4841,13 @@
   },
   "privacyRequestFiles": "Tap a file to open it.",
   "privacyRequestAnswered": "Answered",
-  "privacySee": "See",
-  "privacySeeWhat": "Your data",
+  "privacySee": "See data",
   "privacySaySee": "See your data: what we hold and who receives it",
   "privacyDownload": "Download",
   "privacyDownloadIn": "In 2 days",
   "privacySayDownload": "Download your data, in 2 days, as PDF and FHIR R4",
   "privacyCorrect": "Correct",
-  "privacyCorrectWhat": "Your details",
-  "privacyWithdraw": "Withdraw",
-  "privacyWithdrawWhat": "A consent",
+  "privacyWithdraw": "Withdraw consent",
   "privacyNominee": "Nominee",
   "privacyNomineeNone": "Not chosen",
   "privacySayNominee": "Nominee: {name}. Acts only if you die or can’t",
@@ -5035,10 +4895,9 @@
   "privacyHeldShared": "Shared with",
   "privacyHeldNobody": "Nobody now",
   "privacyHeldProcessors": "Processors",
-  "privacyHeldPhone": "Readings and doses stay on this phone, unless you share them.",
   "privacyHeldCopy": "Send me the full copy",
   "privacyNomineeTitle": "Choose a nominee",
-  "privacyNomineeWhat": "Uses your data rights if you die or can’t act. Change it any time.",
+  "privacyNomineeWhat": "Uses your data rights if you die or can’t act.",
   "privacyNomineeNever": "Never sees your records now.",
   "privacyNomineeChoose": "Choose {name}",
   "@privacyNomineeChoose": {
@@ -5079,7 +4938,6 @@
   },
   "privacyCorrectTitle": "Correct your data",
   "privacyCorrectNow": "Name, phone, address",
-  "privacyCorrectAtOnce": "Change it yourself",
   "privacyCorrectElse": "Something else, such as a record",
   "privacyCorrectHint": "What is wrong, and what is right?",
   "privacyCorrectMissing": "Write what is wrong",
@@ -5106,7 +4964,6 @@
     }
   },
   "privacyComplainFirst": "Write to us first",
-  "privacyComplainCare": "It never affects your care.",
   "privacyLatest": "At the latest",
   "privacyLatestHours": "hours",
   "privacyLatestDays": "days",
@@ -5277,7 +5134,6 @@
   "privacyAiNotBack": "What it has read cannot be taken back",
   "privacyAiConnect": "Connect an assistant",
   "privacyAiWaiting": "Waiting for you to sign in to it",
-  "privacyAiWaitingNothing": "It can read nothing yet.",
   "privacyAiOpenAgain": "Open the page again",
   "privacyAiRead": "Can read",
   "privacyAiCannot": "Cannot",
@@ -5295,11 +5151,9 @@
   "privacyAiPickPapers": "Papers include allergies and mental health notes.",
   "privacyAiPickFirst": "Pick at least one",
   "privacyAiGoOn": "Agree, pick the assistant",
-  "privacyAiOpens": "A page opens. There you sign in to it.",
   "privacyAiAdults": "Only for adults",
   "privacyAiAdultsWhy": "Under 18, no assistant can be connected.",
   "privacyAiBorn": "Add your date of birth first",
-  "privacyAiBornWhy": "Assistants are only for adults.",
   "privacyAiBornAdd": "Your details",
   "privacyManage": "Manage",
   "privacySayManage": "Manage who can see your records",
@@ -5479,7 +5333,6 @@
       }
     }
   },
-  "profileRemoveSub": "You can get it again any time.",
   "profileRemove": "Remove",
   "profileIfYes": "Only if you say yes",
   "profileBackup": "Locked backup",
@@ -5501,11 +5354,8 @@
   "profileLookLight": "Light",
   "profileLookDark": "Dark",
   "profileClearEdges": "Clear edges",
-  "profileClearEdgesWhy": "For bright sun",
   "profileNoInternet": "Without internet",
   "profileCopies": "Keep copies",
-  "profileCopiesOf": "Medicines, visits, records, cards",
-  "profileCopiesOff": "Off, for a shared phone",
   "profileToCheck": "{n} to check",
   "@profileToCheck": {
     "placeholders": {
@@ -5575,10 +5425,7 @@
   "recordsFacilitySilent": "One hospital did not answer. Try again later",
   "recordsAbhaOff": "Your ABHA is not active. Turn it on first",
   "recordsNone": "Nothing here yet",
-  "recordsNoneWords": "Take a photo of a paper and save it here.",
   "recordsNewest": "Newest of each",
-  "recordsSomeFromAbha": "Some of these came from ABHA",
-  "recordsOnlyHere": "Stored only in this app",
   "recordsMenu": "More",
   "recordsSortAz": "Sort A to Z",
   "recordsSortNew": "Newest first",
@@ -5615,9 +5462,7 @@
   },
   "recordsLog": "Log a reading",
   "recordsNoReadings": "No readings yet",
-  "recordsNoReadingsWords": "Write down a reading, or connect a device.",
   "recordsAskDoctor": "Ask your doctor what it means",
-  "recordsOwn": "You added this one yourself.",
   "recordsBlank": "Blank",
   "recordsCorrected": "Corrected by you",
   "recordsLeftBlank": "Left blank by you",
@@ -5630,8 +5475,8 @@
       }
     }
   },
-  "recordsDetails": "Details",
   "recordsReviewedBy": "Reviewed by",
+  "recordsDetails": "Details",
   "recordsReference": "Lab reference",
   "recordsAlsoOnPaper": "Also on the paper",
   "recordsPatient": "Patient",
@@ -5659,7 +5504,6 @@
   },
   "recordsShareNothing": "Nothing to share yet",
   "recordsShareNoDoctor": "No doctor to share with yet",
-  "recordsShareNoDoctorWords": "Book a visit. Then your doctor is listed here.",
   "recordsFindDoctor": "Find a doctor",
   "recordsYou": "You",
   "recordsSayWay": "From you to {doctor}, {speciality}, {hospital}. They can view, not download or change. Nothing is shared yet",
@@ -5720,7 +5564,6 @@
       }
     }
   },
-  "recordsShareUndated": "A record without a date counts as of today.",
   "recordsShareMind": "Mental health notes of these days are in it too.",
   "recordsShareWith": "Share with",
   "recordsAccessEnds": "Access ends after",
@@ -5767,8 +5610,6 @@
   "recordsSayPlace": "Hospital or lab, with your ABHA consent",
   "recordsAppleHealth": "Apple Health",
   "recordsHealthConnect": "Health Connect",
-  "recordsYouCheck": "You check it before anything is saved.",
-  "recordsLimits": "JPG, PNG, HEIC, PDF. Up to 20 pages, 25 MB",
   "recordsCameraOff": "The camera is off",
   "recordsCameraWhy": "It is only for photos of your papers. You check each one before it is saved.",
   "recordsHealthOff": "Reading your health data is off",
@@ -5812,7 +5653,6 @@
       }
     }
   },
-  "recordsNotSaved": "Nothing is saved yet",
   "recordsCancelled": "Cancelled. Nothing was saved",
   "recordsLeft": "Nothing was saved",
   "recordsUploadStopped": "The upload stopped",
@@ -5890,7 +5730,6 @@
   "recordsYourChoice": "Your choice",
   "recordsChoose": "Choose where it belongs",
   "recordsSaveUnder": "Save under",
-  "recordsSaveUnderSub": "This never changes the document",
   "recordsSave": "Save to your records",
   "recordsSaveOpen": "Save, {n} not checked",
   "@recordsSaveOpen": {
@@ -5963,7 +5802,7 @@
       }
     }
   },
-  "recordsAsOnPaper": "Exactly as on the paper. Blank if you cannot read it.",
+  "recordsAsOnPaper": "Blank if you cannot read it.",
   "recordsCorrect": "This is correct",
   "recordsCorrection": "Save correction",
   "recordsLeaveBlank": "Leave it blank",
@@ -6136,8 +5975,7 @@
     }
   },
   "recordsNoParts": "Nothing here yet",
-  "recordsNoPartsWords": "It fills from your lab reports.",
-  "recordsValuesNote": "From your labs and papers. Not a diagnosis.",
+  "recordsValuesNote": "Not a diagnosis.",
   "recordsAskList": "Ask a doctor about",
   "recordsAlsoAsk": "Also ask about",
   "recordsValues": "{n, plural, =0{No values yet} =1{1 value} other{{n} values}}",
@@ -6200,7 +6038,6 @@
   "remindersOpenWeek": "Open your week",
   "remindersOpenMeasure": "See your readings",
   "remindersTest": "Test on this phone",
-  "remindersOffline": "Works without internet",
   "remindersTestSoon": "A test rings in 10 seconds",
   "remindersTestRings": "Test: your reminders ring",
   "remindersOff": "Off",
@@ -6224,7 +6061,6 @@
     }
   },
   "researchDone": "Done",
-  "researchOnPhone": "Matched on this phone. We do not see what you read",
   "researchNew": "{n, plural, other{{n} new for you}}",
   "@researchNew": {
     "placeholders": {
@@ -6329,8 +6165,6 @@
   "startCreate": "Create your account",
   "startHaveOne": "I already have an account",
   "startWelcomeBack": "Welcome back",
-  "startAbha": "ABHA",
-  "startAbhaWhat": "One health ID for all your records",
   "startWithAbha": "Continue with ABHA",
   "startSayAbha": "Continue with ABHA, the Ayushman Bharat Health Account",
   "startWay": "{way, select, google{Google} apple{Apple} other{Email}}",
@@ -6351,17 +6185,14 @@
   },
   "startTerms": "Terms of use",
   "startNotice": "Privacy notice",
-  "startChooseNext": "You choose what to agree to next.",
   "startYourEmail": "Your email",
   "startEmail": "Email",
-  "startEmailHow": "We send a code, no password needed.",
   "startEmailWrong": "Enter a valid email address",
   "startEmailWait": "Wait a little, then send it again",
   "startSending": "Sending…",
   "startOtherWays": "Other ways to sign in",
   "startSigningIn": "Signing you in…",
   "startNotIn": "You are not signed in",
-  "startTryOther": "Try again, or choose another way.",
   "startAgain": "Start again",
   "startConfirm": "Confirm your details",
   "startStep": "Step {at} of {all}",
@@ -6377,7 +6208,6 @@
   },
   "startNumber": "Your mobile number",
   "startNameNumber": "Your name and number",
-  "startNumberWhy": "To reach you, and for SOS",
   "startName": "Full name",
   "startNameMissing": "Enter your name",
   "startPhone": "Mobile number",
@@ -6385,7 +6215,6 @@
   "startPhoneTen": "10 digits, like 98765 43210",
   "startPhoneWrong": "Check the number, digits only",
   "startPhoneChecked": "Checked by ABHA",
-  "startEmailFixed": "Checked, cannot be changed here",
   "startNameEmail": "Your name and email",
   "startSave": "Save",
   "startUseNumber": "Use this number",
@@ -6459,7 +6288,6 @@
   "startAfterSignIn": "Once signed in, you can send it from Help.",
   "startLanguage": "Language",
   "startSendCode": "Send the code",
-  "startPhoneRead": "Read it once more. No code is sent to it.",
   "trackTitle": "Your health",
   "trackLog": "Log a reading",
   "trackEmpty": "Nothing measured yet",
@@ -6870,7 +6698,6 @@
     }
   },
   "trackStopped": "Sharing stopped",
-  "trackOnlyThis": "This page only",
   "trackAim": "target {aim}",
   "@trackAim": {
     "placeholders": {
@@ -6911,7 +6738,6 @@
       }
     }
   },
-  "trackInWords": "In words",
   "trackInside": "{n} of {all} inside the target",
   "@trackInside": {
     "placeholders": {
@@ -6923,7 +6749,6 @@
       }
     }
   },
-  "trackWrong": "Press a wrong one to correct it",
   "trackRemoveAsk": "Remove {value}?",
   "@trackRemoveAsk": {
     "placeholders": {
@@ -7051,7 +6876,6 @@
     }
   },
   "visitsNoTimes": "No free times this week",
-  "visitsNoTimesWhy": "Try another visit type or another doctor.",
   "visitsOtherDoctors": "See other doctors",
   "visitsWritten": "Written reply",
   "visitsReplyAim": "Aims for {n} hours",
@@ -7133,7 +6957,6 @@
       }
     }
   },
-  "visitsInvoiceAfter": "You can save the invoice after paying",
   "visitsAgree": "I agree to a {kind, select, video{video visit} voice{phone visit} chat{chat visit} other{remote visit}} with this registered doctor, {number}. It cannot replace an exam in person.",
   "@visitsAgree": {
     "placeholders": {
@@ -7241,10 +7064,8 @@
   "visitsUpcoming": "Upcoming",
   "visitsPast": "Past",
   "visitsNoneComing": "No visits coming up",
-  "visitsNoneComingWhy": "A visit you book shows up here.",
   "visitsFindDoctor": "Find a doctor",
   "visitsNoPast": "No past visits",
-  "visitsNoPastWhy": "A visit moves here once it is over.",
   "visitsJoin": "Join the call",
   "visitsOpenFrom": "Open from {from} to {until}",
   "@visitsOpenFrom": {
@@ -7543,8 +7364,6 @@
   "visitsYourNumber": "your number",
   "visitsTopic": "{topic, select, followUp{Follow-up} newProblem{New problem} report{Show a report} medicine{Medicine} other{{topic}}}",
   "visitsWhy": "What is it about?",
-  "visitsWhySub": "Your doctor reads it before the visit.",
-  "visitsMayBeEmpty": "May stay empty",
   "visitsOwnWords": "In your words",
   "visitsOwnWordsHint": "Dizzy in the morning",
   "visitsCallClinic": "Call the clinic",
@@ -7733,7 +7552,7 @@
   },
   "codeLocked": "Too many wrong codes. Ask for a new one.",
   "codeEnded": "This code has run out. Ask for a new one.",
-  "codeNewIn": "New code in {time}, it cancels this one",
+  "codeNewIn": "New code in {time}",
   "@codeNewIn": {
     "placeholders": {
       "time": {
@@ -7742,18 +7561,22 @@
     }
   },
   "codeNew": "Send a new code",
-  "codeCancels": "It cancels this one",
   "codeNewSent": "A new code is on its way",
   "codeTooSoon": "Wait a little, then ask again",
   "codeTooMany": "Too many codes today. Try again tomorrow.",
   "codeCheck": "Check the code",
   "codeChecking": "Checking the code…",
   "codeAsking": "Asking for a new code…",
-  "previewOnly": "Preview",
-  "codePreview": "No message is sent. The code is 123456.",
+  "codeFill": "Fill in the code {code}",
+  "@codeFill": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "call112": "In an emergency, call 112",
   "fileAdd": "Add a file",
-  "fileKinds": "JPG, PNG, HEIC or PDF, up to 25 MB",
   "fileTakePhoto": "Take a photo",
   "fileChoosePhoto": "Choose a photo",
   "fileChooseFile": "Choose a file",
@@ -7776,9 +7599,6 @@
     }
   },
   "specialityShort": "{id, select, general_medicine{General} dentistry{Teeth} dermatology{Skin} pediatrics{Children} cardiology{Heart} orthopedics{Bones} ent{Ear, nose, throat} ophthalmology{Eyes} psychiatry{Mind} gastroenterology{Stomach} pulmonology{Lungs} neurology{Brain} endocrinology{Diabetes} nutrition{Diet} physiotherapy{Muscles} general_surgery{Operations} nephrology{Kidneys} allergy{Allergy} rheumatology{Arthritis} hepatology{Liver} oncology{Cancer} hematology{Blood} immunology{Immunity} radiology{Scans} pathology{Lab tests} anaesthesiology{Anaesthesia} vascular{Blood vessels} neurosurgery{Brain surgery} speech_therapy{Speech} geriatrics{Older people} other{{id}}}",
-  "specialityDoctor": "{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Paediatrician} cardiology{Cardiologist} orthopedics{Orthopaedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}",
-  "doctorNotVerified": "Not verified yet",
-  "doctorAway": "{km} km away",
   "@specialityShort": {
     "placeholders": {
       "id": {
@@ -7786,6 +7606,7 @@
       }
     }
   },
+  "specialityDoctor": "{id, select, general_medicine{General physician} dentistry{Dentist} dermatology{Dermatologist} pediatrics{Paediatrician} cardiology{Cardiologist} orthopedics{Orthopaedic doctor} ent{ENT doctor} ophthalmology{Ophthalmologist} psychiatry{Psychiatrist} gastroenterology{Gastroenterologist} pulmonology{Pulmonologist} neurology{Neurologist} endocrinology{Endocrinologist} nutrition{Nutritionist} physiotherapy{Physiotherapist} general_surgery{General surgeon} nephrology{Nephrologist} allergy{Allergy doctor} rheumatology{Rheumatologist} hepatology{Hepatologist} oncology{Oncologist} hematology{Hematologist} immunology{Immunologist} radiology{Radiologist} pathology{Pathologist} anaesthesiology{Anaesthetist} vascular{Vascular surgeon} neurosurgery{Neurosurgeon} speech_therapy{Speech therapist} geriatrics{Geriatrician} other{{id}}}",
   "@specialityDoctor": {
     "placeholders": {
       "id": {
@@ -7793,6 +7614,8 @@
       }
     }
   },
+  "doctorNotVerified": "Not verified yet",
+  "doctorAway": "{km} km away",
   "@doctorAway": {
     "placeholders": {
       "km": {
@@ -7801,14 +7624,6 @@
     }
   },
   "recordGroup": "{group, select, tests{Tests} medicines{Medicines} visits{Visits} stays{Stays} vaccines{Vaccines} wellness{Wellness} papers{Papers} keptInApp{Kept in this app} other{{group}}}",
-  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}",
-  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}",
-  "recordState": "{state, select, onFile{On file} signed{Signed} active{Active} ended{Ended} originalOnly{Original only} other{{state}}}",
-  "resultFlag": "{flag, select, normal{In range} negative{Negative} benign{Benign} borderline{Borderline} low{Low} high{High} positive{Positive} abnormal{Not in range} critical{Critical} pending{Pending} notReviewed{Not reviewed} other{{flag}}}",
-  "recordResults": "{flag, select, borderline{{n, plural, =1{1 borderline result} other{{n} borderline results}}} low{{n, plural, =1{1 low result} other{{n} low results}}} high{{n, plural, =1{1 high result} other{{n} high results}}} positive{{n, plural, =1{1 positive result} other{{n} positive results}}} abnormal{{n, plural, =1{1 result not in range} other{{n} results not in range}}} critical{{n, plural, =1{1 critical result} other{{n} critical results}}} pending{{n, plural, =1{1 result pending} other{{n} results pending}}} other{{n, plural, =1{1 result not reviewed} other{{n} results not reviewed}}}}",
-  "recordsNeedLook": "{n, plural, =1{1 needs a look} other{{n} need a look}}",
-  "recordNextDue": "Next due {date}",
-  "recordWasDue": "Was due {date}",
   "@recordGroup": {
     "placeholders": {
       "group": {
@@ -7816,6 +7631,7 @@
       }
     }
   },
+  "recordCategory": "{category, select, labReports{Lab reports} imaging{Imaging reports} biopsies{Biopsy results} prescriptions{Prescriptions} visitNotes{Doctor''s notes} dischargeSummaries{Discharge summaries} admissions{Intake forms} surgeries{Surgery notes} vaccinations{Vaccination records} vitals{Vitals} mentalHealth{Mental health notes} therapy{Therapy notes} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family history} insurance{Insurance and billing} emergencyContacts{Emergency contacts} directives{Advance directives} consentForms{Consent forms} selfTracking{Personal tracking} other{{category}}}",
   "@recordCategory": {
     "placeholders": {
       "category": {
@@ -7823,6 +7639,7 @@
       }
     }
   },
+  "recordCategoryShort": "{category, select, labReports{Lab} imaging{Imaging} biopsies{Biopsy} prescriptions{Medicines} visitNotes{Notes} dischargeSummaries{Discharge} admissions{Intake} surgeries{Surgery} vaccinations{Vaccines} vitals{Vitals} mentalHealth{Mental health} therapy{Therapy} dentalAndVision{Dental and vision} allergies{Allergies} familyHistory{Family} insurance{Insurance} emergencyContacts{Emergency contacts} directives{Directives} consentForms{Consent} selfTracking{Tracking} other{{category}}}",
   "@recordCategoryShort": {
     "placeholders": {
       "category": {
@@ -7830,6 +7647,7 @@
       }
     }
   },
+  "recordState": "{state, select, onFile{On file} signed{Signed} active{Active} ended{Ended} originalOnly{Original only} other{{state}}}",
   "@recordState": {
     "placeholders": {
       "state": {
@@ -7837,6 +7655,7 @@
       }
     }
   },
+  "resultFlag": "{flag, select, normal{In range} negative{Negative} benign{Benign} borderline{Borderline} low{Low} high{High} positive{Positive} abnormal{Not in range} critical{Critical} pending{Pending} notReviewed{Not reviewed} other{{flag}}}",
   "@resultFlag": {
     "placeholders": {
       "flag": {
@@ -7844,6 +7663,7 @@
       }
     }
   },
+  "recordResults": "{flag, select, borderline{{n, plural, =1{1 borderline result} other{{n} borderline results}}} low{{n, plural, =1{1 low result} other{{n} low results}}} high{{n, plural, =1{1 high result} other{{n} high results}}} positive{{n, plural, =1{1 positive result} other{{n} positive results}}} abnormal{{n, plural, =1{1 result not in range} other{{n} results not in range}}} critical{{n, plural, =1{1 critical result} other{{n} critical results}}} pending{{n, plural, =1{1 result pending} other{{n} results pending}}} other{{n, plural, =1{1 result not reviewed} other{{n} results not reviewed}}}}",
   "@recordResults": {
     "placeholders": {
       "flag": {
@@ -7854,6 +7674,7 @@
       }
     }
   },
+  "recordsNeedLook": "{n, plural, =1{1 needs a look} other{{n} need a look}}",
   "@recordsNeedLook": {
     "placeholders": {
       "n": {
@@ -7861,6 +7682,7 @@
       }
     }
   },
+  "recordNextDue": "Next due {date}",
   "@recordNextDue": {
     "placeholders": {
       "date": {
@@ -7868,6 +7690,7 @@
       }
     }
   },
+  "recordWasDue": "Was due {date}",
   "@recordWasDue": {
     "placeholders": {
       "date": {
@@ -8551,7 +8374,6 @@
     }
   },
   "moneyAskBank": "Ask your bank",
-  "moneyRule": "A rule of the Reserve Bank for UPI and cards",
   "moneyRuleNone": "Your bank decides how long it takes.",
   "moneyAskAgain": "Check the payment again",
   "logMessage": "Message {name}",

@@ -40,10 +40,7 @@ class _NameSheetState extends State<NameSheet> {
           onChanged: (name) => setState(() => _name = name),
           onDone: (_) => _save(),
         ),
-        if (widget.email case final email?) ...[
-          const Gap(),
-          EmdField(w.startEmail, start: email, readOnly: true, help: w.startEmailFixed),
-        ],
+        if (widget.email case final email?) ...[const Gap(), EmdField(w.startEmail, start: email, readOnly: true)],
       ],
     );
   }

@@ -185,25 +185,20 @@ class _Keys extends ConsumerWidget {
         w.emergencyShown,
         obj: Obj.sos,
         sub: switch (hidden) {
-          [] => w.emergencyShownAll,
+          [] => null,
           [final one] => w.emergencyShownNot(one.name),
           _ => w.emergencyShownHidden(hidden.length),
         },
-        tone: hidden.isEmpty ? Tone.muted : Tone.warn,
+        tone: Tone.warn,
         onPressed: () => context.sheet<void>((_) => const ShownSheet()),
       ),
       KeyItem(
         abha == null ? w.emergencyLinkAbha : w.emergencyAbhaCard,
         obj: Obj.idcard,
-        sub: abha != null ? w.emergencyAbhaEnds(abha) : (person == null ? null : w.emergencyAbhaNone),
+        say: abha == null ? null : '${w.emergencyAbhaCard}, ${w.emergencyAbhaEnds(abha)}',
         onPressed: () => context.open(abha == null ? 'abhaHub' : 'abhaCard'),
       ),
-      KeyItem(
-        w.emergencyAccess,
-        obj: Obj.lock,
-        sub: w.emergencyAccessSub,
-        onPressed: () => context.open('abhaEmergency'),
-      ),
+      KeyItem(w.emergencyAccess, obj: Obj.lock, onPressed: () => context.open('abhaEmergency')),
     ]);
   }
 }

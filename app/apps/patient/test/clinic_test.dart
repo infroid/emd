@@ -70,7 +70,6 @@ void main() {
 
   testWidgets('the doctor reads why the person comes, and nobody has to say it', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/doctors/rao/book'));
-    expect(find.text('May stay empty'), findsOneWidget);
     await phone.press(RegExp('^What is it about'));
     await phone.press('Show a report');
     await tester.enterText(find.byType(EditableText), 'Lipids from May');

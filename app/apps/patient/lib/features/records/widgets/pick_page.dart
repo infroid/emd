@@ -31,9 +31,6 @@ class PickPage extends ConsumerWidget {
           KeyItem(w.recordsPlace, obj: Obj.hospital, say: w.recordsSayPlace, onPressed: upload.toPlaces),
           KeyItem(_healthApp(context), obj: Obj.watch, onPressed: () => _health(context, upload)),
         ]),
-        const Gap.slab(),
-        Words(w.recordsYouCheck, center: true),
-        Words.small(w.recordsLimits, center: true),
       ],
     );
   }
