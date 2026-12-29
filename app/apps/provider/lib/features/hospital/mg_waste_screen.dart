@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'house_controller.dart';
+import '../../shared/house.dart';
 
 enum _Bag { yellow, red, white, blue }
 

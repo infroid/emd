@@ -159,7 +159,7 @@ class StaffKeeper extends SampleDesk<List<StaffMember>> {
     StaffMember('priya', 'Dr. Priya Joseph', StaffRole.doctor, on: false, ends: '30 Jun'),
     StaffMember('sana', 'Sana Shaikh', StaffRole.desk, until: 20 * 60),
     StaffMember('omkar', 'Omkar Jagtap', StaffRole.desk, on: false, passkey: false),
-    StaffMember('pj', 'Priya Jadhav', StaffRole.clinicNurse, until: 20 * 60, passkey: false),
+    StaffMember('reshma', 'Reshma Pawar', StaffRole.clinicNurse, until: 20 * 60, passkey: false),
     StaffMember('vaishali', 'Vaishali More', StaffRole.pharmacy, until: 21 * 60),
     StaffMember('tara', 'Tara Gokhale', StaffRole.billing, until: 18 * 60),
     StaffMember('kiran', 'Kiran Bhat', StaffRole.lab, invited: true, on: false, checked: false),

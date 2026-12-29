@@ -17,10 +17,19 @@ class StPinScreen extends ConsumerStatefulWidget {
 }
 
 class _StPinScreenState extends ConsumerState<StPinScreen> {
-  static const _people = [StaffRole.desk, StaffRole.clinicNurse, StaffRole.billing, StaffRole.pharmacy];
+  static const _shares = [StaffRole.desk, StaffRole.clinicNurse, StaffRole.billing, StaffRole.pharmacy];
   final _digits = TextEditingController();
+  late final _people = _whoHere();
   late StaffRole _who = _people.contains(RoleScope.of(context)) ? RoleScope.of(context) : _people.first;
   bool _wrong = false;
+
+  /// Those whose work is in this app. Where nobody shares a screen it is the person alone.
+  List<StaffRole> _whoHere() {
+    final app = RoleScope.buildOf(context), role = RoleScope.of(context);
+    if (app == null) return _shares;
+    final here = [..._shares.where(app.roles.contains)];
+    return here.length > 1 ? here : [role == StaffRole.door ? app.places.first : role];
+  }
 
   @override
   void dispose() {

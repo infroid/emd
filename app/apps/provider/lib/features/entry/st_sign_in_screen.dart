@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/role.dart';
 import 'widgets/email_sheet.dart';
 
 /// The door of all staff apps. No password anywhere, and no code by text message.
@@ -13,10 +14,12 @@ class StSignInScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, hindi = Localizations.localeOf(context).languageCode == 'hi';
+    final w = context.words,
+        app = RoleScope.appOf(context),
+        hindi = Localizations.localeOf(context).languageCode == 'hi';
     return EmdPage(
       head: EmdHead(
-        w.entryApp,
+        app == null ? w.entryApp : w.appName(app.name),
         trailing: [
           EmdKey.letters(
             hindi ? 'EN' : 'हि',
@@ -27,12 +30,16 @@ class StSignInScreen extends ConsumerWidget {
       ),
       foot: EmdFoot(
         children: [
-          EmdButton(w.entryNewClinic, icon: EmdIcons.plusLg, onPressed: () => context.open('suHome')),
-          EmdButton.quiet(w.entryHaveInvite, onPressed: () => context.open('stInvite', {'code': 'K4M7'})),
+          // whoever may own a clinic can start one, everybody else is invited
+          if (app == null || app == StaffApp.owner || app == StaffApp.doctor) ...[
+            EmdButton(w.entryNewClinic, icon: EmdIcons.plusLg, onPressed: () => context.open('suHome')),
+            EmdButton.quiet(w.entryHaveInvite, onPressed: () => _invite(context)),
+          ] else
+            EmdButton(w.entryHaveInvite, onPressed: () => _invite(context)),
         ],
       ),
       children: [
-        EmdMoment(w.entryWelcome, obj: Obj.hospital, words: w.entryWelcomeWhat),
+        EmdMoment(w.entryWelcome, obj: app?.obj ?? Obj.hospital, words: w.entryWelcomeWhat),
         const Gap.group(),
         EmdKeys([
           // the pretend server knows everybody
@@ -48,7 +55,7 @@ class StSignInScreen extends ConsumerWidget {
             },
           ),
         ]),
-        if (usesMock) ...[
+        if (usesMock && app == null) ...[
           const Gap.group(),
           EmdSlab(
             children: [
@@ -59,4 +66,6 @@ class StSignInScreen extends ConsumerWidget {
       ],
     );
   }
+
+  static void _invite(BuildContext context) => context.open('stInvite', {'code': 'K4M7'});
 }

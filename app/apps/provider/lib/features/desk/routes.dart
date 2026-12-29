@@ -5,6 +5,7 @@ import 'fd_calls_screen.dart';
 import 'fd_close_screen.dart';
 import 'fd_fee_screen.dart';
 import 'fd_late_screen.dart';
+import 'fd_more_screen.dart';
 import 'fd_person_screen.dart';
 import 'fd_today_screen.dart';
 import 'fd_token_screen.dart';
@@ -23,5 +24,6 @@ List<EmdScreen> deskScreens() => [
   EmdScreen('fdFee', '/desk/tokens/:id/fee', (p) => FdFeeScreen(id: p.id), sample: const {'id': 'A13'}),
   EmdScreen('fdLate', '/desk/late/:id', (p) => FdLateScreen(id: p.id), sample: const {'id': 'B'}),
   EmdScreen('fdAdmit', '/desk/admit', (_) => const FdAdmitScreen()),
+  EmdScreen('fdMore', '/desk/more', (_) => const FdMoreScreen()),
   EmdScreen('fdTv', '/screen', (_) => const FdTvScreen(), open: true, wide: true),
 ];

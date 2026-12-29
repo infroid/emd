@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import '../../shared/role.dart';
 import 'owner_controller.dart';
 import 'widgets/ask_card.dart';
 
@@ -25,7 +24,7 @@ class _OwApproveScreenState extends ConsumerState<OwApproveScreen> {
     final w = context.words;
     return CarePage(
       w.ownerYesOrNo,
-      root: RoleScope.of(context) == StaffRole.owner,
+      root: true,
       value: ref.watch(asksProvider),
       retry: () => ref.invalidate(asksProvider),
       panes: (context, all) {

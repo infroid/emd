@@ -20,7 +20,10 @@ class SignedPage extends ConsumerWidget {
       head: const SizedBox(),
       foot: EmdFoot(
         children: [
-          EmdButton(more ? w.consultNextPatient : w.consultBackToToday, onPressed: () => context.start('dxToday')),
+          EmdButton(
+            more ? w.consultNextPatient : w.consultBackToToday,
+            onPressed: () => context.start(EmdRoutes.of(context).home),
+          ),
           EmdButton.quiet(
             w.consultSeeItAs(context.firstNameOf(visit.name)),
             onPressed: () => context.open('pxVisit', {'id': visit.id}),

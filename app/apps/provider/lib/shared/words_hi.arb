@@ -24,7 +24,7 @@
   "notYet": "अभी नहीं",
   "sayTabInbox": "फ़ॉलो-अप, {n} जवाब आपको देखने हैं",
   "more": "और",
-  "roleName": "{role, select, doctor{डॉक्टर} consultant{अस्पताल डॉक्टर} desk{फ़्रंट डेस्क} owner{मालिक} waitingRoom{प्रतीक्षा कक्ष} nurse{वार्ड नर्स} clinicNurse{क्लिनिक नर्स} lab{लैब} pathologist{पैथोलॉजिस्ट} scan{स्कैन रूम} pharmacy{फ़ार्मेसी} billing{बिलिंग} store{स्टोर} hospital{अस्पताल} headOffice{मुख्य कार्यालय} console{EMD कंसोल} patientPages{मरीज़ के पेज} other{साइन इन}}",
+  "roleName": "{role, select, doctor{डॉक्टर} clinicDoctor{क्लिनिक डॉक्टर} consultant{अस्पताल डॉक्टर} homeDoctor{घर जाने वाले डॉक्टर} desk{फ़्रंट डेस्क} hospitalDesk{अस्पताल रिसेप्शन} owner{मालिक} hospitalOwner{अस्पताल मालिक} waitingRoom{प्रतीक्षा कक्ष} nurse{वार्ड नर्स} clinicNurse{क्लिनिक नर्स} ownNurse{निजी नर्स} homeNurse{होम नर्स} lab{लैब} pathologist{पैथोलॉजिस्ट} scan{स्कैन रूम} pharmacy{फ़ार्मेसी} billing{बिलिंग} store{स्टोर} hospital{अस्पताल मैनेजर} headOffice{मुख्य कार्यालय} console{EMD कंसोल} patientPages{मरीज़ के पेज} other{साइन इन}}",
   "send": "भेजें",
   "callVerb": "कॉल करें",
   "next": "आगे",
@@ -40,5 +40,9 @@
   "allow": "अनुमति दें",
   "refuse": "मना करें",
   "remind": "याद दिलाएँ",
-  "bedState": "{state, select, taken{भरा} free{खाली} cleaning{सफ़ाई} held{रखा हुआ} leaving{जा रहे} bad{ध्यान चाहिए} other{}}"
+  "bedState": "{state, select, taken{भरा} free{खाली} cleaning{सफ़ाई} held{रखा हुआ} leaving{जा रहे} bad{ध्यान चाहिए} other{}}",
+  "appName": "{app, select, owner{EMD Owner} reception{EMD Reception} doctor{EMD Doctor} nurse{EMD Nurse} other{EMD Clinic}}",
+  "appFor": "{app, select, owner{पूरा क्लिनिक या अस्पताल} reception{कतार, बुकिंग, बिल} doctor{मरीज़ और पर्चे} nurse{वार्ड, क्लिनिक या घर} other{}}",
+  "placeOfWork": "{role, select, doctor{मेरा अपना क्लिनिक} clinicDoctor{छोटा क्लिनिक} consultant{अस्पताल} homeDoctor{घर पर} ownNurse{अपने आप} clinicNurse{छोटा क्लिनिक} nurse{अस्पताल} homeNurse{होम-केयर टीम} desk{क्लिनिक} hospitalDesk{अस्पताल} owner{क्लिनिक} hospitalOwner{अस्पताल} headOffice{कई शाखाएँ} pathologist{लैब रिपोर्ट} scan{स्कैन} lab{लैब} billing{बिलिंग} pharmacy{फ़ार्मेसी} hospital{अस्पताल मैनेजर} store{स्टोर} other{}}",
+  "placeHolds": "{role, select, doctor{कतार, फ़ीस, वेब पेज} clinicDoctor{कतार, फ़ॉलो-अप} consultant{वार्ड राउंड, कतार} homeDoctor{मुलाकातें, रास्ता} ownNurse{अनुरोध, मुलाकातें, फ़ीस} clinicNurse{वाइटल, सामान} nurse{बेड, दवाएँ, ऑपरेशन थिएटर} homeNurse{तय मुलाकातें, सामान} desk{कतार, बुकिंग, कॉल} hospitalDesk{कतार, भर्ती, बिल} owner{पैसा, लोग, क़ीमतें} hospitalOwner{हर विभाग} headOffice{गिनती और नियम} pathologist{जाँचें और हस्ताक्षर करें} scan{फ़ॉर्म F, रिपोर्ट} lab{सैंपल, नतीजे} billing{बिल, भर्ती, क्लेम} pharmacy{काउंटर, रिफ़िल, स्टॉक} hospital{बेड, ड्यूटी, थिएटर} store{स्टॉक, ऑर्डर} other{}}"
 }

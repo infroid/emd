@@ -16,7 +16,7 @@ void main() {
     expect(phone.page, 'stSignIn');
     await phone.press(w.entryPasskey);
     expect(phone.page, 'stWhich');
-    await phone.press(RegExp('^${w.roleName('doctor')}'));
+    await phone.press(RegExp('^${w.appName('doctor')}'));
     expect(phone.page, 'dxToday');
   });
 

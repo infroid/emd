@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/role.dart';
 import '../../shared/ward.dart';
 
 /// Which bed for the next person? A free bed is one press away from whoever waits for it.
@@ -40,8 +41,14 @@ class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
     );
   }
 
+  /// The owner looks, the manager decides who lies where.
+  bool get _noNames => RoleScope.of(context).seesNumbersOnly;
+
   List<Widget> _about(BuildContext context, WardBed b, {bool close = false}) {
     final w = context.words;
+    if (_noNames) {
+      return [EmdRow(w.bedState(b.state.name), lead: EmdAvatar(b.no), sub: b.day == null ? null : w.dayNumber(b.day!))];
+    }
     void then(Future<void> Function(WardBed b) act) {
       if (close) context.closeSheet<void>();
       act(b);
@@ -83,7 +90,7 @@ class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
             all.firstWhere((b) => b.state == PlaceState.free, orElse: () => all.first);
         return [
           Pane([
-            if (!_placed) ...[
+            if (!_placed && !_noNames) ...[
               EmdSlab(
                 children: [
                   EmdRow(

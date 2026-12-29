@@ -15,9 +15,19 @@ import 'nu_ward_screen.dart';
 List<EmdScreen> nurseScreens() => [
   EmdScreen('nuWard', '/ward', (_) => const NuWardScreen(), wide: true),
   EmdScreen('nuBed', '/ward/bed/:id', (p) => NuBedScreen(id: p.id), sample: const {'id': '307'}),
-  EmdScreen('nuVitals', '/ward/vitals/:id', (p) => NuVitalsScreen(id: p.id), sample: const {'id': '307'}),
+  EmdScreen(
+    'nuVitals',
+    '/ward/vitals/:id',
+    (p) => NuVitalsScreen(id: p.id, name: p['name']),
+    sample: const {'id': '307'},
+  ),
   EmdScreen('nuGive', '/ward/give/:id', (p) => NuGiveScreen(id: p.id), sample: const {'id': '307'}),
-  EmdScreen('nuUse', '/ward/used/:id', (p) => NuUseScreen(id: p.id), sample: const {'id': '307'}),
+  EmdScreen(
+    'nuUse',
+    '/ward/used/:id',
+    (p) => NuUseScreen(id: p.id, name: p['name']),
+    sample: const {'id': '307'},
+  ),
   EmdScreen('nuRound', '/ward/medicines', (_) => const NuRoundScreen(), wide: true),
   EmdScreen('nuTheatre', '/theatre', (_) => const NuTheatreScreen(), wide: true),
   EmdScreen('nuStops', '/theatre/:id', (p) => NuStopsScreen(id: p.id), sample: const {'id': '310'}),

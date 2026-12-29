@@ -3,6 +3,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../app/words.dart';
+import '../../shared/care_page.dart';
 import 'people.dart';
 
 /// Who somebody is and when they came. The medical record is not here, and no setting brings it here.
@@ -20,7 +21,7 @@ class FdPersonScreen extends StatelessWidget {
         ];
     return EmdPage(
       head: EmdHead(p.name, sub: '${p.age}, ${w.sex(p.sex)}', leading: const BackKey()),
-      foot: EmdFoot(children: [EmdButton(w.deskBookVisit, onPressed: () => context.start('fdWeek'))]),
+      foot: EmdFoot(children: [EmdButton(w.deskBookVisit, onPressed: () => context.goTo('fdWeek'))]),
       children: [
         EmdKeys.big([
           KeyItem(w.callVerb, obj: Obj.phone, onPressed: () => context.toast(w.deskCallPretend)),

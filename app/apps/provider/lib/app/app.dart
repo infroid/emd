@@ -10,10 +10,13 @@ import '../shared/role.dart';
 import 'roles.dart';
 import 'words.dart';
 
-/// All apps for staff in one. Which one opens depends on the seat of the person, on the address in the browser, or on the build:
-/// `--dart-define=EMD_ROLE=nurse` makes an app of the nurse alone.
+/// The apps for staff. A build makes one of them ([StaffApp]) or all in one. Which screens it holds depends on the seat of the person, on
+/// the address in the browser, or on the build: `--dart-define=EMD_ROLE=nurse` makes an app of the ward nurse alone.
 class ProviderApp extends ConsumerStatefulWidget {
-  const ProviderApp({super.key, this.role, this.first});
+  const ProviderApp({super.key, this.app, this.role, this.first});
+
+  /// Null: the one this build was made for, or all in one.
+  final StaffApp? app;
 
   /// Null: as described above.
   final StaffRole? role;
@@ -28,6 +31,7 @@ class ProviderApp extends ConsumerStatefulWidget {
 class _ProviderAppState extends ConsumerState<ProviderApp> {
   static const _built = String.fromEnvironment('EMD_ROLE');
 
+  late final _app = widget.app ?? StaffApp.built;
   late final _start = _whereToBegin();
 
   StaffRole _whereToBegin() {
@@ -35,9 +39,12 @@ class _ProviderAppState extends ConsumerState<ProviderApp> {
     if (ref.read(farewellProvider) != null) return StaffRole.door;
     return widget.role ??
         StaffRole.values.where((r) => r.name == _built).firstOrNull ??
-        roleAt(widget.first ?? WidgetsBinding.instance.platformDispatcher.defaultRouteName) ??
+        _here(roleAt(widget.first ?? WidgetsBinding.instance.platformDispatcher.defaultRouteName)) ??
         StaffRole.door;
   }
+
+  /// An address of another app does not open in this one.
+  StaffRole? _here(StaffRole? role) => _app == null || _app.roles.contains(role) ? role : null;
 
   /// Before sign-in there is no session. A page behind a code gets one from the pretend server, as if the code had been typed.
   static bool _isOpen(StaffRole role) => role == StaffRole.door;
@@ -58,11 +65,12 @@ class _ProviderAppState extends ConsumerState<ProviderApp> {
     if (usesMock && !_isOpen(role) && ref.watch(sessionProvider) == null) return const SizedBox.shrink();
     return RoleScope(
       role,
+      app: _app,
       child: RepliesInBar(
         count: ref.watch(openRepliesProvider),
         child: EmdApp(
           key: ValueKey(role),
-          title: 'EMD Clinic',
+          title: _app == null ? 'EMD Clinic' : AppWordsEn().appName(_app.name),
           screens: app.screens,
           first: role == _start ? widget.first : firstOf(app.screens).path,
           words: frameWords,
@@ -72,7 +80,7 @@ class _ProviderAppState extends ConsumerState<ProviderApp> {
           tabs: (context) => _tabs(context, role),
           siblings: [
             if (isPreview)
-              for (final r in StaffRole.values)
+              for (final r in _app == null ? StaffRole.values : [StaffRole.door, ..._app.roles])
                 (
                   name: AppWordsEn().roleName(r.name),
                   chosen: r == role,

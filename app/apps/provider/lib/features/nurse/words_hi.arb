@@ -31,6 +31,7 @@
   "nurseSaveAndCall": "सेव करें, डॉक्टर बुलाएँ",
   "nurseSlip": "क्या यह सही है? फिर लिखें।",
   "nursePastLine": "इस वार्ड की सीमा से बाहर",
+  "nursePastUsual": "आम सीमा से बाहर",
   "nurseLastTime": "धूसर में: पिछली बार",
   "nurseRound": "{time} राउंड",
   "nurseNoDoses": "कोई खुराक बाकी नहीं",

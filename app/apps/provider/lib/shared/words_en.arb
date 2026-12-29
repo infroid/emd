@@ -111,7 +111,11 @@
     }
   },
   "more": "More",
-  "roleName": "{role, select, doctor{Doctor} consultant{Hospital doctor} desk{Front desk} owner{Owner} waitingRoom{Waiting room} nurse{Ward nurse} clinicNurse{Clinic nurse} lab{Lab} pathologist{Pathologist} scan{Scan room} pharmacy{Pharmacy} billing{Billing} store{Store} hospital{Hospital} headOffice{Head office} console{EMD console} patientPages{Patient pages} other{Sign in}}",
+  "roleName": "{role, select, doctor{Doctor} clinicDoctor{Clinic doctor} consultant{Hospital doctor} homeDoctor{Home-visit doctor} desk{Front desk} hospitalDesk{Hospital reception} owner{Owner} hospitalOwner{Hospital owner} waitingRoom{Waiting room} nurse{Ward nurse} clinicNurse{Clinic nurse} ownNurse{Private nurse} homeNurse{Home nurse} lab{Lab} pathologist{Pathologist} scan{Scan room} pharmacy{Pharmacy} billing{Billing} store{Store} hospital{Hospital manager} headOffice{Head office} console{EMD console} patientPages{Patient pages} other{Sign in}}",
+  "appName": "{app, select, owner{EMD Owner} reception{EMD Reception} doctor{EMD Doctor} nurse{EMD Nurse} other{EMD Clinic}}",
+  "appFor": "{app, select, owner{The whole clinic or hospital} reception{Queue, bookings, bills} doctor{Patients and prescriptions} nurse{Ward, clinic or home} other{}}",
+  "placeOfWork": "{role, select, doctor{My own practice} clinicDoctor{Small clinic} consultant{Hospital} homeDoctor{At home} ownNurse{On my own} clinicNurse{Small clinic} nurse{Hospital} homeNurse{Home-care team} desk{Clinic} hospitalDesk{Hospital} owner{Clinic} hospitalOwner{Hospital} headOffice{Several branches} pathologist{Lab reports} scan{Scans} lab{Lab} billing{Billing} pharmacy{Pharmacy} hospital{Hospital manager} store{Store} other{}}",
+  "placeHolds": "{role, select, doctor{Queue, fees, web page} clinicDoctor{Queue, follow-ups} consultant{Ward round, queue} homeDoctor{Visits, directions} ownNurse{Requests, visits, fees} clinicNurse{Vitals, supplies} nurse{Beds, medicines, theatre} homeNurse{Planned visits, supplies} desk{Queue, bookings, calls} hospitalDesk{Queue, stays, bills} owner{Money, people, prices} hospitalOwner{Every department} headOffice{Counts and rules} pathologist{Check and sign} scan{Form F, reports} lab{Samples, results} billing{Bills, stays, claims} pharmacy{Counter, refills, stock} hospital{Beds, duty, theatre} store{Stock, orders} other{}}",
   "send": "Send",
   "callVerb": "Call",
   "next": "Next",

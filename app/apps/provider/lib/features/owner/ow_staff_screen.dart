@@ -24,7 +24,7 @@ class _OwStaffScreenState extends ConsumerState<OwStaffScreen> with Picks {
     final w = context.words;
     return CarePage(
       w.ownerPeople,
-      root: RoleScope.of(context) == StaffRole.owner,
+      root: true,
       value: ref.watch(staffProvider),
       retry: () => ref.invalidate(staffProvider),
       numbers: (all) => context.wide
