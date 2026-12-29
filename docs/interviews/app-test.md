@@ -49,8 +49,16 @@ One phone for all eight, else you compare phones and not people. Borrow one befo
 
 Steps for the app file:
 
-1. Remove an older build of the app first, else the phone may refuse the new one.
-2. Send the two files, *EaseMyDisease-build-2* (patient, 44 MB) and *EMD-Clinic-build-2* (40 MB), to the phone by cable or your own Drive. Do not post them anywhere, and do not put them in this public repo.
+1. Remove builds 1 and 2 first, if the phone has them. It refuses a newer one over them. Build 3 and later install over each other.
+2. Send these files to the phone by cable or your own Drive. Do not post them anywhere, and do not put them in this public repo.
+
+   | File | For | Size |
+   |---|---|---|
+   | *EaseMyDisease-build-5* | Patients | 45 MB |
+   | *EMD-Doctor-build-5* | Doctors, and task 5 of the patients | 44 MB |
+   | *EMD-Reception-build-5* | The helper in task 2 | 44 MB |
+
+   The Owner and Nurse apps are not part of this test.
 3. Tap a file, allow "install unknown apps" for the app you opened it from, and install.
 4. Switch that permission off again.
 
@@ -58,13 +66,13 @@ The files have no permission to use the internet, so nothing that people type ca
 
 Google already blocks unknown apps in four countries, not in India. The rest of the world follows in 2027 ([Google's questions page](https://developer.android.com/developer-verification/guides/faq), checked 28 Dec 2026). If the phone refuses, installing by cable with Google's `adb` tool stays allowed.
 
-Build 2 is made from pull requests 16 and 17 (`b26b190`). The files are in the project files, folder `app-test`, never in this repo. Note the build number on each sheet.
+Build 5 is made from pull request 19 (`816d9a6`), which holds all app changes so far. The files are in the project files, folder `five-apps/apk`, the pictures in `app-test`, never in this repo. Note the build number on each sheet.
 
 **Hold the word SAMPLE in the top corner** to open the test panel. It switches Hindi, clear edges, offline and more, and opens any screen.
 
-- **Before each patient:** in the clinic app hold SAMPLE and choose *Patient pages*. Hold it again and choose *pxCheckin* at the bottom of the list. Now task 5 is ready, and Hindi has to be on here too.
-- **For the helper in task 2:** in the clinic app hold SAMPLE and choose *Front desk*.
-- **For a doctor:** just open the clinic app. It starts at the first page.
+- **Before each patient:** in the Doctor app hold SAMPLE and choose *Doctor*. Hold it again and choose *pxCheckin* further down the list. Now task 5 is ready. For Hindi, press *हि* on that page.
+- **For the helper in task 2:** in the Reception app hold SAMPLE and choose *Front desk*.
+- **For a doctor:** just open the Doctor app. It starts at the first page.
 
 **Between two people**, swipe the app away and open it again. Everything they typed is gone.
 
@@ -74,7 +82,7 @@ The [tech page](../architecture.md) names this as its open risk: nobody has time
 
 - [ ] The app opens in under 3 seconds (goal in the PRD)
 - [ ] Home, Medicines and Records scroll without jerks
-- [ ] Every task below can be done. On 29 Dec 2026 all 13 worked in automated taps on the finished screens, not on a phone
+- [ ] Every task below can be done. On 30 Dec 2026 all 13 worked in automated taps on the code of build 5, in English, not on a phone
 - [ ] Next to a window you can still read the small grey words
 - [ ] In flight mode nothing breaks
 - [ ] Call 112 in the app opens nothing on the phone. If the phone's own dialler opens, do not use this build: a phone without a SIM card can still reach 112
@@ -148,6 +156,7 @@ Set before the first talk, so that nobody bends the rule afterwards 🟡.
 | Anyone gets **No** or **Wrong but sure** on a 🔴 task | Stop, fix, go on with a new build. Note which build each person had |
 | 2 or more patients, or 2 or more doctors, are not **Alone** on the same task | That screen is redesigned |
 | Of all the parts to press, people find under 80% in the soft pictures, or 10 points fewer than in the clear ones | Clear edges become the usual look |
+| 2 or more patients look somewhere else first than at the ring on Home for their medicines (task 3) | Medicines gets its own place in the bottom bar |
 | 2 or more people point at the same thing that does nothing | It becomes flat, or it starts to do something |
 | 2 or more people hold the phone closer or ask for larger letters | The usual letters get larger |
 | Fewer than 6 of 8 explain the ring, or the dot | It goes, a plain number takes its place |
