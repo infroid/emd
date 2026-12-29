@@ -6,7 +6,7 @@ _29 December 2026. Each app was judged as the person who uses it: can they finis
 
 | App | Finish a normal day? | What stops the person first |
 |---|---|---|
-| [Doctor](#1-doctor-app) | **Own practice: almost.** Hospital: no | No printed or reopened prescription, no place for today's vitals, an allergy is not checked on ward orders |
+| [Doctor](#1-doctor-app) | **Own practice: almost.** Hospital: no | The allergy check knows only penicillin, no printed or reopened prescription, no place for today's vitals |
 | [Reception](#2-reception-app) | **Clinic: almost.** Hospital: no | Cannot look up a patient, a booking loses the phone number, only one made-up patient can be admitted |
 | [Nurse](#3-nurse-app) | **Home visits: almost.** Clinic and ward: no | A clinic nurse cannot type weight or sugar, and a very high BP reaches nobody |
 | [Hospital Owner](#4-hospital-owner-app) | **Clinic: glance only.** Hospital: no | Numbers cannot be opened, there is no month, a hospital shows the takings of a clinic |
@@ -14,14 +14,15 @@ _29 December 2026. Each app was judged as the person who uses it: can they finis
 
 **Do first** (Phase 1, the solo clinic, in this order):
 
-1. Print, reopen and correct a signed prescription ([D2](#1-doctor-app)).
-2. Today's vitals, complaint and examination in the visit (D3), and a page for a child (D4).
-3. The way from the clinic to the app: code, live queue, right name (A1, A2, A3).
-4. Look up a patient at the desk, and keep the phone number of a booking (R1, R2, R3).
-5. Act on a dangerous result, and see it on the first page (D6, A5).
-6. One set of made-up people that agrees with itself, before any real user tests the apps (A6).
+1. An allergy check that knows more than penicillin ([D23](#1-doctor-app)).
+2. Print, reopen and correct a signed prescription (D2).
+3. Today's vitals, complaint and examination in the visit (D3), and a page for a child (D4).
+4. The way from the clinic to the app: code, live queue, right name (A1, A2, A3).
+5. Look up a patient at the desk, and keep the phone number of a booking (R1, R2, R3).
+6. Act on a dangerous result, and see it on the first page (D6, A5).
+7. One set of made-up people that agrees with itself, before any real user tests the apps (A6).
 
-**Faults that could hurt somebody** ⚕: a ward order ignores an allergy (D1), a very high BP in the clinic reaches nobody (N2), a dangerous result can be put away without a call (D6), a child has no weight for the dose (D4). D1 and N2 come before any hospital or clinic nurse sees the app.
+**Faults that could hurt somebody** ⚕: the clinic lets a sulfa medicine through for a sulfa allergy (D23), a ward order has no allergy check (D1), a very high BP in the clinic reaches nobody (N2), a dangerous result can be put away without a call (D6), a child has no weight for the dose (D4). D23 comes before any doctor writes a real prescription, D1 and N2 before a ward or a clinic nurse uses the app.
 
 ## How to read this
 
@@ -71,13 +72,14 @@ flowchart LR
 ```
 Red: no screen. Yellow: only a part.
 
-**Good, keep it:** the next patient is always on top. The draft shows the words each line came from. A changed dose must be confirmed before signing. Amoxicillin is refused for a penicillin allergy in the clinic (ran). "Clashes between medicines are not checked" is said openly. The fee can be free for a follow-up.
+**Good, keep it:** the next patient is always on top. The draft shows the words each line came from. A changed dose must be confirmed before signing. Amoxicillin is refused for a penicillin allergy in the clinic (ran), but see D23. "Clashes between medicines are not checked" is said openly. The fee can be free for a follow-up.
 
 ### Findings
 
 | No. | Level | Phase | What the doctor meets | Complete when |
 |---|---|---|---|---|
-| D1 | **Stops** | 3 | **A ward order ignores the allergy** ⚕. Kavita Joshi has "Sulfa allergy" in red. Cotrimoxazole, a sulfa medicine, was ordered and signed without a question (ran). The clinic's prescription has this check, the ward does not | The same check as in the clinic, before signing |
+| D1 | **Stops** | 3 | **A ward order ignores the allergy** ⚕. Kavita Joshi has "Sulfa allergy" in red. Cotrimoxazole, a sulfa medicine, was ordered and signed without a question (ran). The ward has no check at all | The sulfa and cotrimoxazole case is stopped before signing, and so is each other family in D23 |
+| D23 | **Stops** | 1 | **The clinic's allergy check knows one family only, penicillin** ⚕. With "Sulfa allergy" on the page, cotrimoxazole got "Name search: no Sulfa" and "Ready for you to sign" (ran). Other allergies are found only when the medicine has the same word in its name, and brand names are not checked. "No Sulfa" reads as "safe". _Partly known_ | A list of allergy families and brands that a clinician has checked. For any other allergy the page says "not checked", never "no" |
 | D2 | **Stops** | 1 | **A signed prescription is gone.** After signing there is only a code, "Next patient" and "See it as Sunita". No print, no way to open it again, no way to correct a mistake. Many patients want paper, and the plan promises it (FR-25, FR-37, FR-40) | Print on the clinic's letterhead, open from the patient's page, "Correct it" makes a new version |
 | D3 | **Stops** | 1 | **Nowhere to write today's BP, weight, sugar or temperature**, the complaint, or what was found. "Vitals" shows only the last values | A vitals page and two lines: complaint, examination. Both on the print |
 | D4 | **Stops** | 1 | **A child is treated as a small adult.** Kavya is 8. The screen asks whether "Kavya agrees to recording" ⚖. No parent's name, no weight for the dose ⚕, no growth chart, no vaccines, though the desk books "Vaccine" | Parent agrees, weight first, growth and vaccine card |
@@ -106,7 +108,7 @@ Red: no screen. Yellow: only a part.
 |---|---|---|
 | `dxToday` | see who is next and what is urgent | Good. Add dangerous results (D6), walk-in fields (D9), block time (D11) |
 | `dxConsult` | talk, look, write | Good for talking. Vitals, examination (D3), child (D4), targets (D7) |
-| `dxRx` | check, change, sign | Good. No print or second look (D2), no letters (D10) |
+| `dxRx` | check, change, sign | Clear, but the allergy check is thin (D23). No print or second look (D2), no letters (D10) |
 | `dxPatients` | find a patient | Name only (D8) |
 | `dxPatient` | know the person | Read only, nothing opens (D5) |
 | `dxPatientTrack` | see readings from home | Complete. "Not checked" is said clearly |
@@ -338,7 +340,7 @@ flowchart LR
 | P4 | Slows | 1 | A booking never asks why. The doctor sees a name without a reason | One line, may stay empty |
 | P5 | Slows | 1 | The list of doctors shows name, time and fee. No clinic, distance or language, no city to choose, though "Nearest" can be picked | These three in the row, a city on top |
 | P6 | Slows | 1 | **A fee of ₹49 "Platform, with GST" shows up only when paying**. Insurance takes ₹100 off in the same list, so the total is below the doctor's fee and nobody notices. The plan says the app is free ⚖ | No fee, or say it before the time is picked |
-| P7 | Slows | 2 | "HbA1c is due" leads to doctors, not to a test. No lab, no sample taken at home. [Apollo 24/7](https://apps.apple.com/in/app/apollo-247-health-medicine/id1496740273) offers it | Order the test the doctor wrote, or show labs near |
+| P7 | Slows | 3 | "HbA1c is due" leads to doctors, not to a test. No lab, no sample taken at home. [Apollo 24/7](https://apps.apple.com/in/app/apollo-247-health-medicine/id1496740273) offers it | Order the test the doctor wrote, or show labs near |
 | P8 | Slows | 1 | Doctors have ratings (4.9, 412 people) and "Top rated". The clinic's own web page forbids it: "No stars, no praise" ⚖ | One rule. Registration, years and languages instead |
 | P9 | Slows | 1 | _Medicines_ is not in the bottom bar. It is behind the ring on Home, behind Records or in Search | Ask in the app test whether people find it |
 | P10 | Slows | 2 | Insurance: no Ayushman Bharat (PM-JAY) card, though the hospital's billing has it | PM-JAY beside private insurance |
@@ -405,7 +407,7 @@ New pages, in the order they are needed. What is only a missing field or button 
 
 ## For people to decide
 
-- **Clinician ⚕:** D1, D4, D6, N2, N3, N15, and the limits already listed in `OPEN.md`.
+- **Clinician ⚕:** D1, D23 (the families), D4, D6, N2, N3, N15, and the limits already listed in `OPEN.md`.
 - **Lawyer ⚖:** D21 (Form F), R14 and R15 (H1 register, controlled medicines), N5 (orders by phone), P1 and D4 (a parent's consent), P6 and P8 (fee and ratings), P13 (laws named in the app).
 - **Aman:**
   1. Video, voice and chat visits: build the doctor's side, or offer only clinic visits in Phase 1. Recommended: only clinic visits, it is smaller and nobody pays for a visit that cannot happen.
