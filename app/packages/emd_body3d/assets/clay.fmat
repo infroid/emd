@@ -1,0 +1,57 @@
+// An organ: clay in its own soft colour. The light is painted into the vertex colours, so this stays cheap on weak phones.
+// Colour rgb: the tissue with its own creases. Colour a: how much the neighbours shade it while it lies in its place.
+material {
+  name: "Clay",
+  shading_model: unlit,
+  parameters: [
+    // How far it has gone quiet because another part is looked at, 0 to 1.
+    { name: "quiet", type: float, default: 0.0 },
+    // 1 while it lies in its place, 0 when it has come out to the viewer.
+    { name: "placed", type: float, default: 1.0 },
+    // The colour of a part that is quiet, linear.
+    { name: "calm", type: vec4, default: [0.72, 0.69, 0.80, 1.0] },
+    // 1 for arms and legs: the calm light of the figure instead of that of soft tissue. The same sums as in skin.fmat.
+    { name: "figure", type: float, default: 0.0 },
+    // A heartbeat: how far the upper and the lower rooms draw together, in metres of the body.
+    { name: "beat", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
+    // Middle of the heart and its half height, in metres of the body.
+    { name: "middle", type: vec4, default: [0.0, 0.0, 0.0, 1.0] },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    float up = (vertex.position.y - material_params.middle.y) / material_params.middle.w;
+    float lower = 1.0 - smoothstep(-0.15, 0.30, up);
+    float upper = smoothstep(-0.05, 0.25, up) * (1.0 - smoothstep(0.40, 0.75, up));
+    vec3 to = material_params.middle.xyz - vertex.position;
+    vec3 move = to * (material_params.beat.x * upper + material_params.beat.y * lower);
+    vertex.world_position += mat3(vertex.model_transform) * move;
+  }
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec4 own = GetVertexColor();
+    vec3 n = GetWorldNormal();
+    vec3 v = GetViewDirection();
+    float shade = mix(1.0, own.a, material_params.placed);
+    float grey = clamp(max(own.r, max(own.g, own.b)) * 2.2, 0.0, 1.0);
+    vec3 calm = material_params.calm.rgb * (0.35 + 0.65 * grey);
+    vec3 c = mix(own.rgb, calm, material_params.quiet * 0.85) * shade;
+    // One soft light from the top left, a faint one back from the right, a glow where the shadow begins, as in soft tissue.
+    vec3 key = vec3(-0.451, 0.621, 0.641);
+    float lit = pow(clamp(dot(n, key) * 0.5 + 0.5, 0.0, 1.0), 1.5);
+    float back = clamp(dot(n, vec3(0.838, -0.270, 0.473)), 0.0, 1.0);
+    float glow = lit * (1.0 - lit) * 4.0;
+    float edge = 1.0 - clamp(dot(n, v), 0.0, 1.0);
+    float shine = clamp(dot(n, normalize(key + v)), 0.0, 1.0);
+    vec3 sums = mix(vec3(0.30, 0.26, 0.34), vec3(1.16, 1.12, 1.10), lit);
+    sums += vec3(0.16, 0.13, 0.22) * back * back + vec3(0.13, 0.045, 0.04) * glow * glow;
+    vec3 calmer = mix(vec3(0.44, 0.43, 0.52), vec3(1.16), lit) + vec3(0.05, 0.045, 0.08) * back * back;
+    float third = edge * edge * edge;
+    vec3 gloss = (0.05 * pow(shine, 8.0) + 0.17 * pow(shine, 48.0) + vec3(0.085, 0.08, 0.09) * third) * shade;
+    c = c * mix(sums, calmer, material_params.figure) + mix(gloss, vec3(0.03 * third), material_params.figure);
+    material.base_color = vec4(c, 1.0);
+  }
+}

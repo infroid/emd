@@ -30,6 +30,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 - The pictures of the body: 27 objects (`design-system/art/set_anatomy.py`) and the shapes on the body map (`BodyShape`). They follow the plates of
   Gray's Anatomy (1918) where one is named, and what is commonly drawn elsewhere. No clinician has looked at them yet.
+- The body in 3D (`packages/emd_body3d`), woman and man, from the front, the side and the back. Shape and place follow the Human Reference Atlas
+  and BodyParts3D. The stomach comes from another person, and thin vessels and ureters are drawn thicker than in life. What to look at: the
+  place of each organ, the vessels of the heart, and whether showing the last measured pulse as a beating heart can mislead.
 - Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
 - Very high and very low readings. The code only knows the dial of a measure (`isOffDial`, `isFarOff`): a value outside of it is asked for
   once more, and then the app offers "Measure again", the doctor and 112. It names no illness and no amount. Oxygen has no lower end yet.
@@ -102,6 +105,8 @@ What a person has to decide or check before real patients use the apps. Clinical
   say before the yes (age, sex, area, reason; no name or address), and who is told where a nurse is when "Not safe" is pressed.
 - Records of two workplaces of one doctor stay apart. Head office sees numbers of a branch, never a patient.
 - Grievance Officer: 15 days, the bodies to complain to, the ABDM helpline 14477.
+- The body in 3D: the words of the credit line and where it stands (CC BY 4.0), the terms of the scan behind the brain (Allen Institute, ICBM),
+  and whether a body map that shows lab values counts as a medical device.
 - Alerts about a trend (`EMD_ALERTS`), as they may count as medical software.
 
 ## Hindi reader
