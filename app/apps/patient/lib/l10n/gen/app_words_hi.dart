@@ -3733,24 +3733,22 @@ class AppWordsHi extends AppWords {
   String get helpTitle => 'मदद';
 
   @override
-  String get helpSearch => 'सवाल खोजें';
+  String get helpSearch => 'सारे जवाबों में खोजें';
 
   @override
   String helpTopicName(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
-      'sos': 'आपात स्थिति',
-      'records': 'रिकॉर्ड',
-      'visits': 'मुलाकातें',
-      'other': 'खाता',
+      'medicines': 'दवाएँ',
+      'records': 'रिकॉर्ड और ABHA',
+      'visits': 'मुलाकात और भुगतान',
+      'sos': 'SOS कैसे काम करता है',
+      'other': 'खाता और गोपनीयता',
     });
     return '$_temp0';
   }
 
   @override
   String get helpEmergency => 'आपात स्थिति में 112 पर कॉल करें। जब तक कोई सेवा जवाब न दे, मदद पक्की नहीं है।';
-
-  @override
-  String get helpNotYet => 'जब तक कोई सेवा जवाब न दे, मदद पक्की नहीं है।';
 
   @override
   String get helpCall112 => '112 पर कॉल करें';
@@ -3771,7 +3769,7 @@ class AppWordsHi extends AppWords {
   String get helpClear => 'खोज हटाएँ';
 
   @override
-  String get helpReachUs => 'हमसे संपर्क';
+  String get helpReachUs => 'या हमसे बात करें';
 
   @override
   String get helpAskCall => 'कॉल मँगाएँ';
@@ -3828,9 +3826,6 @@ class AppWordsHi extends AppWords {
   String get helpHelloAny => 'नमस्ते।';
 
   @override
-  String get helpHow => 'हम क्या मदद करें?';
-
-  @override
   String helpAbout(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
       'sos': 'क्या यह SOS के बारे में है?',
@@ -3884,10 +3879,16 @@ class AppWordsHi extends AppWords {
   String get helpAttach => 'फ़ाइल जोड़ें';
 
   @override
-  String get helpNotConfirmed => 'भेजा गया या नहीं, पक्का नहीं';
+  String get helpTooLong => 'यह बहुत लंबा है। इसे हिस्सों में भेजें।';
 
   @override
-  String get helpTooLong => 'यह बहुत लंबा है। इसे हिस्सों में भेजें।';
+  String get helpAsk => 'आपको किसमें मदद चाहिए?';
+
+  @override
+  String helpAnswers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n जवाब', one: '1 जवाब');
+    return '$_temp0';
+  }
 
   @override
   String get homeMorning => 'सुप्रभात';
@@ -6336,8 +6337,6 @@ class AppWordsHi extends AppWords {
   String privacyRuleName(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'DPDP अधिनियम 2023',
-      'gdpr': 'GDPR',
-      'hipaa': 'HIPAA',
       'abdm': 'ABDM',
       'fhir': 'HL7 FHIR R4',
       'telemedicine': 'टेलीमेडिसिन',
@@ -6345,8 +6344,6 @@ class AppWordsHi extends AppWords {
       'consumer': 'उपभोक्ता नियम',
       'nhcx': 'NHCX',
       'cert': 'IT अधिनियम और CERT-In',
-      'iso': 'ISO 27001:2022',
-      'soc': 'SOC 2 Type II',
       'other': 'WCAG 2.1 AA',
     });
     return '$_temp0';
@@ -6356,8 +6353,6 @@ class AppWordsHi extends AppWords {
   String privacyRuleFull(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम',
-      'gdpr': 'General Data Protection Regulation',
-      'hipaa': 'Health Insurance Portability and Accountability Act',
       'abdm': 'आयुष्मान भारत डिजिटल मिशन',
       'fhir': 'Fast Healthcare Interoperability Resources',
       'telemedicine': 'टेलीमेडिसिन प्रैक्टिस गाइडलाइंस, भारत',
@@ -6365,8 +6360,6 @@ class AppWordsHi extends AppWords {
       'consumer': 'उपभोक्ता संरक्षण (ई-कॉमर्स) नियम, 2020',
       'nhcx': 'नेशनल हेल्थ क्लेम्स एक्सचेंज',
       'cert': 'सूचना प्रौद्योगिकी अधिनियम, 2000, और CERT-In निर्देश, 2022',
-      'iso': 'सूचना सुरक्षा प्रबंधन',
-      'soc': 'Service Organization Controls',
       'other': 'वेब कंटेंट एक्सेसिबिलिटी गाइडलाइंस, और भारत का IS 17802',
     });
     return '$_temp0';
@@ -6376,8 +6369,6 @@ class AppWordsHi extends AppWords {
   String privacyRuleSay(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'भारत',
-      'gdpr': 'यूरोपीय संघ',
-      'hipaa': 'अमेरिका',
       'abdm': 'भारत का रिकॉर्ड नेटवर्क',
       'fhir': 'साझा फ़ाइल फ़ॉर्मेट',
       'telemedicine': 'ऑनलाइन परामर्श',
@@ -6385,8 +6376,6 @@ class AppWordsHi extends AppWords {
       'consumer': 'कीमत और रिफ़ंड',
       'nhcx': 'बीमा क्लेम',
       'cert': 'साइबर हमले',
-      'iso': 'सुरक्षा का प्रबंधन',
-      'soc': 'सुरक्षा ऑडिट',
       'other': 'सबके इस्तेमाल लायक',
     });
     return '$_temp0';
@@ -6396,8 +6385,6 @@ class AppWordsHi extends AppWords {
   String privacyRuleWhat(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'भारत का डेटा सुरक्षा कानून।',
-      'gdpr': 'यह यूरोपीय संघ के लोगों के लिए है।',
-      'hipaa': 'अमेरिका के डॉक्टरों, बीमा कंपनियों और उनके साथ काम करने वालों के लिए।',
       'abdm': 'यह आपके रिकॉर्ड एक ABHA नंबर से जोड़ता है। वे सिर्फ़ आपकी सहमति से साझा होते हैं।',
       'fhir': 'स्वास्थ्य रिकॉर्ड का साझा फ़ॉर्मेट। ABDM भी यही इस्तेमाल करता है।',
       'telemedicine': 'ऑनलाइन डॉक्टर को दिखाने के भारत के नियम।',
@@ -6405,8 +6392,6 @@ class AppWordsHi extends AppWords {
       'consumer': 'ऑनलाइन बेचने वालों के लिए भारत के नियम।',
       'nhcx': 'बीमा कंपनियों को क्लेम भेजने का भारत का साझा सिस्टम।',
       'cert': 'डिजिटल डेटा सुरक्षित रखने का भारत का कानून।',
-      'iso': 'कंपनी की सुरक्षा के लिए एक अंतरराष्ट्रीय मानक।',
-      'soc': 'बाहर का ऑडिटर किसी सेवा को कैसे जाँचता है।',
       'other': 'ऐप, जिन्हें विकलांग लोग भी इस्तेमाल कर सकें।',
     });
     return '$_temp0';
@@ -6416,8 +6401,6 @@ class AppWordsHi extends AppWords {
   String privacyRuleAsks(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'पहले सीधी भाषा में सूचना\nसहमति वापस लेना उतना ही आसान\nदेखने, सुधारने और मिटाने के तरीके\nआपका चुना हुआ नॉमिनी\nडेटा लीक की खबर आपको और डेटा संरक्षण बोर्ड को\n18 से कम उम्र में माता-पिता की जाँची हुई सहमति',
-      'gdpr': 'आपके डेटा की कॉपी, साथ ले जाने के लिए\nकहने पर आपका डेटा मिटाना\nडेटा के बारे में बात करने के लिए कोई व्यक्ति',
-      'hipaa': 'स्वास्थ्य डेटा रखते और भेजते समय सुरक्षित\nसिर्फ़ ज़रूरतमंद को पहुँच\nकिसने क्या खोला, इसका लॉग\nसाझेदारों के साथ लिखित समझौता',
       'abdm': 'ABHA बनाना, जोड़ना और जाँचना\nहर रिकॉर्ड अपनी मुलाकात से जुड़ा\nरिकॉर्ड सिर्फ़ सहमति से लाना',
       'fhir': 'रिकॉर्ड, जिन्हें दूसरे सिस्टम पढ़ सकें\nकॉपी, जिसे आप कहीं और ले जा सकें',
       'telemedicine': 'पंजीकृत डॉक्टर, नाम, डिग्री और नंबर के साथ\nपहले आपकी उम्र और पहचान की जाँच\nरिकॉर्डिंग से पहले आपकी सहमति\nशेड्यूल X या नशीली दवाएँ नहीं\nसलाह डॉक्टर से, AI से कभी नहीं',
@@ -6425,9 +6408,6 @@ class AppWordsHi extends AppWords {
       'consumer': 'भुगतान से पहले टैक्स सहित पूरी कीमत\nबेचने वाले का नाम और रिफ़ंड की शर्तें\n48 घंटे में शिकायत की पुष्टि\nएक महीने में शिकायत का हल',
       'nhcx': 'क्लेम एक ही मानक रूप में\nबिना कागज़ कैशलेस मंज़ूरी\nक्लेम की स्थिति बीमा कंपनी से',
       'cert': 'हमले की रिपोर्ट 6 घंटे में\nलॉग 180 दिन तक भारत में\nहर साल बाहर से सुरक्षा ऑडिट',
-      'iso':
-          'जोखिम पता हों और उनकी तैयारी हो\nबदलाव नियम से हों\nसप्लायर और क्लाउड सेवाओं की जाँच\nहर साल बाहर से ऑडिट',
-      'soc': 'इंतज़ाम, जो इसे सुरक्षित, चालू और निजी रखें\nजाँच महीनों तक, एक दिन की नहीं',
       'other': 'हर शब्द पढ़ने लायक साफ़ रंग\nस्क्रीन रीडर के बोलने के लिए नाम\nअक्षर बड़े हों, फिर भी समाएँ',
     });
     return '$_temp0';
@@ -6437,7 +6417,6 @@ class AppWordsHi extends AppWords {
   String privacyRuleDo(String rule) {
     String _temp0 = intl.Intl.selectLogic(rule, {
       'dpdp': 'अपने डेटा अधिकार देखें',
-      'gdpr': 'गोपनीयता खोलें',
       'abdm': 'ABHA खोलें',
       'fhir': 'अपना डेटा एक्सपोर्ट करें',
       'telemedicine': 'डॉक्टर खोजें',
@@ -6561,7 +6540,7 @@ class AppWordsHi extends AppWords {
       'abdm': 'केवल आपकी ABDM सहमति पर',
       'contacts': 'आपके शुरू किए SOS में',
       'assistants': 'सिर्फ़ जो आप चुनें, 7 दिन तक',
-      'other': 'क्लाउड, SMS और भुगतान, हमारे लिए',
+      'other': 'क्लाउड, ईमेल और भुगतान, हमारे लिए',
     });
     return '$_temp0';
   }

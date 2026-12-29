@@ -10,7 +10,8 @@ import 'help_controller.dart';
 import 'widgets/reach_us.dart';
 import 'widgets/topics.dart';
 
-/// Answers to common questions, and the ways to reach somebody.
+/// What do you need help with? A press on a topic opens its answers. Below that the ways to reach somebody. 112 is not on this page: it is
+/// under "How SOS works", in the chat and on the SOS page (Aman, 29 December 2026).
 class HelpCenterScreen extends ConsumerStatefulWidget {
   const HelpCenterScreen({super.key});
 
@@ -37,21 +38,37 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
       head: EmdHead(w.helpTitle, leading: const BackKey()),
       foot: EmdFoot(children: [EmdButton(w.helpChat, onPressed: () => context.open('supportChat'))]),
       children: [
+        Words.title(w.helpAsk),
+        const Gap(),
         EmdSearch(w.helpSearch, controller: _find, onChanged: (_) => setState(() {})),
-        const Gap.s(),
-        const EmergencyLine(),
-        const Gap.s(),
+        const Gap.slab(),
         AsyncView(
           ref.watch(topics),
           onRetry: () => ref.invalidate(topics),
-          builder: (_, all) => typed.isEmpty ? TopicKeys(all) : _found(w, findQuestions(all, typed)),
+          builder: (_, all) => typed.isEmpty ? TopicRows(all) : _found(w, all, findQuestions(all, typed)),
         ),
         if (typed.isEmpty) const ReachUs(),
       ],
     );
   }
 
-  Widget _found(AppWords w, List<HelpQuestion> questions) => questions.isEmpty
-      ? EmdEmpty(w.helpNotFound, icon: EmdIcons.search, words: w.helpNotFoundWhy, action: w.helpClear, onAction: _clear)
-      : EmdSlab(children: [for (final q in questions) Answer(q, key: ValueKey(q.question))]);
+  Widget _found(AppWords w, List<HelpTopic> all, List<HelpQuestion> questions) {
+    if (questions.isEmpty) {
+      return EmdEmpty(
+        w.helpNotFound,
+        icon: EmdIcons.search,
+        words: w.helpNotFoundWhy,
+        action: w.helpClear,
+        onAction: _clear,
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // whoever looks for nothing but an emergency may be in one
+        if (all.any((t) => t.emergency && questions.every(t.questions.contains))) const EmergencyLine(),
+        EmdSlab(children: [for (final q in questions) Answer(q, key: ValueKey(q.question))]),
+      ],
+    );
+  }
 }

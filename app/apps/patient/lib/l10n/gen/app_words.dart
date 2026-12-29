@@ -5690,13 +5690,13 @@ abstract class AppWords {
   /// No description provided for @helpSearch.
   ///
   /// In en, this message translates to:
-  /// **'Search questions'**
+  /// **'Search all answers'**
   String get helpSearch;
 
   /// No description provided for @helpTopicName.
   ///
   /// In en, this message translates to:
-  /// **'{topic, select, sos{Emergencies} records{Records} visits{Visits} other{Account}}'**
+  /// **'{topic, select, medicines{Medicines} records{Records and ABHA} visits{Visits and payments} sos{How SOS works} other{Account and privacy}}'**
   String helpTopicName(String topic);
 
   /// No description provided for @helpEmergency.
@@ -5704,12 +5704,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'In an emergency, call 112. A request is not help until a service answers.'**
   String get helpEmergency;
-
-  /// No description provided for @helpNotYet.
-  ///
-  /// In en, this message translates to:
-  /// **'A request is not help until a service answers.'**
-  String get helpNotYet;
 
   /// No description provided for @helpCall112.
   ///
@@ -5750,7 +5744,7 @@ abstract class AppWords {
   /// No description provided for @helpReachUs.
   ///
   /// In en, this message translates to:
-  /// **'Reach us'**
+  /// **'Or talk to us'**
   String get helpReachUs;
 
   /// No description provided for @helpAskCall.
@@ -5843,12 +5837,6 @@ abstract class AppWords {
   /// **'Hi.'**
   String get helpHelloAny;
 
-  /// No description provided for @helpHow.
-  ///
-  /// In en, this message translates to:
-  /// **'How can we help?'**
-  String get helpHow;
-
   /// No description provided for @helpAbout.
   ///
   /// In en, this message translates to:
@@ -5903,17 +5891,23 @@ abstract class AppWords {
   /// **'Attach a file'**
   String get helpAttach;
 
-  /// No description provided for @helpNotConfirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'Not confirmed as sent'**
-  String get helpNotConfirmed;
-
   /// No description provided for @helpTooLong.
   ///
   /// In en, this message translates to:
   /// **'That is too long. Send it in parts.'**
   String get helpTooLong;
+
+  /// No description provided for @helpAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you need help with?'**
+  String get helpAsk;
+
+  /// No description provided for @helpAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 answer} other{{n} answers}}'**
+  String helpAnswers(int n);
 
   /// No description provided for @homeMorning.
   ///
@@ -9608,37 +9602,37 @@ abstract class AppWords {
   /// No description provided for @privacyRuleName.
   ///
   /// In en, this message translates to:
-  /// **'{rule, select, dpdp{DPDP Act 2023} gdpr{GDPR} hipaa{HIPAA} abdm{ABDM} fhir{HL7 FHIR R4} telemedicine{Telemedicine} pharmacy{Pharmacy rules} consumer{Consumer rules} nhcx{NHCX} cert{IT Act and CERT-In} iso{ISO 27001:2022} soc{SOC 2 Type II} other{WCAG 2.1 AA}}'**
+  /// **'{rule, select, dpdp{DPDP Act 2023} abdm{ABDM} fhir{HL7 FHIR R4} telemedicine{Telemedicine} pharmacy{Pharmacy rules} consumer{Consumer rules} nhcx{NHCX} cert{IT Act and CERT-In} other{WCAG 2.1 AA}}'**
   String privacyRuleName(String rule);
 
   /// No description provided for @privacyRuleFull.
   ///
   /// In en, this message translates to:
-  /// **'{rule, select, dpdp{Digital Personal Data Protection Act} gdpr{General Data Protection Regulation} hipaa{Health Insurance Portability and Accountability Act} abdm{Ayushman Bharat Digital Mission} fhir{Fast Healthcare Interoperability Resources} telemedicine{Telemedicine Practice Guidelines, India} pharmacy{Drugs and Cosmetics Act, Schedules H and H1} consumer{Consumer Protection (E-Commerce) Rules, 2020} nhcx{National Health Claims Exchange} cert{Information Technology Act, 2000, and CERT-In Directions, 2022} iso{Information security management} soc{Service Organization Controls} other{Web Content Accessibility Guidelines, and India’s IS 17802}}'**
+  /// **'{rule, select, dpdp{Digital Personal Data Protection Act} abdm{Ayushman Bharat Digital Mission} fhir{Fast Healthcare Interoperability Resources} telemedicine{Telemedicine Practice Guidelines, India} pharmacy{Drugs and Cosmetics Act, Schedules H and H1} consumer{Consumer Protection (E-Commerce) Rules, 2020} nhcx{National Health Claims Exchange} cert{Information Technology Act, 2000, and CERT-In Directions, 2022} other{Web Content Accessibility Guidelines, and India’s IS 17802}}'**
   String privacyRuleFull(String rule);
 
   /// No description provided for @privacyRuleSay.
   ///
   /// In en, this message translates to:
-  /// **'{rule, select, dpdp{India} gdpr{European Union} hipaa{United States} abdm{India’s record network} fhir{Shared file format} telemedicine{Online visits} pharmacy{Selling medicines} consumer{Prices and refunds} nhcx{Insurance claims} cert{Cyber attacks} iso{Managing security} soc{Security audit} other{Usable by everyone}}'**
+  /// **'{rule, select, dpdp{India} abdm{India’s record network} fhir{Shared file format} telemedicine{Online visits} pharmacy{Selling medicines} consumer{Prices and refunds} nhcx{Insurance claims} cert{Cyber attacks} other{Usable by everyone}}'**
   String privacyRuleSay(String rule);
 
   /// No description provided for @privacyRuleWhat.
   ///
   /// In en, this message translates to:
-  /// **'{rule, select, dpdp{India’s data protection law.} gdpr{It covers people in the EU.} hipaa{For care partners in the US: doctors, insurers and those who work for them.} abdm{It links your records to one ABHA number. They are shared only with your consent.} fhir{The common format for health records. ABDM uses it too.} telemedicine{India’s rules for seeing a doctor online.} pharmacy{Who may sell medicines, and which need a prescription.} consumer{India’s rules for anyone who sells online.} nhcx{India’s shared system for sending claims to insurers.} cert{India’s law on keeping digital data safe.} iso{An international standard for security in a company.} soc{How an outside auditor tests a service.} other{Apps that people with disabilities can use.}}'**
+  /// **'{rule, select, dpdp{India’s data protection law.} abdm{It links your records to one ABHA number. They are shared only with your consent.} fhir{The common format for health records. ABDM uses it too.} telemedicine{India’s rules for seeing a doctor online.} pharmacy{Who may sell medicines, and which need a prescription.} consumer{India’s rules for anyone who sells online.} nhcx{India’s shared system for sending claims to insurers.} cert{India’s law on keeping digital data safe.} other{Apps that people with disabilities can use.}}'**
   String privacyRuleWhat(String rule);
 
   /// No description provided for @privacyRuleAsks.
   ///
   /// In en, this message translates to:
-  /// **'{rule, select, dpdp{A plain notice first\nWithdrawing as easy as agreeing\nWays to see, correct and erase\nSomeone you name to act for you\nLeaks told to you and the Data Protection Board\nA parent’s verified consent under 18} gdpr{A copy of your data to take with you\nYour data erased when you ask\nSomeone to reach about your data} hipaa{Health data kept safe, stored or sent\nAccess only for those who need it\nA log of who opened what\nA signed agreement with partners} abdm{ABHA created, linked and checked\nEach record linked to its visit\nRecords fetched only with consent} fhir{Records other systems can read\nA copy you can take elsewhere} telemedicine{A registered doctor, with name, degree and number\nYour age and identity checked first\nYour consent before any recording\nNo Schedule X or narcotic drugs\nAdvice from a doctor, never from AI} pharmacy{Sale only by licensed pharmacies\nA pharmacist’s check on every order\nA prescription for Schedule H and H1\nGenerics only from licensed makers} consumer{Full price with taxes before you pay\nThe seller’s name and refund terms\nComplaints confirmed in 48 hours\nComplaints settled within a month} nhcx{Claims sent in one standard form\nCashless approval without paper\nClaim status from the insurer} cert{Attacks reported within 6 hours\nLogs kept in India for 180 days\nA yearly security audit from outside} iso{Risks that are known and planned for\nChanges made in a controlled way\nChecks on suppliers and cloud services\nYearly audits from outside} soc{Controls that keep it secure, running and private\nA test over months, not on one day} other{Enough contrast to read every word\nNames for screen readers to speak\nText that can grow and still fit}}'**
+  /// **'{rule, select, dpdp{A plain notice first\nWithdrawing as easy as agreeing\nWays to see, correct and erase\nSomeone you name to act for you\nLeaks told to you and the Data Protection Board\nA parent’s verified consent under 18} abdm{ABHA created, linked and checked\nEach record linked to its visit\nRecords fetched only with consent} fhir{Records other systems can read\nA copy you can take elsewhere} telemedicine{A registered doctor, with name, degree and number\nYour age and identity checked first\nYour consent before any recording\nNo Schedule X or narcotic drugs\nAdvice from a doctor, never from AI} pharmacy{Sale only by licensed pharmacies\nA pharmacist’s check on every order\nA prescription for Schedule H and H1\nGenerics only from licensed makers} consumer{Full price with taxes before you pay\nThe seller’s name and refund terms\nComplaints confirmed in 48 hours\nComplaints settled within a month} nhcx{Claims sent in one standard form\nCashless approval without paper\nClaim status from the insurer} cert{Attacks reported within 6 hours\nLogs kept in India for 180 days\nA yearly security audit from outside} other{Enough contrast to read every word\nNames for screen readers to speak\nText that can grow and still fit}}'**
   String privacyRuleAsks(String rule);
 
   /// No description provided for @privacyRuleDo.
   ///
   /// In en, this message translates to:
-  /// **'{rule, select, dpdp{Use your data rights} gdpr{Open privacy} abdm{Open ABHA} fhir{Export your data} telemedicine{Find a doctor} pharmacy{Open pharmacy} consumer{Make a complaint} other{See your claims}}'**
+  /// **'{rule, select, dpdp{Use your data rights} abdm{Open ABHA} fhir{Export your data} telemedicine{Find a doctor} pharmacy{Open pharmacy} consumer{Make a complaint} other{See your claims}}'**
   String privacyRuleDo(String rule);
 
   /// No description provided for @privacyRuleAsksFor.
@@ -9728,7 +9722,7 @@ abstract class AppWords {
   /// No description provided for @privacyNoticeToWhen.
   ///
   /// In en, this message translates to:
-  /// **'{who, select, care{Only what the task needs} abdm{Only under your ABDM consent} contacts{During an SOS you start} assistants{Only what you pick, for 7 days} other{Cloud, SMS and payments, for us}}'**
+  /// **'{who, select, care{Only what the task needs} abdm{Only under your ABDM consent} contacts{During an SOS you start} assistants{Only what you pick, for 7 days} other{Cloud, email and payments, for us}}'**
   String privacyNoticeToWhen(String who);
 
   /// No description provided for @privacyNoticeKept.

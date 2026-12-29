@@ -6,12 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 
-/// People to talk to: our team, the helpline of ABDM, and the Grievance Officer.
+/// For who wants to talk to somebody: a call back from our team, and the Grievance Officer. The chat is the button of the page.
 class ReachUs extends ConsumerWidget {
   const ReachUs({super.key});
-
-  /// The free helpline of the Ayushman Bharat Digital Mission. For a lawyer to confirm before each release.
-  static const _abdm = '14477';
 
   Future<void> _askForCall(BuildContext context, WidgetRef ref) async {
     final w = context.words;
@@ -41,20 +38,13 @@ class ReachUs extends ConsumerWidget {
         EmdKeys([
           KeyItem(w.helpAskCall, obj: Obj.phone, say: w.helpSayAskCall, onPressed: () => _askForCall(context, ref)),
           KeyItem(
-            w.helpAbdm,
-            obj: Obj.headset,
-            sub: w.helpAbdmFree,
-            say: w.helpSayAbdm,
-            onPressed: () => ref.read(phoneToolsProvider).call(_abdm),
-          ),
-          KeyItem(
             w.helpComplaint,
             obj: Obj.letter,
             sub: days == null ? null : w.helpDays(days),
             say: days == null ? null : w.helpSayComplaint(days),
             onPressed: () => context.open('grievance'),
           ),
-        ], columns: 3),
+        ], columns: 2),
       ],
     );
   }

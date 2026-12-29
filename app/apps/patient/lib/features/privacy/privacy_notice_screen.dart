@@ -39,6 +39,8 @@ class _PrivacyNoticeScreenState extends ConsumerState<PrivacyNoticeScreen> {
   @override
   Widget build(BuildContext context) => ReadInEither((context, languageKey) {
     final w = context.words, terms = _kind == NoticeKind.termsOfUse;
+    // watched for both texts: a text that nobody watches is let go of before "Read the full terms" has it
+    final version = ref.watch(textInForceProvider(_kind)).value?.version;
     return EmdPage(
       head: EmdHead(w.privacyNoticeTitle, leading: const BackKey(), trailing: [languageKey]),
       foot: terms
@@ -58,11 +60,7 @@ class _PrivacyNoticeScreenState extends ConsumerState<PrivacyNoticeScreen> {
         if (terms)
           const TermsView()
         else
-          NoticeView(
-            signedIn: ref.watch(sessionProvider) != null,
-            version: ref.watch(textInForceProvider(_kind)).value?.version,
-            onRead: () => _read(context),
-          ),
+          NoticeView(signedIn: ref.watch(sessionProvider) != null, version: version, onRead: () => _read(context)),
       ],
     );
   });
