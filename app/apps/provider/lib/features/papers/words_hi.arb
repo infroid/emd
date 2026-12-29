@@ -53,5 +53,14 @@
   "papersSummaryGoes": "सारांश साथ जाता है",
   "papersIllnessNotNamed": "बीमारी का नाम नहीं, जब तक मरीज़ न कहे",
   "papersSignPrint": "हस्ताक्षर करें और प्रिंट करें",
-  "papersCode": "मरीज़ के ऐप के लिए कोड"
+  "papersCode": "मरीज़ के ऐप के लिए कोड",
+  "papersRead": "पढ़ें और हस्ताक्षर करें",
+  "papersNotSigned": "अभी हस्ताक्षर नहीं हुए",
+  "papersThePatient": "मरीज़",
+  "papersExamined": "मैंने {day} को {name} की जाँच की।",
+  "papersAdviseRest": "{n, plural, =1{{from} को आराम की सलाह है।} other{{n} दिन आराम की सलाह है, {from} से {to} तक।}}",
+  "papersMayReturn": "{day} से काम या स्कूल जाना ठीक है।",
+  "papersFitFor": "मेरी राय में {name} आज इसके लिए ठीक हैं:",
+  "papersToWhom": "{to} के लिए",
+  "papersPleaseSee": "कृपया {name} को देखें। मेरा सवाल:"
 }

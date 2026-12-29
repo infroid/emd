@@ -99,5 +99,6 @@
   "setupPersonIn": "{name} सूची में हैं",
   "setupOnNumber": "इस नंबर पर पहले से",
   "setupTyped": "{n} जोड़े गए",
-  "setupSaveNext": "सेव करें, फिर अगला"
+  "setupSaveNext": "सेव करें, फिर अगला",
+  "setupDropList": "सूची यहाँ छोड़ें"
 }

@@ -41,6 +41,11 @@ class _MgLicencesScreenState extends ConsumerState<MgLicencesScreen> with Busy {
     if (ends != null && mounted) await attempt(() => keep.renewed(l.name, ends));
   }
 
+  String _until(Licence l) {
+    final day = context.say.date(l.ends, year: true);
+    return l.paper == null ? day : context.words.hospitalWithPaper(day);
+  }
+
   @override
   Widget build(BuildContext context) {
     final w = context.words, today = context.say.now.indiaDay;
@@ -60,7 +65,7 @@ class _MgLicencesScreenState extends ConsumerState<MgLicencesScreen> with Busy {
                   EmdRow(
                     l.name,
                     obj: l.obj,
-                    sub: l.asked ? w.hospitalPaperAsked : context.say.date(l.ends, year: true),
+                    sub: l.asked ? w.hospitalPaperAsked : _until(l),
                     subTone: l.asked ? Tone.act : Tone.muted,
                     value: l.left(today) <= 90 ? '${l.left(today)}' : null,
                     unit: l.left(today) <= 90 ? w.hospitalDays : null,

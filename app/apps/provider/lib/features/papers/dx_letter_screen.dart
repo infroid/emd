@@ -9,7 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/role.dart';
 import 'letters_controller.dart';
+import 'widgets/letter_paper.dart';
 
 /// One letter: a few words of the doctor, a date, a signature. The illness is not named unless the doctor writes it. What a certificate has
 /// to say, and that none is dated back, is for a lawyer to confirm.
@@ -27,14 +29,33 @@ class _DxLetterScreenState extends ConsumerState<DxLetterScreen> with Busy {
   int _days = 3;
   String _words = '', _to = '';
 
+  Letter _letter(DateTime at) {
+    final seat = seatOf(RoleScope.of(context));
+    return Letter(
+      widget.id,
+      widget.kind,
+      at,
+      name: widget.name ?? '',
+      words: _words.trim(),
+      to: _to.trim(),
+      days: widget.kind == LetterKind.sick ? _days : 0,
+      doctor: seat.person,
+      place: seat.place,
+    );
+  }
+
+  /// On a phone the letter has no room beside the form. It is read as a whole first, then signed.
+  Future<void> _read() async {
+    final w = context.words, letter = _letter(ref.read(clockProvider).now());
+    final yes = await context.sheet<bool>(
+      (_) => LetterSheet(letter, act: w.papersSignPrint, icon: EmdIcons.pen, signed: false),
+    );
+    if ((yes ?? false) && mounted) await _sign();
+  }
+
   Future<void> _sign() async {
-    final w = context.words, today = ref.read(clockProvider).now().indiaDay;
-    final about = switch (widget.kind) {
-      LetterKind.sick => w.papersRestUntil(context.say.date(today.add(_days))),
-      LetterKind.fit => _words.trim(),
-      LetterKind.referral => _to.trim(),
-    };
-    final done = await attempt(() => ref.read(lettersProvider.notifier).sign(widget.id, widget.kind, about));
+    final w = context.words, letter = _letter(ref.read(clockProvider).now());
+    final done = await attempt(() => ref.read(lettersProvider.notifier).sign(letter));
     if (!done || !mounted) return;
     context
       ..toast(w.papersLetterSigned)
@@ -98,8 +119,14 @@ class _DxLetterScreenState extends ConsumerState<DxLetterScreen> with Busy {
               onChanged: (t) => setState(() => _words = t),
             ),
           ],
-          foot: [EmdButton(w.papersSignPrint, icon: EmdIcons.pen, onPressed: busy || !ready ? null : _sign)],
+          foot: [
+            if (context.wide)
+              EmdButton(w.papersSignPrint, icon: EmdIcons.pen, onPressed: busy || !ready ? null : _sign)
+            else
+              EmdButton(w.papersRead, icon: EmdIcons.pen, onPressed: busy || !ready ? null : _read),
+          ],
         ),
+        Pane([LetterPaper(_letter(ref.watch(nowProvider)), signed: false)], phone: false),
       ],
     );
   }

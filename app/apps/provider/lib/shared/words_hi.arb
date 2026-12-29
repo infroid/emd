@@ -257,5 +257,15 @@
   "tillPassBoth": "हम दोनों ने गिना",
   "tillPassed": "दराज़ अब {name} के पास है",
   "tillPassLast": "{name} ने {time} पर {sum} के साथ ली",
-  "operationBy": "ऑपरेशन कौन करेगा"
+  "operationBy": "ऑपरेशन कौन करेगा",
+  "fileChoose": "फ़ाइल चुनें",
+  "fileKinds": "{kinds}, {mb} MB तक",
+  "fileSending": "{n}% भेजी गई",
+  "fileAdded": "जोड़ दी गई",
+  "fileOffline": "नहीं भेजी गई। इंटरनेट नहीं है।",
+  "fileFault": "नहीं भेजी गई। काम नहीं हुआ।",
+  "fileWrongKind": "सिर्फ़ {kinds}",
+  "fileTooLarge": "{mb} MB से बड़ी है",
+  "fileTakeOut": "{name} हटाएँ",
+  "fileOneOnly": "एक बार में एक फ़ाइल"
 }

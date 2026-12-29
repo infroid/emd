@@ -61,10 +61,15 @@ class _BlClaimsScreenState extends ConsumerState<BlClaimsScreen> with Picks {
                 isOpen: context.wide ? (c) => c == now : null,
                 onOpen: (c) => pick(c.id, 'blClaim'),
                 columns: [
-                  EmdCol(w.billingWho, (c) => EmdCell(c.name, strong: true)),
-                  EmdCol(w.billingPayer, (c) => EmdCell(c.payer), from: 560),
-                  EmdCol(w.billingSum, (c) => EmdCell(context.say.rupees(c.rupees), end: true), end: true),
-                  EmdCol(w.billingSteps, ClaimWay.new),
+                  EmdCol(w.billingWho, (c) => EmdCell(c.name, strong: true), by: (c) => c.name),
+                  EmdCol(w.billingPayer, (c) => EmdCell(c.payer), from: 560, by: (c) => c.payer),
+                  EmdCol(
+                    w.billingSum,
+                    (c) => EmdCell(context.say.rupees(c.rupees), end: true),
+                    end: true,
+                    by: (c) => c.rupees,
+                  ),
+                  EmdCol(w.billingSteps, ClaimWay.new, by: (c) => c.stage.index),
                   EmdCol(w.billingNext, (c) => EmdCell(claimNews(context, c), tone: claimTone(c)), flex: 3),
                 ],
                 row: (c) => EmdRow(

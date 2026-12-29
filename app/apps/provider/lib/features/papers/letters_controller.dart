@@ -1,4 +1,3 @@
-import 'package:emd_data/emd_data.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,23 +14,53 @@ enum LetterKind {
   final Obj obj;
 }
 
-/// A letter that was signed for somebody.
+/// A letter for somebody, with all that stands in it: what was signed can be read again, word for word.
 @immutable
 class Letter {
-  const Letter(this.person, this.kind, this.signedAt, {this.about = ''});
-  final String person, about;
+  const Letter(
+    this.person,
+    this.kind,
+    this.at, {
+    this.name = '',
+    this.words = '',
+    this.to = '',
+    this.days = 0,
+    this.doctor = '',
+    this.place = '',
+  });
+
+  /// [words] are the doctor's own, [to] is whom a referral goes to.
+  final String person, name, words, to, doctor, place;
   final LetterKind kind;
-  final DateTime signedAt;
+
+  /// When it was signed.
+  final DateTime at;
+
+  /// How many days of rest, the first one is that of [at].
+  final int days;
+
+  /// It stands on every letter. A sample: it comes from the server with the sign-in.
+  String get registration => 'MMC-2011/XXXX';
 }
 
 final lettersProvider = AsyncNotifierProvider<LettersKeeper, List<Letter>>(LettersKeeper.new);
 
 class LettersKeeper extends SampleDesk<List<Letter>> {
   @override
-  List<Letter> filled() => [Letter('sunita', LetterKind.referral, DateTime.utc(2026, 3, 2, 6, 30), about: 'Eye check')];
+  List<Letter> filled() => [
+    Letter(
+      'sunita',
+      LetterKind.referral,
+      DateTime.utc(2026, 3, 2, 6, 30),
+      name: 'Sunita Deshmukh',
+      words: 'Please check the eyes.',
+      to: 'Dr. Kavya Rao, eye clinic',
+      doctor: 'Dr. Meera Nair',
+      place: 'Nair Family Clinic',
+    ),
+  ];
   @override
   List<Letter> empty() => const [];
 
-  Future<void> sign(String person, LetterKind kind, String about) =>
-      change((all) => [Letter(person, kind, ref.read(clockProvider).now(), about: about), ...all]);
+  Future<void> sign(Letter letter) => change((all) => [letter, ...all]);
 }

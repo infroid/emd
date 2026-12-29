@@ -58,7 +58,46 @@ class RegisterKeeper extends SampleDesk<List<H1Line>> {
     _line(410, 11, 'Javed Ansari', 'Alprazolam 0.25 mg', 15, _neha, '3 Nana Peth, Pune'),
     _line(409, 11, 'Usha Gore', 'Zolpidem 5 mg', 10, _arjun, '22 Baner Road, Pune'),
     _line(408, 10, 'Vinod Hegde', 'Cefpodoxime 200 mg', 14, _arjun, '7 Aundh, Pune'),
+    for (var no = 407; no > 337; no--) _older(no),
   ];
+
+  /// The weeks before: made up from the number of the line, seven on a day.
+  static H1Line _older(int no) {
+    const given = [
+      'Asha',
+      'Vikram',
+      'Farida',
+      'Nikhil',
+      'Pooja',
+      'Salim',
+      'Rekha',
+      'Joseph',
+      'Meena',
+      'Harish',
+      'Zoya',
+    ];
+    const family = ['Kale', 'More', 'Sayyed', 'Rao', 'Bhosale', 'Dsouza', 'Joshi', 'Patil', 'Mehta'];
+    const medicines = [
+      ('Cefixime 200 mg', 10),
+      ('Levofloxacin 500 mg', 5),
+      ('Cefpodoxime 200 mg', 10),
+      ('Cefdinir 300 mg', 10),
+      ('Tramadol 50 mg', 6),
+    ];
+    const roads = ['Karve Road', 'Baner Road', 'Nana Peth', 'Aundh', 'Paud Road'];
+    final (medicine, count) = medicines[no % medicines.length];
+    return H1Line(
+      no,
+      Day(2026, 6, 10).add((no - 408) ~/ 7),
+      '${given[no % given.length]} ${family[no % family.length]}',
+      medicine,
+      count,
+      no.isEven ? _arjun : _neha,
+      address: '${no % 40 + 1} ${roads[no % roads.length]}, Pune',
+      kind: _kindOf(medicine),
+    );
+  }
+
   @override
   List<H1Line> empty() => const [];
 

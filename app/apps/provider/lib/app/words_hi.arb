@@ -29,5 +29,12 @@
   "refresh": "फिर लोड करें",
   "needsInternet": "इस पेज के लिए इंटरनेट चाहिए",
   "needsInternetToo": "इसके लिए इंटरनेट चाहिए",
-  "notLoaded": "लोड नहीं हुआ"
+  "notLoaded": "लोड नहीं हुआ",
+  "tableRange": "{of} में से {from} से {to}",
+  "tableAll": "सभी {n} दिख रहे हैं",
+  "tableBefore": "पिछला पेज",
+  "tableNext": "अगला पेज",
+  "tableSort": "{column} से क्रम में लगाएँ",
+  "tableUp": "{column}, बढ़ते क्रम में",
+  "tableDown": "{column}, घटते क्रम में"
 }

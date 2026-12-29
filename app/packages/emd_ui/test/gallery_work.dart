@@ -51,7 +51,23 @@ class ComputerPage extends StatelessWidget {
           child: EmdPage.whole(
             head: EmdWideHead('Ward 3', sub: '12 June', numbers: [('9', 'in'), ('2', 'free')]),
             body: EmdPanes([
-              EmdPane(flex: 3, children: [_Samples()]),
+              EmdPane(
+                flex: 3,
+                children: [
+                  _Samples(),
+                  Gap(),
+                  EmdDrop(
+                    'Drop the patient list here',
+                    sub: 'Excel or CSV, up to 10 MB',
+                    action: 'Choose a file',
+                    onPressed: _nothing,
+                  ),
+                  Gap(),
+                  EmdDrop('Let go to add it', action: 'Choose a file', over: true, onPressed: _nothing),
+                  Gap(),
+                  EmdPager(from: 25, of: 312, onChanged: _ignore),
+                ],
+              ),
               EmdPane(
                 flex: 2,
                 foot: [EmdButton('Give the bed', onPressed: _nothing)],
@@ -66,6 +82,49 @@ class ComputerPage extends StatelessWidget {
 }
 
 void _nothing() {}
+void _ignore(int from) {}
+
+/// Files on their way, and a letter.
+class PapersPage extends StatelessWidget {
+  const PapersPage({super.key});
+
+  @override
+  Widget build(BuildContext context) => const EmdPage(
+    head: EmdHead('Papers'),
+    children: [
+      EmdSlab(
+        children: [
+          EmdUpload('patients.xlsx', words: '62% sent', share: .62, stop: 'Take out patients.xlsx', onStop: _nothing),
+          EmdUpload(
+            'cbc-report.pdf',
+            words: 'Added',
+            state: UploadState.done,
+            stop: 'Take out cbc-report.pdf',
+            onStop: _nothing,
+          ),
+          EmdUpload(
+            'chest-xray.jpg',
+            words: 'Not sent. No internet.',
+            state: UploadState.failed,
+            obj: Obj.photo,
+            retry: 'Try again',
+            onRetry: _nothing,
+            stop: 'Take out chest-xray.jpg',
+            onStop: _nothing,
+          ),
+        ],
+      ),
+      Gap.slab(),
+      EmdProse([
+        ProsePart.head('What we keep'),
+        ProsePart('Your visits, prescriptions and reports stay with the clinic that wrote them.'),
+        ProsePart.part('You can'),
+        ProsePart.points(['see everything that is kept about you', 'take it with you as a file']),
+        ProsePart.quote('Nobody else sees a report until you say yes.'),
+      ]),
+    ],
+  );
+}
 
 class _Beds extends StatelessWidget {
   const _Beds();

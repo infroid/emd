@@ -116,5 +116,15 @@
   "hospitalServiced": "The engineer was here",
   "hospitalServicedBy": "Who did it?",
   "hospitalPast": "Done before",
-  "hospitalRounds": "Earlier rounds"
+  "hospitalRounds": "Earlier rounds",
+  "hospitalDropPaper": "Drop the paper here",
+  "hospitalWithPaper": "{day}, with paper",
+  "@hospitalWithPaper": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "hospitalAddScan": "Add the paper"
 }

@@ -263,6 +263,42 @@ class DesignReader {
           },
       ]),
       EmdTable() => _table(e, w),
+      EmdPager() => node('Pager', {
+        'from': '${w.from + 1}',
+        'size': '${w.size}',
+        'of': '${w.of}',
+        'words': TableScope.of(e).range(w.from + 1, math.min(w.from + w.size, w.of), w.of),
+        'less': TableScope.of(e).before,
+        'more': TableScope.of(e).next,
+      }),
+      EmdDrop() => node('Drop', {
+        'words': w.words,
+        'sub': w.sub,
+        'obj': w.obj == Obj.upload ? null : _obj(w.obj),
+        'action': w.action,
+        'over': w.over,
+        'off': w.onPressed == null,
+      }),
+      EmdUpload() => node('Upload', {
+        'name': w.name,
+        'words': w.words,
+        'obj': _obj(w.obj),
+        'state': w.state.name,
+        'share': w.state == UploadState.going ? _n(w.share) : null,
+        'retry': w.retry,
+        'stop': w.stop,
+      }),
+      EmdProse() => node(
+        'Prose',
+        {'lang': w.lang},
+        [
+          for (final p in w.parts)
+            {
+              'c': 'prose',
+              'p': {'kind': p.kind.name, 'words': p.words, 'points': p.points},
+            },
+        ],
+      ),
       EmdAvatar() => node('Avatar', {
         if (w.icon != null) 'icon': _icon(w.icon) else ..._face(w.initials, w.pic),
         'size': w.size == 46 ? null : _n(w.size),
@@ -782,7 +818,7 @@ class DesignReader {
     ];
     e.debugVisitOnstageChildren(look);
     final dyn = w as dynamic;
-    final heads = shown.length;
+    final heads = shown.length, lines = cells.length ~/ heads - 1;
     DesignNode cell(int i, {bool head = false}) {
       final col = shown[i % heads], at = cells[i], one = at.widget;
       final given = one is EmdCell
@@ -801,10 +837,12 @@ class DesignReader {
         'head': head,
         'end': col.end,
         'flex': col.flex == 2 ? null : '${col.flex}',
-      }, one is EmdCell ? const [] : _walk(at));
+        if (head) 'words': col.name,
+        if (head && col.by != null) 'sort': 'can',
+      }, one is EmdCell || head ? const [] : _walk(at));
     }
 
-    return _node(
+    final table = _node(
       e,
       'Table',
       {'label': w.label},
@@ -813,7 +851,8 @@ class DesignReader {
           'c': 'TableHead',
           'k': [for (var i = 0; i < heads; i++) cell(i, head: true)],
         },
-        for (final (n, r) in w.rows.indexed)
+        // a page as it opens: in the order it has the lines, the first ones of a long table
+        for (final (n, r) in w.rows.take(lines).indexed)
           {
             'c': 'Line',
             'p': {
@@ -824,6 +863,14 @@ class DesignReader {
           },
       ],
     );
+    if (lines == w.rows.length) return table;
+    Element? pager;
+    void find(Element at) => at.widget is EmdPager ? pager = at : at.debugVisitOnstageChildren(find);
+    e.debugVisitOnstageChildren(find);
+    return {
+      'c': 'all',
+      'k': [table, ?(pager == null ? null : _part(pager!))],
+    };
   }
 
   /// A cell that is not words: what stands in the place that the table gives to a column.

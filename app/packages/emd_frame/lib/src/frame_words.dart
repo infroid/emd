@@ -37,6 +37,7 @@ class FrameWords {
     required this.day,
     required this.month,
     required this.year,
+    this.table = const TableWords(),
   });
   final String back, close, loading, slow, cancel, tryAgain;
 
@@ -61,6 +62,9 @@ class FrameWords {
 
   /// Setting a time or a day: the button, and what a screen reader calls the wheels.
   final String set, hour, minute, halfOfDay, day, month, year;
+
+  /// What a long table says. An app without tables leaves it out.
+  final TableWords table;
 
   static FrameWords of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<FrameWordsScope>()!.words;
 }

@@ -27,7 +27,7 @@ class InLanguage extends ConsumerWidget {
         tomorrow: w.tomorrow,
         yesterday: w.yesterday,
       ),
-      child: child,
+      child: TableScope(words: w.table, child: child),
     );
   }
 }

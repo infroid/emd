@@ -12,6 +12,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 - A carer gets the day of a person only while that person has the app open. The real app has to send it in the background too.
 - "Who saw my records" lists openings of records only. A carer's last look is shown on their page. The server has to write down every look.
 - Played by the pretend phone (`emd_core`, `PhoneTools`): sign-in with Google, Apple or a passkey, camera, files, microphone, location, calls, health data, video.
+- Files of the staff apps (a list of patients, a licence, a missing paper of a claim): the browser gives name and size, nothing is read or sent,
+  and every list has the same 412 lines in it. The server has to look at the file itself: kind, size, viruses, and who may open it. On Android
+  the choice of a file is played until a plugin does it.
 - Staff sign-in, seats and roles are played on the phone. Which screens an app holds is only what is shown: the server has to refuse the same.
 - Which place a person works at is chosen on the phone and forgotten after a restart. The real app lists the seats a clinic or hospital gave them;
   only "My own practice" and "On my own" may be chosen freely, after the registration number was checked.
@@ -69,7 +72,7 @@ What a person has to decide or check before real patients use the apps. Clinical
 ## Lawyer
 
 - The code of the clinic in the patient app: whether name and year of birth of the account are enough proof, and how long a code works.
-- A corrected prescription is a new version and the old one stays. Letters: what each has to say, and that none is dated back.
+- A corrected prescription is a new version and the old one stays. Letters (`letter_paper.dart`): every sentence, what each has to say, and that none is dated back.
 - Returns at the counter (sealed, no fridge, last 7 days, never back on the shelf), sales without a prescription, and which medicines stand in
   the group of the controlled ones.
 - Admission: what may come later in an emergency, police cases, the wording of the consent. An order by phone, read back and signed later.

@@ -73,5 +73,7 @@
   "billingPrintSoFar": "अब तक का बिल छापें",
   "billingMoveBed": "दूसरा बेड",
   "billingMoveTo": "कौन सा बेड?",
-  "billingMoved": "{name} अब बेड {bed} में हैं"
+  "billingMoved": "{name} अब बेड {bed} में हैं",
+  "billingDropPaper": "जो कागज़ कम है, यहाँ छोड़ें",
+  "billingAddPaper": "कम कागज़ जोड़ें"
 }

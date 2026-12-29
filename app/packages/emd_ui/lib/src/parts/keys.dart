@@ -13,11 +13,12 @@ import '../tokens/fill.dart';
 import '../tokens/type.dart';
 import 'object.dart';
 import 'rings.dart';
+import 'tip.dart';
 
 /// What a round key is there for. [solid] is violet and counts as the one filled button, [end] is red and hangs up.
 enum KeyKind { raised, flat, solid, end }
 
-/// A round key with one icon. [label] is what a screen reader says: name the thing, not the picture.
+/// A round key with one icon. [label] is what a screen reader says, and what a mouse sees under it: name the thing, not the picture.
 class EmdKey extends StatelessWidget {
   const EmdKey(
     this.icon, {
@@ -63,30 +64,33 @@ class EmdKey extends StatelessWidget {
       _ when on ?? false => c.actionText,
       _ => c.muted,
     };
-    return SoftPress(
-      onPressed: onPressed,
-      label: label,
-      role: on == null ? PressRole.button : PressRole.toggle,
-      on: on,
-      e: 6,
-      flat: kind == KeyKind.flat,
-      held: (on ?? false) || (!able && kind != KeyKind.flat),
-      filled: filled,
-      fill: filled ? (kind == KeyKind.solid ? c.violet : c.danger) : null,
-      focusNode: focusNode,
-      child: SizedBox.square(
-        dimension: size,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            if (icon case final icon?) Ic(icon, size: 20, color: ink),
-            if (letters case final letters?)
-              Text(
-                letters,
-                style: EmdType.small.copyWith(color: ink, fontWeight: FontWeight.w700),
-              ),
-            if (news) Positioned(top: size * .25 - 3, right: size * .25 - 3, child: const NewsDot()),
-          ],
+    return EmdTip(
+      label,
+      child: SoftPress(
+        onPressed: onPressed,
+        label: label,
+        role: on == null ? PressRole.button : PressRole.toggle,
+        on: on,
+        e: 6,
+        flat: kind == KeyKind.flat,
+        held: (on ?? false) || (!able && kind != KeyKind.flat),
+        filled: filled,
+        fill: filled ? (kind == KeyKind.solid ? c.violet : c.danger) : null,
+        focusNode: focusNode,
+        child: SizedBox.square(
+          dimension: size,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              if (icon case final icon?) Ic(icon, size: 20, color: ink),
+              if (letters case final letters?)
+                Text(
+                  letters,
+                  style: EmdType.small.copyWith(color: ink, fontWeight: FontWeight.w700),
+                ),
+              if (news) Positioned(top: size * .25 - 3, right: size * .25 - 3, child: const NewsDot()),
+            ],
+          ),
         ),
       ),
     );

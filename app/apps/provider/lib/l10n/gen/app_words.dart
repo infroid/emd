@@ -275,6 +275,48 @@ abstract class AppWords {
   /// **'Not loaded'**
   String get notLoaded;
 
+  /// No description provided for @tableRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to} of {of}'**
+  String tableRange(int from, int to, int of);
+
+  /// No description provided for @tableAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All {n} shown'**
+  String tableAll(int n);
+
+  /// No description provided for @tableBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Page before'**
+  String get tableBefore;
+
+  /// No description provided for @tableNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get tableNext;
+
+  /// No description provided for @tableSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by {column}'**
+  String tableSort(String column);
+
+  /// No description provided for @tableUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted up'**
+  String tableUp(String column);
+
+  /// No description provided for @tableDown.
+  ///
+  /// In en, this message translates to:
+  /// **'{column}, sorted down'**
+  String tableDown(String column);
+
   /// No description provided for @billingBills.
   ///
   /// In en, this message translates to:
@@ -724,6 +766,18 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{name} lies in bed {bed} now'**
   String billingMoved(Object name, Object bed);
+
+  /// No description provided for @billingDropPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop the missing paper here'**
+  String get billingDropPaper;
+
+  /// No description provided for @billingAddPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the missing paper'**
+  String get billingAddPaper;
 
   /// No description provided for @chainNoNames.
   ///
@@ -5891,6 +5945,24 @@ abstract class AppWords {
   /// **'Earlier rounds'**
   String get hospitalRounds;
 
+  /// No description provided for @hospitalDropPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop the paper here'**
+  String get hospitalDropPaper;
+
+  /// No description provided for @hospitalWithPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, with paper'**
+  String hospitalWithPaper(String day);
+
+  /// No description provided for @hospitalAddScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the paper'**
+  String get hospitalAddScan;
+
   /// No description provided for @labSamples.
   ///
   /// In en, this message translates to:
@@ -10643,6 +10715,60 @@ abstract class AppWords {
   /// **'Code for the app of the patient'**
   String get papersCode;
 
+  /// No description provided for @papersRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and sign'**
+  String get papersRead;
+
+  /// No description provided for @papersNotSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed yet'**
+  String get papersNotSigned;
+
+  /// No description provided for @papersThePatient.
+  ///
+  /// In en, this message translates to:
+  /// **'the patient'**
+  String get papersThePatient;
+
+  /// No description provided for @papersExamined.
+  ///
+  /// In en, this message translates to:
+  /// **'I examined {name} on {day}.'**
+  String papersExamined(String name, String day);
+
+  /// No description provided for @papersAdviseRest.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{I advise rest on {from}.} other{I advise rest for {n} days, from {from} to {to}.}}'**
+  String papersAdviseRest(int n, String from, String to);
+
+  /// No description provided for @papersMayReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Work or school is fine from {day}.'**
+  String papersMayReturn(String day);
+
+  /// No description provided for @papersFitFor.
+  ///
+  /// In en, this message translates to:
+  /// **'In my opinion {name} is fit today for this:'**
+  String papersFitFor(String name);
+
+  /// No description provided for @papersToWhom.
+  ///
+  /// In en, this message translates to:
+  /// **'To {to}'**
+  String papersToWhom(String to);
+
+  /// No description provided for @papersPleaseSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Please see {name}. My question:'**
+  String papersPleaseSee(String name);
+
   /// No description provided for @patientsTitle.
   ///
   /// In en, this message translates to:
@@ -12008,7 +12134,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyKept.
   ///
   /// In en, this message translates to:
-  /// **'Kept for 3 years'**
+  /// **'Kept 3 years'**
   String get pharmacyKept;
 
   /// No description provided for @pharmacyNo.
@@ -12898,6 +13024,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Save, then the next'**
   String get setupSaveNext;
+
+  /// No description provided for @setupDropList.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop the list here'**
+  String get setupDropList;
 
   /// No description provided for @storeStock.
   ///
@@ -15736,6 +15868,66 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Who operates'**
   String get operationBy;
+
+  /// No description provided for @fileChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get fileChoose;
+
+  /// No description provided for @fileKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'{kinds}, up to {mb} MB'**
+  String fileKinds(String kinds, int mb);
+
+  /// No description provided for @fileSending.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% sent'**
+  String fileSending(int n);
+
+  /// No description provided for @fileAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get fileAdded;
+
+  /// No description provided for @fileOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. No internet.'**
+  String get fileOffline;
+
+  /// No description provided for @fileFault.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. That did not work.'**
+  String get fileFault;
+
+  /// No description provided for @fileWrongKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {kinds}'**
+  String fileWrongKind(String kinds);
+
+  /// No description provided for @fileTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger than {mb} MB'**
+  String fileTooLarge(int mb);
+
+  /// No description provided for @fileTakeOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Take out {name}'**
+  String fileTakeOut(String name);
+
+  /// No description provided for @fileOneOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'One file at a time'**
+  String get fileOneOnly;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

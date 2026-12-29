@@ -60,7 +60,11 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | Where one result lies against its usual range | `EmdRange` | |
 | How far a sample, a claim or an order is | `EmdStages` | |
 | A board of beds, rooms or counters | `EmdPlaces` with `EmdPlace`s; each `PlaceState` has a mark of its own, not only a colour | |
-| Many of the same | `EmdTable` with `EmdCol` and `EmdCell`: a table on a computer, the rows of a list on a phone | |
+| Many of the same | `EmdTable` with `EmdCol` and `EmdCell`: a table on a computer, the rows of a list on a phone. A column with `by` can be sorted. From 50 lines on it brings its own `EmdPager`, 25 on a page, and the list of a phone grows while somebody scrolls. Its words come from `TableScope`, once for each app | |
+| Take a file, on a computer | `EmdDrop`; on a phone `EmdButton.secondary`. The staff apps use `FileBox`, which does both and sends the file | |
+| How far a file is | `EmdUpload` in an `EmdSlab`: on its way, there, or not and why | |
+| Whole paragraphs: a letter, what the law wants | `EmdProse` with `ProsePart`s. Shorter than three sentences: `EmdNote` or `EmdPoints` | |
+| The name of a round key | `EmdKey` shows its `label` by itself, under the mouse and with the keyboard (`EmdTip`) | |
 | A computer | `WideScope` says that there is room (from 900). `EmdRail` holds the places, `EmdWideHead` the numbers and actions, `EmdPanes` the columns. A page without a wide layout stays in a column (`FitColumn`) | |
 
 A new part gets a file in `lib/src/parts`, a line in `lib/emd_ui.dart`, an entry in `test/gallery.dart` and a row here.

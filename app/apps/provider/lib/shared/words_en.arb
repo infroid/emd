@@ -344,5 +344,53 @@
   "tillPassBoth": "We both counted it",
   "tillPassed": "{name} has the drawer now",
   "tillPassLast": "{name} took it at {time} with {sum}",
-  "operationBy": "Who operates"
+  "operationBy": "Who operates",
+  "fileChoose": "Choose a file",
+  "fileKinds": "{kinds}, up to {mb} MB",
+  "@fileKinds": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      },
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "fileSending": "{n}% sent",
+  "@fileSending": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fileAdded": "Added",
+  "fileOffline": "Not sent. No internet.",
+  "fileFault": "Not sent. That did not work.",
+  "fileWrongKind": "Only {kinds}",
+  "@fileWrongKind": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTooLarge": "Larger than {mb} MB",
+  "@fileTooLarge": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "fileTakeOut": "Take out {name}",
+  "@fileTakeOut": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fileOneOnly": "One file at a time"
 }

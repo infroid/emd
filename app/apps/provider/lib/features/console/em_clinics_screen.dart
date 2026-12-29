@@ -50,11 +50,20 @@ class _EmClinicsScreenState extends ConsumerState<EmClinicsScreen> with Picks {
                 isOpen: context.wide ? (c) => c == now : null,
                 onOpen: (c) => pick(c.id, 'emClinic'),
                 columns: [
-                  EmdCol(w.consoleClinic, (c) => EmdCell(c.name, strong: true), flex: 3),
-                  EmdCol(w.consoleCity, (c) => EmdCell(c.city), from: 560),
-                  EmdCol(w.consoleDoctors, (c) => EmdCell('${c.doctors}', end: true), end: true),
-                  EmdCol(w.consoleStateHead, (c) => EmdCell(clinicState(context, c), tone: clinicTone(c))),
-                  EmdCol(w.consoleTicket, (c) => EmdCell(c.ticket?.words ?? ''), flex: 3),
+                  EmdCol(w.consoleClinic, (c) => EmdCell(c.name, strong: true), flex: 3, by: (c) => c.name),
+                  EmdCol(w.consoleCity, (c) => EmdCell(c.city), from: 560, by: (c) => c.city),
+                  EmdCol(w.consoleDoctors, (c) => EmdCell('${c.doctors}', end: true), end: true, by: (c) => c.doctors),
+                  EmdCol(
+                    w.consoleStateHead,
+                    (c) => EmdCell(clinicState(context, c), tone: clinicTone(c)),
+                    by: (c) => c.state.index,
+                  ),
+                  EmdCol(
+                    w.consoleTicket,
+                    (c) => EmdCell(c.ticket?.words ?? ''),
+                    flex: 3,
+                    by: (c) => c.ticket?.no ?? '',
+                  ),
                 ],
                 row: (c) => EmdRow(
                   c.name,

@@ -18,6 +18,7 @@ final Map<String, WidgetBuilder> gallery = {
   'talk': (_) => const _Talk(),
   'states': (_) => const _States(),
   'work': (_) => const WorkPage(),
+  'papers': (_) => const PapersPage(),
   'camera': (_) => const EmdNight(child: _Camera()),
   'call': (_) => const EmdNight(child: _Call()),
 };

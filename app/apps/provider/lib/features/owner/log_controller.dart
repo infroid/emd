@@ -59,7 +59,20 @@ class LogKeeper extends SampleDesk<List<LogLine>> {
           LogLine(_at(11, 10, 2), 'Dr. Arjun Kulkarni', LogKind.money, 'Said no to a new price', where: 'Phone'),
           LogLine(_at(10, 17, 40), 'Dr. Arjun Kulkarni', LogKind.records, 'Allowed a record copy', where: 'Phone'),
           LogLine(_at(9, 16, 25), 'Omkar Jagtap', LogKind.access, 'Asked to join with a new phone', where: 'Own phone'),
+          for (var day = 8; day > 0; day--)
+            if (Day(2026, 6, day).weekday != DateTime.sunday) ..._usual(day),
         ];
+
+  /// What a day without surprises leaves in the log. The newest is on top.
+  static List<LogLine> _usual(int day) => [
+    LogLine(_at(day, 20, day), 'Sana Shaikh', LogKind.money, 'Closed the day', where: 'Front desk'),
+    LogLine(_at(day, 18, 10 + day), 'Tara Gokhale', LogKind.money, 'Took ₹${300 + day * 50}, UPI', where: 'Counter 2'),
+    LogLine(_at(day, 16, 40 - day), 'Dr. Neha Sheikh', LogKind.records, 'Signed a prescription', where: 'Room 2'),
+    LogLine(_at(day, 12, 20 + day), 'Dr. Arjun Kulkarni', LogKind.records, 'Opened record A$day', where: 'Room 1'),
+    LogLine(_at(day, 11, 5 + day), 'Reshma Pawar', LogKind.records, 'Wrote vitals of A$day', where: 'Nurse room'),
+    LogLine(_at(day, 10, 30 - day), 'Sana Shaikh', LogKind.money, 'Took ₹500 cash, A$day', where: 'Front desk'),
+    LogLine(_at(day, 9, day), 'Sana Shaikh', LogKind.access, 'Signed in', where: 'Front desk'),
+  ];
   @override
   List<LogLine> empty() => const [];
 }

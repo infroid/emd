@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import 'letters_controller.dart';
+import 'widgets/letter_paper.dart';
 
 /// Which letter does this patient need? And the ones that were written before.
 class DxLettersScreen extends ConsumerWidget {
@@ -14,6 +16,18 @@ class DxLettersScreen extends ConsumerWidget {
   /// The patient.
   final String id;
   final String? name;
+
+  String _about(BuildContext context, Letter l) => switch (l.kind) {
+    LetterKind.sick => context.words.papersRestUntil(context.say.date(l.at.indiaDay.add(l.days))),
+    LetterKind.fit => l.words,
+    LetterKind.referral => l.to,
+  };
+
+  Future<void> _read(BuildContext context, Letter l) async {
+    final w = context.words;
+    final print = await context.sheet<bool>((_) => LetterSheet(l, act: w.print, icon: EmdIcons.printer));
+    if ((print ?? false) && context.mounted) context.toast(w.printing);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,14 +67,10 @@ class DxLettersScreen extends ConsumerWidget {
                     EmdRow(
                       w.papersLetter(l.kind.name),
                       obj: l.kind.obj,
-                      sub: l.about,
-                      when: context.say.dayTime(l.signedAt),
-                      end: EmdKey(
-                        EmdIcons.printer,
-                        kind: KeyKind.flat,
-                        label: w.print,
-                        onPressed: () => context.toast(w.printing),
-                      ),
+                      sub: _about(context, l),
+                      when: context.say.date(l.at.indiaDay),
+                      opens: true,
+                      onPressed: () => _read(context, l),
                     ),
                 ],
               ),

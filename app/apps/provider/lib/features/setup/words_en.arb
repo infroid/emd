@@ -99,5 +99,6 @@
   "setupPersonIn": "{name} is in the list",
   "setupOnNumber": "On this number already",
   "setupTyped": "{n, plural, =1{1 added} other{{n} added}}",
-  "setupSaveNext": "Save, then the next"
+  "setupSaveNext": "Save, then the next",
+  "setupDropList": "Drop the list here"
 }

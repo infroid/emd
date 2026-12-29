@@ -115,8 +115,7 @@ export const inside = {
 
 // designed here, and not in the apps yet. Take a line out when it is built.
 export const soon = {
-  Pager: 'the whole part', Drop: 'the whole part', Upload: 'the whole part', Prose: 'the whole part', Tip: 'the whole part',
-  Table: '`sort` in the head, and the arrow keys from line to line', Key: 'its name on mouse over and on focus, on a computer',
+  Tip: 'the whole part. In the apps only a Key shows its name like this',
   Field: '`before`, `after`, `done` and `off`', Picker: '`done` and `off`', Month: '`to`: several days in a row', Row: '`off`', Pills: '`off` of a Pill', KeyItem: '`off`', Check: '`off`', Slider: '`off`',
 };
-export const soonAll = ['The look with the mouse over a part. The apps have at rest, focus, pressed, chosen and off.', '"Clear edges" by itself when the device asks for more contrast. In the apps it is a switch in the settings.'];
+export const soonAll = ['The look with the mouse over a part. The apps have at rest, focus, pressed, chosen and off, and with the mouse only the name of a Key and the arrow of a column.', '"Clear edges" by itself when the device asks for more contrast. In the apps it is a switch in the settings.'];

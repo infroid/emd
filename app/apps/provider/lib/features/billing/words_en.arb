@@ -73,5 +73,7 @@
   "billingPrintSoFar": "Print the bill so far",
   "billingMoveBed": "Another bed",
   "billingMoveTo": "Which bed?",
-  "billingMoved": "{name} lies in bed {bed} now"
+  "billingMoved": "{name} lies in bed {bed} now",
+  "billingDropPaper": "Drop the missing paper here",
+  "billingAddPaper": "Add the missing paper"
 }

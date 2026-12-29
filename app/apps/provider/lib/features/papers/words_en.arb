@@ -53,5 +53,65 @@
   "papersSummaryGoes": "The summary goes with it",
   "papersIllnessNotNamed": "The illness is not named, unless the patient asks",
   "papersSignPrint": "Sign and print",
-  "papersCode": "Code for the app of the patient"
+  "papersCode": "Code for the app of the patient",
+  "papersRead": "Read and sign",
+  "papersNotSigned": "Not signed yet",
+  "papersThePatient": "the patient",
+  "papersExamined": "I examined {name} on {day}.",
+  "@papersExamined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "papersAdviseRest": "{n, plural, =1{I advise rest on {from}.} other{I advise rest for {n} days, from {from} to {to}.}}",
+  "@papersAdviseRest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "papersMayReturn": "Work or school is fine from {day}.",
+  "@papersMayReturn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "papersFitFor": "In my opinion {name} is fit today for this:",
+  "@papersFitFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "papersToWhom": "To {to}",
+  "@papersToWhom": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "papersPleaseSee": "Please see {name}. My question:",
+  "@papersPleaseSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

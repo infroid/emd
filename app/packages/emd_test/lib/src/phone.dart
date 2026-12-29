@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -12,13 +13,14 @@ import 'package:intl/date_symbol_data_local.dart';
 
 /// An app on a pretend phone. The clock stands still on the day of the samples, answers come at once, nothing moves by itself.
 class Phone {
-  Phone._(this.tester, this.memory, this.server, this.clock);
+  Phone._(this.tester, this.memory, this.server, this.clock, this.files);
   final WidgetTester tester;
 
   /// Everything the app knows: `phone.memory.read(provider)`.
   final ProviderContainer memory;
   final MockServer server;
   final StoppedClock clock;
+  final PretendFiles files;
 
   /// Gives answers time to arrive. Do not use `pumpAndSettle`: a loading line never settles.
   Future<void> wait([Duration time = const Duration(milliseconds: 600)]) async {
@@ -74,17 +76,38 @@ Future<Phone> openPhone(
 
   final clock = StoppedClock(), switches = MockSwitches(delay: Duration.zero);
   change?.call(switches);
-  final server = pretendServer(clock: clock, switches: switches);
+  final server = pretendServer(clock: clock, switches: switches), files = PretendFiles();
   final memory = ProviderContainer(
     retry: (_, _) => null,
-    overrides: [clockProvider.overrideWithValue(clock), mockServerProvider.overrideWithValue(server)],
+    overrides: [
+      clockProvider.overrideWithValue(clock),
+      mockServerProvider.overrideWithValue(server),
+      computerFilesProvider.overrideWithValue(files),
+    ],
   );
   if (signedIn) memory.read(sessionProvider.notifier).open('test');
   addTearDown(memory.dispose);
-  final phone = Phone._(tester, memory, server, clock);
+  final phone = Phone._(tester, memory, server, clock, files);
   await tester.pumpWidget(UncontrolledProviderScope(container: memory, child: app));
   await phone.wait();
   return phone;
+}
+
+/// The files of a computer, without a browser: `phone.files.move(FileDrag.dropped([...]))`.
+class PretendFiles implements ComputerFiles {
+  final _drags = StreamController<FileDrag>.broadcast(sync: true);
+
+  /// What somebody picks when a page asks. Null: they change their mind.
+  DeskFile? next = const DeskFile('patients.xlsx', 24000);
+
+  void move(FileDrag drag) => _drags.add(drag);
+
+  @override
+  bool get takesDrops => true;
+  @override
+  Stream<FileDrag> get drags => _drags.stream;
+  @override
+  Future<DeskFile?> choose(List<String> kinds) async => next;
 }
 
 /// The pretend server with its samples, which a test has to read by itself.

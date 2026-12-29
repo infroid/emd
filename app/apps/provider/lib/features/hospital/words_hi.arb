@@ -116,5 +116,8 @@
   "hospitalServiced": "इंजीनियर आ चुका है",
   "hospitalServicedBy": "किसने किया?",
   "hospitalPast": "पहले क्या हुआ",
-  "hospitalRounds": "पिछले चक्कर"
+  "hospitalRounds": "पिछले चक्कर",
+  "hospitalDropPaper": "कागज़ यहाँ छोड़ें",
+  "hospitalWithPaper": "{day}, कागज़ के साथ",
+  "hospitalAddScan": "कागज़ जोड़ें"
 }

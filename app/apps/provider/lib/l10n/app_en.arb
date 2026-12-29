@@ -45,6 +45,54 @@
   "needsInternet": "This page needs the internet",
   "needsInternetToo": "This needs the internet",
   "notLoaded": "Not loaded",
+  "tableRange": "{from} to {to} of {of}",
+  "@tableRange": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  },
+  "tableAll": "All {n} shown",
+  "@tableAll": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tableBefore": "Page before",
+  "tableNext": "Next page",
+  "tableSort": "Sort by {column}",
+  "@tableSort": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "tableUp": "{column}, sorted up",
+  "@tableUp": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "tableDown": "{column}, sorted down",
+  "@tableDown": {
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
   "billingBills": "Bills",
   "billingBill": "Bill {no}",
   "billingIn": "taken today",
@@ -132,6 +180,8 @@
       "bed": {}
     }
   },
+  "billingDropPaper": "Drop the missing paper here",
+  "billingAddPaper": "Add the missing paper",
   "chainNoNames": "Counts only, no names",
   "chainNew": "New branch",
   "chainMoves": "Between branches",
@@ -1725,6 +1775,16 @@
   "hospitalServicedBy": "Who did it?",
   "hospitalPast": "Done before",
   "hospitalRounds": "Earlier rounds",
+  "hospitalDropPaper": "Drop the paper here",
+  "hospitalWithPaper": "{day}, with paper",
+  "@hospitalWithPaper": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "hospitalAddScan": "Add the paper",
   "labSamples": "Samples",
   "labOpen": "in the lab",
   "labToSign": "to sign",
@@ -2908,6 +2968,66 @@
   "papersIllnessNotNamed": "The illness is not named, unless the patient asks",
   "papersSignPrint": "Sign and print",
   "papersCode": "Code for the app of the patient",
+  "papersRead": "Read and sign",
+  "papersNotSigned": "Not signed yet",
+  "papersThePatient": "the patient",
+  "papersExamined": "I examined {name} on {day}.",
+  "@papersExamined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "papersAdviseRest": "{n, plural, =1{I advise rest on {from}.} other{I advise rest for {n} days, from {from} to {to}.}}",
+  "@papersAdviseRest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "papersMayReturn": "Work or school is fine from {day}.",
+  "@papersMayReturn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "papersFitFor": "In my opinion {name} is fit today for this:",
+  "@papersFitFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "papersToWhom": "To {to}",
+  "@papersToWhom": {
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "papersPleaseSee": "Please see {name}. My question:",
+  "@papersPleaseSee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "patientsTitle": "Patients",
   "patientsReports": "Reports",
   "patientsReportsNew": "{n, plural, =1{1 new report} other{{n} new reports}}",
@@ -3178,7 +3298,7 @@
   "pharmacyNoRegister": "No lines yet",
   "pharmacyNoGaps": "No gaps",
   "pharmacyGaps": "{n, plural, =1{1 line has a gap} other{{n} lines have gaps}}",
-  "pharmacyKept": "Kept for 3 years",
+  "pharmacyKept": "Kept 3 years",
   "pharmacyNo": "No.",
   "pharmacyDay": "Day",
   "pharmacyPatient": "Patient",
@@ -3345,6 +3465,7 @@
   "setupOnNumber": "On this number already",
   "setupTyped": "{n, plural, =1{1 added} other{{n} added}}",
   "setupSaveNext": "Save, then the next",
+  "setupDropList": "Drop the list here",
   "storeStock": "Store",
   "storeBasket": "{n, plural, =0{Nothing to buy} other{{n} to buy}}",
   "storeNoItems": "No things in the store yet",
@@ -3979,5 +4100,53 @@
       "sum": {}
     }
   },
-  "operationBy": "Who operates"
+  "operationBy": "Who operates",
+  "fileChoose": "Choose a file",
+  "fileKinds": "{kinds}, up to {mb} MB",
+  "@fileKinds": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      },
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "fileSending": "{n}% sent",
+  "@fileSending": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fileAdded": "Added",
+  "fileOffline": "Not sent. No internet.",
+  "fileFault": "Not sent. That did not work.",
+  "fileWrongKind": "Only {kinds}",
+  "@fileWrongKind": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTooLarge": "Larger than {mb} MB",
+  "@fileTooLarge": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "fileTakeOut": "Take out {name}",
+  "@fileTakeOut": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fileOneOnly": "One file at a time"
 }

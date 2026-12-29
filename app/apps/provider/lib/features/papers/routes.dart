@@ -29,6 +29,7 @@ List<EmdScreen> papersScreens() => [
     '/patients/:id/letters/new',
     (p) => DxLetterScreen(id: p.id, name: p['name'], kind: LetterKind.values.asNameMap()[p['kind']] ?? LetterKind.sick),
     sample: _sunita,
+    wide: true,
   ),
 ];
 

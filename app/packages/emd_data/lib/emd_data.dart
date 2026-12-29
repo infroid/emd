@@ -26,6 +26,7 @@ export 'src/areas/rights.dart';
 export 'src/areas/visits.dart';
 export 'src/clock.dart';
 export 'src/local/care_day.dart';
+export 'src/local/computer_files.dart';
 export 'src/local/doses.dart';
 export 'src/local/phone.dart';
 export 'src/local/phone_tools.dart';

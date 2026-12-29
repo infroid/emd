@@ -96,8 +96,8 @@ class _OwLogScreenState extends ConsumerState<OwLogScreen> {
                 rows: shown,
                 onOpen: _open,
                 columns: [
-                  EmdCol(w.ownerWhen, (l) => EmdCell(context.say.dayTime(l.at)), flex: 3),
-                  EmdCol(w.ownerWho, (l) => EmdCell(l.who, strong: true), flex: 3),
+                  EmdCol(w.ownerWhen, (l) => EmdCell(context.say.dayTime(l.at)), flex: 3, by: (l) => l.at),
+                  EmdCol(w.ownerWho, (l) => EmdCell(l.who, strong: true), flex: 3, by: (l) => l.who),
                   EmdCol(w.ownerWhat, (l) => EmdCell(l.what, tone: l.watch ? Tone.warn : Tone.plain), flex: 5),
                 ],
                 row: (l) => EmdRow(

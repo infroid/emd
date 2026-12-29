@@ -164,6 +164,37 @@ class AppWordsEn extends AppWords {
   String get notLoaded => 'Not loaded';
 
   @override
+  String tableRange(int from, int to, int of) {
+    return '$from to $to of $of';
+  }
+
+  @override
+  String tableAll(int n) {
+    return 'All $n shown';
+  }
+
+  @override
+  String get tableBefore => 'Page before';
+
+  @override
+  String get tableNext => 'Next page';
+
+  @override
+  String tableSort(String column) {
+    return 'Sort by $column';
+  }
+
+  @override
+  String tableUp(String column) {
+    return '$column, sorted up';
+  }
+
+  @override
+  String tableDown(String column) {
+    return '$column, sorted down';
+  }
+
+  @override
   String get billingBills => 'Bills';
 
   @override
@@ -457,6 +488,12 @@ class AppWordsEn extends AppWords {
   String billingMoved(Object name, Object bed) {
     return '$name lies in bed $bed now';
   }
+
+  @override
+  String get billingDropPaper => 'Drop the missing paper here';
+
+  @override
+  String get billingAddPaper => 'Add the missing paper';
 
   @override
   String get chainNoNames => 'Counts only, no names';
@@ -3844,6 +3881,17 @@ class AppWordsEn extends AppWords {
   String get hospitalRounds => 'Earlier rounds';
 
   @override
+  String get hospitalDropPaper => 'Drop the paper here';
+
+  @override
+  String hospitalWithPaper(String day) {
+    return '$day, with paper';
+  }
+
+  @override
+  String get hospitalAddScan => 'Add the paper';
+
+  @override
   String get labSamples => 'Samples';
 
   @override
@@ -6980,6 +7028,51 @@ class AppWordsEn extends AppWords {
   String get papersCode => 'Code for the app of the patient';
 
   @override
+  String get papersRead => 'Read and sign';
+
+  @override
+  String get papersNotSigned => 'Not signed yet';
+
+  @override
+  String get papersThePatient => 'the patient';
+
+  @override
+  String papersExamined(String name, String day) {
+    return 'I examined $name on $day.';
+  }
+
+  @override
+  String papersAdviseRest(int n, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'I advise rest for $n days, from $from to $to.',
+      one: 'I advise rest on $from.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String papersMayReturn(String day) {
+    return 'Work or school is fine from $day.';
+  }
+
+  @override
+  String papersFitFor(String name) {
+    return 'In my opinion $name is fit today for this:';
+  }
+
+  @override
+  String papersToWhom(String to) {
+    return 'To $to';
+  }
+
+  @override
+  String papersPleaseSee(String name) {
+    return 'Please see $name. My question:';
+  }
+
+  @override
   String get patientsTitle => 'Patients';
 
   @override
@@ -7968,7 +8061,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get pharmacyKept => 'Kept for 3 years';
+  String get pharmacyKept => 'Kept 3 years';
 
   @override
   String get pharmacyNo => 'No.';
@@ -8481,6 +8574,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get setupSaveNext => 'Save, then the next';
+
+  @override
+  String get setupDropList => 'Drop the list here';
 
   @override
   String get storeStock => 'Store';
@@ -10495,4 +10591,44 @@ class AppWordsEn extends AppWords {
 
   @override
   String get operationBy => 'Who operates';
+
+  @override
+  String get fileChoose => 'Choose a file';
+
+  @override
+  String fileKinds(String kinds, int mb) {
+    return '$kinds, up to $mb MB';
+  }
+
+  @override
+  String fileSending(int n) {
+    return '$n% sent';
+  }
+
+  @override
+  String get fileAdded => 'Added';
+
+  @override
+  String get fileOffline => 'Not sent. No internet.';
+
+  @override
+  String get fileFault => 'Not sent. That did not work.';
+
+  @override
+  String fileWrongKind(String kinds) {
+    return 'Only $kinds';
+  }
+
+  @override
+  String fileTooLarge(int mb) {
+    return 'Larger than $mb MB';
+  }
+
+  @override
+  String fileTakeOut(String name) {
+    return 'Take out $name';
+  }
+
+  @override
+  String get fileOneOnly => 'One file at a time';
 }

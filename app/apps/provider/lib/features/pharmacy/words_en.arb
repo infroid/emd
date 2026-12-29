@@ -78,7 +78,7 @@
   "pharmacyNoRegister": "No lines yet",
   "pharmacyNoGaps": "No gaps",
   "pharmacyGaps": "{n, plural, =1{1 line has a gap} other{{n} lines have gaps}}",
-  "pharmacyKept": "Kept for 3 years",
+  "pharmacyKept": "Kept 3 years",
   "pharmacyNo": "No.",
   "pharmacyDay": "Day",
   "pharmacyPatient": "Patient",

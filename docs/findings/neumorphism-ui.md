@@ -56,7 +56,8 @@ The contrasts are worked out with the formula of WCAG 2 from the colours in both
 
 ## Still open
 
-- What is new is designed and not built in the apps. The list is the section "Not in the apps yet" of the design system (`soon` in
-  `design-system/guide.mjs`).
+- Built in the staff apps on 30 Dec 2026, after Aman's yes: page numbers and sorting for long tables, the drop area, the progress of a file, long
+  text, and the names of round keys. The rest of what is new is only designed. The list is the section "Not in the apps yet" of the design
+  system (`soon` in `design-system/guide.mjs`).
 - The edge of a raised part was measured on real pictures of the app as 1.27 to 1 (PR #15). Whether people find the keys in the sun can only be
   tested with people.

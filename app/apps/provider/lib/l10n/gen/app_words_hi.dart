@@ -164,6 +164,37 @@ class AppWordsHi extends AppWords {
   String get notLoaded => 'लोड नहीं हुआ';
 
   @override
+  String tableRange(int from, int to, int of) {
+    return '$of में से $from से $to';
+  }
+
+  @override
+  String tableAll(int n) {
+    return 'सभी $n दिख रहे हैं';
+  }
+
+  @override
+  String get tableBefore => 'पिछला पेज';
+
+  @override
+  String get tableNext => 'अगला पेज';
+
+  @override
+  String tableSort(String column) {
+    return '$column से क्रम में लगाएँ';
+  }
+
+  @override
+  String tableUp(String column) {
+    return '$column, बढ़ते क्रम में';
+  }
+
+  @override
+  String tableDown(String column) {
+    return '$column, घटते क्रम में';
+  }
+
+  @override
   String get billingBills => 'बिल';
 
   @override
@@ -457,6 +488,12 @@ class AppWordsHi extends AppWords {
   String billingMoved(Object name, Object bed) {
     return '$name अब बेड $bed में हैं';
   }
+
+  @override
+  String get billingDropPaper => 'जो कागज़ कम है, यहाँ छोड़ें';
+
+  @override
+  String get billingAddPaper => 'कम कागज़ जोड़ें';
 
   @override
   String get chainNoNames => 'सिर्फ़ गिनती, नाम नहीं';
@@ -3793,6 +3830,17 @@ class AppWordsHi extends AppWords {
   String get hospitalRounds => 'पिछले चक्कर';
 
   @override
+  String get hospitalDropPaper => 'कागज़ यहाँ छोड़ें';
+
+  @override
+  String hospitalWithPaper(String day) {
+    return '$day, कागज़ के साथ';
+  }
+
+  @override
+  String get hospitalAddScan => 'कागज़ जोड़ें';
+
+  @override
   String get labSamples => 'सैंपल';
 
   @override
@@ -6897,6 +6945,51 @@ class AppWordsHi extends AppWords {
   String get papersCode => 'मरीज़ के ऐप के लिए कोड';
 
   @override
+  String get papersRead => 'पढ़ें और हस्ताक्षर करें';
+
+  @override
+  String get papersNotSigned => 'अभी हस्ताक्षर नहीं हुए';
+
+  @override
+  String get papersThePatient => 'मरीज़';
+
+  @override
+  String papersExamined(String name, String day) {
+    return 'मैंने $day को $name की जाँच की।';
+  }
+
+  @override
+  String papersAdviseRest(int n, String from, String to) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n दिन आराम की सलाह है, $from से $to तक।',
+      one: '$from को आराम की सलाह है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String papersMayReturn(String day) {
+    return '$day से काम या स्कूल जाना ठीक है।';
+  }
+
+  @override
+  String papersFitFor(String name) {
+    return 'मेरी राय में $name आज इसके लिए ठीक हैं:';
+  }
+
+  @override
+  String papersToWhom(String to) {
+    return '$to के लिए';
+  }
+
+  @override
+  String papersPleaseSee(String name) {
+    return 'कृपया $name को देखें। मेरा सवाल:';
+  }
+
+  @override
   String get patientsTitle => 'मरीज़';
 
   @override
@@ -8383,6 +8476,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get setupSaveNext => 'सेव करें, फिर अगला';
+
+  @override
+  String get setupDropList => 'सूची यहाँ छोड़ें';
 
   @override
   String get storeStock => 'स्टोर';
@@ -10384,4 +10480,44 @@ class AppWordsHi extends AppWords {
 
   @override
   String get operationBy => 'ऑपरेशन कौन करेगा';
+
+  @override
+  String get fileChoose => 'फ़ाइल चुनें';
+
+  @override
+  String fileKinds(String kinds, int mb) {
+    return '$kinds, $mb MB तक';
+  }
+
+  @override
+  String fileSending(int n) {
+    return '$n% भेजी गई';
+  }
+
+  @override
+  String get fileAdded => 'जोड़ दी गई';
+
+  @override
+  String get fileOffline => 'नहीं भेजी गई। इंटरनेट नहीं है।';
+
+  @override
+  String get fileFault => 'नहीं भेजी गई। काम नहीं हुआ।';
+
+  @override
+  String fileWrongKind(String kinds) {
+    return 'सिर्फ़ $kinds';
+  }
+
+  @override
+  String fileTooLarge(int mb) {
+    return '$mb MB से बड़ी है';
+  }
+
+  @override
+  String fileTakeOut(String name) {
+    return '$name हटाएँ';
+  }
+
+  @override
+  String get fileOneOnly => 'एक बार में एक फ़ाइल';
 }

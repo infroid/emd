@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/claims.dart';
+import '../../../shared/file_box.dart';
 import '../../../shared/rupees.dart';
 
 /// What happens next with a claim, in one short line.
@@ -59,7 +60,17 @@ class ClaimView extends ConsumerWidget {
           EmdNote(c.question!, title: w.billingTheyAsk, tone: c.asked ? Tone.muted : Tone.bad)
         else if (c.cut > 0)
           EmdNote(w.billingCutWhat, title: w.billingCut(context.say.rupees(c.cut)), tone: Tone.warn)
-        else if (c.stage == ClaimStage.papers)
+        else if (c.stage == ClaimStage.papers) ...[
+          if (c.missing != null) ...[
+            FileBox(
+              w.billingDropPaper,
+              button: w.billingAddPaper,
+              // the file of one claim is not that of the next
+              key: ValueKey(c.id),
+              onSent: (_) => ref.read(claimsProvider.notifier).found(c.id),
+            ),
+            const Gap(),
+          ],
           EmdSlab(
             children: [
               for (final p in [?c.missing, ...ClaimPaper.values.where((p) => p != c.missing)])
@@ -70,8 +81,8 @@ class ClaimView extends ConsumerWidget {
                   end: p == c.missing ? null : const EmdTick(on: true),
                 ),
             ],
-          )
-        else
+          ),
+        ] else
           EmdStateLine(claimNews(context, c), icon: EmdIcons.clock),
       ],
     );
