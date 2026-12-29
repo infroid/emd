@@ -7297,6 +7297,9 @@ class AppWordsEn extends AppWords {
   String get profileBackupAsk => 'Keep a locked backup?';
 
   @override
+  String get profileBackupSub => 'You can switch it off any time.';
+
+  @override
   String get profileBackupWhat => 'Readings, doses, reminders';
 
   @override
@@ -10457,14 +10460,11 @@ class AppWordsEn extends AppWords {
 
   @override
   String codeNewIn(String time) {
-    return 'New code in $time, it cancels this one';
+    return 'New code in $time';
   }
 
   @override
   String get codeNew => 'Send a new code';
-
-  @override
-  String get codeCancels => 'It cancels this one';
 
   @override
   String get codeNewSent => 'A new code is on its way';

@@ -7225,6 +7225,9 @@ class AppWordsHi extends AppWords {
   String get profileBackupAsk => 'लॉक बैकअप रखें?';
 
   @override
+  String get profileBackupSub => 'आप इसे कभी भी बंद कर सकते हैं।';
+
+  @override
   String get profileBackupWhat => 'माप, खुराकें, रिमाइंडर';
 
   @override
@@ -10342,14 +10345,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String codeNewIn(String time) {
-    return 'नया कोड $time में, तब यह बंद हो जाएगा';
+    return 'नया कोड $time में';
   }
 
   @override
   String get codeNew => 'नया कोड भेजें';
-
-  @override
-  String get codeCancels => 'तब यह बंद हो जाएगा';
 
   @override
   String get codeNewSent => 'नया कोड भेज दिया गया';

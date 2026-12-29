@@ -10745,6 +10745,12 @@ abstract class AppWords {
   /// **'Keep a locked backup?'**
   String get profileBackupAsk;
 
+  /// No description provided for @profileBackupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You can switch it off any time.'**
+  String get profileBackupSub;
+
   /// No description provided for @profileBackupWhat.
   ///
   /// In en, this message translates to:
@@ -15344,7 +15350,7 @@ abstract class AppWords {
   /// No description provided for @codeNewIn.
   ///
   /// In en, this message translates to:
-  /// **'New code in {time}, it cancels this one'**
+  /// **'New code in {time}'**
   String codeNewIn(String time);
 
   /// No description provided for @codeNew.
@@ -15352,12 +15358,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Send a new code'**
   String get codeNew;
-
-  /// No description provided for @codeCancels.
-  ///
-  /// In en, this message translates to:
-  /// **'It cancels this one'**
-  String get codeCancels;
 
   /// No description provided for @codeNewSent.
   ///
