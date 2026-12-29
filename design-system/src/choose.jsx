@@ -1,0 +1,51 @@
+import { h, Fragment, cx, yes, num, list, Tap, Ic, Obj, OneOf, useChosen, useLive } from './core.jsx';
+import { Tick } from './lists.jsx';
+import { Key } from './actions.jsx';
+
+const Group = ({ many, children }) => (yes(many) ? children : <OneOf>{children}</OneOf>);
+/** A set of choices. many: any number of them. slide: on one line that scrolls sideways. Put Pill inside. */
+export function Pills({ label, many, slide, children }) { return <div className={cx('e-pills', yes(slide) && 'slide')} role="group" aria-label={label}><Group many={many}>{children}</Group></div>; }
+/** One choice, pressed in and ticked when it is chosen. Without on it only does something. */
+export function Pill({ words, on, icon, iconAfter, tight, href, say, children }) {
+  const chooses = on != null && on !== '', [own, turn] = useChosen(on), chosen = chooses && own, sign = chosen && !yes(tight) ? 'check-lg' : icon;
+  return <Tap className={cx('e-pill e-relief', chosen && 'on', yes(tight) && 'tight')} href={href} say={say} aria-pressed={chooses ? chosen : undefined} onClick={chooses && !href ? turn : undefined}>{sign && <Ic name={sign} />}<span>{words || children}</span>{iconAfter && <Ic name={iconAfter} />}</Tap>;
+}
+/** On or off, at once. label: what it switches, for a screen reader. */
+export function Switch({ on, label, off }) { const [own, turn] = useChosen(on, true); return <button type="button" role="switch" aria-checked={own} aria-label={label} disabled={yes(off)} className={cx('e-switch e-relief e-tap', own && 'on')} style={{ width: 56 }} onClick={turn} />; }
+/** Two to four views of the same thing, in one groove. Put SegItem inside. */
+export function Seg({ label, children }) { return <div className="e-seg e-relief" role="group" aria-label={label}><OneOf>{children}</OneOf></div>; }
+export function SegItem({ words, on, href, lang }) { const [own, turn] = useChosen(on); return <Tap className={cx('e-seg-item e-relief', own && 'on')} href={href} lang={lang} aria-pressed={own} onClick={href ? undefined : turn}>{words}</Tap>; }
+/** A sentence the person agrees to. Never ticked before they do it. */
+export function Check({ words, note, on, wrong }) { const [own, turn] = useChosen(on, true); return <Tap className={cx('e-check', yes(wrong) && 'wrong')} role="checkbox" aria-checked={own} onClick={turn}><Tick on={own} square wrong={wrong} /><span>{words}{note && <small>{note}</small>}</span></Tap>; }
+/** Days in one groove, the chosen one lifted out. Put Day inside. */
+export function Days({ label, children }) { return <div className="e-days e-relief" role="group" aria-label={label}><OneOf>{children}</OneOf></div>; }
+export function Day({ weekday, date, on, off, say }) { const [own, turn] = useChosen(on); return <Tap className={cx('e-day e-relief', own && 'on')} off={off} say={say} aria-pressed={own} onClick={turn}>{weekday}<b>{date}</b></Tap>; }
+/** Free times to choose from, in the row of their part of the day (part: sunrise, sun, sunset, moon). Put Time inside, in a Slab with choice. */
+export function Times({ part, children }) { const grid = <div className="e-times">{children}</div>; return part ? <div className="e-part"><Obj name={part} />{grid}</div> : grid; }
+export function Time({ words, on, off }) { const [own, turn] = useChosen(on); return <Tap className={cx('e-time e-relief', own && 'on')} off={off} aria-pressed={own} onClick={turn}>{words}</Tap>; }
+/** Less and more, one at a time. words: what stands between the keys instead of the number. */
+export function Stepper({ value, min = 0, max = 99, step = 1, words, less = 'Less', more = 'More' }) {
+  const [v, set] = useLive(num(value, 0)), start = num(value, 0), to = (n) => set(Math.max(num(min), Math.min(num(max), v + n)));
+  return <span className="e-stepper e-relief" role="group"><Key icon="dash" say={less} off={v <= num(min)} onClick={() => to(-num(step))} /><b aria-live="polite">{words && v === start ? words : words ? String(words).replace(/[\d.]+/, v) : v}</b><Key icon="plus" say={more} off={v >= num(max)} onClick={() => to(num(step))} /></span>;
+}
+/** A value you slide to, such as how bad a pain is. */
+export function Slider({ value, min = 0, max = 10, steps = 10, label }) { const [v, set] = useLive(num(value, 0)); return <input type="range" className="e-slider" aria-label={label} min={min} max={max} step={(num(max) - num(min)) / num(steps)} value={v} onChange={(e) => set(Number(e.target.value))} />; }
+/** Wheels side by side to pick a time or a day. Put Wheel inside. */
+export function Wheels({ children }) { return <div className="e-wheels">{children}</div>; }
+export function Wheel({ items, at = 0, label }) { const w = Array.isArray(items) ? items : String(items || '').split(',').map((x) => x.trim()), i = num(at, 0); return <div className="e-wheel" role="group" aria-label={label}>{[-2, -1, 0, 1, 2].map((d) => <span key={d} className={d ? '' : 'on'}>{w[i + d] ?? '\u00a0'}</span>)}</div>; }
+
+/** A field with its name above it. The name stays while you type; hint is only an example. round: in a chat. */
+export function Field({ name, value, hint, help, error, lines = 1, readOnly, secret, nameHidden, icon }) {
+  const [v, set] = useLive(value || ''), Box = num(lines) > 1 ? 'textarea' : 'input';
+  const box = <Box className={cx('e-well e-relief', yes(nameHidden) && 'round')} aria-label={name} rows={num(lines) > 1 ? num(lines) : undefined} type={Box === 'input' ? (yes(secret) ? 'password' : 'text') : undefined} placeholder={hint} value={v} readOnly={yes(readOnly)} onChange={(e) => set(e.target.value)} />;
+  return <label className={cx('e-field', error && 'error')}>{!yes(nameHidden) && <span className="name">{name}</span>}{box}{error ? <small className="bad">{error}</small> : help && <small>{help}</small>}</label>;
+}
+/** A field that opens a list instead of a keyboard. */
+export function Picker({ name, value, hint, icon = 'chevron-down', href }) { return <div className="e-field"><span className="name">{name}</span><Tap className={cx('e-well e-relief', !value && 'hint')} href={href}><span>{value || hint}</span><Ic name={icon} /></Tap></div>; }
+/** Search. With opens it only looks like a field: a page of its own does the searching. */
+export function Search({ hint = 'Search', value, opens, href }) {
+  const [v, set] = useLive(value || '');
+  return yes(opens) || href ? <Tap className="e-well e-relief e-search" href={href}><Ic name="search" /><span>{hint}</span></Tap> : <label className="e-well e-relief e-search"><Ic name="search" /><input type="search" placeholder={hint} aria-label={hint} value={v} onChange={(e) => set(e.target.value)} /></label>;
+}
+/** A code from a message, one well for each digit. */
+export function Otp({ value = '', length = 6, wrong, label }) { const d = String(value); return <div className={cx('e-otp', yes(wrong) && 'wrong')} role="img" aria-label={label}>{Array.from({ length: num(length) }, (_, i) => <i key={i} className={cx('e-relief', i === d.length && 'next')}>{d[i]}</i>)}</div>; }
