@@ -356,7 +356,7 @@ class _EmdOtpState extends State<EmdOtp> with _Typed {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    return Stack(
+    final wells = Stack(
       children: [
         ListenableBuilder(
           listenable: Listenable.merge([text, focus]),
@@ -392,11 +392,14 @@ class _EmdOtpState extends State<EmdOtp> with _Typed {
         Positioned.fill(
           child: Semantics(
             label: widget.label,
+            enabled: true,
             child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: focus.requestFocus),
           ),
         ),
       ],
     );
+    // one thing for a screen reader: the field, with its name
+    return MergeSemantics(child: wells);
   }
 
   Widget _digit(BuildContext context, int i) {

@@ -98,6 +98,8 @@ class _TypeLineState extends State<TypeLine> implements TextSelectionGestureDete
     );
     return Semantics(
       label: widget.label,
+      // a browser switches the field off for a screen reader if nobody says that it is on
+      enabled: true,
       hint: widget.label == null ? widget.hint : null,
       child: _gestures.buildGestureDetector(
         behavior: HitTestBehavior.translucent,
