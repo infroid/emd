@@ -1,5 +1,7 @@
 """Pictures of the set that were redrawn after Aman's review of 29 Dec 2026, other than the organs (set_anatomy.py)."""
 from kit import *
+from kit import mat
+from skimage.measure import find_contours
 from sculpt import Clay
 import numpy as np
 
@@ -30,19 +32,34 @@ def child():
     c.done("matte", depth=0.6)
 
 
+def _receiver(R=1.02, half=50, t=0.185, w=0.46, h=0.66, corner=0.15, lean=14, k=0.16):
+    """Outline of a telephone receiver, back up: one even bow and two square feet that flow into it."""
+    x, z = np.meshgrid(np.linspace(-1.5, 1.5, 601), np.linspace(-1.2, 1.2, 481), indexing="ij")
+    along, off = np.degrees(np.arctan2(x, z + R)), np.abs(np.hypot(x, z + R) - R)
+    d = np.maximum(off - t, (np.abs(along) - half) * 0.02)
+    e = math.radians(half - 4)
+    for s in (-1, 1):
+        dx, dz, g = x - s * R * math.sin(e), z - R * math.cos(e) + R, math.radians(s * lean)
+        u, v = dx * math.cos(g) - dz * math.sin(g), dx * math.sin(g) + dz * math.cos(g) + h / 2 - t * 0.9
+        qx, qz = np.abs(u) - w / 2 + corner, np.abs(v) - h / 2 + corner
+        foot = np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0) - corner
+        blend = np.maximum(k - np.abs(d - foot), 0) / k
+        d = np.minimum(d, foot) - blend * blend * k / 4
+    edge = max(find_contours(d, 0.0), key=len)
+    return [(-1.5 + p * 3 / 600, -1.2 + q * 2.4 / 480) for p, q in edge[::3]]
+
+
 @art("phone")
 def phone():
-    """A call: a receiver as everyone knows it, ear and mouth piece turned to us, and the ring of the bell."""
+    """A call: the receiver that everyone knows, two colours, no small parts, and two waves of the ring."""
     def handset():
-        c = Clay(1.15, 0.6, 0.75)
-        c.chain([(-0.80, 0.04, 0.02, 0.20), (-0.44, 0.04, 0.24, 0.185), (0, 0.04, 0.32, 0.175), (0.44, 0.04, 0.24, 0.185), (0.80, 0.04, 0.02, 0.20)], "violet", 0.05, flat=(1, 1.25, 1))
-        for s in (-1, 1):
-            c.chain([(s * 0.72, 0.02, 0.06, 0.25), (s * 0.66, -0.02, -0.16, 0.27)], "violet", 0.12, flat=(1.12, 1.15, 0.9))
-            c.ball((s * 0.64, -0.04, -0.34), (0.30, 0.31, 0.10), "violet_deep", 0.03, (0, s * 14, 0), tint=0.015)
-        c.done("matte", depth=0.7)
-    turn(225, handset, (-0.16, 0, -0.16))
-    for r in (0.30, 0.60):
-        tube([(0.20 + r * math.cos(math.radians(a)), 0, 0.20 + r * math.sin(math.radians(a))) for a in range(2, 89, 14)], 0.085, "violet_soft")
+        c = Clay(1.35, 0.5, 1.0, 0.014)
+        c.plate(_receiver(), 0, 0.56, "violet", 0.21, 0.0, smooth=False)
+        body = c.done("matte", soften=0.5, depth=0.0)
+        body.data.materials[0] = mat("violet", "clay")
+    turn(225, handset, (-0.10, 0, -0.10))
+    for r in (0.30, 0.62):
+        tube([(0.22 + r * math.cos(math.radians(a)), 0, 0.22 + r * math.sin(math.radians(a))) for a in range(4, 87, 14)], 0.09, "violet_soft")
 
 
 @art("heartmonitor")

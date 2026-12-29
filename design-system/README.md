@@ -63,6 +63,10 @@ python -c "import kit, set_anatomy; kit.render('heart', 'heart.webp', 384, 48)" 
 
 Make it 256 px wide, and look at it at 60, 44 and 32 px, on light and on dark, before it goes into `app/packages/emd_ui/assets/obj/`.
 
+How much detail: `BOOK.md`, "Icons and objects". Teeth before and after that rule, large and on the key it sits on:
+
+![Teeth: on the left a molar cut open in porous jaw bone, on the right a smooth molar in its gum](art/teeth.webp)
+
 ## Good to know
 
 - The board of a screen is as high as the whole screen, so nothing hides below the edge.

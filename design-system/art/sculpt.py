@@ -24,17 +24,17 @@ Vec = Sequence[float]
 
 # Natural colours of tissue, softened to stand next to the violet and the white of the set. sRGB hex.
 TISSUE: dict[str, str] = {
-    "heart": "#B92836", "heart_dark": "#96202F", "fat": "#F0C67C",
-    "artery": "#D41E32", "vein": "#6554CE", "vein_soft": "#9A90E6", "artery_dark": "#7E1626", "vein_dark": "#352A86",
-    "lung": "#E8939A", "lung_dark": "#B85A68", "airway": "#F3E4DC", "cartilage": "#E4E8F0",
-    "brain": "#E9B4A6", "brain_dark": "#A8605F", "cerebellum": "#D28F85", "stem": "#F1D3B8",
-    "liver": "#A44B42", "liver_dark": "#7E332F", "bile": "#7D9E50", "bile_dark": "#4F6E32", "ligament": "#EFD9CB",
-    "kidney": "#A9473F", "cortex": "#D98374", "pyramid": "#A93E47", "pelvis": "#F6E3CC",
-    "stomach": "#E58474", "stomach_dark": "#A94C4A", "gut": "#D27C6C", "gut_dark": "#96463F", "small_gut": "#F0B8A2",
-    "muscle": "#C74A44", "muscle_dark": "#8F2C30", "tendon": "#F5EBDD",
-    "bone": "#F6F1E6", "bone_dark": "#D8CCB6", "tooth": "#FAF8F3",
-    "skin": "#D29A74", "skin_dark": "#A8694A", "lip": "#C9686A", "mouth": "#5B2230", "tongue": "#E07F84", "gum": "#E8979A",
-    "nerve": "#F2D58E", "gland": "#B0524A", "iris": "#8A5630", "iris_dark": "#4A2A18", "pupil": "#1D1722", "sclera": "#F8F5F2",
+    "heart": "#D8364C", "heart_dark": "#BC2C44", "fat": "#F6D48C",
+    "artery": "#E2465A", "artery_soft": "#F2808C", "vein": "#7C5CF0", "artery_dark": "#9A2A3C",
+    "lung": "#F2A2AA", "lung_dark": "#D27C88", "airway": "#F8F2F4", "cartilage": "#ECEAF8",
+    "brain": "#F2B2AE", "brain_dark": "#C97A7E", "cerebellum": "#E2958F", "stem": "#F8DECB",
+    "liver": "#BE5C50", "liver_dark": "#96443C", "bile": "#93B95C",
+    "kidney": "#C55A54", "cortex": "#F2AC9E", "pyramid": "#CE5C62", "pelvis": "#FCEBDA",
+    "stomach": "#EF9486", "stomach_dark": "#C86A66", "gut": "#EC9488", "small_gut": "#FACFBF",
+    "muscle": "#DB5A54", "muscle_dark": "#B24048", "tendon": "#FBF3EA",
+    "bone": "#FAF6EE", "bone_dark": "#E8DFD0", "tooth": "#FEFDFB",
+    "skin": "#DDA27C", "skin_dark": "#BA7B5A", "lip": "#DC767E", "mouth": "#6E2C3E", "tongue": "#EE8E98", "gum": "#F49EAA",
+    "nerve": "#F7DD9C", "gland": "#CE5E56", "iris": "#8E5A34", "iris_dark": "#55321E", "pupil": "#1D1722", "sclera": "#FAF8F6",
     "white": "#F5F5F7", "violet": "#6A3DE0", "violet_soft": "#A38BEE", "violet_pale": "#D8CFF7", "violet_deep": "#4B27B0", "ink": "#2F2B45", "figure": "#EAE5F8",
 }
 
@@ -157,19 +157,6 @@ class Clay:
         sd = np.minimum(np.maximum(u, v), 0) + np.sqrt(np.maximum(u, 0) ** 2 + np.maximum(v, 0) ** 2) - round_
         return self._put(s, sd.astype(np.float32), colour, k, tint, cut)
 
-    def mouth(self, at: Vec, way: Vec, r: float, colour: str, wall: float = 0.30, deep: float = 1.4):
-        """Cut a vessel of radius r straight through at `at` and show that it is hollow. way points out of the vessel."""
-        w = np.asarray(way, np.float32) / np.linalg.norm(way)
-        wall = max(wall, 3 * self.step / r)                         # thinner than three steps it would fray
-        reach = 2.6 * r + 0.05
-        s = self._box(np.asarray(at) - reach, np.asarray(at) + reach)
-        g = [q - c for q, c in zip(self._at(s), at)]
-        along = sum(q * v for q, v in zip(g, w))
-        off = np.sqrt(np.maximum(sum(q * q for q in g) - along**2, 0))
-        self._take(s, np.maximum(off - 1.5 * r, np.maximum(-along, along - 2.4 * r)).astype(np.float32), None, 0.03, 0.01)
-        inner = np.asarray(at) - w * r * deep
-        return self.chain([(*inner, r * (1 - wall) * 0.9), (*(np.asarray(at) + w * r * 0.6), r * (1 - wall))], colour, 0.03, straight=True, tint=0.02, cut=True)
-
     def take_above(self, z: float, colour: str | None = None):
         """Cut straight through, everything above z goes."""
         return self._take(self._box(self.lo, -self.lo + 1), (z - self.ax[2])[None, None, :] + 0 * self.d, colour, 0.03, 0.02) or self
@@ -180,10 +167,6 @@ class Clay:
     def take_behind(self, y: float):
         """Cut straight through, everything behind y goes."""
         return self._take(self._box(self.lo, -self.lo + 1), (y - self.ax[1])[None, :, None] + 0 * self.d, None, 0.03, 0.02) or self
-
-    def take_side(self, x: float):
-        """Cut straight through left and right."""
-        return self._take(self._box(self.lo, -self.lo + 1), (x - np.abs(self.ax[0]))[:, None, None] + 0 * self.d, None, 0.03, 0.02) or self
 
     # ------------------------------------------------------------ on the surface
     def front(self, x, z) -> np.ndarray:
