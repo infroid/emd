@@ -5,6 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/calls.dart';
+import '../../../shared/patient_words.dart';
+import '../../../shared/role.dart';
+import '../../../shared/vitals.dart';
 import '../../../shared/ward.dart';
 import '../care_controller.dart';
 
@@ -16,7 +20,7 @@ class BedView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, b = ref.watch(wardProvider).requireValue.firstWhere((b) => b.no == no);
-    final vitals = (ref.watch(vitalsProvider), ref.read(vitalsProvider.notifier).of(no)).$2;
+    final vitals = ref.watch(vitalsProvider).value?[no];
     final tasks = ref.watch(tasksProvider).value?.where((t) => t.bed == no).toList() ?? const <WardTask>[];
     final due = ref.watch(dosesProvider).value?.where((d) => d.bed == no && d.end == DoseEnd.open).length ?? 0;
     return Column(
@@ -35,7 +39,15 @@ class BedView extends ConsumerWidget {
           onPressed: () => context.open('nuVitals', {'id': no}),
           children: [
             for (final v in const [Vital.oxygen, Vital.pulse, Vital.heat])
-              Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: VitalLine(v, vitals[v]!)),
+              if (vitals?.values[v] case final value?)
+                Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: VitalLine(v, value)),
+            Words.small(
+              vitals == null
+                  ? w.nurseNeverMeasured
+                  : vitals.at == null
+                  ? w.nurseMeasuredBefore
+                  : w.nurseMeasuredAt(context.ago(vitals.at!)),
+            ),
           ],
         ),
         const Gap(),
@@ -67,22 +79,21 @@ class VitalLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tone = vital.off(value) ? Tone.bad : Tone.plain;
-    final shown = context.say.number(value, decimals: vital == Vital.heat ? 1 : 0);
     return MergeSemantics(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SideBySide(
-            start: Words.small(context.words.nurseVital(vital.name)),
-            end: Words('$shown ${vital.unit}'.trim(), strong: true, tone: tone),
+            start: Words.small(context.vitalName(vital)),
+            end: Words(context.vitalShown(vital, value), strong: true, tone: tone),
           ),
           const Gap.s(),
           EmdRange(
             value,
-            lo: vital.lo,
-            hi: vital.hi,
+            lo: vital.lo!,
+            hi: vital.hi!,
             tone: tone,
-            label: context.words.nurseRange(context.say.number(vital.lo), context.say.number(vital.hi, decimals: 1)),
+            label: context.words.nurseRange(context.say.number(vital.lo!), context.say.number(vital.hi!, decimals: 1)),
           ),
         ],
       ),
@@ -130,24 +141,59 @@ class BedActs extends ConsumerWidget {
 }
 
 /// The ladder of people who are called one after the other. The times are samples. For a clinician to confirm.
-class CallDoctorSheet extends StatelessWidget {
+class CallDoctorSheet extends ConsumerStatefulWidget {
   const CallDoctorSheet(this.no, {super.key});
   final String no;
 
   @override
+  ConsumerState<CallDoctorSheet> createState() => _CallDoctorSheetState();
+}
+
+class _CallDoctorSheetState extends ConsumerState<CallDoctorSheet> with Busy {
+  bool _asked = false;
+
+  /// The call stands on the phone of the doctor as long as nobody has come.
+  void _call(BuildContext context, WardBed? bed, Measured? last) {
+    if (_asked || bed?.name == null) return;
+    _asked = true;
+    final off = [
+      for (final e in last?.values.entries ?? const <MapEntry<Vital, double>>[])
+        if (e.key.off(e.value)) '${context.vitalName(e.key)} ${context.vitalShown(e.key, e.value)}',
+    ];
+    final what = off.isEmpty ? context.words.nurseNeedsYou : off.take(2).join(', ');
+    final where = context.words.nurseBed(widget.no), from = seatOf(RoleScope.of(context)).person;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      attempt(
+        () =>
+            ref.read(callsProvider.notifier).call(widget.no, patient: bed!.name!, what: what, where: where, from: from),
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final w = context.words;
+    final w = context.words, call = ref.watch(callsProvider).value?.where((c) => c.id == widget.no).firstOrNull;
+    final bed = ref.watch(wardProvider).value?.where((b) => b.no == widget.no).firstOrNull;
+    if (ref.watch(callsProvider).hasValue) _call(context, bed, ref.watch(vitalsProvider).value?[widget.no]);
+    final coming = call?.comingAt;
     return EmdSheet(
-      title: w.nurseCalling,
-      sub: w.nurseBed(no),
+      title: coming == null ? w.nurseCalling : w.nurseIsComing('Dr. Meera Nair'),
+      sub: [w.nurseBed(widget.no), ?bed?.name].join(', '),
       foot: [EmdButton(w.nurseDoctorCame, onPressed: () => context.closeSheet<void>())],
       children: [
         EmdSlab.pad(
           children: [
             EmdTimeline([
-              Stop('Dr. Arjun Kulkarni', sub: w.nurseNoAnswer('12:51 PM')),
-              Stop('Dr. Neha Patil', sub: w.nurseRings, state: StopState.now),
-              Stop('Dr. Vivek Rao', sub: w.nurseIn5, state: StopState.todo),
+              Stop(
+                'Dr. Meera Nair',
+                sub: coming == null ? w.nurseRings : w.nurseSaidComing(context.say.time(coming)),
+                state: coming == null ? StopState.now : StopState.done,
+              ),
+              if (coming == null) ...[
+                Stop('Dr. Neha Patil', sub: w.nurseIn5, state: StopState.todo),
+                Stop('Dr. Vivek Rao', sub: w.nurseIn10, state: StopState.todo),
+              ],
             ]),
           ],
         ),

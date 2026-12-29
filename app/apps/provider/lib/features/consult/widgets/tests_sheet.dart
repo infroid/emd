@@ -66,7 +66,7 @@ class _TestsSheetState extends ConsumerState<TestsSheet> with Busy {
         if (some) ...[
           const Gap(),
           EmdPills(
-            label: w.consultWhen,
+            label: w.lineWhen,
             options: [
               for (final m in {null, 1, 3, 6, _months}) (m, m == null ? w.consultNow : w.consultInMonths(m)),
             ],

@@ -16,7 +16,10 @@ final Map<String, Handler> visitHandlers = {
 };
 
 Object? _setRecordingConsent(MockCall c) {
-  final visit = openVisitOf(c), agreed = c.body['agreed'] == true;
+  final visit = openVisitOf(c), agreed = c.body['agreed'] == true, by = words(c.body['agreedBy']);
+  if (agreed && by.isEmpty && visit['age'] is int && (visit['age'] as int) < 18) {
+    throw const No.fields({'agreedBy': 'required'});
+  }
   if (!agreed) {
     visit
       ..['transcript'] = <Json>[]
@@ -26,6 +29,7 @@ Object? _setRecordingConsent(MockCall c) {
     ..['recordingConsent'] = {
       'agreed': agreed,
       'asked': 'in_the_visit',
+      if (agreed && by.isNotEmpty) 'agreedBy': by,
       'answeredAt': stamp(c.now),
       'until': '${dayOf(c)['date']}T18:29:59Z',
     };

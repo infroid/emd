@@ -7,8 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/vitals.dart';
 import 'consult_controller.dart';
-import 'widgets/allergy_sheet.dart';
+import 'widgets/allergy_row.dart';
 import 'widgets/checks.dart';
 import 'widgets/medicine_line.dart';
 import 'widgets/medicine_sheet.dart';
@@ -53,6 +54,13 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
 
   /// The one next step: the first thing that stops the signature, or the signature.
   Widget _next(BuildContext context, ClinicVisit visit) {
+    if (visit.isChild && visit.draft.medicines.isNotEmpty && _weight(visit) == null) {
+      return EmdButton(
+        context.words.consultWeightFirst,
+        icon: EmdIcons.pencil,
+        onPressed: () => context.open('dxVitals', {'id': visit.id}),
+      );
+    }
     final w = context.words, problem = whatStops(visit).firstOrNull, line = visit.lineOf(problem?.draftMedicineId);
     if (line != null) {
       return EmdButton(w.consultCheck(line.medicine.name), onPressed: () => openMedicine(context, visit, line));
@@ -61,9 +69,15 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
       return EmdButton(w.consultLookUnchecked, onPressed: () => context.sheet<void>((_) => ChecksSheet(visit.id)));
     }
     if (problem?.code == DraftProblemCode.allergiesNotAsked) {
-      return EmdButton(w.consultAskAllergies, onPressed: () => context.sheet<void>((_) => AllergySheet(visit)));
+      return EmdButton(w.consultAskAllergies, onPressed: () => askAllergies(context, visit));
     }
     return EmdButton(w.consultSign, onPressed: problem == null ? () => _sign(visit) : null);
+  }
+
+  /// The weight of today. The dose of a child goes by it, so nothing is signed without. For a clinician to confirm.
+  double? _weight(ClinicVisit visit) {
+    final now = ref.watch(vitalsProvider).value?[visit.id];
+    return now?.at == null ? null : now!.values[Vital.weight];
   }
 
   List<Widget> _medicines(BuildContext context, ClinicVisit visit) {
@@ -79,6 +93,14 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
           AllergyStatus.noneKnown => Tone.muted,
         },
       ),
+      if (visit.isChild)
+        EmdStateLine(
+          _weight(visit) == null
+              ? w.consultNoWeight
+              : w.consultDoseByWeight(context.vitalShown(Vital.weight, _weight(visit)!)),
+          icon: EmdIcons.exclamationCircle,
+          tone: Tone.warn,
+        ),
       const Gap.s(),
       Words.title(_headline(w, stops), center: true),
       Words(_from(w, visit), tone: Tone.muted, center: true),

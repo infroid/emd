@@ -78,34 +78,12 @@
   "consultSharedLogged": "The patient sees that you looked",
   "consultTestsToOrder": "Tests to order",
   "consultAnotherTest": "Another test",
-  "consultWhen": "When",
   "consultNow": "Now",
   "consultInMonths": "{n, plural, =1{In 1 month} other{In {n} months}}",
   "@consultInMonths": {
     "placeholders": {
       "n": {
         "type": "int"
-      }
-    }
-  },
-  "consultIsAllergic": "Is {name} allergic to a medicine?",
-  "@consultIsAllergic": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "consultMedicine": "Medicine",
-  "consultMedicineHint": "Such as penicillin",
-  "consultMoreThanOne": "More than one? Put a comma between them.",
-  "consultAllergyNeeded": "Enter a medicine, or choose None known",
-  "consultNoneKnown": "None known",
-  "consultRemoveAllergy": "Remove the allergy to {names}?",
-  "@consultRemoveAllergy": {
-    "placeholders": {
-      "names": {
-        "type": "String"
       }
     }
   },
@@ -232,23 +210,6 @@
       }
     }
   },
-  "consultNameNeeded": "Enter the name",
-  "consultStrength": "Strength",
-  "consultStrengthHint": "Such as 500 mg",
-  "consultStrengthNeeded": "Enter the strength",
-  "consultAmount": "How much each time",
-  "consultAmountNeeded": "Enter a number, such as 1 or 0.5",
-  "consultUnit": "Of what",
-  "consultUnitHint": "Tablet, ml, drops",
-  "consultUnitNeeded": "Choose tablet, ml or another",
-  "consultTimesNeeded": "Choose when, or write it under Anything else",
-  "consultFood": "Food",
-  "consultGoesOn": "Goes on without an end",
-  "consultGoesOnNote": "Until you stop it",
-  "consultDays": "For how many days",
-  "consultDaysNeeded": "Enter for how long",
-  "consultAnythingElse": "Anything else",
-  "consultAnythingHint": "Such as only when needed",
   "consultAlsoOnIt": "Also on it",
   "consultDiagnosis": "Diagnosis",
   "consultAddDiagnosis": "Add a diagnosis",
@@ -329,14 +290,6 @@
   "consultRecordingDeleted": "The recording is deleted.",
   "consultNextPatient": "Next patient",
   "consultBackToToday": "Back to today",
-  "consultSeeItAs": "See it as {name}",
-  "@consultSeeItAs": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "consultShared": "Shared page",
   "consultStartVisit": "Start the visit",
   "consultSharedUntil": "Shared until {time}",
@@ -454,51 +407,16 @@
   },
   "consultTwice": "One medicine is on it twice",
   "consultTogether": "Together {total} a day",
-  "@consultTogether": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
   "consultAlsoThere": "Also on it: {line}",
-  "@consultAlsoThere": {
-    "placeholders": {
-      "line": {
-        "type": "String"
-      }
-    }
-  },
   "consultKeepBoth": "Keep both, on purpose",
   "consultUncheckedMany": "{n, plural, =1{One allergy was not checked} other{{n} allergies were not checked}}",
-  "@consultUncheckedMany": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "consultLookUnchecked": "Look at what was not checked",
   "consultWhatChecked": "What was checked",
   "consultInSpite": "Given in spite of the allergy",
   "consultNoClash": "No clash with {names}",
-  "@consultNoClash": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "consultNoClashShort": "No clash",
   "consultNotChecked": "Not checked",
   "consultNotCheckedFor": "{names}: not checked",
-  "@consultNotCheckedFor": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "consultClashesShort": "Clashes between medicines not checked",
   "consultClashes": "Clashes between medicines",
   "consultSameTwice": "Same medicine twice",
@@ -507,25 +425,43 @@
   "consultNotOnList": "Not on the list",
   "consultFamilyAndBrands": "Family and brands",
   "consultMedicinesMany": "{n, plural, =1{1 medicine} other{{n} medicines}}",
-  "@consultMedicinesMany": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "consultLooked": "I looked at what was not checked",
   "consultGiveAllTheSame": "Give it all the same",
   "consultWhyGive": "Why {medicine} all the same?",
-  "@consultWhyGive": {
-    "placeholders": {
-      "medicine": {
-        "type": "String"
-      }
-    }
-  },
   "consultStaysInRecord": "Your reason stays in the record.",
   "consultTookBefore": "Took it before without harm",
   "consultNoOther": "No other choice",
-  "consultDoubtful": "The allergy is doubtful"
+  "consultDoubtful": "The allergy is doubtful",
+  "consultToday": "Today",
+  "consultInGrey": "In grey: the last time",
+  "consultChildRanges": "No ranges are shown for a child",
+  "consultComplaint": "Complaint",
+  "consultComplaintHint": "In their words",
+  "consultFound": "What I found",
+  "consultFoundHint": "Such as chest, belly, feet",
+  "consultMeasuredBy": "{name}, {time}",
+  "consultWriteToday": "Write today’s values",
+  "consultChangeToday": "Change today’s values",
+  "consultBeforeToday": "Before today",
+  "consultWhoIsWith": "Who is with the child?",
+  "consultParentAgrees": "A parent agrees to recording",
+  "consultAgreesFor": "{parent} agrees for {child}",
+  "consultWeightFirst": "Weigh first",
+  "consultNoWeight": "Not weighed today",
+  "consultDoseByWeight": "Weighs {weight} today",
+  "consultWeighs": "{weight}, today",
+  "consultWith": "With {name}, {relation}",
+  "consultPlan": "Follow-up plan",
+  "consultPlanWhat": "Targets, question on day 3",
+  "consultTargets": "Targets",
+  "consultSet": "Set",
+  "consultUnder": "under {n}",
+  "consultUnderUnit": "Under, {unit}",
+  "consultNoTarget": "Without a target no value gets a colour.",
+  "consultWeAsk": "The app asks {name}",
+  "consultHowAreYou": "How are you?",
+  "consultNotAsked": "Not asked",
+  "consultDaily": "Readings every morning",
+  "consultWhichDay": "On which day",
+  "consultMoreValues": "Oxygen, temperature, sugar, height"
 }

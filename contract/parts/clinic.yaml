@@ -670,6 +670,7 @@ components:
       properties:
         agreed: { type: boolean }
         asked: { $ref: "#/components/schemas/RecordingConsentAsked" }
+        agreedBy: { type: string, description: "The parent or guardian who answered for somebody under 18. Left out: the patient" }
         answeredAt: { type: string, format: date-time }
         until: { type: string, format: date-time, description: "The audio is deleted when the doctor signs, and at this moment if nobody signs" }
     RecordingConsentAsked:
@@ -681,6 +682,11 @@ components:
       required: [agreed]
       properties:
         agreed: { type: boolean }
+        agreedBy:
+          type: string
+          description: |
+            Needed for a yes for somebody under 18, otherwise `invalid_fields` with `agreedBy: required`. How a parent has to be checked is
+            for a lawyer to confirm.
     VisitAudioUpload:
       type: object
       required: [audio]

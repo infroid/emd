@@ -12,7 +12,8 @@ import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
 import 'consult_controller.dart';
 import 'listening.dart';
-import 'widgets/allergy_sheet.dart';
+import 'widgets/allergy_row.dart';
+import 'widgets/child_row.dart';
 import 'widgets/consent_line.dart';
 import 'widgets/listen_dial.dart';
 import 'widgets/notes_sheet.dart';
@@ -94,7 +95,7 @@ class _DxConsultScreenState extends ConsumerState<DxConsultScreen> with Busy {
           : [
               Pane(
                 [
-                  EmdSlab(children: [AllergyRow(visit)]),
+                  EmdSlab(children: [AllergyRow(visit), if (visit.isChild) ChildRow(visit)]),
                   const Gap(),
                   ListenDial(visit, ear, onPressed: busy ? null : _flip),
                   const Gap(),
@@ -120,7 +121,7 @@ class _DxConsultScreenState extends ConsumerState<DxConsultScreen> with Busy {
     final w = context.words, tests = visit.draft.tests;
     return [
       EmdSection(w.consultVitalsAndHistory, first: true),
-      VitalsView(visit, onShared: () => _openShared(visit)),
+      VitalsView(visit, onShared: () => _openShared(visit), onToday: _openToday),
       EmdSection(w.consultNotes),
       EmdField(w.consultOwnNote, controller: _note, hint: w.consultOnlyClinic, lines: 3),
       const Gap(),
@@ -151,7 +152,8 @@ class _DxConsultScreenState extends ConsumerState<DxConsultScreen> with Busy {
         w.consultVitals,
         obj: Obj.heartmonitor,
         say: w.consultVitalsAndHistory,
-        onPressed: () => context.sheet<void>((_) => VitalsSheet(visit, onShared: () => _openShared(visit))),
+        onPressed: () =>
+            context.sheet<void>((_) => VitalsSheet(visit, onShared: () => _openShared(visit), onToday: _openToday)),
       ),
       KeyItem(
         tests == 0 ? w.consultTests : w.consultTestsMany(tests),
@@ -161,6 +163,7 @@ class _DxConsultScreenState extends ConsumerState<DxConsultScreen> with Busy {
     ]);
   }
 
+  void _openToday() => context.open('dxVitals', {'id': widget.id});
   void _openShared(ClinicVisit visit) => context.open('dxPatientTrack', {'id': visit.patientId!});
 }
 
@@ -177,7 +180,7 @@ class _Signed extends StatelessWidget {
     children: [
       EmdButton.secondary(
         context.words.consultSeePrescription,
-        onPressed: () => context.open('dxRx', {'id': visit.id}),
+        onPressed: () => context.open('dxSigned', {'id': visit.id}),
       ),
     ],
   );

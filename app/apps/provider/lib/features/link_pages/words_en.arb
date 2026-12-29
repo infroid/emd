@@ -381,5 +381,11 @@
   },
   "linkPagesGetApp": "Get the app",
   "linkPagesGetAppWhy": "It asks how you are and reminds you",
-  "linkPagesNoStoreYet": "The app is not in the store yet"
+  "linkPagesNoStoreYet": "The app is not in the store yet",
+  "linkPagesFirstLine": "Write to {name}",
+  "linkPagesNotUrgent": "It can take a while until it is read. For something urgent, call.",
+  "linkPagesQuick": "Quick answers",
+  "linkPagesQuickGood": "Good, carry on",
+  "linkPagesQuickCome": "Please come tomorrow",
+  "linkPagesQuickCall": "I will call you today"
 }

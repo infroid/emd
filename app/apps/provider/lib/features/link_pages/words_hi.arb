@@ -139,5 +139,11 @@
   "linkPagesVisitWith": "मुलाकात, {doctor}",
   "linkPagesGetApp": "ऐप लें",
   "linkPagesGetAppWhy": "यह हाल पूछता है और याद दिलाता है",
-  "linkPagesNoStoreYet": "ऐप अभी स्टोर में नहीं है"
+  "linkPagesNoStoreYet": "ऐप अभी स्टोर में नहीं है",
+  "linkPagesFirstLine": "{name} को लिखें",
+  "linkPagesNotUrgent": "पढ़ने में समय लग सकता है। ज़रूरी हो तो कॉल करें।",
+  "linkPagesQuick": "झटपट जवाब",
+  "linkPagesQuickGood": "अच्छा है, ऐसे ही जारी रखें",
+  "linkPagesQuickCome": "कृपया कल आएँ",
+  "linkPagesQuickCall": "मैं आज आपको कॉल करूँगा"
 }

@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 extension VisitFacts on ClinicVisit {
   bool get signed => signedAt != null;
 
+  /// Under 18: a parent agrees for them, and the dose goes by weight.
+  bool get isChild => age != null && age! < 18;
+
   /// The patient said yes, and that yes still holds.
   bool mayRecordAt(DateTime now) =>
       !signed && (recordingConsent?.agreed ?? false) && now.isBefore(recordingConsent!.until);

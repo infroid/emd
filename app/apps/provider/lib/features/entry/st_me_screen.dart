@@ -33,6 +33,9 @@ class StMeScreen extends ConsumerWidget {
         if (seat.until != null) ...[Duty(seat), const Gap.slab()],
         EmdSlab(
           children: [
+            EmdRow(w.entryOwn, icon: EmdIcons.personVcard, onPressed: () => context.open('stOwn')),
+            EmdRow(w.noticesWhich, icon: EmdIcons.bell, onPressed: () => context.open('stNoticesSet')),
+            EmdRow(w.entryHelp, icon: EmdIcons.questionCircle, onPressed: () => context.open('stHelp')),
             EmdRow(
               w.entrySwitch,
               icon: EmdIcons.geoAlt,

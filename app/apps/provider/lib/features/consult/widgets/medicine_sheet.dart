@@ -6,11 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/line_form.dart';
 import '../../../shared/patient_words.dart';
 import '../../../shared/prescription_words.dart';
 import '../../../shared/reason_sheet.dart';
 import '../consult_controller.dart';
-import 'line_form.dart';
 import 'medicine_line.dart';
 
 /// Opens one line of the draft, or an empty form for another medicine.

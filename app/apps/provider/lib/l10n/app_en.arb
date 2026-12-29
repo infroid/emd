@@ -339,34 +339,12 @@
   "consultSharedLogged": "The patient sees that you looked",
   "consultTestsToOrder": "Tests to order",
   "consultAnotherTest": "Another test",
-  "consultWhen": "When",
   "consultNow": "Now",
   "consultInMonths": "{n, plural, =1{In 1 month} other{In {n} months}}",
   "@consultInMonths": {
     "placeholders": {
       "n": {
         "type": "int"
-      }
-    }
-  },
-  "consultIsAllergic": "Is {name} allergic to a medicine?",
-  "@consultIsAllergic": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "consultMedicine": "Medicine",
-  "consultMedicineHint": "Such as penicillin",
-  "consultMoreThanOne": "More than one? Put a comma between them.",
-  "consultAllergyNeeded": "Enter a medicine, or choose None known",
-  "consultNoneKnown": "None known",
-  "consultRemoveAllergy": "Remove the allergy to {names}?",
-  "@consultRemoveAllergy": {
-    "placeholders": {
-      "names": {
-        "type": "String"
       }
     }
   },
@@ -493,23 +471,6 @@
       }
     }
   },
-  "consultNameNeeded": "Enter the name",
-  "consultStrength": "Strength",
-  "consultStrengthHint": "Such as 500 mg",
-  "consultStrengthNeeded": "Enter the strength",
-  "consultAmount": "How much each time",
-  "consultAmountNeeded": "Enter a number, such as 1 or 0.5",
-  "consultUnit": "Of what",
-  "consultUnitHint": "Tablet, ml, drops",
-  "consultUnitNeeded": "Choose tablet, ml or another",
-  "consultTimesNeeded": "Choose when, or write it under Anything else",
-  "consultFood": "Food",
-  "consultGoesOn": "Goes on without an end",
-  "consultGoesOnNote": "Until you stop it",
-  "consultDays": "For how many days",
-  "consultDaysNeeded": "Enter for how long",
-  "consultAnythingElse": "Anything else",
-  "consultAnythingHint": "Such as only when needed",
   "consultAlsoOnIt": "Also on it",
   "consultDiagnosis": "Diagnosis",
   "consultAddDiagnosis": "Add a diagnosis",
@@ -590,14 +551,6 @@
   "consultRecordingDeleted": "The recording is deleted.",
   "consultNextPatient": "Next patient",
   "consultBackToToday": "Back to today",
-  "consultSeeItAs": "See it as {name}",
-  "@consultSeeItAs": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "consultShared": "Shared page",
   "consultStartVisit": "Start the visit",
   "consultSharedUntil": "Shared until {time}",
@@ -715,51 +668,16 @@
   },
   "consultTwice": "One medicine is on it twice",
   "consultTogether": "Together {total} a day",
-  "@consultTogether": {
-    "placeholders": {
-      "total": {
-        "type": "String"
-      }
-    }
-  },
   "consultAlsoThere": "Also on it: {line}",
-  "@consultAlsoThere": {
-    "placeholders": {
-      "line": {
-        "type": "String"
-      }
-    }
-  },
   "consultKeepBoth": "Keep both, on purpose",
   "consultUncheckedMany": "{n, plural, =1{One allergy was not checked} other{{n} allergies were not checked}}",
-  "@consultUncheckedMany": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "consultLookUnchecked": "Look at what was not checked",
   "consultWhatChecked": "What was checked",
   "consultInSpite": "Given in spite of the allergy",
   "consultNoClash": "No clash with {names}",
-  "@consultNoClash": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "consultNoClashShort": "No clash",
   "consultNotChecked": "Not checked",
   "consultNotCheckedFor": "{names}: not checked",
-  "@consultNotCheckedFor": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "consultClashesShort": "Clashes between medicines not checked",
   "consultClashes": "Clashes between medicines",
   "consultSameTwice": "Same medicine twice",
@@ -768,27 +686,63 @@
   "consultNotOnList": "Not on the list",
   "consultFamilyAndBrands": "Family and brands",
   "consultMedicinesMany": "{n, plural, =1{1 medicine} other{{n} medicines}}",
-  "@consultMedicinesMany": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "consultLooked": "I looked at what was not checked",
   "consultGiveAllTheSame": "Give it all the same",
   "consultWhyGive": "Why {medicine} all the same?",
-  "@consultWhyGive": {
-    "placeholders": {
-      "medicine": {
-        "type": "String"
-      }
-    }
-  },
   "consultStaysInRecord": "Your reason stays in the record.",
   "consultTookBefore": "Took it before without harm",
   "consultNoOther": "No other choice",
   "consultDoubtful": "The allergy is doubtful",
+  "consultToday": "Today",
+  "consultInGrey": "In grey: the last time",
+  "consultChildRanges": "No ranges are shown for a child",
+  "consultComplaint": "Complaint",
+  "consultComplaintHint": "In their words",
+  "consultFound": "What I found",
+  "consultFoundHint": "Such as chest, belly, feet",
+  "consultMeasuredBy": "{name}, {time}",
+  "@consultMeasuredBy": {
+    "placeholders": {
+      "name": {},
+      "time": {}
+    }
+  },
+  "consultWriteToday": "Write today’s values",
+  "consultChangeToday": "Change today’s values",
+  "consultBeforeToday": "Before today",
+  "consultWhoIsWith": "Who is with the child?",
+  "consultParentAgrees": "A parent agrees to recording",
+  "consultAgreesFor": "{parent} agrees for {child}",
+  "@consultAgreesFor": {
+    "placeholders": {
+      "parent": {},
+      "child": {}
+    }
+  },
+  "consultWeightFirst": "Weigh first",
+  "consultNoWeight": "Not weighed today",
+  "consultDoseByWeight": "Weighs {weight} today",
+  "consultWeighs": "{weight}, today",
+  "consultWith": "With {name}, {relation}",
+  "@consultWith": {
+    "placeholders": {
+      "name": {},
+      "relation": {}
+    }
+  },
+  "consultPlan": "Follow-up plan",
+  "consultPlanWhat": "Targets, question on day 3",
+  "consultTargets": "Targets",
+  "consultSet": "Set",
+  "consultUnder": "under {n}",
+  "consultUnderUnit": "Under, {unit}",
+  "consultNoTarget": "Without a target no value gets a colour.",
+  "consultWeAsk": "The app asks {name}",
+  "consultHowAreYou": "How are you?",
+  "consultNotAsked": "Not asked",
+  "consultDaily": "Readings every morning",
+  "consultWhichDay": "On which day",
+  "consultMoreValues": "Oxygen, temperature, sugar, height",
   "dayOver": "{date}, {seen} seen, {waiting} waiting",
   "@dayOver": {
     "placeholders": {
@@ -1142,6 +1096,64 @@
       }
     }
   },
+  "dayAway": "Late or away",
+  "dayAwayWhat": "Patients are told",
+  "dayAwayKind": "{how, select, late{I am late} hours{Some hours} days{Days} other{}}",
+  "dayHowLong": "How long",
+  "dayFrom": "From",
+  "dayUntil": "Until",
+  "dayUntilDay": "until {day}",
+  "dayFromTo": "{from} to {to}",
+  "@dayFromTo": {
+    "placeholders": {
+      "from": {},
+      "to": {}
+    }
+  },
+  "dayPeopleThen": "{n, plural, =0{No one has a visit then} =1{1 person has a visit then} other{{n} people have a visit then}}",
+  "dayTheyRead": "They read this in the app. The desk calls the others.",
+  "dayTheyPick": "They pick a new time in the app. The desk calls the others.",
+  "dayTellPeople": "{n, plural, =1{Tell 1 person} other{Tell {n} people}}",
+  "dayToldPeople": "{n, plural, =1{1 person is told} other{{n} people are told}}",
+  "dayTextLate": "{doctor} is running {n} min late. Please come later.",
+  "@dayTextLate": {
+    "placeholders": {
+      "doctor": {},
+      "n": {}
+    }
+  },
+  "dayTextHours": "{doctor} is away on {day}, {from} to {to}. Please pick another time.",
+  "@dayTextHours": {
+    "placeholders": {
+      "doctor": {},
+      "day": {},
+      "from": {},
+      "to": {}
+    }
+  },
+  "dayTextDay": "{doctor} is away on {day}. Please pick another day.",
+  "@dayTextDay": {
+    "placeholders": {
+      "doctor": {},
+      "day": {}
+    }
+  },
+  "dayTextDays": "{doctor} is away from {day} to {last}. Please pick another day.",
+  "@dayTextDays": {
+    "placeholders": {
+      "doctor": {},
+      "day": {},
+      "last": {}
+    }
+  },
+  "dayOpenAgain": "Open again",
+  "dayLabCalled": "{name}, lab called {time}",
+  "@dayLabCalled": {
+    "placeholders": {
+      "name": {},
+      "time": {}
+    }
+  },
   "deskWaiting": "waiting",
   "deskSeen": "seen",
   "deskDue": "due",
@@ -1424,6 +1436,28 @@
   "entryMay": "{role, select, hospital{Beds and duty} desk{Sees the queue} clinicDoctor{Sees the queue} nurse{Sees the ward} other{}}",
   "entryMayToo": "{role, select, hospital{Gives beds} desk{Takes the fee} clinicDoctor{Signs prescriptions} nurse{Gives medicines} other{}}",
   "entryNever": "{role, select, hospital{No prescriptions} desk{No prescriptions} clinicDoctor{No money pages} nurse{No bills} other{}}",
+  "entryOwn": "My details",
+  "entryHelp": "Help",
+  "entryName": "Name",
+  "entryNameNeeded": "Write your name",
+  "entryPhone": "Phone number",
+  "entryPhoneWho": "Only the people you work with see it",
+  "entryPhoneNeeded": "10 digits are needed",
+  "entryEmailName": "Email",
+  "entryEmailNeeded": "This email is not complete",
+  "entryRegistration": "Registration number",
+  "entryRegistrationHow": "Checked. To change it, call us.",
+  "entryHelpSearch": "Ask how something works",
+  "entryNoAnswer": "No answer for that",
+  "entryNoAnswerWhat": "Call or write, a person answers.",
+  "entryPerson": "Talk to a person",
+  "entryCallEmd": "Call EaseMyDisease",
+  "entryWriteEmd": "Write to us",
+  "entryNoNames": "Please write no patient names.",
+  "entrySentEmd": "We have it. We answer by email.",
+  "entryWhatHappened": "What happened?",
+  "entryAsk": "{topic, select, correct{Correct a prescription} print{Print on my letterhead} away{I am late, or away} team{Add somebody to the team} find{Find a patient} late{A doctor is late} share{Give a copy of the record} price{Change a price} who{Who can see what} doctor{Call the doctor} wrong{I typed a wrong value} place{Work in another place} offline{No internet} other{}}",
+  "entryAnswer": "{topic, select, correct{Open the patient, then the visit, then Correct. The old version stays, and the patient sees the new one.} print{Sign, then Print. The letterhead can be switched off for your own paper.} away{Press Late or away under today. Everybody with a visit then is told.} team{Open Staff, then Invite. They come in with a code.} find{Type a name, a phone number or a token on top of the queue.} late{Press the doctor on top of the queue, then Late.} share{Open the patient, then Copy of the record. The patient has to say yes.} price{Open Prices and press the line. Old bills stay as they are.} who{Open Staff, then a person. Every look at a record is in the log.} doctor{Open the patient and press Call the doctor. You see when they are coming.} wrong{Open the vitals again and save the right value. Tell the doctor if they saw the wrong one.} place{Open Me, then Change place. Each place has its own list.} offline{Nothing is saved without internet. Keep the page open and try again when the line is back.} other{}}",
   "hospitalLeaving": "Leaving today",
   "hospitalTheatre": "Theatre",
   "hospitalWaste": "Waste round",
@@ -2038,6 +2072,35 @@
   "linkPagesGetApp": "Get the app",
   "linkPagesGetAppWhy": "It asks how you are and reminds you",
   "linkPagesNoStoreYet": "The app is not in the store yet",
+  "linkPagesFirstLine": "Write to {name}",
+  "linkPagesNotUrgent": "It can take a while until it is read. For something urgent, call.",
+  "linkPagesQuick": "Quick answers",
+  "linkPagesQuickGood": "Good, carry on",
+  "linkPagesQuickCome": "Please come tomorrow",
+  "linkPagesQuickCall": "I will call you today",
+  "noticesWhich": "Which notices",
+  "noticesNone": "Nothing new today",
+  "noticesNow": "Now",
+  "noticesTitle": "{kind, select, danger{{name}, dangerous result} call{{name} needs you now} reply{{name} answered your question} wrote{{name} wrote to you} reports{{n, plural, =1{1 new report} other{{n} new reports}}} task{New task from {name}} coming{{name} is on the way} order{New order for {name}} arrived{{name} is on the ward now} booked{{name} booked a visit} cancelled{{name} cancelled} late{{name} is running late} worse{{name} feels worse} claim{The insurer asks about {name}} bedReady{Bed {name} is ready} approve{{n, plural, =1{1 thing needs your yes} other{{n} things need your yes}}} joined{{name} joined the team} paper{{name} needs a signature} low{{name} is running low} urgent{{n, plural, =1{1 urgent sample} other{{n} urgent samples}}} again{{name}, new sample needed} register{{n, plural, =1{1 gap in the register} other{{n} gaps in the register}}} refill{{name} asks for a refill} away{{name} cannot come tomorrow} clinic{{name} wants to join} other{{name}}}",
+  "@noticesTitle": {
+    "placeholders": {
+      "kind": {},
+      "name": {},
+      "n": {}
+    }
+  },
+  "noticesKind": "{kind, select, danger{Dangerous results} call{Urgent calls} reply{Answers after a visit} wrote{Messages} reports{New reports} task{New tasks} coming{A doctor is coming} order{New orders} arrived{New on the ward} booked{New bookings} cancelled{Cancelled visits} late{A doctor is late} worse{A patient feels worse} claim{Questions of insurers} bedReady{Beds that are ready} approve{Waiting for your yes} joined{New in the team} paper{Missing signatures} low{Low stock} urgent{Urgent samples} again{Samples needed again} register{Gaps in the register} refill{Refills} away{Staff who cannot come} clinic{New clinics} other{Other}}",
+  "noticesAlways": "Always on",
+  "noticesQuiet": "Quiet when off duty",
+  "noticesQuietWhat": "An urgent call still rings",
+  "noticesCall": "Needs you now",
+  "noticesNoCall": "This call is over",
+  "noticesWhere": "Where",
+  "noticesFrom": "Called by",
+  "noticesSince": "Called",
+  "noticesKnows": "{name} knows that you are coming",
+  "noticesComing": "I am coming",
+  "noticesOpenBed": "See the bed",
   "nurseWard": "Ward B",
   "nurseInUse": "in use",
   "nurseFree": "free",
@@ -2058,7 +2121,6 @@
   "nurseDue": "{n, plural, =1{1 dose due} other{{n} doses due}}",
   "nurseUsed": "Items used",
   "nurseToDo": "To do",
-  "nurseVital": "{name, select, oxygen{Oxygen} pulse{Pulse} breaths{Breaths a minute} heat{Temperature} upper{Upper BP} lower{Lower BP} other{}}",
   "nurseRange": "Line of the ward: {lo} to {hi}",
   "@nurseRange": {
     "placeholders": {
@@ -2074,9 +2136,6 @@
   "nurseDoctorCame": "A doctor is here",
   "nurseVitalsSaved": "Vitals saved",
   "nurseSaveAndCall": "Save and call the doctor",
-  "nurseSlip": "Is that right? Type it again.",
-  "nursePastLine": "Past the line of this ward",
-  "nursePastUsual": "Outside the usual range",
   "nurseLastTime": "In grey: the last time",
   "nurseRound": "{time} round",
   "nurseNoDoses": "No doses are due",
@@ -2169,6 +2228,53 @@
   "nurseLeftForYou": "Left for you",
   "nurseHandedOver": "Handed over",
   "nurseHandedWhat": "Rita has your 6 beds until 8:00 PM.",
+  "nurseMeasureMore": "Measure more",
+  "nurseBmi": "BMI {value}",
+  "nurseChildRanges": "In grey: the last time. No ranges for a child here.",
+  "nurseSteadyAt": "Vitals fine, {time}",
+  "nurseNeverMeasured": "Not measured yet",
+  "nurseMeasuredBefore": "Measured before today",
+  "nurseMeasuredAt": "Measured: {when}",
+  "nurseNeedsYou": "Needs you now",
+  "nurseIsComing": "{name} is coming",
+  "nurseSaidComing": "Coming, said {time}",
+  "nurseIn10": "In 10 minutes",
+  "nurseWithPain": "Headache or chest pain",
+  "nurseToken": "Token {id}, clinic",
+  "nurseNothingHigh": "Nothing dangerous was measured",
+  "nurseTell": "Tell {doctor}",
+  "nurseMeasureAgain": "Measure again",
+  "nurseTellNow": "Tell the doctor now",
+  "nurseSitsDown": "Let {name} sit down and stay with them.",
+  "nurseAskPain": "Headache or chest pain?",
+  "nurseIsTold": "{name} is told",
+  "nurseGoesNext": "{name} goes in next, Room {room}.",
+  "@nurseGoesNext": {
+    "placeholders": {
+      "name": {},
+      "room": {}
+    }
+  },
+  "nurseDoctorTold": "Doctor told",
+  "nurseNoJobs": "Nothing to do right now",
+  "nurseJobsSay": "{done} of {all} done",
+  "@nurseJobsSay": {
+    "placeholders": {
+      "done": {},
+      "all": {}
+    }
+  },
+  "nurseJobsLeft": "{n, plural, =1{1 thing to do} other{{n} things to do}}",
+  "nurseAskedBy": "Asked by {doctor}",
+  "nurseJobGiven": "Given. {name} waits 15 minutes.",
+  "nurseJobDone": "{what}: done",
+  "nurseNameAsked": "Name and age asked",
+  "nurseAllergyAsked": "Allergies asked, none to this",
+  "nurseBatch": "Batch {batch}",
+  "nurseAgrees": "{name} agrees",
+  "nurseWaits15": "{name} waits 15 minutes after it",
+  "nurseWhere": "Where?",
+  "nursePlace": "{place, select, left{Left arm} right{Right arm} hip{Hip} other{}}",
   "ownerClinic": "Clinic",
   "ownerSettings": "Clinic settings",
   "ownerTaken": "Taken today",
@@ -2296,12 +2402,79 @@
   "ownerRightsShort": "Rights",
   "ownerOrders": "Orders",
   "ownerRequests": "Ward requests",
+  "papersPrescription": "Prescription",
+  "papersSignedAt": "Signed {when}",
+  "papersNotFound": "This prescription was not found",
+  "papersNeverChanges": "A signed prescription never changes. {name} sees the newest version.",
+  "papersCorrect": "Correct it",
+  "papersDiagnosis": "Diagnosis",
+  "papersSuspected": "{name}, suspected",
+  "papersTests": "Tests",
+  "papersTestsIn": "{n, plural, =1{Tests, in 1 month} other{Tests, in {n} months}}",
+  "papersAdvice": "Advice",
+  "papersNext": "Next visit",
+  "papersVersions": "Versions",
+  "papersVersion": "Version {n}",
+  "papersWas": "Was {text}",
+  "papersRegistration": "Reg. no. {no}",
+  "papersReplaces": "Version {n}. Replaces the one of {when}.",
+  "@papersReplaces": {
+    "placeholders": {
+      "n": {},
+      "when": {}
+    }
+  },
+  "papersPaper": "Paper",
+  "papersRoll": "Small roll",
+  "papersLanguage": "Language",
+  "papersLetterhead": "Letterhead",
+  "papersLetterheadWhat": "Off for paper that has one",
+  "papersSignVersionSure": "Sign version {n} for {name}?",
+  "@papersSignVersionSure": {
+    "placeholders": {
+      "n": {},
+      "name": {}
+    }
+  },
+  "papersTakenOff": "{name}, taken off",
+  "papersSignVersion": "Sign version {n}",
+  "papersWrong": "{what, select, dose{Dose} medicine{Medicine} days{Days} missing{Something missing} other{Other}}",
+  "papersNewVersion": "Version {n} is signed",
+  "papersAllSeeIt": "The patient and the pharmacy see the new one",
+  "papersWhatWrong": "What was wrong?",
+  "papersMedicines": "Medicines",
+  "papersAdd": "Add a medicine",
+  "papersCallToo": "Call {name}, too.",
+  "papersPharmacyOpened": "A pharmacy opened it, {when}",
+  "papersOff": "Off",
+  "papersNew": "New",
+  "papersAllergic": "{allergy} allergy",
+  "papersLetters": "Letters",
+  "papersLetter": "{kind, select, sick{Sick note} fit{Fitness certificate} referral{Referral} other{}}",
+  "papersLetterWhat": "{kind, select, sick{Rest until a day} fit{Fit for work or school} referral{To another doctor} other{}}",
+  "papersBefore": "Written before",
+  "papersNoLetters": "None yet",
+  "papersRestUntil": "Rest until {day}",
+  "papersLetterSigned": "Signed, sent to the printer",
+  "papersRestDays": "Rest, days",
+  "papersDayLess": "One day less",
+  "papersDayMore": "One day more",
+  "papersFrom": "From",
+  "papersBack": "Back at work",
+  "papersTo": "To",
+  "papersToHint": "Doctor or hospital",
+  "papersReason": "{kind, select, sick{Reason} fit{Fit for} referral{Question} other{}}",
+  "papersReasonHint": "{kind, select, sick{Under treatment, needs rest} fit{Work, school or sport} referral{Such as: please check the eyes} other{}}",
+  "papersSummaryGoes": "The summary goes with it",
+  "papersIllnessNotNamed": "The illness is not named, unless the patient asks",
+  "papersSignPrint": "Sign and print",
+  "papersCode": "Code for the app of the patient",
   "patientsTitle": "Patients",
   "patientsReports": "Reports",
   "patientsReportsNew": "{n, plural, =1{1 new report} other{{n} new reports}}",
   "patientsNone": "No patients yet",
   "patientsNoneWhat": "They show up here after the first visit.",
-  "patientsSearch": "Name",
+  "patientsSearch": "Name, phone or illness",
   "patientsShow": "Show",
   "patientsAll": "All",
   "patientsLateBack": "Did not come back {n}",
@@ -2316,19 +2489,12 @@
   "patientsTold": "{name} is told",
   "patientsMarkedRead": "Marked as read",
   "patientsNoReports": "Every report is read",
-  "patientsLabCalled": "Lab called, 12:24 PM",
+  "patientsLabCalled": "Lab called, {time}",
   "patientsRead": "Seen",
   "patientsTell": "Tell the patient",
   "patientsThen": "Then",
   "patientsAllInRange": "All in range",
   "patientsOff": "{n} out of range",
-  "patientsRange": "{lo} to {hi}",
-  "@patientsRange": {
-    "placeholders": {
-      "lo": {},
-      "hi": {}
-    }
-  },
   "patientsRound": "Ward round",
   "patientsBeds": "patients",
   "patientsSeen": "seen",
@@ -2379,6 +2545,59 @@
       "all": {}
     }
   },
+  "patientsAsk": "Ask",
+  "patientsWrite": "Write",
+  "patientsLetter": "Letter",
+  "patientsGrowth": "Growth",
+  "patientsStart": "Start the visit",
+  "patientsQueue": "Put {name} in the queue",
+  "patientsInQueue": "In the queue, {time}",
+  "patientsAdd": "Add a patient",
+  "patientsNew": "New",
+  "patientsActNow": "Do something now",
+  "patientsChild": "Child",
+  "patientsAnswersFor": "{relation}, answers for {name}",
+  "@patientsAnswersFor": {
+    "placeholders": {
+      "relation": {},
+      "name": {}
+    }
+  },
+  "patientsCall": "Call {name}",
+  "patientsWeighedToday": "Weighed today",
+  "patientsNotWeighed": "Not weighed today",
+  "patientsDoseNeeds": "A dose goes by the weight",
+  "patientsGrew": "Weight, year by year",
+  "patientsGrewSay": "Weight over {n} years",
+  "patientsClinician": "The ranges are samples. For a clinician to confirm.",
+  "patientsVaccines": "{n, plural, =1{Vaccines, 1 given} other{Vaccines, {n} given}}",
+  "patientsGivenOn": "Given {day}",
+  "patientsDue": "Due",
+  "patientsVaccine": "Give a vaccine",
+  "patientsNoVaccine": "This vaccine is given already",
+  "patientsNotDue": "Not due yet: {when}",
+  "patientsBatch": "Batch number",
+  "patientsBatchWhere": "It stands on the vial",
+  "patientsBatchNeeded": "Write the batch number",
+  "patientsWhere": "Where",
+  "patientsArm": "{place, select, left{Left arm} right{Right arm} thigh{Thigh} other{}}",
+  "patientsWell": "Well today, no fever",
+  "patientsParentYes": "{name} says yes",
+  "patientsGiven": "Given",
+  "patientsOnCard": "{vaccine} is on the card",
+  "patientsNow": "Now",
+  "patientsNothingNow": "Nothing is open here",
+  "patientsAllValues": "All values",
+  "patientsAmbulance": "Ambulance",
+  "patientsWriteDone": "Write what was done",
+  "patientsStays": "It stays on Today until you write what was done",
+  "patientsDid": "{what, select, sent{Sent to emergency} again{New test today} stopped{Stopped a medicine} talked{Talked to the patient} nobody{Nobody answered} other{}}",
+  "patientsClosed": "Written down",
+  "patientsWhatDone": "What was done",
+  "patientsWhichStopped": "Which one stops?",
+  "patientsOneLine": "One line",
+  "patientsWhatTold": "What you told {name}",
+  "patientsCloseAlert": "Close it",
   "pharmacyCounter": "Counter",
   "pharmacyWards": "From the wards",
   "pharmacyWardsAsk": "{n, plural, =1{1 ward waits} other{{n} wards wait}}",
@@ -2932,5 +3151,59 @@
   "remind": "Remind",
   "bedState": "{state, select, taken{In use} free{Free} cleaning{Being cleaned} held{Held} leaving{Leaving} bad{Needs a person} other{}}",
   "reasonWhy": "Why",
-  "reasonOwn": "In your words"
+  "reasonOwn": "In your words",
+  "vitalPressure": "BP",
+  "vitalSlip": "Is that right? Type it again.",
+  "vitalOff": "Outside the usual range",
+  "vitalName": "{name, select, oxygen{Oxygen} pulse{Pulse} breaths{Breaths a minute} heat{Temperature} upper{Upper BP} lower{Lower BP} sugar{Sugar} weight{Weight} height{Height} other{}}",
+  "lineAmount": "How much each time",
+  "lineAmountNeeded": "Enter a number, such as 1 or 0.5",
+  "lineAnythingElse": "Anything else",
+  "lineAnythingHint": "Such as only when needed",
+  "lineDays": "For how many days",
+  "lineDaysNeeded": "Enter for how long",
+  "lineFood": "Food",
+  "lineGoesOn": "Goes on without an end",
+  "lineGoesOnNote": "Until you stop it",
+  "lineMedicine": "Medicine",
+  "lineNameNeeded": "Enter the name",
+  "lineStrength": "Strength",
+  "lineStrengthHint": "Such as 500 mg",
+  "lineStrengthNeeded": "Enter the strength",
+  "lineTimesNeeded": "Choose when, or write it under Anything else",
+  "lineUnit": "Of what",
+  "lineUnitHint": "Tablet, ml, drops",
+  "lineUnitNeeded": "Choose tablet, ml or another",
+  "lineWhen": "When",
+  "allergyNeeded": "Enter a medicine, or choose None known",
+  "allergyAsk": "Is {name} allergic to a medicine?",
+  "allergyMedicineHint": "Such as penicillin",
+  "allergyMoreThanOne": "More than one? Put a comma between them.",
+  "allergyNoneKnown": "None known",
+  "lineRemove": "Remove",
+  "allergyRemove": "Remove the allergy to {names}?",
+  "change": "Change",
+  "open": "Open",
+  "forMinutes": "{n} min",
+  "relation": "{who, select, mother{mother} father{father} other{relative}}",
+  "reportRange": "{lo} to {hi}",
+  "@reportRange": {
+    "placeholders": {
+      "lo": {},
+      "hi": {}
+    }
+  },
+  "personName": "Name",
+  "personNameNeeded": "Write the name",
+  "personPhone": "Phone number",
+  "personPhoneNeeded": "10 digits are needed",
+  "personAge": "Age",
+  "personAgeNeeded": "Write the age in years",
+  "personSex": "Sex",
+  "personSexOf": "{sex, select, female{Female} male{Male} other{Other}}",
+  "personSexNeeded": "Choose one",
+  "personGuardian": "Mother, father or guardian",
+  "personGuardianNeeded": "A child needs a grown-up",
+  "notices": "Notices",
+  "noticesNew": "{n, plural, =1{1 new notice} other{{n} new notices}}"
 }

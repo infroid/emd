@@ -95,7 +95,7 @@ class TubesKeeper extends SampleDesk<List<Tube>> {
   ];
   static const _sugar = [
     LabValue('Fasting sugar', 162, 'mg/dL', 70, 100, last: 148),
-    LabValue('HbA1c', 8.1, '%', 4, 5.6, last: 7.9),
+    LabValue('HbA1c', 8.1, '%', 4, 5.6, last: 7.4),
   ];
 
   @override

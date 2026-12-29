@@ -41,7 +41,7 @@ class StayView extends ConsumerWidget {
                       lo: lo,
                       hi: hi,
                       tone: value < lo || value > hi ? Tone.bad : Tone.plain,
-                      label: w.patientsRange(context.say.number(lo), context.say.number(hi)),
+                      label: w.reportRange(context.say.number(lo), context.say.number(hi)),
                     ),
                   ],
                 ),

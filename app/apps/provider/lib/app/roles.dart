@@ -17,8 +17,32 @@ class RoleApp {
   ];
 }
 
-const _me = ['stWhich', 'stPin', 'stApps'];
-const _consult = ['dxConsult', 'dxRx', 'dxPatientTrack', 'dxPatient', 'dxReports'];
+const _me = ['stWhich', 'stPin', 'stApps', 'stOwn', 'stHelp', 'stNotices', 'stNoticesSet'];
+const _consult = [
+  ...[
+    'dxConsult',
+    'dxVitals',
+    'dxRx',
+    'dxPlan',
+    'dxPatientTrack',
+    'dxPatient',
+    'dxReports',
+    'dxDanger',
+    'dxDangerDone',
+  ],
+  ...[
+    'dxChild',
+    'dxVaccine',
+    'dxSigned',
+    'dxPrint',
+    'dxCorrect',
+    'dxLetters',
+    'dxLetter',
+    'dxWrite',
+    'dxBlock',
+    'stCall',
+  ],
+];
 const _patientPages = ['pxBook', 'pxChat', 'pxCode', 'pxVisit', 'pxCheckin', 'pxConsent'];
 const _clinicSetup = ['suHours', 'suFee', 'suHelper', 'suPoster', 'suCheck', 'suImport', 'suYou', 'suClinic'];
 const _owner = ['owApprove', 'owStaff', 'owPerson', 'owRole', 'owPrices', 'owLog', 'owPlan', 'owSite'];
@@ -26,7 +50,10 @@ const _desk = ['fdWalkIn', 'fdToken', 'fdPerson', 'fdFee', 'fdLate', 'fdTv', 'hv
 const _store = ['skItem', 'skOrder', 'skReceive', 'skBuy'];
 
 final roleApps = <StaffRole, RoleApp>{
-  StaffRole.door: const RoleApp(['stSignIn'], ['stCode', 'stInvite', ..._me, 'suHome', ..._clinicSetup]),
+  StaffRole.door: const RoleApp(
+    ['stSignIn'],
+    ['stCode', 'stInvite', 'stWhich', 'stPin', 'stApps', 'suHome', ..._clinicSetup],
+  ),
   StaffRole.doctor: const RoleApp(
     ['dxToday', 'dxPatients', 'dxInbox', 'owDay', 'stMe'],
     [..._me, ..._consult, ..._patientPages, 'suHome', ..._clinicSetup, 'owClinic', ..._owner],
@@ -66,7 +93,10 @@ final roleApps = <StaffRole, RoleApp>{
     ['nuWard', 'nuRound', 'nuTheatre', 'nuHandover', 'stMe'],
     [..._me, 'nuBed', 'nuGive', 'nuVitals', 'nuUse', 'nuAsk', 'nuStops'],
   ),
-  StaffRole.clinicNurse: const RoleApp(['nuQueue', 'nuAsk', 'stMe'], [..._me, 'nuVitals', 'nuUse']),
+  StaffRole.clinicNurse: const RoleApp(
+    ['nuQueue', 'nuAsk', 'stMe'],
+    [..._me, 'nuVitals', 'nuHigh', 'nuTodo', 'nuJob', 'nuUse'],
+  ),
   StaffRole.ownNurse: const RoleApp(
     ['hvToday', 'hvAsk', 'hvMoney', 'stMe'],
     [..._me, 'hvVisit', 'hvArea', 'nuVitals', 'nuUse'],

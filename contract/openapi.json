@@ -10247,6 +10247,10 @@
      "asked": {
       "$ref": "#/components/schemas/RecordingConsentAsked"
      },
+     "agreedBy": {
+      "type": "string",
+      "description": "The parent or guardian who answered for somebody under 18. Left out: the patient"
+     },
      "answeredAt": {
       "type": "string",
       "format": "date-time"
@@ -10274,6 +10278,10 @@
     "properties": {
      "agreed": {
       "type": "boolean"
+     },
+     "agreedBy": {
+      "type": "string",
+      "description": "Needed for a yes for somebody under 18, otherwise `invalid_fields` with `agreedBy: required`. How a parent has to be checked is\nfor a lawyer to confirm.\n"
      }
     }
    },

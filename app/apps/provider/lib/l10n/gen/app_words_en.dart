@@ -1110,40 +1110,12 @@ class AppWordsEn extends AppWords {
   String get consultAnotherTest => 'Another test';
 
   @override
-  String get consultWhen => 'When';
-
-  @override
   String get consultNow => 'Now';
 
   @override
   String consultInMonths(int n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'In $n months', one: 'In 1 month');
     return '$_temp0';
-  }
-
-  @override
-  String consultIsAllergic(String name) {
-    return 'Is $name allergic to a medicine?';
-  }
-
-  @override
-  String get consultMedicine => 'Medicine';
-
-  @override
-  String get consultMedicineHint => 'Such as penicillin';
-
-  @override
-  String get consultMoreThanOne => 'More than one? Put a comma between them.';
-
-  @override
-  String get consultAllergyNeeded => 'Enter a medicine, or choose None known';
-
-  @override
-  String get consultNoneKnown => 'None known';
-
-  @override
-  String consultRemoveAllergy(String names) {
-    return 'Remove the allergy to $names?';
   }
 
   @override
@@ -1293,57 +1265,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get consultNameNeeded => 'Enter the name';
-
-  @override
-  String get consultStrength => 'Strength';
-
-  @override
-  String get consultStrengthHint => 'Such as 500 mg';
-
-  @override
-  String get consultStrengthNeeded => 'Enter the strength';
-
-  @override
-  String get consultAmount => 'How much each time';
-
-  @override
-  String get consultAmountNeeded => 'Enter a number, such as 1 or 0.5';
-
-  @override
-  String get consultUnit => 'Of what';
-
-  @override
-  String get consultUnitHint => 'Tablet, ml, drops';
-
-  @override
-  String get consultUnitNeeded => 'Choose tablet, ml or another';
-
-  @override
-  String get consultTimesNeeded => 'Choose when, or write it under Anything else';
-
-  @override
-  String get consultFood => 'Food';
-
-  @override
-  String get consultGoesOn => 'Goes on without an end';
-
-  @override
-  String get consultGoesOnNote => 'Until you stop it';
-
-  @override
-  String get consultDays => 'For how many days';
-
-  @override
-  String get consultDaysNeeded => 'Enter for how long';
-
-  @override
-  String get consultAnythingElse => 'Anything else';
-
-  @override
-  String get consultAnythingHint => 'Such as only when needed';
-
-  @override
   String get consultAlsoOnIt => 'Also on it';
 
   @override
@@ -1457,11 +1378,6 @@ class AppWordsEn extends AppWords {
   String get consultBackToToday => 'Back to today';
 
   @override
-  String consultSeeItAs(String name) {
-    return 'See it as $name';
-  }
-
-  @override
   String get consultShared => 'Shared page';
 
   @override
@@ -1557,12 +1473,12 @@ class AppWordsEn extends AppWords {
   String get consultTwice => 'One medicine is on it twice';
 
   @override
-  String consultTogether(String total) {
+  String consultTogether(Object total) {
     return 'Together $total a day';
   }
 
   @override
-  String consultAlsoThere(String line) {
+  String consultAlsoThere(Object line) {
     return 'Also on it: $line';
   }
 
@@ -1570,7 +1486,7 @@ class AppWordsEn extends AppWords {
   String get consultKeepBoth => 'Keep both, on purpose';
 
   @override
-  String consultUncheckedMany(int n) {
+  String consultUncheckedMany(num n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
@@ -1590,7 +1506,7 @@ class AppWordsEn extends AppWords {
   String get consultInSpite => 'Given in spite of the allergy';
 
   @override
-  String consultNoClash(String names) {
+  String consultNoClash(Object names) {
     return 'No clash with $names';
   }
 
@@ -1601,7 +1517,7 @@ class AppWordsEn extends AppWords {
   String get consultNotChecked => 'Not checked';
 
   @override
-  String consultNotCheckedFor(String names) {
+  String consultNotCheckedFor(Object names) {
     return '$names: not checked';
   }
 
@@ -1627,7 +1543,7 @@ class AppWordsEn extends AppWords {
   String get consultFamilyAndBrands => 'Family and brands';
 
   @override
-  String consultMedicinesMany(int n) {
+  String consultMedicinesMany(num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n medicines', one: '1 medicine');
     return '$_temp0';
   }
@@ -1639,7 +1555,7 @@ class AppWordsEn extends AppWords {
   String get consultGiveAllTheSame => 'Give it all the same';
 
   @override
-  String consultWhyGive(String medicine) {
+  String consultWhyGive(Object medicine) {
     return 'Why $medicine all the same?';
   }
 
@@ -1654,6 +1570,118 @@ class AppWordsEn extends AppWords {
 
   @override
   String get consultDoubtful => 'The allergy is doubtful';
+
+  @override
+  String get consultToday => 'Today';
+
+  @override
+  String get consultInGrey => 'In grey: the last time';
+
+  @override
+  String get consultChildRanges => 'No ranges are shown for a child';
+
+  @override
+  String get consultComplaint => 'Complaint';
+
+  @override
+  String get consultComplaintHint => 'In their words';
+
+  @override
+  String get consultFound => 'What I found';
+
+  @override
+  String get consultFoundHint => 'Such as chest, belly, feet';
+
+  @override
+  String consultMeasuredBy(Object name, Object time) {
+    return '$name, $time';
+  }
+
+  @override
+  String get consultWriteToday => 'Write today’s values';
+
+  @override
+  String get consultChangeToday => 'Change today’s values';
+
+  @override
+  String get consultBeforeToday => 'Before today';
+
+  @override
+  String get consultWhoIsWith => 'Who is with the child?';
+
+  @override
+  String get consultParentAgrees => 'A parent agrees to recording';
+
+  @override
+  String consultAgreesFor(Object parent, Object child) {
+    return '$parent agrees for $child';
+  }
+
+  @override
+  String get consultWeightFirst => 'Weigh first';
+
+  @override
+  String get consultNoWeight => 'Not weighed today';
+
+  @override
+  String consultDoseByWeight(Object weight) {
+    return 'Weighs $weight today';
+  }
+
+  @override
+  String consultWeighs(Object weight) {
+    return '$weight, today';
+  }
+
+  @override
+  String consultWith(Object name, Object relation) {
+    return 'With $name, $relation';
+  }
+
+  @override
+  String get consultPlan => 'Follow-up plan';
+
+  @override
+  String get consultPlanWhat => 'Targets, question on day 3';
+
+  @override
+  String get consultTargets => 'Targets';
+
+  @override
+  String get consultSet => 'Set';
+
+  @override
+  String consultUnder(Object n) {
+    return 'under $n';
+  }
+
+  @override
+  String consultUnderUnit(Object unit) {
+    return 'Under, $unit';
+  }
+
+  @override
+  String get consultNoTarget => 'Without a target no value gets a colour.';
+
+  @override
+  String consultWeAsk(Object name) {
+    return 'The app asks $name';
+  }
+
+  @override
+  String get consultHowAreYou => 'How are you?';
+
+  @override
+  String get consultNotAsked => 'Not asked';
+
+  @override
+  String get consultDaily => 'Readings every morning';
+
+  @override
+  String get consultWhichDay => 'On which day';
+
+  @override
+  String get consultMoreValues => 'Oxygen, temperature, sugar, height';
 
   @override
   String dayOver(String date, int seen, int waiting) {
@@ -2005,6 +2033,100 @@ class AppWordsEn extends AppWords {
   @override
   String daySeenAt(String ago) {
     return 'Seen $ago';
+  }
+
+  @override
+  String get dayAway => 'Late or away';
+
+  @override
+  String get dayAwayWhat => 'Patients are told';
+
+  @override
+  String dayAwayKind(String how) {
+    String _temp0 = intl.Intl.selectLogic(how, {
+      'late': 'I am late',
+      'hours': 'Some hours',
+      'days': 'Days',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get dayHowLong => 'How long';
+
+  @override
+  String get dayFrom => 'From';
+
+  @override
+  String get dayUntil => 'Until';
+
+  @override
+  String dayUntilDay(Object day) {
+    return 'until $day';
+  }
+
+  @override
+  String dayFromTo(Object from, Object to) {
+    return '$from to $to';
+  }
+
+  @override
+  String dayPeopleThen(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n people have a visit then',
+      one: '1 person has a visit then',
+      zero: 'No one has a visit then',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dayTheyRead => 'They read this in the app. The desk calls the others.';
+
+  @override
+  String get dayTheyPick => 'They pick a new time in the app. The desk calls the others.';
+
+  @override
+  String dayTellPeople(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Tell $n people', one: 'Tell 1 person');
+    return '$_temp0';
+  }
+
+  @override
+  String dayToldPeople(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n people are told', one: '1 person is told');
+    return '$_temp0';
+  }
+
+  @override
+  String dayTextLate(Object doctor, Object n) {
+    return '$doctor is running $n min late. Please come later.';
+  }
+
+  @override
+  String dayTextHours(Object doctor, Object day, Object from, Object to) {
+    return '$doctor is away on $day, $from to $to. Please pick another time.';
+  }
+
+  @override
+  String dayTextDay(Object doctor, Object day) {
+    return '$doctor is away on $day. Please pick another day.';
+  }
+
+  @override
+  String dayTextDays(Object doctor, Object day, Object last) {
+    return '$doctor is away from $day to $last. Please pick another day.';
+  }
+
+  @override
+  String get dayOpenAgain => 'Open again';
+
+  @override
+  String dayLabCalled(Object name, Object time) {
+    return '$name, lab called $time';
   }
 
   @override
@@ -2883,6 +3005,109 @@ class AppWordsEn extends AppWords {
       'desk': 'No prescriptions',
       'clinicDoctor': 'No money pages',
       'nurse': 'No bills',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get entryOwn => 'My details';
+
+  @override
+  String get entryHelp => 'Help';
+
+  @override
+  String get entryName => 'Name';
+
+  @override
+  String get entryNameNeeded => 'Write your name';
+
+  @override
+  String get entryPhone => 'Phone number';
+
+  @override
+  String get entryPhoneWho => 'Only the people you work with see it';
+
+  @override
+  String get entryPhoneNeeded => '10 digits are needed';
+
+  @override
+  String get entryEmailName => 'Email';
+
+  @override
+  String get entryEmailNeeded => 'This email is not complete';
+
+  @override
+  String get entryRegistration => 'Registration number';
+
+  @override
+  String get entryRegistrationHow => 'Checked. To change it, call us.';
+
+  @override
+  String get entryHelpSearch => 'Ask how something works';
+
+  @override
+  String get entryNoAnswer => 'No answer for that';
+
+  @override
+  String get entryNoAnswerWhat => 'Call or write, a person answers.';
+
+  @override
+  String get entryPerson => 'Talk to a person';
+
+  @override
+  String get entryCallEmd => 'Call EaseMyDisease';
+
+  @override
+  String get entryWriteEmd => 'Write to us';
+
+  @override
+  String get entryNoNames => 'Please write no patient names.';
+
+  @override
+  String get entrySentEmd => 'We have it. We answer by email.';
+
+  @override
+  String get entryWhatHappened => 'What happened?';
+
+  @override
+  String entryAsk(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'correct': 'Correct a prescription',
+      'print': 'Print on my letterhead',
+      'away': 'I am late, or away',
+      'team': 'Add somebody to the team',
+      'find': 'Find a patient',
+      'late': 'A doctor is late',
+      'share': 'Give a copy of the record',
+      'price': 'Change a price',
+      'who': 'Who can see what',
+      'doctor': 'Call the doctor',
+      'wrong': 'I typed a wrong value',
+      'place': 'Work in another place',
+      'offline': 'No internet',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String entryAnswer(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'correct':
+          'Open the patient, then the visit, then Correct. The old version stays, and the patient sees the new one.',
+      'print': 'Sign, then Print. The letterhead can be switched off for your own paper.',
+      'away': 'Press Late or away under today. Everybody with a visit then is told.',
+      'team': 'Open Staff, then Invite. They come in with a code.',
+      'find': 'Type a name, a phone number or a token on top of the queue.',
+      'late': 'Press the doctor on top of the queue, then Late.',
+      'share': 'Open the patient, then Copy of the record. The patient has to say yes.',
+      'price': 'Open Prices and press the line. Old bills stay as they are.',
+      'who': 'Open Staff, then a person. Every look at a record is in the log.',
+      'doctor': 'Open the patient and press Call the doctor. You see when they are coming.',
+      'wrong': 'Open the vitals again and save the right value. Tell the doctor if they saw the wrong one.',
+      'place': 'Open Me, then Change place. Each place has its own list.',
+      'offline': 'Nothing is saved without internet. Keep the page open and try again when the line is back.',
       'other': '',
     });
     return '$_temp0';
@@ -4138,6 +4363,150 @@ class AppWordsEn extends AppWords {
   String get linkPagesNoStoreYet => 'The app is not in the store yet';
 
   @override
+  String linkPagesFirstLine(Object name) {
+    return 'Write to $name';
+  }
+
+  @override
+  String get linkPagesNotUrgent => 'It can take a while until it is read. For something urgent, call.';
+
+  @override
+  String get linkPagesQuick => 'Quick answers';
+
+  @override
+  String get linkPagesQuickGood => 'Good, carry on';
+
+  @override
+  String get linkPagesQuickCome => 'Please come tomorrow';
+
+  @override
+  String get linkPagesQuickCall => 'I will call you today';
+
+  @override
+  String get noticesWhich => 'Which notices';
+
+  @override
+  String get noticesNone => 'Nothing new today';
+
+  @override
+  String get noticesNow => 'Now';
+
+  @override
+  String noticesTitle(String kind, Object name, num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n new reports', one: '1 new report');
+    String _temp1 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n things need your yes',
+      one: '1 thing needs your yes',
+    );
+    String _temp2 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n urgent samples', one: '1 urgent sample');
+    String _temp3 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n gaps in the register',
+      one: '1 gap in the register',
+    );
+    String _temp4 = intl.Intl.selectLogic(kind, {
+      'danger': '$name, dangerous result',
+      'call': '$name needs you now',
+      'reply': '$name answered your question',
+      'wrote': '$name wrote to you',
+      'reports': '$_temp0',
+      'task': 'New task from $name',
+      'coming': '$name is on the way',
+      'order': 'New order for $name',
+      'arrived': '$name is on the ward now',
+      'booked': '$name booked a visit',
+      'cancelled': '$name cancelled',
+      'late': '$name is running late',
+      'worse': '$name feels worse',
+      'claim': 'The insurer asks about $name',
+      'bedReady': 'Bed $name is ready',
+      'approve': '$_temp1',
+      'joined': '$name joined the team',
+      'paper': '$name needs a signature',
+      'low': '$name is running low',
+      'urgent': '$_temp2',
+      'again': '$name, new sample needed',
+      'register': '$_temp3',
+      'refill': '$name asks for a refill',
+      'away': '$name cannot come tomorrow',
+      'clinic': '$name wants to join',
+      'other': '$name',
+    });
+    return '$_temp4';
+  }
+
+  @override
+  String noticesKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'danger': 'Dangerous results',
+      'call': 'Urgent calls',
+      'reply': 'Answers after a visit',
+      'wrote': 'Messages',
+      'reports': 'New reports',
+      'task': 'New tasks',
+      'coming': 'A doctor is coming',
+      'order': 'New orders',
+      'arrived': 'New on the ward',
+      'booked': 'New bookings',
+      'cancelled': 'Cancelled visits',
+      'late': 'A doctor is late',
+      'worse': 'A patient feels worse',
+      'claim': 'Questions of insurers',
+      'bedReady': 'Beds that are ready',
+      'approve': 'Waiting for your yes',
+      'joined': 'New in the team',
+      'paper': 'Missing signatures',
+      'low': 'Low stock',
+      'urgent': 'Urgent samples',
+      'again': 'Samples needed again',
+      'register': 'Gaps in the register',
+      'refill': 'Refills',
+      'away': 'Staff who cannot come',
+      'clinic': 'New clinics',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get noticesAlways => 'Always on';
+
+  @override
+  String get noticesQuiet => 'Quiet when off duty';
+
+  @override
+  String get noticesQuietWhat => 'An urgent call still rings';
+
+  @override
+  String get noticesCall => 'Needs you now';
+
+  @override
+  String get noticesNoCall => 'This call is over';
+
+  @override
+  String get noticesWhere => 'Where';
+
+  @override
+  String get noticesFrom => 'Called by';
+
+  @override
+  String get noticesSince => 'Called';
+
+  @override
+  String noticesKnows(Object name) {
+    return '$name knows that you are coming';
+  }
+
+  @override
+  String get noticesComing => 'I am coming';
+
+  @override
+  String get noticesOpenBed => 'See the bed';
+
+  @override
   String get nurseWard => 'Ward B';
 
   @override
@@ -4211,20 +4580,6 @@ class AppWordsEn extends AppWords {
   String get nurseToDo => 'To do';
 
   @override
-  String nurseVital(String name) {
-    String _temp0 = intl.Intl.selectLogic(name, {
-      'oxygen': 'Oxygen',
-      'pulse': 'Pulse',
-      'breaths': 'Breaths a minute',
-      'heat': 'Temperature',
-      'upper': 'Upper BP',
-      'lower': 'Lower BP',
-      'other': '',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String nurseRange(Object lo, Object hi) {
     return 'Line of the ward: $lo to $hi';
   }
@@ -4254,15 +4609,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get nurseSaveAndCall => 'Save and call the doctor';
-
-  @override
-  String get nurseSlip => 'Is that right? Type it again.';
-
-  @override
-  String get nursePastLine => 'Past the line of this ward';
-
-  @override
-  String get nursePastUsual => 'Outside the usual range';
 
   @override
   String get nurseLastTime => 'In grey: the last time';
@@ -4557,6 +4903,151 @@ class AppWordsEn extends AppWords {
 
   @override
   String get nurseHandedWhat => 'Rita has your 6 beds until 8:00 PM.';
+
+  @override
+  String get nurseMeasureMore => 'Measure more';
+
+  @override
+  String nurseBmi(Object value) {
+    return 'BMI $value';
+  }
+
+  @override
+  String get nurseChildRanges => 'In grey: the last time. No ranges for a child here.';
+
+  @override
+  String nurseSteadyAt(Object time) {
+    return 'Vitals fine, $time';
+  }
+
+  @override
+  String get nurseNeverMeasured => 'Not measured yet';
+
+  @override
+  String get nurseMeasuredBefore => 'Measured before today';
+
+  @override
+  String nurseMeasuredAt(Object when) {
+    return 'Measured: $when';
+  }
+
+  @override
+  String get nurseNeedsYou => 'Needs you now';
+
+  @override
+  String nurseIsComing(Object name) {
+    return '$name is coming';
+  }
+
+  @override
+  String nurseSaidComing(Object time) {
+    return 'Coming, said $time';
+  }
+
+  @override
+  String get nurseIn10 => 'In 10 minutes';
+
+  @override
+  String get nurseWithPain => 'Headache or chest pain';
+
+  @override
+  String nurseToken(Object id) {
+    return 'Token $id, clinic';
+  }
+
+  @override
+  String get nurseNothingHigh => 'Nothing dangerous was measured';
+
+  @override
+  String nurseTell(Object doctor) {
+    return 'Tell $doctor';
+  }
+
+  @override
+  String get nurseMeasureAgain => 'Measure again';
+
+  @override
+  String get nurseTellNow => 'Tell the doctor now';
+
+  @override
+  String nurseSitsDown(Object name) {
+    return 'Let $name sit down and stay with them.';
+  }
+
+  @override
+  String get nurseAskPain => 'Headache or chest pain?';
+
+  @override
+  String nurseIsTold(Object name) {
+    return '$name is told';
+  }
+
+  @override
+  String nurseGoesNext(Object name, Object room) {
+    return '$name goes in next, Room $room.';
+  }
+
+  @override
+  String get nurseDoctorTold => 'Doctor told';
+
+  @override
+  String get nurseNoJobs => 'Nothing to do right now';
+
+  @override
+  String nurseJobsSay(Object done, Object all) {
+    return '$done of $all done';
+  }
+
+  @override
+  String nurseJobsLeft(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n things to do', one: '1 thing to do');
+    return '$_temp0';
+  }
+
+  @override
+  String nurseAskedBy(Object doctor) {
+    return 'Asked by $doctor';
+  }
+
+  @override
+  String nurseJobGiven(Object name) {
+    return 'Given. $name waits 15 minutes.';
+  }
+
+  @override
+  String nurseJobDone(Object what) {
+    return '$what: done';
+  }
+
+  @override
+  String get nurseNameAsked => 'Name and age asked';
+
+  @override
+  String get nurseAllergyAsked => 'Allergies asked, none to this';
+
+  @override
+  String nurseBatch(Object batch) {
+    return 'Batch $batch';
+  }
+
+  @override
+  String nurseAgrees(Object name) {
+    return '$name agrees';
+  }
+
+  @override
+  String nurseWaits15(Object name) {
+    return '$name waits 15 minutes after it';
+  }
+
+  @override
+  String get nurseWhere => 'Where?';
+
+  @override
+  String nursePlace(String place) {
+    String _temp0 = intl.Intl.selectLogic(place, {'left': 'Left arm', 'right': 'Right arm', 'hip': 'Hip', 'other': ''});
+    return '$_temp0';
+  }
 
   @override
   String get ownerClinic => 'Clinic';
@@ -5012,6 +5503,250 @@ class AppWordsEn extends AppWords {
   String get ownerRequests => 'Ward requests';
 
   @override
+  String get papersPrescription => 'Prescription';
+
+  @override
+  String papersSignedAt(Object when) {
+    return 'Signed $when';
+  }
+
+  @override
+  String get papersNotFound => 'This prescription was not found';
+
+  @override
+  String papersNeverChanges(Object name) {
+    return 'A signed prescription never changes. $name sees the newest version.';
+  }
+
+  @override
+  String get papersCorrect => 'Correct it';
+
+  @override
+  String get papersDiagnosis => 'Diagnosis';
+
+  @override
+  String papersSuspected(Object name) {
+    return '$name, suspected';
+  }
+
+  @override
+  String get papersTests => 'Tests';
+
+  @override
+  String papersTestsIn(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Tests, in $n months',
+      one: 'Tests, in 1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get papersAdvice => 'Advice';
+
+  @override
+  String get papersNext => 'Next visit';
+
+  @override
+  String get papersVersions => 'Versions';
+
+  @override
+  String papersVersion(Object n) {
+    return 'Version $n';
+  }
+
+  @override
+  String papersWas(Object text) {
+    return 'Was $text';
+  }
+
+  @override
+  String papersRegistration(Object no) {
+    return 'Reg. no. $no';
+  }
+
+  @override
+  String papersReplaces(Object n, Object when) {
+    return 'Version $n. Replaces the one of $when.';
+  }
+
+  @override
+  String get papersPaper => 'Paper';
+
+  @override
+  String get papersRoll => 'Small roll';
+
+  @override
+  String get papersLanguage => 'Language';
+
+  @override
+  String get papersLetterhead => 'Letterhead';
+
+  @override
+  String get papersLetterheadWhat => 'Off for paper that has one';
+
+  @override
+  String papersSignVersionSure(Object n, Object name) {
+    return 'Sign version $n for $name?';
+  }
+
+  @override
+  String papersTakenOff(Object name) {
+    return '$name, taken off';
+  }
+
+  @override
+  String papersSignVersion(Object n) {
+    return 'Sign version $n';
+  }
+
+  @override
+  String papersWrong(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'dose': 'Dose',
+      'medicine': 'Medicine',
+      'days': 'Days',
+      'missing': 'Something missing',
+      'other': 'Other',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String papersNewVersion(Object n) {
+    return 'Version $n is signed';
+  }
+
+  @override
+  String get papersAllSeeIt => 'The patient and the pharmacy see the new one';
+
+  @override
+  String get papersWhatWrong => 'What was wrong?';
+
+  @override
+  String get papersMedicines => 'Medicines';
+
+  @override
+  String get papersAdd => 'Add a medicine';
+
+  @override
+  String papersCallToo(Object name) {
+    return 'Call $name, too.';
+  }
+
+  @override
+  String papersPharmacyOpened(Object when) {
+    return 'A pharmacy opened it, $when';
+  }
+
+  @override
+  String get papersOff => 'Off';
+
+  @override
+  String get papersNew => 'New';
+
+  @override
+  String papersAllergic(Object allergy) {
+    return '$allergy allergy';
+  }
+
+  @override
+  String get papersLetters => 'Letters';
+
+  @override
+  String papersLetter(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'sick': 'Sick note',
+      'fit': 'Fitness certificate',
+      'referral': 'Referral',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String papersLetterWhat(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'sick': 'Rest until a day',
+      'fit': 'Fit for work or school',
+      'referral': 'To another doctor',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get papersBefore => 'Written before';
+
+  @override
+  String get papersNoLetters => 'None yet';
+
+  @override
+  String papersRestUntil(Object day) {
+    return 'Rest until $day';
+  }
+
+  @override
+  String get papersLetterSigned => 'Signed, sent to the printer';
+
+  @override
+  String get papersRestDays => 'Rest, days';
+
+  @override
+  String get papersDayLess => 'One day less';
+
+  @override
+  String get papersDayMore => 'One day more';
+
+  @override
+  String get papersFrom => 'From';
+
+  @override
+  String get papersBack => 'Back at work';
+
+  @override
+  String get papersTo => 'To';
+
+  @override
+  String get papersToHint => 'Doctor or hospital';
+
+  @override
+  String papersReason(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'sick': 'Reason',
+      'fit': 'Fit for',
+      'referral': 'Question',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String papersReasonHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'sick': 'Under treatment, needs rest',
+      'fit': 'Work, school or sport',
+      'referral': 'Such as: please check the eyes',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get papersSummaryGoes => 'The summary goes with it';
+
+  @override
+  String get papersIllnessNotNamed => 'The illness is not named, unless the patient asks';
+
+  @override
+  String get papersSignPrint => 'Sign and print';
+
+  @override
+  String get papersCode => 'Code for the app of the patient';
+
+  @override
   String get patientsTitle => 'Patients';
 
   @override
@@ -5030,7 +5765,7 @@ class AppWordsEn extends AppWords {
   String get patientsNoneWhat => 'They show up here after the first visit.';
 
   @override
-  String get patientsSearch => 'Name';
+  String get patientsSearch => 'Name, phone or illness';
 
   @override
   String get patientsShow => 'Show';
@@ -5085,7 +5820,9 @@ class AppWordsEn extends AppWords {
   String get patientsNoReports => 'Every report is read';
 
   @override
-  String get patientsLabCalled => 'Lab called, 12:24 PM';
+  String patientsLabCalled(Object time) {
+    return 'Lab called, $time';
+  }
 
   @override
   String get patientsRead => 'Seen';
@@ -5102,11 +5839,6 @@ class AppWordsEn extends AppWords {
   @override
   String patientsOff(Object n) {
     return '$n out of range';
-  }
-
-  @override
-  String patientsRange(Object lo, Object hi) {
-    return '$lo to $hi';
   }
 
   @override
@@ -5295,6 +6027,188 @@ class AppWordsEn extends AppWords {
   String patientsBarSay(Object seen, Object all) {
     return '$seen of $all seen';
   }
+
+  @override
+  String get patientsAsk => 'Ask';
+
+  @override
+  String get patientsWrite => 'Write';
+
+  @override
+  String get patientsLetter => 'Letter';
+
+  @override
+  String get patientsGrowth => 'Growth';
+
+  @override
+  String get patientsStart => 'Start the visit';
+
+  @override
+  String patientsQueue(Object name) {
+    return 'Put $name in the queue';
+  }
+
+  @override
+  String patientsInQueue(Object time) {
+    return 'In the queue, $time';
+  }
+
+  @override
+  String get patientsAdd => 'Add a patient';
+
+  @override
+  String get patientsNew => 'New';
+
+  @override
+  String get patientsActNow => 'Do something now';
+
+  @override
+  String get patientsChild => 'Child';
+
+  @override
+  String patientsAnswersFor(Object relation, Object name) {
+    return '$relation, answers for $name';
+  }
+
+  @override
+  String patientsCall(Object name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get patientsWeighedToday => 'Weighed today';
+
+  @override
+  String get patientsNotWeighed => 'Not weighed today';
+
+  @override
+  String get patientsDoseNeeds => 'A dose goes by the weight';
+
+  @override
+  String get patientsGrew => 'Weight, year by year';
+
+  @override
+  String patientsGrewSay(Object n) {
+    return 'Weight over $n years';
+  }
+
+  @override
+  String get patientsClinician => 'The ranges are samples. For a clinician to confirm.';
+
+  @override
+  String patientsVaccines(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'Vaccines, $n given', one: 'Vaccines, 1 given');
+    return '$_temp0';
+  }
+
+  @override
+  String patientsGivenOn(Object day) {
+    return 'Given $day';
+  }
+
+  @override
+  String get patientsDue => 'Due';
+
+  @override
+  String get patientsVaccine => 'Give a vaccine';
+
+  @override
+  String get patientsNoVaccine => 'This vaccine is given already';
+
+  @override
+  String patientsNotDue(Object when) {
+    return 'Not due yet: $when';
+  }
+
+  @override
+  String get patientsBatch => 'Batch number';
+
+  @override
+  String get patientsBatchWhere => 'It stands on the vial';
+
+  @override
+  String get patientsBatchNeeded => 'Write the batch number';
+
+  @override
+  String get patientsWhere => 'Where';
+
+  @override
+  String patientsArm(String place) {
+    String _temp0 = intl.Intl.selectLogic(place, {
+      'left': 'Left arm',
+      'right': 'Right arm',
+      'thigh': 'Thigh',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get patientsWell => 'Well today, no fever';
+
+  @override
+  String patientsParentYes(Object name) {
+    return '$name says yes';
+  }
+
+  @override
+  String get patientsGiven => 'Given';
+
+  @override
+  String patientsOnCard(Object vaccine) {
+    return '$vaccine is on the card';
+  }
+
+  @override
+  String get patientsNow => 'Now';
+
+  @override
+  String get patientsNothingNow => 'Nothing is open here';
+
+  @override
+  String get patientsAllValues => 'All values';
+
+  @override
+  String get patientsAmbulance => 'Ambulance';
+
+  @override
+  String get patientsWriteDone => 'Write what was done';
+
+  @override
+  String get patientsStays => 'It stays on Today until you write what was done';
+
+  @override
+  String patientsDid(String what) {
+    String _temp0 = intl.Intl.selectLogic(what, {
+      'sent': 'Sent to emergency',
+      'again': 'New test today',
+      'stopped': 'Stopped a medicine',
+      'talked': 'Talked to the patient',
+      'nobody': 'Nobody answered',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get patientsClosed => 'Written down';
+
+  @override
+  String get patientsWhatDone => 'What was done';
+
+  @override
+  String get patientsWhichStopped => 'Which one stops?';
+
+  @override
+  String get patientsOneLine => 'One line';
+
+  @override
+  String patientsWhatTold(Object name) {
+    return 'What you told $name';
+  }
+
+  @override
+  String get patientsCloseAlert => 'Close it';
 
   @override
   String get pharmacyCounter => 'Counter';
@@ -6948,4 +7862,179 @@ class AppWordsEn extends AppWords {
 
   @override
   String get reasonOwn => 'In your words';
+
+  @override
+  String get vitalPressure => 'BP';
+
+  @override
+  String get vitalSlip => 'Is that right? Type it again.';
+
+  @override
+  String get vitalOff => 'Outside the usual range';
+
+  @override
+  String vitalName(String name) {
+    String _temp0 = intl.Intl.selectLogic(name, {
+      'oxygen': 'Oxygen',
+      'pulse': 'Pulse',
+      'breaths': 'Breaths a minute',
+      'heat': 'Temperature',
+      'upper': 'Upper BP',
+      'lower': 'Lower BP',
+      'sugar': 'Sugar',
+      'weight': 'Weight',
+      'height': 'Height',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get lineAmount => 'How much each time';
+
+  @override
+  String get lineAmountNeeded => 'Enter a number, such as 1 or 0.5';
+
+  @override
+  String get lineAnythingElse => 'Anything else';
+
+  @override
+  String get lineAnythingHint => 'Such as only when needed';
+
+  @override
+  String get lineDays => 'For how many days';
+
+  @override
+  String get lineDaysNeeded => 'Enter for how long';
+
+  @override
+  String get lineFood => 'Food';
+
+  @override
+  String get lineGoesOn => 'Goes on without an end';
+
+  @override
+  String get lineGoesOnNote => 'Until you stop it';
+
+  @override
+  String get lineMedicine => 'Medicine';
+
+  @override
+  String get lineNameNeeded => 'Enter the name';
+
+  @override
+  String get lineStrength => 'Strength';
+
+  @override
+  String get lineStrengthHint => 'Such as 500 mg';
+
+  @override
+  String get lineStrengthNeeded => 'Enter the strength';
+
+  @override
+  String get lineTimesNeeded => 'Choose when, or write it under Anything else';
+
+  @override
+  String get lineUnit => 'Of what';
+
+  @override
+  String get lineUnitHint => 'Tablet, ml, drops';
+
+  @override
+  String get lineUnitNeeded => 'Choose tablet, ml or another';
+
+  @override
+  String get lineWhen => 'When';
+
+  @override
+  String get allergyNeeded => 'Enter a medicine, or choose None known';
+
+  @override
+  String allergyAsk(Object name) {
+    return 'Is $name allergic to a medicine?';
+  }
+
+  @override
+  String get allergyMedicineHint => 'Such as penicillin';
+
+  @override
+  String get allergyMoreThanOne => 'More than one? Put a comma between them.';
+
+  @override
+  String get allergyNoneKnown => 'None known';
+
+  @override
+  String get lineRemove => 'Remove';
+
+  @override
+  String allergyRemove(Object names) {
+    return 'Remove the allergy to $names?';
+  }
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String forMinutes(Object n) {
+    return '$n min';
+  }
+
+  @override
+  String relation(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {'mother': 'mother', 'father': 'father', 'other': 'relative'});
+    return '$_temp0';
+  }
+
+  @override
+  String reportRange(Object lo, Object hi) {
+    return '$lo to $hi';
+  }
+
+  @override
+  String get personName => 'Name';
+
+  @override
+  String get personNameNeeded => 'Write the name';
+
+  @override
+  String get personPhone => 'Phone number';
+
+  @override
+  String get personPhoneNeeded => '10 digits are needed';
+
+  @override
+  String get personAge => 'Age';
+
+  @override
+  String get personAgeNeeded => 'Write the age in years';
+
+  @override
+  String get personSex => 'Sex';
+
+  @override
+  String personSexOf(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {'female': 'Female', 'male': 'Male', 'other': 'Other'});
+    return '$_temp0';
+  }
+
+  @override
+  String get personSexNeeded => 'Choose one';
+
+  @override
+  String get personGuardian => 'Mother, father or guardian';
+
+  @override
+  String get personGuardianNeeded => 'A child needs a grown-up';
+
+  @override
+  String get notices => 'Notices';
+
+  @override
+  String noticesNew(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n new notices', one: '1 new notice');
+    return '$_temp0';
+  }
 }

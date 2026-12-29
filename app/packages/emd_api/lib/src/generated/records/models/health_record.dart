@@ -10,7 +10,7 @@ import 'record_source.dart';
 import 'record_state.dart';
 import 'result_flag.dart';
 
-abstract final class _Scalar1761 {
+abstract final class _Scalar1763 {
   static mapped1.Day read(Object? value) {
     if (!_matches47(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -27,7 +27,7 @@ abstract final class _Scalar1761 {
   }
 }
 
-abstract final class _Scalar1762 {
+abstract final class _Scalar1764 {
   static mapped1.Day read(Object? value) {
     if (!_matches48(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -92,8 +92,8 @@ class HealthRecord {
     title: json["title"] as String,
     issuer: json.containsKey("issuer") ? json["issuer"] as String : null,
     detail: json.containsKey("detail") ? json["detail"] as String : null,
-    date: json.containsKey("date") ? _Scalar1761.read(json["date"]) : null,
-    nextDueOn: json.containsKey("nextDueOn") ? _Scalar1762.read(json["nextDueOn"]) : null,
+    date: json.containsKey("date") ? _Scalar1763.read(json["date"]) : null,
+    nextDueOn: json.containsKey("nextDueOn") ? _Scalar1764.read(json["nextDueOn"]) : null,
     state: RecordState.fromJson(json["state"]),
     flag: json.containsKey("flag") ? ResultFlag.fromJson(json["flag"]) : null,
     alert: json.containsKey("alert") ? RecordAlert.fromJson(json["alert"]) : null,
@@ -176,12 +176,12 @@ class HealthRecord {
     if (this.date != null)
       "date": switch (this.date) {
         null => null,
-        final item => _Scalar1761.write(item),
+        final item => _Scalar1763.write(item),
       },
     if (this.nextDueOn != null)
       "nextDueOn": switch (this.nextDueOn) {
         null => null,
-        final item => _Scalar1762.write(item),
+        final item => _Scalar1764.write(item),
       },
     "state": this.state.toJson(),
     if (this.flag != null) "flag": this.flag?.toJson(),

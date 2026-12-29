@@ -10,6 +10,9 @@ class RecordingConsent {
 
     /// `at_check_in`: answered on arrival. `in_the_visit`: the doctor asked and entered the answer
     required this.asked,
+
+    /// The parent or guardian who answered for somebody under 18. Left out: the patient
+    this.agreedBy,
     required this.answeredAt,
 
     /// The audio is deleted when the doctor signs, and at this moment if nobody signs
@@ -20,6 +23,7 @@ class RecordingConsent {
   factory RecordingConsent.fromJson(Map<String, Object?> json) => RecordingConsent(
     agreed: json["agreed"] as bool,
     asked: RecordingConsentAsked.fromJson(json["asked"]),
+    agreedBy: json.containsKey("agreedBy") ? json["agreedBy"] as String : null,
     answeredAt: DateTime.parse(json["answeredAt"] as String).toUtc(),
     until: DateTime.parse(json["until"] as String).toUtc(),
     additionalProperties: {
@@ -33,12 +37,15 @@ class RecordingConsent {
   /// `at_check_in`: answered on arrival. `in_the_visit`: the doctor asked and entered the answer
   final RecordingConsentAsked asked;
 
+  /// The parent or guardian who answered for somebody under 18. Left out: the patient
+  final String? agreedBy;
+
   final DateTime answeredAt;
 
   /// The audio is deleted when the doctor signs, and at this moment if nobody signs
   final DateTime until;
 
-  static const _knownKeys = <String>{"agreed", "asked", "answeredAt", "until"};
+  static const _knownKeys = <String>{"agreed", "asked", "agreedBy", "answeredAt", "until"};
 
   final Map<String, Object?> additionalProperties;
 
@@ -47,6 +54,7 @@ class RecordingConsent {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "agreed": this.agreed,
     "asked": this.asked.toJson(),
+    if (this.agreedBy != null) "agreedBy": this.agreedBy,
     "answeredAt": this.answeredAt.toUtc().toIso8601String(),
     "until": this.until.toUtc().toIso8601String(),
   };

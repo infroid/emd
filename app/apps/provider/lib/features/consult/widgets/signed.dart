@@ -24,10 +24,14 @@ class SignedPage extends ConsumerWidget {
             more ? w.consultNextPatient : w.consultBackToToday,
             onPressed: () => context.start(EmdRoutes.of(context).home),
           ),
-          EmdButton.quiet(
-            w.consultSeeItAs(context.firstNameOf(visit.name)),
-            onPressed: () => context.open('pxVisit', {'id': visit.id}),
-          ),
+          EmdButtons([
+            EmdButton.secondary(
+              w.print,
+              icon: EmdIcons.printer,
+              onPressed: () => context.open('dxPrint', {'id': visit.id}),
+            ),
+            EmdButton.secondary(w.open, onPressed: () => context.open('dxSigned', {'id': visit.id})),
+          ]),
         ],
       ),
       children: [

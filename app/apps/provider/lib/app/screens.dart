@@ -10,8 +10,10 @@ import '../features/entry/routes.dart';
 import '../features/hospital/routes.dart';
 import '../features/lab/routes.dart';
 import '../features/link_pages/routes.dart';
+import '../features/notices/routes.dart';
 import '../features/nurse/routes.dart';
 import '../features/owner/routes.dart';
+import '../features/papers/routes.dart';
 import '../features/patients/routes.dart';
 import '../features/pharmacy/routes.dart';
 import '../features/setup/routes.dart';
@@ -22,10 +24,12 @@ import '../features/visits/routes.dart';
 /// is in `roles.dart`.
 final List<EmdScreen> allScreens = [
   ...entryScreens(),
+  ...noticesScreens(),
   ...setupScreens(),
   ...dayScreens(),
   ...consultScreens(),
   ...patientsScreens(),
+  ...papersScreens(),
   ...linkPagesScreens(),
   ...deskScreens(),
   ...ownerScreens(),
