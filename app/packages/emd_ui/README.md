@@ -73,6 +73,7 @@ A new part gets a file in `lib/src/parts`, a line in `lib/emd_ui.dart`, an entry
 | Backed up · add a paper | `upload` · `camera` |
 | Tests · scans · visits and notes · hospital stay · vaccines · readings | `lab` · `xray` · `stethoscope` · `bed` · `vial` · `heartmonitor` |
 | The body, conditions · medicines in general · one medicine | `mannequin`, or the organ or reading it is about · `pillbottle` · `medicineObj(form)` |
+| Skin · mood and thoughts · hormones · cancer care | `skin` · `mind` (`brain` is the organ and the nerves) · `thyroid` · `ribbon` |
 | Heart rate · blood pressure · glucose · weight · steps · temperature | `measureObj(measure)` |
 | Hospital or clinic · pharmacy · home · place | `hospital` · `shop` · `home` · `pin` |
 | Date or visit · time, how long · times of day | `calendar` · `clock` · `DayPart.obj` |
@@ -81,11 +82,14 @@ A new part gets a file in `lib/src/parts`, a line in `lib/emd_ui.dart`, an entry
 | Proof of who you are | `fingerprint` (Aadhaar) · `mobile` · `licence` · `pan` |
 | Bill or claim · money, refund · card · bank | `receipt` · `cash` · `card` · `bank` |
 | Order · parcel · on its way · done | `bag` · `box` · `scooter` · `tick` |
-| Family, contacts · children · help, the control room of an SOS · call · letter, complaint | `people` · `teddy` · `headset` · `phone` · `letter` |
+| Family, contacts · children · help, the control room of an SOS · call · letter, complaint | `people` · `child` · `headset` · `phone` · `letter` |
 | SOS · a crew that is named · an alert, a reminder · food, meal plan · drinking water | `sos` · `ambulance` · `bell` · `calorie` · `water` |
 | Video visit · advice, message | `video` · `chat` |
 | Law, rules and your rights · report misuse · delete · language | `scales` · `flag` · `bin` · `translate` |
 | Take a photo · picture · this phone · scan a code · watch | `camera` · `photo` · `mobile` · `scan` · `watch` |
 | Better, same, worse · dizzy, shaky, sick | `smile` `neutral` `sad` · `dizzy` `sweat` `queasy` |
+
+A part of the body has the shape and the colour that it has in a person (`BOOK.md` in `design-system/`, "Icons and objects").
+The shapes on the body map (`BodyShape`) follow the same rule. All are drafts until a clinician has looked at them.
 
 No red cross on white and no white cross on red (Geneva Conventions Act 1960, India). A lawyer has to confirm.

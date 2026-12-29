@@ -33,6 +33,9 @@ no labels in colour above titles. Hindi runs longer: leave a third more room. Na
 
 - An **object** (`EMD.Obj`) stands for one thing, everywhere: a heart, a tablet, a ward. White body, violet for the part
   that says what it is. Red only for blood, heart and emergency, amber only for the sun.
+- A **part of the body** is drawn after the anatomy, not after a sign for it: the right number of lobes, chambers and bones,
+  the sides of a person who faces us, a slim arm and not an athlete's. It wears its own colour, softened: violet for veins, red
+  for arteries, green for bile. It has to be known at 44 px without its name, so the outline says it first and depth second.
 - A **line icon** (`EMD.Icon`) is for an action or a small sign next to a word. `on` fills it, for the open tab.
 - Never add an icon from outside. No red cross: the law keeps it for the Red Cross.
 
