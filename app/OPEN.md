@@ -17,7 +17,7 @@ What a person has to decide or check before real patients use the apps. Clinical
   only "My own practice" and "On my own" may be chosen freely, after the registration number was checked.
 - A visit at home has no kind in the contract yet (`VisitKind` is in person, voice, video, chat), so the patient app cannot ask for one and does
   not show who comes. The fee, the message to a contact or team, and the call to the ordering doctor are played.
-- The four staff apps are built for the web and set up for Android. iPhone still needs a scheme for each.
+- The four staff apps are built for the web and for Android phones, with sample data. The Android files carry a test signature, so they are not for a store. iPhone still needs a scheme for each.
 - Made up without a contract: visits at home, front desk, set-up, owner, ward, theatre, lab, scans, pharmacy, billing, claims, store, hospital manager, head office and EMD's console. Each lives in a `SampleDesk` in its feature.
 - Nothing leaves the app: no claim goes to an insurer or NHCX, no order to a supplier, no payment, no machine or printer is connected, no register is looked up.
 - The clinic's web pages are drawn in the app; the real ones are plain web pages.

@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -8,7 +10,7 @@ plugins {
 val staffApps = mapOf("owner" to "EMD Owner", "reception" to "EMD Reception", "doctor" to "EMD Doctor", "nurse" to "EMD Nurse")
 val staffApp: String? =
     (findProperty("dart-defines") as String?).orEmpty().split(",").filter { it.isNotEmpty() }
-        .map { String(java.util.Base64.getDecoder().decode(it)) }
+        .map { String(Base64.getDecoder().decode(it)) }
         .firstOrNull { it.startsWith("EMD_APP=") }?.substringAfter("=")
 require(staffApp == null || staffApp in staffApps) { "No staff app is called $staffApp. There are: ${staffApps.keys}" }
 
