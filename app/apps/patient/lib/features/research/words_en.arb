@@ -1,5 +1,5 @@
 {
-  "researchTitle": "New research",
+  "researchTitle": "Research",
   "researchTopics": "Choose topics",
   "researchTopicsStay": "Your choice stays on this phone.",
   "researchCondition": "{condition, select, diabetes{Diabetes} bloodPressure{Blood pressure} other{Asthma}}",
@@ -11,16 +11,8 @@
     }
   },
   "researchDone": "Done",
-  "researchNew": "{n, plural, other{{n} new for you}}",
-  "@researchNew": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "researchAllRead": "All read",
-  "researchNone": "No study for you yet",
+  "researchNone": "Nothing to read yet",
   "researchSample": "Sample: {title}",
   "@researchSample": {
     "placeholders": {
@@ -29,7 +21,7 @@
       }
     }
   },
-  "researchSure": "{strength, select, early{Early signs} moderate{Some evidence} strong{Strong evidence} other{Very strong evidence}}",
+  "researchSure": "{strength, select, early{Early signs} moderate{Fairly sure} strong{Strong evidence} other{Not graded}}",
   "@researchSure": {
     "placeholders": {
       "strength": {
@@ -53,12 +45,9 @@
   },
   "researchSafety": "Safety notices",
   "researchNoNotice": "None for your medicines",
-  "researchCheckedNow": "Checked today",
   "researchOpenNotice": "Open the notice",
   "researchNeverAlone": "Never change a medicine alone",
-  "researchStudy": "Study",
-  "researchOpen": "Open the study",
-  "researchGone": "This study is no longer here",
+  "researchGone": "This page is no longer here",
   "researchAsk": "Ask {doctor}",
   "@researchAsk": {
     "placeholders": {
@@ -91,13 +80,8 @@
   },
   "researchNotKnown": "Not known",
   "researchCheckedBy": "Checked by",
-  "researchCheckedNobody": "Nobody yet",
-  "researchInIndia": "In India",
-  "researchNotSold": "Not sold yet",
-  "researchMore": "Details",
   "researchWho": "Who took part",
-  "researchKind": "Kind",
-  "researchDesign": "{design, select, review{Many studies together} trial{A trial} other{People were watched}}",
+  "researchDesign": "{design, select, guideline{Guideline} review{Review of studies} trial{One trial} other{People were watched}}",
   "@researchDesign": {
     "placeholders": {
       "design": {
@@ -105,5 +89,29 @@
       }
     }
   },
-  "researchPublished": "Published"
+  "researchRead": "Read",
+  "researchReadAgain": "Read again",
+  "researchNoTopic": "No topic chosen",
+  "researchNotSaid": "Not said",
+  "researchFound": "What was found",
+  "researchAskFirst": "Ask first",
+  "researchDraft": "Draft. No doctor has checked it.",
+  "researchPapers": "Papers",
+  "researchFromId": "Pick by my Medical ID",
+  "researchOffer": "Short reads for you",
+  "researchSignId": "Looks at your illnesses",
+  "researchSignPhone": "Stays on this phone",
+  "researchSignStop": "Stop any time",
+  "researchUseId": "Use my Medical ID",
+  "researchPickOwn": "Choose topics myself",
+  "researchNotNow": "Not now",
+  "researchGradedIn": "Graded in",
+  "researchPaper": "Paper {n}",
+  "@researchPaper": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1,19 +1,16 @@
 import 'package:emd_data/emd_data.dart';
-import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
-import '../../shared/research_fit.dart';
 
 extension ResearchWords on BuildContext {
   /// A made-up text always says that it is one.
-  String titleOf(String title, {required bool sample}) => sample ? words.researchSample(title) : title;
-}
+  String noticeTitle(SafetyNotice n) => n.sample ? words.researchSample(n.title) : n.title;
 
-/// The condition a study is about, by its picture.
-Obj studyObj(ResearchItem s) =>
-    Condition.values.where((c) => s.conditions.contains(c.id)).firstOrNull?.obj ?? Obj.report;
+  /// Without a grade from a source it says so. We never give one ourselves.
+  String sureOf(ResearchItem r) => words.researchSure(r.strength?.name ?? 'none');
+}
 
 /// The notices about what the person takes now. Names are compared as whole words, in the ingredient of the medicine.
 final myNoticesProvider = Provider.autoDispose.family<AsyncValue<List<SafetyNotice>>, String>((ref, language) {

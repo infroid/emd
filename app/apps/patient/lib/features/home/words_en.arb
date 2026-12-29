@@ -248,5 +248,7 @@
       }
     }
   },
-  "homeClinicCode": "I have a code from my clinic"
+  "homeClinicCode": "I have a code from my clinic",
+  "homeRead": "Today’s read",
+  "homeReadOffer": "Short reads for you"
 }

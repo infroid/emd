@@ -788,10 +788,11 @@ class CareClient {
     return models.Complaint.fromJson(response.data as Map<String, Object?>);
   }
 
-  /// New research on all conditions in plain words, newest first
+  /// What research says about all conditions, one question a page, newest first
   ///
-  /// The same list for everybody. The phone picks what fits the person's conditions, so the server learns neither the conditions nor what
-  /// is read. An item is in the list only after a clinician has checked it. Research never tells anybody to change a medicine.
+  /// The same list for everybody. The phone picks what fits the person's conditions and which page is the read of the day, so the server
+  /// learns neither the conditions nor what is read. A page is in the list only after a clinician has checked it, and leaves it on the day a
+  /// source is withdrawn. Research never tells anybody to change a medicine.
   Future<models.ResearchPage> listResearch({
     Map<String, Object?> extra = const {
       "openapi.servers": [

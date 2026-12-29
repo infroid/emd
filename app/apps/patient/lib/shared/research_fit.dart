@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,43 +31,92 @@ enum Condition {
   };
 }
 
-/// What the person chose to see research on. Null: what their Medical ID says. Stays on the phone.
-final chosenConditionsProvider = NotifierProvider<ChosenConditions, Set<Condition>?>(ChosenConditions.new);
+/// What the person wants to read about: what their Medical ID says, which is a consent of its own, or what they picked themselves.
+class ReadTopics {
+  const ReadTopics.fromMedicalId() : own = null;
+  const ReadTopics.own(Set<Condition> this.own);
+  final Set<Condition>? own;
+  bool get fromMedicalId => own == null;
+}
 
-class ChosenConditions extends Notifier<Set<Condition>?> {
+/// Null: nobody asked the person yet, so nothing is picked and their Medical ID is not looked at. Stays on the phone.
+/// For a lawyer to confirm: that this consent is enough where nothing leaves the phone, and what has to be kept of it.
+final readTopicsProvider = NotifierProvider<ReadTopicsKeeper, ReadTopics?>(ReadTopicsKeeper.new);
+
+class ReadTopicsKeeper extends Notifier<ReadTopics?> {
   @override
-  Set<Condition>? build() => null;
-  void set(Set<Condition> conditions) => state = conditions;
+  ReadTopics? build() => null;
+  void useMedicalId() => state = const ReadTopics.fromMedicalId();
+  void pick(Set<Condition> own) => state = ReadTopics.own(own);
 }
 
 final myConditionsProvider = Provider.autoDispose<AsyncValue<Set<Condition>>>((ref) {
-  final chosen = ref.watch(chosenConditionsProvider);
-  if (chosen != null) return AsyncData(chosen);
+  final topics = ref.watch(readTopicsProvider);
+  if (topics == null || !topics.fromMedicalId) return AsyncData(topics?.own ?? const {});
   return ref.watch(medicalIdProvider).whenData((id) => Condition.inWords(id.conditions));
 });
 
-/// The research that fits the person, newest first, in this language.
+/// The pages that fit the person, the last one written or written again in front, in this language.
 final myResearchProvider = Provider.autoDispose.family<AsyncValue<List<ResearchItem>>, String>((ref, language) {
-  final mine = ref.watch(myConditionsProvider), all = ref.watch(researchProvider(language));
+  final mine = ref.watch(myConditionsProvider);
   if (!mine.hasValue) return mine.whenData((_) => const []);
   final ids = {for (final c in mine.requireValue) c.id};
-  return all.whenData(
-    (page) =>
-        page.items.where((s) => s.conditions.any(ids.contains)).toList()..sort((a, b) => b.addedOn.since(a.addedOn)),
-  );
+  if (ids.isEmpty) return const AsyncData([]);
+  return ref
+      .watch(researchProvider(language))
+      .whenData(
+        (page) =>
+            page.items.where((r) => r.conditions.any(ids.contains)).toList()
+              ..sort((a, b) => b.writtenOn.since(a.writtenOn)),
+      );
 });
 
-/// The studies that were opened on this phone, by their id. The server does not hear of it.
-final openedStudiesProvider = NotifierProvider<OpenedStudies, Set<String>>(OpenedStudies.new);
+extension ReadFacts on ResearchItem {
+  Day get writtenOn => changedOn ?? addedOn;
 
-class OpenedStudies extends Notifier<Set<String>> {
+  /// The condition a page is about, by its picture.
+  Obj get obj => Condition.values.where((c) => conditions.contains(c.id)).firstOrNull?.obj ?? Obj.report;
+}
+
+/// The day each page was last opened on this phone, by its id, the last one at the end. The server does not hear of it.
+final openedReadsProvider = NotifierProvider<OpenedReads, Map<String, Day>>(OpenedReads.new);
+
+class OpenedReads extends Notifier<Map<String, Day>> {
   @override
-  Set<String> build() => const {};
-  void opened(String id) => state = {...state, id};
+  Map<String, Day> build() => const {};
+  void opened(String id) {
+    final today = ref.read(clockProvider).now().indiaDay;
+    if (state[id] == today) return;
+    // put in again, so that it stands at the end
+    state = {...state}
+      ..remove(id)
+      ..[id] = today;
+  }
 }
 
-/// The one study the morning brief may name: the newest that came in the last week and was not opened yet. At most one a week.
-ResearchItem? studyOfTheWeek(List<ResearchItem> mine, {required Set<String> opened, required Day today}) {
-  final newest = mine.where((s) => s.addedOn > today.add(-7)).firstOrNull;
-  return newest == null || opened.contains(newest.id) ? null : newest;
+/// Not opened yet, or written again since then.
+bool isNewRead(ResearchItem r, Map<String, Day> opened) => switch (opened[r.id]) {
+  null => true,
+  final day => r.changedOn != null && r.changedOn! > day,
+};
+
+/// One page a day. The first one opened today stays until tomorrow. Else the newest of [mine] that is new to the person. Null: all are
+/// read, and then nothing is shown rather than an old page again.
+ResearchItem? readOfTheDay(List<ResearchItem> mine, {required Map<String, Day> opened, required Day today}) {
+  final done = opened.entries.where((e) => e.value == today).map((e) => e.key);
+  return done.map((id) => mine.where((r) => r.id == id).firstOrNull).nonNulls.firstOrNull ??
+      mine.where((r) => isNewRead(r, opened)).firstOrNull;
 }
+
+/// The read of today in this language. Null: there is none, the person was not asked, or is a child.
+final todaysReadProvider = Provider.autoDispose.family<AsyncValue<ResearchItem?>, String>((ref, language) {
+  if (ref.watch(readTopicsProvider) == null || ref.watch(isAdultProvider).value == false) return const AsyncData(null);
+  final opened = ref.watch(openedReadsProvider), today = ref.watch(nowProvider).indiaDay;
+  return ref.watch(myResearchProvider(language)).whenData((all) => readOfTheDay(all, opened: opened, today: today));
+});
+
+/// The same while nobody opened it today: what Home and the morning brief show.
+final newReadProvider = Provider.autoDispose.family<AsyncValue<ResearchItem?>, String>((ref, language) {
+  final opened = ref.watch(openedReadsProvider);
+  return ref.watch(todaysReadProvider(language)).whenData((r) => r != null && isNewRead(r, opened) ? r : null);
+});

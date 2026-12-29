@@ -1419,9 +1419,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get briefStudy => '1 new study';
-
-  @override
   String get briefNothing => 'Nothing due this morning';
 
   @override
@@ -1488,6 +1485,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get briefNoMessages => 'Messages missing';
+
+  @override
+  String get briefRead => 'Today’s read';
 
   @override
   String get clinicCodeTitle => 'Code from your clinic';
@@ -4040,6 +4040,12 @@ class AppWordsEn extends AppWords {
   String get homeClinicCode => 'I have a code from my clinic';
 
   @override
+  String get homeRead => 'Today’s read';
+
+  @override
+  String get homeReadOffer => 'Short reads for you';
+
+  @override
   String get insuranceTitle => 'Insurance';
 
   @override
@@ -6008,6 +6014,7 @@ class AppWordsEn extends AppWords {
   String privacySwitch(String which) {
     String _temp0 = intl.Intl.selectLogic(which, {
       'lock': 'Face or fingerprint lock',
+      'reads': 'Reads from my Medical ID',
       'location': 'Location in SOS',
       'usage': 'Usage data',
       'other': 'Anonymous research',
@@ -6019,6 +6026,7 @@ class AppWordsEn extends AppWords {
   String privacySwitchMeans(String which) {
     String _temp0 = intl.Intl.selectLogic(which, {
       'lock': 'Needed to open the app.',
+      'reads': 'Your illnesses pick what you read. This happens on the phone.',
       'location': 'Sent only during an active SOS. Without it, say where you are.',
       'usage': 'Counts how the app is used. Never holds health data.',
       'other': 'Trends without your identity. Kept up to 24 months, deleted within 30 days of leaving.',
@@ -8250,7 +8258,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get researchTitle => 'New research';
+  String get researchTitle => 'Research';
 
   @override
   String get researchTopics => 'Choose topics';
@@ -8272,16 +8280,10 @@ class AppWordsEn extends AppWords {
   String get researchDone => 'Done';
 
   @override
-  String researchNew(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n new for you');
-    return '$_temp0';
-  }
-
-  @override
   String get researchAllRead => 'All read';
 
   @override
-  String get researchNone => 'No study for you yet';
+  String get researchNone => 'Nothing to read yet';
 
   @override
   String researchSample(String title) {
@@ -8292,9 +8294,9 @@ class AppWordsEn extends AppWords {
   String researchSure(String strength) {
     String _temp0 = intl.Intl.selectLogic(strength, {
       'early': 'Early signs',
-      'moderate': 'Some evidence',
+      'moderate': 'Fairly sure',
       'strong': 'Strong evidence',
-      'other': 'Very strong evidence',
+      'other': 'Not graded',
     });
     return '$_temp0';
   }
@@ -8311,22 +8313,13 @@ class AppWordsEn extends AppWords {
   String get researchNoNotice => 'None for your medicines';
 
   @override
-  String get researchCheckedNow => 'Checked today';
-
-  @override
   String get researchOpenNotice => 'Open the notice';
 
   @override
   String get researchNeverAlone => 'Never change a medicine alone';
 
   @override
-  String get researchStudy => 'Study';
-
-  @override
-  String get researchOpen => 'Open the study';
-
-  @override
-  String get researchGone => 'This study is no longer here';
+  String get researchGone => 'This page is no longer here';
 
   @override
   String researchAsk(String doctor) {
@@ -8361,35 +8354,74 @@ class AppWordsEn extends AppWords {
   String get researchCheckedBy => 'Checked by';
 
   @override
-  String get researchCheckedNobody => 'Nobody yet';
-
-  @override
-  String get researchInIndia => 'In India';
-
-  @override
-  String get researchNotSold => 'Not sold yet';
-
-  @override
-  String get researchMore => 'Details';
-
-  @override
   String get researchWho => 'Who took part';
-
-  @override
-  String get researchKind => 'Kind';
 
   @override
   String researchDesign(String design) {
     String _temp0 = intl.Intl.selectLogic(design, {
-      'review': 'Many studies together',
-      'trial': 'A trial',
+      'guideline': 'Guideline',
+      'review': 'Review of studies',
+      'trial': 'One trial',
       'other': 'People were watched',
     });
     return '$_temp0';
   }
 
   @override
-  String get researchPublished => 'Published';
+  String get researchRead => 'Read';
+
+  @override
+  String get researchReadAgain => 'Read again';
+
+  @override
+  String get researchNoTopic => 'No topic chosen';
+
+  @override
+  String get researchNotSaid => 'Not said';
+
+  @override
+  String get researchFound => 'What was found';
+
+  @override
+  String get researchAskFirst => 'Ask first';
+
+  @override
+  String get researchDraft => 'Draft. No doctor has checked it.';
+
+  @override
+  String get researchPapers => 'Papers';
+
+  @override
+  String get researchFromId => 'Pick by my Medical ID';
+
+  @override
+  String get researchOffer => 'Short reads for you';
+
+  @override
+  String get researchSignId => 'Looks at your illnesses';
+
+  @override
+  String get researchSignPhone => 'Stays on this phone';
+
+  @override
+  String get researchSignStop => 'Stop any time';
+
+  @override
+  String get researchUseId => 'Use my Medical ID';
+
+  @override
+  String get researchPickOwn => 'Choose topics myself';
+
+  @override
+  String get researchNotNow => 'Not now';
+
+  @override
+  String get researchGradedIn => 'Graded in';
+
+  @override
+  String researchPaper(int n) {
+    return 'Paper $n';
+  }
 
   @override
   String get startApp => 'EaseMyDisease';
@@ -9238,6 +9270,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get trackMedicines => 'Your medicines';
+
+  @override
+  String get trackResearch => 'Research';
 
   @override
   String get visitsBook => 'Book a visit';

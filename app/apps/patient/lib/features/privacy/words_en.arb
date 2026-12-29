@@ -111,7 +111,7 @@
       }
     }
   },
-  "privacySwitch": "{which, select, lock{Face or fingerprint lock} location{Location in SOS} usage{Usage data} other{Anonymous research}}",
+  "privacySwitch": "{which, select, lock{Face or fingerprint lock} reads{Reads from my Medical ID} location{Location in SOS} usage{Usage data} other{Anonymous research}}",
   "@privacySwitch": {
     "placeholders": {
       "which": {
@@ -119,7 +119,7 @@
       }
     }
   },
-  "privacySwitchMeans": "{which, select, lock{Needed to open the app.} location{Sent only during an active SOS. Without it, say where you are.} usage{Counts how the app is used. Never holds health data.} other{Trends without your identity. Kept up to 24 months, deleted within 30 days of leaving.}}",
+  "privacySwitchMeans": "{which, select, lock{Needed to open the app.} reads{Your illnesses pick what you read. This happens on the phone.} location{Sent only during an active SOS. Without it, say where you are.} usage{Counts how the app is used. Never holds health data.} other{Trends without your identity. Kept up to 24 months, deleted within 30 days of leaving.}}",
   "@privacySwitchMeans": {
     "placeholders": {
       "which": {

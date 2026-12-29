@@ -51,16 +51,17 @@ class LateSteps extends BriefLine {
   final List<Step> steps;
 }
 
-class NewStudy extends BriefLine {
-  const NewStudy(this.study);
-  final ResearchItem study;
+/// The page of today, while nobody read it yet.
+class TodaysRead extends BriefLine {
+  const TodaysRead(this.read);
+  final ResearchItem read;
 }
 
 const _noon = 720, _most = 5;
 const _fromClinic = {NotificationKind.labResult, NotificationKind.visitConfirmed, NotificationKind.consentRequested};
 
 /// What this morning is about, made by these rules on the phone and never by a language model. At most five lines, always in this order:
-/// what is off its target, what is due before noon, what the clinic wrote, what is late, one study a week. What does not fit falls off
+/// what is off its target, what is due before noon, what the clinic wrote, what is late, the read of today. What does not fit falls off
 /// the end. The order is for a clinician to confirm.
 List<BriefLine> briefLines({
   required DateTime now,
@@ -70,7 +71,7 @@ List<BriefLine> briefLines({
   Map<Measure, int> toMeasure = const {},
   Iterable<Notification> news = const [],
   Iterable<Step> steps = const [],
-  ResearchItem? study,
+  ResearchItem? read,
 }) {
   final today = now.indiaDay, noon = today.at(_noon);
   bool thisMorning(DateTime at) => at.indiaDay == today && at.isBefore(noon);
@@ -96,7 +97,7 @@ List<BriefLine> briefLines({
     ...due..sort((a, b) => a.at.compareTo(b.at)),
     if (unread.isNotEmpty) FromClinic(unread),
     if (late.isNotEmpty) LateSteps(late),
-    if (study != null) NewStudy(study),
+    if (read != null) TodaysRead(read),
   ].take(_most).toList();
 }
 
@@ -115,8 +116,8 @@ class Brief {
 final briefProvider = Provider.autoDispose.family<AsyncValue<Brief>, String>((ref, language) {
   final now = ref.watch(nowProvider);
   final doses = ref.watch(doseDayProvider), visits = ref.watch(visitsProvider(VisitWhen.upcoming));
-  final news = ref.watch(notificationsProvider), studies = ref.watch(myResearchProvider(language));
-  if ([doses, visits, news, studies].any((s) => !s.hasValue && !s.hasError)) return const AsyncLoading();
+  final news = ref.watch(notificationsProvider), read = ref.watch(newReadProvider(language));
+  if ([doses, visits, news, read].any((s) => !s.hasValue && !s.hasError)) return const AsyncLoading();
   final lines = briefLines(
     now: now,
     measures: ref.watch(topicsProvider).expand((t) => t.measures),
@@ -125,7 +126,7 @@ final briefProvider = Provider.autoDispose.family<AsyncValue<Brief>, String>((re
     toMeasure: ref.watch(toMeasureProvider),
     news: news.value?.items ?? const [],
     steps: ref.watch(stepsProvider),
-    study: studyOfTheWeek(studies.value ?? const [], opened: ref.watch(openedStudiesProvider), today: now.indiaDay),
+    read: read.value,
   );
   return AsyncData(Brief(lines, cut: !doses.hasValue || !visits.hasValue, noMessages: !news.hasValue));
 });

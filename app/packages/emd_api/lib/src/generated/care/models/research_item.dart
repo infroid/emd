@@ -3,9 +3,10 @@
 import 'package:emd_api/src/day.dart' as mapped1;
 
 import 'evidence_strength.dart';
-import 'study_design.dart';
+import 'research_point.dart';
+import 'research_source.dart';
 
-abstract final class _Scalar386 {
+abstract final class _Scalar399 {
   static mapped1.Day read(Object? value) {
     if (!_matches17(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -22,7 +23,7 @@ abstract final class _Scalar386 {
   }
 }
 
-abstract final class _Scalar387 {
+abstract final class _Scalar400 {
   static mapped1.Day read(Object? value) {
     if (!_matches18(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -39,7 +40,7 @@ abstract final class _Scalar387 {
   }
 }
 
-abstract final class _Scalar388 {
+abstract final class _Scalar402 {
   static mapped1.Day read(Object? value) {
     if (!_matches19(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -56,76 +57,89 @@ abstract final class _Scalar388 {
   }
 }
 
+/// One page to read: a question, the answer, and what stands behind it. We write it in our own words from several papers. It is written again when something new comes out, and says then what changed. Never copied from a paper, never a brand, never a medicine to ask for.
 class ResearchItem {
   const ResearchItem({
     required this.id,
 
-    /// Made up, to show the page. The app says so next to the title, and nobody may act on it
-    required this.sample,
+    /// The question
     required this.title,
 
-    /// What it found, in one or two plain sentences
-    required this.summary,
+    /// In one plain sentence, no surer than `strength`: early "may", moderate "most likely", missing "seems to". Only strong is said as a fact
+    required this.answer,
+
+    /// Three or four
+    required this.points,
+
+    /// Who has to ask a doctor before they try it. The app always shows it
+    this.askFirst,
 
     /// Ids of conditions, for example `type_2_diabetes`. Only the phone compares them with the person's own
     required this.conditions,
 
-    /// How sure the finding is, from the weakest to the strongest. The app draws it as 1 to 4 of 4. A clinician has to give and check it
-    required this.strength,
+    /// How sure the finding is, from the weakest to the strongest: the grades low, moderate and high of GRADE. It is copied from a source, never given by us. What is graded very low is not in the list
+    this.strength,
 
-    /// `review`: many studies looked at together. `trial`: people were given one thing or another. `observation`: people were only watched
-    required this.design,
+    /// The number of the source that gave the grade, the first is 1. Only with `strength`
+    this.gradedIn,
 
-    /// How many studies are in it, 1 for a single one
+    /// How many studies stand behind it. The largest source counts, because the same study is often in several
     required this.studies,
 
-    /// How many of them had people in India
-    required this.studiesFromIndia,
+    /// How many of them had people in India. Missing when the source does not say
+    this.studiesFromIndia,
 
-    /// How many people took part
+    /// How many people took part, in the largest source
     required this.people,
     required this.whoWasStudied,
 
     /// What the studies can not say yet, in a few words. The app always shows it
     required this.notKnown,
 
-    /// Only for research on a medicine
-    this.soldInIndia,
-    required this.publishedOn,
+    /// At least one
+    required this.sources,
 
     /// The day it came into this list
     required this.addedOn,
 
-    /// The day a clinician checked the summary and the strength
-    required this.checkedOn,
+    /// The day it was written again. Missing on one that never was
+    this.changedOn,
 
-    /// The name of that clinician, with the title. Left out while nobody has checked it, as on a sample
+    /// What is new since then, in one plain sentence. Only with `changedOn`
+    this.change,
+
+    /// The day a clinician checked the page. Missing on a draft
+    this.checkedOn,
+
+    /// The name of that clinician, with the title. Missing on a draft, and the app says so. A server for real patients never sends a draft
     this.checkedBy,
-
-    /// The study itself. Opens in the browser
-    required this.sourceUrl,
     this.additionalProperties = const {},
   });
 
   factory ResearchItem.fromJson(Map<String, Object?> json) => ResearchItem(
     id: json["id"] as String,
-    sample: json["sample"] as bool,
     title: json["title"] as String,
-    summary: json["summary"] as String,
+    answer: json["answer"] as String,
+    points: (json["points"] as List<Object?>)
+        .map((item) => ResearchPoint.fromJson(item as Map<String, Object?>))
+        .toList(),
+    askFirst: json.containsKey("askFirst") ? json["askFirst"] as String : null,
     conditions: (json["conditions"] as List<Object?>).map((item) => item as String).toList(),
-    strength: EvidenceStrength.fromJson(json["strength"]),
-    design: StudyDesign.fromJson(json["design"]),
+    strength: json.containsKey("strength") ? EvidenceStrength.fromJson(json["strength"]) : null,
+    gradedIn: json.containsKey("gradedIn") ? json["gradedIn"] as int : null,
     studies: json["studies"] as int,
-    studiesFromIndia: json["studiesFromIndia"] as int,
+    studiesFromIndia: json.containsKey("studiesFromIndia") ? json["studiesFromIndia"] as int : null,
     people: json["people"] as int,
     whoWasStudied: json["whoWasStudied"] as String,
     notKnown: json["notKnown"] as String,
-    soldInIndia: json.containsKey("soldInIndia") ? json["soldInIndia"] as bool : null,
-    publishedOn: _Scalar386.read(json["publishedOn"]),
-    addedOn: _Scalar387.read(json["addedOn"]),
-    checkedOn: _Scalar388.read(json["checkedOn"]),
+    sources: (json["sources"] as List<Object?>)
+        .map((item) => ResearchSource.fromJson(item as Map<String, Object?>))
+        .toList(),
+    addedOn: _Scalar399.read(json["addedOn"]),
+    changedOn: json.containsKey("changedOn") ? _Scalar400.read(json["changedOn"]) : null,
+    change: json.containsKey("change") ? json["change"] as String : null,
+    checkedOn: json.containsKey("checkedOn") ? _Scalar402.read(json["checkedOn"]) : null,
     checkedBy: json.containsKey("checkedBy") ? json["checkedBy"] as String : null,
-    sourceUrl: json["sourceUrl"] as String,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -134,30 +148,34 @@ class ResearchItem {
 
   final String id;
 
-  /// Made up, to show the page. The app says so next to the title, and nobody may act on it
-  final bool sample;
-
+  /// The question
   final String title;
 
-  /// What it found, in one or two plain sentences
-  final String summary;
+  /// In one plain sentence, no surer than `strength`: early "may", moderate "most likely", missing "seems to". Only strong is said as a fact
+  final String answer;
+
+  /// Three or four
+  final List<ResearchPoint> points;
+
+  /// Who has to ask a doctor before they try it. The app always shows it
+  final String? askFirst;
 
   /// Ids of conditions, for example `type_2_diabetes`. Only the phone compares them with the person's own
   final List<String> conditions;
 
-  /// How sure the finding is, from the weakest to the strongest. The app draws it as 1 to 4 of 4. A clinician has to give and check it
-  final EvidenceStrength strength;
+  /// How sure the finding is, from the weakest to the strongest: the grades low, moderate and high of GRADE. It is copied from a source, never given by us. What is graded very low is not in the list
+  final EvidenceStrength? strength;
 
-  /// `review`: many studies looked at together. `trial`: people were given one thing or another. `observation`: people were only watched
-  final StudyDesign design;
+  /// The number of the source that gave the grade, the first is 1. Only with `strength`
+  final int? gradedIn;
 
-  /// How many studies are in it, 1 for a single one
+  /// How many studies stand behind it. The largest source counts, because the same study is often in several
   final int studies;
 
-  /// How many of them had people in India
-  final int studiesFromIndia;
+  /// How many of them had people in India. Missing when the source does not say
+  final int? studiesFromIndia;
 
-  /// How many people took part
+  /// How many people took part, in the largest source
   final int people;
 
   final String whoWasStudied;
@@ -165,42 +183,44 @@ class ResearchItem {
   /// What the studies can not say yet, in a few words. The app always shows it
   final String notKnown;
 
-  /// Only for research on a medicine
-  final bool? soldInIndia;
-
-  final mapped1.Day publishedOn;
+  /// At least one
+  final List<ResearchSource> sources;
 
   /// The day it came into this list
   final mapped1.Day addedOn;
 
-  /// The day a clinician checked the summary and the strength
-  final mapped1.Day checkedOn;
+  /// The day it was written again. Missing on one that never was
+  final mapped1.Day? changedOn;
 
-  /// The name of that clinician, with the title. Left out while nobody has checked it, as on a sample
+  /// What is new since then, in one plain sentence. Only with `changedOn`
+  final String? change;
+
+  /// The day a clinician checked the page. Missing on a draft
+  final mapped1.Day? checkedOn;
+
+  /// The name of that clinician, with the title. Missing on a draft, and the app says so. A server for real patients never sends a draft
   final String? checkedBy;
-
-  /// The study itself. Opens in the browser
-  final String sourceUrl;
 
   static const _knownKeys = <String>{
     "id",
-    "sample",
     "title",
-    "summary",
+    "answer",
+    "points",
+    "askFirst",
     "conditions",
     "strength",
-    "design",
+    "gradedIn",
     "studies",
     "studiesFromIndia",
     "people",
     "whoWasStudied",
     "notKnown",
-    "soldInIndia",
-    "publishedOn",
+    "sources",
     "addedOn",
+    "changedOn",
+    "change",
     "checkedOn",
     "checkedBy",
-    "sourceUrl",
   };
 
   final Map<String, Object?> additionalProperties;
@@ -209,23 +229,32 @@ class ResearchItem {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "id": this.id,
-    "sample": this.sample,
     "title": this.title,
-    "summary": this.summary,
+    "answer": this.answer,
+    "points": this.points.map((item) => item.toJson()).toList(),
+    if (this.askFirst != null) "askFirst": this.askFirst,
     "conditions": this.conditions.map((item) => item).toList(),
-    "strength": this.strength.toJson(),
-    "design": this.design.toJson(),
+    if (this.strength != null) "strength": this.strength?.toJson(),
+    if (this.gradedIn != null) "gradedIn": this.gradedIn,
     "studies": this.studies,
-    "studiesFromIndia": this.studiesFromIndia,
+    if (this.studiesFromIndia != null) "studiesFromIndia": this.studiesFromIndia,
     "people": this.people,
     "whoWasStudied": this.whoWasStudied,
     "notKnown": this.notKnown,
-    if (this.soldInIndia != null) "soldInIndia": this.soldInIndia,
-    "publishedOn": _Scalar386.write(this.publishedOn),
-    "addedOn": _Scalar387.write(this.addedOn),
-    "checkedOn": _Scalar388.write(this.checkedOn),
+    "sources": this.sources.map((item) => item.toJson()).toList(),
+    "addedOn": _Scalar399.write(this.addedOn),
+    if (this.changedOn != null)
+      "changedOn": switch (this.changedOn) {
+        null => null,
+        final item => _Scalar400.write(item),
+      },
+    if (this.change != null) "change": this.change,
+    if (this.checkedOn != null)
+      "checkedOn": switch (this.checkedOn) {
+        null => null,
+        final item => _Scalar402.write(item),
+      },
     if (this.checkedBy != null) "checkedBy": this.checkedBy,
-    "sourceUrl": this.sourceUrl,
   };
 }
 
