@@ -12,7 +12,7 @@ void main() {
     final phone = await openPhone(tester, const PatientApp());
     final before = phone.memory.read(takenDosesProvider).length;
     await phone.press(RegExp('Take Omeprazole'));
-    expect(find.text('Omeprazole, for Aarav'), findsOneWidget);
+    expect(find.textContaining('for Aarav'), findsNothing, reason: 'the app has one person');
     expect(phone.memory.read(takenDosesProvider).length, before);
     await phone.press('I took it');
     expect(phone.memory.read(takenDosesProvider).length, before + 1);

@@ -54,11 +54,11 @@ class _DoseSheetState extends ConsumerState<DoseSheet> {
   Widget build(BuildContext context) {
     final w = context.words, m = widget.medicine, now = ref.watch(nowProvider);
     final at = _chosen == null ? now : takenAt(_chosen!, now), ahead = at.isAfter(now), can = canLogDose(m);
-    final today = at.indiaDay == now.indiaDay, person = ref.watch(personProvider).value?.name.split(' ').first ?? '';
+    final today = at.indiaDay == now.indiaDay;
     ref.watch(takenDosesProvider);
     final last = ref.read(doseLog).lately(m.id);
     return EmdSheet(
-      title: person.isEmpty ? m.name : w.doseTitle(m.name, person),
+      title: m.name,
       foot: [
         EmdButton(w.doseTook, onPressed: can && !ahead ? () => _log(at) : null),
         EmdButton.quiet(w.cancel, onPressed: () => context.closeSheet(false)),

@@ -9,6 +9,7 @@
   "offlineTitle": "You are offline",
   "offlineBody": "Connect to the internet and try again.",
   "faultTitle": "That did not work",
+  "loadFault": "This did not load",
   "faultBody": "The fault is on our side. Please try again.",
   "today": "Today",
   "tomorrow": "Tomorrow",
@@ -115,7 +116,6 @@
     }
   },
   "abhaChildren": "Children",
-  "abhaChildrenSay": "Children and their ABHA",
   "abhaUrgentAccess": "Emergency access",
   "abhaProfile": "ABHA profile",
   "abhaHelpline": "ABDM helpline",
@@ -2200,18 +2200,8 @@
     }
   },
   "emergencyKeepsTrying": "Keeps trying",
-  "familyTitle": "Family and sharing",
+  "familyTitle": "Family",
   "familySharedWithYou": "Shared with you",
-  "familyNomineeFor": "You are nominee for",
-  "familyNomineeCan": "As nominee, you let a verified hospital read their records in an emergency. You never see them.",
-  "familyLookUntil": "View only, until {day}",
-  "@familyLookUntil": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
   "familyNoRequest": "No active request",
   "familyConsentOver": "Consent ended",
   "familyLeft": "{number} {unit} left",
@@ -2254,17 +2244,6 @@
     "placeholders": {
       "n": {
         "type": "int"
-      }
-    }
-  },
-  "familySayRole": "{name}, emergency consent, {state}",
-  "@familySayRole": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "state": {
-        "type": "String"
       }
     }
   },
@@ -2471,18 +2450,6 @@
       }
     }
   },
-  "familyConsentLeft": "Consent, {number} {unit} left",
-  "@familyConsentLeft": {
-    "placeholders": {
-      "number": {
-        "type": "String"
-      },
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
-  "familyYouLookAfter": "You look after",
   "familyLookAfterYou": "They look after you",
   "familyInvited": "Invited",
   "familyAskSomeone": "Ask someone to look after you",
@@ -2756,11 +2723,55 @@
     }
   },
   "familyAskTitle": "Look after me",
-  "familyCallNow": "Call now",
   "familyCovers": "{what} Nothing is shown before they accept.",
   "@familyCovers": {
     "placeholders": {
       "what": {
+        "type": "String"
+      }
+    }
+  },
+  "familyYouHelp": "People you help",
+  "familyRecordsUntil": "Records, until {day}",
+  "@familyRecordsUntil": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "familyEmergencyLeft": "Emergency, {number} {unit} left",
+  "@familyEmergencyLeft": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNomineeOf": "Nominee for {name}",
+  "@familyNomineeOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyChildAbha": "ABHA for your children",
+  "familyDayOf": "{name}’s day",
+  "@familyDayOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNowYours": "You look after {name} now",
+  "@familyNowYours": {
+    "placeholders": {
+      "name": {
         "type": "String"
       }
     }
@@ -5567,6 +5578,14 @@
   "profileCopies": "Keep copies",
   "profileCopiesOf": "Medicines, visits, records, cards",
   "profileCopiesOff": "Off, for a shared phone",
+  "profileToCheck": "{n} to check",
+  "@profileToCheck": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "records": "Records",
   "recordsAdd": "Add a record",
   "recordsLoading": "Opening your records…",
@@ -7686,17 +7705,6 @@
     }
   },
   "notRecorded": "Not recorded",
-  "doseTitle": "{medicine}, for {person}",
-  "@doseTitle": {
-    "placeholders": {
-      "medicine": {
-        "type": "String"
-      },
-      "person": {
-        "type": "String"
-      }
-    }
-  },
   "doseAmount": "Amount",
   "doseStrength": "Strength",
   "doseHow": "How",
@@ -8014,14 +8022,6 @@
   "payNotDone": "Payment not completed",
   "payTimedOut": "It was not approved in time.",
   "payDeclined": "Your bank said no.",
-  "switchFor": "Switch for {person}",
-  "@switchFor": {
-    "placeholders": {
-      "person": {
-        "type": "String"
-      }
-    }
-  },
   "switchTitle": "Switch this medicine",
   "switchFromTo": "From {from} to {to}",
   "@switchFromTo": {
@@ -8714,22 +8714,6 @@
       }
     }
   },
-  "newsDoseMissed": "{who}: a dose is not marked",
-  "@newsDoseMissed": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
-  "newsRelativeSos": "{who} sent an SOS",
-  "@newsRelativeSos": {
-    "placeholders": {
-      "who": {
-        "type": "String"
-      }
-    }
-  },
   "newsCarerJoined": "{who} looks after you now",
   "@newsCarerJoined": {
     "placeholders": {
@@ -8753,5 +8737,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "careSosOf": "{who} sent an SOS",
+  "@careSosOf": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "careCallNow": "Call now"
 }

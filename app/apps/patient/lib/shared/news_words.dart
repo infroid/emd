@@ -18,8 +18,6 @@ extension NewsWords on BuildContext {
       NotificationKind.emergencyAccess => words.newsEmergency,
       NotificationKind.bodyPartChanged => words.newsBody(words.bodyPart(BodyPartId.fromJson(about?.id).name)),
       NotificationKind.dataCopyReady => words.newsCopy,
-      NotificationKind.doseMissed => words.newsDoseMissed(callName(news.who ?? '')),
-      NotificationKind.relativeSos => words.newsRelativeSos(callName(news.who ?? '')),
       NotificationKind.carerJoined => words.newsCarerJoined(callName(news.who ?? '')),
       NotificationKind.carerLeft => words.newsCarerLeft(callName(news.who ?? '')),
       NotificationKind.careEnded => words.newsCareEnded(callName(news.who ?? '')),
@@ -37,8 +35,6 @@ extension NewsPicture on Notification {
     NotificationKind.emergencyAccess => Obj.sos,
     NotificationKind.bodyPartChanged => Obj.mannequin,
     NotificationKind.dataCopyReady => Obj.upload,
-    NotificationKind.doseMissed => Obj.pillbottle,
-    NotificationKind.relativeSos => Obj.sos,
     NotificationKind.carerJoined || NotificationKind.carerLeft || NotificationKind.careEnded => Obj.people,
   };
 }

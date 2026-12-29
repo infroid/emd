@@ -23,7 +23,8 @@ class TabItem {
   final String? say;
 }
 
-/// The bar at the bottom: one raised part, a well that rolls under the open tab, and the dome in the middle.
+/// The bar at the bottom: one raised part, a well that rolls under the open tab, and the dome in the middle. The well takes the shape of
+/// what it holds: a pill under a sign with its word, a circle under the round dome.
 /// It sinks out of the way on pages that are not the root of a tab.
 class EmdTabBar extends StatelessWidget {
   const EmdTabBar({super.key, required this.items, required this.at, required this.onChanged, this.sunk = false});
@@ -91,7 +92,12 @@ class EmdTabBar extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          RollWell(at: at, count: items.length, shape: const ReliefShape.round(28)),
+          RollWell(
+            at: at,
+            count: items.length,
+            shape: const ReliefShape.round(28),
+            disc: at >= 0 && items[at].icon == null,
+          ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -102,8 +108,8 @@ class EmdTabBar extends StatelessWidget {
                     role: PressRole.tab,
                     on: i == at,
                     label: t.say ?? t.label,
-                    shape: const ReliefShape.round(28),
-                    ringGap: -3,
+                    shape: t.icon == null ? const ReliefShape.disc() : const ReliefShape.round(28),
+                    ringGap: t.icon == null ? -1.5 : -3,
                     builder: (context, down) => t.icon == null
                         ? _TabDome(t.label, open: i == at, down: down)
                         : _TabFace(t, open: i == at, down: down),
@@ -179,17 +185,17 @@ class _TabDome extends StatelessWidget {
     return Center(
       child: Container(
         padding: const EdgeInsets.all(2),
-        // it has no words to colour, so the open tab gets a ring
+        // the open tab is the round dish it lies in. It has no words to colour, so whoever asked for clear edges gets a ring too
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(color: open ? c.redText : const Color(0x00000000), width: 2),
+          border: Border.all(color: open && context.outlined ? c.redText : const Color(0x00000000), width: 2),
         ),
         child: Relief(
           up: !inward,
           dent: inward,
           e: 3,
           deep: 3,
-          shape: const ReliefShape.pill(),
+          shape: const ReliefShape.disc(),
           fill: c.tabDome,
           shadeIn: EmdColors.redShadeIn,
           lightIn: const Color(0x40FFFFFF),

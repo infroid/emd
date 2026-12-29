@@ -6,6 +6,7 @@ import 'cared_person.dart';
 
 class CaredDay {
   const CaredDay({
+    /// Somebody the person looks after. Their missed dose or their SOS reaches the phone as a push that opens this one. It is never in `listNotifications`: that list is about the person who is signed in.
     required this.person,
 
     /// How one day goes, as the phone of the person knew it at `madeAt`. A part that is not shown is left out
@@ -24,6 +25,7 @@ class CaredDay {
     },
   );
 
+  /// Somebody the person looks after. Their missed dose or their SOS reaches the phone as a push that opens this one. It is never in `listNotifications`: that list is about the person who is signed in.
   final CaredPerson person;
 
   /// How one day goes, as the phone of the person knew it at `madeAt`. A part that is not shown is left out

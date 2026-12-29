@@ -66,3 +66,13 @@ Obj recordKindObj(RecordKind kind) => switch (kind) {
   RecordKind.wellness => Obj.heartmonitor,
   RecordKind.healthDocument => Obj.report,
 };
+
+extension FamilyNow on Family {
+  List<IncomingShare> sharesAt(DateTime now) => shares.where((s) => s.endsAt.isAfter(now)).toList();
+  bool isEmptyAt(DateTime now) => nomineeRoles.isEmpty && sharesAt(now).isEmpty;
+}
+
+extension RoleNow on NomineeRole {
+  /// A hospital can read the records of this patient now, because this person approved it as their nominee.
+  bool runsAt(DateTime now) => authorisationId != null && (authorisedUntil?.isAfter(now) ?? false);
+}

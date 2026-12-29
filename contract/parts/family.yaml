@@ -250,6 +250,9 @@ components:
         validUntil: { type: string, format: date-time }
     CaredPerson:
       type: object
+      description: >
+        Somebody the person looks after. Their missed dose or their SOS reaches the phone as a push that opens this one. It is never in
+        `listNotifications`: that list is about the person who is signed in.
       required: [id, name, phone, items, endsAt]
       properties:
         id: { type: string }

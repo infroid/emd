@@ -699,7 +699,7 @@ components:
     ThingKind:
       type: string
       description: The page that opens
-      enum: [record, medicine, visit, doctor, speciality, body_part, consent, consent_request, order, emergency_request, carer, cared_person]
+      enum: [record, medicine, visit, doctor, speciality, body_part, consent, consent_request, order, emergency_request, carer]
     ThingRef:
       type: object
       description: Something of another area, by its id there
@@ -707,7 +707,7 @@ components:
       properties:
         kind: { $ref: "#/components/schemas/ThingKind" }
         id: { type: string }
-        name: { type: string, description: "As a row shows it. Left out where the app has the word: visit, speciality, body_part, consent, consent_request, order, emergency_request, carer, cared_person" }
+        name: { type: string, description: "As a row shows it. Left out where the app has the word: visit, speciality, body_part, consent, consent_request, order, emergency_request, carer" }
     NotificationKind:
       type: string
       description: >
@@ -719,11 +719,11 @@ components:
         emergency_access: about the emergency consent, who got access, endsAt.
         body_part_changed: about the body part, for one the person tracks. Not a diagnosis.
         data_copy_ready: the files are in `getDataRights`.
-        dose_missed: about somebody the person looks after, who. The medicine is never named.
-        relative_sos: about somebody the person looks after, who sent an SOS.
         carer_joined, carer_left: about the carer, who.
         care_ended: who is not looked after any more. Opens nothing.
-      enum: [lab_result, visit_confirmed, consent_requested, records_viewed, records_synced, emergency_access, body_part_changed, data_copy_ready, dose_missed, relative_sos, carer_joined, carer_left, care_ended]
+        This list is about the person who is signed in. A missed dose or an SOS of somebody they look after is never in it: see
+        `CaredPerson` in family.yaml.
+      enum: [lab_result, visit_confirmed, consent_requested, records_viewed, records_synced, emergency_access, body_part_changed, data_copy_ready, carer_joined, carer_left, care_ended]
     Notification:
       type: object
       description: The kind says which of the other fields are there

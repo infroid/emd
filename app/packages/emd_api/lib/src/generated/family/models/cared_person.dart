@@ -2,6 +2,7 @@
 
 import 'care_item.dart';
 
+/// Somebody the person looks after. Their missed dose or their SOS reaches the phone as a push that opens this one. It is never in `listNotifications`: that list is about the person who is signed in.
 class CaredPerson {
   const CaredPerson({
     required this.id,

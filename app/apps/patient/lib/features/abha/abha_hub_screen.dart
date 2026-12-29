@@ -100,7 +100,6 @@ class _Linked extends ConsumerWidget {
         sub: waiting > 0 ? w.abhaAsksWaiting(waiting) : null,
       ),
       way('abhaFacilities', Obj.hospital, w.abhaPlaces, say: w.abhaPlacesSay(all.facilityCount)),
-      way('abhaDependents', Obj.teddy, w.abhaChildren, say: w.abhaChildrenSay),
       way('abhaEmergency', Obj.lock, w.abhaUrgentAccess),
     ];
   }

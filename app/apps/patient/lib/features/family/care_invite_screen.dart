@@ -28,8 +28,12 @@ class _CareInviteScreenState extends ConsumerState<CareInviteScreen> {
     setState(() => _busy = true);
     try {
       if (yes) {
-        final person = await repository.accept(offer.code);
-        if (mounted) context.swap('caredPerson', {'id': person.id});
+        await repository.accept(offer.code);
+        if (!mounted) return;
+        // where they find this person from now on
+        context
+          ..toast(w.familyNowYours(callName(offer.name)))
+          ..swap('family');
         return;
       }
       await repository.decline(offer.code);

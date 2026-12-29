@@ -71,11 +71,11 @@ class _SwitchSheetState extends ConsumerState<SwitchSheet> {
   Widget build(BuildContext context) {
     final w = context.words, offer = widget.offer;
     final now = (ref.watch(medicinesProvider).value ?? const []).where((m) => m.id == offer.medicineId).firstOrNull;
-    final person = ref.watch(personProvider).value?.name.split(' ').first, used = offer.inUse;
+    final used = offer.inUse;
     Obj looks(MedicineForm? form) => form == null ? Obj.pillbottle : medicineObj(form);
     final from = now?.name ?? '', price = context.say.money(offer.pricePaise);
     return EmdSheet(
-      title: person == null ? w.switchTitle : w.switchFor(person),
+      title: w.switchTitle,
       foot: [
         if (used)
           EmdButton.secondary(w.switchBack, onPressed: _busy ? null : _switch)

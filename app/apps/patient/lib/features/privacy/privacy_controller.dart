@@ -18,7 +18,7 @@ class Viewer {
 
 /// Everybody who can see records now, the one that ends first in front.
 final viewersProvider = FutureProvider.autoDispose<List<Viewer>>((ref) async {
-  final consents = ref.watch(consentsProvider.future), shares = ref.watch(recordSharesProvider.future);
+  final consents = _orNone(ref.watch(consentsProvider.future)), shares = ref.watch(recordSharesProvider.future);
   final pages = ref.watch(doctorViewsProvider.future), assistants = ref.watch(aiAssistantsProvider.future);
   final carers = ref.watch(carersProvider.future);
   await Future.wait([consents, shares, pages, assistants, carers]);
@@ -35,6 +35,16 @@ final viewersProvider = FutureProvider.autoDispose<List<Viewer>>((ref) async {
       if (c.state == CarerState.active) Viewer(ViewerKind.carer, c.id, c.name, kinds: const [], until: c.endsAt),
   ]..sort((a, b) => a.until.compareTo(b.until));
 });
+
+/// Without an ABHA in use nobody has a consent. That is an answer, not a fault.
+Future<List<Consent>> _orNone(Future<List<Consent>> consents) async {
+  try {
+    return await consents;
+  } on Refused catch (e) {
+    if (e.code == 'abha_not_linked' || e.code == 'abha_deactivated') return const [];
+    rethrow;
+  }
+}
 
 void loadViewersAgain(WidgetRef ref) => ref
   ..invalidate(consentsProvider)

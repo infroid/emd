@@ -73,7 +73,7 @@ class _AsyncViewState<T> extends State<AsyncView<T>> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           EmdStateLine(
-            error is Offline ? words.offlineTitle : words.faultTitle,
+            error is Offline ? words.offlineTitle : words.loadFault,
             icon: error is Offline ? EmdIcons.cloudSlash : EmdIcons.exclamationTriangle,
             tone: Tone.warn,
             action: words.tryAgain,
@@ -109,7 +109,7 @@ class FailureView extends StatelessWidget {
     final words = FrameWords.of(context), onPage = PageFaults.of(context) != null;
     final stillWorks = onPage ? EmdRoutes.of(context).stillWorks : null;
     if (error is! Offline) {
-      return EmdError(words.faultTitle, words: words.faultBody, retry: words.tryAgain, onRetry: onRetry);
+      return EmdError(words.loadFault, words: words.faultBody, retry: words.tryAgain, onRetry: onRetry);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

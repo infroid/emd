@@ -14,6 +14,12 @@ extension on Phone {
 
 void main() {
   setUpAll(loadLetters);
+
+  testWidgets('without an ABHA it still says who can see the records', (tester) async {
+    await openPhone(tester, const PatientApp(first: '/privacy'), change: (s) => s.noAbha = true);
+    expect(find.bySemanticsLabel(RegExp('^Aanya Patel.* can see some of your records')), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+  });
   Finder ring(String name) => find.bySemanticsLabel(RegExp('^$name.* can see some of your records'));
 
   testWidgets('stopping all sharing asks first, and says what stays', (tester) async {
