@@ -60,7 +60,7 @@ class _PaperSheet extends StatelessWidget {
       children: [
         EmdRow(
           w.abhaChildCertificate,
-          obj: Obj.teddy,
+          obj: Obj.child,
           sub: w.abhaChildCertificateSub,
           onPressed: () => context.closeSheet(AbhaChildPaperKind.birthCertificate),
         ),
