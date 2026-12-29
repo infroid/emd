@@ -838,7 +838,7 @@ class DesignReader {
         'end': col.end,
         'flex': col.flex == 2 ? null : '${col.flex}',
         if (head) 'words': col.name,
-        if (head && col.by != null) 'sort': 'can',
+        if (head && col.sorts) 'sort': 'can',
       }, one is EmdCell || head ? const [] : _walk(at));
     }
 

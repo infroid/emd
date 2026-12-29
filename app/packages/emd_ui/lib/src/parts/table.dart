@@ -29,6 +29,7 @@ class EmdCol<T> {
 
   /// What the lines can be put in order by. Then a press on [name] does it: up, down, and the third time as the page had them.
   final Comparable<Object?> Function(T row)? by;
+  bool get sorts => by != null;
 }
 
 /// Many of the same: patients, samples, bills. On a computer a table, where the room is short the rows of a list.
@@ -151,12 +152,12 @@ class _EmdTableState<T> extends State<EmdTable<T>> {
   );
 
   Widget _heads(List<EmdCol<T>> shown) {
-    final sorts = shown.any((c) => c.by != null);
+    final sorts = shown.any((c) => c.sorts);
     return Padding(
       padding: sorts ? EdgeInsets.zero : const EdgeInsets.only(top: 6, bottom: 2),
       child: _line(
         shown,
-        (c) => c.by == null
+        (c) => !c.sorts
             ? ExcludeSemantics(child: EmdCell.head(c.name, end: c.end))
             : SortHead(c.name, end: c.end, down: c.name == _by ? _down : null, onPressed: () => _sort(c)),
       ),
