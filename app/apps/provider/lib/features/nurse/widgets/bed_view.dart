@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -6,13 +7,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/calls.dart';
+import '../../../shared/chart.dart';
+import '../../../shared/chart_view.dart';
+import '../../../shared/doses.dart';
+import '../../../shared/order_form.dart';
+import '../../../shared/orders.dart';
 import '../../../shared/patient_words.dart';
 import '../../../shared/role.dart';
 import '../../../shared/vitals.dart';
 import '../../../shared/ward.dart';
 import '../care_controller.dart';
 
-/// One bed for the nurse: is something wrong, the last vitals, what is left to do in this shift.
+/// One bed for the nurse: is something wrong, the last vitals, what is left to do in this shift, what the doctors have ordered.
 class BedView extends ConsumerWidget {
   const BedView(this.no, {super.key});
   final String no;
@@ -20,9 +26,11 @@ class BedView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, b = ref.watch(wardProvider).requireValue.firstWhere((b) => b.no == no);
-    final vitals = ref.watch(vitalsProvider).value?[no];
+    if (b.isExpected) return _Expected(b);
+    final vitals = ref.watch(vitalsProvider).value?[no], a = allergiesOf(b.allergy);
     final tasks = ref.watch(tasksProvider).value?.where((t) => t.bed == no).toList() ?? const <WardTask>[];
-    final due = ref.watch(dosesProvider).value?.where((d) => d.bed == no && d.end == DoseEnd.open).length ?? 0;
+    final due = ref.watch(roundProvider).value?.where((d) => d.bed == no && d.end == DoseEnd.open).length ?? 0;
+    final orders = [...?ref.watch(wardOrdersProvider).value?.where((o) => o.bed == no && !_waits(o))];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -31,8 +39,8 @@ class BedView extends ConsumerWidget {
           lead: EmdAvatar(b.no),
           sub: [?b.why, if (b.day != null) w.nurseDay(b.day!)].join(', '),
         ),
-        if (b.allergy != null)
-          EmdStateLine(w.allergyTo(b.allergy!), icon: EmdIcons.exclamationTriangle, tone: Tone.bad),
+        if (a.status != AllergyStatus.noneKnown)
+          EmdStateLine(context.allergyLine(a), icon: EmdIcons.exclamationTriangle, tone: Tone.bad),
         const Gap(),
         EmdSlab(
           label: w.nurseVitals,
@@ -59,44 +67,46 @@ class BedView extends ConsumerWidget {
             onPressed: () => context.open('nuGive', {'id': no}),
           ),
           KeyItem(w.nurseVitals, obj: Obj.heartmonitor, onPressed: () => context.open('nuVitals', {'id': no})),
-          KeyItem(w.nurseUsed, obj: Obj.injection, onPressed: () => context.open('nuUse', {'id': no})),
+          KeyItem(w.chart, obj: Obj.clipboard, onPressed: () => context.open('nuChart', {'id': no})),
         ]),
         if (tasks.isNotEmpty) ...[
           EmdSection(w.nurseToDo),
           EmdSlab(children: [for (final t in tasks) _Task(t)]),
         ],
+        EmdSection(
+          w.nurseOrders,
+          action: w.nurseByPhone,
+          onAction: () => context.sheet<void>((_) => OrderForm(no, byPhone: true)),
+        ),
+        if (orders.isEmpty) Words.small(w.nurseNoOrders) else EmdSlab(children: [for (final o in orders) OrderRow(o)]),
       ],
     );
   }
+
+  /// Not signed by the doctor yet, so it is not for the ward. What was said on the phone counts at once.
+  bool _waits(WardOrder o) => o.state == OrderState.unsigned && !o.byPhone;
 }
 
-/// A vital on the range of the ward.
-class VitalLine extends StatelessWidget {
-  const VitalLine(this.vital, this.value, {super.key});
-  final Vital vital;
-  final double value;
+/// Somebody is on the way to this bed.
+class _Expected extends StatelessWidget {
+  const _Expected(this.bed);
+  final WardBed bed;
 
   @override
   Widget build(BuildContext context) {
-    final tone = vital.off(value) ? Tone.bad : Tone.plain;
-    return MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SideBySide(
-            start: Words.small(context.vitalName(vital)),
-            end: Words(context.vitalShown(vital, value), strong: true, tone: tone),
-          ),
-          const Gap.s(),
-          EmdRange(
-            value,
-            lo: vital.lo!,
-            hi: vital.hi!,
-            tone: tone,
-            label: context.words.nurseRange(context.say.number(vital.lo!), context.say.number(vital.hi!, decimals: 1)),
-          ),
-        ],
-      ),
+    final w = context.words;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        EmdMoment(
+          '${bed.name}, ${bed.age}',
+          obj: Obj.bed,
+          small: true,
+          words: [?bed.why, if (bed.from != null) w.nurseFrom(bed.from!)].join('. '),
+        ),
+        const Gap(),
+        EmdStateLine(context.allergyLine(allergiesOf(bed.allergy)), icon: EmdIcons.questionCircle, tone: Tone.warn),
+      ],
     );
   }
 }
@@ -110,6 +120,15 @@ class _Task extends ConsumerStatefulWidget {
 }
 
 class _TaskState extends ConsumerState<_Task> with Busy {
+  /// The task ends once something stands on the chart.
+  Future<void> _fluids() async {
+    int lines() => ref.read(fluidsProvider).value?.where((f) => f.bed == widget.task.bed).length ?? 0;
+    final before = lines();
+    await context.sheet<void>((_) => FluidSheet(widget.task.bed));
+    if (!mounted || lines() == before) return;
+    await attempt(() => ref.read(tasksProvider.notifier).set(widget.task.id, done: true));
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = widget.task;
@@ -119,7 +138,11 @@ class _TaskState extends ConsumerState<_Task> with Busy {
       subTone: t.late && !t.done ? Tone.warn : Tone.muted,
       picked: t.done,
       many: true,
-      onPressed: busy ? null : () => attempt(() => ref.read(tasksProvider.notifier).set(t.id, done: !t.done)),
+      onPressed: busy
+          ? null
+          : t.fluids && !t.done
+          ? _fluids
+          : () => attempt(() => ref.read(tasksProvider.notifier).set(t.id, done: !t.done)),
     );
   }
 }
@@ -131,8 +154,9 @@ class BedActs extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words;
-    final bad = ref.watch(wardProvider).requireValue.firstWhere((b) => b.no == no).state == PlaceState.bad;
+    final w = context.words, b = ref.watch(wardProvider).requireValue.firstWhere((b) => b.no == no);
+    if (b.isExpected) return EmdButton(w.nurseTakeIn, onPressed: () => context.open('nuFirst', {'id': no}));
+    final bad = b.state == PlaceState.bad;
     void call() => context.sheet<void>((_) => CallDoctorSheet(no));
     return bad
         ? EmdButton.danger(w.nurseCallDoctor, icon: EmdIcons.telephone, onPressed: call)

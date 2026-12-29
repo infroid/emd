@@ -1,7 +1,10 @@
 import 'package:emd_frame/emd_frame.dart';
 
+import 'nu_accept_screen.dart';
 import 'nu_ask_screen.dart';
 import 'nu_bed_screen.dart';
+import 'nu_chart_screen.dart';
+import 'nu_first_screen.dart';
 import 'nu_give_screen.dart';
 import 'nu_handover_screen.dart';
 import 'nu_high_screen.dart';
@@ -40,4 +43,7 @@ List<EmdScreen> nurseScreens() => [
   EmdScreen('nuHigh', '/vitals/:id/now', (p) => NuHighScreen(id: p.id), sample: const {'id': 'A14'}),
   EmdScreen('nuTodo', '/to-do', (_) => const NuTodoScreen(), wide: true),
   EmdScreen('nuJob', '/to-do/:id', (p) => NuJobScreen(id: p.id), sample: const {'id': 'tetanus'}),
+  EmdScreen('nuChart', '/ward/chart/:id', (p) => NuChartScreen(id: p.id), sample: const {'id': '306'}),
+  EmdScreen('nuFirst', '/ward/check/:id', (p) => NuFirstScreen(id: p.id), sample: const {'id': '313'}),
+  EmdScreen('nuAccept', '/ward/handover/take', (_) => const NuAcceptScreen()),
 ];

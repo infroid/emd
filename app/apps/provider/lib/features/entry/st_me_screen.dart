@@ -15,6 +15,8 @@ class StMeScreen extends ConsumerWidget {
   /// What a person sets for themselves at this place. In a clinic or a hospital others do that.
   static const _settings = {StaffRole.doctor: 'owClinic', StaffRole.homeDoctor: 'hvArea', StaffRole.ownNurse: 'hvArea'};
 
+  bool _has(BuildContext context, String page) => EmdRoutes.of(context).byName.containsKey(page);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, role = RoleScope.of(context), seat = seatOf(role);
@@ -33,8 +35,12 @@ class StMeScreen extends ConsumerWidget {
         if (seat.until != null) ...[Duty(seat), const Gap.slab()],
         EmdSlab(
           children: [
+            if (_has(context, 'stWeek'))
+              EmdRow(w.entryWeek, icon: EmdIcons.calendar3, onPressed: () => context.open('stWeek')),
             EmdRow(w.entryOwn, icon: EmdIcons.personVcard, onPressed: () => context.open('stOwn')),
             EmdRow(w.noticesWhich, icon: EmdIcons.bell, onPressed: () => context.open('stNoticesSet')),
+            if (_has(context, 'stWrong'))
+              EmdRow(w.wentWrong, icon: EmdIcons.flag, onPressed: () => context.open('stWrong')),
             EmdRow(w.entryHelp, icon: EmdIcons.questionCircle, onPressed: () => context.open('stHelp')),
             EmdRow(
               w.entrySwitch,

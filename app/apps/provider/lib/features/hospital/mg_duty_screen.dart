@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/duty.dart';
 import '../../shared/patient_words.dart';
-import 'people_controller.dart';
 
 /// Are there enough nurses tonight? Each number is who is here against who is needed.
 class MgDutyScreen extends ConsumerStatefulWidget {

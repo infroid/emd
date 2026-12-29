@@ -198,3 +198,34 @@ class VitalFields extends StatelessWidget {
     );
   }
 }
+
+/// A vital on the range of the ward.
+class VitalLine extends StatelessWidget {
+  const VitalLine(this.vital, this.value, {super.key});
+  final Vital vital;
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = vital.off(value) ? Tone.bad : Tone.plain;
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SideBySide(
+            start: Words.small(context.vitalName(vital)),
+            end: Words(context.vitalShown(vital, value), strong: true, tone: tone),
+          ),
+          const Gap.s(),
+          EmdRange(
+            value,
+            lo: vital.lo!,
+            hi: vital.hi!,
+            tone: tone,
+            label: context.words.vitalRange(context.say.number(vital.lo!), context.say.number(vital.hi!, decimals: 1)),
+          ),
+        ],
+      ),
+    );
+  }
+}

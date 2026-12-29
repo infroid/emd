@@ -1,9 +1,11 @@
+import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/on_call.dart';
 import 'stay_controller.dart';
 import 'widgets/stay_view.dart';
 
@@ -16,6 +18,8 @@ class DxRoundScreen extends ConsumerStatefulWidget {
 }
 
 class _DxRoundScreenState extends ConsumerState<DxRoundScreen> with Picks {
+  Stay? _open(List<Stay>? all) => all?.where((s) => s.bed == picked).firstOrNull ?? all?.firstOrNull;
+
   @override
   Widget build(BuildContext context) {
     final w = context.words;
@@ -23,6 +27,11 @@ class _DxRoundScreenState extends ConsumerState<DxRoundScreen> with Picks {
       w.patientsRound,
       root: true,
       sub: 'Asha Hospital',
+      acts: [
+        if (_open(ref.watch(staysProvider).value) case final s? when context.wide)
+          Act(w.patientsNext, EmdIcons.arrowRight, () => context.open('dxNext', {'id': s.bed})),
+        Act(w.patientsOperations, EmdIcons.scissors, () => context.open('dxOperations')),
+      ],
       value: ref.watch(staysProvider),
       retry: () => ref.invalidate(staysProvider),
       numbers: (all) => [
@@ -36,7 +45,7 @@ class _DxRoundScreenState extends ConsumerState<DxRoundScreen> with Picks {
             Pane([EmdEmpty(w.patientsNoBeds, obj: Obj.bed)]),
           ];
         }
-        final open = all.where((s) => s.bed == picked).firstOrNull ?? all.first;
+        final open = _open(all)!;
         return [
           Pane([
             EmdDayBar([
@@ -62,6 +71,7 @@ class _DxRoundScreenState extends ConsumerState<DxRoundScreen> with Picks {
                   ),
               ],
             ),
+            const OnCallRow(),
           ], width: 380),
           Pane([StayView(open.bed)], phone: false, foot: [StayActs(open.bed)]),
         ];

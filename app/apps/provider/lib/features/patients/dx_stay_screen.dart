@@ -1,3 +1,4 @@
+import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,17 +17,17 @@ class DxStayScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final s = ref.watch(staysProvider).value?.where((s) => s.bed == id).firstOrNull;
+    final w = context.words, s = ref.watch(staysProvider).value?.where((s) => s.bed == id).firstOrNull;
     return CarePage(
-      context.words.patientsBed(id),
+      w.patientsBed(id),
       sub: s == null ? null : '${s.name}, ${s.age}',
       value: ref.watch(staysProvider),
       retry: () => ref.invalidate(staysProvider),
+      acts: [
+        if (s != null) Act(w.patientsNext, EmdIcons.arrowRight, () => context.open('dxNext', {'id': id})),
+      ],
       panes: (context, all) => [
-        if (s == null)
-          Pane([EmdEmpty(context.words.patientsNoBeds, obj: Obj.bed)])
-        else
-          Pane([StayView(id)], foot: [StayActs(id)]),
+        if (s == null) Pane([EmdEmpty(w.patientsNoBeds, obj: Obj.bed)]) else Pane([StayView(id)], foot: [StayActs(id)]),
       ],
     );
   }

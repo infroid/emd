@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/ward.dart';
+import 'widgets/bed_more.dart';
 import 'widgets/bed_view.dart';
 
 /// Who needs me now? My own beds first, the whole ward one tap away. On a computer both stand side by side.
@@ -31,16 +32,20 @@ class _NuWardScreenState extends ConsumerState<NuWardScreen> with Picks {
       w.nurseWard,
       root: true,
       sub: 'Asha Hospital',
-      value: ref.watch(wardProvider),
+      value: ref.watch(myWardProvider),
       retry: () => ref.invalidate(wardProvider),
       numbers: (all) => context.wide
           ? [
-              ('${all.where((b) => b.name != null).length}', w.nurseInUse),
+              ('${all.where((b) => b.isUsed).length}', w.nurseInUse),
               ('${all.where((b) => b.state == PlaceState.free).length}', w.nurseFree),
               ('${all.where((b) => b.state == PlaceState.leaving).length}', w.nurseLeaving),
             ]
           : const [],
-      acts: [Act(w.nurseSupplies, EmdIcons.boxSeam, () => context.open('nuAsk'))],
+      acts: [
+        if (context.wide && picked != null)
+          Act(w.nurseBedMore, EmdIcons.threeDots, () => openBedMore(context, picked!)),
+        Act(w.nurseSupplies, EmdIcons.boxSeam, () => context.open('nuAsk')),
+      ],
       panes: (context, all) {
         if (all.isEmpty) {
           return [
@@ -51,7 +56,11 @@ class _NuWardScreenState extends ConsumerState<NuWardScreen> with Picks {
           for (final b in all)
             if (b.mine) b,
         ];
-        final open = all.where((b) => b.no == picked).firstOrNull ?? mine.firstWhere((b) => b.state == PlaceState.bad);
+        final open =
+            all.where((b) => b.no == picked).firstOrNull ??
+            mine.where((b) => b.state == PlaceState.bad).firstOrNull ??
+            mine.firstOrNull ??
+            all.firstWhere((b) => b.isUsed, orElse: () => all.first);
         if (context.wide) {
           return [
             Pane([WardBoard(all, open: open.no, onOpen: _open)], flex: 3),

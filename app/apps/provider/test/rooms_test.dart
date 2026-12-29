@@ -2,9 +2,9 @@ import 'package:emd_provider/app/app.dart';
 import 'package:emd_provider/features/billing/bills_controller.dart';
 import 'package:emd_provider/features/console/console_controller.dart';
 import 'package:emd_provider/features/lab/lab_controller.dart';
-import 'package:emd_provider/features/nurse/care_controller.dart';
 import 'package:emd_provider/features/pharmacy/counter_controller.dart';
 import 'package:emd_provider/l10n/gen/app_words_en.dart';
+import 'package:emd_provider/shared/doses.dart';
 import 'package:emd_provider/shared/role.dart';
 import 'package:emd_provider/shared/ward.dart';
 import 'package:emd_test/emd_test.dart';
@@ -84,11 +84,14 @@ void main() {
 
   testWidgets('a free bed goes to who waits longest', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(role: StaffRole.hospital, first: '/hospital/beds'));
-    List<WardBed> free() =>
-        phone.memory.read(wardProvider).requireValue.where((b) => b.state == PlaceState.free).toList();
+    List<WardBed> free() => phone.memory
+        .read(wardProvider)
+        .requireValue
+        .where((b) => b.ward == WardBed.three && b.state == PlaceState.free)
+        .toList();
     final before = free();
     await phone.press(RegExp(before.first.no));
-    await phone.press(w.hospitalGiveBed('Suresh Y.'));
+    await phone.press(w.hospitalGiveBed('Suresh'));
     expect(free(), hasLength(before.length - 1));
   });
 

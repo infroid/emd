@@ -6,62 +6,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../shared/sample_desk.dart';
 import '../../shared/vitals.dart';
 
-/// How a dose of the round ended. Held and refused need a reason.
-enum DoseEnd { open, given, held, refused }
-
-/// One dose that is due at a bed.
-@immutable
-class DueDose {
-  const DueDose(
-    this.bed,
-    this.name,
-    this.strength,
-    this.how,
-    this.at, {
-    this.obj = Obj.tablet,
-    this.end = DoseEnd.open,
-  });
-  final String bed, name, strength, how;
-
-  /// Minutes since midnight.
-  final int at;
-  final Obj obj;
-  final DoseEnd end;
-
-  DueDose ended(DoseEnd end) => DueDose(bed, name, strength, how, at, obj: obj, end: end);
-}
-
-final dosesProvider = AsyncNotifierProvider<DosesKeeper, List<DueDose>>(DosesKeeper.new);
-
-/// The medicines of the 1 PM round. Samples, for a clinician to confirm.
-class DosesKeeper extends SampleDesk<List<DueDose>> {
-  static const _one = 13 * 60;
-
-  @override
-  List<DueDose> filled() => const [
-    DueDose('306', 'Ondansetron', '4 mg', 'Into the drip', _one, obj: Obj.injection, end: DoseEnd.given),
-    DueDose('306', 'Pantoprazole', '40 mg', 'By mouth', _one, end: DoseEnd.held),
-    DueDose('307', 'Azithromycin', '500 mg', '1 tablet, by mouth', _one),
-    DueDose('307', 'Salbutamol', '2.5 mg', 'Nebuliser', _one, obj: Obj.nebulizer),
-    DueDose('308', 'Paracetamol', '650 mg', '1 tablet, by mouth', _one, end: DoseEnd.given),
-    DueDose('309', 'Paracetamol', '650 mg', '1 tablet, by mouth', _one, end: DoseEnd.given),
-    DueDose('311', 'Prednisolone', '20 mg', '1 tablet, after food', _one),
-    DueDose('311', 'Budesonide', '0.5 mg', 'Nebuliser', _one, obj: Obj.nebulizer),
-  ];
-  @override
-  List<DueDose> empty() => const [];
-
-  Future<void> end(DueDose dose, DoseEnd end) =>
-      change((all) => all.withOne((d) => d.bed == dose.bed && d.name == dose.name, (d) => d.ended(end)));
-}
-
 /// Something to do at a bed in this shift.
 @immutable
 class WardTask {
-  const WardTask(this.id, this.bed, this.what, this.at, {this.late = false, this.done = false});
+  const WardTask(this.id, this.bed, this.what, this.at, {this.late = false, this.done = false, this.fluids = false});
   final String id, bed, what;
   final int at;
   final bool late, done;
+
+  /// It is done on the fluid chart, not with a tick.
+  final bool fluids;
 }
 
 final tasksProvider = AsyncNotifierProvider<TasksKeeper, List<WardTask>>(TasksKeeper.new);
@@ -74,15 +28,49 @@ class TasksKeeper extends SampleDesk<List<WardTask>> {
     WardTask('t3', '307', 'Change the IV line', 16 * 60),
     WardTask('t4', '310', 'Ready for theatre', 14 * 60 + 10),
     WardTask('t5', '309', 'Remove the IV line', 14 * 60 + 45),
-    WardTask('t6', '306', 'Fluid chart', 14 * 60),
+    WardTask('t6', '306', 'Fluid chart', 14 * 60, fluids: true),
   ];
   @override
   List<WardTask> empty() => const [];
 
   Future<void> set(String id, {required bool done}) => change(
-    (all) => all.withOne((t) => t.id == id, (t) => WardTask(t.id, t.bed, t.what, t.at, late: t.late, done: done)),
+    (all) => all.withOne(
+      (t) => t.id == id,
+      (t) => WardTask(t.id, t.bed, t.what, t.at, late: t.late, done: done, fluids: t.fluids),
+    ),
   );
 }
+
+/// The end of a shift: written by the one who leaves, then read and taken by the one who comes. Only the second one ends it.
+enum HandoverStep { writing, waiting, taken }
+
+typedef Handover = ({HandoverStep step, String note, DateTime? takenAt});
+
+final handoverProvider = AsyncNotifierProvider<HandoverKeeper, Handover>(HandoverKeeper.new);
+
+class HandoverKeeper extends SampleDesk<Handover> {
+  /// Who comes next on this ward.
+  static const next = 'Rita Dsouza';
+
+  @override
+  Handover filled() => (step: HandoverStep.writing, note: '', takenAt: null);
+  @override
+  Handover empty() => filled();
+
+  Future<void> write(String note) => change((h) => (step: h.step, note: note, takenAt: null));
+  Future<void> give() => change((h) => (step: HandoverStep.waiting, note: h.note, takenAt: null));
+  Future<void> undo() => change((h) => (step: HandoverStep.writing, note: h.note, takenAt: null));
+  Future<void> take() =>
+      change((h) => (step: HandoverStep.taken, note: h.note, takenAt: ref.read(clockProvider).now()));
+}
+
+/// What is new since the last handover, made from the chart.
+const handoverNews = [
+  ('307', true, 'Oxygen 91%, 2 litres'),
+  ('310', false, 'Theatre at 2:30 PM'),
+  ('306', false, 'Two doses held'),
+  ('309', false, 'Goes home at 3:00 PM'),
+];
 
 /// Somebody of the clinic's queue whose vitals the doctor wants first.
 @immutable

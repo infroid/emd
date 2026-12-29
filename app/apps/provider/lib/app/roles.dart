@@ -18,6 +18,9 @@ class RoleApp {
 }
 
 const _me = ['stWhich', 'stPin', 'stApps', 'stOwn', 'stHelp', 'stNotices', 'stNoticesSet'];
+
+/// For whoever works in shifts among others: the own week, and what went wrong.
+const _shift = ['stWeek', 'stWrong'];
 const _consult = [
   ...[
     'dxConsult',
@@ -64,16 +67,22 @@ final roleApps = <StaffRole, RoleApp>{
   ),
   StaffRole.consultant: const RoleApp(
     ['dxToday', 'dxRound', 'dxPatients', 'dxInbox', 'stMe'],
-    [..._me, ..._consult, ..._patientPages, 'dxStay', 'dxDischarge'],
+    [
+      ..._me,
+      ..._shift,
+      ..._consult,
+      ..._patientPages,
+      ...['dxStay', 'dxDischarge', 'dxChart', 'dxNext', 'dxOperations', 'dxOperation'],
+    ],
   ),
   StaffRole.homeDoctor: const RoleApp(
     ['hvToday', 'hvAsk', 'dxPatients', 'dxInbox', 'stMe'],
     [..._me, 'hvVisit', 'hvArea', ..._consult, ..._patientPages],
   ),
-  StaffRole.desk: const RoleApp(['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'], [..._me, ..._desk]),
+  StaffRole.desk: const RoleApp(['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'], [..._me, ..._shift, ..._desk]),
   StaffRole.hospitalDesk: const RoleApp(
     ['fdToday', 'blStays', 'blBills', 'fdMore', 'stMe'],
-    [..._me, ..._desk, 'fdAdmit', 'fdWeek', 'fdCalls', 'blBill', 'blStay', 'blClaims', 'blClaim', 'blDay'],
+    [..._me, ..._shift, ..._desk, 'fdAdmit', 'fdWeek', 'fdCalls', 'blBill', 'blStay', 'blClaims', 'blClaim', 'blDay'],
   ),
   StaffRole.owner: const RoleApp(
     ['owDay', 'owApprove', 'owStaff', 'owClinic', 'stMe'],
@@ -91,35 +100,42 @@ final roleApps = <StaffRole, RoleApp>{
   StaffRole.waitingRoom: const RoleApp(['fdTv'], []),
   StaffRole.nurse: const RoleApp(
     ['nuWard', 'nuRound', 'nuTheatre', 'nuHandover', 'stMe'],
-    [..._me, 'nuBed', 'nuGive', 'nuVitals', 'nuUse', 'nuAsk', 'nuStops'],
+    [
+      ..._me,
+      ..._shift,
+      ...['nuBed', 'nuGive', 'nuVitals', 'nuUse', 'nuAsk', 'nuStops', 'nuChart', 'nuFirst', 'nuAccept'],
+    ],
   ),
   StaffRole.clinicNurse: const RoleApp(
     ['nuQueue', 'nuAsk', 'stMe'],
-    [..._me, 'nuVitals', 'nuHigh', 'nuTodo', 'nuJob', 'nuUse'],
+    [..._me, ..._shift, 'nuVitals', 'nuHigh', 'nuTodo', 'nuJob', 'nuUse'],
   ),
   StaffRole.ownNurse: const RoleApp(
     ['hvToday', 'hvAsk', 'hvMoney', 'stMe'],
     [..._me, 'hvVisit', 'hvArea', 'nuVitals', 'nuUse'],
   ),
-  StaffRole.homeNurse: const RoleApp(['hvToday', 'nuAsk', 'stMe'], [..._me, 'hvVisit', 'nuVitals', 'nuUse']),
+  StaffRole.homeNurse: const RoleApp(['hvToday', 'nuAsk', 'stMe'], [..._me, ..._shift, 'hvVisit', 'nuVitals', 'nuUse']),
   StaffRole.lab: const RoleApp(
     ['lbSamples', 'lbRound', 'lbMachines', 'stMe'],
-    [..._me, 'lbSample', 'lbEnter', 'lbCollect'],
+    [..._me, ..._shift, 'lbSample', 'lbEnter', 'lbCollect'],
   ),
-  StaffRole.pathologist: const RoleApp(['lbVerify', 'lbSamples', 'stMe'], [..._me, 'lbSample', 'lbCheck', 'lbCallNow']),
-  StaffRole.scan: const RoleApp(['lbScans', 'lbFormF', 'stMe'], [..._me, 'lbScanReport']),
+  StaffRole.pathologist: const RoleApp(
+    ['lbVerify', 'lbSamples', 'stMe'],
+    [..._me, ..._shift, 'lbSample', 'lbCheck', 'lbCallNow'],
+  ),
+  StaffRole.scan: const RoleApp(['lbScans', 'lbFormF', 'stMe'], [..._me, ..._shift, 'lbScanReport']),
   StaffRole.pharmacy: const RoleApp(
     ['pmQueue', 'pmRefills', 'pmStock', 'pmRegister', 'stMe'],
-    [..._me, 'pmDispense', 'pmItem', 'pmCount', 'pmWard'],
+    [..._me, ..._shift, 'pmDispense', 'pmItem', 'pmCount', 'pmWard'],
   ),
   StaffRole.billing: const RoleApp(
     ['blBills', 'blStays', 'blClaims', 'blDay', 'stMe'],
-    [..._me, 'blBill', 'blStay', 'blClaim'],
+    [..._me, ..._shift, 'blBill', 'blStay', 'blClaim'],
   ),
-  StaffRole.store: const RoleApp(['skStock', 'skOrders', 'skAsks', 'stMe'], [..._me, ..._store]),
+  StaffRole.store: const RoleApp(['skStock', 'skOrders', 'skAsks', 'stMe'], [..._me, ..._shift, ..._store]),
   StaffRole.hospital: const RoleApp(
     ['mgHome', 'mgBeds', 'mgDuty', 'mgMachines', 'stMe'],
-    [..._me, 'mgLeaving', 'mgTheatre', 'mgWaste'],
+    [..._me, ..._shift, 'mgLeaving', 'mgTheatre', 'mgWaste'],
   ),
   StaffRole.headOffice: const RoleApp(
     ['chBoard', 'chRules', 'chItems', 'stMe'],

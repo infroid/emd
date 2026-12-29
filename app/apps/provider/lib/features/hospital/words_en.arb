@@ -27,7 +27,6 @@
   "hospitalIsClean": "Bed {no} is free",
   "hospitalGiveBed": "Give it to {name}",
   "hospitalItIsClean": "It is clean",
-  "hospitalWantsBed": "Needs a bed with oxygen",
   "hospitalBedFree": "Bed {no} can be cleaned",
   "hospitalNoLeavers": "Nobody leaves today",
   "hospitalToldFor": "Told \"home today\", {span} ago",
@@ -71,5 +70,7 @@
   "hospitalTakePhoto": "Take a picture",
   "hospitalSaveRound": "Save the round",
   "hospitalBag": "{bag, select, yellow{Yellow} red{Red} white{White} blue{Blue} other{}}",
-  "hospitalAPatient": "A patient"
+  "hospitalAPatient": "A patient",
+  "hospitalWardFree": "{ward}, {free} free",
+  "hospitalOxygen": "oxygen"
 }

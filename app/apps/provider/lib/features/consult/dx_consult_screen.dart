@@ -7,9 +7,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/admissions.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/role.dart';
 import 'consult_controller.dart';
 import 'listening.dart';
 import 'widgets/allergy_row.dart';
@@ -88,6 +90,15 @@ class _DxConsultScreenState extends ConsumerState<DxConsultScreen> with Busy {
       sub: visit == null ? null : context.ageAndSex(visit.age, visit.sex) ?? visit.reason,
       value: loaded,
       retry: () => ref.invalidate(clinicVisitProvider(widget.id)),
+      acts: [
+        if (visit?.age case final age? when !visit!.signed && RoleScope.of(context) == StaffRole.consultant)
+          Act(
+            w.admitTitle,
+            EmdIcons.hospital,
+            () =>
+                context.sheet<void>((_) => BedAskSheet(context.patientName(visit.name), age, why: visit.reason ?? '')),
+          ),
+      ],
       panes: (context, visit) => visit.signed
           ? [
               Pane([_Signed(visit)]),

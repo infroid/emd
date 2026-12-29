@@ -27,7 +27,6 @@
   "hospitalIsClean": "बेड {no} खाली है",
   "hospitalGiveBed": "{name} को दें",
   "hospitalItIsClean": "साफ़ हो गया",
-  "hospitalWantsBed": "ऑक्सीजन वाला बेड चाहिए",
   "hospitalBedFree": "बेड {no} साफ़ करें",
   "hospitalNoLeavers": "आज कोई छुट्टी नहीं",
   "hospitalToldFor": "{span} पहले बताया: आज छुट्टी",
@@ -71,5 +70,7 @@
   "hospitalTakePhoto": "फ़ोटो लें",
   "hospitalSaveRound": "राउंड सेव करें",
   "hospitalBag": "{bag, select, yellow{पीला} red{लाल} white{सफ़ेद} blue{नीला} other{}}",
-  "hospitalAPatient": "एक मरीज़"
+  "hospitalAPatient": "एक मरीज़",
+  "hospitalWardFree": "{ward}, {free} ख़ाली",
+  "hospitalOxygen": "ऑक्सीजन"
 }

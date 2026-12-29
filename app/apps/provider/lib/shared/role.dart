@@ -70,6 +70,8 @@ enum StaffRole {
       if (r != door && r != patientPages) r,
   ];
 
+  bool get isDoctor => this == doctor || this == clinicDoctor || this == consultant || this == homeDoctor;
+
   /// Counts, never the name of a patient: nobody needs it to own a hospital.
   bool get seesNumbersOnly => this == hospitalOwner || this == headOffice;
 }
@@ -109,7 +111,7 @@ const _seats = [
   Seat(StaffRole.owner, 'Dr. Arjun Kulkarni', 'Asha Clinic'),
   Seat(StaffRole.hospitalOwner, 'Dr. Arjun Kulkarni', 'Asha Hospital, Pune'),
   Seat(StaffRole.waitingRoom, 'Screen 1', 'Asha Clinic'),
-  Seat(StaffRole.nurse, 'Reshma Pawar', 'Asha Hospital, Ward B', until: 14 * 60),
+  Seat(StaffRole.nurse, 'Reshma Pawar', 'Asha Hospital, Ward 3', until: 14 * 60),
   Seat(StaffRole.clinicNurse, 'Reshma Pawar', 'Asha Clinic', until: 20 * 60),
   Seat(StaffRole.ownNurse, 'Reshma Pawar', 'Home visits, Pune'),
   Seat(StaffRole.homeNurse, 'Reshma Pawar', 'Asha Home Care', until: 18 * 60),

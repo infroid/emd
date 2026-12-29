@@ -126,7 +126,7 @@ class TubesKeeper extends SampleDesk<List<Tube>> {
     Tube('4475', 'Aarohi Kale', 6, 'female', 'Blood count', TubeStage.received, 770, trouble: 'clotted', late: true),
     Tube('4476', 'Vikas More', 29, 'male', 'Liver panel', TubeStage.received, 840, where: 'Rack B, 7'),
     Tube('4459', 'Imran Shaikh', 45, 'male', 'Thyroid', TubeStage.running, 1080, where: 'Suvidha Lab'),
-    Tube('4479', 'Kavita Joshi', 61, 'female', 'Sputum', TubeStage.collected, 900, where: 'Ward B'),
+    Tube('4479', 'Kavita Joshi', 61, 'female', 'Sputum', TubeStage.collected, 900, where: 'Ward 3'),
     Tube('4462', 'Meena Joshi', 45, 'female', 'Thyroid', TubeStage.released, 700),
   ];
   @override
@@ -163,9 +163,9 @@ class RoundKeeper extends SampleDesk<List<Collection>> {
 
   @override
   List<Collection> filled() => const [
-    Collection('301', 'Deepa Sawant', 44, 'Ward B', 780, [_purple], done: 1),
-    Collection('314', 'Sara Fernandes', 31, 'Ward B', 790, [_yellow, _purple], note: 'bleeds'),
-    Collection('320', 'Salim Qazi', 55, 'Ward B', 800, [_grey]),
+    Collection('301', 'Deepa Sawant', 44, 'Ward 3', 780, [_purple], done: 1),
+    Collection('314', 'Sara Fernandes', 31, 'Ward 3', 790, [_yellow, _purple], note: 'bleeds'),
+    Collection('320', 'Salim Qazi', 55, 'Ward 3', 800, [_grey]),
     Collection('h1', 'Shanta Bapat', 74, 'Kothrud, 1.8 km', 870, [_yellow, _purple]),
     Collection('h2', 'Mohan Rane', 66, 'Karve Nagar, 3.1 km', 900, [_grey]),
   ];

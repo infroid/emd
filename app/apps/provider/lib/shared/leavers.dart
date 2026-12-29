@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/sample_desk.dart';
+import 'sample_desk.dart';
+import 'ward.dart';
 
 /// The three things that hold a bed on the last day.
 enum HoldKind { summary, bill, medicines }
@@ -32,10 +33,33 @@ class LeaversKeeper extends SampleDesk<List<Leaver>> {
   @override
   List<Leaver> empty() => const [];
 
-  Future<void> gone(String bed) => change(
-    (all) => [
-      for (final l in all)
-        if (l.bed != bed) l,
-    ],
+  /// The doctor says that somebody goes. The summary, the bill and the medicines are still to do.
+  Future<void> add(String bed, String name) => change(
+    (all) => all.any((l) => l.bed == bed)
+        ? all
+        : [
+            ...all,
+            Leaver(bed, name, 0, const {
+              HoldKind.summary: 'Dr. Meera Nair',
+              HoldKind.bill: 'Imran Pathan',
+              HoldKind.medicines: 'Tara Gupta',
+            }),
+          ],
   );
+
+  /// One of the three is done.
+  Future<void> clear(String bed, HoldKind kind) => change(
+    (all) => all.withOne((l) => l.bed == bed, (l) => Leaver(l.bed, l.name, l.told, {...l.holds}..remove(kind))),
+  );
+
+  /// They have left. The bed is to be cleaned.
+  Future<void> gone(String bed) async {
+    await ref.read(wardProvider.notifier).left(bed);
+    await change(
+      (all) => [
+        for (final l in all)
+          if (l.bed != bed) l,
+      ],
+    );
+  }
 }

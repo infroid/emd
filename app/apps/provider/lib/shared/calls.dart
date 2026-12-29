@@ -32,7 +32,7 @@ class CallsKeeper extends SampleDesk<List<DoctorCall>> {
       '307',
       'Kavita Joshi',
       'Oxygen 91%, pulse 112',
-      'Ward B, bed 307',
+      'Ward 3, bed 307',
       'Reshma Pawar',
       _now.subtract(const Duration(minutes: 4)),
     ),

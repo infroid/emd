@@ -4,47 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/sample_desk.dart';
 
-enum Shift { morning, evening, night }
-
-/// The nurses of one ward today: how many are here, and how many it needs.
-typedef DutyRow = ({String ward, Map<Shift, (int here, int need)> shifts});
-
-@immutable
-class Duty {
-  const Duty(this.rows, {this.asked = false});
-  final List<DutyRow> rows;
-
-  /// The free nurses were asked to fill the gap.
-  final bool asked;
-  Iterable<(String, Shift)> get gaps => [
-    for (final r in rows)
-      for (final MapEntry(:key, :value) in r.shifts.entries)
-        if (value.$1 < value.$2) (r.ward, key),
-  ];
-}
-
-final dutyProvider = AsyncNotifierProvider<DutyKeeper, Duty>(DutyKeeper.new);
-
-class DutyKeeper extends SampleDesk<Duty> {
-  static const _m = Shift.morning, _e = Shift.evening, _n = Shift.night;
-
-  /// Trained for the ICU, off today and rested for eleven hours.
-  static const free = ['Joel Mathew', 'Rita Dsouza', 'Nikhil Jadhav'];
-
-  @override
-  Duty filled() => const Duty([
-    (ward: 'ER', shifts: {_m: (3, 3), _e: (3, 3), _n: (2, 2)}),
-    (ward: 'General', shifts: {_m: (5, 5), _e: (4, 4), _n: (3, 3)}),
-    (ward: 'Ward 3', shifts: {_m: (4, 4), _e: (4, 4), _n: (3, 3)}),
-    (ward: 'ICU', shifts: {_m: (4, 4), _e: (4, 4), _n: (3, 4)}),
-    (ward: 'Theatre', shifts: {_m: (5, 5), _e: (3, 3), _n: (1, 1)}),
-  ]);
-  @override
-  Duty empty() => const Duty([]);
-
-  Future<void> ask() => change((d) => Duty(d.rows, asked: true));
-}
-
 enum MachineState { ready, stopped, repair }
 
 @immutable
