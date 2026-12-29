@@ -9,9 +9,10 @@
 
 ## The field
 
-- The name stands above the field and stays there. The hint is only an example.
+- The name stands above the field and stays there. An example stands in it only if the name is not enough.
 - What is always the same is fixed in the field: `before="+91"`, `after="mg/dL"`. Nobody types a unit.
-- Under a field stands one line. What is wrong comes before what was found, and that before a help.
+- Under a field stands one line or none. What is wrong comes before what was found, and that before a help. A help says what
+  nobody can guess, not how the app works.
 - Choose instead of type: two to four with `Seg`, up to ten with `Pills`, more with `Picker`, a small number with `Stepper`.
 - The keyboard fits: numbers for a phone number and a reading, and the phone fills in name, number and code by itself.
 

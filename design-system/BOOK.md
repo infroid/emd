@@ -41,6 +41,19 @@ The apps differ in what they show, never in how it looks.
 Sentence case. A verb and what it acts on for a button: "Book visit", not "Confirm". Commas join small facts. No capitals,
 no labels in colour above titles. Hindi runs longer: leave a third more room. Names in the pictures are made up.
 
+**The small grey line.** Under a title stands a fact about this case, or nothing. Many of them make a page look busy, and
+nobody reads them. Before one goes in, ask what somebody would do differently because of it.
+
+| Stands | Goes |
+|---|---|
+| "10:30 AM, Koramangala" under a visit | "See all your visits" under Visits: it says what the next page holds |
+| "Asked by Sana" under a refund | "The sum that goes back" under Refund: it repeats the title |
+| "Not in stock" under a row that is off | "The owner sees each gap": it explains how the app works |
+| "Not checked", "with a doctor until 14 June" | "For example, Asha" in a field called Name: the name is enough |
+
+It always stays where somebody needs it to act safely: all that rule 6 names, an allergy, a dangerous value, a consent, what
+it costs, and what an alarm does.
+
 ## Icons and objects
 
 - An **object** (`EMD.Obj`) stands for one thing, everywhere: a heart, a tablet, a ward. White body, violet for the part
