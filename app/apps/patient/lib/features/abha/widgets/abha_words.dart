@@ -14,7 +14,7 @@ Obj placeObj(AbhaFacility f) => switch (f.kind) {
   _ => Obj.hospital,
 };
 
-/// A child without a photo is a teddy.
-Obj childObj(AbhaChild child) => pictureOf(child.name) ?? Obj.teddy;
+/// A child without a photo is a picture of a child.
+Obj childObj(AbhaChild child) => pictureOf(child.name) ?? Obj.child;
 
 String firstName(String name) => name.split(' ').first;

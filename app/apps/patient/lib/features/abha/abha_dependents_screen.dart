@@ -66,7 +66,7 @@ class _Children extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (children.isEmpty)
-          EmdEmpty(w.abhaChildNone, obj: Obj.teddy, words: w.abhaChildNoneSub)
+          EmdEmpty(w.abhaChildNone, obj: Obj.child, words: w.abhaChildNoneSub)
         else ...[
           const Gap.slab(),
           EmdRings(columns: math.min(children.length, 2), size: one == null ? 128 : 232, [
