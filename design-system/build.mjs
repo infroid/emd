@@ -99,7 +99,7 @@ function typeOf(n) {
   return { kind: "'primary' | 'secondary' | 'quiet' | 'danger' | 'raised' | 'flat' | 'solid' | 'end' | 'done' | 'news' | 'failed'", tone: "'warn' | 'bad' | 'act' | 'muted' | 'done' | 'late' | 'watch' | 'todo' | 'violet' | 'red'", state: "'done' | 'now' | 'todo' | 'taken' | 'free' | 'cleaning' | 'held' | 'leaving' | 'bad' | 'going' | 'failed'", sort: "'can' | 'up' | 'down'" }[n] || 'string';
 }
 function types() { const a = api(); return `import * as React from 'react';\n${order.map((n) => `/** ${a[n]?.doc || ''} */\nexport interface ${n}Props {\n${(a[n]?.props || []).map((p) => `  ${p.name}?: ${typeOf(p.name)};`).join('\n')}\n}\nexport declare const ${n}: React.FC<${n}Props>;`).join('\n')}\n`; }
-function index() { const a = api(), by = {}; for (const n of order) (by[groupOf[n]] ??= []).push(n); return Object.entries(by).map(([g, list]) => `### ${g}\n\n${list.map((n) => `- \`EMD.${n}\`: ${a[n]?.doc || ''}`).join('\n')}`).join('\n\n'); }
+function index() { const a = api(), by = {}; for (const n of order) (by[groupOf[n]] ??= []).push(n); return Object.entries(by).map(([g, list]) => `### ${g}\n\n${list.map((n) => `- \`EMD.${n}\`: ${a[n]?.doc || `Stands inside ${inside[n]}.`}`).join('\n')}`).join('\n\n'); }
 // a tree of previews.mjs as markup for a canvas, and as JSX, both without the place that the card gives it
 function inner(t) { return t[0] === 'div' ? t.slice(2).flatMap(inner) : [t]; }
 function bare(t) { if (typeof t === 'string') return t; const { style, className, ...p } = t[1] || {}; return [t[0], p, ...t.slice(2).map(bare)]; }
