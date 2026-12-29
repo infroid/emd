@@ -127,7 +127,6 @@
   "doctorsSort": "{by, select, bestMatch{Best match} soonestFree{Available soonest} nearest{Nearest} lowestFee{Low fee} mostExperience{Experience} other{{by}}}",
   "doctorsSortBy": "Sort by",
   "doctorsNoMatch": "No one matches",
-  "doctorsNoMatchWhy": "Try a higher fee or fewer filters.",
   "doctorsClearFilters": "Clear filters",
   "doctorsLastResults": "Not loaded. Your last results, without the new filters",
   "doctorsFinding": "Finding doctors…",
@@ -218,7 +217,6 @@
   "doctorsNotDoctor": "Not a doctor",
   "doctorsEmergency": "Emergency, SOS",
   "doctorsNoSpeciality": "No speciality matches",
-  "doctorsNoSpecialityWhy": "Try a part of the body, such as skin.",
   "doctorsSearchAll": "Search all doctors",
   "doctorsAvailableCount": "{n} available today",
   "@doctorsAvailableCount": {
@@ -229,7 +227,6 @@
     }
   },
   "doctorsNoneToday": "No one is available today",
-  "doctorsNoneTodayWhy": "You can still book a time later.",
   "doctorsShowAll": "Show all {n}",
   "@doctorsShowAll": {
     "placeholders": {
@@ -298,7 +295,6 @@
     }
   },
   "doctorsChosen": "{name} is your doctor now. Nothing was shared",
-  "doctorsShorter": "Try a shorter name.",
   "doctorsClearSearch": "Clear search",
   "doctorsReplyBy": "Aims to reply by {when}",
   "@doctorsReplyBy": {

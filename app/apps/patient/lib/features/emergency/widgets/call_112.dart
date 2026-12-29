@@ -21,7 +21,7 @@ class Call112 extends ConsumerWidget {
   }
 }
 
-/// The two numbers to call from the SOS page: 112 for everything, and the ambulance.
+/// The two numbers to call from the SOS page: 112 for everything, and the ambulance. With large letters one stands under the other.
 class CallKeys extends ConsumerWidget {
   const CallKeys({super.key});
 
@@ -29,14 +29,23 @@ class CallKeys extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, call = ref.read(phoneToolsProvider).call;
     // 108 is not the ambulance in every state. For a lawyer to confirm.
-    return EmdButtons([
-      EmdButton.secondary(w.emergencyCall112, icon: EmdIcons.telephone, red: true, onPressed: () => call('112')),
+    final keys = [
+      EmdButton.secondary(
+        w.emergencyDial112,
+        icon: EmdIcons.telephone,
+        red: true,
+        label: w.emergencyCall112,
+        onPressed: () => call('112'),
+      ),
       EmdButton.secondary(
         w.emergencyCallAmbulance,
         icon: EmdIcons.telephone,
         label: w.emergencySayAmbulance,
         onPressed: () => call('108'),
       ),
-    ]);
+    ];
+    return MediaQuery.textScalerOf(context).scale(1) < 1.4
+        ? EmdButtons(keys)
+        : Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: EmdSpace.s, children: keys);
   }
 }

@@ -37,7 +37,6 @@ class ContactsScreen extends ConsumerWidget {
               ? EmdEmpty(
                   w.emergencyNoContacts,
                   obj: Obj.people,
-                  words: w.emergencyNoContactsSub,
                   action: w.emergencyAddContact,
                   onAction: () => context.open('addContact'),
                 )

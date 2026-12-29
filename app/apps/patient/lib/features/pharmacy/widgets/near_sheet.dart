@@ -44,8 +44,7 @@ class _NearSheetState extends ConsumerState<NearSheet> {
         AsyncView(
           found,
           onRetry: () => ref.invalidate(near),
-          refused: (code) =>
-              code == 'place_unknown' ? EmdEmpty(w.pharmacyNoPlace, obj: Obj.pin, words: w.pharmacyNoPlaceWhy) : null,
+          refused: (code) => code == 'place_unknown' ? EmdEmpty(w.pharmacyNoPlace, obj: Obj.pin) : null,
           builder: (context, all) {
             final shops = all.where((p) => p.distanceMeters != null).toList();
             if (shops.isEmpty) return EmdEmpty(w.pharmacyNoneNear, obj: Obj.shop);

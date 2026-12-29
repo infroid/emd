@@ -60,7 +60,6 @@
     }
   },
   "visitsNoTimes": "No free times this week",
-  "visitsNoTimesWhy": "Try another visit type or another doctor.",
   "visitsOtherDoctors": "See other doctors",
   "visitsWritten": "Written reply",
   "visitsReplyAim": "Aims for {n} hours",

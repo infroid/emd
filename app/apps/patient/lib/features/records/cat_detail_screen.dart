@@ -63,7 +63,6 @@ class _CatDetailScreenState extends ConsumerState<CatDetailScreen> {
   Widget _empty(BuildContext context) => EmdEmpty(
     context.words.recordsNone,
     obj: Obj.records,
-    words: context.words.recordsNoneWords,
     action: context.words.recordsAdd,
     actionIcon: EmdIcons.plusLg,
     onAction: () => context.open('upload'),

@@ -1669,9 +1669,6 @@ class AppWordsEn extends AppWords {
   String get doctorsNoMatch => 'No one matches';
 
   @override
-  String get doctorsNoMatchWhy => 'Try a higher fee or fewer filters.';
-
-  @override
   String get doctorsClearFilters => 'Clear filters';
 
   @override
@@ -1799,9 +1796,6 @@ class AppWordsEn extends AppWords {
   String get doctorsNoSpeciality => 'No speciality matches';
 
   @override
-  String get doctorsNoSpecialityWhy => 'Try a part of the body, such as skin.';
-
-  @override
   String get doctorsSearchAll => 'Search all doctors';
 
   @override
@@ -1811,9 +1805,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get doctorsNoneToday => 'No one is available today';
-
-  @override
-  String get doctorsNoneTodayWhy => 'You can still book a time later.';
 
   @override
   String doctorsShowAll(int n) {
@@ -1906,9 +1897,6 @@ class AppWordsEn extends AppWords {
   String doctorsChosen(Object name) {
     return '$name is your doctor now. Nothing was shared';
   }
-
-  @override
-  String get doctorsShorter => 'Try a shorter name.';
 
   @override
   String get doctorsClearSearch => 'Clear search';
@@ -2164,7 +2152,10 @@ class AppWordsEn extends AppWords {
   String get emergencyCall112 => 'Call 112';
 
   @override
-  String get emergencyCallAmbulance => 'Ambulance 108';
+  String get emergencyDial112 => 'Call 112';
+
+  @override
+  String get emergencyCallAmbulance => 'Ambulance';
 
   @override
   String get emergencySayAmbulance => 'Call the ambulance, 108';
@@ -2605,9 +2596,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get emergencyNoContacts => 'No contacts saved';
-
-  @override
-  String get emergencyNoContactsSub => 'Add someone who should know in an emergency.';
 
   @override
   String get emergencyChangeContact => 'Change a contact';
@@ -3652,13 +3640,7 @@ class AppWordsEn extends AppWords {
   String get helpNone => 'No answers here yet';
 
   @override
-  String get helpNoneWhy => 'Chat with us instead.';
-
-  @override
   String get helpNotFound => 'No answer found';
-
-  @override
-  String get helpNotFoundWhy => 'Try another word, or chat with us.';
 
   @override
   String get helpClear => 'Clear search';
@@ -3942,9 +3924,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get homeCheckSpelling => 'Check the spelling, or try another name.';
-
-  @override
   String get homeSearchEverywhere => 'Search everywhere';
 
   @override
@@ -4028,7 +4007,7 @@ class AppWordsEn extends AppWords {
   String get homeCode => 'Clinic code';
 
   @override
-  String get homePhoto => 'Photo';
+  String get homePhoto => 'Prescription';
 
   @override
   String get homeNoDosesToday => 'No doses today';
@@ -5140,9 +5119,6 @@ class AppWordsEn extends AppWords {
   String get medicinesNothingToShare => 'Nothing to share yet';
 
   @override
-  String get medicinesNothingToShareDo => 'Add a medicine first. Then a meal plan can match it.';
-
-  @override
   String get medicinesOnWay => 'On its way';
 
   @override
@@ -5237,9 +5213,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get pharmacyNoPlace => 'Where should we look?';
-
-  @override
-  String get pharmacyNoPlaceWhy => 'We don\'t have your home address yet.';
 
   @override
   String get pharmacyNoneNear => 'No pharmacy near you';
@@ -7462,9 +7435,6 @@ class AppWordsEn extends AppWords {
   String get recordsNone => 'Nothing here yet';
 
   @override
-  String get recordsNoneWords => 'Take a photo of a paper and save it here.';
-
-  @override
   String get recordsNewest => 'Newest of each';
 
   @override
@@ -7512,9 +7482,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get recordsNoReadings => 'No readings yet';
-
-  @override
-  String get recordsNoReadingsWords => 'Write down a reading, or connect a device.';
 
   @override
   String get recordsAskDoctor => 'Ask your doctor what it means';
@@ -7585,9 +7552,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get recordsShareNoDoctor => 'No doctor to share with yet';
-
-  @override
-  String get recordsShareNoDoctorWords => 'Book a visit. Then your doctor is listed here.';
 
   @override
   String get recordsFindDoctor => 'Find a doctor';
@@ -8169,9 +8133,6 @@ class AppWordsEn extends AppWords {
   String get recordsNoParts => 'Nothing here yet';
 
   @override
-  String get recordsNoPartsWords => 'It fills from your lab reports.';
-
-  @override
   String get recordsValuesNote => 'Not a diagnosis.';
 
   @override
@@ -8458,9 +8419,6 @@ class AppWordsEn extends AppWords {
   String get startWelcomeBack => 'Welcome back';
 
   @override
-  String get startAbha => 'ABHA';
-
-  @override
   String get startWithAbha => 'Continue with ABHA';
 
   @override
@@ -8506,9 +8464,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get startNotIn => 'You are not signed in';
-
-  @override
-  String get startTryOther => 'Try again, or choose another way.';
 
   @override
   String get startAgain => 'Start again';
@@ -9369,9 +9324,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get visitsNoTimes => 'No free times this week';
-
-  @override
-  String get visitsNoTimesWhy => 'Try another visit type or another doctor.';
 
   @override
   String get visitsOtherDoctors => 'See other doctors';

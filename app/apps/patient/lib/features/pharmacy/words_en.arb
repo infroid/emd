@@ -66,7 +66,6 @@
   "pharmacyOpenMap": "Open the map",
   "pharmacyOnMap": "Pharmacy",
   "pharmacyNoPlace": "Where should we look?",
-  "pharmacyNoPlaceWhy": "We don''t have your home address yet.",
   "pharmacyNoneNear": "No pharmacy near you",
   "pharmacyKm": "{km} km",
   "@pharmacyKm": {

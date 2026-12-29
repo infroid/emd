@@ -118,7 +118,6 @@ class _DocResultsScreenState extends ConsumerState<DocResultsScreen> {
     return EmdEmpty(
       w.doctorsNoMatch,
       icon: EmdIcons.search,
-      words: filtered ? w.doctorsNoMatchWhy : null,
       action: filtered ? w.doctorsClearFilters : (_query == const DoctorQuery() ? null : w.doctorsAllDoctors),
       onAction: () => _ask(filtered ? _query.withoutFilters : const DoctorQuery()),
     );

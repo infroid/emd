@@ -1650,9 +1650,6 @@ class AppWordsHi extends AppWords {
   String get doctorsNoMatch => 'कोई नहीं मिला';
 
   @override
-  String get doctorsNoMatchWhy => 'फ़ीस बढ़ाएँ या फ़िल्टर कम करें।';
-
-  @override
   String get doctorsClearFilters => 'फ़िल्टर हटाएँ';
 
   @override
@@ -1779,9 +1776,6 @@ class AppWordsHi extends AppWords {
   String get doctorsNoSpeciality => 'कोई विभाग नहीं मिला';
 
   @override
-  String get doctorsNoSpecialityWhy => 'शरीर का कोई अंग लिखें, जैसे त्वचा।';
-
-  @override
   String get doctorsSearchAll => 'सभी डॉक्टरों में खोजें';
 
   @override
@@ -1791,9 +1785,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get doctorsNoneToday => 'आज कोई उपलब्ध नहीं';
-
-  @override
-  String get doctorsNoneTodayWhy => 'आप आगे का समय ले सकते हैं।';
 
   @override
   String doctorsShowAll(int n) {
@@ -1886,9 +1877,6 @@ class AppWordsHi extends AppWords {
   String doctorsChosen(Object name) {
     return 'अब $name आपके डॉक्टर हैं। कुछ साझा नहीं हुआ';
   }
-
-  @override
-  String get doctorsShorter => 'छोटा नाम लिखकर देखें।';
 
   @override
   String get doctorsClearSearch => 'खोज हटाएँ';
@@ -2144,7 +2132,10 @@ class AppWordsHi extends AppWords {
   String get emergencyCall112 => '112 पर कॉल करें';
 
   @override
-  String get emergencyCallAmbulance => 'एम्बुलेंस 108';
+  String get emergencyDial112 => '112 पर कॉल';
+
+  @override
+  String get emergencyCallAmbulance => 'एम्बुलेंस';
 
   @override
   String get emergencySayAmbulance => 'एम्बुलेंस को कॉल करें, 108';
@@ -2577,9 +2568,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get emergencyNoContacts => 'कोई संपर्क सेव नहीं';
-
-  @override
-  String get emergencyNoContactsSub => 'किसी ऐसे को जोड़ें जिसे आपातकाल में पता होना चाहिए।';
 
   @override
   String get emergencyChangeContact => 'संपर्क बदलें';
@@ -3603,13 +3591,7 @@ class AppWordsHi extends AppWords {
   String get helpNone => 'यहाँ अभी कोई जवाब नहीं';
 
   @override
-  String get helpNoneWhy => 'हमसे चैट करें।';
-
-  @override
   String get helpNotFound => 'कोई जवाब नहीं मिला';
-
-  @override
-  String get helpNotFoundWhy => 'दूसरा शब्द लिखें, या हमसे चैट करें।';
 
   @override
   String get helpClear => 'खोज हटाएँ';
@@ -3893,9 +3875,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get homeCheckSpelling => 'वर्तनी देखें, या दूसरा नाम आज़माएँ।';
-
-  @override
   String get homeSearchEverywhere => 'हर जगह खोजें';
 
   @override
@@ -3979,7 +3958,7 @@ class AppWordsHi extends AppWords {
   String get homeCode => 'क्लिनिक का कोड';
 
   @override
-  String get homePhoto => 'फ़ोटो';
+  String get homePhoto => 'पर्चा';
 
   @override
   String get homeNoDosesToday => 'आज कोई खुराक नहीं';
@@ -5073,9 +5052,6 @@ class AppWordsHi extends AppWords {
   String get medicinesNothingToShare => 'अभी साझा करने को कुछ नहीं';
 
   @override
-  String get medicinesNothingToShareDo => 'पहले दवा जोड़ें। फिर खाने की योजना उससे मिल सकती है।';
-
-  @override
   String get medicinesOnWay => 'रास्ते में';
 
   @override
@@ -5170,9 +5146,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get pharmacyNoPlace => 'कहाँ के पास देखें?';
-
-  @override
-  String get pharmacyNoPlaceWhy => 'आपके घर का पता अभी हमारे पास नहीं है।';
 
   @override
   String get pharmacyNoneNear => 'आपके पास कोई दुकान नहीं मिली';
@@ -7395,9 +7368,6 @@ class AppWordsHi extends AppWords {
   String get recordsNone => 'अभी यहाँ कुछ नहीं';
 
   @override
-  String get recordsNoneWords => 'किसी कागज़ की फ़ोटो लें और यहाँ रखें।';
-
-  @override
   String get recordsNewest => 'हर एक का सबसे नया';
 
   @override
@@ -7432,9 +7402,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get recordsNoReadings => 'अभी कोई माप नहीं';
-
-  @override
-  String get recordsNoReadingsWords => 'एक माप लिखें या कोई मशीन जोड़ें।';
 
   @override
   String get recordsAskDoctor => 'इसका मतलब अपने डॉक्टर से पूछें';
@@ -7505,9 +7472,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get recordsShareNoDoctor => 'साझा करने के लिए कोई डॉक्टर नहीं';
-
-  @override
-  String get recordsShareNoDoctorWords => 'मुलाकात बुक करें। फिर आपके डॉक्टर यहाँ दिखेंगे।';
 
   @override
   String get recordsFindDoctor => 'डॉक्टर खोजें';
@@ -8083,9 +8047,6 @@ class AppWordsHi extends AppWords {
   String get recordsNoParts => 'अभी यहाँ कुछ नहीं';
 
   @override
-  String get recordsNoPartsWords => 'यह आपकी लैब रिपोर्ट से भरता है।';
-
-  @override
   String get recordsValuesNote => 'यह निदान नहीं है।';
 
   @override
@@ -8372,9 +8333,6 @@ class AppWordsHi extends AppWords {
   String get startWelcomeBack => 'फिर से स्वागत है';
 
   @override
-  String get startAbha => 'ABHA';
-
-  @override
   String get startWithAbha => 'ABHA से आगे बढ़ें';
 
   @override
@@ -8420,9 +8378,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get startNotIn => 'साइन इन नहीं हुआ';
-
-  @override
-  String get startTryOther => 'फिर कोशिश करें, या दूसरा तरीका चुनें।';
 
   @override
   String get startAgain => 'फिर से शुरू करें';
@@ -9272,9 +9227,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get visitsNoTimes => 'इस हफ़्ते कोई समय खाली नहीं';
-
-  @override
-  String get visitsNoTimesWhy => 'दूसरा तरीका या दूसरा डॉक्टर देखें।';
 
   @override
   String get visitsOtherDoctors => 'दूसरे डॉक्टर देखें';

@@ -29,7 +29,7 @@ class FoundDoctors extends StatelessWidget {
   );
 }
 
-/// One of them: the face, when, where, how much, and in which languages. A list by experience shows the years in the place of the time.
+/// One of them: the face, when, how far and how much. A list by experience shows the years in the place of the time.
 class FoundDoctor extends StatelessWidget {
   const FoundDoctor(this.doctor, {super.key, this.kind, this.sort = DoctorSort.bestMatch, this.mixed = false});
   final Doctor doctor;
@@ -47,11 +47,14 @@ class FoundDoctor extends StatelessWidget {
     final fee = (kind == null ? null : d.feeFor(kind!)) ?? d.fees.first;
     return DoctorRow.large(
       d.name,
-      value: d.verified ? context.say.money(fee.feePaise) : null,
       fact: d.verified ? _fact(context) : w.doctorNotVerified,
       subTone: d.verified ? Tone.muted : Tone.warn,
       // among all doctors how far it is only stands there when the list goes by it
-      sub: [?what, if (!mixed || sort == DoctorSort.nearest) ?context.kmOf(d)].join(', '),
+      sub: [
+        ?what,
+        if (!mixed || sort == DoctorSort.nearest) ?context.kmOf(d),
+        if (d.verified) context.say.money(fee.feePaise),
+      ].join(', '),
       onPressed: () => context.open('docProfile', {'id': d.id, 'kind': ?kind?.name}),
     );
   }

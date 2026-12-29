@@ -166,7 +166,6 @@
       }
     }
   },
-  "homeCheckSpelling": "Check the spelling, or try another name.",
   "homeSearchEverywhere": "Search everywhere",
   "homeAllOf": "All {n}",
   "@homeAllOf": {
@@ -233,7 +232,7 @@
   },
   "homePhotoOfRx": "Photo of a prescription",
   "homeCode": "Clinic code",
-  "homePhoto": "Photo",
+  "homePhoto": "Prescription",
   "homeNoDosesToday": "No doses today",
   "homeTodaysRx": "Today’s prescription",
   "homeOpen": "Open",

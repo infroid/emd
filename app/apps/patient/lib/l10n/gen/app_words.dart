@@ -2645,12 +2645,6 @@ abstract class AppWords {
   /// **'No one matches'**
   String get doctorsNoMatch;
 
-  /// No description provided for @doctorsNoMatchWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'Try a higher fee or fewer filters.'**
-  String get doctorsNoMatchWhy;
-
   /// No description provided for @doctorsClearFilters.
   ///
   /// In en, this message translates to:
@@ -2855,12 +2849,6 @@ abstract class AppWords {
   /// **'No speciality matches'**
   String get doctorsNoSpeciality;
 
-  /// No description provided for @doctorsNoSpecialityWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'Try a part of the body, such as skin.'**
-  String get doctorsNoSpecialityWhy;
-
   /// No description provided for @doctorsSearchAll.
   ///
   /// In en, this message translates to:
@@ -2878,12 +2866,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'No one is available today'**
   String get doctorsNoneToday;
-
-  /// No description provided for @doctorsNoneTodayWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'You can still book a time later.'**
-  String get doctorsNoneTodayWhy;
 
   /// No description provided for @doctorsShowAll.
   ///
@@ -3040,12 +3022,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{name} is your doctor now. Nothing was shared'**
   String doctorsChosen(Object name);
-
-  /// No description provided for @doctorsShorter.
-  ///
-  /// In en, this message translates to:
-  /// **'Try a shorter name.'**
-  String get doctorsShorter;
 
   /// No description provided for @doctorsClearSearch.
   ///
@@ -3419,10 +3395,16 @@ abstract class AppWords {
   /// **'Call 112'**
   String get emergencyCall112;
 
+  /// No description provided for @emergencyDial112.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 112'**
+  String get emergencyDial112;
+
   /// No description provided for @emergencyCallAmbulance.
   ///
   /// In en, this message translates to:
-  /// **'Ambulance 108'**
+  /// **'Ambulance'**
   String get emergencyCallAmbulance;
 
   /// No description provided for @emergencySayAmbulance.
@@ -4000,12 +3982,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'No contacts saved'**
   String get emergencyNoContacts;
-
-  /// No description provided for @emergencyNoContactsSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Add someone who should know in an emergency.'**
-  String get emergencyNoContactsSub;
 
   /// No description provided for @emergencyChangeContact.
   ///
@@ -5453,23 +5429,11 @@ abstract class AppWords {
   /// **'No answers here yet'**
   String get helpNone;
 
-  /// No description provided for @helpNoneWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'Chat with us instead.'**
-  String get helpNoneWhy;
-
   /// No description provided for @helpNotFound.
   ///
   /// In en, this message translates to:
   /// **'No answer found'**
   String get helpNotFound;
-
-  /// No description provided for @helpNotFoundWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'Try another word, or chat with us.'**
-  String get helpNotFoundWhy;
 
   /// No description provided for @helpClear.
   ///
@@ -5903,12 +5867,6 @@ abstract class AppWords {
   /// **'Nothing for “{text}”'**
   String homeNothingFor(String text);
 
-  /// No description provided for @homeCheckSpelling.
-  ///
-  /// In en, this message translates to:
-  /// **'Check the spelling, or try another name.'**
-  String get homeCheckSpelling;
-
   /// No description provided for @homeSearchEverywhere.
   ///
   /// In en, this message translates to:
@@ -6038,7 +5996,7 @@ abstract class AppWords {
   /// No description provided for @homePhoto.
   ///
   /// In en, this message translates to:
-  /// **'Photo'**
+  /// **'Prescription'**
   String get homePhoto;
 
   /// No description provided for @homeNoDosesToday.
@@ -7619,12 +7577,6 @@ abstract class AppWords {
   /// **'Nothing to share yet'**
   String get medicinesNothingToShare;
 
-  /// No description provided for @medicinesNothingToShareDo.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a medicine first. Then a meal plan can match it.'**
-  String get medicinesNothingToShareDo;
-
   /// No description provided for @medicinesOnWay.
   ///
   /// In en, this message translates to:
@@ -7792,12 +7744,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Where should we look?'**
   String get pharmacyNoPlace;
-
-  /// No description provided for @pharmacyNoPlaceWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'We don\'\'t have your home address yet.'**
-  String get pharmacyNoPlaceWhy;
 
   /// No description provided for @pharmacyNoneNear.
   ///
@@ -11051,12 +10997,6 @@ abstract class AppWords {
   /// **'Nothing here yet'**
   String get recordsNone;
 
-  /// No description provided for @recordsNoneWords.
-  ///
-  /// In en, this message translates to:
-  /// **'Take a photo of a paper and save it here.'**
-  String get recordsNoneWords;
-
   /// No description provided for @recordsNewest.
   ///
   /// In en, this message translates to:
@@ -11116,12 +11056,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'No readings yet'**
   String get recordsNoReadings;
-
-  /// No description provided for @recordsNoReadingsWords.
-  ///
-  /// In en, this message translates to:
-  /// **'Write down a reading, or connect a device.'**
-  String get recordsNoReadingsWords;
 
   /// No description provided for @recordsAskDoctor.
   ///
@@ -11248,12 +11182,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'No doctor to share with yet'**
   String get recordsShareNoDoctor;
-
-  /// No description provided for @recordsShareNoDoctorWords.
-  ///
-  /// In en, this message translates to:
-  /// **'Book a visit. Then your doctor is listed here.'**
-  String get recordsShareNoDoctorWords;
 
   /// No description provided for @recordsFindDoctor.
   ///
@@ -12155,12 +12083,6 @@ abstract class AppWords {
   /// **'Nothing here yet'**
   String get recordsNoParts;
 
-  /// No description provided for @recordsNoPartsWords.
-  ///
-  /// In en, this message translates to:
-  /// **'It fills from your lab reports.'**
-  String get recordsNoPartsWords;
-
   /// No description provided for @recordsValuesNote.
   ///
   /// In en, this message translates to:
@@ -12623,12 +12545,6 @@ abstract class AppWords {
   /// **'Welcome back'**
   String get startWelcomeBack;
 
-  /// No description provided for @startAbha.
-  ///
-  /// In en, this message translates to:
-  /// **'ABHA'**
-  String get startAbha;
-
   /// No description provided for @startWithAbha.
   ///
   /// In en, this message translates to:
@@ -12712,12 +12628,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'You are not signed in'**
   String get startNotIn;
-
-  /// No description provided for @startTryOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again, or choose another way.'**
-  String get startTryOther;
 
   /// No description provided for @startAgain.
   ///
@@ -13954,12 +13864,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'No free times this week'**
   String get visitsNoTimes;
-
-  /// No description provided for @visitsNoTimesWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'Try another visit type or another doctor.'**
-  String get visitsNoTimesWhy;
 
   /// No description provided for @visitsOtherDoctors.
   ///

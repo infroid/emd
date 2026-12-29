@@ -111,7 +111,6 @@ class _Found extends StatelessWidget {
         EmdEmpty(
           w.doctorsNoSpeciality,
           icon: EmdIcons.search,
-          words: w.doctorsNoSpecialityWhy,
           action: w.doctorsSearchAll,
           onAction: () => context.open('search', {'scope': SearchKind.doctor.name}),
         ),

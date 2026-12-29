@@ -88,7 +88,6 @@ class _SpecialtyDocsScreenState extends ConsumerState<SpecialtyDocsScreen> {
     return EmdEmpty(
       w.doctorsNoneToday,
       obj: Obj.clock,
-      words: w.doctorsNoneTodayWhy,
       action: all == null ? w.doctorsAllDoctors : w.doctorsShowAll(all),
       onAction: () => setState(() => _shown = _all),
     );

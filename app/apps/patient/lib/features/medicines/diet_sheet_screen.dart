@@ -38,7 +38,6 @@ class _DietSheetScreenState extends ConsumerState<DietSheetScreen> {
             builder: (context, seen) => _isEmpty(seen)
                 ? EmdEmpty(
                     context.words.medicinesNothingToShare,
-                    words: context.words.medicinesNothingToShareDo,
                     obj: Obj.calorie,
                     action: context.words.medicinesAdd,
                     onAction: () => context.swap('rxNew'),

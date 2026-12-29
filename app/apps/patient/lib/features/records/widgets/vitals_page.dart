@@ -31,7 +31,6 @@ class VitalsPage extends ConsumerWidget {
           EmdEmpty(
             w.recordsNoReadings,
             obj: Obj.heartmonitor,
-            words: w.recordsNoReadingsWords,
             action: w.recordsLog,
             onAction: () => context.open('track'),
           )

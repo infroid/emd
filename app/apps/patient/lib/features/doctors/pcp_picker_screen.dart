@@ -93,13 +93,7 @@ class _PcpPickerScreenState extends ConsumerState<PcpPickerScreen> {
   Widget _list(List<MainChoice> doctors, MainChoice? pick, {required bool more}) {
     final w = context.words;
     if (doctors.isEmpty) {
-      return EmdEmpty(
-        w.doctorsNoMatch,
-        icon: EmdIcons.search,
-        words: w.doctorsShorter,
-        action: w.doctorsClearSearch,
-        onAction: _clear,
-      );
+      return EmdEmpty(w.doctorsNoMatch, icon: EmdIcons.search, action: w.doctorsClearSearch, onAction: _clear);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

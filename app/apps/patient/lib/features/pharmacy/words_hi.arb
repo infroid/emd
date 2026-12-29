@@ -25,7 +25,6 @@
   "pharmacyOpenMap": "नक्शा खोलें",
   "pharmacyOnMap": "दवा की दुकान",
   "pharmacyNoPlace": "कहाँ के पास देखें?",
-  "pharmacyNoPlaceWhy": "आपके घर का पता अभी हमारे पास नहीं है।",
   "pharmacyNoneNear": "आपके पास कोई दुकान नहीं मिली",
   "pharmacyKm": "{km} किमी",
   "pharmacyUnit": "{unit, select, min{मिनट} h{घंटे} km{किमी} other{{unit}}}",

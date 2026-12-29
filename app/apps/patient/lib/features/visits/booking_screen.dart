@@ -188,7 +188,6 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
           ? EmdEmpty(
               w.visitsNoTimes,
               obj: Obj.calendar,
-              words: w.visitsNoTimesWhy,
               action: w.visitsOtherDoctors,
               onAction: () => context.open('specialtyDocs', {'id': d.speciality}),
             )
