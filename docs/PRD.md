@@ -1,6 +1,6 @@
 # EaseMyDisease: product requirements
 
-_28 Dec 2026. This is the one PRD. It replaces the first-slice PRD of 24 Dec. Waiting for approval._
+_29 Dec 2026. This is the one PRD. It replaces the first-slice PRD of 24 Dec. Waiting for approval._
 
 **Goal in one line:** a patient tracks their whole health for free on their own phone and shares one page with their doctor. The doctor pays for the tool that brings the patient back at the right time.
 
@@ -41,8 +41,16 @@ All people, clinics, readings and studies in the pictures are made up.
 | **Aarav**, 35, diabetes and asthma, has a watch | One place for everything, and to know what matters today | Patient app |
 | **Sunita Deshmukh**, 52, diabetes and BP, chats on the phone all day | To know if dizziness is serious, without a trip | The web page behind the QR code, later the app |
 | **Priya**, looks after a child and a parent | One place for the family's papers and medicines | Patient app, family |
-| **Dr. Meera Nair**, solo doctor, 25 patients a day | To finish the prescription fast, and to know who got worse | Clinic app |
-| **Ramesh**, clinic helper | One list for bookings and walk-ins | Clinic app |
+| **Dr. Meera Nair**, solo doctor, 25 patients a day | To finish the prescription fast, and to know who got worse | Doctor app |
+| **Ramesh**, clinic helper | One list for bookings and walk-ins | Reception app |
+| **A nurse**, in a clinic, a ward or at a patient's home | The next task, and who needs help first | Nurse app |
+| **The owner** of a clinic, a hospital or several branches | Today's numbers and what waits for a yes | Owner app |
+
+**Five apps, one look:** Owner, Reception, Doctor, Nurse and Patient ([decision 28](decisions.md)). At the first start a doctor or nurse picks where they work (own practice, small clinic, hospital, at home) and sees only what belongs there.
+- **A solo doctor needs one app.** The owner's pages and the queue are inside the Doctor app.
+- **Smaller jobs live inside the five:** billing and pharmacy in Reception, lab reports in Doctor, lab work in Nurse, store and hospital manager in Owner.
+- **What ships first does not change:** Phase 1 still sells the follow-up loop to a solo doctor. All screens are drawn now, and later ones stay behind a switch.
+- Which place shows which screens: `docs/personas.md`, which comes with [PR 18](https://github.com/infroid/emd/pull/18).
 
 ---
 
@@ -298,7 +306,7 @@ A patient can connect their own AI assistant through MCP, the standard plug for 
 
 ## 10. The clinic loop
 
-The first thing we sell. **A patient reaches EMD in two ways only: the app or the website.** No WhatsApp, no SMS ([decisions 26 and 27](decisions.md)).
+The first thing we sell. **A patient reaches EMD in two ways only: the app or the website.** No WhatsApp, no SMS ([decisions 26 and 27](decisions.md)). One exception, only when a phone number must be proven: the person sends us one ready message ([decision 29](decisions.md)).
 
 <table><tr>
 <td><img src="plan/img/app/pxBook.webp" width="190" alt="The clinic's booking page: one doctor, three free times"><br><b>1 · Book</b><br>App or web page</td>
@@ -537,11 +545,10 @@ All targets 🟡, never on a child's profile. **How we count the tracker:** afte
 ## 16. Open questions
 
 **For the founder**
-1. Yes or no to the two big choices: Flutter for the apps, and Supabase Mumbai with Cloudflare in front ([decisions 16 and 17](decisions.md)).
+1. Yes or no to Flutter for the apps ([decision 16](decisions.md)).
 2. Can you introduce 5 to 10 doctors? Everything about "doctors want" is a guess until then.
 3. Is a solo clinic the right first customer, or is a hospital already waiting?
-4. Yes or no to sign-in without SMS codes ([decision 27](decisions.md))?
-5. Who is on the team, and how many hours a week? Dates come after this.
+4. Who is on the team, and how many hours a week? Dates come after this.
 
 **To find out ourselves**
 - Do Noise, boAt and Titan watches share data with Health Connect? Buy three and test.

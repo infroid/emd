@@ -1,6 +1,6 @@
 # How EMD is built
 
-_28 Dec 2026. Proposed, waiting for approval. The product itself is in [PRD.md](PRD.md). Facts with links and check dates are in [plan/sources.html](plan/sources.html#app-tech)._
+_28 Dec 2026. Decided on 29 Dec: the backend (section 2) and five apps from two codebases (section 3). The rest, Flutter included, waits for approval. The product itself is in [PRD.md](PRD.md). Facts with links and check dates are in [plan/sources.html](plan/sources.html#app-tech)._
 
 **The answer in one line:** one Flutter codebase for the apps, Supabase in Mumbai for everything about a patient, Cloudflare for the code and the public pages, and as much work as possible on the phone.
 
@@ -63,7 +63,7 @@ Three rules hold it together:
 
 ## 2. Backend: Cloudflare or Supabase
 
-**Recommendation: both, split by one rule. Supabase in Mumbai stores, Cloudflare runs.**
+**Decided on 29 Dec 2026: both, split by one rule. Supabase in Mumbai stores, Cloudflare runs.**
 
 | | A. Cloudflare only | B. Supabase only | **C. Supabase stores, Cloudflare runs** | D. Python server in AWS Mumbai (earlier plan) |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ Costs leave out tax and the 7-day rewind. The rewind puts the database back to a
 
 ## 3. App: Flutter or something else
 
-**Recommendation: Flutter.** One workspace, two thin apps (patient, clinic), three shared packages.
+**Recommendation: Flutter.** One workspace, two codebases for apps (patient, staff), shared packages underneath. They make five apps: Patient, and from the staff code Owner, Reception, Doctor and Nurse.
 
 | | **Flutter** | React Native (Expo) | Web app on the home screen (earlier plan) |
 |---|---|---|---|
@@ -120,7 +120,8 @@ Costs leave out tax and the 7-day rewind. The rewind puts the database back to a
 - **The open risk:** we found no published test of many soft shadows on a 3 to 4 GB phone. So the first job is to time the three heaviest screens on one. If they stutter, shadows are saved as pictures.
 - **We start with these packages:** `health` (watch data), `flutter_local_notifications` (reminders), `drift` with encryption (phone database), `flutter_riverpod`, `go_router`, `flutter_edge_ai` (optional models), Shorebird (fixes over the air).
 - **Not in Flutter:** the website, clinic pages, and the page behind the QR code. They will live in `site/`, and the copies in the clinic app only show the design. Those are small plain web pages, so they open in a second on any phone with nothing to install.
-- **Two apps, not one:** the patient app and the clinic app need their own store page, permissions and privacy label, and EMD has a different legal role in each ⚖. They share all parts underneath.
+- **Patient and staff apart:** they need their own permissions and privacy label, and EMD has a different legal role in each ⚖. They share all parts underneath.
+- **Four staff apps from one codebase** ([decision 28](decisions.md)): each has its own name and icon, and a list says which screens it may open. Moving a job to another app is one line. The cost: five store reviews for each release. In these pages "provider app" and "clinic app" mean this one codebase.
 
 Lowest phones: Android 8 and iOS 15 ✅. Health Connect needs Android 9 or later ✅. The optional models need Android 11 and a 64-bit phone ✅.
 
@@ -322,7 +323,7 @@ infroid/emd
   app/                    Flutter workspace
     CLAUDE.md             where things go, rules, commands
     apps/patient/         store app 1. lib/features/<name>/ holds the screens of one subject
-    apps/provider/        store app 2: doctor, front desk, later wards
+    apps/provider/        store apps 2 to 5: owner, reception, doctor, nurse
     packages/emd_ui/      the soft look: colours, relief, parts. Knows no data
     packages/emd_api/     the client, generated from contract/. Never edited by hand
     packages/emd_core/    plain Dart: measure catalogue, doses, lab results, rules
@@ -403,7 +404,8 @@ At ₹90 to the dollar 🟡. Prices read on 28 Dec 2026 ✅, usage is a guess �
 | Service | Cost 🟡 | Verdict |
 |---|---|---|
 | WhatsApp | ₹399 a doctor a month | **Dropped.** The app and the website do the same |
-| SMS, also for sign-in codes | ₹0.20 each, and ₹5,900 a year to register | **Dropped, needs a yes.** Google, Apple, passkey or email code |
+| SMS, also for sign-in codes | ₹0.20 each, and ₹5,900 a year to register | **Dropped.** Google, Apple, passkey or email code |
+| Proof of a phone number, only when needed | ₹0: the person sends us a WhatsApp message, [not charged by Meta](plan/sources.html#wa-service-messages-paid) ✅. Needs one spare Indian number | **Optional.** [How it works](plan/core.html#phone-check) |
 | App notices, calendar entries | ₹0 | **Keep** |
 | Speech for dictation | ₹404 a doctor a month | **Keep.** It is what the doctor pays for. The open model is tested first |
 | Language model for the draft | ₹412 a doctor a month | **Keep.** Same reason |

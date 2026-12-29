@@ -137,6 +137,7 @@ After the day 3 reply, the doctor may call, write advice or approve a repeat med
 - **Phase 2, bigger clinics:** ABDM consent next to privacy-law consent, pharmacy delivery and generic swaps, giving medicine without a drug licence, partner labs, recall messages and health camps, hand-over of diet details to MyFoodCraving.
 - **Phase 3, hospitals:** inpatient file periods, early-warning colours and cited answers as a medical device, surgical consent on a tablet, pregnancy scan forms, waste and radiation papers, licences for medical text.
 - **Phase 4, chains:** moving a file between two companies of one chain, franchises, liability for emergency alerts.
+- **Free phone check:** a person proves their number by sending EMD one WhatsApp message with a code and no health words. EMD never answers. Meta then learns that the number uses a health app. Is that allowed, and what must the notice say?
 
 ## What we do not have yet
 
