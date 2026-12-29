@@ -20,7 +20,6 @@ class FeesSheet extends StatelessWidget {
       children: [
         EmdFactLines(total: true, [
           FactLine(w.visitsFeeDoctor, context.say.money(price.doctorFeePaise)),
-          FactLine(w.visitsFeePlatform, context.say.money(price.platformFeePaise)),
           if (price.insurancePaise > 0) FactLine(w.visitsFeeInsurance, '−${context.say.money(price.insurancePaise)}'),
           FactLine(w.visitsFeeTotal, context.say.money(price.totalPaise)),
         ]),

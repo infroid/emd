@@ -526,7 +526,7 @@
     }
   },
   "medicinesIngredientIf": "Active ingredient, if you know it",
-  "medicinesIngredientEg": "Such as Acetaminophen",
+  "medicinesIngredientEg": "Such as Paracetamol",
   "medicinesChecked": "Names are checked against your allergies",
   "medicinesNoAllergies": "You have no allergies recorded",
   "medicinesNotChecked": "Not checked against your allergies",

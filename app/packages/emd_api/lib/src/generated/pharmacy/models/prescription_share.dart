@@ -4,9 +4,9 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import '../../abha/models/record_kind.dart';
 
-abstract final class _Scalar1668 {
+abstract final class _Scalar1702 {
   static mapped1.Day read(Object? value) {
-    if (!_matches46(value) || value == null) {
+    if (!_matches48(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -14,7 +14,7 @@ abstract final class _Scalar1668 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches46(wire)) {
+    if (!_matches48(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -36,7 +36,7 @@ class PrescriptionShare {
   factory PrescriptionShare.fromJson(Map<String, Object?> json) => PrescriptionShare(
     recipient: json["recipient"] as String,
     kinds: (json["kinds"] as List<Object?>).map((item) => RecordKind.fromJson(item)).toList(),
-    until: _Scalar1668.read(json["until"]),
+    until: _Scalar1702.read(json["until"]),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -60,8 +60,8 @@ class PrescriptionShare {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "recipient": this.recipient,
     "kinds": this.kinds.map((item) => item.toJson()).toList(),
-    "until": _Scalar1668.write(this.until),
+    "until": _Scalar1702.write(this.until),
   };
 }
 
-bool _matches46(Object? value) => ((value is String));
+bool _matches48(Object? value) => ((value is String));

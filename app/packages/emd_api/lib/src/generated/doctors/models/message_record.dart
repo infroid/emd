@@ -4,9 +4,9 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import '../../abha/models/record_kind.dart';
 
-abstract final class _Scalar1050 {
+abstract final class _Scalar1084 {
   static mapped1.Day read(Object? value) {
-    if (!_matches35(value) || value == null) {
+    if (!_matches37(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -14,7 +14,7 @@ abstract final class _Scalar1050 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches35(wire)) {
+    if (!_matches37(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -42,7 +42,7 @@ class MessageRecord {
     recordId: json["recordId"] as String,
     title: json["title"] as String,
     kind: RecordKind.fromJson(json["kind"]),
-    date: _Scalar1050.read(json["date"]),
+    date: _Scalar1084.read(json["date"]),
     until: DateTime.parse(json["until"] as String).toUtc(),
     additionalProperties: {
       for (final entry in json.entries)
@@ -73,9 +73,9 @@ class MessageRecord {
     "recordId": this.recordId,
     "title": this.title,
     "kind": this.kind.toJson(),
-    "date": _Scalar1050.write(this.date),
+    "date": _Scalar1084.write(this.date),
     "until": this.until.toUtc().toIso8601String(),
   };
 }
 
-bool _matches35(Object? value) => ((value is String));
+bool _matches37(Object? value) => ((value is String));

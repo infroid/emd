@@ -21,6 +21,23 @@ class OrderTrackScreen extends ConsumerWidget {
   /// The medicines in it that are on the person's list.
   List<String> _again(Order order) => [for (final line in order.lines) ?line.medicineId];
 
+  /// For a lawyer to confirm: free until it leaves the pharmacy, and nothing that was handed over comes back.
+  Future<void> _cancel(BuildContext context, WidgetRef ref) async {
+    final w = context.words;
+    final sure = await context.sure(
+      w.pharmacyCancelAsk,
+      sub: w.pharmacyCancelSub,
+      action: w.pharmacyCancel,
+      stay: w.pharmacyCancelKeep,
+    );
+    if (!sure) return;
+    try {
+      await ref.read(pharmacyRepository).cancel(id, key: newKey());
+    } on Failure catch (e) {
+      if (context.mounted) context.toastFailure(e, refused: (_) => w.pharmacyCancelLate);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, order = ref.watch(orderProvider(id)), known = order.value;
@@ -39,7 +56,9 @@ class OrderTrackScreen extends ConsumerWidget {
             ),
           ],
         ),
-        foot: known == null || known.live || _again(known).isEmpty
+        foot: known != null && known.canCancel
+            ? EmdFoot(children: [EmdButton.quiet(w.pharmacyCancel, red: true, onPressed: () => _cancel(context, ref))])
+            : known == null || known.live || _again(known).isEmpty
             ? null
             : EmdFoot(
                 children: [

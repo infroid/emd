@@ -37,6 +37,8 @@ import 'models/set_reply_done_request.dart' as models show SetReplyDoneRequest;
 import 'models/shared_patient_page.dart' as models show SharedPatientPage;
 import 'models/sign_prescription_request.dart' as models show SignPrescriptionRequest;
 import 'models/visit_code.dart' as models show VisitCode;
+import 'models/visit_code_found.dart' as models show VisitCodeFound;
+import 'models/visit_code_taken.dart' as models show VisitCodeTaken;
 import 'models/visit_draft.dart' as models show VisitDraft;
 
 class ClinicClient {
@@ -1378,6 +1380,84 @@ class ClinicClient {
       cancelToken: cancelToken,
     );
     return models.PageBooking.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// What a code from a clinic would bring into the records of the person
+  ///
+  /// For somebody with the app. The code opens only for the person on the prescription: the server holds the name and the year of birth against the account and tells nothing about the visit when they differ. Whether that is enough proof is for a lawyer to confirm. Codes: `code_ended` (used, too old, too many tries or mistyped), `not_yours`.
+  Future<models.VisitCodeFound> lookUpVisitCode({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [
+        {"session": []},
+      ],
+      "openapi.securitySchemes": {
+        "session": {"type": "http", "scheme": "bearer"},
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String code,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(code))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "GET",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json"},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/me/visit-codes/" + Uri.encodeComponent(code),
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.VisitCodeFound.fromJson(response.data as Map<String, Object?>);
+  }
+
+  /// Put the visit behind the code into the person's own records
+  ///
+  /// The prescription, the note and the next visit are there from then on, and the clinic sees that the person has them. The code ends.
+  /// Codes: `code_ended`, `not_yours`.
+  Future<models.VisitCodeTaken> takeVisitCode({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [
+        {"session": []},
+      ],
+      "openapi.securitySchemes": {
+        "session": {"type": "http", "scheme": "bearer"},
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String code,
+
+    /// A new random key for each thing the person asks for. The same key again gives the first answer again.
+    required String idempotencyKey,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(code))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json", "Idempotency-Key": idempotencyKey},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/me/visit-codes/" + Uri.encodeComponent(code),
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.VisitCodeTaken.fromJson(response.data as Map<String, Object?>);
   }
 
   /// Open the visit behind a scanned code

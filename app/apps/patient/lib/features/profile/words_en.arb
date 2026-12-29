@@ -54,15 +54,8 @@
       }
     }
   },
-  "profileMainDoctor": "Main doctor",
-  "profileSayMainDoctor": "Main doctor, {name}",
-  "@profileSayMainDoctor": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
+  "profileMainDoctor": "My doctor",
+  "profileSayMainDoctor": "My doctor, {name}",
   "profileNotChosen": "Not chosen",
   "profileFamily": "Family",
   "profileSayFamily": "Family and sharing",

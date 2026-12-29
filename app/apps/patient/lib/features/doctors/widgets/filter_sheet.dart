@@ -54,22 +54,25 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
         ]),
       ],
       children: [
-        EmdKeys([
-          for (final (kind, obj) in const [
-            (null, Obj.stethoscope),
-            (VisitKind.video, Obj.video),
-            (VisitKind.inPerson, Obj.hospital),
-            (VisitKind.voice, Obj.phone),
-          ])
-            KeyItem(
-              w.doctorsWay(kind?.name ?? 'any'),
-              obj: obj,
-              on: f.kind == kind,
-              say: w.doctorsSayWay(w.doctorsWay(kind?.name ?? 'any')),
-              onPressed: () => _set(f.change(kind: () => kind)),
-            ),
-        ]),
-        EmdSection(w.doctorsSortBy),
+        if (ref.watch(remoteVisitsProvider)) ...[
+          EmdKeys([
+            for (final (kind, obj) in const [
+              (null, Obj.stethoscope),
+              (VisitKind.video, Obj.video),
+              (VisitKind.inPerson, Obj.hospital),
+              (VisitKind.voice, Obj.phone),
+            ])
+              KeyItem(
+                w.doctorsWay(kind?.name ?? 'any'),
+                obj: obj,
+                on: f.kind == kind,
+                say: w.doctorsSayWay(w.doctorsWay(kind?.name ?? 'any')),
+                onPressed: () => _set(f.change(kind: () => kind)),
+              ),
+          ]),
+          EmdSection(w.doctorsSortBy),
+        ] else
+          EmdSection(w.doctorsSortBy, first: true),
         EmdPills(
           label: w.doctorsSortBy,
           options: [
@@ -77,7 +80,6 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
               DoctorSort.bestMatch,
               DoctorSort.nearest,
               DoctorSort.lowestFee,
-              DoctorSort.topRated,
               DoctorSort.mostExperience,
             ])
               (by, w.doctorsSort(by.name)),
@@ -135,7 +137,7 @@ class _Fee extends StatelessWidget {
   }
 }
 
-/// Folded away: how long, how well, who, with which degree, in which language.
+/// Folded away: how long, who, with which degree, in which language.
 class _MoreFilters extends StatelessWidget {
   const _MoreFilters(this.query, {required this.onChanged});
   final DoctorQuery query;
@@ -157,16 +159,6 @@ class _MoreFilters extends StatelessWidget {
           steps: 20,
           say: (years) => years == 0 ? w.doctorsAny : w.doctorsYearsOrMore(years.round()),
           onChanged: (years) => onChanged(f.change(minYears: () => years == 0 ? null : years.round())),
-        ),
-        EmdSection(w.doctorsRating),
-        EmdSeg<num?>(
-          label: w.doctorsRating,
-          options: [
-            (null, w.doctorsAny),
-            for (final n in const [4, 4.5, 4.8]) (n, '$n+'),
-          ],
-          chosen: f.minRating,
-          onChanged: (n) => onChanged(f.change(minRating: () => n)),
         ),
         const Gap.slab(),
         EmdSeg<DoctorGender?>(
@@ -206,6 +198,8 @@ class _MoreFilters extends StatelessWidget {
     ('ta', 'தமிழ்'),
     ('te', 'తెలుగు'),
     ('gu', 'ગુજરાતી'),
+    ('mr', 'मराठी'),
+    ('ml', 'മലയാളം'),
   ];
 }
 

@@ -6,7 +6,7 @@ import '../../abha/models/file_ref.dart';
 import 'complaint_state.dart';
 import 'complaint_topic.dart';
 
-abstract final class _Scalar362 {
+abstract final class _Scalar363 {
   static mapped1.Day read(Object? value) {
     if (!_matches16(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -52,7 +52,7 @@ class Complaint {
     state: ComplaintState.fromJson(json["state"]),
     sentAt: DateTime.parse(json["sentAt"] as String).toUtc(),
     confirmBy: DateTime.parse(json["confirmBy"] as String).toUtc(),
-    answerBy: _Scalar362.read(json["answerBy"]),
+    answerBy: _Scalar363.read(json["answerBy"]),
     answer: json.containsKey("answer") ? json["answer"] as String : null,
     additionalProperties: {
       for (final entry in json.entries)
@@ -106,7 +106,7 @@ class Complaint {
     "state": this.state.toJson(),
     "sentAt": this.sentAt.toUtc().toIso8601String(),
     "confirmBy": this.confirmBy.toUtc().toIso8601String(),
-    "answerBy": _Scalar362.write(this.answerBy),
+    "answerBy": _Scalar363.write(this.answerBy),
     if (this.answer != null) "answer": this.answer,
   };
 }

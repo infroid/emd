@@ -58,6 +58,8 @@ class _RefillCartScreenState extends ConsumerState<RefillCartScreen> {
   @override
   Widget build(BuildContext context) {
     final w = context.words, cart = ref.watch(_cart), now = cart.value;
+    // kept while the page is open, or the question about the cheaper version never comes
+    if (widget.generic) ref.watch(genericOffersProvider);
     return EmdPage(
       head: EmdHead(w.pharmacyRefills, leading: const BackKey()),
       foot: now == null || now.lines.isEmpty

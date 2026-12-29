@@ -21,25 +21,28 @@ Future<void> _later(Phone phone, Duration time) async {
 /// The bank needs 3 seconds, and the order is asked every 2.
 Future<void> _bank(Phone phone) => _later(phone, const Duration(seconds: 5));
 
+/// A video visit: only where the switch for visits from a distance is on.
+void _remote(MockSwitches s) => s.remoteVisits = true;
+
 void main() {
   testWidgets('from a free time to a booked visit, and the times and the money are the same all the way', (
     tester,
   ) async {
-    final phone = await openPhone(tester, const PatientApp(first: '/doctors/rao/book'));
+    final phone = await openPhone(tester, const PatientApp(first: '/doctors/rao/book'), change: _remote);
     await phone.press(RegExp('^Tuesday 16'));
     await phone.press(RegExp(r'^10:30.AM'));
     await phone.press(RegExp('^Continue'));
     expect(phone.page, 'payment');
     expect(find.text('Tue 16 Jun, 10:30 AM'), findsOneWidget);
-    expect(find.text('₹549'), findsOneWidget);
+    expect(find.text('₹500'), findsOneWidget);
     await phone.press('Back');
     await phone.press(RegExp('^Continue'));
     expect(_orders(phone), 3, reason: 'the same time is held once');
     await phone.press(RegExp('^I agree'));
-    await phone.press(RegExp('^Pay ₹549'));
+    await phone.press(RegExp('^Pay ₹500'));
     await _bank(phone);
     expect(phone.page, 'bookingDone');
-    expect(find.text('Video, paid ₹549'), findsOneWidget);
+    expect(find.text('Video, paid ₹500'), findsOneWidget);
     await phone.press('View appointment');
     expect(phone.page, 'apptDetail');
     await phone.press('Back');
@@ -49,7 +52,7 @@ void main() {
   });
 
   testWidgets('without the consent nothing is paid, and two quick presses on Pay are one payment', (tester) async {
-    final phone = await openPhone(tester, const PatientApp(first: _pay));
+    final phone = await openPhone(tester, const PatientApp(first: _pay), change: _remote);
     final visits = _visits(phone), pay = find.bySemanticsLabel(RegExp('^Pay ₹')).hitTestable();
     await phone.press(RegExp('^Pay ₹'));
     expect(find.text('Tick this first'), findsOneWidget);
@@ -65,7 +68,7 @@ void main() {
   });
 
   testWidgets('a refused payment charged nothing, and the next try pays the same order', (tester) async {
-    final phone = await openPhone(tester, const PatientApp(first: _pay), change: (s) => s.bankSaysNo = true);
+    final phone = await openPhone(tester, const PatientApp(first: _pay), change: (s) => _remote(s..bankSaysNo = true));
     await phone.press(RegExp('^I agree'));
     await phone.press(RegExp('^Pay ₹'));
     await _bank(phone);
@@ -83,7 +86,7 @@ void main() {
   });
 
   testWidgets('an answer that got lost claims nothing, and looking again finds the payment', (tester) async {
-    final phone = await openPhone(tester, const PatientApp(first: _pay));
+    final phone = await openPhone(tester, const PatientApp(first: _pay), change: _remote);
     await phone.press(RegExp('^I agree'));
     phone.server.switches.lostAnswers.add('payVisit');
     await phone.press(RegExp('^Pay ₹'));
@@ -97,7 +100,7 @@ void main() {
   });
 
   testWidgets('offline nothing is paid and the choice stays', (tester) async {
-    final phone = await openPhone(tester, const PatientApp(first: _pay));
+    final phone = await openPhone(tester, const PatientApp(first: _pay), change: _remote);
     await phone.press(RegExp('^Card'));
     await phone.press(RegExp('^I agree'));
     phone.server.switches.offline = true;
@@ -114,7 +117,7 @@ void main() {
   group('the call', () {
     const call = PatientApp(first: '/visits/1/call');
     Future<Phone> joined(WidgetTester tester, {List<String> on = const []}) async {
-      final phone = await openPhone(tester, call, change: (s) => s.anyTime = true);
+      final phone = await openPhone(tester, call, change: (s) => _remote(s..anyTime = true));
       for (final what in on) {
         final row = find.ancestor(of: find.text(what), matching: find.byType(EmdRow));
         await tester.tap(find.descendant(of: row, matching: find.byType(EmdSwitch)));
@@ -173,7 +176,11 @@ void main() {
     });
 
     testWidgets('without the check there is no call', (tester) async {
-      final phone = await openPhone(tester, const PatientApp(first: '/visits/1'), change: (s) => s.anyTime = true);
+      final phone = await openPhone(
+        tester,
+        const PatientApp(first: '/visits/1'),
+        change: (s) => _remote(s..anyTime = true),
+      );
       await phone.press('Join the call');
       await phone.press('Not now');
       expect(phone.page, 'apptDetail');

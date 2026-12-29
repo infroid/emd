@@ -111,6 +111,18 @@ class PharmacyRepository {
     return placed;
   }
 
+  /// Refused with `too_late` once it is on its way or ready at the counter.
+  Future<Order> cancel(String orderId, {required String key}) async {
+    try {
+      return await ask(() => _api.cancelOrder(orderId: orderId, idempotencyKey: key));
+    } finally {
+      _ref
+        ..invalidate(orderProvider(orderId))
+        ..invalidate(ordersProvider)
+        ..invalidate(refillsProvider);
+    }
+  }
+
   /// Tries again after a payment failed. It stays one order and one charge.
   Future<Order> pay(String orderId, PaymentMethod method, {required String key}) async {
     try {

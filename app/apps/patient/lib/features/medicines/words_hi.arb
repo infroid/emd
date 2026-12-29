@@ -133,7 +133,7 @@
   "medicinesSuchAs": "जैसे {example}",
   "medicinesStrengthWrong": "संख्या और इकाई लिखें, जैसे {example}",
   "medicinesIngredientIf": "सॉल्ट का नाम, अगर पता हो",
-  "medicinesIngredientEg": "जैसे Acetaminophen",
+  "medicinesIngredientEg": "जैसे पैरासिटामोल",
   "medicinesChecked": "नाम आपकी एलर्जी से मिलाए जाते हैं",
   "medicinesNoAllergies": "आपकी कोई एलर्जी दर्ज नहीं है",
   "medicinesNotChecked": "आपकी एलर्जी से नहीं मिलाया गया",

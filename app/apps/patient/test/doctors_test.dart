@@ -24,7 +24,7 @@ void main() {
     await phone.press('Not open for booking');
     expect(phone.page, 'docProfile');
     expect(find.bySemanticsLabel(RegExp('^Message ')), findsNothing);
-    await tester.tap(find.bySemanticsLabel(RegExp('^Video, .*₹')), warnIfMissed: false);
+    await tester.tap(find.bySemanticsLabel(RegExp('^In clinic, .*₹')), warnIfMissed: false);
     await phone.wait();
     expect(phone.page, 'docProfile');
   });

@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import 'notice_kind.dart';
 import 'notice_text.dart';
 
-abstract final class _Scalar294 {
+abstract final class _Scalar295 {
   static mapped1.Day read(Object? value) {
     if (!_matches13(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -22,7 +22,7 @@ abstract final class _Scalar294 {
   }
 }
 
-abstract final class _Scalar295 {
+abstract final class _Scalar296 {
   static mapped1.Day read(Object? value) {
     if (!_matches14(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -58,8 +58,8 @@ class NoticeVersion {
   factory NoticeVersion.fromJson(Map<String, Object?> json) => NoticeVersion(
     kind: NoticeKind.fromJson(json["kind"]),
     version: json["version"] as String,
-    validFrom: _Scalar294.read(json["validFrom"]),
-    validUntil: json.containsKey("validUntil") ? _Scalar295.read(json["validUntil"]) : null,
+    validFrom: _Scalar295.read(json["validFrom"]),
+    validUntil: json.containsKey("validUntil") ? _Scalar296.read(json["validUntil"]) : null,
     texts: (json["texts"] as List<Object?>).map((item) => NoticeText.fromJson(item as Map<String, Object?>)).toList(),
     additionalProperties: {
       for (final entry in json.entries)
@@ -89,11 +89,11 @@ class NoticeVersion {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "kind": this.kind.toJson(),
     "version": this.version,
-    "validFrom": _Scalar294.write(this.validFrom),
+    "validFrom": _Scalar295.write(this.validFrom),
     if (this.validUntil != null)
       "validUntil": switch (this.validUntil) {
         null => null,
-        final item => _Scalar295.write(item),
+        final item => _Scalar296.write(item),
       },
     "texts": this.texts.map((item) => item.toJson()).toList(),
   };

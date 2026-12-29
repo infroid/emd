@@ -353,14 +353,7 @@
   "emergencyName": "Name",
   "emergencyNameHint": "Full name",
   "emergencyPhone": "Phone",
-  "emergencyByText": "They confirm by text. {demo}",
-  "@emergencyByText": {
-    "placeholders": {
-      "demo": {
-        "type": "String"
-      }
-    }
-  },
+  "emergencyByText": "Tell them that you chose them. {demo}",
   "emergencyNameWrong": "Enter their name",
   "emergencyPhoneShort": "Enter the full number",
   "emergencyPhoneDigits": "Use digits only",

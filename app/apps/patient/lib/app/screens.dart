@@ -2,6 +2,7 @@ import 'package:emd_frame/emd_frame.dart';
 
 import '../features/abha/routes.dart';
 import '../features/brief/routes.dart';
+import '../features/clinic/routes.dart';
 import '../features/doctors/routes.dart';
 import '../features/emergency/routes.dart';
 import '../features/family/routes.dart';
@@ -30,6 +31,7 @@ final List<EmdScreen> allScreens = [
   ...medicinesScreens(),
   ...emergencyScreens(),
   ...recordsScreens(),
+  ...clinicScreens(),
   ...doctorsScreens(),
   ...visitsScreens(),
   ...profileScreens(),

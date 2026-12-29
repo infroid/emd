@@ -482,7 +482,7 @@ class MeClient {
 
   /// Add an emergency contact
   ///
-  /// Asks them by text message to confirm, so it takes a key. Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone).
+  /// Asks them with a link to confirm, so it takes a key. Codes: `invalid_fields`, with `fields` holding `required` (name, phone) or `invalid` (phone).
   Future<List<models.Contact>> addContact({
     Map<String, Object?> extra = const {
       "openapi.servers": [

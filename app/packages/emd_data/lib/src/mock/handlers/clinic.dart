@@ -2,6 +2,7 @@ import '../mock_server.dart';
 import 'clinic/day.dart';
 import 'clinic/draft.dart';
 import 'clinic/follow_ups.dart';
+import 'clinic/my_code.dart';
 import 'clinic/my_visits.dart';
 import 'clinic/visit.dart';
 import 'clinic/web_page.dart';
@@ -18,6 +19,7 @@ final Map<String, Handler> clinicHandlers = {
     ...followUpHandlers,
   }.entries)
     id: (c) => c.path['clinicId'] == _clinicId ? handler(c) : throw const No.notFound('clinic_not_found'),
+  ...myCodeHandlers,
   ...myVisitHandlers,
   ...webPageHandlers,
 };

@@ -45,7 +45,11 @@ class PolicyView extends ConsumerWidget {
         EmdSlab(
           children: [
             _claims(context, ref.watch(claimsProvider).value, today.year),
-            EmdRow(w.insuranceMedicines, sub: _tiers(w), obj: Obj.pillbottle),
+            EmdRow(
+              w.insuranceMedicines,
+              sub: p.paysForMedicines ? w.insuranceMedicinesPaid : w.insuranceMedicinesNot,
+              obj: Obj.pillbottle,
+            ),
           ],
         ),
         if (hospitals.isNotEmpty) ...[
@@ -71,13 +75,6 @@ class PolicyView extends ConsumerWidget {
       obj: Obj.receipt,
       onPressed: () => context.open('claims'),
     );
-  }
-
-  String _tiers(AppWords w) {
-    final tiers = [...policy.medicineTiers]..sort();
-    if (tiers.isEmpty) return w.insuranceNoTiers;
-    final whole = tiers.length > 1 && tiers.last - tiers.first == tiers.length - 1;
-    return whole ? w.insuranceTiers(tiers.first, tiers.last) : w.insuranceTierList(tiers.join(', '));
   }
 }
 

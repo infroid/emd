@@ -158,7 +158,7 @@
   "pharmacyPlannedFor": "{when} के लिए तय",
   "pharmacyAtCounter": "काउंटर पर आपके लिए रखा है",
   "pharmacyNotPaid": "भुगतान के बाद ही दुकान को मिलेगा।",
-  "pharmacyCancelReason": "{why, select, notPaid{समय पर भुगतान नहीं हुआ। कुछ नहीं मँगाया गया।} prescriptionRefused{फ़ार्मासिस्ट आपका पर्चा नहीं मान सके।} outOfStock{दुकान में एक दवा खत्म हो गई।} other{दुकान इसे नहीं भेज सकी।}}",
+  "pharmacyCancelReason": "{why, select, notPaid{समय पर भुगतान नहीं हुआ। कुछ नहीं मँगाया गया।} prescriptionRefused{फ़ार्मासिस्ट आपका पर्चा नहीं मान सके।} outOfStock{दुकान में एक दवा खत्म हो गई।} byPerson{आपने इसे रद्द किया।} other{दुकान इसे नहीं भेज सकी।}}",
   "pharmacySentBack": "{amount} आपको लौटा दिए गए।",
   "pharmacyEstimatedTime": "अनुमानित समय",
   "pharmacyLater": "उम्मीद से देर",
@@ -183,5 +183,10 @@
   "pharmacyEarlier": "पहले के",
   "pharmacyNoOrders": "अभी कोई ऑर्डर नहीं",
   "pharmacyNoOrdersWhy": "आपकी मँगाई दवाएँ यहाँ दिखेंगी।",
-  "pharmacyOrderMore": "दवाएँ मँगाएँ"
+  "pharmacyOrderMore": "दवाएँ मँगाएँ",
+  "pharmacyCancel": "यह ऑर्डर रद्द करें",
+  "pharmacyCancelAsk": "यह ऑर्डर रद्द करें?",
+  "pharmacyCancelSub": "यह मुफ़्त है। आपका पैसा वापस आएगा।",
+  "pharmacyCancelLate": "यह दुकान से निकल चुका है। आप दरवाज़े पर मना कर सकते हैं।",
+  "pharmacyCancelKeep": "रहने दें"
 }

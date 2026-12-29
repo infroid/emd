@@ -114,7 +114,7 @@
   "emergencyName": "नाम",
   "emergencyNameHint": "पूरा नाम",
   "emergencyPhone": "फ़ोन",
-  "emergencyByText": "वे SMS से हाँ कहते हैं। {demo}",
+  "emergencyByText": "उन्हें बताएँ कि आपने उन्हें चुना है। {demo}",
   "emergencyNameWrong": "उनका नाम लिखें",
   "emergencyPhoneShort": "पूरा नंबर लिखें",
   "emergencyPhoneDigits": "सिर्फ़ अंक लिखें",

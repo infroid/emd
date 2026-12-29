@@ -53,12 +53,23 @@ class _Visit extends StatelessWidget {
           initials: initialsOf(doctor.name),
           pic: pictureOf(doctor.name),
           name: doctor.name,
-          sub: visit.kind == VisitKind.inPerson
-              ? w.visitsAboutAt(about, doctor.hospital)
-              : '$about, ${context.howOf(visit.kind)}',
+          sub: visit.kind != VisitKind.inPerson
+              ? '$about, ${context.howOf(visit.kind)}'
+              // before the visit the place has a line of its own
+              : (visit.coming ? about : w.visitsAboutAt(about, doctor.hospital)),
         ),
         const Gap(),
-        if (at == null) Words(w.visitsChatAny, tone: Tone.muted, center: true) else EmdFacts(context.whenFacts(at)),
+        if (at == null)
+          Words(w.visitsChatAny, tone: Tone.muted, center: true)
+        else
+          EmdFacts(
+            context.whenFacts(
+              at,
+              minutes: visit.minutes,
+              come: visit.coming && visit.kind == VisitKind.inPerson,
+              token: visit.coming ? visit.token : null,
+            ),
+          ),
         const Gap.group(),
         switch (visit.status) {
           VisitStatus.booked => BeforeVisit(visit),

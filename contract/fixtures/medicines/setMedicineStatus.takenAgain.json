@@ -4,6 +4,6 @@
   "name": "Azithromycin",
   "form": "suspension",
   "strength": "200 mg/5 mL",
-  "prescriber": { "name": "Dr. Marcus Rivera", "doctorId": "rivera" },
+  "prescriber": { "name": "Dr. Manish Rathod", "doctorId": "rathod" },
   "refillsLeft": 0
 }

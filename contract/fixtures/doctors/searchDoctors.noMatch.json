@@ -1,1 +1,8 @@
-{ "items": [], "total": 0, "freeTodayCount": 0 }
+{
+  "items": [
+
+  ],
+  "total": 0,
+  "freeTodayCount": 0,
+  "cities": ["Bengaluru", "Pune"]
+}

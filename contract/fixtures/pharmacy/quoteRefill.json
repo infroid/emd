@@ -20,9 +20,9 @@
     {
       "medicineId": "med5",
       "product": {
-        "id": "albuterol-90-inhaler",
-        "name": "Albuterol",
-        "strength": "90 mcg",
+        "id": "salbutamol-100-inhaler",
+        "name": "Salbutamol",
+        "strength": "100 mcg",
         "form": "inhaler",
         "packSize": 200,
         "packUnit": "dose",
@@ -48,7 +48,7 @@
       },
       "lines": [
         { "productId": "cetirizine-syrup", "pricePaise": 8800, "inStock": true },
-        { "productId": "albuterol-90-inhaler", "pricePaise": 42000, "inStock": true }
+        { "productId": "salbutamol-100-inhaler", "pricePaise": 42000, "inStock": true }
       ],
       "stockCheckedAt": "2026-06-12T07:34:00Z",
       "delivery": {
@@ -92,7 +92,7 @@
       },
       "lines": [
         { "productId": "cetirizine-syrup", "pricePaise": 8100, "inStock": true },
-        { "productId": "albuterol-90-inhaler", "pricePaise": 38600, "inStock": true }
+        { "productId": "salbutamol-100-inhaler", "pricePaise": 38600, "inStock": true }
       ],
       "stockCheckedAt": "2026-06-12T07:34:00Z",
       "delivery": {
@@ -134,7 +134,7 @@
       },
       "lines": [
         { "productId": "cetirizine-syrup", "pricePaise": 8800, "inStock": true },
-        { "productId": "albuterol-90-inhaler", "pricePaise": 42000, "inStock": true }
+        { "productId": "salbutamol-100-inhaler", "pricePaise": 42000, "inStock": true }
       ],
       "stockCheckedAt": "2026-06-12T07:34:00Z",
       "delivery": {
@@ -168,7 +168,7 @@
       "pharmacy": { "id": "online", "name": "Sample Online", "rating": 4.5, "openAllHours": false, "licenceNumber": "SAMPLE-KA-20-0901" },
       "lines": [
         { "productId": "cetirizine-syrup", "pricePaise": 7700, "inStock": true },
-        { "productId": "albuterol-90-inhaler", "pricePaise": 37000, "inStock": true }
+        { "productId": "salbutamol-100-inhaler", "pricePaise": 37000, "inStock": true }
       ],
       "stockCheckedAt": "2026-06-12T07:34:00Z",
       "delivery": {

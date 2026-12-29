@@ -236,7 +236,7 @@ void main() {
 
   group('sharing', () {
     ShareRecordsRequest what({
-      String doctor = 'rivera',
+      String doctor = 'rathod',
       List<RecordKind> kinds = const [RecordKind.diagnosticReport],
       Day? from,
       Day? to,
@@ -300,11 +300,11 @@ void main() {
     });
 
     test('is offered with the main doctor first, then those with a visit', () async {
-      expect((await h.load(shareDoctorsProvider)).map((d) => d.id), ['rao', 'rivera', 'desai']);
+      expect((await h.load(shareDoctorsProvider)).map((d) => d.id), ['rao', 'rathod', 'desai']);
       final rivera = h.server.list('listVisits')[1]['doctor'];
       h.server.live<Map<String, dynamic>>('getPerson')['mainDoctor'] = rivera;
       h.app.invalidate(shareDoctorsProvider);
-      expect((await h.load(shareDoctorsProvider)).map((d) => d.id), ['rivera', 'rao', 'desai']);
+      expect((await h.load(shareDoctorsProvider)).map((d) => d.id), ['rathod', 'rao', 'desai']);
     });
   });
 

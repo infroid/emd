@@ -4,9 +4,9 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import 'free_time.dart';
 
-abstract final class _Scalar935 {
+abstract final class _Scalar955 {
   static mapped1.Day read(Object? value) {
-    if (!_matches33(value) || value == null) {
+    if (!_matches35(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -14,7 +14,7 @@ abstract final class _Scalar935 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches33(wire)) {
+    if (!_matches35(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -32,7 +32,7 @@ class FreeDay {
   });
 
   factory FreeDay.fromJson(Map<String, Object?> json) => FreeDay(
-    date: _Scalar935.read(json["date"]),
+    date: _Scalar955.read(json["date"]),
     times: (json["times"] as List<Object?>).map((item) => FreeTime.fromJson(item as Map<String, Object?>)).toList(),
     additionalProperties: {
       for (final entry in json.entries)
@@ -53,9 +53,9 @@ class FreeDay {
   Map<String, Object?> toJson() => {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
-    "date": _Scalar935.write(this.date),
+    "date": _Scalar955.write(this.date),
     "times": this.times.map((item) => item.toJson()).toList(),
   };
 }
 
-bool _matches33(Object? value) => ((value is String));
+bool _matches35(Object? value) => ((value is String));

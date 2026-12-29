@@ -1,14 +1,38 @@
 {
   "id": "vo4",
   "number": "EMD-482913",
-  "doctor": { "id": "rao", "name": "Dr. Amita Rao", "speciality": "cardiology", "hospital": "Lakeside Hospital", "verified": true },
+  "doctor": {
+    "id": "rao",
+    "name": "Dr. Amita Rao",
+    "speciality": "cardiology",
+    "hospital": "Lakeside Hospital",
+    "verified": true
+  },
   "kind": "in_person",
   "startsAt": "2026-06-12T11:00:00Z",
   "minutes": 30,
   "heldUntil": "2026-06-12T07:45:00Z",
-  "price": { "doctorFeePaise": 80000, "platformFeePaise": 4900, "insurancePaise": 10000, "totalPaise": 74900 },
-  "methods": ["upi", "card", "netbanking", "at_clinic"],
-  "refundRule": { "freeUntil": "2026-06-12T09:00:00Z", "minDays": 3, "maxDays": 5 },
-  "payment": { "method": "at_clinic", "state": "waiting", "amountPaise": 74900, "chargedPaise": 0 },
+  "price": {
+    "doctorFeePaise": 80000,
+    "insurancePaise": 10000,
+    "totalPaise": 70000
+  },
+  "methods": [
+    "upi",
+    "card",
+    "netbanking",
+    "at_clinic"
+  ],
+  "refundRule": {
+    "freeUntil": "2026-06-12T09:00:00Z",
+    "minDays": 3,
+    "maxDays": 5
+  },
+  "payment": {
+    "method": "at_clinic",
+    "state": "waiting",
+    "amountPaise": 70000,
+    "chargedPaise": 0
+  },
   "visitId": "4"
 }

@@ -5,9 +5,9 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import '../../care/models/doctor_ref.dart';
 import 'person_sex.dart';
 
-abstract final class _Scalar1283 {
+abstract final class _Scalar1317 {
   static mapped1.Day read(Object? value) {
-    if (!_matches36(value) || value == null) {
+    if (!_matches38(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -15,7 +15,7 @@ abstract final class _Scalar1283 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches36(wire)) {
+    if (!_matches38(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -52,7 +52,7 @@ class Person {
     name: json["name"] as String,
     phone: json["phone"] as String,
     email: json.containsKey("email") ? json["email"] as String : null,
-    birthDate: json.containsKey("birthDate") ? _Scalar1283.read(json["birthDate"]) : null,
+    birthDate: json.containsKey("birthDate") ? _Scalar1317.read(json["birthDate"]) : null,
     sex: json.containsKey("sex") ? PersonSex.fromJson(json["sex"]) : null,
     address: json.containsKey("address") ? json["address"] as String : null,
     abhaNumberEnd: json.containsKey("abhaNumberEnd") ? json["abhaNumberEnd"] as String : null,
@@ -114,7 +114,7 @@ class Person {
     if (this.birthDate != null)
       "birthDate": switch (this.birthDate) {
         null => null,
-        final item => _Scalar1283.write(item),
+        final item => _Scalar1317.write(item),
       },
     if (this.sex != null) "sex": this.sex?.toJson(),
     if (this.address != null) "address": this.address,
@@ -124,4 +124,4 @@ class Person {
   };
 }
 
-bool _matches36(Object? value) => ((value is String));
+bool _matches38(Object? value) => ((value is String));

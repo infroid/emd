@@ -13,6 +13,7 @@ final Map<String, Handler> orderHandlers = {
   'placeOrder': _place,
   'payOrder': _payAgain,
   'getOrderInvoice': _invoice,
+  'cancelOrder': _cancel,
 };
 
 /// The newest first. The ones that are not paid are in here too.
@@ -108,6 +109,24 @@ Object? _payAgain(MockCall c) {
   return order;
 }
 
+/// Free until it leaves the pharmacy. The money goes back by itself.
+Object? _cancel(MockCall c) {
+  final order = _order(c), payment = order['payment'] as Json;
+  if (order['cancelReason'] == 'by_person') return order;
+  if (!const {'checking_prescription', 'packing'}.contains(order['status'])) throw const No('too_late');
+  order
+    ..addAll({
+      'status': 'cancelled',
+      'cancelReason': 'by_person',
+      'payment': {'method': payment['method'], 'state': payment['state'] == 'paid' ? 'refunded' : 'cancelled'},
+    })
+    ..remove('expectedAt');
+  for (final step in _items(order, 'steps')) {
+    step.remove('expectedAt');
+  }
+  return order;
+}
+
 void _pay(MockCall c, Json order, String method, {required bool comesThrough}) {
   if (method == 'cash') {
     order['payment'] = {'method': method, 'state': 'waiting'};
@@ -182,6 +201,7 @@ void _accept(MockCall c, Json order) {
 Json _step(Json order, String kind) => _items(order, 'steps').firstWhere((s) => s['kind'] == kind);
 
 void _reach(MockCall c, Json order, String kind, DateTime at) {
+  if (order['status'] == 'cancelled') return;
   _step(order, kind)
     ..remove('expectedAt')
     ..['at'] = stamp(at);

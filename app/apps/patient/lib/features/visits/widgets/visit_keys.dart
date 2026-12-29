@@ -2,30 +2,33 @@ import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import 'change_sheet.dart';
 import 'check_sheet.dart';
 
 /// What to do before a visit, and how to get ready.
-class BeforeVisit extends StatelessWidget {
+class BeforeVisit extends ConsumerWidget {
   const BeforeVisit(this.visit, {super.key});
   final Visit visit;
 
   @override
-  Widget build(BuildContext context) {
-    final chat = visit.kind == VisitKind.chat, keys = [?_first(context), _share(context), _change(context, chat)];
+  Widget build(BuildContext context, WidgetRef ref) {
+    final chat = visit.kind == VisitKind.chat, place = visit.place;
+    final keys = [?_first(context, ref), _share(context), _change(context, chat)];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EmdKeys.big(keys, columns: keys.length),
+        if (place != null) ...[const Gap.slab(), _Where(visit, place)],
         if (!chat) ...[const Gap.group(), EmdSigns(_ready(context))],
       ],
     );
   }
 
-  KeyItem? _first(BuildContext context) {
-    final w = context.words;
+  KeyItem? _first(BuildContext context, WidgetRef ref) {
+    final w = context.words, phone = visit.place?.phone;
     return switch (visit.kind) {
       VisitKind.video => KeyItem(
         w.visitsTest,
@@ -33,13 +36,12 @@ class BeforeVisit extends StatelessWidget {
         say: w.visitsTestTitle,
         onPressed: () => testCall(context, visit),
       ),
-      VisitKind.inPerson => KeyItem(
-        w.visitsCheckIn,
-        obj: Obj.scan,
-        say: w.visitsSayCheckIn,
-        onPressed: () => context.open('abhaScan'),
+      VisitKind.inPerson when phone != null => KeyItem(
+        w.visitsCallClinic,
+        obj: Obj.phone,
+        onPressed: () => ref.read(phoneToolsProvider).call(phone),
       ),
-      VisitKind.voice || VisitKind.chat => null,
+      VisitKind.inPerson || VisitKind.voice || VisitKind.chat => null,
     };
   }
 
@@ -64,7 +66,11 @@ class BeforeVisit extends StatelessWidget {
   List<SignItem> _ready(BuildContext context) {
     final w = context.words;
     if (visit.kind == VisitKind.inPerson) {
-      return [SignItem(w.visitsComeEarly, obj: Obj.clock), SignItem(w.visitsBringCard, obj: Obj.insurance)];
+      return [
+        SignItem(w.visitsOldReports, obj: Obj.report),
+        SignItem(w.visitsYourMedicines, obj: Obj.pillbottle),
+        SignItem(w.visitsAbhaCard, obj: Obj.idcard),
+      ];
     }
     return [
       SignItem(w.visitsQuiet, icon: EmdIcons.volumeMute),
@@ -75,6 +81,40 @@ class BeforeVisit extends StatelessWidget {
     ];
   }
 }
+
+/// The way to the clinic, and what is still to be paid there.
+class _Where extends ConsumerWidget {
+  const _Where(this.visit, this.place);
+  final Visit visit;
+  final ClinicPlace place;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final w = context.words, pay = visit.payment;
+    return EmdSlab(
+      children: [
+        EmdRow(
+          visit.doctor.hospital,
+          obj: Obj.pin,
+          sub: place.address,
+          opens: true,
+          onPressed: () => showWay(ref, visit),
+        ),
+        if (pay.method == PaymentMethod.atClinic && pay.state == PaymentState.waiting)
+          EmdRow(w.visitsPayThereRow(context.say.money(pay.amountPaise)), obj: Obj.cash),
+      ],
+    );
+  }
+}
+
+/// Opens the map of the phone at the clinic.
+void showWay(WidgetRef ref, Visit visit) => ref
+    .read(phoneToolsProvider)
+    .showOnMap(
+      visit.doctor.hospital,
+      latitude: visit.location?.latitude.toDouble(),
+      longitude: visit.location?.longitude.toDouble(),
+    );
 
 /// What came of a visit: the notes of the doctor and what they prescribed.
 class AfterVisit extends StatelessWidget {

@@ -2,9 +2,9 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar901 {
+abstract final class _Scalar918 {
   static mapped1.Day read(Object? value) {
-    if (!_matches32(value) || value == null) {
+    if (!_matches34(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -12,7 +12,7 @@ abstract final class _Scalar901 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches32(wire)) {
+    if (!_matches34(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -36,7 +36,7 @@ class DoctorRegistration {
   factory DoctorRegistration.fromJson(Map<String, Object?> json) => DoctorRegistration(
     number: json["number"] as String,
     council: json["council"] as String,
-    checkedOn: _Scalar901.read(json["checkedOn"]),
+    checkedOn: _Scalar918.read(json["checkedOn"]),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -61,8 +61,8 @@ class DoctorRegistration {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "number": this.number,
     "council": this.council,
-    "checkedOn": _Scalar901.write(this.checkedOn),
+    "checkedOn": _Scalar918.write(this.checkedOn),
   };
 }
 
-bool _matches32(Object? value) => ((value is String));
+bool _matches34(Object? value) => ((value is String));

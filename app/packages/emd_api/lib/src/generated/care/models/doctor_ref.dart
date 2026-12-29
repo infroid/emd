@@ -8,7 +8,7 @@ class DoctorRef {
     /// With the title, for example Dr. Amita Rao
     required this.name,
 
-    /// Id of a speciality
+    /// Id of a speciality, for example cardiology
     required this.speciality,
     required this.hospital,
 
@@ -34,7 +34,7 @@ class DoctorRef {
   /// With the title, for example Dr. Amita Rao
   final String name;
 
-  /// Id of a speciality
+  /// Id of a speciality, for example cardiology
   final String speciality;
 
   final String hospital;

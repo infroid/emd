@@ -632,5 +632,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "recordsClinicCode": "Code from a clinic",
+  "recordsToDo": "What to do",
+  "recordsDoctorWrote": "What the doctor wrote",
+  "recordsGoToHospital": "Go to a hospital"
 }

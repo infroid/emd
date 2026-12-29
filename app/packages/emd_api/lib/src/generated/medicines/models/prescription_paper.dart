@@ -2,9 +2,9 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar1546 {
+abstract final class _Scalar1580 {
   static mapped1.Day read(Object? value) {
-    if (!_matches45(value) || value == null) {
+    if (!_matches47(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return mapped1.dayFromJson(value as String);
@@ -12,7 +12,7 @@ abstract final class _Scalar1546 {
 
   static String write(mapped1.Day value) {
     final String wire = mapped1.dayToJson(value);
-    if (!_matches45(wire)) {
+    if (!_matches47(wire)) {
       throw ArgumentError("Invalid Day wire value.");
     }
     return wire;
@@ -35,7 +35,7 @@ class PrescriptionPaper {
     recordId: json["recordId"] as String,
     title: json["title"] as String,
     issuedBy: json.containsKey("issuedBy") ? json["issuedBy"] as String : null,
-    issuedOn: json.containsKey("issuedOn") ? _Scalar1546.read(json["issuedOn"]) : null,
+    issuedOn: json.containsKey("issuedOn") ? _Scalar1580.read(json["issuedOn"]) : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -64,9 +64,9 @@ class PrescriptionPaper {
     if (this.issuedOn != null)
       "issuedOn": switch (this.issuedOn) {
         null => null,
-        final item => _Scalar1546.write(item),
+        final item => _Scalar1580.write(item),
       },
   };
 }
 
-bool _matches45(Object? value) => ((value is String));
+bool _matches47(Object? value) => ((value is String));

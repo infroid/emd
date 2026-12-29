@@ -539,6 +539,37 @@ paths:
           description: The booking with `cancelledAt`
           content: { application/json: { schema: { $ref: "#/components/schemas/PageBooking" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
+  /me/visit-codes/{code}:
+    get:
+      operationId: lookUpVisitCode
+      tags: [clinic]
+      summary: What a code from a clinic would bring into the records of the person
+      description: >-
+        For somebody with the app. The code opens only for the person on the prescription: the server holds the name and the year of birth
+        against the account and tells nothing about the visit when they differ. Whether that is enough proof is for a lawyer to confirm.
+        Codes: `code_ended` (used, too old, too many tries or mistyped), `not_yours`.
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The visit behind the code. Nothing is kept yet
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitCodeFound" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: takeVisitCode
+      tags: [clinic]
+      summary: Put the visit behind the code into the person's own records
+      description: |
+        The prescription, the note and the next visit are there from then on, and the clinic sees that the person has them. The code ends.
+        Codes: `code_ended`, `not_yours`.
+      parameters:
+        - { name: code, in: path, required: true, schema: { type: string } }
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      responses:
+        "200":
+          description: Where it is now
+          content: { application/json: { schema: { $ref: "#/components/schemas/VisitCodeTaken" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
   /visit-codes/{code}:
     post:
       operationId: openVisitCode
@@ -1186,6 +1217,23 @@ components:
       properties:
         url: { type: string, description: "The address in the code. It says nothing about the person" }
         until: { type: string, format: date-time }
+    VisitCodeFound:
+      type: object
+      required: [clinicName, doctor, visitedOn, patientName, medicines, tests]
+      properties:
+        clinicName: { type: string }
+        doctor: { $ref: "common.yaml#/components/schemas/DoctorRef" }
+        visitedOn: { type: string, format: date }
+        patientName: { type: string, description: As it stands on the prescription }
+        medicines: { type: array, description: "Name and strength of each", items: { type: string } }
+        tests: { type: array, items: { type: string } }
+        nextVisitOn: { type: string, format: date, description: "Left out: none is planned" }
+    VisitCodeTaken:
+      type: object
+      required: [recordId, visitId]
+      properties:
+        recordId: { type: string, description: The record with the note of the doctor }
+        visitId: { type: string }
     OpenVisitCodeRequest:
       type: object
       required: [birthYear]

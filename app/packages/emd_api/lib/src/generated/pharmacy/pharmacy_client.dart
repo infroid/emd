@@ -415,6 +415,46 @@ class PharmacyClient {
     return models.Order.fromJson(response.data as Map<String, Object?>);
   }
 
+  /// Cancel an order that has not left the pharmacy
+  ///
+  /// Free, without a reason. What was paid goes back the way it came. Once it is on its way or ready at the counter the person refuses it there instead. Medicines that were handed over do not come back, a lawyer has to confirm the rule. Codes: `order_not_found`, `too_late`.
+  Future<models.Order> cancelOrder({
+    Map<String, Object?> extra = const {
+      "openapi.servers": [
+        {"url": "/"},
+      ],
+      "openapi.security": [
+        {"session": []},
+      ],
+      "openapi.securitySchemes": {
+        "session": {"type": "http", "scheme": "bearer"},
+      },
+    },
+    CancelToken? cancelToken,
+    Options? options,
+    required String orderId,
+
+    /// A new random key for each thing the person asks for. The same key again gives the first answer again.
+    required String idempotencyKey,
+  }) async {
+    if (const {'', '.', '..'}.contains(Uri.encodeComponent(orderId))) {
+      throw ArgumentError('Invalid path segment.');
+    }
+    final _options = (options ?? Options()).copyWith(
+      method: "POST",
+      responseType: ResponseType.json,
+      extra: {...?options?.extra, ...extra},
+      headers: {...?options?.headers, 'Accept': "application/json", "Idempotency-Key": idempotencyKey},
+      validateStatus: (status) => status != null && (status == 200),
+    );
+    final response = await _transport.request<dynamic>(
+      "/orders/" + Uri.encodeComponent(orderId) + "/cancel",
+      options: _options,
+      cancelToken: cancelToken,
+    );
+    return models.Order.fromJson(response.data as Map<String, Object?>);
+  }
+
   /// The invoice of the pharmacy, as a file
   ///
   /// Codes: `order_not_found`, `invoice_not_ready` (nothing is packed yet).
