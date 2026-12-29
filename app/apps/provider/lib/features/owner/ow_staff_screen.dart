@@ -5,8 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/money_book.dart';
 import '../../shared/role.dart';
-import 'owner_controller.dart';
+import 'staff_controller.dart';
 import 'widgets/invite_sheet.dart';
 import 'widgets/member_card.dart';
 
@@ -21,12 +22,12 @@ class OwStaffScreen extends ConsumerStatefulWidget {
 class _OwStaffScreenState extends ConsumerState<OwStaffScreen> with Picks {
   @override
   Widget build(BuildContext context) {
-    final w = context.words;
+    final w = context.words, firm = RoleScope.of(context).firm;
     return CarePage(
       w.ownerPeople,
       root: true,
-      value: ref.watch(staffProvider),
-      retry: () => ref.invalidate(staffProvider),
+      value: ref.watch(staffProvider(firm)),
+      retry: () => ref.invalidate(staffProvider(firm)),
       numbers: (all) => context.wide
           ? [('${all.length}', w.ownerPeopleWord), ('${all.where((m) => m.on).length}', w.ownerHereNow)]
           : const [],
@@ -34,7 +35,7 @@ class _OwStaffScreenState extends ConsumerState<OwStaffScreen> with Picks {
         Act(
           w.ownerInvite,
           EmdIcons.personPlus,
-          () => context.sheet<void>((_) => const InviteSheet()),
+          () => context.sheet<void>((_) => InviteSheet(firm)),
           main: context.wide,
         ),
         Act(w.ownerRights, EmdIcons.shieldLock, () => context.open('owRole')),
@@ -62,15 +63,15 @@ class _OwStaffScreenState extends ConsumerState<OwStaffScreen> with Picks {
               row: (m) => EmdRow(
                 m.name,
                 lead: EmdAvatar(initialsOf(m.name), pic: pictureOf(m.name)),
-                sub: m.invited ? w.ownerInvited : context.roleName(m.role),
-                subTone: m.invited ? Tone.warn : Tone.muted,
+                sub: m.held ? w.ownerHeld : (m.invited ? w.ownerInvited : context.roleName(m.role)),
+                subTone: m.held || m.invited ? Tone.warn : Tone.muted,
                 end: m.on ? EmdStatus(w.ownerHere, news: true) : null,
                 opens: true,
                 onPressed: () => pick(m.id, 'owPerson'),
               ),
             ),
           ], flex: 5),
-          Pane([MemberCard(open)], flex: 3, phone: false),
+          Pane([MemberCard(open, firm)], flex: 3, phone: false),
         ];
       },
     );
@@ -78,6 +79,7 @@ class _OwStaffScreenState extends ConsumerState<OwStaffScreen> with Picks {
 
   Widget _state(BuildContext context, StaffMember m) {
     final w = context.words;
+    if (m.held) return EmdCell(w.ownerHeld, tone: Tone.warn);
     if (m.invited) return EmdCell(w.ownerInvited, tone: Tone.warn);
     if (!m.on) return EmdCell(w.ownerAway, tone: Tone.muted);
     return EmdCell(m.until == null ? w.ownerHere : w.ownerUntil(context.say.clock(m.until!)));

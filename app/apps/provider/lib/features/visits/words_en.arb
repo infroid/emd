@@ -123,5 +123,17 @@
   "visitsAllergyAsk": "Allergies, if any",
   "visitsNeeded": "Please fill this in",
   "visitsTheyPaid": "They paid",
-  "visitsPaidNoted": "{name} has paid"
+  "visitsPaidNoted": "{name} has paid",
+  "visitsNew": "Add a visit",
+  "visitsWhatFor": "What for?",
+  "visitsOrderedWhat": "The nurse asks for the paper at the door",
+  "visitsNeedsOrder": "This needs the order of a doctor",
+  "visitsWhere": "Where",
+  "visitsWhereHint": "House, street, area",
+  "visitsWhereNeeded": "Write where to go",
+  "visitsNewWhen": "Time today",
+  "visitsChooseTime": "Choose",
+  "visitsWriteDown": "Write it down",
+  "visitsWritten": "It is on the board. Give it to somebody.",
+  "visitsWhoOrdered": "Which doctor ordered it?"
 }

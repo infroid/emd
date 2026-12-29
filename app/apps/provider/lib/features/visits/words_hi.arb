@@ -123,5 +123,17 @@
   "visitsAllergyAsk": "एलर्जी, अगर कोई हो",
   "visitsNeeded": "कृपया इसे भरें",
   "visitsTheyPaid": "उन्होंने पैसे दे दिए",
-  "visitsPaidNoted": "{name} ने पैसे दे दिए"
+  "visitsPaidNoted": "{name} ने पैसे दे दिए",
+  "visitsNew": "मुलाकात जोड़ें",
+  "visitsWhatFor": "किस लिए?",
+  "visitsOrderedWhat": "नर्स घर पर पर्चा देखेगी",
+  "visitsNeedsOrder": "इसके लिए डॉक्टर का आदेश चाहिए",
+  "visitsWhere": "कहाँ",
+  "visitsWhereHint": "घर, गली, इलाका",
+  "visitsWhereNeeded": "पता लिखें",
+  "visitsNewWhen": "आज का समय",
+  "visitsChooseTime": "चुनें",
+  "visitsWriteDown": "लिख लें",
+  "visitsWritten": "बोर्ड पर आ गई। किसी को सौंपें।",
+  "visitsWhoOrdered": "किस डॉक्टर ने कहा?"
 }

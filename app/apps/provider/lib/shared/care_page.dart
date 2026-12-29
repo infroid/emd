@@ -7,7 +7,7 @@ import '../app/words.dart';
 import 'notices.dart';
 import 'role.dart';
 
-/// Something to do on a page of staff. On a computer it is a button with words in the bar. On a phone the first one is a key in the head
+/// Something to do on a page of staff. On a computer it is a button with words in the bar, and a key or a menu from the fourth on. On a phone the first one is a key in the head
 /// and the rest is a menu, but the [main] one of a page that is no tab is the button at the foot.
 @immutable
 class Act {
@@ -81,7 +81,7 @@ class CarePage<T> extends StatelessWidget {
         leading: root ? null : const BackKey(),
         numbers: ready ? numbers?.call(data as T) ?? const [] : const [],
         trailing: [
-          for (final a in acts)
+          for (final a in acts.take(3))
             EmdButton(
               a.words,
               icon: a.icon,
@@ -90,6 +90,7 @@ class CarePage<T> extends StatelessWidget {
               kind: a.main ? ButtonKind.primary : ButtonKind.secondary,
               onPressed: ready ? a.onPressed : null,
             ),
+          if (ready) ..._keys(context, acts.skip(3).toList(), most: 1),
           if (root && context.isFirstPlace) const BellKey(),
         ],
       ),

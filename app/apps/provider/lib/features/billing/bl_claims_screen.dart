@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/claims.dart';
 import '../../shared/rupees.dart';
-import 'claims_controller.dart';
 import 'widgets/claim_view.dart';
 
 /// The claims that wait for us on top. The others wait for the insurer.

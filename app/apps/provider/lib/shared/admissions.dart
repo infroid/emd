@@ -6,9 +6,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
+import 'bills.dart';
 import 'busy.dart';
 import 'role.dart';
 import 'sample_desk.dart';
+import 'ward.dart';
 
 /// A doctor wants a bed for somebody: from the visit, from the emergency room, or from another ward.
 @immutable
@@ -24,6 +26,7 @@ class BedAsk {
     this.urgent = false,
     this.oxygen = false,
     this.fromBed,
+    this.bed,
   });
   final String id, name, why, ward, by;
   final int age;
@@ -32,6 +35,20 @@ class BedAsk {
 
   /// They lie in this bed now and move. Null: they come from outside of the wards.
   final String? fromBed;
+
+  /// The bed that is kept for them. What is still missing then are the papers.
+  final String? bed;
+
+  BedAsk withBed(String bed) =>
+      BedAsk(id, name, age, why, ward, by: by, at: at, urgent: urgent, oxygen: oxygen, fromBed: fromBed, bed: bed);
+}
+
+extension WhoWaits on List<BedAsk> {
+  /// The urgent ones first, then who waits longest. Whoever has a bed already is not in it.
+  List<BedAsk> get waiting => [
+    for (final a in this)
+      if (a.bed == null) a,
+  ]..sort((a, b) => a.urgent == b.urgent ? a.at.compareTo(b.at) : (a.urgent ? -1 : 1));
 }
 
 /// The kinds of ward that a doctor can ask for.
@@ -50,7 +67,7 @@ class BedAsksKeeper extends SampleDesk<List<BedAsk>> {
       54,
       'Short of breath',
       'Ward 3',
-      by: 'Dr. Neha Patil',
+      by: 'Dr. Neha Sheikh',
       at: _now.subtract(const Duration(minutes: 18)),
       urgent: true,
       oxygen: true,
@@ -76,6 +93,20 @@ class BedAsksKeeper extends SampleDesk<List<BedAsk>> {
     ],
   );
 
+  /// Keeps [bed] for whoever [ask] is about. Somebody who lies in another bed moves, and that is all there is to do.
+  Future<void> give(BedAsk ask, String bed) async {
+    final ward = ref.read(wardProvider.notifier), from = ask.fromBed;
+    if (from != null) {
+      await ward.move(from, bed);
+      await ref.read(staysProvider.future);
+      await ref.read(staysProvider.notifier).move(from, bed);
+      return done(ask.id);
+    }
+    await ward.give(bed, name: ask.name, age: ask.age, why: ask.why, from: ask.by);
+    await change((all) => all.withOne((a) => a.id == ask.id, (a) => a.withBed(bed)));
+  }
+
+  /// The papers are complete, or nobody needs the bed any more.
   Future<void> done(String id) => change(
     (all) => [
       for (final a in all)

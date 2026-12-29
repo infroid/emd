@@ -4,10 +4,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/bills.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/rupees.dart';
-import 'bills_controller.dart';
 import 'widgets/bill_view.dart';
 
 /// Who still owes, on top. Then who has paid.
@@ -27,6 +27,7 @@ class _BlBillsScreenState extends ConsumerState<BlBillsScreen> with Picks {
       root: true,
       value: ref.watch(billsProvider),
       retry: () => ref.invalidate(billsProvider),
+      acts: [Act(w.billingNew, EmdIcons.plusLg, () => context.open('blNew'))],
       numbers: (all) => [
         (context.say.rupees(all.fold(0, (a, b) => a + b.paid)), w.billingIn),
         (context.say.rupees(all.fold(0, (a, b) => a + b.due)), w.billingDue),
@@ -46,14 +47,44 @@ class _BlBillsScreenState extends ConsumerState<BlBillsScreen> with Picks {
                 if (b.due <= 0) b,
             ];
         final now = all.where((b) => b.no == picked).firstOrNull ?? owe.firstOrNull ?? all.first;
+        if (context.wide) {
+          return [
+            Pane([
+              _table(context, [...owe, ...done], now),
+            ], flex: 3),
+            Pane([BillView(now.no)], flex: 2, foot: [BillPay(now.no)]),
+          ];
+        }
         return [
           Pane([
             if (owe.isEmpty) EmdEmpty(w.billingAllPaid, obj: Obj.tick) else _list(context, owe),
             if (done.isNotEmpty) ...[EmdSection(w.billingPaid), _list(context, done)],
-          ], width: 360),
-          Pane([BillView(now.no)], phone: false, foot: [BillPay(now.no)]),
+          ]),
         ];
       },
+    );
+  }
+
+  /// On a computer, with the bill beside it.
+  Widget _table(BuildContext context, List<Bill> bills, Bill now) {
+    final w = context.words;
+    String money(int r) => context.say.rupees(r);
+    return EmdTable<Bill>(
+      rows: bills,
+      isOpen: (b) => b == now,
+      onOpen: (b) => pick(b.no, 'blBill'),
+      columns: [
+        EmdCol(w.billingNo, (b) => EmdCell(b.no, strong: true)),
+        EmdCol(w.billingWho, (b) => EmdCell(b.name), flex: 2),
+        EmdCol(w.billingAt, (b) => EmdCell(context.say.time(b.at)), from: 700),
+        EmdCol(w.billingTotal, (b) => EmdCell(money(b.total), end: true), end: true),
+        EmdCol(
+          w.tillDue,
+          (b) => EmdCell(b.due > 0 ? money(b.due) : w.billingPaid, end: true, tone: b.due > 0 ? Tone.warn : Tone.muted),
+          end: true,
+        ),
+      ],
+      row: (b) => EmdRow(b.name),
     );
   }
 
@@ -63,7 +94,7 @@ class _BlBillsScreenState extends ConsumerState<BlBillsScreen> with Picks {
         EmdRow(
           b.name,
           lead: PatientFace(b.name),
-          sub: b.at,
+          sub: context.say.time(b.at),
           value: context.say.rupees(b.due > 0 ? b.due : b.total),
           valueTone: b.due > 0 ? Tone.warn : Tone.muted,
           opens: true,

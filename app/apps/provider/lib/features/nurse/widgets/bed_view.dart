@@ -215,7 +215,7 @@ class _CallDoctorSheetState extends ConsumerState<CallDoctorSheet> with Busy {
                 state: coming == null ? StopState.now : StopState.done,
               ),
               if (coming == null) ...[
-                Stop('Dr. Neha Patil', sub: w.nurseIn5, state: StopState.todo),
+                Stop('Dr. Neha Sheikh', sub: w.nurseIn5, state: StopState.todo),
                 Stop('Dr. Vivek Rao', sub: w.nurseIn10, state: StopState.todo),
               ],
             ]),

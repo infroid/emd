@@ -7,7 +7,7 @@ import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/role.dart';
-import 'owner_controller.dart';
+import 'rights_controller.dart';
 
 /// What each job may do. A lock is a line that EMD has drawn: no clinic can let a desk read prescriptions.
 class OwRoleScreen extends ConsumerStatefulWidget {

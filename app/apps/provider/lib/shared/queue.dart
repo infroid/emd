@@ -1,11 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/sample_desk.dart';
+import 'money_book.dart';
+import 'sample_desk.dart';
 
 enum TokenState { booked, waiting, called, inside, late, done }
-
-enum Paid { due, upi, cash }
 
 /// One person in the queue of one doctor. The desk sees the reason in a word, never a record.
 @immutable
@@ -16,8 +15,13 @@ class Token {
     this.at,
     this.why = '',
     this.state = TokenState.waiting,
-    this.paid = Paid.upi,
     this.fee = 500,
+    this.got,
+    this.less = 0,
+    this.extras = const [],
+    this.phone = '',
+    this.age,
+    this.sex,
     this.private = false,
     this.calls = 0,
     this.unwell = false,
@@ -29,10 +33,20 @@ class Token {
   /// Minutes since midnight. Null: walked in.
   final int? at;
   final TokenState state;
-  final Paid paid;
 
-  /// In rupees.
-  final int fee;
+  /// In rupees. [less] is the discount.
+  final int fee, less;
+
+  /// What was paid so far. Null: all of it, already with the booking.
+  final int? got;
+
+  /// What came on top of the visit, from the price list: an ECG, a dressing.
+  final List<(String name, int rupees)> extras;
+
+  /// For the call back and for the doctor. Empty, or null: not asked yet.
+  final String phone;
+  final int? age;
+  final String? sex;
 
   /// Neither the name nor the reason stands on the board.
   final bool private;
@@ -43,19 +57,31 @@ class Token {
 
   String get line => id[0];
   bool get here => const {TokenState.waiting, TokenState.called}.contains(state);
+  int get total => fee + extras.fold<int>(0, (n, e) => n + e.$2) - less;
+  int get paid => got ?? total;
+  int get open => total - paid;
 
-  Token copyWith({TokenState? state, Paid? paid, int? calls, bool? unwell}) => Token(
-    id,
-    name,
-    at: at,
-    why: why,
-    state: state ?? this.state,
-    paid: paid ?? this.paid,
-    fee: fee,
-    private: private,
-    calls: calls ?? this.calls,
-    unwell: unwell ?? this.unwell,
-  );
+  /// Money is due as soon as somebody is in the clinic, not before.
+  bool get owes => open > 0 && state != TokenState.booked;
+
+  Token copyWith({TokenState? state, int? got, int? less, List<(String, int)>? extras, int? calls, bool? unwell}) =>
+      Token(
+        id,
+        name,
+        at: at,
+        why: why,
+        state: state ?? this.state,
+        fee: fee,
+        got: got ?? this.got,
+        less: less ?? this.less,
+        extras: extras ?? this.extras,
+        phone: phone,
+        age: age,
+        sex: sex,
+        private: private,
+        calls: calls ?? this.calls,
+        unwell: unwell ?? this.unwell,
+      );
 }
 
 /// One doctor with a room and a queue.
@@ -126,7 +152,8 @@ class DeskDay {
 
   int get allWaiting => doctors.fold(0, (n, d) => n + waiting(d));
   int get allSeen => doctors.fold(0, (n, d) => n + d.seen) + tokens.where((t) => t.state == TokenState.done).length;
-  int get due => tokens.where((t) => t.paid == Paid.due && t.state != TokenState.booked).fold(0, (n, t) => n + t.fee);
+  int get allMissed => doctors.fold(0, (n, d) => n + d.missed);
+  int get due => tokens.where((t) => t.owes).fold(0, (n, t) => n + t.open);
 
   DeskDay withToken(String id, Token Function(Token t) change) =>
       DeskDay(doctors, tokens.withOne((t) => t.id == id, change));
@@ -179,16 +206,16 @@ class DeskKeeper extends SampleDesk<DeskDay> {
   DeskDay filled() => const DeskDay(_doctors, [
     Token('A11', 'Vikas Shinde', at: _h12 + 40, state: TokenState.inside),
     Token('A12', 'Meena Joshi', at: _h12 + 50, why: 'Follow-up'),
-    Token('A13', 'Farhan Qureshi', why: 'Fever', paid: Paid.due),
+    Token('A13', 'Farhan Qureshi', why: 'Fever', got: 0),
     Token('A14', 'Lata Pawar', at: _h13, why: 'BP, sugar'),
-    Token('A15', 'Sushma Kadam', at: _h13 + 10, why: 'Report', state: TokenState.booked, paid: Paid.due),
+    Token('A15', 'Sushma Kadam', at: _h13 + 10, why: 'Report', state: TokenState.booked, got: 0),
     Token('B6', 'Neha Kale', at: _h12 + 10, state: TokenState.inside),
     Token('B7', 'Sameer Gaikwad', at: _h12 + 25, why: 'Rash'),
     Token('B8', 'Anita Bhosale', at: _h12 + 40, why: 'Review'),
     Token('B9', 'Private visit', at: _h12 + 55, private: true),
     Token('C8', 'Aarohi Patil', at: _h12 + 45, state: TokenState.inside, fee: 600),
-    Token('C9', 'Kabir Sawant', at: _h12 + 55, why: 'Vaccine', paid: Paid.due, fee: 600),
-    Token('C10', 'Ishaan Rao', why: 'Cough', paid: Paid.due, fee: 600),
+    Token('C9', 'Kabir Sawant', at: _h12 + 55, why: 'Vaccine', got: 0, fee: 600),
+    Token('C10', 'Ishaan Rao', why: 'Cough', got: 0, fee: 600),
     Token('C5', 'Tara Mane', at: _h11 + 50, why: 'Review', state: TokenState.late, calls: 2, fee: 600),
   ]);
 
@@ -216,8 +243,21 @@ class DeskKeeper extends SampleDesk<DeskDay> {
     return now;
   });
 
-  Future<void> set(String id, {TokenState? state, Paid? paid, bool? unwell}) =>
-      change((day) => day.withToken(id, (t) => t.copyWith(state: state, paid: paid, unwell: unwell)));
+  Future<void> set(String id, {TokenState? state, bool? unwell}) =>
+      change((day) => day.withToken(id, (t) => t.copyWith(state: state, unwell: unwell)));
+
+  /// All of what is due, or a part of it. It goes into the book of [firm] in the same step.
+  Future<void> pay(String id, int rupees, PayWay way, {required Firm firm, required String by}) async {
+    final t = state.requireValue.tokens.firstWhere((t) => t.id == id);
+    await change((day) => day.withToken(id, (t) => t.copyWith(got: t.paid + rupees)));
+    await ref.read(moneyProvider(firm).notifier).take(t.name, t.why, rupees, way, by: by, no: t.id);
+  }
+
+  Future<void> discount(String id, int rupees) => change((day) => day.withToken(id, (t) => t.copyWith(less: rupees)));
+
+  /// Something from the price list on top of the visit.
+  Future<void> addLine(String id, String name, int rupees) =>
+      change((day) => day.withToken(id, (t) => t.copyWith(got: t.paid, extras: [...t.extras, (name, rupees)])));
 
   /// To the front. The reason goes into the log with the name of whoever moved it.
   Future<void> moveUp(String id) => change((day) {
@@ -237,13 +277,23 @@ class DeskKeeper extends SampleDesk<DeskDay> {
       change((day) => DeskDay(day.doctors.withOne((d) => d.id == line, (d) => d.running(minutes)), day.tokens));
 
   /// Puts somebody at the end of a queue and answers with the token.
-  Future<String> add(DoctorLine d, String name, String why, {Paid paid = Paid.due}) async {
+  Future<String> add(
+    DoctorLine d,
+    String name,
+    String why, {
+    required int fee,
+    String phone = '',
+    int? age,
+    String? sex,
+  }) async {
     var id = '';
     await change((day) {
       final last = [for (final t in day.of(d)) int.parse(t.id.substring(1))].fold(d.seen, (a, b) => a > b ? a : b);
       id = '${d.id}${last + 1}';
-      final fee = d.childrenOnly ? 600 : 500;
-      return DeskDay(day.doctors, [...day.tokens, Token(id, name, why: why, paid: paid, fee: fee)]);
+      return DeskDay(day.doctors, [
+        ...day.tokens,
+        Token(id, name, why: why, got: 0, fee: fee, phone: phone, age: age, sex: sex),
+      ]);
     });
     return id;
   }

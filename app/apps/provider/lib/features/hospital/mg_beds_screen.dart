@@ -23,18 +23,11 @@ class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
   String _ward = WardBed.three;
   String? _bed;
 
-  /// Gives a free bed to whoever waits first. Somebody who lies in another bed moves, and that bed is cleaned.
+  /// Gives a free bed to whoever waits first. The desk still does the papers of somebody who is new.
   Future<void> _give(WardBed b, BedAsk ask) async {
-    final ward = ref.read(wardProvider.notifier), from = ask.fromBed;
-    final ok = await attempt(() async {
-      if (from == null) {
-        await ward.give(b.no, name: ask.name, age: ask.age, why: ask.why, from: ask.by);
-      } else {
-        await ward.move(from, b.no);
-      }
-      await ref.read(bedAsksProvider.notifier).done(ask.id);
-    });
-    if (ok && mounted) context.toast(context.words.hospitalBedGiven(ask.name, b.no));
+    if (await attempt(() => ref.read(bedAsksProvider.notifier).give(ask, b.no)) && mounted) {
+      context.toast(context.words.hospitalBedGiven(ask.name, b.no));
+    }
   }
 
   Future<void> _clean(WardBed b) async {
@@ -52,10 +45,7 @@ class _MgBedsScreenState extends ConsumerState<MgBedsScreen> with Busy {
   /// The owner looks, the manager decides who lies where.
   bool get _noNames => RoleScope.of(context).seesNumbersOnly;
 
-  /// The urgent ones first, then who waits longest.
-  List<BedAsk> get _asks =>
-      [...?ref.read(bedAsksProvider).value]
-        ..sort((a, b) => a.urgent == b.urgent ? a.at.compareTo(b.at) : (a.urgent ? -1 : 1));
+  List<BedAsk> get _asks => (ref.read(bedAsksProvider).value ?? const <BedAsk>[]).waiting;
 
   List<Widget> _about(BuildContext context, WardBed b, {bool close = false}) {
     final w = context.words;

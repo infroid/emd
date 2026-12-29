@@ -193,43 +193,6 @@ class AppWordsHi extends AppWords {
   String get billingTotal => 'कुल';
 
   @override
-  String billingOff(Object n) {
-    return 'छूट, $n%';
-  }
-
-  @override
-  String get billingDiscount => 'छूट';
-
-  @override
-  String get billingNoDiscount => 'नहीं';
-
-  @override
-  String get billingOwnerYes => 'पहले मालिक की हाँ';
-
-  @override
-  String get billingOwnerAsked => 'मालिक से पूछा गया';
-
-  @override
-  String billingWay(String way) {
-    String _temp0 = intl.Intl.selectLogic(way, {'upi': 'UPI', 'cash': 'नकद', 'card': 'कार्ड', 'other': ''});
-    return '$_temp0';
-  }
-
-  @override
-  String get billingBack => 'पैसे लौटाएँ';
-
-  @override
-  String billingBackSure(Object sum) {
-    return '$sum लौटाएँ?';
-  }
-
-  @override
-  String get billingBackWhat => 'पहले दूसरा व्यक्ति हाँ कहेगा।';
-
-  @override
-  String get billingBackWaits => 'दूसरी हाँ का इंतज़ार';
-
-  @override
   String get billingReceipt => 'रसीद छापें';
 
   @override
@@ -240,39 +203,6 @@ class AppWordsHi extends AppWords {
   @override
   String billingTaken(Object name) {
     return '$name ने दे दिया';
-  }
-
-  @override
-  String billingHave(Object sum) {
-    return '$sum मिल गए';
-  }
-
-  @override
-  String get billingPretend => 'मान लें कि मिल गया';
-
-  @override
-  String get billingHow => 'कैसे दिया';
-
-  @override
-  String billingUpiQr(Object sum) {
-    return '$sum का UPI कोड';
-  }
-
-  @override
-  String get billingGiven => 'दिए';
-
-  @override
-  String get billingChange => 'लौटाएँ';
-
-  @override
-  String billingWayWhat(String way) {
-    String _temp0 = intl.Intl.selectLogic(way, {
-      'upi': 'बैंक की पुष्टि पर बदलेगा।',
-      'cash': 'पहले गिनें, फिर दबाएँ।',
-      'card': 'कार्ड मशीन इस्तेमाल करें।',
-      'other': '',
-    });
-    return '$_temp0';
   }
 
   @override
@@ -444,74 +374,88 @@ class AppWordsHi extends AppWords {
   String get billingArgue => 'वापस माँगें';
 
   @override
-  String get billingDay => 'दिन का हिसाब';
+  String get billingNew => 'नया बिल';
 
   @override
-  String get billingDayClosed => 'दिन बंद हुआ';
+  String get billingNo => 'नंबर';
 
   @override
-  String get billingDayWhat => 'मालिक को आँकड़े मिल गए।';
+  String get billingAt => 'समय';
 
   @override
-  String get billingCollected => 'जमा';
+  String get billingWhatFor => 'किस लिए?';
 
   @override
-  String get billingToClear => 'सुलझाएँ';
+  String get billingAddLine => 'दर सूची से जोड़ें';
 
   @override
-  String get billingDrawer => 'दराज़ में नकद';
+  String get billingTakeOutLine => 'एक लाइन हटाएँ';
 
   @override
-  String get billingCountFirst => 'गिनें';
-
-  @override
-  String get billingRight => 'सही';
-
-  @override
-  String billingList(Object sum) {
-    return 'सूची में $sum';
+  String billingTakeOut(Object name) {
+    return '$name हटाएँ?';
   }
 
   @override
-  String billingGap(Object sum, String way) {
-    String _temp0 = intl.Intl.selectLogic(way, {'more': 'ज़्यादा', 'less': 'कम', 'other': ''});
-    return '$sum $_temp0';
+  String get billingEstimate => 'अनुमान छापें';
+
+  @override
+  String get billingEstimateOut => 'छप गया। अभी कुछ बाकी नहीं।';
+
+  @override
+  String get billingMake => 'बिल बनाएँ';
+
+  @override
+  String get billingAhead => 'एडवांस लें';
+
+  @override
+  String get billingPartOnly => 'केवल एक हिस्सा';
+
+  @override
+  String get billingNoAhead => 'अभी कोई एडवांस नहीं';
+
+  @override
+  String billingNotApproved(Object payer) {
+    return '$payer का जवाब बाकी है';
   }
 
   @override
-  String get billingWhyGap => 'क्यों?';
+  String get billingNothingYet => 'बिल में अभी कुछ नहीं';
 
   @override
-  String billingGapReason(String why) {
-    String _temp0 = intl.Intl.selectLogic(why, {
-      'change': 'गलत छुट्टा',
-      'expense': 'चाय या सामान',
-      'unknown': 'पता नहीं',
-      'other': '',
-    });
-    return '$_temp0';
+  String get billingFinal => 'अंतिम बिल';
+
+  @override
+  String get billingMakeFinal => 'अंतिम बिल बनाएँ';
+
+  @override
+  String billingFinalSure(Object sum) {
+    return 'अंतिम बिल, $sum?';
   }
 
   @override
-  String billingLoose(Object sum) {
-    return 'UPI $sum';
+  String billingFinalTo(Object payer) {
+    return 'यह $payer को जाएगा। इसके बाद कुछ नहीं जुड़ेगा।';
   }
 
   @override
-  String get billingNoBill => 'किसी बिल का नहीं';
+  String get billingFinalDone => 'वार्ड को पता है कि बिल तैयार है';
 
   @override
-  String get billingLooseWhat => '10:42 AM, नाम के अंत में Rao';
+  String get billingPrintFinal => 'अंतिम बिल छापें';
 
   @override
-  String get billingLink => 'जोड़ें';
+  String get billingPrintSoFar => 'अब तक का बिल छापें';
 
   @override
-  String get billingCloseDay => 'दिन बंद करें';
+  String get billingMoveBed => 'दूसरा बेड';
 
   @override
-  String billingItIs(Object sum) {
-    return '$sum हैं';
+  String get billingMoveTo => 'कौन सा बेड?';
+
+  @override
+  String billingMoved(Object name, Object bed) {
+    return '$name अब बेड $bed में हैं';
   }
 
   @override
@@ -2338,58 +2282,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get deskPhone => 'फ़ोन नंबर';
-
-  @override
-  String get deskWho => 'कौन हैं?';
-
-  @override
-  String get deskNeverHere => 'पहली बार आए';
-
-  @override
-  String deskLastHere(Object day) {
-    return 'पिछली बार $day';
-  }
-
-  @override
-  String get deskNewPerson => 'नया व्यक्ति';
-
-  @override
-  String get deskScanAbha => 'ABHA स्कैन करें';
-
-  @override
-  String get deskName => 'नाम';
-
-  @override
-  String get deskAge => 'उम्र';
-
-  @override
-  String get deskFile => 'फ़ाइल';
-
-  @override
-  String get deskTwice => 'शायद सूची में दो बार';
-
-  @override
-  String deskTwiceWhat(Object name) {
-    return '$name, वही उम्र, दूसरा फ़ोन';
-  }
-
-  @override
-  String get deskCompare => 'मिलाएँ';
-
-  @override
-  String get deskSamePerson => 'एक ही व्यक्ति?';
-
-  @override
-  String get deskAskMerge => 'डॉक्टर से जोड़ने को कहें';
-
-  @override
-  String get deskMergeAsked => 'डॉक्टर फ़ैसला करेंगे';
-
-  @override
-  String get deskTwoPeople => 'दो अलग लोग';
-
-  @override
   String get deskChildrenOnly => 'केवल बच्चे';
 
   @override
@@ -2461,37 +2353,9 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get deskHowPaid => 'भुगतान';
-
-  @override
-  String get deskCash => 'नकद';
-
-  @override
-  String deskUpiQr(Object fee) {
-    return '$fee का UPI कोड';
-  }
-
-  @override
-  String get deskUpiWait => 'बैंक की पुष्टि पर भुगतान दिखेगा।';
-
-  @override
-  String get deskCashWhat => 'पहले गिनें, फिर दबाएँ।';
-
-  @override
   String deskGot(Object fee) {
     return '$fee मिले';
   }
-
-  @override
-  String get deskUpiSample => 'मान लें भुगतान हुआ';
-
-  @override
-  String deskCashGot(Object fee) {
-    return 'मुझे $fee मिले';
-  }
-
-  @override
-  String get deskAlreadyPaid => 'पहले ही भुगतान हुआ';
 
   @override
   String get deskRunningLate => 'देर हो रही है';
@@ -2571,15 +2435,10 @@ class AppWordsHi extends AppWords {
   String get deskBook => 'बुक करें';
 
   @override
-  String deskIsBooked(Object name, Object time) {
-    return '$name की बुकिंग हुई, $time';
-  }
-
-  @override
   String get deskMoveTo => 'यहाँ ले जाएँ';
 
   @override
-  String get deskMoveHere => 'मुलाकात बदलें';
+  String get deskMoveHere => 'यहाँ ले जाएँ';
 
   @override
   String deskMovedTo(Object name, Object time) {
@@ -2605,6 +2464,7 @@ class AppWordsHi extends AppWords {
       'tomorrow': 'कल मुलाकात, $about',
       'followUp': 'दिन $about का सवाल',
       'missed': 'आज नहीं आए, $about',
+      'due': '$about बाकी हैं',
       'other': '',
     });
     return '$_temp0';
@@ -2617,6 +2477,7 @@ class AppWordsHi extends AppWords {
       'tomorrow': '“क्या आप कल $about पर आ रहे हैं?”',
       'followUp': '“मुलाकात के बाद तबीयत कैसी है?”',
       'missed': '“क्या नया समय देखें?”',
+      'due': '“$about बाकी हैं। UPI से दे सकते हैं।”',
       'other': '',
     });
     return '$_temp0';
@@ -2631,14 +2492,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get deskReachedShort => 'बात हुई';
-
-  @override
-  String deskReached(Object name) {
-    return '$name को पता है';
-  }
-
-  @override
   String deskTryLater(Object name) {
     return '$name बाद में फिर दिखेंगे';
   }
@@ -2649,93 +2502,15 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get deskDayEnd => 'दिन का हिसाब';
-
-  @override
-  String get deskTakenToday => 'आज मिले';
-
-  @override
-  String get deskByBank => 'बैंक ने पुष्टि की';
-
-  @override
-  String get deskByList => 'सूची के अनुसार';
-
-  @override
-  String get deskStillDue => 'अभी बाकी';
-
-  @override
-  String get deskCounted => 'दराज़ में नकद';
-
-  @override
-  String deskOffBy(Object sum, String way) {
-    String _temp0 = intl.Intl.selectLogic(way, {'more': 'ज़्यादा', 'other': 'कम'});
-    return 'सूची से $sum $_temp0';
-  }
-
-  @override
-  String get deskCloseDay => 'दिन बंद करें';
-
-  @override
-  String get deskWhyOff => 'फ़र्क़ क्यों है?';
-
-  @override
-  String deskOffReason(String why) {
-    String _temp0 = intl.Intl.selectLogic(why, {
-      'change': 'छुट्टे ग़लत दिए',
-      'expense': 'कुछ ख़रीदा गया',
-      'other': 'पता नहीं',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String get deskClosed => 'दिन बंद हुआ';
-
-  @override
-  String get deskClosedWhat => 'मालिक के पास आँकड़े हैं, नाम नहीं।';
-
-  @override
-  String get deskOpenAgain => 'फिर से खोलें';
-
-  @override
   String deskAskedBy(Object doctor) {
     return '$doctor ने कहा';
   }
 
   @override
-  String get deskAskedFor => 'रात भर निगरानी';
-
-  @override
   String get deskBed => 'बेड';
 
   @override
-  String deskBedKind(String kind) {
-    String _temp0 = intl.Intl.selectLogic(kind, {
-      'general': 'सामान्य वार्ड',
-      'shared': 'साझा कमरा',
-      'single': 'अकेला कमरा',
-      'icu': 'ICU',
-      'other': '',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String get deskNoBed => 'कोई खाली नहीं';
-
-  @override
-  String deskBedsFree(Object n) {
-    return '$n खाली';
-  }
-
-  @override
   String get deskWhoPays => 'भुगतान कौन करेगा?';
-
-  @override
-  String get deskInsurance => 'बीमा';
-
-  @override
-  String get deskSelf => 'परिवार';
 
   @override
   String get deskConsent => 'मरीज़ सहमत है';
@@ -2771,9 +2546,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get deskBedADay => 'बेड, एक दिन की दर';
-
-  @override
   String get deskMore => 'और';
 
   @override
@@ -2787,6 +2559,314 @@ class AppWordsHi extends AppWords {
 
   @override
   String get deskClaims => 'क्लेम';
+
+  @override
+  String get deskReceipt => 'रसीद';
+
+  @override
+  String get deskPartOnly => 'एक हिस्सा लें';
+
+  @override
+  String get deskPartWhat => 'बाकी रकम बाकी रहेगी';
+
+  @override
+  String get deskVisitToday => 'आज की मुलाकात';
+
+  @override
+  String deskCancelPaid(Object sum) {
+    return '$sum मिले थे। मालिक से लौटाने को पूछा जाएगा।';
+  }
+
+  @override
+  String get deskNewTime => 'नया समय';
+
+  @override
+  String get deskPersonWhat => 'नंबर, मुलाकातें, कॉपी';
+
+  @override
+  String get deskFind => 'मरीज़ खोजें';
+
+  @override
+  String get deskFindHint => 'नाम, फ़ोन या टोकन';
+
+  @override
+  String get deskFoundNobody => 'कोई नहीं मिला';
+
+  @override
+  String get deskHereNow => 'अभी यहाँ';
+
+  @override
+  String deskFound(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n लोग', one: '1 व्यक्ति');
+    return '$_temp0';
+  }
+
+  @override
+  String deskInQueue(Object token) {
+    return 'कतार में, $token';
+  }
+
+  @override
+  String get deskOnWard => 'वार्ड में';
+
+  @override
+  String deskWardBed(Object ward, Object bed) {
+    return '$ward, बेड $bed';
+  }
+
+  @override
+  String get deskFindLogged => 'हर खोज दर्ज होती है।';
+
+  @override
+  String get deskPassPrint => 'पास छापें';
+
+  @override
+  String deskPassPrinted(Object name) {
+    return '$name का पास छपा';
+  }
+
+  @override
+  String get deskPassAsk => 'पहले पूछें कि वे कौन हैं';
+
+  @override
+  String get deskPassWho => 'मिलने वाले का नाम';
+
+  @override
+  String get deskPassHours => 'मिलने का समय';
+
+  @override
+  String deskPassFromTo(Object from, Object to) {
+    return '$from से $to';
+  }
+
+  @override
+  String get deskPassPeople => 'एक बार में लोग';
+
+  @override
+  String get deskPatient => 'मरीज़';
+
+  @override
+  String get deskOpenBooking => 'बुक है। बदलने को दबाएँ।';
+
+  @override
+  String deskFileNo(Object no) {
+    return 'फ़ाइल $no';
+  }
+
+  @override
+  String get deskComesWith => 'साथ आते हैं';
+
+  @override
+  String deskCopyFor(Object name) {
+    return '$name के रिकॉर्ड की कॉपी';
+  }
+
+  @override
+  String get deskCopyAtDesk => 'डेस्क पर माँगी';
+
+  @override
+  String get deskOneBooking => 'पहले से बुक है';
+
+  @override
+  String deskBookedAlready(Object day, Object time) {
+    return '$day, $time। यह नए समय पर जाएगी।';
+  }
+
+  @override
+  String get deskMoveVisit => 'मुलाकात बदलें';
+
+  @override
+  String deskCancelOf(Object name) {
+    return '$name की मुलाकात रद्द करें?';
+  }
+
+  @override
+  String get deskWhichDay => 'कौन सा दिन?';
+
+  @override
+  String get deskBookedTitle => 'बुक हो गई';
+
+  @override
+  String get deskSlotFree => 'यह समय फिर खाली है';
+
+  @override
+  String get deskSlipQr => 'बुकिंग का कोड';
+
+  @override
+  String get deskSlipWhat => 'डेस्क पर दिखाएँ, लिखना नहीं पड़ेगा।';
+
+  @override
+  String get deskCallsIfChanged => 'बदलाव पर इसी नंबर पर कॉल होगी';
+
+  @override
+  String get deskMoveOrCancel => 'बदलें या रद्द करें';
+
+  @override
+  String get deskOtherDay => 'दूसरा दिन';
+
+  @override
+  String get deskBookingFor => 'इनके लिए समय चुनें';
+
+  @override
+  String get deskBookingForOther => 'किसी और के लिए बुक करें';
+
+  @override
+  String get deskClosedThen => 'इस दिन बंद';
+
+  @override
+  String deskCallEnd(String end) {
+    String _temp0 = intl.Intl.selectLogic(end, {
+      'reached': 'बात हुई',
+      'coming': 'आ रहे हैं',
+      'notComing': 'नहीं आएँगे',
+      'newTime': 'नया समय',
+      'better': 'बेहतर',
+      'same': 'वैसा ही',
+      'worse': 'बदतर',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get deskCallSaved => 'लिख लिया';
+
+  @override
+  String deskFreed(Object time) {
+    return 'कल $time फिर खाली है';
+  }
+
+  @override
+  String deskByPhone(Object phone) {
+    return 'फ़ोन पर, +91 $phone';
+  }
+
+  @override
+  String get deskDoctorKnows => 'डॉक्टर उन्हें कॉल करेंगे';
+
+  @override
+  String deskWorseTitle(Object name) {
+    return '$name की तबीयत बिगड़ी';
+  }
+
+  @override
+  String get deskWorseTell => 'डॉक्टर को बताएँ';
+
+  @override
+  String get deskWorseDanger => 'साँस या होश नहीं? 112';
+
+  @override
+  String get deskWorseNoAdvice => 'खुद सलाह न दें';
+
+  @override
+  String get deskWorseWords => 'उनके शब्दों में';
+
+  @override
+  String get deskWorseHint => 'कल रात से फिर बुखार';
+
+  @override
+  String get deskNobodyToAdmit => 'बेड के लिए कोई नहीं';
+
+  @override
+  String get deskNobodyToAdmitWhat => 'डॉक्टर अपने ऐप से बेड माँगते हैं।';
+
+  @override
+  String get deskPapersMissing => 'कागज़ बाकी';
+
+  @override
+  String get deskPapersWhat => 'बेड मिला। परिवार और भुगतान बाकी।';
+
+  @override
+  String get deskEmergency => 'बिना अनुरोध आपातकाल';
+
+  @override
+  String get deskEmergencyRoom => 'आपातकालीन कक्ष';
+
+  @override
+  String get deskEmergencyName => 'नाम, जितना पता हो';
+
+  @override
+  String get deskEmergencyNameHint => 'या: अज्ञात पुरुष';
+
+  @override
+  String get deskEmergencyAge => 'उम्र, लगभग';
+
+  @override
+  String get deskEmergencyWhy => 'क्या हुआ, लिखें';
+
+  @override
+  String deskStep(Object n, Object all) {
+    return '$all में से चरण $n';
+  }
+
+  @override
+  String deskWardFull(Object ward) {
+    return '$ward में कोई बेड खाली नहीं। दूसरा वार्ड चुनें।';
+  }
+
+  @override
+  String deskBedNo(Object no) {
+    return 'बेड $no';
+  }
+
+  @override
+  String get deskADay => 'एक दिन';
+
+  @override
+  String get deskPapersLater => 'कागज़ बाद में';
+
+  @override
+  String get deskAdmitDone => 'भर्ती करें';
+
+  @override
+  String get deskRelative => 'साथ कौन है';
+
+  @override
+  String get deskRelativePhone => 'उनका फ़ोन नंबर';
+
+  @override
+  String get deskCardSeen => 'मैंने पहचान पत्र देखा';
+
+  @override
+  String get deskCardSeenWhat => 'नंबर नहीं रखा जाता।';
+
+  @override
+  String get deskPolice => 'पुलिस का मामला';
+
+  @override
+  String get deskPoliceWhat => 'हादसा, ज़हर, जलना या हिंसा।';
+
+  @override
+  String get deskPoliceNext => 'डॉक्टर पुलिस नोट लिखते हैं। इलाज चलता रहता है।';
+
+  @override
+  String deskPayer(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'family': 'परिवार',
+      'insurer': 'बीमा',
+      'government': 'PM-JAY',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get deskAdvance => 'एडवांस, रुपये में';
+
+  @override
+  String get deskAdvanceWhat => 'खाली रह सकता है। इलाज इसके लिए नहीं रुकता।';
+
+  @override
+  String get deskWhichInsurer => 'कौन सी बीमा कंपनी';
+
+  @override
+  String get deskPolicy => 'पॉलिसी नंबर';
+
+  @override
+  String get deskPolicyNeeded => 'बीमा चुनें और नंबर लिखें';
+
+  @override
+  String get deskSchemeWhat => 'योजना कार्ड देखें। अस्पताल क्लेम भेजता है।';
 
   @override
   String get entryApp => 'EMD Clinic';
@@ -5517,6 +5597,7 @@ class AppWordsHi extends AppWords {
   String ownerAsk(String kind) {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'refund': 'रिफ़ंड',
+      'discount': 'छूट',
       'access': 'EMD देखना चाहता है',
       'stock': 'स्टॉक सुधार',
       'copy': 'रिकॉर्ड की कॉपी',
@@ -5541,7 +5622,7 @@ class AppWordsHi extends AppWords {
   String get ownerThousands => 'हज़ार रुपये रोज़';
 
   @override
-  String get ownerWait => 'आम इंतज़ार';
+  String get ownerWait => 'अभी इंतज़ार';
 
   @override
   String ownerSeenBy(Object n) {
@@ -5552,7 +5633,7 @@ class AppWordsHi extends AppWords {
   String get ownerMin => 'मिनट';
 
   @override
-  String get ownerYesOrNo => 'हाँ या ना';
+  String get ownerYesOrNo => 'हाँ या नहीं';
 
   @override
   String get ownerNothing => 'आपके लिए कुछ नहीं रुका';
@@ -5766,6 +5847,10 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.selectLogic(group, {
       'visits': 'मुलाकातें',
       'care': 'देखभाल',
+      'tests': 'जाँचें',
+      'beds': 'बेड',
+      'theatre': 'ऑपरेशन',
+      'packages': 'पैकेज',
       'papers': 'काग़ज़',
       'other': '',
     });
@@ -5785,12 +5870,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get ownerPriceWhen => 'शुरू हो चुके बिल पर पुरानी क़ीमत रहेगी।';
-
-  @override
-  String get ownerLess => 'क़ीमत कम करें';
-
-  @override
-  String get ownerMore => 'क़ीमत बढ़ाएँ';
 
   @override
   String get ownerSeePage => 'पेज देखें';
@@ -5905,9 +5984,6 @@ class AppWordsHi extends AppWords {
   String get ownerExportWhat => 'एक फ़ाइल, कभी भी, मुफ़्त';
 
   @override
-  String get ownerNotInSample => 'इस नमूने में नहीं है';
-
-  @override
   String get ownerLook => 'देखने लायक';
 
   @override
@@ -5944,6 +6020,394 @@ class AppWordsHi extends AppWords {
 
   @override
   String get ownerRequests => 'वार्ड के अनुरोध';
+
+  @override
+  String get ownerEachPayment => 'हर भुगतान';
+
+  @override
+  String get ownerWhereFrom => 'कहाँ से आया';
+
+  @override
+  String get ownerParts => 'विभाग के हिसाब से';
+
+  @override
+  String ownerPart(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'visits': 'ओपीडी',
+      'stays': 'वार्ड',
+      'pharmacy': 'फ़ार्मेसी',
+      'lab': 'लैब, स्कैन',
+      'insurers': 'बीमा कंपनियाँ',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ownerClaims => 'क्लेम जिनका पैसा बाकी है';
+
+  @override
+  String get ownerLate => 'देरी';
+
+  @override
+  String get ownerTakenPage => 'मिले पैसे';
+
+  @override
+  String get ownerFile => 'फ़ाइल में सेव करें';
+
+  @override
+  String get ownerFileMade => 'फ़ाइल बन गई, Excel में खुलेगी';
+
+  @override
+  String ownerThanBefore(String by, Object sum, String long) {
+    String _temp0 = intl.Intl.selectLogic(long, {
+      'day': 'पिछले हफ़्ते के इसी दिन से',
+      'week': 'पिछले हफ़्ते से',
+      'other': 'पिछले महीने से',
+    });
+    String _temp1 = intl.Intl.selectLogic(by, {'less': '$sum कम', 'other': '$sum ज़्यादा'});
+    return '$_temp0 $_temp1';
+  }
+
+  @override
+  String get ownerNoPayments => 'कोई भुगतान नहीं';
+
+  @override
+  String ownerTimes(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n बार', one: 'एक बार');
+    return '$_temp0';
+  }
+
+  @override
+  String get ownerWhoTook => 'किसने लिया';
+
+  @override
+  String get ownerTookIt => 'इन्होंने लिया';
+
+  @override
+  String ownerMoreOf(Object n) {
+    return '$n और';
+  }
+
+  @override
+  String get ownerWentBack => 'वापस गए';
+
+  @override
+  String get ownerNoUndo => 'कोई लाइन नहीं बदलती। ग़लती पर नई लाइन बनती है।';
+
+  @override
+  String get ownerHowLong => 'कितना समय';
+
+  @override
+  String get ownerSpanWeek => 'हफ़्ता';
+
+  @override
+  String get ownerEarlier => 'पहले';
+
+  @override
+  String get ownerLater => 'बाद में';
+
+  @override
+  String ownerFromTo(Object from, Object to) {
+    return '$from से $to';
+  }
+
+  @override
+  String get ownerNoDue => 'किसी का कुछ बाकी नहीं';
+
+  @override
+  String ownerOwing(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n लोग', one: '1 व्यक्ति');
+    return '$_temp0';
+  }
+
+  @override
+  String ownerSinceDays(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n दिन से', one: 'कल से');
+    return '$_temp0';
+  }
+
+  @override
+  String ownerBillNo(Object no) {
+    return 'बिल $no';
+  }
+
+  @override
+  String get ownerDueWhat => 'डेस्क माँगता है। आप केवल देखते हैं।';
+
+  @override
+  String get ownerDeskCalls => 'डेस्क उन्हें कॉल करेगा';
+
+  @override
+  String get ownerRemindOld => 'डेस्क से कॉल कराएँ';
+
+  @override
+  String ownerDaysSoFar(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'अब तक $n दिन', one: 'अब तक 1 दिन');
+    return '$_temp0';
+  }
+
+  @override
+  String get ownerAccountant => 'अकाउंटेंट के लिए फ़ाइल';
+
+  @override
+  String get ownerLeft => 'अब तक बचा';
+
+  @override
+  String get ownerShort => 'अब तक कम';
+
+  @override
+  String get ownerCameIn => 'आए';
+
+  @override
+  String get ownerWentOut => 'गए';
+
+  @override
+  String get ownerCameInFrom => 'कहाँ से आए';
+
+  @override
+  String get ownerWentOutFor => 'कहाँ गए';
+
+  @override
+  String get ownerShares => 'आने वाले डॉक्टरों का हिस्सा';
+
+  @override
+  String ownerShareOf(Object name) {
+    return '$name का हिस्सा';
+  }
+
+  @override
+  String ownerShareLine(Object percent, Object n) {
+    return '$n मुलाकातों का $percent%';
+  }
+
+  @override
+  String get ownerDecided => 'फ़ैसले';
+
+  @override
+  String get ownerNoDecided => 'अभी कोई फ़ैसला नहीं';
+
+  @override
+  String get ownerYes => 'हाँ';
+
+  @override
+  String get ownerNo => 'नहीं';
+
+  @override
+  String ownerAskedIt(Object name) {
+    return '$name ने पूछा';
+  }
+
+  @override
+  String get ownerYouYes => 'आपने हाँ कहा';
+
+  @override
+  String get ownerYouNo => 'आपने मना किया';
+
+  @override
+  String get ownerMoneyBack => 'पैसे वापस गए';
+
+  @override
+  String get ownerDaysOff => 'छुट्टी';
+
+  @override
+  String ownerLeaveYes(Object name) {
+    return '$name को छुट्टी मिली';
+  }
+
+  @override
+  String get ownerFirstDay => 'पहला दिन';
+
+  @override
+  String get ownerLastDay => 'आख़िरी दिन';
+
+  @override
+  String get ownerTakesOver => 'शिफ़्ट लेंगे';
+
+  @override
+  String get ownerPerson => 'स्टाफ़ में से एक';
+
+  @override
+  String get ownerPhone => 'फ़ोन';
+
+  @override
+  String ownerCalls(Object name) {
+    return '$name को कॉल';
+  }
+
+  @override
+  String ownerHereSince(Object time) {
+    return '$time से यहाँ';
+  }
+
+  @override
+  String ownerWeekHere(num here, num away) {
+    String _temp0 = intl.Intl.pluralLogic(
+      away,
+      locale: localeName,
+      other: '$away दिन नहीं आए',
+      zero: 'कोई दिन नहीं छूटा',
+    );
+    return 'इस हफ़्ते $here दिन यहाँ, $_temp0';
+  }
+
+  @override
+  String get ownerWhichDays => 'कौन से दिन';
+
+  @override
+  String get ownerFrom => 'कब से';
+
+  @override
+  String get ownerTo => 'कब तक';
+
+  @override
+  String get ownerHeld => 'साइन इन रुका है';
+
+  @override
+  String get ownerHeldWhat => 'आपकी अनुमति तक वे ऐप नहीं खोल सकते।';
+
+  @override
+  String ownerHeldNow(Object name) {
+    return '$name अभी ऐप नहीं खोल सकते';
+  }
+
+  @override
+  String ownerBackIn(Object name) {
+    return '$name फिर साइन इन कर सकते हैं';
+  }
+
+  @override
+  String get ownerLetIn => 'अनुमति दें';
+
+  @override
+  String get ownerStopSignIn => 'साइन इन रोकें';
+
+  @override
+  String get ownerPriceAdd => 'क़ीमत जोड़ें';
+
+  @override
+  String ownerPriceSoon(Object price, Object day) {
+    return '$day से $price';
+  }
+
+  @override
+  String ownerAgreed(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n तय दरें', one: '1 तय दर');
+    return '$_temp0';
+  }
+
+  @override
+  String ownerAgreedWith(Object payer) {
+    return '$payer देता है';
+  }
+
+  @override
+  String ownerPriceOff(Object name) {
+    return '$name को सूची से हटाएँ?';
+  }
+
+  @override
+  String get ownerPriceOffWhat => 'पुराने बिल वैसे ही रहेंगे।';
+
+  @override
+  String get ownerPriceTakeOff => 'सूची से हटाएँ';
+
+  @override
+  String get ownerPriceHint => 'जैसे नेबुलाइज़र';
+
+  @override
+  String get ownerPriceThere => 'यह सूची में पहले से है';
+
+  @override
+  String ownerPriceNow(Object price) {
+    return 'अभी $price';
+  }
+
+  @override
+  String get ownerPriceOnPage => 'वेब पेज पर दिखाएँ';
+
+  @override
+  String get ownerKind => 'प्रकार';
+
+  @override
+  String get ownerEveryone => 'सब लोग';
+
+  @override
+  String get ownerAnyDay => 'कोई भी दिन';
+
+  @override
+  String get ownerWhere => 'कहाँ';
+
+  @override
+  String get ownerWatchWhy => 'आम से ज़्यादा, और ड्यूटी पर नहीं। पहले उनसे बात करें।';
+
+  @override
+  String get ownerNoPriceYet => 'अस्पताल की क़ीमत अभी तय नहीं है।';
+
+  @override
+  String get ownerPriceOpen => 'क़ीमतें अंतिम नहीं हैं।';
+
+  @override
+  String get ownerFilesComing => 'फ़ाइलें बन रही हैं';
+
+  @override
+  String ownerFilesWhat(Object time) {
+    return '$time माँगा। तैयार होने पर सूचना मिलेगी।';
+  }
+
+  @override
+  String get ownerFilesSafe => 'केवल आपकी पासकी से खुलेंगी, 7 दिन बाद हट जाएँगी।';
+
+  @override
+  String get ownerExportTitle => 'सब कुछ, खुलने वाली फ़ाइलों में';
+
+  @override
+  String get ownerExportReady => 'मुफ़्त, कभी भी।';
+
+  @override
+  String ownerDataPart(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'patients': 'मरीज़ और मुलाकातें',
+      'papers': 'पर्चे, रिपोर्ट',
+      'money': 'पैसे',
+      'log': 'किसने क्या किया',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String ownerDataKind(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {
+      'patients': 'FHIR और Excel',
+      'papers': 'PDF',
+      'money': 'Excel',
+      'log': 'Excel',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ownerMakeFiles => 'फ़ाइलें बनाएँ';
+
+  @override
+  String get ownerPayNote => 'आज़माने में कोई पैसा नहीं लगता।';
+
+  @override
+  String get ownerHowOften => 'कितनी बार';
+
+  @override
+  String get ownerEachMonth => 'हर महीने';
+
+  @override
+  String get ownerEachYear => 'हर साल';
+
+  @override
+  String get ownerByItself => 'अपने आप जाता है';
+
+  @override
+  String get ownerToBeSet => 'तय होना है';
 
   @override
   String get papersPrescription => 'पर्चा';
@@ -8258,6 +8722,42 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get visitsNew => 'मुलाकात जोड़ें';
+
+  @override
+  String get visitsWhatFor => 'किस लिए?';
+
+  @override
+  String get visitsOrderedWhat => 'नर्स घर पर पर्चा देखेगी';
+
+  @override
+  String get visitsNeedsOrder => 'इसके लिए डॉक्टर का आदेश चाहिए';
+
+  @override
+  String get visitsWhere => 'कहाँ';
+
+  @override
+  String get visitsWhereHint => 'घर, गली, इलाका';
+
+  @override
+  String get visitsWhereNeeded => 'पता लिखें';
+
+  @override
+  String get visitsNewWhen => 'आज का समय';
+
+  @override
+  String get visitsChooseTime => 'चुनें';
+
+  @override
+  String get visitsWriteDown => 'लिख लें';
+
+  @override
+  String get visitsWritten => 'बोर्ड पर आ गई। किसी को सौंपें।';
+
+  @override
+  String get visitsWhoOrdered => 'किस डॉक्टर ने कहा?';
+
+  @override
   String get walkIn => 'बिना बुकिंग';
 
   @override
@@ -9130,4 +9630,310 @@ class AppWordsHi extends AppWords {
 
   @override
   String get no => 'नहीं';
+
+  @override
+  String get rupeesWord => 'रुपये';
+
+  @override
+  String get spendAdd => 'ख़र्च जोड़ें';
+
+  @override
+  String get spendFromDrawer => 'दराज़ से दिया';
+
+  @override
+  String get spendWhat => 'किसलिए';
+
+  @override
+  String get spendHint => 'जैसे कूरियर';
+
+  @override
+  String spentOn(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'pay': 'स्टाफ़ का वेतन',
+      'supplies': 'दवाएँ, सामान',
+      'rent': 'किराया',
+      'power': 'बिजली',
+      'repair': 'मरम्मत',
+      'small': 'छोटे ख़र्च',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get whoPhone => 'फ़ोन नंबर';
+
+  @override
+  String get whoIsIt => 'कौन हैं?';
+
+  @override
+  String get whoNeverHere => 'पहली बार आए';
+
+  @override
+  String whoLastHere(Object day) {
+    return 'पिछली बार $day';
+  }
+
+  @override
+  String get whoNew => 'नया व्यक्ति';
+
+  @override
+  String get whoScanAbha => 'ABHA स्कैन करें';
+
+  @override
+  String get whoTwice => 'शायद सूची में दो बार';
+
+  @override
+  String whoTwiceWhat(Object name) {
+    return '$name, वही उम्र, दूसरा फ़ोन';
+  }
+
+  @override
+  String get whoCompare => 'मिलाएँ';
+
+  @override
+  String get whoSame => 'एक ही व्यक्ति?';
+
+  @override
+  String get whoAskMerge => 'डॉक्टर से जोड़ने को कहें';
+
+  @override
+  String get whoMergeAsked => 'डॉक्टर फ़ैसला करेंगे';
+
+  @override
+  String get whoTwoPeople => 'दो अलग लोग';
+
+  @override
+  String get whoName => 'नाम';
+
+  @override
+  String get whoAge => 'उम्र';
+
+  @override
+  String get whoFile => 'फ़ाइल';
+
+  @override
+  String payWay(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'upi': 'UPI',
+      'cash': 'नकद',
+      'card': 'कार्ड',
+      'bank': 'बैंक',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get payHow => 'कैसे दिया';
+
+  @override
+  String payQr(Object sum) {
+    return '$sum का UPI कोड';
+  }
+
+  @override
+  String get payGiven => 'दिए';
+
+  @override
+  String get payChange => 'लौटाएँ';
+
+  @override
+  String payWayWhat(String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {
+      'upi': 'बैंक की पुष्टि पर बदलेगा।',
+      'cash': 'पहले गिनें, फिर दबाएँ।',
+      'card': 'कार्ड मशीन इस्तेमाल करें।',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String payHave(Object sum) {
+    return '$sum मिल गए';
+  }
+
+  @override
+  String get payPretend => 'मान लें कि मिल गया';
+
+  @override
+  String get discount => 'छूट';
+
+  @override
+  String get discountNone => 'नहीं';
+
+  @override
+  String get discountOwner => 'पहले मालिक की हाँ';
+
+  @override
+  String discountOf(Object n) {
+    return 'छूट, $n%';
+  }
+
+  @override
+  String get backTitle => 'पैसे लौटाएँ';
+
+  @override
+  String get backAsked => 'मालिक से पूछा गया';
+
+  @override
+  String get pricePick => 'दर सूची';
+
+  @override
+  String get pricePickHint => 'जाँच, मुलाकात या देखभाल';
+
+  @override
+  String get pricePickNone => 'दर सूची में नहीं';
+
+  @override
+  String get backHow => 'कितना';
+
+  @override
+  String backPart(String part) {
+    String _temp0 = intl.Intl.selectLogic(part, {'all': 'पूरा', 'half': 'आधा', 'other': 'अन्य'});
+    return '$_temp0';
+  }
+
+  @override
+  String backTooMuch(Object sum) {
+    return 'केवल $sum मिले थे';
+  }
+
+  @override
+  String backReason(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'notSeen': 'डॉक्टर से नहीं मिले',
+      'twice': 'दो बार दिया',
+      'wrong': 'ग़लत रकम',
+      'other': 'अन्य',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get backAsk => 'मालिक से पूछें';
+
+  @override
+  String get backOwner => 'पहले मालिक की हाँ';
+
+  @override
+  String get backWaits => 'मालिक का इंतज़ार';
+
+  @override
+  String get backWent => 'वापस गए';
+
+  @override
+  String discountWhy(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'poor': 'पूरा नहीं दे सकते',
+      'staff': 'यहाँ काम करते हैं',
+      'often': 'अक्सर आते हैं',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tillEnd => 'दिन का हिसाब';
+
+  @override
+  String get tillOpenAgain => 'फिर से खोलें';
+
+  @override
+  String get tillClosed => 'दिन बंद हुआ';
+
+  @override
+  String get tillClosedWhat => 'मालिक को यही आँकड़े दिखते हैं।';
+
+  @override
+  String get tillTaken => 'जमा';
+
+  @override
+  String get tillToClear => 'सुलझाएँ';
+
+  @override
+  String get tillDrawer => 'दराज़ में नकद';
+
+  @override
+  String get tillCountFirst => 'गिनें';
+
+  @override
+  String get tillRight => 'सही';
+
+  @override
+  String tillList(Object sum) {
+    return 'सूची में $sum';
+  }
+
+  @override
+  String tillGap(Object sum, String way) {
+    String _temp0 = intl.Intl.selectLogic(way, {'more': 'ज़्यादा', 'less': 'कम', 'other': ''});
+    return '$sum $_temp0';
+  }
+
+  @override
+  String get tillWhyGap => 'क्यों?';
+
+  @override
+  String tillGapReason(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'change': 'गलत छुट्टा',
+      'expense': 'चाय या सामान',
+      'unknown': 'पता नहीं',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String tillLoose(Object sum) {
+    return 'UPI $sum';
+  }
+
+  @override
+  String get tillNoBill => 'किसी बिल का नहीं';
+
+  @override
+  String tillLooseWhat(Object time, Object name) {
+    return '$time, नाम के अंत में $name';
+  }
+
+  @override
+  String get tillClose => 'दिन बंद करें';
+
+  @override
+  String tillItIs(Object sum) {
+    return '$sum हैं';
+  }
+
+  @override
+  String get tillNoFit => 'इस रकम का कोई खुला बिल नहीं';
+
+  @override
+  String tillLinked(Object name) {
+    return 'अब यह $name का है';
+  }
+
+  @override
+  String get tillDue => 'अभी बाकी';
+
+  @override
+  String get tillPassOn => 'दराज़ सौंपें';
+
+  @override
+  String get tillPassTo => 'अब किसके पास';
+
+  @override
+  String get tillPassBoth => 'हम दोनों ने गिना';
+
+  @override
+  String tillPassed(Object name) {
+    return 'दराज़ अब $name के पास है';
+  }
+
+  @override
+  String tillPassLast(Object name, Object time, Object sum) {
+    return '$name ने $time पर $sum के साथ ली';
+  }
 }

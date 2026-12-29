@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'owner_controller.dart';
+import '../../shared/money_book.dart';
+import '../../shared/prices.dart';
+import '../../shared/role.dart';
 
 /// The page of the clinic on the web: facts, fees and free times. Praise is not allowed on it, and it says which word has to go.
 class OwSiteScreen extends ConsumerStatefulWidget {
@@ -20,20 +22,20 @@ class _OwSiteScreenState extends ConsumerState<OwSiteScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words;
+    final w = context.words, firm = RoleScope.of(context).firm;
     return CarePage(
       w.ownerSite,
-      value: ref.watch(ownerDayProvider),
-      retry: () => ref.invalidate(ownerDayProvider),
+      value: ref.watch(pricesProvider(firm)),
+      retry: () => ref.invalidate(pricesProvider(firm)),
       acts: [Act(w.ownerSeePage, EmdIcons.boxArrowUpRight, () => context.toast(w.ownerSeePageWhat))],
-      panes: (context, _) => [
+      panes: (context, prices) => [
         Pane([
           EmdSlab(
             children: [
               EmdRow(
                 w.ownerLive,
                 obj: Obj.website,
-                sub: 'clinic.example.com/nair',
+                sub: firm == Firm.own ? 'clinic.example.com/nair' : 'clinic.example.com/asha',
                 end: EmdSwitch(label: w.ownerLive, on: _live, onChanged: (on) => setState(() => _live = on)),
               ),
             ],
@@ -55,8 +57,13 @@ class _OwSiteScreenState extends ConsumerState<OwSiteScreen> {
           EmdSection(w.ownerOnPage, first: context.wide),
           EmdSlab(
             children: [
-              EmdRow(w.ownerHours, icon: EmdIcons.clock, onPressed: () => _to('suHours')),
-              EmdRow(w.ownerPrices, icon: EmdIcons.tag, onPressed: () => _to('owPrices')),
+              if (firm != Firm.hospital) EmdRow(w.ownerHours, icon: EmdIcons.clock, onPressed: () => _to('suHours')),
+              EmdRow(
+                w.ownerPrices,
+                icon: EmdIcons.tag,
+                value: '${prices.where((p) => p.onPage).length}',
+                onPressed: () => _to('owPrices'),
+              ),
               EmdRow(
                 w.ownerAbout,
                 icon: EmdIcons.chatText,

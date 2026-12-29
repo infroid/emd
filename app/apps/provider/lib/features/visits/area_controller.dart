@@ -117,8 +117,11 @@ class OnRoad {
 /// A visit at home that nobody has yet. The desk sees who, where and when, never a record.
 @immutable
 class HomeOpen {
-  const HomeOpen(this.name, this.area, this.at, this.work);
-  final String name, area;
+  const HomeOpen(this.name, this.area, this.at, this.work, {this.phone = '', this.orderedBy});
+  final String name, area, phone;
+
+  /// The doctor who ordered an injection, a drip or a blood sample. Null: this work needs no order.
+  final String? orderedBy;
   final int at;
   final HomeWork work;
 }
@@ -150,6 +153,10 @@ class HomeBoardDesk extends SampleDesk<HomeBoard> {
 
   /// A check by a doctor goes to a doctor, the rest to a nurse.
   static bool fits(OnRoad who, HomeOpen visit) => who.doctor == (visit.work == HomeWork.check);
+
+  /// Somebody called and wants a visit today.
+  Future<void> add(HomeOpen visit) =>
+      change((b) => HomeBoard([...b.open, visit]..sort((x, y) => x.at.compareTo(y.at)), b.team));
 
   Future<void> give(HomeOpen visit, OnRoad who) =>
       change((b) => HomeBoard([...b.open]..remove(visit), b.team.withOne((t) => t.name == who.name, (t) => t.oneMore)));

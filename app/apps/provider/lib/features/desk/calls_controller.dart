@@ -2,6 +2,9 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/calls.dart' as doctors;
+import '../../shared/money_book.dart';
+import '../../shared/people.dart';
 import '../../shared/sample_desk.dart';
 
 /// Why the desk calls somebody: people without the app hear by phone what the others get as a message.
@@ -9,13 +12,22 @@ enum CallKind {
   late(Obj.clock),
   tomorrow(Obj.calendar),
   followUp(Obj.chat),
-  missed(Obj.people);
+  missed(Obj.people),
+  due(Obj.receipt);
 
   const CallKind(this.obj);
   final Obj obj;
+
+  /// How such a call can end, apart from "no answer".
+  List<CallEnd> get ends => switch (this) {
+    tomorrow => const [CallEnd.coming, CallEnd.notComing],
+    followUp => const [CallEnd.better, CallEnd.same, CallEnd.worse],
+    missed => const [CallEnd.newTime, CallEnd.reached],
+    late || due => const [CallEnd.reached],
+  };
 }
 
-enum CallEnd { open, reached, noAnswer }
+enum CallEnd { open, noAnswer, reached, coming, notComing, newTime, better, same, worse }
 
 @immutable
 class DeskCall {
@@ -23,16 +35,32 @@ class DeskCall {
   final String id, name, phone;
   final CallKind kind;
 
-  /// The time or the day it is about.
+  /// The time, the day or the sum it is about.
   final String about;
   final CallEnd end;
   final int tries;
+  bool get isOver => end != CallEnd.open && end != CallEnd.noAnswer;
 
   DeskCall ended(CallEnd end) =>
       DeskCall(id, name, phone, kind, about, end: end, tries: end == CallEnd.noAnswer ? tries + 1 : tries);
 }
 
 final callsProvider = AsyncNotifierProvider<CallsKeeper, List<DeskCall>>(CallsKeeper.new);
+
+/// The calls of today, with those who owe something and are to be reminded.
+final openCallsProvider = Provider.family<AsyncValue<List<DeskCall>>, Firm>((ref, firm) {
+  final due = ref.watch(moneyProvider(firm)).value?.due ?? const <OpenDue>[];
+  final people = ref.watch(peopleProvider).value ?? const <Person>[];
+  return ref.watch(callsProvider).whenData((all) {
+    final known = {for (final c in all) c.id};
+    return [
+      ...all,
+      for (final d in due)
+        if (d.reminded && !known.contains('due ${d.no}'))
+          DeskCall('due ${d.no}', d.who, people.named(d.who)?.phone ?? '', CallKind.due, '₹${d.rupees}'),
+    ];
+  });
+});
 
 class CallsKeeper extends SampleDesk<List<DeskCall>> {
   @override
@@ -46,5 +74,20 @@ class CallsKeeper extends SampleDesk<List<DeskCall>> {
   @override
   List<DeskCall> empty() => const [];
 
-  Future<void> end(String id, CallEnd end) => change((all) => all.withOne((c) => c.id == id, (c) => c.ended(end)));
+  Future<void> end(DeskCall call, CallEnd end) => change(
+    (all) => [
+      for (final c in all)
+        if (c.id != call.id) c,
+      call.ended(end),
+    ],
+  );
+
+  /// Somebody feels worse after the visit. The doctor gets it as a call, in the words of the patient.
+  Future<void> worse(DeskCall call, String words, {required String from, required String where}) async {
+    await ref.read(doctors.callsProvider.future);
+    await ref
+        .read(doctors.callsProvider.notifier)
+        .call('phone ${call.id}', patient: call.name, what: words, where: where, from: from);
+    await end(call, CallEnd.worse);
+  }
 }

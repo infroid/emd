@@ -89,15 +89,15 @@ class DutyKeeper extends SampleDesk<Duty> {
   static const free = ['Joel Mathew', 'Rita Dsouza', 'Nikhil Jadhav'];
 
   @override
-  Duty filled() => const Duty(
-    [
+  Duty filled() => Duty(
+    const [
       (ward: 'ER', shifts: {_m: (3, 3), _e: (3, 3), _n: (2, 2)}),
       (ward: 'General', shifts: {_m: (5, 5), _e: (4, 4), _n: (3, 3)}),
       (ward: 'Ward 3', shifts: {_m: (4, 4), _e: (4, 4), _n: (3, 3)}),
       (ward: 'ICU', shifts: {_m: (4, 4), _e: (4, 4), _n: (3, 4)}),
       (ward: 'Theatre', shifts: {_m: (5, 5), _e: (3, 3), _n: (1, 1)}),
     ],
-    roster: [
+    roster: const [
       RosterLine('Reshma Pawar', 'Ward 3', [_m, _m, null, _e, _e, _n, null]),
       RosterLine('Rita Dsouza', 'Ward 3', [null, _e, _m, _m, null, _e, _n]),
       RosterLine('Joel Mathew', 'ICU', [null, _n, _n, null, _m, _m, _e]),
@@ -105,7 +105,8 @@ class DutyKeeper extends SampleDesk<Duty> {
       RosterLine('Sunil Bhat', 'General', [_e, null, _m, _m, _e, null, _n]),
       RosterLine('Leena Thomas', 'General', [_n, null, null, _m, _m, _e, null], leave: {1, 2}),
     ],
-    asks: [DutyAsk('Reshma Pawar', 2, _e, 'Ward 3')],
+    asks: const [DutyAsk('Reshma Pawar', 2, _e, 'Ward 3')],
+    leaves: [LeaveAsk('Sana Shaikh', Day(2026, 6, 18), Day(2026, 6, 19), 'Wedding in the family')],
   );
   @override
   Duty empty() => const Duty([]);

@@ -24,7 +24,7 @@ class OrderForm extends ConsumerStatefulWidget {
   final bool byPhone;
 
   /// Who can be reached on the phone in the sample.
-  static const doctors = ['Dr. Meera Nair', 'Dr. Neha Patil', 'Dr. Vivek Rao'];
+  static const doctors = ['Dr. Meera Nair', 'Dr. Neha Sheikh', 'Dr. Vivek Rao'];
 
   @override
   ConsumerState<OrderForm> createState() => _OrderFormState();

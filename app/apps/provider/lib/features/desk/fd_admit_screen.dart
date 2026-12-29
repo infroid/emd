@@ -4,86 +4,68 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/admissions.dart';
 import '../../shared/care_page.dart';
-import 'desk_controller.dart';
+import '../../shared/patient_words.dart';
 
-/// Brings somebody from the queue to a bed. The doctor has asked for it, the desk picks the bed and takes the paperwork.
-class FdAdmitScreen extends ConsumerStatefulWidget {
+/// Who needs a bed? A doctor has asked for each of them. An emergency comes in without a request: the bed first, the papers later.
+class FdAdmitScreen extends ConsumerWidget {
   const FdAdmitScreen({super.key});
 
   @override
-  ConsumerState<FdAdmitScreen> createState() => _FdAdmitScreenState();
-}
-
-class _FdAdmitScreenState extends ConsumerState<FdAdmitScreen> {
-  /// The kinds of beds with what is free and what a day costs, in rupees.
-  static const _beds = [('general', 6, 1200), ('shared', 2, 2500), ('single', 1, 4800), ('icu', 0, 9000)];
-  String? _bed;
-  bool _insured = true, _agreed = false;
-  bool _done = false;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words;
+    void open(String id) => context.open('fdAdmitForm', {'id': id});
     return CarePage(
       w.deskAdmit,
-      sub: 'Anita Bhosale, 47',
-      value: ref.watch(deskProvider),
-      retry: () => ref.invalidate(deskProvider),
-      panes: (context, _) => [
-        if (_done)
-          Pane([
-            EmdMoment(
-              w.deskAdmitted('B-14'),
-              obj: Obj.bed,
-              words: w.deskAdmittedWhat,
-              children: [EmdButton(w.done, onPressed: () => context.back<void>())],
-            ),
-          ])
-        else
+      value: ref.watch(bedAsksProvider),
+      retry: () => ref.invalidate(bedAsksProvider),
+      panes: (context, all) {
+        final papers = [
+          for (final a in all)
+            if (a.bed != null) a,
+        ];
+        return [
           Pane(
             [
-              EmdRow(w.deskAskedBy('Dr. Neha Sheikh'), obj: Obj.doctor, sub: w.deskAskedFor),
-              EmdSection(w.deskBedADay),
-              EmdSlab(
-                choice: true,
-                label: w.deskBed,
-                children: [
-                  for (final (kind, free, price) in _beds)
-                    EmdRow(
-                      w.deskBedKind(kind),
-                      sub: free == 0 ? w.deskNoBed : w.deskBedsFree(free),
-                      subTone: free == 0 ? Tone.warn : Tone.muted,
-                      value: context.say.money(price * 100),
-                      picked: kind == _bed,
-                      onPressed: free == 0 ? null : () => setState(() => _bed = kind),
-                    ),
-                ],
-              ),
-              EmdSection(w.deskWhoPays),
-              EmdSeg(
-                label: w.deskWhoPays,
-                options: [(true, w.deskInsurance), (false, w.deskSelf)],
-                chosen: _insured,
-                onChanged: (on) => setState(() => _insured = on),
-              ),
-              const Gap.slab(),
-              // For a lawyer to confirm: the wording of the consent to be admitted.
-              EmdCheck(
-                w.deskConsent,
-                note: w.deskConsentWhat,
-                on: _agreed,
-                onChanged: (on) => setState(() => _agreed = on),
-              ),
+              if (all.isEmpty) EmdEmpty(w.deskNobodyToAdmit, obj: Obj.bed, words: w.deskNobodyToAdmitWhat),
+              if (all.waiting.isNotEmpty) ...[
+                EmdSection(w.admitTitle, first: true),
+                EmdSlab(
+                  children: [
+                    for (final a in all.waiting)
+                      EmdRow(
+                        '${a.name}, ${a.age}',
+                        obj: a.urgent ? Obj.ambulance : Obj.bed,
+                        sub: '${a.ward}, ${w.deskAskedBy(a.by)}',
+                        subTone: a.urgent ? Tone.warn : Tone.muted,
+                        when: context.ago(a.at),
+                        onPressed: () => open(a.id),
+                      ),
+                  ],
+                ),
+              ],
+              if (papers.isNotEmpty) ...[
+                EmdSection(w.deskPapersMissing, first: all.waiting.isEmpty),
+                EmdSlab(
+                  children: [
+                    for (final a in papers)
+                      EmdRow(
+                        '${a.name}, ${a.age}',
+                        lead: EmdAvatar(a.bed!),
+                        sub: w.deskPapersWhat,
+                        onPressed: () => open(a.id),
+                      ),
+                  ],
+                ),
+              ],
             ],
             foot: [
-              EmdButton(
-                w.deskAdmitNow,
-                onPressed: _bed == null || !_agreed ? null : () => setState(() => _done = true),
-              ),
+              EmdButton.secondary(w.deskEmergency, icon: EmdIcons.ambulance, wide: true, onPressed: () => open('new')),
             ],
           ),
-      ],
+        ];
+      },
     );
   }
 }

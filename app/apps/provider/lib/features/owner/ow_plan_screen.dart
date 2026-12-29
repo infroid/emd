@@ -5,49 +5,64 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/money_book.dart';
 import '../../shared/role.dart';
-import 'owner_controller.dart';
+import '../../shared/rupees.dart';
+import 'plan_controller.dart';
 
-/// What EMD costs the clinic, and the way out with all data. The prices are the assumed ones of the plan, not decided yet.
+/// What EMD costs, and the way out with all data. The prices are the assumed ones of the plan, not decided yet, and the page says so.
 class OwPlanScreen extends ConsumerWidget {
   const OwPlanScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, solo = RoleScope.of(context) == StaffRole.doctor;
-    final lines = solo ? [(w.ownerDoctors(1), 2499)] : [(w.ownerDoctors(3), 3 * 1799), (w.ownerBranches(1), 1999)];
-    final sum = lines.fold(0, (n, l) => n + l.$2), tax = (sum * 18 / 100).round();
+    final w = context.words, firm = RoleScope.of(context).firm;
     return CarePage(
       w.ownerPlan,
-      value: ref.watch(ownerDayProvider),
-      retry: () => ref.invalidate(ownerDayProvider),
-      panes: (context, _) => [
+      value: ref.watch(planProvider(firm)),
+      retry: () => ref.invalidate(planProvider(firm)),
+      panes: (context, plan) => [
         Pane([
           const Center(child: EmdObject(Obj.card, size: 92)),
           const Gap(),
-          Words.title(w.ownerTrial(13), center: true),
+          Words.title(w.ownerTrial(plan.daysLeft), center: true),
           Words.small(w.ownerTrialWhat, center: true),
           const Gap.slab(),
-          EmdSlab.pad(
-            children: [
-              EmdFactLines([
-                for (final (name, price) in lines) FactLine(name, context.say.money(price * 100)),
-                FactLine(w.ownerTax, context.say.money(tax * 100)),
-                FactLine(w.ownerAMonth, context.say.money((sum + tax) * 100)),
-              ], total: true),
-            ],
-          ),
+          if (plan.sum == 0)
+            EmdNote(w.ownerNoPriceYet, icon: EmdIcons.infoCircle)
+          else ...[
+            EmdSlab.pad(
+              children: [
+                EmdFactLines([
+                  FactLine(w.ownerDoctors(plan.doctors), context.say.rupees(plan.doctors * plan.each)),
+                  if (plan.branch > 0) FactLine(w.ownerBranches(1), context.say.rupees(plan.branch)),
+                  FactLine(w.ownerTax, context.say.rupees(plan.tax)),
+                  FactLine(w.ownerAMonth, context.say.rupees(plan.sum + plan.tax)),
+                ], total: true),
+              ],
+            ),
+            const Gap.s(),
+            Words.small(w.ownerPriceOpen, center: true),
+          ],
           const Gap.slab(),
           EmdSlab(
             children: [
-              EmdRow(w.ownerPayBy, icon: EmdIcons.creditCard, sub: w.ownerPayByWhat, onPressed: () => _soon(context)),
-              EmdRow(w.ownerExport, icon: EmdIcons.download, sub: w.ownerExportWhat, onPressed: () => _soon(context)),
+              EmdRow(
+                w.ownerPayBy,
+                icon: EmdIcons.creditCard,
+                sub: plan.way == null ? w.ownerPayByWhat : w.payWay(plan.way!.name),
+                onPressed: () => context.open('owPay'),
+              ),
+              EmdRow(
+                w.ownerExport,
+                icon: EmdIcons.download,
+                sub: plan.files == null ? w.ownerExportWhat : w.ownerFilesComing,
+                onPressed: () => context.open('owExport'),
+              ),
             ],
           ),
         ]),
       ],
     );
   }
-
-  void _soon(BuildContext context) => context.toast(context.words.ownerNotInSample, kind: ToastKind.news);
 }

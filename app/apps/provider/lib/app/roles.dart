@@ -48,8 +48,15 @@ const _consult = [
 ];
 const _patientPages = ['pxBook', 'pxChat', 'pxCode', 'pxVisit', 'pxCheckin', 'pxConsent'];
 const _clinicSetup = ['suHours', 'suFee', 'suHelper', 'suPoster', 'suCheck', 'suImport', 'suYou', 'suClinic'];
-const _owner = ['owApprove', 'owStaff', 'owPerson', 'owRole', 'owPrices', 'owLog', 'owPlan', 'owSite'];
-const _desk = ['fdWalkIn', 'fdToken', 'fdPerson', 'fdFee', 'fdLate', 'fdTv', 'hvBoard'];
+const _owner = [
+  ...['owPerson', 'owRole', 'owPrices', 'owLog', 'owPlan', 'owSite'],
+  ...['owTaken', 'owDue', 'owMonth', 'owDecided', 'owPay', 'owExport'],
+];
+const _desk = [
+  ...['fdWalkIn', 'fdToken', 'fdPerson', 'fdFind', 'fdFee', 'fdReceipt', 'fdBooked', 'fdLate', 'fdTv'],
+  ...['hvBoard', 'hvNew'],
+];
+const _bills = ['blBill', 'blNew', 'blStay', 'blClaim'];
 const _store = ['skItem', 'skOrder', 'skReceive', 'skBuy'];
 
 final roleApps = <StaffRole, RoleApp>{
@@ -59,7 +66,7 @@ final roleApps = <StaffRole, RoleApp>{
   ),
   StaffRole.doctor: const RoleApp(
     ['dxToday', 'dxPatients', 'dxInbox', 'owDay', 'stMe'],
-    [..._me, ..._consult, ..._patientPages, 'suHome', ..._clinicSetup, 'owClinic', ..._owner],
+    [..._me, ..._consult, ..._patientPages, 'suHome', ..._clinicSetup, 'owClinic', 'owApprove', 'owStaff', ..._owner],
   ),
   StaffRole.clinicDoctor: const RoleApp(
     ['dxToday', 'dxPatients', 'dxInbox', 'stMe'],
@@ -82,11 +89,11 @@ final roleApps = <StaffRole, RoleApp>{
   StaffRole.desk: const RoleApp(['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'], [..._me, ..._shift, ..._desk]),
   StaffRole.hospitalDesk: const RoleApp(
     ['fdToday', 'blStays', 'blBills', 'fdMore', 'stMe'],
-    [..._me, ..._shift, ..._desk, 'fdAdmit', 'fdWeek', 'fdCalls', 'blBill', 'blStay', 'blClaims', 'blClaim', 'blDay'],
+    [..._me, ..._shift, ..._desk, 'fdAdmit', 'fdAdmitForm', 'fdWeek', 'fdCalls', ..._bills, 'blClaims', 'blDay'],
   ),
   StaffRole.owner: const RoleApp(
     ['owDay', 'owApprove', 'owStaff', 'owClinic', 'stMe'],
-    [..._me, 'owPerson', 'owRole', 'owPrices', 'owLog', 'owPlan', 'owSite', ..._clinicSetup],
+    [..._me, ..._owner, ..._clinicSetup],
   ),
   StaffRole.hospitalOwner: const RoleApp(
     ['owDay', 'owApprove', 'owHouse', 'owStaff', 'stMe'],
@@ -94,7 +101,7 @@ final roleApps = <StaffRole, RoleApp>{
       ..._me,
       ...['mgHome', 'mgBeds', 'mgTheatre', 'mgDuty', 'mgMachines', 'mgWaste'],
       ...['skStock', 'skOrders', 'skAsks', ..._store],
-      ...['owPerson', 'owRole', 'owPrices', 'owLog', 'owPlan', 'owSite'],
+      ..._owner,
     ],
   ),
   StaffRole.waitingRoom: const RoleApp(['fdTv'], []),
@@ -128,10 +135,7 @@ final roleApps = <StaffRole, RoleApp>{
     ['pmQueue', 'pmRefills', 'pmStock', 'pmRegister', 'stMe'],
     [..._me, ..._shift, 'pmDispense', 'pmItem', 'pmCount', 'pmWard'],
   ),
-  StaffRole.billing: const RoleApp(
-    ['blBills', 'blStays', 'blClaims', 'blDay', 'stMe'],
-    [..._me, ..._shift, 'blBill', 'blStay', 'blClaim'],
-  ),
+  StaffRole.billing: const RoleApp(['blBills', 'blStays', 'blClaims', 'blDay', 'stMe'], [..._me, ..._shift, ..._bills]),
   StaffRole.store: const RoleApp(['skStock', 'skOrders', 'skAsks', 'stMe'], [..._me, ..._shift, ..._store]),
   StaffRole.hospital: const RoleApp(
     ['mgHome', 'mgBeds', 'mgDuty', 'mgMachines', 'stMe'],

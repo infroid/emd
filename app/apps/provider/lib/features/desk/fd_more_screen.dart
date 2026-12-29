@@ -21,7 +21,7 @@ class FdMoreScreen extends StatelessWidget {
           key(w.deskAdmit, Obj.bed, 'fdAdmit'),
           key(w.deskHomeVisits, Obj.scooter, 'hvBoard'),
           key(w.deskClaims, Obj.insurance, 'blClaims'),
-          key(w.deskDayEnd, Obj.cash, 'blDay'),
+          key(w.tillEnd, Obj.cash, 'blDay'),
         ]),
       ],
     );

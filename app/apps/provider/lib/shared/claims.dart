@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/sample_desk.dart';
+import 'sample_desk.dart';
 
 /// The life of a claim, from left to right.
 enum ClaimStage { asked, approved, papers, sent, paid }
@@ -90,6 +90,10 @@ class ClaimsKeeper extends SampleDesk<List<Claim>> {
   ];
   @override
   List<Claim> empty() => const [];
+
+  /// Somebody is admitted and an insurer pays. How much it will cost is not known yet.
+  Future<void> start(String name, String why, String payer) =>
+      change((all) => [Claim('c${all.length + 1}', name, why, payer, 0, ClaimStage.asked), ...all]);
 
   Future<void> ask(String id) => change((all) => all.withOne((c) => c.id == id, (c) => c.to(asked: true)));
   Future<void> send(String id) =>

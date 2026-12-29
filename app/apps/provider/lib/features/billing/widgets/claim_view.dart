@@ -5,8 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/claims.dart';
 import '../../../shared/rupees.dart';
-import '../claims_controller.dart';
 
 /// What happens next with a claim, in one short line.
 String claimNews(BuildContext context, Claim c) {

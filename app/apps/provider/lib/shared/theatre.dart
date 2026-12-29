@@ -102,7 +102,7 @@ class TheatreKeeper extends SampleDesk<List<Operation>> {
       16 * 60,
       2,
       TheatreStage.ward,
-      by: 'Dr. Neha Patil',
+      by: 'Dr. Neha Sheikh',
       minutes: 60,
       agreed: true,
     ),

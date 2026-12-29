@@ -21,7 +21,7 @@ void testApps(List<StaffRole> roles, {Map<StaffRole, Set<String>> again = const 
       screens,
       app,
       signs: const {
-        ...{'dxRx', 'dxSigned', 'dxPrint', 'dxCorrect', 'dxDischarge', 'fdAdmit', 'pxConsent', 'pxVisit'},
+        ...{'dxRx', 'dxSigned', 'dxPrint', 'dxCorrect', 'dxDischarge', 'fdAdmitForm', 'pxConsent', 'pxVisit'},
       },
     );
     testEveryScreenWide(screens, app);
