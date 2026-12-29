@@ -1,0 +1,25 @@
+{
+  "profileFacts": [
+    "name",
+    "mobile"
+  ],
+  "recordCount": 0,
+  "medicineCount": 0,
+  "receivers": [
+    {
+      "name": "Sample Cloud",
+      "kind": "processor",
+      "recordKinds": []
+    },
+    {
+      "name": "Sample SMS",
+      "kind": "processor",
+      "recordKinds": []
+    },
+    {
+      "name": "Sample Payments",
+      "kind": "processor",
+      "recordKinds": []
+    }
+  ]
+}

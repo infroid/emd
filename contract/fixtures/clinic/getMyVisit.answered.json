@@ -1,0 +1,97 @@
+{
+  "id": "v-sunita",
+  "doctor": {
+    "id": "nair",
+    "name": "Dr. Meera Nair",
+    "speciality": "general_medicine",
+    "hospital": "Nair Family Clinic"
+  },
+  "clinicPhone": "+910000000001",
+  "visitedOn": "2026-06-12",
+  "medicines": [
+    {
+      "medicine": {
+        "name": "Glimepiride",
+        "strength": "1 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning"
+        ],
+        "food": "before_food",
+        "days": 30,
+        "ongoing": false
+      },
+      "comparedToLast": "new"
+    },
+    {
+      "medicine": {
+        "name": "Metformin",
+        "strength": "500 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning",
+          "night"
+        ],
+        "food": "after_food",
+        "days": 30,
+        "ongoing": false
+      },
+      "comparedToLast": "changed"
+    },
+    {
+      "medicine": {
+        "name": "Telmisartan",
+        "strength": "40 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning"
+        ],
+        "ongoing": true
+      },
+      "comparedToLast": "same"
+    }
+  ],
+  "nextVisitAt": "2026-06-26T07:30:00Z",
+  "tests": [
+    "HbA1c",
+    "Lipid profile"
+  ],
+  "testsDueOn": "2026-09-12",
+  "advice": {
+    "words": {
+      "original": "Log fasting sugar daily",
+      "originalLanguage": "en",
+      "translation": "रोज़ खाली पेट शुगर लिखें",
+      "translationLanguage": "hi"
+    },
+    "measure": "fasting_glucose"
+  },
+  "checkIn": {
+    "dueOn": "2026-06-15",
+    "symptoms": [
+      "dizzy",
+      "shaky_or_sweaty",
+      "nausea",
+      "skipped_dose",
+      "fever"
+    ],
+    "answer": {
+      "feeling": "worse",
+      "symptoms": [
+        "dizzy"
+      ],
+      "note": "Chakkar aaya subah",
+      "sentAt": "2026-06-12T07:35:00Z"
+    }
+  },
+  "prescription": {
+    "id": "f-rx-sunita",
+    "name": "prescription-2026-06-12.pdf",
+    "mime": "application/pdf",
+    "bytes": 84210,
+    "url": "https://files.example/f-rx-sunita"
+  }
+}

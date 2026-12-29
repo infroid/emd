@@ -1,0 +1,21 @@
+{
+  "id": "c1",
+  "to": {
+    "name": "Dr. Rina Desai",
+    "kind": "doctor",
+    "organisation": "Maple Clinic",
+    "registryCheck": {
+      "registry": "doctor_register",
+      "registrationId": "MMC 00004",
+      "council": "Maharashtra Medical Council",
+      "checkedOn": "2026-05-11"
+    }
+  },
+  "purpose": "care_management",
+  "kinds": [
+    "diagnostic_report",
+    "prescription"
+  ],
+  "outcome": "stopped",
+  "endedAt": "2026-06-12T07:35:00Z"
+}

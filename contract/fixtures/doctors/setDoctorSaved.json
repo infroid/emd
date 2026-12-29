@@ -1,0 +1,29 @@
+{
+  "id": "rao",
+  "name": "Dr. Amita Rao",
+  "speciality": "cardiology",
+  "hospital": "Lakeside Hospital",
+  "location": { "latitude": 12.961, "longitude": 77.6109 },
+  "distanceMetres": 3400,
+  "gender": "female",
+  "languages": ["en", "hi"],
+  "yearsOfPractice": 14,
+  "rating": 4.9,
+  "ratingCount": 412,
+  "registration": { "number": "KMC 00001", "council": "Karnataka Medical Council", "checkedOn": "2026-06-02" },
+  "hprId": "00-0000-0000-0001",
+  "degrees": [{"name": "MBBS"}, {"name": "MD", "field": "Medicine"}, {"name": "DM", "field": "Cardiology"}],
+  "college": "State Medical College, New Delhi",
+  "graduationYear": 2009,
+  "focusAreas": ["Interventional cardiology", "Arrhythmia", "Preventive heart care"],
+  "about": "Cardiologist focused on preventive heart health and arrhythmia management.",
+  "fees": [
+    { "kind": "video", "feePaise": 60000, "minutes": 20 },
+    { "kind": "voice", "feePaise": 50000, "minutes": 15 },
+    { "kind": "in_person", "feePaise": 80000, "minutes": 30 },
+    { "kind": "chat", "feePaise": 19900 }
+  ],
+  "nextFreeAt": "2026-06-12T11:00:00Z",
+  "chatHours": { "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], "from": "09:00", "to": "18:00", "replyWithinHours": 24 },
+  "saved": true
+}

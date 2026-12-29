@@ -1,0 +1,73 @@
+components:
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: A new random key for each thing the person asks for. The same key again gives the first answer again.
+      schema: { type: string }
+    Cursor:
+      name: cursor
+      in: query
+      description: Where the next page starts. Taken from `next` of the page before.
+      schema: { type: string }
+  responses:
+    Problem:
+      description: It did not work, and why
+      content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+  schemas:
+    Problem:
+      type: object
+      required: [code, title]
+      properties:
+        code: { type: string, description: "What the app switches on, for example `slot_taken`" }
+        title: { type: string, description: For the log, never shown to the person }
+        fields:
+          type: object
+          description: Field name to error code, for a form
+          additionalProperties: { type: string }
+    GeoPoint:
+      type: object
+      required: [latitude, longitude]
+      properties:
+        latitude: { type: number }
+        longitude: { type: number }
+    DateRange:
+      type: object
+      required: [from, to]
+      properties:
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+    RecordKind:
+      type: string
+      description: The kinds of health record in ABDM (Health Information types)
+      enum: [op_consultation, diagnostic_report, prescription, discharge_summary, immunization, invoice, wellness, health_document]
+    PaymentMethod:
+      type: string
+      enum: [upi, card, netbanking, cash, at_clinic]
+    PaymentState:
+      type: string
+      enum: [waiting, paid, failed, cancelled, refunded]
+    VisitKind:
+      type: string
+      enum: [video, voice, in_person, chat]
+    DoctorRef:
+      type: object
+      description: A doctor named on something else. Their page has the rest
+      required: [id, name, speciality, hospital]
+      properties:
+        id: { type: string }
+        name: { type: string, description: "With the title, for example Dr. Amita Rao" }
+        speciality: { type: string, description: Id of a speciality, for example cardiology }
+        hospital: { type: string }
+        verified: { type: boolean, description: Found in the register of the medical council }
+    FileRef:
+      type: object
+      description: A file that can be opened or downloaded. The address works for a short time only
+      required: [id, name, mime, bytes, url]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        mime: { type: string }
+        bytes: { type: integer }
+        url: { type: string }

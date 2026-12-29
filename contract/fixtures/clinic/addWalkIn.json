@@ -1,0 +1,12 @@
+{
+  "id": "v-walkin-2",
+  "startsAt": "2026-06-12T08:45:00Z",
+  "name": "Meena Kulkarni",
+  "reason": "Cough",
+  "bookedBy": "walk_in",
+  "fee": {
+    "amountPaise": 40000,
+    "state": "waiting"
+  },
+  "here": true
+}

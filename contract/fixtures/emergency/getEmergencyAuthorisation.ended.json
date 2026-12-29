@@ -1,0 +1,22 @@
+{
+  "id": "auth1",
+  "patientName": "Meera Patel",
+  "approvedByName": "Aarav Patel",
+  "hospital": "Maple Hospital",
+  "hospitalVerified": true,
+  "doctorName": "Dr. Neha Sharma",
+  "purpose": "emergency_care",
+  "kinds": [
+    "allergies",
+    "current_medicines",
+    "active_conditions",
+    "emergency_summary"
+  ],
+  "recordDates": {
+    "from": "2024-01-01",
+    "to": "2026-06-01"
+  },
+  "startedAt": "2026-06-10T11:00:00Z",
+  "endsAt": "2026-06-12T06:00:00Z",
+  "openedCount": 3
+}

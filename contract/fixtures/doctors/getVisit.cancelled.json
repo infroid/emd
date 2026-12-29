@@ -1,0 +1,11 @@
+{
+  "id": "1",
+  "doctor": { "id": "rao", "name": "Dr. Amita Rao", "speciality": "cardiology", "hospital": "Lakeside Hospital", "verified": true },
+  "kind": "video",
+  "status": "cancelled",
+  "reason": "Cardiology follow-up",
+  "startsAt": "2026-06-16T09:30:00Z",
+  "minutes": 20,
+  "payment": { "method": "upi", "state": "refunded", "amountPaise": 54900, "chargedPaise": 54900, "refundDueOn": "2026-06-17" },
+  "share": { "kinds": ["diagnostic_report"], "until": "2026-06-19T07:35:00Z" }
+}

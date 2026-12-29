@@ -1,0 +1,31 @@
+/// What a person who tests the app can switch: a bad day for the network, or a brand new account.
+class MockSwitches {
+  MockSwitches({this.delay = const Duration(milliseconds: 350)});
+
+  /// How long every answer takes.
+  Duration delay;
+  static const slow = Duration(seconds: 4);
+
+  bool offline = false;
+
+  /// Every call answers "server fault".
+  bool failing = false;
+
+  /// Only these operations fail.
+  final failingCalls = <String>{};
+
+  /// These operations are done, but their answer gets lost on the way: the app hears nothing until it gives up.
+  final lostAnswers = <String>{};
+
+  /// A new account: every list that can be empty is empty.
+  bool empty = false;
+
+  /// What happens to the next SOS: `answered`, `crew`, `waiting` or `notSent`.
+  String sos = 'answered';
+
+  /// Every payment fails at the bank, nothing is charged.
+  bool bankSaysNo = false;
+
+  /// A visit can be joined at any time.
+  bool anyTime = false;
+}

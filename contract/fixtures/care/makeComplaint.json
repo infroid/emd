@@ -1,0 +1,9 @@
+{
+  "reference": "GR-4141",
+  "topic": "insurance_claim",
+  "text": "The insurer asks again for a prescription that I have already sent.",
+  "state": "sent",
+  "sentAt": "2026-06-12T07:35:00Z",
+  "confirmBy": "2026-06-13T07:35:00Z",
+  "answerBy": "2026-06-27"
+}

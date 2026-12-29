@@ -1,0 +1,9 @@
+{
+  "id": "med10",
+  "status": "active",
+  "name": "Azithromycin",
+  "form": "suspension",
+  "strength": "200 mg/5 mL",
+  "prescriber": { "name": "Dr. Marcus Rivera", "doctorId": "rivera" },
+  "refillsLeft": 0
+}

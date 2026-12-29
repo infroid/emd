@@ -1,0 +1,53 @@
+{
+  "id": "own1",
+  "category": "lab_reports",
+  "kind": "diagnostic_report",
+  "title": "Lipid panel",
+  "issuer": "Bluebird Labs",
+  "date": "2026-06-10",
+  "state": "on_file",
+  "source": "added_by_you",
+  "addedAt": "2026-06-12T07:35:00Z",
+  "labReport": {
+    "speciality": "general_medicine",
+    "patientName": "Aarav Patel",
+    "noteEntry": "left_blank",
+    "values": [
+      {
+        "name": "LDL Cholesterol",
+        "value": "92",
+        "unit": "mg/dL",
+        "rangeHigh": 100,
+        "flag": "normal",
+        "page": 1,
+        "entry": "as_reported"
+      },
+      {
+        "name": "HDL Cholesterol",
+        "value": "84",
+        "unit": "mg/dL",
+        "rangeLow": 60,
+        "flag": "not_reviewed",
+        "page": 1,
+        "entry": "corrected_by_you"
+      },
+      {
+        "name": "Triglycerides",
+        "value": "172",
+        "unit": "mg/dL",
+        "rangeHigh": 150,
+        "flag": "borderline",
+        "page": 1,
+        "entry": "as_reported"
+      },
+      {
+        "name": "Total / HDL ratio",
+        "value": "3.4",
+        "rangeHigh": 5,
+        "flag": "normal",
+        "page": 2,
+        "entry": "as_reported"
+      }
+    ]
+  }
+}

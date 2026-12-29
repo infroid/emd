@@ -1,0 +1,27 @@
+{
+  "id": "share1",
+  "kind": "location_share",
+  "state": "ended",
+  "startedAt": "2026-06-12T07:03:00Z",
+  "endsAt": "2026-06-12T07:35:00Z",
+  "includes": [
+    "location"
+  ],
+  "contacts": [
+    {
+      "contactId": "aanya",
+      "name": "Aanya Patel",
+      "state": "delivered"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-06-12T07:03:00Z",
+      "event": "sharing_started"
+    },
+    {
+      "at": "2026-06-12T07:35:00Z",
+      "event": "sharing_stopped"
+    }
+  ]
+}

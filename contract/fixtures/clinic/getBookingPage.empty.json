@@ -1,0 +1,10 @@
+{
+  "doctor": {
+    "id": "nair",
+    "name": "Dr. Meera Nair",
+    "speciality": "general_medicine",
+    "hospital": "Nair Family Clinic"
+  },
+  "feePaise": 40000,
+  "freeTimes": []
+}

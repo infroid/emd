@@ -1,0 +1,13 @@
+{
+  "id": "med1",
+  "status": "active",
+  "name": "Metformin",
+  "form": "tablet",
+  "strength": "500 mg",
+  "amountPerDose": { "amount": 1, "unit": "tablet" },
+  "route": "oral",
+  "schedule": { "kind": "times_of_day", "times": [{"partOfDay": "morning", "at": "08:00"}, {"partOfDay": "night", "at": "20:00"}] },
+  "prescriber": { "name": "Dr. Rina Desai", "doctorId": "desai" },
+  "refillsLeft": 2,
+  "pack": { "amount": 60, "unit": "tablet" }
+}

@@ -1,0 +1,12 @@
+{
+  "visitId": "1",
+  "state": "live",
+  "heldMinutes": 10,
+  "captionLanguages": ["en", "hi"],
+  "recording": {
+    "consent": true,
+    "running": true,
+    "recipient": { "id": "rao", "name": "Dr. Amita Rao", "speciality": "cardiology", "hospital": "Lakeside Hospital", "verified": true },
+    "keptUntil": "2026-07-16T09:30:00Z"
+  }
+}

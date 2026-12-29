@@ -1,0 +1,27 @@
+{
+  "shares": [
+    {
+      "id": "share-aanya",
+      "ownerName": "Aanya Patel",
+      "recordKinds": [
+        "diagnostic_report",
+        "discharge_summary",
+        "prescription"
+      ],
+      "startedOn": "2026-06-12",
+      "endsAt": "2026-08-31T18:29:00Z"
+    }
+  ],
+  "nomineeRoles": [
+    {
+      "id": "nominee-meera",
+      "patientName": "Meera Patel",
+      "authorisationId": "auth1",
+      "authorisedUntil": "2026-06-12T07:05:00Z"
+    },
+    {
+      "id": "nominee-raj",
+      "patientName": "Raj Patel"
+    }
+  ]
+}

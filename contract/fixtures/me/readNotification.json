@@ -1,0 +1,12 @@
+{
+  "id": "n1",
+  "kind": "lab_result",
+  "at": "2026-06-12T07:23:00Z",
+  "read": true,
+  "about": {
+    "kind": "record",
+    "id": "lipid",
+    "name": "Lipid panel"
+  },
+  "who": "Bluebird Labs"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "sh-lab",
+  "recipient": "City Diagnostics Lab",
+  "purpose": "ordered_tests",
+  "kinds": [],
+  "tests": [
+    "HbA1c"
+  ],
+  "until": "2026-06-18T18:29:59Z",
+  "withdrawnAt": "2026-06-12T07:35:00Z"
+}

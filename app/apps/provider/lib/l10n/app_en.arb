@@ -1,0 +1,1334 @@
+{
+  "@@locale": "en",
+  "back": "Back",
+  "close": "Close",
+  "cancel": "Cancel",
+  "tryAgain": "Try again",
+  "loading": "Loading…",
+  "slow": "Slow connection",
+  "offlineTitle": "You are offline",
+  "offlineBody": "Connect to the internet and try again.",
+  "offlineSaved": "Offline, saved copy",
+  "faultTitle": "That did not work",
+  "faultBody": "The fault is on our side. Please try again.",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "yesterday": "Yesterday",
+  "tabToday": "Today",
+  "tabInbox": "Follow-ups",
+  "set": "Set",
+  "hour": "Hour",
+  "minute": "Minute",
+  "halfOfDay": "Morning or afternoon",
+  "day": "Day",
+  "month": "Month",
+  "year": "Year",
+  "sessionEnded": "You are signed out. Sign in again.",
+  "consultVisit": "Visit",
+  "consultAskFirst": "Ask before you prescribe",
+  "consultListening": "Listening",
+  "consultWriting": "Writing it down",
+  "consultPaused": "Paused",
+  "consultNotRecording": "Not recording",
+  "consultStart": "Start",
+  "consultPause": "Pause",
+  "consultAgreedAtCheckIn": "{name} agreed to recording at check-in.",
+  "@consultAgreedAtCheckIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAudioDeleted": "Audio is deleted once you sign.",
+  "consultAgrees": "{name} agrees to recording",
+  "@consultAgrees": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAskFirstAudio": "Ask first. Audio is deleted once you sign.",
+  "consultCannotRecord": "This app cannot record yet. Write the prescription yourself.",
+  "consultNoMicrophone": "The microphone is not allowed. You can still write the prescription.",
+  "consultOpenSettings": "Open settings",
+  "consultNotUsable": "That recording could not be used. Please write it yourself.",
+  "consultUnsent": "{time} is not written down yet. It is only on this phone.",
+  "@consultUnsent": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consultNotes": "Notes",
+  "consultVitals": "Vitals",
+  "consultVitalsAndHistory": "Vitals and history",
+  "consultTests": "Tests",
+  "consultTestsMany": "Tests, {n}",
+  "@consultTestsMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultDraft": "Draft prescription",
+  "consultStopAndDraft": "Stop and draft prescription",
+  "consultIsSigned": "This visit is signed",
+  "consultSeePrescription": "See the prescription",
+  "consultNothingHeard": "Nothing heard yet.",
+  "consultYou": "You",
+  "consultOwnNote": "Your own note",
+  "consultOnlyClinic": "Only the clinic sees this",
+  "consultDeleteRecording": "Delete the recording",
+  "consultDeleteTitle": "Delete the recording?",
+  "consultDeleteAudio": "Audio and text go",
+  "consultDraftStays": "The draft stays",
+  "consultDeleteIt": "Delete",
+  "consultDeleted": "Recording deleted",
+  "consultNothingRecorded": "Nothing recorded yet.",
+  "consultHas": "Has",
+  "consultTakes": "Takes",
+  "consultLastVisit": "Last visit",
+  "consultWhatShared": "What {name} tracked",
+  "@consultWhatShared": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSharedLogged": "The patient sees that you looked",
+  "consultTestsToOrder": "Tests to order",
+  "consultAnotherTest": "Another test",
+  "consultWhen": "When",
+  "consultNow": "Now",
+  "consultInMonths": "{n, plural, =1{In 1 month} other{In {n} months}}",
+  "@consultInMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultIsAllergic": "Is {name} allergic to a medicine?",
+  "@consultIsAllergic": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultMedicine": "Medicine",
+  "consultMedicineHint": "Such as penicillin",
+  "consultMoreThanOne": "More than one? Put a comma between them.",
+  "consultAllergyNeeded": "Enter a medicine, or choose None known",
+  "consultNoneKnown": "None known",
+  "consultRemoveAllergy": "Remove the allergy to {names}?",
+  "@consultRemoveAllergy": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "consultRemove": "Remove",
+  "consultPrescription": "Prescription",
+  "consultMedicines": "Medicines",
+  "consultAdd": "Add",
+  "consultReady": "Ready for you to sign",
+  "consultNothingWritten": "Nothing is written yet",
+  "consultIncompleteMany": "{n, plural, =1{1 line is not complete} other{{n} lines are not complete}}",
+  "@consultIncompleteMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultChangedMany": "{n, plural, =1{1 dose changed} other{{n} doses changed}}",
+  "@consultChangedMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultCannotStay": "{n, plural, =1{One medicine cannot stay} other{{n} medicines cannot stay}}",
+  "@consultCannotStay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultAllergiesFirst": "One question first",
+  "consultAiDraft": "AI draft. Check each line.",
+  "consultAiAddsNothing": "Add what you prescribe. AI adds nothing.",
+  "consultNothingUnderstood": "Nothing was understood. Add what you prescribe.",
+  "consultCheck": "Check {medicine}",
+  "@consultCheck": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAskAllergies": "Ask about allergies",
+  "consultSign": "Sign",
+  "consultHit": "{medicine} and the allergy to {allergy}",
+  "@consultHit": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      },
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "consultChangeOrRemove": "Change or remove it before you sign.",
+  "consultClashesNotChecked": "Clashes between medicines are not checked.",
+  "consultNoneByName": "Name search: no {allergy}",
+  "@consultNoneByName": {
+    "placeholders": {
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "consultBrandsNotChecked": "Brands, clashes not checked",
+  "consultNew": "New",
+  "consultIncomplete": "Not complete",
+  "consultPerDay": "Was {was}, now {now} daily",
+  "@consultPerDay": {
+    "placeholders": {
+      "was": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "consultWas": "Was {dose}",
+  "@consultWas": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "consultYouSaid": "You said “{words}”",
+  "@consultYouSaid": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "consultFromVisit": "Heard in this visit",
+  "consultYouTyped": "You typed this",
+  "consultFromLast": "From the last prescription",
+  "consultNotAsLast": "Not the same as last time.",
+  "consultNotAsHeard": "Not what the draft said.",
+  "consultNoLength": "No end given",
+  "consultConfirmDose": "Confirm this dose",
+  "consultConfirmed": "{medicine} confirmed",
+  "@consultConfirmed": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "consultChange": "Change",
+  "consultRemoved": "{medicine} removed",
+  "@consultRemoved": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAddMedicine": "Add a medicine",
+  "consultAddMedicineNow": "Add medicine",
+  "consultIsAllergicTo": "{name} is allergic to {allergy}",
+  "@consultIsAllergicTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "allergy": {
+        "type": "String"
+      }
+    }
+  },
+  "consultNameNeeded": "Enter the name",
+  "consultStrength": "Strength",
+  "consultStrengthHint": "Such as 500 mg",
+  "consultStrengthNeeded": "Enter the strength",
+  "consultAmount": "How much each time",
+  "consultAmountNeeded": "Enter a number, such as 1 or 0.5",
+  "consultUnit": "Of what",
+  "consultUnitHint": "Tablet, ml, drops",
+  "consultUnitNeeded": "Choose tablet, ml or another",
+  "consultTimesNeeded": "Choose when, or write it under Anything else",
+  "consultFood": "Food",
+  "consultGoesOn": "Goes on without an end",
+  "consultGoesOnNote": "Until you stop it",
+  "consultDays": "For how many days",
+  "consultDaysNeeded": "Enter for how long",
+  "consultAnythingElse": "Anything else",
+  "consultAnythingHint": "Such as only when needed",
+  "consultAlsoOnIt": "Also on it",
+  "consultDiagnosis": "Diagnosis",
+  "consultAddDiagnosis": "Add a diagnosis",
+  "consultAnotherDiagnosis": "Another diagnosis",
+  "consultSuspected": "{diagnosis}, suspected",
+  "@consultSuspected": {
+    "placeholders": {
+      "diagnosis": {
+        "type": "String"
+      }
+    }
+  },
+  "consultOnlySuspected": "Only suspected",
+  "consultTestsNow": "Tests, now",
+  "consultTestsInMonths": "{n, plural, =1{Tests, in 1 month} other{Tests, in {n} months}}",
+  "@consultTestsInMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultAddTest": "Add a test",
+  "consultAdvice": "Advice",
+  "consultAddAdvice": "Add advice",
+  "consultWhatToDo": "What should they do?",
+  "consultNextVisit": "Next visit",
+  "consultAddNext": "Add the next visit",
+  "consultNextIn": "Next visit in {n} days",
+  "@consultNextIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultReminderOn": "Reminder on",
+  "consultReminderOff": "Reminder off",
+  "consultNone": "None",
+  "consultRemindPatient": "Remind the patient",
+  "consultAround": "On {date}",
+  "@consultAround": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSignFor": "Sign for {name}?",
+  "@consultSignFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSignAndSend": "Sign and send to {name}",
+  "@consultSignAndSend": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAllergies": "Allergies",
+  "consultLookAgain": "The draft has changed. Nothing was signed. Look again.",
+  "consultNotTheDoctor": "Only the doctor of this visit can sign.",
+  "consultNotSigned": "Nothing was signed or sent",
+  "consultSigned": "Signed",
+  "consultCanOpen": "{name} can open the prescription now.",
+  "@consultCanOpen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultRecordingDeleted": "The recording is deleted.",
+  "consultNextPatient": "Next patient",
+  "consultBackToToday": "Back to today",
+  "consultSeeItAs": "See it as {name}",
+  "@consultSeeItAs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultShared": "Shared page",
+  "consultStartVisit": "Start the visit",
+  "consultSharedUntil": "Shared until {time}",
+  "@consultSharedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consultNotShared": "This page is not shared",
+  "consultNotSharedNote": "The patient has not shared it, or has stopped.",
+  "consultSince": "Since {date}",
+  "@consultSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSinceUnchecked": "Since {date}, not checked",
+  "@consultSinceUnchecked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consultAll": "All",
+  "consultAllMeasures": "All measures",
+  "consultPressure": "Pressure",
+  "consultMeasuredAtHome": "Measured at home, not checked",
+  "consultDosesTaken": "Doses",
+  "consultOfDoses": "of {n} doses",
+  "@consultOfDoses": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultReadings": "{n, plural, =1{1 reading} other{{n} readings}}",
+  "@consultReadings": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "consultNoChange": "no change",
+  "consultBefore": "was {value}",
+  "@consultBefore": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "consultBand": "{name}, target {low} to {high}",
+  "@consultBand": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "consultSayLine": "{name} over {n} readings, from {first} to {last}",
+  "@consultSayLine": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "consultTalkAbout": "Talk about",
+  "consultLastTested": "Last {date}",
+  "@consultLastTested": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "consultTestDue": "Never tested here",
+  "consultScan": "{name} scans this once, within 24 hours.",
+  "@consultScan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consultCode": "Code for the visit of {name}",
+  "@consultCode": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOver": "{date}, {seen} seen, {waiting} waiting",
+  "@dayOver": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "seen": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "daySayDial": "{name} is next. {seen} seen today, {left} to come",
+  "@daySayDial": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "seen": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "dayStart": "Start the visit",
+  "dayFeeDue": "fee due",
+  "dayNotHere": "not here yet",
+  "dayRepliesNeedYou": "{n, plural, =1{1 reply needs you} other{{n} replies need you}}",
+  "@dayRepliesNeedYou": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayRepliesMissing": "Replies could not be loaded",
+  "dayAfterThat": "After that",
+  "dayNobody": "No one is waiting",
+  "dayAddWalkIn": "Add a walk-in",
+  "dayNextFree": "Next free time",
+  "dayName": "Name",
+  "dayNameNeeded": "Enter a name",
+  "dayReason": "Reason, if they say",
+  "dayReasonHint": "Such as cough",
+  "dayAddToQueue": "Add to the queue",
+  "dayInQueue": "{name} is in the queue for {time}",
+  "@dayInQueue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayAgeNotRecorded": "Age not recorded",
+  "dayHereWaiting": "Here, waiting",
+  "dayNotHereSign": "Not here yet",
+  "dayBookedOn": "{by, select, app{Booked in the app} website{Booked on the website} other{Walked in}}",
+  "dayFee": "{state, select, due{{amount} due} paid{Paid {amount}} back{{amount} refunded} other{{amount}}}",
+  "@dayFee": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dayTakeNext": "Take next",
+  "dayIsNext": "{name} is next",
+  "@dayIsNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayFollowUps": "Follow-ups",
+  "dayShow": "Show",
+  "dayNeedsYou": "Needs you",
+  "dayRoutine": "Routine",
+  "dayRedFlag": "Possible red flag",
+  "dayRedFlagWith": "Possible red flag: {symptoms}",
+  "@dayRedFlagWith": {
+    "placeholders": {
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
+  "dayPleaseReview": "Please review",
+  "dayAMessage": "A message",
+  "daySaySymptoms": "{name}: {symptoms}",
+  "@daySaySymptoms": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
+  "dayNewSince": "New since the visit: {symptoms}.",
+  "@dayNewSince": {
+    "placeholders": {
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
+  "dayStillThere": "{n, plural, =0{Not gone: {symptoms}.} =1{Not gone after 1 day: {symptoms}.} other{Not gone after {n} days: {symptoms}.}}",
+  "@dayStillThere": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "symptoms": {
+        "type": "String"
+      }
+    }
+  },
+  "dayFeelsWorse": "Feels worse.",
+  "dayStarted": "Started {names}.",
+  "@dayStarted": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "dayYouCalled": "You opened the call {ago}.",
+  "@dayYouCalled": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "dayYouWrote": "You wrote {ago}.",
+  "@dayYouWrote": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOfferOpen": "Visit offered for {time}, no answer yet.",
+  "@dayOfferOpen": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOfferTaken": "{name} comes at {time}.",
+  "@dayOfferTaken": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOfferOther": "{name} cannot come at {time}.",
+  "@dayOfferOther": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayCall": "Call {name}",
+  "@dayCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayCallAgain": "Call {name} again",
+  "@dayCallAgain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayOpenReadings": "Open the readings of {name}",
+  "@dayOpenReadings": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayWriteTo": "Write to {name}",
+  "@dayWriteTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayMarkDone": "Mark as done",
+  "dayOffer": "Offer a visit today",
+  "dayOffered": "Visit offered for {time}",
+  "@dayOffered": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayNoTimeToday": "No free time is left today",
+  "dayFollowUpOff": "This patient stopped messages. Please call.",
+  "dayIsDone": "{name} is done",
+  "@dayIsDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayNeedsAgain": "{name} needs you again",
+  "@dayNeedsAgain": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayThen": "Then",
+  "dayAiSorts": "AI only sorts and translates. It never sends advice by itself.",
+  "dayNoReply": "No reply needs you",
+  "dayAiCanMiss": "AI sorts these and can miss one.",
+  "daySeeRoutine": "See routine replies",
+  "dayOnTrack": "On track",
+  "dayAsPlanned": "Took medicines as planned",
+  "dayOnTrackMany": "{n, plural, =1{1 patient on track} other{{n} patients on track}}",
+  "@dayOnTrackMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayOnTrackNote": "Took medicines as planned. AI sorted these and can be wrong.",
+  "dayReadAll": "Mark all as read",
+  "dayMarkedRead": "{n} marked as read",
+  "@dayMarkedRead": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayRefills": "Refill requests",
+  "dayRefillsNote": "Check the dose and the last visit first.",
+  "dayRefillOf": "{name}, seen {date}",
+  "@dayRefillOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dayRefillNoVisit": "{name}, no visit recorded",
+  "@dayRefillNoVisit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dayApprove": "{n, plural, =0{Approve refill} =1{Approve refill} other{Approve {n} refills}}",
+  "@dayApprove": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayApproved": "{n, plural, =1{Refill approved} other{{n} refills approved}}",
+  "@dayApproved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayRefillDone": "{medicine}, refill approved",
+  "@dayRefillDone": {
+    "placeholders": {
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "dayReadDone": "Marked as read",
+  "dayNoRoutine": "No routine replies",
+  "dayNothingDone": "Nothing is done yet",
+  "dayPutBack": "Put {name} back",
+  "@dayPutBack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@dayBookedOn": {
+    "placeholders": {
+      "by": {
+        "type": "String"
+      }
+    }
+  },
+  "dayToCall": "To call",
+  "dayWithoutApp": "Check-in, no app",
+  "dayToCallNote": "Their check-in is due, and they have no app.",
+  "dayNoNumber": "No phone number",
+  "dayVisitedOn": "Visit on {date}",
+  "@dayVisitedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "daySeen": "Seen, stop ringing",
+  "daySeenAt": "Seen {ago}",
+  "@daySeenAt": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesMessage": "Message",
+  "linkPagesSend": "Send",
+  "linkPagesCall": "Call {name}",
+  "@linkPagesCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesSample": "Sample chat",
+  "linkPagesNothingSent": "Nothing here is sent",
+  "linkPagesNobodyCalled": "Only a sample. Nobody is called.",
+  "linkPagesAnswers": "Answers",
+  "linkPagesFromDoctor": "{time}, from the doctor",
+  "@linkPagesFromDoctor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesAutomatic": "{time}, automatic",
+  "@linkPagesAutomatic": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesDayAfter": "{n, plural, =0{Day of the visit} other{Day {n} after the visit}}",
+  "@linkPagesDayAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesChat": "Chat",
+  "linkPagesNoChat": "This chat is not here",
+  "linkPagesNoChatNote": "It may be older than the list of follow-ups.",
+  "linkPagesMessagesOff": "They stopped messages. Please call.",
+  "linkPagesYourVisit": "Your visit",
+  "linkPagesNoVisit": "This link shows no visit",
+  "linkPagesNoVisitNote": "Ask the clinic to send it again.",
+  "linkPagesDailyTablets": "Tablets",
+  "linkPagesMedicines": "Medicines",
+  "linkPagesReminders": "Reminders",
+  "linkPagesOn": "On",
+  "linkPagesOff": "Off",
+  "linkPagesSomeOn": "{n} of {all}",
+  "@linkPagesSomeOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesAskAmount": "The amount is not written here. Ask the clinic.",
+  "linkPagesClose": "Close",
+  "linkPagesRemindMe": "Remind me",
+  "linkPagesTapForTime": "Tap a line to change its time",
+  "linkPagesRemindersGoOn": "Reminders go on until you switch them off.",
+  "linkPagesNoNotifications": "Your phone does not allow notifications, so nothing is on.",
+  "linkPagesOpenSettings": "Open phone settings",
+  "linkPagesNext": "Next visit",
+  "linkPagesBooked": "Booked",
+  "linkPagesCallToChange": "Call to change it",
+  "linkPagesCheckIn": "Check-in",
+  "linkPagesSent": "Sent",
+  "linkPagesLog": "{measure, select, glucose{Log sugar} other{Log a reading}}",
+  "@linkPagesLog": {
+    "placeholders": {
+      "measure": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesTests": "Tests",
+  "linkPagesInMonths": "{n, plural, =1{In 1 month} other{In {n} months}}",
+  "@linkPagesInMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesTestsBy": "Tests, by {date}",
+  "@linkPagesTestsBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesAnyLab": "At a lab you choose",
+  "linkPagesMyRecord": "Your record",
+  "linkPagesWhoSees": "Who sees it",
+  "linkPagesDoctorGets": "{doctor} gets your check-in.",
+  "@linkPagesDoctorGets": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesAdvice": "Advice",
+  "linkPagesTranslated": "Translated by a machine from: {original}",
+  "@linkPagesTranslated": {
+    "placeholders": {
+      "original": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesSignedBy": "Signed by {doctor}",
+  "@linkPagesSignedBy": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesPrescription": "Prescription",
+  "linkPagesDownload": "Download prescription",
+  "linkPagesValue": "Value",
+  "linkPagesValueIn": "Value in {unit}",
+  "@linkPagesValueIn": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesNumberNeeded": "Enter a number",
+  "linkPagesNumberBetween": "Enter a number from {low} to {high}",
+  "@linkPagesNumberBetween": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesOnlyHere": "Kept on this phone only",
+  "linkPagesSavedHere": "Saved on this phone",
+  "linkPagesDayCheckIn": "Day {n} check-in",
+  "@linkPagesDayCheckIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesStep": "Step {at} of {of}",
+  "@linkPagesStep": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "of": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesHowAreYou": "How are you feeling?",
+  "linkPagesDaysOn": "{n, plural, =1{1 day on {medicine}} other{{n} days on {medicine}}}",
+  "@linkPagesDaysOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "medicine": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesSinceVisit": "Since the visit on {date}",
+  "@linkPagesSinceVisit": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesAnyOfThese": "Any of these?",
+  "linkPagesAllThatFit": "Pick all that fit",
+  "linkPagesNoneOfThese": "None of these",
+  "linkPagesAnythingElse": "Anything else for {doctor}?",
+  "@linkPagesAnythingElse": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesCanBeEmpty": "You can leave it empty",
+  "linkPagesYourWords": "In your own words",
+  "linkPagesUnwell": "Faint or very unwell?",
+  "linkPagesUnwellNow": "Call 112 or go to the nearest hospital now.",
+  "linkPagesUnwellNoWait": "Call 112 or go to the nearest hospital. Don’t wait for a reply.",
+  "linkPagesNextStep": "Next",
+  "linkPagesSendTo": "Send to {doctor}",
+  "@linkPagesSendTo": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesSentTo": "Sent to {doctor}",
+  "@linkPagesSentTo": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesNotRead": "The doctor may not have read it yet.",
+  "linkPagesWhoCanSee": "Who can see your record",
+  "linkPagesUntil": "Until {date}",
+  "@linkPagesUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesNeverOpened": "Not opened yet",
+  "linkPagesKind": "{kind, select, opConsultation{Visits} prescription{Prescriptions} diagnosticReport{Lab reports} wellness{Home readings} immunization{Vaccines} invoice{Bills} dischargeSummary{Hospital stays} other{Other papers}}",
+  "@linkPagesKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesNobody": "No one can see it now",
+  "linkPagesNobodyNote": "What was already seen or saved stays with them.",
+  "linkPagesWhoSaw": "Who saw your records",
+  "linkPagesLastTimeOnly": "Only the last time is kept here",
+  "linkPagesIfYouAgree": "Only if you agree",
+  "linkPagesCheckInsUntil": "Check-ins, until {date}",
+  "linkPagesSayFollowUp": "Reminders and check-ins of the clinic",
+  "linkPagesImprove": "Improve EMD",
+  "linkPagesAnonymised": "With your anonymised data",
+  "linkPagesSayImprove": "Improve EMD with your anonymised data",
+  "linkPagesNowSees": "{name} can see {n} of {all} kinds",
+  "@linkPagesNowSees": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "linkPagesStop": "Stop {name}?",
+  "@linkPagesStop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesStopNote": "This stops future access. What they saw or saved stays with them.",
+  "linkPagesWithdrawAccess": "Withdraw access",
+  "linkPagesKeepSharing": "Keep sharing",
+  "linkPagesStopped": "{name} can no longer see your record",
+  "@linkPagesStopped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesChange": "Change",
+  "linkPagesWithdraw": "Withdraw",
+  "linkPagesOrderOnly": "The test order only",
+  "linkPagesWhy": "Why",
+  "linkPagesEnds": "Ends",
+  "linkPagesLastUsed": "Last used",
+  "linkPagesTreatment": "Your treatment at this clinic",
+  "linkPagesToRun": "To run the tests your doctor ordered: {tests}",
+  "@linkPagesToRun": {
+    "placeholders": {
+      "tests": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesWhatCanTheySee": "What can they see?",
+  "linkPagesNothingChosen": "To share nothing, go back and withdraw.",
+  "linkPagesInTheApp": "In the app",
+  "@linkPagesCheckInsUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesBook": "Book a visit",
+  "linkPagesPickTime": "Pick a time",
+  "linkPagesFreeTimes": "Free times",
+  "linkPagesNoTimes": "No free times",
+  "linkPagesNoTimesNote": "Please call the clinic.",
+  "linkPagesEmergency": "Emergency? Call 112.",
+  "linkPagesWhoFor": "Who is it for?",
+  "linkPagesName": "Name",
+  "linkPagesNameNeeded": "Write a name",
+  "linkPagesPhone": "Phone",
+  "linkPagesPhoneWhy": "Only for this visit",
+  "linkPagesPhoneNeeded": "Write 10 digits",
+  "linkPagesBookIt": "Book",
+  "linkPagesBookFor": "Book, {fee}",
+  "@linkPagesBookFor": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesTimeTaken": "Somebody just took this time. Pick another.",
+  "linkPagesPayThere": "{fee}, pay at the clinic",
+  "@linkPagesPayThere": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesCallsYou": "The clinic calls {phone}",
+  "@linkPagesCallsYou": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesShareRecords": "Share your records",
+  "linkPagesShareRecordsNote": "With this clinic, for this visit. Withdraw any time.",
+  "linkPagesSignInFirst": "Only a preview. You would sign in first.",
+  "linkPagesPayNow": "Pay {fee} now",
+  "@linkPagesPayNow": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesUpiSample": "Only a preview. This would open your UPI app.",
+  "linkPagesCancel": "Cancel the visit",
+  "linkPagesCancelAsk": "Cancel this visit?",
+  "linkPagesKeep": "Keep it",
+  "linkPagesCancelled": "Cancelled. Nothing is booked.",
+  "linkPagesBirthYear": "When were you born?",
+  "linkPagesBirthYearWhy": "So that only you open this visit.",
+  "linkPagesYear": "Year of birth",
+  "linkPagesWrongYear": "That is not the year the clinic has.",
+  "linkPagesOpen": "Open the visit",
+  "linkPagesCodeEnded": "This code has ended",
+  "linkPagesCodeEndedNote": "It opens once, for a day. Ask the clinic for a new one.",
+  "linkPagesToCalendar": "Add to your calendar",
+  "linkPagesVisitWith": "Visit, {doctor}",
+  "@linkPagesVisitWith": {
+    "placeholders": {
+      "doctor": {
+        "type": "String"
+      }
+    }
+  },
+  "linkPagesGetApp": "Get the app",
+  "linkPagesGetAppWhy": "It asks how you are and reminds you",
+  "linkPagesNoStoreYet": "The app is not in the store yet",
+  "walkIn": "Walk-in",
+  "thePatient": "the patient",
+  "thePatientFirst": "The patient",
+  "sex": "{sex, select, female{female} male{male} other{other}}",
+  "@sex": {
+    "placeholders": {
+      "sex": {
+        "type": "String"
+      }
+    }
+  },
+  "agoNow": "Just now",
+  "agoMinutes": "{n} min ago",
+  "@agoMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "agoHours": "{n, plural, =1{1 hour ago} other{{n} hours ago}}",
+  "@agoHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "dayNumber": "Day {n}",
+  "@dayNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "allergyTo": "{names} allergy",
+  "@allergyTo": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "allergyNone": "No known allergies",
+  "allergyNotAsked": "Allergies not recorded",
+  "prescribedUnit": "{unit, select, tablet{{n, plural, =1{tablet} other{tablets}}} capsule{{n, plural, =1{capsule} other{capsules}}} lozenge{{n, plural, =1{lozenge} other{lozenges}}} suppository{{n, plural, =1{suppository} other{suppositories}}} patch{{n, plural, =1{patch} other{patches}}} drop{{n, plural, =1{drop} other{drops}}} puff{{n, plural, =1{puff} other{puffs}}} spray{{n, plural, =1{spray} other{sprays}}} ml{ml} g{g} unit{{n, plural, =1{unit} other{units}}} dose{{n, plural, =1{dose} other{doses}}} other{{unit}}}",
+  "@prescribedUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "num"
+      }
+    }
+  },
+  "prescribedFood": "{food, select, beforeFood{Before food} withFood{With food} afterFood{After food} other{{food}}}",
+  "@prescribedFood": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "dayPart": "{part, select, morning{Morning} midday{Midday} evening{Evening} night{Night} other{{part}}}",
+  "@dayPart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "forDays": "{n, plural, =1{1 day} other{{n} days}}",
+  "@forDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "goesOn": "Ongoing",
+  "symptom": "{symptom, select, dizzy{Dizzy} shakyOrSweaty{Shaky or sweaty} nausea{Nausea} vomiting{Vomiting} skippedDose{Skipped a dose} fever{Fever} other{{symptom}}}",
+  "@symptom": {
+    "placeholders": {
+      "symptom": {
+        "type": "String"
+      }
+    }
+  },
+  "feeling": "{feeling, select, better{Better} same{Same} worse{Worse} other{{feeling}}}",
+  "@feeling": {
+    "placeholders": {
+      "feeling": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Save",
+  "done": "Done",
+  "notYet": "Not yet",
+  "sayTabInbox": "{n, plural, =1{Follow-ups, 1 reply needs you} other{Follow-ups, {n} replies need you}}",
+  "@sayTabInbox": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
+}

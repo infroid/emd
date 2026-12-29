@@ -1,0 +1,791 @@
+# The ABHA (Ayushman Bharat Health Account) of the person, what came in through it, and every consent to read their records.
+# Five things hold everywhere in this part:
+#   1. The hospital or lab keeps the original of a record. It moves over ABDM, and only under a consent.
+#   2. A person can give less than was asked for, never more: fewer kinds of record, fewer days, a shorter time.
+#   3. Stopping a consent ends access from that moment. What was already seen or saved cannot be taken back.
+#   4. Any operation can answer `abha_not_linked`, `abha_deactivated` or `abdm_unreachable`. Nothing was changed then.
+#   5. The one-time code, the address options and createAbha work without a session, for signing in and up with ABHA.
+# Emergency access (Break the Glass) is switched in the emergency part. What was opened with it is among the consents here.
+paths:
+  /abha:
+    get:
+      operationId: getAbha
+      tags: [abha]
+      summary: The ABHA of the person, if there is one, and what is waiting
+      description: Never answers `abha_not_linked`. Without an ABHA `account` is left out and the counts are 0.
+      responses:
+        "200":
+          description: The ABHA
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaOverview" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: createAbha
+      security: [] # also used to sign in and to sign up
+      tags: [abha]
+      summary: Create the ABHA with the address the person chose
+      description: >-
+        The last step after a verified check with the goal `create`. Linking an ABHA that exists needs no such step.
+        Codes are `check_not_verified` (also when an ABHA was created with it already), `address_invalid` and `address_taken`.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/CreateAbhaRequest" } } }
+      responses:
+        "201":
+          description: The new ABHA, linked to this app
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaAccount" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    patch:
+      operationId: updateAbha
+      tags: [abha]
+      summary: Switch the address, or turn the linking of new records on or off
+      description: Codes are `address_invalid` and `address_taken`. The mobile is changed with a check, see startAbhaCheck.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/UpdateAbhaRequest" } } }
+      responses:
+        "200":
+          description: The ABHA as it is now
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaAccount" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: unlinkAbha
+      tags: [abha]
+      summary: Take the ABHA out of this app
+      description: >-
+        The ABHA itself stays as it is on ABDM and can be linked again. Consents already given go on until they end: whoever wants them
+        to end stops them first. Deactivating or deleting the ABHA itself needs a check, see startAbhaCheck.
+      responses:
+        "200":
+          description: What is left, which is nothing
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaOverview" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/card:
+    get:
+      operationId: getAbhaCard
+      tags: [abha]
+      summary: The ABHA card as a file to save
+      responses:
+        "200":
+          description: The card
+          content: { application/json: { schema: { $ref: "common.yaml#/components/schemas/FileRef" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/address-options:
+    get:
+      operationId: getAbhaAddressOptions
+      security: [] # also used to sign in and to sign up
+      tags: [abha]
+      summary: Free ABHA addresses to choose from, and whether the one typed is free
+      description: Used when creating an ABHA and when switching the address. Codes are `address_invalid` and `check_not_verified`.
+      parameters:
+        - { name: wanted, in: query, description: "The whole address the person typed, for example aarav.patel@abdm", schema: { type: string } }
+        - { name: checkId, in: query, description: The verified check. Needed as long as there is no ABHA, schema: { type: string } }
+      responses:
+        "200":
+          description: The addresses
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaAddressOptions" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── The one-time code ──
+  /abha/checks:
+    post:
+      operationId: startAbhaCheck
+      security: [] # also used to sign in and to sign up
+      tags: [abha]
+      summary: Send a one-time code, to prove that it is the person
+      description: >-
+        One flow for everything that needs a code: creating an ABHA, linking one, changing its mobile, deactivating and deleting it.
+        The code works for 10 minutes and for 3 tries, and a new one can be asked for after 30 seconds. The same goal and number again
+        within those 30 seconds gives the check that is running, not a second code. Nothing is linked or changed until the code is right.
+        Without a session only `create` and `link` work. The id of the verified check is then the proof that signing
+        in takes, and the ABHA is linked to the account that it opens.
+        Codes are `consent_missing`, `id_invalid` (wrong form), `id_not_found`, `no_mobile` (none is known for that number),
+        `not_your_abha` (deactivating or deleting another one), `already_linked` (creating or linking while one is linked and active) and
+        `too_many_codes`.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/StartAbhaCheckRequest" } } }
+      responses:
+        "201":
+          description: The check. The code is on its way
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaCheck" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/checks/{checkId}/codes:
+    post:
+      operationId: resendAbhaCode
+      security: [] # also used to sign in and to sign up
+      tags: [abha]
+      summary: Send a new code
+      description: >-
+        The code before stops working, and the time and the tries start again. This is also the way on after `code_locked` and `code_ended`.
+        Codes are `too_soon` (before `resendAt`) and `too_many_codes`.
+      parameters:
+        - { name: checkId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The check with its new times
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaCheck" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/checks/{checkId}/verification:
+    post:
+      operationId: verifyAbhaCode
+      security: [] # also used to sign in and to sign up
+      tags: [abha]
+      summary: Enter the code. The right one does what the goal says
+      description: >-
+        `create` goes on with an address and createAbha. But a person has only one ABHA: if ABDM finds theirs, that one is linked, the
+        answer has it as `account`, and there is no address to choose. `link` links the ABHA, and makes a deactivated one active again.
+        `change_mobile` and `deactivate` change it. `delete` removes it from ABDM for good, unlinks it here and ends every consent.
+        Codes are `wrong_code` (takes one from `triesLeft`), `code_locked` (no tries left) and `code_ended` (it ran out, or a newer one was sent).
+      parameters:
+        - { name: checkId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/VerifyAbhaCodeRequest" } } }
+      responses:
+        "200":
+          description: The verified check
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaCheck" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── Hospitals, labs and their records ──
+  /abha/facilities:
+    get:
+      operationId: listAbhaFacilities
+      tags: [abha]
+      summary: The hospitals and labs linked to the ABHA, and those asked
+      responses:
+        "200":
+          description: The facilities, by number of records
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AbhaFacility" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: linkAbhaFacility
+      tags: [abha]
+      summary: Ask a hospital or lab to link its records to the ABHA
+      description: >-
+        It is `asked` until the facility answers. That can take a while, and it can find no records. Codes are `facility_not_found`
+        and `already_linked` (also while it is asked).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/LinkAbhaFacilityRequest" } } }
+      responses:
+        "201":
+          description: The facility, now asked
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaFacility" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/facilities/{facilityId}:
+    delete:
+      operationId: unlinkAbhaFacility
+      tags: [abha]
+      summary: Unlink a hospital or lab
+      description: Nothing new comes in from it. Records that are here already stay. The code is `facility_not_linked`.
+      parameters:
+        - { name: facilityId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The facility, no longer linked
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaFacility" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/nearby-facilities:
+    get:
+      operationId: listNearbyAbhaFacilities
+      tags: [abha]
+      summary: Hospitals and labs that can still be linked, nearest first
+      parameters:
+        - { name: latitude, in: query, description: Only if the person allows the location. Without it they come by name, schema: { type: number } }
+        - { name: longitude, in: query, schema: { type: number } }
+      responses:
+        "200":
+          description: At most 20 facilities, none of them linked
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AbhaFacility" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/records:
+    get:
+      operationId: listAbhaRecords
+      tags: [abha]
+      summary: The records that came in over ABDM, newest record first
+      description: Asking the hospitals and labs for new ones is `refreshRecords` in the records part. Then the app reads this list again.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: A page of records
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaRecordPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── Scan and share at a counter ──
+  /abha/counter:
+    get:
+      operationId: findAbhaCounter
+      tags: [abha]
+      summary: Which counter a scanned QR code belongs to, and what it would get
+      description: Shares nothing. The app shows the answer and asks first. The code is `not_a_counter_code`.
+      parameters:
+        - { name: qrContent, in: query, required: true, description: "What the camera read, unchanged", schema: { type: string } }
+      responses:
+        "200":
+          description: The counter
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaCounter" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/counter-tokens:
+    post:
+      operationId: shareAtCounter
+      tags: [abha]
+      summary: Share the profile with the counter and get a token for the queue
+      description: >-
+        The counter gets the parts of the profile named in `shares`, and no health record. The person has agreed to exactly that on the
+        screen before. Codes are `counter_not_found` and `counter_closed`. Nothing was shared then.
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/IdempotencyKey" }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ShareAtCounterRequest" } } }
+      responses:
+        "201":
+          description: The token
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaCounterToken" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/counter-tokens/{tokenId}:
+    get:
+      operationId: getCounterToken
+      tags: [abha]
+      summary: The token with the queue as it is now
+      description: The code is `token_expired`.
+      parameters:
+        - { name: tokenId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The token
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaCounterToken" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── Children ──
+  /abha/children:
+    get:
+      operationId: listAbhaChildren
+      tags: [abha]
+      summary: The children under 18 whose ABHA the person looks after
+      description: On the 18th birthday the account becomes the child's own and leaves this list.
+      responses:
+        "200":
+          description: The children
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AbhaChild" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    post:
+      operationId: addAbhaChild
+      tags: [abha]
+      summary: Add a child, before their ABHA is created
+      description: >-
+        Only for a parent or legal guardian whose own identity was checked. An adult creates their own ABHA and can share records instead.
+        Codes are `not_a_child` (18 or older), `guardian_not_checked` (the person's own ABHA has no `identityCheck`) and `details_invalid` (see `fields`).
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AddAbhaChildRequest" } } }
+      responses:
+        "201":
+          description: The child, still without an ABHA
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaChild" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /abha/children/{childId}/papers:
+    post:
+      operationId: createChildAbha
+      tags: [abha]
+      summary: Hand in the paper that shows who the parent or guardian is, to create the ABHA of the child
+      description: >-
+        The paper is checked first, so the ABHA is not there at once. For a newborn only a birth certificate that names the parent counts,
+        for an older child a birth certificate or a court order.
+        Codes are `paper_not_accepted` (wrong kind for this child), `file_unreadable`, `file_too_large`, `not_a_child` and `abha_exists` (the child has one).
+      parameters:
+        - { name: childId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { multipart/form-data: { schema: { $ref: "#/components/schemas/CreateChildAbhaRequest" } } }
+      responses:
+        "201":
+          description: The child, with the paper being checked
+          content: { application/json: { schema: { $ref: "#/components/schemas/AbhaChild" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── Consent: who asks ──
+  /consent-requests:
+    get:
+      operationId: listConsentRequests
+      tags: [abha]
+      summary: Everybody who is waiting for an answer, newest first
+      description: Nobody in this list can see anything yet.
+      responses:
+        "200":
+          description: The requests that wait
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ConsentRequest" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /consent-requests/{requestId}:
+    get:
+      operationId: getConsentRequest
+      tags: [abha]
+      summary: One request, for the page that a notification opens
+      description: The code is `request_gone` (answered, withdrawn or never there).
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The request
+          content: { application/json: { schema: { $ref: "#/components/schemas/ConsentRequest" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /consent-requests/{requestId}/approval:
+    post:
+      operationId: approveConsentRequest
+      tags: [abha]
+      summary: Give consent, to all that was asked for or to less
+      description: >-
+        The server checks the answer against the request and refuses anything beyond it, so a wrong app can never share more than was asked.
+        Codes are `request_gone`, `kinds_empty`, `dates_reversed` and `more_than_asked` (a kind, a day or a length of time that was not asked for).
+        After any error nothing is shared.
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ApproveConsentRequest" } } }
+      responses:
+        "201":
+          description: The consent. It works from now on
+          content: { application/json: { schema: { $ref: "#/components/schemas/Consent" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /consent-requests/{requestId}/denial:
+    post:
+      operationId: denyConsentRequest
+      tags: [abha]
+      summary: Say no. Nothing is shared
+      description: The code is `request_gone`.
+      parameters:
+        - { name: requestId, in: path, required: true, schema: { type: string } }
+      responses:
+        "201":
+          description: The receipt
+          content: { application/json: { schema: { $ref: "#/components/schemas/EndedConsent" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+  # ── Consent: who can read now, and who could ──
+  /consents:
+    get:
+      operationId: listConsents
+      tags: [abha]
+      summary: Everybody who can read some of the records now, newest first
+      description: >-
+        A record that the person sent to a doctor on their own is a consent like any other, with the purpose `self_requested`.
+        One that ends by itself moves to listEndedConsents.
+      responses:
+        "200":
+          description: The consents that work now
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Consent" } } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /consents/{consentId}:
+    get:
+      operationId: getConsent
+      tags: [abha]
+      summary: One consent, with every time something was opened under it
+      description: The code is `consent_gone` (ended, stopped or never there).
+      parameters:
+        - { name: consentId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The consent
+          content: { application/json: { schema: { $ref: "#/components/schemas/Consent" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+    delete:
+      operationId: stopConsent
+      tags: [abha]
+      summary: Stop sharing
+      description: >-
+        Access ends now, not at `endsAt`. It cannot take back what was already seen or saved. The code is `consent_gone`. As long as there is
+        no answer the app says that sharing was not stopped.
+      parameters:
+        - { name: consentId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The receipt
+          content: { application/json: { schema: { $ref: "#/components/schemas/EndedConsent" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /ended-consents:
+    get:
+      operationId: listEndedConsents
+      tags: [abha]
+      summary: What was denied, stopped or ended by itself, newest first. Each one is its own receipt
+      parameters:
+        - { $ref: "common.yaml#/components/parameters/Cursor" }
+      responses:
+        "200":
+          description: A page of receipts
+          content: { application/json: { schema: { $ref: "#/components/schemas/EndedConsentPage" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /consent-artefacts/{artefactId}:
+    get:
+      operationId: getConsentArtefact
+      tags: [abha]
+      summary: The record behind a consent or a request, as the ABDM consent manager keeps it
+      description: The code is `artefact_gone`.
+      parameters:
+        - { name: artefactId, in: path, required: true, description: The `artefactId` of a consent or a request, schema: { type: string } }
+      responses:
+        "200":
+          description: The raw record
+          content: { application/json: { schema: { $ref: "#/components/schemas/ConsentArtefact" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+  /consent-reports:
+    post:
+      operationId: reportConsent
+      tags: [abha]
+      summary: Report a request that looks wrong, or a consent that is misused
+      description: Reporting does not deny the request and does not stop the consent. The app offers that beside it. The code is `artefact_gone`.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ReportConsentRequest" } } }
+      responses:
+        "201":
+          description: The report
+          content: { application/json: { schema: { $ref: "#/components/schemas/ConsentReport" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
+
+components:
+  schemas:
+    # ── The account ──
+    AbhaOverview:
+      type: object
+      required: [waitingRequestCount, facilityCount, recordCount]
+      properties:
+        account: { $ref: "#/components/schemas/AbhaAccount" }
+        waitingRequestCount: { type: integer, description: Consent requests without an answer }
+        facilityCount: { type: integer, description: Hospitals and labs that are linked }
+        recordCount: { type: integer, description: Records that came in over ABDM so far }
+    AbhaAccount:
+      type: object
+      description: >-
+        What ABDM knows about the person. An Aadhaar check can also bring a photo: the server drops it and it is never sent here.
+        The app hides the number and the mobile until the person asks to see them.
+      required: [number, address, status, name, birthDate, gender, homeState, mobile, createdOn, createdWith, qrContent, linkNewRecords]
+      properties:
+        number: { type: string, description: "14 digits, as on the card: 91-4271-8850-3369" }
+        address: { type: string, description: "Like an email address, for records: aarav.patel@abdm" }
+        status: { $ref: "#/components/schemas/AbhaStatus" }
+        name: { type: string }
+        birthDate: { type: string, format: date }
+        gender: { $ref: "#/components/schemas/AbhaGender" }
+        homeState: { type: string, description: "The state in India, ISO 3166-2, for example IN-KA" }
+        mobile: { type: string, description: "With the country code, for example +910000000010" }
+        identityCheck: { $ref: "#/components/schemas/AbhaProof" }
+        createdOn: { type: string, format: date }
+        createdWith: { $ref: "#/components/schemas/AbhaProof" }
+        qrContent: { type: string, description: What the QR code of the card holds. The app draws it as it is and does not read it. It holds the number in full }
+        linkNewRecords: { type: boolean, description: New records of the linked hospitals and labs link themselves. Sharing one still needs a consent }
+    AbhaStatus:
+      type: string
+      description: "`deactivated`: hidden on ABDM. Nothing new can be asked for, linked or shared until it is active again. Linking it with a code does that"
+      enum: [active, deactivated]
+    AbhaGender:
+      type: string
+      enum: [female, male, other]
+    AbhaProof:
+      type: string
+      description: >-
+        As `createdWith`: what the ABHA was created with. As `identityCheck`: what the identity was checked against. That one is left out
+        when only a mobile was checked, because then the details are what the person typed.
+      enum: [aadhaar, mobile, driving_licence, pan]
+    CreateAbhaRequest:
+      type: object
+      required: [checkId, address]
+      properties:
+        checkId: { type: string }
+        address: { type: string, description: "The part before @abdm has at least 3 letters, digits or dots" }
+    UpdateAbhaRequest:
+      type: object
+      description: Only what changes
+      properties:
+        address: { type: string }
+        linkNewRecords: { type: boolean }
+    AbhaAddressOptions:
+      type: object
+      required: [suggestions]
+      properties:
+        suggestions: { type: array, description: Free addresses made from the name, items: { type: string } }
+        wantedIsFree: { type: boolean, description: Left out when no address was asked about }
+
+    # ── The one-time code ──
+    AbhaCheckGoal:
+      type: string
+      enum: [create, link, change_mobile, deactivate, delete]
+    AbhaCheckMethod:
+      type: string
+      description: >-
+        What the person proves themselves with. `create` takes the first four, `link` takes `abha_number` or `abha_address`,
+        `change_mobile` takes `mobile` (the new one), `deactivate` and `delete` take `abha_number` (their own).
+      enum: [aadhaar, mobile, driving_licence, pan, abha_number, abha_address]
+    StartAbhaCheckRequest:
+      type: object
+      required: [goal, method, idValue, consented]
+      properties:
+        goal: { $ref: "#/components/schemas/AbhaCheckGoal" }
+        method: { $ref: "#/components/schemas/AbhaCheckMethod" }
+        idValue:
+          type: string
+          description: The number or address itself, with or without spaces and dashes. The server passes it on. It must not keep it or write it to a log
+        consented:
+          type: boolean
+          description: The person ticked that the National Health Authority may check who they are, for this goal. The app never ticks it for them
+    AbhaCheck:
+      type: object
+      description: "`account` is there once the check is verified and the person has a linked ABHA, so not after `delete`"
+      required: [id, goal, mobileEnding, expiresAt, resendAt, triesLeft, verified]
+      properties:
+        id: { type: string }
+        goal: { $ref: "#/components/schemas/AbhaCheckGoal" }
+        mobileEnding: { type: string, description: The last 4 digits of the mobile that the code went to }
+        expiresAt: { type: string, format: date-time, description: The code works until then. That is 10 minutes }
+        resendAt: { type: string, format: date-time, description: A new code can be asked for from then on. That is after 30 seconds }
+        triesLeft: { type: integer, description: 3 at the start }
+        verified: { type: boolean }
+        account: { $ref: "#/components/schemas/AbhaAccount" }
+    VerifyAbhaCodeRequest:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, description: 6 digits }
+
+    # ── Hospitals, labs and their records ──
+    AbhaFacility:
+      type: object
+      required: [id, name, kind, city, link]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        kind: { $ref: "#/components/schemas/AbhaFacilityKind" }
+        city: { type: string }
+        link: { $ref: "#/components/schemas/AbhaFacilityLink" }
+        recordCount: { type: integer, description: Records the facility has linked to the ABHA. Only when linked. It can be more than what came in so far }
+        updatedAt: { type: string, format: date-time, description: When the facility last sent something. Only when linked }
+    AbhaFacilityKind:
+      type: string
+      enum: [hospital, clinic, diagnostic_lab, pharmacy, government_health_centre]
+    AbhaFacilityLink:
+      type: string
+      description: "`asked`: the facility has not answered yet"
+      enum: [not_linked, asked, linked]
+    LinkAbhaFacilityRequest:
+      type: object
+      required: [facilityId]
+      properties:
+        facilityId: { type: string }
+    AbhaRecord:
+      type: object
+      required: [recordId, kind, title, facilityName, date, fetchedAt]
+      properties:
+        recordId: { type: string, description: Opens it in the records part }
+        kind: { $ref: "common.yaml#/components/schemas/RecordKind" }
+        title: { type: string, description: As the facility wrote it }
+        facilityName: { type: string }
+        date: { type: string, format: date, description: "The day of the visit, the test or the vaccination" }
+        fetchedAt: { type: string, format: date-time, description: When it came in over ABDM. The app sets those of the last 7 days apart as new }
+    AbhaRecordPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/AbhaRecord" } }
+        next: { type: string, description: Left out on the last page }
+
+    # ── Scan and share at a counter ──
+    AbhaCounter:
+      type: object
+      required: [id, facilityName, department, shares]
+      properties:
+        id: { type: string }
+        facilityName: { type: string }
+        department: { type: string, description: "Id of a speciality, for example general_medicine" }
+        shares: { type: array, description: All that the counter would get, items: { $ref: "#/components/schemas/AbhaProfilePart" } }
+    AbhaProfilePart:
+      type: string
+      description: A part of the ABHA profile. None of them is a health record
+      enum: [name, abha_number, abha_address, gender, birth_date, mobile]
+    ShareAtCounterRequest:
+      type: object
+      required: [counterId, shares]
+      properties:
+        counterId: { type: string }
+        shares: { type: array, description: What the person saw and agreed to. The counter gets nothing else, items: { $ref: "#/components/schemas/AbhaProfilePart" } }
+    AbhaCounterToken:
+      type: object
+      required: [id, token, counter, aheadCount, facilityName, department, shares, sharedAt, expiresAt]
+      properties:
+        id: { type: string }
+        token: { type: string, description: "As the screen at the counter shows it, for example A-142" }
+        counter: { type: string, description: "As written on the counter, for example 07" }
+        aheadCount: { type: integer, description: People before this one in the queue }
+        waitMinutes: { type: integer, description: An estimate by the facility. Left out when it gives none }
+        facilityName: { type: string }
+        department: { type: string, description: Id of a speciality }
+        shares: { type: array, description: What the counter got, items: { $ref: "#/components/schemas/AbhaProfilePart" } }
+        sharedAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time, description: The token and the counter's use of the profile end then. A registration that the facility made with it stays with the facility }
+
+    # ── Children ──
+    AbhaChild:
+      type: object
+      required: [id, name, relation, birthDate, status]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        relation: { $ref: "#/components/schemas/AbhaChildRelation" }
+        birthDate: { type: string, format: date }
+        status: { $ref: "#/components/schemas/AbhaChildStatus" }
+        abhaNumber: { type: string, description: Only when it was created }
+    AbhaChildRelation:
+      type: string
+      description: "What the child is to the person. `ward`: the person is the legal guardian"
+      enum: [daughter, son, ward]
+    AbhaChildStatus:
+      type: string
+      description: "`paper_refused`: the paper does not show that the person is the parent or guardian, another one can be handed in"
+      enum: [no_abha, checking_paper, paper_refused, created]
+    AddAbhaChildRequest:
+      type: object
+      required: [name, birthDate, gender, relation]
+      properties:
+        name: { type: string, description: As on the birth certificate }
+        birthDate: { type: string, format: date }
+        gender: { $ref: "#/components/schemas/AbhaGender" }
+        relation: { $ref: "#/components/schemas/AbhaChildRelation" }
+    AbhaChildPaperKind:
+      type: string
+      enum: [birth_certificate, court_order]
+    CreateChildAbhaRequest:
+      type: object
+      required: [paperKind, file]
+      properties:
+        paperKind: { $ref: "#/components/schemas/AbhaChildPaperKind" }
+        file: { type: string, format: binary, description: A photo or a PDF of the paper }
+
+    # ── Consent ──
+    ConsentPurpose:
+      type: string
+      description: "The purposes that ABDM knows: CAREMGT, BTG, PUBHLTH, HPAYMT, DSRCH and PATRQT, in this order"
+      enum: [care_management, break_the_glass, public_health, healthcare_payment, disease_research, self_requested]
+    ConsentPartyKind:
+      type: string
+      description: "`hospital` is any place that treats or tests: also a clinic or a lab"
+      enum: [doctor, hospital, insurer, app]
+    ConsentParty:
+      type: object
+      description: Who asks or may read
+      required: [name, kind]
+      properties:
+        name: { type: string }
+        kind: { $ref: "#/components/schemas/ConsentPartyKind" }
+        organisation: { type: string, description: Where a doctor works }
+        department: { type: string, description: "Of a hospital, the id of a speciality" }
+        claimId: { type: string, description: The claim an insurer asks for }
+        registryCheck: { $ref: "#/components/schemas/ConsentRegistryCheck" }
+    ConsentRegistryCheck:
+      type: object
+      description: >-
+        Found in an official register. Left out when nobody could confirm who this is, and always for insurers and apps, which are in
+        neither register: the app then warns that they are not verified.
+      required: [registry, registrationId, checkedOn]
+      properties:
+        registry: { $ref: "#/components/schemas/ConsentRegistry" }
+        registrationId: { type: string }
+        council: { type: string, description: The medical council that registered a doctor }
+        checkedOn: { type: string, format: date }
+    ConsentRegistry:
+      type: string
+      description: The doctor register of the National Medical Commission, or the Health Facility Registry of ABDM
+      enum: [doctor_register, health_facility_registry]
+    ConsentRequest:
+      type: object
+      description: Somebody asks to read some of the records. Reading only, they cannot change anything
+      required: [id, artefactId, from, purpose, kinds, recordDates, accessDays, requestedAt, consentManager]
+      properties:
+        id: { type: string }
+        artefactId: { type: string, description: The id at ABDM }
+        from: { $ref: "#/components/schemas/ConsentParty" }
+        purpose: { $ref: "#/components/schemas/ConsentPurpose" }
+        kinds: { type: array, description: The kinds of record they ask for, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        recordDates: { $ref: "common.yaml#/components/schemas/DateRange" }
+        accessDays: { type: integer, description: "How long they want to read, in days from the approval. 180 is half a year, 365 a year" }
+        requestedAt: { type: string, format: date-time }
+        consentManager: { type: string, description: The ABDM id of the service that carries the request }
+    ApproveConsentRequest:
+      type: object
+      description: What the person gives. The app fills in what was asked for, and the person can only take away
+      required: [kinds, recordDates, accessDays]
+      properties:
+        kinds: { type: array, description: At least one of those asked for, items: { $ref: "common.yaml#/components/schemas/RecordKind" } }
+        recordDates: { $ref: "common.yaml#/components/schemas/DateRange" }
+        accessDays: { type: integer, description: "Not more than was asked for. The app offers 7, 30, 180 and 365" }
+    Consent:
+      type: object
+      description: Somebody can read these kinds of record from these dates until `endsAt`. It allows reading only, no download and no change
+      required: [id, artefactId, to, purpose, kinds, givenAt, endsAt, openings]
+      properties:
+        id: { type: string }
+        artefactId: { type: string, description: The consent id at ABDM. The record behind it is signed }
+        to: { $ref: "#/components/schemas/ConsentParty" }
+        purpose: { $ref: "#/components/schemas/ConsentPurpose" }
+        kinds:
+          type: array
+          description: Empty for `break_the_glass`. That opens only the few facts of emergency access, see the emergency part
+          items: { $ref: "common.yaml#/components/schemas/RecordKind" }
+        recordDates: { $ref: "common.yaml#/components/schemas/DateRange", description: The days the records are from. Left out for `break_the_glass` }
+        givenAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time, description: Access ends then by itself }
+        openings: { type: array, description: "Every time something was opened, newest first", items: { $ref: "#/components/schemas/ConsentOpening" } }
+    ConsentOpening:
+      type: object
+      required: [openedAt]
+      properties:
+        openedAt: { type: string, format: date-time }
+        recordTitle: { type: string, description: Left out for `break_the_glass` }
+    ConsentOutcome:
+      type: string
+      description: "`denied`: never given. `stopped`: by the person. `expired`: ended by itself"
+      enum: [denied, stopped, expired]
+    EndedConsent:
+      type: object
+      description: The receipt
+      required: [id, to, purpose, kinds, outcome, endedAt]
+      properties:
+        id: { type: string, description: "The id the consent had, or the request if it was denied" }
+        to: { $ref: "#/components/schemas/ConsentParty" }
+        purpose: { $ref: "#/components/schemas/ConsentPurpose" }
+        kinds:
+          type: array
+          description: "What they could read, or asked for if it was denied. Empty for `break_the_glass`"
+          items: { $ref: "common.yaml#/components/schemas/RecordKind" }
+        outcome: { $ref: "#/components/schemas/ConsentOutcome" }
+        endedAt: { type: string, format: date-time }
+    EndedConsentPage:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/EndedConsent" } }
+        next: { type: string, description: Left out on the last page }
+    ConsentArtefact:
+      type: object
+      required: [id, raw]
+      properties:
+        id: { type: string }
+        raw:
+          type: string
+          description: >-
+            The record as JSON text, exactly as the consent manager exchanges it, to show, copy and save. It is text and not an object
+            because one changed space would break the signature. The app does not read it.
+        signature: { type: string, description: Of the consent manager. Left out while it is a request. It is added with the approval }
+    ReportConsentRequest:
+      type: object
+      required: [artefactId]
+      properties:
+        artefactId: { type: string, description: Of the request or the consent }
+        note: { type: string, description: In the person's own words }
+    ConsentReport:
+      type: object
+      required: [reference, artefactId, reportedAt]
+      properties:
+        reference: { type: string, description: To name in a chat or a call with support }
+        artefactId: { type: string }
+        reportedAt: { type: string, format: date-time }

@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "id": "res1",
+      "sample": true,
+      "title": "Walking after meals and sugar",
+      "summary": "What it found, in two plain sentences.",
+      "conditions": [
+        "type_2_diabetes"
+      ],
+      "strength": "strong",
+      "design": "review",
+      "studies": 9,
+      "studiesFromIndia": 1,
+      "people": 1200,
+      "whoWasStudied": "Adults with type 2 diabetes",
+      "notKnown": "How long it lasts",
+      "publishedOn": "2026-05-20",
+      "addedOn": "2026-06-08",
+      "checkedOn": "2026-06-08",
+      "sourceUrl": "https://studies.example.org/res1"
+    },
+    {
+      "id": "res2",
+      "sample": true,
+      "title": "A new medicine",
+      "summary": "What it found, in two plain sentences.",
+      "conditions": [
+        "type_2_diabetes"
+      ],
+      "strength": "early",
+      "design": "trial",
+      "studies": 1,
+      "studiesFromIndia": 0,
+      "people": 240,
+      "whoWasStudied": "Adults with type 2 diabetes",
+      "notKnown": "If it works for longer",
+      "soldInIndia": false,
+      "publishedOn": "2026-05-28",
+      "addedOn": "2026-06-03",
+      "checkedOn": "2026-06-03",
+      "sourceUrl": "https://studies.example.org/res2"
+    },
+    {
+      "id": "res3",
+      "sample": true,
+      "title": "Sleep and blood pressure",
+      "summary": "What it found, in two plain sentences.",
+      "conditions": [
+        "hypertension"
+      ],
+      "strength": "moderate",
+      "design": "observation",
+      "studies": 1,
+      "studiesFromIndia": 1,
+      "people": 3100,
+      "whoWasStudied": "Adults with high blood pressure",
+      "notKnown": "What comes first",
+      "publishedOn": "2026-05-11",
+      "addedOn": "2026-06-01",
+      "checkedOn": "2026-06-01",
+      "sourceUrl": "https://studies.example.org/res3"
+    }
+  ]
+}

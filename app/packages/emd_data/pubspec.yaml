@@ -1,0 +1,26 @@
+name: emd_data
+description: Repositories. The only way for a screen to reach the API, the mock, or what is kept on the phone.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  dio: ^5.12.0
+  emd_api:
+    path: ../emd_api
+  emd_core:
+    path: ../emd_core
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/mock.json

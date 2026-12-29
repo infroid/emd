@@ -1,0 +1,19 @@
+{
+  "id": "draft1",
+  "state": "read",
+  "file": {"id": "draft1-original", "name": "Lipid_Panel_Report.pdf", "mime": "application/pdf", "bytes": 1258291, "url": "https://files.example.com/draft1.pdf"},
+  "pages": 2,
+  "suggestedCategory": "lab_reports",
+  "possibleDuplicate": {"id": "lipid", "title": "Lipid panel", "kind": "diagnostic_report", "issuer": "Bluebird Labs", "date": "2026-06-10"},
+  "fields": [
+    {"id": "f1", "kind": "title", "value": "Lipid panel", "page": 1},
+    {"id": "f2", "kind": "issuer", "value": "Bluebird Labs", "page": 1},
+    {"id": "f3", "kind": "date", "value": "2026-06-10", "page": 1},
+    {"id": "f4", "kind": "patient", "value": "Aarav Patel", "page": 1},
+    {"id": "f5", "kind": "lab_value", "name": "LDL Cholesterol", "value": "92", "unit": "mg/dL", "page": 1},
+    {"id": "f6", "kind": "lab_value", "name": "HDL Cholesterol", "value": "64", "unit": "mg/dL", "page": 1, "unsure": "blurry", "couldBe": ["64", "84"]},
+    {"id": "f7", "kind": "lab_value", "name": "Triglycerides", "value": "172", "unit": "mg/dL", "page": 1},
+    {"id": "f8", "kind": "lab_value", "name": "Total / HDL ratio", "value": "3.4", "page": 2},
+    {"id": "f9", "kind": "note", "page": 2, "unsure": "handwriting"}
+  ]
+}

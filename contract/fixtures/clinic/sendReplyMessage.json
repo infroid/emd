@@ -1,0 +1,38 @@
+{
+  "id": "r-sunita",
+  "name": "Sunita Deshmukh",
+  "age": 52,
+  "phone": "+910000000052",
+  "visitedOn": "2026-06-09",
+  "repliedAt": "2026-06-12T06:35:00Z",
+  "flag": "please_review",
+  "words": {
+    "original": "Chakkar aaya subah, nashta nahi kiya tha.",
+    "originalLanguage": "hi-Latn",
+    "translation": "Felt dizzy this morning, had skipped breakfast",
+    "translationLanguage": "en"
+  },
+  "symptoms": [
+    {
+      "symptom": "dizzy",
+      "isNew": true
+    }
+  ],
+  "startedMedicines": [
+    "Glimepiride"
+  ],
+  "messages": [
+    {
+      "id": "m-5",
+      "sender": "patient",
+      "text": "Chakkar aaya subah, nashta nahi kiya tha.",
+      "sentAt": "2026-06-12T06:35:00Z"
+    },
+    {
+      "id": "m-7",
+      "sender": "doctor",
+      "text": "Sunita, main aaj aapko call karungi.",
+      "sentAt": "2026-06-12T07:35:00Z"
+    }
+  ]
+}

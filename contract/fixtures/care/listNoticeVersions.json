@@ -1,0 +1,112 @@
+[
+  {
+    "kind": "privacy_notice",
+    "version": "3.0",
+    "validFrom": "2026-06-01",
+    "texts": [
+      {
+        "language": "en",
+        "file": {
+          "id": "pn3-en",
+          "name": "Privacy notice 3.0, English.pdf",
+          "mime": "application/pdf",
+          "bytes": 184320,
+          "url": "https://files.example.com/pn3-en"
+        }
+      },
+      {
+        "language": "hi",
+        "file": {
+          "id": "pn3-hi",
+          "name": "Privacy notice 3.0, Hindi.pdf",
+          "mime": "application/pdf",
+          "bytes": 245760,
+          "url": "https://files.example.com/pn3-hi"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "terms_of_use",
+    "version": "2.0",
+    "validFrom": "2026-06-01",
+    "texts": [
+      {
+        "language": "en",
+        "file": {
+          "id": "tu2-en",
+          "name": "Terms of use 2.0, English.pdf",
+          "mime": "application/pdf",
+          "bytes": 184320,
+          "url": "https://files.example.com/tu2-en"
+        }
+      },
+      {
+        "language": "hi",
+        "file": {
+          "id": "tu2-hi",
+          "name": "Terms of use 2.0, Hindi.pdf",
+          "mime": "application/pdf",
+          "bytes": 245760,
+          "url": "https://files.example.com/tu2-hi"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "privacy_notice",
+    "version": "2.0",
+    "validFrom": "2025-12-01",
+    "validUntil": "2026-05-31",
+    "texts": [
+      {
+        "language": "en",
+        "file": {
+          "id": "pn2-en",
+          "name": "Privacy notice 2.0, English.pdf",
+          "mime": "application/pdf",
+          "bytes": 184320,
+          "url": "https://files.example.com/pn2-en"
+        }
+      },
+      {
+        "language": "hi",
+        "file": {
+          "id": "pn2-hi",
+          "name": "Privacy notice 2.0, Hindi.pdf",
+          "mime": "application/pdf",
+          "bytes": 245760,
+          "url": "https://files.example.com/pn2-hi"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "terms_of_use",
+    "version": "1.0",
+    "validFrom": "2025-12-01",
+    "validUntil": "2026-05-31",
+    "texts": [
+      {
+        "language": "en",
+        "file": {
+          "id": "tu1-en",
+          "name": "Terms of use 1.0, English.pdf",
+          "mime": "application/pdf",
+          "bytes": 184320,
+          "url": "https://files.example.com/tu1-en"
+        }
+      },
+      {
+        "language": "hi",
+        "file": {
+          "id": "tu1-hi",
+          "name": "Terms of use 1.0, Hindi.pdf",
+          "mime": "application/pdf",
+          "bytes": 245760,
+          "url": "https://files.example.com/tu1-hi"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "recipient": { "id": "myfoodcraving", "name": "MyFoodCraving", "linked": true },
+  "conditions": ["Type II diabetes", "Asthma"],
+  "medicines": [
+    { "medicineId": "med1", "name": "Metformin" },
+    { "medicineId": "med2", "name": "Omeprazole" },
+    { "medicineId": "med3", "name": "Cetirizine" },
+    { "medicineId": "med4", "name": "Latanoprost" },
+    { "medicineId": "med5", "name": "Albuterol" },
+    { "medicineId": "med6", "name": "Insulin glargine" },
+    { "medicineId": "med7", "name": "Diclofenac" },
+    { "medicineId": "med8", "name": "Lidocaine" },
+    { "medicineId": "med9", "name": "Vitamin D3" }
+  ],
+  "allergiesNotShared": 2,
+  "collectMinutes": 15
+}

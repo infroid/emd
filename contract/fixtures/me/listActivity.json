@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "id": "a1",
+      "kind": "record_added",
+      "at": "2026-06-12T03:32:00Z",
+      "about": {
+        "kind": "record",
+        "id": "lipid",
+        "name": "Lipid panel"
+      },
+      "who": "Bluebird Labs"
+    },
+    {
+      "id": "a2",
+      "kind": "records_shared",
+      "at": "2026-06-11T10:40:00Z",
+      "about": {
+        "kind": "consent",
+        "id": "c3"
+      },
+      "who": "Dr. Amita Rao",
+      "recordKinds": [
+        "diagnostic_report"
+      ],
+      "endsAt": "2026-06-19T07:35:00Z"
+    },
+    {
+      "id": "a3",
+      "kind": "refill_requested",
+      "at": "2026-06-11T04:00:00Z",
+      "about": {
+        "kind": "order",
+        "id": "ord1"
+      },
+      "who": "Maple Pharmacy",
+      "medicine": "Metformin"
+    },
+    {
+      "id": "a4",
+      "kind": "visit_confirmed",
+      "at": "2026-06-08T08:52:00Z",
+      "about": {
+        "kind": "visit",
+        "id": "1"
+      },
+      "who": "Dr. Amita Rao",
+      "startsAt": "2026-06-16T09:30:00Z"
+    },
+    {
+      "id": "a5",
+      "kind": "emergency_test",
+      "at": "2026-06-06T15:44:00Z",
+      "about": {
+        "kind": "emergency_request",
+        "id": "inc2"
+      }
+    },
+    {
+      "id": "a6",
+      "kind": "records_synced",
+      "at": "2026-05-20T03:30:00Z",
+      "count": 286
+    },
+    {
+      "id": "a8",
+      "kind": "record_fetched",
+      "at": "2026-02-02T09:10:00Z",
+      "about": {
+        "kind": "record",
+        "id": "ar3",
+        "name": "Discharge summary"
+      },
+      "who": "Orchid Hospital"
+    }
+  ]
+}

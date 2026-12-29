@@ -1,0 +1,19 @@
+{
+  "bloodGroup": "o_positive",
+  "allergies": [
+    "Penicillin",
+    "Peanuts"
+  ],
+  "conditions": [
+    "Type II diabetes",
+    "Asthma"
+  ],
+  "heightCm": 175,
+  "weightKg": 78,
+  "shown": {
+    "allergies": true,
+    "conditions": false,
+    "medicines": true,
+    "contacts": true
+  }
+}

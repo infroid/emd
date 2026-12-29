@@ -1,0 +1,14 @@
+{
+  "id": "v1",
+  "viewerName": "Lakeside Hospital",
+  "viewerKind": "facility",
+  "organisation": "Cardiology dept.",
+  "action": "viewed",
+  "kinds": ["op_consultation"],
+  "record": {"id": "cardiology-follow-up", "title": "Cardiology follow-up", "kind": "op_consultation", "issuer": "Dr. Amita Rao", "date": "2026-05-14"},
+  "at": "2026-06-11T12:10:00Z",
+  "allowedBy": "consent",
+  "consentId": "c2",
+  "accessEndsAt": "2026-11-12T07:35:00Z",
+  "reportedAt": "2026-06-12T07:35:00Z"
+}

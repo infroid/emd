@@ -1,0 +1,175 @@
+{
+  "startApp": "EaseMyDisease",
+  "startWhat": "Your health in one place",
+  "startRecords": "Records",
+  "startDoctors": "Doctors",
+  "startMedicines": "Medicines",
+  "startSos": "SOS",
+  "startCreate": "Create your account",
+  "startHaveOne": "I already have an account",
+  "startWelcomeBack": "Welcome back",
+  "startAbha": "ABHA",
+  "startAbhaWhat": "One health ID for all your records",
+  "startWithAbha": "Continue with ABHA",
+  "startSayAbha": "Continue with ABHA, the Ayushman Bharat Health Account",
+  "startWay": "{way, select, google{Google} apple{Apple} other{Email}}",
+  "@startWay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "startSayWay": "Continue with {way}",
+  "@startSayWay": {
+    "placeholders": {
+      "way": {
+        "type": "String"
+      }
+    }
+  },
+  "startTerms": "Terms of use",
+  "startNotice": "Privacy notice",
+  "startChooseNext": "You choose what to agree to next.",
+  "startYourEmail": "Your email",
+  "startEmail": "Email",
+  "startEmailHow": "We send a link, no password needed.",
+  "startEmailWrong": "Enter a valid email address",
+  "startEmailWait": "Wait a little, then send it again",
+  "startSendLink": "Send the link",
+  "startSending": "Sending…",
+  "startOtherWays": "Other ways to sign in",
+  "startCheckEmail": "Check your email",
+  "startLinkSent": "A link is on its way",
+  "startNotYet": "Not signed in yet",
+  "startWorksUntil": "Works until {time}",
+  "@startWorksUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "startOnlyLast": "Only the last link works",
+  "startSendAgain": "Send again",
+  "startSendAgainIn": "Send again in {time}",
+  "@startSendAgainIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "startLinkAgain": "A new link is on its way",
+  "startChangeEmail": "Change email",
+  "startPreviewLink": "No email is sent. This stands in for the link.",
+  "startOpenLink": "Open the link",
+  "startSigningIn": "Signing you in…",
+  "startNotIn": "You are not signed in",
+  "startLinkEnded": "The link ran out or was used before.",
+  "startLinkEndedTo": "The link to {email} ran out or was used before.",
+  "@startLinkEndedTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "startTryOther": "Try again, or choose another way.",
+  "startAgain": "Start again",
+  "startConfirm": "Confirm your details",
+  "startStep": "Step {at} of {all}",
+  "@startStep": {
+    "placeholders": {
+      "at": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "startNumber": "Your mobile number",
+  "startNameNumber": "Your name and number",
+  "startNumberWhy": "To reach you, and for SOS",
+  "startName": "Full name",
+  "startNameMissing": "Enter your name",
+  "startPhone": "Mobile number",
+  "startPhoneMissing": "Enter your mobile number",
+  "startPhoneTen": "10 digits, like 98765 43210",
+  "startPhoneWrong": "Check the number, digits only",
+  "startPhoneChecked": "Already checked. A new number needs a code.",
+  "startEmailFixed": "Checked, cannot be changed here",
+  "startNameEmail": "Your name and email",
+  "startSave": "Save",
+  "startUseNumber": "Use this number",
+  "startCollect": "What we collect",
+  "startCollectName": "{kind, select, identity{Identity} health{Records} location{Location} other{Device}}",
+  "@startCollectName": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startCollectShort": "{kind, select, identity{To reach you} health{Private until shared} location{SOS or nearby search} other{Security, 1 year}}",
+  "@startCollectShort": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startCollectTitle": "{kind, select, identity{Identity and contact} health{Health records} location{Location} other{Device and security logs}}",
+  "@startCollectTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startCollectWhy": "{kind, select, identity{To create your account and reach you} health{To store them and show only who you choose} location{Only during an SOS or a nearby search} other{To keep your account secure. Kept 1 year.}}",
+  "@startCollectWhy": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startCollectItems": "{kind, select, identity{Name, date of birth, sex, mobile, email, address} health{Reports, prescriptions, allergies and conditions you add or link. Readings only if you share them.} location{Your position while an SOS is active or you search nearby} other{Device model, app version, IP address, access logs}}",
+  "@startCollectItems": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "startConsent": "Your consent",
+  "startAdult": "I am 18 or older",
+  "startAdultNote": "Under 18? A parent or guardian signs up.",
+  "startHealthData": "I agree to this use of my health data",
+  "startHealthDataNote": "Withdraw any time under Privacy, Delete account.",
+  "startTips": "Health tips, optional",
+  "startTickFirst": "Tick the first two boxes.",
+  "startFullNotice": "Full notice",
+  "startTermsShort": "Terms",
+  "startComplaint": "Complaint",
+  "startAgreeSend": "Agree, send code",
+  "startAgreeFinish": "Agree and finish",
+  "startSignedIn": "You are signed in",
+  "startEnded": "This took too long. Please start again.",
+  "startCheckNumber": "Check your name and number",
+  "startComplaintTo": "Grievance Officer",
+  "startComplaintDays": "Answered within {n} days",
+  "@startComplaintDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "startOfficerName": "Name",
+  "startOfficerNone": "Not named yet",
+  "startOfficerAddress": "Address",
+  "startAfterSignIn": "Once signed in, you can send it from Help."
+}

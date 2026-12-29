@@ -1,0 +1,23 @@
+[
+  {
+    "id": "willow",
+    "name": "Willow Hospital",
+    "kind": "hospital",
+    "city": "Bengaluru",
+    "link": "not_linked"
+  },
+  {
+    "id": "cedar",
+    "name": "Cedar Labs",
+    "kind": "diagnostic_lab",
+    "city": "Bengaluru",
+    "link": "not_linked"
+  },
+  {
+    "id": "cornercare",
+    "name": "Corner Care Clinic",
+    "kind": "clinic",
+    "city": "Bengaluru",
+    "link": "not_linked"
+  }
+]

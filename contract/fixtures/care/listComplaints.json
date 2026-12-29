@@ -1,0 +1,21 @@
+[
+  {
+    "reference": "GR-4102",
+    "topic": "payment",
+    "text": "I cancelled a visit in time and the money is not back.",
+    "state": "confirmed",
+    "sentAt": "2026-06-09T05:20:00Z",
+    "confirmBy": "2026-06-10T05:20:00Z",
+    "answerBy": "2026-06-24"
+  },
+  {
+    "reference": "GR-3988",
+    "topic": "data_use",
+    "text": "I still got a message with health tips after I switched them off.",
+    "state": "answered",
+    "sentAt": "2026-04-30T11:00:00Z",
+    "confirmBy": "2026-05-01T11:00:00Z",
+    "answerBy": "2026-05-15",
+    "answer": "You are right. The switch had not reached the message service. This is fixed, and you will get no more tips."
+  }
+]

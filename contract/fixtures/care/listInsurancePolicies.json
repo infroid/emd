@@ -1,0 +1,39 @@
+[
+  {
+    "id": "pol1",
+    "insurer": "Sample Health",
+    "plan": "Family Cover Plus",
+    "memberName": "Aarav Patel",
+    "memberNumber": "SH-2291-4408",
+    "groupNumber": "FGH-77120",
+    "coverPaise": 50000000,
+    "usedPaise": 18000000,
+    "renewsOn": "2027-03-31",
+    "cashlessHospitals": [
+      {
+        "id": "lakeside",
+        "name": "Lakeside Hospital"
+      },
+      {
+        "id": "hilltop",
+        "name": "Hilltop Hospital"
+      },
+      {
+        "id": "maple",
+        "name": "Maple Clinic"
+      }
+    ],
+    "medicineTiers": [
+      1,
+      2,
+      3
+    ],
+    "card": {
+      "id": "f-card",
+      "name": "Family Cover Plus card.pdf",
+      "mime": "application/pdf",
+      "bytes": 86016,
+      "url": "https://files.example.com/f-card"
+    }
+  }
+]

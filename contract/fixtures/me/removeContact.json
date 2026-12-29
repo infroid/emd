@@ -1,0 +1,16 @@
+[
+  {
+    "id": "raj",
+    "name": "Raj Patel",
+    "relation": "parent",
+    "phone": "+910000000014",
+    "callFirst": true
+  },
+  {
+    "id": "amita",
+    "name": "Dr. Amita Rao",
+    "relation": "doctor",
+    "phone": "+910000000081",
+    "callFirst": false
+  }
+]

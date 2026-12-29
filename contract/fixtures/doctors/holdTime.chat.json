@@ -1,0 +1,10 @@
+{
+  "id": "vo4",
+  "number": "EMD-482913",
+  "doctor": { "id": "rao", "name": "Dr. Amita Rao", "speciality": "cardiology", "hospital": "Lakeside Hospital", "verified": true },
+  "kind": "chat",
+  "heldUntil": "2026-06-12T07:45:00Z",
+  "price": { "doctorFeePaise": 19900, "platformFeePaise": 4900, "insurancePaise": 10000, "totalPaise": 14800 },
+  "methods": ["upi", "card", "netbanking"],
+  "refundRule": { "minDays": 3, "maxDays": 5 }
+}

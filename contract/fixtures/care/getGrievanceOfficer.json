@@ -1,0 +1,5 @@
+{
+  "confirmWithinHours": 24,
+  "answerWithinDays": 15,
+  "dataRequestWithinDays": 90
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "rf-1",
+    "name": "Rohit Joshi",
+    "medicine": "Telmisartan",
+    "strength": "40 mg",
+    "lastVisitOn": "2026-03-20",
+    "approvedAt": "2026-06-12T07:35:00Z"
+  },
+  {
+    "id": "rf-2",
+    "name": "Sunita Deshmukh",
+    "medicine": "Atorvastatin",
+    "strength": "10 mg",
+    "lastVisitOn": "2026-05-22",
+    "approvedAt": "2026-06-12T07:35:00Z"
+  }
+]

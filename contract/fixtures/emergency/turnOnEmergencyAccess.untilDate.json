@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "kinds": [
+    "blood_group",
+    "allergies",
+    "current_medicines",
+    "active_conditions"
+  ],
+  "lasts": "until_date",
+  "until": "2026-06-30T12:30:00Z",
+  "log": [
+    {
+      "at": "2026-06-12T07:31:00Z",
+      "change": "turned_on",
+      "lasts": "until_date",
+      "until": "2026-06-30T12:30:00Z"
+    }
+  ]
+}

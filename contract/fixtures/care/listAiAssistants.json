@@ -1,0 +1,13 @@
+[
+  {
+    "id": "ai1",
+    "name": "Your AI assistant",
+    "recordKinds": [
+      "prescription",
+      "diagnostic_report"
+    ],
+    "connectedAt": "2026-06-11T13:30:00Z",
+    "lastReadAt": "2026-06-12T03:42:00Z",
+    "endsAt": "2026-06-18T13:30:00Z"
+  }
+]

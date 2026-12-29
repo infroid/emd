@@ -1,0 +1,8 @@
+{
+  "state": "sign_up_needed",
+  "signUp": {
+    "id": "signup1",
+    "email": "aarav.patel@example.com",
+    "phoneChecked": false
+  }
+}

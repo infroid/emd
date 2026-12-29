@@ -1,0 +1,53 @@
+{
+  "id": "lipid",
+  "category": "lab_reports",
+  "kind": "diagnostic_report",
+  "title": "Lipid panel",
+  "issuer": "Bluebird Labs",
+  "date": "2026-06-10",
+  "state": "on_file",
+  "source": "abha",
+  "addedAt": "2026-06-12T03:32:00Z",
+  "labReport": {
+    "reference": "LP-22841",
+    "reviewedBy": "Dr. A. Rao",
+    "speciality": "cardiology",
+    "values": [
+      {
+        "name": "LDL Cholesterol",
+        "value": "92",
+        "unit": "mg/dL",
+        "rangeHigh": 100,
+        "flag": "normal",
+        "page": 1,
+        "entry": "as_reported"
+      },
+      {
+        "name": "HDL Cholesterol",
+        "value": "64",
+        "unit": "mg/dL",
+        "rangeLow": 60,
+        "flag": "normal",
+        "page": 1,
+        "entry": "as_reported"
+      },
+      {
+        "name": "Triglycerides",
+        "value": "172",
+        "unit": "mg/dL",
+        "rangeHigh": 150,
+        "flag": "borderline",
+        "page": 1,
+        "entry": "as_reported"
+      },
+      {
+        "name": "Total / HDL ratio",
+        "value": "3.4",
+        "rangeHigh": 5,
+        "flag": "normal",
+        "page": 2,
+        "entry": "as_reported"
+      }
+    ]
+  }
+}

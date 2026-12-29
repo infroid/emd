@@ -1,0 +1,4 @@
+{
+  "items": [],
+  "hours": { "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday"], "from": "09:00", "to": "18:00", "replyWithinHours": 24 }
+}

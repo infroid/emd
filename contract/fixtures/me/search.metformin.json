@@ -1,0 +1,19 @@
+{
+  "groups": [
+    {
+      "kind": "medicine",
+      "total": 1,
+      "hits": [
+        {
+          "thing": {
+            "kind": "medicine",
+            "id": "med1",
+            "name": "Metformin 500 mg"
+          },
+          "who": "Dr. Rina Desai",
+          "form": "tablet"
+        }
+      ]
+    }
+  ]
+}

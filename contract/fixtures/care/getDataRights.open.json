@@ -1,0 +1,46 @@
+{
+  "nominee": {
+    "contactId": "aanya",
+    "name": "Aanya Patel",
+    "chosenAt": "2026-06-12T07:35:00Z"
+  },
+  "requests": [
+    {
+      "reference": "DR-4122",
+      "kind": "summary",
+      "state": "in_progress",
+      "askedAt": "2026-06-12T07:35:00Z",
+      "dueOn": "2026-06-19"
+    },
+    {
+      "reference": "DR-4121",
+      "kind": "download",
+      "state": "in_progress",
+      "askedAt": "2026-06-12T07:35:00Z",
+      "dueOn": "2026-06-14"
+    },
+    {
+      "reference": "DR-3870",
+      "kind": "download",
+      "state": "done",
+      "askedAt": "2026-05-18T05:10:00Z",
+      "dueOn": "2026-05-20",
+      "files": [
+        {
+          "id": "f-dr1",
+          "name": "Your data.pdf",
+          "mime": "application/pdf",
+          "bytes": 5324800,
+          "url": "https://files.example.com/f-dr1"
+        },
+        {
+          "id": "f-dr2",
+          "name": "Your data, FHIR R4.json",
+          "mime": "application/fhir+json",
+          "bytes": 3993600,
+          "url": "https://files.example.com/f-dr2"
+        }
+      ]
+    }
+  ]
+}

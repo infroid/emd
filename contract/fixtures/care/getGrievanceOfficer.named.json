@@ -1,0 +1,9 @@
+{
+  "name": "Farah Kulkarni",
+  "email": "grievance@example.com",
+  "phone": "+910000000000",
+  "address": "Sample House, 1 Sample Road, Bengaluru 560000",
+  "confirmWithinHours": 24,
+  "answerWithinDays": 15,
+  "dataRequestWithinDays": 90
+}

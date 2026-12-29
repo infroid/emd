@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "doctor": { "id": "rao", "name": "Dr. Amita Rao", "speciality": "cardiology", "hospital": "Lakeside Hospital", "verified": true },
+      "kind": "video",
+      "status": "booked",
+      "reason": "Cardiology follow-up",
+      "startsAt": "2026-06-16T09:30:00Z",
+      "minutes": 20,
+      "joinFrom": "2026-06-16T09:15:00Z",
+      "joinUntil": "2026-06-16T09:40:00Z",
+      "payment": { "method": "upi", "state": "paid", "amountPaise": 54900, "chargedPaise": 54900 },
+      "refundRule": { "freeUntil": "2026-06-16T07:30:00Z", "minDays": 3, "maxDays": 5 },
+      "share": { "kinds": ["diagnostic_report"], "until": "2026-06-19T07:35:00Z" }
+    },
+    {
+      "id": "2",
+      "doctor": { "id": "rivera", "name": "Dr. Marcus Rivera", "speciality": "general_medicine", "hospital": "Maple Clinic", "verified": true },
+      "kind": "in_person",
+      "status": "booked",
+      "reason": "Annual physical",
+      "startsAt": "2026-06-22T05:00:00Z",
+      "minutes": 30,
+      "location": { "latitude": 12.9385, "longitude": 77.6379 },
+      "payment": { "method": "card", "state": "paid", "amountPaise": 44900, "chargedPaise": 44900 },
+      "refundRule": { "freeUntil": "2026-06-22T03:00:00Z", "minDays": 3, "maxDays": 5 }
+    },
+    {
+      "id": "3",
+      "doctor": { "id": "desai", "name": "Dr. Rina Desai", "speciality": "endocrinology", "hospital": "Hilltop Hospital", "verified": true },
+      "kind": "video",
+      "status": "done",
+      "reason": "Diabetes review",
+      "startsAt": "2026-04-18T03:45:00Z",
+      "minutes": 20,
+      "payment": { "method": "upi", "state": "paid", "amountPaise": 39900, "chargedPaise": 39900 },
+      "summaryRecordId": "endocrine-check-in",
+      "prescription": { "medicineIds": ["med1"], "note": "Metformin dose adjusted" }
+    }
+  ]
+}

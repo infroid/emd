@@ -1,0 +1,97 @@
+{
+  "helpTitle": "Help",
+  "helpSearch": "Search questions",
+  "helpTopicName": "{topic, select, sos{Emergencies} records{Records} visits{Visits} other{Account}}",
+  "@helpTopicName": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "helpEmergency": "In an emergency, call 112. A request is not help until a service answers.",
+  "helpNotYet": "A request is not help until a service answers.",
+  "helpCall112": "Call 112",
+  "helpNone": "No answers here yet",
+  "helpNoneWhy": "Chat with us instead.",
+  "helpNotFound": "No answer found",
+  "helpNotFoundWhy": "Try another word, or chat with us.",
+  "helpClear": "Clear search",
+  "helpReachUs": "Reach us",
+  "helpAskCall": "Ask for a call",
+  "helpSayAskCall": "Ask for a call, on the number in your account",
+  "helpAbdm": "ABDM helpline",
+  "helpAbdmFree": "14477, free",
+  "helpSayAbdm": "ABDM helpline, 14477, free, for ABHA and KYC problems",
+  "helpComplaint": "Make a complaint",
+  "helpDays": "{n, plural, =1{1 day} other{{n} days}}",
+  "@helpDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "helpSayComplaint": "Make a complaint to the Grievance Officer, answered within {n} days",
+  "@helpSayComplaint": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "helpChat": "Chat with us",
+  "helpCallAsked": "We will call the number ending {end}",
+  "@helpCallAsked": {
+    "placeholders": {
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "helpCallAlready": "You already asked. We will call you.",
+  "helpNoPhone": "Add your number in Your details first",
+  "helpCare": "EMD Care",
+  "helpHello": "Hi {name}.",
+  "@helpHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpHelloAny": "Hi.",
+  "helpHow": "How can we help?",
+  "helpAbout": "{topic, select, sos{Is this about an SOS?} records{Is this about your records?} visit{Is this about your visit?} payment{Is this about your payment?} order{Is this about your order?} recordAccess{Is this about who opened your records?} consentRequest{Is this about a consent request?} other{What happened?}}",
+  "@helpAbout": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTopics": "Topics",
+  "helpTopic": "{topic, select, sos{SOS and emergencies} records{Records and ABHA} visit{A visit} payment{A payment} order{A medicine order} recordAccess{Someone opened your records} consentRequest{A consent request} other{Something else}}",
+  "@helpTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "helpAutomatic": "{time}, automatic answer",
+  "@helpAutomatic": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "helpYou": "You",
+  "helpMessage": "Your message",
+  "helpSend": "Send",
+  "helpSending": "Sending…",
+  "helpAttach": "Attach a file",
+  "helpNotConfirmed": "Not confirmed as sent",
+  "helpTooLong": "That is too long. Send it in parts."
+}

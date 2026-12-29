@@ -1,0 +1,55 @@
+{
+  "share": {
+    "id": "share-aanya",
+    "ownerName": "Aanya Patel",
+    "recordKinds": [
+      "diagnostic_report",
+      "discharge_summary",
+      "prescription"
+    ],
+    "startedOn": "2026-06-12",
+    "endsAt": "2026-08-31T18:29:00Z"
+  },
+  "records": [
+    {
+      "id": "aanya-lipid",
+      "kind": "diagnostic_report",
+      "title": "Lipid profile",
+      "source": "Maple Diagnostics",
+      "date": "2026-06-12"
+    },
+    {
+      "id": "aanya-opg",
+      "kind": "diagnostic_report",
+      "title": "Dental X-ray (OPG)",
+      "source": "Smile Dental Care",
+      "date": "2026-06-02"
+    },
+    {
+      "id": "aanya-cbc",
+      "kind": "diagnostic_report",
+      "title": "Complete blood count",
+      "source": "Maple Diagnostics",
+      "date": "2026-03-28"
+    },
+    {
+      "id": "aanya-discharge",
+      "kind": "discharge_summary",
+      "title": "Discharge summary",
+      "source": "Hilltop Hospital",
+      "date": "2026-01-14"
+    }
+  ],
+  "medicines": [
+    {
+      "name": "Cetirizine",
+      "strength": "10 mg",
+      "directions": "As needed, evening"
+    },
+    {
+      "name": "Vitamin D3",
+      "strength": "60,000 IU",
+      "directions": "Once weekly, Sunday"
+    }
+  ]
+}

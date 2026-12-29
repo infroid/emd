@@ -1,0 +1,20 @@
+{
+  "account": {
+    "number": "91-4271-8850-3369",
+    "address": "aarav.patel@abdm",
+    "status": "active",
+    "name": "Aarav Patel",
+    "birthDate": "1991-03-14",
+    "gender": "male",
+    "homeState": "IN-KA",
+    "mobile": "+910000000010",
+    "identityCheck": "aadhaar",
+    "createdOn": "2025-06-12",
+    "createdWith": "aadhaar",
+    "qrContent": "{\"hidn\":\"91-4271-8850-3369\",\"hid\":\"aarav.patel@abdm\",\"name\":\"Aarav Patel\",\"gender\":\"M\",\"dob\":\"14-03-1991\",\"mobile\":\"0000000010\"}",
+    "linkNewRecords": true
+  },
+  "waitingRequestCount": 2,
+  "facilityCount": 5,
+  "recordCount": 6
+}

@@ -1,0 +1,11 @@
+{
+  "id": "4",
+  "doctor": { "id": "rao", "name": "Dr. Amita Rao", "speciality": "cardiology", "hospital": "Lakeside Hospital", "verified": true },
+  "kind": "in_person",
+  "status": "cancelled",
+  "startsAt": "2026-06-12T11:00:00Z",
+  "minutes": 30,
+  "location": { "latitude": 12.961, "longitude": 77.6109 },
+  "payment": { "method": "at_clinic", "state": "cancelled", "amountPaise": 74900, "chargedPaise": 0 },
+  "share": { "kinds": ["diagnostic_report"], "until": "2026-06-19T07:35:00Z" }
+}

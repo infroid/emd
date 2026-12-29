@@ -1,0 +1,76 @@
+{
+  "groups": [
+    {
+      "kind": "record",
+      "total": 1,
+      "hits": [
+        {
+          "thing": {
+            "kind": "record",
+            "id": "family-heart",
+            "name": "Heart disease"
+          },
+          "who": "Father",
+          "recordKind": "health_document"
+        }
+      ]
+    },
+    {
+      "kind": "doctor",
+      "total": 5,
+      "hits": [
+        {
+          "thing": {
+            "kind": "doctor",
+            "id": "rao",
+            "name": "Dr. Amita Rao"
+          },
+          "who": "Lakeside Hospital",
+          "speciality": "cardiology"
+        },
+        {
+          "thing": {
+            "kind": "doctor",
+            "id": "kavya-reddy",
+            "name": "Dr. Kavya Reddy"
+          },
+          "who": "Riverbend Hospital",
+          "speciality": "cardiology"
+        },
+        {
+          "thing": {
+            "kind": "doctor",
+            "id": "arjun-kumar",
+            "name": "Dr. Arjun Kumar"
+          },
+          "who": "Lakeside Hospital",
+          "speciality": "cardiology"
+        }
+      ]
+    },
+    {
+      "kind": "speciality",
+      "total": 1,
+      "hits": [
+        {
+          "thing": {
+            "kind": "speciality",
+            "id": "cardiology"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "body_part",
+      "total": 1,
+      "hits": [
+        {
+          "thing": {
+            "kind": "body_part",
+            "id": "heart"
+          }
+        }
+      ]
+    }
+  ]
+}

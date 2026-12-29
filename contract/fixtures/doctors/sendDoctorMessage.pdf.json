@@ -1,0 +1,6 @@
+{
+  "id": "m5",
+  "from": "person",
+  "sentAt": "2026-06-12T07:35:00Z",
+  "file": { "id": "file2", "name": "Outside_lab_report.pdf", "mime": "application/pdf", "bytes": 1100000, "url": "https://files.example.com/file2.pdf" }
+}

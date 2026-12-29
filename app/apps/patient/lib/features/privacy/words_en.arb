@@ -1,0 +1,749 @@
+{
+  "privacyArtefactBack": "Go back",
+  "privacyArtefactLogged": "Every view logged",
+  "privacyArtefactStop": "Stop any time",
+  "privacyArtefactSigned": "Signed",
+  "privacyArtefactUnsigned": "Not signed yet",
+  "privacyArtefactDevelopers": "For developers",
+  "privacyArtefactRaw": "Raw record",
+  "privacyArtefactFrom": "FHIR R4, from the ABDM consent manager",
+  "privacyArtefactCopy": "Copy",
+  "privacyArtefactDownload": "Download",
+  "privacyArtefactCopied": "Raw record copied",
+  "privacyArtefactNotCopied": "Could not copy. Select the text instead",
+  "privacyArtefactVerify": "Verify it with the HIE-CM public key.",
+  "privacyArtefactNoSignature": "Unsigned. The signature is added when you approve.",
+  "privacyKind": "{kind, select, opConsultation{Visits} diagnosticReport{Tests} prescription{Medicines} dischargeSummary{Hospital stays} immunization{Vaccines} invoice{Bills} wellness{Wellness} healthDocument{Papers} other{{kind}}}",
+  "@privacyKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLeft": "{unit, select, hour{{n, plural, =0{Ends soon} =1{1 hour left} other{{n} hours left}}} day{{n, plural, =1{1 day left} other{{n} days left}}} other{{n, plural, =1{1 month left} other{{n} months left}}}}",
+  "@privacyLeft": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyEnds": "Ends {day}",
+  "@privacyEnds": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyWhoSaw": "Who looked",
+  "privacyRights": "Your data rights",
+  "privacyComplain": "Make a complaint",
+  "privacyNotNow": "Not now",
+  "privacyTitle": "Privacy",
+  "privacyCanSee": "Can see your records",
+  "privacySayViewer": "{name} can see some of your records, {left}",
+  "@privacySayViewer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNobody": "Nobody can open your records",
+  "privacyYourData": "Your data",
+  "privacyYourRights": "Your rights",
+  "privacySayYourRights": "Your rights: see, correct, erase, complain",
+  "privacyExport": "Export",
+  "privacySayExport": "Export all data, as PDF and FHIR",
+  "privacyStopAll": "Stop all sharing",
+  "privacyStopAllAsk": "Stop all sharing?",
+  "privacyStopAllStays": "Emergency access stays as you set it.",
+  "privacyStopAllEnds": "Every share, consent and AI access ends now",
+  "privacyStopAllSeen": "What was seen or saved stays",
+  "privacyStopAllNext": "Next visits may ask again",
+  "privacyStopAllDo": "Stop all",
+  "privacyStopAllDone": "All shares and consents ended",
+  "privacyStopAllNone": "Nothing was shared",
+  "privacyReceipt": "Receipt",
+  "privacyUnsure": "No answer came. Check it, then try again",
+  "privacyStopShareAsk": "Stop sharing with {name}?",
+  "@privacyStopShareAsk": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyStopShareWhat": "{kinds}. Ends {day}.",
+  "@privacyStopShareWhat": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyStopShare": "Stop sharing",
+  "privacyStopShareDone": "{name} can no longer open them",
+  "@privacyStopShareDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySettings": "Settings",
+  "privacyAssistants": "AI assistants",
+  "privacyAssistantsOn": "{n, plural, =0{None} other{{n} on}}",
+  "@privacyAssistantsOn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacySwitch": "{which, select, lock{Face or fingerprint lock} location{Location in SOS} usage{Usage data} other{Anonymous research}}",
+  "@privacySwitch": {
+    "placeholders": {
+      "which": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySwitchMeans": "{which, select, lock{Needed to open the app.} location{Sent only during an active SOS. Without it, say where you are.} usage{Counts how the app is used. Never holds health data.} other{Trends without your identity. Kept up to 24 months, deleted within 30 days of leaving.}}",
+  "@privacySwitchMeans": {
+    "placeholders": {
+      "which": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyDetails": "Details",
+  "privacyServers": "This phone reads your reports. Sharing, export and a backup use our servers.",
+  "privacyResearchAsk": "Join anonymous research?",
+  "privacyResearchSub": "Only trends, with your identity removed.",
+  "privacyResearchNames": "No name, contacts or documents",
+  "privacyResearchKept": "Kept up to 24 months",
+  "privacyResearchGone": "Deleted within 30 days of leaving",
+  "privacyResearchJoin": "Join",
+  "privacySignOutOthers": "Sign out other devices",
+  "privacySignOutAsk": "Sign out other devices?",
+  "privacySignOutStays": "This phone stays signed in.",
+  "privacySignOutLast": "Last used {day}",
+  "@privacySignOutLast": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySignOutNone": "No other device is signed in",
+  "privacySignOutDo": "Sign out",
+  "privacySignOutDone": "Signed out of all other devices",
+  "privacyDelete": "Delete account",
+  "privacyDeleteAlso": "Also ends the use of your health data",
+  "privacyLogNone": "Nobody has opened your records",
+  "privacyLogYou": "You",
+  "privacyLogExported": "Exported a copy",
+  "privacyLogEmergency": "Emergency access",
+  "privacyLogReported": "{what}, reported",
+  "@privacyLogReported": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLogUnknown": "Someone you don’t know? Tap to report.",
+  "privacyLogManage": "Manage consents",
+  "privacyLogAllowedBy": "Allowed by",
+  "privacyLogBasis": "{basis, select, consent{Your consent} emergency{Emergency access} other{You}}",
+  "@privacyLogBasis": {
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLogAccessNow": "Access",
+  "privacyLogEndedOn": "Ended {day}",
+  "@privacyLogEndedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLogEndedEarly": "Ended early",
+  "privacyLogGlass": "Also called Break the Glass.",
+  "privacyLogReportWhy": "Don’t know them? Report it, we look into it.",
+  "privacyLogReportedOn": "You reported this {day}. We look into it.",
+  "@privacyLogReportedOn": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyLogStillOpen": "Reporting does not end their access.",
+  "privacyLogNotYou": "Was this not you? Tell us.",
+  "privacyLogReport": "Report this",
+  "privacyLogReportDone": "Reported. We look into it",
+  "privacyLogAccess": "See their access",
+  "privacyLogWrite": "Write to us",
+  "privacyRules": "Laws and rules",
+  "privacyRulesNot": "The list we work to, not a certificate",
+  "privacyRuleTopic": "{topic, select, privacy{Privacy} records{Records} care{Care} other{Security}}",
+  "@privacyRuleTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleName": "{rule, select, dpdp{DPDP Act 2023} gdpr{GDPR} hipaa{HIPAA} abdm{ABDM} fhir{HL7 FHIR R4} telemedicine{Telemedicine} pharmacy{Pharmacy rules} consumer{Consumer rules} nhcx{NHCX} cert{IT Act and CERT-In} iso{ISO 27001:2022} soc{SOC 2 Type II} other{WCAG 2.1 AA}}",
+  "@privacyRuleName": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleFull": "{rule, select, dpdp{Digital Personal Data Protection Act} gdpr{General Data Protection Regulation} hipaa{Health Insurance Portability and Accountability Act} abdm{Ayushman Bharat Digital Mission} fhir{Fast Healthcare Interoperability Resources} telemedicine{Telemedicine Practice Guidelines, India} pharmacy{Drugs and Cosmetics Act, Schedules H and H1} consumer{Consumer Protection (E-Commerce) Rules, 2020} nhcx{National Health Claims Exchange} cert{Information Technology Act, 2000, and CERT-In Directions, 2022} iso{Information security management} soc{Service Organization Controls} other{Web Content Accessibility Guidelines, and India’s IS 17802}}",
+  "@privacyRuleFull": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleSay": "{rule, select, dpdp{India} gdpr{European Union} hipaa{United States} abdm{India’s record network} fhir{Shared file format} telemedicine{Online visits} pharmacy{Selling medicines} consumer{Prices and refunds} nhcx{Insurance claims} cert{Cyber attacks} iso{Managing security} soc{Security audit} other{Usable by everyone}}",
+  "@privacyRuleSay": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleWhat": "{rule, select, dpdp{India’s data protection law.} gdpr{It covers people in the EU.} hipaa{For care partners in the US: doctors, insurers and those who work for them.} abdm{It links your records to one ABHA number. They are shared only with your consent.} fhir{The common format for health records. ABDM uses it too.} telemedicine{India’s rules for seeing a doctor online.} pharmacy{Who may sell medicines, and which need a prescription.} consumer{India’s rules for anyone who sells online.} nhcx{India’s shared system for sending claims to insurers.} cert{India’s law on keeping digital data safe.} iso{An international standard for security in a company.} soc{How an outside auditor tests a service.} other{Apps that people with disabilities can use.}}",
+  "@privacyRuleWhat": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleAsks": "{rule, select, dpdp{A plain notice first\nWithdrawing as easy as agreeing\nWays to see, correct and erase\nSomeone you name to act for you\nLeaks told to you and the Data Protection Board\nA parent’s verified consent under 18} gdpr{A copy of your data to take with you\nYour data erased when you ask\nSomeone to reach about your data} hipaa{Health data kept safe, stored or sent\nAccess only for those who need it\nA log of who opened what\nA signed agreement with partners} abdm{ABHA created, linked and checked\nEach record linked to its visit\nRecords fetched only with consent} fhir{Records other systems can read\nA copy you can take elsewhere} telemedicine{A registered doctor, with name, degree and number\nYour age and identity checked first\nYour consent before any recording\nNo Schedule X or narcotic drugs\nAdvice from a doctor, never from AI} pharmacy{Sale only by licensed pharmacies\nA pharmacist’s check on every order\nA prescription for Schedule H and H1\nGenerics only from licensed makers} consumer{Full price with taxes before you pay\nThe seller’s name and refund terms\nComplaints confirmed in 48 hours\nComplaints settled within a month} nhcx{Claims sent in one standard form\nCashless approval without paper\nClaim status from the insurer} cert{Attacks reported within 6 hours\nLogs kept in India for 180 days\nA yearly security audit from outside} iso{Risks that are known and planned for\nChanges made in a controlled way\nChecks on suppliers and cloud services\nYearly audits from outside} soc{Controls that keep it secure, running and private\nA test over months, not on one day} other{Enough contrast to read every word\nNames for screen readers to speak\nText that can grow and still fit}}",
+  "@privacyRuleAsks": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleDo": "{rule, select, dpdp{Use your data rights} gdpr{Open privacy} abdm{Open ABHA} fhir{Export your data} telemedicine{Find a doctor} pharmacy{Open pharmacy} consumer{Make a complaint} other{See your claims}}",
+  "@privacyRuleDo": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRuleAsksFor": "It asks for",
+  "privacyRuleNoProof": "Not a certificate.",
+  "privacyRuleConsent": "See a consent record",
+  "privacyYouCan": "What you can do",
+  "privacyNoticeTitle": "Privacy and terms",
+  "privacyNoticeWhich": "Which text",
+  "privacyNoticeTerms": "Terms",
+  "privacyNoticeNever": "Never sold. No ads.",
+  "privacyNoticePart": "{part, select, what{What we collect} who{Who receives it} other{How long we keep it}}",
+  "@privacyNoticePart": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeWord": "{data, select, identity{Identity} health{Health} abha{ABHA} visits{Visits} orders{Orders} payments{Payments} location{Location} other{Device}}",
+  "@privacyNoticeWord": {
+    "placeholders": {
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeName": "{data, select, identity{Identity and contact} health{Health records} abha{ABHA details} visits{Consultations} orders{Medicine orders} payments{Payments and insurance} location{Location} other{Device and security logs}}",
+  "@privacyNoticeName": {
+    "placeholders": {
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeWhy": "{data, select, identity{Create your account and reach you} health{Store them and show only who you choose} abha{Fetch records over ABDM, with consent} visits{Run online visits. Recording needs a separate consent.} orders{Shared with the pharmacy you pick} payments{Take payment and file claims} location{Only during SOS or a nearby search} other{Keep your account secure. Kept 1 year.}}",
+  "@privacyNoticeWhy": {
+    "placeholders": {
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeItems": "{data, select, identity{Name, date of birth, sex, mobile, email, address} health{Reports, prescriptions, allergies and conditions you add or link. Readings only if you share them.} abha{ABHA number and address, linked hospitals and labs, consent records} visits{Bookings, chat, consultation notes, e-prescriptions} orders{Prescriptions, items, delivery address} payments{Payment references, never card or UPI PINs. Policy details, claims.} location{Your position while an SOS is active or you search nearby} other{Device model, app version, IP address, access logs}}",
+  "@privacyNoticeItems": {
+    "placeholders": {
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeTo": "{who, select, care{Doctors, pharmacies, insurer} abdm{Hospitals and labs} contacts{Emergency contacts} assistants{AI assistants} other{Processors}}",
+  "@privacyNoticeTo": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeToWhen": "{who, select, care{Only what the task needs} abdm{Only under your ABDM consent} contacts{During an SOS you start} assistants{Only what you pick, for 7 days} other{Cloud, SMS and payments, for us}}",
+  "@privacyNoticeToWhen": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeKept": "{what, select, vault{Your records} visits{Consultations} invoices{Invoices} other{Security logs}}",
+  "@privacyNoticeKept": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeKeptFor": "{what, select, vault{Until you delete them} visits{3 years} invoices{As tax law requires} other{1 year}}",
+  "@privacyNoticeKeptFor": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeChoices": "Your choices",
+  "privacyNoticeWithdraw": "Withdraw a consent",
+  "privacyNoticeAgain": "We ask again before any new use.",
+  "privacyNoticeVersion": "Notice {version}, DPDP Act, 2023",
+  "@privacyNoticeVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNoticeSayVersion": "Read the full notice, version {version}, DPDP Act, 2023",
+  "@privacyNoticeSayVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTermsNoSos": "Not an emergency service",
+  "privacyTermsName": "{term, select, doctors{Doctors are independent} pharmacies{Sold by licensed pharmacies} scores{Scores are not a diagnosis} fees{Fees show before you pay} other{18 or older}}",
+  "@privacyTermsName": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTermsSay": "{term, select, doctors{Registered. An online visit can’t replace a physical exam.} pharmacies{Some medicines need a prescription.} scores{They are wellness insights.} fees{Fees and refunds are both shown before you pay.} other{A parent or guardian manages a child’s account.}}",
+  "@privacyTermsSay": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyTermsLaw": "Governed by the laws of India",
+  "privacyTermsFull": "Read the full terms",
+  "privacyRightsFree": "Free. It never affects your care.",
+  "privacyRightsComing": "On its way by",
+  "privacyRightsReady": "Ready",
+  "privacyRequestKind": "{kind, select, summary{Data summary} download{Data export} other{Correction}}",
+  "@privacyRequestKind": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRequestRef": "Ref {reference}",
+  "@privacyRequestRef": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRequestSay": "{kind}, due by {day}, reference {reference}",
+  "@privacyRequestSay": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyRequestFiles": "Tap a file to open it.",
+  "privacyRequestAnswered": "Answered",
+  "privacySee": "See",
+  "privacySeeWhat": "Your data",
+  "privacySaySee": "See your data: what we hold and who receives it",
+  "privacyDownload": "Download",
+  "privacyDownloadIn": "In 2 days",
+  "privacySayDownload": "Download your data, in 2 days, as PDF and FHIR R4",
+  "privacyCorrect": "Correct",
+  "privacyCorrectWhat": "Your details",
+  "privacyWithdraw": "Withdraw",
+  "privacyWithdrawWhat": "A consent",
+  "privacyNominee": "Nominee",
+  "privacyNomineeNone": "Not chosen",
+  "privacySayNominee": "Nominee: {name}. Acts only if you die or can’t",
+  "@privacySayNominee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyErase": "Erase",
+  "privacyEraseWhat": "For good",
+  "privacySayErase": "Erase your data, for good. Closes your account",
+  "privacyNotice": "Privacy notice",
+  "privacyAnswerIn": "Answer within {n} days",
+  "@privacyAnswerIn": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyHeldTitle": "What we hold about you",
+  "privacyHeldRecords": "records",
+  "privacyHeldMedicines": "medicines",
+  "privacyHeldConsents": "ABHA consents",
+  "privacyHeldProfile": "Profile",
+  "privacyHeldFact": "{fact, select, name{Name} birthDate{Date of birth} sex{Sex} mobile{Mobile} email{Email} other{Address}}",
+  "@privacyHeldFact": {
+    "placeholders": {
+      "fact": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyHeldAbha": "{n, plural, =1{1 hospital or lab linked} other{{n} hospitals and labs linked}}",
+  "@privacyHeldAbha": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyHeldNoAbha": "Not linked",
+  "privacyHeldShared": "Shared with",
+  "privacyHeldNobody": "Nobody now",
+  "privacyHeldProcessors": "Processors",
+  "privacyHeldPhone": "Readings and doses stay on this phone, unless you share them.",
+  "privacyHeldCopy": "Send me the full copy",
+  "privacyNomineeTitle": "Choose a nominee",
+  "privacyNomineeWhat": "Uses your data rights if you die or can’t act. Change it any time.",
+  "privacyNomineeNever": "Never sees your records now.",
+  "privacyNomineeChoose": "Choose {name}",
+  "@privacyNomineeChoose": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNomineePick": "Pick one of your contacts",
+  "privacyNomineeIs": "{name} is your nominee",
+  "@privacyNomineeIs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNomineeSet": "{name} is now your nominee",
+  "@privacyNomineeSet": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNomineeRemove": "Remove nominee",
+  "privacyNomineeRemoved": "Nominee removed",
+  "privacyNomineeNoContacts": "Add an emergency contact first",
+  "privacyNomineeAdd": "Add a contact",
+  "privacyRelation": "{relation, select, spouse{Husband or wife} parent{Parent} sibling{Brother or sister} child{Child} friend{Friend} doctor{Doctor} other{Neighbour}}",
+  "@privacyRelation": {
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyCorrectTitle": "Correct your data",
+  "privacyCorrectNow": "Name, phone, address",
+  "privacyCorrectAtOnce": "Change it yourself",
+  "privacyCorrectElse": "Something else, such as a record",
+  "privacyCorrectHint": "What is wrong, and what is right?",
+  "privacyCorrectMissing": "Write what is wrong",
+  "privacyTooLong": "Up to 2,000 letters",
+  "privacyCorrectSend": "Ask to correct it",
+  "privacyCorrectSent": "Asked. Answer by {day}",
+  "@privacyCorrectSent": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySending": "Sending…",
+  "privacyComplainYou": "You",
+  "privacyOfficer": "Grievance Officer",
+  "privacyOfficerNone": "To be added",
+  "privacySayOfficer": "You write to our Grievance Officer in India: {name}",
+  "@privacySayOfficer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplainFirst": "Write to us first",
+  "privacyComplainCare": "It never affects your care.",
+  "privacyLatest": "At the latest",
+  "privacyLatestHours": "hours",
+  "privacyLatestDays": "days",
+  "privacyLatestWhat": "{what, select, confirmed{Confirmed} resolved{Resolved} other{Data requests}}",
+  "@privacyLatestWhat": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "privacySayLatest": "{what} within {n} {unit}",
+  "@privacySayLatest": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplaints": "Your complaints",
+  "privacyComplaintState": "{state, select, sent{Sent, not confirmed yet} confirmed{Confirmed, answer by {day}} other{Answered}}",
+  "@privacyComplaintState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyNotResolved": "Not resolved?",
+  "privacyBody": "{body, select, board{Data Protection Board} abdm{ABDM grievance portal} council{State Medical Council or NMC} drugs{State Drugs Control} insurance{IRDAI Bima Bharosa} other{National Consumer Helpline}}",
+  "@privacyBody": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyBodyFor": "{body, select, board{Use of your data} abdm{ABHA and consents} council{A doctor} drugs{A pharmacy or medicine} insurance{An insurance claim} other{Orders and refunds}}",
+  "@privacyBodyFor": {
+    "placeholders": {
+      "body": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyCallNumber": "Call {number}",
+  "@privacyCallNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyOfficerAlso": "The Grievance Officer also answers for data protection.",
+  "privacyComplainWrite": "Write your complaint",
+  "privacyComplainSignIn": "Sign in to write",
+  "privacyOfficerReach": "How to reach the Grievance Officer",
+  "privacyOfficerName": "Name",
+  "privacyOfficerEmail": "Email",
+  "privacyOfficerPhone": "Phone",
+  "privacyOfficerAddress": "Address",
+  "privacyOfficerWrite": "Write an email",
+  "privacyOfficerCall": "Call",
+  "privacyOfficerMissing": "Nobody is named yet. Your complaint in the app still counts.",
+  "privacyComplainAbout": "What is it about?",
+  "privacyComplainTopic": "{topic, select, dataUse{Your data} abha{ABHA} doctor{A doctor} pharmacy{Pharmacy} insuranceClaim{Insurance} payment{Payment} other{Something else}}",
+  "@privacyComplainTopic": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplainTopicMissing": "Pick what it is about",
+  "privacyComplainText": "What happened?",
+  "privacyComplainTextMissing": "Write what happened",
+  "privacyComplainAddFile": "Add a file",
+  "privacyComplainSend": "Send complaint",
+  "privacyComplainSent": "Sent. Reference {reference}",
+  "@privacyComplainSent": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplaintSent": "{reference}, sent {day}",
+  "@privacyComplaintSent": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplaintConfirmBy": "Confirmed by {day}",
+  "@privacyComplaintConfirmBy": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyComplaintAnswer": "Our answer",
+  "privacyComplaintNext": "If we do not solve it",
+  "privacyAiFrom": "{kinds}",
+  "@privacyAiFrom": {
+    "placeholders": {
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyAiYours": "Your assistant",
+  "privacyAiMany": "{n} assistants",
+  "@privacyAiMany": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyAiNobody": "Nobody",
+  "privacyAiRecord": "Your records",
+  "privacyAiCanRead": "{who} can read: {kinds}",
+  "@privacyAiCanRead": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "kinds": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyAiNone": "No assistant can read",
+  "privacyAiManyRead": "{n} can read",
+  "@privacyAiManyRead": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyAiOnlyReads": "Only reads",
+  "privacyAiEndsItself": "Ends by itself",
+  "privacyAiSevenDays": "Ends after 7 days",
+  "privacyAiLastRead": "Read {when}",
+  "@privacyAiLastRead": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyAiNotRead": "Has read nothing yet",
+  "privacyAiNotBack": "What it has read cannot be taken back",
+  "privacyAiConnect": "Connect an assistant",
+  "privacyAiWaiting": "Waiting for you to sign in to it",
+  "privacyAiWaitingNothing": "It can read nothing yet.",
+  "privacyAiOpenAgain": "Open the page again",
+  "privacyAiRead": "Can read",
+  "privacyAiCannot": "Cannot",
+  "privacyAiCannotWhat": "Sign, pay, share or delete",
+  "privacyAiLast": "Last read",
+  "privacyAiNothing": "Nothing yet",
+  "privacyAiEnds": "Ends",
+  "privacyAiReads": "What it read",
+  "privacyAiAllReads": "Who saw your records",
+  "privacyAiNotChecked": "Not checked by us. It is not a doctor.",
+  "privacyAiStop": "Stop access",
+  "privacyAiStopped": "Stopped. It can no longer read",
+  "privacyAiGone": "It had already ended",
+  "privacyAiPick": "What may it read?",
+  "privacyAiPickPapers": "Papers include allergies and mental health notes.",
+  "privacyAiPickFirst": "Pick at least one",
+  "privacyAiGoOn": "Agree, pick the assistant",
+  "privacyAiOpens": "A page opens. There you sign in to it.",
+  "privacyAiAdults": "Only for adults",
+  "privacyAiAdultsWhy": "Under 18, no assistant can be connected.",
+  "privacyAiBorn": "Add your date of birth first",
+  "privacyAiBornWhy": "Assistants are only for adults.",
+  "privacyAiBornAdd": "Your details",
+  "privacyManage": "Manage",
+  "privacySayManage": "Manage who can see your records",
+  "privacyAiEvery": "Every read",
+  "privacyAiReadToday": "Read today, {time}",
+  "@privacyAiReadToday": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
+}

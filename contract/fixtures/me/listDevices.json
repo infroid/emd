@@ -1,0 +1,14 @@
+[
+  {
+    "id": "device1",
+    "name": "Aarav’s phone",
+    "thisDevice": true,
+    "lastUsedAt": "2026-06-12T07:35:00Z"
+  },
+  {
+    "id": "device2",
+    "name": "Aarav’s tablet",
+    "thisDevice": false,
+    "lastUsedAt": "2026-06-07T15:12:00Z"
+  }
+]
