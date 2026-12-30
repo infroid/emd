@@ -10,53 +10,160 @@ void pass(BodyMotion m, double seconds) {
   }
 }
 
+BodyPart part(String name, {BodyNetKind net = BodyNetKind.organs, double high = 1.3, double size = .1}) =>
+    BodyPart(
+        net: net,
+        id: name.hashCode,
+        name: name,
+        medical: name,
+        side: '',
+        hidden: false,
+        along: 0,
+        firstFace: 0,
+        faces: 1,
+        firstPoint: 0,
+        points: 3,
+      )
+      ..box.min.setValues(-.05, high - size / 2, 0)
+      ..box.max.setValues(.05, high + size / 2, .1);
+
+final heart = part('Heart'),
+    lungs = part('Lungs'),
+    nerve = part('Sciatic nerve', net: BodyNetKind.nerves, high: .6, size: .8);
+
 BodyMotion body({Pulse pulse = const Pulse.none(), bool reduced = false}) =>
     BodyMotion(pulse: pulse, reduced: reduced)..room(figure: BodyFigure.one, shape: .6, covered: 0);
 
 void main() {
+  group('one view turns into the next', () {
+    test('a line runs through the body once, over it stands the new view', () {
+      final m = body()..see(BodyLayer.bones);
+      expect((m.layer, m.over, m.under), (BodyLayer.bones, BodyLayer.bones, BodyLayer.skin));
+      pass(m, .3);
+      expect(m.sweep.value, inExclusiveRange(.05, .95));
+      pass(m, 3);
+      expect((m.over, m.under, m.atRest), (BodyLayer.bones, BodyLayer.bones, true));
+    });
+
+    test('the line turns round where it is when the person goes back', () {
+      final m = body()..see(BodyLayer.organs);
+      pass(m, .35);
+      final at = m.sweep.value;
+      m.see(BodyLayer.skin);
+      expect((m.layer, m.over, m.under), (BodyLayer.skin, BodyLayer.organs, BodyLayer.skin));
+      expect(m.sweep.value, at, reason: 'no jump');
+      pass(m, 3);
+      expect((m.over, m.under, m.atRest), (BodyLayer.skin, BodyLayer.skin, true));
+      m.see(BodyLayer.nerves);
+      pass(m, .3);
+      expect((m.over, m.under), (BodyLayer.nerves, BodyLayer.skin), reason: 'it starts from what stands there now');
+    });
+
+    test('a third view waits until the line has arrived, and only the last one asked for comes', () {
+      final m = body()..see(BodyLayer.organs);
+      pass(m, .3);
+      m
+        ..see(BodyLayer.bones)
+        ..see(BodyLayer.nerves);
+      expect(m.layer, BodyLayer.nerves);
+      expect((m.over, m.under), (BodyLayer.organs, BodyLayer.skin));
+      final seen = <BodyLayer>{};
+      for (var i = 0; i < 400; i++) {
+        m.step(1 / 60);
+        seen.add(m.over);
+      }
+      expect(seen, {BodyLayer.organs, BodyLayer.nerves});
+      expect(m.atRest, isTrue);
+    });
+
+    test('a view whose files are still being read is chosen at once and comes when they are there', () {
+      final there = {BodyLayer.skin};
+      final m = body()
+        ..has = there.contains
+        ..see(BodyLayer.muscles);
+      pass(m, 1);
+      expect((m.layer, m.over), (BodyLayer.muscles, BodyLayer.skin));
+      there.add(BodyLayer.muscles);
+      m.arrived();
+      pass(m, 3);
+      expect(m.over, BodyLayer.muscles);
+    });
+  });
+
   test('a part comes out and goes back to its place, and then nothing moves', () {
-    final m = body()..show(BodyPart.heart);
+    final m = body()
+      ..see(BodyLayer.organs)
+      ..show(heart);
     pass(m, 3);
-    expect(m.out[BodyPart.heart]!.value, 1);
-    expect(m.quiet(BodyPart.lungs), 1);
-    expect(m.quiet(BodyPart.heart), 0);
-    expect(m.atRest, isTrue);
+    expect((m.out[heart]!.value, m.quiet, m.atRest), (1.0, 1.0, true));
     m.back();
+    expect(m.shown, isNull);
     pass(m, 3);
-    expect(m.out[BodyPart.heart]!.value, 0);
-    expect(m.isOpen, isTrue, reason: 'Back from a part leads to the open body, not out of it');
-    expect(m.atRest, isTrue);
+    expect(m.out, isEmpty);
+    expect(m.layer, BodyLayer.organs, reason: 'Back from a part leads to the same view, not out of it');
+    expect((m.quiet, m.atRest), (0.0, true));
+    m.back();
+    expect(m.layer, BodyLayer.skin);
   });
 
   test('a movement can be turned round at any moment, without a jump', () {
-    final m = body()..show(BodyPart.lungs);
+    final m = body()..show(lungs);
     pass(m, .2);
-    final heart = m.out[BodyPart.lungs]!, half = heart.value;
+    final out = m.out[lungs]!, half = out.value;
     expect(half, inExclusiveRange(.1, .95));
     m.back();
-    expect(heart.value, half);
+    expect(out.value, half);
     m.step(1 / 60);
-    expect((heart.value - half).abs(), lessThan(.12));
+    expect((out.value - half).abs(), lessThan(.12));
     pass(m, 3);
-    expect(heart.value, 0);
+    expect(m.out, isEmpty);
   });
 
-  test('another part changes places with the one that is out', () {
-    final m = body()..show(BodyPart.heart);
+  test('another part changes places with the one that is out, and never more than two are on their way', () {
+    final m = body()..show(heart);
     pass(m, 2);
-    m.show(BodyPart.lungs);
+    for (final next in [lungs, heart, part('Liver'), part('Spleen'), lungs]) {
+      m.show(next);
+      expect(m.out.length, lessThanOrEqualTo(2));
+      pass(m, .1);
+    }
     pass(m, 3);
-    expect(m.shown, BodyPart.lungs);
-    expect(m.out[BodyPart.heart]!.value, 0);
-    expect(m.out[BodyPart.lungs]!.value, 1);
+    expect(m.shown, lungs);
+    expect(m.out.keys, [lungs]);
+  });
+
+  test('what is too thin to hold lights up in its place, and the page goes near', () {
+    final m = body()..see(BodyLayer.nerves);
+    pass(m, 3);
+    final whole = m.lookHalf.value;
+    m.show(nerve);
+    pass(m, 3);
+    expect(nerve.comesOut, isFalse);
+    expect(m.lookHalf.value, lessThan(whole * .75));
+    expect(m.lookAt.value, closeTo(.6, .02));
+  });
+
+  test('two fingers go nearer and never further away than the whole body', () {
+    final m = body();
+    pass(m, 1);
+    final whole = m.lookHalf.value;
+    m.pinch(nearer: .5);
+    expect((m.lookHalf.value, m.isNear), (whole, false));
+    m.pinch(nearer: 3, up: .4);
+    expect(m.lookHalf.value, closeTo(whole / 3, 1e-9));
+    m.pinch(up: 9);
+    expect(m.lookAt.value, lessThan(BodyFigure.one.tall), reason: 'one does not lose the body');
+    m.back();
+    pass(m, 3);
+    expect((m.lookHalf.value, m.isNear), (whole, false));
   });
 
   test('no picture is ever more than a small step from the last, also on a slow phone', () {
-    final m = body()..show(BodyPart.heart);
+    final m = body()..show(heart);
     var last = 0.0, most = 0.0;
     for (var i = 0; i < 90; i++) {
       m.step(1 / 30);
-      final now = m.out[BodyPart.heart]!.value;
+      final now = m.out[heart]!.value;
       most = math.max(most, (now - last).abs());
       last = now;
     }
@@ -91,7 +198,7 @@ void main() {
   });
 
   test('it says when everything has arrived, once', () {
-    final m = body(pulse: const Pulse(72, when: 'today'))..show(BodyPart.heart);
+    final m = body(pulse: const Pulse(72, when: 'today'))..show(heart);
     var told = 0;
     m.addListener(() => told++);
     pass(m, 4);
@@ -102,9 +209,10 @@ void main() {
 
   test('with less movement everything is at its goal at once', () {
     final m = body(reduced: true)
-      ..show(BodyPart.brain)
+      ..see(BodyLayer.organs)
+      ..show(heart)
       ..step(1 / 60);
-    expect(m.out[BodyPart.brain]!.value, 1);
+    expect(m.out[heart]!.value, 1);
     expect(m.atRest, isTrue);
   });
 

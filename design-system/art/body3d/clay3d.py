@@ -10,7 +10,7 @@ import igl
 import numpy as np
 from embreex.mesh_construction import TriangleMesh
 from embreex.rtcore_scene import EmbreeScene
-from scipy.ndimage import binary_fill_holes, distance_transform_edt, gaussian_filter, map_coordinates
+from scipy.ndimage import binary_fill_holes, distance_transform_edt, gaussian_filter, label, map_coordinates
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
@@ -90,6 +90,9 @@ def form(v, f, step, pad=0.0, soft=1.2, space=None, close=0.0) -> Form:
     rough = rough.reshape(grid[::2, ::2, ::2].shape[:3])
     solid = rough.repeat(2, 0).repeat(2, 1).repeat(2, 2)[: shape[0], : shape[1], : shape[2]]
     solid[rim] = igl.fast_winding_number(v, f, grid[rim]) > 0.5
+    crumb, many = label(solid)
+    if many > 1:  # the winding number is wrong for a single point now and then
+        solid &= np.bincount(crumb.ravel())[crumb] > 2
     if close:
         shut = (far < close) | (distance_transform_edt(~solid) * step < close)
         solid |= distance_transform_edt(binary_fill_holes(shut)) * step > close
@@ -183,7 +186,9 @@ def fewer(v: np.ndarray, f: np.ndarray, triangles: int) -> tuple[np.ndarray, np.
 
 def paint(p: np.ndarray, src: np.ndarray, colour: np.ndarray, soft: float) -> np.ndarray:
     """The colour of the measured surface nearest to each point, melted over `soft` metres."""
-    d, i = cKDTree(src).query(p, k=24, workers=-1)
+    if len(np.unique(colour, axis=0)) == 1:
+        return np.repeat(colour[:1], len(p), 0)
+    d, i = cKDTree(src).query(p, k=min(24, len(src)), workers=-1)
     w = np.exp(-((d - d[:, :1]) ** 2) / (2 * soft**2))
     return (colour[i] * w[..., None]).sum(1) / w.sum(1, keepdims=True)
 

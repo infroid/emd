@@ -1,128 +1,130 @@
-"""Draws a finished .glb the way the app's own shader does, without the app. For checking shapes and for the sheet.
+"""Draws the body without a phone, with the same sums as the app (clay.fmat, skin.fmat). For judging a model, and for the small pictures of
+the views in the app.
 
-    python -I look.py <body.glb> <out.png> [turn=0] [see=0..1] [only=heart,lungs] [focus=heart] [zoom=1] [at=0.55] [size=600x1200]
+    python -I look.py <work> sheet <to.png> [f|m]     all views from the front, the side and the back
+    python -I look.py <work> tabs <folder>            the pictures on the keys
 """
 
-import json
-import struct
 import sys
+from pathlib import Path
 
 import numpy as np
 from embreex.mesh_construction import TriangleMesh
 from embreex.rtcore_scene import EmbreeScene
 from PIL import Image
 
-SHEET = np.array([0xF1, 0xF1, 0xF3]) / 255
-
-
-def to_linear(c):
-    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
-
-
-def to_screen(c):
-    c = np.clip(c, 0, 1)
-    return np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055)
-
-
-def read(path: str) -> dict[str, dict[str, np.ndarray]]:
-    data = open(path, "rb").read()
-    n = struct.unpack("<I", data[12:16])[0]
-    j, b = json.loads(data[20 : 20 + n]), memoryview(data)[28 + n :]
-
-    def get(i):
-        a = j["accessors"][i]
-        k = {"SCALAR": 1, "VEC3": 3, "VEC4": 4}[a["type"]]
-        x = np.frombuffer(b, {5126: "<f4", 5123: "<u2", 5125: "<u4"}[a["componentType"]], a["count"] * k, j["bufferViews"][a["bufferView"]]["byteOffset"])
-        return x.reshape(-1, k) / (65535 if a.get("normalized") else 1)
-
-    out: dict[str, dict[str, np.ndarray]] = {}
-    for m in j["meshes"]:
-        p = m["primitives"][0]
-        out[m["name"]] = {"v": get(p["attributes"]["POSITION"]), "n": get(p["attributes"]["NORMAL"]), "c": get(p["attributes"]["COLOR_0"]), "f": get(p["indices"]).reshape(-1, 3).astype(int)}
-    limbs, figure = out.pop("limbs"), out["figure"]
-    many = len(figure["v"])
-    out["figure"] = {k: np.concatenate([figure[k], limbs[k] + (many if k == "f" else 0)]) for k in figure}
-    return out
-
-
-def cast(parts, eye, ways):
-    """The nearest front of each ray: distance, normal, colour, which part."""
-    v = np.concatenate([p["v"] for p in parts])
-    n = np.concatenate([p["n"] for p in parts])
-    c = np.concatenate([p["c"] for p in parts])
-    off = np.cumsum([0, *(len(p["v"]) for p in parts)])
-    f = np.concatenate([p["f"] + o for p, o in zip(parts, off)])
-    who = np.repeat(np.arange(len(parts)), [len(p["f"]) for p in parts])
-    s = EmbreeScene()
-    TriangleMesh(s, v[f].astype(np.float32))
-    r = s.run(np.broadcast_to(eye, ways.shape).astype(np.float32).copy(), ways.astype(np.float32), output=True)
-    hit = r["primID"] >= 0
-    t = f[np.maximum(r["primID"], 0)]
-    a, b = r["u"][:, None], r["v"][:, None]
-    mix = lambda x: x[t[:, 0]] * (1 - a - b) + x[t[:, 1]] * a + x[t[:, 2]] * b
-    m = mix(n)
-    return hit, r["tfar"], m / np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-9), mix(c), who[np.maximum(r["primID"], 0)]
-
-
 KEY = np.array([-0.451, 0.621, 0.641])
 BACK = np.array([0.838, -0.270, 0.473])
+SHEET = np.array([0.941, 0.941, 0.953])
+VIEWS = {
+    "skin": ((), (0, 0, 0)), "muscles": (("muscles", "bones"), (0, 0, 1)), "bones": (("bones",), (0, 1, 0)), "organs": (("organs",), (1, 0, 0)),
+    "vessels": (("vessels",), (0, 1, 0)), "nerves": (("nerves",), (0, 1, 0)),
+}  # fmt: skip
 
 
-def light(c, n, w, skin=False):
-    """The same few sums as in clay.fmat and skin.fmat."""
-    lit = (np.clip((n @ KEY) * 0.5 + 0.5, 0, 1) ** 1.5)[:, None]
-    back = (np.clip(n @ BACK, 0, 1) ** 2)[:, None]
-    edge = ((1 - np.clip(-(n * w).sum(1), 0, 1)) ** 3)[:, None]
-    if skin:
-        return c * (np.array([0.44, 0.43, 0.52]) * (1 - lit) + 1.16 * lit + np.array([0.05, 0.045, 0.08]) * back) + 0.03 * edge
-    half = KEY - w
-    half = half / np.linalg.norm(half, axis=1, keepdims=True)
-    shine = np.clip((n * half).sum(1), 0, 1)[:, None]
-    glow = (lit * (1 - lit) * 4) ** 2
-    sums = np.array([0.30, 0.26, 0.34]) * (1 - lit) + np.array([1.16, 1.12, 1.10]) * lit
-    sums = sums + np.array([0.16, 0.13, 0.22]) * back + np.array([0.13, 0.045, 0.04]) * glow
-    return c * sums + 0.05 * shine**8 + 0.17 * shine**48 + np.array([0.085, 0.08, 0.09]) * edge
+def to_screen(x):
+    x = np.clip(x, 0, 1)
+    return np.where(x <= 0.0031308, x * 12.92, 1.055 * x ** (1 / 2.4) - 0.055)
 
 
-def draw(parts, turn=0.0, see=0.0, only=None, focus=None, zoom=1.0, at=0.53, size=(600, 1200), quality=2):
-    w, h = size[0] * quality, size[1] * quality
-    tall = np.ptp(parts["figure"]["v"][:, 1])
+def to_linear(x):
+    x = np.asarray(x, float)
+    return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
+
+
+def light(c, n, w, a):
+    """c colour, n way out, w line of sight, a shade. The sums of clay.fmat."""
+    ln = np.clip((n @ KEY) * 0.5 + 0.5, 0, 1)[:, None] ** 1.35
+    back = np.clip(n @ BACK, 0, 1)[:, None] ** 2
+    edge = np.clip(1 + (n * w).sum(1), 0, 1)[:, None]
+    h = KEY - w
+    h /= np.linalg.norm(h, axis=1, keepdims=True)
+    shine = np.clip((n * h).sum(1), 0, 1)[:, None]
+    glow = (ln * (1 - ln) * 4) ** 2
+    a = a[:, None]
+    sums = np.array([0.50, 0.44, 0.50]) * (1 - ln) + np.array([1.12, 1.09, 1.06]) * ln + np.array([0.12, 0.10, 0.17]) * back + np.array([0.10, 0.05, 0.04]) * glow
+    dark = a + (1 - a) * (0.30 + 0.40 * c / np.maximum(c.max(1, keepdims=True), 1e-4))
+    return c * sums * dark + (0.05 * shine**7 + 0.10 * shine**40 + np.array([0.10, 0.09, 0.11]) * edge**3) * a
+
+
+def cleared(x, marks, window):
+    """How clear the person is at each place `x`: when one looks at the organs, when all but the face is glass, when the muscles show."""
+    ramp = lambda a, b, t: (lambda q: q * q * (3 - 2 * q))(np.clip((t - a) / (b - a), 0, 1))  # noqa: E731
+    hip, side, arm, neck, eye, front = window
+    stays, _, cloth, no_edge = marks.T
+    crown = ramp(eye + 0.018, eye + 0.040, x[:, 1] + 0.10 * np.clip(front - 0.05 - x[:, 2], 0, 0.2))
+    glass = np.where(no_edge > 0.5, 1, np.where(stays > 0.5, 0, 1 - ramp(neck - 0.02, neck + 0.02, x[:, 1]) * (1 - crown)))
+    trunk = ramp(hip - 0.10, hip, x[:, 1]) * (1 - ramp(0, 0.035, np.abs(x[:, 0]) - side - np.clip(arm - x[:, 1], 0, 1) * 0.05))
+    trunk = np.where(no_edge > 0.5, np.minimum(ramp(0.15, 0.55, trunk) * 1.25, 1), trunk)
+    bare = np.where(cloth > 0.5, 1, np.where((no_edge > 0.5) | (stays > 0.5), 0, 1 - ramp(neck - 0.040, neck - 0.008, x[:, 1])))
+    return np.stack([trunk * glass, glass, bare], 1)
+
+
+def view(work: Path, sex: str, name: str, turn=0.0, middle=0.9, half=0.95, size=(420, 820), q=2, ground=SHEET, clear=False):
+    nets, mask = VIEWS[name]
+    w, h = size[0] * q, size[1] * q
     a = np.radians(turn)
     m = np.array([[np.cos(a), 0, np.sin(a)], [0, 1, 0], [-np.sin(a), 0, np.cos(a)]])
-    mid = parts["figure"]["v"]
-    mid = mid[(np.abs(mid[:, 0]) < 0.12) & (mid[:, 1] > 0.6 * tall) & (mid[:, 1] < 0.8 * tall)][:, 2]
-    centre = np.array([0, tall * at, (mid.min() + mid.max()) / 2])
-    turned = {k: {**p, "v": (p["v"] - centre) @ m.T, "n": p["n"] @ m.T} for k, p in parts.items()}
-    eye = np.array([0, 0, 6.0])
-    half = tall * 0.55 / zoom
+    far = half / np.tan(np.radians(11))
     y, x = np.meshgrid(np.linspace(half, -half, h), np.linspace(-half, half, w) * w / h, indexing="ij")
-    ways = np.stack([x.ravel(), y.ravel(), np.full(w * h, -6.0)], 1)
-    ways /= np.linalg.norm(ways, axis=1, keepdims=True)
-    img = np.repeat(to_linear(SHEET)[None], w * h, 0)
-    names = [k for k in parts if k != "figure" and (not only or k in only)]
-    if names and see > 0 or only:
-        hit, _, n, c, who = cast([turned[k] for k in names], eye, ways)
-        col = c[:, :3] * c[:, 3:]
-        if focus:
-            quiet = who != names.index(focus)
-            grey = to_linear(np.array([0xDD, 0xD8, 0xE8]) / 255) * (0.35 + 0.65 * np.clip(c[:, :3].max(1, keepdims=True) * 2.2, 0, 1))
-            col = np.where(quiet[:, None], col * 0.15 + grey * 0.85 * c[:, 3:], col)
-        img[hit] = light(col, n, ways)[hit]
-    if not only or "figure" in only:
-        hit, _, n, c, _ = cast([turned["figure"]], eye, ways)
-        face = np.clip(-(n * ways).sum(1), 0, 1)
-        glass = 0.05 + 0.95 * (1 - face) ** 2.2
-        alpha = 1 - see * c[:, 3] * (1 - glass)
-        img = np.where(hit[:, None], img * (1 - alpha[:, None]) + light(c[:, :3], n, ways, True) * alpha[:, None], img)
-    img = to_screen(img).reshape(h, w, 3)
-    img = img.reshape(size[1], quality, size[0], quality, 3).mean((1, 3))
-    return (img * 255 + 0.5).astype(np.uint8)
+    d = np.stack([x.ravel(), y.ravel(), np.full(w * h, -far)], 1)
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    img, full, near = np.repeat(to_linear(ground)[None], w * h, 0), np.zeros(w * h), np.full(w * h, 1e9)
+
+    def cast(o, start):
+        t = ((o["v"] - [0, middle, 0.055]) @ m.T).astype("f4")
+        s = EmbreeScene()
+        TriangleMesh(s, t[o["f"]])
+        r = s.run((np.array([0, 0, far]) + d * start[:, None]).astype("f4"), d.astype("f4"), output=True)
+        k, u, v = r["primID"], r["u"][:, None], r["v"][:, None]
+        hit = k >= 0
+        f = o["f"][np.maximum(k, 0)]
+        mix = lambda x: x[f[:, 0]] * (1 - u - v) + x[f[:, 1]] * u + x[f[:, 2]] * v  # noqa: E731
+        n = mix(o["n"]) @ m.T
+        n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+        n = np.where(((n * d).sum(1) > 0)[:, None], -n, n)
+        return hit, r["tfar"] + start, n, mix(o["c"]), mix(o["a"][:, None])[:, 0], (mix(o["m"]), mix(o["v"])) if "m" in o else None
+
+    for k in nets:
+        o = dict(np.load(work / f"out_{sex}_{k}.npz"))
+        if k == "organs":  # the last part is only shown when asked for
+            o["f"] = o["f"][: int(o["shown"])]
+        hit, t, n, c, s, _ = cast(o, np.zeros(w * h))
+        hit &= t < near
+        img[hit], near[hit], full[hit] = light(c, n, d, s)[hit], t[hit], 1
+    # The person over it: the sheets of cleared skin and cloth, the nearest first.
+    o, start = dict(np.load(work / f"out_{sex}_person.npz")), np.zeros(w * h)
+    left, over = np.ones((w * h, 1)), np.zeros((w * h, 3))
+    for _ in range(9):
+        hit, t, n, c, s, mk = cast(o, start)
+        hit &= t < near
+        mk, place = mk
+        gone = np.clip(cleared(place, mk, o["window"]) @ np.array(mask), 0, 1)
+        edge = 1 - np.clip(-(n * d).sum(1), 0, 1)
+        rim = (0.09 + 0.80 * edge**2) * (1 - mk[:, 3]) * (1 - np.clip(mk[:, 2] * mask[2], 0, 1))
+        al = np.where(hit, 1 - gone * (1 - rim), 0)[:, None]
+        col = light(c, n, d, s)
+        col = col * (1 - gone[:, None] * 0.45) + np.array([0.93, 0.78, 0.68]) * gone[:, None] * 0.45
+        over += left * al * col
+        left = left * (1 - al)
+        start = np.where(hit, t + 1e-4, start + 1e6)
+    img = img * left + over
+    full = 1 - (1 - full) * left[:, 0]
+    out = to_screen(img).reshape(size[1], q, size[0], q, 3).mean((1, 3))
+    if clear:
+        out = np.concatenate([out, full.reshape(size[1], q, size[0], q).mean((1, 3))[..., None]], 2)
+    return (out * 255 + 0.5).astype("u1")
 
 
 if __name__ == "__main__":
-    o = dict(x.split("=") for x in sys.argv[3:])
-    one = draw(
-        read(sys.argv[1]), float(o.get("turn", 0)), float(o.get("see", 0)), o["only"].split(",") if "only" in o else None, o.get("focus"),
-        float(o.get("zoom", 1)), float(o.get("at", 0.53)), tuple(int(k) for k in o.get("size", "600x1200").split("x")),
-    )  # fmt: skip
-    Image.fromarray(one).save(sys.argv[2])
+    work, what, to = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
+    if what == "sheet":
+        tall = {"f": 1.765, "m": 1.853}
+        for sex in sys.argv[4:] or ["f"]:
+            rows = [np.concatenate([view(work, sex, k, t, tall[sex] / 2, tall[sex] * 0.53, (300, 620), 2) for k in VIEWS], 1) for t in (0, 50, 180)]
+            Image.fromarray(np.concatenate(rows)).save(to.with_name(f"{to.stem}_{sex}.png"))
+    else:
+        to.mkdir(parents=True, exist_ok=True)
+        for sex, tall in (("f", 1.765), ("m", 1.853)):
+            for k in VIEWS:
+                Image.fromarray(view(work, sex, k, 0, tall * 0.845, tall * 0.165, (168, 168), 3, clear=True)).save(to / f"{sex}_{k}.webp", quality=86, method=6)

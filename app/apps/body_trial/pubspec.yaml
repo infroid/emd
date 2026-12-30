@@ -1,7 +1,7 @@
 name: emd_body_trial
 description: A small app to feel the movements of the 3D body on a real phone, before they go into the patient app.
 publish_to: none
-version: 0.1.0+1
+version: 0.2.0+2
 resolution: workspace
 
 environment:
@@ -18,3 +18,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+flutter:
+  assets:
+    - assets/views/

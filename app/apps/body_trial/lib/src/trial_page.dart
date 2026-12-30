@@ -6,15 +6,15 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import 'find_page.dart';
 import 'frame_meter.dart';
 import 'measured.dart';
 import 'phone.dart';
 import 'result.dart';
 import 'result_page.dart';
-import 'steps.dart';
-import 'trial_card.dart';
+import 'view_keys.dart';
 
-/// The body fills the page, the card at the foot leads through the movements.
+/// The body fills the page. At the foot stand the six views, at the top the name of what is out.
 class TrialPage extends StatefulWidget {
   const TrialPage({super.key});
 
@@ -22,26 +22,21 @@ class TrialPage extends StatefulWidget {
   State<TrialPage> createState() => _TrialPageState();
 }
 
-class _TrialPageState extends State<TrialPage> with SingleTickerProviderStateMixin {
+class _TrialPageState extends State<TrialPage> {
   // A made-up pulse: the heart has to beat to be judged.
   final _motion = BodyMotion(pulse: const Pulse(72, when: 'today, 7:10 AM'));
   final _health = BodyHealth();
-  late final _trial = Trial(_motion);
-  late final _meter = FrameMeter(() => _motion.travelling, health: _health)..section = _sectionOf(TrialStep.turn);
-  Timer? _clock;
+  final _played = Stopwatch();
+  late final _meter = FrameMeter(() => _motion.travelling, health: _health)..section = viewNames[BodyLayer.skin]!;
   BodyFigure _figure = BodyFigure.one;
-  double _card = 200;
+  double _foot = 120;
   Duration? _first;
   Object? _failed;
   int? _heatBefore;
-  TrialResult? _result;
-
-  static String _sectionOf(TrialStep? step) => step?.words ?? 'Free play';
 
   @override
   void initState() {
     super.initState();
-    _trial.addListener(_changed);
     _motion.addListener(_changed);
     _meter.start();
     unawaited(Phone.ask().then((p) => _heatBefore = p.heat));
@@ -49,16 +44,14 @@ class _TrialPageState extends State<TrialPage> with SingleTickerProviderStateMix
 
   @override
   void dispose() {
-    _clock?.cancel();
     _meter.stop();
-    _trial.dispose();
     _motion.dispose();
     super.dispose();
   }
 
   /// Can be called while a picture is being made, so the page is built again with the next one.
   void _changed() {
-    _meter.section = _sectionOf(_trial.step);
+    _meter.section = viewNames[_motion.layer]!;
     if (!mounted) return;
     if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.idle) {
       setState(() {});
@@ -68,31 +61,44 @@ class _TrialPageState extends State<TrialPage> with SingleTickerProviderStateMix
     }
   }
 
-  /// The three minutes begin with the first picture.
   void _ready(Duration after) {
     _first ??= after;
-    _clock ??= Timer.periodic(const Duration(seconds: 1), (_) => _trial.tick(const Duration(seconds: 1)));
+    _played.start();
   }
 
-  Future<void> _finish() async {
-    _clock?.cancel();
+  Future<T?> _open<T>(Widget page) => Navigator.of(context).push<T>(
+    PageRouteBuilder(
+      pageBuilder: (_, _, _) => page,
+      transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: child),
+    ),
+  );
+
+  Future<void> _find() async {
+    final found = await _open<Found>(FindPage(motion: _motion));
+    if (found == null || !mounted) return;
+    _motion
+      ..see(found.$1)
+      ..show(found.$2);
+  }
+
+  Future<void> _measured() async {
     final rate = View.of(context).display.refreshRate, phone = await Phone.ask();
-    // The last pictures are told about a second late.
-    await Future<void>.delayed(const Duration(milliseconds: 1200));
     if (!mounted) return;
-    _trial.finish();
-    setState(
-      () => _result = TrialResult(
-        shots: [..._meter.shots],
-        first: _first,
-        feels: {..._trial.feels},
-        phone: phone,
-        played: _trial.played,
-        rate: rate,
-        heatBefore: _heatBefore,
-        failed: _failed,
-        softest: _meter.softest,
-        heldBack: _health.heldBack,
+    unawaited(
+      _open<void>(
+        ResultPage(
+          TrialResult(
+            shots: [..._meter.shots],
+            first: _first,
+            phone: phone,
+            played: _played.elapsed,
+            rate: rate,
+            heatBefore: _heatBefore,
+            failed: _failed,
+            softest: _meter.softest,
+            heldBack: _health.heldBack,
+          ),
+        ),
       ),
     );
   }
@@ -108,11 +114,9 @@ class _TrialPageState extends State<TrialPage> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
-    final result = _result;
-    if (result != null) return ResultPage(result);
-    final m = _motion, shown = m.shown, top = MediaQuery.viewPaddingOf(context).top + 72;
+    final m = _motion, shown = m.shown, away = shown != null || m.isNear;
     return PopScope(
-      canPop: shown == null && !m.isOpen,
+      canPop: !away && m.layer == BodyLayer.skin,
       onPopInvokedWithResult: (gone, _) => gone ? null : m.back(),
       child: ColoredBox(
         color: context.c.bg,
@@ -120,15 +124,14 @@ class _TrialPageState extends State<TrialPage> with SingleTickerProviderStateMix
           children: [
             Positioned.fill(
               child: Semantics(
-                label: 'The body in 3D',
+                label: 'The body in 3D, ${viewNames[m.layer]!.toLowerCase()}',
                 child: BodyView(
                   motion: m,
                   health: _health,
                   figure: _figure,
-                  top: top,
-                  covered: _card,
+                  top: MediaQuery.viewPaddingOf(context).top + 72,
+                  covered: _foot,
                   onPart: _part,
-                  onTurned: _trial.turned,
                   onReady: _ready,
                   onFailed: (e) => setState(() => _failed = e),
                   fallback: const _No3D(),
@@ -136,35 +139,59 @@ class _TrialPageState extends State<TrialPage> with SingleTickerProviderStateMix
               ),
             ),
             Positioned(
+              left: 0,
+              right: 0,
+              top: 0,
+              height: MediaQuery.viewPaddingOf(context).top + 88,
+              child: const _Fade(down: false),
+            ),
+            Positioned(
               top: MediaQuery.viewPaddingOf(context).top,
               left: 0,
               right: 0,
-              child: EmdHead(
-                shown == null ? 'Your body' : partNames[shown]!,
-                leading: shown == null
-                    ? null
-                    : EmdKey(EmdIcons.chevronLeft, label: 'Back to the body', onPressed: m.back),
-                trailing: [
-                  if (shown == null)
-                    EmdKey(
-                      EmdIcons.people,
-                      label: 'The other figure',
-                      onPressed: () =>
-                          setState(() => _figure = _figure == BodyFigure.one ? BodyFigure.two : BodyFigure.one),
-                    ),
-                ],
+              child: Semantics(
+                liveRegion: true,
+                child: EmdHead(
+                  shown?.name ?? 'Your body',
+                  sub: _latin(shown),
+                  leading: away
+                      ? EmdKey(EmdIcons.chevronLeft, label: 'Back to the body', onPressed: m.back)
+                      : EmdKey(EmdIcons.search, label: 'Find a part', onPressed: () => unawaited(_find())),
+                  trailing: [
+                    if (!away) ...[
+                      EmdKey(EmdIcons.people, label: 'The other figure', onPressed: _other),
+                      EmdKey(EmdIcons.activity, label: 'How this phone copes', onPressed: () => unawaited(_measured())),
+                    ],
+                  ],
+                ),
               ),
             ),
-            Positioned(left: 0, right: 0, bottom: 0, height: _card + 24, child: const _Fade()),
+            Positioned(left: 0, right: 0, bottom: 0, height: _foot + 24, child: const _Fade()),
             Positioned(
               left: 0,
               right: 0,
               bottom: 0,
               child: Measured(
-                onSize: (size) => setState(() => _card = size.height),
+                onSize: (size) => setState(() => _foot = size.height),
                 child: Padding(
-                  padding: EdgeInsets.fromLTRB(context.side, 12, context.side, 12 + context.safeBottom),
-                  child: TrialCard(trial: _trial, failed: _failed != null, onResult: () => unawaited(_finish())),
+                  padding: EdgeInsets.fromLTRB(12, 12, 12, 12 + context.safeBottom),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (_values[shown?.name] case final values?)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
+                          child: EmdSlab.pad(
+                            children: [
+                              EmdFacts(values),
+                              const Gap.s(),
+                              const Words.small('Made-up values', center: true),
+                            ],
+                          ),
+                        ),
+                      ViewKeys(figure: _figure, chosen: m.layer, onChosen: m.see),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -173,22 +200,26 @@ class _TrialPageState extends State<TrialPage> with SingleTickerProviderStateMix
       ),
     );
   }
+
+  void _other() => setState(() => _figure = _figure == BodyFigure.one ? BodyFigure.two : BodyFigure.one);
+
+  /// The medical name and the side, as far as the title does not say them.
+  static String? _latin(BodyPart? part) {
+    if (part == null) return null;
+    final words = [if (part.medical != part.name) part.medical, if (part.side.isNotEmpty) part.side.toLowerCase()];
+    return words.isEmpty ? null : words.join(', ');
+  }
 }
 
-const partNames = {
-  BodyPart.heart: 'Heart',
-  BodyPart.lungs: 'Lungs',
-  BodyPart.brain: 'Brain',
-  BodyPart.larynx: 'Voice box',
-  BodyPart.liver: 'Liver',
-  BodyPart.stomach: 'Stomach',
-  BodyPart.kidneys: 'Kidneys and bladder',
-  BodyPart.digestion: 'Bowel',
+const _values = {
+  'Heart': [('72', 'Pulse, today 7:10 AM'), ('118/76', 'Blood pressure'), ('172', 'Triglycerides')],
+  'Lungs': [('98%', 'Oxygen'), ('16', 'Breaths a minute')],
 };
 
-/// The body goes softly under the card, it is not cut off.
+/// The body goes softly under the keys and under the title, it is not cut off.
 class _Fade extends StatelessWidget {
-  const _Fade();
+  const _Fade({this.down = true});
+  final bool down;
 
   @override
   Widget build(BuildContext context) {
@@ -197,8 +228,8 @@ class _Fade extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+            begin: down ? Alignment.topCenter : Alignment.bottomCenter,
+            end: down ? Alignment.bottomCenter : Alignment.topCenter,
             colors: [bg.withValues(alpha: 0), bg.withValues(alpha: .92), bg],
             stops: const [0, .3, .45],
           ),

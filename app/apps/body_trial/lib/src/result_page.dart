@@ -4,9 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'result.dart';
-import 'steps.dart';
 
-/// What the phone measured and what the person felt, with one key that copies it all.
+/// What the phone measured, with one key that copies it all.
 class ResultPage extends StatelessWidget {
   const ResultPage(this.result, {super.key});
   final TrialResult result;
@@ -15,7 +14,10 @@ class ResultPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final r = result, a = r.all;
     return EmdPage(
-      head: const EmdHead('Result'),
+      head: EmdHead(
+        'Result',
+        leading: EmdKey(EmdIcons.chevronLeft, label: 'Back to the body', onPressed: () => Navigator.of(context).pop()),
+      ),
       foot: EmdFoot(
         note: 'Paste it in the thread about the body map.',
         children: [EmdButton('Copy the result', icon: EmdIcons.files, onPressed: () => _copy(context))],
@@ -34,8 +36,6 @@ class ResultPage extends StatelessWidget {
           ),
         ] else
           const Words('This phone could not draw the body in 3D.', center: true),
-        const EmdSection('You'),
-        EmdSlab(children: [for (final s in TrialStep.values) EmdRow(s.words, value: r.feels[s]?.words ?? 'Not asked')]),
         const Gap.group(),
         const Words.small('No clinician has checked this body yet.', center: true),
         const Gap.s(),

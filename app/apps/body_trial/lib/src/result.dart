@@ -2,15 +2,13 @@ import 'package:flutter/foundation.dart';
 
 import 'frame_meter.dart';
 import 'phone.dart';
-import 'steps.dart';
 
-/// Everything the trial found out, as lines to read and as one text to paste.
+/// What the phone measured, as lines to read and as one text to paste.
 @immutable
 class TrialResult {
   const TrialResult({
     required this.shots,
     required this.first,
-    required this.feels,
     required this.phone,
     required this.played,
     required this.rate,
@@ -24,7 +22,6 @@ class TrialResult {
 
   /// From opening the page to the first picture.
   final Duration? first;
-  final Map<TrialStep, Feel> feels;
   final Phone phone;
   final Duration played;
 
@@ -63,7 +60,7 @@ class TrialResult {
     String n(double x) => x.toStringAsFixed(1);
     final a = all, both = startAndEnd, heat = [heatBefore, phone.heat].map((h) => h ?? '?').join(' to ');
     return [
-      'EMD body trial 1',
+      'EMD body trial 2',
       [phone.name, phone.system, 'screen ${rate.round()} a second'].where((s) => s.isNotEmpty).join(', '),
       if (failed != null) 'No 3D: $failed',
       'First picture ${first?.inMilliseconds ?? '?'} ms',
@@ -76,7 +73,6 @@ class TrialResult {
       'Sharpness down to ${(softest * 100).round()}%, shown twice $heldBack times',
       'Memory ${phone.memory ?? '?'} MB, heat $heat',
       'Played ${played.inMinutes}:${(played.inSeconds % 60).toString().padLeft(2, '0')}',
-      for (final s in TrialStep.values) '${s.words}: ${feels[s]?.words.toLowerCase() ?? 'not asked'}',
     ].join('\n');
   }
 }

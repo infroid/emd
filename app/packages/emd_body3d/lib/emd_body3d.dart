@@ -2,6 +2,7 @@
 library;
 
 export 'src/body_motion.dart';
+export 'src/body_net.dart';
 export 'src/body_part.dart';
 export 'src/body_view.dart';
 export 'src/heartbeat.dart';

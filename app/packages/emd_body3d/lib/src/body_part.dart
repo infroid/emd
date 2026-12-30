@@ -1,36 +1,90 @@
-/// The parts one can take out and look at. The names are those of the map in the patient app.
-enum BodyPart {
-  heart(['heart'], size: .150),
-  lungs(['lungs', 'windpipe'], size: .270),
-  brain(['brain'], size: .150),
-  larynx(['larynx'], size: .075),
-  liver(['liver'], size: .180),
-  stomach(['stomach'], size: .130),
-  kidneys(['kidneys'], size: .300),
-  digestion(['digestion'], size: .330);
+import 'package:vector_math/vector_math.dart';
 
-  const BodyPart(this.meshes, {required this.size});
-
-  /// What belongs to it in the model.
-  final List<String> meshes;
-
-  /// Its height in the body, in metres. A small part is brought closer than a large one.
-  final double size;
-}
-
-/// The two figures of the first version. Which one to show is the choice of the person, never a guess.
+/// The figures. Which one to show is the choice of the person, never a guess.
 enum BodyFigure {
-  one('assets/body_f.glb', tall: 1.765),
-  two('assets/body_m.glb', tall: 1.853);
+  one('f', tall: 1.765),
+  two('m', tall: 1.853);
 
-  const BodyFigure(this.asset, {required this.tall});
-  final String asset;
+  const BodyFigure(this.letter, {required this.tall});
+
+  /// Its files begin with this.
+  final String letter;
 
   /// Metres, from the floor to the crown.
   final double tall;
 }
 
+/// One file of the body: one net with its parts.
+enum BodyNetKind { person, muscles, bones, organs, vessels, nerves }
+
+/// What one can look at. The face stays the same person in every view, so nobody meets a skull or a stranger.
+enum BodyLayer {
+  skin([]),
+  muscles([BodyNetKind.muscles, BodyNetKind.bones]),
+  bones([BodyNetKind.bones]),
+  organs([BodyNetKind.organs]),
+  vessels([BodyNetKind.vessels]),
+  nerves([BodyNetKind.nerves]);
+
+  const BodyLayer(this.nets);
+
+  /// What lies under the skin in this view.
+  final List<BodyNetKind> nets;
+}
+
+/// What one can touch: a bone, a muscle with all its heads, an organ. Its places are in metres, from the floor and from the middle line.
+class BodyPart {
+  BodyPart({
+    required this.net,
+    required this.id,
+    required this.name,
+    required this.medical,
+    required this.side,
+    required this.hidden,
+    required this.along,
+    required this.firstFace,
+    required this.faces,
+    required this.firstPoint,
+    required this.points,
+  });
+
+  final BodyNetKind net;
+
+  /// Its number in the net.
+  final int id;
+
+  /// The word people use, and the one doctors use.
+  final String name, medical;
+
+  /// 'Left', 'Right' or empty.
+  final String side;
+
+  /// Only shown when someone asks for it, because it would cover all the rest.
+  final bool hidden;
+
+  /// So many of the parts after it come along when it is taken out: the jaw and the teeth with the skull.
+  final int along;
+  final int firstFace, faces, firstPoint, points;
+
+  /// The room it takes, with what comes along.
+  final box = Aabb3();
+  Vector3 get middle => box.center;
+  Vector3 get size => box.max - box.min;
+
+  /// Vessels and nerves are too thin to hold in the hand: they light up where they lie. All the rest comes out to the viewer.
+  bool get comesOut => switch (net) {
+    BodyNetKind.vessels || BodyNetKind.nerves => name == 'Heart' || name == 'Brain',
+    _ => true,
+  };
+
+  /// The heart is the only one that moves by itself.
+  bool get beats => name == 'Heart';
+
+  @override
+  String toString() => side.isEmpty ? name : '$name, ${side.toLowerCase()}';
+}
+
 /// Whose models these are. Their licence (CC BY 4.0) asks every app that shows the body to show this line too.
 const bodyCredit =
-    'Organs: Human Reference Atlas (HuBMAP, NIH) and BodyParts3D (DBCLS), CC BY 4.0, changed. '
-    'Brain: Allen Human Reference Atlas 3D, CC BY 4.0, changed. Figure: Anny (Naver Labs).';
+    'Body: BodyParts3D (DBCLS) and Human Reference Atlas (HuBMAP, NIH), CC BY 4.0, changed and completed. '
+    'Figure: Anny (Naver Labs).';

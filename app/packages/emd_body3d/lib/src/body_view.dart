@@ -19,7 +19,7 @@ class BodyHealth {
   double get sharpness => _scene?.adaptiveRenderScale ?? 1;
 }
 
-/// The body on a page. One finger turns it, a tap on an organ brings that organ out, a tap beside it puts it back.
+/// The body on a page. One finger turns it, two go nearer, a tap on a part brings that part out, a tap beside it puts it back.
 class BodyView extends StatefulWidget {
   const BodyView({
     required this.motion,
@@ -28,7 +28,6 @@ class BodyView extends StatefulWidget {
     this.top = 0,
     this.covered = 0,
     this.onPart,
-    this.onTurned,
     this.onReady,
     this.onFailed,
     this.health,
@@ -46,9 +45,6 @@ class BodyView extends StatefulWidget {
 
   /// A part was touched, or the page beside it (null).
   final ValueChanged<BodyPart?>? onPart;
-
-  /// The finger has turned the body and let go.
-  final VoidCallback? onTurned;
 
   /// The first picture stands, after this time.
   final ValueChanged<Duration>? onReady;
@@ -71,6 +67,7 @@ class _BodyViewState extends State<BodyView> {
   /// A finger from one side of the page to the other turns the body this part of a full turn.
   static const _reach = .62;
   final _floor = ValueNotifier(Rect.zero);
+  double _pinch = 1;
 
   @override
   void initState() {
@@ -98,17 +95,33 @@ class _BodyViewState extends State<BodyView> {
   }
 
   Future<void> _load() async {
-    final figure = widget.figure;
+    final figure = widget.figure, m = widget.motion;
+    bool gone() => !mounted || figure != widget.figure;
     try {
       final scene = await BodyScene.load(figure);
-      if (!mounted || figure != widget.figure) return;
-      widget.motion.heights = scene.heights;
+      // The view that stands there is read before the new figure takes the place of the old one.
+      for (final kind in m.layer.nets) {
+        await scene.more(kind);
+      }
+      if (gone()) return;
+      m
+        ..forget()
+        ..has = scene.has
+        ..partsOf = scene.parts;
       widget.health?._scene = scene.scene;
       setState(() {
         _scene = scene;
         _ready = false;
         _drawn = 0;
       });
+      await scene.prepare();
+      while (true) {
+        final waiting = [...m.layer.nets, ...BodyNetKind.values.skip(1)].where((k) => !scene.holds(k));
+        if (waiting.isEmpty) break;
+        await scene.more(waiting.first);
+        if (gone()) return;
+        m.arrived();
+      }
     } on Object catch (e) {
       if (mounted) _fail(e);
     }
@@ -149,7 +162,18 @@ class _BodyViewState extends State<BodyView> {
   /// Every picture while something is on its way. A heart that only beats needs fewer, which spares the battery.
   double? get _rate {
     if (_travelling) return null;
-    return widget.motion.shown == BodyPart.heart ? 60 : 30;
+    return widget.motion.shown?.beats ?? false ? 60 : 30;
+  }
+
+  void _fingers(ScaleUpdateDetails d, BodyScene scene) {
+    final m = widget.motion;
+    if (d.pointerCount > 1) {
+      m.pinch(nearer: d.scale / _pinch, up: d.focalPointDelta.dy * scene.perPoint);
+      _pinch = d.scale;
+      return;
+    }
+    m.drag(d.focalPointDelta.dx / _size.width * _reach);
+    if (m.isNear) m.pinch(up: d.focalPointDelta.dy * scene.perPoint);
   }
 
   @override
@@ -166,14 +190,13 @@ class _BodyViewState extends State<BodyView> {
         scene.apply(m, size, widget.top);
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTapUp: (d) => widget.onPart?.call(m.isOpen ? scene.partAt(d.localPosition, size) : null),
-          onHorizontalDragStart: (_) => m.grab(),
-          onHorizontalDragUpdate: (d) => m.drag(d.delta.dx / size.width * _reach),
-          onHorizontalDragEnd: (d) {
-            m.release(d.velocity.pixelsPerSecond.dx / size.width * _reach);
-            widget.onTurned?.call();
+          onTapUp: (d) => widget.onPart?.call(scene.partAt(d.localPosition, size, m)),
+          onScaleStart: (_) {
+            _pinch = 1;
+            m.grab();
           },
-          onHorizontalDragCancel: () => m.release(0),
+          onScaleUpdate: (d) => _fingers(d, scene),
+          onScaleEnd: (d) => m.release(d.velocity.pixelsPerSecond.dx / size.width * _reach),
           dragStartBehavior: DragStartBehavior.down,
           child: AnimatedOpacity(
             // Nothing at all would not be drawn, and so never be ready.
