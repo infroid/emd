@@ -1,158 +1,173 @@
-// EaseMyDisease landing — theme, drawer, scroll reveal, header/back-to-top, and
-// the animated feature "demos" (tap-driven, looping micro-interactions).
+/* EaseMyDisease landing page: theme, the phone that follows the story, and the small moves of the sheet.
+   Pages of the phone change with the same travelling ridge as the app (mockup/neu/app/motion.js). */
 (function () {
+  'use strict';
   var root = document.documentElement;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var RUN = 'cubic-bezier(.36, .12, .3, 1)', WAVE = 700;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var circle = function (r, x, y) { return 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'; };
 
-  /* ---- Theme: respect saved choice, else system preference ---- */
-  var saved = null;
-  try { saved = localStorage.getItem('emd-theme'); } catch (e) {}
-  if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) saved = 'dark';
-  if (saved) root.setAttribute('data-bs-theme', saved);
-  function toggleTheme() {
+  /* ---- theme: the other sheet runs out from the switch ---- */
+  var themeBtn = $('#themeBtn'), themeColor = $('meta[name="theme-color"]');
+  function paintTheme() {
+    var dark = root.getAttribute('data-bs-theme') === 'dark';
+    themeBtn.setAttribute('aria-checked', dark);
+    themeColor.content = dark ? '#29292E' : '#F1F1F3';
+  }
+  function setTheme(next) {
+    root.setAttribute('data-bs-theme', next); paintTheme();
+    /* each screen comes light and dark: give the other picture a moment to arrive */
+    var pics = $$('.shot.on .on-' + next).map(function (i) { i.loading = 'eager'; return i.decode().catch(function () { /* shown as soon as it loads */ }); });
+    return Promise.race([Promise.all(pics), new Promise(function (ok) { setTimeout(ok, 700); })]);
+  }
+  themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-bs-theme', next);
-    try { localStorage.setItem('emd-theme', next); } catch (e) {}
+    try { localStorage.setItem('emd-theme', next); } catch (e) { /* private mode: the choice lasts for this visit */ }
+    if (!document.startViewTransition || calm.matches) { setTheme(next); return; }
+    var b = themeBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(function () { return setTheme(next); }).ready.then(function () {
+      root.animate({ clipPath: [circle(0, x, y), circle(far, x, y)] }, { duration: 900, easing: RUN, pseudoElement: '::view-transition-new(root)' });
+    }, function () { /* the theme is already set */ });
+  });
+  paintTheme();
+
+  /* ---- parts rise out of the sheet when they come into view ---- */
+  function whenSeen(el, margin, run) {
+    if (!('IntersectionObserver' in window)) { run(); return; }
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); run(); } }, { rootMargin: margin }).observe(el);
   }
-  var tb = document.getElementById('themeBtn');
-  if (tb) tb.addEventListener('click', toggleTheme);
+  $$('.rise').forEach(function (el) { whenSeen(el, '0px 0px -12% 0px', function () { el.classList.add('in'); }); });
 
-  /* ---- Mobile drawer ---- */
-  var drawer = document.getElementById('drawer');
-  var menuBtn = document.getElementById('menuBtn');
-  var drawerClose = document.getElementById('drawerClose');
-  function openDrawer() { if (drawer) { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true'); } }
-  function closeDrawer() { if (drawer) { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false'); } }
-  if (menuBtn) menuBtn.addEventListener('click', openDrawer);
-  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
-  if (drawer) drawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeDrawer); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
-
-  /* ---- Sticky header shadow + back-to-top ---- */
-  var header = document.getElementById('siteHeader');
-  var toTop = document.getElementById('toTop');
-  function onScroll() {
-    var y = window.scrollY || window.pageYOffset;
-    if (header) header.classList.toggle('scrolled', y > 8);
-    if (toTop) toTop.classList.toggle('show', y > 600);
+  /* ---- the phone: change to screen `to`, from a point given in percent ---- */
+  var hold = $('#hold'), holdName = hold.getAttribute('aria-label'), held = null, heldBy = '';
+  var glass = $('#glass'), shots = {}, on = 'home', busy = null;
+  $$('.shot', glass).forEach(function (s) { shots[s.dataset.shot] = s; });
+  function show(name, px, py) {
+    if (name === on) return;
+    if (busy) busy.onfinish(busy.cancel());
+    var from = shots[on], to = shots[name], w = glass.clientWidth, h = glass.clientHeight, x = w * px / 100, y = h * py / 100;
+    on = name; if (name === 'sos') hold.setAttribute('aria-label', holdName); from.setAttribute('aria-hidden', true); to.setAttribute('aria-hidden', false);
+    var land = function () { if (busy) busy.onfinish = null; busy = null; from.classList.remove('on'); to.classList.remove('next'); to.classList.add('on'); };
+    if (px == null) { land(); return; }
+    to.classList.add('next');
+    if (calm.matches) { busy = to.animate({ opacity: [0, 1] }, 180); busy.onfinish = land; return; }
+    var far = Math.max(Math.hypot(x, y), Math.hypot(w - x, y), Math.hypot(x, h - y), Math.hypot(w - x, h - y)) + 30;
+    var ridge = document.createElement('div'); ridge.className = 'ridge';
+    ridge.style.cssText = 'left:' + (x - far) + 'px;top:' + (y - far) + 'px;width:' + 2 * far + 'px;height:' + 2 * far + 'px';
+    glass.appendChild(ridge);
+    ridge.animate([{ transform: 'scale(.03)', opacity: 1 }, { opacity: 1, offset: .6 }, { transform: 'scale(1)', opacity: 0 }], { duration: WAVE, easing: RUN }).onfinish = function () { ridge.remove(); };
+    busy = to.animate({ clipPath: [circle(0, x, y), circle(far, x, y)] }, { duration: WAVE, easing: RUN });
+    busy.onfinish = land;
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-  /* ---- Scroll reveal ---- */
-  var els = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (el) { io.observe(el); });
-  } else { els.forEach(function (el) { el.classList.add('in'); }); }
+  /* ---- the story: each chapter has its screens and the taps between them ---- */
+  var story = $('#story'), chapters = $$('[data-shots]', story).map(function (el) {
+    return { el: el, id: el.id, shots: el.dataset.shots.split(' '), taps: (el.dataset.taps || '').split('|').filter(Boolean).map(function (t) { var p = t.split(','); return { x: +p[0], y: +p[1], hold: p[2] === 'hold' }; }) };
+  });
+  var now = 0, timers = [], playing = false, dimple = $('#dimple'), playKey = $('#play'), dish = $('#dish');
+  var later = function (ms, f) { timers.push(setTimeout(f, ms)); };
+  function load(i) { if (chapters[i]) chapters[i].shots.forEach(function (n) { shots[n].classList.add('near'); }); }
+  function mark(yes) {
+    playing = yes; $('use', playKey).setAttribute('href', '#i-' + (yes ? 'pause' : 'play'));
+    playKey.setAttribute('aria-label', yes ? 'Pause the phone' : 'Play this on the phone');
+  }
+  function stop() { timers.forEach(clearTimeout); timers = []; dimple.classList.remove('on'); mark(false); }
+  function press(t, ms, then) {
+    dimple.style.left = t.x + '%'; dimple.style.top = t.y + '%'; dimple.classList.add('on');
+    later(ms, function () { dimple.classList.remove('on'); then(); });
+  }
+  function play(wait) {
+    var c = chapters[now], ms = wait;
+    stop(); if (!c.taps.length) return;
+    mark(true);
+    if (c.taps[0].hold) {
+      later(ms, function () { show(c.shots[1]); press(c.taps[0], 2400, function () { show(c.shots[2], c.taps[0].x, c.taps[0].y); ringOut(); }); });
+      ms += 6000;
+    } else c.taps.forEach(function (t, i) { later(ms, function () { press(t, 320, function () { show(c.shots[i + 1], t.x, t.y); }); }); ms += 3000; });
+    later(ms, function () { show(c.shots[0], 50, 97); mark(false); });
+  }
+  playKey.addEventListener('click', function () { if (playing) stop(); else { show(chapters[now].shots[0], 50, 97); play(1000); } });
 
-  /* =========================================================================
-     ANIMATED DEMOS — each [data-demo] phone runs a looping, tap-driven script.
-     Coordinates in `point` are % of the phone screen (x, y).
-     ========================================================================= */
-  var TIMELINES = {
-    // Hero dashboard: a finger hops across the quick-action tiles.
-    dash: { loop: 5600, steps: [
-      { at: 400, point: [15, 47] }, { at: 950, down: true }, { at: 1150, up: true },
-      { at: 1700, point: [38, 47] }, { at: 2150, down: true }, { at: 2350, up: true },
-      { at: 2900, point: [62, 47] }, { at: 3350, down: true }, { at: 3550, up: true },
-      { at: 4100, point: [85, 47] }, { at: 4550, down: true }, { at: 4750, up: true },
-      { at: 5200, hide: true }
-    ] },
-    // SOS: press & hold the button -> ring fills -> dispatched screen.
-    sos: { loop: 7200, steps: [
-      { at: 500, point: [50, 41] },
-      { at: 1100, down: true, hold: true },
-      { at: 3000, up: true },
-      { at: 3150, frame: 1, hold: false, hide: true }
-    ] },
-    // Body map: tap heart -> heart detail; tap brain -> brain detail.
-    body: { loop: 6400, steps: [
-      { at: 500, frame: 0, point: [54, 31] }, { at: 1050, down: true }, { at: 1250, up: true },
-      { at: 3100, point: [50, 17] }, { at: 3550, down: true, frame: 1 }, { at: 3750, up: true },
-      { at: 5900, hide: true }
-    ] },
-    // Vault: tap "Scan with camera" -> OCR progress -> filed.
-    vault: { loop: 7400, steps: [
-      { at: 500, frame: 0, point: [50, 32] },
-      { at: 1100, down: true }, { at: 1300, up: true, frame: 1, hide: true },
-      { at: 3300, frame: 2 },
-      { at: 7000, hide: true }
-    ] },
-    // Doctors: profile -> book -> booking -> confirm -> booked.
-    doctors: { loop: 9200, steps: [
-      { at: 600, frame: 0, point: [50, 87] },
-      { at: 1150, down: true }, { at: 1350, up: true, frame: 1 },
-      { at: 2900, point: [50, 90] },
-      { at: 3450, down: true }, { at: 3650, up: true, frame: 2, hide: true },
-      { at: 8600, hide: true }
-    ] },
-    // Meds: tap "Refill" -> request confirmed toast.
-    meds: { loop: 5600, steps: [
-      { at: 600, frame: 0, point: [85, 55] },
-      { at: 1150, down: true }, { at: 1350, up: true, frame: 1, hide: true },
-      { at: 5200, hide: true }
-    ] },
-    // Security: flip "Usage analytics" on, then "Anonymous research" off.
-    security: { loop: 6400, steps: [
-      { at: 600, point: [86, 70] }, { at: 1150, down: true }, { at: 1350, up: true, cls: { sel: '.sw-usage', add: ['on'] } },
-      { at: 3000, point: [86, 58] }, { at: 3550, down: true }, { at: 3750, up: true, cls: { sel: '.sw-research', remove: ['on'] } },
-      { at: 6000, hide: true }
-    ] }
-  };
+  function enter(i) {
+    var down = i > now;
+    stop(); now = i; story.dataset.now = chapters[i].id; playKey.hidden = !chapters[i].taps.length;
+    load(i); load(i + 1); load(i - 1);
+    show(chapters[i].shots[0], 50, down ? 100 : 0);
+    if (!calm.matches) play(1500);
+  }
 
-  function initDemos() {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('[data-demo]').forEach(function (phone) {
-      var tl = TIMELINES[phone.getAttribute('data-demo')];
-      if (!tl) return;
-      var tap = phone.querySelector('.tap');
-      var frames = phone.querySelectorAll('.frame');
-      var timers = [], dirty = [], playing = false;
-
-      function setFrame(n) { frames.forEach(function (f, i) { f.classList.toggle('active', i === n); }); }
-      function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-      function reset() {
-        clearTimers();
-        while (dirty.length) { (dirty.pop())(); }
-        if (tap) { tap.classList.remove('show', 'down', 'ping'); tap.style.left = '50%'; tap.style.top = '50%'; }
-        phone.classList.remove('holding');
-        setFrame(0);
-      }
-      function apply(s) {
-        if (s.frame != null) setFrame(s.frame);
-        if (s.point && tap) { tap.classList.add('show'); tap.style.left = s.point[0] + '%'; tap.style.top = s.point[1] + '%'; }
-        if (s.down && tap) { tap.classList.add('down'); tap.classList.remove('ping'); void tap.offsetWidth; tap.classList.add('ping'); }
-        if (s.up && tap) tap.classList.remove('down');
-        if (s.hide && tap) tap.classList.remove('show');
-        if (s.hold != null) phone.classList.toggle('holding', s.hold);
-        if (s.cls) {
-          var el = phone.querySelector(s.cls.sel);
-          if (el) {
-            var add = s.cls.add || [], rem = s.cls.remove || [];
-            add.forEach(function (c) { el.classList.add(c); });
-            rem.forEach(function (c) { el.classList.remove(c); });
-            dirty.push(function () { add.forEach(function (c) { el.classList.remove(c); }); rem.forEach(function (c) { el.classList.add(c); }); });
-          }
-        }
-      }
-      function cycle() {
-        reset();
-        tl.steps.forEach(function (s) { timers.push(setTimeout(function () { apply(s); }, s.at)); });
-        timers.push(setTimeout(cycle, tl.loop));
-      }
-      function play() { if (!playing) { playing = true; cycle(); } }
-      function stop() { playing = false; clearTimers(); }
-
-      if (reduce) { setFrame(0); return; }
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) play(); else stop(); });
-        }, { threshold: 0.3 }).observe(phone);
-      } else { play(); }
+  /* a call going out: rings swell from the dish behind the phone */
+  function ringOut() {
+    if (calm.matches) return;
+    [0, 1, 2].forEach(function (i) {
+      var w = document.createElement('i'); w.className = 'dish wave'; w.setAttribute('aria-hidden', 'true'); dish.after(w);
+      w.animate([{ transform: 'scale(.5)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'scale(1.35)', opacity: 0 }], { duration: 2200, delay: i * 420, easing: 'ease-out' }).onfinish = function () { w.remove(); };
     });
   }
-  initDemos();
+
+  /* the SOS button on the phone can really be held; nothing is sent */
+  var holder = function (e) { return /^key/.test(e.type) ? e.key : 'pointer ' + e.pointerId; };
+  function holdDown(e) {
+    if (e.type === 'keydown') { if (e.key !== ' ' && e.key !== 'Enter') return; e.preventDefault(); if (e.repeat) return; }
+    if (held) return;
+    heldBy = holder(e); stop(); show('soshold');
+    held = setTimeout(function () {
+      held = null; show('sospending', 50, 33); ringOut();
+      hold.setAttribute('aria-label', 'Demo: the request screen is showing. Nothing was sent.');
+      later(6000, function () { show('sos', 50, 97); });
+    }, 3000);
+  }
+  /* only what started the hold can end it early, or the page losing focus */
+  function holdUp(e) { if (held && (e.type === 'blur' || holder(e) === heldBy)) { clearTimeout(held); held = null; show('sos'); } }
+  ['pointerdown', 'keydown'].forEach(function (n) { hold.addEventListener(n, holdDown); });
+  ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(function (n) { hold.addEventListener(n, holdUp); });
+  $('#tryIt').addEventListener('click', function () { enter(chapters.findIndex(function (c) { return c.shots[0] === 'sos'; })); show('sos', 50, 97); play(400); hold.focus({ preventScroll: true }); });
+  hold.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  /* ---- scrolling: which chapter is in view, the ball on its path, the well in the header ---- */
+  var ball = $('#path b'), well = $('.track .well'), links = $$('.track a'), marks = links.map(function (a) { return $(a.getAttribute('href')); });
+  var asked = false, area = -2;
+  function paint() {
+    asked = false;
+    var narrow = innerWidth <= 860, line = innerHeight * (narrow ? .78 : .5), near = 0;
+    chapters.forEach(function (c, i) { if (c.el.getBoundingClientRect().top <= line) near = i; });
+    if (near !== now) enter(near);
+    var first = chapters[0].el.getBoundingClientRect(), last = chapters[chapters.length - 1].el.getBoundingClientRect();
+    ball.style.setProperty('--at', clamp((line - first.top - first.height / 2) / (last.top + last.height / 2 - first.top - first.height / 2), 0, 1));
+    var hit = -1;
+    marks.forEach(function (m, i) { if (m.getBoundingClientRect().top < innerHeight * .5) hit = i; });
+    if (hit === 0 && story.getBoundingClientRect().bottom < innerHeight * .5) hit = -1;
+    if (hit === area) return;
+    area = hit;
+    links.forEach(function (a, i) { if (i === hit) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    well.classList.toggle('on', hit >= 0);
+    if (hit >= 0) { well.style.width = links[hit].offsetWidth + 'px'; well.style.transform = 'translateX(' + links[hit].offsetLeft + 'px)'; }
+  }
+  function ask() { if (!asked) { asked = true; requestAnimationFrame(paint); } }
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', function () { area = -2; ask(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { area = -2; ask(); });
+  load(1); paint(); setTimeout(ringOut, 900);
+  document.addEventListener('visibilitychange', function () { if (document.hidden && playing) { stop(); show(chapters[now].shots[0]); } });
+
+  /* ---- the menu on a phone closes when you pick a link, tap elsewhere or press Escape ---- */
+  var menu = $('#menu');
+  document.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+
+  /* ---- steps: the groove fills, each bead lights as the colour reaches it ---- */
+  var steps = $('#steps'), beads = $$('li', steps);
+  function fill(f) {
+    steps.style.setProperty('--fill', f * 100 + '%');
+    beads.forEach(function (b, i) { b.classList.toggle('on', f >= i / beads.length + .01); });
+  }
+  whenSeen(steps, '0px 0px -30% 0px', function () {
+    if (calm.matches) { fill(1); return; }
+    var t0 = performance.now();
+    (function tick(t) { var f = clamp((t - t0) / 1800, 0, 1); fill(f); if (f < 1) requestAnimationFrame(tick); })(t0);
+  });
 })();

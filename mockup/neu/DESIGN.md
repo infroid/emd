@@ -1,0 +1,110 @@
+# The look of the app: one sheet, one thing
+
+Soft neumorphism, made for reading at a glance. The whole app is one sheet of soft material lit from
+the top left. A screen asks or answers **one** question. The answer is large, everything else is quiet.
+
+Open `index.html` through any static server, for example `python3 -m http.server` in this folder.
+Add `?s=rx` for one screen, `?t=dark` for dark, `?still` to switch motion off.
+
+What every screen must be able to do, and what moved or was left out, is in [`FEATURES.md`](FEATURES.md).
+
+## The ten rules
+
+1. **One question a screen, one hero, one filled button.** The hero is a dial, a big number, a person or a
+   sentence. If two things compete, one of them moves a tap deeper.
+2. **Relief is for what you touch, or the one thing you read.** At most 6 raised parts before you scroll. A
+   group of keys counts as one. Never a raised card inside a raised card.
+3. **A list is one slab with flat rows.** No lines between rows, no box around a row, no tile behind an icon.
+4. **Six text sizes, one font.** 48 the number, 28 page, 20 title, 17 heading, 16 text, 14 support, and 11.5 only
+   under the tab icons. Weight 500 for text, 600 for names, 700 for titles, 800 for the large number.
+   No capitals, no coloured labels above titles.
+5. **When all is well there is no colour.** Violet means act or chosen. Amber means keep an eye on this. Red
+   means emergency, overdue or destroys something. "Normal", "Verified", "Active" need no badge and no green tick.
+6. **One line-icon family, in ink.** A 3D object of ours appears once, as the hero of a moment, or to tell
+   medicines apart (pill, inhaler, syrup).
+7. **Space instead of boxes.** 24 at the sides, 16 inside a group, 32 between groups.
+8. **The second thing is one tap deeper.** It goes into a sheet, a menu, or "More". Nothing is lost, it is only
+   not shown at once. Every sheet has a way out. An empty page says why and offers one next step.
+9. **Few, plain words.** Write "Ends in 7 days", not "Consent expiry · 7d". One line under a title at most. Commas,
+   not dots or dashes, join small facts. A button says what it does.
+10. **Never by shadow or colour alone.** Chosen has a tick or a word. Text has 4.5:1 contrast, field edges are
+    visible, every target is 44 px or more, focus has a 3 px ring, and reduced motion becomes a short fade.
+
+`node check.mjs` opens every screen and fails the ones that break the countable rules.
+Allowed before scrolling: 6 raised parts, 6 pressed parts, 1 filled button, 105 words, 4 amber or red words.
+
+## Files
+
+| File | Holds |
+|---|---|
+| `app/tokens.css` | Palette light and dark, type sizes, spacing, timings. `neu.css` and `kit.css` add only a few shades for pressed and red parts |
+| `app/neu.css` | The material, the phone, tab bar, switch, segments, sheets, menus, messages, focus |
+| `app/kit.css` | Every part a screen is built from |
+| `app/ui.jsx`, `app/kit.jsx` | The parts as components |
+| `app/states.jsx` | Loading, empty, error, offline, no permission, old data |
+| `app/motion.js` | Every movement |
+| `app/screens_*.jsx` | Screens. They place parts and add no look of their own: no new class, `style` only for a size |
+| `assets/obj/*.webp` | Our own objects, made by `art/` (Blender, Python) |
+
+## Page types
+
+| Type | Shape | Example |
+|---|---|---|
+| Glance | hero dial or number, one slab under it | `home`, `vitals`, `rxDetail` |
+| List | search if long, one or two slabs | `rx`, `ehr`, `docResults`, `profile` |
+| Detail | who or what, a few facts, one slab, button in the foot | `docProfile`, `labDetail` |
+| Step | one choice or a few fields, button in the foot | `booking`, `share` |
+| Moment | one object in a dish, one title, one sentence | `bookingDone` |
+| Sheet | title, one short middle, buttons at the end | `LogSheet`, `MedConfirmSheet` |
+
+## Parts
+
+- **Top:** `MLargeHead` on the five tab pages, `MHeader` with `MBack` elsewhere, at most one `MIconBtn` on the right.
+- **Hero:** `Dial` (parts, value, or gauge with a target), `Big` with `Range`, `Who` with `Facts`, `Moment`, `<h2 className="say">`.
+- **Group:** `SectionLabel` (with one text action), `Slab` (`choice` names a list where one is picked), `MRow`, `KV`.
+  A row that opens something ends in an arrow. A row that acts at once has none.
+- **Press:** `MButton` primary, secondary, quiet or danger, `Foot` to keep it in reach, `Keys` for up to 8 round shortcuts.
+- **Choose:** `MSeg` for 2 to 4, `Pills` for more, `MRow picked` for people and things, `Days`, `Times`, `Stepper`, `MSwitch`, `MCheck` for consent.
+- **Type:** `MField` inside `.fields` or `.two`, `MSearch`, `OtpFields`, `.slider`.
+- **Show:** `Range`, `Track`, `Trend`, `Bars`, `Beads`, `Steps`, `Line`.
+- **Say:** `MBanner` (a sentence, never a box), `Points`, `StateLine`, `MToast`.
+- **Fold away:** `MDisclosure`, `MMenu`, `BottomSheet` (`foot` keeps its buttons in place), `ProtoBox` for demo controls.
+
+## Relief
+
+Four numbers describe any part; one recipe in `neu.css` turns them into light and shade.
+
+| Property | Meaning |
+|---|---|
+| `--up` / `--e` | raised 0 to 1 / height in px (slab 10, key 6, small 3 to 4, dial disc 12) |
+| `--dent` / `--deep` | pressed in 0 to 1 / depth in px (3 to 6) |
+| `--lift` | how far the whole relief is out. Inherited, so one number flattens a page |
+
+A touch moves `--up` to 0 and `--dent` to 1: the same part goes down, it does not swap two looks.
+
+## Motion
+
+| Move | When |
+|---|---|
+| Ridge out | open a page: a ridge runs out from the finger, the old relief sinks, the new one rises behind it |
+| Ridge home | go back: the same ridge returns to where it came from |
+| Slab | a sheet lifts out of the bottom edge while the page goes flat |
+| Roll | wells and knobs roll along their groove |
+
+A page takes 560 ms, a sheet 620 ms to come and 320 ms to go, a press 120 ms. For 400 ms after a page opens, the
+second tap of a double tap is ignored.
+
+## Fixed points
+
+- QR codes stay dark on a light plaque in both themes. The ABHA card is the only violet slab.
+- No red cross on white and no white cross on red, in art or UI (Geneva Conventions Act 1960, India). Lawyer to confirm.
+- `waBook` and `waFollow` show WhatsApp chats in our palette so the set reads as one. The real app draws its own
+  colours; only our words and buttons carry over.
+- "Above target" compares a number with the person's own target. What it means is for a clinician. Targets
+  and thresholds in the sample data need clinical review.
+
+Drawn from: design-critique and accessibility-review (hierarchy, contrast, targets), ux-copy, happy and unhappy
+path audits, interface-design (tokens, one depth strategy), high-end-visual-design (large soft shadows, few parts),
+design-taste-frontend (space, no cookie-cutter cards), emil-design-eng (short, physical motion), ui-ux-pro-max
+(touch and type minimums). Left out on purpose, because they fight neumorphism: glass, badges above titles, double
+frames, no shadow at rest, slow 800 ms fades.

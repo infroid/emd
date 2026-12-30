@@ -1,0 +1,93 @@
+/* tokens.css: the one palette, type scale and rhythm behind every screen, light and dark.
+   Everything is a single sheet of soft material lit from the top left.
+     violet = act or chosen
+     amber  = keep an eye on this      red = emergency, overdue, or destroys something
+   When all is well there is no colour at all. */
+
+@property --lift { syntax: '<number>'; inherits: true;  initial-value: 1; }  /* how far the whole relief is out, 0..1 */
+@property --up   { syntax: '<number>'; inherits: false; initial-value: 0; }  /* this part is raised, 0..1 */
+@property --dent { syntax: '<number>'; inherits: false; initial-value: 0; }  /* this part is pressed in, 0..1 */
+@property --e    { syntax: '<length>'; inherits: false; initial-value: 5px; }/* height of this part */
+@property --deep { syntax: '<length>'; inherits: false; initial-value: 4px; }/* depth of this part */
+
+:root {
+  /* sheet */
+  --bg: #F1F1F3;                    /* the sheet, and every part that rises out of it */
+  --well: #E9E9EC;                  /* floor of a pressed part */
+  --face: linear-gradient(145deg, #F8F8F9, #EBEBEE);   /* knobs, discs and thumbs only */
+  --sl: rgba(255, 255, 255, 1);     /* light side */
+  --sd: rgba(152, 152, 166, .42);   /* shaded side */
+  --sl-in: rgba(255, 255, 255, 1);
+  --sd-in: rgba(142, 142, 158, .42);
+  --edge: #817F8E;                  /* 3:1 edge for fields and switches */
+  --scrim: rgba(84, 83, 98, .28);
+
+  /* ink */
+  --fg: #25223A;
+  --muted: #56516D;
+  --faint: #817F8E;                 /* chevrons and empty marks, never words */
+
+  /* act, chosen */
+  --action: #6A3DE0; --action-hi: #7A4FEA; --action-lo: #5B31CC;
+  --action-text: #5527C2;
+  /* keep an eye on this */
+  --amber: #C67C08; --amber-text: #7A4600;
+  /* emergency, overdue, destroy */
+  --red: #D0243D; --red-hi: #EA6477; --red-lo: #AE1930;
+  --red-text: #A8142C;
+
+  color-scheme: light;
+}
+
+:root[data-bs-theme="dark"], .night {
+  --bg: #29292E;
+  --well: #222226;
+  --face: linear-gradient(145deg, #35353B, #28282D);
+  --sl: rgba(255, 255, 255, .06);
+  --sd: rgba(6, 6, 9, .55);
+  --sl-in: rgba(255, 255, 255, .055);
+  --sd-in: rgba(6, 6, 9, .6);
+  --edge: #8B8A98;
+  --scrim: rgba(7, 7, 10, .55);
+
+  --fg: #F3F1FA;
+  --muted: #B4AECA;
+  --faint: #8B8A98;
+
+  --action: #7A52F0; --action-hi: #8A65F3; --action-lo: #6238D8;
+  --action-text: #C0AEFF;
+  --amber: #EDA935; --amber-text: #F7C873;
+  --red: #D22A43; --red-hi: #EA6477; --red-lo: #B01C33;
+  --red-text: #FF9DAB;
+
+  color-scheme: dark;
+}
+
+:root, .night {
+  /* the same in light and dark */
+  --on: #FFFFFF;                    /* on a filled part */
+  --ink: #221F33;                   /* QR modules */
+  --plaque: #FAFAFB;                /* behind a QR code */
+  --plaque-mark: #5527C2;
+  --knob: radial-gradient(circle at 34% 28%, #FFFFFF, #EFEFF2 52%, #CFCFD7);
+  --cam: #17171B;                   /* camera views */
+
+  /* one family, six sizes, two weights */
+  --font: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* ID numbers only */
+  --t-hero: 48px;                   /* the one number a screen is about */
+  --t-page: 28px;                   /* page title, the name of a moment */
+  --t-title: 20px;                  /* sheet titles, a person, the one sentence */
+  --t-head: 17px;                   /* header and group titles */
+  --t-text: 16px;                   /* everything you read */
+  --t-small: 14px;                  /* support */
+
+  /* one rhythm */
+  --side: 24px; --gap: 16px; --group: 32px;
+
+  /* one set of timings, see motion.js */
+  --t-press: .12s;
+  --t-move: .42s;
+  --spring: linear(0, 0.034 3%, 0.118 6%, 0.275 10%, 0.491 15%, 0.688 20%, 0.844 25%, 0.953 30%, 1.02 35%, 1.053 40%, 1.063 46%, 1.055 52%, 1.033 60%, 1.011 70%, 0.999 80%, 1);
+  --settle: cubic-bezier(.22, .9, .24, 1);
+}

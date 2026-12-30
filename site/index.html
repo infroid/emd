@@ -3,1023 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EaseMyDisease — Medical help, the moment you need it</title>
-<meta name="description" content="EaseMyDisease puts one-touch emergency SOS, your health vault, an interactive body map, doctors on call and medication tracking into one calm app. Built for the whole family.">
-<meta name="theme-color" content="#dc2626">
-<meta property="og:title" content="EaseMyDisease — Medical help, the moment you need it">
-<meta property="og:description" content="Emergency response, your health records, and doctors on call — all in one calm place.">
+<title>EaseMyDisease: medical help, the moment you need it</title>
+<meta name="description" content="SOS, health records, a body map, doctors and medicines in one calm app for the whole family. Coming soon.">
+<meta name="theme-color" content="#F1F1F3">
+<meta property="og:title" content="EaseMyDisease: medical help, the moment you need it">
+<meta property="og:description" content="SOS, health records and doctors in one calm app, for your whole family.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/logos/logo-circle-light.png">
 <link rel="icon" type="image/png" href="assets/logos/logo-128.png">
 <link rel="apple-touch-icon" href="assets/logos/logo-256.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<noscript><style>.stage{position:relative;top:0}.note,.switch,.path{display:none}</style></noscript>
+<script>/* before first paint: saved theme, or the system's, and a mark that scripts run */
+(function (r) { var t; try { t = localStorage.getItem('emd-theme'); } catch (e) {} if (t || matchMedia('(prefers-color-scheme: dark)').matches) r.setAttribute('data-bs-theme', t || 'dark'); r.classList.add('js'); })(document.documentElement);</script>
 </head>
 <body id="top">
+<svg hidden><symbol id="i-sun" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></symbol><symbol id="i-moon" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/></symbol><symbol id="i-play" viewBox="0 0 16 16"><path d="M10.804 8 5 4.633v6.734zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696z"/></symbol><symbol id="i-pause" viewBox="0 0 16 16"><path d="M6 3.5a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5m4 0a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-1 0V4a.5.5 0 0 1 .5-.5"/></symbol><symbol id="i-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/></symbol><symbol id="i-list" viewBox="0 0 16 16"><path d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ============================== HEADER ============================== -->
-<header class="site-header" id="siteHeader">
-  <div class="container nav">
-    <a class="brand" href="#top"><img src="assets/logos/logo-circle-light.png" alt="EaseMyDisease logo">Ease<b>My</b>Disease</a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#sos">SOS</a>
-      <a href="#vault">Health Vault</a>
-      <a href="#body">Body Map</a>
-      <a href="#doctors">Doctors</a>
-      <a href="#meds">Meds</a>
-      <a href="#security">Security</a>
-      <a href="#screens">Every screen</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="theme-toggle" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">
-        <i class="bi bi-sun-fill"></i><i class="bi bi-moon-stars-fill"></i>
-      </button>
-      <a href="#download" class="btn btn-primary"><i class="bi bi-clock"></i> Coming soon</a>
-    </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="bi bi-list"></i></button>
-  </div>
+<header class="bar">
+  <a class="brand" href="#top"><img src="assets/logos/logo-128.png" width="40" height="40" alt="">EaseMyDisease</a>
+  <nav class="track" aria-label="On this page"><span class="well" aria-hidden="true"></span><a href="#sos">The app</a><a href="#family">Family</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <button type="button" class="switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Dark theme"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><span class="knob" aria-hidden="true"></span></button>
+  <details class="menu" id="menu"><summary class="key round" aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></summary><nav class="slab" aria-label="On this page"><a href="#sos">The app</a><a href="#family">Family</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav></details>
 </header>
-
-<!-- mobile drawer -->
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-top">
-    <a class="brand" href="#top"><img src="assets/logos/logo-circle-light.png" alt="">Ease<b>My</b>Disease</a>
-    <button class="x" id="drawerClose" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
-  </div>
-  <a href="#sos">SOS Emergency</a>
-  <a href="#vault">Health Vault</a>
-  <a href="#body">Body Map</a>
-  <a href="#doctors">Doctors on call</a>
-  <a href="#meds">Medications</a>
-  <a href="#family">Family &amp; profile</a>
-  <a href="#security">Security</a>
-  <a href="#screens">Every screen</a>
-  <a href="#pricing">Pricing</a>
-  <a href="#download" class="btn btn-primary btn-block"><i class="bi bi-clock"></i> Coming soon</a>
-</div>
 
 <main id="main">
 
-<!-- ============================== HERO ============================== -->
-<section class="hero section">
-  <div class="container hero-grid">
-    <div class="hero-copy reveal">
-      <span class="eyebrow">Your calm in a crisis</span>
-      <h1 style="margin-top:14px">Medical help, <span class="grad">the moment you need it.</span></h1>
-      <p class="hero-lede">Emergency response, your health records, and doctors on call — all in one calm place. Built for your whole family.</p>
-      <div class="hero-cta">
-        <a href="#download" class="btn btn-primary"><i class="bi bi-clock"></i> Coming soon</a>
-        <a href="#sos" class="btn btn-ghost"><i class="bi bi-play-circle"></i> See how SOS works</a>
-      </div>
-    </div>
+<!-- One phone stays in view. Each chapter names its screens and, in percent of the screen, where the finger taps. -->
+<section class="story" id="story" aria-label="What the app does">
+  <div class="hero" id="home" data-shots="home">
+    <h1>Medical help, the moment you need it</h1>
+    <p>SOS, health records and doctors in one calm app, for your whole family.</p>
+    <div class="do"><a class="key act" href="#download">Coming soon</a><a class="link" href="#sos">See how SOS works</a></div>
+  </div>
 
-    <div class="hero-phones reveal d1">
-      <!-- PHONE 1 — Home dashboard (animated: roving quick-action taps) -->
-      <div class="phone demo" data-demo="dash" aria-label="EaseMyDisease home dashboard">
-        <div class="phone-screen">
-          <div class="frames"><div class="frame active">
-            <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-            <div class="scroll has-tabs">
-              <div class="m-largehead" style="padding-top:8px">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-                  <div style="display:flex;align-items:center;gap:10px">
-                    <div class="avatar" style="width:40px;height:40px;border-radius:13px;font-size:15px">JP</div>
-                    <div><p class="greeting" style="margin:0">Good morning,</p><h1 style="font-size:19px">Jordan 👋</h1></div>
-                  </div>
-                  <div class="m-iconbtn"><i class="bi bi-bell"></i></div>
-                </div>
-              </div>
-              <div class="rings-card">
-                <div class="head"><div><div class="score">82<small> / 100</small></div><p class="lbl">Health score · trending up</p></div>
-                  <svg class="ring-svg" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3.4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#16a34a" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="17.5" transform="rotate(-90 18 18)"/></svg></div>
-                <div class="rings-row">
-                  <div class="ring-chip"><svg class="ring-mini" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="23" transform="rotate(-90 18 18)"/></svg><span class="v">76</span><span class="k">Heart</span></div>
-                  <div class="ring-chip"><svg class="ring-mini" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="35" transform="rotate(-90 18 18)"/></svg><span class="v">64</span><span class="k">Move</span></div>
-                  <div class="ring-chip"><svg class="ring-mini" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="20" transform="rotate(-90 18 18)"/></svg><span class="v">112</span><span class="k">Glucose</span></div>
-                </div>
-                <p class="tapnote"><i class="bi bi-hand-index-thumb"></i> Tap to open your interactive body map</p>
-              </div>
-              <div class="m-section">
-                <div class="quick-grid">
-                  <div class="quick"><span class="qi ico tone-red"><i class="bi bi-heart-pulse-fill"></i></span><span class="ql">SOS</span></div>
-                  <div class="quick"><span class="qi ico tone-purple"><i class="bi bi-calendar-plus"></i></span><span class="ql">Book</span></div>
-                  <div class="quick"><span class="qi ico tone-blue"><i class="bi bi-person-bounding-box"></i></span><span class="ql">Body 3D</span></div>
-                  <div class="quick"><span class="qi ico tone-green"><i class="bi bi-capsule"></i></span><span class="ql">Meds</span></div>
-                </div>
-              </div>
-              <div class="m-section">
-                <div class="m-section-head"><h2>Up next</h2><span class="link">All</span></div>
-                <div class="up-card">
-                  <div class="avatar blue" style="width:40px;height:40px;border-radius:13px;font-size:14px">AR</div>
-                  <div style="flex:1"><div style="font-family:var(--font-display);font-weight:700;font-size:13.5px">Dr. Amita Rao</div><div style="font-size:11.5px;color:var(--fg-muted)">Cardiology follow-up</div></div>
-                  <div style="text-align:right"><div style="font-family:var(--font-display);font-weight:800;color:var(--accent-text);font-size:13px">3:00 PM</div><div style="font-size:10.5px;color:var(--fg-muted)">Tue, May 25</div></div>
-                </div>
-              </div>
-              <div class="m-section">
-                <div class="m-section-head"><h2>Today's medications</h2><span class="link">Manage</span></div>
-                <div class="rx-card">
-                  <div class="pillico ico tone-purple"><i class="bi bi-capsule"></i></div>
-                  <div style="flex:1"><div style="font-family:var(--font-display);font-weight:700;font-size:13.5px">Metformin · 500 mg</div><div style="font-size:11.5px;color:var(--fg-muted)">Twice daily</div></div>
-                  <span class="m-status green"><i class="bi bi-check-lg"></i> Taken</span>
-                </div>
-              </div>
-            </div>
-            <nav class="tabbar">
-              <div class="tab active"><i class="bi bi-house-door-fill"></i>Home</div>
-              <div class="tab"><i class="bi bi-folder2"></i>Records</div>
-              <div class="tab sos"><span class="sos-dot"><i class="bi bi-heart-pulse-fill"></i></span><span>SOS</span></div>
-              <div class="tab"><i class="bi bi-chat-square-text"></i>Doctors</div>
-              <div class="tab"><i class="bi bi-person"></i>You</div>
-            </nav>
-            <div class="home-indicator"></div>
-          </div></div>
-          <div class="tap" aria-hidden="true"></div>
-        </div>
-      </div>
+  <div class="stage">
+    <span class="dish" id="dish" aria-hidden="true"></span>
+    <div class="phone"><div class="glass" id="glass">
+      <div class="shot on" data-shot="home"><img class="on-light" src="assets/screens/home-light.webp" width="558" height="1251" alt="Home: the dose to take now, one reading to watch and the next visit" loading="lazy" decoding="async" fetchpriority="high"><img class="on-dark" src="assets/screens/home-dark.webp" width="558" height="1251" alt="Home: the dose to take now, one reading to watch and the next visit" loading="lazy" decoding="async" fetchpriority="high"></div>
+      <div class="shot" data-shot="sos" aria-hidden="true"><img class="on-light" src="assets/screens/sos-light.webp" width="558" height="1251" alt="SOS: one large red button that says hold 3 seconds" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/sos-dark.webp" width="558" height="1251" alt="SOS: one large red button that says hold 3 seconds" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="soshold" aria-hidden="true"><img class="on-light" src="assets/screens/soshold-light.webp" width="558" height="1251" alt="The SOS button half way through the three second hold" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/soshold-dark.webp" width="558" height="1251" alt="The SOS button half way through the three second hold" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="sospending" aria-hidden="true"><img class="on-light" src="assets/screens/sospending-light.webp" width="558" height="1251" alt="The request screen, with a button to call 112" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/sospending-dark.webp" width="558" height="1251" alt="The request screen, with a button to call 112" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="body" aria-hidden="true"><img class="on-light" src="assets/screens/body-light.webp" width="558" height="1251" alt="Body map: a figure with the organs to tap" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/body-dark.webp" width="558" height="1251" alt="Body map: a figure with the organs to tap" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="heart" aria-hidden="true"><img class="on-light" src="assets/screens/heart-light.webp" width="558" height="1251" alt="Heart: the tests and readings behind it" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/heart-dark.webp" width="558" height="1251" alt="Heart: the tests and readings behind it" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="vault" aria-hidden="true"><img class="on-light" src="assets/screens/vault-light.webp" width="558" height="1251" alt="Records: search, eight kinds of record and what is new" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/vault-dark.webp" width="558" height="1251" alt="Records: search, eight kinds of record and what is new" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="review" aria-hidden="true"><img class="on-light" src="assets/screens/review-light.webp" width="558" height="1251" alt="A photographed report, read by the app and ready to check" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/review-dark.webp" width="558" height="1251" alt="A photographed report, read by the app and ready to check" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="lab" aria-hidden="true"><img class="on-light" src="assets/screens/lab-light.webp" width="558" height="1251" alt="A cholesterol test with each value on a scale" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/lab-dark.webp" width="558" height="1251" alt="A cholesterol test with each value on a scale" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="doctors" aria-hidden="true"><img class="on-light" src="assets/screens/doctors-light.webp" width="558" height="1251" alt="Find a doctor: search, specialities and who is free today" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/doctors-dark.webp" width="558" height="1251" alt="Find a doctor: search, specialities and who is free today" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="booking" aria-hidden="true"><img class="on-light" src="assets/screens/booking-light.webp" width="558" height="1251" alt="Booking: video, voice, in person or chat, then the day and the time" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/booking-dark.webp" width="558" height="1251" alt="Booking: video, voice, in person or chat, then the day and the time" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="booked" aria-hidden="true"><img class="on-light" src="assets/screens/booked-light.webp" width="558" height="1251" alt="The visit is booked" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/booked-dark.webp" width="558" height="1251" alt="The visit is booked" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="meds" aria-hidden="true"><img class="on-light" src="assets/screens/meds-light.webp" width="558" height="1251" alt="Medicines: what is running low, with one button to order, and what is taken now" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/meds-dark.webp" width="558" height="1251" alt="Medicines: what is running low, with one button to order, and what is taken now" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="refill" aria-hidden="true"><img class="on-light" src="assets/screens/refill-light.webp" width="558" height="1251" alt="The refill basket with its total" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/refill-dark.webp" width="558" height="1251" alt="The refill basket with its total" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="order" aria-hidden="true"><img class="on-light" src="assets/screens/order-light.webp" width="558" height="1251" alt="Where the order is now" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/order-dark.webp" width="558" height="1251" alt="Where the order is now" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="share" aria-hidden="true"><img class="on-light" src="assets/screens/share-light.webp" width="558" height="1251" alt="Sharing a report: with whom and for how long" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/share-dark.webp" width="558" height="1251" alt="Sharing a report: with whom and for how long" loading="lazy" decoding="async"></div>
+      <div class="shot" data-shot="log" aria-hidden="true"><img class="on-light" src="assets/screens/log-light.webp" width="558" height="1251" alt="Who saw the records, day by day" loading="lazy" decoding="async"><img class="on-dark" src="assets/screens/log-dark.webp" width="558" height="1251" alt="Who saw the records, day by day" loading="lazy" decoding="async"></div>
+      <span class="dimple" id="dimple" aria-hidden="true"></span>
+      <button type="button" class="hold" id="hold" aria-label="Demo of the SOS button: press and hold for three seconds. Nothing is sent."></button>
+    </div></div>
+    <button type="button" class="key round play" id="play" aria-label="Play this on the phone" hidden><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <span class="path" id="path" aria-hidden="true"><b></b></span>
+  </div>
 
-      <!-- PHONE 2 — SOS active (static companion) -->
-      <div class="phone" aria-hidden="true">
-        <div class="phone-screen bleed">
-          <div class="statusbar light"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-          <div class="scroll" style="padding-top:0">
-            <div class="sos-band band-red band-glow">
-              <div class="m-header transparent" style="padding:30px 2px 6px"><div class="m-iconbtn light"><i class="bi bi-chevron-left"></i></div><div class="m-header-title light">Emergency in progress</div><div class="m-iconbtn light"><i class="bi bi-three-dots"></i></div></div>
-              <span class="dispatch"><span class="dot"></span> Dispatching</span>
-              <h2>Help is on the way</h2>
-              <div class="eta">ETA <strong>6 min 24 sec</strong> · Mercy General EMS-04</div>
-              <div class="mapbox">
-                <svg viewBox="0 0 280 120" width="100%" height="100%"><path d="M10 90 Q90 70 130 40 T270 20" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><path d="M30 110 L150 70 L260 95" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/><path d="M90 30 L120 75" stroke="#f87171" stroke-width="2" stroke-dasharray="5 5"/><circle cx="120" cy="78" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/><circle cx="90" cy="30" r="6" fill="#3b82f6" stroke="#fff" stroke-width="2"/></svg>
-                <div style="position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.4);color:#fff;font-size:10px;padding:3px 8px;border-radius:99px"><i class="bi bi-geo-alt-fill"></i> 415 Mission St</div>
-              </div>
-            </div>
-            <div class="m-section" style="margin-top:4px">
-              <div class="m-list">
-                <div class="m-list-row"><div class="ico tone-blue"><i class="bi bi-person-arms-up"></i></div><div class="meta"><p class="t">Dr. Marcus Rivera</p><p class="s">EMT-Paramedic · Mercy General</p></div><span class="trailing">2.4 mi</span></div>
-                <div class="m-list-row"><div class="ico tone-red"><i class="bi bi-truck"></i></div><div class="meta"><p class="t">EMS-04</p><p class="s">Ambulance dispatched · 6:42 PM</p></div><span class="trailing">6 min</span></div>
-                <div class="m-list-row"><div class="ico tone-green"><i class="bi bi-telephone-forward-fill"></i></div><div class="meta"><p class="t">Call dispatcher</p><p class="s">Direct line to your responder</p></div><i class="bi bi-chevron-right chev"></i></div>
-              </div>
-            </div>
-            <div class="m-section">
-              <div class="m-banner info"><i class="bi bi-shield-fill-check"></i><div><span class="t">Sharing automatically</span>Your live location, vitals, allergies and emergency contacts have been sent to the responder.</div></div>
-            </div>
-            <div class="m-section"><button class="m-btn secondary block"><i class="bi bi-x-circle" style="color:var(--accent)"></i> Cancel emergency</button></div>
-          </div>
-          <div class="home-indicator light"></div>
-        </div>
-      </div>
+  <article class="chapter" id="sos" data-shots="sos soshold sospending" data-taps="50,33,hold">
+    <h2>Hold for help</h2>
+    <p>Hold the red button for three seconds. The app sends your location and medical ID to an emergency service, and tells the people you chose where you are.</p>
+    <p>Nothing is confirmed until a service answers, and 112 is one tap away.</p>
+    <p class="note"><button type="button" class="link" id="tryIt">Try it on the phone</button> Nothing is sent.</p>
+  </article>
+  <article class="chapter" id="body" data-shots="body heart" data-taps="55,39">
+    <h2>See your health, organ by organ</h2>
+    <p>Tap the heart, the lungs or the liver to see the tests behind it, in plain words.</p>
+  </article>
+  <article class="chapter" id="vault" data-shots="vault review lab" data-taps="86,10|50,86">
+    <h2>Every report in one place</h2>
+    <p>Photograph a report or a prescription. The app reads it, you check it, and it is filed.</p>
+  </article>
+  <article class="chapter" id="doctors" data-shots="doctors booking booked" data-taps="50,51|50,88">
+    <h2>Book a doctor in a few taps</h2>
+    <p>Compare fees and free times, then meet by video, by chat or in person.</p>
+  </article>
+  <article class="chapter" id="meds" data-shots="meds refill order" data-taps="50,43|50,92">
+    <h2>Never miss a dose, or a refill</h2>
+    <p>See what to take now and what runs out next, and order before the strip is empty.</p>
+  </article>
+  <article class="chapter" id="security" data-shots="share log" data-taps="50,92">
+    <h2>You decide who sees what</h2>
+    <p>Share a report for a day, a week or a month. Stop it whenever you like, and see who looked.</p>
+  </article>
+</section>
 
-      <div class="float-badge b1"><span class="dot" style="background:linear-gradient(135deg,#f87171,#dc2626)"><i class="bi bi-heart-pulse-fill"></i></span> SOS dispatched</div>
-    </div>
+<section class="block pair" id="family">
+  <img src="assets/obj/care.webp" width="900" height="900" alt="Someone pushes an older person in a wheelchair" loading="lazy" decoding="async">
+  <div>
+    <h2>One account for the whole family</h2>
+    <p class="lede">Look after your parents, your partner and your children from one phone.</p>
+    <ul class="slab rows rise">
+      <li><h3>Medical ID</h3><p>Blood group, allergies and medicines on one card.</p></li>
+      <li><h3>Family records</h3><p>See what your family shares with you.</p></li>
+      <li><h3>Insurance</h3><p>Your card, and how much cover is left.</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- ============================== TRUST STRIP ============================== -->
-<section class="trust-strip">
-  <div class="container">
-    <p>Built on healthcare-grade standards</p>
-    <div class="logo-row">
-      <span><i class="bi bi-hospital-fill"></i> FHIR interoperable</span>
-      <span><i class="bi bi-fingerprint"></i> Biometric lock</span>
-      <span><i class="bi bi-translate"></i> EN · ES · HI</span>
-    </div>
+<section class="block" id="how">
+  <h2>Three steps to start</h2>
+  <div class="steps rise" id="steps"><span class="groove" aria-hidden="true"></span><ol>
+    <li><span class="bead" aria-hidden="true"></span><h3>Sign up</h3><p>With your phone number.</p></li>
+    <li><span class="bead" aria-hidden="true"></span><h3>Enter the code</h3><p>Six digits confirm it is you.</p></li>
+    <li><span class="bead" aria-hidden="true"></span><h3>Add your records</h3><p>Take photos or upload files.</p></li>
+  </ol></div>
+</section>
+
+<section class="block" id="pricing">
+  <h2>SOS is free for everyone, forever</h2>
+  <p class="lede">These are the planned prices. The app is not on sale yet.</p>
+  <div class="slab plans rise">
+    <article class="plan"><h3>Essential</h3><p class="price">$0</p><p>The basics that matter in an emergency.</p>
+      <ul><li>SOS with live location</li><li>Medical ID and 3 contacts</li><li>25 records</li><li>Medicine reminders</li></ul></article>
+    <article class="plan"><h3>Plus</h3><p class="price">$9 <small>a month</small></p><p>All your records, and doctors.</p>
+      <ul><li>Everything in Essential</li><li>Unlimited records and scanning</li><li>Body map</li><li>Video visits, translated live</li><li>Sharing that ends by itself</li></ul></article>
+    <article class="plan"><h3>Family</h3><p class="price">$19 <small>a month</small></p><p>For up to six people.</p>
+      <ul><li>Everything in Plus</li><li>Six family members</li><li>Shared emergencies</li><li>Priority with doctors</li></ul></article>
   </div>
 </section>
 
-<!-- ============================== PILLARS ============================== -->
-<section class="section" id="features">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow" style="justify-content:center">One app · five lifelines</span>
-      <h2>Everything your health needs, in one calm place</h2>
-      <p>From a life-threatening emergency to a routine prescription refill — every flow is one tap away, and every record stays yours. Scroll on to watch each one in action.</p>
-    </div>
-    <div class="feature-cards">
-      <div class="fcard reveal"><div class="ico tone-red"><i class="bi bi-heart-pulse-fill"></i></div><h3>SOS Emergency</h3><p>Hold for 3 seconds to dispatch help with your live location, medical profile and contacts — automatically.</p><span class="tag">Hold-to-dispatch →</span></div>
-      <div class="fcard reveal d1"><div class="ico tone-blue"><i class="bi bi-folder-fill"></i></div><h3>Health Vault</h3><p>247 searchable records. Scan anything and OCR files it in the right category instantly.</p><span class="tag">Records &amp; OCR →</span></div>
-      <div class="fcard reveal d2"><div class="ico tone-green"><i class="bi bi-person-bounding-box"></i></div><h3>Interactive Body Map</h3><p>Tap any organ to see a function &amp; fitness score blended from your latest labs, vitals and wearables.</p><span class="tag">Explore in 3D →</span></div>
-      <div class="fcard reveal"><div class="ico tone-purple"><i class="bi bi-chat-dots-fill"></i></div><h3>Doctors on call</h3><p>Find, book and video-consult a doctor — with live translation and notes synced to your vault.</p><span class="tag">Book a consult →</span></div>
-      <div class="fcard reveal d1"><div class="ico tone-blue"><i class="bi bi-capsule"></i></div><h3>Medications</h3><p>Track adherence, get refill alerts before you run out, and set a daily reminder schedule per medication.</p><span class="tag">Adherence &amp; refills →</span></div>
-      <div class="fcard reveal d2"><div class="ico tone-green"><i class="bi bi-people-fill"></i></div><h3>Family vaults</h3><p>One account for the people you care for. Manage records, meds and emergencies and switch profiles anytime.</p><span class="tag">Whole-family care →</span></div>
-    </div>
+<section class="block" id="questions"><div class="narrow">
+  <h2>Questions</h2>
+  <div class="slab faq rise">
+    <details><summary>How does SOS work?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>Hold it for three seconds. Let go before that and nothing happens. The app sends your location and medical ID to an emergency service, and tells the people you chose where you are. You can call 112 from the same screen. Help is only confirmed once a service answers.</p></details>
+    <details><summary>Who sees my records?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>Only you, and the people you share them with. If you turn on emergency access, a verified emergency team can ask to see a few key facts, such as blood group and allergies. A log shows everyone who looked. You choose what a doctor sees and for how long. You can take a copy of everything as FHIR or PDF, or delete your account, at any time.</p></details>
+    <details><summary>When does sharing end?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>By itself, after 24 hours, 7 days or 30 days. You can stop it sooner, and a log shows everyone who looked.</p></details>
+    <details><summary>How is a report read?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>Take a photo or upload a file. The app reads the values, asks you to check them, and files the report under the right type.</p></details>
+    <details><summary>Can I add my family?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>Yes. The Family plan is for up to six people. You look after your children’s records, and adults choose what they share with you.</p></details>
+    <details><summary>Which languages?<span class="chev" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></summary><p>English and Hindi first. More Indian languages are planned. Live translation between English and Hindi in video visits is planned too.</p></details>
   </div>
+</div></section>
+
+<section class="block last rise" id="download">
+  <span class="dish"><img src="assets/obj/ambulance.webp" width="256" height="256" alt="" loading="lazy" decoding="async"></span>
+  <h2>The app is coming soon</h2>
+  <p class="lede">It is still being built and can’t be installed yet. In an emergency, call your local emergency number.</p>
 </section>
-
-<!-- ============================== FEATURE: SOS (animated) ============================== -->
-<section class="section section--tint" id="sos">
-  <div class="container">
-    <div class="feature reveal">
-      <div class="feature-media">
-        <div class="glow" style="background:radial-gradient(circle,#dc2626,transparent 70%)"></div>
-        <div class="demo-wrap">
-          <div class="phone demo" data-demo="sos">
-            <div class="phone-screen">
-              <div class="frames">
-                <!-- frame 0: idle, hold the SOS button -->
-                <div class="frame active">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll has-tabs">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-list"></i></div><div class="m-header-title">SOS Emergency</div><div class="m-iconbtn"><i class="bi bi-bell"></i></div></div>
-                    <div class="sos-stage">
-                      <span class="m-status green" style="margin-bottom:4px"><span class="dot"></span> All systems ready</span>
-                      <button class="sos-big">
-                        <svg class="hold-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg>
-                        <i class="bi bi-heart-pulse-fill"></i><span class="lbl">SOS</span>
-                        <span class="sub"><span class="a">Hold 3s to dispatch</span><span class="b">Keep holding…</span></span>
-                      </button>
-                      <p class="sos-instruct"><span class="a"><strong>Hold for 3 seconds</strong> to dispatch emergency services with your live location.</span><span class="b"><strong>Release to cancel.</strong> Dispatching emergency services…</span></p>
-                    </div>
-                    <div class="m-section">
-                      <div class="m-section-head"><h2>What gets shared</h2></div>
-                      <div class="m-list">
-                        <div class="m-list-row"><div class="ico tone-red"><i class="bi bi-geo-alt-fill"></i></div><div class="meta"><p class="t">Location sharing</p><p class="s">On · 415 Mission St</p></div><span class="trailing">6 m ago</span></div>
-                        <div class="m-list-row"><div class="ico tone-blue"><i class="bi bi-people-fill"></i></div><div class="meta"><p class="t">Emergency contacts</p><p class="s">3 contacts will be notified</p></div><i class="bi bi-chevron-right chev"></i></div>
-                        <div class="m-list-row"><div class="ico tone-purple"><i class="bi bi-file-medical-fill"></i></div><div class="meta"><p class="t">Medical profile</p><p class="s">Penicillin allergy · Type II diabetes</p></div><i class="bi bi-chevron-right chev"></i></div>
-                      </div>
-                    </div>
-                  </div>
-                  <nav class="tabbar"><div class="tab"><i class="bi bi-house-door"></i>Home</div><div class="tab"><i class="bi bi-folder2"></i>Records</div><div class="tab sos"><span class="sos-dot"><i class="bi bi-heart-pulse-fill"></i></span><span>SOS</span></div><div class="tab"><i class="bi bi-chat-square-text"></i>Doctors</div><div class="tab"><i class="bi bi-person"></i>You</div></nav>
-                  <div class="home-indicator"></div>
-                </div>
-                <!-- frame 1: dispatched -->
-                <div class="frame bleed">
-                  <div class="statusbar light"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll flush">
-                    <div class="sos-band band-red band-glow">
-                      <div class="m-header transparent" style="padding:30px 2px 6px"><div class="m-iconbtn light"><i class="bi bi-chevron-left"></i></div><div class="m-header-title light">Emergency in progress</div><div class="m-iconbtn light"><i class="bi bi-three-dots"></i></div></div>
-                      <span class="dispatch"><span class="dot"></span> Dispatching</span>
-                      <h2 class="pop-in">Help is on the way</h2>
-                      <div class="eta">ETA <strong>6 min 24 sec</strong> · Mercy General EMS-04</div>
-                      <div class="mapbox"><svg viewBox="0 0 280 120" width="100%" height="100%"><path d="M10 90 Q90 70 130 40 T270 20" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/><path d="M90 30 L120 75" stroke="#f87171" stroke-width="2" stroke-dasharray="5 5"/><circle cx="120" cy="78" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/><circle cx="90" cy="30" r="6" fill="#3b82f6" stroke="#fff" stroke-width="2"/></svg><div style="position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.4);color:#fff;font-size:10px;padding:3px 8px;border-radius:99px"><i class="bi bi-geo-alt-fill"></i> 415 Mission St</div></div>
-                    </div>
-                    <div class="m-section" style="margin-top:4px"><div class="m-list">
-                      <div class="m-list-row"><div class="ico tone-blue"><i class="bi bi-person-arms-up"></i></div><div class="meta"><p class="t">Dr. Marcus Rivera</p><p class="s">EMT-Paramedic · Mercy General</p></div><span class="trailing">2.4 mi</span></div>
-                      <div class="m-list-row"><div class="ico tone-green"><i class="bi bi-telephone-forward-fill"></i></div><div class="meta"><p class="t">Call dispatcher</p><p class="s">Direct line to your responder</p></div><i class="bi bi-chevron-right chev"></i></div>
-                    </div></div>
-                    <div class="m-section"><div class="m-banner info"><i class="bi bi-shield-fill-check"></i><div><span class="t">Sharing automatically</span>Live location, vitals, allergies and contacts sent to the responder.</div></div></div>
-                  </div>
-                  <div class="home-indicator light"></div>
-                </div>
-              </div>
-              <div class="tap" aria-hidden="true"></div>
-            </div>
-          </div>
-          <div class="demo-hint"><span class="live"></span> Press &amp; hold — watch help dispatch</div>
-        </div>
-      </div>
-      <div class="feature-copy">
-        <span class="step-no"><i class="bi bi-heart-pulse-fill"></i> SOS Emergency</span>
-        <h3>One press can save a life</h3>
-        <p>The big red button is the heart of the app. Hold it for three seconds and EaseMyDisease dispatches emergency services — no fumbling, no explaining, in any state.</p>
-        <ul class="feature-list">
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Hold to dispatch.</b><p>A 3-second hold prevents accidental triggers; release any time to cancel.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Your data, sent automatically.</b><p>Live location, vitals, allergies, conditions and emergency contacts go to the responder instantly.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Watch help arrive.</b><p>Live ETA, responder name and a direct line to your dispatcher — “Help is on the way.”</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== FEATURE: BODY MAP (animated) ============================== -->
-<section class="section" id="body">
-  <div class="container">
-    <div class="feature reverse reveal">
-      <div class="feature-media">
-        <div class="glow" style="background:radial-gradient(circle,#3b82f6,transparent 70%)"></div>
-        <div class="demo-wrap">
-          <div class="phone demo" data-demo="body">
-            <div class="phone-screen">
-              <div class="frames">
-                <!-- frame 0: Heart selected -->
-                <div class="frame active">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll has-tabs">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Body map</div><div class="m-iconbtn"><i class="bi bi-info-circle"></i></div></div>
-                    <div class="anatomy-mini">
-                      <div style="position:relative;height:220px;display:flex;align-items:center;justify-content:center">
-                        <svg viewBox="0 0 120 250" height="210" style="overflow:visible">
-                          <g fill="var(--bg-3)" stroke="var(--border-2)" stroke-width="1.5"><circle cx="60" cy="26" r="18"/><rect x="38" y="48" width="44" height="74" rx="20"/><rect x="20" y="54" width="16" height="60" rx="8"/><rect x="84" y="54" width="16" height="60" rx="8"/><rect x="42" y="120" width="16" height="84" rx="8"/><rect x="62" y="120" width="16" height="84" rx="8"/></g>
-                          <ellipse cx="52" cy="40" rx="7" ry="6" fill="#16a34a" opacity=".45"/>
-                          <path d="M55 70 q8 -10 16 0 q4 8 -8 16 q-12 -8 -8 -16Z" fill="#dc2626"/>
-                          <ellipse cx="44" cy="74" rx="9" ry="13" fill="#3b82f6" opacity=".5"/><ellipse cx="76" cy="74" rx="9" ry="13" fill="#3b82f6" opacity=".35"/>
-                          <ellipse cx="46" cy="96" rx="9" ry="7" fill="#b45309" opacity=".7"/><ellipse cx="66" cy="98" rx="8" ry="7" fill="#16a34a" opacity=".6"/>
-                          <circle cx="48" cy="112" r="4" fill="#0f766e" opacity=".7"/><circle cx="72" cy="112" r="4" fill="#0f766e" opacity=".7"/>
-                        </svg>
-                        <div class="organ-pop pop-in" style="top:54px;left:54%;background:linear-gradient(135deg,#fbbf24,#b45309)">Heart · 76</div>
-                      </div>
-                      <div class="anatomy-legend"><span><span class="dot" style="background:#16a34a"></span>Excellent</span><span><span class="dot" style="background:#f59e0b"></span>Good</span><span><span class="dot" style="background:#dc2626"></span>Watch</span></div>
-                    </div>
-                    <div class="m-section">
-                      <div class="m-card">
-                        <div style="display:flex;align-items:center;gap:10px"><div class="ico tone-amber" style="width:40px;height:40px"><i class="bi bi-heart-pulse-fill"></i></div><div style="flex:1"><div style="font-family:var(--font-display);font-weight:800;font-size:16px">Heart <span class="m-status amber" style="margin-left:4px">Watch</span></div></div><div style="text-align:right"><span style="font-family:var(--font-display);font-weight:800;font-size:22px;color:#b45309">76</span><span style="font-size:11px;color:var(--fg-muted)"> / 100</span></div></div>
-                        <div class="score-bar" style="margin-top:10px"><i style="width:76%;background:#f59e0b"></i></div>
-                        <p style="font-size:11.5px;color:var(--fg-2);margin:10px 0 4px">Resting HR 68 bpm, healthy. LDL optimal; triglycerides slightly elevated.</p>
-                        <span class="link" style="color:var(--accent-text);font-size:11.5px;font-weight:700">Open full breakdown <i class="bi bi-arrow-right"></i></span>
-                      </div>
-                    </div>
-                  </div>
-                  <nav class="tabbar"><div class="tab"><i class="bi bi-house-door"></i>Home</div><div class="tab active"><i class="bi bi-folder2-open"></i>Records</div><div class="tab sos"><span class="sos-dot"><i class="bi bi-heart-pulse-fill"></i></span><span>SOS</span></div><div class="tab"><i class="bi bi-chat-square-text"></i>Doctors</div><div class="tab"><i class="bi bi-person"></i>You</div></nav>
-                  <div class="home-indicator"></div>
-                </div>
-                <!-- frame 1: Brain selected -->
-                <div class="frame">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll has-tabs">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Body map</div><div class="m-iconbtn"><i class="bi bi-info-circle"></i></div></div>
-                    <div class="anatomy-mini">
-                      <div style="position:relative;height:220px;display:flex;align-items:center;justify-content:center">
-                        <svg viewBox="0 0 120 250" height="210" style="overflow:visible">
-                          <g fill="var(--bg-3)" stroke="var(--border-2)" stroke-width="1.5"><circle cx="60" cy="26" r="18"/><rect x="38" y="48" width="44" height="74" rx="20"/><rect x="20" y="54" width="16" height="60" rx="8"/><rect x="84" y="54" width="16" height="60" rx="8"/><rect x="42" y="120" width="16" height="84" rx="8"/><rect x="62" y="120" width="16" height="84" rx="8"/></g>
-                          <ellipse cx="52" cy="40" rx="7" ry="6" fill="#16a34a"/>
-                          <path d="M55 70 q8 -10 16 0 q4 8 -8 16 q-12 -8 -8 -16Z" fill="#dc2626" opacity=".45"/>
-                          <ellipse cx="44" cy="74" rx="9" ry="13" fill="#3b82f6" opacity=".35"/><ellipse cx="76" cy="74" rx="9" ry="13" fill="#3b82f6" opacity=".3"/>
-                          <ellipse cx="46" cy="96" rx="9" ry="7" fill="#b45309" opacity=".5"/><ellipse cx="66" cy="98" rx="8" ry="7" fill="#16a34a" opacity=".5"/>
-                          <circle cx="48" cy="112" r="4" fill="#0f766e" opacity=".6"/><circle cx="72" cy="112" r="4" fill="#0f766e" opacity=".6"/>
-                        </svg>
-                        <div class="organ-pop pop-in" style="top:18px;left:50%;background:linear-gradient(135deg,#22c55e,#15803d)">Brain · 88</div>
-                      </div>
-                      <div class="anatomy-legend"><span><span class="dot" style="background:#16a34a"></span>Excellent</span><span><span class="dot" style="background:#f59e0b"></span>Good</span><span><span class="dot" style="background:#dc2626"></span>Watch</span></div>
-                    </div>
-                    <div class="m-section">
-                      <div class="m-card">
-                        <div style="display:flex;align-items:center;gap:10px"><div class="ico tone-purple" style="width:40px;height:40px"><i class="bi bi-cpu"></i></div><div style="flex:1"><div style="font-family:var(--font-display);font-weight:800;font-size:16px">Brain <span class="m-status green" style="margin-left:4px">Excellent</span></div></div><div style="text-align:right"><span style="font-family:var(--font-display);font-weight:800;font-size:22px;color:#16a34a">88</span><span style="font-size:11px;color:var(--fg-muted)"> / 100</span></div></div>
-                        <div class="score-bar" style="margin-top:10px"><i style="width:88%;background:#16a34a"></i></div>
-                        <p style="font-size:11.5px;color:var(--fg-2);margin:10px 0 4px">Cognitive markers strong. Sleep average 6.8h — aim for 7.5h.</p>
-                        <span class="link" style="color:var(--accent-text);font-size:11.5px;font-weight:700">Open full breakdown <i class="bi bi-arrow-right"></i></span>
-                      </div>
-                    </div>
-                  </div>
-                  <nav class="tabbar"><div class="tab"><i class="bi bi-house-door"></i>Home</div><div class="tab active"><i class="bi bi-folder2-open"></i>Records</div><div class="tab sos"><span class="sos-dot"><i class="bi bi-heart-pulse-fill"></i></span><span>SOS</span></div><div class="tab"><i class="bi bi-chat-square-text"></i>Doctors</div><div class="tab"><i class="bi bi-person"></i>You</div></nav>
-                  <div class="home-indicator"></div>
-                </div>
-              </div>
-              <div class="tap" aria-hidden="true"></div>
-            </div>
-          </div>
-          <div class="demo-hint"><span class="live"></span> Tap an organ to see its score</div>
-        </div>
-      </div>
-      <div class="feature-copy">
-        <span class="step-no c-blue"><i class="bi bi-person-bounding-box"></i> Interactive body map</span>
-        <h3>Understand your health, organ by organ</h3>
-        <p>Tap any organ to see a function &amp; fitness score blended from your latest labs, vitals and wearables — color-coded so you instantly know what’s excellent and what to watch.</p>
-        <ul class="feature-list">
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Six systems, scored.</b><p>Brain, heart, lungs, liver, digestive and kidneys — each with metrics and plain-language notes.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Every score is explained.</b><p>“Resting HR 68 bpm, LDL optimal” — no jargon, just what it means for you.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Records, linked.</b><p>Each organ links straight to the labs and scans behind its score.</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== FEATURE: HEALTH VAULT (animated OCR) ============================== -->
-<section class="section section--tint" id="vault">
-  <div class="container">
-    <div class="feature reveal">
-      <div class="feature-media">
-        <div class="glow" style="background:radial-gradient(circle,#3b82f6,transparent 70%)"></div>
-        <div class="demo-wrap">
-          <div class="phone demo" data-demo="vault">
-            <div class="phone-screen">
-              <div class="frames">
-                <!-- frame 0: pick upload method -->
-                <div class="frame active">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Add to vault</div><div style="width:34px"></div></div>
-                    <div class="m-section"><p style="font-size:12px;color:var(--fg-2);margin:0 0 10px">We’ll auto-read (OCR) the document and file it in the right category.</p>
-                      <div class="m-list">
-                        <div class="m-list-row"><div class="ico tone-green"><i class="bi bi-camera-fill"></i></div><div class="meta"><p class="t">Scan with camera</p><p class="s">Snap a lab report or prescription</p></div><i class="bi bi-chevron-right chev"></i></div>
-                        <div class="m-list-row"><div class="ico tone-blue"><i class="bi bi-image-fill"></i></div><div class="meta"><p class="t">Upload from photos</p><p class="s">PDF, JPG or PNG</p></div><i class="bi bi-chevron-right chev"></i></div>
-                        <div class="m-list-row"><div class="ico tone-purple"><i class="bi bi-hospital-fill"></i></div><div class="meta"><p class="t">Connect a provider</p><p class="s">Mercy General, Quest, LabCorp…</p></div><i class="bi bi-chevron-right chev"></i></div>
-                        <div class="m-list-row"><div class="ico tone-red"><i class="bi bi-heart-pulse-fill"></i></div><div class="meta"><p class="t">Sync from Apple Health</p><p class="s">Vitals, steps, sleep</p></div><i class="bi bi-chevron-right chev"></i></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="home-indicator"></div>
-                </div>
-                <!-- frame 1: OCR reading -->
-                <div class="frame">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Add to vault</div><div style="width:34px"></div></div>
-                    <div style="padding:18px 18px 0;position:relative">
-                      <div class="m-card" style="position:relative;overflow:hidden;padding:16px">
-                        <div class="scan-line"></div>
-                        <div style="font-family:var(--font-mono);font-size:10px;color:var(--fg-muted);line-height:1.9">
-                          LIPID PANEL — QUEST DIAGNOSTICS<br>Total Cholesterol …… 182 mg/dL<br>Triglycerides …………… 168 mg/dL<br>HDL Cholesterol ……… 52 mg/dL<br>LDL Cholesterol ……… 95 mg/dL
-                        </div>
-                      </div>
-                    </div>
-                    <div style="text-align:center;padding:18px 18px 0">
-                      <svg class="upload-ring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" cx="50" cy="50" r="46"/></svg>
-                      <h1 style="font-family:var(--font-display);font-size:17px;margin:14px 0 4px">Reading your document…</h1>
-                      <p style="font-size:12px;color:var(--fg-2);max-width:230px;margin:0 auto">Extracting values and matching them to your record categories.</p>
-                    </div>
-                  </div>
-                  <div class="home-indicator"></div>
-                </div>
-                <!-- frame 2: filed -->
-                <div class="frame">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Add to vault</div><div style="width:34px"></div></div>
-                    <div style="padding:28px 18px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-                      <div class="pop-in" style="width:80px;height:80px;border-radius:50%;background:rgba(22,163,74,.12);display:grid;place-items:center;color:#16a34a;font-size:38px;margin-bottom:4px"><i class="bi bi-check-lg"></i></div>
-                      <h1 style="font-family:var(--font-display);font-size:19px;margin:0">Added to your vault</h1>
-                      <p style="font-size:12px;color:var(--fg-2);max-width:220px;margin:4px auto 0">Lipid Panel filed under <b>Lab results</b> and linked to your <b>Heart</b>.</p>
-                    </div>
-                    <div class="m-section">
-                      <div class="m-card" style="text-align:left">
-                        <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted);font-weight:700;margin-bottom:8px">Auto-read by OCR</div>
-                        <div class="kv"><span class="k">Total Cholesterol</span><span class="v">182 mg/dL</span></div>
-                        <div class="kv"><span class="k">Triglycerides</span><span class="v" style="color:#b45309">168 ↑</span></div>
-                        <div class="kv"><span class="k">HDL</span><span class="v">52 mg/dL</span></div>
-                      </div>
-                    </div>
-                    <div class="m-section stack-8"><button class="m-btn primary block"><i class="bi bi-eye"></i> View result</button></div>
-                  </div>
-                  <div class="home-indicator"></div>
-                </div>
-              </div>
-              <div class="tap" aria-hidden="true"></div>
-            </div>
-          </div>
-          <div class="demo-hint"><span class="live"></span> Scan a report — OCR files it for you</div>
-        </div>
-      </div>
-      <div class="feature-copy">
-        <span class="step-no c-blue"><i class="bi bi-folder-fill"></i> Health Vault</span>
-        <h3>Your entire medical history, finally in one place</h3>
-        <p>247 records, searchable in a second. Scan a lab report or prescription and OCR reads it, files it in the right category, and links it to the right organ.</p>
-        <ul class="feature-list">
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Scan &amp; auto-file with OCR.</b><p>Camera, photos, a connected provider, or Apple Health — it sorts itself.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Organised by category.</b><p>Prescriptions, labs, imaging, visits, allergies, conditions and vaccinations.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Results in plain language.</b><p>“One value to watch” explanations, not just numbers on a page.</p></div></li>
-        </ul>
-        <a href="#security" class="btn btn-ghost" style="margin-top:24px"><i class="bi bi-share-fill"></i> See secure sharing</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== FEATURE: DOCTORS (animated booking) ============================== -->
-<section class="section" id="doctors">
-  <div class="container">
-    <div class="feature reverse reveal">
-      <div class="feature-media">
-        <div class="glow" style="background:radial-gradient(circle,#7c3aed,transparent 70%)"></div>
-        <div class="demo-wrap">
-          <div class="phone demo" data-demo="doctors">
-            <div class="phone-screen">
-              <div class="frames">
-                <!-- frame 0: doctor profile -->
-                <div class="frame active">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll has-tabs">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Doctor</div><div class="m-iconbtn"><i class="bi bi-heart"></i></div></div>
-                    <div style="text-align:center;padding:16px"><div class="doc-avatar blue" style="width:76px;height:76px;border-radius:24px;font-size:26px;margin:0 auto 10px">AR</div><h1 style="font-family:var(--font-display);font-size:19px;margin:0">Dr. Amita Rao</h1><p style="font-size:12.5px;color:var(--fg-muted);margin:3px 0 8px">Cardiologist · Mercy General</p><span class="m-status green"><span class="dot"></span> Available now</span></div>
-                    <div class="m-section" style="padding-top:0">
-                      <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
-                        <div class="stat-tile" style="align-items:center;text-align:center;padding:9px 4px"><div class="num" style="font-size:16px">4.9</div><div class="meta" style="font-size:8.5px">Rating</div></div>
-                        <div class="stat-tile" style="align-items:center;text-align:center;padding:9px 4px"><div class="num" style="font-size:16px">412</div><div class="meta" style="font-size:8.5px">Reviews</div></div>
-                        <div class="stat-tile" style="align-items:center;text-align:center;padding:9px 4px"><div class="num" style="font-size:16px">14y</div><div class="meta" style="font-size:8.5px">Exp.</div></div>
-                        <div class="stat-tile" style="align-items:center;text-align:center;padding:9px 4px"><div class="num" style="font-size:13px">EN·HI</div><div class="meta" style="font-size:8.5px">Speaks</div></div>
-                      </div>
-                    </div>
-                    <div class="m-section">
-                      <div class="m-section-head"><h2>Consultation fee</h2></div>
-                      <div class="m-list">
-                        <div class="m-list-row"><div class="ico tone-blue"><i class="bi bi-camera-video-fill"></i></div><div class="meta"><p class="t">Video consult</p><p class="s">20 min · notes synced to vault</p></div><span class="trailing"><strong>$45</strong></span></div>
-                        <div class="m-list-row"><div class="ico tone-purple"><i class="bi bi-hospital-fill"></i></div><div class="meta"><p class="t">In-person visit</p><p class="s">Mercy General</p></div><span class="trailing"><strong>$70</strong></span></div>
-                      </div>
-                    </div>
-                    <div class="m-section stack-8"><button class="m-btn primary block"><i class="bi bi-calendar-plus"></i> Book appointment</button></div>
-                  </div>
-                  <nav class="tabbar"><div class="tab"><i class="bi bi-house-door"></i>Home</div><div class="tab"><i class="bi bi-folder2"></i>Records</div><div class="tab sos"><span class="sos-dot"><i class="bi bi-heart-pulse-fill"></i></span><span>SOS</span></div><div class="tab active"><i class="bi bi-chat-square-text-fill"></i>Doctors</div><div class="tab"><i class="bi bi-person"></i>You</div></nav>
-                  <div class="home-indicator"></div>
-                </div>
-                <!-- frame 1: booking -->
-                <div class="frame">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Book appointment</div><div style="width:34px"></div></div>
-                    <div class="m-section"><div class="m-seg"><button class="active">Video</button><button>Voice</button><button>In&nbsp;person</button><button>Chat</button></div></div>
-                    <div class="m-section"><div class="m-section-head"><h2>May · this week</h2></div>
-                      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
-                        <div class="m-chip" style="flex-direction:column;padding:8px 0;opacity:.4">Mon<br>24</div>
-                        <div class="m-chip active" style="flex-direction:column;padding:8px 0">Tue<br>25</div>
-                        <div class="m-chip" style="flex-direction:column;padding:8px 0">Wed<br>26</div>
-                        <div class="m-chip" style="flex-direction:column;padding:8px 0;opacity:.4">Thu<br>27</div>
-                        <div class="m-chip" style="flex-direction:column;padding:8px 0">Fri<br>28</div>
-                      </div>
-                    </div>
-                    <div class="m-section"><div class="m-section-head"><h2>Available slots · Tue 25</h2></div>
-                      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-                        <div class="m-chip">9:00 AM</div><div class="m-chip active">10:30 AM</div><div class="m-chip">11:15 AM</div>
-                        <div class="m-chip">1:45 PM</div><div class="m-chip">3:00 PM</div><div class="m-chip">4:30 PM</div>
-                      </div>
-                    </div>
-                    <div class="m-section"><button class="m-btn primary block">Confirm · Video · 10:30 AM <i class="bi bi-arrow-right"></i></button></div>
-                  </div>
-                  <div class="home-indicator"></div>
-                </div>
-                <!-- frame 2: booked -->
-                <div class="frame">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll">
-                    <div class="m-header"><div style="width:34px"></div><div class="m-header-title">Booked</div><div style="width:34px"></div></div>
-                    <div style="padding:24px 18px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px">
-                      <div class="pop-in" style="width:80px;height:80px;border-radius:50%;background:rgba(124,58,237,.12);display:grid;place-items:center;color:#7c3aed;font-size:36px;margin-bottom:4px"><i class="bi bi-calendar-check-fill"></i></div>
-                      <h1 style="font-family:var(--font-display);font-size:20px;margin:0">You’re booked!</h1>
-                      <p style="font-size:12px;color:var(--fg-2);max-width:230px;margin:4px auto 0">Video consult with <b>Dr. Amita Rao</b> on Tue May 25 at 10:30 AM.</p>
-                    </div>
-                    <div class="m-section"><div class="m-card">
-                      <div class="kv"><span class="k">Doctor</span><span class="v">Dr. Amita Rao</span></div>
-                      <div class="kv"><span class="k">Mode</span><span class="v">Video</span></div>
-                      <div class="kv"><span class="k">When</span><span class="v">Tue May 25 · 10:30 AM</span></div>
-                      <div class="kv"><span class="k">Fee</span><span class="v">$45</span></div>
-                    </div></div>
-                    <div class="m-section stack-8"><button class="m-btn primary block"><i class="bi bi-calendar-plus"></i> Add to calendar</button></div>
-                  </div>
-                  <div class="home-indicator"></div>
-                </div>
-              </div>
-              <div class="tap" aria-hidden="true"></div>
-            </div>
-          </div>
-          <div class="demo-hint"><span class="live"></span> Book a consult in three taps</div>
-        </div>
-      </div>
-      <div class="feature-copy">
-        <span class="step-no c-purple"><i class="bi bi-chat-dots-fill"></i> Doctors on call</span>
-        <h3>Find and book a doctor</h3>
-        <p>Search by specialty, name or condition, compare ratings and fees, and book a video, voice, in-person or chat consult. Live translation in-call, and every note synced back to your vault.</p>
-        <ul class="feature-list">
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Find &amp; filter instantly.</b><p>“Available now”, video, in-person or top-rated — with distance and price up front.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Book in three taps.</b><p>Pick a mode, a day and a time slot — and we add it to your calendar.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Consult in your language.</b><p>In-call live translation across English, Spanish and Hindi.</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== FEATURE: MEDS (animated refill) ============================== -->
-<section class="section section--tint" id="meds">
-  <div class="container">
-    <div class="feature reveal">
-      <div class="feature-media">
-        <div class="glow" style="background:radial-gradient(circle,#3b82f6,transparent 70%)"></div>
-        <div class="demo-wrap">
-          <div class="phone demo" data-demo="meds">
-            <div class="phone-screen">
-              <div class="frames">
-                <!-- frame 0: meds list -->
-                <div class="frame active">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Medications</div><div class="m-iconbtn"><i class="bi bi-plus-lg"></i></div></div>
-                    <div class="m-section">
-                      <div class="m-card band-blue band-glow" style="border:0;color:#fff;display:flex;align-items:center;gap:14px">
-                        <svg class="ring-svg" viewBox="0 0 36 36" style="width:62px;height:62px"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3.4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="6" transform="rotate(-90 18 18)"/></svg>
-                        <div><div style="font-family:var(--font-display);font-weight:800;font-size:26px">94 %</div><div style="font-size:11px;opacity:.9">7-day adherence · great work</div></div>
-                      </div>
-                    </div>
-                    <div class="m-section">
-                      <div class="m-section-head"><h2>Active</h2></div>
-                      <div class="stack-10">
-                        <div class="rx-card"><div class="pillico ico tone-purple"><i class="bi bi-capsule"></i></div><div style="flex:1"><div style="font-family:var(--font-display);font-weight:700;font-size:13.5px">Metformin · 500 mg</div><div style="font-size:11px;color:var(--fg-muted)">Twice daily · Dr. Rina Desai</div><div class="linebar" style="margin-top:7px"><i style="width:94%"></i></div></div><span class="trailing" style="font-size:11px;color:var(--fg-muted)">18 left</span></div>
-                        <div class="rx-card"><div class="pillico ico tone-blue"><i class="bi bi-lungs-fill"></i></div><div style="flex:1"><div style="font-family:var(--font-display);font-weight:700;font-size:13.5px">Albuterol · 90 mcg</div><div style="font-size:11px;color:var(--fg-muted)">As needed · Dr. Marcus Rivera</div><div class="linebar" style="margin-top:7px"><i style="width:100%;background:#3b82f6"></i></div></div><span class="m-status red">Refill</span></div>
-                      </div>
-                    </div>
-                    <div class="m-section"><div class="m-banner warn"><i class="bi bi-exclamation-triangle-fill"></i><div><span class="t">Running low</span>Only 1 dose of Albuterol left. Request a refill so you don’t miss a day.</div></div></div>
-                  </div>
-                  <div class="home-indicator"></div>
-                </div>
-                <!-- frame 1: refill requested -->
-                <div class="frame">
-                  <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                  <div class="scroll">
-                    <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Medications</div><div class="m-iconbtn"><i class="bi bi-plus-lg"></i></div></div>
-                    <div class="m-section">
-                      <div class="m-card band-blue band-glow" style="border:0;color:#fff;display:flex;align-items:center;gap:14px">
-                        <svg class="ring-svg" viewBox="0 0 36 36" style="width:62px;height:62px"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="3.4"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="6" transform="rotate(-90 18 18)"/></svg>
-                        <div><div style="font-family:var(--font-display);font-weight:800;font-size:26px">94 %</div><div style="font-size:11px;opacity:.9">7-day adherence · great work</div></div>
-                      </div>
-                    </div>
-                    <div class="m-section">
-                      <div class="m-section-head"><h2>Active</h2></div>
-                      <div class="stack-10">
-                        <div class="rx-card"><div class="pillico ico tone-purple"><i class="bi bi-capsule"></i></div><div style="flex:1"><div style="font-family:var(--font-display);font-weight:700;font-size:13.5px">Metformin · 500 mg</div><div style="font-size:11px;color:var(--fg-muted)">Twice daily · Dr. Rina Desai</div><div class="linebar" style="margin-top:7px"><i style="width:94%"></i></div></div><span class="trailing" style="font-size:11px;color:var(--fg-muted)">18 left</span></div>
-                        <div class="rx-card"><div class="pillico ico tone-blue"><i class="bi bi-lungs-fill"></i></div><div style="flex:1"><div style="font-family:var(--font-display);font-weight:700;font-size:13.5px">Albuterol · 90 mcg</div><div style="font-size:11px;color:var(--fg-muted)">As needed · Dr. Marcus Rivera</div><div class="linebar" style="margin-top:7px"><i style="width:100%;background:#3b82f6"></i></div></div><span class="m-status amber">Requested</span></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="m-toast pop-in"><i class="bi bi-check-circle-fill"></i> Refill requested · ready in 2 hrs</div>
-                  <div class="home-indicator"></div>
-                </div>
-              </div>
-              <div class="tap" aria-hidden="true"></div>
-            </div>
-          </div>
-          <div class="demo-hint"><span class="live"></span> Tap “Refill” before you run out</div>
-        </div>
-      </div>
-      <div class="feature-copy">
-        <span class="step-no c-blue"><i class="bi bi-capsule"></i> Medications &amp; nutrition</span>
-        <h3>Never miss a dose — or a refill</h3>
-        <p>Track every active and completed prescription, see a 7-day adherence score, and get a heads-up before you run out. Diet &amp; nutrition hands off to your meal-plan app with your conditions already attached.</p>
-        <ul class="feature-list">
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Adherence at a glance.</b><p>“94% · great work,” with per-medication progress bars.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Refill before empty.</b><p>“Running low” alerts and one-tap refill requests.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Meal plans that fit your diagnosis.</b><p>1,820 kcal tuned for diabetes — your conditions travel with you.</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== FAMILY / PROFILE / INSURANCE ============================== -->
-<section class="section" id="family">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow" style="justify-content:center">Profile · Family · Insurance</span>
-      <h2>One account for the whole family</h2>
-      <p>Your Med ID, your insurance card and a vault for everyone you care for — parents, partner and kids — switchable in a tap.</p>
-    </div>
-    <div class="feature-cards reveal">
-      <div class="fcard">
-        <div class="ico tone-red"><i class="bi bi-file-medical-fill"></i></div>
-        <h3>Medical ID, ready in a crisis</h3>
-        <p>Blood type, allergies, conditions and medications on one scannable card — shareable the instant an SOS fires.</p>
-        <div class="medid band-red band-glow dotgrid" style="margin-top:16px">
-          <div class="avatar" style="width:44px;height:44px;background:rgba(255,255,255,.2)">JP</div>
-          <div style="flex:1"><div style="font-family:var(--font-display);font-weight:800;font-size:15px">Jordan Patel</div><div style="font-size:11px;opacity:.9">34 · Male · O+</div></div>
-          <div style="text-align:center"><i class="bi bi-qr-code" style="font-size:26px"></i><div style="font-size:8px;letter-spacing:.1em">MED ID</div></div>
-        </div>
-      </div>
-      <div class="fcard">
-        <div class="ico tone-green"><i class="bi bi-people-fill"></i></div>
-        <h3>Family vaults</h3>
-        <p>Manage records, meds and emergencies for the people you care for — and switch profiles anytime.</p>
-        <div class="stack-8" style="margin-top:16px">
-          <div class="m-list-row" style="border:1px solid var(--border-1);border-radius:14px"><div class="avatar red" style="width:36px;height:36px;border-radius:11px;font-size:13px">AP</div><div class="meta"><p class="t" style="font-size:13px">Aanya Patel</p><p class="s">Spouse · 32</p></div><span class="trailing"><strong style="color:#16a34a">88</strong></span></div>
-          <div class="m-list-row" style="border:1px solid var(--border-1);border-radius:14px"><div class="avatar blue" style="width:36px;height:36px;border-radius:11px;font-size:13px">RP</div><div class="meta"><p class="t" style="font-size:13px">Raj Patel</p><p class="s">Father · 68</p></div><span class="trailing"><strong style="color:#b45309">71</strong></span></div>
-        </div>
-      </div>
-      <div class="fcard">
-        <div class="ico tone-blue"><i class="bi bi-credit-card-2-front-fill"></i></div>
-        <h3>Insurance, digitised</h3>
-        <p>Your card, deductible progress and network status — always in your pocket, ready to show.</p>
-        <div class="ins-card band-blue band-glow dotgrid" style="margin-top:16px">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.85">Aetna</div><div style="font-family:var(--font-display);font-weight:800;font-size:18px">PPO Select</div></div><i class="bi bi-shield-fill-check" style="font-size:22px"></i></div>
-          <div><div class="num">W-2291-4408</div><div style="display:flex;justify-content:space-between;font-size:9.5px;opacity:.85;margin-top:5px"><span>MEMBER · JORDAN PATEL</span><span>GRP-77120</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== SECURITY (animated toggles) ============================== -->
-<section class="section section--tint" id="security">
-  <div class="container">
-    <div class="feature reverse reveal">
-      <div class="feature-media">
-        <div class="glow" style="background:radial-gradient(circle,#dc2626,transparent 70%)"></div>
-        <div class="demo-wrap">
-          <div class="phone demo" data-demo="security">
-            <div class="phone-screen">
-              <div class="frames"><div class="frame active">
-                <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-                <div class="scroll">
-                  <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Privacy &amp; data</div><div style="width:34px"></div></div>
-                  <div class="m-section">
-                    <div class="m-section-head"><h2>Security</h2></div>
-                    <div class="m-list">
-                      <div class="m-list-row"><div class="meta"><p class="t">Face ID / biometric lock</p><p class="s">Require to open vault</p></div><span class="m-switch on"></span></div>
-                      <div class="m-list-row"><div class="meta"><p class="t">Share location in SOS</p></div><span class="m-switch on"></span></div>
-                      <div class="m-list-row"><div class="meta"><p class="t">Anonymous research</p><p class="s">Help improve care, never sold</p></div><span class="m-switch on sw-research"></span></div>
-                      <div class="m-list-row"><div class="meta"><p class="t">Usage analytics</p></div><span class="m-switch sw-usage"></span></div>
-                    </div>
-                  </div>
-                  <div class="m-section">
-                    <div class="m-section-head"><h2>Your data</h2></div>
-                    <div class="m-list">
-                      <div class="m-list-row"><div class="ico tone-blue"><i class="bi bi-clock-history"></i></div><div class="meta"><p class="t">Access log</p><p class="s">See who viewed your records</p></div><i class="bi bi-chevron-right chev"></i></div>
-                      <div class="m-list-row"><div class="ico tone-green"><i class="bi bi-box-arrow-down"></i></div><div class="meta"><p class="t">Export all data</p><p class="s">Download a copy (FHIR / PDF)</p></div><i class="bi bi-chevron-right chev"></i></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="home-indicator"></div>
-              </div></div>
-              <div class="tap" aria-hidden="true"></div>
-            </div>
-          </div>
-          <div class="demo-hint"><span class="live"></span> You control every switch</div>
-        </div>
-      </div>
-      <div class="feature-copy">
-        <span class="step-no"><i class="bi bi-shield-lock-fill"></i> Privacy &amp; security</span>
-        <h3>Your records. Your key. Your call.</h3>
-        <p>Your vault is locked to your phone — verified once with a one-time code. Share exactly what you choose, for exactly as long as you choose.</p>
-        <ul class="feature-list">
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Time-boxed sharing.</b><p>Grant a doctor 24-hour, 7-day or 30-day access — and revoke it anytime.</p></div></li>
-          <li><div class="ck"><i class="bi bi-check-lg"></i></div><div><b>Yours to take.</b><p>Full access log and one-tap export to FHIR or PDF.</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== EVERY SCREEN GALLERY ============================== -->
-<section class="section" id="screens">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow" style="justify-content:center">Every flow, covered</span>
-      <h2>A look at the rest of the app</h2>
-      <p>Onboarding, appointments, in-consult chat, notifications and more — the screens that make EaseMyDisease feel complete.</p>
-    </div>
-  </div>
-  <div class="container">
-    <div class="gallery reveal">
-      <div class="gitem">
-        <div class="phone" style="width:262px;height:568px">
-          <div class="phone-screen">
-            <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-            <div class="scroll">
-              <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Verify your number</div><div style="width:34px"></div></div>
-              <div class="m-section"><p style="font-size:12.5px;color:var(--fg-2)">We sent a 6-digit code to <b>+1 (415) 555-0142</b>. It expires in 10 minutes.</p>
-                <div class="m-otp" style="margin:14px 0"><span class="box filled">4</span><span class="box filled">2</span><span class="box filled">7</span><span class="box"></span><span class="box"></span><span class="box"></span></div>
-                <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--fg-muted)"><span>Didn’t get it?</span><span style="color:var(--accent-text);font-weight:600">Resend in 0:22</span></div>
-                <div class="m-banner info" style="margin-top:14px"><i class="bi bi-shield-lock-fill"></i><div><span class="t">Why a code?</span>Your health vault is locked to your phone. We verify every new device once.</div></div>
-                <button class="m-btn primary block" style="margin-top:14px">Verify &amp; Continue <i class="bi bi-arrow-right"></i></button>
-              </div>
-            </div>
-            <div class="home-indicator"></div>
-          </div>
-        </div>
-        <div class="cap"><b>Device verification</b><span>Your vault is locked to your phone</span></div>
-      </div>
-
-      <div class="gitem">
-        <div class="phone" style="width:262px;height:568px">
-          <div class="phone-screen">
-            <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-            <div class="scroll">
-              <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Lipid Panel</div><div class="m-iconbtn"><i class="bi bi-share"></i></div></div>
-              <div class="m-section">
-                <div class="m-card"><div style="display:flex;align-items:center;gap:10px"><div class="ico tone-blue" style="width:38px;height:38px"><i class="bi bi-clipboard-pulse-fill"></i></div><div style="flex:1"><div style="font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted);font-weight:700">Lab result</div><div style="font-family:var(--font-display);font-weight:800;font-size:16px">Lipid Panel</div></div><span class="m-status green">Normal</span></div><p style="font-size:10.5px;color:var(--fg-muted);margin:8px 0 0">Collected May 12 · Quest Diagnostics</p></div>
-              </div>
-              <div class="m-section"><div class="m-section-head"><h2>Values</h2></div><div class="m-list">
-                <div class="m-list-row"><div class="meta"><p class="t" style="font-size:13px">LDL Cholesterol</p><p class="s">Optimal &lt; 100 mg/dL</p></div><span class="trailing"><strong>92</strong> mg/dL</span></div>
-                <div class="m-list-row"><div class="meta"><p class="t" style="font-size:13px">Triglycerides</p><p class="s">Optimal &lt; 150 mg/dL</p></div><span class="trailing"><strong style="color:#b45309">172 ↑</strong></span></div>
-                <div class="m-list-row"><div class="meta"><p class="t" style="font-size:13px">HDL Cholesterol</p><p class="s">Optimal &gt; 60 mg/dL</p></div><span class="trailing"><strong>64</strong> mg/dL</span></div>
-              </div></div>
-              <div class="m-section"><div class="m-banner warn"><i class="bi bi-exclamation-triangle-fill"></i><div><span class="t">One value to watch</span>Triglycerides are slightly elevated. Diet usually moves this back into range.</div></div></div>
-            </div>
-            <div class="home-indicator"></div>
-          </div>
-        </div>
-        <div class="cap"><b>Lab results, explained</b><span>Plain-language flags, not just numbers</span></div>
-      </div>
-
-      <div class="gitem">
-        <div class="phone" style="width:262px;height:568px">
-          <div class="phone-screen">
-            <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-            <div class="scroll" style="display:flex;flex-direction:column;padding-top:38px">
-              <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div style="display:flex;align-items:center;gap:8px;flex:1"><div class="avatar blue" style="width:30px;height:30px;border-radius:10px;font-size:11px">AR</div><div class="m-header-title" style="text-align:left;flex:0">Dr. Rao</div></div><div class="m-iconbtn"><i class="bi bi-camera-video"></i></div></div>
-              <div class="chat-scroll" style="flex:1">
-                <div class="chat-day">Today</div>
-                <div class="bubble them">Hi Jordan, I reviewed your lipid panel. Overall it looks good.<span class="time">10:02</span></div>
-                <div class="bubble me">Thanks doctor! I was worried about the triglycerides.<span class="time">10:03</span></div>
-                <div class="bubble them">They’re only slightly above range — let’s adjust your diet before considering medication.<span class="time">10:04</span></div>
-                <div class="bubble me">Sounds good. Should I book a follow-up?<span class="time">10:05</span></div>
-              </div>
-              <div class="chat-bar"><i class="bi bi-plus-circle" style="color:var(--fg-muted);font-size:18px"></i><div class="fakeinput">Message…</div><i class="bi bi-send-fill" style="color:var(--accent)"></i></div>
-            </div>
-            <div class="home-indicator"></div>
-          </div>
-        </div>
-        <div class="cap"><b>Chat with your doctor</b><span>Follow-up questions, answered</span></div>
-      </div>
-
-      <div class="gitem">
-        <div class="phone" style="width:262px;height:568px">
-          <div class="phone-screen">
-            <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-            <div class="scroll">
-              <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Notifications</div><span class="link" style="color:var(--accent-text);font-size:11.5px;font-weight:700">Mark all</span></div>
-              <div class="m-section"><div class="m-list">
-                <div class="m-list-row"><div class="ico tone-blue"><i class="bi bi-clipboard-pulse-fill"></i></div><div class="meta"><p class="t" style="font-size:13px">Lipid panel results are in</p><p class="s">Quest shared a new lab result</p></div><span style="width:8px;height:8px;border-radius:50%;background:var(--accent)"></span></div>
-                <div class="m-list-row"><div class="ico tone-red"><i class="bi bi-capsule"></i></div><div class="meta"><p class="t" style="font-size:13px">Albuterol refill running low</p><p class="s">1 day of doses left — refill now</p></div><span style="width:8px;height:8px;border-radius:50%;background:var(--accent)"></span></div>
-                <div class="m-list-row"><div class="ico tone-purple"><i class="bi bi-calendar-check-fill"></i></div><div class="meta"><p class="t" style="font-size:13px">Appointment confirmed</p><p class="s">Dr. Amita Rao · Tue May 25</p></div></div>
-                <div class="m-list-row"><div class="ico tone-green"><i class="bi bi-share-fill"></i></div><div class="meta"><p class="t" style="font-size:13px">Dr. Rao viewed your records</p><p class="s">Access expires in 7 days</p></div></div>
-                <div class="m-list-row"><div class="ico tone-amber"><i class="bi bi-shield-fill-check"></i></div><div class="meta"><p class="t" style="font-size:13px">Vault backed up</p><p class="s">247 records synced</p></div></div>
-              </div></div>
-            </div>
-            <div class="home-indicator"></div>
-          </div>
-        </div>
-        <div class="cap"><b>Smart notifications</b><span>Labs, refills, shares and SOS — prioritised</span></div>
-      </div>
-
-      <div class="gitem">
-        <div class="phone" style="width:262px;height:568px">
-          <div class="phone-screen">
-            <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-            <div class="scroll">
-              <div class="m-header"><div class="m-iconbtn"><i class="bi bi-chevron-left"></i></div><div class="m-header-title">Share securely</div><div style="width:34px"></div></div>
-              <div class="m-section"><div class="m-banner info"><i class="bi bi-clock-fill"></i><div><span class="t">Time-boxed access</span>The recipient sees only what you pick, and access auto-expires. Revoke anytime.</div></div></div>
-              <div class="m-section"><div class="m-section-head"><h2>Sharing</h2></div><div class="m-list"><div class="m-list-row"><div class="ico tone-blue"><i class="bi bi-clipboard-pulse-fill"></i></div><div class="meta"><p class="t" style="font-size:13px">Lipid Panel</p><p class="s">1 lab result</p></div><span class="m-status blue">Selected</span></div></div></div>
-              <div class="m-section"><div class="m-section-head"><h2>With</h2></div><div class="doc-card" style="border-color:var(--accent)"><div class="doc-avatar blue" style="width:40px;height:40px;border-radius:13px;font-size:15px">AR</div><div class="doc-info"><h4>Dr. Amita Rao</h4><div class="role">Cardiologist · Mercy General</div></div><i class="bi bi-check-circle-fill" style="color:var(--accent)"></i></div></div>
-              <div class="m-section"><div class="m-section-head"><h2>Access expires after</h2></div><div class="m-seg"><button>24 hours</button><button class="active">7 days</button><button>30 days</button></div></div>
-              <div class="m-section"><button class="m-btn primary block"><i class="bi bi-shield-lock-fill"></i> Generate secure link</button></div>
-            </div>
-            <div class="home-indicator"></div>
-          </div>
-        </div>
-        <div class="cap"><b>Secure record sharing</b><span>Pick what, pick who, set an expiry</span></div>
-      </div>
-
-      <div class="gitem">
-        <div class="phone" style="width:262px;height:568px">
-          <div class="phone-screen">
-            <div class="statusbar"><span>9:41</span><span class="icons"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div>
-            <div class="scroll has-tabs">
-              <div class="m-largehead" style="padding-top:8px"><p class="greeting">Vault · Jordan Patel</p><h1>Health Records</h1></div>
-              <div class="m-section" style="padding-top:6px"><div class="m-search"><i class="bi bi-search"></i> Search records, prescriptions</div></div>
-              <div class="m-section" style="padding-top:2px"><div class="m-card">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-muted);font-weight:700">My vault</div><div style="font-family:var(--font-display);font-weight:800;font-size:22px">247 records</div></div><span class="m-status green"><i class="bi bi-shield-fill-check"></i> Synced</span></div>
-                <div class="stat-grid" style="margin-top:12px"><div class="stat-tile"><div class="meta"><i class="bi bi-capsule"></i> Prescriptions</div><div class="num">12</div></div><div class="stat-tile"><div class="meta"><i class="bi bi-clipboard-pulse"></i> Lab results</div><div class="num">38</div></div></div>
-              </div></div>
-              <div class="m-section"><div class="m-section-head"><h2>Categories</h2></div><div class="m-list">
-                <div class="m-list-row"><div class="ico tone-blue"><i class="bi bi-clipboard-pulse-fill"></i></div><div class="meta"><p class="t" style="font-size:13px">Lab results</p><p class="s">38 records · A1c due in 9 days</p></div><i class="bi bi-chevron-right chev"></i></div>
-                <div class="m-list-row"><div class="ico tone-amber"><i class="bi bi-shield-fill-check"></i></div><div class="meta"><p class="t" style="font-size:13px">Allergies &amp; conditions</p><p class="s">Penicillin · T2D · Asthma</p></div><i class="bi bi-chevron-right chev"></i></div>
-              </div></div>
-            </div>
-            <nav class="tabbar"><div class="tab"><i class="bi bi-house-door"></i>Home</div><div class="tab active"><i class="bi bi-folder2-open"></i>Records</div><div class="tab sos"><span class="sos-dot"><i class="bi bi-heart-pulse-fill"></i></span><span>SOS</span></div><div class="tab"><i class="bi bi-chat-square-text"></i>Doctors</div><div class="tab"><i class="bi bi-person"></i>You</div></nav>
-            <div class="home-indicator"></div>
-          </div>
-        </div>
-        <div class="cap"><b>The vault</b><span>247 records, searchable in a second</span></div>
-      </div>
-    </div>
-    <p class="gallery-hint"><i class="bi bi-arrow-left-right"></i> Swipe to explore more screens</p>
-  </div>
-</section>
-
-<!-- ============================== HOW IT WORKS ============================== -->
-<section class="section section--tint">
-  <div class="container">
-    <div class="section-head center reveal"><span class="eyebrow" style="justify-content:center">Get protected in 60 seconds</span><h2>How EaseMyDisease works</h2></div>
-    <div class="journey-rail reveal">
-      <div class="jstep"><div class="num">1</div><h3>Create your vault</h3><p>Sign up in 60 seconds. Your records are locked to your phone from the first tap.</p></div>
-      <div class="jstep"><div class="num">2</div><h3>Verify your device</h3><p>One 6-digit code confirms it’s you. We verify every new device once — that’s your key.</p></div>
-      <div class="jstep"><div class="num">3</div><h3>Build your record</h3><p>Scan labs and prescriptions; OCR files everything and builds your interactive body map.</p></div>
-      <div class="jstep"><div class="num">4</div><h3>You’re protected</h3><p>SOS, doctors and your full history are ready — for you and everyone in your family.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== COMPARISON ============================== -->
-<section class="section">
-  <div class="container">
-    <div class="section-head center reveal"><span class="eyebrow" style="justify-content:center">Why it matters</span><h2>From scattered &amp; stressful to calm &amp; covered</h2></div>
-    <div class="compare reveal">
-      <div class="col before">
-        <h3><i class="bi bi-emoji-frown"></i> Health, the hard way</h3>
-        <ul>
-          <li><span class="mark"><i class="bi bi-x-lg"></i></span> Records spread across portals, PDFs and paper folders</li>
-          <li><span class="mark"><i class="bi bi-x-lg"></i></span> In an emergency, no one knows your allergies or contacts</li>
-          <li><span class="mark"><i class="bi bi-x-lg"></i></span> Lab results that read like a foreign language</li>
-          <li><span class="mark"><i class="bi bi-x-lg"></i></span> Days of waiting just to reach a doctor</li>
-          <li><span class="mark"><i class="bi bi-x-lg"></i></span> Missed doses and surprise empty prescriptions</li>
-        </ul>
-      </div>
-      <div class="col after">
-        <h3><i class="bi bi-heart-pulse-fill"></i> Health with EaseMyDisease</h3>
-        <ul>
-          <li><span class="mark"><i class="bi bi-check-lg"></i></span> One vault — 247 records, searchable in a second</li>
-          <li><span class="mark"><i class="bi bi-check-lg"></i></span> SOS shares your location, vitals and contacts automatically</li>
-          <li><span class="mark"><i class="bi bi-check-lg"></i></span> Every result explained in plain language</li>
-          <li><span class="mark"><i class="bi bi-check-lg"></i></span> A doctor on video</li>
-          <li><span class="mark"><i class="bi bi-check-lg"></i></span> Adherence tracking and refill alerts before you run out</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== PRICING ============================== -->
-<section class="section" id="pricing">
-  <div class="container">
-    <div class="section-head center reveal"><span class="eyebrow" style="justify-content:center">Simple, honest pricing</span><h2>Protection for every household</h2><p>Emergency SOS is free for everyone, forever. Upgrade when you want the full vault and care tools.</p></div>
-    <div class="plans reveal">
-      <div class="plan">
-        <h3>Essential</h3>
-        <div class="price">$0<span> / forever</span></div>
-        <p class="desc">Lifesaving basics, free for everyone.</p>
-        <ul>
-          <li><i class="bi bi-check-circle-fill"></i> One-touch SOS &amp; live location</li>
-          <li><i class="bi bi-check-circle-fill"></i> Medical ID &amp; 3 emergency contacts</li>
-          <li><i class="bi bi-check-circle-fill"></i> Up to 25 vault records</li>
-          <li><i class="bi bi-check-circle-fill"></i> Medication reminders</li>
-        </ul>
-        <a href="#download" class="btn btn-ghost btn-block">Coming soon</a>
-      </div>
-      <div class="plan featured">
-        <span class="tag">Most popular</span>
-        <h3>Plus</h3>
-        <div class="price">$9<span> / month</span></div>
-        <p class="desc">The full vault, body map and doctors on call.</p>
-        <ul>
-          <li><i class="bi bi-check-circle-fill"></i> Everything in Essential</li>
-          <li><i class="bi bi-check-circle-fill"></i> Unlimited records &amp; OCR scanning</li>
-          <li><i class="bi bi-check-circle-fill"></i> Interactive body map &amp; insights</li>
-          <li><i class="bi bi-check-circle-fill"></i> Doctor video consults &amp; live translation</li>
-          <li><i class="bi bi-check-circle-fill"></i> Time-boxed secure sharing</li>
-        </ul>
-        <a href="#download" class="btn btn-primary btn-block">Coming soon</a>
-      </div>
-      <div class="plan">
-        <h3>Family</h3>
-        <div class="price">$19<span> / month</span></div>
-        <p class="desc">One account for up to 6 people you care for.</p>
-        <ul>
-          <li><i class="bi bi-check-circle-fill"></i> Everything in Plus</li>
-          <li><i class="bi bi-check-circle-fill"></i> Up to 6 family vaults</li>
-          <li><i class="bi bi-check-circle-fill"></i> Shared emergencies &amp; caregiver access</li>
-          <li><i class="bi bi-check-circle-fill"></i> Priority doctor availability</li>
-        </ul>
-        <a href="#download" class="btn btn-ghost btn-block">Coming soon</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== FAQ ============================== -->
-<section class="section section--tint">
-  <div class="container">
-    <div class="section-head center reveal"><span class="eyebrow" style="justify-content:center">Good questions</span><h2>Everything you might be wondering</h2></div>
-    <div class="faq reveal">
-      <details open><summary>How does the SOS button work? <span class="chev"><i class="bi bi-chevron-down"></i></span></summary><div class="ans">Hold the red SOS button for three seconds to dispatch emergency services. The hold prevents accidental triggers, and you can release any time to cancel. Once dispatched, your live location, vitals, allergies, conditions and emergency contacts are sent to the responder automatically, and you see live ETA and a direct line to the dispatcher.</div></details>
-      <details><summary>Is my health data really private? <span class="chev"><i class="bi bi-chevron-down"></i></span></summary><div class="ans">Yes. Your vault is locked to your phone — verified once with a one-time code. You can export everything (FHIR or PDF) or delete your account at any time.</div></details>
-      <details><summary>What does “time-boxed sharing” mean? <span class="chev"><i class="bi bi-chevron-down"></i></span></summary><div class="ans">When you share a record with a doctor, you choose exactly what they see and for how long — 24 hours, 7 days or 30 days. Access auto-expires, and you can revoke it instantly. An access log shows you everyone who has ever viewed your records.</div></details>
-      <details><summary>How does scanning records actually work? <span class="chev"><i class="bi bi-chevron-down"></i></span></summary><div class="ans">Snap a lab report or prescription with your camera, upload a PDF/photo, connect a provider like Quest or LabCorp, or sync Apple Health. Our OCR reads the document, extracts the values, files it under the right category, and links it to the relevant organ on your body map.</div></details>
-      <details><summary>Can I manage my family’s health too? <span class="chev"><i class="bi bi-chevron-down"></i></span></summary><div class="ans">Absolutely. The Family plan gives one account up to six vaults — for your partner, parents and kids. You can manage their records, medications and emergencies, see each person’s health score, and switch profiles in a tap.</div></details>
-      <details><summary>Which languages are supported? <span class="chev"><i class="bi bi-chevron-down"></i></span></summary><div class="ans">The app is available in English, Spanish and Hindi, and in-consultation live translation works across all three — so you can speak with a doctor in your language even if they speak another.</div></details>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== DOWNLOAD CTA ============================== -->
-<section class="section" id="download">
-  <div class="container">
-    <div class="cta-card reveal">
-      <div class="inner">
-        <span class="eyebrow" style="color:#fff;opacity:.9">Get EaseMyDisease</span>
-        <h2 style="margin-top:12px">The app is coming soon</h2>
-        <p>EaseMyDisease is still being built and can’t be installed yet. In an emergency, call your local emergency number.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<!-- ============================== FOOTER ============================== -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="#top"><img src="assets/logos/logo-circle-light.png" alt="" style="width:34px;height:34px;border-radius:10px">Ease<b>My</b>Disease</a>
-        <p>Medical help, the moment you need it. Emergency response, your health vault, and doctors on call — all in one calm place.</p>
-        <div class="social">
-          <a href="#" aria-label="Twitter / X"><i class="bi bi-twitter-x"></i></a>
-          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-        </div>
-      </div>
-      <div class="fcol"><h4>Product</h4><a href="#sos">SOS Emergency</a><a href="#vault">Health Vault</a><a href="#body">Body Map</a><a href="#doctors">Doctors</a><a href="#meds">Medications</a><a href="#pricing">Pricing</a></div>
-      <div class="fcol"><h4>Company</h4><a href="#">About us</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Blog</a><a href="#">Contact</a></div>
-      <div class="fcol"><h4>Trust &amp; legal</h4><a href="#security">Security</a><a href="#">Terms of service</a><a href="#">Privacy policy</a><a href="#">Help center</a></div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 EaseMyDisease, Inc. · v3.0 · Made with care.</span>
-    </div>
-    <p class="disclaimer">EaseMyDisease is a personal health-management tool and does not provide medical advice, diagnosis or treatment. In a life-threatening emergency, always call your local emergency number. SOS dispatch availability and response times depend on your region and network. This landing page is a product demonstration; the animated phone mockups recreate the EaseMyDisease design system.</p>
-  </div>
+<footer class="foot">
+  <nav aria-label="Sections"><a href="#sos">SOS</a><a href="#body">Body map</a><a href="#vault">Records</a><a href="#doctors">Doctors</a><a href="#meds">Medicines</a><a href="#security">Privacy</a><a href="#family">Family</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <p>EaseMyDisease helps you manage your health. It does not give medical advice, diagnosis or treatment. In a life-threatening emergency, always call your local emergency number. Whether SOS works, and how fast, depends on your region and network. The phone on this page shows the app design with sample data.</p>
+  <p>© 2026 EaseMyDisease, Inc.</p>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
-
-<script src="main.js"></script>
+<script src="main.js" defer></script>
 </body>
 </html>

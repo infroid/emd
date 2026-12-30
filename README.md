@@ -5,42 +5,40 @@ brings one-touch **emergency SOS**, a **health vault**, an
 **interactive body map**, **doctors on call** and **medication tracking** into one
 place. Built for the whole family.
 
-The page is built directly on the **EaseMyDisease design system** (red-primary brand,
-Plus Jakarta Sans + Inter, warm dark mode) and recreates the actual app screens as
-faithful in-phone mockups — using the same component primitives and tokens as the
-product itself, so the marketing site and the app look and feel like one thing.
+The page and the app share one **neumorphic material**: a single soft sheet lit from the
+top left, one palette (violet to act, red for emergencies) in light and dark, and one
+"ridge" transition. The phones on the page show real screens of the app mockup in
+`mockup/neu/`. Rules of the material: [`mockup/neu/DESIGN.md`](mockup/neu/DESIGN.md).
 
 ## What the page covers
 
-Every core flow is explained to an end user with a real mockup of that screen:
+One phone stays in view while the words go by, and it plays the taps of each chapter.
 
-| Section | Flow / screens shown |
+| Section | What the phone shows |
 |---|---|
-| **Hero** | Home dashboard + live SOS dispatch |
-| **Dashboard** | Health score (82/100) with Heart · Move · Glucose rings, quick actions, today's meds & meal plan |
-| **SOS Emergency** | Hold-to-dispatch button → "Help is on the way" with live ETA, responder & auto-shared medical data |
-| **Body Map** | Tap-an-organ anatomy view with function & fitness scores and linked records |
-| **Health Vault** | 247 records, categories, and OCR scan-to-vault auto-filing |
-| **Doctors on call** | Doctor profile, fees, and an in-call video consult with live translation |
-| **Medications** | 7-day adherence, refill alerts, and the diet/nutrition hand-off |
-| **Family · Profile · Insurance** | Medical ID card, family vaults, digital insurance card |
-| **Security** | Biometric lock, time-boxed sharing, FHIR/PDF export |
-| **Every screen** | A swipe gallery: device verification (OTP), lab results, booking, chat, notifications, secure sharing |
-| **How it works · Comparison · Testimonials · Pricing · FAQ · Download** | Supporting marketing flow |
+| **Hero** | Home: the dose to take now, one reading to watch, the next visit |
+| **Hold for help** | An SOS button you can really hold for 3 seconds (demo, nothing is sent), then the request screen |
+| **Body map** | A tap on the heart, then the tests behind it |
+| **Records** | A photographed report, checked by you, then filed as a lab result |
+| **Doctors** | Find a doctor, pick a time, booked |
+| **Medicines** | What runs low, the refill basket, the order on its way |
+| **Privacy** | Sharing a report for some days, and the log of who looked |
+| **Family, three steps, pricing, questions, coming soon** | No phone, few words |
 
-Plus a light/dark theme toggle, responsive layout, scroll-reveal animations, and
-accessible nav (skip link, keyboard-dismissable drawer).
+Light and dark theme, works by keyboard, readable without scripts, and motion becomes a
+short fade when the system asks for less.
 
 ## Repository layout
 
 ```
 site/            The landing page (the deliverable)
   index.html       Full single-page site
-  styles.css       Design tokens + in-phone mobile-kit primitives + marketing layout
-  main.js          Theme toggle, drawer, scroll reveal, header & back-to-top
-  assets/logos/    EaseMyDisease brand logos
+  styles.css       Palette, the relief recipe and the layout
+  main.js          Theme, the phone that follows the story, groove and bead
+  assets/          Logos, app screens (light and dark), 3D objects and the font
 design/          The exported EaseMyDisease design system (tokens, components, UI kits)
 mockup/          The high-fidelity app prototype (per-feature screens + screenshots)
+mockup/neu/      The neumorphic app: 90 screens, 3D objects and their Blender sources
 .github/workflows/deploy-pages.yml   Publishes site/ to GitHub Pages on push to main
 ```
 
@@ -49,10 +47,9 @@ from; the live site lives entirely in `site/`.
 
 ## Tech
 
-Zero-dependency static site — plain **HTML + CSS + vanilla JS**.
-Icons via [Bootstrap Icons](https://icons.getbootstrap.com/) (CDN); fonts via Google
-Fonts (Plus Jakarta Sans, Inter, Outfit). With the network blocked, the layout still
-renders and falls back to system fonts.
+Zero-dependency static site: plain **HTML + CSS + vanilla JS**, with nothing loaded from
+other hosts. Five icons from [Bootstrap Icons](https://icons.getbootstrap.com/) are inline;
+the font, Plus Jakarta Sans, is in `site/assets/fonts/` with its licence.
 
 ## Run locally
 
@@ -70,7 +67,7 @@ Source: "GitHub Actions"**.
 
 ## Note
 
-This landing page is a product demonstration. The phone mockups recreate the
-EaseMyDisease design system in HTML/CSS; they are not the shipping application.
+This landing page is a product demonstration. The phone shows pictures of the
+app mockup in `mockup/neu/` with sample data; it is not a shipping application.
 EaseMyDisease does not provide medical advice — in an emergency, call your local
 emergency number.
