@@ -68,7 +68,7 @@ const toWays = (kids, { id, way }) => kids.map((k) => {
 const boards = [];
 for (const [at, p] of pages.entries()) {
   for (const s of p.screens) {
-    const { to: sheetOf, kept } = oneOfEach(s.phone.over), name = title(s), lead = (leads, base, wide) => (tap) => {
+    const { to: sheetOf, kept } = oneOfEach(s.phone.over), seen = s.id.split('-')[1], name = title(s) + (seen ? `, ${seen}` : ''), lead = (leads, base, wide) => (tap) => {
       const to = leads[tap];
       if (to?.page) { const k = find(s.from, to.page); return board(wide ? wideFile[k] || undefined : file[k]); }
       return to?.over && !wide ? board(`${home}--${slug(sheetOf[to.over] ?? to.over)}`) : undefined;
