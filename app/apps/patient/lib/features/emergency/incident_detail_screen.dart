@@ -62,12 +62,10 @@ class _Story extends StatelessWidget {
   Widget build(BuildContext context) {
     final w = context.words, r = request, steps = mainSteps(r);
     final (title, more) = context.outcomeOf(r);
-    final note = !usesMock ? null : (isSample(r) ? w.emergencySampleNote : w.emergencyTriedNote);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         EmdMoment(title, small: true, obj: requestObj(r), words: more),
-        if (note != null) Words.small(note, tone: Tone.warn, center: true),
         const Gap(),
         EmdTimeline([for (final e in steps) Stop(context.stepOf(e), sub: context.say.time(e.at))]),
         EmdMore(
@@ -81,7 +79,6 @@ class _Story extends StatelessWidget {
               if (r.kind == EmergencyRequestKind.sos) FactLine(w.emergencyWho, r.answer?.service ?? w.emergencyNobody),
               FactLine(w.emergencyShared, context.itemsOf(r.answer?.accepted ?? r.includes)),
             ]),
-            if (usesMock) Words(w.emergencyNoData, tone: Tone.muted),
           ],
         ),
       ],

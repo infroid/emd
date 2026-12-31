@@ -77,7 +77,7 @@ class _All extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, now = context.say.now, all = records.items;
-    if (all.isEmpty) return EmdEmpty(w.abhaLinkedRecordsNone, obj: Obj.records, words: w.abhaLinkedRecordsNoneSub);
+    if (all.isEmpty) return EmdEmpty(w.abhaLinkedRecordsNone, obj: Obj.records);
     final fresh = [
       for (final r in all)
         if (cameThisWeek(r, now)) r,
@@ -98,8 +98,6 @@ class _All extends ConsumerWidget {
           EmdSlab(children: [for (final r in rest) _Row(r)]),
         ],
         if (records.next != null) Older(ref.read(abhaRecordsProvider.notifier).more),
-        const Gap(),
-        EmdMore(w.abhaLinkedRecordsFrom, children: [Words.small(w.abhaLinkedRecordsFromSub)]),
       ],
     );
   }

@@ -62,7 +62,6 @@
       }
     }
   },
-  "briefStudy": "1 new study",
   "briefNothing": "Nothing due this morning",
   "briefCut": "Medicines and messages missing",
   "briefQuestions": "{n, plural, =1{1 quick question} other{{n} quick questions}}",
@@ -109,5 +108,6 @@
       }
     }
   },
-  "briefNoMessages": "Messages missing"
+  "briefNoMessages": "Messages missing",
+  "briefRead": "Today’s read"
 }

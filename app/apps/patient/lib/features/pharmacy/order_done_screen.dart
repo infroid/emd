@@ -57,7 +57,7 @@ class _Placed extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdMoment(w.pharmacyPlaced, obj: Obj.bag, words: [?_now(context), _next(context)].join(' ')),
+        EmdMoment(w.pharmacyPlaced, obj: Obj.bag, words: [?_now(context), ?_next(context)].join(' ')),
         const Gap.slab(),
         OrderPath(order),
         const Gap.slab(),
@@ -77,9 +77,9 @@ class _Placed extends StatelessWidget {
     _ => null,
   };
 
-  String _next(BuildContext context) {
+  String? _next(BuildContext context) {
     final w = context.words, address = order.address, when = context.orderWhen(order);
-    if (order.pickup) return w.pharmacyWeTell;
+    if (order.pickup) return null;
     return address == null ? when : w.pharmacyComesTo(when, context.placeOf(address));
   }
 }

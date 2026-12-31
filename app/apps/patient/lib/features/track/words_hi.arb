@@ -115,7 +115,6 @@
   "trackWhoHasLink": "जिसके पास लिंक है वह पढ़ सकता है",
   "trackStopAsk": "{name} के साथ साझा करना बंद करें?",
   "trackStopped": "साझा करना बंद हुआ",
-  "trackOnlyThis": "सिर्फ़ यह पन्ना",
   "trackAim": "लक्ष्य {aim}",
   "trackLooks": "{all} में से {n} विषयों पर ध्यान दें",
   "trackToLookAt": "पर ध्यान दें",
@@ -125,9 +124,7 @@
   "trackLateCheck": "{name} में देरी",
   "trackLastNight": "कल रात",
   "trackFrom": "{source, select, watch{आपकी घड़ी से} phone{इस फ़ोन से} meter{आपके शुगर मीटर से} scale{आपकी वज़न मशीन से} cuff{आपकी बीपी मशीन से} lab{लैब रिपोर्ट से} clinic{डॉक्टर के यहाँ से} person{आपने लिखा} other{{source}}}",
-  "trackInWords": "शब्दों में",
   "trackInside": "{all} में से {n} लक्ष्य के अंदर",
-  "trackWrong": "गलत माप ठीक करने के लिए उसे दबाएँ",
   "trackRemoveAsk": "{value} हटाएँ?",
   "trackYourGoal": "आपका लक्ष्य",
   "trackSetGoal": "लक्ष्य तय करें",
@@ -145,5 +142,6 @@
   "trackADay": "रोज़",
   "trackAllReadings": "आपकी सभी माप",
   "trackQuestions": "3 छोटे सवाल",
-  "trackMedicines": "आपकी दवाएँ"
+  "trackMedicines": "आपकी दवाएँ",
+  "trackResearch": "शोध"
 }

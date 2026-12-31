@@ -35,7 +35,7 @@ class _NearSheetState extends ConsumerState<NearSheet> {
     final w = context.words, near = pharmaciesProvider(_here), found = ref.watch(near);
     return EmdSheet(
       title: w.pharmacyNear,
-      sub: !found.hasValue ? null : (_here == null ? w.pharmacyFromHome : w.pharmacyFromHere),
+      sub: found.hasValue && _here != null ? w.pharmacyFromHere : null,
       foot: [
         EmdButton.secondary(w.pharmacyOpenMap, icon: EmdIcons.geoAlt, onPressed: _openMap),
         if (_here == null) EmdButton.quiet(w.pharmacyUseHere, onPressed: _useHere),
@@ -44,8 +44,7 @@ class _NearSheetState extends ConsumerState<NearSheet> {
         AsyncView(
           found,
           onRetry: () => ref.invalidate(near),
-          refused: (code) =>
-              code == 'place_unknown' ? EmdEmpty(w.pharmacyNoPlace, obj: Obj.pin, words: w.pharmacyNoPlaceWhy) : null,
+          refused: (code) => code == 'place_unknown' ? EmdEmpty(w.pharmacyNoPlace, obj: Obj.pin) : null,
           builder: (context, all) {
             final shops = all.where((p) => p.distanceMeters != null).toList();
             if (shops.isEmpty) return EmdEmpty(w.pharmacyNoneNear, obj: Obj.shop);

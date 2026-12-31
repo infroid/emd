@@ -60,7 +60,6 @@ class _CorrectSheetState extends ConsumerState<CorrectSheet> {
             EmdRow(
               w.privacyCorrectNow,
               obj: Obj.idcard,
-              sub: w.privacyCorrectAtOnce,
               onPressed: () => context
                 ..closeSheet<void>()
                 ..open('account'),

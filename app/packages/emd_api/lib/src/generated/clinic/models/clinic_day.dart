@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import '../../care/models/doctor_ref.dart';
 import 'queued_visit.dart';
 
-abstract final class _Scalar479 {
+abstract final class _Scalar492 {
   static mapped1.Day read(Object? value) {
     if (!_matches22(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -41,7 +41,7 @@ class ClinicDay {
   });
 
   factory ClinicDay.fromJson(Map<String, Object?> json) => ClinicDay(
-    date: _Scalar479.read(json["date"]),
+    date: _Scalar492.read(json["date"]),
     doctor: DoctorRef.fromJson(json["doctor"] as Map<String, Object?>),
     seen: json["seen"] as int,
     queue: (json["queue"] as List<Object?>).map((item) => QueuedVisit.fromJson(item as Map<String, Object?>)).toList(),
@@ -73,7 +73,7 @@ class ClinicDay {
   Map<String, Object?> toJson() => {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
-    "date": _Scalar479.write(this.date),
+    "date": _Scalar492.write(this.date),
     "doctor": this.doctor.toJson(),
     "seen": this.seen,
     "queue": this.queue.map((item) => item.toJson()).toList(),

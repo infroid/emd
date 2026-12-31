@@ -26,7 +26,6 @@ class ReadingsSheet extends ConsumerWidget {
     final w = context.words, last = ref.watch(measureProvider(measure.id)).recent(_count).reversed.toList();
     return EmdSheet(
       title: w.trackReadings(measure.shape.name),
-      sub: last.any(canRemove) ? w.trackWrong : null,
       children: [
         if (last.isEmpty)
           EmdEmpty(context.neverOf(measure), obj: measureObj(measure))

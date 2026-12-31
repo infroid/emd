@@ -87,8 +87,7 @@ class _AccessSheetState extends ConsumerState<_AccessSheet> {
           ),
           if (first.accessEndsAt case final end?) FactLine(w.privacyLogAccessNow, _end(context, end)),
         ]),
-        const Gap(),
-        Words.small(_note(context, still: still != null)),
+        if (_note(context, still: still != null) case final note?) ...[const Gap(), Words.small(note)],
       ],
     );
   }
@@ -101,15 +100,15 @@ class _AccessSheetState extends ConsumerState<_AccessSheet> {
     return early ? w.privacyLogEndedEarly : w.privacyEnds(context.say.day(end));
   }
 
-  String _note(BuildContext context, {required bool still}) {
-    final w = context.words, o = widget.opened;
-    if (o.yourself) return w.privacyLogNotYou;
-    final reported = o.first.reportedAt;
-    return [
-      if (o.emergency) w.privacyLogGlass,
-      if (o.reported && reported != null) w.privacyLogReportedOn(context.say.day(reported)) else w.privacyLogReportWhy,
+  /// What was reported, and that a report alone closes nothing. Null: there is nothing to add.
+  String? _note(BuildContext context, {required bool still}) {
+    final w = context.words, o = widget.opened, reported = o.first.reportedAt;
+    if (o.yourself) return null;
+    final lines = [
+      if (o.reported && reported != null) w.privacyLogReportedOn(context.say.day(reported)),
       if (still) w.privacyLogStillOpen,
-    ].join(' ');
+    ];
+    return lines.isEmpty ? null : lines.join(' ');
   }
 
   List<Widget> _foot(BuildContext context, Viewer? still) {

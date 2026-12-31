@@ -67,9 +67,11 @@ class FirstMedicine extends StatelessWidget {
             DiscAction(w.homeAddMedicine),
           ],
         ),
-        const Gap.s(),
-        EmdUnder(w.homeClinicCode, onPressed: () => context.open('code')),
-        EmdUnder(w.homePhotoOfRx, onPressed: () => context.open('upload')),
+        const Gap.slab(),
+        EmdKeys.big(columns: 2, [
+          KeyItem(w.homeCode, obj: Obj.scan, say: w.homeClinicCode, onPressed: () => context.open('code')),
+          KeyItem(w.homePhoto, obj: Obj.camera, say: w.homePhotoOfRx, onPressed: () => context.open('upload')),
+        ]),
       ],
     );
   }
@@ -95,16 +97,10 @@ class NextStepRow extends ConsumerWidget {
         EmdSlab(
           children: [
             switch (step) {
-              NextStep.contact => EmdRow(
-                w.homeStepContact,
-                obj: Obj.phone,
-                sub: w.homeStepContactWhy,
-                onPressed: () => context.open('contacts'),
-              ),
+              NextStep.contact => EmdRow(w.homeStepContact, obj: Obj.phone, onPressed: () => context.open('contacts')),
               NextStep.medicalId => EmdRow(
                 w.homeStepMedicalId,
                 obj: Obj.idcard,
-                sub: w.homeStepMedicalIdWhy,
                 onPressed: () => context.open('medical'),
               ),
             },

@@ -31,8 +31,6 @@ class Looking extends StatelessWidget {
         ),
         const Gap.group(),
         Words.title(w.abhaScanPoint, center: true),
-        const Gap.s(),
-        Words(w.abhaScanWhere, tone: Tone.muted, center: true),
       ],
     );
   }

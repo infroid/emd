@@ -29,9 +29,7 @@ class LabReportView extends StatelessWidget {
         const Gap(),
         if (top != null) ...[_Top(top), const Gap.slab()],
         if (shown.isNotEmpty) EmdRings([for (final v in shown) context.labRing(v)], columns: shown.length > 3 ? 2 : 3),
-        if (record.source == RecordSource.addedByYou) ...[const Gap(), Words.small(w.recordsOwn, center: true)],
         ..._paper(context, report),
-        _details(context, report),
       ],
     );
   }
@@ -62,19 +60,6 @@ class LabReportView extends StatelessWidget {
         ],
       ),
     ];
-  }
-
-  Widget _details(BuildContext context, LabReport report) {
-    final w = context.words,
-        lines = [
-          if (report.reviewedBy case final by?) FactLine(w.recordsReviewedBy, by),
-          if (report.reference case final number?) FactLine(w.recordsReference, number),
-        ];
-    if (lines.isEmpty) return const SizedBox();
-    return Padding(
-      padding: const EdgeInsets.only(top: EmdSpace.gap),
-      child: EmdMore(w.recordsDetails, children: [EmdFactLines(lines)]),
-    );
   }
 }
 

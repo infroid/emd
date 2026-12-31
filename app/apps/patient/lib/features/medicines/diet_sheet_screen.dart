@@ -38,7 +38,6 @@ class _DietSheetScreenState extends ConsumerState<DietSheetScreen> {
             builder: (context, seen) => _isEmpty(seen)
                 ? EmdEmpty(
                     context.words.medicinesNothingToShare,
-                    words: context.words.medicinesNothingToShareDo,
                     obj: Obj.calorie,
                     action: context.words.medicinesAdd,
                     onAction: () => context.swap('rxNew'),
@@ -91,7 +90,7 @@ class _Consent extends ConsumerWidget {
         EmdCheck(
           key: box,
           w.medicinesAgree,
-          note: consent.missed ? w.medicinesTickFirst : w.medicinesEveryTime,
+          note: consent.missed ? w.medicinesTickFirst : null,
           wrong: consent.missed,
           on: consent.agreed,
           onChanged: consent.busy ? null : ref.read(dietConsentProvider.notifier).agree,
@@ -103,7 +102,6 @@ class _Consent extends ConsumerWidget {
   /// How many would go. Behind it stand the very names, and a screen reader says them at once.
   KeyItem _key(BuildContext context, String count, Obj obj, List<EmdRow> names) {
     final all = names.map((n) => n.title).join(', '), close = context.words.close;
-    final sub = context.words.medicinesOnlyNames(seen.recipient.name);
     return KeyItem(
       count,
       obj: obj,
@@ -113,7 +111,6 @@ class _Consent extends ConsumerWidget {
           : () => context.sheet<void>(
               (sheet) => EmdSheet(
                 title: count,
-                sub: sub,
                 foot: [EmdButton.secondary(close, onPressed: sheet.closeSheet<void>)],
                 children: [EmdSlab(children: names)],
               ),

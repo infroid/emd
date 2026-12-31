@@ -36,7 +36,6 @@ class RemindersScreen extends ConsumerWidget {
         trailing: [EmdKey(EmdIcons.plusLg, label: w.remindersAdd, onPressed: () => context.open('trackPlan'))],
       ),
       foot: EmdFoot(
-        note: w.remindersOffline,
         children: [
           EmdButton.secondary(w.remindersTest, icon: EmdIcons.bell, onPressed: () => unawaited(_test(context, ref))),
         ],

@@ -24,9 +24,7 @@ class OrdersScreen extends ConsumerWidget {
         AsyncView(
           orders,
           onRetry: () => ref.invalidate(ordersProvider),
-          builder: (_, page) => page.items.isEmpty
-              ? EmdEmpty(w.pharmacyNoOrders, obj: Obj.bag, words: w.pharmacyNoOrdersWhy)
-              : _Orders(page.items),
+          builder: (_, page) => page.items.isEmpty ? EmdEmpty(w.pharmacyNoOrders, obj: Obj.bag) : _Orders(page.items),
         ),
         if (orders.value?.next != null) Older(ref.read(ordersProvider.notifier).more),
       ],

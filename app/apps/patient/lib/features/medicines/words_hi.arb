@@ -160,7 +160,6 @@
   "medicinesMinutes": "मिनट",
   "medicinesMin": "मिनट",
   "medicinesNoFixed": "कोई तय समय नहीं",
-  "medicinesNoFixedDo": "हर खुराक दर्ज करें। बची हुई हम गिनेंगे।",
   "medicinesFoodAsk": "खाने के साथ?",
   "medicinesHowLong": "कितने दिन?",
   "medicinesFirstDay": "पहला दिन",
@@ -174,11 +173,9 @@
   "medicinesPartner": "{linked, select, true{मुफ़्त साथी ऐप, जुड़ा हुआ} other{मुफ़्त साथी ऐप}}",
   "medicinesConditions": "{n, plural, =0{कोई बीमारी नहीं} other{{n} बीमारियाँ}}",
   "medicinesMedicines": "{n, plural, =0{कोई दवा नहीं} other{{n} दवाएँ}}",
-  "medicinesOnlyNames": "{who} को ये नाम दिखेंगे।",
   "medicinesUntil": "{who} इन्हें {time} तक ले सकता है। ली हुई जानकारी उसके पास रहेगी।",
   "medicinesAllergiesNot": "एलर्जी नहीं भेजी जाती। {who} को बताएँ।",
   "medicinesAgree": "ये साझा करें, ताकि योजना मेरे लिए सही बने",
-  "medicinesEveryTime": "हम हर बार पूछते हैं",
   "medicinesShareOpen": "साझा करें और खोलें",
   "medicinesTickFirst": "पहले यहाँ टिक करें",
   "medicinesSharing": "साझा हो रहा है…",
@@ -189,7 +186,6 @@
   "medicinesListChanged": "आपकी जानकारी बदल गई है। फिर से देखें",
   "medicinesPartnerAway": "{who} से संपर्क नहीं हुआ। कुछ साझा नहीं हुआ",
   "medicinesNothingToShare": "अभी साझा करने को कुछ नहीं",
-  "medicinesNothingToShareDo": "पहले दवा जोड़ें। फिर खाने की योजना उससे मिल सकती है।",
   "medicinesOnWay": "रास्ते में",
   "medicinesTakenToday": "आज ली"
 }

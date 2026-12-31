@@ -41,7 +41,6 @@ class DataKeys extends ConsumerWidget {
       signs: [
         SignItem(w.privacyStopAllEnds, obj: Obj.key),
         SignItem(w.privacyStopAllSeen, obj: Obj.seen, tone: Tone.warn),
-        SignItem(w.privacyStopAllNext, obj: Obj.calendar),
       ],
       action: w.privacyStopAllDo,
     );

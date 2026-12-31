@@ -358,7 +358,7 @@ void main() {
     expect((await h.load(helpTopicsProvider('hi'))).last.emergency, isTrue);
     expect((await h.load(safetyNoticesProvider('en'))).single.sample, isTrue);
     h.app.listen(researchProvider('en'), (_, _) {});
-    expect((await h.read(researchProvider('en').future)).items, hasLength(3));
+    expect((await h.read(researchProvider('en').future)).items, hasLength(6));
     final visitor = Harness(signedIn: false);
     expect((await visitor.load(noticeVersionsProvider)).first.validUntil, isNull);
     expect((await visitor.load(grievanceOfficerProvider)).answerWithinDays, 15);

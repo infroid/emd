@@ -43,7 +43,6 @@ class _FromSheet extends StatelessWidget {
     final w = context.words;
     return EmdSheet(
       title: w.fileAdd,
-      sub: w.fileKinds,
       children: [
         for (final (from, obj, words) in [
           (_From.camera, Obj.camera, w.fileTakePhoto),

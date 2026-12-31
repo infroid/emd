@@ -12,9 +12,7 @@
   "helpEmergency": "In an emergency, call 112. A request is not help until a service answers.",
   "helpCall112": "Call 112",
   "helpNone": "No answers here yet",
-  "helpNoneWhy": "Chat with us instead.",
   "helpNotFound": "No answer found",
-  "helpNotFoundWhy": "Try another word, or chat with us.",
   "helpClear": "Clear search",
   "helpReachUs": "Or talk to us",
   "helpAskCall": "Ask for a call",
@@ -91,13 +89,5 @@
   "helpSending": "Sending…",
   "helpAttach": "Attach a file",
   "helpTooLong": "That is too long. Send it in parts.",
-  "helpAsk": "What do you need help with?",
-  "helpAnswers": "{n, plural, =1{1 answer} other{{n} answers}}",
-  "@helpAnswers": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  }
+  "helpAsk": "What do you need help with?"
 }

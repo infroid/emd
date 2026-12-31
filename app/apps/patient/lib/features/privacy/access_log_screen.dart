@@ -40,7 +40,6 @@ class AccessLogScreen extends ConsumerWidget {
                     ],
                     const Gap(),
                     if (log.next != null) Older(ref.read(recordAccessesProvider.notifier).more),
-                    Words.small(w.privacyLogUnknown, center: true),
                   ],
                 ),
         ),

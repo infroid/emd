@@ -1,65 +1,343 @@
 {
   "items": [
     {
-      "id": "res1",
-      "sample": true,
-      "title": "Walking after meals and sugar",
-      "summary": "What it found, in two plain sentences.",
+      "id": "walk",
+      "title": "Does a walk after meals help?",
+      "answer": "Sugar seems to rise less after that meal.",
+      "points": [
+        {
+          "text": "After eating worked better than before.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "Sooner was better than later.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "In the trials, 20 minutes was enough to help.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "Three-month sugar (HbA1c) fell only a little.",
+          "sources": [
+            2
+          ]
+        }
+      ],
       "conditions": [
         "type_2_diabetes"
       ],
-      "strength": "strong",
-      "design": "review",
-      "studies": 9,
-      "studiesFromIndia": 1,
-      "people": 1200,
-      "whoWasStudied": "Adults with type 2 diabetes",
-      "notKnown": "How long it lasts",
-      "publishedOn": "2026-05-20",
-      "addedOn": "2026-06-08",
-      "checkedOn": "2026-06-08",
-      "sourceUrl": "https://studies.example.org/res1"
-    },
-    {
-      "id": "res2",
-      "sample": true,
-      "title": "A new medicine",
-      "summary": "What it found, in two plain sentences.",
-      "conditions": [
-        "type_2_diabetes"
+      "studies": 8,
+      "people": 116,
+      "whoWasStudied": "Adults with and without type 2 diabetes",
+      "notKnown": "How much it helps over years",
+      "sources": [
+        {
+          "title": "After Dinner Rest a While, After Supper Walk a Mile? A Systematic Review with Meta-analysis on the Acute Postprandial Glycemic Response to Exercise Before and After Meal Ingestion in Healthy Subjects and Patients with Impaired Glucose Tolerance",
+          "publisher": "Sports Medicine",
+          "year": 2023,
+          "design": "review",
+          "url": "https://doi.org/10.1007/s40279-022-01808-7"
+        },
+        {
+          "title": "Effect of Yoga and Walking on Glycemic Control for the Management of Type 2 Diabetes: A Systematic Review and Meta-analysis",
+          "publisher": "Journal of the ASEAN Federation of Endocrine Societies",
+          "year": 2023,
+          "design": "review",
+          "url": "https://doi.org/10.15605/jafes.038.02.20"
+        }
       ],
-      "strength": "early",
-      "design": "trial",
-      "studies": 1,
-      "studiesFromIndia": 0,
-      "people": 240,
-      "whoWasStudied": "Adults with type 2 diabetes",
-      "notKnown": "If it works for longer",
-      "soldInIndia": false,
-      "publishedOn": "2026-05-28",
-      "addedOn": "2026-06-03",
-      "checkedOn": "2026-06-03",
-      "sourceUrl": "https://studies.example.org/res2"
+      "addedOn": "2026-06-08"
     },
     {
-      "id": "res3",
-      "sample": true,
-      "title": "Sleep and blood pressure",
-      "summary": "What it found, in two plain sentences.",
+      "id": "salt",
+      "title": "Does low-sodium salt help?",
+      "answer": "Most likely. The upper pressure falls by about 5 points.",
+      "points": [
+        {
+          "text": "Potassium takes the place of some sodium.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "In villages in India it worked about as well.",
+          "sources": [
+            3
+          ]
+        },
+        {
+          "text": "In a large trial in China, fewer people had a stroke.",
+          "sources": [
+            4
+          ]
+        },
+        {
+          "text": "WHO suggests it for cooking at home.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "askFirst": "In pregnancy, kidney disease, or on medicines that raise potassium",
       "conditions": [
         "hypertension"
       ],
       "strength": "moderate",
-      "design": "observation",
-      "studies": 1,
+      "gradedIn": 1,
+      "studies": 23,
       "studiesFromIndia": 1,
-      "people": 3100,
+      "people": 32073,
+      "whoWasStudied": "Adults, most of them with high blood pressure",
+      "notKnown": "If it helps in packaged and restaurant food",
+      "sources": [
+        {
+          "title": "Use of lower-sodium salt substitutes: WHO guideline",
+          "publisher": "World Health Organization",
+          "year": 2025,
+          "design": "guideline",
+          "url": "https://www.who.int/publications/i/item/9789240105591"
+        },
+        {
+          "title": "Effectiveness of salt substitute on cardiovascular outcomes: A systematic review and meta-analysis",
+          "publisher": "Journal of Clinical Hypertension",
+          "year": 2022,
+          "design": "review",
+          "url": "https://doi.org/10.1111/jch.14562"
+        },
+        {
+          "title": "Effects of a reduced-sodium added-potassium salt substitute on blood pressure in rural Indian hypertensive patients: a randomized, double-blind, controlled trial",
+          "publisher": "American Journal of Clinical Nutrition",
+          "year": 2021,
+          "design": "trial",
+          "url": "https://doi.org/10.1093/ajcn/nqab054"
+        },
+        {
+          "title": "Effect of Salt Substitution on Cardiovascular Events and Death",
+          "publisher": "New England Journal of Medicine",
+          "year": 2021,
+          "design": "trial",
+          "url": "https://doi.org/10.1056/NEJMoa2105675"
+        }
+      ],
+      "addedOn": "2026-06-06"
+    },
+    {
+      "id": "remission",
+      "title": "Can type 2 diabetes go away?",
+      "answer": "For some people, for a time, with a lot of weight loss.",
+      "points": [
+        {
+          "text": "“Gone” means normal sugar for three months without medicines.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "On a strict, supervised diet, about half got there within a year.",
+          "sources": [
+            2
+          ]
+        },
+        {
+          "text": "As the years pass, fewer people keep it.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "Only three small studies looked at South Asians.",
+          "sources": [
+            3
+          ]
+        }
+      ],
+      "askFirst": "Anyone on medicines for sugar or blood pressure",
+      "conditions": [
+        "type_2_diabetes"
+      ],
+      "studies": 18,
+      "studiesFromIndia": 1,
+      "people": 7921,
+      "whoWasStudied": "Adults, about 1 to 7 years after the diagnosis",
+      "notKnown": "How long it can last",
+      "sources": [
+        {
+          "title": "Type 2 Diabetes Remission: A Systematic Review and Meta-analysis of Nonsurgical Randomized Controlled Trials",
+          "publisher": "Diabetes Care",
+          "year": 2025,
+          "design": "review",
+          "url": "https://doi.org/10.2337/dc25-0562"
+        },
+        {
+          "title": "Diets for weight management in adults with type 2 diabetes: an umbrella review of published meta-analyses and systematic review of trials of diets for diabetes remission",
+          "publisher": "Diabetologia",
+          "year": 2022,
+          "design": "review",
+          "url": "https://doi.org/10.1007/s00125-021-05577-2"
+        },
+        {
+          "title": "Effectiveness of lifestyle interventions/culturally bespoke programmes in South Asian ethnic groups targeting weight loss for prevention and/or remission of type 2 diabetes: a systematic review and meta-analysis of intervention trials",
+          "publisher": "Journal of Human Nutrition and Dietetics",
+          "year": 2024,
+          "design": "review",
+          "url": "https://doi.org/10.1111/jhn.13279"
+        }
+      ],
+      "addedOn": "2026-06-03"
+    },
+    {
+      "id": "homebp",
+      "title": "Do readings at home lower pressure?",
+      "answer": "Only when somebody acts on them.",
+      "points": [
+        {
+          "text": "Measuring alone changed almost nothing.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "With close help from a care team, the upper pressure fell by 6 points.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "The fall was still there after a year.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "conditions": [
+        "hypertension"
+      ],
+      "studies": 15,
+      "people": 7138,
       "whoWasStudied": "Adults with high blood pressure",
-      "notKnown": "What comes first",
-      "publishedOn": "2026-05-11",
-      "addedOn": "2026-06-01",
-      "checkedOn": "2026-06-01",
-      "sourceUrl": "https://studies.example.org/res3"
+      "notKnown": "If it prevents strokes",
+      "sources": [
+        {
+          "title": "Self-monitoring of blood pressure in hypertension: A systematic review and individual patient data meta-analysis",
+          "publisher": "PLOS Medicine",
+          "year": 2017,
+          "design": "review",
+          "url": "https://doi.org/10.1371/journal.pmed.1002389"
+        }
+      ],
+      "addedOn": "2026-06-01"
+    },
+    {
+      "id": "breathing",
+      "title": "Do breathing exercises help asthma?",
+      "answer": "Daily life may get a little better.",
+      "points": [
+        {
+          "text": "After three months, people rated their daily life better.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "Whether symptoms get better is not clear.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "Most trials used yoga breathing.",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "askFirst": "Anyone who wants to use the inhaler less",
+      "conditions": [
+        "asthma"
+      ],
+      "strength": "moderate",
+      "gradedIn": 1,
+      "studies": 22,
+      "people": 2880,
+      "whoWasStudied": "Adults with mild or moderate asthma",
+      "notKnown": "If there is any harm",
+      "sources": [
+        {
+          "title": "Breathing exercises for adults with asthma",
+          "publisher": "Cochrane Database of Systematic Reviews",
+          "year": 2020,
+          "design": "review",
+          "url": "https://doi.org/10.1002/14651858.CD001277.pub4"
+        }
+      ],
+      "addedOn": "2026-05-28"
+    },
+    {
+      "id": "yoga",
+      "title": "Does yoga help with sugar?",
+      "answer": "It may, together with medicines.",
+      "points": [
+        {
+          "text": "With yoga, three-month sugar (HbA1c) fell 0.6 points more.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "People with higher sugar gained most.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "A usual plan: three hours a week, three months.",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "text": "An earlier review of 14 trials agrees.",
+          "sources": [
+            2
+          ]
+        }
+      ],
+      "conditions": [
+        "type_2_diabetes"
+      ],
+      "strength": "early",
+      "gradedIn": 1,
+      "studies": 28,
+      "studiesFromIndia": 20,
+      "people": 2241,
+      "whoWasStudied": "Adults with type 2 diabetes",
+      "notKnown": "If it lasts beyond six months",
+      "sources": [
+        {
+          "title": "Effect of yoga on glycemic control in adults with type 2 diabetes mellitus: a Bayesian three-level meta-analysis of randomized controlled trials",
+          "publisher": "Frontiers in Endocrinology",
+          "year": 2026,
+          "design": "review",
+          "url": "https://doi.org/10.3389/fendo.2026.1889124"
+        },
+        {
+          "title": "The Impact of Yoga as an Adjunct to Standard Care on Glycemic Control, Insulin Resistance, Oxidative Stress, and Quality of Life in Individuals with or at Risk of Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis",
+          "publisher": "Current Diabetes Reviews",
+          "year": 2026,
+          "design": "review",
+          "url": "https://doi.org/10.2174/0115733998383494250827215758"
+        }
+      ],
+      "addedOn": "2026-04-20",
+      "changedOn": "2026-06-10",
+      "change": "A review of 28 trials was added."
     }
   ]
 }

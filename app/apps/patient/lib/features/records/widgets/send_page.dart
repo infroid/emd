@@ -63,10 +63,7 @@ class FilePage extends StatelessWidget {
     return EmdPage(
       head: EmdHead(w.recordsAdd, leading: BackKey(onPressed: onBack)),
       foot: stopped == null
-          ? EmdFoot(
-              note: w.recordsNotSaved,
-              children: [EmdButton.secondary(FrameWords.of(context).cancel, onPressed: onBack)],
-            )
+          ? EmdFoot(children: [EmdButton.secondary(FrameWords.of(context).cancel, onPressed: onBack)])
           : null,
       children: [
         EmdDial.share(
