@@ -11,9 +11,10 @@ const viewNames = {
   BodyLayer.organs: 'Organs',
   BodyLayer.vessels: 'Vessels',
   BodyLayer.nerves: 'Nerves',
+  BodyLayer.lymph: 'Lymph',
 };
 
-/// One key for each view, with its picture. All six stay in reach of a thumb, also on a small phone.
+/// One key for each view, with its picture. All seven stay in reach of a thumb, also on a small phone.
 class ViewKeys extends StatelessWidget {
   const ViewKeys({required this.figure, required this.chosen, required this.onChosen, super.key});
   final BodyFigure figure;
@@ -23,8 +24,8 @@ class ViewKeys extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      // Six words need this much to stand apart. Where there is less, on a small phone or with very large letters, all six shrink alike.
-      final wide = math.max(box.maxWidth, MediaQuery.textScalerOf(context).scale(26) / 26 * 372);
+      // Seven words need this much to stand apart. Where there is less, on a small phone or with very large letters, all seven shrink alike.
+      final wide = math.max(box.maxWidth, MediaQuery.textScalerOf(context).scale(26) / 26 * 420);
       final each = wide / BodyLayer.values.length;
       return FittedBox(
         fit: BoxFit.scaleDown,

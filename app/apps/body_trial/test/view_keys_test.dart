@@ -22,7 +22,7 @@ Future<void> letters() async {
 void main() {
   setUpAll(letters);
   for (final (width, large) in [(296.0, 1.0), (388.0, 1.0), (296.0, 2.0)]) {
-    testWidgets('all six views can be pressed and read on $width points with letters x$large', (tester) async {
+    testWidgets('all seven views can be pressed and read on $width points with letters x$large', (tester) async {
       final pressed = <BodyLayer>[];
       await tester.pumpWidget(
         MediaQuery(

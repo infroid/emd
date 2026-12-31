@@ -24,6 +24,7 @@ from embreex.mesh_construction import TriangleMesh  # noqa: E402
 from embreex.rtcore_scene import EmbreeScene  # noqa: E402
 from layers import PALE, ways  # noqa: E402
 from names import ORGANS, OWN_RIGHT, blood, named, side  # noqa: E402
+from organs import Man  # noqa: E402
 from pack import in_order  # noqa: E402
 from scipy.sparse import coo_matrix, diags  # noqa: E402
 from scipy.sparse.csgraph import connected_components  # noqa: E402
@@ -31,10 +32,14 @@ from scipy.sparse.linalg import cg  # noqa: E402
 from scipy.spatial import cKDTree  # noqa: E402
 from ship import slug  # noqa: E402
 from sources import Glb  # noqa: E402
-from tissue import NAMES, far, tissue, tone  # noqa: E402
+from organs import TISSUE  # noqa: E402
+from tissue import NAMES, REAL, far, tissue, tone  # noqa: E402
+from rest import beside  # noqa: E402  after tissue: drawing adds colours of its own
 
 FULL = pieces.FULL
+MEN: list[Man] = []
 FLESH = linear("#A83E37")
+PALE_END, RED_END = linear("#FBEFE2"), linear("#F4AC9E")  # as drawn.py paints a muscle, from its tendon to its middle
 # Bones that a muscle can hold on to, as groups: its fibres run from one group to another.
 GROUPS = [
     ("hand", r"metacarp|phalanx|carpal|capitate|hamate|lunate|pisiform|scaphoid|trapezi|trapezoid|triquetr"),
@@ -49,6 +54,20 @@ GROUPS = [
     ("trunk", r"."),
 ]
 ATLAS = {"brain": ("f-brain", 64000), "lungs": ("f-lung", 28000), "liver": ("f-liver", 16000)}
+ARM = "^left (humerus|radius|ulna|scapula|capitate|hamate|lunate|scaphoid|pisiform|trapez)|^left .*metacarpal bone$|phalanx of left (thumb|.* finger)$"
+LEG = "^left (femur|patella|tibia|fibula|talus|calcaneus|cuboid)$|^left .*(cuneiform|metatarsal) bone$|^navicular bone of left|phalanx of left .*toe$"
+HEAD = "^(frontal|occipital|sphenoid) bone$|(parietal|temporal|zygomatic) bone$|maxilla$|mandible$|tooth$"
+BESIDE = {  # a thin part says little alone: on its page the measured neighbours stand there too, pale. Then its turn to the left and to the front,
+    # and how much longer than the part they are
+    "nerves_middle_arm_nerve": (ARM, 0, 0), "nerves_funny_bone_nerve": (ARM, 0, 0), "nerves_back_of_arm_nerve": (ARM, 150, 0),
+    "nerves_front_upper_arm_nerve": ("^left (humerus|radius|ulna|scapula)$", 0, 0),
+    "nerves_arm_nerve_network": ("^left (humerus|scapula|clavicle|first rib)$|(cervical|first thoracic|second thoracic) vertebra$|^atlas$|^axis$", 0, 0),
+    "nerves_sciatic_nerve": (f"{LEG}|^left hip bone$|^sacrum$", 180, 0), "nerves_calf_nerve": (LEG, 165, 0), "nerves_shin_nerve": (LEG, 30, 0),
+    "nerves_front_thigh_nerve": (f"{LEG}|^left hip bone$|lumbar vertebra$|^sacrum$", 0, 0), "nerves_inner_thigh_nerve": ("^left (hip bone|femur)$|lumbar vertebra$|^sacrum$", 0, 0),
+    "nerves_vagus_nerve": ("^(trachea|esophagus|stomach)$|main bronchus", 0, 0), "nerves_breathing_nerve": ("^(diaphragm|trachea|atlas|axis)$|cervical vertebra$|main bronchus", 0, 0, 0.16),
+    "nerves_nerves_between_the_ribs": (r" rib$|thoracic vertebra$|manubrium|sternum$|costal cartilage", 0, 0),
+    "muscles_eye_muscles": ("^left (sclera|cornea)$", 55, 8), "muscles_temple_muscle": (HEAD, 62, 0, 9), "muscles_chewing_muscle": (HEAD, 62, 0, 9),
+}  # fmt: skip
 MANY = {"heart": 44000, "small_bowel": 36000, "large_bowel": 36000, "female": 26000, "male": 24000, "testes": 24000, "mouth": 30000, "windpipe": 26000}
 STEM = "pons|pontine|medull|midbrain|tegment|collicul|peduncle|chiasm|nucle|thalam|callos|fornix|commiss"
 
@@ -179,12 +198,22 @@ def rounder(v, f, n, x, many):
     return q, t, o / np.maximum(np.linalg.norm(o, axis=1, keepdims=True), 1e-9), (y[j] * c).sum(1)
 
 
-def save(layer, plain, medical, where, v, f, n, c, look, run=None) -> str:
+def save(layer, plain, medical, where, v, f, n, c, look, run=None, turn=(0, 0), file="") -> str:
+    if (key := slug(layer, plain)) in BESIDE:
+        words, *turn = BESIDE[key]
+        there = beside(MEN[0], v, words, 14000 if "rib$" in words or words == HEAD else 9000, *turn[2:])
+        turn = turn[:2]
+        pale, still = tone("resting", len(there.v))
+        f, v, n = np.r_[f, there.f + len(v)], np.r_[v, there.v], np.r_[n, there.n]
+        c, look, run = np.r_[c, pale], np.r_[look, still], None if run is None else np.r_[run, there.v]
     order, f = in_order(v, f)
-    v, n, c, look, name = v[order], n[order], c[order], look[order], slug(layer, plain, where)
+    v, n, c, look, name = v[order], n[order], c[order], look[order], file or slug(layer, plain, where)
     a = clay.shade(v, n, [(v, f)], max(np.linalg.norm(np.ptp(v, axis=0)) * 0.175, 0.004), 72)
+    if (pale := np.abs(c - linear(REAL["resting"][0])).sum(1) < 0.01).any() and not pale.all():  # a thin nerve throws no shadow on the head below it
+        alone = f[pale[f].all(1)]
+        a[pale] = clay.shade(v, n, [(v, alone)], max(np.linalg.norm(np.ptp(v, axis=0)) * 0.175, 0.004), 72)[pale] * (0.8 + 0.2 * a[pale])
     more = {} if run is None else {"fibres": run[order]}
-    np.savez(WORK / "true" / f"{name}.npz", v=v, f=f, n=n, c=c, look=look, a=a, about=json.dumps({"name": plain, "medical": medical, "side": where}), **more)
+    np.savez(WORK / "true" / f"{name}.npz", v=v, f=f, n=n, c=c, look=look, a=a, about=json.dumps({"name": plain, "medical": medical, "side": where, "turn": turn}), **more)
     return f"  {name:44} {len(f):7} triangles"
 
 
@@ -247,6 +276,10 @@ def organ(k: str) -> str:
         f = f[low == (k == "testes")]
     if k == "mouth":
         f = without_roots(v, f, c)
+        who, x = lumps(v, f), v[f].mean(1)
+        reach = np.zeros(who.max() + 1)
+        np.maximum.at(reach, who[f].ravel(), np.abs(v[f].reshape(-1, 3)[:, 0]))
+        f = f[~((reach[who[f[:, 0]]] < 0.0125) & (np.abs(x[:, 0]) > 0.0068) & (x[:, 2] > 0) & (x[:, 1] < 1.45))]  # the torn sides of the muscle below the tongue
     if own_part:
         used, back = np.unique(f, return_inverse=True)
         v, n, c, f = v[used], n[used], c[used], back.reshape(-1, 3)
@@ -256,13 +289,21 @@ def organ(k: str) -> str:
     return save("organs", *ORGANS[k], "", v, f, n, c, look)
 
 
+def meat(c):
+    """A painted muscle: what is red in it becomes flesh, its pale ends tendon, and what it lies on stays pale."""
+    t = np.clip((c - PALE_END) @ (RED_END - PALE_END) / ((RED_END - PALE_END) ** 2).sum(), 0, 1)[:, None]
+    base = np.abs(c - linear(TISSUE["resting"])).sum(1, keepdims=True) < 0.01
+    (pale, sinew), (_, flesh), (still, calm) = (tone(x, len(c)) for x in ("tendon", "eye_muscle", "resting"))
+    return np.where(base, still, pale * (1 - t) + FLESH * t), np.where(base, calm, sinew * (1 - t) + flesh * t)
+
+
 def ours(k: str):
     """What we drew ourselves, because no free model holds it: nerves, some muscles, the vessels between thyroid and skull."""
     (_, medical, layer), d = OURS[k], np.load(WORK / "drawn.npz")
     v, f, n = d[k + "_v"].astype(float), d[k + "_f"], d[k + "_n"].astype(float)
     c, look = tone({"muscles": "eye_muscle", "vessels": medical.split()[-1].lower()}.get(layer, "nerve"), len(v))
     if layer == "muscles":
-        c = np.repeat(FLESH[None], len(v), 0)
+        c, look = meat(d[k + "_c"])
     return v, f, n, c, look, fibres(v, f)
 
 
@@ -326,6 +367,22 @@ def drawn(k: str) -> str:
     return save(OURS[k][2], plain, OURS[k][1], where.capitalize(), *ours(k))
 
 
+def rest(k: str) -> str:
+    """A part of rest.py: painted colours become the true ones, and what is red in a muscle becomes flesh."""
+    a, z = REST[k], np.load(WORK / "rest.npz")
+    v, f, n, c = (z[f"{k}_whole_{x}"] for x in "vfnc")
+    v, n, run = v.astype(float), n.astype(float), None
+    if a["layer"] == "muscles":
+        c, look = meat(c)
+    else:
+        c, look = tissue(c)
+    if (look[:, 4] > 0.02).mean() > 0.4:
+        run = fibres(v, f)
+    else:  # only a small piece of it has fibres: they are too fine to be seen
+        look[:, 4] = 0
+    return save(a["layer"], a["name"], a["medical"], a.get("side", ""), v, f, n, c, look, run, a.get("turn", (0, 0)), a.get("file", ""))
+
+
 def todo(only: list[str]):
     """The parts, of most pairs only the left one: the app turns it round."""
     wanted = lambda *w: not only or any(o in slug(*w) for o in only)  # noqa: E731
@@ -340,13 +397,14 @@ def todo(only: list[str]):
                 parts.setdefault((layer, plain, called.setdefault((layer, plain), medical), where), []).append(i)
     skull = next(k for k in parts if k[1] == "Skull")  # it takes jaw and teeth along
     parts[skull] = parts[skull] + [i for i, a in enumerate(ABOUT) if a["kind"] == "tooth" or a["name"].lower().startswith("mandible")]
-    yield from ((organ, k) for k in ORGANS if wanted("organs", ORGANS[k][0]))
+    yield from ((organ, k) for k in ORGANS if k != "urethra_m" and wanted("organs", ORGANS[k][0]))
     yield from ((measured, j) for j in parts.items() if wanted(*j[0][:2]))
     known = {plain for _, plain, _, _ in parts}
     for k, (name, _, layer) in OURS.items():
         plain, _, where = name.partition(", ")
         if where != "right" and plain not in known and wanted(layer, plain):
             yield drawn, k
+    yield from ((rest, k) for k, a in REST.items() if (a.get("side") != "Right" or a.get("own")) and wanted(a["layer"], a["name"]))
 
 
 def do(i: int) -> str:
@@ -359,6 +417,7 @@ if __name__ == "__main__":
     (WORK / "true").mkdir(exist_ok=True)
     ABOUT, z = json.loads((WORK / "man.json").read_text()), np.load(WORK / "man.npz")
     OURS = json.loads((WORK / "drawn.json").read_text())
+    REST = json.loads((WORK / "rest.json").read_text())
     FULL |= {"v": z["v"].astype(float), "f": z["f"], "k": z["k"], "names": [a["name"] for a in ABOUT]}
     v, f = FULL["v"], FULL["f"]
     AREA = np.bincount(FULL["k"], np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) / 2, len(ABOUT))
@@ -366,6 +425,7 @@ if __name__ == "__main__":
     BONES = cKDTree(np.concatenate([v[slice(*ABOUT[i]["at"])][::3] for i in held]))
     group = lambda i: next(k for k, (_, w) in enumerate(GROUPS) if re.search(w, ABOUT[i]["name"].lower()))  # noqa: E731
     WHOSE = np.concatenate([np.full(len(v[slice(*ABOUT[i]["at"])][::3]), group(i)) for i in held])
+    MEN.append(Man(SRC, WORK))
     JOBS = list(todo(sys.argv[3:]))
     with multiprocessing.get_context("fork").Pool(2) as pool:
         for line in pool.imap_unordered(do, range(len(JOBS))):

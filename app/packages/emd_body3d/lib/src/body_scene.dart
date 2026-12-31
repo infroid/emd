@@ -205,7 +205,10 @@ class BodyScene {
       if (node == null) continue;
       // The head goes first, then what was in it comes.
       final way = part.box.min.y > _neck - .02 ? math.max(0.0, (s.value - .3) / .7) : s.value;
-      final mid = part.middle, size = part.size, at = _root.rotation.asRotationMatrix().transformed(mid);
+      final (goal, size) = part.room ?? (part.middle, part.size);
+      final rotation = _root.rotation * part.stand(way);
+      final mid = part.middle + (goal - part.middle) * way, back = rotation.asRotationMatrix();
+      final at = _root.rotation.asRotationMatrix().transformed(part.middle);
       final nearer = (eye * m.near.value - _ahead) / (eye * m.near.value);
       // It turns, so it needs room for its depth too.
       final broad = math.sqrt(size.x * size.x + size.z * size.z);
@@ -214,8 +217,8 @@ class BodyScene {
       final to = Vector3(0, m.lookAt.value + (y - m.seenAt) * (1 - nearer), _ahead), now = at + (to - at) * way;
       node.holder
         ..scale = Vector3.all(scale)
-        ..rotation = _root.rotation
-        ..position = now - _root.rotation.asRotationMatrix().transformed(mid * scale);
+        ..rotation = rotation
+        ..position = now - back.transformed(mid * scale);
       node.clay.parameters.setFloat('placed', (1 - way).clamp(0, 1));
       if (part.beats) _beat(node.clay, part, m);
       _reveal(m, part, node, now.y, size.y * scale / 2);
@@ -309,8 +312,9 @@ class BodyScene {
   bool _touches(BodyPart part, ui.Offset point, ui.Size size) {
     final holder = _out[part]?.holder;
     if (holder == null) return true;
-    final middle = holder.localTransform.transformed3(part.middle), eye = camera.position;
-    final perPoint = this.perPoint * (eye.z - middle.z) / eye.z, s = holder.scale.x, box = part.size;
+    final (goal, box) = part.room ?? (part.middle, part.size);
+    final middle = holder.localTransform.transformed3(goal), eye = camera.position;
+    final perPoint = this.perPoint * (eye.z - middle.z) / eye.z, s = holder.scale.x;
     final x = (point.dx - size.width / 2) * perPoint, y = eye.y - (point.dy - size.height / 2) * perPoint - middle.y;
     final broad = math.max(box.x, box.z) * s / 2 + .02;
     return x.abs() < broad && y.abs() < box.y * s / 2 + .02;

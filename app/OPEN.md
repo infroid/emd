@@ -30,12 +30,12 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 - The pictures of the body: 27 objects (`design-system/art/set_anatomy.py`) and the shapes on the body map (`BodyShape`). They follow the plates of
   Gray's Anatomy (1918) where one is named, and what is commonly drawn elsewhere. No clinician has looked at them yet.
-- The body in 3D (`packages/emd_body3d`), woman and man, six views, each part in a simple and in a true form. Shape and place follow BodyParts3D
-  and the Human Reference Atlas. What to look at first is the true form of what we drew ourselves: thyroid, inner ear, broad back muscle,
-  straight belly muscle, temple and chewing muscles, spinal cord and main nerves, and the colours and fine skin of all true parts. Then:
-  whether the simple organs are too simple somewhere, his bones and muscles fitted to her, the plain names of all parts, what is missing
-  (muscles of the face, lymph nodes of arms and legs), what only shows when asked for (thymus, milk glands, testicles), and whether showing
-  the last measured pulse as a beating heart can mislead.
+- The body in 3D (`packages/emd_body3d`), woman and man, seven views, each part in a simple and in a true form. Shape and place follow BodyParts3D
+  and the Human Reference Atlas. What to look at first is the true form of what we drew ourselves (about 100 parts: muscles of the face, nerves,
+  lymph system, joint bands, insides of eye, ear, nose and throat, small glands; the list is in `design-system/art/body3d/README.md`), and
+  the colours and fine skin of all true parts. Then: whether the simple organs are too simple somewhere, his bones and muscles fitted to her,
+  the plain names of all parts, what is left out, what only shows when asked for, and whether showing the last measured pulse as a beating
+  heart can mislead.
 - Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
 - Very high and very low readings. The code only knows the dial of a measure (`isOffDial`, `isFarOff`): a value outside of it is asked for
   once more, and then the app offers "Measure again", the doctor and 112. It names no illness and no amount. Oxygen has no lower end yet.

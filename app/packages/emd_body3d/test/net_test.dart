@@ -6,6 +6,8 @@ import 'package:emd_body3d/emd_body3d.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math.dart';
 
+import 'whole_body.dart';
+
 BodyNet read(BodyFigure figure, BodyNetKind kind) =>
     BodyNet.read(kind, ByteData.sublistView(File('assets/${figure.letter}_${kind.name}.body').readAsBytesSync()));
 
@@ -70,41 +72,58 @@ void main() {
                   ByteData.sublistView(file.readAsBytesSync()),
                   mirrored: part.mirrored,
                 );
-            final low = Vector3.all(9), high = Vector3.all(-9);
+            final low = Vector3.all(9), high = Vector3.all(-9), least = Vector3.all(9), most = Vector3.all(-9);
+            final stand = part.stand(1).asRotationMatrix();
             for (var i = 0; i < truth.points.length; i += BodyNet.wide) {
               final p = lies.transformed3(Vector3(truth.points[i], truth.points[i + 1], truth.points[i + 2]));
               Vector3.min(low, p, low);
               Vector3.max(high, p, high);
+              final turned = stand.transformed(p);
+              Vector3.min(least, turned, least);
+              Vector3.max(most, turned, most);
             }
             // the walls of the deep folds of the brain are narrow
             expect(litFromBehind(truth), lessThan(part.name == 'Brain' ? 4 : 2), reason: '$kind $part has dark spots');
+            if (part.room case (final middle, final size)?) {
+              expect((most - least - size).length, lessThan(.002), reason: '$kind $part stands otherwise on its page');
+              expect(((least + most) / 2 - stand.transformed(middle)).length, lessThan(.002), reason: '$kind $part');
+            }
             final far = (low + high) / 2 - part.middle, room = part.size.length;
-            expect(far.length, lessThan(room * .2), reason: '$kind $part lies beside its place');
+            if ((high - low).length > room * 1.4 + .004) {
+              // it comes with a pale neighbour, a head or a bone, and lies within that
+              final wide = Vector3.all(.02 + .04 * room), box = Aabb3.minMax(low - wide, high + wide);
+              expect(part.room, isNotNull, reason: '$kind $part is too large');
+              expect(box.containsAabb3(part.box), isTrue, reason: '$kind $part lies outside of its true form');
+              continue;
+            }
+            expect(
+              far.length,
+              lessThan(room * (part.room == null ? .2 : .35)),
+              reason: '$kind $part lies beside its place',
+            );
             // the small bones of the toes are thicker in the simple body, so that one sees them
-            expect((high - low).length, inInclusiveRange(room * .7 - .004, room * 1.4 + .004), reason: '$kind $part');
+            expect((high - low).length, greaterThan(room * .7 - .004), reason: '$kind $part');
           }
         }
       });
 
-      test('has all its organs', () {
-        final there = {for (final p in nets[BodyNetKind.organs]!.parts) p.name};
-        expect(
-          there,
-          containsAll([
-            'Brain',
-            'Eyes',
-            'Ears',
-            'Mouth and tongue',
-            'Saliva glands',
-            'Tonsils',
-            'Voice box',
-            'Thyroid',
-            'Windpipe', //
-            'Lungs', 'Heart', 'Thymus', 'Food pipe', 'Stomach', 'Liver', 'Gallbladder', 'Pancreas', 'Spleen',
-            'Small bowel', 'Large bowel', 'Kidneys', 'Adrenal glands', 'Urine pipes', 'Bladder',
-            if (figure.letter == 'f') 'Womb and ovaries' else 'Prostate and seed glands',
-          ]),
-        );
+      test('nothing is missing: every organ, joint, vessel, nerve and node of a full list is there', () {
+        final there = {
+          for (final net in nets.values)
+            for (final p in net.parts) p.name,
+        };
+        final her = figure.letter == 'f';
+        expect({...wholeBody, ...her ? ofWomen : ofMen}.difference(there), isEmpty);
+        expect((her ? ofMen : ofWomen).intersection(there), isEmpty);
+      });
+
+      test('no name stands twice in a view', () {
+        for (final MapEntry(key: kind, value: net) in nets.entries) {
+          final seen = <String>{};
+          for (final p in net.parts) {
+            expect(seen.add('$p ${p.medical}'), isTrue, reason: '${kind.name}: $p');
+          }
+        }
       });
 
       test('left is on the left of the person, and what comes in pairs is there twice', () {
@@ -150,13 +169,26 @@ void main() {
     });
   }
 
-  test('some parts stay out of the way until someone asks for them', () {
-    for (final (figure, names) in [
-      (BodyFigure.one, {'Thymus', 'Milk glands'}),
-      (BodyFigure.two, {'Thymus', 'Testicles'}),
+  test('the app takes every file along', () {
+    final listed = File('pubspec.yaml').readAsStringSync();
+    for (final file in Directory('assets').listSync().whereType<File>().where((f) => !f.path.endsWith('.fmat'))) {
+      expect(listed, contains('- ${file.path}\n'));
+    }
+  });
+
+  test('some parts stay out of the way until someone asks for them, and the view stays as it was', () {
+    for (final (figure, own) in [
+      (BodyFigure.one, {'Womb and ovaries'}),
+      (BodyFigure.two, {'Prostate and seed glands'}),
     ]) {
       final net = read(figure, BodyNetKind.organs), away = net.parts.where((p) => p.hidden);
-      expect({for (final p in away) p.name}, names);
+      expect(
+        {
+          for (final p in net.parts)
+            if (!p.hidden) p.name,
+        },
+        {...shownOrgans, ...own},
+      );
       expect(net.shown, away.map((p) => p.firstFace).reduce(min) * 3, reason: 'they come last');
     }
   });

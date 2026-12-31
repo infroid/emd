@@ -30,6 +30,7 @@ flutter:
     - assets/f_bones.body
     - assets/f_vessels.body
     - assets/f_nerves.body
+    - assets/f_lymph.body
     - assets/m_person.body
     - assets/m_person.jpg
     - assets/m_glass.body
@@ -38,6 +39,7 @@ flutter:
     - assets/m_bones.body
     - assets/m_vessels.body
     - assets/m_nerves.body
+    - assets/m_lymph.body
     - assets/true/
     - flutter_scene_generated/
     - path: flutter_scene_generated/metal_ios/

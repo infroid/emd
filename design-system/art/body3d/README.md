@@ -6,8 +6,8 @@ Makes the files in `app/packages/emd_body3d/assets`:
 |---|---|
 | `f_person`, `m_person` | the woman and the man, a net and one picture on it |
 | `*_glass` | the same figure without folds, for the body of glass |
-| `*_organs`, `*_bones`, `*_muscles`, `*_vessels`, `*_nerves` | what lies inside, simple and friendly, about 420 parts per figure that can be touched |
-| `true/*` | each of these parts once more, as measured, in fine detail: 270 files for both figures. Of most pairs only the left one, the app mirrors it. Many large vessels have both, they are not alike (`OWN_RIGHT` in `names.py`) |
+| `*_organs`, `*_bones`, `*_muscles`, `*_vessels`, `*_nerves`, `*_lymph` | what lies inside, simple and friendly, about 590 parts per figure, a hundred of them only in the list |
+| `true/*` | each of these parts once more, as measured, in fine detail: 394 files for both figures. Of most pairs only the left one, the app mirrors it. Many large vessels have both, they are not alike (`OWN_RIGHT` in `names.py`) |
 
 The simple form may bend the truth a little so that one likes to look at it. The true form may not: its shape comes from measured models.
 
@@ -18,7 +18,7 @@ The simple form may bend the truth a little so that one likes to look at it. The
 | Part | Source | Licence |
 |---|---|---|
 | Bones, muscles, vessels, most organs: one measured man | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/) 4.0 (DBCLS) | CC BY 4.0 |
-| Womb, tubes, ovaries, vagina, milk glands, shape of her hip bones, tonsils, large saliva glands; brain, lungs and liver in detail | [Human Reference Atlas](https://humanatlas.io) (HuBMAP, NIH) | CC BY 4.0 |
+| Womb with its vessels and bands, tubes, ovaries, vagina, milk glands, shape of her hip bones, tonsils, large saliva glands, fat apron of the belly, one lymph node cut open; brain with its inner parts, lungs and liver in detail | [Human Reference Atlas](https://humanatlas.io) (HuBMAP, NIH) | CC BY 4.0 |
 | What no free model holds | drawn by us after the textbook, see below | ours |
 | The net that carries the inside into the two people | [Anny](https://github.com/naver/anny) (Naver Labs). Never its part "smplx", that one is not for commercial use | Apache-2.0, shapes CC0 |
 | The two people as pictures | drawn from our own text (`people/people.json`) by FLUX.2 klein 4B | model Apache-2.0 |
@@ -26,9 +26,20 @@ The simple form may bend the truth a little so that one likes to look at it. The
 
 The app has to show the credit line: `bodyCredit` in `emd_body3d`. The two people are made up and look like no real person.
 
-**Drawn by us:** the simple lungs, thyroid, inner ear, broad back muscle, straight belly muscle, temple and chewing muscles, spinal cord, the
-nerves of spine, ribs, arms and legs, vagus and phrenic nerve, and the neck vessels between thyroid and skull. The nerves run along the bones
-and arteries that textbooks name as their neighbours. They show the way, not every branch.
+**Drawn by us** on and between the measured parts, the way textbooks such as Gray's Anatomy (1918) describe them. `ours` in `outer.py` and the
+makers behind it, and `drawn.py`:
+
+| | |
+|---|---|
+| Muscles | all of the face and scalp, chewing and temple muscles, broad back muscle, straight belly muscle, the two inner layers of the belly, square muscle of the lower back, short toe lifter |
+| Nerves | all but brain and seeing nerves: spinal cord, spine, ribs, arms, legs, head, skin, vagus, the chain beside the spine |
+| Vessels | brain veins, vessels of face and neck, those of the ovaries, a picture of the smallest ones |
+| Lymph | all nodes, vessels and both ducts. Only the open node is measured |
+| Joints | the bands of shoulder, elbow, wrist, hip and ankle, the long band of the spine. The knee is measured |
+| Organs | the simple lungs, thyroid, the four small glands on it, ear from the drum inwards, insides of the eye, nose and throat, air rooms of the face, tear ducts, linings of heart, lungs and belly, the fold that holds the bowel, the sheets in the skull, pea glands, her urine outlet, skin, nail, marrow |
+
+They show way, place and size, not every branch. A thin part stands on its page beside measured bones or organs, which are pale there
+(`BESIDE` in `rest.py` and `true.py`, colour `resting`), so that one sees where it lies.
 
 ## Make it again
 
@@ -38,7 +49,7 @@ Python 3.13 with `bpy`, `embreex`, `libigl`, `scipy`, `scikit-image`, `pillow`, 
 ```
 THE PEOPLE (people/)                                   THE INSIDE
 
-draw.py people.json work        front, in clothes      fetch.sh models           745 MB, only the first time
+draw.py people.json work        front, in clothes      fetch.sh models           750 MB, only the first time
    │  cut.py, shape.py          net of body and head      │
 fuse.py weights work f          one skin, in metres    pieces.py models work     the measured man, lighter
    │                                                      │
@@ -49,6 +60,7 @@ tint.py work f                  rough colours          fit.py work              
 draw.py work/paint_f.json work  body and head painted  organs.py, drawn.py       soft clay, still inside the man
    │                                                      │
 paint.py work f                 one picture on it         │
+   │                                                   rest.py models work       small and inner parts, lymph system
    │                                                      │
    ├── glass.py work f          body of glass             │
    └── wear.py work f ──────────────────────────────► layers.py models work     all of it in both people
@@ -59,7 +71,7 @@ paint.py work f                 one picture on it         │
                                                        ship.py work ../../../app/packages/emd_body3d/assets
 ```
 
-One part or one layer only: `true.py models work heart`, `layers.py models work f organs`, `ship.py work <assets> f`.
+One part or one layer only: `rest.py models work lymph`, `true.py models work heart`, `layers.py models work f organs`, `ship.py work <assets> f`.
 
 - `people/marks.json` holds what a person has marked by eye on each figure: joints, fingers, neck, where skin and cloth end, spots to calm.
   A new figure needs new marks. `painted` holds pairs of places, on the shape and on the picture of it (eyes, nose, mouth, ears): the painter
@@ -91,5 +103,8 @@ One part or one layer only: `true.py models work heart`, `layers.py models work 
 - The heads of the two people are larger than life, and so are eyes, brain and skull inside them.
 - The roots of the teeth are left out where the mouth stands alone. The colours of the true parts are ours, after the textbook.
 - Thin nerves are thicker, so that one sees them on a phone.
-- Missing: muscles of the face, lymph nodes of arms and legs, small nerves, the vessels of womb and ovaries. No free model holds them.
-- Not in the picture unless asked for: thymus, milk glands and testicles, they stand in the list. The outer sex organs are left out.
+- Smallest vessels, skin, nail, marrow and the open lymph node are far larger than life. In the body they are a small mark at their place.
+- Not in the picture unless asked for (`hidden`): what is small, lies inside another part or would cover others, such as the insides of the
+  brain, the joint bands or the heart sac. They stand in the list.
+- Left out on purpose: the outer sex organs, what only a pregnancy brings, and muscles, nerves and vessels too small to have a use here.
+- `whole_body.dart` in the tests of `emd_body3d` holds the full list. A part that gets lost on the way fails the test.

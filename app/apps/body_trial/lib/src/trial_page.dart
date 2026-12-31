@@ -14,7 +14,7 @@ import 'result.dart';
 import 'result_page.dart';
 import 'view_keys.dart';
 
-/// The body fills the page. At the foot stand the six views, at the top the name of what is out.
+/// The body fills the page. At the foot stand the seven views, at the top the name of what is out.
 class TrialPage extends StatefulWidget {
   const TrialPage({super.key});
 

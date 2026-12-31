@@ -15,7 +15,7 @@ enum BodyFigure {
 }
 
 /// One file of the body: one net with its parts.
-enum BodyNetKind { person, glass, muscles, bones, organs, vessels, nerves }
+enum BodyNetKind { person, glass, muscles, bones, organs, vessels, nerves, lymph }
 
 /// What one can look at. The face stays the same person in every view, so nobody meets a skull or a stranger.
 enum BodyLayer {
@@ -24,7 +24,8 @@ enum BodyLayer {
   bones([BodyNetKind.bones]),
   organs([BodyNetKind.organs]),
   vessels([BodyNetKind.vessels]),
-  nerves([BodyNetKind.nerves]);
+  nerves([BodyNetKind.nerves]),
+  lymph([BodyNetKind.lymph]);
 
   const BodyLayer(this.nets);
 
@@ -52,6 +53,8 @@ class BodyPart {
     this.truth,
     this.mirrored = false,
     this.lies,
+    this.room,
+    this.turn,
   });
 
   final BodyNetKind net;
@@ -79,7 +82,20 @@ class BodyPart {
   /// How the true form lies in this figure: it is turned, made as large, and moved to its place.
   final Matrix4? lies;
 
-  /// The room it takes, with what comes along.
+  /// The room its true form takes on the page when it is more than the simple one: a thin nerve comes with a pale head. Its middle lies in the body.
+  final (Vector3 middle, Vector3 size)? room;
+
+  /// How it turns on its way to the page, until it stands upright with its best side in front: a hand hangs with its side to the front, and there
+  /// it shows its palm. The line round which it turns, as long as the angle.
+  final Vector3? turn;
+
+  /// The same as a rotation: 0 as it lies in the body, 1 as it stands on its page.
+  Quaternion stand(double way) => switch (turn) {
+    final round? => Quaternion.axisAngle(round.normalized(), round.length * way),
+    null => Quaternion.identity(),
+  };
+
+  /// The room it takes in the body, with what comes along.
   final box = Aabb3();
   Vector3 get middle => box.center;
   Vector3 get size => box.max - box.min;

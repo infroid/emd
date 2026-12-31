@@ -17,11 +17,13 @@ from scipy.ndimage import gaussian_filter, maximum_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 
 import clay3d as clay
 from clay3d import linear
 from organs import TISSUE, Man, Made, merged, pipe, round_
+from shapes import flesh, leaf
 
 TISSUE |= {"nerve": "#F3C64B", "cord": "#F6D67E", "artery": "#F27F7B", "vein": "#8F97EA"}
 
@@ -172,16 +174,40 @@ def straight_belly(b: Man) -> Made:
 
 
 def chewing(b: Man) -> tuple[Made, Made]:
-    """Temporalis: a fan on the temple down to the jaw. Masseter: from the cheekbone arch to the corner of the jaw."""
-    skull = b.get(r"left (parietal|temporal|zygomatic) bone|frontal bone|sphenoid|mandible$|left maxilla")
-    side = lambda p: np.broadcast_to(np.array([1.0, 0, 0]), p.shape)
-    k = np.linspace(-0.12, np.pi * 0.98, 24)
-    rim = np.stack([0.055 + 0 * k, 1.552 + 0.040 * np.sin(k), 0.096 + 0.050 * np.cos(k)], 1)
-    foot = np.array([[0.050, 1.512, 0.132], [0.050, 1.512, 0.120]])
-    temple = sheet(b, rim, foot, side, skull, lambda u, t: 0.0008 + 0.0040 * ramp(0, 0.35, t) * (0.4 + 0.6 * np.sin(np.pi * u) ** 0.5), (1.2, 1.4), (26, 20), lambda u, t: ramp(0.0, 0.22, t) * ramp(0, 0.2, 1 - t))
-    top = np.array([[0.060, 1.519, 0.145], [0.060, 1.524, 0.112]])
-    low = np.array([[0.046, 1.450, 0.128], [0.046, 1.462, 0.108]])
-    cheek = sheet(b, top, low, side, skull, lambda u, t: 0.0008 + 0.0085 * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.6 * np.sin(np.pi * np.clip(t * 0.86 + 0.10, 0, 1)) ** 0.7, (1.5, 1.5), (13, 20), lambda u, t: ramp(0, 0.18, t) * ramp(0, 0.10, 1 - t))
+    """Temporalis: a fan on the temple that goes down behind the cheekbone arch to the tip of the jaw. Masseter: from the arch to the corner of
+    the jaw. Places are (z, y), seen from his left."""
+    bones = b.get(r"^left (parietal|temporal|zygomatic) bone$|^(frontal|sphenoid) bone$|^mandible$")
+    scene = EmbreeScene()
+    TriangleMesh(scene, bones[0][bones[1]].astype("f4"))
+
+    def hit(q):
+        p = np.stack([np.full(q.shape[:-1], 0.4), q[..., 1], q[..., 0]], -1).reshape(-1, 3).astype("f4")
+        return 0.4 - scene.run(p, np.tile(np.array([-1, 0, 0], "f4"), (len(p), 1)), query="DISTANCE").reshape(q.shape[:-1])
+
+    def grid(many):
+        return np.meshgrid(np.linspace(0, 1, many[0]), np.linspace(0, 1, many[1]), indexing="ij")
+
+    at = lambda x, q: np.stack([x, q[..., 1], q[..., 0]], -1)  # noqa: E731
+    u, t = grid((34, 30))
+    k = np.linspace(-0.30, np.pi * 1.10, 34)
+    rim = np.stack([0.099 + np.where(np.cos(k) > 0, 0.044, 0.050) * np.cos(k), 1.548 + 0.044 * np.sin(k)], 1)
+    v = np.linspace(0, 1, 34)[:, None]
+    gate = np.array([0.142, 1.517]) * (1 - v) + np.array([0.104, 1.520]) * v
+    foot = np.array([0.139, 1.492]) * (1 - v) + np.array([0.128, 1.491]) * v
+    q = CubicSpline([0, 0.72, 1], np.stack([rim, gate, foot]), axis=0)(np.linspace(0, 1, 30)).transpose(1, 0, 2)
+    on = gaussian_filter(np.where(q[..., 1] > 1.523, hit(q), 0.050), (1.2, 1.2), mode="nearest")
+    thick = (0.0010 + 0.0052 * ramp(0, 0.45, t)) * (0.45 + 0.55 * np.sin(np.pi * u) ** 0.5) * (1 + 0.07 * np.cos(2 * np.pi * 9 * u))
+    behind = ramp(0.55, 0.74, t)  # there the arch lies over it
+    outer = (on + 0.0006 + thick) * (1 - behind) + (0.0535 - 0.0045 * ramp(0.74, 1, t)) * behind
+    temple = leaf(at(outer, q), at(np.minimum(on + 0.0004, outer - 0.0010) * (1 - behind) + (outer - 0.0042) * behind, q), flesh(ramp(0.0, 0.14, t) * ramp(0, 0.30, 1 - t)))
+    u, t = grid((22, 26))
+    top = np.array([0.144, 1.4905]) * (1 - u[..., None]) + np.array([0.108, 1.4985]) * u[..., None]
+    low = np.array([0.121, 1.4425]) * (1 - u[..., None]) + np.array([0.0965, 1.4570]) * u[..., None]
+    q = top * (1 - t[..., None]) + low * t[..., None]
+    base = 0.0605 * (1 - ramp(0, 1, t)) + 0.0425 * ramp(0, 1, t)  # its deep side, from the arch to the jaw
+    body = np.sin(np.pi * np.clip(t * 0.9 + 0.07, 0, 1)) ** 0.7 * np.sin(np.pi * np.clip(u * 0.96 + 0.02, 0, 1)) ** 0.5
+    outer = base + 0.0012 + 0.0075 * body * (1 + 0.06 * np.cos(2 * np.pi * 5 * u))
+    cheek = leaf(at(outer, q), at(base - 0.0022 * body, q), flesh(ramp(0, 0.26, t + 0.05 * np.cos(2 * np.pi * 3 * u)) * ramp(0, 0.12, 1 - t)))
     return temple, cheek
 
 
@@ -244,6 +270,20 @@ def canal(b: Man) -> np.ndarray:
     return np.stack([0 * at, at, line(np.clip(at, ys.min(), ys.max()))], 1)
 
 
+def exits(b: Man, c: np.ndarray) -> list[np.ndarray]:
+    """Where each nerve leaves on his left, C1 to S3: between two vertebrae, beside the canal."""
+    v = c[:, :3]
+    holes = [np.array([0.019, 1.470, 0.062]), np.array([0.021, 1.452, 0.062])]  # C1, C2
+    holes += [np.array([0.017 if i < 5 else 0.016 if i < 17 else 0.020, (v[i, 1] + v[i + 1, 1]) / 2, (v[i, 2] + v[i + 1, 2]) / 2 + 0.004]) for i in range(len(v) - 1)]
+    holes += [np.array([0.020, v[-1, 1] - 0.024, v[-1, 2] + 0.002])]  # below L5
+    sac = b.get("^sacrum$")[0]
+    for i in range(3):
+        yy = 0.893 - 0.022 * i
+        s = sac[(np.abs(sac[:, 1] - yy) < 0.004) & (np.abs(sac[:, 0] - 0.022) < 0.006)]
+        holes.append(np.array([0.022 - 0.002 * i, yy, s[:, 2].max() + 0.001]))
+    return holes
+
+
 def nerves(b: Man) -> dict[str, tuple[str, str, Made]]:
     g, c = Guide(b), canal(b)
     print("  canal mm", (1000 * c[:, 1:]).round(0).tolist())
@@ -259,16 +299,7 @@ def nerves(b: Man) -> dict[str, tuple[str, str, Made]]:
     cord = pipe(path, r, "cord", 14)
     out = {"cord": ("Spinal cord", "Spinal cord", cord)}
 
-    # Where each nerve leaves: between two vertebrae, beside the canal.
-    v = c[:, :3]
-    holes = [np.array([0.019, 1.470, 0.062]), np.array([0.021, 1.452, 0.062])]  # C1, C2
-    holes += [np.array([0.017 if i < 5 else 0.016 if i < 17 else 0.020, (v[i, 1] + v[i + 1, 1]) / 2, (v[i, 2] + v[i + 1, 2]) / 2 + 0.004]) for i in range(len(v) - 1)]
-    holes += [np.array([0.020, v[-1, 1] - 0.024, v[-1, 2] + 0.002])]  # below L5
-    sac = b.get("^sacrum$")[0]
-    for i in range(3):
-        yy = 0.893 - 0.022 * i
-        s = sac[(np.abs(sac[:, 1] - yy) < 0.004) & (np.abs(sac[:, 0] - 0.022) < 0.006)]
-        holes.append(np.array([0.022 - 0.002 * i, yy, s[:, 2].max() + 0.001]))
+    holes = exits(b, c)
     print("  nerves leaving", len(holes), "(C1 to S3)")
     segs = np.r_[np.linspace(1.478, 1.372, 8), np.linspace(1.355, 1.110, 12), np.linspace(1.098, 1.062, 5), np.linspace(1.055, 1.036, 3)]
     on = lambda yy: np.array([np.interp(yy, path[::-1, 1], path[::-1, i]) for i in range(3)])
@@ -348,7 +379,7 @@ def nerves(b: Man) -> dict[str, tuple[str, str, Made]]:
     fa, fe, ti, fi_ = "left femoral artery", "left femur", "left tibia", "left fibula"
     groin = g.at(fa, 0.812)[0] + [0.014, 0, 0.001]
     lum = [np.array([0.052, 0.965, 0.066]), np.array([0.068, 0.905, 0.082]), np.array([0.072, 0.860, 0.108])]
-    start = [nerve([holes[k] + [0.006, -0.008, 0.002], lum[0] + [-0.006, 0.016 * (22 - k), 0], lum[1], lum[2]], 0.0016, 0.0019, 7) for k in (20, 21, 22)]
+    start = [nerve([holes[k] + [0.006, -0.008, 0.002], lum[0] + [-0.006, 0.016 * (22.5 - k), 0], lum[1], lum[2]], 0.0016, 0.0019, 7) for k in (21, 22, 23)]
     thigh = nerve([lum[2], groin, *g.by(fa, (0.770, 0.735), 0.012, 0.0)], 0.0032, 0.0024)
     fan = [nerve([g.at(fa, 0.735)[0] + [0.012, 0, 0], *g.by(fa, (0.690,), a, z), [x, 0.600, zz], [x2, 0.500, zz2]], 0.0014, 0.0007, 6) for a, z, x, zz, x2, zz2 in ((0.028, 0.004, 0.092, 0.140, 0.094, 0.138), (0.040, 0.0, 0.124, 0.122, 0.128, 0.108), (0.018, 0.002, 0.062, 0.128, 0.056, 0.120))]
     saph = nerve([g.at(fa, 0.735)[0] + [0.010, 0, 0], *g.by(fa, (0.690, 0.640, 0.590, 0.540), 0.008, 0.003), [0.043, 0.470, 0.092], [0.034, 0.400, 0.086], [0.036, 0.330, 0.090], [0.040, 0.220, 0.092], [0.042, 0.110, 0.084], [0.044, 0.030, 0.086], [0.046, -0.020, 0.112]], 0.0014, 0.0008)

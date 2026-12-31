@@ -157,6 +157,17 @@ class BodyNet {
         final List<dynamic> m => Matrix4.fromList([for (final x in m) (x as num).toDouble()]),
         _ => null,
       },
+      room: switch (p['room']) {
+        final List<dynamic> r => (
+          Vector3.array([for (final x in r.take(3)) (x as num).toDouble()]),
+          Vector3.array([for (final x in r.skip(3)) (x as num).toDouble()]),
+        ),
+        _ => null,
+      },
+      turn: switch (p['turn']) {
+        final List<dynamic> t => Vector3.array([for (final x in t) (x as num).toDouble()]),
+        _ => null,
+      },
     );
   }
 

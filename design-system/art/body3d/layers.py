@@ -29,8 +29,8 @@ from pack import in_order  # noqa: E402
 SKULL = set("frontal parietal occipital temporal sphenoid ethmoid maxilla mandible zygomatic nasal lacrimal palatine vomer concha tooth hyoid cartilage".split())
 PALE = ("tendon", "retinac", "iliotib", "linea alba", "interosseous membrane", "ligament")
 TEETH = ("Incisors", "Canines", "Premolars", "Molars")
-SHADE = {"bones": 0.030, "muscles": 0.016, "vessels": 0.010, "organs": 0.028, "nerves": 0.012}
-LAYERS = ("muscles", "bones", "organs", "vessels", "nerves")
+SHADE = {"bones": 0.030, "muscles": 0.016, "vessels": 0.010, "organs": 0.028, "nerves": 0.012, "lymph": 0.012}
+LAYERS = ("muscles", "bones", "organs", "vessels", "nerves", "lymph")
 
 
 def ways(v, f, like=None):
@@ -49,19 +49,22 @@ class Pile:
     def __init__(self) -> None:
         self.parts: dict[tuple, list] = {}
 
-    def add(self, plain, medical, where, v, f, n, c, hidden=False) -> None:
-        self.parts.setdefault((plain, where), [medical, hidden, []])[2].append((v, f, n, c))
+    def add(self, plain, medical, where, v, f, n, c, hidden=False, his=None, **more) -> None:
+        """`his`: where the same points lie in the measured man. From that follows how the true form lies here."""
+        self.parts.setdefault((plain, where), [medical, hidden, [], more])[2].append((v, f, n, c, his))
 
     def net(self):
         vs, fs, ns, cs, parts, seen, tris = [], [], [], [], [], 0, 0
         rank = lambda x: (x[1][1], ("Skull", "Jaw").index(x[0][0]) if x[0][0] in ("Skull", "Jaw") else 2 if x[1][0] in TEETH else 3)  # noqa: E731
-        for (plain, where), (medical, hidden, many) in sorted(self.parts.items(), key=rank):
+        for (plain, where), (medical, hidden, many, more) in sorted(self.parts.items(), key=rank):
             v = np.concatenate([m[0] for m in many])
             f = np.concatenate([m[1] + o for m, o in zip(many, np.cumsum([0, *(len(m[0]) for m in many)]))])
             n, c = (np.concatenate([m[k] for m in many]) for k in (2, 3))
+            if all(m[4] is not None for m in many):
+                more = more | {"fit": fit(np.concatenate([m[4] for m in many]).astype(float), v)}
             order, f = in_order(v, f)
             v, n, c = v[order], n[order], c[order]
-            parts.append({"name": plain, "medical": medical, **({"side": where} if where else {}), **({"hidden": True} if hidden else {}), "faces": [tris, len(f)], "points": [seen, len(v)]})
+            parts.append({"name": plain, "medical": medical, **({"side": where} if where else {}), **({"hidden": True} if hidden else {}), **more, "faces": [tris, len(f)], "points": [seen, len(v)]})
             vs.append(v), ns.append(n), cs.append(c), fs.append(f + seen)
             seen += len(v)
             tris += len(f)
@@ -112,23 +115,23 @@ def pieces(work: Path, w: Warp, sex: str):
             tone = {"bone": "#D6E5EF" if "cartilage" in low or "disk" in low else "#F8ECD8", "tooth": "#FFFDF8", "artery": "#F27F7B", "vein": "#8F97EA"}[blood(plain, kind)]
             c = np.repeat(linear(tone)[None], len(v), 0)
         layer = {"bone": "bones", "tooth": "bones", "muscle": "muscles"}.get(kind, "vessels")
-        piles[layer].add(plain, medical, side(plain, a["name"], d["v"][s][:, 0].mean()), v, f, ways(v, f), c)
+        piles[layer].add(plain, medical, side(plain, a["name"], d["v"][s][:, 0].mean()), v, f, ways(v, f), c, his=d["v"][s])
     for i in shell:
         k = f"skull{i}"
         v = w.under(w(drawn[k + "_v"]), 0.0028)
-        piles["bones"].add("Skull", "Cranium", "", v, drawn[k + "_f"], ways(v, drawn[k + "_f"]), drawn[k + "_c"])
+        piles["bones"].add("Skull", "Cranium", "", v, drawn[k + "_f"], ways(v, drawn[k + "_f"]), drawn[k + "_c"], his=drawn[k + "_v"])
     for k, (plain, medical, layer) in told.items():
         v = w(drawn[k + "_v"])
         v = w.under(v, np.where((drawn[k + "_n"] * w.depth(v)[2]).sum(1) < -0.2, 0.0036, 0.0022))
         name, _, where = plain.partition(", ")
-        piles[layer].add(name, medical, where.capitalize(), v, drawn[k + "_f"], ways(v, drawn[k + "_f"]), drawn[k + "_c"])
+        piles[layer].add(name, medical, where.capitalize(), v, drawn[k + "_f"], ways(v, drawn[k + "_f"]), drawn[k + "_c"], his=drawn[k + "_v"])
     return piles
 
 
 def organs(work: Path, src: Path, w: Warp, sex: str, piles) -> None:
     o = np.load(work / "organs.npz")
     for k in sorted({x[:-2] for x in o.files}):
-        if k in (("male", "urethra_m") if sex == "f" else ("female",)) or k == "diaphragm":  # it stands with the muscles, here it would hide the liver
+        if k in ("urethra_m", "diaphragm", "male" if sex == "f" else "female"):  # rest.py has the first, the second stands with the muscles
             continue
         v, f, c = w(o[k + "_v"]), o[k + "_f"], o[k + "_c"]
         if k == "eyes":
@@ -145,10 +148,9 @@ def organs(work: Path, src: Path, w: Warp, sex: str, piles) -> None:
         own = clay.shade(v, n, [(v, f)], 0.012, 48)
         c = c * (0.62 + 0.38 * own[:, None] ** 1.2) * np.array([1, 1, 1])
         plain, medical = ORGANS[k]
-        if k in ("male", "urethra_m"):  # what lies outside the belly would stick through the shorts
-            hip = json_bone(work, sex, "upperleg01.L")[1]
+        if k == "male":  # what lies outside the belly would stick through the shorts
             _, whose = connected_components(coo_matrix((np.ones(3 * len(f)), (f.ravel(), np.roll(f, 1, 1).ravel())), shape=(len(v), len(v))), directed=False)
-            low = np.bincount(whose, v[:, 1]) / np.bincount(whose) < hip - 0.045
+            low = np.bincount(whose, o[k + "_v"][:, 1]) / np.bincount(whose) < 0.74  # metres, as he was measured
             out = low[whose[f[:, 0]]]
             for part, (name, latin), hidden in ((f[out], ORGANS["testes"], True), (f[~out], (plain, medical), False)):
                 if len(part):
@@ -160,9 +162,41 @@ def organs(work: Path, src: Path, w: Warp, sex: str, piles) -> None:
             piles["nerves"].add(plain, medical, "", v, f, n, c)
         if k == "heart":
             piles["vessels"].add(plain, medical, "", v, f, n, c)
+        if k in ("spleen", "thymus", "tonsils"):
+            piles["lymph"].add(plain, medical, "", v, f, n, c)
     if sex == "f":
         v, f, n, c = breasts(src, w)
         piles["organs"].add(*ORGANS["breasts"], "", v, f, n, c, hidden=True)
+
+
+def fit(p: np.ndarray, q: np.ndarray) -> list[float]:
+    """Size, turn and place that carry the points p best onto q. Sixteen numbers, column by column."""
+    mp, mq = p.mean(0), q.mean(0)
+    u, g, vt = np.linalg.svd((p - mp).T @ (q - mq))
+    keep = np.array([1, 1, np.sign(np.linalg.det(u @ vt))])
+    R, s, m = (u @ np.diag(keep) @ vt).T, (g * keep).sum() / ((p - mp) ** 2).sum(), np.eye(4)
+    m[:3, :3], m[:3, 3] = s * R, mq - s * R @ mp
+    return [float(x) for x in m.T.ravel()]
+
+
+def rest(work: Path, w: Warp, sex: str, piles) -> None:
+    """What rest.py made: small and inner parts, and the lymph system."""
+    z, told = np.load(work / "rest.npz"), json.loads((work / "rest.json").read_text())
+    for k, a in told.items():
+        if a.get("sex", sex) != sex:
+            continue
+        his, f, n, c = (z[f"{k}_light_{x}"] for x in "vfnc")
+        his = his.astype(float)
+        if a["layer"] == "bones":
+            v = w.straight(his)
+        elif a["layer"] == "organs":
+            v = w.under(w(his), 0.0035)
+        else:
+            v = w(his)
+            if a["layer"] == "lymph":  # finer than a hair on a phone, so here it is thicker than life
+                v = v + ways(v, f) * 0.0011
+            v = w.under(v, np.where((n * w.depth(v)[2]).sum(1) < -0.2, 0.0036, 0.0022))
+        piles[a["layer"]].add(a["name"], a["medical"], a.get("side", ""), v, f, ways(v, f), c, a.get("hidden", False), his=his, **({"file": a["file"]} if "file" in a else {}))
 
 
 def over_heart(v: np.ndarray, f: np.ndarray, n: np.ndarray, heart: clay.Form, free: float = 0.003) -> np.ndarray:
@@ -196,11 +230,6 @@ def round_eyes(his: np.ndarray, v: np.ndarray, f: np.ndarray) -> np.ndarray:
         v = np.where(side_[:, None], (b + (his - a) * now / r) * (1 - far) + v * far, v)
         print(f"  eye: {r * 1000:.1f} mm in him, {now * 1000:.1f} mm here", flush=True)
     return v
-
-
-def json_bone(work: Path, sex: str, name: str) -> np.ndarray:
-    d = np.load(work / f"person_{sex}.npz")
-    return d["bones"][list(d["labels"]).index(name)]
 
 
 def breasts(src: Path, w: Warp):
@@ -259,6 +288,7 @@ if __name__ == "__main__":
         w = Warp(work, sex)
         piles = pieces(work, w, sex)
         organs(work, src, w, sex, piles)
+        rest(work, w, sex, piles)
         JOB |= {"work": work, "sex": sex, "piles": piles}
         with get_context("fork").Pool(3) as pool:
             for line in pool.imap(write, [k for k in LAYERS if k in sys.argv[3:] or not set(sys.argv[3:]) & set(LAYERS)]):

@@ -1,7 +1,7 @@
 name: emd_body_trial
 description: A small app to feel the movements of the 3D body on a real phone, before they go into the patient app.
 publish_to: none
-version: 0.3.0+3
+version: 0.4.0+4
 resolution: workspace
 
 environment:

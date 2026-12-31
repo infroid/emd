@@ -32,6 +32,8 @@ TISSUE = {
     "small": "#F8C6AE", "duodenum": "#F3B08F", "large": "#E8997F", "taenia": "#F4BDA4", "appendix": "#E07F6B", "kidney": "#CB6F62", "ureter": "#F8E4CC", "adrenal": "#F4C76E", "bladder": "#F4CE9F",
     "womb": "#F09C98", "cervix": "#E98683", "tube": "#F6B9A6", "ovary": "#F6D9BE", "vagina": "#F0A8A0", "band": "#F8E3D4", "prostate": "#E9A58C", "vesicle": "#F2C9A6", "testis": "#F3D2BC",
     "breast_fat": "#F7DDA6", "lobe": "#F4A9A0", "duct": "#F8D9C0", "ear": "#E3AC87", "drum": "#F2D9CC", "canal": "#BFD6EE", "cochlea": "#F3C27E", "bone": "#F6E9D2",
+    "deep": "#D889A4", "valve": "#FFF3DF", "omentum": "#F7CB6B", "lining": "#F08F93", "node": "#A6D08A", "lymph": "#6FBF93", "skin": "#EDB68C", "true_skin": "#F2A08A", "fat": "#FBE08C",
+    "hair": "#4A342A", "nail": "#FCDAD3", "marrow": "#B4474C", "ligament": "#EBDDBB", "sweat": "#9CC7E8", "resting": "#E9E4E2",
 }  # fmt: skip
 
 

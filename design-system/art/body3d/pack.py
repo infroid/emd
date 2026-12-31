@@ -29,6 +29,12 @@ def steps(x: np.ndarray, unit: float) -> bytes:
     return small(np.diff(np.round(x / unit).astype(np.int64), axis=0, prepend=np.zeros((1, x.shape[1]), int)).ravel())
 
 
+def stand(turn: float = 0.0, tilt: float = 0.0) -> np.ndarray:
+    """How a part stands on its own page: turned so that his left comes to the front, then its top tipped to the front. Degrees."""
+    a, t = np.radians((turn, tilt))
+    return np.array([[1, 0, 0], [0, np.cos(t), -np.sin(t)], [0, np.sin(t), np.cos(t)]]) @ np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]])
+
+
 def in_order(v, f):
     """Neighbours follow each other: the phone draws that faster, and it packs smaller. Gives the order of the points and the new triangles."""
     q = v[f].mean(1)

@@ -9,6 +9,8 @@ views such as muscles, organs and bones. Completeness and looks come first. The 
 After the second one Aman asked for much better characters, like those of a good animated film, and for parts that are simple in the body and
 turn into the true, solid, detailed one when touched, with no person behind. The third trial app is made from that.
 
+After the third one Aman liked the look and asked for all organs. The fourth has them, with a view of its own for the lymph system.
+
 `docs/decisions.md` is not on this branch yet. Once both are on `main`, this goes there as a decision of its own.
 
 ## What was chosen, and why
@@ -19,11 +21,12 @@ turn into the true, solid, detailed one when touched, with no person behind. The
 | If that fails | `thermion_flutter` (Google Filament), then rows of pictures | The models stay the same | More size, or fixed views only |
 | Bones, muscles, vessels, organs | BodyParts3D, Japan: one measured man, carried into both figures | The only free model with everything from one body, so all parts fit each other | Credit line. She has his bones and muscles, fitted to her |
 | What a woman has, tonsils, large saliva glands | Human Reference Atlas of the NIH | Measured, reviewed by organ experts, free | From another person, laid in by its neighbours |
-| What neither holds | Drawn by us: lungs, thyroid, inner ear, four muscles, spinal cord, main nerves | No free model has them | Has to be looked at by a clinician first of all |
+| What neither holds | Drawn by us after the textbook: muscles of the face, nerves, lymph system, joint bands, insides of eye, ear, nose and throat ([full list](../../design-system/art/body3d/README.md)) | No free model has them under terms we can use | Has to be looked at by a clinician first of all |
 | The two people | Drawn from our own text by a free picture model (FLUX.2 klein 4B), made into a net (TripoSG), painted from eight sides | Looks like an animated film, free for business use, runs on our own machine | "Shape it like me" is no longer a matter of a few numbers: a figure for each build has to be made, or this one bent |
-| Two forms of each part | Simple and friendly in the body, true and detailed alone on the page | Nice to look at and exact, without a compromise between the two | 270 more files, about 12 MB |
-| Less scary | The head stays in every view, the body below it turns to glass, soft colours | A smile is calm to look at, a bare skull is not | The muscles of the face cannot be shown, and no free model has them |
-| Views | Person, muscles, bones, organs, vessels, nerves | One question at a time instead of all at once | Six keys on the page |
+| Two forms of each part | Simple and friendly in the body, true and detailed alone on the page | Nice to look at and exact, without a compromise between the two | 394 more files, about 23 MB |
+| Less scary | The head stays in every view, the body below it turns to glass, soft colours | A smile is calm to look at, a bare skull is not | In the body the muscles of the face are not to be seen. They stand on their own page, on a pale calm head |
+| Views | Person, muscles, bones, organs, vessels, nerves, lymph | One question at a time instead of all at once | Seven keys on the page |
+| Small and inner parts | In the list, not in the picture | The picture stays calm | One has to search for them |
 | Not used | Z-Anatomy | It would make our models share-alike | |
 | Paid services such as BioDigital | No | Price on request, page views limited, their look | |
 
@@ -47,12 +50,12 @@ These limits are targets, not measurements.
 
 | What | Result |
 |---|---|
-| Size, 31 December 2026 | about 29 MB on a phone, **well over the target**: the true forms 12, the two people with six views 10, shaders and light of the engine 4, its code 3 |
+| Size, 31 December 2026 | about 41 MB on a phone, **four times the target**: the true forms 23, the two people with seven views 11, shaders and light of the engine 4, its code 3. Before all organs were in it was 29 |
 | Pixel 7 | waits for Aman |
 | A cheaper phone | none to test yet |
 
 Ways to make it smaller, for stage 2: read a true form from our own server when its part is touched for the first time and keep it on the phone
-(the simple form is there meanwhile, so nobody waits), only one of the two people in the app, and leaving out the shaders and the picture of a
+(the simple form is there meanwhile, so nobody waits; saves 23), only one of the two people in the app, and leaving out the shaders and the picture of a
 sky that this body never uses, if the engine lets us.
 
 A browser in the cloud draws it, but without a graphics chip, so its speed says nothing.

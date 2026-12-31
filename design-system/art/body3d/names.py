@@ -15,7 +15,7 @@ BONES = [
     (r"^atlas", "Top neck bone", "Atlas, C1"),
     (r"^axis", "Second neck bone", "Axis, C2"),
     (r"^intervertebral disk", "Spine disks", "Intervertebral disks"),
-    (r"^sacrum", "Base of the spine", "Sacrum and coccyx"),
+    (r"^sacrum", "Tailbone and base of the spine", "Sacrum and coccyx"),
     (r"^coccyx", "Tailbone", "Coccyx"),
     (r"^hip bone", "Hip bone", "Ilium, ischium, pubis"),
     (r"^femur", "Thigh bone", "Femur"),

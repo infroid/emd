@@ -58,7 +58,9 @@ class _FindPageState extends State<FindPage> {
 List<Found> everyPart(BodyMotion motion) {
   final views = [
     motion.layer,
-    for (final v in const [BodyLayer.organs, BodyLayer.bones, BodyLayer.muscles, BodyLayer.vessels, BodyLayer.nerves])
+    for (final v in const [
+      BodyLayer.organs, BodyLayer.bones, BodyLayer.muscles, BodyLayer.vessels, BodyLayer.nerves, BodyLayer.lymph, //
+    ])
       if (v != motion.layer) v,
   ];
   final seen = <String>{};

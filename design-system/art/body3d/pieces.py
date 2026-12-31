@@ -45,6 +45,10 @@ RENAMED = {  # named after a vessel of another place: the name here says where t
     "FJ2346": "Set of digital arteries of right hand",
     "FJ2186": "Dorsal metatarsal vein of left foot",  # was: of the hand
     "FJ2199": "Dorsal metatarsal vein of right foot",
+    "FJ2100": "Perforating vein of left foot",  # was: of the thigh
+    "FJ2119": "Perforating vein of left foot",
+    "FJ2138": "Perforating vein of right foot",
+    "FJ2174": "Perforating vein of right foot",
 }
 
 

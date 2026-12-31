@@ -6,7 +6,7 @@ One view, `BodyView`, and one object that says where everything is, `BodyMotion`
 finger, keys ──► BodyMotion (springs, heartbeat, no drawing) ──► BodyScene (the model in the engine) ──► the page
 ```
 
-Six views of a woman and a man: person, muscles, bones, organs, vessels, nerves. Every part has two forms:
+Seven views of a woman and a man: person, muscles, bones, organs, vessels, nerves, lymph. Every part has two forms:
 
 | | In the body | Alone on the page |
 |---|---|---|
@@ -18,7 +18,9 @@ Six views of a woman and a man: person, muscles, bones, organs, vessels, nerves.
 1. The person keeps their head and face in every view. A body with a smile is calm to look at, a bare skull is not.
 2. Where one looks inside, the body below the neck turns to glass: a soft far side, a bright rim, and the parts in clear colours between.
 3. The body shows no intimate detail, dressed or as glass.
-4. A true part stands alone and is solid. No person behind it, nothing shines through.
+4. A true part stands alone and is solid. No person behind it, nothing shines through. Only a thin one, such as a nerve, has its bones beside
+   it, pale and just as solid (`BodyPart.room`), and what is best seen from the side turns to it on the way (`BodyPart.stand`).
+5. Small and inner parts are `hidden`: they stand in the list and not in the picture. `test/whole_body.dart` holds the full list.
 
 ## Rules of movement
 
