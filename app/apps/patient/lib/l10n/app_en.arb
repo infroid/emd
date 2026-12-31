@@ -4094,7 +4094,6 @@
   "pharmacySoldOut": "Not all in stock",
   "pharmacyAway": "away",
   "pharmacyReadyIn": "ready in about",
-  "pharmacyRated": "rated",
   "pharmacyInStock": "In stock",
   "pharmacyAgo": "{n, plural, =0{just now} =1{a minute ago} other{{n} min ago}}",
   "@pharmacyAgo": {

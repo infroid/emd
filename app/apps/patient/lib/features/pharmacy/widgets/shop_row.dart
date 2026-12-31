@@ -102,7 +102,6 @@ class ShopFacts extends StatelessWidget {
       children: [
         EmdFacts([
           where,
-          (context.say.number(shop.rating, decimals: 1), w.pharmacyRated),
           (w.pharmacyInStock, w.pharmacyAgo(checked < 0 ? 0 : checked)),
         ]),
         if (about.isNotEmpty) ...[const Gap(), Words.small(about.join(', '), center: true)],

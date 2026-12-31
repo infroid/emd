@@ -5398,9 +5398,6 @@ class AppWordsEn extends AppWords {
   String get pharmacyReadyIn => 'ready in about';
 
   @override
-  String get pharmacyRated => 'rated';
-
-  @override
   String get pharmacyInStock => 'In stock';
 
   @override

@@ -40,6 +40,13 @@ void main() {
     await phone.press(w.orderPerDay(3));
   }
 
+  testWidgets('a free bed on the map says what it has', (tester) async {
+    final phone = await openPhone(tester, const ProviderApp(role: StaffRole.nurse), size: _tall);
+    await phone.press(RegExp('Ward 24'));
+    await phone.press(RegExp('^302, Free'));
+    expect(find.textContaining('Bed 302, Free, Oxygen'), findsOneWidget);
+  });
+
   testWidgets('a sulfa medicine needs a reason in spite of a sulfa allergy', (tester) async {
     final phone = await openPhone(
       tester,

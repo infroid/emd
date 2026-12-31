@@ -8069,12 +8069,6 @@ abstract class AppWords {
   /// **'ready in about'**
   String get pharmacyReadyIn;
 
-  /// No description provided for @pharmacyRated.
-  ///
-  /// In en, this message translates to:
-  /// **'rated'**
-  String get pharmacyRated;
-
   /// No description provided for @pharmacyInStock.
   ///
   /// In en, this message translates to:

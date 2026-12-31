@@ -5331,9 +5331,6 @@ class AppWordsHi extends AppWords {
   String get pharmacyReadyIn => 'लगभग इतने में तैयार';
 
   @override
-  String get pharmacyRated => 'रेटिंग';
-
-  @override
   String get pharmacyInStock => 'स्टॉक में';
 
   @override

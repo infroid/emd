@@ -22,7 +22,13 @@ class _NuWardScreenState extends ConsumerState<NuWardScreen> with Picks {
 
   void _open(WardBed b) {
     if (b.name != null) return pick(b.no, 'nuBed');
-    if (b.state == PlaceState.cleaning) context.sheet<void>((_) => _CleanSheet(b.no));
+    if (b.state == PlaceState.cleaning) {
+      context.sheet<void>((_) => _CleanSheet(b.no));
+      return;
+    }
+    // the map of a phone has no room for what a free bed has, such as oxygen
+    final w = context.words;
+    context.toast([w.nurseBed(b.no), w.bedState(b.state.name), ?b.news].join(', '));
   }
 
   @override
