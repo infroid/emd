@@ -90,7 +90,12 @@ MUSCLES = [
 ]
 
 VESSELS = [
-    (r"aorta", "Main artery", "Aorta"),
+    (r"epigastric", "Trunk {}s", "Intercostal and lumbar {}s"),
+    (r"testicular", "Testicle {}", "Testicular {}"),
+    (r"azygos", "Back veins", "Azygos and hemiazygos veins"),
+    (r"median sacral", "Tailbone {}", "Median sacral {}"),
+    (r"brachiocephalic", "Arm and head {}", "Brachiocephalic {}"),
+    (r"aorta|(o)?esophageal artery|bronchial artery|c[o]?eliac", "Main artery", "Aorta"),
     (r"superior vena cava", "Upper main vein", "Superior vena cava"),
     (r"inferior vena cava", "Lower main vein", "Inferior vena cava"),
     (r"pulmonary (artery|trunk)", "Lung artery", "Pulmonary artery"),
@@ -99,31 +104,34 @@ VESSELS = [
     (r"hepatic|portal|caudate lobe|cystic", "Liver {}s", "Hepatic {}s"),
     (r"suprarenal", "Adrenal {}s", "Suprarenal {}s"),
     (r"renal|ureteric", "Kidney {}s", "Renal {}s"),
-    (r"splenic|splenial", "Spleen {}", "Splenic {}"),
+    (r"splenic", "Spleen {}", "Splenic {}"),
     (r"pancrea", "Pancreas {}s", "Pancreatic {}s"),
-    (r"testicular|ovarian|pudendal|uterine|vesical|penis|scrot", "Pelvic {}s", "Internal iliac branches"),
-    (r"gastric|gastroduoden|gastro-?epiploic|c[o]?eliac|(o)?esophageal", "Stomach {}s", "Gastric {}s"),
+    (r"pudendal|uterine|vesical", "Pelvic {}s", "Internal pudendal {}s"),
+    (r"gastric|gastroduoden|gastro-?epiploic", "Stomach {}s", "Gastric {}s"),
     (r"colic|ileal|jejunal|c[a]?ecal|appendic|ileocolic|mesenteric|sigmoid|rectal|colon", "Bowel {}s", "Mesenteric {}s"),
     (r"carotid", "Neck artery", "Carotid artery"),
-    (r"jugular", "Neck vein", "Jugular vein"),
+    (r"jugular", "Neck vein", "Internal jugular vein"),
     (r"ophthalmic", "Eye artery", "Ophthalmic artery"),
-    (r"cerebr|cerebell|callos|pontine|choroid|communicating|frontobasal|parietal|temporal|occipital|sulcus|basilar|thalam|prefrontal|paracentral|precune|angular|vermian|vertebral|spinal|central branch|labyrinthine", "Brain arteries", "Cerebral arteries"),
-    (r"intercostal|subcostal|internal thoracic|musculophrenic|azygos|hemiazygos|phrenic|lumbar|epigastric|lateral thoracic|costocervical", "Trunk {}s", "Intercostal and lumbar {}s"),
+    (r"cerebr|cerebell|callos|splenial|pontine|choroid|communicating|frontobasal|parietal|temporal|occipital|sulcus|basilar|thalam|prefrontal|paracentral|precune|angular|vermian|vertebral|spinal|central branch|labyrinthine", "Brain arteries", "Cerebral arteries"),
+    (r"intercostal|subcostal|internal thoracic|musculophrenic|phrenic|lumbar|epigastric|lateral thoracic|costocervical", "Trunk {}s", "Intercostal and lumbar {}s"),
     (r"segmental|lobar|lingular|bronchial|basal|subsuperior|pulmon", "Lung {}s", "Pulmonary {} branches"),
     (r"great saphenous|small saphenous", "Long skin vein of the leg", "Saphenous veins"),
     (r"foot|plantar|metatarsal|tarsal|pedis|arcuate|dorsal digital", "Foot {}s", "Pedal {}s"),
-    (r"palmar|digital|metacarpal|pollicis|indicis|carpal|of hand", "Hand {}s", "Palmar {}s"),
+    (r"palmar|digital|metacarpal|pollicis|indicis|carpal|of hand", "Hand {}s", "Palmar and digital {}s"),
     (r"radial artery", "Pulse artery at the wrist", "Radial artery"),
     (r"radial|ulnar|interosseous|antebrachial|median cubital", "Forearm {}s", "Radial and ulnar {}s"),
-    (r"brachiocephalic|subclavian|thyrocervical", "Collarbone {}", "Subclavian {}"),
+    (r"subclavian|thyrocervical", "Collarbone {}", "Subclavian {}"),
     (r"cephalic|basilic", "Skin veins of the arm", "Cephalic and basilic veins"),
     (r"brachial|collateral", "Upper arm {}", "Brachial {}"),
-    (r"axillary|circumflex humeral|scapular|thoraco|acromial|deltoid|pectoral|cervical|thyroid", "Shoulder {}s", "Axillary {} branches"),
+    (r"axillary|circumflex humeral|scapular|thoraco|acromial|deltoid|pectoral|cervical|thyroid", "Shoulder {}s", "Axillary and scapular {}s"),
     (r"femoral|perforating", "Thigh {}", "Femoral {}"),
     (r"popliteal|genicular", "Knee {}", "Popliteal {}"),
     (r"tibial|fibular", "Lower leg {}s", "Tibial and fibular {}s"),
     (r"iliac|gluteal|obturator|sacral|iliolumbar", "Hip {}s", "Iliac {}s"),
 ]
+
+# Where the veins of a place have another name than its arteries.
+OWN_NAME = {"Heart veins": "Cardiac veins", "Liver veins": "Hepatic and portal veins", "Forearm arteries": "Ulnar and interosseous arteries"}
 
 ORGANS = {
     "brain": ("Brain", "Cerebrum, cerebellum, brain stem"), "eyes": ("Eyes", "Eyeballs and optic nerves"), "tears": ("Tear glands", "Lacrimal glands"), "ears": ("Ears", "Outer, middle and inner ear"), "mouth": ("Mouth and tongue", "Tongue, palate, gums"),
@@ -141,9 +149,32 @@ def bare(name: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"\b(left|right)\b", "", name.lower())).strip()
 
 
-def side(name: str) -> str:
-    n = name.lower()
-    return "Left" if re.search(r"\bleft\b", n) else "Right" if re.search(r"\bright\b", n) else ""
+OF_ORGAN = r"coronary|conus|marginal|ventricular|pulmonary|lobe|bronch"  # right and left of the organ, not of the body
+WHOLE = {"Skull", "Main artery", "Nose cartilage", "Voice box cartilage", "Brain arteries", "Heart veins", "Back veins", "Spleen artery", "Spleen vein"}  # in one piece, like the vessels of the belly
+WHOLE |= {f"{organ} {kind}" for organ in ("Bowel", "Liver", "Pancreas", "Stomach") for kind in ("arteries", "veins")}
+HALVES = {"Deep back muscles", "Pelvic floor", "Throat muscles", "Trunk arteries", "Trunk veins"}  # these reach the middle, and every piece belongs to one half
+
+
+# Here the left one is not the right one mirrored: the heart, the liver and the main artery stand in the way, or the lung has a lobe more.
+OWN_RIGHT = {"Lung artery", "Lung arteries", "Lung veins", "Heart arteries", "Trunk arteries", "Trunk veins", "Kidney arteries", "Kidney veins", "Adrenal veins"}
+OWN_RIGHT |= {"Arm and head vein", "Collarbone artery", "Testicle artery", "Testicle vein"}
+
+
+def blood(plain: str, kind: str) -> str:
+    """Whose colour a vessel has. Red is fresh blood and blue is used blood, so at the lungs it is the other way round, as in every atlas."""
+    return {"artery": "vein", "vein": "artery"}[kind] if plain in {"Lung artery", "Lung arteries", "Lung veins"} else kind
+
+
+def side(plain: str, name: str, x: float) -> str:
+    """Left or right: of the part `plain` the piece `name`, `x` metres from the middle. Many small vessels do not say it in their name, and the
+    archive mixed up a few pairs (short thumb bender, throat, a leg vein): such a piece belongs to the side it lies on."""
+    if plain in WHOLE:
+        return ""
+    n, lies = name.lower(), "Left" if x > 0 else "Right"
+    said = "Left" if re.search(r"\bleft\b", n) else "Right" if re.search(r"\bright\b", n) else ""
+    if said and (re.search(OF_ORGAN, n) or said == lies or abs(x) < 0.008):
+        return said
+    return lies if said or plain in HALVES or abs(x) > 0.02 else ""
 
 
 def named(name: str, kind: str) -> tuple[str, str]:
@@ -162,5 +193,6 @@ def named(name: str, kind: str) -> tuple[str, str]:
     word = kind if kind in ("artery", "vein") else ""
     for pattern, plain, medical in {"bone": BONES, "tooth": TEETH, "muscle": MUSCLES}.get(kind, VESSELS):
         if re.search(pattern, n):
-            return tuple(x.format(word).replace("arterys", "arteries") for x in (plain, medical))
+            plain, medical = (x.format(word).replace("arterys", "arteries") for x in (plain, medical))
+            return plain, OWN_NAME.get(plain, medical)
     return n.capitalize(), n.capitalize()

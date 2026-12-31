@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import clay3d as clay  # noqa: E402  brings bpy, which has to come first
 import numpy as np  # noqa: E402
-from person import linear, ramp  # noqa: E402
+from clay3d import linear, ramp  # noqa: E402
 from scipy.interpolate import CubicSpline  # noqa: E402
 from scipy.ndimage import binary_closing, binary_dilation, binary_erosion, distance_transform_edt, gaussian_filter, label, map_coordinates, maximum_filter  # noqa: E402
 from sources import Glb  # noqa: E402
@@ -132,6 +132,38 @@ def brain(b: Man) -> dict[str, Made]:
     return {"brain": Made(whole, 24000, [(dots(p, 0.002), c) for c, p in parts.items()], 0.0015)}
 
 
+def eyeball(middle: np.ndarray, radius: float, way: np.ndarray, iris: str, back: bool = False):
+    """A round eye whose rings run about the line of sight, so pupil and iris have clean edges."""
+    a = np.radians(np.r_[0, 4, 8, 10.6, 11.4, 14, 19, 24, 28.4, 30, 31.6, 37, 45, 52, 65, 80, 96, *((112, 128, 144, 160, 174) if back else ())])
+    b = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+    p = np.stack([np.sin(a)[:, None] * np.cos(b), np.sin(a)[:, None] * np.sin(b), np.cos(a)[:, None] * np.ones(48)], -1)
+    right = np.cross([0, 1.0, 0], way)
+    right /= np.linalg.norm(right)
+    p = p.reshape(-1, 3) @ np.stack([right, np.cross(way, right), way])
+    i, j = np.meshgrid(np.arange(len(a) - 1), np.arange(48), indexing="ij")
+    q = np.stack([i * 48 + j, (i + 1) * 48 + j, (i + 1) * 48 + (j + 1) % 48, i * 48 + (j + 1) % 48], -1).reshape(-1, 4)
+    own, dark, white = linear(iris), linear("#1D1414"), linear("#FBF7F4")
+    deg = np.degrees(a)[:, None]
+    c = np.where(deg < 10.8, dark, np.where(deg < 29, own * (0.85 + 1.25 * ramp(11, 26, deg)), np.where(deg < 31, own * 0.45, white * (1 - 0.10 * ramp(40, 80, deg)))))
+    ring = np.repeat(c[:, None], 48, 1).reshape(-1, 3)
+    v = middle + p * radius * (1 + 0.035 * np.exp(-((np.repeat(np.degrees(a), 48) / 27) ** 2)))[:, None]
+    f = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
+    # The spot of light that makes an eye look awake.
+    spot = way + right * -0.20 + np.cross(way, right) * 0.23
+    spot /= np.linalg.norm(spot)
+    s1 = np.cross([0, 1.0, 0], spot)
+    s1 /= np.linalg.norm(s1)
+    s2 = np.cross(spot, s1)
+    k = np.linspace(0, 2 * np.pi, 20, endpoint=False)
+    rim = spot * 1.046 + 0.082 * (np.cos(k)[:, None] * s1 + np.sin(k)[:, None] * s2)
+    dot = np.r_[[spot * 1.052], rim]
+    fan = np.stack([np.zeros(20, int), np.arange(20) + 1, (np.arange(20) + 1) % 20 + 1], 1)
+    white = np.repeat(linear("#FFFFFF")[None] * 1.15, 21, 0)
+    e = Made.__new__(Made)
+    e.v, e.f, e.n, e.c = np.r_[v, middle + dot * radius], np.r_[f, fan + len(v)], np.r_[p, np.repeat(spot[None], 21, 0)], np.r_[ring, white]
+    return e
+
+
 def eyes(b: Man) -> dict[str, Made]:
     """The muscles that turn the eyes stand with the muscles."""
     out, tears = [], []
@@ -142,12 +174,7 @@ def eyes(b: Man) -> dict[str, Made]:
         cornea, iris = b.get(f"{side} cornea")[0], b.get(f"{side} iris")[0]
         way = (iris.mean(0) - m) * [0.15, 0.3, 1]  # he looks a little outwards, as eyes at rest do: here they look at one
         way /= np.linalg.norm(way)
-        from person import eyeball
-
-        e = eyeball(m, r, way, TISSUE["iris"], back=True)
-        one = Made.__new__(Made)
-        one.v, one.f, one.n, one.c = e["v"], e["f"], e["n"], e["c"]
-        out.append(one)
+        out.append(eyeball(m, r, way, TISSUE["iris"], back=True))
         del cornea
         step = 0.0005
         nerve = b.get(rf"{side} optic nerve")

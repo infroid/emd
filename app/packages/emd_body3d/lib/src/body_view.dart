@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_scene/scene.dart';
@@ -66,7 +67,7 @@ class _BodyViewState extends State<BodyView> {
 
   /// A finger from one side of the page to the other turns the body this part of a full turn.
   static const _reach = .62;
-  final _floor = ValueNotifier(Rect.zero);
+  final _floor = ValueNotifier((Rect.zero, 1.0));
   double _pinch = 1;
 
   @override
@@ -100,14 +101,16 @@ class _BodyViewState extends State<BodyView> {
     try {
       final scene = await BodyScene.load(figure);
       // The view that stands there is read before the new figure takes the place of the old one.
-      for (final kind in m.layer.nets) {
+      for (final kind in m.layer.needs) {
         await scene.more(kind);
       }
       if (gone()) return;
       m
         ..forget()
         ..has = scene.has
+        ..knows = scene.knows
         ..partsOf = scene.parts;
+      scene.onRead = m.arrived;
       widget.health?._scene = scene.scene;
       setState(() {
         _scene = scene;
@@ -116,7 +119,7 @@ class _BodyViewState extends State<BodyView> {
       });
       await scene.prepare();
       while (true) {
-        final waiting = [...m.layer.nets, ...BodyNetKind.values.skip(1)].where((k) => !scene.holds(k));
+        final waiting = [...m.layer.needs, ...BodyNetKind.values.skip(1)].where((k) => !scene.holds(k));
         if (waiting.isEmpty) break;
         await scene.more(waiting.first);
         if (gone()) return;
@@ -142,7 +145,7 @@ class _BodyViewState extends State<BodyView> {
     // After a sleep the first step would be as long as the sleep.
     m.step(seconds.clamp(0, 1 / 20));
     scene.apply(m, _size, widget.top);
-    _floor.value = scene.floor;
+    _floor.value = (scene.floor, scene.shadow);
     if (!m.atRest || !_ready) _wake();
     if (_ready && _travelling == m.travelling) return;
     // Two pictures in: the first one now stands on the page.
@@ -187,6 +190,7 @@ class _BodyViewState extends State<BodyView> {
         final free = (size.height - widget.top - widget.covered).clamp(60.0, double.infinity);
         m.room(figure: widget.figure, shape: size.width / free, covered: widget.covered);
         if (scene == null) return const SizedBox.expand();
+        scene.page = context.c.bg;
         scene.apply(m, size, widget.top);
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -230,14 +234,15 @@ class _BodyViewState extends State<BodyView> {
 /// The soft shadow under the feet, so that the figure stands and does not float.
 class _Floor extends CustomPainter {
   _Floor(this.at, this.motion) : super(repaint: at);
-  final ValueNotifier<Rect> at;
+  final ValueNotifier<(Rect, double)> at;
   final BodyMotion motion;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final r = at.value;
-    if (r.isEmpty || r.top > size.height) return;
+    final (r, seen) = at.value;
+    if (r.isEmpty || r.top > size.height || seen == 0) return;
     final paint = Paint()
+      ..color = Color.fromRGBO(0, 0, 0, seen)
       ..shader = const RadialGradient(
         colors: [Color(0x3D3A3160), Color(0x1F3A3160), Color(0x003A3160)],
         stops: [0, .45, 1],

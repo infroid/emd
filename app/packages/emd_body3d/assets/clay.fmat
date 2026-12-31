@@ -1,21 +1,23 @@
-// What lies under the skin. All light is reckoned here, there is no light in the scene: one warm key from the top left, a sky, a glow where
-// the shadow begins, and a thin bright rim, so that everything looks soft and never wet. The same sums stand in skin.fmat and in
+// What lies under the skin, in its simple and friendly form: round, glossy, in clear colours. All light is reckoned here, there is no light in
+// the scene: a warm key from the top left, a sky, and two lamps one sees on the surface. The same sums stand in
 // design-system/art/body3d/look.py.
-// Colour rgb: the tissue. Colour a: how much the neighbours shade it while it lies in its place. First masks x: the number of the part.
+// Colour rgb: the tissue. Colour a: how much the neighbours shade it while it lies in its place. First marks x: the number of the part.
 material {
   name: "Clay",
   shading_model: unlit,
   parameters: [
-    // How far everything has gone quiet because a part is looked at, 0 to 1.
-    { name: "quiet", type: float, default: 0.0 },
+    // The colour of the page, and how far all this has gone into it because one part is looked at, 0 to 1.
+    { name: "page", type: vec4, default: [0.73, 0.73, 0.76, 0.0] },
     // 1 while it lies in its place, 0 when it has come out to the viewer.
     { name: "placed", type: float, default: 1.0 },
+    // Over this height in the body the head hides everything.
+    { name: "roof", type: float, default: 9.0 },
     // The parts that are out leave a gap: from number x to y, and from z to w.
     { name: "gone", type: vec4, default: [-1.0, -1.0, -1.0, -1.0] },
-    // The parts that are lit where they lie: from number x to y, how much z.
-    { name: "lit", type: vec4, default: [-1.0, -1.0, 0.0, 0.0] },
     // The line that turns one view into the next. x: its height in the body. y: 1 this shows over the line, -1 under it, 0 everywhere.
     { name: "line", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
+    // The line of light that turns this part into the true one. x: its height on the page, in metres. y: 1 while it runs.
+    { name: "truth", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
     // A heartbeat: how far the upper and the lower rooms draw together. z: the number of the heart.
     { name: "beat", type: vec4, default: [0.0, 0.0, -1.0, 0.0] },
     // Middle of the heart and its half height, in metres of the body.
@@ -41,37 +43,44 @@ vertex {
 }
 
 fragment {
-  float within(float low, float top) {
+  float Within(float low, float top) {
     return step(low - 0.5, part) * step(part, top + 0.5);
+  }
+
+  // A soft lamp: a square of light that stands somewhere round the body and is seen on what is glossy.
+  float Lamp(vec3 r, vec3 at, vec3 side, vec3 up, vec2 size, float soft) {
+    float d = max(dot(r, at), 0.001);
+    vec2 p = abs(vec2(dot(r, side), dot(r, up))) / d;
+    vec2 on = 1.0 - smoothstep(size - soft, size + soft, p);
+    return on.x * on.y * step(0.0, dot(r, at));
   }
 
   void Surface(inout MaterialInputs material) {
     vec4 gone = material_params.gone;
     vec4 line = material_params.line;
-    if (within(gone.x, gone.y) + within(gone.z, gone.w) > 0.5) discard;
+    float over = GetWorldPosition().y - material_params.truth.x;
+    if (high > material_params.roof) discard;
+    if (Within(gone.x, gone.y) + Within(gone.z, gone.w) > 0.5) discard;
     if (line.y * (high - line.x) < -0.0001) discard;
+    if (material_params.truth.y * over > 0.00001) discard;
     vec4 own = GetVertexColor();
+    vec3 c = own.rgb;
+    float a = mix(1.0, own.a, material_params.placed);
     vec3 n = GetWorldNormal();
     vec3 v = GetViewDirection();
-    float chosen = within(material_params.lit.x, material_params.lit.y) * material_params.lit.z;
-    float shade = mix(1.0, own.a, material_params.placed);
-    float most = max(own.r, max(own.g, own.b));
-    vec3 calm = mix(vec3(0.70, 0.67, 0.75), vec3(0.86, 0.83, 0.88), clamp(most * 1.3 - 0.3, 0.0, 1.0));
-    vec3 c = mix(own.rgb, calm, material_params.quiet * 0.82 * (1.0 - chosen));
-    vec3 key = vec3(-0.451, 0.621, 0.641);
-    float l = pow(clamp(dot(n, key) * 0.5 + 0.5, 0.0, 1.0), 1.35);
-    float back = clamp(dot(n, vec3(0.838, -0.270, 0.473)), 0.0, 1.0);
+    vec3 r = reflect(-v, n);
+    float l = smoothstep(-0.55, 1.0, dot(n, vec3(-0.451, 0.621, 0.641)));
     float edge = 1.0 - clamp(dot(n, v), 0.0, 1.0);
-    float shine = clamp(dot(n, normalize(key + v)), 0.0, 1.0);
-    float glow = l * (1.0 - l) * 4.0;
-    vec3 sums = mix(vec3(0.50, 0.44, 0.50), vec3(1.12, 1.09, 1.06), l) + vec3(0.12, 0.10, 0.17) * back * back
-        + vec3(0.10, 0.05, 0.04) * glow * glow;
-    // Shade keeps the colour of the thing, it does not turn grey.
-    vec3 dark = shade + (1.0 - shade) * (0.30 + 0.40 * c / max(max(c.r, max(c.g, c.b)), 0.0001));
-    c = c * sums * dark + (0.05 * pow(shine, 7.0) + 0.10 * pow(shine, 40.0) + vec3(0.10, 0.09, 0.11) * edge * edge * edge) * shade;
-    c += own.rgb * 0.22 * chosen;
+    vec3 body = mix(c * sqrt(c) * vec3(0.78, 0.58, 0.66), c * vec3(1.16, 1.10, 1.06), l);
+    body = body * (a * vec3(0.72, 0.66, 0.70) + a * a * vec3(0.28, 0.34, 0.30) + (1.0 - a) * 0.18 * c);
+    float lamps = 0.90 * Lamp(r, vec3(-0.5375, 0.6060, 0.5864), vec3(0.7372, 0.0, 0.6757), vec3(0.4095, 0.7955, -0.4467), vec2(0.34, 0.46), 0.10)
+        + 0.45 * Lamp(r, vec3(0.8917, 0.1783, 0.4161), vec3(0.4229, 0.0, -0.9062), vec3(-0.1616, 0.9840, -0.0754), vec2(0.10, 0.60), 0.06);
+    float fresnel = 0.035 + 0.55 * edge * edge * edge * edge;
+    body += (lamps * (0.16 + 0.90 * fresnel) + (0.5 + 0.5 * r.y) * fresnel * 0.55) * (0.35 + 0.65 * a);
     float far = (high - line.x) / 0.022;
-    c += vec3(0.75, 0.68, 0.95) * abs(line.y) * exp(-far * far);
-    material.base_color = vec4(c, 1.0);
+    body += vec3(0.75, 0.68, 0.95) * abs(line.y) * exp(-far * far);
+    far = over / 0.010;
+    body += vec3(0.85, 0.78, 1.00) * abs(material_params.truth.y) * exp(-far * far);
+    material.base_color = vec4(mix(body, material_params.page.rgb, material_params.page.a), 1.0);
   }
 }

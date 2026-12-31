@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:emd_body3d/emd_body3d.dart';
@@ -8,10 +9,27 @@ import 'package:vector_math/vector_math.dart';
 BodyNet read(BodyFigure figure, BodyNetKind kind) =>
     BodyNet.read(kind, ByteData.sublistView(File('assets/${figure.letter}_${kind.name}.body').readAsBytesSync()));
 
+/// How many of a hundred triangles are lit as if one saw them from behind: their corners look the other way than they do.
+double litFromBehind(BodyNet net) {
+  Vector3 at(int corner, int k) {
+    final i = net.corners[corner] * BodyNet.wide + k;
+    return Vector3(net.points[i], net.points[i + 1], net.points[i + 2]);
+  }
+
+  var wrong = 0.0, all = 0.0;
+  for (var c = 0; c < net.corners.length; c += 3) {
+    final a = at(c, 0), way = (at(c + 1, 0) - a).cross(at(c + 2, 0) - a), size = way.length;
+    all += size;
+    if (way.dot(at(c, 3) + at(c + 1, 3) + at(c + 2, 3)) < 0) wrong += size;
+  }
+  return 100 * wrong / all;
+}
+
 void main() {
   for (final figure in BodyFigure.values) {
     group('figure ${figure.name}', () {
       final nets = {for (final k in BodyNetKind.values) k: read(figure, k)};
+      final truths = <(String, bool), BodyNet>{};
       List<BodyPart> named(BodyNetKind kind, String name) => [
         for (final p in nets[kind]!.parts)
           if (p.name == name) p,
@@ -35,18 +53,37 @@ void main() {
         }
       });
 
-      test('tells where the skin clears: hips, shoulders, neck and eyes, from low to high', () {
-        final [hips, side, shoulders, neck, eyes, front] = nets[BodyNetKind.person]!.window;
-        expect([
-          0,
-          hips,
-          shoulders,
-          neck,
-          eyes,
-          figure.tall,
-        ], orderedEquals([0, hips, shoulders, neck, eyes, figure.tall]..sort()));
-        expect(side, inExclusiveRange(.1, .2));
-        expect(front, inExclusiveRange(.1, .3));
+      test('tells where the neck is, over which the head stays', () {
+        final [neck, crown] = nets[BodyNetKind.person]!.window;
+        expect(crown, closeTo(figure.tall, .002));
+        expect(neck, inExclusiveRange(figure.tall * .7, figure.tall * .85));
+      });
+
+      test('every part has a true form, and it lies where the simple one is', () {
+        for (final kind in BodyNetKind.values.skip(2)) {
+          for (final part in nets[kind]!.parts) {
+            final file = File('assets/true/${part.truth}.body');
+            expect(file.existsSync(), isTrue, reason: '$kind $part ${part.truth}');
+            final lies = part.lies!,
+                truth = truths[(part.truth!, part.mirrored)] ??= BodyNet.read(
+                  kind,
+                  ByteData.sublistView(file.readAsBytesSync()),
+                  mirrored: part.mirrored,
+                );
+            final low = Vector3.all(9), high = Vector3.all(-9);
+            for (var i = 0; i < truth.points.length; i += BodyNet.wide) {
+              final p = lies.transformed3(Vector3(truth.points[i], truth.points[i + 1], truth.points[i + 2]));
+              Vector3.min(low, p, low);
+              Vector3.max(high, p, high);
+            }
+            // the walls of the deep folds of the brain are narrow
+            expect(litFromBehind(truth), lessThan(part.name == 'Brain' ? 4 : 2), reason: '$kind $part has dark spots');
+            final far = (low + high) / 2 - part.middle, room = part.size.length;
+            expect(far.length, lessThan(room * .2), reason: '$kind $part lies beside its place');
+            // the small bones of the toes are thicker in the simple body, so that one sees them
+            expect((high - low).length, inInclusiveRange(room * .7 - .004, room * 1.4 + .004), reason: '$kind $part');
+          }
+        }
       });
 
       test('has all its organs', () {
@@ -78,6 +115,17 @@ void main() {
             expect(p.middle.x > 0, p.side == 'Left', reason: '$p');
           }
         }
+        for (final kind in [BodyNetKind.bones, BodyNetKind.muscles]) {
+          final net = nets[kind]!;
+          for (final p in net.parts.where((p) => p.side.isNotEmpty)) {
+            final way = p.side == 'Left' ? 1 : -1;
+            var beyond = 0;
+            for (var i = p.firstPoint; i < p.firstPoint + p.points; i++) {
+              if (net.points[i * BodyNet.wide] * way < -.02) beyond++;
+            }
+            expect(beyond, 0, reason: '$kind $p has a piece on the other side');
+          }
+        }
         expect(named(BodyNetKind.organs, 'Heart').single.middle.x, greaterThan(0));
         expect(named(BodyNetKind.organs, 'Liver').single.middle.x, lessThan(0));
         expect(named(BodyNetKind.organs, 'Spleen').single.middle.x, greaterThan(0));
@@ -102,11 +150,14 @@ void main() {
     });
   }
 
-  test('only she has the milk glands, and they stay out of the way until someone asks for them', () {
-    final hers = read(BodyFigure.one, BodyNetKind.organs), his = read(BodyFigure.two, BodyNetKind.organs);
-    final glands = hers.parts.singleWhere((p) => p.name == 'Milk glands');
-    expect(glands.hidden, isTrue);
-    expect(hers.shown, glands.firstFace * 3);
-    expect(his.parts.where((p) => p.name == 'Milk glands'), isEmpty);
+  test('some parts stay out of the way until someone asks for them', () {
+    for (final (figure, names) in [
+      (BodyFigure.one, {'Thymus', 'Milk glands'}),
+      (BodyFigure.two, {'Thymus', 'Testicles'}),
+    ]) {
+      final net = read(figure, BodyNetKind.organs), away = net.parts.where((p) => p.hidden);
+      expect({for (final p in away) p.name}, names);
+      expect(net.shown, away.map((p) => p.firstFace).reduce(min) * 3, reason: 'they come last');
+    }
   });
 }

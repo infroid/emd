@@ -23,17 +23,22 @@ dev_dependencies:
 flutter:
   assets:
     - assets/f_person.body
+    - assets/f_person.jpg
+    - assets/f_glass.body
+    - assets/f_organs.body
     - assets/f_muscles.body
     - assets/f_bones.body
-    - assets/f_organs.body
     - assets/f_vessels.body
     - assets/f_nerves.body
     - assets/m_person.body
+    - assets/m_person.jpg
+    - assets/m_glass.body
+    - assets/m_organs.body
     - assets/m_muscles.body
     - assets/m_bones.body
-    - assets/m_organs.body
     - assets/m_vessels.body
     - assets/m_nerves.body
+    - assets/true/
     - flutter_scene_generated/
     - path: flutter_scene_generated/metal_ios/
       platforms: [ios]

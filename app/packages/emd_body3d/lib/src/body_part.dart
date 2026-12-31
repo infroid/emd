@@ -2,8 +2,8 @@ import 'package:vector_math/vector_math.dart';
 
 /// The figures. Which one to show is the choice of the person, never a guess.
 enum BodyFigure {
-  one('f', tall: 1.765),
-  two('m', tall: 1.853);
+  one('f', tall: 1.711),
+  two('m', tall: 1.781);
 
   const BodyFigure(this.letter, {required this.tall});
 
@@ -15,7 +15,7 @@ enum BodyFigure {
 }
 
 /// One file of the body: one net with its parts.
-enum BodyNetKind { person, muscles, bones, organs, vessels, nerves }
+enum BodyNetKind { person, glass, muscles, bones, organs, vessels, nerves }
 
 /// What one can look at. The face stays the same person in every view, so nobody meets a skull or a stranger.
 enum BodyLayer {
@@ -30,6 +30,9 @@ enum BodyLayer {
 
   /// What lies under the skin in this view.
   final List<BodyNetKind> nets;
+
+  /// What has to be read before this view can be seen.
+  List<BodyNetKind> get needs => nets.isEmpty ? const [] : [BodyNetKind.glass, ...nets];
 }
 
 /// What one can touch: a bone, a muscle with all its heads, an organ. Its places are in metres, from the floor and from the middle line.
@@ -46,6 +49,9 @@ class BodyPart {
     required this.faces,
     required this.firstPoint,
     required this.points,
+    this.truth,
+    this.mirrored = false,
+    this.lies,
   });
 
   final BodyNetKind net;
@@ -66,16 +72,17 @@ class BodyPart {
   final int along;
   final int firstFace, faces, firstPoint, points;
 
+  /// The file with its true form: as it was measured, in fine detail, alone. Left and right share one, so the right one is [mirrored].
+  final String? truth;
+  final bool mirrored;
+
+  /// How the true form lies in this figure: it is turned, made as large, and moved to its place.
+  final Matrix4? lies;
+
   /// The room it takes, with what comes along.
   final box = Aabb3();
   Vector3 get middle => box.center;
   Vector3 get size => box.max - box.min;
-
-  /// Vessels and nerves are too thin to hold in the hand: they light up where they lie. All the rest comes out to the viewer.
-  bool get comesOut => switch (net) {
-    BodyNetKind.vessels || BodyNetKind.nerves => name == 'Heart' || name == 'Brain',
-    _ => true,
-  };
 
   /// The heart is the only one that moves by itself.
   bool get beats => name == 'Heart';
@@ -87,4 +94,4 @@ class BodyPart {
 /// Whose models these are. Their licence (CC BY 4.0) asks every app that shows the body to show this line too.
 const bodyCredit =
     'Body: BodyParts3D (DBCLS) and Human Reference Atlas (HuBMAP, NIH), CC BY 4.0, changed and completed. '
-    'Figure: Anny (Naver Labs).';
+    'Figures: drawn with AI, no real people.';

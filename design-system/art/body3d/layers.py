@@ -1,9 +1,8 @@
-"""Carries everything into the woman and the man and writes the files the app reads: one per figure and layer.
+"""Carries everything into the woman and the man: one net per figure and layer, with the list of its parts.
 
-    python -I layers.py <downloads> <work> <out> [f|m] [layer ...]
+    python -I layers.py <downloads> <work> [f|m] [layer ...]        writes <work>/out_<f|m>_<layer>.npz
 
-A file holds one net and a list of its parts. A part is what one can touch: a bone, a muscle with all its heads, an organ.
-How the bytes lie is told in `packed`, the reader is app/packages/emd_body3d/lib/src/body_net.dart.
+A part is what one can touch: a bone, a muscle with all its heads, an organ. toy.py makes the organs friendly, ship.py packs the files.
 """
 
 import json
@@ -22,15 +21,16 @@ from scipy.sparse.csgraph import connected_components
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import clay3d as clay  # noqa: E402
-from names import ORGANS, named, side  # noqa: E402
-from person import linear, ramp  # noqa: E402
+from names import ORGANS, blood, named, side  # noqa: E402
 from carry import Warp, half_thick  # noqa: E402
+from clay3d import linear, ramp  # noqa: E402
+from pack import in_order  # noqa: E402
 
 SKULL = set("frontal parietal occipital temporal sphenoid ethmoid maxilla mandible zygomatic nasal lacrimal palatine vomer concha tooth hyoid cartilage".split())
 PALE = ("tendon", "retinac", "iliotib", "linea alba", "interosseous membrane", "ligament")
 TEETH = ("Incisors", "Canines", "Premolars", "Molars")
-SHADE = {"bones": 0.030, "muscles": 0.016, "vessels": 0.010, "organs": 0.028, "nerves": 0.012, "person": 0.060}
-LAYERS = ("person", "muscles", "bones", "organs", "vessels", "nerves")
+SHADE = {"bones": 0.030, "muscles": 0.016, "vessels": 0.010, "organs": 0.028, "nerves": 0.012}
+LAYERS = ("muscles", "bones", "organs", "vessels", "nerves")
 
 
 def ways(v, f, like=None):
@@ -59,12 +59,8 @@ class Pile:
             v = np.concatenate([m[0] for m in many])
             f = np.concatenate([m[1] + o for m, o in zip(many, np.cumsum([0, *(len(m[0]) for m in many)]))])
             n, c = (np.concatenate([m[k] for m in many]) for k in (2, 3))
-            f = in_order(v, f)
-            used, first = np.unique(f.ravel(), return_index=True)
-            order = used[np.argsort(first)]
-            new = np.empty(len(v), int)
-            new[order] = np.arange(len(order))
-            v, n, c, f = v[order], n[order], c[order], new[f]
+            order, f = in_order(v, f)
+            v, n, c = v[order], n[order], c[order]
             parts.append({"name": plain, "medical": medical, **({"side": where} if where else {}), **({"hidden": True} if hidden else {}), "faces": [tris, len(f)], "points": [seen, len(v)]})
             vs.append(v), ns.append(n), cs.append(c), fs.append(f + seen)
             seen += len(v)
@@ -72,59 +68,10 @@ class Pile:
         return np.concatenate(vs), np.concatenate(fs), np.concatenate(ns), np.concatenate(cs), parts
 
 
-def in_order(v, f):
-    """Neighbours follow each other: the phone draws that faster, and it packs smaller."""
-    q = v[f].mean(1)
-    q = ((q - q.min(0)) / max(np.ptp(q, axis=0).max(), 1e-9) * 1023).astype(np.int64)
-    key = np.zeros(len(q), np.int64)
-    for b in range(10):
-        for a in range(3):
-            key |= ((q[:, a] >> b) & 1) << (3 * b + a)
-    return f[np.argsort(key, kind="stable")]
-
-
-def small(x: np.ndarray) -> bytes:
-    """Whole numbers, small ones short: seven bits a byte, the sign in the lowest bit."""
-    u = np.where(x < 0, -2 * x - 1, 2 * x).astype(np.uint64)
-    out = np.zeros((len(u), 4), np.uint8)
-    keep = np.zeros((len(u), 4), bool)
-    for i in range(4):
-        rest = u >> np.uint64(7 * (i + 1))
-        out[:, i] = (u >> np.uint64(7 * i)) & np.uint64(127)
-        keep[:, i] = (u > 0) if i else True
-        keep[:, i] = True if i == 0 else (u >> np.uint64(7 * i)) > 0
-        out[:, i] |= np.where(rest > 0, 128, 0).astype(np.uint8)
-    return out[keep].tobytes()
-
-
-STEP = 0.0001
-
-
-def packed(v, f, n, c, a, uv, parts) -> bytes:
-    """'EMB1', number of points, of triangles, bytes of the list, bytes of each block. Then:
-    the list (JSON) | places: tenths of a millimetre, each as the step from the last | ways out: octahedron, 2 bytes | colour: roots, 3 bytes, and
-    shade, 1 byte | masks: 4 bytes if there are any | corners: how far below the highest point so far."""
-    q = np.round(v / STEP).astype(np.int64)
-    places = small(np.diff(q, axis=0, prepend=np.zeros((1, 3), int)).ravel())
-    m = n / np.maximum(np.abs(n).sum(1, keepdims=True), 1e-9)
-    o = m[:, :2].copy()
-    low = m[:, 2] < 0
-    o[low] = (1 - np.abs(m[low][:, 1::-1])) * np.where(m[low][:, :2] >= 0, 1, -1)
-    out = np.clip(np.round(o * 127), -127, 127).astype(np.int8).tobytes()
-    colour = np.c_[np.clip(np.round(np.sqrt(np.clip(c, 0, 1)) * 63), 0, 63) * 4, np.clip(np.round(a * 63), 0, 63) * 4].astype(np.uint8).tobytes()
-    masks = b"" if uv is None else np.clip(np.round(uv * 255), 0, 255).astype(np.uint8).tobytes()
-    flat = f.ravel()
-    high = np.maximum.accumulate(np.r_[-1, flat[:-1]]) + 1
-    corners = small(high - flat)
-    text = json.dumps(parts, separators=(",", ":"), ensure_ascii=False).encode()
-    head = b"EMB1" + np.array([len(v), len(f), len(text), len(places), len(masks), len(corners)], "<u4").tobytes()
-    return head + text + places + out + colour + masks + corners
-
-
 # ---- what lies where ----
 
 
-def pieces(work: Path, w: Warp):
+def pieces(work: Path, w: Warp, sex: str):
     d, about = np.load(work / "pieces.npz"), json.loads((work / "man.json").read_text())
     drawn, told = np.load(work / "drawn.npz"), json.loads((work / "drawn.json").read_text())
     ids, at, to = d["who"], d["points"], d["faces"]
@@ -153,26 +100,28 @@ def pieces(work: Path, w: Warp):
         low, kind = a["name"].lower(), a["kind"]
         s = slice(at[q], at[q + 1])
         v, f = p[s], d["f"][to[q] : to[q + 1]] - at[q]
+        plain, medical = named(a["name"], kind)
+        if sex == "f" and plain.startswith("Testicle"):
+            continue
         if kind == "muscle":
             t = np.clip((d["full"][s][:, None] - 0.30) / 0.32, 0, 1)
             c = linear("#FBEFE2") * (1 - t) + linear("#F4AC9E") * (1 + rng.uniform(-0.06, 0.06)) * t
             if any(x in low for x in PALE):
                 c = np.repeat(linear("#FBEFE2")[None], len(v), 0)
         else:
-            tone = {"bone": "#D6E5EF" if "cartilage" in low or "disk" in low else "#F8ECD8", "tooth": "#FFFDF8", "artery": "#F27F7B", "vein": "#8F97EA"}[kind]
+            tone = {"bone": "#D6E5EF" if "cartilage" in low or "disk" in low else "#F8ECD8", "tooth": "#FFFDF8", "artery": "#F27F7B", "vein": "#8F97EA"}[blood(plain, kind)]
             c = np.repeat(linear(tone)[None], len(v), 0)
         layer = {"bone": "bones", "tooth": "bones", "muscle": "muscles"}.get(kind, "vessels")
-        plain, medical = named(a["name"], kind)
-        piles[layer].add(plain, medical, "" if plain == "Skull" else side(a["name"]), v, f, ways(v, f, d["n"][s]), c)
+        piles[layer].add(plain, medical, side(plain, a["name"], d["v"][s][:, 0].mean()), v, f, ways(v, f), c)
     for i in shell:
         k = f"skull{i}"
         v = w.under(w(drawn[k + "_v"]), 0.0028)
-        piles["bones"].add("Skull", "Cranium", "", v, drawn[k + "_f"], ways(v, drawn[k + "_f"], drawn[k + "_n"]), drawn[k + "_c"])
+        piles["bones"].add("Skull", "Cranium", "", v, drawn[k + "_f"], ways(v, drawn[k + "_f"]), drawn[k + "_c"])
     for k, (plain, medical, layer) in told.items():
         v = w(drawn[k + "_v"])
         v = w.under(v, np.where((drawn[k + "_n"] * w.depth(v)[2]).sum(1) < -0.2, 0.0036, 0.0022))
         name, _, where = plain.partition(", ")
-        piles[layer].add(name, medical, where.capitalize(), v, drawn[k + "_f"], ways(v, drawn[k + "_f"], drawn[k + "_n"]), drawn[k + "_c"])
+        piles[layer].add(name, medical, where.capitalize(), v, drawn[k + "_f"], ways(v, drawn[k + "_f"]), drawn[k + "_c"])
     return piles
 
 
@@ -190,7 +139,7 @@ def organs(work: Path, src: Path, w: Warp, sex: str, piles) -> None:
             lung = clay.form(w.under(w(o["lungs_v"]), 0.0035), o["lungs_f"], 0.0025)
             free = (lung.at(v) > -0.002) & (np.abs(v[:, 0]) > 0.042)
             f = f[~free[f].any(1)]
-        n = ways(v, f, o[k + "_n"])
+        n = ways(v, f)
         if k == "lungs":
             v = over_heart(v, f, n, clay.form(w.under(w(o["heart_v"]), 0.0035), o["heart_f"], 0.002))
         own = clay.shade(v, n, [(v, f)], 0.012, 48)
@@ -282,72 +231,36 @@ def breasts(src: Path, w: Warp):
     return (np.concatenate([x[0] for x in out]), np.concatenate([x[1] + o for x, o in zip(out, at)]), np.concatenate([x[2] for x in out]), np.concatenate([x[3] for x in out]))
 
 
-def person(work: Path, sex: str):
-    """Skin, face, hair and clothes as one net, and where it clears. The marks: 1 for what always stays (eyes, brows, lashes), nothing,
-    1 for clothes, 1 for what vanishes without an edge (hair and clothes). The window tells the shader where the trunk, the neck and the
-    crown are: it works out for every dot of the screen how clear the skin is there, so the edge is soft however large the triangles are."""
-    d = np.load(work / f"person_{sex}.npz")
-    bone = {k: d["bones"][i] for i, k in enumerate(d["labels"])}
-    arm, eye = bone["upperarm01.L"], d["eyes"].mean(0)
-    window = [bone["upperleg01.L"][1], arm[0] * 0.98, arm[1], bone["neck02"][1], eye[1], eye[2]]
-    vs, fs, ns, cs, ms, ks, seen = [], [], [], [], [], [], 0
-    for k, marks in (("skin", (0, 0, 0, 0)), ("face", (1, 0, 0, 0)), ("hair", (0, 0, 0, 1)), ("clothes", (0, 0, 1, 1))):
-        v, f = d[k + "_v"].astype(float), d[k + "_f"]
-        f = in_order(v, f)
-        vs.append(v), fs.append(f + seen), ns.append(d[k + "_n"]), cs.append(d[k + "_c"]), ms.append(np.tile(np.array(marks, float), (len(v), 1))), ks.append(np.full(len(v), len(ks)))
-        seen += len(v)
-    v, f, n, c, m, what = (np.concatenate(x) for x in (vs, fs, ns, cs, ms, ks))
-    used, first = np.unique(f.ravel(), return_index=True)
-    order = used[np.argsort(first)]
-    new = np.empty(len(v), int)
-    new[order] = np.arange(len(order))
-    return v[order], new[f], n[order], c[order], m[order], what[order], [round(float(x), 4) for x in window]
-
-
 JOB: dict = {}
 
 
 def write(k: str) -> str:
-    out, sex, piles, who = JOB["out"], JOB["sex"], JOB["piles"], JOB["person"]
-    if k == "person":
-        v, f, n, c, m, what, window = who
-        # The skin is shaded without hair and cloth: it shows when they clear, and then nothing may lie dark on it.
-        own = [(v, f[np.isin(what[f[:, 0]], w)]) for w in ((0, 1), (0, 1), (0, 1, 2), (0, 3))]
-        a = np.ones(len(v))
-        for i, near in enumerate(own):
-            a[what == i] = clay.shade(v[what == i], n[what == i], [near], SHADE[k], 64)
-        data = packed(v, f, n, c, a, m, [{"name": "Skin", "window": window, "faces": [0, len(f)], "points": [0, len(v)]}])
-        parts = [1]
-    else:
-        v, f, n, c, parts = piles[k].net()
-        size = np.linalg.norm(n, axis=1, keepdims=True)
-        n = np.where(np.isfinite(size) & (size > 0.1), n / np.maximum(size, 0.1), [[0.0, 0, 1]])
-        shown = np.concatenate([f[p["faces"][0] : sum(p["faces"])] for p in parts if not p.get("hidden")])
-        near = [(v, shown)]
-        if k == "muscles":  # in a flat muscle the two sides can cross: an inner side that lies open is lit like an outer one
-            scene = EmbreeScene()
-            TriangleMesh(scene, v[shown].astype(np.float32))
-            bare = scene.run((v - 1.5e-4 * n).astype(np.float32), (-n).astype(np.float32), query="DISTANCE") > 0.08
-            n = np.where(bare[:, None], -n, n)
-        a = clay.shade(v, n, near, SHADE[k], 48)
-        if k == "bones":
-            parts[0]["with"] = sum(p["name"] == "Jaw" or p["medical"] in TEETH for p in parts)  # the skull takes jaw and teeth along
-        data = packed(v, f, n, c, a, None, parts)
-    (out / f"{sex}_{k}.body").write_bytes(data)
-    np.savez(JOB["work"] / f"out_{sex}_{k}.npz", v=v, f=f, n=n, c=c, a=a, shown=len(f) if k == "person" else len(shown), **({"m": m, "window": window} if k == "person" else {}))
-    return f"  {sex} {k:8} {len(f):7} triangles {len(v):7} points {len(parts):4} parts {len(data) / 1e6:5.2f} MB"
+    work, sex = JOB["work"], JOB["sex"]
+    v, f, n, c, parts = JOB["piles"][k].net()
+    size = np.linalg.norm(n, axis=1, keepdims=True)
+    n = np.where(np.isfinite(size) & (size > 0.1), n / np.maximum(size, 0.1), [[0.0, 0, 1]])
+    shown = np.concatenate([f[p["faces"][0] : sum(p["faces"])] for p in parts if not p.get("hidden")])
+    if k == "muscles":  # in a flat muscle the two sides can cross: an inner side that lies open is lit like an outer one
+        scene = EmbreeScene()
+        TriangleMesh(scene, v[shown].astype(np.float32))
+        bare = scene.run((v - 1.5e-4 * n).astype(np.float32), (-n).astype(np.float32), query="DISTANCE") > 0.08
+        n = np.where(bare[:, None], -n, n)
+    a = clay.shade(v, n, [(v, shown)], SHADE[k], 48)
+    if k == "bones":
+        parts[0]["with"] = sum(p["name"] == "Jaw" or p["medical"] in TEETH for p in parts)  # the skull takes jaw and teeth along
+    np.savez(work / f"out_{sex}_{k}.npz", v=v, f=f, n=n, c=c, a=a, parts=json.dumps(parts))
+    return f"  {sex} {k:8} {len(f):7} triangles {len(v):7} points {len(parts):4} parts"
 
 
 if __name__ == "__main__":
-    src, work, out = map(Path, sys.argv[1:4])
-    out.mkdir(parents=True, exist_ok=True)
-    for sex in [a for a in sys.argv[4:] if a in "fm"] or ["f", "m"]:
+    src, work = map(Path, sys.argv[1:3])
+    for sex in [a for a in sys.argv[3:] if a in "fm"] or ["f", "m"]:
         t = time.time()
         w = Warp(work, sex)
-        piles = pieces(work, w)
+        piles = pieces(work, w, sex)
         organs(work, src, w, sex, piles)
-        JOB |= {"out": out, "sex": sex, "piles": piles, "person": person(work, sex), "work": work}
+        JOB |= {"work": work, "sex": sex, "piles": piles}
         with get_context("fork").Pool(3) as pool:
-            for line in pool.imap(write, [k for k in LAYERS if k in sys.argv[4:] or not set(sys.argv[4:]) & set(LAYERS)]):
+            for line in pool.imap(write, [k for k in LAYERS if k in sys.argv[3:] or not set(sys.argv[3:]) & set(LAYERS)]):
                 print(line, flush=True)
         print(f"  {sex} {time.time() - t:.0f} s")

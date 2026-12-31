@@ -20,8 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scipy.spatial import cKDTree
 
 import clay3d as clay
+from clay3d import linear
 from organs import TISSUE, Man, Made, merged, pipe, round_
-from person import linear
 
 TISSUE |= {"nerve": "#F3C64B", "cord": "#F6D67E", "artery": "#F27F7B", "vein": "#8F97EA"}
 

@@ -95,13 +95,13 @@ void main() {
       ..see(BodyLayer.organs)
       ..show(heart);
     pass(m, 3);
-    expect((m.out[heart]!.value, m.quiet, m.atRest), (1.0, 1.0, true));
+    expect((m.out[heart]!.value, m.alone.value, m.atRest), (1.0, 1.0, true));
     m.back();
     expect(m.shown, isNull);
     pass(m, 3);
     expect(m.out, isEmpty);
     expect(m.layer, BodyLayer.organs, reason: 'Back from a part leads to the same view, not out of it');
-    expect((m.quiet, m.atRest), (0.0, true));
+    expect((m.alone.value, m.atRest), (0.0, true));
     m.back();
     expect(m.layer, BodyLayer.skin);
   });
@@ -119,9 +119,13 @@ void main() {
     expect(m.out, isEmpty);
   });
 
-  test('another part changes places with the one that is out, and never more than two are on their way', () {
+  test('another part waits until the one that is out goes home, and never more than two are on their way', () {
     final m = body()..show(heart);
     pass(m, 2);
+    m
+      ..show(lungs)
+      ..step(1 / 60);
+    expect(m.out.keys, [heart], reason: 'the heart leaves first');
     for (final next in [lungs, heart, part('Liver'), part('Spleen'), lungs]) {
       m.show(next);
       expect(m.out.length, lessThanOrEqualTo(2));
@@ -130,32 +134,64 @@ void main() {
     pass(m, 3);
     expect(m.shown, lungs);
     expect(m.out.keys, [lungs]);
+    expect(m.alone.value, 1);
   });
 
-  test('what is too thin to hold lights up in its place, and the page goes near', () {
-    final m = body()..see(BodyLayer.nerves);
-    pass(m, 3);
-    final whole = m.lookHalf.value;
-    m.show(nerve);
-    pass(m, 3);
-    expect(nerve.comesOut, isFalse);
-    expect(m.lookHalf.value, lessThan(whole * .75));
-    expect(m.lookAt.value, closeTo(.6, .02));
+  group('the simple part turns into the true one', () {
+    test('once it is out and its file has been read, and it goes home as it came', () {
+      final read = <BodyPart>{};
+      final m = body()
+        ..knows = read.contains
+        ..show(heart);
+      pass(m, 3);
+      expect((m.truth.isEmpty, m.atRest), (true, true), reason: 'the file is still being read, so it stays simple');
+      read.add(heart);
+      m.arrived();
+      pass(m, .3);
+      expect(m.truth[heart]!.value, inExclusiveRange(.05, .95));
+      pass(m, 3);
+      expect((m.truth[heart]!.value, m.atRest), (1.0, true));
+
+      m.back();
+      while (m.truth[heart]!.value > .3) {
+        expect(m.out[heart]!.value, closeTo(1, .01), reason: 'it does not leave before it is simple again');
+        m.step(1 / 60);
+      }
+      pass(m, 3);
+      expect((m.out.isEmpty, m.truth.isEmpty, m.alone.value), (true, true, 0.0));
+    });
+
+    test('and back again halfway, without a jump', () {
+      final m = body()
+        ..knows = ((_) => true)
+        ..show(heart);
+      while ((m.truth[heart]?.value ?? 0) < .5) {
+        m.step(1 / 60);
+      }
+      final at = m.truth[heart]!.value;
+      m.back();
+      expect(m.truth[heart]!.value, at);
+      m
+        ..step(1 / 60)
+        ..show(heart);
+      pass(m, 3);
+      expect((m.truth[heart]!.value, m.out[heart]!.value), (1.0, 1.0));
+    });
   });
 
   test('two fingers go nearer and never further away than the whole body', () {
     final m = body();
     pass(m, 1);
-    final whole = m.lookHalf.value;
+    final whole = m.seenHalf;
     m.pinch(nearer: .5);
-    expect((m.lookHalf.value, m.isNear), (whole, false));
+    expect((m.seenHalf, m.isNear), (whole, false));
     m.pinch(nearer: 3, up: .4);
-    expect(m.lookHalf.value, closeTo(whole / 3, 1e-9));
+    expect(m.seenHalf, closeTo(whole / 3, 1e-9));
     m.pinch(up: 9);
-    expect(m.lookAt.value, lessThan(BodyFigure.one.tall), reason: 'one does not lose the body');
+    expect(m.seenAt, lessThan(BodyFigure.one.tall), reason: 'one does not lose the body');
     m.back();
     pass(m, 3);
-    expect((m.lookHalf.value, m.isNear), (whole, false));
+    expect((m.seenHalf, m.isNear), (whole, false));
   });
 
   test('no picture is ever more than a small step from the last, also on a slow phone', () {
@@ -170,7 +206,7 @@ void main() {
     expect(most, lessThan(.14));
   });
 
-  test('the body follows the finger and settles on front, side or back when it is close', () {
+  test('the body follows the finger and always comes to rest on the front, a side or the back', () {
     final m = body()
       ..grab()
       ..drag(.24);
@@ -183,7 +219,17 @@ void main() {
       ..drag(.12)
       ..release(0);
     pass(m, 3);
-    expect(m.turn.value, closeTo(math.pi / 2 + .12 * 2 * math.pi, 1e-9), reason: 'far from a side it stays');
+    expect(
+      m.turn.value,
+      closeTo(math.pi / 2, 1e-9),
+      reason: 'less than half the way to the back: it stays on the side',
+    );
+    m
+      ..grab()
+      ..drag(.14)
+      ..release(0);
+    pass(m, 3);
+    expect(m.turn.value, closeTo(math.pi, 1e-9));
   });
 
   test('a finger can catch the body while it turns', () {

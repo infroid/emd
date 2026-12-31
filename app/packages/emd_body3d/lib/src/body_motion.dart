@@ -42,11 +42,28 @@ class BodyMotion extends ChangeNotifier {
   /// All parts of a view, to choose from a list. Empty until its files have been read.
   List<BodyPart> Function(BodyLayer layer) partsOf = (_) => const [];
 
-  /// How far each part has come out to the viewer, or has lit up, 0 to 1. Two at most: one comes, one goes back.
+  /// How far each part has come out to the viewer, 0 to 1. Two at most: one comes, one goes back.
   final out = <BodyPart, Spring>{};
+
+  /// How far a part that is out has turned from its simple form into the true one, 0 to 1. A line of light runs over it.
+  final truth = <BodyPart, Spring>{};
+
+  /// Whether the true form of a part has been read. Until then it stays simple.
+  bool Function(BodyPart part) knows = (_) => false;
+
+  /// How far everything else has gone because a part is looked at: 0 all is there, 1 the part is alone on the page.
+  final alone = Spring(0, speed: 6.4, near: .004);
 
   /// What the page shows: the height of its middle in the body, half of what is seen from top to bottom, both in metres.
   final lookAt = Spring(.9, speed: 5.4), lookHalf = Spring(1, speed: 5.4);
+
+  /// How much nearer the person went with two fingers, and how far up or down, in metres.
+  final near = Spring(1, speed: 6, near: .004), up = Spring(0, speed: 6);
+  bool get isNear => near.target > 1.05;
+
+  /// The same as [lookAt] and [lookHalf], with what the fingers did.
+  double get seenAt => lookAt.value + up.value;
+  double get seenHalf => lookHalf.value / near.value;
 
   /// Points at the bottom of the page that a card covers.
   final covered = Spring(0, speed: 6);
@@ -58,21 +75,16 @@ class BodyMotion extends ChangeNotifier {
   BodyPart? get shown => _shown;
   bool _held = false;
 
-  /// How much nearer the person went with two fingers, and how far up or down, in metres.
-  double _nearer = 1, _up = 0;
-  bool get isNear => _nearer > 1.05;
-
   bool get atRest => !_held && beat.still && _all.every((s) => s.atRest);
 
   /// Something is on its way, apart from the heart that only beats.
   bool get travelling => _held || _all.any((s) => !s.atRest);
-  Iterable<Spring> get _all => [turn, sweep, lookAt, lookHalf, covered, ...out.values];
+  Iterable<Spring> get _all => [
+    turn, sweep, alone, lookAt, lookHalf, near, up, covered, ...out.values, ...truth.values, //
+  ];
 
   /// One sees more of the back than of the front.
   bool get facesAway => math.cos(turn.target) < -.5;
-
-  /// How much everything else has gone quiet because a part is looked at.
-  double get quiet => out.values.fold(0.0, (most, s) => math.max(most, s.value)).clamp(0, 1);
 
   // The fingers
 
@@ -88,25 +100,22 @@ class BodyMotion extends ChangeNotifier {
     _changed();
   }
 
-  /// The finger let go, with this speed in turns per second. It runs out by itself, and settles on front, side or back when it is close.
+  /// The finger let go, with this speed in turns per second. It runs out by itself and comes to rest on the front, a side or the back.
   void release(double turnsPerSecond) {
     _held = false;
-    final v = turnsPerSecond * 2 * math.pi,
-        end = turn.value + v * .22,
-        quarter = (end / (math.pi / 2)).round() * math.pi / 2;
+    final v = turnsPerSecond * 2 * math.pi, end = turn.value + v * .22;
     turn
-      ..target = (end - quarter).abs() < .24 ? quarter : end
+      ..target = (end / (math.pi / 2)).round() * math.pi / 2
       ..velocity = v;
     _changed();
   }
 
   /// Two fingers: [nearer] times as near as before, and [up] metres higher. It follows at once.
   void pinch({double nearer = 1, double up = 0}) {
-    _nearer = (_nearer * nearer).clamp(1, 7);
-    _up = _nearer == 1 ? 0 : _up + up;
-    _look();
-    lookAt.hold(lookAt.target);
-    lookHalf.hold(lookHalf.target);
+    near.hold((near.value * nearer).clamp(1, 7));
+    // One can go to the edge of what the whole page shows, not away from it.
+    final room = lookHalf.target * (1 - 1 / near.value);
+    this.up.hold((this.up.value + up).clamp(-room, room));
     _changed();
   }
 
@@ -147,15 +156,11 @@ class BodyMotion extends ChangeNotifier {
       ..target = 1;
   }
 
+  /// Brings a part out. If another one is out, that one goes home first.
   void show(BodyPart part) {
     if (_shown == part) return;
-    _putBack();
     _shown = part;
-    // The one before the last has to be gone, two can be on their way.
-    for (final old in [...out.keys]) {
-      if (old != part && out.length > (out.containsKey(part) ? 2 : 1)) out.remove(old);
-    }
-    (out[part] ??= Spring(0, speed: 6.4, bounce: part.comesOut ? .16 : 0)).target = 1;
+    _follow();
     _wide();
     _look();
     _changed();
@@ -181,6 +186,8 @@ class BodyMotion extends ChangeNotifier {
   void forget() {
     _shown = null;
     out.clear();
+    truth.clear();
+    alone.hold(0);
     _wide();
     _look();
   }
@@ -200,42 +207,53 @@ class BodyMotion extends ChangeNotifier {
   }
 
   void _wide() {
-    _nearer = 1;
-    _up = 0;
+    near.target = 1;
+    up.target = 0;
   }
 
   void _look() {
     final tall = _figure.tall, part = _shown;
     var (at, half, wide) = switch (layer) {
-      BodyLayer.organs => (tall * .735, tall * .295, .25),
+      BodyLayer.organs => (tall * .70, tall * .325, .25),
       _ => (tall * .5, tall * .53, .50),
     };
-    if (part != null && part.comesOut) {
+    if (part != null) {
       half = tall * .23;
       at = part.middle.y.clamp(half * .8, tall - half * .8);
       wide = .20;
-    } else if (part != null) {
-      half = (part.size.y * .72).clamp(.16, half);
-      at = part.middle.y;
-      wide = math.min(wide, .16 + part.size.x / 2);
     }
-    final whole = math.max(half, wide / _shape);
-    lookHalf.target = whole / _nearer;
-    lookAt.target = (at + _up).clamp(math.min(at, lookHalf.target * .6), math.max(at, tall - lookHalf.target * .6));
-    _up = lookAt.target - at;
+    lookHalf.target = math.max(half, wide / _shape);
+    lookAt.target = at;
   }
 
   void _putBack() {
-    final part = _shown;
-    if (part == null) return;
-    out[part]?.target = 0;
+    if (_shown == null) return;
     _shown = null;
+    _follow();
+  }
+
+  /// One thing after the other: a part comes out, then it turns into the true one. It becomes simple again before it goes home.
+  void _follow() {
+    for (final MapEntry(key: part, value: s) in out.entries) {
+      final mine = part == _shown;
+      if (mine && s.value > .9 && knows(part)) truth[part] ??= Spring(0, speed: 0, near: .004);
+      final t = truth[part]
+        ?..target = mine ? 1 : 0
+        ..speed = mine ? 3.4 : 9;
+      s.target = mine || (t?.value ?? 0) > .25 ? 1 : 0;
+    }
+    final part = _shown;
+    if (part != null && !out.containsKey(part) && out.length < 2 && out.values.every((s) => s.value < .4)) {
+      out[part] = Spring(0, speed: 6.4, bounce: .16)..target = 1;
+    }
+    alone.target = part != null || out.values.any((s) => s.target == 1) ? 1 : 0;
   }
 
   /// Tells its listeners once everything has arrived.
   void step(double seconds) {
     final before = travelling;
-    for (final s in _all) {
+    _follow();
+    for (final s in _all.toList()) {
       if (reduced) {
         s.hold(s.target);
       } else {
@@ -243,6 +261,8 @@ class BodyMotion extends ChangeNotifier {
       }
     }
     out.removeWhere((_, s) => s.atRest && s.value == 0);
+    truth.removeWhere((part, s) => !out.containsKey(part) || (s.atRest && s.value == 0));
+    _follow();
     if (_next != null) _begin();
     if (!reduced) beat.step(seconds);
     if (before && !travelling) _changed();

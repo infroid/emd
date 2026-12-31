@@ -9,7 +9,7 @@ class Spring {
   double value, target, velocity = 0;
 
   /// How fast it goes: it has all but arrived after 5 / [speed] seconds.
-  final double speed;
+  double speed;
 
   /// 0 arrives without going too far, .2 goes a little too far and comes back.
   final double bounce;

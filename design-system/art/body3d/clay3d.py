@@ -34,6 +34,17 @@ class Form:
         return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
 
 
+def linear(h: str) -> np.ndarray:
+    """A colour of the screen as light."""
+    c = np.array([int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)])
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def ramp(a: float, z: float, x: np.ndarray) -> np.ndarray:
+    t = np.clip((x - a) / (z - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
 def dots(v: np.ndarray, f: np.ndarray, step: float) -> tuple[np.ndarray, np.ndarray]:
     """Points spread evenly over a surface, and the triangle each one came from."""
     a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]

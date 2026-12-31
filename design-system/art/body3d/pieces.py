@@ -31,6 +31,23 @@ NOT_MUSCLE = r"papillary|arter|vein"
 HEART = r"coronary|cardiac vein|interventricular|marginal|atrial|conus|ventricular"  # these go with the heart
 
 
+WRONG = {"FJ2190"}  # "Right fibular vein", but it lies on the left thigh
+RENAMED = {  # named after a vessel of another place: the name here says where they lie and what they start from
+    "FJ2041": "Anterior segmental branch of right renal artery",  # was: of the lung
+    "FJ2044": "Anterior segmental branch of right renal artery",
+    "FJ2093": "Left fibular artery",  # was: of the toes, but it runs down along the outer shin bone to the heel
+    "FJ2197": "Right fibular artery",
+    "FJ2091": "Branch of left lateral circumflex femoral artery",  # was: of the heel
+    "FJ2195": "Branch of right lateral circumflex femoral artery",
+    "FJ2058": "Perforating artery of right foot",  # was: of the thigh
+    "FJ2064": "Perforating artery of left foot",
+    "FJ2318": "Set of digital arteries of left hand",  # was: of the toes
+    "FJ2346": "Set of digital arteries of right hand",
+    "FJ2186": "Dorsal metatarsal vein of left foot",  # was: of the hand
+    "FJ2199": "Dorsal metatarsal vein of right foot",
+}
+
+
 def read(src: Path) -> tuple[list[dict], np.ndarray, np.ndarray, np.ndarray]:
     groups, name = collections.defaultdict(set), {}
     for line in (src / "isa_element_parts.txt").read_text().splitlines()[1:]:
@@ -49,6 +66,7 @@ def read(src: Path) -> tuple[list[dict], np.ndarray, np.ndarray, np.ndarray]:
             text = z.read(path).decode("ascii", "ignore").splitlines()
             file = path.split("/")[-1][:-4]
             own = next((x.split(":", 1)[1].strip() for x in text[:20] if "English name" in x), "") or min(of[file])[1].capitalize()
+            own = RENAMED.get(file, own)
             v = np.array([x.split()[1:4] for x in text if x.startswith("v ")], float) / 1000
             f = np.array([[k.split("/")[0] for k in x.split()[1:4]] for x in text if x.startswith("f ")], int) - 1
             points.append(np.c_[v[:, 0], v[:, 2], -v[:, 1]])  # x+ to his left, y up, z to the front
@@ -58,8 +76,12 @@ def read(src: Path) -> tuple[list[dict], np.ndarray, np.ndarray, np.ndarray]:
     return about, np.concatenate(points), np.concatenate(faces), np.repeat(np.arange(len(faces)), [len(f) for f in faces])
 
 
+
+
 def kind(a: dict) -> str:
     g, n = set(a["groups"]), a["name"].lower()
+    if a["file"] in WRONG:
+        return "left out"
     if n in ("skin", "hair of head", "eyebrow", "pubic hair", "external ear", "lip"):
         return "skin"
     if "penis" in n or n.startswith("glans"):
@@ -129,9 +151,16 @@ def one(job: tuple[int, str, int]) -> tuple[np.ndarray, np.ndarray, np.ndarray, 
     total /= np.maximum(np.linalg.norm(total, axis=1, keepdims=True), 1e-15)
     p, t = clay.fewer(place, f, many) if many else tube(place, f)
     d, j = cKDTree(place).query(p, k=min(4, len(place)))
-    w = 1 / (d + 2e-4)
+    # Only from points that look the same way: in a flat muscle the nearest one can lie on its other side.
+    own = np.zeros_like(p)
+    turn = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
+    for k in range(3):
+        np.add.at(own, t[:, k], turn)
+    own /= np.maximum(np.linalg.norm(own, axis=1, keepdims=True), 1e-15)
+    w = (np.einsum("ijk,ik->ij", total[j], own) > 0.2) / (d + 2e-4)
     m = (total[j] * w[..., None]).sum(1)
-    m /= np.maximum(np.linalg.norm(m, axis=1, keepdims=True), 1e-9)
+    size = np.linalg.norm(m, axis=1, keepdims=True)
+    m = np.where(size > 1e-6, m / np.maximum(size, 1e-6), own)
     # How thick it is here: a tendon is thin where its muscle is full. Used for the colour.
     c = place.mean(0)
     axis = np.linalg.svd((place - c)[:: max(1, len(place) // 3000)], full_matrices=False)[2][0]

@@ -9,5 +9,5 @@ flutter build apk --release --target-platform android-arm,android-arm64
 flutter run -d chrome      # to look at it. Numbers from a browser say nothing about a phone
 ```
 
-The pictures on the keys come from `design-system/art/body3d/look.py`. What the numbers mean and what counts as good:
+The pictures on the keys are taken from the app itself. What the numbers mean and what counts as good:
 `docs/findings/body-3d.md`. When the 3D body is in the patient app, this folder goes.

@@ -1,0 +1,52 @@
+// The near side of the glass body: almost nothing where one looks straight through, a warm bright rim, and the two lamps of the room on it.
+// It has the shape of the figure without its folds and hems.
+material {
+  name: "Glass",
+  shading_model: unlit,
+  blending: alpha,
+  parameters: [
+    // As in glass_far.fmat.
+    { name: "line", type: vec4, default: [0.0, 0.0, 1.0, 9.0] },
+  ],
+  varyings: [
+    { name: "high", type: float },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    high = vertex.position.y;
+  }
+}
+
+fragment {
+  float Lamp(vec3 r, vec3 at, vec3 side, vec3 up, vec2 size, float soft) {
+    float d = max(dot(r, at), 0.001);
+    vec2 p = abs(vec2(dot(r, side), dot(r, up))) / d;
+    vec2 on = 1.0 - smoothstep(size - soft, size + soft, p);
+    return on.x * on.y * step(0.0, dot(r, at));
+  }
+
+  void Surface(inout MaterialInputs material) {
+    vec4 line = material_params.line;
+    if (high > line.w || line.y * (high - line.x) < -0.0001) discard;
+    vec3 n = GetWorldNormal();
+    vec3 v = GetViewDirection();
+    vec3 r = reflect(-v, n);
+    float e = 1.0 - clamp(dot(n, v), 0.0, 1.0);
+    float a = clamp(0.07 + 0.86 * pow(e, 2.0), 0.0, 0.95);
+    vec3 c = mix(vec3(0.90, 0.84, 0.90), vec3(0.80, 0.50, 0.42), pow(e, 1.2));
+    c = mix(c, vec3(0.98, 0.78, 0.66), pow(e, 6.0));
+    float lamps = 0.90 * Lamp(r, vec3(-0.5375, 0.6060, 0.5864), vec3(0.7372, 0.0, 0.6757), vec3(0.4095, 0.7955, -0.4467), vec2(0.34, 0.46), 0.10)
+        + 0.45 * Lamp(r, vec3(0.8917, 0.1783, 0.4161), vec3(0.4229, 0.0, -0.9062), vec3(-0.1616, 0.9840, -0.0754), vec2(0.10, 0.60), 0.06);
+    float shine = lamps * (0.38 + 0.40 * e * e);
+    // Light on glass is added to what lies behind it: more of it where the lamps are.
+    float all = 1.0 - (1.0 - a) * (1.0 - clamp(shine, 0.0, 1.0));
+    c = (c * a + vec3(shine)) / max(all, 0.001);
+    float far = (high - line.x) / 0.022;
+    float ring = abs(line.y) * exp(-far * far);
+    c += vec3(0.75, 0.68, 0.95) * ring;
+    all = max(all, 0.55 * ring);
+    material.base_color = vec4(c, all * line.z);
+  }
+}

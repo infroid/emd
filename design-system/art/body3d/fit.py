@@ -3,7 +3,7 @@
     python -I fit.py <work>
 
 Reads man.npz, which pieces.py wrote, and writes <work>/fit.npz: the pose, the net on his skin, and its bones. carry.py goes from there to the
-two figures, person.py stands them in the same pose.
+two figures, people/wear.py begins with the same pose.
 """
 
 import json
