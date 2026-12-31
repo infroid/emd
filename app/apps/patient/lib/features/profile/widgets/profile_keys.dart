@@ -8,34 +8,27 @@ import '../../../app/words.dart';
 import '../../../shared/medical_id.dart';
 import 'look_sheet.dart';
 
-/// What belongs to the person, by sight. A second word stands only where something is missing, and only once that is known. What helps in an
-/// emergency is always there. The rest that is still empty waits behind one line, so that a new account is not a list of gaps.
-class PersonKeys extends ConsumerStatefulWidget {
+/// What belongs to the person, by sight: always all six, so that nothing waits behind a line. A second word stands only where something is
+/// missing that helps in an emergency. What else is still empty is spoken, and its own page says it.
+class PersonKeys extends ConsumerWidget {
   const PersonKeys({super.key});
 
   @override
-  ConsumerState<PersonKeys> createState() => _PersonKeysState();
-}
-
-class _PersonKeysState extends ConsumerState<PersonKeys> {
-  bool _all = false;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, person = ref.watch(personProvider).value;
     final contacts = ref.watch(contactsProvider).value?.length, doctor = person?.mainDoctor;
     final check = ref.watch(peopleToCheckProvider);
     KeyItem key(String label, Obj obj, String screen, {String? missing, bool helps = false, String? say}) => KeyItem(
       label,
       obj: obj,
-      sub: missing,
-      // amber only for what is missed in an emergency
-      tone: helps ? Tone.warn : Tone.muted,
-      say: missing == null ? say : null,
+      // amber, and only for what is missed in an emergency
+      sub: helps ? missing : null,
+      tone: Tone.warn,
+      say: missing == null ? say : '$label, $missing',
       onPressed: () => context.open(screen),
     );
     String? unless(Object? has, String missing) => person == null || has != null ? null : missing;
-    final keys = [
+    return EmdKeys.big([
       key(
         w.profileMedicalId,
         Obj.idcard,
@@ -81,27 +74,7 @@ class _PersonKeysState extends ConsumerState<PersonKeys> {
         helps: true,
         say: w.profileSayFamily,
       ),
-    ];
-    final later = [
-      if (!_all && person != null) ...[
-        if (person.abhaNumberEnd == null) keys[1],
-        if (person.insurer == null) keys[3],
-        if (doctor == null) keys[4],
-      ],
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        EmdKeys.big([
-          for (final k in keys)
-            if (!later.contains(k)) k,
-        ]),
-        if (later.isNotEmpty) ...[
-          const Gap(),
-          EmdUnder(later.map((k) => k.label).join(', '), onPressed: () => setState(() => _all = true)),
-        ],
-      ],
-    );
+    ]);
   }
 }
 

@@ -85,12 +85,10 @@ class _ContactFormState extends ConsumerState<ContactForm> {
   @override
   Widget build(BuildContext context) {
     final w = context.words, old = widget.old, name = _draft.name.trim();
-    final demo = usesMock ? w.emergencyDemo : '';
     final others = (ref.watch(contactsProvider).value ?? const <Contact>[]).where((c) => c.id != old?.id).toList();
     return EmdPage(
       head: EmdHead(old == null ? w.emergencyAddContact : w.emergencyChangeContact, leading: const BackKey()),
       foot: EmdFoot(
-        note: old == null ? w.emergencyByText(demo).trim() : (usesMock ? demo : null),
         children: [
           EmdButton(_busy ? w.emergencySaving : w.emergencySaveContact, onPressed: _busy ? null : _save),
           if (old != null && others.isNotEmpty)

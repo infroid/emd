@@ -48,8 +48,6 @@ class ReviewPage extends ConsumerWidget {
       ),
       children: [
         Words.title(open == 0 ? w.recordsIsItRight : w.recordsPleaseCheck(open), center: true),
-        const Gap.s(),
-        Words(w.recordsNotSaved, center: true, tone: Tone.muted),
         const Gap(),
         OpenFields(draft, review, onCheck: (f) => _check(context, ref, f)),
         if (twin != null)

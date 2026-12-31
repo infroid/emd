@@ -32,7 +32,6 @@ class CartView extends ConsumerWidget {
       return EmdEmpty(
         w.pharmacyNothingToOrder,
         obj: Obj.pillbottle,
-        words: w.pharmacyNothingToOrderWhy,
         action: w.pharmacyAddMedicine,
         onAction: () => context.open('rxNew'),
       );
@@ -70,8 +69,6 @@ class CartView extends ConsumerWidget {
             ),
           ],
         ),
-        if (cart.onFile.isNotEmpty)
-          EmdMore(w.pharmacyWhichRx, children: [Words(w.pharmacyOnFile(_names(cart.onFile)))]),
       ],
     );
   }

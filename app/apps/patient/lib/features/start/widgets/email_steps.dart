@@ -75,7 +75,6 @@ class _EmailStepState extends ConsumerState<EmailStep> {
     final w = context.words;
     return EmdSheet(
       title: w.startYourEmail,
-      sub: w.startEmailHow,
       foot: [
         if (_busy) EmdWait(w.startSending) else EmdButton(w.startSendCode, onPressed: _send),
         EmdButton.quiet(w.startOtherWays, onPressed: _busy ? null : widget.onOther),

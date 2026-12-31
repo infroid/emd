@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/research_fit.dart';
 import '../privacy_controller.dart';
 
 /// What the app may use, each with a switch. What a switch means stands folded below them.
@@ -14,13 +15,14 @@ class PrivacySwitches extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, on = ref.watch(aiAssistantsProvider).value?.length;
+    final adult = ref.watch(isAdultProvider).value ?? true;
     return AsyncView(
       ref.watch(settingsProvider),
       onRetry: () => ref.invalidate(settingsProvider),
       part: true,
       builder: (context, settings) => EmdSlab(
         children: [
-          if (ref.watch(isAdultProvider).value ?? true)
+          if (adult)
             EmdRow(
               w.privacyAssistants,
               icon: EmdIcons.stars,
@@ -28,6 +30,7 @@ class PrivacySwitches extends ConsumerWidget {
               onPressed: () => context.open('aiAccess'),
             ),
           EmdRow(w.privacySwitch('lock'), icon: EmdIcons.lock, end: _lock(context, ref)),
+          if (adult) EmdRow(w.privacySwitch('reads'), icon: EmdIcons.journalMedical, end: _reads(context, ref)),
           for (final which in PrivacySwitch.values)
             EmdRow(
               w.privacySwitch(which.name),
@@ -37,7 +40,7 @@ class PrivacySwitches extends ConsumerWidget {
           EmdMore(
             w.privacyDetails,
             children: [
-              for (final which in ['lock', ...PrivacySwitch.values.map((s) => s.name)]) ...[
+              for (final which in ['lock', if (adult) 'reads', ...PrivacySwitch.values.map((s) => s.name)]) ...[
                 Words(w.privacySwitch(which), strong: true),
                 Words.small(w.privacySwitchMeans(which)),
                 const Gap(),
@@ -59,6 +62,16 @@ class PrivacySwitches extends ConsumerWidget {
       if (await ref.read(phoneToolsProvider).unlock()) phone.setFaceLock(on);
     },
   );
+
+  /// The same yes as on the page of the reads. The choice stays on the phone, so nothing is saved on a server.
+  Widget _reads(BuildContext context, WidgetRef ref) {
+    final keeper = ref.read(readTopicsProvider.notifier);
+    return EmdSwitch(
+      on: ref.watch(readTopicsProvider)?.fromMedicalId ?? false,
+      label: context.words.privacySwitch('reads'),
+      onChanged: (on) => on ? keeper.useMedicalId() : keeper.pick(const {}),
+    );
+  }
 
   Widget _switch(BuildContext context, WidgetRef ref, PrivacySwitch which, bool on) => EmdSwitch(
     on: on,

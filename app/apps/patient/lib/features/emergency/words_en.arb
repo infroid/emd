@@ -8,6 +8,9 @@
   "emergencyOffline": "You are offline, an SOS cannot be sent.",
   "emergencyCallAndSay": "Call 112 and say where you are.",
   "emergencyCall112": "Call 112",
+  "emergencyDial112": "Call 112",
+  "emergencyCallAmbulance": "Ambulance",
+  "emergencySayAmbulance": "Call the ambulance, 108",
   "emergencyMedicalId": "Medical ID",
   "emergencySayMedicalId": "Medical ID, blood group {blood}, {n, plural, =0{no allergies recorded} =1{1 allergy} other{{n} allergies}}",
   "@emergencySayMedicalId": {
@@ -62,8 +65,6 @@
       }
     }
   },
-  "emergencyNumbers": "Ambulance 108, patient transport 102.",
-  "emergencyDemo": "This demo sends nothing.",
   "emergencyOpenFrom": "Your SOS from {time} is open",
   "@emergencyOpenFrom": {
     "placeholders": {
@@ -83,7 +84,7 @@
   "emergencyShow": "Show",
   "emergencyShowIt": "Show it",
   "emergencyAskTitle": "Ask for emergency help?",
-  "emergencyAskSub": "No help is confirmed until a service answers. Call 112 if you need it now.",
+  "emergencyAskSub": "No help is confirmed until a service answers.",
   "emergencySend": "Send request",
   "emergencyYou": "You",
   "emergencyService": "Emergency service",
@@ -227,7 +228,6 @@
   },
   "emergencyNothing": "Nothing",
   "emergencyTrial": "Demo controls",
-  "emergencyTrialWhy": "No emergency service is connected. Pick the answer to simulate.",
   "emergencyTrialAnswer": "{answer, select, waiting{No answer} answered{A service answers} notSent{Sending fails} offline{No connection} other{{answer}}}",
   "@emergencyTrialAnswer": {
     "placeholders": {
@@ -236,17 +236,8 @@
       }
     }
   },
-  "emergencyTrialSub": "{answer, select, waiting{The usual case here} answered{A pretend control room accepts} notSent{Delivery is not confirmed} offline{Nothing leaves the phone} other{{answer}}}",
-  "@emergencyTrialSub": {
-    "placeholders": {
-      "answer": {
-        "type": "String"
-      }
-    }
-  },
   "emergencyTrialCrew": "The answer names a crew",
   "emergencyCancelTitle": "Cancel this request?",
-  "emergencyCallGoesOn": "Any 112 call stays open",
   "emergencyWhoHasIt": "{phase, select, answered{A service has answered} notSent{No service has it} offline{No service has it} unsure{A service may have it} other{No service has answered}}",
   "@emergencyWhoHasIt": {
     "placeholders": {
@@ -345,15 +336,12 @@
     }
   },
   "emergencyThen": "Then",
-  "emergencyGoesWithSos": "This list goes with every SOS.",
   "emergencyAddContact": "Add a contact",
   "emergencyNoContacts": "No contacts saved",
-  "emergencyNoContactsSub": "Add someone who should know in an emergency.",
   "emergencyChangeContact": "Change a contact",
   "emergencyName": "Name",
   "emergencyNameHint": "Full name",
   "emergencyPhone": "Phone",
-  "emergencyByText": "Tell them you chose them. {demo}",
   "emergencyNameWrong": "Enter their name",
   "emergencyPhoneShort": "Enter the full number",
   "emergencyPhoneDigits": "Use digits only",
@@ -439,8 +427,8 @@
       }
     }
   },
-  "emergencyHeight": "Height",
-  "emergencyWeight": "Weight",
+  "emergencyHeight": "Height in cm",
+  "emergencyWeight": "Weight in kg",
   "emergencyCm": "{amount} cm",
   "@emergencyCm": {
     "placeholders": {
@@ -476,8 +464,6 @@
     }
   },
   "emergencyShown": "Shown in an SOS",
-  "emergencyShownSub": "What responders can read",
-  "emergencyShownAll": "All of it",
   "emergencyShownNot": "{part, select, allergies{Not your allergies} conditions{Not your conditions} medicines{Not your medicines} other{Not your contacts}}",
   "@emergencyShownNot": {
     "placeholders": {
@@ -513,11 +499,9 @@
     }
   },
   "emergencyLinkAbha": "Link ABHA",
-  "emergencyAbhaNone": "Not linked",
   "emergencyAccess": "Emergency access",
-  "emergencyAccessSub": "For doctors",
   "emergencyDone": "Done",
-  "emergencyRely": "Shared in every SOS and emergency access. Keep it exact.",
+  "emergencyRely": "Shared in every SOS and emergency access.",
   "emergencyBlood": "Blood group",
   "emergencySayBlood": "Blood group {group}",
   "@emergencySayBlood": {
@@ -562,11 +546,8 @@
     }
   },
   "emergencyNoneRecorded": "None recorded",
-  "emergencyFromList": "From your medicine list",
   "emergencySaveMedicalId": "Save Medical ID",
   "emergencyMedicalSaved": "Medical ID saved",
-  "emergencyHeightHint": "In cm",
-  "emergencyWeightHint": "In kg",
   "emergencyBetween": "Between {least} and {most}",
   "@emergencyBetween": {
     "placeholders": {
@@ -579,7 +560,6 @@
     }
   },
   "emergencyLeaveTitle": "Save your changes?",
-  "emergencyLeaveSub": "They are not saved yet.",
   "emergencyLeave": "Leave without saving",
   "emergencyTried": "Tried in this demo",
   "emergencySamples": "Samples",
@@ -599,12 +579,10 @@
       }
     }
   },
-  "emergencyMadeUp": "These are made-up samples. None of this happened.",
   "emergencyRunTest": "Run a test alert",
   "emergencyNobodyIsTold": "Nobody is told",
   "emergencyTestSaved": "Test saved. Nobody was told",
   "emergencyNoRequests": "No past requests",
-  "emergencyNoRequestsSub": "Every SOS and every test is kept here.",
   "emergencyUnknown": "This request was not found",
   "emergencyTestDone": "Nobody was told",
   "emergencyTestWords": "A test sends no message and no call.",
@@ -644,13 +622,10 @@
   "emergencyStillOpenTitle": "Still open",
   "emergencyOutcomeOpen": "Open it to see what is known now.",
   "emergencyOpenIt": "Open your SOS",
-  "emergencySampleNote": "A simulated sample, not a real emergency.",
-  "emergencyTriedNote": "Tried in this demo. Nobody was reached.",
   "emergencyStatus": "Status",
   "emergencyWho": "Who answered",
   "emergencyShared": "Shared",
   "emergencyNobody": "Nobody",
-  "emergencyNoData": "No data was actually shared.",
   "emergencyMore": "More",
   "emergencyShareReport": "Share a report",
   "emergencyReportIssue": "Report an issue",

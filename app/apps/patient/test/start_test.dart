@@ -54,7 +54,6 @@ void main() {
 
   testWidgets('a number with a digit missing is found before anything is sent', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/welcome/confirm?via=google'), signedIn: false);
-    expect(find.text('Read it once more. No code is sent to it.'), findsOneWidget);
     await tester.enterText(mobile, '9876');
     await phone.press('Use this number');
     expect(find.text('10 digits, like 98765 43210'), findsOneWidget);

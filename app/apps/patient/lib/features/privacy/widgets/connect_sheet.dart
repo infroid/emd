@@ -52,7 +52,7 @@ class _ConnectSheetState extends ConsumerState<ConnectSheet> {
           EmdButton.secondary(w.privacyAiOpenAgain, icon: EmdIcons.boxArrowUpRight, onPressed: () => _open(signIn)),
           EmdButton.quiet(w.close, onPressed: context.closeSheet<void>),
         ],
-        children: [EmdMoment(w.privacyAiWaiting, icon: EmdIcons.stars, words: w.privacyAiWaitingNothing, small: true)],
+        children: [EmdMoment(w.privacyAiWaiting, icon: EmdIcons.stars, small: true)],
       );
     }
     return EmdSheet(
@@ -66,7 +66,6 @@ class _ConnectSheetState extends ConsumerState<ConnectSheet> {
             _kinds.isEmpty ? w.privacyAiPickFirst : w.privacyAiGoOn,
             onPressed: _kinds.isEmpty ? null : _connect,
           ),
-        Words.small(w.privacyAiOpens, center: true),
       ],
       children: [
         EmdKeys([

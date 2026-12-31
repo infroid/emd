@@ -27,7 +27,6 @@ class _SignOutSheet extends ConsumerWidget {
     final alone = devices.value?.every((d) => d.thisDevice) ?? false;
     return EmdSheet(
       title: alone ? w.privacySignOutNone : w.privacySignOutAsk,
-      sub: alone ? null : w.privacySignOutStays,
       foot: [
         if (!alone) EmdButton.danger(w.privacySignOutDo, onPressed: () => context.closeSheet(true)),
         EmdButton.quiet(FrameWords.of(context).close, onPressed: context.closeSheet<bool>),

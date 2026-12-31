@@ -4,7 +4,6 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/words.dart';
 import '../../../shared/code_sheet.dart';
 import '../abha_controller.dart';
 import 'abha_step.dart';
@@ -42,10 +41,7 @@ class AbhaCodeStep extends ConsumerWidget {
       builder: (context, fields, button) => AbhaStepPage(
         arrival,
         languageKey: languageKey,
-        foot: EmdFoot(
-          note: arrival.guest ? context.words.abhaNotSignedIn : context.words.abhaNothingLinked,
-          children: [button],
-        ),
+        foot: EmdFoot(children: [button]),
         children: [fields],
       ),
     );

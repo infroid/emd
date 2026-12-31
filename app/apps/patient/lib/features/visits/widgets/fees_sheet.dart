@@ -32,7 +32,6 @@ class FeesSheet extends StatelessWidget {
         ]),
         const Gap(),
         Words.small(w.visitsOrder(order.number), center: true),
-        Words.small(w.visitsInvoiceAfter, center: true),
       ],
     );
   }

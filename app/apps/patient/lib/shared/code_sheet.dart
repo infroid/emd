@@ -213,6 +213,9 @@ class _Fields extends StatelessWidget {
   final VoidCallback onTyped;
   final VoidCallback? onChange, onAgain;
 
+  /// The code of the pretend server.
+  static const _pretend = '123456';
+
   @override
   Widget build(BuildContext context) {
     final w = context.words, left = secondsUntil(sent.expiresAt, now), wait = secondsUntil(sent.resendAt, now);
@@ -242,8 +245,17 @@ class _Fields extends StatelessWidget {
         if (wait > 0)
           Words.small(w.codeNewIn(runningTime(wait)), digits: true, center: true)
         else
-          _line([WordLink(w.codeNew, onPressed: onAgain), Words.small(w.codeCancels)]),
-        if (usesMock) EmdMore(w.previewOnly, quiet: true, children: [Words.small(w.codePreview, center: true)]),
+          WordLink(w.codeNew, onPressed: onAgain),
+        // no message is sent yet: the code stands here to tap, as the keyboard offers it once one comes
+        if (usesMock)
+          EmdButton.quiet(
+            _pretend,
+            label: w.codeFill(_pretend),
+            onPressed: () {
+              digits.text = _pretend;
+              onTyped();
+            },
+          ),
       ],
     );
   }

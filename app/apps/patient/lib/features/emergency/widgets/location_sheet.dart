@@ -81,7 +81,6 @@ class _ChooseState extends ConsumerState<_Choose> {
           _busy ? w.emergencySharing : w.emergencyShareUntil(context.say.time(_end)),
           onPressed: chosen.isEmpty || _busy ? null : () => _share(chosen),
         ),
-        if (usesMock) Words.small(w.emergencyDemo, center: true),
       ],
       children: [
         AsyncView(
@@ -131,7 +130,6 @@ class _Shared extends StatelessWidget {
       foot: [StopSharing(share.id, onStopped: context.closeSheet<void>)],
       children: [
         for (final c in share.contacts) EmdRow(c.name, lead: EmdAvatar(initialsOf(c.name), pic: pictureOf(c.name))),
-        if (usesMock) Words.small(w.emergencyDemo, center: true),
       ],
     );
   }

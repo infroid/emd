@@ -102,7 +102,6 @@ class _LinkFacilitySheetState extends ConsumerState<LinkFacilitySheet> {
     final w = context.words, near = nearbyAbhaFacilitiesProvider(null);
     return EmdSheet(
       title: w.abhaLinkedRecordsLink,
-      sub: w.abhaFacilitiesAddAll,
       foot: [
         EmdButton(
           w.abhaFacilitiesScan,

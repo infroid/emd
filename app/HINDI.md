@@ -54,5 +54,7 @@ uv run tool/hindi_review.py back patient hindi.xlsx    # puts the corrections in
 | Pharmacy | फ़ार्मेसी | | On a list or a map also दवा की दुकान |
 | Nominee | नॉमिनी | नामांकित व्यक्ति | Who may act for you |
 | Research | शोध | रिसर्च, अनुसंधान | Research |
+| Read (a short article) | लेख | | Research, Home, brief |
+| Paper (a published study) | शोध पत्र | | Research |
 | Not checked | जाँचा नहीं गया | असत्यापित | Phone numbers, records you typed |
 | Offline | ऑफ़लाइन | | The line on top without internet |

@@ -60,7 +60,6 @@ class _Body extends StatelessWidget {
         ConsentPicture(facts),
         OpenedLog(consent),
         const Gap(),
-        ConsentChecked(consent.to),
         EmdButton.quiet(
           w.abhaConsentReportMisuse,
           small: true,

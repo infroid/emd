@@ -7,134 +7,117 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/research_fit.dart';
 import 'research_words.dart';
+import 'widgets/ask_topics.dart';
+import 'widgets/notices.dart';
 import 'widgets/topics_sheet.dart';
 
-/// New studies on what the person has, and safety notices about their medicines. Both are picked on the phone.
+/// What does science say today about what I have? The read of today, then all pages that fit, then safety notices about the medicines.
+/// Everything is picked on the phone, and only after a yes. The studies are about adults, so a child gets the notices alone.
 class ResearchScreen extends ConsumerWidget {
   const ResearchScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, language = context.say.locale;
+    final w = context.words, language = context.say.locale, child = ref.watch(isAdultProvider).value == false;
+    if (!child && ref.watch(readTopicsProvider) == null) return const AskTopics();
     return EmdPage(
       head: EmdHead(
         w.researchTitle,
         leading: const BackKey(),
         trailing: [
-          EmdKey(
-            EmdIcons.sliders,
-            label: w.researchTopics,
-            onPressed: () => context.sheet<void>((_) => const TopicsSheet()),
-          ),
+          if (!child)
+            EmdKey(
+              EmdIcons.sliders,
+              label: w.researchTopics,
+              onPressed: () => context.sheet<void>((_) => const TopicsSheet()),
+            ),
         ],
       ),
-      foot: EmdFoot(note: w.researchOnPhone, children: const []),
       children: [
-        AsyncView(
-          ref.watch(myResearchProvider(language)),
-          onRetry: () => ref
-            ..invalidate(researchProvider(language))
-            ..invalidate(medicalIdProvider),
-          rows: 2,
-          builder: (_, studies) => _Studies(studies),
-        ),
-        EmdSection(w.researchSafety),
-        _Notices(language),
+        if (!child)
+          AsyncView(
+            ref.watch(myResearchProvider(language)),
+            onRetry: () => ref
+              ..invalidate(researchProvider(language))
+              ..invalidate(medicalIdProvider),
+            rows: 2,
+            builder: (_, reads) => _Reads(reads),
+          ),
+        const Notices(),
       ],
     );
   }
 }
 
-class _Studies extends ConsumerWidget {
-  const _Studies(this.studies);
-  final List<ResearchItem> studies;
+class _Reads extends ConsumerWidget {
+  const _Reads(this.reads);
+  final List<ResearchItem> reads;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, opened = ref.watch(openedStudiesProvider);
-    if (studies.isEmpty) {
+    final w = context.words, mine = ref.watch(myConditionsProvider).value ?? const <Condition>{};
+    if (reads.isEmpty) {
       return EmdEmpty(
-        w.researchNone,
+        mine.isEmpty ? w.researchNoTopic : w.researchNone,
         obj: Obj.report,
         action: w.researchTopics,
         onAction: () => context.sheet<void>((_) => const TopicsSheet()),
       );
     }
-    final fresh = studies.where((s) => !opened.contains(s.id)).length;
+    final opened = ref.watch(openedReadsProvider), today = ref.watch(todaysReadProvider(context.say.locale)).value;
+    final others = {
+      for (final c in Condition.values)
+        if (mine.contains(c)) c: reads.where((r) => r.conditions.contains(c.id) && r.id != today?.id).toList(),
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Words.title(fresh == 0 ? w.researchAllRead : w.researchNew(fresh)),
-        const Gap.slab(),
-        EmdSlab(
-          children: [
-            for (final s in studies)
-              EmdRow(
-                context.titleOf(s.title, sample: s.sample),
-                obj: studyObj(s),
-                sub: w.researchSure(s.strength.name),
-                news: !opened.contains(s.id),
-                onPressed: () => context.open('researchDetail', {'id': s.id}),
-              ),
+        if (today != null)
+          _Today(today, fresh: isNewRead(today, opened))
+        else
+          EmdDial.plain(
+            label: w.researchAllRead,
+            children: [const EmdDone(size: 72), const SizedBox(height: 12), DiscTitle(w.researchAllRead)],
+          ),
+        for (final MapEntry(key: condition, value: pages) in others.entries)
+          if (pages.isNotEmpty) ...[
+            EmdSection(w.researchCondition(condition.name)),
+            EmdSlab(
+              children: [
+                for (final r in pages)
+                  EmdRow(
+                    r.title,
+                    obj: r.obj,
+                    sub: context.sureOf(r),
+                    news: isNewRead(r, opened),
+                    onPressed: () => context.open('researchDetail', {'id': r.id}),
+                  ),
+              ],
+            ),
           ],
-        ),
       ],
     );
   }
 }
 
-/// Only what is about an ingredient the person takes.
-class _Notices extends ConsumerWidget {
-  const _Notices(this.language);
-  final String language;
+/// The disc is the button. The question stands under it, because a question does not fit on a disc.
+class _Today extends StatelessWidget {
+  const _Today(this.read, {required this.fresh});
+  final ResearchItem read;
+  final bool fresh;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => AsyncView(
-    ref.watch(myNoticesProvider(language)),
-    onRetry: () => ref
-      ..invalidate(safetyNoticesProvider(language))
-      ..invalidate(medicinesProvider),
-    rows: 1,
-    builder: (context, notices) {
-      final w = context.words;
-      return EmdSlab(
-        children: [
-          if (notices.isEmpty) EmdRow(w.researchNoNotice, obj: Obj.pillbottle, sub: w.researchCheckedNow),
-          for (final n in notices)
-            EmdRow(
-              context.titleOf(n.title, sample: n.sample),
-              obj: Obj.bell,
-              sub: n.ingredients.join(', '),
-              subTone: Tone.warn,
-              onPressed: () => context.sheet<void>((_) => _NoticeSheet(n)),
-            ),
-        ],
-      );
-    },
-  );
-}
-
-class _NoticeSheet extends ConsumerWidget {
-  const _NoticeSheet(this.notice);
-  final SafetyNotice notice;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, n = notice;
-    return EmdSheet(
-      title: context.titleOf(n.title, sample: n.sample),
-      sub: context.say.date(n.publishedOn, year: true),
-      foot: [
-        EmdButton.secondary(
-          w.researchOpenNotice,
-          icon: EmdIcons.boxArrowUpRight,
-          onPressed: () => ref.read(phoneToolsProvider).openPage(Uri.parse(n.sourceUrl)),
-        ),
-      ],
+  Widget build(BuildContext context) {
+    final w = context.words, action = fresh ? w.researchRead : w.researchReadAgain;
+    return Column(
       children: [
-        Words(n.summary),
+        EmdDial.plain(
+          label: '$action: ${read.title}',
+          onPressed: () => context.open('researchDetail', {'id': read.id}),
+          children: [EmdObject(read.obj, size: 84), DiscAction(action)],
+        ),
         const Gap(),
-        EmdNote(w.researchNeverAlone, tone: Tone.warn),
+        Words.title(read.title, center: true),
       ],
     );
   }

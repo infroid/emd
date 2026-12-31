@@ -66,7 +66,7 @@ class _NumberStepState extends ConsumerState<NumberStep> {
       foot: EmdFoot(children: [EmdButton(w.startUseNumber, onPressed: _next)]),
       children: [
         StepsBar(widget.signUp),
-        EmdMoment(asksName ? w.startNameNumber : w.startNumber, obj: Obj.mobile, words: w.startNumberWhy, small: true),
+        EmdMoment(asksName ? w.startNameNumber : w.startNumber, obj: Obj.mobile, small: true),
         const Gap.group(),
         if (asksName) ...[
           EmdField(
@@ -92,7 +92,7 @@ class _NumberStepState extends ConsumerState<NumberStep> {
           focusNode: _phone,
           hint: form.country == DialCode.india ? '98765 43210' : null,
           // nothing checks the number, so a slip of the finger is only found here
-          help: _form.checked ? w.startPhoneChecked : w.startPhoneRead,
+          help: _form.checked ? w.startPhoneChecked : null,
           error: _tried ? _phoneFault(w, form) : null,
           keyboard: TextInputType.phone,
           autofill: const [AutofillHints.telephoneNumberNational],
@@ -101,7 +101,7 @@ class _NumberStepState extends ConsumerState<NumberStep> {
         ),
         const Gap.group(),
         if (asksName)
-          if (email != null) Words.small('$email. ${w.startEmailFixed}.', center: true) else const SizedBox()
+          if (email != null) Words.small(email, center: true) else const SizedBox()
         else
           EmdSlab(
             children: [

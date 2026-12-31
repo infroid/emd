@@ -55,13 +55,19 @@ What a person has to decide or check before real patients use the apps. Clinical
 - The day 3 call: what the desk says when somebody is worse, and when it says 112.
 - Check-in: the symptoms, the words around 112, and what makes and closes a red flag.
 - What it means for care when a person hides allergies, conditions or medicines in an SOS.
+- Small lines taken off the patient screens, if one of them has to be there: "Keep it exact" over the Medical ID, "From your labs and papers" beside
+  "Not a diagnosis", "Exactly as on the paper" where a value is corrected, "Log each dose. We count what is left" for a medicine as needed, and how
+  many of the last 14 readings are inside the target, where the change of the week is said instead (the drawing shows both).
 - Which check-up is due when, which speciality does it, and the weekly tasks offered to everyone.
 - Ward: the times of the round, what "late" means, both scans before a dose, when vitals call a doctor, what a handover must hold.
 - Theatre: the three stops and their lines. Who may go on with one of them missing.
 - Visits at home: which work needs a doctor's order (today injection, drip and blood sample), the two checks before "Given", the usual ranges
   outside a ward, that the nurse stays until a doctor has answered, and what may be left out with a reason.
 - Lab: tube order and handling, usual ranges, which values call a doctor at once, what may be signed in one go, and the read-back.
-- Every text under Research, help and topics is marked "Sample".
+- Research: the six pages (`contract/fixtures/care/listResearch.json`). The papers are real, the words are ours and nobody has checked them. Above
+  all the lines under "Ask first", the grade copied for each answer, and which illnesses on a Medical ID a page fits. Who signs a page, and how many
+  a week: [`daily-read.md`](../docs/findings/daily-read.md).
+- Every text under safety notices, help and topics is marked "Sample".
 
 ## Pharmacist
 
@@ -79,11 +85,23 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Before an operation: which words the talk with the patient needs, and that the patient has signed.
 - Small lines taken off the staff screens, if one of them has to be there: "Every search is written down", "Audio is deleted once you sign" after a yes
   at check-in (it stays where the doctor asks), "A signed prescription never changes", "Kept for 3 years" on the register.
+- Small lines taken off the patient screens, if one of them has to be there:
+  - ABHA: "Your identity is not checked" when it is made with a mobile number only, "At 18 the ABHA becomes theirs", which papers a child needs and
+    that a certificate has to name the parent, "Today's prescription and lab reports will link to your ABHA" at check-in, "No reports or
+    prescriptions" and "it is logged" under emergency access (what can be read is shown, and "You are always told" stays).
+  - Data rights: "Free. It never affects your care", also under a complaint. "Readings and doses stay on this phone, unless you share them" in
+    the list of what we hold (the page This phone still says it). "Not a certificate" on each rule (the page of all rules still says it).
+  - SOS: "Tell them you chose them" for an emergency contact, who is not asked. The notes "This demo sends nothing" and "made-up samples": the page
+    still says that nothing is confirmed and to call 112, and past requests stand under "Samples".
+  - Sign-up: what the phone number is for ("To reach you, and for SOS"), and "Read it once more. No code is sent to it".
+  - Pharmacy: that a registered pharmacist checks the prescription before dispatch (the cart still shows "Pharmacist checks").
+  - Payment: that the refund rule is one of the Reserve Bank for UPI and cards (the days and the amount stay).
 - Less than 11 hours between two shifts is asked about. What each state asks for.
 - Rates on display, the share of a visiting doctor, and which licences a hospital must show.
 - Consents: sign-up (three ticks), records share, meal plan share (15 minutes), doctor's page share, AI access, clinic check-in, listening in a visit, ABHA.
 - Under 18: today the app stops and points to a parent. The DPDP Act asks for a parent's checked consent.
-- SOS: "no help is confirmed", what contacts receive, sharing the location, 108 and 102, which differ between states. An SOS that did not
+- SOS: "no help is confirmed", what contacts receive, sharing the location, and the button "Ambulance", which calls 108 and is not the same in every state. 102 (patient
+  transport) is no longer named. An SOS that did not
   leave the phone goes out by itself when the internet is back. 112 also takes text messages ([112.gov.in](https://112.gov.in/about)), but
   how a person sends one is not described there, so the app does not offer it.
 - Family: the sentence of the consent ("Raj will see today's medicines, until 11 Dec 2026"), that it ends after at most a year, and that the
@@ -105,6 +123,8 @@ What a person has to decide or check before real patients use the apps. Clinical
   say before the yes (age, sex, area, reason; no name or address), and who is told where a nurse is when "Not safe" is pressed.
 - Records of two workplaces of one doctor stay apart. Head office sees numbers of a branch, never a patient.
 - Grievance Officer: 15 days, the bodies to complain to, the ABDM helpline 14477.
+- Reads picked by the illnesses on the Medical ID: whether the yes on the phone is enough when nothing leaves it, and whether a proof of it has to
+  be kept. Whether a page such as "Can type 2 diabetes go away?" can count as an advert under the Drugs and Magic Remedies Act, 1954.
 - Alerts about a trend (`EMD_ALERTS`), as they may count as medical software.
 
 ## Hindi reader
@@ -113,6 +133,7 @@ What a person has to decide or check before real patients use the apps. Clinical
   corrections back. First the terms, then SOS, consents, medicines, readings and payments.
 - Words where people may say something else than the draft: बीपी for रक्तचाप, इमरजेंसी for आपातकालीन, अपॉइंटमेंट for मुलाकात.
 - The doctor search finds English words only.
+- The six pages under Research are in English only. Who turns them into Hindi, and who checks that?
 
 ## Owner
 

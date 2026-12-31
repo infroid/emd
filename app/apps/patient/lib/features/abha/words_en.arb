@@ -2,16 +2,11 @@
   "abhaTitle": "ABHA",
   "abhaCreateOrLink": "Create or link ABHA",
   "abhaNone": "No ABHA yet",
-  "abhaNoneDo": "Create one or link yours first.",
   "abhaOneId": "Your one health ID",
   "abhaMeans": "Ayushman Bharat Health Account",
   "abhaWhyTogether": "Records together",
   "abhaWhyScan": "Check in by scan",
   "abhaWhyAsked": "Shared with consent",
-  "abhaWhat": "What it does",
-  "abhaWhatRecords": "Brings in records from ABDM hospitals and labs",
-  "abhaWhatScan": "Checks you in at the counter with a scan",
-  "abhaWhatShared": "Shares only what you agree to",
   "abhaFree": "Free, from the National Health Authority",
   "abhaCardOf": "ABHA card of {name}, number ending in {last}, address {address}",
   "@abhaCardOf": {
@@ -128,9 +123,6 @@
       }
     }
   },
-  "abhaDetails": "Details",
-  "abhaCreated": "Created",
-  "abhaCreatedWith": "Created with",
   "abhaProof": "{how, select, aadhaar{Aadhaar} mobile{Mobile number} drivingLicence{Driving licence} pan{PAN card} other{Other}}",
   "@abhaProof": {
     "placeholders": {
@@ -142,7 +134,6 @@
   "abhaBrighten": "Brighten the screen",
   "abhaDim": "Brightness as before",
   "abhaDownload": "Download the card",
-  "abhaCardUse": "Counters scan it to register you or link records",
   "abhaCreate": "Create ABHA",
   "abhaLink": "Link ABHA",
   "abhaStep": "Step {at} of {all}",
@@ -157,7 +148,6 @@
     }
   },
   "abhaHow": "How should we check it is you?",
-  "abhaIsFree": "Your ABHA is free.",
   "abhaWaySay": "{way, select, aadhaar{Aadhaar, a code goes to its mobile} mobile{Mobile number, a code goes to it} drivingLicence{Driving licence, a code goes to its mobile} pan{PAN card, a code goes to its mobile} other{Other}}",
   "@abhaWaySay": {
     "placeholders": {
@@ -169,14 +159,6 @@
   "abhaHaveOne": "I already have an ABHA",
   "abhaAsk": "{way, select, aadhaar{Enter your Aadhaar number} mobile{Enter your mobile number} drivingLicence{Enter your licence number} pan{Enter your PAN} other{Link the ABHA you have}}",
   "@abhaAsk": {
-    "placeholders": {
-      "way": {
-        "type": "String"
-      }
-    }
-  },
-  "abhaAskWhy": "{way, select, mobile{We send a code to it. Your identity is not checked.} abhaNumber{We send a code to its registered mobile.} abhaAddress{We send a code to its registered mobile.} other{We send a code to its linked mobile.}}",
-  "@abhaAskWhy": {
     "placeholders": {
       "way": {
         "type": "String"
@@ -218,10 +200,7 @@
   "abhaNoMobile": "No mobile is linked to it. Try another way",
   "abhaLinkedAlready": "Your ABHA is linked already",
   "abhaCheckOver": "This check is over. Start again",
-  "abhaNotSignedIn": "You are not signed in until the code is right",
-  "abhaNothingLinked": "Nothing is linked until the code is right",
   "abhaChooseAddress": "Choose your ABHA address",
-  "abhaChooseAddressWhy": "Like an email address for your records.",
   "abhaAddressField": "ABHA address, the part before @abdm",
   "abhaAddressOffers": "Suggestions",
   "abhaAddressFree": "Available",
@@ -234,7 +213,6 @@
   "abhaIsLinked": "ABHA linked",
   "abhaIsCreated": "ABHA created",
   "abhaFoundYours": "You had one already. This is it.",
-  "abhaNowLinks": "New records can now link to it.",
   "abhaConfirmDetails": "Confirm your details",
   "abhaSeeCard": "View ABHA card",
   "abhaGoToHub": "Go to ABHA",
@@ -257,14 +235,9 @@
     }
   },
   "abhaLinkNew": "Link new records",
-  "abhaLinkNewSub": "Sharing needs consent",
   "abhaLinkNewSay": "Link new records automatically, from linked hospitals and labs only",
-  "abhaLinkNewWhy": "New records link by themselves from linked hospitals and labs only. Sharing one still needs your consent.",
-  "abhaBorn": "Born",
   "abhaGenderName": "Gender",
-  "abhaState": "State",
   "abhaChangeMobile": "Change your mobile",
-  "abhaChangeMobileWhy": "A code goes to the new number.",
   "abhaNewMobile": "New mobile number",
   "abhaMobileChanged": "Mobile changed",
   "abhaSwitchAddress": "Switch ABHA address",
@@ -273,11 +246,10 @@
   "abhaLeave": "Unlink or delete",
   "abhaLeaveTitle": "Unlink or delete ABHA",
   "abhaUnlinkHere": "Unlink from this app",
-  "abhaUnlinkHereSub": "You keep your ABHA",
   "abhaDeactivate": "Deactivate ABHA",
-  "abhaDeactivateSub": "Hidden for a time. On the ABDM site",
+  "abhaDeactivateSub": "For a time",
   "abhaDelete": "Delete ABHA",
-  "abhaDeleteSub": "Permanent. On the ABDM site",
+  "abhaDeleteSub": "Permanent",
   "abhaKeep": "Keep it as it is",
   "abhaUnlinkSure": "Unlink your ABHA from this app?",
   "abhaUnlinkKeep": "You keep your ABHA",
@@ -428,7 +400,7 @@
       }
     }
   },
-  "abhaConsentAskedTime": "They asked for {time}. It ends by itself.",
+  "abhaConsentAskedTime": "They asked for {time}.",
   "@abhaConsentAskedTime": {
     "placeholders": {
       "time": {
@@ -470,7 +442,6 @@
   "abhaConsentStop": "Stop sharing",
   "abhaConsentStopping": "Stopping…",
   "abhaConsentStopSure": "Stop sharing?",
-  "abhaConsentStopsNow": "This consent ends at once.",
   "abhaConsentKeep": "Keep sharing",
   "abhaConsentStopYes": "Stop",
   "abhaConsentSayCloses": "The way to {who} closes",
@@ -488,10 +459,8 @@
   "abhaConsentInactive": "This consent is no longer active",
   "abhaConsentReportRequest": "Report this request",
   "abhaConsentReportMisuse": "Report misuse",
-  "abhaConsentReportOpen": "We look into it. Nothing is shared until you approve.",
-  "abhaConsentReportRuns": "We look into it. Sharing goes on until you stop it.",
-  "abhaConsentReportWhat": "What looks wrong?",
-  "abhaConsentReportHelp": "You can leave this empty",
+  "abhaConsentReportRuns": "Sharing goes on until you stop it.",
+  "abhaConsentReportWhat": "What looks wrong? (optional)",
   "abhaConsentReportSend": "Send report",
   "abhaConsentReported": "Reported. Your number is {reference}",
   "@abhaConsentReported": {
@@ -507,7 +476,6 @@
   "abhaConsentReportFailed": "That did not work. The report was not sent",
   "abhaEmergencyTitle": "Emergency access",
   "abhaEmergencyClosed": "Closed",
-  "abhaEmergencyClosedSub": "No doctor or hospital can ask for your records in an emergency.",
   "abhaEmergencyOpen": "Open on request",
   "abhaEmergencyOpenSub": "Nothing is shared until a verified doctor or hospital asks.",
   "abhaEmergencyAllow": "Allow emergency requests",
@@ -537,8 +505,6 @@
   },
   "abhaEmergencyCanRead": "They can read only",
   "abhaEmergencyIfAllowed": "If allowed, they can read only",
-  "abhaEmergencyNotThese": "No reports or prescriptions",
-  "abhaEmergencyTold": "You are always told, and it is logged.",
   "abhaEmergencyAlwaysTold": "You are always told.",
   "abhaEmergencyChanges": "Changes",
   "abhaEmergencyNoChanges": "No changes yet",
@@ -576,11 +542,8 @@
   "abhaLinkedRecordsEarlier": "Earlier",
   "abhaLinkedRecordsAll": "All records",
   "abhaLinkedRecordsVisit": "Visit",
-  "abhaLinkedRecordsFrom": "Where these come from",
-  "abhaLinkedRecordsFromSub": "Fetched over ABDM. The hospital or lab keeps the original.",
   "abhaLinkedRecordsLink": "Link a hospital or lab",
   "abhaLinkedRecordsNone": "No records yet",
-  "abhaLinkedRecordsNoneSub": "Link a hospital or lab to bring them here.",
   "abhaLinkedRecordsDone": "Your records are up to date",
   "abhaLinkedRecordsOffline": "You are offline. Your saved records are here",
   "abhaLinkedRecordsAbdm": "ABDM did not answer. Try again later",
@@ -589,7 +552,6 @@
   "abhaLinkedRecordsTitle": "Linked records",
   "abhaFacilitiesTitle": "Hospitals and labs",
   "abhaFacilitiesNone": "Nothing is linked",
-  "abhaFacilitiesNoneSub": "Link one to bring its records here.",
   "abhaFacilitiesSay": "{records, plural, =1{1 record} other{{records} records}} from {places, plural, =1{1 hospital or lab} other{{places} hospitals and labs}}",
   "@abhaFacilitiesSay": {
     "placeholders": {
@@ -640,7 +602,6 @@
     }
   },
   "abhaFacilitiesAlready": "It is linked already",
-  "abhaFacilitiesAddAll": "Add every place you visit.",
   "abhaFacilitiesScan": "Scan their QR code",
   "abhaFacilitiesNoneNear": "We found none near you.",
   "abhaFacilitiesLink": "Link",
@@ -653,7 +614,6 @@
     }
   },
   "abhaScanTitle": "Check in",
-  "abhaScanSub": "Scan and share",
   "abhaScanLight": "Light",
   "abhaScanView": "Camera view",
   "abhaScanPoint": "Point at the ABHA QR code",
@@ -743,25 +703,14 @@
     }
   },
   "abhaScanWait": "Wait",
-  "abhaScanLinks": "Today’s prescription and lab reports will link to your ABHA.",
   "abhaChildUnder": "Under 18",
   "abhaChildNone": "No child added yet",
-  "abhaChildNoneSub": "Add one with a birth certificate.",
   "abhaChildAdd": "Add a child",
   "abhaChildCreate": "Create ABHA for {name}",
   "@abhaChildCreate": {
     "placeholders": {
       "name": {
         "type": "String"
-      }
-    }
-  },
-  "abhaChildTheirs": "At 18 the ABHA becomes theirs.",
-  "abhaChildTheirsIn": "{n, plural, =1{At 18 the ABHA becomes theirs, in 1 year.} other{At 18 the ABHA becomes theirs, in {n} years.}}",
-  "@abhaChildTheirsIn": {
-    "placeholders": {
-      "n": {
-        "type": "int"
       }
     }
   },
@@ -806,12 +755,8 @@
   "abhaChildCheckYou": "Your own ABHA needs an identity check first",
   "abhaChildWrongPaper": "For a newborn only a birth certificate counts",
   "abhaChildHasOne": "This child has an ABHA already",
-  "abhaChildPapers": "You need one of these papers",
   "abhaChildCertificate": "Birth certificate",
-  "abhaChildCertificateSub": "It has to name you",
   "abhaChildCourt": "Court order",
-  "abhaChildCourtSub": "Not for a newborn",
-  "abhaChildAdults": "Adults create their own ABHA and can share records with you.",
   "abhaChildNext": "Next, the paper",
   "abhaChildName": "Name on the birth certificate",
   "abhaChildNameMissing": "Enter the name",

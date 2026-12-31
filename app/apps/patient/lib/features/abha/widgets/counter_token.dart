@@ -34,11 +34,7 @@ class CounterTokenPage extends ConsumerWidget {
         const Gap(),
         Words.title(ahead == 0 ? w.abhaScanGoNow(t.counter) : w.abhaScanGo(t.counter), center: true),
         const Gap.slab(),
-        if (wait != null) ...[
-          EmdFacts([('$ahead', w.abhaScanAhead), (w.abhaScanMinutes(wait), w.abhaScanWait)]),
-          const Gap.slab(),
-        ],
-        Words.small(w.abhaScanLinks, center: true),
+        if (wait != null) EmdFacts([('$ahead', w.abhaScanAhead), (w.abhaScanMinutes(wait), w.abhaScanWait)]),
       ],
     );
   }

@@ -54,13 +54,7 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
 
   Widget _found(AppWords w, List<HelpTopic> all, List<HelpQuestion> questions) {
     if (questions.isEmpty) {
-      return EmdEmpty(
-        w.helpNotFound,
-        icon: EmdIcons.search,
-        words: w.helpNotFoundWhy,
-        action: w.helpClear,
-        onAction: _clear,
-      );
+      return EmdEmpty(w.helpNotFound, icon: EmdIcons.search, action: w.helpClear, onAction: _clear);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

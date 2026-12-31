@@ -21,9 +21,15 @@ void main() {
     expect((phone.alarms, phone.page), (1, 'sosPending'));
     expect(find.text('Sending your request'), findsOneWidget);
     expect(find.textContaining('Nothing is confirmed.'), findsOneWidget);
-    expect(find.text('This demo sends nothing.'), findsOneWidget);
     await phone.press('Call 112');
     expect(phone.did, ['Preview: the phone would call 112']);
+  });
+
+  testWidgets('112 and the ambulance are one tap away', (tester) async {
+    final phone = await _onSos(tester);
+    await phone.press('Call 112');
+    await phone.press('Call the ambulance, 108');
+    expect(phone.did, [contains('call 112'), contains('call 108')]);
   });
 
   testWidgets('a tap or a screen reader is asked first', (tester) async {
@@ -128,7 +134,6 @@ void main() {
     expect(phone.alarms, 0);
     await phone.press(RegExp('Tried in this demo, SOS request'));
     expect(find.text('Not sent'), findsOneWidget);
-    expect(find.text('Tried in this demo. Nobody was reached.'), findsOneWidget);
   });
 
   testWidgets('a shared location says who sees it until when, and stops', (tester) async {
@@ -165,7 +170,7 @@ void main() {
     await phone.press('Edit Medical ID');
     await phone.press('Remove Penicillin');
     await phone.press('Back');
-    expect(find.text('They are not saved yet.'), findsOneWidget);
+    expect(find.text('Save your changes?'), findsOneWidget);
     expect(phone.medicalId['allergies'], ['Penicillin', 'Peanuts']);
     await phone.press('Save Medical ID');
     expect(phone.page, 'medical');

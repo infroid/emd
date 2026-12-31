@@ -2,6 +2,7 @@ import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_patient/features/brief/brief_controller.dart';
+import 'package:emd_patient/shared/research_fit.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:flutter/widgets.dart' show UniqueKey;
 
@@ -79,7 +80,10 @@ void main() {
     final phone = await openPhone(tester, const PatientApp(first: '/brief'));
     expect(find.text('6 h 42 min'), findsOneWidget);
     expect(find.text('Foot check'), findsOneWidget);
-    expect(find.text('1 new study'), findsOneWidget);
+    expect(find.text('Today’s read'), findsNothing, reason: 'nobody asked the person yet');
+    phone.memory.read(readTopicsProvider.notifier).useMedicalId();
+    await phone.wait();
+    expect(find.text('Today’s read'), findsOneWidget);
     expect(phone.memory.read(phoneSettingsProvider).seenBriefOn, _today);
     await phone.press(RegExp('Lipid panel is in'));
     expect(phone.page, 'recordDetail');

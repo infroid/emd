@@ -29,7 +29,6 @@ class LookSheet extends ConsumerWidget {
         const Gap(),
         EmdRow(
           w.profileClearEdges,
-          sub: w.profileClearEdgesWhy,
           lead: const EmdAvatar('', icon: EmdIcons.sun),
           end: EmdSwitch(label: w.profileClearEdges, on: phone.clearEdges, onChanged: keep.setClearEdges),
         ),

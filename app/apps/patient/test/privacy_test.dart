@@ -184,10 +184,10 @@ void main() {
       expect(find.text('Pick at least one'), findsOneWidget, reason: 'nothing is picked beforehand');
       await phone.press('Vaccines');
       await phone.press('Agree, pick the assistant');
-      expect(find.text('It can read nothing yet.'), findsOneWidget);
+      expect(find.text('Waiting for you to sign in to it'), findsOneWidget);
       phone.clock.skip(const Duration(seconds: 11));
       await phone.wait(const Duration(seconds: 11));
-      expect(find.text('It can read nothing yet.'), findsNothing);
+      expect(find.text('Waiting for you to sign in to it'), findsNothing);
       expect(phone.memory.read(aiAssistantsProvider).value!.first.recordKinds, [RecordKind.immunization]);
     });
   });

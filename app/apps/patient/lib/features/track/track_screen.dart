@@ -45,6 +45,7 @@ class TrackScreen extends ConsumerWidget {
         EmdRings(size: 80, [
           for (final t in topics) _ring(context, t, late),
           RingItem(w.trackRecords, obj: Obj.records, onPressed: () => context.open('ehr')),
+          RingItem(w.trackResearch, obj: Obj.report, onPressed: () => context.open('research')),
         ]),
       ],
     );

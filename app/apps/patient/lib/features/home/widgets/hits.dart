@@ -27,7 +27,6 @@ class Hits extends ConsumerWidget {
           EmdEmpty(
             w.homeNothingFor(text),
             icon: EmdIcons.search,
-            words: w.homeCheckSpelling,
             action: kind == null ? null : w.homeSearchEverywhere,
             onAction: () => onKind(null),
           ),

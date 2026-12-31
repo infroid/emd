@@ -34,7 +34,6 @@ class AbhaAddressStep extends ConsumerWidget {
           IdCard.coming(name: name, address: address),
           const Gap.slab(),
           Words.title(w.abhaChooseAddress),
-          Words(w.abhaChooseAddressWhy, tone: Tone.muted),
           const Gap(),
           fields,
         ],
@@ -62,7 +61,7 @@ class AbhaDoneStep extends ConsumerWidget {
         EmdMoment(
           linked ? w.abhaIsLinked : w.abhaIsCreated,
           obj: Obj.tick,
-          words: linked && !form.linking ? w.abhaFoundYours : w.abhaNowLinks,
+          words: linked && !form.linking ? w.abhaFoundYours : null,
           small: true,
         ),
         const Gap(),

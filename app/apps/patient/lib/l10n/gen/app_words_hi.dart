@@ -131,9 +131,6 @@ class AppWordsHi extends AppWords {
   String get abhaNone => 'अभी ABHA नहीं है';
 
   @override
-  String get abhaNoneDo => 'पहले एक बनाएँ या अपना जोड़ें।';
-
-  @override
   String get abhaOneId => 'आपकी एक हेल्थ आईडी';
 
   @override
@@ -147,18 +144,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get abhaWhyAsked => 'सहमति से साझा';
-
-  @override
-  String get abhaWhat => 'यह क्या करता है';
-
-  @override
-  String get abhaWhatRecords => 'ABDM अस्पतालों और लैब के रिकॉर्ड लाता है';
-
-  @override
-  String get abhaWhatScan => 'काउंटर पर स्कैन से चेक इन कराता है';
-
-  @override
-  String get abhaWhatShared => 'केवल वही साझा करता है जिसकी आप सहमति दें';
 
   @override
   String get abhaFree => 'मुफ़्त, राष्ट्रीय स्वास्थ्य प्राधिकरण से';
@@ -291,15 +276,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get abhaDetails => 'विवरण';
-
-  @override
-  String get abhaCreated => 'बना';
-
-  @override
-  String get abhaCreatedWith => 'किससे बना';
-
-  @override
   String abhaProof(String how) {
     String _temp0 = intl.Intl.selectLogic(how, {
       'aadhaar': 'आधार',
@@ -321,9 +297,6 @@ class AppWordsHi extends AppWords {
   String get abhaDownload => 'कार्ड डाउनलोड करें';
 
   @override
-  String get abhaCardUse => 'काउंटर इसे पंजीकरण या रिकॉर्ड जोड़ने के लिए स्कैन करते हैं';
-
-  @override
   String get abhaCreate => 'ABHA बनाएँ';
 
   @override
@@ -336,9 +309,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get abhaHow => 'आपकी पहचान कैसे जाँचें?';
-
-  @override
-  String get abhaIsFree => 'आपका ABHA मुफ़्त है।';
 
   @override
   String abhaWaySay(String way) {
@@ -363,15 +333,6 @@ class AppWordsHi extends AppWords {
       'drivingLicence': 'अपना लाइसेंस नंबर लिखें',
       'pan': 'अपना पैन लिखें',
       'other': 'अपना मौजूदा ABHA जोड़ें',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String abhaAskWhy(String way) {
-    String _temp0 = intl.Intl.selectLogic(way, {
-      'mobile': 'इसी पर कोड भेजा जाएगा। आपकी पहचान नहीं जाँची जाती।',
-      'other': 'इससे जुड़े मोबाइल पर कोड भेजा जाएगा।',
     });
     return '$_temp0';
   }
@@ -446,16 +407,7 @@ class AppWordsHi extends AppWords {
   String get abhaCheckOver => 'यह जाँच खत्म हो गई। फिर से शुरू करें';
 
   @override
-  String get abhaNotSignedIn => 'कोड सही होने तक साइन इन नहीं होगा';
-
-  @override
-  String get abhaNothingLinked => 'कोड सही होने तक कुछ नहीं जुड़ेगा';
-
-  @override
   String get abhaChooseAddress => 'अपना ABHA पता चुनें';
-
-  @override
-  String get abhaChooseAddressWhy => 'रिकॉर्ड के लिए, ईमेल पते जैसा।';
 
   @override
   String get abhaAddressField => 'ABHA पता, @abdm से पहले का भाग';
@@ -494,9 +446,6 @@ class AppWordsHi extends AppWords {
   String get abhaFoundYours => 'आपके पास पहले से एक था। यह वही है।';
 
   @override
-  String get abhaNowLinks => 'नए रिकॉर्ड अब इससे जुड़ सकते हैं।';
-
-  @override
   String get abhaConfirmDetails => 'विवरण की पुष्टि करें';
 
   @override
@@ -525,29 +474,13 @@ class AppWordsHi extends AppWords {
   String get abhaLinkNew => 'नए रिकॉर्ड जोड़ें';
 
   @override
-  String get abhaLinkNewSub => 'साझा के लिए सहमति ज़रूरी';
-
-  @override
   String get abhaLinkNewSay => 'नए रिकॉर्ड अपने-आप जोड़ें, केवल जुड़े अस्पतालों और लैब से';
-
-  @override
-  String get abhaLinkNewWhy =>
-      'नए रिकॉर्ड केवल जुड़े अस्पतालों और लैब से अपने-आप जुड़ते हैं। साझा करने के लिए आपकी सहमति ज़रूरी है।';
-
-  @override
-  String get abhaBorn => 'जन्म';
 
   @override
   String get abhaGenderName => 'लिंग';
 
   @override
-  String get abhaState => 'राज्य';
-
-  @override
   String get abhaChangeMobile => 'अपना मोबाइल बदलें';
-
-  @override
-  String get abhaChangeMobileWhy => 'नए नंबर पर कोड जाएगा।';
 
   @override
   String get abhaNewMobile => 'नया मोबाइल नंबर';
@@ -574,19 +507,16 @@ class AppWordsHi extends AppWords {
   String get abhaUnlinkHere => 'इस ऐप से हटाएँ';
 
   @override
-  String get abhaUnlinkHereSub => 'आपका ABHA बना रहेगा';
-
-  @override
   String get abhaDeactivate => 'ABHA निष्क्रिय करें';
 
   @override
-  String get abhaDeactivateSub => 'कुछ समय छिपेगा। ABDM की साइट पर';
+  String get abhaDeactivateSub => 'कुछ समय के लिए';
 
   @override
   String get abhaDelete => 'ABHA मिटाएँ';
 
   @override
-  String get abhaDeleteSub => 'हमेशा के लिए। ABDM की साइट पर';
+  String get abhaDeleteSub => 'हमेशा के लिए';
 
   @override
   String get abhaKeep => 'जैसा है वैसा रखें';
@@ -866,7 +796,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String abhaConsentAskedTime(String time) {
-    return 'माँगा गया: $time। फिर अपने-आप समाप्त।';
+    return 'उन्होंने $time माँगे हैं।';
   }
 
   @override
@@ -931,9 +861,6 @@ class AppWordsHi extends AppWords {
   String get abhaConsentStopSure => 'साझा करना रोकें?';
 
   @override
-  String get abhaConsentStopsNow => 'यह सहमति तुरंत समाप्त होगी।';
-
-  @override
   String get abhaConsentKeep => 'साझा रखें';
 
   @override
@@ -966,16 +893,10 @@ class AppWordsHi extends AppWords {
   String get abhaConsentReportMisuse => 'गलत इस्तेमाल की शिकायत';
 
   @override
-  String get abhaConsentReportOpen => 'हम जाँच करेंगे। आपकी मंज़ूरी तक कुछ साझा नहीं होगा।';
+  String get abhaConsentReportRuns => 'आपके रोकने तक साझा करना जारी रहेगा।';
 
   @override
-  String get abhaConsentReportRuns => 'हम जाँच करेंगे। आपके रोकने तक साझा करना जारी रहेगा।';
-
-  @override
-  String get abhaConsentReportWhat => 'क्या गलत लगता है?';
-
-  @override
-  String get abhaConsentReportHelp => 'इसे खाली छोड़ सकते हैं';
+  String get abhaConsentReportWhat => 'क्या गलत लगता है? (ज़रूरी नहीं)';
 
   @override
   String get abhaConsentReportSend => 'शिकायत भेजें';
@@ -1002,9 +923,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get abhaEmergencyClosed => 'बंद';
-
-  @override
-  String get abhaEmergencyClosedSub => 'आपात स्थिति में कोई डॉक्टर या अस्पताल आपके रिकॉर्ड नहीं माँग सकता।';
 
   @override
   String get abhaEmergencyOpen => 'माँगने पर खुलेगी';
@@ -1036,12 +954,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get abhaEmergencyIfAllowed => 'अनुमति देने पर वे केवल यह पढ़ सकेंगे';
-
-  @override
-  String get abhaEmergencyNotThese => 'कोई रिपोर्ट या पर्चा नहीं';
-
-  @override
-  String get abhaEmergencyTold => 'हर बार आपको बताया जाता है और यह दर्ज होता है।';
 
   @override
   String get abhaEmergencyAlwaysTold => 'हर बार आपको बताया जाता है।';
@@ -1141,19 +1053,10 @@ class AppWordsHi extends AppWords {
   String get abhaLinkedRecordsVisit => 'मुलाकात';
 
   @override
-  String get abhaLinkedRecordsFrom => 'ये कहाँ से आए';
-
-  @override
-  String get abhaLinkedRecordsFromSub => 'ABDM से लाए गए। मूल रिकॉर्ड अस्पताल या लैब के पास रहता है।';
-
-  @override
   String get abhaLinkedRecordsLink => 'अस्पताल या लैब जोड़ें';
 
   @override
   String get abhaLinkedRecordsNone => 'अभी कोई रिकॉर्ड नहीं';
-
-  @override
-  String get abhaLinkedRecordsNoneSub => 'उन्हें यहाँ लाने के लिए अस्पताल या लैब जोड़ें।';
 
   @override
   String get abhaLinkedRecordsDone => 'आपके रिकॉर्ड ताज़ा हैं';
@@ -1178,9 +1081,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get abhaFacilitiesNone => 'कुछ भी जुड़ा नहीं है';
-
-  @override
-  String get abhaFacilitiesNoneSub => 'रिकॉर्ड यहाँ लाने के लिए एक जोड़ें।';
 
   @override
   String abhaFacilitiesSay(int records, int places) {
@@ -1230,9 +1130,6 @@ class AppWordsHi extends AppWords {
   String get abhaFacilitiesAlready => 'यह पहले से जुड़ा है';
 
   @override
-  String get abhaFacilitiesAddAll => 'जहाँ भी जाते हैं, सब जोड़ें।';
-
-  @override
   String get abhaFacilitiesScan => 'उनका QR कोड स्कैन करें';
 
   @override
@@ -1255,9 +1152,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get abhaScanTitle => 'चेक इन';
-
-  @override
-  String get abhaScanSub => 'स्कैन और शेयर';
 
   @override
   String get abhaScanLight => 'लाइट';
@@ -1380,16 +1274,10 @@ class AppWordsHi extends AppWords {
   String get abhaScanWait => 'इंतज़ार';
 
   @override
-  String get abhaScanLinks => 'आज का पर्चा और लैब रिपोर्ट आपके ABHA से जुड़ेंगी।';
-
-  @override
   String get abhaChildUnder => '18 से कम उम्र';
 
   @override
   String get abhaChildNone => 'अभी कोई बच्चा नहीं जुड़ा';
-
-  @override
-  String get abhaChildNoneSub => 'जन्म प्रमाणपत्र से जोड़ें।';
 
   @override
   String get abhaChildAdd => 'बच्चा जोड़ें';
@@ -1397,14 +1285,6 @@ class AppWordsHi extends AppWords {
   @override
   String abhaChildCreate(String name) {
     return '$name का ABHA बनाएँ';
-  }
-
-  @override
-  String get abhaChildTheirs => '18 की उम्र में ABHA उनका हो जाता है।';
-
-  @override
-  String abhaChildTheirsIn(int n) {
-    return '18 की उम्र में ABHA उनका हो जाता है, $n साल बाद।';
   }
 
   @override
@@ -1454,22 +1334,10 @@ class AppWordsHi extends AppWords {
   String get abhaChildHasOne => 'इस बच्चे का ABHA पहले से है';
 
   @override
-  String get abhaChildPapers => 'इनमें से एक कागज़ चाहिए';
-
-  @override
   String get abhaChildCertificate => 'जन्म प्रमाणपत्र';
 
   @override
-  String get abhaChildCertificateSub => 'इस पर आपका नाम हो';
-
-  @override
   String get abhaChildCourt => 'न्यायालय आदेश';
-
-  @override
-  String get abhaChildCourtSub => 'नवजात के लिए नहीं';
-
-  @override
-  String get abhaChildAdults => 'वयस्क अपना ABHA खुद बनाते हैं और आपसे रिकॉर्ड साझा कर सकते हैं।';
 
   @override
   String get abhaChildNext => 'आगे, कागज़';
@@ -1532,9 +1400,6 @@ class AppWordsHi extends AppWords {
   String briefMonthsLate(int n) {
     return '$n महीने की देरी';
   }
-
-  @override
-  String get briefStudy => '1 नया अध्ययन';
 
   @override
   String get briefNothing => 'आज सुबह कुछ बाकी नहीं';
@@ -1605,13 +1470,13 @@ class AppWordsHi extends AppWords {
   String get briefNoMessages => 'संदेश नहीं खुले';
 
   @override
+  String get briefRead => 'आज का लेख';
+
+  @override
   String get clinicCodeTitle => 'आपके क्लिनिक का कोड';
 
   @override
   String get clinicFromClinic => 'अपना पर्चा यहाँ लाएँ';
-
-  @override
-  String get clinicWhere => 'कोड आपके काग़ज़ पर है, या क्लिनिक की स्क्रीन पर।';
 
   @override
   String get clinicScan => 'कोड स्कैन करें';
@@ -1785,9 +1650,6 @@ class AppWordsHi extends AppWords {
   String get doctorsNoMatch => 'कोई नहीं मिला';
 
   @override
-  String get doctorsNoMatchWhy => 'फ़ीस बढ़ाएँ या फ़िल्टर कम करें।';
-
-  @override
   String get doctorsClearFilters => 'फ़िल्टर हटाएँ';
 
   @override
@@ -1801,9 +1663,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get doctorsNoHome => 'आप कहाँ रहते हैं?';
-
-  @override
-  String get doctorsNoHomeWhy => 'पास के डॉक्टर देखने के लिए घर का पता जोड़ें।';
 
   @override
   String get doctorsOpenDetails => 'पता जोड़ें';
@@ -1917,9 +1776,6 @@ class AppWordsHi extends AppWords {
   String get doctorsNoSpeciality => 'कोई विभाग नहीं मिला';
 
   @override
-  String get doctorsNoSpecialityWhy => 'शरीर का कोई अंग लिखें, जैसे त्वचा।';
-
-  @override
   String get doctorsSearchAll => 'सभी डॉक्टरों में खोजें';
 
   @override
@@ -1929,9 +1785,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get doctorsNoneToday => 'आज कोई उपलब्ध नहीं';
-
-  @override
-  String get doctorsNoneTodayWhy => 'आप आगे का समय ले सकते हैं।';
 
   @override
   String doctorsShowAll(int n) {
@@ -2010,9 +1863,6 @@ class AppWordsHi extends AppWords {
   String get doctorsMainNow => 'अभी आपके डॉक्टर';
 
   @override
-  String get doctorsMainWhy => 'बुकिंग और रिकॉर्ड साझा करने में सबसे पहले।';
-
-  @override
   String get doctorsMainSearch => 'नाम या विभाग';
 
   @override
@@ -2027,9 +1877,6 @@ class AppWordsHi extends AppWords {
   String doctorsChosen(Object name) {
     return 'अब $name आपके डॉक्टर हैं। कुछ साझा नहीं हुआ';
   }
-
-  @override
-  String get doctorsShorter => 'छोटा नाम लिखकर देखें।';
 
   @override
   String get doctorsClearSearch => 'खोज हटाएँ';
@@ -2285,6 +2132,15 @@ class AppWordsHi extends AppWords {
   String get emergencyCall112 => '112 पर कॉल करें';
 
   @override
+  String get emergencyDial112 => '112 पर कॉल';
+
+  @override
+  String get emergencyCallAmbulance => 'एम्बुलेंस';
+
+  @override
+  String get emergencySayAmbulance => 'एम्बुलेंस को कॉल करें, 108';
+
+  @override
   String get emergencyMedicalId => 'मेडिकल आईडी';
 
   @override
@@ -2339,12 +2195,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get emergencyNumbers => 'एम्बुलेंस 108, मरीज़ वाहन 102।';
-
-  @override
-  String get emergencyDemo => 'यह डेमो कुछ नहीं भेजता।';
-
-  @override
   String emergencyOpenFrom(String time) {
     return '$time का आपका SOS खुला है';
   }
@@ -2364,7 +2214,7 @@ class AppWordsHi extends AppWords {
   String get emergencyAskTitle => 'आपातकालीन मदद माँगें?';
 
   @override
-  String get emergencyAskSub => 'सेवा के जवाब तक मदद पक्की नहीं। अभी ज़रूरत हो तो 112 पर कॉल करें।';
+  String get emergencyAskSub => 'सेवा के जवाब तक मदद पक्की नहीं।';
 
   @override
   String get emergencySend => 'अनुरोध भेजें';
@@ -2579,9 +2429,6 @@ class AppWordsHi extends AppWords {
   String get emergencyTrial => 'डेमो के बटन';
 
   @override
-  String get emergencyTrialWhy => 'कोई आपातकालीन सेवा जुड़ी नहीं है। नकली जवाब चुनें।';
-
-  @override
   String emergencyTrialAnswer(String answer) {
     String _temp0 = intl.Intl.selectLogic(answer, {
       'waiting': 'कोई जवाब नहीं',
@@ -2594,25 +2441,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String emergencyTrialSub(String answer) {
-    String _temp0 = intl.Intl.selectLogic(answer, {
-      'waiting': 'यहाँ आम बात',
-      'answered': 'नकली कंट्रोल रूम मान लेता है',
-      'notSent': 'पहुँचना पक्का नहीं',
-      'offline': 'फ़ोन से कुछ नहीं जाता',
-      'other': '$answer',
-    });
-    return '$_temp0';
-  }
-
-  @override
   String get emergencyTrialCrew => 'जवाब में टीम का नाम हो';
 
   @override
   String get emergencyCancelTitle => 'यह अनुरोध रद्द करें?';
-
-  @override
-  String get emergencyCallGoesOn => '112 की कॉल चलती रहेगी';
 
   @override
   String emergencyWhoHasIt(String phase) {
@@ -2732,16 +2564,10 @@ class AppWordsHi extends AppWords {
   String get emergencyThen => 'फिर';
 
   @override
-  String get emergencyGoesWithSos => 'यह सूची हर SOS के साथ जाती है।';
-
-  @override
   String get emergencyAddContact => 'संपर्क जोड़ें';
 
   @override
   String get emergencyNoContacts => 'कोई संपर्क सेव नहीं';
-
-  @override
-  String get emergencyNoContactsSub => 'किसी ऐसे को जोड़ें जिसे आपातकाल में पता होना चाहिए।';
 
   @override
   String get emergencyChangeContact => 'संपर्क बदलें';
@@ -2754,11 +2580,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get emergencyPhone => 'फ़ोन';
-
-  @override
-  String emergencyByText(Object demo) {
-    return 'उन्हें बताएँ कि आपने उन्हें चुना है। $demo';
-  }
 
   @override
   String get emergencyNameWrong => 'उनका नाम लिखें';
@@ -2872,10 +2693,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get emergencyHeight => 'कद';
+  String get emergencyHeight => 'कद, cm में';
 
   @override
-  String get emergencyWeight => 'वज़न';
+  String get emergencyWeight => 'वज़न, kg में';
 
   @override
   String emergencyCm(String amount) {
@@ -2905,12 +2726,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get emergencyShown => 'SOS में दिखता है';
-
-  @override
-  String get emergencyShownSub => 'मदद करने वाले क्या पढ़ सकते हैं';
-
-  @override
-  String get emergencyShownAll => 'सब कुछ';
 
   @override
   String emergencyShownNot(String part) {
@@ -2954,19 +2769,13 @@ class AppWordsHi extends AppWords {
   String get emergencyLinkAbha => 'ABHA जोड़ें';
 
   @override
-  String get emergencyAbhaNone => 'जुड़ा नहीं';
-
-  @override
   String get emergencyAccess => 'आपातकालीन पहुँच';
-
-  @override
-  String get emergencyAccessSub => 'डॉक्टरों के लिए';
 
   @override
   String get emergencyDone => 'हो गया';
 
   @override
-  String get emergencyRely => 'हर SOS और आपातकालीन पहुँच में साझा होता है। इसे सही रखें।';
+  String get emergencyRely => 'हर SOS और आपातकालीन पहुँच में साझा होता है।';
 
   @override
   String get emergencyBlood => 'ब्लड ग्रुप';
@@ -3009,19 +2818,10 @@ class AppWordsHi extends AppWords {
   String get emergencyNoneRecorded => 'कुछ दर्ज नहीं';
 
   @override
-  String get emergencyFromList => 'आपकी दवाओं की सूची से';
-
-  @override
   String get emergencySaveMedicalId => 'मेडिकल आईडी सेव करें';
 
   @override
   String get emergencyMedicalSaved => 'मेडिकल आईडी सेव हुई';
-
-  @override
-  String get emergencyHeightHint => 'cm में';
-
-  @override
-  String get emergencyWeightHint => 'kg में';
 
   @override
   String emergencyBetween(String least, String most) {
@@ -3030,9 +2830,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get emergencyLeaveTitle => 'बदलाव सेव करें?';
-
-  @override
-  String get emergencyLeaveSub => 'ये अभी सेव नहीं हुए।';
 
   @override
   String get emergencyLeave => 'बिना सेव किए जाएँ';
@@ -3069,9 +2866,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get emergencyMadeUp => 'ये बनाए गए नमूने हैं। असल में कुछ नहीं हुआ।';
-
-  @override
   String get emergencyRunTest => 'टेस्ट अलर्ट चलाएँ';
 
   @override
@@ -3082,9 +2876,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get emergencyNoRequests => 'कोई पुराना अनुरोध नहीं';
-
-  @override
-  String get emergencyNoRequestsSub => 'हर SOS और हर टेस्ट यहाँ रहता है।';
 
   @override
   String get emergencyUnknown => 'यह अनुरोध नहीं मिला';
@@ -3147,12 +2938,6 @@ class AppWordsHi extends AppWords {
   String get emergencyOpenIt => 'अपना SOS खोलें';
 
   @override
-  String get emergencySampleNote => 'एक नकली नमूना, असली आपातकाल नहीं।';
-
-  @override
-  String get emergencyTriedNote => 'इस डेमो में आज़माया। किसी तक नहीं पहुँचा।';
-
-  @override
   String get emergencyStatus => 'स्थिति';
 
   @override
@@ -3163,9 +2948,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get emergencyNobody => 'किसी ने नहीं';
-
-  @override
-  String get emergencyNoData => 'असल में कोई जानकारी साझा नहीं हुई।';
 
   @override
   String get emergencyMore => 'और';
@@ -3809,13 +3591,7 @@ class AppWordsHi extends AppWords {
   String get helpNone => 'यहाँ अभी कोई जवाब नहीं';
 
   @override
-  String get helpNoneWhy => 'हमसे चैट करें।';
-
-  @override
   String get helpNotFound => 'कोई जवाब नहीं मिला';
-
-  @override
-  String get helpNotFoundWhy => 'दूसरा शब्द लिखें, या हमसे चैट करें।';
 
   @override
   String get helpClear => 'खोज हटाएँ';
@@ -3935,12 +3711,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get helpAsk => 'आपको किसमें मदद चाहिए?';
-
-  @override
-  String helpAnswers(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n जवाब', one: '1 जवाब');
-    return '$_temp0';
-  }
 
   @override
   String get homeMorning => 'सुप्रभात';
@@ -4105,9 +3875,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get homeCheckSpelling => 'वर्तनी देखें, या दूसरा नाम आज़माएँ।';
-
-  @override
   String get homeSearchEverywhere => 'हर जगह खोजें';
 
   @override
@@ -4188,6 +3955,12 @@ class AppWordsHi extends AppWords {
   String get homePhotoOfRx => 'पर्चे की फ़ोटो';
 
   @override
+  String get homeCode => 'क्लिनिक का कोड';
+
+  @override
+  String get homePhoto => 'पर्चा';
+
+  @override
   String get homeNoDosesToday => 'आज कोई खुराक नहीं';
 
   @override
@@ -4206,13 +3979,7 @@ class AppWordsHi extends AppWords {
   String get homeStepContact => 'आपात संपर्क जोड़ें';
 
   @override
-  String get homeStepContactWhy => 'SOS दबाने पर इन्हें बताया जाएगा';
-
-  @override
   String get homeStepMedicalId => 'अपनी मेडिकल आईडी भरें';
-
-  @override
-  String get homeStepMedicalIdWhy => 'आपकी मदद करने वालों के लिए';
 
   @override
   String homeRxMedicines(int n) {
@@ -4222,6 +3989,12 @@ class AppWordsHi extends AppWords {
 
   @override
   String get homeClinicCode => 'मेरे पास क्लिनिक का कोड है';
+
+  @override
+  String get homeRead => 'आज का लेख';
+
+  @override
+  String get homeReadOffer => 'आपके लिए छोटे लेख';
 
   @override
   String get insuranceTitle => 'बीमा';
@@ -4260,9 +4033,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get insuranceNone => 'यहाँ अभी कोई बीमा नहीं';
-
-  @override
-  String get insuranceNoneDo => 'इसे जोड़ने में हमारी टीम मदद करेगी।';
 
   @override
   String get insuranceAskUs => 'हमसे चैट करें';
@@ -4432,13 +4202,7 @@ class AppWordsHi extends AppWords {
   String get insuranceNotPaid => 'नहीं, कैशलेस माँगें';
 
   @override
-  String get insuranceNotPaidSub => 'भर्ती होने से पहले';
-
-  @override
   String get insurancePayBack => 'हाँ, पैसे वापस चाहिए';
-
-  @override
-  String get insurancePayBackSub => 'जो बिल भरे, वे भेजें';
 
   @override
   String insuranceDocument(String document) {
@@ -5195,9 +4959,6 @@ class AppWordsHi extends AppWords {
   String get medicinesNoFixed => 'कोई तय समय नहीं';
 
   @override
-  String get medicinesNoFixedDo => 'हर खुराक दर्ज करें। बची हुई हम गिनेंगे।';
-
-  @override
   String get medicinesFoodAsk => 'खाने के साथ?';
 
   @override
@@ -5250,11 +5011,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String medicinesOnlyNames(String who) {
-    return '$who को ये नाम दिखेंगे।';
-  }
-
-  @override
   String medicinesUntil(String who, String time) {
     return '$who इन्हें $time तक ले सकता है। ली हुई जानकारी उसके पास रहेगी।';
   }
@@ -5266,9 +5022,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get medicinesAgree => 'ये साझा करें, ताकि योजना मेरे लिए सही बने';
-
-  @override
-  String get medicinesEveryTime => 'हम हर बार पूछते हैं';
 
   @override
   String get medicinesShareOpen => 'साझा करें और खोलें';
@@ -5303,9 +5056,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get medicinesNothingToShare => 'अभी साझा करने को कुछ नहीं';
-
-  @override
-  String get medicinesNothingToShareDo => 'पहले दवा जोड़ें। फिर खाने की योजना उससे मिल सकती है।';
 
   @override
   String get medicinesOnWay => 'रास्ते में';
@@ -5386,16 +5136,6 @@ class AppWordsHi extends AppWords {
   String get pharmacySayNear => 'आपके पास, दवा की दुकानें';
 
   @override
-  String get pharmacyChecked => 'फ़ार्मासिस्ट जाँचते हैं';
-
-  @override
-  String get pharmacyCheckedWhy =>
-      'आपके पर्चे ऑर्डर के साथ जाते हैं। भेजने से पहले रजिस्टर्ड फ़ार्मासिस्ट उन्हें जाँचते हैं। लाइसेंस वाली दुकानें ही बेचती हैं।';
-
-  @override
-  String get pharmacyFromHome => 'आपके घर से दूरी';
-
-  @override
   String get pharmacyFromHere => 'आप जहाँ हैं वहाँ से दूरी';
 
   @override
@@ -5412,9 +5152,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get pharmacyNoPlace => 'कहाँ के पास देखें?';
-
-  @override
-  String get pharmacyNoPlaceWhy => 'आपके घर का पता अभी हमारे पास नहीं है।';
 
   @override
   String get pharmacyNoneNear => 'आपके पास कोई दुकान नहीं मिली';
@@ -5468,14 +5205,6 @@ class AppWordsHi extends AppWords {
   String get pharmacyDone => 'हो गया';
 
   @override
-  String get pharmacyWhichRx => 'किनके लिए पर्चा चाहिए';
-
-  @override
-  String pharmacyOnFile(String names) {
-    return '$names। जो पर्चा हमारे पास है वही ऑर्डर के साथ जाएगा।';
-  }
-
-  @override
   String pharmacyChooseShop(String amount) {
     return 'दुकान चुनें, $amount';
   }
@@ -5485,9 +5214,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get pharmacyNothingToOrder => 'मँगाने को कुछ नहीं';
-
-  @override
-  String get pharmacyNothingToOrderWhy => 'जो दवाएँ आप अभी लेते हैं वे यहाँ दिखेंगी।';
 
   @override
   String get pharmacyPaper => 'पर्चा जोड़ें';
@@ -5847,9 +5573,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get pharmacyWeTell => 'तैयार होने पर हम बताएँगे।';
-
-  @override
   String get pharmacyPaid => 'भुगतान हुआ';
 
   @override
@@ -5989,13 +5712,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get pharmacyCode => 'आपका कोड';
+  String get pharmacyCodeDoor => 'दरवाज़े पर बताने का कोड';
 
   @override
-  String get pharmacyCodeDoor => 'दरवाज़े पर बताएँ';
-
-  @override
-  String get pharmacyCodeCounter => 'काउंटर पर दिखाएँ';
+  String get pharmacyCodeCounter => 'काउंटर पर दिखाने का कोड';
 
   @override
   String get pharmacyEveryStep => 'हर चरण';
@@ -6025,9 +5745,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get pharmacyNoOrders => 'अभी कोई ऑर्डर नहीं';
-
-  @override
-  String get pharmacyNoOrdersWhy => 'आपकी मँगाई दवाएँ यहाँ दिखेंगी।';
 
   @override
   String get pharmacyOrderMore => 'दवाएँ मँगाएँ';
@@ -6182,9 +5899,6 @@ class AppWordsHi extends AppWords {
   String get privacyStopAllSeen => 'जो देखा या सेव हुआ, वह रहेगा';
 
   @override
-  String get privacyStopAllNext => 'अगली मुलाकात में फिर पूछा जा सकता है';
-
-  @override
   String get privacyStopAllDo => 'सब रोकें';
 
   @override
@@ -6233,6 +5947,7 @@ class AppWordsHi extends AppWords {
   String privacySwitch(String which) {
     String _temp0 = intl.Intl.selectLogic(which, {
       'lock': 'चेहरे या उँगली का लॉक',
+      'reads': 'मेरी मेडिकल आईडी से लेख',
       'location': 'SOS में लोकेशन',
       'usage': 'इस्तेमाल का डेटा',
       'other': 'बिना नाम के शोध',
@@ -6244,6 +5959,7 @@ class AppWordsHi extends AppWords {
   String privacySwitchMeans(String which) {
     String _temp0 = intl.Intl.selectLogic(which, {
       'lock': 'ऐप खोलने के लिए ज़रूरी।',
+      'reads': 'आपकी बीमारियों से लेख चुने जाते हैं। यह फ़ोन पर ही होता है।',
       'location': 'सिर्फ़ चालू SOS में भेजी जाती है। इसके बिना खुद बताएँ कि आप कहाँ हैं।',
       'usage': 'गिनता है कि ऐप कैसे इस्तेमाल होता है। इसमें स्वास्थ्य डेटा कभी नहीं होता।',
       'other': 'आपकी पहचान के बिना रुझान। 24 महीने तक रखे जाते हैं, छोड़ने के 30 दिन में मिटाए जाते हैं।',
@@ -6280,9 +5996,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get privacySignOutAsk => 'दूसरे डिवाइस से साइन आउट करें?';
-
-  @override
-  String get privacySignOutStays => 'यह फ़ोन साइन इन रहेगा।';
 
   @override
   String privacySignOutLast(String day) {
@@ -6322,9 +6035,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get privacyLogUnknown => 'कोई अनजान दिखा? दबाकर रिपोर्ट करें।';
-
-  @override
   String get privacyLogManage => 'सहमतियाँ देखें';
 
   @override
@@ -6352,21 +6062,12 @@ class AppWordsHi extends AppWords {
   String get privacyLogEndedEarly => 'पहले ही खत्म';
 
   @override
-  String get privacyLogGlass => 'इसे Break the Glass भी कहते हैं। ';
-
-  @override
-  String get privacyLogReportWhy => 'इन्हें नहीं जानते? रिपोर्ट करें, हम जाँच करेंगे।';
-
-  @override
   String privacyLogReportedOn(String day) {
     return 'आपने $day को रिपोर्ट किया। हम जाँच कर रहे हैं।';
   }
 
   @override
   String get privacyLogStillOpen => 'रिपोर्ट करने से उनकी पहुँच खत्म नहीं होती।';
-
-  @override
-  String get privacyLogNotYou => 'यह आप नहीं थे? हमें बताएँ।';
 
   @override
   String get privacyLogReport => 'रिपोर्ट करें';
@@ -6493,9 +6194,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get privacyRuleAsksFor => 'यह क्या माँगता है';
-
-  @override
-  String get privacyRuleNoProof => 'यह सर्टिफ़िकेट नहीं है।';
 
   @override
   String get privacyRuleConsent => 'सहमति का रिकॉर्ड देखें';
@@ -6684,9 +6382,6 @@ class AppWordsHi extends AppWords {
   String get privacyTermsFull => 'पूरी शर्तें पढ़ें';
 
   @override
-  String get privacyRightsFree => 'मुफ़्त। इसका आपके इलाज पर कभी असर नहीं पड़ता।';
-
-  @override
   String get privacyRightsComing => 'इस दिन तक आएगा';
 
   @override
@@ -6719,10 +6414,7 @@ class AppWordsHi extends AppWords {
   String get privacyRequestAnswered => 'जवाब दिया गया';
 
   @override
-  String get privacySee => 'देखें';
-
-  @override
-  String get privacySeeWhat => 'आपका डेटा';
+  String get privacySee => 'डेटा देखें';
 
   @override
   String get privacySaySee => 'अपना डेटा देखें: हमारे पास क्या है और किसे मिलता है';
@@ -6740,13 +6432,7 @@ class AppWordsHi extends AppWords {
   String get privacyCorrect => 'सुधारें';
 
   @override
-  String get privacyCorrectWhat => 'आपका विवरण';
-
-  @override
-  String get privacyWithdraw => 'वापस लें';
-
-  @override
-  String get privacyWithdrawWhat => 'एक सहमति';
+  String get privacyWithdraw => 'सहमति वापस लें';
 
   @override
   String get privacyNominee => 'नॉमिनी';
@@ -6828,16 +6514,13 @@ class AppWordsHi extends AppWords {
   String get privacyHeldProcessors => 'प्रोसेसर';
 
   @override
-  String get privacyHeldPhone => 'माप और खुराक इसी फ़ोन पर रहते हैं, जब तक आप साझा न करें।';
-
-  @override
   String get privacyHeldCopy => 'मुझे पूरी कॉपी भेजें';
 
   @override
   String get privacyNomineeTitle => 'नॉमिनी चुनें';
 
   @override
-  String get privacyNomineeWhat => 'आपकी मृत्यु या असमर्थता पर आपके डेटा अधिकार इस्तेमाल करते हैं। कभी भी बदलें।';
+  String get privacyNomineeWhat => 'आपकी मृत्यु या असमर्थता पर आपके डेटा के अधिकार इस्तेमाल करता है।';
 
   @override
   String get privacyNomineeNever => 'अभी आपके रिकॉर्ड नहीं देख सकते।';
@@ -6893,9 +6576,6 @@ class AppWordsHi extends AppWords {
   String get privacyCorrectNow => 'नाम, फ़ोन, पता';
 
   @override
-  String get privacyCorrectAtOnce => 'खुद बदलें';
-
-  @override
   String get privacyCorrectElse => 'कुछ और, जैसे कोई रिकॉर्ड';
 
   @override
@@ -6934,9 +6614,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get privacyComplainFirst => 'पहले हमें लिखें';
-
-  @override
-  String get privacyComplainCare => 'इसका आपके इलाज पर कभी असर नहीं पड़ता।';
 
   @override
   String get privacyLatest => 'ज़्यादा से ज़्यादा';
@@ -7150,9 +6827,6 @@ class AppWordsHi extends AppWords {
   String get privacyAiWaiting => 'आपके वहाँ साइन इन करने का इंतज़ार';
 
   @override
-  String get privacyAiWaitingNothing => 'यह अभी कुछ नहीं पढ़ सकता।';
-
-  @override
   String get privacyAiOpenAgain => 'पेज फिर खोलें';
 
   @override
@@ -7204,9 +6878,6 @@ class AppWordsHi extends AppWords {
   String get privacyAiGoOn => 'सहमत, असिस्टेंट चुनें';
 
   @override
-  String get privacyAiOpens => 'एक पेज खुलेगा। वहाँ आप साइन इन करेंगे।';
-
-  @override
   String get privacyAiAdults => 'सिर्फ़ वयस्कों के लिए';
 
   @override
@@ -7214,9 +6885,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get privacyAiBorn => 'पहले अपनी जन्म तिथि जोड़ें';
-
-  @override
-  String get privacyAiBornWhy => 'असिस्टेंट सिर्फ़ वयस्कों के लिए हैं।';
 
   @override
   String get privacyAiBornAdd => 'आपका विवरण';
@@ -7542,9 +7210,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get profileRemoveSub => 'आप इसे कभी भी फिर ले सकते हैं।';
-
-  @override
   String get profileRemove => 'हटाएँ';
 
   @override
@@ -7608,19 +7273,10 @@ class AppWordsHi extends AppWords {
   String get profileClearEdges => 'साफ़ किनारे';
 
   @override
-  String get profileClearEdgesWhy => 'तेज़ धूप के लिए';
-
-  @override
   String get profileNoInternet => 'बिना इंटरनेट के';
 
   @override
   String get profileCopies => 'कॉपी रखें';
-
-  @override
-  String get profileCopiesOf => 'दवाएँ, मुलाकातें, रिकॉर्ड, कार्ड';
-
-  @override
-  String get profileCopiesOff => 'बंद, साझा फ़ोन के लिए';
 
   @override
   String profileToCheck(int n) {
@@ -7723,16 +7379,7 @@ class AppWordsHi extends AppWords {
   String get recordsNone => 'अभी यहाँ कुछ नहीं';
 
   @override
-  String get recordsNoneWords => 'किसी कागज़ की फ़ोटो लें और यहाँ रखें।';
-
-  @override
   String get recordsNewest => 'हर एक का सबसे नया';
-
-  @override
-  String get recordsSomeFromAbha => 'इनमें से कुछ ABHA से आए';
-
-  @override
-  String get recordsOnlyHere => 'सिर्फ़ इसी ऐप में रखा है';
 
   @override
   String get recordsMenu => 'और';
@@ -7768,13 +7415,7 @@ class AppWordsHi extends AppWords {
   String get recordsNoReadings => 'अभी कोई माप नहीं';
 
   @override
-  String get recordsNoReadingsWords => 'एक माप लिखें या कोई मशीन जोड़ें।';
-
-  @override
   String get recordsAskDoctor => 'इसका मतलब अपने डॉक्टर से पूछें';
-
-  @override
-  String get recordsOwn => 'यह आपने खुद जोड़ा है।';
 
   @override
   String get recordsBlank => 'खाली';
@@ -7794,10 +7435,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get recordsDetails => 'विवरण';
+  String get recordsReviewedBy => 'किसने देखा';
 
   @override
-  String get recordsReviewedBy => 'किसने देखा';
+  String get recordsDetails => 'विवरण';
 
   @override
   String get recordsReference => 'लैब का नंबर';
@@ -7844,9 +7485,6 @@ class AppWordsHi extends AppWords {
   String get recordsShareNoDoctor => 'साझा करने के लिए कोई डॉक्टर नहीं';
 
   @override
-  String get recordsShareNoDoctorWords => 'मुलाकात बुक करें। फिर आपके डॉक्टर यहाँ दिखेंगे।';
-
-  @override
   String get recordsFindDoctor => 'डॉक्टर खोजें';
 
   @override
@@ -7886,9 +7524,6 @@ class AppWordsHi extends AppWords {
   String recordsShareDays(String kinds, String from, String to) {
     return '$from से $to तक के रिकॉर्ड: हर $kinds';
   }
-
-  @override
-  String get recordsShareUndated => 'जिस पर तारीख नहीं, वह आज का माना जाता है।';
 
   @override
   String get recordsShareMind => 'इन दिनों के मन की सेहत के नोट भी इसमें हैं।';
@@ -7964,12 +7599,6 @@ class AppWordsHi extends AppWords {
   String get recordsHealthConnect => 'Health Connect';
 
   @override
-  String get recordsYouCheck => 'सेव करने से पहले आप खुद जाँचते हैं।';
-
-  @override
-  String get recordsLimits => 'JPG, PNG, HEIC, PDF. 20 पन्ने, 25 MB तक';
-
-  @override
   String get recordsCameraOff => 'कैमरा बंद है';
 
   @override
@@ -8032,9 +7661,6 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n पन्ने', one: '1 पन्ना');
     return '$_temp0';
   }
-
-  @override
-  String get recordsNotSaved => 'अभी कुछ सेव नहीं हुआ';
 
   @override
   String get recordsCancelled => 'रद्द किया। कुछ सेव नहीं हुआ';
@@ -8161,9 +7787,6 @@ class AppWordsHi extends AppWords {
   String get recordsSaveUnder => 'कहाँ सेव करें';
 
   @override
-  String get recordsSaveUnderSub => 'इससे कागज़ नहीं बदलता';
-
-  @override
   String get recordsSave => 'अपने रिकॉर्ड में सेव करें';
 
   @override
@@ -8232,7 +7855,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get recordsAsOnPaper => 'ठीक जैसा कागज़ पर है। न पढ़ पाएँ तो खाली छोड़ें।';
+  String get recordsAsOnPaper => 'पढ़ न पाएँ तो खाली छोड़ें।';
 
   @override
   String get recordsCorrect => 'यह सही है';
@@ -8435,10 +8058,7 @@ class AppWordsHi extends AppWords {
   String get recordsNoParts => 'अभी यहाँ कुछ नहीं';
 
   @override
-  String get recordsNoPartsWords => 'यह आपकी लैब रिपोर्ट से भरता है।';
-
-  @override
-  String get recordsValuesNote => 'आपकी जाँचों और कागज़ों से। बीमारी की पहचान नहीं।';
+  String get recordsValuesNote => 'यह निदान नहीं है।';
 
   @override
   String get recordsAskList => 'डॉक्टर से पूछें';
@@ -8540,9 +8160,6 @@ class AppWordsHi extends AppWords {
   String get remindersTest => 'इस फ़ोन पर जाँचें';
 
   @override
-  String get remindersOffline => 'बिना इंटरनेट भी चलता है';
-
-  @override
   String get remindersTestSoon => '10 सेकंड में जाँच की घंटी बजेगी';
 
   @override
@@ -8558,7 +8175,7 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get researchTitle => 'नई खोज';
+  String get researchTitle => 'शोध';
 
   @override
   String get researchTopics => 'विषय चुनें';
@@ -8580,19 +8197,10 @@ class AppWordsHi extends AppWords {
   String get researchDone => 'हो गया';
 
   @override
-  String get researchOnPhone => 'इसी फ़ोन पर चुना गया। आप क्या पढ़ते हैं, हम नहीं देखते';
-
-  @override
-  String researchNew(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'आपके लिए $n नई');
-    return '$_temp0';
-  }
-
-  @override
   String get researchAllRead => 'सब पढ़ लिया';
 
   @override
-  String get researchNone => 'अभी आपके लिए कोई अध्ययन नहीं';
+  String get researchNone => 'अभी पढ़ने के लिए कुछ नहीं';
 
   @override
   String researchSample(String title) {
@@ -8603,9 +8211,9 @@ class AppWordsHi extends AppWords {
   String researchSure(String strength) {
     String _temp0 = intl.Intl.selectLogic(strength, {
       'early': 'शुरुआती संकेत',
-      'moderate': 'कुछ प्रमाण',
+      'moderate': 'काफ़ी पक्का',
       'strong': 'मज़बूत प्रमाण',
-      'other': 'बहुत मज़बूत प्रमाण',
+      'other': 'दर्जा नहीं मिला',
     });
     return '$_temp0';
   }
@@ -8622,22 +8230,13 @@ class AppWordsHi extends AppWords {
   String get researchNoNotice => 'आपकी दवाओं के लिए कोई नहीं';
 
   @override
-  String get researchCheckedNow => 'आज जाँचा गया';
-
-  @override
   String get researchOpenNotice => 'सूचना खोलें';
 
   @override
   String get researchNeverAlone => 'दवा अकेले कभी न बदलें';
 
   @override
-  String get researchStudy => 'अध्ययन';
-
-  @override
-  String get researchOpen => 'अध्ययन खोलें';
-
-  @override
-  String get researchGone => 'यह अध्ययन अब यहाँ नहीं है';
+  String get researchGone => 'यह पन्ना अब यहाँ नहीं है';
 
   @override
   String researchAsk(String doctor) {
@@ -8672,27 +8271,13 @@ class AppWordsHi extends AppWords {
   String get researchCheckedBy => 'जाँचा';
 
   @override
-  String get researchCheckedNobody => 'अभी किसी ने नहीं';
-
-  @override
-  String get researchInIndia => 'भारत में';
-
-  @override
-  String get researchNotSold => 'अभी नहीं बिकती';
-
-  @override
-  String get researchMore => 'ब्योरा';
-
-  @override
   String get researchWho => 'किसने भाग लिया';
-
-  @override
-  String get researchKind => 'प्रकार';
 
   @override
   String researchDesign(String design) {
     String _temp0 = intl.Intl.selectLogic(design, {
-      'review': 'कई अध्ययन एक साथ',
+      'guideline': 'दिशानिर्देश',
+      'review': 'कई अध्ययनों की समीक्षा',
       'trial': 'एक परीक्षण',
       'other': 'लोगों को देखा गया',
     });
@@ -8700,7 +8285,63 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get researchPublished => 'प्रकाशित';
+  String get researchRead => 'पढ़ें';
+
+  @override
+  String get researchReadAgain => 'फिर से पढ़ें';
+
+  @override
+  String get researchNoTopic => 'कोई विषय नहीं चुना';
+
+  @override
+  String get researchNotSaid => 'नहीं बताया';
+
+  @override
+  String get researchFound => 'क्या मिला';
+
+  @override
+  String get researchAskFirst => 'पहले पूछें';
+
+  @override
+  String get researchDraft => 'किसी डॉक्टर ने नहीं जाँचा';
+
+  @override
+  String get researchPapers => 'शोध पत्र';
+
+  @override
+  String get researchFromId => 'मेरी मेडिकल आईडी से चुनें';
+
+  @override
+  String get researchOffer => 'आपके लिए छोटे लेख';
+
+  @override
+  String get researchSignId => 'आपकी बीमारियाँ देखता है';
+
+  @override
+  String get researchSignPhone => 'इसी फ़ोन पर रहता है';
+
+  @override
+  String get researchSignStop => 'जब चाहें बंद करें';
+
+  @override
+  String get researchUseId => 'मेरी मेडिकल आईडी से चुनें';
+
+  @override
+  String get researchPickOwn => 'विषय खुद चुनें';
+
+  @override
+  String get researchNotNow => 'अभी नहीं';
+
+  @override
+  String get researchGradedIn => 'दर्जा दिया';
+
+  @override
+  String researchPaper(int n) {
+    return 'शोध पत्र $n';
+  }
+
+  @override
+  String get researchChange => 'नया';
 
   @override
   String get startApp => 'EaseMyDisease';
@@ -8730,12 +8371,6 @@ class AppWordsHi extends AppWords {
   String get startWelcomeBack => 'फिर से स्वागत है';
 
   @override
-  String get startAbha => 'ABHA';
-
-  @override
-  String get startAbhaWhat => 'सभी रिकॉर्ड के लिए एक हेल्थ ID';
-
-  @override
   String get startWithAbha => 'ABHA से आगे बढ़ें';
 
   @override
@@ -8759,16 +8394,10 @@ class AppWordsHi extends AppWords {
   String get startNotice => 'गोपनीयता सूचना';
 
   @override
-  String get startChooseNext => 'किस बात पर सहमत हैं, यह आप आगे चुनेंगे।';
-
-  @override
   String get startYourEmail => 'आपका ईमेल';
 
   @override
   String get startEmail => 'ईमेल';
-
-  @override
-  String get startEmailHow => 'हम एक कोड भेजते हैं, पासवर्ड नहीं चाहिए।';
 
   @override
   String get startEmailWrong => 'सही ईमेल पता लिखें';
@@ -8789,9 +8418,6 @@ class AppWordsHi extends AppWords {
   String get startNotIn => 'साइन इन नहीं हुआ';
 
   @override
-  String get startTryOther => 'फिर कोशिश करें, या दूसरा तरीका चुनें।';
-
-  @override
   String get startAgain => 'फिर से शुरू करें';
 
   @override
@@ -8807,9 +8433,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get startNameNumber => 'आपका नाम और नंबर';
-
-  @override
-  String get startNumberWhy => 'आपसे संपर्क और SOS के लिए';
 
   @override
   String get startName => 'पूरा नाम';
@@ -8831,9 +8454,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get startPhoneChecked => 'ABHA का जाँचा हुआ';
-
-  @override
-  String get startEmailFixed => 'जाँचा हुआ, यहाँ नहीं बदल सकते';
 
   @override
   String get startNameEmail => 'आपका नाम और ईमेल';
@@ -8969,9 +8589,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get startSendCode => 'कोड भेजें';
-
-  @override
-  String get startPhoneRead => 'एक बार फिर पढ़ लें। इस पर कोई कोड नहीं जाता।';
 
   @override
   String get trackTitle => 'आपकी सेहत';
@@ -9449,9 +9066,6 @@ class AppWordsHi extends AppWords {
   String get trackStopped => 'साझा करना बंद हुआ';
 
   @override
-  String get trackOnlyThis => 'सिर्फ़ यह पन्ना';
-
-  @override
   String trackAim(String aim) {
     return 'लक्ष्य $aim';
   }
@@ -9498,15 +9112,9 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get trackInWords => 'शब्दों में';
-
-  @override
   String trackInside(int n, int all) {
     return '$all में से $n लक्ष्य के अंदर';
   }
-
-  @override
-  String get trackWrong => 'गलत माप ठीक करने के लिए उसे दबाएँ';
 
   @override
   String trackRemoveAsk(String value) {
@@ -9571,6 +9179,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get trackMedicines => 'आपकी दवाएँ';
+
+  @override
+  String get trackResearch => 'शोध';
 
   @override
   String get visitsBook => 'मुलाकात बुक करें';
@@ -9659,9 +9270,6 @@ class AppWordsHi extends AppWords {
   String get visitsNoTimes => 'इस हफ़्ते कोई समय खाली नहीं';
 
   @override
-  String get visitsNoTimesWhy => 'दूसरा तरीका या दूसरा डॉक्टर देखें।';
-
-  @override
   String get visitsOtherDoctors => 'दूसरे डॉक्टर देखें';
 
   @override
@@ -9742,9 +9350,6 @@ class AppWordsHi extends AppWords {
   String visitsOrder(String number) {
     return 'ऑर्डर $number';
   }
-
-  @override
-  String get visitsInvoiceAfter => 'भुगतान के बाद बिल सेव कर सकते हैं';
 
   @override
   String visitsAgree(String kind, String number) {
@@ -9863,16 +9468,10 @@ class AppWordsHi extends AppWords {
   String get visitsNoneComing => 'आगे कोई मुलाकात नहीं';
 
   @override
-  String get visitsNoneComingWhy => 'बुक की हुई मुलाकात यहाँ दिखेगी।';
-
-  @override
   String get visitsFindDoctor => 'डॉक्टर खोजें';
 
   @override
   String get visitsNoPast => 'कोई पिछली मुलाकात नहीं';
-
-  @override
-  String get visitsNoPastWhy => 'मुलाकात होने के बाद यहाँ आ जाती है।';
 
   @override
   String get visitsJoin => 'कॉल से जुड़ें';
@@ -10313,12 +9912,6 @@ class AppWordsHi extends AppWords {
   String get visitsWhy => 'किस बारे में है?';
 
   @override
-  String get visitsWhySub => 'डॉक्टर मुलाकात से पहले इसे पढ़ेंगे।';
-
-  @override
-  String get visitsMayBeEmpty => 'खाली छोड़ सकते हैं';
-
-  @override
   String get visitsOwnWords => 'अपने शब्दों में';
 
   @override
@@ -10755,14 +10348,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String codeNewIn(String time) {
-    return 'नया कोड $time में, तब यह बंद हो जाएगा';
+    return 'नया कोड $time में';
   }
 
   @override
   String get codeNew => 'नया कोड भेजें';
-
-  @override
-  String get codeCancels => 'तब यह बंद हो जाएगा';
 
   @override
   String get codeNewSent => 'नया कोड भेज दिया गया';
@@ -10783,19 +10373,15 @@ class AppWordsHi extends AppWords {
   String get codeAsking => 'नया कोड मँगा रहे हैं…';
 
   @override
-  String get previewOnly => 'प्रीव्यू';
-
-  @override
-  String get codePreview => 'कोई मैसेज नहीं जाता। कोड 123456 है।';
+  String codeFill(String code) {
+    return 'कोड $code भरें';
+  }
 
   @override
   String get call112 => 'आपात स्थिति में 112 पर कॉल करें';
 
   @override
   String get fileAdd => 'फ़ाइल जोड़ें';
-
-  @override
-  String get fileKinds => 'JPG, PNG, HEIC या PDF, 25 MB तक';
 
   @override
   String get fileTakePhoto => 'फ़ोटो खींचें';
@@ -11813,9 +11399,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get moneyAskBank => 'अपने बैंक से पूछें';
-
-  @override
-  String get moneyRule => 'UPI और कार्ड के लिए रिज़र्व बैंक का नियम';
 
   @override
   String get moneyRuleNone => 'कितना समय लगेगा, यह बैंक तय करता है।';

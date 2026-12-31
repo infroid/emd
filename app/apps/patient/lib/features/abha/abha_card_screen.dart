@@ -23,7 +23,6 @@ class AbhaCardScreen extends ConsumerWidget {
         head: EmdHead(w.abhaCardTitle, leading: const BackKey(), trailing: [languageKey]),
         foot: hasOne
             ? EmdFoot(
-                note: w.abhaCardUse,
                 children: [
                   BrightScreen(
                     (context, bright, flip) => EmdButtons([
@@ -78,16 +77,6 @@ class _Card extends StatelessWidget {
         const Gap.slab(),
         EmdSlab(
           children: [EmdRow(w.abhaProfile, obj: Obj.abha, onPressed: () => context.open('abhaProfile'))],
-        ),
-        const Gap(),
-        EmdMore(
-          w.abhaDetails,
-          children: [
-            EmdFactLines([
-              FactLine(w.abhaCreated, context.say.date(a.createdOn, year: true)),
-              FactLine(w.abhaCreatedWith, w.abhaProof(a.createdWith.name)),
-            ]),
-          ],
         ),
       ],
     );
