@@ -6,7 +6,6 @@ import 'package:emd_provider/app/roles.dart';
 import 'package:emd_provider/shared/role.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_test/flutter_test.dart';
 
 /// In a practice of one doctor nobody has the id of the sample, and the page of a dangerous value needs one that was measured.
 final _reached = <StaffRole, Map<String, Reached>>{

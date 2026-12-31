@@ -100,10 +100,7 @@ class ShopFacts extends StatelessWidget {
     final about = [?shop.branch, if (shop.openAllHours) w.pharmacyAlwaysOpen];
     return Column(
       children: [
-        EmdFacts([
-          where,
-          (w.pharmacyInStock, w.pharmacyAgo(checked < 0 ? 0 : checked)),
-        ]),
+        EmdFacts([where, (w.pharmacyInStock, w.pharmacyAgo(checked < 0 ? 0 : checked))]),
         if (about.isNotEmpty) ...[const Gap(), Words.small(about.join(', '), center: true)],
       ],
     );
