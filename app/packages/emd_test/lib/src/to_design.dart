@@ -1096,10 +1096,18 @@ extension on StatelessElement {
   }
 }
 
+typedef Reached = (String from, Future<void> Function(Phone phone)? then);
+
 /// Writes every screen as parts of the design system, for Claude Design: `flutter test test/design_test.dart --dart-define=OUT=/folder`,
 /// also with `WIDTH=1280`, `SIDE=dark`, `ONLY=rx,home`, `LINKS=false` (faster, without where a press leads).
 /// `design-system/canvas.mjs` makes the canvas out of these files.
-void writeForDesign(String place, List<EmdScreen> screens, Widget Function(String first) app) {
+/// [reached] is for a screen that stands empty when only its address is opened: where to start, and what is done there first.
+void writeForDesign(
+  String place,
+  List<EmdScreen> screens,
+  Widget Function(String first) app, {
+  Map<String, Reached> reached = const {},
+}) {
   const out = String.fromEnvironment('OUT'), width = int.fromEnvironment('WIDTH', defaultValue: 390);
   const links = bool.fromEnvironment('LINKS', defaultValue: true), dark = String.fromEnvironment('SIDE') == 'dark';
   const share = int.fromEnvironment('SHARE'), of = int.fromEnvironment('OF', defaultValue: 1);
@@ -1117,7 +1125,9 @@ void writeForDesign(String place, List<EmdScreen> screens, Widget Function(Strin
       const size = width >= 900 ? Size(width * 1.0, 900) : Size(width * 1.0, 844);
       Future<Phone> open() async {
         await tester.pumpWidget(const SizedBox());
-        final phone = await openPhone(tester, app(addressOf(screen)), size: size, dark: dark, signedIn: !screen.open);
+        final (from, then) = reached[screen.name] ?? (addressOf(screen), null);
+        final phone = await openPhone(tester, app(from), size: size, dark: dark, signedIn: !screen.open);
+        await then?.call(phone);
         await tester.pump(const Duration(seconds: 1));
         return phone;
       }

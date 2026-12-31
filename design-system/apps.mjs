@@ -1,7 +1,7 @@
 // The five canvases: what stands on which page, and in which order. Screens come from the apps themselves; nothing about how they look is said here.
 // `only` takes the screens of a place whose name fits: a page with more than about forty screens opens slowly.
-/** Not on a canvas: the list of all sample apps, and the PIN of a shared computer, which only the reception app has. */
-export const leftOut = (app, id) => id === 'stApps' || (id === 'stPin' && app !== 'reception');
+/** Not on a canvas: the list of all sample apps, the PIN of a shared computer, which only the reception app has, and the video visit, which is switched off. */
+export const leftOut = (app, id) => id === 'stApps' || (id === 'stPin' && app !== 'reception') || (id === 'video' && app === 'patient');
 /** Screens that show a face or a picture where others have a title. */
 export const named = { specialtyDocs: 'Doctors for the heart', docProfile: 'One doctor', apptDetail: 'One visit' };
 /** On a computer these have no menu beside them: a patient opens them from a link, or they hang on the wall of the waiting room. */
