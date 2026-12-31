@@ -23,7 +23,7 @@ app/ (Flutter) ──▶ design_test.dart ──▶ screens as JSON ──▶ tr
 | `pages.mjs` | The cards that show no single part: the look, every state side by side, 14 page templates |
 | `cards.mjs` | Draws every card and says what is wrong with it: contrast, small targets, no focus line, a page that does not fit |
 | `apps.mjs` | Which screens stand on which page of which canvas |
-| `new/` | Screens that are designed and not in the apps yet: the page "New, to review" |
+| `new/` | Screens that are designed and not in the apps yet, one file for each app (`export const screens`). They stand on the page "New, to review". None now: all of them are in the apps. `kit.mjs` holds the short words to write one |
 | `art/` | How the 3D objects are made (Blender): `set_staff.py` for the staff apps, `set_anatomy.py` for the body, `set_redrawn.py` for a few more. `sculpt.py` is the clay for soft shapes |
 
 ## Make it again
