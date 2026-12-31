@@ -31,8 +31,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 ## Clinician
 
-- The pictures of the body: 27 objects (`design-system/art/set_anatomy.py`) and the shapes on the body map (`BodyShape`). They follow the plates of
-  Gray's Anatomy (1918) where one is named, and what is commonly drawn elsewhere. No clinician has looked at them yet.
+- The pictures of the body: 27 objects (`design-system/art/set_anatomy.py`). They follow the plates of Gray's Anatomy (1918) where one is named,
+  and what is commonly drawn elsewhere. No clinician has looked at them yet.
 - The body in 3D (`packages/emd_body3d`), woman and man, seven views, each part in a simple and in a true form. Shape and place follow BodyParts3D
   and the Human Reference Atlas. What to look at first is the true form of what we drew ourselves (about 100 parts: muscles of the face, nerves,
   lymph system, joint bands, insides of eye, ear, nose and throat, small glands; the list is in `design-system/art/body3d/README.md`), and

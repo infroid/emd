@@ -12,7 +12,7 @@ import { contrast, pages, pairs, tone } from './pages.mjs';
 import { previews, notes, groupOf } from './previews.mjs';
 import { markup } from './tree.mjs';
 
-const HERE = dirname(fileURLToPath(import.meta.url)), UI = join(HERE, '../app/packages/emd_ui'), OUT = process.argv[2] || join(HERE, 'build'), NS = 'EMD', PARTS = new Set(Object.keys(groupOf)), TITLE = 'EaseMyDisease soft look';
+const HERE = dirname(fileURLToPath(import.meta.url)), UI = join(HERE, '../app/packages/emd_ui'), BODY = join(HERE, '../app/packages/emd_body3d/assets'), OUT = process.argv[2] || join(HERE, 'build'), NS = 'EMD', PARTS = new Set(Object.keys(groupOf)), TITLE = 'EaseMyDisease soft look';
 const write = (p, s) => { mkdirSync(dirname(join(OUT, p)), { recursive: true }); writeFileSync(join(OUT, p), s); };
 const src = (p) => join(HERE, 'src', p);
 rmSync(OUT, { recursive: true, force: true });
@@ -43,14 +43,18 @@ mkdirSync(join(OUT, 'assets/Logos'), { recursive: true }); cpSync(join(UI, 'asse
 for (const [app, file] of [['patient', 'patient/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher'], ...['owner', 'reception', 'doctor', 'nurse'].map((a) => [a, `provider/android/app/src/main/res/mipmap-xxxhdpi/ic_${a}`])]) { mkdirSync(join(OUT, 'assets/App icons'), { recursive: true }); cpSync(join(HERE, `../app/apps/${file}.png`), join(OUT, `assets/App icons/${app}.png`)); }
 cpSync(join(UI, 'assets/fonts'), join(OUT, 'fonts'), { recursive: true });
 const css = looks(readdirSync(src('css')).sort().map((f) => readFileSync(src(`css/${f}`), 'utf8')).join('\n'));
-// the two large pictures take most of a minute, so they are kept until an object changes
+// the large pictures take most of a minute, so they are kept until an object or a view changes
 const stamp = createHash('sha256').update(readFileSync(join(HERE, 'pictures.py'))); for (const n of drawn) stamp.update(n).update(readFileSync(join(UI, `assets/obj/${n}.webp`)));
+for (const f of readdirSync(join(BODY, 'views')).sort()) stamp.update(f).update(readFileSync(join(BODY, 'views', f)));
 const kept = join(tmpdir(), `emd-pictures-${stamp.digest('hex').slice(0, 16)}`);
 if (!existsSync(join(kept, 'pictures.json'))) execFileSync('uv', ['run', '--quiet', join(HERE, 'pictures.py'), kept], { stdio: ['ignore', 'ignore', 'inherit'] });
 cpSync(kept, join(OUT, 'components'), { recursive: true });
 const lies = JSON.parse(readFileSync(join(OUT, 'components/pictures.json'), 'utf8')); rmSync(join(OUT, 'components/pictures.json'));
-const sheet = (kind, sel) => { const { '': size, ...at } = lies[kind]; return `${sel}{background-image:url("${kind}.webp");background-size:${size}}\n${Object.entries(at).map(([n, xy]) => `.o-${n}{background-position:${xy}}`).join('\n')}`; };
-write('components/bundle.css', `${css}\n/* our own objects: all in one picture, see pictures.py */\n${sheet('objects', '.e-obj')}\n${sheet('faces', '.e-obj.face')}\n`);
+// the body: the still pictures of the app, and one of a part that is out, which the app draws alive
+const bodies = Object.fromEntries([[join(BODY, 'stills')], [join(HERE, 'body')]].flatMap(([dir]) => readdirSync(dir).filter((f) => f.endsWith('.webp')).sort().map((f) => [f.slice(0, -5).replace('_', '-'), join(dir, f)])));
+for (const [n, from] of Object.entries(bodies)) cpSync(from, join(OUT, `components/body-${n}.webp`));
+const sheet = (kind, sel, as = 'o') => { const { '': size, ...at } = lies[kind]; return `${sel}{background-image:url("${kind}.webp");background-size:${size}}\n${Object.entries(at).map(([n, xy]) => `.${as}-${n}{background-position:${xy}}`).join('\n')}`; };
+write('components/bundle.css', `${css}\n/* our own objects: all in one picture, see pictures.py */\n${sheet('objects', '.e-obj')}\n${sheet('faces', '.e-obj.face')}\n${sheet('views', '.e-view b', 'v')}\n${Object.keys(bodies).map((n) => `.e-body > .b-${n}{background-image:url("body-${n}.webp")}`).join('')}\n`);
 
 // A board can show a look that otherwise needs a hand: whatever stands in <div data-look="over"> looks as if the mouse were on it, "focus" and "down" likewise
 function looks(s) {

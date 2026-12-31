@@ -16,6 +16,8 @@ export const onlySample = [
   [/^Sample chat$/, ''],
   [/^Pretend it is paid$/, 'It is paid'],
 ];
+/** One screen that is seen in several ways: a board for each, read by apps/patient/test/design_test.dart as `anatomy-bones`. `own` is what the screen itself shows. `out`: a part that comes out in the same place, and the board that shows it. */
+export const ways = { anatomy: { own: 'organs', others: ['skin', 'muscles', 'bones', 'vessels', 'nerves', 'lymph', 'woman'], out: { Heart: 'organ' } } };
 const signIn = { name: 'Sign in', from: ['door'] };
 export const apps = {
   patient: {
@@ -31,7 +33,7 @@ export const apps = {
       { name: 'You and family', from: ['profile', 'family', 'insurance'] },
       { name: 'Help and privacy', from: ['help', 'privacy'] },
     ],
-    dark: ['home', 'rx', 'rxDetail', 'track', 'ehr', 'sos', 'doctors', 'chat', 'medical', 'abhaCard'],
+    dark: ['home', 'rx', 'rxDetail', 'track', 'ehr', 'anatomy', 'sos', 'doctors', 'chat', 'medical', 'abhaCard'],
   },
   owner: {
     title: 'EaseMyDisease, owner app', first: 'owner/owDay',

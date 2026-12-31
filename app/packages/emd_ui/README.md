@@ -35,7 +35,7 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | A line under the hero that opens a list | `EmdUnder` | `.under` |
 | Finished, or one object and one sentence | `EmdMoment`, `EmdDish` | `Moment`, `.dish` |
 | Small dials side by side, one at the end of a row | `EmdRings`, `EmdMiniDial.end` | `Rings`, `Dial mini` |
-| The body, with parts to choose | `EmdBody` with `BodySpot`s | `OrFigure` |
+| The body, with parts to choose | `BodyStage` of `emd_body3d`, only in the patient app | `OrFigure` |
 | The same thing seen in several ways, such as the body with its muscles or bones | `EmdViews` with `ViewItem`s, `WatchDot` where something needs a look | |
 | Things to press, by sight | `EmdKeys`, `EmdKeys.big` | `Keys`, `Keys big` |
 | What holds, not to press | `EmdSigns` (no disc: what looks like a key has to be one) | `Signs` |
@@ -95,6 +95,6 @@ A new part gets a file in `lib/src/parts`, a line in `lib/emd_ui.dart`, an entry
 | Better, same, worse · dizzy, shaky, sick | `smile` `neutral` `sad` · `dizzy` `sweat` `queasy` |
 
 A part of the body has the shape and the colour that it has in a person (`BOOK.md` in `design-system/`, "Icons and objects").
-The shapes on the body map (`BodyShape`) follow the same rule. All are drafts until a clinician has looked at them.
+All are drafts until a clinician has looked at them.
 
 No red cross on white and no white cross on red (Geneva Conventions Act 1960, India). A lawyer has to confirm.

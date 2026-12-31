@@ -17,6 +17,10 @@ typedef DesignNode = Map<String, Object?>;
 /// Reads what is on the screen as parts of the design system. A press is kept in [presses], and its number in the part, so that
 /// [writeForDesign] can find out where it leads.
 class DesignReader {
+  DesignReader([this.more]);
+
+  /// Knows the parts that only one app has, and that this package therefore does not know.
+  final DesignNode? Function(DesignReader reader, Element e)? more;
   final presses = <VoidCallback>[];
 
   /// What has no counterpart in the design system: nothing should be in here.
@@ -25,7 +29,7 @@ class DesignReader {
   List<DesignNode> read(WidgetTester tester) => _walk(tester.binding.rootElement!);
 
   List<DesignNode> _walk(Element e) {
-    final own = _part(e) ?? _menu(e) ?? _layout(e);
+    final own = _part(e) ?? _menu(e) ?? more?.call(this, e) ?? _layout(e);
     if (own != null) return [own];
     final w = e.widget;
     if (w is CustomPaint && (w.painter ?? w.foregroundPainter) != null) {
@@ -60,7 +64,8 @@ class DesignReader {
 
   List<DesignNode> _slots(Element e, Iterable<Widget> slots) => [for (final s in slots) ..._slot(e, s)];
 
-  DesignNode _node(Element e, String part, Map<String, Object?> given, [List<DesignNode> inside = const []]) => {
+  /// [part] with what it was [given], where [e] stands.
+  DesignNode nodeOf(Element e, String part, Map<String, Object?> given, [List<DesignNode> inside = const []]) => {
     'c': part,
     'p': {
       for (final MapEntry(:key, :value) in given.entries)
@@ -118,7 +123,7 @@ class DesignReader {
   DesignNode? _part(Element e) {
     final w = e.widget;
     DesignNode node(String part, Map<String, Object?> given, [List<DesignNode> inside = const []]) =>
-        _node(e, part, given, inside);
+        nodeOf(e, part, given, inside);
     return switch (w) {
       // the frame
       EmdPage() => {
@@ -662,12 +667,24 @@ class DesignReader {
         'onSlab': w.onSlab,
         'label': w.label,
       }),
-      EmdBody() => node('BodyMap', {
-        'parts': w.spots.map((s) => s.shape.name).join(' '),
-        'watch': w.spots.where((s) => s.watch).map((s) => s.shape.name).join(' '),
-        'on': w.spots.where((s) => s.on).firstOrNull?.shape.name,
-        'label': w.label,
-      }),
+      EmdViews() => node(
+        'Views',
+        {'label': w.label},
+        [
+          for (final (i, v) in w.items.indexed)
+            {
+              'c': 'View',
+              'p': {
+                'label': v.label,
+                'picture': _file(v.picture),
+                if (i == w.chosen) 'on': true,
+                if (v.watch) 'watch': true,
+                'say': ?v.say,
+                'tap': _press(() => w.onChosen(i)),
+              },
+            },
+        ],
+      ),
       EmdPlaces() => node(
         'Places',
         {'wide': w.wide},
@@ -707,6 +724,10 @@ class DesignReader {
 
   /// The line of a page without internet. It lies above what scrolls.
   List<DesignNode> _notice(Element page) => const [];
+
+  /// `m-organs` for `m_organs.webp`.
+  static String? _file(ImageProvider picture) =>
+      picture is AssetImage ? picture.assetName.split('/').last.split('.').first.replaceAll('_', '-') : null;
 
   Set<Object?> _chosen(EmdPills<Object?> w) => {...?((w as dynamic).chosen as Set?)};
 
@@ -779,7 +800,7 @@ class DesignReader {
       other = _slot(e, lead);
     }
     final under = _slots(e, w.under), news = w.news;
-    return _node(e, 'Row', {
+    return nodeOf(e, 'Row', {
       'title': w.title,
       'fact': w.fact,
       'sub': w.sub,
@@ -832,7 +853,7 @@ class DesignReader {
               },
             }
           : <String, Object?>{};
-      return _node(at, 'Cell', {
+      return nodeOf(at, 'Cell', {
         ...given,
         'head': head,
         'end': col.end,
@@ -842,7 +863,7 @@ class DesignReader {
       }, one is EmdCell || head ? const [] : _walk(at));
     }
 
-    final table = _node(
+    final table = nodeOf(
       e,
       'Table',
       {'label': w.label},
@@ -890,12 +911,12 @@ class DesignReader {
       'c': 'Time',
       'p': {'words': t.words, if (t.value == chosen) 'on': true, if (t.off) 'off': true},
     };
-    if (dyn.partOf == null) return _node(e, 'Times', {}, [for (final t in w.times) time(t)]);
+    if (dyn.partOf == null) return nodeOf(e, 'Times', {}, [for (final t in w.times) time(t)]);
     final by = <DayPart, List<DesignNode>>{};
     for (final t in w.times) {
       (by[dyn.partOf(t.value) as DayPart] ??= []).add(time(t));
     }
-    return _node(
+    return nodeOf(
       e,
       'Slab',
       {'choice': true},
@@ -919,7 +940,7 @@ class DesignReader {
     }
 
     look(e);
-    return _node(e, 'Field', {
+    return nodeOf(e, 'Field', {
       'name': w.name,
       'value': typed.isEmpty ? null : typed,
       'hint': w.hint,
@@ -935,7 +956,7 @@ class DesignReader {
   DesignNode? _menu(Element e) {
     if ('${e.widget.runtimeType}' != '_MenuBox') return null;
     final items = (e.widget as dynamic).items as List<MenuItem>;
-    return _node(
+    return nodeOf(
       e,
       'Menu',
       {'top': _n(_place(e)![1])},
@@ -1107,6 +1128,7 @@ void writeForDesign(
   List<EmdScreen> screens,
   Widget Function(String first) app, {
   Map<String, Reached> reached = const {},
+  DesignNode? Function(DesignReader reader, Element e)? more,
 }) {
   const out = String.fromEnvironment('OUT'), width = int.fromEnvironment('WIDTH', defaultValue: 390);
   const links = bool.fromEnvironment('LINKS', defaultValue: true), dark = String.fromEnvironment('SIDE') == 'dark';
@@ -1132,16 +1154,19 @@ void writeForDesign(
         return phone;
       }
 
-      final folder = '$out/$place/$width', first = DesignReader();
+      final folder = '$out/$place/$width', first = DesignReader(more);
       var phone = await open();
-      final nodes = first.read(tester), leads = <String, Object?>{}, over = <String, Map<String, Object?>>{};
+      final own = _page(tester) ?? screen.name,
+          nodes = first.read(tester),
+          leads = <String, Object?>{},
+          over = <String, Map<String, Object?>>{};
       if (first.unknown.isNotEmpty) debugPrint('$place ${screen.name}: ${first.unknown}');
 
       /// Presses one part after the other, and says what is seen then: a sheet or a page.
       Future<Element?> press(List<int> way) async {
         phone = await open();
         for (final (step, i) in way.indexed) {
-          final now = DesignReader();
+          final now = DesignReader(more);
           final sheet = step == 0 ? null : _over(tester);
           sheet == null ? now.read(tester) : now._walk(sheet);
           if (i >= now.presses.length) return null;
@@ -1160,10 +1185,10 @@ void writeForDesign(
       for (var i = 0; links && i < first.presses.length; i++) {
         final sheet = await press([i]);
         if (sheet == null) {
-          if (_page(tester) case final to? when to != screen.name) leads['$i'] = {'page': to};
+          if (_page(tester) case final to? when to != own) leads['$i'] = {'page': to};
           continue;
         }
-        final read = DesignReader(), lies = read._walk(sheet), title = _name(lies);
+        final read = DesignReader(more), lies = read._walk(sheet), title = _name(lies);
         final id = title.toLowerCase().replaceAll(RegExp('[^a-z0-9]+'), ' ').trim().replaceAll(' ', '-');
         leads['$i'] = {'over': id};
         if (over.containsKey(id)) continue;

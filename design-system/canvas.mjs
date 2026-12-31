@@ -3,7 +3,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { alone, apps, leftOut, named, onlySample } from './apps.mjs';
+import { alone, apps, leftOut, named, onlySample, ways } from './apps.mjs';
 import { markup, trees } from './tree.mjs';
 import { heights } from './measure.mjs';
 
@@ -17,7 +17,7 @@ const patient = APP === 'patient', FEATURES = join(HERE, '../app/apps/patient/li
 const inFeature = (f) => [...readFileSync(join(FEATURES, f, 'routes.dart'), 'utf8').matchAll(/(?:EmdScreen|_screen)\(\s*'(\w+)'/g)].map((m) => m[1]);
 const load = (path) => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null);
 const listOf = (from) => (patient
-  ? inFeature(from).map((id) => ({ id, key: id, phone: load(join(READS, 'patient/390', `${id}.json`)) }))
+  ? inFeature(from).flatMap((id) => [id, ...(ways[id]?.others || []).map((way) => `${id}-${way}`)]).map((id) => ({ id, key: id, phone: load(join(READS, 'patient/390', `${id}.json`)) }))
   : JSON.parse(readFileSync(join(READS, APP, from, 'order.json'), 'utf8')).map((id) => ({ id, key: `${from}/${id}`, phone: load(join(READS, APP, from, '390', `${id}.json`)), wide: load(join(READS, APP, from, '1280', `${id}.json`)) }))
 ).filter((s) => s.phone && !leftOut(APP, s.id));
 const pages = app.pages.map((p) => ({ ...p, screens: p.from.flatMap((from) => listOf(from).filter((s) => !p.only || p.only.test(s.id)).map((s) => ({ ...s, from }))) }));
@@ -55,20 +55,31 @@ const real = (kids) => kids.flatMap((k) => {
 });
 // a screen without a menu, such as sign-in, stands in a middle column on a computer
 const onComputer = (s, tree) => (tree[0][0] !== 'Wide' ? [['Wide', {}, ['WideMain', {}, ['div', { className: 'e-column' }, ...tree]]]] : alone.test(s.id) ? without(tree, (k) => k[0] === 'Rail') : tree);
+// the keys that show the same screen in another way lead to the board of that way
+const wayOf = (s) => { const [id, way] = s.id.split('-'); return ways[id] && { id, way: way || ways[id].own }; };
+const toWays = (kids, { id, way }) => kids.map((k) => {
+  if (typeof k === 'string') return k;
+  const [part, p, ...inside] = k, to = (w) => board(file[w === ways[id].own ? id : `${id}-${w}`]);
+  if (part === 'View' && way !== 'woman') return [part, { ...p, href: to(p.picture.split('-')[1]) }];
+  if (part === 'Key' && p.icon === 'people') return [part, { ...p, href: to(way === 'woman' ? ways[id].own : 'woman') }];
+  const out = !p.href && file[ways[id].out[p.title || p.label]];
+  return [part, out ? { ...p, href: board(out) } : p, ...toWays(inside, { id, way })];
+});
 const boards = [];
 for (const [at, p] of pages.entries()) {
   for (const s of p.screens) {
     const { to: sheetOf, kept } = oneOfEach(s.phone.over), name = title(s), lead = (leads, base, wide) => (tap) => {
       const to = leads[tap];
       if (to?.page) { const k = find(s.from, to.page); return board(wide ? wideFile[k] || undefined : file[k]); }
-      return to?.over && !wide ? board(`${base}--${slug(sheetOf[to.over] ?? to.over)}`) : undefined;
+      return to?.over && !wide ? board(`${home}--${slug(sheetOf[to.over] ?? to.over)}`) : undefined;
     };
-    const base = file[s.key], own = trees(s.phone.nodes, lead(s.phone.leads, base));
-    boards.push({ page: at, group: s.key, key: s.key, file: base, title: name, w: PHONE, tree: own, night: own.night });
-    for (const id of kept) {
+    // a sheet over a screen that is seen in several ways is drawn once
+    const base = file[s.key], ways = wayOf(s), home = ways ? file[ways.id] : base, read = trees(s.phone.nodes, lead(s.phone.leads, base)), own = ways ? toWays(read, ways) : read;
+    boards.push({ page: at, group: s.key, key: s.key, file: base, title: name, w: PHONE, tree: own, night: read.night });
+    for (const id of home === base ? kept : []) {
       const o = s.phone.over[id];
       const inside = trees(o.nodes, lead(o.leads || {}, base));
-      boards.push({ page: at, group: s.key, file: `${base}--${slug(id)}`, title: o.title || name, w: PHONE, under: base, tree: closing(inside, board(base)), night: own.night });
+      boards.push({ page: at, group: s.key, file: `${base}--${slug(id)}`, title: o.title || name, w: PHONE, under: base, tree: closing(inside, board(base)), night: read.night });
     }
     if (s.wide) boards.push({ page: at, group: s.key, file: wideFile[s.key], title: name, w: WIDE, tree: onComputer(s, trees(s.wide.nodes, lead(s.wide.leads, base, true))) });
   }
@@ -147,7 +158,10 @@ for (const b of all) write(`project/${b === boards[0] ? 'Main' : b.file}.dc.html
 
 // the system: its rules, letters and pictures
 const copy = (p) => { mkdirSync(dirname(join(OUT, 'project/ds/emd', p)), { recursive: true }); cpSync(join(SYSTEM, p), join(OUT, 'project/ds/emd', p)); };
-for (const p of ['tokens.json', 'tokens.css', 'components/bundle.css', 'components/bundle.js', 'components/objects.webp', 'components/faces.webp', ...readdirSync(join(SYSTEM, 'fonts')).map((f) => `fonts/${f}`)]) copy(p);
+// of the large pictures of the body only those that stand on a board
+const shown = [...new Set(all.flatMap((b) => [...markup(['div', {}, ...b.tree], PARTS).matchAll(/EMD\.BodyMap"[^>]* picture="([\w-]+)"/g)].map((m) => m[1])))].sort();
+const bodies = shown.length ? ['components/views.webp', ...shown.map((n) => `components/body-${n}.webp`)] : [];
+for (const p of ['tokens.json', 'tokens.css', 'components/bundle.css', 'components/bundle.js', 'components/objects.webp', 'components/faces.webp', ...readdirSync(join(SYSTEM, 'fonts')).map((f) => `fonts/${f}`), ...bodies]) copy(p);
 
 const now = `${new Date().toISOString().slice(0, 19)}Z`, { EMD_SYSTEM, EMD_SYSTEM_VERSION, EMD_MADE } = process.env;
 write('project/canvas.json', `${JSON.stringify({

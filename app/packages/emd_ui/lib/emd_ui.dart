@@ -22,8 +22,6 @@ export 'src/motion/sheet_route.dart';
 export 'src/motion/touch_origin.dart';
 export 'src/parts/avatar.dart';
 export 'src/parts/bars.dart';
-export 'src/parts/body.dart';
-export 'src/parts/body_shape.dart' show BodyShape;
 export 'src/parts/button.dart';
 export 'src/parts/camera.dart';
 export 'src/parts/cards.dart';

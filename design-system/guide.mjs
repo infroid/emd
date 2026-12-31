@@ -84,7 +84,8 @@ export const guides = {
   Otp: g('Type a code', 'Filled in by itself where the phone can. The last digit sends it.', {}, 'One field, not six. The code may be pasted.'),
   // ---- care
   Qr: g('Let somebody scan', 'With the code in letters under it, for when the scanner fails.', {}, '`label` says what it is.'),
-  BodyMap: g('Show or choose a part of the body', 'Shows which record belongs where. It names no illness.', { 'A list is asked for': 'Row with an Obj' }, '`label` says what is marked.'),
+  BodyMap: g('See the own body, and choose a part of it', 'Only on the body page. An amber dot says where there is something to ask a doctor about. It names no illness.', { 'A list is asked for': 'Row with an Obj', 'One organ as a sign': 'Obj' }, 'Each part with a dot is a button, and is read with what there is to ask.'),
+  Views: g('See the same thing in five to about eight ways', 'When a picture tells more than its name: the body with its muscles, its bones. An amber dot says where to look.', { 'Two to four, or words are enough': 'Seg', 'Choosing one of many things': 'Pills' }, PRESS),
   Places: g('See at a glance what is free', 'Beds, rooms, counters. Each state has a sign of its own.', { 'More than about 40': 'one ward at a time, with Seg' }, 'Read as "A3, free".'),
   Paper: g('Show a prescription or a letter as it prints', 'With name, number and signature. White in the dark look too.', { 'To work with it': 'Row and Facts' }),
   Bubble: g('Show a message', 'Mine pressed in at the right, theirs raised at the left.', { 'From the app itself': 'Note or When' }),
@@ -110,7 +111,7 @@ export const guides = {
 // parts that only stand inside another one
 export const inside = {
   Fact: 'Facts', TableHead: 'Table', Line: 'Table', Cell: 'Table', Stop: 'Timeline', Point: 'Points', DiscNumber: 'Dial', DiscTitle: 'Dial', DiscSmall: 'Dial', DiscAction: 'Dial', Ring: 'Rings', Num: 'Numbers', Spark: 'Row',
-  Sign: 'Signs', Station: 'Path', Spin: 'Wait', Pill: 'Pills', SegItem: 'Seg', Day: 'Days', Time: 'Times', Wheel: 'Wheels', Place: 'Places', When: 'a talk, between Bubbles', Self: 'Face', Page: 'Screen', Tab: 'TabBar or Rail', WideMain: 'Wide', Count: 'WideHead', Pane: 'Panes', SheetFoot: 'Sheet', MenuItem: 'Menu',
+  Sign: 'Signs', Station: 'Path', Spin: 'Wait', Pill: 'Pills', SegItem: 'Seg', Day: 'Days', Time: 'Times', Wheel: 'Wheels', Place: 'Places', View: 'Views', When: 'a talk, between Bubbles', Self: 'Face', Page: 'Screen', Tab: 'TabBar or Rail', WideMain: 'Wide', Count: 'WideHead', Pane: 'Panes', SheetFoot: 'Sheet', MenuItem: 'Menu',
 };
 
 // designed here, and not in the apps yet. Take a line out when it is built.

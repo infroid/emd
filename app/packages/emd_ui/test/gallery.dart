@@ -626,18 +626,7 @@ class _Body extends StatelessWidget {
         ),
       ],
     ),
-    children: [
-      EmdBody([
-        for (final shape in BodyShape.values)
-          BodySpot(
-            shape,
-            say: shape.name,
-            on: shape == BodyShape.lungs,
-            watch: shape == BodyShape.heart,
-            onPressed: _nothing,
-          ),
-      ], label: 'Body, front view'),
-    ],
+    children: const [Words.small('One turns the body here', center: true)],
   );
 }
 

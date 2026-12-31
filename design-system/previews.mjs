@@ -110,7 +110,9 @@ const groups = {
   },
   Care: {
     Qr: [262, ['Qr', { data: 'https://easemydisease.com/v/K7Q2', label: 'Visit code' }], 'The same in light and dark, so that every scanner reads it.'],
-    BodyMap: [416, ['BodyMap', { watch: 'liver', on: 'heart', label: 'Body' }], 'Shows which record belongs to which part. It names no illness.'],
+    BodyMap: [428, col(['BodyMap', { picture: 'f-organs', dots: '50 43, 45 52.5, 52 52, 51 76', label: 'Body with its organs' }]), 'The amber dots say where there is something to ask a doctor about. It names no illness. `picture` is `f-` or `m-` and one of skin, muscles, bones, organs, vessels, nerves, lymph, or `heart`.'],
+    Views: [124, col(['Views', { label: 'Ways to see the body' }, ...['Skin', 'Muscles', 'Bones', 'Organs', 'Vessels', 'Nerves', 'Lymph'].map((label) => ['View', { label, picture: `f-${label.toLowerCase()}`, ...(label === 'Organs' ? { on: true } : {}), ...(label === 'Organs' || label === 'Bones' ? { watch: true } : {}) }])])],
+    View: [124, col(['Views', {}, ['View', { label: 'Organs', picture: 'm-organs', on: true }], ['View', { label: 'Bones', picture: 'm-bones', watch: true, say: 'Bones, something to ask about' }]])],
     Places: [161, col(['Places', {}, ...beds])],
     Place: [112, col(['Places', { wide: true }, ['Place', { name: 'A3', sub: 'Asha I.' }], ['Place', { name: 'A4', state: 'free', sub: 'Free' }]])],
     Paper: [330, col(['Paper', { name: 'Dr. Meera Nair', lines: 'MBBS, MD Medicine', to: 'Asha Patel, 52', date: '12 January 2026', warn: 'Allergy: penicillin', code: 'https://easemydisease.com/v/K7Q2', signed: 'Signed 12 January 2026' }, ['ol', {}, ['li', {}, 'Metformin 500 mg, 1-0-1, after food'], ['li', {}, 'Telmisartan 40 mg, 1-0-0']]]), 'For what is printed: a prescription, a letter, a receipt.'],
