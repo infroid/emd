@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- the ground of the app, EmdColors.night.bg -->
-    <color name="ground">#29292E</color>
-</resources>

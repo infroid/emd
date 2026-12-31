@@ -31,76 +31,48 @@ class BodyNet {
   /// [mirrored] turns a left part into the right one.
   factory BodyNet.read(BodyNetKind kind, ByteData file, {bool mirrored = false}) {
     final bytes = file.buffer.asUint8List(file.offsetInBytes, file.lengthInBytes);
-    if (ascii.decode(bytes.sublist(0, 4)) != 'EMB2') throw const FormatException('Not a body file');
+    if (ascii.decode(bytes.sublist(0, 4)) != 'EMB3') throw const FormatException('Not a body file');
     int number(int i) => file.getUint32(4 + 4 * i, Endian.little);
-    final count = number(0), faces = number(1), holds = number(4);
-    var at = 28;
-    final list = jsonDecode(utf8.decode(bytes.sublist(at, at += number(2)))) as List<dynamic>;
-    final points = Float32List(count * wide);
+    final count = number(0), holds = number(3), text = 28 + number(2);
+    final list = jsonDecode(utf8.decode(bytes.sublist(28, text))) as List<dynamic>;
+    final rows = _Rows(bytes, text + number(4) + number(5));
+    final way = _Way(count, number(1))..go(bytes, text, _Rows(bytes, text + number(4)));
+    final corners = way.corners, points = Float32List(count * wide), hand = mirrored ? -1.0 : 1.0;
 
-    /// Seven bits a byte, the sign in the lowest bit.
-    int small() {
-      var x = 0, shift = 0;
-      while (true) {
-        final b = bytes[at++];
-        x |= (b & 127) << shift;
-        if (b < 128) return x.isOdd ? -((x + 1) >> 1) : x >> 1;
-        shift += 7;
+    /// Writes a row of numbers to their [place] in every point. [flat]: a point is like the two of the edge it was met from.
+    Int32List row(int place, double unit, {bool flat = false}) {
+      final row = way.row(rows, flat: flat);
+      for (var i = 0, to = place; i < count; i++, to += wide) {
+        points[to] = row[i] * unit;
       }
+      return row;
     }
 
-    var x = 0, y = 0, z = 0;
-    final hand = mirrored ? -1.0 : 1.0;
-    for (var i = 0; i < points.length; i += wide) {
-      points[i] = (x += small()) * 1e-4 * hand;
-      points[i + 1] = (y += small()) * 1e-4;
-      points[i + 2] = (z += small()) * 1e-4;
-    }
-    for (var i = 0; i < points.length; i += wide, at += 2) {
-      var a = file.getInt8(at) / 127, b = file.getInt8(at + 1) / 127;
-      final c = 1 - a.abs() - b.abs();
-      if (c < 0) (a, b) = ((1 - b.abs()) * (a < 0 ? -1 : 1), (1 - a.abs()) * (b < 0 ? -1 : 1));
-      final long = math.sqrt(a * a + b * b + c * c);
-      points[i + 3] = a / long * hand;
-      points[i + 4] = b / long;
-      points[i + 5] = c / long;
-    }
+    final x = row(0, 1e-4 * hand), y = row(1, 1e-4), z = row(2, 1e-4);
+    _waysOut(points, _bare(corners, x, y, z), rows, hand);
     if (holds & _colour > 0) {
-      final colour = Float32List.fromList([for (var i = 0; i < 256; i++) math.pow(i / 252, 2).toDouble()]);
-      for (var i = 0; i < points.length; i += wide, at += 4) {
-        points[i + 10] = colour[bytes[at]];
-        points[i + 11] = colour[bytes[at + 1]];
-        points[i + 12] = colour[bytes[at + 2]];
-        points[i + 13] = bytes[at + 3] / 252;
+      for (var k = 10; k < 14; k++) {
+        row(k, 1 / 63, flat: true);
+      }
+      for (var i = 0; i < points.length; i += wide) {
+        points[i + 10] *= points[i + 10];
+        points[i + 11] *= points[i + 11];
+        points[i + 12] *= points[i + 12];
       }
     }
     if (holds & _picture > 0) {
-      for (var i = 0; i < points.length; i += wide, at += 4) {
-        points[i + 6] = file.getUint16(at, Endian.little) / 65535;
-        points[i + 7] = file.getUint16(at + 2, Endian.little) / 65535;
-      }
+      row(6, 1 / 65535);
+      row(7, 1 / 65535);
     }
     if (holds & _tissue > 0) {
-      for (var i = 0; i < points.length; i += wide, at += 5) {
-        for (var k = 0; k < 4; k++) {
-          points[i + 14 + k] = bytes[at + k] / 255;
-        }
-        points[i + 9] = bytes[at + 4] / 255;
+      for (final k in const [14, 15, 16, 17, 9]) {
+        row(k, 1 / 51, flat: true);
       }
     }
     if (holds & _fibres > 0) {
-      var a = 0, b = 0, c = 0;
-      for (var i = 0; i < points.length; i += wide) {
-        points[i + 6] = (a += small()) * .05;
-        points[i + 7] = (b += small()) * .05;
-        points[i + 8] = (c += small()) * .5;
-      }
-    }
-    final corners = Uint32List(faces * 3);
-    for (var i = 0, high = 0; i < corners.length; i++) {
-      final c = high - small();
-      corners[i] = c;
-      if (c == high) high++;
+      row(6, .05);
+      row(7, .05);
+      row(8, .5);
     }
     if (mirrored) {
       for (var i = 0; i < corners.length; i += 3) {
@@ -135,6 +107,51 @@ class BodyNet {
     }
     final window = (list.first as Map<String, dynamic>)['window'] as List<dynamic>? ?? const [];
     return BodyNet._(points, corners, parts, shown, [for (final x in window) (x as num).toDouble()]);
+  }
+
+  /// The ways out as the places alone say them: each triangle pulls at its points as much as it is large.
+  static Float64List _bare(Uint32List corners, Int32List x, Int32List y, Int32List z) {
+    final out = Float64List(x.length * 3);
+    for (var i = 0; i < corners.length; i += 3) {
+      final a = corners[i], b = corners[i + 1], c = corners[i + 2];
+      final ex = x[b] - x[a], ey = y[b] - y[a], ez = z[b] - z[a], fx = x[c] - x[a], fy = y[c] - y[a], fz = z[c] - z[a];
+      final nx = ey * fz - ez * fy, ny = ez * fx - ex * fz, nz = ex * fy - ey * fx;
+      for (final p in [a * 3, b * 3, c * 3]) {
+        out[p] += nx;
+        out[p + 1] += ny;
+        out[p + 2] += nz;
+      }
+    }
+    return out;
+  }
+
+  /// The file holds how far the true ways out are from the [bare] ones, both as places on an octahedron.
+  static void _waysOut(Float32List points, Float64List bare, _Rows rows, double hand) {
+    final count = bare.length ~/ 3, flat = Int32List(count * 2);
+    for (var i = 0; i < count; i++) {
+      final x = bare[i * 3],
+          y = bare[i * 3 + 1],
+          z = bare[i * 3 + 2],
+          all = math.max(x.abs() + y.abs() + z.abs(), 1e-9);
+      var a = x / all, b = y / all;
+      if (z / all < 0) (a, b) = ((1 - b.abs()) * (a >= 0 ? 1 : -1), (1 - a.abs()) * (b >= 0 ? 1 : -1));
+      flat[i * 2] = (a * 127 + .5).floor();
+      flat[i * 2 + 1] = (b * 127 + .5).floor();
+    }
+    for (var k = 0; k < 2; k++) {
+      for (var i = k; i < flat.length; i += 2) {
+        flat[i] = (flat[i] + rows.next() + 127) % 255 - 127;
+      }
+    }
+    for (var i = 0, to = 3; i < flat.length; i += 2, to += wide) {
+      var a = flat[i] / 127, b = flat[i + 1] / 127;
+      final c = 1 - a.abs() - b.abs();
+      if (c < 0) (a, b) = ((1 - b.abs()) * (a < 0 ? -1 : 1), (1 - a.abs()) * (b < 0 ? -1 : 1));
+      final long = math.sqrt(a * a + b * b + c * c);
+      points[to] = a / long * hand;
+      points[to + 1] = b / long;
+      points[to + 2] = c / long;
+    }
   }
 
   static BodyPart _part(BodyNetKind kind, int id, Map<String, dynamic> p) {
@@ -218,5 +235,153 @@ class BodyNet {
       far = math.min(far, math.max(a, b));
     }
     return near <= far;
+  }
+}
+
+/// Whole numbers one after the other: seven bits a byte, the sign in the lowest bit.
+class _Rows {
+  _Rows(this._bytes, this._at);
+  final Uint8List _bytes;
+  int _at;
+
+  int next() {
+    var x = 0, shift = 0;
+    while (true) {
+      final b = _bytes[_at++];
+      x |= (b & 127) << shift;
+      if (b < 128) return x.isOdd ? -((x + 1) >> 1) : x >> 1;
+      shift += 7;
+    }
+  }
+}
+
+/// The way over a net, from triangle to triangle: `the_way` in pack.py, read backwards.
+class _Way {
+  _Way(this._count, int faces)
+    : corners = Uint32List(faces * 3),
+      _near = Int32List(_count * 3),
+      _leads = Int32List(_count)..fillRange(0, _count, -1),
+      _comes = Int32List(_count)..fillRange(0, _count, -1),
+      _edges = Int32List(faces * 3 * _five);
+
+  final int _count;
+  final Uint32List corners;
+
+  /// For each point the two of the edge it was met from and the one across it. Where a piece begins only the first, or none: -1.
+  final Int32List _near;
+
+  /// The edges that wait for a neighbour: from, to, across, the one before it that leads from the same point, and the one that comes to the
+  /// same point. Beside them the newest of each point.
+  final Int32List _edges, _leads, _comes;
+  static const _five = 5;
+  int _points = 0, _corner = 0, _made = 0;
+
+  static const _border = 0, _new = 1, _next = 2, _before = 3;
+
+  void go(Uint8List way, int at, _Rows known) {
+    final wait = Int32List(corners.length);
+    var waiting = 0;
+
+    void add(int a, int b, int c) {
+      corners[_corner++] = a;
+      corners[_corner++] = b;
+      corners[_corner++] = c;
+      for (final (p, q, x) in [(a, b, c), (b, c, a), (c, a, b)]) {
+        final e = _find(p, q);
+        if (e >= 0) {
+          _close(e);
+        } else if (_find(q, p) < 0) {
+          wait[waiting++] = _open(q, p, x);
+        }
+      }
+    }
+
+    int first() => switch (known.next()) {
+      0 => _meet(_points - 1, -1, -1),
+      final back => _points - back,
+    };
+
+    while (_corner < corners.length) {
+      at++; // it says that a piece begins, and nothing else can come here
+      final a = first(), b = first(), c = first();
+      add(a, b, c);
+      while (waiting > 0) {
+        final e = wait[--waiting] * _five, u = _edges[e], v = _edges[e + 1];
+        if (u < 0) continue;
+        final step = way[at++];
+        if (step == _border) {
+          _close(e ~/ _five);
+          continue;
+        }
+        add(u, v, switch (step) {
+          _new => _meet(u, v, _edges[e + 2]),
+          _next => _edges[_leads[v] * _five + 1],
+          _before => _edges[_comes[u] * _five],
+          _ => _points - known.next(),
+        });
+      }
+    }
+  }
+
+  int _meet(int a, int b, int across) {
+    _near[_points * 3] = a;
+    _near[_points * 3 + 1] = b;
+    _near[_points * 3 + 2] = across;
+    return _points++;
+  }
+
+  int _find(int from, int to) {
+    var e = _leads[from];
+    while (e >= 0 && _edges[e * _five + 1] != to) {
+      e = _edges[e * _five + 3];
+    }
+    return e;
+  }
+
+  int _open(int from, int to, int across) {
+    final e = _made++, i = e * _five;
+    _edges[i] = from;
+    _edges[i + 1] = to;
+    _edges[i + 2] = across;
+    _edges[i + 3] = _leads[from];
+    _edges[i + 4] = _comes[to];
+    _leads[from] = _comes[to] = e;
+    return e;
+  }
+
+  void _close(int edge) {
+    void take(Int32List newest, int point, int next) {
+      final rest = _edges[edge * _five + next];
+      var e = newest[point];
+      if (e == edge) {
+        newest[point] = rest;
+        return;
+      }
+      while (_edges[e * _five + next] != edge) {
+        e = _edges[e * _five + next];
+      }
+      _edges[e * _five + next] = rest;
+    }
+
+    take(_leads, _edges[edge * _five], 3);
+    take(_comes, _edges[edge * _five + 1], 4);
+    _edges[edge * _five] = -1;
+  }
+
+  /// One number of every point. The row holds how far it is from what its neighbours say.
+  Int32List row(_Rows rows, {required bool flat}) {
+    final out = Int32List(_count);
+    for (var i = 0, n = 0; i < _count; i++, n += 3) {
+      final a = _near[n], b = _near[n + 1];
+      final guess = a < 0
+          ? 0
+          : b < 0
+          ? out[a]
+          : flat
+          ? (out[a] + out[b]) >> 1
+          : out[a] + out[b] - out[_near[n + 2]];
+      out[i] = guess + rows.next();
+    }
+    return out;
   }
 }

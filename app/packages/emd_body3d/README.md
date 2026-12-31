@@ -1,10 +1,17 @@
 # The body in 3D
 
-One view, `BodyView`, and one object that says where everything is, `BodyMotion`. Drawn live by `flutter_scene`.
+An app puts a `BodyStage` on its page and keeps one `BodyMotion`, which says where everything is. Drawn live by `flutter_scene`.
 
 ```
-finger, keys ──► BodyMotion (springs, heartbeat, no drawing) ──► BodyScene (the model in the engine) ──► the page
+finger, keys ──► BodyMotion (springs, heartbeat, no drawing) ──► BodyScene (the model in the engine) ──► BodyView ──► BodyStage ──► the page
+                                                                                          still picture ──────────────┘
 ```
+
+- `BodyStage` shows a still picture at once. The living body takes its place as soon as it is ready. Where it cannot be drawn, the picture stays,
+  its parts can still be touched, and `instead` stands for a part that is out. Tests have no graphics, so they always see the pictures.
+- `BodyMark`: a part that has something to say. It has words for a screen reader, and an amber dot when there is something to ask a doctor about.
+- `BodyPlace` names a part before any file is read: view, name, side. `BodyMotion.ask(place)` goes there as soon as it can.
+- `namesHi`: the names of all parts in Hindi, a draft.
 
 Seven views of a woman and a man: person, muscles, bones, organs, vessels, nerves, lymph. Every part has two forms:
 
@@ -45,12 +52,16 @@ Seven views of a woman and a man: person, muscles, bones, organs, vessels, nerve
 ## The engine
 
 - `flutter_scene` is young (0.25). If the phones say no: `thermion_flutter`, then rows of pictures. The models stay the same.
-- Android needs `io.flutter.embedding.android.EnableFlutterGPU` in the manifest of the app, see `apps/body_trial`.
+- Android needs `io.flutter.embedding.android.EnableFlutterGPU` in the manifest of the app, iOS `FLTEnableFlutterGPU` in `Info.plist`, see
+  `apps/patient`. The workspace says which app the shaders are made for (`shader_variants_app` in `app/pubspec.yaml`).
 - Six materials: `person` (one picture, the light is in it already), `glass_far` and `glass` (drawn before and after the parts), `clay` (the simple
   parts), `tissue` (the true ones: its fine skin is worked out for every dot, so it stays sharp however close one comes).
-- The files in `assets` are nets of our own kind: `lib/src/body_net.dart` reads them, `pack.py` writes them.
+- The files in `assets` are nets of our own kind: `lib/src/body_net.dart` reads them, `pack.py` writes them. They tell the way from triangle to
+  triangle, so that most of a net can be foretold: half the size, the same shape.
+- `assets/stills`, `assets/views` and `lib/src/still_places.dart` are taken from the nets. Make them again when a net changes:
+  `design-system/art/body3d/README.md`.
 - A true form is read when its part is touched, while it flies. The last three stay in memory. If one is missing, the simple form stays.
 - `flutter_scene_generated/` is made by the build and not kept in git. Who deletes it also has to delete `.dart_tool/hooks_runner/` of the
   workspace, or the next build believes it is still there and the app cannot draw the body.
 - A phone that cannot keep up gets a softer picture first (down to 70% of the points), not a slower one.
-- `apps/body_trial` measures all this on a real phone: `docs/findings/body-3d.md`.
+- What is measured and what is not: `docs/findings/body-3d.md`.

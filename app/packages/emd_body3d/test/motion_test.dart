@@ -244,7 +244,7 @@ void main() {
   });
 
   test('it says when everything has arrived, once', () {
-    final m = body(pulse: const Pulse(72, when: 'today'))..show(heart);
+    final m = body(pulse: const Pulse(72))..show(heart);
     var told = 0;
     m.addListener(() => told++);
     pass(m, 4);
@@ -301,6 +301,33 @@ void main() {
         if (h.lower > topLower) (topLower, lower) = (h.lower, t);
       }
       expect(upper, lessThan(lower));
+    });
+  });
+
+  group('a part can be asked for before the body has been read', () {
+    const place = BodyPlace(BodyLayer.nerves, 'Sciatic nerve');
+
+    test('it comes out as soon as its view is there', () {
+      var read = false;
+      final m = body()
+        ..has = ((view) => read)
+        ..partsOf = ((view) => read && view == BodyLayer.nerves ? [nerve] : const []);
+      m.ask(place);
+      pass(m, 1);
+      expect((m.layer, m.shown, m.asked), (BodyLayer.nerves, null, place));
+      read = true;
+      m.arrived();
+      expect((m.shown, m.asked), (nerve, null));
+      pass(m, 3);
+      expect(m.out[nerve]!.value, closeTo(1, .01));
+    });
+
+    test('Back takes the wish back and stays in the view', () {
+      final m = body()
+        ..partsOf = ((_) => const [])
+        ..ask(place)
+        ..back();
+      expect((m.asked, m.shown, m.layer), (null, null, BodyLayer.nerves));
     });
   });
 }

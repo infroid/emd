@@ -4,7 +4,9 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_scene/scene.dart';
+import 'package:vector_math/vector_math.dart' show Vector3;
 
+import 'body_mark.dart';
 import 'body_motion.dart';
 import 'body_part.dart';
 import 'body_scene.dart';
@@ -30,8 +32,11 @@ class BodyView extends StatefulWidget {
     this.covered = 0,
     this.onPart,
     this.onReady,
+    this.onSeen,
     this.onFailed,
     this.health,
+    this.marks = const [],
+    this.spots,
     super.key,
   });
 
@@ -49,8 +54,15 @@ class BodyView extends StatefulWidget {
 
   /// The first picture stands, after this time.
   final ValueChanged<Duration>? onReady;
+
+  /// It has come up out of the page and hides what is behind it.
+  final VoidCallback? onSeen;
   final ValueChanged<Object>? onFailed;
   final BodyHealth? health;
+
+  /// Places somebody wants to know the way to. Where they stand on the page is told to [spots], with every picture.
+  final List<BodyMark> marks;
+  final ValueNotifier<BodySpots>? spots;
 
   @override
   State<BodyView> createState() => _BodyViewState();
@@ -109,7 +121,8 @@ class _BodyViewState extends State<BodyView> {
         ..forget()
         ..has = scene.has
         ..knows = scene.knows
-        ..partsOf = scene.parts;
+        ..partsOf = scene.parts
+        ..arrived();
       scene.onRead = m.arrived;
       widget.health?._scene = scene.scene;
       setState(() {
@@ -130,6 +143,26 @@ class _BodyViewState extends State<BodyView> {
     }
   }
 
+  /// They are only there while one looks at the whole body.
+  BodySpots _spots(BodyScene scene, BodyMotion m) {
+    final seen = m.sweep.atRest ? 1 - m.alone.value : 0.0;
+    if (seen <= 0 || widget.marks.isEmpty) return const BodySpots({}, 0);
+    final parts = scene.parts(m.layer);
+    return BodySpots({
+      for (final mark in widget.marks)
+        if (mark.place.layer == m.layer)
+          if (parts.where(mark.place.isOf).firstOrNull case final part?)
+            mark.place: (
+              Rect.fromCenter(
+                center: scene.onPage(part, _size, m),
+                width: part.size.x / scene.perPoint,
+                height: part.size.y / scene.perPoint,
+              ),
+              scene.onPage(part, _size, m, Vector3(mark.at.x, mark.at.y, 1)),
+            ),
+    }, seen);
+  }
+
   void _fail(Object e) {
     if (_failed != null) return;
     widget.onFailed?.call(e);
@@ -146,6 +179,7 @@ class _BodyViewState extends State<BodyView> {
     m.step(seconds.clamp(0, 1 / 20));
     scene.apply(m, _size, widget.top);
     _floor.value = (scene.floor, scene.shadow);
+    widget.spots?.value = _spots(scene, m);
     if (!m.atRest || !_ready) _wake();
     if (_ready && _travelling == m.travelling) return;
     // Two pictures in: the first one now stands on the page.
@@ -206,6 +240,7 @@ class _BodyViewState extends State<BodyView> {
             // Nothing at all would not be drawn, and so never be ready.
             opacity: _ready ? 1 : .006,
             duration: const Duration(milliseconds: 260),
+            onEnd: _ready ? widget.onSeen : null,
             child: CustomPaint(
               painter: _Floor(_floor, m),
               child: SceneView(

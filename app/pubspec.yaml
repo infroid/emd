@@ -8,7 +8,6 @@ environment:
 workspace:
   - apps/patient
   - apps/provider
-  - apps/body_trial
   - packages/emd_api
   - packages/emd_body3d
   - packages/emd_core
@@ -26,7 +25,7 @@ dev_dependencies:
 hooks:
   user_defines:
     flutter_scene:
-      shader_variants_app: emd_body_trial
+      shader_variants_app: emd_patient
       lighting_features:
         irradiance_field: false
         rect_area_lights: false

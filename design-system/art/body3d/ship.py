@@ -2,7 +2,7 @@
 
     python -I ship.py <work> <assets> [f|m] [true]
 
-Writes into <assets>: <f|m>_person.body and .jpg, _glass, _organs, _bones, _muscles, _vessels, _nerves, _lymph.body, and true/<part>.body, one for each part.
+Writes into <assets>: <f|m>_person.body and .webp, _glass, _organs, _bones, _muscles, _vessels, _nerves, _lymph.body, and true/<part>.body, one for each part.
 True forms are the same for both people. Of what comes in pairs only the left one is kept, the app turns it round.
 """
 
@@ -194,7 +194,7 @@ def figure(sex: str) -> None:
         part = {"name": name.capitalize(), "faces": [0, len(f)], "points": [0, len(order)], **more}
         data = packed(x["v"][order].astype(float), f, x["n"][order], [part], uv=x["uv"][order].astype(float) if "uv" in x.files else None)
         (OUT / f"{sex}_{name}.body").write_bytes(data)
-    Image.open(WORK / f"fig_{sex}.png").convert("RGB").save(OUT / f"{sex}_person.jpg", quality=90, subsampling=0)
+    Image.open(WORK / f"fig_{sex}.png").convert("RGB").save(OUT / f"{sex}_person.webp", quality=90, method=6)
     print(f"  {sex} is {crown} m tall: BodyFigure.tall in emd_body3d")
 
 

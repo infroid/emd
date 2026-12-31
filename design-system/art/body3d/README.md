@@ -7,6 +7,7 @@ Makes the files in `app/packages/emd_body3d/assets`:
 | `f_person`, `m_person` | the woman and the man, a net and one picture on it |
 | `*_glass` | the same figure without folds, for the body of glass |
 | `*_organs`, `*_bones`, `*_muscles`, `*_vessels`, `*_nerves`, `*_lymph` | what lies inside, simple and friendly, about 590 parts per figure, a hundred of them only in the list |
+| `stills/*`, `views/*` | the body as a still picture for each view, and the small ones on the keys, both clear round the body |
 | `true/*` | each of these parts once more, as measured, in fine detail: 394 files for both figures. Of most pairs only the left one, the app mirrors it. Many large vessels have both, they are not alike (`OWN_RIGHT` in `names.py`) |
 
 The simple form may bend the truth a little so that one likes to look at it. The true form may not: its shape comes from measured models.
@@ -93,7 +94,15 @@ One part or one layer only: `rest.py models work lymph`, `true.py models work he
   at those.
 - The fine skin of the true parts is no picture. `tissue.py` gives each point its colour and five numbers (wet, grain, net, lobes, fibres),
   `tissue.fmat` in the app works the rest out for every dot of the screen.
-- The pictures on the keys of the trial app are taken from the app itself.
+- The still pictures are taken from the app itself, after the nets are done:
+
+```
+cd app/packages/emd_body3d && flutter test test/still_places_test.dart --dart-define=WRITE=true     where the parts lie on them
+cd app/apps/patient && flutter build web --release --no-web-resources-cdn -t ../../packages/emd_body3d/tool/stills.dart -o /tmp/stills
+python3 -m http.server 8932 -d /tmp/stills          and beside it:  node stills.cjs /tmp/shots     5 minutes
+python -I stills.py /tmp/shots ../../../app/packages/emd_body3d/assets
+```
+
 - Do not name a file here `warp.py`: Anny needs a library of that name.
 
 ## What differs from life

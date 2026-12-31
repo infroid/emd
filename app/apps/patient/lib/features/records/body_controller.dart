@@ -1,21 +1,18 @@
+import 'package:emd_body3d/emd_body3d.dart' show BodyFigure, BodyLayer;
 import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
-import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// The parts that have a place on the figure. Blood, nerves and the like are only in the list of all parts.
-const bodySpots = {
-  BodyPartId.brain: BodyShape.brain,
-  BodyPartId.larynx: BodyShape.throat,
-  BodyPartId.lungs: BodyShape.lungs,
-  BodyPartId.heart: BodyShape.heart,
-  BodyPartId.liver: BodyShape.liver,
-  BodyPartId.stomach: BodyShape.stomach,
-  BodyPartId.kidneys: BodyShape.kidneys,
-  BodyPartId.digestion: BodyShape.gut,
-  BodyPartId.muscles: BodyShape.upperArm,
-  BodyPartId.joints: BodyShape.elbow,
-};
+import 'body_places.dart';
+
+/// Whose body stands there: the choice of the person, or else as they gave their sex. Null until that is known, so that nobody first meets
+/// another body than their own.
+final figureProvider = Provider.autoDispose<BodyFigure?>((ref) {
+  final chosen = ref.watch(phoneSettingsProvider.select((s) => s.figure)), person = ref.watch(personProvider);
+  if (chosen != null) return BodyFigure.values.firstWhere((f) => f.letter == chosen, orElse: () => BodyFigure.one);
+  if (person.isLoading && !person.hasValue) return null;
+  return person.value?.sex == PersonSex.male ? BodyFigure.two : BodyFigure.one;
+});
 
 extension BodyParts on List<BodyPart> {
   /// The ones to keep an eye on, the lowest score first. Without scores: the ones with a value to ask about, the most first.
@@ -32,9 +29,10 @@ extension BodyParts on List<BodyPart> {
   /// A clinician has approved how scores are worked out, so there are some.
   bool get scored => any((p) => p.score != null);
 
-  /// What the map shows first: the first one to keep an eye on that has a place on the figure.
-  BodyPart get shownFirst =>
-      watched.where((p) => bodySpots.containsKey(p.id)).firstOrNull ??
+  /// What stands below the body: the first one to keep an eye on in this view, or else in any.
+  BodyPart firstIn(BodyLayer view) =>
+      watched.where((p) => bodyPlaces[p.id]?.layer == view).firstOrNull ??
+      watched.firstOrNull ??
       firstWhere((p) => p.id == BodyPartId.heart, orElse: () => first);
 }
 

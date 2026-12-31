@@ -36,6 +36,8 @@ What a person has to decide or check before real patients use the apps. Clinical
   the colours and fine skin of all true parts. Then: whether the simple organs are too simple somewhere, his bones and muscles fitted to her,
   the plain names of all parts, what is left out, what only shows when asked for, and whether showing the last measured pulse as a beating
   heart can mislead.
+- Which part of the 3D body stands for which part of the records, and the other way round, such as the thyroid for "Hormones" and any bone for
+  "Skeleton" (`apps/patient/lib/features/records/body_places.dart`).
 - Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
 - Very high and very low readings. The code only knows the dial of a measure (`isOffDial`, `isFarOff`): a value outside of it is asked for
   once more, and then the app offers "Measure again", the doctor and 112. It names no illness and no amount. Oxygen has no lower end yet.

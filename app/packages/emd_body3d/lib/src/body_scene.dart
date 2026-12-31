@@ -70,7 +70,7 @@ class BodyScene {
     final (net, person, picture) = await (
       _read(BodyNetKind.person, '${figure.letter}_person'),
       _paint('person'),
-      Texture2D.fromAsset('packages/$_package/assets/${figure.letter}_person.jpg'),
+      Texture2D.fromAsset('packages/$_package/assets/${figure.letter}_person.webp'),
     ).wait;
     person.parameters.setTextureSource('picture', picture);
     final scene = Scene()
@@ -306,6 +306,15 @@ class BodyScene {
       }
     }
     return null;
+  }
+
+  /// Where a place of the body stands on the page now. [at] is a point in its box: 0 the middle, 1 its left, its foot or its front.
+  ui.Offset onPage(BodyPart part, ui.Size size, BodyMotion m, [Vector3? at]) {
+    final p = part.middle.clone();
+    if (at != null) p.add(Vector3(at.x * part.size.x, -at.y * part.size.y, at.z * part.size.z) * .5);
+    final there = _root.rotation.asRotationMatrix().transformed(p), eye = camera.position;
+    final perPoint = this.perPoint * (eye.z - there.z) / eye.z;
+    return ui.Offset(size.width / 2 + there.x / perPoint, size.height / 2 - (there.y - eye.y) / perPoint);
   }
 
   /// Whether a finger lies on the part that is out, or close to it.

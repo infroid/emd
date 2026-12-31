@@ -23,7 +23,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/f_person.body
-    - assets/f_person.jpg
+    - assets/f_person.webp
     - assets/f_glass.body
     - assets/f_organs.body
     - assets/f_muscles.body
@@ -32,7 +32,7 @@ flutter:
     - assets/f_nerves.body
     - assets/f_lymph.body
     - assets/m_person.body
-    - assets/m_person.jpg
+    - assets/m_person.webp
     - assets/m_glass.body
     - assets/m_organs.body
     - assets/m_muscles.body
@@ -41,6 +41,8 @@ flutter:
     - assets/m_nerves.body
     - assets/m_lymph.body
     - assets/true/
+    - assets/stills/
+    - assets/views/
     - flutter_scene_generated/
     - path: flutter_scene_generated/metal_ios/
       platforms: [ios]

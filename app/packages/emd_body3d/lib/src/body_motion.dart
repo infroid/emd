@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import 'body_part.dart';
+import 'body_place.dart';
 import 'heartbeat.dart';
 import 'spring.dart';
 
@@ -10,7 +11,13 @@ import 'spring.dart';
 ///
 /// The rules: a thing moves from where it is to where it goes. It follows the finger. It can be turned round at any moment.
 class BodyMotion extends ChangeNotifier {
-  BodyMotion({this.pulse = const Pulse.none(), this.reduced = false}) : beat = Heartbeat(bpm: pulse.bpm);
+  BodyMotion({this.pulse = const Pulse.none(), this.reduced = false, this.first = BodyLayer.skin})
+    : beat = Heartbeat(bpm: pulse.bpm),
+      _from = first,
+      _to = first;
+
+  /// The view it opens with.
+  final BodyLayer first;
 
   final Pulse pulse;
 
@@ -25,7 +32,7 @@ class BodyMotion extends ChangeNotifier {
 
   /// A line runs from the crown to the feet and turns one view into the next: 0 it has not begun, 1 it has arrived.
   final sweep = Spring(1, speed: 3.2, near: .004);
-  BodyLayer _from = BodyLayer.skin, _to = BodyLayer.skin;
+  BodyLayer _from, _to;
   BodyLayer? _next;
 
   /// Over the line one sees the new view, under it still the old one. Both are the same when no line runs.
@@ -73,6 +80,10 @@ class BodyMotion extends ChangeNotifier {
 
   BodyPart? _shown;
   BodyPart? get shown => _shown;
+
+  /// What was asked for and is not out yet, because its files are still being read.
+  BodyPlace? get asked => _asked;
+  BodyPlace? _asked;
   bool _held = false;
 
   bool get atRest => !_held && beat.still && _all.every((s) => s.atRest);
@@ -123,6 +134,7 @@ class BodyMotion extends ChangeNotifier {
 
   /// To another view. In the middle of the way back to where it came from the line turns round, to a third view it finishes first.
   void see(BodyLayer to) {
+    _asked = null;
     if (to == layer) return;
     _putBack();
     _wide();
@@ -142,7 +154,22 @@ class BodyMotion extends ChangeNotifier {
   /// The files of a view have been read.
   void arrived() {
     _begin();
+    _answer();
     _changed();
+  }
+
+  /// Goes to the view of a part and brings it out, as soon as it has been read.
+  void ask(BodyPlace place) {
+    if (layer != place.layer) see(place.layer);
+    _asked = place;
+    _answer();
+    _changed();
+  }
+
+  void _answer() {
+    final asked = _asked;
+    final part = asked == null ? null : partsOf(asked.layer).where(asked.isOf).firstOrNull;
+    if (part != null) show(part);
   }
 
   void _begin() {
@@ -158,6 +185,7 @@ class BodyMotion extends ChangeNotifier {
 
   /// Brings a part out. If another one is out, that one goes home first.
   void show(BodyPart part) {
+    _asked = null;
     if (_shown == part) return;
     _shown = part;
     _follow();
@@ -166,9 +194,12 @@ class BodyMotion extends ChangeNotifier {
     _changed();
   }
 
-  /// Puts back what is out, then goes back to the whole view, then to the skin.
+  /// Puts back what is out, then goes back to the whole view, then to the first one.
   void back() {
-    if (_shown == null && !isNear) return see(BodyLayer.skin);
+    final waited = _asked != null;
+    _asked = null;
+    if (waited && _shown == null) return _changed();
+    if (_shown == null && !isNear) return see(first);
     _putBack();
     _wide();
     _look();
@@ -211,12 +242,15 @@ class BodyMotion extends ChangeNotifier {
     up.target = 0;
   }
 
+  /// What a view shows of a figure: the height of its middle, half of what is seen from top to bottom and from side to side at least.
+  static (double at, double half, double wide) frame(BodyFigure figure, BodyLayer layer) => switch (layer) {
+    BodyLayer.organs => (figure.tall * .70, figure.tall * .325, .25),
+    _ => (figure.tall * .5, figure.tall * .53, .50),
+  };
+
   void _look() {
     final tall = _figure.tall, part = _shown;
-    var (at, half, wide) = switch (layer) {
-      BodyLayer.organs => (tall * .70, tall * .325, .25),
-      _ => (tall * .5, tall * .53, .50),
-    };
+    var (at, half, wide) = frame(_figure, layer);
     if (part != null) {
       half = tall * .23;
       at = part.middle.y.clamp(half * .8, tall - half * .8);
@@ -271,11 +305,10 @@ class BodyMotion extends ChangeNotifier {
   void _changed() => notifyListeners();
 }
 
-/// The last pulse the person measured. It decides how the heart beats, so it always comes with its time.
+/// The last pulse the person measured. It decides how the heart beats. The page that shows the heart also shows the reading with its time.
 @immutable
 class Pulse {
-  const Pulse(double this.bpm, {required this.when});
-  const Pulse.none() : bpm = null, when = null;
+  const Pulse(double this.bpm);
+  const Pulse.none() : bpm = null;
   final double? bpm;
-  final String? when;
 }
