@@ -12,6 +12,7 @@ How it should look: `packages/emd_ui/README.md`. What the server offers: `../con
 | `packages/emd_core` | Rules without a screen: doses, stock, lab results, measures, how times and money are written | emd_api models |
 | `packages/emd_data` | Providers and repositories, the pretend server, what stays on the phone | emd_core |
 | `packages/emd_frame` | What both apps share: routes, bottom bar, sheets, toasts, loading and errors, pictures | emd_ui, emd_data |
+| `packages/emd_body3d` | The body in 3D: how it moves, the view, the models, still pictures for phones that cannot draw it. The patient app uses it | emd_ui |
 | `packages/emd_test` | Opens a screen on a pretend phone, measures it, draws it | all |
 | `apps/<app>/lib/features/<name>` | Screens of one subject | `shared/`, `app/words.dart`, the packages |
 | `apps/<app>/lib/shared` | What several features use | the packages |

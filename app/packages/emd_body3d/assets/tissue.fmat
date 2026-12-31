@@ -1,0 +1,151 @@
+// A part alone on the page, as it was measured and in its natural colours. Its fine skin is reckoned here for each dot of the screen: grain,
+// a net of fine red vessels, small lobes, fibres. So it stays sharp however near one goes, and the files stay small. The same sums stand in
+// design-system/art/body3d/tissue.py, which tells how much of each a tissue has.
+// Colour rgb: the tissue. Colour a: how much its own folds shade it. First marks: how far across the fibres, in millimetres. Second marks x:
+// how far along them, y: how much of them one sees. Tangent: how wet it is, how grained, how much of the net, how much of the lobes.
+material {
+  name: "Tissue",
+  shading_model: unlit,
+  parameters: [
+    // The line of light that turns the simple part into this one. x: its height on the page, in metres. y: 1 while it runs.
+    { name: "line", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
+    // From the page back to the part as it was measured, in millimetres: three rows of a matrix.
+    { name: "across", type: vec4, default: [1000.0, 0.0, 0.0, 0.0] },
+    { name: "upright", type: vec4, default: [0.0, 1000.0, 0.0, 0.0] },
+    { name: "deep", type: vec4, default: [0.0, 0.0, 1000.0, 0.0] },
+    // A heartbeat, as in clay.fmat.
+    { name: "beat", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
+    { name: "middle", type: vec4, default: [0.0, 0.0, 0.0, 1.0] },
+  ],
+  varyings: [
+    { name: "kind", type: vec4 },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    kind = vertex.tangent;
+    float up = (vertex.position.y - material_params.middle.y) / material_params.middle.w;
+    float lower = 1.0 - smoothstep(-0.15, 0.30, up);
+    float upper = smoothstep(-0.05, 0.25, up) * (1.0 - smoothstep(0.40, 0.75, up));
+    vec3 to = material_params.middle.xyz - vertex.position;
+    vertex.world_position += mat3(vertex.model_transform) * to * (material_params.beat.x * upper + material_params.beat.y * lower);
+  }
+}
+
+fragment {
+  highp float Chance(highp vec3 p) {
+    highp vec3 q = fract(p * vec3(0.1031, 0.1030, 0.0973));
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+  }
+
+  // Soft noise from -1 to 1 (x), and which way it rises (yzw).
+  highp vec4 Noise(highp vec3 p) {
+    highp vec3 i = floor(p);
+    highp vec3 f = p - i;
+    i += 400.0;
+    highp vec3 u = f * f * (3.0 - 2.0 * f);
+    highp vec3 du = 6.0 * f * (1.0 - f);
+    highp float a = Chance(i);
+    highp float b = Chance(i + vec3(1.0, 0.0, 0.0));
+    highp float c = Chance(i + vec3(0.0, 1.0, 0.0));
+    highp float d = Chance(i + vec3(1.0, 1.0, 0.0));
+    highp float e = Chance(i + vec3(0.0, 0.0, 1.0));
+    highp float g = Chance(i + vec3(1.0, 0.0, 1.0));
+    highp float h = Chance(i + vec3(0.0, 1.0, 1.0));
+    highp float k = Chance(i + vec3(1.0, 1.0, 1.0));
+    highp float k4 = a - b - c + d;
+    highp float k5 = a - c - e + h;
+    highp float k6 = a - b - e + g;
+    highp float k7 = b + c - a - d + e - g - h + k;
+    highp vec3 s = du * vec3(b - a + k4 * u.y + k6 * u.z + k7 * u.y * u.z, c - a + k5 * u.z + k4 * u.x + k7 * u.z * u.x,
+        e - a + k6 * u.x + k5 * u.y + k7 * u.x * u.y);
+    highp float v = a + (b - a) * u.x + (c - a) * u.y + (e - a) * u.z + k4 * u.x * u.y + k5 * u.y * u.z + k6 * u.z * u.x
+        + k7 * u.x * u.y * u.z;
+    return vec4(2.0 * v - 1.0, 2.0 * s);
+  }
+
+  // A soft lamp: a square of light that stands somewhere round the part and is seen on wet skin.
+  float Lamp(vec3 r, vec3 at, vec3 side, vec3 up, vec2 size, float soft) {
+    float d = max(dot(r, at), 0.001);
+    vec2 p = abs(vec2(dot(r, side), dot(r, up))) / d;
+    vec2 on = 1.0 - smoothstep(size - soft, size + soft, p);
+    return on.x * on.y * step(0.0, dot(r, at));
+  }
+
+  void Surface(inout MaterialInputs material) {
+    highp vec3 world = GetWorldPosition();
+    float over = world.y - material_params.line.x;
+    if (material_params.line.y * over < -0.00001) discard;
+    highp vec4 at = vec4(world, 1.0);
+    highp vec3 p = vec3(dot(material_params.across, at), dot(material_params.upright, at), dot(material_params.deep, at));
+    vec4 own = GetVertexColor();
+    vec3 c = own.rgb;
+    float a = own.a;
+    float wet = kind.x;
+    highp float grain = kind.y;
+    highp vec3 b = vec3(0.0);
+
+    highp vec4 n1 = Noise(p / 9.0);
+    highp vec4 n2 = Noise(p / 3.1 + 7.3);
+    highp vec4 n3 = Noise(p / 1.05 + 3.1);
+    highp vec4 n4 = Noise(p / 0.42 + 1.7);
+    c *= 1.0 + 0.34 * grain * (n1.x * 0.55 + n2.x * 0.30 + n3.x * 0.15);
+    c *= 1.0 + 0.16 * grain * vec3(n2.x, n1.x * 0.4, -n2.x);
+    c *= 1.0 + 0.10 * grain * n4.x;
+    b += (n2.yzw * 0.0323 + n3.yzw * 0.0333 + n4.yzw * 0.0286) * grain;
+    if (kind.z > 0.01) {
+      highp vec3 w = vec3(n2.x, n3.x, n1.x) * 0.55;
+      float r1 = Noise(p / 7.0 + w + 21.0).x;
+      float r2 = Noise(p / 3.4 + w * 0.8 + 55.0).x;
+      float net = max((1.0 - smoothstep(0.0, 0.085, abs(r1))) * smoothstep(-0.2, 0.5, n1.x + 0.3),
+          0.6 * (1.0 - smoothstep(0.0, 0.10, abs(r2))) * smoothstep(-0.1, 0.6, n2.x));
+      c *= 1.0 - net * kind.z * vec3(0.18, 0.55, 0.50);
+    }
+    if (kind.w > 0.01) {
+      highp vec4 l1 = Noise(p / 4.2 + 11.0);
+      highp vec4 l2 = Noise(p / 2.0 + 31.0);
+      highp float l = l1.x * 0.7 + l2.x * 0.5;
+      float pit = 1.0 - smoothstep(0.0, 0.42, abs(l));
+      c *= 1.0 - kind.w * pit * vec3(0.20, 0.30, 0.28);
+      b += sign(l) * (l1.yzw * 0.1667 + l2.yzw * 0.25) * (1.0 - smoothstep(0.25, 0.9, abs(l))) * kind.w * 0.16;
+    }
+    highp vec2 thread = GetUV0();
+    highp vec2 along = GetUV1();
+    if (along.y > 0.01) {
+      highp vec3 g = vec3(thread, along.x);
+      float e1 = Noise(g / vec3(1.15, 1.15, 26.0) + 5.0).x;
+      float e2 = Noise(g / vec3(0.42, 0.42, 14.0) + 9.0).x;
+      float e3 = Noise(g / vec3(3.6, 3.6, 60.0) + 2.0).x;
+      c *= 1.0 + along.y * (e1 * 0.45 + e2 * 0.25 + e3 * 0.4) * vec3(0.34, 0.42, 0.40);
+    }
+    // The bumps were reckoned on the part, so the light is bent there and brought back.
+    vec3 aside = normalize(material_params.across.xyz);
+    vec3 rise = normalize(material_params.upright.xyz);
+    vec3 front = normalize(material_params.deep.xyz);
+    vec3 n = GetWorldNormal();
+    vec3 m = vec3(dot(aside, n), dot(rise, n), dot(front, n));
+    vec3 bump = b;
+    m = normalize(m - (bump - dot(bump, m) * m));
+    n = m.x * aside + m.y * rise + m.z * front;
+
+    vec3 v = GetViewDirection();
+    float l = smoothstep(-0.62, 1.0, dot(n, vec3(-0.451, 0.621, 0.641)));
+    float edge = 1.0 - clamp(dot(n, v), 0.0, 1.0);
+    vec3 r = reflect(-v, n);
+    vec3 body = c * mix(vec3(0.40, 0.26, 0.30), vec3(1.22, 1.17, 1.12), l) + c * vec3(0.16, 0.03, 0.02) * l * (1.0 - l) * 4.0;
+    vec3 rich = c / max(max(c.r, max(c.g, c.b)), 0.0001);
+    body *= (a + (1.0 - a) * 0.55 * rich * rich) * (0.35 + 0.65 * a);
+    float back = clamp(dot(n, vec3(0.838, -0.270, 0.473)), 0.0, 1.0);
+    body += c * vec3(0.10, 0.09, 0.16) * back * back;
+    float wide = 0.05 + 0.10 * (1.0 - wet);
+    float lamps = Lamp(r, vec3(-0.5375, 0.6060, 0.5864), vec3(0.7372, 0.0, 0.6757), vec3(0.4095, 0.7955, -0.4467), vec2(0.30, 0.42), 0.09 + wide) * 0.9
+        + Lamp(r, vec3(0.8917, 0.1783, 0.4161), vec3(0.4229, 0.0, -0.9062), vec3(-0.1616, 0.9840, -0.0754), vec2(0.10, 0.60), 0.05 + wide) * 0.5;
+    float sheen = (0.03 + 0.5 * edge * edge * edge * edge) * (0.35 + 0.65 * wet);
+    body += (lamps * (0.05 + 0.26 * wet * sqrt(wet)) + sheen * (0.35 + 0.35 * r.y)) * (0.25 + 0.75 * a);
+    float far = over / 0.010;
+    body += vec3(0.85, 0.78, 1.00) * abs(material_params.line.y) * exp(-far * far);
+    material.base_color = vec4(body, 1.0);
+  }
+}

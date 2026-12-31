@@ -59,6 +59,7 @@ export 'src/parts/talk.dart';
 export 'src/parts/tick.dart';
 export 'src/parts/tip.dart';
 export 'src/parts/toast.dart';
+export 'src/parts/views.dart';
 export 'src/parts/way.dart';
 export 'src/parts/wheels.dart';
 export 'src/parts/words.dart';

@@ -1,0 +1,31 @@
+// The far side of the glass body: a soft violet behind the organs. See glass.fmat.
+material {
+  name: "GlassFar",
+  shading_model: unlit,
+  blending: alpha,
+  culling: front,
+  parameters: [
+    // x: the height of the line between two views. y: 1 the glass is over the line, -1 under it, 0 everywhere. z: how much of it one sees.
+    // w: over this height the head takes its place.
+    { name: "line", type: vec4, default: [0.0, 0.0, 1.0, 9.0] },
+  ],
+  varyings: [
+    { name: "high", type: float },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    high = vertex.position.y;
+  }
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec4 line = material_params.line;
+    if (high > line.w || line.y * (high - line.x) < -0.0001) discard;
+    vec3 n = GetWorldNormal();
+    float a = (0.50 + 0.05 * n.y) * line.z;
+    material.base_color = vec4(vec3(0.66, 0.65, 0.75), a);
+  }
+}

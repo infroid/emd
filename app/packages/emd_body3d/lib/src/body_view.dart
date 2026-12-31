@@ -1,0 +1,295 @@
+import 'dart:async';
+
+import 'package:emd_ui/emd_ui.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_scene/scene.dart';
+import 'package:vector_math/vector_math.dart' show Vector3;
+
+import 'body_mark.dart';
+import 'body_motion.dart';
+import 'body_part.dart';
+import 'body_scene.dart';
+
+/// How the phone copes, for measuring.
+class BodyHealth {
+  Scene? _scene;
+
+  /// How often the last picture was shown again because the graphics chip was still busy.
+  int get heldBack => _scene?.pacedFrameCount ?? 0;
+
+  /// 1: every point of the screen is drawn. Less: the picture was made softer to keep up.
+  double get sharpness => _scene?.adaptiveRenderScale ?? 1;
+}
+
+/// The body on a page. One finger turns it, two go nearer, a tap on a part brings that part out, a tap beside it puts it back.
+class BodyView extends StatefulWidget {
+  const BodyView({
+    required this.motion,
+    required this.figure,
+    required this.fallback,
+    this.top = 0,
+    this.covered = 0,
+    this.onPart,
+    this.onReady,
+    this.onSeen,
+    this.onFailed,
+    this.health,
+    this.marks = const [],
+    this.spots,
+    super.key,
+  });
+
+  final BodyMotion motion;
+  final BodyFigure figure;
+
+  /// Shown when this phone cannot draw in 3D.
+  final Widget fallback;
+
+  /// Points at the top and at the bottom of the page that something else covers.
+  final double top, covered;
+
+  /// A part was touched, or the page beside it (null).
+  final ValueChanged<BodyPart?>? onPart;
+
+  /// The first picture stands, after this time.
+  final ValueChanged<Duration>? onReady;
+
+  /// It has come up out of the page and hides what is behind it.
+  final VoidCallback? onSeen;
+  final ValueChanged<Object>? onFailed;
+  final BodyHealth? health;
+
+  /// Places somebody wants to know the way to. Where they stand on the page is told to [spots], with every picture.
+  final List<BodyMark> marks;
+  final ValueNotifier<BodySpots>? spots;
+
+  @override
+  State<BodyView> createState() => _BodyViewState();
+}
+
+class _BodyViewState extends State<BodyView> {
+  final _controller = SceneViewController();
+  final _since = Stopwatch()..start();
+  BodyScene? _scene;
+  Object? _failed;
+  Size _size = Size.zero;
+  bool _ready = false, _travelling = true;
+  int _drawn = 0;
+
+  /// A finger from one side of the page to the other turns the body this part of a full turn.
+  static const _reach = .62;
+  final _floor = ValueNotifier((Rect.zero, 1.0));
+  double _pinch = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.motion.addListener(_wake);
+    unawaited(_load());
+  }
+
+  @override
+  void didUpdateWidget(BodyView old) {
+    super.didUpdateWidget(old);
+    if (old.motion != widget.motion) {
+      old.motion.removeListener(_wake);
+      widget.motion.addListener(_wake);
+    }
+    if (old.figure != widget.figure) unawaited(_load());
+    _wake();
+  }
+
+  @override
+  void dispose() {
+    widget.motion.removeListener(_wake);
+    _floor.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final figure = widget.figure, m = widget.motion;
+    bool gone() => !mounted || figure != widget.figure;
+    try {
+      final scene = await BodyScene.load(figure);
+      // The view that stands there is read before the new figure takes the place of the old one.
+      for (final kind in m.layer.needs) {
+        await scene.more(kind);
+      }
+      if (gone()) return;
+      m
+        ..forget()
+        ..has = scene.has
+        ..knows = scene.knows
+        ..partsOf = scene.parts
+        ..arrived();
+      scene.onRead = m.arrived;
+      widget.health?._scene = scene.scene;
+      setState(() {
+        _scene = scene;
+        _ready = false;
+        _drawn = 0;
+      });
+      await scene.prepare();
+      while (true) {
+        final waiting = [...m.layer.needs, ...BodyNetKind.values.skip(1)].where((k) => !scene.holds(k));
+        if (waiting.isEmpty) break;
+        await scene.more(waiting.first);
+        if (gone()) return;
+        m.arrived();
+      }
+    } on Object catch (e) {
+      if (mounted) _fail(e);
+    }
+  }
+
+  /// They are only there while one looks at the whole body.
+  BodySpots _spots(BodyScene scene, BodyMotion m) {
+    final seen = m.sweep.atRest ? 1 - m.alone.value : 0.0;
+    if (seen <= 0 || widget.marks.isEmpty) return const BodySpots({}, 0);
+    final parts = scene.parts(m.layer);
+    return BodySpots({
+      for (final mark in widget.marks)
+        if (mark.place.layer == m.layer)
+          if (parts.where(mark.place.isOf).firstOrNull case final part?)
+            mark.place: (
+              Rect.fromCenter(
+                center: scene.onPage(part, _size, m),
+                width: part.size.x / scene.perPoint,
+                height: part.size.y / scene.perPoint,
+              ),
+              scene.onPage(part, _size, m, Vector3(mark.at.x, mark.at.y, 1)),
+            ),
+    }, seen);
+  }
+
+  void _fail(Object e) {
+    if (_failed != null) return;
+    widget.onFailed?.call(e);
+    setState(() => _failed = e);
+  }
+
+  /// The engine sleeps while nothing moves. This wakes it.
+  void _wake() => _controller.requestFrame(settleFrames: 2);
+
+  void _tick(Duration _, double seconds) {
+    final m = widget.motion, scene = _scene;
+    if (scene == null || _size.isEmpty) return;
+    // After a sleep the first step would be as long as the sleep.
+    m.step(seconds.clamp(0, 1 / 20));
+    scene.apply(m, _size, widget.top);
+    _floor.value = (scene.floor, scene.shadow);
+    widget.spots?.value = _spots(scene, m);
+    if (!m.atRest || !_ready) _wake();
+    if (_ready && _travelling == m.travelling) return;
+    // Two pictures in: the first one now stands on the page.
+    final first = !_ready && ++_drawn == 3;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (first) widget.onReady?.call(_since.elapsed);
+      if (first || _travelling != m.travelling) {
+        setState(() {
+          _ready = _ready || first;
+          _travelling = m.travelling;
+        });
+      }
+    });
+  }
+
+  /// Every picture while something is on its way. A heart that only beats needs fewer, which spares the battery.
+  double? get _rate {
+    if (_travelling) return null;
+    return widget.motion.shown?.beats ?? false ? 60 : 30;
+  }
+
+  void _fingers(ScaleUpdateDetails d, BodyScene scene) {
+    final m = widget.motion;
+    if (d.pointerCount > 1) {
+      m.pinch(nearer: d.scale / _pinch, up: d.focalPointDelta.dy * scene.perPoint);
+      _pinch = d.scale;
+      return;
+    }
+    m.drag(d.focalPointDelta.dx / _size.width * _reach);
+    if (m.isNear) m.pinch(up: d.focalPointDelta.dy * scene.perPoint);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scene = _scene;
+    if (_failed != null) return widget.fallback;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final size = box.biggest, m = widget.motion..reduced = MediaQuery.disableAnimationsOf(context);
+        _size = size;
+        final free = (size.height - widget.top - widget.covered).clamp(60.0, double.infinity);
+        m.room(figure: widget.figure, shape: size.width / free, covered: widget.covered);
+        if (scene == null) return const SizedBox.expand();
+        scene.page = context.c.bg;
+        scene.apply(m, size, widget.top);
+        return GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTapUp: (d) => widget.onPart?.call(scene.partAt(d.localPosition, size, m)),
+          onScaleStart: (_) {
+            _pinch = 1;
+            m.grab();
+          },
+          onScaleUpdate: (d) => _fingers(d, scene),
+          onScaleEnd: (d) => m.release(d.velocity.pixelsPerSecond.dx / size.width * _reach),
+          dragStartBehavior: DragStartBehavior.down,
+          child: AnimatedOpacity(
+            // Nothing at all would not be drawn, and so never be ready.
+            opacity: _ready ? 1 : .006,
+            duration: const Duration(milliseconds: 260),
+            onEnd: _ready ? widget.onSeen : null,
+            child: CustomPaint(
+              painter: _Floor(_floor, m),
+              child: SceneView(
+                scene.scene,
+                key: ObjectKey(scene),
+                controller: _controller,
+                renderMode: SceneRenderMode.onDemand,
+                maxFrameRate: _rate,
+                cameraBuilder: (_) => scene.camera,
+                warmUp: true,
+                onTick: _tick,
+                loadingBuilder: (_, _) => const SizedBox.expand(),
+                errorBuilder: (_, error, _) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) => _fail(error));
+                  return const SizedBox.expand();
+                },
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// The soft shadow under the feet, so that the figure stands and does not float.
+class _Floor extends CustomPainter {
+  _Floor(this.at, this.motion) : super(repaint: at);
+  final ValueNotifier<(Rect, double)> at;
+  final BodyMotion motion;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final (r, seen) = at.value;
+    if (r.isEmpty || r.top > size.height || seen == 0) return;
+    final paint = Paint()
+      ..color = Color.fromRGBO(0, 0, 0, seen)
+      ..shader = const RadialGradient(
+        colors: [Color(0x3D3A3160), Color(0x1F3A3160), Color(0x003A3160)],
+        stops: [0, .45, 1],
+      ).createShader(Rect.fromCircle(center: Offset.zero, radius: 1));
+    canvas
+      ..save()
+      ..translate(r.center.dx, r.center.dy)
+      ..scale(r.width / 2, r.height / 2)
+      ..drawCircle(Offset.zero, 1, paint)
+      ..restore();
+  }
+
+  @override
+  bool shouldRepaint(_Floor old) => old.at != at;
+}

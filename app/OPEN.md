@@ -33,6 +33,14 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 - The pictures of the body: 27 objects (`design-system/art/set_anatomy.py`) and the shapes on the body map (`BodyShape`). They follow the plates of
   Gray's Anatomy (1918) where one is named, and what is commonly drawn elsewhere. No clinician has looked at them yet.
+- The body in 3D (`packages/emd_body3d`), woman and man, seven views, each part in a simple and in a true form. Shape and place follow BodyParts3D
+  and the Human Reference Atlas. What to look at first is the true form of what we drew ourselves (about 100 parts: muscles of the face, nerves,
+  lymph system, joint bands, insides of eye, ear, nose and throat, small glands; the list is in `design-system/art/body3d/README.md`), and
+  the colours and fine skin of all true parts. Then: whether the simple organs are too simple somewhere, his bones and muscles fitted to her,
+  the plain names of all parts, what is left out, what only shows when asked for, and whether showing the last measured pulse as a beating
+  heart can mislead.
+- Which part of the 3D body stands for which part of the records, and the other way round, such as the thyroid for "Hormones" and any bone for
+  "Skeleton" (`apps/patient/lib/features/records/body_places.dart`).
 - Limits: above and below which a typed reading is refused, all sample targets, a goal that is too low, height and weight.
 - Very high and very low readings. The code only knows the dial of a measure (`isOffDial`, `isFarOff`): a value outside of it is asked for
   once more, and then the app offers "Measure again", the doctor and 112. It names no illness and no amount. Oxygen has no lower end yet.
@@ -123,6 +131,8 @@ What a person has to decide or check before real patients use the apps. Clinical
   say before the yes (age, sex, area, reason; no name or address), and who is told where a nurse is when "Not safe" is pressed.
 - Records of two workplaces of one doctor stay apart. Head office sees numbers of a branch, never a patient.
 - Grievance Officer: 15 days, the bodies to complain to, the ABDM helpline 14477.
+- The body in 3D: the words of the credit line and where it stands (CC BY 4.0), and whether a body map that shows lab values counts as a
+  medical device.
 - Reads picked by the illnesses on the Medical ID: whether the yes on the phone is enough when nothing leaves it, and whether a proof of it has to
   be kept. Whether a page such as "Can type 2 diabetes go away?" can count as an advert under the Drugs and Magic Remedies Act, 1954.
 - Alerts about a trend (`EMD_ALERTS`), as they may count as medical software.

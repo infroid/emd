@@ -36,6 +36,7 @@ The design itself, with a page to tap through, is `mockup/neu`. This is its vers
 | Finished, or one object and one sentence | `EmdMoment`, `EmdDish` | `Moment`, `.dish` |
 | Small dials side by side, one at the end of a row | `EmdRings`, `EmdMiniDial.end` | `Rings`, `Dial mini` |
 | The body, with parts to choose | `EmdBody` with `BodySpot`s | `OrFigure` |
+| The same thing seen in several ways, such as the body with its muscles or bones | `EmdViews` with `ViewItem`s, `WatchDot` where something needs a look | |
 | Things to press, by sight | `EmdKeys`, `EmdKeys.big` | `Keys`, `Keys big` |
 | What holds, not to press | `EmdSigns` (no disc: what looks like a key has to be one) | `Signs` |
 | From one side to the other | `EmdWay` | `Way` |

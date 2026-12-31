@@ -609,6 +609,23 @@ class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) => EmdPage(
     head: const EmdHead('Body map'),
+    foot: EmdFoot(
+      children: [
+        EmdViews(
+          [
+            for (final view in const ['Skin', 'Muscles', 'Bones', 'Organs', 'Vessels', 'Nerves', 'Lymph'])
+              ViewItem(
+                view,
+                picture: AssetImage('assets/obj/${Obj.heart.file}', package: 'emd_ui'),
+                watch: view == 'Organs',
+              ),
+          ],
+          chosen: 3,
+          onChosen: (_) {},
+          label: 'Ways to see the body',
+        ),
+      ],
+    ),
     children: [
       EmdBody([
         for (final shape in BodyShape.values)

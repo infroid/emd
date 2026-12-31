@@ -8,6 +8,8 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  emd_body3d:
+    path: ../../packages/emd_body3d
   emd_core:
     path: ../../packages/emd_core
   emd_data:
