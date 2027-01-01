@@ -29,12 +29,17 @@ class FdAdmitFormScreen extends ConsumerStatefulWidget {
 }
 
 class _FdAdmitFormScreenState extends ConsumerState<FdAdmitFormScreen> with Busy {
-  final _a = Admission();
+  /// Only what belongs to a request with a bed is kept. An emergency that was left before that begins empty.
+  late final _papers = ref.read(openPapersProvider);
+  late final _a = _papers[widget.id] ?? Admission();
   int? _step;
   bool _tried = false, _done = false;
   late String _id = widget.id;
 
-  void _set() => setState(() {});
+  void _set() => setState(() {
+    final asks = ref.read(bedAsksProvider).value ?? const <BedAsk>[];
+    if (asks.any((a) => a.id == _id && a.bed != null)) _papers[_id] = _a;
+  });
 
   Future<void> _keepBed(BedAsk? ask) async {
     if (ask == null && _a.whoGaps) return setState(() => _tried = true);
@@ -61,7 +66,16 @@ class _FdAdmitFormScreenState extends ConsumerState<FdAdmitFormScreen> with Busy
     final by = seatOf(RoleScope.of(context)).person, bed = ask.bed!;
     final ok = await attempt(() async {
       final stays = ref.read(staysProvider.notifier);
-      await stays.start(bed, ask.name, ask.age, ask.why, payer: _a.payerName);
+      await stays.start(
+        bed,
+        ask.name,
+        ask.age,
+        ask.why,
+        payer: _a.payerName,
+        relative: _a.relative.trim(),
+        phone: _a.phone.trim(),
+        police: _a.police,
+      );
       if (_a.payer == Payer.family && (_a.advance ?? 0) > 0) await stays.ahead(bed, _a.advance!, _a.way, by: by);
       if (_a.payerName case final payer?) {
         await ref.read(claimsProvider.future);
@@ -70,6 +84,7 @@ class _FdAdmitFormScreenState extends ConsumerState<FdAdmitFormScreen> with Busy
       await ref.read(bedAsksProvider.notifier).done(ask.id);
     });
     if (!ok || !mounted) return;
+    _papers.remove(ask.id);
     _a.bed = bed;
     setState(() => _done = true);
   }

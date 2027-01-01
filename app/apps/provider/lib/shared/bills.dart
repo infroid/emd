@@ -181,6 +181,9 @@ class StayBill {
     this.lines, {
     this.asked = false,
     this.closed = false,
+    this.relative = '',
+    this.phone = '',
+    this.police = false,
   });
 
   /// [payer]: null when the family pays. [limit]: what is approved, or what was paid ahead. Zero: nothing yet.
@@ -192,6 +195,12 @@ class StayBill {
 
   /// The final bill is made. Nothing is added any more.
   final bool closed;
+
+  /// Who is with them, and the number to call. Empty: not written down yet.
+  final String relative, phone;
+
+  /// The police have to hear of it, and the doctor writes the note. For a lawyer to confirm: which cases, and by when.
+  final bool police;
   int get sum => lines.fold(0, (a, l) => a + l.$2);
   double get used => limit == 0 ? (sum == 0 ? 0 : 1) : sum / limit;
   bool get tight => used > .85;
@@ -210,6 +219,9 @@ class StayBill {
     lines,
     asked: asked ?? this.asked,
     closed: closed ?? this.closed,
+    relative: relative,
+    phone: phone,
+    police: police,
   );
 }
 
@@ -251,9 +263,23 @@ class StaysKeeper extends SampleDesk<List<StayBill>> {
   Future<void> ask(String bed) => _on(bed, (s) => s.copyWith(asked: true));
   Future<void> move(String from, String to) => _on(from, (s) => s.copyWith(bed: to));
 
-  Future<void> start(String bed, String name, int age, String why, {String? payer}) async {
+  Future<void> start(
+    String bed,
+    String name,
+    int age,
+    String why, {
+    String? payer,
+    String relative = '',
+    String phone = '',
+    bool police = false,
+  }) async {
     await future;
-    await change((all) => [...all, StayBill(bed, name, age, 1, why, payer, 0, const [])]);
+    await change(
+      (all) => [
+        ...all,
+        StayBill(bed, name, age, 1, why, payer, 0, const [], relative: relative, phone: phone, police: police),
+      ],
+    );
   }
 
   /// The family pays something ahead. It goes into the book of the hospital in the same step.
