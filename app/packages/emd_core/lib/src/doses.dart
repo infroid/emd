@@ -121,8 +121,8 @@ class DoseDay {
       if (!canLogDose(d.medicine)) d,
   ];
 
-  /// The first dose of the day that is still open, whenever it is due.
-  PlannedDose? get firstOpen => plan.where((d) => !_taken.containsKey(d.id)).firstOrNull;
+  /// The first dose of the day that is still open and can be marked, whenever it is due.
+  PlannedDose? get firstOpen => counted.where((d) => !_taken.containsKey(d.id)).firstOrNull;
 }
 
 /// Which planned dose a dose of [medicineId] at [at] was for, if nobody said. It is the nearest one, if it is still open and due

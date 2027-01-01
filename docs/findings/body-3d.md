@@ -69,6 +69,7 @@ These limits are targets, not measurements.
 | New file format | all 410 nets read back and compared: places, corners and colours are the same. Reading all of them takes 2.2 s instead of 0.8 s on the computer in the cloud, one view a small part of that |
 | Pixel 7, build 7, 1 January 2027 | about 90 pictures a second in all views (the most its screen shows), stays cool, no crash, 544 MB of memory, 375 of it graphics. Counted from the code, the nets of one figure take about 41, the picture on it 21, what the engine draws into up to 220: the last is now given back when another page lies over the body. Flaws in the look (a patch in the hair, streaks, a loose collar) are repaired |
 | Reach of a finger, 1 January 2027 | counted in a test, for all 630 parts of the woman and 624 of the man and from as near as one can go: each is met by a finger or offered beside the part over it (153 of them). All 744 pieces on the pages of the parts are met too. Not tried with many real fingers yet |
+| The body on Home too, from build 9 | not measured on a phone yet: memory with Home and the Body map open, and battery while Home stays open (the heart beats at up to 30 pictures a second) |
 | A cheaper phone | none to test yet |
 
 Ways to make it smaller still: read a true form from our own server when its part is touched for the first time and keep it on the phone (the

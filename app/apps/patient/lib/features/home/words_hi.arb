@@ -24,7 +24,7 @@
   "homeNew": "नया",
   "homeEarlier": "पहले",
   "homeNewsLow": "{medicine} खत्म होने वाली है",
-  "homeNewsLowMany": "{n} दवाएँ ख़त्म होने वाली हैं",
+  "homeNewsLowMany": "{n} दवाएँ खत्म होने वाली हैं",
   "homeConsentEnds": "सहमति {day} तक",
   "homeActivity": "गतिविधि",
   "homeNoActivity": "अभी कुछ नहीं हुआ",

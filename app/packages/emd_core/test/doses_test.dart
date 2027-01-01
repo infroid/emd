@@ -67,6 +67,14 @@ void main() {
     expect(day(taken).takenCount, 1);
   });
 
+  test('a dose nobody can mark is not counted, so the day can be done', () {
+    expect(day().counted, hasLength(4));
+    final taken = [for (final d in day().counted) TakenDose(medicineId: d.medicine.id, at: d.at, planned: d.id)];
+    expect(day(taken).takenCount, day().counted.length);
+    expect(day(taken).firstOpen, isNull);
+    expect(day(taken).blocked, hasLength(1), reason: 'it still says what is missing');
+  });
+
   test('just past midnight, late last night was yesterday, and any other time to come stays ahead', () {
     final late = today.at(5), noon = at('12:00');
     expect(takenAt(23 * 60 + 50, late), today.add(-1).at(23 * 60 + 50));

@@ -1,6 +1,6 @@
 # Audit of the Patient app (EaseMyDisease)
 
-_1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infroid/emd/pull/23)), with made-up data and a pretend server. Everybody in this text is made up. Nothing in the app was changed for this audit. It goes on from [`AUDIT.md`](AUDIT.md#5-patient-app), section 5, and its numbers: P1 to P20 are there, P21 to P62 are new here._
+_1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infroid/emd/pull/23)), with made-up data and a pretend server. Everybody in this text is made up. The findings describe build 8. What was fixed since stands under [Fixed since build 8](#fixed-since-build-8). It goes on from [`AUDIT.md`](AUDIT.md#5-patient-app), section 5, and its numbers: P1 to P20 are there, P21 to P62 are new here._
 
 **Who it is for:** Aarav, 35, with diabetes and asthma, on nine medicines, one of them insulin. One app, 101 screens.
 
@@ -36,6 +36,24 @@ _The marks are my judgement, not a measurement._
 | 8 | The meal partner gets all nine medicines, but not the peanut allergy ⚕ ⚖ | P31 |
 | 9 | After three doses of a medicine for two a day, the page still says "1 of 2 doses taken" ⚕ | P27 |
 | 10 | A new account shows somebody else's heart values in the Body map | P28 |
+
+## Fixed since build 8
+
+State of 1 January 2027, on the branch of [PR #31](https://github.com/infroid/emd/pull/31), not yet on a phone. The findings below stay as they were written.
+
+| No. | Now | Still open |
+|---|---|---|
+| P21, P22 ⚕ ⚖ | Each dangerous reading opens a page that says "Low" or "High", one thing to do now and the signs for 112, also the second time in a row. Oxygen stands under _Breathing_. The limits are published Indian ones, each with its source: [`warning-limits.md`](docs/findings/warning-limits.md) | A clinician confirms the limits and words, a lawyer the question of medical software |
+| P23 ⚕ | The last step asks "You are allergic to penicillin. Add it anyway?" The mark stays on the list, on the page and in the dose sheet | A licensed list of Indian medicines. Until then a medicine the app does not know says "Not checked against your allergies" |
+| P24 | Only the medicine that was pressed is in the order. What is on its way or cannot be ordered says so | |
+| P25 ⚕ | Where the plan is known, running low counts in days, 7 before the last dose | A clinician confirms the 7 days |
+| P26 ⚕ | The count starts empty. Without one the page says "Not counted" and promises no alert | |
+| P27 ⚕ | Extra doses count: "3 taken, 2 planned". One more than planned gets its own question | A clinician confirms the words |
+| P28 | Signing up leads to an empty account. The Body map says "No values yet" and offers "Add a record" | |
+| P30 ⚕ | Words of danger show "Call 112" and SOS on top in Search, Doctors and Help, in English, Hindi and Hindi in Latin letters. Thoughts of suicide lead to Tele-MANAS, 14416. Common complaints lead to a kind of doctor | A clinician completes the lists |
+| P31 ⚕ ⚖ | The meal partner gets the food allergies, and only the medicines a diet depends on. Without a food allergy on record the page asks for it | A clinician confirms the lists, a lawyer what may be sent |
+| P33 | A dose without an amount is not counted, so the day can be done. Home says "No dose recorded, ask your prescriber" when it comes near | It is still missing in _Reminders_ |
+| P48, P49 | The 3D body stands on Home, with the readings on one side, _Your health_ and _To do_ on the other. "Take" is a key. _Medicines_ is one press away, which also answers P9 | Memory and battery on a real phone |
 
 ## Where the patient's day breaks
 
@@ -283,7 +301,7 @@ What each number means stands in [`AUDIT.md`](AUDIT.md#5-patient-app).
 | P5 | **In part.** The city is there. Clinic and language are gone from the rows again (P52) |
 | P6, P8 | **Hold.** No fee on top, no stars. The price still changes, downwards (P36) |
 | P7, P14 | Later, as decided. P38 is a small step for P7 |
-| P9 | **Open.** Medicines are not in the bar (P48) |
+| P9 | **Answered.** Medicines are not in the bar, but one press from Home since P48 |
 | P10, P13, P15, P16, P17, P19 | **Hold** |
 | P11 | **In part.** Neighbour and friend are there, but the words differ from page to page (P41) |
 | P12 | **In part.** The topics have answers, two of them about video (P34). The Grievance Officer is still "To be added" ⚖ |
@@ -297,7 +315,7 @@ What each number means stands in [`AUDIT.md`](AUDIT.md#5-patient-app).
 
 - **Clinician ⚕:** limits and words for dangerous readings (P21, P22), allergy and extra doses (P23, P27), when a medicine is running low (P25), the list of warning words (P30), the sample values (P45).
 - **Lawyer ⚖:** whether "Low, take sugar now" makes the app medical software (P22), what may go to MyFoodCraving (P31), the open link and withdrawing consent (P44), sharing by day (P43).
-- **Aman:** whether the 3D figure goes on Home (P49). _Recommended: yes._ Whose picture is on the first page (P60). Name of the Grievance Officer (P12).
+- **Aman:** ~~whether the 3D figure goes on Home (P49)~~, decided on 1 January 2027: yes. Whose picture is on the first page (P60). Name of the Grievance Officer (P12).
 
 ## How this was checked
 

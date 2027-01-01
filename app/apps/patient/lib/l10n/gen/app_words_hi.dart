@@ -3807,7 +3807,7 @@ class AppWordsHi extends AppWords {
 
   @override
   String homeNewsLowMany(int n) {
-    return '$n दवाएँ ख़त्म होने वाली हैं';
+    return '$n दवाएँ खत्म होने वाली हैं';
   }
 
   @override
