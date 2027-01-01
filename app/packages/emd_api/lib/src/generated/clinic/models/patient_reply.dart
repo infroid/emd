@@ -9,7 +9,7 @@ import 'reply_flag.dart';
 import 'reply_symptom.dart';
 import 'translated_text.dart';
 
-abstract final class _Scalar676 {
+abstract final class _Scalar689 {
   static mapped1.Day read(Object? value) {
     if (!_matches25(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -29,6 +29,9 @@ abstract final class _Scalar676 {
 class PatientReply {
   const PatientReply({
     required this.id,
+
+    /// The file of the patient. Left out: no file yet
+    this.patientId,
     required this.name,
     this.age,
 
@@ -71,10 +74,11 @@ class PatientReply {
 
   factory PatientReply.fromJson(Map<String, Object?> json) => PatientReply(
     id: json["id"] as String,
+    patientId: json.containsKey("patientId") ? json["patientId"] as String : null,
     name: json["name"] as String,
     age: json.containsKey("age") ? json["age"] as int : null,
     phone: json.containsKey("phone") ? json["phone"] as String : null,
-    visitedOn: _Scalar676.read(json["visitedOn"]),
+    visitedOn: _Scalar689.read(json["visitedOn"]),
     repliedAt: DateTime.parse(json["repliedAt"] as String).toUtc(),
     flag: ReplyFlag.fromJson(json["flag"]),
     feeling: json.containsKey("feeling") ? CheckInFeeling.fromJson(json["feeling"]) : null,
@@ -99,6 +103,9 @@ class PatientReply {
   );
 
   final String id;
+
+  /// The file of the patient. Left out: no file yet
+  final String? patientId;
 
   final String name;
 
@@ -144,6 +151,7 @@ class PatientReply {
 
   static const _knownKeys = <String>{
     "id",
+    "patientId",
     "name",
     "age",
     "phone",
@@ -167,10 +175,11 @@ class PatientReply {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "id": this.id,
+    if (this.patientId != null) "patientId": this.patientId,
     "name": this.name,
     if (this.age != null) "age": this.age,
     if (this.phone != null) "phone": this.phone,
-    "visitedOn": _Scalar676.write(this.visitedOn),
+    "visitedOn": _Scalar689.write(this.visitedOn),
     "repliedAt": this.repliedAt.toUtc().toIso8601String(),
     "flag": this.flag.toJson(),
     if (this.feeling != null) "feeling": this.feeling?.toJson(),

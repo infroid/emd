@@ -4,7 +4,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import '../../care/models/doctor_ref.dart';
 
-abstract final class _Scalar850 {
+abstract final class _Scalar864 {
   static mapped1.Day read(Object? value) {
     if (!_matches32(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -21,7 +21,7 @@ abstract final class _Scalar850 {
   }
 }
 
-abstract final class _Scalar856 {
+abstract final class _Scalar870 {
   static mapped1.Day read(Object? value) {
     if (!_matches33(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -61,11 +61,11 @@ class VisitCodeFound {
   factory VisitCodeFound.fromJson(Map<String, Object?> json) => VisitCodeFound(
     clinicName: json["clinicName"] as String,
     doctor: DoctorRef.fromJson(json["doctor"] as Map<String, Object?>),
-    visitedOn: _Scalar850.read(json["visitedOn"]),
+    visitedOn: _Scalar864.read(json["visitedOn"]),
     patientName: json["patientName"] as String,
     medicines: (json["medicines"] as List<Object?>).map((item) => item as String).toList(),
     tests: (json["tests"] as List<Object?>).map((item) => item as String).toList(),
-    nextVisitOn: json.containsKey("nextVisitOn") ? _Scalar856.read(json["nextVisitOn"]) : null,
+    nextVisitOn: json.containsKey("nextVisitOn") ? _Scalar870.read(json["nextVisitOn"]) : null,
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -107,14 +107,14 @@ class VisitCodeFound {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "clinicName": this.clinicName,
     "doctor": this.doctor.toJson(),
-    "visitedOn": _Scalar850.write(this.visitedOn),
+    "visitedOn": _Scalar864.write(this.visitedOn),
     "patientName": this.patientName,
     "medicines": this.medicines.map((item) => item).toList(),
     "tests": this.tests.map((item) => item).toList(),
     if (this.nextVisitOn != null)
       "nextVisitOn": switch (this.nextVisitOn) {
         null => null,
-        final item => _Scalar856.write(item),
+        final item => _Scalar870.write(item),
       },
   };
 }

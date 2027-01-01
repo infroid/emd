@@ -2,6 +2,7 @@
   "replies": [
     {
       "id": "r-arjun",
+      "patientId": "pt-arjun",
       "name": "Arjun Mehta",
       "age": 34,
       "phone": "+910000000034",
@@ -58,10 +59,11 @@
     },
     {
       "id": "r-sunita",
+      "patientId": "pt-sunita",
       "name": "Sunita Deshmukh",
       "age": 52,
       "phone": "+910000000052",
-      "visitedOn": "2026-06-09",
+      "visitedOn": "2026-05-22",
       "repliedAt": "2026-06-12T06:35:00Z",
       "flag": "please_review",
       "words": {
@@ -77,7 +79,7 @@
         }
       ],
       "startedMedicines": [
-        "Glimepiride"
+        "Telmisartan"
       ],
       "messages": [
         {
@@ -106,13 +108,15 @@
   "refillRequests": [
     {
       "id": "rf-1",
+      "patientId": "pt-rohit",
       "name": "Rohit Joshi",
       "medicine": "Telmisartan",
       "strength": "40 mg",
-      "lastVisitOn": "2026-03-20"
+      "lastVisitOn": "2026-05-20"
     },
     {
       "id": "rf-2",
+      "patientId": "pt-sunita",
       "name": "Sunita Deshmukh",
       "medicine": "Atorvastatin",
       "strength": "10 mg",

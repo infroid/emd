@@ -8,6 +8,8 @@
 /// `medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.
 /// `perDay` is what they come to together, when the server is sure of it.
 /// `allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.
+/// `medicine_not_checked`: the patient has an allergy, and neither the name of the medicine nor its ingredient is on the list. The
+/// doctor names the ingredient, or has looked at it: then `uncheckedSeen` is true.
 /// `allergies_not_asked`: there is a medicine, and nobody has asked about allergies.
 /// Medicines that do not go together are not checked, and the app says so.
 /// A clinician has to check these rules, the families and the brands.
@@ -18,6 +20,7 @@ enum DraftProblemCode {
   allergyHit("allergy_hit"),
   medicineTwice("medicine_twice"),
   allergyNotChecked("allergy_not_checked"),
+  medicineNotChecked("medicine_not_checked"),
   allergiesNotAsked("allergies_not_asked");
 
   const DraftProblemCode(this.value);

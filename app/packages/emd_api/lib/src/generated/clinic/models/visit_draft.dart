@@ -31,7 +31,7 @@ class VisitDraft {
     /// them and never says that there is no clash. Empty without a medicine
     required this.uncheckedAllergies,
 
-    /// The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now
+    /// The doctor has looked at `uncheckedAllergies`, and at each line that is `notKnown`, for the medicines that are on the draft now
     required this.uncheckedSeen,
 
     /// What stops the signature. Empty means ready to sign
@@ -92,7 +92,7 @@ class VisitDraft {
   /// them and never says that there is no clash. Empty without a medicine
   final List<String> uncheckedAllergies;
 
-  /// The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now
+  /// The doctor has looked at `uncheckedAllergies`, and at each line that is `notKnown`, for the medicines that are on the draft now
   final bool uncheckedSeen;
 
   /// What stops the signature. Empty means ready to sign

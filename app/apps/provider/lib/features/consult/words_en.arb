@@ -468,5 +468,7 @@
   "consultUsualAdd": "{n, plural, =0{Pick a medicine} =1{Add 1 medicine} other{Add {n} medicines}}",
   "consultUsualAdded": "{n, plural, =1{1 medicine added} other{{n} medicines added}}",
   "consultUsualDrop": "Take off the list",
-  "consultUsualChild": "For adults only. For a child, type each dose by weight."
+  "consultUsualChild": "For adults only. For a child, type each dose by weight.",
+  "consultStops": "Stops",
+  "consultGoesOn": "Goes on as before"
 }

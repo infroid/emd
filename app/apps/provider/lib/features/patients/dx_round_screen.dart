@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/on_call.dart';
-import 'stay_controller.dart';
+import '../../shared/stays.dart';
 import 'widgets/stay_view.dart';
 
 /// The ward round: my patients, who needs me first, what changed since the last time.
@@ -28,12 +28,12 @@ class _DxRoundScreenState extends ConsumerState<DxRoundScreen> with Picks {
       root: true,
       sub: 'Asha Hospital',
       acts: [
-        if (_open(ref.watch(staysProvider).value) case final s? when context.wide)
+        if (_open(ref.watch(roundProvider).value) case final s? when context.wide)
           Act(w.patientsNext, EmdIcons.arrowRight, () => context.open('dxNext', {'id': s.bed})),
         Act(w.patientsOperations, EmdIcons.scissors, () => context.open('dxOperations')),
       ],
-      value: ref.watch(staysProvider),
-      retry: () => ref.invalidate(staysProvider),
+      value: ref.watch(roundProvider),
+      retry: () => ref.invalidate(roundProvider),
       numbers: (all) => [
         ('${all.length}', w.patientsBeds),
         ('${all.where((s) => s.seen).length}', w.patientsSeen),

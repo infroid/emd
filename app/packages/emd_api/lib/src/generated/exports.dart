@@ -144,6 +144,7 @@ export 'clinic/models/draft_problem.dart';
 export 'clinic/models/draft_problem_code.dart';
 export 'clinic/models/follow_up_consent.dart';
 export 'clinic/models/follow_ups.dart';
+export 'clinic/models/identify_patient_request.dart';
 export 'clinic/models/medicine_comparison.dart';
 export 'clinic/models/my_visit.dart';
 export 'clinic/models/my_visit_advice.dart';

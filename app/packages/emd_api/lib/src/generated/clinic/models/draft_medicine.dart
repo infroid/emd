@@ -30,6 +30,15 @@ class DraftMedicine {
     /// Why the doctor gives it in spite of the allergy. It is kept with the prescription
     this.allergyReason,
 
+    /// What is inside, in the words of the doctor, when the name is not on the list of the server. It is checked too
+    this.ingredient,
+
+    /// Neither the name nor the ingredient is on the list, so nothing was compared. The app says so, and never that there is no clash. Left out: no
+    this.notKnown,
+
+    /// Why the doctor gives more than the highest dose that the app knows. It is kept with the prescription
+    this.doseReason,
+
     /// The doctor wants this medicine on two lines. Left out: no
     this.bothOnPurpose,
     this.additionalProperties = const {},
@@ -43,6 +52,9 @@ class DraftMedicine {
     comparedToLast: MedicineComparison.fromJson(json["comparedToLast"]),
     change: json.containsKey("change") ? DoseChange.fromJson(json["change"] as Map<String, Object?>) : null,
     allergyReason: json.containsKey("allergyReason") ? json["allergyReason"] as String : null,
+    ingredient: json.containsKey("ingredient") ? json["ingredient"] as String : null,
+    notKnown: json.containsKey("notKnown") ? json["notKnown"] as bool : null,
+    doseReason: json.containsKey("doseReason") ? json["doseReason"] as String : null,
     bothOnPurpose: json.containsKey("bothOnPurpose") ? json["bothOnPurpose"] as bool : null,
     additionalProperties: {
       for (final entry in json.entries)
@@ -73,6 +85,15 @@ class DraftMedicine {
   /// Why the doctor gives it in spite of the allergy. It is kept with the prescription
   final String? allergyReason;
 
+  /// What is inside, in the words of the doctor, when the name is not on the list of the server. It is checked too
+  final String? ingredient;
+
+  /// Neither the name nor the ingredient is on the list, so nothing was compared. The app says so, and never that there is no clash. Left out: no
+  final bool? notKnown;
+
+  /// Why the doctor gives more than the highest dose that the app knows. It is kept with the prescription
+  final String? doseReason;
+
   /// The doctor wants this medicine on two lines. Left out: no
   final bool? bothOnPurpose;
 
@@ -84,6 +105,9 @@ class DraftMedicine {
     "comparedToLast",
     "change",
     "allergyReason",
+    "ingredient",
+    "notKnown",
+    "doseReason",
     "bothOnPurpose",
   };
 
@@ -99,6 +123,9 @@ class DraftMedicine {
     "comparedToLast": this.comparedToLast.toJson(),
     if (this.change != null) "change": this.change?.toJson(),
     if (this.allergyReason != null) "allergyReason": this.allergyReason,
+    if (this.ingredient != null) "ingredient": this.ingredient,
+    if (this.notKnown != null) "notKnown": this.notKnown,
+    if (this.doseReason != null) "doseReason": this.doseReason,
     if (this.bothOnPurpose != null) "bothOnPurpose": this.bothOnPurpose,
   };
 }

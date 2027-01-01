@@ -1732,6 +1732,12 @@ class AppWordsEn extends AppWords {
   String get consultUsualChild => 'For adults only. For a child, type each dose by weight.';
 
   @override
+  String get consultStops => 'Stops';
+
+  @override
+  String get consultGoesOn => 'Goes on as before';
+
+  @override
   String dayOver(String date, int seen, int waiting) {
     return '$date, $seen seen, $waiting waiting';
   }
@@ -2169,6 +2175,19 @@ class AppWordsEn extends AppWords {
   String dayWith(Object name) {
     return 'With $name';
   }
+
+  @override
+  String dayNotInFile(Object name) {
+    return 'Not in the file of $name';
+  }
+
+  @override
+  String dayNotInFileAsk(Object medicine) {
+    return 'Give $medicine all the same?';
+  }
+
+  @override
+  String get dayRefillAnyway => 'Yes, give it';
 
   @override
   String get deskWaiting => 'waiting';
@@ -6922,7 +6941,7 @@ class AppWordsEn extends AppWords {
 
   @override
   String patientsShouldBe(Object day) {
-    return 'Should have come $day';
+    return 'Was due $day';
   }
 
   @override
@@ -7536,6 +7555,32 @@ class AppWordsEn extends AppWords {
 
   @override
   String get patientsMetByPerson => 'The family is met by a person.';
+
+  @override
+  String patientsVisitFor(Object what) {
+    return 'Visit, $what';
+  }
+
+  @override
+  String get patientsVisitPlain => 'Visit';
+
+  @override
+  String patientsSeenBy(Object who, Object when) {
+    return 'Seen by $who, $when';
+  }
+
+  @override
+  String get patientsWasTold => 'The patient was told';
+
+  @override
+  String patientsFromDay(Object day) {
+    return 'from $day';
+  }
+
+  @override
+  String patientsNewReport(Object name) {
+    return '$name, not seen yet';
+  }
 
   @override
   String get pharmacyCounter => 'Counter';
@@ -10322,4 +10367,21 @@ class AppWordsEn extends AppWords {
 
   @override
   String get fileOneOnly => 'One file at a time';
+
+  @override
+  String reportNotAnswered(Object name, Object value) {
+    return '$name $value, not answered yet';
+  }
+
+  @override
+  String get reportAnswer => 'Act';
+
+  @override
+  String get personKnown => 'Same person, or family?';
+
+  @override
+  String get personElse => 'Somebody else';
+
+  @override
+  String get seenToday => 'Seen today';
 }

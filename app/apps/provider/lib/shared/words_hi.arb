@@ -260,5 +260,10 @@
   "fileWrongKind": "सिर्फ़ {kinds}",
   "fileTooLarge": "{mb} MB से बड़ी है",
   "fileTakeOut": "{name} हटाएँ",
-  "fileOneOnly": "एक बार में एक फ़ाइल"
+  "fileOneOnly": "एक बार में एक फ़ाइल",
+  "reportNotAnswered": "{name} {value}, अभी जवाब बाक़ी",
+  "reportAnswer": "कदम लें",
+  "personKnown": "वही व्यक्ति, या परिवार?",
+  "personElse": "कोई और",
+  "seenToday": "आज देखे गए"
 }

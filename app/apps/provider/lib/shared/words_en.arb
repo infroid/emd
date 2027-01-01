@@ -385,5 +385,10 @@
       }
     }
   },
-  "fileOneOnly": "One file at a time"
+  "fileOneOnly": "One file at a time",
+  "reportNotAnswered": "{name} {value}, not answered yet",
+  "reportAnswer": "Act",
+  "personKnown": "Same person, or family?",
+  "personElse": "Somebody else",
+  "seenToday": "Seen today"
 }
