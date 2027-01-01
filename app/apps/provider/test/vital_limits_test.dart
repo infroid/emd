@@ -41,6 +41,15 @@ void main() {
     danger(40, Vital.height, yes: [], no: [60, 220]);
   });
 
+  test('what was measured before today does not count as of today', () {
+    final noon = DateTime.utc(2026, 6, 12, 6, 30), one = DateTime.utc(2026, 6, 12, 7, 30);
+    const last = Measured({Vital.weight: 9.1, Vital.height: 74});
+    expect(last.ofToday.values, isEmpty);
+    final now = last.and(const {Vital.heat: 38.2}, at: noon).and(const {Vital.pulse: 120}, at: one, by: 'Rita');
+    expect(now.ofToday.values, const {Vital.heat: 38.2, Vital.pulse: 120.0});
+    expect((now.ofToday.timeOf(Vital.heat), now.ofToday.at, now.ofToday.by), (noon, one, 'Rita'));
+  });
+
   test('each value keeps the time at which it was measured', () {
     final noon = DateTime.utc(2026, 6, 12, 6, 30), one = DateTime.utc(2026, 6, 12, 7, 30);
     final before = Measured(const {Vital.oxygen: 91, Vital.upper: 126, Vital.lower: 82}, at: noon, by: 'Rita');

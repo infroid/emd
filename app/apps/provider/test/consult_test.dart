@@ -1,5 +1,7 @@
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_provider/app/app.dart';
+import 'package:emd_provider/shared/signed_rx.dart';
+import 'package:emd_provider/shared/vitals.dart';
 import 'package:emd_test/emd_test.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -40,6 +42,34 @@ void main() {
     expect(find.text('Ready for you to sign'), findsOneWidget);
     expect(find.text('Sign'), findsOneWidget);
     expect(visit(phone).signedAt, isNull);
+  });
+
+  group('only what was measured today', () {
+    testWidgets('an old weight is not on the signed prescription', (tester) async {
+      final phone = await openPhone(tester, const ProviderApp(first: _prescription));
+      final keeper = phone.memory.read(vitalsProvider.notifier);
+      await phone.answer(
+        keeper.change(
+          (_) => const {
+            'v-sunita': Measured({Vital.weight: 68}),
+          },
+        ),
+      );
+      await phone.answer(keeper.save('v-sunita', const {Vital.pulse: 80}, by: 'Rita'));
+      await phone.press('Check Metformin');
+      await phone.press('Confirm this dose');
+      await phone.press('Sign');
+      await phone.press(RegExp('^Sign and send'));
+      final all = phone.memory.read(signedRxProvider).requireValue.where((r) => r.vitals[Vital.pulse] == 80);
+      expect(all.single.vitals, const {Vital.pulse: 80.0});
+    });
+
+    testWidgets('a child past the limit for the age is marked', (tester) async {
+      await openPhone(tester, const ProviderApp(first: '/visits/v-kavya/vitals'));
+      await tester.enterText(find.bySemanticsLabel(RegExp('^Pulse')).first, '190');
+      await tester.pumpAndSettle();
+      expect(find.text('Past the limit for this age'), findsOneWidget);
+    });
   });
 
   testWidgets('another dose needs another yes', (tester) async {

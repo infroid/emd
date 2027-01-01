@@ -51,16 +51,20 @@ class VitalsView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, now = ref.watch(vitalsProvider).value?[visit.id];
-    final today = now?.at == null ? null : now, note = ref.watch(visitNotesProvider).value?[visit.id];
+    final today = now?.at == null ? null : now!.ofToday, note = ref.watch(visitNotesProvider).value?[visit.id];
+
+    /// What was not measured with the last ones says when.
+    String named(String name, Vital v) =>
+        [name, if (today?.timeOf(v) case final t? when t != today?.at) context.say.time(t)].join(', ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (today != null) ...[
           EmdFactLines([
-            if (today.pressure != null) FactLine(w.vitalPressure, '${today.pressure} mmHg'),
+            if (today.pressure != null) FactLine(named(w.vitalPressure, Vital.upper), '${today.pressure} mmHg'),
             for (final e in today.values.entries)
               if (e.key != Vital.upper && e.key != Vital.lower)
-                FactLine(context.vitalName(e.key), context.vitalShown(e.key, e.value)),
+                FactLine(named(context.vitalName(e.key), e.key), context.vitalShown(e.key, e.value)),
             if (note != null && note.complaint.isNotEmpty) FactLine(w.consultComplaint, note.complaint),
             if (note != null && note.found.isNotEmpty) FactLine(w.consultFound, note.found),
           ]),
