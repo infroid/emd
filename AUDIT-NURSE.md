@@ -1,13 +1,13 @@
 # Audit of the Nurse app
 
-_1 January 2027. Build 8, [PR #23](https://github.com/infroid/emd/pull/23) at commit cea67dd, sample data. Judged as the nurse who uses it, in each place the app adapts to. Nothing in the app was changed._
+_1 January 2027. Build 8, [PR #23](https://github.com/infroid/emd/pull/23) at commit cea67dd, sample data. Judged as the nurse who uses it, in each place the app adapts to. The findings describe build 8. What was built since then is marked ✅ and listed [below](#built-since)._
 
 **Short answer:** it is calm, quick to learn, and no button or link is dead. But it is not safe to work with yet. In 17 places it shows a wrong fact or leaves the nurse stuck, and most of them appear only on the second or third step, after something was saved. Four come first: a patient who changes bed loses all doses, orders and vitals (N17), a dose is shown 5½ hours too early (N18), an old reading gets a new time (N20), and a very high BP can open an error page instead of the alarm (N21).
 
 | 51 new points | How many |
 |---|---|
-| **Stops** | 17 |
-| Slows | 31 |
+| **Stops** | 17, all built |
+| Slows | 31, one built, three partly |
 | Later | 3 |
 
 | Place | Ease | Look | Right facts and logic | Can a shift be finished? |
@@ -36,6 +36,32 @@ flowchart LR
 
 Red: the step breaks or stops. Yellow: it works, with a fault named below.
 
+## Built since
+
+1 January 2027, after Aman's yes to the serious faults. For the next build, not on a phone yet. Each has a test.
+
+| No. | What the nurse has now |
+|---|---|
+| N17 | Everything goes along to the new bed: doses, orders, vitals, tasks, notes, results, fluids, the open call, theatre, the doctor's round, the bill. A bed that was left is empty for the next patient |
+| N18 | Indian hours in all staff pages, also in the four other places |
+| N19 | "Again from 5:05 PM" and "The most for one day is given" ⚕ |
+| N20 | Each reading keeps its own time. What was not measured is not shown as new |
+| N21 | Both BP fields are needed. The alarm shows only what was measured now |
+| N22 | The patient stays on top in red, with "Tell Dr. Kulkarni", until the doctor is told |
+| N23 | Limits by age, from Indian sources ⚕ |
+| N24, N25, N26 | Three empty stops, "Not needed" for antibiotic, scan and side, and "Back on the ward" with the first vitals |
+| N27 | The handover is read from the chart: every patient by name with the one thing that counts, the rest on a tap |
+| N28 | A signed order becomes doses, and the round shows all hours of the day |
+| N29 | An order by phone at a home: allergies are asked, checked and the order is read back ⚖ |
+| N30 | A dangerous value keeps the visit open until it is written down who was told and what they said |
+| N31 | Results can be typed for each tube, in numbers or in words |
+| N32 | Only machines that do the test and passed their control today |
+| N33 | The check of the shift stands on the bed page, in the chart, in the handover and above the next check |
+| N36 | One count, read from the doses |
+| N34, N42, N48 partly | The open call stays, "A doctor is here" ends it. Rita reads all 7 by name, still on Reshma's phone. "Allergies not recorded" shows in amber where an order is taken |
+
+The limits and their sources: [`warning-limits-staff.md`](docs/findings/warning-limits-staff.md). They wait for a clinician. What else a person has to decide: [`app/OPEN.md`](app/OPEN.md).
+
 ## How to read this
 
 Marks, levels and phases are those of [`AUDIT.md`](AUDIT.md#how-to-read-this). The numbers go on from N16 there, so one number always means one point. **Ran**: the steps were done and the fault was seen. **Seen**: it stands on the page. **Code**: read in the code only. ⚕ a clinician decides, ⚖ a lawyer decides.
@@ -57,19 +83,19 @@ One cause stands behind many: things belong to a **bed number** or to a fixed sa
 
 | No. | Level | Phase | What the nurse meets | Complete when | How |
 |---|---|---|---|---|---|
-| N17 | **Stops** | 3 | **A patient who changes bed loses everything** ⚕. Kavita goes from 307 to 302. Bed 302 says "Not measured yet" and "Nothing is ordered", and the round still says "Bed 307, 2 doses due". Only the bill goes along. The next patient in 307 would get Kavita's doses | Doses, orders, vitals, tasks, chart and calls follow the patient | Ran |
-| N18 | **Stops** | 3 | **The time of an "only when needed" dose is 5½ hours too early** ⚕. Paracetamol given at 1:05 PM says "Last given at 7:35 AM". The app takes the hour of world time, not of India. It happens on every phone. The note "late" under a dose has the same fault | Indian time everywhere | Ran |
-| N19 | **Stops** | 3 | **The same "only when needed" medicine can be given twice in one minute.** No question, no shortest gap, no most in a day ⚕ | The gap and the daily limit of the order, asked before "Given" | Ran |
-| N20 | **Stops** | 3 | **Old readings get a new time** ⚕. Only the pulse is typed. The ward list now says "Oxygen 91%, 1:05 PM", although nobody measured oxygen at that time. N7 is only half closed | Each reading keeps its own time | Ran |
-| N24 | **Stops** | 3 | **The theatre checklist starts at stop 2, with three answers already ticked** ⚕: names said, right side, antibiotic given. For every patient. The stop before sleep is never shown | Three stops, nothing ticked in advance | Ran |
-| N25 | **Stops** | 3 | **"No" blocks a stop for good** ⚕. An operation that needs no antibiotic, scan or side mark can only go on with a false "Yes". The [WHO form](https://www.leapfroggroup.org/sites/default/files/Files/WHO_SafeSurgeryChecklistImplementationManual.pdf) has "Not applicable" for these three | "Not needed" as a third answer | Ran |
-| N26 | **Stops** | 3 | **Nobody comes back from theatre.** After the last stop the patient is "Waking up", and the page has no button any more | "Back on the ward", with the first vitals | Ran |
-| N27 | **Stops** | 3 | **The handover list is fixed** ⚕. After a good new reading of 97% it still says "Oxygen 91%, watch closely". A new patient, a move or a new order cannot appear | Made from the chart at that moment | Ran |
-| N28 | **Stops** | 3 | **A new order never becomes a dose** ⚕. Furosemide 40 mg, once, ordered by phone: it stands under Orders, but not among the doses due. The round knows only 1:00 PM | Each order makes its doses, and the round shows the next hours | Ran |
-| N33 | **Stops** | 3 | **The check of the shift disappears.** Pain, risk of a fall and sore skin are saved and no page shows them, not even the chart or the next check | On the bed page and in the handover | Code |
+| ✅ N17 | **Stops** | 3 | **A patient who changes bed loses everything** ⚕. Kavita goes from 307 to 302. Bed 302 says "Not measured yet" and "Nothing is ordered", and the round still says "Bed 307, 2 doses due". Only the bill goes along. The next patient in 307 would get Kavita's doses | Doses, orders, vitals, tasks, chart and calls follow the patient | Ran |
+| ✅ N18 | **Stops** | 3 | **The time of an "only when needed" dose is 5½ hours too early** ⚕. Paracetamol given at 1:05 PM says "Last given at 7:35 AM". The app takes the hour of world time, not of India. It happens on every phone. The note "late" under a dose has the same fault | Indian time everywhere | Ran |
+| ✅ N19 | **Stops** | 3 | **The same "only when needed" medicine can be given twice in one minute.** No question, no shortest gap, no most in a day ⚕ | The gap and the daily limit of the order, asked before "Given" | Ran |
+| ✅ N20 | **Stops** | 3 | **Old readings get a new time** ⚕. Only the pulse is typed. The ward list now says "Oxygen 91%, 1:05 PM", although nobody measured oxygen at that time. N7 is only half closed | Each reading keeps its own time | Ran |
+| ✅ N24 | **Stops** | 3 | **The theatre checklist starts at stop 2, with three answers already ticked** ⚕: names said, right side, antibiotic given. For every patient. The stop before sleep is never shown | Three stops, nothing ticked in advance | Ran |
+| ✅ N25 | **Stops** | 3 | **"No" blocks a stop for good** ⚕. An operation that needs no antibiotic, scan or side mark can only go on with a false "Yes". The [WHO form](https://www.leapfroggroup.org/sites/default/files/Files/WHO_SafeSurgeryChecklistImplementationManual.pdf) has "Not applicable" for these three | "Not needed" as a third answer | Ran |
+| ✅ N26 | **Stops** | 3 | **Nobody comes back from theatre.** After the last stop the patient is "Waking up", and the page has no button any more | "Back on the ward", with the first vitals | Ran |
+| ✅ N27 | **Stops** | 3 | **The handover list is fixed** ⚕. After a good new reading of 97% it still says "Oxygen 91%, watch closely". A new patient, a move or a new order cannot appear | Made from the chart at that moment | Ran |
+| ✅ N28 | **Stops** | 3 | **A new order never becomes a dose** ⚕. Furosemide 40 mg, once, ordered by phone: it stands under Orders, but not among the doses due. The round knows only 1:00 PM | Each order makes its doses, and the round shows the next hours | Ran |
+| ✅ N33 | **Stops** | 3 | **The check of the shift disappears.** Pain, risk of a fall and sore skin are saved and no page shows them, not even the chart or the next check | On the bed page and in the handover | Code |
 | N34 | Slows | 3 | "Call the doctor": opening it a second time starts the call again and wipes "is coming". "A doctor is here" writes nothing down. The three names are fixed | The open call is shown, with who came and when | Ran, wipe: code |
 | N35 | Slows | 3 | Ready for theatre ⚕: the nurse can tick "Consent signed" while the surgeon's page has no consent. "Nothing eaten since 6 AM" stands there for everybody, also for an operation at 4 PM | Consent comes from the surgeon's page, the hour from the order | Seen |
-| N36 | Slows | 3 | Javed Ansari: the ward list and the handover say "Two doses held", the round says "One held" | One count | Seen |
+| ✅ N36 | Slows | 3 | Javed Ansari: the ward list and the handover say "Two doses held", the round says "One held" | One count | Seen |
 | N37 | Slows | 3 | Vitals on the ward have no pain, awake or confused, "on oxygen", sugar or weight ⚕. Two of these belong to the usual [early-warning score](https://www.rcp.ac.uk/media/ctulqqbn/news2-executive-summary_0.pdf). "Measure more" exists only in the clinic | The same "Measure more" | Seen |
 | N38 | Slows | 2 | A lower BP above the upper one (80 over 120) is saved ⚕. 98.6 is refused as a slip, because only °C is known. Thermometers with °F are common (assumed) | "Turned around?" and °F | Ran |
 | N39 | Slows | 3 | Farida, 62, chest pain, allergies asked: she is taken in after typing oxygen alone ⚕ | The first vitals ask for all, or why not | Ran |
@@ -82,9 +108,9 @@ One cause stands behind many: things belong to a **bed number** or to a fixed sa
 
 | No. | Level | Phase | What the nurse meets | Complete when | How |
 |---|---|---|---|---|---|
-| N21 | **Stops** | 2 | **A dangerous BP opens an error page** ⚕. Farhan, Measure more, upper BP 190, lower left empty, Save: the alarm page breaks. Meena has an old lower value, so her alarm says "190/82", half today and half from the last visit | Both BP fields are needed, and the alarm shows only today's | Ran |
-| N22 | **Stops** | 2 | **The alarm can be closed with X, and nothing stays** ⚕. BP 182/120, Close: Lata is under "Done", without a mark. "Goes in next" is only a sentence, the queue does not change | She stays on top in red until the doctor is told | Ran |
-| N23 | **Stops** | 2 | **No alarm for a child, whatever the value** ⚕. Kabir, 1 year, oxygen 80 and 41 °C: saved as done. The page says so only in a small line | At least oxygen and temperature alarm for children, the rest by age | Ran |
+| ✅ N21 | **Stops** | 2 | **A dangerous BP opens an error page** ⚕. Farhan, Measure more, upper BP 190, lower left empty, Save: the alarm page breaks. Meena has an old lower value, so her alarm says "190/82", half today and half from the last visit | Both BP fields are needed, and the alarm shows only today's | Ran |
+| ✅ N22 | **Stops** | 2 | **The alarm can be closed with X, and nothing stays** ⚕. BP 182/120, Close: Lata is under "Done", without a mark. "Goes in next" is only a sentence, the queue does not change | She stays on top in red until the doctor is told | Ran |
+| ✅ N23 | **Stops** | 2 | **No alarm for a child, whatever the value** ⚕. Kabir, 1 year, oxygen 80 and 41 °C: saved as done. The page says so only in a small line | At least oxygen and temperature alarm for children, the rest by age | Ran |
 | N44 | Slows | 2 | The injection page does not show a known allergy. It only asks for a tick "none to this". The batch is filled in, nobody scans it. "Waits 15 minutes" is a line, without a clock or "reaction" | Allergy on top, scan the batch, a 15-minute clock | Ran |
 | N45 | Slows | 2 | An injection is written down in three ways: two scans on the ward, ticks with place and batch in the clinic, two ticks at home | One way | Seen |
 | N46 | Slows | 2 | Queue: always the BP picture, also for weight and height. No waiting time, no doctor or room | The picture of what is asked, minutes waited, room | Seen |
@@ -93,8 +119,8 @@ One cause stands behind many: things belong to a **bed number** or to a fixed sa
 
 | No. | Level | Phase | What the nurse meets | Complete when | How |
 |---|---|---|---|---|---|
-| N29 | **Stops** | 3 | **An order by phone is impossible at a home.** Vimal's drip: after "Call the doctor" the same sheet stays, and only "Leave it out" is left ⚖ | The order page of the ward, with "I read it back" | Ran |
-| N30 | **Stops** | 3 | **BP 190/125 at a home can be closed and forgotten** ⚕. "Stay until a doctor has answered" has a Close. The visit can then be finished, and the page shows a tick | Who was called, what they said, before the visit can end | Ran |
+| ✅ N29 | **Stops** | 3 | **An order by phone is impossible at a home.** Vimal's drip: after "Call the doctor" the same sheet stays, and only "Leave it out" is left ⚖ | The order page of the ward, with "I read it back" | Ran |
+| ✅ N30 | **Stops** | 3 | **BP 190/125 at a home can be closed and forgotten** ⚕. "Stay until a doctor has answered" has a Close. The visit can then be finished, and the page shows a tick | Who was called, what they said, before the visit can end | Ran |
 | N47 | Slows | 3 | Plan a visit: at 1:05 PM it offers 8:00 AM today and accepts it. Two visits at the same minute too. The distance is "0 km". An insulin patient gets "Vitals, Dressing". No way to change or cancel it | A free hour from now on, the right task, change and cancel | Ran, task: code |
 | N48 | Slows | 3 | Allergies typed as "none" become a red "none allergy". Where nobody asked, the visit shows nothing at all (Rohit, Vimal) ⚕ | "None known" as a choice, and "Not recorded" in amber | Ran |
 | N49 | Slows | 3 | "This month ₹23,800" on 12 June is the sum of the last four weeks. The bars have no amount and no week | The month from the 1st, a number on each bar | Seen |
@@ -116,8 +142,8 @@ One cause stands behind many: things belong to a **bed number** or to a fixed sa
 
 | No. | Level | Phase | What the technician meets | Complete when | How |
 |---|---|---|---|---|---|
-| N31 | **Stops** | 3 | **A tube that is put on a machine never gets results.** Vikas More: "Look over the results" stays grey for good. The same for a person who walks in | Values can be typed, or come from the machine | Ran |
-| N32 | **Stops** | 3 | **Any test goes on any machine** ⚕. A liver panel can be sent to "Suvidha Lab", which does thyroid and rare tests. Rekha's blood count runs on Machine 2, whose control is due, and that machine says "0 running" | Only machines that do this test and passed today | Ran |
+| ✅ N31 | **Stops** | 3 | **A tube that is put on a machine never gets results.** Vikas More: "Look over the results" stays grey for good. The same for a person who walks in | Values can be typed, or come from the machine | Ran |
+| ✅ N32 | **Stops** | 3 | **Any test goes on any machine** ⚕. A liver panel can be sent to "Suvidha Lab", which does thyroid and rare tests. Rekha's blood count runs on Machine 2, whose control is due, and that machine says "0 running" | Only machines that do this test and passed today | Ran |
 | N58 | Slows | 3 | "Could not collect, no vein found" changes nothing in the round. All tubes carry the same hours. "Box at 5 °C" is fixed | The reason on the list, real times | Ran, times: seen |
 
 N16 is still open: a technician looks for a lab app, not for a nurse's.
@@ -220,7 +246,7 @@ N18 comes from reading the hour of `now` without changing it to India. The same 
 
 ## Where in the code
 
-Paths are below `app/apps/provider/lib/`.
+Paths are below `app/apps/provider/lib/`, as they were in build 8.
 
 | No. | Place |
 |---|---|
