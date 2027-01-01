@@ -5860,7 +5860,7 @@
   "recordsSeeRecords": "See the records",
   "recordsDone": "Done",
   "recordsBodyMap": "Body map",
-  "recordsFigure": "Body, front view. Choose a part",
+  "recordsFigure": "Body, {view}. Choose a part",
   "recordsAllParts": "All body parts",
   "recordsPartsHint": "Heart, sleep, cholesterol",
   "recordsWatch": "Keep an eye on this",
@@ -5992,6 +5992,58 @@
   "recordsToDo": "What to do",
   "recordsDoctorWrote": "What the doctor wrote",
   "recordsGoToHospital": "Go to a hospital",
+  "@recordsFigure": {
+    "placeholders": {
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsOtherFigure": "Show the other figure",
+  "recordsWhichBody": "Which body shall we show?",
+  "recordsWoman": "Woman",
+  "recordsMan": "Man",
+  "recordsCloser": "Closer",
+  "recordsFurther": "Further away",
+  "recordsItsParts": "Its parts",
+  "recordsAlsoHere": "Also here",
+  "recordsViews": "Ways to see the body",
+  "recordsViewAsk": "{view}, something to ask a doctor about",
+  "@recordsViewAsk": {
+    "placeholders": {
+      "view": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsPieces": "In the body",
+  "recordsPiece": "{piece}, {side, select, Left{left} Right{right} other{{side}}}",
+  "@recordsPiece": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsSide": "{side, select, Left{Left} Right{Right} other{{side}}}",
+  "@recordsSide": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "recordsBodyView": "{view, select, skin{Skin} muscles{Muscles} bones{Bones} organs{Organs} vessels{Vessels} nerves{Nerves} lymph{Lymph} other{{view}}}",
+  "@recordsBodyView": {
+    "placeholders": {
+      "view": {
+        "type": "String"
+      }
+    }
+  },
   "remindersTitle": "Reminders",
   "remindersAdd": "Add a reminder",
   "remindersEveryDay": "Every day",

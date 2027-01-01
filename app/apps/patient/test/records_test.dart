@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:emd_body3d/emd_body3d.dart' show BodyFigure, BodyStage;
 import 'package:emd_data/emd_data.dart';
 import 'package:emd_patient/app/app.dart';
 import 'package:emd_patient/features/records/upload_controller.dart';
@@ -132,21 +133,63 @@ void main() {
     final phone = await openPhone(tester, const PatientApp(first: '/records/body'));
     expect(find.textContaining('of 100'), findsNothing);
     expect(find.text('Keep an eye on this'), findsNothing);
-    await phone.press(RegExp('^Heart, Ask a doctor about Triglycerides'));
     await tester.tap(find.text('Ask a doctor about Triglycerides.'));
     await phone.wait();
-    expect(phone.page, 'organ');
+    expect(find.text('Talk to a specialist'), findsOneWidget, reason: 'the heart is out');
     expect(find.text('172'), findsWidgets, reason: 'the values of the lab stay');
     expect(find.textContaining('of 100'), findsNothing);
   });
 
-  testWidgets('a tap on the figure chooses a part, and only what needs a look is named', (tester) async {
+  testWidgets('a tap on a part of the body brings it out, Back puts it back', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/records/body'), change: (s) => s.scores = true);
-    expect(find.text('Keep an eye on this'), findsOneWidget, reason: 'the lowest part comes first');
-    await phone.press(RegExp('^Liver, 84 of 100'));
+    expect(find.text('Keep an eye on this'), findsOneWidget, reason: 'the lowest part stands below the body');
+    // its right half lies behind the stomach
+    await _touch(phone, RegExp('^Liver, 84 of 100'), const Offset(-16, 0));
+    expect(find.text('Body map'), findsNothing, reason: 'the page bears the name of the part');
     expect(find.text('Nothing stands out'), findsOneWidget);
-    await phone.press(RegExp('^Heart, 76 of 100'));
+    await phone.press('Back');
+    expect(find.text('Body map'), findsOneWidget);
+    await _touch(phone, RegExp('^Heart, 76 of 100'));
     expect(find.text('Keep an eye on this'), findsOneWidget);
+  });
+
+  testWidgets('every way to see the body has its own parts to touch', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/records/body'));
+    expect(find.bySemanticsLabel(RegExp('^Liver')), findsWidgets);
+    await phone.press('Nerves');
+    expect(find.bySemanticsLabel(RegExp('^Liver')), findsNothing);
+    await _touch(phone, RegExp('^Nerves, '));
+    expect(find.text('Talk to a specialist'), findsOneWidget);
+  });
+
+  testWidgets('the body is the one the person has, until they choose the other one', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/records/body'));
+    BodyFigure figure() => tester.widget<BodyStage>(find.byType(BodyStage)).figure;
+    expect(figure(), BodyFigure.two, reason: 'the sample person is a man');
+    await phone.press('Show the other figure');
+    expect(figure(), BodyFigure.one);
+  });
+
+  testWidgets('who has not said whose body to show is asked once', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/records/body'), change: (s) => s.empty = true);
+    expect(find.byType(BodyStage), findsNothing);
+    expect(find.bySemanticsLabel('Show the other figure'), findsNothing);
+    await phone.press('Man');
+    expect(tester.widget<BodyStage>(find.byType(BodyStage)).figure, BodyFigure.two);
+    expect(find.text('Which body shall we show?'), findsNothing);
+  });
+
+  testWidgets('the body can be seen when its values do not come', (tester) async {
+    final phone = await openPhone(tester, const PatientApp(first: '/records/body'));
+    phone.memory.read(phoneSettingsProvider.notifier).setKeepsCopies(false);
+    phone.server.switches.failingCalls.add('listBodyParts');
+    phone.memory.invalidate(bodyPartsProvider);
+    await phone.wait();
+    expect(find.text('Triglycerides'), findsNothing);
+    await phone.press(RegExp('^Bones'));
+    expect(find.bySemanticsLabel('Body, Bones. Choose a part'), findsOneWidget);
+    await _touch(phone, RegExp('^Skeleton'));
+    expect(find.text('Skeleton'), findsOneWidget);
   });
 
   testWidgets('a part is tracked only when the server says so', (tester) async {
@@ -164,4 +207,10 @@ void main() {
     await phone.press('More');
     expect(find.text('Stop tracking'), findsOneWidget);
   });
+}
+
+/// Puts a finger on a part of the body. It has no key of its own there, so `press` does not find it.
+Future<void> _touch(Phone phone, Pattern label, [Offset beside = Offset.zero]) async {
+  await phone.tester.tapAt(phone.tester.getCenter(find.bySemanticsLabel(label).first) + beside);
+  await phone.wait();
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import '../icons/emd_icon.dart';
@@ -13,6 +15,7 @@ import '../tokens/motion.dart';
 import '../tokens/space.dart';
 import '../tokens/type.dart';
 import 'roll_well.dart';
+import 'words.dart';
 
 /// One choice as a pill. Pressed in and ticked when it is chosen. Leave [on] out for a pill that only does something.
 class EmdPill extends StatelessWidget {
@@ -82,6 +85,7 @@ class EmdPills<T> extends StatelessWidget {
     required this.chosen,
     required this.onChanged,
     this.slide = false,
+    this.lead,
   });
 
   /// What is chosen here, for a screen reader.
@@ -95,11 +99,16 @@ class EmdPills<T> extends StatelessWidget {
   /// All on one line that scrolls sideways, out to the edges of the phone.
   final bool slide;
 
+  /// Words at the start of such a line, where a heading over it would take too much room.
+  final String? lead;
+
   @override
   Widget build(BuildContext context) {
+    Widget pill(T value, String words) =>
+        EmdPill(words, on: chosen?.contains(value), onPressed: () => onChanged(value));
     final pills = [
       for (final (value, words) in options)
-        EmdPill(words, on: chosen?.contains(value), onPressed: () => onChanged(value)),
+        slide ? _InSight(when: chosen?.contains(value) ?? false, child: pill(value, words)) : pill(value, words),
     ];
     return Semantics(
       container: true,
@@ -115,9 +124,57 @@ class EmdPills<T> extends StatelessWidget {
     child: SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: EdgeInsets.fromLTRB(context.side, 12, context.side, 18),
-      child: Row(spacing: 12, children: pills),
+      child: Row(
+        spacing: 12,
+        children: [
+          if (lead case final lead?) ExcludeSemantics(child: Words.small(lead)),
+          ...pills,
+        ],
+      ),
     ),
   );
+}
+
+/// Rolls the line until its child is seen, as soon as [when] says so: what was chosen elsewhere may lie far along the line.
+class _InSight extends StatefulWidget {
+  const _InSight({required this.when, required this.child});
+  final bool when;
+  final Widget child;
+
+  @override
+  State<_InSight> createState() => _InSightState();
+}
+
+class _InSightState extends State<_InSight> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.when) _roll();
+  }
+
+  @override
+  void didUpdateWidget(_InSight old) {
+    super.didUpdateWidget(old);
+    if (widget.when && !old.when) _roll();
+  }
+
+  /// Only the line moves. `Scrollable.ensureVisible` would take the page along.
+  void _roll() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (!mounted) return;
+    final line = Scrollable.maybeOf(context, axis: Axis.horizontal)?.position, box = context.findRenderObject();
+    if (line == null || box == null) return;
+    unawaited(
+      line.ensureVisible(
+        box,
+        alignment: .5,
+        duration: context.still ? Duration.zero : EmdMotion.move,
+        curve: Curves.easeOut,
+      ),
+    );
+  });
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Lets its child be wider than the page column by [by] on both sides.

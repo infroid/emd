@@ -8022,7 +8022,9 @@ class AppWordsEn extends AppWords {
   String get recordsBodyMap => 'Body map';
 
   @override
-  String get recordsFigure => 'Body, front view. Choose a part';
+  String recordsFigure(String view) {
+    return 'Body, $view. Choose a part';
+  }
 
   @override
   String get recordsAllParts => 'All body parts';
@@ -8175,6 +8177,68 @@ class AppWordsEn extends AppWords {
 
   @override
   String get recordsGoToHospital => 'Go to a hospital';
+
+  @override
+  String get recordsOtherFigure => 'Show the other figure';
+
+  @override
+  String get recordsWhichBody => 'Which body shall we show?';
+
+  @override
+  String get recordsWoman => 'Woman';
+
+  @override
+  String get recordsMan => 'Man';
+
+  @override
+  String get recordsCloser => 'Closer';
+
+  @override
+  String get recordsFurther => 'Further away';
+
+  @override
+  String get recordsItsParts => 'Its parts';
+
+  @override
+  String get recordsAlsoHere => 'Also here';
+
+  @override
+  String get recordsViews => 'Ways to see the body';
+
+  @override
+  String recordsViewAsk(String view) {
+    return '$view, something to ask a doctor about';
+  }
+
+  @override
+  String get recordsPieces => 'In the body';
+
+  @override
+  String recordsPiece(String piece, String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'Left': 'left', 'Right': 'right', 'other': '$side'});
+    return '$piece, $_temp0';
+  }
+
+  @override
+  String recordsSide(String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'Left': 'Left', 'Right': 'Right', 'other': '$side'});
+    return '$_temp0';
+  }
+
+  @override
+  String recordsBodyView(String view) {
+    String _temp0 = intl.Intl.selectLogic(view, {
+      'skin': 'Skin',
+      'muscles': 'Muscles',
+      'bones': 'Bones',
+      'organs': 'Organs',
+      'vessels': 'Vessels',
+      'nerves': 'Nerves',
+      'lymph': 'Lymph',
+      'other': '$view',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get remindersTitle => 'Reminders';

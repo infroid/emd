@@ -82,6 +82,7 @@ class LookCount {
       w is EmdDoseDay ||
       w is EmdPills ||
       w is EmdSeg ||
+      w is EmdViews ||
       w is EmdDays ||
       w is EmdTimes ||
       w is EmdStepper ||

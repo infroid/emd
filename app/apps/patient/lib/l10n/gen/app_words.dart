@@ -11918,8 +11918,8 @@ abstract class AppWords {
   /// No description provided for @recordsFigure.
   ///
   /// In en, this message translates to:
-  /// **'Body, front view. Choose a part'**
-  String get recordsFigure;
+  /// **'Body, {view}. Choose a part'**
+  String recordsFigure(String view);
 
   /// No description provided for @recordsAllParts.
   ///
@@ -12148,6 +12148,90 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Go to a hospital'**
   String get recordsGoToHospital;
+
+  /// No description provided for @recordsOtherFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the other figure'**
+  String get recordsOtherFigure;
+
+  /// No description provided for @recordsWhichBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Which body shall we show?'**
+  String get recordsWhichBody;
+
+  /// No description provided for @recordsWoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Woman'**
+  String get recordsWoman;
+
+  /// No description provided for @recordsMan.
+  ///
+  /// In en, this message translates to:
+  /// **'Man'**
+  String get recordsMan;
+
+  /// No description provided for @recordsCloser.
+  ///
+  /// In en, this message translates to:
+  /// **'Closer'**
+  String get recordsCloser;
+
+  /// No description provided for @recordsFurther.
+  ///
+  /// In en, this message translates to:
+  /// **'Further away'**
+  String get recordsFurther;
+
+  /// No description provided for @recordsItsParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Its parts'**
+  String get recordsItsParts;
+
+  /// No description provided for @recordsAlsoHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Also here'**
+  String get recordsAlsoHere;
+
+  /// No description provided for @recordsViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Ways to see the body'**
+  String get recordsViews;
+
+  /// No description provided for @recordsViewAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{view}, something to ask a doctor about'**
+  String recordsViewAsk(String view);
+
+  /// No description provided for @recordsPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'In the body'**
+  String get recordsPieces;
+
+  /// No description provided for @recordsPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'{piece}, {side, select, Left{left} Right{right} other{{side}}}'**
+  String recordsPiece(String piece, String side);
+
+  /// No description provided for @recordsSide.
+  ///
+  /// In en, this message translates to:
+  /// **'{side, select, Left{Left} Right{Right} other{{side}}}'**
+  String recordsSide(String side);
+
+  /// No description provided for @recordsBodyView.
+  ///
+  /// In en, this message translates to:
+  /// **'{view, select, skin{Skin} muscles{Muscles} bones{Bones} organs{Organs} vessels{Vessels} nerves{Nerves} lymph{Lymph} other{{view}}}'**
+  String recordsBodyView(String view);
 
   /// No description provided for @remindersTitle.
   ///
