@@ -6,6 +6,7 @@ import 'package:emd_provider/shared/chart.dart';
 import 'package:emd_provider/shared/doses.dart';
 import 'package:emd_provider/shared/orders.dart';
 import 'package:emd_provider/shared/role.dart';
+import 'package:emd_provider/shared/stays.dart' as doctor;
 import 'package:emd_provider/shared/vitals.dart';
 import 'package:emd_provider/shared/ward_tasks.dart';
 import 'package:emd_test/emd_test.dart';
@@ -31,6 +32,7 @@ void main() {
       'check': of(m.read(assessmentsProvider).value?.keys, (k) => k),
       'tasks': of(m.read(tasksProvider).value, (t) => t.bed),
       'calls': of(m.read(callsProvider).value, (c) => c.id),
+      'round of the doctor': of(m.read(doctor.roundProvider).value, (s) => s.bed),
       'bill': of(m.read(staysProvider).value, (s) => s.bed),
     };
   }
@@ -44,6 +46,7 @@ void main() {
     for (final p in [dosesProvider, wardOrdersProvider, bedReportsProvider, wardNotesProvider, fluidsProvider]) {
       await phone.answer(phone.memory.read(p.future));
     }
+    await phone.answer(phone.memory.read(doctor.roundProvider.future));
     for (final p in [assessmentsProvider, tasksProvider, callsProvider, staysProvider, vitalsProvider]) {
       await phone.answer(phone.memory.read(p.future));
     }

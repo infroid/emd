@@ -3932,6 +3932,30 @@ class AppWordsEn extends AppWords {
   String get labEnter => 'Look over the results';
 
   @override
+  String get labType => 'Write down the results';
+
+  @override
+  String labTypeFrom(Object machine) {
+    return 'Type what $machine shows.';
+  }
+
+  @override
+  String get labInWords => 'Result in words';
+
+  @override
+  String get labGrownUps => 'These ranges are for grown-ups.';
+
+  @override
+  String labNoneDoes(Object test) {
+    return 'No machine here does $test';
+  }
+
+  @override
+  String labControlFirst(Object machine) {
+    return '$machine: run the control first';
+  }
+
+  @override
   String get labWaitsSign => 'Waits for the pathologist';
 
   @override
@@ -4284,9 +4308,6 @@ class AppWordsEn extends AppWords {
   String labControlRange(Object lo, Object hi) {
     return 'It should be $lo to $hi';
   }
-
-  @override
-  String get labNoneReady => 'No machine has passed its control yet';
 
   @override
   String get labWhichMachine => 'On which machine?';
@@ -5547,6 +5568,14 @@ class AppWordsEn extends AppWords {
   String get nurseNothingNew => 'Nothing new';
 
   @override
+  String nurseReadNext(Object name) {
+    return 'Next: $name';
+  }
+
+  @override
+  String get nurseAllRead => 'All read';
+
+  @override
   String nurseCalledAt(Object time) {
     return 'Doctor called, $time';
   }
@@ -5867,7 +5896,9 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get nurseTakeOver => 'Take over';
+  String nurseTakeOver(Object name) {
+    return '$name: take over';
+  }
 
   @override
   String get nurseITake => 'I take the beds';
@@ -5875,7 +5906,7 @@ class AppWordsEn extends AppWords {
   @override
   String nurseReadLeft(num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n beds', one: '1 bed');
-    return '$_temp0 to read';
+    return 'Read $_temp0';
   }
 
   @override
@@ -8959,6 +8990,49 @@ class AppWordsEn extends AppWords {
   String get visitsOffWhat => 'Stay until a doctor has answered.';
 
   @override
+  String get visitsTellDoctor => 'Tell a doctor';
+
+  @override
+  String get visitsWhoTold => 'Who was told?';
+
+  @override
+  String visitsTold(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'doctor': 'A doctor',
+      'ambulance': '112',
+      'refused': 'Patient said no',
+      'none': 'It can wait',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsSaid => 'What was said?';
+
+  @override
+  String get visitsAgain => 'Measure again';
+
+  @override
+  String visitsFirstValue(Object what) {
+    return 'First $what';
+  }
+
+  @override
+  String get visitsHow => 'How';
+
+  @override
+  String visitsHowHint(String work) {
+    String _temp0 = intl.Intl.selectLogic(work, {'drip': '500 ml over 4 hours', 'other': 'Into the muscle, once'});
+    return '$_temp0';
+  }
+
+  @override
+  String visitsByPhone(Object name) {
+    return 'By phone: $name';
+  }
+
+  @override
   String get visitsCallDoctor => 'Call the doctor';
 
   @override
@@ -8981,7 +9055,7 @@ class AppWordsEn extends AppWords {
   String get visitsAskDoctor => 'Ask a doctor first';
 
   @override
-  String get visitsAskDoctorWhat => 'It opens once a doctor has signed the order.';
+  String get visitsAskDoctorWhat => 'It opens once a doctor has ordered it.';
 
   @override
   String get visitsStart => 'Write the visit';

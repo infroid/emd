@@ -1,5 +1,6 @@
 import 'package:emd_provider/app/app.dart';
 import 'package:emd_provider/features/visits/area_controller.dart';
+import 'package:emd_provider/features/visits/asks_controller.dart';
 import 'package:emd_provider/features/visits/visits_controller.dart';
 import 'package:emd_provider/l10n/gen/app_words_en.dart';
 import 'package:emd_provider/shared/house.dart';
@@ -58,8 +59,8 @@ void main() {
     await tester.enterText(find.byType(EditableText).first, '88');
     await phone.wait();
     await phone.press(w.nurseSaveAndCall);
-    expect(find.text(w.visitsOffRange), findsOneWidget, reason: 'the doctor hears of it before the nurse leaves');
-    expect(visitOf(phone, 'v-sunita').left, 0);
+    expect(find.text(w.visitsOffWhat), findsOneWidget, reason: 'the doctor hears of it before the nurse leaves');
+    expect(visitOf(phone, 'v-sunita').left, 1, reason: 'nobody was told yet');
   });
 
   testWidgets('without an order there is no drip', (tester) async {

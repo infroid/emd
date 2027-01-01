@@ -34,7 +34,7 @@ class _WalkInSheetState extends ConsumerState<WalkInSheet> with Busy {
             p.name.trim(),
             p.years!,
             p.sex!,
-            [...labTests.where(_tests.contains)].join(', '),
+            labTests.where(_tests.contains),
             // when it is promised is a sample: each lab has its own times
             due: (now ~/ 60 + 4) * 60,
             where: asked.isEmpty ? w.labCounter : asked,

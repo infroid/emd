@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import 'lab_controller.dart';
 import 'machines_controller.dart';
 
 /// Can I trust the machines today?
@@ -15,7 +16,8 @@ class LbMachinesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words;
+    final w = context.words, tubes = ref.watch(tubesProvider).value ?? const <Tube>[];
+    int on(LabMachine m) => tubes.where((t) => t.stage == TubeStage.running && t.where == m.name).length;
     return CarePage(
       w.labMachines,
       root: true,
@@ -31,7 +33,7 @@ class LbMachinesScreen extends ConsumerWidget {
                   m.name,
                   lead: EmdAvatar('', icon: m.outside ? EmdIcons.truckFront : EmdIcons.speedometer2),
                   sub: m.tests,
-                  value: '${m.running}',
+                  value: '${on(m)}',
                   valueSub: m.outside ? w.labOut : w.labRunning,
                 ),
                 if (!m.outside) ...[

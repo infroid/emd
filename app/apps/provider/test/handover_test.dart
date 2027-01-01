@@ -29,9 +29,20 @@ void main() {
     for (final b in mine) {
       expect(find.text(b.name!), findsOneWidget);
     }
-    expect(find.textContaining('Oxygen 91%'), findsOneWidget);
     expect(find.textContaining('Theatre at 2:30 PM'), findsOneWidget);
     expect(find.textContaining('Not given: Pantoprazole'), findsOneWidget);
+    await phone.press(RegExp('^Kavita Joshi'));
+    for (final said in const [
+      'Oxygen 91%',
+      'Pulse 112, Breaths a minute 24',
+      'Doctor called, 1:01 PM',
+      'Not given: Amlodipine',
+      '2 doses due',
+      'New: Normal saline 75 ml/h, Oxygen, Sputum sample',
+      'Pain 3 of 10, needs help to walk',
+    ]) {
+      expect(find.textContaining(said), findsWidgets, reason: said);
+    }
   });
 
   testWidgets('a good reading, a new order and the check of the shift are in the handover at once', (tester) async {
@@ -52,7 +63,11 @@ void main() {
     );
     await phone.wait();
     expect(find.textContaining('Oxygen 91%'), findsNothing);
+    await phone.press(RegExp('^Nisha Thomas'));
     expect(find.textContaining('New: Furosemide 40 mg'), findsOneWidget);
+    await tester.tapAt(const Offset(195, 20));
+    await phone.wait();
+    await phone.press(RegExp('^Prakash Rane'));
     expect(find.textContaining('Pain 6 of 10, fell this year, sore skin: Left heel'), findsOneWidget);
   });
 

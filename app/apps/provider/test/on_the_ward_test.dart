@@ -122,10 +122,12 @@ void main() {
     await phone.press(w.nurseGiveTo('Rita'));
     expect(phone.memory.read(handoverProvider).requireValue.step, HandoverStep.waiting);
     await phone.press(w.nurseReadsIt('Rita'));
-    for (final b in phone.memory.read(wardProvider).requireValue.where((b) => b.mine)) {
-      expect(isOpen(tester, RegExp('bed')), isFalse, reason: 'before bed ${b.no}');
-      await phone.press(RegExp('^${b.name}'));
+    await phone.press(w.nurseReadLeft(7));
+    for (var i = 0; i < 6; i++) {
+      await phone.press(RegExp('^Next: '));
     }
+    expect(find.text(w.nurseITake), findsNothing, reason: 'the last one is open and not read yet');
+    await phone.press(w.nurseAllRead);
     await phone.press(w.nurseITake);
     expect(phone.memory.read(handoverProvider).requireValue.step, HandoverStep.taken);
   });

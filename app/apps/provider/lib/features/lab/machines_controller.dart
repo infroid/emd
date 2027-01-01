@@ -8,18 +8,20 @@ import '../../shared/sample_desk.dart';
 class LabMachine {
   const LabMachine(
     this.name,
-    this.tests, {
+    this.tests,
+    this.does, {
     this.passed,
     this.failed,
-    this.running = 0,
     this.control = const [],
     this.outside = false,
   });
   final String name, tests;
 
+  /// The tests by name. No other tube goes on it.
+  final Set<String> does;
+
   /// When the control of today passed or failed, in minutes since midnight. Both null: it was not run yet.
   final int? passed, failed;
-  final int running;
 
   /// The last controls. The first one is what it should be.
   final List<double> control;
@@ -37,9 +39,16 @@ final machinesProvider = AsyncNotifierProvider<MachinesKeeper, List<LabMachine>>
 class MachinesKeeper extends SampleDesk<List<LabMachine>> {
   @override
   List<LabMachine> filled() => const [
-    LabMachine('Machine 1', 'Sugar, kidney, liver', passed: 485, running: 8, control: [4.0, 4.1, 3.9, 4.0, 4.2, 4.1]),
-    LabMachine('Machine 2', 'Blood count', control: [12.1, 12.0, 12.3, 12.2, 12.4]),
-    LabMachine('Suvidha Lab', 'Thyroid, rare tests', passed: 500, running: 3, outside: true),
+    LabMachine(
+      'Machine 1',
+      'Sugar, kidney, liver',
+      {'Sugar', 'Kidney panel', 'Liver panel'},
+      passed: 485,
+      control: [4.0, 4.1, 3.9, 4.0, 4.2, 4.1],
+    ),
+    LabMachine('Machine 2', 'Blood count', {'Blood count'}, control: [12.1, 12.0, 12.3, 12.2, 12.4]),
+    LabMachine('Machine 3', 'Blood count', {'Blood count'}, passed: 490, control: [12.0, 12.1, 11.9, 12.2, 12.0]),
+    LabMachine('Suvidha Lab', 'Thyroid, rare tests', {'Thyroid', 'Sputum'}, passed: 500, outside: true),
   ];
   @override
   List<LabMachine> empty() => const [];
@@ -51,9 +60,9 @@ class MachinesKeeper extends SampleDesk<List<LabMachine>> {
       return LabMachine(
         m.name,
         m.tests,
+        m.does,
         passed: fits ? at : null,
         failed: fits ? null : at,
-        running: m.running,
         control: [...m.control, value],
       );
     }),

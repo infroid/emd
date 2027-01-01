@@ -7,6 +7,7 @@ import 'doses.dart';
 import 'leavers.dart';
 import 'orders.dart';
 import 'sample_desk.dart';
+import 'stays.dart' as doctor show roundProvider;
 import 'theatre.dart';
 import 'vitals.dart';
 import 'ward.dart';
@@ -33,6 +34,7 @@ class BedThings {
         : bed;
     await Future.wait([
       ..._chart(there),
+      _list(doctor.roundProvider, there, (s) => s.bed, (s, bed) => s.copyWith(bed: bed)),
       _list(staysProvider, there, (s) => s.bed, (s, bed) => s.copyWith(bed: bed)),
       _list(theatreProvider, there, (o) => o.bed, (o, bed) => o.copyWith(bed: bed)),
       _list(leaversProvider, there, (l) => l.bed, (l, bed) => Leaver(bed, l.name, l.told, l.holds)),
@@ -42,7 +44,11 @@ class BedThings {
   /// They have left. The bed is to be cleaned. The bill and the operation stay: others still work with them.
   Future<void> left(String bed) async {
     await _ref.read(leaversProvider.notifier).gone(bed);
-    await Future.wait(_chart((b) => b == bed ? null : b));
+    String? nowhere(String b) => b == bed ? null : b;
+    await Future.wait([
+      ..._chart(nowhere),
+      _list(doctor.roundProvider, nowhere, (s) => s.bed, (s, bed) => s.copyWith(bed: bed)),
+    ]);
   }
 
   List<Future<void>> _chart(_To to) => [

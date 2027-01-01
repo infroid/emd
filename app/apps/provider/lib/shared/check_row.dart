@@ -33,7 +33,10 @@ class CheckRow extends StatelessWidget {
     return EmdRow(
       context.words.checkShift,
       obj: Obj.clipboard,
-      sub: c == null ? null : '${context.checkSaid(c)}\n${shortName(c.by)}, ${context.say.dayTime(c.at)}',
+      // who it was stands where it only can be read
+      sub: c == null
+          ? null
+          : '${context.checkSaid(c)}\n${[if (onPressed == null) shortName(c.by), context.say.dayTime(c.at)].join(', ')}',
       subTone: c != null && (c.falls.isNotEmpty || c.sore.isNotEmpty) ? Tone.warn : Tone.muted,
       onPressed: onPressed,
     );

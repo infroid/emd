@@ -2,6 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../shared/sample_desk.dart';
+import 'lab_lines.dart';
+
+export 'lab_lines.dart';
 
 /// The way of a tube through the lab.
 enum TubeStage { collected, received, running, checked, released }
@@ -23,7 +26,8 @@ class LabValue {
   bool get critical => (critLo != null && value < critLo!) || (critHi != null && value > critHi!);
   bool get off => value < lo || value > hi;
 
-  LabValue withValue(double value) => LabValue(name, value, unit, lo, hi, last: last, critLo: critLo, critHi: critHi);
+  LabLine get line => LabLine(name, unit, lo, hi, critLo: critLo, critHi: critHi);
+  LabValue withValue(double value) => line.withValue(value, last: last);
 }
 
 /// A report that was sent and then found wrong. It stays beside the new one.
@@ -79,6 +83,9 @@ class Tube {
   final List<OldReport> old;
 
   bool get critical => values.any((v) => v.critical);
+
+  /// Values, or words for a test without numbers.
+  bool get hasResult => values.isNotEmpty || comment != null;
   int get off => values.where((v) => v.off).length;
 
   Tube copyWith({
@@ -108,9 +115,6 @@ class Tube {
     old: old ?? this.old,
   );
 }
-
-/// What a person who walks in can ask for. The list is a sample: each lab has its own.
-const labTests = ['Blood count', 'Sugar', 'Kidney panel', 'Liver panel', 'Thyroid'];
 
 final tubesProvider = AsyncNotifierProvider<TubesKeeper, List<Tube>>(TubesKeeper.new);
 
@@ -155,7 +159,7 @@ class TubesKeeper extends SampleDesk<List<Tube>> {
       'Blood count',
       TubeStage.running,
       810,
-      where: 'Machine 2',
+      where: 'Machine 3',
       values: _blood,
     ),
     Tube('4475', 'Aarohi Kale', 6, 'female', 'Blood count', TubeStage.received, 770, trouble: 'clotted', late: true),
@@ -176,8 +180,8 @@ class TubesKeeper extends SampleDesk<List<Tube>> {
   Future<void> again(String id) => _one(id, (t) => t.copyWith(stage: TubeStage.collected, fresh: true));
 
   /// The first of the two checks: the technician's.
-  Future<void> firstCheck(String id, List<LabValue> values, String by) =>
-      _one(id, (t) => t.copyWith(stage: TubeStage.checked, values: values, by: by));
+  Future<void> firstCheck(String id, List<LabValue> values, String by, {String? inWords}) =>
+      _one(id, (t) => t.copyWith(stage: TubeStage.checked, values: values, by: by, comment: inWords));
   Future<void> called(String id) => _one(id, (t) => t.copyWith(called: true));
   Future<void> comment(String id, String text) => _one(id, (t) => t.copyWith(comment: text));
 
@@ -192,10 +196,21 @@ class TubesKeeper extends SampleDesk<List<Tube>> {
         ),
       );
 
-  /// Somebody who came to the counter of the lab.
-  Future<void> register(String name, int age, String sex, String tests, {required int due, required String where}) =>
-      change((all) {
-        final number = all.fold(4479, (n, t) => (int.tryParse(t.id) ?? 0) > n ? int.parse(t.id) : n) + 1;
-        return [Tube('$number', name, age, sex, tests, TubeStage.collected, due, where: where), ...all];
-      });
+  /// Somebody who came to the counter of the lab: one tube for each test, because not every machine does every test. Which tests share a tube is
+  /// for the lab to say.
+  Future<void> register(
+    String name,
+    int age,
+    String sex,
+    Iterable<String> tests, {
+    required int due,
+    required String where,
+  }) => change((all) {
+    final last = all.fold(4479, (n, t) => (int.tryParse(t.id) ?? 0) > n ? int.parse(t.id) : n);
+    return [
+      for (final (i, test) in tests.indexed)
+        Tube('${last + 1 + i}', name, age, sex, test, TubeStage.collected, due, where: where),
+      ...all,
+    ];
+  });
 }

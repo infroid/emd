@@ -3880,6 +3880,30 @@ class AppWordsHi extends AppWords {
   String get labEnter => 'नतीजे देखें';
 
   @override
+  String get labType => 'नतीजे लिखें';
+
+  @override
+  String labTypeFrom(Object machine) {
+    return '$machine जो दिखाए, वही लिखें।';
+  }
+
+  @override
+  String get labInWords => 'नतीजा शब्दों में';
+
+  @override
+  String get labGrownUps => 'ये सीमाएँ बड़ों के लिए हैं।';
+
+  @override
+  String labNoneDoes(Object test) {
+    return 'यहाँ कोई मशीन $test नहीं करती';
+  }
+
+  @override
+  String labControlFirst(Object machine) {
+    return '$machine: पहले कंट्रोल चलाएँ';
+  }
+
+  @override
   String get labWaitsSign => 'पैथोलॉजिस्ट बाकी';
 
   @override
@@ -4231,9 +4255,6 @@ class AppWordsHi extends AppWords {
   String labControlRange(Object lo, Object hi) {
     return '$lo से $hi होना चाहिए';
   }
-
-  @override
-  String get labNoneReady => 'किसी मशीन का कंट्रोल अभी पास नहीं हुआ';
 
   @override
   String get labWhichMachine => 'किस मशीन पर?';
@@ -5469,6 +5490,14 @@ class AppWordsHi extends AppWords {
   String get nurseNothingNew => 'कुछ नया नहीं';
 
   @override
+  String nurseReadNext(Object name) {
+    return 'अगला: $name';
+  }
+
+  @override
+  String get nurseAllRead => 'सब पढ़ लिया';
+
+  @override
   String nurseCalledAt(Object time) {
     return 'डॉक्टर को $time बजे बुलाया';
   }
@@ -5793,7 +5822,9 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get nurseTakeOver => 'ज़िम्मा लें';
+  String nurseTakeOver(Object name) {
+    return '$name: ज़िम्मा लें';
+  }
 
   @override
   String get nurseITake => 'ये बेड अब मेरे हैं';
@@ -8857,6 +8888,49 @@ class AppWordsHi extends AppWords {
   String get visitsOffWhat => 'डॉक्टर के जवाब तक यहीं रुकें।';
 
   @override
+  String get visitsTellDoctor => 'डॉक्टर को बताएँ';
+
+  @override
+  String get visitsWhoTold => 'किसे बताया?';
+
+  @override
+  String visitsTold(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'doctor': 'डॉक्टर',
+      'ambulance': '112',
+      'refused': 'मरीज़ ने मना किया',
+      'none': 'रुक सकता है',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsSaid => 'क्या कहा?';
+
+  @override
+  String get visitsAgain => 'फिर नापें';
+
+  @override
+  String visitsFirstValue(Object what) {
+    return 'पहले $what';
+  }
+
+  @override
+  String get visitsHow => 'कैसे';
+
+  @override
+  String visitsHowHint(String work) {
+    String _temp0 = intl.Intl.selectLogic(work, {'drip': '500 ml, 4 घंटे में', 'other': 'मांसपेशी में, एक बार'});
+    return '$_temp0';
+  }
+
+  @override
+  String visitsByPhone(Object name) {
+    return 'फ़ोन पर: $name';
+  }
+
+  @override
   String get visitsCallDoctor => 'डॉक्टर को कॉल करें';
 
   @override
@@ -8879,7 +8953,7 @@ class AppWordsHi extends AppWords {
   String get visitsAskDoctor => 'पहले डॉक्टर से पूछें';
 
   @override
-  String get visitsAskDoctorWhat => 'डॉक्टर के हस्ताक्षर के बाद यह खुलेगा।';
+  String get visitsAskDoctorWhat => 'डॉक्टर के आदेश के बाद यह खुलेगा।';
 
   @override
   String get visitsStart => 'मुलाकात लिखें';

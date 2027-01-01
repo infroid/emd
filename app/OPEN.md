@@ -32,6 +32,8 @@ What a person has to decide or check before real patients use the apps. Clinical
   not show who comes. The fee, the message to a contact or team, and the call to the ordering doctor are played.
 - The four staff apps are built for the web and for Android phones, with sample data. The Android files carry a test signature, so they are not for a store. iPhone still needs a scheme for each.
 - Made up without a contract: visits at home, front desk, set-up, owner, ward, theatre, lab, scans, pharmacy, billing, claims, store, hospital manager, head office and EMD's console. Each lives in a `SampleDesk` in its feature.
+- The chart of a bed is emptied on the phone when a patient has left. The server keeps it with the patient. How much of a medicine was given is added
+  up from midnight: the server has to look back 24 hours. The number that "Call the doctor" dials at a home is a sample.
 - Nothing leaves the app: no claim goes to an insurer or NHCX, no order to a supplier, no payment, no machine or printer is connected, no register is looked up.
 - The clinic's web pages are drawn in the app; the real ones are plain web pages.
 - Faces stand in for photos. The application id `com.easemydisease.*` is a suggestion.
@@ -66,7 +68,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 - For children: the growth ranges, which vaccine is due when, and that no dose is worked out from the weight.
 - A dangerous result: which values count, and what has to be done before it leaves the page.
 - The doctor's note in plain words (`VisitNote`): who writes it, who checks it, and the line "Go to a hospital".
-- On the ward: the first check of a new patient, how long after a medicine "as needed" the next one may follow, fluids, what stops an order.
+- **When the staff apps call a doctor, and how soon a medicine "as needed" may be given again.** Nobody has confirmed the numbers. They follow
+  Indian sources, line by line with what is unsure: [`warning-limits-staff.md`](../docs/findings/warning-limits-staff.md). First the limits for children.
+- On the ward: the first check of a new patient, fluids, what stops an order.
 - The day 3 call: what the desk says when somebody is worse, and when it says 112. Today the 112 sign stands on every call of somebody who got
   worse, those calls come first, and the doctor has them at once.
 - Check-in: the symptoms, the words around 112, and what makes and closes a red flag.
@@ -75,11 +79,13 @@ What a person has to decide or check before real patients use the apps. Clinical
   "Not a diagnosis", "Exactly as on the paper" where a value is corrected, "Log each dose. We count what is left" for a medicine as needed, and how
   many of the last 14 readings are inside the target, where the change of the week is said instead (the drawing shows both).
 - Which check-up is due when, which speciality does it, and the weekly tasks offered to everyone.
-- Ward: the times of the round, what "late" means, both scans before a dose, when vitals call a doctor, what a handover must hold.
-- Theatre: the three stops and their lines. Who may go on with one of them missing.
+- Ward: the times of the round (8 AM, 1 PM, 6 PM, 9 PM), that a new order gives its first dose at once and the next one not before half the usual gap,
+  what "late" means, both scans before a dose, and what a handover must hold (today: what is off, called, not given, due, new, and the shift check).
+- Theatre: the three stops and their lines. Which lines may be answered with "Not needed" (today antibiotic, scan, side). Who may go on with one of them missing.
 - Visits at home: which work needs a doctor's order (today injection, drip and blood sample), the two checks before "Given", the usual ranges
-  outside a ward, that the nurse stays until a doctor has answered, and what may be left out with a reason.
-- Lab: tube order and handling, usual ranges, which values call a doctor at once, what may be signed in one go, and the read-back.
+  outside a ward, that the nurse stays until a doctor has answered, who else may be told (today 112, or the patient said no), when a value that is off
+  but not dangerous can wait, and what may be left out with a reason.
+- Lab: tube order and handling, which tests share a tube, usual ranges (samples, for grown-ups only, none for children), which values call a doctor at once, what may be signed in one go, and the read-back.
 - Research: the six pages (`contract/fixtures/care/listResearch.json`). The papers are real, the words are ours and nobody has checked them. Above
   all the lines under "Ask first", the grade copied for each answer, and which illnesses on a Medical ID a page fits. Who signs a page, and how many
   a week: [`daily-read.md`](../docs/findings/daily-read.md).
@@ -103,7 +109,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 - A family member who signs for an admission, and a police case (MLC): what has to be written down, who is told, who may see it.
 - Returns at the counter (sealed, no fridge, last 7 days, never back on the shelf), sales without a prescription, and which medicines stand in
   the group of the controlled ones.
-- Admission: what may come later in an emergency, police cases, the wording of the consent. An order by phone, read back and signed later.
+- Admission: what may come later in an emergency, police cases, the wording of the consent. An order by phone, on a ward and at a home: who signs it
+  later and by when.
 - Before an operation: which words the talk with the patient needs, and that the patient has signed.
 - Small lines taken off the staff screens, if one of them has to be there: "Every search is written down", "Audio is deleted once you sign" after a yes
   at check-in (it stays where the doctor asks), "A signed prescription never changes", "Kept for 3 years" on the register.
