@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:emd_data/emd_data.dart';
+import 'package:emd_data/emd_data.dart' hide recordsProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -8,8 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/comer.dart';
 import '../../../shared/patient_words.dart';
-import '../../../shared/person_fields.dart';
+import '../../../shared/records.dart';
 
 extension QueueWords on BuildContext {
   /// What the desk has to know of somebody in the queue: why they came, and in amber an open fee and that they are not here yet.
@@ -136,7 +137,7 @@ class _WalkInSheet extends ConsumerStatefulWidget {
 }
 
 class _WalkInSheetState extends ConsumerState<_WalkInSheet> with Busy {
-  final _person = NewPerson();
+  final _who = Comer();
   String _reason = '';
 
   /// The same on every try, so that an answer that got lost does not put somebody in the queue twice.
@@ -144,20 +145,19 @@ class _WalkInSheetState extends ConsumerState<_WalkInSheet> with Busy {
   bool _tried = false;
 
   Future<void> _add() async {
-    if (_person.gaps.isNotEmpty) return setState(() => _tried = true);
+    if (!_who.ready(ref.read(recordsProvider).value ?? const [])) {
+      _who.showQuestion();
+      return setState(() => _tried = true);
+    }
     late QueuedVisit added;
-    final p = _person, name = p.name.trim(), reason = _reason.trim();
-    final who = AddWalkInRequest(
-      name: name,
-      phone: p.fullPhone,
-      age: p.years,
-      sex: PatientSex.fromJson(p.sex),
-      guardian: p.isChild ? p.guardian.trim() : null,
-      reason: reason.isEmpty ? null : reason,
-    );
-    final done = await attempt(() async => added = await ref.read(clinicRepository).addWalkIn(who, key: _key));
+    final p = _who.fresh, guardian = _who.known == null && p.isChild ? p.guardian.trim() : null;
+    final reason = _reason.trim();
+    final done = await attempt(() async {
+      final file = await _who.file(ref);
+      added = await ref.queueUp(file, guardian: guardian, reason: reason.isEmpty ? null : reason, key: _key);
+    });
     if (!done || !mounted) return;
-    context.toast(context.words.dayInQueue(name, context.say.time(added.startsAt)));
+    context.toast(context.words.dayInQueue(added.name ?? '', context.say.time(added.startsAt)));
     context.closeSheet<void>();
   }
 
@@ -171,7 +171,7 @@ class _WalkInSheetState extends ConsumerState<_WalkInSheet> with Busy {
       foot: [EmdButton(w.dayAddToQueue, onPressed: busy ? null : _add)],
       children: [
         if (free != null) ...[EmdBig(context.say.time(free), over: w.dayNextFree), const Gap()],
-        PersonFields(_person, gaps: _tried ? _person.gaps : const {}, onChanged: _typed),
+        ComerFields(_who, tried: _tried, onChanged: _typed),
         const Gap(),
         EmdField(
           w.dayReason,

@@ -6,7 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/danger_line.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/people.dart';
 import '../../shared/vitals.dart';
 import 'consult_controller.dart';
 import 'widgets/allergy_row.dart';
@@ -87,6 +89,7 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
   List<Widget> _medicines(BuildContext context, ClinicVisit visit) {
     final w = context.words, a = visit.allergies, lines = visit.draft.medicines, stops = whatStops(visit);
     return [
+      DangerLine(personOf(visit.patientId)),
       EmdRow(
         context.patientName(visit.name),
         lead: PatientFace(visit.name),
@@ -127,7 +130,7 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
       DraftProblemCode.changeNotConfirmed => w.consultChangedMany(many),
       DraftProblemCode.allergyHit => w.consultCannotStay(many),
       DraftProblemCode.medicineTwice => w.consultTwice,
-      DraftProblemCode.allergyNotChecked => w.consultUncheckedMany(many),
+      DraftProblemCode.allergyNotChecked || DraftProblemCode.medicineNotChecked => w.consultUncheckedMany(many),
       DraftProblemCode.allergiesNotAsked => w.consultAllergiesFirst,
     };
   }

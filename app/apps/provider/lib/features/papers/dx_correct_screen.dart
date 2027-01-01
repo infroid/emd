@@ -1,4 +1,4 @@
-import 'package:emd_data/emd_data.dart';
+import 'package:emd_data/emd_data.dart' hide recordsProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -10,6 +10,7 @@ import '../../shared/care_page.dart';
 import '../../shared/line_form.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/prescription_words.dart';
+import '../../shared/records.dart';
 import '../../shared/signed_rx.dart';
 
 /// Something on a signed prescription was wrong. The correction is signed as a version of its own, and everybody who has the old one is
@@ -72,7 +73,17 @@ class _DxCorrectScreenState extends ConsumerState<DxCorrectScreen> with Busy {
       nextVisitInDays: now.nextVisitInDays,
       why: w.papersWrong(_why!),
     );
-    if (!await attempt(() => ref.read(signedRxProvider.notifier).correct(rx.id, version)) || !mounted) return;
+    final off = [
+      for (final (was, _) in _lines!)
+        if (was != null && !version.medicines.any((m) => sameMedicine(m.name, was.name))) was.name,
+    ];
+    final done = await attempt(() async {
+      await ref.read(signedRxProvider.notifier).correct(rx.id, version);
+      for (final name in off) {
+        await ref.read(filesProvider.notifier).stop(rx.person, name);
+      }
+    });
+    if (!done || !mounted) return;
     context
       ..toast(w.papersNewVersion(number))
       ..back<void>();

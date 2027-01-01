@@ -10,7 +10,9 @@ import '../../app/words.dart';
 import '../../shared/admissions.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import '../../shared/danger_line.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/people.dart';
 import '../../shared/role.dart';
 import 'consult_controller.dart';
 import 'listening.dart';
@@ -106,6 +108,7 @@ class _DxConsultScreenState extends ConsumerState<DxConsultScreen> with Busy {
           : [
               Pane(
                 [
+                  DangerLine(personOf(visit.patientId)),
                   EmdSlab(children: [AllergyRow(visit), if (visit.isChild) ChildRow(visit)]),
                   const Gap(),
                   ListenDial(visit, ear, onPressed: busy ? null : _flip),

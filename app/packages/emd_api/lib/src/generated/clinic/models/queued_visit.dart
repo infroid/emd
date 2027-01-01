@@ -8,6 +8,9 @@ class QueuedVisit {
   const QueuedVisit({
     /// Id of the visit
     required this.id,
+
+    /// The file of this patient, the only thing that says who it is: two people can share a name or a phone. Left out: no file yet
+    this.patientId,
     required this.startsAt,
 
     /// Left out: a walk-in whose name nobody has asked yet
@@ -35,6 +38,7 @@ class QueuedVisit {
 
   factory QueuedVisit.fromJson(Map<String, Object?> json) => QueuedVisit(
     id: json["id"] as String,
+    patientId: json.containsKey("patientId") ? json["patientId"] as String : null,
     startsAt: DateTime.parse(json["startsAt"] as String).toUtc(),
     name: json.containsKey("name") ? json["name"] as String : null,
     age: json.containsKey("age") ? json["age"] as int : null,
@@ -53,6 +57,9 @@ class QueuedVisit {
 
   /// Id of the visit
   final String id;
+
+  /// The file of this patient, the only thing that says who it is: two people can share a name or a phone. Left out: no file yet
+  final String? patientId;
 
   final DateTime startsAt;
 
@@ -82,6 +89,7 @@ class QueuedVisit {
 
   static const _knownKeys = <String>{
     "id",
+    "patientId",
     "startsAt",
     "name",
     "age",
@@ -100,6 +108,7 @@ class QueuedVisit {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "id": this.id,
+    if (this.patientId != null) "patientId": this.patientId,
     "startsAt": this.startsAt.toUtc().toIso8601String(),
     if (this.name != null) "name": this.name,
     if (this.age != null) "age": this.age,

@@ -11,9 +11,9 @@ import '../../../shared/order_form.dart';
 import '../../../shared/orders.dart';
 import '../../../shared/patient_words.dart';
 import '../../../shared/role.dart';
+import '../../../shared/stays.dart';
 import '../../../shared/vitals.dart';
 import '../../../shared/ward.dart';
-import '../stay_controller.dart';
 import 'order_acts.dart';
 
 /// One patient in a bed, for the doctor: is something wrong, how did it go since yesterday, what is ordered.
@@ -23,7 +23,7 @@ class StayView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, s = ref.watch(staysProvider).requireValue.firstWhere((s) => s.bed == bed);
+    final w = context.words, s = ref.watch(roundProvider).requireValue.firstWhere((s) => s.bed == bed);
     final a = allergiesOf(ref.watch(wardProvider).value?.where((b) => b.no == bed).firstOrNull?.allergy);
     final orders = [...?ref.watch(wardOrdersProvider).value?.where((o) => o.bed == bed)];
     final note = ref.watch(wardNotesProvider).value?.where((n) => n.bed == bed).firstOrNull;
@@ -106,14 +106,14 @@ class _StayActsState extends ConsumerState<StayActs> with Busy {
       (_) => WardNoteSheet(widget.bed, title: w.patientsRoundNote, without: w.patientsNothingNew),
     );
     if (noted != true || !mounted) return;
-    if (await attempt(() => ref.read(staysProvider.notifier).seen(widget.bed)) && mounted) {
+    if (await attempt(() => ref.read(roundProvider.notifier).seen(widget.bed)) && mounted) {
       context.toast(w.patientsNoted);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, s = ref.watch(staysProvider).requireValue.firstWhere((s) => s.bed == widget.bed);
+    final w = context.words, s = ref.watch(roundProvider).requireValue.firstWhere((s) => s.bed == widget.bed);
     final all = ref.watch(wardOrdersProvider).value ?? const <WardOrder>[];
     final unsigned = all.where((o) => o.bed == widget.bed && o.state == OrderState.unsigned).length;
     if (unsigned > 0) return EmdButton(w.patientsSignOrders(unsigned), onPressed: busy ? null : _sign);

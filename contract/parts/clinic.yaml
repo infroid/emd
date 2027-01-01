@@ -119,6 +119,27 @@ paths:
           description: The visit with its transcript and its draft
           content: { application/json: { schema: { $ref: "#/components/schemas/ClinicVisit" } } }
         default: { $ref: "common.yaml#/components/responses/Problem" }
+  /clinics/{clinicId}/visits/{visitId}/patient:
+    put:
+      operationId: identifyPatient
+      tags: [clinic]
+      summary: Say who the patient of a visit is
+      description: |
+        For somebody who walked in and whose name nobody has asked yet. Without a name and an age nothing can be signed. With `patientId`
+        the visit gets the allergies and the history that the clinic has, unless somebody asked about allergies in this visit already.
+        Codes: `clinic_not_found`, `visit_not_found`, `visit_signed`, `patient_known` (the visit has a file already), `invalid_fields` with
+        `fields` holding `required` (name) or `invalid` (age).
+      parameters:
+        - { name: clinicId, in: path, required: true, schema: { type: string } }
+        - { name: visitId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/IdentifyPatientRequest" } } }
+      responses:
+        "200":
+          description: The visit with its patient
+          content: { application/json: { schema: { $ref: "#/components/schemas/ClinicVisit" } } }
+        default: { $ref: "common.yaml#/components/responses/Problem" }
   /clinics/{clinicId}/visits/{visitId}/allergies:
     put:
       operationId: recordAllergies
@@ -169,8 +190,8 @@ paths:
         Only the doctor can do this, after seeing every line. It cannot be taken back. The patient gets the link to the visit, the next
         visit is booked, the audio is deleted, and the visit leaves the queue and counts as seen.
         Codes, in this order: `clinic_not_found`, `visit_not_found`, `not_the_doctor` (the person signed in is not the doctor of this
-        visit), `visit_signed`, `draft_changed` (not the version that was on the screen, so show the draft again), then the codes of
-        `DraftProblemCode`. After each of them nothing was signed or sent.
+        visit), `visit_signed`, `draft_changed` (not the version that was on the screen, so show the draft again),
+        `patient_not_known` (no name or no age, see `identifyPatient`), then the codes of `DraftProblemCode`. After each of them nothing was signed or sent.
       parameters:
         - { name: clinicId, in: path, required: true, schema: { type: string } }
         - { name: visitId, in: path, required: true, schema: { type: string } }
@@ -610,6 +631,7 @@ components:
       required: [id, startsAt, bookedBy, here]
       properties:
         id: { type: string, description: Id of the visit }
+        patientId: { type: string, description: "The file of this patient, the only thing that says who it is: two people can share a name or a phone. Left out: no file yet" }
         startsAt: { type: string, format: date-time }
         name: { type: string, description: "Left out: a walk-in whose name nobody has asked yet" }
         age: { type: integer }
@@ -638,12 +660,23 @@ components:
       description: "The app asks for all of it but the reason. Only the name is needed here, for somebody who cannot tell more"
       required: [name]
       properties:
+        patientId: { type: string, description: "Somebody on file: the visit starts with the allergies and the history that the clinic has" }
         name: { type: string }
         phone: { type: string, description: With the country code and no spaces }
         age: { type: integer, minimum: 0, maximum: 120 }
         sex: { $ref: "#/components/schemas/PatientSex" }
         guardian: { type: string, description: "Who is with a child" }
         reason: { type: string }
+    IdentifyPatientRequest:
+      type: object
+      description: |
+        Who the patient of a visit is. In an emergency where nobody can say it, the name is "Unknown man" or the like, and the age is a guess
+      required: [name, age, sex]
+      properties:
+        patientId: { type: string, description: "Somebody on file. Left out: no file yet" }
+        name: { type: string }
+        age: { type: integer, minimum: 0, maximum: 120 }
+        sex: { $ref: "#/components/schemas/PatientSex" }
 
     # One visit
     ClinicVisit:
@@ -770,7 +803,7 @@ components:
             Allergies of the patient that no family on the list of the server covers, so no medicine was checked against them. The app names
             them and never says that there is no clash. Empty without a medicine
           items: { type: string }
-        uncheckedSeen: { type: boolean, description: "The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now" }
+        uncheckedSeen: { type: boolean, description: "The doctor has looked at `uncheckedAllergies`, and at each line that is `notKnown`, for the medicines that are on the draft now" }
         problems:
           type: array
           description: What stops the signature. Empty means ready to sign
@@ -800,6 +833,9 @@ components:
         comparedToLast: { $ref: "#/components/schemas/MedicineComparison" }
         change: { $ref: "#/components/schemas/DoseChange" }
         allergyReason: { type: string, description: "Why the doctor gives it in spite of the allergy. It is kept with the prescription" }
+        ingredient: { type: string, description: "What is inside, in the words of the doctor, when the name is not on the list of the server. It is checked too" }
+        notKnown: { type: boolean, description: "Neither the name nor the ingredient is on the list, so nothing was compared. The app says so, and never that there is no clash. Left out: no" }
+        doseReason: { type: string, description: "Why the doctor gives more than the highest dose that the app knows. It is kept with the prescription" }
         bothOnPurpose: { type: boolean, description: "The doctor wants this medicine on two lines. Left out: no" }
     DraftMedicineInput:
       type: object
@@ -813,6 +849,8 @@ components:
             The doctor has seen `change` and says that it is right. It only counts for a line that is sent exactly as the last answer had it.
             Any other line with a change comes back unconfirmed.
         allergyReason: { type: string, description: "Only counts for a line that has its medicine already. Another medicine needs a reason of its own" }
+        ingredient: { type: string, description: "Only counts for the medicine that it was said about" }
+        doseReason: { type: string, description: "Only counts for a line that is sent exactly as the last answer had it" }
         bothOnPurpose: { type: boolean, description: "Only counts while both lines are as the last answer had them" }
     DraftMedicineSource:
       type: string
@@ -899,10 +937,12 @@ components:
         `medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.
         `perDay` is what they come to together, when the server is sure of it.
         `allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.
+        `medicine_not_checked`: the patient has an allergy, and neither the name of the medicine nor its ingredient is on the list. The
+        doctor names the ingredient, or has looked at it: then `uncheckedSeen` is true.
         `allergies_not_asked`: there is a medicine, and nobody has asked about allergies.
         Medicines that do not go together are not checked, and the app says so.
         A clinician has to check these rules, the families and the brands.
-      enum: [nothing_written, line_incomplete, change_not_confirmed, allergy_hit, medicine_twice, allergy_not_checked, allergies_not_asked]
+      enum: [nothing_written, line_incomplete, change_not_confirmed, allergy_hit, medicine_twice, allergy_not_checked, medicine_not_checked, allergies_not_asked]
     SignPrescriptionRequest:
       type: object
       required: [version]
@@ -938,6 +978,7 @@ components:
       required: [id, name, visitedOn, repliedAt, flag, symptoms, startedMedicines, messages]
       properties:
         id: { type: string }
+        patientId: { type: string, description: "The file of the patient. Left out: no file yet" }
         name: { type: string }
         age: { type: integer }
         phone: { type: string, description: "To call them, with the country code and no spaces" }
@@ -1014,6 +1055,7 @@ components:
       required: [id, name, medicine, strength]
       properties:
         id: { type: string }
+        patientId: { type: string, description: "The file of the patient. Left out: no file yet, so nobody can say whether they take it" }
         name: { type: string, description: The patient }
         medicine: { type: string }
         strength: { type: string }

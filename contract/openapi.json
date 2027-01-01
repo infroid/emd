@@ -2311,6 +2311,59 @@
     }
    }
   },
+  "/clinics/{clinicId}/visits/{visitId}/patient": {
+   "put": {
+    "operationId": "identifyPatient",
+    "tags": [
+     "clinic"
+    ],
+    "summary": "Say who the patient of a visit is",
+    "description": "For somebody who walked in and whose name nobody has asked yet. Without a name and an age nothing can be signed. With `patientId`\nthe visit gets the allergies and the history that the clinic has, unless somebody asked about allergies in this visit already.\nCodes: `clinic_not_found`, `visit_not_found`, `visit_signed`, `patient_known` (the visit has a file already), `invalid_fields` with\n`fields` holding `required` (name) or `invalid` (age).\n",
+    "parameters": [
+     {
+      "name": "clinicId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "visitId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IdentifyPatientRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The visit with its patient",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClinicVisit"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/clinics/{clinicId}/visits/{visitId}/allergies": {
    "put": {
     "operationId": "recordAllergies",
@@ -2424,7 +2477,7 @@
      "clinic"
     ],
     "summary": "Sign the prescription and send it to the patient",
-    "description": "Only the doctor can do this, after seeing every line. It cannot be taken back. The patient gets the link to the visit, the next\nvisit is booked, the audio is deleted, and the visit leaves the queue and counts as seen.\nCodes, in this order: `clinic_not_found`, `visit_not_found`, `not_the_doctor` (the person signed in is not the doctor of this\nvisit), `visit_signed`, `draft_changed` (not the version that was on the screen, so show the draft again), then the codes of\n`DraftProblemCode`. After each of them nothing was signed or sent.\n",
+    "description": "Only the doctor can do this, after seeing every line. It cannot be taken back. The patient gets the link to the visit, the next\nvisit is booked, the audio is deleted, and the visit leaves the queue and counts as seen.\nCodes, in this order: `clinic_not_found`, `visit_not_found`, `not_the_doctor` (the person signed in is not the doctor of this\nvisit), `visit_signed`, `draft_changed` (not the version that was on the screen, so show the draft again),\n`patient_not_known` (no name or no age, see `identifyPatient`), then the codes of `DraftProblemCode`. After each of them nothing was signed or sent.\n",
     "parameters": [
      {
       "name": "clinicId",
@@ -10224,6 +10277,10 @@
       "type": "string",
       "description": "Id of the visit"
      },
+     "patientId": {
+      "type": "string",
+      "description": "The file of this patient, the only thing that says who it is: two people can share a name or a phone. Left out: no file yet"
+     },
      "startsAt": {
       "type": "string",
       "format": "date-time"
@@ -10301,6 +10358,10 @@
      "name"
     ],
     "properties": {
+     "patientId": {
+      "type": "string",
+      "description": "Somebody on file: the visit starts with the allergies and the history that the clinic has"
+     },
      "name": {
       "type": "string"
      },
@@ -10322,6 +10383,32 @@
      },
      "reason": {
       "type": "string"
+     }
+    }
+   },
+   "IdentifyPatientRequest": {
+    "type": "object",
+    "description": "Who the patient of a visit is. In an emergency where nobody can say it, the name is \"Unknown man\" or the like, and the age is a guess\n",
+    "required": [
+     "name",
+     "age",
+     "sex"
+    ],
+    "properties": {
+     "patientId": {
+      "type": "string",
+      "description": "Somebody on file. Left out: no file yet"
+     },
+     "name": {
+      "type": "string"
+     },
+     "age": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "sex": {
+      "$ref": "#/components/schemas/PatientSex"
      }
     }
    },
@@ -10678,7 +10765,7 @@
      },
      "uncheckedSeen": {
       "type": "boolean",
-      "description": "The doctor has looked at `uncheckedAllergies` for the medicines that are on the draft now"
+      "description": "The doctor has looked at `uncheckedAllergies`, and at each line that is `notKnown`, for the medicines that are on the draft now"
      },
      "problems": {
       "type": "array",
@@ -10770,6 +10857,18 @@
       "type": "string",
       "description": "Why the doctor gives it in spite of the allergy. It is kept with the prescription"
      },
+     "ingredient": {
+      "type": "string",
+      "description": "What is inside, in the words of the doctor, when the name is not on the list of the server. It is checked too"
+     },
+     "notKnown": {
+      "type": "boolean",
+      "description": "Neither the name nor the ingredient is on the list, so nothing was compared. The app says so, and never that there is no clash. Left out: no"
+     },
+     "doseReason": {
+      "type": "string",
+      "description": "Why the doctor gives more than the highest dose that the app knows. It is kept with the prescription"
+     },
      "bothOnPurpose": {
       "type": "boolean",
       "description": "The doctor wants this medicine on two lines. Left out: no"
@@ -10797,6 +10896,14 @@
      "allergyReason": {
       "type": "string",
       "description": "Only counts for a line that has its medicine already. Another medicine needs a reason of its own"
+     },
+     "ingredient": {
+      "type": "string",
+      "description": "Only counts for the medicine that it was said about"
+     },
+     "doseReason": {
+      "type": "string",
+      "description": "Only counts for a line that is sent exactly as the last answer had it"
      },
      "bothOnPurpose": {
       "type": "boolean",
@@ -11000,7 +11107,7 @@
    },
    "DraftProblemCode": {
     "type": "string",
-    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.\n`medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.\n`perDay` is what they come to together, when the server is sure of it.\n`allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nMedicines that do not go together are not checked, and the app says so.\nA clinician has to check these rules, the families and the brands.\n",
+    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.\n`medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.\n`perDay` is what they come to together, when the server is sure of it.\n`allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.\n`medicine_not_checked`: the patient has an allergy, and neither the name of the medicine nor its ingredient is on the list. The\ndoctor names the ingredient, or has looked at it: then `uncheckedSeen` is true.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nMedicines that do not go together are not checked, and the app says so.\nA clinician has to check these rules, the families and the brands.\n",
     "enum": [
      "nothing_written",
      "line_incomplete",
@@ -11008,6 +11115,7 @@
      "allergy_hit",
      "medicine_twice",
      "allergy_not_checked",
+     "medicine_not_checked",
      "allergies_not_asked"
     ]
    },
@@ -11105,6 +11213,10 @@
     "properties": {
      "id": {
       "type": "string"
+     },
+     "patientId": {
+      "type": "string",
+      "description": "The file of the patient. Left out: no file yet"
      },
      "name": {
       "type": "string"
@@ -11319,6 +11431,10 @@
     "properties": {
      "id": {
       "type": "string"
+     },
+     "patientId": {
+      "type": "string",
+      "description": "The file of the patient. Left out: no file yet, so nobody can say whether they take it"
      },
      "name": {
       "type": "string",

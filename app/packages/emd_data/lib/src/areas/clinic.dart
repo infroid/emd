@@ -85,6 +85,12 @@ class ClinicRepository {
     sharedPatientPageProvider,
   ], () => _api.recordAllergies(clinicId: _clinic, visitId: visitId, body: allergies));
 
+  /// Says who a visit belongs to, when somebody walked in without a name. Refused with `patient_known` when it has a file already.
+  Future<ClinicVisit> identify(String visitId, IdentifyPatientRequest who) => _change([
+    clinicVisitProvider(visitId),
+    clinicDayProvider,
+  ], () => _api.identifyPatient(clinicId: _clinic, visitId: visitId, body: who));
+
   /// Replaces the whole draft. It is saved also with mistakes: what stops the signature comes back in `problems`.
   Future<VisitDraft> saveDraft(String visitId, SaveVisitDraftRequest draft) => _change([
     clinicVisitProvider(visitId),

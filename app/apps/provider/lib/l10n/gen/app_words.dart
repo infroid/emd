@@ -2687,6 +2687,18 @@ abstract class AppWords {
   /// **'For adults only. For a child, type each dose by weight.'**
   String get consultUsualChild;
 
+  /// No description provided for @consultStops.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops'**
+  String get consultStops;
+
+  /// No description provided for @consultGoesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes on as before'**
+  String get consultGoesOn;
+
   /// No description provided for @dayOver.
   ///
   /// In en, this message translates to:
@@ -3274,6 +3286,24 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'With {name}'**
   String dayWith(Object name);
+
+  /// No description provided for @dayNotInFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the file of {name}'**
+  String dayNotInFile(Object name);
+
+  /// No description provided for @dayNotInFileAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Give {medicine} all the same?'**
+  String dayNotInFileAsk(Object medicine);
+
+  /// No description provided for @dayRefillAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, give it'**
+  String get dayRefillAnyway;
 
   /// No description provided for @deskWaiting.
   ///
@@ -10568,7 +10598,7 @@ abstract class AppWords {
   /// No description provided for @patientsShouldBe.
   ///
   /// In en, this message translates to:
-  /// **'Should have come {day}'**
+  /// **'Was due {day}'**
   String patientsShouldBe(Object day);
 
   /// No description provided for @patientsLast.
@@ -11374,6 +11404,42 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'The family is met by a person.'**
   String get patientsMetByPerson;
+
+  /// No description provided for @patientsVisitFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit, {what}'**
+  String patientsVisitFor(Object what);
+
+  /// No description provided for @patientsVisitPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit'**
+  String get patientsVisitPlain;
+
+  /// No description provided for @patientsSeenBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen by {who}, {when}'**
+  String patientsSeenBy(Object who, Object when);
+
+  /// No description provided for @patientsWasTold.
+  ///
+  /// In en, this message translates to:
+  /// **'The patient was told'**
+  String get patientsWasTold;
+
+  /// No description provided for @patientsFromDay.
+  ///
+  /// In en, this message translates to:
+  /// **'from {day}'**
+  String patientsFromDay(Object day);
+
+  /// No description provided for @patientsNewReport.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, not seen yet'**
+  String patientsNewReport(Object name);
 
   /// No description provided for @pharmacyCounter.
   ///
@@ -15610,6 +15676,36 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'One file at a time'**
   String get fileOneOnly;
+
+  /// No description provided for @reportNotAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {value}, not answered yet'**
+  String reportNotAnswered(Object name, Object value);
+
+  /// No description provided for @reportAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Act'**
+  String get reportAnswer;
+
+  /// No description provided for @personKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Same person, or family?'**
+  String get personKnown;
+
+  /// No description provided for @personElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else'**
+  String get personElse;
+
+  /// No description provided for @seenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen today'**
+  String get seenToday;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

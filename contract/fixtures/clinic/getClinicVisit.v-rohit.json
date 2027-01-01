@@ -16,6 +16,36 @@
     "status": "not_asked",
     "names": []
   },
+  "history": {
+    "lastVisitOn": "2026-05-20",
+    "conditions": [
+      "Heart failure",
+      "High BP"
+    ],
+    "medicines": [
+      {
+        "name": "Furosemide",
+        "strength": "40 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning"
+        ],
+        "ongoing": true
+      },
+      {
+        "name": "Ramipril",
+        "strength": "5 mg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "night"
+        ],
+        "ongoing": true
+      }
+    ],
+    "readings": []
+  },
   "recordedSeconds": 0,
   "transcript": [],
   "offeredDiagnoses": [],

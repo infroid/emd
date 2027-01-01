@@ -5,7 +5,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 import 'check_in_answer.dart';
 import 'check_in_symptom.dart';
 
-abstract final class _Scalar801 {
+abstract final class _Scalar815 {
   static mapped1.Day read(Object? value) {
     if (!_matches31(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -36,7 +36,7 @@ class MyVisitCheckIn {
   });
 
   factory MyVisitCheckIn.fromJson(Map<String, Object?> json) => MyVisitCheckIn(
-    dueOn: _Scalar801.read(json["dueOn"]),
+    dueOn: _Scalar815.read(json["dueOn"]),
     symptoms: (json["symptoms"] as List<Object?>).map((item) => CheckInSymptom.fromJson(item)).toList(),
     answer: json.containsKey("answer") ? CheckInAnswer.fromJson(json["answer"] as Map<String, Object?>) : null,
     additionalProperties: {
@@ -61,7 +61,7 @@ class MyVisitCheckIn {
   Map<String, Object?> toJson() => {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
-    "dueOn": _Scalar801.write(this.dueOn),
+    "dueOn": _Scalar815.write(this.dueOn),
     "symptoms": this.symptoms.map((item) => item.toJson()).toList(),
     if (this.answer != null) "answer": this.answer?.toJson(),
   };

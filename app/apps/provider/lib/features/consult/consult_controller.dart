@@ -99,6 +99,23 @@ class DraftEdit {
   );
 }
 
+/// The medicines that the doctor has taken off the draft of a visit. What the patient took until now stops with the signature.
+final takenOffProvider = NotifierProvider.family<TakenOff, Set<String>, String>(TakenOff.new);
+
+class TakenOff extends Notifier<Set<String>> {
+  TakenOff(this.visitId);
+  final String visitId;
+  @override
+  Set<String> build() => const {};
+  void add(String medicine) => state = {...state, medicine};
+
+  /// What is on the draft again was not taken off.
+  Set<String> outOf(List<DraftMedicine> lines) => {
+    for (final name in state)
+      if (!lines.any((l) => sameMedicine(l.medicine.name, name))) name,
+  };
+}
+
 extension ChangeDraft on WidgetRef {
   /// Changes the draft as it is now and saves it. A recording may have brought new lines since the sheet was opened.
   Future<VisitDraft> changeDraft(String visitId, void Function(DraftEdit edit) change) async {

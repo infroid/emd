@@ -63,6 +63,7 @@ class _MedicineSheetState extends ConsumerState<_MedicineSheet> with Busy {
 
   Future<void> _remove(DraftMedicine line) async {
     if (!await attempt(() => ref.changeDraft(widget.visitId, (d) => d.remove(line.id))) || !mounted) return;
+    ref.read(takenOffProvider(widget.visitId).notifier).add(line.medicine.name);
     context.toast(context.words.consultRemoved(line.medicine.name), icon: EmdIcons.trash3);
     context.closeSheet<void>();
   }

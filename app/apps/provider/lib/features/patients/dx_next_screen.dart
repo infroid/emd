@@ -12,8 +12,8 @@ import '../../shared/chart.dart';
 import '../../shared/order_form.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/role.dart';
+import '../../shared/stays.dart';
 import 'dx_discharge_screen.dart';
-import 'stay_controller.dart';
 
 /// What happens next with somebody in a bed: home, another ward, another doctor, another hospital, or the end.
 class DxNextScreen extends ConsumerWidget {
@@ -24,13 +24,13 @@ class DxNextScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, s = ref.watch(staysProvider).value?.where((s) => s.bed == id).firstOrNull;
+    final w = context.words, s = ref.watch(roundProvider).value?.where((s) => s.bed == id).firstOrNull;
     void paper(LeaveKind kind) => context.open('dxDischarge', {'id': id, 'kind': kind.name});
     return CarePage(
       w.patientsNext,
       sub: s == null ? null : '${w.patientsBed(id)}, ${s.name}',
-      value: ref.watch(staysProvider),
-      retry: () => ref.invalidate(staysProvider),
+      value: ref.watch(roundProvider),
+      retry: () => ref.invalidate(roundProvider),
       panes: (context, _) => [
         if (s == null)
           Pane([EmdEmpty(w.patientsNoBeds, obj: Obj.bed)])

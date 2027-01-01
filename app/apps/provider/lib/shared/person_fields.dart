@@ -33,7 +33,14 @@ class NewPerson {
 
 /// The four fields, and who is with a child.
 class PersonFields extends StatelessWidget {
-  const PersonFields(this.person, {super.key, required this.gaps, required this.onChanged, this.askPhone = true});
+  const PersonFields(
+    this.person, {
+    super.key,
+    required this.gaps,
+    required this.onChanged,
+    this.askPhone = true,
+    this.onPhone,
+  });
   final NewPerson person;
 
   /// Shown as missing. Empty until somebody tried to save.
@@ -42,6 +49,9 @@ class PersonFields extends StatelessWidget {
 
   /// Not asked again when the phone number was typed before.
   final bool askPhone;
+
+  /// Comes under the phone number: who has this number already.
+  final Widget? onPhone;
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +82,7 @@ class PersonFields extends StatelessWidget {
             error: missing('phone', w.personPhoneNeeded),
             onChanged: (t) => set(() => p.phone = t),
           ),
+        ?onPhone,
         EmdField(
           w.personAge,
           start: p.age,

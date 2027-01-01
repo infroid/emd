@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
-import 'records_controller.dart';
+import '../../shared/records.dart';
 import 'widgets/record_view.dart';
 import 'widgets/start_visit.dart';
 
@@ -16,7 +16,7 @@ class DxPatientScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => CarePage(
     context.words.patientsRecord,
     value: ref.watch(recordsProvider),
-    retry: () => ref.invalidate(recordsProvider),
+    retry: ref.reloadRecords,
     panes: (context, all) {
       final p = all.where((p) => p.id == id).firstOrNull;
       return [

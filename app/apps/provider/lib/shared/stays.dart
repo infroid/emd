@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/sample_desk.dart';
+import 'sample_desk.dart';
 
 /// Somebody who lies on a ward and belongs to this doctor.
 @immutable
@@ -36,8 +36,8 @@ class Stay {
   final List<(String name, double value, String shown, double lo, double hi)> signs;
   final List<double> oxygen;
 
-  Stay copyWith({bool? seen, bool? leaving, String? news}) => Stay(
-    bed,
+  Stay copyWith({String? bed, bool? seen, bool? leaving, String? news}) => Stay(
+    bed ?? this.bed,
     name,
     age,
     sex,
@@ -52,10 +52,11 @@ class Stay {
   );
 }
 
-final staysProvider = AsyncNotifierProvider<StaysKeeper, List<Stay>>(StaysKeeper.new);
+/// The round of this doctor. The bill of a stay is in `bills.dart`.
+final roundProvider = AsyncNotifierProvider<RoundKeeper, List<Stay>>(RoundKeeper.new);
 
 /// The lines, medicines and values are samples. Each hospital sets its own lines. For a clinician to confirm.
-class StaysKeeper extends SampleDesk<List<Stay>> {
+class RoundKeeper extends SampleDesk<List<Stay>> {
   @override
   List<Stay> filled() => const [
     Stay(
@@ -113,6 +114,10 @@ class StaysKeeper extends SampleDesk<List<Stay>> {
   List<Stay> empty() => const [];
 
   Future<void> seen(String bed) => change((all) => all.withOne((s) => s.bed == bed, (s) => s.copyWith(seen: true)));
+
+  /// Another bed: the patient stays on the round.
+  Future<void> move(String from, String to) =>
+      change((all) => all.withOne((s) => s.bed == from, (s) => s.copyWith(bed: to)));
 
   /// The doctor has signed the paper: this patient goes.
   Future<void> leaves(String bed, String news) =>

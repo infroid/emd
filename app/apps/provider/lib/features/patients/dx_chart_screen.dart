@@ -5,7 +5,7 @@ import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/chart.dart';
 import '../../shared/chart_view.dart';
-import 'stay_controller.dart';
+import '../../shared/stays.dart';
 
 /// Results, what was given, fluids and notes of one bed.
 class DxChartScreen extends ConsumerWidget {
@@ -17,7 +17,7 @@ class DxChartScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => CarePage(
-    ref.watch(staysProvider).value?.where((s) => s.bed == id).firstOrNull?.name ?? context.words.chart,
+    ref.watch(roundProvider).value?.where((s) => s.bed == id).firstOrNull?.name ?? context.words.chart,
     sub: context.words.patientsBed(id),
     value: ref.watch(bedReportsProvider),
     retry: () => ref.invalidate(bedReportsProvider),

@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -6,8 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/records.dart';
 import '../../shared/reports.dart';
-import 'records_controller.dart';
 import 'widgets/add_patient_sheet.dart';
 import 'widgets/record_view.dart';
 import 'widgets/start_visit.dart';
@@ -40,7 +41,7 @@ class _DxPatientsScreenState extends ConsumerState<DxPatientsScreen> with Picks 
       w.patientsTitle,
       root: true,
       value: ref.watch(recordsProvider),
-      retry: () => ref.invalidate(recordsProvider),
+      retry: ref.reloadRecords,
       acts: [
         Act(
           reports == 0 ? w.patientsReports : w.patientsReportsNew(reports),
@@ -67,6 +68,12 @@ class _DxPatientsScreenState extends ConsumerState<DxPatientsScreen> with Picks 
           for (final p in all)
             if ((_show == _Show.all || p.lateBack) && p.answersTo(_search)) p,
         ];
+        // who was seen today is done: they stay out of the way until somebody looks for them
+        final today = context.say.now.indiaDay, folds = _show == _Show.all && _search.trim().isEmpty;
+        final seen = [
+          for (final p in shown)
+            if (folds && p.last == today) p,
+        ];
         final open = all.where((p) => p.id == picked).firstOrNull ?? shown.firstOrNull ?? all.first;
         return [
           Pane([
@@ -84,28 +91,41 @@ class _DxPatientsScreenState extends ConsumerState<DxPatientsScreen> with Picks 
             const Gap(),
             if (shown.isEmpty)
               EmdEmpty(w.patientsNoMatch, obj: Obj.people, action: w.patientsAdd, onAction: _add)
-            else
+            else if (shown.length > seen.length)
               EmdSlab(
                 children: [
                   for (final p in shown)
-                    EmdRow(
-                      '${p.name}, ${p.age}',
-                      lead: PatientFace(p.name),
-                      sub: p.lateBack
-                          ? w.patientsShouldBe(p.back!)
-                          : p.about.isEmpty
-                          ? (p.last == null ? w.patientsNew : w.patientsLast(p.last!))
-                          : p.about.join(', '),
-                      subTone: p.lateBack ? Tone.warn : Tone.muted,
-                      picked: context.wide ? p == open : null,
-                      onPressed: () => pick(p.id, 'dxPatient'),
-                    ),
+                    if (!seen.contains(p)) _row(context, p, open),
+                ],
+              ),
+            if (seen.isNotEmpty)
+              EmdMore(
+                '${w.seenToday}, ${seen.length}',
+                open: shown.length == seen.length,
+                children: [
+                  EmdSlab(children: [for (final p in seen) _row(context, p, open)]),
                 ],
               ),
           ], width: 400),
           Pane([RecordView(open)], phone: false, foot: [StartVisit(open)]),
         ];
       },
+    );
+  }
+
+  Widget _row(BuildContext context, PatientRecord p, PatientRecord open) {
+    final w = context.words;
+    return EmdRow(
+      '${p.name}, ${p.age}',
+      lead: PatientFace(p.name),
+      sub: p.lateBack
+          ? w.patientsShouldBe(context.say.date(p.back!))
+          : p.about.isEmpty
+          ? (p.last == null ? w.patientsNew : w.patientsLast(context.say.date(p.last!)))
+          : p.about.join(', '),
+      subTone: p.lateBack ? Tone.warn : Tone.muted,
+      picked: context.wide ? p.id == open.id : null,
+      onPressed: () => pick(p.id, 'dxPatient'),
     );
   }
 }

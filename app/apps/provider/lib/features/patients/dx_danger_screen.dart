@@ -8,8 +8,9 @@ import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
+import '../../shared/prescription_words.dart';
+import '../../shared/records.dart';
 import '../../shared/reports.dart';
-import 'records_controller.dart';
 
 /// A value that cannot wait. It stays on Today until the doctor has written what was done. From which value on a lab calls is for a
 /// clinician to confirm.
@@ -70,7 +71,7 @@ class _DxDangerScreenState extends ConsumerState<DxDangerScreen> with Busy {
               EmdRow(
                 p == null ? r.patient : '${p.name}, ${p.age}',
                 lead: PatientFace(r.patient),
-                sub: p == null ? null : [...p.about, for (final m in p.medicines) m.$1].join(', '),
+                sub: p == null ? null : [...p.about, for (final t in p.taken) t.medicine.fullName].join(', '),
                 onPressed: p == null ? null : () => context.open('dxPatient', {'id': p.id}),
               ),
               const Gap.s(),

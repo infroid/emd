@@ -10,6 +10,7 @@
   "queue": [
     {
       "id": "v-arjun",
+      "patientId": "pt-arjun",
       "startsAt": "2026-06-12T07:45:00Z",
       "name": "Arjun Mehta",
       "age": 34,
@@ -20,6 +21,7 @@
     },
     {
       "id": "v-sunita",
+      "patientId": "pt-sunita",
       "startsAt": "2026-06-12T07:30:00Z",
       "name": "Sunita Deshmukh",
       "age": 52,
@@ -30,6 +32,7 @@
     },
     {
       "id": "v-kavya",
+      "patientId": "pt-kavya",
       "startsAt": "2026-06-12T08:00:00Z",
       "name": "Kavya Rao",
       "age": 8,
@@ -54,6 +57,7 @@
     },
     {
       "id": "v-rohit",
+      "patientId": "pt-rohit",
       "startsAt": "2026-06-12T08:30:00Z",
       "name": "Rohit Joshi",
       "age": 61,

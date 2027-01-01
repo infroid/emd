@@ -817,6 +817,8 @@
   "consultUsualAdded": "{n, plural, =1{1 medicine added} other{{n} medicines added}}",
   "consultUsualDrop": "Take off the list",
   "consultUsualChild": "For adults only. For a child, type each dose by weight.",
+  "consultStops": "Stops",
+  "consultGoesOn": "Goes on as before",
   "dayOver": "{date}, {seen} seen, {waiting} waiting",
   "@dayOver": {
     "placeholders": {
@@ -1225,6 +1227,9 @@
   },
   "dayOutpatients": "Outpatients",
   "dayWith": "With {name}",
+  "dayNotInFile": "Not in the file of {name}",
+  "dayNotInFileAsk": "Give {medicine} all the same?",
+  "dayRefillAnyway": "Yes, give it",
   "deskWaiting": "waiting",
   "deskSeen": "seen",
   "deskDue": "due",
@@ -2994,7 +2999,7 @@
   "patientsAll": "All",
   "patientsLateBack": "Did not come back {n}",
   "patientsNoMatch": "No one found",
-  "patientsShouldBe": "Should have come {day}",
+  "patientsShouldBe": "Was due {day}",
   "patientsLast": "Last here {day}",
   "patientsShared": "Home readings",
   "patientsTakes": "Takes now",
@@ -3147,6 +3152,18 @@
   "patientsNoteSigned": "The note is signed",
   "patientsNoteSignedAt": "Signed {when}",
   "patientsMetByPerson": "The family is met by a person.",
+  "patientsVisitFor": "Visit, {what}",
+  "patientsVisitPlain": "Visit",
+  "patientsSeenBy": "Seen by {who}, {when}",
+  "@patientsSeenBy": {
+    "placeholders": {
+      "who": {},
+      "when": {}
+    }
+  },
+  "patientsWasTold": "The patient was told",
+  "patientsFromDay": "from {day}",
+  "patientsNewReport": "{name}, not seen yet",
   "pharmacyCounter": "Counter",
   "pharmacyWards": "From the wards",
   "pharmacyWardsAsk": "{n, plural, =1{1 ward waits} other{{n} wards wait}}",
@@ -4095,5 +4112,16 @@
       }
     }
   },
-  "fileOneOnly": "One file at a time"
+  "fileOneOnly": "One file at a time",
+  "reportNotAnswered": "{name} {value}, not answered yet",
+  "@reportNotAnswered": {
+    "placeholders": {
+      "name": {},
+      "value": {}
+    }
+  },
+  "reportAnswer": "Act",
+  "personKnown": "Same person, or family?",
+  "personElse": "Somebody else",
+  "seenToday": "Seen today"
 }

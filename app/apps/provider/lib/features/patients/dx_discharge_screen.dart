@@ -8,7 +8,7 @@ import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/leavers.dart';
 import '../../shared/orders.dart';
-import 'stay_controller.dart';
+import '../../shared/stays.dart';
 import 'widgets/leave_lines.dart';
 
 export 'widgets/leave_lines.dart' show LeaveKind;
@@ -46,7 +46,7 @@ class _DxDischargeScreenState extends ConsumerState<DxDischargeScreen> with Busy
   Future<void> _sign(Stay s) async {
     final news = context.words.patientsLeaveNews(widget.kind.name);
     final ok = await attempt(() async {
-      await ref.read(staysProvider.notifier).leaves(s.bed, news);
+      await ref.read(roundProvider.notifier).leaves(s.bed, news);
       final leavers = ref.read(leaversProvider.notifier);
       await leavers.add(s.bed, s.name);
       await leavers.clear(s.bed, HoldKind.summary);
@@ -56,7 +56,7 @@ class _DxDischargeScreenState extends ConsumerState<DxDischargeScreen> with Busy
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, s = ref.watch(staysProvider).value?.where((s) => s.bed == widget.id).firstOrNull;
+    final w = context.words, s = ref.watch(roundProvider).value?.where((s) => s.bed == widget.id).firstOrNull;
     ref.watch(leaversProvider);
     final running = ref
         .watch(wardOrdersProvider)
@@ -66,8 +66,8 @@ class _DxDischargeScreenState extends ConsumerState<DxDischargeScreen> with Busy
     return CarePage(
       w.patientsPaper(widget.kind.name),
       sub: s == null ? w.patientsBed(widget.id) : '${w.patientsBed(widget.id)}, ${s.name}, ${s.age}',
-      value: ref.watch(staysProvider),
-      retry: () => ref.invalidate(staysProvider),
+      value: ref.watch(roundProvider),
+      retry: () => ref.invalidate(roundProvider),
       panes: (context, _) => [
         if (s == null)
           Pane([EmdEmpty(w.patientsNoBeds, obj: Obj.bed)])

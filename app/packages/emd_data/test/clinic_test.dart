@@ -122,6 +122,42 @@ void main() {
     expect((await h.load(clinicDayProvider)).nextFreeAt, DateTime.utc(2026, 6, 12, 9, 45));
   });
 
+  test('somebody on file starts the visit with what the clinic knows', () async {
+    const meena = AddWalkInRequest(patientId: 'pt-meena', name: 'Meena Joshi', age: 45, sex: PatientSex.female);
+    final queued = await clinic.addWalkIn(meena, key: 'k'), opened = await visit(queued.id);
+    expect((queued.patientId, opened.patientId), ('pt-meena', 'pt-meena'));
+    expect(opened.allergies.status, AllergyStatus.noneKnown);
+    expect(opened.history!.medicines.single.name, 'Levothyroxine');
+    expect(opened.history!.lastVisitOn, Day(2026, 6, 5));
+    expect((opened.signedAt, opened.draft.medicines.length), (null, 0), reason: 'a new visit, not the old one');
+  });
+
+  test('a second visit on the same day knows what was signed in the first', () async {
+    final ready = await readyDraft();
+    await sign('v-sunita', ready.version);
+    const sunita = AddWalkInRequest(patientId: 'pt-sunita', name: 'Sunita Deshmukh');
+    final again = await visit((await clinic.addWalkIn(sunita, key: 'k')).id);
+    expect(again.allergies.names, ['penicillin']);
+    expect(again.history!.medicines.map((m) => m.name), ['Metformin', 'Glimepiride', 'Telmisartan']);
+  });
+
+  test('nothing is signed for somebody without a name and an age', () async {
+    final draft = await clinic.saveDraft('v-walkin', _draft(const [], advice: 'Rest'));
+    await expectLater(sign('v-walkin', draft.version), refused('patient_not_known'));
+    const who = IdentifyPatientRequest(patientId: 'pt-meena', name: 'Meena Joshi', age: 45, sex: PatientSex.female);
+    final known = await clinic.identify('v-walkin', who);
+    expect((known.name, known.age, known.allergies.status), ('Meena Joshi', 45, AllergyStatus.noneKnown));
+    expect(known.draft.advice, 'Rest', reason: 'what was written stays');
+    final day = await h.load(clinicDayProvider), place = day.queue.firstWhere((v) => v.id == 'v-walkin');
+    expect((place.name, place.patientId), ('Meena Joshi', 'pt-meena'));
+    await expectLater(clinic.identify('v-walkin', who), refused('patient_known'));
+    await expectLater(
+      clinic.identify('v-arjun', const IdentifyPatientRequest(name: 'Another', age: 30, sex: PatientSex.male)),
+      refused('patient_known'),
+    );
+    expect((await sign('v-walkin', known.draft.version)).signedAt, isNotNull);
+  });
+
   test('somebody who is here can go first, the others keep their order', () async {
     final day = await clinic.takeNext('v-kavya');
     expect(day.queue.map((v) => v.id), ['v-kavya', 'v-sunita', 'v-arjun', 'v-walkin', 'v-rohit']);
