@@ -9,7 +9,7 @@ import json
 import numpy as np
 from inner import laid
 from labyrinth import RINGS, fields
-from organs import Man, ear_canal
+from organs import Man, ear_canal, heart_vessels
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
@@ -150,6 +150,18 @@ def eye(name: str):
 def right_ventricle(b, v, f, mid, who):
     """The wall of both lower rooms is one piece in the archive. A spot belongs to the room that it covers."""
     return (who == 0) & (near(b, mid, "^cavity of right ventricle$") < near(b, mid, "^cavity of left ventricle$"))
+
+
+def on_the_heart(kind: str):
+    """The vessels lie on it as loose pieces, an artery often beside a vein: most of a piece decides."""
+
+    def rule(b, v, f, mid, who):
+        of = pieces_of(v, f)
+        artery, vein = (cKDTree(b.take(heart_vessels(b, x))[0]).query(mid)[0] for x in ("artery", "vein"))
+        red = (np.bincount(of, artery < vein) / np.bincount(of))[of] > 0.5
+        return (of != np.bincount(of).argmax()) & (red == (kind == "artery"))
+
+    return rule
 
 
 def hair_root(b, v, f, mid, who):
@@ -354,6 +366,7 @@ RULES = {
     ("Saliva glands", "parotid"): lambda b, v, f, mid, who: np.abs(mid[:, 0]) > 0.045,
     ("Eyes", "eye white"): eye("white"), ("Eyes", "eye nerve"): eye("nerve"),
     ("Heart", "right ventricle"): right_ventricle,
+    **{("Heart", f"vessels {k}"): on_the_heart(k) for k in ("artery", "vein")},
     **{("Hearing bones and eardrum", f"hearing bone {k + 1}"): hearing_bone(k) for k in (1, 2)},
     ("Nail", "nail moon"): lambda b, v, f, mid, who: (who == 2) & (mid[:, 1] > np.median(mid[who == 0][:, 1])),
     ("Smallest blood vessels", "small artery"): lambda b, v, f, mid, who: mid[:, 0] - np.ptp(v[:, 0]) / 2 - v[:, 0].min() < -0.0090,
