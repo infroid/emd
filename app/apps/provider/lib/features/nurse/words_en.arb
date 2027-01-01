@@ -91,6 +91,8 @@
   "nurseHandoverSay": "{watch} to watch, {changed} changed, {same} the same",
   "nurseWatch": "Watch closely",
   "nurseNothingNew": "Nothing new",
+  "nurseReadNext": "Next: {name}",
+  "nurseAllRead": "All read",
   "nurseCalledAt": "Doctor called, {time}",
   "nurseTheatreAt": "Theatre at {time}",
   "nurseMissed": "Not given: {names}",
@@ -172,7 +174,7 @@
   "nurseYoursStill": "The beds are yours until then.",
   "nurseReadsIt": "{name} reads it here",
   "nurseTookAt": "{name} took {n} beds at {time}.",
-  "nurseTakeOver": "Take over",
+  "nurseTakeOver": "{name}: take over",
   "nurseITake": "I take the beds",
-  "nurseReadLeft": "{n, plural, =1{1 bed} other{{n} beds}} to read"
+  "nurseReadLeft": "Read {n, plural, =1{1 bed} other{{n} beds}}"
 }

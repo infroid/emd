@@ -8315,6 +8315,18 @@ abstract class AppWords {
   /// **'Nothing new'**
   String get nurseNothingNew;
 
+  /// No description provided for @nurseReadNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name}'**
+  String nurseReadNext(Object name);
+
+  /// No description provided for @nurseAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'All read'**
+  String get nurseAllRead;
+
   /// No description provided for @nurseCalledAt.
   ///
   /// In en, this message translates to:
@@ -8804,8 +8816,8 @@ abstract class AppWords {
   /// No description provided for @nurseTakeOver.
   ///
   /// In en, this message translates to:
-  /// **'Take over'**
-  String get nurseTakeOver;
+  /// **'{name}: take over'**
+  String nurseTakeOver(Object name);
 
   /// No description provided for @nurseITake.
   ///
@@ -8816,7 +8828,7 @@ abstract class AppWords {
   /// No description provided for @nurseReadLeft.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1 bed} other{{n} beds}} to read'**
+  /// **'Read {n, plural, =1{1 bed} other{{n} beds}}'**
   String nurseReadLeft(num n);
 
   /// No description provided for @ownerClinic.

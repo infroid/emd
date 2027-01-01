@@ -5497,6 +5497,14 @@ class AppWordsEn extends AppWords {
   String get nurseNothingNew => 'Nothing new';
 
   @override
+  String nurseReadNext(Object name) {
+    return 'Next: $name';
+  }
+
+  @override
+  String get nurseAllRead => 'All read';
+
+  @override
   String nurseCalledAt(Object time) {
     return 'Doctor called, $time';
   }
@@ -5817,7 +5825,9 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get nurseTakeOver => 'Take over';
+  String nurseTakeOver(Object name) {
+    return '$name: take over';
+  }
 
   @override
   String get nurseITake => 'I take the beds';
@@ -5825,7 +5835,7 @@ class AppWordsEn extends AppWords {
   @override
   String nurseReadLeft(num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n beds', one: '1 bed');
-    return '$_temp0 to read';
+    return 'Read $_temp0';
   }
 
   @override

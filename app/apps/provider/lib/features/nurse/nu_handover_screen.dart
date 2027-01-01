@@ -11,6 +11,7 @@ import '../../shared/ward.dart';
 import '../../shared/ward_tasks.dart';
 import 'care_controller.dart';
 import 'handover_news.dart';
+import 'widgets/handover_rows.dart';
 
 /// The end of a shift. Only what changed since the last handover, made from the chart, so that nothing has to be written again. It is over when
 /// the next nurse has read it and takes the beds.
@@ -110,48 +111,4 @@ class _NuHandoverScreenState extends ConsumerState<NuHandoverScreen> with Busy {
       EmdButton.quiet(w.undo, onPressed: busy ? null : () => attempt(_keep.undo)),
     ]);
   }
-}
-
-/// Each patient with what is new.
-class HandoverRows extends StatelessWidget {
-  const HandoverRows(this.news, {super.key, this.read, this.onRead});
-  final List<BedNews> news;
-
-  /// Which beds the next nurse has read. Null: this is the page of the one who leaves.
-  final Set<String>? read;
-  final ValueChanged<String>? onRead;
-
-  @override
-  Widget build(BuildContext context) => EmdSlab(
-    children: [
-      for (final (:bed, :watch, :says) in news)
-        EmdRow(
-          bed.name!,
-          lead: EmdAvatar(bed.no),
-          sub: says.isEmpty ? context.words.nurseNothingNew : says.join('. '),
-          subTone: watch ? Tone.bad : Tone.muted,
-          picked: read?.contains(bed.no),
-          many: read != null,
-          onPressed: () => onRead == null ? context.open('nuBed', {'id': bed.no}) : onRead!(bed.no),
-        ),
-    ],
-  );
-}
-
-class LeftTasks extends StatelessWidget {
-  const LeftTasks(this.tasks, {super.key});
-  final List<WardTask> tasks;
-
-  @override
-  Widget build(BuildContext context) => EmdSlab(
-    children: [
-      for (final t in [...tasks.where((t) => !t.done)]..sort((a, b) => a.at.compareTo(b.at)))
-        EmdRow(
-          t.what,
-          lead: EmdAvatar(t.bed),
-          value: context.say.clock(t.at),
-          valueTone: t.late ? Tone.warn : Tone.plain,
-        ),
-    ],
-  );
 }

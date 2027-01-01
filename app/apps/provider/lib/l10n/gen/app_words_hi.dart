@@ -5420,6 +5420,14 @@ class AppWordsHi extends AppWords {
   String get nurseNothingNew => 'कुछ नया नहीं';
 
   @override
+  String nurseReadNext(Object name) {
+    return 'अगला: $name';
+  }
+
+  @override
+  String get nurseAllRead => 'सब पढ़ लिया';
+
+  @override
   String nurseCalledAt(Object time) {
     return 'डॉक्टर को $time बजे बुलाया';
   }
@@ -5744,7 +5752,9 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get nurseTakeOver => 'ज़िम्मा लें';
+  String nurseTakeOver(Object name) {
+    return '$name: ज़िम्मा लें';
+  }
 
   @override
   String get nurseITake => 'ये बेड अब मेरे हैं';
