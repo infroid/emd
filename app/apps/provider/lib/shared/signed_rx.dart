@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +15,7 @@ class RxVersion {
     this.number,
     this.signedAt, {
     required this.medicines,
+    this.inSpite = const {},
     this.diagnoses = const [],
     this.tests = const [],
     this.testsInMonths,
@@ -24,10 +26,16 @@ class RxVersion {
   final int number;
   final DateTime signedAt;
   final List<PrescribedMedicine> medicines;
+
+  /// What was given although the check said no, by the name of the medicine, and why.
+  final Map<String, String> inSpite;
   final List<VisitDiagnosis> diagnoses;
   final List<String> tests;
   final int? testsInMonths, nextVisitInDays;
   final String? advice;
+
+  /// The day of the next visit. The days count from this version, not from the first one.
+  Day? get nextVisit => nextVisitInDays == null ? null : signedAt.indiaDay.add(nextVisitInDays!);
 
   /// What was wrong with the version before. Null: the first one.
   final String? why;
@@ -73,6 +81,11 @@ class SignedRx {
           1,
           v.signedAt!,
           medicines: [for (final m in d.medicines) m.medicine],
+          inSpite: {
+            for (final m in d.medicines)
+              if (m.allergyReason != null || m.doseReason != null)
+                m.medicine.name: [?m.allergyReason, ?m.doseReason].join('. '),
+          },
           diagnoses: d.diagnoses,
           tests: d.tests,
           testsInMonths: d.testsInMonths,

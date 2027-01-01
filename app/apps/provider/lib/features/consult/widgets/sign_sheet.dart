@@ -16,6 +16,7 @@ import '../../../shared/visit_notes.dart';
 import '../../../shared/vitals.dart';
 import '../consult_controller.dart';
 import '../listening.dart';
+import 'checks.dart';
 import 'medicine_line.dart';
 import 'rest_of_draft.dart';
 
@@ -89,7 +90,7 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words, d = _visit.draft, next = d.nextVisitInDays;
+    final w = context.words, d = _visit.draft, next = d.nextVisitInDays, kg = ref.weightOf(_visit);
     final before = _before(ref.recordOf(personOf(_visit.patientId)));
     String names(List<Taken> all) => all.map((t) => t.medicine.fullName).join(', ');
     return EmdSheet(
@@ -104,7 +105,7 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
             line.medicine.fullName,
             obj: line.medicine.obj,
             sub: [context.doseOf(line.medicine), context.lengthOf(line.medicine)!.toLowerCase()].join(', '),
-            under: context.marksOf(line, complete: true),
+            under: context.marksOf(line, _visit.check(line, kg), complete: true),
           ),
         const Gap.s(),
         EmdFactLines([
@@ -113,8 +114,7 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
           FactLine(w.consultAllergies, context.allergyLine(_visit.allergies)),
           for (final m in d.medicines)
             if (m.allergyReason case final reason?) FactLine(m.medicine.name, reason, Tone.warn),
-          if (d.uncheckedAllergies.isNotEmpty)
-            FactLine(w.consultNotChecked, d.uncheckedAllergies.map(firstLetterUp).join(', '), Tone.warn),
+          if (d.medicines.isNotEmpty) FactLine(w.consultNotChecked, notChecked(w, _visit, kg), Tone.warn),
           if (d.diagnoses.isNotEmpty) FactLine(w.consultDiagnosis, d.diagnoses.map(context.diagnosisOf).join(', ')),
           if (d.tests.isNotEmpty) FactLine(context.testsWhen(d.testsInMonths), d.tests.join(', ')),
           if (d.advice != null) FactLine(w.consultAdvice, d.advice!),
@@ -128,7 +128,6 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
                   ].join(', '),
           ),
         ]),
-        if (d.medicines.length > 1) ...[const Gap.s(), Words.small(w.consultClashesNotChecked, tone: Tone.warn)],
         const Gap(),
         Words.small('${_visit.doctor.name}, ${_visit.registrationNumber}'),
       ],

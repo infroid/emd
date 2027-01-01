@@ -293,6 +293,43 @@ void main() {
     await writes('Penicillin', ['Paracetamol']);
   });
 
+  test('a name that is not on the list is not checked, and stops somebody with an allergy until it is clear', () async {
+    final draft = await writes('Penicillin', ['Mox 500']), line = draft.medicines.single;
+    expect(line.notKnown, isTrue);
+    final stops = draft.problems.single;
+    expect((stops.code, stops.draftMedicineId), (DraftProblemCode.medicineNotChecked, line.id));
+    DraftMedicineInput named(String name) =>
+        DraftMedicineInput(id: line.id, medicine: _named(name), changeConfirmed: false);
+    final inside = await clinic.saveDraft('v-sunita', _draft([named('Mox 500 (amoxicillin)')]));
+    expect(inside.medicines.single.notKnown, isNot(isTrue));
+    expect(inside.problems.single.code, DraftProblemCode.allergyHit);
+    await clinic.saveDraft('v-sunita', _draft([named('Mox 500')]));
+    final looked = await clinic.saveDraft('v-sunita', _draft([named('Mox 500')], uncheckedSeen: true));
+    expect((looked.problems.length, looked.medicines.single.notKnown), (0, true));
+    await clinic.recordAllergies('v-sunita', const PatientAllergies(status: AllergyStatus.noneKnown, names: []));
+    final none = await clinic.saveDraft('v-sunita', _draft([named('Mox 500')]));
+    expect((none.problems.length, none.medicines.single.notKnown), (0, true), reason: 'said, but it stops nobody');
+  });
+
+  test('why a high dose is given stays with the line until the line changes', () async {
+    await clinic.recordAllergies('v-sunita', const PatientAllergies(status: AllergyStatus.noneKnown, names: []));
+    final first = await clinic.saveDraft(
+      'v-sunita',
+      _draft([DraftMedicineInput(medicine: _named('Ibuprofen'), changeConfirmed: false)]),
+    );
+    DraftMedicineInput because(String name) => DraftMedicineInput(
+      id: first.medicines.single.id,
+      medicine: _named(name),
+      changeConfirmed: false,
+      doseReason: 'Gout, two days',
+    );
+    expect(
+      (await clinic.saveDraft('v-sunita', _draft([because('Ibuprofen')]))).medicines.single.doseReason,
+      'Gout, two days',
+    );
+    expect((await clinic.saveDraft('v-sunita', _draft([because('Paracetamol')]))).medicines.single.doseReason, isNull);
+  });
+
   test('the same medicine on two lines needs a yes, also under a brand name', () async {
     await clinic.recordAllergies('v-sunita', const PatientAllergies(status: AllergyStatus.noneKnown, names: []));
     final draft = await clinic.saveDraft(

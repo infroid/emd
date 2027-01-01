@@ -472,7 +472,6 @@
     }
   },
   "consultChangeOrRemove": "Change or remove it before you sign.",
-  "consultClashesNotChecked": "Clashes between medicines are not checked.",
   "consultNew": "New",
   "consultIncomplete": "Not complete",
   "consultPerDay": "Was {was}, now {now} daily",
@@ -741,11 +740,9 @@
   "consultLookUnchecked": "Look at what was not checked",
   "consultWhatChecked": "What was checked",
   "consultInSpite": "Given in spite of the allergy",
-  "consultNoClash": "No clash with {names}",
-  "consultNoClashShort": "No clash",
+  "consultNoClash": "Nothing found for {names}",
+  "consultNoClashShort": "Nothing found",
   "consultNotChecked": "Not checked",
-  "consultNotCheckedFor": "{names}: not checked",
-  "consultClashesShort": "Clashes between medicines not checked",
   "consultClashes": "Clashes between medicines",
   "consultSameTwice": "Same medicine twice",
   "consultNo": "No",
@@ -819,6 +816,11 @@
   "consultUsualChild": "For adults only. For a child, type each dose by weight.",
   "consultStops": "Stops",
   "consultGoesOn": "Goes on as before",
+  "consultNotKnownMany": "{n, plural, =1{One name is not known} other{{n} names are not known}}",
+  "consultTooMuchMany": "{n, plural, =1{One dose is too high} other{{n} doses are too high}}",
+  "consultWithin": "Within the limit",
+  "consultNotKnown": "Name not known",
+  "consultDoseOf": "dose of {names}",
   "dayOver": "{date}, {seen} seen, {waiting} waiting",
   "@dayOver": {
     "placeholders": {
@@ -2974,6 +2976,9 @@
       }
     }
   },
+  "papersInDays": "In how many days",
+  "papersOneEach": "One on each line",
+  "papersAlso": "Also on it",
   "patientsTitle": "Patients",
   "patientsReports": "Reports",
   "patientsReportsNew": "{n, plural, =1{1 new report} other{{n} new reports}}",
@@ -4093,5 +4098,33 @@
   "reportAnswer": "Act",
   "personKnown": "Same person, or family?",
   "personElse": "Somebody else",
-  "seenToday": "Seen today"
+  "seenToday": "Seen today",
+  "checkNotKnown": "Name not known, not checked",
+  "checkInside": "What is inside?",
+  "checkInsideHint": "amoxicillin",
+  "checkTooMuch": "{day} a day, the most is {most}",
+  "@checkTooMuch": {
+    "placeholders": {
+      "day": {},
+      "most": {}
+    }
+  },
+  "checkPerKg": "{day} for each kg a day",
+  "checkPerKgMost": "{day} for each kg a day, the most is {most}",
+  "@checkPerKgMost": {
+    "placeholders": {
+      "day": {},
+      "most": {}
+    }
+  },
+  "checkHigh": "Too much in a day",
+  "checkHighAsk": "Why this much {medicine}?",
+  "checkHighWhy": "{why, select, short{For a few days only} specialist{A specialist asked for it} other{Took it before without harm}}",
+  "checkGive": "Give it all the same",
+  "checkDayDose": "Highest dose in a day",
+  "checkInsideOf": "What is inside {name}?",
+  "checkIt": "Check it",
+  "checkGoOn": "Go on, not checked",
+  "checkTwice": "{name} is on it twice",
+  "checkKeepBoth": "Keep both"
 }

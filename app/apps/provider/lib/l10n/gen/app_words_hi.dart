@@ -1204,9 +1204,6 @@ class AppWordsHi extends AppWords {
   String get consultChangeOrRemove => 'हस्ताक्षर से पहले इसे बदलें या हटाएँ।';
 
   @override
-  String get consultClashesNotChecked => 'दवाओं का आपसी टकराव नहीं जाँचा गया।';
-
-  @override
   String get consultNew => 'नई';
 
   @override
@@ -1505,22 +1502,14 @@ class AppWordsHi extends AppWords {
 
   @override
   String consultNoClash(Object names) {
-    return '$names से टकराव नहीं';
+    return '$names: कुछ नहीं मिला';
   }
 
   @override
-  String get consultNoClashShort => 'टकराव नहीं';
+  String get consultNoClashShort => 'कुछ नहीं मिला';
 
   @override
   String get consultNotChecked => 'जाँचा नहीं गया';
-
-  @override
-  String consultNotCheckedFor(Object names) {
-    return '$names: जाँचा नहीं गया';
-  }
-
-  @override
-  String get consultClashesShort => 'दवाओं के आपसी टकराव जाँचे नहीं गए';
 
   @override
   String get consultClashes => 'दवाओं के आपसी टकराव';
@@ -1720,6 +1709,34 @@ class AppWordsHi extends AppWords {
 
   @override
   String get consultGoesOn => 'पहले की तरह जारी';
+
+  @override
+  String consultNotKnownMany(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n नाम पता नहीं', one: 'एक नाम पता नहीं');
+    return '$_temp0';
+  }
+
+  @override
+  String consultTooMuchMany(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n खुराकें बहुत ज़्यादा हैं',
+      one: 'एक खुराक बहुत ज़्यादा है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consultWithin => 'सीमा के अंदर';
+
+  @override
+  String get consultNotKnown => 'नाम पता नहीं';
+
+  @override
+  String consultDoseOf(Object names) {
+    return '$names की खुराक';
+  }
 
   @override
   String dayOver(String date, int seen, int waiting) {
@@ -6822,6 +6839,15 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get papersInDays => 'कितने दिन में';
+
+  @override
+  String get papersOneEach => 'हर लाइन में एक';
+
+  @override
+  String get papersAlso => 'इस पर यह भी';
+
+  @override
   String get patientsTitle => 'मरीज़';
 
   @override
@@ -10273,4 +10299,71 @@ class AppWordsHi extends AppWords {
 
   @override
   String get seenToday => 'आज देखे गए';
+
+  @override
+  String get checkNotKnown => 'नाम पता नहीं, जाँचा नहीं गया';
+
+  @override
+  String get checkInside => 'इसमें क्या है?';
+
+  @override
+  String get checkInsideHint => 'amoxicillin';
+
+  @override
+  String checkTooMuch(Object day, Object most) {
+    return 'दिन में $day, ज़्यादा से ज़्यादा $most';
+  }
+
+  @override
+  String checkPerKg(Object day) {
+    return 'दिन में हर किलो पर $day';
+  }
+
+  @override
+  String checkPerKgMost(Object day, Object most) {
+    return 'दिन में हर किलो पर $day, ज़्यादा से ज़्यादा $most';
+  }
+
+  @override
+  String get checkHigh => 'दिन में बहुत ज़्यादा';
+
+  @override
+  String checkHighAsk(Object medicine) {
+    return 'इतनी $medicine क्यों?';
+  }
+
+  @override
+  String checkHighWhy(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'short': 'सिर्फ़ कुछ दिन के लिए',
+      'specialist': 'विशेषज्ञ ने कहा है',
+      'other': 'पहले भी ली, कोई नुकसान नहीं हुआ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get checkGive => 'फिर भी दें';
+
+  @override
+  String get checkDayDose => 'दिन की सबसे ज़्यादा खुराक';
+
+  @override
+  String checkInsideOf(Object name) {
+    return '$name में क्या है?';
+  }
+
+  @override
+  String get checkIt => 'जाँचें';
+
+  @override
+  String get checkGoOn => 'जाँचे बिना आगे बढ़ें';
+
+  @override
+  String checkTwice(Object name) {
+    return '$name दो बार लिखी है';
+  }
+
+  @override
+  String get checkKeepBoth => 'दोनों रखें';
 }

@@ -115,7 +115,7 @@ class PatientRecord {
   /// With all that was written in other places. [signed] has the newest first.
   PatientRecord joined(PatientAllergies allergies, List<SignedRx> signed, List<NewReport> reports, Day today) {
     final newest = signed.firstOrNull, visit = newest?.versions.first.signedAt.indiaDay;
-    final next = newest?.now.nextVisitInDays, due = newest == null ? back : (next == null ? null : visit!.add(next));
+    final due = newest == null ? back : newest.now.nextVisit;
     return _copy(
       last: visit ?? last,
       allergies: allergies,

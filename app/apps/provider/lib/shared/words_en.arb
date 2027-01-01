@@ -390,5 +390,21 @@
   "reportAnswer": "Act",
   "personKnown": "Same person, or family?",
   "personElse": "Somebody else",
-  "seenToday": "Seen today"
+  "seenToday": "Seen today",
+  "checkNotKnown": "Name not known, not checked",
+  "checkInside": "What is inside?",
+  "checkInsideHint": "amoxicillin",
+  "checkTooMuch": "{day} a day, the most is {most}",
+  "checkPerKg": "{day} for each kg a day",
+  "checkPerKgMost": "{day} for each kg a day, the most is {most}",
+  "checkHigh": "Too much in a day",
+  "checkHighAsk": "Why this much {medicine}?",
+  "checkHighWhy": "{why, select, short{For a few days only} specialist{A specialist asked for it} other{Took it before without harm}}",
+  "checkGive": "Give it all the same",
+  "checkDayDose": "Highest dose in a day",
+  "checkInsideOf": "What is inside {name}?",
+  "checkIt": "Check it",
+  "checkGoOn": "Go on, not checked",
+  "checkTwice": "{name} is on it twice",
+  "checkKeepBoth": "Keep both"
 }

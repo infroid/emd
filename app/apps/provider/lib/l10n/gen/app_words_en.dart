@@ -1212,9 +1212,6 @@ class AppWordsEn extends AppWords {
   String get consultChangeOrRemove => 'Change or remove it before you sign.';
 
   @override
-  String get consultClashesNotChecked => 'Clashes between medicines are not checked.';
-
-  @override
   String get consultNew => 'New';
 
   @override
@@ -1520,22 +1517,14 @@ class AppWordsEn extends AppWords {
 
   @override
   String consultNoClash(Object names) {
-    return 'No clash with $names';
+    return 'Nothing found for $names';
   }
 
   @override
-  String get consultNoClashShort => 'No clash';
+  String get consultNoClashShort => 'Nothing found';
 
   @override
   String get consultNotChecked => 'Not checked';
-
-  @override
-  String consultNotCheckedFor(Object names) {
-    return '$names: not checked';
-  }
-
-  @override
-  String get consultClashesShort => 'Clashes between medicines not checked';
 
   @override
   String get consultClashes => 'Clashes between medicines';
@@ -1736,6 +1725,39 @@ class AppWordsEn extends AppWords {
 
   @override
   String get consultGoesOn => 'Goes on as before';
+
+  @override
+  String consultNotKnownMany(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n names are not known',
+      one: 'One name is not known',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String consultTooMuchMany(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n doses are too high',
+      one: 'One dose is too high',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consultWithin => 'Within the limit';
+
+  @override
+  String get consultNotKnown => 'Name not known';
+
+  @override
+  String consultDoseOf(Object names) {
+    return 'dose of $names';
+  }
 
   @override
   String dayOver(String date, int seen, int waiting) {
@@ -6905,6 +6927,15 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get papersInDays => 'In how many days';
+
+  @override
+  String get papersOneEach => 'One on each line';
+
+  @override
+  String get papersAlso => 'Also on it';
+
+  @override
   String get patientsTitle => 'Patients';
 
   @override
@@ -10384,4 +10415,71 @@ class AppWordsEn extends AppWords {
 
   @override
   String get seenToday => 'Seen today';
+
+  @override
+  String get checkNotKnown => 'Name not known, not checked';
+
+  @override
+  String get checkInside => 'What is inside?';
+
+  @override
+  String get checkInsideHint => 'amoxicillin';
+
+  @override
+  String checkTooMuch(Object day, Object most) {
+    return '$day a day, the most is $most';
+  }
+
+  @override
+  String checkPerKg(Object day) {
+    return '$day for each kg a day';
+  }
+
+  @override
+  String checkPerKgMost(Object day, Object most) {
+    return '$day for each kg a day, the most is $most';
+  }
+
+  @override
+  String get checkHigh => 'Too much in a day';
+
+  @override
+  String checkHighAsk(Object medicine) {
+    return 'Why this much $medicine?';
+  }
+
+  @override
+  String checkHighWhy(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'short': 'For a few days only',
+      'specialist': 'A specialist asked for it',
+      'other': 'Took it before without harm',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get checkGive => 'Give it all the same';
+
+  @override
+  String get checkDayDose => 'Highest dose in a day';
+
+  @override
+  String checkInsideOf(Object name) {
+    return 'What is inside $name?';
+  }
+
+  @override
+  String get checkIt => 'Check it';
+
+  @override
+  String get checkGoOn => 'Go on, not checked';
+
+  @override
+  String checkTwice(Object name) {
+    return '$name is on it twice';
+  }
+
+  @override
+  String get checkKeepBoth => 'Keep both';
 }

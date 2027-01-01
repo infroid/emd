@@ -62,7 +62,6 @@
   "consultSign": "हस्ताक्षर करें",
   "consultHit": "{medicine} और {allergy} की एलर्जी",
   "consultChangeOrRemove": "हस्ताक्षर से पहले इसे बदलें या हटाएँ।",
-  "consultClashesNotChecked": "दवाओं का आपसी टकराव नहीं जाँचा गया।",
   "consultNew": "नई",
   "consultIncomplete": "अधूरी",
   "consultPerDay": "पहले रोज़ {was}, अब {now}",
@@ -142,11 +141,9 @@
   "consultLookUnchecked": "देखें क्या जाँचा नहीं गया",
   "consultWhatChecked": "क्या जाँचा गया",
   "consultInSpite": "एलर्जी के बावजूद दी",
-  "consultNoClash": "{names} से टकराव नहीं",
-  "consultNoClashShort": "टकराव नहीं",
+  "consultNoClash": "{names}: कुछ नहीं मिला",
+  "consultNoClashShort": "कुछ नहीं मिला",
   "consultNotChecked": "जाँचा नहीं गया",
-  "consultNotCheckedFor": "{names}: जाँचा नहीं गया",
-  "consultClashesShort": "दवाओं के आपसी टकराव जाँचे नहीं गए",
   "consultClashes": "दवाओं के आपसी टकराव",
   "consultSameTwice": "एक ही दवा दो बार",
   "consultNo": "नहीं",
@@ -201,5 +198,10 @@
   "consultUsualDrop": "सूची से हटाएँ",
   "consultUsualChild": "सिर्फ़ वयस्कों के लिए। बच्चे की हर खुराक वज़न से लिखें।",
   "consultStops": "बंद",
-  "consultGoesOn": "पहले की तरह जारी"
+  "consultGoesOn": "पहले की तरह जारी",
+  "consultNotKnownMany": "{n, plural, =1{एक नाम पता नहीं} other{{n} नाम पता नहीं}}",
+  "consultTooMuchMany": "{n, plural, =1{एक खुराक बहुत ज़्यादा है} other{{n} खुराकें बहुत ज़्यादा हैं}}",
+  "consultWithin": "सीमा के अंदर",
+  "consultNotKnown": "नाम पता नहीं",
+  "consultDoseOf": "{names} की खुराक"
 }

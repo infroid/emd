@@ -265,5 +265,21 @@
   "reportAnswer": "कदम लें",
   "personKnown": "वही व्यक्ति, या परिवार?",
   "personElse": "कोई और",
-  "seenToday": "आज देखे गए"
+  "seenToday": "आज देखे गए",
+  "checkNotKnown": "नाम पता नहीं, जाँचा नहीं गया",
+  "checkInside": "इसमें क्या है?",
+  "checkInsideHint": "amoxicillin",
+  "checkTooMuch": "दिन में {day}, ज़्यादा से ज़्यादा {most}",
+  "checkPerKg": "दिन में हर किलो पर {day}",
+  "checkPerKgMost": "दिन में हर किलो पर {day}, ज़्यादा से ज़्यादा {most}",
+  "checkHigh": "दिन में बहुत ज़्यादा",
+  "checkHighAsk": "इतनी {medicine} क्यों?",
+  "checkHighWhy": "{why, select, short{सिर्फ़ कुछ दिन के लिए} specialist{विशेषज्ञ ने कहा है} other{पहले भी ली, कोई नुकसान नहीं हुआ}}",
+  "checkGive": "फिर भी दें",
+  "checkDayDose": "दिन की सबसे ज़्यादा खुराक",
+  "checkInsideOf": "{name} में क्या है?",
+  "checkIt": "जाँचें",
+  "checkGoOn": "जाँचे बिना आगे बढ़ें",
+  "checkTwice": "{name} दो बार लिखी है",
+  "checkKeepBoth": "दोनों रखें"
 }

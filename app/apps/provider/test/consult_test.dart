@@ -68,7 +68,7 @@ void main() {
     await phone.wait();
     expect(find.text('One medicine cannot stay'), findsOneWidget);
     expect(find.text('Sign'), findsNothing);
-    expect(find.text('No clash with penicillin'), findsNothing);
+    expect(find.textContaining('Nothing found'), findsNothing);
     await phone.press('Check Amoxicillin');
     await phone.press('Remove');
     expect(find.text('Ready for you to sign'), findsOneWidget);
@@ -105,8 +105,9 @@ void main() {
     await phone.press('Ask about allergies');
     await type(tester, 0, 'Contrast dye');
     await phone.press('Save');
-    expect(find.text('Contrast dye: not checked'), findsOneWidget);
-    expect(find.textContaining('No clash'), findsNothing);
+    expect(find.widgetWithText(EmdRow, 'Contrast dye'), findsOneWidget);
+    expect(find.text('Not checked'), findsOneWidget);
+    expect(find.textContaining('Nothing found'), findsNothing);
     expect(find.text('Sign'), findsNothing);
     await phone.press('Look at what was not checked');
     expect(tester.widget<EmdButton>(find.widgetWithText(EmdButton, 'Continue')).onPressed, isNull);

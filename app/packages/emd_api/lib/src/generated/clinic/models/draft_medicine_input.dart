@@ -19,9 +19,6 @@ class DraftMedicineInput {
     /// Only counts for a line that has its medicine already. Another medicine needs a reason of its own
     this.allergyReason,
 
-    /// Only counts for the medicine that it was said about
-    this.ingredient,
-
     /// Only counts for a line that is sent exactly as the last answer had it
     this.doseReason,
 
@@ -35,7 +32,6 @@ class DraftMedicineInput {
     medicine: PrescribedMedicine.fromJson(json["medicine"] as Map<String, Object?>),
     changeConfirmed: json["changeConfirmed"] as bool,
     allergyReason: json.containsKey("allergyReason") ? json["allergyReason"] as String : null,
-    ingredient: json.containsKey("ingredient") ? json["ingredient"] as String : null,
     doseReason: json.containsKey("doseReason") ? json["doseReason"] as String : null,
     bothOnPurpose: json.containsKey("bothOnPurpose") ? json["bothOnPurpose"] as bool : null,
     additionalProperties: {
@@ -59,9 +55,6 @@ class DraftMedicineInput {
   /// Only counts for a line that has its medicine already. Another medicine needs a reason of its own
   final String? allergyReason;
 
-  /// Only counts for the medicine that it was said about
-  final String? ingredient;
-
   /// Only counts for a line that is sent exactly as the last answer had it
   final String? doseReason;
 
@@ -73,7 +66,6 @@ class DraftMedicineInput {
     "medicine",
     "changeConfirmed",
     "allergyReason",
-    "ingredient",
     "doseReason",
     "bothOnPurpose",
   };
@@ -87,7 +79,6 @@ class DraftMedicineInput {
     "medicine": this.medicine.toJson(),
     "changeConfirmed": this.changeConfirmed,
     if (this.allergyReason != null) "allergyReason": this.allergyReason,
-    if (this.ingredient != null) "ingredient": this.ingredient,
     if (this.doseReason != null) "doseReason": this.doseReason,
     if (this.bothOnPurpose != null) "bothOnPurpose": this.bothOnPurpose,
   };

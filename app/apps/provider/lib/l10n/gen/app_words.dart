@@ -1859,12 +1859,6 @@ abstract class AppWords {
   /// **'Change or remove it before you sign.'**
   String get consultChangeOrRemove;
 
-  /// No description provided for @consultClashesNotChecked.
-  ///
-  /// In en, this message translates to:
-  /// **'Clashes between medicines are not checked.'**
-  String get consultClashesNotChecked;
-
   /// No description provided for @consultNew.
   ///
   /// In en, this message translates to:
@@ -2342,13 +2336,13 @@ abstract class AppWords {
   /// No description provided for @consultNoClash.
   ///
   /// In en, this message translates to:
-  /// **'No clash with {names}'**
+  /// **'Nothing found for {names}'**
   String consultNoClash(Object names);
 
   /// No description provided for @consultNoClashShort.
   ///
   /// In en, this message translates to:
-  /// **'No clash'**
+  /// **'Nothing found'**
   String get consultNoClashShort;
 
   /// No description provided for @consultNotChecked.
@@ -2356,18 +2350,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Not checked'**
   String get consultNotChecked;
-
-  /// No description provided for @consultNotCheckedFor.
-  ///
-  /// In en, this message translates to:
-  /// **'{names}: not checked'**
-  String consultNotCheckedFor(Object names);
-
-  /// No description provided for @consultClashesShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Clashes between medicines not checked'**
-  String get consultClashesShort;
 
   /// No description provided for @consultClashes.
   ///
@@ -2698,6 +2680,36 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Goes on as before'**
   String get consultGoesOn;
+
+  /// No description provided for @consultNotKnownMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One name is not known} other{{n} names are not known}}'**
+  String consultNotKnownMany(num n);
+
+  /// No description provided for @consultTooMuchMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One dose is too high} other{{n} doses are too high}}'**
+  String consultTooMuchMany(num n);
+
+  /// No description provided for @consultWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Within the limit'**
+  String get consultWithin;
+
+  /// No description provided for @consultNotKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Name not known'**
+  String get consultNotKnown;
+
+  /// No description provided for @consultDoseOf.
+  ///
+  /// In en, this message translates to:
+  /// **'dose of {names}'**
+  String consultDoseOf(Object names);
 
   /// No description provided for @dayOver.
   ///
@@ -10445,6 +10457,24 @@ abstract class AppWords {
   /// **'Please see {name}. My question:'**
   String papersPleaseSee(String name);
 
+  /// No description provided for @papersInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'In how many days'**
+  String get papersInDays;
+
+  /// No description provided for @papersOneEach.
+  ///
+  /// In en, this message translates to:
+  /// **'One on each line'**
+  String get papersOneEach;
+
+  /// No description provided for @papersAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on it'**
+  String get papersAlso;
+
   /// No description provided for @patientsTitle.
   ///
   /// In en, this message translates to:
@@ -15526,6 +15556,102 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Seen today'**
   String get seenToday;
+
+  /// No description provided for @checkNotKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Name not known, not checked'**
+  String get checkNotKnown;
+
+  /// No description provided for @checkInside.
+  ///
+  /// In en, this message translates to:
+  /// **'What is inside?'**
+  String get checkInside;
+
+  /// No description provided for @checkInsideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'amoxicillin'**
+  String get checkInsideHint;
+
+  /// No description provided for @checkTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} a day, the most is {most}'**
+  String checkTooMuch(Object day, Object most);
+
+  /// No description provided for @checkPerKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} for each kg a day'**
+  String checkPerKg(Object day);
+
+  /// No description provided for @checkPerKgMost.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} for each kg a day, the most is {most}'**
+  String checkPerKgMost(Object day, Object most);
+
+  /// No description provided for @checkHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Too much in a day'**
+  String get checkHigh;
+
+  /// No description provided for @checkHighAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this much {medicine}?'**
+  String checkHighAsk(Object medicine);
+
+  /// No description provided for @checkHighWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, short{For a few days only} specialist{A specialist asked for it} other{Took it before without harm}}'**
+  String checkHighWhy(String why);
+
+  /// No description provided for @checkGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it all the same'**
+  String get checkGive;
+
+  /// No description provided for @checkDayDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest dose in a day'**
+  String get checkDayDose;
+
+  /// No description provided for @checkInsideOf.
+  ///
+  /// In en, this message translates to:
+  /// **'What is inside {name}?'**
+  String checkInsideOf(Object name);
+
+  /// No description provided for @checkIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it'**
+  String get checkIt;
+
+  /// No description provided for @checkGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on, not checked'**
+  String get checkGoOn;
+
+  /// No description provided for @checkTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on it twice'**
+  String checkTwice(Object name);
+
+  /// No description provided for @checkKeepBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep both'**
+  String get checkKeepBoth;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {
