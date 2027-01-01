@@ -46,7 +46,7 @@ class CallsKeeper extends SampleDesk<List<DoctorCall>> {
     DoctorCall(
       'phone 5',
       'Dinesh Lokhande',
-      'Feels worse on day 3',
+      'Worse, day 3',
       'By phone, +91 90000 07718',
       'Dinesh Lokhande',
       _now.subtract(const Duration(minutes: 55)),

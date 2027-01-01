@@ -7592,7 +7592,7 @@ class AppWordsHi extends AppWords {
   String get pharmacyWritesItself => 'अपने आप';
 
   @override
-  String get pharmacyClashes => 'क्या ये साथ चल सकती हैं?';
+  String get pharmacyClashes => 'आपस में असर: जाँचा नहीं';
 
   @override
   String get pharmacyExplained => 'कैसे लें, समझाया';

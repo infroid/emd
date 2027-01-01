@@ -7687,7 +7687,7 @@ class AppWordsEn extends AppWords {
   String get pharmacyWritesItself => 'Writes itself';
 
   @override
-  String get pharmacyClashes => 'Do they fit together?';
+  String get pharmacyClashes => 'Interactions not checked';
 
   @override
   String get pharmacyExplained => 'Explained how to take';

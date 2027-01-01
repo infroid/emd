@@ -11492,7 +11492,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyClashes.
   ///
   /// In en, this message translates to:
-  /// **'Do they fit together?'**
+  /// **'Interactions not checked'**
   String get pharmacyClashes;
 
   /// No description provided for @pharmacyExplained.
