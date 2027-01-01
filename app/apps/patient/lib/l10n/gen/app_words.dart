@@ -16685,12 +16685,6 @@ abstract class AppWords {
   /// **'Medical ID'**
   String get worksOfflineMedicalId;
 
-  /// No description provided for @worksOfflineCall.
-  ///
-  /// In en, this message translates to:
-  /// **'Call 112'**
-  String get worksOfflineCall;
-
   /// No description provided for @moneyYou.
   ///
   /// In en, this message translates to:
@@ -16870,6 +16864,36 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Call 112'**
   String get callNow;
+
+  /// No description provided for @warningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This can be an emergency'**
+  String get warningTitle;
+
+  /// No description provided for @warningDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not wait. Call 112, or send an SOS.'**
+  String get warningDo;
+
+  /// No description provided for @warningMind.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have to be alone with this'**
+  String get warningMind;
+
+  /// No description provided for @warningMindDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tele-MANAS listens now, free, day and night. In danger, call 112.'**
+  String get warningMindDo;
+
+  /// No description provided for @warningCallMind.
+  ///
+  /// In en, this message translates to:
+  /// **'Call 14416'**
+  String get warningCallMind;
 
   /// No description provided for @careItem.
   ///

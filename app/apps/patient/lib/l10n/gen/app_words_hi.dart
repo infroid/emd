@@ -11490,9 +11490,6 @@ class AppWordsHi extends AppWords {
   String get worksOfflineMedicalId => 'मेडिकल आईडी';
 
   @override
-  String get worksOfflineCall => '112 पर कॉल करें';
-
-  @override
   String get moneyYou => 'आप';
 
   @override
@@ -11621,6 +11618,21 @@ class AppWordsHi extends AppWords {
 
   @override
   String get callNow => '112 पर कॉल करें';
+
+  @override
+  String get warningTitle => 'यह आपात स्थिति हो सकती है';
+
+  @override
+  String get warningDo => 'इंतज़ार न करें। 112 पर कॉल करें, या SOS भेजें।';
+
+  @override
+  String get warningMind => 'आप इसमें अकेले नहीं हैं';
+
+  @override
+  String get warningMindDo => 'टेली-मानस अभी सुनता है, मुफ़्त, दिन-रात। खतरे में 112 पर कॉल करें।';
+
+  @override
+  String get warningCallMind => '14416 पर कॉल करें';
 
   @override
   String careItem(String item) {

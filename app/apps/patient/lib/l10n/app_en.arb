@@ -8503,7 +8503,6 @@
   "worksOffline": "These still work",
   "worksOfflineMedicines": "Medicines",
   "worksOfflineMedicalId": "Medical ID",
-  "worksOfflineCall": "Call 112",
   "moneyYou": "You",
   "moneyNotCharged": "Nothing was charged",
   "moneyNotSent": "Nothing was sent",
@@ -8600,6 +8599,11 @@
     }
   },
   "callNow": "Call 112",
+  "warningTitle": "This can be an emergency",
+  "warningDo": "Do not wait. Call 112, or send an SOS.",
+  "warningMind": "You do not have to be alone with this",
+  "warningMindDo": "Tele-MANAS listens now, free, day and night. In danger, call 112.",
+  "warningCallMind": "Call 14416",
   "careItem": "{item, select, doses{Today’s medicines} missedDose{Missed dose} visits{Next visit} lowStock{Running low} readings{Readings} sos{SOS} other{{item}}}",
   "@careItem": {
     "placeholders": {

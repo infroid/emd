@@ -11634,9 +11634,6 @@ class AppWordsEn extends AppWords {
   String get worksOfflineMedicalId => 'Medical ID';
 
   @override
-  String get worksOfflineCall => 'Call 112';
-
-  @override
   String get moneyYou => 'You';
 
   @override
@@ -11765,6 +11762,21 @@ class AppWordsEn extends AppWords {
 
   @override
   String get callNow => 'Call 112';
+
+  @override
+  String get warningTitle => 'This can be an emergency';
+
+  @override
+  String get warningDo => 'Do not wait. Call 112, or send an SOS.';
+
+  @override
+  String get warningMind => 'You do not have to be alone with this';
+
+  @override
+  String get warningMindDo => 'Tele-MANAS listens now, free, day and night. In danger, call 112.';
+
+  @override
+  String get warningCallMind => 'Call 14416';
 
   @override
   String careItem(String item) {
