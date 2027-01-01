@@ -42,7 +42,7 @@ void main() {
     }
 
     testWidgets('has no menu, so its button stands at the end of the page', (tester) async {
-      final phone = await openPhone(tester, ProviderApp(app: StaffApp.reception), signedIn: false);
+      final phone = await openPhone(tester, const ProviderApp(app: StaffApp.reception), signedIn: false);
       final button = tester.getRect(find.widgetWithText(EmdButton, w.entryHaveInvite));
       expect(tester.getSize(find.byType(EmdPage)).height - button.bottom, lessThan(40));
       expect(phone.page, 'stSignIn');
