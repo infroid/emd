@@ -410,7 +410,6 @@
     }
   },
   "trackDoctorPage": "One page for your doctor",
-  "trackRecords": "Records",
   "trackLastNight": "last night",
   "trackFrom": "{source, select, watch{From your watch} phone{From this phone} meter{From your meter} scale{From your scale} cuff{From your cuff} lab{From a lab report} clinic{From a visit} person{Typed by you} other{{source}}}",
   "@trackFrom": {

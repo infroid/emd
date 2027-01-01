@@ -100,7 +100,7 @@ Then _More_ is gone from Records, and Records holds records only.
 
 **The other way:** both keys straight on the Doctors page. One press fewer, but _Find a doctor_ moves half a page down, every day, for something used a few times a year.
 
-**Nothing is moved yet.** The pages are drawn and wait for Aman.
+**Decided by Aman on 2 January 2027: Your visits.** Built the same day, see [Done in this round](#done-in-this-round).
 
 ### Presses for what people do
 
@@ -144,16 +144,19 @@ Counted from Home, by the robot. "Then" is the suggestion, where there is one.
 | No. | Now | Still open |
 |---|---|---|
 | Aman's ask | Home: the body takes 44 % of the height instead of 37 %, and is drawn about 40 % larger (measured on pictures of a 390 by 844 screen). Fasting sugar and Blood pressure are gone. _Your health_ stands beside the head and lights up as soon as one thing needs a look: amber with the number, red and by name when a reading is dangerous | A real phone |
+| P63, P64, P66 | Doctors starts with the next visit. _Your visits_ has Check in and Clinic code. _Add a record_ has Clinic code too. _More_ and _Kept in this app_ are gone, directives and consent forms are in _Papers_. One name: Your visits | |
+| P65 | Checking in for a booked visit keeps its number and opens the queue. On the day Home and Doctors offer _Check in_, then _Queue_ | ⚖ Whether a counter of ABDM can give back the number of a booking is to be tried with a real hospital |
+| P67, P53 | A search key on Home. The search finds 20 pages, also by another word, such as "appointment" or "upload" | |
+| P68, P69, P70 | _Your week_ stands in Your health. Medicines has a key to its reminders. _Wellness_ in Records is called _Readings_ and opens Your health, the key back to Records is gone | |
+| P46 | The light of the scan goes off without an error. The cause was the pretend phone, which spoke while the page was being taken away | |
 | Aman's ask ⚕ | Your health: what needs a look on top, dangerous first, then the furthest past its target, then values of the lab, then late check-ups. Below it the last values, then the topics | A clinician confirms the order |
 | P59 | Home and Your health hold with letters at 1.5, at 320 wide and in Hindi. The dose that is due stays in the first view | The other pages |
 
-### In which order
+### What is next
 
-1. **Visits in one place** (P63 to P66): the largest gain, and the pages are drawn. Waits for Aman.
-2. **Search on Home** that knows the pages (P67, P53).
-3. **Week and reminders where they are used** (P68, P69, P70).
-4. **Who can see, and emergency access, as one page each** (P71, P72). Before real data, with the lawyer.
-5. The rest with real patients: add three tasks to the app test of [PR #15](https://github.com/infroid/emd/pull/15): "check in", "your clinic gave you this code", "what needs your attention?"
+1. **Who can see, and emergency access, as one page each** (P71, P72). Before real data, with the lawyer.
+2. **One count** for the dots on the body, Your health and To do (P73), with a clinician.
+3. The rest with real patients: add three tasks to the app test of [PR #15](https://github.com/infroid/emd/pull/15): "check in", "your clinic gave you this code", "what needs your attention?"
 
 ## Where the patient's day breaks
 
@@ -415,7 +418,7 @@ What each number means stands in [`AUDIT.md`](AUDIT.md#5-patient-app).
 
 - **Clinician ⚕:** limits and words for dangerous readings (P21, P22), allergy and extra doses (P23, P27), when a medicine is running low (P25), the list of warning words (P30), the sample values (P45).
 - **Lawyer ⚖:** whether "Low, take sugar now" makes the app medical software (P22), what may go to MyFoodCraving (P31), the open link and withdrawing consent (P44), sharing by day (P43).
-- **Aman:** whether the visit becomes one place, _Your visits_ (P63 to P66). ~~whether the 3D figure goes on Home (P49)~~, decided on 1 January 2027: yes. Whose picture is on the first page (P60). Name of the Grievance Officer (P12).
+- **Aman:** ~~whether the visit becomes one place, _Your visits_ (P63 to P66)~~, decided on 2 January 2027: yes. ~~whether the 3D figure goes on Home (P49)~~, decided on 1 January 2027: yes. Whose picture is on the first page (P60). Name of the Grievance Officer (P12).
 
 ## How this was checked
 

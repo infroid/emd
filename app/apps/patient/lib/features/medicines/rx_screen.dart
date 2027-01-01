@@ -26,7 +26,10 @@ class RxScreen extends ConsumerWidget {
       head: EmdHead(
         w.medicinesTitle,
         leading: const BackKey(),
-        trailing: [EmdKey(EmdIcons.plusLg, label: w.medicinesAdd, onPressed: () => context.open('rxNew'))],
+        trailing: [
+          EmdKey(EmdIcons.alarm, label: w.medicinesReminders, onPressed: () => context.open('reminders')),
+          EmdKey(EmdIcons.plusLg, label: w.medicinesAdd, onPressed: () => context.open('rxNew')),
+        ],
       ),
       foot: shelf.hasValue ? _foot(context, shelf.requireValue.low.where((m) => !coming.contains(m.id)).length) : null,
       children: [AsyncView(shelf, onRetry: () => ref.invalidate(medicinesProvider), builder: (_, s) => _ShelfView(s))],

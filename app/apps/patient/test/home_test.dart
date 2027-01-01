@@ -88,6 +88,24 @@ void main() {
     expect(phone.memory.read(phoneSettingsProvider).searches.first, 'heart');
   });
 
+  testWidgets('the search on Home knows the pages, also by another word', (tester) async {
+    final phone = await openPhone(tester, const PatientApp());
+    await phone.press('Search');
+    for (final (said, page) in [
+      ('appointment', 'Your visits'),
+      ('insur', 'Insurance'),
+      ('reminder', 'Reminders'),
+      ('SOS', 'Emergency'),
+      ('upload', 'Add a record'),
+    ]) {
+      await tester.enterText(find.byType(EditableText), said);
+      await phone.wait();
+      expect(find.text(page), findsOneWidget, reason: said);
+    }
+    await phone.press('Add a record');
+    expect(phone.page, 'upload');
+  });
+
   testWidgets('without a connection Home says so and comes back', (tester) async {
     final phone = await openPhone(tester, const PatientApp(), change: (s) => s.offline = true);
     expect(find.text('No internet, updated 12:15 PM'), findsOneWidget);

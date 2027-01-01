@@ -10,7 +10,7 @@ import '../../shared/visit_words.dart';
 import 'visit_controller.dart';
 import 'widgets/visit_foot.dart';
 
-/// Which visit is next, and how do I get into it? The others stand below, the past ones a tap away.
+/// Which visit is next, and how do I get into it? Under it what is needed at the clinic. The others stand below, the past ones a tap away.
 class AppointmentsScreen extends ConsumerStatefulWidget {
   const AppointmentsScreen({super.key});
 
@@ -58,7 +58,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (next != null) ...[_Next(next), const Gap()],
+        if (next != null) ...[_Next(next), const Gap(), const _AtTheClinic(), const Gap.group()],
         if (others.isNotEmpty) EmdSlab(children: [for (final visit in others) VisitRow.large(visit)]),
         if (page.next != null) ...[const Gap(), Older(ref.read(visitsProvider(_when).notifier).more)],
       ],
@@ -68,12 +68,32 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
   Widget _empty(BuildContext context, {required bool coming}) {
     final w = context.words;
     if (!coming) return EmdEmpty(w.visitsNoPast, obj: Obj.calendar);
-    return EmdEmpty(
-      w.visitsNoneComing,
-      obj: Obj.calendar,
-      action: w.visitsFindDoctor,
-      onAction: () => context.start('doctors'),
+    return Column(
+      children: [
+        EmdEmpty(
+          w.visitsNoneComing,
+          obj: Obj.calendar,
+          action: w.visitsFindDoctor,
+          onAction: () => context.start('doctors'),
+        ),
+        const Gap.group(),
+        const _AtTheClinic(),
+      ],
     );
+  }
+}
+
+/// Coming in and going out: the check-in at the counter, also without a booking, and the code that brings a visit home.
+class _AtTheClinic extends StatelessWidget {
+  const _AtTheClinic();
+
+  @override
+  Widget build(BuildContext context) {
+    final w = context.words;
+    return EmdKeys.big(columns: 2, [
+      KeyItem(w.visitsCheckIn, obj: Obj.scan, say: w.visitsSayCheckIn, onPressed: () => context.open('abhaScan')),
+      KeyItem(w.visitsClinicCode, obj: Obj.prescription, onPressed: () => context.open('code')),
+    ]);
   }
 }
 

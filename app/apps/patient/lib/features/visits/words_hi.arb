@@ -64,7 +64,7 @@
   "visitsPayThere": "{kind}, {amount} वहाँ देने हैं",
   "visitsView": "मुलाकात देखें",
   "visitsGoHome": "होम पर जाएँ",
-  "visitsAppointments": "मुलाकातें",
+  "visitsAppointments": "आपकी मुलाकातें",
   "visitsShow": "दिखाएँ",
   "visitsUpcoming": "आगे की",
   "visitsPast": "पिछली",
@@ -210,5 +210,6 @@
   "visitsOpensAt": "{when} को खुलेगी",
   "visitsYourTurn": "आपकी बारी है। अंदर जाएँ",
   "visitsCannotCome": "मैं नहीं आ सकता या सकती",
-  "visitsNoQueue": "इस मुलाकात की कोई लाइन नहीं है"
+  "visitsNoQueue": "इस मुलाकात की कोई लाइन नहीं है",
+  "visitsClinicCode": "क्लिनिक का कोड"
 }

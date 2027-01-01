@@ -1,12 +1,11 @@
 {
-  "doctorsTitle": "डॉक्टर खोजें",
+  "doctorsTitle": "डॉक्टर",
   "doctorsYourVisits": "आपकी मुलाकातें",
   "doctorsSearch": "डॉक्टर या बीमारी",
   "doctorsAll": "सभी",
   "doctorsAllSpecialities": "सभी विभाग",
   "doctorsSayBoth": "{word}, {name}",
   "doctorsSoonest": "सबसे जल्दी उपलब्ध",
-  "doctorsAllOf": "सभी {n}",
   "doctorsSayAllOf": "सभी {n} डॉक्टर",
   "doctorsNoneSoon": "इस हफ़्ते कोई उपलब्ध नहीं",
   "doctorsFromRecords": "आपके रिकॉर्ड से",
@@ -140,5 +139,8 @@
   "doctorsYearsWorking": "{n, plural, =1{साल का काम} other{साल का काम}}",
   "doctorsFromHome": "घर से",
   "doctorsCity": "शहर",
-  "doctorsAllCities": "सभी"
+  "doctorsAllCities": "सभी",
+  "doctorsSayAllVisits": "आपकी सभी मुलाकातें",
+  "doctorsFind": "डॉक्टर खोजें",
+  "doctorsAtClinic": "चेक इन या क्लिनिक का कोड"
 }

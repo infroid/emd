@@ -24,8 +24,9 @@ void main() {
       expect([for (final m in phone.server.list('listMedicines')) m['name']], contains('Telmisartan'));
       await phone.wait(const Duration(seconds: 6)); // the message at the top lies over the key
       await phone.press('Back');
-      await tester.scrollUntilVisible(find.text('Code from a clinic'), 300, scrollable: find.byType(Scrollable).first);
-      await phone.press(RegExp('^Code from a clinic'));
+      expect(phone.page, 'ehr');
+      await phone.press('Add a record');
+      await phone.press('Clinic code');
       await tester.enterText(find.byType(EditableText), 'K7Q248');
       await phone.wait();
       await phone.press('Go on');
@@ -68,6 +69,59 @@ void main() {
     });
   });
 
+  group('the visit is one place', () {
+    testWidgets('the next visit stands on top of Doctors, and its page has what is needed at the clinic', (
+      tester,
+    ) async {
+      final phone = await openPhone(tester, const PatientApp(first: '/doctors'));
+      expect(
+        tester.getTopLeft(find.text('Dr. Amita Rao')).dy,
+        lessThan(tester.getTopLeft(find.text('Find a doctor')).dy),
+      );
+      expect(find.text('Check in'), findsNothing, reason: 'it is four days before');
+      await phone.press('All your visits');
+      expect(phone.page, 'appointments');
+      expect(find.text('Clinic code'), findsOneWidget);
+      await phone.press(RegExp('^Check in'));
+      expect(phone.page, 'abhaScan');
+    });
+
+    testWidgets('without a booking Doctors leads there too', (tester) async {
+      final phone = await openPhone(tester, const PatientApp(first: '/doctors'), change: (s) => s.empty = true);
+      await phone.press('Check in or clinic code');
+      expect(phone.page, 'appointments');
+      expect(find.text('Clinic code'), findsOneWidget);
+    });
+
+    testWidgets('on its day Home offers the check-in, the number stays the same, and then the queue', (tester) async {
+      final phone = await openPhone(tester, const PatientApp());
+      phone.clock.at = _onTheDay(14, 40);
+      await phone.wait(const Duration(minutes: 2));
+      await tester.ensureVisible(find.text('Check in'));
+      await phone.press('Check in');
+      await phone.wait(const Duration(seconds: 3));
+      await phone.press('Share and get a token');
+      expect(phone.page, 'queue');
+      expect(find.text('You are checked in'), findsOneWidget);
+      expect(find.text('A7'), findsOneWidget);
+      expect(find.text('Check in'), findsNothing, reason: 'it is done');
+      await phone.wait(const Duration(seconds: 6)); // the message at the top lies over the key
+      await phone.press('Back');
+      expect(phone.page, 'home');
+      expect(find.text('Check in'), findsNothing);
+      await phone.press('Queue');
+      expect(phone.page, 'queue');
+    });
+
+    testWidgets('without an ABHA the row leads to the queue', (tester) async {
+      final phone = await openPhone(tester, const PatientApp(), change: (s) => s.noAbha = true);
+      phone.clock.at = _onTheDay(14, 40);
+      await phone.wait(const Duration(minutes: 2));
+      expect(find.text('Check in'), findsNothing);
+      expect(find.text('Queue'), findsOneWidget);
+    });
+  });
+
   testWidgets('the doctor reads why the person comes, and nobody has to say it', (tester) async {
     final phone = await openPhone(tester, const PatientApp(first: '/doctors/rao/book'));
     await phone.press(RegExp('^What is it about'));
@@ -83,7 +137,7 @@ void main() {
     expect(phone.page, 'bookingDone');
     final visit = phone.server.list('listVisits').firstWhere((v) => v['reason'] == 'Lipids from May');
     expect((visit['topic'], visit['status']), ('report', 'booked'));
-    await phone.press('View appointment');
+    await phone.press('See the visit');
     expect(find.text('Lipids from May'), findsOneWidget);
   });
 

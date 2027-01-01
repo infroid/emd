@@ -8264,7 +8264,11 @@
      },
      "token": {
       "type": "string",
-      "description": "As the screen at the counter shows it, for example A-142"
+      "description": "As the screen at the counter shows it, for example A-142. For a booked visit it is the number of that visit"
+     },
+     "visitId": {
+      "type": "string",
+      "description": "The person's own visit here today that this check-in belongs to. Left out when none is booked"
      },
      "counter": {
       "type": "string",
@@ -13058,6 +13062,11 @@
      "location": {
       "$ref": "#/components/schemas/GeoPoint"
      },
+     "checkedInAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The clinic knows since then that the person is there. Left out before"
+     },
      "joinFrom": {
       "type": "string",
       "format": "date-time",
@@ -16953,7 +16962,7 @@
    },
    "RecordGroupId": {
     "type": "string",
-    "description": "The kinds of record in ABDM, and `kept_in_app` for what ABHA does not hold",
+    "description": "The kinds of record in ABDM. `papers` also holds the directives and consent forms, which ABHA does not know",
     "enum": [
      "tests",
      "medicines",
@@ -16961,8 +16970,7 @@
      "stays",
      "vaccines",
      "wellness",
-     "papers",
-     "kept_in_app"
+     "papers"
     ]
    },
    "RecordCategory": {
@@ -16976,7 +16984,7 @@
      },
      "count": {
       "type": "integer",
-      "description": "Left out for four categories that have a page and a count of their own. `vitals` and `self_tracking` are readings, which the phone keeps and counts. `emergency_contacts` and `insurance` come from the areas me and care\n"
+      "description": "Left out for `vitals`. Those are readings, which the phone keeps and counts\n"
      }
     }
    },
@@ -16999,11 +17007,8 @@
      "dental_and_vision",
      "allergies",
      "family_history",
-     "insurance",
-     "emergency_contacts",
      "directives",
-     "consent_forms",
-     "self_tracking"
+     "consent_forms"
     ]
    },
    "RecordSort": {

@@ -116,7 +116,6 @@
   "trackStopped": "साझा करना बंद हुआ",
   "trackAim": "लक्ष्य {aim}",
   "trackDoctorPage": "डॉक्टर के लिए एक पन्ना",
-  "trackRecords": "रिकॉर्ड",
   "trackLastNight": "कल रात",
   "trackFrom": "{source, select, watch{आपकी घड़ी से} phone{इस फ़ोन से} meter{आपके शुगर मीटर से} scale{आपकी वज़न मशीन से} cuff{आपकी बीपी मशीन से} lab{लैब रिपोर्ट से} clinic{डॉक्टर के यहाँ से} person{आपने लिखा} other{{source}}}",
   "trackInside": "{all} में से {n} लक्ष्य के अंदर",

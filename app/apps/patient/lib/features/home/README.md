@@ -12,5 +12,6 @@ notifications, activity and search.
 - `widgets/dose_now.dart`: the dose that is due, with "Take" as the one filled button. On the first day "Add a medicine" stands there, after a visit
   to a clinic the prescription of today. Nobody else is on Home, but for one case: an open SOS of somebody this person looks after stands on top (`relativeSosProvider`).
 - The read of today (`shared/research_fit.dart`) goes from Home once it was read. Until the person was asked, one row offers it.
+- The search finds pages too, also by another word for the same thing (`_pages` in `widgets/hits.dart`): a new page that people ask for goes there.
 - The words of a message are in `shared/news_words.dart`, because the brief shows them too. How long ago is in `when.dart`.
 - A dose is only logged through `shared/dose_sheet.dart`.

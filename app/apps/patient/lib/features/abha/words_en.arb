@@ -761,5 +761,6 @@
   "abhaChildName": "Name on the birth certificate",
   "abhaChildNameMissing": "Enter the name",
   "abhaChildYour": "This child is your",
-  "abhaChildMissing": "Fill in the birth date and both choices."
+  "abhaChildMissing": "Fill in the birth date and both choices.",
+  "abhaScanCheckedIn": "You are checked in"
 }

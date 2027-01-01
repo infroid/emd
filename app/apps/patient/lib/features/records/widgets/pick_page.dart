@@ -25,10 +25,11 @@ class PickPage extends ConsumerWidget {
           children: [const EmdObject(Obj.camera, size: 104), DiscTitle(w.recordsCamera)],
         ),
         const Gap.slab(),
-        EmdKeys.big(columns: 2, [
+        EmdKeys.big([
           KeyItem(w.recordsPhotos, obj: Obj.photo, onPressed: upload.photo),
           KeyItem(w.recordsFile, obj: Obj.pdf, onPressed: upload.file),
           KeyItem(w.recordsPlace, obj: Obj.hospital, say: w.recordsSayPlace, onPressed: upload.toPlaces),
+          KeyItem(w.recordsClinicCode, obj: Obj.prescription, onPressed: () => context.open('code')),
           KeyItem(_healthApp(context), obj: Obj.watch, onPressed: () => _health(context, upload)),
         ]),
       ],

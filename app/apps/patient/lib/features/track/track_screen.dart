@@ -48,7 +48,7 @@ class TrackScreen extends ConsumerWidget {
         EmdSection(w.trackTopics),
         EmdKeys([
           for (final t in ref.watch(topicStatesProvider)) _topic(context, t),
-          KeyItem(w.trackRecords, obj: Obj.records, onPressed: () => context.open('ehr')),
+          KeyItem(w.trackWeek, obj: Obj.calendar, onPressed: () => context.open('weekly')),
           KeyItem(w.trackResearch, obj: Obj.report, onPressed: () => context.open('research')),
         ]),
       ],

@@ -9,6 +9,7 @@ import '../../app/words.dart';
 import '../../shared/cared_person.dart';
 import '../../shared/measure_words.dart';
 import '../../shared/medical_id.dart';
+import '../../shared/next_visit.dart';
 import '../../shared/open_steps.dart';
 import '../../shared/research_fit.dart';
 import '../../shared/visit_words.dart';
@@ -34,11 +35,18 @@ class HomeScreen extends ConsumerWidget {
       head: EmdBigHead(
         ref.watch(personProvider).value?.name.split(' ').first ?? '',
         over: minute < 720 ? w.homeMorning : (minute < 1020 ? w.homeAfternoon : w.homeEvening),
-        trailing: EmdKey(
-          EmdIcons.bell,
-          label: unread == 0 ? w.homeNotifications : w.homeNewNotifications(unread),
-          news: unread > 0,
-          onPressed: () => context.open('notifications'),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 8,
+          children: [
+            EmdKey(EmdIcons.search, label: w.homeSearch, onPressed: () => context.open('search')),
+            EmdKey(
+              EmdIcons.bell,
+              label: unread == 0 ? w.homeNotifications : w.homeNewNotifications(unread),
+              news: unread > 0,
+              onPressed: () => context.open('notifications'),
+            ),
+          ],
         ),
       ),
       children: [

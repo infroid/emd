@@ -614,7 +614,8 @@ components:
       required: [id, token, counter, aheadCount, facilityName, department, shares, sharedAt, expiresAt]
       properties:
         id: { type: string }
-        token: { type: string, description: "As the screen at the counter shows it, for example A-142" }
+        token: { type: string, description: "As the screen at the counter shows it, for example A-142. For a booked visit it is the number of that visit" }
+        visitId: { type: string, description: The person's own visit here today that this check-in belongs to. Left out when none is booked }
         counter: { type: string, description: "As written on the counter, for example 07" }
         aheadCount: { type: integer, description: People before this one in the queue }
         waitMinutes: { type: integer, description: An estimate by the facility. Left out when it gives none }

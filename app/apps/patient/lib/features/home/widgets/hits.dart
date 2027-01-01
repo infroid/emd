@@ -69,16 +69,40 @@ class Hits extends ConsumerWidget {
     ],
   );
 
+  /// The pages people ask for by name, with other words for the same thing.
+  static List<(String, Obj, String, String)> _pages(AppWords w) => [
+    (w.homeHealth, Obj.heartmonitor, 'track', ''),
+    (w.visitsAppointments, Obj.calendar, 'appointments', w.homeAlsoVisits),
+    (w.visitsCheckIn, Obj.scan, 'abhaScan', ''),
+    (w.visitsClinicCode, Obj.prescription, 'code', ''),
+    (w.medicinesTitle, Obj.pillbottle, 'rx', ''),
+    (w.pharmacyTitle, Obj.shop, 'pharmacy', w.homeAlsoPharmacy),
+    (w.remindersTitle, Obj.clock, 'reminders', w.homeAlsoReminders),
+    (w.homeMealPlan, Obj.calorie, 'dietSheet', ''),
+    (w.trackWeek, Obj.calendar, 'weekly', ''),
+    (w.homeBodyMap, Obj.mannequin, 'anatomy', ''),
+    (w.recordsAdd, Obj.camera, 'upload', w.homeAlsoAdd),
+    (w.emergencyTitle, Obj.ambulance, 'sos', 'SOS'),
+    (w.emergencyContactsTitle, Obj.phone, 'contacts', ''),
+    (w.profileMedicalId, Obj.idcard, 'medical', ''),
+    (w.profileAbha, Obj.abha, 'abhaHub', ''),
+    (w.insuranceTitle, Obj.insurance, 'insurance', w.homeAlsoInsurance),
+    (w.familyTitle, Obj.people, 'family', ''),
+    (w.privacyTitle, Obj.lock, 'privacy', w.homeAlsoPrivacy),
+    (w.profileLanguage, Obj.letter, 'language', ''),
+    (w.helpTitle, Obj.info, 'helpCenter', ''),
+  ];
+
   /// Pages and readings are on the phone, so the server does not find them.
   List<EmdRow> _inApp(BuildContext context) {
     final w = context.words, asked = text.toLowerCase();
     bool fits(String name) => name.toLowerCase().contains(asked);
     return [
+      for (final (name, obj, page, also) in _pages(w))
+        if (fits(name) || (asked.length > 2 && fits(also))) EmdRow(name, obj: obj, onPressed: () => context.open(page)),
       for (final m in catalogue)
         if (fits(m.name.en) || fits(m.name.hi))
           EmdRow(context.nameOf(m), obj: topicObj(m.topic), onPressed: () => context.open('measure', {'id': m.id})),
-      if (fits(w.homeHealth)) EmdRow(w.homeHealth, obj: Obj.heartmonitor, onPressed: () => context.open('track')),
-      if (fits(w.homeMealPlan)) EmdRow(w.homeMealPlan, obj: Obj.calorie, onPressed: () => context.open('dietSheet')),
     ].take(4).toList();
   }
 }

@@ -82,7 +82,6 @@ Obj groupObj(RecordGroupId id) => switch (id) {
   RecordGroupId.vaccines => Obj.vial,
   RecordGroupId.wellness => Obj.heartmonitor,
   RecordGroupId.papers => Obj.report,
-  RecordGroupId.keptInApp => Obj.mobile,
 };
 
 Obj categoryObj(RecordCategoryId id) => switch (id) {
@@ -101,9 +100,6 @@ Obj categoryObj(RecordCategoryId id) => switch (id) {
   RecordCategoryId.dentalAndVision => Obj.jaw,
   RecordCategoryId.allergies => Obj.allergy,
   RecordCategoryId.familyHistory => Obj.people,
-  RecordCategoryId.insurance => Obj.insurance,
-  RecordCategoryId.emergencyContacts => Obj.people,
   RecordCategoryId.directives => Obj.letter,
   RecordCategoryId.consentForms => Obj.pdf,
-  RecordCategoryId.selfTracking => Obj.watch,
 };

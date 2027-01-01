@@ -6,7 +6,7 @@ import '../../abha/models/file_ref.dart';
 import 'cashless_hospital.dart';
 import 'insurance_scheme.dart';
 
-abstract final class _Scalar198 {
+abstract final class _Scalar199 {
   static mapped1.Day read(Object? value) {
     if (!_matches9(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -62,7 +62,7 @@ class InsurancePolicy {
     groupNumber: json.containsKey("groupNumber") ? json["groupNumber"] as String : null,
     coverPaise: json["coverPaise"] as int,
     usedPaise: json["usedPaise"] as int,
-    renewsOn: _Scalar198.read(json["renewsOn"]),
+    renewsOn: _Scalar199.read(json["renewsOn"]),
     cashlessHospitals: (json["cashlessHospitals"] as List<Object?>)
         .map((item) => CashlessHospital.fromJson(item as Map<String, Object?>))
         .toList(),
@@ -136,7 +136,7 @@ class InsurancePolicy {
     if (this.groupNumber != null) "groupNumber": this.groupNumber,
     "coverPaise": this.coverPaise,
     "usedPaise": this.usedPaise,
-    "renewsOn": _Scalar198.write(this.renewsOn),
+    "renewsOn": _Scalar199.write(this.renewsOn),
     "cashlessHospitals": this.cashlessHospitals.map((item) => item.toJson()).toList(),
     "paysForMedicines": this.paysForMedicines,
     if (this.scheme != null) "scheme": this.scheme?.toJson(),

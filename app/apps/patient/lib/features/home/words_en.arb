@@ -294,5 +294,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "homeAlsoVisits": "appointments, bookings, queue",
+  "homeAlsoPharmacy": "order, refill, delivery",
+  "homeAlsoReminders": "alarms, notifications",
+  "homeAlsoAdd": "upload, scan, photo, report",
+  "homeAlsoInsurance": "policy, claims, cashless",
+  "homeAlsoPrivacy": "who can see, sharing, consent, delete"
 }

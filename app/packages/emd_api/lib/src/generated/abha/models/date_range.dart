@@ -2,7 +2,7 @@
 
 import 'package:emd_api/src/day.dart' as mapped1;
 
-abstract final class _Scalar140 {
+abstract final class _Scalar141 {
   static mapped1.Day read(Object? value) {
     if (!_matches7(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -19,7 +19,7 @@ abstract final class _Scalar140 {
   }
 }
 
-abstract final class _Scalar141 {
+abstract final class _Scalar142 {
   static mapped1.Day read(Object? value) {
     if (!_matches8(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -40,8 +40,8 @@ class DateRange {
   const DateRange({required this.from, required this.to, this.additionalProperties = const {}});
 
   factory DateRange.fromJson(Map<String, Object?> json) => DateRange(
-    from: _Scalar140.read(json["from"]),
-    to: _Scalar141.read(json["to"]),
+    from: _Scalar141.read(json["from"]),
+    to: _Scalar142.read(json["to"]),
     additionalProperties: {
       for (final entry in json.entries)
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
@@ -59,8 +59,8 @@ class DateRange {
   Map<String, Object?> toJson() => {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
-    "from": _Scalar140.write(this.from),
-    "to": _Scalar141.write(this.to),
+    "from": _Scalar141.write(this.from),
+    "to": _Scalar142.write(this.to),
   };
 }
 

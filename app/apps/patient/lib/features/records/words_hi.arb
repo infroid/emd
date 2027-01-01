@@ -16,7 +16,6 @@
   "recordsSharedWith": "{doctor} देख सकते हैं",
   "recordsEnds": "{day} को बंद",
   "recordsMore": "और",
-  "recordsCounter": "काउंटर पर चेक इन करें",
   "recordsSynced": "ABDM, {moment}",
   "recordsSyncing": "ABDM से अपडेट हो रहा है…",
   "recordsRefresh": "अपडेट करें",

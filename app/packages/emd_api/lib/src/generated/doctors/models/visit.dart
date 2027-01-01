@@ -41,6 +41,9 @@ class Visit {
     this.minutes,
     this.location,
 
+    /// The clinic knows since then that the person is there. Left out before
+    this.checkedInAt,
+
     /// The call opens. Only for a booked video visit. For voice the doctor phones the person
     this.joinFrom,
 
@@ -76,6 +79,7 @@ class Visit {
     startsAt: json.containsKey("startsAt") ? DateTime.parse(json["startsAt"] as String).toUtc() : null,
     minutes: json.containsKey("minutes") ? json["minutes"] as int : null,
     location: json.containsKey("location") ? GeoPoint.fromJson(json["location"] as Map<String, Object?>) : null,
+    checkedInAt: json.containsKey("checkedInAt") ? DateTime.parse(json["checkedInAt"] as String).toUtc() : null,
     joinFrom: json.containsKey("joinFrom") ? DateTime.parse(json["joinFrom"] as String).toUtc() : null,
     joinUntil: json.containsKey("joinUntil") ? DateTime.parse(json["joinUntil"] as String).toUtc() : null,
     payment: VisitPayment.fromJson(json["payment"] as Map<String, Object?>),
@@ -123,6 +127,9 @@ class Visit {
 
   final GeoPoint? location;
 
+  /// The clinic knows since then that the person is there. Left out before
+  final DateTime? checkedInAt;
+
   /// The call opens. Only for a booked video visit. For voice the doctor phones the person
   final DateTime? joinFrom;
 
@@ -156,6 +163,7 @@ class Visit {
     "startsAt",
     "minutes",
     "location",
+    "checkedInAt",
     "joinFrom",
     "joinUntil",
     "payment",
@@ -181,6 +189,7 @@ class Visit {
     if (this.startsAt != null) "startsAt": this.startsAt?.toUtc().toIso8601String(),
     if (this.minutes != null) "minutes": this.minutes,
     if (this.location != null) "location": this.location?.toJson(),
+    if (this.checkedInAt != null) "checkedInAt": this.checkedInAt?.toUtc().toIso8601String(),
     if (this.joinFrom != null) "joinFrom": this.joinFrom?.toUtc().toIso8601String(),
     if (this.joinUntil != null) "joinUntil": this.joinUntil?.toUtc().toIso8601String(),
     "payment": this.payment.toJson(),

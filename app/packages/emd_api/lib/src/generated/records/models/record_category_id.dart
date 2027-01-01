@@ -17,11 +17,8 @@ enum RecordCategoryId {
   dentalAndVision("dental_and_vision"),
   allergies("allergies"),
   familyHistory("family_history"),
-  insurance("insurance"),
-  emergencyContacts("emergency_contacts"),
   directives("directives"),
-  consentForms("consent_forms"),
-  selfTracking("self_tracking");
+  consentForms("consent_forms");
 
   const RecordCategoryId(this.value);
 

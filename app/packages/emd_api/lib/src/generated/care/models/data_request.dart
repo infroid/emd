@@ -6,7 +6,7 @@ import '../../abha/models/file_ref.dart';
 import 'data_request_kind.dart';
 import 'data_request_state.dart';
 
-abstract final class _Scalar317 {
+abstract final class _Scalar318 {
   static mapped1.Day read(Object? value) {
     if (!_matches15(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -44,7 +44,7 @@ class DataRequest {
     kind: DataRequestKind.fromJson(json["kind"]),
     state: DataRequestState.fromJson(json["state"]),
     askedAt: DateTime.parse(json["askedAt"] as String).toUtc(),
-    dueOn: _Scalar317.read(json["dueOn"]),
+    dueOn: _Scalar318.read(json["dueOn"]),
     files: json.containsKey("files")
         ? (json["files"] as List<Object?>).map((item) => FileRef.fromJson(item as Map<String, Object?>)).toList()
         : null,
@@ -80,7 +80,7 @@ class DataRequest {
     "kind": this.kind.toJson(),
     "state": this.state.toJson(),
     "askedAt": this.askedAt.toUtc().toIso8601String(),
-    "dueOn": _Scalar317.write(this.dueOn),
+    "dueOn": _Scalar318.write(this.dueOn),
     if (this.files != null) "files": this.files?.map((item) => item.toJson()).toList(),
   };
 }

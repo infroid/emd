@@ -313,5 +313,6 @@
   "abhaChildName": "जन्म प्रमाणपत्र पर नाम",
   "abhaChildNameMissing": "नाम लिखें",
   "abhaChildYour": "यह बच्चा आपका",
-  "abhaChildMissing": "जन्म की तारीख और दोनों विकल्प भरें।"
+  "abhaChildMissing": "जन्म की तारीख और दोनों विकल्प भरें।",
+  "abhaScanCheckedIn": "आपका चेक इन हो गया"
 }

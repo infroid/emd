@@ -1,6 +1,6 @@
 {
-  "doctorsTitle": "Find a doctor",
-  "doctorsYourVisits": "Your appointments",
+  "doctorsTitle": "Doctors",
+  "doctorsYourVisits": "Your visits",
   "doctorsSearch": "Doctor or condition",
   "doctorsAll": "All",
   "doctorsAllSpecialities": "All specialities",
@@ -16,14 +16,6 @@
     }
   },
   "doctorsSoonest": "Available soonest",
-  "doctorsAllOf": "All {n}",
-  "@doctorsAllOf": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "doctorsSayAllOf": "All {n} doctors",
   "@doctorsSayAllOf": {
     "placeholders": {
@@ -495,5 +487,8 @@
   "doctorsYearsWorking": "{n, plural, =1{Year of work} other{Years of work}}",
   "doctorsFromHome": "From home",
   "doctorsCity": "City",
-  "doctorsAllCities": "All"
+  "doctorsAllCities": "All",
+  "doctorsSayAllVisits": "All your visits",
+  "doctorsFind": "Find a doctor",
+  "doctorsAtClinic": "Check in or clinic code"
 }

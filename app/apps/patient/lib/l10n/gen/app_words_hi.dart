@@ -1355,6 +1355,9 @@ class AppWordsHi extends AppWords {
   String get abhaChildMissing => 'जन्म की तारीख और दोनों विकल्प भरें।';
 
   @override
+  String get abhaScanCheckedIn => 'आपका चेक इन हो गया';
+
+  @override
   String get briefTitle => 'सुबह की झलक';
 
   @override
@@ -1538,7 +1541,7 @@ class AppWordsHi extends AppWords {
   String get clinicTryOther => 'दूसरा कोड आज़माएँ';
 
   @override
-  String get doctorsTitle => 'डॉक्टर खोजें';
+  String get doctorsTitle => 'डॉक्टर';
 
   @override
   String get doctorsYourVisits => 'आपकी मुलाकातें';
@@ -1559,11 +1562,6 @@ class AppWordsHi extends AppWords {
 
   @override
   String get doctorsSoonest => 'सबसे जल्दी उपलब्ध';
-
-  @override
-  String doctorsAllOf(int n) {
-    return 'सभी $n';
-  }
 
   @override
   String doctorsSayAllOf(int n) {
@@ -2103,6 +2101,15 @@ class AppWordsHi extends AppWords {
 
   @override
   String get doctorsAllCities => 'सभी';
+
+  @override
+  String get doctorsSayAllVisits => 'आपकी सभी मुलाकातें';
+
+  @override
+  String get doctorsFind => 'डॉक्टर खोजें';
+
+  @override
+  String get doctorsAtClinic => 'चेक इन या क्लिनिक का कोड';
 
   @override
   String get emergencyTitle => 'आपातकाल';
@@ -4025,6 +4032,24 @@ class AppWordsHi extends AppWords {
     String _temp0 = intl.Intl.selectLogic(side, {'low': 'कम', 'other': 'ज़्यादा'});
     return '$name $_temp0';
   }
+
+  @override
+  String get homeAlsoVisits => 'अपॉइंटमेंट, बुकिंग, लाइन';
+
+  @override
+  String get homeAlsoPharmacy => 'ऑर्डर, दवा मंगाना, डिलीवरी';
+
+  @override
+  String get homeAlsoReminders => 'अलार्म, सूचना';
+
+  @override
+  String get homeAlsoAdd => 'अपलोड, स्कैन, फ़ोटो, रिपोर्ट';
+
+  @override
+  String get homeAlsoInsurance => 'पॉलिसी, क्लेम, कैशलेस';
+
+  @override
+  String get homeAlsoPrivacy => 'कौन देख सकता है, साझा, सहमति, हटाना';
 
   @override
   String get insuranceTitle => 'बीमा';
@@ -7447,9 +7472,6 @@ class AppWordsHi extends AppWords {
   String get recordsMore => 'और';
 
   @override
-  String get recordsCounter => 'काउंटर पर चेक इन करें';
-
-  @override
   String recordsSynced(String moment) {
     return 'ABDM, $moment';
   }
@@ -9220,9 +9242,6 @@ class AppWordsHi extends AppWords {
   String get trackDoctorPage => 'डॉक्टर के लिए एक पन्ना';
 
   @override
-  String get trackRecords => 'रिकॉर्ड';
-
-  @override
   String get trackLastNight => 'कल रात';
 
   @override
@@ -9595,7 +9614,7 @@ class AppWordsHi extends AppWords {
   String get visitsGoHome => 'होम पर जाएँ';
 
   @override
-  String get visitsAppointments => 'मुलाकातें';
+  String get visitsAppointments => 'आपकी मुलाकातें';
 
   @override
   String get visitsShow => 'दिखाएँ';
@@ -10115,6 +10134,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get visitsNoQueue => 'इस मुलाकात की कोई लाइन नहीं है';
+
+  @override
+  String get visitsClinicCode => 'क्लिनिक का कोड';
 
   @override
   String medicineUnit(String unit, num n) {
@@ -10667,9 +10689,8 @@ class AppWordsHi extends AppWords {
       'visits': 'मुलाकातें',
       'stays': 'भर्ती',
       'vaccines': 'टीके',
-      'wellness': 'सेहत',
+      'wellness': 'माप',
       'papers': 'कागज़ात',
-      'keptInApp': 'इसी ऐप में',
       'other': '$group',
     });
     return '$_temp0';
@@ -10693,11 +10714,8 @@ class AppWordsHi extends AppWords {
       'dentalAndVision': 'दाँत और आँखें',
       'allergies': 'एलर्जी',
       'familyHistory': 'परिवार की बीमारियाँ',
-      'insurance': 'बीमा और बिल',
-      'emergencyContacts': 'आपात संपर्क',
       'directives': 'पहले से लिखी इच्छाएँ',
       'consentForms': 'सहमति फ़ॉर्म',
-      'selfTracking': 'खुद का हिसाब',
       'other': '$category',
     });
     return '$_temp0';
@@ -10721,11 +10739,8 @@ class AppWordsHi extends AppWords {
       'dentalAndVision': 'दाँत और आँखें',
       'allergies': 'एलर्जी',
       'familyHistory': 'परिवार',
-      'insurance': 'बीमा',
-      'emergencyContacts': 'आपात संपर्क',
       'directives': 'इच्छाएँ',
       'consentForms': 'सहमति',
-      'selfTracking': 'हिसाब',
       'other': '$category',
     });
     return '$_temp0';
@@ -11734,4 +11749,10 @@ class AppWordsHi extends AppWords {
   String doctorKm(Object km) {
     return '$km किमी';
   }
+
+  @override
+  String get visitCheckIn => 'चेक इन';
+
+  @override
+  String get visitQueue => 'लाइन';
 }

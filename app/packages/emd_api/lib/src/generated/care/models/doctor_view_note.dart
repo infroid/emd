@@ -4,7 +4,7 @@ import 'package:emd_api/src/day.dart' as mapped1;
 
 import 'doctor_view_note_kind.dart';
 
-abstract final class _Scalar465 {
+abstract final class _Scalar466 {
   static mapped1.Day read(Object? value) {
     if (!_matches21(value) || value == null) {
       throw ArgumentError("Invalid Day wire value.");
@@ -40,7 +40,7 @@ class DoctorViewNote {
   factory DoctorViewNote.fromJson(Map<String, Object?> json) => DoctorViewNote(
     kind: DoctorViewNoteKind.fromJson(json["kind"]),
     about: json["about"] as String,
-    days: (json["days"] as List<Object?>).map((item) => _Scalar465.read(item)).toList(),
+    days: (json["days"] as List<Object?>).map((item) => _Scalar466.read(item)).toList(),
     words: json.containsKey("words") ? json["words"] as String : null,
     additionalProperties: {
       for (final entry in json.entries)
@@ -68,7 +68,7 @@ class DoctorViewNote {
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     "kind": this.kind.toJson(),
     "about": this.about,
-    "days": this.days.map((item) => _Scalar465.write(item)).toList(),
+    "days": this.days.map((item) => _Scalar466.write(item)).toList(),
     if (this.words != null) "words": this.words,
   };
 }

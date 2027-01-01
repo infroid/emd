@@ -1370,6 +1370,9 @@ class AppWordsEn extends AppWords {
   String get abhaChildMissing => 'Fill in the birth date and both choices.';
 
   @override
+  String get abhaScanCheckedIn => 'You are checked in';
+
+  @override
   String get briefTitle => 'Morning brief';
 
   @override
@@ -1555,10 +1558,10 @@ class AppWordsEn extends AppWords {
   String get clinicTryOther => 'Try another code';
 
   @override
-  String get doctorsTitle => 'Find a doctor';
+  String get doctorsTitle => 'Doctors';
 
   @override
-  String get doctorsYourVisits => 'Your appointments';
+  String get doctorsYourVisits => 'Your visits';
 
   @override
   String get doctorsSearch => 'Doctor or condition';
@@ -1576,11 +1579,6 @@ class AppWordsEn extends AppWords {
 
   @override
   String get doctorsSoonest => 'Available soonest';
-
-  @override
-  String doctorsAllOf(int n) {
-    return 'All $n';
-  }
 
   @override
   String doctorsSayAllOf(int n) {
@@ -2123,6 +2121,15 @@ class AppWordsEn extends AppWords {
 
   @override
   String get doctorsAllCities => 'All';
+
+  @override
+  String get doctorsSayAllVisits => 'All your visits';
+
+  @override
+  String get doctorsFind => 'Find a doctor';
+
+  @override
+  String get doctorsAtClinic => 'Check in or clinic code';
 
   @override
   String get emergencyTitle => 'Emergency';
@@ -4074,6 +4081,24 @@ class AppWordsEn extends AppWords {
     String _temp0 = intl.Intl.selectLogic(side, {'low': 'low', 'other': 'high'});
     return '$name $_temp0';
   }
+
+  @override
+  String get homeAlsoVisits => 'appointments, bookings, queue';
+
+  @override
+  String get homeAlsoPharmacy => 'order, refill, delivery';
+
+  @override
+  String get homeAlsoReminders => 'alarms, notifications';
+
+  @override
+  String get homeAlsoAdd => 'upload, scan, photo, report';
+
+  @override
+  String get homeAlsoInsurance => 'policy, claims, cashless';
+
+  @override
+  String get homeAlsoPrivacy => 'who can see, sharing, consent, delete';
 
   @override
   String get insuranceTitle => 'Insurance';
@@ -7525,9 +7550,6 @@ class AppWordsEn extends AppWords {
   String get recordsMore => 'More';
 
   @override
-  String get recordsCounter => 'Check in at a counter';
-
-  @override
   String recordsSynced(String moment) {
     return 'ABDM, $moment';
   }
@@ -8275,7 +8297,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get recordsClinicCode => 'Code from a clinic';
+  String get recordsClinicCode => 'Clinic code';
 
   @override
   String get recordsToDo => 'What to do';
@@ -9328,9 +9350,6 @@ class AppWordsEn extends AppWords {
   String get trackDoctorPage => 'One page for your doctor';
 
   @override
-  String get trackRecords => 'Records';
-
-  @override
   String get trackLastNight => 'last night';
 
   @override
@@ -9707,13 +9726,13 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get visitsView => 'View appointment';
+  String get visitsView => 'See the visit';
 
   @override
   String get visitsGoHome => 'Go home';
 
   @override
-  String get visitsAppointments => 'Appointments';
+  String get visitsAppointments => 'Your visits';
 
   @override
   String get visitsShow => 'Show';
@@ -10233,6 +10252,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get visitsNoQueue => 'This visit has no queue';
+
+  @override
+  String get visitsClinicCode => 'Clinic code';
 
   @override
   String medicineUnit(String unit, num n) {
@@ -10793,9 +10815,8 @@ class AppWordsEn extends AppWords {
       'visits': 'Visits',
       'stays': 'Stays',
       'vaccines': 'Vaccines',
-      'wellness': 'Wellness',
+      'wellness': 'Readings',
       'papers': 'Papers',
-      'keptInApp': 'Kept in this app',
       'other': '$group',
     });
     return '$_temp0';
@@ -10819,11 +10840,8 @@ class AppWordsEn extends AppWords {
       'dentalAndVision': 'Dental and vision',
       'allergies': 'Allergies',
       'familyHistory': 'Family history',
-      'insurance': 'Insurance and billing',
-      'emergencyContacts': 'Emergency contacts',
       'directives': 'Advance directives',
       'consentForms': 'Consent forms',
-      'selfTracking': 'Personal tracking',
       'other': '$category',
     });
     return '$_temp0';
@@ -10847,11 +10865,8 @@ class AppWordsEn extends AppWords {
       'dentalAndVision': 'Dental and vision',
       'allergies': 'Allergies',
       'familyHistory': 'Family',
-      'insurance': 'Insurance',
-      'emergencyContacts': 'Emergency contacts',
       'directives': 'Directives',
       'consentForms': 'Consent',
-      'selfTracking': 'Tracking',
       'other': '$category',
     });
     return '$_temp0';
@@ -11884,4 +11899,10 @@ class AppWordsEn extends AppWords {
   String doctorKm(Object km) {
     return '$km km';
   }
+
+  @override
+  String get visitCheckIn => 'Check in';
+
+  @override
+  String get visitQueue => 'Queue';
 }

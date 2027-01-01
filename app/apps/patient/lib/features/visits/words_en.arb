@@ -241,9 +241,9 @@
       }
     }
   },
-  "visitsView": "View appointment",
+  "visitsView": "See the visit",
   "visitsGoHome": "Go home",
-  "visitsAppointments": "Appointments",
+  "visitsAppointments": "Your visits",
   "visitsShow": "Show",
   "visitsUpcoming": "Upcoming",
   "visitsPast": "Past",
@@ -565,5 +565,6 @@
   "visitsOpensAt": "Opens {when}",
   "visitsYourTurn": "Your turn. Please go in",
   "visitsCannotCome": "I cannot come",
-  "visitsNoQueue": "This visit has no queue"
+  "visitsNoQueue": "This visit has no queue",
+  "visitsClinicCode": "Clinic code"
 }

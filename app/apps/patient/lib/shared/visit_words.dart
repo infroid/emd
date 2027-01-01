@@ -3,6 +3,7 @@ import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
 
@@ -22,8 +23,9 @@ String shortName(String name) =>
 /// What a button calls somebody: the first name, and a doctor by the last one.
 String callName(String name) => name.startsWith('Dr. ') ? 'Dr. ${name.split(' ').last}' : name.split(' ').first;
 
-/// The one line of a visit: who, when, how. One that is over says what it was about, or that it did not take place.
-class VisitRow extends StatelessWidget {
+/// The one line of a visit: who, when, how. One that is over says what it was about, or that it did not take place. On its day a visit in the
+/// clinic offers what comes next: the check-in, then the place in the queue.
+class VisitRow extends ConsumerWidget {
   const VisitRow(this.visit, {super.key}) : large = false;
 
   /// With a larger face, on the page of all visits.
@@ -32,15 +34,30 @@ class VisitRow extends StatelessWidget {
   final bool large;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final at = visit.startsAt, who = visit.doctor.name, initials = initialsOf(who), pic = pictureOf(who);
-    return EmdRow(
+    final next = _next(context, ref);
+    final row = EmdRow(
       who,
       lead: large ? EmdAvatar(initials, pic: pic, size: 60) : EmdAvatar(initials, pic: pic),
       sub: _sub(context),
-      end: at == null ? null : context.leafOf(at),
+      end: at == null || next != null ? null : context.leafOf(at),
+      opens: next == null ? null : false,
       say: [who, if (at != null) context.say.dayTime(at), _state(context) ?? context.howOf(visit.kind)].join(', '),
       onPressed: () => context.open('apptDetail', {'id': visit.id}),
+    );
+    return next == null ? row : SideBySide(start: row, end: next);
+  }
+
+  /// Null on any other day. Without an ABHA the desk checks the person in.
+  Widget? _next(BuildContext context, WidgetRef ref) {
+    final w = context.words, today = visit.startsAt?.indiaDay == ref.watch(nowProvider).indiaDay;
+    if (!today || visit.status != VisitStatus.booked || visit.kind != VisitKind.inPerson) return null;
+    final scans = visit.checkedInAt == null && ref.watch(abhaProvider).value?.account != null;
+    return EmdButton.secondary(
+      scans ? w.visitCheckIn : w.visitQueue,
+      small: true,
+      onPressed: () => scans ? context.open('abhaScan') : context.open('queue', {'id': visit.id}),
     );
   }
 
