@@ -71,7 +71,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 - What counts as better or slipped in a week: three values in each week, a change of 1.5 percent.
 - Medicines: the tables of forms, units and ways to take (`medicine_forms.dart`), the usual times 8 AM, 1 PM, 6 PM, 9 PM, whether the first day starts with the next dose, inhalers and injections counted by one for each dose.
 - Reminders go off when a medicine is marked as finished, and stay on after a course that was not.
-- The allergy families, brands and doubles in `medicine_check.dart` (staff apps) and `allergy.dart` (patient app). Every line is a sample. What is not on the list is called "not checked".
+- The allergy families, brands and doubles in `medicine_check.dart` (staff apps) and `allergy.dart` (patient app). The list of the patient app knows
+  only the penicillins, that of the staff apps eight families: one list for both is still to come. Every line is a sample. What is not on the list is called "not checked".
 - Words of danger in the searches (`warning_words.dart`, patient app): which ones bring "Call 112" and SOS, which bring Tele-MANAS 14416 first
   ([Health Ministry](https://dghs.mohfw.gov.in/national-mental-health-programme.php)), what is missing, and the words of both notes.
 - Which speciality a complaint leads to (`searchWords` in `contract/fixtures/doctors/listSpecialities.json`), for example piles to gut and surgery.
