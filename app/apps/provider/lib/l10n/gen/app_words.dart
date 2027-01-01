@@ -8237,6 +8237,30 @@ abstract class AppWords {
   /// **'No'**
   String get nurseNo;
 
+  /// No description provided for @nurseNotNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get nurseNotNeeded;
+
+  /// No description provided for @nurseBackOnWard.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the ward'**
+  String get nurseBackOnWard;
+
+  /// No description provided for @nurseBackAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Back from theatre, {time}'**
+  String nurseBackAt(Object time);
+
+  /// No description provided for @nurseStopsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'All three stops are closed'**
+  String get nurseStopsClosed;
+
   /// No description provided for @nurseSolveFirst.
   ///
   /// In en, this message translates to:

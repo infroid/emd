@@ -5373,6 +5373,20 @@ class AppWordsHi extends AppWords {
   String get nurseNo => 'नहीं';
 
   @override
+  String get nurseNotNeeded => 'ज़रूरी नहीं';
+
+  @override
+  String get nurseBackOnWard => 'वार्ड में वापस';
+
+  @override
+  String nurseBackAt(Object time) {
+    return 'ऑपरेशन से वापस, $time';
+  }
+
+  @override
+  String get nurseStopsClosed => 'तीनों पड़ाव पूरे';
+
+  @override
   String get nurseSolveFirst => 'पहले इसे ठीक करें';
 
   @override

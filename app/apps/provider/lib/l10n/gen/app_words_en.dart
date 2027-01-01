@@ -5449,6 +5449,20 @@ class AppWordsEn extends AppWords {
   String get nurseNo => 'No';
 
   @override
+  String get nurseNotNeeded => 'Not needed';
+
+  @override
+  String get nurseBackOnWard => 'Back to the ward';
+
+  @override
+  String nurseBackAt(Object time) {
+    return 'Back from theatre, $time';
+  }
+
+  @override
+  String get nurseStopsClosed => 'All three stops are closed';
+
+  @override
   String get nurseSolveFirst => 'Solve this first';
 
   @override
