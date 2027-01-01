@@ -130,7 +130,7 @@
     if (held) return;
     heldBy = holder(e); stop(); reach(0); show('soshold'); fillRing();
     held = setTimeout(function () {
-      held = null; show('sospending', 50, 33); ringOut();
+      held = null; show('sospending', 50, 30); ringOut();
       hold.setAttribute('aria-label', 'Demo: the request screen is showing. Nothing was sent.');
       later(1500, show112); later(6000, function () { show('sos', 50, 97); reach(0); });
     }, 3000);
@@ -143,7 +143,7 @@
   hold.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   /* ---- scrolling: which chapter is in view, the ball on its path, the well in the header ---- */
-  var ball = $('#path b'), well = $('.track .well'), links = $$('.track a'), marks = links.map(function (a) { return $(a.getAttribute('href')); });
+  var ball = $('#path b'), well = $('.bar .well'), links = $$('.bar .track a'), marks = links.map(function (a) { return $(a.getAttribute('href')); });
   var asked = false, area = -2;
   function paint() {
     asked = false;
@@ -172,6 +172,25 @@
   var menu = $('#menu');
   document.addEventListener('click', function (e) { if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+
+  /* ---- the apps of the clinic: one is chosen, the arrow keys move on ---- */
+  var tabs = $$('[role="tab"]'), tabWell = $('.tabs .well'), chosen = 0;
+  function choose(i, focus) {
+    chosen = i;
+    tabs.forEach(function (t, n) { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; $('#' + t.getAttribute('aria-controls')).hidden = n !== i; });
+    tabWell.classList.add('on'); tabWell.style.width = tabs[i].offsetWidth + 'px'; tabWell.style.transform = 'translateX(' + tabs[i].offsetLeft + 'px)';
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { choose(i); });
+    t.addEventListener('keydown', function (e) {
+      var to = { ArrowRight: i + 1, ArrowLeft: i - 1 + tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to != null) { e.preventDefault(); choose(to % tabs.length, true); }
+    });
+  });
+  choose(0);
+  addEventListener('resize', function () { choose(chosen); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { choose(chosen); });
 
   /* ---- steps: the groove fills, each bead lights as the colour reaches it ---- */
   var steps = $('#steps'), beads = $$('li', steps);

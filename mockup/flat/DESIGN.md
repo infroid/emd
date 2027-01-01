@@ -111,7 +111,7 @@ A new part goes into `kit.css` first and is used by a screen second. If it only 
 
 `landing/` has the words of [`../../site`](../../site) and the same behaviour, in this look. The live page in `site/` is not touched.
 Open it from the root of the repo, because it takes the logo and the font from `site/assets`: `python3 -m http.server`, then
-`/mockup/flat/landing/`. After a change to the app, `node ../shots.mjs --flat` takes the pictures of the phone again.
+`/mockup/flat/landing/`. After a change to the app, `node ../shots.mjs` takes the pictures of the phone again.
 
 ## Drawn from
 

@@ -84,7 +84,7 @@ Read a skill from outside before you use it, and pin the version if it is added 
 
 ```bash
 node mockup/neu/check.mjs && node mockup/neu/check.mjs --dark && node mockup/neu/check.mjs --size 320x640 --focus
-node mockup/shots.mjs     # after a change to a screen that the landing page shows
+site-pictures/take.sh <checkout with app/>     # after a change to an app screen that the landing page shows
 ```
 
 The check opens every screen and fails what breaks the countable rules: contrast on the real pixels, size and name of every target,

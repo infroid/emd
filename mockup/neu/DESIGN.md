@@ -85,7 +85,6 @@ where it was.
 | `app/screens_*.jsx` | Screens. They place parts and add no look of their own: no new class, `style` only for a size |
 | `assets/obj/*.webp` | Our own objects, made by `art/` (Blender, Python) |
 | `check.mjs`, `../checks.mjs` | The check, and the server and measurements it shares |
-| `../shots.mjs` | Takes the pictures of the app for the landing page in `site/` |
 
 ## Page types
 
