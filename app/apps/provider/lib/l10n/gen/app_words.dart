@@ -13331,6 +13331,60 @@ abstract class AppWords {
   /// **'Stay until a doctor has answered.'**
   String get visitsOffWhat;
 
+  /// No description provided for @visitsTellDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell a doctor'**
+  String get visitsTellDoctor;
+
+  /// No description provided for @visitsWhoTold.
+  ///
+  /// In en, this message translates to:
+  /// **'Who was told?'**
+  String get visitsWhoTold;
+
+  /// No description provided for @visitsTold.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, doctor{A doctor} ambulance{112} refused{Patient said no} none{It can wait} other{}}'**
+  String visitsTold(String who);
+
+  /// No description provided for @visitsSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'What was said?'**
+  String get visitsSaid;
+
+  /// No description provided for @visitsAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again'**
+  String get visitsAgain;
+
+  /// No description provided for @visitsFirstValue.
+  ///
+  /// In en, this message translates to:
+  /// **'First {what}'**
+  String visitsFirstValue(Object what);
+
+  /// No description provided for @visitsHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get visitsHow;
+
+  /// No description provided for @visitsHowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{work, select, drip{500 ml over 4 hours} other{Into the muscle, once}}'**
+  String visitsHowHint(String work);
+
+  /// No description provided for @visitsByPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'By phone: {name}'**
+  String visitsByPhone(Object name);
+
   /// No description provided for @visitsCallDoctor.
   ///
   /// In en, this message translates to:
@@ -13370,7 +13424,7 @@ abstract class AppWords {
   /// No description provided for @visitsAskDoctorWhat.
   ///
   /// In en, this message translates to:
-  /// **'It opens once a doctor has signed the order.'**
+  /// **'It opens once a doctor has ordered it.'**
   String get visitsAskDoctorWhat;
 
   /// No description provided for @visitsStart.

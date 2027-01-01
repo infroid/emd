@@ -25,7 +25,7 @@ class HomePatientView extends ConsumerWidget {
       children: [
         Center(child: PatientFace.large(p.name)),
         const Gap(),
-        if (p.allergy != null) ...[
+        if (p.allergy?.isNotEmpty ?? false) ...[
           EmdStateLine(w.allergyTo(p.allergy!), icon: EmdIcons.exclamationTriangle, tone: Tone.bad),
           const Gap(),
         ],

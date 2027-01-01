@@ -1,4 +1,3 @@
-import 'package:emd_data/emd_data.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -6,8 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/vitals.dart';
 import '../visits_controller.dart';
+import 'off_range_sheet.dart';
 import 'order_sheets.dart';
+import 'phone_order_sheet.dart';
+import 'visit_words.dart';
 import 'wound_sheet.dart';
 
 /// What to do at this home. It opens once the nurse is there. Ordered work without an order stays shut.
@@ -33,19 +36,41 @@ class _TaskListState extends ConsumerState<TaskList> with Busy {
     if (why != null && mounted) await _end(t, whyNot: why);
   }
 
+  /// What a doctor says on the phone opens the work at once.
+  Future<void> _noOrder(HomeTask t) async {
+    final next = await context.sheet<NoOrder>((_) => NoOrderSheet(t.work));
+    if (next == null || !mounted) return;
+    if (next == NoOrder.leaveOut) return _end(t, whyNot: 'order');
+    final order = await context.sheet<HomeOrder>((_) => PhoneOrderSheet(_visit.id, t.work));
+    if (order == null || !mounted) return;
+    final day = ref.read(homeDayProvider(context.carer).notifier);
+    if (await attempt(() => day.order(_visit.id, t.work, order)) && mounted) await _open(t.withOrder(order));
+  }
+
+  /// A value outside the range stays with the visit until it is written down who was told. The one from before is not lost.
+  Future<void> _measure(HomeTask t) async {
+    final v = _visit, off = await context.openFor<bool>('nuVitals', {'id': v.id, 'name': v.name, 'age': '${v.age}'});
+    if (off == null || !mounted) return;
+    final now = ref.read(vitalsProvider).value?[v.id], day = ref.read(homeDayProvider(context.carer).notifier);
+    final said = off && now != null ? context.offSaid(now, v.age).join(', ') : null;
+    final before = t.off == null ? null : context.words.visitsFirstValue(t.off!);
+    final danger = now?.fresh.entries.any((e) => e.key.alarm(e.value, v.age)) ?? false;
+    final done = await attempt(() => day.end(v.id, t.work, note: before, off: said, danger: danger));
+    if (done && said != null && mounted) await _tell(t.ended(note: before, off: said, danger: danger));
+  }
+
+  Future<void> _tell(HomeTask t) async {
+    final again = await context.sheet<bool>((_) => OffRangeSheet(_visit.id, t));
+    if ((again ?? false) && mounted) await _measure(t);
+  }
+
   Future<void> _open(HomeTask t) async {
     final v = _visit;
-    if (t.blocked) {
-      final leave = await context.sheet<bool>((_) => NoOrderSheet(t.work));
-      if (leave ?? false) await _end(t, whyNot: 'order');
-      return;
-    }
+    if (t.untold) return _tell(t);
+    if (t.blocked) return _noOrder(t);
     switch (t.work) {
       case HomeWork.vitals:
-        final off = await context.openFor<bool>('nuVitals', {'id': v.id, 'name': v.name});
-        if (off == null || !mounted) return;
-        await _end(t);
-        if (off && mounted) await context.sheet<void>((_) => const OffRangeSheet());
+        await _measure(t);
       case HomeWork.injection || HomeWork.drip || HomeWork.sample:
         final given = await context.sheet<bool>((_) => OrderSheet(v, t));
         if (given == null || !mounted) return;
@@ -75,37 +100,19 @@ class _TaskListState extends ConsumerState<TaskList> with Busy {
             obj: t.work.obj,
             sub: t.whyNot != null
                 ? w.visitsReason(t.whyNot!)
+                : t.untold
+                ? '${t.off}. ${w.visitsTellDoctor}'
                 : t.blocked
                 ? w.visitsNoOrder
-                : t.note == null
-                ? t.order?.what
-                : [t.note, if (t.picture) w.visitsPictureTaken].join(' '),
-            subTone: t.blocked || t.whyNot != null ? Tone.warn : Tone.muted,
-            end: t.done ? const EmdTick(on: true) : null,
+                : [?context.taskNote(t) ?? t.order?.what, if (t.picture) w.visitsPictureTaken].join(' '),
+            subTone: t.untold
+                ? Tone.bad
+                : t.blocked || t.whyNot != null
+                ? Tone.warn
+                : Tone.muted,
+            end: t.done && !t.untold ? const EmdTick(on: true) : null,
             onPressed: there && t.open && !busy ? () => _open(t) : null,
           ),
-      ],
-    );
-  }
-}
-
-/// A value outside the usual range: the doctor hears of it before the nurse leaves. For a clinician to confirm.
-class OffRangeSheet extends ConsumerWidget {
-  const OffRangeSheet({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, phone = ref.read(phoneToolsProvider);
-    return EmdSheet(
-      title: w.visitsOffRange,
-      foot: [
-        EmdButton(w.visitsCallDoctor, icon: EmdIcons.telephone, onPressed: () => phone.call('+91 90000 00001')),
-        EmdButton.secondary(w.visitsCall112, red: true, onPressed: () => phone.call('112')),
-      ],
-      children: [
-        const Center(child: EmdObject(Obj.heartmonitor, size: 92)),
-        const Gap(),
-        Words.small(w.visitsOffWhat, center: true),
       ],
     );
   }

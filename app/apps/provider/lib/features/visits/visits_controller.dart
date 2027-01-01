@@ -30,22 +30,38 @@ class HomeDay extends SampleDesk<List<HomeVisit>> {
 
   Future<void> goOn(String id) => change((all) => all.withOne((v) => v.id == id, (v) => v.copyWith(step: v.step.next)));
 
-  /// Nobody at home, or not wanted: the visit ends and says why.
+  /// Nobody at home, or not wanted: the visit ends and says why. Not while nobody knows of a value outside the range.
   Future<void> miss(String id, String why) =>
-      change((all) => all.withOne((v) => v.id == id, (v) => v.copyWith(step: HomeStep.done, missed: why)));
+      change((all) => all.withOne((v) => v.id == id && !v.untold, (v) => v.copyWith(step: HomeStep.done, missed: why)));
 
-  /// A task ends: done, or left out for a reason. Work without the order it needs cannot be done.
-  Future<void> end(String id, HomeWork work, {String? whyNot, String? note, bool picture = false}) => change(
-    (all) => all.withOne(
-      (v) => v.id == id,
-      (v) => v.copyWith(
-        tasks: v.tasks.withOne(
-          (t) => t.work == work && (whyNot != null || !t.blocked),
-          (t) => t.ended(whyNot: whyNot, note: note, picture: picture),
-        ),
-      ),
-    ),
+  Future<void> _task(String id, bool Function(HomeTask t) isIt, HomeTask Function(HomeTask t) to) =>
+      change((all) => all.withOne((v) => v.id == id, (v) => v.copyWith(tasks: v.tasks.withOne(isIt, to))));
+
+  /// A task ends: done, or left out for a reason. Work without the order it needs cannot be done. [off]: what was measured outside the
+  /// range. The task stays open until somebody knows of it.
+  Future<void> end(
+    String id,
+    HomeWork work, {
+    String? whyNot,
+    String? note,
+    bool picture = false,
+    String? off,
+    bool danger = false,
+  }) => _task(
+    id,
+    (t) => t.work == work && (whyNot != null || !t.blocked),
+    (t) => t.ended(whyNot: whyNot, note: note, picture: picture, off: off, danger: danger),
   );
+
+  /// What a doctor has said on the phone.
+  Future<void> order(String id, HomeWork work, HomeOrder order) =>
+      _task(id, (t) => t.work == work && t.blocked, (t) => t.withOrder(order));
+
+  Future<void> told(String id, HomeTold told) => _task(id, (t) => t.untold, (t) => t.withTold(told));
+
+  /// Empty: none known.
+  Future<void> allergy(String id, String names) =>
+      change((all) => all.withOne((v) => v.id == id, (v) => v.copyWith(allergy: names)));
 
   /// Finishes a visit. It stays open while a task has neither an end nor a reason.
   Future<void> finish(String id) =>
@@ -144,101 +160,6 @@ class HomeDay extends SampleDesk<List<HomeVisit>> {
       helper: 'Jaya, daughter',
       fee: 900,
       last: 'Drank 4 glasses. Asked for a drip.',
-    ),
-  ];
-}
-
-/// Who asks for a visit today.
-final homeAsksProvider = AsyncNotifierProvider.family<HomeAsks, List<HomeAsk>, HomeCarer>(HomeAsks.new);
-
-class HomeAsks extends SampleDesk<List<HomeAsk>> {
-  HomeAsks(this.carer);
-  final HomeCarer carer;
-
-  @override
-  List<HomeAsk> empty() => const [];
-
-  @override
-  List<HomeAsk> filled() => carer == HomeCarer.doctor ? _doctor : _nurse;
-
-  /// Yes: the visit stands in the day, now with its name and address.
-  Future<void> take(HomeAsk ask) async {
-    await ref.read(homeDayProvider(carer).future);
-    await ref.read(homeDayProvider(carer).notifier).add(ask.visit);
-    state = AsyncData([...state.requireValue]..removeWhere((a) => a.id == ask.id));
-  }
-
-  Future<void> pass(HomeAsk ask) => change((all) => [...all]..removeWhere((a) => a.id == ask.id));
-
-  static const _doctor = [
-    HomeAsk(
-      HomeVisit(
-        'v-kavya',
-        'Kavya Rao',
-        8,
-        at: 16 * 60 + 30,
-        area: 'Baner',
-        address: '21 Pallod Farms, Baner',
-        km: 5.2,
-        why: 'Cough',
-        helper: 'Divya, mother',
-        fee: 800,
-      ),
-      work: HomeWork.check,
-      female: true,
-    ),
-    HomeAsk(
-      HomeVisit(
-        'v-rohit',
-        'Rohit Joshi',
-        61,
-        at: 18 * 60,
-        area: 'Erandwane',
-        address: 'Flat 7, Kamal Residency, Erandwane',
-        km: 2.4,
-        why: 'Blood pressure',
-        helper: 'Anil, son',
-        fee: 800,
-      ),
-      work: HomeWork.check,
-      female: false,
-    ),
-  ];
-
-  static const _nurse = [
-    HomeAsk(
-      HomeVisit(
-        'h-rohit',
-        'Rohit Joshi',
-        61,
-        at: 16 * 60 + 30,
-        area: 'Erandwane',
-        address: 'Flat 7, Kamal Residency, Erandwane',
-        km: 2.6,
-        why: 'After a knee operation',
-        tasks: [HomeTask(HomeWork.vitals), HomeTask(HomeWork.dressing)],
-        helper: 'Anil, son',
-        fee: 500,
-      ),
-      work: HomeWork.dressing,
-      female: false,
-    ),
-    HomeAsk(
-      HomeVisit(
-        'h-arjun',
-        'Arjun Mehta',
-        34,
-        at: 18 * 60,
-        area: 'Aundh',
-        address: '8 Nagras Road, Aundh',
-        km: 6.1,
-        why: 'Vitamin injection',
-        tasks: [HomeTask(HomeWork.injection)],
-        helper: 'Rhea, wife',
-        fee: 400,
-      ),
-      work: HomeWork.injection,
-      female: false,
     ),
   ];
 }

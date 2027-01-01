@@ -8812,6 +8812,49 @@ class AppWordsEn extends AppWords {
   String get visitsOffWhat => 'Stay until a doctor has answered.';
 
   @override
+  String get visitsTellDoctor => 'Tell a doctor';
+
+  @override
+  String get visitsWhoTold => 'Who was told?';
+
+  @override
+  String visitsTold(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'doctor': 'A doctor',
+      'ambulance': '112',
+      'refused': 'Patient said no',
+      'none': 'It can wait',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsSaid => 'What was said?';
+
+  @override
+  String get visitsAgain => 'Measure again';
+
+  @override
+  String visitsFirstValue(Object what) {
+    return 'First $what';
+  }
+
+  @override
+  String get visitsHow => 'How';
+
+  @override
+  String visitsHowHint(String work) {
+    String _temp0 = intl.Intl.selectLogic(work, {'drip': '500 ml over 4 hours', 'other': 'Into the muscle, once'});
+    return '$_temp0';
+  }
+
+  @override
+  String visitsByPhone(Object name) {
+    return 'By phone: $name';
+  }
+
+  @override
   String get visitsCallDoctor => 'Call the doctor';
 
   @override
@@ -8834,7 +8877,7 @@ class AppWordsEn extends AppWords {
   String get visitsAskDoctor => 'Ask a doctor first';
 
   @override
-  String get visitsAskDoctorWhat => 'It opens once a doctor has signed the order.';
+  String get visitsAskDoctorWhat => 'It opens once a doctor has ordered it.';
 
   @override
   String get visitsStart => 'Write the visit';

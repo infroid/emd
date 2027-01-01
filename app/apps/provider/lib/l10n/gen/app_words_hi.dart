@@ -8717,6 +8717,49 @@ class AppWordsHi extends AppWords {
   String get visitsOffWhat => 'डॉक्टर के जवाब तक यहीं रुकें।';
 
   @override
+  String get visitsTellDoctor => 'डॉक्टर को बताएँ';
+
+  @override
+  String get visitsWhoTold => 'किसे बताया?';
+
+  @override
+  String visitsTold(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'doctor': 'डॉक्टर',
+      'ambulance': '112',
+      'refused': 'मरीज़ ने मना किया',
+      'none': 'रुक सकता है',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsSaid => 'क्या कहा?';
+
+  @override
+  String get visitsAgain => 'फिर नापें';
+
+  @override
+  String visitsFirstValue(Object what) {
+    return 'पहले $what';
+  }
+
+  @override
+  String get visitsHow => 'कैसे';
+
+  @override
+  String visitsHowHint(String work) {
+    String _temp0 = intl.Intl.selectLogic(work, {'drip': '500 ml, 4 घंटे में', 'other': 'मांसपेशी में, एक बार'});
+    return '$_temp0';
+  }
+
+  @override
+  String visitsByPhone(Object name) {
+    return 'फ़ोन पर: $name';
+  }
+
+  @override
   String get visitsCallDoctor => 'डॉक्टर को कॉल करें';
 
   @override
@@ -8739,7 +8782,7 @@ class AppWordsHi extends AppWords {
   String get visitsAskDoctor => 'पहले डॉक्टर से पूछें';
 
   @override
-  String get visitsAskDoctorWhat => 'डॉक्टर के हस्ताक्षर के बाद यह खुलेगा।';
+  String get visitsAskDoctorWhat => 'डॉक्टर के आदेश के बाद यह खुलेगा।';
 
   @override
   String get visitsStart => 'मुलाकात लिखें';

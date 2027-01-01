@@ -30,13 +30,32 @@ enum HomeWork {
 /// What a doctor ordered: the medicine with its strength, how, and who signed it.
 @immutable
 class HomeOrder {
-  const HomeOrder(this.what, this.how, this.by);
+  const HomeOrder(this.what, this.how, this.by, {this.byPhone = false});
   final String what, how, by;
+
+  /// Said on the phone and read back by the nurse. The doctor signs later. For a lawyer and a clinician to confirm.
+  final bool byPhone;
 }
+
+/// Who heard of a value outside the range, a code of [homeTold], what was said, and when.
+typedef HomeTold = ({String who, String said, DateTime at});
+
+/// "None": it can wait. Not for a dangerous value.
+const homeTold = ['doctor', 'ambulance', 'refused', 'none'];
 
 @immutable
 class HomeTask {
-  const HomeTask(this.work, {this.order, this.done = false, this.whyNot, this.note, this.picture = false});
+  const HomeTask(
+    this.work, {
+    this.order,
+    this.done = false,
+    this.whyNot,
+    this.note,
+    this.picture = false,
+    this.off,
+    this.danger = false,
+    this.told,
+  });
   final HomeWork work;
   final HomeOrder? order;
   final bool done;
@@ -49,10 +68,28 @@ class HomeTask {
   final bool picture;
 
   bool get blocked => work.ordered && order == null;
-  bool get open => !done && whyNot == null;
 
-  HomeTask ended({String? whyNot, String? note, bool picture = false}) =>
-      HomeTask(work, order: order, done: whyNot == null, whyNot: whyNot, note: note, picture: picture);
+  /// What was measured outside the range: "BP 190/125". [danger]: so far that it cannot wait.
+  final String? off;
+  final bool danger;
+
+  /// Null: nobody knows of [off] yet.
+  final HomeTold? told;
+  bool get untold => off != null && told == null;
+  bool get open => (!done && whyNot == null) || untold;
+
+  HomeTask ended({String? whyNot, String? note, bool picture = false, String? off, bool danger = false}) => HomeTask(
+    work,
+    order: order,
+    done: whyNot == null,
+    whyNot: whyNot,
+    note: note,
+    picture: picture,
+    off: off,
+    danger: danger,
+  );
+  HomeTask withOrder(HomeOrder order) => HomeTask(work, order: order);
+  HomeTask withTold(HomeTold told) => HomeTask(work, order: order, done: done, note: note, off: off, told: told);
 }
 
 const homeReasons = ['order', 'refused', 'unwell', 'supplies'];
@@ -83,6 +120,8 @@ class HomeVisit {
   final int at;
   final double km;
   final List<HomeTask> tasks;
+
+  /// Empty: none known. Null: nobody has asked yet.
   final String? allergy;
 
   /// Who opens the door.
@@ -99,9 +138,10 @@ class HomeVisit {
   final String? missed;
 
   int get left => tasks.where((t) => t.open).length;
+  bool get untold => tasks.any((t) => t.untold);
   bool get isDone => step == HomeStep.done;
 
-  HomeVisit copyWith({HomeStep? step, List<HomeTask>? tasks, String? missed}) => HomeVisit(
+  HomeVisit copyWith({HomeStep? step, List<HomeTask>? tasks, String? missed, String? allergy}) => HomeVisit(
     id,
     name,
     age,
@@ -111,7 +151,7 @@ class HomeVisit {
     km: km,
     why: why,
     tasks: tasks ?? this.tasks,
-    allergy: allergy,
+    allergy: allergy ?? this.allergy,
     helper: helper,
     fee: fee,
     step: step ?? this.step,
