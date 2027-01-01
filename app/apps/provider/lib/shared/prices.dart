@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'money_book.dart';
 import 'sample_desk.dart';
+import 'without_internet.dart';
 
 enum PriceGroup {
   visits(Obj.stethoscope),
@@ -64,9 +65,11 @@ extension FirstVisit on List<Price> {
       (where((p) => ofChild && p.name == child).firstOrNull ?? where((p) => p.name == name).firstOrNull)?.price ?? 0;
 }
 
-class PricesKeeper extends SampleDesk<List<Price>> {
+class PricesKeeper extends SampleDesk<List<Price>> with OnDevice {
   PricesKeeper(this.firm);
   final Firm firm;
+  @override
+  Object get copyOf => firm;
 
   @override
   List<Price> filled() => switch (firm) {

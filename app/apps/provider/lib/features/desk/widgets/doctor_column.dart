@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart' show connectionProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -112,7 +113,8 @@ class TokenRow extends StatelessWidget {
   }
 }
 
-/// One tap calls the next one. The phone, the screen in the waiting room and the voice say the same number.
+/// One tap calls the next one. The phone, the screen in the waiting room and the voice say the same number. Without internet none of them
+/// hears it, and somebody has to call.
 class CallNext extends ConsumerStatefulWidget {
   const CallNext(this.line, {super.key});
   final String line;
@@ -136,6 +138,11 @@ class _CallNextState extends ConsumerState<CallNext> with Busy {
 
   Future<void> _call(DoctorLine d, Token next) async {
     if (!await attempt(() => ref.read(deskProvider.notifier).callNext(d)) || !mounted) return;
-    context.toast(context.words.deskCalled(next.id, d.room), kind: ToastKind.news, icon: EmdIcons.volumeUp);
+    final w = context.words, alone = ref.read(connectionProvider).offline;
+    context.toast(
+      alone ? w.deskCallAloud(next.id, d.room) : w.deskCalled(next.id, d.room),
+      kind: ToastKind.news,
+      icon: EmdIcons.volumeUp,
+    );
   }
 }

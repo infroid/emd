@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'money_book.dart';
 import 'sample_desk.dart';
+import 'without_internet.dart';
 
 /// The clinic of the samples, for pages that show how to get there.
 const sampleClinic = (name: 'Asha Clinic', phone: '+910000000200', address: 'Shop 4, Lakshmi Road, Pune');
@@ -186,7 +187,7 @@ const _h11 = 11 * 60, _h12 = 12 * 60, _h13 = 13 * 60;
 
 final deskProvider = AsyncNotifierProvider<DeskKeeper, DeskDay>(DeskKeeper.new);
 
-class DeskKeeper extends SampleDesk<DeskDay> {
+class DeskKeeper extends SampleDesk<DeskDay> with OnDevice {
   static const _doctors = [
     DoctorLine(
       'A',
@@ -258,7 +259,7 @@ class DeskKeeper extends SampleDesk<DeskDay> {
   ], []);
 
   /// The one inside is done, and the next one is called in.
-  Future<void> callNext(DoctorLine d) => change((day) {
+  Future<void> callNext(DoctorLine d) => write(waits: 'call ${d.id}', (day) {
     final inside = day.inside(d), next = day.next(d);
     var now = day;
     if (inside != null) now = now.withToken(inside.id, (t) => t.copyWith(state: TokenState.done));
@@ -266,24 +267,32 @@ class DeskKeeper extends SampleDesk<DeskDay> {
     return now;
   });
 
-  Future<void> set(String id, {TokenState? state, bool? unwell}) =>
-      change((day) => day.withToken(id, (t) => t.copyWith(state: state, unwell: unwell)));
+  Future<void> set(String id, {required TokenState state}) =>
+      write(waits: '${state.name} $id', (day) => day.withToken(id, (t) => t.copyWith(state: state)));
 
-  /// All of what is due, or a part of it. It goes into the book of [firm] in the same step.
+  /// Doctor and nurse hear it now, or whoever pressed it is told that they do not: this never waits for the internet.
+  Future<void> alarm(String id) => change((day) => day.withToken(id, (t) => t.copyWith(unwell: true)));
+
+  /// All of what is due, or a part of it. It goes into the book of [firm] in the same step. Only cash can be taken without internet: nobody
+  /// sees there whether the rest has arrived.
   Future<void> pay(String id, int rupees, PayWay way, {required Firm firm, required String by}) async {
     final t = state.requireValue.tokens.firstWhere((t) => t.id == id);
-    await change((day) => day.withToken(id, (t) => t.copyWith(got: t.paid + rupees)));
+    DeskDay paid(DeskDay day) => day.withToken(id, (t) => t.copyWith(got: t.paid + rupees));
+    await (way == PayWay.cash ? write(paid, waits: 'cash $id') : change(paid));
     await ref.read(moneyProvider(firm).notifier).take(t.shown, t.why, rupees, way, by: by, no: t.id);
   }
 
-  Future<void> discount(String id, int rupees) => change((day) => day.withToken(id, (t) => t.copyWith(less: rupees)));
+  Future<void> discount(String id, int rupees) =>
+      write(waits: 'discount $id', (day) => day.withToken(id, (t) => t.copyWith(less: rupees)));
 
   /// Something from the price list on top of the visit.
-  Future<void> addLine(String id, String name, int rupees) =>
-      change((day) => day.withToken(id, (t) => t.copyWith(got: t.paid, extras: [...t.extras, (name, rupees)])));
+  Future<void> addLine(String id, String name, int rupees) => write(
+    waits: 'line $id',
+    (day) => day.withToken(id, (t) => t.copyWith(got: t.paid, extras: [...t.extras, (name, rupees)])),
+  );
 
   /// To the front. The reason goes into the log with the name of whoever moved it.
-  Future<void> moveUp(String id) => change((day) {
+  Future<void> moveUp(String id) => write(waits: 'up $id', (day) {
     final t = day.tokens.firstWhere((t) => t.id == id), rest = [...day.tokens]..remove(t);
     final at = rest.indexWhere((o) => o.line == t.line && o.state != TokenState.inside);
     return DeskDay(day.doctors, rest..insert(at < 0 ? rest.length : at, t));
@@ -312,7 +321,7 @@ class DeskKeeper extends SampleDesk<DeskDay> {
     bool private = false,
   }) async {
     var id = '';
-    await change((day) {
+    await write(waits: 'token', (day) {
       if (day.openOf(person).where((t) => t.line == d.id).firstOrNull case final t?) {
         id = t.id;
         return day;

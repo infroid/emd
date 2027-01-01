@@ -6,6 +6,7 @@ import '../../shared/calls.dart' as doctors;
 import '../../shared/money_book.dart';
 import '../../shared/people.dart';
 import '../../shared/sample_desk.dart';
+import '../../shared/without_internet.dart';
 
 /// Why the desk calls somebody: people without the app hear by phone what the others get as a message. [worse] goes before all others: the
 /// patient has said so, and the doctor got it in the same moment.
@@ -65,7 +66,7 @@ final openCallsProvider = Provider.family<AsyncValue<List<DeskCall>>, Firm>((ref
   });
 });
 
-class CallsKeeper extends SampleDesk<List<DeskCall>> {
+class CallsKeeper extends SampleDesk<List<DeskCall>> with OnDevice {
   @override
   List<DeskCall> filled() => const [
     DeskCall('1', 'Pooja Deshpande', '90000 03310', CallKind.late, '1:10 PM'),
@@ -77,7 +78,8 @@ class CallsKeeper extends SampleDesk<List<DeskCall>> {
   @override
   List<DeskCall> empty() => const [];
 
-  Future<void> end(DeskCall call, CallEnd end) => change(
+  Future<void> end(DeskCall call, CallEnd end) => write(
+    waits: 'call ${call.id}',
     (all) => [
       for (final c in all)
         if (c.id != call.id) c,

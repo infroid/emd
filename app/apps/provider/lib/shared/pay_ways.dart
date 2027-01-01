@@ -1,7 +1,9 @@
+import 'package:emd_data/emd_data.dart' show connectionProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app/words.dart';
 import 'money_book.dart';
@@ -16,7 +18,7 @@ Obj wayPicture(PayWay way) => switch (way) {
 };
 
 /// UPI, cash or card at a counter. For cash it says what to give back.
-class HowToPay extends StatefulWidget {
+class HowToPay extends ConsumerStatefulWidget {
   const HowToPay(this.rupees, {super.key, required this.way, required this.onWay, this.onEnough});
   final int rupees;
   final PayWay way;
@@ -26,14 +28,15 @@ class HowToPay extends StatefulWidget {
   final ValueChanged<bool>? onEnough;
 
   @override
-  State<HowToPay> createState() => _HowToPayState();
+  ConsumerState<HowToPay> createState() => _HowToPayState();
 }
 
-class _HowToPayState extends State<HowToPay> {
+class _HowToPayState extends ConsumerState<HowToPay> {
   int? _given;
 
   @override
   Widget build(BuildContext context) {
+    final offline = ref.watch(connectionProvider).offline;
     final w = context.words, sum = context.say.rupees(widget.rupees), over = (_given ?? widget.rupees) - widget.rupees;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -62,11 +65,13 @@ class _HowToPayState extends State<HowToPay> {
           ),
           const Gap(),
           EmdRow(w.payChange, obj: Obj.cash, value: context.say.rupees(over < 0 ? 0 : over)),
-        ] else if (widget.way == PayWay.upi)
+        ] else if (offline)
+          EmdNote(w.payNeedsInternet, tone: Tone.warn, icon: EmdIcons.cloudSlash)
+        else if (widget.way == PayWay.upi)
           Center(child: EmdQr('upi://pay?pa=asha@example&am=${widget.rupees}', label: w.payQr(sum), size: 180))
         else
           const Center(child: EmdObject(Obj.card, size: 120)),
-        if (widget.way == PayWay.upi) ...[const Gap(), Words.small(w.payWayWhat, center: true)],
+        if (widget.way == PayWay.upi && !offline) ...[const Gap(), Words.small(w.payWayWhat, center: true)],
       ],
     );
   }

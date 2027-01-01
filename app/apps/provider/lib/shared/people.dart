@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'sample_desk.dart';
+import 'without_internet.dart';
 
 /// What the desk may know of a patient: who it is and when they came. Never why, and never what was found.
 @immutable
@@ -64,7 +65,7 @@ extension FindPeople on List<Person> {
 
 final peopleProvider = AsyncNotifierProvider<PeopleKeeper, List<Person>>(PeopleKeeper.new);
 
-class PeopleKeeper extends SampleDesk<List<Person>> {
+class PeopleKeeper extends SampleDesk<List<Person>> with OnDevice {
   static const _arjun = 'Dr. Arjun Kulkarni', _neha = 'Dr. Neha Sheikh', _priya = 'Dr. Priya Joseph';
 
   static Person _of(
@@ -128,10 +129,10 @@ class PeopleKeeper extends SampleDesk<List<Person>> {
     if (same != null) return same;
     final file = '${312 + all.length}'.padLeft(4, '0');
     final who = Person('p$file', name, age, sex, phone, file: file, guardian: guardian);
-    await change((all) => [...all, who]);
+    await write((all) => [...all, who]);
     return who;
   }
 
   Future<void> newNumber(String id, String phone) =>
-      change((all) => all.withOne((p) => p.id == id, (p) => p.withPhone(phone)));
+      write(waits: 'number $id', (all) => all.withOne((p) => p.id == id, (p) => p.withPhone(phone)));
 }

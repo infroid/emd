@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/role.dart';
+import '../../shared/without_internet.dart';
 import 'widgets/duty.dart';
 
 /// The person at work: on duty until when, another seat, the look, and out. The same last place in every app for staff.
@@ -83,7 +84,9 @@ class StMeScreen extends ConsumerWidget {
   }
 
   Future<void> _signOut(BuildContext context, WidgetRef ref) async {
-    final w = context.words;
+    final w = context.words, waits = ref.read(notSentProvider).length;
+    // it is only on this device, and goes with the person
+    if (waits > 0) return context.toast(w.notSent(waits), kind: ToastKind.news);
     if (!await context.sure(w.entrySignOutSure, action: w.entrySignOut)) return;
     ref.read(farewellProvider.notifier).set(Farewell(w.entrySignedOut));
     ref.read(sessionProvider.notifier).close();

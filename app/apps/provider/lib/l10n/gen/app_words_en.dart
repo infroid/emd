@@ -2940,6 +2940,14 @@ class AppWordsEn extends AppWords {
   String get deskDueNone => 'Nobody owes anything';
 
   @override
+  String deskCallAloud(Object token, Object room) {
+    return 'Call it yourself: $token, room $room';
+  }
+
+  @override
+  String get deskTellYourself => 'No internet. Go and tell the doctor now.';
+
+  @override
   String get entryApp => 'EMD Clinic';
 
   @override
@@ -3230,6 +3238,7 @@ class AppWordsEn extends AppWords {
       'doctor': 'Call the doctor',
       'wrong': 'I typed a wrong value',
       'place': 'Work in another place',
+      'noNet': 'No internet',
       'offline': 'No internet',
       'other': '',
     });
@@ -3252,6 +3261,7 @@ class AppWordsEn extends AppWords {
       'doctor': 'Open the patient and press Call the doctor. You see when they are coming.',
       'wrong': 'Open the vitals again and save the right value. Tell the doctor if they saw the wrong one.',
       'place': 'Open Me, then Change place. Each place has its own list.',
+      'noNet': 'Go on with calls, tokens and cash. They are kept here and sent later. UPI, bookings and alarms need the internet.',
       'offline': 'Nothing is saved without internet. Keep the page open and try again when the line is back.',
       'other': '',
     });
@@ -10424,4 +10434,21 @@ class AppWordsEn extends AppWords {
 
   @override
   String get fileOneOnly => 'One file at a time';
+
+  @override
+  String notSent(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n things wait for the internet',
+      one: '1 thing waits for the internet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sentAll => 'Everything is sent';
+
+  @override
+  String get payNeedsInternet => 'UPI and card need the internet';
 }

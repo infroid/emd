@@ -4475,6 +4475,18 @@ abstract class AppWords {
   /// **'Nobody owes anything'**
   String get deskDueNone;
 
+  /// No description provided for @deskCallAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Call it yourself: {token}, room {room}'**
+  String deskCallAloud(Object token, Object room);
+
+  /// No description provided for @deskTellYourself.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. Go and tell the doctor now.'**
+  String get deskTellYourself;
+
   /// No description provided for @entryApp.
   ///
   /// In en, this message translates to:
@@ -4940,13 +4952,13 @@ abstract class AppWords {
   /// No description provided for @entryAsk.
   ///
   /// In en, this message translates to:
-  /// **'{topic, select, correct{Correct a prescription} print{Print on my letterhead} away{I am late, or away} team{Add somebody to the team} find{Find a patient} late{A doctor is late} share{Give a copy of the record} price{Change a price} who{Who can see what} doctor{Call the doctor} wrong{I typed a wrong value} place{Work in another place} offline{No internet} other{}}'**
+  /// **'{topic, select, correct{Correct a prescription} print{Print on my letterhead} away{I am late, or away} team{Add somebody to the team} find{Find a patient} late{A doctor is late} share{Give a copy of the record} price{Change a price} who{Who can see what} doctor{Call the doctor} wrong{I typed a wrong value} place{Work in another place} noNet{No internet} offline{No internet} other{}}'**
   String entryAsk(String topic);
 
   /// No description provided for @entryAnswer.
   ///
   /// In en, this message translates to:
-  /// **'{topic, select, correct{Open the patient, then the visit, then Correct. The old version stays, and the patient sees the new one.} print{Sign, then Print. The letterhead can be switched off for your own paper.} away{Press Late or away under today. Everybody with a visit then is told.} team{Open Staff, then Invite. They come in with a code.} find{Type a name, a phone number or a token on top of the queue.} late{Press the doctor on top of the queue, then Late.} share{Open the patient, then Copy of the record. The patient has to say yes.} price{Open Prices and press the line. Old bills stay as they are.} who{Open Staff, then a person. Every look at a record is in the log.} doctor{Open the patient and press Call the doctor. You see when they are coming.} wrong{Open the vitals again and save the right value. Tell the doctor if they saw the wrong one.} place{Open Me, then Change place. Each place has its own list.} offline{Nothing is saved without internet. Keep the page open and try again when the line is back.} other{}}'**
+  /// **'{topic, select, correct{Open the patient, then the visit, then Correct. The old version stays, and the patient sees the new one.} print{Sign, then Print. The letterhead can be switched off for your own paper.} away{Press Late or away under today. Everybody with a visit then is told.} team{Open Staff, then Invite. They come in with a code.} find{Type a name, a phone number or a token on top of the queue.} late{Press the doctor on top of the queue, then Late.} share{Open the patient, then Copy of the record. The patient has to say yes.} price{Open Prices and press the line. Old bills stay as they are.} who{Open Staff, then a person. Every look at a record is in the log.} doctor{Open the patient and press Call the doctor. You see when they are coming.} wrong{Open the vitals again and save the right value. Tell the doctor if they saw the wrong one.} place{Open Me, then Change place. Each place has its own list.} noNet{Go on with calls, tokens and cash. They are kept here and sent later. UPI, bookings and alarms need the internet.} offline{Nothing is saved without internet. Keep the page open and try again when the line is back.} other{}}'**
   String entryAnswer(String topic);
 
   /// No description provided for @entryWeek.
@@ -15568,6 +15580,24 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'One file at a time'**
   String get fileOneOnly;
+
+  /// No description provided for @notSent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 thing waits for the internet} other{{n} things wait for the internet}}'**
+  String notSent(num n);
+
+  /// No description provided for @sentAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is sent'**
+  String get sentAll;
+
+  /// No description provided for @payNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI and card need the internet'**
+  String get payNeedsInternet;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

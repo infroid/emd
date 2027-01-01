@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'money_book.dart';
 import 'prices.dart';
 import 'sample_desk.dart';
+import 'without_internet.dart';
 
 enum BillFrom { doctor, lab, room, nurse, pharmacy, papers }
 
@@ -59,7 +60,7 @@ class Bill {
 
 final billsProvider = AsyncNotifierProvider<BillsKeeper, List<Bill>>(BillsKeeper.new);
 
-class BillsKeeper extends SampleDesk<List<Bill>> {
+class BillsKeeper extends SampleDesk<List<Bill>> with OnDevice {
   static const _fee = (name: 'First visit', from: BillFrom.doctor, rupees: 600);
   static DateTime _at(int hour, int minute, {int day = 12}) => Day(2026, 6, day).at(hour * 60 + minute);
 
@@ -122,13 +123,15 @@ class BillsKeeper extends SampleDesk<List<Bill>> {
   /// All of what is due, or a part. It goes into the book of the hospital in the same step.
   Future<void> pay(String no, int rupees, PayWay way, {required String by}) async {
     final who = state.requireValue.firstWhere((b) => b.no == no).name;
-    await arrived(no, rupees, way);
+    List<Bill> paid(List<Bill> all) => all.withOne((b) => b.no == no, (b) => _with(b, rupees, way));
+    await (way == PayWay.cash ? write(paid, waits: 'cash $no') : change(paid));
     await ref.read(moneyProvider(Firm.hospital).notifier).take(who, 'Bill $no', rupees, way, by: by, no: no);
   }
 
   /// Money that is in the book already belongs to this bill.
-  Future<void> arrived(String no, int rupees, PayWay way) =>
-      _on(no, (b) => b.copyWith(payments: [...b.payments, (rupees: rupees, way: way, at: _now)]));
+  Future<void> arrived(String no, int rupees, PayWay way) => _on(no, (b) => _with(b, rupees, way));
+  Bill _with(Bill b, int rupees, PayWay way) =>
+      b.copyWith(payments: [...b.payments, (rupees: rupees, way: way, at: _now)]);
 
   /// Asked back. The owner says yes first.
   Future<void> giveBack(String no, int rupees) => _on(no, (b) => b.copyWith(back: rupees));

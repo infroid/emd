@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app/words.dart';
 import 'notices.dart';
 import 'role.dart';
+import 'without_internet.dart';
 
 /// Something to do on a page of staff. On a computer it is a button with words in the bar, and a key or a menu from the fourth on. On a phone the first one is a key in the head
 /// and the rest is a menu, but the [main] one of a page that is no tab is the button at the foot.
@@ -97,6 +98,10 @@ class CarePage<T> extends StatelessWidget {
       body: ready
           ? Column(
               children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: context.side),
+                  child: const NotSentLine(),
+                ),
                 _state(),
                 Expanded(
                   child: EmdPanes([
@@ -143,6 +148,7 @@ class CarePage<T> extends StatelessWidget {
           : EmdHead(title, sub: sub, leading: const BackKey(), trailing: keys),
       foot: foot.isEmpty ? null : EmdFoot(note: note, children: foot),
       children: [
+        const NotSentLine(),
         _state(),
         if (count != null && count.isNotEmpty) ...[EmdFacts(count), const Gap.slab()],
         for (final (i, p) in shown.indexed) ...[

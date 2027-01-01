@@ -2906,6 +2906,14 @@ class AppWordsHi extends AppWords {
   String get deskDueNone => 'किसी का कुछ बाकी नहीं';
 
   @override
+  String deskCallAloud(Object token, Object room) {
+    return 'खुद पुकारें: $token, कमरा $room';
+  }
+
+  @override
+  String get deskTellYourself => 'इंटरनेट नहीं। अभी जाकर डॉक्टर को बताएँ।';
+
+  @override
   String get entryApp => 'EMD Clinic';
 
   @override
@@ -3196,6 +3204,7 @@ class AppWordsHi extends AppWords {
       'doctor': 'डॉक्टर को बुलाएँ',
       'wrong': 'मैंने गलत माप लिखा',
       'place': 'दूसरी जगह काम',
+      'noNet': 'इंटरनेट नहीं है',
       'offline': 'इंटरनेट नहीं है',
       'other': '',
     });
@@ -3217,6 +3226,7 @@ class AppWordsHi extends AppWords {
       'doctor': 'मरीज़ खोलें और डॉक्टर को बुलाएँ दबाएँ। दिखेगा कि वे कब आ रहे हैं।',
       'wrong': 'वाइटल फिर खोलें और सही माप सेव करें। डॉक्टर ने गलत देखा हो तो बताएँ।',
       'place': 'मैं खोलें, फिर जगह बदलें। हर जगह की अपनी सूची है।',
+      'noNet': 'बुलाना, टोकन और नकद जारी रखें। सब यहाँ रहता है और बाद में भेजा जाता है। UPI, बुकिंग और चेतावनी के लिए इंटरनेट चाहिए।',
       'offline': 'इंटरनेट के बिना कुछ सेव नहीं होता। पेज खुला रखें और बाद में फिर कोशिश करें।',
       'other': '',
     });
@@ -10306,4 +10316,21 @@ class AppWordsHi extends AppWords {
 
   @override
   String get fileOneOnly => 'एक बार में एक फ़ाइल';
+
+  @override
+  String notSent(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n चीज़ें इंटरनेट का इंतज़ार कर रही हैं',
+      one: '1 चीज़ इंटरनेट का इंतज़ार कर रही है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sentAll => 'सब भेज दिया';
+
+  @override
+  String get payNeedsInternet => 'UPI और कार्ड के लिए इंटरनेट चाहिए';
 }

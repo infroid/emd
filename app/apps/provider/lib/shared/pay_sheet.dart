@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart' show connectionProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/services.dart';
@@ -25,7 +26,7 @@ class PaySheet extends ConsumerStatefulWidget {
 }
 
 class _PaySheetState extends ConsumerState<PaySheet> with Busy {
-  PayWay _way = PayWay.upi;
+  late PayWay _way = ref.read(connectionProvider).offline ? PayWay.cash : PayWay.upi;
   late int? _sum = widget.due;
   late bool _part = widget.due == null;
   bool _enough = true;

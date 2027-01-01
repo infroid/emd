@@ -260,5 +260,8 @@
   "fileWrongKind": "सिर्फ़ {kinds}",
   "fileTooLarge": "{mb} MB से बड़ी है",
   "fileTakeOut": "{name} हटाएँ",
-  "fileOneOnly": "एक बार में एक फ़ाइल"
+  "fileOneOnly": "एक बार में एक फ़ाइल",
+  "notSent": "{n, plural, =1{1 चीज़ इंटरनेट का इंतज़ार कर रही है} other{{n} चीज़ें इंटरनेट का इंतज़ार कर रही हैं}}",
+  "sentAll": "सब भेज दिया",
+  "payNeedsInternet": "UPI और कार्ड के लिए इंटरनेट चाहिए"
 }

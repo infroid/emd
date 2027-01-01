@@ -198,5 +198,7 @@
   "deskSchemeWhat": "योजना कार्ड देखें।",
   "deskOpenToken": "{token} खोलें",
   "deskDueToday": "{n} लोगों का बाकी है",
-  "deskDueNone": "किसी का कुछ बाकी नहीं"
+  "deskDueNone": "किसी का कुछ बाकी नहीं",
+  "deskCallAloud": "खुद पुकारें: {token}, कमरा {room}",
+  "deskTellYourself": "इंटरनेट नहीं। अभी जाकर डॉक्टर को बताएँ।"
 }

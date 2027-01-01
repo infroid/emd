@@ -1,3 +1,4 @@
+import 'package:emd_data/emd_data.dart' show Offline;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -52,7 +53,20 @@ class _TokenSheetState extends ConsumerState<TokenSheet> with Busy {
       signs: [SignItem(w.deskUnwellSos, icon: EmdIcons.telephone, tone: Tone.bad)],
       action: w.deskUnwellTell,
     );
-    if (sure) await _do(() => _desk.set(id, unwell: true), w.deskUnwellTold);
+    if (!sure || !mounted) return;
+    var alone = false;
+    final ok = await attempt(() async {
+      try {
+        await _desk.alarm(id);
+      } on Offline {
+        alone = true;
+      }
+    });
+    if (!ok || !mounted) return;
+    if (alone) return context.toast(w.deskTellYourself, kind: ToastKind.news);
+    context
+      ..toast(w.deskUnwellTold)
+      ..closeSheet<void>();
   }
 
   /// What was paid goes back, and the owner says yes to that first.

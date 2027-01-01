@@ -385,5 +385,8 @@
       }
     }
   },
-  "fileOneOnly": "One file at a time"
+  "fileOneOnly": "One file at a time",
+  "notSent": "{n, plural, =1{1 thing waits for the internet} other{{n} things wait for the internet}}",
+  "sentAll": "Everything is sent",
+  "payNeedsInternet": "UPI and card need the internet"
 }

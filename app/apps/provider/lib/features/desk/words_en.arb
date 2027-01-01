@@ -198,5 +198,7 @@
   "deskSchemeWhat": "Check the scheme card.",
   "deskOpenToken": "Open {token}",
   "deskDueToday": "{n, plural, =1{1 person owes} other{{n} people owe}}",
-  "deskDueNone": "Nobody owes anything"
+  "deskDueNone": "Nobody owes anything",
+  "deskCallAloud": "Call it yourself: {token}, room {room}",
+  "deskTellYourself": "No internet. Go and tell the doctor now."
 }
