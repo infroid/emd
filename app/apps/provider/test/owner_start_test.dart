@@ -97,7 +97,7 @@ void main() {
       final phone = await openPhone(tester, const ProviderApp(role: StaffRole.hospital, first: '/hospital/beds'));
       final before = beds(phone, 'ICU').length;
       await phone.press(w.wardAdd);
-      await phone.press('ICU');
+      await press(tester, phone, 'ICU');
       await type(tester, 0, '405');
       expect(find.text(w.wardTaken('405')), findsOneWidget);
       expect(ready(tester), isFalse);
@@ -151,6 +151,16 @@ void main() {
       await phone.press(w.yes);
       expect((rule(phone, RuleName.discount).group, rule(phone, RuleName.discount).wants), ('8%', null));
       expect(phone.memory.read(loggedProvider(Firm.hospital)), hasLength(1));
+    });
+
+    testWidgets('shows on a computer what waits', (tester) async {
+      await openPhone(
+        tester,
+        const ProviderApp(role: StaffRole.headOffice, first: '/group/rules'),
+        size: const Size(1280, 800),
+      );
+      expect(find.text(w.chainWanted), findsOneWidget);
+      expect(find.text('8%'), findsOneWidget);
     });
 
     testWidgets('stays as it is after a no', (tester) async {

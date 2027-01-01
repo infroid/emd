@@ -600,7 +600,7 @@ class AppWordsHi extends AppWords {
   String get chainGroup => 'समूह';
 
   @override
-  String get chainSecond => 'दूसरी हाँ का इंतज़ार';
+  String get chainSecond => 'हाँ चाहिए';
 
   @override
   String chainOther(Object branch) {
@@ -817,6 +817,9 @@ class AppWordsHi extends AppWords {
   String chainStays(Object value) {
     return '$value ही रहेगा';
   }
+
+  @override
+  String get chainWanted => 'माँगा गया';
 
   @override
   String get consoleChecks => 'डॉक्टरों की जाँच';

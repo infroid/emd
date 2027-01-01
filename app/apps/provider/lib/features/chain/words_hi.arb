@@ -25,7 +25,7 @@
   "chainModeName": "{mode, select, locked{तय} usual{सामान्य} open{खुला} other{}}",
   "chainModeWhat": "{mode, select, locked{हर शाखा यही रखती है} usual{शाखा बदल सकती है} open{हर शाखा अपना रखती है} other{}}",
   "chainGroup": "समूह",
-  "chainSecond": "दूसरी हाँ का इंतज़ार",
+  "chainSecond": "हाँ चाहिए",
   "chainOther": "{branch} का अपना है",
   "chainDays": "{n} दिन",
   "chainPeople": "{n} लोग",
@@ -75,5 +75,6 @@
   "chainSomebodyElse": "मुख्य कार्यालय से कोई और हाँ कहेगा",
   "chainTakeBack": "वापस लें",
   "chainCounts": "अब से {value} लागू",
-  "chainStays": "{value} ही रहेगा"
+  "chainStays": "{value} ही रहेगा",
+  "chainWanted": "माँगा गया"
 }

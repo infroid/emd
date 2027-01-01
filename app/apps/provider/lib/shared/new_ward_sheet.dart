@@ -74,6 +74,7 @@ class _NewWardSheetState extends State<NewWardSheet> {
             label: w.wardWhich,
             options: [(null, w.wardNew), for (final n in _wards) (n, n)],
             chosen: {_ward},
+            slide: true,
             onChanged: (n) => setState(() {
               _ward = n;
               _first = null;

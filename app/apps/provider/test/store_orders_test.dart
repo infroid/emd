@@ -84,7 +84,11 @@ void main() {
     final phone = await openPhone(tester, const ProviderApp(role: StaffRole.hospitalOwner, first: '/owner/yes-or-no'));
     await press(tester, phone, RegExp('^${w.ownerAsk('order')}'));
     await phone.wait(const Duration(seconds: 2));
-    expect(find.textContaining('Deccan Linen'), findsOneWidget);
+    expect(
+      find.textContaining('Deccan Linen').hitTestable(),
+      findsOneWidget,
+      reason: 'the page goes to what was picked',
+    );
     await press(tester, phone, w.allow);
     final orders = await phone.answer(phone.memory.read(ordersProvider.future));
     expect(orders.firstWhere((o) => o.id == '1190').stage, OrderStage.sent);

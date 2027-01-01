@@ -22,6 +22,8 @@ void main() {
   Future<void> reach(WidgetTester tester, Phone phone, Pattern label) async {
     await tester.ensureVisible(find.bySemanticsLabel(label).first);
     await phone.press(label);
+    // the page moves to the card
+    await phone.wait();
   }
 
   /// Brings the request of one kind to the top and says yes, as slowly as a person who reads it.

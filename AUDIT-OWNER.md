@@ -1,6 +1,6 @@
 # Audit of EMD Owner
 
-_1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infroid/emd/pull/23)). Everybody in this text is made up. Nothing in the app was changed for this audit._
+_1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infroid/emd/pull/23)). Everybody in this text is made up. The audit itself changed nothing in the app. What was fixed afterwards stands under [What was done since](#what-was-done-since)._
 
 **Who it is for:** the owner of a clinic, the owner of a hospital, head office of several branches. The hospital manager and the store keeper work in the same app. Five places of work, 59 screens.
 
@@ -17,7 +17,7 @@ _1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infr
 |---|---|---|
 | 1 | The poster and the UPI address of Asha Clinic are those of **another clinic** | O17 |
 | 2 | Duty offers two tired nurses for the ICU tonight as "Trained and rested" ⚕ ⚖ | O27 |
-| 3 | A late autoclave is "ready" for a year after one typed word ⚕ | O26 |
+| 3 | A late autoclave can be switched on again, and is "ready" for a year after one typed word ⚕ | O26 |
 | 4 | A double tap on "Allow" also answers the **next** request, which nobody has read | O21 |
 | 5 | All patient files can be taken out without a passkey ⚖ | O22 |
 | 6 | The log does not write down what the owner does ⚖ | O23 |
@@ -25,6 +25,30 @@ _1 January 2027. Build 8, code state `cea67dd` ([PR #23](https://github.com/infr
 | 8 | A price for next week is charged today | O18 |
 | 9 | Store orders: the typed amount is ignored, and above ₹25,000 nobody is ever asked | O35, O36 |
 | 10 | Nobody can start a hospital, add a ward or add a bed | O40 |
+
+## What was done since
+
+On the same day, after Aman's go-ahead: **the 16 points that stop the work are fixed**, each with a test that failed before. The tables below still tell what was found in build 8. The other 31 points are open, and O29 is fixed with the Nurse app.
+
+| No. | Now |
+|---|---|
+| O17 | Each place has its own set-up. Poster, UPI address and fee of Asha Clinic are its own, and a page without a name cannot be printed |
+| O18 | A price counts from its day, in every bill, token, bed and walk-in. The sheet shows both prices, and a later change can be called off |
+| O20 | A yes does something for each kind: the stock is corrected, EMD can look for 30 minutes and the owner can end it, the desk sees that the copy may go out |
+| O21 | After an answer the buttons rest for 0.9 seconds. There is no "Undo" yet |
+| O22 | Taking out all data asks for the passkey, and stands in the log |
+| O23 | What is decided, changed, stopped, invited or taken out writes its line in the same step, also for the owner |
+| O24 | Nobody can remove or stop themselves |
+| O25 | An invitation shows a code with a button to share it. The code opens the right job in the right place, once |
+| O26 | A late machine stays out of use until a check with who, the result, the day and the certificate. Then it is ready from the day of the check. ⚕ |
+| O27 | For a shift only people of the same ward with 11 hours of rest are offered, with their hours. Nobody free: the page says so. ⚕ ⚖ |
+| O35 | What was typed is ordered |
+| O36, O37 | Above ₹25,000 the orders wait, with a real request under "Yes or no" and on the manager's page. A yes sends them, a no puts the things back into the basket. The owner orders without asking |
+| O40 | The door offers a clinic, a hospital or several branches. "Add a ward" gives a new ward its beds, or more beds to one that is there |
+| O41 | A changed rule names who wants it. Somebody else says yes or no, the one who asked can take it back. The 41 bills are gone |
+| O48 | The switch of the web page and the corrected word stay. Numbers say "This month", and a new clinic has none |
+
+What still has to come from a server or from people is in [`app/OPEN.md`](app/OPEN.md).
 
 ## Where a decision gets lost
 
@@ -141,7 +165,7 @@ Levels as in [`AUDIT.md`](AUDIT.md#how-to-read-this): **Stops**, the job cannot 
 
 | No. | Level | Where | What happens | Better | Seen by |
 |---|---|---|---|---|---|
-| O26 | **Stops** ⚕ | Machines | Autoclave 1 missed its pressure test by two days and stays in use. "Do not use" can be switched off without a question. "The engineer was here" takes the word "ok", and the machine is **ready for 365 days** | A late safety check switches it off by itself. Back on only with a name, a date and the paper | ran |
+| O26 | **Stops** ⚕ | Machines | Autoclave 1 missed its pressure test by two days. It is out of use, but "Do not use" can be switched off without a question, and then it is in use with the late test. "The engineer was here" takes the word "ok", and the machine is **ready for 365 days** | A late safety check switches it off by itself. Back on only with a name, a date and the paper | ran |
 | O27 | **Stops** ⚕ ⚖ | Duty | ICU is one short tonight. The page offers Rita Dsouza and Nikhil Jadhav as **"Trained and rested"**. Rita has 6 hours before and after, Nikhil none. The list is fixed ([`duty.dart:129`](app/apps/provider/lib/shared/duty.dart)), the week page would warn of both | One rule for rest on both pages. "6 hours of rest" beside the name | ran |
 | O28 | Slows | Duty | It opens on "Night" at 1 PM and says "3 of 4 **here**" for a night that has not begun. Maternity has beds and no nurses | The shift of now. "3 of 4 planned". A line for each ward | ran, picture |
 | O29 | Slows ⚕ | Theatre, as manager | At 1:05 PM an operation for **10:00 AM today** is saved without a word. The page reads world time, 5½ hours early ([`operation_sheet.dart:75`](app/apps/provider/lib/shared/operation_sheet.dart)). Also found in the [Nurse audit](https://github.com/infroid/emd/pull/28) | `minuteOfDay`, which the code already has | ran |
@@ -155,7 +179,7 @@ Levels as in [`AUDIT.md`](AUDIT.md#how-to-read-this): **Stops**, the job cannot 
 
 | No. | Level | Where | What happens | Better | Seen by |
 |---|---|---|---|---|---|
-| O35 | **Stops** | To buy | 250 chosen, **270 "on the way"**. The typed amount is ignored ([`items_controller.dart:87`](app/apps/provider/lib/features/store/items_controller.dart)) | Order what was typed | ran |
+| O35 | **Stops** | To buy | 250 chosen, **270 "on the way"**. The typed amount is ignored (`items_controller.dart:87`, now [`store_items.dart`](app/apps/provider/lib/shared/store_items.dart)) | Order what was typed | ran |
 | O36 | **Stops** | To buy | Above ₹25,000, "Ask the manager" says "The manager has the question". In truth **everything is "on the way" at once**, there is no order, and nobody has a question. The owner has to ask the manager too | A waiting order, a request under Yes or no. The owner orders directly | ran |
 | O37 | **Stops** | Orders, Beds | Order 1190 "Waits for the manager", and no page has a yes for it. "Order of ₹56,900" can be allowed in Beds, and then nothing changes in Store, Orders or Decided | All orders that wait are under Yes or no | ran |
 | O38 | Slows | Orders, Goods in | 9,999 of 400 pieces come in without a question. An order with a wrong bill stays "Here" for good after "the rest will be paid" | "More than ordered?" and a way to "To pay" | ran |
@@ -299,7 +323,7 @@ Text and reasons stay in [`AUDIT.md`](AUDIT.md#4-hospital-owner-app).
 
 - **Clinician ⚕:** what may put a late autoclave back into use, and for how long (O26). Who counts as rested and trained for the ICU (O27).
 - **Lawyer ⚖:** what the log has to hold and for how long (O23), what a full export needs (O22), rest between shifts (O27), the waste register (O34), and the rate card: prices on show in the local language and in English are asked for [where the central rules of 2012 apply](https://medicaldialogues.in/amp/news/health/hospital-diagnostics/mandatory-display-of-charges-by-private-hospitals-under-clinical-establishments-act-mos-health-160239).
-- **Aman:** whether an owner decides alone or large sums need a second person (O21, O36), and whether hospitals and branches are set up by themselves or by EMD's people (O40).
+- **Aman:** whether an owner decides alone or large sums need a second person (O21, O36), and whether hospitals and branches are set up by themselves or by EMD's people (O40). Until somebody decides, one yes is enough and a hospital can start by itself.
 
 ## How this was checked
 

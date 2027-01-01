@@ -26,6 +26,12 @@ What a person has to decide or check before real patients use the apps. Clinical
 - The four staff apps are built for the web and for Android phones, with sample data. The Android files carry a test signature, so they are not for a store. iPhone still needs a scheme for each.
 - Made up without a contract: visits at home, front desk, set-up, owner, ward, theatre, lab, scans, pharmacy, billing, claims, store, hospital manager, head office and EMD's console. Each lives in a `SampleDesk` in its feature.
 - Nothing leaves the app: no claim goes to an insurer or NHCX, no order to a supplier, no payment, no machine or printer is connected, no register is looked up.
+- The log of the owner is written on the phone, in the same step as the act (`Busy.attempt`), and is gone after a restart. The server has to
+  write it, and nobody may change it there.
+- The code of an invitation (`invites.dart`) is made on the phone. The server has to make it: long enough, for one person, ended after some
+  days, and with a limit on tries.
+- A place that is started at the door (clinic, hospital, branches) becomes the sample place: the name that was typed is not shown later.
+- A rule of head office and a limit at a desk do not know of each other yet: a new discount rule changes no desk.
 - The clinic's web pages are drawn in the app; the real ones are plain web pages.
 - Faces stand in for photos. The application id `com.easemydisease.*` is a suggestion.
 
@@ -68,6 +74,9 @@ What a person has to decide or check before real patients use the apps. Clinical
   many of the last 14 readings are inside the target, where the change of the week is said instead (the drawing shows both).
 - Which check-up is due when, which speciality does it, and the weekly tasks offered to everyone.
 - Ward: the times of the round, what "late" means, both scans before a dose, when vitals call a doctor, what a handover must hold.
+- Machines: a late check keeps every machine out of use until somebody has written down that it passed, and then for 365 days (90 after a
+  repair). Which checks really stop a machine, how long each holds, and who may say so.
+- Who can stand in for a nurse: today somebody of the same ward with 11 hours of rest. Who is trained for which ward is not known to the app.
 - Theatre: the three stops and their lines. Who may go on with one of them missing.
 - Visits at home: which work needs a doctor's order (today injection, drip and blood sample), the two checks before "Given", the usual ranges
   outside a ward, that the nurse stays until a doctor has answered, and what may be left out with a reason.
@@ -104,7 +113,7 @@ What a person has to decide or check before real patients use the apps. Clinical
   - Sign-up: what the phone number is for ("To reach you, and for SOS"), and "Read it once more. No code is sent to it".
   - Pharmacy: that a registered pharmacist checks the prescription before dispatch (the cart still shows "Pharmacist checks").
   - Payment: that the refund rule is one of the Reserve Bank for UPI and cards (the days and the amount stay).
-- Less than 11 hours between two shifts is asked about. What each state asks for.
+- Less than 11 hours between two shifts: such a person is not offered for a shift. What each state asks for.
 - Rates on display, the share of a visiting doctor, and which licences a hospital must show.
 - Consents: sign-up (three ticks), records share, meal plan share (15 minutes), doctor's page share, AI access, clinic check-in, listening in a visit, ABHA.
 - Under 18: today the app stops and points to a parent. The DPDP Act asks for a parent's checked consent.
@@ -124,6 +133,7 @@ What a person has to decide or check before real patients use the apps. Clinical
 - Proof on the visit link: year of birth, three tries, a day's pause.
 - Pharmacy claims, the MRP line, how long a pharmacy keeps a prescription. How long recordings are kept.
 - Registers that write themselves: Schedule H1, Form F of the scan room, medical waste. Whether an electronic one is enough in each state.
+- Who has to keep the log of a clinic, and for how long. Whether two people at head office are enough for a new rule.
 - EMD's own people see one record for 30 minutes with a reason and the owner's yes. Whether that is enough, and what the patient is told.
 - What the front desk may keep of an ABHA card, what the waiting room screen may show (token numbers only today), and who may see money and records in which role.
 - Visits at home: that a nurse on their own acts only on a doctor's order, which registration has to be checked and shown
@@ -150,7 +160,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 - The roles and what each may open: `docs/personas.md`, `apps/provider/lib/app/roles.dart`. Prices of the plans in the owner's app are samples.
 - The names of the four staff apps, and that lab work is in the nurse's app and pharmacy in the reception's. Moving a job is one line in
   `staff_app.dart`.
-- The limit of 25,000 rupees for an order without the manager is a sample: each hospital sets its own.
+- The limit of 25,000 rupees for an order without a yes is a sample: each hospital sets its own. The manager or the owner can say it.
+- Should a large sum need the yes of a second person? Today one is enough.
 - Name and contact of the Grievance Officer. Name of the support chat.
 - Sign-in without SMS is decided ([decision 27](https://github.com/infroid/emd/blob/main/docs/decisions.md)) and in all five apps. Patients have
   no passkey yet: it comes with the real sign-in. A changed phone number or email is saved without a check.

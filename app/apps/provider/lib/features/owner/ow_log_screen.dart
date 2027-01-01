@@ -62,18 +62,29 @@ class _OwLogScreenState extends ConsumerState<OwLogScreen> {
                 (_day == null || l.at.indiaDay == _day))
               l,
         ];
+        final kinds = [
+          (null, w.ownerAll),
+          for (final k in LogKind.values)
+            if (k != LogKind.house || firm == Firm.hospital) (k, w.ownerLogKind(k.name)),
+        ];
         return [
           Pane([
-            EmdSeg<LogKind?>(
-              label: w.ownerShow,
-              options: [
-                (null, w.ownerAll),
-                for (final k in LogKind.values)
-                  if (k != LogKind.house || firm == Firm.hospital) (k, w.ownerLogKind(k.name)),
-              ],
-              chosen: _kind,
-              onChanged: (k) => setState(() => _kind = k),
-            ),
+            // five names do not fit beside each other on a phone
+            if (kinds.length > 4)
+              EmdPills<LogKind?>(
+                label: w.ownerShow,
+                slide: true,
+                options: kinds,
+                chosen: {_kind},
+                onChanged: (k) => setState(() => _kind = k),
+              )
+            else
+              EmdSeg<LogKind?>(
+                label: w.ownerShow,
+                options: kinds,
+                chosen: _kind,
+                onChanged: (k) => setState(() => _kind = k),
+              ),
             const Gap(),
             Row(
               children: [

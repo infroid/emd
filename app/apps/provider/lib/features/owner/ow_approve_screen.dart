@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -26,6 +28,15 @@ class OwApproveScreen extends ConsumerStatefulWidget {
 
 class _OwApproveScreenState extends ConsumerState<OwApproveScreen> {
   String? _picked;
+  final _card = GlobalKey();
+
+  /// On a phone the card stands above the list, out of sight.
+  void _pick(String id) {
+    setState(() => _picked = id);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_card.currentContext case final card?) unawaited(Scrollable.ensureVisible(card, duration: EmdMotion.move));
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +61,7 @@ class _OwApproveScreenState extends ConsumerState<OwApproveScreen> {
         }
         final now = all.where((a) => a.id == _picked).firstOrNull ?? all.firstOrNull;
         return [
-          if (now != null) Pane([if (looks) LookNote(firm, until), AskCard(now, firm)], flex: 3),
+          if (now != null) Pane([if (looks) LookNote(firm, until), AskCard(now, firm, key: _card)], flex: 3),
           Pane([
             if (looks && now == null) LookNote(firm, until),
             if (leaves.isNotEmpty) ...[
@@ -68,7 +79,7 @@ class _OwApproveScreenState extends ConsumerState<OwApproveScreen> {
                         obj: a.kind.obj,
                         sub: a.who,
                         value: a.sum == null ? null : context.say.rupees(a.sum!),
-                        onPressed: () => setState(() => _picked = a.id),
+                        onPressed: () => _pick(a.id),
                       ),
                 ],
               ),

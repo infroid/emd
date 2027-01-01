@@ -24,6 +24,7 @@ void main() {
   testWidgets('a new clinic opens after the four steps that count', (tester) async {
     final phone = await openPhone(tester, const ProviderApp(), signedIn: false);
     await phone.press(w.entryNewClinic);
+    await phone.press(w.placeOfWork('owner'));
     expect(phone.page, 'suHome');
     expect(find.text(w.setupOpen), findsNothing);
     final keeper = phone.memory.read(setupProvider(Firm.own).notifier);

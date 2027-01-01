@@ -53,6 +53,16 @@ class _ChRulesScreenState extends ConsumerState<ChRulesScreen> {
                 EmdCol(w.chainRuleHead, (r) => EmdCell(w.chainRule(r.name.name), strong: true), flex: 3),
                 EmdCol(w.chainMode, (r) => EmdCell(w.chainModeName(r.mode.name))),
                 EmdCol(w.chainGroup, (r) => EmdCell(ruleValue(context, r.name, r.group)), flex: 3),
+                if (all.any((r) => r.wants != null))
+                  EmdCol(
+                    w.chainWanted,
+                    (r) => EmdCell(
+                      r.wants == null ? '' : ruleValue(context, r.name, r.wants!.value),
+                      tone: Tone.warn,
+                      strong: true,
+                    ),
+                    from: 620,
+                  ),
                 for (final b in _branches)
                   EmdCol(
                     b,

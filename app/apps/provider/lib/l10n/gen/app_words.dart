@@ -932,7 +932,7 @@ abstract class AppWords {
   /// No description provided for @chainSecond.
   ///
   /// In en, this message translates to:
-  /// **'waits for a second yes'**
+  /// **'Needs a yes'**
   String get chainSecond;
 
   /// No description provided for @chainOther.
@@ -1234,6 +1234,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{value} stays'**
   String chainStays(Object value);
+
+  /// No description provided for @chainWanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Wanted'**
+  String get chainWanted;
 
   /// No description provided for @consoleChecks.
   ///
