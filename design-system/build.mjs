@@ -54,7 +54,7 @@ const lies = JSON.parse(readFileSync(join(OUT, 'components/pictures.json'), 'utf
 const bodies = Object.fromEntries([[join(BODY, 'stills')], [join(HERE, 'body')]].flatMap(([dir]) => readdirSync(dir).filter((f) => f.endsWith('.webp')).sort().map((f) => [f.slice(0, -5).replace('_', '-'), join(dir, f)])));
 for (const [n, from] of Object.entries(bodies)) cpSync(from, join(OUT, `components/body-${n}.webp`));
 const sheet = (kind, sel, as = 'o') => { const { '': size, ...at } = lies[kind]; return `${sel}{background-image:url("${kind}.webp");background-size:${size}}\n${Object.entries(at).map(([n, xy]) => `.${as}-${n}{background-position:${xy}}`).join('\n')}`; };
-write('components/bundle.css', `${css}\n/* our own objects: all in one picture, see pictures.py */\n${sheet('objects', '.e-obj')}\n${sheet('faces', '.e-obj.face')}\n${sheet('views', '.e-view b', 'v')}\n${Object.keys(bodies).map((n) => `.e-body > .b-${n}{background-image:url("body-${n}.webp")}`).join('')}\n`);
+write('components/bundle.css', `${css}\n/* our own objects: all in one picture, see pictures.py */\n${sheet('objects', '.e-obj')}\n${sheet('faces', '.e-obj.face')}\n${sheet('views', '.e-view b', 'v')}\n${Object.keys(bodies).map((n) => `:is(.e-body,.e-figure) > .b-${n}{background-image:url("body-${n}.webp")}`).join('')}\n`);
 
 // A board can show a look that otherwise needs a hand: whatever stands in <div data-look="over"> looks as if the mouse were on it, "focus" and "down" likewise
 function looks(s) {

@@ -110,7 +110,9 @@ const groups = {
   },
   Care: {
     Qr: [262, ['Qr', { data: 'https://easemydisease.com/v/K7Q2', label: 'Visit code' }], 'The same in light and dark, so that every scanner reads it.'],
-    BodyMap: [428, col(['BodyMap', { picture: 'f-organs', dots: '50 43, 45 52.5, 52 52, 51 76', label: 'Body with its organs' }]), 'The amber dots say where there is something to ask a doctor about. It names no illness. `picture` is `f-` or `m-` and one of skin, muscles, bones, organs, vessels, nerves, lymph, or `heart`.'],
+    BodyMap: [428, col(['BodyMap', { picture: 'f-organs', dots: '50 43, 45 52.5, 52 52, 51 76', label: 'Body with its organs', closer: 'Closer' }]), 'The amber dots say where there is something to ask a doctor about. It names no illness. `picture` is `f-` or `m-` and one of skin, muscles, bones, organs, vessels, nerves, lymph. Then `m-organs-near`, `heart` and `heart-chamber`. From near `further` is the second key.'],
+    Figures: [380, col(['Figures', { label: 'Which body shall we show?' }, ['Figure', { picture: 'f-skin', label: 'Woman' }], ['Figure', { picture: 'm-skin', label: 'Man' }]])],
+    Figure: [380, col(['Figures', {}, ['Figure', { picture: 'f-skin', label: 'Woman' }], ['Figure', { picture: 'm-skin', label: 'Man' }]])],
     Views: [124, col(['Views', { label: 'Ways to see the body' }, ...['Skin', 'Muscles', 'Bones', 'Organs', 'Vessels', 'Nerves', 'Lymph'].map((label) => ['View', { label, picture: `f-${label.toLowerCase()}`, ...(label === 'Organs' ? { on: true } : {}), ...(label === 'Organs' || label === 'Bones' ? { watch: true } : {}) }])])],
     View: [124, col(['Views', {}, ['View', { label: 'Organs', picture: 'm-organs', on: true }], ['View', { label: 'Bones', picture: 'm-bones', watch: true, say: 'Bones, something to ask about' }]])],
     Places: [161, col(['Places', {}, ...beds])],

@@ -16,8 +16,8 @@ export const onlySample = [
   [/^Sample chat$/, ''],
   [/^Pretend it is paid$/, 'It is paid'],
 ];
-/** One screen that is seen in several ways: a board for each, read by apps/patient/test/design_test.dart as `anatomy-bones`. `own` is what the screen itself shows. `out`: a part that comes out in the same place, and the board that shows it. */
-export const ways = { anatomy: { own: 'organs', others: ['skin', 'muscles', 'bones', 'vessels', 'nerves', 'lymph', 'woman'], out: { Heart: 'organ' } } };
+/** One screen that is seen in several ways: a board for each, read by apps/patient/test/design_test.dart as `anatomy-bones`. `own` is what the screen itself shows. `out`: a part that comes out in the same place, and the board that shows it. `near`, `chamber` and `which`: gone near with a key, a piece of the heart that is lit, and the question whose body to show. `pieces`: the pill that lights it, on the page of its part. */
+export const ways = { anatomy: { own: 'organs', others: ['skin', 'muscles', 'bones', 'vessels', 'nerves', 'lymph', 'woman', 'near', 'chamber', 'which'], out: { Heart: 'organ' }, pieces: { 'Left main chamber': { of: 'organ', way: 'chamber' } } } };
 const signIn = { name: 'Sign in', from: ['door'] };
 export const apps = {
   patient: {

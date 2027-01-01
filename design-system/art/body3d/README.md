@@ -116,8 +116,9 @@ python3 -m http.server 8932 -d /tmp/stills          and beside it:  node stills.
 python -I stills.py /tmp/shots ../../../app/packages/emd_body3d/assets
 ```
 
-- One part alone, such as `design-system/body/heart.webp`: open the same page with `&part=Heart`, 342 by 388 points at three times the size, on white and on
-  black, wait 25 seconds until the true form is there, then `clear` and `smaller` of `stills.py`.
+- The pictures in `design-system/body/`: open the same page with `?figure=m&view=organs` and `&part=Heart`, `&part=Heart&detail=Left main chamber` or
+  `&near=1`, 390 by 388 points at three times the size, on white and on black, wait 45 seconds until the true form is there, then `clear` and
+  `smaller` of `stills.py` to two thirds. Take them again when the heart or the organs change.
 
 - Do not name a file here `warp.py`: Anny needs a library of that name.
 

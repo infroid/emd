@@ -557,7 +557,7 @@ class DesignReader {
       ),
       EmdPills() => node(
         'Pills',
-        {'label': w.label, 'slide': w.slide},
+        {'label': w.label, 'slide': w.slide, 'lead': w.lead},
         [
           for (final (value, words) in w.options)
             {

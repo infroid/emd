@@ -3,8 +3,8 @@ import { Tick } from './lists.jsx';
 import { Key } from './actions.jsx';
 
 const Group = ({ many, children }) => (yes(many) ? children : <OneOf>{children}</OneOf>);
-/** A set of choices. many: any number of them. slide: on one line that scrolls sideways. Put Pill inside. */
-export function Pills({ label, many, slide, children }) { return <div className={cx('e-pills', yes(slide) && 'slide')} role="group" aria-label={label}><Group many={many}>{children}</Group></div>; }
+/** A set of choices. many: any number of them. slide: on one line that scrolls sideways. lead: words at the start of that line, where a heading over it would take too much room. Put Pill inside. */
+export function Pills({ label, many, slide, lead, children }) { return <div className={cx('e-pills', yes(slide) && 'slide')} role="group" aria-label={label || lead}>{lead && <small aria-hidden="true">{lead}</small>}<Group many={many}>{children}</Group></div>; }
 /** One choice, pressed in and ticked when it is chosen. Without on it only does something. */
 export function Pill({ words, on, icon, iconAfter, tight, off, href, say, children }) {
   const chooses = on != null && on !== '', [own, turn] = useChosen(on), chosen = chooses && own, sign = chosen && !yes(tight) ? 'check-lg' : icon;

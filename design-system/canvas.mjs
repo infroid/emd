@@ -62,9 +62,19 @@ const toWays = (kids, { id, way }) => kids.map((k) => {
   const [part, p, ...inside] = k, to = (w) => board(file[w === ways[id].own ? id : `${id}-${w}`]);
   if (part === 'View' && way !== 'woman') return [part, { ...p, href: to(p.picture.split('-')[1]) }];
   if (part === 'Key' && p.icon === 'people') return [part, { ...p, href: to(way === 'woman' ? ways[id].own : 'woman') }];
+  if (part === 'BodyMap') return [part, { ...p, ...(p.further ? { furtherHref: to(ways[id].own) } : way === ways[id].own ? { closerHref: to('near') } : {}) }];
+  if (part === 'Figure') return [part, { ...p, href: to(p.picture.startsWith('f-') ? 'woman' : ways[id].own) }];
   const out = !p.href && file[ways[id].out[p.title || p.label]];
   return [part, out ? { ...p, href: board(out) } : p, ...toWays(inside, { id, way })];
 });
+// a piece of a part, such as a chamber of the heart: its pill lights it, and pressed once more shows the whole part again
+const toPieces = (kids, s) => kids.map((k) => {
+  if (typeof k === 'string') return k;
+  const [part, p, ...inside] = k, [lit, whole] = part === 'Pill' ? pieces[p.words] || [] : [];
+  return [part, lit && [lit, whole].includes(s.id) ? { ...p, href: board(file[s.id === lit ? whole : lit]) } : p, ...toPieces(inside, s)];
+});
+const pieces = Object.fromEntries(Object.entries(ways).flatMap(([id, w]) => Object.entries(w.pieces || {}).map(([words, { of, way }]) => [words, [`${id}-${way}`, of]])));
+const wholeOf = Object.fromEntries(Object.values(pieces));
 const boards = [];
 for (const [at, p] of pages.entries()) {
   for (const s of p.screens) {
@@ -74,7 +84,7 @@ for (const [at, p] of pages.entries()) {
       return to?.over && !wide ? board(`${home}--${slug(sheetOf[to.over] ?? to.over)}`) : undefined;
     };
     // a sheet over a screen that is seen in several ways is drawn once
-    const base = file[s.key], ways = wayOf(s), home = ways ? file[ways.id] : base, read = trees(s.phone.nodes, lead(s.phone.leads, base)), own = ways ? toWays(read, ways) : read;
+    const base = file[s.key], ways = wayOf(s), home = ways ? file[wholeOf[s.id] || ways.id] : base, read = trees(s.phone.nodes, lead(s.phone.leads, base)), own = toPieces(ways ? toWays(read, ways) : read, s);
     boards.push({ page: at, group: s.key, key: s.key, file: base, title: name, w: PHONE, tree: own, night: read.night });
     for (const id of home === base ? kept : []) {
       const o = s.phone.over[id];
@@ -159,7 +169,7 @@ for (const b of all) write(`project/${b === boards[0] ? 'Main' : b.file}.dc.html
 // the system: its rules, letters and pictures
 const copy = (p) => { mkdirSync(dirname(join(OUT, 'project/ds/emd', p)), { recursive: true }); cpSync(join(SYSTEM, p), join(OUT, 'project/ds/emd', p)); };
 // of the large pictures of the body only those that stand on a board
-const shown = [...new Set(all.flatMap((b) => [...markup(['div', {}, ...b.tree], PARTS).matchAll(/EMD\.BodyMap"[^>]* picture="([\w-]+)"/g)].map((m) => m[1])))].sort();
+const shown = [...new Set(all.flatMap((b) => [...markup(['div', {}, ...b.tree], PARTS).matchAll(/EMD\.(?:BodyMap|Figure)"[^>]* picture="([\w-]+)"/g)].map((m) => m[1])))].sort();
 const bodies = shown.length ? ['components/views.webp', ...shown.map((n) => `components/body-${n}.webp`)] : [];
 for (const p of ['tokens.json', 'tokens.css', 'components/bundle.css', 'components/bundle.js', 'components/objects.webp', 'components/faces.webp', ...readdirSync(join(SYSTEM, 'fonts')).map((f) => `fonts/${f}`), ...bodies]) copy(p);
 

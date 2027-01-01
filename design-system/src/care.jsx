@@ -1,5 +1,6 @@
 import { h, Fragment, cx, yes, num, px, Tap, Ic, Obj, OneOf, useChosen, useLayoutEffect, useRef } from './core.jsx';
 import { qr } from './qr.js';
+import { Key } from './actions.jsx';
 
 /** The red dome in a dish. It is held, not tapped: Play shows how it goes in. */
 export function SosDome({ words = 'SOS', sub = 'Hold 3 seconds', small, href, say }) { return <div className={cx('e-dome-dish e-relief', yes(small) && 'sm')} style={yes(small) ? { '--size': '180px' } : undefined}><Tap className="e-dome e-relief" href={href} say={say}><b>{words}</b><span>{sub}</span></Tap></div>; }
@@ -42,11 +43,19 @@ export function Self({ initials, icon, label, children }) { return <div classNam
 /** The view of the scanner, with a line that goes up and down while it looks. */
 export function Finder({ looking = true, wide, label, children }) { return <div className={cx('e-finder e-relief', yes(wide) && 'wide')} role="img" aria-label={label}>{children}{yes(looking) && !yes(wide) && <i />}</div>; }
 
-/** The body in one of its seven views, or one part of it alone. In the app it is alive, in 3D: one turns it and touches a part. Here it is a picture of that. picture: m-organs, f-bones, heart. dots: where there is something to ask a doctor about, in hundredths from the left and from the top, as "50 40, 43 47". */
-export function BodyMap({ picture = 'm-organs', height = 388, dots, label }) {
+/** The body in one of its seven views, or one part of it alone, out to the edges of the phone. In the app it is alive, in 3D: one turns it, goes near with two fingers and touches a part. Here it is a picture of that. picture: m-organs, f-bones, m-organs-near, heart, heart-chamber. dots: where there is something to ask a doctor about, in hundredths from the left and from the top, as "50 40, 43 47". closer, further: what the two keys say for who cannot pinch, and where they lead. further only stands there from near. */
+export function BodyMap({ picture = 'm-organs', height = 388, dots, label, closer, closerHref, further, furtherHref }) {
   const at = String(dots || '').split(',').map((d) => d.trim().split(/\s+/)).filter((d) => d.length === 2);
-  return <div className="e-body" role="img" aria-label={label} style={{ height: px(height) }}><span className={`b-${picture}`} />{at.map(([x, y]) => <i key={`${x} ${y}`} style={{ left: `${x}%`, top: `${y}%` }} />)}</div>;
+  return <div className={cx('e-body', further && 'near')} style={{ height: px(height) }}>
+    <span className={`b-${picture}`} role="img" aria-label={label} />
+    {at.map(([x, y]) => <i key={`${x} ${y}`} style={{ left: `${x}%`, top: `${y}%` }} />)}
+    {closer && <div>{further && <Key icon="dash" size={48} say={further} href={furtherHref} />}<Key icon="plus" size={48} say={closer} href={closerHref} /></div>}
+  </div>;
 }
+/** Whose body to show, asked once. Put two Figure inside. */
+export function Figures({ height = 340, label, children }) { return <div className="e-figures" role="group" aria-label={label} style={{ height: px(height) }}>{children}</div>; }
+/** One of the two people. picture: f-skin or m-skin. */
+export function Figure({ picture = 'f-skin', label, href }) { return <Tap className="e-figure e-relief" href={href} say={label}><span className={`b-${picture}`} /><b>{label}</b></Tap>; }
 /** The same thing seen in several ways, a picture for each, on one line that scrolls sideways. Put View inside. */
 export function Views({ label, children }) {
   const line = useRef(null);
