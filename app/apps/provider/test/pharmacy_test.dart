@@ -1,8 +1,10 @@
+import 'package:emd_data/emd_data.dart' show AllergyStatus, PatientAllergies;
 import 'package:emd_provider/app/app.dart';
 import 'package:emd_provider/features/pharmacy/counter_controller.dart';
 import 'package:emd_provider/features/pharmacy/register_controller.dart';
 import 'package:emd_provider/features/pharmacy/stock_controller.dart';
 import 'package:emd_provider/l10n/gen/app_words_en.dart';
+import 'package:emd_provider/shared/allergies.dart';
 import 'package:emd_provider/shared/money_book.dart';
 import 'package:emd_provider/shared/role.dart';
 import 'package:emd_test/emd_test.dart';
@@ -76,6 +78,21 @@ void main() {
     await phone.wait(const Duration(seconds: 6)); // the toast says the same words
     expect(find.text(w.allergyNone), findsOneWidget);
     expect(find.text(w.pharmacyHandOver), findsOneWidget);
+  });
+
+  testWidgets('what the file says of allergies stands at the counter', (tester) async {
+    final phone = await open(tester, '/pharmacy/give/R3');
+    expect(find.text(w.allergyNotAsked), findsOneWidget, reason: 'nobody has asked Rohit Joshi yet');
+    const now = PatientAllergies(status: AllergyStatus.known, names: ['ACE inhibitors']);
+    await phone.answer(phone.memory.read(allergiesProvider.notifier).write('rohit', now));
+    expect(find.textContaining('ACE inhibitors'), findsOneWidget);
+  });
+
+  testWidgets('what somebody says at the counter stands in the file', (tester) async {
+    final phone = await open(tester, '/pharmacy/give/R3');
+    await phone.press(w.orderAskAllergy);
+    await phone.press(w.allergyNoneKnown);
+    expect(phone.memory.read(allergiesProvider).requireValue.of('rohit').status, AllergyStatus.noneKnown);
   });
 
   testWidgets('an empty batch is followed by the next one, and the shelf falls by all that was given', (tester) async {

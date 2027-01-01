@@ -1,6 +1,7 @@
 import 'package:emd_data/emd_data.dart' show AllergyStatus, PatientAllergies;
 import 'package:flutter/foundation.dart';
 
+import '../../shared/allergies.dart';
 import 'register_controller.dart' show houseAddress;
 
 /// One medicine of a prescription at the counter.
@@ -65,24 +66,25 @@ class RxLine {
 class CounterVisit {
   const CounterVisit(
     this.token,
+    this.person,
     this.name,
     this.age,
     this.doctor,
     this.lines, {
-    this.allergies = notAsked,
+    this.allergies = allergiesNotAsked,
     this.waits = 0,
     this.given = false,
     this.paper = false,
     this.refill,
     this.address = houseAddress,
   });
-  static const notAsked = PatientAllergies(status: AllergyStatus.notAsked, names: []);
 
+  /// [person]: the id of the patient. Somebody with a paper from outside has none yet, and goes by the number at the counter.
   /// [address]: of the doctor, for the H1 register.
-  final String token, name, doctor, address;
+  final String token, person, name, doctor, address;
   final int age, waits;
 
-  /// Three answers: to what, none known, and not asked. Nobody who was not asked ever reads as "none".
+  /// Three answers: to what, none known, and not asked. They come from the record of the patient (`atCounterProvider`).
   final PatientAllergies allergies;
   final List<RxLine> lines;
   final bool given;
@@ -100,6 +102,7 @@ class CounterVisit {
 
   CounterVisit copyWith({List<RxLine>? lines, bool? given, PatientAllergies? allergies}) => CounterVisit(
     token,
+    person,
     name,
     age,
     doctor,

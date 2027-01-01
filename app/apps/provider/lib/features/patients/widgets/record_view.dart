@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart' hide recordsProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -5,11 +6,15 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/allergies.dart';
 import '../../../shared/allergy_sheet.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/danger_line.dart';
 import '../../../shared/patient_words.dart';
+import '../../../shared/people.dart';
+import '../../../shared/prescription_words.dart';
+import '../../../shared/records.dart';
 import '../../../shared/result_range.dart';
-import '../records_controller.dart';
 
 /// Somebody at a glance: what to be careful with, what is followed, what they take, what happened. Every line opens.
 class RecordView extends ConsumerStatefulWidget {
@@ -24,11 +29,11 @@ class _RecordViewState extends ConsumerState<RecordView> with Busy {
   PatientRecord get p => widget.p;
 
   void _allergies() => context.sheet<void>(
-    (_) => AllergySheet(p.name, p.allergies, save: (now) => ref.read(recordsProvider.notifier).setAllergies(p.id, now)),
+    (_) => AllergySheet(p.name, p.allergies, save: (now) => ref.read(allergiesProvider.notifier).write(p.id, now)),
   );
 
   void _open(RecordLine l) =>
-      l.rx == null ? context.sheet<void>((_) => _LineSheet(l)) : context.open('dxSigned', {'id': l.rx!});
+      l.rx == null ? context.sheet<void>((_) => _LineSheet(l)) : context.open('dxSigned', {'id': l.rx!.id});
 
   @override
   Widget build(BuildContext context) {
@@ -44,11 +49,12 @@ class _RecordViewState extends ConsumerState<RecordView> with Busy {
               ? EmdButton.secondary(
                   w.patientsShared,
                   small: true,
-                  onPressed: () => context.open('dxPatientTrack', {'id': 'pt-sunita'}),
+                  onPressed: () => context.open('dxPatientTrack', {'id': patientIdOf(p.id)}),
                 )
               : null,
         ),
         const Gap.s(),
+        DangerLine(p.id),
         EmdStateLine(
           context.allergyLine(p.allergies),
           icon: p.allergies.status == AllergyStatus.noneKnown ? EmdIcons.checkCircle : EmdIcons.exclamationTriangle,
@@ -68,6 +74,22 @@ class _RecordViewState extends ConsumerState<RecordView> with Busy {
           if (p.isChild)
             KeyItem(w.patientsGrowth, icon: EmdIcons.graphUp, onPressed: () => context.open('dxChild', {'id': p.id})),
         ]),
+        if (p.waiting.any((r) => !r.urgent)) ...[
+          const Gap(),
+          EmdSlab(
+            children: [
+              for (final r in p.waiting)
+                if (!r.urgent)
+                  EmdRow(
+                    w.patientsNewReport(r.name),
+                    obj: Obj.lab,
+                    sub: r.off == 0 ? w.patientsAllInRange : w.patientsOff(r.off),
+                    subTone: r.off == 0 ? Tone.muted : Tone.warn,
+                    onPressed: () => context.open('dxReports', {'id': r.id}),
+                  ),
+            ],
+          ),
+        ],
         if (p.followed.isNotEmpty) ...[
           const Gap(),
           EmdSlab(
@@ -84,10 +106,20 @@ class _RecordViewState extends ConsumerState<RecordView> with Busy {
             ],
           ),
         ],
-        if (p.medicines.isNotEmpty) ...[
+        if (p.taken.isNotEmpty) ...[
           EmdSection(w.patientsTakes),
           EmdSlab(
-            children: [for (final (name, how) in p.medicines) EmdRow(name, obj: Obj.tablet, sub: how)],
+            children: [
+              for (final (:medicine, :from) in p.taken)
+                EmdRow(
+                  medicine.fullName,
+                  obj: medicine.obj,
+                  sub: [
+                    context.doseOf(medicine),
+                    if (from != null) w.patientsFromDay(context.say.date(from)),
+                  ].join(', '),
+                ),
+            ],
           ),
         ],
         EmdSection(w.patientsHappened),
@@ -96,7 +128,14 @@ class _RecordViewState extends ConsumerState<RecordView> with Busy {
         else
           EmdSlab(
             children: [
-              for (final l in p.lines) EmdRow(l.title, obj: l.obj, sub: l.sub, when: l.when, onPressed: () => _open(l)),
+              for (final l in p.lines)
+                EmdRow(
+                  context.titleOf(l),
+                  obj: l.obj,
+                  sub: context.subOf(l),
+                  when: context.say.date(l.at.indiaDay),
+                  onPressed: () => _open(l),
+                ),
             ],
           ),
       ],
@@ -104,7 +143,22 @@ class _RecordViewState extends ConsumerState<RecordView> with Busy {
   }
 }
 
-/// A report with its values, or what the doctor wrote.
+extension on BuildContext {
+  /// "Visit, cough at night". A word such as BP keeps its letters.
+  String titleOf(RecordLine l) {
+    if (l.rx == null) return l.title;
+    if (l.title.isEmpty) return words.patientsVisitPlain;
+    final small = RegExp('^[A-Z][a-z]').hasMatch(l.title) ? l.title[0].toLowerCase() + l.title.substring(1) : l.title;
+    return words.patientsVisitFor(small);
+  }
+
+  String subOf(RecordLine l) => switch (l.report) {
+    null => l.sub,
+    final r => r.off == 0 ? words.patientsAllInRange : words.patientsOff(r.off),
+  };
+}
+
+/// A report with its values, who has read it and when, or what the doctor wrote.
 class _LineSheet extends StatelessWidget {
   const _LineSheet(this.l);
   final RecordLine l;
@@ -112,9 +166,17 @@ class _LineSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) => EmdSheet(
     title: l.title,
-    sub: '${l.sub}, ${l.when}',
+    sub: '${context.subOf(l)}, ${context.say.date(l.at.indiaDay)}',
     children: [
-      if (l.note != null) Words(l.note!),
+      if (l.report case final r?) ...[
+        EmdStateLine(
+          context.words.patientsSeenBy(r.by ?? '', context.say.dayTime(r.doneAt ?? r.at)),
+          icon: EmdIcons.check2,
+        ),
+        if (r.told) EmdStateLine(context.words.patientsWasTold, icon: EmdIcons.chatDots),
+        const Gap(),
+      ],
+      if (l.note != null) ...[Words(l.note!), const Gap()],
       for (final (i, r) in l.results.indexed) ...[if (i > 0) const Gap(), ResultRange(r)],
     ],
   );

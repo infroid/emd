@@ -1,6 +1,6 @@
-import 'package:emd_data/emd_data.dart' show AllergyStatus, PatientAllergies;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/allergies.dart';
 import '../../shared/money_book.dart';
 import '../../shared/sample_desk.dart';
 import 'bills_controller.dart';
@@ -13,53 +13,41 @@ export 'counter_model.dart';
 
 final counterProvider = AsyncNotifierProvider<CounterKeeper, List<CounterVisit>>(CounterKeeper.new);
 
-class CounterKeeper extends SampleDesk<List<CounterVisit>> {
-  static const _none = PatientAllergies(status: AllergyStatus.noneKnown, names: []);
+/// Everybody at the counter, each with what their record says of allergies. Without that answer there is no page: nobody may read a
+/// record that could not be loaded as "not asked".
+final atCounterProvider = Provider<AsyncValue<List<CounterVisit>>>((ref) {
+  final visits = ref.watch(counterProvider), known = ref.watch(allergiesProvider);
+  for (final part in [visits, known]) {
+    if (part.hasError && !part.hasValue) return AsyncError(part.error!, part.stackTrace!);
+  }
+  if (!visits.hasValue || !known.hasValue) return const AsyncLoading();
+  return AsyncData([for (final v in visits.requireValue) v.copyWith(allergies: known.requireValue.of(v.person))]);
+});
 
+extension ReloadCounter on WidgetRef {
+  void reloadCounter() => this
+    ..invalidate(counterProvider)
+    ..invalidate(allergiesProvider);
+}
+
+class CounterKeeper extends SampleDesk<List<CounterVisit>> {
   @override
   List<CounterVisit> filled() => const [
-    CounterVisit(
-      'A9',
-      'Vikas Patil',
-      68,
-      'Dr. Neha Sheikh',
-      [
-        RxLine('Metformin 500 mg', '1-0-1', 60, 120, from: {'MT2207': 60}),
-        RxLine('Telmisartan 40 mg', '1-0-0', 30, 210, from: {'TL4409': 15}),
-        RxLine('Atorvastatin 10 mg', '0-0-1', 30, 95, atHome: true),
-      ],
-      allergies: PatientAllergies(status: AllergyStatus.known, names: ['Sulfa']),
-      waits: 6,
-    ),
-    CounterVisit(
-      'B5',
-      'Leena Joseph',
-      41,
-      'Dr. Neha Sheikh',
-      [RxLine('Pregabalin 75 mg', '0-0-1', 30, 340, h1: true, pack: 10), RxLine('Paracetamol 650 mg', '1-1-1', 15, 30)],
-      allergies: _none,
-      waits: 4,
-    ),
-    CounterVisit(
-      'C7',
-      'Aarav Rao',
-      7,
-      'Dr. Priya Joseph',
-      [RxLine('Cetirizine syrup', '5 ml at night', 1, 60, pack: 1)],
-      allergies: PatientAllergies(status: AllergyStatus.known, names: ['Peanut']),
-      waits: 1,
-    ),
-    CounterVisit(
-      'R3',
-      'Rohit Joshi',
-      61,
-      'Dr. Arjun Kulkarni',
-      [
-        RxLine('Ramipril 5 mg', '1-0-0', 30, 180, from: {'RM3120': 30}),
-      ],
-      allergies: _none,
-      refill: 'r3',
-    ),
+    CounterVisit('A9', 'vikasp', 'Vikas Patil', 68, 'Dr. Neha Sheikh', [
+      RxLine('Metformin 500 mg', '1-0-1', 60, 120, from: {'MT2207': 60}),
+      RxLine('Telmisartan 40 mg', '1-0-0', 30, 210, from: {'TL4409': 15}),
+      RxLine('Atorvastatin 10 mg', '0-0-1', 30, 95, atHome: true),
+    ], waits: 6),
+    CounterVisit('B5', 'leena', 'Leena Joseph', 41, 'Dr. Neha Sheikh', [
+      RxLine('Pregabalin 75 mg', '0-0-1', 30, 340, h1: true, pack: 10),
+      RxLine('Paracetamol 650 mg', '1-1-1', 15, 30),
+    ], waits: 4),
+    CounterVisit('C7', 'aarav', 'Aarav Rao', 7, 'Dr. Priya Joseph', [
+      RxLine('Cetirizine syrup', '5 ml at night', 1, 60, pack: 1),
+    ], waits: 1),
+    CounterVisit('R3', 'rohit', 'Rohit Joshi', 61, 'Dr. Arjun Kulkarni', [
+      RxLine('Ramipril 5 mg', '1-0-0', 30, 180, from: {'RM3120': 30}),
+    ], refill: 'r3'),
   ];
   @override
   List<CounterVisit> empty() => const [];
@@ -69,9 +57,6 @@ class CounterKeeper extends SampleDesk<List<CounterVisit>> {
 
   Future<void> line(String token, String name, RxLine Function(RxLine l) to) =>
       _on(token, (v) => v.copyWith(lines: v.lines.withOne((l) => l.name == name, to)));
-
-  /// What the patient said when somebody asked.
-  Future<void> allergies(String token, PatientAllergies now) => _on(token, (v) => v.copyWith(allergies: now));
 
   /// The next pack. An empty batch is followed by the one that ends after it. False: the shelf has no more of it.
   Future<bool> scan(String token, RxLine l) async {
@@ -115,7 +100,7 @@ class CounterKeeper extends SampleDesk<List<CounterVisit>> {
   /// A prescription on paper from a doctor outside. [address]: of that doctor. It answers with its number at the counter.
   Future<String> paper(String name, int age, String doctor, List<RxLine> lines, {String address = ''}) async {
     final no = 'P${(await future).where((v) => v.paper).length + 1}';
-    await change((all) => [...all, CounterVisit(no, name, age, doctor, lines, paper: true, address: address)]);
+    await change((all) => [...all, CounterVisit(no, no, name, age, doctor, lines, paper: true, address: address)]);
     return no;
   }
 
@@ -126,7 +111,7 @@ class CounterKeeper extends SampleDesk<List<CounterVisit>> {
     await change(
       (all) => [
         ...all,
-        CounterVisit(r.token, r.name, r.age, r.doctor, [
+        CounterVisit(r.token, r.person, r.name, r.age, r.doctor, [
           RxLine(
             r.medicine,
             r.times,

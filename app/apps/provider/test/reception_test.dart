@@ -187,7 +187,7 @@ void main() {
   testWidgets('the next one is called without a scroll', (tester) async {
     final phone = await openPhone(
       tester,
-      ProviderApp(role: StaffRole.desk, first: '/desk'),
+      const ProviderApp(role: StaffRole.desk, first: '/desk'),
       size: const Size(390, 844),
     );
     final call = find.widgetWithText(EmdButton, 'Call A12'), menu = find.byType(EmdTabBar);

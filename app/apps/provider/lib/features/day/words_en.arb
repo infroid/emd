@@ -367,5 +367,8 @@
   "dayOpenAgain": "Open again",
   "dayLabCalled": "{name}, lab called {time}",
   "dayOutpatients": "Outpatients",
-  "dayWith": "With {name}"
+  "dayWith": "With {name}",
+  "dayNotInFile": "Not in the file of {name}",
+  "dayNotInFileAsk": "Give {medicine} all the same?",
+  "dayRefillAnyway": "Yes, give it"
 }

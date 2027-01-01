@@ -1,5 +1,5 @@
 import 'package:emd_core/emd_core.dart';
-import 'package:emd_data/emd_data.dart';
+import 'package:emd_data/emd_data.dart' hide recordsProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -8,7 +8,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/words.dart';
 import '../../../shared/measures.dart';
 import '../../../shared/patient_words.dart';
+import '../../../shared/people.dart';
 import '../../../shared/prescription_words.dart';
+import '../../../shared/records.dart';
 import '../../../shared/visit_notes.dart';
 import '../../../shared/vitals.dart';
 import '../consult_controller.dart';
@@ -48,7 +50,7 @@ class VitalsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, h = visit.history, now = ref.watch(vitalsProvider).value?[visit.id];
+    final w = context.words, now = ref.watch(vitalsProvider).value?[visit.id];
     final today = now?.at == null ? null : now, note = ref.watch(visitNotesProvider).value?[visit.id];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -78,23 +80,7 @@ class VitalsView extends ConsumerWidget {
           ),
           EmdSection(w.consultBeforeToday),
         ],
-        if (h == null)
-          Words(w.consultNothingRecorded, tone: Tone.muted)
-        else ...[
-          EmdRings([
-            for (final r in h.readings) _reading(context, r),
-            if (h.lastVisitOn != null) _lastVisit(context, h.lastVisitOn!),
-          ]),
-          const Gap(),
-          EmdFactLines([
-            if (h.conditions.isNotEmpty) FactLine(w.consultHas, h.conditions.join(', ')),
-            if (h.medicines.isNotEmpty)
-              FactLine(
-                w.consultTakes,
-                h.medicines.map((m) => '${m.fullName}, ${context.timesOf(m).toLowerCase()}').join('\n'),
-              ),
-          ]),
-        ],
+        ..._before(context, ref.recordOf(personOf(visit.patientId))),
         if (visit.patientId != null) ...[
           const Gap(),
           EmdSlab(
@@ -110,6 +96,31 @@ class VitalsView extends ConsumerWidget {
         ],
       ],
     );
+  }
+
+  /// What the file says, and the readings that came with the visit. The file goes first: it is the newer of the two.
+  List<Widget> _before(BuildContext context, PatientRecord? file) {
+    final w = context.words, h = visit.history, last = file?.last ?? h?.lastVisitOn;
+    final has = file?.about ?? h?.conditions ?? const [], readings = h?.readings ?? const <ClinicReading>[];
+    final takes = [for (final t in file?.taken ?? const <Taken>[]) t.medicine];
+    if (file == null) takes.addAll(h?.medicines ?? const []);
+    if (last == null && has.isEmpty && takes.isEmpty && readings.isEmpty) {
+      return [Words(w.consultNothingRecorded, tone: Tone.muted)];
+    }
+    return [
+      EmdRings([for (final r in readings) _reading(context, r), if (last != null) _lastVisit(context, last)]),
+      const Gap(),
+      EmdFactLines([
+        if (has.isNotEmpty) FactLine(w.consultHas, has.join(', ')),
+        if (takes.isNotEmpty)
+          FactLine(
+            w.consultTakes,
+            takes
+                .map((m) => [m.fullName, context.timesOf(m).toLowerCase()].where((t) => t.isNotEmpty).join(', '))
+                .join('\n'),
+          ),
+      ]),
+    ];
   }
 
   /// An older value has its date with it.

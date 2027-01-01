@@ -91,18 +91,12 @@ void _accept(MockCall c, Json reply) {
   final offer = reply['offeredVisit'] as Json, visit = visitsOf(c)[_visitOfReply(c)[reply['id']]]!;
   offer['answer'] = 'accepted';
   _say(c, reply, 'patient', 'Haan');
-  queueUp(
-    c,
-    {
-      'startsAt': offer['startsAt'],
-      for (final fact in ['name', 'age', 'sex', 'reason']) fact: ?visit[fact],
-      'bookedBy': 'app',
-      'here': false,
-    },
-    onFile: {
-      for (final fact in ['patientId', 'allergies', 'history']) fact: ?visit[fact],
-    },
-  );
+  queueUp(c, onFile: onFileOf(c, visit['patientId']), {
+    'startsAt': offer['startsAt'],
+    for (final fact in ['patientId', 'name', 'age', 'sex', 'reason']) fact: ?visit[fact],
+    'bookedBy': 'app',
+    'here': false,
+  });
 }
 
 Object? _approve(MockCall c) {
@@ -130,6 +124,7 @@ void addReply(MockCall c, Json visit, Json mine, Json answer) {
   of[id] = visit['id'] as String;
   final reply = {
     'id': id,
+    'patientId': ?visit['patientId'],
     'name': visit['name'] ?? '',
     'age': ?visit['age'],
     'phone': ?before?['phone'],

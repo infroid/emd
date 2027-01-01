@@ -40,6 +40,10 @@ class Person {
 
 String _digits(String words) => words.replaceAll(RegExp(r'\D'), '');
 
+/// The server writes `pt-` before the id of a person. Everywhere in this app a patient is this one id, never a name or a phone number.
+String? personOf(String? patientId) => patientId?.replaceFirst(RegExp('^pt-'), '');
+String patientIdOf(String person) => 'pt-$person';
+
 extension FindPeople on List<Person> {
   /// Everybody on one phone number. One phone is often shared by a family.
   List<Person> onNumber(String typed) => _digits(typed).length < 4
@@ -123,10 +127,11 @@ class PeopleKeeper extends SampleDesk<List<Person>> with OnDevice {
   @override
   List<Person> empty() => const [];
 
-  /// Somebody new, or the same one when name and number are there already. It answers with the person that is kept.
+  /// Somebody new, or the same one when name, age and number are there already. It answers with the person that is kept.
   Future<Person> add(String name, int age, String sex, String phone, {String guardian = ''}) async {
-    final all = await future, same = all.where((p) => p.name == name && _digits(p.phone) == _digits(phone)).firstOrNull;
-    if (same != null) return same;
+    final all = await future;
+    bool isSame(Person p) => p.name == name && p.age == age && p.sex == sex && _digits(p.phone) == _digits(phone);
+    if (all.where(isSame).firstOrNull case final same?) return same;
     final file = '${312 + all.length}'.padLeft(4, '0');
     final who = Person('p$file', name, age, sex, phone, file: file, guardian: guardian);
     await write((all) => [...all, who]);

@@ -11,6 +11,7 @@ enum RefillState { asked, packed, toDoctor, given }
 class Refill {
   const Refill(
     this.id,
+    this.person,
     this.name,
     this.age,
     this.medicine,
@@ -22,7 +23,7 @@ class Refill {
     this.doctor = 'Dr. Arjun Kulkarni',
     this.state = RefillState.asked,
   });
-  final String id, name, medicine, times, until, doctor;
+  final String id, person, name, medicine, times, until, doctor;
   final int age;
 
   /// Tablets: what the doctor allows in all, what was given, what is asked now.
@@ -38,6 +39,7 @@ class Refill {
 
   Refill to(RefillState state) => Refill(
     id,
+    person,
     name,
     age,
     medicine,
@@ -57,9 +59,9 @@ final refillsProvider = AsyncNotifierProvider<RefillsKeeper, List<Refill>>(Refil
 class RefillsKeeper extends SampleDesk<List<Refill>> {
   @override
   List<Refill> filled() => const [
-    Refill('r1', 'Sunil More', 52, 'Metformin 500 mg', '1-0-1', 60, 180, 60, '12 Aug'),
-    Refill('r2', 'Sunita Deshmukh', 62, 'Telmisartan 40 mg', '1-0-0', 30, 90, 90, '29 May'),
-    Refill('r3', 'Rohit Joshi', 61, 'Ramipril 5 mg', '1-0-0', 30, 90, 30, '20 Aug', state: RefillState.packed),
+    Refill('r1', 'sunil', 'Sunil More', 52, 'Metformin 500 mg', '1-0-1', 60, 180, 60, '12 Aug'),
+    Refill('r2', 'sunita', 'Sunita Deshmukh', 52, 'Telmisartan 40 mg', '1-0-0', 30, 90, 90, '29 May'),
+    Refill('r3', 'rohit', 'Rohit Joshi', 61, 'Ramipril 5 mg', '1-0-0', 30, 90, 30, '20 Aug', state: RefillState.packed),
   ];
   @override
   List<Refill> empty() => const [];

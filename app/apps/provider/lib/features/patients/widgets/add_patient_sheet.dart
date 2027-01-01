@@ -5,10 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
-import '../../../shared/person_fields.dart';
-import '../records_controller.dart';
+import '../../../shared/comer.dart';
+import '../../../shared/records.dart';
 
-/// Somebody new. It answers with the id of the file.
+/// Somebody new, or somebody who turns out to be on file. It answers with the id of the file.
 class AddPatientSheet extends ConsumerStatefulWidget {
   const AddPatientSheet({super.key});
 
@@ -17,20 +17,21 @@ class AddPatientSheet extends ConsumerStatefulWidget {
 }
 
 class _AddPatientSheetState extends ConsumerState<AddPatientSheet> with Busy {
-  final _person = NewPerson();
+  final _who = Comer();
   bool _tried = false;
 
   Future<void> _add() async {
     setState(() => _tried = true);
-    if (_person.gaps.isNotEmpty) return;
-    if (!await attempt(() => ref.read(recordsProvider.notifier).add(_person)) || !mounted) return;
-    context.closeSheet('new-${_person.digits}');
+    if (!_who.ready(ref.read(recordsProvider).value ?? const [])) return _who.showQuestion();
+    late String id;
+    if (!await attempt(() async => id = (await _who.file(ref)).id) || !mounted) return;
+    context.closeSheet(id);
   }
 
   @override
   Widget build(BuildContext context) => EmdSheet(
     title: context.words.patientsAdd,
     foot: [EmdButton(context.words.save, onPressed: busy ? null : _add)],
-    children: [PersonFields(_person, gaps: _tried ? _person.gaps : const {}, onChanged: () => setState(() {}))],
+    children: [ComerFields(_who, tried: _tried, onChanged: () => setState(() {}))],
   );
 }

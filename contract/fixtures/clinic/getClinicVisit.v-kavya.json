@@ -16,6 +16,12 @@
     "status": "not_asked",
     "names": []
   },
+  "history": {
+    "lastVisitOn": "2026-05-08",
+    "conditions": [],
+    "medicines": [],
+    "readings": []
+  },
   "recordedSeconds": 0,
   "transcript": [],
   "offeredDiagnoses": [],

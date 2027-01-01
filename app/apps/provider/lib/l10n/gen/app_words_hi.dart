@@ -1716,6 +1716,12 @@ class AppWordsHi extends AppWords {
   String get consultUsualChild => 'सिर्फ़ वयस्कों के लिए। बच्चे की हर खुराक वज़न से लिखें।';
 
   @override
+  String get consultStops => 'बंद';
+
+  @override
+  String get consultGoesOn => 'पहले की तरह जारी';
+
+  @override
   String dayOver(String date, int seen, int waiting) {
     return '$date, $seen देखे, $waiting इंतज़ार में';
   }
@@ -2137,6 +2143,19 @@ class AppWordsHi extends AppWords {
   String dayWith(Object name) {
     return '$name के साथ';
   }
+
+  @override
+  String dayNotInFile(Object name) {
+    return '$name की फ़ाइल में नहीं है';
+  }
+
+  @override
+  String dayNotInFileAsk(Object medicine) {
+    return 'फिर भी $medicine दें?';
+  }
+
+  @override
+  String get dayRefillAnyway => 'हाँ, दें';
 
   @override
   String get deskWaiting => 'इंतज़ार में';
@@ -7506,6 +7525,32 @@ class AppWordsHi extends AppWords {
   String get patientsMetByPerson => 'परिवार से कोई ख़ुद मिलेगा।';
 
   @override
+  String patientsVisitFor(Object what) {
+    return 'मुलाकात, $what';
+  }
+
+  @override
+  String get patientsVisitPlain => 'मुलाकात';
+
+  @override
+  String patientsSeenBy(Object who, Object when) {
+    return '$who ने देखा, $when';
+  }
+
+  @override
+  String get patientsWasTold => 'मरीज़ को बताया गया';
+
+  @override
+  String patientsFromDay(Object day) {
+    return '$day से';
+  }
+
+  @override
+  String patientsNewReport(Object name) {
+    return '$name, अभी नहीं देखी';
+  }
+
+  @override
   String get pharmacyCounter => 'काउंटर';
 
   @override
@@ -10393,4 +10438,21 @@ class AppWordsHi extends AppWords {
 
   @override
   String get payNeedsInternet => 'UPI और कार्ड के लिए इंटरनेट चाहिए';
+
+  @override
+  String reportNotAnswered(Object name, Object value) {
+    return '$name $value, अभी जवाब बाक़ी';
+  }
+
+  @override
+  String get reportAnswer => 'कदम लें';
+
+  @override
+  String get personKnown => 'वही व्यक्ति, या परिवार?';
+
+  @override
+  String get personElse => 'कोई और';
+
+  @override
+  String get seenToday => 'आज देखे गए';
 }

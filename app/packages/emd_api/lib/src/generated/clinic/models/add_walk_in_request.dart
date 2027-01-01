@@ -5,6 +5,8 @@ import 'patient_sex.dart';
 /// The app asks for all of it but the reason. Only the name is needed here, for somebody who cannot tell more
 class AddWalkInRequest {
   const AddWalkInRequest({
+    /// Somebody on file: the visit starts with the allergies and the history that the clinic has
+    this.patientId,
     required this.name,
 
     /// With the country code and no spaces
@@ -19,6 +21,7 @@ class AddWalkInRequest {
   });
 
   factory AddWalkInRequest.fromJson(Map<String, Object?> json) => AddWalkInRequest(
+    patientId: json.containsKey("patientId") ? json["patientId"] as String : null,
     name: json["name"] as String,
     phone: json.containsKey("phone") ? json["phone"] as String : null,
     age: json.containsKey("age") ? json["age"] as int : null,
@@ -30,6 +33,9 @@ class AddWalkInRequest {
         if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
     },
   );
+
+  /// Somebody on file: the visit starts with the allergies and the history that the clinic has
+  final String? patientId;
 
   final String name;
 
@@ -45,13 +51,14 @@ class AddWalkInRequest {
 
   final String? reason;
 
-  static const _knownKeys = <String>{"name", "phone", "age", "sex", "guardian", "reason"};
+  static const _knownKeys = <String>{"patientId", "name", "phone", "age", "sex", "guardian", "reason"};
 
   final Map<String, Object?> additionalProperties;
 
   Map<String, Object?> toJson() => {
     for (final entry in additionalProperties.entries)
       if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
+    if (this.patientId != null) "patientId": this.patientId,
     "name": this.name,
     if (this.phone != null) "phone": this.phone,
     if (this.age != null) "age": this.age,

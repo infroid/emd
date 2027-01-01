@@ -9,6 +9,7 @@ import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/reports.dart';
 import '../../shared/result_range.dart';
+import '../../shared/role.dart';
 
 /// Reports that nobody has read yet, the ones the lab called about first. A report counts as read only when a doctor says so.
 class DxReportsScreen extends ConsumerStatefulWidget {
@@ -25,8 +26,8 @@ class _DxReportsScreenState extends ConsumerState<DxReportsScreen> with Busy {
   late String? _picked = widget.id;
 
   Future<void> _read(NewReport r, {required bool tell}) async {
-    final w = context.words;
-    if (!await attempt(() => ref.read(reportsProvider.notifier).read(r.id)) || !mounted) return;
+    final w = context.words, by = seatOf(RoleScope.of(context)).person, keeper = ref.read(reportsProvider.notifier);
+    if (!await attempt(() => keeper.read(r.id, by: by, told: tell)) || !mounted) return;
     context.toast(tell ? w.patientsTold(r.patient) : w.patientsMarkedRead);
     setState(() => _picked = null);
   }

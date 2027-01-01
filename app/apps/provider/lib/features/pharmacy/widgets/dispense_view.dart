@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
+import '../../../shared/allergies.dart';
 import '../../../shared/allergy_sheet.dart';
 import '../../../shared/busy.dart';
 import '../../../shared/money_book.dart';
@@ -19,7 +20,7 @@ import 'till_sheet.dart';
 
 /// Asks whether the patient is allergic to a medicine. Only an answer lets the bag go.
 Future<void> _askAllergies(BuildContext context, WidgetRef ref, CounterVisit v) => context.sheet<void>(
-  (_) => AllergySheet(v.name, v.allergies, save: (now) => ref.read(counterProvider.notifier).allergies(v.token, now)),
+  (_) => AllergySheet(v.name, v.allergies, save: (now) => ref.read(allergiesProvider.notifier).write(v.person, now)),
 );
 
 /// A prescription at the counter: scan until each line is whole. A batch that ends before the course is over is never offered.
@@ -66,7 +67,7 @@ class _DispenseViewState extends ConsumerState<DispenseView> with Busy {
   @override
   Widget build(BuildContext context) {
     final w = context.words,
-        v = ref.watch(counterProvider).requireValue.where((v) => v.token == widget.token).firstOrNull;
+        v = ref.watch(atCounterProvider).requireValue.where((v) => v.token == widget.token).firstOrNull;
     if (v == null) return EmdEmpty(w.pharmacyNobody, obj: Obj.pillbottle);
     if (v.given) return EmdMoment(w.pharmacyGiven, obj: Obj.bag, words: v.name);
     final stock = ref.watch(stockProvider).value ?? const <StockItem>[];
@@ -149,7 +150,7 @@ class _DispenseActsState extends ConsumerState<DispenseActs> with Busy {
   @override
   Widget build(BuildContext context) {
     final w = context.words,
-        v = ref.watch(counterProvider).requireValue.where((v) => v.token == widget.token).firstOrNull;
+        v = ref.watch(atCounterProvider).requireValue.where((v) => v.token == widget.token).firstOrNull;
     ref
       ..watch(moneyProvider(Firm.hospital))
       ..watch(registerProvider)

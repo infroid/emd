@@ -51,8 +51,8 @@ class _PmQueueScreenState extends ConsumerState<PmQueueScreen> with Picks {
       w.pharmacyCounter,
       root: true,
       sub: 'Asha Pharmacy',
-      value: ref.watch(counterProvider),
-      retry: () => ref.invalidate(counterProvider),
+      value: ref.watch(atCounterProvider),
+      retry: ref.reloadCounter,
       acts: [
         Act(asks == 0 ? w.pharmacyWards : w.pharmacyWardsAsk(asks), EmdIcons.hospital, () => context.open('pmWard')),
         Act(w.pharmacyScanRx, EmdIcons.qrCodeScan, () => pick('A9', 'pmDispense')),

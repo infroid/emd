@@ -1,0 +1,39 @@
+{
+  "id": "v-walkin",
+  "doctor": {
+    "id": "nair",
+    "name": "Dr. Meera Nair",
+    "speciality": "general_medicine",
+    "hospital": "Nair Family Clinic"
+  },
+  "registrationNumber": "MMC-2011/XXXX",
+  "patientId": "pt-p0328",
+  "name": "Farah Sheikh",
+  "age": 36,
+  "sex": "female",
+  "allergies": {
+    "status": "not_asked",
+    "names": []
+  },
+  "recordedSeconds": 0,
+  "transcript": [],
+  "offeredDiagnoses": [],
+  "offeredTests": [
+    "HbA1c",
+    "Lipid profile"
+  ],
+  "draft": {
+    "version": 1,
+    "medicines": [],
+    "diagnoses": [],
+    "tests": [],
+    "remindPatient": true,
+    "uncheckedAllergies": [],
+    "uncheckedSeen": false,
+    "problems": [
+      {
+        "code": "nothing_written"
+      }
+    ]
+  }
+}

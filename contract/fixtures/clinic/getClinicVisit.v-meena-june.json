@@ -1,0 +1,75 @@
+{
+  "id": "v-meena-june",
+  "doctor": {
+    "id": "nair",
+    "name": "Dr. Meera Nair",
+    "speciality": "general_medicine",
+    "hospital": "Nair Family Clinic"
+  },
+  "registrationNumber": "MMC-2011/XXXX",
+  "patientId": "pt-meena",
+  "name": "Meena Joshi",
+  "age": 45,
+  "sex": "female",
+  "reason": "Thyroid",
+  "allergies": {
+    "status": "none_known",
+    "names": []
+  },
+  "history": {
+    "conditions": [
+      "Thyroid"
+    ],
+    "medicines": [
+      {
+        "name": "Levothyroxine",
+        "strength": "50 mcg",
+        "amount": 1,
+        "unit": "tablet",
+        "times": [
+          "morning"
+        ],
+        "food": "before_food",
+        "ongoing": true
+      }
+    ],
+    "readings": []
+  },
+  "recordedSeconds": 0,
+  "transcript": [],
+  "offeredDiagnoses": [],
+  "offeredTests": [
+    "HbA1c",
+    "Lipid profile"
+  ],
+  "draft": {
+    "version": 1,
+    "medicines": [
+      {
+        "id": "dm-levothyroxine",
+        "medicine": {
+          "name": "Levothyroxine",
+          "strength": "50 mcg",
+          "amount": 1,
+          "unit": "tablet",
+          "times": [
+            "morning"
+          ],
+          "food": "before_food",
+          "ongoing": true
+        },
+        "source": "last_prescription",
+        "comparedToLast": "same"
+      }
+    ],
+    "diagnoses": [],
+    "tests": [
+      "TSH"
+    ],
+    "remindPatient": true,
+    "uncheckedAllergies": [],
+    "uncheckedSeen": false,
+    "problems": []
+  },
+  "signedAt": "2026-06-05T06:10:00Z"
+}

@@ -199,5 +199,7 @@
   "consultUsualAdd": "{n, plural, =0{दवा चुनें} =1{1 दवा जोड़ें} other{{n} दवाएँ जोड़ें}}",
   "consultUsualAdded": "{n, plural, =1{1 दवा जोड़ी गई} other{{n} दवाएँ जोड़ी गईं}}",
   "consultUsualDrop": "सूची से हटाएँ",
-  "consultUsualChild": "सिर्फ़ वयस्कों के लिए। बच्चे की हर खुराक वज़न से लिखें।"
+  "consultUsualChild": "सिर्फ़ वयस्कों के लिए। बच्चे की हर खुराक वज़न से लिखें।",
+  "consultStops": "बंद",
+  "consultGoesOn": "पहले की तरह जारी"
 }

@@ -14,6 +14,7 @@ import 'widgets/cannot_wait.dart';
 import 'widgets/next_patient.dart';
 import 'widgets/queue_sheets.dart';
 import 'widgets/reply_words.dart';
+import 'widgets/seen_today.dart';
 
 /// Who is next?
 class DxTodayScreen extends ConsumerWidget {
@@ -47,6 +48,7 @@ class DxTodayScreen extends ConsumerWidget {
             EmdSection(w.dayAfterThat),
             EmdSlab(children: [for (final p in day.queue.skip(1)) QueuedRow(p)]),
           ],
+          const SeenToday(),
         ]),
       ],
     );
