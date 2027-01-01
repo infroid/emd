@@ -10,8 +10,10 @@ finger, keys ──► BodyMotion (springs, heartbeat, no drawing) ──► Bod
 - `BodyStage` shows a still picture at once. The living body takes its place as soon as it is ready. Where it cannot be drawn, the picture stays,
   its parts can still be touched, and `instead` stands for a part that is out. Tests have no graphics, so they always see the pictures.
 - `BodyMark`: a part that has something to say. It has words for a screen reader, and an amber dot when there is something to ask a doctor about.
+- `BodyChoice` asks whose body to show, where nobody has said it.
 - `BodyPlace` names a part before any file is read: view, name, side. `BodyMotion.ask(place)` goes there as soon as it can.
-- `namesHi`: the names of all parts in Hindi, a draft.
+- `BodyTouch` says what a finger means, `BodyDetail` is a piece of a true part: one of the eight bones of the wrist, a chamber of the heart.
+- `namesHi` and `detailsHi`: the names of all parts and details in Hindi, a draft.
 
 Seven views of a woman and a man: person, muscles, bones, organs, vessels, nerves, lymph. Every part has two forms:
 
@@ -28,6 +30,8 @@ Seven views of a woman and a man: person, muscles, bones, organs, vessels, nerve
 4. A true part stands alone and is solid. No person behind it, nothing shines through. Only a thin one, such as a nerve, has its bones beside
    it, pale and just as solid (`BodyPart.room`), and what is best seen from the side turns to it on the way (`BodyPart.stand`).
 5. Small and inner parts are `hidden`: they stand in the list and not in the picture. `test/whole_body.dart` holds the full list.
+6. The outer sex organs are `quiet`: never on the figure, never met by a finger, never offered beside another part. Who searches for them finds
+   them, alone on the page, in plain clay.
 
 ## Rules of movement
 
@@ -41,7 +45,19 @@ Seven views of a woman and a man: person, muscles, bones, organs, vessels, nerve
 7. The phone asks for less movement: everything is at its goal at once.
 8. The engine sleeps while nothing moves.
 
+9. Two fingers go nearer, as near as a small bone of the ear. The place between the fingers stays under them, and the body turns round it. One
+   finger turns the body, and when one is near it also moves it up and down. There is a key for each, for one hand and for who cannot pinch.
+
 `test/motion_test.dart` holds these rules.
+
+## What a finger means
+
+1. The part right under it. A finger covers about 30 points of the page, so a part smaller than that wins over a large one beside it, and where
+   nothing lies right under the finger, the nearest part is meant.
+2. What else lies there, in it, before it or behind it, comes along (`BodyTouch.here`): so a hidden part can be reached from the one over it.
+3. On the page of a part, a finger lights one detail of it and tells its name. A name chosen from the row turns the part until one sees it.
+
+`test/touch_test.dart` holds these rules.
 
 ## Rules of meaning
 
@@ -63,5 +79,8 @@ Seven views of a woman and a man: person, muscles, bones, organs, vessels, nerve
 - A true form is read when its part is touched, while it flies. The last three stay in memory. If one is missing, the simple form stays.
 - `flutter_scene_generated/` is made by the build and not kept in git. Who deletes it also has to delete `.dart_tool/hooks_runner/` of the
   workspace, or the next build believes it is still there and the app cannot draw the body.
-- A phone that cannot keep up gets a softer picture first (down to 70% of the points), not a slower one.
+- A phone that cannot keep up gets a softer picture while the body moves (down to 55% of the points each way), not a slower one. At rest every
+  point is drawn. This is ours (`BodySharpness`): the engine's own rule took our rest between two pictures for a slow phone.
+- What the engine draws into is the largest piece of memory: up to 60 bytes for each point of the screen, for two pictures on their way
+  (counted from its code, not measured). When another page lies over the body, it is given back.
 - What is measured and what is not: `docs/findings/body-3d.md`.

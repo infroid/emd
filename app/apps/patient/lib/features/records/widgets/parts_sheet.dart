@@ -13,7 +13,7 @@ import 'piece_words.dart';
 typedef FoundPart = ({BodyPartId? id, BodyPlace? place});
 
 /// All parts of the records, with a search by name, by value and by record. What is typed also finds each of the pieces of the 3D body, down
-/// to a single rib. It is the way to them for people who cannot see or touch the body. It closes with what was tapped.
+/// to a single rib or a chamber of the heart. It is the way to them for people who cannot see or touch the body. It closes with what was tapped.
 class PartsSheet extends StatefulWidget {
   const PartsSheet(this.parts, this.pieces, {super.key});
   final List<BodyPart> parts;
@@ -68,11 +68,17 @@ class _PartsSheetState extends State<PartsSheet> {
             if (found.isNotEmpty) EmdSection(w.recordsPieces),
             EmdSlab(
               children: [
-                for (final (view, p) in pieces)
+                for (final (view, p, d) in pieces)
                   EmdRow(
-                    context.pieceAndSide(p.name, p.side),
-                    sub: p.medical == p.name ? null : p.medical,
-                    onPressed: () => context.closeSheet<FoundPart>((id: null, place: BodyPlace(view, p.name, p.side))),
+                    context.pieceAndSide(d?.name ?? p.name, p.side),
+                    sub: switch (d?.medical ?? p.medical) {
+                      final medical when medical == (d?.name ?? p.name) => null,
+                      final medical => medical,
+                    },
+                    onPressed: () => context.closeSheet<FoundPart>((
+                      id: null,
+                      place: BodyPlace(view, p.name, p.side, d?.name ?? ''),
+                    )),
                   ),
               ],
             ),

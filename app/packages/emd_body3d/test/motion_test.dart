@@ -191,7 +191,72 @@ void main() {
     expect(m.seenAt, lessThan(BodyFigure.one.tall), reason: 'one does not lose the body');
     m.back();
     pass(m, 3);
-    expect((m.seenHalf, m.isNear), (whole, false));
+    expect((m.seenHalf, m.isNear, m.across), (whole, false, 0));
+  });
+
+  group('from near', () {
+    test('what lies under the fingers stays there while they go nearer', () {
+      final m = body();
+      pass(m, 1);
+      const right = .2, up = .3; // from the middle of the page to the fingers, in metres
+      final (x, y) = (m.across + right, m.seenAt + up);
+      for (var i = 0; i < 12; i++) {
+        final small = 1 / m.near.value;
+        m.pinch(nearer: 1.2, at: (right * small, up * small));
+      }
+      final small = 1 / m.near.value;
+      expect(small, lessThan(.13));
+      expect(m.across + right * small, closeTo(x, 1e-9));
+      expect(m.seenAt + up * small, closeTo(y, 1e-9));
+    });
+
+    test('the smallest bone becomes as large as a finger', () {
+      final m = body();
+      pass(m, 1);
+      m.pinch(nearer: 1000);
+      const page = 400.0; // points from top to bottom
+      expect(.0033 * page / (2 * m.seenHalf), greaterThan(40), reason: 'the stirrup bone of the ear is 3.3 mm high');
+      expect(m.canGoCloser, isFalse);
+    });
+
+    test('the body turns round what one looks at, and stays as it was turned', () {
+      final m = body();
+      pass(m, 1);
+      m
+        ..grab()
+        ..turnRound(.08)
+        ..pinch(nearer: 6, at: (.2, .1));
+      final x = m.across;
+      m
+        ..grab()
+        ..drag(.1);
+      // the place is .08 in front of the middle and x to the left: after the turn it is still what the page looks at
+      expect(m.across, closeTo(x * math.cos(.2 * math.pi) + .08 * math.sin(.2 * math.pi), 1e-9));
+      m.release(0);
+      pass(m, 3);
+      expect(m.turn.value, closeTo(.2 * math.pi, .01));
+      m.back();
+      pass(m, 3);
+      expect((m.turn.value, m.across), (0, 0), reason: 'the whole body stands straight again');
+    });
+
+    test('two keys do the same for one hand', () {
+      final m = body();
+      pass(m, 1);
+      var steps = 0;
+      while (m.canGoCloser && steps < 20) {
+        m.closer(nearer: true);
+        pass(m, 1);
+        steps++;
+      }
+      expect(steps, inInclusiveRange(3, 7));
+      while (m.isNear) {
+        m.closer(nearer: false);
+        pass(m, 1);
+      }
+      pass(m, 2);
+      expect(m.near.value, 1);
+    });
   });
 
   test('no picture is ever more than a small step from the last, also on a slow phone', () {
@@ -328,6 +393,72 @@ void main() {
         ..ask(place)
         ..back();
       expect((m.asked, m.shown, m.layer), (null, null, BodyLayer.nerves));
+    });
+  });
+
+  group('a smaller part of the one that is out', () {
+    const chamber = BodyDetail(1, 'Left main chamber', 'Left ventricle'),
+        valve = BodyDetail(2, 'Valve', 'Mitral valve');
+
+    test('is lit, and the one before it goes out', () {
+      final m = body()
+        ..show(heart)
+        ..pick(chamber);
+      pass(m, 2);
+      expect(m.detail, chamber);
+      expect(m.lit[1]!.value, closeTo(1, .02));
+      m.pick(valve);
+      pass(m, 3);
+      expect(m.lit.keys, [2], reason: 'nothing is kept that is dark again');
+    });
+
+    test('Back puts out its light first, then the part goes home', () {
+      final m = body()
+        ..show(heart)
+        ..pick(chamber)
+        ..back();
+      expect((m.detail, m.shown), (null, heart));
+      m.back();
+      expect(m.shown, null);
+    });
+
+    test('is turned to the eye and brought near when it was chosen by its name', () {
+      BodySight? sight(BodyPart p, BodyDetail d) =>
+          (turn: math.pi / 2, nearer: 3.0, at: (left: .0, up: .02, front: .0));
+      final m = body()
+        ..knows = ((_) => true)
+        ..sight = sight
+        ..show(heart);
+      pass(m, 3);
+      m.pick(chamber, find: true);
+      pass(m, 4);
+      expect(m.turn.value, closeTo(math.pi / 2, .02));
+      expect(m.near.value, closeTo(3, .05));
+      m.pick(null);
+      pass(m, 4);
+      expect(m.near.value, closeTo(1, .02), reason: 'the whole part again');
+    });
+
+    test('can be asked for before anything has been read', () {
+      final whole = BodyPart(
+        net: BodyNetKind.organs,
+        id: 9,
+        name: 'Heart',
+        medical: 'Heart',
+        side: '',
+        hidden: false,
+        along: 0, //
+        firstFace: 0,
+        faces: 1,
+        firstPoint: 0,
+        points: 3,
+        details: const [chamber, valve],
+      )..box.max.setValues(.1, .1, .1);
+      final m = body()
+        ..partsOf = ((_) => [whole])
+        ..ask(const BodyPlace(BodyLayer.organs, 'Heart', '', 'Valve'))
+        ..arrived();
+      expect((m.shown, m.detail), (whole, valve));
     });
   });
 }

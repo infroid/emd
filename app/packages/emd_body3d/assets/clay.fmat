@@ -1,7 +1,8 @@
 // What lies under the skin, in its simple and friendly form: round, glossy, in clear colours. All light is reckoned here, there is no light in
 // the scene: a warm key from the top left, a sky, and two lamps one sees on the surface. The same sums stand in
 // design-system/art/body3d/look.py.
-// Colour rgb: the tissue. Colour a: how much the neighbours shade it while it lies in its place. First marks x: the number of the part.
+// Colour rgb: the tissue. Colour a: how much the neighbours shade it while it lies in its place. First marks x: the number of the part, y: 1 if it lies
+// in the head as a whole.
 material {
   name: "Clay",
   shading_model: unlit,
@@ -26,6 +27,7 @@ material {
   varyings: [
     { name: "high", type: float },
     { name: "part", type: float },
+    { name: "head", type: float },
   ],
 }
 
@@ -33,6 +35,7 @@ vertex {
   void Vertex(inout VertexInputs vertex) {
     high = vertex.position.y;
     part = vertex.uv.x;
+    head = vertex.uv.y;
     float mine = 1.0 - step(0.5, abs(vertex.uv.x - material_params.beat.z));
     float up = (vertex.position.y - material_params.middle.y) / material_params.middle.w;
     float lower = 1.0 - smoothstep(-0.15, 0.30, up);
@@ -59,7 +62,7 @@ fragment {
     vec4 gone = material_params.gone;
     vec4 line = material_params.line;
     float over = GetWorldPosition().y - material_params.truth.x;
-    if (high > material_params.roof) discard;
+    if (high > material_params.roof || (head > 0.5 && material_params.roof < 8.0)) discard;
     if (Within(gone.x, gone.y) + Within(gone.z, gone.w) > 0.5) discard;
     if (line.y * (high - line.x) < -0.0001) discard;
     if (material_params.truth.y * over > 0.00001) discard;

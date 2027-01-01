@@ -8179,6 +8179,27 @@ class AppWordsEn extends AppWords {
   String get recordsOtherFigure => 'Show the other figure';
 
   @override
+  String get recordsWhichBody => 'Which body shall we show?';
+
+  @override
+  String get recordsWoman => 'Woman';
+
+  @override
+  String get recordsMan => 'Man';
+
+  @override
+  String get recordsCloser => 'Closer';
+
+  @override
+  String get recordsFurther => 'Further away';
+
+  @override
+  String get recordsItsParts => 'Its parts';
+
+  @override
+  String get recordsAlsoHere => 'Also here';
+
+  @override
   String get recordsViews => 'Ways to see the body';
 
   @override

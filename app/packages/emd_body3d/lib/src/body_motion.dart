@@ -58,15 +58,38 @@ class BodyMotion extends ChangeNotifier {
   /// Whether the true form of a part has been read. Until then it stays simple.
   bool Function(BodyPart part) knows = (_) => false;
 
+  /// How much each detail of the part that is out is lit, 0 to 1, by its number. The newest comes last.
+  final lit = <int, Spring>{};
+
+  /// The detail that is chosen on the page of a part.
+  BodyDetail? get detail => _detail;
+  BodyDetail? _detail;
+
+  /// A detail that was chosen by its name has to be found by the eye: how far the page turns, how much nearer it goes, and where the detail
+  /// lies in the body as it stands, from the middle of the part. Null until the true form has been read.
+  BodySight? Function(BodyPart part, BodyDetail detail) sight = (_, _) => null;
+  bool _find = false;
+
   /// How far everything else has gone because a part is looked at: 0 all is there, 1 the part is alone on the page.
   final alone = Spring(0, speed: 6.4, near: .004);
 
   /// What the page shows: the height of its middle in the body, half of what is seen from top to bottom, both in metres.
   final lookAt = Spring(.9, speed: 5.4), lookHalf = Spring(1, speed: 5.4);
 
-  /// How much nearer the person went with two fingers, and how far up or down, in metres.
+  /// How much nearer the person went, and how far up or down, in metres.
   final near = Spring(1, speed: 6, near: .004), up = Spring(0, speed: 6);
   bool get isNear => near.target > 1.05;
+
+  /// The place in the body that stands in the middle of the page, to its left and to its front. The body turns round this place, so what one
+  /// looks at from near stays on the page.
+  final _left = Spring(0, speed: 6), _front = Spring(0, speed: 6);
+
+  /// How far the page has moved to the right, in metres.
+  double get across => _left.value * math.cos(turn.value) + _front.value * math.sin(turn.value);
+
+  /// Half of what one sees at the nearest: a bone of the ear is then as large as a finger.
+  static const _finest = .015;
+  double get _nearest => _shown == null ? lookHalf.target / _finest : 8;
 
   /// The same as [lookAt] and [lookHalf], with what the fingers did.
   double get seenAt => lookAt.value + up.value;
@@ -77,6 +100,9 @@ class BodyMotion extends ChangeNotifier {
 
   BodyFigure _figure = BodyFigure.one;
   double _shape = .6;
+
+  /// How wide what is free of the page is, against its height.
+  double get shape => _shape;
 
   BodyPart? _shown;
   BodyPart? get shown => _shown;
@@ -91,7 +117,8 @@ class BodyMotion extends ChangeNotifier {
   /// Something is on its way, apart from the heart that only beats.
   bool get travelling => _held || _all.any((s) => !s.atRest);
   Iterable<Spring> get _all => [
-    turn, sweep, alone, lookAt, lookHalf, near, up, covered, ...out.values, ...truth.values, //
+    turn, sweep, alone, lookAt, lookHalf, near, up, _left, _front, covered, //
+    ...out.values, ...truth.values, ...lit.values,
   ];
 
   /// One sees more of the back than of the front.
@@ -111,23 +138,57 @@ class BodyMotion extends ChangeNotifier {
     _changed();
   }
 
-  /// The finger let go, with this speed in turns per second. It runs out by itself and comes to rest on the front, a side or the back.
+  /// The finger let go, with this speed in turns per second. It runs out by itself. The whole body comes to rest on its front, a side or its
+  /// back. From near it stays as it was turned.
   void release(double turnsPerSecond) {
     _held = false;
     final v = turnsPerSecond * 2 * math.pi, end = turn.value + v * .22;
     turn
-      ..target = (end / (math.pi / 2)).round() * math.pi / 2
+      ..target = isNear ? end : _straight(end)
       ..velocity = v;
     _changed();
   }
 
-  /// Two fingers: [nearer] times as near as before, and [up] metres higher. It follows at once.
-  void pinch({double nearer = 1, double up = 0}) {
-    near.hold((near.value * nearer).clamp(1, 7));
-    // One can go to the edge of what the whole page shows, not away from it.
-    final room = lookHalf.target * (1 - 1 / near.value);
-    this.up.hold((this.up.value + up).clamp(-room, room));
+  static double _straight(double turn) => (turn / (math.pi / 2)).round() * math.pi / 2;
+
+  /// The fingers: [nearer] times as near as before, round the place where they are, and [right] and [up] metres further. It follows at once.
+  void pinch({double nearer = 1, double right = 0, double up = 0, (double right, double up) at = (0, 0)}) {
+    final before = near.value;
+    near.hold((before * nearer).clamp(1, _nearest));
+    final grown = 1 - before / near.value;
+    _go(right + at.$1 * grown, up + at.$2 * grown, (s, to) => s.hold(to));
     _changed();
+  }
+
+  /// With a key: one step nearer or further, for one hand and for who cannot pinch.
+  void closer({required bool nearer}) {
+    final to = (near.target * (nearer ? 2.2 : 1 / 2.2)).clamp(1.0, _nearest);
+    if (to < 1.3) {
+      _wide();
+    } else {
+      near.target = to;
+      _go(0, 0, (s, to) => s.target = to);
+    }
+    _changed();
+  }
+
+  bool get canGoCloser => near.target < _nearest * .99;
+
+  /// Moves the page over the body. One can go to the edge of what the whole page shows, not away from it.
+  void _go(double right, double up, void Function(Spring s, double to) move) {
+    final part = 1 - 1 / near.target, high = lookHalf.target * part, wide = high * _shape;
+    final c = math.cos(turn.value), s = math.sin(turn.value), now = across;
+    final step = (now + right).clamp(-wide, wide) - now;
+    move(_left, _left.value + step * c);
+    move(_front, _front.value + step * s);
+    move(this.up, (this.up.value + up).clamp(-high, high));
+  }
+
+  /// What the fingers lie on is [deep] metres in front of the middle of the body: from now on it turns round that.
+  void turnRound(double deep) {
+    final c = math.cos(turn.value), s = math.sin(turn.value), step = deep - (_front.value * c - _left.value * s);
+    _left.hold(_left.value - step * s);
+    _front.hold(_front.value + step * c);
   }
 
   // The keys
@@ -169,7 +230,9 @@ class BodyMotion extends ChangeNotifier {
   void _answer() {
     final asked = _asked;
     final part = asked == null ? null : partsOf(asked.layer).where(asked.isOf).firstOrNull;
-    if (part != null) show(part);
+    if (part == null) return;
+    show(part);
+    if (part.details.where((d) => d.name == asked!.detail).firstOrNull case final detail?) pick(detail, find: true);
   }
 
   void _begin() {
@@ -183,22 +246,63 @@ class BodyMotion extends ChangeNotifier {
       ..target = 1;
   }
 
-  /// Brings a part out. If another one is out, that one goes home first.
-  void show(BodyPart part) {
+  /// What else lies where the part that is out was touched, before it, behind it or in it. Small and hidden parts are found here.
+  List<BodyPart> here = const [];
+
+  /// What lies in and round a part, for one that was not touched but chosen by its name.
+  List<BodyPart> Function(BodyPart part) around = (_) => const [];
+
+  /// Brings a part out. If another one is out, that one goes home first. [here] is what the finger may have meant too.
+  void show(BodyPart part, {List<BodyPart>? here}) {
     _asked = null;
-    if (_shown == part) return;
+    if (_shown == part) return pick(null);
     _shown = part;
+    _pick(null);
+    this.here = here ?? around(part);
     _follow();
     _wide();
     _look();
     _changed();
   }
 
-  /// Puts back what is out, then goes back to the whole view, then to the first one.
+  /// Lights a detail of the part that is out, or none. With [find] the page turns and goes near, until one sees it.
+  void pick(BodyDetail? detail, {bool find = false}) {
+    if (_detail == detail || _shown == null) return;
+    _pick(detail);
+    _find = find && detail != null;
+    if (detail == null) _wide();
+    _follow();
+    _changed();
+  }
+
+  void _pick(BodyDetail? detail) {
+    _detail = detail;
+    _find = false;
+    if (detail != null) {
+      final before = lit.remove(detail.id);
+      lit[detail.id] = before ?? Spring(0, speed: 9, near: .004);
+    }
+    for (final MapEntry(key: id, value: s) in lit.entries) {
+      s.target = id == detail?.id ? 1 : 0;
+    }
+  }
+
+  void _goTo(BodySight s) {
+    final round = ((turn.value - s.turn) / (2 * math.pi)).roundToDouble() * 2 * math.pi;
+    turn.target = s.turn + round;
+    near.target = s.nearer.clamp(1, _nearest);
+    final there = isNear ? s.at : (left: 0.0, up: 0.0, front: 0.0);
+    _left.target = there.left;
+    up.target = there.up;
+    _front.target = there.front;
+  }
+
+  /// Puts back the detail that is lit, then what is out, then goes back to the whole view, then to the first one.
   void back() {
     final waited = _asked != null;
     _asked = null;
     if (waited && _shown == null) return _changed();
+    if (_detail != null) return pick(null);
     if (_shown == null && !isNear) return see(first);
     _putBack();
     _wide();
@@ -216,6 +320,10 @@ class BodyMotion extends ChangeNotifier {
   /// The parts belong to a figure. When another one stands there, nothing is out.
   void forget() {
     _shown = null;
+    here = const [];
+    _detail = null;
+    _find = false;
+    lit.clear();
     out.clear();
     truth.clear();
     alone.hold(0);
@@ -238,8 +346,11 @@ class BodyMotion extends ChangeNotifier {
   }
 
   void _wide() {
+    turn.target = _straight(turn.target);
     near.target = 1;
-    up.target = 0;
+    for (final s in [up, _left, _front]) {
+      s.target = 0;
+    }
   }
 
   /// What a view shows of a figure: the height of its middle, half of what is seen from top to bottom and from side to side at least.
@@ -263,6 +374,8 @@ class BodyMotion extends ChangeNotifier {
   void _putBack() {
     if (_shown == null) return;
     _shown = null;
+    here = const [];
+    _pick(null);
     _follow();
   }
 
@@ -276,7 +389,13 @@ class BodyMotion extends ChangeNotifier {
         ..speed = mine ? 3.4 : 9;
       s.target = mine || (t?.value ?? 0) > .25 ? 1 : 0;
     }
-    final part = _shown;
+    final part = _shown, detail = _detail;
+    if (_find && (truth[part]?.value ?? 0) > .5) {
+      if (sight(part!, detail!) case final there?) {
+        _find = false;
+        _goTo(there);
+      }
+    }
     if (part != null && !out.containsKey(part) && out.length < 2 && out.values.every((s) => s.value < .4)) {
       out[part] = Spring(0, speed: 6.4, bounce: .16)..target = 1;
     }
@@ -295,6 +414,7 @@ class BodyMotion extends ChangeNotifier {
       }
     }
     out.removeWhere((_, s) => s.atRest && s.value == 0);
+    lit.removeWhere((_, s) => s.atRest && s.value == 0);
     truth.removeWhere((part, s) => !out.containsKey(part) || (s.atRest && s.value == 0));
     _follow();
     if (_next != null) _begin();
@@ -304,6 +424,9 @@ class BodyMotion extends ChangeNotifier {
 
   void _changed() => notifyListeners();
 }
+
+/// From where one sees a detail best, see [BodyMotion.sight].
+typedef BodySight = ({double turn, double nearer, ({double left, double up, double front}) at});
 
 /// The last pulse the person measured. It decides how the heart beats. The page that shows the heart also shows the reading with its time.
 @immutable

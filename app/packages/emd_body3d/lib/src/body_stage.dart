@@ -7,9 +7,9 @@ import 'package:flutter/widgets.dart';
 import 'body_mark.dart';
 import 'body_motion.dart';
 import 'body_part.dart';
-import 'body_place.dart';
+import 'body_still.dart';
+import 'body_touch.dart';
 import 'body_view.dart';
-import 'still_places.dart';
 
 /// The body on a page of an app. A still picture stands there at once, and the living one takes its place as soon as it can be drawn. On a phone
 /// or in a browser that cannot draw it, the picture stays, and its marks can still be touched.
@@ -18,23 +18,32 @@ class BodyStage extends StatefulWidget {
     required this.motion,
     required this.figure,
     required this.label,
+    required this.closer,
+    required this.further,
+    this.margin = 0,
     this.marks = const [],
     this.instead,
-    this.onPart,
+    this.onTouch,
     super.key,
   });
   final BodyMotion motion;
   final BodyFigure figure;
 
+  /// It goes so much further than its place on both sides: out to the edges of the phone.
+  final double margin;
+
   /// What a screen reader calls the picture.
   final String label;
+
+  /// What it calls the two keys that go nearer and away again: for one hand, and for who cannot use two fingers.
+  final String closer, further;
   final List<BodyMark> marks;
 
   /// What stands for a part that is out while there is only the still picture.
   final Widget? instead;
 
   /// A part was touched, or the page beside it (null).
-  final ValueChanged<BodyPart?>? onPart;
+  final ValueChanged<BodyTouch?>? onTouch;
 
   /// The picture of a view on its key.
   static ImageProvider keyPicture(BodyFigure figure, BodyLayer view) =>
@@ -46,8 +55,9 @@ class BodyStage extends StatefulWidget {
 
 class _BodyStageState extends State<BodyStage> {
   final _spots = ValueNotifier(const BodySpots({}, 0));
-  bool _living = false, _failed = false;
-  BodyFigure? _drawn;
+
+  /// The living body stands there, and it hides the still picture. Another figure comes up over the one before, so it stays like this.
+  bool _living = false, _drawn = false, _failed = false;
 
   /// The page this stands on comes in first, so that reading the body does not make it stumble.
   Animation<double>? _coming;
@@ -77,7 +87,6 @@ class _BodyStageState extends State<BodyStage> {
   @override
   void didUpdateWidget(BodyStage old) {
     super.didUpdateWidget(old);
-    if (old.figure != widget.figure) _living = false;
     if (old.motion == widget.motion) return;
     old.motion.removeListener(_changed);
     widget.motion.addListener(_changed);
@@ -101,49 +110,83 @@ class _BodyStageState extends State<BodyStage> {
 
   @override
   Widget build(BuildContext context) {
-    final m = widget.motion, away = m.asked != null || m.shown != null, still = context.still;
-    const fade = Duration(milliseconds: 260);
     return Semantics(
       container: true,
       explicitChildNodes: true,
       label: widget.label,
       child: LayoutBuilder(
         builder: (context, box) {
-          final size = box.biggest;
-          return Stack(
-            clipBehavior: Clip.none,
-            children: [
-              // It goes once the living one stands before it, so that nobody sees the page between the two.
-              if (!_living || _drawn != widget.figure) ...[
-                AnimatedOpacity(
-                  opacity: away ? 0 : 1,
-                  duration: still ? Duration.zero : fade,
-                  child: _Still(widget.figure, m.layer, size),
-                ),
-                if (away && widget.instead != null) Center(child: widget.instead),
-              ],
-              if (_here && !_failed)
-                Positioned.fill(
-                  child: ExcludeSemantics(
-                    child: BodyView(
-                      motion: m,
-                      figure: widget.figure,
-                      marks: widget.marks,
-                      spots: _spots,
-                      onPart: widget.onPart,
-                      onReady: (_) => setState(() => _living = true),
-                      onSeen: () => setState(() => _drawn = widget.figure),
-                      onFailed: (_) => setState(() => _failed = true),
-                      fallback: const SizedBox.expand(),
-                    ),
-                  ),
-                ),
-              if (!away) ..._marks(size),
-              const Positioned(left: 0, right: 0, bottom: 0, height: 32, child: _Fade()),
-            ],
+          final size = Size(box.maxWidth + 2 * widget.margin, box.maxHeight);
+          return OverflowBox(
+            maxWidth: size.width,
+            child: SizedBox.fromSize(size: size, child: _page(context, size)),
           );
         },
       ),
+    );
+  }
+
+  Widget _page(BuildContext context, Size size) {
+    final m = widget.motion, away = m.asked != null || m.shown != null, still = context.still;
+    const fade = Duration(milliseconds: 260);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        // It goes once the living one stands before it, so that nobody sees the page between the two.
+        if (!_drawn) ...[
+          AnimatedOpacity(
+            opacity: away ? 0 : 1,
+            duration: still ? Duration.zero : fade,
+            child: BodyStill(widget.figure, m.layer, size),
+          ),
+          if (away && widget.instead != null) Center(child: widget.instead),
+        ],
+        if (_here && !_failed)
+          Positioned.fill(
+            child: ExcludeSemantics(
+              child: BodyView(
+                motion: m,
+                figure: widget.figure,
+                marks: widget.marks,
+                spots: _spots,
+                onTouch: widget.onTouch,
+                onReady: (_) => setState(() => _living = true),
+                onSeen: () => setState(() => _drawn = true),
+                onFailed: (_) => setState(() {
+                  _failed = true;
+                  _living = _drawn = false;
+                }),
+                fallback: const SizedBox.expand(),
+              ),
+            ),
+          ),
+        if (!away) ..._marks(size),
+        const Positioned(left: 0, right: 0, bottom: 0, height: 32, child: _Fade(down: true)),
+        if (m.isNear) const Positioned(left: 0, right: 0, top: 0, height: 32, child: _Fade(down: false)),
+        if (_living)
+          Positioned(
+            right: widget.margin,
+            bottom: 24,
+            child: Row(
+              spacing: 12,
+              children: [
+                if (m.isNear)
+                  EmdKey(
+                    EmdIcons.dash,
+                    label: widget.further,
+                    size: EmdSpace.target,
+                    onPressed: () => m.closer(nearer: false),
+                  ),
+                EmdKey(
+                  EmdIcons.plus,
+                  label: widget.closer,
+                  size: EmdSpace.target,
+                  onPressed: m.canGoCloser ? () => m.closer(nearer: true) : null,
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 
@@ -200,75 +243,21 @@ class _BodyStageState extends State<BodyStage> {
   }
 }
 
-/// Where a place in the body stands on a page of this [size], seen from the front: the same reckoning as in BodyScene.
-class _Frame {
-  _Frame(BodyFigure figure, BodyLayer layer, this.size) {
-    final (at, half, wide) = BodyMotion.frame(figure, layer);
-    middle = at;
-    perPoint = 2 * math.max(half, wide * size.height / size.width) / size.height;
-  }
-  final Size size;
-  late final double middle, perPoint;
-
-  Rect room(StillRoom r) => Rect.fromLTRB(
-    size.width / 2 + r.left / perPoint,
-    size.height / 2 - (r.top - middle) / perPoint,
-    size.width / 2 + r.right / perPoint,
-    size.height / 2 - (r.bottom - middle) / perPoint,
-  );
-}
-
-/// The marks on the still picture.
-Map<BodyPlace, (Rect, Offset)> stillSpots(BodyFigure figure, BodyLayer layer, List<BodyMark> marks, Size size) {
-  if (size.isEmpty) return const {};
-  final frame = _Frame(figure, layer, size), known = stillPlaces[figure]!;
-  return {
-    for (final mark in marks)
-      if (known[mark.place] case final room?) mark.place: (frame.room(room), mark.at.withinRect(frame.room(room))),
-  };
-}
-
-/// The body goes softly into the page at its foot, it is not cut off.
+/// The body goes softly into the page at its foot, and from near at its top too. It is not cut off.
 class _Fade extends StatelessWidget {
-  const _Fade();
+  const _Fade({required this.down});
+  final bool down;
 
   @override
   Widget build(BuildContext context) => IgnorePointer(
     child: DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+          begin: down ? Alignment.topCenter : Alignment.bottomCenter,
+          end: down ? Alignment.bottomCenter : Alignment.topCenter,
           colors: [context.c.bg.withValues(alpha: 0), context.c.bg],
         ),
       ),
     ),
   );
-}
-
-class _Still extends StatelessWidget {
-  const _Still(this.figure, this.layer, this.size);
-  final BodyFigure figure;
-  final BodyLayer layer;
-  final Size size;
-
-  @override
-  Widget build(BuildContext context) {
-    if (size.isEmpty) return const SizedBox();
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Positioned.fromRect(
-          rect: _Frame(figure, layer, size).room(stillArea(figure, layer)),
-          child: Image.asset(
-            'assets/stills/${figure.letter}_${layer.name}.webp',
-            package: 'emd_body3d',
-            fit: BoxFit.fill,
-            gaplessPlayback: true,
-            excludeFromSemantics: true,
-          ),
-        ),
-      ],
-    );
-  }
 }

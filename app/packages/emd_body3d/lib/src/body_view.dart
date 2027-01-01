@@ -10,6 +10,8 @@ import 'body_mark.dart';
 import 'body_motion.dart';
 import 'body_part.dart';
 import 'body_scene.dart';
+import 'body_sharpness.dart';
+import 'body_touch.dart';
 
 /// How the phone copes, for measuring.
 class BodyHealth {
@@ -19,10 +21,13 @@ class BodyHealth {
   int get heldBack => _scene?.pacedFrameCount ?? 0;
 
   /// 1: every point of the screen is drawn. Less: the picture was made softer to keep up.
-  double get sharpness => _scene?.adaptiveRenderScale ?? 1;
+  double get sharpness => _scene?.renderScale ?? 1;
+
+  /// How the edges are made smooth on this phone.
+  String get edges => _scene?.effectiveAntiAliasingMode.name ?? '';
 }
 
-/// The body on a page. One finger turns it, two go nearer, a tap on a part brings that part out, a tap beside it puts it back.
+/// The body on a page. One finger turns it, two go nearer and move it, a tap on a part brings that part out, a tap beside it puts it back.
 class BodyView extends StatefulWidget {
   const BodyView({
     required this.motion,
@@ -30,7 +35,7 @@ class BodyView extends StatefulWidget {
     required this.fallback,
     this.top = 0,
     this.covered = 0,
-    this.onPart,
+    this.onTouch,
     this.onReady,
     this.onSeen,
     this.onFailed,
@@ -50,7 +55,7 @@ class BodyView extends StatefulWidget {
   final double top, covered;
 
   /// A part was touched, or the page beside it (null).
-  final ValueChanged<BodyPart?>? onPart;
+  final ValueChanged<BodyTouch?>? onTouch;
 
   /// The first picture stands, after this time.
   final ValueChanged<Duration>? onReady;
@@ -71,7 +76,10 @@ class BodyView extends StatefulWidget {
 class _BodyViewState extends State<BodyView> {
   final _controller = SceneViewController();
   final _since = Stopwatch()..start();
-  BodyScene? _scene;
+  final _sharpness = BodySharpness();
+
+  /// The one before stays until the new one hides it, so that nobody sees the page between two figures.
+  BodyScene? _scene, _before;
   Object? _failed;
   Size _size = Size.zero;
   bool _ready = false, _travelling = true;
@@ -89,6 +97,13 @@ class _BodyViewState extends State<BodyView> {
     unawaited(_load());
   }
 
+  /// Another page lies over this one: what the engine drew into goes, which is most of its memory. The next picture makes it anew.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!TickerMode.valuesOf(context).enabled) releaseTransientRenderTargets();
+  }
+
   @override
   void didUpdateWidget(BodyView old) {
     super.didUpdateWidget(old);
@@ -103,6 +118,8 @@ class _BodyViewState extends State<BodyView> {
   @override
   void dispose() {
     widget.motion.removeListener(_wake);
+    _before?.scene.dispose();
+    _scene?.scene.dispose();
     _floor.dispose();
     super.dispose();
   }
@@ -116,16 +133,24 @@ class _BodyViewState extends State<BodyView> {
       for (final kind in m.layer.needs) {
         await scene.more(kind);
       }
-      if (gone()) return;
+      if (gone()) return scene.scene.dispose();
       m
         ..forget()
         ..has = scene.has
         ..knows = scene.knows
+        ..around = scene.around
+        ..sight = ((part, detail) => scene.sight(part, detail, m))
         ..partsOf = scene.parts
         ..arrived();
       scene.onRead = m.arrived;
       widget.health?._scene = scene.scene;
       setState(() {
+        if (_ready) {
+          _before?.scene.dispose();
+          _before = _scene;
+        } else {
+          _scene?.scene.dispose();
+        }
         _scene = scene;
         _ready = false;
         _drawn = 0;
@@ -177,6 +202,12 @@ class _BodyViewState extends State<BodyView> {
     if (scene == null || _size.isEmpty) return;
     // After a sleep the first step would be as long as the sleep.
     m.step(seconds.clamp(0, 1 / 20));
+    if (_ready && _travelling && m.travelling) {
+      _sharpness.step(seconds, held: scene.scene.pacedFrameCount);
+    } else {
+      _sharpness.rest();
+    }
+    scene.scene.renderScale = m.travelling ? _sharpness.moving : 1;
     scene.apply(m, _size, widget.top);
     _floor.value = (scene.floor, scene.shadow);
     widget.spots?.value = _spots(scene, m);
@@ -202,15 +233,33 @@ class _BodyViewState extends State<BodyView> {
     return widget.motion.shown?.beats ?? false ? 60 : 30;
   }
 
+  void _grab(ScaleStartDetails d, BodyScene scene) {
+    _pinch = 1;
+    final m = widget.motion..grab();
+    if (d.pointerCount > 1) _lieOn(d.localFocalPoint, scene, m);
+  }
+
+  /// The fingers went onto something: the body turns round that from now on.
+  void _lieOn(Offset finger, BodyScene scene, BodyMotion m) {
+    if (scene.depth(finger, _size, m) case final deep?) m.turnRound(deep);
+  }
+
   void _fingers(ScaleUpdateDetails d, BodyScene scene) {
-    final m = widget.motion;
+    final m = widget.motion, each = scene.perPointOf(m), move = d.focalPointDelta;
     if (d.pointerCount > 1) {
-      m.pinch(nearer: d.scale / _pinch, up: d.focalPointDelta.dy * scene.perPoint);
+      final middle = Offset(_size.width / 2, (widget.top + _size.height - m.covered.value) / 2);
+      final from = d.localFocalPoint - middle;
+      m.pinch(
+        nearer: d.scale / _pinch,
+        right: -move.dx * each,
+        up: move.dy * each,
+        at: (from.dx * scene.perPoint, -from.dy * scene.perPoint),
+      );
       _pinch = d.scale;
       return;
     }
-    m.drag(d.focalPointDelta.dx / _size.width * _reach);
-    if (m.isNear) m.pinch(up: d.focalPointDelta.dy * scene.perPoint);
+    m.drag(move.dx / _size.width * _reach);
+    if (m.isNear) m.pinch(up: move.dy * each);
   }
 
   @override
@@ -228,41 +277,56 @@ class _BodyViewState extends State<BodyView> {
         scene.apply(m, size, widget.top);
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTapUp: (d) => widget.onPart?.call(scene.partAt(d.localPosition, size, m)),
-          onScaleStart: (_) {
-            _pinch = 1;
-            m.grab();
-          },
+          onTapUp: (d) => widget.onTouch?.call(scene.touch(d.localPosition, size, m)),
+          onScaleStart: (d) => _grab(d, scene),
           onScaleUpdate: (d) => _fingers(d, scene),
           onScaleEnd: (d) => m.release(d.velocity.pixelsPerSecond.dx / size.width * _reach),
           dragStartBehavior: DragStartBehavior.down,
-          child: AnimatedOpacity(
-            // Nothing at all would not be drawn, and so never be ready.
-            opacity: _ready ? 1 : .006,
-            duration: const Duration(milliseconds: 260),
-            onEnd: _ready ? widget.onSeen : null,
-            child: CustomPaint(
-              painter: _Floor(_floor, m),
-              child: SceneView(
-                scene.scene,
-                key: ObjectKey(scene),
-                controller: _controller,
-                renderMode: SceneRenderMode.onDemand,
-                maxFrameRate: _rate,
-                cameraBuilder: (_) => scene.camera,
-                warmUp: true,
-                onTick: _tick,
-                loadingBuilder: (_, _) => const SizedBox.expand(),
-                errorBuilder: (_, error, _) {
-                  WidgetsBinding.instance.addPostFrameCallback((_) => _fail(error));
-                  return const SizedBox.expand();
-                },
-              ),
-            ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              CustomPaint(painter: _Floor(_floor, m)),
+              if (_before case final before?) _living(before, seen: true),
+              _living(scene, seen: _ready),
+            ],
           ),
         );
       },
     );
+  }
+
+  /// One figure in the engine. The new one comes up over the one before.
+  Widget _living(BodyScene scene, {required bool seen}) {
+    final now = scene == _scene;
+    return AnimatedOpacity(
+      key: ObjectKey(scene),
+      // Nothing at all would not be drawn, and so never be ready.
+      opacity: seen ? 1 : .006,
+      duration: const Duration(milliseconds: 260),
+      onEnd: now && seen ? _arrived : null,
+      child: SceneView(
+        scene.scene,
+        controller: now ? _controller : null,
+        renderMode: SceneRenderMode.onDemand,
+        maxFrameRate: _rate,
+        cameraBuilder: (_) => scene.camera,
+        warmUp: true,
+        onTick: now ? _tick : null,
+        loadingBuilder: (_, _) => const SizedBox.expand(),
+        errorBuilder: (_, error, _) {
+          WidgetsBinding.instance.addPostFrameCallback((_) => _fail(error));
+          return const SizedBox.expand();
+        },
+      ),
+    );
+  }
+
+  void _arrived() {
+    widget.onSeen?.call();
+    if (_before == null) return;
+    final before = _before!;
+    setState(() => _before = null);
+    WidgetsBinding.instance.addPostFrameCallback((_) => before.scene.dispose());
   }
 }
 

@@ -5,13 +5,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'body_places.dart';
 
-/// Whose body stands there: the choice of the person, or else as they gave their sex. Null until that is known, so that nobody first meets
-/// another body than their own.
+/// Whose body stands there: the choice of the person, or else as they gave their sex. Null as long as neither is known, so that nobody first
+/// meets another body than their own.
 final figureProvider = Provider.autoDispose<BodyFigure?>((ref) {
   final chosen = ref.watch(phoneSettingsProvider.select((s) => s.figure)), person = ref.watch(personProvider);
   if (chosen != null) return BodyFigure.values.firstWhere((f) => f.letter == chosen, orElse: () => BodyFigure.one);
-  if (person.isLoading && !person.hasValue) return null;
-  return person.value?.sex == PersonSex.male ? BodyFigure.two : BodyFigure.one;
+  return switch (person.value?.sex) {
+    PersonSex.male => BodyFigure.two,
+    PersonSex.female => BodyFigure.one,
+    _ => null,
+  };
+});
+
+/// Signing up does not ask for the sex. So the page asks once whose body to show, and keeps the answer on this phone.
+final asksFigureProvider = Provider.autoDispose<bool>((ref) {
+  final person = ref.watch(personProvider);
+  return ref.watch(figureProvider) == null && (person.hasValue || !person.isLoading);
 });
 
 extension BodyParts on List<BodyPart> {

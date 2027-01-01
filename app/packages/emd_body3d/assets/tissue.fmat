@@ -1,7 +1,7 @@
 // A part alone on the page, as it was measured and in its natural colours. Its fine skin is reckoned here for each dot of the screen: grain,
 // a net of fine red vessels, small lobes, fibres. So it stays sharp however near one goes, and the files stay small. The same sums stand in
 // design-system/art/body3d/tissue.py, which tells how much of each a tissue has.
-// Colour rgb: the tissue. Colour a: how much its own folds shade it. First marks: how far across the fibres, in millimetres. Second marks x:
+// Colour rgb: the tissue. Colour a: the number of the detail, and behind the point nine tenths of how much its own folds shade it. First marks: how far across the fibres, in millimetres. Second marks x:
 // how far along them, y: how much of them one sees. Tangent: how wet it is, how grained, how much of the net, how much of the lobes.
 material {
   name: "Tissue",
@@ -13,6 +13,9 @@ material {
     { name: "across", type: vec4, default: [1000.0, 0.0, 0.0, 0.0] },
     { name: "upright", type: vec4, default: [0.0, 1000.0, 0.0, 0.0] },
     { name: "deep", type: vec4, default: [0.0, 0.0, 1000.0, 0.0] },
+    // The detail that is lit: its number and how much, then the same of the one before it. The rest grows pale. Below 0: the rest goes away,
+    // because it covers that detail from every side.
+    { name: "lit", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
     // A heartbeat, as in clay.fmat.
     { name: "beat", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
     { name: "middle", type: vec4, default: [0.0, 0.0, 0.0, 1.0] },
@@ -80,9 +83,12 @@ fragment {
     if (material_params.line.y * over < -0.00001) discard;
     highp vec4 at = vec4(world, 1.0);
     highp vec3 p = vec3(dot(material_params.across, at), dot(material_params.upright, at), dot(material_params.deep, at));
-    vec4 own = GetVertexColor();
+    highp vec4 own = GetVertexColor();
     vec3 c = own.rgb;
-    float a = own.a;
+    float a = fract(own.a) / 0.9;
+    vec2 rest = step(0.5, abs(vec2(floor(own.a)) - material_params.lit.xz)) * material_params.lit.yw;
+    if (Chance(floor(p * 4.0)) < -min(rest.x, rest.y)) discard;
+    float pale = clamp(max(rest.x, 0.0) + max(rest.y, 0.0), 0.0, 1.0);
     float wet = kind.x;
     highp float grain = kind.y;
     highp vec3 b = vec3(0.0);
@@ -120,6 +126,7 @@ fragment {
       float e3 = Noise(g / vec3(3.6, 3.6, 60.0) + 2.0).x;
       c *= 1.0 + along.y * (e1 * 0.45 + e2 * 0.25 + e3 * 0.4) * vec3(0.34, 0.42, 0.40);
     }
+    c = mix(c, vec3(0.70, 0.67, 0.72) * (0.62 + 0.55 * dot(c, vec3(0.30, 0.55, 0.15))), 0.86 * pale);
     // The bumps were reckoned on the part, so the light is bent there and brought back.
     vec3 aside = normalize(material_params.across.xyz);
     vec3 rise = normalize(material_params.upright.xyz);

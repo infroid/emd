@@ -6,12 +6,16 @@ import 'package:vector_math/vector_math.dart';
 
 import 'body_part.dart';
 
+/// A part on a line of sight, and how far away it is.
+typedef BodyHit = (BodyPart part, double far);
+
 /// A net as the engine wants it, read from one of our files. design-system/art/body3d/pack.py writes them and tells how the bytes lie.
 class BodyNet {
   BodyNet._(this.points, this.corners, this.parts, this.shown, this.window);
 
   /// Numbers for each point: place 3, way out 3, first marks 2, second marks 2, colour and shade 4, tissue 4. What the marks say depends on
-  /// the net. Person: the place on the picture. Inside: the number of the part. A true form: across and along its fibres, see tissue.fmat.
+  /// the net. Person: the place on the picture. Inside: the number of the part. A true form: across and along its fibres, see tissue.fmat. There
+  /// the number of the detail stands before the shade: 3.45 is detail 3, half in the shade.
   static const wide = 18;
   final Float32List points;
   final Uint32List corners;
@@ -20,7 +24,8 @@ class BodyNet {
   /// So many corners stand in the body. What follows is only shown when someone asks for it.
   final int shown;
 
-  /// Only for the person: the height of the neck, and of the crown.
+  /// Only for the person: the height of the neck, and of the crown, then where the shirt ends: its height and the middle of the neck, see
+  /// person.fmat.
   final List<double> window;
 
   int get count => points.length ~/ wide;
@@ -83,11 +88,17 @@ class BodyNet {
     }
     final parts = [for (final (i, p) in list.indexed) _part(kind, i, p as Map<String, dynamic>)];
     var shown = corners.length;
+    final truth = holds & _tissue > 0;
+    if (truth) {
+      for (var i = 13; i < points.length; i += wide) {
+        points[i] *= .9;
+      }
+    }
     for (final p in parts) {
-      if (p.hidden) shown = math.min(shown, p.firstFace * 3);
-      if (holds & (_picture | _tissue) > 0) continue;
+      if (p.hidden && !truth) shown = math.min(shown, p.firstFace * 3);
+      if (holds & _picture > 0 || (truth && p.id == 0)) continue;
       for (var i = p.firstPoint * wide; i < (p.firstPoint + p.points) * wide; i += wide) {
-        points[i + 6] = p.id.toDouble();
+        points[i + (truth ? 13 : 6)] += p.id;
       }
     }
     for (final p in parts) {
@@ -163,6 +174,7 @@ class BodyNet {
       medical: p['medical'] as String? ?? '',
       side: p['side'] as String? ?? '',
       hidden: p['hidden'] as bool? ?? false,
+      quiet: p['quiet'] as bool? ?? false,
       along: p['with'] as int? ?? 0,
       firstFace: faces[0] as int,
       faces: faces[1] as int,
@@ -185,7 +197,19 @@ class BodyNet {
         final List<dynamic> t => Vector3.array([for (final x in t) (x as num).toDouble()]),
         _ => null,
       },
+      see: (p['see'] as int? ?? 0) * math.pi / 180,
+      details: [
+        for (final (i, d) in (p['details'] as List<dynamic>? ?? const []).cast<List<dynamic>>().indexed)
+          BodyDetail(i + 1, d[0] as String, d[1] as String),
+      ],
     );
+  }
+
+  /// Marks a part that the head hides as a whole, so that no tip of it comes out below.
+  void inHead(BodyPart p) {
+    for (var i = p.firstPoint * wide; i < (p.firstPoint + p.points) * wide; i += wide) {
+      points[i + 7] = 1;
+    }
   }
 
   /// One part with what comes along, as a net of its own.
@@ -199,14 +223,14 @@ class BodyNet {
     return (p, c);
   }
 
-  /// The part a line of sight meets first, and how far away. The line starts at [from] and goes along [way], both in the space of the body.
-  (BodyPart, double)? meet(Vector3 from, Vector3 way) {
+  /// All parts that a line of sight goes through, the nearest first, hidden ones too, but no quiet one. The line starts at [from] and goes along [way], both in
+  /// the space of the body. How far away each one is, is told in lengths of [way].
+  List<BodyHit> meet(Vector3 from, Vector3 way, {Iterable<BodyPart>? among}) {
     final ox = from.x, oy = from.y, oz = from.z, dx = way.x, dy = way.y, dz = way.z;
-    BodyPart? found;
-    var nearest = double.infinity;
-    final p = points;
-    for (final part in parts) {
-      if (part.hidden || !_crosses(part, from, way, nearest)) continue;
+    final found = <BodyHit>[], p = points;
+    for (final part in among ?? parts) {
+      if (part.quiet || !_crosses(part, from, way)) continue;
+      var nearest = double.infinity;
       for (var i = part.firstFace * 3; i < (part.firstFace + part.faces) * 3; i += 3) {
         final a = corners[i] * wide, b = corners[i + 1] * wide, c = corners[i + 2] * wide;
         final ax = p[a], ay = p[a + 1], az = p[a + 2];
@@ -221,14 +245,15 @@ class BodyNet {
         final v = (dx * qx + dy * qy + dz * qz) / det;
         if (v < 0 || u + v > 1) continue;
         final t = (fx * qx + fy * qy + fz * qz) / det;
-        if (t > 0 && t < nearest) (nearest, found) = (t, part);
+        if (t > 0 && t < nearest) nearest = t;
       }
+      if (nearest.isFinite) found.add((part, nearest));
     }
-    return found == null ? null : (found, nearest);
+    return found..sort((a, b) => a.$2.compareTo(b.$2));
   }
 
-  static bool _crosses(BodyPart part, Vector3 from, Vector3 way, double before) {
-    var near = 0.0, far = before;
+  static bool _crosses(BodyPart part, Vector3 from, Vector3 way) {
+    var near = 0.0, far = double.infinity;
     for (var k = 0; k < 3; k++) {
       final a = (part.box.min[k] - from[k]) / way[k], b = (part.box.max[k] - from[k]) / way[k];
       near = math.max(near, math.min(a, b));

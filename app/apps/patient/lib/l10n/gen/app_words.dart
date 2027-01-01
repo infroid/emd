@@ -12149,6 +12149,48 @@ abstract class AppWords {
   /// **'Show the other figure'**
   String get recordsOtherFigure;
 
+  /// No description provided for @recordsWhichBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Which body shall we show?'**
+  String get recordsWhichBody;
+
+  /// No description provided for @recordsWoman.
+  ///
+  /// In en, this message translates to:
+  /// **'Woman'**
+  String get recordsWoman;
+
+  /// No description provided for @recordsMan.
+  ///
+  /// In en, this message translates to:
+  /// **'Man'**
+  String get recordsMan;
+
+  /// No description provided for @recordsCloser.
+  ///
+  /// In en, this message translates to:
+  /// **'Closer'**
+  String get recordsCloser;
+
+  /// No description provided for @recordsFurther.
+  ///
+  /// In en, this message translates to:
+  /// **'Further away'**
+  String get recordsFurther;
+
+  /// No description provided for @recordsItsParts.
+  ///
+  /// In en, this message translates to:
+  /// **'Its parts'**
+  String get recordsItsParts;
+
+  /// No description provided for @recordsAlsoHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Also here'**
+  String get recordsAlsoHere;
+
   /// No description provided for @recordsViews.
   ///
   /// In en, this message translates to:

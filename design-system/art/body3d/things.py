@@ -9,10 +9,10 @@ from drawn import mirrored
 from embreex.mesh_construction import TriangleMesh
 from embreex.rtcore_scene import EmbreeScene
 from inner import cut, raw
-from organs import Made, Man, ears, her_pelvis, merged, pipe, simple, solid
+from organs import Made, Man, ear_canal, ears, her_pelvis, merged, pipe, simple, solid
 from scipy.ndimage import distance_transform_edt
 from scipy.spatial import cKDTree
-from shapes import blob, cord, leaf, line, lumps, melt, net, rod, tint, turned
+from shapes import blob, cord, leaf, line, lumps, melt, net, rod, spline, tint, turned
 
 
 def noise(p: np.ndarray, size: float, seed: int = 0) -> np.ndarray:
@@ -64,10 +64,10 @@ def eye_inside(b: Man) -> dict:
     shell([(0.0062, 0.0081), (0.0076, 0.0070), (0.0086, 0.0056)], [(0.0054, 0.0072), (0.0064, 0.0060), (0.0078, 0.0049)], "eye_muscle")
     t = np.linspace(0, np.pi, 22)
     parts.append(turned(side(np.c_[0.0046 * np.sin(t), 0.0066 + 0.0020 * np.cos(t)]), middle=m, axis=way, zero=[-1.0, 0, 0], colour="epiglottis", many=40))
-    nerve = b.get("^left optic nerve$")[0]
-    order = nerve[np.argsort(-nerve[:, 2])]
-    path = [q.mean(0) for q in np.array_split(order[: int(len(order) * 0.6)], 6)]
-    parts.append(cord([m - way * 0.0106 * k, m - way * 0.0128 * k, m - way * 0.0170 * k + (path[3] - m + way * 0.0170 * k) * 0.25, *path[3:]], 0.0019, 0.0019, "nerve", 16))
+    nerve = b.get("^left optic nerve$")[0]  # the measured one has steps: a smooth curve through it, from the ball to where it enters the skull
+    nerve, z = nerve[nerve[:, 2] > 0.108], np.linspace(0.129, 0.110, 5)
+    curve = np.stack([np.polyval(np.polyfit(nerve[:, 2], nerve[:, k], 2), z) for k in (0, 1)], 1)
+    parts.append(cord([m - way * 0.0106 * k, m - way * 0.0134 * k, *np.c_[curve, z]], 0.0019, 0.0019, "nerve", 16))
     up = np.cross(np.cross(way, [0, 1.0, 0]), way)
     up /= np.linalg.norm(up)
     r = np.random.default_rng(2)  # the fine vessels on the retina, from where the nerve enters
@@ -89,11 +89,33 @@ def inner_ear(b: Man) -> dict:
     bone = "bone"
     t = np.linspace(0, np.pi / 2, 9)
     out = [turned(np.c_[0.0046 * np.sin(t), 0.0013 * (1 - np.cos(t))][::-1], at(1.0, 0, 0), -x * 0.95 + y * 0.30, y, "drum", many=40), turned(np.c_[np.r_[0.0046, 0.0051, 0.0050, 0.0044], np.r_[0.0013, 0.0014, 0.0008, 0.0010]], at(1.0, 0, 0), -x * 0.95 + y * 0.30, y, "tendon", many=40)]
+    for m in out:  # higher than wide: 9.5 to 8.0 mm in 20 ears (Talas 2021, doi 10.28920/dhm51.1.10-17)
+        m.v[:] = drum + (m.v - drum) * [1.0, 0.94, 0.79]
     out.append(lumps([(at(0.9, -0.6, 0), at(1.9, 3.2, 0.1), 0.00035, 0.00050, bone), (at(1.9, 3.2, 0.1), at(2.3, 4.9, 0.0), 0.0005, 0.00045, bone), (at(2.3, 5.6, 0.0), at(2.5, 6.1, 0.0), 0.0011, 0.0010, bone), (at(1.9, 3.2, 0.1), at(1.1, 3.6, 0.5), 0.0004, 0.0002, bone)], 0.0005, 0.00012, 1400))
     out.append(lumps([(at(3.2, 5.8, -1.2), at(3.5, 5.3, -1.6), 0.0011, 0.0010, bone), (at(3.4, 5.4, -1.7), at(3.3, 5.6, -4.6), 0.0007, 0.0003, bone), (at(3.6, 5.0, -1.7), at(4.0, 0.9, -1.4), 0.0006, 0.00035, bone), (at(4.0, 0.9, -1.4), at(4.8, 0.6, -1.3), 0.00035, 0.00035, bone)], 0.0005, 0.00012, 1400))
     ring = [(at(5.2, 0.6, -1.3), at(6.0, 0.7, -0.5), 0.00035, 0.00028, bone), (at(6.0, 0.7, -0.5), at(7.6, 0.7, 0.0), 0.00028, 0.00028, bone), (at(5.2, 0.6, -1.3), at(6.0, 0.7, -2.1), 0.00035, 0.00028, bone), (at(6.0, 0.7, -2.1), at(7.6, 0.7, -2.6), 0.00028, 0.00028, bone), (at(7.8, 0.7, 0.1), at(7.8, 0.7, -2.7), 0.00045, 0.00045, bone)]
     out.append(lumps(ring, 0.0002, 0.00010, 1400))
     return {"hearing": ("Hearing bones and eardrum", "Hammer, anvil, stirrup, tympanic membrane", "organs", merged(*out), "ours pair hidden turn=-35")}
+
+
+def ear_tube(b: Man) -> dict:
+    """The way from behind the eardrum down to the throat, 37 mm long as in 11 ears (Ishijima 2000, doi 10.1177/000348940010900603):
+    one fifth of it in the bone, wide at both ends, narrow where bone goes over into gristle."""
+    path, _ = ear_canal(b, 1)
+    drum = path[-1]
+    a, z = drum + np.array([-2.2, -1.0, 2.5]) / 1000, np.array([0.0125, 1.4905, 0.1130])
+    t = np.linspace(0, 1, 34)
+    way = spline([a, a * 0.64 + z * 0.36 + [0, 0.0006, 0], a * 0.3 + z * 0.7 + [0, 0.0010, 0], z], t)
+    wide = np.interp(t, [0, 0.10, 0.25, 0.65, 1.0], [0.0030, 0.0023, 0.0011, 0.0021, 0.0040])
+    tube = pipe(way, wide, "lining", 18, 0.62)
+    bone = ramp(0.25, 0.20, t)
+    k = np.clip((np.linalg.norm(tube.v[:, None] - way[None], axis=2)).argmin(1), 0, len(t) - 1)
+    tube.c = tint("lining") * (1 - bone[k, None]) + tint("bone") * bone[k, None]
+    m = ears(b)["ears"]
+    mine = (m.v[m.f][..., 0] > 0).all(1)
+    used, f = np.unique(m.f[mine], return_inverse=True)
+    other = net(m.v[used], f.reshape(-1, 3), tint("resting"), m.n[used])
+    return {"ear_tube": ("Ear tube", "Auditory (Eustachian) tube", "organs", merged(tube, other), "ours pair hidden turn=40")}
 
 
 def tongue(b: Man) -> dict:

@@ -8093,6 +8093,27 @@ class AppWordsHi extends AppWords {
   String get recordsOtherFigure => 'दूसरी आकृति दिखाएँ';
 
   @override
+  String get recordsWhichBody => 'किसका शरीर दिखाएँ?';
+
+  @override
+  String get recordsWoman => 'महिला';
+
+  @override
+  String get recordsMan => 'पुरुष';
+
+  @override
+  String get recordsCloser => 'पास से देखें';
+
+  @override
+  String get recordsFurther => 'दूर से देखें';
+
+  @override
+  String get recordsItsParts => 'इसके हिस्से';
+
+  @override
+  String get recordsAlsoHere => 'यहाँ ये भी हैं';
+
+  @override
   String get recordsViews => 'शरीर देखने के तरीके';
 
   @override

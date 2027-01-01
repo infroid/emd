@@ -6,13 +6,16 @@ Makes the files in `app/packages/emd_body3d/assets`:
 |---|---|
 | `f_person`, `m_person` | the woman and the man, a net and one picture on it |
 | `*_glass` | the same figure without folds, for the body of glass |
-| `*_organs`, `*_bones`, `*_muscles`, `*_vessels`, `*_nerves`, `*_lymph` | what lies inside, simple and friendly, about 590 parts per figure, a hundred of them only in the list |
+| `*_organs`, `*_bones`, `*_muscles`, `*_vessels`, `*_nerves`, `*_lymph` | what lies inside, simple and friendly, about 610 parts per figure, more than a hundred of them only in the list |
 | `stills/*`, `views/*` | the body as a still picture for each view, and the small ones on the keys, both clear round the body |
-| `true/*` | each of these parts once more, as measured, in fine detail: 394 files for both figures. Of most pairs only the left one, the app mirrors it. Many large vessels have both, they are not alike (`OWN_RIGHT` in `names.py`) |
+| `true/*` | each of these parts once more, as measured, in fine detail: 420 files for both figures, 13 MB packed. Of most pairs only the left one, the app mirrors it. Many large vessels have both, they are not alike (`OWN_RIGHT` in `names.py`) |
+
+The details a person can touch on a part's own page (731 in 161 parts) have no file of their own: they are ranges of triangles in `true/*`.
 
 The simple form may bend the truth a little so that one likes to look at it. The true form may not: its shape comes from measured models.
 
-**No clinician has looked at it yet.** Never call it medically checked (`app/OPEN.md`).
+**No clinician has looked at it yet.** Never call it medically checked (`app/OPEN.md`). Where each group comes from, our sizes beside published
+ones, what is still missing and what a clinician should look at first: [docs/findings/body-accuracy.md](../../../docs/findings/body-accuracy.md).
 
 ## Sources
 
@@ -27,17 +30,17 @@ The simple form may bend the truth a little so that one likes to look at it. The
 
 The app has to show the credit line: `bodyCredit` in `emd_body3d`. The two people are made up and look like no real person.
 
-**Drawn by us** on and between the measured parts, the way textbooks such as Gray's Anatomy (1918) describe them. `ours` in `outer.py` and the
-makers behind it, and `drawn.py`:
+**Drawn by us** on and between the measured parts, the way textbooks such as Gray's Anatomy (1918) describe them. `ours` in the makers that
+`rest.py` calls, and `drawn.py`:
 
 | | |
 |---|---|
-| Muscles | all of the face and scalp, chewing and temple muscles, broad back muscle, straight belly muscle, the two inner layers of the belly, square muscle of the lower back, short toe lifter |
-| Nerves | all but brain and seeing nerves: spinal cord, spine, ribs, arms, legs, head, skin, vagus, the chain beside the spine |
+| Muscles | all of the face and scalp, chewing and temple muscles, broad back muscle, straight belly muscle, the two inner layers of the belly, square muscle of the lower back, inner chewing muscles, short toe lifter, band of the sole |
+| Nerves | all but brain and seeing nerves: spinal cord, spine, ribs, arms, legs, head, skin, vagus, the chain beside the spine, the networks of belly and leg |
 | Vessels | brain veins, vessels of face and neck, those of the ovaries, a picture of the smallest ones |
 | Lymph | all nodes, vessels and both ducts. Only the open node is measured |
-| Joints | the bands of shoulder, elbow, wrist, hip and ankle, the long band of the spine. The knee is measured |
-| Organs | the simple lungs, thyroid, the four small glands on it, ear from the drum inwards, insides of the eye, nose and throat, air rooms of the face, tear ducts, linings of heart, lungs and belly, the fold that holds the bowel, the sheets in the skull, pea glands, her urine outlet, skin, nail, marrow |
+| Joints | the bands of shoulder, elbow, wrist, fingers, hip, pelvis, ankle, toes, jaw and collarbone, the long bands in front of and behind the spine, the lips of the sockets of shoulder and hip, the gliding sacs of shoulder, elbow, hip, knee and heel. The knee is measured |
+| Organs | the simple lungs, thyroid, the four small glands on it, ear from the drum inwards, the tube from ear to throat, insides of the eye, the wiring of the heart, vocal cords, a lung sac and a tooth cut open, nose and throat, air rooms of the face, tear ducts, linings of heart, lungs and belly, the fold that holds the bowel, the sheets in the skull, pea glands, urine outlet, skin, nail, marrow. Her outer sex organs and his scrotum (`quiet.py`); the rest of his is measured |
 
 They show way, place and size, not every branch. A thin part stands on its page beside measured bones or organs, which are pale there
 (`BESIDE` in `rest.py` and `true.py`, colour `resting`), so that one sees where it lies.
@@ -45,7 +48,8 @@ They show way, place and size, not every branch. A thin part stands on its page 
 ## Make it again
 
 Python 3.13 with `bpy`, `embreex`, `libigl`, `scipy`, `scikit-image`, `pillow`, `anny`, `torch`, `roma`, `trimesh`, `pymeshlab`, `xatlas`,
-`opencv-python`, `matplotlib`, `diffusers`, `transformers`. No graphics card needed. Start each with `python -I`.
+`opencv-python`, `matplotlib`, `diffusers`, `transformers`. No graphics card needed. Start each with `python -I`, and with
+`OPENBLAS_NUM_THREADS=1` before it: beside `bpy`, numpy's own threads crash.
 
 ```
 THE PEOPLE (people/)                                   THE INSIDE
@@ -69,10 +73,19 @@ paint.py work f                 one picture on it         │
                                                        toy.py work               the friendly organs
                                                        true.py models work       every part in detail
                                                           │
+                                                       details.py models work    which triangle belongs to which detail (details.txt)
+                                                          │
                                                        ship.py work ../../../app/packages/emd_body3d/assets
 ```
 
-One part or one layer only: `rest.py models work lymph`, `true.py models work heart`, `layers.py models work f organs`, `ship.py work <assets> f`.
+One part or one layer only: `rest.py models work lymph`, `true.py models work heart`, `details.py models work "Heart"`,
+`layers.py models work f organs`, `ship.py work <assets> f`. Never two `rest.py` or two organ layers at once: they write the same file, or the
+memory runs out.
+
+- `details.txt` lists every detail with its plain and its medical name, and where to find it. 436 are measured pieces. `rule band 0 3-5`
+  (99) means single pieces of a part that we drew, in the order in which its maker lays them down. Where the archives hold only the whole, another
+  `rule` or `colour` says so (196): the line is then ours, after the textbook, in `rules.py`, each with its reason beside it.
+- `sizes.py work` lays our sizes beside published ones. Run it after a change to a part we drew, and bring the table into `body-accuracy.md`.
 
 - `people/marks.json` holds what a person has marked by eye on each figure: joints, fingers, neck, where skin and cloth end, spots to calm.
   A new figure needs new marks. `painted` holds pairs of places, on the shape and on the picture of it (eyes, nose, mouth, ears): the painter
@@ -118,5 +131,7 @@ python -I stills.py /tmp/shots ../../../app/packages/emd_body3d/assets
 - Smallest vessels, skin, nail, marrow and the open lymph node are far larger than life. In the body they are a small mark at their place.
 - Not in the picture unless asked for (`hidden`): what is small, lies inside another part or would cover others, such as the insides of the
   brain, the joint bands or the heart sac. They stand in the list.
-- Left out on purpose: the outer sex organs, what only a pregnancy brings, and muscles, nerves and vessels too small to have a use here.
+- The outer sex organs (`quiet.py`) never stand on the figure and never in the pill row. Searching finds them, and they open alone on a page,
+  in plain clay. Decided by Aman on 1 January 2027.
+- Left out: what only a pregnancy brings (waits for a clinician and a lawyer), and muscles, nerves and vessels too small to have a use here.
 - `whole_body.dart` in the tests of `emd_body3d` holds the full list. A part that gets lost on the way fails the test.

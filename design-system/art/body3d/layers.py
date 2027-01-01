@@ -196,7 +196,7 @@ def rest(work: Path, w: Warp, sex: str, piles) -> None:
             if a["layer"] == "lymph":  # finer than a hair on a phone, so here it is thicker than life
                 v = v + ways(v, f) * 0.0011
             v = w.under(v, np.where((n * w.depth(v)[2]).sum(1) < -0.2, 0.0036, 0.0022))
-        piles[a["layer"]].add(a["name"], a["medical"], a.get("side", ""), v, f, ways(v, f), c, a.get("hidden", False), his=his, **({"file": a["file"]} if "file" in a else {}))
+        piles[a["layer"]].add(a["name"], a["medical"], a.get("side", ""), v, f, ways(v, f), c, a.get("hidden", False), his=his, **{k: a[k] for k in ("file", "quiet") if k in a})
 
 
 def over_heart(v: np.ndarray, f: np.ndarray, n: np.ndarray, heart: clay.Form, free: float = 0.003) -> np.ndarray:

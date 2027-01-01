@@ -56,9 +56,14 @@ void main() {
       });
 
       test('tells where the neck is, over which the head stays', () {
-        final [neck, crown] = nets[BodyNetKind.person]!.window;
+        final [neck, crown, collar, _] = nets[BodyNetKind.person]!.window;
         expect(crown, closeTo(figure.tall, .002));
         expect(neck, inExclusiveRange(figure.tall * .7, figure.tall * .85));
+        expect(
+          collar,
+          inExclusiveRange(neck - .1, neck - .05),
+          reason: 'taken on a cone round the neck, see person.fmat',
+        );
       });
 
       test('every part has a true form, and it lies where the simple one is', () {
@@ -82,8 +87,13 @@ void main() {
               Vector3.min(least, turned, least);
               Vector3.max(most, turned, most);
             }
-            // the walls of the deep folds of the brain are narrow
-            expect(litFromBehind(truth), lessThan(part.name == 'Brain' ? 4 : 2), reason: '$kind $part has dark spots');
+            expect(truth.parts.skip(1).length, part.details.length, reason: '$kind $part');
+            for (final d in part.details) {
+              expect(truth.parts[d.id].faces, greaterThan(0), reason: '$kind $part has nothing to show for $d');
+            }
+            // the walls of the deep folds of the brain are narrow, and the pale bones beside the clitoris are cut flat, with a sharp edge
+            final allowed = const {'Brain': 4, 'Clitoris': 3}[part.name] ?? 2;
+            expect(litFromBehind(truth), lessThan(allowed), reason: '$kind $part has dark spots');
             if (part.room case (final middle, final size)?) {
               expect((most - least - size).length, lessThan(.002), reason: '$kind $part stands otherwise on its page');
               expect(((least + most) / 2 - stand.transformed(middle)).length, lessThan(.002), reason: '$kind $part');
@@ -115,6 +125,20 @@ void main() {
         final her = figure.letter == 'f';
         expect({...wholeBody, ...her ? ofWomen : ofMen}.difference(there), isEmpty);
         expect((her ? ofMen : ofWomen).intersection(there), isEmpty);
+      });
+
+      test('an outer sex organ never stands on the figure, and no finger meets it', () {
+        final net = nets[BodyNetKind.organs]!, quiet = net.parts.where((p) => p.quiet).toList();
+        expect({for (final p in quiet) p.name}, (figure.letter == 'f' ? ofWomen : ofMen).intersection(quietOnes));
+        for (final p in quiet) {
+          expect(p.hidden, isTrue, reason: '$p');
+          expect([
+            for (final (part, _) in net.meet(p.middle + Vector3(0, 0, 3), Vector3(0, 0, -1))) part.name,
+          ], isNot(contains(p.name)));
+        }
+        for (final MapEntry(key: kind, value: other) in nets.entries.where((e) => e.key != BodyNetKind.organs)) {
+          expect(other.parts.where((p) => p.quiet), isEmpty, reason: kind.name);
+        }
       });
 
       test('no name stands twice in a view', () {
@@ -153,9 +177,14 @@ void main() {
       test('a line of sight meets what lies in front', () {
         final heart = named(BodyNetKind.organs, 'Heart').single;
         final hit = nets[BodyNetKind.organs]!.meet(Vector3(heart.middle.x, heart.middle.y, 3), Vector3(0, 0, -1));
-        expect(hit?.$1.name, anyOf('Heart', 'Lungs'));
-        expect(hit!.$2, inExclusiveRange(2.5, 3.2));
-        expect(nets[BodyNetKind.organs]!.meet(Vector3(.6, 1, 3), Vector3(0, 0, -1)), isNull);
+        expect([for (final (part, _) in hit) part.name], containsAll(['Heart', 'Heart valves', 'Heart sac']));
+        expect(hit.first.$2, inExclusiveRange(2.5, 3.2));
+        expect(
+          [for (final (_, far) in hit) far],
+          [for (final (_, far) in hit) far]..sort(),
+          reason: 'the nearest first',
+        );
+        expect(nets[BodyNetKind.organs]!.meet(Vector3(.6, 1, 3), Vector3(0, 0, -1)), isEmpty);
       });
 
       test('the skull takes the jaw and the teeth along', () {

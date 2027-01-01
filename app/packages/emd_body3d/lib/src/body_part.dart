@@ -36,6 +36,21 @@ enum BodyLayer {
   List<BodyNetKind> get needs => nets.isEmpty ? const [] : [BodyNetKind.glass, ...nets];
 }
 
+/// A piece of a part with a name of its own: a chamber of the heart, a bone of the wrist. One touches it on the page of the part, where the
+/// part stands in its true form.
+class BodyDetail {
+  const BodyDetail(this.id, this.name, this.medical);
+
+  /// Its number in the true form, from 1.
+  final int id;
+
+  /// The word people use, and the one doctors use.
+  final String name, medical;
+
+  @override
+  String toString() => name;
+}
+
 /// What one can touch: a bone, a muscle with all its heads, an organ. Its places are in metres, from the floor and from the middle line.
 class BodyPart {
   BodyPart({
@@ -50,11 +65,14 @@ class BodyPart {
     required this.faces,
     required this.firstPoint,
     required this.points,
+    this.quiet = false,
     this.truth,
     this.mirrored = false,
     this.lies,
     this.room,
     this.turn,
+    this.see = 0,
+    this.details = const [],
   });
 
   final BodyNetKind net;
@@ -68,8 +86,11 @@ class BodyPart {
   /// 'Left', 'Right' or empty.
   final String side;
 
-  /// Only shown when someone asks for it, because it would cover all the rest.
+  /// Only shown when someone asks for it, because it would cover all the rest. A detail of a true form: others cover it from every side.
   final bool hidden;
+
+  /// An outer sex organ. It never stands on the figure and no finger meets it there: only who types its name sees it, alone on its page.
+  final bool quiet;
 
   /// So many of the parts after it come along when it is taken out: the jaw and the teeth with the skull.
   final int along;
@@ -88,6 +109,12 @@ class BodyPart {
   /// How it turns on its way to the page, until it stands upright with its best side in front: a hand hangs with its side to the front, and there
   /// it shows its palm. The line round which it turns, as long as the angle.
   final Vector3? turn;
+
+  /// A detail of a true form: how far one goes round the part to see it best, in radians. His left side lies at a quarter turn.
+  final double see;
+
+  /// What it is made of, as far as that has names.
+  final List<BodyDetail> details;
 
   /// The same as a rotation: 0 as it lies in the body, 1 as it stands on its page.
   Quaternion stand(double way) => switch (turn) {

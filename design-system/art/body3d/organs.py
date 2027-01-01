@@ -36,11 +36,13 @@ TISSUE = {
     "hair": "#4A342A", "nail": "#FCDAD3", "marrow": "#B4474C", "ligament": "#EBDDBB", "sweat": "#9CC7E8", "resting": "#E9E4E2",
 }  # fmt: skip
 
+MORE = [1.0]  # how many more triangles: 3.4 for the pages that show an organ alone
+
 
 class Made:
     def __init__(self, x: clay.Form, triangles: int, paint: list, soft: float = 0.0012, islands: bool = False) -> None:
         """`paint` is a list of (points, colour name): each spot takes the colour of what is nearest."""
-        self.v, self.f = clay.skin(x, triangles, 0.0, islands)
+        self.v, self.f = clay.skin(x, int(triangles * MORE[0]), 0.0, islands)
         self.n = x.normal(self.v)
         self.c = clay.paint(self.v, np.concatenate([p for p, _ in paint]), np.concatenate([np.repeat(linear(TISSUE[c])[None], len(p), 0) for p, c in paint]), soft)
 
@@ -222,37 +224,30 @@ def round_(path: np.ndarray, many: int) -> np.ndarray:
     return CubicSpline(s, path)(np.linspace(0, s[-1], many))
 
 
+def ear_canal(b: Man, s: int) -> tuple[np.ndarray, np.ndarray]:
+    """It starts at the middle of the outer ear and runs 25 mm in, a little forward and up. With it the middle of the hall of the inner ear."""
+    v = b.get("^external ear")[0]
+    p = v[v[:, 0] * s > 0]
+    start = np.array([s * np.percentile(np.abs(p[:, 0]), 25), np.percentile(p[:, 1], 47), np.percentile(p[:, 2], 62)])
+    x, y, z = np.array([-s, 0, 0.0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
+    path = round_(np.array([start, start + x * 0.009 + y * 0.0015 + z * 0.001, start + x * 0.018 + y * 0.0008 + z * 0.003, start + x * 0.0255 + y * 0.0008 + z * 0.005]), 14)
+    return path, path[-1] + x * 0.0105 - z * 0.001
+
+
 def ears(b: Man) -> dict[str, Made]:
-    """The outer ear is measured. The canal, the drum, the snail and the three arches are ours: sizes after the textbook."""
-    v, f = b.get("^external ear")
-    out = [simple((v, f), "ear", 3000, 0.0008, 0.0003, 1.0)]
+    """The outer ear is measured. The canal, the drum and all that lies further in are ours, see labyrinth.py."""
+    from labyrinth import labyrinth  # it stands on this file
+
+    out = [simple(b.get("^external ear"), "ear", 3000, 0.0008, 0.0003, 1.0)]
     for s in (1, -1):
-        p = v[v[:, 0] * s > 0]
-        # The canal starts at the middle of the outer ear and runs 25 mm in, a little forward and up.
-        start = np.array([s * np.percentile(np.abs(p[:, 0]), 25), np.percentile(p[:, 1], 47), np.percentile(p[:, 2], 62)])
+        path, hall = ear_canal(b, s)
         x, y, z = np.array([-s, 0, 0.0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
-        path = round_(np.array([start, start + x * 0.009 + y * 0.0015 + z * 0.001, start + x * 0.018 + y * 0.0008 + z * 0.003, start + x * 0.0255 + y * 0.0008 + z * 0.005]), 14)
         drum = path[-1]
         out.append(pipe(path, np.linspace(0.0038, 0.0034, 14), "ear", 12))
         out.append(pipe(np.array([drum, drum + x * 0.0008 + z * 0.0003]), np.array([0.0046, 0.0044]), "drum", 16))
         # Hammer, anvil and stirrup in one small chain.
         out.append(pipe(round_(np.array([drum + x * 0.001 - y * 0.001, drum + x * 0.002 + y * 0.004, drum + x * 0.0035 + y * 0.0045 - z * 0.002, drum + x * 0.004 + y * 0.0005 - z * 0.002, drum + x * 0.0075 - z * 0.001]), 16), np.linspace(0.0009, 0.0006, 16), "bone", 8))
-        hall = drum + x * 0.0105 - z * 0.001
-        t = np.linspace(0, 1, 60)
-        a = 2 * np.pi * 2.6 * t
-        r = 0.0044 * (1 - t) ** 0.75 + 0.0006
-        way, u = (x * 0.55 + z * 0.75 - y * 0.35), y
-        way /= np.linalg.norm(way)
-        u = np.cross(way, x)
-        u /= np.linalg.norm(u)
-        w = np.cross(way, u)
-        snail = hall + x * 0.002 + z * 0.0055 - y * 0.001 + (np.cos(a) * r)[:, None] * u + (np.sin(a) * r)[:, None] * w + (t**1.3 * 0.0045)[:, None] * way
-        out.append(pipe(np.r_[[hall], snail], np.r_[0.0016, 0.0017 * (1 - 0.6 * t)], "cochlea", 10))
-        k = np.linspace(-0.25 * np.pi, 1.25 * np.pi, 26)
-        for p1, p2 in ((y, x * 0.7 + z * 0.7), (y, x * 0.7 - z * 0.7), (-z, x)):  # front, back and level arch, square to each other
-            c = hall - z * 0.002 + p1 * 0.0040
-            out.append(pipe(c + 0.0034 * (np.sin(k)[:, None] * p1 + np.cos(k)[:, None] * p2), np.full(26, 0.0008), "canal", 8))
-        out.append(pipe(np.array([hall - x * 0.001, hall + x * 0.001, hall + x * 0.003]), np.array([0.0018, 0.0026, 0.0018]), "canal", 10))
+        out.append(labyrinth(hall, s, 4000 if MORE[0] > 1 else 1600, 0.13 if MORE[0] > 1 else 0.2))
     return {"ears": merged(*out)}
 
 
@@ -272,7 +267,8 @@ def mouth(b: Man) -> dict[str, Made]:
         branch = jaw[(jaw[:, 0] * s > 0.035) & (jaw[:, 1] > np.percentile(jaw[:, 1], 40))]
         ear = b.get("^external ear")[0]
         goal = np.array([s * (np.abs(branch[:, 0]).max() + 0.004), np.percentile(branch[:, 1], 45), (np.percentile(branch[:, 2], 20) + ear[:, 2].min()) / 2])
-        v[side] += goal - (v[side].min(0) + v[side].max(0)) / 2
+        mid = (v[side].min(0) + v[side].max(0)) / 2
+        v[side] = goal + (v[side] - mid) * 0.058 / np.ptp(v[side][:, 1])  # 58 mm high, as textbooks give it, his own is far larger
     parotid = simple((v, f), "gland", 1600, 0.0010, 0.0002, 1.4, 0.002)
     glands = merged(parotid, simple(b.get("submandibular gland|sublingual gland", "arter|vein"), "gland", 1400, 0.0008, 0.0002, 1.1))
     t, tf = b.atlas("m", "palatine_tonsil")
@@ -593,9 +589,11 @@ MAN: list[Man] = []
 if __name__ == "__main__":
     src, work = Path(sys.argv[1]), Path(sys.argv[2])
     MAN.append(Man(src, work))
-    only = sys.argv[3:]
-    done = dict(np.load(work / "organs.npz")) if only and (work / "organs.npz").exists() else {}
+    only = [a for a in sys.argv[3:] if a != "fine"]
+    file = work / ("fine_organs.npz" if "fine" in sys.argv[3:] else "organs.npz")
+    MORE[0] = 3.4 if "fine" in sys.argv[3:] else 1.0
+    done = dict(np.load(file)) if only and file.exists() else {}
     with multiprocessing.get_context("fork").Pool(4) as pool:
         for made in pool.imap_unordered(run, [m.__name__ for m in MAKERS if not only or m.__name__ in only]):
             done |= {f"{k}_{a}": x for k, m in made.items() for a, x in zip("vfnc", m)}
-    np.savez(work / "organs.npz", **done)
+    np.savez(file, **done)

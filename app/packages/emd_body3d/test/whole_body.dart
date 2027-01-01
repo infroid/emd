@@ -1,5 +1,5 @@
 /// The full list: what a textbook of anatomy names, in the plain words of the app. A part that gets lost on the way into the app fails the test.
-/// Left out on purpose: the outer sex organs, what only a pregnancy brings, and muscles, nerves and vessels too small to have a use here.
+/// Left out on purpose: what only a pregnancy brings, and muscles, nerves and vessels too small to have a use here.
 library;
 
 const shownOrgans = {
@@ -28,15 +28,23 @@ const shownOrgans = {
 
 const ofWomen = {
   'Womb and ovaries', 'Womb', 'Egg tube', 'Ovary', 'Birth canal', 'Ligaments of the womb', 'Milk glands', //
-  'Womb artery', 'Womb vein', 'Ovary artery', 'Ovary vein',
+  'Womb artery', 'Womb vein', 'Ovary artery', 'Ovary vein', 'Vulva', 'Clitoris',
 };
 
 const ofMen = {
   'Prostate and seed glands', 'Prostate', 'Seed glands', 'Seed ducts', 'Seed store', 'Testicles', 'Pea glands', //
+  'Penis', 'Scrotum',
 };
+
+/// Only for whoever types their name.
+const quietOnes = {'Vulva', 'Clitoris', 'Penis', 'Scrotum', 'Testicles'};
 
 const wholeBody = {
   ...shownOrgans,
+
+  // opened, to look inside
+  'Inside of the heart', 'Wiring of the heartbeat', 'Inside of the kidney', 'Inside of a tooth', 'Vocal cords', //
+  'Air sacs of the lung',
 
   // brain
   'Front lobe of the brain', 'Top lobe of the brain', 'Side lobe of the brain', 'Back lobe of the brain', //
@@ -45,7 +53,7 @@ const wholeBody = {
   'Alarm centre of the brain', 'Movement centres of the brain', 'Tough sheets between the brain parts',
 
   // senses, nose and throat
-  'Inside of the eye', 'Tear ducts', 'Hearing bones and eardrum', 'Inner ear', 'Inside of the nose', //
+  'Inside of the eye', 'Tear ducts', 'Hearing bones and eardrum', 'Inner ear', 'Ear tube', 'Inside of the nose', //
   'Air rooms of the face', 'Tongue', 'Soft palate', 'Throat',
 
   // glands
@@ -73,7 +81,12 @@ const wholeBody = {
   'Breathing nerve', 'Arm nerve network', 'Middle arm nerve', 'Funny bone nerve', 'Back of arm nerve', //
   'Front upper arm nerve', 'Shoulder nerve', 'Shoulder blade nerves', 'Inner arm skin nerves', 'Sciatic nerve', //
   'Shin nerve', 'Calf nerve', 'Front thigh nerve', 'Inner thigh nerve', 'Buttock nerves', 'Pelvic floor nerve', //
-  'Outer thigh skin nerve', 'Back thigh skin nerve', 'Calf skin nerve', 'Groin nerves', 'Automatic nerve chain', //
+  'Leg nerve network',
+  'Outer thigh skin nerve',
+  'Back thigh skin nerve',
+  'Calf skin nerve',
+  'Groin nerves',
+  'Automatic nerve chain', //
   'Belly nerve network', 'Smelling nerves', 'Seeing nerves', 'Eye moving nerves', 'Face feeling nerve', //
   'Face moving nerve', 'Hearing and balance nerve', 'Throat and taste nerve', 'Shoulder lifting nerve', //
   'Tongue nerve', 'Back of the head nerve', 'Neck skin nerves', 'Voice nerves',
@@ -110,7 +123,7 @@ const wholeBody = {
   'Forearm turners', 'Hand muscles', 'Hip flexor', 'Buttock muscle', 'Side hip muscles', 'Deep hip muscles', //
   'Front thigh muscle', 'Back thigh muscles', 'Inner thigh muscles', "Tailor's muscle", 'Outer thigh band', //
   'Calf muscle', 'Lower calf muscle', 'Deep calf muscles', 'Shin muscles', 'Outer calf muscles', 'Foot muscles', //
-  'Short toe lifter',
+  'Short toe lifter', 'Sole band',
 
   // bones and joints
   'Skull', 'Jaw', 'Front teeth', 'Corner teeth', 'Small chewing teeth', 'Chewing teeth', 'Nose cartilage', //
@@ -121,6 +134,9 @@ const wholeBody = {
   'Neck vertebra 3', 'Neck vertebra 4', 'Neck vertebra 5', 'Neck vertebra 6', 'Neck vertebra 7', //
   'Chest vertebra 1', 'Chest vertebra 12', 'Lower back vertebra 1', 'Lower back vertebra 5', 'Rib 1', 'Rib 12', //
   'Thumb, tip bone', 'Little finger, tip bone', 'Big toe, tip bone', 'Little toe, tip bone', //
+  'Gliding sac of the shoulder', 'Gliding sac of the elbow', 'Gliding sacs of the hip', 'Gliding sacs of the knee', //
+  'Gliding sac of the heel', 'Socket lip of the shoulder', 'Socket lip of the hip', 'Back bands of the spine', //
   'Long band of the spine', 'Shoulder joint bands', 'Elbow joint bands', 'Wrist joint bands', 'Hip joint bands', //
-  'Knee ligaments', 'Knee cushions', 'Ankle joint bands',
+  'Knee ligaments', 'Knee cushions', 'Ankle joint bands', 'Finger joint bands', 'Toe joint bands', 'Jaw joint', //
+  'Collarbone joint bands', 'Pelvis joint bands',
 };

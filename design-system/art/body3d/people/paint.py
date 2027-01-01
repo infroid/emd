@@ -15,6 +15,8 @@ import xatlas
 from PIL import Image
 from scipy.interpolate import RBFInterpolator
 from scipy.ndimage import distance_transform_edt
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
@@ -98,7 +100,22 @@ total, cov = np.zeros((len(P), 3)), np.zeros(len(P))
 lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 scr = lambda c: np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 0) ** (1 / 2.4) - 0.055)
 flat = np.array([[int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)] for h in (L["tint"]["colours"][k] for k in ("skin", "hair", "top", "legs"))])
-rough = np.load(WORK / f"kind_{key}.npy")[cKDTree(V).query(P, workers=2)[1]]
+Va = cKDTree(V)
+nearest = Va.query(P, workers=2)[1]
+
+
+def tidy(kinds, small=2500):
+    """Without small islands: a tuft of hair in the middle of the skin, or a spot of skin in the hair. `kinds` has one entry for each corner of the net."""
+    e = np.concatenate([Fc[:, [0, 1]], Fc[:, [1, 2]], Fc[:, [2, 0]]])
+    same = kinds[e[:, 0]] == kinds[e[:, 1]]
+    lump = connected_components(coo_matrix((np.ones(same.sum(), "i1"), e[same].T), shape=(len(V), len(V))), directed=False)[1]
+    border = np.unique(lump[e[~same]])  # a lock that touches no skin is no island
+    few_ = border[np.bincount(lump)[border] < small]
+    odd = np.isin(lump, few_) & (kinds < 2)
+    return np.where(odd, 1 - kinds, kinds)
+
+
+rough = tidy(np.load(WORK / f"kind_{key}.npy"))[nearest]
 soft = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 above = P[:, 1] > neck - 0.02
 some = np.random.default_rng(1).choice(len(P), len(P) // 4, replace=False)
@@ -110,12 +127,21 @@ j = cKDTree(P[some]).query(P, k=64, workers=2)[1]
 cut = np.interp(P[:, 1], *np.array(L["cut"]).T)
 turned = round_ - cut + np.clip(0.35 * (skew[j].mean(1) - 60), -10, 12) * soft(-11, -5, round_ - cut)
 hair = soft(0.02, 0.05, cKDTree(P[(rough == 0) & above][::50]).query(P, workers=2)[0])  # well inside the hair it does not matter which picture it is
+under = L.get("lobe", 0) - P[:, 1]
+lobe = above & (round_ < 98) & (((round_ > 76) & (abs(P[:, 0]) < 0.085) & (under > 0)) | ((round_ > 58) & (under > 0.02)))  # under and behind the ear there is no hair
+rough[lobe] = 0
 temple = above & (round_ > 50) & (round_ < 88) & (P[:, 1] > L["temples"]) & (hair < 0.5)
+nape = above & (round_ > 100) & (P[:, 1] > L["nape"]) & (hair < 0.99)
+over = above & (round_ > 80) & (round_ < 104) & (P[:, 1] > L["ear"]) & (hair < 0.99)
+hairline = temple | nape | over
+middle = L["mid"] * S + off[0]
+eye = 1 - soft(1, 1.25, np.hypot((abs(P[:, 0] - middle) - L["eyes"][0]) / 0.033, (P[:, 1] - L["eyes"][1]) / 0.019))
+eye[(P[:, 2] < 0) | ~above] = 0
 
 
-def sort(im):
-    """Which of the colours each dot of a picture is. Light and shade do not count, only a little."""
-    a, b = (np.concatenate([q / np.maximum(q.sum(-1, keepdims=True), 0.05), q.max(-1, keepdims=True) * 0.12], -1) for q in (im, flat))
+def sort(im, flat=flat, light=0.12):
+    """Which of the colours each dot of a picture is. Light and shade count only a little."""
+    a, b = (np.concatenate([q / np.maximum(q.sum(-1, keepdims=True), 0.05), q.max(-1, keepdims=True) * light], -1) for q in (im, flat))
     return np.linalg.norm(a[..., None, :] - b, axis=-1).argmin(-1)
 
 
@@ -188,6 +214,7 @@ for name, t, w_, h_, half, mid, k in views:
     say(name, "outline off by", np.percentile(off, [50, 90]).round(1), "dots")
     raw, im = (cv2.remap(q.astype("f4"), mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(float).clip(0, 1) for q in (raw, im))
     bg = cv2.remap(cv2.dilate(bg.astype("u1"), np.ones((5, 5), "u1")), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) > 0
+    gaps = cv2.remap(cv2.dilate(paper, np.ones((13, 13), "u1")), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     paper = cv2.remap(cv2.dilate(paper, np.ones((5, 5), "u1")), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     behind = steps(np.where(met >= 0, -far, -99.0).reshape(h_, w_).astype("f4"))
     inside = cv2.distanceTransform(mk, cv2.DIST_L2, 5)
@@ -200,7 +227,16 @@ for name, t, w_, h_, half, mid, k in views:
     if k > 1:
         kinds = cv2.medianBlur(kinds, 9)  # a shine on the hair is still hair
     which = take(kinds, X, Y, cv2.INTER_NEAREST).astype(int)
-    which[temple[ok] & (which == 1) & (col.max(1) > 0.3)] = 0  # skin in full light is pale, but it is no hair
+    worn = cv2.dilate((kinds > 1).astype("u1"), np.ones((9, 9), "u1"))
+    if k > 1:  # skin in cold light is lilac and hair is navy, but there is no cloth up here
+        two, edge_ = (take(cv2.medianBlur(sort(cv2.blur(raw, (3, 3)), flat[:2], q).astype("u1"), 9), X, Y, cv2.INTER_NEAREST).astype(int) for q in (0.12, L["brown"]))
+        two = np.where(hairline[ok], edge_, two)  # brown hair in the light has nearly the hue of skin
+        two[(rough[ok] == 0) & (col.max(1) > 0.12) & (col[:, 2] > 1.02 * col[:, 1])] = 0
+        collar = (which > 1) & (round_[ok] > 60) & (P[ok][:, 1] < neck + 0.05)
+        high = P[ok][:, 1] > neck + 0.02
+        collar_ = (round_[ok] > 60) & (P[ok][:, 1] < neck + 0.05)
+        which = np.where(high & ~collar, two, which)
+        which[temple[ok] & (rough[ok] == 0) & (which == 1) & (col.max(1) > 0.3)] = 0  # skin in full light is pale, but it is no hair
     up = np.clip((P[ok][:, 1] - neck + 0.005) / 0.03, 0, 1)
     if k == 1:
         ww = ww * (take(behind, X, Y) < 0.01) * (1 - 0.999 * up)
@@ -209,7 +245,13 @@ for name, t, w_, h_, half, mid, k in views:
         part = {0: 1 - soft(-2, 2, r), 180: soft(98, 110, round_[ok])}.get(t, soft(-3, 1, r))
         if t == 0:  # under the chin the sides see more
             ww = ww * np.maximum(soft(-0.75, -0.35, M[ok][:, 1]), np.where(P[ok][:, 1] < L["chin"], 0.01, 1))
+        which[(which == 1) & (col.max(1) > 0.2) & (rough[ok] == 0) & ~hairline[ok]] = 0
         ww = ww * ((hair[ok] < 0.5) | (which != 0) | (col[:, 0] < 0.3))
+        ww = ww * ((rough[ok] != 1) | (which != 0) | hairline[ok] | (col[:, 0] < 0.3) | ((t == 0) & (M[ok][:, 2] > 0.35)))  # forehead, seen past a lock
+        ww = ww * ((rough[ok] != 1) | (col.min(1) < 0.12) | (take(gaps, X, Y) < 0.01))  # paper that shows between two locks
+        ww = ww * ((which < 2) & ((take(worn, X, Y) < 0.01) | ~collar_))
+        ww = ww * (~(nape | over)[ok] | (rough[ok] != 1) | (rims[-1] < 0.6))
+        ww = ww * (1 - 0.97 * rims[-1])  # the painter's lamp shines on every edge: the next picture sees the same place without it
         for *mid, reach in L.get("bare", []):  # an end of a lock that would hang in the air
             ww[(which == 1) & (np.linalg.norm(P[ok] - mid, axis=1) < reach)] = 0
         ww = ww * k * up * (np.maximum(part, 0.004) * (1 - hair[ok]) + hair[ok])
@@ -221,39 +263,76 @@ for (ok, col, _, which), tone in zip(seenby, tones):
     col[(which == 0) & (rough[ok] == 0)] *= np.clip(tones[4] / tone, 0.75, 1.3)
 say("skin times", *[(tones[4] / t).round(2) for t in tones])
 
-# The painter's lamp leaves a cold rim on the edge of the skin. In the next picture the same place is no edge, so the rim goes.
-warm = tones[4][2] / tones[4][0]
-for (ok, col, _, _), rim_ in zip(seenby, rims):
-    skin = (rough[ok] == 0) & (rim_ > 0) & (col[:, 0] > 0.12) & (col[:, 0] > 1.15 * col[:, 1])
-    cold = col[skin, 2] / col[skin, 0] / warm
-    s = soft(1.1, 1.5, cold) * (1 - soft(3.2, 4.2, cold)) * rim_[skin]
-    lum = col[skin] @ (0.3, 0.6, 0.1)
-    col[skin] += (np.minimum(lum, tones[4] @ (0.3, 0.6, 0.1) * 1.15)[:, None] * tones[4] / (tones[4] @ (0.3, 0.6, 0.1)) - col[skin]) * s[:, None]
+# The painter's lamp leaves a cold light on the edge of the head, lilac on the skin and blue on the hair. No skin and no hair here is colder than
+# in the middle of the picture, so the cold goes and the light stays. Eyes, and the shine on forehead and nose, are left as they are.
+grey = np.array([0.3, 0.6, 0.1])
+
+
+def no_colder(c, tone, shine):
+    """The same light with no less red in it than the tone has. A shine may go this far from the tone towards white."""
+    c = np.maximum(c, 1e-5)
+    most = tone / tone[0]
+    q = np.minimum(c / c[:, :1], most + (1 - most) * shine)
+    return q * ((c @ grey) / (q @ grey))[:, None]
+
+
+for ok, col, ww, which in seenby:
+    head = P[ok][:, 1] > neck - 0.1
+    skin = (which == 0) & (rough[ok] < 2) & head
+    s = (soft(18, 34, round_[ok]) * (1 - eye[ok]))[skin][:, None]
+    col[skin] += (no_colder(col[skin], tones[4], 0.06) - col[skin]) * s
+    beard = (rough[ok] == 0) & (which == 1) & head & (P[ok][:, 1] < L["head_y"] - 0.02) & ~hairline[ok]
+    col[beard] = no_colder(col[beard], tones[4], 0.25)
+    locks = (which == 1) & ~beard & head
+    if locks.sum() > 100:
+        col[locks] = no_colder(col[locks], np.median(col[locks & (ww > np.quantile(ww[locks], 0.6))], 0), 0.6)
 
 # Cloth ends where the shape says so, in one clean line. Only the neckline is where the pictures of front and back put it.
 of = rough.copy()
-near = (P[:, 1] > min(L["tint"]["collar"][1]) - 0.05) & (abs(P[:, 0]) < 0.12) & ~above
-votes = np.eye(4)[rough] * 0.02
+low_, high_ = min(L["tint"]["collar"][1]) - 0.05, neck + 0.02
+axis = np.array([middle, L["throat"][0][0]])
+about = np.arctan2(abs(P[:, 0] - axis[0]), P[:, 2] - axis[1])  # round the neck: 0 in front
+near = (P[:, 1] > low_) & (P[:, 1] < high_) & (np.hypot(P[:, 0] - axis[0], P[:, 2] - axis[1]) < 0.13)
+yes, no = np.zeros(len(P)), np.zeros(len(P))
+high = P[:, 1] - np.hypot(P[:, 0] - axis[0], P[:, 2] - axis[1])  # falls down the neck and also out over the shoulder, so its lines run smoothly
 for i in (0, 2):
     ok, _, ww, which = seenby[i]
-    votes[np.nonzero(ok)[0], which] += ww
+    w = ww * near[ok] * (M[ok][:, 2] * (1 - i) > 0.2)
+    np.add.at(yes, np.nonzero(ok)[0], w * (which == 0)), np.add.at(no, np.nonzero(ok)[0], w * (which == 2))
+bins, line = np.linspace(0, np.pi, 37), []
+for lo, hi in zip(bins[:-1], bins[1:]):  # the height that parts skin from cloth best
+    q = near & (about >= lo) & (about < hi) & (yes + no > 0)
+    if q.sum() < 200:
+        continue
+    at = np.linspace(*np.quantile(high[q], [0.01, 0.99]), 120)
+    wrong = [yes[q][high[q] < h].sum() + no[q][high[q] >= h].sum() for h in at]
+    line.append(((lo + hi) / 2, at[int(np.argmin(wrong))], (yes[q] + no[q]).sum()))
+line = np.array(line)
+waves = lambda a: np.stack([np.cos(k * a) for k in range(4)], 1)
+fit, w = None, np.sqrt(line[:, 2])
+for _ in range(20):  # a few places are wrong, they must not pull at it
+    fit = np.linalg.lstsq(waves(line[:, 0]) * w[:, None], line[:, 1] * w, rcond=None)[0]
+    w = np.sqrt(line[:, 2]) / np.maximum(abs(waves(line[:, 0]) @ fit - line[:, 1]), 0.002) ** 0.5
+hem = waves(about) @ fit
+say("neckline in front, beside, behind", (waves(np.array([0, np.pi / 2, np.pi])) @ fit).round(3), "off by", np.percentile(abs(waves(line[:, 0]) @ fit - line[:, 1]), [50, 90]).round(4))
+of[near] = np.where(high[near] < hem[near], 2, 0)
 place = np.c_[P, M * 0.02]
-dd, j = cKDTree(place[some]).query(place[near], k=32, workers=2)
-wd = np.exp(-((dd / 0.005) ** 2)) + 1e-9
-of[near] = (votes[some][j] * wd[..., None]).sum(1).argmax(1)
 # The hairline at the temples lies a little differently in the pictures of front and side: one line for all, and it runs smoothly.
 votes = np.zeros((len(P), 2))
-for ok, _, ww, which in seenby[4:]:
-    votes[np.nonzero(ok)[0], (which == 1).astype(int)] += ww
+for (ok, _, ww, which), far in zip(seenby[4:], (0, 0, 0, 1)):  # from behind one sees the ear where the side sees hair
+    votes[np.nonzero(ok)[0], (which == 1).astype(int)] += ww * (soft(130, 160, round_[ok]) if far else 1)
 votes /= np.maximum(votes.sum(1), 1e-9)[:, None]
-dd, j = cKDTree(place[some]).query(place[temple], k=48, workers=2)
+dd, j = cKDTree(place[some]).query(place[hairline], k=48, workers=2)
 wd = np.exp(-((dd / 0.007) ** 2)) + 1e-9
-of[above] = 0
-of[temple] = (votes[some][j] * wd[..., None]).sum(1).argmax(1)
+of[above & ~near] = 0
+of[hairline] = (votes[some][j] * wd[..., None]).sum(1).argmax(1)
+if L.get("nape_drawn"):
+    of[nape] = rough[nape]
+of[hairline] = tidy(np.where(V[:, 1] > neck - 0.02, np.where(above & ~hairline, rough, of)[cKDTree(P).query(V, workers=2)[1]], 2))[nearest][hairline]
 
 # Light and shade run on softly from one picture into the next (over centimetres), only lines change over at once.
 few = np.arange(0, len(P), max(len(P) // 120000, 1))
-kind = np.where(above & ~temple, rough, of)
+kind = np.where(above & ~hairline & ~near, rough, of)
 tree = cKDTree(np.c_[P[few], kind[few]])
 dd, j = tree.query(np.c_[P[few], kind[few]], k=48, workers=2)
 wd = np.exp(-((dd / 0.012) ** 2))[..., None]
@@ -278,7 +357,7 @@ for (ok, col, _, _), q in zip(seenby, lows):
 say("light evened")
 
 for ok, col, ww, which in seenby:
-    ww = ww * np.where(temple[ok], np.where(of[ok] == 1, which != 0, which != 1), above[ok] | (which == of[ok]))
+    ww = ww * np.where(hairline[ok], np.where(of[ok] == 1, which != 0, which != 1), (above[ok] & ~near[ok]) | (which == of[ok]))
     total[ok] += col * ww[:, None]
     cov[ok] += ww
 seen = cov > 1e-7
@@ -291,6 +370,27 @@ dd, j = cKDTree(apart[sub]).query(apart[~seen], k=40, workers=2)
 wd = 1 / (dd + 3e-3) ** 3
 col[~seen] = (col[sub][j] * wd[..., None]).sum(1) / wd.sum(1)[:, None]
 
+# The neck has no lines, only soft light: what the pictures disagree on there is blurred away. Under the hem lies a little shade.
+side_ = np.zeros((500, 400), "f4")  # from the side, a millimetre for each dot
+cv2.fillPoly(side_, [np.array([[1000 * z + 200, 1000 * (y - L["throat"][0][1])] for z, y in L["throat"][1]], int)], 1)
+throat = take(cv2.GaussianBlur(side_, (0, 0), 5), 1000 * P[:, 2] + 200, 1000 * (P[:, 1] - L["throat"][0][1]))
+throat = np.maximum(throat, np.maximum(above * soft(98, 106, round_), lobe * np.where(abs(P[:, 0]) < 0.08, 1, soft(0.02, 0.045, under))))  # so is the skin behind the ear
+throat *= (kind == 0) & (np.hypot(P[:, 0] - axis[0], P[:, 2] - axis[1]) < 0.13)
+q = np.nonzero(throat > 0.01)[0]
+base = q[::5]
+sure = np.clip(cov[base] / np.quantile(cov[base], 0.3), 0.02, 1)
+dd, j = cKDTree(P[base]).query(P[base], k=400, workers=2)
+light = col[base] @ grey
+for _ in range(2):
+    good = np.exp(-(((light[j] - np.median(light[j], 1)[:, None]) / (0.25 * np.median(light[j], 1)[:, None])) ** 2)) * sure[j] * np.exp(-((dd / 0.014) ** 2))
+    even = (col[base][j] * good[..., None]).sum(1) / good.sum(1)[:, None]
+dd, j = cKDTree(P[base]).query(P[q], k=6, workers=2)
+wd = 1 / (dd + 5e-4)
+even = (even[j] * wd[..., None]).sum(1) / wd.sum(1)[:, None]
+col[q] += (even - col[q]) * throat[q][:, None]
+shade = near & (kind == 0)
+col[shade] *= (1 - 0.35 * np.exp(-(np.maximum(high[shade] - hem[shade], 0) / 0.005)))[:, None]
+
 img = np.zeros((N * N, 3))
 img[hit] = scr(np.clip(col, 0, 1))
 img = (img.reshape(N, N, 3) * 255 + 0.5).astype("u1")
@@ -300,5 +400,6 @@ m = m.reshape(N, N)
 ix = distance_transform_edt(1 - m, return_distances=False, return_indices=True)
 img = img[ix[0], ix[1]]
 Image.fromarray(img).save(WORK / f"fig_{key}.png")
-np.savez(WORK / f"fig_{key}.npz", v=v2.astype("f4"), n=n2.astype("f4"), f=fi.astype("i4"), uv=uv.astype("f4"))
+collar = np.array([axis[1], hem.max()])  # the shirt ends below it, measured as `high` is
+np.savez(WORK / f"fig_{key}.npz", collar=collar, v=v2.astype("f4"), n=n2.astype("f4"), f=fi.astype("i4"), uv=uv.astype("f4"))
 say("done")
