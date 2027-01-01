@@ -128,9 +128,11 @@ class _CallNextState extends ConsumerState<CallNext> with Busy {
   Widget build(BuildContext context) {
     final w = context.words, day = ref.watch(deskProvider).requireValue;
     final d = day.doctors.firstWhere((d) => d.id == widget.line), next = day.next(d);
-    return EmdButton.secondary(
+    return EmdButton(
       next == null ? w.deskNobodyNext : w.deskCall(next.id),
       icon: EmdIcons.volumeUp,
+      // a computer shows one for each room, beside the violet key of the page
+      kind: context.wide ? ButtonKind.secondary : ButtonKind.primary,
       wide: true,
       onPressed: next == null || busy ? null : () => _call(d, next),
     );

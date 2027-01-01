@@ -22,13 +22,16 @@ class Act {
 /// One column of a page on a computer. On a phone the columns follow one another.
 @immutable
 class Pane {
-  const Pane(this.children, {this.flex = 1, this.width, this.phone = true, this.foot = const []});
+  const Pane(this.children, {this.flex = 1, this.width, this.phone = true, this.foot = const [], this.stays = false});
   final List<Widget> children, foot;
   final int flex;
   final double? width;
 
   /// Left out on a phone: there it is a page of its own.
   final bool phone;
+
+  /// A place of the menu on a phone: the [foot] stays above the menu instead of scrolling along. For what is pressed all day.
+  final bool stays;
 }
 
 /// The page of someone at work: its name, the numbers of the day, what to do, and one to three panes. It loads, fails and is empty the
@@ -129,8 +132,8 @@ class CarePage<T> extends StatelessWidget {
         if (a != main) a,
     ];
     final foot = [
-      if (!root)
-        for (final p in shown) ...p.foot,
+      for (final p in shown)
+        if (!root || p.stays) ...p.foot,
       if (main != null) EmdButton(main.words, icon: main.icon, onPressed: main.onPressed),
     ];
     final bell = root && context.isFirstPlace;
@@ -154,7 +157,7 @@ class CarePage<T> extends StatelessWidget {
         for (final (i, p) in shown.indexed) ...[
           if (i > 0) const Gap.slab(),
           ...p.children,
-          if (root && p.foot.isNotEmpty) ...[const Gap.slab(), ...p.foot],
+          if (root && !p.stays && p.foot.isNotEmpty) ...[const Gap.slab(), ...p.foot],
         ],
       ],
     );

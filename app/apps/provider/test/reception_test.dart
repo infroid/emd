@@ -7,6 +7,7 @@ import 'package:emd_provider/shared/money_book.dart';
 import 'package:emd_provider/shared/queue.dart';
 import 'package:emd_provider/shared/role.dart';
 import 'package:emd_test/emd_test.dart';
+import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
 
 /// What must never go wrong at the desk: the right person, one token each, private stays private, nobody who owes or feels worse is lost.
@@ -181,5 +182,17 @@ void main() {
       await phone.wait();
       expect(phone.page, 'fdToday');
     });
+  });
+
+  testWidgets('the next one is called without a scroll', (tester) async {
+    final phone = await openPhone(
+      tester,
+      ProviderApp(role: StaffRole.desk, first: '/desk'),
+      size: const Size(390, 844),
+    );
+    final call = find.widgetWithText(EmdButton, 'Call A12'), menu = find.byType(EmdTabBar);
+    expect(tester.getRect(call).bottom, lessThanOrEqualTo(tester.getRect(menu).top));
+    await phone.press('Call A12');
+    expect(find.text('Call A13'), findsOneWidget);
   });
 }
