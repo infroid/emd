@@ -55,6 +55,28 @@ void main() {
     expect(side('weight', 300), isNull, reason: 'no published limit, so the app says nothing');
   });
 
+  test('what needs a look: danger first, then the furthest off its target, values of a lab after own ones, then late check-ups', () {
+    const sugar = Target(low: 80, high: 110), pressure = Target(high: 130, secondHigh: 85), d = Target(low: 30);
+    final all = [
+      state('footCheck', [(460, 1, null)]),
+      state('vitaminD', [(60, 18, null)], target: d),
+      state('glucose', [(0, 112, null)], target: sugar),
+      state('weight', [(40, 78, null)]),
+      state('bp', [(0, 150, 84)], target: pressure),
+      state('oxygen', [(0, 88, null)]),
+      state('hr', [(0, 72, null)]),
+      state('eyeCheck', [(20, 1, null)]),
+    ];
+    expect(
+      [for (final m in needLook(all)) m.measure.id],
+      ['oxygen', 'bp', 'glucose', 'vitaminD', 'footCheck'],
+      reason: 'an old weight is no alert, a check-up in time neither',
+    );
+    expect(state('glucose', [(0, 100, null)], target: sugar).beyond, 0);
+    expect(state('glucose', [(0, 72, null)], target: sugar).beyond, closeTo(.1, .001));
+    expect(state('bp', [(0, 120, 102)], target: pressure).beyond, closeTo(.2, .001), reason: 'the second number counts too');
+  });
+
   test('a danger counts without a target and for half a day, and not for a heart that a watch counted', () {
     expect(state('glucose', [(0, 62, null)]).look, Look.off);
     expect(state('glucose', [(0, 62, null)]).offInARow, 0, reason: 'there is no target to be off');

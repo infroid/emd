@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:emd_api/emd_api.dart' show Day;
 
 import '../india_time.dart';
@@ -74,6 +76,16 @@ class MeasureNow {
   }
 
   bool get off => danger != null || alerts && (against == Against.above || against == Against.below);
+
+  /// How far the last value lies outside its target, as a share of the end it passed: 0.02 for 112 where 110 is the most. 0 inside, and
+  /// without a target.
+  double get beyond {
+    final t = target, r = last;
+    if (t == null || !t.isBand || r == null) return 0;
+    double past(num? value, num? end, {bool under = false}) =>
+        value == null || end == null || end == 0 ? 0 : (under ? end - value : value - end) / end.abs();
+    return [0.0, past(r.value, t.high), past(r.low, t.secondHigh), past(r.value, t.low, under: true)].reduce(math.max);
+  }
 
   /// An alert stays an alert, even when the value is old. A check-up has a day and no target: done in time it is fine.
   Look get look => off
@@ -163,5 +175,21 @@ class TopicNow {
   List<MeasureNow> get never => [
     for (final m in measures)
       if (m.last == null) m,
+  ];
+}
+
+/// What needs a look, the most urgent first: beyond a published limit, the newest in front. Then what the person measures and lies outside
+/// its target, the furthest in front, and after it the same for values of a lab. Then a check-up that is late, the latest in front.
+/// An old reading is not in it, it only says how old it is. Nor is a late dose, which stands on Home in red. The order is for a clinician
+/// to confirm.
+List<MeasureNow> needLook(Iterable<MeasureNow> measures) {
+  List<MeasureNow> sorted(bool Function(MeasureNow) fits, Comparator<MeasureNow> by) =>
+      measures.where(fits).toList()..sort(by);
+  int further(MeasureNow a, MeasureNow b) => b.beyond.compareTo(a.beyond);
+  return [
+    ...sorted((m) => m.danger != null, (a, b) => b.last!.at.compareTo(a.last!.at)),
+    ...sorted((m) => m.off && m.danger == null && !m.measure.fromLab, further),
+    ...sorted((m) => m.off && m.danger == null && m.measure.fromLab, further),
+    ...sorted((m) => m.measure.topic == Topic.checks && m.old, (a, b) => a.last!.at.compareTo(b.last!.at)),
   ];
 }

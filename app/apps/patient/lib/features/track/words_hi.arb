@@ -11,7 +11,6 @@
   "trackSources": "डेटा कहाँ से आता है",
   "trackPlan": "क्या मापना है",
   "trackNotChecked": "देखा नहीं गया",
-  "trackDosesLate": "{n, plural, =1{1 खुराक देर से} other{{n} खुराकें देर से}}",
   "trackTopic": "{topic, select, glucose{शुगर} checks{चेक-अप} heart{दिल} sleep{नींद} move{चलना-फिरना} body{शरीर} food{खाना} mind{मन} breath{साँस} medicines{दवाएँ} labs{जाँचें} symptoms{लक्षण} cycle{माहवारी} other{{topic}}}",
   "trackAddReport": "लैब रिपोर्ट जोड़ें",
   "trackNever": "अभी तक मापा नहीं",
@@ -116,12 +115,8 @@
   "trackStopAsk": "{name} के साथ साझा करना बंद करें?",
   "trackStopped": "साझा करना बंद हुआ",
   "trackAim": "लक्ष्य {aim}",
-  "trackLooks": "{all} में से {n} विषयों पर ध्यान दें",
-  "trackToLookAt": "पर ध्यान दें",
-  "trackNoLook": "ध्यान देने को कुछ नहीं",
   "trackDoctorPage": "डॉक्टर के लिए एक पन्ना",
   "trackRecords": "रिकॉर्ड",
-  "trackLateCheck": "{name} में देरी",
   "trackLastNight": "कल रात",
   "trackFrom": "{source, select, watch{आपकी घड़ी से} phone{इस फ़ोन से} meter{आपके शुगर मीटर से} scale{आपकी वज़न मशीन से} cuff{आपकी बीपी मशीन से} lab{लैब रिपोर्ट से} clinic{डॉक्टर के यहाँ से} person{आपने लिखा} other{{source}}}",
   "trackInside": "{all} में से {n} लक्ष्य के अंदर",
@@ -143,5 +138,9 @@
   "trackAllReadings": "आपकी सभी माप",
   "trackQuestions": "3 छोटे सवाल",
   "trackMedicines": "आपकी दवाएँ",
-  "trackResearch": "शोध"
+  "trackResearch": "शोध",
+  "trackNeedLook": "ध्यान दें",
+  "trackLatest": "नई माप",
+  "trackTopics": "विषय",
+  "trackAll": "सभी"
 }

@@ -555,6 +555,7 @@ class _RingsPage extends StatelessWidget {
         RingItem('Metformin', sub: '9 PM', obj: Obj.pillbottle, onPressed: _nothing),
         RingItem('Glucose', number: '118', unit: 'mg/dL', tone: RingPart.watch, onPressed: _nothing),
         RingItem('Heart rate', number: '72', unit: 'bpm', onPressed: _nothing),
+        RingItem('Your health', sub: '3 to look at', alert: Tone.warn, obj: Obj.heartmonitor, onPressed: _nothing),
         RingItem('Steps', number: '4,210', onPressed: _nothing),
         RingItem('Heart', sub: '76', subTone: Tone.muted, tone: RingPart.watch, obj: Obj.heart, onPressed: _nothing),
       ]),

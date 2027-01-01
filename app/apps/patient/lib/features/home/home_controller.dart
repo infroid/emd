@@ -53,16 +53,13 @@ final nextStepProvider = Provider.autoDispose<NextStep?>((ref) {
 final offersReadsProvider = Provider.autoDispose<bool>((ref) {
   if (ref.watch(readTopicsProvider) != null || ref.watch(isAdultProvider).value != true) return false;
   if (ref.watch(nextStepProvider) != null) return false;
-  return ref.watch(homeReadingsProvider).isNotEmpty || (ref.watch(currentMedicinesProvider)?.isNotEmpty ?? false);
+  return ref.watch(anyReadingProvider) || (ref.watch(currentMedicinesProvider)?.isNotEmpty ?? false);
 });
 
-/// The readings for Home: every one off its target, and with the heart at least two.
-final homeReadingsProvider = Provider.autoDispose<List<MeasureNow>>((ref) {
-  final all = [for (final topic in ref.watch(topicsProvider)) ...topic.measured]
-      .where((m) => m.measure.scale != null && !m.measure.fromLab);
-  final off = all.where((m) => m.off), heart = all.where((m) => !m.off && m.measure.topic == Topic.heart);
-  return [...off, ...heart.take(2 - off.length.clamp(0, 2))];
-});
+/// Whether "Your health" has anything to show yet: a reading, or a value of a lab.
+final anyReadingProvider = Provider.autoDispose<bool>(
+  (ref) => ref.watch(topicsProvider).any((topic) => topic.measured.isNotEmpty),
+);
 
 /// The morning brief as a message of the day. The phone makes it, so the server does not list it. Null: it is still too early, it is
 /// switched off, the person is a child, or there is nothing yet that it could tell.

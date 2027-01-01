@@ -4016,6 +4016,17 @@ class AppWordsHi extends AppWords {
   String get homeReadOffer => 'आपके लिए छोटे लेख';
 
   @override
+  String homeLooks(int n) {
+    return '$n पर ध्यान दें';
+  }
+
+  @override
+  String homeDanger(String name, String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'low': 'कम', 'other': 'ज़्यादा'});
+    return '$name $_temp0';
+  }
+
+  @override
   String get insuranceTitle => 'बीमा';
 
   @override
@@ -8774,12 +8785,6 @@ class AppWordsHi extends AppWords {
   String get trackNotChecked => 'देखा नहीं गया';
 
   @override
-  String trackDosesLate(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n खुराकें देर से', one: '1 खुराक देर से');
-    return '$_temp0';
-  }
-
-  @override
   String trackTopic(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
       'glucose': 'शुगर',
@@ -9212,26 +9217,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String trackLooks(int n, int all) {
-    return '$all में से $n विषयों पर ध्यान दें';
-  }
-
-  @override
-  String get trackToLookAt => 'पर ध्यान दें';
-
-  @override
-  String get trackNoLook => 'ध्यान देने को कुछ नहीं';
-
-  @override
   String get trackDoctorPage => 'डॉक्टर के लिए एक पन्ना';
 
   @override
   String get trackRecords => 'रिकॉर्ड';
-
-  @override
-  String trackLateCheck(String name) {
-    return '$name में देरी';
-  }
 
   @override
   String get trackLastNight => 'कल रात';
@@ -9323,6 +9312,18 @@ class AppWordsHi extends AppWords {
 
   @override
   String get trackResearch => 'शोध';
+
+  @override
+  String get trackNeedLook => 'ध्यान दें';
+
+  @override
+  String get trackLatest => 'नई माप';
+
+  @override
+  String get trackTopics => 'विषय';
+
+  @override
+  String get trackAll => 'सभी';
 
   @override
   String get visitsBook => 'मुलाकात बुक करें';

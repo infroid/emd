@@ -79,5 +79,7 @@
   "homeRxMedicines": "{n, plural, =1{1 दवा} other{{n} दवाएँ}}",
   "homeClinicCode": "मेरे पास क्लिनिक का कोड है",
   "homeRead": "आज का लेख",
-  "homeReadOffer": "आपके लिए छोटे लेख"
+  "homeReadOffer": "आपके लिए छोटे लेख",
+  "homeLooks": "{n} पर ध्यान दें",
+  "homeDanger": "{name} {side, select, low{कम} other{ज़्यादा}}"
 }

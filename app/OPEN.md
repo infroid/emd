@@ -68,6 +68,9 @@ What a person has to decide or check before real patients use the apps. Clinical
 - The scores out of 100 for parts of the body. The server leaves `score` and `state` out until a clinician has approved how they are worked
   out, so the app shows the values of the lab only (`MockSwitches.scores` shows them in a test).
 - Which lab results count as "needs a look", and which reading belongs to which body part.
+- The order of "To look at" on top of Your health, and when its key on Home lights up (`needLook` in emd_core): a dangerous reading first, then
+  the person's own readings that lie furthest past their target, then values of the lab, then check-ups that are late. An old reading and a late
+  dose do not light it up.
 - What counts as better or slipped in a week: three values in each week, a change of 1.5 percent.
 - Medicines: the tables of forms, units and ways to take (`medicine_forms.dart`), the usual times 8 AM, 1 PM, 6 PM, 9 PM, whether the first day starts with the next dose, inhalers and injections counted by one for each dose.
 - Reminders go off when a medicine is marked as finished, and stay on after a course that was not.

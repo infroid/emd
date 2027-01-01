@@ -43,12 +43,6 @@ Look? _dosesLook(DoseDay? day) => day == null
 
 int _late(DoseDay day) => day.plan.where((d) => day.stateOf(d) == DoseState.overdue).length;
 
-/// Doses of today that are late. Null: the medicines could not be loaded, so nobody knows.
-final lateDosesProvider = Provider.autoDispose<int?>((ref) {
-  final day = ref.watch(doseDayProvider).value;
-  return day == null ? null : _late(day);
-});
-
 /// The measure in front of a topic: what is off its target, then what is old, then the most used. Null for check-ups and symptoms, which
 /// stand side by side, and while there is no value.
 MeasureNow? heroOf(TopicNow t) {
@@ -58,6 +52,16 @@ MeasureNow? heroOf(TopicNow t) {
       all.where((m) => m.look == Look.old).firstOrNull ??
       all.firstOrNull;
 }
+
+/// The last value of each topic that has nothing to look at, those that are old in front. Tests stand under their own key.
+final latestProvider = Provider.autoDispose<List<MeasureNow>>((ref) {
+  final look = {for (final m in ref.watch(needLookProvider)) m.measure.topic};
+  final all = [
+    for (final t in ref.watch(topicsProvider))
+      if (t.topic != Topic.labs && !look.contains(t.topic)) ?heroOf(t),
+  ];
+  return [...all.where((m) => m.look == Look.old), ...all.where((m) => m.look != Look.old)];
+});
 
 /// The topic with this name, as an address spells it.
 Topic? topicOf(String id) => Topic.values.asNameMap()[id];

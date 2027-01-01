@@ -6089,6 +6089,18 @@ abstract class AppWords {
   /// **'Short reads for you'**
   String get homeReadOffer;
 
+  /// No description provided for @homeLooks.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to look at'**
+  String homeLooks(int n);
+
+  /// No description provided for @homeDanger.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {side, select, low{low} other{high}}'**
+  String homeDanger(String name, String side);
+
   /// No description provided for @insuranceTitle.
   ///
   /// In en, this message translates to:
@@ -13217,12 +13229,6 @@ abstract class AppWords {
   /// **'Not checked'**
   String get trackNotChecked;
 
-  /// No description provided for @trackDosesLate.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, =1{1 dose late} other{{n} doses late}}'**
-  String trackDosesLate(int n);
-
   /// No description provided for @trackTopic.
   ///
   /// In en, this message translates to:
@@ -13847,24 +13853,6 @@ abstract class AppWords {
   /// **'target {aim}'**
   String trackAim(String aim);
 
-  /// No description provided for @trackLooks.
-  ///
-  /// In en, this message translates to:
-  /// **'{n} of {all} topics need a look'**
-  String trackLooks(int n, int all);
-
-  /// No description provided for @trackToLookAt.
-  ///
-  /// In en, this message translates to:
-  /// **'to look at'**
-  String get trackToLookAt;
-
-  /// No description provided for @trackNoLook.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing to look at'**
-  String get trackNoLook;
-
   /// No description provided for @trackDoctorPage.
   ///
   /// In en, this message translates to:
@@ -13876,12 +13864,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Records'**
   String get trackRecords;
-
-  /// No description provided for @trackLateCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} late'**
-  String trackLateCheck(String name);
 
   /// No description provided for @trackLastNight.
   ///
@@ -14014,6 +13996,30 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Research'**
   String get trackResearch;
+
+  /// No description provided for @trackNeedLook.
+  ///
+  /// In en, this message translates to:
+  /// **'To look at'**
+  String get trackNeedLook;
+
+  /// No description provided for @trackLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get trackLatest;
+
+  /// No description provided for @trackTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Topics'**
+  String get trackTopics;
+
+  /// No description provided for @trackAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get trackAll;
 
   /// No description provided for @visitsBook.
   ///

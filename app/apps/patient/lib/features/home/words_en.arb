@@ -275,5 +275,24 @@
   },
   "homeClinicCode": "I have a code from my clinic",
   "homeRead": "Today’s read",
-  "homeReadOffer": "Short reads for you"
+  "homeReadOffer": "Short reads for you",
+  "homeLooks": "{n} to look at",
+  "@homeLooks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDanger": "{name} {side, select, low{low} other{high}}",
+  "@homeDanger": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  }
 }

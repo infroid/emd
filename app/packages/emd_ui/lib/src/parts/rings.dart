@@ -55,6 +55,7 @@ class EmdMiniDial extends StatelessWidget {
     this.pressed = false,
     this.flat = false,
     this.raised = false,
+    this.alert,
     this.label,
   });
 
@@ -66,7 +67,8 @@ class EmdMiniDial extends StatelessWidget {
       size = 54,
       pressed = false,
       flat = false,
-      raised = false;
+      raised = false,
+      alert = null;
 
   final RingFill? fill;
   final RingPart tone;
@@ -83,6 +85,9 @@ class EmdMiniDial extends StatelessWidget {
 
   /// It can be pressed, so its disc stands up. Without a ring it looks like any other key.
   final bool raised;
+
+  /// Lights up a key without a ring: something behind it needs a look. Words beside it say what.
+  final Tone? alert;
 
   /// What a screen reader says. Left out inside [EmdRings], where the item has one.
   final String? label;
@@ -109,16 +114,28 @@ class EmdMiniDial extends StatelessWidget {
       child: Center(child: _inside(c, size * .98)),
     );
     if (!raised && !flat) return body;
-    return Relief(
+    final lit = switch (alert) {
+      null => null,
+      Tone.bad => c.red,
+      _ => c.amber,
+    };
+    final key = Relief(
       up: up,
       dent: !up,
       e: 8,
       deep: 4,
       quick: pressed,
-      edge: up ? context.keyEdge : null,
+      edge: lit == null ? (up ? context.keyEdge : null) : BorderSide(color: lit, width: 2.5),
       shape: const ReliefShape.pill(),
-      fill: EmdFill.flat(up ? c.bg : c.well),
+      fill: EmdFill.flat(lit == null ? (up ? c.bg : c.well) : Color.alphaBlend(lit.withValues(alpha: .16), c.bg)),
       child: body,
+    );
+    if (lit == null) return key;
+    return Stack(
+      children: [
+        key,
+        Positioned(top: 0, right: 0, child: AlertDot(lit)),
+      ],
     );
   }
 
@@ -205,6 +222,23 @@ class EmdMiniDial extends StatelessWidget {
   }
 }
 
+/// The dot on a key that lights up, with a rim in the colour of the sheet.
+class AlertDot extends StatelessWidget {
+  const AlertDot(this.color, {super.key});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 20,
+    height: 20,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: color,
+      border: Border.all(color: context.c.bg, width: 3),
+    ),
+  );
+}
+
 /// One of [EmdRings].
 @immutable
 class RingItem {
@@ -219,6 +253,7 @@ class RingItem {
     this.icon,
     this.fill,
     this.tone = RingPart.done,
+    this.alert,
     this.onPressed,
     this.say,
   });
@@ -237,6 +272,9 @@ class RingItem {
   final EmdIcon? icon;
   final RingFill? fill;
   final RingPart tone;
+
+  /// The key lights up, because something behind it needs a look: [Tone.warn], or [Tone.bad] for what cannot wait. [sub] has to say what.
+  final Tone? alert;
   final VoidCallback? onPressed;
 
   /// The spoken name, with all that the picture says.
@@ -273,6 +311,7 @@ class _Ring extends StatelessWidget {
     final c = context.c,
         tone =
             item.subTone ??
+            item.alert ??
             switch (item.tone) {
               RingPart.late => Tone.bad,
               RingPart.watch => Tone.warn,
@@ -290,6 +329,7 @@ class _Ring extends StatelessWidget {
           size: size,
           pressed: down,
           raised: item.onPressed != null,
+          alert: item.alert,
         ),
         const SizedBox(height: 10),
         Text(

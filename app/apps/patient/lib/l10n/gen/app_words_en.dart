@@ -4065,6 +4065,17 @@ class AppWordsEn extends AppWords {
   String get homeReadOffer => 'Short reads for you';
 
   @override
+  String homeLooks(int n) {
+    return '$n to look at';
+  }
+
+  @override
+  String homeDanger(String name, String side) {
+    String _temp0 = intl.Intl.selectLogic(side, {'low': 'low', 'other': 'high'});
+    return '$name $_temp0';
+  }
+
+  @override
   String get insuranceTitle => 'Insurance';
 
   @override
@@ -8871,12 +8882,6 @@ class AppWordsEn extends AppWords {
   String get trackNotChecked => 'Not checked';
 
   @override
-  String trackDosesLate(int n) {
-    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n doses late', one: '1 dose late');
-    return '$_temp0';
-  }
-
-  @override
   String trackTopic(String topic) {
     String _temp0 = intl.Intl.selectLogic(topic, {
       'glucose': 'Glucose',
@@ -9320,26 +9325,10 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String trackLooks(int n, int all) {
-    return '$n of $all topics need a look';
-  }
-
-  @override
-  String get trackToLookAt => 'to look at';
-
-  @override
-  String get trackNoLook => 'Nothing to look at';
-
-  @override
   String get trackDoctorPage => 'One page for your doctor';
 
   @override
   String get trackRecords => 'Records';
-
-  @override
-  String trackLateCheck(String name) {
-    return '$name late';
-  }
 
   @override
   String get trackLastNight => 'last night';
@@ -9431,6 +9420,18 @@ class AppWordsEn extends AppWords {
 
   @override
   String get trackResearch => 'Research';
+
+  @override
+  String get trackNeedLook => 'To look at';
+
+  @override
+  String get trackLatest => 'Latest';
+
+  @override
+  String get trackTopics => 'Topics';
+
+  @override
+  String get trackAll => 'All';
 
   @override
   String get visitsBook => 'Book a visit';
