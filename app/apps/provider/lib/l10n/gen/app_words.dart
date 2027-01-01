@@ -3854,13 +3854,13 @@ abstract class AppWords {
   /// No description provided for @deskCallWhy.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}'**
+  /// **'{kind, select, worse{Feels worse, day {about}} late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}'**
   String deskCallWhy(String kind, Object about);
 
   /// No description provided for @deskCallSay.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}'**
+  /// **'{kind, select, worse{“The doctor knows and calls you back. How are you now?”} late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}'**
   String deskCallSay(String kind, Object about);
 
   /// No description provided for @deskNoAnswer.
@@ -4456,6 +4456,24 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Check the scheme card.'**
   String get deskSchemeWhat;
+
+  /// No description provided for @deskOpenToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {token}'**
+  String deskOpenToken(Object token);
+
+  /// No description provided for @deskDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 person owes} other{{n} people owe}}'**
+  String deskDueToday(num n);
+
+  /// No description provided for @deskDueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody owes anything'**
+  String get deskDueNone;
 
   /// No description provided for @entryApp.
   ///
@@ -5062,6 +5080,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Ask the manager'**
   String get entryAskManager;
+
+  /// No description provided for @entryPinWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Five wrong tries. Wait {n} seconds.'**
+  String entryPinWait(Object n);
 
   /// No description provided for @hospitalLeaving.
   ///

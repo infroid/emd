@@ -15,6 +15,7 @@ class Token {
   const Token(
     this.id,
     this.name, {
+    this.person = '',
     this.at,
     this.why = '',
     this.state = TokenState.waiting,
@@ -32,6 +33,9 @@ class Token {
 
   /// "A12": the letter of the doctor and a number. The only thing that is shown and called out in public.
   final String id, name, why;
+
+  /// The id of the person in the list of patients. Two people can have one name. Empty: not in the list.
+  final String person;
 
   /// Minutes since midnight. Null: walked in.
   final int? at;
@@ -59,6 +63,9 @@ class Token {
   final bool unwell;
 
   String get line => id[0];
+
+  /// What stands in lists and books that others read.
+  String get shown => private ? id : name;
   bool get here => const {TokenState.waiting, TokenState.called}.contains(state);
   int get total => fee + extras.fold<int>(0, (n, e) => n + e.$2) - less;
   int get paid => got ?? total;
@@ -71,6 +78,7 @@ class Token {
       Token(
         id,
         name,
+        person: person,
         at: at,
         why: why,
         state: state ?? this.state,
@@ -146,6 +154,18 @@ class DeskDay {
       if (t.state != TokenState.inside && t.state != TokenState.done) t,
   ];
 
+  /// Everybody who is done and has left without paying all of it.
+  List<Token> owing(DoctorLine d) => [
+    for (final t in of(d))
+      if (t.state == TokenState.done && t.owes) t,
+  ];
+
+  /// What somebody has open today. One token for each doctor, never two.
+  List<Token> openOf(String person) => [
+    for (final t in tokens)
+      if (person.isNotEmpty && t.person == person && t.state != TokenState.done) t,
+  ];
+
   /// Who is called next: the first one who is in the waiting room.
   Token? next(DoctorLine d) => of(d).where((t) => t.here).firstOrNull;
   int waiting(DoctorLine d) => of(d).where((t) => t.here).length;
@@ -207,19 +227,19 @@ class DeskKeeper extends SampleDesk<DeskDay> {
 
   @override
   DeskDay filled() => const DeskDay(_doctors, [
-    Token('A11', 'Vikas Shinde', at: _h12 + 40, state: TokenState.inside),
-    Token('A12', 'Meena Joshi', at: _h12 + 50, why: 'Follow-up'),
-    Token('A13', 'Farhan Qureshi', why: 'Fever', got: 0),
-    Token('A14', 'Lata Pawar', at: _h13, why: 'BP, sugar'),
-    Token('A15', 'Sushma Kadam', at: _h13 + 10, why: 'Report', state: TokenState.booked, got: 0),
-    Token('B6', 'Neha Kale', at: _h12 + 10, state: TokenState.inside),
-    Token('B7', 'Sameer Gaikwad', at: _h12 + 25, why: 'Rash'),
-    Token('B8', 'Anita Bhosale', at: _h12 + 40, why: 'Review'),
+    Token('A11', 'Vikas Shinde', person: 'vikas', at: _h12 + 40, state: TokenState.inside),
+    Token('A12', 'Meena Joshi', person: 'meena', at: _h12 + 50, why: 'Follow-up'),
+    Token('A13', 'Farhan Qureshi', person: 'farhan', why: 'Fever', got: 0),
+    Token('A14', 'Lata Pawar', person: 'lata', at: _h13, why: 'BP, sugar'),
+    Token('A15', 'Sushma Kadam', person: 'sushma', at: _h13 + 10, why: 'Report', state: TokenState.booked, got: 0),
+    Token('B6', 'Neha Kale', person: 'neha', at: _h12 + 10, state: TokenState.inside),
+    Token('B7', 'Sameer Gaikwad', person: 'sameer', at: _h12 + 25, why: 'Rash'),
+    Token('B8', 'Anita Bhosale', person: 'anita', at: _h12 + 40, why: 'Review'),
     Token('B9', 'Private visit', at: _h12 + 55, private: true),
-    Token('C8', 'Aarohi Patil', at: _h12 + 45, state: TokenState.inside, fee: 600),
-    Token('C9', 'Kabir Sawant', at: _h12 + 55, why: 'Vaccine', got: 0, fee: 600),
-    Token('C10', 'Ishaan Rao', why: 'Cough', got: 0, fee: 600),
-    Token('C5', 'Tara Mane', at: _h11 + 50, why: 'Review', state: TokenState.late, calls: 2, fee: 600),
+    Token('C8', 'Aarohi Patil', person: 'aarohi', at: _h12 + 45, state: TokenState.inside, fee: 600),
+    Token('C9', 'Kabir Sawant', person: 'kabir', at: _h12 + 55, why: 'Vaccine', got: 0, fee: 600),
+    Token('C10', 'Ishaan Rao', person: 'ishaan', why: 'Cough', got: 0, fee: 600),
+    Token('C5', 'Tara Mane', person: 'tara', at: _h11 + 50, why: 'Review', state: TokenState.late, calls: 2, fee: 600),
   ]);
 
   @override
@@ -253,7 +273,7 @@ class DeskKeeper extends SampleDesk<DeskDay> {
   Future<void> pay(String id, int rupees, PayWay way, {required Firm firm, required String by}) async {
     final t = state.requireValue.tokens.firstWhere((t) => t.id == id);
     await change((day) => day.withToken(id, (t) => t.copyWith(got: t.paid + rupees)));
-    await ref.read(moneyProvider(firm).notifier).take(t.name, t.why, rupees, way, by: by, no: t.id);
+    await ref.read(moneyProvider(firm).notifier).take(t.shown, t.why, rupees, way, by: by, no: t.id);
   }
 
   Future<void> discount(String id, int rupees) => change((day) => day.withToken(id, (t) => t.copyWith(less: rupees)));
@@ -279,23 +299,29 @@ class DeskKeeper extends SampleDesk<DeskDay> {
   Future<void> runLate(String line, int minutes) =>
       change((day) => DeskDay(day.doctors.withOne((d) => d.id == line, (d) => d.running(minutes)), day.tokens));
 
-  /// Puts somebody at the end of a queue and answers with the token.
+  /// Puts somebody at the end of a queue and answers with the token. Whoever waits for this doctor already keeps the token they have.
   Future<String> add(
     DoctorLine d,
     String name,
     String why, {
     required int fee,
+    String person = '',
     String phone = '',
     int? age,
     String? sex,
+    bool private = false,
   }) async {
     var id = '';
     await change((day) {
+      if (day.openOf(person).where((t) => t.line == d.id).firstOrNull case final t?) {
+        id = t.id;
+        return day;
+      }
       final last = [for (final t in day.of(d)) int.parse(t.id.substring(1))].fold(d.seen, (a, b) => a > b ? a : b);
       id = '${d.id}${last + 1}';
       return DeskDay(day.doctors, [
         ...day.tokens,
-        Token(id, name, why: why, got: 0, fee: fee, phone: phone, age: age, sex: sex),
+        Token(id, name, person: person, why: why, got: 0, fee: fee, phone: phone, age: age, sex: sex, private: private),
       ]);
     });
     return id;

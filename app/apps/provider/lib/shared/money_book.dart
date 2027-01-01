@@ -239,15 +239,19 @@ class MoneyKeeper extends SampleDesk<MoneyBook> {
   );
 
   /// An old debt is paid.
-  Future<void> settle(OpenDue due, PayWay way, {required String by}) => change(
+  /// All of an old debt, or a part: the rest stays open.
+  Future<void> settle(OpenDue due, int rupees, PayWay way, {required String by}) => change(
     (b) => b.copyWith(
       taken: [
-        Taking(due.who, due.what, due.rupees, way, _now, by, no: due.no),
+        Taking(due.who, due.what, rupees, way, _now, by, no: due.no),
         ...b.taken,
       ],
       due: [
         for (final d in b.due)
-          if (d != due) d,
+          if (d != due)
+            d
+          else if (d.rupees > rupees)
+            OpenDue(d.no, d.who, d.what, d.rupees - rupees, d.since, reminded: d.reminded),
       ],
     ),
   );
@@ -293,7 +297,7 @@ final stillDueProvider = Provider.family<AsyncValue<List<OpenDue>>, Firm>((ref, 
     ],
     Firm.clinic => [
       for (final t in ref.watch(deskProvider).value?.tokens ?? const <Token>[])
-        if (t.owes) OpenDue(t.id, t.name, t.why, t.open, today),
+        if (t.owes) OpenDue(t.id, t.shown, t.why, t.open, today),
     ],
     Firm.hospital => [
       for (final b in ref.watch(billsProvider).value ?? const <Bill>[])

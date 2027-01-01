@@ -74,7 +74,7 @@ class _TokenSheetState extends ConsumerState<TokenSheet> with Busy {
           role,
           w.deskVisitToday,
           w.deskCancelled,
-          about: t.name,
+          about: t.shown,
           no: t.id,
           sum: t.paid,
         );
@@ -95,15 +95,15 @@ class _TokenSheetState extends ConsumerState<TokenSheet> with Busy {
     final w = context.words, t = ref.watch(deskProvider).value?.tokens.where((t) => t.id == widget.id).firstOrNull;
     ref.watch(asksProvider(RoleScope.of(context).firm));
     if (t == null) return const SizedBox();
-    final who = ref.watch(peopleProvider).value?.named(t.name);
-    final inside = t.state == TokenState.inside, here = t.here;
+    final who = ref.watch(peopleProvider).value?.where((p) => p.id == t.person).firstOrNull;
+    final inside = t.state == TokenState.inside, here = t.here, left = t.state == TokenState.done;
     return EmdSheet(
       title: '${t.id}, ${t.private ? w.deskPrivate : t.name}',
       sub: t.at == null ? w.deskWalkIn : w.deskBookedFor(context.say.clock(t.at!)),
       foot: [
         if (t.open > 0)
           EmdButton(w.deskTakeFee(context.say.rupees(t.open)), onPressed: () => _open('fdFee'))
-        else if (!here && !inside)
+        else if (!here && !inside && !left)
           EmdButton(
             w.deskArrived,
             onPressed: busy ? null : () => _do(() => _desk.set(t.id, state: TokenState.waiting), w.deskIsHere(t.id)),
@@ -111,7 +111,7 @@ class _TokenSheetState extends ConsumerState<TokenSheet> with Busy {
       ],
       children: [
         EmdKeys([
-          if (!here && !inside && t.open > 0)
+          if (!here && !inside && !left && t.open > 0)
             KeyItem(
               w.deskHere,
               icon: EmdIcons.personCheck,
@@ -128,7 +128,7 @@ class _TokenSheetState extends ConsumerState<TokenSheet> with Busy {
           if (t.state == TokenState.late)
             KeyItem(w.deskNewTime, icon: EmdIcons.calendar4, onPressed: () => _newTime(who)),
           KeyItem(w.callVerb, icon: EmdIcons.telephone, onPressed: () => context.toast(w.deskCallPretend)),
-          if (!inside) KeyItem(w.deskCancelVisit, icon: EmdIcons.xCircle, onPressed: () => _cancel(t)),
+          if (!inside && !left) KeyItem(w.deskCancelVisit, icon: EmdIcons.xCircle, onPressed: () => _cancel(t)),
         ]),
         const Gap.slab(),
         EmdSlab(

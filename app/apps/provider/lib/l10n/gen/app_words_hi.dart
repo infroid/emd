@@ -2503,6 +2503,7 @@ class AppWordsHi extends AppWords {
   @override
   String deskCallWhy(String kind, Object about) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'worse': 'तबीयत बिगड़ी, दिन $about',
       'late': 'डॉक्टर को देर, बुकिंग $about',
       'tomorrow': 'कल मुलाकात, $about',
       'followUp': 'दिन $about का सवाल',
@@ -2516,6 +2517,7 @@ class AppWordsHi extends AppWords {
   @override
   String deskCallSay(String kind, Object about) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'worse': '“डॉक्टर को पता है, वे आपको फ़ोन करेंगे। अभी कैसी तबीयत है?”',
       'late': '“डॉक्टर को 25 मिनट देर है। थोड़ी देर से आएँगे?”',
       'tomorrow': '“क्या आप कल $about पर आ रहे हैं?”',
       'followUp': '“मुलाकात के बाद तबीयत कैसी है?”',
@@ -2889,6 +2891,19 @@ class AppWordsHi extends AppWords {
 
   @override
   String get deskSchemeWhat => 'योजना कार्ड देखें।';
+
+  @override
+  String deskOpenToken(Object token) {
+    return '$token खोलें';
+  }
+
+  @override
+  String deskDueToday(num n) {
+    return '$n लोगों का बाकी है';
+  }
+
+  @override
+  String get deskDueNone => 'किसी का कुछ बाकी नहीं';
 
   @override
   String get entryApp => 'EMD Clinic';
@@ -3283,6 +3298,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String get entryAskManager => 'मैनेजर से पूछें';
+
+  @override
+  String entryPinWait(Object n) {
+    return 'पाँच बार गलत। $n सेकंड रुकें।';
+  }
 
   @override
   String get hospitalLeaving => 'आज छुट्टी';

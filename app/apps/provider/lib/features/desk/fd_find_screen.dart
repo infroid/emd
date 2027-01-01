@@ -33,9 +33,9 @@ class _FdFindScreenState extends ConsumerState<FdFindScreen> {
       value: ref.watch(peopleProvider),
       retry: () => ref.invalidate(peopleProvider),
       panes: (context, people) {
-        Token? tokenOf(Person p) => tokens.where((t) => t.name == p.name).firstOrNull;
+        Token? tokenOf(Person p) => tokens.where((t) => t.person == p.id && t.state != TokenState.done).firstOrNull;
         final byToken = tokens.where((t) => t.id.toLowerCase() == asked && !t.private).firstOrNull;
-        final found = {if (byToken != null) ?people.named(byToken.name), ...people.matching(_typed)};
+        final found = {...people.where((p) => p.id == byToken?.person), ...people.matching(_typed)};
         final lying = asked.length < 2
             ? const <WardBed>[]
             : [
@@ -45,7 +45,7 @@ class _FdFindScreenState extends ConsumerState<FdFindScreen> {
         final shown = asked.length < 2
             ? [
                 for (final p in people)
-                  if (tokenOf(p) != null) p,
+                  if (!(tokenOf(p)?.private ?? true)) p,
               ].take(4)
             : found;
         return [

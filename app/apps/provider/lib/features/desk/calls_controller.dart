@@ -7,8 +7,10 @@ import '../../shared/money_book.dart';
 import '../../shared/people.dart';
 import '../../shared/sample_desk.dart';
 
-/// Why the desk calls somebody: people without the app hear by phone what the others get as a message.
+/// Why the desk calls somebody: people without the app hear by phone what the others get as a message. [worse] goes before all others: the
+/// patient has said so, and the doctor got it in the same moment.
 enum CallKind {
+  worse(Obj.sad),
   late(Obj.clock),
   tomorrow(Obj.calendar),
   followUp(Obj.chat),
@@ -21,7 +23,7 @@ enum CallKind {
   /// How such a call can end, apart from "no answer".
   List<CallEnd> get ends => switch (this) {
     tomorrow => const [CallEnd.coming, CallEnd.notComing],
-    followUp => const [CallEnd.better, CallEnd.same, CallEnd.worse],
+    worse || followUp => const [CallEnd.better, CallEnd.same, CallEnd.worse],
     missed => const [CallEnd.newTime, CallEnd.reached],
     late || due => const [CallEnd.reached],
   };
@@ -54,7 +56,8 @@ final openCallsProvider = Provider.family<AsyncValue<List<DeskCall>>, Firm>((ref
   return ref.watch(callsProvider).whenData((all) {
     final known = {for (final c in all) c.id};
     return [
-      ...all,
+      ...all.where((c) => c.kind == CallKind.worse),
+      ...all.where((c) => c.kind != CallKind.worse),
       for (final d in due)
         if (d.reminded && !known.contains('due ${d.no}'))
           DeskCall('due ${d.no}', d.who, people.named(d.who)?.phone ?? '', CallKind.due, '₹${d.rupees}'),
@@ -69,7 +72,7 @@ class CallsKeeper extends SampleDesk<List<DeskCall>> {
     DeskCall('2', 'Ramesh Thorat', '90000 02275', CallKind.tomorrow, '10:30 AM'),
     DeskCall('3', 'Usha Naik', '90000 05561', CallKind.tomorrow, '11:00 AM'),
     DeskCall('4', 'Tara Mane', '90000 08842', CallKind.missed, '11:50 AM'),
-    DeskCall('5', 'Dinesh Lokhande', '90000 07718', CallKind.followUp, '3'),
+    DeskCall('5', 'Dinesh Lokhande', '90000 07718', CallKind.worse, '3'),
   ];
   @override
   List<DeskCall> empty() => const [];

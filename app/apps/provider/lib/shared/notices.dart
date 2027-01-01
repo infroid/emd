@@ -40,7 +40,7 @@ enum NoticeKind {
   final Obj obj;
 
   /// It rings at any time, and nobody can switch it off.
-  bool get cannotWait => this == danger || this == call;
+  bool get cannotWait => this == danger || this == call || this == worse;
 }
 
 @immutable

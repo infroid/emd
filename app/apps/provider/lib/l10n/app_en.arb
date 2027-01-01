@@ -1347,14 +1347,14 @@
   "deskNoCalls": "No one to call",
   "deskNoCallsWhat": "People without the app show up here.",
   "deskThenCall": "Then",
-  "deskCallWhy": "{kind, select, late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}",
+  "deskCallWhy": "{kind, select, worse{Feels worse, day {about}} late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}",
   "@deskCallWhy": {
     "placeholders": {
       "kind": {},
       "about": {}
     }
   },
-  "deskCallSay": "{kind, select, late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}",
+  "deskCallSay": "{kind, select, worse{“The doctor knows and calls you back. How are you now?”} late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}",
   "@deskCallSay": {
     "placeholders": {
       "kind": {},
@@ -1484,6 +1484,9 @@
   "deskPolicy": "Policy number",
   "deskPolicyNeeded": "Choose the insurer and write the number",
   "deskSchemeWhat": "Check the scheme card.",
+  "deskOpenToken": "Open {token}",
+  "deskDueToday": "{n, plural, =1{1 person owes} other{{n} people owe}}",
+  "deskDueNone": "Nobody owes anything",
   "entryApp": "EMD Clinic",
   "entryWelcome": "Welcome to work",
   "entryPasskey": "Passkey",
@@ -1591,6 +1594,7 @@
   "entryWrongWhereHint": "Such as Ward 3",
   "entryWrongHow": "What happened",
   "entryAskManager": "Ask the manager",
+  "entryPinWait": "Five wrong tries. Wait {n} seconds.",
   "hospitalLeaving": "Leaving today",
   "hospitalTheatre": "Theatre",
   "hospitalWaste": "Waste round",

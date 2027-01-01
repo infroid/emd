@@ -67,7 +67,7 @@ class _FdFeeScreenState extends ConsumerState<FdFeeScreen> with Busy {
             role,
             '${t.id}, $percent%',
             why,
-            about: t.name,
+            about: t.shown,
             no: t.id,
             sum: less,
           ),

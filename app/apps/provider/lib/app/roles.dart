@@ -96,7 +96,10 @@ final roleApps = <StaffRole, RoleApp>{
     ['hvToday', 'hvAsk', 'dxPatients', 'dxInbox', 'stMe'],
     [..._me, 'hvVisit', 'hvArea', 'hvMoney', ..._consult, ..._patientPages],
   ),
-  StaffRole.desk: const RoleApp(['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'], [..._me, ..._shift, ..._desk]),
+  StaffRole.desk: const RoleApp(
+    ['fdToday', 'fdWeek', 'fdCalls', 'fdClose', 'stMe'],
+    [..._me, ..._shift, ..._desk, 'fdDue'],
+  ),
   StaffRole.hospitalDesk: const RoleApp(
     ['fdToday', 'blStays', 'blBills', 'fdMore', 'stMe'],
     [..._me, ..._shift, ..._desk, 'fdAdmit', 'fdAdmitForm', 'fdWeek', 'fdCalls', ..._bills, 'blClaims', 'blDay'],

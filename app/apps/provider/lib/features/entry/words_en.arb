@@ -99,5 +99,6 @@
   "entryWrongWhere": "Where",
   "entryWrongWhereHint": "Such as Ward 3",
   "entryWrongHow": "What happened",
-  "entryAskManager": "Ask the manager"
+  "entryAskManager": "Ask the manager",
+  "entryPinWait": "Five wrong tries. Wait {n} seconds."
 }

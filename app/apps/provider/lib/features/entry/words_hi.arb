@@ -99,5 +99,6 @@
   "entryWrongWhere": "कहाँ",
   "entryWrongWhereHint": "जैसे वार्ड 3",
   "entryWrongHow": "क्या हुआ",
-  "entryAskManager": "मैनेजर से पूछें"
+  "entryAskManager": "मैनेजर से पूछें",
+  "entryPinWait": "पाँच बार गलत। {n} सेकंड रुकें।"
 }

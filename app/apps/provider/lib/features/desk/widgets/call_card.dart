@@ -74,10 +74,19 @@ class _CallCardState extends ConsumerState<CallCard> with Busy {
         Center(child: EmdObject(c.kind.obj, size: 92)),
         const Gap(),
         Words.title(c.name, center: true),
-        Words.small(w.deskCallWhy(c.kind.name, c.about), center: true),
+        Words.small(
+          w.deskCallWhy(c.kind.name, c.about),
+          center: true,
+          tone: c.kind == CallKind.worse ? Tone.bad : Tone.muted,
+        ),
         const Gap(),
         Words(w.deskCallSay(c.kind.name, c.about), center: true),
         const Gap(),
+        // For a clinician to confirm: when the desk says 112 on the phone.
+        if (c.kind == CallKind.worse) ...[
+          EmdSigns([SignItem(w.deskWorseDanger, icon: EmdIcons.telephone, tone: Tone.bad)]),
+          const Gap(),
+        ],
         EmdButton(
           c.phone.isEmpty ? w.callVerb : '+91 ${c.phone}',
           icon: EmdIcons.telephone,

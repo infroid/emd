@@ -9,7 +9,7 @@ import '../../../shared/queue.dart';
 import '../../../shared/rupees.dart';
 import 'token_sheet.dart';
 
-/// The queue of one doctor: the whole day as one line, who is inside, who comes next.
+/// The queue of one doctor: the whole day as one line, who is inside, who comes next, and who has left without paying.
 class DoctorColumn extends ConsumerWidget {
   const DoctorColumn(this.line, {super.key});
   final String line;
@@ -17,7 +17,10 @@ class DoctorColumn extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, day = ref.watch(deskProvider).requireValue;
-    final d = day.doctors.firstWhere((d) => d.id == line), inside = day.inside(d), queue = day.queue(d);
+    final d = day.doctors.firstWhere((d) => d.id == line),
+        inside = day.inside(d),
+        queue = day.queue(d),
+        owing = day.owing(d);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -35,7 +38,7 @@ class DoctorColumn extends ConsumerWidget {
           EmdSlab(
             children: [
               EmdRow(
-                inside.name,
+                inside.private ? w.deskPrivate : inside.name,
                 lead: TokenBadge(inside, on: true),
                 sub: w.deskInside,
                 subTone: Tone.act,
@@ -49,6 +52,10 @@ class DoctorColumn extends ConsumerWidget {
           EmdEmpty(w.deskNobody, obj: Obj.people)
         else
           EmdSlab(children: [for (final t in queue) TokenRow(t)]),
+        if (owing.isNotEmpty) ...[
+          EmdSection(w.tillDue),
+          EmdSlab(children: [for (final t in owing) TokenRow(t)]),
+        ],
       ],
     );
   }

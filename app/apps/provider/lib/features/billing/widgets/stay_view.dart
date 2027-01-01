@@ -10,9 +10,9 @@ import '../../../shared/leavers.dart';
 import '../../../shared/money_book.dart';
 import '../../../shared/money_sheets.dart';
 import '../../../shared/owner_asks.dart';
+import '../../../shared/pay_sheet.dart';
 import '../../../shared/rupees.dart';
 import '../../../shared/ward.dart';
-import 'pay_sheet.dart';
 
 /// How much of the approval is gone, in twenty parts.
 class UsedBar extends StatelessWidget {

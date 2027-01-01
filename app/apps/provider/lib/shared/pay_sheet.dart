@@ -4,12 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/words.dart';
-import '../../../shared/busy.dart';
-import '../../../shared/money_book.dart';
-import '../../../shared/pay_ways.dart';
-import '../../../shared/role.dart';
-import '../../../shared/rupees.dart';
+import '../app/words.dart';
+import 'busy.dart';
+import 'money_book.dart';
+import 'pay_ways.dart';
+import 'role.dart';
+import 'rupees.dart';
 
 /// Takes money: all of what is [due], or a part. Without a sum that is due, whoever pays says how much.
 class PaySheet extends ConsumerStatefulWidget {

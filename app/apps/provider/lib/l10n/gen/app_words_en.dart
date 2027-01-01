@@ -2535,6 +2535,7 @@ class AppWordsEn extends AppWords {
   @override
   String deskCallWhy(String kind, Object about) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'worse': 'Feels worse, day $about',
       'late': 'Doctor is late, booked $about',
       'tomorrow': 'Visit tomorrow, $about',
       'followUp': 'Question on day $about',
@@ -2548,6 +2549,7 @@ class AppWordsEn extends AppWords {
   @override
   String deskCallSay(String kind, Object about) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'worse': '“The doctor knows and calls you back. How are you now?”',
       'late': '“The doctor is 25 minutes late. Come a little later?”',
       'tomorrow': '“Are you coming tomorrow at $about?”',
       'followUp': '“How are you feeling since the visit?”',
@@ -2922,6 +2924,20 @@ class AppWordsEn extends AppWords {
 
   @override
   String get deskSchemeWhat => 'Check the scheme card.';
+
+  @override
+  String deskOpenToken(Object token) {
+    return 'Open $token';
+  }
+
+  @override
+  String deskDueToday(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n people owe', one: '1 person owes');
+    return '$_temp0';
+  }
+
+  @override
+  String get deskDueNone => 'Nobody owes anything';
 
   @override
   String get entryApp => 'EMD Clinic';
@@ -3317,6 +3333,11 @@ class AppWordsEn extends AppWords {
 
   @override
   String get entryAskManager => 'Ask the manager';
+
+  @override
+  String entryPinWait(Object n) {
+    return 'Five wrong tries. Wait $n seconds.';
+  }
 
   @override
   String get hospitalLeaving => 'Leaving today';

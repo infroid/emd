@@ -39,6 +39,15 @@ class CallsKeeper extends SampleDesk<List<DoctorCall>> {
       'Reshma Pawar',
       _now.subtract(const Duration(minutes: 4)),
     ),
+    // said it when the clinic asked on day 3. It is here at once, also when nobody at the desk has looked.
+    DoctorCall(
+      'phone 5',
+      'Dinesh Lokhande',
+      'Feels worse on day 3',
+      'By phone, +91 90000 07718',
+      'Dinesh Lokhande',
+      _now.subtract(const Duration(minutes: 55)),
+    ),
   ];
   @override
   List<DoctorCall> empty() => const [];

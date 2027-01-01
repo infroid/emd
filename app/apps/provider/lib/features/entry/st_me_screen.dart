@@ -53,7 +53,7 @@ class StMeScreen extends ConsumerWidget {
             if (_settings[role] case final page?)
               EmdRow(w.entrySettings(role.name), icon: EmdIcons.gear, onPressed: () => context.open(page)),
             if (RoleScope.sharesScreen(context))
-              EmdRow(w.entryLock, icon: EmdIcons.lock, onPressed: () => context.open('stPin')),
+              EmdRow(w.entryLock, icon: EmdIcons.lock, onPressed: ref.read(lockedProvider.notifier).lock),
           ],
         ),
         const Gap.slab(),
