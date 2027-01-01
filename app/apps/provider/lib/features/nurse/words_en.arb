@@ -160,6 +160,8 @@
   "nurseLeftAsk": "Has {name} left?",
   "nurseLeftDone": "Bed {no} is being cleaned",
   "nurseLastGiven": "Last given at {time}",
+  "nurseAgainFrom": "Again from {time}",
+  "nurseDayFull": "The most for one day is given",
   "nurseNotYetToday": "Not given yet today",
   "nurseWhenNeeded": "Only when needed",
   "nurseGiveTo": "Hand over to {name}",

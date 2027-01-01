@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/words.dart';
 import '../../../shared/busy.dart';
+import '../../../shared/dose_limits.dart';
 import '../../../shared/doses.dart';
 import '../../../shared/orders.dart';
 import '../../../shared/reason_sheet.dart';
@@ -55,11 +56,7 @@ class _DoseCardState extends ConsumerState<DoseCard> with Busy {
       why = said;
     }
     if (!mounted) return;
-    final now = context.say.now.minuteOfDay, extra = _extra != null;
-    final ok = await attempt(
-      () => extra ? keep.addGiven(d.ended(end, why: why, by: by, at: now)) : keep.end(d, end, why: why, by: by),
-    );
-    if (!ok || !mounted) return;
+    if (!await attempt(() => keep.end(d, end, why: why, by: by)) || !mounted) return;
     context.toast(end == DoseEnd.given ? w.nurseGiven(d.name) : w.nurseNotGiven(d.name));
     setState(() {
       _strip = false;
@@ -69,7 +66,7 @@ class _DoseCardState extends ConsumerState<DoseCard> with Busy {
 
   void _need(WardOrder o) => setState(() {
     _strip = false;
-    _extra = DueDose(widget.bed, o.what, o.dose, context.orderHow(o), 0, obj: o.kind.obj, why: o.whenNeeded);
+    _extra = DueDose(widget.bed, o.what, o.dose, '', 0, obj: o.kind.obj, why: o.whenNeeded, order: o);
   });
 
   @override
@@ -87,11 +84,12 @@ class _DoseCardState extends ConsumerState<DoseCard> with Busy {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           EmdMoment(w.nurseBedDone, obj: Obj.tick, words: b?.name),
-          ..._neededRows(context, needed, all),
+          ..._neededRows(context, needed, all, b?.age),
         ],
       );
     }
-    final late = context.say.now.minuteOfDay - d.at;
+    final now = context.say.now.minuteOfDay, late = now - d.at;
+    final wait = waitFor(d.name, d.strength, all, now, age: b?.age, whenNeeded: d.extra);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -102,11 +100,15 @@ class _DoseCardState extends ConsumerState<DoseCard> with Busy {
         Center(child: EmdObject(d.obj, size: 92)),
         const Gap(),
         Words.title('${d.name} ${d.strength}', center: true),
-        Words(d.how, center: true),
+        Words(d.order == null ? d.how : context.orderHow(d.order!), center: true),
         if (_extra != null)
           Words.small(_lastGiven(context, d.name, all), center: true)
         else if (late > 0)
           Words.small(w.nurseLateBy(late), center: true),
+        if (wait != null) ...[
+          const Gap.s(),
+          EmdStateLine(_waits(context, wait), icon: EmdIcons.exclamationTriangle, tone: Tone.warn),
+        ],
         const Gap.slab(),
         EmdSlab(
           children: [
@@ -124,7 +126,7 @@ class _DoseCardState extends ConsumerState<DoseCard> with Busy {
         EmdButton(
           w.nurseGivenNow,
           wide: true,
-          onPressed: _wrist && _strip && !busy ? () => _end(d, DoseEnd.given) : null,
+          onPressed: _wrist && _strip && wait == null && !busy ? () => _end(d, DoseEnd.given) : null,
         ),
         const Gap(),
         if (_extra != null)
@@ -134,38 +136,50 @@ class _DoseCardState extends ConsumerState<DoseCard> with Busy {
             EmdButton.quiet(w.nurseHold, onPressed: busy ? null : () => _end(d, DoseEnd.held)),
             EmdButton.quiet(w.nurseRefused, onPressed: busy ? null : () => _end(d, DoseEnd.refused)),
           ]),
-          ..._neededRows(context, needed, all),
+          ..._neededRows(context, needed, all, b?.age),
         ],
       ],
     );
   }
 
-  /// "Last given at 8:00 AM", so that nobody gives it too soon. How long to wait is for a clinician to confirm.
+  /// "Again from 5:05 PM". For more or sooner a doctor has to write an order.
+  String _waits(BuildContext context, DoseWait wait) =>
+      wait.full ? context.words.nurseDayFull : context.words.nurseAgainFrom(context.say.clock(wait.from! % (24 * 60)));
+
+  /// "Last given at 8:00 AM".
   String _lastGiven(BuildContext context, String name, List<DueDose> all) {
     final given = [
       for (final d in all)
-        if (d.end == DoseEnd.given && sameMedicine(d.name, name)) d.at,
+        if (d.end == DoseEnd.given && sameMedicine(d.name, name)) d.time,
     ]..sort();
     final w = context.words;
     return given.isEmpty ? w.nurseNotYetToday : w.nurseLastGiven(context.say.clock(given.last));
   }
 
-  List<Widget> _neededRows(BuildContext context, List<WardOrder> needed, List<DueDose> all) => [
+  List<Widget> _neededRows(BuildContext context, List<WardOrder> needed, List<DueDose> all, int? age) => [
     if (needed.isNotEmpty) ...[
       EmdSection(context.words.nurseWhenNeeded),
       EmdSlab(
         children: [
           for (final o in needed)
-            EmdRow(
-              '${o.what} ${o.dose}',
-              obj: o.kind.obj,
-              sub: '${o.whenNeeded}. ${_lastGiven(context, o.what, all)}',
-              onPressed: () => _need(o),
+            _neededRow(
+              context,
+              o,
+              all,
+              waitFor(o.what, o.dose, all, context.say.now.minuteOfDay, age: age, whenNeeded: true),
             ),
         ],
       ),
     ],
   ];
+
+  Widget _neededRow(BuildContext context, WardOrder o, List<DueDose> all, DoseWait? wait) => EmdRow(
+    '${o.what} ${o.dose}',
+    obj: o.kind.obj,
+    sub: '${o.whenNeeded}. ${wait == null ? _lastGiven(context, o.what, all) : _waits(context, wait)}',
+    subTone: wait == null ? Tone.muted : Tone.warn,
+    onPressed: wait == null ? () => _need(o) : null,
+  );
 
   Widget _check(String title, Obj obj, bool ok, String right, VoidCallback? scan) {
     final w = context.words;

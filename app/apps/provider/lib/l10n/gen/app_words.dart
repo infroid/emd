@@ -8729,6 +8729,18 @@ abstract class AppWords {
   /// **'Last given at {time}'**
   String nurseLastGiven(Object time);
 
+  /// No description provided for @nurseAgainFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Again from {time}'**
+  String nurseAgainFrom(Object time);
+
+  /// No description provided for @nurseDayFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The most for one day is given'**
+  String get nurseDayFull;
+
   /// No description provided for @nurseNotYetToday.
   ///
   /// In en, this message translates to:

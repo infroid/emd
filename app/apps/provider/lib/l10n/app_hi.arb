@@ -1440,6 +1440,8 @@
   "nurseLeftAsk": "क्या {name} चले गए?",
   "nurseLeftDone": "बेड {no} की सफ़ाई हो रही है",
   "nurseLastGiven": "आख़िरी बार {time} पर दी",
+  "nurseAgainFrom": "फिर {time} से",
+  "nurseDayFull": "एक दिन की पूरी मात्रा दी जा चुकी",
   "nurseNotYetToday": "आज अभी नहीं दी",
   "nurseWhenNeeded": "सिर्फ़ ज़रूरत पर",
   "nurseGiveTo": "{name} को सौंपें",

@@ -5769,6 +5769,14 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String nurseAgainFrom(Object time) {
+    return 'Again from $time';
+  }
+
+  @override
+  String get nurseDayFull => 'The most for one day is given';
+
+  @override
   String get nurseNotYetToday => 'Not given yet today';
 
   @override

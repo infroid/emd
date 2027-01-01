@@ -87,7 +87,8 @@ class _Given extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words;
-    final all = [...?ref.watch(dosesProvider).value?.where((d) => d.bed == bed)]..sort((a, b) => b.at.compareTo(a.at));
+    final all = [...?ref.watch(dueProvider).value?.where((d) => d.bed == bed)]
+      ..sort((a, b) => b.time.compareTo(a.time));
     if (all.isEmpty) return EmdEmpty(w.chartNoDoses, obj: Obj.pillbottle);
     return EmdSlab(
       children: [
@@ -101,7 +102,7 @@ class _Given extends ConsumerWidget {
               DoseEnd.open => Tone.act,
               DoseEnd.given => Tone.muted,
             },
-            when: context.say.clock(d.at),
+            when: context.say.clock(d.time),
           ),
       ],
     );

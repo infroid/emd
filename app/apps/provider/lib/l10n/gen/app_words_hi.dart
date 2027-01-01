@@ -5696,6 +5696,14 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String nurseAgainFrom(Object time) {
+    return 'फिर $time से';
+  }
+
+  @override
+  String get nurseDayFull => 'एक दिन की पूरी मात्रा दी जा चुकी';
+
+  @override
   String get nurseNotYetToday => 'आज अभी नहीं दी';
 
   @override

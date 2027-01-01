@@ -1,7 +1,7 @@
 import 'package:emd_provider/shared/vitals.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// When a doctor is told at once. The numbers and where each one comes from: `docs/findings/clinical-limits.md`.
+/// When a doctor is told at once. The numbers and where each one comes from: `docs/findings/warning-limits-staff.md`.
 void main() {
   void danger(int? age, Vital v, {required List<double> yes, required List<double> no}) {
     for (final x in yes) {
@@ -13,13 +13,13 @@ void main() {
   }
 
   test('a grown-up', () {
-    danger(45, Vital.oxygen, yes: [92, 88], no: [93, 98]);
+    danger(45, Vital.oxygen, yes: [93, 88], no: [94, 98]);
     danger(45, Vital.pulse, yes: [49, 121], no: [50, 120]);
-    danger(45, Vital.breaths, yes: [24, 9], no: [23, 12]);
+    danger(45, Vital.breaths, yes: [23, 9], no: [22, 12]);
     danger(45, Vital.upper, yes: [89, 180], no: [90, 179]);
     danger(45, Vital.lower, yes: [120], no: [119, 50]);
-    danger(45, Vital.sugar, yes: [69, 301], no: [70, 300]);
-    danger(null, Vital.heat, yes: [34.9, 39.5], no: [35, 39.4]);
+    danger(45, Vital.sugar, yes: [69, 251], no: [70, 250]);
+    danger(null, Vital.heat, yes: [34.9, 39.1], no: [35, 39]);
   });
 
   test('a child has limits of its own, by age', () {
@@ -29,7 +29,7 @@ void main() {
     danger(0, Vital.pulse, yes: [181], no: [180, 140]);
     danger(3, Vital.pulse, yes: [121], no: [120]);
     danger(0, Vital.heat, yes: [37.5, 35.4], no: [37.4, 36]);
-    danger(3, Vital.heat, yes: [39.5], no: [38.5]);
+    danger(3, Vital.heat, yes: [39.1], no: [38.5]);
     danger(0, Vital.upper, yes: [69], no: [70]);
     danger(5, Vital.upper, yes: [79, 140], no: [80, 139]);
     danger(5, Vital.oxygen, yes: [91], no: [92]);

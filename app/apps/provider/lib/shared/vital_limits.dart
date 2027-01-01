@@ -46,18 +46,18 @@ bool grownUp(int? age) => age == null || age >= 18;
 /// A doctor is told at once about a value under [under], and about one from [from] on. Null: no limit on that side.
 typedef Danger = ({double? under, double? from});
 
-/// The limits for one age in years. Indian sources where there is one, each named in `docs/findings/clinical-limits.md`. For a clinician to
-/// confirm.
+/// The limits for one age in years. Those of grown-ups are the same as in the patient app. Where each one comes from, Indian where there is
+/// one: `docs/findings/warning-limits.md` and `warning-limits-staff.md` beside it. For a clinician to confirm.
 Danger dangerOf(Vital v, int? age) => grownUp(age) ? _grown(v) : _child(v, age!);
 
 Danger _grown(Vital v) => switch (v) {
-  Vital.oxygen => (under: 93, from: null),
+  Vital.oxygen => (under: 94, from: null),
   Vital.pulse => (under: 50, from: 121),
-  Vital.breaths => (under: 10, from: 24),
-  Vital.heat => (under: 35, from: 39.5),
+  Vital.breaths => (under: 10, from: 23),
+  Vital.heat => (under: 35, from: 39.1),
   Vital.upper => (under: 90, from: 180),
   Vital.lower => (under: null, from: 120),
-  Vital.sugar => (under: 70, from: 301),
+  Vital.sugar => (under: 70, from: 251),
   Vital.weight || Vital.height => (under: null, from: null),
 };
 
@@ -73,7 +73,7 @@ Danger _child(Vital v, int age) => switch (v) {
       _ => 21,
     },
   ),
-  Vital.heat => (under: 35.5, from: age < 1 ? 37.5 : 39.5),
+  Vital.heat => (under: 35.5, from: age < 1 ? 37.5 : 39.1),
   Vital.upper => (under: age < 1 ? 70 : (age < 10 ? 70 + 2.0 * age : 90), from: 140),
   Vital.lower => (under: null, from: 90),
   Vital.sugar => (under: 70, from: 251),
