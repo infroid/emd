@@ -1731,6 +1731,31 @@ class AppWordsHi extends AppWords {
   String get consultNotKnown => 'नाम पता नहीं';
 
   @override
+  String get consultWho => 'यह कौन है?';
+
+  @override
+  String get consultNamelessHead => 'पहले नाम और उम्र';
+
+  @override
+  String get consultEmergency => 'इमरजेंसी, किसी को पता नहीं';
+
+  @override
+  String get consultNameKnown => 'नाम पता है';
+
+  @override
+  String consultUnknown(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': 'अज्ञात पुरुष',
+      'female': 'अज्ञात महिला',
+      'other': 'अज्ञात व्यक्ति',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get consultAboutAge => 'लगभग कितनी उम्र?';
+
+  @override
   String dayOver(String date, int seen, int waiting) {
     return '$date, $seen देखे, $waiting इंतज़ार में';
   }

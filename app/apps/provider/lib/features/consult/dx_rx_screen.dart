@@ -20,6 +20,7 @@ import 'widgets/sign_sheet.dart';
 import 'widgets/signed.dart';
 import 'widgets/unsent_note.dart';
 import 'widgets/usual_sheet.dart';
+import 'widgets/who_sheet.dart';
 
 /// Is every line right? Then the doctor signs. [heard]: it comes from a visit that was recorded.
 class DxRxScreen extends ConsumerStatefulWidget {
@@ -60,6 +61,13 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
 
   /// The one next step: the first thing that stops the signature, or the signature.
   Widget _next(BuildContext context, ClinicVisit visit) {
+    if (visit.isNameless) {
+      return EmdButton(
+        context.words.consultWho,
+        icon: EmdIcons.personPlus,
+        onPressed: () => context.sheet<void>((_) => WhoSheet(visit.id)),
+      );
+    }
     final kg = ref.weightOf(visit);
     // the dose of a child goes by it, so nothing is signed without. For a clinician to confirm.
     if (visit.isChild && visit.draft.medicines.isNotEmpty && kg == null) {
@@ -106,7 +114,7 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
           tone: Tone.warn,
         ),
       const Gap.s(),
-      Words.title(_headline(w, stops), center: true),
+      Words.title(visit.isNameless ? w.consultNamelessHead : _headline(w, stops), center: true),
       Words(_from(w, visit), tone: Tone.muted, center: true),
       UnsentNote(visit.id),
       EmdSection(w.consultMedicines, action: w.consultAdd, onAction: () => openMedicine(context, visit, null)),

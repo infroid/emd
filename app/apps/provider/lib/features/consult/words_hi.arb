@@ -201,5 +201,11 @@
   "consultNotKnownMany": "{n, plural, =1{एक नाम पता नहीं} other{{n} नाम पता नहीं}}",
   "consultTooMuchMany": "{n, plural, =1{एक खुराक बहुत ज़्यादा है} other{{n} खुराकें बहुत ज़्यादा हैं}}",
   "consultWithin": "सीमा के अंदर",
-  "consultNotKnown": "नाम पता नहीं"
+  "consultNotKnown": "नाम पता नहीं",
+  "consultWho": "यह कौन है?",
+  "consultNamelessHead": "पहले नाम और उम्र",
+  "consultEmergency": "इमरजेंसी, किसी को पता नहीं",
+  "consultNameKnown": "नाम पता है",
+  "consultUnknown": "{sex, select, male{अज्ञात पुरुष} female{अज्ञात महिला} other{अज्ञात व्यक्ति}}",
+  "consultAboutAge": "लगभग कितनी उम्र?"
 }

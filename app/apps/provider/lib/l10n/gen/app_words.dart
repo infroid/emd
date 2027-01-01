@@ -2699,6 +2699,42 @@ abstract class AppWords {
   /// **'Name not known'**
   String get consultNotKnown;
 
+  /// No description provided for @consultWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it?'**
+  String get consultWho;
+
+  /// No description provided for @consultNamelessHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and age first'**
+  String get consultNamelessHead;
+
+  /// No description provided for @consultEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency, nobody knows'**
+  String get consultEmergency;
+
+  /// No description provided for @consultNameKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'The name is known'**
+  String get consultNameKnown;
+
+  /// No description provided for @consultUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, male{Unknown man} female{Unknown woman} other{Unknown person}}'**
+  String consultUnknown(String sex);
+
+  /// No description provided for @consultAboutAge.
+  ///
+  /// In en, this message translates to:
+  /// **'About how old?'**
+  String get consultAboutAge;
+
   /// No description provided for @dayOver.
   ///
   /// In en, this message translates to:

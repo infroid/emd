@@ -45,6 +45,7 @@ class _SignSheetState extends ConsumerState<SignSheet> with Busy {
       refused: (code) => switch (code) {
         'draft_changed' => w.consultLookAgain,
         'not_the_doctor' => w.consultNotTheDoctor,
+        'patient_not_known' => w.consultNamelessHead,
         _ => w.consultNotSigned,
       },
     );

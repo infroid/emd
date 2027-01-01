@@ -819,6 +819,12 @@
   "consultTooMuchMany": "{n, plural, =1{One dose is too high} other{{n} doses are too high}}",
   "consultWithin": "Within the limit",
   "consultNotKnown": "Name not known",
+  "consultWho": "Who is it?",
+  "consultNamelessHead": "Name and age first",
+  "consultEmergency": "Emergency, nobody knows",
+  "consultNameKnown": "The name is known",
+  "consultUnknown": "{sex, select, male{Unknown man} female{Unknown woman} other{Unknown person}}",
+  "consultAboutAge": "About how old?",
   "dayOver": "{date}, {seen} seen, {waiting} waiting",
   "@dayOver": {
     "placeholders": {
