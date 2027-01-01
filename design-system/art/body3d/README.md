@@ -85,6 +85,11 @@ memory runs out.
 - `details.txt` lists every detail with its plain and its medical name, and where to find it. 436 are measured pieces. `rule band 0 3-5`
   (99) means single pieces of a part that we drew, in the order in which its maker lays them down. Where the archives hold only the whole, another
   `rule` or `colour` says so (196): the line is then ours, after the textbook, in `rules.py`, each with its reason beside it.
+- A triangle goes to the measured piece that lies nearest and looks the same way: where two muscles touch, they look at each other. `border.py`
+  then gives crumbs to what lies round them, and `ship.py` cuts the triangles where two details share one skin, so that their line is smooth.
+  Look at it again when a part gets new details: light them one by one in the app.
+- On its own page the heart has its measured arteries and veins as loose pieces (`heart_vessels` in `organs.py`), made by `organs.py models work
+  heart fine`. In the body they are paint.
 - `sizes.py work` lays our sizes beside published ones. Run it after a change to a part we drew, and bring the table into `body-accuracy.md`.
 
 - `people/marks.json` holds what a person has marked by eye on each figure: joints, fingers, neck, where skin and cloth end, spots to calm.

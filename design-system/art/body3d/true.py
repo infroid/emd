@@ -68,7 +68,7 @@ BESIDE = {  # a thin part says little alone: on its page the measured neighbours
     "nerves_nerves_between_the_ribs": (r" rib$|thoracic vertebra$|manubrium|sternum$|costal cartilage", 0, 0),
     "muscles_eye_muscles": ("^left (sclera|cornea)$", 55, 8), "muscles_temple_muscle": (HEAD, 62, 0, 9), "muscles_chewing_muscle": (HEAD, 62, 0, 9),
 }  # fmt: skip
-MANY = {"heart": 44000, "small_bowel": 36000, "large_bowel": 36000, "female": 26000, "male": 24000, "testes": 24000, "mouth": 30000, "windpipe": 26000}
+MANY = {"heart": 62000, "small_bowel": 36000, "large_bowel": 36000, "female": 26000, "male": 24000, "testes": 24000, "mouth": 30000, "windpipe": 26000}
 STEM = "pons|pontine|medull|midbrain|tegment|collicul|peduncle|chiasm|nucle|thalam|callos|fornix|commiss"
 
 
@@ -284,7 +284,17 @@ def organ(k: str) -> str:
         used, back = np.unique(f, return_inverse=True)
         v, n, c, f = v[used], n[used], c[used], back.reshape(-1, 3)
     v, n, (c, look) = v.astype(float), n.astype(float), tissue(c)
-    if len(f) > MANY.get(k, 18000):
+    if k == "heart":  # its vessels lie on the wall: made lighter together, they would stain it
+        who = lumps(v, f)
+        net = np.where(who == np.bincount(who[f[:, 0]]).argmax(), 0, np.where(c[:, 2] > c[:, 0], 2, 1))
+        nets, many, seen = [], MANY[k] / len(f), 0
+        for i in range(3):
+            used, back = np.unique(f[net[f[:, 0]] == i], return_inverse=True)
+            p, t, *more = lean(v[used], back.reshape(-1, 3), n[used], int(many * back.size / 3), c[used], look[used])
+            nets.append((p, t + seen, *more))
+            seen += len(p)
+        v, f, n, c, look = map(np.concatenate, zip(*nets))
+    elif len(f) > MANY.get(k, 18000):
         v, f, n, c, look = lean(v, f, n, MANY.get(k, 18000), c, look)
     return save("organs", *ORGANS[k], "", v, f, n, c, look)
 
