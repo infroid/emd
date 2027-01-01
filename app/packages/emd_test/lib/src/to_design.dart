@@ -1041,6 +1041,24 @@ class DesignReader {
       String at(double v) => v < 0 ? 'flex-start' : (v > 0 ? 'flex-end' : 'center');
       return box({'display': 'flex', 'justifyContent': at(a.x), 'alignItems': at(a.y)});
     }
+    // things that lie at a place of their own, beside or over what fills the box: the readings beside the body on Home
+    if (w is Stack && w.fit == StackFit.expand && w.children.any((c) => c is Positioned)) {
+      return box({'position': 'relative', 'width': '100%', 'height': '100%'});
+    }
+    if (w is Positioned && e.findAncestorWidgetOfExactType<Stack>()?.fit == StackFit.expand) {
+      return box({
+        'position': 'absolute',
+        for (final (side, at) in [
+          ('left', w.left),
+          ('right', w.right),
+          ('top', w.top),
+          ('bottom', w.bottom),
+          ('width', w.width),
+          ('height', w.height),
+        ])
+          if (at != null) side: '${_n(at)}px',
+      });
+    }
     if (w is FittedBox) {
       final outer = e.renderObject! as RenderFittedBox, inner = outer.child!.size;
       final zoom = math.min(outer.size.width / inner.width, outer.size.height / inner.height);
@@ -1060,7 +1078,8 @@ class DesignReader {
     if (w is SizedBox) {
       final inside = _below(e);
       final size = {
-        if (w.width != null && w.width!.isFinite) 'width': '${_n(w.width!)}px',
+        // as wide as it is here: a box of 480 on a phone of 390 is narrower
+        if (w.width != null && w.width!.isFinite) 'width': '${_n(math.min(w.width!, e.size?.width ?? w.width!))}px',
         if (w.height != null && w.height!.isFinite) 'height': '${_n(w.height!)}px',
       };
       if (inside.isEmpty && (w.width ?? 0) == 0 && (w.height ?? 0) == 0) return {'c': 'none'};
