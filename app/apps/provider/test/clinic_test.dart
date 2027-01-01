@@ -44,7 +44,12 @@ void main() {
     final before = phone.memory.read(deskProvider).requireValue;
     await tester.enterText(find.byType(EditableText).first, '90000 04417');
     await phone.wait();
-    final who = phone.memory.read(peopleProvider).requireValue.onNumber('90000 04417').firstWhere((p) => p.age >= 18);
+    // an adult who is not in a queue already: that person would keep their token
+    final who = phone.memory
+        .read(peopleProvider)
+        .requireValue
+        .onNumber('90000 04417')
+        .firstWhere((p) => p.age >= 18 && before.openOf(p.id).isEmpty);
     await phone.press(RegExp('^${who.name}'));
     await phone.press(w.deskWhy('fever'));
     final free = before.doctors.firstWhere((d) => !d.childrenOnly),

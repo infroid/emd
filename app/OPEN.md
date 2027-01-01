@@ -7,6 +7,13 @@ What a person has to decide or check before real patients use the apps. Clinical
 - The server is pretend. Readings, doses, reminders, stock and an unsent SOS are kept in memory and are gone after a restart.
 - The copies for when there is no internet are in memory too. The real ones have to be locked with the key of the phone, filled in the
   background, and wiped when the person signs out.
+- The desk without internet: lists, calls, tokens and cash go on in memory. Still to build: the lists of today loaded at the start of the day and
+  locked with the key of the device, a block of token numbers and patient ids kept free for each desk so that two desks never give the same one,
+  sending by itself when the internet is back, and what happens when the server says no to something that was done without it.
+- The lock and the PIN: wrong tries are counted in memory and start again after a restart. The server has to count them and end the seat.
+- Papers of an admission that are brought later are kept on this device until the bed is given. They belong to the request on the server.
+- The day end of a hospital desk does not count what its tokens still owe. That of a clinic does.
+- The register of the pharmacy has no address of the doctor yet, because no order carries one.
 - No notification rings: medicine and measurement reminders, the morning brief, red flags for the clinic, and what a carer is told (a dose that
   is not marked, an SOS).
 - A carer gets the day of a person only while that person has the app open. The real app has to send it in the background too.
@@ -64,7 +71,8 @@ What a person has to decide or check before real patients use the apps. Clinical
 - **When the staff apps call a doctor, and how soon a medicine "as needed" may be given again.** Nobody has confirmed the numbers. They follow
   Indian sources, line by line with what is unsure: [`warning-limits-staff.md`](../docs/findings/warning-limits-staff.md). First the limits for children.
 - On the ward: the first check of a new patient, fluids, what stops an order.
-- The day 3 call: what the desk says when somebody is worse, and when it says 112.
+- The day 3 call: what the desk says when somebody is worse, and when it says 112. Today the 112 sign stands on every call of somebody who got
+  worse, those calls come first, and the doctor has them at once.
 - Check-in: the symptoms, the words around 112, and what makes and closes a red flag.
 - What it means for care when a person hides allergies, conditions or medicines in an SOS.
 - Small lines taken off the patient screens, if one of them has to be there: "Keep it exact" over the Medical ID, "From your labs and papers" beside
@@ -93,6 +101,12 @@ What a person has to decide or check before real patients use the apps. Clinical
 
 - The code of the clinic in the patient app: whether name and year of birth of the account are enough proof, and how long a code works.
 - A corrected prescription is a new version and the old one stays. Letters (`letter_paper.dart`): every sentence, what each has to say, and that none is dated back.
+- The bill of the counter (`bill_view.dart`): seller, licence, number, batch and expiry, as rule 65(4)(3) of the
+  [Drugs Rules, 1945](https://future.indiankanoon.org/doc/147665881/) asks, read on 1 Jan 2027. Whether it is complete, the lines on tax (with an
+  accountant), a bill by phone message only, and how long it is kept.
+- Medicines of Schedule H1 that go to a ward: today they stand in the same register under the name of the patient (rule 65(3)(h)). Whether the
+  signed order of the ward is enough (rule 65(9)(b)) and what the register says then.
+- A family member who signs for an admission, and a police case (MLC): what has to be written down, who is told, who may see it.
 - Returns at the counter (sealed, no fridge, last 7 days, never back on the shelf), sales without a prescription, and which medicines stand in
   the group of the controlled ones.
 - Admission: what may come later in an emergency, police cases, the wording of the consent. An order by phone, on a ward and at a home: who signs it

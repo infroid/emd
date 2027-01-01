@@ -8,6 +8,8 @@ import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
 import '../../shared/patient_words.dart';
 import 'counter_controller.dart';
+import 'refills_controller.dart';
+import 'stock_controller.dart';
 
 /// Requests from the patient app. May I give this without a new prescription?
 class PmRefillsScreen extends ConsumerStatefulWidget {
@@ -20,16 +22,51 @@ class PmRefillsScreen extends ConsumerStatefulWidget {
 class _PmRefillsScreenState extends ConsumerState<PmRefillsScreen> with Busy {
   String? _picked;
 
-  Future<void> _set(Refill r, RefillState to) async {
-    final w = context.words;
-    if (!await attempt(() => ref.read(refillsProvider.notifier).set(r.id, to)) || !mounted) return;
-    context.toast(to == RefillState.packed ? w.pharmacyPackedTold(r.name) : w.pharmacyAskedDoctor);
+  Future<void> _askDoctor(Refill r) async {
+    final set = ref.read(refillsProvider.notifier).set;
+    if (!await attempt(() => set(r.id, RefillState.toDoctor)) || !mounted) return;
+    context.toast(context.words.pharmacyAskedDoctor);
     setState(() => _picked = null);
+  }
+
+  /// The bag waits at the counter now. It stays open here, so that it can be handed over at once.
+  Future<void> _pack(Refill r) async {
+    if (!await attempt(() => ref.read(counterProvider.notifier).pack(r)) || !mounted) return;
+    context.toast(context.words.pharmacyPackedTold(r.name));
+    setState(() => _picked = r.id);
+  }
+
+  /// Which batch it comes out of, and the one step that is next.
+  List<Widget> _next(Refill r, StockItem? item) {
+    final w = context.words, from = item?.take(r.asks, days: r.days) ?? const <String, int>{};
+    final there = from.values.fold(0, (a, b) => a + b);
+    return switch (r.state) {
+      RefillState.packed => [
+        EmdStateLine(w.pharmacyRefillState(r.state.name), icon: EmdIcons.check2, tone: Tone.act),
+        const Gap(),
+        EmdButton(w.pharmacyToCounter, wide: true, onPressed: () => context.open('pmDispense', {'id': r.token})),
+      ],
+      RefillState.toDoctor ||
+      RefillState.given => [EmdStateLine(w.pharmacyRefillState(r.state.name), icon: EmdIcons.check2, tone: Tone.act)],
+      RefillState.asked when !r.fits => [
+        EmdButton(w.pharmacyAskDoctor, wide: true, onPressed: busy ? null : () => _askDoctor(r)),
+      ],
+      RefillState.asked when there < r.asks => [
+        EmdStateLine(w.pharmacyHave(there), icon: EmdIcons.exclamationTriangle, tone: Tone.warn),
+      ],
+      RefillState.asked => [
+        for (final MapEntry(key: batch, value: n) in from.entries)
+          Words.small(w.pharmacyTakeFrom(n, batch), center: true),
+        const Gap(),
+        EmdButton(w.pharmacyPacked, wide: true, onPressed: busy ? null : () => _pack(r)),
+      ],
+    };
   }
 
   @override
   Widget build(BuildContext context) {
-    final w = context.words;
+    final w = context.words, stock = ref.watch(stockProvider).value ?? const <StockItem>[];
+    ref.watch(counterProvider);
     return CarePage(
       w.pharmacyRefills,
       root: true,
@@ -72,16 +109,7 @@ class _PmRefillsScreenState extends ConsumerState<PmRefillsScreen> with Busy {
                   tone: now.fits ? Tone.muted : Tone.warn,
                 ),
                 const Gap(),
-                if (now.state != RefillState.asked)
-                  EmdStateLine(w.pharmacyRefillState(now.state.name), icon: EmdIcons.check2, tone: Tone.act)
-                else if (now.fits)
-                  EmdButton(w.pharmacyPacked, wide: true, onPressed: busy ? null : () => _set(now, RefillState.packed))
-                else
-                  EmdButton(
-                    w.pharmacyAskDoctor,
-                    wide: true,
-                    onPressed: busy ? null : () => _set(now, RefillState.toDoctor),
-                  ),
+                ..._next(now, stock.where((s) => s.name == now.medicine).firstOrNull),
               ],
             ),
           ], flex: 3),

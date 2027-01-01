@@ -2531,6 +2531,7 @@ class AppWordsHi extends AppWords {
   @override
   String deskCallWhy(String kind, Object about) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'worse': 'तबीयत बिगड़ी, दिन $about',
       'late': 'डॉक्टर को देर, बुकिंग $about',
       'tomorrow': 'कल मुलाकात, $about',
       'followUp': 'दिन $about का सवाल',
@@ -2544,6 +2545,7 @@ class AppWordsHi extends AppWords {
   @override
   String deskCallSay(String kind, Object about) {
     String _temp0 = intl.Intl.selectLogic(kind, {
+      'worse': '“डॉक्टर को पता है, वे आपको फ़ोन करेंगे। अभी कैसी तबीयत है?”',
       'late': '“डॉक्टर को 25 मिनट देर है। थोड़ी देर से आएँगे?”',
       'tomorrow': '“क्या आप कल $about पर आ रहे हैं?”',
       'followUp': '“मुलाकात के बाद तबीयत कैसी है?”',
@@ -2919,6 +2921,27 @@ class AppWordsHi extends AppWords {
   String get deskSchemeWhat => 'योजना कार्ड देखें।';
 
   @override
+  String deskOpenToken(Object token) {
+    return '$token खोलें';
+  }
+
+  @override
+  String deskDueToday(num n) {
+    return '$n लोगों का बाकी है';
+  }
+
+  @override
+  String get deskDueNone => 'किसी का कुछ बाकी नहीं';
+
+  @override
+  String deskCallAloud(Object token, Object room) {
+    return 'खुद पुकारें: $token, कमरा $room';
+  }
+
+  @override
+  String get deskTellYourself => 'इंटरनेट नहीं। अभी जाकर डॉक्टर को बताएँ।';
+
+  @override
   String get entryApp => 'EMD Clinic';
 
   @override
@@ -3209,6 +3232,7 @@ class AppWordsHi extends AppWords {
       'doctor': 'डॉक्टर को बुलाएँ',
       'wrong': 'मैंने गलत माप लिखा',
       'place': 'दूसरी जगह काम',
+      'noNet': 'इंटरनेट नहीं है',
       'offline': 'इंटरनेट नहीं है',
       'other': '',
     });
@@ -3230,6 +3254,7 @@ class AppWordsHi extends AppWords {
       'doctor': 'मरीज़ खोलें और डॉक्टर को बुलाएँ दबाएँ। दिखेगा कि वे कब आ रहे हैं।',
       'wrong': 'वाइटल फिर खोलें और सही माप सेव करें। डॉक्टर ने गलत देखा हो तो बताएँ।',
       'place': 'मैं खोलें, फिर जगह बदलें। हर जगह की अपनी सूची है।',
+      'noNet': 'बुलाना, टोकन और नकद जारी रखें। सब यहाँ रहता है और बाद में भेजा जाता है। UPI, बुकिंग और चेतावनी के लिए इंटरनेट चाहिए।',
       'offline': 'इंटरनेट के बिना कुछ सेव नहीं होता। पेज खुला रखें और बाद में फिर कोशिश करें।',
       'other': '',
     });
@@ -3311,6 +3336,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String get entryAskManager => 'मैनेजर से पूछें';
+
+  @override
+  String entryPinWait(Object n) {
+    return 'पाँच बार गलत। $n सेकंड रुकें।';
+  }
 
   @override
   String get hospitalLeaving => 'आज छुट्टी';
@@ -7692,7 +7722,7 @@ class AppWordsHi extends AppWords {
   String get pharmacyWritesItself => 'अपने आप';
 
   @override
-  String get pharmacyClashes => 'क्या ये साथ चल सकती हैं?';
+  String get pharmacyClashes => 'आपस में असर: जाँचा नहीं';
 
   @override
   String get pharmacyExplained => 'कैसे लें, समझाया';
@@ -7752,8 +7782,9 @@ class AppWordsHi extends AppWords {
   @override
   String pharmacyRefillState(String state) {
     String _temp0 = intl.Intl.selectLogic(state, {
-      'packed': 'पैक, मरीज़ को बताया',
+      'packed': 'पैक, काउंटर पर',
       'toDoctor': 'डॉक्टर का इंतज़ार',
+      'given': 'दे दिया',
       'other': '',
     });
     return '$_temp0';
@@ -8048,12 +8079,6 @@ class AppWordsHi extends AppWords {
   String get pharmacySealedWhat => 'यह फिर शेल्फ़ पर नहीं जाती।';
 
   @override
-  String get pharmacyAddress => 'मरीज़ का पता';
-
-  @override
-  String get pharmacyAddressWhat => 'रजिस्टर के लिए ज़रूरी';
-
-  @override
   String get pharmacyAddedLater => 'बाद में जोड़ा';
 
   @override
@@ -8070,6 +8095,86 @@ class AppWordsHi extends AppWords {
     });
     return '$_temp0';
   }
+
+  @override
+  String get pharmacyAskAllergy => 'एलर्जी के बारे में पूछें';
+
+  @override
+  String get pharmacyShelfEmpty => 'शेल्फ़ पर और नहीं';
+
+  @override
+  String pharmacyBill(Object no) {
+    return 'बिल $no';
+  }
+
+  @override
+  String get pharmacyBills => 'बिल';
+
+  @override
+  String get pharmacyNoBills => 'अभी कोई बिल नहीं';
+
+  @override
+  String pharmacyBillLine(Object n, Object batch, Object when) {
+    return '$n, बैच $batch, $when तक';
+  }
+
+  @override
+  String pharmacyLicence(Object no) {
+    return 'लाइसेंस $no';
+  }
+
+  @override
+  String get pharmacyPaid => 'भुगतान';
+
+  @override
+  String get pharmacyDoctorAddress => 'डॉक्टर का पता';
+
+  @override
+  String get pharmacyDoctorAddressNeeded => 'H1 रजिस्टर के लिए ज़रूरी';
+
+  @override
+  String get pharmacyCountAgain => 'फिर से गिनें';
+
+  @override
+  String get pharmacyCountedWord => 'गिनी';
+
+  @override
+  String pharmacyCountGaps(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n अंतर सेव हुए', zero: 'सब ठीक है');
+    return '$_temp0';
+  }
+
+  @override
+  String pharmacyCountLess(Object n) {
+    return '$n कम';
+  }
+
+  @override
+  String pharmacyCountMore(Object n) {
+    return '$n ज़्यादा';
+  }
+
+  @override
+  String get pharmacyPackedShort => 'पैक';
+
+  @override
+  String pharmacyTakeFrom(Object n, Object batch) {
+    return 'बैच $batch से $n लें';
+  }
+
+  @override
+  String get pharmacyToCounter => 'काउंटर पर';
+
+  @override
+  String get pharmacySendPart => 'जो है वह भेजें';
+
+  @override
+  String pharmacyOrderedBy(Object doctor) {
+    return '$doctor का आदेश';
+  }
+
+  @override
+  String get pharmacyBillsHint => 'नाम, नंबर या बैच';
 
   @override
   String get setupTitle => 'आपका क्लिनिक';
@@ -10441,6 +10546,23 @@ class AppWordsHi extends AppWords {
 
   @override
   String get fileOneOnly => 'एक बार में एक फ़ाइल';
+
+  @override
+  String notSent(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n चीज़ें इंटरनेट का इंतज़ार कर रही हैं',
+      one: '1 चीज़ इंटरनेट का इंतज़ार कर रही है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sentAll => 'सब भेज दिया';
+
+  @override
+  String get payNeedsInternet => 'UPI और कार्ड के लिए इंटरनेट चाहिए';
 
   @override
   String reportNotAnswered(Object name, Object value) {

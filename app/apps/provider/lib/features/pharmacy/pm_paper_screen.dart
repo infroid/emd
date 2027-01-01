@@ -22,11 +22,15 @@ class PmPaperScreen extends ConsumerStatefulWidget {
 }
 
 class _PmPaperScreenState extends ConsumerState<PmPaperScreen> with Busy {
-  String _name = '', _age = '', _doctor = '', _reg = '';
+  String _name = '', _age = '', _doctor = '', _reg = '', _address = '';
   final _lines = <RxLine>[];
   bool _signed = false, _tried = false;
 
-  bool get _gap => _name.trim().isEmpty || int.tryParse(_age) == null || _doctor.trim().isEmpty || _reg.trim().isEmpty;
+  /// The register asks where the doctor works. It stands on the paper, so it is asked here and not at the till.
+  bool get _h1 => _lines.any((l) => l.h1);
+  bool get _noAddress => _h1 && _address.trim().length < 5;
+  bool get _gap =>
+      _name.trim().isEmpty || int.tryParse(_age) == null || _doctor.trim().isEmpty || _reg.trim().isEmpty || _noAddress;
 
   Future<void> _add() async {
     final l = await context.sheet<RxLine>((_) => const PaperLineSheet());
@@ -38,8 +42,9 @@ class _PmPaperScreenState extends ConsumerState<PmPaperScreen> with Busy {
     var no = '';
     final doctor = '${_doctor.trim()}, ${_reg.trim()}';
     final ok = await attempt(
-      () async =>
-          no = await ref.read(counterProvider.notifier).paper(_name.trim(), int.parse(_age), doctor, [..._lines]),
+      () async => no = await ref.read(counterProvider.notifier).paper(_name.trim(), int.parse(_age), doctor, [
+        ..._lines,
+      ], address: _address.trim()),
     );
     if (ok && mounted) context.swap('pmDispense', {'id': no});
   }
@@ -86,6 +91,15 @@ class _PmPaperScreenState extends ConsumerState<PmPaperScreen> with Busy {
             error: missing(_reg, w.pharmacyRegNoNeeded),
             onChanged: (t) => setState(() => _reg = t),
           ),
+          if (_h1) ...[
+            const Gap(),
+            EmdField(
+              w.pharmacyDoctorAddress,
+              capitals: TextCapitalization.words,
+              error: _tried && _noAddress ? w.pharmacyDoctorAddressNeeded : null,
+              onChanged: (t) => setState(() => _address = t),
+            ),
+          ],
         ]),
         Pane(
           [

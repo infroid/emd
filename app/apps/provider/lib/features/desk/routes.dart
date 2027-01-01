@@ -5,6 +5,7 @@ import 'fd_admit_screen.dart';
 import 'fd_booked_screen.dart';
 import 'fd_calls_screen.dart';
 import 'fd_close_screen.dart';
+import 'fd_due_screen.dart';
 import 'fd_fee_screen.dart';
 import 'fd_find_screen.dart';
 import 'fd_late_screen.dart';
@@ -22,7 +23,8 @@ List<EmdScreen> deskScreens() => [
   EmdScreen('fdWeek', '/desk/week', (_) => const FdWeekScreen(), wide: true),
   EmdScreen('fdCalls', '/desk/calls', (_) => const FdCallsScreen(), wide: true),
   EmdScreen('fdClose', '/desk/day-end', (_) => const FdCloseScreen()),
-  EmdScreen('fdWalkIn', '/desk/walk-in', (_) => const FdWalkInScreen(), wide: true),
+  EmdScreen('fdDue', '/desk/due', (_) => const FdDueScreen()),
+  EmdScreen('fdWalkIn', '/desk/walk-in', (p) => FdWalkInScreen(person: p['who']), wide: true),
   EmdScreen('fdToken', '/desk/tokens/:id', (p) => FdTokenScreen(id: p.id), sample: const {'id': 'A15'}),
   EmdScreen('fdPerson', '/desk/people/:id', (p) => FdPersonScreen(id: p.id), sample: const {'id': 'sushma'}),
   EmdScreen('fdFee', '/desk/tokens/:id/fee', (p) => FdFeeScreen(id: p.id), sample: const {'id': 'A13'}),

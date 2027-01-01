@@ -62,7 +62,7 @@ void main() {
     await phone.press(RegExp('^${w.nurseBed('302')}'));
     expect(kept(phone, '302'), before);
     expect(kept(phone, '307').values, everyElement(0));
-    expect(phone.memory.read(callsProvider).requireValue.single.where, 'Ward 3, bed 302');
+    expect(phone.memory.read(callsProvider).requireValue.singleWhere((c) => c.onWard).where, 'Ward 3, bed 302');
     expect(find.text(w.nurseBed('302')), findsOneWidget, reason: 'the page goes along too');
     expect(find.text('Kavita Joshi, 61'), findsOneWidget);
   });

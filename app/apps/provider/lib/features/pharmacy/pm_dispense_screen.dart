@@ -15,10 +15,10 @@ class PmDispenseScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => CarePage(
     context.words.pharmacyGive,
-    value: ref.watch(counterProvider),
-    retry: () => ref.invalidate(counterProvider),
+    value: ref.watch(atCounterProvider),
+    retry: ref.reloadCounter,
     panes: (context, _) => [
-      Pane([DispenseView(id)], foot: [DispenseActs(id)]),
+      Pane([DispenseView(id)], foot: [DispenseActs(id, page: true)]),
     ],
   );
 }

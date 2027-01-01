@@ -15,7 +15,9 @@ class AllergiesKeeper extends SampleDesk<Map<String, PatientAllergies>> {
   @override
   Map<String, PatientAllergies> filled() => {
     'sunita': const PatientAllergies(status: AllergyStatus.known, names: ['penicillin']),
-    for (final seen in ['meena', 'girish', 'noor', 'peter', 'shobha', 'dev', 'ila']) seen: noAllergyKnown,
+    'vikasp': const PatientAllergies(status: AllergyStatus.known, names: ['Sulfa']),
+    'aarav': const PatientAllergies(status: AllergyStatus.known, names: ['Peanut']),
+    for (final seen in ['leena', 'meena', 'girish', 'noor', 'peter', 'shobha', 'dev', 'ila']) seen: noAllergyKnown,
   };
   @override
   Map<String, PatientAllergies> empty() => const {};

@@ -58,7 +58,11 @@ class _FdCallsScreenState extends ConsumerState<FdCallsScreen> {
                       sub: c.end == CallEnd.noAnswer
                           ? w.deskNoAnswerTimes(c.tries)
                           : w.deskCallWhy(c.kind.name, c.about),
-                      subTone: c.end == CallEnd.noAnswer ? Tone.warn : Tone.muted,
+                      subTone: c.kind == CallKind.worse
+                          ? Tone.bad
+                          : c.end == CallEnd.noAnswer
+                          ? Tone.warn
+                          : Tone.muted,
                       onPressed: () => setState(() => _picked = c.id),
                     ),
               ],

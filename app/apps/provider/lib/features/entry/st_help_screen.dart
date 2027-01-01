@@ -67,7 +67,7 @@ class _StHelpScreenState extends ConsumerState<StHelpScreen> with Busy {
   static List<String> _topics(StaffRole role) => switch (role) {
     StaffRole.doctor => const ['correct', 'print', 'away', 'team', 'offline'],
     StaffRole.clinicDoctor || StaffRole.consultant || StaffRole.homeDoctor => const ['correct', 'print', 'offline'],
-    StaffRole.desk || StaffRole.hospitalDesk => const ['find', 'late', 'share', 'offline'],
+    StaffRole.desk || StaffRole.hospitalDesk => const ['find', 'late', 'share', 'noNet'],
     StaffRole.owner || StaffRole.hospitalOwner || StaffRole.headOffice => const ['team', 'price', 'who', 'offline'],
     StaffRole.nurse ||
     StaffRole.clinicNurse ||

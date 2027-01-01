@@ -68,6 +68,7 @@ class _FdTodayScreenState extends ConsumerState<FdTodayScreen> {
               DoctorColumn(shown.id),
             ],
             foot: [CallNext(shown.id)],
+            stays: true,
           ),
         ];
       },

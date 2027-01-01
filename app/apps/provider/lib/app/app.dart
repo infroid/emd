@@ -61,7 +61,8 @@ class _ProviderAppState extends ConsumerState<ProviderApp> {
 
   @override
   Widget build(BuildContext context) {
-    final role = ref.watch(roleProvider) ?? _start, app = roleApps[role]!;
+    final role = ref.watch(roleProvider) ?? _start, app = roleApps[role]!, locked = ref.watch(lockedProvider);
+    final screens = locked ? app.screens.where((s) => s.name == 'stPin').toList() : app.screens;
     if (usesMock && !_isOpen(role) && ref.watch(sessionProvider) == null) return const SizedBox.shrink();
     return RoleScope(
       role,
@@ -69,17 +70,18 @@ class _ProviderAppState extends ConsumerState<ProviderApp> {
       child: RepliesInBar(
         count: ref.watch(openRepliesProvider),
         child: EmdApp(
-          key: ValueKey(role),
+          key: ValueKey((role, locked)),
           title: _app == null ? 'EMD Clinic' : AppWordsEn().appName(_app.name),
-          screens: app.screens,
-          first: role == _start ? widget.first : firstOf(app.screens).path,
+          screens: screens,
+          // the address it was opened with counts once, not after a PIN or another seat
+          first: !locked && ref.watch(roleProvider) == null ? widget.first : firstOf(screens).path,
           words: frameWords,
           delegates: AppWords.localizationsDelegates,
           locales: AppWords.supportedLocales,
           rail: (obj: role.obj, name: (context) => context.roleName(role)),
-          tabs: (context) => _tabs(context, role),
+          tabs: (context) => locked ? const [] : _tabs(context, role),
           siblings: [
-            if (isPreview)
+            if (isPreview && !locked)
               for (final r in _app == null ? StaffRole.values : [StaffRole.door, ..._app.roles])
                 (
                   name: AppWordsEn().roleName(r.name),

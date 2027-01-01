@@ -46,7 +46,7 @@ class _RegisterSheetState extends ConsumerState<RegisterSheet> with Busy {
               FactLine(w.pharmacyPatient, l.patient),
               FactLine(w.pharmacyHowManyWord, '${l.count}'),
               FactLine(w.pharmacyDoctor, l.doctor),
-              if (l.whole) FactLine(w.pharmacyAddress, l.address),
+              if (l.whole) FactLine(w.pharmacyDoctorAddress, l.address),
               if (l.addedBy case final by?)
                 FactLine(w.pharmacyAddedLater, '$by, ${context.say.dayTime(l.addedAt!)}', Tone.act),
             ]),
@@ -55,8 +55,8 @@ class _RegisterSheetState extends ConsumerState<RegisterSheet> with Busy {
         if (!l.whole) ...[
           const Gap(),
           EmdField(
-            w.pharmacyAddress,
-            help: w.pharmacyAddressWhat,
+            w.pharmacyDoctorAddress,
+            help: w.pharmacyDoctorAddressNeeded,
             capitals: TextCapitalization.words,
             onChanged: (t) => setState(() => _address = t),
           ),

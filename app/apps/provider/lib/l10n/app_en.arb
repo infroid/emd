@@ -1352,14 +1352,14 @@
   "deskNoCalls": "No one to call",
   "deskNoCallsWhat": "People without the app show up here.",
   "deskThenCall": "Then",
-  "deskCallWhy": "{kind, select, late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}",
+  "deskCallWhy": "{kind, select, worse{Feels worse, day {about}} late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}",
   "@deskCallWhy": {
     "placeholders": {
       "kind": {},
       "about": {}
     }
   },
-  "deskCallSay": "{kind, select, late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}",
+  "deskCallSay": "{kind, select, worse{“The doctor knows and calls you back. How are you now?”} late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}",
   "@deskCallSay": {
     "placeholders": {
       "kind": {},
@@ -1489,6 +1489,17 @@
   "deskPolicy": "Policy number",
   "deskPolicyNeeded": "Choose the insurer and write the number",
   "deskSchemeWhat": "Check the scheme card.",
+  "deskOpenToken": "Open {token}",
+  "deskDueToday": "{n, plural, =1{1 person owes} other{{n} people owe}}",
+  "deskDueNone": "Nobody owes anything",
+  "deskCallAloud": "Call it yourself: {token}, room {room}",
+  "@deskCallAloud": {
+    "placeholders": {
+      "token": {},
+      "room": {}
+    }
+  },
+  "deskTellYourself": "No internet. Go and tell the doctor now.",
   "entryApp": "EMD Clinic",
   "entryWelcome": "Welcome to work",
   "entryPasskey": "Passkey",
@@ -1566,8 +1577,8 @@
   "entryNoNames": "Please write no patient names.",
   "entrySentEmd": "We have it. We answer by email.",
   "entryWhatHappened": "What happened?",
-  "entryAsk": "{topic, select, correct{Correct a prescription} print{Print on my letterhead} away{I am late, or away} team{Add somebody to the team} find{Find a patient} late{A doctor is late} share{Give a copy of the record} price{Change a price} who{Who can see what} doctor{Call the doctor} wrong{I typed a wrong value} place{Work in another place} offline{No internet} other{}}",
-  "entryAnswer": "{topic, select, correct{Open the patient, then the visit, then Correct. The old version stays, and the patient sees the new one.} print{Sign, then Print. The letterhead can be switched off for your own paper.} away{Press Late or away under today. Everybody with a visit then is told.} team{Open Staff, then Invite. They come in with a code.} find{Type a name, a phone number or a token on top of the queue.} late{Press the doctor on top of the queue, then Late.} share{Open the patient, then Copy of the record. The patient has to say yes.} price{Open Prices and press the line. Old bills stay as they are.} who{Open Staff, then a person. Every look at a record is in the log.} doctor{Open the patient and press Call the doctor. You see when they are coming.} wrong{Open the vitals again and save the right value. Tell the doctor if they saw the wrong one.} place{Open Me, then Change place. Each place has its own list.} offline{Nothing is saved without internet. Keep the page open and try again when the line is back.} other{}}",
+  "entryAsk": "{topic, select, correct{Correct a prescription} print{Print on my letterhead} away{I am late, or away} team{Add somebody to the team} find{Find a patient} late{A doctor is late} share{Give a copy of the record} price{Change a price} who{Who can see what} doctor{Call the doctor} wrong{I typed a wrong value} place{Work in another place} noNet{No internet} offline{No internet} other{}}",
+  "entryAnswer": "{topic, select, correct{Open the patient, then the visit, then Correct. The old version stays, and the patient sees the new one.} print{Sign, then Print. The letterhead can be switched off for your own paper.} away{Press Late or away under today. Everybody with a visit then is told.} team{Open Staff, then Invite. They come in with a code.} find{Type a name, a phone number or a token on top of the queue.} late{Press the doctor on top of the queue, then Late.} share{Open the patient, then Copy of the record. The patient has to say yes.} price{Open Prices and press the line. Old bills stay as they are.} who{Open Staff, then a person. Every look at a record is in the log.} doctor{Open the patient and press Call the doctor. You see when they are coming.} wrong{Open the vitals again and save the right value. Tell the doctor if they saw the wrong one.} place{Open Me, then Change place. Each place has its own list.} noNet{Go on with calls, tokens and cash. They are kept here and sent later. UPI, bookings and alarms need the internet.} offline{Nothing is saved without internet. Keep the page open and try again when the line is back.} other{}}",
   "entryWeek": "My week",
   "entryLeave": "Ask for leave",
   "entryCanYou": "Can you come on {day}?",
@@ -1596,6 +1607,7 @@
   "entryWrongWhereHint": "Such as Ward 3",
   "entryWrongHow": "What happened",
   "entryAskManager": "Ask the manager",
+  "entryPinWait": "Five wrong tries. Wait {n} seconds.",
   "hospitalLeaving": "Leaving today",
   "hospitalTheatre": "Theatre",
   "hospitalWaste": "Waste round",
@@ -3207,7 +3219,7 @@
   "pharmacyToPay": "To pay",
   "pharmacyRegisterH1": "H1 register",
   "pharmacyWritesItself": "Writes itself",
-  "pharmacyClashes": "Do they fit together?",
+  "pharmacyClashes": "Interactions not checked",
   "pharmacyExplained": "Explained how to take",
   "pharmacyLabels": "Labels are on",
   "pharmacyGiveNow": "Hand over",
@@ -3230,7 +3242,7 @@
   "pharmacyAllowed": "allowed",
   "pharmacyFits": "Allowed until {day}",
   "pharmacyUsedUp": "The prescription is used up",
-  "pharmacyRefillState": "{state, select, packed{Packed, patient told} toDoctor{Waits for the doctor} other{}}",
+  "pharmacyRefillState": "{state, select, packed{Packed, at the counter} toDoctor{Waits for the doctor} given{Handed over} other{}}",
   "pharmacyPacked": "It is packed",
   "pharmacyAskDoctor": "Ask the doctor",
   "pharmacyThen": "Then",
@@ -3325,11 +3337,43 @@
   "pharmacyNoSale": "No such sale in 7 days",
   "pharmacySealed": "Sealed, and not from the fridge",
   "pharmacySealedWhat": "It does not go on the shelf again.",
-  "pharmacyAddress": "Address of the patient",
-  "pharmacyAddressWhat": "The register needs it",
   "pharmacyAddedLater": "Added later by",
   "pharmacyLineWhole": "Line {no} is complete",
   "pharmacyH1Kind": "{kind, select, antibiotic{Antibiotics} controlled{Also controlled} other{}}",
+  "pharmacyAskAllergy": "Ask about allergies",
+  "pharmacyShelfEmpty": "No more on the shelf",
+  "pharmacyBill": "Bill {no}",
+  "pharmacyBills": "Bills",
+  "pharmacyNoBills": "No bills yet",
+  "pharmacyBillLine": "{n}, batch {batch}, ends {when}",
+  "@pharmacyBillLine": {
+    "placeholders": {
+      "n": {},
+      "batch": {},
+      "when": {}
+    }
+  },
+  "pharmacyLicence": "Licence {no}",
+  "pharmacyPaid": "Paid",
+  "pharmacyDoctorAddress": "Address of the doctor",
+  "pharmacyDoctorAddressNeeded": "The H1 register needs it",
+  "pharmacyCountAgain": "Count again",
+  "pharmacyCountedWord": "counted",
+  "pharmacyCountGaps": "{n, plural, =0{Everything fits} =1{1 difference saved} other{{n} differences saved}}",
+  "pharmacyCountLess": "{n} less",
+  "pharmacyCountMore": "{n} more",
+  "pharmacyPackedShort": "Packed",
+  "pharmacyTakeFrom": "Take {n} from batch {batch}",
+  "@pharmacyTakeFrom": {
+    "placeholders": {
+      "n": {},
+      "batch": {}
+    }
+  },
+  "pharmacyToCounter": "To the counter",
+  "pharmacySendPart": "Send what is here",
+  "pharmacyOrderedBy": "Ordered by {doctor}",
+  "pharmacyBillsHint": "Name, number or batch",
   "setupTitle": "Your clinic",
   "setupStep": "{step, select, you{You} clinic{Clinic} hours{Hours} fee{Fee} poster{Booking poster} helper{Helper} patients{Old patients} other{}}",
   "setupOpen": "Open the clinic",
@@ -4129,6 +4173,9 @@
     }
   },
   "fileOneOnly": "One file at a time",
+  "notSent": "{n, plural, =1{1 thing waits for the internet} other{{n} things wait for the internet}}",
+  "sentAll": "Everything is sent",
+  "payNeedsInternet": "UPI and card need the internet",
   "reportNotAnswered": "{name} {value}, not answered yet",
   "@reportNotAnswered": {
     "placeholders": {

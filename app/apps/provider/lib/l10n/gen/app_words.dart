@@ -3884,13 +3884,13 @@ abstract class AppWords {
   /// No description provided for @deskCallWhy.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}'**
+  /// **'{kind, select, worse{Feels worse, day {about}} late{Doctor is late, booked {about}} tomorrow{Visit tomorrow, {about}} followUp{Question on day {about}} missed{Missed today, {about}} due{Still owes {about}} other{}}'**
   String deskCallWhy(String kind, Object about);
 
   /// No description provided for @deskCallSay.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}'**
+  /// **'{kind, select, worse{“The doctor knows and calls you back. How are you now?”} late{“The doctor is 25 minutes late. Come a little later?”} tomorrow{“Are you coming tomorrow at {about}?”} followUp{“How are you feeling since the visit?”} missed{“Shall we find a new time?”} due{“{about} is still open. You can pay by UPI.”} other{}}'**
   String deskCallSay(String kind, Object about);
 
   /// No description provided for @deskNoAnswer.
@@ -4487,6 +4487,36 @@ abstract class AppWords {
   /// **'Check the scheme card.'**
   String get deskSchemeWhat;
 
+  /// No description provided for @deskOpenToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {token}'**
+  String deskOpenToken(Object token);
+
+  /// No description provided for @deskDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 person owes} other{{n} people owe}}'**
+  String deskDueToday(num n);
+
+  /// No description provided for @deskDueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody owes anything'**
+  String get deskDueNone;
+
+  /// No description provided for @deskCallAloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Call it yourself: {token}, room {room}'**
+  String deskCallAloud(Object token, Object room);
+
+  /// No description provided for @deskTellYourself.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. Go and tell the doctor now.'**
+  String get deskTellYourself;
+
   /// No description provided for @entryApp.
   ///
   /// In en, this message translates to:
@@ -4952,13 +4982,13 @@ abstract class AppWords {
   /// No description provided for @entryAsk.
   ///
   /// In en, this message translates to:
-  /// **'{topic, select, correct{Correct a prescription} print{Print on my letterhead} away{I am late, or away} team{Add somebody to the team} find{Find a patient} late{A doctor is late} share{Give a copy of the record} price{Change a price} who{Who can see what} doctor{Call the doctor} wrong{I typed a wrong value} place{Work in another place} offline{No internet} other{}}'**
+  /// **'{topic, select, correct{Correct a prescription} print{Print on my letterhead} away{I am late, or away} team{Add somebody to the team} find{Find a patient} late{A doctor is late} share{Give a copy of the record} price{Change a price} who{Who can see what} doctor{Call the doctor} wrong{I typed a wrong value} place{Work in another place} noNet{No internet} offline{No internet} other{}}'**
   String entryAsk(String topic);
 
   /// No description provided for @entryAnswer.
   ///
   /// In en, this message translates to:
-  /// **'{topic, select, correct{Open the patient, then the visit, then Correct. The old version stays, and the patient sees the new one.} print{Sign, then Print. The letterhead can be switched off for your own paper.} away{Press Late or away under today. Everybody with a visit then is told.} team{Open Staff, then Invite. They come in with a code.} find{Type a name, a phone number or a token on top of the queue.} late{Press the doctor on top of the queue, then Late.} share{Open the patient, then Copy of the record. The patient has to say yes.} price{Open Prices and press the line. Old bills stay as they are.} who{Open Staff, then a person. Every look at a record is in the log.} doctor{Open the patient and press Call the doctor. You see when they are coming.} wrong{Open the vitals again and save the right value. Tell the doctor if they saw the wrong one.} place{Open Me, then Change place. Each place has its own list.} offline{Nothing is saved without internet. Keep the page open and try again when the line is back.} other{}}'**
+  /// **'{topic, select, correct{Open the patient, then the visit, then Correct. The old version stays, and the patient sees the new one.} print{Sign, then Print. The letterhead can be switched off for your own paper.} away{Press Late or away under today. Everybody with a visit then is told.} team{Open Staff, then Invite. They come in with a code.} find{Type a name, a phone number or a token on top of the queue.} late{Press the doctor on top of the queue, then Late.} share{Open the patient, then Copy of the record. The patient has to say yes.} price{Open Prices and press the line. Old bills stay as they are.} who{Open Staff, then a person. Every look at a record is in the log.} doctor{Open the patient and press Call the doctor. You see when they are coming.} wrong{Open the vitals again and save the right value. Tell the doctor if they saw the wrong one.} place{Open Me, then Change place. Each place has its own list.} noNet{Go on with calls, tokens and cash. They are kept here and sent later. UPI, bookings and alarms need the internet.} offline{Nothing is saved without internet. Keep the page open and try again when the line is back.} other{}}'**
   String entryAnswer(String topic);
 
   /// No description provided for @entryWeek.
@@ -5092,6 +5122,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Ask the manager'**
   String get entryAskManager;
+
+  /// No description provided for @entryPinWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Five wrong tries. Wait {n} seconds.'**
+  String entryPinWait(Object n);
 
   /// No description provided for @hospitalLeaving.
   ///
@@ -11630,7 +11666,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyClashes.
   ///
   /// In en, this message translates to:
-  /// **'Do they fit together?'**
+  /// **'Interactions not checked'**
   String get pharmacyClashes;
 
   /// No description provided for @pharmacyExplained.
@@ -11726,7 +11762,7 @@ abstract class AppWords {
   /// No description provided for @pharmacyRefillState.
   ///
   /// In en, this message translates to:
-  /// **'{state, select, packed{Packed, patient told} toDoctor{Waits for the doctor} other{}}'**
+  /// **'{state, select, packed{Packed, at the counter} toDoctor{Waits for the doctor} given{Handed over} other{}}'**
   String pharmacyRefillState(String state);
 
   /// No description provided for @pharmacyPacked.
@@ -12221,18 +12257,6 @@ abstract class AppWords {
   /// **'It does not go on the shelf again.'**
   String get pharmacySealedWhat;
 
-  /// No description provided for @pharmacyAddress.
-  ///
-  /// In en, this message translates to:
-  /// **'Address of the patient'**
-  String get pharmacyAddress;
-
-  /// No description provided for @pharmacyAddressWhat.
-  ///
-  /// In en, this message translates to:
-  /// **'The register needs it'**
-  String get pharmacyAddressWhat;
-
   /// No description provided for @pharmacyAddedLater.
   ///
   /// In en, this message translates to:
@@ -12250,6 +12274,132 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{kind, select, antibiotic{Antibiotics} controlled{Also controlled} other{}}'**
   String pharmacyH1Kind(String kind);
+
+  /// No description provided for @pharmacyAskAllergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about allergies'**
+  String get pharmacyAskAllergy;
+
+  /// No description provided for @pharmacyShelfEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No more on the shelf'**
+  String get pharmacyShelfEmpty;
+
+  /// No description provided for @pharmacyBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {no}'**
+  String pharmacyBill(Object no);
+
+  /// No description provided for @pharmacyBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get pharmacyBills;
+
+  /// No description provided for @pharmacyNoBills.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills yet'**
+  String get pharmacyNoBills;
+
+  /// No description provided for @pharmacyBillLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}, batch {batch}, ends {when}'**
+  String pharmacyBillLine(Object n, Object batch, Object when);
+
+  /// No description provided for @pharmacyLicence.
+  ///
+  /// In en, this message translates to:
+  /// **'Licence {no}'**
+  String pharmacyLicence(Object no);
+
+  /// No description provided for @pharmacyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get pharmacyPaid;
+
+  /// No description provided for @pharmacyDoctorAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address of the doctor'**
+  String get pharmacyDoctorAddress;
+
+  /// No description provided for @pharmacyDoctorAddressNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'The H1 register needs it'**
+  String get pharmacyDoctorAddressNeeded;
+
+  /// No description provided for @pharmacyCountAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Count again'**
+  String get pharmacyCountAgain;
+
+  /// No description provided for @pharmacyCountedWord.
+  ///
+  /// In en, this message translates to:
+  /// **'counted'**
+  String get pharmacyCountedWord;
+
+  /// No description provided for @pharmacyCountGaps.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Everything fits} =1{1 difference saved} other{{n} differences saved}}'**
+  String pharmacyCountGaps(num n);
+
+  /// No description provided for @pharmacyCountLess.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} less'**
+  String pharmacyCountLess(Object n);
+
+  /// No description provided for @pharmacyCountMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more'**
+  String pharmacyCountMore(Object n);
+
+  /// No description provided for @pharmacyPackedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed'**
+  String get pharmacyPackedShort;
+
+  /// No description provided for @pharmacyTakeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {n} from batch {batch}'**
+  String pharmacyTakeFrom(Object n, Object batch);
+
+  /// No description provided for @pharmacyToCounter.
+  ///
+  /// In en, this message translates to:
+  /// **'To the counter'**
+  String get pharmacyToCounter;
+
+  /// No description provided for @pharmacySendPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Send what is here'**
+  String get pharmacySendPart;
+
+  /// No description provided for @pharmacyOrderedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered by {doctor}'**
+  String pharmacyOrderedBy(Object doctor);
+
+  /// No description provided for @pharmacyBillsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, number or batch'**
+  String get pharmacyBillsHint;
 
   /// No description provided for @setupTitle.
   ///
@@ -15736,6 +15886,24 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'One file at a time'**
   String get fileOneOnly;
+
+  /// No description provided for @notSent.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 thing waits for the internet} other{{n} things wait for the internet}}'**
+  String notSent(num n);
+
+  /// No description provided for @sentAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is sent'**
+  String get sentAll;
+
+  /// No description provided for @payNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI and card need the internet'**
+  String get payNeedsInternet;
 
   /// No description provided for @reportNotAnswered.
   ///
