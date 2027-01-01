@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
+import '../../shared/patient_words.dart';
 import '../../shared/vitals.dart';
 import 'care_controller.dart';
 
@@ -14,7 +15,8 @@ class NuQueueScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words, jobs = ref.watch(jobsProvider).value?.where((j) => j.doneAt == null).length ?? 0;
+    final w = context.words, untold = ref.watch(untoldProvider), vitals = ref.watch(vitalsProvider).value;
+    final jobs = ref.watch(jobsProvider).value?.where((j) => j.doneAt == null).length ?? 0;
     return CarePage(
       w.nurseQueue,
       root: true,
@@ -22,18 +24,14 @@ class NuQueueScreen extends ConsumerWidget {
       value: ref.watch(waitingProvider),
       retry: () => ref.invalidate(waitingProvider),
       panes: (context, all) {
-        final open = [
-              for (final p in all)
-                if (!p.done) p,
-            ],
-            done = [
-              for (final p in all)
-                if (p.done) p,
-            ];
-        final next = open.firstOrNull;
+        final bad = [...all.where((p) => untold.contains(p.token))], rest = [...all.where((p) => !bad.contains(p))];
+        final open = [...rest.where((p) => !p.done)], done = [...rest.where((p) => p.done)];
+        final next = bad.isEmpty ? open.firstOrNull : null;
         return [
           Pane([
-            if (next == null)
+            if (bad.isNotEmpty)
+              for (final (i, p) in bad.indexed) ...[if (i > 0) const Gap(), _alarm(context, p, vitals![p.token]!)]
+            else if (next == null)
               EmdEmpty(w.nurseQueueDone, obj: Obj.tick)
             else
               EmdSlab.pad(
@@ -58,9 +56,9 @@ class NuQueueScreen extends ConsumerWidget {
               ),
               const Gap(),
             ],
-            if (open.length > 1) ...[
+            if (open.length > (next == null ? 0 : 1)) ...[
               EmdSection(w.nurseThen, first: context.wide),
-              EmdSlab(children: [for (final p in open.skip(1)) _row(context, p)]),
+              EmdSlab(children: [for (final p in open.skip(next == null ? 0 : 1)) _row(context, p)]),
             ],
             if (done.isNotEmpty) ...[
               EmdSection(w.nurseWithDoctor),
@@ -69,6 +67,25 @@ class NuQueueScreen extends ConsumerWidget {
           ], flex: 2),
         ];
       },
+    );
+  }
+
+  /// A dangerous value that no doctor knows of yet comes before everybody else.
+  Widget _alarm(BuildContext context, Waiting p, Measured m) {
+    final what = context.vitalsSaid(m, (v, value) => m.fresh.containsKey(v) && v.alarm(value, p.age));
+    return EmdSlab.pad(
+      children: [
+        const Center(child: EmdObject(Obj.heartmonitor, size: 92)),
+        const Gap(),
+        Words.title([for (final (said, _) in what) said].join(', '), center: true, tone: Tone.bad),
+        Words('${p.token}, ${p.name}', center: true),
+        const Gap(),
+        EmdButton.danger(
+          context.words.nurseTell(shortName(p.doctor)),
+          icon: EmdIcons.telephone,
+          onPressed: () => context.open('nuHigh', {'id': p.token}),
+        ),
+      ],
     );
   }
 

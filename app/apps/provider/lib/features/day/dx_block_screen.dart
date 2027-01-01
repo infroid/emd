@@ -28,15 +28,10 @@ class _DxBlockScreenState extends ConsumerState<DxBlockScreen> with Busy {
 
   Future<void> _tell(int people) async {
     final w = context.words, notice = ref.read(blocksProvider.notifier), today = context.say.now.indiaDay;
-    final now = context.say.now.india;
+    final now = context.say.now.minuteOfDay;
     final done = await attempt(
       () => notice.add(switch (_how) {
-        _How.late => Block(
-          today,
-          from: now.hour * 60 + now.minute,
-          to: now.hour * 60 + now.minute + _late,
-          people: people,
-        ),
+        _How.late => Block(today, from: now, to: now + _late, people: people),
         _How.hours => Block(_day, from: _from, to: _to, people: people),
         _How.days => Block(_day, last: _last, people: people),
       }),

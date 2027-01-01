@@ -5951,6 +5951,42 @@ abstract class AppWords {
   /// **'Look over the results'**
   String get labEnter;
 
+  /// No description provided for @labType.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down the results'**
+  String get labType;
+
+  /// No description provided for @labTypeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what {machine} shows.'**
+  String labTypeFrom(Object machine);
+
+  /// No description provided for @labInWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Result in words'**
+  String get labInWords;
+
+  /// No description provided for @labGrownUps.
+  ///
+  /// In en, this message translates to:
+  /// **'These ranges are for grown-ups.'**
+  String get labGrownUps;
+
+  /// No description provided for @labNoneDoes.
+  ///
+  /// In en, this message translates to:
+  /// **'No machine here does {test}'**
+  String labNoneDoes(Object test);
+
+  /// No description provided for @labControlFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'{machine}: run the control first'**
+  String labControlFirst(Object machine);
+
   /// No description provided for @labWaitsSign.
   ///
   /// In en, this message translates to:
@@ -6496,12 +6532,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'It should be {lo} to {hi}'**
   String labControlRange(Object lo, Object hi);
-
-  /// No description provided for @labNoneReady.
-  ///
-  /// In en, this message translates to:
-  /// **'No machine has passed its control yet'**
-  String get labNoneReady;
 
   /// No description provided for @labWhichMachine.
   ///
@@ -8279,6 +8309,30 @@ abstract class AppWords {
   /// **'No'**
   String get nurseNo;
 
+  /// No description provided for @nurseNotNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not needed'**
+  String get nurseNotNeeded;
+
+  /// No description provided for @nurseBackOnWard.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the ward'**
+  String get nurseBackOnWard;
+
+  /// No description provided for @nurseBackAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Back from theatre, {time}'**
+  String nurseBackAt(Object time);
+
+  /// No description provided for @nurseStopsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'All three stops are closed'**
+  String get nurseStopsClosed;
+
   /// No description provided for @nurseSolveFirst.
   ///
   /// In en, this message translates to:
@@ -8327,6 +8381,54 @@ abstract class AppWords {
   /// **'Watch closely'**
   String get nurseWatch;
 
+  /// No description provided for @nurseNothingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new'**
+  String get nurseNothingNew;
+
+  /// No description provided for @nurseReadNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name}'**
+  String nurseReadNext(Object name);
+
+  /// No description provided for @nurseAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'All read'**
+  String get nurseAllRead;
+
+  /// No description provided for @nurseCalledAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor called, {time}'**
+  String nurseCalledAt(Object time);
+
+  /// No description provided for @nurseTheatreAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre at {time}'**
+  String nurseTheatreAt(Object time);
+
+  /// No description provided for @nurseMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not given: {names}'**
+  String nurseMissed(Object names);
+
+  /// No description provided for @nurseNewOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'New: {names}'**
+  String nurseNewOrders(Object names);
+
+  /// No description provided for @nurseStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: {names}'**
+  String nurseStopped(Object names);
+
   /// No description provided for @nurseNote.
   ///
   /// In en, this message translates to:
@@ -8362,12 +8464,6 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'BMI {value}'**
   String nurseBmi(Object value);
-
-  /// No description provided for @nurseChildRanges.
-  ///
-  /// In en, this message translates to:
-  /// **'In grey: the last time. No ranges for a child here.'**
-  String get nurseChildRanges;
 
   /// No description provided for @nurseSteadyAt.
   ///
@@ -8621,12 +8717,6 @@ abstract class AppWords {
   /// **'First check'**
   String get nurseFirstCheck;
 
-  /// No description provided for @nurseShiftCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Check of the shift'**
-  String get nurseShiftCheck;
-
   /// No description provided for @nurseAskFirst.
   ///
   /// In en, this message translates to:
@@ -8645,23 +8735,11 @@ abstract class AppWords {
   /// **'{n} of 10'**
   String nursePainOf(Object n);
 
-  /// No description provided for @nurseNoPain.
-  ///
-  /// In en, this message translates to:
-  /// **'No pain'**
-  String get nurseNoPain;
-
   /// No description provided for @nurseFalls.
   ///
   /// In en, this message translates to:
   /// **'May they fall?'**
   String get nurseFalls;
-
-  /// No description provided for @nurseFallAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'{q, select, fell{Fell this year} walks{Needs help to walk} confused{Confused} other{}}'**
-  String nurseFallAsk(String q);
 
   /// No description provided for @nurseMayFall.
   ///
@@ -8753,6 +8831,18 @@ abstract class AppWords {
   /// **'Last given at {time}'**
   String nurseLastGiven(Object time);
 
+  /// No description provided for @nurseAgainFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Again from {time}'**
+  String nurseAgainFrom(Object time);
+
+  /// No description provided for @nurseDayFull.
+  ///
+  /// In en, this message translates to:
+  /// **'The most for one day is given'**
+  String get nurseDayFull;
+
   /// No description provided for @nurseNotYetToday.
   ///
   /// In en, this message translates to:
@@ -8798,8 +8888,8 @@ abstract class AppWords {
   /// No description provided for @nurseTakeOver.
   ///
   /// In en, this message translates to:
-  /// **'Take over'**
-  String get nurseTakeOver;
+  /// **'{name}: take over'**
+  String nurseTakeOver(Object name);
 
   /// No description provided for @nurseITake.
   ///
@@ -8810,7 +8900,7 @@ abstract class AppWords {
   /// No description provided for @nurseReadLeft.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{1 bed} other{{n} beds}} to read'**
+  /// **'Read {n, plural, =1{1 bed} other{{n} beds}}'**
   String nurseReadLeft(num n);
 
   /// No description provided for @ownerClinic.
@@ -13367,6 +13457,60 @@ abstract class AppWords {
   /// **'Stay until a doctor has answered.'**
   String get visitsOffWhat;
 
+  /// No description provided for @visitsTellDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell a doctor'**
+  String get visitsTellDoctor;
+
+  /// No description provided for @visitsWhoTold.
+  ///
+  /// In en, this message translates to:
+  /// **'Who was told?'**
+  String get visitsWhoTold;
+
+  /// No description provided for @visitsTold.
+  ///
+  /// In en, this message translates to:
+  /// **'{who, select, doctor{A doctor} ambulance{112} refused{Patient said no} none{It can wait} other{}}'**
+  String visitsTold(String who);
+
+  /// No description provided for @visitsSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'What was said?'**
+  String get visitsSaid;
+
+  /// No description provided for @visitsAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure again'**
+  String get visitsAgain;
+
+  /// No description provided for @visitsFirstValue.
+  ///
+  /// In en, this message translates to:
+  /// **'First {what}'**
+  String visitsFirstValue(Object what);
+
+  /// No description provided for @visitsHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How'**
+  String get visitsHow;
+
+  /// No description provided for @visitsHowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{work, select, drip{500 ml over 4 hours} other{Into the muscle, once}}'**
+  String visitsHowHint(String work);
+
+  /// No description provided for @visitsByPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'By phone: {name}'**
+  String visitsByPhone(Object name);
+
   /// No description provided for @visitsCallDoctor.
   ///
   /// In en, this message translates to:
@@ -13406,7 +13550,7 @@ abstract class AppWords {
   /// No description provided for @visitsAskDoctorWhat.
   ///
   /// In en, this message translates to:
-  /// **'It opens once a doctor has signed the order.'**
+  /// **'It opens once a doctor has ordered it.'**
   String get visitsAskDoctorWhat;
 
   /// No description provided for @visitsStart.
@@ -14249,6 +14393,12 @@ abstract class AppWords {
   /// **'Outside the usual range'**
   String get vitalOff;
 
+  /// No description provided for @vitalOverAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Past the limit for this age'**
+  String get vitalOverAge;
+
   /// No description provided for @vitalName.
   ///
   /// In en, this message translates to:
@@ -14842,6 +14992,36 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Note'**
   String get chartNote;
+
+  /// No description provided for @checkShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Check of the shift'**
+  String get checkShift;
+
+  /// No description provided for @checkNoPain.
+  ///
+  /// In en, this message translates to:
+  /// **'No pain'**
+  String get checkNoPain;
+
+  /// No description provided for @checkFall.
+  ///
+  /// In en, this message translates to:
+  /// **'{q, select, fell{Fell this year} walks{Needs help to walk} confused{Confused} other{}}'**
+  String checkFall(String q);
+
+  /// No description provided for @checkPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain {n} of 10'**
+  String checkPain(Object n);
+
+  /// No description provided for @checkSore.
+  ///
+  /// In en, this message translates to:
+  /// **'Sore skin: {where}'**
+  String checkSore(Object where);
 
   /// No description provided for @chartNoteHint.
   ///

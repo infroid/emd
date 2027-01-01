@@ -86,7 +86,8 @@ class HvVisitScreen extends ConsumerWidget {
   List<Widget> _door(BuildContext context, WidgetRef ref, HomeVisit v, {required bool atWork}) {
     final w = context.words, phone = ref.read(phoneToolsProvider);
     return [
-      if (v.allergy != null) EmdNote(w.allergyTo(v.allergy!), tone: Tone.bad, icon: EmdIcons.exclamationTriangle),
+      if (v.allergy?.isNotEmpty ?? false)
+        EmdNote(w.allergyTo(v.allergy!), tone: Tone.bad, icon: EmdIcons.exclamationTriangle),
       if (!v.isDone) ...[
         const Gap(),
         if (!atWork) ...[

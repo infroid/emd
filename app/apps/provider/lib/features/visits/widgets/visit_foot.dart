@@ -11,6 +11,7 @@ import '../../../shared/rupees.dart';
 import '../area_controller.dart';
 import '../people_controller.dart';
 import '../visits_controller.dart';
+import 'visit_words.dart';
 
 /// The one button of a visit: on my way, I am here, and the end. The doctor writes the visit in between.
 class VisitFoot extends ConsumerStatefulWidget {
@@ -41,13 +42,13 @@ class _VisitFootState extends ConsumerState<VisitFoot> with Busy {
       ], say: w.visitsWay);
       if (way == null || !mounted) return;
     }
-    final paid = way;
+    final paid = way, notes = {for (final t in _visit.tasks) t.work: context.taskNote(t)};
     final saved = await attempt(() async {
       await _day.finish(_visit.id);
       if (paid != null) {
         await ref.read(homeMoneyProvider(carer).notifier).fee(_visit.name, _visit.fee, later: paid == 'later');
       }
-      if (carer == HomeCarer.nurse) await ref.read(homePeopleProvider.notifier).wrote(_visit, today);
+      if (carer == HomeCarer.nurse) await ref.read(homePeopleProvider.notifier).wrote(_visit, today, notes: notes);
     });
     if (!saved || !mounted) return;
     context
@@ -86,7 +87,8 @@ class _VisitFootState extends ConsumerState<VisitFoot> with Busy {
             _visit.left == 0 ? w.visitsFinish : w.visitsLeft(_visit.left),
             onPressed: busy || _visit.left > 0 ? null : _finish,
           ),
-        if (_visit.step != HomeStep.planned) EmdButton.quiet(w.visitsNotPossible, onPressed: busy ? null : _miss),
+        if (_visit.step != HomeStep.planned && !_visit.untold)
+          EmdButton.quiet(w.visitsNotPossible, onPressed: busy ? null : _miss),
       ],
     );
   }

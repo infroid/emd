@@ -140,7 +140,7 @@ class WardKeeper extends SampleDesk<List<WardBed>> {
         age: 35,
         day: 4,
         why: 'Stomach infection',
-        news: 'Two doses held',
+        news: 'One dose held',
         mine: true,
       ),
       WardBed(

@@ -49,7 +49,11 @@ class _NuWardScreenState extends ConsumerState<NuWardScreen> with Picks {
           : const [],
       acts: [
         if (context.wide && picked != null)
-          Act(w.nurseBedMore, EmdIcons.threeDots, () => openBedMore(context, picked!)),
+          Act(
+            w.nurseBedMore,
+            EmdIcons.threeDots,
+            () => openBedMore(context, picked!, onMoved: (to) => setState(() => picked = to)),
+          ),
         Act(w.nurseSupplies, EmdIcons.boxSeam, () => context.open('nuAsk')),
       ],
       panes: (context, all) {
@@ -63,7 +67,7 @@ class _NuWardScreenState extends ConsumerState<NuWardScreen> with Picks {
             if (b.mine) b,
         ];
         final open =
-            all.where((b) => b.no == picked).firstOrNull ??
+            all.where((b) => b.no == picked && b.name != null).firstOrNull ??
             mine.where((b) => b.state == PlaceState.bad).firstOrNull ??
             mine.firstOrNull ??
             all.firstWhere((b) => b.isUsed, orElse: () => all.first);

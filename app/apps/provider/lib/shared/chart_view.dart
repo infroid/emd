@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app/words.dart';
 import 'busy.dart';
 import 'chart.dart';
+import 'check_row.dart';
 import 'doses.dart';
 import 'patient_words.dart';
 import 'result_range.dart';
@@ -87,7 +88,8 @@ class _Given extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words;
-    final all = [...?ref.watch(dosesProvider).value?.where((d) => d.bed == bed)]..sort((a, b) => b.at.compareTo(a.at));
+    final all = [...?ref.watch(dueProvider).value?.where((d) => d.bed == bed)]
+      ..sort((a, b) => b.time.compareTo(a.time));
     if (all.isEmpty) return EmdEmpty(w.chartNoDoses, obj: Obj.pillbottle);
     return EmdSlab(
       children: [
@@ -101,7 +103,7 @@ class _Given extends ConsumerWidget {
               DoseEnd.open => Tone.act,
               DoseEnd.given => Tone.muted,
             },
-            when: context.say.clock(d.at),
+            when: context.say.clock(d.time),
           ),
       ],
     );
@@ -199,9 +201,14 @@ class _Notes extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final w = context.words, all = ref.watch(wardNotesProvider).value?.where((n) => n.bed == bed) ?? const <WardNote>[];
+    final check = ref.watch(assessmentsProvider).value?[bed];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (check != null) ...[
+          EmdSlab(children: [CheckRow(check)]),
+          const Gap(),
+        ],
         if (all.isEmpty)
           EmdEmpty(w.chartNoNotes, obj: Obj.report)
         else

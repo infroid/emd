@@ -3923,6 +3923,30 @@ class AppWordsEn extends AppWords {
   String get labEnter => 'Look over the results';
 
   @override
+  String get labType => 'Write down the results';
+
+  @override
+  String labTypeFrom(Object machine) {
+    return 'Type what $machine shows.';
+  }
+
+  @override
+  String get labInWords => 'Result in words';
+
+  @override
+  String get labGrownUps => 'These ranges are for grown-ups.';
+
+  @override
+  String labNoneDoes(Object test) {
+    return 'No machine here does $test';
+  }
+
+  @override
+  String labControlFirst(Object machine) {
+    return '$machine: run the control first';
+  }
+
+  @override
   String get labWaitsSign => 'Waits for the pathologist';
 
   @override
@@ -4275,9 +4299,6 @@ class AppWordsEn extends AppWords {
   String labControlRange(Object lo, Object hi) {
     return 'It should be $lo to $hi';
   }
-
-  @override
-  String get labNoneReady => 'No machine has passed its control yet';
 
   @override
   String get labWhichMachine => 'On which machine?';
@@ -5490,6 +5511,20 @@ class AppWordsEn extends AppWords {
   String get nurseNo => 'No';
 
   @override
+  String get nurseNotNeeded => 'Not needed';
+
+  @override
+  String get nurseBackOnWard => 'Back to the ward';
+
+  @override
+  String nurseBackAt(Object time) {
+    return 'Back from theatre, $time';
+  }
+
+  @override
+  String get nurseStopsClosed => 'All three stops are closed';
+
+  @override
   String get nurseSolveFirst => 'Solve this first';
 
   @override
@@ -5521,6 +5556,42 @@ class AppWordsEn extends AppWords {
   String get nurseWatch => 'Watch closely';
 
   @override
+  String get nurseNothingNew => 'Nothing new';
+
+  @override
+  String nurseReadNext(Object name) {
+    return 'Next: $name';
+  }
+
+  @override
+  String get nurseAllRead => 'All read';
+
+  @override
+  String nurseCalledAt(Object time) {
+    return 'Doctor called, $time';
+  }
+
+  @override
+  String nurseTheatreAt(Object time) {
+    return 'Theatre at $time';
+  }
+
+  @override
+  String nurseMissed(Object names) {
+    return 'Not given: $names';
+  }
+
+  @override
+  String nurseNewOrders(Object names) {
+    return 'New: $names';
+  }
+
+  @override
+  String nurseStopped(Object names) {
+    return 'Stopped: $names';
+  }
+
+  @override
   String get nurseNote => 'Note';
 
   @override
@@ -5539,9 +5610,6 @@ class AppWordsEn extends AppWords {
   String nurseBmi(Object value) {
     return 'BMI $value';
   }
-
-  @override
-  String get nurseChildRanges => 'In grey: the last time. No ranges for a child here.';
 
   @override
   String nurseSteadyAt(Object time) {
@@ -5712,9 +5780,6 @@ class AppWordsEn extends AppWords {
   String get nurseFirstCheck => 'First check';
 
   @override
-  String get nurseShiftCheck => 'Check of the shift';
-
-  @override
   String get nurseAskFirst => 'Ask this first';
 
   @override
@@ -5726,21 +5791,7 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get nurseNoPain => 'No pain';
-
-  @override
   String get nurseFalls => 'May they fall?';
-
-  @override
-  String nurseFallAsk(String q) {
-    String _temp0 = intl.Intl.selectLogic(q, {
-      'fell': 'Fell this year',
-      'walks': 'Needs help to walk',
-      'confused': 'Confused',
-      'other': '',
-    });
-    return '$_temp0';
-  }
 
   @override
   String get nurseMayFall => 'Stay close when they stand up.';
@@ -5799,6 +5850,14 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String nurseAgainFrom(Object time) {
+    return 'Again from $time';
+  }
+
+  @override
+  String get nurseDayFull => 'The most for one day is given';
+
+  @override
   String get nurseNotYetToday => 'Not given yet today';
 
   @override
@@ -5828,7 +5887,9 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get nurseTakeOver => 'Take over';
+  String nurseTakeOver(Object name) {
+    return '$name: take over';
+  }
 
   @override
   String get nurseITake => 'I take the beds';
@@ -5836,7 +5897,7 @@ class AppWordsEn extends AppWords {
   @override
   String nurseReadLeft(num n) {
     String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n beds', one: '1 bed');
-    return '$_temp0 to read';
+    return 'Read $_temp0';
   }
 
   @override
@@ -8848,6 +8909,49 @@ class AppWordsEn extends AppWords {
   String get visitsOffWhat => 'Stay until a doctor has answered.';
 
   @override
+  String get visitsTellDoctor => 'Tell a doctor';
+
+  @override
+  String get visitsWhoTold => 'Who was told?';
+
+  @override
+  String visitsTold(String who) {
+    String _temp0 = intl.Intl.selectLogic(who, {
+      'doctor': 'A doctor',
+      'ambulance': '112',
+      'refused': 'Patient said no',
+      'none': 'It can wait',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get visitsSaid => 'What was said?';
+
+  @override
+  String get visitsAgain => 'Measure again';
+
+  @override
+  String visitsFirstValue(Object what) {
+    return 'First $what';
+  }
+
+  @override
+  String get visitsHow => 'How';
+
+  @override
+  String visitsHowHint(String work) {
+    String _temp0 = intl.Intl.selectLogic(work, {'drip': '500 ml over 4 hours', 'other': 'Into the muscle, once'});
+    return '$_temp0';
+  }
+
+  @override
+  String visitsByPhone(Object name) {
+    return 'By phone: $name';
+  }
+
+  @override
   String get visitsCallDoctor => 'Call the doctor';
 
   @override
@@ -8870,7 +8974,7 @@ class AppWordsEn extends AppWords {
   String get visitsAskDoctor => 'Ask a doctor first';
 
   @override
-  String get visitsAskDoctorWhat => 'It opens once a doctor has signed the order.';
+  String get visitsAskDoctorWhat => 'It opens once a doctor has ordered it.';
 
   @override
   String get visitsStart => 'Write the visit';
@@ -9530,6 +9634,9 @@ class AppWordsEn extends AppWords {
   String get vitalOff => 'Outside the usual range';
 
   @override
+  String get vitalOverAge => 'Past the limit for this age';
+
+  @override
   String vitalName(String name) {
     String _temp0 = intl.Intl.selectLogic(name, {
       'oxygen': 'Oxygen',
@@ -9926,6 +10033,33 @@ class AppWordsEn extends AppWords {
 
   @override
   String get chartNote => 'Note';
+
+  @override
+  String get checkShift => 'Check of the shift';
+
+  @override
+  String get checkNoPain => 'No pain';
+
+  @override
+  String checkFall(String q) {
+    String _temp0 = intl.Intl.selectLogic(q, {
+      'fell': 'Fell this year',
+      'walks': 'Needs help to walk',
+      'confused': 'Confused',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String checkPain(Object n) {
+    return 'Pain $n of 10';
+  }
+
+  @override
+  String checkSore(Object where) {
+    return 'Sore skin: $where';
+  }
 
   @override
   String get chartNoteHint => 'What is new?';

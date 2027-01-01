@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
+import 'lab_controller.dart';
 import 'machines_controller.dart';
 
 /// Can I trust the machines today?
@@ -14,7 +16,8 @@ class LbMachinesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final w = context.words;
+    final w = context.words, tubes = ref.watch(tubesProvider).value ?? const <Tube>[];
+    int on(LabMachine m) => tubes.where((t) => t.stage == TubeStage.running && t.where == m.name).length;
     return CarePage(
       w.labMachines,
       root: true,
@@ -30,7 +33,7 @@ class LbMachinesScreen extends ConsumerWidget {
                   m.name,
                   lead: EmdAvatar('', icon: m.outside ? EmdIcons.truckFront : EmdIcons.speedometer2),
                   sub: m.tests,
-                  value: '${m.running}',
+                  value: '${on(m)}',
                   valueSub: m.outside ? w.labOut : w.labRunning,
                 ),
                 if (!m.outside) ...[
@@ -81,9 +84,9 @@ class _ControlSheetState extends ConsumerState<_ControlSheet> with Busy {
   double? _value;
 
   Future<void> _save() async {
-    final w = context.words, m = widget.machine, now = context.say.now, value = _value!;
+    final w = context.words, m = widget.machine, now = context.say.now.minuteOfDay, value = _value!;
     final keep = ref.read(machinesProvider.notifier);
-    if (!await attempt(() => keep.ran(m.name, value, now.hour * 60 + now.minute)) || !mounted) return;
+    if (!await attempt(() => keep.ran(m.name, value, now)) || !mounted) return;
     final fits = value >= m.lo && value <= m.hi;
     context
       ..toast(fits ? w.labControlOk : w.labControlStops(m.name), kind: fits ? ToastKind.done : ToastKind.news)

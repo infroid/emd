@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/widgets.dart';
@@ -17,16 +18,20 @@ class ValueList extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        EmdSlab.pad(
-          children: [
-            for (final (i, v) in t.values.indexed) ...[if (i > 0) const Gap.slab(), _Value(v)],
-          ],
-        ),
-        if (t.comment != null) ...[const Gap(), EmdNote(t.comment!, title: w.labComment, icon: EmdIcons.chatText)],
+        if (t.values.isNotEmpty)
+          EmdSlab.pad(
+            children: [
+              for (final (i, v) in t.values.indexed) ...[if (i > 0) const Gap.slab(), _Value(v)],
+            ],
+          ),
+        if (t.comment != null) ...[
+          const Gap(),
+          EmdNote(t.comment!, title: t.values.isEmpty ? t.tests : w.labComment, icon: EmdIcons.chatText),
+        ],
         for (final o in t.old) ...[
           const Gap(),
           EmdNote(
-            '${o.why} ${o.by}, ${context.say.clock(o.at.hour * 60 + o.at.minute)}',
+            '${o.why} ${o.by}, ${context.say.clock(o.at.minuteOfDay)}',
             title: w.labCorrectedWas(o.name, context.say.number(o.was, decimals: 1)),
             tone: Tone.warn,
           ),
