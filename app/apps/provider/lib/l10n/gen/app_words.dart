@@ -5207,12 +5207,6 @@ abstract class AppWords {
   /// **'Order for {sum}?'**
   String hospitalOrderOf(Object sum);
 
-  /// No description provided for @hospitalOrderWhat.
-  ///
-  /// In en, this message translates to:
-  /// **'Over ₹25,000'**
-  String get hospitalOrderWhat;
-
   /// No description provided for @hospitalYes.
   ///
   /// In en, this message translates to:
@@ -5222,7 +5216,7 @@ abstract class AppWords {
   /// No description provided for @hospitalNo.
   ///
   /// In en, this message translates to:
-  /// **'Not now'**
+  /// **'No'**
   String get hospitalNo;
 
   /// No description provided for @hospitalOrderYes.
@@ -8918,7 +8912,7 @@ abstract class AppWords {
   /// No description provided for @ownerAsk.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} other{}}'**
+  /// **'{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} order{Order for the store} other{}}'**
   String ownerAsk(String kind);
 
   /// No description provided for @ownerDue.
@@ -10174,6 +10168,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Join {place} on EMD. Code {code}. https://clinic.example.com/join/{code}'**
   String ownerInviteText(Object place, Object code);
+
+  /// No description provided for @ownerSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'{say, select, yes{{who} said yes} other{{who} said no}}'**
+  String ownerSaid(String say, Object who);
 
   /// No description provided for @papersPrescription.
   ///
@@ -13175,6 +13175,18 @@ abstract class AppWords {
   /// **'It has no end date'**
   String get storeNeverEnds;
 
+  /// No description provided for @storeRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer was no'**
+  String get storeRefused;
+
+  /// No description provided for @storeLowSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 thing lasts} other{{n} things last}} under a week'**
+  String storeLowSoon(num n);
+
   /// No description provided for @visitsToday.
   ///
   /// In en, this message translates to:
@@ -15664,6 +15676,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{name}, {result}, {by}'**
   String logMachineCheck(Object name, Object result, Object by);
+
+  /// No description provided for @logOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered for {sum}, {from}'**
+  String logOrder(Object sum, Object from);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

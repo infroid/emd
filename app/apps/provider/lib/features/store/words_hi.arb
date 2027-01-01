@@ -74,5 +74,7 @@
   "storeBatch": "बैच नंबर",
   "storeEnds": "आख़िरी तारीख़",
   "storeEndsSoon": "90 दिन से कम बचे हैं। वापस भेज सकते हैं।",
-  "storeNeverEnds": "इसकी आख़िरी तारीख़ नहीं है"
+  "storeNeverEnds": "इसकी आख़िरी तारीख़ नहीं है",
+  "storeRefused": "जवाब ना था",
+  "storeLowSoon": "{n, plural, =1{1 चीज़} other{{n} चीज़ें}} एक हफ़्ते से कम चलेंगी"
 }

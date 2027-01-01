@@ -6,7 +6,7 @@
   "ownerWaiting": "waiting",
   "ownerMissed": "missed",
   "ownerNeedYou": "{n, plural, =1{1 thing needs you} other{{n} things need you}}",
-  "ownerAsk": "{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} other{}}",
+  "ownerAsk": "{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} order{Order for the store} other{}}",
   "ownerDue": "Still due",
   "ownerWeek": "This week",
   "ownerWeekSay": "Taken on the last 7 days, in thousand rupees: {days}",
@@ -215,5 +215,6 @@
   "ownerLookEnd": "End it now",
   "ownerShareInvite": "Share the invite",
   "ownerInviteCode": "Code to join",
-  "ownerInviteText": "Join {place} on EMD. Code {code}. https://clinic.example.com/join/{code}"
+  "ownerInviteText": "Join {place} on EMD. Code {code}. https://clinic.example.com/join/{code}",
+  "ownerSaid": "{say, select, yes{{who} said yes} other{{who} said no}}"
 }

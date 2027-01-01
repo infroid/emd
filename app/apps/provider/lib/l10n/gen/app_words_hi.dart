@@ -3399,13 +3399,10 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get hospitalOrderWhat => '₹25,000 से ऊपर';
-
-  @override
   String get hospitalYes => 'हाँ, मँगाएँ';
 
   @override
-  String get hospitalNo => 'अभी नहीं';
+  String get hospitalNo => 'नहीं';
 
   @override
   String get hospitalOrderYes => 'स्टोर मँगा सकता है';
@@ -5845,6 +5842,7 @@ class AppWordsHi extends AppWords {
       'stock': 'स्टॉक सुधार',
       'copy': 'रिकॉर्ड की कॉपी',
       'price': 'नई क़ीमत',
+      'order': 'स्टोर का ऑर्डर',
       'other': '',
     });
     return '$_temp0';
@@ -6645,6 +6643,12 @@ class AppWordsHi extends AppWords {
   @override
   String ownerInviteText(Object place, Object code) {
     return 'EMD पर $place से जुड़ें। कोड $code। https://clinic.example.com/join/$code';
+  }
+
+  @override
+  String ownerSaid(String say, Object who) {
+    String _temp0 = intl.Intl.selectLogic(say, {'yes': '$who ने हाँ कहा', 'other': '$who ने मना किया'});
+    return '$_temp0';
   }
 
   @override
@@ -8628,6 +8632,15 @@ class AppWordsHi extends AppWords {
   String get storeNeverEnds => 'इसकी आख़िरी तारीख़ नहीं है';
 
   @override
+  String get storeRefused => 'जवाब ना था';
+
+  @override
+  String storeLowSoon(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n चीज़ें', one: '1 चीज़');
+    return '$_temp0 एक हफ़्ते से कम चलेंगी';
+  }
+
+  @override
   String get visitsToday => 'घर पर मुलाकातें';
 
   @override
@@ -10404,5 +10417,10 @@ class AppWordsHi extends AppWords {
   @override
   String logMachineCheck(Object name, Object result, Object by) {
     return '$name, $result, $by';
+  }
+
+  @override
+  String logOrder(Object sum, Object from) {
+    return '$sum का ऑर्डर, $from';
   }
 }

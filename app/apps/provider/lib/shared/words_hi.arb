@@ -278,5 +278,6 @@
   "logLookEnded": "EMD का देखना बंद किया",
   "logMachineOff": "{name} बंद",
   "logMachineOn": "{name} फिर चालू",
-  "logMachineCheck": "{name}, {result}, {by}"
+  "logMachineCheck": "{name}, {result}, {by}",
+  "logOrder": "{sum} का ऑर्डर, {from}"
 }

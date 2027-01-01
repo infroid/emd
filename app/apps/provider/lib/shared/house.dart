@@ -7,7 +7,7 @@ import 'sample_desk.dart';
 typedef WardCount = ({String name, int taken, int free, int cleaning, int held});
 
 /// What waits for a person: which page helps, and for how long it has waited.
-enum NeedKind { bed, clean, insurer, nurse, machine, order }
+enum NeedKind { bed, clean, insurer, nurse, machine }
 
 typedef Need = ({NeedKind kind, String about, int? minutes});
 
@@ -45,7 +45,6 @@ class HouseKeeper extends SampleDesk<House> {
       (kind: NeedKind.clean, about: '312', minutes: 47),
       (kind: NeedKind.nurse, about: 'ICU', minutes: null),
       (kind: NeedKind.machine, about: 'Autoclave 1', minutes: null),
-      (kind: NeedKind.order, about: '₹56,900', minutes: 25),
     ],
     leaving: 4,
   );

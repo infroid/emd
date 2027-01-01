@@ -6,7 +6,7 @@
   "ownerWaiting": "इंतज़ार में",
   "ownerMissed": "नहीं आए",
   "ownerNeedYou": "{n, plural, =1{1 काम को आपकी हाँ चाहिए} other{{n} कामों को आपकी हाँ चाहिए}}",
-  "ownerAsk": "{kind, select, refund{रिफ़ंड} discount{छूट} access{EMD देखना चाहता है} stock{स्टॉक सुधार} copy{रिकॉर्ड की कॉपी} price{नई क़ीमत} other{}}",
+  "ownerAsk": "{kind, select, refund{रिफ़ंड} discount{छूट} access{EMD देखना चाहता है} stock{स्टॉक सुधार} copy{रिकॉर्ड की कॉपी} price{नई क़ीमत} order{स्टोर का ऑर्डर} other{}}",
   "ownerDue": "अभी बाकी",
   "ownerWeek": "इस हफ़्ते",
   "ownerWeekSay": "पिछले 7 दिन की आय, हज़ार रुपये में: {days}",
@@ -215,5 +215,6 @@
   "ownerLookEnd": "अभी बंद करें",
   "ownerShareInvite": "निमंत्रण साझा करें",
   "ownerInviteCode": "जुड़ने का कोड",
-  "ownerInviteText": "EMD पर {place} से जुड़ें। कोड {code}। https://clinic.example.com/join/{code}"
+  "ownerInviteText": "EMD पर {place} से जुड़ें। कोड {code}। https://clinic.example.com/join/{code}",
+  "ownerSaid": "{say, select, yes{{who} ने हाँ कहा} other{{who} ने मना किया}}"
 }

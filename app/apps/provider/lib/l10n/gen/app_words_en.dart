@@ -3433,13 +3433,10 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get hospitalOrderWhat => 'Over ₹25,000';
-
-  @override
   String get hospitalYes => 'Yes, order it';
 
   @override
-  String get hospitalNo => 'Not now';
+  String get hospitalNo => 'No';
 
   @override
   String get hospitalOrderYes => 'The store can order';
@@ -5913,6 +5910,7 @@ class AppWordsEn extends AppWords {
       'stock': 'Stock correction',
       'copy': 'Record copy',
       'price': 'New price',
+      'order': 'Order for the store',
       'other': '',
     });
     return '$_temp0';
@@ -6722,6 +6720,12 @@ class AppWordsEn extends AppWords {
   @override
   String ownerInviteText(Object place, Object code) {
     return 'Join $place on EMD. Code $code. https://clinic.example.com/join/$code';
+  }
+
+  @override
+  String ownerSaid(String say, Object who) {
+    String _temp0 = intl.Intl.selectLogic(say, {'yes': '$who said yes', 'other': '$who said no'});
+    return '$_temp0';
   }
 
   @override
@@ -8727,6 +8731,15 @@ class AppWordsEn extends AppWords {
   String get storeNeverEnds => 'It has no end date';
 
   @override
+  String get storeRefused => 'The answer was no';
+
+  @override
+  String storeLowSoon(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n things last', one: '1 thing lasts');
+    return '$_temp0 under a week';
+  }
+
+  @override
   String get visitsToday => 'Home visits';
 
   @override
@@ -10515,5 +10528,10 @@ class AppWordsEn extends AppWords {
   @override
   String logMachineCheck(Object name, Object result, Object by) {
     return '$name, $result, $by';
+  }
+
+  @override
+  String logOrder(Object sum, Object from) {
+    return 'Ordered for $sum, $from';
   }
 }

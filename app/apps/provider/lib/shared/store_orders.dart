@@ -2,7 +2,8 @@ import 'package:emd_core/emd_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../shared/sample_desk.dart';
+import 'sample_desk.dart';
+import 'store_items.dart';
 
 /// The way of an order. [clash]: the bill of the supplier is not what we ordered or got.
 enum OrderStage { asked, sent, here, matched, paid }
@@ -39,20 +40,30 @@ typedef Goods = ({int count, String batch, Day? ends});
 
 @immutable
 class StoreOrder {
-  const StoreOrder(this.id, this.from, this.day, this.stage, this.lines, {this.asked = false});
+  const StoreOrder(this.id, this.from, this.day, this.stage, this.lines, {this.asked = false, this.refused = false});
   final String id, from, day;
   final OrderStage stage;
   final List<OrderLine> lines;
 
-  /// The supplier was asked to correct the bill.
-  final bool asked;
+  /// [asked]: the supplier was asked to correct the bill. [refused]: the answer to a large order was no.
+  final bool asked, refused;
 
   int get held => lines.fold(0, (a, l) => a + l.held);
   int get sum => lines.fold(0, (a, l) => a + l.ordered * l.price);
   bool get clash => stage == OrderStage.here && held > 0 && !asked;
 
-  StoreOrder to({OrderStage? stage, List<OrderLine>? lines, bool? asked}) =>
-      StoreOrder(id, from, day, stage ?? this.stage, lines ?? this.lines, asked: asked ?? this.asked);
+  /// It waits for the yes of the manager or the owner.
+  bool get waits => stage == OrderStage.asked && !refused;
+
+  StoreOrder to({OrderStage? stage, List<OrderLine>? lines, bool? asked, bool? refused}) => StoreOrder(
+    id,
+    from,
+    day,
+    stage ?? this.stage,
+    lines ?? this.lines,
+    asked: asked ?? this.asked,
+    refused: refused ?? this.refused,
+  );
 }
 
 final ordersProvider = AsyncNotifierProvider<OrdersKeeper, List<StoreOrder>>(OrdersKeeper.new);
@@ -69,13 +80,46 @@ class OrdersKeeper extends SampleDesk<List<StoreOrder>> {
       OrderLine('IV set, adult', 400, 62),
       OrderLine('ECG paper', 10, 90),
     ]),
-    StoreOrder('1190', 'Deccan Linen', '12 Jun', OrderStage.asked, [OrderLine('Bed sheet', 60, 240)]),
+    StoreOrder('1190', 'Deccan Linen', '12 Jun', OrderStage.asked, [OrderLine('Bed sheet', 120, 240)]),
     StoreOrder('1181', 'Sahya Traders', '2 Jun', OrderStage.paid, [
       OrderLine('Saline 500 ml', 420, 24, came: 420, billed: 420),
     ]),
   ];
   @override
   List<StoreOrder> empty() => const [];
+
+  /// Above this a yes comes first, in rupees.
+  static const limit = 25000;
+
+  /// One order for each supplier, on top of the list. [asks]: they wait for a yes. Answers with their numbers.
+  Future<List<String>> send(Map<StoreItem, int> basket, String day, {required bool asks}) async {
+    final all = await future, first = all.fold(1190, (a, o) => int.parse(o.id) > a ? int.parse(o.id) : a) + 1;
+    final stage = asks ? OrderStage.asked : OrderStage.sent;
+    final made = [
+      for (final (n, from) in {for (final i in basket.keys) i.from}.indexed)
+        StoreOrder('${first + n}', from, day, stage, [
+          for (final MapEntry(key: i, value: many) in basket.entries)
+            if (i.from == from) OrderLine(i.name, many, i.rupees),
+        ]),
+    ];
+    await change((all) => [...made, ...all]);
+    await ref.read(itemsProvider.notifier).ordered({
+      for (final MapEntry(key: i, value: many) in basket.entries) i.id: many,
+    }, asks: asks);
+    return [for (final o in made) o.id];
+  }
+
+  /// The answer to orders that waited: they go out, or they stay here and never go.
+  Future<void> answer(Set<String> ids, {required bool yes}) async {
+    bool isIt(StoreOrder o) => o.waits && ids.contains(o.id);
+    final names = {
+      for (final o in await future)
+        if (isIt(o)) ...[for (final l in o.lines) l.name],
+    };
+    await change((all) => all.withOne(isIt, (o) => yes ? o.to(stage: OrderStage.sent) : o.to(refused: true)));
+    await ref.read(itemsProvider.future);
+    await ref.read(itemsProvider.notifier).answered(names, yes: yes);
+  }
 
   Future<void> _on(String id, StoreOrder Function(StoreOrder o) to) =>
       change((all) => all.withOne((o) => o.id == id, to));

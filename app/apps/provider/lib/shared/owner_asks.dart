@@ -1,5 +1,5 @@
 import 'package:emd_core/emd_core.dart';
-import 'package:emd_data/emd_data.dart';
+import 'package:emd_data/emd_data.dart' hide ordersProvider;
 import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +13,7 @@ import 'queue.dart';
 import 'role.dart';
 import 'sample_desk.dart';
 import 'stock_fixes.dart';
+import 'store_orders.dart';
 
 enum AskKind {
   refund(Obj.cash),
@@ -20,7 +21,10 @@ enum AskKind {
   access(Obj.key),
   stock(Obj.box),
   copy(Obj.records),
-  price(Obj.pricetag);
+  price(Obj.pricetag),
+
+  /// Of the store, above its limit.
+  order(Obj.box);
 
   const AskKind(this.obj);
   final Obj obj;
@@ -29,6 +33,7 @@ enum AskKind {
   LogKind get log => switch (this) {
     access => LogKind.access,
     copy => LogKind.records,
+    order => LogKind.house,
     _ => LogKind.money,
   };
 }
@@ -51,9 +56,10 @@ class OwnerAsk {
     this.way = PayWay.upi,
     this.yes,
     this.saidAt,
+    this.by = '',
   });
 
-  /// [about]: whose money or record it is, which price, or which medicine. [no]: the token or the bill.
+  /// [about]: whose money or record it is, which price, or which medicine. [no]: the token, the bill, or the orders with commas.
   final String id, who, what, why, about, no;
   final AskKind kind;
   final StaffRole role;
@@ -71,9 +77,12 @@ class OwnerAsk {
   /// Null: still open.
   final bool? yes;
   final DateTime? saidAt;
+
+  /// Who answered in place of the owner.
+  final String by;
   bool get open => yes == null;
 
-  OwnerAsk said({required bool yes, required DateTime at}) => OwnerAsk(
+  OwnerAsk said({required bool yes, required DateTime at, String by = ''}) => OwnerAsk(
     id,
     kind,
     who,
@@ -88,6 +97,7 @@ class OwnerAsk {
     way: way,
     yes: yes,
     saidAt: at,
+    by: by,
   );
 }
 
@@ -198,6 +208,18 @@ class AsksKeeper extends SampleDesk<List<OwnerAsk>> {
         yes: true,
         saidAt: _at(10, 17, 40),
       ),
+      if (firm == Firm.hospital)
+        OwnerAsk(
+          '8',
+          AskKind.order,
+          'Ganesh Salvi',
+          StaffRole.store,
+          'Deccan Linen ₹28,800',
+          '120 bed sheets for Ward 3',
+          no: '1190',
+          sum: 28800,
+          at: _at(12, 12, 40),
+        ),
     ],
   ];
   @override
@@ -236,10 +258,14 @@ class AsksKeeper extends SampleDesk<List<OwnerAsk>> {
   }
 
   /// A yes does it at once: the money goes back, the bill is smaller, the price is new, the stock is right, EMD can look. The copy of a
-  /// record goes out from the server, so here only the answer is kept.
-  Future<void> answer(String id, {required bool yes}) async {
+  /// record goes out from the server, so here only the answer is kept. [by]: who answered in place of the owner.
+  Future<void> answer(String id, {required bool yes, String by = ''}) async {
     final ask = state.requireValue.firstWhere((a) => a.id == id);
-    await change((all) => all.withOne((a) => a.id == id, (a) => a.said(yes: yes, at: ref.read(clockProvider).now())));
+    await change(
+      (all) => all.withOne((a) => a.id == id, (a) => a.said(yes: yes, at: ref.read(clockProvider).now(), by: by)),
+    );
+    // the store hears a no too: its things go back into the basket
+    if (ask.kind == AskKind.order) await ref.read(ordersProvider.notifier).answer({...ask.no.split(',')}, yes: yes);
     if (yes) await _do(ask);
   }
 

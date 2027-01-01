@@ -1628,9 +1628,8 @@
   "hospitalMin": "{n} min",
   "hospitalCleanerCalled": "Cleaning is on its way",
   "hospitalOrderOf": "Order for {sum}?",
-  "hospitalOrderWhat": "Over ₹25,000",
   "hospitalYes": "Yes, order it",
-  "hospitalNo": "Not now",
+  "hospitalNo": "No",
   "hospitalOrderYes": "The store can order",
   "hospitalOrderNo": "The store knows",
   "hospitalBed": "Bed {no}",
@@ -2625,7 +2624,7 @@
   "ownerWaiting": "waiting",
   "ownerMissed": "missed",
   "ownerNeedYou": "{n, plural, =1{1 thing needs you} other{{n} things need you}}",
-  "ownerAsk": "{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} other{}}",
+  "ownerAsk": "{kind, select, refund{Refund} discount{Discount} access{EMD wants to look} stock{Stock correction} copy{Record copy} price{New price} order{Order for the store} other{}}",
   "ownerDue": "Still due",
   "ownerWeek": "This week",
   "ownerWeekSay": "Taken on the last 7 days, in thousand rupees: {days}",
@@ -2870,6 +2869,13 @@
     "placeholders": {
       "place": {},
       "code": {}
+    }
+  },
+  "ownerSaid": "{say, select, yes{{who} said yes} other{{who} said no}}",
+  "@ownerSaid": {
+    "placeholders": {
+      "say": {},
+      "who": {}
     }
   },
   "papersPrescription": "Prescription",
@@ -3502,6 +3508,8 @@
   "storeEnds": "End date",
   "storeEndsSoon": "Ends in under 90 days. You can send it back.",
   "storeNeverEnds": "It has no end date",
+  "storeRefused": "The answer was no",
+  "storeLowSoon": "{n, plural, =1{1 thing lasts} other{{n} things last}} under a week",
   "visitsToday": "Home visits",
   "visitsOne": "Home visit",
   "visitsNone": "No visits today",
@@ -4134,6 +4142,13 @@
       "name": {},
       "result": {},
       "by": {}
+    }
+  },
+  "logOrder": "Ordered for {sum}, {from}",
+  "@logOrder": {
+    "placeholders": {
+      "sum": {},
+      "from": {}
     }
   }
 }

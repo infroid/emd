@@ -403,5 +403,6 @@
   "logLookEnded": "Ended the look of EMD",
   "logMachineOff": "{name} is out of use",
   "logMachineOn": "{name} is in use again",
-  "logMachineCheck": "{name}, {result}, {by}"
+  "logMachineCheck": "{name}, {result}, {by}",
+  "logOrder": "Ordered for {sum}, {from}"
 }
