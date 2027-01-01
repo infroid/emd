@@ -29,7 +29,6 @@
   "chainOther": "{branch} का अपना है",
   "chainDays": "{n} दिन",
   "chainPeople": "{n} लोग",
-  "chainPreview": "पिछले महीने {n} बिल बदलते।",
   "chainChange": "बदलें",
   "chainItems": "एक सूची",
   "chainJoined": "जोड़ दिया",
@@ -70,5 +69,11 @@
   "chainWho": "कौन खोलेगा?",
   "chainOpensOn": "कब खुलेगी",
   "chainChooseDay": "दिन चुनें",
-  "chainStepDone": "हो गया"
+  "chainStepDone": "हो गया",
+  "chainWants": "{who} चाहते हैं: {value}",
+  "chainYouWant": "आप चाहते हैं: {value}",
+  "chainSomebodyElse": "मुख्य कार्यालय से कोई और हाँ कहेगा",
+  "chainTakeBack": "वापस लें",
+  "chainCounts": "अब से {value} लागू",
+  "chainStays": "{value} ही रहेगा"
 }

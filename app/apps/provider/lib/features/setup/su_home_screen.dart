@@ -84,7 +84,8 @@ class SuHomeScreen extends ConsumerWidget {
 
   void _open(BuildContext context, WidgetRef ref) {
     // the pretend server has one clinic with patients, and this one becomes it
-    if (usesMock) ref.read(roleProvider.notifier).go(StaffRole.doctor);
+    final owner = RoleScope.buildOf(context) == StaffApp.owner;
+    if (usesMock) ref.read(roleProvider.notifier).go(owner ? StaffRole.owner : StaffRole.doctor);
   }
 }
 

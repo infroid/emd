@@ -216,5 +216,8 @@
   "ownerShareInvite": "निमंत्रण साझा करें",
   "ownerInviteCode": "जुड़ने का कोड",
   "ownerInviteText": "EMD पर {place} से जुड़ें। कोड {code}। https://clinic.example.com/join/{code}",
-  "ownerSaid": "{say, select, yes{{who} ने हाँ कहा} other{{who} ने मना किया}}"
+  "ownerSaid": "{say, select, yes{{who} ने हाँ कहा} other{{who} ने मना किया}}",
+  "ownerMonthWeb": "इस महीने",
+  "ownerSiteOff": "वेब पेज बंद है",
+  "ownerSiteOn": "वेब पेज चालू है"
 }

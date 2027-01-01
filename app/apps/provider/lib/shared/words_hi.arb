@@ -279,5 +279,21 @@
   "logMachineOff": "{name} बंद",
   "logMachineOn": "{name} फिर चालू",
   "logMachineCheck": "{name}, {result}, {by}",
-  "logOrder": "{sum} का ऑर्डर, {from}"
+  "logOrder": "{sum} का ऑर्डर, {from}",
+  "wardAdd": "वार्ड जोड़ें",
+  "wardWhich": "नए बेड कहाँ हैं?",
+  "wardNew": "नया वार्ड",
+  "wardName": "वार्ड का नाम",
+  "wardTwice": "यह वार्ड पहले से है",
+  "wardBeds": "बेड",
+  "wardLess": "कम बेड",
+  "wardMore": "ज़्यादा बेड",
+  "wardFirst": "पहले बेड का नंबर",
+  "wardTaken": "बेड {no} पहले से है",
+  "wardRange": "{n} बेड, {from} से {to}",
+  "wardAdded": "{name}, {n} बेड और",
+  "logWard": "{name} में {n} नए बेड",
+  "logRule": "{rule}: {value} माँगा",
+  "logSite": "{on, select, yes{वेब पेज चालू} other{वेब पेज बंद}}",
+  "logDaysOff": "{name} की छुट्टी"
 }

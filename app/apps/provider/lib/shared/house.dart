@@ -57,4 +57,14 @@ class HouseKeeper extends SampleDesk<House> {
         if (n.kind != kind) n,
     ], leaving: h.leaving),
   );
+
+  /// New beds are free. A [ward] that is new comes last.
+  Future<void> add(String ward, int beds) => change((h) {
+    WardCount more(WardCount c) =>
+        (name: c.name, taken: c.taken, free: c.free + beds, cleaning: c.cleaning, held: c.held);
+    final wards = h.wards.any((c) => c.name == ward)
+        ? h.wards.withOne((c) => c.name == ward, more)
+        : [...h.wards, more((name: ward, taken: 0, free: 0, cleaning: 0, held: 0))];
+    return House(wards, h.needs, leaving: h.leaving);
+  });
 }

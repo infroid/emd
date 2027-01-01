@@ -29,7 +29,6 @@
   "chainOther": "{branch} has its own",
   "chainDays": "{n} days",
   "chainPeople": "{n, plural, =1{1 person} other{{n} people}}",
-  "chainPreview": "It would have touched {n} bills last month.",
   "chainChange": "Change it",
   "chainItems": "One list",
   "chainJoined": "Joined",
@@ -70,5 +69,11 @@
   "chainWho": "Who opens it?",
   "chainOpensOn": "Opens on",
   "chainChooseDay": "Choose a day",
-  "chainStepDone": "It is done"
+  "chainStepDone": "It is done",
+  "chainWants": "{who} wants {value}",
+  "chainYouWant": "You want {value}",
+  "chainSomebodyElse": "Somebody else at head office says yes",
+  "chainTakeBack": "Take it back",
+  "chainCounts": "{value} counts from now",
+  "chainStays": "{value} stays"
 }

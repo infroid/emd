@@ -11,6 +11,8 @@ import '../../shared/money_book.dart';
 import '../../shared/owner_asks.dart';
 import '../../shared/role.dart';
 import '../../shared/rupees.dart';
+import '../../shared/ward.dart';
+import 'widgets/adds_wards.dart';
 import 'widgets/order_sheet.dart';
 import 'widgets/ward_bar.dart';
 
@@ -22,7 +24,7 @@ class MgHomeScreen extends ConsumerStatefulWidget {
   ConsumerState<MgHomeScreen> createState() => _MgHomeScreenState();
 }
 
-class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy {
+class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy, AddsWards {
   Future<void> _open(Need n) async {
     final w = context.words, keep = ref.read(houseProvider.notifier);
     switch (n.kind) {
@@ -63,6 +65,7 @@ class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(wardProvider);
     final w = context.words, role = RoleScope.of(context), noNames = role.seesNumbersOnly;
     final orders = [
       for (final a in ref.watch(asksProvider(role.firm)).value?.open ?? const <OwnerAsk>[])
@@ -83,7 +86,14 @@ class _MgHomeScreenState extends ConsumerState<MgHomeScreen> with Busy {
       panes: (context, h) {
         if (h.wards.isEmpty) {
           return [
-            Pane([EmdEmpty(w.hospitalNoWards, obj: Obj.hospital)]),
+            Pane([
+              EmdEmpty(
+                w.hospitalNoWards,
+                obj: Obj.hospital,
+                action: w.wardAdd,
+                onAction: busy ? null : () => newWard(ref.read(wardProvider).value ?? const []),
+              ),
+            ]),
           ];
         }
         return [

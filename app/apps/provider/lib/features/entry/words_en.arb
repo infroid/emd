@@ -3,7 +3,7 @@
   "entryWelcome": "Welcome to work",
   "entryPasskey": "Passkey",
   "entryEmail": "Email",
-  "entryNewClinic": "Start a new clinic",
+  "entryNewClinic": "Start a clinic or hospital",
   "entryHaveInvite": "I have an invite",
   "entrySamples": "All sample apps",
   "entryYourEmail": "Your email",
@@ -103,5 +103,6 @@
   "entryInviteCode": "Your invite code",
   "entryInviteUnknown": "This code does not open anything. Ask for a new one.",
   "entryInviteOther": "This seat is in the {app} app.",
-  "entrySampleInvite": "Sample code: {code}"
+  "entrySampleInvite": "Sample code: {code}",
+  "entryStartWhat": "What do you start?"
 }

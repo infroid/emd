@@ -31,9 +31,9 @@ class StSignInScreen extends ConsumerWidget {
       ),
       foot: EmdFoot(
         children: [
-          // whoever may own a clinic can start one, everybody else is invited
+          // whoever may own a place can start one, everybody else is invited
           if (app == null || app == StaffApp.owner || app == StaffApp.doctor) ...[
-            EmdButton(w.entryNewClinic, icon: EmdIcons.plusLg, onPressed: () => context.open('suHome')),
+            EmdButton(w.entryNewClinic, icon: EmdIcons.plusLg, onPressed: () => _start(context, app)),
             EmdButton.quiet(w.entryHaveInvite, onPressed: () => _invite(context)),
           ] else
             EmdButton(w.entryHaveInvite, onPressed: () => _invite(context)),
@@ -64,6 +64,23 @@ class StSignInScreen extends ConsumerWidget {
         ],
       ],
     );
+  }
+
+  /// A doctor starts a clinic of their own. An owner says what it is.
+  static Future<void> _start(BuildContext context, StaffApp? app) async {
+    if (app == StaffApp.doctor) return context.open('suHome');
+    final what = await context.askOne(
+      context.words.entryStartWhat,
+      StaffApp.owner.places,
+      say: (r) => context.words.placeOfWork(r.name),
+      obj: (r) => r.place,
+    );
+    if (what == null || !context.mounted) return;
+    context.open(switch (what) {
+      StaffRole.hospitalOwner => 'suHospital',
+      StaffRole.headOffice => 'suGroup',
+      _ => 'suHome',
+    });
   }
 
   static Future<void> _invite(BuildContext context) async {

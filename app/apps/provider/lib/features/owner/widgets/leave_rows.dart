@@ -45,7 +45,7 @@ class _LeaveSheetState extends ConsumerState<_LeaveSheet> with Busy {
     final w = context.words, l = widget.ask, today = context.say.now.indiaDay;
     final ok = await attempt(
       () => ref.read(dutyProvider.notifier).decide(l, today, yes: yes),
-      log: (LogKind.access, w.logSaid(yes ? 'yes' : 'no', '${w.ownerDaysOff}, ${l.person}')),
+      log: (LogKind.access, w.logSaid(yes ? 'yes' : 'no', w.logDaysOff(l.person))),
     );
     if (!ok || !mounted) return;
     context

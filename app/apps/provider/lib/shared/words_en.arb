@@ -404,5 +404,21 @@
   "logMachineOff": "{name} is out of use",
   "logMachineOn": "{name} is in use again",
   "logMachineCheck": "{name}, {result}, {by}",
-  "logOrder": "Ordered for {sum}, {from}"
+  "logOrder": "Ordered for {sum}, {from}",
+  "wardAdd": "Add a ward",
+  "wardWhich": "Where are the new beds?",
+  "wardNew": "New ward",
+  "wardName": "Name of the ward",
+  "wardTwice": "This ward is there already",
+  "wardBeds": "Beds",
+  "wardLess": "Fewer beds",
+  "wardMore": "More beds",
+  "wardFirst": "Number of the first bed",
+  "wardTaken": "Bed {no} is there already",
+  "wardRange": "{n, plural, =1{1 bed} other{{n} beds}}, {from} to {to}",
+  "wardAdded": "{name}, {n, plural, =1{1 bed} other{{n} beds}} more",
+  "logWard": "{n, plural, =1{1 new bed} other{{n} new beds}} in {name}",
+  "logRule": "{rule}: asked for {value}",
+  "logSite": "{on, select, yes{Web page on} other{Web page off}}",
+  "logDaysOff": "Days off for {name}"
 }

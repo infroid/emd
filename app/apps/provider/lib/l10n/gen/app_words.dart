@@ -953,12 +953,6 @@ abstract class AppWords {
   /// **'{n, plural, =1{1 person} other{{n} people}}'**
   String chainPeople(num n);
 
-  /// No description provided for @chainPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'It would have touched {n} bills last month.'**
-  String chainPreview(Object n);
-
   /// No description provided for @chainChange.
   ///
   /// In en, this message translates to:
@@ -1204,6 +1198,42 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'It is done'**
   String get chainStepDone;
+
+  /// No description provided for @chainWants.
+  ///
+  /// In en, this message translates to:
+  /// **'{who} wants {value}'**
+  String chainWants(Object who, Object value);
+
+  /// No description provided for @chainYouWant.
+  ///
+  /// In en, this message translates to:
+  /// **'You want {value}'**
+  String chainYouWant(Object value);
+
+  /// No description provided for @chainSomebodyElse.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else at head office says yes'**
+  String get chainSomebodyElse;
+
+  /// No description provided for @chainTakeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get chainTakeBack;
+
+  /// No description provided for @chainCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} counts from now'**
+  String chainCounts(Object value);
+
+  /// No description provided for @chainStays.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} stays'**
+  String chainStays(Object value);
 
   /// No description provided for @consoleChecks.
   ///
@@ -4496,7 +4526,7 @@ abstract class AppWords {
   /// No description provided for @entryNewClinic.
   ///
   /// In en, this message translates to:
-  /// **'Start a new clinic'**
+  /// **'Start a clinic or hospital'**
   String get entryNewClinic;
 
   /// No description provided for @entryHaveInvite.
@@ -5098,6 +5128,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Sample code: {code}'**
   String entrySampleInvite(Object code);
+
+  /// No description provided for @entryStartWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you start?'**
+  String get entryStartWhat;
 
   /// No description provided for @hospitalLeaving.
   ///
@@ -10175,6 +10211,24 @@ abstract class AppWords {
   /// **'{say, select, yes{{who} said yes} other{{who} said no}}'**
   String ownerSaid(String say, Object who);
 
+  /// No description provided for @ownerMonthWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get ownerMonthWeb;
+
+  /// No description provided for @ownerSiteOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The web page is off'**
+  String get ownerSiteOff;
+
+  /// No description provided for @ownerSiteOn.
+  ///
+  /// In en, this message translates to:
+  /// **'The web page is live'**
+  String get ownerSiteOn;
+
   /// No description provided for @papersPrescription.
   ///
   /// In en, this message translates to:
@@ -12718,6 +12772,54 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'The poster needs the name of the clinic.'**
   String get setupNameFirst;
+
+  /// No description provided for @setupHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'New hospital'**
+  String get setupHospital;
+
+  /// No description provided for @setupHospitalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the hospital'**
+  String get setupHospitalName;
+
+  /// No description provided for @setupHospitalOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the hospital'**
+  String get setupHospitalOpen;
+
+  /// No description provided for @setupGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Several branches'**
+  String get setupGroup;
+
+  /// No description provided for @setupGroupName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the group'**
+  String get setupGroupName;
+
+  /// No description provided for @setupGroupOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the branches'**
+  String get setupGroupOpen;
+
+  /// No description provided for @setupWards.
+  ///
+  /// In en, this message translates to:
+  /// **'Wards'**
+  String get setupWards;
+
+  /// No description provided for @setupWardOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out {name}'**
+  String setupWardOff(Object name);
 
   /// No description provided for @storeStock.
   ///
@@ -15682,6 +15784,102 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Ordered for {sum}, {from}'**
   String logOrder(Object sum, Object from);
+
+  /// No description provided for @wardAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a ward'**
+  String get wardAdd;
+
+  /// No description provided for @wardWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are the new beds?'**
+  String get wardWhich;
+
+  /// No description provided for @wardNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New ward'**
+  String get wardNew;
+
+  /// No description provided for @wardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the ward'**
+  String get wardName;
+
+  /// No description provided for @wardTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'This ward is there already'**
+  String get wardTwice;
+
+  /// No description provided for @wardBeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Beds'**
+  String get wardBeds;
+
+  /// No description provided for @wardLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer beds'**
+  String get wardLess;
+
+  /// No description provided for @wardMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More beds'**
+  String get wardMore;
+
+  /// No description provided for @wardFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of the first bed'**
+  String get wardFirst;
+
+  /// No description provided for @wardTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed {no} is there already'**
+  String wardTaken(Object no);
+
+  /// No description provided for @wardRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 bed} other{{n} beds}}, {from} to {to}'**
+  String wardRange(num n, Object from, Object to);
+
+  /// No description provided for @wardAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {n, plural, =1{1 bed} other{{n} beds}} more'**
+  String wardAdded(Object name, num n);
+
+  /// No description provided for @logWard.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 new bed} other{{n} new beds}} in {name}'**
+  String logWard(num n, Object name);
+
+  /// No description provided for @logRule.
+  ///
+  /// In en, this message translates to:
+  /// **'{rule}: asked for {value}'**
+  String logRule(Object rule, Object value);
+
+  /// No description provided for @logSite.
+  ///
+  /// In en, this message translates to:
+  /// **'{on, select, yes{Web page on} other{Web page off}}'**
+  String logSite(String on);
+
+  /// No description provided for @logDaysOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off for {name}'**
+  String logDaysOff(Object name);
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

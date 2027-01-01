@@ -3,7 +3,7 @@
   "entryWelcome": "काम पर स्वागत है",
   "entryPasskey": "पासकी",
   "entryEmail": "ईमेल",
-  "entryNewClinic": "नया क्लिनिक शुरू करें",
+  "entryNewClinic": "क्लिनिक या अस्पताल शुरू करें",
   "entryHaveInvite": "मेरे पास निमंत्रण है",
   "entrySamples": "सभी नमूना ऐप",
   "entryYourEmail": "आपका ईमेल",
@@ -103,5 +103,6 @@
   "entryInviteCode": "आपके निमंत्रण का कोड",
   "entryInviteUnknown": "यह कोड काम नहीं करता। नया कोड माँगें।",
   "entryInviteOther": "यह जगह {app} ऐप में है।",
-  "entrySampleInvite": "नमूना कोड: {code}"
+  "entrySampleInvite": "नमूना कोड: {code}",
+  "entryStartWhat": "क्या शुरू करना है?"
 }

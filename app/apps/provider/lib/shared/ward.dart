@@ -216,6 +216,9 @@ class WardKeeper extends SampleDesk<List<WardBed>> {
   @override
   List<WardBed> empty() => const [];
 
+  /// New beds, in the order of their numbers.
+  Future<void> add(List<WardBed> beds) => change((all) => [...all, ...beds]..sort((a, b) => a.no.compareTo(b.no)));
+
   Future<void> set(String no, PlaceState state, String news) =>
       change((all) => all.withOne((b) => b.no == no, (b) => b.copyWith(state: state, news: news)));
 

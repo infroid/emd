@@ -211,7 +211,6 @@
   "chainOther": "{branch} has its own",
   "chainDays": "{n} days",
   "chainPeople": "{n, plural, =1{1 person} other{{n} people}}",
-  "chainPreview": "It would have touched {n} bills last month.",
   "chainChange": "Change it",
   "chainItems": "One list",
   "chainJoined": "Joined",
@@ -283,6 +282,18 @@
   "chainOpensOn": "Opens on",
   "chainChooseDay": "Choose a day",
   "chainStepDone": "It is done",
+  "chainWants": "{who} wants {value}",
+  "@chainWants": {
+    "placeholders": {
+      "who": {},
+      "value": {}
+    }
+  },
+  "chainYouWant": "You want {value}",
+  "chainSomebodyElse": "Somebody else at head office says yes",
+  "chainTakeBack": "Take it back",
+  "chainCounts": "{value} counts from now",
+  "chainStays": "{value} stays",
   "consoleChecks": "Doctors to check",
   "consoleNoChecks": "No doctor is waiting",
   "consoleHealth": "How we run",
@@ -1490,7 +1501,7 @@
   "entryWelcome": "Welcome to work",
   "entryPasskey": "Passkey",
   "entryEmail": "Email",
-  "entryNewClinic": "Start a new clinic",
+  "entryNewClinic": "Start a clinic or hospital",
   "entryHaveInvite": "I have an invite",
   "entrySamples": "All sample apps",
   "entryYourEmail": "Your email",
@@ -1597,6 +1608,7 @@
   "entryInviteUnknown": "This code does not open anything. Ask for a new one.",
   "entryInviteOther": "This seat is in the {app} app.",
   "entrySampleInvite": "Sample code: {code}",
+  "entryStartWhat": "What do you start?",
   "hospitalLeaving": "Leaving today",
   "hospitalTheatre": "Theatre",
   "hospitalWaste": "Waste round",
@@ -2878,6 +2890,9 @@
       "who": {}
     }
   },
+  "ownerMonthWeb": "This month",
+  "ownerSiteOff": "The web page is off",
+  "ownerSiteOn": "The web page is live",
   "papersPrescription": "Prescription",
   "papersSignedAt": "Signed {when}",
   "papersNotFound": "This prescription was not found",
@@ -3426,6 +3441,14 @@
   "setupSaveNext": "Save, then the next",
   "setupDropList": "Drop the list here",
   "setupNameFirst": "The poster needs the name of the clinic.",
+  "setupHospital": "New hospital",
+  "setupHospitalName": "Name of the hospital",
+  "setupHospitalOpen": "Open the hospital",
+  "setupGroup": "Several branches",
+  "setupGroupName": "Name of the group",
+  "setupGroupOpen": "Go to the branches",
+  "setupWards": "Wards",
+  "setupWardOff": "Leave out {name}",
   "storeStock": "Store",
   "storeBasket": "{n, plural, =0{Nothing to buy} other{{n} to buy}}",
   "storeNoItems": "No things in the store yet",
@@ -4150,5 +4173,46 @@
       "sum": {},
       "from": {}
     }
-  }
+  },
+  "wardAdd": "Add a ward",
+  "wardWhich": "Where are the new beds?",
+  "wardNew": "New ward",
+  "wardName": "Name of the ward",
+  "wardTwice": "This ward is there already",
+  "wardBeds": "Beds",
+  "wardLess": "Fewer beds",
+  "wardMore": "More beds",
+  "wardFirst": "Number of the first bed",
+  "wardTaken": "Bed {no} is there already",
+  "wardRange": "{n, plural, =1{1 bed} other{{n} beds}}, {from} to {to}",
+  "@wardRange": {
+    "placeholders": {
+      "n": {},
+      "from": {},
+      "to": {}
+    }
+  },
+  "wardAdded": "{name}, {n, plural, =1{1 bed} other{{n} beds}} more",
+  "@wardAdded": {
+    "placeholders": {
+      "name": {},
+      "n": {}
+    }
+  },
+  "logWard": "{n, plural, =1{1 new bed} other{{n} new beds}} in {name}",
+  "@logWard": {
+    "placeholders": {
+      "n": {},
+      "name": {}
+    }
+  },
+  "logRule": "{rule}: asked for {value}",
+  "@logRule": {
+    "placeholders": {
+      "rule": {},
+      "value": {}
+    }
+  },
+  "logSite": "{on, select, yes{Web page on} other{Web page off}}",
+  "logDaysOff": "Days off for {name}"
 }

@@ -121,6 +121,9 @@ class GroupKeeper extends SampleDesk<List<Branch>> {
 /// Locked: the branch copies the group. Usual: the branch may change it. Open: each branch sets its own, inside limits.
 enum RuleMode { locked, usual, open }
 
+/// A change that one person at head office asked for. Another one has to say yes.
+typedef Wish = ({String value, String by});
+
 enum RuleName { discount, refund, fee, revisit, advance, dues, drawer }
 
 @immutable
@@ -134,28 +137,41 @@ class Rule {
   final Map<String, String> own;
 
   /// Changed here, and waiting for a second person at head office.
-  final String? wants;
-  Rule want(String value) => Rule(name, mode, group, own, wants: value);
+  final Wish? wants;
+  Rule want(Wish? wish) => Rule(name, mode, group, own, wants: wish);
+
+  /// The change counts.
+  Rule get changed => Rule(name, mode, wants?.value ?? group, own);
 }
 
 final rulesProvider = AsyncNotifierProvider<RulesKeeper, List<Rule>>(RulesKeeper.new);
 
 class RulesKeeper extends SampleDesk<List<Rule>> {
+  static const _other = 'Zubin Dastur';
+
   @override
   List<Rule> filled() => const [
-    Rule(RuleName.discount, RuleMode.locked, '10%', {}),
+    Rule(RuleName.discount, RuleMode.locked, '10%', {}, wants: (value: '8%', by: _other)),
     Rule(RuleName.refund, RuleMode.locked, '2', {}),
     Rule(RuleName.fee, RuleMode.open, '₹300 to ₹800', {'Pune': '₹700', 'Nashik': '₹500', 'Nagpur': '₹400'}),
     Rule(RuleName.revisit, RuleMode.usual, '7', {'Nagpur': '3'}),
     Rule(RuleName.advance, RuleMode.usual, '₹10,000', {'Pune': '₹15,000'}),
-    Rule(RuleName.dues, RuleMode.usual, '7', {'Nashik': '10'}),
+    Rule(RuleName.dues, RuleMode.usual, '7', {'Nashik': '10'}, wants: (value: '10', by: _other)),
     Rule(RuleName.drawer, RuleMode.open, '₹50,000', {'Pune': '₹40,000', 'Nashik': '₹20,000', 'Nagpur': '₹15,000'}),
   ];
   @override
   List<Rule> empty() => const [];
 
-  Future<void> want(RuleName name, String value) =>
-      change((all) => all.withOne((r) => r.name == name, (r) => r.want(value)));
+  Future<void> want(RuleName name, String value, {required String by}) =>
+      change((all) => all.withOne((r) => r.name == name, (r) => r.want((value: value, by: by))));
+
+  /// The answer of a second person. Whoever asked can only take it back.
+  Future<void> answer(RuleName name, {required bool yes, required String by}) => change(
+    (all) => all.withOne(
+      (r) => r.name == name && r.wants != null,
+      (r) => yes && r.wants!.by != by ? r.changed : r.want(null),
+    ),
+  );
 }
 
 /// The same thing under two names. Joined, the group can buy it once and compare its price.

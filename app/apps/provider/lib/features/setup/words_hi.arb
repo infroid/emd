@@ -93,5 +93,13 @@
   "setupTyped": "{n} जोड़े गए",
   "setupSaveNext": "सेव करें, फिर अगला",
   "setupDropList": "सूची यहाँ छोड़ें",
-  "setupNameFirst": "पोस्टर पर क्लिनिक का नाम चाहिए।"
+  "setupNameFirst": "पोस्टर पर क्लिनिक का नाम चाहिए।",
+  "setupHospital": "नया अस्पताल",
+  "setupHospitalName": "अस्पताल का नाम",
+  "setupHospitalOpen": "अस्पताल खोलें",
+  "setupGroup": "कई शाखाएँ",
+  "setupGroupName": "समूह का नाम",
+  "setupGroupOpen": "शाखाओं पर जाएँ",
+  "setupWards": "वार्ड",
+  "setupWardOff": "{name} हटाएँ"
 }

@@ -216,5 +216,8 @@
   "ownerShareInvite": "Share the invite",
   "ownerInviteCode": "Code to join",
   "ownerInviteText": "Join {place} on EMD. Code {code}. https://clinic.example.com/join/{code}",
-  "ownerSaid": "{say, select, yes{{who} said yes} other{{who} said no}}"
+  "ownerSaid": "{say, select, yes{{who} said yes} other{{who} said no}}",
+  "ownerMonthWeb": "This month",
+  "ownerSiteOff": "The web page is off",
+  "ownerSiteOn": "The web page is live"
 }

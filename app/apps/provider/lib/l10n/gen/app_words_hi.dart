@@ -618,11 +618,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String chainPreview(Object n) {
-    return 'पिछले महीने $n बिल बदलते।';
-  }
-
-  @override
   String get chainChange => 'बदलें';
 
   @override
@@ -796,6 +791,32 @@ class AppWordsHi extends AppWords {
 
   @override
   String get chainStepDone => 'हो गया';
+
+  @override
+  String chainWants(Object who, Object value) {
+    return '$who चाहते हैं: $value';
+  }
+
+  @override
+  String chainYouWant(Object value) {
+    return 'आप चाहते हैं: $value';
+  }
+
+  @override
+  String get chainSomebodyElse => 'मुख्य कार्यालय से कोई और हाँ कहेगा';
+
+  @override
+  String get chainTakeBack => 'वापस लें';
+
+  @override
+  String chainCounts(Object value) {
+    return 'अब से $value लागू';
+  }
+
+  @override
+  String chainStays(Object value) {
+    return '$value ही रहेगा';
+  }
 
   @override
   String get consoleChecks => 'डॉक्टरों की जाँच';
@@ -2911,7 +2932,7 @@ class AppWordsHi extends AppWords {
   String get entryEmail => 'ईमेल';
 
   @override
-  String get entryNewClinic => 'नया क्लिनिक शुरू करें';
+  String get entryNewClinic => 'क्लिनिक या अस्पताल शुरू करें';
 
   @override
   String get entryHaveInvite => 'मेरे पास निमंत्रण है';
@@ -3326,6 +3347,9 @@ class AppWordsHi extends AppWords {
   String entrySampleInvite(Object code) {
     return 'नमूना कोड: $code';
   }
+
+  @override
+  String get entryStartWhat => 'क्या शुरू करना है?';
 
   @override
   String get hospitalLeaving => 'आज छुट्टी';
@@ -6652,6 +6676,15 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get ownerMonthWeb => 'इस महीने';
+
+  @override
+  String get ownerSiteOff => 'वेब पेज बंद है';
+
+  @override
+  String get ownerSiteOn => 'वेब पेज चालू है';
+
+  @override
   String get papersPrescription => 'पर्चा';
 
   @override
@@ -8355,6 +8388,32 @@ class AppWordsHi extends AppWords {
 
   @override
   String get setupNameFirst => 'पोस्टर पर क्लिनिक का नाम चाहिए।';
+
+  @override
+  String get setupHospital => 'नया अस्पताल';
+
+  @override
+  String get setupHospitalName => 'अस्पताल का नाम';
+
+  @override
+  String get setupHospitalOpen => 'अस्पताल खोलें';
+
+  @override
+  String get setupGroup => 'कई शाखाएँ';
+
+  @override
+  String get setupGroupName => 'समूह का नाम';
+
+  @override
+  String get setupGroupOpen => 'शाखाओं पर जाएँ';
+
+  @override
+  String get setupWards => 'वार्ड';
+
+  @override
+  String setupWardOff(Object name) {
+    return '$name हटाएँ';
+  }
 
   @override
   String get storeStock => 'स्टोर';
@@ -10422,5 +10481,68 @@ class AppWordsHi extends AppWords {
   @override
   String logOrder(Object sum, Object from) {
     return '$sum का ऑर्डर, $from';
+  }
+
+  @override
+  String get wardAdd => 'वार्ड जोड़ें';
+
+  @override
+  String get wardWhich => 'नए बेड कहाँ हैं?';
+
+  @override
+  String get wardNew => 'नया वार्ड';
+
+  @override
+  String get wardName => 'वार्ड का नाम';
+
+  @override
+  String get wardTwice => 'यह वार्ड पहले से है';
+
+  @override
+  String get wardBeds => 'बेड';
+
+  @override
+  String get wardLess => 'कम बेड';
+
+  @override
+  String get wardMore => 'ज़्यादा बेड';
+
+  @override
+  String get wardFirst => 'पहले बेड का नंबर';
+
+  @override
+  String wardTaken(Object no) {
+    return 'बेड $no पहले से है';
+  }
+
+  @override
+  String wardRange(num n, Object from, Object to) {
+    return '$n बेड, $from से $to';
+  }
+
+  @override
+  String wardAdded(Object name, num n) {
+    return '$name, $n बेड और';
+  }
+
+  @override
+  String logWard(num n, Object name) {
+    return '$name में $n नए बेड';
+  }
+
+  @override
+  String logRule(Object rule, Object value) {
+    return '$rule: $value माँगा';
+  }
+
+  @override
+  String logSite(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {'yes': 'वेब पेज चालू', 'other': 'वेब पेज बंद'});
+    return '$_temp0';
+  }
+
+  @override
+  String logDaysOff(Object name) {
+    return '$name की छुट्टी';
   }
 }

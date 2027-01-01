@@ -619,11 +619,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String chainPreview(Object n) {
-    return 'It would have touched $n bills last month.';
-  }
-
-  @override
   String get chainChange => 'Change it';
 
   @override
@@ -797,6 +792,32 @@ class AppWordsEn extends AppWords {
 
   @override
   String get chainStepDone => 'It is done';
+
+  @override
+  String chainWants(Object who, Object value) {
+    return '$who wants $value';
+  }
+
+  @override
+  String chainYouWant(Object value) {
+    return 'You want $value';
+  }
+
+  @override
+  String get chainSomebodyElse => 'Somebody else at head office says yes';
+
+  @override
+  String get chainTakeBack => 'Take it back';
+
+  @override
+  String chainCounts(Object value) {
+    return '$value counts from now';
+  }
+
+  @override
+  String chainStays(Object value) {
+    return '$value stays';
+  }
 
   @override
   String get consoleChecks => 'Doctors to check';
@@ -2944,7 +2965,7 @@ class AppWordsEn extends AppWords {
   String get entryEmail => 'Email';
 
   @override
-  String get entryNewClinic => 'Start a new clinic';
+  String get entryNewClinic => 'Start a clinic or hospital';
 
   @override
   String get entryHaveInvite => 'I have an invite';
@@ -3360,6 +3381,9 @@ class AppWordsEn extends AppWords {
   String entrySampleInvite(Object code) {
     return 'Sample code: $code';
   }
+
+  @override
+  String get entryStartWhat => 'What do you start?';
 
   @override
   String get hospitalLeaving => 'Leaving today';
@@ -6729,6 +6753,15 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get ownerMonthWeb => 'This month';
+
+  @override
+  String get ownerSiteOff => 'The web page is off';
+
+  @override
+  String get ownerSiteOn => 'The web page is live';
+
+  @override
   String get papersPrescription => 'Prescription';
 
   @override
@@ -8453,6 +8486,32 @@ class AppWordsEn extends AppWords {
 
   @override
   String get setupNameFirst => 'The poster needs the name of the clinic.';
+
+  @override
+  String get setupHospital => 'New hospital';
+
+  @override
+  String get setupHospitalName => 'Name of the hospital';
+
+  @override
+  String get setupHospitalOpen => 'Open the hospital';
+
+  @override
+  String get setupGroup => 'Several branches';
+
+  @override
+  String get setupGroupName => 'Name of the group';
+
+  @override
+  String get setupGroupOpen => 'Go to the branches';
+
+  @override
+  String get setupWards => 'Wards';
+
+  @override
+  String setupWardOff(Object name) {
+    return 'Leave out $name';
+  }
 
   @override
   String get storeStock => 'Store';
@@ -10533,5 +10592,71 @@ class AppWordsEn extends AppWords {
   @override
   String logOrder(Object sum, Object from) {
     return 'Ordered for $sum, $from';
+  }
+
+  @override
+  String get wardAdd => 'Add a ward';
+
+  @override
+  String get wardWhich => 'Where are the new beds?';
+
+  @override
+  String get wardNew => 'New ward';
+
+  @override
+  String get wardName => 'Name of the ward';
+
+  @override
+  String get wardTwice => 'This ward is there already';
+
+  @override
+  String get wardBeds => 'Beds';
+
+  @override
+  String get wardLess => 'Fewer beds';
+
+  @override
+  String get wardMore => 'More beds';
+
+  @override
+  String get wardFirst => 'Number of the first bed';
+
+  @override
+  String wardTaken(Object no) {
+    return 'Bed $no is there already';
+  }
+
+  @override
+  String wardRange(num n, Object from, Object to) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n beds', one: '1 bed');
+    return '$_temp0, $from to $to';
+  }
+
+  @override
+  String wardAdded(Object name, num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n beds', one: '1 bed');
+    return '$name, $_temp0 more';
+  }
+
+  @override
+  String logWard(num n, Object name) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n new beds', one: '1 new bed');
+    return '$_temp0 in $name';
+  }
+
+  @override
+  String logRule(Object rule, Object value) {
+    return '$rule: asked for $value';
+  }
+
+  @override
+  String logSite(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {'yes': 'Web page on', 'other': 'Web page off'});
+    return '$_temp0';
+  }
+
+  @override
+  String logDaysOff(Object name) {
+    return 'Days off for $name';
   }
 }

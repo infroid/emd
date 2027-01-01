@@ -53,11 +53,12 @@ class OpeningKeeper extends SampleDesk<List<Opening>> {
   @override
   List<Opening> empty() => const [];
 
-  /// A new branch copies the prices, rules, lists and jobs of [like]. What only a person can do is still open.
+  /// A new branch copies the prices, rules, lists and jobs of [like], and the first one of a group begins with none. What only a person
+  /// can do is still open.
   Future<void> start(String name, {required String like, required int days, required String who}) => change(
     (all) => [
       ...all,
-      Opening(name, days, 9, [
+      Opening(name, days, like.isEmpty ? 0 : 9, [
         for (final k in StepKind.values)
           OpenStep(k, who: k == StepKind.doctors ? 'EMD' : who, blocks: k.index < 4 || k == StepKind.practice),
       ], like: like),
