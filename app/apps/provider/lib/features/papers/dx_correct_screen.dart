@@ -1,3 +1,4 @@
+import 'package:emd_core/emd_core.dart';
 import 'package:emd_data/emd_data.dart' hide recordsProvider;
 import 'package:emd_frame/emd_frame.dart';
 import 'package:emd_ui/emd_ui.dart';
@@ -5,13 +6,15 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/words.dart';
+import '../../shared/allergies.dart';
 import '../../shared/busy.dart';
 import '../../shared/care_page.dart';
-import '../../shared/line_form.dart';
 import '../../shared/patient_words.dart';
 import '../../shared/prescription_words.dart';
 import '../../shared/records.dart';
 import '../../shared/signed_rx.dart';
+import 'widgets/correct_line.dart';
+import 'widgets/correct_rest.dart';
 
 /// Something on a signed prescription was wrong. The correction is signed as a version of its own, and everybody who has the old one is
 /// told. Whether that is the right way to correct one in India is for a lawyer to confirm.
@@ -30,13 +33,29 @@ class _DxCorrectScreenState extends ConsumerState<DxCorrectScreen> with Busy {
   /// Each line as it was and as it is now. Null as it was: added here. Null now: taken off.
   List<(PrescribedMedicine? was, PrescribedMedicine? now)>? _lines;
 
-  bool get _changed => _lines?.any((l) => l.$1 != l.$2) ?? false;
+  /// Diagnosis, tests, advice and next visit, as they were and as they are now.
+  late Map<RestPart, String> _wasRest, _rest;
+
+  /// What is given although the check said something, and why, by the name of the medicine.
+  final Map<String, String> _inSpite = {};
+
+  bool get _changed =>
+      (_lines?.any((l) => l.$1 != l.$2) ?? false) || RestPart.values.any((p) => _wasRest[p] != _rest[p]);
 
   Future<void> _open(SignedRx rx, int? at) async {
     final lines = _lines!, before = at == null ? null : lines[at];
-    final answer = await context.sheet<(PrescribedMedicine?,)>((_) => _LineSheet(rx, before?.$2));
+    final others = [
+      for (final (i, (_, now)) in lines.indexed)
+        if (i != at) ?now,
+    ];
+    final allergies = {...rx.allergies.names, ...?ref.read(allergiesProvider).value?.of(rx.person).names};
+    final answer = await context.sheet<CorrectedLine>(
+      (_) => CorrectLineSheet(rx, before?.$2, others: others, allergies: allergies),
+    );
     if (answer == null || !mounted) return;
     setState(() {
+      _inSpite.remove((answer.$1 ?? before!.$1)?.name);
+      if (answer.$2 case final why?) _inSpite[answer.$1!.name] = why;
       if (at == null) {
         lines.add((null, answer.$1));
       } else if (before!.$1 == null && answer.$1 == null) {
@@ -58,20 +77,21 @@ class _DxCorrectScreenState extends ConsumerState<DxCorrectScreen> with Busy {
               now == null ? w.papersTakenOff(was!.fullName) : '${now.fullName}, ${context.doseOf(now)}',
               obj: (now ?? was!).obj,
             ),
+        for (final part in RestPart.values)
+          if (_wasRest[part] != _rest[part])
+            SignItem('${part.name(w)}: ${restShown(context, part, _rest[part]!) ?? w.papersOff}', obj: part.obj),
       ],
       action: w.papersSignVersion(number),
     );
     if (!sure || !mounted) return;
-    final version = RxVersion(
-      number,
-      ref.read(clockProvider).now(),
-      medicines: [for (final (_, now) in _lines!) ?now],
-      diagnoses: now.diagnoses,
-      tests: now.tests,
-      testsInMonths: now.testsInMonths,
-      advice: now.advice,
-      nextVisitInDays: now.nextVisitInDays,
+    final version = versionOf(
+      w,
+      now,
+      _rest,
+      at: ref.read(clockProvider).now(),
       why: w.papersWrong(_why!),
+      medicines: [for (final (_, now) in _lines!) ?now],
+      inSpite: {...now.inSpite, ..._inSpite},
     );
     final off = [
       for (final (was, _) in _lines!)
@@ -104,7 +124,10 @@ class _DxCorrectScreenState extends ConsumerState<DxCorrectScreen> with Busy {
             Pane([EmdEmpty(w.papersNotFound, obj: Obj.prescription)]),
           ];
         }
-        _lines ??= [for (final m in rx.now.medicines) (m, m)];
+        if (_lines == null) {
+          _lines = [for (final m in rx.now.medicines) (m, m)];
+          _wasRest = _rest = restOf(w, rx.now, context.say.now.indiaDay);
+        }
         return [
           Pane([
             EmdSection(w.papersWhatWrong, first: true),
@@ -119,6 +142,8 @@ class _DxCorrectScreenState extends ConsumerState<DxCorrectScreen> with Busy {
             [
               EmdSection(w.papersMedicines, first: context.wide, action: w.papersAdd, onAction: () => _open(rx, null)),
               EmdSlab(children: [for (final (i, line) in _lines!.indexed) _line(context, rx, i, line)]),
+              EmdSection(w.papersAlso),
+              CorrectRest(_wasRest, _rest, onChanged: (p, t) => setState(() => _rest = {..._rest, p: t})),
               if (rx.openedByPharmacy case final at?) ...[
                 const Gap(),
                 EmdNote(
@@ -159,40 +184,6 @@ class _DxCorrectScreenState extends ConsumerState<DxCorrectScreen> with Busy {
       subTone: was == now ? Tone.muted : Tone.warn,
       sub: now == null ? null : [context.doseOf(now), ?context.lengthOf(now)?.toLowerCase()].join(', '),
       onPressed: () => _open(rx, at),
-    );
-  }
-}
-
-/// One line in the form of a prescription. A medicine that clashes with an allergy does not come back from here. It answers with the new
-/// line, or with nothing in it when the line is taken off.
-class _LineSheet extends StatefulWidget {
-  const _LineSheet(this.rx, this.start);
-  final SignedRx rx;
-  final PrescribedMedicine? start;
-
-  @override
-  State<_LineSheet> createState() => _LineSheetState();
-}
-
-class _LineSheetState extends State<_LineSheet> {
-  String? _allergy;
-
-  void _save(PrescribedMedicine m) {
-    final hit = widget.rx.allergies.names.where((a) => allergyHits(a, m.name)).firstOrNull;
-    if (hit != null) return setState(() => _allergy = hit);
-    context.closeSheet<(PrescribedMedicine?,)>((m,));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final w = context.words, start = widget.start;
-    return LineForm(
-      title: start?.fullName ?? w.papersAdd,
-      start: start,
-      action: w.save,
-      nameError: _allergy == null ? null : w.papersAllergic(_allergy!),
-      onSave: _save,
-      onRemove: start == null ? null : () => context.closeSheet<(PrescribedMedicine?,)>((null,)),
     );
   }
 }

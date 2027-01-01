@@ -10857,13 +10857,9 @@
       "type": "string",
       "description": "Why the doctor gives it in spite of the allergy. It is kept with the prescription"
      },
-     "ingredient": {
-      "type": "string",
-      "description": "What is inside, in the words of the doctor, when the name is not on the list of the server. It is checked too"
-     },
      "notKnown": {
       "type": "boolean",
-      "description": "Neither the name nor the ingredient is on the list, so nothing was compared. The app says so, and never that there is no clash. Left out: no"
+      "description": "The name is not on the list of medicines, and it does not say what is inside, as in `Mox 500 (amoxicillin)`. So nothing was compared. The app says so, and never that there is no clash. Left out: no"
      },
      "doseReason": {
       "type": "string",
@@ -10896,10 +10892,6 @@
      "allergyReason": {
       "type": "string",
       "description": "Only counts for a line that has its medicine already. Another medicine needs a reason of its own"
-     },
-     "ingredient": {
-      "type": "string",
-      "description": "Only counts for the medicine that it was said about"
      },
      "doseReason": {
       "type": "string",
@@ -11107,13 +11099,14 @@
    },
    "DraftProblemCode": {
     "type": "string",
-    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.\n`medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.\n`perDay` is what they come to together, when the server is sure of it.\n`allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.\n`medicine_not_checked`: the patient has an allergy, and neither the name of the medicine nor its ingredient is on the list. The\ndoctor names the ingredient, or has looked at it: then `uncheckedSeen` is true.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nMedicines that do not go together are not checked, and the app says so.\nA clinician has to check these rules, the families and the brands.\n",
+    "description": "In the order in which `signPrescription` answers them.\n`nothing_written`: no medicine, no test and no advice.\n`line_incomplete`: the strength, when to take it or for how long is missing, see `PrescribedMedicine`.\n`change_not_confirmed`: see `DoseChange`.\n`allergy_hit`: the medicine or its brand is in the family of an allergy, such as penicillin or sulfa, and no reason was given.\n`medicine_twice`: two lines hold the same medicine, also under a brand name, and the doctor has not said that it is on purpose.\n`perDay` is what they come to together, when the server is sure of it.\n`dose_too_high`: a day comes to more than the highest dose on the list, and no `doseReason` was given. For a child it goes by the\nweight of the day, which only the app has for now: so the app finds this one itself, and the server does not send it yet.\n`allergy_not_checked`: no family on the list covers this allergy, and the doctor has not looked at it yet.\n`medicine_not_checked`: the patient has an allergy, and the name of the medicine is not on the list. The doctor writes what is\ninside, or has looked at it: then `uncheckedSeen` is true.\n`allergies_not_asked`: there is a medicine, and nobody has asked about allergies.\nMedicines that do not go together are not checked, and the app says so.\nA clinician has to check these rules, the families and the brands.\n",
     "enum": [
      "nothing_written",
      "line_incomplete",
      "change_not_confirmed",
      "allergy_hit",
      "medicine_twice",
+     "dose_too_high",
      "allergy_not_checked",
      "medicine_not_checked",
      "allergies_not_asked"

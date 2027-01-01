@@ -1236,9 +1236,6 @@ class AppWordsEn extends AppWords {
   String get consultChangeOrRemove => 'Change or remove it before you sign.';
 
   @override
-  String get consultClashesNotChecked => 'Clashes between medicines are not checked.';
-
-  @override
   String get consultNew => 'New';
 
   @override
@@ -1544,22 +1541,11 @@ class AppWordsEn extends AppWords {
 
   @override
   String consultNoClash(Object names) {
-    return 'No clash with $names';
+    return 'Nothing found for $names';
   }
 
   @override
-  String get consultNoClashShort => 'No clash';
-
-  @override
-  String get consultNotChecked => 'Not checked';
-
-  @override
-  String consultNotCheckedFor(Object names) {
-    return '$names: not checked';
-  }
-
-  @override
-  String get consultClashesShort => 'Clashes between medicines not checked';
+  String get consultNoClashShort => 'Nothing found';
 
   @override
   String get consultClashes => 'Clashes between medicines';
@@ -1760,6 +1746,59 @@ class AppWordsEn extends AppWords {
 
   @override
   String get consultGoesOn => 'Goes on as before';
+
+  @override
+  String consultNotKnownMany(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n names are not known',
+      one: 'One name is not known',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String consultTooMuchMany(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n doses are too high',
+      one: 'One dose is too high',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consultWithin => 'Within the limit';
+
+  @override
+  String get consultNotKnown => 'Name not known';
+
+  @override
+  String get consultWho => 'Who is it?';
+
+  @override
+  String get consultNamelessHead => 'Name and age first';
+
+  @override
+  String get consultEmergency => 'Emergency, nobody knows';
+
+  @override
+  String get consultNameKnown => 'The name is known';
+
+  @override
+  String consultUnknown(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': 'Unknown man',
+      'female': 'Unknown woman',
+      'other': 'Unknown person',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get consultAboutAge => 'About how old?';
 
   @override
   String dayOver(String date, int seen, int waiting) {
@@ -7143,6 +7182,15 @@ class AppWordsEn extends AppWords {
   }
 
   @override
+  String get papersInDays => 'In how many days';
+
+  @override
+  String get papersOneEach => 'One on each line';
+
+  @override
+  String get papersAlso => 'Also on it';
+
+  @override
   String get patientsTitle => 'Patients';
 
   @override
@@ -7819,6 +7867,42 @@ class AppWordsEn extends AppWords {
   String patientsNewReport(Object name) {
     return '$name, not seen yet';
   }
+
+  @override
+  String patientsInstead(Object dose) {
+    return 'Instead of $dose';
+  }
+
+  @override
+  String get patientsSignAll => 'Sign';
+
+  @override
+  String get patientsOffRound => 'Off the round';
+
+  @override
+  String get patientsNotOnRound => 'Not on your round';
+
+  @override
+  String patientsSignedBy(Object name, Object when) {
+    return 'Signed by $name, $when';
+  }
+
+  @override
+  String patientsSignFor(Object name) {
+    return 'Sign for $name?';
+  }
+
+  @override
+  String patientsEnds(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'died': 'All orders end now',
+      'other': 'Orders end when they leave the bed',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get patientsComesOff => 'Comes off your round';
 
   @override
   String get pharmacyCounter => 'Counter';
@@ -10191,17 +10275,14 @@ class AppWordsEn extends AppWords {
 
   @override
   String orderInSpite(Object why) {
-    return 'In spite of the allergy: $why';
+    return 'Given all the same: $why';
   }
 
   @override
   String get orderDose => 'Dose';
 
   @override
-  String get orderRate => 'How fast';
-
-  @override
-  String get orderRateHint => 'Such as 75 ml/h';
+  String get orderRate => 'How fast, ml/h';
 
   @override
   String get orderWayAsk => 'Which way';
@@ -10987,4 +11068,94 @@ class AppWordsEn extends AppWords {
 
   @override
   String get seenToday => 'Seen today';
+
+  @override
+  String get checkNotKnown => 'Name not known, not checked';
+
+  @override
+  String get checkInside => 'What is inside?';
+
+  @override
+  String get checkInsideHint => 'amoxicillin';
+
+  @override
+  String checkTooMuch(Object day, Object most) {
+    return '$day a day, the most is $most';
+  }
+
+  @override
+  String checkPerKg(Object day) {
+    return '$day for each kg a day';
+  }
+
+  @override
+  String checkPerKgMost(Object day, Object most) {
+    return '$day for each kg a day, the most is $most';
+  }
+
+  @override
+  String get checkHigh => 'Too much in a day';
+
+  @override
+  String checkHighAsk(Object medicine) {
+    return 'Why this much $medicine?';
+  }
+
+  @override
+  String checkHighWhy(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'short': 'For a few days only',
+      'specialist': 'A specialist asked for it',
+      'other': 'Took it before without harm',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get checkGive => 'Give it all the same';
+
+  @override
+  String get checkDayDose => 'Highest dose in a day';
+
+  @override
+  String checkInsideOf(Object name) {
+    return 'What is inside $name?';
+  }
+
+  @override
+  String get checkIt => 'Check it';
+
+  @override
+  String get checkGoOn => 'Go on, not checked';
+
+  @override
+  String checkTwice(Object name) {
+    return '$name is on it twice';
+  }
+
+  @override
+  String get checkKeepBoth => 'Keep both';
+
+  @override
+  String get checkNot => 'Not checked';
+
+  @override
+  String get checkClashes => 'clashes between medicines';
+
+  @override
+  String checkDoseOf(Object names) {
+    return 'dose of $names';
+  }
+
+  @override
+  String get orderUnit => 'Unit';
+
+  @override
+  String orderUnitName(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {'units': 'units', 'puffs': 'puffs', 'other': '$unit'});
+    return '$_temp0';
+  }
+
+  @override
+  String get orderTakeBack => 'Take it back';
 }

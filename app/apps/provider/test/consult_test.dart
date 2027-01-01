@@ -68,7 +68,7 @@ void main() {
     await phone.wait();
     expect(find.text('One medicine cannot stay'), findsOneWidget);
     expect(find.text('Sign'), findsNothing);
-    expect(find.text('No clash with penicillin'), findsNothing);
+    expect(find.textContaining('Nothing found'), findsNothing);
     await phone.press('Check Amoxicillin');
     await phone.press('Remove');
     expect(find.text('Ready for you to sign'), findsOneWidget);
@@ -105,8 +105,9 @@ void main() {
     await phone.press('Ask about allergies');
     await type(tester, 0, 'Contrast dye');
     await phone.press('Save');
-    expect(find.text('Contrast dye: not checked'), findsOneWidget);
-    expect(find.textContaining('No clash'), findsNothing);
+    expect(find.widgetWithText(EmdRow, 'Contrast dye'), findsOneWidget);
+    expect(find.text('Not checked'), findsOneWidget);
+    expect(find.textContaining('Nothing found'), findsNothing);
     expect(find.text('Sign'), findsNothing);
     await phone.press('Look at what was not checked');
     expect(tester.widget<EmdButton>(find.widgetWithText(EmdButton, 'Continue')).onPressed, isNull);
@@ -127,6 +128,53 @@ void main() {
     expect(find.text('Together 1,500 mg a day'), findsOneWidget);
     await phone.press('Keep both, on purpose');
     expect(find.text('Sign'), findsOneWidget);
+  });
+
+  group('a prescription without a name', () {
+    const nobody = '/visits/v-walkin/prescription';
+    Finder field(String name) => find.descendant(
+      of: find.byWidgetPredicate((f) => f is EmdField && f.name == name),
+      matching: find.byType(EditableText),
+    );
+
+    testWidgets('is not signed before somebody says who it is', (tester) async {
+      final phone = await openPhone(tester, const ProviderApp(first: nobody), size: const Size(390, 1600));
+      expect(find.text('Sign'), findsNothing);
+      await phone.press('Who is it?');
+      await phone.press('Save');
+      expect(find.text('Write the name'), findsOneWidget);
+      await tester.enterText(field('Name'), 'Ramesh Pawar');
+      await tester.enterText(field('Phone number'), '9000077055');
+      await tester.enterText(field('Age'), '41');
+      await phone.press('Male');
+      await phone.press('Save');
+      final now = visit(phone, 'v-walkin');
+      expect((now.name, now.age, now.sex), ('Ramesh Pawar', 41, PatientSex.male));
+      expect(now.patientId, isNotNull, reason: 'the prescription has a file to go to');
+      expect(find.text('Who is it?'), findsNothing);
+    });
+
+    testWidgets('of somebody on file takes their allergies along', (tester) async {
+      final phone = await openPhone(tester, const ProviderApp(first: nobody));
+      await phone.press('Who is it?');
+      await tester.enterText(find.bySemanticsLabel('Phone number'), '9000002214');
+      await phone.wait();
+      await phone.press(RegExp('^Sunita Deshmukh, 52'));
+      await phone.press('Save');
+      expect(visit(phone, 'v-walkin').allergies.names, ['penicillin']);
+    });
+
+    testWidgets('in an emergency says that nobody knows the name, with a guess of the age', (tester) async {
+      final phone = await openPhone(tester, const ProviderApp(first: nobody));
+      await phone.press('Who is it?');
+      await phone.press('Emergency, nobody knows');
+      await phone.press('Unknown man');
+      await tester.enterText(find.bySemanticsLabel('About how old?'), '60');
+      await phone.wait();
+      await phone.press('Save');
+      final now = visit(phone, 'v-walkin');
+      expect((now.name, now.age, now.patientId), ('Unknown man', 60, null));
+    });
   });
 
   testWidgets('nobody signs medicines before somebody asked about allergies', (tester) async {

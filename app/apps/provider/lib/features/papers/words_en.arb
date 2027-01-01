@@ -109,5 +109,8 @@
         "type": "String"
       }
     }
-  }
+  },
+  "papersInDays": "In how many days",
+  "papersOneEach": "One on each line",
+  "papersAlso": "Also on it"
 }

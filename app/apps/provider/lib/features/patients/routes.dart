@@ -33,7 +33,8 @@ List<EmdScreen> patientsScreens() => [
   EmdScreen(
     'dxDischarge',
     '/round/:id/discharge',
-    (p) => DxDischargeScreen(id: p.id, kind: LeaveKind.values.asNameMap()[p['kind']] ?? LeaveKind.home),
+    (p) =>
+        DxDischargeScreen(id: p.id, kind: LeaveKind.values.asNameMap()[p['kind']] ?? LeaveKind.home, paper: p['paper']),
     wide: true,
     sample: const {'id': '318'},
   ),

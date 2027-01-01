@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/words.dart';
 import '../../shared/care_page.dart';
 import '../../shared/stays.dart';
+import 'ended_stays.dart';
 import 'widgets/stay_view.dart';
 
 /// One patient of the round, on a phone.
@@ -27,7 +28,7 @@ class DxStayScreen extends ConsumerWidget {
         if (s != null) Act(w.patientsNext, EmdIcons.arrowRight, () => context.open('dxNext', {'id': id})),
       ],
       panes: (context, all) => [
-        if (s == null) Pane([EmdEmpty(w.patientsNoBeds, obj: Obj.bed)]) else Pane([StayView(id)], foot: [StayActs(id)]),
+        if (s == null) Pane([EndedRows(bed: id)]) else Pane([StayView(id)], foot: [StayActs(id)]),
       ],
     );
   }

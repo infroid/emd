@@ -1228,9 +1228,6 @@ class AppWordsHi extends AppWords {
   String get consultChangeOrRemove => 'हस्ताक्षर से पहले इसे बदलें या हटाएँ।';
 
   @override
-  String get consultClashesNotChecked => 'दवाओं का आपसी टकराव नहीं जाँचा गया।';
-
-  @override
   String get consultNew => 'नई';
 
   @override
@@ -1529,22 +1526,11 @@ class AppWordsHi extends AppWords {
 
   @override
   String consultNoClash(Object names) {
-    return '$names से टकराव नहीं';
+    return '$names: कुछ नहीं मिला';
   }
 
   @override
-  String get consultNoClashShort => 'टकराव नहीं';
-
-  @override
-  String get consultNotChecked => 'जाँचा नहीं गया';
-
-  @override
-  String consultNotCheckedFor(Object names) {
-    return '$names: जाँचा नहीं गया';
-  }
-
-  @override
-  String get consultClashesShort => 'दवाओं के आपसी टकराव जाँचे नहीं गए';
+  String get consultNoClashShort => 'कुछ नहीं मिला';
 
   @override
   String get consultClashes => 'दवाओं के आपसी टकराव';
@@ -1744,6 +1730,54 @@ class AppWordsHi extends AppWords {
 
   @override
   String get consultGoesOn => 'पहले की तरह जारी';
+
+  @override
+  String consultNotKnownMany(num n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n नाम पता नहीं', one: 'एक नाम पता नहीं');
+    return '$_temp0';
+  }
+
+  @override
+  String consultTooMuchMany(num n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n खुराकें बहुत ज़्यादा हैं',
+      one: 'एक खुराक बहुत ज़्यादा है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get consultWithin => 'सीमा के अंदर';
+
+  @override
+  String get consultNotKnown => 'नाम पता नहीं';
+
+  @override
+  String get consultWho => 'यह कौन है?';
+
+  @override
+  String get consultNamelessHead => 'पहले नाम और उम्र';
+
+  @override
+  String get consultEmergency => 'इमरजेंसी, किसी को पता नहीं';
+
+  @override
+  String get consultNameKnown => 'नाम पता है';
+
+  @override
+  String consultUnknown(String sex) {
+    String _temp0 = intl.Intl.selectLogic(sex, {
+      'male': 'अज्ञात पुरुष',
+      'female': 'अज्ञात महिला',
+      'other': 'अज्ञात व्यक्ति',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get consultAboutAge => 'लगभग कितनी उम्र?';
 
   @override
   String dayOver(String date, int seen, int waiting) {
@@ -7059,6 +7093,15 @@ class AppWordsHi extends AppWords {
   }
 
   @override
+  String get papersInDays => 'कितने दिन में';
+
+  @override
+  String get papersOneEach => 'हर लाइन में एक';
+
+  @override
+  String get papersAlso => 'इस पर यह भी';
+
+  @override
   String get patientsTitle => 'मरीज़';
 
   @override
@@ -7726,6 +7769,42 @@ class AppWordsHi extends AppWords {
   String patientsNewReport(Object name) {
     return '$name, अभी नहीं देखी';
   }
+
+  @override
+  String patientsInstead(Object dose) {
+    return '$dose की जगह';
+  }
+
+  @override
+  String get patientsSignAll => 'हस्ताक्षर करें';
+
+  @override
+  String get patientsOffRound => 'राउंड से हटे';
+
+  @override
+  String get patientsNotOnRound => 'आपके राउंड पर नहीं';
+
+  @override
+  String patientsSignedBy(Object name, Object when) {
+    return '$name ने हस्ताक्षर किए, $when';
+  }
+
+  @override
+  String patientsSignFor(Object name) {
+    return '$name के लिए हस्ताक्षर करें?';
+  }
+
+  @override
+  String patientsEnds(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'died': 'सारे निर्देश अभी ख़त्म',
+      'other': 'बेड छोड़ने पर निर्देश ख़त्म होंगे',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get patientsComesOff => 'आपके राउंड से हटेगा';
 
   @override
   String get pharmacyCounter => 'काउंटर';
@@ -10073,17 +10152,14 @@ class AppWordsHi extends AppWords {
 
   @override
   String orderInSpite(Object why) {
-    return 'एलर्जी के बावजूद: $why';
+    return 'फिर भी दिया: $why';
   }
 
   @override
   String get orderDose => 'मात्रा';
 
   @override
-  String get orderRate => 'कितनी तेज़';
-
-  @override
-  String get orderRateHint => 'जैसे 75 ml/h';
+  String get orderRate => 'कितनी तेज़, ml/h';
 
   @override
   String get orderWayAsk => 'किस तरह';
@@ -10866,4 +10942,94 @@ class AppWordsHi extends AppWords {
 
   @override
   String get seenToday => 'आज देखे गए';
+
+  @override
+  String get checkNotKnown => 'नाम पता नहीं, जाँचा नहीं गया';
+
+  @override
+  String get checkInside => 'इसमें क्या है?';
+
+  @override
+  String get checkInsideHint => 'amoxicillin';
+
+  @override
+  String checkTooMuch(Object day, Object most) {
+    return 'दिन में $day, ज़्यादा से ज़्यादा $most';
+  }
+
+  @override
+  String checkPerKg(Object day) {
+    return 'दिन में हर किलो पर $day';
+  }
+
+  @override
+  String checkPerKgMost(Object day, Object most) {
+    return 'दिन में हर किलो पर $day, ज़्यादा से ज़्यादा $most';
+  }
+
+  @override
+  String get checkHigh => 'दिन में बहुत ज़्यादा';
+
+  @override
+  String checkHighAsk(Object medicine) {
+    return 'इतनी $medicine क्यों?';
+  }
+
+  @override
+  String checkHighWhy(String why) {
+    String _temp0 = intl.Intl.selectLogic(why, {
+      'short': 'सिर्फ़ कुछ दिन के लिए',
+      'specialist': 'विशेषज्ञ ने कहा है',
+      'other': 'पहले भी ली, कोई नुकसान नहीं हुआ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get checkGive => 'फिर भी दें';
+
+  @override
+  String get checkDayDose => 'दिन की सबसे ज़्यादा खुराक';
+
+  @override
+  String checkInsideOf(Object name) {
+    return '$name में क्या है?';
+  }
+
+  @override
+  String get checkIt => 'जाँचें';
+
+  @override
+  String get checkGoOn => 'जाँचे बिना आगे बढ़ें';
+
+  @override
+  String checkTwice(Object name) {
+    return '$name दो बार लिखी है';
+  }
+
+  @override
+  String get checkKeepBoth => 'दोनों रखें';
+
+  @override
+  String get checkNot => 'जाँचा नहीं गया';
+
+  @override
+  String get checkClashes => 'दवाओं के आपसी टकराव';
+
+  @override
+  String checkDoseOf(Object names) {
+    return '$names की खुराक';
+  }
+
+  @override
+  String get orderUnit => 'इकाई';
+
+  @override
+  String orderUnitName(String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {'units': 'यूनिट', 'puffs': 'पफ़', 'other': '$unit'});
+    return '$_temp0';
+  }
+
+  @override
+  String get orderTakeBack => 'वापस लें';
 }

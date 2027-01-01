@@ -20,6 +20,7 @@ import 'widgets/sign_sheet.dart';
 import 'widgets/signed.dart';
 import 'widgets/unsent_note.dart';
 import 'widgets/usual_sheet.dart';
+import 'widgets/who_sheet.dart';
 
 /// Is every line right? Then the doctor signs. [heard]: it comes from a visit that was recorded.
 class DxRxScreen extends ConsumerStatefulWidget {
@@ -60,14 +61,25 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
 
   /// The one next step: the first thing that stops the signature, or the signature.
   Widget _next(BuildContext context, ClinicVisit visit) {
-    if (visit.isChild && visit.draft.medicines.isNotEmpty && _weight(visit) == null) {
+    if (visit.isNameless) {
+      return EmdButton(
+        context.words.consultWho,
+        icon: EmdIcons.personPlus,
+        onPressed: () => context.sheet<void>((_) => WhoSheet(visit.id)),
+      );
+    }
+    final kg = ref.weightOf(visit);
+    // the dose of a child goes by it, so nothing is signed without. For a clinician to confirm.
+    if (visit.isChild && visit.draft.medicines.isNotEmpty && kg == null) {
       return EmdButton(
         context.words.consultWeightFirst,
         icon: EmdIcons.pencil,
         onPressed: () => context.open('dxVitals', {'id': visit.id}),
       );
     }
-    final w = context.words, problem = whatStops(visit).firstOrNull, line = visit.lineOf(problem?.draftMedicineId);
+    final w = context.words,
+        problem = whatStops(visit, kg: kg).firstOrNull,
+        line = visit.lineOf(problem?.draftMedicineId);
     if (line != null) {
       return EmdButton(w.consultCheck(line.medicine.name), onPressed: () => openMedicine(context, visit, line));
     }
@@ -80,14 +92,9 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
     return EmdButton(w.consultSign, onPressed: problem == null ? () => _sign(visit) : null);
   }
 
-  /// The weight of today. The dose of a child goes by it, so nothing is signed without. For a clinician to confirm.
-  double? _weight(ClinicVisit visit) {
-    final now = ref.watch(vitalsProvider).value?[visit.id];
-    return now?.at == null ? null : now!.values[Vital.weight];
-  }
-
   List<Widget> _medicines(BuildContext context, ClinicVisit visit) {
-    final w = context.words, a = visit.allergies, lines = visit.draft.medicines, stops = whatStops(visit);
+    final w = context.words, a = visit.allergies, lines = visit.draft.medicines;
+    final kg = ref.weightOf(visit), stops = whatStops(visit, kg: kg);
     return [
       DangerLine(personOf(visit.patientId)),
       EmdRow(
@@ -102,14 +109,12 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
       ),
       if (visit.isChild)
         EmdStateLine(
-          _weight(visit) == null
-              ? w.consultNoWeight
-              : w.consultDoseByWeight(context.vitalShown(Vital.weight, _weight(visit)!)),
+          kg == null ? w.consultNoWeight : w.consultDoseByWeight(context.vitalShown(Vital.weight, kg)),
           icon: EmdIcons.exclamationCircle,
           tone: Tone.warn,
         ),
       const Gap.s(),
-      Words.title(_headline(w, stops), center: true),
+      Words.title(visit.isNameless ? w.consultNamelessHead : _headline(w, stops), center: true),
       Words(_from(w, visit), tone: Tone.muted, center: true),
       UnsentNote(visit.id),
       EmdSection(w.consultMedicines, action: w.consultAdd, onAction: () => openMedicine(context, visit, null)),
@@ -130,7 +135,9 @@ class _DxRxScreenState extends ConsumerState<DxRxScreen> {
       DraftProblemCode.changeNotConfirmed => w.consultChangedMany(many),
       DraftProblemCode.allergyHit => w.consultCannotStay(many),
       DraftProblemCode.medicineTwice => w.consultTwice,
-      DraftProblemCode.allergyNotChecked || DraftProblemCode.medicineNotChecked => w.consultUncheckedMany(many),
+      DraftProblemCode.doseTooHigh => w.consultTooMuchMany(many),
+      DraftProblemCode.allergyNotChecked => w.consultUncheckedMany(many),
+      DraftProblemCode.medicineNotChecked => w.consultNotKnownMany(many),
       DraftProblemCode.allergiesNotAsked => w.consultAllergiesFirst,
     };
   }

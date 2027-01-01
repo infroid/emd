@@ -1895,12 +1895,6 @@ abstract class AppWords {
   /// **'Change or remove it before you sign.'**
   String get consultChangeOrRemove;
 
-  /// No description provided for @consultClashesNotChecked.
-  ///
-  /// In en, this message translates to:
-  /// **'Clashes between medicines are not checked.'**
-  String get consultClashesNotChecked;
-
   /// No description provided for @consultNew.
   ///
   /// In en, this message translates to:
@@ -2378,32 +2372,14 @@ abstract class AppWords {
   /// No description provided for @consultNoClash.
   ///
   /// In en, this message translates to:
-  /// **'No clash with {names}'**
+  /// **'Nothing found for {names}'**
   String consultNoClash(Object names);
 
   /// No description provided for @consultNoClashShort.
   ///
   /// In en, this message translates to:
-  /// **'No clash'**
+  /// **'Nothing found'**
   String get consultNoClashShort;
-
-  /// No description provided for @consultNotChecked.
-  ///
-  /// In en, this message translates to:
-  /// **'Not checked'**
-  String get consultNotChecked;
-
-  /// No description provided for @consultNotCheckedFor.
-  ///
-  /// In en, this message translates to:
-  /// **'{names}: not checked'**
-  String consultNotCheckedFor(Object names);
-
-  /// No description provided for @consultClashesShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Clashes between medicines not checked'**
-  String get consultClashesShort;
 
   /// No description provided for @consultClashes.
   ///
@@ -2734,6 +2710,66 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Goes on as before'**
   String get consultGoesOn;
+
+  /// No description provided for @consultNotKnownMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One name is not known} other{{n} names are not known}}'**
+  String consultNotKnownMany(num n);
+
+  /// No description provided for @consultTooMuchMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One dose is too high} other{{n} doses are too high}}'**
+  String consultTooMuchMany(num n);
+
+  /// No description provided for @consultWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Within the limit'**
+  String get consultWithin;
+
+  /// No description provided for @consultNotKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Name not known'**
+  String get consultNotKnown;
+
+  /// No description provided for @consultWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it?'**
+  String get consultWho;
+
+  /// No description provided for @consultNamelessHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and age first'**
+  String get consultNamelessHead;
+
+  /// No description provided for @consultEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency, nobody knows'**
+  String get consultEmergency;
+
+  /// No description provided for @consultNameKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'The name is known'**
+  String get consultNameKnown;
+
+  /// No description provided for @consultUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'{sex, select, male{Unknown man} female{Unknown woman} other{Unknown person}}'**
+  String consultUnknown(String sex);
+
+  /// No description provided for @consultAboutAge.
+  ///
+  /// In en, this message translates to:
+  /// **'About how old?'**
+  String get consultAboutAge;
 
   /// No description provided for @dayOver.
   ///
@@ -10751,6 +10787,24 @@ abstract class AppWords {
   /// **'Please see {name}. My question:'**
   String papersPleaseSee(String name);
 
+  /// No description provided for @papersInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'In how many days'**
+  String get papersInDays;
+
+  /// No description provided for @papersOneEach.
+  ///
+  /// In en, this message translates to:
+  /// **'One on each line'**
+  String get papersOneEach;
+
+  /// No description provided for @papersAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Also on it'**
+  String get papersAlso;
+
   /// No description provided for @patientsTitle.
   ///
   /// In en, this message translates to:
@@ -11656,6 +11710,54 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'{name}, not seen yet'**
   String patientsNewReport(Object name);
+
+  /// No description provided for @patientsInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of {dose}'**
+  String patientsInstead(Object dose);
+
+  /// No description provided for @patientsSignAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get patientsSignAll;
+
+  /// No description provided for @patientsOffRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Off the round'**
+  String get patientsOffRound;
+
+  /// No description provided for @patientsNotOnRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on your round'**
+  String get patientsNotOnRound;
+
+  /// No description provided for @patientsSignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by {name}, {when}'**
+  String patientsSignedBy(Object name, Object when);
+
+  /// No description provided for @patientsSignFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign for {name}?'**
+  String patientsSignFor(Object name);
+
+  /// No description provided for @patientsEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, died{All orders end now} other{Orders end when they leave the bed}}'**
+  String patientsEnds(String kind);
+
+  /// No description provided for @patientsComesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Comes off your round'**
+  String get patientsComesOff;
 
   /// No description provided for @pharmacyCounter.
   ///
@@ -15182,7 +15284,7 @@ abstract class AppWords {
   /// No description provided for @orderInSpite.
   ///
   /// In en, this message translates to:
-  /// **'In spite of the allergy: {why}'**
+  /// **'Given all the same: {why}'**
   String orderInSpite(Object why);
 
   /// No description provided for @orderDose.
@@ -15194,14 +15296,8 @@ abstract class AppWords {
   /// No description provided for @orderRate.
   ///
   /// In en, this message translates to:
-  /// **'How fast'**
+  /// **'How fast, ml/h'**
   String get orderRate;
-
-  /// No description provided for @orderRateHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Such as 75 ml/h'**
-  String get orderRateHint;
 
   /// No description provided for @orderWayAsk.
   ///
@@ -16330,6 +16426,138 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Seen today'**
   String get seenToday;
+
+  /// No description provided for @checkNotKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Name not known, not checked'**
+  String get checkNotKnown;
+
+  /// No description provided for @checkInside.
+  ///
+  /// In en, this message translates to:
+  /// **'What is inside?'**
+  String get checkInside;
+
+  /// No description provided for @checkInsideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'amoxicillin'**
+  String get checkInsideHint;
+
+  /// No description provided for @checkTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} a day, the most is {most}'**
+  String checkTooMuch(Object day, Object most);
+
+  /// No description provided for @checkPerKg.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} for each kg a day'**
+  String checkPerKg(Object day);
+
+  /// No description provided for @checkPerKgMost.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} for each kg a day, the most is {most}'**
+  String checkPerKgMost(Object day, Object most);
+
+  /// No description provided for @checkHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Too much in a day'**
+  String get checkHigh;
+
+  /// No description provided for @checkHighAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Why this much {medicine}?'**
+  String checkHighAsk(Object medicine);
+
+  /// No description provided for @checkHighWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'{why, select, short{For a few days only} specialist{A specialist asked for it} other{Took it before without harm}}'**
+  String checkHighWhy(String why);
+
+  /// No description provided for @checkGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Give it all the same'**
+  String get checkGive;
+
+  /// No description provided for @checkDayDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest dose in a day'**
+  String get checkDayDose;
+
+  /// No description provided for @checkInsideOf.
+  ///
+  /// In en, this message translates to:
+  /// **'What is inside {name}?'**
+  String checkInsideOf(Object name);
+
+  /// No description provided for @checkIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it'**
+  String get checkIt;
+
+  /// No description provided for @checkGoOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Go on, not checked'**
+  String get checkGoOn;
+
+  /// No description provided for @checkTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is on it twice'**
+  String checkTwice(Object name);
+
+  /// No description provided for @checkKeepBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep both'**
+  String get checkKeepBoth;
+
+  /// No description provided for @checkNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get checkNot;
+
+  /// No description provided for @checkClashes.
+  ///
+  /// In en, this message translates to:
+  /// **'clashes between medicines'**
+  String get checkClashes;
+
+  /// No description provided for @checkDoseOf.
+  ///
+  /// In en, this message translates to:
+  /// **'dose of {names}'**
+  String checkDoseOf(Object names);
+
+  /// No description provided for @orderUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get orderUnit;
+
+  /// No description provided for @orderUnitName.
+  ///
+  /// In en, this message translates to:
+  /// **'{unit, select, units{units} puffs{puffs} other{{unit}}}'**
+  String orderUnitName(String unit);
+
+  /// No description provided for @orderTakeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get orderTakeBack;
 }
 
 class _AppWordsDelegate extends LocalizationsDelegate<AppWords> {

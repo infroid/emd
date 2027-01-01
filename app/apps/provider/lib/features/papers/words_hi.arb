@@ -58,5 +58,8 @@
   "papersMayReturn": "{day} से काम या स्कूल जाना ठीक है।",
   "papersFitFor": "मेरी राय में {name} आज इसके लिए ठीक हैं:",
   "papersToWhom": "{to} के लिए",
-  "papersPleaseSee": "कृपया {name} को देखें। मेरा सवाल:"
+  "papersPleaseSee": "कृपया {name} को देखें। मेरा सवाल:",
+  "papersInDays": "कितने दिन में",
+  "papersOneEach": "हर लाइन में एक",
+  "papersAlso": "इस पर यह भी"
 }

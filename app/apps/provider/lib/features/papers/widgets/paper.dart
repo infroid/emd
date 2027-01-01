@@ -61,8 +61,7 @@ class RxPaper extends StatelessWidget {
         ],
         if (v.tests.isNotEmpty) Words.small('${w.papersTests}: ${v.tests.join(', ')}'),
         if (v.advice != null) Words.small(v.advice!),
-        if (v.nextVisitInDays != null)
-          Words.small('${w.papersNext}: ${context.say.date(day.add(v.nextVisitInDays!), weekday: true)}'),
+        if (v.nextVisit != null) Words.small('${w.papersNext}: ${context.say.date(v.nextVisit!, weekday: true)}'),
         const Gap(),
         Words.small(
           v.number == 1

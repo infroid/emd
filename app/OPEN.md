@@ -32,6 +32,10 @@ What a person has to decide or check before real patients use the apps. Clinical
   not show who comes. The fee, the message to a contact or team, and the call to the ordering doctor are played.
 - The four staff apps are built for the web and for Android phones, with sample data. The Android files carry a test signature, so they are not for a store. iPhone still needs a scheme for each.
 - Made up without a contract: visits at home, front desk, set-up, owner, ward, theatre, lab, scans, pharmacy, billing, claims, store, hospital manager, head office and EMD's console. Each lives in a `SampleDesk` in its feature.
+- One record for each patient (allergies, medicines, prescriptions, reports) is joined on the phone (`shared/records.dart`). The server has to hold it, and
+  has to check doses itself: it does not get the weight of a child yet, so only the app stops a dose that is too high. An "Unknown man" cannot be
+  given a name after the signature yet.
+- A paper that ended a stay cannot be corrected yet (`features/patients/ended_stays.dart`).
 - The chart of a bed is emptied on the phone when a patient has left. The server keeps it with the patient. How much of a medicine was given is added
   up from midnight: the server has to look back 24 hours. The number that "Call the doctor" dials at a home is a sample.
 - Nothing leaves the app: no claim goes to an insurer or NHCX, no order to a supplier, no payment, no machine or printer is connected, no register is looked up.
@@ -67,13 +71,15 @@ What a person has to decide or check before real patients use the apps. Clinical
 - What counts as better or slipped in a week: three values in each week, a change of 1.5 percent.
 - Medicines: the tables of forms, units and ways to take (`medicine_forms.dart`), the usual times 8 AM, 1 PM, 6 PM, 9 PM, whether the first day starts with the next dose, inhalers and injections counted by one for each dose.
 - Reminders go off when a medicine is marked as finished, and stay on after a course that was not.
-- The allergy families, brands and doubles in `apps/patient/lib/shared/allergy.dart`. Every line is a sample. What is not on the list is called "not checked".
+- The allergy families, brands and doubles in `medicine_check.dart` (staff apps) and `allergy.dart` (patient app). Every line is a sample. What is not on the list is called "not checked".
 - Words of danger in the searches (`warning_words.dart`, patient app): which ones bring "Call 112" and SOS, which bring Tele-MANAS 14416 first
   ([Health Ministry](https://dghs.mohfw.gov.in/national-mental-health-programme.php)), what is missing, and the words of both notes.
 - Which speciality a complaint leads to (`searchWords` in `contract/fixtures/doctors/listSpecialities.json`), for example piles to gut and surgery.
 - The meal partner: which allergies are left out because they are to a medicine, and which medicines change a diet (`_allergyToMedicine` and
   `_dietMatters` in the pretend server). Whether asthma has to go along at all.
 - "Running low" begins 7 days before the end, unless the person chose another number. And the question before an extra dose ("That is more than your plan").
+- **The highest doses for a day, for adults and children, and the names that the check knows.** Published numbers from Indian sources, 14 medicines:
+  [`dose-limits.md`](../docs/findings/dose-limits.md), with six questions at its end.
 - For children: the growth ranges, which vaccine is due when, and that no dose is worked out from the weight.
 - A dangerous result: which values count, and what has to be done before it leaves the page.
 - The doctor's note in plain words (`VisitNote`): who writes it, who checks it, and the line "Go to a hospital".

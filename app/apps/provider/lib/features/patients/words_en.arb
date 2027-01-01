@@ -149,5 +149,13 @@
   "patientsSeenBy": "Seen by {who}, {when}",
   "patientsWasTold": "The patient was told",
   "patientsFromDay": "from {day}",
-  "patientsNewReport": "{name}, not seen yet"
+  "patientsNewReport": "{name}, not seen yet",
+  "patientsInstead": "Instead of {dose}",
+  "patientsSignAll": "Sign",
+  "patientsOffRound": "Off the round",
+  "patientsNotOnRound": "Not on your round",
+  "patientsSignedBy": "Signed by {name}, {when}",
+  "patientsSignFor": "Sign for {name}?",
+  "patientsEnds": "{kind, select, died{All orders end now} other{Orders end when they leave the bed}}",
+  "patientsComesOff": "Comes off your round"
 }
