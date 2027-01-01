@@ -69,7 +69,9 @@ shoulder nerve, the gliding sacs, the ducts of the tear glands, the outer sex or
   [Jonas 2015](https://doi.org/10.1371/journal.pone.0138701) (not read in full) its middle lies 4.8 mm from the point of sharpest sight.
 - Her womb (67 mm) and ovary (26 mm) are those of one measured woman. By the textbook both are small for a young adult.
 - His testicles are measured, and by the textbook small (36 mm high).
-- Gliding sacs are fuller than healthy ones, which are almost flat. Thin nerves and small vessels are thicker than life.
+- Gliding sacs are fuller than healthy ones, which are almost flat. Thin nerves and small vessels are thicker than life:
+  the vessels on the heart lie where they were measured, 0.8 mm wider all in all.
+- Where the heart's vessels run below the fat of its grooves (the round-going artery, the collecting vein), only what shows through is drawn.
 - Some parts differ much from person to person: nerve networks, lymph nodes, outer sex organs, wires of the heart, air rooms. We show one form of
   each, and the page does not say so yet.
 

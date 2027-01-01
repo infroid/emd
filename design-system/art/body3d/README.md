@@ -85,6 +85,11 @@ memory runs out.
 - `details.txt` lists every detail with its plain and its medical name, and where to find it. 436 are measured pieces. `rule band 0 3-5`
   (99) means single pieces of a part that we drew, in the order in which its maker lays them down. Where the archives hold only the whole, another
   `rule` or `colour` says so (196): the line is then ours, after the textbook, in `rules.py`, each with its reason beside it.
+- A triangle goes to the measured piece that lies nearest and looks the same way: where two muscles touch, they look at each other. `border.py`
+  then gives crumbs to what lies round them, and `ship.py` cuts the triangles where two details share one skin, so that their line is smooth.
+  Look at it again when a part gets new details: light them one by one in the app.
+- On its own page the heart has its measured arteries and veins as loose pieces (`heart_vessels` in `organs.py`), made by `organs.py models work
+  heart fine`. In the body they are paint.
 - `sizes.py work` lays our sizes beside published ones. Run it after a change to a part we drew, and bring the table into `body-accuracy.md`.
 
 - `people/marks.json` holds what a person has marked by eye on each figure: joints, fingers, neck, where skin and cloth end, spots to calm.
@@ -115,6 +120,10 @@ cd app/apps/patient && flutter build web --release --no-web-resources-cdn -t ../
 python3 -m http.server 8932 -d /tmp/stills          and beside it:  node stills.cjs /tmp/shots     5 minutes
 python -I stills.py /tmp/shots ../../../app/packages/emd_body3d/assets
 ```
+
+- The pictures in `design-system/body/`: open the same page with `?figure=m&view=organs` and `&part=Heart`, `&part=Heart&detail=Left main chamber` or
+  `&near=1`, 390 by 388 points at three times the size, on white and on black, wait 45 seconds until the true form is there, then `clear` and
+  `smaller` of `stills.py` to two thirds. Take them again when the heart or the organs change.
 
 - Do not name a file here `warp.py`: Anny needs a library of that name.
 

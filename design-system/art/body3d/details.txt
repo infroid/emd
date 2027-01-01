@@ -338,8 +338,8 @@ pulmonary (artery|trunk) ; Artery to the lungs ; Pulmonary trunk
 pulmonary vein ; Veins from the lungs ; Pulmonary veins
 superior vena cava|brachiocephalic vein ; Vein from the upper body ; Superior vena cava
 inferior vena cava ; Vein from the lower body ; Inferior vena cava
-in artery: coronary artery ; Arteries on the heart ; Coronary arteries
-in vein: cardiac vein|coronary sinus|interventricular vein|marginal vein|vein of left ventricle ; Veins on the heart ; Cardiac veins
+rule vessels artery ; Arteries on the heart ; Coronary arteries
+rule vessels vein ; Veins on the heart ; Cardiac veins
 
 [organs Heart valves]
 aortic valve ; Valve to the main artery ; Aortic valve
@@ -582,7 +582,7 @@ rule behind ; Air room behind the nose ; Sphenoidal sinus
 [vessels Main artery]
 ^ascending aorta ; Rising part of the main artery ; Ascending aorta
 ^arch of aorta ; Arch of the main artery ; Aortic arch
-descending (thoracic )?aorta ; Part in the chest ; Thoracic aorta
+^descending thoracic aorta ; Part in the chest ; Thoracic aorta
 abdominal aorta ; Part in the belly ; Abdominal aorta
 c[o]?eliac ; Trunk to stomach, liver and spleen ; Coeliac trunk
 bronchial|esophageal ; Small branches in the chest ; Bronchial and oesophageal arteries

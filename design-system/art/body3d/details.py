@@ -2,8 +2,8 @@
 
     python -I details.py <downloads> <work> [name ...]        reads details.txt, writes <work>/details/<part>.npz
 
-No shape is made here. Each triangle of a true form is told what it belongs to: to the measured piece that lies nearest. Where the archives hold
-only the whole, a rule from the textbook draws the line (rules.py), and README.md says which.
+No shape is made here. Each triangle of a true form is told what it belongs to: to the measured piece that lies nearest and looks the same
+way. Where the archives hold only the whole, a rule from the textbook draws the line (rules.py), and README.md says which.
 """
 
 import json
@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import clay3d as clay  # noqa: E402, F401  brings bpy, which has to come first
 import numpy as np  # noqa: E402
+from border import without_crumbs  # noqa: E402
 from inner import RENAMED, brain_nodes, laid  # noqa: E402
 from names import OWN_RIGHT, bare, named, side  # noqa: E402
 from organs import Man, her_pelvis  # noqa: E402
@@ -26,6 +27,7 @@ from sources import Glb  # noqa: E402
 from tissue import REAL  # noqa: E402
 
 LIST = Path(__file__).with_name("details.txt")
+TURNED = 0.002  # how far away a place seems that looks the other way: twice this
 FAR = 0.008  # what lies further from every named piece of an organ than this has no name of its own
 FULL = ("Brain", "Lungs", "Liver")  # these are divided without a rest, as bones, muscles and vessels are
 
@@ -41,13 +43,21 @@ def wanted_list() -> dict[tuple[str, str], list[tuple[str, str, str]]]:
     return out
 
 
-def strewn(v: np.ndarray, f: np.ndarray, many: int) -> np.ndarray:
-    """Points strewn evenly over a net."""
+def ways(v: np.ndarray, f: np.ndarray) -> np.ndarray:
+    """Which way each triangle looks, as a fourth to sixth place: where two muscles touch, they look at each other."""
+    n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    return TURNED * n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-15)
+
+
+def strewn(v: np.ndarray, f: np.ndarray, many: int = 0) -> np.ndarray:
+    """Points strewn evenly over a net. Without a number one for each square of 1.2 millimetres, with the way it looks there."""
     r, a, b, c = np.random.default_rng(1), v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
     room = np.linalg.norm(np.cross(b - a, c - a), axis=1)
-    i, x, y = r.choice(len(f), many, p=room / room.sum()), *r.random((2, many, 1))
+    n = many or int(np.clip(room.sum() / 2 / 0.0012**2, 1500, 40000))
+    i, x, y = r.choice(len(f), n, p=room / room.sum()), *r.random((2, n, 1))
     x, y = np.where(x + y > 1, 1 - x, x), np.where(x + y > 1, 1 - y, y)
-    return a[i] + (b[i] - a[i]) * x + (c[i] - a[i]) * y
+    p = a[i] + (b[i] - a[i]) * x + (c[i] - a[i]) * y
+    return p if many else np.c_[p, ways(v, f)[i]]
 
 
 class Finder:
@@ -76,7 +86,7 @@ class Finder:
         file, _, words = how.partition(":") if re.match(r"(f|p|f-\w+):", how) else ("", "", how)
         if not file:
             ids = [i for i in among if re.search(words, self.man.low[i]) or re.search(words, self.bare[i])]
-            return np.concatenate([strewn(*self.man.take([i]), 1500) for i in ids]) if ids else None
+            return np.concatenate([strewn(*self.man.take([i])) for i in ids]) if ids else None
         if file in "fp":
             net = self.man.atlas("f", words)
             return strewn(self.where["p"](net[0]) if file == "p" else net[0], net[1], 6000)
@@ -118,12 +128,6 @@ def by_colour(c: np.ndarray, f: np.ndarray, lines: list, others: tuple = ("resti
     return of[near.argmin(1)]
 
 
-def mixed(c: np.ndarray, f: np.ndarray, tone: str, tones: list[str]) -> np.ndarray:
-    """How much of a tone is in the paint of each triangle, where these tones run into each other."""
-    a = np.r_[np.array([clay.linear(REAL[n][0]) for n in tones]).T, np.ones((1, len(tones)))]
-    return (np.linalg.pinv(a) @ np.c_[c[f].mean(1), np.ones(len(f))].T)[tones.index(tone)]
-
-
 def calmed(who: np.ndarray, f: np.ndarray, many: int, times: int = 6) -> np.ndarray:
     """Each triangle listens to its neighbours, so that no crumbs of one detail lie in another."""
     n = f.max() + 1
@@ -144,27 +148,23 @@ def details(find: Finder, path: Path, layer: str, plain: str, lines: list) -> No
     if any(h.startswith("colour ") for h in how):
         who = by_colour(z["c"], f, lines, ("resting", *OTHERS.get(plain, ())), plain in HARD)
     elif not all(h.startswith("rule ") for h in how):
-        only = [re.match(r"in ([\w|]+): (.*)", h) for h in how]  # the paint says it is a vessel, the piece says which
-        how = [m[2] if m else h for m, h in zip(only, how)]
         among = find.of_part(layer, plain, at)
         used = np.unique(f[own])
         points = find.moved(next(h for h in how if not h.startswith("rule ")), [None if h.startswith("rule ") else find.points(h, among, v) for h in how], v[used], np.searchsorted(used, f[own]))
         far = np.full((len(lines), len(f)), np.inf)
         for i, p in enumerate(points):
             if p is not None:
-                far[i] = cKDTree(p).query(mid, workers=-1)[0]
+                far[i] = cKDTree(p).query(np.c_[mid, ways(v, f)][:, : p.shape[1]], workers=-1)[0]
             elif not how[i].startswith("rule "):
                 print(f"    {plain}: nothing found for {how[i]}")
-        for i, m in enumerate(only):
-            if m:  # a fine vessel on the heart is as wide as its paint, and has the wall below it as its neighbour
-                painted = mixed(z["c"], f, m[1], ["ventricle", "atrium", "artery", "vein"]) > 0.35
-                far[i] = np.where(painted & (far[i] < 0.004), far[i] - 0.004, np.inf)
         who = np.where(far.min(0) < (FAR if layer == "organs" and plain not in FULL else 9), far.argmin(0), -1)
     held = by_colour(z["c"], f, [("colour " + ONLY[plain],)]) == 0 if plain in ONLY else np.full(len(f), True)
     for i, h in enumerate(how):
         if h.startswith("rule "):
             who[rule(plain, h[5:])(find.man, v, f, mid, who) & held] = [x[1] for x in lines].index(lines[i][1])
-    who = np.where(own, calmed(who, f, len(lines)), -1)
+    who = calmed(who, f, len(lines))
+    who[own] = without_crumbs(v, f[own], who[own])
+    who[~own] = -1
     room = np.bincount(who[who >= 0], minlength=len(lines))
     names = [x[1:] for x in lines]
     again = np.array([x in names[:i] for i, x in enumerate(names)])  # a rule may speak once more of a detail that has a line already

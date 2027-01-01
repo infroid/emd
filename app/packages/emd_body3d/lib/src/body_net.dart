@@ -30,6 +30,16 @@ class BodyNet {
 
   int get count => points.length ~/ wide;
 
+  /// What lies within a part and round it, the largest first: the valves in the heart, the lobes of the brain.
+  List<BodyPart> around(BodyPart part) {
+    final box = Aabb3.copy(part.box);
+    double room(BodyPart p) => p.size.x * p.size.y * p.size.z;
+    return [
+      for (final p in parts)
+        if (p != part && !p.quiet && box.containsVector3(p.middle) && room(p) < room(part)) p,
+    ]..sort((a, b) => room(b).compareTo(room(a)));
+  }
+
   /// What a file can hold beside the places: bits of the same number in pack.py.
   static const _picture = 1, _colour = 2, _tissue = 4, _fibres = 8;
 

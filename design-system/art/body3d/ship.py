@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import clay3d as clay  # noqa: E402  brings bpy, which has to come first
 import numpy as np  # noqa: E402
+from border import cut  # noqa: E402
 from embreex.mesh_construction import TriangleMesh  # noqa: E402
 from embreex.rtcore_scene import EmbreeScene  # noqa: E402
 from names import OWN_RIGHT  # noqa: E402
@@ -43,9 +44,12 @@ def true(p: Path) -> tuple[int, int, int]:
     """One true form. Its details follow each other in the file, each with points of its own: at a border these stand twice, in the same place."""
     z, about = np.load(p), json.loads(str(np.load(p)["about"]))
     v, f, names, who = z["v"], z["f"], [], np.zeros(len(z["f"]), int)
+    rows = {k: z[k] for k in ("n", "c", "a", "look", "fibres") if k in z.files}
     if (d := WORK / "details" / p.name).exists():
         names = json.loads(str(np.load(d)["names"]))
         who = np.array([-1] + [[x[0] for x in names].index(x[0]) for x in names])[np.load(d)["who"] + 1]
+        v, f, who, rows = cut(v, f, who, rows)
+        rows["n"] = rows["n"] / np.maximum(np.linalg.norm(rows["n"], axis=1, keepdims=True), 1e-9)
     orders, faces, parts, points, seen = [], [], [], 0, seen_from(v @ stand(*about.get("turn", (0, 0))).T, f, who) if names else {}
     for k in np.unique(who):
         order, own = in_order(v, f[who == k])
@@ -56,9 +60,9 @@ def true(p: Path) -> tuple[int, int, int]:
         orders.append(order), faces.append(own + points)
         points += len(order)
     order, f = np.concatenate(orders), np.concatenate(faces)
-    fibres = z["fibres"][order] if "fibres" in z.files and z["look"][:, 4].max() > 0.02 else None
+    fibres = rows["fibres"][order] if "fibres" in rows and rows["look"][:, 4].max() > 0.02 else None
     parts = [{"name": about["name"], "faces": [0, len(f)], "points": [0, len(order)]}, *parts]
-    data = packed(v[order], f, z["n"][order], parts, z["c"][order], z["a"][order], tissue=z["look"][order], fibres=fibres)
+    data = packed(v[order], f, rows["n"][order], parts, rows["c"][order], rows["a"][order], tissue=rows["look"][order], fibres=fibres)
     (OUT / "true" / f"{p.stem}.body").write_bytes(data)
     return len(f), len(data), len(zlib.compress(data, 9))
 

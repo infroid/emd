@@ -356,14 +356,23 @@ def heart(b: Man) -> dict[str, Made]:
     for q in pipes:
         q.phi = np.maximum(q.phi, np.maximum(side, foot))
     fine = [clay.form(*m, step * 0.9999, 0.0006, 0.6, space) for m in (fine_red, fine_blue)]
-    layers = [*muscle, *pipes, *fine]
+    layers = [*muscle, *pipes, *([] if MORE[0] > 1 else fine)]
     whole = clay.join(layers)
     whole.phi = gaussian_filter(whole.phi, 0.8)
     made = Made(whole, 34000, [(body[:: max(1, len(body) // 20000)], "ventricle")])
     w = np.exp(-np.stack([q.at(made.v) for q in layers], 1) / 0.0004)
     w /= w.sum(1, keepdims=True)
-    made.c = sum(w[:, k : k + 1] * linear(TISSUE[c]) for k, c in enumerate(("ventricle", "atrium", "artery", "vein", "artery", "vein")))
+    made.c = sum(w[:, k : k + 1] * linear(TISSUE[c]) for k, c in enumerate(("ventricle", "atrium", "artery", "vein", "artery", "vein")[: len(layers)]))
+    if MORE[0] > 1:  # on its own page the vessels lie on the heart as they were measured. In the body they are paint.
+        made = merged(made, *(simple(b.take(heart_vessels(b, k)), k, 9000, 0.0005, 0.0004, 0.6) for k in ("artery", "vein")))
     return {"heart": made}
+
+
+def heart_vessels(b: Man, kind: str) -> list[int]:
+    """The vessels that lie on the heart. Those in the wall between its rooms are not seen."""
+    words = "coronary artery|conus artery" if kind == "artery" else "cardiac vein|coronary sinus"
+    of = [a["kind"] == kind and any(re.search(words, x) for x in (b.low[i], *a["groups"])) for i, a in enumerate(b.about)]
+    return [i for i, yes in enumerate(of) if yes and "septal" not in b.low[i]]
 
 
 def lungs(b: Man) -> dict[str, Made]:

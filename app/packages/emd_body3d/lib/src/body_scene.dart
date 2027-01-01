@@ -382,15 +382,7 @@ class BodyScene {
   double perPointOf(BodyMotion m) =>
       perPoint * (m.shown == null ? 1 : (camera.position.z - _ahead) / camera.position.z);
 
-  /// What lies within a part and round it, the largest first: the valves in the heart, the lobes of the brain.
-  List<BodyPart> around(BodyPart part) {
-    final box = Aabb3.copy(part.box), all = _nets[part.net]?.net.parts ?? const <BodyPart>[];
-    double room(BodyPart p) => p.size.x * p.size.y * p.size.z;
-    return [
-      for (final p in all)
-        if (p != part && !p.quiet && box.containsVector3(p.middle) && room(p) < room(part)) p,
-    ]..sort((a, b) => room(b).compareTo(room(a)));
-  }
+  List<BodyPart> around(BodyPart part) => _nets[part.net]?.net.around(part) ?? const [];
 
   /// Where a place of the body stands on the page now. [at] is a point in its box: 0 the middle, 1 its left, its foot or its front.
   ui.Offset onPage(BodyPart part, ui.Size size, BodyMotion m, [Vector3? at]) {
