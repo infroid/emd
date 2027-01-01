@@ -46,6 +46,8 @@ class _OffRangeSheetState extends ConsumerState<OffRangeSheet> with Busy {
           KeyItem(w.visitsCall112, icon: EmdIcons.shieldFillPlus, tone: Tone.bad, onPressed: () => phone.call('112')),
         ]),
         const Gap(),
+        Words.small(w.visitsWhoTold),
+        const Gap.s(),
         EmdPills<String>(
           label: w.visitsWhoTold,
           options: [
