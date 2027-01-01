@@ -43,7 +43,7 @@
 .e-view.on > span { --up: 0; --dent: 1; padding: 4px; outline: 2px solid var(--action); outline-offset: -2px; background: var(--well); } .e-view.on small { color: var(--fg); font-weight: 700; }
 
 /* a second line that says something is late or wrong */
-:is(.e-key-item, .e-ring, .e-sign, .e-row, .e-end, .e-disc) .warn { color: var(--amber-text); } :is(.e-key-item, .e-ring, .e-sign, .e-row, .e-end, .e-disc) .bad { color: var(--red-text); }
+:is(.e-key-item, .e-ring, .e-sign, .e-row, .e-end, .e-disc) .warn { color: var(--amber-text); } :is(.e-key-item, .e-ring, .e-sign, .e-row, .e-end, .e-disc) .bad { color: var(--red-text); } :is(.e-key-item, .e-ring, .e-sign, .e-row, .e-end, .e-disc) .act { color: var(--action-text); }
 
 /* a printed page, dark on white in both looks */
 .e-paper { --up: 1; --h: 6px; border-radius: 10px; background: #fff; color: #211f2b; padding: 20px 20px 16px; font-size: 14px; line-height: 1.5; display: grid; gap: 10px; }

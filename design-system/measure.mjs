@@ -40,7 +40,12 @@ export async function heights(boards, system, least) {
         return found;
       }, [tree.map(plain), parts, !!b.under, !!LOOK]);
       b.h = Math.max(least[width], Math.ceil(high));
-      if (LOOK) await tab.screenshot({ path: join(LOOK, `${b.file}.png`), fullPage: true });
+      if (LOOK) {
+        // as high as its board, so that the menu lies at the bottom
+        await tab.setViewportSize({ width, height: b.h });
+        await tab.screenshot({ path: join(LOOK, `${b.file}.png`) });
+        await tab.setViewportSize({ width, height: least[width] });
+      }
     }
     await tab.close();
   };
