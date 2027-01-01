@@ -135,6 +135,7 @@
   "vitalPressure": "BP",
   "vitalSlip": "Is that right? Type it again.",
   "vitalOff": "Outside the usual range",
+  "vitalOverAge": "Past the limit for this age",
   "vitalName": "{name, select, oxygen{Oxygen} pulse{Pulse} breaths{Breaths a minute} heat{Temperature} upper{Upper BP} lower{Lower BP} sugar{Sugar} weight{Weight} height{Height} other{}}",
   "lineAmount": "How much each time",
   "lineAmountNeeded": "Enter a number, such as 1 or 0.5",

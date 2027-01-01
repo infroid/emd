@@ -8321,12 +8321,6 @@ abstract class AppWords {
   /// **'BMI {value}'**
   String nurseBmi(Object value);
 
-  /// No description provided for @nurseChildRanges.
-  ///
-  /// In en, this message translates to:
-  /// **'In grey: the last time. No ranges for a child here.'**
-  String get nurseChildRanges;
-
   /// No description provided for @nurseSteadyAt.
   ///
   /// In en, this message translates to:
@@ -14152,6 +14146,12 @@ abstract class AppWords {
   /// In en, this message translates to:
   /// **'Outside the usual range'**
   String get vitalOff;
+
+  /// No description provided for @vitalOverAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Past the limit for this age'**
+  String get vitalOverAge;
 
   /// No description provided for @vitalName.
   ///

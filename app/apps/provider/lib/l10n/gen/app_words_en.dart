@@ -5500,9 +5500,6 @@ class AppWordsEn extends AppWords {
   }
 
   @override
-  String get nurseChildRanges => 'In grey: the last time. No ranges for a child here.';
-
-  @override
   String nurseSteadyAt(Object time) {
     return 'Vitals fine, $time';
   }
@@ -9452,6 +9449,9 @@ class AppWordsEn extends AppWords {
 
   @override
   String get vitalOff => 'Outside the usual range';
+
+  @override
+  String get vitalOverAge => 'Past the limit for this age';
 
   @override
   String vitalName(String name) {

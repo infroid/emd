@@ -92,7 +92,6 @@
   "nurseHandedOver": "Handed over",
   "nurseMeasureMore": "Measure more",
   "nurseBmi": "BMI {value}",
-  "nurseChildRanges": "In grey: the last time. No ranges for a child here.",
   "nurseSteadyAt": "Vitals fine, {time}",
   "nurseNeverMeasured": "Not measured yet",
   "nurseMeasuredBefore": "Measured before today",

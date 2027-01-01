@@ -24,7 +24,7 @@ List<EmdScreen> nurseScreens() => [
   EmdScreen(
     'nuVitals',
     '/ward/vitals/:id',
-    (p) => NuVitalsScreen(id: p.id, name: p['name']),
+    (p) => NuVitalsScreen(id: p.id, name: p['name'], age: int.tryParse(p['age'] ?? '')),
     sample: const {'id': '307'},
   ),
   EmdScreen('nuGive', '/ward/give/:id', (p) => NuGiveScreen(id: p.id), sample: const {'id': '307'}),

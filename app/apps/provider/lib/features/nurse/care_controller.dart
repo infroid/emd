@@ -3,6 +3,7 @@ import 'package:emd_ui/emd_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../shared/calls.dart';
 import '../../shared/sample_desk.dart';
 import '../../shared/vitals.dart';
 
@@ -105,6 +106,19 @@ class WaitingKeeper extends SampleDesk<List<Waiting>> {
   Future<void> finish(String token) =>
       change((all) => all.withOne((p) => p.token == token, (p) => p.copyWith(done: true)));
 }
+
+/// Whose dangerous value no doctor has heard of yet. They stay on top of the queue, also when the page was closed.
+final untoldProvider = Provider<Set<String>>((ref) {
+  final all = ref.watch(vitalsProvider).value ?? const <String, Measured>{};
+  final calls = ref.watch(callsProvider).value ?? const <DoctorCall>[];
+  return {
+    for (final p in ref.watch(waitingProvider).value ?? const <Waiting>[])
+      if (all[p.token] case Measured(at: final at?, :final fresh)
+          when fresh.entries.any((e) => e.key.alarm(e.value, p.age)) &&
+              !calls.any((c) => c.id == p.token && !c.at.isBefore(at)))
+        p.token,
+  };
+});
 
 /// Something that a doctor of the clinic has asked the nurse to do for somebody.
 @immutable

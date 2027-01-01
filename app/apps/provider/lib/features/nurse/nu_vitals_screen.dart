@@ -14,13 +14,14 @@ import 'widgets/bed_view.dart';
 /// Writes down the vitals of a bed or of somebody in the queue. For the queue the fields are the ones the doctor asked for. A value
 /// outside the range turns red while it is typed. On a ward saving it calls the doctor, in the clinic a dangerous one does.
 class NuVitalsScreen extends ConsumerStatefulWidget {
-  const NuVitalsScreen({super.key, required this.id, this.name});
+  const NuVitalsScreen({super.key, required this.id, this.name, this.age});
 
   /// A bed such as 307, a token such as A12, or a visit at home.
   final String id;
 
   /// Given for a visit at home. Then the page answers whether a value is out of range, and the visit calls the doctor.
   final String? name;
+  final int? age;
 
   @override
   ConsumerState<NuVitalsScreen> createState() => _NuVitalsScreenState();
@@ -30,16 +31,18 @@ class _NuVitalsScreenState extends ConsumerState<NuVitalsScreen> with Busy {
   static const _ward = [Vital.oxygen, Vital.pulse, Vital.breaths, Vital.heat, Vital.upper, Vital.lower];
   final _typed = <Vital, double>{};
 
-  bool get _off => _typed.entries.any((e) => e.key.off(e.value));
   bool get _isBed => int.tryParse(widget.id) != null;
   bool get _atHome => widget.name != null;
 
-  Future<void> _save({required bool grown}) async {
-    final w = context.words, off = _off, alarm = grown && _typed.entries.any((e) => e.key.alarm(e.value));
+  bool _red(int? age) => _typed.entries.any((e) => e.key.red(e.value, age));
+
+  Future<void> _save(int? age) async {
+    final w = context.words, off = _red(age), alarm = _typed.entries.any((e) => e.key.alarm(e.value, age));
     final done = await attempt(() async {
       await ref.read(vitalsProvider.notifier).save(widget.id, {..._typed}, by: seatOf(RoleScope.of(context)).person);
-      if (!_isBed && !_atHome) await ref.read(waitingProvider.notifier).finish(widget.id);
-      if (_isBed) await _tellTheBoard();
+      // with an alarm the patient is not done before the doctor was told
+      if (!_isBed && !_atHome && !alarm) await ref.read(waitingProvider.notifier).finish(widget.id);
+      if (_isBed) await _tellTheBoard(age);
     });
     if (!done || !mounted) return;
     context.toast(w.nurseVitalsSaved);
@@ -50,14 +53,15 @@ class _NuVitalsScreenState extends ConsumerState<NuVitalsScreen> with Busy {
   }
 
   /// The list of the ward shows what was measured last and when, not the number from before.
-  Future<void> _tellTheBoard() async {
+  Future<void> _tellTheBoard(int? age) async {
     final now = ref.read(vitalsProvider).requireValue[widget.id]!, ward = ref.read(wardProvider);
     final bed = ward.value?.where((b) => b.no == widget.id).firstOrNull;
     if (bed == null || !mounted) return;
-    final off = now.values.entries.where((e) => e.key.off(e.value)), time = context.say.time(now.at!);
-    final news = off.isEmpty
-        ? context.words.nurseSteadyAt(time)
-        : '${context.vitalName(off.first.key)} ${context.vitalShown(off.first.key, off.first.value)}, $time';
+    final off = context.vitalsSaid(now, (v, value) => v.red(value, age)), whole = _ward.every(now.fresh.containsKey);
+    final (what, at) = off.firstOrNull ?? context.vitalsSaid(now, (v, _) => _typed.containsKey(v)).first;
+    final news = off.isEmpty && whole
+        ? context.words.nurseSteadyAt(context.say.time(now.at!))
+        : [what, if (at != null) context.say.time(at)].join(', ');
     final state = off.isNotEmpty ? PlaceState.bad : (bed.state == PlaceState.bad ? PlaceState.taken : bed.state);
     await ref.read(wardProvider.notifier).set(widget.id, state, news);
   }
@@ -68,10 +72,14 @@ class _NuVitalsScreenState extends ConsumerState<NuVitalsScreen> with Busy {
     final bed = ref.watch(wardProvider).value?.where((b) => b.no == widget.id).firstOrNull;
     final inQueue = ref.watch(waitingProvider).value?.where((p) => p.token == widget.id).firstOrNull;
     final last = ref.watch(vitalsProvider).value?[widget.id], asked = inQueue?.asks ?? _ward;
-    final grown = grownUp(inQueue?.age ?? bed?.age), slip = _typed.entries.any((e) => e.key.slip(e.value));
+    final age = inQueue?.age ?? bed?.age ?? widget.age,
+        grown = grownUp(age),
+        off = _red(age),
+        slip = _typed.entries.any((e) => e.key.slip(e.value));
     final bmi = grown ? Measured({...?last?.values, ..._typed}).bmi : null;
     void typed(Vital v, double? n) => setState(() => n == null ? _typed.remove(v) : _typed[v] = n);
-    Widget fields(List<Vital> vitals) => VitalFields(vitals, last: last, typed: _typed, onTyped: typed, grownUp: grown);
+    Widget fields(List<Vital> vitals) =>
+        VitalFields(vitals, last: last, typed: _typed, onTyped: typed, grownUp: grown, age: age);
     return EmdPage(
       head: EmdHead(
         inQueue == null ? w.nurseVitals : '${inQueue.name}, ${inQueue.age}',
@@ -82,10 +90,10 @@ class _NuVitalsScreenState extends ConsumerState<NuVitalsScreen> with Busy {
           ? null
           : EmdFoot(
               children: [
-                if (_off && (_isBed || _atHome))
-                  EmdButton.danger(w.nurseSaveAndCall, onPressed: busy || slip ? null : () => _save(grown: grown))
+                if (off && (_isBed || _atHome))
+                  EmdButton.danger(w.nurseSaveAndCall, onPressed: busy || slip ? null : () => _save(age))
                 else
-                  EmdButton(w.save, onPressed: busy || slip ? null : () => _save(grown: grown)),
+                  EmdButton(w.save, onPressed: busy || slip ? null : () => _save(age)),
               ],
             ),
       children: [
@@ -110,7 +118,7 @@ class _NuVitalsScreenState extends ConsumerState<NuVitalsScreen> with Busy {
           Words(w.nurseBmi(context.say.number(bmi, decimals: 1)), center: true),
           const Gap(),
         ],
-        Words.small(grown ? w.nurseLastTime : w.nurseChildRanges, center: true),
+        Words.small(w.nurseLastTime, center: true),
       ],
     );
   }

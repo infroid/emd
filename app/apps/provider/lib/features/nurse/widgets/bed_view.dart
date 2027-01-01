@@ -48,7 +48,10 @@ class BedView extends ConsumerWidget {
           children: [
             for (final v in const [Vital.oxygen, Vital.pulse, Vital.heat])
               if (vitals?.values[v] case final value?)
-                Padding(padding: const EdgeInsets.symmetric(vertical: 10), child: VitalLine(v, value)),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: VitalLine(v, value, time: _older(context, vitals!, v)),
+                ),
             Words.small(
               vitals == null
                   ? w.nurseNeverMeasured
@@ -81,6 +84,12 @@ class BedView extends ConsumerWidget {
         if (orders.isEmpty) Words.small(w.nurseNoOrders) else EmdSlab(children: [for (final o in orders) OrderRow(o)]),
       ],
     );
+  }
+
+  /// When a value was measured that is older than the rest. Null: with the last ones.
+  String? _older(BuildContext context, Measured m, Vital v) {
+    final at = m.timeOf(v);
+    return at == m.at ? null : (at == null ? context.words.nurseMeasuredBefore.toLowerCase() : context.say.time(at));
   }
 
   /// Not signed by the doctor yet, so it is not for the ward. What was said on the phone counts at once.
@@ -181,8 +190,9 @@ class _CallDoctorSheetState extends ConsumerState<CallDoctorSheet> with Busy {
     if (_asked || bed?.name == null) return;
     _asked = true;
     final off = [
-      for (final e in last?.values.entries ?? const <MapEntry<Vital, double>>[])
-        if (e.key.off(e.value)) '${context.vitalName(e.key)} ${context.vitalShown(e.key, e.value)}',
+      if (last != null)
+        for (final (what, at) in context.vitalsSaid(last, (v, value) => v.red(value, bed!.age)))
+          at == null || at == last.at ? what : '$what, ${context.say.time(at)}',
     ];
     final what = off.isEmpty ? context.words.nurseNeedsYou : off.take(2).join(', ');
     final where = context.words.nurseBed(widget.no), from = seatOf(RoleScope.of(context)).person;

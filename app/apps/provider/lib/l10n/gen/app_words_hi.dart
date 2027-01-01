@@ -5423,9 +5423,6 @@ class AppWordsHi extends AppWords {
   }
 
   @override
-  String get nurseChildRanges => 'स्लेटी में: पिछली बार। बच्चे की सीमाएँ यहाँ नहीं हैं।';
-
-  @override
   String nurseSteadyAt(Object time) {
     return 'वाइटल ठीक, $time';
   }
@@ -9341,6 +9338,9 @@ class AppWordsHi extends AppWords {
 
   @override
   String get vitalOff => 'सामान्य सीमा से बाहर';
+
+  @override
+  String get vitalOverAge => 'इस उम्र की सीमा से बाहर';
 
   @override
   String vitalName(String name) {
